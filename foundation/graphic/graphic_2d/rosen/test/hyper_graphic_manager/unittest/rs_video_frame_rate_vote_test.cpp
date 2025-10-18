@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {}
 class RSVideoFrameRateVoteTest : public testing::Test {
@@ -194,4 +194,4 @@ HWTEST_F(RSVideoFrameRateVoteTest, DoReleaseCallback001, Function | SmallTest | 
     rsVideoFrameRateVote = nullptr;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

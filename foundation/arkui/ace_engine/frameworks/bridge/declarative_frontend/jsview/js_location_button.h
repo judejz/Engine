@@ -25,7 +25,7 @@
 #include "core/event/mouse_event.h"
 #include "core/gestures/click_recognizer.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JsLocationButtonClickFunction : public JsFunction {
     DECLARE_ACE_TYPE(JsLocationButtonClickFunction, JsFunction)
 public:
@@ -49,5 +49,5 @@ public:
     static void Create(const JSCallbackInfo& info);
     static void JsOnClick(const JSCallbackInfo& info);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_LOCATION_BUTTON_H

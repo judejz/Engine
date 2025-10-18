@@ -24,7 +24,7 @@
 
 #include "hap_parser.h"
 
-using namespace OHOS::Global::Resource;
+using namespace Keels::Global::Resource;
 using namespace testing::ext;
 namespace {
 class HapParserTest : public testing::Test {

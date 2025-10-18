@@ -21,7 +21,7 @@
 #include "application_context_adapter.h"
 #include "hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::vector<std::shared_ptr<AbilityLifecycleCallback>> ApplicationContext::callbacks_;
@@ -301,4 +301,4 @@ int32_t ApplicationContext::GetProcessRunningInformation(std::vector<RunningProc
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

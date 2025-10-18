@@ -22,7 +22,7 @@
 #include "core/components/common/layout/grid_layout_info.h"
 #include "frameworks/bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 const std::map<std::string, FlexDirection> FlexDirectionMap = { { DOM_FLEX_COLUMN, FlexDirection::COLUMN },
     { DOM_FLEX_ROW, FlexDirection::ROW }, { DOM_FLEX_COLUMN_REVERSE, FlexDirection::COLUMN_REVERSE },
@@ -81,6 +81,6 @@ const std::map<std::string, GridColumnType> GridColumnTypeMap = {
     { DOM_COLUMN_TYPE_CONTENT, GridColumnType::CONTENT_TYPE },
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_REFLECT_MAP_H

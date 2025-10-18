@@ -17,7 +17,7 @@
 
 #include "core/components_ng/base/inspector_filter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Color DEFAULT_SELECTED_COLOR = Color(0xFF007DFF);
 const Dimension DEFAULT_CHECKMARK_SIZE = Dimension(0, DimensionUnit::VP);
@@ -51,4 +51,4 @@ void CheckBoxPaintProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const 
         "shape", std::to_string((int)(GetCheckBoxSelectedStyleValue(CheckBoxStyle::CIRCULAR_STYLE))).c_str(), filter);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

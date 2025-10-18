@@ -29,7 +29,7 @@
 #include "typeface.h"
 #include "typography_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 // Enable memory test
@@ -309,4 +309,4 @@ DEFINE_RMU(struct Ranges::Range);
 #endif
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

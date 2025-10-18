@@ -67,7 +67,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using namespace testing;
 using namespace testing::ext;
 constexpr float TABS_WIDTH = 720.f;
@@ -156,6 +156,6 @@ public:
     RefPtr<FrameNode> dividerNode_;
     RefPtr<DividerRenderProperty> dividerRenderProperty_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_TABS_TABS_TEST_NG_H

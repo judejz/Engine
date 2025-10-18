@@ -15,7 +15,7 @@
 
 #include "animation/rs_cubic_bezier_interpolator.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 inline float GetCubicBezierValue(const float time, const float ctl1, const float ctl2)
@@ -103,4 +103,4 @@ int RSCubicBezierInterpolator::BinarySearch(float key) const
     return low;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

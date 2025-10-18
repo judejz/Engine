@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/node_container/node_container_node.h"
 #include "core/components_ng/pattern/node_container/node_container_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void NodeContainerModelNG::Create()
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -94,4 +94,4 @@ void NodeContainerModelNG::FireMakeNode()
     CHECK_NULL_VOID(pattern);
     pattern->RemakeNode();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

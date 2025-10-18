@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSColorExtractTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -341,4 +341,4 @@ HWTEST_F(RSColorExtractTest, GetNFeatureColorsTest, TestSize.Level1)
     EXPECT_NE(extract2->colorValLen_, 0);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

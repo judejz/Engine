@@ -18,7 +18,7 @@
 
 #include "base/geometry/offset.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class Velocity final {
 public:
@@ -91,6 +91,6 @@ private:
     Offset offsetPerSecond_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_GESTURES_VELOCITY_H

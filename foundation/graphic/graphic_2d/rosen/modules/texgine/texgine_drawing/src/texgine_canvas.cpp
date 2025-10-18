@@ -15,7 +15,7 @@
 
 #include "texgine_canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 void TexgineCanvas::DrawLine(double x0, double y0, double x1, double y1, const TexginePaint& paint)
@@ -197,4 +197,4 @@ void TexgineCanvas::SetCanvas(RSCanvas* canvas)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

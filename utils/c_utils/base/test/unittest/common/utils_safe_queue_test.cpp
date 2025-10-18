@@ -23,7 +23,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 class UtilsSafeQueue : public testing::Test
 {
@@ -287,4 +287,4 @@ HWTEST_F(UtilsSafeQueue, testMutilthreadConcurrentGetAndPopInNotEmptyQueue, Test
     getOutTestThread.ResetStatus();
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

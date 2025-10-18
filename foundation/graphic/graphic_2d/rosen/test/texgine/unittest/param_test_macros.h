@@ -20,7 +20,7 @@
 
 #include "texgine_exception.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define PARAM_BINDING_ARGS0
@@ -214,5 +214,5 @@ auto CreateVecSizeChecker(std::size_t size)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // ROSEN_TEST_TEXGINE_UNITTEST_PARAM_TEST_MACROS_H

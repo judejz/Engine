@@ -18,7 +18,7 @@
 
 #include "symbol_animation_config.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 struct AnimationNodeConfig {
@@ -26,6 +26,6 @@ struct AnimationNodeConfig {
     int animationIndex = -1;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

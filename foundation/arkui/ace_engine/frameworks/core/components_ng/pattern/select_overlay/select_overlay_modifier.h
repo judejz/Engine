@@ -24,7 +24,7 @@
 #include "core/components_ng/base/modifier.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SelectOverlayModifier : public OverlayModifier {
     DECLARE_ACE_TYPE(SelectOverlayModifier, OverlayModifier)
 
@@ -113,6 +113,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SELECT_OVERLAY_MODIFIER_H

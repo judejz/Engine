@@ -29,7 +29,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/components/select/select_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::mutex SubwindowManager::instanceMutex_;
 std::shared_ptr<SubwindowManager> SubwindowManager::instance_;
@@ -1130,4 +1130,4 @@ bool SubwindowManager::GetIsExpandDisplay()
     CHECK_NULL_RETURN(theme, false);
     return theme->GetExpandDisplay();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

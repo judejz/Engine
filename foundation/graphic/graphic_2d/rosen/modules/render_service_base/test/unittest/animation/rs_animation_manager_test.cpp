@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSAnimationManagerTest : public testing::Test {
 public:
@@ -327,4 +327,4 @@ HWTEST_F(RSAnimationManagerTest, RateDeciderTest001, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSAnimationManagerTest RateDeciderTest001 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

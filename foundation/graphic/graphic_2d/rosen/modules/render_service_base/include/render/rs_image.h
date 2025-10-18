@@ -21,7 +21,7 @@
 #include "image/image.h"
 #include "render/rs_image_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class PixelMap;
 }
@@ -172,5 +172,5 @@ inline bool ROSEN_EQ(const std::shared_ptr<RSImage>& x, const std::shared_ptr<RS
     return (x && y) ? x->IsEqual(*y) : false;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_IMAGE_H

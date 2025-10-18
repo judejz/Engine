@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/flex/flex_layout_algorithm.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_styles.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // LinearLayoutAlgorithm acts as the underlying linear layout.
 class ACE_EXPORT LinearLayoutAlgorithm : public FlexLayoutAlgorithm {
     DECLARE_ACE_TYPE(LinearLayoutAlgorithm, FlexLayoutAlgorithm);
@@ -39,6 +39,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(LinearLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LINEAR_LAYOUT_LINEAR_LAYOUT_ALGORITHM_H

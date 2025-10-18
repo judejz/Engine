@@ -21,7 +21,7 @@
 #include "texgine/typography_builder.h"
 #include "variant_span.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TypographyBuilderImpl : public TypographyBuilder {
@@ -47,6 +47,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_TYPOGRAPHY_BUILDER_IMPL_H

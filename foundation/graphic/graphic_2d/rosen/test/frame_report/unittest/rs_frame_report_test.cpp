@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RsFrameReportTest : public testing::Test {
 public:
@@ -204,4 +204,4 @@ HWTEST_F(RsFrameReportTest, LoadSymbol001, TestSize.Level1)
     fr.CloseLibrary();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

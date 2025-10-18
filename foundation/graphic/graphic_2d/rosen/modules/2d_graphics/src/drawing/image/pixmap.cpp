@@ -17,7 +17,7 @@
 
 #include "impl_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Pixmap::Pixmap() : pixmapImplPtr_(ImplFactory::CreatePixmapImpl()) {}
@@ -74,4 +74,4 @@ bool Pixmap::ScalePixels(const Pixmap& dst, const SamplingOptions& options) cons
 Pixmap::~Pixmap() {}
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

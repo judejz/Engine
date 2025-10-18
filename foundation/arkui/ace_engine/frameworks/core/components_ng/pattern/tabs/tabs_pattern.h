@@ -29,7 +29,7 @@
 #include "core/components_ng/pattern/tabs/tabs_layout_algorithm.h"
 #include "core/components_ng/pattern/tabs/tabs_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class TabsPattern : public Pattern {
     DECLARE_ACE_TYPE(TabsPattern, Pattern);
@@ -176,5 +176,5 @@ private:
     bool interceptStatus_ = false;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TABS_PATTERN_H

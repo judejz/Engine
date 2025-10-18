@@ -18,7 +18,7 @@
 #include <cmath>
 #include "hgm_log.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 HgmScreen::HgmScreen() {}
 
 HgmScreen::HgmScreen(ScreenId id, int32_t mode, ScreenSize& screenSize)
@@ -183,4 +183,4 @@ int32_t HgmScreen::GetModeIdViaResolutionAndRate(int32_t width, int32_t height, 
     HGM_LOGW("HgmScreen NO mode is found for w : %{public}d, h : %{public}d, rate : %{public}u", width, height, rate);
     return HGM_ERROR;
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

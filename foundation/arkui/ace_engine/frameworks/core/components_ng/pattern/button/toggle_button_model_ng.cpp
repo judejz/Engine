@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/button/toggle_button_paint_property.h"
 #include "core/components_ng/pattern/button/toggle_button_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ToggleButtonModelNG::Create(const std::string& tagName)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -81,4 +81,4 @@ void ToggleButtonModelNG::SetBackgroundColor(FrameNode* frameNode, const Color& 
     }
     NG::ViewAbstract::SetBackgroundColor(frameNode, backgroundColor);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

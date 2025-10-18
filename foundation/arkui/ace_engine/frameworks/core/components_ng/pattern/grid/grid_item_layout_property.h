@@ -18,7 +18,7 @@
 
 #include "core/components_ng/layout/layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT GridItemLayoutProperty : public LayoutProperty {
@@ -130,5 +130,5 @@ private:
     Axis axis_ = Axis::NONE;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_ITEM_LAYOUT_PROPERTY_H

@@ -34,7 +34,7 @@
 #include "surface_type.h"
 
 #define GLES_VERSION 2
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderContext {
 public:
@@ -214,5 +214,5 @@ private:
     RenderContext* context_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

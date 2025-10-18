@@ -15,7 +15,7 @@
 
 #include "adapter/preview/external/ability/stage/stage_app_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void StageAppInfo::Parse(const std::unique_ptr<JsonValue>& root)
 {
     if (!root) {
@@ -110,4 +110,4 @@ bool StageAppInfo::IsInstallationFree() const
     }
     return false;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

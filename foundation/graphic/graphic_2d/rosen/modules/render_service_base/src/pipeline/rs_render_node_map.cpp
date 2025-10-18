@@ -21,7 +21,7 @@
 #include "pipeline/rs_surface_render_node.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr const char* ENTRY_VIEW = "SCBDesktop";
@@ -367,4 +367,4 @@ const std::string RSRenderNodeMap::GetSelfDrawSurfaceNameByPid(pid_t nodePid) co
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

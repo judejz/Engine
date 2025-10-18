@@ -15,7 +15,7 @@
 
 #include "texgine_paint.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 TexginePaint::TexginePaint() : style_(Style::FILL), brush_(std::make_shared<RSBrush>()), pen_(std::make_shared<RSPen>())
@@ -117,4 +117,4 @@ bool TexginePaint::operator==(const TexginePaint& rhs) const
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

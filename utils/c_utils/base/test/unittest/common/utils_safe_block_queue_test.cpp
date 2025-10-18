@@ -29,7 +29,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 class UtilsSafeBlockQueue : public testing::Test {
 };
@@ -635,4 +635,4 @@ HWTEST_F(UtilsSafeBlockQueue, testMutilthreadConcurrentGetAndPopInfullqueue001, 
     }
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

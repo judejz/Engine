@@ -15,13 +15,13 @@
 
 #include "plugin_info_lock.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
-using OHOS::Utils::RWLock;
+using Keels::Utils::RWLock;
 
 // ------------------------------- private method -------------------------------
 PluginInfoLock::PluginInfoLock() {}
 
 PluginInfoLock::~PluginInfoLock() {}
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

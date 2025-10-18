@@ -25,7 +25,7 @@
 #include "core/components/wrap/wrap_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMDiv : public DOMNode {
     DECLARE_ACE_TYPE(DOMDiv, DOMNode);
@@ -119,6 +119,6 @@ private:
     bool isCard_ = false;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_DIV_H

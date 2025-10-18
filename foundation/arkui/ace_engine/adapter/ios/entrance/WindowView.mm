@@ -39,7 +39,7 @@
 
 @implementation WindowView
 {
-    std::weak_ptr<OHOS::Rosen::Window> _windowDelegate;
+    std::weak_ptr<Keels::Rosen::Window> _windowDelegate;
     int32_t _width;
     int32_t _height;
     float _density;
@@ -203,10 +203,10 @@
 }
 
 - (BOOL)touchHitTestTarget:(CGPoint)point targetName:(NSString*)target{
-    std::unique_ptr<OHOS::Ace::Platform::AcePointerDataPacket> packet = 
-        std::make_unique<OHOS::Ace::Platform::AcePointerDataPacket>(1);
+    std::unique_ptr<Keels::Ace::Platform::AcePointerDataPacket> packet = 
+        std::make_unique<Keels::Ace::Platform::AcePointerDataPacket>(1);
 
-    OHOS::Ace::Platform::AcePointerData  pointer_data;
+    Keels::Ace::Platform::AcePointerData  pointer_data;
     const CGFloat scale = [UIScreen mainScreen].scale;
     CGPoint windowCoordinates = point;
     pointer_data.window_x = windowCoordinates.x * scale;
@@ -215,7 +215,7 @@
     pointer_data.device_id = 0;
     auto now = std::chrono::high_resolution_clock::now();
     pointer_data.time_stamp = std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch()).count();
-    pointer_data.pointer_action = OHOS::Ace::Platform::AcePointerData::PointerAction::kDowned;
+    pointer_data.pointer_action = Keels::Ace::Platform::AcePointerData::PointerAction::kDowned;
     if (_windowDelegate.lock() != nullptr) {
         packet->SetPointerData(0, pointer_data);
         bool isTouchTarget =  _windowDelegate.lock()->ProcessPointerEventTargetHitTest(packet->data(),
@@ -225,7 +225,7 @@
     return false;
 }
 
-- (void)setWindowDelegate:(std::shared_ptr<OHOS::Rosen::Window>)window {
+- (void)setWindowDelegate:(std::shared_ptr<Keels::Rosen::Window>)window {
     _windowDelegate = window;
     if (_needCreateSurfaceNode) {
         _needCreateSurfaceNode = NO;
@@ -237,7 +237,7 @@
     }
 }
 
-- (std::shared_ptr<OHOS::Rosen::Window>)getWindow {
+- (std::shared_ptr<Keels::Rosen::Window>)getWindow {
     return _windowDelegate.lock();
 }
 
@@ -293,45 +293,45 @@
 }
 #pragma mark - Touch event handling
 
-static OHOS::Ace::Platform::AcePointerData::PointerAction PointerDataChangeFromUITouchPhase(UITouchPhase phase) {
-    auto action = OHOS::Ace::Platform::AcePointerData::PointerAction::kCanceled;
+static Keels::Ace::Platform::AcePointerData::PointerAction PointerDataChangeFromUITouchPhase(UITouchPhase phase) {
+    auto action = Keels::Ace::Platform::AcePointerData::PointerAction::kCanceled;
     switch (phase) {
         case UITouchPhaseBegan:
-            action = OHOS::Ace::Platform::AcePointerData::PointerAction::kDowned;
+            action = Keels::Ace::Platform::AcePointerData::PointerAction::kDowned;
             break;
         case UITouchPhaseMoved:
         case UITouchPhaseStationary:
             // There is no EVENT_TYPE_POINTER_STATIONARY. So we just pass a move type
             // with the same coordinates
-            action = OHOS::Ace::Platform::AcePointerData::PointerAction::kMoved;
+            action = Keels::Ace::Platform::AcePointerData::PointerAction::kMoved;
             break;
         case UITouchPhaseEnded:
-            action = OHOS::Ace::Platform::AcePointerData::PointerAction::kUped;
+            action = Keels::Ace::Platform::AcePointerData::PointerAction::kUped;
             break;
         case UITouchPhaseCancelled:
-            action = OHOS::Ace::Platform::AcePointerData::PointerAction::kCanceled;
+            action = Keels::Ace::Platform::AcePointerData::PointerAction::kCanceled;
             break;
         default:
-            action = OHOS::Ace::Platform::AcePointerData::PointerAction::kCanceled;
+            action = Keels::Ace::Platform::AcePointerData::PointerAction::kCanceled;
             break;
     }
 
     return action;
 }
 
-static OHOS::Ace::Platform::AcePointerData::ToolType DeviceKindFromTouchType(UITouch *touch) {
+static Keels::Ace::Platform::AcePointerData::ToolType DeviceKindFromTouchType(UITouch *touch) {
     switch (touch.type) {
         case UITouchTypeDirect:
         case UITouchTypeIndirect:
-            return OHOS::Ace::Platform::AcePointerData::ToolType::Touch;
+            return Keels::Ace::Platform::AcePointerData::ToolType::Touch;
         case UITouchTypeStylus:
-            return OHOS::Ace::Platform::AcePointerData::ToolType::Stylus;
+            return Keels::Ace::Platform::AcePointerData::ToolType::Stylus;
         case UITouchTypeIndirectPointer:
-            return OHOS::Ace::Platform::AcePointerData::ToolType::Mouse;
+            return Keels::Ace::Platform::AcePointerData::ToolType::Mouse;
         default:
         break;
     }
-    return OHOS::Ace::Platform::AcePointerData::ToolType::Touch;
+    return Keels::Ace::Platform::AcePointerData::ToolType::Touch;
 }
 
 - (int32_t)getTouchDevice:(UITouch *)touch {
@@ -363,8 +363,8 @@ static OHOS::Ace::Platform::AcePointerData::ToolType DeviceKindFromTouchType(UIT
 - (void)dispatchTouches:(NSSet *)touches withEvent:(UIEvent *)event phase:(UITouchPhase)phase {
     NSSet<UITouch *> *allTouches = [event allTouches];
     const CGFloat scale = [UIScreen mainScreen].scale;
-    std::unique_ptr<OHOS::Ace::Platform::AcePointerDataPacket> packet = 
-        std::make_unique<OHOS::Ace::Platform::AcePointerDataPacket>(allTouches.count);
+    std::unique_ptr<Keels::Ace::Platform::AcePointerDataPacket> packet = 
+        std::make_unique<Keels::Ace::Platform::AcePointerDataPacket>(allTouches.count);
 
     size_t pointer_index = 0;
 
@@ -373,12 +373,12 @@ static OHOS::Ace::Platform::AcePointerData::ToolType DeviceKindFromTouchType(UIT
         CGPoint windowCoordinates = [touch locationInView:self];
         CGPoint screenCoordinates = [self convertPoint:windowCoordinates toView:rootView];
 
-        OHOS::Ace::Platform::AcePointerData pointer_data;
+        Keels::Ace::Platform::AcePointerData pointer_data;
         pointer_data.Clear();
         pointer_data.pointer_id = (uint64_t)touch.hash;
         pointer_data.device_id = [self getTouchDevice:touch];
 
-        pointer_data.time_stamp = OHOS::Ace::GetMicroTickCount();
+        pointer_data.time_stamp = Keels::Ace::GetMicroTickCount();
         pointer_data.finger_count = allTouches.count;
 
         pointer_data.pointer_action = PointerDataChangeFromUITouchPhase(phase);
@@ -409,17 +409,17 @@ static OHOS::Ace::Platform::AcePointerData::ToolType DeviceKindFromTouchType(UIT
 
 #pragma mark - Key event handling
 
-static OHOS::Ace::KeyAction KeyActionChangeFromUIPressPhase(UIPressPhase phase) {
+static Keels::Ace::KeyAction KeyActionChangeFromUIPressPhase(UIPressPhase phase) {
     switch (phase) {
         case UIPressPhaseBegan:
-            return OHOS::Ace::KeyAction::DOWN;
+            return Keels::Ace::KeyAction::DOWN;
         case UIPressPhaseChanged:
         case UIPressPhaseStationary:
         case UIPressPhaseEnded:
         case UIPressPhaseCancelled:
-            return OHOS::Ace::KeyAction::UP;
+            return Keels::Ace::KeyAction::UP;
     }
-    return OHOS::Ace::KeyAction::UNKNOWN;
+    return Keels::Ace::KeyAction::UNKNOWN;
 }
 
 static int32_t GetModifierKeys(UIKeyModifierFlags modifierFlags) {
@@ -449,7 +449,7 @@ static int32_t GetModifierKeys(UIKeyModifierFlags modifierFlags) {
     for (UIPress *press in presses) {
         UIKey *pressKey = press.key;
         UIKeyboardHIDUsage pressKeyCode = [pressKey keyCode];
-        OHOS::Ace::KeyAction keyAction = KeyActionChangeFromUIPressPhase(press.phase);
+        Keels::Ace::KeyAction keyAction = KeyActionChangeFromUIPressPhase(press.phase);
         UIKeyModifierFlags modifierFlags = [pressKey modifierFlags];
         int32_t modifierKeys = GetModifierKeys(modifierFlags);
         int32_t repeatTime = 0;

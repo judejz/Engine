@@ -16,7 +16,7 @@
 
 #include "ge_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 namespace {
@@ -246,4 +246,4 @@ const std::string GEMagnifierShaderFilter::GetDescription() const
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

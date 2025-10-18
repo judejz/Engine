@@ -18,7 +18,7 @@
 
 #include "testing_matrix.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingCamera {
 public:
     TestingCamera() = default;
@@ -51,5 +51,5 @@ public:
 
     virtual void ApplyToMatrix(TestingMatrix& matrix) {}
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_CAMERA_H

@@ -19,7 +19,7 @@
 #include "unified_data_properties.h"
 #include "unified_record.h"
 #include "visibility.h"
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 class API_EXPORT UnifiedData {
 public:
@@ -58,5 +58,5 @@ private:
     std::shared_ptr<UnifiedDataProperties> properties_;
 };
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels
 #endif // UDMF_UNIFIED_DATA_H

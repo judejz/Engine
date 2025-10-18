@@ -19,7 +19,7 @@
 #include <string>
 #include <vector>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct TaskInfo {
     std::string tag_;
@@ -69,6 +69,6 @@ struct FrameInfo {
         return info;
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_LOG_FRAME_INFO_H

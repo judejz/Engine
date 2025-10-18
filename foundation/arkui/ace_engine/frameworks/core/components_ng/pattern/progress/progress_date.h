@@ -22,7 +22,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/base/common_configuration.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum class ProgressType {
     LINEAR = 1,
@@ -110,6 +110,6 @@ public:
     float total_ = 0.0f;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_PROGRESS_PROGRESS_DATE_H

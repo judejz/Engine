@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/grid/grid_layout_info.h"
 #include "core/components_ng/pattern/grid/grid_layout_options.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 GridLayoutOptions GetOptionDemo1();
 const decltype(GridLayoutInfo::gridMatrix_) MATRIX_DEMO_1 = {
     { 0, { { 0, 0 }, { 1, 0 }, { 2, 1 } } },     // 0 | 0 | 1
@@ -243,5 +243,5 @@ const decltype(GridLayoutInfo::gridMatrix_) MATRIX_DEMO_16 = {
     { 9, { { 0, -12 }, { 1, -12 }, { 2, 15 } } },
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

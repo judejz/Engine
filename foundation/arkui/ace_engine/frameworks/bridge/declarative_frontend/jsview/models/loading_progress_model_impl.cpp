@@ -20,11 +20,11 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void LoadingProgressModelImpl::Create()
 {
     RefPtr<LoadingProgressComponent> loadingProgressComponent =
-        AceType::MakeRefPtr<OHOS::Ace::LoadingProgressComponent>();
+        AceType::MakeRefPtr<Keels::Ace::LoadingProgressComponent>();
     ViewStackProcessor::GetInstance()->ClaimElementId(loadingProgressComponent);
     ViewStackProcessor::GetInstance()->Push(loadingProgressComponent);
 }
@@ -35,4 +35,4 @@ void LoadingProgressModelImpl::SetColor(const Color& value)
     auto loadingProgress = AceType::DynamicCast<LoadingProgressComponent>(component);
     loadingProgress->SetProgressColor(value);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

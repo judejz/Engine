@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void NavToolbarPattern::SetToolbarOptions(NavigationToolbarOptions&& opt)
 {
     if (opt == options_) {
@@ -227,4 +227,4 @@ void NavToolbarPattern::OnColorConfigurationUpdate()
     CHECK_NULL_VOID(host);
     UpdateBackgroundStyle(host);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

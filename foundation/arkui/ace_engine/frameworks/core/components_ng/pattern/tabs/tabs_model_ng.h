@@ -28,10 +28,10 @@
 #include "core/components_ng/pattern/tabs/tabs_model.h"
 #include "core/components_ng/pattern/tabs/tabs_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SwiperPaintProperty;
-class ACE_EXPORT TabsModelNG : public OHOS::Ace::TabsModel {
+class ACE_EXPORT TabsModelNG : public Keels::Ace::TabsModel {
 public:
     void Create(BarPosition barPosition, int32_t index, const RefPtr<TabController>& tabController,
         const RefPtr<SwiperController>& swiperController) override;
@@ -106,6 +106,6 @@ private:
     static RefPtr<SwiperPaintProperty> GetSwiperPaintProperty(FrameNode* frameNode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TABS_MODEL_NG_H

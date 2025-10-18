@@ -21,7 +21,7 @@
 #include "core/components_ng/layout/layout_property.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT PluginLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(PluginLayoutProperty, LayoutProperty);
@@ -53,5 +53,5 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(PluginLayoutProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PLUGIN_PLUGIN_LAYOUT_PROPERTY_H

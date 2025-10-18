@@ -17,7 +17,7 @@
 #include "platform/drawing/rs_surface_converter.h"
 #include "rs_surface_ohos.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 sptr<Surface> RSSurfaceConverter::ConvertToOhosSurface(std::shared_ptr<RSSurface> surface)
 {
     if (surface == nullptr) {
@@ -28,4 +28,4 @@ sptr<Surface> RSSurfaceConverter::ConvertToOhosSurface(std::shared_ptr<RSSurface
     auto derivedPtr = std::static_pointer_cast<RSSurfaceOhos>(surface);
     return derivedPtr->GetSurface();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

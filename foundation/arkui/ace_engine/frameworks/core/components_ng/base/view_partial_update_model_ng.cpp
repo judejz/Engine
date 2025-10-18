@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/custom/custom_measure_layout_node.h"
 #include "core/components_ng/pattern/custom/custom_title_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<AceType> ViewPartialUpdateModelNG::CreateNode(NodeInfoPU&& info)
 {
@@ -101,4 +101,4 @@ void ViewPartialUpdateModelNG::FinishUpdate(
     NG::ViewStackProcessor::GetInstance()->FlushRerenderTask();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

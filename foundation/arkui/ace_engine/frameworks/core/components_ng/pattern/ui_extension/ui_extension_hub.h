@@ -22,7 +22,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/pattern/ui_extension/security_ui_extension_proxy.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SecurityUIExtensionProxy;
 class UIExtensionHub : public EventHub {
     DECLARE_ACE_TYPE(UIExtensionHub, EventHub)
@@ -72,5 +72,5 @@ private:
     std::function<void(int32_t, const RefPtr<WantWrap>&)> onTerminatedCallback_;
     std::function<void(const AAFwk::WantParams&)> onReceiveCallback_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_UI_EXTENSION_HUB_H

@@ -21,7 +21,7 @@
 #include "hitrace_meter.h"
 #include "sync_fence_tracker.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 HdiBackend* HdiBackend::GetInstance()
@@ -369,4 +369,4 @@ RosenError HdiBackend::SetHdiBackendDevice(HdiDevice* device)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

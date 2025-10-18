@@ -19,7 +19,7 @@
 #include <set>
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class AceNewPipeEnabledType {
     ACE_NEW_PIPE_DISABLED = 0,
     ACE_NEW_PIPE_ENABLED_FOR_ALL,
@@ -49,5 +49,5 @@ private:
     static inline std::set<std::string> aceNewPipeEnabledList_ {};
     static inline bool InitedAceNewPipeConfig_ = false;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_CPP_ACE_NEWPIPE_JUDJEMENT_H

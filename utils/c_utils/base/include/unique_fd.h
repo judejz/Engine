@@ -27,7 +27,7 @@
 
 #include <unistd.h>
 
-namespace OHOS {
+namespace Keels {
 
 /**
  * @brief Provides the default implementation for a deleter,
@@ -399,5 +399,5 @@ bool operator<(const int& lhs, const UniqueFdAddDeletor<Deleter>& rhs)
 }
 
 using UniqueFd = UniqueFdAddDeletor<DefaultDeleter>;
-} // namespace OHOS
+} // namespace Keels
 #endif

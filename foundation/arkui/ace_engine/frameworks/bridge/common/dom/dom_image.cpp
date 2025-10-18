@@ -21,7 +21,7 @@
 #include "frameworks/bridge/common/utils/utils.h"
 #include "frameworks/core/components/common/properties/decoration.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 const char SVG_THEME_FILL[] = "theme_fill";
@@ -141,4 +141,4 @@ void DOMImage::PrepareSpecializedComponent()
     imageChild_->SetImageFill(GetImageFill());
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

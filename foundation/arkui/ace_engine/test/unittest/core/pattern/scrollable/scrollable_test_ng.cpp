@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/refresh/refresh_pattern.h"
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void ScrollableTestNg::SetUp()
 {
@@ -1823,4 +1823,4 @@ HWTEST_F(ScrollableTestNg, SetEdgeEffect001, TestSize.Level1)
     scrollPn->SetEdgeEffect(EdgeEffect::NONE);
     EXPECT_FALSE(scrollable->IsSpringMotionRunning());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

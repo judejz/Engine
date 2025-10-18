@@ -16,7 +16,7 @@
 #include "unified_data.h"
 #include "logger.h"
 
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 UnifiedData::UnifiedData()
 {
@@ -173,4 +173,4 @@ std::shared_ptr<UnifiedDataProperties> UnifiedData::GetProperties() const
     return properties_;
 }
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels

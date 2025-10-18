@@ -20,13 +20,13 @@
 
 #include "foundation/arkui/interfaces/inner_api/cjffi/native/ffi_remote_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class Context;
 }
 namespace FfiContext {
-using namespace OHOS::AbilityRuntime;
+using namespace Keels::AbilityRuntime;
 
 class CJContext : public FFI::FFIData {
 public:
@@ -41,5 +41,5 @@ private:
 };
 } // namespace FfiContext
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_FRAMEWORKS_CJ_CONTEXT_H

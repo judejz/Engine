@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/grid_container/grid_container_layout_property.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class GridContainerLayoutPattern : public LinearLayoutPattern {
     DECLARE_ACE_TYPE(GridContainerLayoutPattern, LinearLayoutPattern);
@@ -46,6 +46,6 @@ public:
         return LinearLayoutPattern::OnDirtyLayoutWrapperSwap(dirty, changeConfig);
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_CONTAINER_PATTERN_H

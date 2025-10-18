@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/toggle/toggle_model.h"
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/render/paint_property.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct SwitchPaintParagraph {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(SelectedColor, Color);
@@ -116,6 +116,6 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(SwitchPaintProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SWITCH_SWITCH_PAINT_PROPERTY_H

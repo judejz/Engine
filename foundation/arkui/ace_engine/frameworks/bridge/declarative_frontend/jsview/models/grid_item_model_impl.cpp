@@ -23,7 +23,7 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/grid_layout/grid_layout_item_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void GridItemModelImpl::Create(NG::GridItemStyle gridItemStyle)
 {
@@ -106,4 +106,4 @@ void GridItemModelImpl::SetOnSelect(std::function<void(bool)>&& onSelect)
     gridItem->SetOnSelectId(onSelect);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

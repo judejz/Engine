@@ -26,7 +26,7 @@
 
 #include "image_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 #undef LOG_DOMAIN
 #define LOG_DOMAIN LOG_TAG_DOMAIN_ID_IMAGE
@@ -129,5 +129,5 @@ int HWE_ReturnIfNull(const void* pointer, const char* msg)
     return HWE_RET_OK;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif

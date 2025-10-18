@@ -24,7 +24,7 @@
 #include "testing_path_effect.h"
 #include "testing_shader_effect.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingPen {
 public:
     enum class CapStyle {
@@ -72,5 +72,5 @@ public:
         return filter;
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_PEN_H

@@ -62,7 +62,7 @@ constexpr uint32_t OFFSET_2 = 2;
 
 constexpr uint32_t NUM_256 = 256;
 } // namespace
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 void BasicTransformer::ResetParam()
@@ -459,4 +459,4 @@ uint32_t BasicTransformer::FilterProc(const uint32_t subx, const uint32_t suby, 
     return ((lo >> SHIFT_8_BIT) & mask) | (hi & ~mask);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

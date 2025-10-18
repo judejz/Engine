@@ -28,9 +28,9 @@
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 #include "frameworks/core/components_ng/base/view_stack_processor.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 #ifdef GRID_SUPPORTED
 namespace {

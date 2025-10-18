@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT EffectComponentPattern : public Pattern {
     DECLARE_ACE_TYPE(EffectComponentPattern, Pattern);
 
@@ -48,5 +48,5 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(EffectComponentPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_EFFECT_COMPONENT_PATTERN_H

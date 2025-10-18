@@ -18,7 +18,7 @@
 
 #include <cstdint>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class SymbolEffectType {
     NONE = 0,
@@ -46,6 +46,6 @@ enum class FillStyle {
     ITERATIVE,
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_LAYOUT_CONSTANTS_H

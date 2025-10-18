@@ -22,7 +22,7 @@
 #include "surface_buffer.h"
 #include "buffer_queue.h"
 
-namespace OHOS {
+namespace Keels {
 class BufferQueueConsumer : public RefBase {
 public:
     BufferQueueConsumer(sptr<BufferQueue>& bufferQueue);
@@ -85,6 +85,6 @@ private:
     sptr<BufferQueue> bufferQueue_ = nullptr;
     std::string name_ = "not init";
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_SURFACE_INCLUDE_BUFFER_QUEUE_CONSUMER_H

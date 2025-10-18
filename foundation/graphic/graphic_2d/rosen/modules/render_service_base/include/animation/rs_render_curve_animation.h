@@ -20,7 +20,7 @@
 #include "animation/rs_render_property_animation.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSRenderCurveAnimation : public RSRenderPropertyAnimation {
 public:
@@ -60,6 +60,6 @@ private:
     inline static std::shared_ptr<RSInterpolator> linearInterpolator_ { std::make_shared<LinearInterpolator>() };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_RENDER_CURVE_ANIMATION_H

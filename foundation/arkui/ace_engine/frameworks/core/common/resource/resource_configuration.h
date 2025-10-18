@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_RESOURCE_RESOURCE_CONFIGURATION_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_RESOURCE_RESOURCE_CONFIGURATION_H
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct ConfigurationChange {
     bool colorModeUpdate = false;
     bool languageUpdate = false;
@@ -47,6 +47,6 @@ struct ConfigurationChange {
         fontWeightScaleUpdate |= config.fontWeightScaleUpdate;
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif

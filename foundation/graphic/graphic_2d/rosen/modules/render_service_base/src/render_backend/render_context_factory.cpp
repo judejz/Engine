@@ -23,7 +23,7 @@
 #include "ohos/render_context_ohos_vk.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::shared_ptr<RenderContextBase> RenderContextBaseFactory::CreateRenderContext(RenderType renderType)
 {
@@ -47,4 +47,4 @@ std::shared_ptr<RenderContextBase> RenderContextBaseFactory::CreateRenderContext
     return renderContext;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -19,7 +19,7 @@
 #include "common/rs_color.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct RgbPalette {
     RgbPalette() = delete;
@@ -90,5 +90,5 @@ struct RgbPalette {
     };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_COMMON_RS_COLOR_PALETTE_H

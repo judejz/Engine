@@ -15,7 +15,7 @@
 
 #include "hgm_screen_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 HgmScreenInfo& HgmScreenInfo::GetInstance()
@@ -53,4 +53,4 @@ int32_t HgmScreenInfo::InitPanelTypeMap(std::string& panelInfo)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

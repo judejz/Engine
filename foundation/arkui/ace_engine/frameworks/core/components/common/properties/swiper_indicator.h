@@ -19,7 +19,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components/swiper/swiper_indicator_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT SwiperIndicator : public AceType {
     DECLARE_ACE_TYPE(SwiperIndicator, AceType);
@@ -256,6 +256,6 @@ private:
     bool isIndicatorDisabled_ { false };
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_SWIPER_INDICATOR_H

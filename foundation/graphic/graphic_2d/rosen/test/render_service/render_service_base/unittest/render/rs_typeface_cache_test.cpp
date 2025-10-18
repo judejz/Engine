@@ -19,7 +19,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSTypefaceCacheTest : public testing::Test {
@@ -150,4 +150,4 @@ HWTEST_F(RSTypefaceCacheTest, HandleDelayDestroyQueueTest001, TestSize.Level1)
     EXPECT_FALSE(RSTypefaceCache::Instance().typefaceHashCode_.empty());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

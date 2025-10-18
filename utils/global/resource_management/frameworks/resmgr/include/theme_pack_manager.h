@@ -25,7 +25,7 @@
 #include "theme_pack_resource.h"
 #include "theme_pack_config.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 class ThemePackManager {
@@ -187,5 +187,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

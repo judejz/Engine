@@ -20,12 +20,12 @@
 
 #include "window_manager_type.h"
 
-namespace OHOS {
+namespace Keels {
 class IScreenShotCallback {
 public:
     virtual ~IScreenShotCallback() = default;
     virtual void OnScreenShot(const struct WMImageInfo& info) = 0;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WMCLIENT_ISCREEN_SHOT_CALLBACK_H

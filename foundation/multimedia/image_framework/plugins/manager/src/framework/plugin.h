@@ -23,7 +23,7 @@
 #include "plugin_errors.h"
 #include "plugin_export.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 enum class PluginState : int32_t {
     PLUGIN_STATE_UNREGISTER = 0,
@@ -91,6 +91,6 @@ private:
     bool blocked_ = false;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGIN_H

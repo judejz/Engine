@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 struct MockVars {
@@ -84,4 +84,4 @@ HWTEST_F(SystemFontProviderTest, MatchFamily2, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -29,7 +29,7 @@
 #include "core/event/touch_event.h"
 #include "frameworks/core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 constexpr int32_t MENU_SHOW_ANIMATION_DURATION = 250;
 constexpr int32_t MENU_HIDE_ANIMATION_DURATION = 200;
@@ -286,7 +286,7 @@ struct SelectOverlayInfo {
     std::function<bool(const PointF&)> checkIsTouchInHostArea;
     std::function<void()> onHandleIsHidden;
 
-    OHOS::Ace::WeakPtr<FrameNode> callerFrameNode;
+    Keels::Ace::WeakPtr<FrameNode> callerFrameNode;
     std::optional<CallerFrameNodeInfo> callerNodeInfo;
     std::optional<RectF> ancestorViewPort;
 
@@ -324,6 +324,6 @@ struct SelectOverlayInfo {
     const RectF& GetSecondHandlePaintRect();
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SELECT_OVERLAY_PROPERTY_H

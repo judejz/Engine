@@ -41,7 +41,7 @@
 #endif
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<FocusManager> FocusHub::GetFocusManager() const
 {
     auto frameNode = GetFrameNode();
@@ -2485,4 +2485,4 @@ void FocusHub::ToJsonValue(const RefPtr<FocusHub>& hub, std::unique_ptr<JsonValu
     json->PutExtAttr("tabIndex", tabIndex, filter);
     json->PutExtAttr("focusBox", focusBox, filter);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

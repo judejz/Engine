@@ -39,7 +39,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr bool IS_ON = true;
 constexpr bool SKIP_MEASURE = true;
@@ -1873,4 +1873,4 @@ HWTEST_F(ToggleTestNg, ToggleModelTest011, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

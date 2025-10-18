@@ -23,7 +23,7 @@
 #include "core/common/platform_res_register.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT PlatformViewDelegate : public PlatformViewResource {
     DECLARE_ACE_TYPE(PlatformViewDelegate, PlatformViewResource);
 public:
@@ -50,6 +50,6 @@ public:
 
     std::function<void()> onPlatformViewReady_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // PLUGINS_COMPONENT_PLATFORMVIEW_RESOURCE_PLATFORM_VIEW_DELEGATE_H

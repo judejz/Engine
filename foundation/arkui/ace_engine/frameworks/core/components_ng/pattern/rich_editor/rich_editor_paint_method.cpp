@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/text/text_content_modifier.h"
 #include "core/components_ng/pattern/text/text_overlay_modifier.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RichEditorPaintMethod::RichEditorPaintMethod(const WeakPtr<Pattern>& pattern, const ParagraphManager* pManager,
     float baselineOffset, const RefPtr<TextContentModifier>& contentMod, const RefPtr<TextOverlayModifier>& overlayMod)
     : TextPaintMethod(pattern, baselineOffset, contentMod, overlayMod), pManager_(pManager)
@@ -108,4 +108,4 @@ void RichEditorPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
     contentMod->SetClipOffset(paddingOffset);
     contentMod->SetClipSize(frameSize);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

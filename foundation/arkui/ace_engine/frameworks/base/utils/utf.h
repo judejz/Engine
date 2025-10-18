@@ -21,7 +21,7 @@
 #include <utility>
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /*
  * https://en.wikipedia.org/wiki/UTF-8
@@ -146,6 +146,6 @@ inline std::pair<uint16_t, uint16_t> SplitUtf16Pair(uint32_t pair)
     return { pair >> P2_SHIFT, pair & P1_MASK };
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif

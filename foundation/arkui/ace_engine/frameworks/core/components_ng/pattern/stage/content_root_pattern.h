@@ -19,7 +19,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/property/safe_area_insets.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ContentRootPattern : virtual public Pattern {
     DECLARE_ACE_TYPE(ContentRootPattern, Pattern);
 
@@ -41,6 +41,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(ContentRootPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_STAGE_CONTENT_ROOT_H

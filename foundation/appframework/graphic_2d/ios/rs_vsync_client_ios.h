@@ -26,7 +26,7 @@
 #else
 typedef struct objc_object RSVsyncIOS;
 #endif
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSVsyncClientIOS : public RSVsyncClient {
 public:
@@ -40,6 +40,6 @@ private:
     RSVsyncIOS* vsyncIOS_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_ADAPTER_RS_VSYNC_CLIENT_IOS_H

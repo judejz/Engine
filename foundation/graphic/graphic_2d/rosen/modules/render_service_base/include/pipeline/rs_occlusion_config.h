@@ -19,7 +19,7 @@
 #include <string>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSOcclusionConfig {
 public:
@@ -36,5 +36,5 @@ private:
     std::string dividerBar_ = "divider_bar";
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

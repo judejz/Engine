@@ -19,11 +19,11 @@
 #include "pixel_map.h"
 #include "surface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
-std::shared_ptr<OHOS::Media::PixelMap> CreatePixelMapFromSurface(
-    sptr<Surface> surface, const OHOS::Media::Rect& srcRect);
+std::shared_ptr<Keels::Media::PixelMap> CreatePixelMapFromSurface(
+    sptr<Surface> surface, const Keels::Media::Rect& srcRect);
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PIXELMAP_FROM_SURFACE_H

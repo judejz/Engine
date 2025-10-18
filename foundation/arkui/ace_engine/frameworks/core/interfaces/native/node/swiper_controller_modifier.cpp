@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/swiper/swiper_model_ng.h"
 #include "core/interfaces/native/node/view_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 ArkUINodeHandle GetSwiperController(ArkUINodeHandle node)
 {
@@ -55,4 +55,4 @@ const CJUISwiperControllerModifier* GetCJUISwiperControllerModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

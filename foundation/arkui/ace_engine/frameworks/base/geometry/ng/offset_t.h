@@ -24,7 +24,7 @@
 #include "base/geometry/axis.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 template<typename T>
 class OffsetT {
 public:
@@ -173,6 +173,6 @@ private:
 };
 
 using OffsetF = OffsetT<float>;
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_NG_OFFSET_T_H

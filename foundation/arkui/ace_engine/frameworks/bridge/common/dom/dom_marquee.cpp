@@ -23,7 +23,7 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMMarquee::DOMMarquee(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -128,4 +128,4 @@ bool DOMMarquee::AddSpecializedEvent(int32_t pageId, const std::string& event)
 
 void DOMMarquee::PrepareSpecializedComponent() {}
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

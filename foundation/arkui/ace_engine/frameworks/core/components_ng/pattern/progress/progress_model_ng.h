@@ -18,10 +18,10 @@
 
 #include "core/components_ng/pattern/progress/progress_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using ProgressMakeCallback = std::function<RefPtr<FrameNode>(const ProgressConfiguration& config)>;
 
-class ACE_EXPORT ProgressModelNG : public OHOS::Ace::ProgressModel {
+class ACE_EXPORT ProgressModelNG : public Keels::Ace::ProgressModel {
 public:
     void Create(double min, double value, double cachedValue, double max, NG::ProgressType type) override;
     void SetValue(double value) override;
@@ -88,5 +88,5 @@ private:
     static void SetTextDefaultStyle(const RefPtr<FrameNode>& textNode, double value, double maxValue);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PROGRESS_PROGRESS_MODEL_NG_H

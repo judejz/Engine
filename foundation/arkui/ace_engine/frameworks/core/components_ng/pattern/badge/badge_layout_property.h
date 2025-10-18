@@ -23,7 +23,7 @@
 #include "core/components_ng/layout/layout_property.h"
 #include "core/components_v2/inspector/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT BadgeLayoutProperty : public LayoutProperty {
@@ -138,5 +138,5 @@ private:
     bool isDefaultBadgeSize_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_BADGE_BADGE_LAYOUT_PROPERTY_H

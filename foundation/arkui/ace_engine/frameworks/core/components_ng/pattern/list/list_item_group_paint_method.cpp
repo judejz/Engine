@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/list/list_item_group_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ListItemGroupPaintMethod::PaintDivider(PaintWrapper* paintWrapper, RSCanvas& canvas)
 {
     if (!divider_.strokeWidth.IsValid() || divider_.strokeWidth.Unit() == DimensionUnit::PERCENT) {
@@ -101,4 +101,4 @@ CanvasDrawFunction ListItemGroupPaintMethod::GetContentDrawFunction(PaintWrapper
     };
     return paintFunc;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

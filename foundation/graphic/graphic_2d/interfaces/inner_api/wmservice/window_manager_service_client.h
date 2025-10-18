@@ -20,7 +20,7 @@
 
 #include "iwindow_manager_service.h"
 
-namespace OHOS {
+namespace Keels {
 class WindowManagerServiceClient : public RefBase {
 public:
     virtual ~WindowManagerServiceClient() = default;
@@ -29,6 +29,6 @@ public:
     virtual GSError Init() = 0;
     virtual sptr<IWindowManagerService> GetService() const = 0;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WMSERVICE_WINDOW_MANAGER_SERVICE_CLIENT_H

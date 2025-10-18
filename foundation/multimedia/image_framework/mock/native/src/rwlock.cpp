@@ -16,7 +16,7 @@
 #include "rwlock.h"
 #include <cassert>
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 RWLock::RWLock(bool writeFirst) : writeFirst_(writeFirst), writeThreadID_(), lockCount_(0), writeWaitCount_(0) {}
 
@@ -82,4 +82,4 @@ void RWLock::UnLockWrite()
     lockCount_.store(LOCK_STATUS_FREE);
 }
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels

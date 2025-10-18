@@ -42,7 +42,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class CanvasTestNg : public testing::Test {
 public:
@@ -403,4 +403,4 @@ HWTEST_F(CanvasTestNg, CanvasPatternTest008, TestSize.Level1)
     offPattern->offscreenPaintMethod_->FillText("test", 0.0, 0.0, 50);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

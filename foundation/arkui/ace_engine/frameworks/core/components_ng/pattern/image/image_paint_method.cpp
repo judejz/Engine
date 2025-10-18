@@ -29,7 +29,7 @@ constexpr unsigned int BOTTOM_LEFT = 2;
 constexpr unsigned int BOTTOM_RIGHT = 3;
 } // namespace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 void NormalizeRadius(BorderRadiusArray& radius, const SizeF& size)
 {
@@ -167,4 +167,4 @@ void ImagePaintMethod::UpdateOverlayModifier(PaintWrapper* paintWrapper)
     imageOverlayModifier_->SetOffset(offset);
     imageOverlayModifier_->SetIsSelected(selected_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

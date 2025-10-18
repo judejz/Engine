@@ -22,7 +22,7 @@
 #include "nocopyable.h"
 #include "plugin_class_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifDecoder : public AbsImageDecoder, public MultimediaPlugin::PluginClassBase {
 public:
@@ -46,6 +46,6 @@ private:
     int32_t bytesPerPixel_ = 0;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HEIF_DECODER_H

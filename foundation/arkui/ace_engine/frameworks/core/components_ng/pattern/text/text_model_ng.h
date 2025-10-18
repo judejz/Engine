@@ -24,7 +24,7 @@
 #include "core/components/common/properties/text_style.h"
 #include "core/components_ng/pattern/text/text_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT TextModelNG : public TextModel {
 public:
@@ -175,6 +175,6 @@ public:
     static void SetHalfLeading(FrameNode* frameNode, bool halfLeading);
     static bool GetHalfLeading(FrameNode* frameNode);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_TEXT_VIEW_H

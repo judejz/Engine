@@ -30,7 +30,7 @@
 #include "priority_scheme.h"
 #include "singleton.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class PlatformAdp;
 class PluginFw;
@@ -188,6 +188,6 @@ private:
     GstPluginFw& gstPluginFw_;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGIN_SERVER_H

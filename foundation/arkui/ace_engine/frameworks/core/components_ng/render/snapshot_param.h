@@ -19,7 +19,7 @@
 #include <string>
 #include <utility>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 constexpr float DEFAULT_SNAPSHOT_SCALE = 1.f;
 constexpr int32_t DEFAULT_DELAY_TIME = 300;
@@ -49,5 +49,5 @@ struct SnapshotParam {
                std::to_string(options.scale) + ", " + (options.waitUntilRenderFinished ? "true}" : "false}");
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_LINE_PAINTER_H

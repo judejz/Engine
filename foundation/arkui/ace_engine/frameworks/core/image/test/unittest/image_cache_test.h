@@ -20,7 +20,7 @@
 #define protected public
 #include "core/image/sk_image_cache.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const int32_t FILE_SIZE = 15;
 const std::string CACHE_FILE_PATH = "/data/test/resource/imagecache/images";
@@ -41,6 +41,6 @@ const std::string KEY_5 = "key5";
 const std::string KEY_6 = "key6";
 const std::vector<std::string> FILE_KEYS = { KEY_1, KEY_2, KEY_3, KEY_4, KEY_5 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_TEST_UNITTEST_IMAGE_CACHE_TEST_H

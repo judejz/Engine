@@ -34,7 +34,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "frameworks/bridge/declarative_frontend/jsview/models/calendar_model_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<CalendarModel> CalendarModel::instance_ = nullptr;
 std::mutex CalendarModel::mutex_;
 
@@ -56,9 +56,9 @@ CalendarModel* CalendarModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr int32_t CALENDAR_INVALID = -1;
 } // namespace
@@ -638,4 +638,4 @@ void JSCalendar::SetWorkStateStyle(const JSCallbackInfo& info)
     }
     CalendarModel::GetInstance()->SetWorkStateStyle(workStateStyle);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

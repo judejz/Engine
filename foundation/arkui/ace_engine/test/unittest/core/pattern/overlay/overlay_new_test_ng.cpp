@@ -78,7 +78,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string TEXT_TAG = "text";
 const OffsetF MENU_OFFSET(10.0, 10.0);
@@ -1549,4 +1549,4 @@ HWTEST_F(OverlayNewTestNg, MenuNewTest018, TestSize.Level1)
     overlayManager->DeleteMenu(targetId);
     EXPECT_TRUE(overlayManager->menuMap_.empty());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

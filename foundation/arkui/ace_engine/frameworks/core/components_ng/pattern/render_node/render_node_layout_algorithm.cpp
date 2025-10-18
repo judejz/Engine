@@ -18,7 +18,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void RenderNodeLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
     for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
@@ -86,4 +86,4 @@ void RenderNodeLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
         child->Layout();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

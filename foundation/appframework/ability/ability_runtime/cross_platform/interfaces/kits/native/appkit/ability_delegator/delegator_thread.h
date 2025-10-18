@@ -22,7 +22,7 @@
 #include "event_handler.h"
 #include "event_runner.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class DelegatorThread {
 public:
@@ -65,6 +65,6 @@ private:
     std::shared_ptr<EventHandler> handler_;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_ABILITY_RUNTIME_DELEGATOR_THREAD_H

@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT FontChangeObserver : public virtual AceType {
     DECLARE_ACE_TYPE(FontChangeObserver, AceType);
 
@@ -27,6 +27,6 @@ public:
     ~FontChangeObserver() override = default;
     virtual void OnFontChanged() {}
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_FONT_CHANGE_OBSERVER_H

@@ -50,7 +50,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t INDEX_NUM_0 = 0;
 constexpr int32_t INDEX_ERROR_NUM = -1;
@@ -1579,7 +1579,7 @@ HWTEST_F(LayoutWrapperTestNg, LayoutWrapperTest043, TestSize.Level1)
  */
 HWTEST_F(LayoutWrapperTestNg, LayoutWrapperTest044, TestSize.Level1)
 {
-    auto [parent, layoutWrapper] = CreateNodeAndWrapper(OHOS::Ace::V2::PAGE_ETS_TAG, NODE_ID_0);
+    auto [parent, layoutWrapper] = CreateNodeAndWrapper(Keels::Ace::V2::PAGE_ETS_TAG, NODE_ID_0);
     layoutWrapper->AvoidKeyboard();
     string ret = "";
     EXPECT_EQ(ret, "");
@@ -1610,13 +1610,13 @@ HWTEST_F(LayoutWrapperTestNg, LayoutWrapperTest045, TestSize.Level1)
  */
 HWTEST_F(LayoutWrapperTestNg, LayoutWrapperTest046, TestSize.Level1)
 {
-    auto [parent, layoutWrapper] = CreateNodeAndWrapper(OHOS::Ace::V2::FLEX_ETS_TAG, NODE_ID_0);
+    auto [parent, layoutWrapper] = CreateNodeAndWrapper(Keels::Ace::V2::FLEX_ETS_TAG, NODE_ID_0);
 
     /**
      * @tc.steps: step1. call AddNodeFlexLayouts on a frame with parent JS_VIEW_ETS_TAG.
      * @tc.expected:
      */
-    auto [node1, nodeLayoutWrapper1] = CreateNodeAndWrapper(OHOS::Ace::V2::JS_VIEW_ETS_TAG, NODE_ID_1);
+    auto [node1, nodeLayoutWrapper1] = CreateNodeAndWrapper(Keels::Ace::V2::JS_VIEW_ETS_TAG, NODE_ID_1);
     node1->MountToParent(parent);
 
     auto [child, childWrapper] = CreateNodeAndWrapper(FIRST_CHILD_FRAME_NODE, NODE_ID_2);
@@ -1630,7 +1630,7 @@ HWTEST_F(LayoutWrapperTestNg, LayoutWrapperTest046, TestSize.Level1)
      */
     auto [child2, childWrapper2] = CreateNodeAndWrapper(FIRST_CHILD_FRAME_NODE, NODE_ID_3);
     child2->MountToParent(child);
-    node1->tag_ = OHOS::Ace::V2::COMMON_VIEW_ETS_TAG;
+    node1->tag_ = Keels::Ace::V2::COMMON_VIEW_ETS_TAG;
     childWrapper->AddNodeFlexLayouts();
     EXPECT_EQ(child2->GetFlexLayouts(), 0);
 
@@ -1713,13 +1713,13 @@ HWTEST_F(LayoutWrapperTestNg, LayoutWrapperTest050, TestSize.Level1)
  */
 HWTEST_F(LayoutWrapperTestNg, LayoutWrapperTest051, TestSize.Level1)
 {
-    auto [parent, layoutWrapper] = CreateNodeAndWrapper(OHOS::Ace::V2::FLEX_ETS_TAG, NODE_ID_0);
+    auto [parent, layoutWrapper] = CreateNodeAndWrapper(Keels::Ace::V2::FLEX_ETS_TAG, NODE_ID_0);
 
     /**
      * @tc.steps: step1. call AddNodeFlexLayouts on a frame with parent JS_VIEW_ETS_TAG.
      * @tc.expected:
      */
-    auto [node1, nodeLayoutWrapper1] = CreateNodeAndWrapper(OHOS::Ace::V2::JS_VIEW_ETS_TAG, NODE_ID_1);
+    auto [node1, nodeLayoutWrapper1] = CreateNodeAndWrapper(Keels::Ace::V2::JS_VIEW_ETS_TAG, NODE_ID_1);
     node1->MountToParent(parent);
 
     auto [child, childWrapper] = CreateNodeAndWrapper(FIRST_CHILD_FRAME_NODE, NODE_ID_2);
@@ -1733,7 +1733,7 @@ HWTEST_F(LayoutWrapperTestNg, LayoutWrapperTest051, TestSize.Level1)
      */
     auto [child2, childWrapper2] = CreateNodeAndWrapper(FIRST_CHILD_FRAME_NODE, NODE_ID_3);
     child2->MountToParent(child);
-    node1->tag_ = OHOS::Ace::V2::COMMON_VIEW_ETS_TAG;
+    node1->tag_ = Keels::Ace::V2::COMMON_VIEW_ETS_TAG;
     childWrapper->AddNodeFlexLayouts();
     EXPECT_EQ(child2->GetFlexLayouts(), 0);
 
@@ -1745,4 +1745,4 @@ HWTEST_F(LayoutWrapperTestNg, LayoutWrapperTest051, TestSize.Level1)
     childWrapper->AddNodeFlexLayouts();
     EXPECT_EQ(child->GetFlexLayouts(), 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

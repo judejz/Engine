@@ -22,7 +22,7 @@
 #include "frameworks/core/animation/page_transition_common.h"
 #include "frameworks/core/components_ng/property/transition_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using PageTransitionEventFunc = std::function<void(RouteType, const float&)>;
 
 class ACE_FORCE_EXPORT PageTransitionModel {
@@ -44,6 +44,6 @@ private:
     static std::unique_ptr<PageTransitionModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_STAGE_PAGE_TRANSITION_MODEL_H

@@ -23,11 +23,11 @@
 #include "bridge/common/utils/utils.h"
 #include "core/components/common/properties/text_style_parser.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 namespace {
 const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
@@ -72,7 +72,7 @@ bool HoursWestIsValid_(int32_t hoursWest)
 }
 } // namespace
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 VectorNativeTextShadow FFICJCreateVectorNativeTextShadow(int64_t size)

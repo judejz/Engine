@@ -21,7 +21,7 @@
 #include "pixel_map.h"
 #include "render/rs_pixel_map_util.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 
 void DrawingCanvasUtils::DrawPixelMapRect(Drawing::Canvas* canvas, std::shared_ptr<Media::PixelMap> pixelMap,

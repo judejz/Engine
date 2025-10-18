@@ -20,7 +20,7 @@
 #include "platform/common/rs_system_properties.h"
 #include "src/core/SkOpts.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSKawaseBlurShaderFilter::RSKawaseBlurShaderFilter(int radius) : radius_(radius)
 {
@@ -43,4 +43,4 @@ void RSKawaseBlurShaderFilter::GenerateGEVisualEffect(
     visualEffectContainer->AddToChainedFilter(kawaseFilter);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

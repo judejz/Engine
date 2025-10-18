@@ -27,7 +27,7 @@
 #include "core/components_ng/gestures/base_gesture_event.h"
 #include "core/event/ace_events.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class UINode;
 class NGGestureRecognizer;
@@ -87,6 +87,6 @@ private:
     std::set<int32_t> path_;
     SourceType sourceType_ = SourceType::TOUCH;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_TARGET_COMPONENT_H

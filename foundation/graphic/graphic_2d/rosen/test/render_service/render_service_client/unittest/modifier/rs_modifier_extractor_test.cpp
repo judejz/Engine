@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr uint32_t SIZE_RSCOLOR = 255;
 class RSModifierExtractorTest : public testing::Test {
 public:
@@ -314,4 +314,4 @@ HWTEST_F(RSModifierExtractorTest, GetIlluminatedType001, TestSize.Level1)
     int illuminatedType = extractor->GetIlluminatedType();
     EXPECT_TRUE(illuminatedType == 0);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

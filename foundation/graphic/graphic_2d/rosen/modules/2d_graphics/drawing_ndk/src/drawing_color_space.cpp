@@ -16,7 +16,7 @@
 #include "drawing_color_space.h"
 #include "effect/color_space.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 

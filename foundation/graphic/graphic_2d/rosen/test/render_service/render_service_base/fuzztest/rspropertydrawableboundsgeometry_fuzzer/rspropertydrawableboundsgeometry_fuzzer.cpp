@@ -33,7 +33,7 @@
 #include "property/rs_properties.h"
 #include "property/rs_property_drawable_bounds_geometry.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace Drawing;
 
@@ -198,7 +198,7 @@ bool DoRSShadowDrawable(const uint8_t* data, size_t size)
     int t = GetData<int>();
     int r = GetData<int>();
     int b = GetData<int>();
-    OHOS::Rosen::Drawing::RectI deviceClipBounds(l, t, r, b);
+    Keels::Rosen::Drawing::RectI deviceClipBounds(l, t, r, b);
     Path skPath;
     Matrix matrix;
     int32_t width = GetData<int32_t>();
@@ -633,35 +633,35 @@ bool DoRSBlendFastRestoreDrawable(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoDraw(data, size);
-    OHOS::Rosen::DoGenerate(data, size);
-    OHOS::Rosen::DoRSBorderDRRectDrawable(data, size);
-    OHOS::Rosen::DoRSBorderFourLineDrawable(data, size);
-    OHOS::Rosen::DoRSShadowDrawable(data, size);
-    OHOS::Rosen::DoRSDynamicLightUpDrawable(data, size);
-    OHOS::Rosen::DoRSBinarizationDrawable(data, size);
-    OHOS::Rosen::DoRSLightUpEffectDrawable(data, size);
-    OHOS::Rosen::DoRSDynamicDimDrawable(data, size);
-    OHOS::Rosen::DoRSBackgroundFilterDrawable(data, size);
-    OHOS::Rosen::DoRSForegroundFilterDrawable(data, size);
-    OHOS::Rosen::DoRSEffectDataGenerateDrawable(data, size);
-    OHOS::Rosen::DoRSEffectDataApplyDrawable(data, size);
-    OHOS::Rosen::DoRSForegroundColorDrawable(data, size);
-    OHOS::Rosen::DoRSParticleDrawable(data, size);
-    OHOS::Rosen::DoRSPixelStretchDrawable(data, size);
-    OHOS::Rosen::DoRSBackgroundDrawable(data, size);
-    OHOS::Rosen::DoRSBackgroundColorDrawable(data, size);
-    OHOS::Rosen::DoRSBackgroundShaderDrawable(data, size);
-    OHOS::Rosen::DoRSBackgroundImageDrawable(data, size);
-    OHOS::Rosen::DoRSBlendSaveLayerDrawable(data, size);
-    OHOS::Rosen::DoRSBlendFastDrawable(data, size);
-    OHOS::Rosen::DoRSBlendSaveLayerRestoreDrawable(data, size);
-    OHOS::Rosen::DoRSBlendFastRestoreDrawable(data, size);
+    Keels::Rosen::DoDraw(data, size);
+    Keels::Rosen::DoGenerate(data, size);
+    Keels::Rosen::DoRSBorderDRRectDrawable(data, size);
+    Keels::Rosen::DoRSBorderFourLineDrawable(data, size);
+    Keels::Rosen::DoRSShadowDrawable(data, size);
+    Keels::Rosen::DoRSDynamicLightUpDrawable(data, size);
+    Keels::Rosen::DoRSBinarizationDrawable(data, size);
+    Keels::Rosen::DoRSLightUpEffectDrawable(data, size);
+    Keels::Rosen::DoRSDynamicDimDrawable(data, size);
+    Keels::Rosen::DoRSBackgroundFilterDrawable(data, size);
+    Keels::Rosen::DoRSForegroundFilterDrawable(data, size);
+    Keels::Rosen::DoRSEffectDataGenerateDrawable(data, size);
+    Keels::Rosen::DoRSEffectDataApplyDrawable(data, size);
+    Keels::Rosen::DoRSForegroundColorDrawable(data, size);
+    Keels::Rosen::DoRSParticleDrawable(data, size);
+    Keels::Rosen::DoRSPixelStretchDrawable(data, size);
+    Keels::Rosen::DoRSBackgroundDrawable(data, size);
+    Keels::Rosen::DoRSBackgroundColorDrawable(data, size);
+    Keels::Rosen::DoRSBackgroundShaderDrawable(data, size);
+    Keels::Rosen::DoRSBackgroundImageDrawable(data, size);
+    Keels::Rosen::DoRSBlendSaveLayerDrawable(data, size);
+    Keels::Rosen::DoRSBlendFastDrawable(data, size);
+    Keels::Rosen::DoRSBlendSaveLayerRestoreDrawable(data, size);
+    Keels::Rosen::DoRSBlendFastRestoreDrawable(data, size);
     return 0;
 }

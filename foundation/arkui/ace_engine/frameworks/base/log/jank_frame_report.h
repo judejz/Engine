@@ -21,7 +21,7 @@
 #include <string>
 #include <vector>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using JankFrameFlag = uint32_t;
 
 inline constexpr JankFrameFlag JANK_IDLE = 0;
@@ -63,6 +63,6 @@ private:
     int64_t animatorEndTime_;
     double jsAnimationDelayJank_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_JANK_FRAME_REPORT_H

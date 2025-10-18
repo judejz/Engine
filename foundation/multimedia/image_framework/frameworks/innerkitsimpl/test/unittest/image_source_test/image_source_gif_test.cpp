@@ -33,10 +33,10 @@
 #define LOG_TAG "ImageSourceGifTest"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImageSourceUtil;
+using namespace Keels::Media;
+using namespace Keels::ImageSourceUtil;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 class ImageSourceGifTest : public testing::Test {
 public:
@@ -190,4 +190,4 @@ HWTEST_F(ImageSourceGifTest, GifImageDecode005, TestSize.Level3)
     EXPECT_EQ(19, blue);
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

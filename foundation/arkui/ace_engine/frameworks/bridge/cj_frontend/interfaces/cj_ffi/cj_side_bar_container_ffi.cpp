@@ -24,8 +24,8 @@
 #include "core/components_ng/pattern/side_bar/side_bar_container_model.h"
 #endif
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 #ifdef SIDEBAR_SUPPORTED
 namespace {

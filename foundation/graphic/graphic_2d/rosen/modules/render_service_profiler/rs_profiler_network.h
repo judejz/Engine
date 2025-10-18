@@ -22,7 +22,7 @@
 #include <vector>
 #include <unordered_set>
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class Packet;
 class Socket;
@@ -83,6 +83,6 @@ private:
     static std::queue<std::vector<char>> outgoing_;
 };
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // RS_PROFILER_NETWORK_H

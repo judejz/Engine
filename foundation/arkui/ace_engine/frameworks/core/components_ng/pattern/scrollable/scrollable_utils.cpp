@@ -17,7 +17,7 @@
 #include "core/components_ng/syntax/for_each_base_node.h"
 #include "core/components_ng/syntax/lazy_for_each_node.h"
 #include "core/pipeline_ng/pipeline_context.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 std::vector<RefPtr<ForEachBaseNode>> GetForEachNodes(RefPtr<FrameNode>& host)
 {
@@ -150,4 +150,4 @@ void ScrollableUtils::RecycleItemsOutOfBoundary(
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -28,7 +28,7 @@
 #include <deque>
 #include <mutex>
 
-namespace OHOS {
+namespace Keels {
 
 /**
  * @brief Provides an abstract class for thread-safe queues.
@@ -167,5 +167,5 @@ protected:
     }
 };
 
-} // namespace OHOS
+} // namespace Keels
 #endif

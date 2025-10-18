@@ -17,7 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_CLOCK_TEXT_CLOCK_LAYOUT_ALGORITHM_H
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT TextClockLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(TextClockLayoutAlgorithm, BoxLayoutAlgorithm);
 
@@ -30,6 +30,6 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(TextClockLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_CLOCK_TEXT_CLOCK_LAYOUT_ALGORITHM_H

@@ -62,7 +62,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct TestProperty {
     std::optional<std::string> src;
     std::optional<double> progressRate;
@@ -1920,4 +1920,4 @@ HWTEST_F(VideoTestAddNg, OnPlayerStatusTest021, TestSize.Level1)
     pattern21->OnPlayerStatus(PlaybackStatus::STOPPED);
     EXPECT_EQ(stopCheck, VIDEO_STOP_EVENT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

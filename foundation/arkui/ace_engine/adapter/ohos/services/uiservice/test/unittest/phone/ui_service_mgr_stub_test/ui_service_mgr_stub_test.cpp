@@ -21,7 +21,7 @@
 
 #include "ui_service_mgr_proxy.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 using namespace testing::ext;
 class UIServiceMgrStubTest : public testing::Test {
@@ -308,4 +308,4 @@ HWTEST_F(UIServiceMgrStubTest, UIServiceMgrStubTest_ReturnRequest_0100, TestSize
     GTEST_LOG_(INFO) << "UIServiceMgrStubTest_ReturnRequest_0100 end";
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

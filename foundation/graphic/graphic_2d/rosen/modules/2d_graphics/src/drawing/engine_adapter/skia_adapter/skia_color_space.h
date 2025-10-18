@@ -20,7 +20,7 @@
 
 #include "impl_interface/color_space_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API SkiaColorSpace : public ColorSpaceImpl {
@@ -51,5 +51,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

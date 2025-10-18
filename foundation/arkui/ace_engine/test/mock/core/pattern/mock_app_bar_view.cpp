@@ -14,7 +14,7 @@
  */
 #include "core/components_ng/pattern/app_bar/app_bar_view.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 ACE_WEAK_SYM RefPtr<FrameNode> AppBarView::Create(const RefPtr<FrameNode>& stage)
 {
     return nullptr;
@@ -29,4 +29,4 @@ ACE_WEAK_SYM std::optional<RectF> AppBarView::GetAppBarRect()
 {
     return RectF();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

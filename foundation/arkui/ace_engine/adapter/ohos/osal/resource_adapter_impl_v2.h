@@ -24,7 +24,7 @@
 #include "base/utils/device_config.h"
 #include "core/components/theme/resource_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ResourceAdapterImplV2 : public ResourceAdapter {
     DECLARE_ACE_TYPE(ResourceAdapterImplV2, ResourceAdapter);
 
@@ -101,6 +101,6 @@ private:
     std::mutex updateResConfigMutex_;
     ACE_DISALLOW_COPY_AND_MOVE(ResourceAdapterImplV2);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif

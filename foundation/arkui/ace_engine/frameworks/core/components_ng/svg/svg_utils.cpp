@@ -15,7 +15,7 @@
 
 #include "core/components_ng/svg/svg_ulils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void SvgUtils::CalculateSvgConentSize(
     Size& svgContentSize, const Size& svgContainerSize, const Size& svgSize, const Rect& viewBox)
@@ -43,4 +43,4 @@ void SvgUtils::CalculateSvgConentSize(
     svgContentSize.SetWidth(svgSize.Width());
     svgContentSize.SetHeight(svgSize.Height());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

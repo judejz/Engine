@@ -19,7 +19,7 @@
 #include "core/components_ng/gestures/recognizers/pan_recognizer.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<NGGestureRecognizer> PanGesture::CreateRecognizer()
 {
@@ -117,4 +117,4 @@ int32_t PanGesture::Deserialize(const char* buff)
     return SizeofMe();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

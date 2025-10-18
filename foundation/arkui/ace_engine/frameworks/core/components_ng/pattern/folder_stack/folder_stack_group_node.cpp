@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/folder_stack/hover_stack_node.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<FolderStackGroupNode> FolderStackGroupNode::GetOrCreateGroupNode(
     const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
 {
@@ -53,4 +53,4 @@ void FolderStackGroupNode::AddChildToGroup(const RefPtr<UINode>& child, int32_t 
         controlPartsStackNode->AddChild(child);
     };
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

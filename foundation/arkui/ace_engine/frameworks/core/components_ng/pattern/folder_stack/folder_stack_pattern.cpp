@@ -34,7 +34,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t ANIMATION_TIME = 400;
 constexpr int32_t DELAY_TIME = 300;
@@ -300,4 +300,4 @@ void FolderStackPattern::UpdateChildAlignment()
         hoverLayoutProperty->UpdateAlignment(align);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

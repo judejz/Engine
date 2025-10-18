@@ -19,7 +19,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/pattern/calendar/calendar_data.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class CalendarControllerModel {
 public:
     static CalendarControllerModel* GetInstance();
@@ -33,6 +33,6 @@ private:
     static std::unique_ptr<CalendarControllerModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CALENDAR_CALENDAR_CONTROLLER_MODEL_H

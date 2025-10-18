@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/toggle/toggle_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ToggleConfiguration : public CommonConfiguration {
 public:
@@ -27,7 +27,7 @@ public:
     bool isOn_;
 };
 using SwitchMakeCallback = std::function<RefPtr<FrameNode>(const ToggleConfiguration& toggleConfiguration)>;
-class ACE_EXPORT ToggleModelNG : public OHOS::Ace::ToggleModel {
+class ACE_EXPORT ToggleModelNG : public Keels::Ace::ToggleModel {
 public:
     void Create(ToggleType toggleType, bool isOn) override;
     void SetSelectedColor(const std::optional<Color>& selectedColor) override;
@@ -84,6 +84,6 @@ private:
     static void ReplaceAllChild(const RefPtr<FrameNode>& oldFrameNode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TOGGLE_TOGGLE_MODEL_NG_H

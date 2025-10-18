@@ -18,7 +18,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/pipeline/base/constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const std::vector<WordBreak> WORD_BREAK_TYPES = { WordBreak::NORMAL, WordBreak::BREAK_ALL, WordBreak::BREAK_WORD,
     WordBreak::HYPHENATION };
 const std::vector<LineBreakStrategy> LINE_BREAK_STRATEGY_TYPES = { LineBreakStrategy::GREEDY,
@@ -123,4 +123,4 @@ std::string TextStyle::ToString() const
     return jsonValue->ToString();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

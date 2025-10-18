@@ -23,7 +23,7 @@
 #include "core/common/asset_mapping.h"
 #include "jni_environment.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PackAssetProvider {
 public:
     PackAssetProvider(JNIEnv* env, jobject assetManager, std::string dir);
@@ -60,5 +60,5 @@ private:
     const std::string dir_;
     AAssetManager* manager_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_PACK_ASSET_PROVIDER_H

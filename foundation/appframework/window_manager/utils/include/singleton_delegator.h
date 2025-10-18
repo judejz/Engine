@@ -20,7 +20,7 @@
 
 #define MOCKABLE virtual
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 template<class T>
 class SingletonDelegator {
@@ -50,6 +50,6 @@ private:
     std::string nameT;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_WM_INCLUDE_SINGLETON_DELEGATOR_H

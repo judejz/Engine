@@ -21,7 +21,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr Dimension PANEL_CLOSE_ICON_WIDTH = 24.0_vp;
 constexpr Dimension PANEL_CLOSE_ICON_Height = 24.0_vp;
@@ -96,6 +96,6 @@ private:
     Dimension closeIconHeight_;
     Dimension closeIconRadius_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CLOSE_ICON_CLOSE_ICON_THEME_H

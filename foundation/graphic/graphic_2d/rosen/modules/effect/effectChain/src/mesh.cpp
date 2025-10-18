@@ -15,7 +15,7 @@
 
 #include "mesh.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 Mesh::Mesh()
 {
@@ -54,4 +54,4 @@ void Mesh::Delete()
     glDeleteBuffers(1, &EBO_);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

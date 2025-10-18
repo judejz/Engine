@@ -20,7 +20,7 @@
 
 #include "rs_window_animation_finished_callback_stub.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSWindowAnimationFinishedCallback : public RSWindowAnimationFinishedCallbackStub {
 public:
@@ -33,6 +33,6 @@ private:
     std::function<void(void)> callback_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // WINDOW_ANIMATION_RS_WINDOW_ANIMATION_FINISHED_CALLBACK_H

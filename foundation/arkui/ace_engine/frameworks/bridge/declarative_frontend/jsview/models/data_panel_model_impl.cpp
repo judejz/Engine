@@ -19,7 +19,7 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/data_panel/data_panel_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 constexpr size_t MAX_COUNT = 9;
 void DataPanelModelImpl::Create(const std::vector<double>& values, double max, int32_t type)
@@ -74,4 +74,4 @@ void DataPanelModelImpl::SetEffect(bool isCloseEffect)
     dataPanelComponent->SetEffects(!isCloseEffect);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

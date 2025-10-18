@@ -21,7 +21,7 @@
 #include "core/components/theme/theme_constants_defines.h"
 #include "core/components/theme/theme_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class DataPanelTheme : public virtual Theme {
     DECLARE_ACE_TYPE(DataPanelTheme, Theme);
@@ -166,6 +166,6 @@ private:
     Dimension trackShadowOffsetY_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DATA_PANEL_DATA_PANEL_THEME_H

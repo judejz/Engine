@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/text/text_accessibility_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RichEditorAccessibilityProperty : public TextAccessibilityProperty {
     DECLARE_ACE_TYPE(RichEditorAccessibilityProperty, TextAccessibilityProperty);
 
@@ -31,6 +31,6 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(RichEditorAccessibilityProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/text/span_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr TextCase DEFAULT_TEXT_CASE = TextCase::NORMAL;
 constexpr FontWeight DEFAULT_FONT_WEIGHT = FontWeight::NORMAL;
 constexpr Ace::FontStyle DEFAULT_FONT_STYLE_VALUE = Ace::FontStyle::NORMAL;
@@ -234,4 +234,4 @@ ArkUISpanModifierAPI GetSpanModifier()
 
     return modifier;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

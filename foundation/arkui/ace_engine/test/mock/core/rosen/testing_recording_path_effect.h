@@ -17,7 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_RECORDING_PATH_EFFECT_H
 
 #include "testing_path_effect.h"
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingRecordingPathEffect {
 public:
     TestingRecordingPathEffect() = default;
@@ -32,5 +32,5 @@ public:
         return std::make_shared<TestingPathEffect>();
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_RECORDING_PATH_EFFECT_H

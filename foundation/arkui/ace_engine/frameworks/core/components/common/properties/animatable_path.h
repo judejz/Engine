@@ -20,7 +20,7 @@
 #include "core/animation/curve_animation.h"
 #include "core/components/common/properties/animation_option.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using RenderNodeAnimationCallback = std::function<void()>;
 
@@ -70,6 +70,6 @@ private:
     RenderNodeAnimationCallback animationCallback_ = nullptr;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PROPERTIES_ANIMATABLE_PATH_H

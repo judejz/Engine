@@ -16,7 +16,7 @@
 #ifndef PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_ERROR_H
 #define PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_ERROR_H
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 enum heif_error {
     heif_error_ok = 0,
@@ -43,6 +43,6 @@ enum heif_error {
     heif_invalid_mirror_direction = 21,
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_ERROR_H

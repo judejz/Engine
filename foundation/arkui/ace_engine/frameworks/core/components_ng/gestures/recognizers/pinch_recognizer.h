@@ -22,7 +22,7 @@
 
 #include "core/components_ng/gestures/recognizers/multi_fingers_recognizer.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class PinchRecognizer : public MultiFingersRecognizer {
     DECLARE_ACE_TYPE(PinchRecognizer, MultiFingersRecognizer);
@@ -71,6 +71,6 @@ private:
     AxisEvent lastAxisEvent_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_RECOGNIZERS_PINCH_RECOGNIZER_H

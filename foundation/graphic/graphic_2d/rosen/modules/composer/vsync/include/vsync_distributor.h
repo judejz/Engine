@@ -33,7 +33,7 @@
 #include "dvsync.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class VSyncDistributor;
 struct ConnectionInfo {
@@ -197,6 +197,6 @@ private:
     std::atomic<bool> hasVsync_ = false;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

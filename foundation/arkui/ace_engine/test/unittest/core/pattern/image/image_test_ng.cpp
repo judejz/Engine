@@ -15,7 +15,7 @@
 
 #include "image_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1656,14 +1656,14 @@ HWTEST_F(ImageTestNg, MeasureContent001, TestSize.Level1)
     ASSERT_NE(imageLayoutProperty, nullptr);
     LayoutWrapperNode layoutWrapper(nullptr, nullptr, imageLayoutProperty);
 
-    std::vector<RefPtr<OHOS::Ace::NG::ImageLoadingContext>> loadingCtx = { nullptr,
+    std::vector<RefPtr<Keels::Ace::NG::ImageLoadingContext>> loadingCtx = { nullptr,
         AceType::MakeRefPtr<ImageLoadingContext>(
             ImageSourceInfo(IMAGE_SRC_URL, IMAGE_SOURCEINFO_WIDTH, IMAGE_SOURCEINFO_HEIGHT),
             LoadNotifier(nullptr, nullptr, nullptr)),
         AceType::MakeRefPtr<ImageLoadingContext>(
             ImageSourceInfo(IMAGE_SRC_URL, Dimension(-1), Dimension(-1)), LoadNotifier(nullptr, nullptr, nullptr)) };
 
-    std::vector<RefPtr<OHOS::Ace::NG::ImageLoadingContext>> altloadingCtx = { nullptr,
+    std::vector<RefPtr<Keels::Ace::NG::ImageLoadingContext>> altloadingCtx = { nullptr,
         AceType::MakeRefPtr<ImageLoadingContext>(
             ImageSourceInfo(ALT_SRC_URL, ALT_SOURCEINFO_WIDTH, ALT_SOURCEINFO_HEIGHT),
             LoadNotifier(nullptr, nullptr, nullptr)),
@@ -1938,4 +1938,4 @@ HWTEST_F(ImageTestNg, ImageModifierTest001, TestSize.Level1)
     imageModifier.UpdatePaintConfig(1);
     imageModifier.UpdatePaintConfig(2);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

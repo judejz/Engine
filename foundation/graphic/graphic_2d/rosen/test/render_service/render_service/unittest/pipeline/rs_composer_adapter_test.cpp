@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSComposerAdapterTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -445,7 +445,7 @@ HWTEST_F(RSComposerAdapterTest, CreateLayer, Function | SmallTest | Level2)
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     int64_t timestamp = 0;
     Rect damage;
-    sptr<OHOS::SurfaceBuffer> buffer = new SurfaceBufferImpl(0);
+    sptr<Keels::SurfaceBuffer> buffer = new SurfaceBufferImpl(0);
     std::static_pointer_cast<DrawableV2::RSDisplayRenderNodeDrawable>(node->GetRenderDrawable())
         ->GetRSSurfaceHandlerOnDraw()
         ->SetBuffer(buffer, acquireFence, damage, timestamp);
@@ -533,4 +533,4 @@ HWTEST_F(RSComposerAdapterTest, OnPrepareComplete, Function | SmallTest | Level2
     sptr<Surface> sProducer = Surface::CreateSurfaceAsProducer(producer);
     composerAdapter_->OnPrepareComplete(sProducer, para, nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

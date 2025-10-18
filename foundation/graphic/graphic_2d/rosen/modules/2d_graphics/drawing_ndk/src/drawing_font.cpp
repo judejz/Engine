@@ -20,7 +20,7 @@
 #include "drawing_canvas_utils.h"
 #include "text/font.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 

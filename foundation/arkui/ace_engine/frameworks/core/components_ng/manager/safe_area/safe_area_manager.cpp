@@ -21,7 +21,7 @@
 #include "core/components_ng/property/safe_area_insets.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 SafeAreaInsets GenerateCutOutAreaWithRoot(const SafeAreaInsets& safeArea, NG::OptionalSize<uint32_t> rootSize)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
@@ -298,4 +298,4 @@ bool SafeAreaManager::CheckPageNeedAvoidKeyboard(const RefPtr<FrameNode>& frameN
     CHECK_NULL_RETURN(overlay, true);
     return overlay->CheckPageNeedAvoidKeyboard();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

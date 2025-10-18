@@ -18,7 +18,7 @@
 #include "base/log/log.h"
 #include "core/components/common/layout/grid_system_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /* set offset by grid column number */
 void GridColumnInfo::Builder::SetOffset(int32_t offset, GridSizeType type)
@@ -102,4 +102,4 @@ Dimension GridColumnInfo::GetOffset() const
     return Dimension(offsetVp, DimensionUnit::PX);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

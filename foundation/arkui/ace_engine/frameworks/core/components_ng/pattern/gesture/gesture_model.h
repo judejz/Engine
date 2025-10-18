@@ -23,7 +23,7 @@
 #include "core/gestures/gesture_processor.h"
 #include "frameworks/base/memory/referenced.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class GestureEventAction { ACTION, START, UPDATE, END, CANCEL };
 class GestureModel {
 public:
@@ -138,5 +138,5 @@ private:
     static std::unique_ptr<TimeoutGestureModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_GESTURE_GESTURE_MODEL_H

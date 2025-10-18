@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/shape/shape_layout_algorithm.h"
 #include "core/components_ng/pattern/shape/shape_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PolygonPattern : public ShapePattern {
     DECLARE_ACE_TYPE(PolygonPattern, ShapePattern);
 
@@ -51,6 +51,6 @@ private:
     bool isPolygon_ {};
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_POLYGON_PATTERN_H

@@ -20,7 +20,7 @@
 
 #include "convert.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 TextRect::TextRect(Drawing::RectF rec, TextDirection dir)
 {
@@ -171,4 +171,4 @@ double Typography::GetLineWidth(int lineNumber)
 }
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

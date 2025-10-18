@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PanRecognizerTestNg : public GesturesCommonTestNg {
 public:
     static void SetUpTestSuite();
@@ -1984,4 +1984,4 @@ HWTEST_F(PanRecognizerTestNg, PanRecognizerHandleTouchUpEvent005, TestSize.Level
     panRecognizerPtr->HandleTouchUpEvent(axisEvent);
     EXPECT_EQ(panRecognizerPtr->refereeState_, RefereeState::FAIL);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -15,7 +15,7 @@
 
 #include "text_input_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1810,4 +1810,4 @@ HWTEST_F(TextFieldUXTest, TextInputLineBreakStrategy001, TestSize.Level1)
     frameNode_->MarkModifyDone();
     EXPECT_EQ(layoutProperty_->GetLineBreakStrategy(), LineBreakStrategy::BALANCED);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

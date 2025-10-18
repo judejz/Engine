@@ -18,7 +18,7 @@
 
 #include "algo_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class VerticalBlurFilter : public AlgoFilter {
 public:
@@ -44,5 +44,5 @@ private:
     float offset_[RADIUS] = { DEFAULT_OFFSET_ONE, DEFAULT_OFFSET_TWO, DEFAULT_OFFSET_THREE };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // VERTICAL_BLUR_FILTER_H

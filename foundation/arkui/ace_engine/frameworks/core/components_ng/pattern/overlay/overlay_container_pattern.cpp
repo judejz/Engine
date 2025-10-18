@@ -18,7 +18,7 @@
 #include "core/components/container_modal/container_modal_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void OverlayContainerPattern::BeforeCreateLayoutWrapper()
 {
     auto pipeline = PipelineContext::GetCurrentContext();
@@ -44,4 +44,4 @@ void OverlayContainerPattern::BeforeCreateLayoutWrapper()
         props->UpdateSafeAreaInsets(inset);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -16,7 +16,7 @@
 #ifndef PLUGIN_SERVICE_H
 #define PLUGIN_SERVICE_H
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 constexpr uint8_t SUBID_BIT_NUM = 12;
 constexpr uint16_t INVALID_IID = 0xFFFF;
@@ -46,7 +46,7 @@ inline uint16_t GetInterfaceId()
 {
     return INVALID_IID;
 }
-#define GET_INTERFACE_ID OHOS::MultimediaPlugin::GetInterfaceId
+#define GET_INTERFACE_ID Keels::MultimediaPlugin::GetInterfaceId
 #define DECLARE_INTERFACE(Type, ID)          \
     template<>                               \
     inline uint16_t GET_INTERFACE_ID<Type>() \
@@ -54,6 +54,6 @@ inline uint16_t GetInterfaceId()
         return ID;                           \
     }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGIN_SERVICE_H

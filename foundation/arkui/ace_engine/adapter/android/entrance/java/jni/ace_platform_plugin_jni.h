@@ -24,7 +24,7 @@
 #include "adapter/android/entrance/java/jni/ace_resource_register.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class AcePlatformPluginJni {
 public:
     AcePlatformPluginJni() = delete;
@@ -49,5 +49,5 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(AcePlatformPluginJni);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_ACE_PLATFORM_PLUGIN_JNI_H

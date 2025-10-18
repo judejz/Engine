@@ -18,7 +18,7 @@
 
 #include <gtest/gtest.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSAnimationTest : public testing::Test {
 public:
@@ -28,6 +28,6 @@ public:
     void TearDown() override;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_RENDER_SERVICE_CLIENT_CORE_ANIMATION_TEST_H

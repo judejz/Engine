@@ -18,7 +18,7 @@
 
 #include <cinttypes>
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 struct GridInfo {
     uint32_t displayWidth = 0;
@@ -32,5 +32,5 @@ struct GridInfo {
     bool IsValid() const;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // IMAGE_CODEC_GRID_INFO_H

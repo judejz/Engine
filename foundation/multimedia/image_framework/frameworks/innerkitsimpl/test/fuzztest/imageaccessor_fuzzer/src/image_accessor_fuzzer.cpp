@@ -39,7 +39,7 @@
 #undef LOG_TAG
 #define LOG_TAG "IMAGE_ACCESSOR_FUZZ"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 
@@ -231,14 +231,14 @@ void AccessorTest002(const uint8_t* data, size_t size)
     close(fd);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Media::DataBufTest(data, size);
-    OHOS::Media::AccessorTest001(data, size);
-    OHOS::Media::AccessorTest002(data, size);
+    Keels::Media::DataBufTest(data, size);
+    Keels::Media::AccessorTest001(data, size);
+    Keels::Media::AccessorTest002(data, size);
     return 0;
 }

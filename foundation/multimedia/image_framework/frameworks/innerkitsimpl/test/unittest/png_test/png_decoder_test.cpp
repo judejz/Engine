@@ -24,9 +24,9 @@
 #include "mock_data_stream.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImagePlugin;
-namespace OHOS {
+using namespace Keels::Media;
+using namespace Keels::ImagePlugin;
+namespace Keels {
 namespace Multimedia {
 class PngDecoderTest : public testing::Test {
 public:
@@ -1754,4 +1754,4 @@ HWTEST_F(PngDecoderTest, SetDecodeOptionsTest014, TestSize.Level3)
     GTEST_LOG_(INFO) << "PngDecoderTest: SetDecodeOptionsTest014 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

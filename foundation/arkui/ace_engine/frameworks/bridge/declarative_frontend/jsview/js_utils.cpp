@@ -41,7 +41,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 #if defined(WINDOWS_PLATFORM)
 constexpr char CHECK_REGEX_VALID[] = "__checkRegexValid__";
@@ -131,7 +131,7 @@ const std::shared_ptr<Rosen::RSNode> CreateRSNodeFromNapiValue(JSRef<JSVal> obj)
     return *nodePtr;
 }
 
-RefPtr<OHOS::Ace::WantWrap> CreateWantWrapFromNapiValue(JSRef<JSVal> obj)
+RefPtr<Keels::Ace::WantWrap> CreateWantWrapFromNapiValue(JSRef<JSVal> obj)
 {
     if (!obj->IsObject()) {
         LOGE("invalid object when try CreateWantWrapFromNapiValue");
@@ -282,7 +282,7 @@ JSRef<JSVal> ConvertPixmap(const RefPtr<PixelMap>& pixelMap)
     CHECK_NULL_RETURN(engine, {});
     NativeEngine* nativeEngine = engine->GetNativeEngine();
     auto* env = reinterpret_cast<napi_env>(nativeEngine);
-    napi_value napiValue = OHOS::Media::PixelMapNapi::CreatePixelMap(env, pixelMap->GetPixelMapSharedPtr());
+    napi_value napiValue = Keels::Media::PixelMapNapi::CreatePixelMap(env, pixelMap->GetPixelMapSharedPtr());
     return JsConverter::ConvertNapiValueToJsVal(napiValue);
 }
 #endif
@@ -294,7 +294,7 @@ napi_value ConvertPixmapNapi(const RefPtr<PixelMap>& pixelMap)
     CHECK_NULL_RETURN(engine, {});
     NativeEngine* nativeEngine = engine->GetNativeEngine();
     auto* env = reinterpret_cast<napi_env>(nativeEngine);
-    napi_value napiValue = OHOS::Media::PixelMapNapi::CreatePixelMap(env, pixelMap->GetPixelMapSharedPtr());
+    napi_value napiValue = Keels::Media::PixelMapNapi::CreatePixelMap(env, pixelMap->GetPixelMapSharedPtr());
     return napiValue;
 }
 #endif
@@ -418,4 +418,4 @@ napi_env GetCurrentEnv()
     }
     return reinterpret_cast<napi_env>(nativeEngine);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

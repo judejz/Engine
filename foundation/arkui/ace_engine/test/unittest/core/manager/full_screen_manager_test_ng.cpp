@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const float MAX_WIDTH = 400.0f;
 const float MAX_HEIGHT = 400.0f;
@@ -243,4 +243,4 @@ HWTEST_F(FullScreenManagerTestNg, FullScreenManagerTest003, TestSize.Level1)
     marginFrameOffsetRequestFS = geometryNodeRequestFS->GetMarginFrameOffset();
     EXPECT_EQ(marginFrameOffsetRequestFS, FRAME_OFFSET);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

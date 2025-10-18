@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/badge/badge_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT BadgeModelNG : public OHOS::Ace::BadgeModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT BadgeModelNG : public Keels::Ace::BadgeModel {
 public:
     void Create(BadgeParameters& badgeParameters) override;
     void SetIsDefault(bool isDefaultFontSize, bool isDefaultBadgeSize) override
@@ -33,5 +33,5 @@ private:
     bool isDefaultFontSize_ = true;
     bool isDefaultBadgeSize_ = true;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_BADGE_BADGE_MODEL_NG_H

@@ -22,7 +22,7 @@
 #include "animation/rs_animation_timing_curve.h"
 #include "animation/rs_property_animation.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderInterpolatingSpringAnimation;
 
@@ -62,6 +62,6 @@ private:
     bool isLogicallyFinishCallback_ { false };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_INTERPOLATING_SPRING_ANIMATION_H

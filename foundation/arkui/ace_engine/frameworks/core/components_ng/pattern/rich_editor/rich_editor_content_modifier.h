@@ -19,13 +19,13 @@
 #include "core/components_ng/pattern/rich_editor/paragraph_manager.h"
 #include "core/components_ng/pattern/text/text_content_modifier.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RichEditorContentModifier : public TextContentModifier {
     DECLARE_ACE_TYPE(RichEditorContentModifier, TextContentModifier)
 
 public:
     explicit RichEditorContentModifier(const std::optional<TextStyle>& textStyle, const ParagraphManager* pManager,
-        const WeakPtr<OHOS::Ace::NG::Pattern>& pattern);
+        const WeakPtr<Keels::Ace::NG::Pattern>& pattern);
 
     ~RichEditorContentModifier() override = default;
 
@@ -54,13 +54,13 @@ public:
 private:
     void PaintCustomSpan(DrawingContext& drawingContext);
     const ParagraphManager* pManager_;
-    WeakPtr<OHOS::Ace::NG::Pattern> pattern_;
+    WeakPtr<Keels::Ace::NG::Pattern> pattern_;
     RefPtr<PropertyFloat> richTextRectX_;
     RefPtr<PropertyFloat> richTextRectY_;
     RefPtr<AnimatablePropertyOffsetF> clipOffset_;
     RefPtr<AnimatablePropertySizeF> clipSize_;
     ACE_DISALLOW_COPY_AND_MOVE(RichEditorContentModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

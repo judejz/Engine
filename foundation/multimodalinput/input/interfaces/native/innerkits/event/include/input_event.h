@@ -23,7 +23,7 @@
 #include "nocopyable.h"
 #include "parcel.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MMI {
 class InputEvent {
 public:
@@ -423,5 +423,5 @@ private:
     uint32_t extraDataLength_ { 0 };
 };
 } // namespace MMI
-} // namespace OHOS
+} // namespace Keels
 #endif // INPUT_EVENT_H

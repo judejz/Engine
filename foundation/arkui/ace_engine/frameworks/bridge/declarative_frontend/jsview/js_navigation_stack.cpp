@@ -27,7 +27,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "frameworks/base/json/json_util.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr int32_t ARGC_COUNT_TWO = 2;
 constexpr int32_t MAX_PARSE_DEPTH = 3;
@@ -1159,4 +1159,4 @@ JSRef<JSObject> JSNavigationStack::CreatePathInfoWithNecessaryProperty(const Ref
     return pathInfo;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -23,7 +23,7 @@
 #include "core/animation/animatable.h"
 #include "core/animation/interpolator.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class PropertyAnimation : public Interpolator {
     DECLARE_ACE_TYPE(PropertyAnimation, Interpolator);
@@ -71,6 +71,6 @@ private:
 
 using PropAnimationMap = std::map<AnimatableType, RefPtr<PropertyAnimation>>;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_PROPERTY_ANIMATION_H

@@ -23,7 +23,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // set wrapper to full screen size
 void MenuWrapperLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
@@ -47,4 +47,4 @@ void MenuWrapperLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

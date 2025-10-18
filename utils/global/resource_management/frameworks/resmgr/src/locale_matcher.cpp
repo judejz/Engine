@@ -23,7 +23,7 @@
 #include "utils/common.h"
 #include "utils/utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 // Special locale constant
@@ -734,4 +734,4 @@ int8_t LocaleMatcher::IsMoreSpecificThan(const ResLocale *current, const ResLoca
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

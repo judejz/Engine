@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PreviewMockPattern : public TextPattern {
 public:
     bool IsAtomicNode() const override
@@ -26,6 +26,6 @@ public:
         return true;
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PREVIEW_MOCK_PREVIEW_MOCK_PATTERN_H

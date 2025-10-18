@@ -29,7 +29,7 @@
 #include "core/components_ng/pattern/video/video_layout_property.h"
 #include "core/components_ng/property/measure_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 ImageAnalyzerManager::ImageAnalyzerManager(const RefPtr<NG::FrameNode>& frameNode, ImageAnalyzerHolder holder)
     : frameNode_(frameNode), holder_(holder)
@@ -37,7 +37,7 @@ ImageAnalyzerManager::ImageAnalyzerManager(const RefPtr<NG::FrameNode>& frameNod
     imageAnalyzerAdapter_ = std::shared_ptr<ImageAnalyzerAdapter>(CreateImageAnalyzerAdapter());
 }
 
-void ImageAnalyzerManager::CreateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
+void ImageAnalyzerManager::CreateAnalyzerOverlay(const RefPtr<Keels::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
 {
     CHECK_NULL_VOID(imageAnalyzerAdapter_);
     void* pixelmapNapiVal = nullptr;
@@ -88,7 +88,7 @@ void ImageAnalyzerManager::CreateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMa
     analyzerUIConfig_.onAnalyzed = std::nullopt;
 }
 
-void ImageAnalyzerManager::UpdateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
+void ImageAnalyzerManager::UpdateAnalyzerOverlay(const RefPtr<Keels::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
 {
     if (!isAnalyzerOverlayBuild_) {
         return;
@@ -316,7 +316,7 @@ void ImageAnalyzerManager::ReleaseImageAnalyzer()
     }
 }
 
-void ImageAnalyzerManager::UpdatePressOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, int offsetX, int offsetY,
+void ImageAnalyzerManager::UpdatePressOverlay(const RefPtr<Keels::Ace::PixelMap>& pixelMap, int offsetX, int offsetY,
     int rectWidth, int rectHeight, int pointX, int pointY, OnTextSelectedCallback callback)
 {
     analyzerUIConfig_.overlayOffset.SetX(offsetX);
@@ -377,4 +377,4 @@ void ImageAnalyzerManager::UpdateOverlayActiveStatus(bool status)
     CHECK_NULL_VOID(isAnalyzerOverlayBuild_);
     ImageAnalyzerMgr::GetInstance().UpdateOverlayActiveStatus(&overlayData_, status);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

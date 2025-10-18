@@ -22,7 +22,7 @@
 #include "frameworks/bridge/declarative_frontend/engine/js_ref_ptr.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 constexpr int32_t DATA_REQUIRED_ARGS = 2;
 
 void JSPersistent::JSBind(BindingTarget globalObj)
@@ -154,4 +154,4 @@ void JSPersistent::Clear(const JSCallbackInfo& args)
     StorageProxy::GetInstance()->GetStorage()->Clear();
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

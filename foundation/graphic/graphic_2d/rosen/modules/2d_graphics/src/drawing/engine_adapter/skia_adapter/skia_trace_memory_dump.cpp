@@ -16,7 +16,7 @@
 #include "skia_trace_memory_dump.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaTraceMemoryDump::SkiaTraceMemoryDump(const char* categoryKey, bool itemizeType)
@@ -45,7 +45,7 @@ void SkiaTraceMemoryDump::DumpStringValue(const char* dumpName, const char* valu
     skiaMemoryTrace_->dumpStringValue(dumpName, valueName, value);
 }
 
-void SkiaTraceMemoryDump::LogOutput(OHOS::Rosen::DfxString& log)
+void SkiaTraceMemoryDump::LogOutput(Keels::Rosen::DfxString& log)
 {
     if (skiaMemoryTrace_ == nullptr) {
         LOGD("SkiaTraceMemoryDump::LogOutput, skiaMemoryTrace_ is nullptr");
@@ -55,7 +55,7 @@ void SkiaTraceMemoryDump::LogOutput(OHOS::Rosen::DfxString& log)
     skiaMemoryTrace_->LogOutput(log);
 }
 
-void SkiaTraceMemoryDump::LogTotals(OHOS::Rosen::DfxString& log)
+void SkiaTraceMemoryDump::LogTotals(Keels::Rosen::DfxString& log)
 {
     if (skiaMemoryTrace_ == nullptr) {
         LOGD("SkiaTraceMemoryDump::LogTotals, skiaMemoryTrace_ is nullptr");
@@ -91,4 +91,4 @@ std::shared_ptr<SkiaMemoryTracer> SkiaTraceMemoryDump::GetTraceMemoryDump() cons
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

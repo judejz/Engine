@@ -31,7 +31,7 @@
 #ifndef USE_GRAPHIC_TEXT_GINE
 using namespace rosen;
 #else
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 #endif
 
 #define SUCCESSED 0

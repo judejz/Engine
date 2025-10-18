@@ -46,7 +46,7 @@ extern "C" {
 #undef LOG_TAG
 #define LOG_TAG "HeifDecoderImpl"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 
@@ -985,13 +985,13 @@ void HeifDecoderImpl::SetHardwareDecodeErrMsg(const uint32_t width, const uint32
     errMsg_ = sstream.str();
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif
 
 HeifDecoder* CreateHeifDecoderImpl(void)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
-    return new OHOS::ImagePlugin::HeifDecoderImpl();
+    return new Keels::ImagePlugin::HeifDecoderImpl();
 #else
     return nullptr;
 #endif

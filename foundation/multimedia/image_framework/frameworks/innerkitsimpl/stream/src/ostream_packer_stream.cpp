@@ -24,7 +24,7 @@
 #undef LOG_TAG
 #define LOG_TAG "OstreamPackerStream"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 OstreamPackerStream::OstreamPackerStream(std::ostream& outputStream) : outputStream_(&outputStream) {}
@@ -56,4 +56,4 @@ ImagePlugin::OutputStreamType OstreamPackerStream::GetType()
     return ImagePlugin::OutputStreamType::OSTREAM_PACKER;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

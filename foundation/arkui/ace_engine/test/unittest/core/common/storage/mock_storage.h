@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "core/common/storage/storage_proxy.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const std::string FALSE_TEST = "false";
 
 class MockDistributedStorage final : public Storage {
@@ -107,5 +107,5 @@ public:
         return AceType::MakeRefPtr<MockDistributedStorage>(sessionId, taskExecutor);
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

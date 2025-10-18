@@ -23,7 +23,7 @@
 #include "vsync_controller.h"
 #include "vsync_generator.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HgmVSyncGeneratorController {
 public:
@@ -47,5 +47,5 @@ private:
     int32_t currentOffset_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // HGM_VSYNC_GENERATOR_CONTROLLER_H

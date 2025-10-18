@@ -22,7 +22,7 @@
 #include "core/animation/shared_transition_effect.h"
 #include "core/components/common/properties/motion_path_option.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct SharedTransitionOption {
     int32_t duration = 0;
@@ -33,6 +33,6 @@ struct SharedTransitionOption {
     SharedTransitionEffectType type = SharedTransitionEffectType::SHARED_EFFECT_EXCHANGE;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_SHARED_TRANSITION_OPTION_H

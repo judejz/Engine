@@ -18,7 +18,7 @@
 
 #include "core/event/ace_events.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 
 class GridEventInfo : public BaseEventInfo, public EventToJSONStringAdapter {
     DECLARE_RELATIONSHIP_OF_CLASSES(GridEventInfo, BaseEventInfo, EventToJSONStringAdapter);
@@ -39,5 +39,5 @@ private:
     int32_t scrollIndex_ = 0;
 };
 
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_GRID_GRID_EVENT_H

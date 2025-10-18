@@ -19,7 +19,7 @@
 #include "core/components/checkable/checkable_component.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSCheckboxGroup : public JSViewAbstract {
 public:
     static void JSBind(BindingTarget globalObj);
@@ -39,5 +39,5 @@ public:
         const std::optional<CalcDimension>& right);
     static void SetCheckboxGroupStyle(int32_t checkBoxGroupStyle);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_CHECKBOXGROUP_H

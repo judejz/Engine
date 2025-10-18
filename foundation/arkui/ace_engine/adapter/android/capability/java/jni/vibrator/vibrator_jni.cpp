@@ -20,7 +20,7 @@
 #include "base/log/log.h"
 #include "core/common/vibrator/vibrator_proxy.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 
 static const char* const VIBRATOR_PLUGIN_CLASS_NAME = "ohos/ace/adapter/capability/vibrator/VibratorPluginBase";
@@ -149,4 +149,4 @@ void VibratorJni::Vibrate(const std::string& effectId)
     env->DeleteLocalRef(jParams);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

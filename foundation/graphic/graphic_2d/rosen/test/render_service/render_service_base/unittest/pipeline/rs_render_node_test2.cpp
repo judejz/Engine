@@ -32,7 +32,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSRenderNodeTest2 : public testing::Test {
@@ -1281,4 +1281,4 @@ HWTEST_F(RSRenderNodeTest2, UpdateDrawingCacheInfoBeforeChildrenTest035, TestSiz
     EXPECT_EQ(nodeTest->drawingCacheType_, RSDrawingCacheType::DISABLED_CACHE);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

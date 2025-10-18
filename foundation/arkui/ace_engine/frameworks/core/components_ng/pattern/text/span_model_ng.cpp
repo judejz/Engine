@@ -50,7 +50,7 @@
         spanNode->ResetPropertyInfo(flag);                         \
     } while (false)
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<SpanModel> SpanModel::instance_ = nullptr;
 std::mutex SpanModel::mutex_;
@@ -74,9 +74,9 @@ SpanModel* SpanModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void SpanModelNG::Create(const std::string& content)
 {
@@ -539,4 +539,4 @@ std::vector<Shadow> SpanModelNG::GetTextShadow(UINode* uiNode)
     CHECK_NULL_RETURN(spanNode, defaultShadow);
     return spanNode->GetTextShadow().value_or(defaultShadow);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

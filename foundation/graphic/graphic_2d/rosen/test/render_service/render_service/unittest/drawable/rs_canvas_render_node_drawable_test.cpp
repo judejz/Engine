@@ -20,9 +20,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSCanvasRenderNodeDrawableTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -206,4 +206,4 @@ HWTEST(RSCanvasRenderNodeDrawableTest, EnableRecordingOptimizationTest, TestSize
     res = drawable->EnableRecordingOptimization(params);
     ASSERT_FALSE(res);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

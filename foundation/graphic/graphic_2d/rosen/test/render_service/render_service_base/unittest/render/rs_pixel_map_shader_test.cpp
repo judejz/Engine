@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSPixelMapShaderTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -219,4 +219,4 @@ HWTEST_F(RSPixelMapShaderTest, ExtendShaderTest, TestSize.Level1)
         Drawing::CmdListHelper::GetShaderEffectFromCmdList(*cmdList, handle);
     ASSERT_NE(effect_, nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

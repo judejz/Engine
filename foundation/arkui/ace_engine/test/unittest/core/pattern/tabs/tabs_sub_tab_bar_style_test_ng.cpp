@@ -15,7 +15,7 @@
 
 #include "tabs_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1904,4 +1904,4 @@ HWTEST_F(TabsSubTabBarStyleTestNg, TabsSubTabBarStyleModelTest043, TestSize.Leve
     ASSERT_NE(tabContentPattern, nullptr);
     EXPECT_FALSE(tabContentPattern->HasSubTabBarStyleNode());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

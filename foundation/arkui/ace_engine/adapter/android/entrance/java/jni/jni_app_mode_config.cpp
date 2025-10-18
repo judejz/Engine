@@ -21,7 +21,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 bool JniAppModeConfig::Register()
 {
     LOGI("JniAppModeConfig register start.");
@@ -58,13 +58,13 @@ void JniAppModeConfig::InitAppMode(JNIEnv* env, jclass myclass)
     }
 
     LOGI("Register stage mode jni.");
-    if (!OHOS::AbilityRuntime::Platform::StageJniRegistry::Register()) {
+    if (!Keels::AbilityRuntime::Platform::StageJniRegistry::Register()) {
         LOGE("JNI Onload: failed to register StageJniRegistry");
         return;
     }
-    if (!OHOS::Ace::Platform::JniRegistry::Register()) {
+    if (!Keels::Ace::Platform::JniRegistry::Register()) {
         LOGE("JNI Onload: failed to call JniRegistry");
         return;
     }
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

@@ -15,7 +15,7 @@
 
 #include "hwe_checkPara.h"
 constexpr int32_t LOG_SHUT_OFF_MASK = 0x00000080;
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 static void LogDefault(const int8_t* fileName, uint32_t line, LogLevel eLevel, const int8_t* pszFmt, va_list arg)
 {
@@ -58,4 +58,4 @@ bool CheckValidParam(const TextureEncodeOptions* encodeParams)
     return false;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

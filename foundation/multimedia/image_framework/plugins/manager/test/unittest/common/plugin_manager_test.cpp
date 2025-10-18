@@ -25,15 +25,15 @@
 #undef LOG_TAG
 #define LOG_TAG "PluginManagerTest"
 
-using OHOS::DelayedRefSingleton;
+using Keels::DelayedRefSingleton;
 using std::string;
 
 using std::vector;
 using namespace testing::ext;
-using namespace OHOS::MultimediaPlugin;
-using namespace OHOS::PluginExample;
+using namespace Keels::MultimediaPlugin;
+using namespace Keels::PluginExample;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 class PluginManagerTest : public testing::Test {
 public:
@@ -42,10 +42,10 @@ public:
     void SetUp();
     void TearDown();
 
-    static uint32_t DoTestRegister003(OHOS::MultimediaPlugin::PluginServer& pluginServer);
-    static uint32_t DoTestRegister004(OHOS::MultimediaPlugin::PluginServer& pluginServer);
-    static uint32_t DoTestInstanceLimit001(OHOS::MultimediaPlugin::PluginServer& pluginServer);
-    static uint32_t DoTestInstanceLimit003(OHOS::MultimediaPlugin::PluginServer& pluginServer);
+    static uint32_t DoTestRegister003(Keels::MultimediaPlugin::PluginServer& pluginServer);
+    static uint32_t DoTestRegister004(Keels::MultimediaPlugin::PluginServer& pluginServer);
+    static uint32_t DoTestInstanceLimit001(Keels::MultimediaPlugin::PluginServer& pluginServer);
+    static uint32_t DoTestInstanceLimit003(Keels::MultimediaPlugin::PluginServer& pluginServer);
 };
 
 void PluginManagerTest::SetUpTestCase(void) {}
@@ -78,7 +78,7 @@ HWTEST_F(PluginManagerTest, TestRegister001, TestSize.Level3)
      * @tc.expected: step2. The plugin object was created successfully.
      */
     uint32_t errorCode;
-    string implClassName = "OHOS::PluginExample::CloudLabelDetector";
+    string implClassName = "Keels::PluginExample::CloudLabelDetector";
     AbsImageDetector* cLabelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     ASSERT_NE(cLabelDetector, nullptr);
 
@@ -114,7 +114,7 @@ HWTEST_F(PluginManagerTest, TestRegister002, TestSize.Level3)
      * @tc.steps: step2. Create a plugin object by class name from the first plugin package.
      * @tc.expected: step2. The plugin object was created successfully.
      */
-    string implClassName = "OHOS::PluginExample::CloudLabelDetector2";
+    string implClassName = "Keels::PluginExample::CloudLabelDetector2";
     uint32_t errorCode;
     AbsImageDetector* cLabelDetector2 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     ASSERT_NE(cLabelDetector2, nullptr);
@@ -133,7 +133,7 @@ HWTEST_F(PluginManagerTest, TestRegister002, TestSize.Level3)
      * @tc.steps: step4. Create a plugin object by class name from the second plugin package.
      * @tc.expected: step4. The plugin object was created successfully.
      */
-    implClassName = "OHOS::PluginExample::LabelDetector3";
+    implClassName = "Keels::PluginExample::LabelDetector3";
     AbsImageDetector* labelDetector3 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     ASSERT_NE(labelDetector3, nullptr);
 
@@ -220,7 +220,7 @@ HWTEST_F(PluginManagerTest, TestRegister005, TestSize.Level3)
      * @tc.expected: step2. The plugin object was created successfully.
      */
     uint32_t errorCode;
-    string implClassName = "OHOS::PluginExample::LabelDetector";
+    string implClassName = "Keels::PluginExample::LabelDetector";
     AbsImageDetector* labelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     ASSERT_NE(labelDetector, nullptr);
 
@@ -238,7 +238,7 @@ HWTEST_F(PluginManagerTest, TestRegister005, TestSize.Level3)
      * @tc.steps: step4. Create a plugin object by class name from the second plugin class.
      * @tc.expected: step4. The plugin object was created successfully.
      */
-    implClassName = "OHOS::PluginExample::CloudLabelDetector";
+    implClassName = "Keels::PluginExample::CloudLabelDetector";
     AbsImageDetector* cLabelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     ASSERT_NE(cLabelDetector, nullptr);
 
@@ -740,21 +740,21 @@ uint32_t PluginManagerTest::DoTestRegister003(PluginServer& pluginServer)
     AbsImageDetector* labelDetector3 = nullptr;
     AbsImageDetector* cLabelDetector = nullptr;
     string result;
-    string implClassName = "OHOS::PluginExample::CloudLabelDetector2";
+    string implClassName = "Keels::PluginExample::CloudLabelDetector2";
     AbsImageDetector* cLabelDetector2 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     if (cLabelDetector2 == nullptr) {
         IMAGE_LOGE("[DoTestRegister003] cLabelDetector2 null. ERRNO: %{public}u.", errorCode);
         goto TEST_END;
     }
 
-    implClassName = "OHOS::PluginExample::LabelDetector3";
+    implClassName = "Keels::PluginExample::LabelDetector3";
     labelDetector3 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     if (labelDetector3 == nullptr) {
         IMAGE_LOGE("[DoTestRegister003] labelDetector3 null. ERRNO: %{public}u.", errorCode);
         goto TEST_END;
     }
 
-    implClassName = "OHOS::PluginExample::CloudLabelDetector";
+    implClassName = "Keels::PluginExample::CloudLabelDetector";
     cLabelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     if (cLabelDetector == nullptr) {
         IMAGE_LOGE("[DoTestRegister003] cLabelDetector null. ERRNO: %{public}u.", errorCode);
@@ -804,21 +804,21 @@ uint32_t PluginManagerTest::DoTestRegister004(PluginServer& pluginServer)
     AbsImageDetector* cLabelDetector2 = nullptr;
     AbsImageDetector* labelDetector3 = nullptr;
     string result;
-    string implClassName = "OHOS::PluginExample::CloudLabelDetector";
+    string implClassName = "Keels::PluginExample::CloudLabelDetector";
     AbsImageDetector* cLabelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     if (cLabelDetector == nullptr) {
         IMAGE_LOGE("[DoTestRegister004] cLabelDetector null. ERRNO: %{public}u.", errorCode);
         goto TEST_END;
     }
 
-    implClassName = "OHOS::PluginExample::CloudLabelDetector2";
+    implClassName = "Keels::PluginExample::CloudLabelDetector2";
     cLabelDetector2 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     if (cLabelDetector2 == nullptr) {
         IMAGE_LOGE("[DoTestRegister004] cLabelDetector2 null. ERRNO: %{public}u.", errorCode);
         goto TEST_END;
     }
 
-    implClassName = "OHOS::PluginExample::LabelDetector3";
+    implClassName = "Keels::PluginExample::LabelDetector3";
     labelDetector3 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     if (labelDetector3 == nullptr) {
         IMAGE_LOGE("[DoTestRegister004] labelDetector3 null. ERRNO: %{public}u.", errorCode);
@@ -868,28 +868,28 @@ uint32_t PluginManagerTest::DoTestInstanceLimit001(PluginServer& pluginServer)
     AbsImageDetector* cLabelDetectorIns1 = nullptr;
     AbsImageDetector* labelDetectorIns2 = nullptr;
     AbsImageDetector* cLabelDetectorIns2 = nullptr;
-    string implClassName = "OHOS::PluginExample::LabelDetector";
+    string implClassName = "Keels::PluginExample::LabelDetector";
     labelDetectorIns1 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     if (labelDetectorIns1 == nullptr) {
         IMAGE_LOGE("[PluginManager_TestInstanceLimit_001] labelDetectorIns1 null. ERRNO: %{public}u.", errorCode);
         goto TEST_END;
     }
 
-    implClassName = "OHOS::PluginExample::CloudLabelDetector";
+    implClassName = "Keels::PluginExample::CloudLabelDetector";
     cLabelDetectorIns1 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     if (cLabelDetectorIns1 == nullptr) {
         IMAGE_LOGE("[PluginManager_TestInstanceLimit_001] cLabelDetectorIns1 null. ERRNO: %{public}u.", errorCode);
         goto TEST_END;
     }
 
-    implClassName = "OHOS::PluginExample::LabelDetector";
+    implClassName = "Keels::PluginExample::LabelDetector";
     labelDetectorIns2 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     if (labelDetectorIns2 == nullptr) {
         IMAGE_LOGE("[PluginManager_TestInstanceLimit_001] labelDetectorIns2 null. ERRNO: %{public}u.", errorCode);
         goto TEST_END;
     }
 
-    implClassName = "OHOS::PluginExample::CloudLabelDetector";
+    implClassName = "Keels::PluginExample::CloudLabelDetector";
     cLabelDetectorIns2 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     if (cLabelDetectorIns2 == nullptr) {
         IMAGE_LOGE("[PluginManager_TestInstanceLimit_001] cLabelDetectorIns2 null. ERRNO: %{public}u.", errorCode);
@@ -985,4 +985,4 @@ TEST_END:
     return testRet;
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

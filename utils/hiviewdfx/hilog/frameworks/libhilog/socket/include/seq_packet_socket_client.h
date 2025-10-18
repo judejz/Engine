@@ -23,7 +23,7 @@
 
 #include "socket_client.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 enum SeqPacketSocketResult {
     CREATE_AND_CONNECTED = 0,
@@ -45,5 +45,5 @@ private:
     int allowOption = SOCK_NONBLOCK | SOCK_CLOEXEC;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif /* SEQ_PACKET_SOCKET_CLIENT_H */

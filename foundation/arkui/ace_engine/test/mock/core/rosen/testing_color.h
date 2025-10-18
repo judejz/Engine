@@ -20,7 +20,7 @@
 #include <cstdint>
 #include <string>
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 namespace {
 constexpr int32_t ZERO = 0;
 constexpr int32_t EIGHT = 8;
@@ -116,5 +116,5 @@ public:
     uint32_t blue_;
     uint32_t alpha_;
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_COLOR_H

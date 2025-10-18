@@ -18,7 +18,7 @@
 #include "utils.h"
 #include "ace_forward_compatibility.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 using CreateFunction = SerializeableObject* (*)();
@@ -48,4 +48,4 @@ std::unique_ptr<SerializeableObject> SerializeableObject::CreateNodeObject()
     obj.reset(CreateNodeObjectInner());
     return obj;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

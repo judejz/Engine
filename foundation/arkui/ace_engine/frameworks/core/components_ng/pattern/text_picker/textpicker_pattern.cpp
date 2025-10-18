@@ -35,7 +35,7 @@
 #include "core/components_ng/property/calc_length.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // Datepicker style modification
 const Dimension PRESS_INTERVAL = 4.0_vp;
@@ -1135,4 +1135,4 @@ void TextPickerPattern::SetCanLoop(bool isLoop)
         pickerColumnPattern->SetCanLoop(isLoop);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

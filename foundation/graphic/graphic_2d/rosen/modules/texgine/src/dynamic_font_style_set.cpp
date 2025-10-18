@@ -18,7 +18,7 @@
 #include "texgine_exception.h"
 #include "texgine/utils/exlog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 DynamicFontStyleSet::DynamicFontStyleSet(std::unique_ptr<Typeface> typeface) : typeface_(std::move(typeface)) {}
@@ -58,4 +58,4 @@ std::shared_ptr<TexgineTypeface> DynamicFontStyleSet::MatchStyle(std::shared_ptr
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

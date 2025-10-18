@@ -15,7 +15,7 @@
 
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 // common attrs
 // dimension
 // root view
@@ -576,4 +576,4 @@ const char MOVING_PHOTO_ETS_TAG[] = "MovingPhoto";
 
 // CustomSpanNode
 const char CUSTOM_SPAN_NODE_ETS_TAG[] = "CustomSpanNode";
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2

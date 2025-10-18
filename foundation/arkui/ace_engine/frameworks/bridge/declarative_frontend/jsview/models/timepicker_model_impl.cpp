@@ -18,7 +18,7 @@
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "core/components/picker/picker_time_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void TimePickerModelImpl::CreateTimePicker(RefPtr<PickerTheme> pickerTheme, bool hasSecond)
 {
     auto timePicker = AceType::MakeRefPtr<PickerTimeComponent>();
@@ -88,4 +88,4 @@ void TimePickerDialogModelImpl::SetTimePickerDialogShow(PickerDialogInfo& picker
     datePicker->SetDialogName("TimePickerDialog");
     datePicker->OpenDialog(properties);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

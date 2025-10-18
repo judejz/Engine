@@ -15,7 +15,7 @@
 
 #include "path_test.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 static constexpr float MARGINE_SCALE_SIZE = 10.0f;
@@ -700,4 +700,4 @@ void PathTest::TestClose(Canvas& canvas, uint32_t width, uint32_t height)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

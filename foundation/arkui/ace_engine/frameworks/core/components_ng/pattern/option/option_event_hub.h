@@ -20,7 +20,7 @@
 
 #include "core/components_ng/event/event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using MenuJSCallback = std::function<void()>;
 using OnSelectEvent = std::function<void(int32_t)>;
@@ -60,6 +60,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(OptionEventHub);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OPTION_OPTION_EVENT_HUB_H

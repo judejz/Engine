@@ -25,7 +25,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension BEZIER_HORIZON_OFFSET_FIRST = 1.3_vp;
 constexpr Dimension BEZIER_HORIZON_OFFSET_SECOND = 3.2_vp;
@@ -152,4 +152,4 @@ CanvasDrawFunction MenuPaintMethod::GetOverlayDrawFunction(PaintWrapper* paintWr
         }
     };
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

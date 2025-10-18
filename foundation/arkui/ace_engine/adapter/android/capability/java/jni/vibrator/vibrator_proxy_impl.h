@@ -19,7 +19,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/vibrator/vibrator_interface.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class VibratorProxyImpl final : public VibratorInterface {
 public:
@@ -31,6 +31,6 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(VibratorProxyImpl);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_VIBRATOR_VIBRATOR_PROXY_IMPL_H

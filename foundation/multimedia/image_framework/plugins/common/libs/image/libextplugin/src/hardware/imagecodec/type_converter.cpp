@@ -16,7 +16,7 @@
 #include "hardware/imagecodec/type_converter.h"
 #include "hardware/imagecodec/image_codec_log.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 
 vector<PixelFmt> g_pixelFmtTable = {
@@ -36,4 +36,4 @@ std::optional<PixelFmt> TypeConverter::GraphicFmtToFmt(GraphicPixelFormat format
     LOGW("unknown GraphicPixelFormat %{public}d", format);
     return nullopt;
 }
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

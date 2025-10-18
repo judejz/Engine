@@ -19,7 +19,7 @@
 #include "core/common/dynamic_component_renderer.h"
 #include "core/components_ng/pattern/ui_extension/platform_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct IsolatedDumpInfo {
     int64_t createLimitedWorkerTime = 0;
@@ -34,7 +34,7 @@ public:
 
     void InitializeDynamicComponent(
         const std::string& hapPath, const std::string& abcPath, const std::string& entryPoint, void* runtime);
-    void InitializeIsolatedComponent(const RefPtr<OHOS::Ace::WantWrap>& wantWrap, void* runtime);
+    void InitializeIsolatedComponent(const RefPtr<Keels::Ace::WantWrap>& wantWrap, void* runtime);
     bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
     void OnDetachFromFrameNode(FrameNode* frameNode) override;
     int32_t GetUiExtensionId() override;
@@ -78,5 +78,5 @@ private:
     static int32_t isolatedIdGenerator_; // only run on JS thread, and do not require mutex
     ACE_DISALLOW_COPY_AND_MOVE(IsolatedPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_ISOLATED_PATTERN_H

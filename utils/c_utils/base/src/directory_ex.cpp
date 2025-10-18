@@ -23,7 +23,7 @@
 #include "utils_log.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 
 #ifdef UTILS_CXX_RUST
 rust::String RustGetCurrentProcFullFileName()

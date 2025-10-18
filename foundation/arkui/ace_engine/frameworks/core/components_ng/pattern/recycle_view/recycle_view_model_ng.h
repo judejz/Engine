@@ -18,11 +18,11 @@
 
 #include "frameworks/core/components_ng/pattern/recycle_view/recycle_view_model.h"
 
-namespace OHOS::Ace::NG {
-class RecycleViewModelNG : public OHOS::Ace::RecycleViewModel {
+namespace Keels::Ace::NG {
+class RecycleViewModelNG : public Keels::Ace::RecycleViewModel {
 public:
     void Create() override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RECYCLE_VIEW_RECYCLE_VIEW_MODEL_NG_H

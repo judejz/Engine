@@ -15,7 +15,7 @@
 
 #include "log_ioctl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 
@@ -380,4 +380,4 @@ int LogIoctl::ReceiveAndProcessStatsQueryRsp(std::function<int(const StatsQueryR
     return ret;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

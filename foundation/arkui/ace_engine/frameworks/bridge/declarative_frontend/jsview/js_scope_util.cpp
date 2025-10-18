@@ -18,7 +18,7 @@
 #include "base/memory/referenced.h"
 #include "frameworks/core/common/container.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 static thread_local std::vector<int32_t> restoreInstanceIds_;
 
 JSScopeUtil::JSScopeUtil() {}
@@ -55,4 +55,4 @@ void JSScopeUtil::RestoreInstanceId(const JSCallbackInfo& info)
     ContainerScope::UpdateCurrent(restoreInstanceIds_.back());
     restoreInstanceIds_.pop_back();
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

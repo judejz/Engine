@@ -22,7 +22,7 @@
 
 #define AXIS_SIZE 3
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<ScrollBarModel> ScrollBarModel::instance_ = nullptr;
 std::mutex ScrollBarModel::mutex_;
 
@@ -44,9 +44,9 @@ ScrollBarModel* ScrollBarModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSScrollBar::JSBind(BindingTarget globalObj)
 {
     JSClass<JSScrollBar>::Declare("ScrollBar");
@@ -101,4 +101,4 @@ void JSScrollBar::Create(const JSCallbackInfo& info)
 
     ScrollBarModel::GetInstance()->Create(proxy, infoflag, proxyFlag, directionNum, stateNum);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

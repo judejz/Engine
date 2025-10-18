@@ -33,7 +33,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #undef private
 #undef protected
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float WINDOW_WIDTH = 720.0f;
 constexpr float WINDOW_HEIGHT = 1280.0f;
@@ -215,4 +215,4 @@ HWTEST_F(ExpandSafeAreaTestNg, Manager001, TestSize.Level1)
     EXPECT_EQ(safeAreaInsets.bottom_.start, (WINDOW_HEIGHT - SAFE_AREA_LENGTH_BOTTOM));
     EXPECT_EQ(safeAreaInsets.bottom_.end, WINDOW_HEIGHT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

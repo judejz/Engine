@@ -20,7 +20,7 @@
 #include "include/gpu/GrDirectContext.h"
 #include "effect/runtime_shader_builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // Advanced Filter
 #define PROPERTY_HIGPU_VERSION "const.gpu.vendor"
@@ -420,4 +420,4 @@ std::string KawaseBlurFilter::GetDescription() const
     return "blur radius is " + std::to_string(blurRadius_);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

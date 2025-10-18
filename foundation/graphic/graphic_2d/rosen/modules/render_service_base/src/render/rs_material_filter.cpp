@@ -33,7 +33,7 @@
 #include "include/effects/SkBlurImageFilter.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 // style to MaterialParam map
@@ -441,4 +441,4 @@ bool RSMaterialFilter::IsEqualZero() const
     return ROSEN_EQ(radius_, 0.0f);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

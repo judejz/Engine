@@ -16,7 +16,7 @@
 #include "base/utils/system_properties.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 ArkUI_Float32 GetDensity(int deviceId)
 {
@@ -66,4 +66,4 @@ const CJUIUtilsModifier* GetCJUIUtilsModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

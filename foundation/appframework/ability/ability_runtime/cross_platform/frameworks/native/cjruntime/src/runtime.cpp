@@ -18,7 +18,7 @@
 #include "cj_runtime.h"
 // #include "js_runtime.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 std::unique_ptr<Runtime> Runtime::Create(const Runtime::Options& options)
 {
@@ -32,4 +32,4 @@ std::unique_ptr<Runtime> Runtime::Create(const Runtime::Options& options)
     }
 }
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

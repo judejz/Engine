@@ -19,7 +19,7 @@
 #include <memory>
 
 #include "test/mock/core/rosen/testing_draw_cmd_list.h"
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingRecordingCanvas : public TestingCanvas {
 public:
     TestingRecordingCanvas() = default;
@@ -34,5 +34,5 @@ public:
 
     void SetIsCustomTextType(bool isCustomTextType) {}
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_RECORDING_CANVAS_H

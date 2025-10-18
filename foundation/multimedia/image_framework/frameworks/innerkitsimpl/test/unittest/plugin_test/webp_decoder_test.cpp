@@ -21,8 +21,8 @@
 #include "mock_data_stream.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace ImagePlugin {
 class WebpDecoderTest : public testing::Test {
 public:
@@ -744,4 +744,4 @@ HWTEST_F(WebpDecoderTest, AllocOutputBufferTest002, TestSize.Level3)
     GTEST_LOG_(INFO) << "WebpDecoderTest: AllocOutputBufferTest002 end";
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

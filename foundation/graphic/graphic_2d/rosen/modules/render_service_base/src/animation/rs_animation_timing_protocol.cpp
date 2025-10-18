@@ -15,9 +15,9 @@
 
 #include "animation/rs_animation_timing_protocol.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 const RSAnimationTimingProtocol RSAnimationTimingProtocol::DEFAULT = RSAnimationTimingProtocol(300);
 const RSAnimationTimingProtocol RSAnimationTimingProtocol::IMMEDIATE = RSAnimationTimingProtocol(0);
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

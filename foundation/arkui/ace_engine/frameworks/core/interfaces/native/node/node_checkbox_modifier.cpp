@@ -22,7 +22,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "frameworks/core/components/checkable/checkable_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float CHECK_BOX_MARK_SIZE_INVALID_VALUE = -1.0f;
 const uint32_t ERROR_UINT_CODE = -1;
 const float ERROR_FLOAT_CODE = -1.0f;
@@ -53,7 +53,7 @@ void SetCheckboxWidth(ArkUINodeHandle node, float value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension width = Dimension(static_cast<double>(value), static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension width = Dimension(static_cast<double>(value), static_cast<Keels::Ace::DimensionUnit>(unit));
     CheckBoxModelNG::SetWidth(frameNode, width);
 }
 
@@ -61,7 +61,7 @@ void SetCheckboxHeight(ArkUINodeHandle node, float value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension height = Dimension(static_cast<double>(value), static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension height = Dimension(static_cast<double>(value), static_cast<Keels::Ace::DimensionUnit>(unit));
     CheckBoxModelNG::SetHeight(frameNode, height);
 }
 
@@ -71,10 +71,10 @@ void SetMark(ArkUINodeHandle node, uint32_t color, float sizeValue, int sizeUnit
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetCheckMarkColor(frameNode, Color(color));
 
-    Dimension size = Dimension(static_cast<double>(sizeValue), static_cast<OHOS::Ace::DimensionUnit>(sizeUnit));
+    Dimension size = Dimension(static_cast<double>(sizeValue), static_cast<Keels::Ace::DimensionUnit>(sizeUnit));
     CheckBoxModelNG::SetCheckMarkSize(frameNode, size);
 
-    Dimension width = Dimension(static_cast<double>(widthValue), static_cast<OHOS::Ace::DimensionUnit>(widthUnit));
+    Dimension width = Dimension(static_cast<double>(widthValue), static_cast<Keels::Ace::DimensionUnit>(widthUnit));
     CheckBoxModelNG::SetCheckMarkWidth(frameNode, width);
 }
 
@@ -331,4 +331,4 @@ void SetCheckboxChange(ArkUINodeHandle node, void* extraParam)
 }
 
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -37,7 +37,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 Testing::MockCanvas testingCanvas;
 
@@ -806,4 +806,4 @@ HWTEST_F(ImagePainterTestNg, ImagePainterTestNg_CalculateBgImageSize002, TestSiz
     auto width = boxPaintSize2.Width();
     EXPECT_EQ(width, 0);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

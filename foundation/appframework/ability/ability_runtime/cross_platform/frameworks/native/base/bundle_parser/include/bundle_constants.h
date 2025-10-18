@@ -20,7 +20,7 @@
 #include <string>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace Constants {
 const std::string EMPTY_STRING = "";
@@ -305,5 +305,5 @@ constexpr const char* OVERLAY_REMOVED_ACTION = "usual.event.OVERLAY_PACKAGE_REMO
 constexpr const char* OVERLAY_CHANGED_ACTION = "usual.event.OVERLAY_PACKAGE_CHANGED";
 } // namespace Constants
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_INTERFACES_INNERKITS_APPEXECFWK_BASE_INCLUDE_BUNDLE_CONSTANTS_H

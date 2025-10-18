@@ -19,9 +19,9 @@
 #include "core/components_ng/pattern/navigator/navigator_model.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class NavigatorModelImpl : public OHOS::Ace::NavigatorModel {
+class NavigatorModelImpl : public Keels::Ace::NavigatorModel {
 public:
     void Create() override;
     void SetType(NavigatorType value) override;
@@ -32,6 +32,6 @@ public:
     void SetIsDefHeight(bool isDefHeight) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_NAVIGATOR_MODEL_IMPL_H

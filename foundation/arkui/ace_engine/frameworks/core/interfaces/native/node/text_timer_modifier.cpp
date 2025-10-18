@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/texttimer/text_timer_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr Dimension DEFAULT_FONT_SIZE = Dimension(16.0, DimensionUnit::FP);
 const std::vector<std::string> DEFAULT_FONT_FAMILY = { "HarmonyOS Sans" };
 const std::string DEFAULT_FORMAT = "HH:mm:ss.SS";
@@ -73,7 +73,7 @@ void ResetFontStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    TextTimerModelNG::SetFontStyle(frameNode, OHOS::Ace::FontStyle::NORMAL);
+    TextTimerModelNG::SetFontStyle(frameNode, Keels::Ace::FontStyle::NORMAL);
 }
 
 void SetFontWeight(ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
@@ -195,4 +195,4 @@ const CJUITextTimerModifier* GetCJUITextTimerModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

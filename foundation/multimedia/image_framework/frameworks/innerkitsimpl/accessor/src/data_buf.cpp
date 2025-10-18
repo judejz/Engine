@@ -31,7 +31,7 @@
 #undef LOG_TAG
 #define LOG_TAG "DataBuffer"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 const uint32_t BYTE_1_MASK = 0x000000ffU;
 const uint32_t BYTE_2_MASK = 0x0000ff00U;
@@ -195,4 +195,4 @@ uint32_t GetULong(const byte* buf, ByteOrder byteOrder)
            (buf[BYTE_3_POSITION] << BYTE_2_SHIFT) | (buf[BYTE_4_POSITION] << BYTE_1_SHIFT);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

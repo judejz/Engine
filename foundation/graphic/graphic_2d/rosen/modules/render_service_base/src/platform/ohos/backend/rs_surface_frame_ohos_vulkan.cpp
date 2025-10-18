@@ -18,7 +18,7 @@
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSSurfaceFrameOhosVulkan::RSSurfaceFrameOhosVulkan(
@@ -83,4 +83,4 @@ int32_t RSSurfaceFrameOhosVulkan::GetBufferAge() const
     return bufferAge_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -18,7 +18,7 @@
 
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class PlatformEventCallback {
 public:
     PlatformEventCallback() = default;
@@ -30,6 +30,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(PlatformEventCallback);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_PLATFORM_EVENT_CALLBACK_H

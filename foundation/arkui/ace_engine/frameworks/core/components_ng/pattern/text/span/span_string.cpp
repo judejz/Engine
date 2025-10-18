@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/text/span_node.h"
 #include "core/text/text_emoji_processor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const std::unordered_set<SpanType> specailTypes = { SpanType::Image, SpanType::CustomSpan };
 
@@ -935,4 +935,4 @@ void SpanString::DecodeSpanItemList(std::vector<uint8_t>& buff, int32_t& cursor,
         }
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

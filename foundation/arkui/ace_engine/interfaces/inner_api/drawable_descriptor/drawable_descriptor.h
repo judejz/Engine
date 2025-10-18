@@ -45,7 +45,7 @@
 
 #include "drawable_descriptor_log.h"
 
-namespace OHOS::Ace::Napi {
+namespace Keels::Ace::Napi {
 using OptionalPixelMap = std::optional<std::shared_ptr<Media::PixelMap>>;
 struct DrawableItem {
     using RState = Global::Resource::RState;
@@ -372,5 +372,5 @@ public:
         return layeredDrawableDescriptor;
     }
 };
-} // namespace OHOS::Ace::Napi
+} // namespace Keels::Ace::Napi
 #endif // FOUNDATION_ACE_INTERFACE_INNERAPI_DRAWABLE_DESCRIPTOR_H

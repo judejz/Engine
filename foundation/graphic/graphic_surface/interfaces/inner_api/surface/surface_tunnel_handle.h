@@ -19,7 +19,7 @@
 #include <refbase.h>
 #include "surface_type.h"
 
-namespace OHOS {
+namespace Keels {
 GraphicExtDataHandle* AllocExtDataHandle(uint32_t reserveInts);
 void FreeExtDataHandle(GraphicExtDataHandle* handle);
 class SurfaceTunnelHandle : public RefBase {
@@ -38,6 +38,6 @@ private:
     GraphicExtDataHandle* tunnelHandle_ = nullptr;
     mutable std::mutex mutex_;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_SURFACE_INCLUDE_SURFACE_TUNNEL_HANDLE_H

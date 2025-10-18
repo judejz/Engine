@@ -20,7 +20,7 @@
 #include "base/memory/type_info_base.h"
 #include "core/components_ng/pattern/select_overlay/magnifier_controller.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension MAGNIFIER_WIDTH = 112.0_vp;
 constexpr Dimension MAGNIFIER_HEIGHT = 72.0_vp;
@@ -46,6 +46,6 @@ public:
     }
     RefPtr<MagnifierController> magnifierController_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MAGNIFIER_H

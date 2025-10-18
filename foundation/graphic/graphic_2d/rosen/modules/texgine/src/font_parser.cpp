@@ -30,7 +30,7 @@
 #include "font_config.h"
 #include "texgine/utils/exlog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define SUCCESSED 0
@@ -443,4 +443,4 @@ std::unique_ptr<FontParser::FontDescriptor> FontParser::GetVisibilityFontByName(
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

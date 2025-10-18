@@ -25,7 +25,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/components_ng/property/layout_constraint.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class LayoutWrapper;
 
@@ -89,6 +89,6 @@ protected:
     ACE_DISALLOW_COPY_AND_MOVE(LayoutWrapperBuilder);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_LAYOUTS_LAYOUT_WRAPPER_BUILDER_H

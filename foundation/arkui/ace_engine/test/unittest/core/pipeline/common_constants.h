@@ -17,7 +17,7 @@
 
 #include <cstdint>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr int32_t DEFAULT_TEST_FLAG = 0;
 constexpr int32_t TOUCH_TEST_FLAG = 1;
 constexpr int32_t MOUSE_TEST_FLAG = 1 << 1;
@@ -29,5 +29,5 @@ constexpr int32_t DISPATCH_MOUSE_HOVER_ANIMATION_NG_FLAG = 1 << 6;
 constexpr int32_t DISPATCH_MOUSE_HOVER_EVENT_NG_FLAG = 1 << 7;
 constexpr int32_t DISPATCH_AXIS_EVENT_FLAG = 1 << 8;
 constexpr int32_t DISPATCH_AXIS_EVENT_NG_FLAG = 1 << 9;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_NG_TEST_UNITTEST_COMMON_CONSTANTS_H

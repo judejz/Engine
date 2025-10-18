@@ -16,7 +16,7 @@
 #include "platform/common/rs_system_properties.h"
 #include "rs_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::map<std::thread::id, uint64_t> RSSingleFrameComposer::ipcThreadIdMap_;
 std::mutex RSSingleFrameComposer::ipcThreadIdMapMutex_;
@@ -136,4 +136,4 @@ bool RSSingleFrameComposer::IsShouldProcessByIpcThread(pid_t pid)
     return false;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

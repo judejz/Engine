@@ -23,7 +23,7 @@
 #include "frameworks/core/components_ng/layout/layout_wrapper.h"
 #include "frameworks/core/components_ng/pattern/refresh/refresh_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT RefreshLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(RefreshLayoutAlgorithm, BoxLayoutAlgorithm);
@@ -69,6 +69,6 @@ private:
     std::optional<int32_t> customBuilderIndex_;
     ACE_DISALLOW_COPY_AND_MOVE(RefreshLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_REFRESH_LAYOUT_ALGORITHM_H

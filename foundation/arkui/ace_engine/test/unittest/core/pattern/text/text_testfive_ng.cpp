@@ -21,7 +21,7 @@
 #include "test/mock/core/common/mock_font_manager.h"
 #include "core/components/hyperlink/hyperlink_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -2330,9 +2330,9 @@ HWTEST_F(TextTestFiveNg, MountImageNode001, TestSize.Level1)
     imageSpanItem->options.imageAttribute->size = ImageSpanSize();
     imageSpanItem->options.imageAttribute->verticalAlign = VerticalAlign();
     imageSpanItem->options.imageAttribute->objectFit = ImageFit();
-    imageSpanItem->options.imageAttribute->marginProp = OHOS::Ace::NG::MarginProperty();
-    imageSpanItem->options.imageAttribute->borderRadius = OHOS::Ace::NG::BorderRadiusProperty();
-    imageSpanItem->options.imageAttribute->paddingProp = OHOS::Ace::NG::PaddingProperty();
+    imageSpanItem->options.imageAttribute->marginProp = Keels::Ace::NG::MarginProperty();
+    imageSpanItem->options.imageAttribute->borderRadius = Keels::Ace::NG::BorderRadiusProperty();
+    imageSpanItem->options.imageAttribute->paddingProp = Keels::Ace::NG::PaddingProperty();
 
     pattern->MountImageNode(imageSpanItem);
 
@@ -2679,4 +2679,4 @@ HWTEST_F(TextTestFiveNg, ResumeAnimation001, TestSize.Level1)
     textContentModifier->PauseAnimation();
     EXPECT_EQ(textContentModifier->marqueeState_, MarqueeState::PAUSED);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

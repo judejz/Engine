@@ -23,7 +23,7 @@
 #include "pixel_map.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace CommonTools {
 std::string GetLocalTime()
@@ -60,4 +60,4 @@ void SavePixelmapToFile(const std::shared_ptr<Media::PixelMap>& pixelMap, const 
 }
 } // namespace CommonTools
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

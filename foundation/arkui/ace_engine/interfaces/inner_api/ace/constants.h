@@ -16,7 +16,7 @@
 #ifndef INTERFACES_INNER_API_ACE_CONSTANTS_H
 #define INTERFACES_INNER_API_ACE_CONSTANTS_H
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum UIContentErrorCode : uint16_t {
     NO_ERRORS = 0,
     NULL_WINDOW,
@@ -41,6 +41,6 @@ enum class UIContentType {
     UI_EXTENSION,          // ui extension
     SECURITY_UI_EXTENSION, // security ui extension
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // INTERFACES_INNER_API_ACE_CONSTANTS_H

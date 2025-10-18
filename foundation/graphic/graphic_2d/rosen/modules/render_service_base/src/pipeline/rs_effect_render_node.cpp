@@ -24,7 +24,7 @@
 #include "property/rs_properties_painter.h"
 #include "visitor/rs_node_visitor.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSEffectRenderNode::RSEffectRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, bool isTextureExportNode)
@@ -213,4 +213,4 @@ bool RSEffectRenderNode::FirstFrameHasNoEffectChildren() const
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

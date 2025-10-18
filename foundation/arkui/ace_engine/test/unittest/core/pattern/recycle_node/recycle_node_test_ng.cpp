@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RecycleNodeTestNG : public testing::Test {};
 /**
  * @tc.name: RecycleNodeTestNg001
@@ -75,4 +75,4 @@ HWTEST_F(RecycleNodeTestNG, RecycleNodeTestNG001, TestSize.Level1)
     EXPECT_EQ(customNode2, nullptr);
     recycleNode2.Reset();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

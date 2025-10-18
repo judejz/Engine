@@ -20,7 +20,7 @@
 #ifndef QUALITY_CONTROL
 #define QUALITY_CONTROL (1)
 #endif
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 enum class SutProfile { EXTREME_SPEED = 0, SKIP_SUT = 255 }; // the profile of superCompress for texture
 
@@ -70,6 +70,6 @@ struct AstcExtendInfo {
 
 enum class AstcExtendInfoType : uint8_t { COLOR_SPACE = 0 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_TEXTURE_ENCODE_TEXTURE_TYPE_H

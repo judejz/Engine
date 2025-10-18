@@ -24,7 +24,7 @@
 #include "metadata_stream.h"
 #include "securec.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 enum class Vp8xAndExifInfo : int32_t { UNKNOWN = 0, VP8X_NOT_EXIST = 1, EXIF_NOT_EXIST = 2, EXIF_EXIST = 3 };
 
@@ -52,6 +52,6 @@ private:
     std::tuple<uint32_t, uint32_t> GetWidthAndHeightFormChunk(const std::string& strChunkId, const DataBuf& chunkData);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif

@@ -19,7 +19,7 @@
 #include "get_object.h"
 #include "text/text_blob.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -48,12 +48,12 @@ bool TextBlobFuzzTest(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::TextBlobFuzzTest(data, size);
+    Keels::Rosen::Drawing::TextBlobFuzzTest(data, size);
     return 0;
 }

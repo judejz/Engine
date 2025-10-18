@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class TimeEvent : public AceType {
     DECLARE_ACE_TYPE(TimeEvent, AceType);
@@ -32,6 +32,6 @@ public:
     virtual void OnTimestampChanged(float timestamp, float normalizedTime, bool reverse) = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_TIME_EVENT_H

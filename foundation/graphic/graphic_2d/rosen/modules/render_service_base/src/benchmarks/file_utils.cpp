@@ -22,7 +22,7 @@
 #include "rs_trace.h"
 #include "directory_ex.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Benchmarks {
 bool IsValidFile(const std::string& realPathStr, const std::string& validFile)
@@ -134,9 +134,9 @@ bool WriteMessageParcelToFile(std::shared_ptr<MessageParcel> messageParcel, cons
     RS_LOGD("%{public}s", line.c_str());
     RS_TRACE_NAME(line);
 
-    return OHOS::Rosen::Benchmarks::WriteToFile(buf, sz, drawCmdListFile) &&
-           OHOS::Rosen::Benchmarks::WriteStringToFile(opsDescription, opsFile);
+    return Keels::Rosen::Benchmarks::WriteToFile(buf, sz, drawCmdListFile) &&
+           Keels::Rosen::Benchmarks::WriteStringToFile(opsDescription, opsFile);
 }
 } // namespace Benchmarks
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class PropertiesTest : public testing::Test {
 public:
@@ -892,4 +892,4 @@ HWTEST_F(PropertiesTest, CreateFlyOutShaderFilterTest, TestSize.Level1)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

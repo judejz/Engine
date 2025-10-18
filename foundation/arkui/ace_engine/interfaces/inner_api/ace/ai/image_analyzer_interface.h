@@ -21,7 +21,7 @@
 
 #include "image_analyzer.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ImageAnalyzerInterface {
 public:
     virtual bool IsImageAnalyzerSupported() = 0;
@@ -37,6 +37,6 @@ public:
 
 protected:
     virtual ~ImageAnalyzerInterface() {}
-}; // namespace OHOS::Ace
-} // namespace OHOS::Ace
+}; // namespace Keels::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_IMAGE_ANALYZER_INTERFACE_H

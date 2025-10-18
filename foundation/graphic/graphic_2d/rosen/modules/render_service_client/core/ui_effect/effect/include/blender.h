@@ -15,7 +15,7 @@
 #ifndef UIEFFECT_EFFECT_BLENDER_H
 #define UIEFFECT_EFFECT_BLENDER_H
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class Blender {
 public:
@@ -34,5 +34,5 @@ protected:
     BlenderType blenderType_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // UIEFFECT_EFFECT_BLENDER_H

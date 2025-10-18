@@ -17,7 +17,7 @@
 
 #include "lock.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 class AutoMutex {
@@ -36,5 +36,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

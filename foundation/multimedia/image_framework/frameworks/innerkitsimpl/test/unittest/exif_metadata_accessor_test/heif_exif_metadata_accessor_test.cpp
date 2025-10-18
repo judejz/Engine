@@ -22,10 +22,10 @@
 #include "log_tags.h"
 #include "media_errors.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 namespace {
 static const std::string IMAGE_INPUT_HEIF_EXIF_PATH = "/data/local/tmp/image/test_exif.heic";
@@ -245,4 +245,4 @@ HWTEST_F(HeifExifMetadataAccessorTest, Append001, TestSize.Level3)
 }
 
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

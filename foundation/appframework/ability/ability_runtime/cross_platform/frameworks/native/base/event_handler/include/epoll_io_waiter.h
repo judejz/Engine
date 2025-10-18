@@ -21,7 +21,7 @@
 
 #include "io_waiter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 // Use epoll to listen file descriptor.
 class EpollIoWaiter final : public IoWaiter {
@@ -60,6 +60,6 @@ private:
     std::atomic<uint32_t> waitingCount_ { 0 };
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EPOLL_IO_WAITER_H

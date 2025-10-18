@@ -21,7 +21,7 @@
 #include "frameworks/bridge/common/dom/dom_span.h"
 #include "frameworks/bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMText : public DOMNode {
     DECLARE_ACE_TYPE(DOMText, DOMNode);
@@ -49,6 +49,6 @@ private:
     void SetBoxAlignForText();
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_TEXT_H

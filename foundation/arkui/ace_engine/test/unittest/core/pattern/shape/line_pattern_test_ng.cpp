@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float START_ZERO = 0.0f;
 constexpr float END_ZERO = 0.0f;
@@ -320,4 +320,4 @@ HWTEST_F(LinePatternTestNg, MeasureContent005, TestSize.Level1)
     auto endPoint = ShapePoint(Dimension(END_ZERO), Dimension(END_ZERO));
     MeasureContentTest(&startPoint, &endPoint, false, true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

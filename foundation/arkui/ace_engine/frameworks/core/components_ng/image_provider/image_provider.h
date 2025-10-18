@@ -26,7 +26,7 @@
 #include "core/components_ng/render/canvas_image.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using DataReadyNotifyTask = std::function<void(const ImageSourceInfo& src)>;
 using LoadSuccessNotifyTask = std::function<void(const ImageSourceInfo& src)>;
@@ -136,6 +136,6 @@ private:
     static std::unordered_map<std::string, Task> tasks_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_IMAGE_PROVIDER_H

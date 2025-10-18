@@ -17,7 +17,7 @@
 
 #include "ge_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -34,4 +34,4 @@ void GEVisualEffectContainer::AddToChainedFilter(std::shared_ptr<Drawing::GEVisu
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

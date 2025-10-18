@@ -38,7 +38,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 
@@ -2491,4 +2491,4 @@ HWTEST_F(DialogPatternTestNg, DialogLayoutAlgorithm031, TestSize.Level1)
     EXPECT_EQ(dialogLayoutAlgorithm.alignment_, DialogAlignment::TOP_END);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

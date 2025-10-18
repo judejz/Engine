@@ -23,7 +23,7 @@
 #include "core/components_ng/layout/layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using AlignRulesItem = std::map<AlignDirection, AlignRule>;
 using TwoAlignedValues = std::pair<std::optional<float>, std::optional<float>>;
@@ -153,5 +153,5 @@ private:
     SizeF containerSizeWithoutPaddingBorder_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RELATIVE_CONTAINER_RELATIVE_CONTAINER_LAYOUT_ALGORITHM_H

@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/button/toggle_button_paint_property.h"
 #include "core/components_ng/pattern/button/toggle_button_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool ToggleButtonAccessibilityProperty::IsCheckable() const
 {
     return true;
@@ -34,4 +34,4 @@ bool ToggleButtonAccessibilityProperty::IsChecked() const
     CHECK_NULL_RETURN(toggleButtonPaintProperty, false);
     return toggleButtonPaintProperty->GetIsOn().value_or(false);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

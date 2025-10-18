@@ -27,7 +27,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 /**
  * @class UIServiceMgrClient
  * UIServiceMgrClient is used to access UIService manager services.
@@ -50,7 +50,7 @@ public:
     ErrCode ReturnRequest(
         const AAFwk::Want& want, const std::string& source, const std::string& data, const std::string& extraData);
 
-    ErrCode ShowDialog(const std::string& name, const std::string& params, OHOS::Rosen::WindowType windowType,
+    ErrCode ShowDialog(const std::string& name, const std::string& params, Keels::Rosen::WindowType windowType,
         int32_t x, int32_t y, int32_t width, int32_t height, DialogCallback callback, int32_t* id = nullptr);
 
     ErrCode CancelDialog(int32_t id);
@@ -69,5 +69,5 @@ private:
     static std::shared_ptr<UIServiceMgrClient> instance_;
     sptr<IRemoteObject> remoteObject_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // OHOS_AAFWK_UI_SERVICE_MANAGER_CLIENT_H

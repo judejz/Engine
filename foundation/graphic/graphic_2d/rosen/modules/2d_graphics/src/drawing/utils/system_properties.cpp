@@ -17,7 +17,7 @@
 #include <parameters.h>
 #include "utils/system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -37,4 +37,4 @@ const GpuApiType SystemProperties::systemGpuApiType_ = GpuApiType::VULKAN;
 #endif
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

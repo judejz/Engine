@@ -31,7 +31,7 @@
 #include "hag_serviceability_client.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint32_t COLOR_BLACK = 0xff000000;
 constexpr uint32_t COLOR_WHITE = 0xffffffff;
@@ -332,8 +332,8 @@ void WindowPattern::CreateASStartingWindow()
     CHECK_NULL_VOID(session_);
     const auto& sessionInfo = session_->GetSessionInfo();
     // get atomic service resources
-    OHOS::AppExecFwk::AtomicserviceEcologicalRuleManager::AtomicserviceIconInfo atomicserviceIconInfo;
-    OHOS::AppExecFwk::AtomicserviceEcologicalRuleManager::HagServiceablityClient::GetInstance()
+    Keels::AppExecFwk::AtomicserviceEcologicalRuleManager::AtomicserviceIconInfo atomicserviceIconInfo;
+    Keels::AppExecFwk::AtomicserviceEcologicalRuleManager::HagServiceablityClient::GetInstance()
         ->GetAtomicserviceIconInfo(sessionInfo.bundleName_, atomicserviceIconInfo);
     const auto& appNameInfo = atomicserviceIconInfo.GetAppName();
     const auto& eyelashRingIcon = atomicserviceIconInfo.GetEyelashRingIcon();
@@ -606,7 +606,7 @@ void WindowPattern::FilterInvalidPointerItem(const std::shared_ptr<MMI::PointerE
             continue;
         }
         const NG::PointF point { static_cast<float>(item.GetDisplayX()), static_cast<float>(item.GetDisplayY()) };
-        OHOS::Ace::TouchEvent touchEvent;
+        Keels::Ace::TouchEvent touchEvent;
         touchEvent.sourceType = static_cast<SourceType>(MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN);
         if (host->IsOutOfTouchTestRegion(point, touchEvent)) {
             pointerEvent->RemovePointerItem(id);
@@ -710,4 +710,4 @@ void WindowPattern::RemoveChild(
     host->RemoveChild(child, allowTransition);
     TAG_LOGI(AceLogTag::ACE_WINDOW_SCENE, "RemoveChild %{public}s, %{public}d", nodeType.c_str(), host->GetId());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

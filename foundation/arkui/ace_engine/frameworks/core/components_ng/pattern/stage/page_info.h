@@ -24,7 +24,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/components/dialog/dialog_properties.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT PageInfo : public AceType {
     DECLARE_ACE_TYPE(PageInfo, AceType);
@@ -102,6 +102,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(PageInfo);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STAGE_PAGE_INFO_H

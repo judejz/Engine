@@ -19,7 +19,7 @@
 #include "iproxy_broker.h"
 #include "syspara/parameters.h" // base/startup/init/interfaces/innerkits/include/
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 using namespace HdiCodecNamespace;
 
@@ -38,7 +38,7 @@ public:
 
 static bool IsPassthrough()
 {
-    static bool usePassthrough = OHOS::system::GetBoolParameter("image.codec.usePassthrough", false);
+    static bool usePassthrough = Keels::system::GetBoolParameter("image.codec.usePassthrough", false);
     LOGI("%{public}s mode", usePassthrough ? "passthrough" : "ipc");
     return usePassthrough;
 }
@@ -56,7 +56,7 @@ sptr<ICodecComponentManager> GetManager()
         return g_compMgrForHeif;
     }
     bool isDeathRecipientAdded = false;
-    const sptr<OHOS::IRemoteObject>& remote = OHOS::HDI::hdi_objcast<ICodecComponentManager>(g_compMgrForHeif);
+    const sptr<Keels::IRemoteObject>& remote = Keels::HDI::hdi_objcast<ICodecComponentManager>(g_compMgrForHeif);
     if (remote) {
         sptr<CodecHeifDeathRecipient> deathCallBack(new CodecHeifDeathRecipient());
         isDeathRecipientAdded = remote->AddDeathRecipient(deathCallBack);
@@ -93,4 +93,4 @@ vector<CodecCompCapability> GetCapList()
     }
     return capList;
 }
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

@@ -23,7 +23,7 @@
 #include "text/font_mgr.h"
 #include "utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 std::vector<std::string> GetDefaultFontFamilies();
@@ -31,6 +31,6 @@ std::vector<std::string> GetDefaultFontFamilies();
 std::shared_ptr<Drawing::FontMgr> GetDefaultFontManager();
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_PLATFORM_H

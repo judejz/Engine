@@ -22,10 +22,10 @@
 #include "base/utils/macros.h"
 
 class NativeEngine;
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class DeclarativeModulePreloader {
 public:
     static void Preload(NativeEngine& runtime);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_APPFRAMEWORK_UICONTENT_DECLARATIVE_MODULE_PRELOADER_H

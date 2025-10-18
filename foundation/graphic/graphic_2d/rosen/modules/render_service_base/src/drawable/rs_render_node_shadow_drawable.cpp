@@ -19,7 +19,7 @@
 #include "pipeline/rs_render_node.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS::Rosen::DrawableV2 {
+namespace Keels::Rosen::DrawableV2 {
 
 RSRenderNodeShadowDrawable::RSRenderNodeShadowDrawable(
     std::shared_ptr<const RSRenderNode> node, std::shared_ptr<RSRenderNodeDrawableAdapter> nodeDrawable)
@@ -58,4 +58,4 @@ void RSRenderNodeShadowDrawable::Draw(Drawing::Canvas& canvas)
         nodeDrawable_->drawCmdList_[i](&canvas, &rect);
     }
 }
-} // namespace OHOS::Rosen::DrawableV2
+} // namespace Keels::Rosen::DrawableV2

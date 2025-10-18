@@ -22,7 +22,7 @@
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 #include "frameworks/core/event/ace_event_handler.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void RefreshModelImpl::Create()
 {
@@ -194,4 +194,4 @@ void RefreshModelImpl::SetChangeEvent(std::function<void(const std::string)>&& c
 
 void RefreshModelImpl::SetCustomBuilder(const RefPtr<NG::UINode>& customBuilder) {}
 void RefreshModelImpl::SetLoadingText(const std::string& loadingText) {}
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

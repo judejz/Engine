@@ -72,7 +72,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double ICON_SIZE = 24;
 constexpr double ICON_HOT_ZONE_SIZE = 40;
@@ -1321,7 +1321,7 @@ HWTEST_F(TextFieldUXTest, TextAreaWordBreak004, TestSize.Level1)
      * @tc.step: step2. Set wordBreak invalid value
      */
     const uint32_t invalidValue = 3;
-    layoutProperty_->UpdateWordBreak((OHOS::Ace::WordBreak)invalidValue);
+    layoutProperty_->UpdateWordBreak((Keels::Ace::WordBreak)invalidValue);
     frameNode_->MarkModifyDone();
     EXPECT_EQ((uint32_t)(layoutProperty_->GetWordBreak().value()), invalidValue);
 }
@@ -1342,7 +1342,7 @@ HWTEST_F(TextFieldUXTest, TextAreaWordBreak005, TestSize.Level1)
      * @tc.step: step2. Set wordBreak invalid value
      */
     const int32_t invalidValue = -1;
-    layoutProperty_->UpdateWordBreak((OHOS::Ace::WordBreak)invalidValue);
+    layoutProperty_->UpdateWordBreak((Keels::Ace::WordBreak)invalidValue);
     frameNode_->MarkModifyDone();
     EXPECT_EQ((int32_t)(layoutProperty_->GetWordBreak().value()), invalidValue);
 }
@@ -1462,7 +1462,7 @@ HWTEST_F(TextFieldUXTest, TextAreaLayout004, TestSize.Level1)
      * @tc.step: step2. Set wordBreak invalid value
      */
     const uint32_t invalidValue = 3;
-    layoutProperty_->UpdateWordBreak((OHOS::Ace::WordBreak)invalidValue);
+    layoutProperty_->UpdateWordBreak((Keels::Ace::WordBreak)invalidValue);
     frameNode_->MarkModifyDone();
     EXPECT_EQ((uint32_t)(layoutProperty_->GetWordBreak().value()), invalidValue);
 
@@ -1497,7 +1497,7 @@ HWTEST_F(TextFieldUXTest, TextAreaLayout005, TestSize.Level1)
      * @tc.step: step2. Set wordBreak invalid value
      */
     const int32_t invalidValue = -1;
-    layoutProperty_->UpdateWordBreak((OHOS::Ace::WordBreak)invalidValue);
+    layoutProperty_->UpdateWordBreak((Keels::Ace::WordBreak)invalidValue);
     frameNode_->MarkModifyDone();
     EXPECT_EQ((int32_t)(layoutProperty_->GetWordBreak().value()), invalidValue);
 
@@ -1605,4 +1605,4 @@ HWTEST_F(TextFieldUXTest, TextAreaTextAlign001, TestSize.Level1)
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

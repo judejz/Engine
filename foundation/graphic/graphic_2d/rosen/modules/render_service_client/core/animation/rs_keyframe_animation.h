@@ -23,7 +23,7 @@
 #include "animation/rs_animation_timing_curve.h"
 #include "animation/rs_property_animation.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static constexpr int FRACTION_INDEX = 0;
 static constexpr int VALUE_INDEX = 1;
@@ -71,6 +71,6 @@ private:
     friend class RSImplicitKeyframeAnimationParam;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_KEYFRAME_ANIMATION_H

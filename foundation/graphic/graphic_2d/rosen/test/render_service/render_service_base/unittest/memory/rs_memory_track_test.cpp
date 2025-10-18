@@ -16,7 +16,7 @@
 #include <gtest/gtest.h>
 #include "memory/rs_memory_track.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSMemoryTrackTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -263,4 +263,4 @@ HWTEST_F(RSMemoryTrackTest, RemoveNodeFromMapTest002, testing::ext::TestSize.Lev
     int ret = 1;
     ASSERT_EQ(ret, 1);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

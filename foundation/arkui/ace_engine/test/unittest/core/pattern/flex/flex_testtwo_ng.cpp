@@ -39,7 +39,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const float FIRST_ITEM_WIDTH = 150.0f;
 const float FIRST_ITEM_HEIGHT = 75.0f;
@@ -1832,4 +1832,4 @@ HWTEST_F(FlexTestTwoNg, FlexDirectionWrapTest002, TestSize.Level1)
     EXPECT_EQ(thirdChildSize, SizeF(HALF_PERCENT_WIDTH, SMALL_ITEM_HEIGHT));
     EXPECT_EQ(thirdChildOffset, OffsetF(HALF_PERCENT_WIDTH / 2, verticalRemaining / 2 + SMALL_ITEM_HEIGHT));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

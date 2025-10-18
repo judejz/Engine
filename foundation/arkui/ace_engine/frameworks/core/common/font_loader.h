@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class FontLoader : public virtual AceType {
     DECLARE_ACE_TYPE(FontLoader, AceType);
@@ -52,6 +52,6 @@ protected:
     std::function<void()> variationChanged_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_FONT_LOADER_H

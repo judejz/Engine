@@ -15,10 +15,10 @@
 
 #include "xcollieInterface_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 XcollieInterface& XcollieInterface::GetInstance()
 {
     static XcollieInterfaceImpl instance;
     return instance;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

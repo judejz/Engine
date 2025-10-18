@@ -36,7 +36,7 @@
 #include "cxx.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 #ifdef UTILS_CXX_RUST
 bool RustLoadStringFromFile(const rust::String& filePath, rust::String& content);
 bool RustLoadStringFromFd(int fd, rust::String& content);

@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {} // namespace
 
 class AccessibilityUtilsTestNg : public testing::Test {
@@ -221,4 +221,4 @@ HWTEST_F(AccessibilityUtilsTestNg, AccessibilityUtilsTest005, TestSize.Level1)
     tempBest.SetLeft(20.0);
     EXPECT_FALSE(CheckBetterRect(nodeRect, FOCUS_DIRECTION_RIGHT, itemRect, tempBest));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

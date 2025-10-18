@@ -20,7 +20,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using LoadEvent = std::function<void(const std::string&)>;
 using DestroyEvent = std::function<void()>;
 using ExternalEvent = std::function<void(const std::string&, const uint32_t, const bool)>;
@@ -129,5 +129,5 @@ private:
     SurfaceChangedEvent controllerChangedEvent_;
     SurfaceDestroyedEvent controllerDestroyedEvent_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_XCOMPONENT_XCOMPONENT_EVENT_HUB_H

@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/select_overlay/select_overlay_pattern.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float VIEW_PORT_MODIFICATION_VALUE = 1.0f;
 }
@@ -420,4 +420,4 @@ bool SelectOverlayContentModifier::IsDraggingHandle(bool isFirst)
     CHECK_NULL_RETURN(overlayPattern, false);
     return overlayPattern->IsDraggingHandle(isFirst);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

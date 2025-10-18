@@ -25,7 +25,7 @@
 #include "utils/log.h"
 #include "skia_path.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -156,4 +156,4 @@ std::shared_ptr<SkRegion> SkiaRegion::GetSkRegion() const
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -17,7 +17,7 @@
 #include <iostream>
 #include "filter_para.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class FilterBlurPara : public FilterPara {
 public:
@@ -41,5 +41,5 @@ private:
     float radius_ = 0.0f;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // UIEFFECT_FILTER_BLUR_PARA_H

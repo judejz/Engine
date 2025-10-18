@@ -26,7 +26,7 @@
 #include "image_type.h"
 #include "pixel_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class BitmapTest {
@@ -47,5 +47,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // BITMAP_TEST_H

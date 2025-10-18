@@ -17,7 +17,7 @@
 
 #include "resource_manager_test_common.h"
 
-using namespace OHOS::Global::Resource;
+using namespace Keels::Global::Resource;
 using namespace testing::ext;
 namespace {
 class ResourceManagerTestString : public testing::Test {

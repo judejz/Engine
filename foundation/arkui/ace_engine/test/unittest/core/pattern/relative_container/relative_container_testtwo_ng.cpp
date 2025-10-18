@@ -38,7 +38,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const float CONTAINER_WIDTH = 300.0f;
 const float CONTAINER_HEIGHT = 300.0f;
@@ -1944,4 +1944,4 @@ HWTEST_F(RelativeContainerTestTwoNg, ChainTest0016, TestSize.Level1)
     EXPECT_EQ(frameNode_->GetChildByIndex(1)->GetGeometryNode()->GetFrameOffset().GetX(), 110.0f);
     EXPECT_EQ(frameNode_->GetChildByIndex(2)->GetGeometryNode()->GetFrameOffset().GetX(), 220.0f);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -22,7 +22,7 @@
 #include "ui_service_proxy.h"
 #include "ui_service_stub.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 bool UIServiceMgrProxy::WriteInterfaceToken(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(UIServiceMgrProxy::GetDescriptor())) {
@@ -157,4 +157,4 @@ int32_t UIServiceMgrProxy::ReturnRequest(
     }
     return reply.ReadInt32();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

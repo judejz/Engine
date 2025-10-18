@@ -25,7 +25,7 @@
 #include "buffer_extra_data_impl.h"
 #include "sync_fence.h"
 
-namespace OHOS {
+namespace Keels {
 namespace {
 constexpr size_t STR_LEN = 10;
 const uint8_t* g_data = nullptr;
@@ -160,7 +160,7 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     bool isShared = GetData<bool>();
     uint32_t seqNum = GetData<uint32_t>();
     BufferRequestConfig requestConfig = GetData<BufferRequestConfig>();
-    OHOS::Rect rect = GetData<OHOS::Rect>();
+    Keels::Rect rect = GetData<Keels::Rect>();
     int64_t timestamp = GetData<int64_t>();
     BufferFlushConfigWithDamages flushConfig = { .damages = { rect }, .timestamp = timestamp };
     uint32_t sequence = GetData<uint32_t>();
@@ -168,7 +168,7 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
 
     // test
     sptr<BufferQueue> bufferqueue = new BufferQueue(name, isShared);
-    sptr<OHOS::SurfaceBuffer> buffer = new SurfaceBufferImpl(seqNum);
+    sptr<Keels::SurfaceBuffer> buffer = new SurfaceBufferImpl(seqNum);
     sptr<BufferExtraData> bedata = GetBufferExtraDataFromData();
     IBufferProducer::RequestBufferReturnValue retval;
     retval.buffer = buffer;
@@ -187,12 +187,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
 
     return true;
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

@@ -29,7 +29,7 @@
 #include "common/rs_thread_handler_generic.h"
 #include "common/rs_thread_looper_impl.cpp"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 auto rsThreadHandlerGeneric = std::make_shared<RSThreadHandlerGeneric>();
 namespace {
@@ -189,20 +189,20 @@ bool DoGenericThreadMessage(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoCreateTask(data, size);            // CreateTask
-    OHOS::Rosen::DoPostTask(data, size);              // PostTask
-    OHOS::Rosen::DoPostTaskDelay(data, size);         // PostTaskDelay
-    OHOS::Rosen::DoCancelTask(data, size);            // CancelTask
-    OHOS::Rosen::DoIsValid(data, size);               // IsValid
-    OHOS::Rosen::DoCreate(data, size);                // Create
-    OHOS::Rosen::DoStaticCreateTask(data, size);      // StaticCreateTask
-    OHOS::Rosen::DoGenericMessageHandler(data, size); // GenericMessageHandler
-    OHOS::Rosen::DoGenericThreadMessage(data, size);  // GenericThreadMessage
+    Keels::Rosen::DoCreateTask(data, size);            // CreateTask
+    Keels::Rosen::DoPostTask(data, size);              // PostTask
+    Keels::Rosen::DoPostTaskDelay(data, size);         // PostTaskDelay
+    Keels::Rosen::DoCancelTask(data, size);            // CancelTask
+    Keels::Rosen::DoIsValid(data, size);               // IsValid
+    Keels::Rosen::DoCreate(data, size);                // Create
+    Keels::Rosen::DoStaticCreateTask(data, size);      // StaticCreateTask
+    Keels::Rosen::DoGenericMessageHandler(data, size); // GenericMessageHandler
+    Keels::Rosen::DoGenericThreadMessage(data, size);  // GenericThreadMessage
     return 0;
 }

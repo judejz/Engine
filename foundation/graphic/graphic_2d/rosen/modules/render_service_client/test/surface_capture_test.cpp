@@ -31,8 +31,8 @@
 #include "ui/rs_surface_node.h"
 #include "pixel_map.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 using namespace std;
 
 std::unique_ptr<RSSurfaceFrame> framePtr;

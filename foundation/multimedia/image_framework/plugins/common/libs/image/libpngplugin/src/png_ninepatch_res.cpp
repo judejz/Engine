@@ -20,7 +20,7 @@
 #include <arpa/inet.h>
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 static void Fill9patchOffsets(PngNinePatchRes* patch)
 {
@@ -84,4 +84,4 @@ size_t PngNinePatchRes::SerializedSize() const
     return 32 + numXDivs * sizeof(int32_t) + numYDivs * sizeof(int32_t) + numColors * sizeof(uint32_t);
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

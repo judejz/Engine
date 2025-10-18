@@ -30,11 +30,11 @@
 #include "core/pipeline/base/element_register.h"
 
 struct _ArkUINodeAdapter {
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::NativeLazyForEachBuilder> builder;
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::LazyForEachNode> node;
+    Keels::Ace::RefPtr<Keels::Ace::NG::NativeLazyForEachBuilder> builder;
+    Keels::Ace::RefPtr<Keels::Ace::NG::LazyForEachNode> node;
 };
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void NativeLazyForEachBuilder::RegisterDataChangeListener(const RefPtr<V2::DataChangeListener>& listener)
 {
@@ -280,9 +280,9 @@ std::vector<ArkUINodeHandle> UINodeAdapter::GetAllItems()
     return items;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
-namespace OHOS::Ace::NodeAdapter {
+namespace Keels::Ace::NodeAdapter {
 namespace {
 
 ArkUINodeAdapterHandle Create()
@@ -449,4 +449,4 @@ const CJUINodeAdapterAPI* GetCJUINodeAdapterAPI()
     return &impl;
 }
 
-} // namespace OHOS::Ace::NodeAdapter
+} // namespace Keels::Ace::NodeAdapter

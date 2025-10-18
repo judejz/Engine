@@ -24,7 +24,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr int64_t FOO_MAX_LEN = 20 * 1024 * 1024;
 bool FileAssetProviderImpl::Initialize(const std::string& packagePath, const std::vector<std::string>& assetBasePaths)
 {
@@ -139,4 +139,4 @@ void FileAssetProviderImpl::GetAssetList(const std::string& path, std::vector<st
         }
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

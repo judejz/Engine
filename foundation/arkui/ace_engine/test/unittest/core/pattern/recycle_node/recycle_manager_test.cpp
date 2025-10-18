@@ -38,7 +38,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RecycleManagerTest : public testing::Test {
 public:
     void SetUp() override;
@@ -153,4 +153,4 @@ HWTEST_F(RecycleManagerTest, RecycleConfigTest001, TestSize.Level1)
     ASSERT_EQ(ContainConfig(it2->second->config, config2), true);
     Clear();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

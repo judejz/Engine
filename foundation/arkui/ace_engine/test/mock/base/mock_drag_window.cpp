@@ -16,7 +16,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<DragWindow> DragWindow::CreateDragWindow(
     const std::string& /* windowName */, int32_t /* x */, int32_t /* y */, uint32_t /* width */, uint32_t /* height */)
 {
@@ -36,4 +36,4 @@ RefPtr<DragWindow> DragWindow::CreateTextDragWindow(
     static RefPtr<DragWindow> dragWindow = AceType::MakeRefPtr<MockDragWindow>();
     return dragWindow;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

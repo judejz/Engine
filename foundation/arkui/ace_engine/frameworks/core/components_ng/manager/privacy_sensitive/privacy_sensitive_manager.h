@@ -23,7 +23,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // PrivacySensitiveManager stores sensitive node to apply style correctly.
 class PrivacySensitiveManager : public virtual AceType {
     DECLARE_ACE_TYPE(PrivacySensitiveManager, AceType);
@@ -73,5 +73,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(PrivacySensitiveManager);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_PRIVACY_SENSITIVE_PRIVACY_SENSITIVE_MANAGER_H

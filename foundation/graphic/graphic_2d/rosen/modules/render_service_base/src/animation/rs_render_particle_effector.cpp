@@ -24,7 +24,7 @@
 #endif
 
 #include "animation/rs_value_estimator.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr float DEGREE_TO_RADIAN = M_PI / 180;
 RSRenderParticleEffector::RSRenderParticleEffector() {}
@@ -310,4 +310,4 @@ void RSRenderParticleEffector::Update(const std::shared_ptr<RSRenderParticle>& p
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

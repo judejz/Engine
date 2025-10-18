@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSDropFrameProcessorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -104,11 +104,11 @@ HWTEST_F(RSDropFrameProcessorTest, TestDropFrame001, TestSize.Level1)
         sptr<SurfaceBuffer> buffer;
         sptr<SyncFence> requestFence = SyncFence::INVALID_FENCE;
         GSError ret = psurf->RequestBuffer(buffer, requestFence, requestConfig);
-        ASSERT_EQ(ret, OHOS::GSERROR_OK);
+        ASSERT_EQ(ret, Keels::GSERROR_OK);
         ASSERT_NE(buffer, nullptr);
         sptr<SyncFence> flushFence = SyncFence::INVALID_FENCE;
         ret = psurf->FlushBuffer(buffer, flushFence, flushConfig);
-        ASSERT_EQ(ret, OHOS::GSERROR_OK);
+        ASSERT_EQ(ret, Keels::GSERROR_OK);
         usleep(40000); // every frame wait 40 microseconds
     }
 
@@ -116,4 +116,4 @@ HWTEST_F(RSDropFrameProcessorTest, TestDropFrame001, TestSize.Level1)
     RSBaseRenderUtil::DropFrameProcess(*rsNode->GetRSSurfaceHandler());
     ASSERT_EQ(2, rsNode->GetRSSurfaceHandler()->GetAvailableBufferCount());
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

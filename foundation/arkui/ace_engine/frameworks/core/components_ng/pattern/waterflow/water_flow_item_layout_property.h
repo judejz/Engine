@@ -20,7 +20,7 @@
 #include "core/components_ng/layout/layout_property.h"
 #include "core/components_ng/property/measure_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT WaterFlowItemLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(WaterFlowItemLayoutProperty, LayoutProperty);
 
@@ -97,5 +97,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(WaterFlowItemLayoutProperty);
     std::unique_ptr<MeasureProperty> originalConstraint_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_ITEM_LAYOUT_PROPERTY_H

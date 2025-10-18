@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderFrameRateLinkerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -80,4 +80,4 @@ HWTEST_F(RSRenderFrameRateLinkerTest, GenerateId, TestSize.Level1)
     auto id2 = frameRateLinker->GenerateId();
     EXPECT_LT(id1, id2);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

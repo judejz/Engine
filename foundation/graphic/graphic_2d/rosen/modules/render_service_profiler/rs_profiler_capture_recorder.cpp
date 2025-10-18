@@ -42,7 +42,7 @@
 #include "rs_profiler_settings.h"
 #include "rs_profiler_utils.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 static const Int32Parameter MSKP_COUNTER("mskp.counter");
 static const Int32Parameter MSKP_MAX("mskp.max");
@@ -280,4 +280,4 @@ void RSCaptureRecorder::EndCaptureMSKP()
     }
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

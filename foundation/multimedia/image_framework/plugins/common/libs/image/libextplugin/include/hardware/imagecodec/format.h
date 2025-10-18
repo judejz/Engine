@@ -21,7 +21,7 @@
 #include <any>
 #include <memory>
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 class Format {
 public:
     Format() = default;
@@ -51,5 +51,5 @@ public:
 private:
     std::unordered_map<std::string, std::any> m_items;
 };
-};     // namespace OHOS::ImagePlugin
+};     // namespace Keels::ImagePlugin
 #endif // IMAGE_CODEC_FORMAT_H

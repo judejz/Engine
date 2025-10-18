@@ -38,7 +38,7 @@ using namespace testing;
 using namespace testing::ext;
 using ::testing::_;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 RefPtr<MockTaskExecutor> MOCK_TASK_EXECUTOR;
 } // namespace
@@ -86,4 +86,4 @@ HWTEST_F(WindowTest, Window002, TestSize.Level1)
     window.OnVsync(nanoTimestamp, frameCount);
     EXPECT_FALSE(window.isRequestVsync_);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

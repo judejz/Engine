@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSOcclusionConfigTest : public testing::Test {
 public:
@@ -52,4 +52,4 @@ HWTEST_F(RSOcclusionConfigTest, IsAlphaWindow001, TestSize.Level1)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

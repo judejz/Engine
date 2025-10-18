@@ -52,7 +52,7 @@
 #undef LOG_LABEL
 #endif
 
-static constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, FR_LOG_DOMAIN, FR_LOG_TAG };
+static constexpr Keels::HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, FR_LOG_DOMAIN, FR_LOG_TAG };
 
 #define FR_FILENAME (__builtin_strrchr(__FILE__, '/') ? __builtin_strrchr(__FILE__, '/') + 1 : __FILE__)
 #ifdef IS_RELEASE_VERSION

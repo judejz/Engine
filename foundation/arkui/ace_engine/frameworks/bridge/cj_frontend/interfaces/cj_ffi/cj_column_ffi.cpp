@@ -21,8 +21,8 @@
 #include "core/components_ng/pattern/linear_layout/column_model_ng.h"
 #include "core/common/container.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 namespace {
 const std::vector<FlexAlign> FLEX_ALIGNS = { FlexAlign::AUTO, FlexAlign::FLEX_START, FlexAlign::CENTER,

@@ -24,8 +24,8 @@
 #include "pixel_convert_adapter.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 
 constexpr uint8_t ASTC_MAGIC_0 = 0x13; // ASTC MAGIC ID 0x13
@@ -691,4 +691,4 @@ HWTEST_F(PixelAstcTest, PixelAstcTest026, TestSize.Level3)
     GTEST_LOG_(INFO) << "PixelAstcTest: PixelAstcTest026 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

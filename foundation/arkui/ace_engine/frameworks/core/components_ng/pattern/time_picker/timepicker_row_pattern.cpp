@@ -28,7 +28,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t CHILD_WITH_AMPM_SIZE = 3;
 constexpr int32_t CHILD_WITHOUT_AMPM_SIZE = 2;
@@ -1227,4 +1227,4 @@ void TimePickerRowPattern::OnColorConfigurationUpdate()
     }
     host->MarkModifyDone();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

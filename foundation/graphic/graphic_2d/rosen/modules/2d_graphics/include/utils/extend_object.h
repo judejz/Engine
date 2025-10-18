@@ -22,7 +22,7 @@
 
 #include "utils/drawing_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 /*
@@ -40,5 +40,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // DRAWING_EXTEND_OBJECT_H

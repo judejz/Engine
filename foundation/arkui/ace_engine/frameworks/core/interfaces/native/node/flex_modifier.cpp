@@ -23,7 +23,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "frameworks/core/components/common/layout/constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int NUM_0 = 0;
 constexpr int NUM_1 = 1;
 constexpr int NUM_2 = 2;
@@ -80,7 +80,7 @@ void SetFlexOptions(ArkUINodeHandle node, int* options, int length)
     if (wrap <= 0) {
         FlexModelNG::SetFlexRow(frameNode);
         if (direction >= 0 && direction <= DIRECTION_MAX_VALUE) {
-            FlexModelNG::SetFlexDirection(frameNode, static_cast<OHOS::Ace::FlexDirection>(direction));
+            FlexModelNG::SetFlexDirection(frameNode, static_cast<Keels::Ace::FlexDirection>(direction));
         }
 
         if (justifyContent >= 0 && justifyContent <= MAIN_ALIGN_MAX_VALUE) {
@@ -93,7 +93,7 @@ void SetFlexOptions(ArkUINodeHandle node, int* options, int length)
     } else if (wrap > 0) {
         FlexModelNG::SetFlexWrap(frameNode);
         if (direction >= 0 && direction <= DIRECTION_MAX_VALUE) {
-            FlexModelNG::SetFlexDirection(frameNode, static_cast<OHOS::Ace::FlexDirection>(direction));
+            FlexModelNG::SetFlexDirection(frameNode, static_cast<Keels::Ace::FlexDirection>(direction));
             // WrapReverse means wrapVal = 2. Wrap means wrapVal = 1.
             direction <= 1 ? direction += NUM_2 * (wrap - NUM_1) : direction -= NUM_2 * (wrap - NUM_1);
             FlexModelNG::SetFlexWrapDirection(frameNode, static_cast<WrapDirection>(direction));
@@ -122,7 +122,7 @@ void ResetFlexOptions(ArkUINodeHandle node)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     FlexModelNG::SetFlexRow(frameNode);
-    FlexModelNG::SetFlexDirection(frameNode, OHOS::Ace::FlexDirection::ROW);
+    FlexModelNG::SetFlexDirection(frameNode, Keels::Ace::FlexDirection::ROW);
     FlexModelNG::SetFlexJustifyContent(frameNode, NUM_1);
     FlexModelNG::SetFlexAlignItems(frameNode, NUM_1);
     FlexModelNG::SetFlexAlignContent(frameNode, NUM_1);
@@ -174,4 +174,4 @@ const CJUIFlexModifier* GetCJUIFlexModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

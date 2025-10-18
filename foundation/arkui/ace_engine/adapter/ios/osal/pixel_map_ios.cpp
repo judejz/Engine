@@ -18,7 +18,7 @@
 #include "adapter/ios/osal/pixel_map_ios.h"
 #include "core/image/image_file_cache.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 PixelFormat PixelMapIOS::PixelFormatConverter(Media::PixelFormat pixelFormat)
 {
@@ -243,4 +243,4 @@ void PixelMapIOS::Scale(float xAxis, float yAxis, const AceAntiAliasingOption& o
 }
 
 void PixelMapIOS::SavePixelMapToFile(const std::string& dst) const {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

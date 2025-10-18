@@ -23,7 +23,7 @@
 #include "napi_common_want.h"
 #include "window_view_adapter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 napi_value AttachJsAbilityContext(napi_env env, void* value, void*)
@@ -482,4 +482,4 @@ void JsAbility::OnAbilityResult(int32_t requestCode, int32_t resultCode, const A
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

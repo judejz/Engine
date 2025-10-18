@@ -21,7 +21,7 @@
 #include <string>
 #include "image_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 class ColorUtils {
@@ -33,5 +33,5 @@ public:
     static uint16_t GetPrimaries(ColorManager::ColorSpaceName name);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_COLOR_UTILS_H

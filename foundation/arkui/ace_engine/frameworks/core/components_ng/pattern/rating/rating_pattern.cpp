@@ -33,7 +33,7 @@
 #include "core/image/image_source_info.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t RATING_IMAGE_SUCCESS_CODE = 0b111;
 constexpr int32_t DEFAULT_RATING_TOUCH_STAR_NUMBER = 0;
 
@@ -915,4 +915,4 @@ RefPtr<FrameNode> RatingPattern::BuildContentModifierNode()
     RatingConfiguration ratingConfiguration(starNum, isIndicator, ratingScore, stepSize, enabled);
     return (makeFunc_.value())(ratingConfiguration);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

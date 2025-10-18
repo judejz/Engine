@@ -18,13 +18,13 @@
 
 #include "core/components_ng/pattern/blank/blank_model.h"
 
-namespace OHOS::Ace::Framework {
-class BlankModelImpl : public OHOS::Ace::BlankModel {
+namespace Keels::Ace::Framework {
+class BlankModelImpl : public Keels::Ace::BlankModel {
 public:
     void Create() override;
     void SetBlankMin(const Dimension& blankMin) override;
     void SetHeight(const Dimension& height) override;
     void SetColor(const Color& color) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_BLANK_MODEL_IMPL_H

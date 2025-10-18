@@ -31,7 +31,7 @@
 #include "base/resource/ace_res_data_struct.h"
 #include "core/common/ace_engine.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 void AceApplicationInfoImpl::ChangeLocale(const std::string& language, const std::string& countryOrRegion)
 {
@@ -103,13 +103,13 @@ AceApplicationInfoImpl& AceApplicationInfoImpl::GetInstance()
 
 void AceApplicationInfoImpl::SetDebug(bool isDebugVersion, bool needDebugBreakpoint) {}
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 AceApplicationInfo& AceApplicationInfo::GetInstance()
 {
     return Platform::AceApplicationInfoImpl::GetInstance();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

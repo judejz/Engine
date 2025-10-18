@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/checkboxgroup/checkboxgroup_pattern.h"
 #include "core/components_ng/pattern/stage/page_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool CheckBoxGroupAccessibilityProperty::IsCheckable() const
 {
     return true;
@@ -81,4 +81,4 @@ void CheckBoxGroupAccessibilityProperty::GetExtraElementInfo(Accessibility::Extr
         "CheckboxGroupSelectedStatus", static_cast<int32_t>(checkBoxGroupSelectStatus));
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

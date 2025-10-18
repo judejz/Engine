@@ -26,7 +26,7 @@
 #include "core/components_ng/gestures/recognizers/multi_fingers_recognizer.h"
 #include "core/gestures/click_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using OnAccessibilityEventFunc = std::function<void(AccessibilityEventType)>;
 
 class ClickRecognizer : public MultiFingersRecognizer {
@@ -150,6 +150,6 @@ private:
     OnAccessibilityEventFunc onAccessibilityEventFunc_ = nullptr;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_RECOGNIZERS_CLICK_RECOGNIZER_H

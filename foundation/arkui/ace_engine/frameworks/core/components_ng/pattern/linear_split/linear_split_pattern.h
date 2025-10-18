@@ -29,7 +29,7 @@
 #include "core/components_ng/pattern/linear_split/linear_split_paint_method.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class LinearSplitPattern : public Pattern {
     DECLARE_ACE_TYPE(LinearSplitPattern, Pattern);
@@ -111,6 +111,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(LinearSplitPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LINEAR_SPLIT_LINEAR_SPLIT_PATTERN_H

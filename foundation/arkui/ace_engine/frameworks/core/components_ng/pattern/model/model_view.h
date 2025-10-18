@@ -37,7 +37,7 @@
 #include "scene_adapter/intf_scene_adapter.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct ModelViewContext {
     std::string bundleName_;
@@ -70,5 +70,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_VIEW_H

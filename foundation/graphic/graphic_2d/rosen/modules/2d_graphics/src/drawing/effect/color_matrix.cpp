@@ -19,7 +19,7 @@
 
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 // Hue RGB constant
@@ -144,4 +144,4 @@ void ColorMatrix::SetSaturation(scalar sat)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -19,7 +19,7 @@
 #include <map>
 #include <mutex>
 
-namespace OHOS {
+namespace Keels {
 
 /**
  * @brief Provides interfaces for thread-safe map operations.
@@ -224,5 +224,5 @@ private:
     }
 };
 
-} // namespace OHOS
+} // namespace Keels
 #endif

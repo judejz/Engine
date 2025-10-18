@@ -18,12 +18,12 @@
 
 #include "core/components_ng/pattern/web/richtext_model.h"
 
-namespace OHOS::Ace::Framework {
-class RichTextModelImpl : public OHOS::Ace::RichTextModel {
+namespace Keels::Ace::Framework {
+class RichTextModelImpl : public Keels::Ace::RichTextModel {
 public:
     void Create(const std::string&) override;
     void SetOnPageStart(std::function<void(const BaseEventInfo*)>&& onStarted) override;
     void SetOnPageFinish(std::function<void(const BaseEventInfo*)>&& onFinish) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_RICHTEXT_MODEL_IMPL_H

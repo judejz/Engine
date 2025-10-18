@@ -21,7 +21,7 @@
 #include <string>
 
 struct GLFWwindow;
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class GlfwRenderContext {
 public:
     using OnMouseButtonFunc = std::function<void(int button, bool pressed, int mods)>;
@@ -82,6 +82,6 @@ private:
     int32_t width_ = 0;
     int32_t height_ = 0;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // GLFW_RENDER_CONTEXT_EXPORT_GLFW_RENDER_CONTEXT

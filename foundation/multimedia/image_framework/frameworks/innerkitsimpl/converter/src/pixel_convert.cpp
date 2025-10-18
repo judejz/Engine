@@ -45,7 +45,7 @@ extern "C" {
 #undef LOG_TAG
 #define LOG_TAG "PixelConvert"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 #if __BYTE_ORDER == __LITTLE_ENDIAN
@@ -1609,4 +1609,4 @@ void PixelConvert::Convert(void* destinationPixels, const uint8_t* sourcePixels,
     procFunc_(destinationPixels, sourcePixels, sourcePixelsNum, procFuncExtension_);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

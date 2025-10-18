@@ -57,7 +57,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 using HiddenChangeEvent = std::function<void(bool)>;
 constexpr uint32_t SECONDS_PER_HOUR = 3600;
@@ -257,7 +257,7 @@ Gradient ConvertToGradient(Color color)
     gradientColorBegin.SetLinearColor(LinearColor(color));
     gradientColorBegin.SetDimension(Dimension(0.0f));
     gradient.AddColor(gradientColorBegin);
-    OHOS::Ace::NG::GradientColor gradientColorEnd;
+    Keels::Ace::NG::GradientColor gradientColorEnd;
     gradientColorEnd.SetLinearColor(LinearColor(color));
     gradientColorEnd.SetDimension(Dimension(1.0f));
     gradient.AddColor(gradientColorEnd);
@@ -1680,7 +1680,7 @@ void VideoPattern::ChangeFullScreenButtonTag(bool isFullScreen, RefPtr<FrameNode
     fullScreenBtn->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
 }
 
-void VideoPattern::SetCurrentTime(float currentPos, OHOS::Ace::SeekMode seekMode)
+void VideoPattern::SetCurrentTime(float currentPos, Keels::Ace::SeekMode seekMode)
 {
     if (!mediaPlayer_ || !mediaPlayer_->IsMediaPlayerValid() || !isPrepared_) {
         return;
@@ -1693,7 +1693,7 @@ void VideoPattern::SetCurrentTime(float currentPos, OHOS::Ace::SeekMode seekMode
 
 void VideoPattern::OnSliderChange(float posTime, int32_t mode)
 {
-    SetCurrentTime(posTime, OHOS::Ace::SeekMode::SEEK_CLOSEST);
+    SetCurrentTime(posTime, Keels::Ace::SeekMode::SEEK_CLOSEST);
     auto eventHub = GetEventHub<VideoEventHub>();
     CHECK_NULL_VOID(eventHub);
     auto json = JsonUtil::Create(true);
@@ -1773,7 +1773,7 @@ void VideoPattern::EnableDrag()
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     auto layoutProperty = GetLayoutProperty<VideoLayoutProperty>();
-    auto dragEnd = [wp = WeakClaim(this)](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) {
+    auto dragEnd = [wp = WeakClaim(this)](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) {
         auto videoPattern = wp.Upgrade();
         CHECK_NULL_VOID(videoPattern);
         auto videoLayoutProperty = videoPattern->GetLayoutProperty<VideoLayoutProperty>();
@@ -2107,4 +2107,4 @@ void VideoPattern::OnWindowHide()
 #endif
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

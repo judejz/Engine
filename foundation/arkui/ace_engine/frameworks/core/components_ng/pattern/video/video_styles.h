@@ -21,7 +21,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct VideoStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(VideoSource, std::string);
@@ -31,6 +31,6 @@ struct VideoStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(VideoSize, SizeF);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_VIDEO_VIDEO_STYLES_H

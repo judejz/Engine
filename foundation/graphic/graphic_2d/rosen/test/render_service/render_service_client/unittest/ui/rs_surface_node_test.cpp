@@ -22,7 +22,7 @@ using namespace testing::ext;
 static constexpr uint32_t FIRST_COLOR_VALUE = 0x034123;
 static constexpr uint32_t SECOND_COLOR_VALUE = 0x45ba87;
 static constexpr uint32_t THIRD_COLOR_VALUE = 0x32aadd;
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSSurfaceNodeTest : public testing::Test {
 public:
     constexpr static float floatData[] = {
@@ -1578,4 +1578,4 @@ HWTEST_F(RSSurfaceNodeTest, GetSkipDraw, TestSize.Level1)
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
     EXPECT_FALSE(surfaceNode->GetSkipDraw());
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

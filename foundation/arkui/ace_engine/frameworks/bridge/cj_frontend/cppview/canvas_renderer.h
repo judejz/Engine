@@ -27,15 +27,15 @@
 #include "core/components_ng/pattern/canvas/canvas_rendering_context_2d_model_ng.h"
 #include "core/components_ng/pattern/canvas/offscreen_canvas_pattern.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 struct Metrics {
     double width;
     double height;
 };
 
-class ACE_EXPORT NativeCanvasRenderer : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeCanvasRenderer, OHOS::FFI::FFIData)
+class ACE_EXPORT NativeCanvasRenderer : public Keels::FFI::FFIData {
+    DECL_TYPE(NativeCanvasRenderer, Keels::FFI::FFIData)
 public:
     explicit NativeCanvasRenderer(bool antialias);
     ~NativeCanvasRenderer() override;
@@ -97,7 +97,7 @@ public:
     int64_t CreateLinearGradient(double x0, double y0, double x1, double y1);
     int64_t CreateRadialGradient(double x0, double y0, double r0, double x1, double y1, double r1);
     void DrawImage(const CanvasImage& image);
-    // void DrawImage(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const CanvasImage& image);   // [TODO] support
+    // void DrawImage(const RefPtr<Keels::Ace::PixelMap>& pixelMap, const CanvasImage& image);   // [TODO] support
     // pixelMap
     std::unique_ptr<ImageData> GetImageData(double fLeft, double fTop, double fWidth, double fHeight);
     // int64_t GetPixelMap(double left, double top, double width, double height);   // [TODO] support pixelMap
@@ -114,5 +114,5 @@ private:
     ImageData imageData_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_CAVANS_RENDERER_H

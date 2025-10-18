@@ -20,7 +20,7 @@
 
 #include "convert.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #ifndef USE_GRAPHIC_TEXT_GINE
 TextRect::TextRect(Drawing::RectF rect, TextDirection direction)
@@ -188,4 +188,4 @@ Boundary Typography::GetActualTextRange(int lineNumber, bool includeSpaces)
 }
 } // namespace AdapterTextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

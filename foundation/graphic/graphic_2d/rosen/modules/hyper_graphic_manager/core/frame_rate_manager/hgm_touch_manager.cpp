@@ -20,7 +20,7 @@
 #include "hgm_task_handle_thread.h"
 #include "hgm_touch_manager.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace {
 constexpr int32_t UP_TIMEOUT_MS = 3000;
 constexpr int32_t RS_IDLE_TIMEOUT_MS = 600;
@@ -109,4 +109,4 @@ void HgmTouchManager::ExecuteCallback(const std::function<void()>& callback)
         handler_->PostTask(callback);
     }
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

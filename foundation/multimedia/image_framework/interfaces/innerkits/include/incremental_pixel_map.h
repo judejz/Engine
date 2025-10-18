@@ -21,7 +21,7 @@
 #include "pixel_map.h"
 #include "peer_listener.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class ImageSource;
 
@@ -63,6 +63,6 @@ private:
     ImageSource* imageSource_ = nullptr;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INCREMENTAL_PIXEL_MAP_H

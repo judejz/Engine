@@ -25,7 +25,7 @@
 #include "base/thread/task_executor.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 template<class T>
 class UpdateConfigManager : public virtual AceType {
     DECLARE_ACE_TYPE(UpdateConfigManager<T>, AceType);
@@ -111,5 +111,5 @@ private:
 
     T aceConfig_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ARKUI_ACE_ENGINE_FRAMEWORKS_CORE_COMMON_UPDATE_CONFIG_MANAGER_H

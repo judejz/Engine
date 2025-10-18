@@ -83,18 +83,18 @@
 
 #ifdef RS_PROFILER_ENABLED
 
-namespace OHOS {
+namespace Keels {
 class Parcel;
 class MessageParcel;
 class MessageOption;
 
-} // namespace OHOS
+} // namespace Keels
 
-namespace OHOS::Media {
+namespace Keels::Media {
 class PixelMap;
-} // namespace OHOS::Media
+} // namespace Keels::Media
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class RSRenderService;
 class RSMainThread;
@@ -367,7 +367,7 @@ private:
     RSB_EXPORT static bool testing_;
 };
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // RS_PROFILER_ENABLED
 

@@ -19,7 +19,7 @@
 #include <cstdint>
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Resource {
 struct Configuration {
     int32_t direction;
@@ -65,6 +65,6 @@ public:
     virtual void GetLocales(bool includeSystem, std::vector<std::string> &outValue) = 0;
 };
 } // namespace Resource
-} // namespace OHOS
+} // namespace Keels
 
 #endif

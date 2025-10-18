@@ -20,7 +20,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using LabelTriggerClickHandler = std::function<void()>;
 class LabelTrigger : public AceType {
@@ -56,6 +56,6 @@ private:
     RefPtr<LabelTrigger> trigger_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_LABEL_TARGET_H

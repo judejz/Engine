@@ -15,7 +15,7 @@
 
 #include "tabs_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1540,4 +1540,4 @@ HWTEST_F(TabsLayoutAlgorithmTest, TabsLayoutAlgorithmMeasure019, TestSize.Level1
     EXPECT_EQ(tabsFrameSize.Width(), layoutSize);
     EXPECT_EQ(tabsFrameSize.Height(), TABS_PADDING * 4 + SWIPER_HEIGHT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

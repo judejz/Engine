@@ -29,7 +29,7 @@
 #include "draw/color.h"
 #include "draw/pen.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSDirtyRegionManager;
 class RSProperties;
@@ -116,6 +116,6 @@ private:
     void ProcessOtherSurfaceRenderNode(RSSurfaceRenderNode& node);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_RENDER_THREAD_VISITOR_H

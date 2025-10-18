@@ -17,7 +17,7 @@
 #ifndef ADAPTER_TYPE_H
 #define ADAPTER_TYPE_H
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 enum class AdapterType {
@@ -29,5 +29,5 @@ enum class AdapterType {
 enum class DrawingType { COMMON, RECORDING, OVER_DRAW, NO_DRAW, PAINT_FILTER };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

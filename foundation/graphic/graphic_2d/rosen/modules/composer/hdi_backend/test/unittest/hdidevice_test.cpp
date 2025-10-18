@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HdiDeviceTest : public testing::Test {
 public:
@@ -204,4 +204,4 @@ HWTEST_F(HdiDeviceTest, LayerFuncs002, Function | MediumTest | Level3)
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

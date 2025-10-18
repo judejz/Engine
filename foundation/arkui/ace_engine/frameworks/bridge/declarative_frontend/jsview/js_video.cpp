@@ -26,7 +26,7 @@
 #include "xpower_event_jsvm.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<VideoModel> VideoModel::instance_ = nullptr;
 std::mutex VideoModel::mutex_;
@@ -50,9 +50,9 @@ VideoModel* VideoModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSVideo::Create(const JSCallbackInfo& info)
 {
@@ -440,4 +440,4 @@ void JSVideo::JSBind(BindingTarget globalObj)
     JSClass<JSVideo>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

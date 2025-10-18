@@ -22,8 +22,8 @@
 #include "mock_data_stream.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace ImagePlugin {
 static constexpr size_t STREAM_SIZE = 1000;
 const std::string ORIENTATION = "Orientation";
@@ -1421,4 +1421,4 @@ HWTEST_F(JpegDecoderTest, GetFilterAreaTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "JpegDecoderTest: GetFilterAreaTest001 end";
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

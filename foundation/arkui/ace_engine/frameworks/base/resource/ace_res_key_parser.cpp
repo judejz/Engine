@@ -32,7 +32,7 @@
 #include "base/log/log.h"
 #include "base/utils/string_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr int32_t MCC_MNC_KEYWORD_LEN = 3;
@@ -404,4 +404,4 @@ std::string AceResKeyParser::GetScreenLongByType(LongScreenType type) const
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

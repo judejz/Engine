@@ -43,7 +43,7 @@
 
 using namespace Commonlibrary::Concurrent::WorkerModule;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSDynamicComponent::JSBind(BindingTarget globalObj)
 {
@@ -144,4 +144,4 @@ void JSDynamicComponent::Height(const JSCallbackInfo& info)
     }
     UIExtensionModel::GetInstance()->SetAdaptiveHeight(!parseResult || value.Unit() == DimensionUnit::AUTO);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

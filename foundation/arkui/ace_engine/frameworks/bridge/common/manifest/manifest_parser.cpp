@@ -15,7 +15,7 @@
 
 #include "frameworks/bridge/common/manifest/manifest_parser.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 ManifestParser::ManifestParser()
     : manifestAppInfo_(Referenced::MakeRefPtr<ManifestAppInfo>()),
@@ -69,4 +69,4 @@ void ManifestParser::Parse(const std::string& contents)
 
 void ManifestParser::Printer() {}
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

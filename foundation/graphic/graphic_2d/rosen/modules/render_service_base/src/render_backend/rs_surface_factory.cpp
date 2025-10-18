@@ -19,7 +19,7 @@
 #include "utils/log.h"
 #include "ohos/rs_render_surface_ohos.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::shared_ptr<RSRenderSurface> RSSurfaceFactory::CreateRSSurface(
     const PlatformName& platformName, const sptr<Surface>& surface, std::shared_ptr<DrawingContext> drawingContext)
@@ -31,4 +31,4 @@ std::shared_ptr<RSRenderSurface> RSSurfaceFactory::CreateRSSurface(
     return rsSurface;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

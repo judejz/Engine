@@ -29,7 +29,7 @@
 #include "surface_type.h"
 #include "utils/region.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSB_EXPORT RSPaintFilterCanvasBase : public Drawing::Canvas {
@@ -423,5 +423,5 @@ private:
     RSPaintFilterCanvas::SaveStatus saveCount_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_PAINT_FILTER_CANVAS_H

@@ -26,7 +26,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_ng/property/measure_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t SWIPER_INDEX = 0;
 constexpr int32_t DIVIDER_INDEX = 1;
@@ -314,4 +314,4 @@ SizeF TabsLayoutAlgorithm::MeasureSwiper(const RefPtr<TabsLayoutProperty>& layou
 
     return swiperWrapper->GetGeometryNode()->GetMarginFrameSize();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

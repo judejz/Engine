@@ -27,7 +27,7 @@
 
 #include "render/rs_shadow.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 auto rsShadow = std::make_shared<RSShadow>();
@@ -232,21 +232,21 @@ bool DoNoParameter(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoSetColor(data, size);
-    OHOS::Rosen::DoSetOffsetX(data, size);
-    OHOS::Rosen::DoSetOffsetY(data, size);
-    OHOS::Rosen::DoSetAlpha(data, size);
-    OHOS::Rosen::DoSetElevation(data, size);
-    OHOS::Rosen::DoSetRadius(data, size);
-    OHOS::Rosen::DoSetPath(data, size);
-    OHOS::Rosen::DoSetMask(data, size);
-    OHOS::Rosen::DoSetIsFilled(data, size);
-    OHOS::Rosen::DoSetColorStrategy(data, size);
-    OHOS::Rosen::DoNoParameter(data, size);
+    Keels::Rosen::DoSetColor(data, size);
+    Keels::Rosen::DoSetOffsetX(data, size);
+    Keels::Rosen::DoSetOffsetY(data, size);
+    Keels::Rosen::DoSetAlpha(data, size);
+    Keels::Rosen::DoSetElevation(data, size);
+    Keels::Rosen::DoSetRadius(data, size);
+    Keels::Rosen::DoSetPath(data, size);
+    Keels::Rosen::DoSetMask(data, size);
+    Keels::Rosen::DoSetIsFilled(data, size);
+    Keels::Rosen::DoSetColorStrategy(data, size);
+    Keels::Rosen::DoNoParameter(data, size);
     return 0;
 }

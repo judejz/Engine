@@ -28,7 +28,7 @@
 #include "core/components_ng/manager/drag_drop/drag_drop_manager.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float DEFAULT_OPACITY = 0.95f;
 constexpr Dimension PREVIEW_BORDER_RADIUS = 12.0_vp;
@@ -36,7 +36,7 @@ constexpr float BLUR_SIGMA_SCALE = 0.57735f;
 constexpr float SCALE_HALF = 0.5f;
 constexpr float MIN_OPACITY { 0.0f };
 constexpr float MAX_OPACITY { 1.0f };
-using DragNotifyMsg = OHOS::Ace::DragNotifyMsg;
+using DragNotifyMsg = Keels::Ace::DragNotifyMsg;
 using OnDragCallback = std::function<void(const DragNotifyMsg&)>;
 using StopDragCallback = std::function<void()>;
 constexpr int32_t MOUSE_POINTER_ID = 1001;
@@ -57,7 +57,7 @@ static bool CheckInternalDragging(const RefPtr<Container>& container)
 }
 
 void GetShadowInfoArray(
-    std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> dragAction, std::vector<ShadowInfoCore>& shadowInfos)
+    std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction> dragAction, std::vector<ShadowInfoCore>& shadowInfos)
 {
     auto minScaleWidth = NG::DragDropFuncWrapper::GetScaleWidth(dragAction->instanceId);
     for (auto& pixelMap : dragAction->pixelMapList) {
@@ -82,7 +82,7 @@ void GetShadowInfoArray(
     }
 }
 
-void PostStopDrag(std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> dragAction, const RefPtr<Container>& container)
+void PostStopDrag(std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction> dragAction, const RefPtr<Container>& container)
 {
     CHECK_NULL_VOID(container);
     auto taskExecutor = container->GetTaskExecutor();
@@ -92,8 +92,8 @@ void PostStopDrag(std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> dragAct
         [dragAction, windowId]() {
             CHECK_NULL_VOID(dragAction);
             TAG_LOGI(AceLogTag::ACE_DRAG, "drag state is reject, stop drag, windowId is %{public}d.", windowId);
-            OHOS::Ace::DragDropRet dropResult { OHOS::Ace::DragRet::DRAG_CANCEL, false, windowId,
-                OHOS::Ace::DragBehavior::UNKNOWN };
+            Keels::Ace::DragDropRet dropResult { Keels::Ace::DragRet::DRAG_CANCEL, false, windowId,
+                Keels::Ace::DragBehavior::UNKNOWN };
             InteractionInterface::GetInstance()->StopDrag(dropResult);
             InteractionInterface::GetInstance()->SetDragWindowVisible(false);
         },
@@ -101,7 +101,7 @@ void PostStopDrag(std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> dragAct
 }
 
 bool ConfirmCurPointerEventInfo(
-    std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> dragAction, const RefPtr<Container>& container)
+    std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction> dragAction, const RefPtr<Container>& container)
 {
     CHECK_NULL_RETURN(dragAction, false);
     CHECK_NULL_RETURN(container, false);
@@ -132,7 +132,7 @@ bool ConfirmCurPointerEventInfo(
 }
 
 void EnvelopedDragData(
-    std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> dragAction, std::optional<DragDataCore>& dragData)
+    std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction> dragAction, std::optional<DragDataCore>& dragData)
 {
     auto container = AceEngine::Get().GetContainer(dragAction->instanceId);
     CHECK_NULL_VOID(container);
@@ -179,8 +179,8 @@ void EnvelopedDragData(
         recordSize, pointerId, dragAction->x, dragAction->y, dragAction->displayId, windowId, true, false, summary };
 }
 
-void HandleCallback(std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> dragAction,
-    const OHOS::Ace::DragNotifyMsg& dragNotifyMsg, const DragAdapterStatus& dragStatus)
+void HandleCallback(std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction> dragAction,
+    const Keels::Ace::DragNotifyMsg& dragNotifyMsg, const DragAdapterStatus& dragStatus)
 {
     TAG_LOGI(AceLogTag::ACE_DRAG, "drag notify message result is %{public}d.", dragNotifyMsg.result);
     CHECK_NULL_VOID(dragAction);
@@ -204,7 +204,7 @@ void HandleCallback(std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> dragA
     dragAction->callback(dragNotifyMsg, dragState);
 }
 
-int32_t CheckStartAction(std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> dragAction,
+int32_t CheckStartAction(std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction> dragAction,
     const RefPtr<Container>& container, const RefPtr<DragDropManager>& manager)
 {
     if (CheckInternalDragging(container)) {
@@ -225,7 +225,7 @@ int32_t CheckStartAction(std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> 
     return 0;
 }
 
-int32_t DragDropFuncWrapper::StartDragAction(std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> dragAction)
+int32_t DragDropFuncWrapper::StartDragAction(std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction> dragAction)
 {
     auto pipelineContext = PipelineContext::GetContextByContainerId(dragAction->instanceId);
     CHECK_NULL_RETURN(pipelineContext, -1);
@@ -250,7 +250,7 @@ int32_t DragDropFuncWrapper::StartDragAction(std::shared_ptr<OHOS::Ace::NG::ArkU
         }
         return -1;
     }
-    OnDragCallback callback = [dragAction, manager](const OHOS::Ace::DragNotifyMsg& dragNotifyMsg) {
+    OnDragCallback callback = [dragAction, manager](const Keels::Ace::DragNotifyMsg& dragNotifyMsg) {
         {
             std::lock_guard<std::mutex> lock(dragAction->dragStateMutex);
             dragAction->dragState = DragAdapterState::INIT;
@@ -492,4 +492,4 @@ void DragDropFuncWrapper::SetExtraInfo(int32_t containerId, std::string extraInf
     manager->SetExtraInfo(extraInfo);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

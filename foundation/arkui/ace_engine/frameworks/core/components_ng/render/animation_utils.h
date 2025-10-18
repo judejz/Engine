@@ -22,7 +22,7 @@
 
 #include "foundation/arkui/ace_engine/frameworks/base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 
@@ -83,6 +83,6 @@ public:
         const std::shared_ptr<AnimationUtils::InteractiveAnimation>& interactiveAnimation,
         const std::function<void()>& callback);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ANIMATION_UTILS_H

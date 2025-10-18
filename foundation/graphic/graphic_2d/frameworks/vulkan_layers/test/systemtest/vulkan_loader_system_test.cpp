@@ -32,7 +32,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 
 namespace vulkan::loader {
 class VulkanLoaderSystemTest : public testing::Test {
@@ -340,7 +340,7 @@ HWTEST_F(VulkanLoaderSystemTest, createSurface_Test, TestSize.Level1)
         struct RSSurfaceNodeConfig rsSurfaceNodeConfig;
         rsSurfaceNodeConfig.SurfaceNodeName = "createSurface_test";
         auto surfaceNode = RSSurfaceNode::Create(rsSurfaceNodeConfig, RSSurfaceNodeType::DEFAULT);
-        OHOS::sptr<OHOS::Surface> surf = surfaceNode->GetSurface();
+        Keels::sptr<Keels::Surface> surf = surfaceNode->GetSurface();
         OHNativeWindow* nativeWindow = CreateNativeWindowFromSurface(&surf);
         EXPECT_NE(nativeWindow, nullptr);
         VkSurfaceCreateInfoOHOS surfaceCreateInfo = {};

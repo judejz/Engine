@@ -27,7 +27,7 @@
 
 #define private public
 
-using namespace OHOS::Global::Resource;
+using namespace Keels::Global::Resource;
 using namespace testing::ext;
 namespace {
 class HapResourceTest : public testing::Test {

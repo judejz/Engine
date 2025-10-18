@@ -20,7 +20,7 @@
 #include "base/utils/resource_configuration.h"
 #include "core/common/resource/resource_configuration.h"
 #include "core/components/theme/theme_style.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct RawfileDescription {
     // the rawfile fd
@@ -239,6 +239,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_RESOURCE_ADAPTER_H

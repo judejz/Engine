@@ -15,7 +15,7 @@
 
 #include "algo_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 AlgoFilter::AlgoFilter()
 {
@@ -70,4 +70,4 @@ void AlgoFilter::DoProcess(ProcessData& data)
     Draw(data);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

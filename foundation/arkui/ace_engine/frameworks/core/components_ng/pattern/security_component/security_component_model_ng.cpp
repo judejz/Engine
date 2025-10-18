@@ -34,7 +34,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const static uint8_t DEFAULT_TRANSPARENCY_THRESHOLD = 0x1A;
 const static uint8_t FULL_TRANSPARENCY_VALUE = 0xFF;
 const static std::set<uint32_t> RELEASE_ATTRIBUTE_LIST = {
@@ -392,4 +392,4 @@ void SecurityComponentModelNG::SetTextIconLayoutDirection(const SecurityComponen
 {
     ACE_UPDATE_LAYOUT_PROPERTY(SecurityComponentLayoutProperty, TextIconLayoutDirection, value);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -54,7 +54,7 @@
 #include "core/components_v2/inspector/utils.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 
@@ -1457,4 +1457,4 @@ void SelectPattern::SetDivider(const SelectDivider& divider)
         props->UpdateDivider(divider);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

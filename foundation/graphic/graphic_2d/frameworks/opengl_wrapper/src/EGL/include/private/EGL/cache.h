@@ -17,7 +17,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 void EglSetCacheDir(const std::string dir);
-};     // namespace OHOS
+};     // namespace Keels
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_CACHE_H

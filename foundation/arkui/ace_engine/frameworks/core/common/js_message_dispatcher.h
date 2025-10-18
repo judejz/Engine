@@ -21,7 +21,7 @@
 #include "adapter/preview/osal/request_data.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class JsMessageDispatcher : public virtual AceType {
     DECLARE_ACE_TYPE(JsMessageDispatcher, AceType);
@@ -43,6 +43,6 @@ public:
     virtual void DispatchPluginError(int32_t callbackId, int32_t errorCode, std::string&& errorMessage) const = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_JS_MESSAGE_DISPATCHER_H

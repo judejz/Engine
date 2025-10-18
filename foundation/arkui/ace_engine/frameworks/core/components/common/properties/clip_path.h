@@ -25,7 +25,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class GeometryBoxType {
     NONE,
@@ -131,6 +131,6 @@ private:
     RefPtr<BasicShape> basicShape_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_CLIP_PATH_H

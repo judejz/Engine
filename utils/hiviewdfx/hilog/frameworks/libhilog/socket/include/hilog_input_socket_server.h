@@ -21,7 +21,7 @@
 
 #include "dgram_socket_server.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 #define MAX_SOCKET_PACKET_LEN 5120
 
@@ -57,5 +57,5 @@ private:
     std::atomic_bool m_stopServer;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif

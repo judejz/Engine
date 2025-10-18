@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSImageCacheTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -194,4 +194,4 @@ HWTEST_F(RSImageCacheTest, ReleaseDrawingImageCacheByPixelMapIdTest, TestSize.Le
     EXPECT_FALSE(RSImageCache::Instance().pixelMapIdRelatedDrawingImageCache_.empty());
     RSImageCache::Instance().pixelMapIdRelatedDrawingImageCache_.clear();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

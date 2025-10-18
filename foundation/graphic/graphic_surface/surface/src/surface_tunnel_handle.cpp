@@ -17,7 +17,7 @@
 #include <securec.h>
 #include "buffer_log.h"
 
-namespace OHOS {
+namespace Keels {
 GraphicExtDataHandle* AllocExtDataHandle(uint32_t reserveInts)
 {
     if ((size_t)reserveInts > (SIZE_MAX - sizeof(GraphicExtDataHandle)) / sizeof(int32_t)) {
@@ -115,4 +115,4 @@ bool SurfaceTunnelHandle::Different(const sptr<SurfaceTunnelHandle>& handle)
     }
     return diffHandle;
 }
-} // namespace OHOS
+} // namespace Keels

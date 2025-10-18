@@ -15,7 +15,7 @@
 
 #include "relative_container_common_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void RelativeContainerTestUtilsNG::AddAlignRule(const std::string& id, const AlignDirection& direction,
     const HorizontalAlign& horizontalRule, std::map<AlignDirection, AlignRule>& alignRules)
@@ -34,4 +34,4 @@ void RelativeContainerTestUtilsNG::AddAlignRule(const std::string& id, const Ali
     alignRule.vertical = verticalRule;
     alignRules[direction] = alignRule;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

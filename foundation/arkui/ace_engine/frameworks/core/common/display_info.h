@@ -18,7 +18,7 @@
 #include "base/geometry/rect.h"
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 /**
  * souce is Rosen::FoldDisplayMode
  */
@@ -126,5 +126,5 @@ private:
     std::vector<Rect> currentFoldCreaseRegion_;
     uint64_t displayId_ = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_DISPLAY_INFO_H

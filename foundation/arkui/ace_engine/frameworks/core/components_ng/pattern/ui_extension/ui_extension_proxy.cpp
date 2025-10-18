@@ -19,7 +19,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 UIExtensionProxy::UIExtensionProxy(
     const RefPtr<SessionWrapper>& sessionWrapper, const RefPtr<UIExtensionPattern>& pattern)
     : sessionWrapper_(sessionWrapper), pattern_(pattern)
@@ -42,4 +42,4 @@ RefPtr<UIExtensionPattern> UIExtensionProxy::GetPattern() const
 {
     return pattern_.Upgrade();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

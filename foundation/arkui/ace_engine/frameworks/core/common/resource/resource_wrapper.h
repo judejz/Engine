@@ -30,7 +30,7 @@
 #include "core/components/theme/resource_adapter.h"
 #include "core/components/theme/theme_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT ResourceWrapper : public AceType {
     DECLARE_ACE_TYPE(ResourceWrapper, AceType);
 
@@ -301,6 +301,6 @@ private:
     RefPtr<ResourceAdapter> resourceAdapter_;
     ColorMode localColorMode_ = ColorMode::COLOR_MODE_UNDEFINED;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif

@@ -33,7 +33,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PluginServer"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 using std::map;
 using std::string;
@@ -176,4 +176,4 @@ PluginFWType PluginServer::AnalyzeFWType(const string& canonicalPath)
     return PluginFWType::PLUGIN_FW_GENERAL;
 }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

@@ -19,7 +19,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/pattern/navigation/bar_item_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<BarItemNode> BarItemNode::GetOrCreateBarItemNode(
     const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
 {
@@ -33,4 +33,4 @@ RefPtr<BarItemNode> BarItemNode::GetOrCreateBarItemNode(
     return barItemNode;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

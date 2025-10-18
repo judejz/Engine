@@ -23,7 +23,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 class UtilsSafeMap : public testing::Test {
 };
@@ -449,4 +449,4 @@ HWTEST_F(UtilsSafeMap, testUtilsConcurrentWriteAndFindAndSet001, TestSize.Level0
     });
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

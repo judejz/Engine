@@ -28,7 +28,7 @@
 #include "frameworks/core/components/box/box_component.h"
 #include "frameworks/core/components/plugin/plugin_component.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<PluginModel> PluginModel::instance_;
 std::mutex PluginModel::mutex_;
 
@@ -50,8 +50,8 @@ PluginModel* PluginModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 void JSPlugin::Create(const JSCallbackInfo& info)
 {
     if (!info[0]->IsObject()) {
@@ -196,4 +196,4 @@ void JSPlugin::JSBind(BindingTarget globalObj)
 
     JSClass<JSPlugin>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

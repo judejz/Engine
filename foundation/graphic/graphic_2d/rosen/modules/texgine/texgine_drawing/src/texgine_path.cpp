@@ -15,7 +15,7 @@
 
 #include "texgine_path.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::shared_ptr<RSPath> TexginePath::GetPath() const
@@ -63,4 +63,4 @@ TexginePath& TexginePath::LineTo(const TexginePoint& p)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

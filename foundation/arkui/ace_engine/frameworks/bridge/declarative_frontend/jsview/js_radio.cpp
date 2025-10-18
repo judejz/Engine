@@ -30,7 +30,7 @@
 #include "core/components_ng/pattern/radio/radio_model_ng.h"
 #include "bridge/declarative_frontend/ark_theme/theme_apply/js_radio_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<RadioModel> RadioModel::instance_ = nullptr;
 std::mutex RadioModel::mutex_;
@@ -60,8 +60,8 @@ RadioModel* RadioModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 void JSRadio::Create(const JSCallbackInfo& info)
 {
     if (info.Length() < 1) {
@@ -398,4 +398,4 @@ void JSRadio::JsHoverEffect(const JSCallbackInfo& info)
         RadioModel::GetInstance()->SetHoverEffect(static_cast<HoverEffectType>(info[0]->ToNumber<int32_t>()));
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

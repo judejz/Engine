@@ -78,7 +78,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string TEXT_TAG = "text";
 const OffsetF MENU_OFFSET(10.0, 10.0);
@@ -2499,4 +2499,4 @@ HWTEST_F(OverlayTestNg, DialogDumpInfoTest001, TestSize.Level1)
     pattern->DumpInfo();
     EXPECT_NE(DumpLog::GetInstance().description_.size(), 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

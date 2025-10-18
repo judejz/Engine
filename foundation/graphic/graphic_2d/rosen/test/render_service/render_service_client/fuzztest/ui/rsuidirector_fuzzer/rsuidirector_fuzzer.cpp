@@ -28,7 +28,7 @@
 #include "ui/rs_root_node.h"
 #include "ui/rs_ui_director.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -609,42 +609,42 @@ bool DoPostTask(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoCreate(data, size);
-    OHOS::Rosen::DoGoBackground(data, size);
-    OHOS::Rosen::DoGoForeground(data, size);
-    OHOS::Rosen::DoInit(data, size);
-    OHOS::Rosen::DoStartTextureExport(data, size);
-    OHOS::Rosen::DoDestroy(data, size);
-    OHOS::Rosen::DoSetRSSurfaceNode(data, size);
-    OHOS::Rosen::DoSetAbilityBGAlpha(data, size);
-    OHOS::Rosen::DoSetRTRenderForced(data, size);
-    OHOS::Rosen::DoSetContainerWindow(data, size);
-    OHOS::Rosen::DoSetFlushEmptyCallback(data, size);
-    OHOS::Rosen::DoSetRoot(data, size);
-    OHOS::Rosen::DoSetUITaskRunner(data, size);
-    OHOS::Rosen::DoSendMessages(data, size);
-    OHOS::Rosen::DoSetTimeStamp(data, size);
-    OHOS::Rosen::DoSetCacheDir(data, size);
-    OHOS::Rosen::DoFlushAnimation(data, size);
-    OHOS::Rosen::DoFlushModifier(data, size);
-    OHOS::Rosen::DoHasUIAnimation(data, size);
-    OHOS::Rosen::DoFlushAnimationStartTime(data, size);
-    OHOS::Rosen::DoSetAppFreeze(data, size);
-    OHOS::Rosen::DoSetRequestVsyncCallback(data, size);
-    OHOS::Rosen::DoPostFrameRateTask(data, size);
-    OHOS::Rosen::DoGetCurrentRefreshRateMode(data, size);
-    OHOS::Rosen::DoGetAnimateExpectedRate(data, size);
-    OHOS::Rosen::DoAttachSurface(data, size);
-    OHOS::Rosen::DoRecvMessages001(data, size);
-    OHOS::Rosen::DoRecvMessages002(data, size);
-    OHOS::Rosen::DoProcessMessages(data, size);
-    OHOS::Rosen::DoAnimationCallbackProcessor(data, size);
-    OHOS::Rosen::DoPostTask(data, size);
+    Keels::Rosen::DoCreate(data, size);
+    Keels::Rosen::DoGoBackground(data, size);
+    Keels::Rosen::DoGoForeground(data, size);
+    Keels::Rosen::DoInit(data, size);
+    Keels::Rosen::DoStartTextureExport(data, size);
+    Keels::Rosen::DoDestroy(data, size);
+    Keels::Rosen::DoSetRSSurfaceNode(data, size);
+    Keels::Rosen::DoSetAbilityBGAlpha(data, size);
+    Keels::Rosen::DoSetRTRenderForced(data, size);
+    Keels::Rosen::DoSetContainerWindow(data, size);
+    Keels::Rosen::DoSetFlushEmptyCallback(data, size);
+    Keels::Rosen::DoSetRoot(data, size);
+    Keels::Rosen::DoSetUITaskRunner(data, size);
+    Keels::Rosen::DoSendMessages(data, size);
+    Keels::Rosen::DoSetTimeStamp(data, size);
+    Keels::Rosen::DoSetCacheDir(data, size);
+    Keels::Rosen::DoFlushAnimation(data, size);
+    Keels::Rosen::DoFlushModifier(data, size);
+    Keels::Rosen::DoHasUIAnimation(data, size);
+    Keels::Rosen::DoFlushAnimationStartTime(data, size);
+    Keels::Rosen::DoSetAppFreeze(data, size);
+    Keels::Rosen::DoSetRequestVsyncCallback(data, size);
+    Keels::Rosen::DoPostFrameRateTask(data, size);
+    Keels::Rosen::DoGetCurrentRefreshRateMode(data, size);
+    Keels::Rosen::DoGetAnimateExpectedRate(data, size);
+    Keels::Rosen::DoAttachSurface(data, size);
+    Keels::Rosen::DoRecvMessages001(data, size);
+    Keels::Rosen::DoRecvMessages002(data, size);
+    Keels::Rosen::DoProcessMessages(data, size);
+    Keels::Rosen::DoAnimationCallbackProcessor(data, size);
+    Keels::Rosen::DoPostTask(data, size);
     return 0;
 }

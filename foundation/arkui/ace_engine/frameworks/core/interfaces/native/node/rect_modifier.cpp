@@ -17,7 +17,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/shape/rect_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint32_t VALID_RADIUS_PAIR_FLAG = 1;
 } // namespace
@@ -108,4 +108,4 @@ const CJUIRectModifier* GetCJUIRectModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

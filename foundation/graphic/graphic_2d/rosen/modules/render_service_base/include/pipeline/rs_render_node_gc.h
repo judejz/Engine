@@ -26,7 +26,7 @@
 #include "drawable/rs_render_node_drawable_adapter.h"
 #include "pipeline/rs_render_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr const int BUCKET_MAX_SIZE = 100;
 constexpr const char* DELETE_NODE_TASK = "ReleaseNodeMemory";
@@ -65,6 +65,6 @@ private:
     std::mutex drawableMutex_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_RENDER_NODE_GC_H

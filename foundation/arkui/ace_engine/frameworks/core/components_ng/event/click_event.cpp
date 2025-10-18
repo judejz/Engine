@@ -23,7 +23,7 @@
 #include "core/components_ng/event/gesture_info.h"
 #include "core/components_ng/gestures/recognizers/click_recognizer.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 ClickEventActuator::ClickEventActuator(const WeakPtr<GestureEventHub>& gestureEventHub)
     : gestureEventHub_(gestureEventHub)
@@ -97,4 +97,4 @@ GestureEventFunc ClickEventActuator::GetClickEvent()
     return callback;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

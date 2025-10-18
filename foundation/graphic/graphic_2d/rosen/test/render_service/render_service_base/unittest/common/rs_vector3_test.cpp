@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class Vector3Test : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -286,4 +286,4 @@ HWTEST_F(Vector3Test, GetData001, TestSize.Level1)
     vector.GetData();
     EXPECT_TRUE(vector.data_[1] != 2.f);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

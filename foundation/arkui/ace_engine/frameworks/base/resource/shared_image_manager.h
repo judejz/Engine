@@ -31,7 +31,7 @@
 #include "base/thread/task_executor.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using SharedImage = std::vector<uint8_t>;
 using SharedImageMap = std::unordered_map<std::string, SharedImage>;
@@ -86,6 +86,6 @@ protected:
     ACE_DISALLOW_COPY_AND_MOVE(ImageProviderLoader);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_RESOURCE_SHARED_IMAGE_MANAGER_H

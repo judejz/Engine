@@ -16,11 +16,11 @@
 #ifndef TEXT_H
 #define TEXT_H
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class Text {};
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

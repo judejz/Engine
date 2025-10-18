@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/stepper/stepper_item_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT StepperItemModelImpl : public StepperItemModel {
 public:
@@ -28,6 +28,6 @@ public:
     void SetStatus(const std::string& labelStatus) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_STEPPER_ITEM_MODEL_IMPL_H

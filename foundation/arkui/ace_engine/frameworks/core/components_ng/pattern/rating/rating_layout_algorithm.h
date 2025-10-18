@@ -21,7 +21,7 @@
 #include "core/components_ng/layout/box_layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT RatingLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(RatingLayoutAlgorithm, BoxLayoutAlgorithm);
@@ -55,6 +55,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(RatingLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RATING_RATING_LAYOUT_ALGORITHM_H

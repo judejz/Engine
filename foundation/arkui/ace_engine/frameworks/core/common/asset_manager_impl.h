@@ -25,7 +25,7 @@
 #include "base/utils/macros.h"
 #include "core/common/asset_mapping.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class AssetImpl final : public Asset {
 public:
     AssetImpl(std::unique_ptr<AssetMapping> mapping) : assetMapping_(std::move(mapping)) {};
@@ -68,5 +68,5 @@ private:
     std::string libKey_;
     std::deque<RefPtr<AssetProvider>> assetProviders_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ASSET_MANAGER_IMPL_H

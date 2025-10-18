@@ -23,7 +23,7 @@
 
 #include "socket_server.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 class DgramSocketServer : public SocketServer {
 public:
@@ -34,5 +34,5 @@ protected:
     uint16_t maxPacketLength;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif /* DGRAM_SOCKET_SERVER_H */

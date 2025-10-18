@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class EglBlobFileTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -118,4 +118,4 @@ HWTEST_F(EglBlobFileTest, EglBlobFileInit003, Level1)
     ASSERT_EQ(c, 2);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

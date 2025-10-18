@@ -17,7 +17,7 @@
 #define LOG_TIME_STAMP_H
 #include <ctime>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 #define NS_PER_SEC 1000000000ULL
 class LogTimeStamp {
@@ -114,5 +114,5 @@ public:
     uint32_t tv_nsec = 0;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif

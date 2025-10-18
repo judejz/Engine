@@ -19,7 +19,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class KawaseBlurFilterTest : public testing::Test {
@@ -186,4 +186,4 @@ HWTEST_F(KawaseBlurFilterTest, ExecutePingPongBlurTest, TestSize.Level1)
     EXPECT_EQ(kawaseBlurFilter->blurEffectAF_, nullptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

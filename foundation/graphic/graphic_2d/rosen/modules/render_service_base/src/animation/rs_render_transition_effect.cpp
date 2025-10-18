@@ -23,7 +23,7 @@
 #include "platform/common/rs_log.h"
 #include "transaction/rs_marshalling_helper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 enum RSTransitionEffectType : uint16_t {
@@ -225,4 +225,4 @@ void RSTransitionRotate::UpdateFraction(float fraction) const
     property_->Set(value);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

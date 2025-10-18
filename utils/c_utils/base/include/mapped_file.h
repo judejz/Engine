@@ -29,7 +29,7 @@
 #include <unistd.h>
 #include "errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 
 enum class MapMode : uint8_t {
@@ -213,5 +213,5 @@ inline MapMode& operator^=(MapMode& a, MapMode b)
 }
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels
 #endif

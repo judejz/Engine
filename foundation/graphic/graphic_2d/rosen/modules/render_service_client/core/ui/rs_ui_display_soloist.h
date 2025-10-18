@@ -25,7 +25,7 @@
 #include "transaction/rs_interfaces.h"
 #include "vsync_receiver.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 using SoloistIdType = uint32_t;
@@ -92,7 +92,7 @@ public:
     int32_t SearchMatchedRate(const FrameRateRange& frameRateRange, int32_t vsyncRate, int32_t iterCount = 1);
 
     std::shared_ptr<AppExecFwk::EventHandler> subVsyncHandler_ = nullptr;
-    std::shared_ptr<OHOS::Rosen::VSyncReceiver> subReceiver_ = nullptr;
+    std::shared_ptr<Keels::Rosen::VSyncReceiver> subReceiver_ = nullptr;
     std::pair<DisplaySoloistOnFrameCallback, void*> callback_;
     static void OnVsync(TimestampType timestamp, void* client);
     void VsyncCallbackInner(TimestampType timestamp);
@@ -160,7 +160,7 @@ private:
     RSDisplaySoloistManager& operator=(const RSDisplaySoloistManager&&) = delete;
 
     std::shared_ptr<AppExecFwk::EventHandler> vsyncHandler_ = nullptr;
-    std::shared_ptr<OHOS::Rosen::VSyncReceiver> receiver_ = nullptr;
+    std::shared_ptr<Keels::Rosen::VSyncReceiver> receiver_ = nullptr;
     static void OnVsync(TimestampType timestamp, void* client);
     void VsyncCallbackInner(TimestampType timestamp);
     void DispatchSoloistCallback(TimestampType timestamp);
@@ -185,6 +185,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_UI_DISPLAY_SOLOIST_H

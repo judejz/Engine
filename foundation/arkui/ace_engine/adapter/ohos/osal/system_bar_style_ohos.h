@@ -23,7 +23,7 @@
 #include "wm/window.h"
 #include "wm/wm_common.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class SystemBarStyleOhos : public SystemBarStyle {
     DECLARE_ACE_TYPE(SystemBarStyleOhos, SystemBarStyle)
 public:
@@ -38,5 +38,5 @@ private:
     std::map<Rosen::WindowType, Rosen::SystemBarPropertyFlag> propertyFlags_;
     std::map<Rosen::WindowType, Rosen::SystemBarProperty> properties_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_SYSTEM_BAR_STYLE_OHOS_H

@@ -19,7 +19,7 @@
 #include "base/json/json_util.h"
 #include "base/json/uobject.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT NodeObject : public JsonValue {
 public:
     NodeObject();
@@ -56,6 +56,6 @@ public:
 private:
     std::shared_ptr<UObject> uobject_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_JSON_NODE_OBJECT_H

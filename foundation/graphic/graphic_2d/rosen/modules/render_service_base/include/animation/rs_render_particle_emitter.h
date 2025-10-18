@@ -20,7 +20,7 @@
 
 #include "rs_render_particle_effector.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSRenderParticleEmitter {
@@ -44,6 +44,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_RENDER_PARTICLE_EMITTER_H

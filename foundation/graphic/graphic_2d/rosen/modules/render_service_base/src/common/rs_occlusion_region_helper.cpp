@@ -14,7 +14,7 @@
  */
 #include <common/rs_occlusion_region_helper.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Occlusion {
 
@@ -240,4 +240,4 @@ void InnerLooper::MoveRect(RectsPtr& r, int& left, int& right)
 
 } // namespace Occlusion
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

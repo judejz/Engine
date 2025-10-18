@@ -25,7 +25,7 @@
 #include "core/event/mouse_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // For DragBar Initial State Point.
 const OffsetT<Dimension> POINT_L_INITIAL = OffsetT<Dimension>(8.0_vp, 12.0_vp);
@@ -87,4 +87,4 @@ void SheetDragBarPaintMethod::Paint(RSCanvas& canvas, PaintWrapper* paintWrapper
     canvas.DrawPath(path);
     canvas.DetachPen();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

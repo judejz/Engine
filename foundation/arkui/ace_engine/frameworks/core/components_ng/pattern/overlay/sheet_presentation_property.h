@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/overlay/sheet_style.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT SheetPresentationProperty : public LinearLayoutProperty {
     DECLARE_ACE_TYPE(SheetPresentationProperty, LinearLayoutProperty);
 
@@ -55,6 +55,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(SheetPresentationProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OVERLAY_SHEET_PRESENTATION_PROPERTY_H

@@ -31,7 +31,7 @@
 #include "core/common/ace_engine.h"
 #include "core/common/anr_thread.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr int32_t NORMAL_CHECK_PERIOD = 3;
@@ -472,4 +472,4 @@ void WatchDog::DefusingBomb(int32_t instanceId)
         },
         IMMEDIATELY_PERIOD, "ArkUIWatchDogDefusingBomb");
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

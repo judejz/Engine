@@ -22,7 +22,7 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_FORCE_EXPORT MenuItemGroupView {
 public:
     // createMenuItem with custom
@@ -33,5 +33,5 @@ public:
     static void SetFooter(const RefPtr<UINode>& footer);
     static void SetFooter(const std::string& footerStr);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_ITEM_GROUP_MENU_ITEM_GROUP_VIEW_H

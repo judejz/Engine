@@ -15,7 +15,7 @@
 
 #include "tabs_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1711,4 +1711,4 @@ HWTEST_F(TabBarTestNg, TabBarPatternInitDragEvent001, TestSize.Level1)
             nullptr, [](GestureEvent&) {}, nullptr, nullptr);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

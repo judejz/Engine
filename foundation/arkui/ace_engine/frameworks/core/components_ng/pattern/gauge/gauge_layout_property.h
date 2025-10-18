@@ -18,7 +18,7 @@
 
 #include "core/components_ng/layout/layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT GaugeLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(GaugeLayoutProperty, LayoutProperty);
 
@@ -57,6 +57,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(GaugeLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GAUGE_GAUGE_LAYOUT_PROPERTY_H

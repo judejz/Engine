@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 #ifdef __cplusplus
 extern "C" {
 #endif

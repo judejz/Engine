@@ -24,7 +24,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT PathPaintProperty : public ShapePaintProperty {
     DECLARE_ACE_TYPE(PathPaintProperty, ShapePaintProperty);
@@ -74,6 +74,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(PathPaintProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_PATH_PAINT_PROPERTY_H

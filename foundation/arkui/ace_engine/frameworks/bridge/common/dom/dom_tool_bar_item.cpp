@@ -21,7 +21,7 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr int32_t MAX_LINES = 2;
@@ -271,4 +271,4 @@ RefPtr<OptionComponent> DOMToolBarItem::BuildOptionComponent()
     return optionComponent;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

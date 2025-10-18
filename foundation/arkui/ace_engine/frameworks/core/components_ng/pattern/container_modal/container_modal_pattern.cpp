@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr int32_t LEFT_SPLIT_BUTTON_INDEX = 0;
@@ -864,4 +864,4 @@ void ContainerModalPattern::TrimFloatingWindowLayout()
     }
     hostProp->UpdatePadding(padding);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

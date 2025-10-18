@@ -23,7 +23,7 @@
 #include "core/components/dialog/dialog_properties.h"
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<FrameNode> AgingAdapationDialogUtil::ShowLongPressDialog(
     const std::string& message, ImageSourceInfo& imageSourceInfo)
@@ -222,4 +222,4 @@ float AgingAdapationDialogUtil::GetDialogMaxFontSizeScale()
     CHECK_NULL_RETURN(dialogTheme, 0.0);
     return dialogTheme->GetMaxFontSizeScale();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

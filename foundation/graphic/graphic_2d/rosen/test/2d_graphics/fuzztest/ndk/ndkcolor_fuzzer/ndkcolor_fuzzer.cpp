@@ -26,7 +26,7 @@
 #include "drawing_color.h"
 #include "draw/brush.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -59,12 +59,12 @@ void NativeDrawingColorTest(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingColorTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingColorTest(data, size);
     return 0;
 }

@@ -26,7 +26,7 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "core/interfaces/native/node/node_adapter_impl.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr ArkUI_Float64 FRICTION_DEFAULT = -1.0;
 constexpr ArkUI_Float64 DIMENSION_DEFAULT = 0.0;
@@ -83,7 +83,7 @@ void SetColumnsGap(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, 
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     CalcDimension columnsGapDimension;
     if (unitEnum == DimensionUnit::CALC) {
         columnsGapDimension = Dimension::FromString(std::string(calcValue));
@@ -104,7 +104,7 @@ void SetRowsGap(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, Ark
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     CalcDimension rowsGapDimension;
     if (unitEnum == DimensionUnit::CALC) {
         rowsGapDimension = Dimension::FromString(std::string(calcValue));
@@ -125,7 +125,7 @@ void SetItemMinWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     CalcDimension minWidthDimension;
     if (unitEnum == DimensionUnit::CALC) {
         minWidthDimension = Dimension::FromString(std::string(calcValue));
@@ -141,7 +141,7 @@ void SetItemMinHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 uni
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     CalcDimension minHeightDimension;
     if (unitEnum == DimensionUnit::CALC) {
         minHeightDimension = Dimension::FromString(std::string(calcValue));
@@ -157,7 +157,7 @@ void SetItemMaxWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     CalcDimension maxWidthDimension;
     if (unitEnum == DimensionUnit::CALC) {
         maxWidthDimension = Dimension::FromString(std::string(calcValue));
@@ -173,7 +173,7 @@ void SetItemMaxHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 uni
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     CalcDimension maxHeightDimension;
     if (unitEnum == DimensionUnit::CALC) {
         maxHeightDimension = Dimension::FromString(std::string(calcValue));
@@ -897,4 +897,4 @@ void ResetOnWaterFlowReachStart(ArkUINodeHandle node)
     WaterFlowModelNG::SetOnReachStart(frameNode, nullptr);
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

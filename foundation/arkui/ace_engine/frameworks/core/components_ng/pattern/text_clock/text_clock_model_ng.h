@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/pattern/text_clock/text_clock_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextClockConfiguration : public CommonConfiguration {
 public:
     TextClockConfiguration(float timeZoneOffset, bool started, int64_t timeValue, bool enabled)
@@ -31,7 +31,7 @@ public:
     int64_t timeValue_;
 };
 using TextClockMakeCallback = std::function<RefPtr<FrameNode>(const TextClockConfiguration& textClockConfiguration)>;
-class ACE_EXPORT TextClockModelNG : public OHOS::Ace::TextClockModel {
+class ACE_EXPORT TextClockModelNG : public Keels::Ace::TextClockModel {
 public:
     RefPtr<TextClockController> Create() override;
     void SetFormat(const std::string& format) override;
@@ -58,6 +58,6 @@ public:
     static void SetBuilderFunc(FrameNode* frameNode, TextClockMakeCallback&& jsMake);
     static void SetDateTimeOptions(FrameNode* frameNode, const ZeroPrefixType& hourType);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_CLOCK_MODEL_NG_H

@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "base/geometry/animatable_float.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ModelPosition : public virtual AceType {
     DECLARE_ACE_TYPE(ModelPosition, AceType)
 public:
@@ -90,5 +90,5 @@ private:
     AnimatableFloat distance_ { std::numeric_limits<float>::max() };
     bool isAngular_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_POSITION_H

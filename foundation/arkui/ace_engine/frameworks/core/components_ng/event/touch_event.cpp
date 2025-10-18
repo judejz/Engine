@@ -19,7 +19,7 @@
 #include "core/components_ng/gestures/recognizers/gesture_recognizer.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 bool TouchEventActuator::DispatchEvent(const TouchEvent& point)
 {
@@ -215,4 +215,4 @@ bool TouchEventActuator::ShouldResponse()
     return true;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

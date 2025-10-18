@@ -20,7 +20,7 @@
 
 #include <libexif/exif-data.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class Metadata {
 public:
@@ -29,6 +29,6 @@ public:
     virtual bool RemoveEntry(const std::string& key) = 0;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_METADATA_H

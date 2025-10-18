@@ -19,7 +19,7 @@
 #include <cmath>
 #include "image_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 struct Point {
     float x = 0.0f;
@@ -194,5 +194,5 @@ private:
     uint32_t operType_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_INNERKITSIMPL_CONVERTER_INCLUDE_MATRIX_H

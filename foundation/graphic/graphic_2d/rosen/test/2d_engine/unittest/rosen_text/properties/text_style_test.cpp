@@ -23,12 +23,12 @@
 #ifndef USE_GRAPHIC_TEXT_GINE
 using namespace rosen;
 #else
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 #endif
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 class OH_Drawing_TextShadowTest : public testing::Test {};
 
 /*
@@ -38,7 +38,7 @@ class OH_Drawing_TextShadowTest : public testing::Test {};
  */
 HWTEST_F(OH_Drawing_TextShadowTest, OH_Drawing_TextShadowTest001, TestSize.Level1)
 {
-    OHOS::Rosen::Drawing::Point offset;
+    Keels::Rosen::Drawing::Point offset;
     offset.SetX(2.0f);
     TextShadow textShadow(Rosen::Drawing::Color::COLOR_BLACK, offset, 0.0);
     TextShadow textShadow2(Rosen::Drawing::Color::COLOR_BLACK, offset, 0.0);
@@ -66,7 +66,7 @@ HWTEST_F(OH_Drawing_TextShadowTest, OH_Drawing_TextShadowTest001, TestSize.Level
 
 HWTEST_F(OH_Drawing_TextShadowTest, OH_Drawing_TextShadowTest002, TestSize.Level1)
 {
-    OHOS::Rosen::Drawing::Point offset;
+    Keels::Rosen::Drawing::Point offset;
     TextShadow textShadow(Rosen::Drawing::Color::COLOR_BLACK, offset, 0.0);
 #ifndef USE_GRAPHIC_TEXT_GINE
     EXPECT_EQ(textShadow.hasShadow(), false);
@@ -120,4 +120,4 @@ HWTEST_F(OH_Drawing_TextStyleTest, OH_Drawing_TextStyleTest002, TestSize.Level1)
 #endif
     EXPECT_EQ(features.empty(), true);
 }
-} // namespace OHOS
+} // namespace Keels

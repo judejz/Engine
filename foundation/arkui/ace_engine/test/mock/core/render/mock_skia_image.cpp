@@ -19,7 +19,7 @@
 #include "core/components_ng/render/adapter/rosen/drawing_image.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 #ifndef USE_ROSEN_DRAWING
 RefPtr<CanvasImage> SkiaImage::Clone()
@@ -85,4 +85,4 @@ int32_t DrawingImage::GetHeight() const
     return {};
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

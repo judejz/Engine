@@ -21,7 +21,7 @@
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 static constexpr uint32_t MAX_SURFACE_SIZE = 10000;
@@ -84,4 +84,4 @@ bool HpsBlurFilter::ApplyHpsBlur(Drawing::Canvas& canvas, const std::shared_ptr<
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

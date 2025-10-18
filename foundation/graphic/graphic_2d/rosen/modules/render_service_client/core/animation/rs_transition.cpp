@@ -22,7 +22,7 @@
 #include "ui/rs_node.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSTransition::RSTransition(const std::shared_ptr<const RSTransitionEffect>& effect, bool isTransitionIn)
     : isTransitionIn_(isTransitionIn), effect_(effect)
@@ -90,4 +90,4 @@ void RSTransition::StartRenderTransition()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

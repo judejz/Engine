@@ -18,7 +18,7 @@
 
 #include "abs_impl_class_key.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class ImplClass;
 
@@ -33,6 +33,6 @@ private:
     ImplClass& implClass_;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // IMPL_CLASS_KEY_H

@@ -20,7 +20,7 @@
 #include "base/utils/string_utils.h"
 #include "base/utils/system_properties.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // common data
 inline constexpr int32_t INDEXER_INVALID_INDEX = -1;
 inline constexpr int32_t INDEXER_ITEM_MAX_COUNT = 29; // [indexer], default max count
@@ -106,5 +106,5 @@ enum class AlignStyle {
     START,
     END,
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_INDEXER_INDEXER_THEME_H

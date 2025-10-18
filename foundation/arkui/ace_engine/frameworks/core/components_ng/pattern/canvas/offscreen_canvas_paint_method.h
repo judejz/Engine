@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/canvas/custom_paint_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using setColorFunc = std::function<void(const std::string&)>;
 
 class OffscreenCanvasPaintMethod : public CustomPaintPaintMethod {
@@ -70,6 +70,6 @@ private:
     bool isSucceed_ = true;
     size_t bitmapSize_ = 0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CUSTOM_PAINT_CUSTOM_PAINT_PAINT_METHOD_H

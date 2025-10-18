@@ -19,7 +19,7 @@
 #include <memory>
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class MotionPathOption final {
 public:
@@ -84,6 +84,6 @@ private:
     bool rotate_ = false;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PROPERTIES_MOTION_PATH_OPTION_H

@@ -19,7 +19,7 @@
 #include "typography.h"
 #include <unicode/utf8.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::unique_ptr<TypographyCreate> TypographyCreate::Create(
     const TypographyStyle& style, std::shared_ptr<FontCollection> collection)
@@ -29,7 +29,7 @@ std::unique_ptr<TypographyCreate> TypographyCreate::Create(
 
 namespace AdapterTxt {
 TypographyCreate::TypographyCreate(
-    const TypographyStyle& style, std::shared_ptr<OHOS::Rosen::FontCollection> collection)
+    const TypographyStyle& style, std::shared_ptr<Keels::Rosen::FontCollection> collection)
 {
     auto paragraphStyle = Convert(style);
     auto txtFontCollection = Convert(collection)->Get();
@@ -81,11 +81,11 @@ void TypographyCreate::AppendPlaceholder(const PlaceholderSpan& span)
     builder_->AddPlaceholder(txtPlaceholderRun);
 }
 
-std::unique_ptr<OHOS::Rosen::Typography> TypographyCreate::CreateTypography()
+std::unique_ptr<Keels::Rosen::Typography> TypographyCreate::CreateTypography()
 {
     auto paragraph = builder_->Build();
     return std::make_unique<Typography>(std::move(paragraph));
 }
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

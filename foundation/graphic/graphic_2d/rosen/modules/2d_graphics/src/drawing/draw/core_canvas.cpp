@@ -18,7 +18,7 @@
 #include "impl_factory.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #define DRAW_API_WITH_PAINT(func, ...)                                                  \
     do {                                                                                \
@@ -584,4 +584,4 @@ std::array<int, 2> CoreCanvas::CalcHpsBluredImageDimension(const Drawing::HpsBlu
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

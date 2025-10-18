@@ -19,7 +19,7 @@
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "property/rs_property_drawable.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 // ============================================================================
 // alias (reference or soft link) of another drawable
 class RSAliasDrawable : public RSPropertyDrawable {
@@ -109,5 +109,5 @@ public:
 private:
     RSModifierType type_;
 };
-};     // namespace OHOS::Rosen
+};     // namespace Keels::Rosen
 #endif // RENDER_SERVICE_BASE_PROPERTY_RS_PROPERTY_DRAWABLE_UTILITIES_H

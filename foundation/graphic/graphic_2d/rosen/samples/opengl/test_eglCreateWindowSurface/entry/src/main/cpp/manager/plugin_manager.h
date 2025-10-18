@@ -23,7 +23,7 @@
 
 #include "plugin_render.h"
 
-namespace OHOS {
+namespace Keels {
 class PluginManager {
 public:
     ~PluginManager();
@@ -43,5 +43,5 @@ private:
     std::unordered_map<std::string, OH_NativeXComponent*> nativeXComponentMap_;
     std::unordered_map<std::string, PluginRender*> pluginrendermap_;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // PLUGIN_MANAGER_H

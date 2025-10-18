@@ -19,8 +19,8 @@
 #include "core/components_ng/pattern/action_sheet/action_sheet_model.h"
 #include "frameworks/base/utils/macros.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT ActionSheetModelNG : public OHOS::Ace::ActionSheetModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT ActionSheetModelNG : public Keels::Ace::ActionSheetModel {
 public:
     void ShowActionSheet(const DialogProperties& arg) override;
     void SetAction(GestureEventFunc&& eventFunc, ActionSheetInfo& sheetInfo) override;
@@ -29,5 +29,5 @@ public:
         DialogProperties& arg) override;
     void SetOnWillDismiss(std::function<void(const int32_t& info)>&& onWillDismissFunc, DialogProperties& arg) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_ACTION_SHEET_ACTION_SHEET_MODEL_NG_H

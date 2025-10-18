@@ -20,7 +20,7 @@
 
 #include "impl_interface/pixmap_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API SkiaPixmap : public PixmapImpl {
@@ -52,5 +52,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

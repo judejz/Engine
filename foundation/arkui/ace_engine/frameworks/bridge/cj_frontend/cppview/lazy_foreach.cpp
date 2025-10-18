@@ -19,11 +19,11 @@
 #include "core/components_ng/base/view_stack_model.h"
 #include "core/components_ng/syntax/lazy_for_each_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 LazyForEachModel* LazyForEachModel::GetInstance()
 {
 #ifdef NG_BUILD
@@ -39,9 +39,9 @@ LazyForEachModel* LazyForEachModel::GetInstance()
     }
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void CJLazyForEachBuilder::OnExpandChildrenOnInitialInNG()
 {
@@ -154,4 +154,4 @@ void CJLazyForEachBuilder::UnregisterDataChangeListener(V2::DataChangeListener* 
     listenerManager->RemoveListener(WeakClaim(listener));
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

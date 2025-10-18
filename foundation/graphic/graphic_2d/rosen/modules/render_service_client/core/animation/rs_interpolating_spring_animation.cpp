@@ -23,7 +23,7 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSInterpolatingSpringAnimation::RSInterpolatingSpringAnimation(
     std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& byValue)
@@ -123,4 +123,4 @@ bool RSInterpolatingSpringAnimation::GetIsLogicallyFinishCallback() const
     return isLogicallyFinishCallback_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

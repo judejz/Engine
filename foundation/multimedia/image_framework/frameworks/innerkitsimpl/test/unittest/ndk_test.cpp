@@ -20,8 +20,8 @@
 #include "image_pixel_map_napi_kits.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Media {
 class NdkTest : public testing::Test {
 public:
@@ -415,4 +415,4 @@ HWTEST_F(NdkTest, OH_GetImageInfoTest, TestSize.Level3)
     GTEST_LOG_(INFO) << "NdkTest: OH_GetImageInfoTest end";
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

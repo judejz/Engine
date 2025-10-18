@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /**
  * @tc.name: BlurTest001
@@ -329,4 +329,4 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest008, TestSize.Level1)
     EXPECT_TRUE(filter != nullptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -37,7 +37,7 @@
 #include "render/rs_path.h"
 #include "render/rs_shader.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 using ModifierUnmarshallingFunc = RSRenderModifier* (*)(Parcel& parcel);
@@ -346,4 +346,4 @@ DECLARE_NOANIMATABLE_MODIFIER(Particles, RSRenderParticleVector, PARTICLE, Foreg
 #undef DECLARE_ANIMATABLE_MODIFIER
 #undef DECLARE_NOANIMATABLE_MODIFIER
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

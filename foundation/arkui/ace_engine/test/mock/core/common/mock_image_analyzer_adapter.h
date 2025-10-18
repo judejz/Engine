@@ -18,7 +18,7 @@
 
 #include "core/common/ai/image_analyzer_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockImageAnalyzerAdapter : public ImageAnalyzerAdapter {
 public:
     void SetImageAnalyzerConfig(void* config, bool isOptions = false) override;
@@ -26,5 +26,5 @@ public:
     void* ConvertPixmapNapi(const RefPtr<PixelMap>& pixelMap) override;
     bool HasImageAnalyzerConfig() override;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

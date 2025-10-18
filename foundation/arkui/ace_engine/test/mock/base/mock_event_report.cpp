@@ -15,7 +15,7 @@
 
 #include "base/log/event_report.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void EventReport::SendEvent(const EventInfo& eventInfo) {}
 
 void EventReport::SendJsCardRenderTimeEvent(
@@ -72,4 +72,4 @@ void EventReport::ReportHoverStatusChange(
     int32_t foldStatus, int32_t time, bool isHoverMode, int32_t appRotation, int32_t windowMode)
 {}
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

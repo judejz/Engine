@@ -18,7 +18,7 @@
 
 #include "core/event/multimodal/ace_multimodal_define.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class AceMultimodalEvent final {
 public:
@@ -58,6 +58,6 @@ private:
     MultimodalGeneralEvent multimodalGeneralEvent_ = MultimodalGeneralEvent::NO_INTENT;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_MULTIMODAL_ACE_MULTIMODAL_EVENT_H

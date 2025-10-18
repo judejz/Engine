@@ -19,7 +19,7 @@
 #include <list>
 #include "iremote_object.h"
 
-namespace OHOS {
+namespace Keels {
 struct RefCountNode {
     int remotePid;
     std::string deviceId;
@@ -92,5 +92,5 @@ private:
 private:
     bool IsDeviceIdIllegal(const std::string& deviceID);
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_IPC_IPC_OBJECT_STUB_H

@@ -14,9 +14,9 @@
  */
 #include "core/components/theme/resource_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<ResourceAdapter> ResourceAdapter::Create()
 {
     return RefPtr<ResourceAdapter>();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

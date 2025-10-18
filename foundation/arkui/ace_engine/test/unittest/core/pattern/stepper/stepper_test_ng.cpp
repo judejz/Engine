@@ -41,7 +41,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr int32_t STEPPER_ERROR = -1;
@@ -1467,4 +1467,4 @@ HWTEST_F(StepperTestNg, StepperLayoutAlgorithmMeasure001, TestSize.Level1)
     layoutWrapper->GetLayoutProperty()->UpdateContentConstraint();
     EXPECT_EQ(layoutWrapper->GetGeometryNode()->GetFrameSize(), SizeF());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

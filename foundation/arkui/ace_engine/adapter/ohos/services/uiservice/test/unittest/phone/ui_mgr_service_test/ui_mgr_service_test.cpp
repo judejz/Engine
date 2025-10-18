@@ -22,7 +22,7 @@
 
 #include "ui_mgr_service.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 using namespace testing::ext;
 class UIMgrServiceTest : public testing::Test {
@@ -209,4 +209,4 @@ HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_OnStop_0100, TestSize.Level1)
     GTEST_LOG_(INFO) << "UIMgrServiceTest_OnStop_0100 end";
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

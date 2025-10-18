@@ -20,17 +20,17 @@
 
 #include "txt/paragraph_builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTxt {
-class TypographyCreate : public ::OHOS::Rosen::TypographyCreate {
+class TypographyCreate : public ::Keels::Rosen::TypographyCreate {
 public:
     TypographyCreate(const TypographyStyle& style, std::shared_ptr<FontCollection> collection);
     void PushStyle(const TextStyle& style) override;
     void PopStyle() override;
     void AppendText(const std::u16string& text) override;
     void AppendPlaceholder(const PlaceholderSpan& span) override;
-    std::unique_ptr<OHOS::Rosen::Typography> CreateTypography() override;
+    std::unique_ptr<Keels::Rosen::Typography> CreateTypography() override;
     void AppendSymbol(const uint32_t& symbolId) override;
     std::vector<uint16_t> SymbolToUTF16(const std::vector<uint32_t>& utf32Text);
 
@@ -39,6 +39,6 @@ private:
 };
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_ADAPTER_TXT_TYPOGRAPHY_CREATE_H

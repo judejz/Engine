@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/shape/line_paint_property.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class LinePainter {
 public:
@@ -30,5 +30,5 @@ public:
     static void DrawLine(RSCanvas& canvas, const LinePaintProperty& linePaintProperty, OffsetF offset);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_LINE_PAINTER_H

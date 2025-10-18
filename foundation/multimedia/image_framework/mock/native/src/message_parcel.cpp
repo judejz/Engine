@@ -15,7 +15,7 @@
 
 #include "message_parcel.h"
 
-namespace OHOS {
+namespace Keels {
 bool WriteFileDescriptor(int fd)
 {
     (void)fd;
@@ -26,4 +26,4 @@ int ReadFileDescriptor()
 {
     return 0;
 }
-} // namespace OHOS
+} // namespace Keels

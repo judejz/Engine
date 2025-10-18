@@ -20,11 +20,11 @@
 
 #include "core/components_ng/property/transition_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct ContentCoverParam {
     std::function<void(int32_t)> onWillDismiss;
     RefPtr<ChainedTransitionEffect> transitionEffect;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OVERLAY_CONTENT_COVER_PARAM_H

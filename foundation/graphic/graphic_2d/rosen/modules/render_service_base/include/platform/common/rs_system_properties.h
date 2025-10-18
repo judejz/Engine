@@ -23,7 +23,7 @@
 #include "common/rs_macros.h"
 #include "utils/system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum class DirtyRegionDebugType {
@@ -278,6 +278,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_COMMON_RS_COMMON_DEF_H

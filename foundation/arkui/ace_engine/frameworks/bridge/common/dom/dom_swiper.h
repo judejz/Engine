@@ -19,7 +19,7 @@
 #include "core/components/swiper/swiper_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMSwiper final : public DOMNode {
     DECLARE_ACE_TYPE(DOMSwiper, DOMNode);
@@ -45,6 +45,6 @@ private:
     RefPtr<SwiperComponent> swiperChild_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_SWIPER_H

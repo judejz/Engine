@@ -23,7 +23,7 @@
 #undef LOG_TAG
 #define LOG_TAG "JsonHelper"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 using nlohmann::json;
 using std::string;
@@ -174,4 +174,4 @@ void JsonHelper::PrintElementMissingLog(const std::string& identifier, const std
     }
 }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

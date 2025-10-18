@@ -22,7 +22,7 @@
 #endif
 #include "common/rs_common_def.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSC_EXPORT RSUIShareContext final {
 public:
@@ -36,5 +36,5 @@ private:
     RSUIShareContext& operator=(const RSUIShareContext&) = delete;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_UI_SHARE_CONTEXT_H

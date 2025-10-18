@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/stack/stack_pattern.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WindowPattern : public StackPattern {
     DECLARE_ACE_TYPE(WindowPattern, StackPattern);
 
@@ -114,6 +114,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(WindowPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WINDOW_PATTERN_H

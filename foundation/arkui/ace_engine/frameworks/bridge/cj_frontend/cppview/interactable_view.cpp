@@ -18,7 +18,7 @@
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/event/ace_event_handler.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void InteractableView::SetFocusable(bool focusable)
 {
@@ -79,4 +79,4 @@ void InteractableView::OnDelete(std::function<void()> callback)
     ViewAbstractModel::GetInstance()->SetOnDelete(std::move(callback));
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

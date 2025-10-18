@@ -24,7 +24,7 @@ using namespace testing::ext;
 #define WIDTH_VAL 50
 #define HEIGHT_VAL 50
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HdiLayerTest : public testing::Test {
 public:
@@ -213,4 +213,4 @@ HWTEST_F(HdiLayerTest, CreateLayer001, Function | MediumTest | Level1)
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -15,7 +15,7 @@
 #include "adapter/ohos_keels/capability/font/system_font_manager.h"
 
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 std::unique_ptr<FontInfoMap> SystemFontManager::fontInfoMap_ = nullptr;
 
@@ -53,4 +53,4 @@ void SystemFontManager::GetSystemFontInfoMap()
         fontInfoMap_ = std::make_unique<FontInfoMap>();
     }
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

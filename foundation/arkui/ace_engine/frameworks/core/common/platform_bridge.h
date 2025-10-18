@@ -25,7 +25,7 @@
 #include "bridge/codec/codec_data.h"
 #include "core/common/js_message_dispatcher.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using PlatformCallbackHandler = std::function<void(const std::string&)>;
 using PlatformCallbackMap = std::map<int32_t, PlatformCallbackHandler>;
@@ -51,6 +51,6 @@ private:
     std::atomic_int callbackIds_ = 1;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PLATFORM_BRIDGE_H

@@ -18,7 +18,7 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUIAlphabetIndexerModifier* GetAlphabetIndexerModifier();
 const CJUIAlphabetIndexerModifier* GetCJUIAlphabetIndexerModifier();
 void SetOnIndexerSelected(ArkUINodeHandle node, void* extraParam);
@@ -26,6 +26,6 @@ void SetOnIndexerRequestPopupData(ArkUINodeHandle node, void* extraParam);
 void SetOnIndexerPopupSelected(ArkUINodeHandle node, void* extraParam);
 void SetIndexerChangeEvent(ArkUINodeHandle node, void* extraParam);
 void SetIndexerCreatChangeEvent(ArkUINodeHandle node, void* extraParam);
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_ALPHABET_INDEXER_MODIFIER_H

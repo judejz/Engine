@@ -18,7 +18,7 @@
 #include "utils.h"
 #include "ace_forward_compatibility.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using CreateFunc = void (*)(void*);
 constexpr char PRE_INIT_ACE_MODULE_FUNC[] = "OHOS_ACE_PreloadAceModule";
@@ -119,4 +119,4 @@ void DeclarativeModulePreloader::PreloadWorker(NativeEngine& runtime)
 {
     InitAceModuleWorker(reinterpret_cast<void*>(&runtime));
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

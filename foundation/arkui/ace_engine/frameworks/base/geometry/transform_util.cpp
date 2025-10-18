@@ -15,7 +15,7 @@
 
 #include "base/geometry/transform_util.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 float Length3(const float v[3])
@@ -642,7 +642,7 @@ Matrix4 TransformUtil::ComposeTransform(const struct DecomposedTransform& decomp
     Matrix4 skew = BuildSkewMatrix(decomp);
     Matrix4 scale = BuildScaleMatrix(decomp);
 
-    return OHOS::Ace::ComposeTransform(perspective, translation, rotation, skew, scale);
+    return Keels::Ace::ComposeTransform(perspective, translation, rotation, skew, scale);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

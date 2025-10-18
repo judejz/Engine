@@ -17,7 +17,7 @@
 
 #include "resource_manager_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 class SystemResourceManager {
@@ -67,5 +67,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

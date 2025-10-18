@@ -24,7 +24,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/tween_option.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockAnimation : public FlushEvent {
     DECLARE_ACE_TYPE(MockAnimation, FlushEvent);
 
@@ -79,5 +79,5 @@ private:
     RefPtr<Animator> animator_;
     double positionResult_ { 0.0 };
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_TEST_MOCK_MOCK_ANIMATION_H

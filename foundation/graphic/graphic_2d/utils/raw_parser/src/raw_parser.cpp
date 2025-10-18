@@ -24,7 +24,7 @@
 
 #include <zlib.h>
 
-namespace OHOS {
+namespace Keels {
 namespace {
 DEFINE_HILOG_LABEL("RawParser");
 } // namespace
@@ -158,4 +158,4 @@ int32_t RawParser::Uncompress(std::unique_ptr<uint8_t[]>& dst, uint32_t dstlen, 
     }
     return ret;
 }
-} // namespace OHOS
+} // namespace Keels

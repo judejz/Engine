@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HdiLayerSysTest : public testing::Test {
 public:
@@ -58,4 +58,4 @@ HWTEST_F(HdiLayerSysTest, TestHdiLayer001, Function | MediumTest | Level3)
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

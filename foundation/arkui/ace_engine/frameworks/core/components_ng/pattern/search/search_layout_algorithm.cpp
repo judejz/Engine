@@ -32,7 +32,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t TEXTFIELD_INDEX = 0;
 constexpr int32_t IMAGE_INDEX = 1;
@@ -862,4 +862,4 @@ double SearchLayoutAlgorithm::CalcSymbolIconHeight(
     }
     return iconSize.ConvertToPx();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

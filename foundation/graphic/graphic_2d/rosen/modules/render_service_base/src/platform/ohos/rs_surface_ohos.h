@@ -20,7 +20,7 @@
 
 #include "platform/drawing/rs_surface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderContext;
 class RSSurfaceOhos : public RSSurface {
@@ -54,6 +54,6 @@ protected:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_PLATFORM_RS_SURFACE_OHOS_H

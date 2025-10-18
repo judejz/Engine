@@ -43,10 +43,10 @@
 #include "video.h"
 
 using namespace testing::ext;
-using namespace OHOS::Security::AccessToken;
-using namespace OHOS::UDMF;
-using namespace OHOS;
-namespace OHOS::Test {
+using namespace Keels::Security::AccessToken;
+using namespace Keels::UDMF;
+using namespace Keels;
+namespace Keels::Test {
 static constexpr int USER_ID = 100;
 static constexpr int INST_INDEX = 0;
 class UdmfClientSystemHapTest : public testing::Test {
@@ -300,4 +300,4 @@ HWTEST_F(UdmfClientSystemHapTest, systemAppSetData002, TestSize.Level1)
 
     LOG_INFO(UDMF_TEST, "systemAppSetData002 end.");
 }
-} // namespace OHOS::Test
+} // namespace Keels::Test

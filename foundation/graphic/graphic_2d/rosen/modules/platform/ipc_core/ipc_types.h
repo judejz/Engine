@@ -20,7 +20,7 @@
 #include <errno.h>
 #include "errors.h"
 
-namespace OHOS {
+namespace Keels {
 #define ZIPC_PACK_CHARS(c1, c2, c3, c4) ((((c1) << 24)) | (((c2) << 16)) | (((c3) << 8)) | (c4))
 
 constexpr int REGISTRY_HANDLE = 0;
@@ -127,5 +127,5 @@ enum {
     BINDER_CALLBACK_AUTHCOMM_ERR,
     BINDER_CALLBACK_STUBINDEX_ERR
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_IPC_IPC_TYPES_H

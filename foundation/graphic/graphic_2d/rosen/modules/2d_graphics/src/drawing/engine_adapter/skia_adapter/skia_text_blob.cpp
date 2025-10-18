@@ -28,7 +28,7 @@
 #include "utils/log.h"
 #include "skia_adapter/skia_path_effect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 static const std::map<Drawing::Paint::PaintStyle, SkPaint::Style> PAINT_STYLE = {
@@ -248,4 +248,4 @@ uint32_t SkiaTextBlob::UniqueID() const
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

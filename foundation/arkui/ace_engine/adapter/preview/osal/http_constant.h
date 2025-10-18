@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_ADAPTER_PREVIEW_HTTPCONSTANT_H
 #define FOUNDATION_ACE_ADAPTER_PREVIEW_HTTPCONSTANT_H
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class HttpConstant {
 public:
     static const int ERROR = -1;
@@ -33,6 +33,6 @@ public:
     inline static const std::string HTTP_METHOD_POST = "POST";
     inline static const std::string HTTP_METHOD_PUT = "PUT";
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // #ifndef FOUNDATION_ACE_ADAPTER_PREVIEW_HTTPCONSTANT_H

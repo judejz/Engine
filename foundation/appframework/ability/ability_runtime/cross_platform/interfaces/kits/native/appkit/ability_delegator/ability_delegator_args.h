@@ -21,7 +21,7 @@
 
 #include "want.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class AbilityDelegatorArgs {
 public:
@@ -135,6 +135,6 @@ private:
     std::map<std::string, std::string> params_;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_ARGS_H

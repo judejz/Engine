@@ -16,7 +16,7 @@
 
 #include "src/core/SkOpts.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSLinearGradientBlurShaderFilter::RSLinearGradientBlurShaderFilter(
     const std::shared_ptr<RSLinearGradientBlurPara>& para, const float geoWidth, const float geoHeight)
@@ -58,4 +58,4 @@ float RSLinearGradientBlurShaderFilter::GetLinearGradientBlurRadius() const
     return linearGradientBlurPara_->blurRadius_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

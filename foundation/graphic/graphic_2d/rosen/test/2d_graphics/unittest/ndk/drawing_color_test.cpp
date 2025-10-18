@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class NativeDrawingColorTest : public testing::Test {
@@ -53,4 +53,4 @@ HWTEST_F(NativeDrawingColorTest, NativeDrawingColorTest_color001, TestSize.Level
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

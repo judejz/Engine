@@ -34,7 +34,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr float COLUMN_HEIGHT = 200.0f;
@@ -709,4 +709,4 @@ HWTEST_F(BlankTestNg, ToJsonValue001, TestSize.Level1)
     frameNode->GetPattern<BlankPattern>()->ToJsonValue(jsonValue, filter);
     EXPECT_EQ(jsonValue->GetValue("color")->GetString().c_str(), COLOR_WHITE);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

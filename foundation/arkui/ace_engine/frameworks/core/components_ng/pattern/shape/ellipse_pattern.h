@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/shape/shape_paint_property.h"
 #include "core/components_ng/pattern/shape/shape_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class EllipsePattern : public ShapePattern {
     DECLARE_ACE_TYPE(EllipsePattern, ShapePattern);
 
@@ -43,6 +43,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(EllipsePattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_ELLIPSE_PATTERN_H

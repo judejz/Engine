@@ -20,7 +20,7 @@
 #include "text/font_arguments.h"
 #include "text/typeface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t MAX_SIZE = 5000;
@@ -180,16 +180,16 @@ bool TypefaceFuzzTest005(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::TypefaceFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::TypefaceFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::TypefaceFuzzTest003(data, size);
-    OHOS::Rosen::Drawing::TypefaceFuzzTest004(data, size);
-    OHOS::Rosen::Drawing::TypefaceFuzzTest005(data, size);
+    Keels::Rosen::Drawing::TypefaceFuzzTest001(data, size);
+    Keels::Rosen::Drawing::TypefaceFuzzTest002(data, size);
+    Keels::Rosen::Drawing::TypefaceFuzzTest003(data, size);
+    Keels::Rosen::Drawing::TypefaceFuzzTest004(data, size);
+    Keels::Rosen::Drawing::TypefaceFuzzTest005(data, size);
     return 0;
 }

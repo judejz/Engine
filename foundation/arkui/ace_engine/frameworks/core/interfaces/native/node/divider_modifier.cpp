@@ -23,7 +23,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/components/theme/theme_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr bool DEFAULT_DIVIDER_VERTICAL = false;
 const Dimension DEFAULT_DIVIDER_STROKE_WIDTH(1, DimensionUnit::PX);
 const LineCap DEFAULT_DIVIDER_LINE_CAP = LineCap::BUTT;
@@ -111,4 +111,4 @@ const CJUIDividerModifier* GetCJUIDividerModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

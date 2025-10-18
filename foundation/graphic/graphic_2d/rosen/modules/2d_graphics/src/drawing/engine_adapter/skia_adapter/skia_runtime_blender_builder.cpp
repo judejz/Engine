@@ -18,7 +18,7 @@
 #include "skia_blender.h"
 #include "skia_runtime_effect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaRuntimeBlenderBuilder::SkiaRuntimeBlenderBuilder(std::shared_ptr<RuntimeEffect> effect) noexcept
@@ -49,4 +49,4 @@ void SkiaRuntimeBlenderBuilder::SetUniform(const std::string& name, float val)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

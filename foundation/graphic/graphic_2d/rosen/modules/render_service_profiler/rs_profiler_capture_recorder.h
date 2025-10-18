@@ -26,11 +26,11 @@ class SkPictureRecorder;
 class SkFILEWStream;
 struct SkSharingSerialContext;
 
-namespace OHOS::Rosen::Drawing {
+namespace Keels::Rosen::Drawing {
 class Canvas;
-} // namespace OHOS::Rosen::Drawing
+} // namespace Keels::Rosen::Drawing
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class ExtendRecordingCanvas;
 
@@ -82,7 +82,7 @@ private:
     bool isPageActive_ = false;
 };
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // RS_PROFILER_ENABLED
 

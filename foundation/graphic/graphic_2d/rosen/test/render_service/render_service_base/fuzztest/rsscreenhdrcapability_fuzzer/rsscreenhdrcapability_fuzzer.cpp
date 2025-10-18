@@ -21,7 +21,7 @@
 
 #include "screen_manager/rs_screen_hdr_capability.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -262,23 +262,23 @@ bool DoReadVector(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoMarshalling(data, size);
-    OHOS::Rosen::DoUnmarshalling(data, size);
-    OHOS::Rosen::DoGetMaxLum(data, size);
-    OHOS::Rosen::DoGetMinLum(data, size);
-    OHOS::Rosen::DoGetMaxAverageLum(data, size);
-    OHOS::Rosen::DoGetHdrFormats(data, size);
-    OHOS::Rosen::DoSetMaxLum(data, size);
-    OHOS::Rosen::DoSetMinLum(data, size);
-    OHOS::Rosen::DoSetMaxAverageLum(data, size);
-    OHOS::Rosen::DoSetHdrFormats(data, size);
-    OHOS::Rosen::DoWriteVector(data, size);
-    OHOS::Rosen::DoReadVector(data, size);
+    Keels::Rosen::DoMarshalling(data, size);
+    Keels::Rosen::DoUnmarshalling(data, size);
+    Keels::Rosen::DoGetMaxLum(data, size);
+    Keels::Rosen::DoGetMinLum(data, size);
+    Keels::Rosen::DoGetMaxAverageLum(data, size);
+    Keels::Rosen::DoGetHdrFormats(data, size);
+    Keels::Rosen::DoSetMaxLum(data, size);
+    Keels::Rosen::DoSetMinLum(data, size);
+    Keels::Rosen::DoSetMaxAverageLum(data, size);
+    Keels::Rosen::DoSetHdrFormats(data, size);
+    Keels::Rosen::DoWriteVector(data, size);
+    Keels::Rosen::DoReadVector(data, size);
     return 0;
 }

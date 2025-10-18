@@ -21,7 +21,7 @@
 #include "core/common/container.h"
 #include "core/common/container_scope.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 Window::Window(std::unique_ptr<PlatformWindow> platformWindow) : platformWindow_(std::move(platformWindow))
 {
     CHECK_NULL_VOID(platformWindow_);
@@ -76,4 +76,4 @@ void Window::SetUiDvsyncSwitch(bool dvsyncSwitch)
         platformWindow_->SetUiDvsyncSwitch(dvsyncSwitch);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

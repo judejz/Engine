@@ -19,7 +19,7 @@
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/render/render_surface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class XComponentPattern;
 class ACE_EXPORT XComponentPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(XComponentPaintMethod, NodePaintMethod)
@@ -35,5 +35,5 @@ private:
     RefPtr<NG::RenderSurface> renderSuface_;
     WeakPtr<XComponentPattern> pattern_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_XCOMPONENT_PAINT_METHOD_H

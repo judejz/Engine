@@ -20,7 +20,7 @@
 #include "sandbox_utils.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr int PID_SHIFT = 32;
@@ -363,4 +363,4 @@ RSRenderPropertyType RSAnimatableProperty<RRect>::GetPropertyType() const
     return RSRenderPropertyType::PROPERTY_RRECT;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

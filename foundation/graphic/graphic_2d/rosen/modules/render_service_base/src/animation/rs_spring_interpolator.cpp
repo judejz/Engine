@@ -20,7 +20,7 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSSpringInterpolator::RSSpringInterpolator(float response, float dampingRatio, float initialVelocity)
@@ -78,4 +78,4 @@ float RSSpringInterpolator::InterpolateImpl(float fraction) const
     return 1.0f + CalculateDisplacement(mappedTime);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

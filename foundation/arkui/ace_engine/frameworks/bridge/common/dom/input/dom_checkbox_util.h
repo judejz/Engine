@@ -22,7 +22,7 @@
 #include "core/pipeline/base/component.h"
 #include "frameworks/bridge/common/dom/dom_input.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMCheckboxUtil final {
 public:
@@ -42,6 +42,6 @@ private:
     static void InitDefaultValue(const RefPtr<CheckboxComponent>& component);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_INPUT_DOM_CHECKBOX_UTIL_H

@@ -23,7 +23,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "model_position.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum ModelLightType { INVALID_LIGHT = 0, DIRECTIONAL_LIGHT = 1, POINT_LIGHT = 2, SPOT_LIGHT = 3 };
 
 class ModelLight : public virtual AceType {
@@ -40,12 +40,12 @@ public:
         type_ = type;
     }
 
-    void SetColor(const OHOS::Ace::Vec3& color)
+    void SetColor(const Keels::Ace::Vec3& color)
     {
         color_ = color;
     }
 
-    void SetIntensity(const OHOS::Ace::AnimatableFloat& intensity)
+    void SetIntensity(const Keels::Ace::AnimatableFloat& intensity)
     {
         intensity_ = intensity;
     }
@@ -107,5 +107,5 @@ private:
     ModelPosition position_;
     Quaternion rotation_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_LIGHT_H

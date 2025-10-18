@@ -19,7 +19,7 @@
 #include "image_source_napi.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class NapiTest : public testing::Test {
 public:
@@ -264,4 +264,4 @@ HWTEST_F(NapiTest, NapiTest0015, TestSize.Level3)
     GTEST_LOG_(INFO) << "NapiTest: NapiTest0015 end";
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

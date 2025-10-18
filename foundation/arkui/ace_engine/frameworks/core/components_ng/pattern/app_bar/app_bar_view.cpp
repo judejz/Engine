@@ -44,7 +44,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 RefPtr<AppBarTheme> GetAppBarTheme()
 {
@@ -67,10 +67,10 @@ void AssembleUiExtensionParams(
 
     if (firstTry) {
         params.try_emplace("ability.want.params.uiExtensionType", "sysDialog/atomicServicePanel");
-        appGalleryBundleName = OHOS::Ace::SystemProperties::GetAtomicServiceBundleName();
+        appGalleryBundleName = Keels::Ace::SystemProperties::GetAtomicServiceBundleName();
     } else {
         params.try_emplace("ability.want.params.uiExtensionType", "sys/commonUI");
-        appGalleryBundleName = OHOS::Ace::AppBarHelper::QueryAppGalleryBundleName();
+        appGalleryBundleName = Keels::Ace::AppBarHelper::QueryAppGalleryBundleName();
     }
 }
 #endif
@@ -302,8 +302,8 @@ void AppBarView::DestroyServicePanel()
 void AppBarView::CreateServicePanel(bool firstTry)
 {
 #ifndef PREVIEW
-    if (OHOS::Ace::SystemProperties::GetAtomicServiceBundleName().empty() &&
-        OHOS::Ace::AppBarHelper::QueryAppGalleryBundleName().empty()) {
+    if (Keels::Ace::SystemProperties::GetAtomicServiceBundleName().empty() &&
+        Keels::Ace::AppBarHelper::QueryAppGalleryBundleName().empty()) {
         LOGE("UIExtension BundleName is empty.");
         return;
     }
@@ -398,4 +398,4 @@ void AppBarView::SetStatusBarItemColor(bool isLight)
     pattern->UpdateMenuBarColor(theme, menuBar, isLight);
     pattern->UpdateColor(isLight);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

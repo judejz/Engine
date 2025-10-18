@@ -20,7 +20,7 @@
 
 #include "texgine/dynamic_font_provider.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 /*
@@ -47,6 +47,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_EXPORT_TEXGINE_DYNAMIC_FILE_FONT_PROVIDER_H

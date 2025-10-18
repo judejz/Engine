@@ -18,7 +18,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSExtNodeOperationTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -58,4 +58,4 @@ HWTEST_F(RSExtNodeOperationTest, ProcessRSSurfaceNode001, TestSize.Level1)
 {
     RSExtNodeOperation::GetInstance().ProcessRSExtNode("test_id", 0x5555, 1.0f, 1.0f, nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

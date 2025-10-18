@@ -18,7 +18,7 @@
 
 #include "native_image.h"
 #include "image_receiver.h"
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class ImageReceiverBufferProcessor : public IBufferProcessor {
 public:
@@ -38,6 +38,6 @@ private:
     ImageReceiver* receiver_ = nullptr;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_RECEIVER_INCLUDE_IMAGE_RECEIVER_BUFFER_PROCESSOR_H

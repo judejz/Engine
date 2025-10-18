@@ -29,7 +29,7 @@
 #include "log_filter.h"
 #include "log_stats.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 class HilogBuffer {
 public:
@@ -82,5 +82,5 @@ private:
     bool m_isSupportSkipLog;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif

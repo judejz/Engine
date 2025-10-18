@@ -28,7 +28,7 @@
 #include "core/components_ng/svg/svg_dom.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 struct RSDataWrapper {
     std::shared_ptr<RSData> data;
@@ -142,4 +142,4 @@ std::string DrawingImageData::ToString() const
 {
     return "DrawingImageData Size" + std::to_string(rsData_->GetSize()) + "(B)";
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

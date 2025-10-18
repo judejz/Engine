@@ -26,7 +26,7 @@
 
 #include "hdr_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 constexpr int32_t VPE_ERROR_FAILED = -1;
 constexpr int32_t VPE_ERROR_OK = 0;
@@ -79,6 +79,6 @@ private:
     static void* dlHandler_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_VPE_UTILS_H

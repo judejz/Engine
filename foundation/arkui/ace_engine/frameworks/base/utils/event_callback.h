@@ -21,7 +21,7 @@
 #include "base/utils/base_id.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 template<class>
 class EventCallback;
@@ -77,6 +77,6 @@ private:
     FunctionType callback_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_EVENT_CALLBACK_H

@@ -19,7 +19,7 @@
 #include "core/components/declaration/span/span_declaration.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMSpan::DOMSpan(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -139,4 +139,4 @@ void DOMSpan::PrepareSpecializedComponent()
     textSpanChild_->SetDeclaration(spanDeclaration);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

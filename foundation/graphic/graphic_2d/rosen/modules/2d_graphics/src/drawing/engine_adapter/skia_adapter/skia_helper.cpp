@@ -14,7 +14,7 @@
  */
 #include "skia_helper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 std::shared_ptr<Data> SkiaHelper::FlattenableSerialize(const SkFlattenable* flattenable)
@@ -35,4 +35,4 @@ std::shared_ptr<Data> SkiaHelper::FlattenableSerialize(const SkFlattenable* flat
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

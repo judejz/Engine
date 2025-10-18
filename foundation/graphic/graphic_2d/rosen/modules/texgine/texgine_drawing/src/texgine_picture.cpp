@@ -15,7 +15,7 @@
 
 #include "texgine_picture.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::shared_ptr<RSPicture> TexginePicture::GetPicture() const
@@ -29,4 +29,4 @@ void TexginePicture::SetPicture(const std::shared_ptr<RSPicture> picture)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

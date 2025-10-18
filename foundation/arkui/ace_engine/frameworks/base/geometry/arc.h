@@ -21,7 +21,7 @@
 
 #define PI_NUM 3.1415926f
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class Arc {
 public:
@@ -144,6 +144,6 @@ private:
     double endAngle_ = 0.0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_ARC_H

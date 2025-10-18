@@ -26,8 +26,8 @@
 #include "core/components_ng/pattern/linear_split/linear_split_model_ng.h"
 #include "core/components_ng/pattern/navigator/navigator_model_ng.h"
 
-using namespace OHOS::Ace::Framework;
-using namespace OHOS::FFI;
+using namespace Keels::Ace::Framework;
+using namespace Keels::FFI;
 
 extern "C" {
 void FfiOHOSAceFrameworkThrowNativeError(const char* msg)

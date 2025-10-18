@@ -20,7 +20,7 @@
 
 #include "common/rs_common_def.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct MemorySnapshotInfo {
     size_t cpuMemory = 0;
@@ -61,5 +61,5 @@ private:
     MemoryOverflowCalllback callback_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

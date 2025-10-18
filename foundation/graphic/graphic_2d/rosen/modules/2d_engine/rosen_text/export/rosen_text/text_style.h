@@ -31,7 +31,7 @@
 #include "typography_types.h"
 #include "hm_symbol_txt.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RS_EXPORT FontFeatures {
 public:
@@ -118,6 +118,6 @@ struct TextStyle {
     bool isPlaceholder = false;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_EXPORT_ROSEN_TEXT_TEXT_STYLE_H

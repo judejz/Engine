@@ -15,7 +15,7 @@
 
 #include "image_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1753,4 +1753,4 @@ HWTEST_F(ImageTestTwoNg, ImagePixelMapListTest0023, TestSize.Level1)
      */
     EXPECT_EQ(imagePattern->animator_->GetIteration(), ITERATION_DEFAULT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

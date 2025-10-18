@@ -27,7 +27,7 @@
 #include "common/rs_vector3.h"
 #include "common/rs_vector4.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderTransitionEffect;
 class RSTransitionModifier;
@@ -84,6 +84,6 @@ private:
     friend class RSImplicitTransitionParam;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_TRANSITION_EFFECT_H

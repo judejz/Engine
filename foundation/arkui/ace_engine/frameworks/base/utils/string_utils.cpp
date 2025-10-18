@@ -19,7 +19,7 @@
 #include "securec.h"
 #endif
 
-namespace OHOS::Ace::StringUtils {
+namespace Keels::Ace::StringUtils {
 namespace {
 constexpr size_t MAX_STRING_SIZE = 256;
 } // namespace
@@ -47,4 +47,4 @@ bool IsAscii(const std::string& str)
     return true;
 }
 
-} // namespace OHOS::Ace::StringUtils
+} // namespace Keels::Ace::StringUtils

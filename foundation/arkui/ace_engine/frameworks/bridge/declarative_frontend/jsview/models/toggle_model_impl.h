@@ -18,9 +18,9 @@
 
 #include "core/components_ng/pattern/toggle/toggle_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ToggleModelImpl : public OHOS::Ace::ToggleModel {
+class ToggleModelImpl : public Keels::Ace::ToggleModel {
 public:
     void Create(NG::ToggleType toggleType, bool isOn) override;
     void SetSelectedColor(const std::optional<Color>& selectedColor) override;
@@ -36,5 +36,5 @@ public:
     void Pop() override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_TOGGLE_MODEL_IMPL_H

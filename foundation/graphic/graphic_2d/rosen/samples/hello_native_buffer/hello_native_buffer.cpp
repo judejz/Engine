@@ -24,15 +24,15 @@
 #include "surface_buffer_impl.h"
 #include "buffer_log.h"
 
-using namespace OHOS;
+using namespace Keels;
 
 namespace {
 #define LOGI(fmt, ...)                                                                                 \
-    ::OHOS::HiviewDFX::HiLog::Info(::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloNativeBuffer" }, \
+    ::Keels::HiviewDFX::HiLog::Info(::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloNativeBuffer" }, \
         "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 
 #define LOGE(fmt, ...)                                                                                  \
-    ::OHOS::HiviewDFX::HiLog::Error(::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloNativeBuffer" }, \
+    ::Keels::HiviewDFX::HiLog::Error(::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloNativeBuffer" }, \
         "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 
 constexpr uint32_t HARDWARE_BUFFER_REFERENCE_TWICE = 2;
@@ -69,7 +69,7 @@ int32_t main(int32_t argc, const char* argv[])
     }
 
     int32_t ret = OH_NativeBuffer_Reference(buffer);
-    if (ret != OHOS::GSERROR_OK) {
+    if (ret != Keels::GSERROR_OK) {
         LOGE("NativeBufferReference failed");
     }
 
@@ -78,7 +78,7 @@ int32_t main(int32_t argc, const char* argv[])
     CompareOH_NativeBufferConfig(config, checkConfig);
 
     uint32_t hwBufferID = OH_NativeBuffer_GetSeqNum(buffer);
-    OHOS::SurfaceBuffer* sfBuffer = SurfaceBuffer::NativeBufferToSurfaceBuffer(buffer);
+    Keels::SurfaceBuffer* sfBuffer = SurfaceBuffer::NativeBufferToSurfaceBuffer(buffer);
     uint32_t sfBufferID = sfBuffer->GetSeqNum();
     if (hwBufferID != sfBufferID) {
         LOGE("NativeBufferGetSeqNum occured error");
@@ -90,7 +90,7 @@ int32_t main(int32_t argc, const char* argv[])
 
     void* virAddr = nullptr;
     ret = OH_NativeBuffer_Map(buffer, &virAddr);
-    if (ret != OHOS::GSERROR_OK) {
+    if (ret != Keels::GSERROR_OK) {
         LOGE("NativeBufferMap failed");
     }
 
@@ -100,7 +100,7 @@ int32_t main(int32_t argc, const char* argv[])
     }
 
     ret = OH_NativeBuffer_Unreference(buffer);
-    if (ret != OHOS::GSERROR_OK) {
+    if (ret != Keels::GSERROR_OK) {
         LOGE("NativeBufferUnreference failed");
     }
 
@@ -109,12 +109,12 @@ int32_t main(int32_t argc, const char* argv[])
     }
 
     ret = OH_NativeBuffer_Unmap(buffer);
-    if (ret != OHOS::GSERROR_OK) {
+    if (ret != Keels::GSERROR_OK) {
         LOGE("NativeBufferUnmap failed");
     }
 
     ret = OH_NativeBuffer_Unreference(buffer);
-    if (ret != OHOS::GSERROR_OK) {
+    if (ret != Keels::GSERROR_OK) {
         LOGE("NativeBufferUnreference failed");
     }
     LOGI("sample end");

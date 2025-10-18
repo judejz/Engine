@@ -26,7 +26,7 @@
 #include "include/gpu/vk/GrVkBackendContext.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 using pid_t = int;
@@ -96,5 +96,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // GPU_CONTEXT_IMPL_H

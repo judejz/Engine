@@ -42,7 +42,7 @@
 #include "dm/display_manager.h"
 #include "foundation/ability/ability_runtime/frameworks/native/runtime/connect_server_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 
@@ -99,7 +99,7 @@ SkImageInfo MakeSkImageInfoFromPixelMap(const RefPtr<PixelMap>& pixmap)
     return SkImageInfo::Make(pixmap->GetWidth(), pixmap->GetHeight(), colorType, alphaType, colorSpace);
 }
 
-const OHOS::sptr<OHOS::Rosen::Window> GetWindow(int32_t containerId)
+const Keels::sptr<Keels::Rosen::Window> GetWindow(int32_t containerId)
 {
     auto container = AceEngine::Get().GetContainer(containerId);
     if (containerId >= MIN_SUBCONTAINER_ID && containerId < MIN_PLUGIN_SUBCONTAINER_ID) {
@@ -114,9 +114,9 @@ const OHOS::sptr<OHOS::Rosen::Window> GetWindow(int32_t containerId)
     } else {
         auto aceContainer = AceType::DynamicCast<Platform::AceContainer>(container);
         if (aceContainer != nullptr) {
-            return OHOS::Rosen::Window::Find(aceContainer->GetWindowName());
+            return Keels::Rosen::Window::Find(aceContainer->GetWindowName());
         }
-        return OHOS::Rosen::Window::GetTopWindowWithId(container->GetWindowId());
+        return Keels::Rosen::Window::GetTopWindowWithId(container->GetWindowId());
     }
     return nullptr;
 }
@@ -145,9 +145,9 @@ void LayoutInspector::SupportInspector()
 
     auto sendTask = [treeJsonStr, jsonSnapshotStr = message->ToString(), container]() {
         if (container->IsUseStageModel()) {
-            OHOS::AbilityRuntime::ConnectServerManager::Get().SendInspector(treeJsonStr, jsonSnapshotStr);
+            Keels::AbilityRuntime::ConnectServerManager::Get().SendInspector(treeJsonStr, jsonSnapshotStr);
         } else {
-            OHOS::Ace::ConnectServerManager::Get().SendInspector(treeJsonStr, jsonSnapshotStr);
+            Keels::Ace::ConnectServerManager::Get().SendInspector(treeJsonStr, jsonSnapshotStr);
         }
     };
     BackgroundTaskExecutor::GetInstance().PostTask(std::move(sendTask));
@@ -178,7 +178,7 @@ bool LayoutInspector::GetStateProfilerStatus()
 
 void LayoutInspector::SendStateProfilerMessage(const std::string& message)
 {
-    OHOS::AbilityRuntime::ConnectServerManager::Get().SendArkUIStateProfilerMessage(message);
+    Keels::AbilityRuntime::ConnectServerManager::Get().SendArkUIStateProfilerMessage(message);
 }
 
 void LayoutInspector::SetStateProfilerStatus(bool status)
@@ -194,16 +194,16 @@ void LayoutInspector::SetCallback(int32_t instanceId)
     auto container = AceEngine::Get().GetContainer(instanceId);
     CHECK_NULL_VOID(container);
     if (container->IsUseStageModel()) {
-        OHOS::AbilityRuntime::ConnectServerManager::Get().SetLayoutInspectorCallback(
+        Keels::AbilityRuntime::ConnectServerManager::Get().SetLayoutInspectorCallback(
             [](int32_t containerId) { return CreateLayoutInfo(containerId); },
             [](bool status) { return SetStatus(status); });
     } else {
-        OHOS::Ace::ConnectServerManager::Get().SetLayoutInspectorCallback(
+        Keels::Ace::ConnectServerManager::Get().SetLayoutInspectorCallback(
             [](int32_t containerId) { return CreateLayoutInfo(containerId); },
             [](bool status) { return SetStatus(status); });
     }
 
-    OHOS::AbilityRuntime::ConnectServerManager::Get().SetStateProfilerCallback(
+    Keels::AbilityRuntime::ConnectServerManager::Get().SetStateProfilerCallback(
         [](bool status) { return SetStateProfilerStatus(status); });
 }
 
@@ -227,9 +227,9 @@ void LayoutInspector::CreateLayoutInfo(int32_t containerId)
         CHECK_NULL_VOID(message);
         auto sendResultTask = [treeJsonStr = std::move(treeJson), jsonSnapshotStr = message->ToString(), container]() {
             if (container->IsUseStageModel()) {
-                OHOS::AbilityRuntime::ConnectServerManager::Get().SendInspector(treeJsonStr, jsonSnapshotStr);
+                Keels::AbilityRuntime::ConnectServerManager::Get().SendInspector(treeJsonStr, jsonSnapshotStr);
             } else {
-                OHOS::Ace::ConnectServerManager::Get().SendInspector(treeJsonStr, jsonSnapshotStr);
+                Keels::Ace::ConnectServerManager::Get().SendInspector(treeJsonStr, jsonSnapshotStr);
             }
         };
         BackgroundTaskExecutor::GetInstance().PostTask(std::move(sendResultTask));
@@ -263,7 +263,7 @@ void LayoutInspector::GetSnapshotJson(int32_t containerId, std::unique_ptr<JsonV
 {
     auto container = AceEngine::Get().GetContainer(containerId);
     CHECK_NULL_VOID(container);
-    OHOS::sptr<OHOS::Rosen::Window> window = GetWindow(containerId);
+    Keels::sptr<Keels::Rosen::Window> window = GetWindow(containerId);
     CHECK_NULL_VOID(window);
     auto pixelMap = window->Snapshot();
     CHECK_NULL_VOID(pixelMap);
@@ -298,4 +298,4 @@ void LayoutInspector::GetSnapshotJson(int32_t containerId, std::unique_ptr<JsonV
     message->Put("pixelMapBase64", info.c_str());
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

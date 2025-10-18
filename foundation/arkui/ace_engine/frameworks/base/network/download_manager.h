@@ -24,7 +24,7 @@
 #include <optional>
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct DownloadCallback {
     std::function<void(const std::string&&, bool, int32_t)> successCallback;
     std::function<void(std::string, bool, int32_t)> failCallback;
@@ -65,6 +65,6 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_NETWORK_DOWNLOAD_MANAGER_H

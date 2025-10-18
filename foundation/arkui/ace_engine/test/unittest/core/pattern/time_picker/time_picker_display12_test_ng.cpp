@@ -64,7 +64,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const int SHOW_COUNT = 7;
@@ -1955,4 +1955,4 @@ HWTEST_F(TimePickerDisplay12TestNg, TimePickerTextDisplayHour12TestNg031, TestSi
         PM + std::to_string(CURRENT_INDEX_VALUE3 + 1) + COLON + std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

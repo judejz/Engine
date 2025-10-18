@@ -15,7 +15,7 @@
 
 #include "core/components/common/properties/shadow_config.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const Shadow ShadowConfig::NoneShadow = Shadow(0.0f, Offset(), Color(), ShadowStyle::None);
 
 const Shadow ShadowConfig::DefaultShadowXS =
@@ -43,4 +43,4 @@ const Shadow ShadowConfig::FloatingShadowSDark =
     Shadow(150.0f, Offset(0.0, 30.0), Color(0x3c000000), ShadowStyle::OuterFloatingSM);
 const Shadow ShadowConfig::FloatingShadowMDark =
     Shadow(200.0f, Offset(0.0, 30.0), Color(0x38000000), ShadowStyle::OuterFloatingMD);
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -29,7 +29,7 @@
 #include "include/effects/SkImageFilters.h"
 #include "include/core/SkTileMode.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 const bool KAWASE_BLUR_ENABLED = RSSystemProperties::GetKawaseEnabled();
@@ -172,4 +172,4 @@ std::shared_ptr<Drawing::RuntimeShaderBuilder> RSAIBarFilter::MakeBinarizationSh
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

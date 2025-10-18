@@ -19,7 +19,7 @@
 
 using namespace std;
 
-namespace OHOS::NavPushPathHelper {
+namespace Keels::NavPushPathHelper {
 
 napi_value HspSilentInstallNapi::IsHspExist(napi_env env, napi_callback_info info)
 {
@@ -124,20 +124,20 @@ void HspSilentInstallNapi::SendSuccessBackWork(uv_work_t* work, int statusIn)
     napi_handle_scope scope = nullptr;
     CallbackData* callbackData = reinterpret_cast<CallbackData*>(work->data);
     if (callbackData == nullptr) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendSuccessBackWork -> callbackData is null");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendSuccessBackWork -> callbackData is null");
         return;
     }
 
     napi_open_handle_scope(callbackData->env, &scope);
     if (scope == nullptr) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendSuccessBackWork -> scope is null");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendSuccessBackWork -> scope is null");
         return;
     }
 
     napi_value callback = nullptr;
     status = napi_get_reference_value(callbackData->env, callbackData->successCallback, &callback);
     if (status != napi_ok) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendSuccessBackWork -> napi_get_reference_value error");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendSuccessBackWork -> napi_get_reference_value error");
         napi_close_handle_scope(callbackData->env, scope);
         return;
     }
@@ -145,7 +145,7 @@ void HspSilentInstallNapi::SendSuccessBackWork(uv_work_t* work, int statusIn)
     napi_value result;
     status = napi_call_function(callbackData->env, nullptr, callback, 0, nullptr, &result);
     if (status != napi_ok) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendSuccessBackWork -> napi_call_function error");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendSuccessBackWork -> napi_call_function error");
         napi_close_handle_scope(callbackData->env, scope);
         return;
     }
@@ -170,20 +170,20 @@ void HspSilentInstallNapi::SendFailBackWork(uv_work_t* work, int statusIn)
     napi_handle_scope scope = nullptr;
     CallbackData* callbackData = reinterpret_cast<CallbackData*>(work->data);
     if (callbackData == nullptr) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendFailBackWork -> callbackData is null");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendFailBackWork -> callbackData is null");
         return;
     }
 
     napi_open_handle_scope(callbackData->env, &scope);
     if (scope == nullptr) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendFailBackWork -> scope is null");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendFailBackWork -> scope is null");
         return;
     }
 
     napi_value callback = nullptr;
     status = napi_get_reference_value(callbackData->env, callbackData->failCallback, &callback);
     if (status != napi_ok) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendFailBackWork -> napi_get_reference_value error");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendFailBackWork -> napi_get_reference_value error");
         napi_close_handle_scope(callbackData->env, scope);
         return;
     }
@@ -193,7 +193,7 @@ void HspSilentInstallNapi::SendFailBackWork(uv_work_t* work, int statusIn)
     napi_value result[] = { resultMessage };
     status = napi_call_function(callbackData->env, nullptr, callback, resultLength, result, nullptr);
     if (status != napi_ok) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendFailBackWork -> napi_call_function error");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendFailBackWork -> napi_call_function error");
         napi_close_handle_scope(callbackData->env, scope);
         return;
     }
@@ -219,35 +219,35 @@ napi_value HspSilentInstallNapi::CreateResultMessage(CallbackData* callbackData)
 
     status = napi_create_int32(callbackData->env, callbackData->errCode, &code);
     if (status != napi_ok) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "CreateResultMessage -> napi_create_int32 error");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "CreateResultMessage -> napi_create_int32 error");
         return result;
     }
 
     napi_value message = nullptr;
     status = napi_create_string_utf8(callbackData->env, callbackData->errorMessage.c_str(), NAPI_AUTO_LENGTH, &message);
     if (status != napi_ok) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "CreateResultMessage -> napi_create_string_utf8 error");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "CreateResultMessage -> napi_create_string_utf8 error");
         return result;
     }
 
     napi_value businessError = nullptr;
     status = napi_create_object(callbackData->env, &businessError);
     if (status != napi_ok) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "CreateResultMessage -> napi_create_object error");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "CreateResultMessage -> napi_create_object error");
         return result;
     }
 
     status = napi_set_named_property(callbackData->env, businessError, "code", code);
     if (status != napi_ok) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "CreateResultMessage -> napi_set_named_property error");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "CreateResultMessage -> napi_set_named_property error");
         return result;
     }
 
     status = napi_set_named_property(callbackData->env, businessError, "message", message);
     if (status != napi_ok) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "CreateResultMessage -> napi_set_named_property error");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "CreateResultMessage -> napi_set_named_property error");
         return result;
     }
     return businessError;
 }
-} // namespace OHOS::NavPushPathHelper
+} // namespace Keels::NavPushPathHelper

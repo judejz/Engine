@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT TextFieldController : public TextFieldControllerBase {
     DECLARE_ACE_TYPE(TextFieldController, TextFieldControllerBase);
@@ -53,6 +53,6 @@ private:
     WeakPtr<Pattern> pattern_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_TEXT_FIELD_CONTROLLER_H

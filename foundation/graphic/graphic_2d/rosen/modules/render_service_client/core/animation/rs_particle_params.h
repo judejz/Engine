@@ -31,7 +31,7 @@
 #include "common/rs_vector2.h"
 #include "render/rs_image.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 template<typename T>
@@ -238,6 +238,6 @@ public:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_COMMON_RS_PARTICLES_H

@@ -18,7 +18,7 @@
 
 #include "ipc_security/rs_ipc_interface_code_underlying_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class RSIRenderServiceConnectionInterfaceCode : CodeUnderlyingType {
     COMMIT_TRANSACTION,
@@ -131,6 +131,6 @@ enum class RSIRenderServiceConnectionInterfaceCode : CodeUnderlyingType {
     NOTIFY_DYNAMIC_MODE_EVENT = 1003,
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_TRANSACTION_RS_IRENDER_SERVICE_CONNECTION_INTERFACE_CODE_H

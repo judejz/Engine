@@ -16,7 +16,7 @@
 #ifndef PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_CONSTANT_H
 #define PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_CONSTANT_H
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 const uint8_t ONE_BYTE_SHIFT = 8;
 const uint8_t TWO_BYTES_SHIFT = 16;
@@ -36,6 +36,6 @@ const uint8_t BUFFER_INDEX_ONE = 1;
 const uint8_t BUFFER_INDEX_TWO = 2;
 const uint8_t BUFFER_INDEX_THREE = 3;
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_CONSTANT_H

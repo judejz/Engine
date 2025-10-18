@@ -27,34 +27,34 @@
 
 #include "core/event/touch_event.h"
 
-namespace OHOS {
+namespace Keels {
 class Window;
-} // namespace OHOS
+} // namespace Keels
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class ACE_FORCE_EXPORT UIContentImpl : public UIContent {
 public:
-    UIContentImpl(OHOS::AbilityRuntime::Platform::Context* context);
+    UIContentImpl(Keels::AbilityRuntime::Platform::Context* context);
     ~UIContentImpl()
     {
         DestroyCallback();
         Ace::Platform::UIContent::RemoveUIContent(instanceId_);
     }
     // UI content lifecycles
-    void Initialize(OHOS::Rosen::Window* window, const std::string& url) override;
-    void InitializeByName(OHOS::Rosen::Window* window, const std::string& name) override;
+    void Initialize(Keels::Rosen::Window* window, const std::string& url) override;
+    void InitializeByName(Keels::Rosen::Window* window, const std::string& name) override;
     void Foreground() override;
     void Background() override;
     void Focus() override;
     void UnFocus() override;
     void Destroy() override;
-    void OnNewWant(const OHOS::AAFwk::Want& want) override;
+    void OnNewWant(const Keels::AAFwk::Want& want) override;
     void Finish() override;
 
     // UI content event process
     bool ProcessBackPressed() override;
     bool ProcessBasicEvent(const std::vector<TouchEvent>& touchEvents) override;
-    bool ProcessPointerEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent) override;
+    bool ProcessPointerEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent) override;
     bool ProcessMouseEvent(const std::vector<uint8_t>& data) override;
     bool ProcessKeyEvent(int32_t keyCode, int32_t keyAction, int32_t repeatTime, int64_t timeStamp = 0,
         int64_t timeStampStart = 0, int32_t metaKey = 0, int32_t sourceDevice = 0, int32_t deviceId = 0,
@@ -62,16 +62,16 @@ public:
 
     void NotifySurfaceCreated() override;
     void NotifySurfaceDestroyed() override;
-    void UpdateViewportConfig(const ViewportConfig& config, OHOS::Rosen::WindowSizeChangeReason reason) override;
+    void UpdateViewportConfig(const ViewportConfig& config, Keels::Rosen::WindowSizeChangeReason reason) override;
 
-    void UpdateConfiguration(const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config) override;
+    void UpdateConfiguration(const std::shared_ptr<Keels::AbilityRuntime::Platform::Configuration>& config) override;
 
     // Window color
     uint32_t GetBackgroundColor() override;
     void SetBackgroundColor(uint32_t color) override;
 
     // Control filtering
-    bool GetAllComponents(NodeId nodeID, OHOS::Ace::Platform::ComponentInfo& components) override;
+    bool GetAllComponents(NodeId nodeID, Keels::Ace::Platform::ComponentInfo& components) override;
 
     void DumpInfo(const std::vector<std::string>& params, std::vector<std::string>& info) override;
 
@@ -82,22 +82,22 @@ public:
     void NotifyMemoryLevel(int32_t level) override;
 
 private:
-    void InitializeInner(OHOS::Rosen::Window* window, const std::string& url, bool isNamedRouter);
-    void CommonInitialize(OHOS::Rosen::Window* window, const std::string& url);
+    void InitializeInner(Keels::Rosen::Window* window, const std::string& url, bool isNamedRouter);
+    void CommonInitialize(Keels::Rosen::Window* window, const std::string& url);
     void InitializeSubWindow();
     void DestroyCallback() const;
 
     void InitOnceAceInfo();
     void InitAceInfoFromResConfig();
 
-    std::weak_ptr<OHOS::AbilityRuntime::Platform::Context> context_;
+    std::weak_ptr<Keels::AbilityRuntime::Platform::Context> context_;
 
-    OHOS::Rosen::Window* window_ = nullptr;
+    Keels::Rosen::Window* window_ = nullptr;
     std::string startUrl_;
     int32_t instanceId_ = -1;
-    OHOS::Rosen::IOccupiedAreaChangeListener* occupiedAreaChangeListener_ = nullptr;
-    OHOS::Rosen::ITouchOutsideListener* touchOutsideListener_ = nullptr;
-    OHOS::Rosen::IWindowLifeCycle* windowLifeCycleListener_ = nullptr;
+    Keels::Rosen::IOccupiedAreaChangeListener* occupiedAreaChangeListener_ = nullptr;
+    Keels::Rosen::ITouchOutsideListener* touchOutsideListener_ = nullptr;
+    Keels::Rosen::IWindowLifeCycle* windowLifeCycleListener_ = nullptr;
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_UI_CONTENT_IMPL_H

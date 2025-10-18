@@ -45,7 +45,7 @@
 extern "C" {
 CJ_EXPORT CurrentHapModuleInfo* FFICJCurrentHapModuleInfo(int64_t id)
 {
-    auto abilityStageContext = OHOS::FFI::FFIData::GetData<OHOS::AbilityRuntime::Platform::CJAbilityStageContext>(id);
+    auto abilityStageContext = Keels::FFI::FFIData::GetData<Keels::AbilityRuntime::Platform::CJAbilityStageContext>(id);
     if (abilityStageContext == nullptr) {
         HILOG_ERROR("Get abilityStageContext failed. ");
         return nullptr;
@@ -78,23 +78,23 @@ CJ_EXPORT CurrentHapModuleInfo* FFICJCurrentHapModuleInfo(int64_t id)
     return buffer;
 }
 
-CJ_EXPORT OHOS::AbilityRuntime::Platform::RetHapModuleInfoV2 FFICJGetHapModuleInfo(int64_t id)
+CJ_EXPORT Keels::AbilityRuntime::Platform::RetHapModuleInfoV2 FFICJGetHapModuleInfo(int64_t id)
 {
-    auto abilityStageContext = OHOS::FFI::FFIData::GetData<OHOS::AbilityRuntime::Platform::CJAbilityStageContext>(id);
+    auto abilityStageContext = Keels::FFI::FFIData::GetData<Keels::AbilityRuntime::Platform::CJAbilityStageContext>(id);
     if (abilityStageContext == nullptr) {
         HILOG_ERROR("get abilityStageContext failed");
-        return OHOS::AbilityRuntime::Platform::RetHapModuleInfoV2();
+        return Keels::AbilityRuntime::Platform::RetHapModuleInfoV2();
     }
 
     return abilityStageContext->GetRetHapModuleInfo();
 }
 
-CJ_EXPORT OHOS::AbilityRuntime::Platform::CConfiguration FFICJGetConfiguration(int64_t id)
+CJ_EXPORT Keels::AbilityRuntime::Platform::CConfiguration FFICJGetConfiguration(int64_t id)
 {
-    auto abilityStageContext = OHOS::FFI::FFIData::GetData<OHOS::AbilityRuntime::Platform::CJAbilityStageContext>(id);
+    auto abilityStageContext = Keels::FFI::FFIData::GetData<Keels::AbilityRuntime::Platform::CJAbilityStageContext>(id);
     if (abilityStageContext == nullptr) {
         HILOG_ERROR("Get abilityStageContext failed. ");
-        return OHOS::AbilityRuntime::Platform::CConfiguration();
+        return Keels::AbilityRuntime::Platform::CConfiguration();
     }
 
     return abilityStageContext->GetConfiguration();
@@ -102,13 +102,13 @@ CJ_EXPORT OHOS::AbilityRuntime::Platform::CConfiguration FFICJGetConfiguration(i
 
 CJ_EXPORT int64_t FFIAbilityGetAbilityStageContext(AbilityStageHandle abilityStageHandle)
 {
-    auto ability = static_cast<OHOS::AbilityRuntime::Platform::CJAbilityStage*>(abilityStageHandle);
+    auto ability = static_cast<Keels::AbilityRuntime::Platform::CJAbilityStage*>(abilityStageHandle);
     auto context = ability->GetContext();
     if (context == nullptr) {
         HILOG_ERROR("GetAbilityStageContext failed, abilityContext is nullptr.");
         return ERR_INVALID_INSTANCE_CODE;
     }
-    auto cjStageContext = OHOS::FFI::FFIData::Create<OHOS::AbilityRuntime::Platform::CJAbilityStageContext>(context);
+    auto cjStageContext = Keels::FFI::FFIData::Create<Keels::AbilityRuntime::Platform::CJAbilityStageContext>(context);
     if (cjStageContext == nullptr) {
         HILOG_ERROR("GetAbilityStageContext failed, abilityContext is nullptr.");
         return ERR_INVALID_INSTANCE_CODE;
@@ -117,7 +117,7 @@ CJ_EXPORT int64_t FFIAbilityGetAbilityStageContext(AbilityStageHandle abilitySta
 }
 }
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::shared_ptr<CJAbilityStage> CJAbilityStage::Create(
@@ -221,9 +221,9 @@ void CJAbilityStage::OnDestroy() const
     cjAbilityStageObject_->OnDestroy();
 }
 
-// std::shared_ptr<OHOS::AppExecFwk::CJDelegatorAbilityStageProperty> CJAbilityStage::CreateStageProperty() const
+// std::shared_ptr<Keels::AppExecFwk::CJDelegatorAbilityStageProperty> CJAbilityStage::CreateStageProperty() const
 // {
-//     auto property = std::make_shared<OHOS::AppExecFwk::CJDelegatorAbilityStageProperty>();
+//     auto property = std::make_shared<Keels::AppExecFwk::CJDelegatorAbilityStageProperty>();
 //     auto context = GetContext();
 //     if (!context) {
 //         TAG_LOGE(AAFwkTag::APPKIT, "Failed to get context");
@@ -241,4 +241,4 @@ void CJAbilityStage::OnDestroy() const
 // }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

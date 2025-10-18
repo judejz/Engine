@@ -16,7 +16,7 @@
 #include "delegator_thread.h"
 #include "hilog_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 DelegatorThread::DelegatorThread(bool isMain)
 {
@@ -49,4 +49,4 @@ std::string DelegatorThread::GetThreadName() const
     return threadName_;
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

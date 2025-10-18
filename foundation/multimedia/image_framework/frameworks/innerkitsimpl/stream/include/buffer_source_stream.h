@@ -21,7 +21,7 @@
 #include "image/input_data_stream.h"
 #include "source_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class BufferSourceStream : public SourceStream {
 public:
@@ -45,6 +45,6 @@ private:
     size_t dataOffset_ = 0;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_STREAM_INCLUDE_BUFFER_SOURCE_STREAM_H

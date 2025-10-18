@@ -21,7 +21,7 @@
 #include "hgm_one_shot_timer.h"
 #include "hgm_state_machine.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 enum TouchEvent : int32_t {
     DOWN_EVENT,
     UP_EVENT,
@@ -61,5 +61,5 @@ private:
     HgmOneShotTimer upTimeoutTimer_;
     HgmOneShotTimer rsIdleTimeoutTimer_;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // HGM_TOUCH_MANAGER_H

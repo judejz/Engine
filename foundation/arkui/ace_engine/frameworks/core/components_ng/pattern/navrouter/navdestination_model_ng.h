@@ -19,8 +19,8 @@
 #include "core/components_ng/pattern/navrouter/navdestination_group_node.h"
 #include "core/components_ng/pattern/navrouter/navdestination_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT NavDestinationModelNG : public OHOS::Ace::NavDestinationModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT NavDestinationModelNG : public Keels::Ace::NavDestinationModel {
 public:
     void Create() override;
     void Create(std::function<void()>&& deepRenderFunc, RefPtr<NG::NavDestinationContext> context = nullptr) override;
@@ -61,6 +61,6 @@ private:
     void CreateBackButton(const RefPtr<NavDestinationGroupNode>& navDestinationNode);
     void CreateImageButton(const RefPtr<NavDestinationGroupNode>& navDestinationNode);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_NAVDESTINATION_NAVDESTINATION_MODEL_NG_H

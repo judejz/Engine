@@ -15,7 +15,7 @@
 
 #include "adapter/android/capability/java/jni/editing/text_input_client_handler.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 TextInputClientHandler::TextInputClientHandler() = default;
 
@@ -105,4 +105,4 @@ void TextInputClientHandler::NotifyKeyboardClosedByUser(const int32_t clientId)
             TaskExecutor::TaskType::UI, "KeelsTextInputClientHandlerNotifyKeyboardClosedByUser");
     }
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

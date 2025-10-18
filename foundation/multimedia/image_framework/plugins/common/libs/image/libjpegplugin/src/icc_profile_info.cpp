@@ -29,7 +29,7 @@
 #undef LOG_TAG
 #define LOG_TAG "IccProfile"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 namespace {
 static constexpr uint32_t ICC_MARKER = JPEG_APP0 + 2;
@@ -81,7 +81,7 @@ uint32_t ICCProfileInfo::ParsingICCProfile(j_decompress_ptr cinfo)
     // read icc data to skdata
     sk_sp<SkData> profile = GetICCData(cinfo);
     skcms_ICCProfile parsed;
-    uint32_t parseResult = OHOS::Media::ERR_IMAGE_DENCODE_ICC_FAILED;
+    uint32_t parseResult = Keels::Media::ERR_IMAGE_DENCODE_ICC_FAILED;
     sk_sp<SkColorSpace> skColorSpace = nullptr;
     if (profile != nullptr && skcms_Parse(profile->data(), profile->size(), &parsed)) {
         skColorSpace = SkColorSpace::Make(parsed);
@@ -93,15 +93,15 @@ uint32_t ICCProfileInfo::ParsingICCProfile(j_decompress_ptr cinfo)
         isSupportICCProfile_ = false;
     }
     if (skColorSpace != nullptr) {
-        parseResult = OHOS::Media::SUCCESS;
+        parseResult = Keels::Media::SUCCESS;
     } else {
         IMAGE_LOGE("ERROR: ParsingICCProfile skColorSpace is Null!");
     }
-    grColorSpace_ = OHOS::ColorManager::ColorSpace(skColorSpace);
+    grColorSpace_ = Keels::ColorManager::ColorSpace(skColorSpace);
     return parseResult;
 }
 
-OHOS::ColorManager::ColorSpace ICCProfileInfo::getGrColorSpace()
+Keels::ColorManager::ColorSpace ICCProfileInfo::getGrColorSpace()
 {
     return grColorSpace_;
 }
@@ -114,7 +114,7 @@ bool ICCProfileInfo::IsSupportICCProfile()
 uint32_t ICCProfileInfo::PackingICCProfile(j_compress_ptr cinfo, const SkImageInfo& info)
 {
     IMAGE_LOGI("%{public}s begin", __func__);
-    uint32_t packingResult = OHOS::Media::ERR_IMAGE_ENCODE_ICC_FAILED;
+    uint32_t packingResult = Keels::Media::ERR_IMAGE_ENCODE_ICC_FAILED;
 
     // write colorspace to SKData
     sk_sp<SkData> icc = icc_from_color_space(info);
@@ -131,7 +131,7 @@ uint32_t ICCProfileInfo::PackingICCProfile(j_compress_ptr cinfo, const SkImageIn
         *ptrMaker++ = 1;
         (void)memcpy_s(ptrMaker, sizeof(*ptrMaker), icc->data(), icc->size());
         jpeg_write_marker(cinfo, ICC_MARKER, jpegMarkerData->bytes(), jpegMarkerData->size());
-        packingResult = OHOS::Media::SUCCESS;
+        packingResult = Keels::Media::SUCCESS;
     } else {
         IMAGE_LOGE("ERROR: PackingICCProfile icc profile is Null!");
     }
@@ -139,4 +139,4 @@ uint32_t ICCProfileInfo::PackingICCProfile(j_compress_ptr cinfo, const SkImageIn
 }
 #endif
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

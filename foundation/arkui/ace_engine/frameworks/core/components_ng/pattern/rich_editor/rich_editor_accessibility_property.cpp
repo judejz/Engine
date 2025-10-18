@@ -17,11 +17,11 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 bool RichEditorAccessibilityProperty::IsEditable() const
 {
     return true;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

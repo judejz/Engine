@@ -23,7 +23,7 @@
 #include "base/geometry/rect.h"
 #include "core/components/common/properties/radius.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct Corner {
     Radius topLeftRadius;
@@ -153,6 +153,6 @@ private:
     Rect rect_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_RRECT_H

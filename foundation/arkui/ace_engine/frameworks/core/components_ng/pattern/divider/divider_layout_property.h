@@ -21,7 +21,7 @@
 #include "core/components_ng/layout/layout_property.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT DividerLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(DividerLayoutProperty, LayoutProperty);
 
@@ -78,5 +78,5 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(DividerLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DIVIDER_DIVIDER_LAYOUT_PROPERTY_H

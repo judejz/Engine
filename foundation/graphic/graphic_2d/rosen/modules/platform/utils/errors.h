@@ -24,7 +24,7 @@
 
 #include <cerrno>
 
-namespace OHOS {
+namespace Keels {
 
 /**
  * ErrCode layout
@@ -141,6 +141,6 @@ enum {
     ERR_TIMED_OUT = BASE_ERR_OFFSET + ETIMEDOUT
 };
 
-} // namespace OHOS
+} // namespace Keels
 
 #endif

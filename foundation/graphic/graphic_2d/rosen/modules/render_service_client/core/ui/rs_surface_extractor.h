@@ -22,7 +22,7 @@
 #endif
 #include "ui/rs_surface_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSC_EXPORT RSSurfaceExtractor {
@@ -34,6 +34,6 @@ public:
 #endif
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_SURFACE_EXECTOR_H

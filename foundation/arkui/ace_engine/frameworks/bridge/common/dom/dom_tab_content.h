@@ -20,7 +20,7 @@
 #include "frameworks/bridge/common/dom/dom_node.h"
 #include "frameworks/bridge/common/dom/dom_tabs.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMTabContent final : public DOMNode {
     DECLARE_ACE_TYPE(DOMTabContent, DOMNode);
@@ -57,6 +57,6 @@ private:
     void PrepareChangeListener(const RefPtr<DOMTabs>& parentNode);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_TAB_CONTENT_H

@@ -16,7 +16,7 @@
 #ifndef THEME_MANAGER_TEST_H
 #define THEME_MANAGER_TEST_H
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 int ThemeManagerTestLoadThemeSkinResourceTest001(void);
@@ -28,5 +28,5 @@ int ThemeManagerTestGetThemeIconFromCacheTest001(void);
 int ThemeManagerTestIsUpdateByUserIdTest001(void);
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

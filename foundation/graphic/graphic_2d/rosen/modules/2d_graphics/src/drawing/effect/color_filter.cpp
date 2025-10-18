@@ -19,7 +19,7 @@
 
 #include "impl_interface/color_filter_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 ColorFilter::ColorFilter(FilterType t, ColorQuad c, BlendMode mode) noexcept : ColorFilter()
@@ -163,4 +163,4 @@ bool ColorFilter::AsAColorMatrix(scalar matrix[MATRIX_SIZE]) const
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

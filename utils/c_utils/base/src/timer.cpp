@@ -22,7 +22,7 @@
 #include <sys/prctl.h>
 #include "timer_event_handler.h" /* for INVALID_TIMER_FD */
 #include "utils_log.h"
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 
 Timer::Timer(const std::string& name, int timeoutMs) : name_(name), timeoutMs_(timeoutMs),
@@ -261,4 +261,4 @@ void Timer::EraseUnusedTimerId(uint32_t interval, const std::vector<uint32_t>& u
 }
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels

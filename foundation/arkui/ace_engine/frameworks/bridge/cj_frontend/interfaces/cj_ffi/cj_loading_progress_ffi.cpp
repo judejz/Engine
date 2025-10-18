@@ -18,7 +18,7 @@
 #include "core/components_ng/base/view_abstract_model_ng.h"
 #include "core/components_ng/pattern/loading_progress/loading_progress_model.h"
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 extern "C" {
 void FfiOHOSAceFrameworkLoadingProgressCreate()

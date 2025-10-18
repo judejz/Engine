@@ -18,7 +18,7 @@
 
 #include "bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSScrollableBase : public JSContainerBase {
 public:
     static void JSFlingSpeedLimit(const JSCallbackInfo& info);
@@ -26,5 +26,5 @@ public:
     static void JsOnDidScroll(const JSCallbackInfo& args);
     static void JSBind(BindingTarget globalObj);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SCROLLABLE_BASE_H

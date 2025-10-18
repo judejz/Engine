@@ -20,7 +20,7 @@
 #include "frameworks/core/components/common/properties/text_layout_info.h"
 #include "frameworks/core/components_ng/pattern/text/layout_info_interface.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 struct NapiMap {
     napi_value instance;
@@ -48,7 +48,7 @@ public:
         }
     }
 
-    void SetLayoutInfoInterface(const WeakPtr<OHOS::Ace::NG::LayoutInfoInterface>& layoutInfoInterface)
+    void SetLayoutInfoInterface(const WeakPtr<Keels::Ace::NG::LayoutInfoInterface>& layoutInfoInterface)
     {
         layoutInfoInterface_ = layoutInfoInterface;
     }
@@ -71,7 +71,7 @@ public:
     Local<panda::ObjectRef> CreateJSTextStyleResult(const TextStyle& textStyle, const JSCallbackInfo& args);
 
 private:
-    WeakPtr<OHOS::Ace::NG::LayoutInfoInterface> layoutInfoInterface_;
+    WeakPtr<Keels::Ace::NG::LayoutInfoInterface> layoutInfoInterface_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_LAYOUTMANAGER_H

@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace ANIMATIONTEST;
 class RSMotionPathOptionTest : public testing::Test {
@@ -142,4 +142,4 @@ HWTEST_F(RSMotionPathOptionTest, GetPathNeedAddOrigin001, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSMotionPathOptionTest GetPathNeedAddOrigin001 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -26,7 +26,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int SLIDER_SHOW_TIPS_MAX_PARAMS = 2;
 } // namespace
@@ -53,9 +53,9 @@ SliderModel* SliderModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const float DEFAULT_STEP = 1.0f;
 const float DEFAULT_MIN_VALUE = 0.0f;
 const float DEFAULT_MAX_VALUE = 100.0f;
@@ -705,11 +705,11 @@ SliderModel::SliderMode SliderModelNG::GetSliderMode(FrameNode* frameNode)
         SliderPaintProperty, SliderMode, value, frameNode, SliderModel::SliderMode::OUTSET);
     return value;
 }
-OHOS::Ace::Axis SliderModelNG::GetDirection(FrameNode* frameNode)
+Keels::Ace::Axis SliderModelNG::GetDirection(FrameNode* frameNode)
 {
-    OHOS::Ace::Axis value = OHOS::Ace::Axis::HORIZONTAL;
+    Keels::Ace::Axis value = Keels::Ace::Axis::HORIZONTAL;
     ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(
-        SliderPaintProperty, Direction, value, frameNode, OHOS::Ace::Axis::HORIZONTAL);
+        SliderPaintProperty, Direction, value, frameNode, Keels::Ace::Axis::HORIZONTAL);
     return value;
 }
 bool SliderModelNG::GetReverse(FrameNode* frameNode)
@@ -753,7 +753,7 @@ Gradient SliderModelNG::CreateSolidGradient(Color value)
     gradientColorBegin.SetLinearColor(LinearColor(value));
     gradientColorBegin.SetDimension(Dimension(0.0f));
     gradient.AddColor(gradientColorBegin);
-    OHOS::Ace::NG::GradientColor gradientColorEnd;
+    Keels::Ace::NG::GradientColor gradientColorEnd;
     gradientColorEnd.SetLinearColor(LinearColor(value));
     gradientColorEnd.SetDimension(Dimension(1.0f));
     gradient.AddColor(gradientColorEnd);
@@ -823,4 +823,4 @@ void SliderModelNG::ResetMinResponsiveDistance(FrameNode* frameNode)
     ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(
         SliderPaintProperty, MinResponsiveDistance, PROPERTY_UPDATE_RENDER, frameNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

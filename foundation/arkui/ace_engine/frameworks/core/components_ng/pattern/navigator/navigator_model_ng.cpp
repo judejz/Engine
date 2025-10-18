@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/navigator/navigator_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void NavigatorModelNG::Create()
 {
@@ -99,4 +99,4 @@ void NavigatorModelNG::SetActive(FrameNode* frameNode, bool active)
     CHECK_NULL_VOID(eventHub);
     eventHub->SetActive(active);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

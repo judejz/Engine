@@ -22,7 +22,7 @@
 
 #include "core/common/font_manager.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 using FontNameFamilyMap = std::map<std::string, std::string>;
 
@@ -40,5 +40,5 @@ private:
 
     static std::unique_ptr<FontNameFamilyMap> fontNameFamilyMap_;
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_IOS_CAPABILITY_FONT_SYSTEM_FONT_MANAGER_H

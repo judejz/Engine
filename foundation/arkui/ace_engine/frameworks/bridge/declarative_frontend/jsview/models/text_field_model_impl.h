@@ -24,7 +24,7 @@
 #include "frameworks/core/components_ng/pattern/text_field/text_field_model.h"
 #include "frameworks/core/components_ng/pattern/text_field/text_field_event_hub.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class TextFieldModelImpl : public TextFieldModel {
 public:
@@ -104,5 +104,5 @@ private:
         const Border& boxBorder, const RefPtr<TextFieldTheme>& textFieldTheme);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_TEXT_FIELD_MODEL_IMPL_H

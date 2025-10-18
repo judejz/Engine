@@ -16,6 +16,6 @@
 #include "core/components_ng/pattern/shape/shape_overlay_modifier.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ShapeOverlayModifier::onDraw(DrawingContext& drawingContext) {}
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

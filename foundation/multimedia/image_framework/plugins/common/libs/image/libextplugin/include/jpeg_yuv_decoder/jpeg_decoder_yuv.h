@@ -23,7 +23,7 @@
 #include "jpeglib.h"
 #include "turbojpeg.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 
 typedef int (*FUNC_I4xxToI420)(const YuvPlaneInfo& src, const YuvPlaneInfo& dest);
@@ -119,9 +119,9 @@ protected:
     static uint32_t Get420OutPlaneSize(YuvComponentIndex com, int imageWidth, int imageHeight);
     static uint32_t GetJpegDecompressedYuvSize(uint32_t width, uint32_t height, int subsample);
     static void InitYuvDataOutInfoTo420(
-        uint32_t width, uint32_t height, OHOS::Media::YUVDataInfo& info, JpegYuvFmt fmt);
-    static void InitYuvDataOutInfoTo420NV(uint32_t width, uint32_t height, OHOS::Media::YUVDataInfo& info);
-    static void InitYuvDataOutInfo(uint32_t width, uint32_t height, OHOS::Media::YUVDataInfo& info);
+        uint32_t width, uint32_t height, Keels::Media::YUVDataInfo& info, JpegYuvFmt fmt);
+    static void InitYuvDataOutInfoTo420NV(uint32_t width, uint32_t height, Keels::Media::YUVDataInfo& info);
+    static void InitYuvDataOutInfo(uint32_t width, uint32_t height, Keels::Media::YUVDataInfo& info);
     static bool IsYU12YV12Format(JpegYuvFmt fmt);
     static tjscalingfactor GetScaledFactor(uint32_t jpgwidth, uint32_t jpgheight, uint32_t width, uint32_t height);
     static void JpegCalculateOutputSize(uint32_t jpgwidth, uint32_t jpgheight, uint32_t& width, uint32_t& height);
@@ -142,5 +142,5 @@ protected:
 };
 
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -29,11 +29,11 @@
 #include "core/components_ng/render/paint_property.h"
 #include "core/pipeline/base/constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class AnimationOption;
 }
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using TimeCallback = std::function<void()>;
 struct LastAnimationParam {
     uint64_t lastStartMilliseconds = 0;
@@ -126,6 +126,6 @@ private:
     int32_t lastWindowWidth_ = 0.0;
     float marqueeWidth_ = 0.0f;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MARQUEE_PATTERN_H

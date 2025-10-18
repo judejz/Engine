@@ -21,12 +21,12 @@
 
 #include "inner_bundle_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class BundleParser {
 public:
     int32_t Parse(const std::vector<uint8_t>& buf, InnerBundleInfo& bundleInfo);
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_SERVICES_BUNDLEMGR_INCLUDE_BUNDLE_PARSER_H

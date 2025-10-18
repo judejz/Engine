@@ -16,11 +16,11 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_ACCESSIBILITY_ACCESSIBILITY_CONSTANTS_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_ACCESSIBILITY_ACCESSIBILITY_CONSTANTS_H
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum class AccessibilityHoverEventType { ENTER, MOVE, EXIT, Count };
 
 constexpr float DEFAULT_ACCESSIBILITY_SCROLL_OFFSET = -1.0f;
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

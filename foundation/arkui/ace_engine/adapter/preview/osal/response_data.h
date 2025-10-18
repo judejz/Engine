@@ -21,7 +21,7 @@
 
 #include "base/json/json_util.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 // error code
@@ -70,6 +70,6 @@ private:
 
     std::unique_ptr<JsonValue> GetStringValue() const;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // #ifndef FOUNDATION_ACE_ADAPTER_PREVIEW_RESPONSEDATA_H

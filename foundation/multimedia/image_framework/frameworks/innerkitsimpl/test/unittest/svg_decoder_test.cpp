@@ -20,8 +20,8 @@
 #include "mock_data_stream.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace ImagePlugin {
 class SvgDecoderTest : public testing::Test {
 public:
@@ -486,4 +486,4 @@ HWTEST_F(SvgDecoderTest, DoDecode001, TestSize.Level3)
     GTEST_LOG_(INFO) << "SvgDecoderTest: DoDecode001 end";
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

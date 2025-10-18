@@ -21,7 +21,7 @@
 #include <cstdint>
 #include <map>
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 
 class EventHandler;

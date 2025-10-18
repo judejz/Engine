@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSProxyNodeTest : public testing::Test {
 public:
     constexpr static float floatData[] = {
@@ -178,4 +178,4 @@ HWTEST_F(RSProxyNodeTest, LifeCycle007, TestSize.Level1)
     NodeId res = node->GetHierarchyCommandNodeId();
     ASSERT_FALSE(res != 0);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

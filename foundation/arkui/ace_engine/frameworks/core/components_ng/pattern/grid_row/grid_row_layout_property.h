@@ -23,7 +23,7 @@
 #include "core/components_ng/layout/layout_property.h"
 #include "core/components_v2/grid_layout/grid_container_util_class.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT GridRowLayoutProperty : public LayoutProperty {
@@ -64,5 +64,5 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SizeType, V2::GridSizeType, PROPERTY_UPDATE_NORMAL);
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(AlignItems, FlexAlign, PROPERTY_UPDATE_MEASURE);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

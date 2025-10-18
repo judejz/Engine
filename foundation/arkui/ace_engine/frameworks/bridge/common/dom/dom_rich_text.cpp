@@ -19,7 +19,7 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMRichText::DOMRichText(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -49,4 +49,4 @@ bool DOMRichText::AddSpecializedEvent(int32_t pageId, const std::string& event)
     return true;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

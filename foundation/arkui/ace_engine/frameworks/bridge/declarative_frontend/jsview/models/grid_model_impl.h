@@ -19,9 +19,9 @@
 #include "core/components_ng/pattern/grid/grid_model.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class GridModelImpl : public OHOS::Ace::GridModel {
+class GridModelImpl : public Keels::Ace::GridModel {
 public:
     void Create(
         const RefPtr<ScrollControllerBase>& positionController, const RefPtr<ScrollProxy>& scrollBarProxy) override;
@@ -77,5 +77,5 @@ public:
     RefPtr<ScrollProxy> CreateScrollBarProxy() override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_GRID_MODEL_IMPL_H

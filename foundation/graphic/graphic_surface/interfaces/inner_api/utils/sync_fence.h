@@ -26,7 +26,7 @@
 #include <message_parcel.h>
 #include <unique_fd.h>
 
-namespace OHOS {
+namespace Keels {
 
 using ns_sec_t = int64_t;
 
@@ -92,6 +92,6 @@ private:
     static int SyncMerge(const char* name, int fd1, int fd2);
 };
 
-} // namespace OHOS
+} // namespace Keels
 
 #endif // UTILS_INCLUDE_SYNC_FENCE_H

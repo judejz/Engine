@@ -23,7 +23,7 @@
 #include "modifier/rs_modifier_type.h"
 #include "pipeline/rs_render_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DrawCmdList;
@@ -84,6 +84,6 @@ private:
     friend class RSPropertiesPainter;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_CANVAS_RENDER_NODE_H

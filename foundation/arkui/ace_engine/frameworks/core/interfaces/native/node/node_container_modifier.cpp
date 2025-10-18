@@ -18,10 +18,10 @@
 #include "core/components_ng/pattern/node_container/node_container_pattern.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void Rebuild(int32_t nodeId)
 {
-    auto nativeNodePt = OHOS::Ace::ElementRegister::GetInstance()->GetNodeById(nodeId);
+    auto nativeNodePt = Keels::Ace::ElementRegister::GetInstance()->GetNodeById(nodeId);
     auto frameNode = AceType::DynamicCast<FrameNode>(nativeNodePt);
     CHECK_NULL_VOID(frameNode);
     auto pattern = AceType::DynamicCast<NodeContainerPattern>(frameNode->GetPattern());
@@ -51,4 +51,4 @@ const CJUINodeContainerModifier* GetCJUINodeContainerModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

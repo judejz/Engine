@@ -47,7 +47,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::string NAME = "checkbox";
@@ -805,4 +805,4 @@ HWTEST_F(CheckBoxGroupPaintPropertyTestNG, CheckBoxGroupPaintMethodTest016, Test
     modifier->DrawTouchAndHoverBoard(canvas, CONTENT_SIZE, CONTENT_OFFSET);
     AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

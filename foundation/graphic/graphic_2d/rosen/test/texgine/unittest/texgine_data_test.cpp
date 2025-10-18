@@ -30,7 +30,7 @@ void InitTdMockVars(struct MockVars&& vars)
     g_tdMockvars = std::move(vars);
 }
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TexgineDataTest : public testing::Test {};
@@ -51,4 +51,4 @@ HWTEST_F(TexgineDataTest, MakeFromFileName, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

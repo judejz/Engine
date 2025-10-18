@@ -17,7 +17,7 @@
 
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void DOMSvgAnimateTransform::PrepareSpecializedComponent()
 {
@@ -28,4 +28,4 @@ void DOMSvgAnimateTransform::PrepareSpecializedComponent()
     DOMSvgAnimate::SetAnimateAttrs();
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

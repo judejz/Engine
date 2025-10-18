@@ -18,7 +18,7 @@
 
 #include "core/components_ng/base/ui_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT ForEachBaseNode : public UINode {
     DECLARE_ACE_TYPE(ForEachBaseNode, UINode);
 
@@ -37,6 +37,6 @@ public:
 protected:
     std::function<void(int32_t, int32_t)> onMoveEvent_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_FOR_EACH_BASE_NODE_H

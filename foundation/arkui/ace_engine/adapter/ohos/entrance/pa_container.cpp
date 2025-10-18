@@ -31,7 +31,7 @@
 #include "core/common/text_field_manager.h"
 #include "core/common/window.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 
 constexpr char ARK_PA_ENGINE_SHARED_LIB[] = "libace_engine_pa_ark.z.so";
@@ -93,7 +93,7 @@ void PaContainer::CreateContainer(int32_t instanceId, void* paAbility, const PaC
     back->UpdateState(Backend::State::ON_CREATE);
 }
 
-bool PaContainer::RunPa(int32_t instanceId, const std::string& content, const OHOS::AAFwk::Want& want)
+bool PaContainer::RunPa(int32_t instanceId, const std::string& content, const Keels::AAFwk::Want& want)
 {
     LOGI("PA: PaContainer RunPa start");
     auto container = AceEngine::Get().GetContainer(instanceId);
@@ -107,7 +107,7 @@ bool PaContainer::RunPa(int32_t instanceId, const std::string& content, const OH
     return true;
 }
 
-bool PaContainer::OnCreate(int32_t instanceId, const OHOS::AAFwk::Want& want)
+bool PaContainer::OnCreate(int32_t instanceId, const Keels::AAFwk::Want& want)
 {
     LOGI("PA: PaContainer OnCreate start");
     auto container = AceEngine::Get().GetContainer(instanceId);
@@ -146,7 +146,7 @@ bool PaContainer::OnTriggerEvent(int32_t instanceId, int64_t formId, const std::
     return true;
 }
 
-int32_t PaContainer::OnAcquireFormState(int32_t instanceId, const OHOS::AAFwk::Want& want)
+int32_t PaContainer::OnAcquireFormState(int32_t instanceId, const Keels::AAFwk::Want& want)
 {
     LOGI("PA: PaContainer OnAcquireFormState start");
     auto container = AceEngine::Get().GetContainer(instanceId);
@@ -275,7 +275,7 @@ void PaContainer::AddLibPath(int32_t instanceId, const std::vector<std::string>&
     assetManagerImpl->SetLibPath("default", libPath);
 }
 
-int32_t PaContainer::Insert(int32_t instanceId, const Uri& uri, const OHOS::NativeRdb::ValuesBucket& value)
+int32_t PaContainer::Insert(int32_t instanceId, const Uri& uri, const Keels::NativeRdb::ValuesBucket& value)
 {
     LOGI("Insert with id %{public}d", instanceId);
     int32_t ret = 0;
@@ -288,11 +288,11 @@ int32_t PaContainer::Insert(int32_t instanceId, const Uri& uri, const OHOS::Nati
     return ret;
 }
 
-std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> PaContainer::Query(int32_t instanceId, const Uri& uri,
-    const std::vector<std::string>& columns, const OHOS::NativeRdb::DataAbilityPredicates& predicates)
+std::shared_ptr<Keels::NativeRdb::AbsSharedResultSet> PaContainer::Query(int32_t instanceId, const Uri& uri,
+    const std::vector<std::string>& columns, const Keels::NativeRdb::DataAbilityPredicates& predicates)
 {
     LOGI("Query with id %{public}d", instanceId);
-    std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> ret;
+    std::shared_ptr<Keels::NativeRdb::AbsSharedResultSet> ret;
     auto container = AceEngine::Get().GetContainer(instanceId);
     CHECK_NULL_RETURN(container, ret);
     auto aceContainer = AceType::DynamicCast<PaContainer>(container);
@@ -302,8 +302,8 @@ std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> PaContainer::Query(int32_t 
     return ret;
 }
 
-int32_t PaContainer::Update(int32_t instanceId, const Uri& uri, const OHOS::NativeRdb::ValuesBucket& value,
-    const OHOS::NativeRdb::DataAbilityPredicates& predicates)
+int32_t PaContainer::Update(int32_t instanceId, const Uri& uri, const Keels::NativeRdb::ValuesBucket& value,
+    const Keels::NativeRdb::DataAbilityPredicates& predicates)
 {
     LOGI("Update with id %{public}d", instanceId);
     int32_t ret = 0;
@@ -317,7 +317,7 @@ int32_t PaContainer::Update(int32_t instanceId, const Uri& uri, const OHOS::Nati
 }
 
 int32_t PaContainer::Delete(
-    int32_t instanceId, const Uri& uri, const OHOS::NativeRdb::DataAbilityPredicates& predicates)
+    int32_t instanceId, const Uri& uri, const Keels::NativeRdb::DataAbilityPredicates& predicates)
 {
     LOGI("Delete with id %{public}d", instanceId);
     int32_t ret = 0;
@@ -331,7 +331,7 @@ int32_t PaContainer::Delete(
 }
 
 int32_t PaContainer::BatchInsert(
-    int32_t instanceId, const Uri& uri, const std::vector<OHOS::NativeRdb::ValuesBucket>& values)
+    int32_t instanceId, const Uri& uri, const std::vector<Keels::NativeRdb::ValuesBucket>& values)
 {
     LOGI("BatchInsert with id %{public}d", instanceId);
     int32_t ret = 0;
@@ -423,7 +423,7 @@ Uri PaContainer::DenormalizeUri(int32_t instanceId, const Uri& uri)
     return ret;
 }
 
-sptr<IRemoteObject> PaContainer::OnConnect(int32_t instanceId, const OHOS::AAFwk::Want& want)
+sptr<IRemoteObject> PaContainer::OnConnect(int32_t instanceId, const Keels::AAFwk::Want& want)
 {
     LOGI("OnConnect with id %{private}d", instanceId);
     auto container = AceEngine::Get().GetContainer(instanceId);
@@ -437,7 +437,7 @@ sptr<IRemoteObject> PaContainer::OnConnect(int32_t instanceId, const OHOS::AAFwk
     return nullptr;
 }
 
-void PaContainer::OnDisConnect(int32_t instanceId, const OHOS::AAFwk::Want& want)
+void PaContainer::OnDisConnect(int32_t instanceId, const Keels::AAFwk::Want& want)
 {
     LOGI("OnDisConnect with id %{private}d", instanceId);
     auto container = AceEngine::Get().GetContainer(instanceId);
@@ -450,7 +450,7 @@ void PaContainer::OnDisConnect(int32_t instanceId, const OHOS::AAFwk::Want& want
     paBackend->OnDisConnect(want);
 }
 
-void PaContainer::OnCommand(const OHOS::AAFwk::Want& want, int startId, int32_t instanceId)
+void PaContainer::OnCommand(const Keels::AAFwk::Want& want, int startId, int32_t instanceId)
 {
     LOGI("OnCommand with id %{private}d", instanceId);
     auto container = AceEngine::Get().GetContainer(instanceId);
@@ -463,7 +463,7 @@ void PaContainer::OnCommand(const OHOS::AAFwk::Want& want, int startId, int32_t 
     paBackend->OnCommand(want, startId);
 }
 
-bool PaContainer::OnShare(int32_t instanceId, int64_t formId, OHOS::AAFwk::WantParams& wantParams)
+bool PaContainer::OnShare(int32_t instanceId, int64_t formId, Keels::AAFwk::WantParams& wantParams)
 {
     auto container = AceEngine::Get().GetContainer(instanceId);
     CHECK_NULL_RETURN(container, false);
@@ -486,4 +486,4 @@ std::shared_ptr<AppExecFwk::PacMap> PaContainer::Call(int32_t instanceId, const 
     ret = back->Call(uri, method, arg, pacMap);
     return ret;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

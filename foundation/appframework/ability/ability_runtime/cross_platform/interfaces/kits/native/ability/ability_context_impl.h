@@ -18,7 +18,7 @@
 
 #include "ability_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class AbilityContextImpl : public AbilityContext {
@@ -71,5 +71,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_RUNTIME_ABILITY_CONTEXT_IMPL_H

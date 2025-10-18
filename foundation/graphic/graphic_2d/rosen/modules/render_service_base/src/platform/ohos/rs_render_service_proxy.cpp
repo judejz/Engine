@@ -19,7 +19,7 @@
 #include <message_parcel.h>
 #include <platform/common/rs_log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSRenderServiceProxy::RSRenderServiceProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<RSIRenderService>(impl) {}
@@ -57,4 +57,4 @@ sptr<RSIRenderServiceConnection> RSRenderServiceProxy::CreateConnection(const sp
     return iface_cast<RSIRenderServiceConnection>(remoteObj);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderInterpolatingSpringAnimationMock : public RSRenderInterpolatingSpringAnimation {
 public:
@@ -216,4 +216,4 @@ HWTEST_F(RSRenderInterpolatingSpringAnimationTest, SetZeroThreshold001, TestSize
     GTEST_LOG_(INFO) << "RSRenderInterpolatingSpringAnimationTest SetZeroThreshold001 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

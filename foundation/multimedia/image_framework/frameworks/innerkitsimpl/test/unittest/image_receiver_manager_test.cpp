@@ -23,9 +23,9 @@
 #include "image_receiver_manager.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace std;
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static constexpr int32_t RECEIVER_TEST_WIDTH = 8192;
 static constexpr int32_t RECEIVER_TEST_HEIGHT = 8;
@@ -106,4 +106,4 @@ HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager004, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager004 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

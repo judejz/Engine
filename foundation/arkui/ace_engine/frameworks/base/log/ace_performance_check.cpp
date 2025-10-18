@@ -37,7 +37,7 @@
 #include "bridge/common/utils/utils.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int32_t BASE_YEAR = 1900;
 constexpr char DATE_FORMAT[] = "MM-dd HH:mm:ss";
@@ -395,4 +395,4 @@ RefPtr<Framework::RevSourceMap> AceScopedPerformanceCheck::GetCurrentSourceMap()
     }
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

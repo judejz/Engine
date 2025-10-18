@@ -22,7 +22,7 @@
 #include "core/components_ng/gestures/recognizers/gesture_recognizer.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class MultiFingersRecognizer : public NGGestureRecognizer {
     DECLARE_ACE_TYPE(MultiFingersRecognizer, NGGestureRecognizer);
@@ -108,6 +108,6 @@ protected:
     int32_t fingers_ = 1;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_RECOGNIZERS_MULTI_FINGERS_RECOGNIZER_H

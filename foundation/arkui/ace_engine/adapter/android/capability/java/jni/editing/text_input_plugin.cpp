@@ -20,7 +20,7 @@
 #include "adapter/android/capability/java/jni/editing/text_input_jni.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 // C++ --> Java
 RefPtr<TextInputConnection> TextInputPlugin::Attach(const WeakPtr<TextInputClient>& client,
@@ -36,4 +36,4 @@ RefPtr<TextInputConnection> TextInputPlugin::Attach(const WeakPtr<TextInputClien
     return connection;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

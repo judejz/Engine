@@ -25,13 +25,13 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 /**
  * @class IUIServiceMgr
  * IUIServiceMgr interface is used to access UIService manager services.
  */
-class ACE_FORCE_EXPORT IUIServiceMgr : public OHOS::IRemoteBroker {
+class ACE_FORCE_EXPORT IUIServiceMgr : public Keels::IRemoteBroker {
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"ohos.ace.UIServiceMgr")
 
@@ -62,5 +62,5 @@ public:
     };
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_AAFWK_UI_SERVICE_MANAGER_INTERFACE_H

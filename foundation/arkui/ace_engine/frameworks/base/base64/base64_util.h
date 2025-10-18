@@ -19,7 +19,7 @@
 #include <string>
 
 #include "base/utils/macros.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT Base64Util final {
 public:
@@ -28,6 +28,6 @@ public:
     static bool Decode(const std::string& src, std::string& dst);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_BASE64_UTIL_H

@@ -18,7 +18,7 @@
 
 #include "text_style.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 enum class PlaceholderAlignment {
@@ -45,6 +45,6 @@ public:
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_PLACEHOLDER_RUN_H

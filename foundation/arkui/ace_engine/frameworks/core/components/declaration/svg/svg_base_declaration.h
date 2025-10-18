@@ -19,7 +19,7 @@
 #include "core/components/common/properties/svg_paint_state.h"
 #include "core/components/declaration/common/attribute.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const char VALUE_NONE[] = "none";
 
@@ -67,6 +67,6 @@ struct SvgBaseAttribute : Attribute {
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DECLARATION_SVG_SVG_BASE_DECLARATION_H

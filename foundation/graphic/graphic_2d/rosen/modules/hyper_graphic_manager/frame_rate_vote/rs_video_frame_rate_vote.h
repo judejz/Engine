@@ -19,7 +19,7 @@
 #include "ffrt.h"
 #include "variable_frame_rate/rs_variable_frame_rate.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSVideoFrameRateVote {
 public:
@@ -51,5 +51,5 @@ private:
     ffrt::task_handle taskHandler_ { nullptr };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RS_VIDEO_FRAME_RATE_VOTE_H

@@ -21,7 +21,7 @@
 #include "core/components_v2/pattern_lock/pattern_lock_controller.h"
 #include "frameworks/core/components/common/properties/svg_paint_state.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 constexpr int32_t DEFAULT_SIDE_LENGTH = 300;
 constexpr int32_t DEFAULT_CIRCLE_RADIUS = 14;
 constexpr int32_t DEFAULT_STROKE_WIDTH = 34;
@@ -40,5 +40,5 @@ public:
 private:
     std::vector<int> input_;
 };
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_PATTERN_LOCK_PATTERN_LOCK_COMPONENT_H

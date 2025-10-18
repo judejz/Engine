@@ -74,7 +74,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double ICON_SIZE = 24;
 constexpr double ICON_HOT_ZONE_SIZE = 40;
@@ -1004,4 +1004,4 @@ HWTEST_F(TextAreaMenuTestNg, SetTextSelection012, TestSize.Level1)
     ret = pattern_->selectOverlay_->IsCurrentMenuVisibile();
     EXPECT_TRUE(ret);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

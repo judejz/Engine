@@ -18,7 +18,7 @@
 
 #include "convert.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #define OHOS_THEME_FONT "OhosThemeFont"
 
@@ -78,4 +78,4 @@ void FontCollection::LoadThemeFont(const std::string& familyName, const uint8_t*
 }
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

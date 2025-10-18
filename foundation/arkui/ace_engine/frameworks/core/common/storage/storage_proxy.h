@@ -19,7 +19,7 @@
 #include "base/utils/singleton.h"
 #include "core/common/storage/storage_interface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT StorageProxy : public StorageInterface {
 public:
@@ -38,6 +38,6 @@ private:
     static StorageProxy* inst_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_STORAGE_STORAGE_PROXY_H

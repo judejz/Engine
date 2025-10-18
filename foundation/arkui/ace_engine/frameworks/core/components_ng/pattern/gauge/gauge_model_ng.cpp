@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/gauge/gauge_theme.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void GaugeModelNG::Create(float value, float min, float max)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -231,4 +231,4 @@ void GaugeModelNG::SetBuilderFunc(FrameNode* frameNode, NG::GaugeMakeCallback&& 
     CHECK_NULL_VOID(pattern);
     pattern->SetBuilderFunc(std::move(makeFunc));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

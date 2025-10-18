@@ -22,7 +22,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/components_ng/pattern/time_picker/timepicker_row_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr float DIVIDER_LINE_WIDTH = 1.0f;
@@ -95,4 +95,4 @@ void TimePickerPaintMethod::PaintDisable(RSCanvas& canvas, double X, double Y)
     canvas.DetachPen();
     canvas.DetachBrush();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

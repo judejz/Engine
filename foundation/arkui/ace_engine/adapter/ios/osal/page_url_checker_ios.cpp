@@ -17,7 +17,7 @@
 
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const char BUNDLE_TAG[] = "@bundle:";
 
 void PageUrlCheckerIos::LoadPageUrl(const std::string& url, const std::function<void()>& callback,
@@ -28,4 +28,4 @@ void PageUrlCheckerIos::LoadPageUrl(const std::string& url, const std::function<
     }
     callback();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

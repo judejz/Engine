@@ -25,7 +25,7 @@
 #include "core/common/form_manager.h"
 #include "frameworks/base/json/json_util.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int32_t ERR_OK = 0;
 }
@@ -95,14 +95,14 @@ int32_t FormUtilsImpl::RequestPublishFormEvent(const AAFwk::Want& want, const st
     int32_t ret = AppExecFwk::FormMgr::GetInstance().RequestPublishFormWithSnapshot(
         const_cast<Want&>(want), withFormBindingData, formBindingData, formId, formDataProxies);
     if (ret != ERR_OK) {
-        errMsg = OHOS::AppExecFwk::FormMgr::GetInstance().GetErrorMessage(ret);
+        errMsg = Keels::AppExecFwk::FormMgr::GetInstance().GetErrorMessage(ret);
         numCallBack(ret, formId, errMsg);
         return ret;
     }
 
-    ret = OHOS::AppExecFwk::FormMgr::GetInstance().AcquireAddFormResult(static_cast<const int64_t>(formId));
+    ret = Keels::AppExecFwk::FormMgr::GetInstance().AcquireAddFormResult(static_cast<const int64_t>(formId));
     if (ret != ERR_OK) {
-        errMsg = OHOS::AppExecFwk::FormMgr::GetInstance().GetErrorMessage(ret);
+        errMsg = Keels::AppExecFwk::FormMgr::GetInstance().GetErrorMessage(ret);
     }
 
     numCallBack(ret, formId, errMsg);
@@ -151,4 +151,4 @@ int32_t FormUtilsImpl::BackgroundEvent(
     want.SetParam("params", params->ToString());
     return AppExecFwk::FormMgr::GetInstance().BackgroundEvent(formId, want, token);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

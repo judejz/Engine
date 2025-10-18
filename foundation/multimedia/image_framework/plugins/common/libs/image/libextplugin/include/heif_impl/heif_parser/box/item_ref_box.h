@@ -18,7 +18,7 @@
 
 #include "heif_box.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifIrefBox : public HeifFullBox {
 public:
@@ -51,6 +51,6 @@ private:
     std::vector<Reference> references_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_ITEM_REF_BOX_H

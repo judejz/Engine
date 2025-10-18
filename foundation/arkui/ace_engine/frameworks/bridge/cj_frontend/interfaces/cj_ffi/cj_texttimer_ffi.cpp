@@ -20,11 +20,11 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/common/utils/utils.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 NativeTextTimerController::NativeTextTimerController() : FFIData()
 {
@@ -66,7 +66,7 @@ const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALI
 constexpr double MAX_COUNT_DOWN = 86400000.0;
 } // namespace
 #endif
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 VectorNativeTextTimerShadow FfiTextTimerCreateVectorNativeTextShadow(int64_t size)

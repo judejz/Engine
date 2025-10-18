@@ -18,7 +18,7 @@
 #include "rs_profiler_archive.h"
 #include "rs_profiler_utils.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 std::mutex ImageCache::mutex_;
 std::map<uint64_t, Image> ImageCache::cache_;
@@ -152,4 +152,4 @@ std::string ImageCache::Dump()
     return out;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

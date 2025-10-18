@@ -43,7 +43,7 @@
 #undef LOG_TAG
 #define LOG_TAG "ExifMetadata"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 constexpr auto KEY_SIZE = 2;
 constexpr auto TAG_VALUE_SIZE = 1024;
@@ -772,4 +772,4 @@ void ExifMetadata::FindRanges(const ExifTag& tag, std::vector<std::pair<uint32_t
     }
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

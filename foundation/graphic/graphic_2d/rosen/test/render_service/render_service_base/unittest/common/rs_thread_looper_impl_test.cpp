@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSThreadLooperImplTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -206,4 +206,4 @@ HWTEST_F(RSThreadLooperImplTest, WakeUpTest, TestSize.Level1)
     threadlooperimpl_->WakeUp();
     EXPECT_TRUE(threadlooperimpl_->wakeup_);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -24,11 +24,11 @@
 #include "core/event/ace_events.h"
 #include "core/event/key_event.h"
 
-namespace OHOS::MMI {
+namespace Keels::MMI {
 class PointerEvent;
-} // namespace OHOS::MMI
+} // namespace Keels::MMI
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr double MOUSE_WHEEL_DEGREES = 15.0;
 constexpr double DP_PER_LINE_DESKTOP = 40.0;
@@ -401,6 +401,6 @@ private:
 
 using AxisTestResult = std::list<RefPtr<AxisEventTarget>>;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_AXIS_EVENT_H

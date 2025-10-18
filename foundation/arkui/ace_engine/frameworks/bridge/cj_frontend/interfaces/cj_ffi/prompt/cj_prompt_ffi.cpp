@@ -23,9 +23,9 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/components/dialog/dialog_theme.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
-using namespace OHOS::Ace::NG;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
+using namespace Keels::Ace::NG;
 
 namespace {
 const int32_t SHOW_DIALOG_BUTTON_NUM_MAX = 3;
@@ -52,7 +52,7 @@ uint32_t ColorAlphaAdapt(uint32_t origin)
     return result;
 }
 
-RefPtr<OHOS::Ace::CJFrontendAbstract> CheckFrontendLegality(int32_t size, CButtonInfo* buttonsInfo)
+RefPtr<Keels::Ace::CJFrontendAbstract> CheckFrontendLegality(int32_t size, CButtonInfo* buttonsInfo)
 {
     auto frontend = AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
     if (!frontend) {
@@ -267,7 +267,7 @@ DialogProperties GetDialogProperties(const NativeCustomDialogOptions& options)
 {
     // transition
     RefPtr<NG::ChainedTransitionEffect> chainedEffect = nullptr;
-    auto nativeTransitionEffect = OHOS::FFI::FFIData::GetData<NativeTransitionEffect>(options.transition);
+    auto nativeTransitionEffect = Keels::FFI::FFIData::GetData<NativeTransitionEffect>(options.transition);
     if (nativeTransitionEffect != nullptr) {
         chainedEffect = nativeTransitionEffect->effect;
     }
@@ -278,7 +278,7 @@ DialogProperties GetDialogProperties(const NativeCustomDialogOptions& options)
         if (options.shadowStyle == SHADOW_STYLE_NONE) {
             shadow = Shadow::CreateShadow(ShadowStyle::OuterDefaultMD);
         } else {
-            shadow = Shadow::CreateShadow(OHOS::Ace::ShadowStyle(options.shadowStyle));
+            shadow = Shadow::CreateShadow(Keels::Ace::ShadowStyle(options.shadowStyle));
         }
     } else {
         shadow.SetBlurRadius(options.shadowOption.radius);
@@ -331,7 +331,7 @@ void SetShowDialog(DialogProperties& dialogProperties, const NativeShowDialogOpt
         if (options.shadowStyle == SHADOW_STYLE_NONE) {
             shadow = Shadow::CreateShadow(ShadowStyle::OuterDefaultMD);
         } else {
-            shadow = Shadow::CreateShadow(OHOS::Ace::ShadowStyle(options.shadowStyle));
+            shadow = Shadow::CreateShadow(Keels::Ace::ShadowStyle(options.shadowStyle));
         }
     } else {
         shadow.SetBlurRadius(options.shadowOption.radius);
@@ -530,7 +530,7 @@ void FfiPromptShowToastWithOption(NativeShowToastOptions options)
             if (options.shadowStyle == SHADOW_STYLE_NONE) {
                 shadow = Shadow::CreateShadow(ShadowStyle::OuterDefaultMD);
             } else {
-                shadow = Shadow::CreateShadow(OHOS::Ace::ShadowStyle(options.shadowStyle));
+                shadow = Shadow::CreateShadow(Keels::Ace::ShadowStyle(options.shadowStyle));
             }
         } else {
             shadow.SetBlurRadius(options.shadowOption.radius);

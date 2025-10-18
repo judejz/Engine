@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSDividedRenderUtilTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -85,4 +85,4 @@ HWTEST_F(RSDividedRenderUtilTest, CreateBufferDrawParam002, TestSize.Level1)
     param = RSDividedRenderUtil::CreateBufferDrawParam(*node, false, false);
     ASSERT_NE(nullptr, param.buffer);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

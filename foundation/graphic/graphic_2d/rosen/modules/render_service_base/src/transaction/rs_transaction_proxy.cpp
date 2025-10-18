@@ -18,7 +18,7 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::once_flag RSTransactionProxy::flag_;
 RSTransactionProxy* RSTransactionProxy::instance_ = nullptr;
@@ -285,4 +285,4 @@ void RSTransactionProxy::AddCommonCommand(std::unique_ptr<RSCommand>& command)
 // }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

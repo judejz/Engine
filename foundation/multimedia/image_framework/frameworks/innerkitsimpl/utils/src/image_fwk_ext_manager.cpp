@@ -28,7 +28,7 @@
 
 static const std::string IMAGE_FWK_EXT_NATIVE_SO = "libimage_codec_ext_native.so";
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 ImageFwkExtManager::ImageFwkExtManager()
 {
@@ -82,4 +82,4 @@ bool ImageFwkExtManager::LoadImageFwkExtNativeSo()
 #endif
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

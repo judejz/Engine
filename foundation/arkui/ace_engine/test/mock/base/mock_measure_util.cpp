@@ -21,9 +21,9 @@ constexpr float TEXT_SIZE_WIDTH = 10.0f;
 constexpr float TEXT_SIZE_HEIGHT = 10.0f;
 } // namespace
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 Size MeasureUtil::MeasureTextSize(const MeasureContext& context)
 {
     return Size(TEXT_SIZE_WIDTH, TEXT_SIZE_HEIGHT);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

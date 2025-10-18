@@ -30,7 +30,7 @@
 #undef LOG_TAG
 #define LOG_TAG "AstcCodec"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 #ifdef ENABLE_ASTC_ENCODE_BASED_GPU
@@ -661,4 +661,4 @@ void AstcCodec::WriteAstcExtendInfo(uint8_t* buffer, uint32_t offset, AstcExtend
     }
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

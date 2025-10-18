@@ -24,7 +24,7 @@
 
 #include "hap_manager.h"
 
-using namespace OHOS::Global::Resource;
+using namespace Keels::Global::Resource;
 using namespace testing::ext;
 namespace {
 static const int NON_EXIST_ID = 1111;

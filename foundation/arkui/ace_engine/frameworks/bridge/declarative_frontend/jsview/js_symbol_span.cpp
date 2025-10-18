@@ -33,7 +33,7 @@
 #include "core/components_ng/pattern/text/symbol_span_model_ng.h"
 #include "core/components_ng/pattern/text/text_model.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<SymbolSpanModel> SymbolSpanModel::instance_ = nullptr;
 std::mutex SymbolSpanModel::mutex_;
@@ -49,9 +49,9 @@ SymbolSpanModel* SymbolSpanModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSSymbolSpan::SetFontSize(const JSCallbackInfo& info)
 {
@@ -124,4 +124,4 @@ void JSSymbolSpan::JSBind(BindingTarget globalObj)
     JSClass<JSSymbolSpan>::StaticMethod("effectStrategy", &JSSymbolSpan::SetSymbolEffect, opt);
     JSClass<JSSymbolSpan>::InheritAndBind<JSContainerBase>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

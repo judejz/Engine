@@ -39,7 +39,7 @@
 #undef LOG_TAG
 #define LOG_TAG "HdrHelper"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace std;
 using namespace Media;
@@ -1331,4 +1331,4 @@ bool HdrHeifPackerHelper::PackIT35Info(HdrMetadata& metadata, std::vector<uint8_
     return true;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

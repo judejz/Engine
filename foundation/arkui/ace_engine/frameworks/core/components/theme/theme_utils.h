@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ThemeConstants;
 
@@ -47,6 +47,6 @@ public:
     static std::string ProcessImageSource(const std::string& imageSrc, const RefPtr<ThemeConstants>& themeConstants);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_THEME_UTILS_H

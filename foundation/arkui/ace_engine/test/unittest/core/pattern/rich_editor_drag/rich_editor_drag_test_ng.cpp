@@ -23,7 +23,7 @@
 #define private public
 #define protected public
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 using namespace testing;
 using namespace testing::ext;
@@ -140,4 +140,4 @@ HWTEST_F(RichEditorDragTestNG, RichEditorDragTestNG001, TestSize.Level1)
     CreateRichEditor([](RichEditorModelNG model) { model.SetTextDetectEnable(true); });
     EXPECT_TRUE(true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -59,7 +59,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 Testing::MockCanvas testingCanvas;
 const NG::RectF& CONTENTRECT { 1, 1, 1, 1 };
@@ -1170,4 +1170,4 @@ HWTEST_F(TextPickerDividerTestNg, SetStrokeWidth010, TestSize.Level1)
     EXPECT_EQ(EXCEPT_VALUE, dviderThickness);
     DestroyTextPickerTestNgObject();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

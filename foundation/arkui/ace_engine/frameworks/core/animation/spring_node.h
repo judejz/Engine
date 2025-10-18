@@ -20,7 +20,7 @@
 #include "core/animation/spring_adapter.h"
 #include "core/animation/spring_node_listenable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class SpringNode : public AceType, public SpringNodeListenable {
     DECLARE_ACE_TYPE(SpringNode, AceType);
@@ -151,6 +151,6 @@ private:
     int32_t distance_ = UNSET_DISTANCE; // Distance to control point
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SPRING_NODE_H

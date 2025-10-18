@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void FrameNodeTestNg::SetUpTestSuite()
 {
     MockPipelineContext::SetUp();
@@ -1656,4 +1656,4 @@ HWTEST_F(FrameNodeTestNg, FrameNodeIsPaintRectWithTransformValid054, TestSize.Le
     auto test4 = node->IsPaintRectWithTransformValid();
     EXPECT_TRUE(test4);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

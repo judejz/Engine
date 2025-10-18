@@ -36,17 +36,17 @@
 #include "core/components_ng/manager/drag_drop/drag_drop_proxy.h"
 #include "core/gestures/gesture_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct DragNotifyMsg;
 class UnifiedData;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 enum class MenuPreviewMode {
     NONE,
     IMAGE,
     CUSTOM,
 };
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum class HitTestMode {
     /**
@@ -118,8 +118,8 @@ struct DragDropBaseInfo {
     std::string extraInfo;
 };
 
-using OnDragStartFunc = std::function<DragDropBaseInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>;
-using OnDragDropFunc = std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>;
+using OnDragStartFunc = std::function<DragDropBaseInfo(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>;
+using OnDragDropFunc = std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>;
 using OnChildTouchTestFunc = std::function<TouchResult(const std::vector<TouchTestInfo>& touchInfo)>;
 using OnReponseRegionFunc = std::function<void(const std::vector<DimensionRect>&)>;
 struct DragDropInfo {
@@ -131,7 +131,7 @@ struct DragDropInfo {
     std::string inspectorId;
 };
 
-using DragNotifyMsgCore = OHOS::Ace::DragNotifyMsg;
+using DragNotifyMsgCore = Keels::Ace::DragNotifyMsg;
 using OnDragCallbackCore = std::function<void(const DragNotifyMsgCore&)>;
 constexpr float PIXELMAP_WIDTH_RATE = -0.5f;
 constexpr float PIXELMAP_HEIGHT_RATE = -0.2f;
@@ -665,10 +665,10 @@ public:
     int32_t RegisterCoordinationListener(const RefPtr<PipelineBase>& context);
 
     DragDropInfo GetDragDropInfo(const GestureEvent& info, const RefPtr<FrameNode> frameNode,
-        DragDropInfo& dragPreviewInfo, const RefPtr<OHOS::Ace::DragEvent>& dragEvent);
+        DragDropInfo& dragPreviewInfo, const RefPtr<Keels::Ace::DragEvent>& dragEvent);
 
     RefPtr<UnifiedData> GetUnifiedData(
-        const std::string& frameTag, DragDropInfo& dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& dragEvent);
+        const std::string& frameTag, DragDropInfo& dragDropInfo, const RefPtr<Keels::Ace::DragEvent>& dragEvent);
     int32_t GetSelectItemSize();
 
     bool IsNeedSwitchToSubWindow() const;
@@ -687,7 +687,7 @@ public:
         const RefPtr<UINode>& builderNode, int32_t depth, bool& hasImageNode, std::list<RefPtr<FrameNode>>& imageNodes);
     static void CheckImageDecode(std::list<RefPtr<FrameNode>>& imageNodes);
     void StartDragForCustomBuilder(const GestureEvent& info, const RefPtr<PipelineBase>& pipeline,
-        const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& event);
+        const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<Keels::Ace::DragEvent>& event);
 
 #endif
 
@@ -716,7 +716,7 @@ private:
     OnAccessibilityEventFunc GetOnAccessibilityEventFunc();
 
     void OnDragStart(const GestureEvent& info, const RefPtr<PipelineBase>& context, const RefPtr<FrameNode> frameNode,
-        DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& dragEvent);
+        DragDropInfo dragDropInfo, const RefPtr<Keels::Ace::DragEvent>& dragEvent);
     void UpdateExtraInfo(const RefPtr<FrameNode>& frameNode, std::unique_ptr<JsonValue>& arkExtraInfoJson, float scale);
 
     template<typename T>
@@ -789,6 +789,6 @@ private:
     float menuPreviewScale_ = DEFALUT_DRAG_PPIXELMAP_SCALE;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_GESTURE_EVENT_HUB_H

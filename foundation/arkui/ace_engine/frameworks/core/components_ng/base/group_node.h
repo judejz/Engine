@@ -18,7 +18,7 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT GroupNode : public FrameNode {
     DECLARE_ACE_TYPE(GroupNode, FrameNode);
@@ -38,5 +38,5 @@ public:
     }
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_GROUP_NODE_H

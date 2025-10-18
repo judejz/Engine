@@ -20,7 +20,7 @@
 #include <hilog/log.h>
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 #ifdef HM_TXT_ENABLE
@@ -42,5 +42,5 @@ namespace Rosen {
 #define TXT_LOGE(fmt, ...)
 #endif
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

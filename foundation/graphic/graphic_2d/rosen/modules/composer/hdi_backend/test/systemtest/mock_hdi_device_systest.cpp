@@ -15,7 +15,7 @@
 
 #include "mock_hdi_device_systest.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace MockSys {
 HdiDeviceMock::HdiDeviceMock() = default;
@@ -28,4 +28,4 @@ HdiDeviceMock* HdiDeviceMock::GetInstance()
 }
 } // namespace MockSys
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

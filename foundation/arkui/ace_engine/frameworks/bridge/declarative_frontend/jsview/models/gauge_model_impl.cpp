@@ -22,7 +22,7 @@
 #include "core/components/chart/chart_component.h"
 #include "core/components/progress/progress_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void GaugeModelImpl::Create(float values, float min, float max)
 {
@@ -103,4 +103,4 @@ void GaugeModelImpl::SetMarkedTextColor(const Color& color)
     gaugeComponent->SetMarkedTextColor(color);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

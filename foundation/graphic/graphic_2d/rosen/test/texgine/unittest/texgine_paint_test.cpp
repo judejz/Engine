@@ -37,7 +37,7 @@ void SkPaint::setMaskFilter(sk_sp<SkMaskFilter> maskFilter) {}
 
 void SkPaint::setBlendMode(SkBlendMode mode) {}
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TexginePaintTest : public testing::Test {};
@@ -91,4 +91,4 @@ HWTEST_F(TexginePaintTest, SetFunctions, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -18,7 +18,7 @@
 #include "heif_decoder_adapter.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 std::unique_ptr<HeifDecoderInterface> HeifDecoderWrapper::CreateHeifDecoderInterface(InputDataStream& stream)
 {
@@ -29,4 +29,4 @@ std::unique_ptr<HeifDecoderInterface> HeifDecoderWrapper::CreateHeifDecoderInter
 #endif
 }
 } // namespace ImagePlugin
-}; // namespace OHOS
+}; // namespace Keels

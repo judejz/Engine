@@ -27,7 +27,7 @@
 #include "common/rs_common_def.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr float HITCH_TIME_EPSILON = 0.0001f;    // 0.0001ms
@@ -335,8 +335,8 @@ void RSJankStats::ReportJankStats()
                   ", lastJankFrame6FreqTime " + std::to_string(lastJankFrame6FreqTime));
     int64_t reportDuration = reportTimeSteady - lastReportTimeSteady_;
     auto reportName = "JANK_STATS_RS";
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
-        OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, "STARTTIME", static_cast<uint64_t>(lastReportTime_),
+    HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
+        Keels::HiviewDFX::HiSysEvent::EventType::STATISTIC, "STARTTIME", static_cast<uint64_t>(lastReportTime_),
         "DURATION", static_cast<uint64_t>(reportDuration), "JANK_STATS", rsJankStats_, "JANK_STATS_VER",
         JANK_RANGE_VERSION);
     lastReportTime_ = reportTime;
@@ -467,8 +467,8 @@ void RSJankStats::ReportEventResponse(const JankFrames& jankFrames) const
     int64_t responseLatency = rtEndTime_ - inputTime;
     RS_TRACE_NAME_FMT("RSJankStats::ReportEventResponse responseLatency is %" PRId64 "ms: %s", responseLatency,
         GetSceneDescription(info).c_str());
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
-        OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "SCENE_ID", info.sceneId, "APP_PID", info.appPid,
+    HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
+        Keels::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "SCENE_ID", info.sceneId, "APP_PID", info.appPid,
         "VERSION_CODE", info.versionCode, "VERSION_NAME", info.versionName, "BUNDLE_NAME", info.bundleName,
         "ABILITY_NAME", info.abilityName, "PROCESS_NAME", info.processName, "PAGE_URL", info.pageUrl, "SOURCE_TYPE",
         info.sourceType, "NOTE", info.note, "INPUT_TIME", static_cast<uint64_t>(inputTime), "ANIMATION_START_TIME",
@@ -488,8 +488,8 @@ void RSJankStats::ReportEventComplete(const JankFrames& jankFrames) const
     int64_t completedLatency = GetCurrentSystimeMs() - inputTime;
     RS_TRACE_NAME_FMT("RSJankStats::ReportEventComplete e2eLatency is %" PRId64 "ms: %s", completedLatency,
         GetSceneDescription(info).c_str());
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
-        OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "APP_PID", info.appPid, "VERSION_CODE", info.versionCode,
+    HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
+        Keels::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "APP_PID", info.appPid, "VERSION_CODE", info.versionCode,
         "VERSION_NAME", info.versionName, "BUNDLE_NAME", info.bundleName, "ABILITY_NAME", info.abilityName,
         "PROCESS_NAME", info.processName, "PAGE_URL", info.pageUrl, "SCENE_ID", info.sceneId, "SOURCE_TYPE",
         info.sourceType, "NOTE", info.note, "INPUT_TIME", static_cast<uint64_t>(inputTime), "ANIMATION_START_LATENCY",
@@ -512,8 +512,8 @@ void RSJankStats::ReportEventJankFrame(const JankFrames& jankFrames, bool isRepo
                           "ms: %s",
             jankFrames.maxFrameTimeSteady_, static_cast<int64_t>(jankFrames.maxHitchTime_),
             GetSceneDescription(info).c_str());
-        HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
-            OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, "UNIQUE_ID", info.uniqueId, "SCENE_ID", info.sceneId,
+        HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
+            Keels::HiviewDFX::HiSysEvent::EventType::STATISTIC, "UNIQUE_ID", info.uniqueId, "SCENE_ID", info.sceneId,
             "PROCESS_NAME", info.processName, "MODULE_NAME", info.bundleName, "ABILITY_NAME", info.abilityName,
             "PAGE_URL", info.pageUrl, "TOTAL_FRAMES", jankFrames.totalFrames_, "TOTAL_MISSED_FRAMES",
             jankFrames.totalMissedFrames_, "MAX_FRAMETIME", static_cast<uint64_t>(jankFrames.maxFrameTimeSteady_),
@@ -534,8 +534,8 @@ void RSJankStats::ReportEventJankFrame(const JankFrames& jankFrames, bool isRepo
                           "ms: %s",
             jankFrames.lastMaxFrameTimeSteady_, static_cast<int64_t>(jankFrames.lastMaxHitchTime_),
             GetSceneDescription(info).c_str());
-        HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
-            OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, "UNIQUE_ID", info.uniqueId, "SCENE_ID", info.sceneId,
+        HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
+            Keels::HiviewDFX::HiSysEvent::EventType::STATISTIC, "UNIQUE_ID", info.uniqueId, "SCENE_ID", info.sceneId,
             "PROCESS_NAME", info.processName, "MODULE_NAME", info.bundleName, "ABILITY_NAME", info.abilityName,
             "PAGE_URL", info.pageUrl, "TOTAL_FRAMES", jankFrames.lastTotalFrames_, "TOTAL_MISSED_FRAMES",
             jankFrames.lastTotalMissedFrames_, "MAX_FRAMETIME",
@@ -597,8 +597,8 @@ void RSJankStats::ReportEventHitchTimeRatio(const JankFrames& jankFrames, bool i
         float hitchTimeRatio = jankFrames.totalHitchTimeSteady_ / (jankFrames.totalFrameTimeSteadyForHTR_ / S_TO_MS);
         RS_TRACE_NAME_FMT("RSJankStats::ReportEventHitchTimeRatio hitch time ratio is %g ms/s: %s", hitchTimeRatio,
             GetSceneDescription(info).c_str());
-        HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
-            OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, "UNIQUE_ID", info.uniqueId, "SCENE_ID", info.sceneId,
+        HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
+            Keels::HiviewDFX::HiSysEvent::EventType::STATISTIC, "UNIQUE_ID", info.uniqueId, "SCENE_ID", info.sceneId,
             "PROCESS_NAME", info.processName, "MODULE_NAME", info.bundleName, "ABILITY_NAME", info.abilityName,
             "PAGE_URL", info.pageUrl, "UI_START_TIME", static_cast<uint64_t>(beginVsyncTime), "RS_START_TIME",
             static_cast<uint64_t>(jankFrames.startTime_), "DURATION",
@@ -614,8 +614,8 @@ void RSJankStats::ReportEventHitchTimeRatio(const JankFrames& jankFrames, bool i
             jankFrames.lastTotalHitchTimeSteady_ / (jankFrames.lastTotalFrameTimeSteadyForHTR_ / S_TO_MS);
         RS_TRACE_NAME_FMT("RSJankStats::ReportEventHitchTimeRatio hitch time ratio is %g ms/s: %s", hitchTimeRatio,
             GetSceneDescription(info).c_str());
-        HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
-            OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, "UNIQUE_ID", info.uniqueId, "SCENE_ID", info.sceneId,
+        HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
+            Keels::HiviewDFX::HiSysEvent::EventType::STATISTIC, "UNIQUE_ID", info.uniqueId, "SCENE_ID", info.sceneId,
             "PROCESS_NAME", info.processName, "MODULE_NAME", info.bundleName, "ABILITY_NAME", info.abilityName,
             "PAGE_URL", info.pageUrl, "UI_START_TIME", static_cast<uint64_t>(beginVsyncTime), "RS_START_TIME",
             static_cast<uint64_t>(jankFrames.startTime_), "DURATION",
@@ -638,8 +638,8 @@ void RSJankStats::ReportEventFirstFrameByPid(pid_t appPid) const
 {
     RS_TRACE_NAME_FMT("RSJankStats::ReportEventFirstFrame app pid %d", appPid);
     auto reportName = "FIRST_FRAME_DRAWN";
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
-        OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "APP_PID", static_cast<int32_t>(appPid));
+    HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
+        Keels::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "APP_PID", static_cast<int32_t>(appPid));
 }
 
 void RSJankStats::RecordJankFrame(uint32_t dynamicRefreshRate)
@@ -890,4 +890,4 @@ float RSJankStats::GetCurrentSteadyTimeMsFloat() const
     return curSteadyTime;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

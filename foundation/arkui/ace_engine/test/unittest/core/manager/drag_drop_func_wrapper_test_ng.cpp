@@ -38,7 +38,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 RefPtr<DragWindow> MOCK_DRAG_WINDOW;
 constexpr float DEFAULT_OPACITY = 0.95f;
@@ -1984,4 +1984,4 @@ HWTEST_F(DragDropFuncWrapperTestNg, DragDropFuncWrapperTest055, TestSize.Level1)
     EXPECT_EQ(option.options.opacity, DEFAULT_OPACITY);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

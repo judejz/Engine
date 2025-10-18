@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/search/search_pattern.h"
 #include "core/components_ng/pattern/search/search_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SearchEventHub::UpdateChangeEvent(const std::string& value) const
 {
     if (onValueChangeEvent_) {
@@ -39,4 +39,4 @@ void SearchEventHub::UpdateChangeEvent(const std::string& value) const
         Recorder::NodeDataCache::Get().PutString(host, id, value);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

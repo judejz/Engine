@@ -20,7 +20,7 @@
 #include <any>
 #include <mutex>
 
-namespace OHOS {
+namespace Keels {
 class BufferExtraDataImpl : public BufferExtraData {
 public:
     virtual GSError ReadFromParcel(MessageParcel& parcel) override;
@@ -52,6 +52,6 @@ private:
     std::map<std::string, struct ExtraData> datas_;
     mutable std::mutex mtx_;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_SURFACE_INCLUDE_BUFFER_EXTRA_DATA_IMPL_H

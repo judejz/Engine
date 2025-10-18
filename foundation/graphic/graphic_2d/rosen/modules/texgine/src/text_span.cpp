@@ -38,7 +38,7 @@
 #include "symbol_engine/hm_symbol_run.h"
 #include "utils/system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define MAXRGB 255
@@ -329,4 +329,4 @@ void TextSpan::PaintShadow(
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

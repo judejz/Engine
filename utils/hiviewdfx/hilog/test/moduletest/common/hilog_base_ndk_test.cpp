@@ -33,7 +33,7 @@
 
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 namespace HiLogBaseTest {
 static constexpr unsigned int SOME_LOGS = 10;
@@ -233,4 +233,4 @@ HWTEST_F(HiLogBaseNDKTest, IsLoggable, TestSize.Level1)
 
 } // namespace HiLogTest
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

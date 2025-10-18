@@ -21,7 +21,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "frameworks/core/components/page_transition/page_transition_info.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSPageTransition : public AceType {
     DECLARE_ACE_TYPE(JSPageTransition, AceType);
@@ -64,6 +64,6 @@ public:
     static void Pop() {};
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_PAGE_TRANSITION_H

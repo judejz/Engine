@@ -20,7 +20,7 @@
 #include "core/components_ng/syntax/if_else_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/jsview/models/if_else_model_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 IfElseModel* IfElseModel::GetInstance()
 {
 #ifdef NG_BUILD
@@ -36,9 +36,9 @@ IfElseModel* IfElseModel::GetInstance()
     }
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSIfElse::JSBind(BindingTarget globalObj)
 {
@@ -96,4 +96,4 @@ void JSIfElse::SetBranchId(const JSCallbackInfo& info)
         jsArr->SetValueAt(index++, JSRef<JSVal>::Make(ToJSValue(rmElmtId)));
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

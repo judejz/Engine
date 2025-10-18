@@ -24,7 +24,7 @@
 #include "memory_manager.h"
 #include "pixel_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 struct SkTransYuvInfo {
@@ -77,21 +77,21 @@ protected:
     bool CheckPixelsInput(const uint8_t* dst, const uint64_t& bufferSize, const uint32_t& offset, const Rect& region);
     void SetRowDataSizeForImageInfo(ImageInfo info);
     static uint32_t GetImageSize(int32_t width, int32_t height, PixelFormat format);
-    uint32_t SetColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace, SkTransYuvInfo& src, PixelFormat& format,
+    uint32_t SetColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace, SkTransYuvInfo& src, PixelFormat& format,
         uint64_t rowStride);
     std::unique_ptr<AbsMemory> CreateMemory(
         PixelFormat pixelFormat, std::string memoryTag, int32_t dstWidth, int32_t dstHeight, YUVStrideInfo& dstStrides);
 #ifdef IMAGE_COLORSPACE_FLAG
-    bool CheckColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace);
+    bool CheckColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace);
     int32_t ColorSpaceBGRAToYuv(uint8_t* bgraData, SkTransYuvInfo& dst, ImageInfo& imageInfo, PixelFormat& format,
-        const OHOS::ColorManager::ColorSpace& grColorSpace);
-    NATIVEEXPORT uint32_t ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace) override;
+        const Keels::ColorManager::ColorSpace& grColorSpace);
+    NATIVEEXPORT uint32_t ApplyColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace) override;
 #endif
 private:
     bool IsP010Yuv();
     void GetYUVInfoForCopyPixels(YUVDataInfo& yuvDataInfo);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_INCLUDE_PIXEL_YUV_H

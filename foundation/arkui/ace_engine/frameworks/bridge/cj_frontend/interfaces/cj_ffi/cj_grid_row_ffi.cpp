@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/grid_row/grid_row_model_ng.h"
 #endif
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 #ifdef GRID_SUPPORTED
 namespace {

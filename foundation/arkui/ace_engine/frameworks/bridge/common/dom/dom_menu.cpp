@@ -27,7 +27,7 @@
 #include "frameworks/bridge/common/dom/dom_text.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMMenu::DOMMenu(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -236,4 +236,4 @@ void DOMMenu::OnChildNodeAdded(const RefPtr<DOMNode>& child, int32_t slot)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

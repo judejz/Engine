@@ -16,7 +16,7 @@
 #include "core/interfaces/native/node/extension_custom_node.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ExtensionCustomNode::OnMeasure(const ExtensionLayoutConstraint& layoutConstraint)
 {
     if (measureCallback_) {
@@ -40,4 +40,4 @@ void ExtensionCustomNode::OnLayout(int32_t width, int32_t height, int32_t positi
         InnerLayout(width, height, positionX, positionY);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

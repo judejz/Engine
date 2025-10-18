@@ -22,7 +22,7 @@ extern "C" {
 typedef struct OH_NativeBuffer OH_NativeBuffer;
 }
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class Data;
@@ -48,5 +48,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -21,7 +21,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class DisplaySyncManagerTestNg : public testing::Test {
 public:
@@ -635,4 +635,4 @@ HWTEST_F(DisplaySyncManagerTestNg, DisplaySyncManagerTest011, TestSize.Level1)
     displaySync->DelFromPipelineOnContainer();
     EXPECT_FALSE(displaySync->IsOnPipeline());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

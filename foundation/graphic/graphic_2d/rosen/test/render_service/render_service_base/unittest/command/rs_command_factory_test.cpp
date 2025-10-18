@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSCommandFactoryTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -71,4 +71,4 @@ HWTEST_F(RSCommandFactoryTest, GetUnmarshallingFunc001, TestSize.Level1)
     func = factory.GetUnmarshallingFunc(type, subtype);
     EXPECT_TRUE(func == nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

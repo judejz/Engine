@@ -15,7 +15,7 @@
 
 #include "swiper_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 // padding:12 space:8 size:8
@@ -653,4 +653,4 @@ HWTEST_F(SwiperIndicatorTestNg, SwiperIndicatorPatternTestNg0020, TestSize.Level
     indicatorPattern->dragStartPoint_.SetX(1.0f);
     EXPECT_FALSE(indicatorPattern->CheckIsTouchBottom(touchEventInfo.GetTouches().front()));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,7 +20,7 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/core/components/svg/svg_animate_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT DOMSvgAnimate : public DOMNode {
     DECLARE_ACE_TYPE(DOMSvgAnimate, DOMNode);
@@ -42,6 +42,6 @@ protected:
     RefPtr<SvgAnimateComponent> animateComponent_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_SVG_ANIMATE_H

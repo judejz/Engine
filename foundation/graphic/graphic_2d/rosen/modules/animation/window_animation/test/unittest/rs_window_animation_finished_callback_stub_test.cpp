@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSWindowAnimationFinishedCallbackStubMock : public RSWindowAnimationFinishedCallbackStub {
 public:
@@ -101,4 +101,4 @@ HWTEST_F(RSWindowAnimationFinishedCallbackStubTest, OnRemoteRequest003, TestSize
     GTEST_LOG_(INFO) << "RSWindowAnimationFinishedCallbackStubTest OnRemoteRequest003 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

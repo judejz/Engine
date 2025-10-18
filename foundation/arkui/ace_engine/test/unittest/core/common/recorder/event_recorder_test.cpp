@@ -30,7 +30,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class DemoUIEventObserver : public UIEventObserver {
 public:
     DemoUIEventObserver() = default;
@@ -742,4 +742,4 @@ HWTEST_F(EventRecorderTest, GetExposureCfg001, TestSize.Level1)
     Recorder::NodeDataCache::Get().GetExposureCfg(pageUrl, "", cfg);
     EXPECT_TRUE(pageUrl.empty());
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

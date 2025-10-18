@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/rating/rating_render_property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void RatingView::Create()
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -76,4 +76,4 @@ void RatingView::SetOnChange(ChangeEvent&& onChange)
     eventHub->SetOnChange(std::move(onChange));
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

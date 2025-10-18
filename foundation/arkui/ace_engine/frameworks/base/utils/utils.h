@@ -103,7 +103,7 @@
     DEFINE_COPY_CONSTRUCTOR(type)                                                                   \
     DEFINE_COPY_OPERATOR_WITH_PROPERTIES(type, PROPS) DEFINE_COMPARE_OPERATOR_WITH_PROPERTIES(type, PROPS)
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 template<typename T, std::size_t N>
 constexpr std::size_t ArraySize(T (&)[N]) noexcept
@@ -290,6 +290,6 @@ inline bool IsDarkColor(uint32_t color)
 
 bool RealPath(const std::string& fileName, char* realPath);
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_UTILS_H

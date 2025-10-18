@@ -25,7 +25,7 @@
 #include "base/utils/singleton.h"
 #include "core/event/ace_event_handler.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Note that this class is not thread-safe, and is processed on the UI thread of ACE uniformly.
 // Uses BackEndEventManager to get available id.
@@ -103,6 +103,6 @@ BackEndEventManager<void(Args...)>::BackEndEventManager() = default;
 template<class... Args>
 BackEndEventManager<void(Args...)>::~BackEndEventManager() = default;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_BACK_END_EVENT_MANAGER_H

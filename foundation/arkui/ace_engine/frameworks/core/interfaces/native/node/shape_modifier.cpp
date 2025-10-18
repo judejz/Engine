@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/shape/shape_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SetShapeViewPort(ArkUINodeHandle node, const ArkUI_Float32* dimValues, const ArkUI_Int32* dimUnits)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -75,4 +75,4 @@ const CJUIShapeModifier* GetCJUIShapeModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -24,7 +24,7 @@
 #include "platform/ohos/rs_jank_stats.h"
 #include "property/rs_properties.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 struct CaptureParam {
     bool isSnapshot_ = false;
     bool isSingleSurface_ = false;
@@ -441,5 +441,5 @@ private:
     friend class RSUniRenderVisitor;
     friend class RSDirtyRectsDfx;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // RENDER_SERVICE_BASE_PARAMS_RS_RENDER_THREAD_PARAMS_H

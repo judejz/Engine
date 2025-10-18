@@ -24,7 +24,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/canvas/canvas_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<CanvasModel> CanvasModel::instance_ = nullptr;
 std::mutex CanvasModel::mutex_;
 CanvasModel* CanvasModel::GetInstance()
@@ -45,8 +45,8 @@ CanvasModel* CanvasModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 
 void JSCanvas::Create(const JSCallbackInfo& info)
 {
@@ -140,4 +140,4 @@ void JSCanvas::EnableAnalyzer(bool enable)
 {
     CanvasModel::GetInstance()->EnableAnalyzer(enable);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

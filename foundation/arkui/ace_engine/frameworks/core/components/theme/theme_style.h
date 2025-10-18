@@ -28,7 +28,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components/theme/theme_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ThemeStyle;
 class ThemeUtils;
@@ -187,6 +187,6 @@ private:
     std::unordered_map<uint32_t, ResValueWrapper> states_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_THEME_STYLE_H

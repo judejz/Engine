@@ -19,7 +19,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 TextOverlayModifier::TextOverlayModifier()
 {
     paintOffset_ = AceType::MakeRefPtr<PropertyOffsetF>(OffsetF());
@@ -110,4 +110,4 @@ std::vector<RectF> TextOverlayModifier::GetSelectedRects() const
 {
     return selectedRects_;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

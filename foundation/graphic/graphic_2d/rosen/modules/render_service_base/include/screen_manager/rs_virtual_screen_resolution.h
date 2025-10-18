@@ -21,7 +21,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSVirtualScreenResolution : public Parcelable {
 public:
@@ -45,6 +45,6 @@ private:
     uint32_t height_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RS_VIRTUAL_SCREEN_RESOLUTION

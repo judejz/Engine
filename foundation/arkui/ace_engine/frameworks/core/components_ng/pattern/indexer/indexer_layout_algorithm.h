@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/indexer/indexer_layout_property.h"
 #include "core/components_ng/property/measure_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PipelineContext;
 
 class ACE_EXPORT IndexerLayoutAlgorithm : public LayoutAlgorithm {
@@ -58,6 +58,6 @@ private:
     float itemHeight_ = 0.0f;
     float maxContentHeight_ = 0.0f;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_INDEXER_INDEXER_LAYOUT_ALGORITHM_H

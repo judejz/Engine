@@ -22,7 +22,7 @@
 #include "base/json/json_util.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr Dimension SMALL_GUTTER = 12.0_vp;
@@ -176,4 +176,4 @@ SystemGridInfo GridSystemManager::GetSystemGridInfo(const GridTemplateType& temp
         return GRID_TEMPLATE_COLUMNS_12;
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

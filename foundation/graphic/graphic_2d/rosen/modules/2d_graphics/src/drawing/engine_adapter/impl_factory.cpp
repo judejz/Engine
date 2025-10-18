@@ -22,7 +22,7 @@
 #ifdef ENABLE_DDGR_OPTIMIZE
 #include "ddgr_impl_factory.h"
 #endif
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 using EngineImplFactory = SkiaImplFactory;
@@ -444,4 +444,4 @@ std::shared_ptr<ResourceHolderImpl> ImplFactory::CreateResourceHolderImpl()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -17,7 +17,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 const char ON_MOUSE_EVENT[] = "onMouse";
@@ -59,4 +59,4 @@ MouseEventInfo MouseRawRecognizer::CreateMouseEventInfo(const MouseEvent& event)
     return info;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSTagTrackerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -233,4 +233,4 @@ HWTEST_F(RSTagTrackerTest, UpdateReleaseResourceEnabled, TestSize.Level1)
     RSTagTracker tagTrackerThree(&gpuContext, RSTagTracker::TAGTYPE::TAG_FILTER);
     ASSERT_NE(&gpuContext, nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

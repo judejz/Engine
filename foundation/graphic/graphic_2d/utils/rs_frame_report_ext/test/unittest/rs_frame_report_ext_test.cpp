@@ -17,7 +17,7 @@
 
 #include "rs_frame_report_ext.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace testing;
 using namespace testing::ext;
@@ -43,7 +43,7 @@ void RsFrameReportExtTest::TearDown() {}
  */
 HWTEST_F(RsFrameReportExtTest, Init001, Function | MediumTest | Level2)
 {
-    OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
+    Keels::Rosen::RsFrameReportExt rsFrameReportExt_;
     rsFrameReportExt_.Init();
 }
 
@@ -55,7 +55,7 @@ HWTEST_F(RsFrameReportExtTest, Init001, Function | MediumTest | Level2)
  */
 HWTEST_F(RsFrameReportExtTest, GetEnable001, Function | MediumTest | Level2)
 {
-    OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
+    Keels::Rosen::RsFrameReportExt rsFrameReportExt_;
     rsFrameReportExt_.GetEnable();
 }
 
@@ -67,7 +67,7 @@ HWTEST_F(RsFrameReportExtTest, GetEnable001, Function | MediumTest | Level2)
  */
 HWTEST_F(RsFrameReportExtTest, HandleSwapBuffer001, Function | MediumTest | Level2)
 {
-    OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
+    Keels::Rosen::RsFrameReportExt rsFrameReportExt_;
     rsFrameReportExt_.HandleSwapBuffer();
 }
 
@@ -79,7 +79,7 @@ HWTEST_F(RsFrameReportExtTest, HandleSwapBuffer001, Function | MediumTest | Leve
  */
 HWTEST_F(RsFrameReportExtTest, RequestNextVSync001, Function | MediumTest | Level2)
 {
-    OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
+    Keels::Rosen::RsFrameReportExt rsFrameReportExt_;
     rsFrameReportExt_.RequestNextVSync();
 }
 
@@ -91,8 +91,8 @@ HWTEST_F(RsFrameReportExtTest, RequestNextVSync001, Function | MediumTest | Leve
  */
 HWTEST_F(RsFrameReportExtTest, ReceiveVSync001, Function | MediumTest | Level2)
 {
-    OHOS::Rosen::RsFrameReportExt rsFrameReportExt_;
+    Keels::Rosen::RsFrameReportExt rsFrameReportExt_;
     rsFrameReportExt_.ReceiveVSync();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

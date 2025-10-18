@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr char FORM_RENDERER_ALLOW_UPDATE[] = "allowUpdate";
 constexpr char FORM_RENDERER_COMP_ID[] = "ohos.extra.param.key.form_comp_id";
@@ -71,18 +71,18 @@ HWTEST_F(FormRenderTest, FormRenderTest001, TestSize.Level1)
      * @tc.steps: step1. create formRenderGroup and prepare want
      * @tc.expected: step1. formRenderGroup is created successfully
      */
-    std::weak_ptr<OHOS::AppExecFwk::EventHandler> emptyHandler;
+    std::weak_ptr<Keels::AppExecFwk::EventHandler> emptyHandler;
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, emptyHandler);
     EXPECT_TRUE(formRendererGroup);
     bool isEmpty = formRendererGroup->IsFormRequestsEmpty();
     EXPECT_TRUE(isEmpty);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_WIDTH_KEY, FORM_WIDTH);
     want.SetParam(FORM_HEIGHT_KEY, FORM_HEIGHT);
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, true);
     want.SetParam(FORM_RENDER_STATE, true);
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
 
     /**
      * @tc.steps: step2. call AddForm
@@ -109,7 +109,7 @@ HWTEST_F(FormRenderTest, FormRenderTest001, TestSize.Level1)
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), UpdateFormData(_)).WillOnce(Return());
 
     EXPECT_CALL(
-        *((MockUIContent*)(formRenderer->uiContent_.get())), PreInitializeForm(An<OHOS::Rosen::Window*>(), "", _))
+        *((MockUIContent*)(formRenderer->uiContent_.get())), PreInitializeForm(An<Keels::Rosen::Window*>(), "", _))
         .WillOnce(Return());
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), RunFormPage()).Times(Exactly(1));
 
@@ -126,7 +126,7 @@ HWTEST_F(FormRenderTest, FormRenderTest001, TestSize.Level1)
      * @tc.steps: step4. add another formRenderer
      * @tc.expected: step4. the formRenderer is created successfully and added to the formRendererGroup
      */
-    OHOS::AAFwk::Want want2;
+    Keels::AAFwk::Want want2;
     want2.SetParam(FORM_WIDTH_KEY, FORM_WIDTH);
     want2.SetParam(FORM_HEIGHT_KEY, FORM_HEIGHT);
     want2.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_2);
@@ -186,18 +186,18 @@ HWTEST_F(FormRenderTest, FormRenderTest002, TestSize.Level1)
      * @tc.expected: step1. formRenderGroup is created successfully and the formRenderer is added to the
      * formRendererGroup
      */
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest002");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest002");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     ;
@@ -210,7 +210,7 @@ HWTEST_F(FormRenderTest, FormRenderTest002, TestSize.Level1)
      */
     std::string onSurfaceCreateKey;
     auto onSurfaceCreate = [&onSurfaceCreateKey](const std::shared_ptr<Rosen::RSSurfaceNode>& /* surfaceNode */,
-                               const OHOS::AppExecFwk::FormJsInfo& /* info */,
+                               const Keels::AppExecFwk::FormJsInfo& /* info */,
                                const AAFwk::Want& /* want */) { onSurfaceCreateKey = CHECK_KEY; };
     renderDelegate->SetSurfaceCreateEventHandler(std::move(onSurfaceCreate));
 
@@ -239,7 +239,7 @@ HWTEST_F(FormRenderTest, FormRenderTest002, TestSize.Level1)
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), UpdateFormData(_)).WillOnce(Return());
 
     EXPECT_CALL(
-        *((MockUIContent*)(formRenderer->uiContent_.get())), PreInitializeForm(An<OHOS::Rosen::Window*>(), "", _))
+        *((MockUIContent*)(formRenderer->uiContent_.get())), PreInitializeForm(An<Keels::Rosen::Window*>(), "", _))
         .WillOnce(Return());
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), RunFormPage()).Times(Exactly(1));
 
@@ -247,7 +247,7 @@ HWTEST_F(FormRenderTest, FormRenderTest002, TestSize.Level1)
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), SetErrorEventHandler(_)).WillOnce(Return());
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), GetFormRootNode())
         .WillOnce(Return(rsNode))
         .WillOnce(Return(rsNode))
@@ -293,7 +293,7 @@ HWTEST_F(FormRenderTest, FormRenderTest002, TestSize.Level1)
      * @tc.steps: step6. Test pointer event
      * @tc.expected: step4. uiContent.ProcessPointerEvent has been called
      */
-    std::shared_ptr<OHOS::MMI::PointerEvent> event;
+    std::shared_ptr<Keels::MMI::PointerEvent> event;
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), ProcessPointerEvent(event)).WillOnce(Return(true));
     SerializedGesture serializedGesture;
     formRendererDispatcher->DispatchPointerEvent(event, serializedGesture);
@@ -418,18 +418,18 @@ HWTEST_F(FormRenderTest, FormRenderTest008, TestSize.Level1)
  */
 HWTEST_F(FormRenderTest, FormRenderTest010, TestSize.Level1)
 {
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest010");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest010");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     ;
@@ -449,18 +449,18 @@ HWTEST_F(FormRenderTest, FormRenderTest010, TestSize.Level1)
  */
 HWTEST_F(FormRenderTest, FormRenderTest011, TestSize.Level1)
 {
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest011");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest011");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     EXPECT_TRUE(formRenderer);
@@ -480,18 +480,18 @@ HWTEST_F(FormRenderTest, FormRenderTest011, TestSize.Level1)
  */
 HWTEST_F(FormRenderTest, FormRenderTest012, TestSize.Level1)
 {
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest012");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest012");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     EXPECT_TRUE(formRenderer);
@@ -507,18 +507,18 @@ HWTEST_F(FormRenderTest, FormRenderTest012, TestSize.Level1)
  */
 HWTEST_F(FormRenderTest, FormRenderTest013, TestSize.Level1)
 {
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest013");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest013");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     EXPECT_TRUE(formRenderer);
@@ -534,18 +534,18 @@ HWTEST_F(FormRenderTest, FormRenderTest013, TestSize.Level1)
  */
 HWTEST_F(FormRenderTest, FormRenderTest014, TestSize.Level1)
 {
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest014");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest014");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     EXPECT_TRUE(formRenderer);
@@ -564,18 +564,18 @@ HWTEST_F(FormRenderTest, FormRenderTest014, TestSize.Level1)
  */
 HWTEST_F(FormRenderTest, FormRenderTest015, TestSize.Level1)
 {
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest015");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest015");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     EXPECT_TRUE(formRenderer);
@@ -596,18 +596,18 @@ HWTEST_F(FormRenderTest, FormRenderTest015, TestSize.Level1)
  */
 HWTEST_F(FormRenderTest, FormRenderTest016, TestSize.Level1)
 {
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest016");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest016");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     EXPECT_TRUE(formRenderer);
@@ -625,18 +625,18 @@ HWTEST_F(FormRenderTest, FormRenderTest016, TestSize.Level1)
  */
 HWTEST_F(FormRenderTest, FormRenderTest017, TestSize.Level1)
 {
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest017");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest017");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     EXPECT_TRUE(formRenderer);
@@ -654,18 +654,18 @@ HWTEST_F(FormRenderTest, FormRenderTest017, TestSize.Level1)
  */
 HWTEST_F(FormRenderTest, FormRenderTest018, TestSize.Level1)
 {
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest018");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest018");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     EXPECT_TRUE(formRenderer);
@@ -685,18 +685,18 @@ HWTEST_F(FormRenderTest, FormRenderTest018, TestSize.Level1)
  */
 HWTEST_F(FormRenderTest, FormRenderTest019, TestSize.Level1)
 {
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest019");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest019");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     EXPECT_TRUE(formRenderer);
@@ -713,18 +713,18 @@ HWTEST_F(FormRenderTest, FormRenderTest019, TestSize.Level1)
  */
 HWTEST_F(FormRenderTest, FormRenderTest020, TestSize.Level1)
 {
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest020");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest020");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     EXPECT_TRUE(formRenderer);
@@ -732,7 +732,7 @@ HWTEST_F(FormRenderTest, FormRenderTest020, TestSize.Level1)
     EXPECT_TRUE(formRenderer->uiContent_);
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), GetFormRootNode()).WillOnce(Return(rsNode));
     formRenderer->AttachUIContent(want, formJsInfo);
 }
@@ -744,18 +744,18 @@ HWTEST_F(FormRenderTest, FormRenderTest020, TestSize.Level1)
  */
 HWTEST_F(FormRenderTest, FormRenderTest021, TestSize.Level1)
 {
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest021");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest021");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     EXPECT_TRUE(formRenderer);
@@ -767,7 +767,7 @@ HWTEST_F(FormRenderTest, FormRenderTest021, TestSize.Level1)
     formRenderer->OnSurfaceReuse(formJsInfo);
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), GetFormRootNode())
         .Times(Exactly(2))
         .WillOnce(Return(rsNode));
@@ -781,18 +781,18 @@ HWTEST_F(FormRenderTest, FormRenderTest021, TestSize.Level1)
  */
 HWTEST_F(FormRenderTest, FormRenderTest022, TestSize.Level1)
 {
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("formRenderTest022");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("formRenderTest022");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto formRendererGroup = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(formRendererGroup);
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetParam(FORM_RENDERER_COMP_ID, FORM_COMPONENT_ID_1);
     want.SetParam(FORM_RENDERER_ALLOW_UPDATE, false);
     want.SetParam(FORM_RENDER_STATE, true);
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
     auto formRenderer = formRendererGroup->formRenderer_;
     EXPECT_TRUE(formRenderer);
@@ -802,11 +802,11 @@ HWTEST_F(FormRenderTest, FormRenderTest022, TestSize.Level1)
     formRenderer->OnSurfaceDetach();
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), GetFormRootNode())
         .Times(Exactly(2))
         .WillOnce(Return(rsNode));
     formRenderer->OnSurfaceDetach();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

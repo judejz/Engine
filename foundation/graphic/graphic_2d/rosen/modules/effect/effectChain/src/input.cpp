@@ -15,7 +15,7 @@
 
 #include "input.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void Input::DoProcess(ProcessData& data)
 {
@@ -31,11 +31,11 @@ void Input::DoProcess(ProcessData& data)
 void Input::DecodeFromFile(ProcessData& data)
 {
     uint32_t errorCode = 0;
-    OHOS::Media::SourceOptions sourceOpts;
+    Keels::Media::SourceOptions sourceOpts;
     sourceOpts.formatHint = format_;
-    std::unique_ptr<OHOS::Media::ImageSource> imageSource =
-        OHOS::Media::ImageSource::CreateImageSource(srcImagePath_, sourceOpts, errorCode);
-    OHOS::Media::DecodeOptions decodeOpts;
+    std::unique_ptr<Keels::Media::ImageSource> imageSource =
+        Keels::Media::ImageSource::CreateImageSource(srcImagePath_, sourceOpts, errorCode);
+    Keels::Media::DecodeOptions decodeOpts;
     if (imageSource == nullptr) {
         LOGD("Failed to create imageSource!");
         return;
@@ -99,7 +99,7 @@ void Input::SetValue(const std::string& key, std::shared_ptr<void> value, int si
             srcImagePath_ = *(srcImagePath.get());
             LOGD("The input source image path is %{public}s.", srcImagePath_.c_str());
         } else if (format_ == "pixelMap") {
-            pixelMap_ = std::static_pointer_cast<OHOS::Media::PixelMap>(value);
+            pixelMap_ = std::static_pointer_cast<Keels::Media::PixelMap>(value);
         } else if (format_ == "buffer") {
             buffer_ = std::static_pointer_cast<uint8_t>(value);
         }
@@ -112,4 +112,4 @@ void Input::SetValue(const std::string& key, std::shared_ptr<void> value, int si
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

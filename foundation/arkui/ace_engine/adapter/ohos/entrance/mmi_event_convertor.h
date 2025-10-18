@@ -30,7 +30,7 @@
 #include "core/event/touch_event.h"
 #include "core/event/pointer_event.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 const std::unordered_map<SourceType, int32_t> SOURCE_TYPE_MAP = {
     { SourceType::TOUCH, MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN },
@@ -55,13 +55,13 @@ template<typename E>
 void GetEventDevice(int32_t sourceType, E& event)
 {
     switch (sourceType) {
-        case OHOS::MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN:
+        case Keels::MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN:
             event.sourceType = SourceType::TOUCH;
             break;
-        case OHOS::MMI::PointerEvent::SOURCE_TYPE_TOUCHPAD:
+        case Keels::MMI::PointerEvent::SOURCE_TYPE_TOUCHPAD:
             event.sourceType = SourceType::TOUCH_PAD;
             break;
-        case OHOS::MMI::PointerEvent::SOURCE_TYPE_MOUSE:
+        case Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE:
             event.sourceType = SourceType::MOUSE;
             break;
         default:
@@ -93,6 +93,6 @@ void LogPointInfo(const std::shared_ptr<MMI::PointerEvent>& pointerEvent, int32_
 
 void UpdatePointerAction(std::shared_ptr<MMI::PointerEvent>& pointerEvent, const PointerAction action);
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_MMI_EVENT_CONVERTOR_H

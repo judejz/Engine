@@ -15,7 +15,7 @@
 
 #include "benchmark_config.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum BenchMarkName BenchmarkConfig::benchMarkType_ = BenchMarkName::LASTNAME;
 
@@ -35,4 +35,4 @@ void BenchmarkConfig::SetBenchMarkType(const std::string& type)
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

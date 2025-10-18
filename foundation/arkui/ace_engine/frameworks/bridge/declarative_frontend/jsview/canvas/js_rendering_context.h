@@ -22,7 +22,7 @@
 #include "bridge/declarative_frontend/jsview/canvas/js_rendering_context_settings.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSRenderingContext : public JSCanvasRenderer {
 public:
@@ -48,6 +48,6 @@ private:
     bool isImageAnalyzing_ = false;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORK_JAVASCRIPT_BRIDGE_JS_VIEW_JS_RENDERING_CONTEXT_H

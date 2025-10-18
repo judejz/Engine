@@ -22,7 +22,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 
-// using namespace OHOS::Ace;
+// using namespace Keels::Ace;
 
 extern "C" {
 typedef struct CJMeasureContextToC {

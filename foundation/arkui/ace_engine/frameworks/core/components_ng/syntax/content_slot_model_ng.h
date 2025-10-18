@@ -18,9 +18,9 @@
 
 #include "core/components_ng/syntax/node_content.h"
 
-namespace OHOS::Ace::NG::ContentSlotModel {
+namespace Keels::Ace::NG::ContentSlotModel {
 
 void Create(NodeContent* content);
 
-} // namespace OHOS::Ace::NG::ContentSlotModel
+} // namespace Keels::Ace::NG::ContentSlotModel
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_CONTENT_SLOT_MODEL_NG_H

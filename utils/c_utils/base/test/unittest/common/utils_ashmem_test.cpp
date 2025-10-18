@@ -29,7 +29,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 const int MAX_PARCEL_SIZE = 1000;
 char g_data[MAX_PARCEL_SIZE];
@@ -37,11 +37,11 @@ const int32_t MEMORY_SIZE = 1024;
 const std::string MEMORY_CONTENT = "HelloWorld2020\0";
 const std::string MEMORY_NAME = "Test SharedMemory\0";
 static constexpr HiviewDFX::HiLogLabel label = { LOG_CORE, 0xD003D00, "UtilsAshmemTest" };
-#define UTILS_LOGF(...) (void)OHOS::HiviewDFX::HiLog::Fatal(label, __VA_ARGS__)
-#define UTILS_LOGE(...) (void)OHOS::HiviewDFX::HiLog::Error(label, __VA_ARGS__)
-#define UTILS_LOGW(...) (void)OHOS::HiviewDFX::HiLog::Warn(label, __VA_ARGS__)
-#define UTILS_LOGI(...) (void)OHOS::HiviewDFX::HiLog::Info(label, __VA_ARGS__)
-#define UTILS_LOGD(...) (void)OHOS::HiviewDFX::HiLog::Debug(label, __VA_ARGS__)
+#define UTILS_LOGF(...) (void)Keels::HiviewDFX::HiLog::Fatal(label, __VA_ARGS__)
+#define UTILS_LOGE(...) (void)Keels::HiviewDFX::HiLog::Error(label, __VA_ARGS__)
+#define UTILS_LOGW(...) (void)Keels::HiviewDFX::HiLog::Warn(label, __VA_ARGS__)
+#define UTILS_LOGI(...) (void)Keels::HiviewDFX::HiLog::Info(label, __VA_ARGS__)
+#define UTILS_LOGD(...) (void)Keels::HiviewDFX::HiLog::Debug(label, __VA_ARGS__)
 
 class UtilsAshmemTest : public testing::Test {
 public:
@@ -369,4 +369,4 @@ HWTEST_F(UtilsAshmemTest, test_ashmem_InvalidOperation_006, TestSize.Level0)
     EXPECT_FALSE(ret);
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

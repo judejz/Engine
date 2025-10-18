@@ -21,7 +21,7 @@
 typedef struct napi_value__* napi_value;
 typedef struct napi_env__* napi_env;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 #ifndef ACE_EXPORT
 #define ACE_EXPORT __attribute__((visibility("default")))
 #endif
@@ -91,5 +91,5 @@ public:
     virtual XComponentControllerErrorCode ResetExtController(
         std::shared_ptr<XComponentController> xcomponentController) = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_XCOMPONENT_CONTROLLER_INTERFACE_H

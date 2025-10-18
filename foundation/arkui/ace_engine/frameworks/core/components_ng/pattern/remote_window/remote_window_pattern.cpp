@@ -20,7 +20,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void RemoteWindowPattern::OnAttachToFrameNode()
 {
@@ -30,4 +30,4 @@ void RemoteWindowPattern::OnAttachToFrameNode()
     host->GetLayoutProperty()->UpdateAlignment(Alignment::TOP_LEFT);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

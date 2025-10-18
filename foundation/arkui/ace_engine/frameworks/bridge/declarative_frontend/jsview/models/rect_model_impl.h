@@ -18,9 +18,9 @@
 
 #include "core/components_ng/pattern/shape/rect_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class RectModelImpl : public OHOS::Ace::RectModel {
+class RectModelImpl : public Keels::Ace::RectModel {
 public:
     void Create() override;
     void SetRadiusWidth(const Dimension& value) override;
@@ -31,5 +31,5 @@ public:
     {}
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_RECT_MODEL_IMPL_H

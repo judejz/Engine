@@ -17,7 +17,7 @@
 
 #include "resource_manager_test_common.h"
 #include "theme_pack_manager.h"
-using namespace OHOS::Global::Resource;
+using namespace Keels::Global::Resource;
 using namespace testing::ext;
 namespace {
 class ThemeManagerTest : public testing::Test {

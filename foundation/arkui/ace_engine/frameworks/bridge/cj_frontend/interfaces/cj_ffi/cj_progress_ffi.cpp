@@ -19,9 +19,9 @@
 #include "core/components_ng/pattern/progress/progress_model_ng.h"
 #endif
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::NG;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::NG;
+using namespace Keels::Ace::Framework;
 
 #ifdef PROGRESS_COMPONENTS_SUPPORTED
 namespace {
@@ -137,7 +137,7 @@ void FfiOHOSAceFrameworkProgressSetCapsuleStyle(CapsuleStyle capsuleStyle, const
 {
     CalcDimension borderWidth(capsuleStyle.borderWidthValue, static_cast<DimensionUnit>(capsuleStyle.borderWidthUnit));
     ProgressModel::GetInstance()->SetBorderWidth(borderWidth);
-    ProgressModel::GetInstance()->SetBorderColor(static_cast<const OHOS::Ace::Color>(capsuleStyle.borderColor));
+    ProgressModel::GetInstance()->SetBorderColor(static_cast<const Keels::Ace::Color>(capsuleStyle.borderColor));
     ProgressModel::GetInstance()->SetSweepingEffect(capsuleStyle.enableScanEffect);
     ProgressModel::GetInstance()->SetShowText(capsuleStyle.showDefaultPercentage);
     capsuleStyle.content == NULL ? ProgressModel::GetInstance()->SetText(std::nullopt)
@@ -147,7 +147,7 @@ void FfiOHOSAceFrameworkProgressSetCapsuleStyle(CapsuleStyle capsuleStyle, const
     ProgressModel::GetInstance()->SetFontSize(fontSize);
     ProgressModel::GetInstance()->SetFontWeight(static_cast<FontWeight>(capsuleStyle.fontWeight));
     ProgressModel::GetInstance()->SetFontFamily(ConvertStrToFontFamilies(family));
-    ProgressModel::GetInstance()->SetItalicFontStyle(static_cast<OHOS::Ace::FontStyle>(capsuleStyle.fontStyle));
+    ProgressModel::GetInstance()->SetItalicFontStyle(static_cast<Keels::Ace::FontStyle>(capsuleStyle.fontStyle));
     ProgressModel::GetInstance()->SetSmoothEffect(capsuleStyle.enableSmoothEffect);
 }
 

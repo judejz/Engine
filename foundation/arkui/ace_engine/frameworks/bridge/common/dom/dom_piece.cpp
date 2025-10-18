@@ -17,7 +17,7 @@
 
 #include "core/components/declaration/piece/piece_declaration.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMPiece::DOMPiece(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -63,4 +63,4 @@ RefPtr<Component> DOMPiece::GetSpecializedComponent()
     return pieceChild_;
 }
 
-}; // namespace OHOS::Ace::Framework
+}; // namespace Keels::Ace::Framework

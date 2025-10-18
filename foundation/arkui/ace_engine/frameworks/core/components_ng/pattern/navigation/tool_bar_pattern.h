@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/navigation/tool_bar_layout_algorithm.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class NavToolbarPattern : public LinearLayoutPattern {
     DECLARE_ACE_TYPE(NavToolbarPattern, LinearLayoutPattern);
 
@@ -77,6 +77,6 @@ private:
     RefPtr<FrameNode> dialogNode_;
     std::optional<int32_t> moveIndex_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_TOOL_BAR_PATTERN_H

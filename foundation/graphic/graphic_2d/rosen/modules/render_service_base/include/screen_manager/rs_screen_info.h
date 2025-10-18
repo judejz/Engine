@@ -23,7 +23,7 @@
 #include "screen_types.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 enum class ScreenState : uint8_t {
     HDI_OUTPUT_ENABLE,
     SOFTWARE_OUTPUT_ENABLE,
@@ -90,5 +90,5 @@ struct ScreenInfo {
         return ret;
     }
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // RENDER_SERVICE_BASE_SCREEN_MANAGER_RS_SCREEN_INFO_H

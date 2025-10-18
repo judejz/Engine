@@ -21,7 +21,7 @@
 #include <fstream>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 enum SeekPos { BEGIN, CURRENT, END };
 
@@ -169,5 +169,5 @@ private:
     virtual void Close() = 0;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_METADATA_STREAM_H

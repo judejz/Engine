@@ -20,7 +20,7 @@
 #include "event_handler_utils.h"
 #include "hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace {
 const int32_t HOURS_PER_DAY = 24;
@@ -88,4 +88,4 @@ void NoneIoWaiter::SetFileDescriptorEventCallback(const IoWaiter::FileDescriptor
     HILOG_WARN("SetFileDescriptorEventCallback: Function is not supported !!!");
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

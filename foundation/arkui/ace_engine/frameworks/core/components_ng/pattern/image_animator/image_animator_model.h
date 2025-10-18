@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components/declaration/image/image_animator_declaration.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT ImageAnimatorModel {
 public:
     static ImageAnimatorModel* GetInstance();
@@ -46,6 +46,6 @@ private:
     static std::unique_ptr<ImageAnimatorModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_IMAGE_ANIMATOR_IMAGE_ANIMATOR_MODEL_H

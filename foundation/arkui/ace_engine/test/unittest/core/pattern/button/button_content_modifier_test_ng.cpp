@@ -48,7 +48,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float BUTTON_WIDTH = 200.0f;
 constexpr float BUTTON_HEIGHT = 100.0f;
@@ -1947,4 +1947,4 @@ HWTEST_F(ButtonContentModifierTestNg, ButtonContentModifierTest039, TestSize.Lev
     buttonPattern->BuildContentModifierNode();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

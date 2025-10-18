@@ -21,7 +21,7 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/event/ace_event_handler.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void SpanModelImpl::Create(const std::string& content)
 {
     auto spanComponent = AceType::MakeRefPtr<TextSpanComponent>(content);
@@ -182,4 +182,4 @@ void SpanModelImpl::SetOnClick(std::function<void(BaseEventInfo*)>&& click)
 
 void SpanModelImpl::SetLineHeight(const Dimension& value) {}
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

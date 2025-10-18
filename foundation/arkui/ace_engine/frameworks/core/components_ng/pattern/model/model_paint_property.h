@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/model/model_property.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ModelPaintProperty : public PaintProperty {
     DECLARE_ACE_TYPE(ModelPaintProperty, PaintProperty)
@@ -230,6 +230,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ModelPaintProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_PAINT_PROPERTY_H

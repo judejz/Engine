@@ -17,7 +17,7 @@
 
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMSvgTextPath::DOMSvgTextPath(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
 
@@ -55,4 +55,4 @@ void DOMSvgTextPath::PrepareSpecializedComponent()
     textPathComponent_->SetDeclaration(declaration);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

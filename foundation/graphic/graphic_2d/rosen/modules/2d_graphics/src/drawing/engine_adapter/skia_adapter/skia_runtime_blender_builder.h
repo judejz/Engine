@@ -20,7 +20,7 @@
 
 #include "impl_interface/runtime_blender_builder_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaRuntimeBlenderBuilder : public RuntimeBlenderBuilderImpl {
@@ -45,5 +45,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

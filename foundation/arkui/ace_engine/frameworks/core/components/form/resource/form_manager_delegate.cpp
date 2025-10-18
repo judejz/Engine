@@ -41,7 +41,7 @@
 #include "core/components/form/resource/form_utils.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr char FORM_EVENT_ON_ACQUIRE_FORM[] = "onAcquireForm";
 constexpr char FORM_EVENT_ON_UPDATE_FORM[] = "onUpdateForm";
@@ -122,24 +122,24 @@ void FormManagerDelegate::AddForm(const WeakPtr<PipelineBase>& context, const Re
         ResetForm();
     }
 
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     wantCache_.SetElementName(info.bundleName, info.abilityName);
 
     if (info.wantWrap) {
         info.wantWrap->SetWantParamsFromWantWrap(reinterpret_cast<void*>(&wantCache_));
     }
 
-    wantCache_.SetParam(OHOS::AppExecFwk::Constants::PARAM_FORM_IDENTITY_KEY, info.id);
-    wantCache_.SetParam(OHOS::AppExecFwk::Constants::PARAM_MODULE_NAME_KEY, info.moduleName);
-    wantCache_.SetParam(OHOS::AppExecFwk::Constants::PARAM_FORM_NAME_KEY, info.cardName);
-    wantCache_.SetParam(OHOS::AppExecFwk::Constants::PARAM_FORM_TEMPORARY_KEY, info.temporary);
+    wantCache_.SetParam(Keels::AppExecFwk::Constants::PARAM_FORM_IDENTITY_KEY, info.id);
+    wantCache_.SetParam(Keels::AppExecFwk::Constants::PARAM_MODULE_NAME_KEY, info.moduleName);
+    wantCache_.SetParam(Keels::AppExecFwk::Constants::PARAM_FORM_NAME_KEY, info.cardName);
+    wantCache_.SetParam(Keels::AppExecFwk::Constants::PARAM_FORM_TEMPORARY_KEY, info.temporary);
     wantCache_.SetParam(
-        OHOS::AppExecFwk::Constants::ACQUIRE_TYPE, OHOS::AppExecFwk::Constants::ACQUIRE_TYPE_CREATE_FORM);
-    wantCache_.SetParam(OHOS::AppExecFwk::Constants::PARAM_FORM_WIDTH_KEY, info.width.Value());
-    wantCache_.SetParam(OHOS::AppExecFwk::Constants::PARAM_FORM_HEIGHT_KEY, info.height.Value());
-    wantCache_.SetParam(OHOS::AppExecFwk::Constants::FORM_COMP_ID, std::to_string(info.index));
-    wantCache_.SetParam(OHOS::AppExecFwk::Constants::PARAM_FORM_BORDER_WIDTH_KEY, info.borderWidth);
-    wantCache_.SetParam(OHOS::AppExecFwk::Constants::PARAM_FORM_OBSCURED_KEY, info.obscuredMode);
+        Keels::AppExecFwk::Constants::ACQUIRE_TYPE, Keels::AppExecFwk::Constants::ACQUIRE_TYPE_CREATE_FORM);
+    wantCache_.SetParam(Keels::AppExecFwk::Constants::PARAM_FORM_WIDTH_KEY, info.width.Value());
+    wantCache_.SetParam(Keels::AppExecFwk::Constants::PARAM_FORM_HEIGHT_KEY, info.height.Value());
+    wantCache_.SetParam(Keels::AppExecFwk::Constants::FORM_COMP_ID, std::to_string(info.index));
+    wantCache_.SetParam(Keels::AppExecFwk::Constants::PARAM_FORM_BORDER_WIDTH_KEY, info.borderWidth);
+    wantCache_.SetParam(Keels::AppExecFwk::Constants::PARAM_FORM_OBSCURED_KEY, info.obscuredMode);
     auto pipelineContext = context_.Upgrade();
     if (pipelineContext) {
         auto density = pipelineContext->GetDensity();
@@ -147,9 +147,9 @@ void FormManagerDelegate::AddForm(const WeakPtr<PipelineBase>& context, const Re
         wantCache_.SetParam("ohos.extra.param.key.form_density", density);
     }
     if (info.dimension != -1) {
-        wantCache_.SetParam(OHOS::AppExecFwk::Constants::PARAM_FORM_DIMENSION_KEY, info.dimension);
+        wantCache_.SetParam(Keels::AppExecFwk::Constants::PARAM_FORM_DIMENSION_KEY, info.dimension);
     }
-    wantCache_.SetParam(OHOS::AppExecFwk::Constants::PARAM_FORM_RENDERINGMODE_KEY, info.renderingMode);
+    wantCache_.SetParam(Keels::AppExecFwk::Constants::PARAM_FORM_RENDERINGMODE_KEY, info.renderingMode);
 
     if (formInfo.uiSyntax == AppExecFwk::FormType::ETS) {
         CHECK_NULL_VOID(renderDelegate_);
@@ -157,12 +157,12 @@ void FormManagerDelegate::AddForm(const WeakPtr<PipelineBase>& context, const Re
         wantCache_.SetParam(ALLOW_UPDATE, info.allowUpdate);
         wantCache_.SetParam(IS_DYNAMIC, formInfo.isDynamic);
     }
-    wantCache_.SetParam(OHOS::AppExecFwk::Constants::PARAM_FONT_FOLLOW_SYSTEM_KEY, formInfo.fontScaleFollowSystem);
+    wantCache_.SetParam(Keels::AppExecFwk::Constants::PARAM_FONT_FOLLOW_SYSTEM_KEY, formInfo.fontScaleFollowSystem);
 
-    auto clientInstance = OHOS::AppExecFwk::FormHostClient::GetInstance();
-    auto ret = OHOS::AppExecFwk::FormMgr::GetInstance().AddForm(info.id, wantCache_, clientInstance, formJsInfo);
+    auto clientInstance = Keels::AppExecFwk::FormHostClient::GetInstance();
+    auto ret = Keels::AppExecFwk::FormMgr::GetInstance().AddForm(info.id, wantCache_, clientInstance, formJsInfo);
     if (ret != 0) {
-        auto errorMsg = OHOS::AppExecFwk::FormMgr::GetInstance().GetErrorMessage(ret);
+        auto errorMsg = Keels::AppExecFwk::FormMgr::GetInstance().GetErrorMessage(ret);
         OnFormError(std::to_string(ret), errorMsg);
         return;
     }
@@ -209,12 +209,12 @@ void FormManagerDelegate::OnSurfaceCreate(const AppExecFwk::FormJsInfo& formInfo
     }
 
     bool needHandleCachedClick =
-        want.GetBoolParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false);
+        want.GetBoolParam(Keels::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false);
     bool isRecover = recycleStatus_ != RecycleStatus::RECOVERED || needHandleCachedClick;
     AAFwk::Want newWant;
-    newWant.SetParam(OHOS::AppExecFwk::Constants::FORM_IS_DYNAMIC, formInfo.isDynamic);
-    newWant.SetParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM, isRecover);
-    newWant.SetParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, needHandleCachedClick);
+    newWant.SetParam(Keels::AppExecFwk::Constants::FORM_IS_DYNAMIC, formInfo.isDynamic);
+    newWant.SetParam(Keels::AppExecFwk::Constants::FORM_IS_RECOVER_FORM, isRecover);
+    newWant.SetParam(Keels::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, needHandleCachedClick);
 
     onFormSurfaceNodeCallback_(rsSurfaceNode, newWant);
 
@@ -481,7 +481,7 @@ bool FormManagerDelegate::ParseAction(const std::string& action, const std::stri
     if (type == "message") {
         params->Put("params", params);
         params->Put("action", type.c_str());
-        want.SetParam(OHOS::AppExecFwk::Constants::PARAM_MESSAGE_KEY, params->ToString());
+        want.SetParam(Keels::AppExecFwk::Constants::PARAM_MESSAGE_KEY, params->ToString());
         return true;
     }
 
@@ -532,7 +532,7 @@ void FormManagerDelegate::RegisterRenderDelegateEvent()
     CHECK_NULL_VOID(renderDelegate_);
     auto&& surfaceCreateEventHandler = [weak = WeakClaim(this)](
                                            const std::shared_ptr<Rosen::RSSurfaceNode>& surfaceNode,
-                                           const OHOS::AppExecFwk::FormJsInfo& formInfo, const AAFwk::Want& want) {
+                                           const Keels::AppExecFwk::FormJsInfo& formInfo, const AAFwk::Want& want) {
         auto formManagerDelegate = weak.Upgrade();
         CHECK_NULL_VOID(formManagerDelegate);
         formManagerDelegate->OnSurfaceCreate(formInfo, surfaceNode, want);
@@ -631,8 +631,8 @@ void FormManagerDelegate::OnActionEvent(const std::string& action)
         TAG_LOGE(AceLogTag::ACE_FORM, "action parse failed, detail action:%{public}s", action.c_str());
         return;
     }
-    want.SetParam(OHOS::AppExecFwk::Constants::PARAM_FORM_IDENTITY_KEY, (int64_t)runningCardId_);
-    if (AppExecFwk::FormMgr::GetRecoverStatus() == OHOS::AppExecFwk::Constants::IN_RECOVERING) {
+    want.SetParam(Keels::AppExecFwk::Constants::PARAM_FORM_IDENTITY_KEY, (int64_t)runningCardId_);
+    if (AppExecFwk::FormMgr::GetRecoverStatus() == Keels::AppExecFwk::Constants::IN_RECOVERING) {
         return;
     }
 
@@ -671,8 +671,8 @@ void FormManagerDelegate::DispatchPointerEvent(
 
             std::vector<int64_t> formIds = { runningCardId_ };
             AAFwk::Want want;
-            want.SetParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, true);
-            OHOS::AppExecFwk::FormMgr::GetInstance().RecoverForms(formIds, want);
+            want.SetParam(Keels::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, true);
+            Keels::AppExecFwk::FormMgr::GetInstance().RecoverForms(formIds, want);
         } else if (recycleStatus_ == RecycleStatus::RECOVERING) {
             TAG_LOGI(AceLogTag::ACE_FORM, "form is recovering, cache pointer event, action=%{public}d",
                 pointerEvent->GetPointerAction());
@@ -683,17 +683,17 @@ void FormManagerDelegate::DispatchPointerEvent(
         return;
     }
 
-    if (pointerEvent->GetPointerAction() == OHOS::MMI::PointerEvent::POINTER_ACTION_DOWN) {
+    if (pointerEvent->GetPointerAction() == Keels::MMI::PointerEvent::POINTER_ACTION_DOWN) {
         TAG_LOGI(AceLogTag::ACE_FORM, "dispatch down event to renderer");
     }
-    auto disablePanGesture = wantCache_.GetBoolParam(OHOS::AppExecFwk::Constants::FORM_DISABLE_GESTURE_KEY, false);
+    auto disablePanGesture = wantCache_.GetBoolParam(Keels::AppExecFwk::Constants::FORM_DISABLE_GESTURE_KEY, false);
     if (!disablePanGesture) {
         formRendererDispatcher_->DispatchPointerEvent(pointerEvent, serializedGesture);
         return;
     }
 
     // pan gesture disabled, not dispatch move event, not concat serialized gesture
-    if (pointerEvent->GetPointerAction() == OHOS::MMI::PointerEvent::POINTER_ACTION_MOVE) {
+    if (pointerEvent->GetPointerAction() == Keels::MMI::PointerEvent::POINTER_ACTION_MOVE) {
         return;
     }
     TAG_LOGI(AceLogTag::ACE_FORM, "form pan gesture disabled, dispatch event action=%{public}d",
@@ -791,7 +791,7 @@ void FormManagerDelegate::OnFormError(const std::string& code, const std::string
 {
     int32_t externalErrorCode = 0;
     std::string errorMsg;
-    OHOS::AppExecFwk::FormMgr::GetInstance().GetExternalError(std::stoi(code), externalErrorCode, errorMsg);
+    Keels::AppExecFwk::FormMgr::GetInstance().GetExternalError(std::stoi(code), externalErrorCode, errorMsg);
     TAG_LOGI(AceLogTag::ACE_FORM,
         "OnFormError, code:%{public}s, msg:%{public}s, externalErrorCode:%{public}d, errorMsg: %{public}s",
         code.c_str(), msg.c_str(), externalErrorCode, errorMsg.c_str());
@@ -842,11 +842,11 @@ void FormManagerDelegate::ReAddForm()
         TAG_LOGW(AceLogTag::ACE_FORM, "Remove migrate form key.");
         wantCache_.RemoveParam(PARAM_FORM_MIGRATE_FORM_KEY);
     }
-    auto clientInstance = OHOS::AppExecFwk::FormHostClient::GetInstance();
+    auto clientInstance = Keels::AppExecFwk::FormHostClient::GetInstance();
     auto ret =
-        OHOS::AppExecFwk::FormMgr::GetInstance().AddForm(formJsInfo_.formId, wantCache_, clientInstance, formJsInfo_);
+        Keels::AppExecFwk::FormMgr::GetInstance().AddForm(formJsInfo_.formId, wantCache_, clientInstance, formJsInfo_);
     if (ret != 0) {
-        auto errorMsg = OHOS::AppExecFwk::FormMgr::GetInstance().GetErrorMessage(ret);
+        auto errorMsg = Keels::AppExecFwk::FormMgr::GetInstance().GetErrorMessage(ret);
         TAG_LOGW(AceLogTag::ACE_FORM, "Add form failed, ret:%{public}d detail:%{public}s", ret, errorMsg.c_str());
         OnFormError(std::to_string(ret), errorMsg);
         return;
@@ -887,7 +887,7 @@ void FormManagerDelegate::OnAccessibilityTransferHoverEvent(
 
 bool FormManagerDelegate::CheckFormBundleForbidden(const std::string& bundleName)
 {
-    return OHOS::AppExecFwk::FormMgr::GetInstance().IsFormBundleForbidden(bundleName);
+    return Keels::AppExecFwk::FormMgr::GetInstance().IsFormBundleForbidden(bundleName);
 }
 
 #ifdef OHOS_STANDARD_SYSTEM
@@ -908,10 +908,10 @@ void FormManagerDelegate::ReleaseForm()
     }
 
     if (!runningCompId_.empty()) {
-        OHOS::AppExecFwk::FormMgr::GetInstance().StopRenderingForm(runningCardId_, runningCompId_);
+        Keels::AppExecFwk::FormMgr::GetInstance().StopRenderingForm(runningCardId_, runningCompId_);
     }
 
-    auto clientInstance = OHOS::AppExecFwk::FormHostClient::GetInstance();
+    auto clientInstance = Keels::AppExecFwk::FormHostClient::GetInstance();
     clientInstance->RemoveForm(formCallbackClient_, runningCardId_);
 }
 
@@ -928,13 +928,13 @@ void FormManagerDelegate::ProcessFormUpdate(const AppExecFwk::FormJsInfo& formJs
             return;
         }
         hasCreated_ = true;
-        OHOS::Ace::FrontendType type = OHOS::Ace::FrontendType::JS_CARD;
+        Keels::Ace::FrontendType type = Keels::Ace::FrontendType::JS_CARD;
         if (formJsInfo.type == AppExecFwk::FormType::ETS) {
-            type = OHOS::Ace::FrontendType::ETS_CARD;
+            type = Keels::Ace::FrontendType::ETS_CARD;
         }
-        OHOS::Ace::FrontendType uiSyntax = OHOS::Ace::FrontendType::JS_CARD;
+        Keels::Ace::FrontendType uiSyntax = Keels::Ace::FrontendType::JS_CARD;
         if (formJsInfo.uiSyntax == AppExecFwk::FormType::ETS) {
-            uiSyntax = OHOS::Ace::FrontendType::ETS_CARD;
+            uiSyntax = Keels::Ace::FrontendType::ETS_CARD;
         }
         formJsInfo_ = formJsInfo;
         onFormAcquiredCallback_(runningCardId_, formJsInfo.jsFormCodePath, formJsInfo.formName, formJsInfo.formData,
@@ -959,7 +959,7 @@ void FormManagerDelegate::ReleaseRenderer()
         return;
     }
 
-    OHOS::AppExecFwk::FormMgr::GetInstance().ReleaseRenderer(runningCardId_, runningCompId_);
+    Keels::AppExecFwk::FormMgr::GetInstance().ReleaseRenderer(runningCardId_, runningCompId_);
     formRendererDispatcher_ = nullptr;
 }
 
@@ -974,8 +974,8 @@ void FormManagerDelegate::ProcessFormUninstall(const int64_t formId)
 void FormManagerDelegate::OnDeathReceived()
 {
     AppExecFwk::FormJsInfo formJsInfo;
-    OHOS::AppExecFwk::FormMgr::GetInstance().AddForm(
-        runningCardId_, wantCache_, OHOS::AppExecFwk::FormHostClient::GetInstance(), formJsInfo);
+    Keels::AppExecFwk::FormMgr::GetInstance().AddForm(
+        runningCardId_, wantCache_, Keels::AppExecFwk::FormHostClient::GetInstance(), formJsInfo);
 }
 
 void FormManagerDelegate::SetFormUtils(const std::shared_ptr<FormUtils>& formUtils)
@@ -990,8 +990,8 @@ bool FormManagerDelegate::GetFormInfo(const std::string& bundleName, const std::
 {
     std::string bundle(bundleName);
     std::string module(moduleName);
-    std::vector<OHOS::AppExecFwk::FormInfo> formInfos;
-    auto result = OHOS::AppExecFwk::FormMgr::GetInstance().GetFormsInfoByModule(bundle, module, formInfos);
+    std::vector<Keels::AppExecFwk::FormInfo> formInfos;
+    auto result = Keels::AppExecFwk::FormMgr::GetInstance().GetFormsInfoByModule(bundle, module, formInfos);
     if (result != 0) {
         LOGW("Query FormInfo failed.");
         return false;
@@ -1024,4 +1024,4 @@ void FormManagerDelegate::ProcessEnableForm(bool enable)
     HandleEnableFormCallback(enable);
 }
 #endif
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -45,7 +45,7 @@
 #include "core/components_ng/pattern/text/span_model_ng.h"
 #include "core/components_ng/pattern/text/text_model.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<SpanModel> SpanModel::instance_ = nullptr;
 std::mutex SpanModel::mutex_;
@@ -69,9 +69,9 @@ SpanModel* SpanModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
@@ -350,4 +350,4 @@ void JSSpan::Create(const JSCallbackInfo& info)
     SpanModel::GetInstance()->Create(label);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRecordingThreadTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -78,5 +78,5 @@ HWTEST_F(RSRecordingThreadTest, RecordingToFile001, TestSize.Level1)
     RSRecordingThread rsRecordingThread(renderContext);
     rsRecordingThread.RecordingToFile(list);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // ENABLE_RECORDING_DCL

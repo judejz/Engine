@@ -23,7 +23,7 @@
 #ifdef SUPPORT_GRAPHICS
 using icu::Locale;
 #endif
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 class ResConfigImpl : public ResConfig {
@@ -267,5 +267,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

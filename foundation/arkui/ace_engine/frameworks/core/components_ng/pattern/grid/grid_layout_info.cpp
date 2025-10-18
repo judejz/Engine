@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 int32_t GridLayoutInfo::GetItemIndexByPosition(int32_t position)
 {
     auto iter = positionItemIndexMap_.find(position);
@@ -998,4 +998,4 @@ void GridLayoutInfo::PrepareJumpToBottom()
     }
     scrollAlign_ = ScrollAlign::END;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

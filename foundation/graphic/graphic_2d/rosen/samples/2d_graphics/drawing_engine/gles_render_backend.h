@@ -34,7 +34,7 @@
 #include "draw/surface.h"
 #include "image/gpu_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class GLESRenderBackend : public IRenderBackend {
 public:
@@ -77,5 +77,5 @@ private:
     std::shared_ptr<Drawing::Surface> drSurface_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

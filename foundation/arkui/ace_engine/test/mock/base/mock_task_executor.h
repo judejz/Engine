@@ -21,7 +21,7 @@
 #include "base/thread/task_executor.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockTaskExecutor : public TaskExecutor {
 public:
     MockTaskExecutor() = default;
@@ -68,5 +68,5 @@ public:
 private:
     bool delayRun_ = false;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_NG_TEST_MOCK_MOCK_TASK_EXECUTOR_H

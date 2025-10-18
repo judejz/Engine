@@ -19,7 +19,7 @@
 
 #include "texgine_font_style_set.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 TexgineFontManager::TexgineFontManager() : fontMgr_(RSFontMgr::CreateDefaultFontMgr()) {}
@@ -84,4 +84,4 @@ std::shared_ptr<TexgineTypeface> TexgineFontManager::MatchFamilyStyle(
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

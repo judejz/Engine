@@ -16,7 +16,7 @@
 
 #include <algorithm>
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 namespace {
 size_t FindMatchingBrackets(const std::string& str, size_t leftIndex)
@@ -280,4 +280,4 @@ WantParams WantParamWrapper::ParseWantParamsWithBrackets(const std::string& str)
     return wantPaqrams;
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels

@@ -20,7 +20,7 @@
 #include "base/log/log.h"
 #include "core/common/storage/storage_proxy.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 
 static const char* const STORAGE_PLUGIN_CLASS_NAME = "ohos/ace/adapter/capability/storage/PersistentStorageBase";
@@ -223,4 +223,4 @@ void StorageJni::Delete(const std::string& key)
     }
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

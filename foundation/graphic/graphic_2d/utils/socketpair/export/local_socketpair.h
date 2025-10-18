@@ -20,7 +20,7 @@
 #include <refbase.h>
 #include "message_parcel.h"
 
-namespace OHOS {
+namespace Keels {
 class LocalSocketPair : public RefBase {
 public:
     LocalSocketPair();
@@ -55,6 +55,6 @@ private:
     int32_t sendFd_;
     int32_t receiveFd_;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // BS_LOCAL_SOCAKTPAIR_H

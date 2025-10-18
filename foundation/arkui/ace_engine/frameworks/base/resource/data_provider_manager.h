@@ -28,7 +28,7 @@
 #include "base/resource/data_ability_helper.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class DataProviderRes {
 public:
@@ -118,6 +118,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(DataProviderManagerStandard);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_FRAMEWORKS_BASE_RESOURCE_DATA_PROVIDER_MANAGER_H

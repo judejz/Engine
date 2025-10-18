@@ -19,7 +19,7 @@
 
 #include "ui/rs_surface_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSWindowAnimationTarget* RSWindowAnimationTarget::Unmarshalling(Parcel& parcel)
 {
@@ -90,4 +90,4 @@ bool RSWindowAnimationTarget::ReadFromParcel(Parcel& parcel)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 #include <queue>
 #include "sync_fence.h"
 
-namespace OHOS {
+namespace Keels {
 class SyncFenceTracker {
 public:
     explicit SyncFenceTracker(const std::string threadName);
@@ -42,8 +42,8 @@ private:
     const std::string threadName_;
     bool isGpuFence_ = false;
     bool isGpuEnable_ = false;
-    std::shared_ptr<OHOS::AppExecFwk::EventRunner> runner_ = nullptr;
-    std::shared_ptr<OHOS::AppExecFwk::EventHandler> handler_ = nullptr;
+    std::shared_ptr<Keels::AppExecFwk::EventRunner> runner_ = nullptr;
+    std::shared_ptr<Keels::AppExecFwk::EventHandler> handler_ = nullptr;
     std::atomic<uint32_t> fencesQueued_;
     std::atomic<uint32_t> fencesSignaled_;
     int32_t gpuSubhealthEventNum = 0;
@@ -57,5 +57,5 @@ private:
     inline void UpdateFrameQueue(int32_t startTime);
     int32_t GetFrameRate();
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // UTILS_INCLUDE_SYNC_FENCE_TRACKER_H

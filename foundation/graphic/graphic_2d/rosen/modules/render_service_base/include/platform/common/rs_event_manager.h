@@ -19,7 +19,7 @@
 #include <chrono>
 #include "rs_event_detector.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct RSEventState final {
     int eventIntervalMs = 60000; // the mini interval between two same event is 60000 ms
@@ -54,5 +54,5 @@ private:
     int updateThreshold_ = 200; // every 200 times, update param
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_BASE_COMMON_RS_EVENT_MANAGER_H

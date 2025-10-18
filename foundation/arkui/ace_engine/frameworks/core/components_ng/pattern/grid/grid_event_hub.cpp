@@ -25,7 +25,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 #if defined(PIXEL_MAP_SUPPORTED)
 constexpr int32_t CREATE_PIXELMAP_TIME = 80;
 #endif
@@ -166,7 +166,7 @@ void GridEventHub::HandleOnItemDragStart(const GestureEvent& info)
     CHECK_NULL_VOID(gridItem);
     draggedIndex_ = GetGridItemIndex(gridItem);
 
-    OHOS::Ace::ItemDragInfo itemDragInfo;
+    Keels::Ace::ItemDragInfo itemDragInfo;
     itemDragInfo.SetX(globalX);
     itemDragInfo.SetY(globalY);
     auto customNode = FireOnItemDragStart(itemDragInfo, draggedIndex_);
@@ -356,4 +356,4 @@ void GridEventHub::MoveItems(int32_t itemIndex, int32_t insertIndex) const
     AnimationUtils::Animate(
         option, [pattern, itemIndex, insertIndex]() { pattern->MoveItems(itemIndex, insertIndex); }, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

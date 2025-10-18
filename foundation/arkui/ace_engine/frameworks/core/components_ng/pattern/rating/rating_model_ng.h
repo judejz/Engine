@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/rating/rating_model.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RatingConfiguration : public CommonConfiguration {
 public:
     RatingConfiguration(int32_t starNum, bool isIndicator, double rating, double stepSize, bool enabled)
@@ -33,7 +33,7 @@ public:
     double stepSize_;
 };
 using RatingMakeCallback = std::function<RefPtr<FrameNode>(const RatingConfiguration& ratingConfiguration)>;
-class ACE_EXPORT RatingModelNG : public OHOS::Ace::RatingModel {
+class ACE_EXPORT RatingModelNG : public Keels::Ace::RatingModel {
 public:
     void Create(double rating = .0, bool indicator = false) override;
     void SetRatingScore(double value) override;
@@ -54,5 +54,5 @@ public:
     static void SetBuilderFunc(FrameNode* frameNode, NG::RatingMakeCallback&& jsMake);
     static void SetChangeValue(FrameNode* frameNode, double value);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RATING_RATING_MODEL_NG_H

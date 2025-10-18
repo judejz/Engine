@@ -21,7 +21,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/pattern/grid_col/grid_col_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t SIZE_ARRAY = 6;
 constexpr int COL_0 = 0;
 constexpr int COL_1 = 1;
@@ -30,7 +30,7 @@ constexpr int COL_3 = 3;
 constexpr int COL_4 = 4;
 constexpr int COL_5 = 5;
 
-void InheritGridContainerSize(const RefPtr<OHOS::Ace::V2::GridContainerSize>& gridContainerSize,
+void InheritGridContainerSize(const RefPtr<Keels::Ace::V2::GridContainerSize>& gridContainerSize,
     int32_t* containerSizeArray, int32_t size, int32_t defaultVal)
 {
     if (containerSizeArray[0] == -1) {
@@ -53,7 +53,7 @@ void SetSpan(ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto span = AceType::MakeRefPtr<OHOS::Ace::V2::GridContainerSize>(1);
+    auto span = AceType::MakeRefPtr<Keels::Ace::V2::GridContainerSize>(1);
     InheritGridContainerSize(span, containerSizeArray, size, 1);
     GridColModelNG::SetSpan(frameNode, span);
 }
@@ -62,7 +62,7 @@ void ResetSpan(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto span = AceType::MakeRefPtr<OHOS::Ace::V2::GridContainerSize>(1);
+    auto span = AceType::MakeRefPtr<Keels::Ace::V2::GridContainerSize>(1);
     int32_t containerSizeArray[SIZE_ARRAY] = { 1, 1, 1, 1, 1, 1 };
     InheritGridContainerSize(span, containerSizeArray, SIZE_ARRAY, 1);
     GridColModelNG::SetSpan(frameNode, span);
@@ -72,7 +72,7 @@ void SetGridColOffset(ArkUINodeHandle node, int32_t* containerSizeArray, int32_t
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto offset = AceType::MakeRefPtr<OHOS::Ace::V2::GridContainerSize>(0);
+    auto offset = AceType::MakeRefPtr<Keels::Ace::V2::GridContainerSize>(0);
     InheritGridContainerSize(offset, containerSizeArray, size, 0);
     GridColModelNG::SetOffset(frameNode, offset);
 }
@@ -81,7 +81,7 @@ void ResetGridColOffset(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto offset = AceType::MakeRefPtr<OHOS::Ace::V2::GridContainerSize>(0);
+    auto offset = AceType::MakeRefPtr<Keels::Ace::V2::GridContainerSize>(0);
     int32_t containerSizeArray[SIZE_ARRAY] = { 0 };
     InheritGridContainerSize(offset, containerSizeArray, SIZE_ARRAY, 0);
     GridColModelNG::SetOffset(frameNode, offset);
@@ -91,7 +91,7 @@ void SetOrder(ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto Order = AceType::MakeRefPtr<OHOS::Ace::V2::GridContainerSize>(0);
+    auto Order = AceType::MakeRefPtr<Keels::Ace::V2::GridContainerSize>(0);
     InheritGridContainerSize(Order, containerSizeArray, size, 0);
     GridColModelNG::SetOrder(frameNode, Order);
 }
@@ -100,7 +100,7 @@ void ResetOrder(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto Order = AceType::MakeRefPtr<OHOS::Ace::V2::GridContainerSize>(0);
+    auto Order = AceType::MakeRefPtr<Keels::Ace::V2::GridContainerSize>(0);
     int32_t containerSizeArray[SIZE_ARRAY] = { 0 };
     InheritGridContainerSize(Order, containerSizeArray, SIZE_ARRAY, 0);
     GridColModelNG::SetOrder(frameNode, Order);
@@ -133,4 +133,4 @@ const CJUIGridColModifier* GetCJUIGridColModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

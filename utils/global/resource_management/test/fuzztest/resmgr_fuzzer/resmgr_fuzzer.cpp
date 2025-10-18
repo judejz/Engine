@@ -23,9 +23,9 @@
 #undef private
 
 using namespace std;
-using namespace OHOS::Global::Resource;
+using namespace Keels::Global::Resource;
 
-namespace OHOS {
+namespace Keels {
 
     constexpr int SINGULAR_NUM = 1;
     constexpr int PLURAL_NUM = 2;
@@ -630,7 +630,7 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
         ch = nullptr;
         return 0;
     }
-    OHOS::ResourceManagerImplFuzzTest(ch, size);
+    Keels::ResourceManagerImplFuzzTest(ch, size);
     free(ch);
     ch = nullptr;
     return 0;

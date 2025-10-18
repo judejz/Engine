@@ -17,7 +17,7 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 ModelLayoutAlgorithm::ModelLayoutAlgorithm(const WeakPtr<ModelAdapterWrapper>& adapter) : modelAdapter_(adapter) {}
 
@@ -64,4 +64,4 @@ std::optional<SizeF> ModelLayoutAlgorithm::MeasureContent(
     auto size = contentConstraint.Constrain(componentSize);
     return size;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

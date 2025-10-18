@@ -38,7 +38,7 @@
 #include "core/components_ng/pattern/window_scene/scene/system_window_scene.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // Defines all error names and messages.
 constexpr char START_FAIL_NAME[] = "start_ability_fail";
@@ -130,8 +130,8 @@ void SessionWrapperImpl::InitAllCallback()
     CHECK_NULL_VOID(session_);
     auto sessionCallbacks = session_->GetExtensionSessionEventCallback();
 
-    foregroundCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_](OHOS::Rosen::WSError errcode) {
-        if (errcode != OHOS::Rosen::WSError::WS_OK) {
+    foregroundCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_](Keels::Rosen::WSError errcode) {
+        if (errcode != Keels::Rosen::WSError::WS_OK) {
             taskExecutor->PostTask(
                 [weak, errcode] {
                     auto pattern = weak.Upgrade();
@@ -143,8 +143,8 @@ void SessionWrapperImpl::InitAllCallback()
                 TaskExecutor::TaskType::UI, "ArkUIUIExtensionForegroundError");
         }
     };
-    backgroundCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_](OHOS::Rosen::WSError errcode) {
-        if (errcode != OHOS::Rosen::WSError::WS_OK) {
+    backgroundCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_](Keels::Rosen::WSError errcode) {
+        if (errcode != Keels::Rosen::WSError::WS_OK) {
             taskExecutor->PostTask(
                 [weak, errcode] {
                     auto pattern = weak.Upgrade();
@@ -156,8 +156,8 @@ void SessionWrapperImpl::InitAllCallback()
                 TaskExecutor::TaskType::UI, "ArkUIUIExtensionBackgroundError");
         }
     };
-    destructionCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_](OHOS::Rosen::WSError errcode) {
-        if (errcode != OHOS::Rosen::WSError::WS_OK) {
+    destructionCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_](Keels::Rosen::WSError errcode) {
+        if (errcode != Keels::Rosen::WSError::WS_OK) {
             taskExecutor->PostTask(
                 [weak, errcode] {
                     auto pattern = weak.Upgrade();
@@ -350,12 +350,12 @@ bool SessionWrapperImpl::NotifyBackPressedSync()
     return isConsumed;
 }
 
-bool SessionWrapperImpl::NotifyPointerEventSync(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
+bool SessionWrapperImpl::NotifyPointerEventSync(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
     return false;
 }
 
-bool SessionWrapperImpl::NotifyKeyEventSync(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme)
+bool SessionWrapperImpl::NotifyKeyEventSync(const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent, bool isPreIme)
 {
     CHECK_NULL_RETURN(session_, false);
     bool isConsumed = false;
@@ -371,14 +371,14 @@ bool SessionWrapperImpl::NotifyKeyEventSync(const std::shared_ptr<OHOS::MMI::Key
     return isConsumed;
 }
 
-bool SessionWrapperImpl::NotifyKeyEventAsync(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme)
+bool SessionWrapperImpl::NotifyKeyEventAsync(const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent, bool isPreIme)
 {
     CHECK_NULL_RETURN(session_, false);
     session_->TransferKeyEventAsync(keyEvent, isPreIme);
     return true;
 }
 
-bool SessionWrapperImpl::NotifyAxisEventSync(const std::shared_ptr<OHOS::MMI::AxisEvent>& axisEvent)
+bool SessionWrapperImpl::NotifyAxisEventSync(const std::shared_ptr<Keels::MMI::AxisEvent>& axisEvent)
 {
     return false;
 }
@@ -407,7 +407,7 @@ bool SessionWrapperImpl::NotifyBackPressedAsync()
 {
     return false;
 }
-bool SessionWrapperImpl::NotifyPointerEventAsync(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
+bool SessionWrapperImpl::NotifyPointerEventAsync(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
     if (session_ && pointerEvent) {
         UIEXT_LOGD("Transfer pointer event with 'id = %{public}d' to uiextension, persistentid = %{public}d.",
@@ -416,7 +416,7 @@ bool SessionWrapperImpl::NotifyPointerEventAsync(const std::shared_ptr<OHOS::MMI
     }
     return false;
 }
-bool SessionWrapperImpl::NotifyKeyEventAsync(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent)
+bool SessionWrapperImpl::NotifyKeyEventAsync(const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent)
 {
     if (session_ && keyEvent) {
         UIEXT_LOGI("Transfer key event with 'id = %{public}d' to uiextension, persistentid = %{public}d.",
@@ -425,7 +425,7 @@ bool SessionWrapperImpl::NotifyKeyEventAsync(const std::shared_ptr<OHOS::MMI::Ke
     }
     return false;
 }
-bool SessionWrapperImpl::NotifyAxisEventAsync(const std::shared_ptr<OHOS::MMI::AxisEvent>& axisEvent)
+bool SessionWrapperImpl::NotifyAxisEventAsync(const std::shared_ptr<Keels::MMI::AxisEvent>& axisEvent)
 {
     return false;
 }
@@ -705,4 +705,4 @@ int32_t SessionWrapperImpl::SendDataSync(const AAFwk::WantParams& wantParams, AA
     return static_cast<int32_t>(transferCode);
 }
 /************************************************ End: The interface to send the data for ArkTS ***********************/
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

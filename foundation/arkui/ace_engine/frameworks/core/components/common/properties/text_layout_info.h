@@ -18,7 +18,7 @@
 
 #include "core/components/common/properties/text_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct FontMetrics {
     enum FontMetricsFlags {
         UNDERLINE_THICKNESS_IS_VALID_FLAG = 1 << 0,
@@ -89,6 +89,6 @@ struct TextLineMetrics {
 
     std::map<size_t, RunMetrics> runMetrics;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_TEXT_LAYOUT_INFO_H

@@ -21,7 +21,7 @@
 
 #include "nocopyable.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 class RWLock : NoCopyable {
 public:
@@ -91,5 +91,5 @@ private:
     RWLockable& rwLockable_;
 };
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels
 #endif // MOCK_NATIVE_INCLUDE_RWLOCK_H

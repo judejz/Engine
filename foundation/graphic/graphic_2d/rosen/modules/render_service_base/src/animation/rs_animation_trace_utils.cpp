@@ -21,7 +21,7 @@
 #include "platform/common/rs_system_properties.h"
 #include "rs_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSAnimationTraceUtils::RSAnimationTraceUtils()
@@ -203,4 +203,4 @@ void RSAnimationTraceUtils::addRenderNodeTrace(const RSRenderNode& node, const s
         scaleY, cornerRadius);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

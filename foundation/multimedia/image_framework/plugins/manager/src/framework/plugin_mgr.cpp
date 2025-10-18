@@ -30,7 +30,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PluginMgr"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 using nlohmann::json;
 using std::ifstream;
@@ -44,7 +44,7 @@ PlatformAdp& PluginMgr::platformAdp_ = DelayedRefSingleton<PlatformAdp>::GetInst
 uint32_t PluginMgr::Register(const vector<string>& canonicalPaths)
 {
     if (canonicalPaths.empty()) {
-        const vector<string>& metadata = OHOS::MultimediaPlugin::META_DATA;
+        const vector<string>& metadata = Keels::MultimediaPlugin::META_DATA;
         for (size_t i = 0; i < metadata.size(); i++) {
             uint32_t errorCode = RegisterPlugin(metadata[i]);
             if (errorCode != SUCCESS) {
@@ -274,4 +274,4 @@ uint32_t PluginMgr::RegisterPlugin(const string& metadataJson)
     return SUCCESS;
 }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

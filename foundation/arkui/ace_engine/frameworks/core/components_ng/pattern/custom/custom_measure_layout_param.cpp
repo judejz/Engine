@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/custom/custom_measure_layout_param.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<LayoutWrapper> MeasureLayoutChild::GetChild() const
 {
     return parent_->GetChildByIndex(index_);
@@ -74,4 +74,4 @@ void MeasureLayoutParam::Update(LayoutWrapper* layoutWrapper)
     }
     count_ = newCount;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

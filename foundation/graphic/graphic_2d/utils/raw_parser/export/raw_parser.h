@@ -20,7 +20,7 @@
 #include <string>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 enum RawHeaderType {
     RAW_HEADER_TYPE_NONE,
     RAW_HEADER_TYPE_RAW,
@@ -98,6 +98,6 @@ private:
 
     static constexpr int32_t magicHeaderLength = 16;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_BOOTANIMATION_INCLUDE_RAW_PARSER_H

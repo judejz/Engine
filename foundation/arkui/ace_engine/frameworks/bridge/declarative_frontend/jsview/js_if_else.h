@@ -20,7 +20,7 @@
 #include "bridge/declarative_frontend/engine/js_ref_ptr.h"
 #include "core/components_ng/syntax/if_else_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSIfElse {
 public:
@@ -46,5 +46,5 @@ public:
     static void CanRetake(const JSCallbackInfo& info);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_IF_ELSE_H

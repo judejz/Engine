@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/layout/box_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class NavigationContentLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(NavigationContentLayoutAlgorithm, BoxLayoutAlgorithm);
 
@@ -33,6 +33,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(NavigationContentLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_NAVIGATION_CONTENT_LAYOUT_ALGORITHM_H

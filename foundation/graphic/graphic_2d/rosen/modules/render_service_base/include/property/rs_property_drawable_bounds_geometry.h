@@ -22,7 +22,7 @@
 
 #include "property/rs_property_drawable.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSSkiaFilter;
 enum class FilterType;
 
@@ -451,5 +451,5 @@ public:
     ~RSBlendFastRestoreDrawable() override = default;
     void Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const override;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // RENDER_SERVICE_BASE_PROPERTY_RS_PROPERTY_DRAWABLE_BOUNDS_GEOMETRY_H

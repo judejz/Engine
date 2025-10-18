@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/scrollable/scrollable_item_pool.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<GridItemModel> GridItemModel::instance_ = nullptr;
 std::mutex GridItemModel::mutex_;
@@ -46,9 +46,9 @@ GridItemModel* GridItemModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void GridItemModelNG::Create(GridItemStyle gridItemStyle)
 {
@@ -196,4 +196,4 @@ void GridItemModelNG::SetColumnEnd(FrameNode* frameNode, int32_t columnEnd)
 {
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridItemLayoutProperty, ColumnEnd, columnEnd, frameNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

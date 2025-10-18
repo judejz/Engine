@@ -21,7 +21,7 @@
 #include "core/components/calendar/calendar_controller_v2.h"
 #include "core/components_ng/pattern/calendar/calendar_controller_ng.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSCalendarController : public Referenced {
 public:
     JSCalendarController() = default;
@@ -55,6 +55,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(JSCalendarController);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_CALENDAR_CONTROLLER_H

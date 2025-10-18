@@ -22,7 +22,7 @@
 #include <string>
 #include <unordered_map>
 
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 enum UdmfModule {
     UDMF_MODULE_SERVICE_ID = 0x07,
@@ -55,5 +55,5 @@ static const std::unordered_map<int32_t, std::string> ERROR_MAP { { Status::E_OK
     { Status::E_SETTINGS_EXISTED, "E_SETTINGS_EXISTED" },
     { Status::E_NO_SYSTEM_PERMISSION, "E_NO_SYSTEM_PERMISSION" } };
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels
 #endif // UDMF_ERROR_CODE_H

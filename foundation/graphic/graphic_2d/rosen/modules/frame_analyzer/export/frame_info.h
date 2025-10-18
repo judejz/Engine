@@ -22,7 +22,7 @@
 
 #include "ring_queue.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /*
  * Event ids must be continuous, and special
@@ -140,6 +140,6 @@ static constexpr const char* saveDirectory = "/data/frame_render";
 
 using FrameInfoQueue = RingQueue<struct FrameInfo, frameQueueMaxSize>;
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULE_FRAME_ANALYZER_EXPORT_FRAME_INFO_H

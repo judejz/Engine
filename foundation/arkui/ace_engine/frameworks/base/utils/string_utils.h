@@ -30,7 +30,7 @@
 #include "base/utils/linear_map.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::StringUtils {
+namespace Keels::Ace::StringUtils {
 
 constexpr auto DEFAULT_STRING = "error";
 constexpr auto DEFAULT_WSTRING = L"error";
@@ -724,6 +724,6 @@ inline void TransformStrCase(std::string& str, int32_t textCase)
 }
 
 ACE_FORCE_EXPORT bool IsAscii(const std::string& str);
-} // namespace OHOS::Ace::StringUtils
+} // namespace Keels::Ace::StringUtils
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_STRING_UTILS_H

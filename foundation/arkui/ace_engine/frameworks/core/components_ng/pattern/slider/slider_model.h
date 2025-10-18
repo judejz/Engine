@@ -28,7 +28,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/property/gradient_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT SliderModel {
 public:
     enum class SliderMode {
@@ -126,5 +126,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SLIDER_SLIDER_MODEL_H

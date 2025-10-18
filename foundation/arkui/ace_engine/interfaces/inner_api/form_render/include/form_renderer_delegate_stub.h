@@ -24,7 +24,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 /**
  * @class FormRendererDelegateStub
@@ -60,5 +60,5 @@ private:
     DISALLOW_COPY_AND_MOVE(FormRendererDelegateStub);
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DELEGATE_STUB_H

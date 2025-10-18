@@ -50,7 +50,7 @@
 #include "render/rs_shader.h"
 #include "transaction/rs_ashmem_helper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 #define MARSHALLING_AND_UNMARSHALLING(TYPE, TYPENAME)                      \
@@ -541,4 +541,4 @@ bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, std::shared_ptr<RSRender
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

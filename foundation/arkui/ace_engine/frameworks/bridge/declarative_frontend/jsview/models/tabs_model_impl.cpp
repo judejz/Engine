@@ -26,7 +26,7 @@
 #include "core/components/tab_bar/tab_theme.h"
 #include "core/components_v2/tabs/tabs_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr Dimension DEFAULT_TAB_BAR_HEIGHT = 56.0_vp;
@@ -160,4 +160,4 @@ RefPtr<TabTheme> TabsModelImpl::GetTheme() const
     return themeManager->GetTheme<TabTheme>();
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

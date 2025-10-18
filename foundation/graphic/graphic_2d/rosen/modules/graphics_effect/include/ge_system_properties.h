@@ -27,7 +27,7 @@
 #include "utils/system_properties.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class GESystemProperties final {
@@ -43,6 +43,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GRAPHICS_EFFECT_GE_SYSTEM_PROPERTIES_H

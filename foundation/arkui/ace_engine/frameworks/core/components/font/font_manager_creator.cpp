@@ -22,7 +22,7 @@
 #include "core/components/font/rosen_font_manager.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 RefPtr<FontManager> FontManager::Create()
 {
@@ -43,4 +43,4 @@ RefPtr<FontManager> FontManager::Create()
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

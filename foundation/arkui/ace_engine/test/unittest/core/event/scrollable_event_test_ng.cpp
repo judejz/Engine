@@ -34,7 +34,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Axis SCROLLABLE_EVENT_AXIS = Axis::VERTICAL;
 constexpr EdgeEffect SCROLLABLE_EVENT_EDGE_EFFECT = EdgeEffect::FADE;
@@ -241,4 +241,4 @@ HWTEST_F(ScrollableEventTestNg, ScrollableEventOnCollectTouchTargetTest003, Test
         result, LOCAL_POINT, frameNode, nullptr, responseLinkResult);
     EXPECT_EQ(result.size(), SCROLL_TEST_RESULT_SIZE_1);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -26,7 +26,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/event/time/time_event_proxy.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using EventFwk::CommonEventData;
 using EventFwk::CommonEventSubscribeInfo;
 using EventFwk::CommonEventSubscriber;
@@ -63,6 +63,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(TimeEventProxyOhos);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_CAPABILITY_EVENT_PROXY_TIME_H

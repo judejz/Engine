@@ -19,7 +19,7 @@
 #include "ability_manager_errors.h"
 #include "base/log/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 namespace {
@@ -74,4 +74,4 @@ std::vector<RunningProcessInfo> ApplicationContextAdapter::GetRunningProcessInfo
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

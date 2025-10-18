@@ -23,7 +23,7 @@
 #include "surface_utils.h"
 #include "window.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 // we use this helper to make pixelmap from a surface, and will construct this object
 // in every PixelMap::CreateFromSurface() call.
@@ -56,6 +56,6 @@ private:
 
 std::unique_ptr<PixelMap> CreatePixelMapFromSurfaceId(uint64_t surfaceId, const Rect& srcRect);
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_EGL_IMAGE_INCLUDE_PIXELMAP_FROM_SURFACE_H

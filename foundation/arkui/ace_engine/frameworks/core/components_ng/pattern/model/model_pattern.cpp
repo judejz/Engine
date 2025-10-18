@@ -19,7 +19,7 @@
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ModelPattern::OnRebuildFrame()
 {
     auto host = GetHost();
@@ -300,4 +300,4 @@ ModelPattern::~ModelPattern()
     CHECK_NULL_VOID(modelAdapter_);
     modelAdapter_->Deinit();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

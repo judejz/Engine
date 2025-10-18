@@ -22,7 +22,7 @@
 #include "adapter/android/entrance/java/jni/jni_environment.h"
 #include "base/utils/utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 bool StageFragmentDelegateJni::Register(const std::shared_ptr<JNIEnv>& env)
@@ -167,4 +167,4 @@ void StageFragmentDelegateJni::DispatchOnDestroy(JNIEnv* env, jclass myclass, js
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

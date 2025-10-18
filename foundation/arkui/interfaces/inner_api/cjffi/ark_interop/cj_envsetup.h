@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 struct CJEnvMethodsArkInterop {
     void (*initCJAppNS)(const std::string& path) = nullptr;
     void (*initCJSDKNS)(const std::string& path) = nullptr;
@@ -36,6 +36,6 @@ public:
     static CJEnvMethodsArkInterop* LoadInstance();
 };
 
-} // namespace OHOS
+} // namespace Keels
 
 #endif // NAPI_CJ_ENVSETUP_H

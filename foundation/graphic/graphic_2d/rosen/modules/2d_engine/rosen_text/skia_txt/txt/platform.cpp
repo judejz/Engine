@@ -19,7 +19,7 @@
 #include "third_party/skia/src/ports/SkFontMgr_ohos.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 std::vector<std::string> GetDefaultFontFamilies()
@@ -37,4 +37,4 @@ std::shared_ptr<Drawing::FontMgr> GetDefaultFontManager()
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

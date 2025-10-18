@@ -22,7 +22,7 @@
 #include "core/animation/page_transition_common.h"
 #include "core/components_ng/property/transition_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using PageTransitionEventFunc = std::function<void(RouteType, const float&)>;
 
 class PageTransitionEffect : public AceType {
@@ -185,6 +185,6 @@ private:
     PageTransitionEventFunc userCallback_;
     PageTransitionType type_ = PageTransitionType::ENTER;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_STAGE_PAGE_TRANSITION_EFFECT_H

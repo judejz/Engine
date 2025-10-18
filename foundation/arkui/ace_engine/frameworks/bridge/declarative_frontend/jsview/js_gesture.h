@@ -22,7 +22,7 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSGesture : public virtual AceType {
     DECLARE_ACE_TYPE(JSGesture, AceType);
 
@@ -158,5 +158,5 @@ public:
     static void Pop();
     static void JSBind(BindingTarget globalObj);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FOUNDATION_ACE_ACE_ENGINE_FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JSVIEW_JS_GESTURE_H

@@ -32,7 +32,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include <cstdint>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr uint32_t PRESS_STYLE_DELAY = 300;
@@ -380,4 +380,4 @@ RefPtr<FrameNode> StateStyleManager::GetFrameNode() const
 {
     return host_.Upgrade();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

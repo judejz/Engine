@@ -22,7 +22,7 @@
 #include <sstream>
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 
 static const int CHAR16_TO_CHAR8_PARAM_INVALID = -1;
 static const int CHAR16_TO_CHAR8_EMPTY_STR = -2;
@@ -306,4 +306,4 @@ int Char16ToChar8(const u16string& str16, char *buffer, int bufferLen)
 }
 
 #endif
-} // namespace OHOS
+} // namespace Keels

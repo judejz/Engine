@@ -18,7 +18,7 @@
 
 #include "base/utils/noncopyable.h"
 #include "core/components_ng/pattern/stage/content_root_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // base class of all Popup patterns (Dialog, Toast, Menu, Bubble, etc.)
 class PopupBasePattern : virtual public ContentRootPattern {
     DECLARE_ACE_TYPE(PopupBasePattern, ContentRootPattern);
@@ -70,6 +70,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(PopupBasePattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_OVERLAY_POPUP_PATTERN_BASE_H

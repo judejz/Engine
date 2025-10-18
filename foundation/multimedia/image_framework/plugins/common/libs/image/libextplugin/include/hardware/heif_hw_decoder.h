@@ -24,7 +24,7 @@
 #include "imagecodec/grid_info.h"
 #include "imagecodec/image_codec.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifHardwareDecoder {
 public:
@@ -110,6 +110,6 @@ private:
     std::thread releaseThread_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HEIF_HW_DECODER_H

@@ -18,7 +18,7 @@
 
 #include "core/common/environment/environment.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class EnvironmentImpl : public Environment {
 public:
@@ -28,6 +28,6 @@ public:
     std::string GetAccessibilityEnabled() override;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_CAPABILITY_ENVIRONMENT_ENVIRONMENT_IMPL_H

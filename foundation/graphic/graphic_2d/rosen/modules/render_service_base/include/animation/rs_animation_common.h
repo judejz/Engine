@@ -18,7 +18,7 @@
 
 #include <cstdint>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static constexpr float FRACTION_MIN = 0.0f;
 static constexpr float FRACTION_MAX = 1.0f;
@@ -36,6 +36,6 @@ enum class RSInteractiveAnimationPosition : uint8_t {
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_ANIMATION_COMMON_H

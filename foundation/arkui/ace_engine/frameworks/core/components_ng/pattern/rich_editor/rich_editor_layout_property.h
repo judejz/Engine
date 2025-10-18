@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/text/text_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT RichEditorLayoutProperty : public TextLayoutProperty {
     DECLARE_ACE_TYPE(RichEditorLayoutProperty, TextLayoutProperty);
 
@@ -28,6 +28,6 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(RichEditorLayoutProperty);
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PreviewTextStyle, std::string, PROPERTY_UPDATE_MEASURE);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RICH_EDITOR_RICH_EDITOR_LAYOUT_PROPERTY_H

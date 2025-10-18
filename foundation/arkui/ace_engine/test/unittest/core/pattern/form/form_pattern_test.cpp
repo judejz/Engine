@@ -42,7 +42,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t MAX_CLICK_DURATION = 500000000; // ns
 constexpr int32_t FORM_SHAPE_CIRCLE = 2;
@@ -331,7 +331,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_009, TestSize.Level1)
         V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
     EXPECT_NE(textNode, nullptr);
     RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<OHOS::Ace::NG::LinearLayoutPattern>(true));
+        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<Keels::Ace::NG::LinearLayoutPattern>(true));
     EXPECT_NE(columnNode, nullptr);
     pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE, columnNode);
     pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE, textNode);
@@ -343,7 +343,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_009, TestSize.Level1)
         V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
     EXPECT_NE(textNode2, nullptr);
     RefPtr<FrameNode> columnNode2 = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<OHOS::Ace::NG::LinearLayoutPattern>(true));
+        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<Keels::Ace::NG::LinearLayoutPattern>(true));
     EXPECT_NE(columnNode2, nullptr);
     pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE, columnNode2);
     pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE, textNode2);
@@ -876,7 +876,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_023, TestSize.Level1)
 
     auto host = pattern->GetHost();
     auto eventHub = host->GetEventHub<EventHub>();
-    auto dragStart = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> NG::DragDropInfo {
+    auto dragStart = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> NG::DragDropInfo {
         NG::DragDropInfo info;
         info.extraInfo = INIT_VALUE_1;
         return info;
@@ -1008,7 +1008,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_025, TestSize.Level1)
     EXPECT_EQ(num, 1);
 
     host->RemoveChild(columnNode2);
-    info.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
+    info.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
     BorderRadiusProperty borderRadius;
     Dimension diameter = std::min(info.width, info.height);
     borderRadius.SetRadius(diameter / ARC_RADIUS_TO_DIAMETER);
@@ -1160,7 +1160,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_028, TestSize.Level1)
     int32_t num = host->GetTotalChildCount();
     EXPECT_EQ(num, 0);
 
-    info.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
+    info.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
     RefPtr<FormManagerDelegate> formManagerBridge = pattern->formManagerBridge_;
     EXPECT_NE(formManagerBridge, nullptr);
     pattern->formManagerBridge_ = nullptr;
@@ -1240,7 +1240,7 @@ HWTEST_F(FormPatternTest, FormPatternTest_030, TestSize.Level1)
     info.wantWrap = wantWrap;
 
     isTransparencyEnabled = false;
-    info.renderingMode = static_cast<int32_t>(OHOS::AppExecFwk::Constants::RenderingMode::FULL_COLOR);
+    info.renderingMode = static_cast<int32_t>(Keels::AppExecFwk::Constants::RenderingMode::FULL_COLOR);
     ret = pattern->ShouldLoadFormSkeleton(isTransparencyEnabled, info);
     EXPECT_EQ(ret, false);
 }
@@ -1263,27 +1263,27 @@ HWTEST_F(FormPatternTest, FormPatternTest_031, TestSize.Level1)
     dimensionHeight = pattern->GetFormDimensionHeight(0xFFFFFFFF);
     EXPECT_EQ(dimensionHeight, 0);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
     dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
     EXPECT_EQ(dimensionHeight, 1);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_2);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_1_2);
     dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
     EXPECT_EQ(dimensionHeight, 1);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_2_2);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_2_2);
     dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
     EXPECT_EQ(dimensionHeight, 2);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_2_4);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_2_4);
     dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
     EXPECT_EQ(dimensionHeight, 2);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_4_4);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_4_4);
     dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
     EXPECT_EQ(dimensionHeight, 4);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_6_4);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_6_4);
     dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
     EXPECT_EQ(dimensionHeight, 6);
 }
@@ -1327,4 +1327,4 @@ HWTEST_F(FormPatternTest, FormPatternTest_052, TestSize.Level1)
     pattern->SetNonTransparentAfterRecover();
     EXPECT_EQ(formNode->GetTotalChildCount(), 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

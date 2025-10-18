@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSExtendedModifierTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -227,4 +227,4 @@ HWTEST_F(RSExtendedModifierTest, DrawTest001, TestSize.Level1)
     RSDrawingContext rsDrawingContext = { &canvas, 1, 1 };
     geometryTransModifier.Draw(rsDrawingContext);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

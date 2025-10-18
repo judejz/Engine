@@ -21,7 +21,7 @@
 #include "color_space.h"
 #include "color_space_convertor.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ColorManager {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -134,14 +134,14 @@ bool ColorSpaceConvertorFuzzTest(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace ColorManager
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::ColorManager::ColorFuzzTest(data, size);
-    OHOS::ColorManager::ColorSpaceFuzzTest(data, size);
-    OHOS::ColorManager::ColorSpaceConvertorFuzzTest(data, size);
+    Keels::ColorManager::ColorFuzzTest(data, size);
+    Keels::ColorManager::ColorSpaceFuzzTest(data, size);
+    Keels::ColorManager::ColorSpaceConvertorFuzzTest(data, size);
     return 0;
 }

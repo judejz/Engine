@@ -21,15 +21,15 @@
 #include "interaction_manager.h"
 #include "adapter/ohos/capability/interaction/start_drag_listener_impl.h"
 
-using namespace OHOS::Msdp::DeviceStatus;
+using namespace Keels::Msdp::DeviceStatus;
 
-namespace OHOS::Ace {
-Msdp::DeviceStatus::DragCursorStyle TranslateDragCursorStyle(OHOS::Ace::DragCursorStyleCore style);
+namespace Keels::Ace {
+Msdp::DeviceStatus::DragCursorStyle TranslateDragCursorStyle(Keels::Ace::DragCursorStyleCore style);
 Msdp::DeviceStatus::DragResult TranslateDragResult(DragRet dragResult);
-Msdp::DeviceStatus::PreviewStyle TranslatePreviewStyle(const OHOS::Ace::PreviewStyle& previewStyle);
+Msdp::DeviceStatus::PreviewStyle TranslatePreviewStyle(const Keels::Ace::PreviewStyle& previewStyle);
 DragRet TranslateDragResult(Msdp::DeviceStatus::DragResult dragResult);
-Msdp::DeviceStatus::DragBehavior TranslateDragBehavior(OHOS::Ace::DragBehavior dragBehavior);
-OHOS::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior);
+Msdp::DeviceStatus::DragBehavior TranslateDragBehavior(Keels::Ace::DragBehavior dragBehavior);
+Keels::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior);
 
 InteractionInterface* InteractionInterface::GetInstance()
 {
@@ -37,7 +37,7 @@ InteractionInterface* InteractionInterface::GetInstance()
     return &instance;
 }
 
-int32_t InteractionImpl::UpdateShadowPic(const OHOS::Ace::ShadowInfoCore& shadowInfo)
+int32_t InteractionImpl::UpdateShadowPic(const Keels::Ace::ShadowInfoCore& shadowInfo)
 {
     auto pixelMap = shadowInfo.pixelMap;
     if (!pixelMap) {
@@ -60,11 +60,11 @@ int32_t InteractionImpl::SetMouseDragMonitorState(bool state)
 }
 
 int32_t InteractionImpl::StartDrag(
-    const DragDataCore& dragData, std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback)
+    const DragDataCore& dragData, std::function<void(const Keels::Ace::DragNotifyMsg&)> callback)
 {
     std::function<void(const Msdp::DeviceStatus::DragNotifyMsg&)> callbackCore =
         [=](const Msdp::DeviceStatus::DragNotifyMsg& dragNotifyMsg) {
-            OHOS::Ace::DragNotifyMsg msg { dragNotifyMsg.displayX, dragNotifyMsg.displayY, dragNotifyMsg.targetPid,
+            Keels::Ace::DragNotifyMsg msg { dragNotifyMsg.displayX, dragNotifyMsg.displayY, dragNotifyMsg.targetPid,
                 TranslateDragResult(dragNotifyMsg.result), TranslateDragBehavior(dragNotifyMsg.dragBehavior) };
             if (callback) {
                 callback(msg);
@@ -86,19 +86,19 @@ int32_t InteractionImpl::StartDrag(
         msdpDragData, std::make_shared<StartDragListenerImpl>(callbackCore));
 }
 
-int32_t InteractionImpl::UpdateDragStyle(OHOS::Ace::DragCursorStyleCore style, const int32_t eventId)
+int32_t InteractionImpl::UpdateDragStyle(Keels::Ace::DragCursorStyleCore style, const int32_t eventId)
 {
     return InteractionManager::GetInstance()->UpdateDragStyle(TranslateDragCursorStyle(style), eventId);
 }
 
-int32_t InteractionImpl::UpdatePreviewStyle(const OHOS::Ace::PreviewStyle& previewStyle)
+int32_t InteractionImpl::UpdatePreviewStyle(const Keels::Ace::PreviewStyle& previewStyle)
 {
     Msdp::DeviceStatus::PreviewStyle msdpPreviewStyle = TranslatePreviewStyle(previewStyle);
     return InteractionManager::GetInstance()->UpdatePreviewStyle(msdpPreviewStyle);
 }
 
 int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(
-    const OHOS::Ace::PreviewStyle& previewStyle, const OHOS::Ace::PreviewAnimation& animation)
+    const Keels::Ace::PreviewStyle& previewStyle, const Keels::Ace::PreviewAnimation& animation)
 {
     Msdp::DeviceStatus::PreviewStyle msdpPreviewStyle = TranslatePreviewStyle(previewStyle);
     Msdp::DeviceStatus::PreviewAnimation msdpAnimation { animation.duration, animation.curveName, animation.curve };
@@ -166,16 +166,16 @@ int32_t InteractionImpl::UnRegisterCoordinationListener()
     return ret;
 }
 
-Msdp::DeviceStatus::DragCursorStyle TranslateDragCursorStyle(OHOS::Ace::DragCursorStyleCore style)
+Msdp::DeviceStatus::DragCursorStyle TranslateDragCursorStyle(Keels::Ace::DragCursorStyleCore style)
 {
     switch (style) {
-        case OHOS::Ace::DragCursorStyleCore::DEFAULT:
+        case Keels::Ace::DragCursorStyleCore::DEFAULT:
             return Msdp::DeviceStatus::DragCursorStyle::DEFAULT;
-        case OHOS::Ace::DragCursorStyleCore::FORBIDDEN:
+        case Keels::Ace::DragCursorStyleCore::FORBIDDEN:
             return Msdp::DeviceStatus::DragCursorStyle::FORBIDDEN;
-        case OHOS::Ace::DragCursorStyleCore::COPY:
+        case Keels::Ace::DragCursorStyleCore::COPY:
             return Msdp::DeviceStatus::DragCursorStyle::COPY;
-        case OHOS::Ace::DragCursorStyleCore::MOVE:
+        case Keels::Ace::DragCursorStyleCore::MOVE:
             return Msdp::DeviceStatus::DragCursorStyle::MOVE;
         default:
             return Msdp::DeviceStatus::DragCursorStyle::DEFAULT;
@@ -196,21 +196,21 @@ Msdp::DeviceStatus::DragResult TranslateDragResult(DragRet dragResult)
     }
 }
 
-Msdp::DeviceStatus::PreviewStyle TranslatePreviewStyle(const OHOS::Ace::PreviewStyle& previewStyle)
+Msdp::DeviceStatus::PreviewStyle TranslatePreviewStyle(const Keels::Ace::PreviewStyle& previewStyle)
 {
     Msdp::DeviceStatus::PreviewStyle msdpPreviewStyle;
     for (auto& previewType : previewStyle.types) {
         switch (previewType) {
-            case OHOS::Ace::PreviewType::FOREGROUND_COLOR:
+            case Keels::Ace::PreviewType::FOREGROUND_COLOR:
                 msdpPreviewStyle.types.push_back(Msdp::DeviceStatus::PreviewType::FOREGROUND_COLOR);
                 break;
-            case OHOS::Ace::PreviewType::OPACITY:
+            case Keels::Ace::PreviewType::OPACITY:
                 msdpPreviewStyle.types.push_back(Msdp::DeviceStatus::PreviewType::OPACITY);
                 break;
-            case OHOS::Ace::PreviewType::RADIUS:
+            case Keels::Ace::PreviewType::RADIUS:
                 msdpPreviewStyle.types.push_back(Msdp::DeviceStatus::PreviewType::RADIUS);
                 break;
-            case OHOS::Ace::PreviewType::SCALE:
+            case Keels::Ace::PreviewType::SCALE:
                 msdpPreviewStyle.types.push_back(Msdp::DeviceStatus::PreviewType::SCALE);
                 break;
             default:
@@ -267,27 +267,27 @@ int32_t InteractionImpl::GetDragState(DragState& dragState) const
     return ret;
 }
 
-Msdp::DeviceStatus::DragBehavior TranslateDragBehavior(OHOS::Ace::DragBehavior dragBehavior)
+Msdp::DeviceStatus::DragBehavior TranslateDragBehavior(Keels::Ace::DragBehavior dragBehavior)
 {
     switch (dragBehavior) {
-        case OHOS::Ace::DragBehavior::COPY:
+        case Keels::Ace::DragBehavior::COPY:
             return Msdp::DeviceStatus::DragBehavior::COPY;
-        case OHOS::Ace::DragBehavior::MOVE:
+        case Keels::Ace::DragBehavior::MOVE:
             return Msdp::DeviceStatus::DragBehavior::MOVE;
         default:
             return Msdp::DeviceStatus::DragBehavior::UNKNOWN;
     }
 }
-OHOS::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior)
+Keels::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior)
 {
     switch (dragBehavior) {
         case Msdp::DeviceStatus::DragBehavior::COPY:
-            return OHOS::Ace::DragBehavior::COPY;
+            return Keels::Ace::DragBehavior::COPY;
         case Msdp::DeviceStatus::DragBehavior::MOVE:
-            return OHOS::Ace::DragBehavior::MOVE;
+            return Keels::Ace::DragBehavior::MOVE;
         default:
-            return OHOS::Ace::DragBehavior::UNKNOWN;
+            return Keels::Ace::DragBehavior::UNKNOWN;
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

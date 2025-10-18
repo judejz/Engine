@@ -23,7 +23,7 @@
 #include "core/event/ace_events.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct TouchPointInfo {
     std::optional<PointF> point;
@@ -142,5 +142,5 @@ private:
     TouchPointInfo downPointInfo_;
     ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayCallback);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_SELECT_CONTENT_OVERLAY_SELECT_OVERLAY_CALLBACK_H

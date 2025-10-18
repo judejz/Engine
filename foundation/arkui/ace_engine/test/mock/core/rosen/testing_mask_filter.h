@@ -20,7 +20,7 @@
 
 #include "testing_color.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 enum class BlurType {
     NORMAL,
     SOLID,
@@ -40,5 +40,5 @@ public:
         return std::make_shared<TestingMaskFilter>();
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_MASK_FILTER_H

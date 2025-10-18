@@ -23,7 +23,7 @@
 #include <queue>
 #include <thread>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 template<class T>
 class SemQueue {
@@ -70,6 +70,6 @@ private:
     std::mutex mutex_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_ADAPTER_RS_VSYNC_CLIENT_DARWIN_H

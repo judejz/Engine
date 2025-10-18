@@ -15,7 +15,7 @@
 
 #include "test/mock/core/common/mock_image_analyzer_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 ImageAnalyzerManager::ImageAnalyzerManager(const RefPtr<NG::FrameNode>& frameNode, ImageAnalyzerHolder holder)
 {
@@ -24,10 +24,10 @@ ImageAnalyzerManager::ImageAnalyzerManager(const RefPtr<NG::FrameNode>& frameNod
     isAnalyzerOverlayBuild_ = false;
 }
 
-void ImageAnalyzerManager::CreateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
+void ImageAnalyzerManager::CreateAnalyzerOverlay(const RefPtr<Keels::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
 {}
 
-void ImageAnalyzerManager::UpdateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
+void ImageAnalyzerManager::UpdateAnalyzerOverlay(const RefPtr<Keels::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
 {}
 
 void ImageAnalyzerManager::DestroyAnalyzerOverlay() {}
@@ -55,4 +55,4 @@ void ImageAnalyzerManager::SetImageAIOptions(void* options) {}
 void ImageAnalyzerManager::SetImageAnalyzerCallback(OnAnalyzedCallback& callback) {}
 
 void ImageAnalyzerManager::ReleaseImageAnalyzer() {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

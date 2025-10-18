@@ -20,7 +20,7 @@
 #include "bridge/declarative_frontend/engine/bindings_defines.h"
 #include "bridge/declarative_frontend/jsview/canvas/js_canvas_path.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSPath2D : public JSCanvasPath {
 public:
@@ -36,6 +36,6 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(JSPath2D);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_PATH_2D_H

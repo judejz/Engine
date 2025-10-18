@@ -28,19 +28,19 @@
 #include <GLES2/gl2ext.h>
 
 #define LOGD(fmt, ...)                                                                                           \
-    ::OHOS::HiviewDFX::HiLog::Debug(::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" }, \
+    ::Keels::HiviewDFX::HiLog::Debug(::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" }, \
         "%{public}s:%{public}d " fmt, __func__, __LINE__, ##__VA_ARGS__)
 #define LOGI(fmt, ...)                                                                                          \
-    ::OHOS::HiviewDFX::HiLog::Info(::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" }, \
+    ::Keels::HiviewDFX::HiLog::Info(::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" }, \
         "%{public}s:%{public}d " fmt, __func__, __LINE__, ##__VA_ARGS__)
 #define LOGW(fmt, ...)                                                                                          \
-    ::OHOS::HiviewDFX::HiLog::Warn(::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" }, \
+    ::Keels::HiviewDFX::HiLog::Warn(::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" }, \
         "%{public}s:%{public}d " fmt, __func__, __LINE__, ##__VA_ARGS__)
 #define LOGE(fmt, ...)                                                                                           \
-    ::OHOS::HiviewDFX::HiLog::Error(::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" }, \
+    ::Keels::HiviewDFX::HiLog::Error(::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" }, \
         "%{public}s:%{public}d " fmt, __func__, __LINE__, ##__VA_ARGS__)
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace std;
 

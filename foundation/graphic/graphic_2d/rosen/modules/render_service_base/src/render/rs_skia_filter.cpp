@@ -17,7 +17,7 @@
 #include <memory>
 #include "draw/blend_mode.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSDrawingFilterOriginal::RSDrawingFilterOriginal(std::shared_ptr<Drawing::ImageFilter> imageFilter)
     : RSFilter(), imageFilter_(imageFilter)
@@ -49,4 +49,4 @@ void RSDrawingFilterOriginal::DrawImageRect(Drawing::Canvas& canvas, const std::
     canvas.DetachBrush();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
