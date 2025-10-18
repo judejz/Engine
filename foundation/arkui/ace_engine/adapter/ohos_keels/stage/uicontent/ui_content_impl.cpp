@@ -500,7 +500,7 @@ void UIContentImpl::UnFocus()
 
 void UIContentImpl::Destroy()
 {
-    LOGI("UIContentImpl: window destroy");
+    LOGI("UIContentImpl::window destroy");
     OhosLogPrint("UIContentImpl::Destroy instanceId=" + std::to_string(instanceId_));
     std::shared_ptr<void> _1 = std::shared_ptr<void>(nullptr,[&](void*){OhosLogPrint("UIContentImpl::Destroy -10");});
     auto container = AceEngine::Get().GetContainer(instanceId_);
