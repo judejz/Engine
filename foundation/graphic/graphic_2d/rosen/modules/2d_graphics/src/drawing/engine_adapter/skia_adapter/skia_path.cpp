@@ -458,9 +458,9 @@ bool SkiaPath::GetMatrix(bool forceClosed, float distance, Matrix* matrix, PathM
     }
     PathMeasureUpdate(forceClosed);
     SkPathMeasure::MatrixFlags skFlag = SkPathMeasure::kGetPosAndTan_MatrixFlag;
-    if (flag == PathMeasureMatrixFlags::GET_POSITION_MATRIX) {
+    if (flag == PathMeasureMatrixFlags::KEELS_GET_POSITION_MATRIX) {
         skFlag = SkPathMeasure::kGetPosition_MatrixFlag;
-    } else if (flag == PathMeasureMatrixFlags::GET_TANGENT_MATRIX) {
+    } else if (flag == PathMeasureMatrixFlags::KEELS_GET_TANGENT_MATRIX) {
         skFlag = SkPathMeasure::kGetTangent_MatrixFlag;
     }
     return pathMeasure_->getMatrix(distance, &matrix->GetImpl<SkiaMatrix>()->ExportMatrix(), skFlag);

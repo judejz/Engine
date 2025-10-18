@@ -29,92 +29,92 @@ using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 
-static Canvas* CastToCanvas(OH_Drawing_Canvas* cCanvas)
+static Canvas* CastToCanvas(Keels_Drawing_Canvas* cCanvas)
 {
     return reinterpret_cast<Canvas*>(cCanvas);
 }
 
-static const Path& CastToPath(const OH_Drawing_Path& cPath)
+static const Path& CastToPath(const Keels_Drawing_Path& cPath)
 {
     return reinterpret_cast<const Path&>(cPath);
 }
 
-static const Brush& CastToBrush(const OH_Drawing_Brush& cBrush)
+static const Brush& CastToBrush(const Keels_Drawing_Brush& cBrush)
 {
     return reinterpret_cast<const Brush&>(cBrush);
 }
 
-static const Pen& CastToPen(const OH_Drawing_Pen& cPen)
+static const Pen& CastToPen(const Keels_Drawing_Pen& cPen)
 {
     return reinterpret_cast<const Pen&>(cPen);
 }
 
-static const Keels::Rosen::Drawing::Region& CastToRegion(const OH_Drawing_Region& cRegion)
+static const Keels::Rosen::Drawing::Region& CastToRegion(const Keels_Drawing_Region& cRegion)
 {
     return reinterpret_cast<const Keels::Rosen::Drawing::Region&>(cRegion);
 }
 
-static const Bitmap& CastToBitmap(const OH_Drawing_Bitmap& cBitmap)
+static const Bitmap& CastToBitmap(const Keels_Drawing_Bitmap& cBitmap)
 {
     return reinterpret_cast<const Bitmap&>(cBitmap);
 }
 
-static const Drawing::Rect& CastToRect(const OH_Drawing_Rect& cRect)
+static const Drawing::Rect& CastToRect(const Keels_Drawing_Rect& cRect)
 {
     return reinterpret_cast<const Drawing::Rect&>(cRect);
 }
 
-static const Point& CastToPoint(const OH_Drawing_Point& cPoint)
+static const Point& CastToPoint(const Keels_Drawing_Point& cPoint)
 {
     return reinterpret_cast<const Point&>(cPoint);
 }
 
-static const Point& CastToPoint(const OH_Drawing_Point2D& cPoint)
+static const Point& CastToPoint(const Keels_Drawing_Point2D& cPoint)
 {
     return reinterpret_cast<const Point&>(cPoint);
 }
 
-static const Point3& CastToPoint3(OH_Drawing_Point3D& cPoint3)
+static const Point3& CastToPoint3(Keels_Drawing_Point3D& cPoint3)
 {
     return reinterpret_cast<const Point3&>(cPoint3);
 }
 
-static const RoundRect& CastToRoundRect(const OH_Drawing_RoundRect& cRoundRect)
+static const RoundRect& CastToRoundRect(const Keels_Drawing_RoundRect& cRoundRect)
 {
     return reinterpret_cast<const RoundRect&>(cRoundRect);
 }
 
-static const TextBlob* CastToTextBlob(const OH_Drawing_TextBlob* cTextBlob)
+static const TextBlob* CastToTextBlob(const Keels_Drawing_TextBlob* cTextBlob)
 {
     return reinterpret_cast<const TextBlob*>(cTextBlob);
 }
 
-static const Matrix& CastToMatrix(const OH_Drawing_Matrix& cMatrix)
+static const Matrix& CastToMatrix(const Keels_Drawing_Matrix& cMatrix)
 {
     return reinterpret_cast<const Matrix&>(cMatrix);
 }
 
-static const Image& CastToImage(const OH_Drawing_Image& cImage)
+static const Image& CastToImage(const Keels_Drawing_Image& cImage)
 {
     return reinterpret_cast<const Image&>(cImage);
 }
 
-static const SamplingOptions& CastToSamplingOptions(const OH_Drawing_SamplingOptions& cSamplingOptions)
+static const SamplingOptions& CastToSamplingOptions(const Keels_Drawing_SamplingOptions& cSamplingOptions)
 {
     return reinterpret_cast<const SamplingOptions&>(cSamplingOptions);
 }
 
-static const Font& CastToFont(const OH_Drawing_Font& cFont)
+static const Font& CastToFont(const Keels_Drawing_Font& cFont)
 {
     return reinterpret_cast<const Font&>(cFont);
 }
 
-OH_Drawing_Canvas* OH_Drawing_CanvasCreate()
+Keels_Drawing_Canvas* Keels_Drawing_CanvasCreate()
 {
-    return (OH_Drawing_Canvas*)new Canvas;
+    return (Keels_Drawing_Canvas*)new Canvas;
 }
 
-void OH_Drawing_CanvasDestroy(OH_Drawing_Canvas* cCanvas)
+void Keels_Drawing_CanvasDestroy(Keels_Drawing_Canvas* cCanvas)
 {
     if (!cCanvas) {
         return;
@@ -122,84 +122,84 @@ void OH_Drawing_CanvasDestroy(OH_Drawing_Canvas* cCanvas)
     delete CastToCanvas(cCanvas);
 }
 
-void OH_Drawing_CanvasBind(OH_Drawing_Canvas* cCanvas, OH_Drawing_Bitmap* cBitmap)
+void Keels_Drawing_CanvasBind(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Bitmap* cBitmap)
 {
     if (cBitmap == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->Bind(CastToBitmap(*cBitmap));
 }
 
-void OH_Drawing_CanvasAttachPen(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Pen* cPen)
+void Keels_Drawing_CanvasAttachPen(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Pen* cPen)
 {
     if (cPen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->AttachPen(CastToPen(*cPen));
 }
 
-void OH_Drawing_CanvasDetachPen(OH_Drawing_Canvas* cCanvas)
+void Keels_Drawing_CanvasDetachPen(Keels_Drawing_Canvas* cCanvas)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DetachPen();
 }
 
-void OH_Drawing_CanvasAttachBrush(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Brush* cBrush)
+void Keels_Drawing_CanvasAttachBrush(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Brush* cBrush)
 {
     if (cBrush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->AttachBrush(CastToBrush(*cBrush));
 }
 
-void OH_Drawing_CanvasDetachBrush(OH_Drawing_Canvas* cCanvas)
+void Keels_Drawing_CanvasDetachBrush(Keels_Drawing_Canvas* cCanvas)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DetachBrush();
 }
 
-void OH_Drawing_CanvasSave(OH_Drawing_Canvas* cCanvas)
+void Keels_Drawing_CanvasSave(Keels_Drawing_Canvas* cCanvas)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->Save();
 }
 
-void OH_Drawing_CanvasSaveLayer(
-    OH_Drawing_Canvas* cCanvas, const OH_Drawing_Rect* cRect, const OH_Drawing_Brush* cBrush)
+void Keels_Drawing_CanvasSaveLayer(
+    Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Rect* cRect, const Keels_Drawing_Brush* cBrush)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
 
@@ -208,41 +208,41 @@ void OH_Drawing_CanvasSaveLayer(
     canvas->SaveLayer(slr);
 }
 
-void OH_Drawing_CanvasRestore(OH_Drawing_Canvas* cCanvas)
+void Keels_Drawing_CanvasRestore(Keels_Drawing_Canvas* cCanvas)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->Restore();
 }
 
-uint32_t OH_Drawing_CanvasGetSaveCount(OH_Drawing_Canvas* cCanvas)
+uint32_t Keels_Drawing_CanvasGetSaveCount(Keels_Drawing_Canvas* cCanvas)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0;
     }
     return canvas->GetSaveCount();
 }
 
-void OH_Drawing_CanvasRestoreToCount(OH_Drawing_Canvas* cCanvas, uint32_t saveCount)
+void Keels_Drawing_CanvasRestoreToCount(Keels_Drawing_Canvas* cCanvas, uint32_t saveCount)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->RestoreToCount(saveCount);
 }
 
-void OH_Drawing_CanvasDrawLine(OH_Drawing_Canvas* cCanvas, float x1, float y1, float x2, float y2)
+void Keels_Drawing_CanvasDrawLine(Keels_Drawing_Canvas* cCanvas, float x1, float y1, float x2, float y2)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Point startPt(x1, y1);
@@ -250,70 +250,70 @@ void OH_Drawing_CanvasDrawLine(OH_Drawing_Canvas* cCanvas, float x1, float y1, f
     canvas->DrawLine(startPt, endPt);
 }
 
-void OH_Drawing_CanvasDrawPath(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Path* cPath)
+void Keels_Drawing_CanvasDrawPath(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Path* cPath)
 {
     if (cPath == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DrawPath(CastToPath(*cPath));
 }
 
-void OH_Drawing_CanvasDrawPoints(
-    OH_Drawing_Canvas* cCanvas, OH_Drawing_PointMode mode, uint32_t count, const OH_Drawing_Point2D* pts)
+void Keels_Drawing_CanvasDrawPoints(
+    Keels_Drawing_Canvas* cCanvas, Keels_Drawing_PointMode mode, uint32_t count, const Keels_Drawing_Point2D* pts)
 {
     if (pts == nullptr || count == 0) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
 
-    if (mode < POINT_MODE_POINTS || mode > POINT_MODE_POLYGON) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (mode < KEELS_POINT_MODE_POINTS || mode > KEELS_POINT_MODE_POLYGON) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     const Point* points = reinterpret_cast<const Point*>(pts);
     canvas->DrawPoints(static_cast<PointMode>(mode), count, points);
 }
 
-void OH_Drawing_CanvasDrawVertices(OH_Drawing_Canvas* cCanvas, OH_Drawing_VertexMode vertexMode, int32_t vertexCount,
-    const OH_Drawing_Point2D* positions, const OH_Drawing_Point2D* texs, const uint32_t* colors, int32_t indexCount,
-    const uint16_t* indices, OH_Drawing_BlendMode mode)
+void Keels_Drawing_CanvasDrawVertices(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_VertexMode vertexMode, int32_t vertexCount,
+    const Keels_Drawing_Point2D* positions, const Keels_Drawing_Point2D* texs, const uint32_t* colors, int32_t indexCount,
+    const uint16_t* indices, Keels_Drawing_BlendMode mode)
 {
     // 3 means the minimum number of vertices required for a triangle
     if (positions == nullptr || vertexCount < 3 || (indexCount < 3 && indexCount != 0)) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
 
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
 
     if (vertexMode < VERTEX_MODE_TRIANGLES || vertexMode > VERTEX_MODE_TRIANGLE_FAN) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
 
-    if (mode < BLEND_MODE_CLEAR || mode > BLEND_MODE_LUMINOSITY) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (mode < KEELS_BLEND_MODE_CLEAR || mode > KEELS_BLEND_MODE_LUMINOSITY) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
 
     Point* positionsPoint = new (std::nothrow) Point[vertexCount];
     if (positionsPoint == nullptr) {
-        LOGE("OH_Drawing_CanvasDrawVertices: new position point failed.");
+        LOGE("Keels_Drawing_CanvasDrawVertices: new position point failed.");
         return;
     }
     for (int32_t i = 0; i < vertexCount; ++i) {
@@ -325,7 +325,7 @@ void OH_Drawing_CanvasDrawVertices(OH_Drawing_Canvas* cCanvas, OH_Drawing_Vertex
         texsPoint = new (std::nothrow) Point[vertexCount];
         if (texsPoint == nullptr) {
             delete[] positionsPoint;
-            LOGE("OH_Drawing_CanvasDrawVertices: new texs point failed.");
+            LOGE("Keels_Drawing_CanvasDrawVertices: new texs point failed.");
             return;
         }
         for (int32_t i = 0; i < vertexCount; i++) {
@@ -344,61 +344,61 @@ void OH_Drawing_CanvasDrawVertices(OH_Drawing_Canvas* cCanvas, OH_Drawing_Vertex
     delete[] texsPoint;
 }
 
-void OH_Drawing_CanvasDrawBackground(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Brush* cBrush)
+void Keels_Drawing_CanvasDrawBackground(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Brush* cBrush)
 {
     if (cBrush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DrawBackground(CastToBrush(*cBrush));
 }
 
-void OH_Drawing_CanvasDrawRegion(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Region* cRegion)
+void Keels_Drawing_CanvasDrawRegion(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Region* cRegion)
 {
     if (cRegion == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DrawRegion(CastToRegion(*cRegion));
 }
 
-void OH_Drawing_CanvasDrawBitmap(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Bitmap* cBitmap, float left, float top)
+void Keels_Drawing_CanvasDrawBitmap(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Bitmap* cBitmap, float left, float top)
 {
     if (cBitmap == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DrawBitmap(CastToBitmap(*cBitmap), left, top);
 }
 
-void OH_Drawing_CanvasDrawPixelMapRect(OH_Drawing_Canvas* cCanvas, OH_Drawing_PixelMap* pixelMap,
-    const OH_Drawing_Rect* src, const OH_Drawing_Rect* dst, const OH_Drawing_SamplingOptions* cSampingOptions)
+void Keels_Drawing_CanvasDrawPixelMapRect(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_PixelMap* pixelMap,
+    const Keels_Drawing_Rect* src, const Keels_Drawing_Rect* dst, const Keels_Drawing_SamplingOptions* cSampingOptions)
 {
 #ifdef OHOS_PLATFORM
     std::shared_ptr<Media::PixelMap> p = nullptr;
     switch (NativePixelMapManager::GetInstance().GetNativePixelMapType(pixelMap)) {
         case NativePixelMapType::OBJECT_FROM_C:
             if (pixelMap) {
-                p = reinterpret_cast<OH_PixelmapNative*>(pixelMap)->GetInnerPixelmap();
+                p = reinterpret_cast<Keels_PixelmapNative*>(pixelMap)->GetInnerPixelmap();
             }
             break;
         case NativePixelMapType::OBJECT_FROM_JS:
-            p = Media::PixelMapNative_GetPixelMap(reinterpret_cast<NativePixelMap_*>(pixelMap));
+            p = Media::PixelMapNative_GetPixelMap(reinterpret_cast<Keels_NativePixelMap_*>(pixelMap));
             break;
         default:
             break;
@@ -409,12 +409,12 @@ void OH_Drawing_CanvasDrawPixelMapRect(OH_Drawing_Canvas* cCanvas, OH_Drawing_Pi
 #endif
 }
 
-void OH_Drawing_CanvasDrawBitmapRect(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Bitmap* cBitmap,
-    const OH_Drawing_Rect* src, const OH_Drawing_Rect* dst, const OH_Drawing_SamplingOptions* cSampling)
+void Keels_Drawing_CanvasDrawBitmapRect(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Bitmap* cBitmap,
+    const Keels_Drawing_Rect* src, const Keels_Drawing_Rect* dst, const Keels_Drawing_SamplingOptions* cSampling)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cBitmap == nullptr || dst == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     const Bitmap& bitmap = CastToBitmap(*cBitmap);
@@ -431,254 +431,254 @@ void OH_Drawing_CanvasDrawBitmapRect(OH_Drawing_Canvas* cCanvas, const OH_Drawin
     }
 }
 
-void OH_Drawing_CanvasDrawRect(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Rect* cRect)
+void Keels_Drawing_CanvasDrawRect(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Rect* cRect)
 {
     if (cRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DrawRect(CastToRect(*cRect));
 }
 
-void OH_Drawing_CanvasDrawCircle(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Point* cPoint, float radius)
+void Keels_Drawing_CanvasDrawCircle(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Point* cPoint, float radius)
 {
     if (cPoint == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (radius <= 0) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DrawCircle(CastToPoint(*cPoint), radius);
 }
 
-void OH_Drawing_CanvasDrawOval(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Rect* cRect)
+void Keels_Drawing_CanvasDrawOval(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Rect* cRect)
 {
     if (cRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DrawOval(CastToRect(*cRect));
 }
 
-void OH_Drawing_CanvasDrawArc(
-    OH_Drawing_Canvas* cCanvas, const OH_Drawing_Rect* cRect, float startAngle, float sweepAngle)
+void Keels_Drawing_CanvasDrawArc(
+    Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Rect* cRect, float startAngle, float sweepAngle)
 {
     if (cRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DrawArc(CastToRect(*cRect), startAngle, sweepAngle);
 }
 
-void OH_Drawing_CanvasDrawRoundRect(OH_Drawing_Canvas* cCanvas, const OH_Drawing_RoundRect* cRoundRect)
+void Keels_Drawing_CanvasDrawRoundRect(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_RoundRect* cRoundRect)
 {
     if (cRoundRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DrawRoundRect(CastToRoundRect(*cRoundRect));
 }
 
-OH_Drawing_ErrorCode OH_Drawing_CanvasDrawSingleCharacter(
-    OH_Drawing_Canvas* cCanvas, const char* str, const OH_Drawing_Font* cFont, float x, float y)
+Keels_Drawing_ErrorCode Keels_Drawing_CanvasDrawSingleCharacter(
+    Keels_Drawing_Canvas* cCanvas, const char* str, const Keels_Drawing_Font* cFont, float x, float y)
 {
     if (str == nullptr || cFont == nullptr) {
-        return OH_DRAWING_ERROR_INVALID_PARAMETER;
+        return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        return OH_DRAWING_ERROR_INVALID_PARAMETER;
+        return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
     }
     size_t len = strlen(str);
     if (len == 0) {
-        return OH_DRAWING_ERROR_INVALID_PARAMETER;
+        return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
     }
     const char* currentStr = str;
     int32_t unicode = SkUTF::NextUTF8(&currentStr, currentStr + len);
     canvas->DrawSingleCharacter(unicode, CastToFont(*cFont), x, y);
-    return OH_DRAWING_SUCCESS;
+    return KEELS_DRAWING_SUCCESS;
 }
 
-void OH_Drawing_CanvasDrawTextBlob(OH_Drawing_Canvas* cCanvas, const OH_Drawing_TextBlob* cTextBlob, float x, float y)
+void Keels_Drawing_CanvasDrawTextBlob(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_TextBlob* cTextBlob, float x, float y)
 {
     if (cTextBlob == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DrawTextBlob(CastToTextBlob(cTextBlob), x, y);
 }
 
-void OH_Drawing_CanvasClipRect(
-    OH_Drawing_Canvas* cCanvas, const OH_Drawing_Rect* cRect, OH_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
+void Keels_Drawing_CanvasClipRect(
+    Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Rect* cRect, Keels_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
 {
     if (cRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
 
     if (cClipOp < DIFFERENCE || cClipOp > INTERSECT) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     canvas->ClipRect(CastToRect(*cRect), static_cast<ClipOp>(cClipOp), doAntiAlias);
 }
 
-void OH_Drawing_CanvasClipRoundRect(OH_Drawing_Canvas* cCanvas, const OH_Drawing_RoundRect* cRoundRect,
-    OH_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
+void Keels_Drawing_CanvasClipRoundRect(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_RoundRect* cRoundRect,
+    Keels_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
 {
     if (cRoundRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
 
     if (cClipOp < DIFFERENCE || cClipOp > INTERSECT) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     canvas->ClipRoundRect(CastToRoundRect(*cRoundRect), static_cast<ClipOp>(cClipOp), doAntiAlias);
 }
 
-void OH_Drawing_CanvasClipPath(
-    OH_Drawing_Canvas* cCanvas, const OH_Drawing_Path* cPath, OH_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
+void Keels_Drawing_CanvasClipPath(
+    Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Path* cPath, Keels_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
 {
     if (cPath == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
 
     if (cClipOp < DIFFERENCE || cClipOp > INTERSECT) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     canvas->ClipPath(CastToPath(*cPath), static_cast<ClipOp>(cClipOp), doAntiAlias);
 }
 
-void OH_Drawing_CanvasRotate(OH_Drawing_Canvas* cCanvas, float degrees, float px, float py)
+void Keels_Drawing_CanvasRotate(Keels_Drawing_Canvas* cCanvas, float degrees, float px, float py)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->Rotate(degrees, px, py);
 }
 
-void OH_Drawing_CanvasTranslate(OH_Drawing_Canvas* cCanvas, float dx, float dy)
+void Keels_Drawing_CanvasTranslate(Keels_Drawing_Canvas* cCanvas, float dx, float dy)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->Translate(dx, dy);
 }
 
-void OH_Drawing_CanvasScale(OH_Drawing_Canvas* cCanvas, float sx, float sy)
+void Keels_Drawing_CanvasScale(Keels_Drawing_Canvas* cCanvas, float sx, float sy)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->Scale(sx, sy);
 }
 
-void OH_Drawing_CanvasSkew(OH_Drawing_Canvas* cCanvas, float sx, float sy)
+void Keels_Drawing_CanvasSkew(Keels_Drawing_Canvas* cCanvas, float sx, float sy)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->Shear(sx, sy);
 }
 
-void OH_Drawing_CanvasClear(OH_Drawing_Canvas* cCanvas, uint32_t color)
+void Keels_Drawing_CanvasClear(Keels_Drawing_Canvas* cCanvas, uint32_t color)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->Clear(color);
 }
 
-int32_t OH_Drawing_CanvasGetWidth(OH_Drawing_Canvas* cCanvas)
+int32_t Keels_Drawing_CanvasGetWidth(Keels_Drawing_Canvas* cCanvas)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0;
     }
     return canvas->GetWidth();
 }
 
-int32_t OH_Drawing_CanvasGetHeight(OH_Drawing_Canvas* cCanvas)
+int32_t Keels_Drawing_CanvasGetHeight(Keels_Drawing_Canvas* cCanvas)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0;
     }
     return canvas->GetHeight();
 }
 
-void OH_Drawing_CanvasGetLocalClipBounds(OH_Drawing_Canvas* cCanvas, OH_Drawing_Rect* cRect)
+void Keels_Drawing_CanvasGetLocalClipBounds(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Rect* cRect)
 {
     if (cRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Drawing::Rect rect = canvas->GetLocalClipBounds();
@@ -686,11 +686,11 @@ void OH_Drawing_CanvasGetLocalClipBounds(OH_Drawing_Canvas* cCanvas, OH_Drawing_
     *outRect = rect;
 }
 
-void OH_Drawing_CanvasGetTotalMatrix(OH_Drawing_Canvas* cCanvas, OH_Drawing_Matrix* cMatrix)
+void Keels_Drawing_CanvasGetTotalMatrix(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Matrix* cMatrix)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cMatrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Matrix matrix = canvas->GetTotalMatrix();
@@ -698,60 +698,60 @@ void OH_Drawing_CanvasGetTotalMatrix(OH_Drawing_Canvas* cCanvas, OH_Drawing_Matr
     *outMatrix = matrix;
 }
 
-void OH_Drawing_CanvasConcatMatrix(OH_Drawing_Canvas* cCanvas, OH_Drawing_Matrix* cMatrix)
+void Keels_Drawing_CanvasConcatMatrix(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Matrix* cMatrix)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cMatrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->ConcatMatrix(*reinterpret_cast<Matrix*>(cMatrix));
 }
 
-void OH_Drawing_CanvasDrawShadow(OH_Drawing_Canvas* cCanvas, OH_Drawing_Path* cPath, OH_Drawing_Point3D cPlaneParams,
-    OH_Drawing_Point3D cDevLightPos, float lightRadius, uint32_t ambientColor, uint32_t spotColor,
-    OH_Drawing_CanvasShadowFlags flag)
+void Keels_Drawing_CanvasDrawShadow(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Path* cPath, Keels_Drawing_Point3D cPlaneParams,
+    Keels_Drawing_Point3D cDevLightPos, float lightRadius, uint32_t ambientColor, uint32_t spotColor,
+    Keels_Drawing_CanvasShadowFlags flag)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cPath == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (flag < SHADOW_FLAGS_NONE || flag > SHADOW_FLAGS_ALL) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     canvas->DrawShadow(*reinterpret_cast<Path*>(cPath), CastToPoint3(cPlaneParams), CastToPoint3(cDevLightPos),
         lightRadius, Color(ambientColor), Color(spotColor), static_cast<ShadowFlags>(flag));
 }
 
-void OH_Drawing_CanvasSetMatrix(OH_Drawing_Canvas* cCanvas, OH_Drawing_Matrix* matrix)
+void Keels_Drawing_CanvasSetMatrix(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Matrix* matrix)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->SetMatrix(CastToMatrix(*matrix));
 }
 
-void OH_Drawing_CanvasResetMatrix(OH_Drawing_Canvas* cCanvas)
+void Keels_Drawing_CanvasResetMatrix(Keels_Drawing_Canvas* cCanvas)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->ResetMatrix();
 }
 
-void OH_Drawing_CanvasDrawImageRectWithSrc(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Image* cImage,
-    const OH_Drawing_Rect* src, const OH_Drawing_Rect* dst, const OH_Drawing_SamplingOptions* cSampling,
-    OH_Drawing_SrcRectConstraint constraint)
+void Keels_Drawing_CanvasDrawImageRectWithSrc(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Image* cImage,
+    const Keels_Drawing_Rect* src, const Keels_Drawing_Rect* dst, const Keels_Drawing_SamplingOptions* cSampling,
+    Keels_Drawing_SrcRectConstraint constraint)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cImage == nullptr || src == nullptr || dst == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DrawImageRect(CastToImage(*cImage), CastToRect(*src), CastToRect(*dst),
@@ -759,24 +759,24 @@ void OH_Drawing_CanvasDrawImageRectWithSrc(OH_Drawing_Canvas* cCanvas, const OH_
         static_cast<SrcRectConstraint>(constraint));
 }
 
-void OH_Drawing_CanvasDrawImageRect(
-    OH_Drawing_Canvas* cCanvas, OH_Drawing_Image* cImage, OH_Drawing_Rect* dst, OH_Drawing_SamplingOptions* cSampling)
+void Keels_Drawing_CanvasDrawImageRect(
+    Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Image* cImage, Keels_Drawing_Rect* dst, Keels_Drawing_SamplingOptions* cSampling)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cImage == nullptr || dst == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DrawImageRect(CastToImage(*cImage), CastToRect(*dst),
         cSampling ? CastToSamplingOptions(*cSampling) : Drawing::SamplingOptions());
 }
 
-bool OH_Drawing_CanvasReadPixels(OH_Drawing_Canvas* cCanvas, OH_Drawing_Image_Info* cImageInfo, void* dstPixels,
+bool Keels_Drawing_CanvasReadPixels(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Image_Info* cImageInfo, void* dstPixels,
     uint32_t dstRowBytes, int32_t srcX, int32_t srcY)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cImageInfo == nullptr || dstPixels == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     ImageInfo imageInfo(cImageInfo->width, cImageInfo->height, static_cast<ColorType>(cImageInfo->colorType),
@@ -784,87 +784,87 @@ bool OH_Drawing_CanvasReadPixels(OH_Drawing_Canvas* cCanvas, OH_Drawing_Image_In
     return canvas->ReadPixels(imageInfo, dstPixels, dstRowBytes, srcX, srcY);
 }
 
-bool OH_Drawing_CanvasReadPixelsToBitmap(
-    OH_Drawing_Canvas* cCanvas, OH_Drawing_Bitmap* cBitmap, int32_t srcX, int32_t srcY)
+bool Keels_Drawing_CanvasReadPixelsToBitmap(
+    Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Bitmap* cBitmap, int32_t srcX, int32_t srcY)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cBitmap == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return canvas->ReadPixels(CastToBitmap(*cBitmap), srcX, srcY);
 }
 
-OH_Drawing_ErrorCode OH_Drawing_CanvasIsClipEmpty(OH_Drawing_Canvas* cCanvas, bool* isClipEmpty)
+Keels_Drawing_ErrorCode Keels_Drawing_CanvasIsClipEmpty(Keels_Drawing_Canvas* cCanvas, bool* isClipEmpty)
 {
     if (isClipEmpty == nullptr) {
-        return OH_DRAWING_ERROR_INVALID_PARAMETER;
+        return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        return OH_DRAWING_ERROR_INVALID_PARAMETER;
+        return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
     }
     *isClipEmpty = canvas->IsClipEmpty();
-    return OH_DRAWING_SUCCESS;
+    return KEELS_DRAWING_SUCCESS;
 }
 
-OH_Drawing_ErrorCode OH_Drawing_CanvasGetImageInfo(OH_Drawing_Canvas* cCanvas, OH_Drawing_Image_Info* cImageInfo)
+Keels_Drawing_ErrorCode Keels_Drawing_CanvasGetImageInfo(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Image_Info* cImageInfo)
 {
     if (cCanvas == nullptr || cImageInfo == nullptr) {
-        return OH_DRAWING_ERROR_INVALID_PARAMETER;
+        return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
     }
     ImageInfo imageInfo = CastToCanvas(cCanvas)->GetImageInfo();
 
     cImageInfo->width = imageInfo.GetWidth();
     cImageInfo->height = imageInfo.GetHeight();
-    cImageInfo->colorType = static_cast<OH_Drawing_ColorFormat>(imageInfo.GetColorType());
-    cImageInfo->alphaType = static_cast<OH_Drawing_AlphaFormat>(imageInfo.GetAlphaType());
-    return OH_DRAWING_SUCCESS;
+    cImageInfo->colorType = static_cast<Keels_Drawing_ColorFormat>(imageInfo.GetColorType());
+    cImageInfo->alphaType = static_cast<Keels_Drawing_AlphaFormat>(imageInfo.GetAlphaType());
+    return KEELS_DRAWING_SUCCESS;
 }
 
-OH_Drawing_ErrorCode OH_Drawing_CanvasClipRegion(
-    OH_Drawing_Canvas* cCanvas, const OH_Drawing_Region* cRegion, OH_Drawing_CanvasClipOp op)
+Keels_Drawing_ErrorCode Keels_Drawing_CanvasClipRegion(
+    Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Region* cRegion, Keels_Drawing_CanvasClipOp op)
 {
     if (cRegion == nullptr) {
-        return OH_DRAWING_ERROR_INVALID_PARAMETER;
+        return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        return OH_DRAWING_ERROR_INVALID_PARAMETER;
+        return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
     }
 
     if (op < DIFFERENCE || op > INTERSECT) {
-        return OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        return KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
     }
     canvas->ClipRegion(CastToRegion(*cRegion), static_cast<ClipOp>(op));
-    return OH_DRAWING_SUCCESS;
+    return KEELS_DRAWING_SUCCESS;
 }
 
-OH_Drawing_ErrorCode OH_Drawing_CanvasDrawPoint(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Point2D* cPoint)
+Keels_Drawing_ErrorCode Keels_Drawing_CanvasDrawPoint(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Point2D* cPoint)
 {
     if (cPoint == nullptr) {
-        return OH_DRAWING_ERROR_INVALID_PARAMETER;
+        return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
     }
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        return OH_DRAWING_ERROR_INVALID_PARAMETER;
+        return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
     }
     canvas->DrawPoint(CastToPoint(*cPoint));
-    return OH_DRAWING_SUCCESS;
+    return KEELS_DRAWING_SUCCESS;
 }
 
-OH_Drawing_ErrorCode OH_Drawing_CanvasDrawColor(
-    OH_Drawing_Canvas* cCanvas, uint32_t color, OH_Drawing_BlendMode cBlendMode)
+Keels_Drawing_ErrorCode Keels_Drawing_CanvasDrawColor(
+    Keels_Drawing_Canvas* cCanvas, uint32_t color, Keels_Drawing_BlendMode cBlendMode)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
-        return OH_DRAWING_ERROR_INVALID_PARAMETER;
+        return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
     }
 
-    if (cBlendMode < BLEND_MODE_CLEAR || cBlendMode > BLEND_MODE_LUMINOSITY) {
-        return OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (cBlendMode < KEELS_BLEND_MODE_CLEAR || cBlendMode > KEELS_BLEND_MODE_LUMINOSITY) {
+        return KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
     }
 
     canvas->DrawColor(color, static_cast<BlendMode>(cBlendMode));
-    return OH_DRAWING_SUCCESS;
+    return KEELS_DRAWING_SUCCESS;
 }

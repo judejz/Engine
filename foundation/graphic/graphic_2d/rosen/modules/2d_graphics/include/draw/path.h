@@ -64,8 +64,8 @@ enum class PathAddMode {
 };
 
 enum class PathMeasureMatrixFlags {
-    GET_POSITION_MATRIX,
-    GET_TANGENT_MATRIX,
+    KEELS_GET_POSITION_MATRIX,
+    KEELS_GET_TANGENT_MATRIX,
     GET_POS_AND_TAN_MATRIX,
 };
 

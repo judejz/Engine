@@ -34,17 +34,17 @@ typedef enum {
     ARKUI_TRANSITION_EFFECT_ASYMMETRIC,
 } ArkUI_TransitionEffectType;
 
-struct ArkUI_TransitionEffect {
+struct Keels_ArkUI_TransitionEffect {
     ArkUI_TransitionEffectType type;
     float opacity;
-    ArkUI_TranslationOptions* translate;
-    ArkUI_ScaleOptions* scale;
-    ArkUI_RotationOptions* rotate;
-    ArkUI_TransitionEdge move;
-    ArkUI_TransitionEffect* appear;
-    ArkUI_TransitionEffect* disappear;
-    ArkUI_TransitionEffect* combine;
-    ArkUI_AnimateOption* animation;
+    Keels_ArkUI_TranslationOptions* translate;
+    Keels_ArkUI_ScaleOptions* scale;
+    Keels_ArkUI_RotationOptions* rotate;
+    Keels_ArkUI_TransitionEdge move;
+    Keels_ArkUI_TransitionEffect* appear;
+    Keels_ArkUI_TransitionEffect* disappear;
+    Keels_ArkUI_TransitionEffect* combine;
+    Keels_ArkUI_AnimateOption* animation;
     ArkUITransitionEffectOption* toEffectOption;
 };
 
@@ -53,7 +53,7 @@ struct ArkUI_TransitionEffect {
 #endif
 
 namespace Keels::Ace::TransitionModel {
-ArkUITransitionEffectOption* ConvertToEffectOption(ArkUI_TransitionEffect* effectOption);
+ArkUITransitionEffectOption* ConvertToEffectOption(Keels_ArkUI_TransitionEffect* effectOption);
 }; // namespace Keels::Ace::TransitionModel
 
 #endif

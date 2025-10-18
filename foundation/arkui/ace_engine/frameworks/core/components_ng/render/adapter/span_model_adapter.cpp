@@ -105,7 +105,7 @@ RefPtr<SpanItem> SpanModelNG::CreateSpanItem(ArkUI_SpanItem* item)
     return spanItem;
 }
 
-ParagraphStyle SpanModelNG::CreateParagraphStyle(ArkUI_StyledString* styledString)
+ParagraphStyle SpanModelNG::CreateParagraphStyle(Keels_ArkUI_StyledString* styledString)
 {
     auto typoStyle = reinterpret_cast<Rosen::TypographyStyle*>(styledString->paragraphStyle);
     TextDirection textDirection;

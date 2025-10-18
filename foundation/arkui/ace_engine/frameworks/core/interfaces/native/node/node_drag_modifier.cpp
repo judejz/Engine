@@ -61,23 +61,24 @@ uint64_t CalculateModifierKeyState(const std::vector<Keels::Ace::KeyCode>& statu
 {
     uint64_t modifierKeysState = 0;
     // check ctrl
+
     if ((std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_CTRL_LEFT) != std::end(status)) ||
         (std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_CTRL_RIGHT) != std::end(status))) {
-        modifierKeysState |= ARKUI_MODIFIER_KEY_CTRL;
+        modifierKeysState |= KEELS_ARKUI_MODIFIER_KEY_CTRL;
     }
     // check alt
     if ((std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_ALT_LEFT) != std::end(status)) ||
         (std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_ALT_RIGHT) != std::end(status))) {
-        modifierKeysState |= ARKUI_MODIFIER_KEY_ALT;
+        modifierKeysState |= KEELS_ARKUI_MODIFIER_KEY_ALT;
     }
     // check shift
     if ((std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_SHIFT_LEFT) != std::end(status)) ||
         (std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_SHIFT_RIGHT) != std::end(status))) {
-        modifierKeysState |= ARKUI_MODIFIER_KEY_SHIFT;
+        modifierKeysState |= KEELS_ARKUI_MODIFIER_KEY_SHIFT;
     }
     // check fn
     if (std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_FN) != std::end(status)) {
-        modifierKeysState |= ARKUI_MODIFIER_KEY_FN;
+        modifierKeysState |= KEELS_ARKUI_MODIFIER_KEY_FN;
     }
 
     return modifierKeysState;

@@ -33,6 +33,6 @@ public:
     ~DrawBitmapRect2() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
 };
 #endif // DRAWBITMAPRECT_H

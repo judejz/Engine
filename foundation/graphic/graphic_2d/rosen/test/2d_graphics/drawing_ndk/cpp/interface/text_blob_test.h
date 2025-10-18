@@ -30,7 +30,7 @@ public:
     ~TextBlobBuilderCreate() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 614 ms 1000次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 614 ms 1000次
 };
 
 class TextBlobCreateFromText : public TestBase {
@@ -42,7 +42,7 @@ public:
     ~TextBlobCreateFromText() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 440 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 440 ms 100次
 };
 
 class TextBlobCreateFromPosText : public TestBase {
@@ -54,7 +54,7 @@ public:
     ~TextBlobCreateFromPosText() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 230 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 230 ms 100次
 };
 
 class TextBlobCreateFromString : public TestBase {
@@ -66,7 +66,7 @@ public:
     ~TextBlobCreateFromString() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 486 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 486 ms 100次
 };
 
 class TextBlobGetBounds : public TestBase {
@@ -78,7 +78,7 @@ public:
     ~TextBlobGetBounds() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 365 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 365 ms 100次
 };
 
 class TextBlobBuilderAllocRunPos : public TestBase {
@@ -89,7 +89,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 #endif // INTERFACE_TEXT_BLOB_TEST_H

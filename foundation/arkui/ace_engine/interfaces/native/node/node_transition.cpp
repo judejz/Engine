@@ -30,7 +30,7 @@ ArkUITransitionEffectOption* CreateEffectOption()
     return effectOption;
 }
 
-ArkUITransitionEffectOption* ConvertToEffectOption(ArkUI_TransitionEffect* effectOption)
+ArkUITransitionEffectOption* ConvertToEffectOption(Keels_ArkUI_TransitionEffect* effectOption)
 {
     CHECK_NULL_RETURN(effectOption, nullptr);
     auto* toEffectOption = CreateEffectOption();

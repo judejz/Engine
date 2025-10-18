@@ -33,8 +33,8 @@
  * @since 12
  */
 
-#ifndef ARKUI_NATIVE_INTERFACE_H
-#define ARKUI_NATIVE_INTERFACE_H
+#ifndef KEELS_NATIVE_INTERFACE_H
+#define KEELS_NATIVE_INTERFACE_H
 
 #include <stdint.h>
 
@@ -49,41 +49,41 @@ extern "C" {
  */
 typedef enum {
     /** API related to UI components. For details, see the struct definition in <arkui/native_node.h>. */
-    ARKUI_NATIVE_NODE,
+    KEELS_ARKUI_NATIVE_NODE,
     /** API related to dialog boxes. For details, see the struct definition in <arkui/native_dialog.h>. */
-    ARKUI_NATIVE_DIALOG,
+    KEELS_ARKUI_NATIVE_DIALOG,
     /** API related to gestures. For details, see the struct definition in <arkui/native_gesture.h>. */
-    ARKUI_NATIVE_GESTURE,
+    KEELS_ARKUI_NATIVE_GESTURE,
     /** API related to animations. For details, see the struct definition in <arkui/native_animate.h>.*/
-    ARKUI_NATIVE_ANIMATE,
-} ArkUI_NativeAPIVariantKind;
+    KEELS_ARKUI_NATIVE_ANIMATE,
+} Keels_ArkUI_NativeAPIVariantKind;
 
 /**
  * @brief Obtains the native API set of a specified type.
  *
- * @param type Indicates the type of the native API set provided by ArkUI, for example, <b>ARKUI_NATIVE_NODE</b>
- * and <b>ARKUI_NATIVE_GESTURE</b>.
+ * @param type Indicates the type of the native API set provided by ArkUI, for example, <b>KEELS_ARKUI_NATIVE_NODE</b>
+ * and <b>KEELS_ARKUI_NATIVE_GESTURE</b>.
  * @param sturctName Indicates the name of a native struct defined in the corresponding header file, for example,
- * <b>ArkUI_NativeNodeAPI_1</b> in <arkui/native_node.h>.
+ * <b>Keels_ArkUI_NativeNodeAPI_1</b> in <arkui/native_node.h>.
  * @return Returns the pointer to the abstract native API, which can be used after being converted into a specific type.
  * @code {.cpp}
  * #include<arkui/native_interface.h>
  * #include<arkui/native_node.h>
  * #include<arkui/native_gesture.h>
  *
- * auto* anyNativeAPI = OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1");
+ * auto* anyNativeAPI = Keels_ArkUI_QueryModuleInterfaceByName(KEELS_ARKUI_NATIVE_NODE, "Keels_ArkUI_NativeNodeAPI_1");
  * if (anyNativeAPI) {
- *     auto nativeNodeApi = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(anyNativeAPI);
+ *     auto nativeNodeApi = reinterpret_cast<Keels_ArkUI_NativeNodeAPI_1*>(anyNativeAPI);
  * }
- * auto anyGestureAPI = OH_ArkUI_QueryModuleInterface(ARKUI_NATIVE_GESTURE, "ArkUI_NativeGestureAPI_1");
+ * auto anyGestureAPI = OH_ArkUI_QueryModuleInterface(KEELS_ARKUI_NATIVE_GESTURE, "Keels_ArkUI_NativeGestureAPI_1");
  * if (anyNativeAPI) {
- *     auto basicGestureApi = reinterpret_cast<ArkUI_NativeGestureAPI_1*>(anyGestureAPI);
+ *     auto basicGestureApi = reinterpret_cast<Keels_ArkUI_NativeGestureAPI_1*>(anyGestureAPI);
  * }
  * @endcode
  *
  * @since 12
  */
-void* OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type, const char* structName);
+void* Keels_ArkUI_QueryModuleInterfaceByName(Keels_ArkUI_NativeAPIVariantKind type, const char* structName);
 
 /**
  * @brief Obtains the macro function corresponding to a struct pointer based on the struct type.
@@ -92,15 +92,15 @@ void* OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type, const
  * #include<arkui/native_interface.h>
  * #include<arkui/native_node.h>
  *
- * ArkUI_NativeNodeAPI_1* nativeNodeApi = nullptr;
- * OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, nativeNodeApi);
+ * Keels_ArkUI_NativeNodeAPI_1* nativeNodeApi = nullptr;
+ * OH_ArkUI_GetModuleInterface(KEELS_ARKUI_NATIVE_NODE, Keels_ArkUI_NativeNodeAPI_1, nativeNodeApi);
  * @endcode
  *
  * @since 12
  */
 #define OH_ArkUI_GetModuleInterface(nativeAPIVariantKind, structType, structPtr)                     \
     do {                                                                                             \
-        void* anyNativeAPI = OH_ArkUI_QueryModuleInterfaceByName(nativeAPIVariantKind, #structType); \
+        void* anyNativeAPI = Keels_ArkUI_QueryModuleInterfaceByName(nativeAPIVariantKind, #structType); \
         if (anyNativeAPI) {                                                                          \
             structPtr = (structType*)(anyNativeAPI);                                                 \
         }                                                                                            \
@@ -110,5 +110,5 @@ void* OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type, const
 };
 #endif
 
-#endif // ARKUI_NATIVE_INTERFACE_H
+#endif // KEELS_NATIVE_INTERFACE_H
 /** @} */

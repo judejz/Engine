@@ -30,7 +30,7 @@ public:
     ~Dashing() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
 };
 
 class Dashing2 : public TestBase {
@@ -39,7 +39,7 @@ public:
     ~Dashing2() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
 };
 
 class Dashing4 : public TestBase {
@@ -52,9 +52,9 @@ protected:
         int fOnInterval;
         int fOffInterval;
     };
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
-    void DashingNum(OH_Drawing_Canvas* canvas, OH_Drawing_Pen* pen);
-    void DashingTow(OH_Drawing_Canvas* canvas, OH_Drawing_Pen* pen);
-    void DashingThree(OH_Drawing_Canvas* canvas, OH_Drawing_Pen* pen);
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
+    void DashingNum(Keels_Drawing_Canvas* canvas, Keels_Drawing_Pen* pen);
+    void DashingTow(Keels_Drawing_Canvas* canvas, Keels_Drawing_Pen* pen);
+    void DashingThree(Keels_Drawing_Canvas* canvas, Keels_Drawing_Pen* pen);
 };
 #endif // DASHING_H

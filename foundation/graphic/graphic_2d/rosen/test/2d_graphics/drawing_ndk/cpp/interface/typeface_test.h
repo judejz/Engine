@@ -33,7 +33,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class TypefaceCreateFromFile : public TestBase {
@@ -47,7 +47,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class TypefaceCreateFromStream : public TestBase {
@@ -61,7 +61,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 #endif // INTERFACE_TYPEFACE_TEST_H

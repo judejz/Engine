@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef ARKUI_NATIVE_NODE_STYLED_STRING_H
-#define ARKUI_NATIVE_NODE_STYLED_STRING_H
+#ifndef KEELS_NATIVE_NODE_STYLED_STRING_H
+#define KEELS_NATIVE_NODE_STYLED_STRING_H
 
 #include <stack>
 #include <string>
@@ -29,7 +29,7 @@ struct ArkUI_SpanItem {
     void* placeholder = nullptr;
 };
 
-struct ArkUI_StyledString {
+struct Keels_ArkUI_StyledString {
     void* builder = nullptr;
     void* paragraph = nullptr;
     void* paragraphStyle = nullptr;
@@ -40,4 +40,4 @@ struct ArkUI_StyledString {
 #ifdef __cplusplus
 };
 #endif
-#endif // ARKUI_NATIVE_NODE_STYLED_STRING_H
+#endif // KEELS_NATIVE_NODE_STYLED_STRING_H

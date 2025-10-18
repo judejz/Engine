@@ -32,7 +32,7 @@ static std::mutex g_fontStyleSetLockMutex;
 static std::unordered_map<void*, std::shared_ptr<FontMgr>> g_fontMgrMap;
 static std::unordered_map<void*, std::shared_ptr<FontStyleSet>> g_fontStyleSetMap;
 
-static FontMgr* CastToFontMgr(OH_Drawing_FontMgr* drawingFontMgr)
+static FontMgr* CastToFontMgr(Keels_Drawing_FontMgr* drawingFontMgr)
 {
     FontMgr* fontMgr = reinterpret_cast<FontMgr*>(drawingFontMgr);
     auto it = g_fontMgrMap.find(fontMgr);
@@ -42,15 +42,15 @@ static FontMgr* CastToFontMgr(OH_Drawing_FontMgr* drawingFontMgr)
     return fontMgr;
 }
 
-OH_Drawing_FontMgr* OH_Drawing_FontMgrCreate()
+Keels_Drawing_FontMgr* Keels_Drawing_FontMgrCreate()
 {
     std::shared_ptr<FontMgr> fontMgr = FontMgr::CreateDefaultFontMgr();
     std::lock_guard<std::mutex> lock(g_fontMgrLockMutex);
     g_fontMgrMap.insert({ fontMgr.get(), fontMgr });
-    return (OH_Drawing_FontMgr*)fontMgr.get();
+    return (Keels_Drawing_FontMgr*)fontMgr.get();
 }
 
-void OH_Drawing_FontMgrDestroy(OH_Drawing_FontMgr* drawingFontMgr)
+void Keels_Drawing_FontMgrDestroy(Keels_Drawing_FontMgr* drawingFontMgr)
 {
     std::lock_guard<std::mutex> lock(g_fontMgrLockMutex);
     auto it = g_fontMgrMap.find(drawingFontMgr);
@@ -60,7 +60,7 @@ void OH_Drawing_FontMgrDestroy(OH_Drawing_FontMgr* drawingFontMgr)
     g_fontMgrMap.erase(it);
 }
 
-int OH_Drawing_FontMgrGetFamilyCount(OH_Drawing_FontMgr* drawingFontMgr)
+int Keels_Drawing_FontMgrGetFamilyCount(Keels_Drawing_FontMgr* drawingFontMgr)
 {
     FontMgr* fontMgr = CastToFontMgr(drawingFontMgr);
     if (fontMgr == nullptr) {
@@ -87,7 +87,7 @@ static bool CopyStrData(char** destination, const std::string& source)
     return true;
 }
 
-char* OH_Drawing_FontMgrGetFamilyName(OH_Drawing_FontMgr* drawingFontMgr, int index)
+char* Keels_Drawing_FontMgrGetFamilyName(Keels_Drawing_FontMgr* drawingFontMgr, int index)
 {
     FontMgr* fontMgr = CastToFontMgr(drawingFontMgr);
     if (fontMgr == nullptr) {
@@ -103,7 +103,7 @@ char* OH_Drawing_FontMgrGetFamilyName(OH_Drawing_FontMgr* drawingFontMgr, int in
     return familyName;
 }
 
-void OH_Drawing_FontMgrDestroyFamilyName(char* familyName)
+void Keels_Drawing_FontMgrDestroyFamilyName(char* familyName)
 {
     if (familyName == nullptr) {
         return;
@@ -111,7 +111,7 @@ void OH_Drawing_FontMgrDestroyFamilyName(char* familyName)
     delete[] familyName;
 }
 
-OH_Drawing_FontStyleSet* OH_Drawing_FontMgrCreateFontStyleSet(OH_Drawing_FontMgr* drawingFontMgr, int index)
+Keels_Drawing_FontStyleSet* Keels_Drawing_FontMgrCreateFontStyleSet(Keels_Drawing_FontMgr* drawingFontMgr, int index)
 {
     FontMgr* fontMgr = CastToFontMgr(drawingFontMgr);
     if (fontMgr == nullptr) {
@@ -121,10 +121,10 @@ OH_Drawing_FontStyleSet* OH_Drawing_FontMgrCreateFontStyleSet(OH_Drawing_FontMgr
     std::shared_ptr<FontStyleSet> sharedFontStyleSet(fontStyleSet);
     std::lock_guard<std::mutex> lock(g_fontStyleSetLockMutex);
     g_fontStyleSetMap.insert({ sharedFontStyleSet.get(), sharedFontStyleSet });
-    return (OH_Drawing_FontStyleSet*)sharedFontStyleSet.get();
+    return (Keels_Drawing_FontStyleSet*)sharedFontStyleSet.get();
 }
 
-void OH_Drawing_FontMgrDestroyFontStyleSet(OH_Drawing_FontStyleSet* drawingFontStyleSet)
+void Keels_Drawing_FontMgrDestroyFontStyleSet(Keels_Drawing_FontStyleSet* drawingFontStyleSet)
 {
     std::lock_guard<std::mutex> lock(g_fontStyleSetLockMutex);
     auto it = g_fontStyleSetMap.find(drawingFontStyleSet);
@@ -134,7 +134,7 @@ void OH_Drawing_FontMgrDestroyFontStyleSet(OH_Drawing_FontStyleSet* drawingFontS
     g_fontStyleSetMap.erase(it);
 }
 
-OH_Drawing_FontStyleSet* OH_Drawing_FontMgrMatchFamily(OH_Drawing_FontMgr* drawingFontMgr, const char* familyName)
+Keels_Drawing_FontStyleSet* Keels_Drawing_FontMgrMatchFamily(Keels_Drawing_FontMgr* drawingFontMgr, const char* familyName)
 {
     FontMgr* fontMgr = CastToFontMgr(drawingFontMgr);
     if (fontMgr == nullptr) {
@@ -147,11 +147,11 @@ OH_Drawing_FontStyleSet* OH_Drawing_FontMgrMatchFamily(OH_Drawing_FontMgr* drawi
     std::shared_ptr<FontStyleSet> sharedFontStyleSet(fontStyleSet);
     std::lock_guard<std::mutex> lock(g_fontStyleSetLockMutex);
     g_fontStyleSetMap.insert({ sharedFontStyleSet.get(), sharedFontStyleSet });
-    return (OH_Drawing_FontStyleSet*)sharedFontStyleSet.get();
+    return (Keels_Drawing_FontStyleSet*)sharedFontStyleSet.get();
 }
 
-OH_Drawing_Typeface* OH_Drawing_FontMgrMatchFamilyStyle(
-    OH_Drawing_FontMgr* drawingFontMgr, const char* familyName, OH_Drawing_FontStyleStruct fontStyle)
+Keels_Drawing_Typeface* Keels_Drawing_FontMgrMatchFamilyStyle(
+    Keels_Drawing_FontMgr* drawingFontMgr, const char* familyName, Keels_Drawing_FontStyleStruct fontStyle)
 {
     FontMgr* fontMgr = CastToFontMgr(drawingFontMgr);
     if (fontMgr == nullptr) {
@@ -163,13 +163,13 @@ OH_Drawing_Typeface* OH_Drawing_FontMgrMatchFamilyStyle(
         return nullptr;
     }
     std::shared_ptr<Typeface> sharedTypeface(typeface);
-    OH_Drawing_Typeface* drawingTypeface = reinterpret_cast<OH_Drawing_Typeface*>(sharedTypeface.get());
+    Keels_Drawing_Typeface* drawingTypeface = reinterpret_cast<Keels_Drawing_Typeface*>(sharedTypeface.get());
     TypefaceMgr::GetInstance().Insert(drawingTypeface, sharedTypeface);
     return drawingTypeface;
 }
 
-OH_Drawing_Typeface* OH_Drawing_FontMgrMatchFamilyStyleCharacter(OH_Drawing_FontMgr* drawingFontMgr,
-    const char* familyName, OH_Drawing_FontStyleStruct fontStyle, const char* bcp47[], int bcp47Count,
+Keels_Drawing_Typeface* Keels_Drawing_FontMgrMatchFamilyStyleCharacter(Keels_Drawing_FontMgr* drawingFontMgr,
+    const char* familyName, Keels_Drawing_FontStyleStruct fontStyle, const char* bcp47[], int bcp47Count,
     int32_t character)
 {
     FontMgr* fontMgr = CastToFontMgr(drawingFontMgr);
@@ -183,12 +183,12 @@ OH_Drawing_Typeface* OH_Drawing_FontMgrMatchFamilyStyleCharacter(OH_Drawing_Font
         return nullptr;
     }
     std::shared_ptr<Typeface> sharedTypeface(typeface);
-    OH_Drawing_Typeface* drawingTypeface = reinterpret_cast<OH_Drawing_Typeface*>(sharedTypeface.get());
+    Keels_Drawing_Typeface* drawingTypeface = reinterpret_cast<Keels_Drawing_Typeface*>(sharedTypeface.get());
     TypefaceMgr::GetInstance().Insert(drawingTypeface, sharedTypeface);
     return drawingTypeface;
 }
 
-OH_Drawing_Typeface* OH_Drawing_FontStyleSetCreateTypeface(OH_Drawing_FontStyleSet* fontStyleSet, int index)
+Keels_Drawing_Typeface* Keels_Drawing_FontStyleSetCreateTypeface(Keels_Drawing_FontStyleSet* fontStyleSet, int index)
 {
     FontStyleSet* converFontStyleSet = reinterpret_cast<FontStyleSet*>(fontStyleSet);
     if (converFontStyleSet == nullptr) {
@@ -200,16 +200,16 @@ OH_Drawing_Typeface* OH_Drawing_FontStyleSetCreateTypeface(OH_Drawing_FontStyleS
     }
     std::shared_ptr<Typeface> typeface(drawingTypeface);
     TypefaceMgr::GetInstance().Insert(drawingTypeface, typeface);
-    return reinterpret_cast<OH_Drawing_Typeface*>(drawingTypeface);
+    return reinterpret_cast<Keels_Drawing_Typeface*>(drawingTypeface);
 }
 
-OH_Drawing_FontStyleStruct OH_Drawing_FontStyleSetGetStyle(
-    OH_Drawing_FontStyleSet* fontStyleSet, int32_t index, char** styleName)
+Keels_Drawing_FontStyleStruct Keels_Drawing_FontStyleSetGetStyle(
+    Keels_Drawing_FontStyleSet* fontStyleSet, int32_t index, char** styleName)
 {
-    OH_Drawing_FontStyleStruct fontStyleStruct;
-    fontStyleStruct.weight = FONT_WEIGHT_400;
-    fontStyleStruct.width = FONT_WIDTH_NORMAL;
-    fontStyleStruct.slant = FONT_STYLE_NORMAL;
+    Keels_Drawing_FontStyleStruct fontStyleStruct;
+    fontStyleStruct.weight = KEELS_FONT_WEIGHT_400;
+    fontStyleStruct.width = KEELS_FONT_WIDTH_NORMAL;
+    fontStyleStruct.slant = KEELS_FONT_STYLE_NORMAL;
     if (styleName == nullptr) {
         return fontStyleStruct;
     }
@@ -236,13 +236,13 @@ OH_Drawing_FontStyleStruct OH_Drawing_FontStyleSetGetStyle(
         return fontStyleStruct;
     }
     *styleName = allocatedMemoryForStyleName;
-    fontStyleStruct.weight = static_cast<OH_Drawing_FontWeight>(tempFontStyle.GetWeight());
-    fontStyleStruct.width = static_cast<OH_Drawing_FontWidth>(tempFontStyle.GetWidth());
-    fontStyleStruct.slant = static_cast<OH_Drawing_FontStyle>(tempFontStyle.GetSlant());
+    fontStyleStruct.weight = static_cast<Keels_Drawing_FontWeight>(tempFontStyle.GetWeight());
+    fontStyleStruct.width = static_cast<Keels_Drawing_FontWidth>(tempFontStyle.GetWidth());
+    fontStyleStruct.slant = static_cast<Keels_Drawing_FontStyle>(tempFontStyle.GetSlant());
     return fontStyleStruct;
 }
 
-void OH_Drawing_FontStyleSetFreeStyleName(char** styleName)
+void Keels_Drawing_FontStyleSetFreeStyleName(char** styleName)
 {
     if (styleName == nullptr) {
         return;
@@ -254,8 +254,8 @@ void OH_Drawing_FontStyleSetFreeStyleName(char** styleName)
     return;
 }
 
-OH_Drawing_Typeface* OH_Drawing_FontStyleSetMatchStyle(
-    OH_Drawing_FontStyleSet* fontStyleSet, OH_Drawing_FontStyleStruct fontStyleStruct)
+Keels_Drawing_Typeface* Keels_Drawing_FontStyleSetMatchStyle(
+    Keels_Drawing_FontStyleSet* fontStyleSet, Keels_Drawing_FontStyleStruct fontStyleStruct)
 {
     FontStyleSet* converFontStyleSet = reinterpret_cast<FontStyleSet*>(fontStyleSet);
     if (converFontStyleSet == nullptr) {
@@ -268,10 +268,10 @@ OH_Drawing_Typeface* OH_Drawing_FontStyleSetMatchStyle(
     }
     std::shared_ptr<Typeface> typeface(drawingTypeface);
     TypefaceMgr::GetInstance().Insert(drawingTypeface, typeface);
-    return reinterpret_cast<OH_Drawing_Typeface*>(drawingTypeface);
+    return reinterpret_cast<Keels_Drawing_Typeface*>(drawingTypeface);
 }
 
-int OH_Drawing_FontStyleSetCount(OH_Drawing_FontStyleSet* fontStyleSet)
+int Keels_Drawing_FontStyleSetCount(Keels_Drawing_FontStyleSet* fontStyleSet)
 {
     FontStyleSet* converFontStyleSet = reinterpret_cast<FontStyleSet*>(fontStyleSet);
     if (converFontStyleSet == nullptr) {
