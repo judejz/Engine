@@ -659,7 +659,7 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
                  width, height, reinterpret_cast<int64_t>(window));
     OHOS::Rosen::CreateOhosWindow(window, width, height);
-    OHOS::Rosen::StartRSRenderThread();
+    OHOS::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
     OHOS::Ace::NG::OhosCreateFrameNodeTree();
 }
 

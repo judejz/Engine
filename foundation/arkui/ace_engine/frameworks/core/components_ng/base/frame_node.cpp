@@ -479,14 +479,14 @@ void OhosCreateFrameNodeTree() {
 
     auto text = FrameNode::CreateFrameNode("Text", 2, tp, false);
     auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
-    textLayout->UpdateContent("Hello world 1735");
+    textLayout->UpdateContent("Hello world 1455");
     TextModelNG::SetFontSize(text.GetRawPtr(), Dimension(100.0));
     auto textPattern = text->GetPattern<TextPattern>();
     textPattern->SetTextController(AceType::MakeRefPtr<TextController>());
     textPattern->GetTextController()->SetPattern(WeakPtr(textPattern));
     textPattern->ClearSelectionMenu();
-    
-    auto pipeline = PipelineContext::GetCurrentContext();
+
+    auto pipeline = PipelineContext::GetCurrentContextSafely();
     auto draggable = pipeline->GetDraggable<TextTheme>();
     text->SetDraggable(draggable);
     auto gestureHub = text->GetOrCreateGestureEventHub();
