@@ -665,7 +665,10 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
                  width, height, reinterpret_cast<int64_t>(window));
     OHOS::Rosen::CreateOhosWindow(window, width, height);
-    OHOS::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
+    OhosLogPrint("ohosOnSurfaceCreated -1");
+    OHOS::Rosen::StartRSRenderThread();
+    //OHOS::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
+    OhosLogPrint("ohosOnSurfaceCreated -2");
     OHOS::Ace::NG::OhosCreateFrameNodeTree();
 }
 
@@ -675,8 +678,8 @@ static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
 
 static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window) {
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceDestroyed");
-    OHOS::Rosen::DestroyOhosWindow();
     OHOS::Rosen::StopRSRenderThread();
+    OHOS::Rosen::DestroyOhosWindow();
 }
 
 static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window) {

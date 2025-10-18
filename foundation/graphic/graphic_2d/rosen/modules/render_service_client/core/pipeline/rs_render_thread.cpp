@@ -81,6 +81,8 @@ static void SystemCallSetThreadName(const std::string& name)
 #endif
 }
 
+void OhosLogPrint(const std::string &msg);
+
 namespace OHOS {
 
 namespace Rosen {
@@ -166,13 +168,17 @@ RSRenderThread::~RSRenderThread()
 
 void StartRSRenderThread()
 {
+    OhosLogPrint("StartRSRenderThread -1");
 #ifdef ROSEN_OHOS_KEELS
     RSRenderThread::Instance().ResetWaiting();
 #endif
+    OhosLogPrint("StartRSRenderThread -2");
     RSRenderThread::Instance().Start();
+    OhosLogPrint("StartRSRenderThread -4");
 #ifdef ROSEN_OHOS_KEELS
     RSRenderThread::Instance().WaitForInit();
 #endif
+    OhosLogPrint("StartRSRenderThread -4");
 }
 
 void StopRSRenderThread()
