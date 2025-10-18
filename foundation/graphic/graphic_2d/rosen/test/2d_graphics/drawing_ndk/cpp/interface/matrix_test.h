@@ -31,7 +31,7 @@ public:
     ~MatrixReset() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class MatrixConcat : public TestBase {
@@ -43,7 +43,7 @@ public:
     ~MatrixConcat() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class MatrixInvert : public TestBase {
@@ -55,7 +55,7 @@ public:
     ~MatrixInvert() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class MatrixSetPolyToPoly : public TestBase {
@@ -67,7 +67,7 @@ public:
     ~MatrixSetPolyToPoly() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class MatrixPreRotate : public TestBase {
@@ -79,7 +79,7 @@ public:
     ~MatrixPreRotate() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class MatrixPostScale : public TestBase {
@@ -91,7 +91,7 @@ public:
     ~MatrixPostScale() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class MatrixPostTranslate : public TestBase {
@@ -103,7 +103,7 @@ public:
     ~MatrixPostTranslate() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class MatrixIsEqual : public TestBase {
@@ -115,7 +115,7 @@ public:
     ~MatrixIsEqual() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 #endif // INTERFACE_MATRIX_TEST_H

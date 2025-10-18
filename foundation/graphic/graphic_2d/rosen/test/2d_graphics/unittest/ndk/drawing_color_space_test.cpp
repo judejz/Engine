@@ -43,9 +43,9 @@ void NativeDrawingColorSpaceTest::TearDown() {}
  */
 HWTEST_F(NativeDrawingColorSpaceTest, NativeDrawingColorSpaceTest_ColorSpace001, TestSize.Level1)
 {
-    OH_Drawing_ColorSpace* colorSpace = OH_Drawing_ColorSpaceCreateSrgb();
+    Keels_Drawing_ColorSpace* colorSpace = Keels_Drawing_ColorSpaceCreateSrgb();
     EXPECT_NE(colorSpace, nullptr);
-    OH_Drawing_ColorSpaceDestroy(colorSpace);
+    Keels_Drawing_ColorSpaceDestroy(colorSpace);
 }
 
 /*
@@ -56,9 +56,9 @@ HWTEST_F(NativeDrawingColorSpaceTest, NativeDrawingColorSpaceTest_ColorSpace001,
  */
 HWTEST_F(NativeDrawingColorSpaceTest, NativeDrawingColorSpaceTest_ColorSpace002, TestSize.Level1)
 {
-    OH_Drawing_ColorSpace* colorSpace = OH_Drawing_ColorSpaceCreateSrgbLinear();
+    Keels_Drawing_ColorSpace* colorSpace = Keels_Drawing_ColorSpaceCreateSrgbLinear();
     EXPECT_NE(colorSpace, nullptr);
-    OH_Drawing_ColorSpaceDestroy(colorSpace);
+    Keels_Drawing_ColorSpaceDestroy(colorSpace);
 }
 } // namespace Drawing
 } // namespace Rosen

@@ -44,9 +44,9 @@ void MaskFilterTest(const uint8_t* data, size_t size)
     uint32_t blurType = GetObject<uint32_t>();
     float sigma = GetObject<float>();
     bool respectCTM = GetObject<bool>();
-    OH_Drawing_MaskFilter* maskFilter = OH_Drawing_MaskFilterCreateBlur(
-        static_cast<OH_Drawing_BlurType>(blurType % BLUR_TYPE_ENUM_SIZE), sigma, respectCTM);
-    OH_Drawing_MaskFilterDestroy(maskFilter);
+    Keels_Drawing_MaskFilter* maskFilter = Keels_Drawing_MaskFilterCreateBlur(
+        static_cast<Keels_Drawing_BlurType>(blurType % BLUR_TYPE_ENUM_SIZE), sigma, respectCTM);
+    Keels_Drawing_MaskFilterDestroy(maskFilter);
 }
 
 } // namespace Drawing

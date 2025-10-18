@@ -21,16 +21,16 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-struct NativePixelMap_;
+struct Keels_NativePixelMap_;
 #ifdef __cplusplus
 };
 #endif
 
 namespace Keels {
 namespace Media {
-PixelMapNapi* OH_PixelMapNative_GetPixelMapNapi(struct NativePixelMap_* nativePixelMap);
+PixelMapNapi* OH_PixelMapNative_GetPixelMapNapi(struct Keels_NativePixelMap_* nativePixelMap);
 
-std::shared_ptr<Keels::Media::PixelMap> PixelMapNative_GetPixelMap(struct NativePixelMap_* nativePixelMap)
+std::shared_ptr<Keels::Media::PixelMap> PixelMapNative_GetPixelMap(struct Keels_NativePixelMap_* nativePixelMap)
 {
     auto ptr = OH_PixelMapNative_GetPixelMapNapi(nativePixelMap);
     return ptr == nullptr ? nullptr : ptr->GetPixelNapiInner();
