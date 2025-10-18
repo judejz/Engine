@@ -21,21 +21,21 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static SamplingOptions* CastToSamplingOptions(OH_Drawing_SamplingOptions* cSamplingOptions)
+static SamplingOptions* CastToSamplingOptions(Keels_Drawing_SamplingOptions* cSamplingOptions)
 {
     return reinterpret_cast<SamplingOptions*>(cSamplingOptions);
 }
 
-OH_Drawing_SamplingOptions* OH_Drawing_SamplingOptionsCreate(OH_Drawing_FilterMode fm, OH_Drawing_MipmapMode mm)
+Keels_Drawing_SamplingOptions* Keels_Drawing_SamplingOptionsCreate(Keels_Drawing_FilterMode fm, Keels_Drawing_MipmapMode mm)
 {
-    if (mm < MIPMAP_MODE_NONE || mm > MIPMAP_MODE_LINEAR) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (mm < KEELS_MIPMAP_MODE_NONE || mm > KEELS_MIPMAP_MODE_LINEAR) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return nullptr;
     }
-    return (OH_Drawing_SamplingOptions*)new SamplingOptions(static_cast<FilterMode>(fm), static_cast<MipmapMode>(mm));
+    return (Keels_Drawing_SamplingOptions*)new SamplingOptions(static_cast<FilterMode>(fm), static_cast<MipmapMode>(mm));
 }
 
-void OH_Drawing_SamplingOptionsDestroy(OH_Drawing_SamplingOptions* cSamplingOptions)
+void Keels_Drawing_SamplingOptionsDestroy(Keels_Drawing_SamplingOptions* cSamplingOptions)
 {
     if (!cSamplingOptions) {
         return;

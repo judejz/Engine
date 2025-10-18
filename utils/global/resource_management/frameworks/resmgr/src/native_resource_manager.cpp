@@ -249,13 +249,13 @@ ResourceManager_ErrorCode OH_ResourceManager_GetMediaDataByName(const NativeReso
 }
 
 ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptor(const NativeResourceManager *mgr,
-    uint32_t resId, ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
+    uint32_t resId, Keels_ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
 {
     return OH_ResourceManager_GetDrawableDescriptorData(mgr, resId, drawableDescriptor, density, type);
 }
 
 ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorData(const NativeResourceManager *mgr,
-    uint32_t resId, ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
+    uint32_t resId, Keels_ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
 {
     if (mgr == nullptr || drawableDescriptor == nullptr) {
         return ResourceManager_ErrorCode::ERROR_CODE_INVALID_INPUT_PARAMETER;
@@ -286,13 +286,13 @@ ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorData(const Nat
 }
 
 ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorByName(const NativeResourceManager *mgr,
-    const char *resName, ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
+    const char *resName, Keels_ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
 {
     return OH_ResourceManager_GetDrawableDescriptorDataByName(mgr, resName, drawableDescriptor, density, type);
 }
 
 ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorDataByName(const NativeResourceManager *mgr,
-    const char *resName, ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
+    const char *resName, Keels_ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
 {
     if (mgr == nullptr || drawableDescriptor == nullptr) {
         return ResourceManager_ErrorCode::ERROR_CODE_INVALID_INPUT_PARAMETER;

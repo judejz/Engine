@@ -32,40 +32,40 @@ enum {
     K_H = 340,
 };
 
-static void drawline(OH_Drawing_Canvas* canvas, int on, int off, OH_Drawing_Pen* pen, Dashings dashings)
+static void drawline(Keels_Drawing_Canvas* canvas, int on, int off, Keels_Drawing_Pen* pen, Dashings dashings)
 {
     float intervals[] = {
         float(on),
         float(off),
     };
-    OH_Drawing_PathEffect* effect = OH_Drawing_CreateDashPathEffect(intervals, 2, dashings.phase);
-    OH_Drawing_PenSetPathEffect(pen, effect);
-    OH_Drawing_CanvasAttachPen(canvas, pen);
-    OH_Drawing_CanvasDrawLine(canvas, dashings.startX, dashings.startY, dashings.finalX, dashings.finalY);
-    OH_Drawing_CanvasDetachPen(canvas);
-    OH_Drawing_PathEffectDestroy(effect);
+    Keels_Drawing_PathEffect* effect = Keels_Drawing_CreateDashPathEffect(intervals, 2, dashings.phase);
+    Keels_Drawing_PenSetPathEffect(pen, effect);
+    Keels_Drawing_CanvasAttachPen(canvas, pen);
+    Keels_Drawing_CanvasDrawLine(canvas, dashings.startX, dashings.startY, dashings.finalX, dashings.finalY);
+    Keels_Drawing_CanvasDetachPen(canvas);
+    Keels_Drawing_PathEffectDestroy(effect);
 }
 
-static void show_zero_len_dash(OH_Drawing_Canvas* canvas)
+static void show_zero_len_dash(Keels_Drawing_Canvas* canvas)
 {
     Dashings dashings;
     dashings.finalX = (0);
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
     drawline(canvas, 2, 2, pen, dashings); // 2, 2int on, int off
     float width = 2;
-    OH_Drawing_PenSetWidth(pen, width);
-    OH_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
+    Keels_Drawing_PenSetWidth(pen, width);
+    Keels_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
     drawline(canvas, 4, 4, pen, dashings);     // 4, 4int on, int off
-    OH_Drawing_PenDestroy(pen);
+    Keels_Drawing_PenDestroy(pen);
 }
 
-static void show_giant_dash(OH_Drawing_Canvas* canvas)
+static void show_giant_dash(Keels_Drawing_Canvas* canvas)
 {
     Dashings dashings;
     dashings.finalX = (20 * 1000); // 20, 1000 int on, int off
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
     drawline(canvas, 1, 1, pen, dashings); // 1,20, 1000 int on, int off
-    OH_Drawing_PenDestroy(pen);
+    Keels_Drawing_PenDestroy(pen);
 }
 
 Dashing::Dashing()
@@ -78,12 +78,12 @@ Dashing::Dashing()
 
 Dashing::~Dashing() {}
 
-void Dashing::OnTestFunction(OH_Drawing_Canvas* canvas)
+void Dashing::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
     Dashings dashings;
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_CanvasTranslate(canvas, 20, 20); // 20, 20平移坐标
-    OH_Drawing_CanvasTranslate(canvas, 0, 0.5); // 0, 0.5平移坐标
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_CanvasTranslate(canvas, 20, 20); // 20, 20平移坐标
+    Keels_Drawing_CanvasTranslate(canvas, 0, 0.5); // 0, 0.5平移坐标
     struct Intervals {
         int fOnInterval;
         int fOffInterval;
@@ -92,62 +92,62 @@ void Dashing::OnTestFunction(OH_Drawing_Canvas* canvas)
         for (const Intervals& data : { Intervals { 1, 1 }, Intervals { 4, 1 } }) {
             for (bool aa : { false, true }) {
                 int w = width * width * width;
-                OH_Drawing_PenSetAntiAlias(pen, aa);
-                OH_Drawing_PenSetWidth(pen, w);
+                Keels_Drawing_PenSetAntiAlias(pen, aa);
+                Keels_Drawing_PenSetWidth(pen, w);
                 int scale = w ? w : 1;
                 drawline(canvas, data.fOnInterval * scale, data.fOffInterval * scale, pen, dashings);
-                OH_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
+                Keels_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
             }
         }
     }
     show_giant_dash(canvas);
-    OH_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
+    Keels_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
     show_zero_len_dash(canvas);
-    OH_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
-    OH_Drawing_PenSetWidth(pen, 8);            // 8宽度
+    Keels_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
+    Keels_Drawing_PenSetWidth(pen, 8);            // 8宽度
     drawline(canvas, 0, 0, pen, dashings);
-    OH_Drawing_CanvasDetachPen(canvas);
-    OH_Drawing_PenDestroy(pen);
+    Keels_Drawing_CanvasDetachPen(canvas);
+    Keels_Drawing_PenDestroy(pen);
 }
 
-void make_path_line(OH_Drawing_Path* path, DrawRect rect)
+void make_path_line(Keels_Drawing_Path* path, DrawRect rect)
 {
-    OH_Drawing_PathMoveTo(path, rect.left, rect.top);
-    OH_Drawing_PathLineTo(path, rect.right, rect.bottom);
+    Keels_Drawing_PathMoveTo(path, rect.left, rect.top);
+    Keels_Drawing_PathLineTo(path, rect.right, rect.bottom);
 }
 
-void make_path_rect(OH_Drawing_Path* path, DrawRect rect)
+void make_path_rect(Keels_Drawing_Path* path, DrawRect rect)
 {
-    OH_Drawing_PathAddRect(
-        path, rect.left, rect.top, rect.right, rect.bottom, OH_Drawing_PathDirection::PATH_DIRECTION_CW);
+    Keels_Drawing_PathAddRect(
+        path, rect.left, rect.top, rect.right, rect.bottom, Keels_Drawing_PathDirection::KEELS_PATH_DIRECTION_CW);
 }
 
-void make_path_oval(OH_Drawing_Path* path, DrawRect rect)
+void make_path_oval(Keels_Drawing_Path* path, DrawRect rect)
 {
-    OH_Drawing_PathAddOvalWithInitialPoint(path, OH_Drawing_RectCreate(rect.left, rect.top, rect.right, rect.bottom),
+    Keels_Drawing_PathAddOvalWithInitialPoint(path, Keels_Drawing_RectCreate(rect.left, rect.top, rect.right, rect.bottom),
         45, // 45正方形
-        OH_Drawing_PathDirection::PATH_DIRECTION_CW);
+        Keels_Drawing_PathDirection::KEELS_PATH_DIRECTION_CW);
 }
 
-void make_path_star(OH_Drawing_Path* path, DrawRect rect)
+void make_path_star(Keels_Drawing_Path* path, DrawRect rect)
 {
     int n = 5; // star corner count
     float rad = -M_PI_2;
     const float drad = (n >> 1) * M_PI * 2 / n;
 
     DrawRect r = { 0, 0, 0, 0 };
-    OH_Drawing_PathMoveTo(path, 0, -1.0);
+    Keels_Drawing_PathMoveTo(path, 0, -1.0);
     DrawPathGetBound(r, 0, -1.0);
     for (int i = 1; i < n; i++) {
         rad += drad;
-        OH_Drawing_PathLineTo(path, cos(rad), sin(rad));
+        Keels_Drawing_PathLineTo(path, cos(rad), sin(rad));
         DrawPathGetBound(r, cos(rad), sin(rad));
     }
-    OH_Drawing_PathClose(path);
-    OH_Drawing_Matrix* m = OH_Drawing_MatrixCreate();
-    OH_Drawing_MatrixSetRectToRect(
-        m, DrawCreateRect(r), DrawCreateRect(rect), OH_Drawing_ScaleToFit::SCALE_TO_FIT_CENTER);
-    OH_Drawing_PathTransform(path, m);
+    Keels_Drawing_PathClose(path);
+    Keels_Drawing_Matrix* m = Keels_Drawing_MatrixCreate();
+    Keels_Drawing_MatrixSetRectToRect(
+        m, DrawCreateRect(r), DrawCreateRect(rect), Keels_Drawing_ScaleToFit::KEELS_SCALE_TO_FIT_CENTER);
+    Keels_Drawing_PathTransform(path, m);
 }
 
 Dashing2::Dashing2()
@@ -160,20 +160,20 @@ Dashing2::Dashing2()
 
 Dashing2::~Dashing2() {}
 
-void Dashing2::OnTestFunction(OH_Drawing_Canvas* canvas)
+void Dashing2::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
     constexpr int gIntervals[] = { 3, // 3 dashes: each count [0] followed by intervals [1..count]
         2, 10, 10, 4, 20, 5, 5, 5, 2, 2, 2 };
 
-    void (*gProc[])(OH_Drawing_Path * path, DrawRect rect) = {
+    void (*gProc[])(Keels_Drawing_Path * path, DrawRect rect) = {
         make_path_line,
         make_path_rect,
         make_path_oval,
         make_path_star,
     };
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetAntiAlias(pen, true);
-    OH_Drawing_PenSetWidth(pen, 6.0); // 6.0 宽度
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_PenSetAntiAlias(pen, true);
+    Keels_Drawing_PenSetWidth(pen, 6.0); // 6.0 宽度
 
     DrawRect bounds = { 0, 0, 120, 120 };
     bounds.Offset(20, 20); // 20 坐标
@@ -188,17 +188,17 @@ void Dashing2::OnTestFunction(OH_Drawing_Canvas* canvas)
             vals[i] = *intervals++;
         }
         float phase = vals[0] / 2;
-        OH_Drawing_PathEffect* dasheffect = OH_Drawing_CreateDashPathEffect(vals, count, phase);
-        OH_Drawing_PenSetPathEffect(pen, dasheffect);
-        OH_Drawing_CanvasAttachPen(canvas, pen);
+        Keels_Drawing_PathEffect* dasheffect = Keels_Drawing_CreateDashPathEffect(vals, count, phase);
+        Keels_Drawing_PenSetPathEffect(pen, dasheffect);
+        Keels_Drawing_CanvasAttachPen(canvas, pen);
 
         for (size_t x = 0; x < sizeof(gProc) / sizeof(gProc[0]); ++x) {
-            OH_Drawing_Path* path = OH_Drawing_PathCreate();
+            Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
             DrawRect r = bounds;
             r.Offset(x * dx, y * dy);
             gProc[x](path, r);
-            OH_Drawing_CanvasDrawPath(canvas, path);
-            OH_Drawing_PathDestroy(path);
+            Keels_Drawing_CanvasDrawPath(canvas, path);
+            Keels_Drawing_PathDestroy(path);
         }
     }
 }
@@ -213,7 +213,7 @@ Dashing4::Dashing4()
 
 Dashing4::~Dashing4() {}
 
-void Dashing4::DashingNum(OH_Drawing_Canvas* canvas, OH_Drawing_Pen* pen)
+void Dashing4::DashingNum(Keels_Drawing_Canvas* canvas, Keels_Drawing_Pen* pen)
 {
     struct Intervals {
         int fOnInterval;
@@ -224,34 +224,34 @@ void Dashing4::DashingNum(OH_Drawing_Canvas* canvas, OH_Drawing_Pen* pen)
         for (const Intervals& data : { Intervals { 1, 1 }, Intervals { 4, 2 }, Intervals { 0, 4 } }) {
             // test for zero length on interval.zero length intervals should draw.a line of squares or circles
             for (bool aa : { false, true }) {
-                for (auto cap : { LINE_ROUND_CAP, LINE_SQUARE_CAP }) {
+                for (auto cap : { KEELS_LINE_ROUND_CAP, KEELS_LINE_SQUARE_CAP }) {
                     int w = width * width * width;
-                    OH_Drawing_PenSetAntiAlias(pen, aa);
-                    OH_Drawing_PenSetWidth(pen, w);
-                    OH_Drawing_PenSetCap(pen, cap);
+                    Keels_Drawing_PenSetAntiAlias(pen, aa);
+                    Keels_Drawing_PenSetWidth(pen, w);
+                    Keels_Drawing_PenSetCap(pen, cap);
                     int scale = w ? w : 1;
 
                     drawline(canvas, data.fOnInterval * scale, data.fOffInterval * scale, pen, dashings);
-                    OH_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
+                    Keels_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
                 }
             }
         }
     }
 }
 
-void Dashing4::DashingTow(OH_Drawing_Canvas* canvas, OH_Drawing_Pen* pen)
+void Dashing4::DashingTow(Keels_Drawing_Canvas* canvas, Keels_Drawing_Pen* pen)
 {
     for (int aa = 0; aa <= 1; ++aa) {
-        OH_Drawing_PenSetAntiAlias(pen, aa);
-        OH_Drawing_PenSetWidth(pen, 8.f);
-        OH_Drawing_PenSetCap(pen, LINE_SQUARE_CAP);
+        Keels_Drawing_PenSetAntiAlias(pen, aa);
+        Keels_Drawing_PenSetWidth(pen, 8.f);
+        Keels_Drawing_PenSetCap(pen, KEELS_LINE_SQUARE_CAP);
         // Single dash element that is cut off at start and end
         {
             Dashings dashings;
             dashings.finalX = 20.0;                    // 20.0 坐标
             dashings.phase = 5.0;                      // 5.0 坐标
             drawline(canvas, 32, 16, pen, dashings);   // canvas, 32, 16, pen, 20.0, 0, 5.0 画线
-            OH_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
+            Keels_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
         }
 
         {
@@ -264,12 +264,12 @@ void Dashing4::DashingTow(OH_Drawing_Canvas* canvas, OH_Drawing_Pen* pen)
 
         {
             Dashings dashings;
-            OH_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
+            Keels_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
             dashings.finalX = 584.0;                   // 584.0 坐标
             dashings.phase = 5.0;                      // 5.0 坐标
             // Many dash elements where first and last are cut off at beginning and end respectively
             drawline(canvas, 32, 16, pen, dashings);   // canvas, 32, 16, pen, 584.0, 0, 5.0 画线
-            OH_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
+            Keels_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
         }
 
         {
@@ -279,7 +279,7 @@ void Dashing4::DashingTow(OH_Drawing_Canvas* canvas, OH_Drawing_Pen* pen)
             dashings.finalX = 600.0;                   // 600.0 坐标
             dashings.finalY = 30.0;                    // 30.0 坐标
             drawline(canvas, 32, 16, pen, dashings);   // canvas, 32, 16, pen, 600.0, 30.0 画线
-            OH_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
+            Keels_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
         }
 
         {
@@ -289,37 +289,37 @@ void Dashing4::DashingTow(OH_Drawing_Canvas* canvas, OH_Drawing_Pen* pen)
             dashings.phase = 40.0; // 40.0 坐标
             // Case where only the off interval exists on the line. Thus nothing should be drawn
             drawline(canvas, 32, 16, pen, dashings);   // canvas, 32, 16, pen, 8.0, 0.0, 40.0 画线
-            OH_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
+            Keels_Drawing_CanvasTranslate(canvas, 0, 20); // 0, 20平移坐标
         }
     }
 }
 
-void Dashing4::DashingThree(OH_Drawing_Canvas* canvas, OH_Drawing_Pen* pen)
+void Dashing4::DashingThree(Keels_Drawing_Canvas* canvas, Keels_Drawing_Pen* pen)
 {
     {
         Dashings dashings;
-        OH_Drawing_CanvasTranslate(canvas, 5, 20); // 5, 20平移坐标
-        OH_Drawing_PenSetAntiAlias(pen, true);
-        OH_Drawing_PenSetCap(pen, LINE_ROUND_CAP);
-        OH_Drawing_PenSetColor(pen, 0x44000000);
-        OH_Drawing_PenSetWidth(pen, 40);        // 40宽度
+        Keels_Drawing_CanvasTranslate(canvas, 5, 20); // 5, 20平移坐标
+        Keels_Drawing_PenSetAntiAlias(pen, true);
+        Keels_Drawing_PenSetCap(pen, KEELS_LINE_ROUND_CAP);
+        Keels_Drawing_PenSetColor(pen, 0x44000000);
+        Keels_Drawing_PenSetWidth(pen, 40);        // 40宽度
         drawline(canvas, 0, 30, pen, dashings); // 0, 30 int on, int off
     }
 
     {
         Dashings dashings;
-        OH_Drawing_CanvasTranslate(canvas, 0, 50); // 0, 50平移坐标
-        OH_Drawing_PenSetCap(pen, LINE_SQUARE_CAP);
+        Keels_Drawing_CanvasTranslate(canvas, 0, 50); // 0, 50平移坐标
+        Keels_Drawing_PenSetCap(pen, KEELS_LINE_SQUARE_CAP);
         drawline(canvas, 0, 30, pen, dashings); // 0, 30 int on, int off
     }
 
     {
         Dashings dashings;
         // Test we draw the cap when the line length is zero.
-        OH_Drawing_CanvasTranslate(canvas, 0, 50); // 0, 50平移坐标
-        OH_Drawing_PenSetCap(pen, LINE_ROUND_CAP);
-        OH_Drawing_PenSetColor(pen, 0xFF000000);
-        OH_Drawing_PenSetWidth(pen, 11); // 11宽度
+        Keels_Drawing_CanvasTranslate(canvas, 0, 50); // 0, 50平移坐标
+        Keels_Drawing_PenSetCap(pen, KEELS_LINE_ROUND_CAP);
+        Keels_Drawing_PenSetColor(pen, 0xFF000000);
+        Keels_Drawing_PenSetWidth(pen, 11); // 11宽度
         dashings.finalX = 0.0;
         drawline(canvas, 0, 30, pen, dashings); // 0, 30 int on, int off
     }
@@ -327,18 +327,18 @@ void Dashing4::DashingThree(OH_Drawing_Canvas* canvas, OH_Drawing_Pen* pen)
     {
         Dashings dashings;
         dashings.finalX = 0.0;
-        OH_Drawing_CanvasTranslate(canvas, 100, 0); // 100, 0平移坐标
+        Keels_Drawing_CanvasTranslate(canvas, 100, 0); // 100, 0平移坐标
         drawline(canvas, 1, 30, pen, dashings);     // 1, 30 int on, int off
     }
 }
 
-void Dashing4::OnTestFunction(OH_Drawing_Canvas* canvas)
+void Dashing4::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_CanvasTranslate(canvas, 20, 20);   // 20, 20平移坐标
-    OH_Drawing_CanvasTranslate(canvas, 0.5, 0.5); // 0.5, 0.5平移坐标
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_CanvasTranslate(canvas, 20, 20);   // 20, 20平移坐标
+    Keels_Drawing_CanvasTranslate(canvas, 0.5, 0.5); // 0.5, 0.5平移坐标
     DashingNum(canvas, pen);
     DashingTow(canvas, pen);
     DashingThree(canvas, pen);
-    OH_Drawing_PenDestroy(pen);
+    Keels_Drawing_PenDestroy(pen);
 }

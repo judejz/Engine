@@ -38,29 +38,29 @@ void NativeDrawingPixelMapTest::TearDown() {}
 
 /*
  * @tc.name: NativeDrawingPixelMapTest_PixelMapGetFromOhPixelMapNative001
- * @tc.desc: test for gets an <b>OH_Drawing_PixelMap</b> object.
+ * @tc.desc: test for gets an <b>Keels_Drawing_PixelMap</b> object.
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
 HWTEST_F(NativeDrawingPixelMapTest, NativeDrawingPixelMapTest_PixelMapGetFromOhPixelMapNative001, TestSize.Level1)
 {
-    OH_PixelmapNative* native = nullptr;
-    OH_Drawing_PixelMap* pixelMap = OH_Drawing_PixelMapGetFromOhPixelMapNative(native);
+    Keels_PixelmapNative* native = nullptr;
+    Keels_Drawing_PixelMap* pixelMap = Keels_Drawing_PixelMapGetFromOhPixelMapNative(native);
     EXPECT_EQ(pixelMap, nullptr);
 }
 
 /*
  * @tc.name: NativeDrawingPixelMapTest_PixelMapDissolve002
- * @tc.desc: test for dissolves the relationship between <b>OH_Drawing_PixelMap</b> object and <b>NativePixelMap_</b>
- * or <b>OH_PixelmapNative</b> which is build by 'GetFrom' function.
+ * @tc.desc: test for dissolves the relationship between <b>Keels_Drawing_PixelMap</b> object and <b>Keels_NativePixelMap_</b>
+ * or <b>Keels_PixelmapNative</b> which is build by 'GetFrom' function.
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
 HWTEST_F(NativeDrawingPixelMapTest, NativeDrawingPixelMapTest_PixelMapDissolve002, TestSize.Level1)
 {
-    OH_PixelmapNative* native = nullptr;
-    OH_Drawing_PixelMap* pixelMap = OH_Drawing_PixelMapGetFromOhPixelMapNative(native);
-    OH_Drawing_PixelMapDissolve(pixelMap);
+    Keels_PixelmapNative* native = nullptr;
+    Keels_Drawing_PixelMap* pixelMap = Keels_Drawing_PixelMapGetFromOhPixelMapNative(native);
+    Keels_Drawing_PixelMapDissolve(pixelMap);
     EXPECT_EQ(pixelMap, nullptr);
 }
 } // namespace Drawing

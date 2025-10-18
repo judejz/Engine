@@ -44,25 +44,25 @@ typedef struct {
 } DRAW_PARAM;
 
 namespace {
-void show(OH_Drawing_Canvas* canvas, OH_Drawing_Path* path)
+void show(Keels_Drawing_Canvas* canvas, Keels_Drawing_Path* path)
 {
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_BrushSetAntiAlias(brush, true);
+    Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
+    Keels_Drawing_BrushSetAntiAlias(brush, true);
     bool hasInterior = false;
-    OH_Drawing_BrushSetColor(brush, hasInterior ? color_to_565(0xFF8888FF) : 0xFF888888); // gray
-    OH_Drawing_CanvasAttachBrush(canvas, brush);
-    OH_Drawing_CanvasDrawPath(canvas, path);
-    OH_Drawing_CanvasDetachBrush(canvas);
+    Keels_Drawing_BrushSetColor(brush, hasInterior ? color_to_565(0xFF8888FF) : 0xFF888888); // gray
+    Keels_Drawing_CanvasAttachBrush(canvas, brush);
+    Keels_Drawing_CanvasDrawPath(canvas, path);
+    Keels_Drawing_CanvasDetachBrush(canvas);
 
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetAntiAlias(pen, true);
-    OH_Drawing_PenSetColor(pen, 0xFFFF0000);
-    OH_Drawing_CanvasAttachPen(canvas, pen);
-    OH_Drawing_CanvasDrawPath(canvas, path);
-    OH_Drawing_CanvasDetachPen(canvas);
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_PenSetAntiAlias(pen, true);
+    Keels_Drawing_PenSetColor(pen, 0xFFFF0000);
+    Keels_Drawing_CanvasAttachPen(canvas, pen);
+    Keels_Drawing_CanvasDrawPath(canvas, path);
+    Keels_Drawing_CanvasDetachPen(canvas);
 
-    OH_Drawing_BrushDestroy(brush);
-    OH_Drawing_PenDestroy(pen);
+    Keels_Drawing_BrushDestroy(brush);
+    Keels_Drawing_PenDestroy(pen);
 }
 
 DrawRect inset(DrawRect& r)
@@ -72,7 +72,7 @@ DrawRect inset(DrawRect& r)
     return rect;
 }
 
-void draw_sence(OH_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
+void draw_sence(Keels_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
 {
     DrawRect rect = { 0, 0, 80, 80 };   // 0, 0, 80, 80 矩形参数
     const float rad = rect.Width() / 8; // 8 用于计算矩形的内边距
@@ -83,42 +83,42 @@ void draw_sence(OH_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
     int outerCW = param.outerCW;
     int innerCW = param.innerCW;
 
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_PathSetFillType(path, doEvenOdd ? PATH_FILL_TYPE_EVEN_ODD : PATH_FILL_TYPE_WINDING);
-    OH_Drawing_PathDirection outerDir = outerCW ? PATH_DIRECTION_CW : PATH_DIRECTION_CCW;
-    OH_Drawing_PathDirection innerDir = innerCW ? PATH_DIRECTION_CW : PATH_DIRECTION_CCW;
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathSetFillType(path, doEvenOdd ? KEELS_PATH_FILL_TYPE_EVEN_ODD : KEELS_PATH_FILL_TYPE_WINDING);
+    Keels_Drawing_PathDirection outerDir = outerCW ? KEELS_PATH_DIRECTION_CW : KEELS_PATH_DIRECTION_CCW;
+    Keels_Drawing_PathDirection innerDir = innerCW ? KEELS_PATH_DIRECTION_CW : KEELS_PATH_DIRECTION_CCW;
 
     DrawRect rc = insetFirst ? inset(rect) : rect;
-    OH_Drawing_Rect* r = OH_Drawing_RectCreate(rc.left, rc.top, rc.right, rc.bottom);
-    OH_Drawing_RoundRect* rr = OH_Drawing_RoundRectCreate(r, rad, rad);
+    Keels_Drawing_Rect* r = Keels_Drawing_RectCreate(rc.left, rc.top, rc.right, rc.bottom);
+    Keels_Drawing_RoundRect* rr = Keels_Drawing_RoundRectCreate(r, rad, rad);
     if (outerRR) {
-        OH_Drawing_PathAddRoundRect(path, rr, outerDir);
+        Keels_Drawing_PathAddRoundRect(path, rr, outerDir);
     } else {
-        OH_Drawing_PathAddRect(path, rc.left, rc.top, rc.right, rc.bottom, outerDir);
+        Keels_Drawing_PathAddRect(path, rc.left, rc.top, rc.right, rc.bottom, outerDir);
     }
-    OH_Drawing_RoundRectDestroy(rr);
-    OH_Drawing_RectDestroy(r);
+    Keels_Drawing_RoundRectDestroy(rr);
+    Keels_Drawing_RectDestroy(r);
 
     rc = insetFirst ? rect : inset(rect);
-    r = OH_Drawing_RectCreate(rc.left, rc.top, rc.right, rc.bottom);
-    rr = OH_Drawing_RoundRectCreate(r, rad, rad);
+    r = Keels_Drawing_RectCreate(rc.left, rc.top, rc.right, rc.bottom);
+    rr = Keels_Drawing_RoundRectCreate(r, rad, rad);
     if (innerRR) {
-        OH_Drawing_PathAddRoundRect(path, rr, innerDir);
+        Keels_Drawing_PathAddRoundRect(path, rr, innerDir);
     } else {
-        OH_Drawing_PathAddRect(path, rc.left, rc.top, rc.right, rc.bottom, innerDir);
+        Keels_Drawing_PathAddRect(path, rc.left, rc.top, rc.right, rc.bottom, innerDir);
     }
-    OH_Drawing_RoundRectDestroy(rr);
-    OH_Drawing_RectDestroy(r);
+    Keels_Drawing_RoundRectDestroy(rr);
+    Keels_Drawing_RectDestroy(r);
 
     float dx = (i / 8) * rect.Width() * 6 / 5; //   (i / 8) * rect.Width() * 6 / 5 用于计算路径在画布上的偏移量
     float dy = (i % 8) * rect.Height() * 6 / 5; //   (i / 8) * rect.Height() * 6 / 5 用于计算路径在画布上的偏移量
     i++;
-    OH_Drawing_PathOffset(path, path, dx, dy);
+    Keels_Drawing_PathOffset(path, path, dx, dy);
     show(canvas, path);
-    OH_Drawing_PathDestroy(path);
+    Keels_Drawing_PathDestroy(path);
 }
 
-void draw_sence_innerCW(OH_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
+void draw_sence_innerCW(Keels_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
 {
     for (int innerCW = 0; innerCW <= 1; ++innerCW) { // 1 模式选择
         param.innerCW = innerCW;
@@ -126,7 +126,7 @@ void draw_sence_innerCW(OH_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
     }
 }
 
-void draw_sence_outerCW(OH_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
+void draw_sence_outerCW(Keels_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
 {
     for (int outerCW = 0; outerCW <= 1; ++outerCW) { // 1 模式选择
         param.outerCW = outerCW;
@@ -134,7 +134,7 @@ void draw_sence_outerCW(OH_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
     }
 }
 
-void draw_sence_innerRR(OH_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
+void draw_sence_innerRR(Keels_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
 {
     for (int innerRR = 0; innerRR <= 1; ++innerRR) { // 1 模式选择
         param.innerRR = innerRR;
@@ -142,7 +142,7 @@ void draw_sence_innerRR(OH_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
     }
 }
 
-void draw_sence_outerRR(OH_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
+void draw_sence_outerRR(Keels_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
 {
     for (int outerRR = 0; outerRR <= 1; ++outerRR) { // 1 模式选择
         param.outerRR = outerRR;
@@ -150,7 +150,7 @@ void draw_sence_outerRR(OH_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
     }
 }
 
-void draw_sence_doEvenOdd(OH_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
+void draw_sence_doEvenOdd(Keels_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
 {
     for (int doEvenOdd = 0; doEvenOdd <= 1; ++doEvenOdd) { // 1 模式选择
         param.doEvenOdd = doEvenOdd;
@@ -158,7 +158,7 @@ void draw_sence_doEvenOdd(OH_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
     }
 }
 
-void draw_sence_insetFirst(OH_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
+void draw_sence_insetFirst(Keels_Drawing_Canvas* canvas, DRAW_PARAM& param, int& i)
 {
     for (int insetFirst = 0; insetFirst <= 1; ++insetFirst) { // 1 模式选择
         param.insetFirst = insetFirst;
@@ -175,10 +175,10 @@ PathInterior::PathInterior()
     fileName_ = "pathinterior";
 }
 
-void PathInterior::OnTestFunction(OH_Drawing_Canvas* canvas)
+void PathInterior::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
-    OH_Drawing_CanvasClear(canvas, 0xFFDDDDDD);     // gray
-    OH_Drawing_CanvasTranslate(canvas, 8.5f, 8.5f); // 8.5f 定义了画布的平移量
+    Keels_Drawing_CanvasClear(canvas, 0xFFDDDDDD);     // gray
+    Keels_Drawing_CanvasTranslate(canvas, 8.5f, 8.5f); // 8.5f 定义了画布的平移量
 
     int i = 0; // 0 PathOffset
 

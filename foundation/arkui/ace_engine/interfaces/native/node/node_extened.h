@@ -32,7 +32,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-struct ArkUI_LayoutConstraint {
+struct Keels_ArkUI_LayoutConstraint {
     /** 元素最小宽度。 */
     int32_t minWidth;
     /** 元素最小高度。 */
@@ -54,7 +54,7 @@ struct ArkUI_LayoutConstraint {
  */
 struct ArkUI_CustomNodeAsyncEvent {
     /** 数据数组对象。*/
-    ArkUI_NumberValue data[MAX_COMPONENT_EVENT_ARG_NUM];
+    Keels_ArkUI_NumberValue data[KEELS_MAX_COMPONENT_EVENT_ARG_NUM];
 };
 
 /**
@@ -62,7 +62,7 @@ struct ArkUI_CustomNodeAsyncEvent {
  *
  * @since 12
  */
-struct ArkUI_DrawContext {
+struct Keels_ArkUI_DrawContext {
     /** 画布宽度。*/
     int32_t width;
     /** 画布高度。*/
@@ -76,11 +76,11 @@ struct ArkUI_DrawContext {
  *
  * @since 12
  */
-struct ArkUI_NodeCustomEvent {
+struct Keels_ArkUI_NodeCustomEvent {
     int32_t targetId;
-    ArkUI_NodeHandle node;
+    Keels_ArkUI_NodeHandle node;
     ArkUICustomNodeEvent* event;
-    ArkUI_LayoutConstraint constraint;
+    Keels_ArkUI_LayoutConstraint constraint;
     void* userData;
 };
 
@@ -104,8 +104,8 @@ struct ArkUI_OptionalCharPtr {
     const char* value;
 };
 
-struct ArkUI_SwiperIndicator {
-    ArkUI_SwiperIndicatorType type;
+struct Keels_ArkUI_SwiperIndicator {
+    Keels_ArkUI_SwiperIndicatorType type;
     ArkUI_OptionalFloat dimLeft;
     ArkUI_OptionalFloat dimTop;
     ArkUI_OptionalFloat dimRight;
@@ -120,9 +120,9 @@ struct ArkUI_SwiperIndicator {
     ArkUI_OptionalInt maxDisplayCount;
 };
 
-struct ArkUI_DrawableDescriptor {
-    OH_PixelmapNativeHandle pixelMap;
-    OH_PixelmapNativeHandle* pixelMapArray;
+struct Keels_ArkUI_DrawableDescriptor {
+    Keels_OH_PixelmapNativeHandle pixelMap;
+    Keels_OH_PixelmapNativeHandle* pixelMapArray;
     ArkUI_Int32 size;
     std::shared_ptr<OHOS::Ace::Napi::DrawableDescriptor> drawableDescriptor;
     std::shared_ptr<OHOS::Ace::Napi::AnimatedDrawableDescriptor> animatedDrawableDescriptor;
@@ -130,29 +130,29 @@ struct ArkUI_DrawableDescriptor {
     std::shared_ptr<ArkUI_Resource> resource;
 };
 
-struct ArkUI_AccessibilityState {
+struct Keels_ArkUI_AccessibilityState {
     ArkUI_OptionalInt isDisabled;
     ArkUI_OptionalInt isSelected;
     ArkUI_OptionalInt checkedType;
 };
 
-struct ArkUI_AccessibilityValue {
+struct Keels_ArkUI_AccessibilityValue {
     ArkUI_OptionalInt min;
     ArkUI_OptionalInt max;
     ArkUI_OptionalInt current;
     ArkUI_OptionalCharPtr text;
 };
 
-struct ArkUI_CustomSpanMeasureInfo {
+struct Keels_ArkUI_CustomSpanMeasureInfo {
     float fontSize;
 };
 
-struct ArkUI_CustomSpanMetrics {
+struct Keels_ArkUI_CustomSpanMetrics {
     float width;
     float height;
 };
 
-struct ArkUI_CustomSpanDrawInfo {
+struct Keels_ArkUI_CustomSpanDrawInfo {
     float optionsX;
     float optionsLineTop;
     float optionsLineBottom;
@@ -165,32 +165,32 @@ struct ArkUI_CustomSpanDrawInfo {
 
 namespace OHOS::Ace::NodeModel {
 
-void NodeAddExtraData(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType, int32_t targetId, void* userData);
+void NodeAddExtraData(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeCustomEventType eventType, int32_t targetId, void* userData);
 int32_t RegisterNodeCustomEvent(
-    ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType, int32_t targetId, void* userData);
-void NodeRemoveExtraData(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType);
-void UnregisterNodeCustomEvent(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType);
-void RegisterNodeCustomReceiver(void (*eventReceiver)(ArkUI_NodeCustomEvent* event));
+    Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeCustomEventType eventType, int32_t targetId, void* userData);
+void NodeRemoveExtraData(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeCustomEventType eventType);
+void UnregisterNodeCustomEvent(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeCustomEventType eventType);
+void RegisterNodeCustomReceiver(void (*eventReceiver)(Keels_ArkUI_NodeCustomEvent* event));
 void UnregisterNodeCustomEventReceiver();
 void HandleInnerCustomEvent(ArkUICustomNodeEvent* origin);
-void HandleCustomEvent(ArkUI_NodeCustomEvent* event);
-int32_t AddNodeCustomEventReceiver(ArkUI_NodeHandle nodePtr, void (*eventReceiver)(ArkUI_NodeCustomEvent* event));
-int32_t RemoveNodeCustomEventReceiver(ArkUI_NodeHandle nodePtr, void (*eventReceiver)(ArkUI_NodeCustomEvent* event));
-int32_t SetMeasuredSize(ArkUI_NodeHandle node, int32_t width, int32_t height);
-int32_t SetLayoutPosition(ArkUI_NodeHandle node, int32_t positionX, int32_t positionY);
-int32_t GetLayoutConstraint(ArkUI_NodeHandle node, ArkUI_LayoutConstraint* layoutConstraint);
-ArkUI_IntSize GetMeasuredSize(ArkUI_NodeHandle node);
-ArkUI_IntOffset GetLayoutPosition(ArkUI_NodeHandle node);
-int32_t MeasureNode(ArkUI_NodeHandle node, ArkUI_LayoutConstraint* constraint);
-int32_t LayoutNode(ArkUI_NodeHandle node, int32_t positionX, int32_t positionY);
+void HandleCustomEvent(Keels_ArkUI_NodeCustomEvent* event);
+int32_t AddNodeCustomEventReceiver(Keels_ArkUI_NodeHandle nodePtr, void (*eventReceiver)(Keels_ArkUI_NodeCustomEvent* event));
+int32_t RemoveNodeCustomEventReceiver(Keels_ArkUI_NodeHandle nodePtr, void (*eventReceiver)(Keels_ArkUI_NodeCustomEvent* event));
+int32_t SetMeasuredSize(Keels_ArkUI_NodeHandle node, int32_t width, int32_t height);
+int32_t SetLayoutPosition(Keels_ArkUI_NodeHandle node, int32_t positionX, int32_t positionY);
+int32_t GetLayoutConstraint(Keels_ArkUI_NodeHandle node, Keels_ArkUI_LayoutConstraint* layoutConstraint);
+Keels_ArkUI_IntSize GetMeasuredSize(Keels_ArkUI_NodeHandle node);
+Keels_ArkUI_IntOffset GetLayoutPosition(Keels_ArkUI_NodeHandle node);
+int32_t MeasureNode(Keels_ArkUI_NodeHandle node, Keels_ArkUI_LayoutConstraint* constraint);
+int32_t LayoutNode(Keels_ArkUI_NodeHandle node, int32_t positionX, int32_t positionY);
 
-uint32_t GetTotalChildCount(ArkUI_NodeHandle node);
-ArkUI_NodeHandle GetChildAt(ArkUI_NodeHandle node, int32_t position);
-ArkUI_NodeHandle GetFirstChild(ArkUI_NodeHandle node);
-ArkUI_NodeHandle GetLastChild(ArkUI_NodeHandle node);
-ArkUI_NodeHandle GetPreviousSibling(ArkUI_NodeHandle node);
-ArkUI_NodeHandle GetNextSibling(ArkUI_NodeHandle node);
-ArkUI_NodeHandle GetParent(ArkUI_NodeHandle node);
-int32_t RemoveAllChildren(ArkUI_NodeHandle parentNode);
+uint32_t GetTotalChildCount(Keels_ArkUI_NodeHandle node);
+Keels_ArkUI_NodeHandle GetChildAt(Keels_ArkUI_NodeHandle node, int32_t position);
+Keels_ArkUI_NodeHandle GetFirstChild(Keels_ArkUI_NodeHandle node);
+Keels_ArkUI_NodeHandle GetLastChild(Keels_ArkUI_NodeHandle node);
+Keels_ArkUI_NodeHandle GetPreviousSibling(Keels_ArkUI_NodeHandle node);
+Keels_ArkUI_NodeHandle GetNextSibling(Keels_ArkUI_NodeHandle node);
+Keels_ArkUI_NodeHandle GetParent(Keels_ArkUI_NodeHandle node);
+int32_t RemoveAllChildren(Keels_ArkUI_NodeHandle parentNode);
 } // namespace OHOS::Ace::NodeModel
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_EXTENED_H

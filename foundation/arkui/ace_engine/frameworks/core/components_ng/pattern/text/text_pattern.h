@@ -618,7 +618,7 @@ public:
         return childNodes_;
     }
 
-    // add for capi NODE_TEXT_CONTENT_WITH_STYLED_STRING
+    // add for capi KEELS_NODE_TEXT_CONTENT_WITH_STYLED_STRING
     void SetExternalParagraph(void* paragraph)
     {
         externalParagraph_ = paragraph;

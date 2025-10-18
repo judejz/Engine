@@ -1260,7 +1260,7 @@ void SetSwiperOnContentDidScroll(ArkUINodeHandle node, void* extraParam)
         ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<Keels_ArkUI_Node*>(extraParam));
         double density = usePx ? 1 : PipelineBase::GetCurrentDensity();
         event.componentAsyncEvent.subKind = ON_SWIPER_DID_CONTENT_SCROLL;
         event.componentAsyncEvent.data[NUM_0].i32 = selectedIndex;

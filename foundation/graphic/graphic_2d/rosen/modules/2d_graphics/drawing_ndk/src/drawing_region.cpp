@@ -23,57 +23,57 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static const Path* CastToPath(const OH_Drawing_Path* cPath)
+static const Path* CastToPath(const Keels_Drawing_Path* cPath)
 {
     return reinterpret_cast<const Path*>(cPath);
 }
 
-static Region* CastToRegion(OH_Drawing_Region* cRegion)
+static Region* CastToRegion(Keels_Drawing_Region* cRegion)
 {
     return reinterpret_cast<Region*>(cRegion);
 }
 
-static const Rect* CastToRect(const OH_Drawing_Rect* cRect)
+static const Rect* CastToRect(const Keels_Drawing_Rect* cRect)
 {
     return reinterpret_cast<const Rect*>(cRect);
 }
 
-OH_Drawing_Region* OH_Drawing_RegionCreate()
+Keels_Drawing_Region* Keels_Drawing_RegionCreate()
 {
-    return (OH_Drawing_Region*)new Region();
+    return (Keels_Drawing_Region*)new Region();
 }
 
-bool OH_Drawing_RegionContains(OH_Drawing_Region* cRegion, int32_t x, int32_t y)
+bool Keels_Drawing_RegionContains(Keels_Drawing_Region* cRegion, int32_t x, int32_t y)
 {
     Region* region = CastToRegion(cRegion);
     if (region == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return region->Contains(x, y);
 }
 
-bool OH_Drawing_RegionOp(OH_Drawing_Region* cRegion, const OH_Drawing_Region* cDst, OH_Drawing_RegionOpMode op)
+bool Keels_Drawing_RegionOp(Keels_Drawing_Region* cRegion, const Keels_Drawing_Region* cDst, Keels_Drawing_RegionOpMode op)
 {
     Region* region = CastToRegion(cRegion);
-    Region* dst = CastToRegion(const_cast<OH_Drawing_Region*>(cDst));
+    Region* dst = CastToRegion(const_cast<Keels_Drawing_Region*>(cDst));
     if (region == nullptr || dst == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
-    if (op < REGION_OP_MODE_DIFFERENCE || op > REGION_OP_MODE_REPLACE) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (op < KEELS_REGION_OP_MODE_DIFFERENCE || op > KEELS_REGION_OP_MODE_REPLACE) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return false;
     }
     return region->Op(*dst, static_cast<RegionOp>(op));
 }
 
-bool OH_Drawing_RegionSetRect(OH_Drawing_Region* cRegion, const OH_Drawing_Rect* cRect)
+bool Keels_Drawing_RegionSetRect(Keels_Drawing_Region* cRegion, const Keels_Drawing_Rect* cRect)
 {
     const Rect* rect = CastToRect(cRect);
     Region* region = CastToRegion(cRegion);
     if (region == nullptr || rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     int left = rect->GetLeft();
@@ -84,19 +84,19 @@ bool OH_Drawing_RegionSetRect(OH_Drawing_Region* cRegion, const OH_Drawing_Rect*
     return region->SetRect(rectI);
 }
 
-bool OH_Drawing_RegionSetPath(OH_Drawing_Region* cRegion, const OH_Drawing_Path* cPath, const OH_Drawing_Region* cClip)
+bool Keels_Drawing_RegionSetPath(Keels_Drawing_Region* cRegion, const Keels_Drawing_Path* cPath, const Keels_Drawing_Region* cClip)
 {
     Region* region = CastToRegion(cRegion);
     const Path* path = CastToPath(cPath);
-    Region* clip = CastToRegion(const_cast<OH_Drawing_Region*>(cClip));
+    Region* clip = CastToRegion(const_cast<Keels_Drawing_Region*>(cClip));
     if (region == nullptr || path == nullptr || clip == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return region->SetPath(*path, *clip);
 }
 
-void OH_Drawing_RegionDestroy(OH_Drawing_Region* cRegion)
+void Keels_Drawing_RegionDestroy(Keels_Drawing_Region* cRegion)
 {
     if (cRegion == nullptr) {
         return;

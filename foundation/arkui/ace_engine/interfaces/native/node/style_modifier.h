@@ -21,13 +21,13 @@
 
 namespace OHOS::Ace::NodeModel {
 
-[[deprecated]] void SetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType type, const char* value);
+[[deprecated]] void SetNodeAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType type, const char* value);
 
-int32_t SetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType type, const ArkUI_AttributeItem* item);
+int32_t SetNodeAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType type, const Keels_ArkUI_AttributeItem* item);
 
-const ArkUI_AttributeItem* GetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType type);
+const Keels_ArkUI_AttributeItem* GetNodeAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType type);
 
-int32_t ResetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType type);
+int32_t ResetNodeAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType type);
 
 };     // namespace OHOS::Ace::NodeModel
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_STYLE_MODIFIER_H

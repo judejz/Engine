@@ -49,12 +49,12 @@ void NativeDrawingColorTest(const uint8_t* data, size_t size)
     uint32_t blue = GetObject<uint32_t>();
     uint32_t green = GetObject<uint32_t>();
 
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_BrushSetAntiAlias(brush, false);
-    OH_Drawing_BrushIsAntiAlias(brush);
-    OH_Drawing_BrushSetColor(brush, OH_Drawing_ColorSetArgb(alpha, red, green, blue));
-    OH_Drawing_BrushGetColor(brush);
-    OH_Drawing_BrushDestroy(brush);
+    Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
+    Keels_Drawing_BrushSetAntiAlias(brush, false);
+    Keels_Drawing_BrushIsAntiAlias(brush);
+    Keels_Drawing_BrushSetColor(brush, Keels_Drawing_ColorSetArgb(alpha, red, green, blue));
+    Keels_Drawing_BrushGetColor(brush);
+    Keels_Drawing_BrushDestroy(brush);
 }
 
 } // namespace Drawing

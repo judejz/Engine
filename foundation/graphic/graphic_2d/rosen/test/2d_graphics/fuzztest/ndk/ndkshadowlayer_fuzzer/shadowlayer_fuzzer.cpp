@@ -44,10 +44,10 @@ void NativeShadowLayerTest(const uint8_t* data, size_t size)
     float x = GetObject<float>();
     float y = GetObject<float>();
 
-    OH_Drawing_ShadowLayer* shadowLayer = OH_Drawing_ShadowLayerCreate(blurRadius, x, y, color);
-    OH_Drawing_ShadowLayer* shadowLayerTwo = OH_Drawing_ShadowLayerCreate(-blurRadius, x, y, color);
-    OH_Drawing_ShadowLayerDestroy(shadowLayer);
-    OH_Drawing_ShadowLayerDestroy(shadowLayerTwo);
+    Keels_Drawing_ShadowLayer* shadowLayer = Keels_Drawing_ShadowLayerCreate(blurRadius, x, y, color);
+    Keels_Drawing_ShadowLayer* shadowLayerTwo = Keels_Drawing_ShadowLayerCreate(-blurRadius, x, y, color);
+    Keels_Drawing_ShadowLayerDestroy(shadowLayer);
+    Keels_Drawing_ShadowLayerDestroy(shadowLayerTwo);
 }
 
 } // namespace Drawing

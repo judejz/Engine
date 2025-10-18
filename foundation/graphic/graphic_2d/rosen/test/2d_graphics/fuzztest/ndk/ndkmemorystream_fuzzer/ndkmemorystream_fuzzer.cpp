@@ -50,16 +50,16 @@ void NativeDrawingMemoryStreamTest(const uint8_t* data, size_t size)
         str[i] = GetObject<char>();
     }
 
-    OH_Drawing_MemoryStream* memoryStream = OH_Drawing_MemoryStreamCreate(str, str_size, copyData);
-    OH_Drawing_MemoryStreamCreate(nullptr, 0, copyData);
+    Keels_Drawing_MemoryStream* memoryStream = Keels_Drawing_MemoryStreamCreate(str, str_size, copyData);
+    Keels_Drawing_MemoryStreamCreate(nullptr, 0, copyData);
 
     if (str != nullptr) {
         delete[] str;
         str = nullptr;
     }
 
-    OH_Drawing_MemoryStreamDestroy(memoryStream);
-    OH_Drawing_MemoryStreamDestroy(nullptr);
+    Keels_Drawing_MemoryStreamDestroy(memoryStream);
+    Keels_Drawing_MemoryStreamDestroy(nullptr);
 }
 
 } // namespace Drawing

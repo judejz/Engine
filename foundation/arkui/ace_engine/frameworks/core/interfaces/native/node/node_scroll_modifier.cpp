@@ -673,7 +673,7 @@ void SetScrollOnWillScroll(ArkUINodeHandle node, void* extraParam)
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SCROLL_WILL_SCROLL;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<Keels_ArkUI_Node*>(extraParam));
         if (usePx) {
             event.componentAsyncEvent.data[0].f32 = static_cast<float>(xOffset.ConvertToPx());
             event.componentAsyncEvent.data[1].f32 = static_cast<float>(yOffset.ConvertToPx());
@@ -708,7 +708,7 @@ void SetScrollOnDidScroll(ArkUINodeHandle node, void* extraParam)
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SCROLL_DID_SCROLL;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<Keels_ArkUI_Node*>(extraParam));
         if (usePx) {
             event.componentAsyncEvent.data[0].f32 = static_cast<float>(xOffset.ConvertToPx());
             event.componentAsyncEvent.data[1].f32 = static_cast<float>(yOffset.ConvertToPx());

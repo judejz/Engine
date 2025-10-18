@@ -23,6 +23,6 @@ public:
     ~SkBug8955() override {};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
 };
 #endif // SKBUG_8955_H

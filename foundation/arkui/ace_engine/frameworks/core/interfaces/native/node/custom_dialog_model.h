@@ -35,7 +35,7 @@ struct _ArkUIDialog {
     ArkUI_Int32 showInSubWindow;
     ArkUI_Bool enableCustomAnimation;
     bool (*onWillDismissCall)(ArkUI_Int32);
-    void (*onWillDismissCallByNDK)(ArkUI_DialogDismissEvent*);
+    void (*onWillDismissCallByNDK)(Keels_ArkUI_DialogDismissEvent*);
     void* userData;
 };
 
@@ -60,7 +60,7 @@ ArkUI_Int32 ShowDialog(ArkUIDialogHandle handle, bool showInSubWindow);
 ArkUI_Int32 CloseDialog(ArkUIDialogHandle handle);
 ArkUI_Int32 RegisterOnWillDialogDismiss(ArkUIDialogHandle handler, bool (*eventHandler)(ArkUI_Int32));
 ArkUI_Int32 RegisterOnWillDialogDismissWithUserData(
-    ArkUIDialogHandle handler, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event));
+    ArkUIDialogHandle handler, void* userData, void (*callback)(Keels_ArkUI_DialogDismissEvent* event));
 } // namespace OHOS::Ace::NG::CustomDialog
 
 #endif

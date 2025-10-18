@@ -110,42 +110,42 @@ uint32_t color_to_565(uint32_t color)
     return argb;
 }
 
-OH_Drawing_Rect* DrawCreateRect(DrawRect r)
+Keels_Drawing_Rect* DrawCreateRect(DrawRect r)
 {
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(r.left, r.top, r.right, r.bottom);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(r.left, r.top, r.right, r.bottom);
     return rect;
 }
 
-void DrawPathAddCircle(OH_Drawing_Path* path, float centerX, float centerY, float radius)
+void DrawPathAddCircle(Keels_Drawing_Path* path, float centerX, float centerY, float radius)
 {
-    OH_Drawing_Rect* rc = DrawCreateRect({ centerX - radius, centerY - radius, centerX + radius, centerY + radius });
-    OH_Drawing_PathAddArc(path, rc, 0, 360); // 0,360 arc param
-    OH_Drawing_RectDestroy(rc);
+    Keels_Drawing_Rect* rc = DrawCreateRect({ centerX - radius, centerY - radius, centerX + radius, centerY + radius });
+    Keels_Drawing_PathAddArc(path, rc, 0, 360); // 0,360 arc param
+    Keels_Drawing_RectDestroy(rc);
 }
 
-uint8_t* DrawBitmapGetAddr8(OH_Drawing_Bitmap* bitmap, int x, int y)
+uint8_t* DrawBitmapGetAddr8(Keels_Drawing_Bitmap* bitmap, int x, int y)
 {
-    uint32_t H = OH_Drawing_BitmapGetHeight(bitmap);
-    uint32_t W = OH_Drawing_BitmapGetWidth(bitmap);
-    void* pixel = OH_Drawing_BitmapGetPixels(bitmap);
+    uint32_t H = Keels_Drawing_BitmapGetHeight(bitmap);
+    uint32_t W = Keels_Drawing_BitmapGetWidth(bitmap);
+    void* pixel = Keels_Drawing_BitmapGetPixels(bitmap);
     uint8_t* ptr = (uint8_t*)pixel + (size_t)y * W + x;
     return ptr;
 }
 
-uint16_t* DrawBitmapGetAddr16(OH_Drawing_Bitmap* bitmap, int x, int y)
+uint16_t* DrawBitmapGetAddr16(Keels_Drawing_Bitmap* bitmap, int x, int y)
 {
-    uint32_t H = OH_Drawing_BitmapGetHeight(bitmap);
-    uint32_t W = OH_Drawing_BitmapGetWidth(bitmap);
-    void* pixel = OH_Drawing_BitmapGetPixels(bitmap);
+    uint32_t H = Keels_Drawing_BitmapGetHeight(bitmap);
+    uint32_t W = Keels_Drawing_BitmapGetWidth(bitmap);
+    void* pixel = Keels_Drawing_BitmapGetPixels(bitmap);
     uint16_t* ptr = (uint16_t*)pixel + (uint16_t)(y * W) + (x);
     return ptr;
 }
 
-uint32_t* DrawBitmapGetAddr32(OH_Drawing_Bitmap* bitmap, int x, int y)
+uint32_t* DrawBitmapGetAddr32(Keels_Drawing_Bitmap* bitmap, int x, int y)
 {
-    uint32_t H = OH_Drawing_BitmapGetHeight(bitmap);
-    uint32_t W = OH_Drawing_BitmapGetWidth(bitmap);
-    void* pixel = OH_Drawing_BitmapGetPixels(bitmap);
+    uint32_t H = Keels_Drawing_BitmapGetHeight(bitmap);
+    uint32_t W = Keels_Drawing_BitmapGetWidth(bitmap);
+    void* pixel = Keels_Drawing_BitmapGetPixels(bitmap);
     uint32_t* ptr = (uint32_t*)pixel + (uint32_t)(y * W) + (x);
     return ptr;
 }

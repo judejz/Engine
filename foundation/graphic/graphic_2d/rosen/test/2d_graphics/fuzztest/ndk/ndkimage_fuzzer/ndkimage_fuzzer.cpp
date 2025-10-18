@@ -45,28 +45,28 @@ void NativeDrawingImageTest(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_Image* image = OH_Drawing_ImageCreate();
-    OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
+    Keels_Drawing_Image* image = Keels_Drawing_ImageCreate();
+    Keels_Drawing_Bitmap* bitmap = Keels_Drawing_BitmapCreate();
 
-    OH_Drawing_ImageBuildFromBitmap(nullptr, bitmap);
-    OH_Drawing_ImageBuildFromBitmap(image, bitmap);
-    OH_Drawing_ImageGetWidth(nullptr);
-    OH_Drawing_ImageGetWidth(image);
-    OH_Drawing_ImageGetHeight(nullptr);
-    OH_Drawing_ImageGetHeight(image);
+    Keels_Drawing_ImageBuildFromBitmap(nullptr, bitmap);
+    Keels_Drawing_ImageBuildFromBitmap(image, bitmap);
+    Keels_Drawing_ImageGetWidth(nullptr);
+    Keels_Drawing_ImageGetWidth(image);
+    Keels_Drawing_ImageGetHeight(nullptr);
+    Keels_Drawing_ImageGetHeight(image);
 
     int32_t width = GetObject<int32_t>();
     int32_t height = GetObject<int32_t>();
     uint32_t colorType = GetObject<uint32_t>();
     uint32_t alphaType = GetObject<uint32_t>();
-    OH_Drawing_Image_Info imageInfo = { width, height,
-        static_cast<OH_Drawing_ColorFormat>(colorType % COLORFORMAT_SIZE),
-        static_cast<OH_Drawing_AlphaFormat>(alphaType % ALPHAFORMAT_SIZE) };
-    OH_Drawing_ImageGetImageInfo(nullptr, &imageInfo);
-    OH_Drawing_ImageGetImageInfo(image, &imageInfo);
+    Keels_Drawing_Image_Info imageInfo = { width, height,
+        static_cast<Keels_Drawing_ColorFormat>(colorType % COLORFORMAT_SIZE),
+        static_cast<Keels_Drawing_AlphaFormat>(alphaType % ALPHAFORMAT_SIZE) };
+    Keels_Drawing_ImageGetImageInfo(nullptr, &imageInfo);
+    Keels_Drawing_ImageGetImageInfo(image, &imageInfo);
 
-    OH_Drawing_BitmapDestroy(bitmap);
-    OH_Drawing_ImageDestroy(image);
+    Keels_Drawing_BitmapDestroy(bitmap);
+    Keels_Drawing_ImageDestroy(image);
 }
 
 } // namespace Drawing

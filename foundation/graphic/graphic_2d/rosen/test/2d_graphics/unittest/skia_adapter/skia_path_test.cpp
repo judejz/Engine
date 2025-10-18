@@ -229,14 +229,14 @@ HWTEST_F(SkiaPathTest, SkiaPathGetMatrix004, TestSize.Level1)
     SkiaPath skiaPath;
     Matrix matrix;
     bool ret = false;
-    ret = skiaPath.GetMatrix(false, 0, &matrix, PathMeasureMatrixFlags::GET_POSITION_MATRIX);
+    ret = skiaPath.GetMatrix(false, 0, &matrix, PathMeasureMatrixFlags::KEELS_GET_POSITION_MATRIX);
     EXPECT_FALSE(ret);
-    ret = skiaPath.GetMatrix(false, -10, &matrix, PathMeasureMatrixFlags::GET_POSITION_MATRIX); // -10: distance
+    ret = skiaPath.GetMatrix(false, -10, &matrix, PathMeasureMatrixFlags::KEELS_GET_POSITION_MATRIX); // -10: distance
     EXPECT_FALSE(ret);
-    ret = skiaPath.GetMatrix(false, 10, nullptr, PathMeasureMatrixFlags::GET_POSITION_MATRIX); // 10: distance
+    ret = skiaPath.GetMatrix(false, 10, nullptr, PathMeasureMatrixFlags::KEELS_GET_POSITION_MATRIX); // 10: distance
     EXPECT_FALSE(ret);
     skiaPath.AddOval(0, 0, 100, 100, PathDirection::CW_DIRECTION);                            // 100: right, bottom
-    ret = skiaPath.GetMatrix(true, 10, &matrix, PathMeasureMatrixFlags::GET_POSITION_MATRIX); // 10: distance
+    ret = skiaPath.GetMatrix(true, 10, &matrix, PathMeasureMatrixFlags::KEELS_GET_POSITION_MATRIX); // 10: distance
     EXPECT_TRUE(ret);
 }
 } // namespace Drawing

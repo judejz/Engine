@@ -27,15 +27,15 @@
 extern "C" {
 #endif
 
-struct ArkUI_AnimateOption {
+struct Keels_ArkUI_AnimateOption {
     uint32_t duration;
     float tempo;
-    ArkUI_AnimationCurve curve;
+    Keels_ArkUI_AnimationCurve curve;
     int32_t delay;
     int32_t iterations;
-    ArkUI_AnimationPlayMode playMode;
-    ArkUI_ExpectedFrameRateRange* expectedFrameRateRange;
-    ArkUI_CurveHandle iCurve;
+    Keels_ArkUI_AnimationPlayMode playMode;
+    Keels_ArkUI_ExpectedFrameRateRange* expectedFrameRateRange;
+    Keels_ArkUI_CurveHandle iCurve;
 };
 
 typedef enum {
@@ -49,20 +49,20 @@ typedef enum {
     ARKUI_CURVE_TYPE_CUSTOM,
 } ArkUI_CurveType;
 
-struct ArkUI_Curve {
+struct Keels_ArkUI_Curve {
     ArkUI_CurveType type;
     ArkUICurveHandle curve;
-    ArkUI_AnimationCurve baseCurveType;
+    Keels_ArkUI_AnimationCurve baseCurveType;
 };
 
 struct ArkUI_KeyframeState {
     int32_t duration;
-    ArkUI_CurveHandle curve;
+    Keels_ArkUI_CurveHandle curve;
     void (*event)(void* userData);
     void* userData;
 };
 
-struct ArkUI_KeyframeAnimateOption {
+struct Keels_ArkUI_KeyframeAnimateOption {
     int32_t delay;
     int32_t iterations;
     void (*onFinish)(void* userData);
@@ -73,32 +73,32 @@ struct ArkUI_KeyframeAnimateOption {
 struct ArkUI_Keyframe {
     float keyTime;
     float keyValue;
-    ArkUI_CurveHandle curve;
+    Keels_ArkUI_CurveHandle curve;
 };
-struct ArkUI_AnimatorOption {
+struct Keels_ArkUI_AnimatorOption {
     int32_t duration;
     int32_t delay;
     int32_t iterations;
-    ArkUI_AnimationFillMode fill;
-    ArkUI_AnimationDirection direction;
+    Keels_ArkUI_AnimationFillMode fill;
+    Keels_ArkUI_AnimationDirection direction;
     float begin;
     float end;
-    ArkUI_CurveHandle easing;
-    ArkUI_ExpectedFrameRateRange* expectedFrameRateRange;
+    Keels_ArkUI_CurveHandle easing;
+    Keels_ArkUI_ExpectedFrameRateRange* expectedFrameRateRange;
     std::vector<ArkUI_Keyframe> keyframes;
-    void (*onFrame)(ArkUI_AnimatorOnFrameEvent* event);
+    void (*onFrame)(Keels_ArkUI_AnimatorOnFrameEvent* event);
     void* frameUserData;
-    void (*onFinish)(ArkUI_AnimatorEvent* event);
+    void (*onFinish)(Keels_ArkUI_AnimatorEvent* event);
     void* finishUserData;
-    void (*onCancel)(ArkUI_AnimatorEvent* event);
+    void (*onCancel)(Keels_ArkUI_AnimatorEvent* event);
     void* cancelUserData;
-    void (*onRepeat)(ArkUI_AnimatorEvent* event);
+    void (*onRepeat)(Keels_ArkUI_AnimatorEvent* event);
     void* repeatUserData;
 };
 
-struct ArkUI_Animator {
+struct Keels_ArkUI_Animator {
     ArkUIAnimatorHandle animator;
-    ArkUI_AnimatorOption* option;
+    Keels_ArkUI_AnimatorOption* option;
     ArkUIAnimatorOption* animatorOption;
 };
 #ifdef __cplusplus
@@ -107,29 +107,29 @@ struct ArkUI_Animator {
 
 namespace OHOS::Ace::AnimateModel {
 
-ArkUI_CurveHandle InitCurve(ArkUI_AnimationCurve animationCurve);
-ArkUI_CurveHandle StepsCurve(int32_t count, bool end);
-ArkUI_CurveHandle CubicBezierCurve(float x1, float y1, float x2, float y2);
-ArkUI_CurveHandle SpringCurve(float velocity, float mass, float stiffness, float damping);
-ArkUI_CurveHandle SpringMotion(float response, float dampingFraction, float overlapDuration);
-ArkUI_CurveHandle ResponsiveSpringMotion(float response, float dampingFraction, float overlapDuration);
-ArkUI_CurveHandle InterpolatingSpring(float velocity, float mass, float stiffness, float damping);
-ArkUI_CurveHandle CustomCurve(void* userData, float (*interpolate)(float fraction, void* userdata));
-void DisposeCurve(ArkUI_CurveHandle curveHandle);
+Keels_ArkUI_CurveHandle InitCurve(Keels_ArkUI_AnimationCurve animationCurve);
+Keels_ArkUI_CurveHandle StepsCurve(int32_t count, bool end);
+Keels_ArkUI_CurveHandle CubicBezierCurve(float x1, float y1, float x2, float y2);
+Keels_ArkUI_CurveHandle SpringCurve(float velocity, float mass, float stiffness, float damping);
+Keels_ArkUI_CurveHandle SpringMotion(float response, float dampingFraction, float overlapDuration);
+Keels_ArkUI_CurveHandle ResponsiveSpringMotion(float response, float dampingFraction, float overlapDuration);
+Keels_ArkUI_CurveHandle InterpolatingSpring(float velocity, float mass, float stiffness, float damping);
+Keels_ArkUI_CurveHandle CustomCurve(void* userData, float (*interpolate)(float fraction, void* userdata));
+void DisposeCurve(Keels_ArkUI_CurveHandle curveHandle);
 
-int32_t AnimateTo(ArkUI_ContextHandle context, ArkUI_AnimateOption* option, ArkUI_ContextCallback* update,
-    ArkUI_AnimateCompleteCallback* complete);
+int32_t AnimateTo(Keels_ArkUI_ContextHandle context, Keels_ArkUI_AnimateOption* option, Keels_ArkUI_ContextCallback* update,
+    Keels_ArkUI_AnimateCompleteCallback* complete);
 
-int32_t KeyframeAnimateTo(ArkUI_ContextHandle context, ArkUI_KeyframeAnimateOption* option);
+int32_t KeyframeAnimateTo(Keels_ArkUI_ContextHandle context, Keels_ArkUI_KeyframeAnimateOption* option);
 
-ArkUI_AnimatorHandle CreateAnimator(ArkUI_ContextHandle context, ArkUI_AnimatorOption* option);
-void DisposeAnimator(ArkUI_AnimatorHandle animatorHandle);
+Keels_ArkUI_AnimatorHandle CreateAnimator(Keels_ArkUI_ContextHandle context, Keels_ArkUI_AnimatorOption* option);
+void DisposeAnimator(Keels_ArkUI_AnimatorHandle animatorHandle);
 
-int32_t AnimatorReset(ArkUI_AnimatorHandle animatorHandle, ArkUI_AnimatorOption* option);
-int32_t AnimatorPlay(ArkUI_AnimatorHandle animatorHandle);
-int32_t AnimatorFinish(ArkUI_AnimatorHandle animatorHandle);
-int32_t AnimatorPause(ArkUI_AnimatorHandle animatorHandle);
-int32_t AnimatorCancel(ArkUI_AnimatorHandle animatorHandle);
-int32_t AnimatorReverse(ArkUI_AnimatorHandle animatorHandle);
+int32_t AnimatorReset(Keels_ArkUI_AnimatorHandle animatorHandle, Keels_ArkUI_AnimatorOption* option);
+int32_t AnimatorPlay(Keels_ArkUI_AnimatorHandle animatorHandle);
+int32_t AnimatorFinish(Keels_ArkUI_AnimatorHandle animatorHandle);
+int32_t AnimatorPause(Keels_ArkUI_AnimatorHandle animatorHandle);
+int32_t AnimatorCancel(Keels_ArkUI_AnimatorHandle animatorHandle);
+int32_t AnimatorReverse(Keels_ArkUI_AnimatorHandle animatorHandle);
 }; // namespace OHOS::Ace::AnimateModel
 #endif

@@ -43,11 +43,11 @@ void NativeDrawingSamplingOptionsTest001(const uint8_t* data, size_t size)
     uint32_t filterMode = GetObject<uint32_t>();
     uint32_t mipMapMode = GetObject<uint32_t>();
 
-    OH_Drawing_SamplingOptions* samplingOptions = OH_Drawing_SamplingOptionsCreate(
-        static_cast<OH_Drawing_FilterMode>(filterMode % SAMPLING_OPTIONS_FILTER_MODE_ENUM_SIZE),
-        static_cast<OH_Drawing_MipmapMode>(mipMapMode % SAMPLING_OPTIONS_MIPMAP_MODE_ENUM_SIZE));
+    Keels_Drawing_SamplingOptions* samplingOptions = Keels_Drawing_SamplingOptionsCreate(
+        static_cast<Keels_Drawing_FilterMode>(filterMode % SAMPLING_OPTIONS_FILTER_MODE_ENUM_SIZE),
+        static_cast<Keels_Drawing_MipmapMode>(mipMapMode % SAMPLING_OPTIONS_MIPMAP_MODE_ENUM_SIZE));
 
-    OH_Drawing_SamplingOptionsDestroy(samplingOptions);
+    Keels_Drawing_SamplingOptionsDestroy(samplingOptions);
 }
 } // namespace Drawing
 } // namespace Rosen

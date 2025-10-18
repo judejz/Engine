@@ -34,7 +34,7 @@ static OH_Filter* CastToOH_Filter(Filter* filter)
     return reinterpret_cast<OH_Filter*>(filter);
 }
 
-EffectErrorCode OH_Filter_CreateEffect(OH_PixelmapNative* pixelmap, OH_Filter** filter)
+EffectErrorCode OH_Filter_CreateEffect(Keels_PixelmapNative* pixelmap, OH_Filter** filter)
 {
     if (!pixelmap || !filter) {
         return EFFECT_BAD_PARAMETER;
@@ -99,12 +99,12 @@ EffectErrorCode OH_Filter_SetColorMatrix(OH_Filter* filter, OH_Filter_ColorMatri
     return EFFECT_SUCCESS;
 }
 
-EffectErrorCode OH_Filter_GetEffectPixelMap(OH_Filter* filter, OH_PixelmapNative** pixelmap)
+EffectErrorCode OH_Filter_GetEffectPixelMap(OH_Filter* filter, Keels_PixelmapNative** pixelmap)
 {
     if (!pixelmap || !filter) {
         return EFFECT_BAD_PARAMETER;
     }
-    *pixelmap = new OH_PixelmapNative(CastToFilter(filter)->GetPixelMap());
+    *pixelmap = new Keels_PixelmapNative(CastToFilter(filter)->GetPixelMap());
     if (*pixelmap == nullptr) {
         return EFFECT_BAD_PARAMETER;
     }
