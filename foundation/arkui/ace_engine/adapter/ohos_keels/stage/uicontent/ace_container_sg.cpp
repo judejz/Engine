@@ -56,6 +56,9 @@
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 #endif
 
+void OhosLogPrintE(const char *tag, const std::string& msg);
+void OhosLogPrintD(const char *tag, const std::string& msg);
+
 namespace Keels::Ace::Platform {
 namespace {
 const std::string ORI_MODE_KEY { "orientation" };
@@ -253,14 +256,16 @@ void AceContainerSG::InitializeCallback()
         auto bombId = GetMilliseconds();
         AceEngine::Get().BuriedBomb(instanceId, bombId);
         AceEngine::Get().DefusingBomb(instanceId);
+        OhosLogPrintD("Event", "PostTask touch event callback");
         context->GetTaskExecutor()->PostTask(
-            [weak, event]() {
+           [weak, event]() {
+                OhosLogPrintD("Event", "touch event callback");
                 auto context = weak.Upgrade();
                 CHECK_NULL_VOID(context);
                 context->OnTouchEvent(event);
                 context->NotifyDispatchTouchEventDismiss(event);
-            },
-            TaskExecutor::TaskType::UI, "KeelsAceContainerSGTouchEventCallback");
+           },
+           TaskExecutor::TaskType::UI, "KeelsAceContainerSGTouchEventCallback");
     };
     aceView_->RegisterTouchEventCallback(touchEventCallback);
 
@@ -738,7 +743,7 @@ void AceContainerSG::InitThemeManager()
             auto themeManager = AceType::MakeRefPtr<ThemeManagerImpl>();
             pipelineContext->SetThemeManager(themeManager);
             themeManager->InitResource(resourceInfo);
-            themeManager->LoadSystemTheme(resourceInfo.GetThemeId());
+            // themeManager->LoadSystemTheme(resourceInfo.GetThemeId());
             themeManager->SetColorScheme(colorScheme);
             // themeManager->LoadResourceThemes();
             aceView->SetBackgroundColor(themeManager->GetBackgroundColor());
