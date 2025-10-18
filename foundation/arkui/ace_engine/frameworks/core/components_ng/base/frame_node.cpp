@@ -519,7 +519,7 @@ void OhosInitializeRenderPipeline()
 
 void OhosRequestFrame()
 {
-    auto pipeline = PipelineContext::GetCurrentContext();
+    auto pipeline = PipelineContext::GetCurrentContextSafely();
     if (pipeline) {
         // 找到 Root 节点，从它开始进行测量和布局
         auto root = OHOS::Ace::ElementRegister::GetInstance()->GetUINodeById(0);

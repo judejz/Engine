@@ -78,14 +78,13 @@
 #include "core/components_ng/pattern/select/select_model_ng.h"
 #include "core/interfaces/native/node/node_api.h"
 #include "core/pipeline/base/element_register.h"
-#include <hilog/log.h>
+
 namespace OHOS::Ace::NG::ViewModel {
 
 ArkUIAPICallbackMethod* callbacks = nullptr;
 
 void* createTextNode(CJMP_ArkUI_Int32 nodeId)
 {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[CJMP]", "[CJMP] createTextNode id %{public}d", nodeId);
     auto frameNode = TextModelNG::CreateFrameNode(nodeId, "");
     CHECK_NULL_RETURN(frameNode, nullptr);
     frameNode->IncRefCount();
@@ -143,7 +142,6 @@ void* createTextInputNode(CJMP_ArkUI_Int32 nodeId)
 
 void* createStackNode(CJMP_ArkUI_Int32 nodeId)
 {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[CJMP]", "[CJMP] createStackNode id %{public}d", nodeId);
     auto frameNode = StackModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
     frameNode->IncRefCount();
@@ -569,7 +567,6 @@ static createArkUIFrameNode* createArkUIFrameNodes[] = {
 
 void* CreateNode(ArkUINodeType tag, CJMP_ArkUI_Int32 nodeId)
 {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[CJMP]", "[cjmp] In CreateNode tag: %{public}d, nodeId: %{public}d", tag, nodeId);
     TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "CreateNode %{public}d", tag);
     if (tag >= sizeof(createArkUIFrameNodes) / sizeof(createArkUIFrameNode*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "fail to create %{public}d type of node", tag);
@@ -579,7 +576,6 @@ void* CreateNode(ArkUINodeType tag, CJMP_ArkUI_Int32 nodeId)
     if (nodeId == ARKUI_AUTO_GENERATE_NODE_ID) {
         nodeId = ElementRegister::GetInstance()->MakeUniqueId();
     }
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[CJMP]", "[cjmp] Begin CreateNode tag: %{public}d, nodeId: %{public}d", tag, nodeId);
     return createArkUIFrameNodes[tag](nodeId);
 }
 

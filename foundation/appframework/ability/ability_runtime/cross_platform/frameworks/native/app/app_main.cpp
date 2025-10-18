@@ -36,8 +36,6 @@
 #include "base/utils/string_utils.h"
 #include "base/thread/background_task_executor.h"
 
-#include "cjmp_render.h"
-
 namespace OHOS {
 
 namespace Rosen {
@@ -559,6 +557,7 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
 #ifdef OHOS_KEELS_PLATFORM
 #include <napi/native_api.h>
 #include <hilog/log.h>
+#include "keels_render.h"
 #include <ace/xcomponent/native_interface_xcomponent.h>
 
 namespace OHOS {

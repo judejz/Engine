@@ -104,6 +104,27 @@ native_include_dirs = [
   "//foundation/multimedia/image_framework/interfaces/kits/native/include",
 ]
 
+ohos_source_set("ace_static_ndk_ios") {
+  include_dirs = [
+    "$ace_root",
+    "$ace_root/frameworks",
+    "$ace_root/interfaces/native",
+  ]
+
+  sources = [
+    "$ace_root/frameworks/core/components/xcomponent/native_interface_xcomponent_impl.cpp",
+    "native_interface_xcomponent.cpp",
+  ]
+
+  deps = [ "//third_party/bounds_checking_function:libsec_static" ]
+
+  cflags_cc = [ "-Wno-missing-braces" ]
+
+  print("ace_static_ndk build.")
+  subsystem_name = ace_engine_subsystem
+  part_name = ace_engine_part
+}
+
 ohos_source_set("ace_static_ndk") {
   include_dirs = [
     "$ace_root",

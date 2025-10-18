@@ -67,7 +67,7 @@
 #include "core/interfaces/native/node/water_flow_modifier.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/core/common/container.h"
-#include <hilog/log.h>
+
 namespace OHOS::Ace::NG {
 namespace {
 constexpr int32_t INVLID_VALUE = -1;
@@ -206,12 +206,10 @@ void SetCustomCallback(ArkUIVMContext context, CJMP_ArkUINodeHandle node, CJMP_A
 
 CJMP_ArkUINodeHandle CreateNode(ArkUINodeType type, int peerId, CJMP_ArkUI_Int32 flags)
 {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[CJMP]", "CJMP_ArkUINodeHandle CreateNode %{public}d", type);
     TAG_LOGI(AceLogTag::ACE_NATIVE_NODE, "CJMP_ArkUINodeHandle CreateNode %d", type);
     CJMP_ArkUINodeHandle node = nullptr;
     if (flags == ARKUI_NODE_FLAG_C) {
         TAG_LOGI(AceLogTag::ACE_NATIVE_NODE, "ARKUI_NODE_FLAG_C");
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[CJMP]", "ARKUI_NODE_FLAG_C");
         ContainerScope Scope(Container::CurrentIdSafelyWithCheck());
         node = reinterpret_cast<CJMP_ArkUINodeHandle>(ViewModel::CreateNode(type, peerId));
     } else {
@@ -2228,10 +2226,8 @@ ACE_FORCE_EXPORT CJUIFullNodeAPI* GetCJUIFullNodeAPI()
 
 ACE_FORCE_EXPORT ArkUIAnyAPI* GetArkUIAnyFullNodeAPI(int version)
 {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[CJMP]", "[CJMP] GetArkUIAnyFullNodeAPI");
     switch (version) {
         case ARKUI_NODE_API_VERSION:
-            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[CJMP]", "[CJMP] ARKUI_NODE_API_VERSION");
             return reinterpret_cast<ArkUIAnyAPI*>(&OHOS::Ace::NG::impl_full);
         default: {
             TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
