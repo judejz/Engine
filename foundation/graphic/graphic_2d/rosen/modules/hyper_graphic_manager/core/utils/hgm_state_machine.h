@@ -24,7 +24,7 @@
 #include "hgm_log.h"
 #include "rs_trace.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 template<typename StateType, typename EventType>
 class HgmStateMachine {
 public:
@@ -188,5 +188,5 @@ void HgmStateMachine<State, Event>::UnRegisterStateChangeCallback(
         }
     }
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // HGM_STATE_MACHINE_H

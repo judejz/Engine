@@ -20,7 +20,7 @@
 #include "core/components_ng/event/input_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 InputEventHub::InputEventHub(const WeakPtr<EventHub>& eventHub) : eventHub_(eventHub) {}
 
@@ -102,4 +102,4 @@ void InputEventHub::SetHoverEffect(HoverEffectType type)
     hoverEffectType_ = type;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

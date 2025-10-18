@@ -30,7 +30,7 @@ using namespace testing::ext;
 #endif
 
 #ifndef USE_GRAPHIC_TEXT_GINE
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TexgineDashPathEffectTest : public testing::Test {};
@@ -47,9 +47,9 @@ HWTEST_F(TexgineDashPathEffectTest, Make, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #else
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TexginePathEffectTest : public testing::Test {};
@@ -70,5 +70,5 @@ HWTEST_F(TexginePathEffectTest, SetAndGet, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/text/text_layout_algorithm.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float HALF_CIRCLE = 180.0f;
 constexpr float QUARTER_CIRCLE = 90.0f;
@@ -379,4 +379,4 @@ void GaugeLayoutAlgorithm::SetLimitFontSize(LayoutWrapper* layoutWrapper, bool i
     textLayoutProperty->UpdateAdaptMaxFontSize(fontSize);
     limitValueTextWrapper->Measure(layoutConstraint);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

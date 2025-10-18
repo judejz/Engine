@@ -15,7 +15,7 @@
 
 #include "adapter/ohos_keels/osal/mouse_style_android.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 RefPtr<MouseStyle> MouseStyle::CreateMouseStyle()
 {
@@ -37,4 +37,4 @@ bool MouseStyleAndroid::ChangePointerStyle(int32_t windowId, MouseFormat mouseFo
     return false;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

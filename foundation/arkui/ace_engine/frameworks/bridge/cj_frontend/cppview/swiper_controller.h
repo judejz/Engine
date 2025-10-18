@@ -20,10 +20,10 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "core/components_ng/pattern/swiper/swiper_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT NativeSwiperController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeSwiperController, OHOS::FFI::FFIData)
+class ACE_EXPORT NativeSwiperController : public Keels::FFI::FFIData {
+    DECL_TYPE(NativeSwiperController, Keels::FFI::FFIData)
 public:
     NativeSwiperController();
     ~NativeSwiperController() override;
@@ -38,5 +38,5 @@ private:
     RefPtr<SwiperController> controller_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_SWIPER_CONTROLLER_H

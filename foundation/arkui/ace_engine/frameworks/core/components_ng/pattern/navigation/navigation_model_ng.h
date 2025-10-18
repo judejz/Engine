@@ -20,8 +20,8 @@
 #include "core/components_ng/pattern/navigation/nav_bar_node.h"
 #include "core/components_ng/pattern/navigation/navigation_group_node.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT NavigationModelNG : public OHOS::Ace::NavigationModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT NavigationModelNG : public Keels::Ace::NavigationModel {
 public:
     void Create() override;
     void SetNavigationStack() override;
@@ -96,5 +96,5 @@ private:
     bool CreateDividerNodeIfNeeded(const RefPtr<NavigationGroupNode>& navigationGroupNode);
     static void SetHideNavBarInner(const RefPtr<NavigationGroupNode>& navigationGroupNode, bool hideNavBar);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_NAVIGATION_MODEL_NG_H

@@ -33,7 +33,7 @@ using namespace testing::ext;
         .object = invalid5Cgs_, ##__VA_ARGS__, .exception = ExceptionType::ERROR_STATUS      \
     }
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class CharGroupsTest : public testing::Test {
@@ -536,4 +536,4 @@ DEFINE_VOID_PARAM_TEST0(CharGroups, ReverseAll,
     });
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

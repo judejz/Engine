@@ -22,13 +22,13 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void RowModelImpl::Create(const std::optional<Dimension>& space, AlignDeclaration* declaration, const std::string& tag)
 {
     std::list<RefPtr<Component>> children;
     RefPtr<RowComponent> rowComponent =
-        AceType::MakeRefPtr<OHOS::Ace::RowComponent>(FlexAlign::FLEX_START, FlexAlign::CENTER, children);
+        AceType::MakeRefPtr<Keels::Ace::RowComponent>(FlexAlign::FLEX_START, FlexAlign::CENTER, children);
     ViewStackProcessor::GetInstance()->ClaimElementId(rowComponent);
     rowComponent->SetMainAxisSize(MainAxisSize::MIN);
     rowComponent->SetCrossAxisSize(CrossAxisSize::MIN);
@@ -54,7 +54,7 @@ void RowModelImpl::SetJustifyContent(FlexAlign flexAlign)
 void RowModelImpl::CreateWithWrap()
 {
     std::list<RefPtr<Component>> children;
-    RefPtr<OHOS::Ace::WrapComponent> component = AceType::MakeRefPtr<WrapComponent>(0.0, 0.0, children);
+    RefPtr<Keels::Ace::WrapComponent> component = AceType::MakeRefPtr<WrapComponent>(0.0, 0.0, children);
 
     component->SetDirection(WrapDirection::HORIZONTAL);
     component->SetMainAlignment(WrapAlignment::START);
@@ -65,4 +65,4 @@ void RowModelImpl::CreateWithWrap()
     ViewStackProcessor::GetInstance()->Push(component);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -18,9 +18,9 @@
 #include "accessibility_config.h"
 #include "platform/common/rs_log.h"
 
-using namespace OHOS::AccessibilityConfig;
+using namespace Keels::AccessibilityConfig;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSAccessibilityOHOS : public RSAccessibility {
 public:
@@ -60,7 +60,7 @@ void RSAccessibilityOHOS::ListenHighContrastChange(OnHighContrastChange callback
 void RSAccessibilityOHOS::ListenHighContrast()
 {
     if (!listeningHighContrast_) {
-        auto& config = OHOS::AccessibilityConfig::AccessibilityConfig::GetInstance();
+        auto& config = Keels::AccessibilityConfig::AccessibilityConfig::GetInstance();
         config.InitializeContext();
         config.SubscribeConfigObserver(CONFIG_ID::CONFIG_HIGH_CONTRAST_TEXT, observer_);
         listeningHighContrast_ = true;
@@ -76,4 +76,4 @@ void RSAccessibilityOHOS::Observer::OnConfigChanged(const CONFIG_ID id, const Co
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

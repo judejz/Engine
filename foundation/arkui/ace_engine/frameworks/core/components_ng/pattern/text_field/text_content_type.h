@@ -18,7 +18,7 @@
 
 #include <cstdint>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class TextContentType {
     BEGIN = -1,
     // Default type.
@@ -52,5 +52,5 @@ enum class TextContentType {
     END = FORMAT_ADDRESS,
 };
 TextContentType CastToTextContentType(int32_t value);
-};     // namespace OHOS::Ace::NG
+};     // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_PATTERN_TEXT_CONTENT_TYPE_H

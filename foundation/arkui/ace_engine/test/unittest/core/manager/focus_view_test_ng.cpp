@@ -42,7 +42,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class FocusViewTestNg : public testing::Test {
 public:
@@ -736,4 +736,4 @@ HWTEST_F(FocusViewTestNg, FocusViewTest007, TestSize.Level1)
     EXPECT_FALSE(buttonFocusHub1->IsCurrentFocus());
     EXPECT_TRUE(buttonFocusHub2->IsCurrentFocus());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

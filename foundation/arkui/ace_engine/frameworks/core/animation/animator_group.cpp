@@ -15,7 +15,7 @@
 
 #include "core/animation/animator_group.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 AnimatorGroup::~AnimatorGroup()
 {
@@ -91,4 +91,4 @@ void AnimatorGroup::OnAnimatorStop(const RefPtr<Animator>& animator)
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

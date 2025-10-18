@@ -20,7 +20,7 @@
 #include "frameworks/bridge/codec/function_call.h"
 #include "frameworks/bridge/codec/standard_function_codec.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const char INTERNAL_MODULE_GROUP[] = "AcePluginGroup/FeatureAbility";
 const char FUNCTION_NAME[] = "callAbility";
@@ -72,4 +72,4 @@ void PlatformBridge::HandleCallback(int32_t callbackId, std::vector<uint8_t>&& m
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

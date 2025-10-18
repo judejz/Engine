@@ -21,11 +21,11 @@
 #include "core/components_ng/base/frame_node.h"
 #include "interfaces/inner_api/ace/ai/image_analyzer.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ImageAnalyzerAdapter;
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ImageAnalyzerManager : public AceType {
     DECLARE_ACE_TYPE(ImageAnalyzerManager, AceType);
 
@@ -34,8 +34,8 @@ public:
     ~ImageAnalyzerManager() = default;
 
     bool IsSupportImageAnalyzerFeature();
-    void CreateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset = { 0.0f, 0.0f });
-    void UpdateAnalyzerOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset = { 0.0f, 0.0f });
+    void CreateAnalyzerOverlay(const RefPtr<Keels::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset = { 0.0f, 0.0f });
+    void UpdateAnalyzerOverlay(const RefPtr<Keels::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset = { 0.0f, 0.0f });
     void UpdateAnalyzerOverlayLayout();
     void UpdateAnalyzerUIConfig(const RefPtr<NG::GeometryNode>& geometryNode, const PixelMapInfo& info = {});
     void DestroyAnalyzerOverlay();
@@ -44,7 +44,7 @@ public:
     void SetImageAnalyzerCallback(OnAnalyzedCallback& callback);
     void SetImageAIOptions(void* options);
     bool IsOverlayCreated();
-    void UpdatePressOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, int offsetX, int offsetY, int rectWidth,
+    void UpdatePressOverlay(const RefPtr<Keels::Ace::PixelMap>& pixelMap, int offsetX, int offsetY, int rectWidth,
         int rectHeight, int pointX, int pointY, OnTextSelectedCallback callback);
     void UpdateOverlayTouchInfo(int touchPointX, int touchPointY, TouchType touchType);
     void UpdateOverlayStatus(bool status, int offsetX, int offsetY, int rectWidth, int rectHeight);
@@ -62,5 +62,5 @@ private:
 
     bool isAnalyzerOverlayBuild_ = false;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_IMAGE_ANALYZER_MANAGER_H

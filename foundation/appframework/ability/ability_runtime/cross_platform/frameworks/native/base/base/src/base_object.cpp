@@ -21,7 +21,7 @@
 
 #include "light_refbase.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 const InterfaceID g_IID_IObject = { 0x8321f710, 0xa0c0, 0x4cbe, 0xbfbc,
     { 0x5, 0xa, 0x7, 0x8, 0xf, 0x1, 0x3, 0x1, 0x2, 0xb, 0x1, 0xb } };
@@ -190,4 +190,4 @@ std::string Object::ToString(IInterface& object)
     return ((obj != nullptr) ? obj->ToString() : "");
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels

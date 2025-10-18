@@ -32,7 +32,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace {
 int32_t appVSyncFlag = 0;
 constexpr int32_t SAMPLER_NUMBER = 6;
@@ -163,4 +163,4 @@ HWTEST_F(VSyncTest, RequestNextVSyncTest, Function | MediumTest | Level2)
         Process2();
     }
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -29,7 +29,7 @@
 #include "jpeglib.h"
 #include "media_errors.h"
 #include "src/images/SkImageEncoderFns.h"
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 /*
  * Class responsible for storing and parsing ICC profile information from JPEG
@@ -57,7 +57,7 @@ public:
      * @brief get graphiccolorspace info.
      * @return SkColorSpace Object.
      */
-    OHOS::ColorManager::ColorSpace getGrColorSpace();
+    Keels::ColorManager::ColorSpace getGrColorSpace();
 
     /**
      * @brief get whether ICC data exists in the current source
@@ -75,11 +75,11 @@ public:
 #endif
 private:
 #ifdef IMAGE_COLORSPACE_FLAG
-    OHOS::ColorManager::ColorSpace grColorSpace_ =
-        OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+    Keels::ColorManager::ColorSpace grColorSpace_ =
+        Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::SRGB);
 #endif
     bool isSupportICCProfile_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // ICC_PROFILE_INFO_H

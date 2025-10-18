@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/scroll/scroll_edge_effect_base.h"
 #include "core/components_ng/render/render_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using HandleOverScrollCallback = std::function<void()>;
 
@@ -42,6 +42,6 @@ public:
     virtual void SetHandleOverScrollCallback(const HandleOverScrollCallback& callback) {}
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCROLL_SCROLL_EDGE_EFFECT_H

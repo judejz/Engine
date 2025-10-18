@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/rating/rating_pattern.h"
 #include "core/components_ng/pattern/rating/rating_render_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 AccessibilityValue RatingAccessibilityProperty::GetAccessibilityValue() const
 {
     AccessibilityValue accessibilityValue;
@@ -45,4 +45,4 @@ std::string RatingAccessibilityProperty::GetText() const
     CHECK_NULL_RETURN(ratingRenderProperty, "");
     return std::to_string(ratingRenderProperty->GetRatingScore().value_or(0));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

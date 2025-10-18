@@ -29,7 +29,7 @@
 #include "image_native/pixel_map.h"
 
 #include "common/rs_common_tools.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -86,13 +86,13 @@ bool DoGetLocalTime(const uint8_t* data, size_t size)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoSavePixelmapToFile(data, size); // SavePixelmapToFile
-    OHOS::Rosen::DoGetLocalTime(data, size);       // GetLocalTime
+    Keels::Rosen::DoSavePixelmapToFile(data, size); // SavePixelmapToFile
+    Keels::Rosen::DoGetLocalTime(data, size);       // GetLocalTime
     return 0;
 }

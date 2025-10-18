@@ -19,7 +19,7 @@
 #include "base/utils/macros.h"
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT BackgroundTaskHelper : public virtual AceType {
     DECLARE_ACE_TYPE(BackgroundTaskHelper, AceType);
@@ -30,6 +30,6 @@ public:
     virtual bool HasBackgroundTask() = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_BACKGROUND_TASK_HELPER_H

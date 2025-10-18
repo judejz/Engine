@@ -26,7 +26,7 @@
 #include "skia_path_effect.h"
 #include "skia_shader_effect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void SkiaPaint::BrushToSkPaint(const Brush& brush, SkPaint& paint)
@@ -245,4 +245,4 @@ bool SkiaPaint::AsBlendMode(const Brush& brush)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

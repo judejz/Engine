@@ -17,7 +17,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 // Device type, same w/ java in AceView
@@ -284,4 +284,4 @@ bool SystemProperties::IsNeedSymbol()
 {
     return false;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

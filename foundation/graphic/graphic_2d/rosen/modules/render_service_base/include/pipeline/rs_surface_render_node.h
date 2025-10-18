@@ -43,7 +43,7 @@
 #include "sync_fence.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum WINDOW_LAYER_INFO_TYPE : uint32_t {
     ALL_VISIBLE = 0,
@@ -1509,6 +1509,6 @@ private:
 #endif
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_SURFACE_RENDER_NODE_H

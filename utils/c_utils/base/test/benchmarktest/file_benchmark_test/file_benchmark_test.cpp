@@ -26,7 +26,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 static constexpr char CONTENT_STR[] = "TTtt@#$%^&*()_+~`";
@@ -989,6 +989,6 @@ BENCHMARK_F(BenchmarkFileTest, testCountStrInFile005)(benchmark::State& state)
     BENCHMARK_LOGD("FileTest testCountStrInFile005 end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

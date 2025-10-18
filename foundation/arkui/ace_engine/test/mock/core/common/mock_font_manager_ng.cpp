@@ -18,7 +18,7 @@
 #include "core/common/font_change_observer.h"
 #include "core/common/font_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::string FontManager::appCustomFont_ = "";
 const std::vector<std::string>& FontManager::GetFontNames() const
@@ -68,4 +68,4 @@ const std::string& FontManager::GetAppCustomFont() const
 void FontManager::AddFontObserver(WeakPtr<FontChangeObserver> node) {}
 
 void FontManager::RemoveFontChangeObserver(WeakPtr<FontChangeObserver> node) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

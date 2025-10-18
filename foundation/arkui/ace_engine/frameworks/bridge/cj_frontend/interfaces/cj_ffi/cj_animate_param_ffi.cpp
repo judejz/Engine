@@ -22,9 +22,9 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "cj_lambda.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 namespace {
 const std::vector<AnimationDirection> ANIMATION_DIRECTION = { AnimationDirection::NORMAL, AnimationDirection::REVERSE,
@@ -33,7 +33,7 @@ const std::vector<FinishCallbackType> FINISH_CALLBACK_TYPE = { FinishCallbackTyp
     FinishCallbackType::LOGICALLY };
 } // namespace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void ParseCjAnimation(NativeAnimateParam animationValue, AnimationOption& result)
 {
     if (animationValue.duration.hasValue) {
@@ -89,4 +89,4 @@ void ParseCjAnimation(NativeAnimateParam animationValue, AnimationOption& result
         result.SetOnFinishEvent(onFinishEvent);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

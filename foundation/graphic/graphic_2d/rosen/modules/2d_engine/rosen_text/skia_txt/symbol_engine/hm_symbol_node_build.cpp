@@ -15,7 +15,7 @@
 #include "hm_symbol_node_build.h"
 #include "include/pathops/SkPathOps.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 
@@ -240,4 +240,4 @@ bool SymbolNodeBuild::DecomposeSymbolAndDraw()
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -30,7 +30,7 @@
 #undef ERROR
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 using namespace std;
@@ -246,4 +246,4 @@ std::string PsueManager::BidirectionConvert(std::string &src)
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

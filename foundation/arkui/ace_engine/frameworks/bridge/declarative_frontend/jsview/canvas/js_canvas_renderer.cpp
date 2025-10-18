@@ -34,12 +34,12 @@
 #include "pixel_map_napi.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr uint32_t PIXEL_SIZE = 4;
 constexpr int32_t ALPHA_INDEX = 3;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 std::unordered_map<int32_t, std::shared_ptr<Pattern>> JSCanvasRenderer::pattern_;
 unsigned int JSCanvasRenderer::patternCount_ = 0;
 namespace {
@@ -819,7 +819,7 @@ void JSCanvasRenderer::JsGetPixelMap(const JSCallbackInfo& info)
     CHECK_NULL_VOID(nativeEngine);
     napi_env env = reinterpret_cast<napi_env>(nativeEngine);
     auto pixelmapSharedPtr = pixelmap->GetPixelMapSharedPtr();
-    napi_value napiValue = OHOS::Media::PixelMapNapi::CreatePixelMap(env, pixelmapSharedPtr);
+    napi_value napiValue = Keels::Media::PixelMapNapi::CreatePixelMap(env, pixelmapSharedPtr);
     auto jsValue = JsConverter::ConvertNapiValueToJsVal(napiValue);
     info.SetReturnValue(jsValue);
 #else
@@ -1563,4 +1563,4 @@ Dimension JSCanvasRenderer::GetDimensionValue(const std::string& str)
     }
     return Dimension(0.0);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

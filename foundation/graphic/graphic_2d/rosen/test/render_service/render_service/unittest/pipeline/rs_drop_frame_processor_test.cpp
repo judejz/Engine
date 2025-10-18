@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSDropFrameProcessorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -74,7 +74,7 @@ HWTEST_F(RSDropFrameProcessorTest, DropFrameProcessorTest001, TestSize.Level1)
     rsNode = std::make_shared<RSSurfaceRenderNode>(config);
     rsNode->GetRSSurfaceHandler()->SetConsumer(nullptr);
     GSError result = RSBaseRenderUtil::DropFrameProcess(*rsNode->GetRSSurfaceHandler());
-    ASSERT_EQ(result, OHOS::GSERROR_NO_CONSUMER);
+    ASSERT_EQ(result, Keels::GSERROR_NO_CONSUMER);
 }
 
 /**
@@ -118,17 +118,17 @@ HWTEST_F(RSDropFrameProcessorTest, DropFrameProcessorTest002, TestSize.Level1)
         sleep(4); // every frame wait 4 seconds
     }
     const auto& surfaceConsumer = rsNode->GetRSSurfaceHandler()->GetConsumer();
-    OHOS::sptr<SurfaceBuffer> cbuffer;
+    Keels::sptr<SurfaceBuffer> cbuffer;
     Rect damage;
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     int64_t timestamp = 0;
     GSError ret = surfaceConsumer->AcquireBuffer(cbuffer, acquireFence, timestamp, damage);
-    while (ret == OHOS::GSERROR_OK) {
+    while (ret == Keels::GSERROR_OK) {
         ret = surfaceConsumer->AcquireBuffer(cbuffer, acquireFence, timestamp, damage);
     }
     // create RSHardwareProcessor
     GSError result = RSBaseRenderUtil::DropFrameProcess(*rsNode->GetRSSurfaceHandler());
-    ASSERT_EQ(result, OHOS::GSERROR_NO_BUFFER);
+    ASSERT_EQ(result, Keels::GSERROR_NO_BUFFER);
 }
 
 /**
@@ -174,6 +174,6 @@ HWTEST_F(RSDropFrameProcessorTest, DropFrameProcessorTest003, TestSize.Level1)
 
     // create RSHardwareProcessor
     GSError result = RSBaseRenderUtil::DropFrameProcess(*rsNode->GetRSSurfaceHandler());
-    ASSERT_EQ(result, OHOS::GSERROR_OK);
+    ASSERT_EQ(result, Keels::GSERROR_OK);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

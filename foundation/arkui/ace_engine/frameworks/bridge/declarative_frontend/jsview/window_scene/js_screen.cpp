@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/window_scene/screen/screen_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSScreen::JSBind(BindingTarget globalObj)
 {
     JSClass<JSScreen>::Declare("Screen");
@@ -44,4 +44,4 @@ void JSScreen::Create(const JSCallbackInfo& info)
     auto screenId = static_cast<uint64_t>(info[0]->ToNumber<double>());
     NG::ScreenModel::Create(screenId);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

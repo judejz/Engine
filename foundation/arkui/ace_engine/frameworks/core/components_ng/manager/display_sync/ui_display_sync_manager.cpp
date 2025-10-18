@@ -14,7 +14,7 @@
  */
 #include "core/components_ng/manager/display_sync/ui_display_sync_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const std::vector<int32_t> UIDisplaySyncManager::REFRESH_RATE_LIST = { 90, 120, 144 };
 
 void UIDisplaySyncManager::DispatchFunc(int64_t nanoTimestamp)
@@ -261,4 +261,4 @@ UIDisplaySyncManager::~UIDisplaySyncManager() noexcept
 {
     uiDisplaySyncMap_.clear();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

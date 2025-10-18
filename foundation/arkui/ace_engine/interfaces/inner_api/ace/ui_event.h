@@ -23,7 +23,7 @@
 #include "macros.h"
 #include "ui_event_observer.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT UIEvent {
 public:
     static void RegisterUIEventObserver(const std::string& config, const std::shared_ptr<UIEventObserver>& observer);
@@ -35,5 +35,5 @@ public:
 
     static void GetSimplifiedInspectorTree(std::string& tree);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_UI_EVENT_H

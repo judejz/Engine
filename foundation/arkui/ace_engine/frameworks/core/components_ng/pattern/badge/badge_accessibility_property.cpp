@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/badge/badge_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string BadgeAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -34,4 +34,4 @@ std::string BadgeAccessibilityProperty::GetText() const
         return badgeValue.value_or("");
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

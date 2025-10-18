@@ -61,7 +61,7 @@
 #include "frameworks/core/common/manager_interface.h"
 #include "frameworks/core/components_ng/pattern/stage/page_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string CTRL = "Ctrl";
 const std::string SHIFT = "shift";
@@ -108,6 +108,6 @@ public:
     static void SetUpTestSuite();
     static void TearDownTestSuite();
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // TEST_UNITTEST_CORE_EVENT_EVENT_MANAGER_TEST_NG_H

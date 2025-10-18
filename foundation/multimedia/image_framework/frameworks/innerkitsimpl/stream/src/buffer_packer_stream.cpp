@@ -24,7 +24,7 @@
 #undef LOG_TAG
 #define LOG_TAG "BufferPackerStream"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 BufferPackerStream::BufferPackerStream(uint8_t* outputData, uint32_t maxSize)
@@ -71,4 +71,4 @@ ImagePlugin::OutputStreamType BufferPackerStream::GetType()
     return ImagePlugin::OutputStreamType::BUFFER_PACKER;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

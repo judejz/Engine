@@ -26,8 +26,8 @@
 #include "pixel_convert.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 #if __BYTE_ORDER == __LITTLE_ENDIAN
 constexpr bool IS_LITTLE_ENDIAN = true;
@@ -1990,4 +1990,4 @@ HWTEST_F(PixelConvertTest, PixelConvertTest0052, TestSize.Level3)
     GTEST_LOG_(INFO) << "PixelConvertTest: PixelConvertTest0052 start";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

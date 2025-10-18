@@ -23,7 +23,7 @@
 #include "rs_profiler_telemetry.h"
 #include "rs_profiler_utils.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 static constexpr uint32_t INACTIVITY_THRESHOLD_SECONDS = 5u;
 static DeviceInfo g_deviceInfo;
@@ -277,4 +277,4 @@ void RSProfiler::UpdateDirtyRegionBetaRecord(double currentFrameDirtyRegion)
     g_currentFrameDirtyRegion = currentFrameDirtyRegion;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

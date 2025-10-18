@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/animator/animator_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class ACE_EXPORT AnimatorModelNG : public AnimatorModel {
 public:
     AnimatorModelNG() = default;
@@ -29,6 +29,6 @@ public:
     void AddEventListener(
         std::function<void()>&& callback, EventOperation operation, const std::string& animatorId) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_ANIMATOR_ANIMATOR_MODEL_NG_H

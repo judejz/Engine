@@ -19,7 +19,7 @@
 #include "core/common/ai/image_analyzer_loader.h"
 #include "napi/native_api.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 #ifdef __aarch64__
 constexpr char IMAGE_ANALYZER_SO_PATH[] = "system/lib64/libai_image_analyzer_innerapi.z.so";
@@ -63,7 +63,7 @@ ImageAnalyzerInstance ImageAnalyzerLoader::CreateImageAnalyzer()
     if (createImageAnalyzerInstance_ == nullptr || destroyImageAnalyzerInstance_ == nullptr) {
         return {};
     }
-    auto engine = OHOS::Ace::EngineHelper::GetCurrentEngine();
+    auto engine = Keels::Ace::EngineHelper::GetCurrentEngine();
     NativeEngine* nativeEngine = engine->GetNativeEngine();
     auto env = reinterpret_cast<napi_env>(nativeEngine);
     return { createImageAnalyzerInstance_(env), [lib = shared_from_this(), destroy = destroyImageAnalyzerInstance_](
@@ -79,4 +79,4 @@ void ImageAnalyzerLoader::Close()
     createImageAnalyzerInstance_ = nullptr;
     destroyImageAnalyzerInstance_ = nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

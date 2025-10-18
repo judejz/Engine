@@ -24,7 +24,7 @@
 #include "ui/rs_node.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSModifierExtractor::RSModifierExtractor(RSNode* node) : node_(node) {}
 constexpr uint32_t DEBUG_MODIFIER_SIZE = 20;
@@ -497,4 +497,4 @@ std::string RSModifierExtractor::Dump() const
     return dumpInfo;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

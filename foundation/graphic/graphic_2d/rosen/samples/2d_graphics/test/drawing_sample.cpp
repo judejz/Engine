@@ -22,7 +22,7 @@
 #include <vsync_generator.h>
 #include <vsync_receiver.h>
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 
@@ -39,7 +39,7 @@ void DrawingSample::Run()
     vsyncDistributor->AddConnection(vsyncConnection);
 
     LOGI("start to run drawing sample");
-    backend_ = OHOS::Rosen::HdiBackend::GetInstance();
+    backend_ = Keels::Rosen::HdiBackend::GetInstance();
     if (backend_ == nullptr) {
         LOGE("HdiBackend::GetInstance fail");
         return;
@@ -63,8 +63,8 @@ void DrawingSample::Run()
     backend_->RegPrepareComplete(DrawingSample::OnPrepareCompleted, this);
 
     sleep(1);
-    std::shared_ptr<OHOS::AppExecFwk::EventRunner> runner = OHOS::AppExecFwk::EventRunner::Create(false);
-    mainThreadHandler_ = std::make_shared<OHOS::AppExecFwk::EventHandler>(runner);
+    std::shared_ptr<Keels::AppExecFwk::EventRunner> runner = Keels::AppExecFwk::EventRunner::Create(false);
+    mainThreadHandler_ = std::make_shared<Keels::AppExecFwk::EventHandler>(runner);
     g_receiver = new VSyncReceiver(vsyncConnection, mainThreadHandler_);
     g_receiver->Init();
     mainThreadHandler_->PostTask(std::bind(&DrawingSample::RequestSync, this));

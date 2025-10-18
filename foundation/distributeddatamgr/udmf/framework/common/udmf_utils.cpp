@@ -16,7 +16,7 @@
 #include <random>
 #include <sstream>
 
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 namespace UTILS {
 static constexpr int ID_LEN = 32;
@@ -62,4 +62,4 @@ std::string GenerateId()
 }
 } // namespace UTILS
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels

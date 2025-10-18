@@ -33,7 +33,7 @@
 
 #include "engine_adapter/skia_adapter/skia_surface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 SurfaceOhosVulkan::SurfaceOhosVulkan(const sptr<Surface>& producer) : SurfaceOhos(producer), frame_(nullptr) {}
 
@@ -148,7 +148,7 @@ int32_t SurfaceOhosVulkan::RequestNativeWindowBuffer(
     NativeWindowHandleOpt(mNativeWindow_, SET_UI_TIMESTAMP, duration);
 
     auto res = NativeWindowRequestBuffer(mNativeWindow_, nativeWindowBuffer, &fenceFd);
-    if (res != OHOS::GSERROR_OK) {
+    if (res != Keels::GSERROR_OK) {
         LOGE("RSSurfaceOhosVulkan: OH_NativeWindow_NativeWindowRequestBuffer failed %{public}d", res);
         NativeWindowCancelBuffer(mNativeWindow_, *nativeWindowBuffer);
     }
@@ -172,7 +172,7 @@ std::unique_ptr<SurfaceFrame> SurfaceOhosVulkan::NativeRequestFrame(int32_t widt
 
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
     int fenceFd = -1;
-    if (RequestNativeWindowBuffer(&nativeWindowBuffer, width, height, fenceFd) != OHOS::GSERROR_OK) {
+    if (RequestNativeWindowBuffer(&nativeWindowBuffer, width, height, fenceFd) != Keels::GSERROR_OK) {
         return nullptr;
     }
 
@@ -294,7 +294,7 @@ bool SurfaceOhosVulkan::NativeFlushFrame(std::unique_ptr<SurfaceFrame>& frame)
     }
 
     auto ret = NativeWindowFlushBuffer(surface.window, surface.nativeWindowBuffer, fenceFd, {});
-    if (ret != OHOS::GSERROR_OK) {
+    if (ret != Keels::GSERROR_OK) {
         LOGE("RSSurfaceOhosVulkan NativeWindowFlushBuffer failed");
         return false;
     }
@@ -321,4 +321,4 @@ SkCanvas* SurfaceOhosVulkan::GetSkCanvas(std::unique_ptr<SurfaceFrame>& frame)
     return drawingProxy_->AcquireSkCanvas(frame);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

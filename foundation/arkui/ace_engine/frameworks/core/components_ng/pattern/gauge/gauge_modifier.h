@@ -24,7 +24,7 @@
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/pattern/gauge/gauge_paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t ANIMATION_DURATION = 1200; // The circle animation duration is 1200ms
 constexpr int32_t ANIMATION_DELAY = 0;       // The circle animation delay is 0ms
 constexpr int32_t ANIMATION_TIMES = 1;       // The circle animation repeat times is 1
@@ -54,7 +54,7 @@ class GaugeModifier : public ForegroundModifier {
     DECLARE_ACE_TYPE(GaugeModifier, ForegroundModifier);
 
 public:
-    GaugeModifier(const WeakPtr<OHOS::Ace::NG::Pattern>& pattern) : pattern_(pattern)
+    GaugeModifier(const WeakPtr<Keels::Ace::NG::Pattern>& pattern) : pattern_(pattern)
     {
         InitProperty();
         useContentModifier_ = AceType::MakeRefPtr<PropertyBool>(false);
@@ -144,6 +144,6 @@ private:
     RefPtr<PropertyBool> indicatorChange_;
     ACE_DISALLOW_COPY_AND_MOVE(GaugeModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GAUGE_GAUGE_MODIFIER_H

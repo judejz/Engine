@@ -22,7 +22,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void MenuItemLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
     CHECK_NULL_VOID(layoutWrapper);
@@ -319,4 +319,4 @@ float MenuItemLayoutAlgorithm::GetMenuItemVerticalPadding()
     CHECK_NULL_RETURN(theme, ret);
     return theme->GetMenuItemVerticalPadding().ConvertToPx();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

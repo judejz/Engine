@@ -30,7 +30,7 @@
 
 #include "hgm_command.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr float INCH_2_MM = 25.4f;
 
 struct ScreenSize {
@@ -182,5 +182,5 @@ private:
     uint32_t minRefreshRateRange_ = 1;
     uint32_t maxRefreshRateRange_ = 120;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // HGM_SCREEN_H

@@ -22,7 +22,7 @@
 #include "base/utils/macros.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct ItemDivider final {
     Dimension strokeWidth = 0.0_vp;
     Dimension startMargin = 0.0_vp;
@@ -45,6 +45,6 @@ struct DividerInfo {
     double dividerHeight = 0.0f;
     Color dividerColor = Color::TRANSPARENT;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_PICKER_TEXTPICKER_PROPERTIES_H

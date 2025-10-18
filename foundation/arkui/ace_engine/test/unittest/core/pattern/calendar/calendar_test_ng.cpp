@@ -53,7 +53,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct TestProperty {};
 namespace {
 const InspectorFilter filter;
@@ -1647,4 +1647,4 @@ HWTEST_F(CalendarTestNg, CalendarPaintMethodTest006, TestSize.Level1)
     AceApplicationInfo::GetInstance().isRightToLeft_ = false;
     paintMethod->DrawWeekAndDates(rsCanvas, Offset(0, 0));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

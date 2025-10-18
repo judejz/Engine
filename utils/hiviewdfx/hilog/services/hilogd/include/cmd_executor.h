@@ -26,7 +26,7 @@
 #include "log_collector.h"
 #include "service_controller.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 struct ClientThread {
     std::thread m_clientThread;
@@ -56,5 +56,5 @@ private:
     std::mutex m_finishedClientAccess;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif

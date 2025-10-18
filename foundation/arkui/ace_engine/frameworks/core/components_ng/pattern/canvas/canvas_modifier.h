@@ -23,7 +23,7 @@
 #include "core/components_ng/base/modifier.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct CanvasModifierDump;
 class CanvasModifier : public ContentModifier {
     DECLARE_ACE_TYPE(CanvasModifier, ContentModifier)
@@ -66,6 +66,6 @@ private:
     std::vector<CanvasModifierDump> dumpInfos_;
     ACE_DISALLOW_COPY_AND_MOVE(CanvasModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

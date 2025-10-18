@@ -15,6 +15,6 @@
 
 #include "core/components_ng/pattern/indexer/vibrator_impl.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void VibratorImpl::StartVibraFeedback() {}
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

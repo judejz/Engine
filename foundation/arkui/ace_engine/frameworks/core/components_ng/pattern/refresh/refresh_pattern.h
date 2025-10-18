@@ -35,7 +35,7 @@
 #include "frameworks/core/components_ng/pattern/text/text_layout_property.h"
 #include "frameworks/core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class RefreshPattern : public NestableScrollContainer {
     DECLARE_ACE_TYPE(RefreshPattern, NestableScrollContainer);
@@ -191,6 +191,6 @@ private:
     RefPtr<NodeAnimatablePropertyFloat> lowVersionOffset_;
     ACE_DISALLOW_COPY_AND_MOVE(RefreshPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_TEXT_PATTERN_H

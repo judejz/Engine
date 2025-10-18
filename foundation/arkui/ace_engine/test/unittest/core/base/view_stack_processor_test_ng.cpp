@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr char TAG_ROOT[] = "root";
 constexpr char TAG_CHILD[] = "child";
@@ -253,4 +253,4 @@ HWTEST_F(ViewStackProcessorTestNg, ViewStackProcessorTestNg006, TestSize.Level1)
     instance->PopContainer();
     EXPECT_EQ(instance->elementsStack_.size(), 1);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

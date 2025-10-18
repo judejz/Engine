@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr double DEFAULT_DOUBLE0 = 0.0;
 constexpr double DEFAULT_DOUBLE1 = 1.0;
@@ -435,4 +435,4 @@ HWTEST_F(Matrix3Test, Matrix3Test008, TestSize.Level1)
     Matrix3 ret7 = matrix3NObj1 * matrixN3Obj2;
     EXPECT_EQ(ret7(0, 0) == 0.0f, true);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

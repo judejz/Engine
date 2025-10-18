@@ -22,7 +22,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr Dimension DEFAULT_MARQUEE_SCROLL_AMOUNT = 6.0_vp;
 class ACE_EXPORT MarqueePaintProperty : public PaintProperty {
     DECLARE_ACE_TYPE(MarqueePaintProperty, PaintProperty);
@@ -74,5 +74,5 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(MarqueePaintProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MARQUEE_PAINT_PROPERTY_H

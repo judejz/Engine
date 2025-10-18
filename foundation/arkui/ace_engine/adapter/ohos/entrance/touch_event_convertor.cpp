@@ -18,7 +18,7 @@
 #include "adapter/ohos/entrance/ace_container.h"
 #include "adapter/ohos/entrance/mmi_event_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 TouchEvent ConvertToTouchEvent(const std::shared_ptr<MMI::PointerEvent>& srcPointerEvent)
 {
@@ -29,4 +29,4 @@ void ConvertToMouseEvent(MouseEvent& mouseEvent, const std::shared_ptr<MMI::Poin
 {
     Platform::ConvertMouseEvent(srcPointerEvent, mouseEvent, Container::Current()->IsScenceBoardWindow());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

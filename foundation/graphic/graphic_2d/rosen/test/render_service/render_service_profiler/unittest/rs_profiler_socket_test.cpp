@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSProfilerSocketTest : public testing::Test {
 public:
     static void SetUpTestCase() {};
@@ -90,4 +90,4 @@ HWTEST_F(RSProfilerSocketTest, RSProfilerSocketGetStatusTest, testing::ext::Test
     EXPECT_FALSE(readyToSend);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

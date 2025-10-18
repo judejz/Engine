@@ -33,7 +33,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr Dimension STROKE_WIDTH = 10.0_vp;
@@ -570,4 +570,4 @@ HWTEST_F(SideBarViewTestNg, SideBarViewTestNg014, TestSize.Level1)
     auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
     EXPECT_NE(frameNode, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

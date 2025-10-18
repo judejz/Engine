@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/scrollable/scrollable_event_hub.h"
 #include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // implement interfaces with mock
 class PartiallyMockedScrollable : public ScrollablePattern {
     DECLARE_ACE_TYPE(PartiallyMockedScrollable, ScrollablePattern);
@@ -50,5 +50,5 @@ private:
     MOCK_METHOD(void, OnScrollEndCallback, (), (override));
     MOCK_METHOD(bool, OutBoundaryCallback, (), (override));
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_TEST_CORE_PATTERN_SCROLLABLE_MOCK_SCROLLABLE_H

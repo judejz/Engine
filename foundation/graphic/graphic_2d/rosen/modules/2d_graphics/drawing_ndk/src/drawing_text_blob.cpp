@@ -23,7 +23,7 @@
 #include "text/text_blob_builder.h"
 #include "utils/log.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 

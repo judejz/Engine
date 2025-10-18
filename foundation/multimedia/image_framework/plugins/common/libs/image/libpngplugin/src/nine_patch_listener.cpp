@@ -28,7 +28,7 @@
 #undef LOG_TAG
 #define LOG_TAG "NinePatchListener"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 
 namespace {
@@ -118,4 +118,4 @@ void NinePatchListener::Scale(float scaleX, float scaleY, int32_t scaledWidth, i
     }
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

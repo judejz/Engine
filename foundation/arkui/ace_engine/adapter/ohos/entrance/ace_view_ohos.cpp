@@ -35,7 +35,7 @@
 #include "core/event/pointer_event.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 
 constexpr int32_t ROTATION_DIVISOR = 64;
@@ -61,7 +61,7 @@ AceViewOhos::AceViewOhos(int32_t id, std::unique_ptr<ThreadModelImpl> threadMode
     : instanceId_(id), threadModelImpl_(std::move(threadModelImpl))
 {}
 
-void AceViewOhos::SurfaceCreated(const RefPtr<AceViewOhos>& view, OHOS::sptr<OHOS::Rosen::Window> window)
+void AceViewOhos::SurfaceCreated(const RefPtr<AceViewOhos>& view, Keels::sptr<Keels::Rosen::Window> window)
 {
     CHECK_NULL_VOID(window);
     CHECK_NULL_VOID(view);
@@ -108,7 +108,7 @@ void AceViewOhos::TransformHintChanged(const RefPtr<AceViewOhos>& view, uint32_t
 }
 
 void AceViewOhos::DispatchTouchEvent(const RefPtr<AceViewOhos>& view,
-    const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<OHOS::Ace::NG::FrameNode>& node,
+    const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<Keels::Ace::NG::FrameNode>& node,
     const std::function<void()>& callback, bool isInjected)
 {
     if (!pointerEvent) {
@@ -280,7 +280,7 @@ void AceViewOhos::RegisterRotationEventCallback(RotationEventCallBack&& callback
 void AceViewOhos::Launch() {}
 
 void AceViewOhos::ProcessTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-    const RefPtr<OHOS::Ace::NG::FrameNode>& node, const std::function<void()>& callback, bool isInjected)
+    const RefPtr<Keels::Ace::NG::FrameNode>& node, const std::function<void()>& callback, bool isInjected)
 {
     if (!pointerEvent) {
         TAG_LOGE(AceLogTag::ACE_INPUTTRACKING, "ProcessTouchEvent pointerEvent is null return.");
@@ -308,7 +308,7 @@ void AceViewOhos::ProcessTouchEvent(const std::shared_ptr<MMI::PointerEvent>& po
 }
 
 void AceViewOhos::ProcessDragEvent(
-    const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<OHOS::Ace::NG::FrameNode>& node)
+    const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<Keels::Ace::NG::FrameNode>& node)
 {
     DragEventAction action;
     PointerEvent event;
@@ -316,22 +316,22 @@ void AceViewOhos::ProcessDragEvent(
     CHECK_NULL_VOID(dragEventCallback_);
     int32_t orgAction = pointerEvent->GetPointerAction();
     switch (orgAction) {
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE: {
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE: {
             action = DragEventAction::DRAG_EVENT_MOVE;
             dragEventCallback_(event, action, node);
             break;
         }
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_UP: {
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP: {
             action = DragEventAction::DRAG_EVENT_END;
             dragEventCallback_(event, action, node);
             break;
         }
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW: {
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW: {
             action = DragEventAction::DRAG_EVENT_START;
             dragEventCallback_(event, action, node);
             break;
         }
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW: {
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW: {
             action = DragEventAction::DRAG_EVENT_OUT;
             dragEventCallback_(event, action, node);
             break;
@@ -342,14 +342,14 @@ void AceViewOhos::ProcessDragEvent(
 }
 
 void AceViewOhos::ProcessDragEvent(
-    int32_t x, int32_t y, const DragEventAction& action, const RefPtr<OHOS::Ace::NG::FrameNode>& node)
+    int32_t x, int32_t y, const DragEventAction& action, const RefPtr<Keels::Ace::NG::FrameNode>& node)
 {
     CHECK_NULL_VOID(dragEventCallback_);
     dragEventCallback_(PointerEvent(x, y), action, node);
 }
 
 void AceViewOhos::ProcessMouseEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-    const RefPtr<OHOS::Ace::NG::FrameNode>& node, bool isInjected)
+    const RefPtr<Keels::Ace::NG::FrameNode>& node, bool isInjected)
 {
     MouseEvent event;
     bool markEnabled = true;
@@ -374,7 +374,7 @@ void AceViewOhos::ProcessMouseEvent(const std::shared_ptr<MMI::PointerEvent>& po
 }
 
 void AceViewOhos::ProcessAxisEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-    const RefPtr<OHOS::Ace::NG::FrameNode>& node, bool isInjected)
+    const RefPtr<Keels::Ace::NG::FrameNode>& node, bool isInjected)
 {
     CHECK_NULL_VOID(axisEventCallback_);
     AxisEvent event;
@@ -447,4 +447,4 @@ uint32_t AceViewOhos::GetBackgroundColor()
     return Color::WHITE.GetValue();
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

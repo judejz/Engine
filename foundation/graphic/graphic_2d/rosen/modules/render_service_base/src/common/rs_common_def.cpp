@@ -18,7 +18,7 @@
 #include <mutex>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 class MemAllocater final {
@@ -138,4 +138,4 @@ void MemObject::operator delete(void* ptr, const std::nothrow_t&) noexcept
     return MemAllocater::GetInstance().Free(ptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

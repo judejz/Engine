@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSInterpolatorTest : public testing::Test {
 public:
@@ -232,4 +232,4 @@ HWTEST_F(RSInterpolatorTest, Unmarshalling002, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSInterpolatorTest Unmarshalling002 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

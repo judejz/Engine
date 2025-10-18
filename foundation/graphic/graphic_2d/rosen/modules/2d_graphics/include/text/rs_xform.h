@@ -21,7 +21,7 @@
 
 #include "utils/scalar.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 struct RSXform {
@@ -38,5 +38,5 @@ struct RSXform {
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

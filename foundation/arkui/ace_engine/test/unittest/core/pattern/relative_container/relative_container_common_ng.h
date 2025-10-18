@@ -20,7 +20,7 @@
 
 #include "core/components/common/layout/position_param.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class RelativeContainerTestUtilsNG {
 public:
@@ -29,6 +29,6 @@ public:
     static void AddAlignRule(const std::string& id, const AlignDirection& direction, const VerticalAlign& verticalRule,
         std::map<AlignDirection, AlignRule>& alignRules);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_PATTERN_RELATIVE_CONTAINER_RELATIVE_CONTAINER_COMMON_NG_H

@@ -17,7 +17,7 @@
 
 #include "base/image/pixel_map.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<ImagePacker> ImagePacker::Create()
 {
     return MakeRefPtr<ImagePackerOhos>();
@@ -49,4 +49,4 @@ uint32_t ImagePackerOhos::FinalizePacking(int64_t& packedSize)
 {
     return imagePacker_->FinalizePacking(packedSize);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

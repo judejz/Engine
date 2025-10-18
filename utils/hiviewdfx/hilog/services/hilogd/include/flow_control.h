@@ -19,7 +19,7 @@
 #include <stdint.h>
 #include "hilog_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 int FlowCtrlDomain(const HilogMsg& hilogMsg);
 }

@@ -20,7 +20,7 @@
 #include "core/components/theme/theme.h"
 #include "core/components/theme/theme_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension SHEET_BLANK_MINI_HEIGHT = 8.0_vp;
 constexpr Dimension SHEET_BLANK_FLOATING_STATUS_BAR = 32.0_vp;
@@ -224,6 +224,6 @@ private:
     double sheetMaxAgingScale_;
     uint32_t closeIconSource_ = 0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SHEET_SHEET_THEME_H

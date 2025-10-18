@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
 #include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 std::string GetNavigationId(const RefPtr<NavDestinationPattern>& pattern)
 {
@@ -294,4 +294,4 @@ napi_value UIObserverHandler::GetUIContextValue()
     CHECK_NULL_RETURN(frontend, nullptr);
     return frontend->GetContextValue();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

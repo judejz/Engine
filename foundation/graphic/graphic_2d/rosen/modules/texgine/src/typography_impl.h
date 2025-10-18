@@ -24,7 +24,7 @@
 #include "texgine/typography_types.h"
 #include "symbol_animation_config.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 struct StrutMetrics {
@@ -120,6 +120,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_TYPOGRAPHY_IMPL_H

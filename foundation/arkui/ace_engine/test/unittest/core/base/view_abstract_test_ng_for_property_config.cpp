@@ -18,7 +18,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /**
  * @tc.name: ViewAbstractTest031
  * @tc.desc: Test the operation of View_Abstract
@@ -1160,13 +1160,13 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractTest043, TestSize.Level1)
     ViewAbstract::SetDisplayIndex(nullptr, INDEX);
     ViewAbstract::SetGrayScale(RADIUS);
     ViewAbstract::SetGrayScale(nullptr, RADIUS);
-    OHOS::Rosen::VisualEffect* visualEffect;
+    Keels::Rosen::VisualEffect* visualEffect;
     ViewAbstract::SetVisualEffect(visualEffect);
-    OHOS::Rosen::Filter* backgroundFilter;
+    Keels::Rosen::Filter* backgroundFilter;
     ViewAbstract::SetBackgroundFilter(backgroundFilter);
-    OHOS::Rosen::Filter* foregroundFilter;
+    Keels::Rosen::Filter* foregroundFilter;
     ViewAbstract::SetForegroundFilter(foregroundFilter);
-    OHOS::Rosen::Filter* compositingFilter;
+    Keels::Rosen::Filter* compositingFilter;
     ViewAbstract::SetCompositingFilter(compositingFilter);
     ViewAbstract::SetDynamicDim(1.0f);
     ViewAbstract::SetSystemBarEffect(false);
@@ -1215,4 +1215,4 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractDisallowDropForcedly001, TestSize.Level
      */
     ViewStackProcessor::GetInstance()->Finish();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

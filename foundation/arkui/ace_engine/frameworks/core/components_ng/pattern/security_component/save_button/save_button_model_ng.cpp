@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/security_component/security_component_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::unique_ptr<SaveButtonModelNG> SaveButtonModelNG::instance_ = nullptr;
 std::mutex SaveButtonModelNG::mutex_;
 
@@ -66,4 +66,4 @@ bool SaveButtonModelNG::GetTextResource(int32_t textStyle, std::string& text)
     text = theme->GetSaveDescriptions(textStyle);
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

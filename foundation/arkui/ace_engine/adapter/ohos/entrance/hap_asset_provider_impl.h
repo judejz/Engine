@@ -28,7 +28,7 @@
 #include "core/common/asset_manager_impl.h"
 #include "core/common/asset_mapping.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT HapAssetProviderImpl : public AssetProviderImpl {
     DECLARE_ACE_TYPE(HapAssetProviderImpl, AssetProviderImpl);
 
@@ -76,5 +76,5 @@ private:
     std::shared_ptr<AbilityBase::Extractor> runtimeExtractor_;
     std::vector<std::string> assetBasePaths_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_HAP_ASSET_PROVIDER_IMPL_H

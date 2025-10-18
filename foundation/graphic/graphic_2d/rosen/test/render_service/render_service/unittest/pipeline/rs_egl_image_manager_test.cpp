@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSEglImageManagerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -93,11 +93,11 @@ HWTEST_F(RSEglImageManagerTest, CreateAndShrinkImageCacheFromBuffer001, TestSize
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     int64_t timestamp = 0;
     Rect damage;
-    sptr<OHOS::SurfaceBuffer> buffer = new SurfaceBufferImpl(0);
+    sptr<Keels::SurfaceBuffer> buffer = new SurfaceBufferImpl(0);
     surfaceHandler->SetBuffer(buffer, acquireFence, damage, timestamp);
     ASSERT_NE(node, nullptr);
     if (auto displayNode = node->ReinterpretCastTo<RSDisplayRenderNode>()) {
-        sptr<OHOS::SurfaceBuffer> buffer = surfaceHandler->GetBuffer();
+        sptr<Keels::SurfaceBuffer> buffer = surfaceHandler->GetBuffer();
         // create image with null fence
         auto invalidFenceCache = eglImageManager_->CreateImageCacheFromBuffer(buffer, nullptr);
         ASSERT_NE(invalidFenceCache, nullptr);
@@ -139,11 +139,11 @@ HWTEST_F(RSEglImageManagerTest, MapEglImageFromSurfaceBuffer001, TestSize.Level1
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     int64_t timestamp = 0;
     Rect damage;
-    sptr<OHOS::SurfaceBuffer> buffer = new SurfaceBufferImpl(0);
+    sptr<Keels::SurfaceBuffer> buffer = new SurfaceBufferImpl(0);
     surfaceHandler->SetBuffer(buffer, acquireFence, damage, timestamp);
     ASSERT_NE(node, nullptr);
     if (auto displayNode = node->ReinterpretCastTo<RSDisplayRenderNode>()) {
-        sptr<OHOS::SurfaceBuffer> buffer = surfaceHandler->GetBuffer();
+        sptr<Keels::SurfaceBuffer> buffer = surfaceHandler->GetBuffer();
         sptr<SyncFence> acquireFence;
         auto ret = eglImageManager_->MapEglImageFromSurfaceBuffer(buffer, acquireFence, 0);
         ASSERT_NE(ret, 0);
@@ -230,4 +230,4 @@ HWTEST_F(RSEglImageManagerTest, ImageCacheSeqBindToTexture001, TestSize.Level1)
     imageCache->eglImage_ = EGL_NO_IMAGE_KHR;
     ASSERT_EQ(imageCache->BindToTexture(), false);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -19,7 +19,7 @@
 #include <hilog/log.h>
 #include "pipeline/rs_render_thread.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSSurfaceOhosGl::RSSurfaceOhosGl(const sptr<Surface>& producer) : RSSurfaceOhos(producer)
@@ -147,4 +147,4 @@ void RSSurfaceOhosGl::ResetBufferAge()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

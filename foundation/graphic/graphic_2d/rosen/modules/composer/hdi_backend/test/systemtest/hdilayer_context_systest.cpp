@@ -15,7 +15,7 @@
 
 #include "hdilayer_context_systest.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace MockSys {
 class SurfaceListener : public IBufferConsumerListener {
@@ -128,4 +128,4 @@ GSError HdiLayerContext::FillHdiLayer()
 
 } // namespace MockSys
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

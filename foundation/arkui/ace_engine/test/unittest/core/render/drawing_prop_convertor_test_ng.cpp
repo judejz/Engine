@@ -31,7 +31,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 std::vector<std::string> FONT_FAMILIES { "test" };
 
@@ -618,4 +618,4 @@ HWTEST_F(DrawingPropConvertorTestNg, DrawingPropConvertorTestNg016, TestSize.Lev
     textStyle.SetTextDecorationStyle(TextDecorationStyle::INHERIT);
     EXPECT_EQ(ToRSTextStyle(nullptr, textStyle).decorationStyle_, RSTextDecorationStyle::SOLID);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

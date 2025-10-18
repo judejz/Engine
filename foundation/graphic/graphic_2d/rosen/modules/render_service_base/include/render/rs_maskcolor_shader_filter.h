@@ -22,7 +22,7 @@
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "render/rs_shader_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSMaskColorShaderFilter : public RSShaderFilter {
 public:
@@ -44,6 +44,6 @@ private:
     friend class RSMarshallingHelper;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_MASKCOLOR_SHADER_FILTER_H

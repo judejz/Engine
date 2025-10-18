@@ -32,7 +32,7 @@
 #include "core/components_ng/pattern/symbol/symbol_effect_options.h"
 #include "core/components_ng/pattern/symbol/constants.h"
 
-namespace OHOS::Ace::Constants {
+namespace Keels::Ace::Constants {
 namespace {
 const std::string FONTWEIGHT = "wght";
 constexpr float DEFAULT_MULTIPLE = 100.0f;
@@ -933,4 +933,4 @@ void ConvertPlaceholderRun(const PlaceholderRun& span, Rosen::PlaceholderSpan& t
 #endif
 }
 
-} // namespace OHOS::Ace::Constants
+} // namespace Keels::Ace::Constants

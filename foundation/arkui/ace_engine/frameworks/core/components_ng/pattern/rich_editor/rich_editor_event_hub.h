@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/text_field/text_field_event_hub.h"
 #include "core/components_ng/pattern/text/text_model.h"
 #include "core/common/ime/text_range.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextInsertValueInfo {
 public:
     TextInsertValueInfo() = default;
@@ -152,12 +152,12 @@ public:
     {
         return margin_;
     }
-    void SetFontStyle(OHOS::Ace::FontStyle fontStyle)
+    void SetFontStyle(Keels::Ace::FontStyle fontStyle)
     {
         fontStyle_ = fontStyle;
     }
 
-    OHOS::Ace::FontStyle GetFontStyle() const
+    Keels::Ace::FontStyle GetFontStyle() const
     {
         return fontStyle_;
     }
@@ -177,7 +177,7 @@ private:
     std::string fontColor_;
     FONT_FEATURES_LIST fontFeature_;
     double fontSize_ = 0.0;
-    OHOS::Ace::FontStyle fontStyle_;
+    Keels::Ace::FontStyle fontStyle_;
     int32_t fontWeigth_ = 0;
     std::string fontFamily_;
     TextDecoration textDecoration_;
@@ -396,5 +396,5 @@ private:
     std::function<void(const StyledStringChangeValue&)> onStyledStringDidChange_;
     ACE_DISALLOW_COPY_AND_MOVE(RichEditorEventHub);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RICH_EDITOR_RICH_EDITOR_EVENT_HUB_H

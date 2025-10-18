@@ -35,7 +35,7 @@
 
 using namespace testing::mt;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Media {
 constexpr int32_t TREE_ORIGINAL_WIDTH = 800;
 constexpr int32_t TREE_ORIGINAL_HEIGHT = 500;
@@ -2246,4 +2246,4 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_032, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.PixelMapFormatConvert_032: end";
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

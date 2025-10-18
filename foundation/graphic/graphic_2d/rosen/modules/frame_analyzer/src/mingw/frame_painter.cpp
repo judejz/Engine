@@ -17,7 +17,7 @@
 
 #include "frame_collector.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 FramePainter::FramePainter(FrameCollector& collector) : collector_(collector) {}
 
@@ -28,4 +28,4 @@ double FramePainter::SumHeight(const struct FrameInfo& info)
     return 0;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

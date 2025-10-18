@@ -23,7 +23,7 @@
 #include "core/event/key_event.h"
 #include "core/gestures/gesture_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class FrameNode;
 class FocusHub;
@@ -1141,6 +1141,6 @@ private:
     bool isGroup_ { false };
     FocusPriority focusPriority_ = FocusPriority::AUTO;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_FOCUS_HUB_H

@@ -15,7 +15,7 @@
 
 #include "gaussian_blur_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 GaussianBlurFilter::GaussianBlurFilter()
 {
@@ -59,4 +59,4 @@ std::string GaussianBlurFilter::GetFragmentShader()
     return std::string();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

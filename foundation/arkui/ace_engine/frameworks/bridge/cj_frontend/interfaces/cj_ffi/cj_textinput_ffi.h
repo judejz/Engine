@@ -23,10 +23,10 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT NGNativeTextInputController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NGNativeTextInputController, OHOS::FFI::FFIData)
+class ACE_EXPORT NGNativeTextInputController : public Keels::FFI::FFIData {
+    DECL_TYPE(NGNativeTextInputController, Keels::FFI::FFIData)
 public:
     NGNativeTextInputController();
 
@@ -46,7 +46,7 @@ private:
     RefPtr<TextFieldControllerBase> controller_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkTextInputCreate(const char* placeholder, const char* text, int64_t controllerID);

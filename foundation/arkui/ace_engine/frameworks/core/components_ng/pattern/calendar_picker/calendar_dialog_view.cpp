@@ -37,7 +37,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t SWIPER_MONTHS_COUNT = 3;
 constexpr int32_t CURRENT_MONTH_INDEX = 1;
@@ -1036,4 +1036,4 @@ void CalendarDialogView::UpdateButtons(
         buttonInfos, buttonIndex, buttonLayoutProperty, buttonNode->GetRenderContext());
     buttonNode->MarkModifyDone();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

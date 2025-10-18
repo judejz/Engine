@@ -21,15 +21,15 @@
 #include "iosfwd"
 #include "plugin_class_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
-class BmpFormatAgent : public AbsImageFormatAgent, public OHOS::MultimediaPlugin::PluginClassBase {
+class BmpFormatAgent : public AbsImageFormatAgent, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     std::string GetFormatType() override;
     uint32_t GetHeaderSize() override;
     bool CheckFormat(const void* headerData, uint32_t dataSize) override;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // BMP_FORMAT_AGENT_H

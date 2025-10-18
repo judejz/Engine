@@ -25,9 +25,9 @@
 #include "file_ex.h"
 #include "benchmark_log.h"
 #include "benchmark_assert.h"
-using namespace OHOS::Utils;
+using namespace Keels::Utils;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 static constexpr char BASE_PATH[] = "/data/test/commonlibrary_c_utils/";
@@ -1804,6 +1804,6 @@ BENCHMARK_F(BenchmarkMappedFileTest, testMoveConstructor001)(benchmark::State& s
     BENCHMARK_LOGD("MappedFileTest testMoveConstructor001 end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

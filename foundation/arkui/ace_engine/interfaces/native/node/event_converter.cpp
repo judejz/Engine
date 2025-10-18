@@ -28,7 +28,7 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "interfaces/native/drag_and_drop.h"
 
-namespace OHOS::Ace::NodeModel {
+namespace Keels::Ace::NodeModel {
 namespace {
 constexpr int32_t ORIGIN_TOUCH_ACTION_DOWN = 0;
 constexpr int32_t ORIGIN_TOUCH_ACTION_UP = 1;
@@ -618,11 +618,11 @@ void HandleInnerEvent(ArkUINodeEvent* innerEvent)
     switch (innerEvent->kind) {
         case ArkUIEventCategory::GESTURE_ASYNC_EVENT: {
             // handle gesture event.
-            OHOS::Ace::GestureModel::HandleGestureEvent(innerEvent);
+            Keels::Ace::GestureModel::HandleGestureEvent(innerEvent);
             break;
         }
         default: {
-            OHOS::Ace::NodeModel::HandleInnerNodeEvent(innerEvent);
+            Keels::Ace::NodeModel::HandleInnerNodeEvent(innerEvent);
             break;
         }
     }
@@ -745,7 +745,7 @@ bool ConvertEventResult(ArkUI_CompatibleNodeEvent* event, ArkUINodeEvent* origin
     return true;
 }
 
-}; // namespace OHOS::Ace::NodeModel
+}; // namespace Keels::Ace::NodeModel
 
 #ifdef __cplusplus
 extern "C" {
@@ -820,45 +820,45 @@ void* OH_ArkUI_NodeEvent_GetUserData(ArkUI_NodeEvent* event)
 int32_t OH_ArkUI_NodeEvent_GetNumberValue(ArkUI_NodeEvent* event, int32_t index, ArkUI_NumberValue* value)
 {
     if (!event || event->category != static_cast<int32_t>(NODE_EVENT_CATEGORY_MIXED_EVENT)) {
-        return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
     }
     const auto* originNodeEvent = reinterpret_cast<ArkUINodeEvent*>(event->origin);
     if (!originNodeEvent) {
-        return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
     }
     auto mixedData = reinterpret_cast<const ArkUIMixedEvent*>(&(originNodeEvent->mixedEvent));
     if (index > mixedData->numberDataLength || index < 0) {
-        return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INDEX_OUT_OF_RANGE;
+        return Keels::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INDEX_OUT_OF_RANGE;
     }
     if (index > 1) {
         value[index].i32 = mixedData->numberData[index].i32;
     } else {
         value[index].f32 = mixedData->numberData[index].f32;
     }
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
 int32_t OH_ArkUI_NodeEvent_GetStringValue(ArkUI_NodeEvent* event, int32_t index, char** string, int32_t* stringSize)
 {
     if (!event || event->category != static_cast<int32_t>(NODE_EVENT_CATEGORY_MIXED_EVENT)) {
-        return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
     }
     const auto* originNodeEvent = reinterpret_cast<ArkUINodeEvent*>(event->origin);
     if (!originNodeEvent) {
-        return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
     }
     auto mixedData = reinterpret_cast<const ArkUIMixedEvent*>(&(originNodeEvent->mixedEvent));
     if (index > mixedData->stringPtrDataLength) {
-        return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INDEX_OUT_OF_RANGE;
+        return Keels::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INDEX_OUT_OF_RANGE;
     }
     const char* str = reinterpret_cast<char*>(mixedData->stringPtrData[index]);
     if (!str) {
-        return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
     }
     int32_t strLen = static_cast<int32_t>(strlen(str));
     int32_t size = stringSize[index];
     if (size <= 0) {
-        return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
     }
     bool copyResult = false;
     if (strLen >= size) {
@@ -868,25 +868,25 @@ int32_t OH_ArkUI_NodeEvent_GetStringValue(ArkUI_NodeEvent* event, int32_t index,
         copyResult = strcpy_s(string[index], size, str);
     }
     if (!copyResult) {
-        return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
     }
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
 int32_t OH_ArkUI_NodeEvent_SetReturnNumberValue(ArkUI_NodeEvent* event, ArkUI_NumberValue* value, int32_t size)
 {
     if (!event || event->category != static_cast<int32_t>(NODE_EVENT_CATEGORY_MIXED_EVENT)) {
-        return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
     }
     auto* originNodeEvent = reinterpret_cast<ArkUINodeEvent*>(event->origin);
     if (!originNodeEvent) {
-        return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
     }
     auto* mixedData = reinterpret_cast<ArkUIMixedEvent*>(&(originNodeEvent->mixedEvent));
     for (int i = 0; i < size; i++) {
         mixedData->numberReturnData[i].i32 = value[i].i32;
     }
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
 ArkUI_DragEvent* OH_ArkUI_NodeEvent_GetDragEvent(ArkUI_NodeEvent* nodeEvent)

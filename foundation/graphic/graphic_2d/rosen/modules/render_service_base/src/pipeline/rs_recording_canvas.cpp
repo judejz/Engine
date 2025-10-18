@@ -18,7 +18,7 @@
 #include "recording/cmd_list_helper.h"
 #include "render/rs_pixel_map_util.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 ExtendRecordingCanvas::ExtendRecordingCanvas(int32_t width, int32_t height, bool addDrawOpImmediate)
@@ -183,4 +183,4 @@ void ExtendRecordingCanvas::DrawImageNineWithPixelMap(const std::shared_ptr<Medi
     Drawing::RecordingCanvas::DrawImageNine(image.get(), center, dst, filter, brush);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

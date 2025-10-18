@@ -21,7 +21,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components_ng/render/shape_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void RectPainter::DrawRect(RSCanvas& canvas, const RectF& rect, RectPaintProperty& rectPaintProperty)
 {
@@ -67,4 +67,4 @@ void RectPainter::DrawRect(RSCanvas& canvas, const RectF& rect, RectPaintPropert
     canvas.DetachPen();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

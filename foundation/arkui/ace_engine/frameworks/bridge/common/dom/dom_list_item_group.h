@@ -20,7 +20,7 @@
 #include "core/components/theme/card_theme.h"
 #include "frameworks/bridge/common/dom/dom_list_item.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMListItemGroup : public DOMListItem {
     DECLARE_ACE_TYPE(DOMListItemGroup, DOMListItem);
@@ -60,6 +60,6 @@ private:
     bool isCard_ = false;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_LIST_ITEM_GROUP_H

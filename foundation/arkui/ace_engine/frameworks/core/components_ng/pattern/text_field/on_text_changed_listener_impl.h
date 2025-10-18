@@ -20,7 +20,7 @@
 
 #include "core/common/ime/text_input_client.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class OnTextChangedListenerImpl : public MiscServices::OnTextChangedListener {
 public:
@@ -67,6 +67,6 @@ private:
     int32_t patternInstanceId_ = -1;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_FIELD_ON_TEXT_CHANGED_LISTNER_IMPL_H

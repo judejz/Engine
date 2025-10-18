@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/shape/shape_paint_property.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT ShapePaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(ShapePaintMethod, NodePaintMethod)
 public:
@@ -65,5 +65,5 @@ protected:
     RefPtr<ShapeOverlayModifier> shapeOverlayModifier_;
     ACE_DISALLOW_COPY_AND_MOVE(ShapePaintMethod);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_PAINT_METHOD_H

@@ -20,7 +20,7 @@ const uint8_t CONSTRUCTION_METHOD_FILE_OFFSET = 0;
 const uint8_t CONSTRUCTION_METHOD_IDAT_OFFSET = 1;
 } // namespace
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 void HeifIlocBox::ParseExtents(Item& item, HeifStreamReader& reader, int indexSize, int offsetSize, int lengthSize)
 {
@@ -387,4 +387,4 @@ heif_error HeifIdatBox::ReadData(const std::shared_ptr<HeifInputStream>& stream,
     return heif_error_ok;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

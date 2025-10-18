@@ -20,7 +20,7 @@
 
 #include "base/window/drag_window.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockDragWindow : public DragWindow {
     DECLARE_ACE_TYPE(MockDragWindow, DragWindow);
 
@@ -43,5 +43,5 @@ public:
     MOCK_CONST_METHOD0(Destroy, void());
     MOCK_CONST_METHOD2(TextDragWindowMove, void(double x, double y));
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_TEST_MOCK_MOCK_DRAG_WINDOW_H

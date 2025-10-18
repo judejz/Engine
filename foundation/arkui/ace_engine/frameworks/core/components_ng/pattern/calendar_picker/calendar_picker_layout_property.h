@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/text/text_styles.h"
 #include "core/components_v2/inspector/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT CalendarPickerLayoutProperty : public LinearLayoutProperty {
     DECLARE_ACE_TYPE(CalendarPickerLayoutProperty, LinearLayoutProperty);
 
@@ -110,5 +110,5 @@ protected:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(CalendarPickerLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CALENDAR_PICKER_CALENDAR_PICKER_LAYOUT_PROPERTY_H

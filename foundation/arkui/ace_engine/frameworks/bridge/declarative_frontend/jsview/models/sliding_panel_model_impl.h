@@ -19,8 +19,8 @@
 #include "bridge/declarative_frontend/jsview/js_container_base.h"
 #include "core/components_ng/pattern/panel/sliding_panel_model.h"
 
-namespace OHOS::Ace::Framework {
-class SlidingPanelModelImpl : public OHOS::Ace::SlidingPanelModel {
+namespace Keels::Ace::Framework {
+class SlidingPanelModelImpl : public Keels::Ace::SlidingPanelModel {
 public:
     void Create(bool isShow) override;
     void SetPanelType(PanelType type) override;
@@ -45,5 +45,5 @@ protected:
     static RefPtr<BoxComponent> GetPanelBox();
     static RefPtr<Decoration> GetPanelDecoration();
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_SLIDING_PANEL_MODEL_IMPL_H

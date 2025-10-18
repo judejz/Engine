@@ -15,7 +15,7 @@
 
 #include "ace_pointer_data.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 static constexpr int ACE_POINTER_DATA_FIELD_COUNT = 17;
 
@@ -26,4 +26,4 @@ void AcePointerData::Clear()
 {
     memset(this, 0, sizeof(AcePointerData));
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

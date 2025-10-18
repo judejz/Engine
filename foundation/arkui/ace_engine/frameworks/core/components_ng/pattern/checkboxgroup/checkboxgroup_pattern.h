@@ -30,7 +30,7 @@
 #include "core/components_ng/pattern/checkboxgroup/checkboxgroup_paint_property.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class CheckBoxGroupPattern : public Pattern {
     DECLARE_ACE_TYPE(CheckBoxGroupPattern, Pattern);
@@ -231,6 +231,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(CheckBoxGroupPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CHECKBOXGROUP_CHECKBOXGROUP_PATTERN_H

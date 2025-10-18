@@ -21,7 +21,7 @@
 
 #include "utils/matrix.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -127,6 +127,6 @@ struct GEMagnifierShaderFilterParams {
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GRAPHICS_EFFECT_GE_SHADER_FILTER_PARAMS_H

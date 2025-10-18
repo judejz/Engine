@@ -21,7 +21,7 @@
 
 #include "frameworks/core/components_v2/grid_layout/grid_container_util_class.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT GridColModel {
 public:
     static GridColModel* GetInstance();
@@ -38,6 +38,6 @@ private:
     static std::unique_ptr<GridColModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif

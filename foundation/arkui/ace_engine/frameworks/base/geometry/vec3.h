@@ -20,7 +20,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT Vec3 {
 public:
@@ -106,6 +106,6 @@ private:
     AnimationOption animationOption_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_VEC3_H

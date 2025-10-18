@@ -19,7 +19,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/stack/stack_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 StackLayoutAlgorithm::StackLayoutAlgorithm() = default;
 
@@ -81,4 +81,4 @@ NG::OffsetF StackLayoutAlgorithm::CalculateStackAlignment(
     offset.SetY((1.0 + alignment.GetVertical()) * (parentSize.Height() - childSize.Height()) / 2.0);
     return offset;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

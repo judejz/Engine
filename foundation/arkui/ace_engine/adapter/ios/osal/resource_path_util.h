@@ -16,11 +16,11 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_OSAL_RESOURCE_PATH_UTIL_H
 #define FOUNDATION_ACE_ADAPTER_IOS_OSAL_RESOURCE_PATH_UTIL_H
 #include <string>
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ResourcePathUtil {
 public:
     static std::string GetBundlePath();
     static std::string GetSandboxPath();
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_IOS_OSAL_RESOURCE_PATH_UTIL_H

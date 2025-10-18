@@ -23,7 +23,7 @@
 
 struct cJSON;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using JsonObject = cJSON;
 
@@ -62,6 +62,6 @@ public:
     static std::shared_ptr<InspectorJsonValue> CreateArray(bool isRoot = true);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_INTERFACE_UI_SESSION_JSON_UTIL_H

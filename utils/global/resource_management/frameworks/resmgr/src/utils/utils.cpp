@@ -32,7 +32,7 @@
 #undef ERROR
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 constexpr int ERROR_RESULT = -1;
@@ -530,4 +530,4 @@ RState Utils::GetFiles(const std::string &strCurrentDir, std::vector<std::string
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

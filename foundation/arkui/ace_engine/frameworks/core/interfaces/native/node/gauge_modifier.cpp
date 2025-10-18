@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/gauge/gauge_model_ng.h"
 #include "core/components/common/layout/constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float MIN_VALUE = 0.0f;
 constexpr float DEFAULT_START_ANGLE = 0.0f;
 constexpr float DEFAULT_END_ANGLE = 360.0f;
@@ -70,7 +70,7 @@ void SetGaugeStrokeWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     GaugeModelNG::SetGaugeStrokeWidth(frameNode, Dimension(value, unitEnum));
 }
 
@@ -260,4 +260,4 @@ const CJUIGaugeModifier* GetCJUIGaugeModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

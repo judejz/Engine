@@ -22,7 +22,7 @@
 #include "text/font_metrics.h"
 #include "text_style.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 class RunMetrics {
@@ -62,6 +62,6 @@ public:
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_LINE_METRICS_H

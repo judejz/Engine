@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/linear_layout/row_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/jsview/models/row_model_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<RowModel> RowModel::instance_ = nullptr;
 std::mutex RowModel::mutex_;
@@ -43,9 +43,9 @@ RowModel* RowModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSRow::Create(const JSCallbackInfo& info)
 {
@@ -164,4 +164,4 @@ void VerticalAlignDeclaration::DestructorCallback(VerticalAlignDeclaration* obj)
     delete obj;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -15,7 +15,7 @@
 
 #include "rs_frame_report.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 RsFrameReport& RsFrameReport::GetInstance()
 {
     static RsFrameReport instance;
@@ -44,4 +44,4 @@ void RsFrameReport::RenderEnd() {}
 void RsFrameReport::SendCommandsStart() {}
 
 void RsFrameReport::SetFrameParam(int requestId, int load, int schedFrameNum, int value) {}
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

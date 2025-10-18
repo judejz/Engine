@@ -15,7 +15,7 @@
 
 #include "base/log/ace_checker.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 int32_t AceChecker::pageNodes_ = 0;
 int32_t AceChecker::pageDepth_ = 0;
 int32_t AceChecker::nodeChildren_ = 0;
@@ -36,4 +36,4 @@ void AceChecker::InitPerformanceParameters() {}
 
 void AceTraceBeginCommercial(const char* name) {}
 void AceTraceEndCommercial() {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

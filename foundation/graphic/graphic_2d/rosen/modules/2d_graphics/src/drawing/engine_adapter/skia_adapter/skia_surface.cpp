@@ -30,7 +30,7 @@
 #include "skia_texture_info.h"
 #include "utils/system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 #ifdef ACE_ENABLE_GPU
@@ -524,4 +524,4 @@ int SkiaSurface::Height() const
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -34,7 +34,7 @@ using namespace testing;
 using namespace testing::ext;
 using ::testing::_;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const int32_t CONTAINER_INSTANCE_ID = 777;
 RefPtr<MockTaskExecutor> MOCK_TASK_EXECUTOR;
@@ -134,4 +134,4 @@ HWTEST_F(AceEngineSpecialTest, NotifyContainers01, TestSize.Level1)
     aceEngine.NotifyContainers([&flag](const RefPtr<Container>& container) { flag = true; });
     EXPECT_TRUE(flag);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

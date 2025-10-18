@@ -24,7 +24,7 @@
 #include "modifier/rs_property.h"
 #include "modifier/rs_property_modifier.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace ANIMATIONTEST {
 constexpr int64_t START_NUMBER = 181154000809;
@@ -80,7 +80,7 @@ const unsigned int INVALID_STATUS = -1; // invalid status label for replace anim
 const unsigned int APPEAR_STATUS = 1;   // appear status label for replace animation
 
 const Drawing::DrawingPiecewiseParameter BOUNCE_FIRST_PHASE_PARAS = {
-    OHOS::Rosen::Drawing::DrawingCurveType::LINEAR, // animation curve type
+    Keels::Rosen::Drawing::DrawingCurveType::LINEAR, // animation curve type
     {}, 16, 0,                                      // 16 is animation duration, 0 is animation delay
     {
         { "sx", { 1.01, 1 } }, // scale of x-axis is from 1.01 to 1
@@ -88,7 +88,7 @@ const Drawing::DrawingPiecewiseParameter BOUNCE_FIRST_PHASE_PARAS = {
     }
 };
 const Drawing::DrawingPiecewiseParameter BOUNCE_SECOND_PHASE_PARAS = {
-    OHOS::Rosen::Drawing::DrawingCurveType::SPRING, // animation curve type
+    Keels::Rosen::Drawing::DrawingCurveType::SPRING, // animation curve type
     {
         { "velocity", 0 },    // 0 is velocity of animation curve
         { "mass", 1 },        // 1 is mass of animation curve
@@ -102,7 +102,7 @@ const Drawing::DrawingPiecewiseParameter BOUNCE_SECOND_PHASE_PARAS = {
     }
 };
 const Drawing::DrawingPiecewiseParameter APPEAR_FIRST_PHASE_PARAS = {
-    OHOS::Rosen::Drawing::DrawingCurveType::SPRING, // animation curve type
+    Keels::Rosen::Drawing::DrawingCurveType::SPRING, // animation curve type
     {
         { "velocity", 0 },    // 0 is velocity of animation curve
         { "mass", 1 },        // 1 is mass of animation curve
@@ -116,14 +116,14 @@ const Drawing::DrawingPiecewiseParameter APPEAR_FIRST_PHASE_PARAS = {
     }
 };
 const Drawing::DrawingPiecewiseParameter APPEAR_SECOND_PHASE_PARAS = {
-    OHOS::Rosen::Drawing::DrawingCurveType::LINEAR, // animation curve type
+    Keels::Rosen::Drawing::DrawingCurveType::LINEAR, // animation curve type
     {}, 100, 0,                                     // 100 is animation duration, 0 is animation delay
     { { "alpha", { 0.0, 1 } } }                     // alpha is from 0 to 1
 };
 const std::vector<float> TIME_PERCENTS = { 0.0, 0.35, 0.35, 1.0 };
 const std::vector<float> ALPHA_VALUES = { 0.4, 1.0, 1.0, 0.4 };
 const Drawing::DrawingPiecewiseParameter VARIABLECOLOR_FIRST_PHASE_PARAS = {
-    OHOS::Rosen::Drawing::DrawingCurveType::SHARP, // animation curve type
+    Keels::Rosen::Drawing::DrawingCurveType::SHARP, // animation curve type
     {
         { "ctrlX1", 0.33 }, // 0.33 is x coord of the first control point
         { "ctrlY1", 0 },    // 0 is y coord of the first control point
@@ -134,7 +134,7 @@ const Drawing::DrawingPiecewiseParameter VARIABLECOLOR_FIRST_PHASE_PARAS = {
     { { "alpha", { 0.4, 1 } } } // alpha is from 0.4 to 1
 };
 const Drawing::DrawingPiecewiseParameter VARIABLECOLOR_SECOND_PHASE_PARAS = {
-    OHOS::Rosen::Drawing::DrawingCurveType::SHARP, // animation curve type
+    Keels::Rosen::Drawing::DrawingCurveType::SHARP, // animation curve type
     {
         { "ctrlX1", 0.33 }, // 0.33 is x coord of the first control point
         { "ctrlY1", 0 },    // 0 is y coord of the first control point
@@ -145,7 +145,7 @@ const Drawing::DrawingPiecewiseParameter VARIABLECOLOR_SECOND_PHASE_PARAS = {
     { { "alpha", { 1, 0.4 } } } // alpha is from 1 to 0.4
 };
 const Drawing::DrawingPiecewiseParameter DISAPPEAR_FIRST_PHASE_PARAS = {
-    OHOS::Rosen::Drawing::DrawingCurveType::SPRING, // animation curve type
+    Keels::Rosen::Drawing::DrawingCurveType::SPRING, // animation curve type
     {
         { "velocity", 0 },    // 0 is velocity of animation curve
         { "mass", 1 },        // 1 is mass of animation curve
@@ -159,7 +159,7 @@ const Drawing::DrawingPiecewiseParameter DISAPPEAR_FIRST_PHASE_PARAS = {
     }
 };
 const Drawing::DrawingPiecewiseParameter DISAPPEAR_SECOND_PHASE_PARAS = {
-    OHOS::Rosen::Drawing::DrawingCurveType::LINEAR, // animation curve type
+    Keels::Rosen::Drawing::DrawingCurveType::LINEAR, // animation curve type
     {}, 100, 0,                                     // 100 is animation duration, 0 is animation delay
     { { "alpha", { 1.0, 0.0 } } }                   // alpha is from 1 to 0
 };
@@ -180,5 +180,5 @@ const TextEngine::SymbolAnimationConfig PULSE_CONFIG = {
 };
 } // namespace ANIMATIONTEST
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // ROSEN_MODULES_RENDER_SERVICE_CLIENT_TEST_UNITTEST_ANIMATION_RS_ANIMATION_TEST_UTILS_H

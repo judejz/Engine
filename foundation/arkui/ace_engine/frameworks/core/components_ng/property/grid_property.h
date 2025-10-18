@@ -29,7 +29,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/property/calc_length.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 constexpr uint32_t DEFAULT_GRID_SPAN = 1;
 constexpr int32_t DEFAULT_GRID_OFFSET = 0;
@@ -114,6 +114,6 @@ private:
     RefPtr<Property> container_;
     RefPtr<GridColumnInfo> gridInfo_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PROPERTIES_GRID_PROPERTIES_H

@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/web/cross_platform/web_pattern.h"
 #endif
 #endif
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void FullScreenManager::RequestFullScreen(const RefPtr<FrameNode>& frameNode)
 {
@@ -128,4 +128,4 @@ bool FullScreenManager::OnBackPressed()
     return false;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

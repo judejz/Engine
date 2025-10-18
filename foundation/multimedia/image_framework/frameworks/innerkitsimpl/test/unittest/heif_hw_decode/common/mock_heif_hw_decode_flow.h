@@ -20,7 +20,7 @@
 #include "command_parser.h"
 #include "hardware/heif_hw_decoder.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 class HeifHwDecoderFlow {
 public:
     HeifHwDecoderFlow() = default;
@@ -69,6 +69,6 @@ private:
     sptr<SurfaceBuffer> output_;
     HeifHardwareDecoder hwDecoder_;
 };
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin
 
 #endif // HEIF_HW_DECODER_DEMO_H

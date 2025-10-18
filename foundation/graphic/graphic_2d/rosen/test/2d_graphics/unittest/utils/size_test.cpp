@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SizeTest : public testing::Test {
@@ -263,4 +263,4 @@ HWTEST_F(SizeTest, SizeOperatorEqualTest002, TestSize.Level1)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

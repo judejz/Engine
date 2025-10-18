@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSImageCacheTest : public testing::Test {
 public:
@@ -272,4 +272,4 @@ HWTEST_F(RSImageCacheTest, RenderDrawingImageByPixelMapId002, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSImageCacheTest RenderDrawingImageByPixelMapId002 start";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

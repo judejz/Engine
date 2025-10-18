@@ -34,7 +34,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double GESTURE_EVENT_PROPERTY_DEFAULT_VALUE = 0.0;
 constexpr double GESTURE_EVENT_PROPERTY_VALUE = 10.0;
@@ -214,4 +214,4 @@ HWTEST_F(PanEventTestNg, PanEventOnCollectTouchTargetTest002, TestSize.Level1)
     (*(panEventActuator->panRecognizer_->onActionCancel_))();
     EXPECT_EQ(unknownPropertyValue, GESTURE_EVENT_PROPERTY_DEFAULT_VALUE);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

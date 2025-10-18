@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaStaticFactoryTest : public testing::Test {
@@ -99,7 +99,7 @@ HWTEST_F(SkiaStaticFactoryTest, MakeFromName001, TestSize.Level1)
 #ifdef RS_ENABLE_VK
 HWTEST_F(SkiaStaticFactoryTest, MakeFromBackendRenderTarget001, TestSize.Level1)
 {
-    OHOS::Rosen::Drawing::GPUContext gpuContext;
+    Keels::Rosen::Drawing::GPUContext gpuContext;
     TextureInfo texttureinfo;
     auto colorSpace = std::make_shared<ColorSpace>(ColorSpace::ColorSpaceType::NO_TYPE);
     void (*deleteVkImage)(void*) = nullptr;
@@ -121,7 +121,7 @@ HWTEST_F(SkiaStaticFactoryTest, MakeFromBackendRenderTarget001, TestSize.Level1)
 
 HWTEST_F(SkiaStaticFactoryTest, MakeFromYUVAPixmaps001, TestSize.Level1)
 {
-    OHOS::Rosen::Drawing::GPUContext gpuContext;
+    Keels::Rosen::Drawing::GPUContext gpuContext;
     YUVInfo info(100, 100, YUVInfo::PlaneConfig::Y_UV, YUVInfo::SubSampling::K420,
         YUVInfo::YUVColorSpace::JPEG_FULL_YUVCOLORSPACE);
 
@@ -234,4 +234,4 @@ HWTEST_F(SkiaStaticFactoryTest, GetGroupParameters001, TestSize.Level1)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

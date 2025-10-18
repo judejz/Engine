@@ -24,7 +24,7 @@
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 template<class T>
 JSRef<JSVal> ConvertToJSValue(T&& value)
@@ -225,4 +225,4 @@ bool JSViewBindEvent(void (C::*setMethod)(std::function<F>&&), const JSCallbackI
     return JSViewBindEvent(setMethod, args.GetExecutionContext(), args[0]);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

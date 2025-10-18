@@ -34,7 +34,7 @@
 #include <sys/sysctl.h>
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 
@@ -114,7 +114,7 @@ bool ConnectServerManager::InitFunc()
     g_storeInspectorInfo = reinterpret_cast<StoreInspectorInfo>(dlsym(handlerConnectServerSo_, "StoreInspectorInfo"));
     g_waitForConnection = reinterpret_cast<WaitForConnection>(dlsym(handlerConnectServerSo_, "WaitForConnection"));
 #else
-    using namespace OHOS::ArkCompiler;
+    using namespace Keels::ArkCompiler;
     g_sendMessage = reinterpret_cast<SendMessage>(&Toolchain::SendMessage);
     g_storeMessage = reinterpret_cast<StoreMessage>(&Toolchain::StoreMessage);
     g_removeMessage = reinterpret_cast<RemoveMessage>(&Toolchain::RemoveMessage);
@@ -296,4 +296,4 @@ std::function<void(int32_t)> ConnectServerManager::GetLayoutInspectorCallback()
 {
     return createLayoutInfo_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

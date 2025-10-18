@@ -29,7 +29,7 @@
 #include "core/components/common/properties/text_layout_info.h"
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // Paragraph is interface for drawing text and text paragraph.
 class TxtParagraph : public Paragraph {
@@ -138,7 +138,7 @@ public:
     }
     LineMetrics GetLineMetricsByRectF(RectF& rect) override;
     TextLineMetrics GetLineMetrics(size_t lineNumber) override;
-    void SetRunMetrics(RunMetrics& runMetrics, const OHOS::Rosen::RunMetrics& runMetricsRes);
+    void SetRunMetrics(RunMetrics& runMetrics, const Keels::Rosen::RunMetrics& runMetricsRes);
     bool GetLineMetricsByCoordinate(const Offset& offset, LineMetrics& lineMetrics) override;
     void UpdateColor(size_t from, size_t to, const Color& color) override;
 
@@ -182,6 +182,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(TxtParagraph);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_TXT_PARAGRAPH_H

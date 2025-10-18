@@ -26,7 +26,7 @@
 #include "common/rs_macros.h"
 #include "modifier/rs_render_property.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSRenderTransitionEffect : public Parcelable {
 public:
@@ -159,6 +159,6 @@ private:
     std::shared_ptr<RSValueEstimator> valueEstimator_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

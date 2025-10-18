@@ -18,7 +18,7 @@
 #include "bridge/declarative_frontend/jsview/canvas/js_rendering_context.h"
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 JSCanvasGradient::JSCanvasGradient() : isColorStopValid_(true) {}
 
@@ -88,4 +88,4 @@ void JSCanvasGradient::addColorStop(const JSCallbackInfo& info)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

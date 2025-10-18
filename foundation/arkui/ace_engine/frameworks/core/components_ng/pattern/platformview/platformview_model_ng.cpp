@@ -22,7 +22,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const std::string PLATFORMVIEW_ETS_TAG = "PlatformView";
 void PlatformViewModelNG::Create(const std::string& id)
 {
@@ -45,5 +45,5 @@ NG::PlatformViewModelNG* NG::PlatformViewModelNG::GetInstance()
         }
     }
     return instance_.get();
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 }

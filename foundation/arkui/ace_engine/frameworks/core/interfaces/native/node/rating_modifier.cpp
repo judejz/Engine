@@ -19,7 +19,7 @@
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components/common/layout/constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t STARS_DEFAULT = 5;
 constexpr double STEPS_DEFAULT = 0.5;
 void SetStars(ArkUINodeHandle node, int32_t value)
@@ -101,4 +101,4 @@ const CJUIRatingModifier* GetCJUIRatingModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

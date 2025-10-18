@@ -22,7 +22,7 @@
 #include "plugin_manager.h"
 #include "common.h"
 
-namespace OHOS {
+namespace Keels {
 PluginManager PluginManager::pluginmanager_;
 
 PluginManager::~PluginManager()
@@ -106,4 +106,4 @@ PluginRender* PluginManager::GetRender(std::string& id)
 
     return pluginrendermap_[id];
 }
-} // namespace OHOS
+} // namespace Keels

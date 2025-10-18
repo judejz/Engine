@@ -22,7 +22,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/gestures/gesture_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT GestureInfo : public virtual AceType {
     DECLARE_ACE_TYPE(GestureInfo, AceType);
@@ -155,6 +155,6 @@ private:
     std::function<void(void*)> disposeNotifyFunc_;
     std::function<void()> disposeJSRecognizerInfoFunc_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_GESTURE_INFO_H

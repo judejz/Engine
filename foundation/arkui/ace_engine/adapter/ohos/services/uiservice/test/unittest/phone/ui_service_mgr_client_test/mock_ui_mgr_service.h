@@ -25,7 +25,7 @@
 #include "event_handler.h"
 #include "event_runner.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class MockUIMgrService : public UIServiceMgrStub {
 public:
@@ -115,5 +115,5 @@ private:
     UIServiceRunningState state_;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // MOCK_FOUNDATION_AAFWK_MOCK_UI_MGR_SERVICE_H

@@ -25,7 +25,7 @@
 
 using namespace testing::ext;
 using namespace std::chrono_literals;
-using namespace OHOS::HiviewDFX;
+using namespace Keels::HiviewDFX;
 
 namespace {
 constexpr uint32_t QUERY_INTERVAL = 100000; // sleep 0.1s

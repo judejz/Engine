@@ -20,9 +20,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::Drawing;
-using namespace OHOS::Rosen::SPText;
-using namespace OHOS::Rosen::TextEngine;
+using namespace Keels::Rosen::Drawing;
+using namespace Keels::Rosen::SPText;
+using namespace Keels::Rosen::TextEngine;
 using namespace skia::textlayout;
 
 namespace txt {

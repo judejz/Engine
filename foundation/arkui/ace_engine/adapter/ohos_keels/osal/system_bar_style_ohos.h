@@ -18,12 +18,12 @@
 
 #include "base/system_bar/system_bar_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class SystemBarStyleOhos : public SystemBarStyle {
     DECLARE_ACE_TYPE(SystemBarStyleOhos, SystemBarStyle)
 public:
     SystemBarStyleOhos() = default;
     ~SystemBarStyleOhos() = default;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_SYSTEM_BAR_STYLE_OHOS_H

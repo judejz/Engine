@@ -35,7 +35,7 @@
 #include "core/components_ng/render/paragraph.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 std::string GetDeclaration(const std::optional<Color>& color, const std::optional<TextDecoration>& textDecoration,
     const std::optional<TextDecorationStyle>& textDecorationStyle)
@@ -1083,4 +1083,4 @@ std::set<PropertyInfo> SpanNode::CalculateInheritPropertyInfo()
         propertyInfo_.end(), inserter(inheritPropertyInfo, inheritPropertyInfo.begin()));
     return inheritPropertyInfo;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

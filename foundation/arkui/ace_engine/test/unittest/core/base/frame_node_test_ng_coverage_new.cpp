@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {} // namespace
 
 /**
@@ -200,4 +200,4 @@ HWTEST_F(FrameNodeTestNg, FrameNodeAddJudgeToTargetComponent02, TestSize.Level1)
     RefPtr<TargetComponent> targetComponent = AceType::MakeRefPtr<TargetComponent>();
     frameNode->AddJudgeToTargetComponent(targetComponent);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

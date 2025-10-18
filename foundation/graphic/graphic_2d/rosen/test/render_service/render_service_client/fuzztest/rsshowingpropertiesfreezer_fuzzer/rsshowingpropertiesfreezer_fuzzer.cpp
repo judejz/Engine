@@ -21,7 +21,7 @@
 
 #include "modifier/rs_showing_properties_freezer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -752,48 +752,48 @@ bool DoGetDynamicDimDegree(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoGetBounds(data, size);
-    OHOS::Rosen::DoGetFrame(data, size);
-    OHOS::Rosen::DoGetPositionZ(data, size);
-    OHOS::Rosen::DoGetPivot(data, size);
-    OHOS::Rosen::DoGetPivotZ(data, size);
-    OHOS::Rosen::DoGetQuaternion(data, size);
-    OHOS::Rosen::DoGetRotation(data, size);
-    OHOS::Rosen::DoGetRotationX(data, size);
-    OHOS::Rosen::DoGetRotationY(data, size);
-    OHOS::Rosen::DoGetCameraDistance(data, size);
-    OHOS::Rosen::DoGetTranslate(data, size);
-    OHOS::Rosen::DoGetTranslateZ(data, size);
-    OHOS::Rosen::DoGetScale(data, size);
-    OHOS::Rosen::DoGetSkew(data, size);
-    OHOS::Rosen::DoGetPersp(data, size);
-    OHOS::Rosen::DoGetAlpha(data, size);
-    OHOS::Rosen::DoGetCornerRadius(data, size);
-    OHOS::Rosen::DoGetForegroundColor(data, size);
-    OHOS::Rosen::DoGetBackgroundColor(data, size);
-    OHOS::Rosen::DoGetSurfaceBgColor(data, size);
-    OHOS::Rosen::DoGetBgImageWidth(data, size);
-    OHOS::Rosen::DoGetBgImageHeight(data, size);
-    OHOS::Rosen::DoGetBgImagePositionX(data, size);
-    OHOS::Rosen::DoGetBgImagePositionY(data, size);
-    OHOS::Rosen::DoGetBorderColor(data, size);
-    OHOS::Rosen::DoGetBorderWidth(data, size);
-    OHOS::Rosen::DoGetBackgroundFilter(data, size);
-    OHOS::Rosen::DoGetFilter(data, size);
-    OHOS::Rosen::DoGetShadowColor(data, size);
-    OHOS::Rosen::DoGetShadowOffsetX(data, size);
-    OHOS::Rosen::DoGetShadowOffsetY(data, size);
-    OHOS::Rosen::DoGetShadowAlpha(data, size);
-    OHOS::Rosen::DoGetShadowElevation(data, size);
-    OHOS::Rosen::DoGetShadowRadius(data, size);
-    OHOS::Rosen::DoGetSpherizeDegree(data, size);
-    OHOS::Rosen::DoGetLightUpEffectDegree(data, size);
-    OHOS::Rosen::DoGetDynamicDimDegree(data, size);
+    Keels::Rosen::DoGetBounds(data, size);
+    Keels::Rosen::DoGetFrame(data, size);
+    Keels::Rosen::DoGetPositionZ(data, size);
+    Keels::Rosen::DoGetPivot(data, size);
+    Keels::Rosen::DoGetPivotZ(data, size);
+    Keels::Rosen::DoGetQuaternion(data, size);
+    Keels::Rosen::DoGetRotation(data, size);
+    Keels::Rosen::DoGetRotationX(data, size);
+    Keels::Rosen::DoGetRotationY(data, size);
+    Keels::Rosen::DoGetCameraDistance(data, size);
+    Keels::Rosen::DoGetTranslate(data, size);
+    Keels::Rosen::DoGetTranslateZ(data, size);
+    Keels::Rosen::DoGetScale(data, size);
+    Keels::Rosen::DoGetSkew(data, size);
+    Keels::Rosen::DoGetPersp(data, size);
+    Keels::Rosen::DoGetAlpha(data, size);
+    Keels::Rosen::DoGetCornerRadius(data, size);
+    Keels::Rosen::DoGetForegroundColor(data, size);
+    Keels::Rosen::DoGetBackgroundColor(data, size);
+    Keels::Rosen::DoGetSurfaceBgColor(data, size);
+    Keels::Rosen::DoGetBgImageWidth(data, size);
+    Keels::Rosen::DoGetBgImageHeight(data, size);
+    Keels::Rosen::DoGetBgImagePositionX(data, size);
+    Keels::Rosen::DoGetBgImagePositionY(data, size);
+    Keels::Rosen::DoGetBorderColor(data, size);
+    Keels::Rosen::DoGetBorderWidth(data, size);
+    Keels::Rosen::DoGetBackgroundFilter(data, size);
+    Keels::Rosen::DoGetFilter(data, size);
+    Keels::Rosen::DoGetShadowColor(data, size);
+    Keels::Rosen::DoGetShadowOffsetX(data, size);
+    Keels::Rosen::DoGetShadowOffsetY(data, size);
+    Keels::Rosen::DoGetShadowAlpha(data, size);
+    Keels::Rosen::DoGetShadowElevation(data, size);
+    Keels::Rosen::DoGetShadowRadius(data, size);
+    Keels::Rosen::DoGetSpherizeDegree(data, size);
+    Keels::Rosen::DoGetLightUpEffectDegree(data, size);
+    Keels::Rosen::DoGetDynamicDimDegree(data, size);
     return 0;
 }

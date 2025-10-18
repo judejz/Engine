@@ -33,13 +33,13 @@
 #include "core/components_ng/gestures/gesture_info.h"
 #include "core/gestures/drag_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum class DragAdapterState { INIT, PENDING, SENDING, REJECT, SUCCESS };
 
 enum class DragAdapterStatus { UNKNOWN = -1, STARTED, ENDED };
 struct ArkUIInternalDragAndDropInfo {
-    OHOS::Ace::NG::DragEvent dragEvent;
+    Keels::Ace::NG::DragEvent dragEvent;
     DragAdapterStatus dragStatus;
 };
 
@@ -52,15 +52,15 @@ struct ArkUIInteralDragAction {
     int32_t y;
     void* data;
     int32_t displayId = 0;
-    OHOS::Ace::NG::ArkUIInternalDragAndDropInfo* dropInfo;
-    OHOS::Ace::NG::DragPreviewOption previewOption;
+    Keels::Ace::NG::ArkUIInternalDragAndDropInfo* dropInfo;
+    Keels::Ace::NG::DragPreviewOption previewOption;
     DragAdapterState dragState = DragAdapterState::INIT;
-    RefPtr<OHOS::Ace::UnifiedData> unifiedData;
+    RefPtr<Keels::Ace::UnifiedData> unifiedData;
     std::string extraParams;
     int32_t sourceType = 0;
     float dipScale = 0.0;
     void* userData;
-    std::function<void(const OHOS::Ace::DragNotifyMsg& info, int32_t status)> callback;
+    std::function<void(const Keels::Ace::DragNotifyMsg& info, int32_t status)> callback;
     float windowScale = 1.0f;
     std::mutex mutex;
     std::mutex dragStateMutex;
@@ -70,5 +70,5 @@ struct ArkUIInteralDragAction {
     float touchPointY = 0.0;
     bool hasTouchPoint = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_DRAG_DROP_UTILS_INTERNAL_DRAG_ACTION_H

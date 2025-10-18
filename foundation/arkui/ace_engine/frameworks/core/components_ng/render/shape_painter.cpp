@@ -20,7 +20,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool ShapePainter::SetPen(RSPen& pen, const ShapePaintProperty& shapePaintProperty)
 {
     if (shapePaintProperty.HasStrokeWidth()) {
@@ -112,4 +112,4 @@ void ShapePainter::SetBrush(RSBrush& brush, const ShapePaintProperty& shapePaint
     }
     brush.SetColor(rSColor);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

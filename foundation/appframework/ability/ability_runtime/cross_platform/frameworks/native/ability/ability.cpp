@@ -21,8 +21,8 @@
 #include "window_view_adapter.h"
 #include "stage_application_info_adapter.h"
 
-using namespace OHOS::AppExecFwk;
-namespace OHOS {
+using namespace Keels::AppExecFwk;
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::shared_ptr<Ability> Ability::Create(const std::unique_ptr<AbilityRuntime::Runtime>& runtime)
@@ -214,4 +214,4 @@ void Ability::OnAbilityResult(int32_t requestCode, int32_t resultCode, const AAF
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

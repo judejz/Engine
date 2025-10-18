@@ -21,7 +21,7 @@
 #include "testing_bitmap.h"
 #include "testing_color_space.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingImageInfo {
 public:
     TestingImageInfo() = default;
@@ -34,5 +34,5 @@ public:
         return 0;
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_IMAGE_INFO_H

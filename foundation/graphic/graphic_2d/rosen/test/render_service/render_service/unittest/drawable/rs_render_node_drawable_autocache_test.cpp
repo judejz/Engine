@@ -20,9 +20,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderNodeDrawableAutoCacheTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -413,4 +413,4 @@ HWTEST(RSRenderNodeDrawableAutoCacheTest, GetNodeDebugInfoTest, TestSize.Level1)
     std::string result = drawable->GetNodeDebugInfo();
     ASSERT_TRUE(result.empty());
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

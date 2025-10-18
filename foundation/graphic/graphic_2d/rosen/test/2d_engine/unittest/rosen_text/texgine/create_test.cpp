@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class OHTexgineRosenTypographyTest : public testing::Test {};
 namespace {
@@ -66,4 +66,4 @@ HWTEST_F(OHTexgineRosenTypographyTest, OHTexgineRosenTypographyTest001, TestSize
     EXPECT_EQ(result.empty(), true);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

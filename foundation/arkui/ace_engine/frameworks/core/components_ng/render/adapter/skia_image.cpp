@@ -27,7 +27,7 @@
 #include "pipeline/rs_recording_canvas.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 SkPixmap CloneSkPixmap(SkPixmap& srcPixmap, const std::unique_ptr<uint8_t[]>& dstPixels)
 {
@@ -228,11 +228,11 @@ bool SkiaImage::DrawWithRecordingCanvas(RSCanvas& canvas, const BorderRadiusArra
     return false;
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void ImageCache::Purge()
 {
     SkGraphics::PurgeResourceCache();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

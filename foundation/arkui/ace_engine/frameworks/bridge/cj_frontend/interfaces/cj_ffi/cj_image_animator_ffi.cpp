@@ -22,8 +22,8 @@
 #include "core/components_ng/pattern/image_animator/image_animator_model.h"
 #endif
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 #ifdef IMAGE_ANIMATOR_SUPPORTED
 namespace {

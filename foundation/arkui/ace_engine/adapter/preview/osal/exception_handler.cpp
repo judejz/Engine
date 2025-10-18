@@ -15,6 +15,6 @@
 
 #include "base/log/exception_handler.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void ExceptionHandler::HandleJsException(const std::string& exceptionMsg, const JsErrorObject& errorInfo) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -38,7 +38,7 @@
 #include "utils/string_utils.h"
 #include "utils/utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 const char *HapParser::RES_FILE_NAME = "/resources.index";
@@ -920,4 +920,4 @@ RState HapParser::IsRawDirUnCompressed(const std::string &pathName, bool &outVal
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

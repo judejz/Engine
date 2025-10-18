@@ -58,7 +58,7 @@
 #include "core/components/common/properties/popup_param.h"
 #include "image_source.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void ServiceCollaborationMenuAceHelper::CreateText(
     const std::string& value, const RefPtr<FrameNode>& parent, const Color& color, bool needMargin)
@@ -683,7 +683,7 @@ RefPtr<PixelMap> ServiceCollaborationAceCallback::CreatePixelMap(void* buffer, u
 {
     Media::SourceOptions opts;
     uint32_t errorCode = 0;
-    auto imageSource = OHOS::Media::ImageSource::CreateImageSource((uint8_t*)buffer, dataLength, opts, errorCode);
+    auto imageSource = Keels::Media::ImageSource::CreateImageSource((uint8_t*)buffer, dataLength, opts, errorCode);
     if (errorCode != 0) {
         TAG_LOGE(AceLogTag::ACE_MENU, "CreateImageSource from buffer failed.");
         return nullptr;
@@ -748,5 +748,5 @@ int32_t ServiceCollaborationAceCallback::OnDataCallback(
     taskExecutor->PostTask(caretTwinklingTask, TaskExecutor::TaskType::UI, "ArkUIRichEditorAddImageSpan");
     return 0;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

@@ -20,7 +20,7 @@
 #include "bridge/cj_frontend/frontend/cj_frontend_abstract.h"
 #include "bridge/cj_frontend/frontend/cj_page_router_ng.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_FORCE_EXPORT CJFrontendNG final : public CJFrontendAbstract {
     DECLARE_ACE_TYPE(CJFrontendNG, CJFrontendAbstract)
@@ -32,6 +32,6 @@ private:
     RefPtr<CJPageRouterNG> ngRouter_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_FRONTEND_NG_H

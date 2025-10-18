@@ -20,9 +20,9 @@
 #include "webp_encoder.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::PluginExample;
-namespace OHOS {
+using namespace Keels::Media;
+using namespace Keels::PluginExample;
+namespace Keels {
 namespace MultimediaPlugin {
 class PluginServerTest : public testing::Test {
 public:
@@ -105,7 +105,7 @@ HWTEST_F(PluginServerTest, CreateObject001, TestSize.Level3)
      * @tc.steps: step1. Register one directory with one plugin package.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    string implClassName = "OHOS::PluginExample::CloudLabelDetector";
+    string implClassName = "Keels::PluginExample::CloudLabelDetector";
     PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins" };
     pluginServer.Register(std::move(pluginPaths));
@@ -223,4 +223,4 @@ HWTEST_F(PluginServerTest, CreateObjectTest002, TestSize.Level3)
     GTEST_LOG_(INFO) << "PluginServerTest: CreateObjectTest002 end";
 }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

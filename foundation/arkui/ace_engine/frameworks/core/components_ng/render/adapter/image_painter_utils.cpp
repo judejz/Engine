@@ -38,7 +38,7 @@ const float GRAY_COLOR_MATRIX[20] = { 0.30f, 0.59f, 0.11f, 0, 0, // red
     0, 0, 0, 1.0f, 0 };                                          // alpha transparency
 } // namespace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 #ifndef USE_ROSEN_DRAWING
 std::unique_ptr<SkVector[]> ImagePainterUtils::ToSkRadius(const BorderRadiusArray& radiusXY)
 {
@@ -161,4 +161,4 @@ void ImagePainterUtils::ClipRRect(RSCanvas& canvas, const RSRect& dstRect, const
     RSRoundRect rRect(dstRect, radius);
     canvas.ClipRoundRect(rRect, RSClipOp::INTERSECT, true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

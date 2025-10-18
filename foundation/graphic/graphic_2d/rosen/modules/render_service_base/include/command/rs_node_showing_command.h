@@ -21,7 +21,7 @@
 #include "command/rs_command.h"
 #include "command/rs_command_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderPropertyBase;
 
@@ -129,6 +129,6 @@ private:
     static inline RSCommandRegister<commandType, commandSubType, Unmarshalling> registry;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_NODE_SHOWING_COMMAND_H

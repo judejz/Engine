@@ -15,7 +15,7 @@
 #include "rs_test_util.h"
 #include "pipeline/rs_render_node_gc.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 NodeId RSTestUtil::id = 0;
 std::shared_ptr<RSSurfaceRenderNode> RSTestUtil::CreateSurfaceNode()
 {
@@ -45,7 +45,7 @@ std::shared_ptr<RSSurfaceRenderNode> RSTestUtil::CreateSurfaceNodeWithBuffer()
     [[maybe_unused]] GSError ret = psurf->RequestBuffer(buffer, requestFence, requestConfig);
     sptr<SyncFence> flushFence = SyncFence::INVALID_FENCE;
     ret = psurf->FlushBuffer(buffer, flushFence, flushConfig);
-    OHOS::sptr<SurfaceBuffer> cbuffer;
+    Keels::sptr<SurfaceBuffer> cbuffer;
     Rect damage;
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     int64_t timestamp = 0;
@@ -63,4 +63,4 @@ void RSTestUtil::InitRenderNodeGC()
     renderNodeGC.nodeBucket_ = std::queue<std::vector<RSRenderNode*>>();
     renderNodeGC.drawableBucket_ = std::queue<std::vector<DrawableV2::RSRenderNodeDrawableAdapter*>>();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

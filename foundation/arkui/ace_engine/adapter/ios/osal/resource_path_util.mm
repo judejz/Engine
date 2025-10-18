@@ -16,7 +16,7 @@
 #import <Foundation/Foundation.h>
 
 #include "resource_path_util.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::string ResourcePathUtil::GetBundlePath()
 {
     NSString* bundlePath = [NSString stringWithFormat:@"%@/%@", [NSBundle mainBundle].bundlePath, @"keels"];
@@ -30,4 +30,4 @@ std::string ResourcePathUtil::GetSandboxPath()
     NSString* bundlePath = [NSString stringWithFormat:@"%@/%@/%@", documentsDirectory, @"files", @"keels"];
     return [bundlePath UTF8String];
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

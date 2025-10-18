@@ -28,7 +28,7 @@
 #include "core/common/recorder/event_config.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::Recorder {
+namespace Keels::Ace::Recorder {
 constexpr int32_t MAX_SIZE_PER_PAGE = 50;
 
 constexpr int32_t MAX_DATA_LENGTH = 100;
@@ -110,5 +110,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(NodeDataCache);
 };
-} // namespace OHOS::Ace::Recorder
+} // namespace Keels::Ace::Recorder
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_RECORDER_DATA_CACHE_H

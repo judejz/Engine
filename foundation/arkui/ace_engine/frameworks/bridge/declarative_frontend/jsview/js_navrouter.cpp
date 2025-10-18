@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/navrouter/navrouter_model_ng.h"
 #include "core/components_ng/pattern/navrouter/navrouter_pattern.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<NavRouterModel> NavRouterModel::instance_ = nullptr;
 std::mutex NavRouterModel::mutex_;
 NavRouterModel* NavRouterModel::GetInstance()
@@ -38,9 +38,9 @@ NavRouterModel* NavRouterModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr int32_t NAV_ROUTE_MODE_RANGE = 2;
 } // namespace
@@ -119,4 +119,4 @@ void JSNavRouter::JSBind(BindingTarget globalObj)
     JSClass<JSNavRouter>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
     JSClass<JSNavRouter>::InheritAndBind<JSContainerBase>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

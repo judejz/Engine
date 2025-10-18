@@ -25,11 +25,11 @@
 #include "frameworks/core/components/stepper/stepper_item_component.h"
 #include "frameworks/core/components/stepper/stepper_theme.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void StepperItemModelImpl::Create()
 {
-    std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
+    std::list<RefPtr<Keels::Ace::Component>> componentChildren;
     auto stepperItemComponentV2 = AceType::MakeRefPtr<StepperItemComponentV2>(
         FlexDirection::ROW, FlexAlign::FLEX_START, FlexAlign::FLEX_START, componentChildren);
     ViewStackProcessor::GetInstance()->Push(stepperItemComponentV2);
@@ -87,4 +87,4 @@ void StepperItemModelImpl::SetStatus(const std::string& labelStatus)
     stepperItem->SetLabel(label);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -24,7 +24,7 @@
 #include "frameworks/core/components/common/properties/paint_state.h"
 #include "frameworks/core/components/common/properties/text_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const char ATTR_NAME_FILL[] = "fill";
 const char ATTR_NAME_STROKE[] = "stroke";
@@ -541,6 +541,6 @@ private:
     bool hasHref_ = false;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_SVG_PAINT_STATE_H

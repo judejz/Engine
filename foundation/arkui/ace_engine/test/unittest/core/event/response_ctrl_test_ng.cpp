@@ -30,7 +30,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ResponseCtrlTestNg : public testing::Test {
 public:
     static void SetUpTestSuite();
@@ -654,4 +654,4 @@ HWTEST_F(ResponseCtrlTestNg, ResponseCtrlTest013, TestSize.Level1)
     responseCtrl->Reset();
     EXPECT_EQ(responseCtrl->state_, ResponseCtrl::MonopolizeState::INIT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

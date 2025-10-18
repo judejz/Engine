@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/grid/grid_item_layout_property.h"
 #include "core/components_ng/pattern/grid/grid_item_theme.h"
 #include "core/pipeline_ng/pipeline_context.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Color ITEM_FILL_COLOR = Color::TRANSPARENT;
 } // namespace
@@ -326,4 +326,4 @@ void GridItemPattern::DumpAdvanceInfo()
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -23,7 +23,7 @@
 #include "utils/matrix.h"
 #include "utils/rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HpsBlurFilter {
 public:
@@ -41,5 +41,5 @@ private:
     static Drawing::Matrix GetShaderTransform(const Drawing::Rect& blurRect, float scaleW = 1.0f, float scaleH = 1.0f);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_HPS_BLUR_H

@@ -17,7 +17,7 @@
 
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 TextStyle ParagraphStyle::ConvertToTextStyle() const
@@ -47,4 +47,4 @@ TextAlign ParagraphStyle::GetEquivalentAlign() const
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

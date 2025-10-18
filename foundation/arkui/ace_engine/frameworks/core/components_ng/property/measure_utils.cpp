@@ -25,7 +25,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const static int32_t PLATFORM_VERSION_TEN = 10;
 }
@@ -531,4 +531,4 @@ PaddingProperty ConvertToCalcPaddingProperty(const std::optional<CalcDimension>&
     }
     return paddings;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

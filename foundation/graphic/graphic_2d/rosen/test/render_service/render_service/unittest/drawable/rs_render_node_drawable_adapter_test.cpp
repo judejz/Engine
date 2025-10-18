@@ -27,9 +27,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSChildrenDrawableBrotherAdapter : public RSDrawable {
 public:
     RSChildrenDrawableBrotherAdapter() = default;
@@ -516,4 +516,4 @@ HWTEST(RSRenderNodeDrawableAdapterTest, GetSkipIndexTest, TestSize.Level1)
     ret = adapter->GetSkipIndex();
     EXPECT_EQ(ret, adapter->drawCmdIndex_.shadowIndex_);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

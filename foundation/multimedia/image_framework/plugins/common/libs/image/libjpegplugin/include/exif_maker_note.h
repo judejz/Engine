@@ -21,7 +21,7 @@
 
 #include <libexif/exif-data.h>
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class ExifMakerNote {
 public:
@@ -158,5 +158,5 @@ private:
     std::vector<ExifItem> items_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // EXIF_MAKER_NOTE_H

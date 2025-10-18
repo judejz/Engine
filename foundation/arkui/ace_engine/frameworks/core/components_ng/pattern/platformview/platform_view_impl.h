@@ -23,7 +23,7 @@
 
 #include "core/components_ng/render/ext_surface_callback_interface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PlatformViewImpl : public PlatformViewInterface, public ExtSurfaceCallbackInterface {
     DECLARE_ACE_TYPE(PlatformViewImpl, NG::PlatformViewInterface)
 public:
@@ -65,6 +65,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(PlatformViewImpl);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORM_VIEW_PLATFORM_VIEW_IMPL_H

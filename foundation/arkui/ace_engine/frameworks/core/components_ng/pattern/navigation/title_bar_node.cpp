@@ -19,7 +19,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/pattern/navigation/title_bar_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 TitleBarNode::TitleBarNode(const std::string& tag, int32_t nodeId)
     : FrameNode(tag, nodeId, MakeRefPtr<TitleBarPattern>())
@@ -55,4 +55,4 @@ void TitleBarNode::MarkIsInitialTitle(bool isInitialTitle)
     pattern->MarkIsInitialTitle(isInitialTitle);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

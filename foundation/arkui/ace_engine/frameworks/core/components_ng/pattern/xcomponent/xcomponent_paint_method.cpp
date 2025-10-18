@@ -16,7 +16,7 @@
 
 #include "core/components_ng/pattern/xcomponent/xcomponent_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 CanvasDrawFunction XComponentPaintMethod::GetContentDrawFunction(PaintWrapper* paintWrapper)
 {
     auto renderContext = paintWrapper->GetRenderContext();
@@ -38,4 +38,4 @@ CanvasDrawFunction XComponentPaintMethod::GetContentDrawFunction(PaintWrapper* p
         }
     };
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

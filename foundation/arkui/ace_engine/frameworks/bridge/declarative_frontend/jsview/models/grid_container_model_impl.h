@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/grid_container/grid_container_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT GridContainerModelImpl : public GridContainerModel {
 public:
@@ -41,6 +41,6 @@ private:
     static thread_local std::vector<RefPtr<GridContainerInfo>> gridContainerStack_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif

@@ -27,7 +27,7 @@
 #include "wm_single_instance.h"
 #include "nocopyable.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class ACE_EXPORT DisplayInfo : public virtual RefBase {
 public:
     DisplayInfo();
@@ -62,5 +62,5 @@ private:
     int32_t densityDpi_ { 0.0f };
     int32_t GetDevicePpi() const;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // FOUNDATION_DMSERVER_DISPLAY_INFO_H

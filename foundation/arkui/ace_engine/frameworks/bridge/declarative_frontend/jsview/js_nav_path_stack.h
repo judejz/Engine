@@ -26,7 +26,7 @@
 #include "bridge/declarative_frontend/engine/js_ref_ptr.h"
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSNavPathStack final : public Referenced {
 public:
     JSNavPathStack()
@@ -70,6 +70,6 @@ private:
 
     int32_t containerCurrentId_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_NAV_PATH_STACK_H

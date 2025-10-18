@@ -24,7 +24,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/motion_path_option.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class DoubleEvaluator;
 class DimensionOffsetEvaluator;
@@ -152,6 +152,6 @@ private:
     RefPtr<MotionPathEvaluator> motionPathEvaluator_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PROPERTIES_MOTION_PATH_EVALUATOR_H

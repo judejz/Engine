@@ -14,7 +14,7 @@
  */
 #include "image_packer_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 extern "C" {
 ImagePackerImpl::ImagePackerImpl()
@@ -54,4 +54,4 @@ uint32_t ImagePackerImpl::PackToFile(ImageSource& source, int fd, const PackOpti
 }
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

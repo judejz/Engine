@@ -20,7 +20,7 @@
 #include "surface_type.h"   // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_type.h
 #include "format.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 enum ImageCodecError : int32_t {
     IC_ERR_OK,
     IC_ERR_SERVICE_DIED,
@@ -60,5 +60,5 @@ public:
     static constexpr char VIDEO_FRAME_RATE_ADAPTIVE_MODE[] = "video_frame_rate_adaptive_mode";
     static constexpr char PROCESS_NAME[] = "process_name";
 };
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin
 #endif // IMAGE_CODEC_COMMON_H

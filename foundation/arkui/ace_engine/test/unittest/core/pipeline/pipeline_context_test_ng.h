@@ -27,7 +27,7 @@
 
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace NG {
 namespace {
 constexpr int32_t DEFAULT_INSTANCE_ID = 0;
@@ -80,5 +80,5 @@ private:
     static RefPtr<PipelineContext> context_;
 };
 } // namespace NG
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // TEST_UNITTEST_CORE_PIPELINE_PIPELINE_CONTEXT_TEST_NG_H

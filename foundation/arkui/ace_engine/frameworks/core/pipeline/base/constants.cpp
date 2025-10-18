@@ -17,7 +17,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const char TRANSFORM[] = "transform";
 const int32_t DEFAULT_RATING_STAR_NUM = 5;
 const double DEFAULT_RATING_SCORE = 0.0;
@@ -25,4 +25,4 @@ const double DEFAULT_RATING_STEP_SIZE = 0.5;
 
 // columnSplit constants
 const double DEFAULT_SPLIT_HEIGHT = 2.0;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

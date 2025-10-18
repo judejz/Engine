@@ -21,7 +21,7 @@
 
 #include "core/common/platform_res_register.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class AceResourceRegister final : public PlatformResRegister {
 public:
@@ -35,6 +35,6 @@ private:
     void* client_;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_ACE_RESOURCE_REGISTER_H

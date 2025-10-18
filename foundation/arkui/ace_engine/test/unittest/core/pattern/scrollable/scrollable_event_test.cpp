@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ScrollableEventTest : public TestNG {
 public:
     void SetUp() override;
@@ -396,4 +396,4 @@ HWTEST_F(ScrollableEventTest, SetOnScrollFrameBegin001, TestSize.Level1)
     onScrollFrameBeginEvent(scrollOffset, scrollState);
     EXPECT_TRUE(isOnScrollFrameBeginCalled);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

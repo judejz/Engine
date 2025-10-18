@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSThreadHandlerGenericTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -133,4 +133,4 @@ HWTEST_F(RSThreadHandlerGenericTest, StaticCreateTaskTest, TestSize.Level1)
     auto rsThreadHandlerGeneric = std::make_shared<RSThreadHandlerGeneric>();
     EXPECT_TRUE(rsThreadHandlerGeneric->StaticCreateTask(task) != nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

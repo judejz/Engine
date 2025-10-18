@@ -23,7 +23,7 @@
 
 #include "egl_core.h"
 
-namespace OHOS {
+namespace Keels {
 class PluginRender {
 public:
     explicit PluginRender(const std::string& id);
@@ -47,5 +47,5 @@ public:
     EGLCore* eglcore_ = nullptr;
     std::string id_ = "";
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // PLUGIN_RENDER_H

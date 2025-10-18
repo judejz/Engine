@@ -21,7 +21,7 @@
 
 #include "core/components/web/web_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT RichTextModel {
 public:
     static RichTextModel* GetInstance();
@@ -35,6 +35,6 @@ private:
     static std::unique_ptr<RichTextModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WEB_RICHTEXT_MODEL_H

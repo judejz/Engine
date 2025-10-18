@@ -24,7 +24,7 @@
 
 #include "socket_client.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 class DgramSocketClient : public SocketClient {
 public:
@@ -42,5 +42,5 @@ private:
     uint32_t socketType;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif /* DGRAM_SOCKET_CLIENT_H */

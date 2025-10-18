@@ -18,7 +18,7 @@
 #include "bridge/declarative_frontend/jsview/canvas/js_canvas_image_data.h"
 #include "bridge/declarative_frontend/jsview/canvas/js_rendering_context.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 constexpr size_t FIRST_PARAM = 0;
 constexpr size_t SECOND_PARAM = 1;
 constexpr size_t THIRD_PARAM = 2;
@@ -147,4 +147,4 @@ void JSCanvasImageData::JsSetData(const JSCallbackInfo& info)
 {
     return;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

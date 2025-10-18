@@ -14,7 +14,7 @@
  */
 #include "core/event/package/package_event_proxy.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<PackageEventProxy> PackageEventProxy::instance_;
 std::mutex PackageEventProxy::mutex_;
 
@@ -22,4 +22,4 @@ PackageEventProxy* PackageEventProxy::GetInstance()
 {
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

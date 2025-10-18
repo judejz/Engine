@@ -23,7 +23,7 @@
 #include "testing_pen.h"
 #include "testing_point.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 enum class TestingFontWeight {
     W100, // thin
     W200,
@@ -150,5 +150,5 @@ public:
     TestingFontFeatures fontFeatures;
 #endif
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_TEXT_STYLE_H

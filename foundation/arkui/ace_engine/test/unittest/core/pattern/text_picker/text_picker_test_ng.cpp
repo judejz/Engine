@@ -59,7 +59,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<TextPickerModel> TextPickerModel::textPickerInstance_ = nullptr;
 std::unique_ptr<TextPickerDialogModel> TextPickerDialogModel::textPickerDialogInstance_ = nullptr;
 
@@ -82,9 +82,9 @@ TextPickerDialogModel* TextPickerDialogModel::GetInstance()
     }
     return textPickerDialogInstance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t BUFFER_NODE_NUMBER = 2;
 constexpr size_t FIVE_CHILDREN = 5;
@@ -1999,4 +1999,4 @@ HWTEST_F(TextPickerTestNg, TextPickerModelTest007, TestSize.Level1)
     EXPECT_EQ(imageLayoutProperty->GetMarginProperty()->left, CalcLength(ICON_TEXT_SPACE));
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -22,7 +22,7 @@
 #include <string>
 #include "image_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 struct MemoryData {
     void* data;
@@ -79,6 +79,6 @@ public:
     static std::unique_ptr<AbsMemory> TransMemoryType(const AbsMemory& source, AllocatorType target, std::string tag);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_COMMON_INCLUDE_MEMORY_MANAGER_H

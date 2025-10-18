@@ -21,7 +21,7 @@
 #include "window.h"
 #include "drawing_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 EGLManager::EGLManager() noexcept
     : nativeWindow_(nullptr), eglDisplay_(EGL_NO_DISPLAY), eglContext_(EGL_NO_CONTEXT), eglSurface_(EGL_NO_SURFACE),
@@ -196,4 +196,4 @@ void EGLManager::SwapBuffers()
 
 void EGLManager::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) {}
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

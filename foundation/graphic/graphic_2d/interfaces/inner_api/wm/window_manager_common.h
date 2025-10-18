@@ -18,7 +18,7 @@
 
 #include "wmclient/wm_common.h"
 
-namespace OHOS {
+namespace Keels {
 typedef enum {
     WINDOW_LAYER_DEFINE_NORMAL_ID = 5000,
     WINDOW_LAYER_DEFINE_STATUSBAR_ID = 6000,
@@ -36,6 +36,6 @@ struct MoveReq {
     int32_t pos_x;
     int32_t pos_y;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WM_WINDOW_MANAGER_COMMON_H

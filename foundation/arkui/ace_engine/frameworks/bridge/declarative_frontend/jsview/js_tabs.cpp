@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/tabs/tabs_model_ng.h"
 #include "core/components_ng/pattern/tabs/tab_content_transition_proxy.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<TabsModel> TabsModel::instance_ = nullptr;
 std::mutex TabsModel::mutex_;
@@ -55,9 +55,9 @@ TabsModel* TabsModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr int32_t SM_COLUMN_NUM = 4;
 constexpr int32_t MD_COLUMN_NUM = 8;
@@ -713,4 +713,4 @@ void JSTabs::JSBind(BindingTarget globalObj)
     JSClass<JSTabs>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

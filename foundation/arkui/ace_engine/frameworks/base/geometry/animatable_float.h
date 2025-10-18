@@ -21,7 +21,7 @@
 #include "core/components/common/properties/animation_option.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /*
  * AnimatableFloat is a float with AnimationOption and Animator.
@@ -143,6 +143,6 @@ private:
     float animateToEndValue_ = -1.0f;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_ANIMATABLE_FLOAT_H

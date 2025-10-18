@@ -19,7 +19,7 @@
 #include <iostream>
 #include <GLES3/gl32.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 const float VERTICES[] = { 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, -1.0f, 0.0f, 1.0f, 0.0f, -1.0f, -1.0f, 0.0f, 0.0f, 0.0f,
     -1.0f, 1.0f, 0.0f, 0.0f, 1.0f };
@@ -43,5 +43,5 @@ private:
     unsigned int EBO_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // MESH_H

@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/radio/radio_paint_property.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class RadioPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(RadioPaintMethod, NodePaintMethod)
@@ -177,6 +177,6 @@ private:
 
     RefPtr<RadioModifier> radioModifier_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_RADIO_RADIO_PAINT_METHOD_H

@@ -21,7 +21,7 @@
 #include "core/components/text_clock/text_clock_controller.h"
 #include "core/components_ng/pattern/text_clock/text_clock_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class ACE_EXPORT TextClockModelImpl : public TextClockModel {
 public:
     RefPtr<TextClockController> Create() override;
@@ -40,5 +40,5 @@ public:
 private:
     static RefPtr<TextClockComponent> GetComponent();
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_TEXT_CLOCK_MODEL_IMPL_H

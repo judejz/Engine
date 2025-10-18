@@ -20,7 +20,7 @@
 #include "bridge/declarative_frontend/engine/bindings.h"
 #include "core/components/video/video_controller_v2.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSVideoController : public Referenced {
 public:
@@ -60,5 +60,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(JSVideoController);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_VIDEO_CONTROLLER_H

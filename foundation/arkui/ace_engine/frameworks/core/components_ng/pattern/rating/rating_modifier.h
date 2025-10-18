@@ -25,7 +25,7 @@
 #include "core/image/image_source_info.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RatingModifier : public ContentModifier {
     DECLARE_ACE_TYPE(RatingModifier, ContentModifier);
 
@@ -225,5 +225,5 @@ private:
     RefPtr<PropertyBool> reverse_;
     ACE_DISALLOW_COPY_AND_MOVE(RatingModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RATING_RATING_MODIFIER_H

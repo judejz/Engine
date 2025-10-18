@@ -27,7 +27,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ViewContextTestNG : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -126,4 +126,4 @@ HWTEST_F(ViewContextTestNG, openAnimation001, TestSize.Level1)
     viewContext.openAnimation(option);
     EXPECT_EQ(NG::ViewStackProcessor::GetInstance()->GetImplicitAnimationOption().GetDuration(), 10);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

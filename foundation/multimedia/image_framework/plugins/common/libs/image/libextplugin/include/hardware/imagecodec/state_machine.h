@@ -21,7 +21,7 @@
 #include <utility>
 #include "msg_handle_loop.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 class State {
 public:
     explicit State(std::string stateName) : stateName_(std::move(stateName)) {}
@@ -52,5 +52,5 @@ protected:
 
     std::shared_ptr<State> currState_;
 };
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin
 #endif // IMAGE_CODEC_STATE_H

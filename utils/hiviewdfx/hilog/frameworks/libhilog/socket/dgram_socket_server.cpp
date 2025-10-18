@@ -17,7 +17,7 @@
 
 #include "dgram_socket_server.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 int DgramSocketServer::RecvPacket(std::vector<char>& buffer, struct ucred *cred)
 {
@@ -68,4 +68,4 @@ int DgramSocketServer::RecvPacket(std::vector<char>& buffer, struct ucred *cred)
     return ret;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

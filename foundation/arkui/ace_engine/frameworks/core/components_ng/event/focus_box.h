@@ -22,7 +22,7 @@
 #include "base/json/json_util.h"
 #include "base/memory/ace_type.h"
 #include "core/components/common/properties/color.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct FocusBoxStyle {
     std::optional<Color> strokeColor;
@@ -43,6 +43,6 @@ public:
 private:
     std::optional<FocusBoxStyle> paintStyle_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

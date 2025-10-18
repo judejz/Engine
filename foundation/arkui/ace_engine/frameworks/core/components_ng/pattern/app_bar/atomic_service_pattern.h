@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/app_bar/atomic_service_layout_algorithm.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class AtomicServicePattern : public LinearLayoutPattern {
     DECLARE_ACE_TYPE(AtomicServicePattern, LinearLayoutPattern);
     ACE_DISALLOW_COPY_AND_MOVE(AtomicServicePattern);
@@ -61,5 +61,5 @@ private:
     void UpdateLayoutMargin();
     void UpdateOverlayLayout();
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_ATOMIC_SERVICE_PATTERN_H

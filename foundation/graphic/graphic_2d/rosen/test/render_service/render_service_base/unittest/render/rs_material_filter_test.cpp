@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSMaterialFilterTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -414,4 +414,4 @@ HWTEST_F(RSMaterialFilterTest, GetDetailedDescription001, TestSize.Level1)
 
     rsMaterialFilter.GetDetailedDescription();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

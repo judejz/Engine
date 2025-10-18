@@ -22,7 +22,7 @@
 #include "ui/rs_surface_node.h"
 #include "ui/rs_ui_director.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t STR_LEN = 10;
@@ -113,12 +113,12 @@ bool RSUIDirectorFuzzTest(const uint8_t* data, size_t size)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::RSUIDirectorFuzzTest(data, size);
+    Keels::Rosen::RSUIDirectorFuzzTest(data, size);
     return 0;
 }

@@ -24,7 +24,7 @@
 #include "base/geometry/dimension_size.h"
 #include "base/json/json_util.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class DimensionRect {
 public:
@@ -110,6 +110,6 @@ private:
     DimensionOffset offset_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_DIMENSION_RECT_H

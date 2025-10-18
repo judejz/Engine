@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/canvas/canvas_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT CanvasModelNG : public OHOS::Ace::CanvasModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT CanvasModelNG : public Keels::Ace::CanvasModel {
 public:
     RefPtr<AceType> Create() override;
     RefPtr<AceType> GetTaskPool(RefPtr<AceType>& pattern) override;
@@ -30,5 +30,5 @@ public:
     static RefPtr<AceType> GetCanvasPattern(FrameNode* frameNode);
     static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CUSTOM_PAINT_CANVAS_MODEL_NG_H

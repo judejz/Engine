@@ -18,7 +18,7 @@
 
 #include "color_space.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ColorManager {
 class ColorSpaceConvertor {
 public:
@@ -49,5 +49,5 @@ private:
     Matrix3x3 transferMatrix;
 };
 } // namespace ColorManager
-} // namespace OHOS
+} // namespace Keels
 #endif

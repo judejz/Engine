@@ -23,7 +23,7 @@
 #ifndef UTILS_COMMON_ERRORS_H
 #define UTILS_COMMON_ERRORS_H
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 
 /**

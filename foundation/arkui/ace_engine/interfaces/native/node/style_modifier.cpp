@@ -41,7 +41,7 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NodeModel {
+namespace Keels::Ace::NodeModel {
 namespace {
 const std::regex COLOR_WITH_MAGIC("#[0-9A-Fa-f]{8}");
 const std::regex BRACKETS("\\(.*?\\)");
@@ -3675,7 +3675,7 @@ int32_t SetTransition(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     auto fullImpl = GetFullImpl();
     node->transitionOption = item->object;
     auto effectOption = reinterpret_cast<ArkUI_TransitionEffect*>(item->object);
-    auto toEffectOption = OHOS::Ace::TransitionModel::ConvertToEffectOption(effectOption);
+    auto toEffectOption = Keels::Ace::TransitionModel::ConvertToEffectOption(effectOption);
     fullImpl->getNodeModifiers()->getCommonModifier()->setTransition(node->uiNodeHandle, toEffectOption);
     return ERROR_CODE_NO_ERROR;
 }
@@ -5470,9 +5470,9 @@ int32_t SetScrollBy(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
     double x = item->value[NUM_0].f32;
     double y = item->value[NUM_1].f32;
     if (unit == DimensionUnit::VP) {
-        x = OHOS::Ace::NodeModel::GetFullImpl()->getBasicAPI()->convertLengthMetricsUnit(
+        x = Keels::Ace::NodeModel::GetFullImpl()->getBasicAPI()->convertLengthMetricsUnit(
             x, static_cast<int32_t>(ARKUI_LENGTH_METRIC_UNIT_VP), static_cast<int32_t>(ARKUI_LENGTH_METRIC_UNIT_PX));
-        y = OHOS::Ace::NodeModel::GetFullImpl()->getBasicAPI()->convertLengthMetricsUnit(
+        y = Keels::Ace::NodeModel::GetFullImpl()->getBasicAPI()->convertLengthMetricsUnit(
             y, static_cast<int32_t>(ARKUI_LENGTH_METRIC_UNIT_VP), static_cast<int32_t>(ARKUI_LENGTH_METRIC_UNIT_PX));
     }
     auto* fullImpl = GetFullImpl();
@@ -14030,4 +14030,4 @@ int32_t ResetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType type)
     return ERROR_CODE_NO_ERROR;
 }
 
-} // namespace OHOS::Ace::NodeModel
+} // namespace Keels::Ace::NodeModel

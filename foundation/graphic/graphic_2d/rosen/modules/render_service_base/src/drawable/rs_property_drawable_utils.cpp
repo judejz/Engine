@@ -25,7 +25,7 @@
 #include "render/rs_material_filter.h"
 #include "render/rs_color_picker.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr int TRACE_LEVEL_TWO = 2;
@@ -250,4 +250,4 @@ void RSPropertyDrawableUtils::DrawFilterWithDRM(Drawing::Canvas* canvas, bool is
     canvas->DrawBackground(brush);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -39,7 +39,7 @@
 #include "core/components_ng/pattern/navigation/tool_bar_node.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool NavigationTitleUtil::BuildMoreButton(bool isButtonEnabled, RefPtr<NavigationBarTheme> theme,
     RefPtr<TitleBarNode> titleBarNode, RefPtr<FrameNode> menuNode, std::vector<OptionParam>&& params)
 {
@@ -678,4 +678,4 @@ void NavigationTitleUtil::InitLongPressEvent(const RefPtr<GestureEventHub>& gest
     };
     longPressRecognizer->SetOnActionEnd(longPressEndCallback);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

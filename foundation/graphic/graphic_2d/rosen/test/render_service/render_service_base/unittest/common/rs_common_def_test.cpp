@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSCommonDefTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -63,4 +63,4 @@ HWTEST_F(RSCommonDefTest, operatorTest, TestSize.Level1)
     ASSERT_NE(memObject, nullptr);
     delete memObject;
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

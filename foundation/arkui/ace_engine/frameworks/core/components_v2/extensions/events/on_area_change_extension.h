@@ -23,7 +23,7 @@
 #include "base/geometry/rect.h"
 #include "core/components_v2/extensions/extension.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 
 using OnAreaChangeEvent = std::function<void(const Rect&, const Offset&, const Rect&, const Offset&)>;
 
@@ -60,6 +60,6 @@ private:
     std::list<OnAreaChangeEvent> callbacks_;
 };
 
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_EXTENSIONS_EVENTS_ON

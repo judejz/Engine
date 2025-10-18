@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSExtendRecordingCanvasTest : public testing::Test {
 public:
@@ -173,4 +173,4 @@ HWTEST_F(RSExtendRecordingCanvasTest, AddDrawOpDeferred, TestSize.Level1)
     ASSERT_TRUE(true);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -15,7 +15,7 @@
 
 #include "zchar_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Char, Object, IChar);
 
@@ -159,4 +159,4 @@ zchar Char::GetCharInternal(const unsigned char* cur, /* [in] */
     return result;
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 #include "bridge/common/accessibility/accessibility_node_manager.h"
 #include "bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 bool LoadNativeViewClassic(NativeView* view)
 {
     auto currentObj = Container::Current();
@@ -115,7 +115,7 @@ bool CJPageRouter::AllowPopLastPage()
     return true;
 }
 
-void CJPageRouter::LoadPage(int32_t pageId, const OHOS::Ace::CJPageRouterAbstract::RouterPageInfo& target,
+void CJPageRouter::LoadPage(int32_t pageId, const Keels::Ace::CJPageRouterAbstract::RouterPageInfo& target,
     const std::string& params, bool isRestore, bool needHideLast, bool needTransition)
 {
     LOGI("LoadPage[%{public}d]: %{public}s.", pageId, target.url.c_str());
@@ -188,8 +188,8 @@ std::string CJPageRouter::GetCurrentPageUrl()
     return topPage->GetUrl();
 }
 
-void CJPageRouter::StartPush(const OHOS::Ace::CJPageRouterAbstract::RouterPageInfo& target, const std::string& params,
-    OHOS::Ace::CJPageRouterAbstract::RouterMode mode)
+void CJPageRouter::StartPush(const Keels::Ace::CJPageRouterAbstract::RouterPageInfo& target, const std::string& params,
+    Keels::Ace::CJPageRouterAbstract::RouterMode mode)
 {
     ProcessGuard guard(this);
     if (target.url.empty()) {
@@ -217,8 +217,8 @@ bool CJPageRouter::StartPop()
     return true;
 }
 
-void CJPageRouter::StartReplace(const OHOS::Ace::CJPageRouterAbstract::RouterPageInfo& target,
-    const std::string& params, OHOS::Ace::CJPageRouterAbstract::RouterMode mode)
+void CJPageRouter::StartReplace(const Keels::Ace::CJPageRouterAbstract::RouterPageInfo& target,
+    const std::string& params, Keels::Ace::CJPageRouterAbstract::RouterMode mode)
 {
     ProcessGuard guard(this);
     if (target.url.empty()) {
@@ -384,7 +384,7 @@ void CJPageRouter::SetCurrentPage()
     OnPageUpdate(page, false);
 }
 
-void CJPageRouter::FlushPage(const RefPtr<OHOS::Ace::Framework::JsAcePage>& page, const std::string& url)
+void CJPageRouter::FlushPage(const RefPtr<Keels::Ace::Framework::JsAcePage>& page, const std::string& url)
 {
     if (page->FragmentCount() == 1) {
         OnPageReady(page, url, pageRouterStack_.size() > 1);
@@ -450,7 +450,7 @@ void CJPageRouter::OnPageReady(const RefPtr<JsAcePage>& page, const std::string&
     });
 }
 
-void CJPageRouter::OnPageUpdate(const RefPtr<OHOS::Ace::Framework::JsAcePage>& page, bool directExecute)
+void CJPageRouter::OnPageUpdate(const RefPtr<Keels::Ace::Framework::JsAcePage>& page, bool directExecute)
 {
     auto frontend = frontend_.Upgrade();
     CHECK_NULL_VOID(frontend);
@@ -494,7 +494,7 @@ void CJPageRouter::OnPageUpdate(const RefPtr<OHOS::Ace::Framework::JsAcePage>& p
         directExecute);
 }
 
-void CJPageRouter::OnPrePageChange(const RefPtr<OHOS::Ace::Framework::JsAcePage>& page)
+void CJPageRouter::OnPrePageChange(const RefPtr<Keels::Ace::Framework::JsAcePage>& page)
 {
     CHECK_NULL_VOID(page);
     auto document = page->GetDomDocument();
@@ -505,4 +505,4 @@ void CJPageRouter::OnPrePageChange(const RefPtr<OHOS::Ace::Framework::JsAcePage>
     CHECK_NULL_VOID(accessManager);
     accessManager->SetRootNodeId(document->GetRootNodeId());
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

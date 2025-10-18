@@ -22,7 +22,7 @@
 #include "animation/rs_interpolator.h"
 #include "animation/rs_transition_effect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSC_EXPORT RSTransition : public RSAnimation {
 public:
@@ -60,6 +60,6 @@ private:
     RSAnimationTimingCurve timingCurve_ { RSAnimationTimingCurve::DEFAULT };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

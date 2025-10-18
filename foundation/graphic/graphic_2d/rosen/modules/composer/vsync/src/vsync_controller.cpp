@@ -17,7 +17,7 @@
 #include <scoped_bytrace.h>
 #include "vsync_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 VSyncController::VSyncController(const sptr<VSyncGenerator>& geng, int64_t offset)
     : generator_(geng), callbackMutex_(), callback_(nullptr), offsetMutex_(), phaseOffset_(offset), enabled_(false)
@@ -115,4 +115,4 @@ void VSyncController::OnConnsRefreshRateChanged(const std::vector<std::pair<uint
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

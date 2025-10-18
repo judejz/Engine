@@ -17,7 +17,7 @@
 #include "core/components_ng/pattern/ui_extension/ui_extension_model_ng.h"
 #include "core/components_ng/pattern/ui_extension/ui_extension_pattern.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<NG::FrameNode> ModalUIExtension::Create(
     const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks, bool isAsyncModalBinding, bool isModal)
 {
@@ -39,4 +39,4 @@ void ModalUIExtension::SetBindModalCallback(
     CHECK_NULL_VOID(pattern);
     pattern->SetBindModalCallback(std::move(bindModalCallback));
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

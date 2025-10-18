@@ -22,7 +22,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class NavigationStack;
 struct NavigationInfo {
     std::string navigationId;
@@ -92,6 +92,6 @@ private:
     bool isInteractive_ = false;
     int32_t interactiveAnimationId_ = -1;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PIPELINE_NG_NAVIGATION_MANAGER_H

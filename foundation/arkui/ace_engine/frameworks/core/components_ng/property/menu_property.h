@@ -22,7 +22,7 @@
 #include "core/components_ng/property/border_property.h"
 #include "core/components_ng/property/transition_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum class MenuType {
     // ----- Menu Containers ------
@@ -84,6 +84,6 @@ struct MenuParam {
     std::optional<NG::BorderRadiusProperty> borderRadius;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MENU_PROPERTY_H

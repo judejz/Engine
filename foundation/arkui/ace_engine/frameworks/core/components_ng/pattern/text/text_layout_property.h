@@ -27,7 +27,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/components_v2/inspector/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT TextLayoutProperty : public LayoutProperty {
@@ -174,6 +174,6 @@ protected:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(TextLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_TEXT_LAYOUT_PROPERTY_H

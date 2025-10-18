@@ -22,7 +22,7 @@
 #include "base/memory/referenced.h"
 #include "core/components/theme/resource_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const std::string DEFAULT_BUNDLE_NAME = "";
 const std::string DEFAULT_MODULE_NAME = "";
@@ -57,4 +57,4 @@ void ResourceManager::RegisterMainResourceAdapter(
     auto key = MakeCacheKey(bundleName, moduleName);
     resourceAdapters_.emplace(key, resAdapter);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

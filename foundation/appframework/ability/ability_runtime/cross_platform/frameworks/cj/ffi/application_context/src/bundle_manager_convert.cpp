@@ -29,7 +29,7 @@
 // #include "bundle_manager_convert.h"
 // #include "app_log_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 // namespace Convert {
@@ -1009,4 +1009,4 @@ RetHapModuleInfoV2 OHOS_ConvertHapInfoV2(void* param)
 // } // Convert
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

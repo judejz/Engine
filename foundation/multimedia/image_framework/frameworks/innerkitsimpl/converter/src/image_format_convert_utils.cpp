@@ -49,7 +49,7 @@ constexpr int32_t PIXEL_MAP_MAX_RAM_SIZE = 600 * 1024 * 1024;
 
 #undef LOG_TAG
 #define LOG_TAG "ImageFormatConvert"
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static AVPixelFormat findPixelFormat(PixelFormat format)
 {
@@ -1334,4 +1334,4 @@ bool ImageFormatConvertUtils::RGBAF16ToNV12(const uint8_t* srcBuffer, const RGBD
     return RGBToYuv(srcBuffer, rgbInfo, PixelFormat::RGBA_F16, destInfo, PixelFormat::NV12);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

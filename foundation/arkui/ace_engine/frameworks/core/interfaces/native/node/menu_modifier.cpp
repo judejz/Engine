@@ -20,7 +20,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const char DELIMITER = '|';
 constexpr int32_t SIZE_OF_FONT_INFO = 3;
 static const char* ERR_CODE = "-1";
@@ -30,7 +30,7 @@ constexpr int SUB_MENU_EXPANDING_MODE_STACK = 2;
 const std::string DEFAULT_FONT_WEIGHT = "normal";
 const std::string DEFAULT_FONT_FAMILY = "HarmonyOS Sans";
 const Ace::FontStyle DEFAULT_FONT_STYLE = Ace::FontStyle::NORMAL;
-const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL, OHOS::Ace::FontStyle::ITALIC };
+const std::vector<Keels::Ace::FontStyle> FONT_STYLES = { Keels::Ace::FontStyle::NORMAL, Keels::Ace::FontStyle::ITALIC };
 
 SubMenuExpandingMode ParseSubMenuExpandingMode(int32_t subMenuExpandingMode)
 {
@@ -58,13 +58,13 @@ void SetMenuDivider(ArkUINodeHandle node, ArkUIMenuDividerOptions* dividerInfo, 
 
     V2::ItemDivider divider;
     divider.strokeWidth = Dimension(
-        dividerInfo->strokeWidth.value, static_cast<OHOS::Ace::DimensionUnit>(dividerInfo->strokeWidth.units));
+        dividerInfo->strokeWidth.value, static_cast<Keels::Ace::DimensionUnit>(dividerInfo->strokeWidth.units));
     divider.color = Color(dividerInfo->color);
     divider.startMargin = Dimension(
-        dividerInfo->startMargin.value, static_cast<OHOS::Ace::DimensionUnit>(dividerInfo->startMargin.units));
+        dividerInfo->startMargin.value, static_cast<Keels::Ace::DimensionUnit>(dividerInfo->startMargin.units));
     ;
     divider.endMargin =
-        Dimension(dividerInfo->endMargin.value, static_cast<OHOS::Ace::DimensionUnit>(dividerInfo->endMargin.units));
+        Dimension(dividerInfo->endMargin.value, static_cast<Keels::Ace::DimensionUnit>(dividerInfo->endMargin.units));
     ;
     if (isGroupDivider) {
         MenuModelNG::SetItemGroupDivider(frameNode, divider);
@@ -157,13 +157,13 @@ void SetRadius(ArkUINodeHandle node, const ArkUI_Float32* values, const int32_t*
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto topLeft = Dimension(values[0], static_cast<OHOS::Ace::DimensionUnit>(units[0])); // 0: index of top left value
+    auto topLeft = Dimension(values[0], static_cast<Keels::Ace::DimensionUnit>(units[0])); // 0: index of top left value
     auto topRight =
-        Dimension(values[1], static_cast<OHOS::Ace::DimensionUnit>(units[1])); // 1: index of top right value
+        Dimension(values[1], static_cast<Keels::Ace::DimensionUnit>(units[1])); // 1: index of top right value
     auto bottomLeft =
-        Dimension(values[2], static_cast<OHOS::Ace::DimensionUnit>(units[2])); // 2: index of bottom left value
+        Dimension(values[2], static_cast<Keels::Ace::DimensionUnit>(units[2])); // 2: index of bottom left value
     auto bottomRight =
-        Dimension(values[3], static_cast<OHOS::Ace::DimensionUnit>(units[3])); // 3: index of bottom right value
+        Dimension(values[3], static_cast<Keels::Ace::DimensionUnit>(units[3])); // 3: index of bottom right value
     MenuModelNG::SetBorderRadius(frameNode, topLeft, topRight, bottomLeft, bottomRight);
 }
 
@@ -178,7 +178,7 @@ void SetMenuWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension width = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension width = Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit));
     MenuModelNG::SetWidth(frameNode, width);
 }
 
@@ -186,7 +186,7 @@ void ResetMenuWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    OHOS::Ace::CalcDimension reset;
+    Keels::Ace::CalcDimension reset;
     MenuModelNG::SetWidth(frameNode, reset);
 }
 
@@ -244,4 +244,4 @@ const CJUIMenuModifier* GetCJUIMenuModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

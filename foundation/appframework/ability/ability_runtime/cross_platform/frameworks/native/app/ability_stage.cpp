@@ -25,8 +25,8 @@
 #include "hilog.h"
 #include "runtime.h"
 
-using namespace OHOS::AppExecFwk;
-namespace OHOS {
+using namespace Keels::AppExecFwk;
+namespace Keels {
 namespace AbilityRuntime {
 class Runtime;
 
@@ -220,4 +220,4 @@ void AbilityStage::DispatchOnAbilityResult(
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

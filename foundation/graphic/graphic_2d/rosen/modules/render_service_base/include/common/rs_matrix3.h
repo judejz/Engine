@@ -24,7 +24,7 @@
 #include "common/rs_vector3.h"
 
 // column-major order
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 template<typename T>
 class Matrix3 {
@@ -534,5 +534,5 @@ Matrix3<T> Matrix3<T>::ShearY(T x) const
     return (*this) * rShear;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_COMMON_RS_MATRIX3_H

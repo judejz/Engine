@@ -22,7 +22,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 class BenchmarkObserverTest : public benchmark::Fixture {
@@ -191,6 +191,6 @@ BENCHMARK_F(BenchmarkObserverTest, test_RemoveAllObserver)(benchmark::State& sta
     BENCHMARK_LOGD("ObserverTest test_RemoveAllObserver end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

@@ -20,7 +20,7 @@
 #include "errors.h"
 #include "modules.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 constexpr int32_t BASE_MEDIA_ERR_OFFSET = ErrCodeOffset(SUBSYS_MULTIMEDIA, MODULE_MEDIA);
 
@@ -159,5 +159,5 @@ const int32_t ERR_RESOURCE_UNAVAILABLE = 501;                                   
 const int32_t COMMON_ERR_INVALID_PARAMETER = 401;                                // Common error，Invalid parameter
 const int32_t ERR_MEDIA_NO_EXIF_DATA = 402;                                      // no exif_data info
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // INTERFACES_INNERKITS_INCLUDE_MEDIA_ERRORS_H

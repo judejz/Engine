@@ -19,7 +19,7 @@
 #include "core/common/ace_engine.h"
 #include "ui_content_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_GetNavigationController(UIContent* uiContent, const char* navigationId)
 {
@@ -34,7 +34,7 @@ NavigationController* NavigationControllerHelper::GetNavigationController(
         return nullptr;
     }
 
-    OHOS::Ace::UIContentImpl* uiContentImpl = reinterpret_cast<OHOS::Ace::UIContentImpl*>(uiContent);
+    Keels::Ace::UIContentImpl* uiContentImpl = reinterpret_cast<Keels::Ace::UIContentImpl*>(uiContent);
     if (uiContentImpl == nullptr) {
         TAG_LOGW(AceLogTag::ACE_NAVIGATION, "uiContentImpl is null");
         return nullptr;
@@ -50,4 +50,4 @@ NavigationController* NavigationControllerHelper::GetNavigationController(
     return container->GetNavigationController(navigationId).get();
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

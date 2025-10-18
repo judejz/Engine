@@ -18,7 +18,7 @@
 #include "securec.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 namespace {
@@ -165,4 +165,4 @@ void* MemAllocator::OffsetToAddr(size_t offset) const
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

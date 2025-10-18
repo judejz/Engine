@@ -17,18 +17,18 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Matrix4 {
+namespace Keels::Matrix4 {
 
 NativeMatrix::NativeMatrix() : FFIData()
 {
     LOGI("Native NativeMatrix constructed");
 }
-} // namespace OHOS::Matrix4
+} // namespace Keels::Matrix4
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Matrix4;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Matrix4;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 int64_t FfiOHOSMatrix4Init(VectorFloat32Ptr array)

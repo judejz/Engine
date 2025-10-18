@@ -23,7 +23,7 @@
 #include <string>
 #include <securec.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 template<typename ContentType>
 class ImageHolderManager {
@@ -116,6 +116,6 @@ private:
     }
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_IMAGE_HOLDER_MANAGER_H

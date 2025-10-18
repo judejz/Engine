@@ -24,7 +24,7 @@
 #include "core/components/video/video_utils.h"
 #include "frameworks/base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class VideoController : public virtual AceType {
     DECLARE_ACE_TYPE(VideoController, AceType);
 
@@ -210,5 +210,5 @@ public:
 private:
     std::list<RefPtr<VideoController>> controllers_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_VIDEO_VIDEO_CONTROLLER_V2_H

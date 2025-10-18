@@ -26,7 +26,7 @@
 #include "pipeline/rs_node_map.h"
 #include "pipeline/rs_recording_canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -111,14 +111,14 @@ bool DoFinishDrawing(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoCreateDrawingContext(data, size);
-    OHOS::Rosen::DoCreateRenderModifier(data, size);
-    OHOS::Rosen::DoFinishDrawing(data, size);
+    Keels::Rosen::DoCreateDrawingContext(data, size);
+    Keels::Rosen::DoCreateRenderModifier(data, size);
+    Keels::Rosen::DoFinishDrawing(data, size);
     return 0;
 }

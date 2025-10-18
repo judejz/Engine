@@ -31,7 +31,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Color FRONT_COLOR = Color(0xff0000ff);
 } // namespace
@@ -273,4 +273,4 @@ HWTEST_F(ToolBarTestNg, ToolBarPatternTest008, TestSize.Level1)
     navToolbarPattern->HandleLongPressActionEnd();
     EXPECT_EQ(navToolbarPattern->dialogNode_, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

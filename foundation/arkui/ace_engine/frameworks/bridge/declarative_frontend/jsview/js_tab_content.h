@@ -26,7 +26,7 @@
 #include "frameworks/core/components_ng/pattern/tabs/tab_content_model.h"
 #include "frameworks/core/components_ng/pattern/tabs/tabs_model_ng.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSTabContent : public JSContainerBase {
 public:
@@ -77,6 +77,6 @@ private:
     static void SetOnWillHide(const JSCallbackInfo& info);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORK_JAVASCRIPT_BRIDGE_JS_VIEW_JS_TAB_CONTENT_H

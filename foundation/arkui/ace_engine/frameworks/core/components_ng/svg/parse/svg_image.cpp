@@ -21,7 +21,7 @@
 #include "bridge/common/dom/dom_type.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 SvgImage::SvgImage() : SvgNode() {}
 
@@ -189,4 +189,4 @@ bool SvgImage::ParseAndSetSpecializedAttr(const std::string& name, const std::st
     return false;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

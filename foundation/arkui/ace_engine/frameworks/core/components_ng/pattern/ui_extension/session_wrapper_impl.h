@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 #include "core/components_ng/pattern/ui_extension/ui_extension_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SessionWrapperImpl : public SessionWrapper {
     DECLARE_ACE_TYPE(SessionWrapperImpl, SessionWrapper);
 
@@ -46,18 +46,18 @@ public:
     bool NotifyFocusEventSync(bool isFocus) override;
     bool NotifyFocusStateSync(bool focusState) override;
     bool NotifyBackPressedSync() override;
-    bool NotifyPointerEventSync(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent) override;
-    bool NotifyKeyEventSync(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme) override;
-    bool NotifyKeyEventAsync(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme) override;
-    bool NotifyAxisEventSync(const std::shared_ptr<OHOS::MMI::AxisEvent>& axisEvent) override;
+    bool NotifyPointerEventSync(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent) override;
+    bool NotifyKeyEventSync(const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent, bool isPreIme) override;
+    bool NotifyKeyEventAsync(const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent, bool isPreIme) override;
+    bool NotifyAxisEventSync(const std::shared_ptr<Keels::MMI::AxisEvent>& axisEvent) override;
 
     // Asynchronous interface for event notify
     bool NotifyFocusEventAsync(bool isFocus) override;
     bool NotifyFocusStateAsync(bool focusState) override;
     bool NotifyBackPressedAsync() override;
-    bool NotifyPointerEventAsync(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent) override;
-    bool NotifyKeyEventAsync(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent) override;
-    bool NotifyAxisEventAsync(const std::shared_ptr<OHOS::MMI::AxisEvent>& axisEvent) override;
+    bool NotifyPointerEventAsync(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent) override;
+    bool NotifyKeyEventAsync(const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent) override;
+    bool NotifyAxisEventAsync(const std::shared_ptr<Keels::MMI::AxisEvent>& axisEvent) override;
 
     // The lifecycle interface
     void NotifyCreate() override;
@@ -106,10 +106,10 @@ private:
     bool isNotifyOccupiedAreaChange_ = true;
     RectF displayArea_;
     std::shared_ptr<Rosen::ILifecycleListener> lifecycleListener_;
-    std::function<void((OHOS::Rosen::WSError))> foregroundCallback_;
-    std::function<void((OHOS::Rosen::WSError))> backgroundCallback_;
-    std::function<void((OHOS::Rosen::WSError))> destructionCallback_;
+    std::function<void((Keels::Rosen::WSError))> foregroundCallback_;
+    std::function<void((Keels::Rosen::WSError))> backgroundCallback_;
+    std::function<void((Keels::Rosen::WSError))> destructionCallback_;
     std::weak_ptr<Rosen::RSTransaction> transaction_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_SESSION_WRAPPER_IMPL_H

@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSColorPickerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -230,4 +230,4 @@ HWTEST_F(RSColorPickerTest, HSVtoRGBTest, TestSize.Level1)
     hsv.h = 300;
     EXPECT_EQ(picker->HSVtoRGB(hsv), 0);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

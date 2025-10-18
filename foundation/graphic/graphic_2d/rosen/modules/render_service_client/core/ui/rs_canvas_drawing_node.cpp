@@ -24,7 +24,7 @@
 #include "transaction/rs_render_service_client.h"
 #include "transaction/rs_transaction_proxy.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSCanvasDrawingNode::RSCanvasDrawingNode(bool isRenderServiceNode, bool isTextureExportNode)
     : RSCanvasNode(isRenderServiceNode, isTextureExportNode)
@@ -132,4 +132,4 @@ bool RSCanvasDrawingNode::GetPixelmap(std::shared_ptr<Media::PixelMap> pixelmap,
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

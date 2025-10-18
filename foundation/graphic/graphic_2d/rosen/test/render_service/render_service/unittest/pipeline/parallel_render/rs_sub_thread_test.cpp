@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RsSubThreadTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -412,4 +412,4 @@ HWTEST_F(RsSubThreadTest, ReleaseCacheSurfaceOnly001, TestSize.Level1)
     curThread->ReleaseCacheSurfaceOnly(nodeDrawable);
     EXPECT_TRUE(nodeDrawable->GetRenderParams());
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

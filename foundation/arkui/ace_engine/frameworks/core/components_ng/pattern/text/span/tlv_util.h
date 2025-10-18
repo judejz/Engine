@@ -29,7 +29,7 @@
 #include "core/components_ng/pattern/text/span_node.h"
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr Dimension ILLEGAL_DIMENSION_VALUE = Dimension(-100.0);
 
@@ -241,5 +241,5 @@ public:
     static void WriteLeadingMargin(std::vector<uint8_t>& buff, NG::LeadingMargin& value);
     static NG::LeadingMargin ReadLeadingMargin(std::vector<uint8_t>& buff, int32_t& cursor);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_SPAN_TLV_UTIL_H

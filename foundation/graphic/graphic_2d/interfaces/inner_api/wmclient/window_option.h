@@ -21,7 +21,7 @@
 
 #include "window_manager_type.h"
 
-namespace OHOS {
+namespace Keels {
 class WindowOption : public RefBase {
 public:
     static sptr<WindowOption> Get();
@@ -49,6 +49,6 @@ public:
     virtual bool IsSettingWidth() const = 0;
     virtual bool IsSettingHeight() const = 0;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WMCLIENT_WINDOW_OPTION_H

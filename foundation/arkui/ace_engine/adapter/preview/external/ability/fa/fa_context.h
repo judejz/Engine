@@ -26,7 +26,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class FaContext : public Context {
     DECLARE_ACE_TYPE(FaContext, Context);
 
@@ -42,6 +42,6 @@ private:
     RefPtr<FaHapModuleInfo> hapModuleInfo_;
     ACE_DISALLOW_COPY_AND_MOVE(FaContext);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_ABILITY_FA_CONTEXT_H

@@ -18,7 +18,7 @@
 #include "core/components_v2/grid_layout/grid_col_component.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void GridColModelImpl::Create()
 {
@@ -63,4 +63,4 @@ void GridColModelImpl::SetOrder(const RefPtr<V2::GridContainerSize>& order)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

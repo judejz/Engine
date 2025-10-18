@@ -18,7 +18,7 @@
 
 #include <cinttypes>
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 enum class OutputStreamType : int32_t {
     UNKNOWN = 0,
@@ -55,6 +55,6 @@ public:
     }
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OUTPUT_DATA_STREAM_H

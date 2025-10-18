@@ -25,7 +25,7 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSSpringAnimation::RSSpringAnimation(
     std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& byValue)
@@ -140,4 +140,4 @@ void RSSpringAnimation::SetInitialVelocity(const std::shared_ptr<RSPropertyBase>
     initialVelocity_ = velocity;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

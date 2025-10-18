@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const PanDirection DRAG_DIRECTION = { PanDirection::LEFT };
 constexpr int32_t FINGERS_NUMBER = 2;
@@ -1801,4 +1801,4 @@ HWTEST_F(FrameNodeTestNg, GetPreviewOptionFromModifier014, TestSize.Level1)
     dragPreviewOption = frameNode->GetDragPreviewOption();
     EXPECT_EQ(dragPreviewOption.options.opacity, 0.95f);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

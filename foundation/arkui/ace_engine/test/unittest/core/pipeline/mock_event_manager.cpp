@@ -18,7 +18,7 @@
 #include "core/common/event_manager.h"
 #include "core/components_ng/event/response_ctrl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void EventManager::TouchTest(const TouchEvent& touchPoint, const RefPtr<RenderNode>& renderNode,
     const TouchRestrict& touchRestrict, const Offset& offset, float viewScale, bool needAppend)
 {}
@@ -159,4 +159,4 @@ EventManager::EventManager() {}
 void EventManager::DumpEvent() const {}
 
 void AddGestureSnapshot(int32_t finger, int32_t depth, const RefPtr<TouchEventTarget>& target) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

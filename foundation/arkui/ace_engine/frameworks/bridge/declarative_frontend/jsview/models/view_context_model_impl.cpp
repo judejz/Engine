@@ -17,7 +17,7 @@
 
 #include "bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void ViewContextModelImpl::closeAnimation(const AnimationOption& option, bool needFlush)
 {
     ViewStackProcessor::GetInstance()->SetImplicitAnimationOption(option);
@@ -27,4 +27,4 @@ void ViewContextModelImpl::openAnimation(const AnimationOption& option)
 {
     ViewStackProcessor::GetInstance()->SetImplicitAnimationOption(option);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

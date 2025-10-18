@@ -21,7 +21,7 @@
 #include "core/components_ng/event/click_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<ActionSheetModel> ActionSheetModel::instance_ = nullptr;
 std::mutex ActionSheetModel::mutex_;
 
@@ -43,9 +43,9 @@ ActionSheetModel* ActionSheetModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ActionSheetModelNG::ShowActionSheet(const DialogProperties& arg)
 {
     auto container = Container::Current();
@@ -100,4 +100,4 @@ void ActionSheetModelNG::SetConfirm(
 {
     buttonInfo.action = AceType::MakeRefPtr<NG::ClickEvent>(std::move(gestureEvent));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

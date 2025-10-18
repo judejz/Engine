@@ -29,7 +29,7 @@
 #include "core/components_ng/pattern/grid/irregular/grid_layout_utils.h"
 #include "core/components_ng/pattern/text_field/text_field_manager.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1992,4 +1992,4 @@ HWTEST_F(GridLayoutTestNg, GridItemDisableEventTest002, TestSize.Level1)
     EXPECT_EQ(mockRenderContext->opacityMultiplier_, 0.4f);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

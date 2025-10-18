@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 Platform::JniEnvironment::JniEnvironment() {}
 
@@ -226,4 +226,4 @@ HWTEST_F(ImageProviderTest, WrongImageData001, TestSize.Level1)
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

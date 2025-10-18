@@ -34,7 +34,7 @@
 
 #include "image/gpu_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class MemoryHandler;
 class RsVulkanInterface {
@@ -364,6 +364,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

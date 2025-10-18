@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/indexer/indexer_paint_property.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class IndexerCollapsingMode {
     INVALID,
     NONE, // all array should be displayed
@@ -229,6 +229,6 @@ private:
     CancelableCallback<void()> delayTask_;
     CancelableCallback<void()> delayCollapseTask_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LIST_LIST_PATTERN_H

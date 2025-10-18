@@ -20,7 +20,7 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSStepsInterpolator::RSStepsInterpolator(int32_t steps, StepsCurvePosition position)
     : steps_(steps <= 0 ? 1 : steps), position_(position)
@@ -78,4 +78,4 @@ float RSStepsInterpolator::InterpolateImpl(float fraction) const
     return static_cast<float>(currentStep) / steps_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

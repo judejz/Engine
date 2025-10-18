@@ -20,7 +20,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/rating/rating_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<RatingModel> RatingModel::instance_ = nullptr;
 std::mutex RatingModel::mutex_;
@@ -44,9 +44,9 @@ RatingModel* RatingModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr double RATING_SCORE_DEFAULT = 0;
 constexpr int32_t STARS_DEFAULT = 5;
@@ -214,4 +214,4 @@ void JSRating::JSBind(BindingTarget globalObj)
     JSClass<JSRating>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
     JSClass<JSRating>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

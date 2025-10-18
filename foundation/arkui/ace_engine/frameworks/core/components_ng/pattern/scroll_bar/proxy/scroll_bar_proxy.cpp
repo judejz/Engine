@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/scroll/scroll_pattern.h"
 #include "core/components_ng/pattern/scroll_bar/scroll_bar_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t SCROLL_FROM_BAR = 6; // Source type of scroll.
 
@@ -260,4 +260,4 @@ void ScrollBarProxy::SetScrollEnabled(bool scrollEnabled, const WeakPtr<Scrollab
         scrollBar->SetScrollEnabled(scrollEnabled);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

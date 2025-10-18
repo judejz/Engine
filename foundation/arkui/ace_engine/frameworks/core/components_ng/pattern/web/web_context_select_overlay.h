@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/text/base_text_select_overlay.h"
 #include "core/components_ng/pattern/text/text_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class WebContextSelectOverlay : public BaseTextSelectOverlay {
     DECLARE_ACE_TYPE(WebContextSelectOverlay, BaseTextSelectOverlay);
@@ -63,6 +63,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(WebContextSelectOverlay);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WEB_WEB_CONTEXT_SELECT_OVERLAY_H

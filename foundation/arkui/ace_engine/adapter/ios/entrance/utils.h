@@ -22,11 +22,11 @@
 #include "base/geometry/rect.h"
 #include "core/components_ng/property/safe_area_insets.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class AvoidArea;
 }
-namespace OHOS::Ace {
-NG::SafeAreaInsets ConvertAvoidArea(const OHOS::Rosen::AvoidArea& avoidArea);
-} // namespace OHOS::Ace
+namespace Keels::Ace {
+NG::SafeAreaInsets ConvertAvoidArea(const Keels::Rosen::AvoidArea& avoidArea);
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_ENTRANCE_UTILS_H

@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/gauge/gauge_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSGauge : public JSViewAbstract {
 public:
     static void JSBind(BindingTarget globalObj);
@@ -38,10 +38,10 @@ public:
 private:
     static void SetGradientColors(const JSCallbackInfo& info);
     static void ConvertGradientColor(const JsiRef<JsiValue>& itemParam,
-        std::vector<OHOS::Ace::NG::ColorStopArray>& colors, OHOS::Ace::NG::GaugeType& type);
+        std::vector<Keels::Ace::NG::ColorStopArray>& colors, Keels::Ace::NG::GaugeType& type);
     static void ConvertResourceColor(
-        const JsiRef<JsiValue>& itemParam, std::vector<OHOS::Ace::NG::ColorStopArray>& colors);
+        const JsiRef<JsiValue>& itemParam, std::vector<Keels::Ace::NG::ColorStopArray>& colors);
     static void SortColorStopOffset(std::vector<NG::ColorStopArray>& colors);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_GAUGE_H

@@ -21,7 +21,7 @@
 
 #include "render_context_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderContextOhosRaster : public RenderContextBase {
 public:
@@ -33,5 +33,5 @@ public:
     void SwapBuffers(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

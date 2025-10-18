@@ -24,7 +24,7 @@
 #include "base/utils/utils.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const char PA_MANIFEST_JSON[] = "manifest.json";
 } // namespace
@@ -78,7 +78,7 @@ void PaBackend::UpdateState(Backend::State state)
     }
 }
 
-void PaBackend::OnCommand(const OHOS::AAFwk::Want& want, int startId)
+void PaBackend::OnCommand(const Keels::AAFwk::Want& want, int startId)
 {
     CHECK_NULL_VOID(jsBackendEngine_);
     jsBackendEngine_->PostTask(
@@ -97,7 +97,7 @@ void PaBackend::SetAssetManager(const RefPtr<AssetManager>& assetManager)
     jsBackendEngine_->SetAssetManager(assetManager);
 }
 
-int32_t PaBackend::Insert(const Uri& uri, const OHOS::NativeRdb::ValuesBucket& value)
+int32_t PaBackend::Insert(const Uri& uri, const Keels::NativeRdb::ValuesBucket& value)
 {
     int32_t ret = 0;
     CallingInfo callingInfo;
@@ -132,10 +132,10 @@ std::shared_ptr<AppExecFwk::PacMap> PaBackend::Call(
     return ret;
 }
 
-std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> PaBackend::Query(
-    const Uri& uri, const std::vector<std::string>& columns, const OHOS::NativeRdb::DataAbilityPredicates& predicates)
+std::shared_ptr<Keels::NativeRdb::AbsSharedResultSet> PaBackend::Query(
+    const Uri& uri, const std::vector<std::string>& columns, const Keels::NativeRdb::DataAbilityPredicates& predicates)
 {
-    std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> ret = nullptr;
+    std::shared_ptr<Keels::NativeRdb::AbsSharedResultSet> ret = nullptr;
     CallingInfo callingInfo;
     NAPI_RemoteObject_getCallingInfo(callingInfo);
     CHECK_NULL_RETURN(jsBackendEngine_, ret);
@@ -150,8 +150,8 @@ std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> PaBackend::Query(
     return ret;
 }
 
-int32_t PaBackend::Update(const Uri& uri, const OHOS::NativeRdb::ValuesBucket& value,
-    const OHOS::NativeRdb::DataAbilityPredicates& predicates)
+int32_t PaBackend::Update(const Uri& uri, const Keels::NativeRdb::ValuesBucket& value,
+    const Keels::NativeRdb::DataAbilityPredicates& predicates)
 {
     int32_t ret = 0;
     CallingInfo callingInfo;
@@ -168,7 +168,7 @@ int32_t PaBackend::Update(const Uri& uri, const OHOS::NativeRdb::ValuesBucket& v
     return ret;
 }
 
-int32_t PaBackend::Delete(const Uri& uri, const OHOS::NativeRdb::DataAbilityPredicates& predicates)
+int32_t PaBackend::Delete(const Uri& uri, const Keels::NativeRdb::DataAbilityPredicates& predicates)
 {
     int32_t ret = 0;
     CallingInfo callingInfo;
@@ -185,7 +185,7 @@ int32_t PaBackend::Delete(const Uri& uri, const OHOS::NativeRdb::DataAbilityPred
     return ret;
 }
 
-int32_t PaBackend::BatchInsert(const Uri& uri, const std::vector<OHOS::NativeRdb::ValuesBucket>& values)
+int32_t PaBackend::BatchInsert(const Uri& uri, const std::vector<Keels::NativeRdb::ValuesBucket>& values)
 {
     int32_t ret = 0;
     CallingInfo callingInfo;
@@ -320,7 +320,7 @@ void PaBackend::ParseManifest()
     });
 }
 
-void PaBackend::LoadPa(const std::string& url, const OHOS::AAFwk::Want& want)
+void PaBackend::LoadPa(const std::string& url, const Keels::AAFwk::Want& want)
 {
     CHECK_NULL_VOID(jsBackendEngine_);
 
@@ -353,7 +353,7 @@ void PaBackend::LoadPa(const std::string& url, const OHOS::AAFwk::Want& want)
     }
 }
 
-void PaBackend::RunPa(const std::string& url, const OHOS::AAFwk::Want& want)
+void PaBackend::RunPa(const std::string& url, const Keels::AAFwk::Want& want)
 {
     ACE_SCOPED_TRACE("PaBackend::RunPa");
     ParseManifest();
@@ -361,7 +361,7 @@ void PaBackend::RunPa(const std::string& url, const OHOS::AAFwk::Want& want)
     LoadPa(url, want);
 }
 
-void PaBackend::OnCreate(const OHOS::AAFwk::Want& want)
+void PaBackend::OnCreate(const Keels::AAFwk::Want& want)
 {
     CHECK_NULL_VOID(jsBackendEngine_);
     jsBackendEngine_->PostSyncTask(
@@ -433,7 +433,7 @@ void PaBackend::OnVisibilityChanged(const std::map<int64_t, int32_t>& formEvents
         "ArkUIPaBackendOnVisibilityChanged");
 }
 
-int32_t PaBackend::OnAcquireFormState(const OHOS::AAFwk::Want& want)
+int32_t PaBackend::OnAcquireFormState(const Keels::AAFwk::Want& want)
 {
     auto ret = (int32_t)AppExecFwk::FormState::UNKNOWN;
     CHECK_NULL_RETURN(jsBackendEngine_, ret);
@@ -448,7 +448,7 @@ int32_t PaBackend::OnAcquireFormState(const OHOS::AAFwk::Want& want)
     return ret;
 }
 
-sptr<IRemoteObject> PaBackend::OnConnect(const OHOS::AAFwk::Want& want)
+sptr<IRemoteObject> PaBackend::OnConnect(const Keels::AAFwk::Want& want)
 {
     sptr<IRemoteObject> ret = nullptr;
     CHECK_NULL_RETURN(jsBackendEngine_, ret);
@@ -463,7 +463,7 @@ sptr<IRemoteObject> PaBackend::OnConnect(const OHOS::AAFwk::Want& want)
     return ret;
 }
 
-void PaBackend::OnDisConnect(const OHOS::AAFwk::Want& want)
+void PaBackend::OnDisConnect(const Keels::AAFwk::Want& want)
 {
     CHECK_NULL_VOID(jsBackendEngine_);
     jsBackendEngine_->PostTask(
@@ -475,7 +475,7 @@ void PaBackend::OnDisConnect(const OHOS::AAFwk::Want& want)
         "ArkUIPaBackendDisconnectService");
 }
 
-bool PaBackend::OnShare(int64_t formId, OHOS::AAFwk::WantParams& wantParams)
+bool PaBackend::OnShare(int64_t formId, Keels::AAFwk::WantParams& wantParams)
 {
     bool result = false;
     CHECK_NULL_RETURN(jsBackendEngine_, result);
@@ -489,4 +489,4 @@ bool PaBackend::OnShare(int64_t formId, OHOS::AAFwk::WantParams& wantParams)
         "ArkUIPaBackendOnShare");
     return result;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

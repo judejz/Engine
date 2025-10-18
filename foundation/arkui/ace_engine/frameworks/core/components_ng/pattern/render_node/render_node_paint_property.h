@@ -20,7 +20,7 @@
 #include "core/components_ng/render/paint_property.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RenderNodePaintProperty : public PaintProperty {
     DECLARE_ACE_TYPE(RenderNodePaintProperty, PaintProperty)
 private:
@@ -42,6 +42,6 @@ public:
 
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RenderNodeFlag, int32_t, PROPERTY_UPDATE_RENDER);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

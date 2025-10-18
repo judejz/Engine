@@ -20,7 +20,7 @@
 #include "bundle_user_info.h"
 #include "nlohmann/json.hpp"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 
 /*
@@ -52,5 +52,5 @@ void from_json(const nlohmann::json& jsonObject, RequestPermission& requestPermi
 void to_json(nlohmann::json& jsonObject, const Resource& resource);
 void from_json(const nlohmann::json& jsonObject, Resource& resource);
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_INTERFACES_INNERKITS_APPEXECFWK_BASE_INCLUDE_JSON_SERIALIZER_H

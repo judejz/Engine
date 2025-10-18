@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class PolylinePatternTestNg : public BasePolygonPatternTestNg {
 public:
@@ -110,4 +110,4 @@ HWTEST_F(PolylinePatternTestNg, PolylinePaintProperty002, TestSize.Level1)
     CheckPolylinePoints(false);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -22,7 +22,7 @@
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 #include "frameworks/core/components_ng/pattern/flex/flex_model_ng.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 constexpr int32_t REVERSE_OFFSET_ZOOM = 2;
 void JSFlexImpl::Create(const JSCallbackInfo& info)
@@ -251,4 +251,4 @@ void JSFlexImpl::JSBind(BindingTarget globalObj)
     JSClass<JSFlexImpl>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

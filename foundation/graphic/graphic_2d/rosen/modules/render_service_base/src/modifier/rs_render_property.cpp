@@ -19,7 +19,7 @@
 #include "platform/common/rs_log.h"
 #include "rs_profiler.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 void RSRenderPropertyBase::OnChange() const
@@ -625,4 +625,4 @@ template class RSRenderAnimatableProperty<std::shared_ptr<RSFilter>>;
 template class RSRenderAnimatableProperty<Vector4<Color>>;
 template class RSRenderAnimatableProperty<RRect>;
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

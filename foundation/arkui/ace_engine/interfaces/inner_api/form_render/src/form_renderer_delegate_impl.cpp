@@ -17,10 +17,10 @@
 #include "errors.h"
 #include "form_renderer_hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 int32_t FormRendererDelegateImpl::OnSurfaceCreate(const std::shared_ptr<Rosen::RSSurfaceNode>& surfaceNode,
-    const OHOS::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want)
+    const Keels::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want)
 {
     HILOG_DEBUG("%{public}s called.", __func__);
     if (!surfaceNode) {
@@ -110,7 +110,7 @@ int32_t FormRendererDelegateImpl::OnGetRectRelativeToWindow(int32_t& top, int32_
 }
 
 void FormRendererDelegateImpl::SetSurfaceCreateEventHandler(
-    std::function<void(const std::shared_ptr<Rosen::RSSurfaceNode>&, const OHOS::AppExecFwk::FormJsInfo&,
+    std::function<void(const std::shared_ptr<Rosen::RSSurfaceNode>&, const Keels::AppExecFwk::FormJsInfo&,
         const AAFwk::Want&)>&& listener)
 {
     surfaceCreateEventHandler_ = std::move(listener);
@@ -149,4 +149,4 @@ void FormRendererDelegateImpl::SetGetRectRelativeToWindowHandler(std::function<v
     getRectRelativeToWindowHandler_ = std::move(listener);
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

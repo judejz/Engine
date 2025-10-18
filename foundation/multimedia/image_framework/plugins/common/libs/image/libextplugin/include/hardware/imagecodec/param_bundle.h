@@ -22,7 +22,7 @@
 #include <memory>
 #include <mutex>
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 class ParamBundle;
 using ParamSP = std::shared_ptr<ParamBundle>;
 
@@ -59,5 +59,5 @@ private:
     mutable std::mutex m_mtx;
     std::unordered_map<std::string, std::any> m_items;
 };
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin
 #endif // IMAGE_CODEC_PARAM_BUNDLE_H

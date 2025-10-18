@@ -35,7 +35,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t SHEET_DETENTS_TWO = 2;
 constexpr int32_t SHEET_DETENTS_THREE = 3;
@@ -1360,4 +1360,4 @@ HWTEST_F(SheetCoverageTestNg, DismissTransition001, TestSize.Level1)
     sheetPattern->DismissTransition(false, 1);
     SheetCoverageTestNg::TearDownTestCase();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

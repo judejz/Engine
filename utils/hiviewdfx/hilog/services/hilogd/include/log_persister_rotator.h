@@ -23,7 +23,7 @@
 
 #include "log_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 #define FILE_PATH_MAX_LEN 100
 static constexpr const char* AUXILLARY_PERSISTER_PREFIX = "persisterInfo_";
@@ -78,5 +78,5 @@ private:
     bool m_needRotate = false;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif

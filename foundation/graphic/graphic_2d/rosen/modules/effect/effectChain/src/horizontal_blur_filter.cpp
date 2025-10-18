@@ -15,7 +15,7 @@
 
 #include "horizontal_blur_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 HorizontalBlurFilter::HorizontalBlurFilter()
 {
@@ -96,4 +96,4 @@ std::string HorizontalBlurFilter::GetFragmentShader()
     )SHADER";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -20,7 +20,7 @@
 #include "core/components/badge/badge_component.h"
 #include "core/components_ng/pattern/badge/badge_data.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSBadge : public JSContainerBase {
 public:
     static void Create(const JSCallbackInfo& info);
@@ -29,6 +29,6 @@ public:
 private:
     static BadgeParameters CreateBadgeParameters(const JSCallbackInfo& info);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_BADGE_H

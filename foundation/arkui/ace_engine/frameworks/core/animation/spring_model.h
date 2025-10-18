@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class SpringModelType {
     CRITICAL_DAMPED, // critical damped calculation model
@@ -152,6 +152,6 @@ private:
     double c2_ = 0.0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SPRING_MODEL_H

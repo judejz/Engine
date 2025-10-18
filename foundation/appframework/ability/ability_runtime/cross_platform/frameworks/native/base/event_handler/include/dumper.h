@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class Dumper {
 public:
@@ -37,5 +37,5 @@ public:
     virtual std::string GetTag() = 0;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // BASE_EVENTHANDLER_INTERFACES_INNER_API_DUMPER_H

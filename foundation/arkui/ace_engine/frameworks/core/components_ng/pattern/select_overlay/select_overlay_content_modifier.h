@@ -29,7 +29,7 @@
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct HandleDrawInfo {
     OffsetF startPoint;
@@ -255,6 +255,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayContentModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SELECT_OVERLAY_CONTENT_MODIFIER_H

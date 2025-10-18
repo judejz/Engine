@@ -15,7 +15,7 @@
 #define LOG_TAG "UnifiedRecord"
 #include "unified_record.h"
 
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 UnifiedRecord::UnifiedRecord()
 {
@@ -73,4 +73,4 @@ ValueType UnifiedRecord::GetOriginValue()
     return value_;
 }
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels

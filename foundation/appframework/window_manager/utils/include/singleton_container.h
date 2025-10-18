@@ -23,7 +23,7 @@
 #include <string>
 
 #include "wm_single_instance.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SingletonContainer {
     WM_DECLARE_SINGLE_INSTANCE_BASE(SingletonContainer);
@@ -78,5 +78,5 @@ private:
     bool destroyed_ { false };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_WM_INCLUDE_SINGLETON_CONTAINER_H

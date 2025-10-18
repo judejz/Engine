@@ -19,8 +19,8 @@
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
 #include "core/components_ng/pattern/view_context/view_context_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT ViewContextModelNG : public OHOS::Ace::ViewContextModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT ViewContextModelNG : public Keels::Ace::ViewContextModel {
 public:
     void closeAnimation(const AnimationOption& option, bool needFlush) override;
     void openAnimation(const AnimationOption& option) override;
@@ -35,5 +35,5 @@ public:
         bool isPartialUpdate, int32_t currentInstanceId) override;
     int32_t CloseBindSheet(const RefPtr<NG::FrameNode>& sheetContentNode, int32_t currentInstanceId) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FORM_FORM_MODEL_NG_H

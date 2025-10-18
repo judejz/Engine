@@ -22,7 +22,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/models/navigator_model_impl.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<NavigatorModel> NavigatorModel::instance_ = nullptr;
 std::mutex NavigatorModel::mutex_;
@@ -46,9 +46,9 @@ NavigatorModel* NavigatorModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSNavigator::Create(const JSCallbackInfo& info)
 {
@@ -171,4 +171,4 @@ void JSNavigator::JsSize(const JSCallbackInfo& info)
     JsHeight(sizeObj->GetProperty("height"));
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -17,7 +17,7 @@
 
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMToggle::DOMToggle(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -214,4 +214,4 @@ void DOMToggle::PrepareDisabledStyle()
     colorChanged_ = true;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

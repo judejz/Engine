@@ -23,7 +23,7 @@
 #include "frameworks/core/components/text_field/text_field_controller.h"
 #include "frameworks/core/components/text_field/textfield_theme.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSTextArea : public JSViewAbstract {
 public:
@@ -43,5 +43,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(JSTextAreaController);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_TEXTAREA_H

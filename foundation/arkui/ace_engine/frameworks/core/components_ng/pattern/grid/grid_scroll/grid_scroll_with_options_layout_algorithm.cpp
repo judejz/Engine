@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/grid/grid_item_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 void UpdateGridItemRowAndColumnInfo(const RefPtr<LayoutWrapper>& itemLayoutWrapper, GridItemIndexInfo irregualItemInfo)
 {
@@ -278,4 +278,4 @@ void GridScrollWithOptionsLayoutAlgorithm::SkipIrregularLines(LayoutWrapper* lay
 
     gridLayoutInfo_.SkipStartIndexByOffset(options, mainGap_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

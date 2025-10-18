@@ -17,7 +17,7 @@
 
 #include "impl_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 ResourceHolder::ResourceHolder() : impl_(ImplFactory::CreateResourceHolderImpl()) {}
@@ -38,4 +38,4 @@ bool ResourceHolder::IsEmpty()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

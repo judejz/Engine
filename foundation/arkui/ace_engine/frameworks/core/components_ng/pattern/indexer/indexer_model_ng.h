@@ -19,8 +19,8 @@
 #include "core/components/common/properties/decoration.h"
 #include "core/components_ng/pattern/indexer/indexer_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT IndexerModelNG : public OHOS::Ace::IndexerModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT IndexerModelNG : public Keels::Ace::IndexerModel {
 public:
     void Create(std::vector<std::string>& indexerArray, int32_t selectedVal) override;
     void SetSelectedColor(const std::optional<Color>& color) override;
@@ -30,11 +30,11 @@ public:
     void SetPopupBackground(const std::optional<Color>& color) override;
     void SetUsingPopup(bool state) override;
     void SetSelectedFont(std::optional<Dimension>& fontSize, std::optional<FontWeight>& fontWeight,
-        std::optional<std::vector<std::string>>& fontFamily, std::optional<OHOS::Ace::FontStyle>& fontStyle) override;
+        std::optional<std::vector<std::string>>& fontFamily, std::optional<Keels::Ace::FontStyle>& fontStyle) override;
     void SetPopupFont(std::optional<Dimension>& fontSize, std::optional<FontWeight>& fontWeight,
-        std::optional<std::vector<std::string>>& fontFamily, std::optional<OHOS::Ace::FontStyle>& fontStyle) override;
+        std::optional<std::vector<std::string>>& fontFamily, std::optional<Keels::Ace::FontStyle>& fontStyle) override;
     void SetFont(std::optional<Dimension>& fontSize, std::optional<FontWeight>& fontWeight,
-        std::optional<std::vector<std::string>>& fontFamily, std::optional<OHOS::Ace::FontStyle>& fontStyle) override;
+        std::optional<std::vector<std::string>>& fontFamily, std::optional<Keels::Ace::FontStyle>& fontStyle) override;
     void SetItemSize(const Dimension& value) override;
     void SetPopupHorizontalSpace(const Dimension& value) override;
     void SetAlignStyle(int32_t value) override;
@@ -69,12 +69,12 @@ public:
     static void SetFontWeight(FrameNode* frameNode, const FontWeight weight);
     static void SetSelectedFont(FrameNode* frameNode, std::optional<Dimension>& fontSize,
         std::optional<FontWeight>& fontWeight, std::optional<std::vector<std::string>>& fontFamily,
-        std::optional<OHOS::Ace::FontStyle>& fontStyle);
+        std::optional<Keels::Ace::FontStyle>& fontStyle);
     static void SetPopupFont(FrameNode* frameNode, std::optional<Dimension>& fontSize,
         std::optional<FontWeight>& fontWeight, std::optional<std::vector<std::string>>& fontFamily,
-        std::optional<OHOS::Ace::FontStyle>& fontStyle);
+        std::optional<Keels::Ace::FontStyle>& fontStyle);
     static void SetFont(FrameNode* frameNode, std::optional<Dimension>& fontSize, std::optional<FontWeight>& fontWeight,
-        std::optional<std::vector<std::string>>& fontFamily, std::optional<OHOS::Ace::FontStyle>& fontStyle);
+        std::optional<std::vector<std::string>>& fontFamily, std::optional<Keels::Ace::FontStyle>& fontStyle);
     static void SetPopupUnselectedColor(FrameNode* frameNode, const std::optional<Color>& color);
     static void SetPopupItemBackground(FrameNode* frameNode, const std::optional<Color>& color);
     static void SetColor(FrameNode* frameNode, const std::optional<Color>& color);
@@ -105,5 +105,5 @@ public:
     static void SetChangeEvent(FrameNode* frameNode, std::function<void(const int32_t selected)>&& changeEvent);
     static void SetCreatChangeEvent(FrameNode* frameNode, std::function<void(const int32_t selected)>&& changeEvent);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_INDEXER_INDEXER_MODEL_NG_H

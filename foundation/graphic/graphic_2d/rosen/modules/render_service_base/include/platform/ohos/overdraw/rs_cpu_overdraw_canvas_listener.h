@@ -24,7 +24,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSCPUOverdrawCanvasListener : public RSCanvasListener {
 public:
@@ -85,6 +85,6 @@ private:
     std::map<int, Drawing::Region> regions_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_OVERDRAW_RS_CPU_OVERDRAW_CANVAS_LISTENER_H

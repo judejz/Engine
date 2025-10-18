@@ -24,7 +24,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/side_bar/side_bar_container_event_hub.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class WidthType : uint32_t {
     SIDEBAR_WIDTH = 0,
     MIN_SIDEBAR_WIDTH,
@@ -71,6 +71,6 @@ private:
 
     virtual void MarkNeedInitRealSideBarWidth();
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SIDE_BAR_CONTAINER_MODEL_H

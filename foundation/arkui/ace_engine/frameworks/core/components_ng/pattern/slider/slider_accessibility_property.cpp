@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/slider/slider_paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string SliderAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -52,4 +52,4 @@ void SliderAccessibilityProperty::SetSpecificSupportAction()
         AddSupportAction(AceAction::ACTION_SCROLL_BACKWARD);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

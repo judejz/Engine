@@ -16,7 +16,7 @@
 #define RENDER_SERVICE_BASE_ADAPTER_RS_TRACE_ANDROID_H
 
 #include <string>
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 void RosenTraceBegin(const char* name);
@@ -24,6 +24,6 @@ void RosenTraceBegin(std::string name);
 void RosenTraceEnd();
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_ADAPTER_RS_TRACE_ANDROID_H

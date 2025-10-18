@@ -20,7 +20,7 @@
 #include "json_util.h"
 #include "nlohmann/json.hpp"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace {
 const std::string HAP_MODULE_INFO_NAME = "name";
@@ -209,4 +209,4 @@ void from_json(const nlohmann::json& jsonObject, HapModuleInfo& hapModuleInfo)
     }
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

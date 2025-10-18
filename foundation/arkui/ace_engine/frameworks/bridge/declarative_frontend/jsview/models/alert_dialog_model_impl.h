@@ -18,13 +18,13 @@
 
 #include "core/components_ng/pattern/dialog/alert_dialog_model.h"
 
-namespace OHOS::Ace::Framework {
-class AlertDialogModelImpl : public OHOS::Ace::AlertDialogModel {
+namespace Keels::Ace::Framework {
+class AlertDialogModelImpl : public Keels::Ace::AlertDialogModel {
 public:
     void SetParseButtonObj(std::function<void()>&& eventFuncImpl, ButtonInfo& buttonInfo, DialogProperties& arg,
         const std::string& property) override;
     void SetOnCancel(std::function<void()>&& eventFunc, DialogProperties& arg) override;
     void SetShowDialog(const DialogProperties& arg) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_ALERT_DIALOG_MODEL_IMPI_H

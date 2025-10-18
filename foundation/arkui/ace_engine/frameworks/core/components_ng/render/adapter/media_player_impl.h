@@ -22,7 +22,7 @@
 #include "core/components_ng/render/media_player.h"
 #include "core/components_ng/render/render_surface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MediaPlayerImpl : public MediaPlayer, public ExtSurfaceCallbackInterface {
     DECLARE_ACE_TYPE(MediaPlayerImpl, NG::MediaPlayer)
 public:
@@ -49,7 +49,7 @@ public:
     int32_t Play() override;
     int32_t Pause() override;
     int32_t Stop() override;
-    int32_t Seek(int32_t mSeconds, OHOS::Ace::SeekMode mode) override;
+    int32_t Seek(int32_t mSeconds, Keels::Ace::SeekMode mode) override;
     int32_t FullScreenChange(bool isFullScreen) override;
 
     void ProcessSurfaceCreate() override;
@@ -72,6 +72,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(MediaPlayerImpl);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_MEDIA_PLAYER_IMPL_H

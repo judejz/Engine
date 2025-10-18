@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/text_clock/text_clock_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string TextClockAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -28,4 +28,4 @@ std::string TextClockAccessibilityProperty::GetText() const
     CHECK_NULL_RETURN(textLayoutProperty, "");
     return textLayoutProperty->GetContentValue("");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

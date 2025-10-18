@@ -28,7 +28,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSImplicitAnimatorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -214,4 +214,4 @@ HWTEST_F(RSImplicitAnimatorTest, ExecuteWithoutAnimationTest, Level1)
     rsImplicitAnimator.ExecuteWithoutAnimation(nullptr);
     ASSERT_NE(res, 0);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

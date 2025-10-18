@@ -22,7 +22,7 @@
 #include "dumper.h"
 #include "logger.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class EventInnerRunner;
 
@@ -218,6 +218,6 @@ private:
 };
 } // namespace AppExecFwk
 namespace EventHandling = AppExecFwk;
-} // namespace OHOS
+} // namespace Keels
 
 #endif // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_RUNNER_H

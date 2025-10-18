@@ -32,7 +32,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PixelYuvExtUtils"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 static const uint8_t NUM_2 = 2;
@@ -448,4 +448,4 @@ bool PixelYuvExtUtils::Mirror(uint8_t* src, uint8_t* dst, Size& size, PixelForma
     return true;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

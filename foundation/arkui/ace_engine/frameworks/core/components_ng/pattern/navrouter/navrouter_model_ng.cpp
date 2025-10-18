@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/navrouter/navrouter_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void NavRouterModelNG::Create()
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -66,4 +66,4 @@ void NavRouterModelNG::SetNavRouteMode(FrameNode* frameNode, int32_t mode)
     CHECK_NULL_VOID(navRouterPattern);
     navRouterPattern->SetNavRouteMode(static_cast<NG::NavRouteMode>(mode));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

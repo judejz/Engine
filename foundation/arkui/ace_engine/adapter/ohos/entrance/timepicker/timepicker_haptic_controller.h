@@ -30,7 +30,7 @@
 #include "audio_group_manager.h"
 #include "audio_system_manager.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class TimePickerHapticController : public ITimepickerAudioHaptic {
 public:
@@ -73,6 +73,6 @@ private:
     std::shared_ptr<AudioStandard::AudioGroupManager> audioGroupMngr_ = nullptr;
     ACE_DISALLOW_COPY_AND_MOVE(TimePickerHapticController);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_ENGINE_ADAPTER_OHOS_TIMEPICKER_AUDIO_HAPTIC_CONTROLLER_H

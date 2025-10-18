@@ -20,7 +20,7 @@
 #include "platform/common/rs_log.h"
 #include "transaction/rs_marshalling_helper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 static constexpr int MAX_KEYFRAME_SIZE_NUMBER = 100000;
@@ -239,4 +239,4 @@ void RSRenderKeyframeAnimation::InitValueEstimator()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -17,7 +17,7 @@
 #include "base/utils/string_utils.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/waterflow/water_flow_item_layout_property.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string UNIT_AUTO = "auto";
 }
@@ -177,4 +177,4 @@ void WaterFlowLayoutUtils::UpdateItemIdealSize(const RefPtr<LayoutWrapper>& item
     props->UpdateUserDefinedIdealSize(axis == Axis::VERTICAL ? CalcSize(crossSize, CalcLength(userHeight))
                                                              : CalcSize(CalcLength(userHeight), crossSize));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -17,7 +17,7 @@
 
 #include <atomic>
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 class LightRefCountBase {
 public:
@@ -60,5 +60,5 @@ int LightRefCountBase::GetRefCount() const
     return refCount_.load(std::memory_order_relaxed);
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_BASE_LIGHT_REFBASE_H

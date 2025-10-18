@@ -33,7 +33,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double MAX = 200.0;
 constexpr double MAX_DEFAULT = 100.0;
@@ -1963,4 +1963,4 @@ HWTEST_F(DataPanelContentModifierTestNg, DataPanelPaintPropertyTest016, TestSize
     ASSERT_NE(dataPanelPaintProperty4, nullptr);
     EXPECT_EQ(dataPanelPaintProperty4->GetShadowOptionValue(), shadowOption4);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

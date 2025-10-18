@@ -22,7 +22,7 @@
 #include "base/utils/utils.h"
 #include "frameworks/base/log/log.h"
 
-namespace OHOS::Ace::Sample {
+namespace Keels::Ace::Sample {
 
 namespace {
 const std::map<int, KeyAction> ACTION_MAP = {
@@ -188,7 +188,7 @@ void EventAdapter::RecognizePointerEvent(const TouchType type)
     pointerEvent_->size = sizeof(PointerEvent);
     pointerEvent_->force = 0;
     pointerEvent_->deviceId = 0;
-    pointerEvent_->sourceType = static_cast<int32_t>(OHOS::MMI::SourceType::TOUCH);
+    pointerEvent_->sourceType = static_cast<int32_t>(Keels::MMI::SourceType::TOUCH);
     pointerEvent_->pointers = {};
 }
 
@@ -202,4 +202,4 @@ bool EventAdapter::RunSpecialOperations(int key, int action, int mods)
     return false;
 }
 
-} // namespace OHOS::Ace::Sample
+} // namespace Keels::Ace::Sample

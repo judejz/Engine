@@ -24,7 +24,7 @@
 #include "base/log/ace_trace.h"
 #include "base/utils/time_util.h"
 #include "frameworks/base/log/trace_id.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class TraceIdImpl : public TraceId {};
 
@@ -60,4 +60,4 @@ void AceAsyncTraceBeginCommercial(int32_t taskId, const char* name, bool isAnima
 void AceAsyncTraceEndCommercial(int32_t taskId, const char* name, bool isAnimationTrace) {}
 
 void AceCountTrace(const char* key, int32_t count) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -22,7 +22,7 @@
 #include "benchmark_assert.h"
 #include <unistd.h>
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 int g_times = 0;
@@ -402,6 +402,6 @@ BENCHMARK_F(BenchmarkThreadPoolTest, test_09)(benchmark::State& state)
     BENCHMARK_LOGD("ThreadPoolTest test_09 end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

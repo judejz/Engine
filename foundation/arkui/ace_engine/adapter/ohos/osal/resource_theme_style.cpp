@@ -19,7 +19,7 @@
 #include <set>
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr char COLOR_VALUE_PREFIX[] = "$color:";
 constexpr char MEDIA_VALUE_PREFIX[] = "/";
@@ -164,4 +164,4 @@ void ResourceThemeStyle::OnParseResourceMedia(const std::string& attrName, const
     }
     attributes_[attrName] = { .type = ThemeConstantsType::STRING, .value = mediaPath };
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -22,7 +22,7 @@
 #include "testing_bitmap.h"
 #include "testing_data.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingImage {
 public:
     TestingImage() = default;
@@ -56,5 +56,5 @@ public:
         return true;
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_IMAGE_H

@@ -23,7 +23,7 @@
 #include "file_ex.h"
 #include "utils_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 off_t MappedFile::pageSize_ = static_cast<off_t>(sysconf(_SC_PAGESIZE));
 
@@ -604,4 +604,4 @@ bool MappedFile::ChangeMode(MapMode val)
 }
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels

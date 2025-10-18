@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace GraphicsEffectEngine {
 
 using namespace Rosen;
@@ -178,4 +178,4 @@ HWTEST_F(GEMagnifierShaderFilterTest, ConvertToRgba002, TestSize.Level1)
     filter->ConvertToRgba(color1, nullptr, 3);
 }
 } // namespace GraphicsEffectEngine
-} // namespace OHOS
+} // namespace Keels

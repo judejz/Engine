@@ -16,7 +16,7 @@
 #include "hitrace_meter.h"
 #include "securec.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static constexpr int32_t FORMAT_BUF_SIZE = 128;
 
@@ -55,4 +55,4 @@ ImageTrace::ImageTrace(const char* fmt, ...)
 #endif
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

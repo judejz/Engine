@@ -15,7 +15,7 @@
 
 #include "water_flow_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -536,4 +536,4 @@ HWTEST_F(WaterFlowScrollerTestNg, Focus002, TestSize.Level1)
     EXPECT_EQ(pattern_->layoutInfo_->offsetEnd_, false);
     EXPECT_EQ(pattern_->layoutInfo_->storedOffset_, 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

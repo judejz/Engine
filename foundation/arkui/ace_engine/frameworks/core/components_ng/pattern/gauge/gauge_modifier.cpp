@@ -29,7 +29,7 @@
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/render/paint_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float DEFAULT_VALUE = 0.0f;
 constexpr float ZERO_CIRCLE = 0.0f;
@@ -944,4 +944,4 @@ void GaugeModifier::GetDrawPath(RSPath& path, RenderRingInfo& data, float startA
     }
     path.Close();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

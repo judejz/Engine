@@ -40,10 +40,10 @@ void IOSMessageLoop::KQCallback(CFFileDescriptorRef kqRef, CFOptionFlags flags, 
 
         int32_t eventTemp = 0;
         if (evr.filter == EVFILT_READ) {
-            eventTemp = OHOS::AppExecFwk::FILE_DESCRIPTOR_INPUT_EVENT;
+            eventTemp = Keels::AppExecFwk::FILE_DESCRIPTOR_INPUT_EVENT;
         }
         if (evr.filter == EVFILT_WRITE) {
-            eventTemp = OHOS::AppExecFwk::FILE_DESCRIPTOR_OUTPUT_EVENT;
+            eventTemp = Keels::AppExecFwk::FILE_DESCRIPTOR_OUTPUT_EVENT;
         }
 
         auto loop = reinterpret_cast<IOSMessageLoop*>(evr.udata);
@@ -93,10 +93,10 @@ bool IOSMessageLoop::AddFileDescriptor(int32_t fd, uint32_t events)
     }
 
     struct kevent ev[2];
-    if ((events &  OHOS::AppExecFwk::FILE_DESCRIPTOR_INPUT_EVENT) != 0) {
+    if ((events &  Keels::AppExecFwk::FILE_DESCRIPTOR_INPUT_EVENT) != 0) {
         EV_SET(&ev[0], fd, EVFILT_READ, EV_ADD | EV_ENABLE, 0, 0, (void*)this); 
     }
-    if ((events &  OHOS::AppExecFwk::FILE_DESCRIPTOR_OUTPUT_EVENT) != 0) {
+    if ((events &  Keels::AppExecFwk::FILE_DESCRIPTOR_OUTPUT_EVENT) != 0) {
         EV_SET(&ev[1], fd, EVFILT_WRITE, EV_ADD | EV_ENABLE, 0, 0, (void*)this);
     }
 

@@ -29,7 +29,7 @@
 #include "base/utils/utils.h"
 #include "core/components/theme/theme_attributes.h"
 #include "core/pipeline_ng/pipeline_context.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr uint32_t OHOS_THEME_ID = 125829872; // ohos_theme
 const Color ERROR_VALUE_COLOR = Color(0xff000000);
@@ -707,7 +707,7 @@ bool ResourceAdapterImplV2::GetMediaData(const std::string& resName, size_t& len
 bool ResourceAdapterImplV2::GetRawFileDescription(
     const std::string& rawfileName, RawfileDescription& rawfileDescription) const
 {
-    OHOS::Global::Resource::ResourceManager::RawFileDescriptor descriptor;
+    Keels::Global::Resource::ResourceManager::RawFileDescriptor descriptor;
     auto manager = GetResourceManager();
     CHECK_NULL_RETURN(manager, false);
     auto state = manager->GetRawFileDescriptorFromHap(rawfileName, descriptor);
@@ -788,11 +788,11 @@ void ResourceAdapterImplV2::UpdateColorMode(ColorMode colorMode)
 ColorMode ResourceAdapterImplV2::GetResourceColorMode() const
 {
     CHECK_NULL_RETURN(resConfig_, ColorMode::LIGHT);
-    if (resConfig_->GetColorMode() == OHOS::Global::Resource::ColorMode::DARK && !resConfig_->GetAppColorMode() &&
+    if (resConfig_->GetColorMode() == Keels::Global::Resource::ColorMode::DARK && !resConfig_->GetAppColorMode() &&
         !appHasDarkRes_) {
         return ColorMode::LIGHT;
     }
-    return resConfig_->GetColorMode() == OHOS::Global::Resource::ColorMode::DARK ? ColorMode::DARK : ColorMode::LIGHT;
+    return resConfig_->GetColorMode() == Keels::Global::Resource::ColorMode::DARK ? ColorMode::DARK : ColorMode::LIGHT;
 }
 
 void ResourceAdapterImplV2::SetAppHasDarkRes(bool hasDarkRes)
@@ -817,4 +817,4 @@ RefPtr<ResourceAdapter> ResourceAdapterImplV2::GetOverrideResourceAdapter(
     auto overrideResMgr = sysResourceManager_->GetOverrideResourceManager(overrideResConfig);
     return AceType::MakeRefPtr<ResourceAdapterImplV2>(overrideResMgr);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -18,7 +18,7 @@
 
 #include <utility>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class OpItem {
@@ -62,6 +62,6 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OP_ITEM_H

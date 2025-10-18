@@ -29,7 +29,7 @@
 #include "utils/log.h"
 #include "sandbox_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 RecordingCanvas::RecordingCanvas(int32_t width, int32_t height, bool addDrawOpImmediate)
@@ -781,4 +781,4 @@ void RecordingCanvas::GenerateCachedOpForTextblob(const TextBlob* blob, const sc
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

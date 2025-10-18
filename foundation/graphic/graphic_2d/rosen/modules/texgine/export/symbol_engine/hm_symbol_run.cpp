@@ -18,7 +18,7 @@
 #include "drawing.h"
 #include "symbol_animation/symbol_node_build.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 
@@ -172,4 +172,4 @@ bool HMSymbolRun::GetAnimationGroups(
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

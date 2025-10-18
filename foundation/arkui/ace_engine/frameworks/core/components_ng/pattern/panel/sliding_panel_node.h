@@ -21,7 +21,7 @@
 #include "core/components_ng/base/group_node.h"
 #include "core/components_ng/pattern/panel/sliding_panel_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT SlidingPanelNode : public GroupNode {
     DECLARE_ACE_TYPE(SlidingPanelNode, GroupNode);
@@ -72,5 +72,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(SlidingPanelNode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PANEL_PANEL_NODE_H

@@ -21,7 +21,7 @@
 #include "frameworks/core/components_ng/pattern/preview_mock/preview_mock_model.h"
 #include "frameworks/core/components_ng/pattern/preview_mock/preview_mock_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<PreviewMockModel> PreviewMockModel::instance_ = nullptr;
 std::mutex PreviewMockModel::mutex_;
@@ -41,13 +41,13 @@ PreviewMockModel* PreviewMockModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void CreateMockComponent(const std::string& inspectorTag)
 {
-    OHOS::Ace::PreviewMockModel::GetInstance()->Create(inspectorTag);
+    Keels::Ace::PreviewMockModel::GetInstance()->Create(inspectorTag);
 }
 
 void JSForm::Create(const JSCallbackInfo& info)
@@ -553,4 +553,4 @@ void JSSecurityUIExtension::Create(const JSCallbackInfo& info)
 }
 
 void JSSecurityUIExtension::Mock(const JSCallbackInfo& info) {}
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

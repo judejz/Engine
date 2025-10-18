@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/navigator/navigator_event_hub.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class NavigatorPattern : public Pattern {
     DECLARE_ACE_TYPE(NavigatorPattern, Pattern);
@@ -46,6 +46,6 @@ public:
 private:
     RefPtr<ClickEvent> clickListener_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_NAVIGATOR_PATTERN_H

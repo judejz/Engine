@@ -43,7 +43,7 @@
 #include "core/common/plugin_manager.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr int32_t DEFAULT_VIEW_SCALE = 1;
 
@@ -171,7 +171,7 @@ RefPtr<PipelineBase> PipelineBase::GetMainPipelineContext()
 
 RefPtr<ThemeManager> PipelineBase::CurrentThemeManager()
 {
-    auto pipelineContext = OHOS::Ace::PipelineBase::GetCurrentContext();
+    auto pipelineContext = Keels::Ace::PipelineBase::GetCurrentContext();
 #ifdef PLUGIN_COMPONENT_SUPPORTED
     if (Container::CurrentId() >= MIN_PLUGIN_SUBCONTAINER_ID) {
         auto pluginContainer = PluginManager::GetInstance().GetPluginSubContainer(Container::CurrentId());
@@ -958,4 +958,4 @@ void PipelineBase::SetUiDvsyncSwitch(bool on)
         window_->SetUiDvsyncSwitch(on);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

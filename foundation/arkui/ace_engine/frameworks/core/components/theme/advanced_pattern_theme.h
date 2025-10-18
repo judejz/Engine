@@ -22,7 +22,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 /**
  * AdvancePatternTheme defines color and styles of advancedPatternComponent. AdvancePatternTheme should be built
  * using AdvancePatternTheme::Builder.
@@ -386,6 +386,6 @@ private:
     Dimension radiusDialog_;
     Dimension radiusSubtab_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_ADVANCED_PATTERN_THEME_H

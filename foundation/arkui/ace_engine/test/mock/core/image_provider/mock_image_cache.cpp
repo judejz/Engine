@@ -16,7 +16,7 @@
 #include "core/image/image_cache.h"
 #include "core/image/image_file_cache.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void ImageCache::CacheImage(const std::string& key, const std::shared_ptr<CachedImage>& image) {}
 
 RefPtr<NG::ImageObject> ImageCache::GetCacheImgObjNG(const std::string& key)
@@ -43,4 +43,4 @@ void ImageCache::Purge() {}
 void ImageCache::ClearCacheImage(const std::string& key) {}
 void ImageCache::Clear() {}
 void ImageCache::DumpCacheInfo() {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

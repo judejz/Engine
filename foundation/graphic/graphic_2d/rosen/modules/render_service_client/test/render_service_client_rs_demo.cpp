@@ -33,11 +33,11 @@
 #include "foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/rs_surface_frame_ohos.h"
 #include "foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/rs_surface_ohos.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 using namespace std;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace {
 constexpr int SURFACE_NODE_SIZE = 100;
 constexpr int SLEEP_TIME = 8;
@@ -374,7 +374,7 @@ private:
     int screenheight_ = 0;
     int screenRefreshRate_ = 0;
 }; // class RSDemoTestCase
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 int main()
 {

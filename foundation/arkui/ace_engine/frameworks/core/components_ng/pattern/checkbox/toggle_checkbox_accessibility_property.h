@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/checkbox/checkbox_accessibility_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ToggleCheckBoxAccessibilityProperty : public CheckBoxAccessibilityProperty {
     DECLARE_ACE_TYPE(ToggleCheckBoxAccessibilityProperty, CheckBoxAccessibilityProperty);
 
@@ -35,6 +35,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(ToggleCheckBoxAccessibilityProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

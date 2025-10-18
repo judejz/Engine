@@ -23,7 +23,7 @@
 #include "utils/scalar.h"
 #include "utils/system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void SystemPropertiesFuzzTest000(const uint8_t* data, size_t size)
@@ -39,13 +39,13 @@ void SystemPropertiesFuzzTest000(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::SystemPropertiesFuzzTest000(data, size);
+    Keels::Rosen::Drawing::SystemPropertiesFuzzTest000(data, size);
 
     return 0;
 }

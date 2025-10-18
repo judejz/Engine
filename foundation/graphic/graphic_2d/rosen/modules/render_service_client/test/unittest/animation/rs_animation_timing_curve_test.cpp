@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace ANIMATIONTEST;
 class RSAnimationTimingCurveTest : public RSAnimationBaseTest {};
@@ -460,4 +460,4 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateInterpolatingSpring001, TestSize.Leve
     GTEST_LOG_(INFO) << "RSAnimationTimingCurveTest CreateInterpolatingSpring001 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

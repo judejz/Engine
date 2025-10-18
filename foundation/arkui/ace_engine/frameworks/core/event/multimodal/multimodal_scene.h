@@ -24,7 +24,7 @@
 #include "base/utils/event_callback.h"
 #include "core/event/multimodal/multimodal_subscriber.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class MultiModalScene final : public AceType {
     DECLARE_ACE_TYPE(MultiModalScene, AceType)
@@ -67,6 +67,6 @@ private:
     bool badgeFlag_ = false;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_MULTIMODAL_MULTIMODAL_SCENE_H

@@ -25,7 +25,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/render_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct DisplayScaleInfo {
     double vpScale = 0.0;
     double lpxScale = 0.0;
@@ -90,6 +90,6 @@ private:
 
     bool paintCornersOnly_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_BORDER_IMAGE_PAINT_H

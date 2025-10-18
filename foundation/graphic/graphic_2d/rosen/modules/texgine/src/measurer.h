@@ -25,7 +25,7 @@
 #include "texgine/typography.h"
 #include "word_breaker.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class Measurer {
@@ -59,6 +59,6 @@ protected:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_MEASURER_H

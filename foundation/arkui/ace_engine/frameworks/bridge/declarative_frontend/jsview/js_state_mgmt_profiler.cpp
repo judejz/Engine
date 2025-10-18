@@ -16,7 +16,7 @@
 #include "base/log/dump_log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 JSStateMgmtProfiler::JSStateMgmtProfiler(std::string profilerPackage) : profilerPackage_(std::move(profilerPackage)) {}
 
 void JSStateMgmtProfiler::JSBind(BindingTarget globalObj)
@@ -139,4 +139,4 @@ void JSStateMgmtProfiler::Clear()
     std::stack<std::shared_ptr<ProfileBlock>> empty;
     currentBlocks_.swap(empty);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -28,7 +28,7 @@ using namespace testing::ext;
 #define DEBUG_LOG() std::stringstream()
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 namespace {
@@ -72,4 +72,4 @@ HWTEST_F(MeasurerTest, Measure, TestSize.Level1)
 } // namespace
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -19,7 +19,7 @@
 #include <string>
 #include "proto.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MMI {
 inline constexpr int32_t MAX_DEVICENAME { 64 };
 inline constexpr int32_t MAX_UUIDSIZE { 64 };
@@ -478,5 +478,5 @@ struct EventTabletPad {
     } strip;
 };
 } // namespace MMI
-} // namespace OHOS
+} // namespace Keels
 #endif // STRUCT_MULTIMODAL_H

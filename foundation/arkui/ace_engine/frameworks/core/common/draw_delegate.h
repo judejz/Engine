@@ -18,11 +18,11 @@
 
 #include "base/geometry/rect.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSNode;
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace NG {
 class RenderContext;
@@ -66,6 +66,6 @@ private:
     DoDrawRSFrameByRenderContext doDrawRSFrameByRenderContextCallback_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_DRAW_DELEGATE_H

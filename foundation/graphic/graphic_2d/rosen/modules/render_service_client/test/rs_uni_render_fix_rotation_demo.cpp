@@ -22,8 +22,8 @@
 #include "ui/rs_display_node.h"
 #include "ui/rs_surface_node.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 
 namespace {
 constexpr uint32_t SLEEP_TIME = 1;

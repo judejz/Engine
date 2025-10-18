@@ -29,7 +29,7 @@
 #include "core/accessibility/accessibility_utils.h"
 #include "frameworks/bridge/common/accessibility/accessibility_node_manager.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 struct SearchParameter {
     int64_t nodeId;
@@ -386,6 +386,6 @@ private:
     std::function<void(int32_t&, int32_t&)> getParentRectHandler_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_ACCESSIBILITY_JS_ACCESSIBILITY_MANAGER_H

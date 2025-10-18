@@ -19,10 +19,10 @@
 #include "core/components/web/web_component.h"
 #include "core/event/ace_event_handler.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void RichTextModelImpl::Create(const std::string& data)
 {
-    auto webComponent = AceType::MakeRefPtr<OHOS::Ace::WebComponent>("");
+    auto webComponent = AceType::MakeRefPtr<Keels::Ace::WebComponent>("");
     if (webComponent) {
         webComponent->SetData(data);
         ViewStackProcessor::GetInstance()->Push(webComponent);
@@ -46,4 +46,4 @@ void RichTextModelImpl::SetOnPageFinish(std::function<void(const BaseEventInfo*)
         webComponent->SetPageFinishedEventId(eventMarker);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -21,7 +21,7 @@
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/components_ng/pattern/navigation/navigation_declaration.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class BarItemEventHub : public EventHub {
     DECLARE_ACE_TYPE(BarItemEventHub, EventHub)
@@ -42,6 +42,6 @@ private:
     std::function<void()> itemAction_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_BAR_ITEM_EVENT_HUB_H

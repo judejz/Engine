@@ -28,7 +28,7 @@
 #undef LOG_TAG
 #define LOG_TAG "ClAstcEnc"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 namespace AstcEncBasedCl {
 constexpr int MAX_WIDTH = 8192;
@@ -1776,4 +1776,4 @@ CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClEncImage(
 }
 } // namespace AstcEncBasedCl
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

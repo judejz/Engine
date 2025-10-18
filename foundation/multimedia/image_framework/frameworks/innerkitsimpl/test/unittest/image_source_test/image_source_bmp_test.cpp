@@ -25,9 +25,9 @@
 #include "pixel_map.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImageSourceUtil;
-namespace OHOS {
+using namespace Keels::Media;
+using namespace Keels::ImageSourceUtil;
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_BMP_PATH = "/data/local/tmp/image/test.bmp";
 static const std::string IMAGE_OUTPUT_BMP_FILE_PATH = "/data/test/test_bmp_file.jpg";
@@ -445,4 +445,4 @@ HWTEST_F(ImageSourceBmpTest, BmpImageDecode013, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageSourceBmpTest: BmpImageDecode013 imageinfo2: " << imageinfo2.encodedFormat;
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

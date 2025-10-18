@@ -19,7 +19,7 @@
 #include "skia_adapter/skia_surface.h"
 #include "surface_ohos_vulkan.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 void VulkanRenderBackend::Destroy()
@@ -63,4 +63,4 @@ Drawing::Canvas* VulkanRenderBackend::AcquireDrCanvas(std::unique_ptr<SurfaceFra
     return vulkan_frame->GetCanvas();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

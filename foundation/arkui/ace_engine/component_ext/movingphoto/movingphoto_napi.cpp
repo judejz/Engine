@@ -33,7 +33,7 @@ extern const char* _binary_multimedia_movingphotoview_js_end;
 extern const char* _binary_multimedia_movingphotoview_abc_end;
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 static constexpr const size_t MAX_ARG_NUM = 10;
 static constexpr const int32_t ARG_NUM_1 = 1;
@@ -285,7 +285,7 @@ napi_value ExportMovingPhoto(napi_env env, napi_value exports)
     return exports;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 extern "C" __attribute__((visibility("default"))) void NAPI_multimedia_movingphotoview_GetJSCode(
     const char** buf, int* bufLen)
@@ -315,7 +315,7 @@ static napi_module movingphotoModule = {
     .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
-    .nm_register_func = OHOS::Ace::ExportMovingPhoto,
+    .nm_register_func = Keels::Ace::ExportMovingPhoto,
     .nm_modname = "multimedia.movingphotoview",
     .nm_priv = ((void*)0),
     .reserved = { 0 },

@@ -21,7 +21,7 @@
 
 #include "rs_render_particle.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT ParticleNoiseField {
 public:
@@ -132,6 +132,6 @@ public:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_ENGINE_CORE_ANIMATION_RS_NOISE_FIELD_H

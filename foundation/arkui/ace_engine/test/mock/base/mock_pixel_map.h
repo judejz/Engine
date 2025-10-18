@@ -18,7 +18,7 @@
 
 #include "base/image/pixel_map.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockPixelMap : public PixelMap {
 public:
     MOCK_METHOD(int32_t, GetWidth, (), (const override));
@@ -42,5 +42,5 @@ public:
     MOCK_METHOD(RefPtr<PixelMap>, GetCropPixelMap, (const Rect& srcRect), (override));
     MOCK_METHOD(bool, EncodeTlv, (std::vector<uint8_t> & buff), (override));
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_TEST_MOCK_BASE_MOCK_PIXEL_MAP_H

@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/waterflow/layout/top_down/water_flow_segmented_layout.h"
 #include "core/components_ng/pattern/waterflow/water_flow_item_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WaterFlowSegmentTest : public WaterFlowTestNg {
 public:
     static void SetUpTestSuite()
@@ -1552,4 +1552,4 @@ HWTEST_F(WaterFlowSegmentTest, EstimateContentHeight001, TestSize.Level1)
     EXPECT_EQ(info->endIndex_, 59);
     EXPECT_EQ(info->EstimateContentHeight(), info->maxHeight_ / childCnt * info->childrenCount_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

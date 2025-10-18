@@ -83,11 +83,11 @@ private:
 
 class TextShadow {
 public:
-    OHOS::Rosen::Drawing::Color color_ = OHOS::Rosen::Drawing::Color::COLOR_BLACK;
-    OHOS::Rosen::Drawing::Point offset_;
+    Keels::Rosen::Drawing::Color color_ = Keels::Rosen::Drawing::Color::COLOR_BLACK;
+    Keels::Rosen::Drawing::Point offset_;
     double blurRadius_ = 0.0;
     TextShadow() {};
-    TextShadow(OHOS::Rosen::Drawing::Color color, OHOS::Rosen::Drawing::Point offset, double blurRadius);
+    TextShadow(Keels::Rosen::Drawing::Color color, Keels::Rosen::Drawing::Point offset, double blurRadius);
     bool operator==(const TextShadow& rhs) const;
     bool operator!=(const TextShadow& rhs) const;
     bool hasShadow() const;
@@ -95,9 +95,9 @@ public:
 
 class DRAWING_API TextStyle {
 public:
-    OHOS::Rosen::Drawing::Color color_ = OHOS::Rosen::Drawing::Color::COLOR_WHITE;
+    Keels::Rosen::Drawing::Color color_ = Keels::Rosen::Drawing::Color::COLOR_WHITE;
     TextDecoration decoration_ = TextDecoration::NONE;
-    OHOS::Rosen::Drawing::Color decorationColor_ = OHOS::Rosen::Drawing::Color::COLOR_TRANSPARENT;
+    Keels::Rosen::Drawing::Color decorationColor_ = Keels::Rosen::Drawing::Color::COLOR_TRANSPARENT;
     TextDecorationStyle decorationStyle_ = TextDecorationStyle::SOLID;
     double decorationThicknessMultiplier_ = 1.0;
     FontWeight fontWeight_ = FontWeight::W400;
@@ -113,9 +113,9 @@ public:
     EllipsisModal ellipsisModal_ = EllipsisModal::TAIL;
     std::string locale_;
     bool hasBackground_ = false;
-    OHOS::Rosen::Drawing::Pen background_;
+    Keels::Rosen::Drawing::Pen background_;
     bool hasForeground_ = false;
-    OHOS::Rosen::Drawing::Pen foreground_;
+    Keels::Rosen::Drawing::Pen foreground_;
     std::vector<TextShadow> textShadows_;
     FontFeatures fontFeatures_;
     TextStyle();

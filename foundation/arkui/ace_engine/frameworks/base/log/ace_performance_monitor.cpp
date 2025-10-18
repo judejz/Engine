@@ -21,7 +21,7 @@
 #include "base/log/ace_trace.h"
 #include "base/utils/system_properties.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using namespace std;
 using namespace std::chrono;
 namespace {
@@ -157,4 +157,4 @@ void ArkUIPerfMonitor::FlushPerfMonitor()
     json->Put("display_sync_rate", displaySyncRate_);
     ACE_SCOPED_TRACE("ArkUIPerfMonitor %s", json->ToString().c_str());
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -23,7 +23,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/decoration.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class PropertyAnimatableType {
     PROPERTY_WIDTH,
@@ -149,6 +149,6 @@ private:
     };
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_PROPERTY_ANIMATABLE_H

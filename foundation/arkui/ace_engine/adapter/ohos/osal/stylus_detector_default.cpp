@@ -17,7 +17,7 @@
 
 #include "base/utils/string_utils.h"
 #include "frameworks/base/log/log_wrapper.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 const int32_t MAX_COMMAND_INDEX = 5;
@@ -74,4 +74,4 @@ void StylusDetectorDefault::ExecuteCommand(const std::vector<std::string>& param
         defaultCallback_->OnDetector(command, defaultText_, nullptr);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

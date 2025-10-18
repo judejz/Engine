@@ -45,15 +45,15 @@ const std::vector<uint8_t> ConvertToVector(NSData* data) {
     return std::vector<uint8_t>(bytes, bytes + data.length);
 }
 
-static std::unique_ptr<OHOS::Ace::Platform::BufferMapping> NSDataToBufferMapping(NSData* nsData) {
+static std::unique_ptr<Keels::Ace::Platform::BufferMapping> NSDataToBufferMapping(NSData* nsData) {
     if (nsData == nil) {
-        return std::make_unique<OHOS::Ace::Platform::BufferMapping>
-                (OHOS::Ace::Platform::BufferMapping::Copy(nullptr, 0));
+        return std::make_unique<Keels::Ace::Platform::BufferMapping>
+                (Keels::Ace::Platform::BufferMapping::Copy(nullptr, 0));
     }
     uint8_t* dataBytes = (uint8_t*)[nsData bytes];
     size_t dataSize = [nsData length];
-    return std::make_unique<OHOS::Ace::Platform::BufferMapping>
-                (OHOS::Ace::Platform::BufferMapping::Copy(dataBytes, dataSize));
+    return std::make_unique<Keels::Ace::Platform::BufferMapping>
+                (Keels::Ace::Platform::BufferMapping::Copy(dataBytes, dataSize));
 }
 
 + (instancetype)innerBridgePluginManager:(int32_t)instanceId {
@@ -259,7 +259,7 @@ static char kBridgeQueueMapKey;
         c_data = [jsonString UTF8String];
     }
     int32_t instanceId = self.pluginInstanceId;
-    OHOS::Ace::Platform::BridgeManager::PlatformSendMessageResponse(instanceId, c_bridgeName, c_data);
+    Keels::Ace::Platform::BridgeManager::PlatformSendMessageResponse(instanceId, c_bridgeName, c_data);
 }
 
 - (void)platformSendMethodResultErrorInfo:(NSString*)bridgeName
@@ -275,7 +275,7 @@ static char kBridgeQueueMapKey;
         return;
     }
     self.willTerminate = true;
-    OHOS::Ace::Platform::BridgeManager::PlatformSendWillTerminate();
+    Keels::Ace::Platform::BridgeManager::PlatformSendWillTerminate();
 }
 
 - (void)jsSendMessageBinary:(NSString*)bridgeName data:(id)data {
@@ -462,8 +462,8 @@ static char kBridgeQueueMapKey;
     std::string c_param = [jsonString.length ? jsonString : @"" UTF8String];
     int32_t instanceId = self.pluginInstanceId;
 
-    OHOS::Ace::ContainerScope scope(instanceId);
-    auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
+    Keels::Ace::ContainerScope scope(instanceId);
+    auto taskExecutor = Keels::Ace::Container::CurrentTaskExecutor();
     if (!taskExecutor) {
         NSLog(@"null taskExecutor");
         resultValue.errorCode = BRIDGE_BOTTOM_COMMUNICATION_ERROR;
@@ -472,10 +472,10 @@ static char kBridgeQueueMapKey;
         return;
     }
     auto task = [c_bridgeName, c_methodName, c_param, instanceId] {
-        OHOS::Ace::Platform::BridgeManager::PlatformCallMethod(instanceId, c_bridgeName, c_methodName, c_param);
+        Keels::Ace::Platform::BridgeManager::PlatformCallMethod(instanceId, c_bridgeName, c_methodName, c_param);
     };
 
-    taskExecutor->PostTask(task, OHOS::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformCallMethodInner");
+    taskExecutor->PostTask(task, Keels::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformCallMethodInner");
 }
 
 - (void)platformSendMessageInner:(NSString*)bridgeName data:(id)data {
@@ -493,17 +493,17 @@ static char kBridgeQueueMapKey;
     }
     int32_t instanceId = self.pluginInstanceId;
 
-    OHOS::Ace::ContainerScope scope(instanceId);
-    auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
+    Keels::Ace::ContainerScope scope(instanceId);
+    auto taskExecutor = Keels::Ace::Container::CurrentTaskExecutor();
     if (!taskExecutor) {
         NSLog(@"null taskExecutor");
         return;
     }
     auto task = [c_bridgeName, c_data, instanceId] {
-        OHOS::Ace::Platform::BridgeManager::PlatformSendMessage(instanceId, c_bridgeName, c_data);
+        Keels::Ace::Platform::BridgeManager::PlatformSendMessage(instanceId, c_bridgeName, c_data);
     };
 
-    taskExecutor->PostTask(task, OHOS::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformSendMessageInner");
+    taskExecutor->PostTask(task, Keels::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformSendMessageInner");
 }
 
 - (void)platformSendMessageResponseInner:(NSString*)bridgeName data:(id)data {
@@ -521,17 +521,17 @@ static char kBridgeQueueMapKey;
     }
     int32_t instanceId = self.pluginInstanceId;
 
-    OHOS::Ace::ContainerScope scope(instanceId);
-    auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
+    Keels::Ace::ContainerScope scope(instanceId);
+    auto taskExecutor = Keels::Ace::Container::CurrentTaskExecutor();
     if (!taskExecutor) {
         NSLog(@"null taskExecutor");
         return;
     }
     auto task = [c_bridgeName, c_data, instanceId] {
-        OHOS::Ace::Platform::BridgeManager::PlatformSendMessageResponse(instanceId, c_bridgeName, c_data);
+        Keels::Ace::Platform::BridgeManager::PlatformSendMessageResponse(instanceId, c_bridgeName, c_data);
     };
 
-    taskExecutor->PostTask(task, OHOS::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformSendMessageResponseInner");
+    taskExecutor->PostTask(task, Keels::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformSendMessageResponseInner");
 }
 
 - (void)platformSendMethodResultInner:(NSString*)bridgeName methodName:(NSString*)methodName result:(NSString*)result {
@@ -548,18 +548,18 @@ static char kBridgeQueueMapKey;
 
     int32_t instanceId = self.pluginInstanceId;
 
-    OHOS::Ace::ContainerScope scope(instanceId);
-    auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
+    Keels::Ace::ContainerScope scope(instanceId);
+    auto taskExecutor = Keels::Ace::Container::CurrentTaskExecutor();
     if (!taskExecutor) {
         NSLog(@"null taskExecutor");
         return;
     }
 
     auto task = [c_bridgeName, c_methodName, c_result, instanceId] {
-        OHOS::Ace::Platform::BridgeManager::PlatformSendMethodResult(instanceId, c_bridgeName, c_methodName, c_result);
+        Keels::Ace::Platform::BridgeManager::PlatformSendMethodResult(instanceId, c_bridgeName, c_methodName, c_result);
     };
 
-    taskExecutor->PostTask(task, OHOS::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformSendMethodResultInner");
+    taskExecutor->PostTask(task, Keels::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformSendMethodResultInner");
 }
 
 - (void)jsSendMessageBinaryInner:(NSString*)bridgeName data:(id)data {
@@ -624,8 +624,8 @@ static char kBridgeQueueMapKey;
 
     int32_t instanceId = self.pluginInstanceId;
 
-    OHOS::Ace::ContainerScope scope(instanceId);
-    auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
+    Keels::Ace::ContainerScope scope(instanceId);
+    auto taskExecutor = Keels::Ace::Container::CurrentTaskExecutor();
     if (!taskExecutor) {
         NSLog(@"null taskExecutor");
         return;
@@ -633,11 +633,11 @@ static char kBridgeQueueMapKey;
     auto task = [c_bridgeName, c_methodName, 
         dataResult = std::move(dataResult), errorCode, c_errorMessage, instanceId] {
         auto c_result = NSDataToBufferMapping(dataResult);
-        OHOS::Ace::Platform::BridgeManager::PlatformSendMethodResultBinary(instanceId, c_bridgeName,
+        Keels::Ace::Platform::BridgeManager::PlatformSendMethodResultBinary(instanceId, c_bridgeName,
                 c_methodName, errorCode, c_errorMessage, std::move(c_result));
     };
 
-    taskExecutor->PostTask(task, OHOS::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformSendMethodResultBinaryInner");
+    taskExecutor->PostTask(task, Keels::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformSendMethodResultBinaryInner");
 }
 
 - (void)platformSendMessageBinaryInner:(NSString*)bridgeName data:(id)data {
@@ -650,18 +650,18 @@ static char kBridgeQueueMapKey;
     int32_t instanceId = self.pluginInstanceId;
     NSData* dataResult = [[BridgeBinaryCodec sharedInstance] encode:data];
 
-    OHOS::Ace::ContainerScope scope(instanceId);
-    auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
+    Keels::Ace::ContainerScope scope(instanceId);
+    auto taskExecutor = Keels::Ace::Container::CurrentTaskExecutor();
     if (!taskExecutor) {
         NSLog(@"null taskExecutor");
         return;
     }
     auto task = [c_bridgeName, dataResult = std::move(dataResult), instanceId] {
         auto c_data = NSDataToBufferMapping(dataResult);
-        OHOS::Ace::Platform::BridgeManager::PlatformSendMessageBinary(instanceId, c_bridgeName, std::move(c_data));
+        Keels::Ace::Platform::BridgeManager::PlatformSendMessageBinary(instanceId, c_bridgeName, std::move(c_data));
     };
 
-    taskExecutor->PostTask(task, OHOS::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformSendMessageBinaryInner");
+    taskExecutor->PostTask(task, Keels::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformSendMessageBinaryInner");
 }
 
 - (void)platformCallMethodBinaryInner:(NSString*)bridgeName
@@ -694,8 +694,8 @@ static char kBridgeQueueMapKey;
     std::string c_bridgeName = [bridgeName UTF8String];
     std::string c_methodName = [methodName UTF8String];
     int32_t instanceId = self.pluginInstanceId;
-    OHOS::Ace::ContainerScope scope(instanceId);
-    auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
+    Keels::Ace::ContainerScope scope(instanceId);
+    auto taskExecutor = Keels::Ace::Container::CurrentTaskExecutor();
     if (!taskExecutor) {
         NSLog(@"null taskExecutor");
         resultValue.errorCode = BRIDGE_BOTTOM_COMMUNICATION_ERROR;
@@ -705,11 +705,11 @@ static char kBridgeQueueMapKey;
     }
     auto task = [c_bridgeName, c_methodName, c_dataResult = std::move(dataResult), instanceId] {
         auto c_result = NSDataToBufferMapping(c_dataResult);
-        OHOS::Ace::Platform::BridgeManager::PlatformCallMethodBinary(instanceId,
+        Keels::Ace::Platform::BridgeManager::PlatformCallMethodBinary(instanceId,
                 c_bridgeName, c_methodName, std::move(c_result));
     };
 
-    taskExecutor->PostTask(task, OHOS::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformCallMethodBinaryInner");
+    taskExecutor->PostTask(task, Keels::Ace::TaskExecutor::TaskType::JS, "KeelsBridgePluginManager+internalPlatformCallMethodBinaryInner");
 }
 
 
@@ -766,7 +766,7 @@ static char kBridgeQueueMapKey;
 }
 
 - (void)updateCurrentInstanceId:(int)instanceId {
-    OHOS::Ace::Platform::BridgeManager::SetCurrentInstanceId(instanceId);
+    Keels::Ace::Platform::BridgeManager::SetCurrentInstanceId(instanceId);
 }
 
 @end

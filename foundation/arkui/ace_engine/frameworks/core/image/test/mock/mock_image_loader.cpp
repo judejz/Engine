@@ -15,11 +15,11 @@
 
 #include "core/image/image_loader.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PipelineContext;
 sk_sp<SkData> FileImageLoader::LoadImageData(
     const ImageSourceInfo& imageSourceInfo, const WeakPtr<PipelineBase>& context)
 {
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

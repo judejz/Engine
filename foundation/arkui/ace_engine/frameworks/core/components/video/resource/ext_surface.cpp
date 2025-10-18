@@ -21,7 +21,7 @@
 #include "base/memory/referenced.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const char SURFACE_ERRORCODE_CREATEFAIL[] = "error_video_000001";
 const char SURFACE_ERRORMSG_CREATEFAIL[] = "Unable to initialize video player.";
@@ -181,4 +181,4 @@ void* ExtSurface::AttachNativeWindow()
     return nativeWindow;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -25,7 +25,7 @@
 #include "core/common/font_loader.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct FontInfo {
     std::string path;
@@ -129,6 +129,6 @@ private:
     std::set<WeakPtr<FontChangeObserver>> observers_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_FONT_MANAGER_H

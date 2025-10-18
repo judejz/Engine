@@ -16,7 +16,7 @@
 
 #include "core/components_ng/render/render_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void FocusBox::SetStyle(const FocusBoxStyle& style)
 {
     paintStyle_ = style;
@@ -54,4 +54,4 @@ std::unique_ptr<JsonValue> FocusBox::ToJsonValue(const FocusBox& box)
     }
     return json;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

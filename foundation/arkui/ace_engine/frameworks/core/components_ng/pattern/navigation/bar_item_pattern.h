@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/navigation/bar_item_layout_algorithm.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class BarItemPattern : public Pattern {
     DECLARE_ACE_TYPE(BarItemPattern, Pattern);
@@ -132,6 +132,6 @@ private:
     ToolbarIconStatus iconStatus_ = ToolbarIconStatus::INITIAL;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_BAR_ITEM_PATTERN_H

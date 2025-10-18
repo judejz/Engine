@@ -20,7 +20,7 @@
 
 #include "texgine/utils/exlog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 const struct NameTable* NameTableParser::Parse(const char* data, int32_t size)
@@ -51,4 +51,4 @@ void NameTableParser::Dump() const
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

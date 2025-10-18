@@ -37,7 +37,7 @@
 #include "core/components_ng/pattern/symbol/symbol_effect_options.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<TabContentModel> TabContentModel::instance_ = nullptr;
 std::mutex TabContentModel::mutex_;
@@ -67,9 +67,9 @@ TabContentModel* TabContentModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint8_t PIXEL_ROUND = static_cast<uint8_t>(PixelRoundPolicy::FORCE_FLOOR_START) |
                                 static_cast<uint8_t>(PixelRoundPolicy::FORCE_FLOOR_TOP) |
@@ -706,4 +706,4 @@ void TabContentModelNG::SetTabBarLabel(FrameNode* node, const std::string& label
     frameNodePattern->SetTabBar(label, "", std::nullopt, nullptr);
     frameNodePattern->SetTabBarWithContent(nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

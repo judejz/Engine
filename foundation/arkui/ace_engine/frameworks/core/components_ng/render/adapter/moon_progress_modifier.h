@@ -18,7 +18,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/base/modifier.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MoonProgressModifier : public OverlayModifier {
 public:
     MoonProgressModifier(const WeakPtr<FrameNode>& maskNode);
@@ -62,5 +62,5 @@ private:
     bool hideMask_ = false;
     bool hasVisibleChangeRegister_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_MASK_PROGRESS_MOON_PROGRESS_MODIFIER_H

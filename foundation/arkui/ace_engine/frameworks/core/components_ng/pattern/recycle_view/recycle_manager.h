@@ -24,7 +24,7 @@
 #include "base/memory/referenced.h"
 #include "core/common/resource/resource_configuration.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class CustomNodeBase;
 // record config changes for recyled node.
 struct RecycleNodeState {
@@ -65,6 +65,6 @@ private:
     void NotifyConfigurationChange(const ConfigurationChange& config);
     std::unordered_map<int32_t, std::unique_ptr<RecycleNodeState>> recyclePool_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RECYCLE_VIEW_RECYCLE_MANAGER_H

@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderThreadTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -367,4 +367,4 @@ HWTEST_F(RSRenderThreadTest, CreateAndInitRenderContextIfNeedTest, TestSize.Leve
     RSRenderThread::Instance().CreateAndInitRenderContextIfNeed();
     EXPECT_TRUE(RSRenderThread::Instance().thread_);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

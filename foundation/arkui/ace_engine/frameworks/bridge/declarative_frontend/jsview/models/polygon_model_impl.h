@@ -18,13 +18,13 @@
 
 #include "core/components_ng/pattern/shape/polygon_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class PolygonModelImpl : public OHOS::Ace::PolygonModel {
+class PolygonModelImpl : public Keels::Ace::PolygonModel {
 public:
     void Create(bool isPolygon) override;
     void SetPoints(const ShapePoints& points) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_POLYGON_MODEL_IMPL_H

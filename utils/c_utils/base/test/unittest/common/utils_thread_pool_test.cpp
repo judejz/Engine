@@ -21,7 +21,7 @@
 
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 class UtilsThreadPoolTest : public testing::Test
 {
@@ -307,4 +307,4 @@ HWTEST_F(UtilsThreadPoolTest, test_09, TestSize.Level0)
     pool.Stop();
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

@@ -19,7 +19,7 @@
 #include "core/components/common/properties/decoration.h"
 #include "core/components/theme/theme_attributes.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 RefPtr<BlurStyleTheme> BlurStyleTheme::Builder::Build(const RefPtr<ThemeConstants>& themeConstants) const
 {
@@ -98,4 +98,4 @@ std::optional<BlurParameter> BlurStyleTheme::GetBlurParameter(BlurStyle style, T
     auto iter = blurParams_.find(key);
     return iter != blurParams_.end() ? std::optional<BlurParameter>(iter->second) : std::nullopt;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

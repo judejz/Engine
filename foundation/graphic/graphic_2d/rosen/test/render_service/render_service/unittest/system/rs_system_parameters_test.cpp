@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSSystemParametersTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -88,4 +88,4 @@ HWTEST_F(RSSystemParametersTest, GetQuickSkipPrepareTypeTest, TestSize.Level1)
     RSSystemParameters::GetQuickSkipPrepareType();
     system::SetParameter("rosen.quickskipprepare.enabled", "2");
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

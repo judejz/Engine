@@ -28,7 +28,7 @@
 #include "core/components_ng/render/drawing_forward.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using RSDrawingContext = Rosen::RSDrawingContext;
 
 // common parent class of graphic effect modifiers
@@ -125,5 +125,5 @@ public:
 private:
     std::shared_ptr<Rosen::RSAnimatableProperty<ColorBlend>> colorProp_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_GRAPHICS_MODIFIER_PAINTER_H

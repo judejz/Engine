@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Forever animation
 static constexpr int32_t ANIMATION_REPEAT_INFINITE { -1 };
@@ -88,6 +88,6 @@ enum class FinishCallbackType { REMOVED = 0, LOGICALLY = 1 };
 
 using ShareId = std::string;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_ANIMATION_PUB_H

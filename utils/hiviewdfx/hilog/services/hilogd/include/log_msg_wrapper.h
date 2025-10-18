@@ -22,7 +22,7 @@
 
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 
 class HilogMsgWrapper {
@@ -47,5 +47,5 @@ private:
     std::vector<char> msgBuffer;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif /* HILOG_MSG_WRAPPER_H */

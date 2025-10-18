@@ -32,7 +32,7 @@ HMODULE hDll = NULL;
 #undef LOG_TAG
 #define LOG_TAG "Plugin"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 using nlohmann::json;
 using std::istream;
@@ -450,4 +450,4 @@ uint32_t Plugin::GetUint16ValueFromDecimal(const string& source, uint16_t& resul
     return SUCCESS;
 }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

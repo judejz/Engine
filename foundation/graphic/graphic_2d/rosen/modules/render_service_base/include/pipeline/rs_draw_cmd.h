@@ -33,7 +33,7 @@
 #include "external_window.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #ifdef ROSEN_OHOS
 #ifdef RS_ENABLE_VK
@@ -280,5 +280,5 @@ private:
 #endif
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_DRAW_CMD_H

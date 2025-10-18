@@ -25,7 +25,7 @@
 #include "native_buffer_utils.h"
 #include "platform/common/rs_system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SurfaceOhosVulkan : public SurfaceOhos {
 public:
@@ -60,5 +60,5 @@ private:
     std::shared_ptr<Drawing::Surface> surface_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /**
  * @tc.name: SetValue001
@@ -152,4 +152,4 @@ HWTEST_F(GaussianBlurFilterUnittest, GetFragmentShader001, TestSize.Level1)
     EXPECT_TRUE(gaussianBlur->GetFragmentShader() == std::string());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

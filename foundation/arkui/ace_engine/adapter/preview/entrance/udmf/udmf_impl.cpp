@@ -22,7 +22,7 @@
 
 #include "base/utils/utils.h"
 #include "core/common/udmf/unified_data.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 UdmfClient* UdmfClient::GetInstance()
 {
     static UdmfClientImpl instance;
@@ -145,4 +145,4 @@ std::vector<uint8_t> UdmfClientImpl::GetSpanStringRecord(const RefPtr<UnifiedDat
     return {};
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

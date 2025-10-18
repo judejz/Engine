@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 int32_t testOnReadyEvent = 0;
 int32_t testAboutToIMEInput = 0;
@@ -217,4 +217,4 @@ HWTEST_F(RichEditorPreviewTextTestNg, FinishTextPreview002, TestSize.Level1)
     EXPECT_EQ((*it)->content, PREVIEW_TEXT_VALUE1);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

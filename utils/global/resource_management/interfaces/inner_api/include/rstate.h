@@ -15,7 +15,7 @@
 #ifndef OHOS_RESOURCE_MANAGER_RSTATE_H
 #define OHOS_RESOURCE_MANAGER_RSTATE_H
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 enum RState {
@@ -45,5 +45,5 @@ enum RState {
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

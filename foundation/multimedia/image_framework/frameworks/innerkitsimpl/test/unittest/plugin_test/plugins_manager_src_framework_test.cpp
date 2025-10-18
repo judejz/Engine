@@ -28,9 +28,9 @@
 #include "priority_scheme.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::MultimediaPlugin;
-namespace OHOS {
+using namespace Keels::Media;
+using namespace Keels::MultimediaPlugin;
+namespace Keels {
 namespace Multimedia {
 static constexpr uint32_t SUCCESS = 0;
 class PluginsManagerSrcFrameWorkTest : public testing::Test {
@@ -1113,20 +1113,20 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ExecuteVersionAnalysis001, TestSize.Lev
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ExecuteVersionAnalysis001 start";
     Plugin plugin;
     string input = "";
-    VersionParseStep step = static_cast<OHOS::MultimediaPlugin::VersionParseStep>(0);
+    VersionParseStep step = static_cast<Keels::MultimediaPlugin::VersionParseStep>(0);
     uint16_t versionArray[4] = { 0 };
     uint32_t ret = plugin.ExecuteVersionAnalysis(input, step, versionArray);
     ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
-    step = static_cast<OHOS::MultimediaPlugin::VersionParseStep>(1);
+    step = static_cast<Keels::MultimediaPlugin::VersionParseStep>(1);
     ret = plugin.ExecuteVersionAnalysis(input, step, versionArray);
     ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
-    step = static_cast<OHOS::MultimediaPlugin::VersionParseStep>(2);
+    step = static_cast<Keels::MultimediaPlugin::VersionParseStep>(2);
     ret = plugin.ExecuteVersionAnalysis(input, step, versionArray);
     ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
-    step = static_cast<OHOS::MultimediaPlugin::VersionParseStep>(3);
+    step = static_cast<Keels::MultimediaPlugin::VersionParseStep>(3);
     ret = plugin.ExecuteVersionAnalysis(input, step, versionArray);
     ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
-    step = static_cast<OHOS::MultimediaPlugin::VersionParseStep>(7);
+    step = static_cast<Keels::MultimediaPlugin::VersionParseStep>(7);
     ret = plugin.ExecuteVersionAnalysis(input, step, versionArray);
     ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ExecuteVersionAnalysis001 end";
@@ -1154,4 +1154,4 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, GetUint16ValueFromDecimal001, TestSize.
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: GetUint16ValueFromDecimal001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

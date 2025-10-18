@@ -18,7 +18,7 @@
 
 #include "core/common/font_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class RosenFontManager : public FontManager {
     DECLARE_ACE_TYPE(RosenFontManager, FontManager);
@@ -32,6 +32,6 @@ public:
     void LoadSystemFont() override;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_FONT_ROSEN_FONT_MANAGER_H

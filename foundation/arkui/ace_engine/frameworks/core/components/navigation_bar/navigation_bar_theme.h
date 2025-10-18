@@ -23,7 +23,7 @@
 #include "core/components/theme/theme_constants_defines.h"
 #include "core/components_ng/property/border_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class NavigationBarTheme : public virtual Theme {
     DECLARE_ACE_TYPE(NavigationBarTheme, Theme);
@@ -655,6 +655,6 @@ private:
     int toolbarBackgroundBlurStyle_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NAVIGATION_BAR_NAVIGATION_BAR_THEME_H

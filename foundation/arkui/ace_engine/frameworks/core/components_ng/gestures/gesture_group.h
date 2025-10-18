@@ -24,7 +24,7 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/gestures/gesture_info.h"
 #include "core/components_ng/gestures/pan_gesture.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 #define MAX_BYTES_SIZE (1024 * 1024 * 10)
 class ACE_FORCE_EXPORT GestureGroup : public Gesture {
@@ -60,6 +60,6 @@ private:
     GestureMode mode_;
     std::vector<RefPtr<Gesture>> gestures_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_GESTURE_GROUP_H

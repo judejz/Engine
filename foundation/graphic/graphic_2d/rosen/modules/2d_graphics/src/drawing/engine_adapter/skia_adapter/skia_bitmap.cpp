@@ -30,7 +30,7 @@
 #include "utils/data.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaBitmap::SkiaBitmap() : skiaBitmap_() {}
@@ -318,4 +318,4 @@ ImageInfo SkiaBitmap::GetImageInfo()
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

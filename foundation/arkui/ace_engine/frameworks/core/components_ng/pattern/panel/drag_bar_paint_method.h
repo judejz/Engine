@@ -21,7 +21,7 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class DragBarPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(DragBarPaintMethod, NodePaintMethod)
@@ -57,5 +57,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(DragBarPaintMethod);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PANEL_DRAG_BAR_PAINT_METHOD_H

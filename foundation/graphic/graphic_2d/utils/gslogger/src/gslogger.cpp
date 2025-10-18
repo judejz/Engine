@@ -63,7 +63,7 @@ void Gslogger::Stderr(Gslogger& logger, enum LOG_PHASE phase)
 void Gslogger::Hilog(Gslogger& logger, enum LOG_PHASE phase)
 {
     struct HilogData {
-        OHOS::HiviewDFX::HiLogLabel hiLogLabel;
+        Keels::HiviewDFX::HiLogLabel hiLogLabel;
     };
     auto data = logger.GetData<struct HilogData>();
     if (phase == LOG_PHASE::BEGIN) {
@@ -73,22 +73,22 @@ void Gslogger::Hilog(Gslogger& logger, enum LOG_PHASE phase)
     }
 
     // LOG_PHASE::END
-    auto fn = OHOS::HiviewDFX::HiLog::Debug;
+    auto fn = Keels::HiviewDFX::HiLog::Debug;
     switch (logger.GetLevel()) {
         case LOG_LEVEL::DEBUG:
-            fn = OHOS::HiviewDFX::HiLog::Debug;
+            fn = Keels::HiviewDFX::HiLog::Debug;
             break;
         case LOG_LEVEL::INFO:
-            fn = OHOS::HiviewDFX::HiLog::Info;
+            fn = Keels::HiviewDFX::HiLog::Info;
             break;
         case LOG_LEVEL::WARN:
-            fn = OHOS::HiviewDFX::HiLog::Warn;
+            fn = Keels::HiviewDFX::HiLog::Warn;
             break;
         case LOG_LEVEL::ERROR:
-            fn = OHOS::HiviewDFX::HiLog::Error;
+            fn = Keels::HiviewDFX::HiLog::Error;
             break;
         case LOG_LEVEL::FATAL:
-            fn = OHOS::HiviewDFX::HiLog::Fatal;
+            fn = Keels::HiviewDFX::HiLog::Fatal;
             break;
     }
     fn(data->hiLogLabel, "%{public}s", logger.str().c_str());

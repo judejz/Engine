@@ -33,12 +33,12 @@
 #include "core/components_ng/render/animation_utils.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextFieldOverlayModifier : public ScrollBarOverlayModifier {
     DECLARE_ACE_TYPE(TextFieldOverlayModifier, ScrollBarOverlayModifier);
 
 public:
-    TextFieldOverlayModifier(const WeakPtr<OHOS::Ace::NG::Pattern>& pattern, WeakPtr<ScrollEdgeEffect>&& edgeEffect);
+    TextFieldOverlayModifier(const WeakPtr<Keels::Ace::NG::Pattern>& pattern, WeakPtr<ScrollEdgeEffect>&& edgeEffect);
     ~TextFieldOverlayModifier() override = default;
 
     void onDraw(DrawingContext& context) override;
@@ -117,6 +117,6 @@ private:
     RectF textRect_;
     ACE_DISALLOW_COPY_AND_MOVE(TextFieldOverlayModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_FIELD_TEXT_FIELD_OVERLAY_MODIFIER_H

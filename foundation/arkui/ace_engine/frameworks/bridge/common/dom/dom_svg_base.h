@@ -21,7 +21,7 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/core/components/common/properties/svg_paint_state.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class DOMSvgBase : public DOMNode {
     DECLARE_ACE_TYPE(DOMSvgBase, DOMNode);
 
@@ -33,6 +33,6 @@ protected:
     void InheritAttrs(const RefPtr<DOMNode>& parentNode);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_SVG_BASE_H

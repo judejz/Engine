@@ -24,7 +24,7 @@
 #include "platform/drawing/rs_surface.h"
 #include "platform/drawing/rs_surface_frame.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderContext;
 using OnRenderFunc = bool (*)(const void*, const size_t, const int32_t, const int32_t, const uint64_t);
@@ -64,6 +64,6 @@ private:
     OnRenderFunc onRender_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_SRC_PLATFORM_WINDOWS_RS_SURFACE_WINDOWS_H

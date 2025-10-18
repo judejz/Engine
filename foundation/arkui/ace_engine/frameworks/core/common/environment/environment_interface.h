@@ -20,7 +20,7 @@
 #include "base/thread/task_executor.h"
 #include "core/common/environment/environment.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class EnvironmentInterface {
 public:
@@ -29,6 +29,6 @@ public:
     virtual RefPtr<Environment> GetEnvironment(const RefPtr<TaskExecutor>& taskExecutor) const = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ENVIRONMENT_ENVIRONMENT_INTERFACE_H

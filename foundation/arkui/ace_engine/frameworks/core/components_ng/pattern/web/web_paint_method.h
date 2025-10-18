@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/web/web_content_modifier.h"
 #include "core/components_ng/render/render_surface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT WebPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(WebPaintMethod, NodePaintMethod)
 public:
@@ -33,5 +33,5 @@ private:
     RefPtr<WebContentModifier> WebContentModifier_;
     RefPtr<NG::RenderSurface> renderSuface_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WEB_PAINT_METHOD_H

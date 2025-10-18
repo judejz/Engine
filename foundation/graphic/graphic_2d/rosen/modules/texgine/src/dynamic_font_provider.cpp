@@ -25,7 +25,7 @@
 #include "typeface.h"
 #include "variant_font_style_set.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define PARAMETERERROR 1
@@ -78,4 +78,4 @@ std::shared_ptr<VariantFontStyleSet> DynamicFontProvider::MatchFamily(const std:
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

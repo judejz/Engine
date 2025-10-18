@@ -21,7 +21,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t BAR_DISAPPEAR_DELAY_DURATION = 2000; // 2000ms
 constexpr int32_t BAR_DISAPPEAR_DURATION = 300;        // 300ms
@@ -724,4 +724,4 @@ void ScrollBarPattern::SetReverse(bool reverse)
 {
     isReverse_ = reverse;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

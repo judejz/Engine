@@ -21,7 +21,7 @@
 #include "animation/rs_interpolator.h"
 #include "animation/rs_render_particle_system.h"
 #include "common/rs_color.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr float DEGREE_TO_RADIAN = M_PI / 180;
 constexpr int RAND_PRECISION = 10000;
@@ -776,4 +776,4 @@ Vector2f RSRenderParticle::CalculateParticlePosition(
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

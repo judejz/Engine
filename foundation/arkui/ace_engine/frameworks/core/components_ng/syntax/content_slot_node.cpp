@@ -15,7 +15,7 @@
 
 #include "core/components_ng/syntax/content_slot_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<ContentSlotNode> ContentSlotNode::GetOrCreateContentSlot(int32_t nodeId)
 {
@@ -28,4 +28,4 @@ RefPtr<ContentSlotNode> ContentSlotNode::GetOrCreateContentSlot(int32_t nodeId)
     return node;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

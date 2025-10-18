@@ -18,7 +18,7 @@
 
 #include "algo_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SaturationFilter : public AlgoFilter {
 public:
@@ -37,5 +37,5 @@ private:
     GLint saturationID_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // SATURATION_FILTER_H

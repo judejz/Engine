@@ -20,7 +20,7 @@
 
 #include "core/common/task_runner_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class TaskRunners {
 public:
     TaskRunners(std::string label, RefPtr<TaskRunnerAdapter>& platform, RefPtr<TaskRunnerAdapter>& gpu,
@@ -42,5 +42,5 @@ private:
     RefPtr<TaskRunnerAdapter> ui_;
     RefPtr<TaskRunnerAdapter> io_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMMON_TASK_RUNNERS_H

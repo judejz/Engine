@@ -30,8 +30,8 @@
 #include "app_main.h"
 #include "window_view_adapter.h"
 
-using AppMain = OHOS::AbilityRuntime::Platform::AppMain;
-using WindowViwAdapter = OHOS::AbilityRuntime::Platform::WindowViewAdapter;
+using AppMain = Keels::AbilityRuntime::Platform::AppMain;
+using WindowViwAdapter = Keels::AbilityRuntime::Platform::WindowViewAdapter;
 int32_t CURRENT_STAGE_INSTANCE_Id = 0;
 @interface StageViewController () <UITraitEnvironment, WindowViewDelegate> {
     int32_t _instanceId;

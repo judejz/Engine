@@ -18,12 +18,12 @@
 
 #include "base/perf/socperf_client.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class SocPerfClientImpl : public SocPerfClient {
 public:
     SocPerfClientImpl() = default;
     ~SocPerfClientImpl() override = default;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_OSAL_SOCPERF_CLIENT_IMPL_H

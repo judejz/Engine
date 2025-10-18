@@ -20,9 +20,9 @@
 #include "color_space.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static constexpr int32_t PIXEL_MAP_TEST_WIDTH = 3;
 static constexpr int32_t PIXEL_MAP_TEST_HEIGHT = 3;
@@ -106,7 +106,7 @@ std::unique_ptr<PixelMap> ConstructPixelMap(uint32_t** dataIn)
         data[i] = 0xFFFF0000;
     }
     InitializationOptions opts;
-    opts.pixelFormat = OHOS::Media::PixelFormat::ARGB_8888;
+    opts.pixelFormat = Keels::Media::PixelFormat::ARGB_8888;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
     opts.size.width = PIXEL_MAP_TEST_WIDTH;
     opts.size.height = PIXEL_MAP_TEST_HEIGHT;
@@ -1259,10 +1259,10 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap039, TestSize.Level3)
     info.pixelFormat = PixelFormat::ALPHA_8;
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
-    OHOS::ColorManager::ColorSpace grColorSpace =
-        OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+    Keels::ColorManager::ColorSpace grColorSpace =
+        Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::SRGB);
     pixelMap.InnerSetColorSpace(grColorSpace);
-    OHOS::ColorManager::ColorSpace outColorSpace = pixelMap.InnerGetGrColorSpace();
+    Keels::ColorManager::ColorSpace outColorSpace = pixelMap.InnerGetGrColorSpace();
     EXPECT_TRUE(SkColorSpace::Equals(outColorSpace.ToSkColorSpace().get(), grColorSpace.ToSkColorSpace().get()));
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap039 InnerSetColorSpace end";
 }
@@ -1285,15 +1285,15 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap040, TestSize.Level3)
     const uint32_t dataLength = PIXEL_MAP_TEST_WIDTH * PIXEL_MAP_TEST_HEIGHT;
     vector<uint32_t> data(dataLength, PIXEL_MAP_TEST_PIXEL);
     InitializationOptions opts;
-    opts.pixelFormat = OHOS::Media::PixelFormat::RGBA_8888;
+    opts.pixelFormat = Keels::Media::PixelFormat::RGBA_8888;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
     opts.size.width = PIXEL_MAP_TEST_WIDTH;
     opts.size.height = PIXEL_MAP_TEST_HEIGHT;
 
     auto pixelmap = PixelMap::Create(data.data(), dataLength, opts);
-    auto grColorSpace = OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+    auto grColorSpace = Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::SRGB);
     pixelmap->InnerSetColorSpace(grColorSpace);
-    auto applyGrColorSpace = OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::DISPLAY_P3);
+    auto applyGrColorSpace = Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::DISPLAY_P3);
     pixelmap->ApplyColorSpace(applyGrColorSpace);
 
     auto pixelZero = pixelmap->GetPixel32(POINT_ZERO, POINT_ZERO);
@@ -1312,15 +1312,15 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap041, TestSize.Level3)
     const uint32_t dataLength = PIXEL_MAP_TEST_WIDTH * PIXEL_MAP_TEST_HEIGHT;
     vector<uint32_t> data(dataLength, PIXEL_MAP_TEST_PIXEL);
     InitializationOptions opts;
-    opts.pixelFormat = OHOS::Media::PixelFormat::RGBA_8888;
+    opts.pixelFormat = Keels::Media::PixelFormat::RGBA_8888;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
     opts.size.width = PIXEL_MAP_TEST_WIDTH;
     opts.size.height = PIXEL_MAP_TEST_HEIGHT;
 
     auto pixelmap = PixelMap::Create(data.data(), dataLength, opts);
-    auto grColorSpace = OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+    auto grColorSpace = Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::SRGB);
     pixelmap->InnerSetColorSpace(grColorSpace);
-    auto applyGrColorSpace = OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::ADOBE_RGB);
+    auto applyGrColorSpace = Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::ADOBE_RGB);
     pixelmap->ApplyColorSpace(applyGrColorSpace);
 
     auto pixelZero = pixelmap->GetPixel32(POINT_ZERO, POINT_ZERO);
@@ -1339,15 +1339,15 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap042, TestSize.Level3)
     const uint32_t dataLength = PIXEL_MAP_TEST_WIDTH * PIXEL_MAP_TEST_HEIGHT;
     vector<uint32_t> data(dataLength, PIXEL_MAP_TEST_PIXEL);
     InitializationOptions opts;
-    opts.pixelFormat = OHOS::Media::PixelFormat::RGBA_8888;
+    opts.pixelFormat = Keels::Media::PixelFormat::RGBA_8888;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
     opts.size.width = PIXEL_MAP_TEST_WIDTH;
     opts.size.height = PIXEL_MAP_TEST_HEIGHT;
 
     auto pixelmap = PixelMap::Create(data.data(), dataLength, opts);
-    auto grColorSpace = OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+    auto grColorSpace = Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::SRGB);
     pixelmap->InnerSetColorSpace(grColorSpace);
-    auto applyGrColorSpace = OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::DCI_P3);
+    auto applyGrColorSpace = Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::DCI_P3);
     pixelmap->ApplyColorSpace(applyGrColorSpace);
 
     auto pixelZero = pixelmap->GetPixel32(POINT_ZERO, POINT_ZERO);
@@ -1366,15 +1366,15 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap043, TestSize.Level3)
     const uint32_t dataLength = PIXEL_MAP_TEST_WIDTH * PIXEL_MAP_TEST_HEIGHT;
     vector<uint32_t> data(dataLength, PIXEL_MAP_TEST_PIXEL);
     InitializationOptions opts;
-    opts.pixelFormat = OHOS::Media::PixelFormat::RGBA_8888;
+    opts.pixelFormat = Keels::Media::PixelFormat::RGBA_8888;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
     opts.size.width = PIXEL_MAP_TEST_WIDTH;
     opts.size.height = PIXEL_MAP_TEST_HEIGHT;
 
     auto pixelmap = PixelMap::Create(data.data(), dataLength, opts);
-    auto grColorSpace = OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+    auto grColorSpace = Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::SRGB);
     pixelmap->InnerSetColorSpace(grColorSpace);
-    auto applyGrColorSpace = OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::BT2020);
+    auto applyGrColorSpace = Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::BT2020);
     pixelmap->ApplyColorSpace(applyGrColorSpace);
 
     auto pixelZero = pixelmap->GetPixel32(POINT_ZERO, POINT_ZERO);
@@ -1413,7 +1413,7 @@ std::unique_ptr<PixelMap> CreatePixelMapCommon(int32_t width, int32_t height)
         data[i] = 0xFFFF0000;
     }
     InitializationOptions opts;
-    opts.pixelFormat = OHOS::Media::PixelFormat::ARGB_8888;
+    opts.pixelFormat = Keels::Media::PixelFormat::ARGB_8888;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
     opts.size.width = width;
     opts.size.height = height;
@@ -1792,7 +1792,7 @@ HWTEST_F(ImagePixelMapTest, SetAlpha001, TestSize.Level3)
     const uint32_t dataLength = 64;
     uint32_t data[64] = { 0 };
     InitializationOptions opts;
-    opts.pixelFormat = OHOS::Media::PixelFormat::RGBA_F16;
+    opts.pixelFormat = Keels::Media::PixelFormat::RGBA_F16;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
     opts.size.width = 8;  // 8 means pielmap width
     opts.size.height = 8; // 8 means pielmap height
@@ -1838,7 +1838,7 @@ HWTEST_F(ImagePixelMapTest, SetAlpha002, TestSize.Level3)
     const uint32_t dataLength = 64;
     uint32_t data[64] = { 0 };
     InitializationOptions opts;
-    opts.pixelFormat = OHOS::Media::PixelFormat::ALPHA_8;
+    opts.pixelFormat = Keels::Media::PixelFormat::ALPHA_8;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
     opts.size.width = 8;  // 8 means pielmap width
     opts.size.height = 8; // 8 means pielmap height
@@ -1959,4 +1959,4 @@ HWTEST_F(ImagePixelMapTest, ModifyImageProperty001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ModifyImageProperty001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

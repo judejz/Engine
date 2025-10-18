@@ -26,7 +26,7 @@
 #include "sys_binder.h"
 #include "sandbox_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t LARGE_MALLOC = 200000000;
@@ -291,4 +291,4 @@ std::shared_ptr<MessageParcel> RSAshmemHelper::ParseFromAshmemParcel(MessageParc
     return dataParcel;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

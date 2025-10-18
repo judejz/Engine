@@ -18,13 +18,13 @@
 
 #include "frameworks/core/components/common/properties/color.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct BlurParameter {
     float radius { 0.0f };
     float saturation { 0.0f };
     float brightness { 0.0f };
     Color maskColor;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_BLUR_PARAMETER_H

@@ -21,7 +21,7 @@
 #include <unistd.h>
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSTaskDispatcher final {
 public:
@@ -42,5 +42,5 @@ private:
     std::unordered_map<pid_t, std::function<void(RSTask, bool)>> taskDispatchFuncMap_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_BASE_PIPELINE_RS_TASK_DISPATCHER_H

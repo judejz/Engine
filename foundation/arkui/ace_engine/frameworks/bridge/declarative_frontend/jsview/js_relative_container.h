@@ -18,7 +18,7 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSRelativeContainer : public JSContainerBase {
 public:
@@ -30,5 +30,5 @@ public:
     static void JsGuideline(const JSCallbackInfo& info);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_RELATIVE_CONTAINER_H

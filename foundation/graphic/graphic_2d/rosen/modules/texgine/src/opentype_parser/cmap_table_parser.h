@@ -21,7 +21,7 @@
 
 #include "opentype_basic_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 struct EncodingRecord {
@@ -49,6 +49,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_OPENTYPE_PARSER_CMAP_TABLE_PARSER_H

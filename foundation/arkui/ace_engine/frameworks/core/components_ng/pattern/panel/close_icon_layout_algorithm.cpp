@@ -18,7 +18,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/property/measure_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void CloseIconLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
     CHECK_NULL_VOID(layoutWrapper);
@@ -37,4 +37,4 @@ void CloseIconLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
         child->Layout();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

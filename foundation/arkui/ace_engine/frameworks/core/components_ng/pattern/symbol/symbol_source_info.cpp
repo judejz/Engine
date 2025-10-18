@@ -15,7 +15,7 @@
 
 #include "symbol_source_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 SymbolSourceInfo::SymbolSourceInfo(std::uint32_t codeId)
 {
@@ -32,4 +32,4 @@ bool SymbolSourceInfo::operator!=(const SymbolSourceInfo& info) const
     return !(operator==(info));
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

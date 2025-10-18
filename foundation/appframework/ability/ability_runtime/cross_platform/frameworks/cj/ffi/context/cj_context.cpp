@@ -24,11 +24,11 @@
 #include "hilog_tag_wrapper.h"
 #include "js_context_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace FfiContext {
-using namespace OHOS::FFI;
-using namespace OHOS::AbilityRuntime;
-using namespace OHOS::CJSystemapi::BundleManager;
+using namespace Keels::FFI;
+using namespace Keels::AbilityRuntime;
+using namespace Keels::CJSystemapi::BundleManager;
 
 std::shared_ptr<AbilityRuntime::Context> GetContextFromCJ(int64_t id)
 {
@@ -297,4 +297,4 @@ CJ_EXPORT int64_t FfiCreateBaseContextFromNapi(napi_env env, napi_value baseCont
 }
 }
 } // namespace FfiContext
-} // namespace OHOS
+} // namespace Keels

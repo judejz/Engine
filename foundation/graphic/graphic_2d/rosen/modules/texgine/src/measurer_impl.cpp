@@ -22,7 +22,7 @@
 #endif
 #include "text_converter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define INVALID_TEXT_LENGTH (-1)
@@ -509,4 +509,4 @@ void MeasurerImpl::GenerateHBFeatures(std::vector<hb_feature_t>& fontFeatures, c
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

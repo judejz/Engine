@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/web/richtext_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT RichTextModelNG : public OHOS::Ace::RichTextModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT RichTextModelNG : public Keels::Ace::RichTextModel {
 public:
     void Create(const std::string&) override;
     void SetOnPageStart(std::function<void(const BaseEventInfo*)>&& onStarted) override;
@@ -28,5 +28,5 @@ public:
 private:
     bool isDataEmpty_ = true;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WEB_RICHTEXT_MODEL_NG_H

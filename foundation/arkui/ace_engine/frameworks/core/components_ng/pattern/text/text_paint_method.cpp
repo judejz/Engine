@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 TextPaintMethod::TextPaintMethod(const WeakPtr<Pattern>& pattern, float baselineOffset,
     RefPtr<TextContentModifier> textContentModifier, RefPtr<TextOverlayModifier> textOverlayModifier)
     : pattern_(pattern), baselineOffset_(baselineOffset), textContentModifier_(std::move(textContentModifier)),
@@ -130,4 +130,4 @@ void TextPaintMethod::UpdateOverlayModifier(PaintWrapper* paintWrapper)
         textOverlayModifier_->SetIsClip(context->GetClipEdge().value());
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

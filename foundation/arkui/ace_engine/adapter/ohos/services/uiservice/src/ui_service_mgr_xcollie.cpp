@@ -21,13 +21,13 @@
 #include "xcollie/xcollie.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 UIServiceMgrXCollie::UIServiceMgrXCollie(const std::string& tag, uint32_t timeoutSeconds)
 {
     tag_ = tag;
 #ifdef UISERVICE_MGR_XCOLLIE_ENABLE
     id_ = HiviewDFX::XCollie::GetInstance().SetTimer(tag_, timeoutSeconds, nullptr, nullptr,
-        OHOS::HiviewDFX::XCOLLIE_FLAG_LOG | OHOS::HiviewDFX::XCOLLIE_FLAG_RECOVERY);
+        Keels::HiviewDFX::XCOLLIE_FLAG_LOG | Keels::HiviewDFX::XCOLLIE_FLAG_RECOVERY);
 #else
     id_ = -1;
 #endif
@@ -51,4 +51,4 @@ void UIServiceMgrXCollie::CancelUIServiceMgrXCollie()
         LOGI("cancel UIServiceMgrXCollie, tag: %{public}s, id: %{public}d", tag_.c_str(), id_);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

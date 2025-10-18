@@ -24,7 +24,7 @@
 #include "src/core/SkWriteBuffer.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaData::SkiaData() noexcept : skData_(nullptr) {}
@@ -130,4 +130,4 @@ std::shared_ptr<Data> SkiaData::Serialize() const
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

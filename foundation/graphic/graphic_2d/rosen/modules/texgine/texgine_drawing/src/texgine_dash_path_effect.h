@@ -20,7 +20,7 @@
 
 #include "texgine_path_effect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TexgineDashPathEffect {
@@ -36,6 +36,6 @@ public:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_TEXGINE_DRAWING_TEXGINE_DASH_PATH_EFFECT_H

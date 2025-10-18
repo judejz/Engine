@@ -20,7 +20,7 @@
 #include "base/memory/referenced.h"
 #include "base/utils/string_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class MutableSpanString;
 
@@ -29,6 +29,6 @@ public:
     static RefPtr<MutableSpanString> FromHtml(const std::string& str);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_TEXT_ACE_TEXT_HTML_UTILS_H

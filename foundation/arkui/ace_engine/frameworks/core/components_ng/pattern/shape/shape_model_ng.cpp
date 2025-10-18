@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/shape/shape_container_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr double DEFAULT_OPACITY = 1.0;
 constexpr double STROKE_MITERLIMIT_DEFAULT = 4.0f;
@@ -41,9 +41,9 @@ ShapeModel* ShapeModel::GetInstance()
     }
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr double FILL_OPACITY_MIN = 0.0f;
 constexpr double FILL_OPACITY_MAX = 1.0f;
 
@@ -202,4 +202,4 @@ void ShapeModelNG::SetBitmapMesh(FrameNode* frameNode, std::vector<double>& mesh
     ACE_UPDATE_NODE_PAINT_PROPERTY(
         ShapeContainerPaintProperty, ImageMesh, ImageMesh(mesh, (int32_t)column, (int32_t)row), frameNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

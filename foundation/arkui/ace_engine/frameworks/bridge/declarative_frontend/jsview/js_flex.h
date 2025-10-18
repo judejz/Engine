@@ -23,7 +23,7 @@
 #include "core/components/flex/flex_component.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSFlex : public JSContainerBase {
 public:
@@ -68,5 +68,5 @@ private:
     static void SetHeight(const JSRef<JSVal>& jsValue);
 }; // JSFlex class
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_FLEX_H

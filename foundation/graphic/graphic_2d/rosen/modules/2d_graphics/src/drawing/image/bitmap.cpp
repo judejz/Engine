@@ -17,7 +17,7 @@
 
 #include "impl_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Bitmap::Bitmap() : bmpImplPtr(ImplFactory::CreateBitmapImpl()) {}
@@ -185,4 +185,4 @@ bool Bitmap::Deserialize(std::shared_ptr<Data> data)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -48,7 +48,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float NORMAL_LENGTH = 100.0f;
 constexpr int64_t FORM_ID_OF_TDD = 123456;
@@ -977,27 +977,27 @@ HWTEST_F(FormTestNg, GetFormDimensionHeight, TestSize.Level1)
     dimensionHeight = pattern->GetFormDimensionHeight(0xFFFFFFFF);
     EXPECT_EQ(dimensionHeight, 0);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
     dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
     EXPECT_EQ(dimensionHeight, 1);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_2);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_1_2);
     dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
     EXPECT_EQ(dimensionHeight, 1);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_2_2);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_2_2);
     dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
     EXPECT_EQ(dimensionHeight, 2);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_2_4);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_2_4);
     dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
     EXPECT_EQ(dimensionHeight, 2);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_4_4);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_4_4);
     dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
     EXPECT_EQ(dimensionHeight, 4);
 
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_6_4);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_6_4);
     dimensionHeight = pattern->GetFormDimensionHeight(pattern->cardInfo_.dimension);
     EXPECT_EQ(dimensionHeight, 6);
 }
@@ -1023,7 +1023,7 @@ HWTEST_F(FormTestNg, FormSkeletonTest001, TestSize.Level1)
     double cardHeight = 140.0;
     pattern->cardInfo_.width = Dimension(cardWidth);
     pattern->cardInfo_.height = Dimension(cardHeight);
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_2_4);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_2_4);
 
     /**
      * @tc.steps: step3. Create a colume node of form skeleton by CreateColumnNode.
@@ -1077,7 +1077,7 @@ HWTEST_F(FormTestNg, FormSkeletonTest002, TestSize.Level1)
     double cardHeight = 140.0;
     pattern->cardInfo_.width = Dimension(cardWidth);
     pattern->cardInfo_.height = Dimension(cardHeight);
-    pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_2_4);
+    pattern->cardInfo_.dimension = static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_2_4);
 
     /**
      * @tc.steps: step3. Create a form skeleton view by LoadFormSkeleton.
@@ -1095,7 +1095,7 @@ HWTEST_F(FormTestNg, FormSkeletonTest002, TestSize.Level1)
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
     std::shared_ptr<Rosen::RSSurfaceNode> rsSurfaceNode;
-    rsSurfaceNode = std::make_shared<OHOS::Rosen::RSSurfaceNode>(surfaceNodeConfig, true);
+    rsSurfaceNode = std::make_shared<Keels::Rosen::RSSurfaceNode>(surfaceNodeConfig, true);
     ASSERT_NE(rsSurfaceNode, nullptr);
     auto externalRenderContext = pattern->GetExternalRenderContext();
     ASSERT_NE(externalRenderContext, nullptr);
@@ -1103,8 +1103,8 @@ HWTEST_F(FormTestNg, FormSkeletonTest002, TestSize.Level1)
     ASSERT_NE(renderContext, nullptr);
 
     AAFwk::Want want;
-    want.SetParam(OHOS::AppExecFwk::Constants::FORM_IS_DYNAMIC, true);
-    want.SetParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM, false);
+    want.SetParam(Keels::AppExecFwk::Constants::FORM_IS_DYNAMIC, true);
+    want.SetParam(Keels::AppExecFwk::Constants::FORM_IS_RECOVER_FORM, false);
     pattern->FireFormSurfaceNodeCallback(rsSurfaceNode, want);
     ASSERT_EQ(host->GetLastChild(), nullptr);
     bool isTransparencyEnabled = true;
@@ -1541,4 +1541,4 @@ HWTEST_F(FormTestNg, CheckFormBundleForbidden, TestSize.Level1)
     bool isForbidden = pattern->CheckFormBundleForbidden("MyBundleName");
     ASSERT_EQ(isForbidden, false);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/custom/custom_measure_layout_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 bool CustomNodePattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config)
 {
@@ -35,4 +35,4 @@ bool CustomNodePattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& di
     return false;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

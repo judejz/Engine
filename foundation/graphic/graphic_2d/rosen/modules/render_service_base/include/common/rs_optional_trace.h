@@ -73,7 +73,7 @@ class RSOptionalTrace {
 public:
     RSOptionalTrace(const std::string& traceStr)
     {
-        debugTraceEnable_ = OHOS::Rosen::RSSystemProperties::GetDebugTraceEnabled();
+        debugTraceEnable_ = Keels::Rosen::RSSystemProperties::GetDebugTraceEnabled();
         if (debugTraceEnable_) {
             RS_TRACE_BEGIN(traceStr);
         }
@@ -93,7 +93,7 @@ class RSProcessTrace {
 public:
     RSProcessTrace(bool forceEnable, const std::string& traceStr)
     {
-        debugTraceEnable_ = OHOS::Rosen::RSSystemProperties::GetDebugTraceEnabled();
+        debugTraceEnable_ = Keels::Rosen::RSSystemProperties::GetDebugTraceEnabled();
         forceEnable_ = forceEnable;
         if (debugTraceEnable_ || forceEnable_) {
             RS_TRACE_BEGIN(traceStr);

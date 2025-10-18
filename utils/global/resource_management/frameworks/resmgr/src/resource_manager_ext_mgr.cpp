@@ -18,7 +18,7 @@
 #include <dlfcn.h>
 #include "hilog_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 ResourceManagerExtMgr::ResourceManagerExtMgr()
@@ -66,5 +66,5 @@ bool ResourceManagerExtMgr::Init(std::shared_ptr<ResourceManager> &resMgrExt, co
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

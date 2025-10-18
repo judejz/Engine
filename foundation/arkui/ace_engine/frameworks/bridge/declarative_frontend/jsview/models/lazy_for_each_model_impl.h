@@ -19,7 +19,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/syntax/lazy_for_each_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class LazyForEachModelImpl : public LazyForEachModel {
 public:
@@ -30,5 +30,5 @@ public:
     void OnMove(std::function<void(int32_t, int32_t)>&& onMove) override {};
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_LAZY_FOREACH_MODEL_IMPL_H

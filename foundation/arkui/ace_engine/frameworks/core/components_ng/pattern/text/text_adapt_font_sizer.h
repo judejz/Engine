@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/text/text_styles.h"
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PipelineContext;
 
 class TextAdaptFontSizer : public virtual AceType {
@@ -63,6 +63,6 @@ private:
     virtual bool IsAdaptExceedLimit(const SizeF& maxSize);
     double lineHeight_ = 0.0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_TEXT_ADAPT_FONT_SIZER_H

@@ -18,11 +18,11 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUIGridModifier* GetGridModifier();
 const CJUIGridModifier* GetCJUIGridModifier();
 void SetOnGridScrollIndex(ArkUINodeHandle node, void* extraParam);
 void ResetOnGridScrollIndex(ArkUINodeHandle node);
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_GRID_MODIFIER_H

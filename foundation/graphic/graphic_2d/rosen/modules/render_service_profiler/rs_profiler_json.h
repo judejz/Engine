@@ -18,7 +18,7 @@
 
 #include <sstream>
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class JsonWriter {
 public:
     JsonWriter() = default;
@@ -127,6 +127,6 @@ private:
 private:
     std::stringstream stream_;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // RENDER_SERVICE_PROFILER_JSONWRAPPER_H

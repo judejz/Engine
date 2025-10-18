@@ -14,7 +14,7 @@
  */
 #include "core/common/ai/data_detector_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void DataDetectorAdapter::InitTextDetect(int32_t startPos, std::string detectText) {}
 void DataDetectorAdapter::SetTextDetectTypes(const std::string& types) {}
 bool DataDetectorAdapter::ParseOriText(const std::unique_ptr<JsonValue>& entityJson, std::string& text)
@@ -44,4 +44,4 @@ std::function<void()> GetDetectDelayTask(const std::map<int32_t, AISpan>& aiSpan
 {
     return []() {};
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -25,7 +25,7 @@
 #include "core/gestures/tap_gesture.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void GestureModelImpl::Create(int32_t priorityNum, int32_t gestureMaskNum)
 {
     RefPtr<GestureProcessor> gestureProcessor;
@@ -194,4 +194,4 @@ void GestureModelImpl::SetOnActionFunc(const GestureEventFunc& gestureEventFunc,
             break;
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

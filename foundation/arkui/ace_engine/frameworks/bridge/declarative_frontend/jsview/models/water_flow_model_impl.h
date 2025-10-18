@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/waterflow/water_flow_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class WaterFlowModelImpl : public WaterFlowModel {
 public:
     void Create() override;
@@ -58,5 +58,5 @@ public:
     void SetScrollBarColor(const std::string& /* value */) override {};
     void SetScrollBarWidth(const std::string& /* value */) override {};
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_WATER_FLOW_MODEL_IMPL_H

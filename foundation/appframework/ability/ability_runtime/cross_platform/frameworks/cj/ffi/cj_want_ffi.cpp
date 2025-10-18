@@ -28,8 +28,8 @@
 #include "nlohmann/json.hpp"
 using json = nlohmann::json;
 
-using OHOS::AAFwk::Want;
-using OHOS::AppExecFwk::ElementName;
+using Keels::AAFwk::Want;
+using Keels::AppExecFwk::ElementName;
 
 // Attention: The function does not handle entities.
 WantHandle FFICJWantCreateWithWantInfo(CJWantParams params)
@@ -51,7 +51,7 @@ WantHandle FFICJWantCreateWithWantInfo(CJWantParams params)
     // want->SetUri(params.uri);
     // want->SetAction(params.action);
     // want->SetType(params.wantType);
-    // want->SetParams(OHOS::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(params.parameters));
+    // want->SetParams(Keels::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(params.parameters));
 
     return want;
 }
@@ -146,7 +146,7 @@ CJWantParams* FFICJWantGetWantInfo(WantHandle want)
     // buffer->action = CreateCStringFromString(actualWant->GetAction());
     // buffer->wantType = CreateCStringFromString(actualWant->GetType());
     // buffer->entities = const_cast<std::vector<std::string>*>(&(actualWant->GetEntities()));
-    // buffer->parameters = CreateCStringFromString(OHOS::AAFwk::WantParamWrapper(actualWant->GetParams()).ToString());
+    // buffer->parameters = CreateCStringFromString(Keels::AAFwk::WantParamWrapper(actualWant->GetParams()).ToString());
     return buffer;
 }
 

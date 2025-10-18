@@ -33,10 +33,10 @@
 #include "core/components_ng/property/transition_property.h"
 
 #ifdef TABS_SUPPORTED
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT TabsController : public OHOS::FFI::FFIData {
-    DECL_TYPE(TabsController, OHOS::FFI::FFIData)
+class ACE_EXPORT TabsController : public Keels::FFI::FFIData {
+    DECL_TYPE(TabsController, Keels::FFI::FFIData)
 public:
     TabsController();
     virtual ~TabsController();
@@ -64,8 +64,8 @@ private:
     RefPtr<NG::TabsControllerNG> swiperController_; // used by ng structure
 };
 
-class ACE_EXPORT CJTabContentTransitionProxy : public OHOS::FFI::FFIData {
-    DECL_TYPE(CJTabContentTransitionProxy, OHOS::FFI::FFIData)
+class ACE_EXPORT CJTabContentTransitionProxy : public Keels::FFI::FFIData {
+    DECL_TYPE(CJTabContentTransitionProxy, Keels::FFI::FFIData)
 public:
     explicit CJTabContentTransitionProxy(const RefPtr<TabContentTransitionProxy>& proxy)
     {
@@ -90,7 +90,7 @@ public:
 private:
     RefPtr<TabContentTransitionProxy> proxy_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif
 
 using VectorInt32Ptr = void*;
@@ -276,7 +276,7 @@ CJ_EXPORT int64_t FfiOHOSAceFrameworkTabsControllerCtor();
 CJ_EXPORT void FfiOHOSAceFrameworkTabsControllerChangeIndex(int64_t self, int32_t index);
 CJ_EXPORT void FfiOHOSAceFrameworkTabsControllerPreloadItems(int64_t selfId, VectorInt32Ptr indices);
 CJ_EXPORT void FfiOHOSAceFrameworkTabsControllerSetTabBarTranslate(
-    int64_t selfId, OHOS::Ace::Framework::CTranslateOptions translate);
+    int64_t selfId, Keels::Ace::Framework::CTranslateOptions translate);
 CJ_EXPORT void FfiOHOSAceFrameworkTabsControllerSetTabBarOpacity(int64_t selfId, double opacity);
 CJ_EXPORT void FfiOHOSAceFrameworkTabContentCreate();
 CJ_EXPORT void FfiOHOSAceFrameworkTabContentPop();

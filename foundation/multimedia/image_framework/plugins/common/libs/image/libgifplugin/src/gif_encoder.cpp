@@ -24,7 +24,7 @@
 #undef LOG_TAG
 #define LOG_TAG "GifEncoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 using namespace Media;
@@ -730,4 +730,4 @@ bool GifEncoder::Write(const uint8_t* data, size_t data_size)
 }
 
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

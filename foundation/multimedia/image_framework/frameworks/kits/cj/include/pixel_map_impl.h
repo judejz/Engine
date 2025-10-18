@@ -20,10 +20,10 @@
 #include "image_source_impl.h"
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
-class FFI_EXPORT PixelMapImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(PixelMapImpl, OHOS::FFI::FFIData)
+class FFI_EXPORT PixelMapImpl : public Keels::FFI::FFIData {
+    DECL_TYPE(PixelMapImpl, Keels::FFI::FFIData)
 public:
     explicit PixelMapImpl(std::shared_ptr<PixelMap> ptr_);
     std::shared_ptr<PixelMap> GetRealPixelMap();
@@ -36,9 +36,9 @@ public:
     uint32_t GetBytesNumberPerRow();
     uint32_t ReadPixels(uint64_t& bufferSize, uint32_t& offset, uint32_t& stride, Rect& region, uint8_t* dst);
     uint32_t WritePixels(uint8_t* source, uint64_t& bufferSize, uint32_t& offset, uint32_t& stride, Rect& region);
-    uint32_t SetColorSpace(std::shared_ptr<OHOS::ColorManager::ColorSpace> colorSpace);
-    std::shared_ptr<OHOS::ColorManager::ColorSpace> GetColorSpace();
-    uint32_t ApplyColorSpace(std::shared_ptr<OHOS::ColorManager::ColorSpace> colorSpace);
+    uint32_t SetColorSpace(std::shared_ptr<Keels::ColorManager::ColorSpace> colorSpace);
+    std::shared_ptr<Keels::ColorManager::ColorSpace> GetColorSpace();
+    uint32_t ApplyColorSpace(std::shared_ptr<Keels::ColorManager::ColorSpace> colorSpace);
 
     void GetImageInfo(ImageInfo& imageInfo);
     void Scale(float xAxis, float yAxis);
@@ -58,6 +58,6 @@ private:
     std::shared_ptr<PixelMap> real_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif

@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderPropertyTest : public testing::Test {
 public:
     constexpr static float floatData[] = {
@@ -439,4 +439,4 @@ HWTEST_F(RSRenderPropertyTest, IsNearEqual002, TestSize.Level1)
     EXPECT_TRUE(property9.IsNearEqual(rectValue, zeroThreshold));
     EXPECT_TRUE(property7.IsEqual(pFilterValue));
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

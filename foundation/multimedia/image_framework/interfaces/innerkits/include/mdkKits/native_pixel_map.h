@@ -26,15 +26,15 @@ struct NativePixelMap_;
 };
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 PixelMapNapi* OH_PixelMapNative_GetPixelMapNapi(struct NativePixelMap_* nativePixelMap);
 
-std::shared_ptr<OHOS::Media::PixelMap> PixelMapNative_GetPixelMap(struct NativePixelMap_* nativePixelMap)
+std::shared_ptr<Keels::Media::PixelMap> PixelMapNative_GetPixelMap(struct NativePixelMap_* nativePixelMap)
 {
     auto ptr = OH_PixelMapNative_GetPixelMapNapi(nativePixelMap);
     return ptr == nullptr ? nullptr : ptr->GetPixelNapiInner();
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // NATIVE_PIXEL_MAP_H

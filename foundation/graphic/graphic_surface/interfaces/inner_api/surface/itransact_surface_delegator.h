@@ -18,7 +18,7 @@
 
 #include <iremote_broker.h>
 
-namespace OHOS {
+namespace Keels {
 class ITransactSurfaceDelegator : public IRemoteBroker {
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"surf.TransactSurfaceDelegator");
@@ -37,6 +37,6 @@ protected:
         DETACHBUFFER = 7,
     };
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ITRANSACT_SURFACE_DELEGATOR_H

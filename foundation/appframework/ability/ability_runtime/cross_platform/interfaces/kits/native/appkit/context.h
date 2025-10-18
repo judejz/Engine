@@ -26,7 +26,7 @@
 #include "resource_manager.h"
 #include "stage_asset_manager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class ApplicationContext;
@@ -199,5 +199,5 @@ protected:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_CONTEXT_H

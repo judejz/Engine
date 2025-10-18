@@ -26,7 +26,7 @@
 #include "hm_symbol_txt.h"
 #include "rosen_text/symbol_animation_config.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 class HMSymbolRun {
@@ -49,7 +49,7 @@ public:
 
     void DrawSymbol(RSCanvas* canvas, RSTextBlob* blob, const RSPoint& offset, const HMSymbolTxt& symbolTxt);
 
-    void SetAnimation(const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
+    void SetAnimation(const std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)>&
             animationFunc)
     {
         if (animationFunc) {
@@ -63,12 +63,12 @@ public:
     }
 
 private:
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
+    std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
         nullptr;
 
     uint64_t symbolId_ = 0;
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/checkboxgroup/checkboxgroup_event_hub.h"
 #include "core/components_ng/pattern/checkbox/checkbox_model.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT CheckBoxGroupModel {
 public:
     static CheckBoxGroupModel* GetInstance();
@@ -46,5 +46,5 @@ private:
     static std::unique_ptr<CheckBoxGroupModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CHECKBOXGROUP_CHECKBOXGROUP_MODEL_H

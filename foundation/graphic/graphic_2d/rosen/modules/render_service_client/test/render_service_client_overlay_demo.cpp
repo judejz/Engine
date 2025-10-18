@@ -21,17 +21,17 @@
 #include "transaction/rs_transaction.h"
 #include "ui/rs_surface_node.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 
 namespace Test {
-sptr<OHOS::Surface> GetWindowSurface(uint32_t w, uint32_t h)
+sptr<Keels::Surface> GetWindowSurface(uint32_t w, uint32_t h)
 {
     sptr<WindowOption> option = new WindowOption();
     option->SetWindowRect({ 0, 0, w, h });
     option->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_LAUNCHING);
     option->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
-    sptr<OHOS::Rosen::Window> previewWindow = Rosen::Window::Create("xcomponent_window", option);
+    sptr<Keels::Rosen::Window> previewWindow = Rosen::Window::Create("xcomponent_window", option);
     if (previewWindow == nullptr || previewWindow->GetSurfaceNode() == nullptr) {
         std::cout << "previewWindow is nullptr" << std::endl;
         return nullptr;
@@ -48,14 +48,14 @@ int main()
 {
     std::cout << "Test Begin" << std::endl;
     // 700 500 : surface width and height
-    sptr<OHOS::Surface> surface = Test::GetWindowSurface(700, 500);
+    sptr<Keels::Surface> surface = Test::GetWindowSurface(700, 500);
     if (surface == nullptr) {
         return 0;
     }
     std::cout << "GetWindowSurface Success" << std::endl;
-    sptr<OHOS::SurfaceBuffer> buffer;
+    sptr<Keels::SurfaceBuffer> buffer;
     int32_t releaseFence;
-    OHOS::BufferRequestConfig config = {
+    Keels::BufferRequestConfig config = {
         .width = 700,  // width
         .height = 500, // height
         .strideAlignment = 0x8,
@@ -63,7 +63,7 @@ int main()
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
     };
 
-    OHOS::SurfaceError ret = surface->RequestBuffer(buffer, releaseFence, config);
+    Keels::SurfaceError ret = surface->RequestBuffer(buffer, releaseFence, config);
     if (ret != SURFACE_ERROR_OK) {
         std::cout << "request buffer failed" << std::endl;
         return 0;
@@ -78,7 +78,7 @@ int main()
         return 0;
     }
     std::cout << "RequestBuffer Success" << std::endl;
-    OHOS::BufferFlushConfig flushConfig = {
+    Keels::BufferFlushConfig flushConfig = {
         .damage = {
             .w = buffer->GetWidth(),
             .h = buffer->GetHeight(),

@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /**
  * @tc.name: FocusHubTestNg0043
  * @tc.desc: Test the function SwitchFocus.
@@ -1785,4 +1785,4 @@ HWTEST_F(FocusHubTestNg, SetFocusable001, TestSize.Level1)
     focusHub->SetFocusable(true, true);
     ASSERT_NE(focusHub->focusDepend_, FocusDependence::CHILD);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

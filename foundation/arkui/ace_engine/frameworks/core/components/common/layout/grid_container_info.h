@@ -21,7 +21,7 @@
 #include "base/geometry/dimension.h"
 #include "core/components/common/layout/grid_layout_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr int32_t UNDEFINED_INT = -1;
 constexpr Dimension UNDEFINED_DIMENSION(-1.0, DimensionUnit::VP);
@@ -156,6 +156,6 @@ private:
     GridColumnType columnType_ = GridColumnType::NONE;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_LAYOUT_GRID_CONTAINER_INFO_H

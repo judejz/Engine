@@ -21,7 +21,7 @@
 #include "effect/blender.h"
 #include "effect/runtime_effect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class RuntimeBlenderBuilderImpl : public BaseImpl {
@@ -36,5 +36,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

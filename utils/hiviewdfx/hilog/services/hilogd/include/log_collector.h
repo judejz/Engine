@@ -21,7 +21,7 @@
 #include "log_buffer.h"
 #include "hilog_input_socket_server.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 class LogCollector {
 public:
@@ -48,5 +48,5 @@ private:
     bool debug;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr PropertyChangeFlag TEST_PROPERTY_UPDATE_NORMAL = 0;
 constexpr PropertyChangeFlag TEST_PROPERTY_UPDATE_RENDER_BY_CHILD_REQUEST = 1 << 7;
@@ -241,4 +241,4 @@ HWTEST_F(PropertyTestNg, PropertyTestNgTest008, TestSize.Level1)
     bool retFlag = CheckNeedLayout(TEST_PROPERTY_UPDATE_NORMAL);
     EXPECT_FALSE(retFlag);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "base/thread/task_executor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class Storage : public AceType {
     DECLARE_ACE_TYPE(Storage, AceType);
@@ -69,6 +69,6 @@ protected:
     DataOnChange dataOnChange_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_STORAGE_STORAGE_H

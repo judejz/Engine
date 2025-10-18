@@ -27,7 +27,7 @@
 #include "v1_2/display_buffer_type.h"
 #include "v1_2/include/idisplay_buffer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace {
 GSError GenerateError(GSError err, GraphicDispErrCode code)
 {
@@ -61,14 +61,14 @@ inline GSError GenerateError(GSError err, int32_t code)
     return GenerateError(err, static_cast<GraphicDispErrCode>(code));
 }
 
-using IDisplayBufferSptr = std::shared_ptr<OHOS::HDI::Display::Buffer::V1_2::IDisplayBuffer>;
+using IDisplayBufferSptr = std::shared_ptr<Keels::HDI::Display::Buffer::V1_2::IDisplayBuffer>;
 static IDisplayBufferSptr g_displayBuffer;
 static std::mutex g_displayBufferMutex;
-class DisplayBufferDiedRecipient : public OHOS::IRemoteObject::DeathRecipient {
+class DisplayBufferDiedRecipient : public Keels::IRemoteObject::DeathRecipient {
 public:
     DisplayBufferDiedRecipient() = default;
     virtual ~DisplayBufferDiedRecipient() = default;
-    void OnRemoteDied(const OHOS::wptr<OHOS::IRemoteObject>& remote) override
+    void OnRemoteDied(const Keels::wptr<Keels::IRemoteObject>& remote) override
     {
         std::lock_guard<std::mutex> bufferLock(g_displayBufferMutex);
         g_displayBuffer = nullptr;
@@ -81,7 +81,7 @@ IDisplayBufferSptr GetDisplayBufferLocked()
         return g_displayBuffer;
     }
 
-    g_displayBuffer.reset(OHOS::HDI::Display::Buffer::V1_2::IDisplayBuffer::Get());
+    g_displayBuffer.reset(Keels::HDI::Display::Buffer::V1_2::IDisplayBuffer::Get());
     if (g_displayBuffer == nullptr) {
         BLOGE("IDisplayBuffer::Get return nullptr.");
         return nullptr;
@@ -161,7 +161,7 @@ GSError SurfaceBufferImpl::Alloc(const BufferRequestConfig& config)
         return GSERROR_INVALID_ARGUMENTS;
     }
 
-    OHOS::HDI::Display::Buffer::V1_0::AllocInfo info = { config.width, config.height, config.usage, config.format };
+    Keels::HDI::Display::Buffer::V1_0::AllocInfo info = { config.width, config.height, config.usage, config.format };
     static bool debugHebcDisabled =
         std::atoi((system::GetParameter("persist.graphic.debug_hebc.disabled", "0")).c_str()) != 0;
     if (debugHebcDisabled) {
@@ -258,7 +258,7 @@ GSError SurfaceBufferImpl::GetImageLayout(void* layout)
         return GSERROR_OK;
     }
     auto dret = g_displayBuffer->GetImageLayout(
-        *handle_, *(static_cast<OHOS::HDI::Display::Buffer::V1_2::ImageLayout*>(layout)));
+        *handle_, *(static_cast<Keels::HDI::Display::Buffer::V1_2::ImageLayout*>(layout)));
     if (dret == GRAPHIC_DISPLAY_SUCCESS) {
         return GSERROR_OK;
     }
@@ -446,7 +446,7 @@ GSError SurfaceBufferImpl::GetPlanesInfo(void** planesInfo)
     if (planesInfo == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
     }
-    OHOS::HDI::Display::Buffer::V1_2::ImageLayout layout;
+    Keels::HDI::Display::Buffer::V1_2::ImageLayout layout;
     GSError ret = GetImageLayout(&layout);
     if (ret != GSERROR_OK) {
         BLOGW("GetImageLayout failed, ret:%d", ret);
@@ -705,4 +705,4 @@ bool SurfaceBufferImpl::GetConsumerAttachBufferFlag()
     std::lock_guard<std::mutex> lock(mutex_);
     return isConsumerAttachBufferFlag_;
 }
-} // namespace OHOS
+} // namespace Keels

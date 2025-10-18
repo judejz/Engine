@@ -18,7 +18,7 @@
 #include "platform/ohos/rs_irender_service_connection_ipc_interface_code_access_verifier.h"
 #include "ipc_callbacks/buffer_available_callback_ipc_interface_code_access_verifier.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSInterfaceCodeAccessVerifierBaseTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -228,4 +228,4 @@ HWTEST_F(RSInterfaceCodeAccessVerifierBaseTest, IsSystemCallingTest001, testing:
     ASSERT_EQ(res, true);
 }
 #endif
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

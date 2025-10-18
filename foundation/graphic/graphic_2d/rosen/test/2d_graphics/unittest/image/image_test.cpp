@@ -35,7 +35,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class ImageTest : public testing::Test {
@@ -585,4 +585,4 @@ HWTEST_F(ImageTest, MakeFromYUVAPixmapsTest004, TestSize.Level1)
 #endif
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

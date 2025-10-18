@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSKawaseBlurShaderFilterTest : public testing::Test {
 public:
@@ -62,4 +62,4 @@ HWTEST_F(RSKawaseBlurShaderFilterTest, GenerateGEVisualEffectTest, TestSize.Leve
     EXPECT_FALSE(visualEffectContainer->filterVec_.empty());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

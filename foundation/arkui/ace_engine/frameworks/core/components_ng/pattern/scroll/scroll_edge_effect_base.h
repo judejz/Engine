@@ -23,7 +23,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/pattern/scrollable/scrollable.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using EdgeCallback = std::function<double()>;
 
@@ -122,6 +122,6 @@ private:
     EdgeEffect edgeEffect_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SCROLL_SCROLL_EDGE_EFFECT_BASE_NG_H

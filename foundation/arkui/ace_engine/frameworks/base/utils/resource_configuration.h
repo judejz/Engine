@@ -23,7 +23,7 @@
 #include "base/utils/device_type.h"
 #include "base/utils/device_config.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ResourceConfiguration {
 public:
@@ -251,6 +251,6 @@ private:
     int32_t themeId_ = -1;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_RESOURCE_CONFIGURATION_H

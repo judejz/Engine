@@ -16,7 +16,7 @@
 #ifndef INTERFACES_INNERKITS_WMSERVICE_IWINDOW_MANAGER_DISPLAY_LISTENER_CLAZZ_H
 #define INTERFACES_INNERKITS_WMSERVICE_IWINDOW_MANAGER_DISPLAY_LISTENER_CLAZZ_H
 
-namespace OHOS {
+namespace Keels {
 class IWindowManagerDisplayListenerClazz {
 public:
     virtual ~IWindowManagerDisplayListenerClazz() = default;
@@ -24,6 +24,6 @@ public:
     virtual void OnScreenPlugin(int32_t did) = 0;
     virtual void OnScreenPlugout(int32_t did) = 0;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WMSERVICE_IWINDOW_MANAGER_DISPLAY_LISTENER_CLAZZ_H

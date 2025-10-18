@@ -64,7 +64,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<DatePickerModel> DatePickerModel::datePickerInstance_ = nullptr;
 std::unique_ptr<DatePickerDialogModel> DatePickerDialogModel::datePickerDialogInstance_ = nullptr;
 
@@ -87,9 +87,9 @@ DatePickerDialogModel* DatePickerDialogModel::GetInstance()
     }
     return datePickerDialogInstance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr double PATTERN_OFFSET = 1000;
@@ -5679,4 +5679,4 @@ HWTEST_F(DatePickerTestNg, DatePickerPatternTest111, TestSize.Level1)
     datePickerPattern->OnModifyDone();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

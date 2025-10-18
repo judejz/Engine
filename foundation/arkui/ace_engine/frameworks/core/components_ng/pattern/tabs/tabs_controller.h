@@ -18,7 +18,7 @@
 
 #include "core/components/swiper/swiper_controller.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using StartShowTabBarFunc = std::function<void(int32_t delay)>;
 using CancelShowTabBarFunc = std::function<void()>;
@@ -101,5 +101,5 @@ private:
     SetTabBarOpacityFunc setTabBarOpacityImpl_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TABS_CONTROLLER_H

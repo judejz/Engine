@@ -21,7 +21,7 @@
 #include <refbase.h>
 #include "surface_type.h"
 
-namespace OHOS {
+namespace Keels {
 class MessageParcel;
 class BufferExtraData : public RefBase {
 public:
@@ -36,6 +36,6 @@ public:
     virtual GSError ExtraSet(const std::string& key, double value) = 0;
     virtual GSError ExtraSet(const std::string& key, const std::string& value) = 0;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_SURFACE_BUFFER_EXTRA_DATA_H

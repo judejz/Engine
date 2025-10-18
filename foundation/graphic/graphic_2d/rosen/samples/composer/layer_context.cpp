@@ -18,16 +18,16 @@
 #include <securec.h>
 #include "hdi_log.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 
 namespace {
 #define LOGI(fmt, ...)              \
-    ::OHOS::HiviewDFX::HiLog::Info( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloComposer" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+    ::Keels::HiviewDFX::HiLog::Info( \
+        ::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloComposer" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 #define LOGE(fmt, ...)               \
-    ::OHOS::HiviewDFX::HiLog::Error( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloComposer" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+    ::Keels::HiviewDFX::HiLog::Error( \
+        ::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloComposer" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 } // namespace
 
 LayerContext::LayerContext(GraphicIRect dst, GraphicIRect src, uint32_t zorder, LayerType layerType)
@@ -36,7 +36,7 @@ LayerContext::LayerContext(GraphicIRect dst, GraphicIRect src, uint32_t zorder, 
     cSurface_->SetDefaultWidthAndHeight(src.w, src.h);
     cSurface_->SetDefaultUsage(BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA);
 
-    OHOS::sptr<IBufferProducer> producer = cSurface_->GetProducer();
+    Keels::sptr<IBufferProducer> producer = cSurface_->GetProducer();
     pSurface_ = Surface::CreateSurfaceAsProducer(producer);
     cSurface_->RegisterConsumerListener(this);
 
@@ -74,7 +74,7 @@ void LayerContext::SetTestLayerColor(bool status)
     testLayerColor_ = status;
 }
 
-OHOS::Rosen::LayerType LayerContext::GetLayerType() const
+Keels::Rosen::LayerType LayerContext::GetLayerType() const
 {
     return layerType_;
 }
@@ -86,7 +86,7 @@ const std::shared_ptr<HdiLayerInfo> LayerContext::GetHdiLayer()
 
 SurfaceError LayerContext::DrawBufferColor()
 {
-    OHOS::sptr<SurfaceBuffer> buffer;
+    Keels::sptr<SurfaceBuffer> buffer;
     int32_t releaseFence = -1;
     BufferRequestConfig config = {
         .width = src_.w,
@@ -164,7 +164,7 @@ void LayerContext::FillHDILayer()
 
 SurfaceError LayerContext::FillHDIBuffer()
 {
-    OHOS::sptr<SurfaceBuffer> buffer = nullptr;
+    Keels::sptr<SurfaceBuffer> buffer = nullptr;
     int32_t acquireFence = -1;
     int64_t timestamp;
     Rect damage;

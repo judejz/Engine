@@ -34,8 +34,8 @@
 #include "aps_game_fps_controller.h"
 #endif
 
-using namespace OHOS;
-namespace OHOS {
+using namespace Keels;
+namespace Keels {
 static inline void ClearError()
 {
     ThreadPrivateDataCtl::ClearError();
@@ -342,7 +342,7 @@ EGLBoolean EglInitializeImpl(EGLDisplay dpy, EGLint* major, EGLint* minor)
 {
     WLOGD("");
 #if USE_APS_IGAMESERVICE_FUNC
-    OHOS::GameService::EglSliceReport::GetInstance().InitSliceReport();
+    Keels::GameService::EglSliceReport::GetInstance().InitSliceReport();
 #endif
     EglWrapperDisplay* display = EglWrapperDisplay::GetWrapperDisplay(dpy);
     if (!display) {
@@ -447,8 +447,8 @@ EGLBoolean EglSwapBuffersImpl(EGLDisplay dpy, EGLSurface surf)
     ClearError();
     WLOGD("");
 #if USE_APS_IGAMESERVICE_FUNC
-    OHOS::GameService::EglSliceReport::GetInstance().AddGraphicCount();
-    OHOS::Rosen::ApsGameFpsController::GetInstance().PowerCtrllofEglswapbuffer();
+    Keels::GameService::EglSliceReport::GetInstance().AddGraphicCount();
+    Keels::Rosen::ApsGameFpsController::GetInstance().PowerCtrllofEglswapbuffer();
 #endif
     EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
@@ -1504,4 +1504,4 @@ bool CheckEglWrapperApi(const std::string& name)
     }
     return false;
 }
-}; // namespace OHOS
+}; // namespace Keels

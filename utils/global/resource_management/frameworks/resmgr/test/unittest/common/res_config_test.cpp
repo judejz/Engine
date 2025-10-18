@@ -23,7 +23,7 @@
 #include "resource_manager_impl.h"
 #include "test_common.h"
 
-using namespace OHOS::Global::Resource;
+using namespace Keels::Global::Resource;
 using namespace testing::ext;
 namespace {
 class ResConfigTest : public testing::Test {

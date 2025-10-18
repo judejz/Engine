@@ -14,7 +14,7 @@
  */
 #include "udmf_client.h"
 
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 UdmfClient& UdmfClient::GetInstance()
 {
@@ -87,4 +87,4 @@ std::string UdmfClient::GetSelfBundleName()
     return std::string("");
 }
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels

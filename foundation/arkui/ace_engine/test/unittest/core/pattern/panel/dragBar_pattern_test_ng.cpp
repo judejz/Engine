@@ -40,7 +40,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr bool SLIDING_PANEL_SHOW = true;
 constexpr float ZERO = 0.0f;
@@ -450,4 +450,4 @@ HWTEST_F(DragBarPatternTestNg, DragBarPatternTest008, TestSize.Level1)
     auto dragAnimation = static_cast<CurveAnimation<float>*>(AceType::RawPtr(test.front()));
     dragAnimation->callbacks_.begin()->second(0.1f);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

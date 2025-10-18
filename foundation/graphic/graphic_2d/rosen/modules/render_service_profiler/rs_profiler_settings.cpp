@@ -17,7 +17,7 @@
 
 #include <string>
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 std::mutex SystemParameter::mutex_;
 std::vector<SystemParameter*> SystemParameter::registry_;
@@ -86,4 +86,4 @@ std::string SystemParameter::Dump()
     return out;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

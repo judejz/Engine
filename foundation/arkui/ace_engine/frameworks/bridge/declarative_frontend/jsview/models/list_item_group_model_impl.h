@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/list/list_item_group_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ListItemGroupModelImpl : public ListItemGroupModel {
 public:
@@ -32,5 +32,5 @@ public:
     void SetFooter(std::function<void()>&& footer) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_LIST_ITEM_MODEL_IMPL_H

@@ -20,7 +20,7 @@
 
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT LoadingProgressModel {
 public:
     static LoadingProgressModel* GetInstance();
@@ -34,6 +34,6 @@ private:
     static std::unique_ptr<LoadingProgressModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PROGRESS_LOADING_PROGRESS_MODEL_H

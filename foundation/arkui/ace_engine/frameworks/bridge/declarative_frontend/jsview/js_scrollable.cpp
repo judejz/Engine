@@ -19,7 +19,7 @@
 #include "bridge/declarative_frontend/jsview/js_shape_abstract.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const std::vector<DisplayMode> DISPLAY_MODE = { DisplayMode::OFF, DisplayMode::AUTO, DisplayMode::ON };
 } // namespace
@@ -106,4 +106,4 @@ void JSScrollable::JsClip(const JSCallbackInfo& info)
         ViewAbstractModel::GetInstance()->SetClipEdge(info[0]->ToBoolean());
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

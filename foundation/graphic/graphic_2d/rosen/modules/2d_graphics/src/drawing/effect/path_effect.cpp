@@ -19,7 +19,7 @@
 
 #include "impl_interface/path_effect_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 PathEffect::PathEffect(PathEffectType t, const scalar intervals[], int count, scalar phase) noexcept : PathEffect()
@@ -111,4 +111,4 @@ bool PathEffect::Deserialize(std::shared_ptr<Data> data)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

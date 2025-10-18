@@ -18,7 +18,7 @@
 #include "paragraph_style.h"
 #include "impl/paragraph_builder_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 std::unique_ptr<ParagraphBuilder> ParagraphBuilder::Create(
@@ -28,4 +28,4 @@ std::unique_ptr<ParagraphBuilder> ParagraphBuilder::Create(
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

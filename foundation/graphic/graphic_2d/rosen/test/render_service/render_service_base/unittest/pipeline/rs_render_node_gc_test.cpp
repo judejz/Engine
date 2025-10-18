@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSRenderNodeGCTest : public testing::Test {
@@ -115,4 +115,4 @@ HWTEST_F(RSRenderNodeGCTest, ReleaseDrawableMemory001, TestSize.Level1)
     EXPECT_TRUE(node.drawableBucket_.size() == 0);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

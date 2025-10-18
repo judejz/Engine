@@ -44,12 +44,12 @@ struct CurrentHapModuleInfo {
 };
 
 CJ_EXPORT CurrentHapModuleInfo* FFICJCurrentHapModuleInfo(int64_t id);
-CJ_EXPORT OHOS::AbilityRuntime::Platform::RetHapModuleInfoV2 FFICJGetHapModuleInfo(int64_t id);
-CJ_EXPORT OHOS::AbilityRuntime::Platform::CConfiguration FFICJGetConfiguration(int64_t id);
+CJ_EXPORT Keels::AbilityRuntime::Platform::RetHapModuleInfoV2 FFICJGetHapModuleInfo(int64_t id);
+CJ_EXPORT Keels::AbilityRuntime::Platform::CConfiguration FFICJGetConfiguration(int64_t id);
 CJ_EXPORT int64_t FFIAbilityGetAbilityStageContext(AbilityStageHandle abilityStageHandle);
 }
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class CJAbilityStage : public AbilityStage {
@@ -68,11 +68,11 @@ public:
     void OnDestroy() const override;
 
 private:
-    // std::shared_ptr<OHOS::AppExecFwk::CJDelegatorAbilityStageProperty> CreateStageProperty() const;
+    // std::shared_ptr<Keels::AppExecFwk::CJDelegatorAbilityStageProperty> CreateStageProperty() const;
     std::shared_ptr<CJAbilityStageObject> cjAbilityStageObject_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_CJ_ABILITY_STAGE_H

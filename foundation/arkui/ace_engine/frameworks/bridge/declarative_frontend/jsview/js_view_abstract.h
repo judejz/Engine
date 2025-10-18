@@ -43,7 +43,7 @@
 #include "core/components_ng/property/transition_property.h"
 #include "interfaces/inner_api/ace/ai/image_analyzer.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 constexpr int32_t DEFAULT_TAP_FINGERS = 1;
 constexpr int32_t DEFAULT_TAP_COUNTS = 1;
@@ -615,5 +615,5 @@ private:
     static void CompleteResourceObjectInner(
         JSRef<JSObject>& jsObj, std::string& bundleName, std::string& moduleName, int32_t& resIdValue);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // JS_VIEW_ABSTRACT_H

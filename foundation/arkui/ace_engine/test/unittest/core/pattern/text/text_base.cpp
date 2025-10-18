@@ -15,15 +15,15 @@
 
 #include "text_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void TextBases::onClickFunc(const BaseEventInfo* info) {};
 
 void TextBases::onRemoteMessage() {};
 
-void TextBases::OnDragDropFunction(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&) {};
+void TextBases::OnDragDropFunction(const RefPtr<Keels::Ace::DragEvent>&, const std::string&) {};
 
-DragDropBaseInfo TextBases::OnDragStartFunction(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)
+DragDropBaseInfo TextBases::OnDragStartFunction(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)
 {
     DragDropBaseInfo temp;
     return temp;
@@ -309,4 +309,4 @@ void TextBases::UpdateTextLayoutProperty(RefPtr<TextLayoutProperty> textLayoutPr
     textLayoutProperty->UpdateWordBreak(TEXT_WORD_BREAK);
     textLayoutProperty->UpdateLineBreakStrategy(TEXT_LINE_BREAK_STRATEGY);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

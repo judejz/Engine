@@ -18,7 +18,7 @@
 #include "bridge/declarative_frontend/jsview/canvas/js_rendering_context.h"
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 constexpr size_t GCTHRESHOLD = 50;
 
 JSCanvasPath::JSCanvasPath() = default;
@@ -190,4 +190,4 @@ void JSCanvasPath::SetPathSize(const JSCallbackInfo& info)
         }
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -22,7 +22,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/models/ability_component_model_impl.h"
 #include "frameworks/core/components_ng/pattern/ability_component/ability_component_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<AbilityComponentModel> AbilityComponentModel::instance_ = nullptr;
 std::mutex AbilityComponentModel::mutex_;
@@ -46,9 +46,9 @@ AbilityComponentModel* AbilityComponentModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSAbilityComponent::JSBind(BindingTarget globalObj)
 {
@@ -166,4 +166,4 @@ void JSAbilityComponent::Height(const JSCallbackInfo& info)
     AbilityComponentModel::GetInstance()->SetHeight(value);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

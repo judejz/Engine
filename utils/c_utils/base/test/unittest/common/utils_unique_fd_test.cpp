@@ -23,7 +23,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 class UtilsUniqueFd : public testing::Test {
 public:
@@ -159,4 +159,4 @@ HWTEST_F(UtilsUniqueFd, testUtilsUniqueFdDefineDeletorCloseStatus, TestSize.Leve
     ASSERT_EQ(ret, -1);
 };
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

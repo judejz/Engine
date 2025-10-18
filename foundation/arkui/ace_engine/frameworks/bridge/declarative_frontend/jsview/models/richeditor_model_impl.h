@@ -17,7 +17,7 @@
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_RICH_EDITOR_MODEL_IMPL_H
 
 #include "core/components_ng/pattern/rich_editor/rich_editor_model_ng.h"
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class ACE_EXPORT RichEditorModelImpl : public RichEditorModel {
     void Create(bool isStyledStringMode = false) override {}
     RefPtr<RichEditorBaseControllerBase> GetRichEditorController() override;
@@ -49,6 +49,6 @@ class ACE_EXPORT RichEditorModelImpl : public RichEditorModel {
     void SetOnCut(std::function<void(NG::TextCommonEvent&)>&& func) override {}
     void SetOnCopy(std::function<void(NG::TextCommonEvent&)>&& func) override {}
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_RICH_EDITOR_MODEL_IMPL_H

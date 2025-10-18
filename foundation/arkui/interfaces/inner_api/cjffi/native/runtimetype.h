@@ -21,7 +21,7 @@
 #include <iostream>
 #include <vector>
 
-namespace OHOS::FFI {
+namespace Keels::FFI {
 
 class TypeBase;
 
@@ -76,16 +76,16 @@ private:
 
 #define DECL_TYPE(className, inheritedClasses...)                                                                 \
 private:                                                                                                          \
-    friend class OHOS::FFI::RuntimeType;                                                                          \
-    friend class OHOS::FFI::TypeBase;                                                                             \
-    static OHOS::FFI::RuntimeType* GetClassType()                                                                 \
+    friend class Keels::FFI::RuntimeType;                                                                          \
+    friend class Keels::FFI::TypeBase;                                                                             \
+    static Keels::FFI::RuntimeType* GetClassType()                                                                 \
     {                                                                                                             \
-        static OHOS::FFI::RuntimeType runtimeType = OHOS::FFI::RuntimeType::Create<inheritedClasses>(#className); \
+        static Keels::FFI::RuntimeType runtimeType = Keels::FFI::RuntimeType::Create<inheritedClasses>(#className); \
         return &runtimeType;                                                                                      \
     }                                                                                                             \
                                                                                                                   \
 public:                                                                                                           \
-    OHOS::FFI::RuntimeType* GetRuntimeType() override                                                             \
+    Keels::FFI::RuntimeType* GetRuntimeType() override                                                             \
     {                                                                                                             \
         return GetClassType();                                                                                    \
     }
@@ -117,5 +117,5 @@ private:
         return &runtimeType;
     }
 };
-} // namespace OHOS::FFI
+} // namespace Keels::FFI
 #endif // OHOS_FFI_RUNTIMETYPE_H

@@ -39,7 +39,7 @@
 #include "hilog_wrapper.h"
 #include "utils/errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 HapResource::ValueUnderQualifierDir::ValueUnderQualifierDir(const std::shared_ptr<ResKey> resKey,
@@ -537,4 +537,4 @@ void HapResource::IsAppDarkRes(const std::shared_ptr<HapResource::ValueUnderQual
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

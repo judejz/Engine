@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/navigation/title_bar_node.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT NavBarNode : public GroupNode {
@@ -193,5 +193,5 @@ private:
     PageTransitionType transitionType_ = PageTransitionType::NONE;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_NAV_BAR_NODE_H

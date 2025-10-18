@@ -19,7 +19,7 @@
 #include "animation/rs_render_property_animation.h"
 #include "modifier/rs_render_property.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSAnimationTraceUtils {
 public:
@@ -58,6 +58,6 @@ private:
     bool isDebugOpen_ = false;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_ANIMATION_TRACE_UTILS_H

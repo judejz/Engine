@@ -21,7 +21,7 @@
 #include "core/components_ng/gestures/recognizers/long_press_recognizer.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 LongPressEventActuator::LongPressEventActuator(const WeakPtr<GestureEventHub>& gestureEventHub)
     : gestureEventHub_(gestureEventHub)
@@ -64,4 +64,4 @@ GestureEventFunc LongPressEventActuator::GetGestureEventFunc()
     return callback;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

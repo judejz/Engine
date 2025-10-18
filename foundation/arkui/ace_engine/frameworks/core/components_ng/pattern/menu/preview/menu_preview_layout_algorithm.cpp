@@ -25,7 +25,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_ng/property/measure_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void MenuPreviewLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
     auto layoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
@@ -64,4 +64,4 @@ void MenuPreviewLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     }
     LinearLayoutAlgorithm::Layout(layoutWrapper);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

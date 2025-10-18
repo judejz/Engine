@@ -21,7 +21,7 @@
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "core/components_ng/pattern/ui_extension/security_ui_extension_proxy.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSSecurityUIExtension {
 public:
     static void JSBind(BindingTarget globalObj);
@@ -65,5 +65,5 @@ private:
     SecurityCallbackFuncPairList onAsyncOnCallbackList_;
     std::mutex callbackLisLock_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SECURITY_UI_EXTENSION_H

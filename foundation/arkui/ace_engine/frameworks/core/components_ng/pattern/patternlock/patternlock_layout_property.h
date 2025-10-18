@@ -21,7 +21,7 @@
 #include "core/components_v2/pattern_lock/pattern_lock_theme.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PatternLockLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(PatternLockLayoutProperty, LayoutProperty)
 
@@ -63,6 +63,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(PatternLockLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PATTERNLOCK_PATTERNLOCK_LAYOUT_PROPERTY_H

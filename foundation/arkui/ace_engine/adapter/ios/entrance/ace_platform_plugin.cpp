@@ -19,7 +19,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 using NativeLayerMap = std::unordered_map<int64_t, void*>;
 std::unordered_map<int, RefPtr<PlatformResRegister>> g_resRegisters;
 std::unordered_map<int, NativeLayerMap> g_nativeLayerMaps;
@@ -80,4 +80,4 @@ void AcePlatformPlugin::ReleaseInstance(int32_t instanceId)
     g_resRegisters.erase(instanceId);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

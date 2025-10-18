@@ -23,7 +23,7 @@
 #include "drawing_color_filter.h"
 #include "drawing_image_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -57,12 +57,12 @@ void NativeImageFilterTest(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeImageFilterTest(data, size);
+    Keels::Rosen::Drawing::NativeImageFilterTest(data, size);
     return 0;
 }

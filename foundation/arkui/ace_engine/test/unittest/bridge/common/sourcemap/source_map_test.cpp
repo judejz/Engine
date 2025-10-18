@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class SourceMapTest : public testing::Test {
 public:
     static void SetUpTestSuite() {}
@@ -381,4 +381,4 @@ HWTEST_F(SourceMapTest, SourceMapTest010, TestSize.Level1)
     std::vector<std::string> ret4 = revSourceMap.HandleMappings(mapping2);
     EXPECT_EQ(ret4.size(), 1);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

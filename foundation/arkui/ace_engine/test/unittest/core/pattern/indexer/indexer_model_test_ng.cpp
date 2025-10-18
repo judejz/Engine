@@ -43,7 +43,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 std::vector<std::string> CREATE_ARRAY = { "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O",
@@ -2082,4 +2082,4 @@ HWTEST_F(IndexerModelTestNg, IndexerModelNGTest0024, TestSize.Level1)
     layoutProperty_->ToJsonValue(json, filter);
     EXPECT_NE(json, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -21,7 +21,7 @@
 #include <GLES3/gl3.h>
 #include <EGL/eglplatform.h>
 
-namespace OHOS {
+namespace Keels {
 /**
  * Vertex shader.
  */
@@ -147,5 +147,5 @@ const EGLint ATTRIB_LIST[] = {
  * Context attributes.
  */
 const EGLint CONTEXT_ATTRIBS[] = { EGL_CONTEXT_CLIENT_VERSION, 2, EGL_NONE };
-} // namespace OHOS
+} // namespace Keels
 #endif // XCOMPONENT_COMMON_H

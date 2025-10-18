@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const std::string ASSET_TEST = "test";
 const std::string PACK_PATH = "/system/app/com.ohos.photos/Photos.hap";
@@ -262,4 +262,4 @@ HWTEST_F(AssetTest, AssetTest08, TestSize.Level1)
     std::vector<RefPtr<Asset>> ret2 = assetManager->GetAssetFromI18n(assetName);
     EXPECT_EQ(ret2.size() == 0, true);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

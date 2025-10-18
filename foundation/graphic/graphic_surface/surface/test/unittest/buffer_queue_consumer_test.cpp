@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class BufferQueueConsumerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -91,7 +91,7 @@ HWTEST_F(BufferQueueConsumerTest, AcqRel001, Function | MediumTest | Level2)
 {
     IBufferProducer::RequestBufferReturnValue retval;
     GSError ret = bq->RequestBuffer(requestConfig, bedata, retval);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_GE(retval.sequence, 0);
     ASSERT_NE(retval.buffer, nullptr);
 
@@ -100,14 +100,14 @@ HWTEST_F(BufferQueueConsumerTest, AcqRel001, Function | MediumTest | Level2)
 
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     ret = bq->FlushBuffer(retval.sequence, bedata, acquireFence, flushConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bqc->AcquireBuffer(retval.buffer, retval.fence, timestamp, damages);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     sptr<SyncFence> releaseFence = SyncFence::INVALID_FENCE;
     ret = bqc->ReleaseBuffer(retval.buffer, releaseFence);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -124,28 +124,28 @@ HWTEST_F(BufferQueueConsumerTest, AcqRel002, Function | MediumTest | Level2)
 {
     IBufferProducer::RequestBufferReturnValue retval;
     GSError ret = bq->RequestBuffer(requestConfig, bedata, retval);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_GE(retval.sequence, 0);
     ASSERT_EQ(retval.buffer, nullptr);
 
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     ret = bq->FlushBuffer(retval.sequence, bedata, acquireFence, flushConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     sptr<SurfaceBuffer>& buffer = retval.buffer;
     ret = bqc->AcquireBuffer(buffer, retval.fence, timestamp, damages);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     sptr<SyncFence> releaseFence = SyncFence::INVALID_FENCE;
     ret = bqc->ReleaseBuffer(buffer, releaseFence);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bqc->ReleaseBuffer(buffer, releaseFence);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 
     int32_t timeOut = 1;
     ret = bqc->AttachBuffer(buffer, timeOut);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 /*
  * Function: AttachBuffer001
@@ -181,21 +181,21 @@ HWTEST_F(BufferQueueConsumerTest, RegisterSurfaceDelegator001, Function | Medium
 
     sptr<ProducerSurfaceDelegator> surfaceDelegator = ProducerSurfaceDelegator::Create();
     GSError ret = bqcTmp->RegisterSurfaceDelegator(surfaceDelegator->AsObject(), surface);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 }
 
 HWTEST_F(BufferQueueConsumerTest, RegisterSurfaceDelegator002, Function | MediumTest | Level2)
 {
     sptr<ProducerSurfaceDelegator> surfaceDelegator = ProducerSurfaceDelegator::Create();
     GSError ret = bqc->RegisterSurfaceDelegator(surfaceDelegator->AsObject(), surface);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 HWTEST_F(BufferQueueConsumerTest, RegisterSurfaceDelegator003, Function | MediumTest | Level2)
 {
     sptr<ProducerSurfaceDelegator> surfaceDelegator = ProducerSurfaceDelegator::Create();
     GSError ret = bqc->RegisterSurfaceDelegator(surfaceDelegator->AsObject(), nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 HWTEST_F(BufferQueueConsumerTest, AddBranchCoverage001, Function | MediumTest | Level2)
@@ -222,34 +222,34 @@ HWTEST_F(BufferQueueConsumerTest, AddBranchCoverage001, Function | MediumTest | 
     std::vector<uint8_t> metaData1;
     GraphicPresentTimestamp timestamp1;
     bool isInCache = false;
-    ASSERT_EQ(consumer->AcquireBuffer(buffer, fence, timestamp, damages), OHOS::SURFACE_ERROR_UNKOWN);
-    ASSERT_EQ(consumer->ReleaseBuffer(buffer, fence), OHOS::SURFACE_ERROR_UNKOWN);
-    ASSERT_EQ(consumer->AttachBufferToQueue(buffer), OHOS::SURFACE_ERROR_UNKOWN);
-    ASSERT_EQ(consumer->DetachBufferFromQueue(buffer), OHOS::SURFACE_ERROR_UNKOWN);
-    ASSERT_EQ(consumer->AttachBuffer(buffer), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(consumer->DetachBuffer(buffer), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(consumer->RegisterSurfaceDelegator(client, cSurface), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->AcquireBuffer(buffer, fence, timestamp, damages), Keels::SURFACE_ERROR_UNKOWN);
+    ASSERT_EQ(consumer->ReleaseBuffer(buffer, fence), Keels::SURFACE_ERROR_UNKOWN);
+    ASSERT_EQ(consumer->AttachBufferToQueue(buffer), Keels::SURFACE_ERROR_UNKOWN);
+    ASSERT_EQ(consumer->DetachBufferFromQueue(buffer), Keels::SURFACE_ERROR_UNKOWN);
+    ASSERT_EQ(consumer->AttachBuffer(buffer), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->DetachBuffer(buffer), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->RegisterSurfaceDelegator(client, cSurface), Keels::GSERROR_INVALID_ARGUMENTS);
     ASSERT_EQ(consumer->QueryIfBufferAvailable(), false);
-    ASSERT_EQ(consumer->RegisterConsumerListener(listener), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(consumer->RegisterConsumerListener(listenerClass), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(consumer->RegisterReleaseListener(func), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(consumer->RegisterDeleteBufferListener(deleteFunc, isForUniRedraw), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(consumer->UnregisterConsumerListener(), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(consumer->SetDefaultWidthAndHeight(0, 0), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(consumer->SetDefaultUsage(0), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->RegisterConsumerListener(listener), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->RegisterConsumerListener(listenerClass), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->RegisterReleaseListener(func), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->RegisterDeleteBufferListener(deleteFunc, isForUniRedraw), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->UnregisterConsumerListener(), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->SetDefaultWidthAndHeight(0, 0), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->SetDefaultUsage(0), Keels::GSERROR_INVALID_ARGUMENTS);
     consumer->Dump(result);
     ASSERT_EQ(consumer->GetTransform(), GraphicTransformType::GRAPHIC_ROTATE_BUTT);
-    ASSERT_EQ(consumer->GetScalingMode(0, scalingMode), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(consumer->QueryMetaDataType(0, type), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(consumer->GetMetaData(0, metaData), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(consumer->GetMetaDataSet(0, key, metaData1), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->GetScalingMode(0, scalingMode), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->QueryMetaDataType(0, type), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->GetMetaData(0, metaData), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->GetMetaDataSet(0, key, metaData1), Keels::GSERROR_INVALID_ARGUMENTS);
     ASSERT_EQ(consumer->GetTunnelHandle(), nullptr);
-    ASSERT_EQ(consumer->SetPresentTimestamp(0, timestamp1), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->SetPresentTimestamp(0, timestamp1), Keels::GSERROR_INVALID_ARGUMENTS);
     consumer->SetBufferHold(0);
-    ASSERT_EQ(consumer->OnConsumerDied(), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(consumer->GoBackground(), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(consumer->GetHdrWhitePointBrightness(), OHOS::SURFACE_ERROR_UNKOWN);
-    ASSERT_EQ(consumer->GetSdrWhitePointBrightness(), OHOS::SURFACE_ERROR_UNKOWN);
-    ASSERT_EQ(consumer->IsSurfaceBufferInCache(0, isInCache), OHOS::SURFACE_ERROR_UNKOWN);
+    ASSERT_EQ(consumer->OnConsumerDied(), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->GoBackground(), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(consumer->GetHdrWhitePointBrightness(), Keels::SURFACE_ERROR_UNKOWN);
+    ASSERT_EQ(consumer->GetSdrWhitePointBrightness(), Keels::SURFACE_ERROR_UNKOWN);
+    ASSERT_EQ(consumer->IsSurfaceBufferInCache(0, isInCache), Keels::SURFACE_ERROR_UNKOWN);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

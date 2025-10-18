@@ -24,7 +24,7 @@
 #include "sk_image_chain.h"
 #include "platform/common/rs_system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 SKImageChain::SKImageChain(SkCanvas* canvas, sk_sp<SkImage> image) : canvas_(canvas), image_(image) {}
 
@@ -238,4 +238,4 @@ SkColorType SKImageChain::PixelFormatConvert(const Media::PixelFormat& pixelForm
     return colorType;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -26,7 +26,7 @@
 #include "jni_environment.h"
 #include "core/components_ng/pattern/web/cross_platform/web_object_event.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class WebObject : public AceType {
 public:
     DECLARE_ACE_TYPE(WebObject, AceType)
@@ -957,26 +957,26 @@ bool WebAdapterJni::Register(const std::shared_ptr<JNIEnv>& env)
     WebObjectEventManager::GetInstance().SetResourceRequestObject(JWebResourceRequestObject);
     auto JWebResourceErrorObject = Referenced::MakeRefPtr<JniWebResourceErrorObject>();
     WebObjectEventManager::GetInstance().SetResourceErrorObject(JWebResourceErrorObject);
-    auto JWebOnScrollObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebScrollObjectWrapper>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetScrollObject(JWebOnScrollObject);
-    auto JWebResourceResponseObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebResourceResponseObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetResourceResponseObject(JWebResourceResponseObject);
-    auto JWebConsoleMessageObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebConsoleMessageObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetConsoleMessageObject(JWebConsoleMessageObject);
-    auto JWebScaleChangeObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebScaleChangeObjectWrapper>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetScaleChangeObject(JWebScaleChangeObject);
-    auto JWebFileChooserObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebFileChooserObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetFileChooserObject(JWebFileChooserObject);
-    auto JWebGeolocationObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebGeolocationObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetGeolocationObject(JWebGeolocationObject);
-    auto JWebDownloadResponseObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebDownloadResponseObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetDownloadResponseObject(JWebDownloadResponseObject);
-    auto JWebHttpAuthRequestObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebHttpAuthRequestObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetHttpAuthRequestObject(JWebHttpAuthRequestObject);
-    auto JWebPermissionRequestObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebPermissionRequestObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetPermissionRequestObject(JWebPermissionRequestObject);
-    auto JWebCommonDialogObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebCommonDialogObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetCommonDialogObject(JWebCommonDialogObject);
+    auto JWebOnScrollObject = Keels::Ace::Referenced::MakeRefPtr<JniWebScrollObjectWrapper>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetScrollObject(JWebOnScrollObject);
+    auto JWebResourceResponseObject = Keels::Ace::Referenced::MakeRefPtr<JniWebResourceResponseObject>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetResourceResponseObject(JWebResourceResponseObject);
+    auto JWebConsoleMessageObject = Keels::Ace::Referenced::MakeRefPtr<JniWebConsoleMessageObject>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetConsoleMessageObject(JWebConsoleMessageObject);
+    auto JWebScaleChangeObject = Keels::Ace::Referenced::MakeRefPtr<JniWebScaleChangeObjectWrapper>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetScaleChangeObject(JWebScaleChangeObject);
+    auto JWebFileChooserObject = Keels::Ace::Referenced::MakeRefPtr<JniWebFileChooserObject>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetFileChooserObject(JWebFileChooserObject);
+    auto JWebGeolocationObject = Keels::Ace::Referenced::MakeRefPtr<JniWebGeolocationObject>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetGeolocationObject(JWebGeolocationObject);
+    auto JWebDownloadResponseObject = Keels::Ace::Referenced::MakeRefPtr<JniWebDownloadResponseObject>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetDownloadResponseObject(JWebDownloadResponseObject);
+    auto JWebHttpAuthRequestObject = Keels::Ace::Referenced::MakeRefPtr<JniWebHttpAuthRequestObject>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetHttpAuthRequestObject(JWebHttpAuthRequestObject);
+    auto JWebPermissionRequestObject = Keels::Ace::Referenced::MakeRefPtr<JniWebPermissionRequestObject>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetPermissionRequestObject(JWebPermissionRequestObject);
+    auto JWebCommonDialogObject = Keels::Ace::Referenced::MakeRefPtr<JniWebCommonDialogObject>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetCommonDialogObject(JWebCommonDialogObject);
 
     static const JNINativeMethod methods[] = {
         {
@@ -1049,4 +1049,4 @@ bool WebAdapterJni::NativeOnObjectEventWithBoolReturn(
     }
     return WebObjectEventManager::GetInstance().OnObjectEventWithBoolReturn(eventId, eventParam, (void*)&object);
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

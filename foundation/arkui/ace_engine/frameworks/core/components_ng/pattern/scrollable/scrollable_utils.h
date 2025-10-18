@@ -19,7 +19,7 @@
 #include "base/geometry/axis.h"
 #include "core/components_ng/layout/layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct ScrollableUtils {
     /**
      * @brief Checks if contentHeight needs to expand based on safeArea property.
@@ -41,6 +41,6 @@ struct ScrollableUtils {
      */
     static void RecycleItemsOutOfBoundary(Axis axis, float offset, int32_t start, int32_t end, LayoutWrapper* wrapper);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLLABLE_SCROLLABLE_UTILS_H

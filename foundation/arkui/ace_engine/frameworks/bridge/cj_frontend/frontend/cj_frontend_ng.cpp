@@ -17,7 +17,7 @@
 
 #include "core/components/page/page_target.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void CJFrontendNG::InternalInitialize()
 {
     LOGD("CJFrontendNG InternalInitialize begin.");
@@ -26,4 +26,4 @@ void CJFrontendNG::InternalInitialize()
     pageRouterManager_->SetManifestParser(manifestParser_);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

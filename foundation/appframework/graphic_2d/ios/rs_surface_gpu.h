@@ -37,7 +37,7 @@
 typedef struct objc_object CAEAGLLayer;
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderContext;
 class RSSurfaceGPU : public RSSurface {
@@ -74,6 +74,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_SRC_PLATFORM_IOS_RS_SURFACE_GPU_H

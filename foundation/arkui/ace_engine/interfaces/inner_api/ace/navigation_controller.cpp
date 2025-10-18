@@ -21,7 +21,7 @@
 #include "ui_content.h"
 #include "utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 using GetNavigationControllerFunc = NavigationController* (*)(UIContent*, const char*);
 constexpr char GET_NAVIGATION_CONTROL_FUNC[] = "OHOS_ACE_GetNavigationController";
@@ -45,4 +45,4 @@ NavigationController* NavigationController::GetNavigationController(
     return contain;
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

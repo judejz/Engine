@@ -22,7 +22,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/text_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct MeasureContext {
     std::string textContent;
     std::string fontWeight;
@@ -50,6 +50,6 @@ public:
     static double MeasureText(const MeasureContext& context);
     static Size MeasureTextSize(const MeasureContext& context);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_MEASURE_UTIL_H

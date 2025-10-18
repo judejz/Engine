@@ -43,8 +43,8 @@
 const char* SURFACE_STRIDE_ALIGNMENT = "8";
 constexpr int32_t SURFACE_QUEUE_SIZE = 3;
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 using namespace std;
 
 std::map<std::string, std::function<int32_t()>> playerTable;
@@ -56,16 +56,16 @@ std::map<std::string, std::function<int32_t()>> playerTable;
 // Attention: Before use this demo, please push any mp4 file which must be renamed "H264_Main.mp4" to /data,
 // otherwise the demo would stop unnormally.
 
-void RegisterTable(std::shared_ptr<OHOS::Media::Player> player)
+void RegisterTable(std::shared_ptr<Keels::Media::Player> player)
 {
-    (void)playerTable.emplace("prepare", std::bind(&OHOS::Media::Player::Prepare, player));
-    (void)playerTable.emplace("prepareasync", std::bind(&OHOS::Media::Player::PrepareAsync, player));
-    (void)playerTable.emplace("", std::bind(&OHOS::Media::Player::Play, player)); // ENTER -> play
-    (void)playerTable.emplace("play", std::bind(&OHOS::Media::Player::Play, player));
-    (void)playerTable.emplace("pause", std::bind(&OHOS::Media::Player::Pause, player));
-    (void)playerTable.emplace("stop", std::bind(&OHOS::Media::Player::Stop, player));
-    (void)playerTable.emplace("reset", std::bind(&OHOS::Media::Player::Reset, player));
-    (void)playerTable.emplace("release", std::bind(&OHOS::Media::Player::Release, player));
+    (void)playerTable.emplace("prepare", std::bind(&Keels::Media::Player::Prepare, player));
+    (void)playerTable.emplace("prepareasync", std::bind(&Keels::Media::Player::PrepareAsync, player));
+    (void)playerTable.emplace("", std::bind(&Keels::Media::Player::Play, player)); // ENTER -> play
+    (void)playerTable.emplace("play", std::bind(&Keels::Media::Player::Play, player));
+    (void)playerTable.emplace("pause", std::bind(&Keels::Media::Player::Pause, player));
+    (void)playerTable.emplace("stop", std::bind(&Keels::Media::Player::Stop, player));
+    (void)playerTable.emplace("reset", std::bind(&Keels::Media::Player::Reset, player));
+    (void)playerTable.emplace("release", std::bind(&Keels::Media::Player::Release, player));
 }
 
 void DoNext()
@@ -125,13 +125,13 @@ void Init(std::shared_ptr<RSUIDirector> rsUiDirector, int width, int height)
 
     canvasNode->AddChild(surfaceNode, -1);
     rsUiDirector->SendMessages();
-    auto player = OHOS::Media::PlayerFactory::CreatePlayer();
+    auto player = Keels::Media::PlayerFactory::CreatePlayer();
     if (player == nullptr) {
         cout << "player is null" << endl;
         return;
     }
     RegisterTable(player);
-    std::shared_ptr<OHOS::Ace::MediaCallback> cb = std::make_shared<OHOS::Ace::MediaCallback>();
+    std::shared_ptr<Keels::Ace::MediaCallback> cb = std::make_shared<Keels::Ace::MediaCallback>();
     int32_t media_ret = -1;
     media_ret = player->SetPlayerCallback(cb);
     if (media_ret != 0) {

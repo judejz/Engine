@@ -25,10 +25,10 @@
 #include "core/components_ng/pattern/security_component/paste_button/paste_button_model_ng.h"
 #include "core/components_ng/pattern/security_component/security_component_theme.h"
 
-using OHOS::Ace::NG::PasteButtonModelNG;
-using OHOS::Ace::NG::SecurityComponentTheme;
+using Keels::Ace::NG::PasteButtonModelNG;
+using Keels::Ace::NG::SecurityComponentTheme;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 bool JSPasteButton::ParseComponentStyle(
     const JSCallbackInfo& info, PasteButtonPasteDescription& text, PasteButtonIconStyle& icon, int32_t& bg)
 {
@@ -173,4 +173,4 @@ void JSPasteButton::JSBind(BindingTarget globalObj)
     JSClass<JSPasteButton>::StaticMethod("debugLine", &JSViewAbstract::JsDebugLine);
     JSClass<JSPasteButton>::Bind<>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

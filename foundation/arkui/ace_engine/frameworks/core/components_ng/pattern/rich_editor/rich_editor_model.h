@@ -37,7 +37,7 @@
 #include "core/components_ng/property/border_property.h"
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_ng/render/paragraph.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct SpanPositionInfo {
     SpanPositionInfo(int32_t index, int32_t start, int32_t end, int32_t offset)
         : spanIndex_(index), spanStart_(start), spanEnd_(end), spanOffset_(offset)
@@ -114,8 +114,8 @@ struct UpdateSpanStyle {
     std::optional<VerticalAlign> updateImageVerticalAlign = std::nullopt;
     std::optional<ImageFit> updateImageFit = std::nullopt;
 
-    std::optional<OHOS::Ace::NG::MarginProperty> marginProp = std::nullopt;
-    std::optional<OHOS::Ace::NG::BorderRadiusProperty> borderRadius = std::nullopt;
+    std::optional<Keels::Ace::NG::MarginProperty> marginProp = std::nullopt;
+    std::optional<Keels::Ace::NG::BorderRadiusProperty> borderRadius = std::nullopt;
     bool useThemeFontColor = true;
     bool useThemeDecorationColor = true;
 
@@ -359,5 +359,5 @@ private:
     static std::unique_ptr<RichEditorModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RICH_EDITOR_RICH_EDITOR_MODEL_H

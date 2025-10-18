@@ -26,7 +26,7 @@
 #undef LOG_TAG
 #define LOG_TAG "ExifMakerNote"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 namespace {
@@ -680,4 +680,4 @@ std::string ExifMakerNote::Dump(const std::vector<unsigned char>& data, uint32_t
     return ret;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

@@ -20,7 +20,7 @@
 #import <OpenGLES/ES2/glext.h>
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSSurfaceTextureIOS::RSSurfaceTextureIOS(const RSSurfaceExtConfig& config)
@@ -147,4 +147,4 @@ void RSSurfaceTextureIOS::DrawTextureImage(RSPaintFilterCanvas& canvas, bool fre
 #endif
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

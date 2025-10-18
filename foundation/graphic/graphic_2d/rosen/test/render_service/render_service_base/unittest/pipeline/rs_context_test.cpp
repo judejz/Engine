@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSContextTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -135,4 +135,4 @@ HWTEST_F(RSContextTest, InitializeTest005, TestSize.Level1)
     RSContext rSContext;
     rSContext.Initialize();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

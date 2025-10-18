@@ -15,9 +15,9 @@
 
 #include "base_shape_pattern_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class BasePolygonPatternTestNg : public BaseShapePatternTestNg {
 public:
     void CheckPoints(RefPtr<FrameNode> frameNode, bool hasValue);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/flex/flex_layout_algorithm.h"
 #include "core/components_ng/pattern/linear_split/linear_split_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT LinearSplitLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(LinearSplitLayoutAlgorithm, BoxLayoutAlgorithm);
@@ -108,5 +108,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(LinearSplitLayoutAlgorithm);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LINEAR_SPLIT_LINEAR_SPLIT_LAYOUT_ALGORITHM_H

@@ -18,7 +18,7 @@
 #include "ge_log.h"
 #include "ge_water_ripple_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // Advanced Filter
 #define PROPERTY_HIGPU_VERSION "const.gpu.vendor"
@@ -109,4 +109,4 @@ std::shared_ptr<Drawing::RuntimeEffect> GEWaterRippleFilter::GetWaterRippleEffec
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/flex/flex_layout_property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t CHILDREN_SIZE = 5;
 } // namespace
@@ -130,4 +130,4 @@ void CalendarPickerLayoutAlgorithm::SelfMeasure(LayoutWrapper* layoutWrapper)
     flexMeasure_ = SizeF(theme->GetEntryButtonWidth().ConvertToPx(), flexHeight);
     flexGeometryNode->SetFrameSize(flexMeasure_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

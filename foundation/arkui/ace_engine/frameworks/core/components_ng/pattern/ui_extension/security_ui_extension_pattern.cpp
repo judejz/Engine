@@ -48,7 +48,7 @@
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr char PROHIBIT_NESTING_FAIL_NAME[] = "Prohibit_Nesting_SecurityUIExtensionComponent";
 constexpr char PROHIBIT_NESTING_FAIL_MESSAGE[] =
@@ -118,7 +118,7 @@ RefPtr<AccessibilitySessionAdapter> SecurityUIExtensionPattern::GetAccessibility
     return accessibilitySessionAdapter_;
 }
 
-void SecurityUIExtensionPattern::UpdateWant(const RefPtr<OHOS::Ace::WantWrap>& wantWrap)
+void SecurityUIExtensionPattern::UpdateWant(const RefPtr<Keels::Ace::WantWrap>& wantWrap)
 {
     if (!wantWrap) {
         PLATFORM_LOGW("wantWrap is nullptr");
@@ -649,12 +649,12 @@ void SecurityUIExtensionPattern::DispatchOriginAvoidArea(const Rosen::AvoidArea&
     sessionWrapper_->NotifyOriginAvoidArea(avoidArea, type);
 }
 
-void SecurityUIExtensionPattern::SetWantWrap(const RefPtr<OHOS::Ace::WantWrap>& wantWrap)
+void SecurityUIExtensionPattern::SetWantWrap(const RefPtr<Keels::Ace::WantWrap>& wantWrap)
 {
     curWant_ = wantWrap;
 }
 
-RefPtr<OHOS::Ace::WantWrap> SecurityUIExtensionPattern::GetWantWrap()
+RefPtr<Keels::Ace::WantWrap> SecurityUIExtensionPattern::GetWantWrap()
 {
     return curWant_;
 }
@@ -678,4 +678,4 @@ const char* SecurityUIExtensionPattern::ToString(AbilityState state)
             return "NONE";
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

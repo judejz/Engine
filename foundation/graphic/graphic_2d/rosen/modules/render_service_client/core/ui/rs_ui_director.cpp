@@ -53,7 +53,7 @@
 #define gettid []() -> int32_t { return static_cast<int32_t>(syscall(SYS_gettid)); }
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static std::unordered_map<RSUIDirector*, TaskRunner> g_uiTaskRunners;
 static std::mutex g_uiTaskRunnersVisitorMutex;
@@ -473,4 +473,4 @@ int32_t RSUIDirector::GetAnimateExpectedRate() const
     return animateRate;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

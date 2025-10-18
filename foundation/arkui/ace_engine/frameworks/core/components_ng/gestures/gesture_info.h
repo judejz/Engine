@@ -31,7 +31,7 @@
 #include "core/components/common/properties/blur_style_option.h"
 #include "core/components/common/properties/shadow.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class NGGestureRecognizer;
 
@@ -227,6 +227,6 @@ protected:
     RefPtr<GestureInfo> gestureInfo_;
     void* userData_ = nullptr;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_GESTURE_INFO_H

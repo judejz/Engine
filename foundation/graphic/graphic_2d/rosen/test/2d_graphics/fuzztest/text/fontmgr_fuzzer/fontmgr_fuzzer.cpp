@@ -23,7 +23,7 @@
 #include "text/font_mgr.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t MAX_SIZE = 5000;
@@ -338,19 +338,19 @@ bool FontMgrFuzzTest008(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::FontMgrFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::FontMgrFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::FontMgrFuzzTest003(data, size);
-    OHOS::Rosen::Drawing::FontMgrFuzzTest004(data, size);
-    OHOS::Rosen::Drawing::FontMgrFuzzTest005(data, size);
-    OHOS::Rosen::Drawing::FontMgrFuzzTest006(data, size);
-    OHOS::Rosen::Drawing::FontMgrFuzzTest007(data, size);
-    OHOS::Rosen::Drawing::FontMgrFuzzTest008(data, size);
+    Keels::Rosen::Drawing::FontMgrFuzzTest001(data, size);
+    Keels::Rosen::Drawing::FontMgrFuzzTest002(data, size);
+    Keels::Rosen::Drawing::FontMgrFuzzTest003(data, size);
+    Keels::Rosen::Drawing::FontMgrFuzzTest004(data, size);
+    Keels::Rosen::Drawing::FontMgrFuzzTest005(data, size);
+    Keels::Rosen::Drawing::FontMgrFuzzTest006(data, size);
+    Keels::Rosen::Drawing::FontMgrFuzzTest007(data, size);
+    Keels::Rosen::Drawing::FontMgrFuzzTest008(data, size);
     return 0;
 }

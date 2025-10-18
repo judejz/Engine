@@ -25,7 +25,7 @@
 #include "render/rs_skia_filter.h"
 #include "render/rs_kawase_blur.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSBlurFilter : public RSDrawingFilterOriginal {
 public:
@@ -64,6 +64,6 @@ private:
     std::optional<Vector2f> greyCoef_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_BLUR_FILTER_H

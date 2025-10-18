@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
 #include "core/components_ng/pattern/text_field/text_input_ai_checker.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string NEWLINE = "\n";
 const std::wstring WIDE_NEWLINE = StringUtils::ToWstring(NEWLINE);
@@ -731,7 +731,7 @@ bool TextSelectController::NeedAIAnalysis(int32_t& index, const CaretUpdateType 
     return true;
 }
 
-void TextSelectController::AdjustCursorPosition(int32_t& index, const OHOS::Ace::Offset& touchOffset)
+void TextSelectController::AdjustCursorPosition(int32_t& index, const Keels::Ace::Offset& touchOffset)
 {
     auto timeout = GetLastClickTime() - lastAiPosTimeStamp_;
     if (NeedAIAnalysis(index, CaretUpdateType::PRESSED, touchOffset, timeout)) {
@@ -747,7 +747,7 @@ void TextSelectController::AdjustCursorPosition(int32_t& index, const OHOS::Ace:
 }
 
 bool TextSelectController::AdjustWordSelection(
-    int32_t& index, int32_t& start, int32_t& end, const OHOS::Ace::Offset& touchOffset)
+    int32_t& index, int32_t& start, int32_t& end, const Keels::Ace::Offset& touchOffset)
 {
     auto timeout = GetLastClickTime() - lastAiPosTimeStamp_;
     if (NeedAIAnalysis(index, CaretUpdateType::DOUBLE_CLICK, touchOffset, timeout)) {
@@ -772,7 +772,7 @@ bool TextSelectController::AdjustWordSelection(
     return false;
 }
 
-bool TextSelectController::IsClickAtBoundary(int32_t index, const OHOS::Ace::Offset& touchOffset)
+bool TextSelectController::IsClickAtBoundary(int32_t index, const Keels::Ace::Offset& touchOffset)
 {
     if (InputAIChecker::IsSingleClickAtBoundary(index, contentController_->GetWideText().length())) {
         return true;
@@ -846,4 +846,4 @@ void TextSelectController::UpdateSelectWithBlank(const Offset& localOffset)
         UpdateSelectByOffset(localOffset);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -26,7 +26,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/property/templates_parser.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 void OffsetByAlign(const SizeF& size, float rowLen, float colLen, float& positionX, float& positionY)
 {
@@ -391,4 +391,4 @@ void GridLayoutAlgorithm::PrintConflictingPositionLog(
             colSpan);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

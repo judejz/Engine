@@ -15,7 +15,7 @@
 #ifndef UTILS_UNICODE_EX_H
 #define UTILS_UNICODE_EX_H
 #include <string>
-namespace OHOS {
+namespace Keels {
 bool String8ToString16(const std::string& str8, std::u16string& str16);
 bool String16ToString8(const std::u16string& str16, std::string& str8);
 extern "C" {

@@ -15,7 +15,7 @@
 
 #include "core/common/ime/text_input_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 TextInputType CastToTextInputType(int32_t value)
 {
@@ -28,4 +28,4 @@ TextInputType CastToTextInputType(int32_t value)
     return static_cast<TextInputType>(value);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

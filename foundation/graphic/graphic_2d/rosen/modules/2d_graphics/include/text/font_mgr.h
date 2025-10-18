@@ -24,7 +24,7 @@
 #include "text/font_style_set.h"
 #include "text/typeface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API FontMgr {
@@ -120,5 +120,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

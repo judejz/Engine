@@ -23,7 +23,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // PaintProperty are used to set render properties.
 class RatingRenderProperty : public PaintProperty {
     DECLARE_ACE_TYPE(RatingRenderProperty, PaintProperty)
@@ -70,6 +70,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(RatingRenderProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RATING_RATING_RENDER_PROPERTY_H

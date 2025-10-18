@@ -16,7 +16,7 @@
 #ifndef MOCK_NATIVE_INCLUDE_NOCOPYABLE_H
 #define MOCK_NATIVE_INCLUDE_NOCOPYABLE_H
 
-namespace OHOS {
+namespace Keels {
 #define DISALLOW_COPY_AND_MOVE(className) \
     DISALLOW_COPY(className);             \
     DISALLOW_MOVE(className)
@@ -37,5 +37,5 @@ protected:
 private:
     DISALLOW_COPY_AND_MOVE(NoCopyable);
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // MOCK_NATIVE_INCLUDE_NOCOPYABLE_H

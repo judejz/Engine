@@ -20,9 +20,9 @@
 #include "core/components_ng/base/inspector.h"
 #include "core/components_v2/inspector/inspector.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
-using namespace OHOS::Ace::V2;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
+using namespace Keels::Ace::V2;
 
 extern "C" {
 ExternalString FfiOHOSAceFrameworkComponentIdGetInspectorByKey(const char* id)

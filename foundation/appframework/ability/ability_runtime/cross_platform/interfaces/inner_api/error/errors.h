@@ -18,7 +18,7 @@
 
 #include <cerrno>
 
-namespace OHOS {
+namespace Keels {
 /**
  * ErrCode layout
  *
@@ -110,6 +110,6 @@ enum {
 
 #define SUCCEEDED(errCode) ((errCode) == ERR_OK)
 #define FAILED(errCode) ((errCode) != ERR_OK)
-} // namespace OHOS
+} // namespace Keels
 
 #endif // MOCK_NATIVE_INCLUDE_ERRORS_H_

@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/xcomponent/xcomponent_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const uint32_t DEFAULT_SURFACE_SIZE = 0;
 void XComponentModelNG::Create(const std::optional<std::string>& id, XComponentType type,
     const std::optional<std::string>& libraryname,
@@ -480,4 +480,4 @@ void XComponentModelNG::SetImageAIOptions(FrameNode* frameNode, void* options)
     CHECK_NULL_VOID(xcPattern);
     xcPattern->SetImageAIOptions(options);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

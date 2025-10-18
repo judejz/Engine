@@ -35,7 +35,7 @@
 #include "want_params_wrapper.h"
 #include "zchar_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 const char* FD = "FD";
 const char* REMOTE_OBJECT = "RemoteObject";
@@ -534,4 +534,4 @@ void WantParams::DupAllFd()
     }
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels

@@ -27,7 +27,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_ng/property/templates_parser.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void GridIrregularLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
     if (gridLayoutInfo_.childrenCount_ <= 0) {
@@ -604,4 +604,4 @@ bool GridIrregularLayoutAlgorithm::IsIrregularLine(int32_t lineIndex) const
     }
     return false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

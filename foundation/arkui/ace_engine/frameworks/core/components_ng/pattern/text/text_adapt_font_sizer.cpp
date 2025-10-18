@@ -23,7 +23,7 @@
 #include "core/common/font_manager.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool TextAdaptFontSizer::AdaptMaxFontSize(TextStyle& textStyle, const std::string& content, const Dimension& stepUnit,
     const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
 {
@@ -169,4 +169,4 @@ bool TextAdaptFontSizer::IsAdaptFontSizeExceedLineHeight(const RefPtr<Paragraph>
     auto lineMetrics = paragraph->GetLineMetrics(0);
     return GreatNotEqual(lineMetrics.height, lineHeight_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

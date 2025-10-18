@@ -22,7 +22,7 @@
 #include "adapter/android/entrance/java/jni/jni_environment.h"
 #include "base/log/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 bool StageJniRegistry::Register()
@@ -51,4 +51,4 @@ bool StageJniRegistry::Register()
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

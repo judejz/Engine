@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/list/list_children_main_size.h"
 #include "core/components_v2/list/list_properties.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT ListItemGroupModel {
 public:
@@ -48,5 +48,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LIST_LIST_ITEM_MODEL_H

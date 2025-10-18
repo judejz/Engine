@@ -18,7 +18,7 @@
 #include "bridge/declarative_frontend/engine/js_execution_scope_defines.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSDumpLog::JSBind(BindingTarget globalObj)
 {
     JSClass<JSDumpLog>::Declare("DumpLog");
@@ -69,4 +69,4 @@ void JSDumpRegister::AddListener(const JSCallbackInfo& info)
     };
     pipelineContext->RegisterDumpInfoListener(listenerWrapper);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

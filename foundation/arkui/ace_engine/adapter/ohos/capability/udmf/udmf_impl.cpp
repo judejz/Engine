@@ -41,7 +41,7 @@
 #include "base/utils/utils.h"
 #include "core/common/udmf/unified_data.h"
 #include "ndk_data_conversion.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 UdmfClient* UdmfClient::GetInstance()
 {
     static UdmfClientImpl instance;
@@ -85,7 +85,7 @@ RefPtr<UnifiedData> UdmfClientImpl::TransformUnifiedDataForNative(void* rawData)
     auto udmfData = static_cast<OH_UdmfData*>(rawData);
     CHECK_NULL_RETURN(udmfData, nullptr);
     auto unifiedData = std::make_shared<UDMF::UnifiedData>();
-    auto status = OHOS::UDMF::NdkDataConversion::GetNativeUnifiedData(udmfData, unifiedData);
+    auto status = Keels::UDMF::NdkDataConversion::GetNativeUnifiedData(udmfData, unifiedData);
     if (status) {
         return nullptr;
     }
@@ -392,4 +392,4 @@ std::vector<uint8_t> UdmfClientImpl::GetSpanStringRecord(const RefPtr<UnifiedDat
     }
     return arr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -73,7 +73,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr Dimension TEST_SETTING_RADIUS = Dimension(10.0, DimensionUnit::VP);
@@ -1585,4 +1585,4 @@ HWTEST_F(CalendarPickerTestUpdate, CalendarPickerPatternTest057, TestSize.Level1
     calendarPickerModel.SetSelectDateWithNode(frameNode.GetRawPtr(), 2000, 1, 1);
     calendarPickerModel.SetSelectDateWithNode(frameNode.GetRawPtr(), 0, 0, 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

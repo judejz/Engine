@@ -24,7 +24,7 @@
 #include "core/event/mouse_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension INDICATOR_PADDING_DOT = 12.0_vp;
 constexpr float INDICATOR_ZOOM_IN_SCALE = 1.33f;
@@ -917,4 +917,4 @@ void SwiperIndicatorPattern::UpdateOverlongPaintMethod(
     jumpIndex_.reset();
     startIndex_.reset();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

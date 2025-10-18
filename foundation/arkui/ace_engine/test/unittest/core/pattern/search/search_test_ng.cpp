@@ -16,7 +16,7 @@
 #include "search_base.h"
 #include "core/components_ng/pattern/search/search_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1167,7 +1167,7 @@ HWTEST_F(SearchTestNg, SetPlaceholderFont001, TestSize.Level1)
     EXPECT_EQ(textFieldLayoutProperty->GetPreferredPlaceholderLineHeightNeedToUpdate(), true);
 
     std::vector<std::string> fontFamilies { "Georgia", "Serif" };
-    Font otherFont { FontWeight::W200, Dimension(12), OHOS::Ace::FontStyle::ITALIC, fontFamilies };
+    Font otherFont { FontWeight::W200, Dimension(12), Keels::Ace::FontStyle::ITALIC, fontFamilies };
     searchModelInstance.SetPlaceholderFont(otherFont);
     EXPECT_EQ(textFieldLayoutProperty->GetPlaceholderFontWeight(), FontWeight::W200);
 }
@@ -1191,7 +1191,7 @@ HWTEST_F(SearchTestNg, SetTextFont001, TestSize.Level1)
     EXPECT_EQ(textFieldLayoutProperty->GetPreferredPlaceholderLineHeightNeedToUpdate(), true);
 
     std::vector<std::string> fontFamilies { "Georgia", "Serif" };
-    Font otherFont { FontWeight::W200, Dimension(12), OHOS::Ace::FontStyle::ITALIC, fontFamilies };
+    Font otherFont { FontWeight::W200, Dimension(12), Keels::Ace::FontStyle::ITALIC, fontFamilies };
     searchModelInstance.SetTextFont(otherFont);
     EXPECT_EQ(textFieldLayoutProperty->GetFontWeight(), FontWeight::W200);
 }
@@ -1210,10 +1210,10 @@ HWTEST_F(SearchTestNg, SetTextAlign001, TestSize.Level1)
     ASSERT_NE(textFieldChild, nullptr);
     auto textFieldLayoutProperty = textFieldChild->GetLayoutProperty<TextFieldLayoutProperty>();
     ASSERT_NE(textFieldLayoutProperty, nullptr);
-    searchModelInstance.SetTextAlign(OHOS::Ace::TextAlign::CENTER);
-    EXPECT_EQ(textFieldLayoutProperty->GetTextAlign(), OHOS::Ace::TextAlign::CENTER);
-    searchModelInstance.SetTextAlign(OHOS::Ace::TextAlign::CENTER);
-    EXPECT_EQ(textFieldLayoutProperty->GetTextAlign(), OHOS::Ace::TextAlign::CENTER);
+    searchModelInstance.SetTextAlign(Keels::Ace::TextAlign::CENTER);
+    EXPECT_EQ(textFieldLayoutProperty->GetTextAlign(), Keels::Ace::TextAlign::CENTER);
+    searchModelInstance.SetTextAlign(Keels::Ace::TextAlign::CENTER);
+    EXPECT_EQ(textFieldLayoutProperty->GetTextAlign(), Keels::Ace::TextAlign::CENTER);
 }
 
 /**
@@ -1230,8 +1230,8 @@ HWTEST_F(SearchTestNg, SetCopyOption001, TestSize.Level1)
     ASSERT_NE(textFieldChild, nullptr);
     auto textFieldLayoutProperty = textFieldChild->GetLayoutProperty<TextFieldLayoutProperty>();
     ASSERT_NE(textFieldLayoutProperty, nullptr);
-    searchModelInstance.SetCopyOption(OHOS::Ace::CopyOptions::Local);
-    EXPECT_EQ(textFieldLayoutProperty->GetCopyOptions(), OHOS::Ace::CopyOptions::Local);
+    searchModelInstance.SetCopyOption(Keels::Ace::CopyOptions::Local);
+    EXPECT_EQ(textFieldLayoutProperty->GetCopyOptions(), Keels::Ace::CopyOptions::Local);
 }
 
 /**
@@ -1253,7 +1253,7 @@ HWTEST_F(SearchTestNg, SetOnSubmit001, TestSize.Level1)
     searchModelInstance.SetOnSubmit([&](const std::string& title) {
         if (title == "SetOnSubmit") {
             std::vector<std::string> fontFamilies { "Georgia", "Serif" };
-            Font otherFont { FontWeight::W200, Dimension(12), OHOS::Ace::FontStyle::ITALIC, fontFamilies };
+            Font otherFont { FontWeight::W200, Dimension(12), Keels::Ace::FontStyle::ITALIC, fontFamilies };
             searchModelInstance.SetTextFont(otherFont);
             EXPECT_EQ(textFieldLayoutProperty->GetFontWeight(), FontWeight::W200);
         }
@@ -1943,4 +1943,4 @@ HWTEST_F(SearchTestNg, SetTextAlign002, TestSize.Level1)
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

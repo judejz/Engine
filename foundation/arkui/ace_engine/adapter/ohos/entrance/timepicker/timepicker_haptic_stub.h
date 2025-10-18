@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/time_picker/timepicker_haptic_interface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TimepickerAudioHapticStub : public ITimepickerAudioHaptic {
 public:
     TimepickerAudioHapticStub() = default;
@@ -28,5 +28,5 @@ public:
     void Stop() {}
     void HandleDelta(double dy) {}
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_ENGINE_ADAPTER_OHOS_TIMEPICKER_AUDIO_HAPTIC_STUB_H

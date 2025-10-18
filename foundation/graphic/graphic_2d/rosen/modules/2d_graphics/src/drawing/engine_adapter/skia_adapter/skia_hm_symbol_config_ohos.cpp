@@ -17,7 +17,7 @@
 
 #include "src/ports/skia_ohos/HmSymbolConfig_ohos.h"
 #include "utils/log.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -142,4 +142,4 @@ std::vector<std::vector<DrawingPiecewiseParameter>> SkiaHmSymbolConfigOhos::GetG
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

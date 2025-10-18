@@ -18,7 +18,7 @@
 #include "thread_private_data_ctl.h"
 #include "wrapper_log.h"
 
-namespace OHOS {
+namespace Keels {
 class EglPreInitializer {
 public:
     EglPreInitializer() noexcept
@@ -45,5 +45,5 @@ public:
 private:
     bool preInitFlag = false;
 };
-};     // namespace OHOS
+};     // namespace Keels
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_PRE_INITIALIZER_H

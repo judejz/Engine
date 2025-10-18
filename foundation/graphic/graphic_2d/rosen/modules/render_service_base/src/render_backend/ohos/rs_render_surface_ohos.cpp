@@ -27,7 +27,7 @@
 
 #include "render_backend_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSRenderSurfaceOhos::RSRenderSurfaceOhos(
     const sptr<Surface>& surface, const std::shared_ptr<DrawingContext>& drawingContext)
@@ -329,4 +329,4 @@ void RSRenderSurfaceOhos::RenderFrame()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

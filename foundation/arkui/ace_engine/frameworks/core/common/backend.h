@@ -20,7 +20,7 @@
 #include "base/resource/asset_manager.h"
 #include "core/common/js_message_dispatcher.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class BackendType { SERVICE, DATA, FORM };
 
@@ -47,6 +47,6 @@ public:
     virtual void UpdateState(State) = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_BACKEND_H

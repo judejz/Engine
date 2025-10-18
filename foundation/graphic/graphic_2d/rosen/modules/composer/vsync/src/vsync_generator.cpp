@@ -34,7 +34,7 @@
 #include "system_ability_definition.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace impl {
 namespace {
@@ -93,9 +93,9 @@ static bool IsPCRefreshRateLock60()
 } // namespace
 
 std::once_flag VSyncGenerator::createFlag_;
-sptr<OHOS::Rosen::VSyncGenerator> VSyncGenerator::instance_ = nullptr;
+sptr<Keels::Rosen::VSyncGenerator> VSyncGenerator::instance_ = nullptr;
 
-sptr<OHOS::Rosen::VSyncGenerator> VSyncGenerator::GetInstance() noexcept
+sptr<Keels::Rosen::VSyncGenerator> VSyncGenerator::GetInstance() noexcept
 {
     std::call_once(createFlag_, []() {
         auto vsyncGenerator = new VSyncGenerator();
@@ -535,7 +535,7 @@ VsyncError VSyncGenerator::UpdateMode(int64_t period, int64_t phase, int64_t ref
     return VSYNC_ERROR_OK;
 }
 
-VsyncError VSyncGenerator::AddListener(int64_t phase, const sptr<OHOS::Rosen::VSyncGenerator::Callback>& cb)
+VsyncError VSyncGenerator::AddListener(int64_t phase, const sptr<Keels::Rosen::VSyncGenerator::Callback>& cb)
 {
     ScopedBytrace func("AddListener");
     std::lock_guard<std::mutex> locker(mutex_);
@@ -835,7 +835,7 @@ VsyncError VSyncGenerator::CheckAndUpdateReferenceTime(int64_t hardwareVsyncInte
     return VSYNC_ERROR_OK;
 }
 
-VsyncError VSyncGenerator::RemoveListener(const sptr<OHOS::Rosen::VSyncGenerator::Callback>& cb)
+VsyncError VSyncGenerator::RemoveListener(const sptr<Keels::Rosen::VSyncGenerator::Callback>& cb)
 {
     ScopedBytrace func("RemoveListener");
     std::lock_guard<std::mutex> locker(mutex_);
@@ -857,7 +857,7 @@ VsyncError VSyncGenerator::RemoveListener(const sptr<OHOS::Rosen::VSyncGenerator
     return VSYNC_ERROR_OK;
 }
 
-VsyncError VSyncGenerator::ChangePhaseOffset(const sptr<OHOS::Rosen::VSyncGenerator::Callback>& cb, int64_t offset)
+VsyncError VSyncGenerator::ChangePhaseOffset(const sptr<Keels::Rosen::VSyncGenerator::Callback>& cb, int64_t offset)
 {
     std::lock_guard<std::mutex> locker(mutex_);
     if (cb == nullptr) {
@@ -927,4 +927,4 @@ void DestroyVSyncGenerator()
     impl::VSyncGenerator::DeleteInstance();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

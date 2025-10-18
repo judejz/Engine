@@ -19,7 +19,7 @@
 #include "filter.h"
 #include "mesh.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class AlgoFilter : public Filter {
 public:
@@ -42,5 +42,5 @@ protected:
     std::shared_ptr<Mesh> mesh_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // ALGO_FILTER_H

@@ -58,10 +58,10 @@
 #undef protected
 #undef private
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 const InspectorFilter filter;
 constexpr float COLUMN_HEIGHT = 200.0f;
@@ -98,6 +98,6 @@ protected:
     std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> CreateColumn();
     PaddingProperty CreatePadding(float left, float top, float right, float bottom);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_TEXTFIELD_TEXTINPUT_TEST_NG_H

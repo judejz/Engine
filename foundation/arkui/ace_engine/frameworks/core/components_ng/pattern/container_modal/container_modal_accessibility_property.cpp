@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/container_modal/container_modal_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string ContainerModalAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -39,4 +39,4 @@ std::string ContainerModalAccessibilityProperty::GetText() const
     auto appLabelId = pipeline->GetWindowManager()->GetAppLabelId();
     return themeConstants->GetString(appLabelId);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -49,7 +49,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/render_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string ROOT_ETS_TAG("root");
 const std::string GRID_TAG("grid");
@@ -95,6 +95,6 @@ public:
     static void SetUpTestCase();
     static void TearDownTestCase();
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // TEST_UNITTEST_CORE_MANAGER_DRAG_DROP_MANAGER_TEST_NG_H

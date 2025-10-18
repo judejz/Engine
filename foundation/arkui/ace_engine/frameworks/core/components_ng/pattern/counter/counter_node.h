@@ -19,7 +19,7 @@
 #include "core/components_ng/base/group_node.h"
 #include "core/components_ng/pattern/counter/counter_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT CounterNode : public GroupNode {
     DECLARE_ACE_TYPE(CounterNode, GroupNode);
@@ -41,6 +41,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(CounterNode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_COUNTER_COUNTER_NODE_H

@@ -18,7 +18,7 @@
 
 #include "core/event/mouse_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class InputEventHub;
 class FrameNode;
@@ -214,6 +214,6 @@ private:
     RefPtr<InputEvent> userJSFrameNodeCallback_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_INPUT_EVENT_H

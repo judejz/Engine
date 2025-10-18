@@ -18,7 +18,7 @@
 
 #include "base/geometry/rect.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SvgUtils {
 public:
     SvgUtils();
@@ -26,5 +26,5 @@ public:
     static void CalculateSvgConentSize(
         Size& svgContentSize, const Size& svgContainerSize, const Size& svgSize, const Rect& viewBox);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_SVG_UTILS_H

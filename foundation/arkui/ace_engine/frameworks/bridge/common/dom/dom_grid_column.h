@@ -19,7 +19,7 @@
 #include "core/components/common/layout/grid_column_info.h"
 #include "frameworks/bridge/common/dom/dom_div.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DomGridColumn : public DOMDiv {
     DECLARE_ACE_TYPE(DomGridColumn, DOMDiv);
@@ -45,6 +45,6 @@ private:
     GridColumnInfo::Builder infoBuilder_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_GRID_COLUMN_H

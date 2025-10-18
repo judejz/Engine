@@ -21,7 +21,7 @@
 #undef LOG_TAG
 #define LOG_TAG "AbstractExifMetadataAccessor"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 AbstractExifMetadataAccessor::AbstractExifMetadataAccessor(std::shared_ptr<MetadataStream>& stream)
     : imageStream_(stream)
@@ -81,4 +81,4 @@ uint32_t AbstractExifMetadataAccessor::GetFilterArea(
 }
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

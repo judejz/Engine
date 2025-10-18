@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/menu/wrapper/menu_wrapper_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float PAN_MAX_VELOCITY = 2000.0f;
 
@@ -235,4 +235,4 @@ void MenuPreviewPattern::HandleDragEnd(float offsetX, float offsetY, float veloc
     CHECK_NULL_VOID(wrapperPattern);
     wrapperPattern->HideMenu();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

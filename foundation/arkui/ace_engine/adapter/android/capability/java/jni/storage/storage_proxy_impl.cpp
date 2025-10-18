@@ -18,11 +18,11 @@
 #include "adapter/android/capability/java/jni/storage/storage_impl.h"
 #include "adapter/android/capability/java/jni/storage/storage_jni.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 RefPtr<Storage> StorageProxyImpl::GetStorage() const
 {
     return AceType::MakeRefPtr<StorageImpl>();
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

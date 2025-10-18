@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/custom/custom_title_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<CustomTitleNode> CustomTitleNode::CreateCustomTitleNode(int32_t nodeId, const std::string& viewKey)
 {
     auto node = MakeRefPtr<CustomTitleNode>(nodeId, viewKey);
@@ -25,4 +25,4 @@ RefPtr<CustomTitleNode> CustomTitleNode::CreateCustomTitleNode(int32_t nodeId, c
 
 CustomTitleNode::CustomTitleNode(int32_t nodeId, const std::string& viewKey) : CustomNode(nodeId, viewKey) {}
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

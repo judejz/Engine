@@ -19,7 +19,7 @@
 
 #include "hilog/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 // param of log interface, such as UDMF_LABEL.
 enum UdmfSubModule {
@@ -33,7 +33,7 @@ enum UdmfSubModule {
 };
 
 // 0xD001600: subsystem:distributeddatamgr module:udmf, 8 bits reserved.
-static inline OHOS::HiviewDFX::HiLogLabel LogLabel()
+static inline Keels::HiviewDFX::HiLogLabel LogLabel()
 {
     return { LOG_CORE, 0xD001656, "UDMF" };
 }
@@ -90,5 +90,5 @@ static inline OHOS::HiviewDFX::HiLogLabel LogLabel()
             __FUNCTION__, ##__VA_ARGS__));                                                                       \
     } while (0)
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels
 #endif // UDMF_LOGGER_H

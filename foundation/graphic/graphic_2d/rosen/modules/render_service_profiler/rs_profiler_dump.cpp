@@ -25,7 +25,7 @@
 #include "pipeline/rs_surface_handler.h"
 #include "pipeline/rs_surface_render_node.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 void RSProfiler::DumpNode(const RSRenderNode& node, JsonWriter& out)
 {
@@ -479,4 +479,4 @@ void RSProfiler::DumpNodeChildrenListUpdate(const RSRenderNode& node, JsonWriter
     }
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

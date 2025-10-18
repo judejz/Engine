@@ -30,7 +30,7 @@
 // #include "hdc_register.h"
 // #include "connect_server_manager.h"
 
-using namespace OHOS::AbilityRuntime;
+using namespace Keels::AbilityRuntime;
 
 // #ifdef APP_USE_ARM64
 // #define APP_LIB_NAME "arm64"
@@ -60,7 +60,7 @@ const std::string CJ_CHIPSDK_PATH = "/system/lib64/chipset-pub-sdk";
 // #define LIB_NAME "libcj_environment.z.so"
 // #define GET_ENV_INS_NAME "OHOS_GetCJEnvInstance"
 
-namespace OHOS {
+namespace Keels {
 CJEnvMethods* CJEnv::LoadInstance()
 {
     return OHOS_GetCJEnvInstance();
@@ -78,7 +78,7 @@ CJEnvMethods* CJEnv::LoadInstance()
     // auto func = reinterpret_cast<CJEnvMethods* (*)()>(symbol);
     // return func();
 }
-} // namespace OHOS
+} // namespace Keels
 AppLibPathVec CJRuntime::appLibPaths_;
 
 std::unique_ptr<CJRuntime> CJRuntime::Create(const Options& options)
@@ -100,7 +100,7 @@ void CJRuntime::SetAppLibPath(const AppLibPathMap& appLibPaths)
             appPath += appPath.empty() ? libPath : ":" + libPath;
         }
     }
-    auto cjEnv = OHOS::CJEnv::LoadInstance();
+    auto cjEnv = Keels::CJEnv::LoadInstance();
     if (cjEnv == nullptr) {
         HILOG_ERROR("CJEnv LoadInstance failed.");
         return;
@@ -117,7 +117,7 @@ bool CJRuntime::Initialize(const Options& options)
         HILOG_ERROR("CJRuntime Initialize fail, language mismatch");
         return false;
     }
-    auto cjEnv = OHOS::CJEnv::LoadInstance();
+    auto cjEnv = Keels::CJEnv::LoadInstance();
     if (cjEnv == nullptr) {
         HILOG_ERROR("CJEnv LoadInstance failed.");
         return false;
@@ -142,7 +142,7 @@ bool CJRuntime::Initialize(const Options& options)
 
 void CJRuntime::RegisterUncaughtExceptionHandler(const CJUncaughtExceptionInfo& uncaughtExceptionInfo)
 {
-    auto cjEnv = OHOS::CJEnv::LoadInstance();
+    auto cjEnv = Keels::CJEnv::LoadInstance();
     if (cjEnv == nullptr) {
         HILOG_ERROR("CJEnv LoadInstance failed.");
         return;
@@ -160,7 +160,7 @@ bool CJRuntime::IsCJAbility(const std::string& info)
 
 bool CJRuntime::LoadCJAppLibrary(const AppLibPathVec& appLibPaths)
 {
-    auto cjEnv = OHOS::CJEnv::LoadInstance();
+    auto cjEnv = Keels::CJEnv::LoadInstance();
     if (cjEnv == nullptr) {
         HILOG_ERROR("CJEnv LoadInstance failed.");
         return false;
@@ -197,7 +197,7 @@ bool CJRuntime::LoadCJAppLibrary(const AppLibPathVec& appLibPaths)
 
 // void CJRuntime::SetAsanVersion()
 // {
-//     auto cjEnv = OHOS::CJEnv::LoadInstance();
+//     auto cjEnv = Keels::CJEnv::LoadInstance();
 //     if (cjEnv == nullptr) {
 //         HILOG_ERROR("CJEnv LoadInstance failed.");
 //         return;
@@ -207,7 +207,7 @@ bool CJRuntime::LoadCJAppLibrary(const AppLibPathVec& appLibPaths)
 
 // void CJRuntime::SetTsanVersion()
 // {
-//     auto cjEnv = OHOS::CJEnv::LoadInstance();
+//     auto cjEnv = Keels::CJEnv::LoadInstance();
 //     if (cjEnv == nullptr) {
 //         HILOG_ERROR("CJEnv LoadInstance failed.");
 //         return;
@@ -217,7 +217,7 @@ bool CJRuntime::LoadCJAppLibrary(const AppLibPathVec& appLibPaths)
 
 // void CJRuntime::SetHWAsanVersion()
 // {
-//     auto cjEnv = OHOS::CJEnv::LoadInstance();
+//     auto cjEnv = Keels::CJEnv::LoadInstance();
 //     if (cjEnv == nullptr) {
 //         HILOG_ERROR("CJEnv LoadInstance failed.");
 //         return;
@@ -264,7 +264,7 @@ bool CJRuntime::LoadCJAppLibrary(const AppLibPathVec& appLibPaths)
 
 // bool CJRuntime::StartDebugger()
 // {
-//     auto cjEnv = OHOS::CJEnv::LoadInstance();
+//     auto cjEnv = Keels::CJEnv::LoadInstance();
 //     if (cjEnv == nullptr) {
 //         HILOG_ERROR("CJEnv LoadInstance failed.");
 //         return false;

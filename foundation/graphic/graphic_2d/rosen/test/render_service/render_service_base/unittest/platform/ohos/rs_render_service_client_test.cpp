@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static constexpr uint32_t SET_REFRESHRATE_SLEEP_US = 50000; // wait for refreshrate change
 static constexpr uint64_t TEST_ID = 123;
@@ -739,4 +739,4 @@ HWTEST_F(RSClientTest, RegisterUIExtensionCallback_001, TestSize.Level1)
     EXPECT_EQ(rsClient->RegisterUIExtensionCallback(userId, callback), StatusCode::SUCCESS);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

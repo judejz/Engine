@@ -25,7 +25,7 @@
 static constexpr int DURATION_MIN = 0;
 static constexpr int DURATION_VALUE_INDEX = 2;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSKeyframeAnimation::RSKeyframeAnimation(std::shared_ptr<RSPropertyBase> property) : RSPropertyAnimation(property) {}
 
@@ -158,4 +158,4 @@ void RSKeyframeAnimation::OnStart()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

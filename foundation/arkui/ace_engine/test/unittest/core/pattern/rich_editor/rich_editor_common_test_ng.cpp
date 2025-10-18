@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void RichEditorCommonTestNg::AddSpan(const std::string& content)
 {
     ASSERT_NE(richEditorNode_, nullptr);
@@ -248,4 +248,4 @@ void RichEditorCommonTestNg::OnDrawVerify(
     ret = controller->GetShowMagnifier();
     EXPECT_FALSE(ret);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

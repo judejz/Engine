@@ -25,7 +25,7 @@
 #include "base/thread/task_executor.h"
 #include "core/common/platform_res_register.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class AceResourceRegister final : public PlatformResRegister {
 public:
@@ -50,6 +50,6 @@ private:
     int32_t instanceId_ = 0;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_ACE_RESOURCE_REGISTER_H

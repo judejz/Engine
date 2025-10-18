@@ -24,7 +24,7 @@
 #include "log_tags.h"
 #include "pixel_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 // Define bytes per pixel
 constexpr int8_t ALPHA_8_BYTES = 1;
@@ -181,6 +181,6 @@ static bool CheckAshmemSize(const int& fd, const int32_t& bufferSize, bool isAst
 #endif
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_COMMON_INCLUDE_PIXEL_MAP_UTILS_H

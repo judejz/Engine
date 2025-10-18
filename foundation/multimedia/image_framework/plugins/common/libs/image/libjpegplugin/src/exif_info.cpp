@@ -35,7 +35,7 @@
 #undef LOG_TAG
 #define LOG_TAG "exifInfo"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 namespace {
 static constexpr int PARSE_EXIF_SUCCESS = 0;
@@ -2062,4 +2062,4 @@ uint32_t EXIFInfo::ModifyExifData(const std::string name, const std::string& val
     return ModifyExifData(tag, value, data, size);
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

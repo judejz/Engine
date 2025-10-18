@@ -15,7 +15,7 @@
 
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RSColor ToRSColor(const Color& color)
 {
     return RSColor(color.GetRed(), color.GetGreen(), color.GetBlue(), color.GetAlpha());
@@ -52,4 +52,4 @@ RSRect ToRSRect(const NG::RectF& rect)
 {
     return RSRect(rect.Left(), rect.Top(), rect.Right(), rect.Bottom());
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

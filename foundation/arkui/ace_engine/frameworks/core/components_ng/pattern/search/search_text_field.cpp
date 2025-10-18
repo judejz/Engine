@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/search/search_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<FocusHub> SearchTextFieldPattern::GetFocusHub() const
 {
     auto host = GetHost();
@@ -91,4 +91,4 @@ bool SearchTextFieldPattern::IsNeedProcessAutoFill()
 {
     return false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -19,7 +19,7 @@
 #include "effect/shader_effect.h"
 #include "filter_para.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class PixelStretchPara : public FilterPara {
 public:
@@ -54,5 +54,5 @@ private:
     Drawing::TileMode stretchTileMode_ = Drawing::TileMode::CLAMP;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // UIEFFECT_FILTER_PIXEL_STRETCH_PARA_H

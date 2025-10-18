@@ -20,16 +20,16 @@
 #include "rwlock.h"
 #include "singleton.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class PluginInfoLock final : public NoCopyable {
 public:
     // Use the read-write lock to mutually exclusive write plugin information and read plugin information operations,
     // where Register() plays the write role, CreateObject() and GetClassInfo() play the read role.
-    OHOS::Utils::RWLock rwLock_;
+    Keels::Utils::RWLock rwLock_;
     DECLARE_DELAYED_REF_SINGLETON(PluginInfoLock);
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGIN_INFO_LOCK_H

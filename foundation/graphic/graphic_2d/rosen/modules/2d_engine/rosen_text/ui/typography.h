@@ -24,7 +24,7 @@
 #include "draw/canvas.h"
 
 namespace rosen {
-using namespace OHOS::Rosen::Drawing;
+using namespace Keels::Rosen::Drawing;
 class DRAWING_API Typography {
 public:
     Typography();

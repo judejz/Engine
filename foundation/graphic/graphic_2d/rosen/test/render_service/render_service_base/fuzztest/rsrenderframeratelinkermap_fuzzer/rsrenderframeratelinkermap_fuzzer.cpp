@@ -28,7 +28,7 @@
 #include "pipeline/rs_render_frame_rate_linker.h"
 #include "pipeline/rs_render_frame_rate_linker_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -132,16 +132,16 @@ bool DoGet(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoRegisterFrameRateLinker(data, size);
-    OHOS::Rosen::DoUnregisterFrameRateLinker(data, size);
-    OHOS::Rosen::DoFilterFrameRateLinkerByPid(data, size);
-    OHOS::Rosen::DoGetFrameRateLinker(data, size);
-    OHOS::Rosen::DoGet(data, size);
+    Keels::Rosen::DoRegisterFrameRateLinker(data, size);
+    Keels::Rosen::DoUnregisterFrameRateLinker(data, size);
+    Keels::Rosen::DoFilterFrameRateLinkerByPid(data, size);
+    Keels::Rosen::DoGetFrameRateLinker(data, size);
+    Keels::Rosen::DoGet(data, size);
     return 0;
 }

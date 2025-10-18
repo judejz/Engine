@@ -24,7 +24,7 @@
 #include <parcel.h>
 #include <ui/rs_node.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct RSWindowAnimationTarget : Parcelable {
     [[nodiscard]] static RSWindowAnimationTarget* Unmarshalling(Parcel& parcel);
@@ -42,6 +42,6 @@ struct RSWindowAnimationTarget : Parcelable {
     int32_t missionId_ { 0 };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // WINDOW_ANIMATION_RS_WINDOW_ANIMATION_TARGET_H

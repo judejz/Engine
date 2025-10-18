@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/render_node/render_node_paint_property.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RenderNodePaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(RenderNodePaintMethod, NodePaintMethod)
 public:
@@ -49,6 +49,6 @@ private:
     RefPtr<RenderNodeModifier> renderNodeModifier_;
     int32_t renderNodeFlag_ = 0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

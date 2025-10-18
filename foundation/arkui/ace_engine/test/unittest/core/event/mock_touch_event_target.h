@@ -18,7 +18,7 @@
 
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockTouchEventTarget : public TouchEventTarget {
 public:
     MockTouchEventTarget() = default;
@@ -34,6 +34,6 @@ public:
         return true;
     };
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_EVENT_MANAGER_MOCK_TOUCH_EVENT_TARGET_H

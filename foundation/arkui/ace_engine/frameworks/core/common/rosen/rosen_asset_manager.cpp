@@ -15,7 +15,7 @@
 
 #include "rosen_asset_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<Asset> RSAssetManager::GetAsset(const std::string& assetName)
 {
     if (assetName.empty()) {
@@ -70,4 +70,4 @@ bool RSAssetManager::GetFileInfo(const std::string& fileName, MediaFileInfo& fil
     return false;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

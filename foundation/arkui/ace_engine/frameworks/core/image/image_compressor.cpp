@@ -32,12 +32,12 @@
 #include "core/image/image_file_cache.h"
 #include "core/image/image_compressor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 __attribute__((constructor)) void load(void)
 {
 #ifdef ENABLE_OPENCL
 #ifdef __MUSL__
-    OHOS::InitOpenCL();
+    Keels::InitOpenCL();
 #endif
 #endif
 }
@@ -61,7 +61,7 @@ void ImageCompressor::Init()
 #ifdef ENABLE_OPENCL
     switch_ = SystemProperties::IsAstcEnabled();
     if (switch_) {
-        clOk_ = OHOS::InitOpenCL();
+        clOk_ = Keels::InitOpenCL();
         maxErr_ = SystemProperties::GetAstcMaxError();
         psnr_ = SystemProperties::GetAstcPsnr();
         InitPartition();
@@ -581,4 +581,4 @@ void ImageCompressor::PartDoing()
     InitRecords();
 }
 #endif
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

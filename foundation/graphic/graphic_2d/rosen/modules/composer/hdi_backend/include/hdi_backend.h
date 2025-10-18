@@ -27,7 +27,7 @@
 #include "graphic_error.h"
 #include "surface_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 using OutputPtr = std::shared_ptr<HdiOutput>;
@@ -92,6 +92,6 @@ private:
     int32_t PrepareCompleteIfNeed(const OutputPtr& output, bool needFlush);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HDI_BACKEND_HDI_BACKEND_H

@@ -46,7 +46,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {} // namespace
 
 class AppBarTestNg : public testing::Test {
@@ -484,4 +484,4 @@ HWTEST_F(AppBarTestNg, TestUpdateIconLayout018, TestSize.Level1)
     }
     EXPECT_TRUE(true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

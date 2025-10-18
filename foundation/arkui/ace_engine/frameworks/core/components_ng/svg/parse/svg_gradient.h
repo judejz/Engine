@@ -19,7 +19,7 @@
 #include "frameworks/core/components_ng/svg/parse/svg_attributes_parser.h"
 #include "frameworks/core/components_ng/svg/parse/svg_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgGradient : public SvgNode {
     DECLARE_ACE_TYPE(SvgGradient, SvgNode);
@@ -42,6 +42,6 @@ private:
     SvgGradientAttribute gradientAttr_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_GRADIENT_H

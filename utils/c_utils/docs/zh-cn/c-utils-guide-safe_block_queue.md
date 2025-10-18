@@ -11,7 +11,7 @@
 
 ### 接口说明
 
-### OHOS::SafeBlockQueue
+### Keels::SafeBlockQueue
 
 | 返回值       | 名称                                                         |
 | ------------ | ------------------------------------------------------------ |
@@ -26,7 +26,7 @@
 | bool         | **IsFull**()<br/>队列判满                                    |
 
 
-### OHOS::SafeBlockQueueTracking
+### Keels::SafeBlockQueueTracking
 #### class SafeBlockQueueTracking : public SafeBlockQueue
 
 | 返回值   | 名称                                                         |
@@ -52,7 +52,7 @@
 #include <iostream>
 #include "../include/safe_block_queue.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace std;
 
 constexpr int SIZE = 10;
@@ -114,7 +114,7 @@ int main()
 #include <iostream>
 #include "../include/safe_block_queue.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace std;
 
 constexpr int SIZE = 10;

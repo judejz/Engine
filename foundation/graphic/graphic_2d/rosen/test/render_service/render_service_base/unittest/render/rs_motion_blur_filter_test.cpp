@@ -23,7 +23,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class MotionBlurFilterTest : public testing::Test {
@@ -223,4 +223,4 @@ HWTEST_F(MotionBlurFilterTest, OutputOriginalImage001, TestSize.Level1)
     EXPECT_TRUE(image->GetHeight() != 0);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

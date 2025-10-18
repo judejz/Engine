@@ -60,7 +60,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr size_t SECOND = 2;
@@ -1778,4 +1778,4 @@ HWTEST_F(TextPickerPatternTestNg, GetOverScrollDeltaIndex001, TestSize.Level1)
     int32_t index = textPickerColumnPattern_->GetOverScrollDeltaIndex();
     ASSERT_FALSE(index > 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

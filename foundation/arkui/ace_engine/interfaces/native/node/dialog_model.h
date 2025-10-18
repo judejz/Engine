@@ -38,7 +38,7 @@ struct ArkUI_DialogDismissEvent {
 };
 #endif
 
-namespace OHOS::Ace::DialogModel {
+namespace Keels::Ace::DialogModel {
 ArkUI_NativeDialogHandle Create();
 void Dispose(ArkUI_NativeDialogHandle handle);
 int32_t SetContent(ArkUI_NativeDialogHandle handle, ArkUI_NodeHandle content);
@@ -59,6 +59,6 @@ int32_t Show(ArkUI_NativeDialogHandle handle, bool showInSubWindow);
 int32_t Close(ArkUI_NativeDialogHandle handle);
 int32_t RegisterOnWillDismissWithUserData(
     ArkUI_NativeDialogHandle handle, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event));
-} // namespace OHOS::Ace::DialogModel
+} // namespace Keels::Ace::DialogModel
 
 #endif // ARKUI_NATIVE_NODE_DIALOG_MODEL_H

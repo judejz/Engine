@@ -19,7 +19,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/property/accessibility_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TabBarAccessibilityProperty : public AccessibilityProperty {
     DECLARE_ACE_TYPE(TabBarAccessibilityProperty, AccessibilityProperty);
 
@@ -52,6 +52,6 @@ protected:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(TabBarAccessibilityProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

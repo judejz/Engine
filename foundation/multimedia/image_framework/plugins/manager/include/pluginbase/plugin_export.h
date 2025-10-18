@@ -27,7 +27,7 @@ extern "C" {
 
 NATIVEEXPORT bool PluginExternalStart();
 NATIVEEXPORT void PluginExternalStop();
-NATIVEEXPORT OHOS::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const std::string& className);
+NATIVEEXPORT Keels::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const std::string& className);
 
 // function pointer for plugin interface "PluginExternalStart"
 typedef decltype(PluginExternalStart)* PluginStartFunc;

@@ -51,9 +51,9 @@
 #include "include/gpu/GrDirectContext.h"
 #include "include/gpu/gl/GrGLInterface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
 static sptr<SurfaceBuffer> LocalDmaMemAlloc(
     const uint32_t& width, const uint32_t& height, const std::unique_ptr<Media::PixelMap>& pixelmap)
@@ -85,7 +85,7 @@ static sptr<SurfaceBuffer> LocalDmaMemAlloc(
         return nullptr;
     }
     void* nativeBuffer = surfaceBuffer.GetRefPtr();
-    OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(nativeBuffer);
+    Keels::RefBase* ref = reinterpret_cast<Keels::RefBase*>(nativeBuffer);
     ref->IncStrongRef(ref);
     int32_t bufferSize = pixelmap->GetByteCount();
     pixelmap->SetPixelsAddr(
@@ -185,7 +185,7 @@ public:
     PixelMapFromSurface();
     ~PixelMapFromSurface() noexcept;
 
-    std::unique_ptr<OHOS::Media::PixelMap> Create(sptr<Surface> surface, const OHOS::Media::Rect& srcRect);
+    std::unique_ptr<Keels::Media::PixelMap> Create(sptr<Surface> surface, const Keels::Media::Rect& srcRect);
 
     PixelMapFromSurface(const PixelMapFromSurface&) = delete;
     void operator=(const PixelMapFromSurface&) = delete;
@@ -194,17 +194,17 @@ public:
 
 private:
     OHNativeWindowBuffer* GetNativeWindowBufferFromSurface(
-        sptr<SurfaceBuffer>& surfaceBuffer, const sptr<Surface>& surface, const OHOS::Media::Rect& srcRect);
+        sptr<SurfaceBuffer>& surfaceBuffer, const sptr<Surface>& surface, const Keels::Media::Rect& srcRect);
     bool CreateEGLImage();
-    bool DrawImage(GrRecordingContext* context, const OHOS::Media::Rect& srcRect, const sk_sp<SkSurface>& surface);
+    bool DrawImage(GrRecordingContext* context, const Keels::Media::Rect& srcRect, const sk_sp<SkSurface>& surface);
     void Clear() noexcept;
 #if defined(RS_ENABLE_VK)
     static void DeleteVkImage(void* context);
 #endif
-    std::unique_ptr<OHOS::Media::PixelMap> CreateForVK(const sptr<Surface>& surface, const OHOS::Media::Rect& srcRect);
+    std::unique_ptr<Keels::Media::PixelMap> CreateForVK(const sptr<Surface>& surface, const Keels::Media::Rect& srcRect);
     bool DrawImageRectVK(const std::shared_ptr<Drawing::Image>& drawingImage,
         OHNativeWindowBuffer* nativeWindowBufferTmp, const sptr<SurfaceBuffer>& surfaceBufferTmp,
-        const OHOS::Media::Rect& srcRect);
+        const Keels::Media::Rect& srcRect);
     std::shared_ptr<Drawing::Image> CreateDrawingImage();
 
     sptr<Surface> surface_ = nullptr;
@@ -213,10 +213,10 @@ private:
 #if defined(RS_ENABLE_GL)
     GLuint texId_ = 0U;
     EGLImageKHR eglImage_ = EGL_NO_IMAGE_KHR;
-    std::unique_ptr<OHOS::Media::PixelMap> CreatePixelMapForGL(
-        sk_sp<GrDirectContext> grContext, const OHOS::Media::Rect& srcRect);
+    std::unique_ptr<Keels::Media::PixelMap> CreatePixelMapForGL(
+        sk_sp<GrDirectContext> grContext, const Keels::Media::Rect& srcRect);
 #endif
-    std::unique_ptr<OHOS::Media::PixelMap> CreateForGL(const sptr<Surface>& surface, const OHOS::Media::Rect& srcRect);
+    std::unique_ptr<Keels::Media::PixelMap> CreateForGL(const sptr<Surface>& surface, const Keels::Media::Rect& srcRect);
 
 #if defined(RS_ENABLE_VK)
     mutable Drawing::BackendTexture backendTexture_ = {};
@@ -277,8 +277,8 @@ static Drawing::ColorType GetColorTypeFromVKFormat(VkFormat vkFormat)
 #endif
 
 #if defined(RS_ENABLE_GL)
-std::unique_ptr<OHOS::Media::PixelMap> PixelMapFromSurface::CreatePixelMapForGL(
-    sk_sp<GrDirectContext> grContext, const OHOS::Media::Rect& srcRect)
+std::unique_ptr<Keels::Media::PixelMap> PixelMapFromSurface::CreatePixelMapForGL(
+    sk_sp<GrDirectContext> grContext, const Keels::Media::Rect& srcRect)
 {
     DmaMem dmaMem;
     InitializationOptions options;
@@ -311,8 +311,8 @@ std::unique_ptr<OHOS::Media::PixelMap> PixelMapFromSurface::CreatePixelMapForGL(
 }
 #endif
 
-std::unique_ptr<OHOS::Media::PixelMap> PixelMapFromSurface::CreateForGL(
-    const sptr<Surface>& surface, const OHOS::Media::Rect& srcRect)
+std::unique_ptr<Keels::Media::PixelMap> PixelMapFromSurface::CreateForGL(
+    const sptr<Surface>& surface, const Keels::Media::Rect& srcRect)
 {
 #if defined(RS_ENABLE_GL) && defined(RS_ENABLE_UNI_RENDER)
     ScopedBytrace trace(__func__);
@@ -357,7 +357,7 @@ void PixelMapFromSurface::DeleteVkImage(void* context)
 
 bool PixelMapFromSurface::DrawImageRectVK(const std::shared_ptr<Drawing::Image>& drawingImage,
     OHNativeWindowBuffer* nativeWindowBufferTmp, const sptr<SurfaceBuffer>& surfaceBufferTmp,
-    const OHOS::Media::Rect& srcRect)
+    const Keels::Media::Rect& srcRect)
 {
 #if defined(RS_ENABLE_VK)
     ScopedBytrace trace1(__func__);
@@ -391,10 +391,10 @@ bool PixelMapFromSurface::DrawImageRectVK(const std::shared_ptr<Drawing::Image>&
     paint.SetStyle(Drawing::Paint::PaintStyle::PAINT_FILL);
     canvas->AttachPaint(paint);
     canvas->DrawImageRect(*drawingImage,
-        OHOS::Rosen::Drawing::Rect(srcRect.left, srcRect.top, srcRect.width, srcRect.height),
-        OHOS::Rosen::Drawing::Rect(0, 0, srcRect.width, srcRect.height),
+        Keels::Rosen::Drawing::Rect(srcRect.left, srcRect.top, srcRect.width, srcRect.height),
+        Keels::Rosen::Drawing::Rect(0, 0, srcRect.width, srcRect.height),
         Drawing::SamplingOptions(Drawing::FilterMode::NEAREST),
-        OHOS::Rosen::Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT);
+        Keels::Rosen::Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT);
     {
         ScopedBytrace trace2("FlushAndSubmit");
         drawingSurface->FlushAndSubmit(true);
@@ -449,8 +449,8 @@ std::shared_ptr<Drawing::Image> PixelMapFromSurface::CreateDrawingImage()
 #endif
 }
 
-std::unique_ptr<OHOS::Media::PixelMap> PixelMapFromSurface::CreateForVK(
-    const sptr<Surface>& surface, const OHOS::Media::Rect& srcRect)
+std::unique_ptr<Keels::Media::PixelMap> PixelMapFromSurface::CreateForVK(
+    const sptr<Surface>& surface, const Keels::Media::Rect& srcRect)
 {
 #if defined(RS_ENABLE_VK)
     ScopedBytrace trace(__func__);
@@ -500,7 +500,7 @@ std::unique_ptr<OHOS::Media::PixelMap> PixelMapFromSurface::CreateForVK(
 }
 
 OHNativeWindowBuffer* PixelMapFromSurface::GetNativeWindowBufferFromSurface(
-    sptr<SurfaceBuffer>& surfaceBuffer, const sptr<Surface>& surface, const OHOS::Media::Rect& srcRect)
+    sptr<SurfaceBuffer>& surfaceBuffer, const sptr<Surface>& surface, const Keels::Media::Rect& srcRect)
 {
     ScopedBytrace trace(__func__);
     // private func, surface is not nullptr.
@@ -508,7 +508,7 @@ OHNativeWindowBuffer* PixelMapFromSurface::GetNativeWindowBufferFromSurface(
     // a 4 * 4 idetity matrix
     float matrix[16] = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
     int ret = surface->AcquireLastFlushedBuffer(surfaceBuffer, fence, matrix, 16, false); // 16 : matrix size
-    if (ret != OHOS::GSERROR_OK || surfaceBuffer == nullptr) {
+    if (ret != Keels::GSERROR_OK || surfaceBuffer == nullptr) {
         RS_LOGE("GetLastFlushedBuffer fail");
         return nullptr;
     }
@@ -562,7 +562,7 @@ bool PixelMapFromSurface::CreateEGLImage()
 }
 
 bool PixelMapFromSurface::DrawImage(
-    GrRecordingContext* context, const OHOS::Media::Rect& srcRect, const sk_sp<SkSurface>& surface)
+    GrRecordingContext* context, const Keels::Media::Rect& srcRect, const sk_sp<SkSurface>& surface)
 {
 #if defined(RS_ENABLE_GL)
     ScopedBytrace trace1(__func__);
@@ -613,7 +613,7 @@ bool PixelMapFromSurface::DrawImage(
 #endif
 }
 
-std::unique_ptr<PixelMap> PixelMapFromSurface::Create(sptr<Surface> surface, const OHOS::Media::Rect& srcRect)
+std::unique_ptr<PixelMap> PixelMapFromSurface::Create(sptr<Surface> surface, const Keels::Media::Rect& srcRect)
 {
     ScopedBytrace trace(__func__);
     if (surface == nullptr) {
@@ -647,8 +647,8 @@ std::unique_ptr<PixelMap> PixelMapFromSurface::Create(sptr<Surface> surface, con
     return pixelMap;
 }
 
-std::shared_ptr<OHOS::Media::PixelMap> CreatePixelMapFromSurface(
-    sptr<Surface> surface, const OHOS::Media::Rect& srcRect)
+std::shared_ptr<Keels::Media::PixelMap> CreatePixelMapFromSurface(
+    sptr<Surface> surface, const Keels::Media::Rect& srcRect)
 {
 #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     auto helper = std::make_unique<PixelMapFromSurface>();
@@ -658,4 +658,4 @@ std::shared_ptr<OHOS::Media::PixelMap> CreatePixelMapFromSurface(
 #endif
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

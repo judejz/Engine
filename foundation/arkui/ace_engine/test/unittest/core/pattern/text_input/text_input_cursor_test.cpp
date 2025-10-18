@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/indexer/indexer_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1542,4 +1542,4 @@ HWTEST_F(TextInputCursorTest, OnFocusNodeChange_001, TestSize.Level0)
     EXPECT_FALSE(pattern_1->needToRequestKeyboardInner_);
     EXPECT_TRUE(pattern_2->needToRequestKeyboardInner_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

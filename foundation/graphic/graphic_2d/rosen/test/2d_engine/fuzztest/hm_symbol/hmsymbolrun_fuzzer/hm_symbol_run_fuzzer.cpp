@@ -18,7 +18,7 @@
 #include "get_object.h"
 #include "symbol_engine/hm_symbol_run.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 bool DrawSymbolFuzzTest(const uint8_t* data, size_t size)
@@ -58,12 +58,12 @@ bool DrawSymbolFuzzTest(const uint8_t* data, size_t size)
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::SPText::DrawSymbolFuzzTest(data, size);
+    Keels::Rosen::SPText::DrawSymbolFuzzTest(data, size);
     return 0;
 }

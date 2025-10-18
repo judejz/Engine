@@ -23,7 +23,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class StageAppInfo : public AceType {
     DECLARE_ACE_TYPE(StageAppInfo, AceType);
 
@@ -63,6 +63,6 @@ private:
     uint32_t versionCode_ = 0;
     ACE_DISALLOW_COPY_AND_MOVE(StageAppInfo);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_ABILITY_STAGE_APP_INFO_H

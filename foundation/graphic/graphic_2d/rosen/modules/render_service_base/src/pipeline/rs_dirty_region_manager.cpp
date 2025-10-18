@@ -20,7 +20,7 @@
 #include "rs_trace.h"
 
 #include "platform/common/rs_log.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSDirtyRegionManager::RSDirtyRegionManager()
 {
@@ -429,4 +429,4 @@ void RSDirtyRegionManager::AlignHistory()
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

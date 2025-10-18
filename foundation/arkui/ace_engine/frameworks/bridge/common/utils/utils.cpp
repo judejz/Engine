@@ -20,7 +20,7 @@
 #include "base/utils/string_utils.h"
 #include "interfaces/native/native_type.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 namespace {
 
@@ -222,4 +222,4 @@ RefPtr<Curve> CreateCurve(const std::string& aniTimFunc, bool useDefault)
     return useDefault ? Curves::EASE_IN_OUT : nullptr;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -19,7 +19,7 @@
 #include "image_log.h"
 #include "jkit_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class PixelMapJniUtilsAdapter {
 public:
@@ -27,6 +27,6 @@ public:
     static bool GetBufferBaseArrayOffset(JNIEnv* env, jobject jbuffer, jint& offset);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_PIXELCONVERTER_INCLUDE_PIXEL_MAP_JNI_UTILS_H

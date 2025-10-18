@@ -15,7 +15,7 @@
 
 #include "platform/common/rs_accessibility.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSAccessibilityWindows : public RSAccessibility {
 public:
@@ -30,4 +30,4 @@ RSAccessibility& RSAccessibility::GetInstance()
 
 void RSAccessibilityWindows::ListenHighContrastChange(OnHighContrastChange callback) {}
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

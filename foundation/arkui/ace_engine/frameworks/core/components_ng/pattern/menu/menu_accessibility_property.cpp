@@ -17,7 +17,7 @@
 #include "core/components_ng/pattern/scroll/scroll_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool MenuAccessibilityProperty::IsScrollable() const
 {
     auto frameNode = host_.Upgrade();
@@ -51,4 +51,4 @@ void MenuAccessibilityProperty::SetSpecificSupportAction()
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

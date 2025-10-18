@@ -24,7 +24,7 @@
 #include "scene_board_judgement.h"
 #include "pipeline/rs_uni_render_judgement.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr int DEFAULT_CACHE_WIDTH = 1250;
@@ -1065,4 +1065,4 @@ bool RSSystemProperties::GetDrmMarkedFilterEnabled()
     return ConvertToInt(num, 0);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

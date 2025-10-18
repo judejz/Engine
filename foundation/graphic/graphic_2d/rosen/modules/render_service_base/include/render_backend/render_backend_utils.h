@@ -20,12 +20,12 @@
 
 #include "rs_render_surface_frame.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderBackendUtils {
 public:
     static bool IsValidFrame(const std::shared_ptr<RSRenderSurfaceFrame>& frame);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

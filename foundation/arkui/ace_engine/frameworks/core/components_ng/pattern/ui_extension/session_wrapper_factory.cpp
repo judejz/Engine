@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/ui_extension/session_wrapper_impl.h"
 #include "core/components_ng/pattern/ui_extension/ui_extension_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<SessionWrapper> SessionWrapperFactory::CreateSessionWrapper(SessionType sessionType,
     const WeakPtr<UIExtensionPattern>& hostPattern, int32_t instanceId, bool isTransferringCaller)
 {
@@ -39,4 +39,4 @@ RefPtr<SessionWrapper> SessionWrapperFactory::CreateSessionWrapper(
     }
     return nullptr;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

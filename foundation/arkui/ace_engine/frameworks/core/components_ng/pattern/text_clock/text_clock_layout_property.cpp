@@ -18,7 +18,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_v2/inspector/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 inline constexpr int32_t TOTAL_MINUTE_OF_HOUR = 60;
 inline const std::string DEFAULT_FORMAT_API_ELEVEN = "aa hh:mm:ss";
@@ -107,4 +107,4 @@ void TextClockLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, cons
     json->PutExtAttr("textShadow", ConvertTextShadow(GetTextShadow().value_or(std::vector<Shadow>())).c_str(), filter);
     json->PutExtAttr("fontFeature", ConvertFeature(GetFontFeature().value_or(FONT_FEATURES_LIST())).c_str(), filter);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

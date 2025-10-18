@@ -23,7 +23,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/base/modifier.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ImageOverlayModifier : public OverlayModifier {
     DECLARE_ACE_TYPE(ImageOverlayModifier, OverlayModifier)
@@ -58,6 +58,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(ImageOverlayModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

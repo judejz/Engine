@@ -19,7 +19,7 @@
 #include "unicode/smpdtfmt.h"
 #include <regex>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using namespace icu;
 
@@ -224,4 +224,4 @@ void DateTimeSequence::ProcessNormal(char ch, int* order, size_t orderSize, int*
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

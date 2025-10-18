@@ -15,7 +15,7 @@
 
 #include "adapter/preview/osal/image_packer_preview.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<ImagePacker> ImagePacker::Create()
 {
     return nullptr;
@@ -40,4 +40,4 @@ uint32_t ImagePackerPreview::FinalizePacking(int64_t& packedSize)
 {
     return 1;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -21,10 +21,10 @@
 #include "core/components/common/properties/paint_state.h"
 #include "core/components/common/properties/text_style.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SvgDomBase;
 }
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct BaseInfo {
     bool isOffscreen;
     bool anti;
@@ -67,5 +67,5 @@ struct BitmapMeshInfo {
     RefPtr<AceType> offscreenPattern;
     RefPtr<AceType> pool;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CANVAS_RENDERER_CANVAS_RENDERER_TYPE_H

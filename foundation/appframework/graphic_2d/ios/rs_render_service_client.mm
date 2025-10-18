@@ -28,7 +28,7 @@
 #else
 typedef struct objc_object CALayer;
 #endif
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::shared_ptr<RSRenderServiceClient> RSRenderServiceClient::CreateRenderServiceClient()
 {
@@ -49,7 +49,7 @@ std::shared_ptr<RSSurface> RSRenderServiceClient::CreateNodeAndSurface(const RSS
 
 class VSyncReceiverIOS : public VSyncReceiver {
 public:
-    VSyncReceiverIOS(const std::shared_ptr<OHOS::AppExecFwk::EventHandler> handler) : handler_(handler) {}
+    VSyncReceiverIOS(const std::shared_ptr<Keels::AppExecFwk::EventHandler> handler) : handler_(handler) {}
     ~VSyncReceiverIOS() = default;
     VsyncError Init() override
     {
@@ -92,16 +92,16 @@ public:
 
 private:
     std::unique_ptr<RSVsyncClient> client_ = nullptr;
-    std::shared_ptr<OHOS::AppExecFwk::EventHandler> handler_ = nullptr;
+    std::shared_ptr<Keels::AppExecFwk::EventHandler> handler_ = nullptr;
 };
 
 std::shared_ptr<VSyncReceiver> RSRenderServiceClient::CreateVSyncReceiver(
     const std::string& name,
-    const std::shared_ptr<OHOS::AppExecFwk::EventHandler> &looper,
+    const std::shared_ptr<Keels::AppExecFwk::EventHandler> &looper,
     uint64_t id,
     NodeId windowNodeId)
 {
     return std::make_shared<VSyncReceiverIOS>(looper);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

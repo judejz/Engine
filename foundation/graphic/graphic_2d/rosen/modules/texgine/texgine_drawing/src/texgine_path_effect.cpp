@@ -15,7 +15,7 @@
 
 #include "texgine_path_effect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::shared_ptr<RSPathEffect> TexginePathEffect::GetPathEffect() const
@@ -29,4 +29,4 @@ void TexginePathEffect::SetPathEffect(const std::shared_ptr<RSPathEffect> effect
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -20,7 +20,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class MovingPhotoController : public virtual AceType {
     DECLARE_ACE_TYPE(MovingPhotoController, AceType)
@@ -61,6 +61,6 @@ private:
     StopPlaybackImpl stopPlaybackImpl_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_CONTROLLER_H

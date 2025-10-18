@@ -14,6 +14,6 @@
  */
 #include "testing_typography_style.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 const std::u16string TestingTypographyStyle::ELLIPSIS = u"\u2026";
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing

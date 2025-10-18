@@ -21,7 +21,7 @@
 #include "texgine/utils/exlog.h"
 #include "variant_font_style_set.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::shared_ptr<SystemFontProvider> SystemFontProvider::GetInstance() noexcept(true)
@@ -53,4 +53,4 @@ std::shared_ptr<VariantFontStyleSet> SystemFontProvider::MatchFamily(const std::
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

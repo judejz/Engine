@@ -20,7 +20,7 @@
 #include "skia_adapter/skia_text_blob.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 std::shared_ptr<TextBlob> SkiaTextBlobBuilder::Make()
@@ -67,4 +67,4 @@ const TextBlobBuilder::RunBuffer& SkiaTextBlobBuilder::AllocRunRSXform(const Fon
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

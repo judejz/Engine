@@ -25,7 +25,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT RepeatVirtualScrollModel {
 public:
@@ -46,6 +46,6 @@ public:
 private:
     static std::unique_ptr<RepeatVirtualScrollModel> instance_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_REPEAT_H

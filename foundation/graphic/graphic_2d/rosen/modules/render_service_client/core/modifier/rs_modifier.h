@@ -19,7 +19,7 @@
 #include "common/rs_macros.h"
 #include "modifier/rs_property.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSC_EXPORT RSModifier : public std::enable_shared_from_this<RSModifier> {
 public:
@@ -153,6 +153,6 @@ public:
     virtual ~RSAppearanceModifier() = default;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_MODIFIER_RS_MODIFIER_H

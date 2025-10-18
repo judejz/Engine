@@ -20,7 +20,7 @@
 
 #include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ModalUIExtensionProxyImpl : public ModalUIExtensionProxy {
 public:
     explicit ModalUIExtensionProxyImpl(const RefPtr<SessionWrapper>& sessionWrapper);
@@ -30,5 +30,5 @@ public:
 private:
     RefPtr<SessionWrapper> sessionWrapper_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_MODAL_UI_EXTENSION_PROXY_H

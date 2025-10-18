@@ -18,7 +18,7 @@
 #include "ability_context_adapter.h"
 #include "hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 const size_t AbilityContext::CONTEXT_TYPE_ID(std::hash<const char*> {}("AbilityContext"));
@@ -202,4 +202,4 @@ ErrCode AbilityContextImpl::ReportDrawnCompleted()
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

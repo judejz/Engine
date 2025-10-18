@@ -34,7 +34,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float DEFAULT_ROOT_HEIGHT = 800.f;
 constexpr float DEFAULT_ROOT_WIDTH = 480.f;
@@ -345,4 +345,4 @@ HWTEST_F(NavigationAnimationTest, NavigationFinishAnimation004, TestSize.Level1)
     ASSERT_NE(navDestinationAProperty, nullptr);
     ASSERT_EQ(navDestinationAProperty->GetVisibilityValue(), VisibleType::VISIBLE);
 }
-}; // namespace OHOS::Ace::NG
+}; // namespace Keels::Ace::NG

@@ -18,7 +18,7 @@
 
 #include "core/components_ng/property/accessibility_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ContainerModalAccessibilityProperty : public AccessibilityProperty {
     DECLARE_ACE_TYPE(ContainerModalAccessibilityProperty, AccessibilityProperty);
 
@@ -32,6 +32,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(ContainerModalAccessibilityProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

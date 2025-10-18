@@ -21,7 +21,7 @@
 #include "core/common/recorder/event_controller.h"
 #include "core/common/recorder/node_data_cache.h"
 
-namespace OHOS::Ace::Recorder {
+namespace Keels::Ace::Recorder {
 constexpr char IGNORE_WINDOW_NAME[] = "$HA_FLOAT_WINDOW$";
 
 bool IsCacheAvaliable()
@@ -338,4 +338,4 @@ void EventRecorder::OnExposure(EventParamsBuilder&& builder)
     EventController::Get().NotifyEvent(
         EventCategory::CATEGORY_EXPOSURE, static_cast<int32_t>(EventType::EXPOSURE), std::move(params));
 }
-} // namespace OHOS::Ace::Recorder
+} // namespace Keels::Ace::Recorder

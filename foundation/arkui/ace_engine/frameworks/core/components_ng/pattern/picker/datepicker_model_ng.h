@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/picker/datepicker_layout_property.h"
 #include "core/components_ng/pattern/picker/picker_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT DatePickerModelNG : public DatePickerModel {
 public:
     void CreateDatePicker(RefPtr<PickerTheme> theme) override;
@@ -87,6 +87,6 @@ public:
         std::function<void(const std::string&)>&& onDateChange, DatePickerType pickerType,
         PickerDialogEvent& pickerDialogEvent, const std::vector<ButtonInfo>& buttonInfos) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATE_PICKER_DATE_PICKER_MODEL_NG_VIEW_H

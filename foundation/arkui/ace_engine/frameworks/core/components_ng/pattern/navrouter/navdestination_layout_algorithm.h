@@ -22,7 +22,7 @@
 #include "core/components_ng/layout/layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT NavDestinationLayoutAlgorithm : public LayoutAlgorithm {
     DECLARE_ACE_TYPE(NavDestinationLayoutAlgorithm, LayoutAlgorithm);
@@ -48,6 +48,6 @@ private:
     bool isShown_ = false;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_NAVROUTER_NAVDESTINATION_LAYOUT_ALGORITHM_H

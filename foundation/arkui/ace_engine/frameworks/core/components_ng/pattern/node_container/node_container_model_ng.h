@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/node_container/node_container_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT NodeContainerModelNG : public NodeContainerModel {
 public:
     void Create() override;
@@ -32,5 +32,5 @@ public:
     void FireMakeNode() override;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NODE_CONTAINER_NODE_CONTAINER_MODEL_NG_H

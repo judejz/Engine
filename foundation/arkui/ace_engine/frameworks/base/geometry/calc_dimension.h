@@ -18,7 +18,7 @@
 
 #include "base/geometry/dimension.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class CalcDimension : public Dimension {
 public:
     CalcDimension() = default;
@@ -66,6 +66,6 @@ public:
 private:
     std::string calcvalue_ = "";
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_CALC_DIMENSION_H

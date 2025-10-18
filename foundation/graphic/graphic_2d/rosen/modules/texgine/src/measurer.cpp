@@ -15,7 +15,7 @@
 
 #include "measurer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 Measurer::Measurer(const std::vector<uint16_t>& text, const FontCollection& fontCollection)
@@ -60,4 +60,4 @@ void Measurer::SetSpacing(double letterSpacing, double wordSpacing)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

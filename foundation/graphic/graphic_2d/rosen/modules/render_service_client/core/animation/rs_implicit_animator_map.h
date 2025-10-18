@@ -21,7 +21,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSImplicitAnimator;
 
@@ -43,6 +43,6 @@ private:
     std::unordered_map<int32_t, std::shared_ptr<RSImplicitAnimator>> animatorMap_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_IMPLICIT_ANIMATOR_MAP_H

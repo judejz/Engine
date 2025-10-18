@@ -21,7 +21,7 @@
 #include "image/image.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void TestBase::SetCanvas(TestDisplayCanvas* canvas)
 {
@@ -29,11 +29,11 @@ void TestBase::SetCanvas(TestDisplayCanvas* canvas)
 }
 int TestBase::CreateBitmapCanvas()
 {
-    OHOS::Media::InitializationOptions opts;
+    Keels::Media::InitializationOptions opts;
     opts.size.width = width_;
     opts.size.height = height_;
     opts.editable = true;
-    std::unique_ptr<OHOS::Media::PixelMap> pixelMap = OHOS::Media::PixelMap::Create(opts);
+    std::unique_ptr<Keels::Media::PixelMap> pixelMap = Keels::Media::PixelMap::Create(opts);
     pixelMap_.reset(pixelMap.get());
     pixelMap.release();
     if (pixelMap_ == nullptr) {
@@ -42,7 +42,7 @@ int TestBase::CreateBitmapCanvas()
     }
     Drawing::BitmapFormat format { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_OPAQUE };
     bitmap_.Build(width_, height_, format);
-    OHOS::Media::ImageInfo imageInfo;
+    Keels::Media::ImageInfo imageInfo;
     pixelMap_->GetImageInfo(imageInfo);
     Drawing::ImageInfo drawingImageInfo { imageInfo.size.width, imageInfo.size.height,
         TestCommon::PixelFormatToDrawingColorType(imageInfo.pixelFormat),
@@ -133,4 +133,4 @@ void TestBase::LogEnd()
     TestCommon::Log(stream.str());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

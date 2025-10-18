@@ -24,7 +24,7 @@
 #include "core/common/container.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t BAR_DISAPPRAE_DELAY_DURATION = 2000; // 2000ms
 constexpr double BAR_ADAPT_EPSLION = 1.0;
@@ -913,4 +913,4 @@ Axis ScrollBar::GetPanDirection() const
     CHECK_NULL_RETURN(panRecognizer_, Axis::NONE);
     return panRecognizer_->GetAxisDirection();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -16,10 +16,10 @@
 #include <gtest/gtest.h>
 #include "image_receiver_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
 class ImageReceiverImplTest : public testing::Test {
 public:
@@ -73,4 +73,4 @@ HWTEST_F(ImageReceiverImplTest, ImageReceiverImplTest002, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageReceiverImplTest: ImageReceiverImplTest002 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

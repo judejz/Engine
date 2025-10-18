@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class RSColorspaceConvertTest : public testing::Test {
 public:
@@ -154,4 +154,4 @@ HWTEST_F(RSColorspaceConvertTest, SetColorSpaceConverterDisplayParameter002, Tes
     ASSERT_TRUE(ret == false);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

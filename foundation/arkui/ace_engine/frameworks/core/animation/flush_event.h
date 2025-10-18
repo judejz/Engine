@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class FlushEvent : public virtual AceType {
     DECLARE_ACE_TYPE(FlushEvent, AceType);
@@ -34,6 +34,6 @@ public:
     virtual void OnPostFlush() = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_FLUSH_EVENT_H

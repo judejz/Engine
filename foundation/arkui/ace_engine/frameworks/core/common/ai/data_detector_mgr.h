@@ -22,7 +22,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT DataDetectorMgr : public DataDetectorInterface {
 public:
     static DataDetectorMgr& GetInstance();
@@ -45,5 +45,5 @@ private:
     DataDetectorMgr();
     DataDetectorInstance engine_ = nullptr;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_DATA_DETECTOR_MGR_H

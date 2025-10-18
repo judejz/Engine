@@ -23,20 +23,20 @@
 #include "nocopyable.h"
 #include "pixel_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class PluginServer;
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 struct PlEncodeOptions;
 class AbsImageEncoder;
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 struct PackOption {
     /**
@@ -120,6 +120,6 @@ private:
     bool encodeToSdr_ = true;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_INCLUDE_IMAGE_PACKER_H

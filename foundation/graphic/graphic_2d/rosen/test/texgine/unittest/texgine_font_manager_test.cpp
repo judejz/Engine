@@ -25,10 +25,10 @@ using namespace testing::ext;
 struct MockVars {
     sk_sp<SkTypeface> skTypeface_ = SkTypeface::MakeDefault();
     std::shared_ptr<SkFontStyle> skFontStyle_ = std::make_shared<SkFontStyle>();
-    std::shared_ptr<OHOS::Rosen::TextEngine::TexgineFontStyle> texgineFontStyle_ =
-        std::make_shared<OHOS::Rosen::TextEngine::TexgineFontStyle>();
-    std::shared_ptr<OHOS::Rosen::TextEngine::TexgineFontStyleSet> texgineFontStyleSet_ =
-        OHOS::Rosen::TextEngine::TexgineFontStyleSet::CreateEmpty();
+    std::shared_ptr<Keels::Rosen::TextEngine::TexgineFontStyle> texgineFontStyle_ =
+        std::make_shared<Keels::Rosen::TextEngine::TexgineFontStyle>();
+    std::shared_ptr<Keels::Rosen::TextEngine::TexgineFontStyleSet> texgineFontStyleSet_ =
+        Keels::Rosen::TextEngine::TexgineFontStyleSet::CreateEmpty();
 } g_tfmMockvars;
 
 void InitTfmMockVars(struct MockVars&& vars)
@@ -47,7 +47,7 @@ SkFontStyleSet* SkFontMgr::matchFamily(const char familyName[]) const
     return g_tfmMockvars.texgineFontStyleSet_->GetFontStyleSet();
 }
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TexgineFontManagerTest : public testing::Test {};
@@ -95,4 +95,4 @@ HWTEST_F(TexgineFontManagerTest, MatchFamily, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

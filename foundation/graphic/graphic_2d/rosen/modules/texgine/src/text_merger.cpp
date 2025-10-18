@@ -24,7 +24,7 @@
 #endif
 #include "text_span.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::ostream& operator<<(std::ostream& os, const MergeResult& result)
@@ -139,4 +139,4 @@ MergeResult TextMerger::MergeSpan(const VariantSpan& span, std::optional<bool>& 
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

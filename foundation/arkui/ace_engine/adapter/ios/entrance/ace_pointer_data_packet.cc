@@ -16,7 +16,7 @@
 #include "ace_pointer_data_packet.h"
 #include <cstring>
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 AcePointerDataPacket::AcePointerDataPacket(size_t count) : data_(count * sizeof(AcePointerData)) {}
 
@@ -29,4 +29,4 @@ void AcePointerDataPacket::SetPointerData(size_t i, const AcePointerData& data)
     memcpy(&data_[i * sizeof(AcePointerData)], &data, sizeof(AcePointerData));
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

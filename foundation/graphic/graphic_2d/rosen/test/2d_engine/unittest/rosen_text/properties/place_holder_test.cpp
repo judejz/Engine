@@ -21,7 +21,7 @@ using namespace rosen;
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 class OH_Drawing_PlaceHolderTest : public testing::Test {};
 
 /*
@@ -43,4 +43,4 @@ HWTEST_F(OH_Drawing_PlaceHolderTest, OH_Drawing_PlaceHolderTest001, TestSize.Lev
     EXPECT_EQ(holder.textbaseline_, textBaseLine);
     EXPECT_EQ(holder.baselineOffset_, baseLineOffset);
 }
-} // namespace OHOS
+} // namespace Keels

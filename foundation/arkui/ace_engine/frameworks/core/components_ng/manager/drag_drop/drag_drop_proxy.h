@@ -21,7 +21,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/gestures/gesture_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class FrameNode;
 
 enum class DragEventType {
@@ -62,6 +62,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(DragDropProxy);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_DRAG_DROP_DRAG_DROP_PROXY_H

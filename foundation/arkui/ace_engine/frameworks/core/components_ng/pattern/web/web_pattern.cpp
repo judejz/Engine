@@ -69,7 +69,7 @@
 #include "page_node_info.h"
 #include "auto_fill_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string IMAGE_POINTER_CONTEXT_MENU_PATH = "etc/webview/ohos_nweb/context-menu.svg";
 const std::string IMAGE_POINTER_ALIAS_PATH = "etc/webview/ohos_nweb/alias.svg";
@@ -85,49 +85,49 @@ constexpr int32_t TOUCH_EVENT_MAX_SIZE = 5;
 constexpr int32_t KEYEVENT_MAX_NUM = 1000;
 constexpr float SELECT_MENE_HEIGHT = 140.0f;
 constexpr int32_t RESERVED_DEVICEID = 0xAAAAAAFF;
-const LinearEnumMapNode<OHOS::NWeb::CursorType, MouseFormat> g_cursorTypeMap[] = {
-    { OHOS::NWeb::CursorType::CT_CROSS, MouseFormat::CROSS },
-    { OHOS::NWeb::CursorType::CT_HAND, MouseFormat::HAND_POINTING },
-    { OHOS::NWeb::CursorType::CT_IBEAM, MouseFormat::TEXT_CURSOR },
-    { OHOS::NWeb::CursorType::CT_WAIT, MouseFormat::LOADING },
-    { OHOS::NWeb::CursorType::CT_HELP, MouseFormat::HELP },
-    { OHOS::NWeb::CursorType::CT_EASTRESIZE, MouseFormat::WEST_EAST },
-    { OHOS::NWeb::CursorType::CT_NORTHRESIZE, MouseFormat::NORTH_SOUTH },
-    { OHOS::NWeb::CursorType::CT_NORTHEASTRESIZE, MouseFormat::NORTH_EAST_SOUTH_WEST },
-    { OHOS::NWeb::CursorType::CT_NORTHWESTRESIZE, MouseFormat::NORTH_WEST_SOUTH_EAST },
-    { OHOS::NWeb::CursorType::CT_SOUTHRESIZE, MouseFormat::NORTH_SOUTH },
-    { OHOS::NWeb::CursorType::CT_SOUTHEASTRESIZE, MouseFormat::NORTH_WEST_SOUTH_EAST },
-    { OHOS::NWeb::CursorType::CT_SOUTHWESTRESIZE, MouseFormat::NORTH_EAST_SOUTH_WEST },
-    { OHOS::NWeb::CursorType::CT_WESTRESIZE, MouseFormat::WEST_EAST },
-    { OHOS::NWeb::CursorType::CT_NORTHSOUTHRESIZE, MouseFormat::NORTH_SOUTH },
-    { OHOS::NWeb::CursorType::CT_EASTWESTRESIZE, MouseFormat::WEST_EAST },
-    { OHOS::NWeb::CursorType::CT_NORTHEASTSOUTHWESTRESIZE, MouseFormat::NORTH_EAST_SOUTH_WEST },
-    { OHOS::NWeb::CursorType::CT_NORTHWESTSOUTHEASTRESIZE, MouseFormat::NORTH_WEST_SOUTH_EAST },
-    { OHOS::NWeb::CursorType::CT_COLUMNRESIZE, MouseFormat::RESIZE_LEFT_RIGHT },
-    { OHOS::NWeb::CursorType::CT_ROWRESIZE, MouseFormat::RESIZE_UP_DOWN },
-    { OHOS::NWeb::CursorType::CT_MIDDLEPANNING, MouseFormat::MIDDLE_BTN_NORTH_SOUTH_WEST_EAST },
-    { OHOS::NWeb::CursorType::CT_EASTPANNING, MouseFormat::MIDDLE_BTN_EAST },
-    { OHOS::NWeb::CursorType::CT_NORTHPANNING, MouseFormat::MIDDLE_BTN_NORTH },
-    { OHOS::NWeb::CursorType::CT_NORTHEASTPANNING, MouseFormat::MIDDLE_BTN_NORTH_EAST },
-    { OHOS::NWeb::CursorType::CT_NORTHWESTPANNING, MouseFormat::MIDDLE_BTN_NORTH_WEST },
-    { OHOS::NWeb::CursorType::CT_SOUTHPANNING, MouseFormat::MIDDLE_BTN_SOUTH },
-    { OHOS::NWeb::CursorType::CT_SOUTHEASTPANNING, MouseFormat::MIDDLE_BTN_SOUTH_EAST },
-    { OHOS::NWeb::CursorType::CT_SOUTHWESTPANNING, MouseFormat::MIDDLE_BTN_SOUTH_WEST },
-    { OHOS::NWeb::CursorType::CT_WESTPANNING, MouseFormat::MIDDLE_BTN_WEST },
-    { OHOS::NWeb::CursorType::CT_MOVE, MouseFormat::CURSOR_MOVE },
-    { OHOS::NWeb::CursorType::CT_VERTICALTEXT, MouseFormat::HORIZONTAL_TEXT_CURSOR },
-    { OHOS::NWeb::CursorType::CT_CELL, MouseFormat::CURSOR_CROSS },
-    { OHOS::NWeb::CursorType::CT_PROGRESS, MouseFormat::RUNNING },
-    { OHOS::NWeb::CursorType::CT_NODROP, MouseFormat::CURSOR_FORBID },
-    { OHOS::NWeb::CursorType::CT_COPY, MouseFormat::CURSOR_COPY },
-    { OHOS::NWeb::CursorType::CT_NONE, MouseFormat::CURSOR_NONE },
-    { OHOS::NWeb::CursorType::CT_NOTALLOWED, MouseFormat::CURSOR_FORBID },
-    { OHOS::NWeb::CursorType::CT_ZOOMIN, MouseFormat::ZOOM_IN },
-    { OHOS::NWeb::CursorType::CT_ZOOMOUT, MouseFormat::ZOOM_OUT },
-    { OHOS::NWeb::CursorType::CT_GRAB, MouseFormat::HAND_OPEN },
-    { OHOS::NWeb::CursorType::CT_GRABBING, MouseFormat::HAND_GRABBING },
-    { OHOS::NWeb::CursorType::CT_MIDDLE_PANNING_VERTICAL, MouseFormat::MIDDLE_BTN_NORTH_SOUTH },
-    { OHOS::NWeb::CursorType::CT_MIDDLE_PANNING_HORIZONTAL, MouseFormat::MIDDLE_BTN_NORTH_SOUTH_WEST_EAST },
+const LinearEnumMapNode<Keels::NWeb::CursorType, MouseFormat> g_cursorTypeMap[] = {
+    { Keels::NWeb::CursorType::CT_CROSS, MouseFormat::CROSS },
+    { Keels::NWeb::CursorType::CT_HAND, MouseFormat::HAND_POINTING },
+    { Keels::NWeb::CursorType::CT_IBEAM, MouseFormat::TEXT_CURSOR },
+    { Keels::NWeb::CursorType::CT_WAIT, MouseFormat::LOADING },
+    { Keels::NWeb::CursorType::CT_HELP, MouseFormat::HELP },
+    { Keels::NWeb::CursorType::CT_EASTRESIZE, MouseFormat::WEST_EAST },
+    { Keels::NWeb::CursorType::CT_NORTHRESIZE, MouseFormat::NORTH_SOUTH },
+    { Keels::NWeb::CursorType::CT_NORTHEASTRESIZE, MouseFormat::NORTH_EAST_SOUTH_WEST },
+    { Keels::NWeb::CursorType::CT_NORTHWESTRESIZE, MouseFormat::NORTH_WEST_SOUTH_EAST },
+    { Keels::NWeb::CursorType::CT_SOUTHRESIZE, MouseFormat::NORTH_SOUTH },
+    { Keels::NWeb::CursorType::CT_SOUTHEASTRESIZE, MouseFormat::NORTH_WEST_SOUTH_EAST },
+    { Keels::NWeb::CursorType::CT_SOUTHWESTRESIZE, MouseFormat::NORTH_EAST_SOUTH_WEST },
+    { Keels::NWeb::CursorType::CT_WESTRESIZE, MouseFormat::WEST_EAST },
+    { Keels::NWeb::CursorType::CT_NORTHSOUTHRESIZE, MouseFormat::NORTH_SOUTH },
+    { Keels::NWeb::CursorType::CT_EASTWESTRESIZE, MouseFormat::WEST_EAST },
+    { Keels::NWeb::CursorType::CT_NORTHEASTSOUTHWESTRESIZE, MouseFormat::NORTH_EAST_SOUTH_WEST },
+    { Keels::NWeb::CursorType::CT_NORTHWESTSOUTHEASTRESIZE, MouseFormat::NORTH_WEST_SOUTH_EAST },
+    { Keels::NWeb::CursorType::CT_COLUMNRESIZE, MouseFormat::RESIZE_LEFT_RIGHT },
+    { Keels::NWeb::CursorType::CT_ROWRESIZE, MouseFormat::RESIZE_UP_DOWN },
+    { Keels::NWeb::CursorType::CT_MIDDLEPANNING, MouseFormat::MIDDLE_BTN_NORTH_SOUTH_WEST_EAST },
+    { Keels::NWeb::CursorType::CT_EASTPANNING, MouseFormat::MIDDLE_BTN_EAST },
+    { Keels::NWeb::CursorType::CT_NORTHPANNING, MouseFormat::MIDDLE_BTN_NORTH },
+    { Keels::NWeb::CursorType::CT_NORTHEASTPANNING, MouseFormat::MIDDLE_BTN_NORTH_EAST },
+    { Keels::NWeb::CursorType::CT_NORTHWESTPANNING, MouseFormat::MIDDLE_BTN_NORTH_WEST },
+    { Keels::NWeb::CursorType::CT_SOUTHPANNING, MouseFormat::MIDDLE_BTN_SOUTH },
+    { Keels::NWeb::CursorType::CT_SOUTHEASTPANNING, MouseFormat::MIDDLE_BTN_SOUTH_EAST },
+    { Keels::NWeb::CursorType::CT_SOUTHWESTPANNING, MouseFormat::MIDDLE_BTN_SOUTH_WEST },
+    { Keels::NWeb::CursorType::CT_WESTPANNING, MouseFormat::MIDDLE_BTN_WEST },
+    { Keels::NWeb::CursorType::CT_MOVE, MouseFormat::CURSOR_MOVE },
+    { Keels::NWeb::CursorType::CT_VERTICALTEXT, MouseFormat::HORIZONTAL_TEXT_CURSOR },
+    { Keels::NWeb::CursorType::CT_CELL, MouseFormat::CURSOR_CROSS },
+    { Keels::NWeb::CursorType::CT_PROGRESS, MouseFormat::RUNNING },
+    { Keels::NWeb::CursorType::CT_NODROP, MouseFormat::CURSOR_FORBID },
+    { Keels::NWeb::CursorType::CT_COPY, MouseFormat::CURSOR_COPY },
+    { Keels::NWeb::CursorType::CT_NONE, MouseFormat::CURSOR_NONE },
+    { Keels::NWeb::CursorType::CT_NOTALLOWED, MouseFormat::CURSOR_FORBID },
+    { Keels::NWeb::CursorType::CT_ZOOMIN, MouseFormat::ZOOM_IN },
+    { Keels::NWeb::CursorType::CT_ZOOMOUT, MouseFormat::ZOOM_OUT },
+    { Keels::NWeb::CursorType::CT_GRAB, MouseFormat::HAND_OPEN },
+    { Keels::NWeb::CursorType::CT_GRABBING, MouseFormat::HAND_GRABBING },
+    { Keels::NWeb::CursorType::CT_MIDDLE_PANNING_VERTICAL, MouseFormat::MIDDLE_BTN_NORTH_SOUTH },
+    { Keels::NWeb::CursorType::CT_MIDDLE_PANNING_HORIZONTAL, MouseFormat::MIDDLE_BTN_NORTH_SOUTH_WEST_EAST },
 };
 
 constexpr Dimension OPTION_MARGIN = 8.0_vp;
@@ -182,52 +182,52 @@ std::string ParseTextJsonValue(const std::string& textJson)
 }
 
 const std::map<std::string, AceAutoFillType> NWEB_AUTOFILL_TYPE_TO_ACE = {
-    { OHOS::NWeb::NWEB_AUTOFILL_STREET_ADDRESS, AceAutoFillType::ACE_FULL_STREET_ADDRESS },
-    { OHOS::NWeb::NWEB_AUTOFILL_ADDRESS_LEVEL_3, AceAutoFillType::ACE_DISTRICT_ADDRESS },
-    { OHOS::NWeb::NWEB_AUTOFILL_ADDRESS_LEVEL_2, AceAutoFillType::ACE_CITY_ADDRESS },
-    { OHOS::NWeb::NWEB_AUTOFILL_ADDRESS_LEVEL_1, AceAutoFillType::ACE_PROVINCE_ADDRESS },
-    { OHOS::NWeb::NWEB_AUTOFILL_COUNTRY, AceAutoFillType::ACE_COUNTRY_ADDRESS },
-    { OHOS::NWeb::NWEB_AUTOFILL_NAME, AceAutoFillType::ACE_PERSON_FULL_NAME },
-    { OHOS::NWeb::NWEB_AUTOFILL_FAMILY_NAME, AceAutoFillType::ACE_PERSON_LAST_NAME },
-    { OHOS::NWeb::NWEB_AUTOFILL_GIVEN_NAME, AceAutoFillType::ACE_PERSON_FIRST_NAME },
-    { OHOS::NWeb::NWEB_AUTOFILL_TEL_NATIONAL, AceAutoFillType::ACE_PHONE_NUMBER },
-    { OHOS::NWeb::NWEB_AUTOFILL_TEL, AceAutoFillType::ACE_FULL_PHONE_NUMBER },
-    { OHOS::NWeb::NWEB_AUTOFILL_TEL_COUNTRY_CODE, AceAutoFillType::ACE_PHONE_COUNTRY_CODE },
-    { OHOS::NWeb::NWEB_AUTOFILL_EMAIL, AceAutoFillType::ACE_EMAIL_ADDRESS },
-    { OHOS::NWeb::NWEB_AUTOFILL_CC_NUMBER, AceAutoFillType::ACE_BANK_CARD_NUMBER },
-    { OHOS::NWeb::NWEB_AUTOFILL_ID_CARD_NUMBER, AceAutoFillType::ACE_ID_CARD_NUMBER },
-    { OHOS::NWeb::NWEB_AUTOFILL_NICKNAME, AceAutoFillType::ACE_NICKNAME },
-    { OHOS::NWeb::NWEB_AUTOFILL_USERNAME, AceAutoFillType::ACE_USER_NAME },
-    { OHOS::NWeb::NWEB_AUTOFILL_PASSWORD, AceAutoFillType::ACE_PASSWORD },
-    { OHOS::NWeb::NWEB_AUTOFILL_NEW_PASSWORD, AceAutoFillType::ACE_NEW_PASSWORD },
+    { Keels::NWeb::NWEB_AUTOFILL_STREET_ADDRESS, AceAutoFillType::ACE_FULL_STREET_ADDRESS },
+    { Keels::NWeb::NWEB_AUTOFILL_ADDRESS_LEVEL_3, AceAutoFillType::ACE_DISTRICT_ADDRESS },
+    { Keels::NWeb::NWEB_AUTOFILL_ADDRESS_LEVEL_2, AceAutoFillType::ACE_CITY_ADDRESS },
+    { Keels::NWeb::NWEB_AUTOFILL_ADDRESS_LEVEL_1, AceAutoFillType::ACE_PROVINCE_ADDRESS },
+    { Keels::NWeb::NWEB_AUTOFILL_COUNTRY, AceAutoFillType::ACE_COUNTRY_ADDRESS },
+    { Keels::NWeb::NWEB_AUTOFILL_NAME, AceAutoFillType::ACE_PERSON_FULL_NAME },
+    { Keels::NWeb::NWEB_AUTOFILL_FAMILY_NAME, AceAutoFillType::ACE_PERSON_LAST_NAME },
+    { Keels::NWeb::NWEB_AUTOFILL_GIVEN_NAME, AceAutoFillType::ACE_PERSON_FIRST_NAME },
+    { Keels::NWeb::NWEB_AUTOFILL_TEL_NATIONAL, AceAutoFillType::ACE_PHONE_NUMBER },
+    { Keels::NWeb::NWEB_AUTOFILL_TEL, AceAutoFillType::ACE_FULL_PHONE_NUMBER },
+    { Keels::NWeb::NWEB_AUTOFILL_TEL_COUNTRY_CODE, AceAutoFillType::ACE_PHONE_COUNTRY_CODE },
+    { Keels::NWeb::NWEB_AUTOFILL_EMAIL, AceAutoFillType::ACE_EMAIL_ADDRESS },
+    { Keels::NWeb::NWEB_AUTOFILL_CC_NUMBER, AceAutoFillType::ACE_BANK_CARD_NUMBER },
+    { Keels::NWeb::NWEB_AUTOFILL_ID_CARD_NUMBER, AceAutoFillType::ACE_ID_CARD_NUMBER },
+    { Keels::NWeb::NWEB_AUTOFILL_NICKNAME, AceAutoFillType::ACE_NICKNAME },
+    { Keels::NWeb::NWEB_AUTOFILL_USERNAME, AceAutoFillType::ACE_USER_NAME },
+    { Keels::NWeb::NWEB_AUTOFILL_PASSWORD, AceAutoFillType::ACE_PASSWORD },
+    { Keels::NWeb::NWEB_AUTOFILL_NEW_PASSWORD, AceAutoFillType::ACE_NEW_PASSWORD },
 };
 
 const std::map<AceAutoFillType, std::string> ACE_AUTOFILL_TYPE_TO_NWEB = {
-    { AceAutoFillType::ACE_FULL_STREET_ADDRESS, OHOS::NWeb::NWEB_AUTOFILL_STREET_ADDRESS },
-    { AceAutoFillType::ACE_DISTRICT_ADDRESS, OHOS::NWeb::NWEB_AUTOFILL_ADDRESS_LEVEL_3 },
-    { AceAutoFillType::ACE_CITY_ADDRESS, OHOS::NWeb::NWEB_AUTOFILL_ADDRESS_LEVEL_2 },
-    { AceAutoFillType::ACE_PROVINCE_ADDRESS, OHOS::NWeb::NWEB_AUTOFILL_ADDRESS_LEVEL_1 },
-    { AceAutoFillType::ACE_COUNTRY_ADDRESS, OHOS::NWeb::NWEB_AUTOFILL_COUNTRY },
-    { AceAutoFillType::ACE_PERSON_FULL_NAME, OHOS::NWeb::NWEB_AUTOFILL_NAME },
-    { AceAutoFillType::ACE_PERSON_LAST_NAME, OHOS::NWeb::NWEB_AUTOFILL_FAMILY_NAME },
-    { AceAutoFillType::ACE_PERSON_FIRST_NAME, OHOS::NWeb::NWEB_AUTOFILL_GIVEN_NAME },
-    { AceAutoFillType::ACE_PHONE_NUMBER, OHOS::NWeb::NWEB_AUTOFILL_TEL_NATIONAL },
-    { AceAutoFillType::ACE_FULL_PHONE_NUMBER, OHOS::NWeb::NWEB_AUTOFILL_TEL },
-    { AceAutoFillType::ACE_PHONE_COUNTRY_CODE, OHOS::NWeb::NWEB_AUTOFILL_TEL_COUNTRY_CODE },
-    { AceAutoFillType::ACE_EMAIL_ADDRESS, OHOS::NWeb::NWEB_AUTOFILL_EMAIL },
-    { AceAutoFillType::ACE_BANK_CARD_NUMBER, OHOS::NWeb::NWEB_AUTOFILL_CC_NUMBER },
-    { AceAutoFillType::ACE_ID_CARD_NUMBER, OHOS::NWeb::NWEB_AUTOFILL_ID_CARD_NUMBER },
-    { AceAutoFillType::ACE_NICKNAME, OHOS::NWeb::NWEB_AUTOFILL_NICKNAME },
-    { AceAutoFillType::ACE_USER_NAME, OHOS::NWeb::NWEB_AUTOFILL_USERNAME },
-    { AceAutoFillType::ACE_PASSWORD, OHOS::NWeb::NWEB_AUTOFILL_PASSWORD },
-    { AceAutoFillType::ACE_NEW_PASSWORD, OHOS::NWeb::NWEB_AUTOFILL_NEW_PASSWORD },
+    { AceAutoFillType::ACE_FULL_STREET_ADDRESS, Keels::NWeb::NWEB_AUTOFILL_STREET_ADDRESS },
+    { AceAutoFillType::ACE_DISTRICT_ADDRESS, Keels::NWeb::NWEB_AUTOFILL_ADDRESS_LEVEL_3 },
+    { AceAutoFillType::ACE_CITY_ADDRESS, Keels::NWeb::NWEB_AUTOFILL_ADDRESS_LEVEL_2 },
+    { AceAutoFillType::ACE_PROVINCE_ADDRESS, Keels::NWeb::NWEB_AUTOFILL_ADDRESS_LEVEL_1 },
+    { AceAutoFillType::ACE_COUNTRY_ADDRESS, Keels::NWeb::NWEB_AUTOFILL_COUNTRY },
+    { AceAutoFillType::ACE_PERSON_FULL_NAME, Keels::NWeb::NWEB_AUTOFILL_NAME },
+    { AceAutoFillType::ACE_PERSON_LAST_NAME, Keels::NWeb::NWEB_AUTOFILL_FAMILY_NAME },
+    { AceAutoFillType::ACE_PERSON_FIRST_NAME, Keels::NWeb::NWEB_AUTOFILL_GIVEN_NAME },
+    { AceAutoFillType::ACE_PHONE_NUMBER, Keels::NWeb::NWEB_AUTOFILL_TEL_NATIONAL },
+    { AceAutoFillType::ACE_FULL_PHONE_NUMBER, Keels::NWeb::NWEB_AUTOFILL_TEL },
+    { AceAutoFillType::ACE_PHONE_COUNTRY_CODE, Keels::NWeb::NWEB_AUTOFILL_TEL_COUNTRY_CODE },
+    { AceAutoFillType::ACE_EMAIL_ADDRESS, Keels::NWeb::NWEB_AUTOFILL_EMAIL },
+    { AceAutoFillType::ACE_BANK_CARD_NUMBER, Keels::NWeb::NWEB_AUTOFILL_CC_NUMBER },
+    { AceAutoFillType::ACE_ID_CARD_NUMBER, Keels::NWeb::NWEB_AUTOFILL_ID_CARD_NUMBER },
+    { AceAutoFillType::ACE_NICKNAME, Keels::NWeb::NWEB_AUTOFILL_NICKNAME },
+    { AceAutoFillType::ACE_USER_NAME, Keels::NWeb::NWEB_AUTOFILL_USERNAME },
+    { AceAutoFillType::ACE_PASSWORD, Keels::NWeb::NWEB_AUTOFILL_PASSWORD },
+    { AceAutoFillType::ACE_NEW_PASSWORD, Keels::NWeb::NWEB_AUTOFILL_NEW_PASSWORD },
 };
 
-const std::map<std::string, OHOS::NWeb::NWebAutofillEvent> NWEB_AUTOFILL_EVENTS = {
-    { OHOS::NWeb::NWEB_AUTOFILL_EVENT_SAVE, OHOS::NWeb::NWebAutofillEvent::SAVE },
-    { OHOS::NWeb::NWEB_AUTOFILL_EVENT_FILL, OHOS::NWeb::NWebAutofillEvent::FILL },
-    { OHOS::NWeb::NWEB_AUTOFILL_EVENT_UPDATE, OHOS::NWeb::NWebAutofillEvent::UPDATE },
-    { OHOS::NWeb::NWEB_AUTOFILL_EVENT_CLOSE, OHOS::NWeb::NWebAutofillEvent::CLOSE },
+const std::map<std::string, Keels::NWeb::NWebAutofillEvent> NWEB_AUTOFILL_EVENTS = {
+    { Keels::NWeb::NWEB_AUTOFILL_EVENT_SAVE, Keels::NWeb::NWebAutofillEvent::SAVE },
+    { Keels::NWeb::NWEB_AUTOFILL_EVENT_FILL, Keels::NWeb::NWebAutofillEvent::FILL },
+    { Keels::NWeb::NWEB_AUTOFILL_EVENT_UPDATE, Keels::NWeb::NWebAutofillEvent::UPDATE },
+    { Keels::NWeb::NWEB_AUTOFILL_EVENT_CLOSE, Keels::NWeb::NWebAutofillEvent::CLOSE },
 };
 } // namespace
 
@@ -827,7 +827,7 @@ void WebPattern::InitHoverEvent(const RefPtr<InputEventHub>& inputHub)
         pattern->SetMouseHoverExit(!isHover);
         if (!isHover) {
             TAG_LOGI(AceLogTag::ACE_WEB, "Set cursor to pointer when mouse pointer is leave.");
-            pattern->OnCursorChange(OHOS::NWeb::CursorType::CT_POINTER, nullptr);
+            pattern->OnCursorChange(Keels::NWeb::CursorType::CT_POINTER, nullptr);
         }
         pattern->WebOnMouseEvent(info);
     };
@@ -882,7 +882,7 @@ void WebPattern::WebOnMouseEvent(const MouseInfo& info)
     if (info.GetAction() == MouseAction::HOVER_EXIT) {
         TAG_LOGI(AceLogTag::ACE_WEB, "Set cursor to pointer when mouse pointer is hover exit.");
         isHoverExit_ = true;
-        OnCursorChange(OHOS::NWeb::CursorType::CT_POINTER, nullptr);
+        OnCursorChange(Keels::NWeb::CursorType::CT_POINTER, nullptr);
     }
 
     if (!HandleDoubleClickEvent(info)) {
@@ -1004,7 +1004,7 @@ bool WebPattern::GenerateDragDropInfo(NG::DragDropInfo& dragDropInfo)
     return false;
 }
 
-NG::DragDropInfo WebPattern::HandleOnDragStart(const RefPtr<OHOS::Ace::DragEvent>& info)
+NG::DragDropInfo WebPattern::HandleOnDragStart(const RefPtr<Keels::Ace::DragEvent>& info)
 {
     isDragging_ = true;
     isReceivedArkDrag_ = true;
@@ -1065,7 +1065,7 @@ void WebPattern::OnDragFileNameStart(const RefPtr<UnifiedData>& aceUnifiedData, 
     UdmfClient::GetInstance()->AddFileUriRecord(aceUnifiedData, urlVec);
 }
 
-void WebPattern::HandleOnDropMove(const RefPtr<OHOS::Ace::DragEvent>& info)
+void WebPattern::HandleOnDropMove(const RefPtr<Keels::Ace::DragEvent>& info)
 {
     if (!isDragging_) {
         return;
@@ -1109,7 +1109,7 @@ void WebPattern::InitCommonDragDropEvent(const RefPtr<GestureEventHub>& gestureH
 
 void WebPattern::InitWebEventHubDragDropStart(const RefPtr<WebEventHub>& eventHub)
 {
-    auto onDragStartId = [weak = WeakClaim(this)](const RefPtr<OHOS::Ace::DragEvent>& info,
+    auto onDragStartId = [weak = WeakClaim(this)](const RefPtr<Keels::Ace::DragEvent>& info,
                              const std::string& extraParams) -> NG::DragDropInfo {
         TAG_LOGI(AceLogTag::ACE_WEB,
             "DragDrop WebEventHub drag start,"
@@ -1129,7 +1129,7 @@ void WebPattern::InitWebEventHubDragDropStart(const RefPtr<WebEventHub>& eventHu
     };
 
     auto onDragEnterId = [weak = WeakClaim(this)](
-                             const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
+                             const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams) {
         TAG_LOGI(AceLogTag::ACE_WEB,
             "DragDrop WebEventHub drag enter,"
             " x:%{public}lf, y:%{public}lf",
@@ -1155,7 +1155,7 @@ void WebPattern::InitWebEventHubDragDropStart(const RefPtr<WebEventHub>& eventHu
 void WebPattern::InitWebEventHubDragMove(const RefPtr<WebEventHub>& eventHub)
 {
     auto onDragMoveId = [weak = WeakClaim(this)](
-                            const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
+                            const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams) {
         static uint32_t dragMoveCnt = 0;
         if ((dragMoveCnt % DEBUG_DRAGMOVEID_TIMER) == 0) {
             TAG_LOGI(AceLogTag::ACE_WEB,
@@ -1186,7 +1186,7 @@ void WebPattern::InitWebEventHubDragMove(const RefPtr<WebEventHub>& eventHub)
 void WebPattern::InitWebEventHubDragDropEnd(const RefPtr<WebEventHub>& eventHub)
 {
     auto onDragDropId = [weak = WeakClaim(this)](
-                            const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
+                            const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams) {
         TAG_LOGI(AceLogTag::ACE_WEB,
             "DragDrop WebEventHub drag drop,"
             " x:%{public}lf, y:%{public}lf",
@@ -1205,7 +1205,7 @@ void WebPattern::InitWebEventHubDragDropEnd(const RefPtr<WebEventHub>& eventHub)
     };
 
     auto onDragLeaveId = [weak = WeakClaim(this)](
-                             const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
+                             const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams) {
         TAG_LOGI(AceLogTag::ACE_WEB,
             "DragDrop WebEventHub drag leave,"
             " x:%{public}lf, y:%{public}lf",
@@ -1218,7 +1218,7 @@ void WebPattern::InitWebEventHubDragDropEnd(const RefPtr<WebEventHub>& eventHub)
         pattern->HandleOnDragLeave(info->GetX(), info->GetY());
     };
 
-    auto onDragEndId = [weak = WeakClaim(this)](const RefPtr<OHOS::Ace::DragEvent>& info) {
+    auto onDragEndId = [weak = WeakClaim(this)](const RefPtr<Keels::Ace::DragEvent>& info) {
         TAG_LOGI(AceLogTag::ACE_WEB,
             "DragDrop WebEventHub drag end,"
             " x:%{public}lf, y:%{public}lf",
@@ -1246,10 +1246,10 @@ bool WebPattern::IsImageDrag()
 
 DragRet WebPattern::GetDragAcceptableStatus()
 {
-    OHOS::NWeb::NWebDragData::DragOperation status = delegate_->GetDragAcceptableStatus();
-    if (status == OHOS::NWeb::NWebDragData::DragOperation::DRAG_OPERATION_MOVE ||
-        status == OHOS::NWeb::NWebDragData::DragOperation::DRAG_OPERATION_COPY ||
-        status == OHOS::NWeb::NWebDragData::DragOperation::DRAG_OPERATION_LINK) {
+    Keels::NWeb::NWebDragData::DragOperation status = delegate_->GetDragAcceptableStatus();
+    if (status == Keels::NWeb::NWebDragData::DragOperation::DRAG_OPERATION_MOVE ||
+        status == Keels::NWeb::NWebDragData::DragOperation::DRAG_OPERATION_COPY ||
+        status == Keels::NWeb::NWebDragData::DragOperation::DRAG_OPERATION_LINK) {
         return DragRet::ENABLE_DROP;
     }
     return DragRet::DISABLE_DROP;
@@ -1344,7 +1344,7 @@ void WebPattern::HandleDragStart(int32_t x, int32_t y)
         AceLogTag::ACE_WEB, "DragDrop event gestureHub actionStart, isW3cDragEvent_:%{public}d", (int)isW3cDragEvent_);
 }
 
-void WebPattern::HandleOnDragEnter(const RefPtr<OHOS::Ace::DragEvent>& info)
+void WebPattern::HandleOnDragEnter(const RefPtr<Keels::Ace::DragEvent>& info)
 {
     if (!delegate_) {
         return;
@@ -1428,7 +1428,7 @@ void WebPattern::HandleOnDragDropFile(RefPtr<UnifiedData> aceData)
     }
 }
 
-void WebPattern::HandleOnDragDrop(const RefPtr<OHOS::Ace::DragEvent>& info)
+void WebPattern::HandleOnDragDrop(const RefPtr<Keels::Ace::DragEvent>& info)
 {
     isDragging_ = false;
     isReceivedArkDrag_ = false;
@@ -1468,7 +1468,7 @@ void WebPattern::HandleOnDragDrop(const RefPtr<OHOS::Ace::DragEvent>& info)
         // spanstring
         std::vector<uint8_t> spanString = UdmfClient::GetInstance()->GetSpanStringRecord(aceData);
         if (!spanString.empty()) {
-            std::string htmlStr = OHOS::Ace::SpanToHtml::ToHtml(spanString);
+            std::string htmlStr = Keels::Ace::SpanToHtml::ToHtml(spanString);
             delegate_->dragData_->SetFragmentHtml(htmlStr);
             TAG_LOGI(AceLogTag::ACE_WEB,
                 "DragDrop event WebEventHub onDragDropId, spanstring to html success, html size:%{public}zu",
@@ -1586,7 +1586,7 @@ void WebPattern::HandleFocusEvent()
     if (needOnFocus_) {
         delegate_->OnFocus();
     } else {
-        delegate_->OnFocus(OHOS::NWeb::FocusReason::FOCUS_DEFAULT);
+        delegate_->OnFocus(Keels::NWeb::FocusReason::FOCUS_DEFAULT);
         needOnFocus_ = true;
     }
 }
@@ -1602,7 +1602,7 @@ void WebPattern::HandleBlurEvent(const BlurReason& blurReason)
         return;
     }
     if (!selectPopupMenuShowing_) {
-        delegate_->SetBlurReason(static_cast<OHOS::NWeb::BlurReason>(blurReason));
+        delegate_->SetBlurReason(static_cast<Keels::NWeb::BlurReason>(blurReason));
         delegate_->OnBlur();
     }
     OnQuickMenuDismissed();
@@ -1671,7 +1671,7 @@ bool WebPattern::WebOnKeyEvent(const KeyEvent& keyEvent)
         static_cast<int32_t>(keyEvent.code), static_cast<int32_t>(keyEvent.action), pressedCodes);
 }
 
-void WebPattern::KeyboardReDispatch(const std::shared_ptr<OHOS::NWeb::NWebKeyEvent>& event, bool isUsed)
+void WebPattern::KeyboardReDispatch(const std::shared_ptr<Keels::NWeb::NWebKeyEvent>& event, bool isUsed)
 {
     CHECK_NULL_VOID(event);
     auto container = Container::Current();
@@ -2626,7 +2626,7 @@ void WebPattern::InitInOfflineMode()
         height = calcLayout->selfIdealSize ? calcLayout->selfIdealSize->Height()->GetDimension().ConvertToPx() : 0;
     }
     bool isUnSetSize = (width == 0) && (height == 0);
-    auto defaultDisplay = OHOS::Rosen::DisplayManager::GetInstance().GetDefaultDisplay();
+    auto defaultDisplay = Keels::Rosen::DisplayManager::GetInstance().GetDefaultDisplay();
     if (isUnSetSize && defaultDisplay) {
         width = defaultDisplay->GetWidth();
         height = defaultDisplay->GetHeight();
@@ -2995,8 +2995,8 @@ void WebPattern::OnSelectHandleMove(const RectF& handleRect, bool isFirst)
     if (overlayCreating_) {
         imageAnalyzerManager_->UpdateOverlayTouchInfo(touchPoint.x, touchPoint.y, TouchType::MOVE);
     } else {
-        std::vector<std::shared_ptr<OHOS::NWeb::NWebTouchPointInfo>> touch_point_infos;
-        std::shared_ptr<OHOS::NWeb::NWebTouchPointInfo> touch_point_info =
+        std::vector<std::shared_ptr<Keels::NWeb::NWebTouchPointInfo>> touch_point_infos;
+        std::shared_ptr<Keels::NWeb::NWebTouchPointInfo> touch_point_info =
             std::make_shared<NWebTouchPointInfoImpl>(touchPoint.id, touchPoint.x, touchPoint.y);
         touch_point_infos.emplace_back(touch_point_info);
         delegate_->HandleTouchMove(touch_point_infos, true);
@@ -3033,13 +3033,13 @@ void WebPattern::HandleTouchMove(const TouchEventInfo& info, bool fromOverlay)
 
     touchInfos.sort([](const TouchInfo& point1, const TouchInfo& point2) { return point1.id < point2.id; });
 
-    std::vector<std::shared_ptr<OHOS::NWeb::NWebTouchPointInfo>> touch_point_infos;
+    std::vector<std::shared_ptr<Keels::NWeb::NWebTouchPointInfo>> touch_point_infos;
     for (auto& touchPoint : touchInfos) {
         if (fromOverlay) {
             touchPoint.x -= webOffset_.GetX();
             touchPoint.y -= webOffset_.GetY();
         }
-        std::shared_ptr<OHOS::NWeb::NWebTouchPointInfo> touch_point_info =
+        std::shared_ptr<Keels::NWeb::NWebTouchPointInfo> touch_point_info =
             std::make_shared<NWebTouchPointInfoImpl>(touchPoint.id, touchPoint.x, touchPoint.y);
         touch_point_infos.emplace_back(touch_point_info);
         if (overlayCreating_) {
@@ -3095,12 +3095,12 @@ void WebPattern::ExitFullScreen()
     isFullScreen_ = false;
 }
 
-bool WebPattern::IsTouchHandleValid(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> handle)
+bool WebPattern::IsTouchHandleValid(std::shared_ptr<Keels::NWeb::NWebTouchHandleState> handle)
 {
     return (handle != nullptr) && (handle->IsEnable());
 }
 
-bool WebPattern::IsTouchHandleShow(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> handle)
+bool WebPattern::IsTouchHandleShow(std::shared_ptr<Keels::NWeb::NWebTouchHandleState> handle)
 {
     CHECK_NULL_RETURN(handle, false);
     auto pipeline = PipelineBase::GetCurrentContext();
@@ -3114,9 +3114,9 @@ bool WebPattern::IsTouchHandleShow(std::shared_ptr<OHOS::NWeb::NWebTouchHandleSt
     return false;
 }
 
-WebOverlayType WebPattern::GetTouchHandleOverlayType(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startSelectionHandle,
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endSelectionHandle)
+WebOverlayType WebPattern::GetTouchHandleOverlayType(std::shared_ptr<Keels::NWeb::NWebTouchHandleState> insertHandle,
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> startSelectionHandle,
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> endSelectionHandle)
 {
     if (IsTouchHandleValid(insertHandle) && !IsTouchHandleValid(startSelectionHandle) &&
         !IsTouchHandleValid(endSelectionHandle)) {
@@ -3138,7 +3138,7 @@ std::optional<OffsetF> WebPattern::GetCoordinatePoint()
     return frameNode->GetTransformRelativeOffset();
 }
 
-RectF WebPattern::ComputeTouchHandleRect(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> touchHandle)
+RectF WebPattern::ComputeTouchHandleRect(std::shared_ptr<Keels::NWeb::NWebTouchHandleState> touchHandle)
 {
     CHECK_NULL_RETURN(touchHandle, RectF());
     RectF paintRect;
@@ -3201,47 +3201,47 @@ void WebPattern::CloseSelectOverlay()
 }
 
 void WebPattern::RegisterSelectOverlayCallback(SelectOverlayInfo& selectInfo,
-    std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
-    std::shared_ptr<OHOS::NWeb::NWebQuickMenuCallback> callback)
+    std::shared_ptr<Keels::NWeb::NWebQuickMenuParams> params,
+    std::shared_ptr<Keels::NWeb::NWebQuickMenuCallback> callback)
 {
     CHECK_NULL_VOID(delegate_);
     auto copyOption = delegate_->GetCopyOptionMode();
     quickMenuCallback_ = callback;
     uint32_t flags = static_cast<uint32_t>(params->GetEditStateFlags());
-    if ((flags & OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_CUT) &&
-        (copyOption != OHOS::NWeb::NWebPreference::CopyOptionMode::NONE)) {
+    if ((flags & Keels::NWeb::NWebQuickMenuParams::QM_EF_CAN_CUT) &&
+        (copyOption != Keels::NWeb::NWebPreference::CopyOptionMode::NONE)) {
         selectInfo.menuCallback.onCut = [weak = AceType::WeakClaim(this), callback]() {
             CHECK_NULL_VOID(callback);
             callback->Continue(
-                OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_CUT, OHOS::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
+                Keels::NWeb::NWebQuickMenuParams::QM_EF_CAN_CUT, Keels::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
         };
     } else {
         selectInfo.menuInfo.showCut = false;
     }
-    if ((flags & OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_COPY) &&
-        (copyOption != OHOS::NWeb::NWebPreference::CopyOptionMode::NONE)) {
+    if ((flags & Keels::NWeb::NWebQuickMenuParams::QM_EF_CAN_COPY) &&
+        (copyOption != Keels::NWeb::NWebPreference::CopyOptionMode::NONE)) {
         selectInfo.menuCallback.onCopy = [weak = AceType::WeakClaim(this), callback]() {
             CHECK_NULL_VOID(callback);
             callback->Continue(
-                OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_COPY, OHOS::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
+                Keels::NWeb::NWebQuickMenuParams::QM_EF_CAN_COPY, Keels::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
         };
     } else {
         selectInfo.menuInfo.showCopy = false;
     }
-    if (flags & OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_PASTE) {
+    if (flags & Keels::NWeb::NWebQuickMenuParams::QM_EF_CAN_PASTE) {
         selectInfo.menuCallback.onPaste = [weak = AceType::WeakClaim(this), callback]() {
             CHECK_NULL_VOID(callback);
             callback->Continue(
-                OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_PASTE, OHOS::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
+                Keels::NWeb::NWebQuickMenuParams::QM_EF_CAN_PASTE, Keels::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
         };
     } else {
         selectInfo.menuInfo.showPaste = false;
     }
-    if (flags & OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_SELECT_ALL) {
+    if (flags & Keels::NWeb::NWebQuickMenuParams::QM_EF_CAN_SELECT_ALL) {
         selectInfo.menuCallback.onSelectAll = [weak = AceType::WeakClaim(this), callback]() {
             CHECK_NULL_VOID(callback);
-            callback->Continue(OHOS::NWeb::NWebQuickMenuParams::QM_EF_CAN_SELECT_ALL,
-                OHOS::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
+            callback->Continue(Keels::NWeb::NWebQuickMenuParams::QM_EF_CAN_SELECT_ALL,
+                Keels::NWeb::MenuEventFlags::EF_LEFT_MOUSE_BUTTON);
         };
     } else {
         selectInfo.menuInfo.showCopyAll = false;
@@ -3342,10 +3342,10 @@ void WebPattern::UpdateEditMenuOptions(
 }
 
 void WebPattern::UpdateRunQuickMenuSelectInfo(SelectOverlayInfo& selectInfo,
-    std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertTouchHandle,
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> beginTouchHandle,
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endTouchHandle)
+    std::shared_ptr<Keels::NWeb::NWebQuickMenuParams> params,
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> insertTouchHandle,
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> beginTouchHandle,
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> endTouchHandle)
 {
     selectInfo.hitTestMode = HitTestMode::HTMDEFAULT;
     isQuickMenuMouseTrigger_ = false;
@@ -3435,15 +3435,15 @@ bool WebPattern::IsQuickMenuShow()
     return selectOverlayProxy_->IsMenuShow();
 }
 
-bool WebPattern::RunQuickMenu(std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
-    std::shared_ptr<OHOS::NWeb::NWebQuickMenuCallback> callback)
+bool WebPattern::RunQuickMenu(std::shared_ptr<Keels::NWeb::NWebQuickMenuParams> params,
+    std::shared_ptr<Keels::NWeb::NWebQuickMenuCallback> callback)
 {
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertTouchHandle =
-        params->GetTouchHandleState(OHOS::NWeb::NWebTouchHandleState::TouchHandleType::INSERT_HANDLE);
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> beginTouchHandle =
-        params->GetTouchHandleState(OHOS::NWeb::NWebTouchHandleState::TouchHandleType::SELECTION_BEGIN_HANDLE);
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endTouchHandle =
-        params->GetTouchHandleState(OHOS::NWeb::NWebTouchHandleState::TouchHandleType::SELECTION_END_HANDLE);
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> insertTouchHandle =
+        params->GetTouchHandleState(Keels::NWeb::NWebTouchHandleState::TouchHandleType::INSERT_HANDLE);
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> beginTouchHandle =
+        params->GetTouchHandleState(Keels::NWeb::NWebTouchHandleState::TouchHandleType::SELECTION_BEGIN_HANDLE);
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> endTouchHandle =
+        params->GetTouchHandleState(Keels::NWeb::NWebTouchHandleState::TouchHandleType::SELECTION_END_HANDLE);
     WebOverlayType overlayType = GetTouchHandleOverlayType(insertTouchHandle, beginTouchHandle, endTouchHandle);
     if (overlayType == INVALID_OVERLAY) {
         return false;
@@ -3535,9 +3535,9 @@ void WebPattern::DragDropSelectionMenu()
     }
 }
 
-RectF WebPattern::ComputeClippedSelectionBounds(std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startHandle,
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endHandle, bool& isNewAvoid)
+RectF WebPattern::ComputeClippedSelectionBounds(std::shared_ptr<Keels::NWeb::NWebQuickMenuParams> params,
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> startHandle,
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> endHandle, bool& isNewAvoid)
 {
     auto pipeline = PipelineBase::GetCurrentContext();
     if (!pipeline) {
@@ -3584,9 +3584,9 @@ RectF WebPattern::ComputeClippedSelectionBounds(std::shared_ptr<OHOS::NWeb::NWeb
 }
 
 void WebPattern::QuickMenuIsNeedNewAvoid(SelectOverlayInfo& selectInfo,
-    std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startHandle,
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endHandle)
+    std::shared_ptr<Keels::NWeb::NWebQuickMenuParams> params,
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> startHandle,
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> endHandle)
 {
     isQuickMenuMouseTrigger_ = false;
     if (!selectInfo.firstHandle.isShow && !selectInfo.secondHandle.isShow) {
@@ -3678,15 +3678,15 @@ void WebPattern::ParseViewDataNumber(
 {
     CHECK_NULL_VOID(viewScale > FLT_EPSILON);
     CHECK_NULL_VOID(node);
-    if (key == OHOS::NWeb::NWEB_VIEW_DATA_KEY_FOCUS) {
+    if (key == Keels::NWeb::NWEB_VIEW_DATA_KEY_FOCUS) {
         node->SetIsFocus(static_cast<bool>(value));
-    } else if (key == OHOS::NWeb::NWEB_VIEW_DATA_KEY_RECT_X) {
+    } else if (key == Keels::NWeb::NWEB_VIEW_DATA_KEY_RECT_X) {
         rect.SetLeft(value / viewScale);
-    } else if (key == OHOS::NWeb::NWEB_VIEW_DATA_KEY_RECT_Y) {
+    } else if (key == Keels::NWeb::NWEB_VIEW_DATA_KEY_RECT_Y) {
         rect.SetTop(value / viewScale);
-    } else if (key == OHOS::NWeb::NWEB_VIEW_DATA_KEY_RECT_W) {
+    } else if (key == Keels::NWeb::NWEB_VIEW_DATA_KEY_RECT_W) {
         rect.SetWidth(value / viewScale);
-    } else if (key == OHOS::NWeb::NWEB_VIEW_DATA_KEY_RECT_H) {
+    } else if (key == Keels::NWeb::NWEB_VIEW_DATA_KEY_RECT_H) {
         rect.SetHeight(value / viewScale);
     }
 }
@@ -3694,9 +3694,9 @@ void WebPattern::ParseViewDataNumber(
 void ParseViewDataString(const std::string& key, const std::string& value, RefPtr<PageNodeInfoWrap> node)
 {
     CHECK_NULL_VOID(node);
-    if (key == OHOS::NWeb::NWEB_VIEW_DATA_KEY_VALUE) {
+    if (key == Keels::NWeb::NWEB_VIEW_DATA_KEY_VALUE) {
         node->SetValue(value);
-    } else if (key == OHOS::NWeb::NWEB_VIEW_DATA_KEY_PLACEHOLDER) {
+    } else if (key == Keels::NWeb::NWEB_VIEW_DATA_KEY_PLACEHOLDER) {
         node->SetPlaceholder(value);
     }
 }
@@ -3751,25 +3751,25 @@ void WebPattern::ParseNWebViewDataNode(
 void WebPattern::ParseNWebViewDataCommonField(std::unique_ptr<JsonValue> child, ViewDataCommon& viewDataCommon)
 {
     std::string key = child->GetKey();
-    if (child->IsString() && key == OHOS::NWeb::NWEB_AUTOFILL_EVENT_TYPE) {
+    if (child->IsString() && key == Keels::NWeb::NWEB_AUTOFILL_EVENT_TYPE) {
         std::string eventType = child->GetString();
         if (NWEB_AUTOFILL_EVENTS.count(eventType) != 0) {
-            OHOS::NWeb::NWebAutofillEvent event = NWEB_AUTOFILL_EVENTS.at(eventType);
+            Keels::NWeb::NWebAutofillEvent event = NWEB_AUTOFILL_EVENTS.at(eventType);
             viewDataCommon.eventType = event;
         }
     }
-    if (child->IsString() && key == OHOS::NWeb::NWEB_AUTOFILL_PAGE_URL) {
+    if (child->IsString() && key == Keels::NWeb::NWEB_AUTOFILL_PAGE_URL) {
         viewDataCommon.pageUrl = child->GetString();
     }
-    if (child->IsBool() && key == OHOS::NWeb::NWEB_AUTOFILL_IS_USER_SELECTED) {
+    if (child->IsBool() && key == Keels::NWeb::NWEB_AUTOFILL_IS_USER_SELECTED) {
         viewDataCommon.isUserSelected = child->GetBool();
     }
-    if (child->IsBool() && key == OHOS::NWeb::NWEB_AUTOFILL_IS_OTHER_ACCOUNT) {
+    if (child->IsBool() && key == Keels::NWeb::NWEB_AUTOFILL_IS_OTHER_ACCOUNT) {
         viewDataCommon.isOtherAccount = child->GetBool();
     }
 }
 
-void WebPattern::ParseNWebViewDataJson(const std::shared_ptr<OHOS::NWeb::NWebMessage>& viewDataJson,
+void WebPattern::ParseNWebViewDataJson(const std::shared_ptr<Keels::NWeb::NWebMessage>& viewDataJson,
     std::vector<RefPtr<PageNodeInfoWrap>>& nodeInfos, ViewDataCommon& viewDataCommon)
 {
     nodeInfos.clear();
@@ -3810,14 +3810,14 @@ AceAutoFillType WebPattern::GetFocusedType()
     return type;
 }
 
-void WebPattern::HandleAutoFillEvent(const std::shared_ptr<OHOS::NWeb::NWebMessage>& viewDataJson)
+void WebPattern::HandleAutoFillEvent(const std::shared_ptr<Keels::NWeb::NWebMessage>& viewDataJson)
 {
     TAG_LOGI(AceLogTag::ACE_WEB, "AutoFillEvent");
     viewDataCommon_ = {};
     ParseNWebViewDataJson(viewDataJson, pageNodeInfo_, viewDataCommon_);
     auto eventType = viewDataCommon_.eventType;
 
-    if (eventType == OHOS::NWeb::NWebAutofillEvent::FILL) {
+    if (eventType == Keels::NWeb::NWebAutofillEvent::FILL) {
         auto host = GetHost();
         CHECK_NULL_VOID(host);
         auto context = host->GetContext();
@@ -3833,11 +3833,11 @@ void WebPattern::HandleAutoFillEvent(const std::shared_ptr<OHOS::NWeb::NWebMessa
             TaskExecutor::TaskType::UI, AUTOFILL_DELAY_TIME, "ArkUIWebHandleAutoFillEvent");
     }
 
-    if (eventType == OHOS::NWeb::NWebAutofillEvent::SAVE) {
+    if (eventType == Keels::NWeb::NWebAutofillEvent::SAVE) {
         RequestAutoSave();
-    } else if (eventType == OHOS::NWeb::NWebAutofillEvent::UPDATE) {
+    } else if (eventType == Keels::NWeb::NWebAutofillEvent::UPDATE) {
         UpdateAutoFillPopup();
-    } else if (eventType == OHOS::NWeb::NWebAutofillEvent::CLOSE) {
+    } else if (eventType == Keels::NWeb::NWebAutofillEvent::CLOSE) {
         CloseAutoFillPopup();
     }
 }
@@ -3927,19 +3927,19 @@ void WebPattern::UpdateSelectHandleInfo()
 
 bool WebPattern::IsSelectHandleReverse()
 {
-    if (startSelectionHandle_->GetTouchHandleType() == OHOS::NWeb::NWebTouchHandleState::SELECTION_BEGIN_HANDLE &&
-        endSelectionHandle_->GetTouchHandleType() == OHOS::NWeb::NWebTouchHandleState::SELECTION_BEGIN_HANDLE) {
+    if (startSelectionHandle_->GetTouchHandleType() == Keels::NWeb::NWebTouchHandleState::SELECTION_BEGIN_HANDLE &&
+        endSelectionHandle_->GetTouchHandleType() == Keels::NWeb::NWebTouchHandleState::SELECTION_BEGIN_HANDLE) {
         return true;
-    } else if (startSelectionHandle_->GetTouchHandleType() == OHOS::NWeb::NWebTouchHandleState::SELECTION_END_HANDLE &&
-               endSelectionHandle_->GetTouchHandleType() == OHOS::NWeb::NWebTouchHandleState::SELECTION_END_HANDLE) {
+    } else if (startSelectionHandle_->GetTouchHandleType() == Keels::NWeb::NWebTouchHandleState::SELECTION_END_HANDLE &&
+               endSelectionHandle_->GetTouchHandleType() == Keels::NWeb::NWebTouchHandleState::SELECTION_END_HANDLE) {
         return true;
     }
     return false;
 }
 
-void WebPattern::OnTouchSelectionChanged(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startSelectionHandle,
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endSelectionHandle)
+void WebPattern::OnTouchSelectionChanged(std::shared_ptr<Keels::NWeb::NWebTouchHandleState> insertHandle,
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> startSelectionHandle,
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> endSelectionHandle)
 {
     WebOverlayType overlayType = GetTouchHandleOverlayType(insertHandle, startSelectionHandle, endSelectionHandle);
     if (overlayType == INVALID_OVERLAY) {
@@ -3985,14 +3985,14 @@ void WebPattern::OnTouchSelectionChanged(std::shared_ptr<OHOS::NWeb::NWebTouchHa
     }
 }
 
-bool WebPattern::OnCursorChange(const OHOS::NWeb::CursorType& type, std::shared_ptr<OHOS::NWeb::NWebCursorInfo> info)
+bool WebPattern::OnCursorChange(const Keels::NWeb::CursorType& type, std::shared_ptr<Keels::NWeb::NWebCursorInfo> info)
 {
     TAG_LOGD(AceLogTag::ACE_WEB, "OnCursorChange type: %{public}d", type);
     if (mouseEventDeviceId_ == RESERVED_DEVICEID) {
         TAG_LOGD(AceLogTag::ACE_WEB, "OnCursorChange this device id is reserved.");
         return false;
     }
-    if (isHoverExit_ && type == OHOS::NWeb::CursorType::CT_NONE) {
+    if (isHoverExit_ && type == Keels::NWeb::CursorType::CT_NONE) {
         TAG_LOGD(AceLogTag::ACE_WEB, "OnCursorChange reciving unexpected hide command");
         return false;
     }
@@ -4005,9 +4005,9 @@ bool WebPattern::OnCursorChange(const OHOS::NWeb::CursorType& type, std::shared_
         return false;
     }
 
-    if ((type == OHOS::NWeb::CursorType::CT_CONTEXTMENU) || (type == OHOS::NWeb::CursorType::CT_ALIAS)) {
+    if ((type == Keels::NWeb::CursorType::CT_CONTEXTMENU) || (type == Keels::NWeb::CursorType::CT_ALIAS)) {
         UpdateLocalCursorStyle(windowId, type);
-    } else if (type == OHOS::NWeb::CursorType::CT_CUSTOM) {
+    } else if (type == Keels::NWeb::CursorType::CT_CUSTOM) {
         UpdateCustomCursor(windowId, info);
     } else {
         MouseFormat pointStyle = MouseFormat::DEFAULT;
@@ -4023,7 +4023,7 @@ bool WebPattern::OnCursorChange(const OHOS::NWeb::CursorType& type, std::shared_
     return true;
 }
 
-void WebPattern::UpdateLocalCursorStyle(int32_t windowId, const OHOS::NWeb::CursorType& type)
+void WebPattern::UpdateLocalCursorStyle(int32_t windowId, const Keels::NWeb::CursorType& type)
 {
     std::shared_ptr<Media::PixelMap> pixelMap;
     auto mouseStyle = MouseStyle::CreateMouseStyle();
@@ -4038,7 +4038,7 @@ void WebPattern::UpdateLocalCursorStyle(int32_t windowId, const OHOS::NWeb::Curs
     }
 }
 
-void WebPattern::UpdateCustomCursor(int32_t windowId, std::shared_ptr<OHOS::NWeb::NWebCursorInfo> info)
+void WebPattern::UpdateCustomCursor(int32_t windowId, std::shared_ptr<Keels::NWeb::NWebCursorInfo> info)
 {
     int32_t x = 0;
     int32_t y = 0;
@@ -4071,17 +4071,17 @@ void WebPattern::UpdateCustomCursor(int32_t windowId, std::shared_ptr<OHOS::NWeb
     mouseStyle->SetCustomCursor(windowId, x, y, cursorPixelMap);
 }
 
-std::shared_ptr<OHOS::Media::PixelMap> WebPattern::CreatePixelMapFromString(const std::string& filePath)
+std::shared_ptr<Keels::Media::PixelMap> WebPattern::CreatePixelMapFromString(const std::string& filePath)
 {
-    OHOS::Media::SourceOptions opts;
+    Keels::Media::SourceOptions opts;
     opts.formatHint = "image/svg+xml";
     uint32_t errCode = 0;
-    auto imageSource = OHOS::Media::ImageSource::CreateImageSource(filePath, opts, errCode);
+    auto imageSource = Keels::Media::ImageSource::CreateImageSource(filePath, opts, errCode);
     CHECK_NULL_RETURN(imageSource, nullptr);
     std::set<std::string> formats;
     errCode = imageSource->GetSupportedFormats(formats);
     Media::DecodeOptions decodeOpts;
-    std::shared_ptr<OHOS::Media::PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errCode);
+    std::shared_ptr<Keels::Media::PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errCode);
     CHECK_NULL_RETURN(pixelMap, nullptr);
 
     return pixelMap;
@@ -4235,8 +4235,8 @@ void WebPattern::CalculateTooltipMargin(RefPtr<FrameNode>& textNode, MarginPrope
     textMargin.top = CalcLength(Dimension(marginY));
 }
 
-void WebPattern::OnSelectPopupMenu(std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params,
-    std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback> callback)
+void WebPattern::OnSelectPopupMenu(std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuParam> params,
+    std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuCallback> callback)
 {
     CHECK_NULL_VOID(params);
     CHECK_NULL_VOID(callback);
@@ -4319,8 +4319,8 @@ void WebPattern::UninitTouchEventListener()
     context->UnregisterTouchEventListener(AceType::WeakClaim(this));
 }
 
-void WebPattern::OnDateTimeChooserPopup(std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser> chooser,
-    const std::vector<std::shared_ptr<OHOS::NWeb::NWebDateTimeSuggestion>>& suggestions,
+void WebPattern::OnDateTimeChooserPopup(std::shared_ptr<Keels::NWeb::NWebDateTimeChooser> chooser,
+    const std::vector<std::shared_ptr<Keels::NWeb::NWebDateTimeSuggestion>>& suggestions,
     std::shared_ptr<NWeb::NWebDateTimeChooserCallback> callback)
 {
     if (!chooser) {
@@ -4336,7 +4336,7 @@ void WebPattern::OnDateTimeChooserPopup(std::shared_ptr<OHOS::NWeb::NWebDateTime
         result = ShowDateTimeDialog(chooser, suggestions, callback);
     }
     if (!result) {
-        callback->Continue(false, OHOS::NWeb::DateTime());
+        callback->Continue(false, Keels::NWeb::DateTime());
     }
 }
 
@@ -4353,8 +4353,8 @@ DialogProperties WebPattern::GetDialogProperties(const RefPtr<DialogTheme>& them
     return properties;
 }
 
-bool WebPattern::ShowDateTimeDialog(std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser> chooser,
-    const std::vector<std::shared_ptr<OHOS::NWeb::NWebDateTimeSuggestion>>& suggestions,
+bool WebPattern::ShowDateTimeDialog(std::shared_ptr<Keels::NWeb::NWebDateTimeChooser> chooser,
+    const std::vector<std::shared_ptr<Keels::NWeb::NWebDateTimeSuggestion>>& suggestions,
     std::shared_ptr<NWeb::NWebDateTimeChooserCallback> callback)
 {
     auto container = Container::Current();
@@ -4375,9 +4375,9 @@ bool WebPattern::ShowDateTimeDialog(std::shared_ptr<OHOS::NWeb::NWebDateTimeChoo
     DialogProperties properties = GetDialogProperties(theme);
     std::map<std::string, PickerDate> datePickerProperty;
     std::map<std::string, PickerTime> timePickerProperty;
-    OHOS::NWeb::DateTime minimum = chooser->GetMinimum();
-    OHOS::NWeb::DateTime maximum = chooser->GetMaximum();
-    OHOS::NWeb::DateTime dialogValue = chooser->GetDialogValue();
+    Keels::NWeb::DateTime minimum = chooser->GetMinimum();
+    Keels::NWeb::DateTime maximum = chooser->GetMaximum();
+    Keels::NWeb::DateTime dialogValue = chooser->GetDialogValue();
     settingData.datePickerProperty["start"] = PickerDate(minimum.year, minimum.month + 1, minimum.day);
     settingData.datePickerProperty["end"] = PickerDate(maximum.year, maximum.month + 1, maximum.day);
     if (chooser->GetHasSelected()) {
@@ -4387,13 +4387,13 @@ bool WebPattern::ShowDateTimeDialog(std::shared_ptr<OHOS::NWeb::NWebDateTimeChoo
     std::map<std::string, NG::DialogEvent> dialogEvent;
     std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent;
     dialogEvent["acceptId"] = [callback](const std::string& info) {
-        OHOS::NWeb::DateTime result;
+        Keels::NWeb::DateTime result;
         bool success = ParseDateTimeJson(info, result);
         callback->Continue(success, result);
     };
     dialogCancelEvent["cancelId"] = [callback](
-                                        const GestureEvent&) { callback->Continue(false, OHOS::NWeb::DateTime()); };
-    overlayManager->RegisterOnHideDialog([callback] { callback->Continue(false, OHOS::NWeb::DateTime()); });
+                                        const GestureEvent&) { callback->Continue(false, Keels::NWeb::DateTime()); };
+    overlayManager->RegisterOnHideDialog([callback] { callback->Continue(false, Keels::NWeb::DateTime()); });
     executor->PostTask(
         [properties, settingData, dialogEvent, dialogCancelEvent, weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
             auto overlayManager = weak.Upgrade();
@@ -4404,8 +4404,8 @@ bool WebPattern::ShowDateTimeDialog(std::shared_ptr<OHOS::NWeb::NWebDateTimeChoo
     return true;
 }
 
-bool WebPattern::ShowTimeDialog(std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser> chooser,
-    const std::vector<std::shared_ptr<OHOS::NWeb::NWebDateTimeSuggestion>>& suggestions,
+bool WebPattern::ShowTimeDialog(std::shared_ptr<Keels::NWeb::NWebDateTimeChooser> chooser,
+    const std::vector<std::shared_ptr<Keels::NWeb::NWebDateTimeSuggestion>>& suggestions,
     std::shared_ptr<NWeb::NWebDateTimeChooserCallback> callback)
 {
     auto container = Container::Current();
@@ -4423,9 +4423,9 @@ bool WebPattern::ShowTimeDialog(std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser>
     settingData.isUseMilitaryTime = true;
     DialogProperties properties = GetDialogProperties(theme);
     std::map<std::string, PickerTime> timePickerProperty;
-    OHOS::NWeb::DateTime minimum = chooser->GetMinimum();
-    OHOS::NWeb::DateTime maximum = chooser->GetMaximum();
-    OHOS::NWeb::DateTime dialogValue = chooser->GetDialogValue();
+    Keels::NWeb::DateTime minimum = chooser->GetMinimum();
+    Keels::NWeb::DateTime maximum = chooser->GetMaximum();
+    Keels::NWeb::DateTime dialogValue = chooser->GetDialogValue();
     timePickerProperty["start"] = PickerTime(minimum.hour, minimum.minute, minimum.second);
     timePickerProperty["selected"] = PickerTime(maximum.hour, maximum.minute, maximum.second);
     if (chooser->GetHasSelected()) {
@@ -4434,13 +4434,13 @@ bool WebPattern::ShowTimeDialog(std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser>
     std::map<std::string, NG::DialogEvent> dialogEvent;
     std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent;
     dialogEvent["acceptId"] = [callback](const std::string& info) {
-        OHOS::NWeb::DateTime result;
+        Keels::NWeb::DateTime result;
         bool success = ParseDateTimeJson(info, result);
         callback->Continue(success, result);
     };
     dialogCancelEvent["cancelId"] = [callback](
-                                        const GestureEvent&) { callback->Continue(false, OHOS::NWeb::DateTime()); };
-    overlayManager->RegisterOnHideDialog([callback] { callback->Continue(false, OHOS::NWeb::DateTime()); });
+                                        const GestureEvent&) { callback->Continue(false, Keels::NWeb::DateTime()); };
+    overlayManager->RegisterOnHideDialog([callback] { callback->Continue(false, Keels::NWeb::DateTime()); });
     executor->PostTask(
         [properties, settingData, timePickerProperty, dialogEvent, dialogCancelEvent,
             weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
@@ -4452,8 +4452,8 @@ bool WebPattern::ShowTimeDialog(std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser>
     return true;
 }
 
-bool WebPattern::ShowDateTimeSuggestionDialog(std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser> chooser,
-    const std::vector<std::shared_ptr<OHOS::NWeb::NWebDateTimeSuggestion>>& suggestions,
+bool WebPattern::ShowDateTimeSuggestionDialog(std::shared_ptr<Keels::NWeb::NWebDateTimeChooser> chooser,
+    const std::vector<std::shared_ptr<Keels::NWeb::NWebDateTimeSuggestion>>& suggestions,
     std::shared_ptr<NWeb::NWebDateTimeChooserCallback> callback)
 {
     auto container = Container::Current();
@@ -4471,7 +4471,7 @@ bool WebPattern::ShowDateTimeSuggestionDialog(std::shared_ptr<OHOS::NWeb::NWebDa
     if (memset_s(&settingData, sizeof(NG::TextPickerSettingData), 0, sizeof(NG::TextPickerSettingData)) != EOK) {
         return false;
     }
-    std::map<std::string, OHOS::NWeb::DateTime> suggestionMap;
+    std::map<std::string, Keels::NWeb::DateTime> suggestionMap;
     for (size_t i = 0; i < suggestions.size(); i++) {
         settingData.rangeVector.push_back({ "", suggestions[i]->GetLocalizedValue() });
         settingData.values.push_back(suggestions[i]->GetLocalizedValue());
@@ -4487,12 +4487,12 @@ bool WebPattern::ShowDateTimeSuggestionDialog(std::shared_ptr<OHOS::NWeb::NWebDa
         if (suggestionMap.find(value) != suggestionMap.end()) {
             callback->Continue(true, suggestionMap.at(value));
         } else {
-            callback->Continue(false, OHOS::NWeb::DateTime());
+            callback->Continue(false, Keels::NWeb::DateTime());
         }
     };
     dialogCancelEvent["cancelId"] = [callback](
-                                        const GestureEvent&) { callback->Continue(false, OHOS::NWeb::DateTime()); };
-    overlayManager->RegisterOnHideDialog([callback] { callback->Continue(false, OHOS::NWeb::DateTime()); });
+                                        const GestureEvent&) { callback->Continue(false, Keels::NWeb::DateTime()); };
+    overlayManager->RegisterOnHideDialog([callback] { callback->Continue(false, Keels::NWeb::DateTime()); });
     executor->PostTask(
         [properties, settingData, dialogEvent, dialogCancelEvent, weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
             auto overlayManager = weak.Upgrade();
@@ -4506,8 +4506,8 @@ bool WebPattern::ShowDateTimeSuggestionDialog(std::shared_ptr<OHOS::NWeb::NWebDa
 void WebPattern::OnDateTimeChooserClose() {}
 
 void WebPattern::InitSelectPopupMenuViewOption(const std::vector<RefPtr<FrameNode>>& options,
-    const std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback>& callback,
-    const std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam>& params, const double& dipScale)
+    const std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuCallback>& callback,
+    const std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuParam>& params, const double& dipScale)
 {
     int32_t optionIndex = -1;
     int32_t width = params->GetSelectMenuBound() ? params->GetSelectMenuBound()->GetWidth() : 0;
@@ -4553,8 +4553,8 @@ void WebPattern::InitSelectPopupMenuViewOption(const std::vector<RefPtr<FrameNod
 }
 
 void WebPattern::InitSelectPopupMenuView(RefPtr<FrameNode>& menuWrapper,
-    std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback> callback,
-    std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params, const double& dipScale)
+    std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuCallback> callback,
+    std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuParam> params, const double& dipScale)
 {
     auto menu = AceType::DynamicCast<FrameNode>(menuWrapper->GetChildAtIndex(0));
     CHECK_NULL_VOID(menu);
@@ -4582,7 +4582,7 @@ void WebPattern::InitSelectPopupMenuView(RefPtr<FrameNode>& menuWrapper,
     InitSelectPopupMenuViewOption(menuPattern->GetOptions(), callback, params, dipScale);
 }
 
-OffsetF WebPattern::GetSelectPopupPostion(std::shared_ptr<OHOS::NWeb::NWebSelectMenuBound> bound)
+OffsetF WebPattern::GetSelectPopupPostion(std::shared_ptr<Keels::NWeb::NWebSelectMenuBound> bound)
 {
     auto offset = GetCoordinatePoint().value_or(OffsetF());
     if (bound) {
@@ -4815,13 +4815,13 @@ Color WebPattern::GetSystemColor() const
     if (appMgrClient->ConnectAppMgrService()) {
         return color;
     }
-    auto systemConfig = OHOS::AppExecFwk::Configuration();
+    auto systemConfig = Keels::AppExecFwk::Configuration();
     appMgrClient->GetConfiguration(systemConfig);
-    auto colorMode = systemConfig.GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_COLORMODE);
-    if (colorMode == OHOS::AppExecFwk::ConfigurationInner::COLOR_MODE_DARK) {
+    auto colorMode = systemConfig.GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_COLORMODE);
+    if (colorMode == Keels::AppExecFwk::ConfigurationInner::COLOR_MODE_DARK) {
         return Color::BLACK;
     }
-    if (colorMode == OHOS::AppExecFwk::ConfigurationInner::COLOR_MODE_LIGHT) {
+    if (colorMode == Keels::AppExecFwk::ConfigurationInner::COLOR_MODE_LIGHT) {
         return Color::WHITE;
     }
     TAG_LOGW(AceLogTag::ACE_WEB, "no system color mode is found.");
@@ -5360,7 +5360,7 @@ RefPtr<WebAccessibilityNode> WebPattern::GetAccessibilityNodeById(int64_t access
 {
     CHECK_NULL_RETURN(delegate_, nullptr);
     CHECK_NULL_RETURN(webAccessibilityNode_, nullptr);
-    std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo> info =
+    std::shared_ptr<Keels::NWeb::NWebAccessibilityNodeInfo> info =
         delegate_->GetAccessibilityNodeInfoById(accessibilityId);
     if (!info) {
         return nullptr;
@@ -5373,7 +5373,7 @@ RefPtr<WebAccessibilityNode> WebPattern::GetFocusedAccessibilityNode(int64_t acc
 {
     CHECK_NULL_RETURN(delegate_, nullptr);
     CHECK_NULL_RETURN(webAccessibilityNode_, nullptr);
-    std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo> info =
+    std::shared_ptr<Keels::NWeb::NWebAccessibilityNodeInfo> info =
         delegate_->GetFocusedAccessibilityNodeInfo(accessibilityId, isAccessibilityFocus);
     if (!info) {
         return nullptr;
@@ -5386,7 +5386,7 @@ RefPtr<WebAccessibilityNode> WebPattern::GetAccessibilityNodeByFocusMove(int64_t
 {
     CHECK_NULL_RETURN(delegate_, nullptr);
     CHECK_NULL_RETURN(webAccessibilityNode_, nullptr);
-    std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo> info =
+    std::shared_ptr<Keels::NWeb::NWebAccessibilityNodeInfo> info =
         delegate_->GetAccessibilityNodeInfoByFocusMove(accessibilityId, direction);
     if (!info) {
         return nullptr;
@@ -5420,7 +5420,7 @@ void WebPattern::SetAccessibilityState(bool state)
     }
 }
 
-void WebPattern::SetSelfAsParentOfWebCoreNode(std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo> info) const
+void WebPattern::SetSelfAsParentOfWebCoreNode(std::shared_ptr<Keels::NWeb::NWebAccessibilityNodeInfo> info) const
 {
     auto host = GetHost();
     CHECK_NULL_VOID(host);
@@ -5462,7 +5462,7 @@ bool WebPattern::GetAccessibilityFocusRect(RectT<int32_t>& paintRect, int64_t ac
 {
     CHECK_NULL_RETURN(delegate_, false);
     CHECK_NULL_RETURN(webAccessibilityNode_, false);
-    std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo> info =
+    std::shared_ptr<Keels::NWeb::NWebAccessibilityNodeInfo> info =
         delegate_->GetAccessibilityNodeInfoById(accessibilityId);
     if (!info) {
         return false;
@@ -5521,7 +5521,7 @@ void WebPattern::SetTouchLocationInfo(const TouchEvent& touchEvent, const TouchL
     const std::list<TouchLocationInfo>& touchList = tempTouchInfo.GetTouches();
     for (const TouchLocationInfo& location : touchList) {
         if (touchEvent.id == location.GetFingerId()) {
-            const OHOS::Ace::Offset& localLocation = location.GetLocalLocation();
+            const Keels::Ace::Offset& localLocation = location.GetLocalLocation();
             scaleX = localLocation.GetX() - touchEvent.x;
             scaleY = localLocation.GetY() - touchEvent.y;
         }
@@ -5534,9 +5534,9 @@ void WebPattern::SetTouchLocationInfo(const TouchEvent& touchEvent, const TouchL
             info.SetScreenLocation(changedInfo.GetScreenLocation());
             info.SetTouchType(changedInfo.GetTouchType());
         } else {
-            const OHOS::Ace::Offset& localLocation = location.GetLocalLocation();
-            const OHOS::Ace::Offset& globalLocation = location.GetGlobalLocation();
-            const OHOS::Ace::Offset& screenLocation = location.GetScreenLocation();
+            const Keels::Ace::Offset& localLocation = location.GetLocalLocation();
+            const Keels::Ace::Offset& globalLocation = location.GetGlobalLocation();
+            const Keels::Ace::Offset& screenLocation = location.GetScreenLocation();
             info.SetGlobalLocation(Offset(globalLocation.GetX() - scaleX, globalLocation.GetY() - scaleY));
             info.SetLocalLocation(Offset(localLocation.GetX() - scaleX, localLocation.GetY() - scaleY));
             info.SetScreenLocation(Offset(screenLocation.GetX() - scaleX, screenLocation.GetY() - scaleY));
@@ -5710,7 +5710,7 @@ WebInfoType WebPattern::GetWebInfoType()
 }
 
 void WebPattern::JsonNodePutDefaultValue(
-    std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode, WebAccessibilityType key, bool value)
+    std::unique_ptr<Keels::Ace::JsonValue>& jsonNode, WebAccessibilityType key, bool value)
 {
     if (!value) {
         return;
@@ -5719,7 +5719,7 @@ void WebPattern::JsonNodePutDefaultValue(
 }
 
 void WebPattern::JsonNodePutDefaultValue(
-    std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode, WebAccessibilityType key, std::string value)
+    std::unique_ptr<Keels::Ace::JsonValue>& jsonNode, WebAccessibilityType key, std::string value)
 {
     if (value.empty()) {
         return;
@@ -5728,7 +5728,7 @@ void WebPattern::JsonNodePutDefaultValue(
 }
 
 void WebPattern::JsonNodePutDefaultValue(
-    std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode, WebAccessibilityType key, int32_t value, int32_t defaultValue)
+    std::unique_ptr<Keels::Ace::JsonValue>& jsonNode, WebAccessibilityType key, int32_t value, int32_t defaultValue)
 {
     if (value == defaultValue) {
         return;
@@ -5755,8 +5755,8 @@ std::string WebPattern::VectorIntToString(std::vector<int64_t>&& vec)
     return vecStr + std::to_string(vec[vecLen - 1]);
 }
 
-void WebPattern::WebNodeInfoToJsonValue(std::shared_ptr<OHOS::Ace::JsonValue>& jsonNodeArray,
-    std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo> webNodeInfo, std::string& nodeTag)
+void WebPattern::WebNodeInfoToJsonValue(std::shared_ptr<Keels::Ace::JsonValue>& jsonNodeArray,
+    std::shared_ptr<Keels::NWeb::NWebAccessibilityNodeInfo> webNodeInfo, std::string& nodeTag)
 {
     auto jsonNode = JsonUtil::Create(true);
     jsonNode->Put(WEB_NODE_URL, delegate_ ? delegate_->GetUrl().c_str() : "");
@@ -5810,7 +5810,7 @@ void WebPattern::WebNodeInfoToJsonValue(std::shared_ptr<OHOS::Ace::JsonValue>& j
 
 void WebPattern::GetWebAllInfosImpl(WebNodeInfoCallback cb, int32_t webId)
 {
-    std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo> rootWebNode;
+    std::shared_ptr<Keels::NWeb::NWebAccessibilityNodeInfo> rootWebNode;
     if (delegate_) {
         rootWebNode = delegate_->GetAccessibilityNodeInfoById(-1);
     }
@@ -5897,7 +5897,7 @@ void WebPattern::OnRebuildFrame()
     renderContext->AddChild(renderContextForSurface_, 0);
 }
 
-void WebPattern::CreateOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, int offsetX, int offsetY, int rectWidth,
+void WebPattern::CreateOverlay(const RefPtr<Keels::Ace::PixelMap>& pixelMap, int offsetX, int offsetY, int rectWidth,
     int rectHeight, int pointX, int pointY)
 {
     if (!imageAnalyzerManager_) {
@@ -5976,4 +5976,4 @@ void WebPattern::InitAiEngine()
         "ArkWebTextInitDataDetect");
     isInit = true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

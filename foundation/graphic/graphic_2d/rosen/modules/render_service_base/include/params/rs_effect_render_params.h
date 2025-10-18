@@ -18,7 +18,7 @@
 
 #include "params/rs_render_params.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSB_EXPORT RSEffectRenderParams : public RSRenderParams {
 public:
     explicit RSEffectRenderParams(NodeId id);
@@ -35,5 +35,5 @@ private:
     bool cacheValid_ = false;
     bool hasEffectChildren_ = false;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // RENDER_SERVICE_BASE_PARAMS_RS_EFFECT_RENDER_PARAMS_H

@@ -19,7 +19,7 @@
 #include <bitset>
 #include <string>
 #include "visibility.h"
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 constexpr int MAX_BIT_SIZE = 128;
 struct API_EXPORT UnifiedKey {
@@ -36,5 +36,5 @@ struct API_EXPORT UnifiedKey {
     bool CheckCharacter(std::string data, std::bitset<MAX_BIT_SIZE> rule);
 };
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels
 #endif // UDMF_UNIFIED_KEY_H

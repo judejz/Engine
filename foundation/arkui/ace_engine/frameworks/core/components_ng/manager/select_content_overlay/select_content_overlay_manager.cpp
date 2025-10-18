@@ -28,7 +28,7 @@
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 RefPtr<SelectContentOverlayPattern> GetSelectOverlayPattern(const WeakPtr<FrameNode>& overlayNode)
 {
@@ -1039,4 +1039,4 @@ void SelectContentOverlayManager::SetIsHandleLineShow(bool isShow)
     CHECK_NULL_VOID(pattern);
     pattern->SetIsHandleLineShow(isShow);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

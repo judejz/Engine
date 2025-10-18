@@ -15,7 +15,7 @@
 
 #include "swiper_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1006,4 +1006,4 @@ HWTEST_F(SwiperCommonTestNg, IsAtStartEnd002, TestSize.Level1)
     EXPECT_FALSE(pattern_->IsAtStart());
     EXPECT_TRUE(pattern_->IsAtEnd());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

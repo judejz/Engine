@@ -39,7 +39,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::string NAVIGATION_TITLE = "NavigationTestNg";
@@ -1696,4 +1696,4 @@ HWTEST_F(NavigationTestNg, NavigationInterceptionTest004, TestSize.Level1)
     MockPipelineContext::GetCurrent()->GetNavigationManager()->FireNavigationUpdateCallback();
     EXPECT_EQ(times, 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

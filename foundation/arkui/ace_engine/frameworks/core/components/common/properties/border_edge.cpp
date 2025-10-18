@@ -15,7 +15,7 @@
 
 #include "core/components/common/properties/border_edge.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 BorderEdge::BorderEdge(const Color& color, const Dimension& width, BorderStyle style)
     : color_(color), width_(width), style_(style)
@@ -30,4 +30,4 @@ bool BorderEdge::HasValue() const
     return width_.Value() > 0.0;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

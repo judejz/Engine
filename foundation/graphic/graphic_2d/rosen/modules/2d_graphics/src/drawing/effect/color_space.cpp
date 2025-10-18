@@ -17,7 +17,7 @@
 
 #include "impl_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 ColorSpace::ColorSpace(ColorSpaceType t) noexcept : ColorSpace()
@@ -115,4 +115,4 @@ bool ColorSpace::Deserialize(std::shared_ptr<Data> data)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderThreadClientTest : public RSIRenderClient {
 public:
@@ -816,4 +816,4 @@ HWTEST_F(RSTransactionProxyTest, FlushImplicitTransactionFromRT004, TestSize.Lev
     ASSERT_TRUE(instance->implicitRemoteTransactionDataStack_.empty());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -19,8 +19,8 @@
 #include "core/components_ng/pattern/stage/page_transition_model_ng.h"
 #include "cj_lambda.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiPageTransitionEnterCreate(int type, int duration, char* curve, int delay)

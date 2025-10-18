@@ -24,7 +24,7 @@
 #include "base/log/log_wrapper.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const std::string FRAME_AWARE_SO_PATH = "libframe_ui_intf.z.so";
 } // namespace
@@ -279,4 +279,4 @@ void FrameReport::DisableSelfRender()
     }
     disableSelfRenderFunc_();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

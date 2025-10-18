@@ -35,7 +35,7 @@
 #include <windows.h>
 #endif
 
-using namespace OHOS::Global::Resource;
+using namespace Keels::Global::Resource;
 
 Lock g_rawDirLock;
 Lock g_rawFileLock;

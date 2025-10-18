@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_PROPERTY_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_PROPERTY_H
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 #define DEFINE_NEEDS_SETUP_FLAG_PROPERTY(name, defaultVal, changeFlag) \
 public:                                                                \
@@ -48,6 +48,6 @@ public:                                                                         
             UpdateNeeds##trigger##Setup(true);                                        \
         } while (false);                                                              \
     }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_PROPERTY_H

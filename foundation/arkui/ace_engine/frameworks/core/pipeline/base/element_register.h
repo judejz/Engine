@@ -25,12 +25,12 @@
 #include "frameworks/base/memory/ace_type.h"
 #include "frameworks/core/components_ng/animation/geometry_transition.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class UINode;
 class FrameNode;
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using ElementIdType = int32_t;
 
 using RemovedElementsType = std::unordered_set<ElementIdType>;
@@ -150,5 +150,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(ElementRegister);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

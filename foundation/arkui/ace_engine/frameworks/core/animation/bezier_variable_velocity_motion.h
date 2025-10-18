@@ -19,7 +19,7 @@
 #include "core/animation/curves.h"
 #include "core/animation/motion.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 static constexpr Dimension HOT_ZONE_HEIGHT_VP_DIM = 59.0_vp;
 static constexpr Dimension HOT_ZONE_WIDTH_VP_DIM = 26.0_vp;
@@ -131,5 +131,5 @@ private:
     // Record the last time given by the move function
     float lastOffsetTime_ = 0.0f;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_BEZIER_VARIABLE_VELOCITY_MOTION_H

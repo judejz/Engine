@@ -19,7 +19,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class FrameRateRangeTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -118,4 +118,4 @@ HWTEST_F(FrameRateRangeTest, GetDisplaySyncRate, TestSize.Level1)
     EXPECT_EQ(rate, expectedRate2);
     EXPECT_EQ(ACE_COMPONENT_FRAME_RATE_TYPE, expectedRateType2);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

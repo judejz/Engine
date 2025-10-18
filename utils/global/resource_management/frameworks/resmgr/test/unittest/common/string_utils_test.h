@@ -16,7 +16,7 @@
 #ifndef RESOURCE_MANAGER_STRING_UTILS_TEST_H
 #define RESOURCE_MANAGER_STRING_UTILS_TEST_H
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 int StringUtilsFuncTest001(void);
@@ -33,5 +33,5 @@ int ReplacePlaceholderWithParamsTest009(void);
 int ReplacePlaceholderWithParamsTest010(void);
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

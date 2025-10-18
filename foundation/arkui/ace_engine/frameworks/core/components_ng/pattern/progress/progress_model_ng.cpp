@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<ProgressModel> ProgressModel::instance_ = nullptr;
 std::mutex ProgressModel::mutex_;
@@ -49,9 +49,9 @@ ProgressModel* ProgressModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ProgressModelNG::Create(double min, double value, double cachedValue, double max, NG::ProgressType type)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -650,4 +650,4 @@ void ProgressModelNG::ProgressInitialize(
         eventHub->SetHoverEffect(HoverEffectType::NONE);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

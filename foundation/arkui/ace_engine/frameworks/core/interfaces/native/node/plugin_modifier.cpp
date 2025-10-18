@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/plugin/plugin_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const DimensionUnit DEFAULT_UNIT = DimensionUnit::VP;
 const double DEFAULT_VALUE = 0.0;
 
@@ -92,4 +92,4 @@ const CJUIPluginModifier* GetCJUIPluginModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

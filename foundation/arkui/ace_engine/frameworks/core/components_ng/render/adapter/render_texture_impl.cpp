@@ -21,7 +21,7 @@
 #include "base/utils/utils.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RenderTextureImpl::~RenderTextureImpl()
 {
     if (extTexture_) {
@@ -135,4 +135,4 @@ void RenderTextureImpl::UpdateTextureImage(std::vector<float>& matrix)
         extTexture_->UpdateTextureImage(matrix);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

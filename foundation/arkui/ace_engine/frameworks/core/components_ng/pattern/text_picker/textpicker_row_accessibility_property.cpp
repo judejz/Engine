@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/text_picker/textpicker_pattern.h"
 #include "core/components_ng/pattern/text_picker/textpicker_column_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string TextPickerRowAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -37,4 +37,4 @@ std::string TextPickerRowAccessibilityProperty::GetText() const
     }
     return result;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

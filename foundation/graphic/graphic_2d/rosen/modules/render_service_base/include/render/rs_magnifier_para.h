@@ -17,7 +17,7 @@
 
 #include "common/rs_macros.h"
 #include <cstdint>
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSB_EXPORT RSMagnifierParams {
@@ -47,6 +47,6 @@ public:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_MAGNIFIER_PARA_H

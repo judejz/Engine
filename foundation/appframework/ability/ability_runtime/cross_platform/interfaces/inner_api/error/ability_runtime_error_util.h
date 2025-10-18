@@ -19,7 +19,7 @@
 #include <string>
 // #include "js_runtime_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 enum {
     ERR_ABILITY_RUNTIME_EXTERNAL_NO_SUCH_ABILITY_NAME = 16000001,
@@ -117,5 +117,5 @@ public:
     static std::string GetErrMessage(int32_t errCode);
 };
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_RUNTIME_ABILITY_RUNTIME_ERROR_UTIL_H

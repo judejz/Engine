@@ -30,7 +30,7 @@
 #include "base/utils/base_id.h"
 #include "base/log/ace_trace.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class RefreshRateMode : int32_t {
     REFRESHRATE_MODE_AUTO = -1,
 };
@@ -203,6 +203,6 @@ private:
     int32_t drawFPS_ = 0;
     std::unordered_map<int32_t, std::vector<int32_t>> refreshRateToFactorsMap_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_UI_DISPLAY_SYNC_H

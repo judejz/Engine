@@ -26,11 +26,11 @@
 
 #include "hardware/heif_hw_decoder.h"
 
-namespace OHOS::Media {
+namespace Keels::Media {
 class ImageFwkExtManager;
 }
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifDecoderImpl : public HeifDecoder {
 public:
@@ -141,7 +141,7 @@ private:
     GridInfo gainmapGridInfo_ = { 0, 0, false, 0, 0, 0, 0 };
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif
 
 #ifdef __cplusplus

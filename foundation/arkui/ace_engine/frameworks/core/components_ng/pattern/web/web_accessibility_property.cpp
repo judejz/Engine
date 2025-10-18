@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/web/cross_platform/web_pattern.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string WebAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -34,4 +34,4 @@ std::string WebAccessibilityProperty::GetText() const
     CHECK_NULL_RETURN(webPaintProperty, "");
     return webPaintProperty->GetWebPaintData();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -22,7 +22,7 @@
 #include "directory_ex.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 class MockDirectoryExTest : public testing::Test {
 public:
@@ -116,4 +116,4 @@ HWTEST_F(MockDirectoryExTest, PathToRealPath001, TestSize.Level3)
     GTEST_LOG_(INFO) << "MockDirectoryExTest: PathToRealPath001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

@@ -23,7 +23,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "bridge/declarative_frontend/ark_theme/theme_apply/js_menu_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<MenuModel> MenuModel::instance_ = nullptr;
 std::mutex MenuModel::mutex_;
 
@@ -45,9 +45,9 @@ MenuModel* MenuModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSMenu::Create(const JSCallbackInfo& /* info */)
 {
     MenuModel::GetInstance()->Create();
@@ -308,4 +308,4 @@ void JSMenu::JSBind(BindingTarget globalObj)
     JSClass<JSMenu>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
     JSClass<JSMenu>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

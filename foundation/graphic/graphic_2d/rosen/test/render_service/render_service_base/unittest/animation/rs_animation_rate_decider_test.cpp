@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSAnimationRateDeciderTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -248,4 +248,4 @@ HWTEST_F(RSAnimationRateDeciderTest, ProcessFloat, TestSize.Level1)
     res = rsAnimationRateDecider.ProcessFloat(property, frameRateGetFunc);
     EXPECT_EQ(res, 0);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

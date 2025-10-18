@@ -23,14 +23,14 @@
 #include "txt/paragraph.h"
 #include "txt/placeholder_run.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTxt {
 #define DEFINE_CONVERT_FUNC(from, to) to Convert(const from&)
 
-#define FONT_COLLECTION_RET std::shared_ptr<OHOS::Rosen::AdapterTxt::FontCollection>
+#define FONT_COLLECTION_RET std::shared_ptr<Keels::Rosen::AdapterTxt::FontCollection>
 // from interface to adapter txt
-DEFINE_CONVERT_FUNC(std::shared_ptr<OHOS::Rosen::FontCollection>, FONT_COLLECTION_RET);
+DEFINE_CONVERT_FUNC(std::shared_ptr<Keels::Rosen::FontCollection>, FONT_COLLECTION_RET);
 #undef FONT_COLLECTION_RET
 
 // from txt to rosen_text
@@ -48,6 +48,6 @@ DEFINE_CONVERT_FUNC(TextStyle, txt::TextStyle);
 #undef DEFINE_CONVERT_FUNC
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_ADAPTER_TXT_CONVERT_H

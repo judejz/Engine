@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/video/video_node.h"
 #include "core/components_ng/pattern/video/video_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class VideoFullScreenPattern : public VideoPattern, public FocusView {
     DECLARE_ACE_TYPE(VideoFullScreenPattern, VideoPattern);
 
@@ -89,5 +89,5 @@ private:
     RefPtr<EventHub> eventHub_;
     RefPtr<GestureEventHub> originGestureEventHub_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

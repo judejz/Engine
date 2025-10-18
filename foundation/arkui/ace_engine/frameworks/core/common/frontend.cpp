@@ -15,7 +15,7 @@
 
 #include "core/common/frontend.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 Frontend::~Frontend()
 {
     std::lock_guard lock(destructMutex_);
@@ -48,4 +48,4 @@ std::string Frontend::stateToString(int state)
     };
     return stateMap[state];
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

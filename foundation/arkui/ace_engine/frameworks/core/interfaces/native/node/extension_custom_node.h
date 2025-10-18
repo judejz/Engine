@@ -19,7 +19,7 @@
 #include "core/components_ng/base/extension_handler.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ExtensionCustomNode : public ExtensionHandler {
     DECLARE_ACE_TYPE(ExtensionCustomNode, ExtensionHandler);
@@ -48,6 +48,6 @@ private:
     std::function<void(OffsetF& position)> layoutCallback_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_EXTENSION_CUSTOM_NODE_H

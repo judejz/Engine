@@ -24,7 +24,7 @@
 #include "pixel_map.h"
 #include "memory_manager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using uint8_buffer_type = uint8_t*;
 using const_uint8_buffer_type = const uint8_t*;
@@ -69,5 +69,5 @@ private:
         std::shared_ptr<PixelMap>& srcPiexlMap, const PixelFormat& srcFormat, PixelFormat destFormat);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // INTERFACES_INNERKITS_INCLUDE_IMAGE_FORMAT_CONVERT_H

@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/grid/grid_layout_property.h"
 #include "core/components_ng/pattern/grid/grid_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool GridAccessibilityProperty::IsScrollable() const
 {
     auto frameNode = host_.Upgrade();
@@ -101,4 +101,4 @@ void GridAccessibilityProperty::SetSpecificSupportAction()
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

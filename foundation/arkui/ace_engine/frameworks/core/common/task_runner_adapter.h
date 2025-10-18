@@ -22,7 +22,7 @@
 #include "base/memory/ace_type.h"
 #include "base/thread/task_executor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class TaskRunnerAdapter : public virtual AceType {
     DECLARE_ACE_TYPE(TaskRunnerAdapter, AceType);
 
@@ -41,5 +41,5 @@ public:
     virtual void Initialize(bool useCurrentEventRunner = false, const std::string& name = "") {}
     virtual void RemoveTask(const std::string& name) {}
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMMON_TASK_RUNNER_ADAPTER_H

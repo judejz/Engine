@@ -18,7 +18,7 @@
 
 #include <iomanip>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class RectF {
 public:
     RectF() = default;
@@ -63,5 +63,5 @@ private:
     float width_ = 0.0f;
     float height_ = 0.0f;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_ARKUI_RECT_H

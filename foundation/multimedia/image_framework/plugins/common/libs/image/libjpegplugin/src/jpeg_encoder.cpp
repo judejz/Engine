@@ -32,7 +32,7 @@
 #undef LOG_TAG
 #define LOG_TAG "JpegEncoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 using namespace Media;
@@ -220,7 +220,7 @@ uint32_t JpegEncoder::SequenceEncoder(const uint8_t* data)
 #ifdef IMAGE_COLORSPACE_FLAG
     // packing icc profile.
     SkImageInfo skImageInfo;
-    OHOS::ColorManager::ColorSpace grColorSpace = pixelMaps_[0]->InnerGetGrColorSpace();
+    Keels::ColorManager::ColorSpace grColorSpace = pixelMaps_[0]->InnerGetGrColorSpace();
     sk_sp<SkColorSpace> skColorSpace = grColorSpace.ToSkColorSpace();
 
     // when there is colorspace data, package it.
@@ -231,7 +231,7 @@ uint32_t JpegEncoder::SequenceEncoder(const uint8_t* data)
         SkAlphaType at = SkAlphaType::kUnknown_SkAlphaType;
         skImageInfo = SkImageInfo::Make(width, height, ct, at, skColorSpace);
         uint32_t iccPackedresult = iccProfileInfo_.PackingICCProfile(&encodeInfo_, skImageInfo);
-        if (iccPackedresult == OHOS::Media::ERR_IMAGE_ENCODE_ICC_FAILED) {
+        if (iccPackedresult == Keels::Media::ERR_IMAGE_ENCODE_ICC_FAILED) {
             IMAGE_LOGE("encode image icc error.");
             return iccPackedresult;
         }
@@ -391,4 +391,4 @@ JpegEncoder::~JpegEncoder()
     pixelMaps_.clear();
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

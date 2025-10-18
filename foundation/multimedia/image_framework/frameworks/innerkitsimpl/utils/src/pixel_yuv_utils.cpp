@@ -32,7 +32,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PixelYuvUtils"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 static const uint8_t ODD = 1;
@@ -1031,4 +1031,4 @@ bool PixelYuvUtils::YuvTranslate(const uint8_t* srcPixels, YUVDataInfo& yuvInfo,
 }
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

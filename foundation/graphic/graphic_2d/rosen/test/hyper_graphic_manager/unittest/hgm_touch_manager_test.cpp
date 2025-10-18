@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr int32_t waitTaskFinishNs = 100000;
@@ -144,4 +144,4 @@ HWTEST_F(HgmTouchManagerTest, Up2IdleState, Function | SmallTest | Level1)
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

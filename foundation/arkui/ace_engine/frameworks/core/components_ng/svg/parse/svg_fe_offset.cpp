@@ -20,7 +20,7 @@
 #include "base/utils/utils.h"
 #include "bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<SvgNode> SvgFeOffset::Create()
 {
@@ -56,4 +56,4 @@ bool SvgFeOffset::ParseAndSetSpecializedAttr(const std::string& name, const std:
     return SvgFe::ParseAndSetSpecializedAttr(name, value);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

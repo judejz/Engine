@@ -19,7 +19,7 @@
 #include <string>
 #include "plugin_service.h"
 
-namespace OHOS {
+namespace Keels {
 namespace PluginExample {
 class AbsImageDetector {
 public:
@@ -35,8 +35,8 @@ public:
     static constexpr uint16_t SERVICE_FLOWER = 4;
 };
 } // namespace PluginExample
-} // namespace OHOS
+} // namespace Keels
 
-DECLARE_INTERFACE(OHOS::PluginExample::AbsImageDetector, PLUGIN_EXAMPLE_IID)
+DECLARE_INTERFACE(Keels::PluginExample::AbsImageDetector, PLUGIN_EXAMPLE_IID)
 
 #endif // ABS_IMAGE_DETECT_H

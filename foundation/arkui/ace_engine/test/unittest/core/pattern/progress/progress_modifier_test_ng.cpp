@@ -15,7 +15,7 @@
 
 #include "progress_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {} // namespace
 
 class ProgressModifierTestNg : public ProgressTestNg {
@@ -1693,4 +1693,4 @@ HWTEST_F(ProgressModifierTestNg, ProgressModifierRTL004, TestSize.Level1)
         EXPECT_EQ(modifier->contentSize_->Get(), i);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

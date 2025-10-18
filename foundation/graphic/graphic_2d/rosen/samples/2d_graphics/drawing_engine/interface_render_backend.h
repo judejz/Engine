@@ -21,7 +21,7 @@
 
 class SkCanvas;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class IRenderBackend {
 public:
@@ -38,5 +38,5 @@ public:
     virtual Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame) = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

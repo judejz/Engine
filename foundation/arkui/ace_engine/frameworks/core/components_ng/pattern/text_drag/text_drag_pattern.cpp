@@ -30,7 +30,7 @@ constexpr float BOX_EPSILON = 0.2f;
 constexpr float CONSTANT_HALF = 2.0f;
 } // namespace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool TextDragPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config)
 {
     return true;
@@ -327,4 +327,4 @@ Color TextDragPattern::GetDragBackgroundColor()
     CHECK_NULL_RETURN(textTheme, Color(TEXT_DRAG_COLOR_BG));
     return textTheme->GetDragBackgroundColor();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

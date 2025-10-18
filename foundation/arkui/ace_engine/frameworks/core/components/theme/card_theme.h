@@ -22,7 +22,7 @@
 #include "core/components/theme/theme_constants_defines.h"
 #include "core/components/theme/theme_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class CardTheme : public virtual Theme {
     DECLARE_ACE_TYPE(CardTheme, Theme);
@@ -83,6 +83,6 @@ private:
     Dimension blurRadius_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_CARD_THEME_H

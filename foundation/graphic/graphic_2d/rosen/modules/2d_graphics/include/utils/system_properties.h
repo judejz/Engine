@@ -16,7 +16,7 @@
 #ifndef SYSTEM_PROPERTIES
 #define SYSTEM_PROPERTIES
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class GpuApiType {
     OPENGL = 0,
@@ -39,5 +39,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // SYSTEM_PROPERTIES

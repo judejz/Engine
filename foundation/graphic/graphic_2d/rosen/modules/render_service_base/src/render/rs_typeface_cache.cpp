@@ -24,7 +24,7 @@
 // after 5 vsync count, destory it
 #define DELAY_DESTROY_VSYNC_COUNT 5
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // modify the RSTypefaceCache instance as global to extend life cycle, fix destructor crash
 static RSTypefaceCache gRSTypefaceCacheInstance;
@@ -277,4 +277,4 @@ void RSTypefaceCache::Dump() const
     RS_LOGI("RSTypefaceCache ]");
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

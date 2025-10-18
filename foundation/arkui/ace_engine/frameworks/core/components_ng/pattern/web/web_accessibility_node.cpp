@@ -16,7 +16,7 @@
 #include "core/components_ng/pattern/web/web_accessibility_node.h"
 #include "core/components_ng/pattern/web/web_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 WebAccessibilityNode::WebAccessibilityNode(const RefPtr<WebPattern>& webPattern)
     : FrameNode(V2::WEB_CORE_TAG, ElementRegister::GetInstance()->MakeUniqueId(), MakeRefPtr<Pattern>())
 {
@@ -36,4 +36,4 @@ RefPtr<FrameNode> WebAccessibilityNode::GetWebNode() const
     CHECK_NULL_RETURN(webPattern, nullptr);
     return webPattern->GetHost();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -23,7 +23,7 @@
 #include "semaphore_ex.h"
 #include "ui_service_stub.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class MockUIServiceCallBack : public UIServiceStub {
 public:
@@ -52,5 +52,5 @@ private:
     Semaphore sem_;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // MOCK_FOUNDATION_MOCK_UI_SERVICE_CALLBACK_STUB_H

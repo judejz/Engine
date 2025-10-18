@@ -23,7 +23,7 @@
 #include "core/components/common/properties/animatable_color.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // A edge of a Border.
 class ACE_EXPORT BorderEdge final {
@@ -116,6 +116,6 @@ private:
     BorderStyle style_ { BorderStyle::NONE };
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_BORDER_EDGE_H

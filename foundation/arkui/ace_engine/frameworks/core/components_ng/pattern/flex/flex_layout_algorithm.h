@@ -21,7 +21,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/flex/flex_layout_styles.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct FlexItemProperties {
     float totalShrink = 0.0f;
@@ -126,6 +126,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(FlexLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FLEX_FLEX_LAYOUT_ALGORITHM_H

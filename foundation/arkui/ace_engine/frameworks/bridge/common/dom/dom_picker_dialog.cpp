@@ -15,8 +15,8 @@
 
 #include "frameworks/bridge/common/dom/dom_picker_dialog.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMPickerDialog::DOMPickerDialog(NodeId nodeId, const std::string& nodeName) : DOMPickerBase(nodeId, nodeName, true) {}
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

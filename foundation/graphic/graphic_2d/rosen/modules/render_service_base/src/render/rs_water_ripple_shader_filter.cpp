@@ -22,7 +22,7 @@
 #include "src/core/SkOpts.h"
 #include "property/rs_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSWaterRippleShaderFilter::RSWaterRippleShaderFilter(const float progress, const uint32_t waveCount,
     const float rippleCenterX, const float rippleCenterY, const uint32_t rippleMode)
@@ -80,4 +80,4 @@ void RSWaterRippleShaderFilter::GenerateGEVisualEffect(
     visualEffectContainer->AddToChainedFilter(waterRippleFilter);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

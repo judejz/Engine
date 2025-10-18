@@ -28,7 +28,7 @@
 #include "core/components_ng/render/drawing_forward.h"
 #include "core/components_ng/render/paint_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t ANIMATION_DURATION = 1200;        // The circle animation duration is 1200ms
 constexpr int32_t ANIMATION_DELAY = 0;              // The circle animation delay is 0ms
 constexpr int32_t ANIMATION_TIMES = 1;              // The circle animation repeat times is 1
@@ -222,5 +222,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(DataPanelModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATA_PANEL_DATA_PANEL_MODIFIER_H

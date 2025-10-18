@@ -22,7 +22,7 @@
 
 #include "frame_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class FrameSaver;
 
@@ -71,6 +71,6 @@ private:
     std::function<void()> repaint_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULE_FRAME_ANALYZER_EXPORT_FRAME_COLLECTOR_H

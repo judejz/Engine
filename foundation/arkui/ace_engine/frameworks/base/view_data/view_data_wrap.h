@@ -19,12 +19,12 @@
 #include "base/memory/ace_type.h"
 #include "base/view_data/page_node_info_wrap.h"
 
-namespace OHOS::AbilityBase {
+namespace Keels::AbilityBase {
 struct ViewData;
 enum class AutoFillType;
-} // namespace OHOS::AbilityBase
+} // namespace Keels::AbilityBase
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT ViewDataWrap : public AceType {
     DECLARE_ACE_TYPE(ViewDataWrap, AceType);
 
@@ -61,5 +61,5 @@ public:
     virtual void SetOtherAccount(bool isOtherAccount) {}
     virtual bool GetOtherAccount() const = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_VIEW_DATA_WRAP_H

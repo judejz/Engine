@@ -17,7 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_DRAWING_FORWARD_H
 
 #ifndef ACE_UNITTEST
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSNode;
 namespace Drawing {
 class Canvas;
@@ -40,8 +40,8 @@ struct BitmapFormat;
 class ImageFilter;
 class PointF;
 } // namespace Drawing
-} // namespace OHOS::Rosen
-namespace OHOS::Ace {
+} // namespace Keels::Rosen
+namespace Keels::Ace {
 using RSCanvas = Rosen::Drawing::Canvas;
 using RSRect = Rosen::Drawing::RectF;
 using RSNode = Rosen::RSNode;
@@ -63,7 +63,7 @@ using RSPicture = Rosen::Drawing::Picture;
 using RSBitmapFormat = Rosen::Drawing::BitmapFormat;
 using RSImageFilter = Rosen::Drawing::ImageFilter;
 using RSRecordingPath = Rosen::Drawing::Path;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #else
 #include "core/components_ng/render/drawing_mock.h"
 #endif

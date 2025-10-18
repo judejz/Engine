@@ -22,7 +22,7 @@
 #include "singleton_container.h"
 #include "window_hilog.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class Display::Impl : public RefBase {
 public:
@@ -61,4 +61,4 @@ sptr<DisplayInfo> Display::GetDisplayInfo() const
     UpdateDisplayInfo();
     return pImpl_->GetDisplayInfo();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -30,7 +30,7 @@
 #endif
 #include "core/image/image_provider.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void AnimatedImagePlayer::Pause()
 {
@@ -225,4 +225,4 @@ bool AnimatedImagePlayer::CopyTo(RSBitmap* dst, const RSBitmap& src)
 }
 #endif
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

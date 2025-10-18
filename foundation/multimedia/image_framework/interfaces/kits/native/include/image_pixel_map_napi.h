@@ -37,7 +37,7 @@
 #define INTERFACES_KITS_NATIVE_INCLUDE_IMAGE_PIXEL_MAP_NAPI_H
 #include <cstdint>
 #include "napi/native_api.h"
-namespace OHOS {
+namespace Keels {
 namespace Media {
 #ifdef __cplusplus
 extern "C" {
@@ -169,5 +169,5 @@ int32_t OH_UnAccessPixels(napi_env env, napi_value value);
 #endif
 /** @} */
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // INTERFACES_KITS_NATIVE_INCLUDE_IMAGE_PIXEL_MAP_NAPI_H

@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSTransactionTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -66,4 +66,4 @@ HWTEST_F(RSTransactionTest, Marshalling001, TestSize.Level1)
     EXPECT_TRUE(rsTransaction.Marshalling(parcel));
     EXPECT_NE(rsTransaction.Unmarshalling(parcel), nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

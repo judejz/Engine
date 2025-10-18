@@ -22,7 +22,7 @@
 #include "iremote_object.h"
 #include "refbase.h"
 
-namespace OHOS {
+namespace Keels {
 template<typename T>
 class BrokerCreator {
 public:
@@ -126,5 +126,5 @@ inline sptr<INTERFACE> iface_cast(const sptr<IRemoteObject>& object)
     sptr<IRemoteBroker> broker = registration.NewInstance(descriptor, object);
     return static_cast<INTERFACE*>(broker.GetRefPtr());
 }
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_IPC_IREMOTE_BROKER_H

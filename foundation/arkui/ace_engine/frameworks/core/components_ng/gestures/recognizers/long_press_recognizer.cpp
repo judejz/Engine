@@ -29,7 +29,7 @@
 #include "core/event/ace_events.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double MAX_THRESHOLD = 15.0;
 constexpr int32_t MAX_LONGPRESS_FINGERS = 10;
@@ -493,4 +493,4 @@ RefPtr<DragEventActuator> LongPressRecognizer::GetDragEventActuator()
     return gestureEventHub->GetDragEventActuator();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

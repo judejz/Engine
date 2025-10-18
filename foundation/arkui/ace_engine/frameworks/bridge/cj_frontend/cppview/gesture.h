@@ -21,10 +21,10 @@
 #include "core/event/ace_event_handler.h"
 #include "core/gestures/gesture_info.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT NativePanGestureOption : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativePanGestureOption, OHOS::FFI::FFIData)
+class ACE_EXPORT NativePanGestureOption : public Keels::FFI::FFIData {
+    DECL_TYPE(NativePanGestureOption, Keels::FFI::FFIData)
 public:
     NativePanGestureOption(int32_t fingers, const PanDirection& panDirection, double distance);
     ~NativePanGestureOption() override;
@@ -52,6 +52,6 @@ public:
     static void Create(const sptr<NativePanGestureOption>& panGestureOption);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_GESTURE_H

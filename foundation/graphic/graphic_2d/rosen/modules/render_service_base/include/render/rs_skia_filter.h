@@ -23,7 +23,7 @@
 #include "effect/image_filter.h"
 #include "render/rs_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSPaintFilterCanvas;
 class RSDrawingFilterOriginal : public RSFilter {
@@ -50,6 +50,6 @@ protected:
     std::shared_ptr<Drawing::ImageFilter> imageFilter_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_SKIA_RS_SKIA_FILTER_H

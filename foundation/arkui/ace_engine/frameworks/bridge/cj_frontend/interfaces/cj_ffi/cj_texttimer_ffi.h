@@ -24,10 +24,10 @@
 #include "core/components_ng/pattern/texttimer/text_timer_model_ng.h"
 #include "ffi_remote_data.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT NativeTextTimerController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeTextTimerController, OHOS::FFI::FFIData)
+class ACE_EXPORT NativeTextTimerController : public Keels::FFI::FFIData {
+    DECL_TYPE(NativeTextTimerController, Keels::FFI::FFIData)
 public:
     NativeTextTimerController();
 
@@ -42,7 +42,7 @@ public:
 private:
     RefPtr<TextTimerController> controller_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 using VectorNativeTextTimerShadow = void*;
 using VectorStringPtr = void*;

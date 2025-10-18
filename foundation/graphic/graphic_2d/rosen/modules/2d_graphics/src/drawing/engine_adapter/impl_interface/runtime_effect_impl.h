@@ -25,7 +25,7 @@
 #include "utils/data.h"
 #include "utils/matrix.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class RuntimeEffectOptions;
@@ -43,5 +43,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

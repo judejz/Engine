@@ -38,7 +38,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /**
  * @tc.name: FocusHubTestNg0109
  * @tc.desc: Test the function IsNestingFocusGroup.
@@ -1529,4 +1529,4 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNgtest022, TestSize.Level1)
     EXPECT_TRUE(parentFocusHub->AcceptFocusOfPriorityChild());
     parentFocusHub->SetLastWeakFocusToPreviousInFocusView();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

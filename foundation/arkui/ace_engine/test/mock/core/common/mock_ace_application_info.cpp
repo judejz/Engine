@@ -15,7 +15,7 @@
 
 #include "core/common/ace_application_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockAceApplicationInfo : public AceApplicationInfo {
     void SetLocale(const std::string& language, const std::string& countryOrRegion, const std::string& script,
         const std::string& keywordsAndValues) override
@@ -81,4 +81,4 @@ AceApplicationInfo& AceApplicationInfo::GetInstance()
 {
     return MockAceApplicationInfo::GetInstance();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

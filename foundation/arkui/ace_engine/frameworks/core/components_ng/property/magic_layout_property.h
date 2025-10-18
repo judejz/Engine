@@ -25,7 +25,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct MagicItemProperty {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(LayoutWeight, float);
     ACE_DEFINE_PROPERTY_GROUP_ITEM(AspectRatio, float);
@@ -58,6 +58,6 @@ struct MagicItemProperty {
         propAspectRatio.reset();
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PROPERTIES_MAGIC_LAYOUT_PROPERTIES_H

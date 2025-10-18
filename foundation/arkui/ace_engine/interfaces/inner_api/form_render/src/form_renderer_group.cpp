@@ -19,23 +19,23 @@
 #include "form_renderer.h"
 #include "form_renderer_hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 namespace {
 constexpr char FORM_RENDERER_COMP_ID[] = "ohos.extra.param.key.form_comp_id";
 constexpr char FORM_RENDER_STATE[] = "ohos.extra.param.key.form_render_state";
 } // namespace
 std::shared_ptr<FormRendererGroup> FormRendererGroup::Create(
-    const std::shared_ptr<OHOS::AbilityRuntime::Context> context,
-    const std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime,
-    std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler)
+    const std::shared_ptr<Keels::AbilityRuntime::Context> context,
+    const std::shared_ptr<Keels::AbilityRuntime::Runtime> runtime,
+    std::weak_ptr<Keels::AppExecFwk::EventHandler> eventHandler)
 {
     return std::make_shared<FormRendererGroup>(context, runtime, eventHandler);
 }
 
-FormRendererGroup::FormRendererGroup(const std::shared_ptr<OHOS::AbilityRuntime::Context> context,
-    const std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime,
-    std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler)
+FormRendererGroup::FormRendererGroup(const std::shared_ptr<Keels::AbilityRuntime::Context> context,
+    const std::shared_ptr<Keels::AbilityRuntime::Runtime> runtime,
+    std::weak_ptr<Keels::AppExecFwk::EventHandler> eventHandler)
     : context_(context), runtime_(runtime), eventHandler_(eventHandler)
 {}
 
@@ -44,7 +44,7 @@ FormRendererGroup::~FormRendererGroup()
     DeleteForm();
 }
 
-void FormRendererGroup::AddForm(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
+void FormRendererGroup::AddForm(const Keels::AAFwk::Want& want, const Keels::AppExecFwk::FormJsInfo& formJsInfo)
 {
     auto compId = want.GetStringParam(FORM_RENDERER_COMP_ID);
     currentCompId_ = compId;
@@ -76,7 +76,7 @@ void FormRendererGroup::PreInitAddForm(const FormRequest& formRequest)
         return;
     }
     auto compId = formRequest.compId;
-    OHOS::AAFwk::Want want = formRequest.want;
+    Keels::AAFwk::Want want = formRequest.want;
     AppExecFwk::FormJsInfo formJsInfo = formRequest.formJsInfo;
     if (formRenderer_ != nullptr) {
         HILOG_WARN("no need to pre init");
@@ -116,7 +116,7 @@ void FormRendererGroup::InnerAddForm(const FormRequest& formRequest)
 {
     HILOG_DEBUG("InnerAddForm called");
     auto compId = formRequest.compId;
-    OHOS::AAFwk::Want want = formRequest.want;
+    Keels::AAFwk::Want want = formRequest.want;
     AppExecFwk::FormJsInfo formJsInfo = formRequest.formJsInfo;
     if (formRenderer_ == nullptr || initState_ == FormRendererInitState::UNINITIALIZED) {
         formRenderer_ = std::make_shared<FormRenderer>(context_, runtime_, eventHandler_);
@@ -160,7 +160,7 @@ void FormRendererGroup::ReloadForm(const AppExecFwk::FormJsInfo& formJsInfo)
     }
 }
 
-void FormRendererGroup::UpdateForm(const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
+void FormRendererGroup::UpdateForm(const Keels::AppExecFwk::FormJsInfo& formJsInfo)
 {
     HILOG_INFO("UpdateForm formId %{public}s.", std::to_string(formJsInfo.formId).c_str());
     if (formRenderer_ == nullptr) {
@@ -232,7 +232,7 @@ void FormRendererGroup::DeleteForm()
     formRequests_.clear();
 }
 
-void FormRendererGroup::UpdateConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config)
+void FormRendererGroup::UpdateConfiguration(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config)
 {
     if (!config) {
         HILOG_ERROR("UpdateConfiguration config is null");
@@ -277,4 +277,4 @@ void FormRendererGroup::RecoverRenderer(const std::vector<FormRequest>& formRequ
     PreInitAddForm(currentComp);
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

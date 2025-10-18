@@ -20,7 +20,7 @@
 #include "base_def.h"
 #include "refbase.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 INTERFACEID(IInterface)
 INTERFACE_ID(00000000 - 0000 - 0000 - 0000 - 000000000001)
@@ -196,5 +196,5 @@ INTERFACE(IPacMap, f92066fd - fd0c - 401b - a3f6 - 626da3bac9d5)
     virtual bool FromString(const std::string& str) = 0;
 };
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_BASE_BASE_IINTERFACES_H

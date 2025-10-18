@@ -17,7 +17,7 @@
 
 #include "core/common/task_runner_adapter_factory.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 ThreadContainer::ThreadContainer(std::string namePrefix, uint64_t mask)
 {
     if (mask & ThreadType::Platform) {
@@ -36,4 +36,4 @@ ThreadContainer::ThreadContainer(std::string namePrefix, uint64_t mask)
         ioThread = TaskRunnerAdapterFactory::Create(false, namePrefix + ".io");
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

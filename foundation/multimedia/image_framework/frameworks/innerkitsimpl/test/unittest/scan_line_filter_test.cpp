@@ -27,8 +27,8 @@
 #include "scan_line_filter.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 class ScanLineFilterTest : public testing::Test {
 public:
@@ -159,4 +159,4 @@ HWTEST_F(ScanLineFilterTest, FilterLineTest002, TestSize.Level3)
     GTEST_LOG_(INFO) << "ScanLineFilterTest: FilterLineTest002 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

@@ -20,7 +20,7 @@
 
 #include "core/common/window_ng/window_extension_connection_adapter_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT WindowExtensionConnectionAdapterOhosNG : public WindowExtensionConnectionAdapterNG {
     DECLARE_ACE_TYPE(WindowExtensionConnectionAdapterOhosNG, WindowExtensionConnectionAdapterNG);
 
@@ -34,6 +34,6 @@ public:
 private:
     std::unique_ptr<Rosen::WindowExtensionConnection> windowExtension_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_WINDOW_CONNECTION_WINDOW_EXTENSION_CONNECTION_OHOS_NG_H

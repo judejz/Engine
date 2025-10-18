@@ -25,7 +25,7 @@
 using namespace std;
 using std::chrono::system_clock;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 class BenchmarkSafeMap : public benchmark::Fixture {
@@ -613,6 +613,6 @@ BENCHMARK_F(BenchmarkSafeMap, testUtilsConcurrentWriteAndFindAndSet001)(benchmar
     }
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

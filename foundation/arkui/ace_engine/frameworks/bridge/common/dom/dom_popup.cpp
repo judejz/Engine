@@ -26,7 +26,7 @@
 #include "core/components/theme/theme_manager.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr uint32_t MASK_COLOR_ALPHA = 0x4c000000; // UX standand, 30% opacity
@@ -238,4 +238,4 @@ RefPtr<Component> DOMPopup::CompositeSpecializedComponent(const std::vector<RefP
     return box;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

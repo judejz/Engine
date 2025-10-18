@@ -22,7 +22,7 @@
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class MyPixelMap {
 public:
@@ -43,5 +43,5 @@ private:
     napi_env env_ = nullptr;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif /* PIXEL_MAP_NAPI_TEST_H */

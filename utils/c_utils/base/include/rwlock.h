@@ -27,7 +27,7 @@
 
 #include "nocopyable.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 
 /**
@@ -170,6 +170,6 @@ private:
 };
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels
 #endif
 

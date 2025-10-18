@@ -19,7 +19,7 @@
 #include "surface.h"
 #include "interface_render_backend.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class CanvasContext {
 public:
@@ -39,5 +39,5 @@ private:
     std::unique_ptr<IRenderBackend> renderBackend_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

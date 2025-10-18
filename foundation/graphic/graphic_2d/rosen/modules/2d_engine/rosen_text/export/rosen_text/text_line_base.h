@@ -20,7 +20,7 @@
 #include "typography_types.h"
 #include "run.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class TextLineBase {
 public:
@@ -35,6 +35,6 @@ public:
     virtual void Paint(Drawing::Canvas* canvas, double x, double y) = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_EXPORT_ROSEN_TEXT_TEXT_LINE_BASE_H

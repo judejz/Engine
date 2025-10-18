@@ -18,7 +18,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr size_t DEFAULT_CHILD_COUNT = 4;
 constexpr float GRID_WIDTH = 480.0f;
@@ -161,7 +161,7 @@ HWTEST_F(GestureEventHubTestNg, HandleOnDragUpdate001, TestSize.Level1)
      *            case: dragDropInfo.customNode is not null
      */
     RefPtr<UINode> customNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    auto onDragStart = [&customNode](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&) {
+    auto onDragStart = [&customNode](const RefPtr<Keels::Ace::DragEvent>&, const std::string&) {
         DragDropInfo dragDropInfo;
         dragDropInfo.customNode = customNode;
         return dragDropInfo;
@@ -183,7 +183,7 @@ HWTEST_F(GestureEventHubTestNg, HandleOnDragUpdate001, TestSize.Level1)
      *               onDrop has been called, msg1 = CHECK_TAG_1
      */
     std::string msg1;
-    auto onDrop = [&msg1](const RefPtr<OHOS::Ace::DragEvent>& /* dragEvent */, const std::string& /* param */) {
+    auto onDrop = [&msg1](const RefPtr<Keels::Ace::DragEvent>& /* dragEvent */, const std::string& /* param */) {
         msg1 = CHECK_TAG_1;
     };
     eventHub->SetOnDrop(std::move(onDrop));
@@ -220,7 +220,7 @@ HWTEST_F(GestureEventHubTestNg, HandleOnDragUpdate002, TestSize.Level1)
     auto gestureEventHub = AceType::MakeRefPtr<GestureEventHub>(eventHub);
     ASSERT_NE(gestureEventHub, nullptr);
 
-    auto onDragStart = [&customNode](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&) {
+    auto onDragStart = [&customNode](const RefPtr<Keels::Ace::DragEvent>&, const std::string&) {
         DragDropInfo dragDropInfo;
         dragDropInfo.customNode = customNode;
         return dragDropInfo;
@@ -267,7 +267,7 @@ HWTEST_F(GestureEventHubTestNg, HandleOnDragUpdate003, TestSize.Level1)
     pipline->AddOnAreaChangeNode(frameNode->GetId());
 
     RefPtr<UINode> customNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
-    auto onDragStart = [&customNode](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&) {
+    auto onDragStart = [&customNode](const RefPtr<Keels::Ace::DragEvent>&, const std::string&) {
         void* voidPtr = static_cast<void*>(new char[0]);
         RefPtr<PixelMap> pixelMap = PixelMap::CreatePixelMap(voidPtr);
         DragDropInfo dragDropInfo;
@@ -417,7 +417,7 @@ HWTEST_F(GestureEventHubTestNg, GetDragDropInfo001, TestSize.Level1)
     /**
      * @tc.steps: step2. set defaultOnDragStart for eventHub
      */
-    auto defaultOnDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& dragEvent, const std::string& /* param */) {
+    auto defaultOnDragStart = [](const RefPtr<Keels::Ace::DragEvent>& dragEvent, const std::string& /* param */) {
         DragDropInfo dragDropInfo;
         auto unifiedData = AceType::MakeRefPtr<MockUnifiedData>();
         dragEvent->SetData(unifiedData);
@@ -435,7 +435,7 @@ HWTEST_F(GestureEventHubTestNg, GetDragDropInfo001, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     GestureEvent info;
     DragDropInfo dragPreviewInfo;
-    RefPtr<OHOS::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    RefPtr<Keels::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     gestureEventHub->InitDragDropEvent();
     ASSERT_NE(gestureEventHub->dragEventActuator_, nullptr);
     auto dragDropInfo = gestureEventHub->GetDragDropInfo(info, frameNode, dragPreviewInfo, dragEvent);
@@ -455,7 +455,7 @@ HWTEST_F(GestureEventHubTestNg, GetDragDropInfo001, TestSize.Level1)
     /**
      * @tc.steps: step5. set onDragStart for eventHub
      */
-    auto onDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& dragEvent, const std::string& /* param */) {
+    auto onDragStart = [](const RefPtr<Keels::Ace::DragEvent>& dragEvent, const std::string& /* param */) {
         DragDropInfo dragDropInfo;
         auto unifiedData = AceType::MakeRefPtr<MockUnifiedData>();
         dragEvent->SetData(unifiedData);
@@ -495,7 +495,7 @@ HWTEST_F(GestureEventHubTestNg, GetDragDropInfo002, TestSize.Level1)
     /**
      * @tc.steps: step2. set onDragStart for eventHub
      */
-    auto onDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& dragEvent, const std::string& /* param */) {
+    auto onDragStart = [](const RefPtr<Keels::Ace::DragEvent>& dragEvent, const std::string& /* param */) {
         DragDropInfo dragDropInfo;
         auto unifiedData = AceType::MakeRefPtr<MockUnifiedData>();
         dragEvent->SetData(unifiedData);
@@ -525,7 +525,7 @@ HWTEST_F(GestureEventHubTestNg, GetDragDropInfo002, TestSize.Level1)
      */
     GestureEvent info;
     DragDropInfo dragPreviewInfo;
-    RefPtr<OHOS::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    RefPtr<Keels::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     gestureEventHub->InitDragDropEvent();
     ASSERT_NE(gestureEventHub->dragEventActuator_, nullptr);
     auto dragDropInfo = gestureEventHub->GetDragDropInfo(info, frameNode, dragPreviewInfo, dragEvent);
@@ -555,8 +555,8 @@ HWTEST_F(GestureEventHubTestNg, GetUnifiedData001, TestSize.Level1)
      * @tc.steps: step2. set OnDragStart for eventHub
      *            case: user not set onDragStart callback function
      */
-    RefPtr<OHOS::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
-    auto defaultOnDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& dragEvent, const std::string& /* param */) {
+    RefPtr<Keels::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
+    auto defaultOnDragStart = [](const RefPtr<Keels::Ace::DragEvent>& dragEvent, const std::string& /* param */) {
         DragDropInfo dragDropInfo;
         auto unifiedData = AceType::MakeRefPtr<MockUnifiedData>();
         dragEvent->SetData(unifiedData);
@@ -609,8 +609,8 @@ HWTEST_F(GestureEventHubTestNg, GetUnifiedData002, TestSize.Level1)
      * @tc.steps: step2. set OnDragStart for eventHub
      *            case: set user set onDragStart and defaultOnDragStart
      */
-    RefPtr<OHOS::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
-    auto defaultOnDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& dragEvent, const std::string& /* param */) {
+    RefPtr<Keels::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
+    auto defaultOnDragStart = [](const RefPtr<Keels::Ace::DragEvent>& dragEvent, const std::string& /* param */) {
         DragDropInfo dragDropInfo;
         auto unifiedData = AceType::MakeRefPtr<MockUnifiedData>();
         dragEvent->SetData(unifiedData);
@@ -1775,7 +1775,7 @@ HWTEST_F(GestureEventHubTestNg, GetDragCallback001, TestSize.Level1)
      * @tc.expected: fire function success.
      */
     int32_t callbackInfo = 0;
-    eventHub->SetOnDragEnd([&callbackInfo](const RefPtr<OHOS::Ace::DragEvent>& /*dragEvent*/) { callbackInfo = 1; });
+    eventHub->SetOnDragEnd([&callbackInfo](const RefPtr<Keels::Ace::DragEvent>& /*dragEvent*/) { callbackInfo = 1; });
     auto dragCallback = gestureEventHub->GetDragCallback(context, eventHub);
     ASSERT_NE(dragCallback, nullptr);
     EXPECT_CALL(*mock, UnRegisterCoordinationListener()).Times(1).WillOnce(Return(50));
@@ -1997,9 +1997,9 @@ HWTEST_F(GestureEventHubTestNg, FireCustomerOnDragEnd001, TestSize.Level1)
      * @tc.expected: eventHub fire dragEnd callback.
      */
     int callbackInfo = 0;
-    eventHub->SetOnDragEnd([&callbackInfo](const RefPtr<OHOS::Ace::DragEvent>& /* dragEvent */) { callbackInfo = 1; });
+    eventHub->SetOnDragEnd([&callbackInfo](const RefPtr<Keels::Ace::DragEvent>& /* dragEvent */) { callbackInfo = 1; });
     auto context = PipelineContext::GetCurrentContext();
     gestureEventHub->FireCustomerOnDragEnd(context, eventHub);
     EXPECT_EQ(callbackInfo, 1);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

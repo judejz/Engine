@@ -15,7 +15,7 @@
 
 #include "base/view_data/view_data_wrap.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<PageNodeInfoWrap> PageNodeInfoWrap::CreatePageNodeInfoWrap()
 {
     return nullptr;
@@ -30,4 +30,4 @@ RefPtr<ViewDataWrap> ViewDataWrap::CreateViewDataWrap(const AbilityBase::ViewDat
 {
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

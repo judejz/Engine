@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/rating/rating_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class RatingModelImpl : public RatingModel {
 public:
@@ -36,6 +36,6 @@ public:
     void SetOnChange(ChangeEvent&& onChange) override;
     void SetOnChangeEvent(ChangeEvent&& onChangeEvent) override {};
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_RATING_MODEL_IMPL_H

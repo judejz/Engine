@@ -20,7 +20,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/shape_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void EllipsePainter::DrawEllipse(RSCanvas& canvas, const RectF& rect, const ShapePaintProperty& shapePaintProperty)
 {
     RSPen pen;
@@ -36,4 +36,4 @@ void EllipsePainter::DrawEllipse(RSCanvas& canvas, const RectF& rect, const Shap
     canvas.DetachPen();
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

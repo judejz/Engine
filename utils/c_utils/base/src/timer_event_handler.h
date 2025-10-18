@@ -20,7 +20,7 @@
 #include <cstdint>
 #include "event_handler.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 constexpr int INVALID_TIMER_FD = -1;
 
@@ -55,5 +55,5 @@ private:
 };
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels
 #endif

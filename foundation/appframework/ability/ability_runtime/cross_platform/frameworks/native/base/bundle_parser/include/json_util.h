@@ -23,7 +23,7 @@
 #include "hilog.h"
 #include "json_serializer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 enum class JsonType {
     NULLABLE,
@@ -190,5 +190,5 @@ bool ParseInfoFromJsonStr(const char* data, T& t)
     return true;
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_INTERFACES_INNERKITS_APPEXECFWK_BASE_INCLUDE_JSON_UTIL_H

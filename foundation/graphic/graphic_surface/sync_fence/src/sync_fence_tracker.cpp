@@ -37,8 +37,8 @@
 #include <unistd.h>
 #endif
 
-namespace OHOS {
-using namespace OHOS::HiviewDFX;
+namespace Keels {
+using namespace Keels::HiviewDFX;
 namespace {
 #undef LOG_DOMAIN
 #define LOG_DOMAIN 0xD001400
@@ -109,8 +109,8 @@ void QosApply(unsigned int level)
 SyncFenceTracker::SyncFenceTracker(const std::string threadName)
     : threadName_(threadName), fencesQueued_(0), fencesSignaled_(0)
 {
-    runner_ = OHOS::AppExecFwk::EventRunner::Create(threadName_);
-    handler_ = std::make_shared<OHOS::AppExecFwk::EventHandler>(runner_);
+    runner_ = Keels::AppExecFwk::EventRunner::Create(threadName_);
+    handler_ = std::make_shared<Keels::AppExecFwk::EventHandler>(runner_);
 
 #ifdef FENCE_SCHED_ENABLE
     if (handler_) {
@@ -121,7 +121,7 @@ SyncFenceTracker::SyncFenceTracker(const std::string threadName)
         isGpuFence_ = true;
     }
     if (isGpuFence_) {
-        isGpuEnable_ = OHOS::system::GetBoolParameter("persist.deadline.gpu_enable", false);
+        isGpuEnable_ = Keels::system::GetBoolParameter("persist.deadline.gpu_enable", false);
     }
 }
 
@@ -206,8 +206,8 @@ void SyncFenceTracker::ReportEventGpuSubhealth(int32_t duration)
             RS_TRACE_NAME_FMT("report GPU_SUBHEALTH_MONITORING");
             auto reportName = "GPU_SUBHEALTH_MONITORING";
             HILOG_DEBUG(LOG_CORE, "report GPU_SUBHEALTH_MONITORING. duration : %{public}" PRId32, duration);
-            HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
-                OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, "WAIT_ACQUIRE_FENCE_TIME", duration, "FRAME_RATE",
+            HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
+                Keels::HiviewDFX::HiSysEvent::EventType::STATISTIC, "WAIT_ACQUIRE_FENCE_TIME", duration, "FRAME_RATE",
                 GetFrameRate());
         });
     }
@@ -271,4 +271,4 @@ void SyncFenceTracker::SetContainerNodeNum(int containerNodeNum)
         processedNodeNum_ += containerNodeNum;
     }
 }
-} // namespace OHOS
+} // namespace Keels

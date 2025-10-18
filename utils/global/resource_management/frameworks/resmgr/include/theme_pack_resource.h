@@ -26,7 +26,7 @@
 #include <tuple>
 #include "cJSON.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 struct ThemeKey {
@@ -174,5 +174,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

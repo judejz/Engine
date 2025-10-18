@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSPropertyTraceTest : public testing::Test {
 public:
@@ -205,4 +205,4 @@ HWTEST_F(RSPropertyTraceTest, ClearNodeAndPropertyInfo001, TestSize.Level1)
     RSPropertyTrace::GetInstance().ClearNodeAndPropertyInfo();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

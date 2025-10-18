@@ -17,7 +17,7 @@
 
 #include <sstream>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void FontFeatures::SetFeature(std::string tag, int value)
 {
@@ -168,4 +168,4 @@ bool TextStyle::MatchOneAttribute(StyleType styleType, const TextStyle& rhs) con
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

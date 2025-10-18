@@ -17,7 +17,7 @@
 
 #include "static_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void DrawingHMSymbol::PathOutlineDecompose(const Path& path, std::vector<Path>& paths)
@@ -32,4 +32,4 @@ void DrawingHMSymbol::MultilayerPath(
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

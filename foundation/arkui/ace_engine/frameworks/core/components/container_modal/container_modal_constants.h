@@ -19,7 +19,7 @@
 #include "core/components/common/properties/color.h"
 #include "frameworks/base/geometry/dimension.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const Dimension CONTAINER_INNER_RADIUS = 14.0_vp;
 const Dimension CONTAINER_OUTER_RADIUS = 16.0_vp;
@@ -45,6 +45,6 @@ const Color TITLE_BUTTON_BACKGROUND_COLOR_LOST_FOCUS = Color(0x0a000000);
 const Color TITLE_BUTTON_CLICKED_COLOR = Color(0x33000000);
 const std::string CONTAINER_MODAL_STACK_ID = "ContainerModalStack";
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CONTAINER_MODAL_CONSTANTS_H

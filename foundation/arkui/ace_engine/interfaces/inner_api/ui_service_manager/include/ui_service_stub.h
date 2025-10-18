@@ -26,7 +26,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class ACE_FORCE_EXPORT UIServiceStub : public IRemoteStub<IUIService> {
 public:
@@ -59,5 +59,5 @@ private:
     RemoteDiedHandler handler_;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_AAFWK_UI_SERVICE_STUB_H

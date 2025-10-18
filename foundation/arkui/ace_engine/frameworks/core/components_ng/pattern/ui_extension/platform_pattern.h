@@ -43,21 +43,21 @@
 #define PLATFORM_LOGF(fmt, ...) \
     TAG_LOGF(tag_, "[@%{public}d][ID: %{public}d] " fmt, __LINE__, platformId_, ##__VA_ARGS__)
 
-namespace OHOS::MMI {
+namespace Keels::MMI {
 class KeyEvent;
 class PointerEvent;
-} // namespace OHOS::MMI
+} // namespace Keels::MMI
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ModalUIExtensionProxy;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class AvoidArea;
 class RSTransaction;
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class UIExtensionProxy;
 class PlatformPattern : public Pattern {
     DECLARE_ACE_TYPE(PlatformPattern, Pattern);
@@ -115,5 +115,5 @@ protected:
     std::function<void(int32_t code, const std::string& name, const std::string& message)> onErrorCallback_;
     ACE_DISALLOW_COPY_AND_MOVE(PlatformPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_PLATFORM_PATTERN_H

@@ -22,7 +22,7 @@
 
 struct NativeSurfaceCallback;
 
-namespace OHOS {
+namespace Keels {
 
 enum class SurfaceDelegateError : int32_t {
     SURFACE_DELEGATE_ERROR_DEFAULT = -1,
@@ -165,5 +165,5 @@ private:
 
     int windowId_ = 0;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // INTERFACES_INNERKITS_SURFACE_SURFACE_DELEGATE_H

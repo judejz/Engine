@@ -25,7 +25,7 @@
 #include "typeface.h"
 #include "variant_font_style_set.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class FontCollection {
@@ -83,6 +83,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_FONT_COLLECTION_H

@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRegionTest : public testing::Test {
 public:
     static constexpr HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0XD001400, "RSRegionTest" };
@@ -93,4 +93,4 @@ HWTEST_F(RSRegionTest, OperatorAnd, Function | SmallTest | Level2)
     EXPECT_EQ(resAnd.GetSize(), 1);
     EXPECT_EQ(resAnd.GetBound(), res);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

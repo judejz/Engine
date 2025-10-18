@@ -20,7 +20,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const char PLAYER_PARAM_WIDTH[] = "width";
 const char PLAYER_PARAM_HEIGHT[] = "height";
@@ -634,4 +634,4 @@ void Player::Release(const std::function<void(bool)>& onRelease)
 
     isInit_ = false;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

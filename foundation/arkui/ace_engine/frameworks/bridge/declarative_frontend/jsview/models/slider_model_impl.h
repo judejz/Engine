@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/slider/slider_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT SliderModelImpl : public SliderModel {
 public:
@@ -63,6 +63,6 @@ public:
     void ResetValidSlideRange() override {};
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_SLIDER_MODEL_IMPL_H

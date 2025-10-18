@@ -16,7 +16,7 @@
 #include "core/components/common/layout/screen_system_manager.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr Dimension MAX_SCREEN_WIDTH_SM = 320.0_vp;
 constexpr Dimension MAX_SCREEN_WIDTH_MD = 600.0_vp;
@@ -59,4 +59,4 @@ ScreenSizeType ScreenSystemManager::GetSize(double width) const
     }
     return size;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -18,7 +18,7 @@
 #include "impl_interface/typeface_impl.h"
 #include "static_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Typeface::Typeface(std::shared_ptr<TypefaceImpl> typefaceImpl) noexcept : typefaceImpl_(typefaceImpl) {}
@@ -167,4 +167,4 @@ void Typeface::SetHash(uint32_t hash)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

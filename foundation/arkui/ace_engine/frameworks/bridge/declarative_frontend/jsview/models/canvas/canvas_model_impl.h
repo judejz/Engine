@@ -18,11 +18,11 @@
 
 #include "core/components_ng/pattern/canvas/canvas_model.h"
 
-namespace OHOS::Ace::Framework {
-class CanvasModelImpl : public OHOS::Ace::CanvasModel {
+namespace Keels::Ace::Framework {
+class CanvasModelImpl : public Keels::Ace::CanvasModel {
 public:
     RefPtr<AceType> Create() override;
     void SetOnReady(std::function<void(uint32_t)>&& onReady) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_CANVAS_MODEL_IMPL_H

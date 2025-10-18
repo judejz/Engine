@@ -27,7 +27,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void RichTextModelNG::Create(const std::string& webData)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -78,4 +78,4 @@ void RichTextModelNG::SetOnPageFinish(std::function<void(const BaseEventInfo*)>&
     CHECK_NULL_VOID(webEventHub);
     webEventHub->SetOnPageFinishedEvent(std::move(onPageFinishEvent));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

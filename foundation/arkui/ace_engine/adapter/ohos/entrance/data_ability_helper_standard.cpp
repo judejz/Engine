@@ -25,11 +25,11 @@
 #include "base/utils/string_utils.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const std::string MEDIA_SERVER_HEAD = "datashare:///media";
 
-DataAbilityHelperStandard::DataAbilityHelperStandard(const std::shared_ptr<OHOS::AppExecFwk::Context>& context,
-    const std::shared_ptr<OHOS::AbilityRuntime::Context>& runtimeContext, bool useStageModel)
+DataAbilityHelperStandard::DataAbilityHelperStandard(const std::shared_ptr<Keels::AppExecFwk::Context>& context,
+    const std::shared_ptr<Keels::AbilityRuntime::Context>& runtimeContext, bool useStageModel)
     : useStageModel_(useStageModel)
 {
     if (useStageModel) {
@@ -85,7 +85,7 @@ int32_t DataAbilityHelperStandard::OpenFile(const std::string& uriStr, const std
 
 int32_t DataAbilityHelperStandard::OpenFileWithDataAbility(const std::string& uriStr, const std::string& mode)
 {
-    std::shared_ptr<OHOS::Uri> uri = std::make_shared<Uri>(uriStr);
+    std::shared_ptr<Keels::Uri> uri = std::make_shared<Uri>(uriStr);
     if (!dataAbilityHelper_) {
         if (useStageModel_) {
             dataAbilityHelper_ = AppExecFwk::DataAbilityHelper::Creator(runtimeContext_.lock(), uri, false);
@@ -119,4 +119,4 @@ int32_t DataAbilityHelperStandard::ReadMovingPhotoVideo(const std::string& uri)
 #endif
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -19,7 +19,7 @@
 #include <cstdint>
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 using InitFunc = void (*)();
@@ -53,6 +53,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // UTILS_INCLUDE_FRAME_SCHED_H

@@ -33,7 +33,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string VALUE_LITTLE_A = "a";
 const std::string VALUE_LITTLE_C = "c";
@@ -715,4 +715,4 @@ HWTEST_F(ShortCutsLittleTestNg, ShortCutsLittleTest024, TestSize.Level1)
     EXPECT_EQ(eventManager->keyboardShortcutNode_.size(), 1);
     keys.clear();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

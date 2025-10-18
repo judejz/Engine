@@ -19,7 +19,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 std::map<int32_t, std::map<std::string, std::shared_ptr<BridgeReceiver>>> BridgeManager::bridgeList_;
 std::mutex BridgeManager::bridgeLock_;
 
@@ -203,4 +203,4 @@ int32_t BridgeManager::GetCurrentInstanceId()
 {
     return BridgeJni::GetCurrentInstanceId();
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

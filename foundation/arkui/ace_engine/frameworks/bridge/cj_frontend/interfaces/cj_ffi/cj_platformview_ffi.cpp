@@ -20,7 +20,7 @@
 #include "core/components/common/properties/edge.h"
 #include "core/components_ng/pattern/platformview/platformview_model_ng.h"
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 extern "C" {
 void FfiOHOSAceFrameworkPlatformViewCreate(const char* id)

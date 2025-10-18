@@ -33,7 +33,7 @@
 #include "core/image/apng/apng_image_object.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::string ImageObject::GenerateCacheKey(const ImageSourceInfo& srcInfo, Size targetImageSize)
 {
@@ -314,4 +314,4 @@ bool StaticImageObject::CancelBackgroundTasks()
     return uploadForPaintTask_ ? uploadForPaintTask_.Cancel(false) : false;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -31,7 +31,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension WIDTH = 500.0_vp;
 constexpr Dimension HEIGHT = 500.0_vp;
@@ -1172,4 +1172,4 @@ HWTEST_F(LinearSplitTestNg, LinearSplitPatternTest012, TestSize.Level1)
     auto info = GestureEvent();
     linearSplitPattern->HandlePanEnd(info);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

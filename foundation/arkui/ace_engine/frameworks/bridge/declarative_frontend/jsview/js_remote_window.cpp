@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/remote_window/remote_window_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<RemoteWindowModel> RemoteWindowModel::instance_ = nullptr;
 std::mutex RemoteWindowModel::mutex_;
 
@@ -41,9 +41,9 @@ RemoteWindowModel* RemoteWindowModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSRemoteWindow::Create(const JSCallbackInfo& info)
 {
     std::shared_ptr<Rosen::RSNode> rsNode;
@@ -70,4 +70,4 @@ void JSRemoteWindow::JSBind(BindingTarget globalObj)
 
     JSClass<JSRemoteWindow>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

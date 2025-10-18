@@ -23,7 +23,7 @@
 #include "base/memory/memory_monitor.h"
 #include "base/thread/frame_trace_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr size_t MAX_BACKGROUND_THREADS = 4;
@@ -232,4 +232,4 @@ void BackgroundTaskExecutor::TriggerGarbageCollection()
     condition_.notify_all();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -40,7 +40,7 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "vsync_receiver.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HighContrastObserver;
 class RSRenderThread final {
@@ -209,6 +209,6 @@ private:
 
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_RENDER_THREAD_H

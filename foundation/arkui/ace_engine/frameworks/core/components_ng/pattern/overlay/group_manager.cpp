@@ -26,7 +26,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void GroupManager::AddRadioToGroup(const std::string& group, int32_t radioId)
 {
@@ -146,4 +146,4 @@ WeakPtr<GroupManager> GroupManager::GetGroupManager()
     }
     return groupManager;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

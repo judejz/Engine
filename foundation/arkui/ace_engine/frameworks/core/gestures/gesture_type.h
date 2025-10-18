@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_GESTURES_GESTURE_GESTURE_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_GESTURES_GESTURE_GESTURE_H
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class GestureType {
     CLICK = 0,
@@ -31,6 +31,6 @@ enum class GestureType {
     GROUP,
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_GESTURES_GESTURE_GESTURE_H

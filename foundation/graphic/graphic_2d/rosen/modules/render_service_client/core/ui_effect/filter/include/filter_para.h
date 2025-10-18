@@ -18,7 +18,7 @@
 #include <iostream>
 #include <map>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class TileMode : uint32_t {
     CLAMP = 0,
@@ -48,5 +48,5 @@ protected:
     ParaType type_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // UIEFFECT_FILTER_PARA_H

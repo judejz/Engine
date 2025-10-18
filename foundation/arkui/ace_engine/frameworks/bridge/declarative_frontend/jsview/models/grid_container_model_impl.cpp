@@ -20,7 +20,7 @@
 #include "core/components/flex/flex_component.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 thread_local std::vector<RefPtr<GridContainerInfo>> GridContainerModelImpl::gridContainerStack_;
 
@@ -42,4 +42,4 @@ void GridContainerModelImpl::Pop()
     gridContainerStack_.pop_back();
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

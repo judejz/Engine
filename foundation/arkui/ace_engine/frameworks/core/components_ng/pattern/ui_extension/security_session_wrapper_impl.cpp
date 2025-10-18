@@ -38,7 +38,7 @@
 #include "core/components_ng/pattern/window_scene/scene/system_window_scene.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // Defines all error names and messages.
 constexpr char START_FAIL_NAME[] = "start_ability_fail";
@@ -128,8 +128,8 @@ void SecuritySessionWrapperImpl::InitAllCallback()
     auto sessionCallbacks = session_->GetExtensionSessionEventCallback();
     int32_t callSessionId = GetSessionId();
     foregroundCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_, callSessionId](
-                              OHOS::Rosen::WSError errcode) {
-        if (errcode != OHOS::Rosen::WSError::WS_OK) {
+                              Keels::Rosen::WSError errcode) {
+        if (errcode != Keels::Rosen::WSError::WS_OK) {
             taskExecutor->PostTask(
                 [weak, errcode, callSessionId] {
                     auto pattern = weak.Upgrade();
@@ -147,8 +147,8 @@ void SecuritySessionWrapperImpl::InitAllCallback()
         }
     };
     backgroundCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_, callSessionId](
-                              OHOS::Rosen::WSError errcode) {
-        if (errcode != OHOS::Rosen::WSError::WS_OK) {
+                              Keels::Rosen::WSError errcode) {
+        if (errcode != Keels::Rosen::WSError::WS_OK) {
             taskExecutor->PostTask(
                 [weak, errcode, callSessionId] {
                     auto pattern = weak.Upgrade();
@@ -166,8 +166,8 @@ void SecuritySessionWrapperImpl::InitAllCallback()
         }
     };
     destructionCallback_ = [weak = hostPattern_, taskExecutor = taskExecutor_, callSessionId](
-                               OHOS::Rosen::WSError errcode) {
-        if (errcode != OHOS::Rosen::WSError::WS_OK) {
+                               Keels::Rosen::WSError errcode) {
+        if (errcode != Keels::Rosen::WSError::WS_OK) {
             taskExecutor->PostTask(
                 [weak, errcode, callSessionId] {
                     auto pattern = weak.Upgrade();
@@ -364,12 +364,12 @@ bool SecuritySessionWrapperImpl::NotifyBackPressedSync()
     return isConsumed;
 }
 
-bool SecuritySessionWrapperImpl::NotifyPointerEventSync(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
+bool SecuritySessionWrapperImpl::NotifyPointerEventSync(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
     return false;
 }
 
-bool SecuritySessionWrapperImpl::NotifyKeyEventSync(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme)
+bool SecuritySessionWrapperImpl::NotifyKeyEventSync(const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent, bool isPreIme)
 {
     CHECK_NULL_RETURN(session_, false);
     bool isConsumed = false;
@@ -384,14 +384,14 @@ bool SecuritySessionWrapperImpl::NotifyKeyEventSync(const std::shared_ptr<OHOS::
 }
 
 bool SecuritySessionWrapperImpl::NotifyKeyEventAsync(
-    const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme)
+    const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent, bool isPreIme)
 {
     CHECK_NULL_RETURN(session_, false);
     session_->TransferKeyEventAsync(keyEvent, isPreIme);
     return true;
 }
 
-bool SecuritySessionWrapperImpl::NotifyAxisEventSync(const std::shared_ptr<OHOS::MMI::AxisEvent>& axisEvent)
+bool SecuritySessionWrapperImpl::NotifyAxisEventSync(const std::shared_ptr<Keels::MMI::AxisEvent>& axisEvent)
 {
     return false;
 }
@@ -416,17 +416,17 @@ bool SecuritySessionWrapperImpl::NotifyBackPressedAsync()
 {
     return false;
 }
-bool SecuritySessionWrapperImpl::NotifyPointerEventAsync(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
+bool SecuritySessionWrapperImpl::NotifyPointerEventAsync(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
     return false;
 }
 
-bool SecuritySessionWrapperImpl::NotifyKeyEventAsync(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent)
+bool SecuritySessionWrapperImpl::NotifyKeyEventAsync(const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent)
 {
     return false;
 }
 
-bool SecuritySessionWrapperImpl::NotifyAxisEventAsync(const std::shared_ptr<OHOS::MMI::AxisEvent>& axisEvent)
+bool SecuritySessionWrapperImpl::NotifyAxisEventAsync(const std::shared_ptr<Keels::MMI::AxisEvent>& axisEvent)
 {
     return false;
 }
@@ -651,4 +651,4 @@ int32_t SecuritySessionWrapperImpl::SendDataSync(
     }
     return static_cast<int32_t>(transferCode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

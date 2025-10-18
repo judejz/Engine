@@ -28,7 +28,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 constexpr int32_t EGL_CONTEXT_CLIENT_VERSION_NUM = 2;
@@ -360,4 +360,4 @@ HWTEST_F(GpuContextTest, ReleaseByTagTest001, TestSize.Level1)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

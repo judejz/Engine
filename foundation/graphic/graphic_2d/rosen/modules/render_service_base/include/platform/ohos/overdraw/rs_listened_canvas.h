@@ -18,7 +18,7 @@
 
 #include "pipeline/rs_paint_filter_canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSCanvasListener;
 
@@ -71,6 +71,6 @@ private:
     std::shared_ptr<RSCanvasListener> listener_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_OVERDRAW_RS_LISTENED_CANVAS_H

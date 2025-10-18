@@ -61,7 +61,7 @@
 #include "test/mock/base/mock_task_executor.h"
 #include "test/mock/core/common/mock_container.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using namespace testing;
 using namespace testing::ext;
 constexpr float SWIPER_WIDTH = 480.f;
@@ -111,6 +111,6 @@ public:
     RefPtr<FrameNode> leftArrowNode_;
     RefPtr<FrameNode> rightArrowNode_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_SWIPER_SWIPER_TEST_NG_H

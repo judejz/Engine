@@ -20,8 +20,8 @@
 #include "mock_data_stream.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace ImagePlugin {
 class GifDecoderTest : public testing::Test {
 public:
@@ -284,4 +284,4 @@ HWTEST_F(GifDecoderTest, GetTopLevelImageNum002, TestSize.Level3)
     GTEST_LOG_(INFO) << "GifDecoderTest: GetTopLevelImageNum002 end";
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

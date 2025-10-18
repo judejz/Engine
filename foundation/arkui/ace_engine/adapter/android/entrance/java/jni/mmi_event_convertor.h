@@ -27,7 +27,7 @@
 #include "core/event/touch_event.h"
 #include "pointer_event.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 const std::unordered_map<TouchType, int32_t> TOUCH_TYPE_MAP = {
     { TouchType::CANCEL, MMI::PointerEvent::POINTER_ACTION_CANCEL },
@@ -77,5 +77,5 @@ void UpdateTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent, To
 TouchPoint ConvertTouchPoint(const MMI::PointerEvent::PointerItem& pointerItem);
 void SetPointerEventAction(AceActionData::ActionType actionType, std::shared_ptr<MMI::PointerEvent>& pointerEvent);
 void SetPointerItemPressed(AceActionData::ActionType actionType, MMI::PointerEvent::PointerItem& pointerItem);
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_MMI_EVENT_CONVERTOR_H

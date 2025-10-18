@@ -22,7 +22,7 @@
 #include <sstream>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using byte = uint8_t;
 using URational = std::pair<uint32_t, uint32_t>;
@@ -225,6 +225,6 @@ uint16_t GetUShort(const byte* buf, ByteOrder byteOrder);
  */
 void US2Data(byte* buf, uint16_t value, ByteOrder byteOrder);
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_DATA_BUF_H

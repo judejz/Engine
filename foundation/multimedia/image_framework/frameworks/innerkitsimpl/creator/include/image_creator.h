@@ -31,7 +31,7 @@
 #include "image_receiver.h"
 #include "native_image.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class IBufferProcessor;
 class NativeImage;
@@ -59,10 +59,10 @@ public:
     static int32_t SaveSTP(
         uint32_t* buffer, uint8_t* tempBuffer, uint32_t bufferSize, InitializationOptions initializationOpts);
 
-    int32_t SaveSenderBufferAsImage(OHOS::sptr<OHOS::SurfaceBuffer> buffer, InitializationOptions initializationOpts);
+    int32_t SaveSenderBufferAsImage(Keels::sptr<Keels::SurfaceBuffer> buffer, InitializationOptions initializationOpts);
     int32_t SaveSenderBufferAsImage(InitializationOptions initializationOpts);
-    OHOS::sptr<OHOS::SurfaceBuffer> DequeueImage();
-    void QueueImage(OHOS::sptr<OHOS::SurfaceBuffer>& buffer);
+    Keels::sptr<Keels::SurfaceBuffer> DequeueImage();
+    void QueueImage(Keels::sptr<Keels::SurfaceBuffer>& buffer);
     void RegisterBufferReleaseListener(std::shared_ptr<SurfaceBufferReleaseListener> release)
     {
         surfaceBufferReleaseListener_ = release;
@@ -87,5 +87,5 @@ public:
     void OnBufferAvailable() override;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif

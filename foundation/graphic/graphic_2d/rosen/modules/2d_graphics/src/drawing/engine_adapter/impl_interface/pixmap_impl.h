@@ -20,7 +20,7 @@
 #include "image/image_info.h"
 #include "utils/sampling_options.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class Pixmap;
@@ -41,5 +41,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

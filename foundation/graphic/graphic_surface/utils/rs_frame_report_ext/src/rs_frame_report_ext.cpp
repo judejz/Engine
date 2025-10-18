@@ -19,7 +19,7 @@
 #include <unistd.h>
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace {
 const std::string FRAME_AWARE_SO_PATH = "libframe_ui_intf.z.so";
 
@@ -130,4 +130,4 @@ void RsFrameReportExt::HandleSwapBuffer()
         HILOG_ERROR(LOG_CORE, "RsFrameReportExt:[]load HandleSwapBuffer function failed!");
     }
 }
-} // namespace OHOS
+} // namespace Keels

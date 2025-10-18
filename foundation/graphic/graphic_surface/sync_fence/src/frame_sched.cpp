@@ -21,15 +21,15 @@
 #include <unistd.h>
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
-static constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001404, "FrameSched" };
-#define LOGF(...) (void)OHOS::HiviewDFX::HiLog::Fatal(LOG_LABEL, __VA_ARGS__)
-#define LOGE(...) (void)OHOS::HiviewDFX::HiLog::Error(LOG_LABEL, __VA_ARGS__)
-#define LOGW(...) (void)OHOS::HiviewDFX::HiLog::Warn(LOG_LABEL, __VA_ARGS__)
-#define LOGI(...) (void)OHOS::HiviewDFX::HiLog::Info(LOG_LABEL, __VA_ARGS__)
-#define LOGD(...) (void)OHOS::HiviewDFX::HiLog::Debug(LOG_LABEL, __VA_ARGS__)
+static constexpr Keels::HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001404, "FrameSched" };
+#define LOGF(...) (void)Keels::HiviewDFX::HiLog::Fatal(LOG_LABEL, __VA_ARGS__)
+#define LOGE(...) (void)Keels::HiviewDFX::HiLog::Error(LOG_LABEL, __VA_ARGS__)
+#define LOGW(...) (void)Keels::HiviewDFX::HiLog::Warn(LOG_LABEL, __VA_ARGS__)
+#define LOGI(...) (void)Keels::HiviewDFX::HiLog::Info(LOG_LABEL, __VA_ARGS__)
+#define LOGD(...) (void)Keels::HiviewDFX::HiLog::Debug(LOG_LABEL, __VA_ARGS__)
 
 const std::string FRAME_AWARE_SO_PATH = "libframe_ui_intf.z.so";
 
@@ -139,4 +139,4 @@ void FrameSched::SetFrameParam(int requestId, int load, int schedFrameNum, int v
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

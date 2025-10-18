@@ -19,9 +19,9 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/shape/polygon_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT PolygonModelNG : public OHOS::Ace::PolygonModel {
+class ACE_EXPORT PolygonModelNG : public Keels::Ace::PolygonModel {
 public:
     void Create(bool isPolygon) override;
     void SetPoints(const ShapePoints& points) override;
@@ -29,6 +29,6 @@ public:
     static void SetPoints(FrameNode* frameNode, const ShapePoints& points);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_POLYGON_MODEL_NG_H

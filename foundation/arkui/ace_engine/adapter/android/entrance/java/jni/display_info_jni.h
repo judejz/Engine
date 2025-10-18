@@ -20,7 +20,7 @@
 #include <memory>
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 struct DisplayInfoStruct {
     jobject object;
@@ -53,6 +53,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(DisplayInfoJni);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_DISPLAY_INFO_JNI_H

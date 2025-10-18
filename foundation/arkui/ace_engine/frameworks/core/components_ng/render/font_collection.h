@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT FontCollection : public virtual AceType {
     DECLARE_ACE_TYPE(FontCollection, AceType)
@@ -27,6 +27,6 @@ public:
     static RefPtr<FontCollection> Current();
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_FONT_COLLECTION_H

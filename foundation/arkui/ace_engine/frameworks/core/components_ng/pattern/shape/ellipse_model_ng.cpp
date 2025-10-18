@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/shape/ellipse_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void EllipseModelNG::Create()
 {
@@ -34,5 +34,5 @@ void EllipseModelNG::Create()
     stack->Push(frameNode);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_ELLIPSE_MODEL_NG_CPP

@@ -23,7 +23,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 #include "frameworks/core/components/common/properties/text_style.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSContainerSpan : public JSContainerBase {
 public:
@@ -32,6 +32,6 @@ public:
     static void SetTextBackgroundStyle(const JSCallbackInfo& info);
     static TextBackgroundStyle ParseTextBackgroundStyle(const JSCallbackInfo& info);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_CONTAINER_SPAN_H

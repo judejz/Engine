@@ -70,14 +70,14 @@ int32_t OH_ArkUI_UIInputEvent_GetAction(const ArkUI_UIInputEvent* event)
             if (!touchEvent) {
                 return -1;
             }
-            return OHOS::Ace::NodeModel::ConvertToCTouchActionType(touchEvent->action);
+            return Keels::Ace::NodeModel::ConvertToCTouchActionType(touchEvent->action);
         }
         case C_MOUSE_EVENT_ID: {
             const auto* mouseEvent = reinterpret_cast<ArkUIMouseEvent*>(event->inputEvent);
             if (!mouseEvent) {
                 return -1;
             }
-            return OHOS::Ace::NodeModel::ConvertToCMouseActionType(mouseEvent->action);
+            return Keels::Ace::NodeModel::ConvertToCMouseActionType(mouseEvent->action);
         }
         default:
             break;
@@ -122,14 +122,14 @@ int32_t OH_ArkUI_UIInputEvent_GetToolType(const ArkUI_UIInputEvent* event)
             if (!touchEvent) {
                 return static_cast<int32_t>(UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN);
             }
-            return OHOS::Ace::NodeModel::ConvertToCInputEventToolType(touchEvent->actionTouchPoint.toolType);
+            return Keels::Ace::NodeModel::ConvertToCInputEventToolType(touchEvent->actionTouchPoint.toolType);
         }
         case C_MOUSE_EVENT_ID: {
             const auto* mouseEvent = reinterpret_cast<ArkUIMouseEvent*>(event->inputEvent);
             if (!mouseEvent) {
                 return static_cast<int32_t>(UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN);
             }
-            return OHOS::Ace::NodeModel::ConvertToCInputEventToolType(mouseEvent->actionTouchPoint.toolType);
+            return Keels::Ace::NodeModel::ConvertToCInputEventToolType(mouseEvent->actionTouchPoint.toolType);
         }
         default:
             break;
@@ -151,7 +151,7 @@ int64_t OH_ArkUI_UIInputEvent_GetEventTime(const ArkUI_UIInputEvent* event)
             return touchEvent->timeStamp;
         }
         case TOUCH_EVENT_ID: {
-            const auto* uiEvent = reinterpret_cast<const OHOS::Ace::UIInputEvent*>(event->inputEvent);
+            const auto* uiEvent = reinterpret_cast<const Keels::Ace::UIInputEvent*>(event->inputEvent);
             if (!uiEvent) {
                 LOGE("The parameter of OH_ArkUI_UIInputEvent_GetEventTime is invalid");
                 return 0;
@@ -159,7 +159,7 @@ int64_t OH_ArkUI_UIInputEvent_GetEventTime(const ArkUI_UIInputEvent* event)
             return uiEvent->time.time_since_epoch().count();
         }
         case AXIS_EVENT_ID: {
-            const auto* uiEvent = reinterpret_cast<const OHOS::Ace::UIInputEvent*>(event->inputEvent);
+            const auto* uiEvent = reinterpret_cast<const Keels::Ace::UIInputEvent*>(event->inputEvent);
             if (!uiEvent) {
                 LOGE("The parameter of OH_ArkUI_UIInputEvent_GetEventTime is invalid");
                 return 0;
@@ -245,14 +245,14 @@ float OH_ArkUI_PointerEvent_GetX(const ArkUI_UIInputEvent* event)
             return touchEvent->actionTouchPoint.nodeX;
         }
         case TOUCH_EVENT_ID: {
-            const auto* touchEvent = reinterpret_cast<const OHOS::Ace::TouchEvent*>(event->inputEvent);
+            const auto* touchEvent = reinterpret_cast<const Keels::Ace::TouchEvent*>(event->inputEvent);
             if (touchEvent) {
                 return touchEvent->localX;
             }
             break;
         }
         case AXIS_EVENT_ID: {
-            const auto* axisEvent = reinterpret_cast<const OHOS::Ace::AxisEvent*>(event->inputEvent);
+            const auto* axisEvent = reinterpret_cast<const Keels::Ace::AxisEvent*>(event->inputEvent);
             if (axisEvent) {
                 return axisEvent->localX;
             }
@@ -311,14 +311,14 @@ float OH_ArkUI_PointerEvent_GetY(const ArkUI_UIInputEvent* event)
             return touchEvent->actionTouchPoint.nodeY;
         }
         case TOUCH_EVENT_ID: {
-            const auto* touchEvent = reinterpret_cast<const OHOS::Ace::TouchEvent*>(event->inputEvent);
+            const auto* touchEvent = reinterpret_cast<const Keels::Ace::TouchEvent*>(event->inputEvent);
             if (touchEvent) {
                 return touchEvent->localY;
             }
             break;
         }
         case AXIS_EVENT_ID: {
-            const auto* axisEvent = reinterpret_cast<const OHOS::Ace::AxisEvent*>(event->inputEvent);
+            const auto* axisEvent = reinterpret_cast<const Keels::Ace::AxisEvent*>(event->inputEvent);
             if (axisEvent) {
                 return axisEvent->localY;
             }
@@ -378,14 +378,14 @@ float OH_ArkUI_PointerEvent_GetWindowX(const ArkUI_UIInputEvent* event)
             return touchEvent->actionTouchPoint.windowX;
         }
         case TOUCH_EVENT_ID: {
-            const auto* touchEvent = reinterpret_cast<const OHOS::Ace::TouchEvent*>(event->inputEvent);
+            const auto* touchEvent = reinterpret_cast<const Keels::Ace::TouchEvent*>(event->inputEvent);
             if (touchEvent) {
                 return touchEvent->x;
             }
             break;
         }
         case AXIS_EVENT_ID: {
-            const auto* axisEvent = reinterpret_cast<const OHOS::Ace::AxisEvent*>(event->inputEvent);
+            const auto* axisEvent = reinterpret_cast<const Keels::Ace::AxisEvent*>(event->inputEvent);
             if (axisEvent) {
                 return axisEvent->x;
             }
@@ -445,14 +445,14 @@ float OH_ArkUI_PointerEvent_GetWindowY(const ArkUI_UIInputEvent* event)
             return touchEvent->actionTouchPoint.windowY;
         }
         case TOUCH_EVENT_ID: {
-            const auto* touchEvent = reinterpret_cast<const OHOS::Ace::TouchEvent*>(event->inputEvent);
+            const auto* touchEvent = reinterpret_cast<const Keels::Ace::TouchEvent*>(event->inputEvent);
             if (touchEvent) {
                 return touchEvent->y;
             }
             break;
         }
         case AXIS_EVENT_ID: {
-            const auto* axisEvent = reinterpret_cast<const OHOS::Ace::AxisEvent*>(event->inputEvent);
+            const auto* axisEvent = reinterpret_cast<const Keels::Ace::AxisEvent*>(event->inputEvent);
             if (axisEvent) {
                 return axisEvent->y;
             }
@@ -512,14 +512,14 @@ float OH_ArkUI_PointerEvent_GetDisplayX(const ArkUI_UIInputEvent* event)
             return touchEvent->actionTouchPoint.screenX;
         }
         case TOUCH_EVENT_ID: {
-            const auto* touchEvent = reinterpret_cast<const OHOS::Ace::TouchEvent*>(event->inputEvent);
+            const auto* touchEvent = reinterpret_cast<const Keels::Ace::TouchEvent*>(event->inputEvent);
             if (touchEvent) {
                 return touchEvent->screenX;
             }
             break;
         }
         case AXIS_EVENT_ID: {
-            const auto* axisEvent = reinterpret_cast<const OHOS::Ace::AxisEvent*>(event->inputEvent);
+            const auto* axisEvent = reinterpret_cast<const Keels::Ace::AxisEvent*>(event->inputEvent);
             if (axisEvent) {
                 return axisEvent->screenX;
             }
@@ -579,14 +579,14 @@ float OH_ArkUI_PointerEvent_GetDisplayY(const ArkUI_UIInputEvent* event)
             return touchEvent->actionTouchPoint.screenY;
         }
         case TOUCH_EVENT_ID: {
-            const auto* touchEvent = reinterpret_cast<const OHOS::Ace::TouchEvent*>(event->inputEvent);
+            const auto* touchEvent = reinterpret_cast<const Keels::Ace::TouchEvent*>(event->inputEvent);
             if (touchEvent) {
                 return touchEvent->screenY;
             }
             break;
         }
         case AXIS_EVENT_ID: {
-            const auto* axisEvent = reinterpret_cast<const OHOS::Ace::AxisEvent*>(event->inputEvent);
+            const auto* axisEvent = reinterpret_cast<const Keels::Ace::AxisEvent*>(event->inputEvent);
             if (axisEvent) {
                 return axisEvent->screenY;
             }
@@ -1066,7 +1066,7 @@ double OH_ArkUI_AxisEvent_GetVerticalAxisValue(const ArkUI_UIInputEvent* event)
     }
     switch (event->eventTypeId) {
         case AXIS_EVENT_ID: {
-            const auto* axisEvent = reinterpret_cast<const OHOS::Ace::AxisEvent*>(event->inputEvent);
+            const auto* axisEvent = reinterpret_cast<const Keels::Ace::AxisEvent*>(event->inputEvent);
             if (axisEvent) {
                 return axisEvent->verticalAxis;
             }
@@ -1085,7 +1085,7 @@ double OH_ArkUI_AxisEvent_GetHorizontalAxisValue(const ArkUI_UIInputEvent* event
     }
     switch (event->eventTypeId) {
         case AXIS_EVENT_ID: {
-            const auto* axisEvent = reinterpret_cast<const OHOS::Ace::AxisEvent*>(event->inputEvent);
+            const auto* axisEvent = reinterpret_cast<const Keels::Ace::AxisEvent*>(event->inputEvent);
             if (axisEvent) {
                 return axisEvent->horizontalAxis;
             }
@@ -1104,7 +1104,7 @@ double OH_ArkUI_AxisEvent_GetPinchAxisScaleValue(const ArkUI_UIInputEvent* event
     }
     switch (event->eventTypeId) {
         case AXIS_EVENT_ID: {
-            const auto* axisEvent = reinterpret_cast<const OHOS::Ace::AxisEvent*>(event->inputEvent);
+            const auto* axisEvent = reinterpret_cast<const Keels::Ace::AxisEvent*>(event->inputEvent);
             if (axisEvent) {
                 return axisEvent->pinchAxisScale;
             }
@@ -1119,7 +1119,7 @@ double OH_ArkUI_AxisEvent_GetPinchAxisScaleValue(const ArkUI_UIInputEvent* event
 int32_t OH_ArkUI_PointerEvent_SetInterceptHitTestMode(const ArkUI_UIInputEvent* event, HitTestMode mode)
 {
     if (!event) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
     switch (event->eventTypeId) {
         case C_TOUCH_EVENT_ID: {
@@ -1130,20 +1130,20 @@ int32_t OH_ArkUI_PointerEvent_SetInterceptHitTestMode(const ArkUI_UIInputEvent* 
         case C_MOUSE_EVENT_ID: {
             auto* mouseEvent = reinterpret_cast<ArkUIMouseEvent*>(event->inputEvent);
             if (!mouseEvent) {
-                return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+                return Keels::Ace::ERROR_CODE_PARAM_INVALID;
             }
             return mouseEvent->interceptResult = static_cast<int32_t>(mode);
         }
         default:
-            return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+            return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
 int32_t OH_ArkUI_PointerEvent_SetStopPropagation(const ArkUI_UIInputEvent* event, bool stopPropagation)
 {
     if (!event) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
     switch (event->eventTypeId) {
         case C_TOUCH_EVENT_ID: {
@@ -1152,9 +1152,9 @@ int32_t OH_ArkUI_PointerEvent_SetStopPropagation(const ArkUI_UIInputEvent* event
             break;
         }
         default:
-            return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+            return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
 int32_t OH_ArkUI_MouseEvent_GetMouseButton(const ArkUI_UIInputEvent* event)
@@ -1168,7 +1168,7 @@ int32_t OH_ArkUI_MouseEvent_GetMouseButton(const ArkUI_UIInputEvent* event)
             if (!mouseEvent) {
                 return -1;
             }
-            return OHOS::Ace::NodeModel::ConvertToCMouseEventButtonType(mouseEvent->button);
+            return Keels::Ace::NodeModel::ConvertToCMouseEventButtonType(mouseEvent->button);
         }
         default:
             break;
@@ -1187,7 +1187,7 @@ int32_t OH_ArkUI_MouseEvent_GetMouseAction(const ArkUI_UIInputEvent* event)
             if (!mouseEvent) {
                 return -1;
             }
-            return OHOS::Ace::NodeModel::ConvertToCMouseActionType(mouseEvent->action);
+            return Keels::Ace::NodeModel::ConvertToCMouseActionType(mouseEvent->action);
         }
         default:
             break;

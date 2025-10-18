@@ -15,7 +15,7 @@
 
 #include "adapter/ohos/entrance/timepicker/timepicker_haptic_controller.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string AUDIO_TEST_URI = "/system/etc/arkui/timepicker.ogg";
 const std::string EFFECT_ID_NAME = "haptic.clock.timer";
@@ -218,4 +218,4 @@ size_t TimePickerHapticController::GetCurrentSpeedInMm()
     return std::abs(ConvertPxToMillimeters(velocityInPixels));
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

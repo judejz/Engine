@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/dialog/dialog_pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<AlertDialogModel> AlertDialogModel::instance_ = nullptr;
 std::mutex AlertDialogModel::mutex_;
 AlertDialogModel* AlertDialogModel::GetInstance()
@@ -46,9 +46,9 @@ AlertDialogModel* AlertDialogModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void AlertDialogModelNG::SetParseButtonObj(
     std::function<void()>&& eventFunc, ButtonInfo& buttonInfo, DialogProperties& arg, const std::string& property)
 {
@@ -120,4 +120,4 @@ void AlertDialogModelNG::SetShowDialog(const DialogProperties& arg)
         },
         TaskExecutor::TaskType::UI, "ArkUIDialogShowAlertDialog");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

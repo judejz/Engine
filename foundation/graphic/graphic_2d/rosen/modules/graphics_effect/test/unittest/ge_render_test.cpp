@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace GraphicsEffectEngine {
 
 using namespace Rosen;
@@ -386,4 +386,4 @@ HWTEST_F(GERenderTest, GenerateShaderFilter006, TestSize.Level1)
 }
 
 } // namespace GraphicsEffectEngine
-} // namespace OHOS
+} // namespace Keels

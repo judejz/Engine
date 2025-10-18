@@ -17,7 +17,7 @@
 #include <mutex>
 #include "window_hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 WM_IMPLEMENT_SINGLE_INSTANCE(SingletonContainer)
 
@@ -93,4 +93,4 @@ void* SingletonContainer::DependOn(const std::string& instance, const std::strin
     return GetSingleton(name);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

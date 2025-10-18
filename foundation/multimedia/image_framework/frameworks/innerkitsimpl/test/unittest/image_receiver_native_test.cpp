@@ -21,7 +21,7 @@
 #include "image_receiver.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 static constexpr int32_t IMAGE_TEST_WIDTH = 8192;
@@ -432,4 +432,4 @@ HWTEST_F(ImageReceiverNativeTest, OH_ImageReceiverNative_GetReceivingSurfaceIdTe
     GTEST_LOG_(INFO) << "ImageReceiverNativeTest: OH_ImageReceiverNative_GetReceivingSurfaceIdTest002 end";
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

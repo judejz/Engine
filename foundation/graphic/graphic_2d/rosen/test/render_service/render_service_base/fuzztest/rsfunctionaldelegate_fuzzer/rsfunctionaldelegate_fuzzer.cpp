@@ -26,7 +26,7 @@
 
 #include "delegate/rs_functional_delegate.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 namespace {
@@ -103,14 +103,14 @@ bool DoRepaint(const uint8_t* data, size_t size)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoCreate(data, size);
-    OHOS::Rosen::DoSetRepaintCallback(data, size);
-    OHOS::Rosen::DoRepaint(data, size);
+    Keels::Rosen::DoCreate(data, size);
+    Keels::Rosen::DoSetRepaintCallback(data, size);
+    Keels::Rosen::DoRepaint(data, size);
     return 0;
 }

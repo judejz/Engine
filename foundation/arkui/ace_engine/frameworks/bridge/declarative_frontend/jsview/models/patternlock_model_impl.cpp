@@ -24,7 +24,7 @@
 #include "core/components_v2/pattern_lock/pattern_lock_component.h"
 #include "core/components_v2/pattern_lock/pattern_lock_theme.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 RefPtr<V2::PatternLockController> PatternLockModelImpl::Create()
 {
@@ -136,4 +136,4 @@ void PatternLockModelImpl::SetStrokeWidth(const Dimension& lineWidth)
 void PatternLockModelImpl::SetActiveCircleColor(const Color& activeCircleColor) {};
 void PatternLockModelImpl::SetActiveCircleRadius(const Dimension& activeCircleRadius) {};
 void PatternLockModelImpl::SetEnableWaveEffect(bool enableWaveEffect) {};
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

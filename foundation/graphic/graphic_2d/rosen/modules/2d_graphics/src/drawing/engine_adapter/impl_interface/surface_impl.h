@@ -22,7 +22,7 @@
 #ifdef RS_ENABLE_VK
 #include "vulkan/vulkan.h"
 #endif
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class BackendTexture;
@@ -63,5 +63,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // DRAWING_SURFACE_IMPL_H

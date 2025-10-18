@@ -28,7 +28,7 @@
 #include "render/rs_magnifier_shader_filter.h"
 #include "render/rs_skia_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 const char* RSFilterCacheManager::GetCacheState() const
 {
@@ -426,5 +426,5 @@ void RSFilterCacheManager::CompactFilterCache(bool shouldClearFilteredCache)
     InvalidateFilterCache(shouldClearFilteredCache ? FilterCacheType::FILTERED_SNAPSHOT : FilterCacheType::SNAPSHOT);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

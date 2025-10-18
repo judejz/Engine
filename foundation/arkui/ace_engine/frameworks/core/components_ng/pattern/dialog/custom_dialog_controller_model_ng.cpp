@@ -19,7 +19,7 @@
 #include "base/thread/task_executor.h"
 #include "core/common/container_scope.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<CustomDialogControllerModel> CustomDialogControllerModel::instance_ = nullptr;
 std::mutex CustomDialogControllerModel::mutex_;
 CustomDialogControllerModel* CustomDialogControllerModel::GetInstance()
@@ -40,9 +40,9 @@ CustomDialogControllerModel* CustomDialogControllerModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void CustomDialogControllerModelNG::SetOpenDialog(DialogProperties& dialogProperties,
     const WeakPtr<AceType>& controller, std::vector<WeakPtr<AceType>>& dialogs, bool& pending, bool& isShown,
     std::function<void()>&& cancelTask, std::function<void()>&& buildFunc, RefPtr<AceType>& dialogComponent,
@@ -213,4 +213,4 @@ void CustomDialogControllerModelNG::SetCloseDialogForNDK(FrameNode* dialogNode)
         overlay->CloseDialog(dialogRef);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

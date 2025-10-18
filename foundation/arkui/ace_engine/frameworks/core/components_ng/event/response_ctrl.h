@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // forward declare
 class FrameNode;
 // define of response controller, affected by monopolize attribute
@@ -37,5 +37,5 @@ private:
     MonopolizeState state_ = MonopolizeState::INIT;
     WeakPtr<NG::FrameNode> firstResponseNode_ = nullptr;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_RESPONSE_CTRL_H

@@ -33,7 +33,7 @@
 #include "core/components_ng/render/drawing_forward.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 #define MAGIC_FILE_CONSTANT 0x5CA1AB13
 #define DIM 4
 typedef struct {
@@ -109,6 +109,6 @@ private:
     std::string recordsPath_;
     void InitRecords();
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_IMAGE_COMPRESSOR_H

@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUnmarshalThreadTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -94,4 +94,4 @@ HWTEST_F(RSUnmarshalThreadTest, RecvParcel002, TestSize.Level1)
     pid_t callingPid = 1111;
     RSUnmarshalThread::Instance().RecvParcel(data, isNonSystemAppCalling, callingPid);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

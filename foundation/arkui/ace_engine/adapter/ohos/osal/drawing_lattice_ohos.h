@@ -21,7 +21,7 @@
 
 #include "base/image/drawing_lattice.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class DrawingLatticeOhos : public DrawingLattice {
 public:
@@ -33,6 +33,6 @@ private:
     std::shared_ptr<Rosen::Drawing::Lattice> lattice_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_DRAWING_LATTICE_OHOS_H

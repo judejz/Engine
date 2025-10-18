@@ -23,7 +23,7 @@
 #include "core/image/animated_image_player.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ImageObject : public virtual AceType {
     DECLARE_ACE_TYPE(ImageObject, AceType);
@@ -247,6 +247,6 @@ public:
 private:
     RefPtr<PixelMap> pixmap_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_IMAGE_OBJECT_H

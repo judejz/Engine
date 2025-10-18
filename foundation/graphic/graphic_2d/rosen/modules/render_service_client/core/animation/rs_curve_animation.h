@@ -22,7 +22,7 @@
 #include "animation/rs_animation_timing_curve.h"
 #include "animation/rs_property_animation.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderCurveAnimation;
 
@@ -50,6 +50,6 @@ private:
     RSAnimationTimingCurve timingCurve_ { RSAnimationTimingCurve::DEFAULT };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_CURVE_ANIMATION_H

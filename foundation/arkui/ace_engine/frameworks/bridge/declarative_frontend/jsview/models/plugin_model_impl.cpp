@@ -19,10 +19,10 @@
 #include "core/components/plugin/plugin_component.h"
 #include "core/event/ace_event_handler.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void PluginModelImpl::Create(const RequestPluginInfo& pluginInfo)
 {
-    RefPtr<PluginComponent> plugin = AceType::MakeRefPtr<OHOS::Ace::PluginComponent>();
+    RefPtr<PluginComponent> plugin = AceType::MakeRefPtr<Keels::Ace::PluginComponent>();
     plugin->SetPluginRequestInfo(pluginInfo);
     ViewStackProcessor::GetInstance()->Push(plugin, false);
 };
@@ -76,4 +76,4 @@ void PluginModelImpl::SetData(const std::string& data)
         plugin->SetData(data);
     }
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

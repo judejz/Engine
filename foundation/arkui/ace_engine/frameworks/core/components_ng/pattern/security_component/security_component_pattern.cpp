@@ -30,7 +30,7 @@
 #include "pointer_event.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 #ifdef SECURITY_COMPONENT_ENABLE
 const int32_t DELAY_RELEASE_MILLSEC = 10;
@@ -39,7 +39,7 @@ const int32_t DELAY_RELEASE_MILLSEC = 10;
 SecurityComponentPattern::SecurityComponentPattern()
 {
 #ifdef SECURITY_COMPONENT_ENABLE
-    uiEventHandler_ = OHOS::AppExecFwk::EventHandler::Current();
+    uiEventHandler_ = Keels::AppExecFwk::EventHandler::Current();
 #endif
 }
 
@@ -705,4 +705,4 @@ int32_t SecurityComponentPattern::ReportSecurityComponentClickEvent(const KeyEve
         scId_, frameNode, event, std::move(OnClickAfterFirstUseDialog));
 }
 #endif
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

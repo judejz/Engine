@@ -38,7 +38,7 @@
 #include "utils/utils.h"
 #include "tuple"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 // default logLevel
@@ -1739,4 +1739,4 @@ std::shared_ptr<ResourceManager> ResourceManagerImpl::GetOverrideResourceManager
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

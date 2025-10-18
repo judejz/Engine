@@ -39,7 +39,7 @@
 #include "core/components_ng/pattern/list/list_pattern.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double GESTURE_EVENT_PROPERTY_DEFAULT_VALUE = 0.0;
 constexpr double GESTURE_EVENT_PROPERTY_VALUE = 10.0;
@@ -74,6 +74,6 @@ public:
     void SetUp() override;
     void TearDown() override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // TEST_UNITTEST_CORE_EVENT_DRAG_EVENT_TEST_NG_H

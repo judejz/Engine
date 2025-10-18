@@ -19,7 +19,7 @@
 #include "resource_manager.h"
 #include "res_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 class ThemeConfig {
@@ -74,5 +74,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

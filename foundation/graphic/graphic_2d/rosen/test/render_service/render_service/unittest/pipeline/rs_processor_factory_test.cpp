@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSProcessorFactoryTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -109,4 +109,4 @@ HWTEST_F(RSProcessorFactoryTest, CreateProcessor005, TestSize.Level1)
     auto p = RSProcessorFactory::CreateProcessor(RSDisplayRenderNode::CompositeType::UNI_RENDER_EXPAND_COMPOSITE);
     EXPECT_TRUE(nullptr != p);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

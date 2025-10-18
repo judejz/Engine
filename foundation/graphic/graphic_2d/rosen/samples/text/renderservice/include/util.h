@@ -21,13 +21,13 @@
 
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 #define LOG(fmt, ...)               \
-    ::OHOS::HiviewDFX::HiLog::Info( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "RenderService" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+    ::Keels::HiviewDFX::HiLog::Info( \
+        ::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "RenderService" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 
 int64_t GetNowTime();
 void PostTask(std::function<void()> func, uint32_t delayTime = 0);
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_BOOTANIMATION_INCLUDE_UTIL_H

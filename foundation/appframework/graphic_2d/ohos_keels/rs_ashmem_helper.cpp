@@ -15,7 +15,7 @@
 
 #include "transaction/rs_ashmem_helper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::unique_ptr<AshmemAllocator> AshmemAllocator::CreateAshmemAllocator(size_t size, int mapType)
 {
@@ -88,4 +88,4 @@ std::shared_ptr<MessageParcel> RSAshmemHelper::ParseFromAshmemParcel(MessageParc
     return {};
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

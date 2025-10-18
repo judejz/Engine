@@ -44,7 +44,7 @@
 #include <log_print.h>
 #include <log_utils.h>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 
@@ -512,4 +512,4 @@ void LogPersister::DeregisterLogPersister(const std::shared_ptr<LogPersister>& o
     s_logPersisters.erase(it);
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

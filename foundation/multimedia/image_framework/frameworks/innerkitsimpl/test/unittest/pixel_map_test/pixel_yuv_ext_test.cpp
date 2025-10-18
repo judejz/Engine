@@ -20,9 +20,9 @@
 #include "pixel_yuv_ext.h"
 #include "pixel_yuv_ext_utils.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class PixelYuvExtTest : public testing::Test {
 public:
@@ -146,7 +146,7 @@ HWTEST_F(PixelYuvExtTest, ColorSpaceBGRAToYuvAbnormal_001, TestSize.Level3)
     size.width = 1;
     size.height = 1;
     PixelFormat pixelFormat = PixelFormat::NV21;
-    auto grColorSpace = OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+    auto grColorSpace = Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::SRGB);
     uint32_t ret = pixelYuvExt.ColorSpaceBGRAToYuv(src, dst, imageInfo, pixelFormat, grColorSpace);
     ASSERT_EQ(ret, ERR_IMAGE_COLOR_CONVERT);
     GTEST_LOG_(INFO) << "PixelYuvExtTest: ColorSpaceBGRAToYuvAbnormal_001 end";
@@ -161,7 +161,7 @@ HWTEST_F(PixelYuvExtTest, ApplyColorSpaceAbnormal_001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelYuvExtTest: ApplyColorSpaceAbnormal_001 start";
     PixelYuvExt pixelYuvExt;
-    auto grColorSpace = OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+    auto grColorSpace = Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::SRGB);
     uint32_t ret = pixelYuvExt.ApplyColorSpace(grColorSpace);
     ASSERT_EQ(ret, ERR_IMAGE_COLOR_CONVERT);
     GTEST_LOG_(INFO) << "PixelYuvExtTest: ApplyColorSpaceAbnormal_001 end";
@@ -175,7 +175,7 @@ HWTEST_F(PixelYuvExtTest, ApplyColorSpaceAbnormal_001, TestSize.Level3)
 HWTEST_F(PixelYuvExtTest, ApplyColorSpaceAbnormal_002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelYuvExtTest: ApplyColorSpaceAbnormal_002 start";
-    auto grColorSpace = OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+    auto grColorSpace = Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::SRGB);
     PixelYuvExt pixelYuvExt;
     pixelYuvExt.imageInfo_.pixelFormat = PixelFormat::NV21;
     uint32_t ret = pixelYuvExt.ApplyColorSpace(grColorSpace);
@@ -185,4 +185,4 @@ HWTEST_F(PixelYuvExtTest, ApplyColorSpaceAbnormal_002, TestSize.Level3)
 #endif
 #endif
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

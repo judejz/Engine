@@ -23,7 +23,7 @@
 #include <thread>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 HilogInputSocketServer::~HilogInputSocketServer()
 {
@@ -85,4 +85,4 @@ void HilogInputSocketServer::ServingThread()
 #endif
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

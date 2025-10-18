@@ -19,7 +19,7 @@
 #include "pixel_map_napi.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 ImageAnalyzerAdapterImpl::ImageAnalyzerAdapterImpl()
 {
     auto engine = EngineHelper::GetCurrentEngine();
@@ -75,7 +75,7 @@ void* ImageAnalyzerAdapterImpl::ConvertPixmapNapi(const RefPtr<PixelMap>& pixelM
     CHECK_NULL_RETURN(engine, {});
     NativeEngine* nativeEngine = engine->GetNativeEngine();
     auto env = reinterpret_cast<napi_env>(nativeEngine);
-    auto napiValue = OHOS::Media::PixelMapNapi::CreatePixelMap(env, pixelMap->GetPixelMapSharedPtr());
+    auto napiValue = Keels::Media::PixelMapNapi::CreatePixelMap(env, pixelMap->GetPixelMapSharedPtr());
     napi_ref napiValueRef = nullptr;
     napi_create_reference(env_, napiValue, 1, &napiValueRef);
     napi_close_handle_scope(env_, scope);
@@ -96,4 +96,4 @@ ImageAnalyzerAdapter* CreateImageAnalyzerAdapter()
 {
     return new ImageAnalyzerAdapterImpl();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

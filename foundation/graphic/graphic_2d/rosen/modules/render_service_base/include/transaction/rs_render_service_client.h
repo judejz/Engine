@@ -37,7 +37,7 @@
 #include "vsync_receiver.h"
 #include "rs_hgm_config_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct DataBaseRs {
     int32_t appPid = -1;
@@ -80,7 +80,7 @@ public:
     std::shared_ptr<RSSurface> CreateNodeAndSurface(const RSSurfaceRenderNodeConfig& config);
 #endif
     std::shared_ptr<VSyncReceiver> CreateVSyncReceiver(const std::string& name,
-        const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper = nullptr, uint64_t id = 0,
+        const std::shared_ptr<Keels::AppExecFwk::EventHandler>& looper = nullptr, uint64_t id = 0,
         NodeId windowNodeId = 0);
 
     std::shared_ptr<Media::PixelMap> CreatePixelMapFromSurfaceId(uint64_t surfaceid, const Rect& srcRect);
@@ -137,6 +137,6 @@ private:
     friend class SurfaceBufferCallbackDirector;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_TRANSACTION_RS_RENDER_SERVICE_CLIENT_H

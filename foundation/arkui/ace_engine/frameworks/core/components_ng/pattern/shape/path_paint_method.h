@@ -25,7 +25,7 @@
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/render/path_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT PathPaintMethod : public ShapePaintMethod {
     DECLARE_ACE_TYPE(PathPaintMethod, ShapePaintMethod)
@@ -73,6 +73,6 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(PathPaintMethod);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PATH_PAINT_METHOD_H

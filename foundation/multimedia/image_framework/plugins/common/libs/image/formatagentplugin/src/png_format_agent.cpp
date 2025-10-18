@@ -26,7 +26,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PngFormatAgent"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 
@@ -57,4 +57,4 @@ bool PngFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
     return !memcmp(headerData, PNG_HEADER, headerSize);
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

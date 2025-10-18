@@ -30,7 +30,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_ng/property/measure_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void IndexerLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
@@ -204,4 +204,4 @@ void IndexerLayoutAlgorithm::MeasurePopup(LayoutWrapper* layoutWrapper, uint32_t
     layoutConstraint->Reset();
     childWrapper->Measure(layoutConstraint);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

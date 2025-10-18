@@ -20,7 +20,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using OnStateChangeEvent = std::function<void(bool)>;
 using OnDestinationChangeEvent = std::function<void()>;
@@ -62,6 +62,6 @@ private:
     OnDestinationChangeEvent onDestinationChangeEvent_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVROUTER_NAVROUTER_EVENT_HUB_H

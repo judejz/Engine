@@ -19,7 +19,7 @@
 #include "texgine_exception.h"
 #include "texgine/utils/exlog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define MULTIPLE 100
@@ -126,4 +126,4 @@ bool FontStyles::operator<(const FontStyles& rhs) const
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

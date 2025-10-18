@@ -27,7 +27,7 @@
 #include "platform/common/rs_log.h"
 #include "rs_listened_canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr auto OverdrawColorArrayLength = 6;
 using OverdrawColorArray = std::array<Drawing::ColorQuad, OverdrawColorArrayLength>;
@@ -90,6 +90,6 @@ private:
     };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_OVERDRAW_RS_OVERDRAW_CONTROLLER_H

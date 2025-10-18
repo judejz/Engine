@@ -19,11 +19,11 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/shape/shape_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void RectModelImpl::Create()
 {
-    RefPtr<ShapeComponent> rectComponent = AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(ShapeType::RECT);
+    RefPtr<ShapeComponent> rectComponent = AceType::MakeRefPtr<Keels::Ace::ShapeComponent>(ShapeType::RECT);
     ViewStackProcessor::GetInstance()->ClaimElementId(rectComponent);
     ViewStackProcessor::GetInstance()->Push(rectComponent);
 }
@@ -31,7 +31,7 @@ void RectModelImpl::Create()
 void RectModelImpl::SetRadiusWidth(const Dimension& value)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (!component) {
         LOGE("shapeComponent is null");
         return;
@@ -43,7 +43,7 @@ void RectModelImpl::SetRadiusWidth(const Dimension& value)
 void RectModelImpl::SetRadiusHeight(const Dimension& value)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (!component) {
         LOGE("shapeComponent is null");
         return;
@@ -55,7 +55,7 @@ void RectModelImpl::SetRadiusHeight(const Dimension& value)
 void RectModelImpl::SetRadiusValue(const Dimension& radiusX, const Dimension& radiusY, int32_t index)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     AnimationOption option = ViewStackProcessor::GetInstance()->GetImplicitAnimationOption();
     Radius newRadius = Radius(AnimatableDimension(radiusX, option), AnimatableDimension(radiusY, option));
     switch (index) {
@@ -76,4 +76,4 @@ void RectModelImpl::SetRadiusValue(const Dimension& radiusX, const Dimension& ra
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

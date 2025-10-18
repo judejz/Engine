@@ -25,7 +25,7 @@
 #include "core/common/ace_page.h"
 #include "core/common/frontend.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT MockFrontend : public Frontend {
     DECLARE_ACE_TYPE(MockFrontend, Frontend);
 
@@ -119,5 +119,5 @@ private:
     std::string componentId_ = "init_id";
     WindowConfig windowConfig_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_NG_TEST_MOCK_MOCK_FRONTEND_H

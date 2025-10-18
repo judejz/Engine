@@ -21,7 +21,7 @@
 #include "ge_shader_filter.h"
 #include "ge_visual_effect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum class GEGradientDirection {
@@ -70,6 +70,6 @@ public:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GRAPHICS_EFFECT_GE_GRADIENT_BLUR_PARA_H

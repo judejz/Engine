@@ -24,7 +24,7 @@
 
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 struct SubWindowManagerStruct {
     jobject object;
@@ -69,7 +69,7 @@ struct SubWindowManagerStruct {
 class SubWindowManagerJni {
 public:
     static bool Register(const std::shared_ptr<JNIEnv>& env);
-    static bool CreateSubWindow(std::shared_ptr<OHOS::Rosen::WindowOption> option);
+    static bool CreateSubWindow(std::shared_ptr<Keels::Rosen::WindowOption> option);
     static jobject GetContentView(const std::string& windowName);
     static uint32_t GetWindowId(const std::string& windowName);
     static bool ShowWindow(const std::string& windowName);
@@ -93,12 +93,12 @@ public:
     static uint32_t GetNavigationBarHeight();
     static uint32_t GetNavigationIndicatorHeight();
     static int32_t GetScreenOrientation();
-    static OHOS::Rosen::Rect GetSafeArea();
+    static Keels::Rosen::Rect GetSafeArea();
     static bool Hide(const std::string& name);
     static bool SetFocusable(const std::string& name, bool isFocusable);
     static bool SetTouchable(const std::string& name, bool isTouchable);
     static bool RequestFocus(const std::string& name);
-    static bool SetTouchHotAreas(const std::string& name, const std::vector<OHOS::Rosen::Rect>& rects);
+    static bool SetTouchHotAreas(const std::string& name, const std::vector<Keels::Rosen::Rect>& rects);
     static bool SetFullScreen(const std::string& name, bool status);
     static bool SetOnTop(const std::string& name, bool status);
     static bool RegisterSubWindow(const std::string& name, void* subWindow);
@@ -112,6 +112,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(SubWindowManagerJni);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_SUBWINDOW_MANAGER_JNI_H

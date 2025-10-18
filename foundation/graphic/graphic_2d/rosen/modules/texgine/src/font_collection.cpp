@@ -24,7 +24,7 @@
 #include "texgine_font.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define MAX_WIDTH 10
@@ -276,4 +276,4 @@ void FontCollection::DisableFallback()
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

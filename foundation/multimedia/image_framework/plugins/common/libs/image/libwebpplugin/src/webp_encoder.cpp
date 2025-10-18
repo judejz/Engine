@@ -25,7 +25,7 @@
 #undef LOG_TAG
 #define LOG_TAG "WebpEncoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 using namespace Media;
@@ -792,4 +792,4 @@ void WebpEncoder::ShowTransformParam(const ImageInfo& srcInfo, const uint32_t& s
         dstInfo.pixelFormat, dstInfo.colorSpace, dstInfo.alphaType, dstInfo.baseDensity, componentsNum);
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

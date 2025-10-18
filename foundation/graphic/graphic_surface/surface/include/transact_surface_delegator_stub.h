@@ -21,7 +21,7 @@
 #include "surface.h"
 #include "itransact_surface_delegator.h"
 
-namespace OHOS {
+namespace Keels {
 typedef struct NativeHandle {
     int version;
     int numFds;
@@ -46,6 +46,6 @@ private:
     int32_t SendSelfProxy();
     sptr<IRemoteObject> client_ = nullptr;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // TRANSACT_SURFACE_DELEGATOR_STUB

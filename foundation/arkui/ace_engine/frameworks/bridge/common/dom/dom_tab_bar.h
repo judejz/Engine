@@ -22,7 +22,7 @@
 #include "frameworks/bridge/common/dom/dom_node.h"
 #include "frameworks/bridge/common/dom/dom_tabs.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMTabBar final : public DOMNode {
     DECLARE_ACE_TYPE(DOMTabBar, DOMNode);
@@ -74,6 +74,6 @@ private:
     std::optional<Color> indicatorColor_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_TAB_BAR_H

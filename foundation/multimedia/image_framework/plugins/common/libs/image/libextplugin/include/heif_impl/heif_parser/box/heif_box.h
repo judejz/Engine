@@ -21,7 +21,7 @@
 #include "heif_stream.h"
 #include "heif_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifBox {
 public:
@@ -172,6 +172,6 @@ private:
     uint32_t flags_ = 0;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_BOX_H

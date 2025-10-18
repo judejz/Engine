@@ -18,7 +18,7 @@
 
 #include <cstdint>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /**
  * Define what kind of action when "enter" pressed stands for.
@@ -51,6 +51,6 @@ struct KeyBoardInfo {
 // For convenience of convert int value from Java
 TextInputAction CastToTextInputAction(int32_t value);
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_TEXT_INPUT_ACTION_H

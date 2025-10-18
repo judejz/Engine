@@ -28,7 +28,7 @@
 #include "core/components_ng/render/paint_property.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr uint8_t ENABLED_ALPHA = 255;
@@ -220,4 +220,4 @@ float SwitchModifier::GetSwitchWidth(const SizeF& contentSize) const
     return switchWidth;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -15,7 +15,7 @@
 
 #include "hm_symbol_txt.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 bool HMSymbolTxt::operator==(HMSymbolTxt const& sym) const
@@ -36,4 +36,4 @@ bool HMSymbolTxt::operator==(HMSymbolTxt const& sym) const
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

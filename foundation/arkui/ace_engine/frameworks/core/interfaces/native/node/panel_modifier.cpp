@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/panel/sliding_panel_model_ng.h"
 #include "core/components/common/layout/constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t DEFAULT_PANEL_MODE = 1;
 constexpr double DEFAULT_HEIGHT = 48;
 constexpr uint32_t DEFAULT_PANEL_BACKGROUND_COLOR = 0x08182431;
@@ -45,7 +45,7 @@ void SetPanelFullHeight(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetPanelFullHeight(frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+    SlidingPanelModelNG::SetPanelFullHeight(frameNode, Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit)));
 }
 void ResetPanelFullHeight(ArkUINodeHandle node)
 {
@@ -58,7 +58,7 @@ void SetPanelHalfHeight(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetPanelHalfHeight(frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+    SlidingPanelModelNG::SetPanelHalfHeight(frameNode, Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit)));
 }
 void ResetPanelHalfHeight(ArkUINodeHandle node)
 {
@@ -71,7 +71,7 @@ void SetPanelMiniHeight(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    SlidingPanelModelNG::SetPanelMiniHeight(frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+    SlidingPanelModelNG::SetPanelMiniHeight(frameNode, Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit)));
 }
 
 void ResetPanelMiniHeight(ArkUINodeHandle node)
@@ -116,7 +116,7 @@ void SetPanelCustomHeight(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SlidingPanelModelNG::SetPanelCustomHeight(
-        frameNode, CalcDimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+        frameNode, CalcDimension(value, static_cast<Keels::Ace::DimensionUnit>(unit)));
 }
 
 void SetPanelCustomHeightByString(ArkUINodeHandle node, const char* value)
@@ -196,4 +196,4 @@ const CJUIPanelModifier* GetCJUIPanelModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

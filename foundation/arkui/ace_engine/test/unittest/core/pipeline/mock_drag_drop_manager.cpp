@@ -15,7 +15,7 @@
 
 #include "core/components_ng/manager/drag_drop/drag_drop_manager.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 int64_t g_proxyId = 0;
 } // namespace
@@ -87,11 +87,11 @@ void DragDropManager::OnItemDragEnd(float globalX, float globalY, int32_t dragge
 void DragDropManager::onItemDragCancel() {}
 
 void DragDropManager::FireOnItemDragEvent(const RefPtr<FrameNode>& frameNode, DragType dragType,
-    const OHOS::Ace::ItemDragInfo& itemDragInfo, DragEventType type, int32_t draggedIndex, int32_t insertIndex)
+    const Keels::Ace::ItemDragInfo& itemDragInfo, DragEventType type, int32_t draggedIndex, int32_t insertIndex)
 {}
 
 bool DragDropManager::FireOnItemDropEvent(const RefPtr<FrameNode>& frameNode, DragType dragType,
-    const OHOS::Ace::ItemDragInfo& itemDragInfo, int32_t draggedIndex, int32_t insertIndex, bool isSuccess)
+    const Keels::Ace::ItemDragInfo& itemDragInfo, int32_t draggedIndex, int32_t insertIndex, bool isSuccess)
 {
     return true;
 }
@@ -103,4 +103,4 @@ void DragDropManager::GetExtraInfoFromClipboard(std::string& extraInfo) {}
 void DragDropManager::RestoreClipboardData() {}
 
 void DragDropManager::DestroyDragWindow() {}
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

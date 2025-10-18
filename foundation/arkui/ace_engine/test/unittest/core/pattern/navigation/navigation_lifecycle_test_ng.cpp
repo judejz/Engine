@@ -34,7 +34,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float DEFAULT_ROOT_HEIGHT = 800.f;
 constexpr float DEFAULT_ROOT_WIDTH = 480.f;
@@ -701,4 +701,4 @@ HWTEST_F(NavigationLifecycleTestNg, NavigationLifecycleReplaceTest009, TestSize.
     navigationPattern->SyncWithJsStackIfNeeded();
     pipelineContext->FlushBuildFinishCallbacks();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

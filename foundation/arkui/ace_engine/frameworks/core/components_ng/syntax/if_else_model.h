@@ -23,7 +23,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT IfElseModel {
 public:
@@ -36,6 +36,6 @@ public:
     virtual int32_t GetBranchId() = 0;
     virtual bool CanRetake(const std::string& id) = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_IF_ELSE_MODEL_H

@@ -23,7 +23,7 @@
 #include "core/components_ng/render/canvas_image.h"
 #include "core/components_ng/render/image_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float ANIMATION_END = 1.0f; // The image animation end with 1.0
 constexpr uint32_t TWICE = 2;         // use to calculate image new width and height
 constexpr double EPSILON = 0.0001;    // use to judge the end of action
@@ -62,5 +62,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(ImageModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_IMAGE_IMAGE_MODIFIER_H

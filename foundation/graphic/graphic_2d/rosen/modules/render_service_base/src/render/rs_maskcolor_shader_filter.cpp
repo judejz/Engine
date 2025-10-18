@@ -14,7 +14,7 @@
  */
 #include "render/rs_maskcolor_shader_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSMaskColorShaderFilter::RSMaskColorShaderFilter(int colorMode, RSColor maskColor)
     : colorMode_(colorMode), maskColor_(maskColor)
@@ -85,4 +85,4 @@ void RSMaskColorShaderFilter::PostProcess(Drawing::Canvas& canvas)
     canvas.DrawBackground(brush);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -35,7 +35,7 @@
 #include "drawing_types.h"
 #include "draw/brush.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -416,32 +416,32 @@ void NativeDrawingShadowLayerTest(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingBitmapTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingBrushTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingCanvasBitmapTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingCanvasPenTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingCanvasBrushTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingCanvasDrawLineTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingCanvasDrawPathTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingCanvasClearTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingColorTest(data, size);
-    OHOS::Rosen::Drawing::OHDrawingFontCollectionTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathMoveToTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathLineToTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathResetTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathArcToTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathQuadToTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathCubicToTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathCloseTest(data, size);
-    OHOS::Rosen::Drawing::OHDrawingTypographyTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPenTest(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingShadowLayerTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingBitmapTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingBrushTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingCanvasBitmapTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingCanvasPenTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingCanvasBrushTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingCanvasDrawLineTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingCanvasDrawPathTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingCanvasClearTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingColorTest(data, size);
+    Keels::Rosen::Drawing::OHDrawingFontCollectionTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathMoveToTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathLineToTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathResetTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathArcToTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathQuadToTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathCubicToTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathCloseTest(data, size);
+    Keels::Rosen::Drawing::OHDrawingTypographyTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPenTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingShadowLayerTest(data, size);
 
     return 0;
 }

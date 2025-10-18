@@ -27,7 +27,7 @@
 #include "core/components/theme/theme_style.h"
 #include "core/components/theme/theme_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 const ResValueWrapper ERROR_VALUE = { .type = ThemeConstantsType::ERROR };
@@ -559,4 +559,4 @@ void ThemeConstants::SetColorScheme(ColorScheme colorScheme)
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

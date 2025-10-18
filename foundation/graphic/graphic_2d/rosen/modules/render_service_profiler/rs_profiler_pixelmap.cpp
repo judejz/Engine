@@ -26,12 +26,12 @@
 
 #include "transaction/rs_marshalling_helper.h"
 
-namespace OHOS::Media {
+namespace Keels::Media {
 
 SurfaceBuffer* IncrementSurfaceBufferReference(sptr<SurfaceBuffer>& buffer)
 {
     if (auto object = buffer.GetRefPtr()) {
-        OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(object);
+        Keels::RefBase* ref = reinterpret_cast<Keels::RefBase*>(object);
         ref->IncStrongRef(ref);
         return object;
     }
@@ -454,9 +454,9 @@ bool ImageSource::Marshal(Parcel& parcel, Media::PixelMap& map)
     return true;
 }
 
-} // namespace OHOS::Media
+} // namespace Keels::Media
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 using PixelMapHelper = Media::ImageSource;
 
@@ -482,4 +482,4 @@ bool RSProfiler::MarshalPixelMap(Parcel& parcel, const std::shared_ptr<Media::Pi
     return PixelMapHelper::Marshal(parcel, *map);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

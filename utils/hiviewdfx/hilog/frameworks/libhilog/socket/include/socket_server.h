@@ -26,7 +26,7 @@
 #include "hilog_common.h"
 #include "socket_client.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 class SocketServer {
 public:
@@ -45,5 +45,5 @@ private:
     std::string socketName;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif /* SOCKET_SERVER_H */

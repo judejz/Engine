@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/navigation/title_bar_layout_property.h"
 #include "core/components_ng/pattern/navigation/title_bar_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT TitleBarLayoutAlgorithm : public LayoutAlgorithm {
     DECLARE_ACE_TYPE(TitleBarLayoutAlgorithm, LayoutAlgorithm);
@@ -164,6 +164,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(TitleBarLayoutAlgorithm);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_NAVIGATION_TITLE_BAR_LAYOUT_ALGORITHM_H

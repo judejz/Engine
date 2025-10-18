@@ -29,7 +29,7 @@
 #include "extractor.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 class HapParser {
@@ -248,5 +248,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

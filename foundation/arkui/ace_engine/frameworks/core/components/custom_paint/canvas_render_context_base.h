@@ -18,7 +18,7 @@
 
 #include <functional>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const char WEBGL_RENDER_CONTEXT_NAME[] = "WebGLRenderingContext";
 
@@ -44,6 +44,6 @@ public:
     virtual void SetUpdateCallback(std::function<void()>) = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_CANVAS_RENDER_CONTEXT_BASE_H

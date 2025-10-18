@@ -25,7 +25,7 @@
 #include "platform/common/rs_log.h"
 #include "render/rs_pixel_map_util.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::shared_ptr<RSMask> RSMask::CreateGradientMask(const Drawing::Brush& maskBrush)
 {
@@ -313,4 +313,4 @@ RSMask* RSMask::Unmarshalling(Parcel& parcel)
 }
 #endif
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

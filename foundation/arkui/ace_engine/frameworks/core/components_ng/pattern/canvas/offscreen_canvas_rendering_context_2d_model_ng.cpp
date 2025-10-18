@@ -25,7 +25,7 @@
 #include "pixel_map.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void OffscreenCanvasRenderingContext2DModelNG::SetPattern(RefPtr<AceType> pattern)
 {
@@ -447,14 +447,14 @@ RefPtr<Ace::PixelMap> OffscreenCanvasRenderingContext2DModelNG::GetPixelMap(cons
 {
 #ifdef PIXEL_MAP_SUPPORTED
     // Create pixelmap
-    OHOS::Media::InitializationOptions options;
-    options.alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
-    options.pixelFormat = OHOS::Media::PixelFormat::RGBA_8888;
-    options.scaleMode = OHOS::Media::ScaleMode::CENTER_CROP;
+    Keels::Media::InitializationOptions options;
+    options.alphaType = Keels::Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
+    options.pixelFormat = Keels::Media::PixelFormat::RGBA_8888;
+    options.scaleMode = Keels::Media::ScaleMode::CENTER_CROP;
     options.size.width = static_cast<int32_t>(std::abs(imageSize.width));
     options.size.height = static_cast<int32_t>(std::abs(imageSize.height));
     options.editable = true;
-    auto pixelMap = Ace::PixelMap::Create(OHOS::Media::PixelMap::Create(options));
+    auto pixelMap = Ace::PixelMap::Create(Keels::Media::PixelMap::Create(options));
     CHECK_NULL_RETURN(pixelMap, nullptr);
     std::shared_ptr<Ace::ImageData> imageData = std::make_shared<Ace::ImageData>();
     imageData->pixelMap = pixelMap;
@@ -472,14 +472,14 @@ RefPtr<Ace::PixelMap> OffscreenCanvasRenderingContext2DModelNG::GetPixelMap(cons
 void OffscreenCanvasRenderingContext2DModelNG::GetImageDataModel(const ImageSize& imageSize, uint8_t* buffer)
 {
 #ifdef PIXEL_MAP_SUPPORTED
-    OHOS::Media::InitializationOptions options;
-    options.alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
-    options.pixelFormat = OHOS::Media::PixelFormat::RGBA_8888;
-    options.scaleMode = OHOS::Media::ScaleMode::CENTER_CROP;
+    Keels::Media::InitializationOptions options;
+    options.alphaType = Keels::Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
+    options.pixelFormat = Keels::Media::PixelFormat::RGBA_8888;
+    options.scaleMode = Keels::Media::ScaleMode::CENTER_CROP;
     options.size.width = static_cast<int32_t>(std::abs(imageSize.width));
     options.size.height = static_cast<int32_t>(std::abs(imageSize.height));
     options.editable = true;
-    auto pixelMap = Ace::PixelMap::Create(OHOS::Media::PixelMap::Create(options));
+    auto pixelMap = Ace::PixelMap::Create(Keels::Media::PixelMap::Create(options));
     CHECK_NULL_VOID(pixelMap);
     std::shared_ptr<Ace::ImageData> imageData = std::make_shared<Ace::ImageData>();
     imageData->pixelMap = pixelMap;
@@ -552,4 +552,4 @@ size_t OffscreenCanvasRenderingContext2DModelNG::GetBitmapSize(RefPtr<AceType> o
     auto tempPattern = AceType::DynamicCast<OffscreenCanvasPattern>(offscreenPattern);
     return tempPattern ? tempPattern->GetBitmapSize() : 0;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

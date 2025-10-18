@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/checkboxgroup/checkboxgroup_model_ng.h"
 #include "frameworks/core/components/checkable/checkable_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const DimensionUnit DEFAULT_UNIT = DimensionUnit::VP;
 void SetCheckboxGroupSelectedColor(ArkUINodeHandle node, uint32_t color)
 {
@@ -79,7 +79,7 @@ void SetCheckboxGroupWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int3
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     if (unitEnum == DimensionUnit::CALC) {
         ViewAbstract::SetWidth(frameNode, CalcLength(CalcLength(std::string(calcValue))));
     } else {
@@ -98,7 +98,7 @@ void SetCheckboxGroupHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     if (unitEnum == DimensionUnit::CALC) {
         ViewAbstract::SetHeight(frameNode, CalcLength(CalcLength(std::string(calcValue))));
     } else {
@@ -179,4 +179,4 @@ const CJUICheckboxGroupModifier* GetCJUICheckboxGroupModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

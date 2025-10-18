@@ -22,7 +22,7 @@
 
 extern "C" {
 FFI_EXPORT RetDataCString CJ_ColorMgrCreateByColorSpace(uint32_t colorSpaceName, int64_t* id);
-FFI_EXPORT int64_t CJ_ColorMgrCreate(OHOS::ColorManager::ColorSpacePrimaries primaries, float gamma, int32_t* errCode);
+FFI_EXPORT int64_t CJ_ColorMgrCreate(Keels::ColorManager::ColorSpacePrimaries primaries, float gamma, int32_t* errCode);
 FFI_EXPORT uint32_t CJ_ColorMgrGetColorSpaceName(int64_t id, int32_t* errCode);
 FFI_EXPORT float* CJ_ColorMgrGetWhitePoint(int64_t id, int32_t* errCode);
 FFI_EXPORT float CJ_ColorMgrGetGamma(int64_t id, int32_t* errCode);

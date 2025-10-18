@@ -21,7 +21,7 @@
 #include "property/rs_properties.h"
 #include "property/rs_property_drawable.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSB_EXPORT RSRenderContent : public std::enable_shared_from_this<RSRenderContent> {
@@ -56,6 +56,6 @@ private:
 #endif
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_CORE_PIPELINE_RS_RENDER_CONTENT_H

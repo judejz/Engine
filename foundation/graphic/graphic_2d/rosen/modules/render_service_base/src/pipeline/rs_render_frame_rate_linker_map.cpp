@@ -17,7 +17,7 @@
 #include "common/rs_common_def.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSRenderFrameRateLinkerMap::RSRenderFrameRateLinkerMap() {}
 
@@ -49,4 +49,4 @@ std::shared_ptr<RSRenderFrameRateLinker> RSRenderFrameRateLinkerMap::GetFrameRat
     return frameRateLinkerMap_.count(id) ? frameRateLinkerMap_[id] : nullptr;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

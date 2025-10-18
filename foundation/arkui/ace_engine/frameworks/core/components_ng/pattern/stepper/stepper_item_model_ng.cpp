@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/stepper/stepper_item_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void StepperItemModelNG::Create()
 {
@@ -85,4 +85,4 @@ void StepperItemModelNG::ResetStatus(FrameNode* frameNode)
 {
     ACE_RESET_NODE_LAYOUT_PROPERTY(StepperItemLayoutProperty, LabelStatus, frameNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

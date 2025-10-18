@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSFrameRateLinkerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -187,4 +187,4 @@ HWTEST_F(RSFrameRateLinkerTest, InitUniRenderEnabled, TestSize.Level1)
     std::shared_ptr<RSFrameRateLinker> frameRateLinker = RSFrameRateLinker::Create();
     frameRateLinker->InitUniRenderEnabled();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

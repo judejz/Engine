@@ -28,8 +28,8 @@
 #include "sw_sync.h"
 #include "hilog/log.h"
 
-namespace OHOS {
-using namespace OHOS::HiviewDFX;
+namespace Keels {
+using namespace Keels::HiviewDFX;
 
 namespace {
 #undef LOG_DOMAIN
@@ -330,4 +330,4 @@ void SyncFence::WriteToMessageParcel(MessageParcel& parcel)
     parcel.WriteFileDescriptor(fence);
 }
 
-} // namespace OHOS
+} // namespace Keels

@@ -19,12 +19,12 @@
 #include "pixel_map.h"
 #include "jkit_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 PixelMap* GetNativePixelMap(JNIEnv* env, jobject pixelMapObj);
 jobject GetNativeBitmap(JNIEnv* env, jobject pixelMapObj);
 jobject GetShellPixelMap(JNIEnv* env, jobject bitmapObj);
 void PixelMapWriteToParcel(JNIEnv* env, jobject pixelMapObj, jobject parcel);
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // INTERFACES_INNERKITS_INCLUDE_IMAGE_NATIVE_INTERFACE_UTILS_H

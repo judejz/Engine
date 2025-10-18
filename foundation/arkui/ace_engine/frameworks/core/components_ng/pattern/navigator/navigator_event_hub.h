@@ -19,7 +19,7 @@
 #include "core/components/navigator/navigator_component.h"
 #include "core/components_ng/event/event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class NavigatorEventHub : public EventHub {
@@ -79,6 +79,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(NavigatorEventHub);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATOR_NAVIGATOR_EVENT_HUB_H

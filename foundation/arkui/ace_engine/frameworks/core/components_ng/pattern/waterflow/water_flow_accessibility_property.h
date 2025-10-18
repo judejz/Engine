@@ -19,7 +19,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/scrollable/scrollable_accessibility_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WaterFlowAccessibilityProperty : public ScrollableAccessibilityProperty {
     DECLARE_ACE_TYPE(WaterFlowAccessibilityProperty, ScrollableAccessibilityProperty);
 
@@ -49,6 +49,6 @@ protected:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(WaterFlowAccessibilityProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WATERFLOW_WATER_FLOW_ACCESSIBILITY_PROPERTY_H

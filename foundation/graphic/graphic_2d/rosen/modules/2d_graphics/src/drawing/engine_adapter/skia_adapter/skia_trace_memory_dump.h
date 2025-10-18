@@ -21,7 +21,7 @@
 #include "include/core/SkTraceMemoryDump.h"
 #include "rs_skia_memory_tracer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaTraceMemoryDump : public TraceMemoryDumpImpl {
@@ -40,9 +40,9 @@ public:
 
     void DumpStringValue(const char* dumpName, const char* valueName, const char* value) override;
 
-    void LogOutput(OHOS::Rosen::DfxString& log) override;
+    void LogOutput(Keels::Rosen::DfxString& log) override;
 
-    void LogTotals(OHOS::Rosen::DfxString& log) override;
+    void LogTotals(Keels::Rosen::DfxString& log) override;
 
     float GetGpuMemorySizeInMB() override;
 
@@ -55,6 +55,6 @@ protected:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // SKIA_TRACE_MEMORY_DUMP_H

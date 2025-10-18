@@ -25,7 +25,7 @@
 #include "core/components_ng/render/animation_utils.h"
 #include "core/components_ng/render/drawing_forward.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class CheckBoxGroupModifier : public ContentModifier {
     DECLARE_ACE_TYPE(CheckBoxGroupModifier, ContentModifier);
 
@@ -266,6 +266,6 @@ private:
     Dimension defaultPaddingSize_;
     ACE_DISALLOW_COPY_AND_MOVE(CheckBoxGroupModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CHECKBOXGROUP_CHECKBOXGROUP_MODIFIER_H

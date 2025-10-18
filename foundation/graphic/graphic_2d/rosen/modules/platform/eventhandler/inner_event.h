@@ -25,13 +25,13 @@
 
 #include "nocopyable.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 class HiTraceId;
 }
 
 namespace AppExecFwk {
-using HiTraceId = OHOS::HiviewDFX::HiTraceId;
+using HiTraceId = Keels::HiviewDFX::HiTraceId;
 
 class EventHandler;
 
@@ -525,6 +525,6 @@ private:
     std::shared_ptr<HiTraceId> hiTraceId_;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_INNER_EVENT_H

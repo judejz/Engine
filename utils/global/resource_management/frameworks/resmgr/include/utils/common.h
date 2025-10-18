@@ -18,7 +18,7 @@
 
 #include <cstdint>
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 static constexpr int KILO = 1000;
@@ -30,5 +30,5 @@ static constexpr char DASH_SEP = '-';
 static constexpr char UNDERLINE_SEP = '_';
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif // RESOURCE_MANAGER_COMMON_H

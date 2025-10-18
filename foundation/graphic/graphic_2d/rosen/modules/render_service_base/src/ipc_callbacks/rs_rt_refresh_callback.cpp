@@ -15,7 +15,7 @@
 
 #include "ipc_callbacks/rs_rt_refresh_callback.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSRTRefreshCallback& RSRTRefreshCallback::Instance()
@@ -37,4 +37,4 @@ void RSRTRefreshCallback::SetRefresh(std::function<void(void)> callback)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

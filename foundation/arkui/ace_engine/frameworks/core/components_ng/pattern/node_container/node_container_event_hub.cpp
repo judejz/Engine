@@ -20,7 +20,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void NodeContainerEventHub::FireOnAppear()
 {
@@ -55,4 +55,4 @@ void NodeContainerEventHub::FireOnDisappear()
     }
     EventHub::FireOnDisappear();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

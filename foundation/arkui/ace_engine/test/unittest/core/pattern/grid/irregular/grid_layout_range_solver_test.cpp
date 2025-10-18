@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/grid/irregular/grid_layout_range_solver.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class GridLayoutRangeTest : public GridTestNg {};
 
 /**
@@ -447,4 +447,4 @@ HWTEST_F(GridLayoutRangeTest, Cache001, TestSize.Level1)
     // no time to execute
     EXPECT_EQ(pattern_->preloadItemList_, preloadList2);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

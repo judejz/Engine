@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSValueEstimatorTest : public testing::Test {
 public:
@@ -96,4 +96,4 @@ HWTEST_F(RSValueEstimatorTest, EstimateFraction001, TestSize.Level1)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

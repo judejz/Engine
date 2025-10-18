@@ -26,7 +26,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<FrameNode> DialogView::CreateDialogNode(
     const DialogProperties& param, const RefPtr<UINode>& customNode = nullptr)
 {
@@ -114,4 +114,4 @@ RefPtr<FrameNode> DialogView::CreateDialogNode(
     return dialog;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

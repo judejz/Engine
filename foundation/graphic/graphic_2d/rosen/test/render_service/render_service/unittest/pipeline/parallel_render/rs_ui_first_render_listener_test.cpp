@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUIFirstRenderListenerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -52,4 +52,4 @@ HWTEST_F(RSUIFirstRenderListenerTest, OnBufferAvailable001, TestSize.Level1)
     listener.OnBufferAvailable();
     EXPECT_TRUE(sharedSurfaceHandler);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

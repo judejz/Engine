@@ -25,7 +25,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void DragDropManagerTestNgCoverage::SetUpTestCase()
 {
     MockPipelineContext::SetUp();
@@ -55,7 +55,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage001, TestSi
     frameNodeNull->SetActive(true);
     auto eventHub = frameNodeNull->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
-    auto onDragDrop = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& value) {};
+    auto onDragDrop = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& value) {};
     eventHub->SetOnDrop(std::move(onDragDrop));
     auto childNodeNullId = ElementRegister::GetInstance()->MakeUniqueId();
     auto childNodeNull = AceType::MakeRefPtr<FrameNode>(
@@ -205,7 +205,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage006, TestSi
     frameNodeNull->SetActive(true);
     auto eventHub = frameNodeNull->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
-    auto onDragDrop = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& value) {};
+    auto onDragDrop = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& value) {};
     eventHub->SetOnDrop(std::move(onDragDrop));
     auto childNodeNullId = ElementRegister::GetInstance()->MakeUniqueId();
     auto childNodeNull =
@@ -298,7 +298,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage010, TestSi
     frameNodeNull->SetActive(true);
     auto eventHub = frameNodeNull->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
-    auto onDragDrop = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& value) {};
+    auto onDragDrop = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& value) {};
     eventHub->SetOnDrop(std::move(onDragDrop));
     auto childNodeNullId = ElementRegister::GetInstance()->MakeUniqueId();
     auto childNodeNull =
@@ -422,7 +422,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage012, TestSi
     frameNodeNull->SetActive(true);
     auto eventHub = frameNodeNull->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
-    auto onDragDrop = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& value) {};
+    auto onDragDrop = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& value) {};
     eventHub->SetOnDrop(std::move(onDragDrop));
     auto childNodeNullId = ElementRegister::GetInstance()->MakeUniqueId();
     auto childNodeNull = AceType::MakeRefPtr<FrameNode>(
@@ -503,7 +503,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage014, TestSi
      * @tc.steps: step1. construct a DragDropManager
      */
     auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
-    OHOS::Ace::PointerEvent point;
+    Keels::Ace::PointerEvent point;
 
     /**
      * @tc.steps: step2. call OnDragStart
@@ -719,7 +719,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage026, TestSi
     frameNodeNull->SetActive(true);
     auto eventHub = frameNodeNull->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
-    auto onDragDrop = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& value) {};
+    auto onDragDrop = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& value) {};
     eventHub->SetOnDrop(std::move(onDragDrop));
     auto childNodeNullId = ElementRegister::GetInstance()->MakeUniqueId();
     auto childNodeNull =
@@ -777,7 +777,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage027, TestSi
     frameNodeNull->SetActive(true);
     auto eventHub = frameNodeNull->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
-    auto onDragDrop = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& value) {};
+    auto onDragDrop = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& value) {};
     eventHub->SetOnDrop(std::move(onDragDrop));
     auto childNodeNullId = ElementRegister::GetInstance()->MakeUniqueId();
     auto childNodeNull = AceType::MakeRefPtr<FrameNode>(
@@ -1128,7 +1128,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage045, TestSi
     auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
     auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
     ASSERT_NE(frameNode, nullptr);
-    auto event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     DragNotifyMsgCore notifyMessage;
     notifyMessage.dragBehavior = DragBehavior::COPY;
     dragDropManager->SetDragBehavior(notifyMessage, event);
@@ -1150,7 +1150,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage046, TestSi
     auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
     auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
     ASSERT_NE(frameNode, nullptr);
-    auto event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     DragNotifyMsgCore notifyMessage;
     notifyMessage.result = DragRet::DRAG_SUCCESS;
     dragDropManager->SetDragResult(notifyMessage, event);
@@ -1266,7 +1266,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage050, TestSi
     auto eventHub = frameNode->GetEventHub<EventHub>();
     ASSERT_NE(eventHub, nullptr);
     std::string onDropInfo;
-    auto onDrop = [&onDropInfo](const RefPtr<OHOS::Ace::DragEvent>& dragEvent, const std::string& info) {
+    auto onDrop = [&onDropInfo](const RefPtr<Keels::Ace::DragEvent>& dragEvent, const std::string& info) {
         dragEvent->dragRet_ = DragRet::ENABLE_DROP;
         onDropInfo = EXTRA_INFO;
     };
@@ -1314,7 +1314,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage051, TestSi
     auto eventHub = frameNode->GetEventHub<EventHub>();
     ASSERT_NE(eventHub, nullptr);
     std::string onDropInfo;
-    auto onDrop = [&onDropInfo](const RefPtr<OHOS::Ace::DragEvent>& dragEvent, const std::string& info) {
+    auto onDrop = [&onDropInfo](const RefPtr<Keels::Ace::DragEvent>& dragEvent, const std::string& info) {
         dragEvent->dragRet_ = DragRet::ENABLE_DROP;
         dragEvent->dragBehavior_ = DragBehavior::MOVE;
         onDropInfo = EXTRA_INFO;
@@ -1361,7 +1361,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage052, TestSi
     auto eventHub = frameNode->GetEventHub<EventHub>();
     ASSERT_NE(eventHub, nullptr);
     std::string onDropInfo;
-    auto onDrop = [&onDropInfo](const RefPtr<OHOS::Ace::DragEvent>& dragEvent, const std::string& info) {
+    auto onDrop = [&onDropInfo](const RefPtr<Keels::Ace::DragEvent>& dragEvent, const std::string& info) {
         dragEvent->dragRet_ = DragRet::DISABLE_DROP;
         dragEvent->dragBehavior_ = DragBehavior::MOVE;
         onDropInfo = EXTRA_INFO;
@@ -1442,7 +1442,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage054, TestSi
     frameNodeNull->GetLayoutProperty()->UpdateVisibility(VisibleType::VISIBLE);
     frameNodeNull->SetActive(true);
     auto eventHub = frameNodeNull->GetEventHub<EventHub>();
-    auto onDragDrop = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& value) {};
+    auto onDragDrop = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& value) {};
     eventHub->SetOnDrop(std::move(onDragDrop));
     auto childNodeNullId = ElementRegister::GetInstance()->MakeUniqueId();
     auto childNodeNull =
@@ -1501,7 +1501,7 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage055, TestSi
     frameNodeNull->SetActive(true);
     auto eventHub = frameNodeNull->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
-    auto onDragDrop = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& value) {};
+    auto onDragDrop = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& value) {};
     eventHub->SetOnDrop(std::move(onDragDrop));
     auto childNodeNullId = ElementRegister::GetInstance()->MakeUniqueId();
     auto childNodeNull =
@@ -1791,4 +1791,4 @@ HWTEST_F(DragDropManagerTestNgCoverage, DragDropManagerTestNgCoverage064, TestSi
     container->isScenceBoardWindow_ = false;
     EXPECT_NE(frameNode, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

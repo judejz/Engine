@@ -33,7 +33,7 @@
 #include "core/components_ng/pattern/select_overlay/select_overlay_property.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using ScrollableParentCallback = std::function<void(Axis, float, int32_t)>;
 
@@ -148,6 +148,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayManager);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_SELECT_OVERLAY_SELECT_OVERLAY_MANAGER_H

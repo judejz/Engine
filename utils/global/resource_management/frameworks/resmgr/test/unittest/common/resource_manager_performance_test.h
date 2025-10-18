@@ -16,7 +16,7 @@
 #ifndef RESOURCE_MANAGER_RESOURCE_MANANGER_PERF_TEST_H
 #define RESOURCE_MANAGER_RESOURCE_MANANGER_PERF_TEST_H
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 int ResourceManagerPerformanceFuncTest001(void);
@@ -53,5 +53,5 @@ int ResourceManagerPerformanceFuncTest031(void);
 int ResourceManagerPerformanceFuncTest032(void);
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

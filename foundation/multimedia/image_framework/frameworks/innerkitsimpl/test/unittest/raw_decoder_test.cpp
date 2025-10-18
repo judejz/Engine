@@ -22,9 +22,9 @@
 #include "mock_abs_image_decoder.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImagePlugin;
-namespace OHOS {
+using namespace Keels::Media;
+using namespace Keels::ImagePlugin;
+namespace Keels {
 namespace Multimedia {
 class RawDecoderTest : public testing::Test {
 public:
@@ -783,4 +783,4 @@ HWTEST_F(RawDecoderTest, GetDataTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "RawStreamTest: GetDataTest001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

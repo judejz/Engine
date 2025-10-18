@@ -18,7 +18,7 @@
 
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace {
 // The "0xD001400" is the domain ID for graphic module that alloted by the OS.
 #undef LOG_DOMAIN
@@ -61,6 +61,6 @@ namespace {
 #define VLOG_ERROR(errno, fmt, ...) VLOGE(fmt ", means %{public}s", ##__VA_ARGS__, strerror(errno))
 
 #define VLOG_ERROR_API(ret, api) VLOG_ERROR(ret, #api " failed with %{public}d", ret)
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_VSYNC_INCLUDE_VSYNC_LOG_H

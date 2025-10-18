@@ -29,7 +29,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_ng/property/measure_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 std::optional<SizeF> CheckBoxGroupLayoutAlgorithm::MeasureContent(
     const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
@@ -88,4 +88,4 @@ void CheckBoxGroupLayoutAlgorithm::InitializeParam()
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

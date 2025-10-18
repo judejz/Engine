@@ -17,7 +17,7 @@
 
 #include "ui/rs_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSNodeMap;
 
@@ -69,6 +69,6 @@ private:
     void CreateTextureExportRenderNodeInRT() override;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_CANVAS_NODE_H

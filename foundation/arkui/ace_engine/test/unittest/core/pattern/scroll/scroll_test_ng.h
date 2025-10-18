@@ -53,7 +53,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using namespace testing;
 using namespace testing::ext;
 constexpr float SCROLL_WIDTH = 480.f;
@@ -107,6 +107,6 @@ public:
     RefPtr<ScrollAccessibilityProperty> accessibilityProperty_;
     RefPtr<ScrollBar> scrollBar_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_SCROLL_SCROLL_TEST_NG_H

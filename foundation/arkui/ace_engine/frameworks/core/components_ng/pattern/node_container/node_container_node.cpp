@@ -14,7 +14,7 @@
  */
 #include "core/components_ng/pattern/node_container/node_container_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<FrameNode> NodeContainerNode::GetOrCreateNodeContainerNode(int32_t nodeId)
 {
     auto frameNode = GetFrameNode(V2::NODE_CONTAINER_ETS_TAG, nodeId);
@@ -47,4 +47,4 @@ void NodeContainerNode::OnReuse()
         PaintDebugBoundary(SystemProperties::GetDebugBoundaryEnabled());
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
