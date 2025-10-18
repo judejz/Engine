@@ -24,7 +24,7 @@
 #include "core/common/ace_engine.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 bool DumpHelperJni::Register(const std::shared_ptr<JNIEnv>& env)
 {
@@ -102,4 +102,4 @@ void DumpHelperJni::Dump(
     }
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

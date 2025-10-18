@@ -175,7 +175,7 @@
         cast##target->Reset##name();                                \
     } while (false)
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT ViewStackProcessor final {
 public:
     friend class ScopedViewStackProcessor;
@@ -342,7 +342,7 @@ public:
     {
         accountGetAccessToNodeId_ = elmtId;
         reservedNodeId_ = elmtId;
-        if (containerId_ != OHOS::Ace::INSTANCE_ID_UNDEFINED) {
+        if (containerId_ != Keels::Ace::INSTANCE_ID_UNDEFINED) {
             restoreInstanceId_ = Container::CurrentId();
             ContainerScope::UpdateCurrent(containerId_);
         }
@@ -385,9 +385,9 @@ public:
      */
     void StopGetAccessRecording()
     {
-        if (restoreInstanceId_ != OHOS::Ace::INSTANCE_ID_UNDEFINED) {
+        if (restoreInstanceId_ != Keels::Ace::INSTANCE_ID_UNDEFINED) {
             ContainerScope::UpdateCurrent(restoreInstanceId_);
-            restoreInstanceId_ = OHOS::Ace::INSTANCE_ID_UNDEFINED;
+            restoreInstanceId_ = Keels::Ace::INSTANCE_ID_UNDEFINED;
         }
         accountGetAccessToNodeId_ = ElementRegister::UndefinedElementId;
         reservedNodeId_ = ElementRegister::UndefinedElementId;
@@ -495,8 +495,8 @@ private:
     std::optional<UIState> visualState_ = std::nullopt;
     bool isBuilderNode_ = false;
     bool isExportTexture_ = false;
-    int32_t containerId_ = OHOS::Ace::INSTANCE_ID_UNDEFINED;
-    int32_t restoreInstanceId_ = OHOS::Ace::INSTANCE_ID_UNDEFINED;
+    int32_t containerId_ = Keels::Ace::INSTANCE_ID_UNDEFINED;
+    int32_t restoreInstanceId_ = Keels::Ace::INSTANCE_ID_UNDEFINED;
 
     ElementIdType recycleNodeId_ = ElementRegister::UndefinedElementId;
     // elmtId reserved for next component creation
@@ -512,7 +512,7 @@ private:
 
 class ACE_FORCE_EXPORT ScopedViewStackProcessor final {
 public:
-    ScopedViewStackProcessor(int32_t containerId = OHOS::Ace::INSTANCE_ID_UNDEFINED);
+    ScopedViewStackProcessor(int32_t containerId = Keels::Ace::INSTANCE_ID_UNDEFINED);
     ~ScopedViewStackProcessor();
 
 private:
@@ -520,5 +520,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(ScopedViewStackProcessor);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_VIEW_STACK_PROCESSOR_H

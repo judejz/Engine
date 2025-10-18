@@ -17,7 +17,7 @@
 #include "core/components_ng/pattern/waterflow/layout/top_down/water_flow_layout_info.h"
 #include "core/components_ng/pattern/waterflow/water_flow_item_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /**
  * @tc.name: WaterFlowLayoutInfoTest002
  * @tc.desc: Test functions in WaterFlowLayoutInfo.
@@ -596,4 +596,4 @@ HWTEST_F(WaterFlowTestNg, ScrollToIndex005, TestSize.Level1)
     FlushLayoutTask(frameNode_);
     EXPECT_FLOAT_EQ(pattern_->GetFinalPosition(), 1600.f);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

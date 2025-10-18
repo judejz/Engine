@@ -24,7 +24,7 @@
 #include "frameworks/core/components_ng/property/measure_utils.h"
 #include "frameworks/core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension TRIGGER_REFRESH_DISTANCE = 64.0_vp;
 } // namespace
@@ -185,4 +185,4 @@ void RefreshLayoutAlgorithm::PerformLayout(LayoutWrapper* layoutWrapper)
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

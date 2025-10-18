@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 // SpanBase
 std::optional<std::pair<int32_t, int32_t>> SpanBase::GetIntersectionInterval(std::pair<int32_t, int32_t> interval) const
 {
@@ -851,4 +851,4 @@ bool ExtSpan::IsAttributesEqual(const RefPtr<SpanBase>& other) const
 {
     return false;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

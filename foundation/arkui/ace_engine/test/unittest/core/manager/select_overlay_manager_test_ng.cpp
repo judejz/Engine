@@ -39,7 +39,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string ROOT_TAG("root");
 constexpr int32_t NODE_ID = 143;
@@ -2043,4 +2043,4 @@ HWTEST_F(SelectOverlayManagerTestNg, RemoveHoldSelectionCallback, TestSize.Level
     content.RemoveHoldSelectionCallback(id);
     EXPECT_EQ(content.selectionHoldId_, -1);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

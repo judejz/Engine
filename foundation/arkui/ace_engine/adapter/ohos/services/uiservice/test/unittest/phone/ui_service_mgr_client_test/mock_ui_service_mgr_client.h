@@ -28,7 +28,7 @@
 #include "ui_mgr_service.h"
 #include "ui_service_mgr_client.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockUIServiceMgrClient : public UIServiceMgrClient {
 public:
     static std::shared_ptr<UIServiceMgrClient> GetInstance();
@@ -59,5 +59,5 @@ ErrCode MockUIServiceMgrClient::Connect()
     }
     return ERR_OK;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // MOCK_FOUNDATION_AAFWK_MOCK_DATAOBS_MGR_CLIENT_H

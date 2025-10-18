@@ -22,7 +22,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr Dimension BORDER_RADIUS = 4.0_vp;
 constexpr Color STAR_PRESS_COLOR = Color(0x19182431);
@@ -235,6 +235,6 @@ private:
     Dimension borderRadius_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_RATING_RATING_THEME_H

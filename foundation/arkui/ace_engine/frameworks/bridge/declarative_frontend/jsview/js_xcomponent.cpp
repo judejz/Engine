@@ -31,7 +31,7 @@
 #include "frameworks/core/components_ng/base/view_abstract_model.h"
 #include "frameworks/core/components_ng/pattern/xcomponent/xcomponent_pattern.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 XComponentType ConvertToXComponentType(const std::string& type)
 {
@@ -70,9 +70,9 @@ XComponentModel* XComponentModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void SetControllerCallback(const JSRef<JSObject>& object, const JsiExecutionContext& execCtx)
 {
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
@@ -691,4 +691,4 @@ void JSXComponent::JsRenderFit(const JSCallbackInfo& args)
     }
     XComponentModel::GetInstance()->SetRenderFit(renderFit);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

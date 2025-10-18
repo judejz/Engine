@@ -25,7 +25,7 @@
 #include "base/utils/system_properties.h"
 #include "base/utils/utils.h"
 #include "core/components/theme/theme_attributes.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr uint32_t OHOS_THEME_ID = 125829872; // ohos_theme
@@ -612,7 +612,7 @@ void ResourceAdapterImpl::UpdateResourceManager(const std::string& bundleName, c
 bool ResourceAdapterImpl::GetRawFileDescription(
     const std::string& rawfileName, RawfileDescription& rawfileDescription) const
 {
-    OHOS::Global::Resource::ResourceManager::RawFileDescriptor descriptor;
+    Keels::Global::Resource::ResourceManager::RawFileDescriptor descriptor;
     auto manager = GetResourceManager();
     CHECK_NULL_RETURN(manager, false);
     auto state = manager->GetRawFileDescriptorFromHap(rawfileName, descriptor);
@@ -664,4 +664,4 @@ uint32_t ResourceAdapterImpl::GetSymbolById(uint32_t resId) const
     return result;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

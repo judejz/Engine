@@ -64,7 +64,7 @@
 #include "utils/point3.h"
 #include "utils/scalar.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace RSDrawing = Rosen::Drawing;
 using RSCanvas = Rosen::Drawing::Canvas;
 using RSImage = Rosen::Drawing::Image;
@@ -183,7 +183,7 @@ using RSEllipsisMode = Rosen::EllipsisModal;
 using RSSymbolAnimation = Rosen::RSSymbolAnimation;
 using RSSymbolAnimationConfig = Rosen::TextEngine::SymbolAnimationConfig;
 #endif
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #else
 #include "core/components_ng/render/drawing_mock.h"
 #endif

@@ -18,7 +18,7 @@
 
 #include "algo_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class ContrastFilter : public AlgoFilter {
 public:
@@ -36,5 +36,5 @@ private:
     GLint contrastID_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // CONTRAST_FILTER_H

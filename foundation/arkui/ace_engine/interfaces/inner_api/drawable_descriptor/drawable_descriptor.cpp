@@ -42,7 +42,7 @@
 #endif
 #endif
 
-namespace OHOS::Ace::Napi {
+namespace Keels::Ace::Napi {
 namespace {
 #ifndef PREVIEW
 const char DRAWABLEDESCRIPTOR_JSON_KEY_BACKGROUND[] = "background";
@@ -805,4 +805,4 @@ void AnimatedDrawableDescriptor::SetIterations(int32_t iterations)
         iterations_ = iterations;
     }
 }
-} // namespace OHOS::Ace::Napi
+} // namespace Keels::Ace::Napi

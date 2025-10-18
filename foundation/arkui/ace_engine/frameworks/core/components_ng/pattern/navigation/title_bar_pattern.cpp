@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr int32_t DEFAULT_ANIMATION_DURATION = 200;
@@ -1287,4 +1287,4 @@ void TitleBarPattern::OnWindowSizeChanged(int32_t width, int32_t height, WindowS
         titleBarNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF_AND_CHILD);
     } while (0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -21,7 +21,7 @@
 #include "common/rs_optional_trace.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr int32_t MAX_DIVISOR_NUM = 15;
@@ -165,4 +165,4 @@ int32_t RSRenderDisplaySync::GetNearestFrameRate(int32_t num, const std::vector<
     return rate;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

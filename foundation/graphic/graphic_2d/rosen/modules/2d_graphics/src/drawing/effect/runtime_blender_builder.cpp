@@ -18,7 +18,7 @@
 
 #include "impl_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 RuntimeBlenderBuilder::RuntimeBlenderBuilder(std::shared_ptr<RuntimeEffect> runtimeEffect) noexcept
@@ -36,4 +36,4 @@ void RuntimeBlenderBuilder::SetUniform(const std::string& name, float val)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -20,7 +20,7 @@
 
 #include "core/event/multimodal/voice_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct MultimodalProperties {
     std::string voiceLabel;
@@ -34,6 +34,6 @@ struct MultimodalProperties {
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_MULTIMODAL_MULTIMODAL_PROPERTIES_H

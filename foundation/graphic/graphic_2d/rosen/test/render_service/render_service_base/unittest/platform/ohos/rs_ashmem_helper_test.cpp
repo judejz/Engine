@@ -30,7 +30,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSAshmemHelperTest : public testing::Test {
 public:
@@ -315,4 +315,4 @@ HWTEST_F(RSAshmemHelperTest, ParseFromAshmemParcelTest, TestSize.Level1)
     EXPECT_EQ(rsAshmemHelper.ParseFromAshmemParcel(&ashmemParcel), nullptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

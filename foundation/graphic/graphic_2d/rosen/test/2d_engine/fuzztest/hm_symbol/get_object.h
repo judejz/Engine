@@ -18,7 +18,7 @@
 
 #include <securec.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 static const uint8_t* g_data = nullptr;
@@ -42,5 +42,5 @@ T GetObject()
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // GET_OBJECT_H

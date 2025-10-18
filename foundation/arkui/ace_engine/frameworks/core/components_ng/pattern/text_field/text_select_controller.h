@@ -30,7 +30,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 using OnAccessibilityCallback = std::function<void()>;
 } // namespace
@@ -247,6 +247,6 @@ private:
     TimeStamp lastAiPosTimeStamp_;
     TextAffinity textAffinity_ = TextAffinity::DOWNSTREAM;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_PATTERN_TEXT_SELECT_CONTROLLER_H

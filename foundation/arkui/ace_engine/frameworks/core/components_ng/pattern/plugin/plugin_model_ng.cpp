@@ -28,7 +28,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void PluginModelNG::Create(const RequestPluginInfo& pluginInfo)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -133,4 +133,4 @@ void PluginModelNG::SetHeight(FrameNode* frameNode, const Dimension& height)
     pluginLayoutProperty->UpdateUserDefinedIdealSize(CalcSize(std::nullopt, CalcLength(height)));
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(PluginLayoutProperty, RequestPluginInfo, pluginInfo, frameNode);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

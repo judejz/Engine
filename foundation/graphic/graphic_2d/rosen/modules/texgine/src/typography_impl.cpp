@@ -31,7 +31,7 @@
 #endif
 #include "word_breaker.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define MAXWIDTH 1e9
@@ -885,4 +885,4 @@ void TypographyImpl::ApplyAlignment()
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

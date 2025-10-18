@@ -18,8 +18,8 @@
 #include "bridge/declarative_frontend/jsview/models/menu_model_impl.h"
 #include "bridge/common/utils/utils.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkMenuCreate()

@@ -18,8 +18,8 @@
 #include "cj_lambda.h"
 #include "core/components_ng/pattern/list/list_item_group_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkListItemGroupCreate(

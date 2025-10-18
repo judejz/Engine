@@ -30,7 +30,7 @@
 #undef LOG_TAG
 #define LOG_TAG "BufferSourceStream"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 using namespace ImagePlugin;
@@ -173,4 +173,4 @@ OutputDataStream* BufferSourceStream::ToOutputDataStream()
     return new (std::nothrow) BufferPackerStream(inputBuffer_, dataSize_);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

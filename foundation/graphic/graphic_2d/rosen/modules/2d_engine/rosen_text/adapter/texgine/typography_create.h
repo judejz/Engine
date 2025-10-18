@@ -20,12 +20,12 @@
 
 #include "texgine/typography_builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTextEngine {
-class TypographyCreate : public ::OHOS::Rosen::TypographyCreate {
+class TypographyCreate : public ::Keels::Rosen::TypographyCreate {
 public:
-    TypographyCreate(const TypographyStyle& style, std::shared_ptr<OHOS::Rosen::FontCollection> collection);
+    TypographyCreate(const TypographyStyle& style, std::shared_ptr<Keels::Rosen::FontCollection> collection);
     void PushStyle(const TextStyle& style) override;
     void PopStyle() override;
     void AppendText(const std::u16string& text) override;
@@ -38,6 +38,6 @@ private:
 };
 } // namespace AdapterTextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_ADAPTER_TEXGINE_TYPOGRAPHY_CREATE_H

@@ -32,7 +32,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t NODE_CONTENT_INIT_STATUS = 1000;
 constexpr int32_t NODE_CONTENT_ATTACH_TO_TREE = 1001;
@@ -164,4 +164,4 @@ HWTEST_F(ContentSlotSyntaxTestNg, ContentSlotSyntaxTest002, TestSize.Level1)
     EXPECT_EQ(*userData, NODE_CONTENT_DETACH_FROM_TREE);
     delete userData;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

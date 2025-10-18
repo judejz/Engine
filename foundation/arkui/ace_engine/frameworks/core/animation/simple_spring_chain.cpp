@@ -17,7 +17,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr double DEFAULT_CHAIN_STIFFNESS = 228.0;
@@ -150,4 +150,4 @@ double SpringChainProperty::GetDefaultFriction()
     return DEFAULT_FRICTION;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

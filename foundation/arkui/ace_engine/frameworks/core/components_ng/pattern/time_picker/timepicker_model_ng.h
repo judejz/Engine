@@ -19,7 +19,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/pattern/time_picker/timepicker_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using TimeChangeEvent = std::function<void(const BaseEventInfo* info)>;
 
 class ACE_EXPORT TimePickerModelNG : public TimePickerModel {
@@ -78,6 +78,6 @@ public:
         std::function<void(const std::string&)>&& onChange, TimePickerDialogEvent& timePickerDialogEvent,
         const std::vector<ButtonInfo>& buttonInfos) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TIME_PICKER_TIME_PICKER_MODEL_NG_H

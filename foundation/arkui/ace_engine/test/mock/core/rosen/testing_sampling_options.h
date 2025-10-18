@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_SAMPLING_OPTIONS_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_SAMPLING_OPTIONS_H
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 enum class FilterMode {
     NEAREST,
     LINEAR,
@@ -48,5 +48,5 @@ public:
     TestingSamplingOptions(const TestingCubicResampler& c) {}
     ~TestingSamplingOptions() = default;
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_SAMPLING_OPTIONS_H

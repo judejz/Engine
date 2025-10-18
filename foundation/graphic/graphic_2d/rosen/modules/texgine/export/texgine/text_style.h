@@ -26,7 +26,7 @@
 #include "symbol_engine/hm_symbol_txt.h"
 
 #include "draw/pen.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 /*
@@ -146,6 +146,6 @@ struct TextStyle {
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_EXPORT_TEXGINE_TEXT_STYLE_H

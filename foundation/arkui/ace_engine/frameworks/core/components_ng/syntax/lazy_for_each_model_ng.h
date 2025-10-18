@@ -23,7 +23,7 @@
 #include "core/components_ng/syntax/lazy_for_each_model.h"
 #include "core/components_ng/syntax/lazy_for_each_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT LazyForEachModelNG : public LazyForEachModel {
 public:
     void Create(const RefPtr<LazyForEachActuator>& actuator) override
@@ -55,6 +55,6 @@ private:
         stack->Push(lazyForEach);
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_FOR_EACH_FOR_EACH_MODEL_NG_H

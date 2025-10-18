@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ImageCompressorTest : public testing::Test {
 public:
@@ -227,4 +227,4 @@ HWTEST_F(ImageCompressorTest, TestSwitch001, TestSize.Level1)
     ASSERT_TRUE(instance->CanCompress());
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

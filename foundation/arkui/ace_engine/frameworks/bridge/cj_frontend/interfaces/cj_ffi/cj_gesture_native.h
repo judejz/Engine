@@ -25,7 +25,7 @@
 #include "cj_animate_param_ffi.h"
 #include "core/interfaces/native/node/node_api.h"
 
-class NativeGesture : public OHOS::FFI::FFIData {
+class NativeGesture : public Keels::FFI::FFIData {
 public:
     NativeGesture() : FFIData() {}
 
@@ -43,7 +43,7 @@ private:
     ArkUIGesture* gesture_;
 };
 
-class NativeGestureGroup : public OHOS::FFI::FFIData {
+class NativeGestureGroup : public Keels::FFI::FFIData {
 public:
     NativeGestureGroup() : FFIData() {}
 

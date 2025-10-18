@@ -16,7 +16,7 @@
 #include "core/components_ng/pattern/loading_progress/loading_progress_layout_algorithm.h"
 #include "core/components_ng/pattern/loading_progress/loading_progress_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 LoadingProgressLayoutAlgorithm::LoadingProgressLayoutAlgorithm() = default;
 
@@ -39,4 +39,4 @@ std::optional<SizeF> LoadingProgressLayoutAlgorithm::MeasureContent(
     return SizeF(diameter, diameter);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

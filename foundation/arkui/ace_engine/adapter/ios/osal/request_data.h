@@ -19,7 +19,7 @@
 #include <map>
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class RequestData {
 public:
     const std::string GetUrl() const
@@ -79,6 +79,6 @@ private:
     std::string method_;
     std::string responseType_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_IOS_OSAL_REQUESTDATA_H

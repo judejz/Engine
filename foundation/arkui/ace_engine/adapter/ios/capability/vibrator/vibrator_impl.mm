@@ -17,7 +17,7 @@
 
 #import "iOSVibratorManager.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 VibratorImpl::VibratorImpl(const RefPtr<TaskExecutor>& taskExecutor) : Vibrator(taskExecutor) {}
 
@@ -40,4 +40,4 @@ void VibratorImpl::Vibrate(const std::string& effectId)
 }
 
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

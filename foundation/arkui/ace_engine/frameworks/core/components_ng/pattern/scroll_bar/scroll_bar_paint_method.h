@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/scroll/inner/scroll_bar.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ScrollBarPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(ScrollBarPaintMethod, NodePaintMethod)
@@ -50,6 +50,6 @@ private:
     WeakPtr<ScrollBar> scrollBar_;
     WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCROLL_BAR_SCROLL_BAR_PAINT_METHOD_H

@@ -15,9 +15,9 @@
 
 #include "bridge/cj_frontend/cppview/data_change_listener.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
-using namespace OHOS::Ace::V2;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
+using namespace Keels::Ace::V2;
 
 CJDataChangeListener::CJDataChangeListener() : FFIData()
 {

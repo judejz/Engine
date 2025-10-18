@@ -20,10 +20,10 @@
 
 #include "core/components_ng/pattern/remote_window/remote_window_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class RemoteWindowModelImpl : public RemoteWindowModel {
 public:
-    void Create(const std::shared_ptr<OHOS::Rosen::RSNode>& rsNode) override;
+    void Create(const std::shared_ptr<Keels::Rosen::RSNode>& rsNode) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_REMOTE_WINDOW_MODEL_IMPL_H

@@ -32,7 +32,7 @@
 #include "core/components_ng/property/calc_length.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const std::string BORDERZERO = "0.0";
 enum class MeasureType {
     MATCH_PARENT,
@@ -562,6 +562,6 @@ using PaddingProperty = PaddingPropertyT<CalcLength>;
 using MarginProperty = PaddingProperty;
 using PaddingPropertyF = PaddingPropertyT<float>;
 using MarginPropertyF = PaddingPropertyT<float>;
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PROPERTIES_MEASURE_PROPERTIES_H

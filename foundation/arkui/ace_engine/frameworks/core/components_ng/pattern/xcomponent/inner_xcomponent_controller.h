@@ -22,10 +22,10 @@
 
 #include "interfaces/inner_api/xcomponent_controller/xcomponent_controller.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class ImageAnalyzerState;
 using OnAnalyzedCallback = std::optional<std::function<void(ImageAnalyzerState)>>;
-class InnerXComponentController : public OHOS::Ace::XComponentController {
+class InnerXComponentController : public Keels::Ace::XComponentController {
 public:
     InnerXComponentController() = default;
     ~InnerXComponentController() override = default;
@@ -75,5 +75,5 @@ private:
     ConfigSurfaceImpl configSurfaceImpl_;
     std::string surfaceId_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_XCOMPONENT_INNER_XCOMPONENT_CONTROLLER_H

@@ -21,7 +21,7 @@
 
 #include "variant_span.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 struct NewSpanInfo {
@@ -36,6 +36,6 @@ public:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_BIDI_PROCESSER_H

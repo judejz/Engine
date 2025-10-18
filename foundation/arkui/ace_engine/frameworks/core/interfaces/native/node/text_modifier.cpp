@@ -22,7 +22,7 @@
 #include "frameworks/core/components/common/layout/constants.h"
 #include "frameworks/core/components/common/properties/text_style.h"
 #include "frameworks/core/components_ng/pattern/text/text_model_ng.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension DEFAULT_LINE_HEIGHT = Dimension(0.0, DimensionUnit::PX);
 constexpr TextDecoration DEFAULT_TEXT_DECORATION = TextDecoration::NONE;
@@ -39,9 +39,9 @@ constexpr Dimension DEFAULT_FONT_SIZE = 16.0_fp;
 constexpr FontWeight DEFAULT_FONT_WEIGHT = FontWeight::NORMAL;
 constexpr Ace::FontStyle DEFAULT_FONT_STYLE = Ace::FontStyle::NORMAL;
 const std::string DEFAULT_FAMILY = "HarmonyOS Sans";
-const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL, OHOS::Ace::FontStyle::ITALIC };
-const std::vector<OHOS::Ace::TextAlign> TEXT_ALIGNS = { OHOS::Ace::TextAlign::START, OHOS::Ace::TextAlign::CENTER,
-    OHOS::Ace::TextAlign::END, OHOS::Ace::TextAlign::JUSTIFY, OHOS::Ace::TextAlign::LEFT, OHOS::Ace::TextAlign::RIGHT };
+const std::vector<Keels::Ace::FontStyle> FONT_STYLES = { Keels::Ace::FontStyle::NORMAL, Keels::Ace::FontStyle::ITALIC };
+const std::vector<Keels::Ace::TextAlign> TEXT_ALIGNS = { Keels::Ace::TextAlign::START, Keels::Ace::TextAlign::CENTER,
+    Keels::Ace::TextAlign::END, Keels::Ace::TextAlign::JUSTIFY, Keels::Ace::TextAlign::LEFT, Keels::Ace::TextAlign::RIGHT };
 const std::vector<TextHeightAdaptivePolicy> HEIGHT_ADAPTIVE_POLICY = { TextHeightAdaptivePolicy::MAX_LINES_FIRST,
     TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST, TextHeightAdaptivePolicy::LAYOUT_CONSTRAINT_FIRST };
 const std::vector<WordBreak> WORD_BREAK_TYPES = { WordBreak::NORMAL, WordBreak::BREAK_ALL, WordBreak::BREAK_WORD };
@@ -81,7 +81,7 @@ void ResetFontStyle(NodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    TextModelNG::SetItalicFontStyle(frameNode, OHOS::Ace::FontStyle::NORMAL);
+    TextModelNG::SetItalicFontStyle(frameNode, Keels::Ace::FontStyle::NORMAL);
 }
 
 void SetTextAlign(NodeHandle node, uint32_t testAlign)
@@ -98,7 +98,7 @@ void ResetTextAlign(NodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    TextModelNG::SetTextAlign(frameNode, OHOS::Ace::TextAlign::START);
+    TextModelNG::SetTextAlign(frameNode, Keels::Ace::TextAlign::START);
 }
 void SetFontColor(NodeHandle node, uint32_t color)
 {
@@ -122,10 +122,10 @@ void SetFontSize(NodeHandle node, double fontSize, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
 
-    if (fontSize < 0 || unitEnum < OHOS::Ace::DimensionUnit::PX || unitEnum > OHOS::Ace::DimensionUnit::CALC ||
-        unitEnum == OHOS::Ace::DimensionUnit::PERCENT) {
+    if (fontSize < 0 || unitEnum < Keels::Ace::DimensionUnit::PX || unitEnum > Keels::Ace::DimensionUnit::CALC ||
+        unitEnum == Keels::Ace::DimensionUnit::PERCENT) {
         auto pipelineContext = PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(pipelineContext);
         auto theme = pipelineContext->GetTheme<TextTheme>();
@@ -133,7 +133,7 @@ void SetFontSize(NodeHandle node, double fontSize, int unit)
         CalcDimension fontSize = theme->GetTextStyle().GetFontSize();
         TextModelNG::SetFontSize(frameNode, fontSize);
     } else {
-        TextModelNG::SetFontSize(frameNode, Dimension(fontSize, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+        TextModelNG::SetFontSize(frameNode, Dimension(fontSize, static_cast<Keels::Ace::DimensionUnit>(unit)));
     }
 }
 void ResetFontSize(NodeHandle node)
@@ -499,4 +499,4 @@ ArkUITextModifierAPI GetTextModifier()
 
     return modifier;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

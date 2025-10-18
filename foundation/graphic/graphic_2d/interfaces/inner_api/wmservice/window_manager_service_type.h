@@ -21,7 +21,7 @@
 #include <promise.h>
 #include <window_manager_type.h>
 
-namespace OHOS {
+namespace Keels {
 enum WMSDisplayDirection {
     WMS_DISPLAY_DIRECTION_DOWN = 0,
     WMS_DISPLAY_DIRECTION_LEFT = 1,
@@ -56,6 +56,6 @@ using PromiseGSError = Promise<GSError>;
 using PromiseWMSImageInfo = Promise<WMSImageInfo>;
 using PromisePowerStatus = Promise<PowerStatus>;
 using PromiseBacklight = Promise<Backlight>;
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WMSERVICE_WINDOW_MANAGER_SERVICE_TYPE_H

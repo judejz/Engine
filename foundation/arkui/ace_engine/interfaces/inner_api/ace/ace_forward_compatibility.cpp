@@ -28,7 +28,7 @@
 #include "parameters.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 namespace {
 constexpr uint32_t ARKUI_NEW_PIPELINE_MIN_VERSION = 9;
@@ -60,7 +60,7 @@ void AceForwardCompatibility::Init(
         isForceOldPipeline_ = true;
     } else {
 #ifdef OHOS_PLATFORM
-        isForceOldPipeline_ = OHOS::system::GetBoolParameter("persist.arkui.libace.og", true);
+        isForceOldPipeline_ = Keels::system::GetBoolParameter("persist.arkui.libace.og", true);
 #else
         isForceOldPipeline_ = true;
 #endif
@@ -78,7 +78,7 @@ bool AceForwardCompatibility::IsForceOldPipeline()
         return isForceOldPipeline_;
     }
 #ifdef OHOS_PLATFORM
-    return OHOS::system::GetBoolParameter("persist.arkui.libace.og", true);
+    return Keels::system::GetBoolParameter("persist.arkui.libace.og", true);
 #else
     return true;
 #endif
@@ -139,4 +139,4 @@ void AceForwardCompatibility::ReclaimFileCache(int32_t pid)
     LOGI("ReclaimFileCache end");
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

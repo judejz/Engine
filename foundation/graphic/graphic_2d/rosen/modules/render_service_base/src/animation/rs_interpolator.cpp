@@ -26,7 +26,7 @@
 #include "animation/rs_steps_interpolator.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 const std::shared_ptr<RSInterpolator> RSInterpolator::DEFAULT =
     std::make_shared<RSCubicBezierInterpolator>(0.42f, 0.0f, 0.58f, 1.0f);
@@ -229,4 +229,4 @@ float RSCustomInterpolator::InterpolateImpl(float input) const
     return ret;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

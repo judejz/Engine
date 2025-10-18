@@ -19,7 +19,7 @@
 #include <string>
 #include <functional>
 
-namespace OHOS {
+namespace Keels {
 struct CJErrorObject {
     const char* name;
     const char* message;
@@ -59,6 +59,6 @@ public:
     static CJEnvMethods* LoadInstance();
 };
 
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_ABILITY_RUNTIME_CJ_ENVSETUP_H

@@ -16,11 +16,11 @@
 #include "adapter/ohos/capability/environment/environment_impl.h"
 #include "core/common/ace_application_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 EnvironmentImpl::EnvironmentImpl(const RefPtr<TaskExecutor>& taskExecutor) : Environment(taskExecutor) {}
 
 std::string EnvironmentImpl::GetAccessibilityEnabled()
 {
     return AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ? "true" : "false";
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

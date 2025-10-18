@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class SocPerfClient {
 public:
     SocPerfClient() = default;
@@ -26,6 +26,6 @@ public:
     static SocPerfClient& GetInstance();
     virtual void PerfRequest(int32_t cmdId, const std::string& msg) {};
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_PERF_SOCPERF_CLIENT_H

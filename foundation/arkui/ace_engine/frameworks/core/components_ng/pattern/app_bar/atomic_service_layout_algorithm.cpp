@@ -19,9 +19,9 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_algorithm.h"
 #include "core/pipeline_ng/pipeline_context.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void AtomicServiceLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
 {
     LinearLayoutAlgorithm::Layout(layoutWrapper);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

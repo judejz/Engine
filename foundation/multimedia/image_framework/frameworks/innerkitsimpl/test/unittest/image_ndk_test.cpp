@@ -26,7 +26,7 @@
 #include "raw_file.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static constexpr int32_t UNSUCCESS = -1;
 class ImageNdkTest : public testing::Test {
@@ -585,4 +585,4 @@ HWTEST_F(ImageNdkTest, OH_ImageSource_InitNativeTest, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_ImageSource_InitNativeTest end";
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

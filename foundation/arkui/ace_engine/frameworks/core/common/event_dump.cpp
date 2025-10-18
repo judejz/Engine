@@ -15,7 +15,7 @@
 
 #include "core/common/event_dump.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr size_t MAX_EVENT_TREE_RECORD_CNT = 5;
 constexpr size_t MAX_FRAME_NODE_CNT = 256;
@@ -230,4 +230,4 @@ void EventTreeRecord::Dump(
         ++index;
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

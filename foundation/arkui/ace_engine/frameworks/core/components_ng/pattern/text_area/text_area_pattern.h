@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/text_area/text_area_layout_algorithm.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextAreaPattern : public TextFieldPattern {
     DECLARE_ACE_TYPE(TextAreaPattern, TextFieldPattern);
 
@@ -30,6 +30,6 @@ public:
         return MakeRefPtr<TextAreaLayoutAlgorithm>();
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_AREA_TEXT_AREA_LAYOUT_ALGORITHM_H

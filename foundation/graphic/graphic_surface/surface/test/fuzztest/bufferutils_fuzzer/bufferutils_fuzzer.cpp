@@ -23,7 +23,7 @@
 #include "buffer_utils.h"
 #include <message_parcel.h>
 
-namespace OHOS {
+namespace Keels {
 namespace {
 const uint8_t* g_data = nullptr;
 size_t g_size = 0;
@@ -64,7 +64,7 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     // get data
     int fd = GetData<int>();
     BufferRequestConfig rqConfig = GetData<BufferRequestConfig>();
-    OHOS::Rect rect = GetData<OHOS::Rect>();
+    Keels::Rect rect = GetData<Keels::Rect>();
     int64_t timestamp = GetData<int64_t>();
     BufferFlushConfigWithDamages flConfig = {
         .damages = { rect },
@@ -109,12 +109,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
 
     return true;
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

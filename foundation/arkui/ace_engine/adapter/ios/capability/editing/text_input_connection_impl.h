@@ -30,7 +30,7 @@ if (dispatch_queue_get_label(DISPATCH_CURRENT_QUEUE_LABEL) == dispatch_queue_get
 #endif
 typedef void(^TextInputNoParamsBlock)(void);
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class TextInputConnectionImpl : public TextInputConnection {
 public:
@@ -51,6 +51,6 @@ private:
     bool needFireChangeEvent_ = true;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_IOS_CAPABILITY_EDITING_TEXT_INPUT_CONNECTION_IMPL_H

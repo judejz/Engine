@@ -34,7 +34,7 @@
 #include "core/components_v2/extensions/events/on_area_change_extension.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const char DEFAULT_HAR_BUNDLE_NAME[] = "__harDefaultBundleName__";
 const char DEFAULT_HAR_MODULE_NAME[] = "__harDefaultModuleName__";
@@ -563,4 +563,4 @@ bool ViewAbstract::ParseEditMenuOptions(CjOnCreateMenu& cjOnCreateMenu, CjOnMenu
     return true;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

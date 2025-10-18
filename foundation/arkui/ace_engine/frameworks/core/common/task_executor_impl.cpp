@@ -34,7 +34,7 @@
 #include "core/common/container_scope.h"
 #include "core/common/task_runner_adapter_factory.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int32_t GPU_THREAD_PRIORITY = -10;
 constexpr int32_t UI_THREAD_PRIORITY = -15;
@@ -120,7 +120,7 @@ TaskExecutorImpl::TaskExecutorImpl(const RefPtr<TaskExecutorImpl>& taskExecutor)
     gpuRunner_ = taskExecutor->gpuRunner_;
 }
 
-TaskExecutorImpl::TaskExecutorImpl(const OHOS::Ace::TaskRunners& taskRunners)
+TaskExecutorImpl::TaskExecutorImpl(const Keels::Ace::TaskRunners& taskRunners)
 {
     jsRunner_ = TaskRunnerAdapterFactory::Create(false, GenJsThreadName());
 
@@ -156,7 +156,7 @@ void TaskExecutorImpl::InitOtherThreads(ThreadModelImpl* threadModel)
     }
 }
 
-void TaskExecutorImpl::InitOtherThreads(const OHOS::Ace::TaskRunners& taskRunners)
+void TaskExecutorImpl::InitOtherThreads(const Keels::Ace::TaskRunners& taskRunners)
 {
     uiRunner_ = taskRunners.GetUITaskRunner();
     ioRunner_ = taskRunners.GetIOTaskRunner();
@@ -410,4 +410,4 @@ void TaskExecutorImpl::RemoveTaskFromTaskRunner(const RefPtr<TaskRunnerAdapter>&
     CHECK_NULL_VOID(taskRunner);
     taskRunner->RemoveTask(name);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

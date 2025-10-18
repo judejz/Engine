@@ -22,7 +22,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const bool DEFAULT_SHOW_STEPS = false;
 const bool DEFAULT_SHOW_TIPS = false;
 const std::vector<SliderModel::SliderMode> SLIDER_MODE = {
@@ -80,7 +80,7 @@ void SetSliderStepSize(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension size = Dimension(static_cast<double>(value), static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension size = Dimension(static_cast<double>(value), static_cast<Keels::Ace::DimensionUnit>(unit));
     SliderModelNG::SetStepSize(frameNode, size);
 }
 
@@ -101,9 +101,9 @@ void SetBlockSize(ArkUINodeHandle node, ArkUI_Float32 widthVal, int widthUnit, A
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension blockWidth = Dimension(static_cast<double>(widthVal), static_cast<OHOS::Ace::DimensionUnit>(widthUnit));
+    Dimension blockWidth = Dimension(static_cast<double>(widthVal), static_cast<Keels::Ace::DimensionUnit>(widthUnit));
     Dimension blockHeight =
-        Dimension(static_cast<double>(heightVal), static_cast<OHOS::Ace::DimensionUnit>(heightUnit));
+        Dimension(static_cast<double>(heightVal), static_cast<Keels::Ace::DimensionUnit>(heightUnit));
 
     if (LessNotEqual(blockWidth.Value(), 0.0)) {
         blockWidth.SetValue(0.0);
@@ -125,7 +125,7 @@ void SetTrackBorderRadius(ArkUINodeHandle node, float value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension radius = Dimension(static_cast<double>(value), static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension radius = Dimension(static_cast<double>(value), static_cast<Keels::Ace::DimensionUnit>(unit));
     SliderModelNG::SetTrackBorderRadius(frameNode, radius);
 }
 
@@ -168,7 +168,7 @@ void SetBlockBorderWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension width = Dimension(static_cast<double>(value), static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension width = Dimension(static_cast<double>(value), static_cast<Keels::Ace::DimensionUnit>(unit));
     SliderModelNG::SetBlockBorderWidth(frameNode, width);
 }
 
@@ -249,7 +249,7 @@ void SetThickness(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension thickness = Dimension(static_cast<double>(value), static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension thickness = Dimension(static_cast<double>(value), static_cast<Keels::Ace::DimensionUnit>(unit));
     SliderModelNG::SetThickness(frameNode, thickness);
 }
 
@@ -384,8 +384,8 @@ void SetSliderBlockPath(
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto path = AceType::MakeRefPtr<Path>();
-    auto width = Dimension((*attribute)[0], static_cast<OHOS::Ace::DimensionUnit>(1));
-    auto height = Dimension((*attribute)[1], static_cast<OHOS::Ace::DimensionUnit>(1));
+    auto width = Dimension((*attribute)[0], static_cast<Keels::Ace::DimensionUnit>(1));
+    auto height = Dimension((*attribute)[1], static_cast<Keels::Ace::DimensionUnit>(1));
     std::string pathCommands(commands);
     path->SetWidth(width);
     path->SetHeight(height);
@@ -400,10 +400,10 @@ void SetSliderBlockShape(ArkUINodeHandle node, const char* type, const ArkUI_Flo
     if (std::strcmp(type, "rect") == 0) {
         auto shape = AceType::MakeRefPtr<ShapeRect>();
         // 0 width 1 height 2 radiusWith 3 radius Height
-        auto width = Dimension(attribute[0], static_cast<OHOS::Ace::DimensionUnit>(1));
-        auto height = Dimension(attribute[1], static_cast<OHOS::Ace::DimensionUnit>(1));
-        auto radiusWidth = Dimension(attribute[2], static_cast<OHOS::Ace::DimensionUnit>(1));
-        auto radiusHeight = Dimension(attribute[3], static_cast<OHOS::Ace::DimensionUnit>(1));
+        auto width = Dimension(attribute[0], static_cast<Keels::Ace::DimensionUnit>(1));
+        auto height = Dimension(attribute[1], static_cast<Keels::Ace::DimensionUnit>(1));
+        auto radiusWidth = Dimension(attribute[2], static_cast<Keels::Ace::DimensionUnit>(1));
+        auto radiusHeight = Dimension(attribute[3], static_cast<Keels::Ace::DimensionUnit>(1));
         shape->SetWidth(width);
         shape->SetHeight(height);
         shape->SetRadiusWidth(radiusWidth);
@@ -413,8 +413,8 @@ void SetSliderBlockShape(ArkUINodeHandle node, const char* type, const ArkUI_Flo
     if (std::strcmp(type, "circle") == 0) {
         auto shape = AceType::MakeRefPtr<Circle>();
         // 0 width 1 height
-        auto width = Dimension(attribute[0], static_cast<OHOS::Ace::DimensionUnit>(1));
-        auto height = Dimension(attribute[1], static_cast<OHOS::Ace::DimensionUnit>(1));
+        auto width = Dimension(attribute[0], static_cast<Keels::Ace::DimensionUnit>(1));
+        auto height = Dimension(attribute[1], static_cast<Keels::Ace::DimensionUnit>(1));
         shape->SetWidth(width);
         shape->SetHeight(height);
         SliderModelNG::SetBlockShape(frameNode, shape);
@@ -422,8 +422,8 @@ void SetSliderBlockShape(ArkUINodeHandle node, const char* type, const ArkUI_Flo
     if (std::strcmp(type, "ellipse") == 0) {
         auto shape = AceType::MakeRefPtr<Ellipse>();
         // 0 width 1 height
-        auto width = Dimension(attribute[0], static_cast<OHOS::Ace::DimensionUnit>(1));
-        auto height = Dimension(attribute[1], static_cast<OHOS::Ace::DimensionUnit>(1));
+        auto width = Dimension(attribute[0], static_cast<Keels::Ace::DimensionUnit>(1));
+        auto height = Dimension(attribute[1], static_cast<Keels::Ace::DimensionUnit>(1));
         shape->SetWidth(width);
         shape->SetHeight(height);
         SliderModelNG::SetBlockShape(frameNode, shape);
@@ -469,7 +469,7 @@ void SetSelectedBorderRadius(ArkUINodeHandle node, float value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension radius = Dimension(static_cast<double>(value), static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension radius = Dimension(static_cast<double>(value), static_cast<Keels::Ace::DimensionUnit>(unit));
     SliderModelNG::SetSelectedBorderRadius(frameNode, radius);
 }
 
@@ -823,4 +823,4 @@ void SetSliderChange(ArkUINodeHandle node, void* extraParam)
 }
 
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

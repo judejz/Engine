@@ -29,7 +29,7 @@
 #include "common/rs_vector2.h"
 #include "render/rs_image.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class ParticleUpdator : uint32_t { NONE = 0, RANDOM, CURVE };
 
@@ -485,6 +485,6 @@ private:
     std::vector<std::shared_ptr<RSImage>> imageVector_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_RENDER_PARTICLE_H

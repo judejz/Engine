@@ -19,7 +19,7 @@
 #include "core/animation/evaluator.h"
 #include "core/components/common/properties/shadow_config.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 Shadow Shadow::Blend(const Shadow& to, const Shadow& from, float progress)
 {
@@ -70,4 +70,4 @@ Shadow Shadow::CreateShadow(ShadowStyle style)
     }
     return ShadowConfig::NoneShadow;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

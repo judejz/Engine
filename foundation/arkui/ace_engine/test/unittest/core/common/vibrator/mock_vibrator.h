@@ -18,7 +18,7 @@
 #include "core/common/vibrator/vibrator.h"
 #include "core/common/vibrator/vibrator_interface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockVibrator : public Vibrator {
     DECLARE_ACE_TYPE(MockVibrator, Vibrator);
 
@@ -36,5 +36,5 @@ public:
 
     MOCK_METHOD(RefPtr<Vibrator>, GetVibrator, (const RefPtr<TaskExecutor>& taskExecutor), (override));
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_TEST_UNITTEST_VIBRATOR_MOCK_VIBRATOR_H

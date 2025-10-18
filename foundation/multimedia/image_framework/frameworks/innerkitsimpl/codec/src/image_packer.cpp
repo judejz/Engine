@@ -40,7 +40,7 @@
 #undef LOG_TAG
 #define LOG_TAG "ImagePacker"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace ImagePlugin;
 using namespace MultimediaPlugin;
@@ -393,4 +393,4 @@ ImagePacker::ImagePacker() {}
 
 ImagePacker::~ImagePacker() {}
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

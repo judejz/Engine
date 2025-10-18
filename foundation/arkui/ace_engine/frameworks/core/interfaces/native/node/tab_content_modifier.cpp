@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/tabs/tab_content_model_ng.h"
 #include "core/interfaces/native/node/view_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void SetTabContentBuilder(ArkUINodeHandle node, ArkUI_Int32 methodId)
 {
@@ -58,4 +58,4 @@ const CJUITabContentModifier* GetCJUITabContentModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

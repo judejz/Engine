@@ -18,7 +18,7 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSSheet : public JSViewAbstract, public JSInteractableView {
 public:
@@ -26,6 +26,6 @@ public:
     static void JSBind(BindingTarget globalObj);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif

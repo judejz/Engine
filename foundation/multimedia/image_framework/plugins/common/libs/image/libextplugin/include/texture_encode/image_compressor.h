@@ -24,7 +24,7 @@
 #include "CL/cl_ext.h"
 #include "opencl_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 namespace AstcEncBasedCl {
 
@@ -66,5 +66,5 @@ CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClEncImage(
 CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClClose(ClAstcHandle* handle);
 } // namespace AstcEncBasedCl
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif

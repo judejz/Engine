@@ -16,10 +16,10 @@
 #include "hisysevent.h"
 #include "hilog_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
-using HiSysEventNameSpace = OHOS::HiviewDFX::HiSysEvent;
+using HiSysEventNameSpace = Keels::HiviewDFX::HiSysEvent;
 
 void ReportInitResourceManagerFail(const std::string& bundleName, const std::string& errMsg)
 {

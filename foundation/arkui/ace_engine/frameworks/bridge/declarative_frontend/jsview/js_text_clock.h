@@ -20,7 +20,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "frameworks/core/components/text_clock/text_clock_controller.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSTextClock : public JSViewAbstract, public JSInteractableView {
 public:
     static void JSBind(BindingTarget globalObj);
@@ -65,5 +65,5 @@ private:
     std::vector<RefPtr<TextClockController>> controller_;
     ACE_DISALLOW_COPY_AND_MOVE(JSTextClockController);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_TEXT_CLOCK_H

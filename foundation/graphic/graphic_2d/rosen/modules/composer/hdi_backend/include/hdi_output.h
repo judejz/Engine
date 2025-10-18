@@ -28,7 +28,7 @@
 #include "hdi_screen.h"
 #include "vsync_sampler.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 using LayerPtr = std::shared_ptr<HdiLayer>;
@@ -147,6 +147,6 @@ private:
     std::map<LayerInfoPtr, sptr<SyncFence>> GetLayersReleaseFenceLocked();
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HDI_BACKEND_HDI_OUTPUT_H

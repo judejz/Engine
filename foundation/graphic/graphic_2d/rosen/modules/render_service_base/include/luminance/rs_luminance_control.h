@@ -21,7 +21,7 @@
 #include "common/rs_macros.h"
 #include "screen_manager/screen_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum HDR_TYPE : int32_t {
@@ -94,6 +94,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_RS_LUMINANCE_CONTROL_H

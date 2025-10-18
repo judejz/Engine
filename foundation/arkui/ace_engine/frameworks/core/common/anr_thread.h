@@ -20,7 +20,7 @@
 #include <cstdint>
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class AnrThread {
 public:
     static void Start();
@@ -28,5 +28,5 @@ public:
     using Task = std::function<void()>;
     static bool PostTaskToTaskRunner(Task&& task, uint32_t delayTime, const std::string& name);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

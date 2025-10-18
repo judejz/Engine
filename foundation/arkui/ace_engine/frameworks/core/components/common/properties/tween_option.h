@@ -33,7 +33,7 @@
 #include "core/components/common/properties/decoration.h"
 #include "core/components/common/properties/motion_path_option.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class TweenOption final {
 public:
@@ -381,6 +381,6 @@ private:
     bool allowRunningAsynchronously_ = false;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_TWEEN_OPTION_H

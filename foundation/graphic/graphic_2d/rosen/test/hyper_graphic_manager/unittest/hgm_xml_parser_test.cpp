@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HgmXmlParserTest : public testing::Test {
 public:
@@ -76,4 +76,4 @@ HWTEST_F(HgmXmlParserTest, Parse, Function | SmallTest | Level1)
     parser->GetParsedData();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

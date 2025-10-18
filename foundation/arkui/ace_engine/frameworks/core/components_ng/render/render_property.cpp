@@ -20,7 +20,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 std::string ImageRepeatToString(ImageRepeat type)
 {
@@ -430,4 +430,4 @@ void PointLightProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const Ins
         json->PutExtAttr("LightPosition", JsonUtil::Create(true), filter);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

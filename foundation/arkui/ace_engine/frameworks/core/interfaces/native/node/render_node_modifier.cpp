@@ -33,7 +33,7 @@
 #include "core/components_ng/render/render_context.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 enum class LengthMetricsUnit : int32_t { DEFAULT = 0, PX };
 
@@ -552,4 +552,4 @@ const CJUIRenderNodeModifier* GetCJUIRenderNodeModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

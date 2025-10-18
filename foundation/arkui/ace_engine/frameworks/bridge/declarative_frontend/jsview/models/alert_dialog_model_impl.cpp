@@ -17,7 +17,7 @@
 
 #include "core/components/dialog/alert_dialog_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void AlertDialogModelImpl::SetParseButtonObj(
     std::function<void()>&& eventFuncImpl, ButtonInfo& buttonInfo, DialogProperties& arg, const std::string& property)
 {
@@ -52,4 +52,4 @@ void AlertDialogModelImpl::SetShowDialog(const DialogProperties& arg)
         }
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

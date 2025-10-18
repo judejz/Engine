@@ -22,7 +22,7 @@
 
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct TextInputConfiguration;
 struct TextEditingValue;
@@ -58,6 +58,6 @@ private:
 
 } // namespace Platform
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_COMMON_JNI_EDITING_TEXT_INPUT_JNI_H

@@ -29,7 +29,7 @@
 #include "image/pixmap.h"
 #include "render/rs_color_picker.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace Drawing;
 
@@ -260,20 +260,20 @@ bool DoHSVtoRGB(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoCreateColorPicker(data, size);
-    OHOS::Rosen::DoGetLargestProportionColor(data, size);
-    OHOS::Rosen::DoGetHighestSaturationColor(data, size);
-    OHOS::Rosen::DoGetAverageColor(data, size);
-    OHOS::Rosen::DoIsBlackOrWhiteOrGrayColor(data, size);
-    OHOS::Rosen::DoIsEquals(data, size);
-    OHOS::Rosen::DoRGB2HSV(data, size);
-    OHOS::Rosen::DoAdjustHSVToDefinedIterval(data, size);
-    OHOS::Rosen::DoHSVtoRGB(data, size);
+    Keels::Rosen::DoCreateColorPicker(data, size);
+    Keels::Rosen::DoGetLargestProportionColor(data, size);
+    Keels::Rosen::DoGetHighestSaturationColor(data, size);
+    Keels::Rosen::DoGetAverageColor(data, size);
+    Keels::Rosen::DoIsBlackOrWhiteOrGrayColor(data, size);
+    Keels::Rosen::DoIsEquals(data, size);
+    Keels::Rosen::DoRGB2HSV(data, size);
+    Keels::Rosen::DoAdjustHSVToDefinedIterval(data, size);
+    Keels::Rosen::DoHSVtoRGB(data, size);
     return 0;
 }

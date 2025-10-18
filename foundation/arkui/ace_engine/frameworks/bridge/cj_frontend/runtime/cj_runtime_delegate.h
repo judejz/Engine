@@ -18,7 +18,7 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT CJRuntimeDelegate {
 public:
@@ -77,6 +77,6 @@ private:
     bool atCXcompCtrLoaded_ = false;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // ACE_FRAMEWORKDELEGATE_H

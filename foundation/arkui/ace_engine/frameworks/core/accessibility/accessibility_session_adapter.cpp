@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool AccessibilitySessionAdapter::IgnoreHostNode() const
 {
     return false;
@@ -31,4 +31,4 @@ RefPtr<AccessibilitySessionAdapter> AccessibilitySessionAdapter::GetSessionAdapt
     CHECK_NULL_RETURN(pattern, nullptr);
     return pattern->GetAccessibilitySessionAdapter();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -18,7 +18,7 @@
 #include "system_ability_definition.h"
 #include "wrapper_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 EGLBundleMgrHelper::EGLBundleMgrHelper() {}
 
@@ -102,4 +102,4 @@ void EGLBundleMgrServiceDeathRecipient::OnRemoteDied(const wptr<IRemoteObject>& 
 }
 
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

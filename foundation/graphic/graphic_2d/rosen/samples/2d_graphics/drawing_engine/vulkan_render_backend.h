@@ -29,7 +29,7 @@
 #endif
 #include "interface_render_backend.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class VulkanRenderBackend : public IRenderBackend {
 public:
@@ -73,5 +73,5 @@ private:
     Drawing::Surface* drSurface_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

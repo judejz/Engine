@@ -15,7 +15,7 @@
 
 #include "texgine_font_metrics.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 TexgineFontMetrics::TexgineFontMetrics()
@@ -68,4 +68,4 @@ void TexgineFontMetrics::SetFontMetrics(const std::shared_ptr<RSFontMetrics> met
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

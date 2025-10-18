@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/tabs/tabs_node.h"
 #include "core/components_ng/property/measure_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<TabContentModel> TabContentModel::instance_ = nullptr;
 std::mutex TabContentModel::mutex_;
@@ -58,9 +58,9 @@ TabContentModel* TabContentModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSTabContent::Create(const JSCallbackInfo& info)
 {
@@ -723,4 +723,4 @@ void JSTabContent::JSBind(BindingTarget globalObj)
     JSClass<JSTabContent>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

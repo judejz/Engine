@@ -34,7 +34,7 @@
 #include "securec.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 const std::regex PLACEHOLDER_MATCHING_RULES(R"((%%)|%((\d+)\$){0,1}(\.\d)?([dsf]))");
@@ -342,4 +342,4 @@ bool ReplacePlaceholderWithParams(std::string &inputOutputValue, const ResConfig
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

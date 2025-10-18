@@ -24,7 +24,7 @@
 #include "core/components_ng/render/paint_property.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using ColorStopArray = std::vector<std::pair<Color, Dimension>>;
 enum class GaugeType : int32_t {
     TYPE_CIRCULAR_MULTI_SEGMENT_GRADIENT = 0,
@@ -277,6 +277,6 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(GaugePaintProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GAUGE_GAUGE_PAINT_PROPERTY_H

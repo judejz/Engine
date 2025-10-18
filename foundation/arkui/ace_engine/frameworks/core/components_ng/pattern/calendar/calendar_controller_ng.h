@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT CalendarControllerNg : public AceType {
     DECLARE_ACE_TYPE(CalendarControllerNg, AceType);
@@ -42,6 +42,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(CalendarControllerNg);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CALENDAR_CALENDAR_CONTROLLER_NG_H

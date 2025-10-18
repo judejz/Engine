@@ -22,7 +22,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint64_t MAX_CALLBACK_WAITING_TIME = 500; // 500ms
 }
@@ -82,4 +82,4 @@ int32_t SecurityComponentProbe::GetComponentInfo(int32_t nodeId, std::string& co
     tmux_.unlock();
     return taskRes;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,7 +20,7 @@
 #include "core/components_ng/layout/box_layout_algorithm.h"
 #include "core/components_ng/property/safe_area_insets.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // not in use, Root is using BoxLayoutAlgorithm
 class RootLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(RootLayoutAlgorithm, BoxLayoutAlgorithm);
@@ -34,6 +34,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(RootLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_ROOT_ROOT_LAYOUT_ALGORITHM_H

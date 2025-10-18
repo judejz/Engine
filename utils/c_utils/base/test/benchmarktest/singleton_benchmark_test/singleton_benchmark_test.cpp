@@ -22,7 +22,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 static constexpr long DELAYEDSINGLETON_SP1_USE_COUNT = 2;
@@ -222,6 +222,6 @@ BENCHMARK_F(BenchmarkSingletonTest, test_DelayedSingletonDestroyTest)(benchmark:
     BENCHMARK_LOGD("SingletonTest test_DelayedSingletonDestroyTest end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

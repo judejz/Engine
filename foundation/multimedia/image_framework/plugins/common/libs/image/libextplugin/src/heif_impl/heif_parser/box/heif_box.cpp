@@ -35,7 +35,7 @@ const uint8_t UUID_TYPE_BYTE_NUM = 16;
 const uint8_t LARGE_BOX_SIZE_TAG = 1;
 } // namespace
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 heif_error HeifBox::ParseHeader(HeifStreamReader& reader)
 {
@@ -266,4 +266,4 @@ void HeifBox::InferAllFullBoxVersion()
     }
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

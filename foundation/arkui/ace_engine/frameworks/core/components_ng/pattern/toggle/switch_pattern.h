@@ -30,7 +30,7 @@
 #include "core/components_ng/pattern/toggle/switch_paint_property.h"
 #include "core/components_ng/pattern/toggle/toggle_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SwitchPattern : public Pattern {
     DECLARE_ACE_TYPE(SwitchPattern, Pattern);
@@ -215,6 +215,6 @@ private:
     RefPtr<SwitchPaintMethod> paintMethod_;
     ACE_DISALLOW_COPY_AND_MOVE(SwitchPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SWITCH_SWITCH_PATTERN_H

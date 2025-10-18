@@ -24,7 +24,7 @@
 #include "texgine/typography.h"
 #include "texgine/typography_style.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 /*
@@ -73,6 +73,6 @@ public:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_EXPORT_TEXGINE_TYPOGRAPHY_BUILDER_H

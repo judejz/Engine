@@ -21,7 +21,7 @@
 #include "utils/data.h"
 #include "utils/rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class TextBlobImpl : public BaseImpl {
@@ -38,5 +38,5 @@ protected:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

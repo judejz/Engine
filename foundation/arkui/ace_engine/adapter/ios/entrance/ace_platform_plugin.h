@@ -22,7 +22,7 @@
 #include "adapter/ios/entrance/ace_resource_register.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class AcePlatformPlugin {
 public:
     AcePlatformPlugin() = delete;
@@ -35,5 +35,5 @@ public:
     static void* GetNativeWindow(int32_t instanceId, int64_t textureId);
     static void ReleaseInstance(int32_t instanceId);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_ACE_PLATFORM_PLUGIN_N_H

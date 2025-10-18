@@ -18,7 +18,7 @@
 
 #include "core/event/ace_events.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT TabContentChangeEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(TabContentChangeEvent, BaseEventInfo);
@@ -37,5 +37,5 @@ private:
     int32_t index_ = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TAB_BAR_TABS_EVENT_H

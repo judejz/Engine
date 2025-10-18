@@ -23,7 +23,7 @@
 #include "drawing_path_effect.h"
 #include "drawing_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -60,12 +60,12 @@ void NativePathEffectTest(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativePathEffectTest(data, size);
+    Keels::Rosen::Drawing::NativePathEffectTest(data, size);
     return 0;
 }

@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class RSSyncTransactionControllerTest : public testing::Test {
 public:
@@ -97,4 +97,4 @@ HWTEST_F(RSSyncTransactionControllerTest, CloseSyncTransaction001, TestSize.Leve
     EXPECT_TRUE(instance->rsTransaction_ != nullptr);
     EXPECT_TRUE(!instance->needCloseSync_);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

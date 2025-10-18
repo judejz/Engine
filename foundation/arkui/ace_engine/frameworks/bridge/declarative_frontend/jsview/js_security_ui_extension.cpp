@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/ui_extension/ui_extension_model_ng.h"
 #include "interfaces/include/ws_common.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr int ARGC_TWO = 2;
 const CalcDimension SECURITY_UEC_MIN_WIDTH(10.0f, DimensionUnit::VP);
@@ -337,7 +337,7 @@ void JSSecurityUIExtension::Create(const JSCallbackInfo& info)
     NG::UIExtensionConfig config;
     config.sessionType = NG::SessionType::SECURITY_UI_EXTENSION_ABILITY;
     auto wantObj = JSRef<JSObject>::Cast(info[0]);
-    RefPtr<OHOS::Ace::WantWrap> want = CreateWantWrapFromNapiValue(wantObj);
+    RefPtr<Keels::Ace::WantWrap> want = CreateWantWrapFromNapiValue(wantObj);
     if (want == nullptr) {
         TAG_LOGI(AceLogTag::ACE_SECURITYUIEXTENSION, "want is nullptr");
         return;
@@ -498,4 +498,4 @@ void JSSecurityUIExtension::OnTerminated(const JSCallbackInfo& info)
     UIExtensionModel::GetInstance()->SetOnTerminated(
         std::move(onTerminated), NG::SessionType::SECURITY_UI_EXTENSION_ABILITY);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

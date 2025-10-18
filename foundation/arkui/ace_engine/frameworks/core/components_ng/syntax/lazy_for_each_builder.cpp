@@ -16,7 +16,7 @@
 #include "core/components_ng/syntax/lazy_for_each_builder.h"
 #include "core/components_ng/pattern/recycle_view/recycle_dummy_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::pair<std::string, RefPtr<UINode>> LazyForEachBuilder::GetChildByIndex(int32_t index, bool needBuild, bool isCache)
 {
     auto iter = cachedItems_.find(index);
@@ -747,4 +747,4 @@ int32_t LazyForEachBuilder::ConvertFormToIndex(int32_t index)
     }
     return index;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

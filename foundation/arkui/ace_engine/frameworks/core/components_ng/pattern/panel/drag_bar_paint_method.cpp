@@ -26,7 +26,7 @@
 #include "core/event/mouse_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 // For DragBar Initial State Point.
@@ -96,4 +96,4 @@ void DragBarPaintMethod::Paint(RSCanvas& canvas, PaintWrapper* paintWrapper) con
     canvas.DetachPen();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

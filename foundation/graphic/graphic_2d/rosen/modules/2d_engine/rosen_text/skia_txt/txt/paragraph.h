@@ -28,16 +28,16 @@
 
 class SkCanvas;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class Canvas;
 struct FontMetrics;
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 enum class RectWidthStyle { TIGHT, MAX };
@@ -185,8 +185,8 @@ public:
 
     virtual void SetParagraghId(uint32_t id) = 0;
 
-    virtual OHOS::Rosen::Drawing::FontMetrics MeasureText() = 0;
-    virtual OHOS::Rosen::Drawing::FontMetrics GetFontMetricsResult(const OHOS::Rosen::SPText::TextStyle& textStyle) = 0;
+    virtual Keels::Rosen::Drawing::FontMetrics MeasureText() = 0;
+    virtual Keels::Rosen::Drawing::FontMetrics GetFontMetricsResult(const Keels::Rosen::SPText::TextStyle& textStyle) = 0;
     virtual bool GetLineFontMetrics(
         const size_t lineNumber, size_t& charNumber, std::vector<Drawing::FontMetrics>& fontMetrics) = 0;
     virtual std::vector<std::unique_ptr<SPText::TextLineBase>> GetTextLines() const = 0;
@@ -196,6 +196,6 @@ public:
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_PARAGRAPH_H

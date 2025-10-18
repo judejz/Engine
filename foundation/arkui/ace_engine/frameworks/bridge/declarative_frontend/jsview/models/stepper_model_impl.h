@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/stepper/stepper_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT StepperModelImpl : public StepperModel {
 public:
@@ -31,6 +31,6 @@ public:
     void SetOnChangeEvent(IndexChangeEvent&& onChangeEvent) override {};
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_STEPPER_MODEL_IMPL_H

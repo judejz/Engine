@@ -18,7 +18,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/linear_layout/row_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr FlexAlign DEFAULT_ROW_JUSTIFY_CONTENT = FlexAlign::FLEX_START;
 constexpr FlexAlign DEFAULT_ROW_ALIGN_ITEMS = FlexAlign::CENTER;
 const int32_t ERROR_INT_CODE = -1;
@@ -69,7 +69,7 @@ void SetRowSpace(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    const auto space = CalcDimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    const auto space = CalcDimension(value, static_cast<Keels::Ace::DimensionUnit>(unit));
     RowModelNG::SetSpace(frameNode, space);
 }
 
@@ -128,4 +128,4 @@ const CJUIRowModifier* GetCJUIRowModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

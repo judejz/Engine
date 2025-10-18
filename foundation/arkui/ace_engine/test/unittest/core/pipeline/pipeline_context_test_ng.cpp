@@ -33,7 +33,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace NG {
 ElementIdType PipelineContextTestNg::frameNodeId_ = 0;
 ElementIdType PipelineContextTestNg::customNodeId_ = 0;
@@ -1674,4 +1674,4 @@ HWTEST_F(PipelineContextTestNg, PipelineContextTestNg094, TestSize.Level1)
     EXPECT_NE(context_->stageManager_, nullptr);
 }
 } // namespace NG
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

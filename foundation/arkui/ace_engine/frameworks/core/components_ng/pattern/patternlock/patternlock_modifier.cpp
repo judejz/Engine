@@ -31,7 +31,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t PATTERN_LOCK_COL_COUNT = 3;
 constexpr int32_t PATTERN_LOCK_POINT_COUNT = 9;
@@ -954,4 +954,4 @@ void PatternLockModifier::UpdateBoundsRect()
     boundsRect.SetHeight(sideLength + addDistance * 2.0f);
     SetBoundsRect(boundsRect);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

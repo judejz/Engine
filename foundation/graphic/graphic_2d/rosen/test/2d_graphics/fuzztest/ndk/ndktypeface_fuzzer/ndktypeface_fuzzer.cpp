@@ -25,7 +25,7 @@
 #include "drawing_memory_stream.h"
 #include "drawing_typeface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -110,13 +110,13 @@ void NativeDrawingTypefaceTest002(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingTypefaceTest001(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingTypefaceTest002(data, size);
+    Keels::Rosen::Drawing::NativeDrawingTypefaceTest001(data, size);
+    Keels::Rosen::Drawing::NativeDrawingTypefaceTest002(data, size);
     return 0;
 }

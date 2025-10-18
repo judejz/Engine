@@ -31,9 +31,9 @@
 #include "plugin_class_base.h"
 #include "jpeg_yuv_decoder/jpeg_decoder_yuv.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
-class ExtDecoder : public AbsImageDecoder, public OHOS::MultimediaPlugin::PluginClassBase, NoCopyable {
+class ExtDecoder : public AbsImageDecoder, public Keels::MultimediaPlugin::PluginClassBase, NoCopyable {
 public:
     ExtDecoder();
     ~ExtDecoder() override;
@@ -41,13 +41,13 @@ public:
     uint32_t Decode(uint32_t index, DecodeContext& context) override;
     uint32_t DecodeToYuv420(uint32_t index, DecodeContext& context);
 #ifdef JPEG_HW_DECODE_ENABLE
-    uint32_t AllocOutputBuffer(DecodeContext& context, OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBuffer);
+    uint32_t AllocOutputBuffer(DecodeContext& context, Keels::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBuffer);
     void ReleaseOutputBuffer(DecodeContext& context, Media::AllocatorType allocatorType);
     uint32_t HardWareDecode(DecodeContext& context);
     uint32_t DoHardWareDecode(DecodeContext& context);
 #endif
     uint32_t GifDecode(uint32_t index, DecodeContext& context, const uint64_t rowStride);
-    uint32_t GetImageSize(uint32_t index, OHOS::Media::Size& size) override;
+    uint32_t GetImageSize(uint32_t index, Keels::Media::Size& size) override;
     uint32_t GetTopLevelImageNum(uint32_t& num) override;
     uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context) override;
     uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info) override;
@@ -70,7 +70,7 @@ public:
     bool GetHeifHdrColorSpace(ColorManager::ColorSpaceName& gainmap, ColorManager::ColorSpaceName& hdr) override;
     uint32_t GetHeifParseErr() override;
 #ifdef IMAGE_COLORSPACE_FLAG
-    OHOS::ColorManager::ColorSpace getGrColorSpace() override;
+    Keels::ColorManager::ColorSpace getGrColorSpace() override;
     bool IsSupportICCProfile() override;
 #endif
 
@@ -91,19 +91,19 @@ private:
     bool IsSupportCropOnDecode();
     bool IsSupportCropOnDecode(SkIRect& target);
     bool IsSupportHardwareDecode();
-    bool IsYuv420Format(OHOS::Media::PixelFormat format) const;
+    bool IsYuv420Format(Keels::Media::PixelFormat format) const;
     bool IsHeifToYuvDecode(const DecodeContext& context) const;
     uint32_t DoHeifToYuvDecode(DecodeContext& context);
-    bool ConvertInfoToAlphaType(SkAlphaType& alphaType, OHOS::Media::AlphaType& outputType);
-    bool ConvertInfoToColorType(SkColorType& format, OHOS::Media::PixelFormat& outputFormat);
+    bool ConvertInfoToAlphaType(SkAlphaType& alphaType, Keels::Media::AlphaType& outputType);
+    bool ConvertInfoToColorType(SkColorType& format, Keels::Media::PixelFormat& outputFormat);
     bool GetPropertyCheck(uint32_t index, const std::string& key, uint32_t& res);
-    SkAlphaType ConvertToAlphaType(OHOS::Media::AlphaType desiredType, OHOS::Media::AlphaType& outputType);
+    SkAlphaType ConvertToAlphaType(Keels::Media::AlphaType desiredType, Keels::Media::AlphaType& outputType);
     uint32_t PreDecodeCheck(uint32_t index);
-    uint32_t PreDecodeCheckYuv(uint32_t index, OHOS::Media::PixelFormat desiredFormat);
+    uint32_t PreDecodeCheckYuv(uint32_t index, Keels::Media::PixelFormat desiredFormat);
     uint32_t ReadJpegData(uint8_t* jpegBuffer, uint32_t jpegBufferSize);
-    JpegYuvFmt GetJpegYuvOutFmt(OHOS::Media::PixelFormat desiredFormat);
+    JpegYuvFmt GetJpegYuvOutFmt(Keels::Media::PixelFormat desiredFormat);
     bool ResetCodec();
-    SkColorType ConvertToColorType(OHOS::Media::PixelFormat format, OHOS::Media::PixelFormat& outputFormat);
+    SkColorType ConvertToColorType(Keels::Media::PixelFormat format, Keels::Media::PixelFormat& outputFormat);
     uint32_t SetContextPixelsBuffer(uint64_t byteCount, DecodeContext& context);
     uint32_t GetMakerImagePropertyString(const std::string& key, std::string& value);
     uint32_t CheckDecodeOptions(uint32_t index, const PixelDecodeOptions& opts);
@@ -114,9 +114,9 @@ private:
     void SetHeifDecodeError(DecodeContext& context);
     void SetHeifParseError();
     uint32_t ConvertFormatToYUV(
-        DecodeContext& context, SkImageInfo& skInfo, uint64_t byteCount, OHOS::Media::PixelFormat format);
+        DecodeContext& context, SkImageInfo& skInfo, uint64_t byteCount, Keels::Media::PixelFormat format);
     bool IsHeifToSingleHdrDecode(const DecodeContext& context) const;
-    uint32_t DoHeifToSingleHdrDecode(OHOS::ImagePlugin::DecodeContext& context);
+    uint32_t DoHeifToSingleHdrDecode(Keels::ImagePlugin::DecodeContext& context);
     uint32_t HandleGifCache(uint8_t* src, uint8_t* dst, uint64_t rowStride, int dstHeight);
     uint32_t GetFramePixels(SkImageInfo& info, uint8_t* buffer, uint64_t rowStride, SkCodec::Options options);
     FrameCacheInfo InitFrameCacheInfo(const uint64_t rowStride, SkImageInfo info);
@@ -136,14 +136,14 @@ private:
     FrameCacheInfo frameCacheInfo_ = { 0, 0, 0, 0 };
     uint32_t heifParseErr_ = 0;
 #ifdef IMAGE_COLORSPACE_FLAG
-    std::shared_ptr<OHOS::ColorManager::ColorSpace> dstColorSpace_ = nullptr;
+    std::shared_ptr<Keels::ColorManager::ColorSpace> dstColorSpace_ = nullptr;
 #endif
 
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     // hardware
     SkImageInfo hwDstInfo_;
-    OHOS::Media::Size orgImgSize_;
-    OHOS::Media::Size outputBufferSize_;
+    Keels::Media::Size orgImgSize_;
+    Keels::Media::Size outputBufferSize_;
     PixelFormat outputColorFmt_ = PIXEL_FMT_RGBA_8888;
     uint32_t sampleSize_ = 1;
     static constexpr uint32_t ALIGN_8 = 8;
@@ -151,13 +151,13 @@ private:
 #endif
 
     // Yuv
-    OHOS::Media::Size desiredSizeYuv_;
+    Keels::Media::Size desiredSizeYuv_;
 
     // hdr
     Media::ImageHdrType hdrType_ = Media::ImageHdrType::UNKNOWN;
     uint32_t gainMapOffset_ = 0;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_EXT_DECODER_H

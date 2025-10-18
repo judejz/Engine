@@ -27,7 +27,7 @@
 #include "pixel_map_napi.h"
 #endif
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void BindNativeFunction(napi_env env, napi_value object, const char* name, napi_callback func)
 {
@@ -104,7 +104,7 @@ napi_value JSRenderImage::Constructor(napi_env env, napi_callback_info info)
     napi_value thisVar = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, nullptr, &thisVar, nullptr));
     auto wrapper = new (std::nothrow) JSRenderImage();
-    wrapper->SetInstanceId(OHOS::Ace::Container::CurrentId());
+    wrapper->SetInstanceId(Keels::Ace::Container::CurrentId());
     if (argc <= 0) {
         napi_coerce_to_native_binding_object(env, thisVar, DetachImageBitmap, AttachImageBitmap, wrapper, nullptr);
         napi_wrap(env, thisVar, wrapper, Finalizer, nullptr, nullptr);
@@ -382,4 +382,4 @@ void JSRenderImage::SetCloseCallback(std::function<void()>&& callback)
 {
     closeCallbacks_.emplace_back(std::move(callback));
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

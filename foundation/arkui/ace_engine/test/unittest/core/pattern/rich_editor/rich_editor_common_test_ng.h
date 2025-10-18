@@ -73,7 +73,7 @@
 #include "core/pipeline/base/constants.h"
 #include "test/unittest/core/pattern/test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 SelectionRangeInfo testSelectionRange(0, 0);
 int32_t callBack1 = 0;
@@ -209,6 +209,6 @@ public:
     static void MockKeyboardBuilder() {}
     RefPtr<FrameNode> richEditorNode_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_RICH_EDITOR_RICH_EDITOR_COMMON_TEST_NG_H

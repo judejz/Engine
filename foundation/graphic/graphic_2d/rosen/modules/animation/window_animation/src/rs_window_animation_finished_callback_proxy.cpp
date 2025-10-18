@@ -17,7 +17,7 @@
 
 #include "rs_window_animation_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSWindowAnimationFinishedCallbackProxy::RSWindowAnimationFinishedCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSIWindowAnimationFinishedCallback>(impl)
@@ -56,4 +56,4 @@ void RSWindowAnimationFinishedCallbackProxy::OnAnimationFinished()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

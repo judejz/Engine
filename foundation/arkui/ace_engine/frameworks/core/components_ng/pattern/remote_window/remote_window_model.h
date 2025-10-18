@@ -24,17 +24,17 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/pattern/remote_window/remote_window_pattern.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class RemoteWindowModel {
 public:
     static RemoteWindowModel* GetInstance();
     virtual ~RemoteWindowModel() = default;
 
-    virtual void Create(const std::shared_ptr<OHOS::Rosen::RSNode>& rsNode);
+    virtual void Create(const std::shared_ptr<Keels::Rosen::RSNode>& rsNode);
 
 private:
     static std::unique_ptr<RemoteWindowModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_REMOTE_WINDOW_MODEL_H

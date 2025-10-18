@@ -34,7 +34,7 @@
 #include "include/gpu/GrDirectContext.h"
 #include "include/gpu/gl/GrGLInterface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class RenderContext {
 public:
@@ -84,5 +84,5 @@ public:
     sk_sp<GrDirectContext> grContext_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_INNERKITSIMPL_EGL_IMAGE_INCLUDE_RENDER_CONTEXT_H

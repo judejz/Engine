@@ -18,7 +18,7 @@
 
 #include "image/output_data_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class PackerStream : public ImagePlugin::OutputDataStream {
 public:
@@ -30,6 +30,6 @@ public:
     }
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_STREAM_INCLUDE_PACKER_STREAM_H

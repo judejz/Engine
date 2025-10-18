@@ -23,7 +23,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 template<typename T>
 struct CacheNode {
     CacheNode(std::string key, const T& obj) : cacheKey(std::move(key)), cacheObj(obj) {}
@@ -48,7 +48,7 @@ public:
     static void RemoveCacheObjFromCountLimitLRU(const std::string& key, std::list<CacheNode<T>>& cacheList,
         std::unordered_map<std::string, typename std::list<CacheNode<T>>::iterator>& cache);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #include "count_limit_lru.inl"
 #endif

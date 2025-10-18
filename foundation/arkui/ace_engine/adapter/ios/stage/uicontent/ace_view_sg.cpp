@@ -33,7 +33,7 @@
 #include "core/event/touch_event.h"
 #include "core/image/image_cache.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {} // namespace
 
 AceViewSG* AceViewSG::CreateView(int32_t instanceId)
@@ -46,7 +46,7 @@ AceViewSG* AceViewSG::CreateView(int32_t instanceId)
     return aceView;
 }
 
-void AceViewSG::SurfaceCreated(AceViewSG* view, OHOS::Rosen::Window* window)
+void AceViewSG::SurfaceCreated(AceViewSG* view, Keels::Rosen::Window* window)
 {
     CHECK_NULL_VOID(window);
     CHECK_NULL_VOID(view);
@@ -168,7 +168,7 @@ bool AceViewSG::DispatchBasicEvent(const std::vector<TouchEvent>& touchEvents)
 }
 
 bool AceViewSG::DispatchTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-    const RefPtr<OHOS::Ace::NG::FrameNode>& node, const std::function<void()>& callback)
+    const RefPtr<Keels::Ace::NG::FrameNode>& node, const std::function<void()>& callback)
 {
     if (!pointerEvent) {
         LOGE("DispatchTouchEvent pointerEvent is null return.");
@@ -308,7 +308,7 @@ void AceViewSG::SetViewportMetrics(AceViewSG* view, const ViewportConfig& config
 }
 
 void AceViewSG::ProcessTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-    const RefPtr<OHOS::Ace::NG::FrameNode>& node, const std::function<void()>& callback)
+    const RefPtr<Keels::Ace::NG::FrameNode>& node, const std::function<void()>& callback)
 {
     TouchEvent touchPoint = ConvertTouchEvent(pointerEvent);
     if (touchPoint.type != TouchType::UNKNOWN) {
@@ -319,7 +319,7 @@ void AceViewSG::ProcessTouchEvent(const std::shared_ptr<MMI::PointerEvent>& poin
 }
 
 void AceViewSG::ProcessDragEvent(
-    const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<OHOS::Ace::NG::FrameNode>& node)
+    const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<Keels::Ace::NG::FrameNode>& node)
 {
     DragEventAction action;
     PointerEvent event;
@@ -327,28 +327,28 @@ void AceViewSG::ProcessDragEvent(
     CHECK_NULL_VOID(dragEventCallback_);
     int32_t orgAction = pointerEvent->GetPointerAction();
     switch (orgAction) {
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE: {
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE: {
             action = DragEventAction::DRAG_EVENT_MOVE;
             event.x = event.windowX;
             event.y = event.windowY;
             dragEventCallback_(event, action, node);
             break;
         }
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_UP: {
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP: {
             action = DragEventAction::DRAG_EVENT_END;
             event.x = event.windowX;
             event.y = event.windowY;
             dragEventCallback_(event, action, node);
             break;
         }
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW: {
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW: {
             action = DragEventAction::DRAG_EVENT_START;
             event.x = event.displayX;
             event.y = event.displayY;
             dragEventCallback_(event, action, node);
             break;
         }
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW: {
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW: {
             action = DragEventAction::DRAG_EVENT_OUT;
             event.x = event.displayX;
             event.y = event.displayY;
@@ -361,7 +361,7 @@ void AceViewSG::ProcessDragEvent(
 }
 
 void AceViewSG::ProcessDragEvent(
-    int32_t x, int32_t y, const DragEventAction& action, const RefPtr<OHOS::Ace::NG::FrameNode>& node)
+    int32_t x, int32_t y, const DragEventAction& action, const RefPtr<Keels::Ace::NG::FrameNode>& node)
 {
     CHECK_NULL_VOID(dragEventCallback_);
     dragEventCallback_(PointerEvent(x, y), action, node);
@@ -402,10 +402,10 @@ void AceViewSG::NotifySurfacePositionChanged(int32_t posX, int32_t posY)
 }
 
 bool AceViewSG::DispatchTouchEventTargetHitTest(
-    const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::string& targetName)
+    const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, const std::string& targetName)
 {
     std::vector<TouchEvent> touchEvents;
-    pointerEvent->SetPointerAction(OHOS::MMI::PointerEvent::POINTER_ACTION_DOWN);
+    pointerEvent->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_DOWN);
     ConvertTouchEvent(pointerEvent, touchEvents);
     if (touchEvents.size() != 1) {
         return false;
@@ -418,4 +418,4 @@ bool AceViewSG::DispatchTouchEventTargetHitTest(
     CHECK_NULL_RETURN(context, false);
     return context->OnTouchTargetHitTest(touchEvent, false, targetName);
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

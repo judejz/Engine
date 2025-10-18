@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class NativeDrawingMemoryStreamTest : public testing::Test {
@@ -73,4 +73,4 @@ HWTEST_F(NativeDrawingMemoryStreamTest, NativeDrawingMemoryStreamDestroyTest001,
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

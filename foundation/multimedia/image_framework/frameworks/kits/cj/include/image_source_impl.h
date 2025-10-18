@@ -20,10 +20,10 @@
 #include "image_ffi.h"
 #include "image_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
-class ImageSourceImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(ImageSourceImpl, OHOS::FFI::FFIData)
+class ImageSourceImpl : public Keels::FFI::FFIData {
+    DECL_TYPE(ImageSourceImpl, Keels::FFI::FFIData)
 public:
     explicit ImageSourceImpl(std::unique_ptr<ImageSource> ptr_);
     ~ImageSourceImpl() override
@@ -74,6 +74,6 @@ private:
     size_t bufferSize_ = 0;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif

@@ -31,7 +31,7 @@
                             MessageOption& option) { return that->func(arguments, reply, option); }   \
     }
 
-namespace OHOS {
+namespace Keels {
 namespace {
 constexpr int32_t BUFFER_MATRIX_SIZE = 16;
 } // namespace
@@ -1287,4 +1287,4 @@ void BufferQueueProducer::ProducerSurfaceDeathRecipient::OnRemoteDied(const wptr
     BLOGND("remote object died.");
     producer->OnBufferProducerRemoteDied();
 }
-}; // namespace OHOS
+}; // namespace Keels

@@ -21,7 +21,7 @@
 
 #include "text_style.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 
@@ -74,6 +74,6 @@ public:
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_PARAGRAPH_STYLE_H

@@ -33,7 +33,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Color COLOR_DEFAULT = Color::RED;
 } // namespace
@@ -788,4 +788,4 @@ HWTEST_F(LoadingProgressTestNg, LoadingProgressModifierTest011, TestSize.Level1)
     EXPECT_CALL(rsCanvas, Restore()).Times(1);
     loadingProgressModifier.DrawOrbit(context, cometParam, .0f, 2.0f);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

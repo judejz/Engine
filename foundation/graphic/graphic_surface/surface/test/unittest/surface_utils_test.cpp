@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class SurfaceUtilsTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -91,7 +91,7 @@ HWTEST_F(SurfaceUtilsTest, GetInstance001, Function | MediumTest | Level2)
 HWTEST_F(SurfaceUtilsTest, Add001, Function | MediumTest | Level2)
 {
     GSError ret = utils->Add(psurface1->GetUniqueId(), nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -105,10 +105,10 @@ HWTEST_F(SurfaceUtilsTest, Add001, Function | MediumTest | Level2)
 HWTEST_F(SurfaceUtilsTest, Add002, Function | MediumTest | Level2)
 {
     GSError ret = utils->Add(psurface1->GetUniqueId(), psurface1);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = utils->Add(psurface1->GetUniqueId(), psurface1);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -155,7 +155,7 @@ HWTEST_F(SurfaceUtilsTest, GetSurface003, Function | MediumTest | Level2)
     ASSERT_NE(surface2, nullptr);
 
     GSError ret = utils->Add(psurface2->GetUniqueId(), psurface2);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     surface2 = utils->GetSurface(psurface2->GetUniqueId());
     ASSERT_NE(surface2, nullptr);
@@ -186,9 +186,9 @@ HWTEST_F(SurfaceUtilsTest, Remove001, Function | MediumTest | Level2)
 HWTEST_F(SurfaceUtilsTest, Remove002, Function | MediumTest | Level2)
 {
     GSError ret = utils->Remove(psurface1->GetUniqueId());
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = utils->Remove(psurface1->GetUniqueId());
     ASSERT_EQ(ret, SURFACE_ERROR_INVALID_OPERATING);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

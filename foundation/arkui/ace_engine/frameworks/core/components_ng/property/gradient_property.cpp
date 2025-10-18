@@ -15,7 +15,7 @@
 
 #include "core/components_ng/property/gradient_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void Gradient::AddColor(const GradientColor& color)
 {
@@ -144,4 +144,4 @@ std::unique_ptr<JsonValue> Gradient::RadialGradientToJson() const
     return resultJson;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

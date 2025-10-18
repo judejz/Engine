@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSTaskDispatcherTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -74,4 +74,4 @@ HWTEST_F(RSTaskDispatcherTest, TestHasRegisteredTask003, TestSize.Level1)
     EXPECT_TRUE(dispatcher.HasRegisteredTask(1));
     EXPECT_FALSE(dispatcher.HasRegisteredTask(0));
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

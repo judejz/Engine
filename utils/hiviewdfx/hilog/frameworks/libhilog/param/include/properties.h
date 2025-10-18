@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 
 bool IsOnceDebugOn();
@@ -57,5 +57,5 @@ int SetDomainSwitchOn(bool on);
 int SetKmsgSwitchOn(bool on);
 int SetBufferSize(uint16_t type, bool persist, size_t size);
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif

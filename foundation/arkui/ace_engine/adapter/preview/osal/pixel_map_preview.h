@@ -18,7 +18,7 @@
 
 #include "base/image/pixel_map.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PixelMapPreview : public PixelMap {
     DECLARE_ACE_TYPE(PixelMapPreview, PixelMap)
 
@@ -52,6 +52,6 @@ public:
 private:
     std::shared_ptr<Media::PixelMap> pixmap_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_OSAL_PIXEL_MAP_PREVIEW_H

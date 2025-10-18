@@ -21,7 +21,7 @@
 #include "core/image/image_source_info.h"
 #include "core/pipeline/base/constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr uint32_t FILE_SUFFIX_LEN = 4;
 
@@ -287,4 +287,4 @@ void ImageSourceInfo::SetModuleName(const std::string& moduleName)
 }
 
 void ImageSourceInfo::GenerateCacheKey() {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

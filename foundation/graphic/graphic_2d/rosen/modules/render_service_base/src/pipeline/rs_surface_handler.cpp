@@ -16,7 +16,7 @@
 #include "pipeline/rs_surface_handler.h"
 #include "rs_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSSurfaceHandler::~RSSurfaceHandler() noexcept
 {
@@ -57,7 +57,7 @@ void RSSurfaceHandler::ReleaseBuffer(SurfaceBufferEntry& buffer)
     auto consumer = GetConsumer();
     if (consumer != nullptr && buffer.buffer != nullptr) {
         auto ret = consumer->ReleaseBuffer(buffer.buffer, SyncFence::INVALID_FENCE);
-        if (ret != OHOS::SURFACE_ERROR_OK) {
+        if (ret != Keels::SURFACE_ERROR_OK) {
             RS_LOGE("SurfaceHandler(id: %{public}" PRIu64 ") ReleaseBuffer failed(ret: %{public}d)!", GetNodeId(), ret);
         } else {
             RS_LOGD("RsDebug surfaceHandler(id: %{public}" PRIu64 ") ReleaseBuffer success(ret: %{public}d)!",
@@ -136,4 +136,4 @@ void RSSurfaceHandler::ClearBufferCache()
 }
 #endif
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -20,7 +20,7 @@
 #include "frameworks/bridge/common/utils/utils.h"
 #include "frameworks/core/components/declaration/canvas/canvas_declaration.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr Dimension DEFAULT_WIDTH = 300.0_px;
@@ -52,4 +52,4 @@ void DOMCanvas::ResetInitializedStyle()
     boxComponent_->SetHeight(DEFAULT_HEIGHT.Value(), DEFAULT_HEIGHT.Unit());
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

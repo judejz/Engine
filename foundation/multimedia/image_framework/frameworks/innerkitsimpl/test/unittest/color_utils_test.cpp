@@ -17,8 +17,8 @@
 #include "color_utils.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Media {
 enum CicpColorPrimaries {
     CICP_COLORPRIMARIES_UNKNOWN = 0,
@@ -124,4 +124,4 @@ HWTEST_F(ColorUtilsTest, ColorSpaceGetCicpTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ColorUtilsTest: ColorSpaceGetCicpTest001 end";
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

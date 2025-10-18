@@ -56,7 +56,7 @@ constexpr float FLOOR_SMOOTHEDGE_VALUE = 0.334f;
 constexpr float DEFAULT_SMOOTHEDGE_VALUE = 0.0f;
 } // namespace
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 ImageSourceInfo CreateSourceInfo(const std::shared_ptr<std::string>& srcRef, RefPtr<PixelMap>& pixmap,
@@ -93,9 +93,9 @@ ImageModel* __attribute__((optnone)) ImageModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 JSRef<JSVal> LoadImageSuccEventToJSValue(const LoadImageSuccessEvent& eventInfo)
 {
@@ -898,4 +898,4 @@ void JSImage::AnalyzerConfig(const JSCallbackInfo& info)
     ImageModel::GetInstance()->SetImageAnalyzerConfig(analyzerConfig);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -27,7 +27,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string TEXT_CONTENT1 = "hello";
 const std::string TEXT_CONTENT2 = "Winter is a beautiful season\n, especial when it snow.";
@@ -297,4 +297,4 @@ HWTEST_F(TextDragTestNg, TextDragTestNg004, TestSize.Level1)
     EXPECT_EQ(dragPattern_->GetFrameWidth(), 64.f);
     EXPECT_EQ(dragPattern_->GetFrameHeight(), 76.f);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

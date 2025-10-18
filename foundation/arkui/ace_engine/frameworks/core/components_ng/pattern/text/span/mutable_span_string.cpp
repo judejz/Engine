@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/text/span_node.h"
 #include "core/text/text_emoji_processor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 int32_t GetWStringLength(const std::string& str)
 {
@@ -653,4 +653,4 @@ void MutableSpanString::NotifySpanWatcher()
         watcher->UpdateSpanItems(spans_);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

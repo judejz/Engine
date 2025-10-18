@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/navigation/title_bar_node.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 std::atomic<uint64_t> g_navDestinationPatternNextAutoGenId = 0;
 // titlebar ZINDEX
@@ -454,4 +454,4 @@ void NavDestinationPattern::OnWindowHide()
     auto index = navDestinationContext_->GetIndex();
     stack->SetIsEntryByIndex(index, false);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,7 +20,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/image_provider/svg_dom_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class DrawingImageData : public ImageData {
     DECLARE_ACE_TYPE(DrawingImageData, ImageData);
 
@@ -37,6 +37,6 @@ public:
 private:
     std::shared_ptr<RSData> rsData_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_ADAPTER_ROSEN_DRAWING_IMAGE_DATA_H

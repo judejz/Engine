@@ -18,10 +18,10 @@
 
 #include "core/components_ng/syntax/lazy_for_each_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class MockLazyForEachActuator : public LazyForEachActuator {
     DECLARE_ACE_TYPE(MockLazyForEachActuator, LazyForEachActuator)
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_SYNTAX_MOCK_LAZY_FOR_EACH_ACTUATOR_H

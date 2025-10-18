@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSLuminanceControlTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -79,4 +79,4 @@ HWTEST_F(RSLuminanceControlTest, LuminanceControl002, TestSize.Level1)
     luminCtrl.CloseLibrary();
     ASSERT_NE((&luminCtrl), nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

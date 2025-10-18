@@ -19,7 +19,7 @@
 
 #include "opentype_basic_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define FORMAT4 4
@@ -219,4 +219,4 @@ int CmapParser::ParseFormat12(const CmapSubtable& subtable, const std::size_t si
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

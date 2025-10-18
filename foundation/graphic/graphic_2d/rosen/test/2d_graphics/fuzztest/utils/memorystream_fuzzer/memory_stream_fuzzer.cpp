@@ -23,7 +23,7 @@
 #include "skia_adapter/skia_canvas.h"
 #include "utils/memory_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t MATH_ONE = 1;
@@ -56,13 +56,13 @@ void MemoryStreamFuzzTest000(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::MemoryStreamFuzzTest000(data, size);
+    Keels::Rosen::Drawing::MemoryStreamFuzzTest000(data, size);
 
     return 0;
 }

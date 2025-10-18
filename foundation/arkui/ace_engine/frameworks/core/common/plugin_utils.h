@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PluginUtils {
 public:
     PluginUtils() = default;
@@ -27,5 +27,5 @@ public:
     virtual int32_t StartAbility(
         const std::string& bundleName, const std::string& abilityName, const std::string& params) = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PLUGIN_UTILS_H

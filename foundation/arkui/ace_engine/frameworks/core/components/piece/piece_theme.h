@@ -22,7 +22,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /**
  * PieceTheme defines default style of DOMPiece,using PieceTheme::Builder to build DOMPiece.
@@ -126,6 +126,6 @@ private:
     InternalResource::ResourceId iconResource_ = InternalResource::ResourceId::NO_ID;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PIECE_PIECE_THEME_H

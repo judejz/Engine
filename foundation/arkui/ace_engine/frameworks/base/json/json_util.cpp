@@ -17,7 +17,7 @@
 
 #include "cJSON.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 JsonValue::JsonValue(JsonObject* object) : object_(object) {}
 
@@ -596,4 +596,4 @@ std::unique_ptr<JsonValue> JsonUtil::CreateArray(bool isRoot)
     return std::make_unique<JsonValue>(cJSON_CreateArray(), isRoot);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

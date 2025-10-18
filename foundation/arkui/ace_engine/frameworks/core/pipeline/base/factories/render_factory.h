@@ -18,7 +18,7 @@
 
 #include "core/pipeline/base/factories/render_node_factory.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class RenderFactory : public virtual AceType {
     DECLARE_ACE_TYPE(RenderFactory, AceType);
@@ -43,6 +43,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(RenderFactory);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_FACTORIES_RENDER_FACTORY_H

@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderAnimationDebugTraceTest : public testing::Test {
 public:
@@ -91,4 +91,4 @@ HWTEST_F(RSRenderAnimationDebugTraceTest, AnimationDebugTrace002, TestSize.Level
     GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest AnimationDebugTrace002 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

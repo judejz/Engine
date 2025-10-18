@@ -26,7 +26,7 @@
 #include "core/components/common/properties/text_style.h"
 #include "core/components/text_overlay/text_overlay_manager.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 
 namespace {
 
@@ -619,6 +619,6 @@ inline std::string ConvertWrapMarqueeUpdateStrategyToStirng(MarqueeUpdateStrateg
     return index < 0 ? "MarqueeUpdateStrategy.DEFAULT" : marqueeUpdateStrategyTable[index].value;
 }
 
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_UTILS_H

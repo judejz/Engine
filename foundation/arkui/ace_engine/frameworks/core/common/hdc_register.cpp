@@ -24,7 +24,7 @@
 #include "core/common/ace_application_info.h"
 #include "core/common/container_consts.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 using StartRegister = void (*)(
     const std::string& processName, const std::string& pkgName, bool debugApp, Callback callback);
@@ -79,4 +79,4 @@ void HdcRegister::StopHdcRegister(int32_t instanceId)
     registerHandler_ = nullptr;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

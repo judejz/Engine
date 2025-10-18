@@ -31,7 +31,7 @@ extern "C" {
 #include "init_socket.h"
 }
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 SocketServer::SocketServer(const std::string& _socketName, uint32_t socketType)
     : socketHandler(0), socketType(socketType), socketName(_socketName)
@@ -105,4 +105,4 @@ SocketServer::~SocketServer()
     socketHandler = -1;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

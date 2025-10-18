@@ -24,7 +24,7 @@
 #include "surface_frame.h"
 #include "surface_frame_ohos.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SurfaceFrameOhosGl : public SurfaceFrameOhos {
 public:
@@ -40,5 +40,5 @@ private:
     GraphicColorGamut colorSpace_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -49,7 +49,7 @@
 #include "skia_adapter/skia_memory_stream.h"
 #include "skia_adapter/skia_oplist_handle.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 std::unique_ptr<CoreCanvasImpl> SkiaImplFactory::CreateCoreCanvas()
@@ -267,4 +267,4 @@ std::shared_ptr<ResourceHolderImpl> SkiaImplFactory::CreateResourceHolder()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

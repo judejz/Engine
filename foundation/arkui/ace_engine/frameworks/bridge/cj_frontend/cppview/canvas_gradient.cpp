@@ -17,7 +17,7 @@
 
 #include <cinttypes>
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 NativeCanvasGradient::NativeCanvasGradient(const Gradient& gradient) : FFIData()
 {
     gradient_ = gradient;
@@ -35,4 +35,4 @@ void NativeCanvasGradient::AddColorStop(double offsetValue, const Color& colorVa
     color.SetDimension(offsetValue);
     gradient_.AddColor(color);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

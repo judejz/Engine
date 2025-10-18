@@ -21,7 +21,7 @@
 
 #include "screen_manager/rs_screen_capability.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -410,31 +410,31 @@ bool DoReadVector(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoMarshalling(data, size);
-    OHOS::Rosen::DoUnmarshalling(data, size);
-    OHOS::Rosen::DoSetName(data, size);
-    OHOS::Rosen::DoSetType(data, size);
-    OHOS::Rosen::DoSetPhyWidth(data, size);
-    OHOS::Rosen::DoSetPhyHeight(data, size);
-    OHOS::Rosen::DoSetSupportLayers(data, size);
-    OHOS::Rosen::DoSetVirtualDispCount(data, size);
-    OHOS::Rosen::DoSetSupportWriteBack(data, size);
-    OHOS::Rosen::DoSetProps(data, size);
-    OHOS::Rosen::DoGetName(data, size);
-    OHOS::Rosen::DoGetType(data, size);
-    OHOS::Rosen::DoGetPhyWidth(data, size);
-    OHOS::Rosen::DoGetPhyHeight(data, size);
-    OHOS::Rosen::DoGetSupportLayers(data, size);
-    OHOS::Rosen::DoGetVirtualDispCount(data, size);
-    OHOS::Rosen::DoGetSupportWriteBack(data, size);
-    OHOS::Rosen::DoGetProps(data, size);
-    OHOS::Rosen::DoWriteVector(data, size);
-    OHOS::Rosen::DoReadVector(data, size);
+    Keels::Rosen::DoMarshalling(data, size);
+    Keels::Rosen::DoUnmarshalling(data, size);
+    Keels::Rosen::DoSetName(data, size);
+    Keels::Rosen::DoSetType(data, size);
+    Keels::Rosen::DoSetPhyWidth(data, size);
+    Keels::Rosen::DoSetPhyHeight(data, size);
+    Keels::Rosen::DoSetSupportLayers(data, size);
+    Keels::Rosen::DoSetVirtualDispCount(data, size);
+    Keels::Rosen::DoSetSupportWriteBack(data, size);
+    Keels::Rosen::DoSetProps(data, size);
+    Keels::Rosen::DoGetName(data, size);
+    Keels::Rosen::DoGetType(data, size);
+    Keels::Rosen::DoGetPhyWidth(data, size);
+    Keels::Rosen::DoGetPhyHeight(data, size);
+    Keels::Rosen::DoGetSupportLayers(data, size);
+    Keels::Rosen::DoGetVirtualDispCount(data, size);
+    Keels::Rosen::DoGetSupportWriteBack(data, size);
+    Keels::Rosen::DoGetProps(data, size);
+    Keels::Rosen::DoWriteVector(data, size);
+    Keels::Rosen::DoReadVector(data, size);
     return 0;
 }

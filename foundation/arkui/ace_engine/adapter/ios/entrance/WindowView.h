@@ -18,7 +18,7 @@
 
 #include <UIKit/UIKit.h>
 #include <memory>
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class Window;
 }
 
@@ -34,7 +34,7 @@ class Window;
 - (UIViewController*)getViewController;
 
 - (void)setNewOrientation:(UIInterfaceOrientation)Orientation;
-- (void)setWindowDelegate:(std::shared_ptr<OHOS::Rosen::Window>)window;
+- (void)setWindowDelegate:(std::shared_ptr<Keels::Rosen::Window>)window;
 - (void)createSurfaceNode;
 - (BOOL)requestFocus;
 - (void)setTouchHotAreas:(CGRect[])rects size:(NSInteger)size;
@@ -47,7 +47,7 @@ class Window;
 - (void)notifyHandleWillTerminate;
 - (void)notifyActiveChanged:(BOOL)isActive;
 - (void)notifyWindowDestroyed;
-- (std::shared_ptr<OHOS::Rosen::Window>)getWindow;
+- (std::shared_ptr<Keels::Rosen::Window>)getWindow;
 - (void)updateBrightness;
 - (BOOL)processBackPressed;
 @end

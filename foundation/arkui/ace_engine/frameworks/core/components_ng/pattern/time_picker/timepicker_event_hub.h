@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/event/event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using TimeChangeEvent = std::function<void(const BaseEventInfo* info)>;
 using DialogEvent = std::function<void(const std::string&)>;
@@ -96,6 +96,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(TimePickerEventHub);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TIME_PICKER_TIME_PICKER_EVENT_HUB_H

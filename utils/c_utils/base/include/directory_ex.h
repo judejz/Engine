@@ -23,7 +23,7 @@
 #include "cxx.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 
 #ifdef UTILS_CXX_RUST
 rust::String RustGetCurrentProcFullFileName();

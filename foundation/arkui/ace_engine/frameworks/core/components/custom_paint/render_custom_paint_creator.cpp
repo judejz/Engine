@@ -17,7 +17,7 @@
 
 #include "base/utils/measure_util.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 double RenderCustomPaint::PaintMeasureText(const MeasureContext& context)
 {
     if (SystemProperties::GetRosenBackendEnabled()) {
@@ -43,4 +43,4 @@ Size RenderCustomPaint::MeasureTextSize(const MeasureContext& context)
         return Size(0.0, 0.0);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

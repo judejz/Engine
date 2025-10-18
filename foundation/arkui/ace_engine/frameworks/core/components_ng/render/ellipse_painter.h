@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/shape/shape_paint_property.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class EllipsePainter {
 public:
@@ -30,6 +30,6 @@ public:
     static void DrawEllipse(RSCanvas& canvas, const RectF& rect, const ShapePaintProperty& shapePaintProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ELLIPSE_PAINTER_H

@@ -23,7 +23,7 @@
 #include "application_info.h"
 #include "hap_module_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 enum BundleFlag {
     // get bundle info except abilityInfos
@@ -127,5 +127,5 @@ struct BundleInfo {
     SignatureInfo signatureInfo;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_INTERFACES_INNERKITS_APPEXECFWK_BASE_INCLUDE_BUNDLE_INFO_H

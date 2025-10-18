@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT RemoteWindowPattern : public Pattern {
     DECLARE_ACE_TYPE(RemoteWindowPattern, Pattern);
@@ -52,6 +52,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(RemoteWindowPattern);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_REMOTE_WINDOW_PATTERN_H

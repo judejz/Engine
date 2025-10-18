@@ -20,10 +20,10 @@
 
 #include "txt/paragraph_builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTxt {
-class TypographyCreate : public ::OHOS::Rosen::TypographyCreate {
+class TypographyCreate : public ::Keels::Rosen::TypographyCreate {
 public:
     TypographyCreate(const TypographyStyle& style, std::shared_ptr<FontCollection> collection);
     void PushStyle(const TextStyle& style) override;
@@ -38,6 +38,6 @@ private:
 };
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_ADAPTER_TXT_TYPOGRAPHY_CREATE_H

@@ -37,7 +37,7 @@
 #include "screen_manager/screen_types.h"
 #include "variable_frame_rate/rs_variable_frame_rate.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using VoteRange = std::pair<uint32_t, uint32_t>;
 using FrameRateLinkerMap = std::unordered_map<FrameRateLinkerId, std::shared_ptr<RSRenderFrameRateLinker>>;
@@ -270,5 +270,5 @@ private:
     int32_t schedulePreferredFpsChange_ = false;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // HGM_FRAME_RATE_MANAGER_H

@@ -35,11 +35,11 @@
 
 #include <refbase.h>
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class Window;
 }
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 namespace {
 // Different with mobile, we don't support multi-instances in Windows, because we only want
@@ -47,7 +47,7 @@ namespace {
 constexpr int32_t ACE_INSTANCE_ID = 0;
 } // namespace
 
-using UIEnvCallback = std::function<void(const OHOS::Ace::RefPtr<PipelineContext>& context)>;
+using UIEnvCallback = std::function<void(const Keels::Ace::RefPtr<PipelineContext>& context)>;
 using OnRouterChangeCallback = bool (*)(const std::string currentRouterPath);
 
 // AceContainer is the instance have its own pipeline and thread models, it can contains multiple pages.
@@ -354,6 +354,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(AceContainer);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_ACE_CONTAINER_H

@@ -20,7 +20,7 @@
 
 #include "core/common/platform_res_register.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class AceResourceRegister final : public PlatformResRegister {
 public:
@@ -29,6 +29,6 @@ public:
     bool OnMethodCall(const std::string& method, const std::string& param, std::string& result) override;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_ACE_RESOURCE_REGISTER_H

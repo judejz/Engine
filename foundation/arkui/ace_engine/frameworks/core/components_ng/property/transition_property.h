@@ -27,7 +27,7 @@
 #include "core/components/common/properties/animation_option.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct TranslateOptions {
     CalcDimension x;
@@ -459,5 +459,5 @@ private:
     RefPtr<ChainedTransitionEffect> appearEffect_;
     RefPtr<ChainedTransitionEffect> disappearEffect_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMPONENTS_NG_PROPERTIES_TRANSITION_PROPERTY_H

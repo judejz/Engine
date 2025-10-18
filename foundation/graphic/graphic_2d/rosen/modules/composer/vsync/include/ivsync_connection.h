@@ -19,7 +19,7 @@
 #include <iremote_broker.h>
 #include "graphic_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class IVSyncConnection : public IRemoteBroker {
 public:
@@ -50,6 +50,6 @@ protected:
     };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // VSYNC_IVSYNC_CONNECTION_H

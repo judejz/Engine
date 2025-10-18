@@ -23,7 +23,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using ChangeEvent = std::function<void(const std::string&)>;
 class ACE_FORCE_EXPORT RatingModel {
 public:
@@ -45,5 +45,5 @@ private:
     static std::unique_ptr<RatingModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RATING_RATING_MODEL_H

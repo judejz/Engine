@@ -17,7 +17,7 @@
 #include <chrono>
 
 #include "core/image/image_loader.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<MockImageLoader> g_loader;
 
 RefPtr<NG::ImageData> ImageLoader::GetImageData(
@@ -71,4 +71,4 @@ bool NetworkImageLoader::DownloadImage(
 
 void ImageLoader::WriteCacheToFile(const std::string& uri, const std::vector<uint8_t>& imageData) {}
 void ImageLoader::WriteCacheToFile(const std::string& uri, const std::string& imageData) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

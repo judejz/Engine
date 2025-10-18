@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/navigation/navigation_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t NAV_BAR_POSITION_RANGE_MODIFIER = 1;
 constexpr int32_t NAVIGATION_MODE_RANGE_MODIFIER = 2;
 constexpr int32_t DEFAULT_NAV_BAR_WIDTH_FOR_MODIFIER = 240;
@@ -46,7 +46,7 @@ void SetMinContentWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    CalcDimension width = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    CalcDimension width = Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit));
     NavigationModelNG::SetMinContentWidth(frameNode, width);
 }
 
@@ -61,7 +61,7 @@ void SetMinNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 minValue, int minUnit
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    CalcDimension minNavBarWidth = Dimension(minValue, static_cast<OHOS::Ace::DimensionUnit>(minUnit));
+    CalcDimension minNavBarWidth = Dimension(minValue, static_cast<Keels::Ace::DimensionUnit>(minUnit));
     if (LessNotEqual(minNavBarWidth.Value(), 0.0)) {
         minNavBarWidth = DEFAULT_MIN_NAV_BAR_WIDTH;
     }
@@ -81,7 +81,7 @@ void SetMaxNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 maxValue, int maxUnit
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    CalcDimension maxNavBarWidth = Dimension(maxValue, static_cast<OHOS::Ace::DimensionUnit>(maxUnit));
+    CalcDimension maxNavBarWidth = Dimension(maxValue, static_cast<Keels::Ace::DimensionUnit>(maxUnit));
     if (LessNotEqual(maxNavBarWidth.Value(), 0.0)) {
         maxNavBarWidth = DEFAULT_MAX_NAV_BAR_WIDTH;
     }
@@ -101,7 +101,7 @@ void SetNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    CalcDimension width = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    CalcDimension width = Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit));
     NavigationModelNG::SetNavBarWidth(frameNode, width);
 }
 
@@ -291,4 +291,4 @@ const CJUINavigationModifier* GetCJUINavigationModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

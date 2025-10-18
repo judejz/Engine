@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/rating/rating_pattern.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::optional<SizeF> RatingLayoutAlgorithm::MeasureContent(
     const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
 {
@@ -97,4 +97,4 @@ void RatingLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     backgroundLoadingCtx_->MakeCanvasImage(singleStarSize, true, ImageFit::FILL);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

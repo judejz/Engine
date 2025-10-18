@@ -18,7 +18,7 @@
 #include "securec.h"
 #include "buffer_log.h"
 
-namespace OHOS {
+namespace Keels {
 using namespace HiviewDFX;
 static SurfaceUtils* instance = nullptr;
 static std::once_flag createFlag_;
@@ -339,4 +339,4 @@ SurfaceError SurfaceUtils::RemoveNativeWindow(uint64_t uniqueId)
     nativeWindowCache_.erase(uniqueId);
     return GSERROR_OK;
 }
-} // namespace OHOS
+} // namespace Keels

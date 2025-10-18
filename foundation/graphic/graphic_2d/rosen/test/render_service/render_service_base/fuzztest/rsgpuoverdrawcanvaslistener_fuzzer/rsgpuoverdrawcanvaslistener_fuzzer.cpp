@@ -26,8 +26,8 @@
 
 #include "platform/ohos/overdraw/rs_gpu_overdraw_canvas_listener.h"
 
-using namespace OHOS::Rosen;
-namespace OHOS {
+using namespace Keels::Rosen;
+namespace Keels {
 namespace Rosen {
 constexpr size_t SCREEN_WIDTH = 100;
 constexpr size_t SCREEN_HEIGHT = 100;
@@ -401,30 +401,30 @@ bool DoAttachBrush(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoDrawPoint(data, size);
-    OHOS::Rosen::DoDrawLine(data, size);
-    OHOS::Rosen::DoRect(data, size);
-    OHOS::Rosen::DoDrawRoundRect(data, size);
-    OHOS::Rosen::DoDrawNestedRoundRect(data, size);
-    OHOS::Rosen::DoDrawArc(data, size);
-    OHOS::Rosen::DoDrawPie(data, size);
-    OHOS::Rosen::DoDrawOval(data, size);
-    OHOS::Rosen::DoDrawCircle(data, size);
-    OHOS::Rosen::DoDrawPath(data, size);
-    OHOS::Rosen::DoDrawBackground(data, size);
-    OHOS::Rosen::DoDrawShadow(data, size);
-    OHOS::Rosen::DoDrawRegion(data, size);
-    OHOS::Rosen::DoDrawBitmap(data, size);
-    OHOS::Rosen::DoDrawImage(data, size);
-    OHOS::Rosen::DoDrawImageRect(data, size);
-    OHOS::Rosen::DoDrawPicture(data, size);
-    OHOS::Rosen::DoClear(data, size);
-    OHOS::Rosen::DoAttachPen(data, size);
-    OHOS::Rosen::DoAttachBrush(data, size);
+    Keels::Rosen::DoDrawPoint(data, size);
+    Keels::Rosen::DoDrawLine(data, size);
+    Keels::Rosen::DoRect(data, size);
+    Keels::Rosen::DoDrawRoundRect(data, size);
+    Keels::Rosen::DoDrawNestedRoundRect(data, size);
+    Keels::Rosen::DoDrawArc(data, size);
+    Keels::Rosen::DoDrawPie(data, size);
+    Keels::Rosen::DoDrawOval(data, size);
+    Keels::Rosen::DoDrawCircle(data, size);
+    Keels::Rosen::DoDrawPath(data, size);
+    Keels::Rosen::DoDrawBackground(data, size);
+    Keels::Rosen::DoDrawShadow(data, size);
+    Keels::Rosen::DoDrawRegion(data, size);
+    Keels::Rosen::DoDrawBitmap(data, size);
+    Keels::Rosen::DoDrawImage(data, size);
+    Keels::Rosen::DoDrawImageRect(data, size);
+    Keels::Rosen::DoDrawPicture(data, size);
+    Keels::Rosen::DoClear(data, size);
+    Keels::Rosen::DoAttachPen(data, size);
+    Keels::Rosen::DoAttachBrush(data, size);
     return 0;
 }

@@ -18,7 +18,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class GestureGroupTestNg : public GesturesCommonTestNg {
 public:
     static void SetUpTestSuite();
@@ -1072,4 +1072,4 @@ HWTEST_F(GestureGroupTestNg, GestureGroupTestNg007, TestSize.Level1)
     panGesture->Serialize(buff2);
     EXPECT_EQ(result, -1);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

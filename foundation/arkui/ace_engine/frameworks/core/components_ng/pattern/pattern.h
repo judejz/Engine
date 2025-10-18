@@ -33,12 +33,12 @@
 #include "core/components_ng/render/paint_property.h"
 #include "core/event/pointer_event.h"
 
-namespace OHOS::Accessibility {
+namespace Keels::Accessibility {
 class AccessibilityElementInfo;
 class AccessibilityEventInfo;
-} // namespace OHOS::Accessibility
+} // namespace Keels::Accessibility
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class AccessibilitySessionAdapter;
 class InspectorFilter;
 
@@ -686,6 +686,6 @@ protected:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(Pattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_PATTERN_H

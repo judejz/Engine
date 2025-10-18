@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/xcomponent/xcomponent_ext_surface_callback_client.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void XComponentExtSurfaceCallbackClient::ProcessSurfaceCreate()
 {
     auto xcPattern = weakXComponentPattern_.Upgrade();
@@ -39,4 +39,4 @@ void XComponentExtSurfaceCallbackClient::ProcessSurfaceDestroy()
         xcPattern->OnSurfaceDestroyed();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

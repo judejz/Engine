@@ -17,7 +17,7 @@
 
 #include <algorithm>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSShadow::RSShadow() {}
 
@@ -129,4 +129,4 @@ bool RSShadow::IsValid() const
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

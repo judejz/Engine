@@ -20,7 +20,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 std::atomic<uint64_t> g_currentId = 0;
@@ -36,4 +36,4 @@ std::string BackEndEventIdManager::GetAvailableId()
     return std::to_string(++g_currentId);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

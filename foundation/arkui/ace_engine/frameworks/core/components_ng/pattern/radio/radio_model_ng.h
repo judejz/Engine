@@ -20,7 +20,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/radio/radio_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RadioConfiguration : public CommonConfiguration {
 public:
     RadioConfiguration(const std::string& value, bool checked, bool enabled)
@@ -31,7 +31,7 @@ public:
 };
 using RadioMakeCallback = std::function<RefPtr<FrameNode>(RadioConfiguration& radioConfiguration)>;
 
-class ACE_EXPORT RadioModelNG : public OHOS::Ace::RadioModel {
+class ACE_EXPORT RadioModelNG : public Keels::Ace::RadioModel {
 public:
     void Create(const std::optional<std::string>& value, const std::optional<std::string>& group,
         const std::optional<int32_t>& indicator) override;
@@ -71,6 +71,6 @@ public:
     static void SetRadioGroup(FrameNode* frameNode, const std::string& value);
     static std::string GetRadioGroup(FrameNode* frameNode);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RADIO_RADIO_MODEL_NG_H

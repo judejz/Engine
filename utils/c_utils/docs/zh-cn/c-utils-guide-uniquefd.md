@@ -4,7 +4,7 @@
 使用c_utils提供的文件描述符封装类而非直接使用整型的文件描述符数值。其使得文件描述符在变量、函数间进行传递时能够保持仅被唯一一个封装类对象持有。传递过程中若一个文件描述符未被一个封装类对象持有，其将被关闭，以避免重复关闭等问题。
 
 ## 涉及功能
-### OHOS::UniqueFdAddDeletor
+### Keels::UniqueFdAddDeletor
 
 文件描述符管理封装类。用于实现对文件描述符的唯一管理，以避免重复关闭等问题。 
 
@@ -12,7 +12,7 @@
 
 ```cpp
 template <typename Deleter = DefaultDeleter>
-class OHOS::UniqueFdAddDeletor;
+class Keels::UniqueFdAddDeletor;
 ```
 
 **模板参数**: 
@@ -53,14 +53,14 @@ class OHOS::UniqueFdAddDeletor;
 | bool | **operator>**(const int& lhs, const UniqueFdAddDeletor< Deleter >& rhs) <br>全局大于运算符重载函数，比较输入具体数值与输入UniqueFdAddDeletor对象所管理的文件描述符。    |
 | bool | **operator>=**(const int& lhs, const UniqueFdAddDeletor< Deleter >& rhs) <br>全局大于等于运算符重载函数，比较输入具体数值与输入UniqueFdAddDeletor对象所管理的文件描述符。 |
 
-### OHOS::DefaultDeleter
+### Keels::DefaultDeleter
 
 Deleter默认实现类，包含关闭文件描述符的静态方法。 
 
 #### 具体描述
 
 ```cpp
-class OHOS::DefaultDeleter;
+class Keels::DefaultDeleter;
 ```
 
 Deleter默认实现类，包含关闭文件描述符的静态方法。 

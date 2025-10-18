@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class ColorSpaceTest : public testing::Test {
@@ -181,4 +181,4 @@ HWTEST_F(ColorSpaceTest, CreatedByNoArgs003, TestSize.Level1)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

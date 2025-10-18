@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class EglWrapperLoaderTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -225,4 +225,4 @@ HWTEST_F(EglWrapperLoaderTest, LoadGl003, Level2)
 
     ASSERT_NE(nullptr, ret);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

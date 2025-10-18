@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/select_overlay/select_overlay_pattern.h"
 #include "core/components_ng/pattern/select_overlay/select_overlay_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT SelectContentOverlayPattern : public SelectOverlayPattern {
     DECLARE_ACE_TYPE(SelectContentOverlayPattern, SelectOverlayPattern);
@@ -56,6 +56,6 @@ private:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(SelectContentOverlayPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SELECT_OVERLAY_SELECT_CONTENT_OVERLAY_PATTERN_H

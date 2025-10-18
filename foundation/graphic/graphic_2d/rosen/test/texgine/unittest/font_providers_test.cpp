@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class MockFontProvider : public IFontProvider {
@@ -226,4 +226,4 @@ HWTEST_F(FontProvidersTest, GenerateFontCollection3, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

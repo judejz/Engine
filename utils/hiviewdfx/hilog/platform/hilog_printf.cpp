@@ -16,28 +16,28 @@
 #include "hilog/log.h"
 #include "interface/native/log.h"
 
-static OHOS::Ace::LogLevel ConvertLogLevel(LogLevel level)
+static Keels::Ace::LogLevel ConvertLogLevel(LogLevel level)
 {
     switch (level) {
         case LogLevel::LOG_DEBUG:
-            return OHOS::Ace::LogLevel::DEBUG;
+            return Keels::Ace::LogLevel::DEBUG;
         case LogLevel::LOG_INFO:
-            return OHOS::Ace::LogLevel::INFO;
+            return Keels::Ace::LogLevel::INFO;
         case LogLevel::LOG_WARN:
-            return OHOS::Ace::LogLevel::WARN;
+            return Keels::Ace::LogLevel::WARN;
         case LogLevel::LOG_ERROR:
-            return OHOS::Ace::LogLevel::ERROR;
+            return Keels::Ace::LogLevel::ERROR;
         case LogLevel::LOG_FATAL:
-            return OHOS::Ace::LogLevel::FATAL;
+            return Keels::Ace::LogLevel::FATAL;
         default:
-            return OHOS::Ace::LogLevel::DEBUG;
+            return Keels::Ace::LogLevel::DEBUG;
     }
 }
 
 int HiLogPrintArgs(const LogType type, const LogLevel level, const unsigned int domain, const char *tag,
     const char *fmt, va_list ap)
 {
-    OHOS::HiviewDFX::Hilog::Platform::LogPrint(ConvertLogLevel(level), fmt, ap);
+    Keels::HiviewDFX::Hilog::Platform::LogPrint(ConvertLogLevel(level), fmt, ap);
     return 0;
 }
 

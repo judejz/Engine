@@ -104,7 +104,7 @@
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 #include "screen_session_manager_client.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 const std::string ABS_BUNDLE_CODE_PATH = "/data/app/el1/bundle/public/";
@@ -123,7 +123,7 @@ Rosen::Rect ConvertToRSRect(NG::RectF& rect)
     return rsRect;
 }
 
-bool IsNeedAvoidWindowMode(OHOS::Rosen::Window* rsWindow)
+bool IsNeedAvoidWindowMode(Keels::Rosen::Window* rsWindow)
 {
     if (!SystemProperties::GetNeedAvoidWindow()) {
         return false;
@@ -135,18 +135,18 @@ bool IsNeedAvoidWindowMode(OHOS::Rosen::Window* rsWindow)
 }
 
 void AddSetAppColorModeToResConfig(
-    const std::shared_ptr<OHOS::AbilityRuntime::Context>& context, ResourceConfiguration& aceResCfg)
+    const std::shared_ptr<Keels::AbilityRuntime::Context>& context, ResourceConfiguration& aceResCfg)
 {
     CHECK_NULL_VOID(context);
     auto config = context->GetConfiguration();
     CHECK_NULL_VOID(config);
-    auto colorModeIsSetByApp = config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::COLORMODE_IS_SET_BY_APP);
+    auto colorModeIsSetByApp = config->GetItem(Keels::AAFwk::GlobalConfigurationKey::COLORMODE_IS_SET_BY_APP);
     if (!colorModeIsSetByApp.empty()) {
         aceResCfg.SetColorModeIsSetByApp(true);
     }
 }
 
-void AddResConfigInfo(const std::shared_ptr<OHOS::AbilityRuntime::Context>& context, ResourceConfiguration& aceResCfg)
+void AddResConfigInfo(const std::shared_ptr<Keels::AbilityRuntime::Context>& context, ResourceConfiguration& aceResCfg)
 {
     if (!context || !context->GetResourceManager()) {
         return;
@@ -222,21 +222,21 @@ extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_CreateUIContent(void* context, void* 
 {
     LOGI("CreateUIContent.");
     Recorder::Init();
-    return new UIContentImpl(reinterpret_cast<OHOS::AbilityRuntime::Context*>(context), runtime);
+    return new UIContentImpl(reinterpret_cast<Keels::AbilityRuntime::Context*>(context), runtime);
 }
 
 extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_CreateFormContent(void* context, void* runtime, bool isCard)
 {
     TAG_LOGI(AceLogTag::ACE_FORM, "CreateFormUIContent.");
     Recorder::Init();
-    return new UIContentImpl(reinterpret_cast<OHOS::AbilityRuntime::Context*>(context), runtime, isCard);
+    return new UIContentImpl(reinterpret_cast<Keels::AbilityRuntime::Context*>(context), runtime, isCard);
 }
 
 extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_CreateSubWindowUIContent(void* ability)
 {
     TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "Create SubWindowUIContent.");
     Recorder::Init();
-    return new UIContentImpl(reinterpret_cast<OHOS::AppExecFwk::Ability*>(ability));
+    return new UIContentImpl(reinterpret_cast<Keels::AppExecFwk::Ability*>(ability));
 }
 
 extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_GetUIContent(int32_t instanceId)
@@ -281,22 +281,22 @@ void AddAlarmLogFunc()
             frameNodeId, nodeId, count, frameNodeTag.c_str(), num);
     };
 
-    OHOS::Rosen::RSTransactionData::AddAlarmLog(logFunc);
+    Keels::Rosen::RSTransactionData::AddAlarmLog(logFunc);
 }
 
 bool ParseAvoidAreasUpdate(const RefPtr<NG::PipelineContext>& context,
-    const std::map<OHOS::Rosen::AvoidAreaType, OHOS::Rosen::AvoidArea>& avoidAreas, const ViewportConfig& config)
+    const std::map<Keels::Rosen::AvoidAreaType, Keels::Rosen::AvoidArea>& avoidAreas, const ViewportConfig& config)
 {
     CHECK_NULL_RETURN(context, false);
     auto safeAreaManager = context->GetSafeAreaManager();
     CHECK_NULL_RETURN(safeAreaManager, false);
     bool safeAreaUpdated = false;
     for (auto& avoidArea : avoidAreas) {
-        if (avoidArea.first == OHOS::Rosen::AvoidAreaType::TYPE_SYSTEM) {
+        if (avoidArea.first == Keels::Rosen::AvoidAreaType::TYPE_SYSTEM) {
             safeAreaUpdated |= safeAreaManager->UpdateSystemSafeArea(ConvertAvoidArea(avoidArea.second));
-        } else if (avoidArea.first == OHOS::Rosen::AvoidAreaType::TYPE_NAVIGATION_INDICATOR) {
+        } else if (avoidArea.first == Keels::Rosen::AvoidAreaType::TYPE_NAVIGATION_INDICATOR) {
             safeAreaUpdated |= safeAreaManager->UpdateNavArea(ConvertAvoidArea(avoidArea.second));
-        } else if (avoidArea.first == OHOS::Rosen::AvoidAreaType::TYPE_CUTOUT && context->GetUseCutout()) {
+        } else if (avoidArea.first == Keels::Rosen::AvoidAreaType::TYPE_CUTOUT && context->GetUseCutout()) {
             safeAreaUpdated |= safeAreaManager->UpdateCutoutSafeArea(
                 ConvertAvoidArea(avoidArea.second), NG::OptionalSize<uint32_t>(config.Width(), config.Height()));
         }
@@ -309,7 +309,7 @@ bool ParseAvoidAreasUpdate(const RefPtr<NG::PipelineContext>& context,
 }
 
 void AvoidAreasUpdateOnUIExtension(const RefPtr<NG::PipelineContext>& context,
-    const std::map<OHOS::Rosen::AvoidAreaType, OHOS::Rosen::AvoidArea>& avoidAreas)
+    const std::map<Keels::Rosen::AvoidAreaType, Keels::Rosen::AvoidArea>& avoidAreas)
 {
     if (avoidAreas.empty()) {
         return;
@@ -322,7 +322,7 @@ void AvoidAreasUpdateOnUIExtension(const RefPtr<NG::PipelineContext>& context,
 }
 
 void UpdateSafeArea(const RefPtr<PipelineBase>& pipelineContext,
-    const std::map<OHOS::Rosen::AvoidAreaType, OHOS::Rosen::AvoidArea>& avoidAreas, const ViewportConfig& config,
+    const std::map<Keels::Rosen::AvoidAreaType, Keels::Rosen::AvoidArea>& avoidAreas, const ViewportConfig& config,
     const RefPtr<Platform::AceContainer>& container)
 {
     CHECK_NULL_VOID(container);
@@ -333,7 +333,7 @@ void UpdateSafeArea(const RefPtr<PipelineBase>& pipelineContext,
     CHECK_NULL_VOID(safeAreaManager);
     uint32_t keyboardHeight = safeAreaManager->GetKeyboardInset().Length();
     safeAreaManager->UpdateKeyboardSafeArea(keyboardHeight, config.Height());
-    if (avoidAreas.find(OHOS::Rosen::AvoidAreaType::TYPE_CUTOUT) == avoidAreas.end()) {
+    if (avoidAreas.find(Keels::Rosen::AvoidAreaType::TYPE_CUTOUT) == avoidAreas.end()) {
         safeAreaManager->UpdateCutoutSafeArea(container->GetViewSafeAreaByType(Rosen::AvoidAreaType::TYPE_CUTOUT),
             NG::OptionalSize<uint32_t>(config.Width(), config.Height()));
     }
@@ -341,13 +341,13 @@ void UpdateSafeArea(const RefPtr<PipelineBase>& pipelineContext,
     AvoidAreasUpdateOnUIExtension(context, avoidAreas);
 }
 
-class OccupiedAreaChangeListener : public OHOS::Rosen::IOccupiedAreaChangeListener {
+class OccupiedAreaChangeListener : public Keels::Rosen::IOccupiedAreaChangeListener {
 public:
     explicit OccupiedAreaChangeListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~OccupiedAreaChangeListener() = default;
 
-    void OnSizeChange(const sptr<OHOS::Rosen::OccupiedAreaChangeInfo>& info,
-        const std::shared_ptr<OHOS::Rosen::RSTransaction>& rsTransaction)
+    void OnSizeChange(const sptr<Keels::Rosen::OccupiedAreaChangeInfo>& info,
+        const std::shared_ptr<Keels::Rosen::RSTransaction>& rsTransaction)
     {
         auto rect = info->rect_;
         double positionY = info->textFieldPositionY_;
@@ -356,7 +356,7 @@ public:
         LOGI("OccupiedAreaChange rect:%{public}s type: %{public}d, positionY:%{public}f, height:%{public}f, "
              "instanceId_ %{public}d",
             keyboardRect.ToString().c_str(), info->type_, positionY, height, instanceId_);
-        CHECK_NULL_VOID(info->type_ == OHOS::Rosen::OccupiedAreaType::TYPE_INPUT);
+        CHECK_NULL_VOID(info->type_ == Keels::Rosen::OccupiedAreaType::TYPE_INPUT);
         auto container = Platform::AceContainer::GetContainer(instanceId_);
         CHECK_NULL_VOID(container);
         auto taskExecutor = container->GetTaskExecutor();
@@ -462,12 +462,12 @@ private:
     int32_t lastRotation = -1;
 };
 
-class AvoidAreaChangedListener : public OHOS::Rosen::IAvoidAreaChangedListener {
+class AvoidAreaChangedListener : public Keels::Rosen::IAvoidAreaChangedListener {
 public:
     explicit AvoidAreaChangedListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~AvoidAreaChangedListener() = default;
 
-    void OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea avoidArea, OHOS::Rosen::AvoidAreaType type) override
+    void OnAvoidAreaChanged(const Keels::Rosen::AvoidArea avoidArea, Keels::Rosen::AvoidAreaType type) override
     {
         LOGI("Avoid area changed, type:%{public}d, topRect: avoidArea:x:%{public}d, y:%{public}d, "
              "width:%{public}d, height%{public}d; bottomRect: avoidArea:x:%{public}d, y:%{public}d, "
@@ -519,15 +519,15 @@ private:
     int32_t instanceId_ = -1;
 };
 
-class PretendChangedListener : public OHOS::Rosen::IAvoidAreaChangedListener {
+class PretendChangedListener : public Keels::Rosen::IAvoidAreaChangedListener {
 public:
     explicit PretendChangedListener(int32_t instanceId) {}
     ~PretendChangedListener() = default;
 
-    void OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea avoidArea, OHOS::Rosen::AvoidAreaType type) override {}
+    void OnAvoidAreaChanged(const Keels::Rosen::AvoidArea avoidArea, Keels::Rosen::AvoidAreaType type) override {}
 };
 
-class AvailableAreaChangedListener : public OHOS::Rosen::DisplayManager::IAvailableAreaListener {
+class AvailableAreaChangedListener : public Keels::Rosen::DisplayManager::IAvailableAreaListener {
 public:
     explicit AvailableAreaChangedListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~AvailableAreaChangedListener() = default;
@@ -551,11 +551,11 @@ private:
     int32_t instanceId_ = -1;
 };
 
-class DragWindowListener : public OHOS::Rosen::IWindowDragListener {
+class DragWindowListener : public Keels::Rosen::IWindowDragListener {
 public:
     explicit DragWindowListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~DragWindowListener() = default;
-    void OnDrag(int32_t x, int32_t y, OHOS::Rosen::DragEvent event)
+    void OnDrag(int32_t x, int32_t y, Keels::Rosen::DragEvent event)
     {
         auto container = Platform::AceContainer::GetContainer(instanceId_);
         CHECK_NULL_VOID(container);
@@ -568,16 +568,16 @@ public:
         CHECK_NULL_VOID(aceView);
         DragEventAction action;
         switch (event) {
-            case OHOS::Rosen::DragEvent::DRAG_EVENT_END:
+            case Keels::Rosen::DragEvent::DRAG_EVENT_END:
                 action = DragEventAction::DRAG_EVENT_END;
                 break;
-            case OHOS::Rosen::DragEvent::DRAG_EVENT_OUT:
+            case Keels::Rosen::DragEvent::DRAG_EVENT_OUT:
                 action = DragEventAction::DRAG_EVENT_OUT;
                 break;
-            case OHOS::Rosen::DragEvent::DRAG_EVENT_MOVE:
+            case Keels::Rosen::DragEvent::DRAG_EVENT_MOVE:
                 action = DragEventAction::DRAG_EVENT_MOVE;
                 break;
-            case OHOS::Rosen::DragEvent::DRAG_EVENT_IN:
+            case Keels::Rosen::DragEvent::DRAG_EVENT_IN:
             default:
                 action = DragEventAction::DRAG_EVENT_START;
                 break;
@@ -589,11 +589,11 @@ private:
     int32_t instanceId_ = -1;
 };
 
-class FoldScreenListener : public OHOS::Rosen::DisplayManager::IFoldStatusListener {
+class FoldScreenListener : public Keels::Rosen::DisplayManager::IFoldStatusListener {
 public:
     explicit FoldScreenListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~FoldScreenListener() = default;
-    void OnFoldStatusChanged(OHOS::Rosen::FoldStatus foldStatus) override
+    void OnFoldStatusChanged(Keels::Rosen::FoldStatus foldStatus) override
     {
         auto container = Platform::AceContainer::GetContainer(instanceId_);
         CHECK_NULL_VOID(container);
@@ -614,13 +614,13 @@ private:
     int32_t instanceId_ = -1;
 };
 
-class FoldDisplayModeListener : public OHOS::Rosen::DisplayManager::IDisplayModeListener {
+class FoldDisplayModeListener : public Keels::Rosen::DisplayManager::IDisplayModeListener {
 public:
     explicit FoldDisplayModeListener(int32_t instanceId, bool isDialog = false)
         : instanceId_(instanceId), isDialog_(isDialog)
     {}
     ~FoldDisplayModeListener() = default;
-    void OnDisplayModeChanged(OHOS::Rosen::FoldDisplayMode displayMode) override
+    void OnDisplayModeChanged(Keels::Rosen::FoldDisplayMode displayMode) override
     {
         if (!isDialog_) {
             auto container = Platform::AceContainer::GetContainer(instanceId_);
@@ -658,7 +658,7 @@ private:
     bool isDialog_ = false;
 };
 
-class TouchOutsideListener : public OHOS::Rosen::ITouchOutsideListener {
+class TouchOutsideListener : public Keels::Rosen::ITouchOutsideListener {
 public:
     explicit TouchOutsideListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~TouchOutsideListener() = default;
@@ -685,7 +685,7 @@ private:
     int32_t targetId_ = -1;
 };
 
-UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Context* context, void* runtime) : runtime_(runtime)
+UIContentImpl::UIContentImpl(Keels::AbilityRuntime::Context* context, void* runtime) : runtime_(runtime)
 {
     CHECK_NULL_VOID(context);
     context_ = context->weak_from_this();
@@ -696,7 +696,7 @@ UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Context* context, void* runti
     StoreConfiguration(context->GetConfiguration());
 }
 
-UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Context* context, void* runtime, bool isCard)
+UIContentImpl::UIContentImpl(Keels::AbilityRuntime::Context* context, void* runtime, bool isCard)
     : runtime_(runtime), isFormRender_(isCard)
 {
     CHECK_NULL_VOID(context);
@@ -715,7 +715,7 @@ UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Context* context, void* runti
     }
 }
 
-UIContentImpl::UIContentImpl(OHOS::AppExecFwk::Ability* ability)
+UIContentImpl::UIContentImpl(Keels::AppExecFwk::Ability* ability)
 {
     CHECK_NULL_VOID(ability);
     context_ = ability->GetAbilityContext();
@@ -751,7 +751,7 @@ void UIContentImpl::DestroyCallback() const
 }
 
 UIContentErrorCode UIContentImpl::InitializeInner(
-    OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage, bool isNamedRouter)
+    Keels::Rosen::Window* window, const std::string& contentInfo, napi_value storage, bool isNamedRouter)
 {
     auto errorCode = UIContentErrorCode::NO_ERRORS;
     if (window && StringUtils::StartWith(window->GetWindowName(), SUBWINDOW_TOAST_DIALOG_PREFIX)) {
@@ -789,7 +789,7 @@ UIContentErrorCode UIContentImpl::InitializeInner(
     return errorCode;
 }
 
-void UIContentImpl::PreInitializeForm(OHOS::Rosen::Window* window, const std::string& url, napi_value storage)
+void UIContentImpl::PreInitializeForm(Keels::Rosen::Window* window, const std::string& url, napi_value storage)
 {
     // ArkTSCard need no window
     if (isFormRender_ && !window) {
@@ -813,14 +813,14 @@ void UIContentImpl::RunFormPage()
     container->SetDistributedUI(distributedUI);
 }
 
-UIContentErrorCode UIContentImpl::Initialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage)
+UIContentErrorCode UIContentImpl::Initialize(Keels::Rosen::Window* window, const std::string& url, napi_value storage)
 {
     AddWatchSystemParameter();
     return InitializeInner(window, url, storage, false);
 }
 
 UIContentErrorCode UIContentImpl::Initialize(
-    OHOS::Rosen::Window* window, const std::shared_ptr<std::vector<uint8_t>>& content, napi_value storage)
+    Keels::Rosen::Window* window, const std::shared_ptr<std::vector<uint8_t>>& content, napi_value storage)
 {
     auto errorCode = UIContentErrorCode::NO_ERRORS;
     errorCode = CommonInitialize(window, "", storage);
@@ -844,7 +844,7 @@ UIContentErrorCode UIContentImpl::Initialize(
 }
 
 UIContentErrorCode UIContentImpl::InitializeByName(
-    OHOS::Rosen::Window* window, const std::string& name, napi_value storage)
+    Keels::Rosen::Window* window, const std::string& name, napi_value storage)
 {
     AddWatchSystemParameter();
     return InitializeInner(window, name, storage, true);
@@ -873,7 +873,7 @@ void UIContentImpl::InitializeDynamic(const std::string& hapPath, const std::str
 }
 
 void UIContentImpl::Initialize(
-    OHOS::Rosen::Window* window, const std::string& url, napi_value storage, uint32_t focusWindowId)
+    Keels::Rosen::Window* window, const std::string& url, napi_value storage, uint32_t focusWindowId)
 {
     if (window == nullptr) {
         LOGE("UIExtensionAbility [%{public}s][%{public}s][%{public}d][%{public}s] initialize ui instance failed, the"
@@ -903,7 +903,7 @@ void UIContentImpl::Initialize(
 }
 
 UIContentErrorCode UIContentImpl::Restore(
-    OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage)
+    Keels::Rosen::Window* window, const std::string& contentInfo, napi_value storage)
 {
     auto errorCode = UIContentErrorCode::NO_ERRORS;
     errorCode = CommonInitialize(window, contentInfo, storage);
@@ -927,7 +927,7 @@ std::string UIContentImpl::GetContentInfo() const
 
 // ArkTSCard start
 UIContentErrorCode UIContentImpl::CommonInitializeForm(
-    OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage)
+    Keels::Rosen::Window* window, const std::string& contentInfo, napi_value storage)
 {
     ACE_FUNCTION_TRACE();
     window_ = window;
@@ -995,7 +995,7 @@ UIContentErrorCode UIContentImpl::CommonInitializeForm(
                 AceApplicationInfo::GetInstance().SetLocale((language == nullptr) ? "" : language,
                     (region == nullptr) ? "" : region, (script == nullptr) ? "" : script, "");
             }
-            if (resConfig->GetColorMode() == OHOS::Global::Resource::ColorMode::DARK) {
+            if (resConfig->GetColorMode() == Keels::Global::Resource::ColorMode::DARK) {
                 SystemProperties::SetColorMode(ColorMode::DARK);
                 LOGI("Set dark mode");
             } else {
@@ -1007,13 +1007,13 @@ UIContentErrorCode UIContentImpl::CommonInitializeForm(
         }
     }
 
-    auto abilityContext = OHOS::AbilityRuntime::Context::ConvertTo<OHOS::AbilityRuntime::AbilityContext>(context);
-    std::shared_ptr<OHOS::AppExecFwk::AbilityInfo> info;
+    auto abilityContext = Keels::AbilityRuntime::Context::ConvertTo<Keels::AbilityRuntime::AbilityContext>(context);
+    std::shared_ptr<Keels::AppExecFwk::AbilityInfo> info;
     if (abilityContext) {
         info = abilityContext->GetAbilityInfo();
     } else {
         auto extensionContext =
-            OHOS::AbilityRuntime::Context::ConvertTo<OHOS::AbilityRuntime::ExtensionContext>(context);
+            Keels::AbilityRuntime::Context::ConvertTo<Keels::AbilityRuntime::ExtensionContext>(context);
         if (extensionContext) {
             info = extensionContext->GetAbilityInfo();
         }
@@ -1054,7 +1054,7 @@ UIContentErrorCode UIContentImpl::CommonInitializeForm(
             }
 
             if (appInfo) {
-                std::vector<OHOS::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
+                std::vector<Keels::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
                 for (const auto& module : moduleList) {
                     if (module.moduleName == moduleName) {
                         std::regex pattern(ABS_BUNDLE_CODE_PATH + bundleName + FILE_SEPARATOR);
@@ -1101,7 +1101,7 @@ UIContentErrorCode UIContentImpl::CommonInitializeForm(
                 }
             }
             if (appInfo) {
-                std::vector<OHOS::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
+                std::vector<Keels::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
                 for (const auto& module : moduleList) {
                     if (module.moduleName == moduleName) {
                         std::regex pattern(ABS_BUNDLE_CODE_PATH + bundleName + FILE_SEPARATOR);
@@ -1152,7 +1152,7 @@ UIContentErrorCode UIContentImpl::CommonInitializeForm(
                     auto sharedContext = context.lock();
                     CHECK_NULL_VOID(sharedContext);
                     auto abilityContext =
-                        OHOS::AbilityRuntime::Context::ConvertTo<OHOS::AbilityRuntime::AbilityContext>(sharedContext);
+                        Keels::AbilityRuntime::Context::ConvertTo<Keels::AbilityRuntime::AbilityContext>(sharedContext);
                     CHECK_NULL_VOID(abilityContext);
                     LOGI("Start ability: %{private}s", address.c_str());
                     AAFwk::Want want;
@@ -1317,11 +1317,11 @@ UIContentErrorCode UIContentImpl::CommonInitializeForm(
     return UIContentErrorCode::NO_ERRORS;
 }
 
-void UIContentImpl::UpdateFontScale(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config)
+void UIContentImpl::UpdateFontScale(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config)
 {
     CHECK_NULL_VOID(config);
-    auto maxAppFontScale = config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::APP_FONT_MAX_SCALE);
-    auto followSystem = config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::APP_FONT_SIZE_SCALE);
+    auto maxAppFontScale = config->GetItem(Keels::AAFwk::GlobalConfigurationKey::APP_FONT_MAX_SCALE);
+    auto followSystem = config->GetItem(Keels::AAFwk::GlobalConfigurationKey::APP_FONT_SIZE_SCALE);
     auto context = NG::PipelineContext::GetContextByContainerId(instanceId_);
 
     CHECK_NULL_VOID(context);
@@ -1337,7 +1337,7 @@ void UIContentImpl::UpdateFontScale(const std::shared_ptr<OHOS::AppExecFwk::Conf
     }
 }
 
-void UIContentImpl::SetConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config)
+void UIContentImpl::SetConfiguration(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config)
 {
     if (config == nullptr) {
         UErrorCode status = U_ZERO_ERROR;
@@ -1347,8 +1347,8 @@ void UIContentImpl::SetConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Con
         return;
     }
 
-    auto deviceAccess = config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::INPUT_POINTER_DEVICE);
-    auto languageTag = config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE);
+    auto deviceAccess = config->GetItem(Keels::AAFwk::GlobalConfigurationKey::INPUT_POINTER_DEVICE);
+    auto languageTag = config->GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE);
 
     if (!deviceAccess.empty()) {
         // Event of accessing mouse or keyboard
@@ -1367,13 +1367,13 @@ void UIContentImpl::SetConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Con
     StoreConfiguration(config);
 }
 
-void UIContentImpl::StoreConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config)
+void UIContentImpl::StoreConfiguration(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config)
 {
     if (!config) {
         return;
     }
     TAG_LOGD(AceLogTag::ACE_WINDOW, "StoreConfiguration %{public}s", config->GetName().c_str());
-    auto colorMode = config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_COLORMODE);
+    auto colorMode = config->GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_COLORMODE);
     if (!colorMode.empty()) {
         if (colorMode == "dark") {
             SystemProperties::SetColorMode(ColorMode::DARK);
@@ -1383,11 +1383,11 @@ void UIContentImpl::StoreConfiguration(const std::shared_ptr<OHOS::AppExecFwk::C
     }
 
     auto string2float = [](const std::string& str) { return std::stof(str); };
-    auto fontScale = config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_SIZE_SCALE);
+    auto fontScale = config->GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_SIZE_SCALE);
     if (!fontScale.empty()) {
         SystemProperties::SetFontScale(string2float(fontScale));
     }
-    auto fontWeightScale = config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_WEIGHT_SCALE);
+    auto fontWeightScale = config->GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_WEIGHT_SCALE);
     if (!fontWeightScale.empty()) {
         SystemProperties::SetFontWeightScale(string2float(fontWeightScale));
     }
@@ -1416,7 +1416,7 @@ void UIContentImpl::SetFontScaleAndWeightScale(const RefPtr<Platform::AceContain
 }
 
 UIContentErrorCode UIContentImpl::CommonInitialize(
-    OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage, uint32_t focusWindowId)
+    Keels::Rosen::Window* window, const std::string& contentInfo, napi_value storage, uint32_t focusWindowId)
 {
     auto errorCode = UIContentErrorCode::NO_ERRORS;
     window_ = window;
@@ -1438,7 +1438,7 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
     std::call_once(onceFlag, [&context]() {
         SetHwIcuDirectory();
         Container::UpdateCurrent(INSTANCE_ID_PLATFORM);
-        auto abilityContext = OHOS::AbilityRuntime::Context::ConvertTo<OHOS::AbilityRuntime::AbilityContext>(context);
+        auto abilityContext = Keels::AbilityRuntime::Context::ConvertTo<Keels::AbilityRuntime::AbilityContext>(context);
         if (abilityContext) {
             int32_t missionId = -1;
             abilityContext->GetMissionId(missionId);
@@ -1462,7 +1462,7 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
     auto apiReleaseType = context->GetApplicationInfo()->apiReleaseType;
     auto apiTargetVersion = context->GetApplicationInfo()->apiTargetVersion;
     const auto& hapModuleInfo = context->GetHapModuleInfo();
-    std::vector<OHOS::AppExecFwk::Metadata> metaData;
+    std::vector<Keels::AppExecFwk::Metadata> metaData;
     if (hapModuleInfo) {
         metaData = hapModuleInfo->metadata;
     }
@@ -1481,9 +1481,9 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
         apiReleaseType.c_str(), useNewPipe);
 #ifndef NG_BUILD
 #ifdef ENABLE_ROSEN_BACKEND
-    std::shared_ptr<OHOS::Rosen::RSUIDirector> rsUiDirector;
+    std::shared_ptr<Keels::Rosen::RSUIDirector> rsUiDirector;
     if (SystemProperties::GetRosenBackendEnabled() && !useNewPipe) {
-        rsUiDirector = OHOS::Rosen::RSUIDirector::Create();
+        rsUiDirector = Keels::Rosen::RSUIDirector::Create();
         if (rsUiDirector) {
             rsUiDirector->SetRSSurfaceNode(window->GetSurfaceNode());
             rsUiDirector->SetCacheDir(context->GetCacheDir());
@@ -1540,7 +1540,7 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
             AceApplicationInfo::GetInstance().SetLocale((language == nullptr) ? "" : language,
                 (region == nullptr) ? "" : region, (script == nullptr) ? "" : script, "");
         }
-        if (resConfig->GetColorMode() == OHOS::Global::Resource::ColorMode::DARK) {
+        if (resConfig->GetColorMode() == Keels::Global::Resource::ColorMode::DARK) {
             SystemProperties::SetColorMode(ColorMode::DARK);
         } else {
             SystemProperties::SetColorMode(ColorMode::LIGHT);
@@ -1555,13 +1555,13 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
             SystemProperties::GetDeviceAccess());
     }
 
-    auto abilityContext = OHOS::AbilityRuntime::Context::ConvertTo<OHOS::AbilityRuntime::AbilityContext>(context);
-    std::shared_ptr<OHOS::AppExecFwk::AbilityInfo> info;
+    auto abilityContext = Keels::AbilityRuntime::Context::ConvertTo<Keels::AbilityRuntime::AbilityContext>(context);
+    std::shared_ptr<Keels::AppExecFwk::AbilityInfo> info;
     if (abilityContext) {
         info = abilityContext->GetAbilityInfo();
     } else {
         auto extensionContext =
-            OHOS::AbilityRuntime::Context::ConvertTo<OHOS::AbilityRuntime::ExtensionContext>(context);
+            Keels::AbilityRuntime::Context::ConvertTo<Keels::AbilityRuntime::ExtensionContext>(context);
         if (!extensionContext) {
             return UIContentErrorCode::NULL_POINTER;
         }
@@ -1592,7 +1592,7 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
         }
 
         if (appInfo) {
-            std::vector<OHOS::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
+            std::vector<Keels::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
             for (const auto& module : moduleList) {
                 if (module.moduleName == moduleName) {
                     std::regex pattern(ABS_BUNDLE_CODE_PATH + bundleName + FILE_SEPARATOR);
@@ -1639,7 +1639,7 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
             }
         }
         if (appInfo) {
-            std::vector<OHOS::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
+            std::vector<Keels::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
             for (const auto& module : moduleList) {
                 if (module.moduleName == moduleName) {
                     std::regex pattern(ABS_BUNDLE_CODE_PATH + bundleName + FILE_SEPARATOR);
@@ -1690,7 +1690,7 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
                 auto sharedContext = context.lock();
                 CHECK_NULL_VOID(sharedContext);
                 auto abilityContext =
-                    OHOS::AbilityRuntime::Context::ConvertTo<OHOS::AbilityRuntime::AbilityContext>(sharedContext);
+                    Keels::AbilityRuntime::Context::ConvertTo<Keels::AbilityRuntime::AbilityContext>(sharedContext);
                 CHECK_NULL_VOID(abilityContext);
                 LOGI("startAbility: %{private}s", address.c_str());
                 AAFwk::Want want;
@@ -1759,7 +1759,7 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
                 auto sharedContext = context.lock();
                 CHECK_NULL_VOID(sharedContext);
                 auto abilityContext =
-                    OHOS::AbilityRuntime::Context::ConvertTo<OHOS::AbilityRuntime::AbilityContext>(sharedContext);
+                    Keels::AbilityRuntime::Context::ConvertTo<Keels::AbilityRuntime::AbilityContext>(sharedContext);
                 CHECK_NULL_VOID(abilityContext);
                 auto abilityInfo = abilityContext->GetAbilityInfo();
                 AAFwk::Want want;
@@ -1780,9 +1780,9 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
     occupiedAreaChangeListener_ = new OccupiedAreaChangeListener(instanceId_);
     window_->RegisterOccupiedAreaChangeListener(occupiedAreaChangeListener_);
     foldStatusListener_ = new FoldScreenListener(instanceId_);
-    OHOS::Rosen::DisplayManager::GetInstance().RegisterFoldStatusListener(foldStatusListener_);
+    Keels::Rosen::DisplayManager::GetInstance().RegisterFoldStatusListener(foldStatusListener_);
     foldDisplayModeListener_ = new FoldDisplayModeListener(instanceId_);
-    OHOS::Rosen::DisplayManager::GetInstance().RegisterDisplayModeListener(foldDisplayModeListener_);
+    Keels::Rosen::DisplayManager::GetInstance().RegisterDisplayModeListener(foldDisplayModeListener_);
 
     // create ace_view
     auto aceView =
@@ -1793,9 +1793,9 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
         Ace::Platform::UIEnvCallback callback = nullptr;
 #ifdef ENABLE_ROSEN_BACKEND
         callback = [id = instanceId_, container, rsUiDirector](
-                       const OHOS::Ace::RefPtr<OHOS::Ace::PipelineContext>& context) {
+                       const Keels::Ace::RefPtr<Keels::Ace::PipelineContext>& context) {
             if (rsUiDirector) {
-                ACE_SCOPED_TRACE("OHOS::Rosen::RSUIDirector::Create()");
+                ACE_SCOPED_TRACE("Keels::Rosen::RSUIDirector::Create()");
                 rsUiDirector->SetUITaskRunner(
                     [taskExecutor = container->GetTaskExecutor(), id](
                         const std::function<void()>& task, uint32_t delay) {
@@ -2085,7 +2085,7 @@ void UIContentImpl::Destroy()
     ContainerScope::RemoveAndCheck(instanceId_);
 }
 
-void UIContentImpl::OnNewWant(const OHOS::AAFwk::Want& want)
+void UIContentImpl::OnNewWant(const Keels::AAFwk::Want& want)
 {
     LOGI("[%{public}s][%{public}s][%{public}d]: UIContent OnNewWant", bundleName_.c_str(), moduleName_.c_str(),
         instanceId_);
@@ -2138,7 +2138,7 @@ void UIContentImpl::SetBackgroundColor(uint32_t color)
         TaskExecutor::TaskType::UI, "ArkUISetAppBackgroundColor");
 }
 
-void UIContentImpl::GetAppPaintSize(OHOS::Rosen::Rect& paintRect)
+void UIContentImpl::GetAppPaintSize(Keels::Rosen::Rect& paintRect)
 {
     auto container = AceEngine::Get().GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
@@ -2159,7 +2159,7 @@ void UIContentImpl::GetAppPaintSize(OHOS::Rosen::Rect& paintRect)
     paintRect.height_ = static_cast<uint32_t>(rect.Height());
 }
 
-void UIContentImpl::GetWindowPaintSize(OHOS::Rosen::Rect& paintRect)
+void UIContentImpl::GetWindowPaintSize(Keels::Rosen::Rect& paintRect)
 {
     auto container = AceEngine::Get().GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
@@ -2214,7 +2214,7 @@ bool UIContentImpl::ProcessBackPressed()
     return ret;
 }
 
-bool UIContentImpl::ProcessPointerEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
+bool UIContentImpl::ProcessPointerEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
     auto container = AceType::DynamicCast<Platform::AceContainer>(AceEngine::Get().GetContainer(instanceId_));
     CHECK_NULL_RETURN(container, false);
@@ -2232,7 +2232,7 @@ bool UIContentImpl::ProcessPointerEvent(const std::shared_ptr<OHOS::MMI::Pointer
 }
 
 bool UIContentImpl::ProcessPointerEventWithCallback(
-    const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback)
+    const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback)
 {
     auto container = AceType::DynamicCast<Platform::AceContainer>(AceEngine::Get().GetContainer(instanceId_));
     CHECK_NULL_RETURN(container, false);
@@ -2249,7 +2249,7 @@ bool UIContentImpl::ProcessPointerEventWithCallback(
     return true;
 }
 
-bool UIContentImpl::ProcessKeyEvent(const std::shared_ptr<OHOS::MMI::KeyEvent>& touchEvent, bool isPreIme)
+bool UIContentImpl::ProcessKeyEvent(const std::shared_ptr<Keels::MMI::KeyEvent>& touchEvent, bool isPreIme)
 {
     TAG_LOGD(AceLogTag::ACE_INPUTTRACKING,
         "KeyEvent Process to ui_content, eventInfo: id:%{public}d, "
@@ -2262,7 +2262,7 @@ bool UIContentImpl::ProcessKeyEvent(const std::shared_ptr<OHOS::MMI::KeyEvent>& 
     return Platform::AceViewOhos::DispatchKeyEvent(aceView, touchEvent, isPreIme);
 }
 
-bool UIContentImpl::ProcessAxisEvent(const std::shared_ptr<OHOS::MMI::AxisEvent>& axisEvent)
+bool UIContentImpl::ProcessAxisEvent(const std::shared_ptr<Keels::MMI::AxisEvent>& axisEvent)
 {
     return false;
 }
@@ -2272,7 +2272,7 @@ bool UIContentImpl::ProcessVsyncEvent(uint64_t timeStampNanos)
     return false;
 }
 
-void UIContentImpl::UpdateConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config)
+void UIContentImpl::UpdateConfiguration(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config)
 {
     CHECK_NULL_VOID(config);
 
@@ -2294,26 +2294,26 @@ void UIContentImpl::UpdateConfiguration(const std::shared_ptr<OHOS::AppExecFwk::
             auto container = weakContainer.Upgrade();
             CHECK_NULL_VOID(container);
             Platform::ParsedConfig parsedConfig;
-            parsedConfig.colorMode = config->GetItem(OHOS::AppExecFwk::GlobalConfigurationKey::SYSTEM_COLORMODE);
-            parsedConfig.deviceAccess = config->GetItem(OHOS::AppExecFwk::GlobalConfigurationKey::INPUT_POINTER_DEVICE);
-            parsedConfig.languageTag = config->GetItem(OHOS::AppExecFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE);
-            parsedConfig.direction = config->GetItem(OHOS::AppExecFwk::ConfigurationInner::APPLICATION_DIRECTION);
-            parsedConfig.densitydpi = config->GetItem(OHOS::AppExecFwk::ConfigurationInner::APPLICATION_DENSITYDPI);
-            parsedConfig.fontFamily = config->GetItem(OHOS::AppExecFwk::ConfigurationInner::APPLICATION_FONT);
+            parsedConfig.colorMode = config->GetItem(Keels::AppExecFwk::GlobalConfigurationKey::SYSTEM_COLORMODE);
+            parsedConfig.deviceAccess = config->GetItem(Keels::AppExecFwk::GlobalConfigurationKey::INPUT_POINTER_DEVICE);
+            parsedConfig.languageTag = config->GetItem(Keels::AppExecFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE);
+            parsedConfig.direction = config->GetItem(Keels::AppExecFwk::ConfigurationInner::APPLICATION_DIRECTION);
+            parsedConfig.densitydpi = config->GetItem(Keels::AppExecFwk::ConfigurationInner::APPLICATION_DENSITYDPI);
+            parsedConfig.fontFamily = config->GetItem(Keels::AppExecFwk::ConfigurationInner::APPLICATION_FONT);
             parsedConfig.themeTag = config->GetItem("ohos.application.theme");
             parsedConfig.colorModeIsSetByApp =
-                config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::COLORMODE_IS_SET_BY_APP);
-            parsedConfig.mcc = config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_MCC);
-            parsedConfig.mnc = config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_MNC);
-            parsedConfig.preferredLanguage = config->GetItem(OHOS::AppExecFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE);
+                config->GetItem(Keels::AAFwk::GlobalConfigurationKey::COLORMODE_IS_SET_BY_APP);
+            parsedConfig.mcc = config->GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_MCC);
+            parsedConfig.mnc = config->GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_MNC);
+            parsedConfig.preferredLanguage = config->GetItem(Keels::AppExecFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE);
             // EtsCard Font followSytem disable
             if (formFontUseDefault) {
                 parsedConfig.fontScale = "1.0";
             } else {
-                parsedConfig.fontScale = config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_SIZE_SCALE);
+                parsedConfig.fontScale = config->GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_SIZE_SCALE);
             }
             parsedConfig.fontWeightScale =
-                config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_WEIGHT_SCALE);
+                config->GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_WEIGHT_SCALE);
             container->UpdateConfiguration(parsedConfig, config->GetName());
             LOGI("[%{public}d][%{public}s][%{public}s] UpdateConfiguration, name:%{public}s", instanceId,
                 bundleName.c_str(), moduleName.c_str(), config->GetName().c_str());
@@ -2321,9 +2321,9 @@ void UIContentImpl::UpdateConfiguration(const std::shared_ptr<OHOS::AppExecFwk::
         TaskExecutor::TaskType::UI, "ArkUIUIContentUpdateConfiguration");
 }
 
-void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Rosen::WindowSizeChangeReason reason,
-    const std::shared_ptr<OHOS::Rosen::RSTransaction>& rsTransaction,
-    const std::map<OHOS::Rosen::AvoidAreaType, OHOS::Rosen::AvoidArea>& avoidAreas)
+void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, Keels::Rosen::WindowSizeChangeReason reason,
+    const std::shared_ptr<Keels::Rosen::RSTransaction>& rsTransaction,
+    const std::map<Keels::Rosen::AvoidAreaType, Keels::Rosen::AvoidArea>& avoidAreas)
 {
     LOGI("[%{public}s][%{public}s][%{public}d]: UpdateViewportConfig %{public}s", bundleName_.c_str(),
         moduleName_.c_str(), instanceId_, config.ToString().c_str());
@@ -2349,7 +2349,7 @@ void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Ros
         Platform::AceViewOhos::SetViewportMetrics(aceView, modifyConfig); // update density into pipeline
     };
     auto updateDeviceOrientationTask = [container, modifyConfig, reason]() {
-        if (reason == OHOS::Rosen::WindowSizeChangeReason::ROTATION) {
+        if (reason == Keels::Rosen::WindowSizeChangeReason::ROTATION) {
             container->UpdateResourceOrientation(modifyConfig.Orientation());
         }
     };
@@ -2397,7 +2397,7 @@ void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Ros
                 auto isNeedAvoidWindowMode = IsNeedAvoidWindowMode(rsWindow);
                 pipelineContext->SetIsNeedAvoidWindow(isNeedAvoidWindowMode);
             }
-            if (reason == OHOS::Rosen::WindowSizeChangeReason::ROTATION) {
+            if (reason == Keels::Rosen::WindowSizeChangeReason::ROTATION) {
                 pipelineContext->FlushBuild();
                 pipelineContext->StartWindowAnimation();
                 container->NotifyDirectionUpdate();
@@ -2421,8 +2421,8 @@ void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Ros
     };
     taskExecutor->PostTask(std::move(changeBrightnessTask), TaskExecutor::TaskType::UI, "ArkUIUpdateBrightness");
     AceViewportConfig aceViewportConfig(modifyConfig, reason, rsTransaction);
-    bool isReasonRotationOrDPI = (reason == OHOS::Rosen::WindowSizeChangeReason::ROTATION ||
-                                  reason == OHOS::Rosen::WindowSizeChangeReason::UPDATE_DPI_SYNC);
+    bool isReasonRotationOrDPI = (reason == Keels::Rosen::WindowSizeChangeReason::ROTATION ||
+                                  reason == Keels::Rosen::WindowSizeChangeReason::UPDATE_DPI_SYNC);
     if (container->IsUseStageModel() && isReasonRotationOrDPI) {
         viewportConfigMgr_->UpdateConfigSync(aceViewportConfig, std::move(task));
     } else if (rsTransaction != nullptr || !avoidAreas.empty()) {
@@ -2458,12 +2458,12 @@ void UIContentImpl::SetIgnoreViewSafeArea(bool ignoreViewSafeArea)
         TaskExecutor::TaskType::UI, "ArkUISetIgnoreViewSafeArea");
 }
 
-void UIContentImpl::UpdateWindowMode(OHOS::Rosen::WindowMode mode, bool hasDeco)
+void UIContentImpl::UpdateWindowMode(Keels::Rosen::WindowMode mode, bool hasDeco)
 {
     LOGI("[%{public}s][%{public}s][%{public}d]: UpdateWindowMode: %{public}d, hasDeco: %{public}d", bundleName_.c_str(),
         moduleName_.c_str(), instanceId_, mode, hasDeco);
 
-    UpdateDecorVisible(mode == OHOS::Rosen::WindowMode::WINDOW_MODE_FLOATING, hasDeco);
+    UpdateDecorVisible(mode == Keels::Rosen::WindowMode::WINDOW_MODE_FLOATING, hasDeco);
 }
 
 void UIContentImpl::UpdateDecorVisible(bool visible, bool hasDeco)
@@ -2497,7 +2497,7 @@ void UIContentImpl::SetUIContentType(UIContentType uIContentType)
     container->SetUIContentType(uIContentType);
 }
 
-void UIContentImpl::UpdateMaximizeMode(OHOS::Rosen::MaximizeMode mode)
+void UIContentImpl::UpdateMaximizeMode(Keels::Rosen::MaximizeMode mode)
 {
     LOGI("[%{public}s][%{public}s][%{public}d]: UpdateMaximizeMode: %{public}d", bundleName_.c_str(),
         moduleName_.c_str(), instanceId_, mode);
@@ -2511,7 +2511,7 @@ void UIContentImpl::UpdateMaximizeMode(OHOS::Rosen::MaximizeMode mode)
         CHECK_NULL_VOID(pipelineContext);
         auto windowManager = pipelineContext->GetWindowManager();
         CHECK_NULL_VOID(windowManager);
-        windowManager->SetCurrentWindowMaximizeMode(static_cast<OHOS::Ace::MaximizeMode>(mode));
+        windowManager->SetCurrentWindowMaximizeMode(static_cast<Keels::Ace::MaximizeMode>(mode));
         pipelineContext->ShowContainerTitle(true, true, true);
     };
     auto uiTaskRunner = SingleTaskExecutor::Make(taskExecutor, TaskExecutor::TaskType::UI);
@@ -2623,7 +2623,7 @@ void UIContentImpl::UpdateDialogResourceConfiguration(RefPtr<Container>& contain
     }
 }
 
-void UIContentImpl::InitializeSubWindow(OHOS::Rosen::Window* window, bool isDialog)
+void UIContentImpl::InitializeSubWindow(Keels::Rosen::Window* window, bool isDialog)
 {
     window_ = window;
     LOGI("InitSubwindow: %{public}s", window->GetWindowName().c_str());
@@ -2631,7 +2631,7 @@ void UIContentImpl::InitializeSubWindow(OHOS::Rosen::Window* window, bool isDial
     RefPtr<Container> container;
     instanceId_ = Container::GenerateId<COMPONENT_SUBWINDOW_CONTAINER>();
 
-    std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo;
+    std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo;
     auto context = context_.lock();
     bool isCJFrontend = CJUtils::IsCJFrontendContext(context.get());
     auto frontendType = isCJFrontend ? FrontendType::DECLARATIVE_CJ : FrontendType::DECLARATIVE_JS;
@@ -2687,9 +2687,9 @@ void UIContentImpl::InitializeSubWindow(OHOS::Rosen::Window* window, bool isDial
     occupiedAreaChangeListener_ = new OccupiedAreaChangeListener(instanceId_);
     window_->RegisterOccupiedAreaChangeListener(occupiedAreaChangeListener_);
     foldStatusListener_ = new FoldScreenListener(instanceId_);
-    OHOS::Rosen::DisplayManager::GetInstance().RegisterFoldStatusListener(foldStatusListener_);
+    Keels::Rosen::DisplayManager::GetInstance().RegisterFoldStatusListener(foldStatusListener_);
     foldDisplayModeListener_ = new FoldDisplayModeListener(instanceId_, isDialog);
-    OHOS::Rosen::DisplayManager::GetInstance().RegisterDisplayModeListener(foldDisplayModeListener_);
+    Keels::Rosen::DisplayManager::GetInstance().RegisterDisplayModeListener(foldDisplayModeListener_);
 }
 
 void UIContentImpl::SetNextFrameLayoutCallback(std::function<void()>&& callback)
@@ -2771,7 +2771,7 @@ void UIContentImpl::UpdateFormData(const std::string& data)
     }
 }
 
-void UIContentImpl::UpdateFormSharedImage(const std::map<std::string, sptr<OHOS::AppExecFwk::FormAshmem>>& imageDataMap)
+void UIContentImpl::UpdateFormSharedImage(const std::map<std::string, sptr<Keels::AppExecFwk::FormAshmem>>& imageDataMap)
 {
     if (isFormRenderInit_) {
         auto container = Platform::AceContainer::GetContainer(instanceId_);
@@ -3107,13 +3107,13 @@ bool UIContentImpl::DumpViewData(const RefPtr<NG::FrameNode>& node, RefPtr<ViewD
 {
     CHECK_NULL_RETURN(viewDataWrap, false);
     auto context = context_.lock();
-    auto abilityContext = OHOS::AbilityRuntime::Context::ConvertTo<OHOS::AbilityRuntime::AbilityContext>(context);
-    std::shared_ptr<OHOS::AppExecFwk::AbilityInfo> info;
+    auto abilityContext = Keels::AbilityRuntime::Context::ConvertTo<Keels::AbilityRuntime::AbilityContext>(context);
+    std::shared_ptr<Keels::AppExecFwk::AbilityInfo> info;
     if (abilityContext) {
         info = abilityContext->GetAbilityInfo();
     } else {
         auto extensionContext =
-            OHOS::AbilityRuntime::Context::ConvertTo<OHOS::AbilityRuntime::ExtensionContext>(context);
+            Keels::AbilityRuntime::Context::ConvertTo<Keels::AbilityRuntime::ExtensionContext>(context);
         if (extensionContext) {
             info = extensionContext->GetAbilityInfo();
         } else {
@@ -3513,7 +3513,7 @@ void UIContentImpl::ChangeSensitiveNodes(bool isSensitive)
         TaskExecutor::TaskType::UI, "ArkUIChangeSensitiveNodes");
 }
 
-void UIContentImpl::UpdateTransform(const OHOS::Rosen::Transform& transform)
+void UIContentImpl::UpdateTransform(const Keels::Rosen::Transform& transform)
 {
     auto container = Platform::AceContainer::GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
@@ -3680,7 +3680,7 @@ void UIContentImpl::SetForceSplitEnable(bool isForceSplit, const std::string& ho
     context->SetForceSplitEnable(isForceSplit, homePage);
 }
 
-void UIContentImpl::UpdateDialogContainerConfig(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config)
+void UIContentImpl::UpdateDialogContainerConfig(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config)
 {
     CHECK_NULL_VOID(config);
     auto container = Platform::DialogContainer::GetContainer(instanceId_);
@@ -3693,7 +3693,7 @@ void UIContentImpl::UpdateDialogContainerConfig(const std::shared_ptr<OHOS::AppE
             auto container = weakContainer.Upgrade();
             CHECK_NULL_VOID(container);
             Platform::ParsedConfig parsedConfig;
-            parsedConfig.colorMode = config->GetItem(OHOS::AppExecFwk::GlobalConfigurationKey::SYSTEM_COLORMODE);
+            parsedConfig.colorMode = config->GetItem(Keels::AppExecFwk::GlobalConfigurationKey::SYSTEM_COLORMODE);
             container->UpdateConfiguration(parsedConfig);
             TAG_LOGI(AceLogTag::ACE_DIALOG,
                 "[%{public}d][%{public}s][%{public}s] UIContentImpl: UpdateDialogContainerConfig called End, "
@@ -3702,4 +3702,4 @@ void UIContentImpl::UpdateDialogContainerConfig(const std::shared_ptr<OHOS::AppE
         },
         TaskExecutor::TaskType::UI, "ArkUIUIContentUpdateConfiguration");
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

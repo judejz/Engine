@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace ANIMATIONTEST;
 class RSSymbolAnimationTest : public RSAnimationBaseTest {};
@@ -279,8 +279,8 @@ HWTEST_F(RSSymbolAnimationTest, SetDisappearConfig002, TestSize.Level1)
     auto symbolAnimationConfig = std::make_shared<TextEngine::SymbolAnimationConfig>();
     auto disappearConfig = std::make_shared<TextEngine::SymbolAnimationConfig>();
     // init replaceNodesSwapMap
-    OHOS::Rosen::AnimationNodeConfig animationNodeConfig;
-    std::unordered_map<NodeId, OHOS::Rosen::AnimationNodeConfig> nodeMap;
+    Keels::Rosen::AnimationNodeConfig animationNodeConfig;
+    std::unordered_map<NodeId, Keels::Rosen::AnimationNodeConfig> nodeMap;
     nodeMap.insert({ 1999, animationNodeConfig }); // 1999 is a nodeId
     rootNode->replaceNodesSwapMap.insert({ APPEAR_STATUS, nodeMap });
     /**
@@ -1041,4 +1041,4 @@ HWTEST_F(RSSymbolAnimationTest, SetNodePivotTest002, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSSymbolAnimationTest SetNodePivotTest002 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -17,7 +17,7 @@
 
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const char BUNDLE_TAG[] = "@bundle:";
 
 void PageUrlCheckerAndroid::LoadPageUrl(const std::string& url, const std::function<void()>& callback,
@@ -28,4 +28,4 @@ void PageUrlCheckerAndroid::LoadPageUrl(const std::string& url, const std::funct
     }
     callback();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

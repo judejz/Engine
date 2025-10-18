@@ -58,7 +58,7 @@
 #include "platform/ohos/backend/rs_surface_ohos_vulkan.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSRenderThreadVisitor::RSRenderThreadVisitor()
     : curDirtyManager_(std::make_shared<RSDirtyRegionManager>()), canvas_(nullptr)
@@ -799,7 +799,7 @@ void RSRenderThreadVisitor::ProcessSurfaceViewInRT(RSSurfaceRenderNode& node)
     float matrix[16] = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
     sptr<SyncFence> fence;
     int ret = surface->GetLastFlushedBuffer(surfaceBuffer, fence, matrix);
-    if (ret != OHOS::GSERROR_OK || surfaceBuffer == nullptr) {
+    if (ret != Keels::GSERROR_OK || surfaceBuffer == nullptr) {
         RS_OPTIONAL_TRACE_NAME_FMT(
             "RSRenderThreadVisitor::ProcessSurfaceViewInRT:GetLastFlushedBuffer failed, err: %d", ret);
         RS_LOGE("RSRenderThreadVisitor::ProcessSurfaceViewInRT: GetLastFlushedBuffer failed, err: %{public}d", ret);
@@ -1066,4 +1066,4 @@ void RSRenderThreadVisitor::ProcessOtherSurfaceRenderNode(RSSurfaceRenderNode& n
     ClipHoleForSurfaceNode(node);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

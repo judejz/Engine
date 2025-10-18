@@ -25,7 +25,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr float SUIT_AGE_LEVEL_ONE = 1.75f;
@@ -414,4 +414,4 @@ void StepperLayoutAlgorithm::LayoutRightButton(LayoutWrapper* layoutWrapper)
     rightButtonWrapper->Layout();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

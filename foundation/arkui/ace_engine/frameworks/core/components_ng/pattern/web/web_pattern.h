@@ -52,12 +52,12 @@
 #include "core/components_ng/pattern/scroll/scroll_pattern.h"
 #include "core/components_ng/gestures/pinch_gesture.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class WebDelegateObserver;
 class ImageAnalyzerManager;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 struct MouseClickInfo {
@@ -72,7 +72,7 @@ struct ReachEdge {
 };
 
 struct ViewDataCommon {
-    OHOS::NWeb::NWebAutofillEvent eventType = OHOS::NWeb::NWebAutofillEvent::UNKNOWN;
+    Keels::NWeb::NWebAutofillEvent eventType = Keels::NWeb::NWebAutofillEvent::UNKNOWN;
     std::string pageUrl;
     bool isUserSelected = false;
     bool isOtherAccount = false;
@@ -481,31 +481,31 @@ public:
         return isFullScreen_;
     }
     void UpdateClippedSelectionBounds(int32_t x, int32_t y, int32_t w, int32_t h);
-    bool RunQuickMenu(std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
-        std::shared_ptr<OHOS::NWeb::NWebQuickMenuCallback> callback);
+    bool RunQuickMenu(std::shared_ptr<Keels::NWeb::NWebQuickMenuParams> params,
+        std::shared_ptr<Keels::NWeb::NWebQuickMenuCallback> callback);
     void OnContextMenuShow(const std::shared_ptr<BaseEventInfo>& info);
     void OnContextMenuHide();
-    void QuickMenuIsNeedNewAvoid(SelectOverlayInfo& selectInfo, std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startHandle,
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endHandle);
-    RectF ComputeClippedSelectionBounds(std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startHandle,
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endHandle, bool& isNewAvoid);
+    void QuickMenuIsNeedNewAvoid(SelectOverlayInfo& selectInfo, std::shared_ptr<Keels::NWeb::NWebQuickMenuParams> params,
+        std::shared_ptr<Keels::NWeb::NWebTouchHandleState> startHandle,
+        std::shared_ptr<Keels::NWeb::NWebTouchHandleState> endHandle);
+    RectF ComputeClippedSelectionBounds(std::shared_ptr<Keels::NWeb::NWebQuickMenuParams> params,
+        std::shared_ptr<Keels::NWeb::NWebTouchHandleState> startHandle,
+        std::shared_ptr<Keels::NWeb::NWebTouchHandleState> endHandle, bool& isNewAvoid);
     void OnQuickMenuDismissed();
     void HideHandleAndQuickMenuIfNecessary(bool hide);
     void ChangeVisibilityOfQuickMenu();
     bool IsQuickMenuShow();
-    void OnTouchSelectionChanged(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startSelectionHandle,
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endSelectionHandle);
-    bool OnCursorChange(const OHOS::NWeb::CursorType& type, std::shared_ptr<OHOS::NWeb::NWebCursorInfo> info);
-    void UpdateLocalCursorStyle(int32_t windowId, const OHOS::NWeb::CursorType& type);
-    void UpdateCustomCursor(int32_t windowId, std::shared_ptr<OHOS::NWeb::NWebCursorInfo> info);
-    std::shared_ptr<OHOS::Media::PixelMap> CreatePixelMapFromString(const std::string& filePath);
-    void OnSelectPopupMenu(std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params,
-        std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback> callback);
-    void OnDateTimeChooserPopup(std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser> chooser,
-        const std::vector<std::shared_ptr<OHOS::NWeb::NWebDateTimeSuggestion>>& suggestions,
+    void OnTouchSelectionChanged(std::shared_ptr<Keels::NWeb::NWebTouchHandleState> insertHandle,
+        std::shared_ptr<Keels::NWeb::NWebTouchHandleState> startSelectionHandle,
+        std::shared_ptr<Keels::NWeb::NWebTouchHandleState> endSelectionHandle);
+    bool OnCursorChange(const Keels::NWeb::CursorType& type, std::shared_ptr<Keels::NWeb::NWebCursorInfo> info);
+    void UpdateLocalCursorStyle(int32_t windowId, const Keels::NWeb::CursorType& type);
+    void UpdateCustomCursor(int32_t windowId, std::shared_ptr<Keels::NWeb::NWebCursorInfo> info);
+    std::shared_ptr<Keels::Media::PixelMap> CreatePixelMapFromString(const std::string& filePath);
+    void OnSelectPopupMenu(std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuParam> params,
+        std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuCallback> callback);
+    void OnDateTimeChooserPopup(std::shared_ptr<Keels::NWeb::NWebDateTimeChooser> chooser,
+        const std::vector<std::shared_ptr<Keels::NWeb::NWebDateTimeSuggestion>>& suggestions,
         std::shared_ptr<NWeb::NWebDateTimeChooserCallback> callback);
     void OnDateTimeChooserClose();
     void OnShowAutofillPopup(const float offsetX, const float offsetY, const std::vector<std::string>& menu_items);
@@ -534,10 +534,10 @@ public:
     void ParseNWebViewDataNode(
         std::unique_ptr<JsonValue> child, std::vector<RefPtr<PageNodeInfoWrap>>& nodeInfos, int32_t nodeId);
     void ParseNWebViewDataCommonField(std::unique_ptr<JsonValue> child, ViewDataCommon& viewDataCommon);
-    void ParseNWebViewDataJson(const std::shared_ptr<OHOS::NWeb::NWebMessage>& viewDataJson,
+    void ParseNWebViewDataJson(const std::shared_ptr<Keels::NWeb::NWebMessage>& viewDataJson,
         std::vector<RefPtr<PageNodeInfoWrap>>& nodeInfos, ViewDataCommon& viewDataCommon);
     AceAutoFillType GetFocusedType();
-    void HandleAutoFillEvent(const std::shared_ptr<OHOS::NWeb::NWebMessage>& viewDataJson);
+    void HandleAutoFillEvent(const std::shared_ptr<Keels::NWeb::NWebMessage>& viewDataJson);
     bool RequestAutoFill(AceAutoFillType autoFillType);
     bool RequestAutoSave();
     bool UpdateAutoFillPopup();
@@ -603,7 +603,7 @@ public:
         const NG::OnCreateMenuCallback&& onCreateMenuCallback, const NG::OnMenuItemClickCallback&& onMenuItemClick);
     void NotifyForNextTouchEvent() override;
     void CloseKeyboard();
-    void CreateOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, int offsetX, int offsetY, int rectWidth,
+    void CreateOverlay(const RefPtr<Keels::Ace::PixelMap>& pixelMap, int offsetX, int offsetY, int rectWidth,
         int rectHeight, int pointX, int pointY);
     void OnOverlayStateChanged(int offsetX, int offsetY, int rectWidth, int rectHeight);
     void OnTextSelected();
@@ -616,7 +616,7 @@ public:
     }
     void AttachCustomKeyboard();
     void CloseCustomKeyboard();
-    void KeyboardReDispatch(const std::shared_ptr<OHOS::NWeb::NWebKeyEvent>& event, bool isUsed);
+    void KeyboardReDispatch(const std::shared_ptr<Keels::NWeb::NWebKeyEvent>& event, bool isUsed);
     void OnCursorUpdate(double x, double y, double width, double height)
     {
         cursorInfo_ = RectF(x, y, width, height);
@@ -778,10 +778,10 @@ private:
     bool ZoomOutAndIn(const double& curScale, double& scale);
     void HandleScaleGestureChange(const GestureEvent& event);
 
-    NG::DragDropInfo HandleOnDragStart(const RefPtr<OHOS::Ace::DragEvent>& info);
-    void HandleOnDragEnter(const RefPtr<OHOS::Ace::DragEvent>& info);
-    void HandleOnDropMove(const RefPtr<OHOS::Ace::DragEvent>& info);
-    void HandleOnDragDrop(const RefPtr<OHOS::Ace::DragEvent>& info);
+    NG::DragDropInfo HandleOnDragStart(const RefPtr<Keels::Ace::DragEvent>& info);
+    void HandleOnDragEnter(const RefPtr<Keels::Ace::DragEvent>& info);
+    void HandleOnDropMove(const RefPtr<Keels::Ace::DragEvent>& info);
+    void HandleOnDragDrop(const RefPtr<Keels::Ace::DragEvent>& info);
     void HandleOnDragDropFile(RefPtr<UnifiedData> aceData);
     void HandleOnDragDropLink(RefPtr<UnifiedData> aceData);
     void HandleOnDragLeave(int32_t x, int32_t y);
@@ -795,7 +795,7 @@ private:
     int32_t dropY_ = 0;
     int onDragMoveCnt = 0;
     bool isDragEndMenuShow_ = false;
-    std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> dropParams_ = nullptr;
+    std::shared_ptr<Keels::NWeb::NWebQuickMenuParams> dropParams_ = nullptr;
     std::chrono::time_point<std::chrono::system_clock> firstMoveInTime;
     std::chrono::time_point<std::chrono::system_clock> preMoveInTime;
     std::chrono::time_point<std::chrono::system_clock> curMoveInTime;
@@ -818,32 +818,32 @@ private:
     void OnSelectHandleDone(const RectF& handleRect, bool isFirst);
     void OnSelectHandleMove(const RectF& handleRect, bool isFirst);
 
-    bool IsTouchHandleValid(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> handle);
-    bool IsTouchHandleShow(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> handle);
+    bool IsTouchHandleValid(std::shared_ptr<Keels::NWeb::NWebTouchHandleState> handle);
+    bool IsTouchHandleShow(std::shared_ptr<Keels::NWeb::NWebTouchHandleState> handle);
 
     void SuggestionSelected(int32_t index);
     void RegisterSelectOverLayOnClose(SelectOverlayInfo& selectInfo);
 #ifdef OHOS_STANDARD_SYSTEM
-    WebOverlayType GetTouchHandleOverlayType(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startSelectionHandle,
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endSelectionHandle);
+    WebOverlayType GetTouchHandleOverlayType(std::shared_ptr<Keels::NWeb::NWebTouchHandleState> insertHandle,
+        std::shared_ptr<Keels::NWeb::NWebTouchHandleState> startSelectionHandle,
+        std::shared_ptr<Keels::NWeb::NWebTouchHandleState> endSelectionHandle);
 #endif
     void RegisterSelectOverlayCallback(SelectOverlayInfo& selectInfo,
-        std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
-        std::shared_ptr<OHOS::NWeb::NWebQuickMenuCallback> callback);
+        std::shared_ptr<Keels::NWeb::NWebQuickMenuParams> params,
+        std::shared_ptr<Keels::NWeb::NWebQuickMenuCallback> callback);
     void RegisterSelectOverlayEvent(SelectOverlayInfo& selectInfo);
     void CloseSelectOverlay();
-    RectF ComputeTouchHandleRect(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> touchHandle);
+    RectF ComputeTouchHandleRect(std::shared_ptr<Keels::NWeb::NWebTouchHandleState> touchHandle);
     void DelTouchOverlayInfoByTouchId(int32_t touchId);
     std::optional<OffsetF> GetCoordinatePoint();
     static void InitSelectPopupMenuViewOption(const std::vector<RefPtr<FrameNode>>& options,
-        const std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback>& callback,
-        const std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam>& params, const double& dipScale);
+        const std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuCallback>& callback,
+        const std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuParam>& params, const double& dipScale);
     static void InitSelectPopupMenuView(RefPtr<FrameNode>& menuWrapper,
-        std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback> callback,
-        std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params, const double& dipScale);
-    OffsetF GetSelectPopupPostion(std::shared_ptr<OHOS::NWeb::NWebSelectMenuBound> bound);
-    void SetSelfAsParentOfWebCoreNode(std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo> info) const;
+        std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuCallback> callback,
+        std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuParam> params, const double& dipScale);
+    OffsetF GetSelectPopupPostion(std::shared_ptr<Keels::NWeb::NWebSelectMenuBound> bound);
+    void SetSelfAsParentOfWebCoreNode(std::shared_ptr<Keels::NWeb::NWebAccessibilityNodeInfo> info) const;
     bool GetAccessibilityFocusRect(RectT<int32_t>& paintRect, int64_t accessibilityId) const;
     void SetTouchLocationInfo(const TouchEvent& touchEvent, const TouchLocationInfo& changedInfo,
         const TouchEventInfo& tempTouchInfo, TouchEventInfo& touchEventInfo);
@@ -857,14 +857,14 @@ private:
     void UpdateBackgroundColorRightNow(int32_t color);
     void UpdateContentOffset(const RefPtr<LayoutWrapper>& dirty);
     DialogProperties GetDialogProperties(const RefPtr<DialogTheme>& theme);
-    bool ShowDateTimeDialog(std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser> chooser,
-        const std::vector<std::shared_ptr<OHOS::NWeb::NWebDateTimeSuggestion>>& suggestions,
+    bool ShowDateTimeDialog(std::shared_ptr<Keels::NWeb::NWebDateTimeChooser> chooser,
+        const std::vector<std::shared_ptr<Keels::NWeb::NWebDateTimeSuggestion>>& suggestions,
         std::shared_ptr<NWeb::NWebDateTimeChooserCallback> callback);
-    bool ShowTimeDialog(std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser> chooser,
-        const std::vector<std::shared_ptr<OHOS::NWeb::NWebDateTimeSuggestion>>& suggestions,
+    bool ShowTimeDialog(std::shared_ptr<Keels::NWeb::NWebDateTimeChooser> chooser,
+        const std::vector<std::shared_ptr<Keels::NWeb::NWebDateTimeSuggestion>>& suggestions,
         std::shared_ptr<NWeb::NWebDateTimeChooserCallback> callback);
-    bool ShowDateTimeSuggestionDialog(std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser> chooser,
-        const std::vector<std::shared_ptr<OHOS::NWeb::NWebDateTimeSuggestion>>& suggestions,
+    bool ShowDateTimeSuggestionDialog(std::shared_ptr<Keels::NWeb::NWebDateTimeChooser> chooser,
+        const std::vector<std::shared_ptr<Keels::NWeb::NWebDateTimeSuggestion>>& suggestions,
         std::shared_ptr<NWeb::NWebDateTimeChooserCallback> callback);
     void PostTaskToUI(const std::function<void()>&& task, const std::string& name) const;
     void SetSurfaceDensity(double density);
@@ -887,10 +887,10 @@ private:
     void SelectCancel() const;
     std::string GetSelectInfo() const;
     void UpdateRunQuickMenuSelectInfo(SelectOverlayInfo& selectInfo,
-        std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertTouchHandle,
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> beginTouchHandle,
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endTouchHandle);
+        std::shared_ptr<Keels::NWeb::NWebQuickMenuParams> params,
+        std::shared_ptr<Keels::NWeb::NWebTouchHandleState> insertTouchHandle,
+        std::shared_ptr<Keels::NWeb::NWebTouchHandleState> beginTouchHandle,
+        std::shared_ptr<Keels::NWeb::NWebTouchHandleState> endTouchHandle);
     double GetNewScale(double& scale) const;
     void UpdateSlideOffset();
     void ClearKeyEventByKeyCode(int32_t keyCode);
@@ -907,12 +907,12 @@ private:
     }
 
     void JsonNodePutDefaultValue(
-        std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode, WebAccessibilityType key, int32_t value, int32_t defaultValue);
-    void JsonNodePutDefaultValue(std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode, WebAccessibilityType key, bool value);
+        std::unique_ptr<Keels::Ace::JsonValue>& jsonNode, WebAccessibilityType key, int32_t value, int32_t defaultValue);
+    void JsonNodePutDefaultValue(std::unique_ptr<Keels::Ace::JsonValue>& jsonNode, WebAccessibilityType key, bool value);
     void JsonNodePutDefaultValue(
-        std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode, WebAccessibilityType key, std::string value);
-    void WebNodeInfoToJsonValue(std::shared_ptr<OHOS::Ace::JsonValue>& jsonNodeArray,
-        std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo> webNodeInfo, std::string& nodeTag);
+        std::unique_ptr<Keels::Ace::JsonValue>& jsonNode, WebAccessibilityType key, std::string value);
+    void WebNodeInfoToJsonValue(std::shared_ptr<Keels::Ace::JsonValue>& jsonNodeArray,
+        std::shared_ptr<Keels::NWeb::NWebAccessibilityNodeInfo> webNodeInfo, std::string& nodeTag);
     void GetWebAllInfosImpl(WebNodeInfoCallback cb, int32_t webId);
     std::string EnumTypeToString(WebAccessibilityType type);
     std::string VectorIntToString(std::vector<int64_t>&& vec);
@@ -942,9 +942,9 @@ private:
     bool selectTemporarilyHidden_ = false;
     RefPtr<SelectOverlayProxy> selectOverlayProxy_ = nullptr;
     RefPtr<WebPaintProperty> webPaintProperty_ = nullptr;
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle_ = nullptr;
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startSelectionHandle_ = nullptr;
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endSelectionHandle_ = nullptr;
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> insertHandle_ = nullptr;
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> startSelectionHandle_ = nullptr;
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> endSelectionHandle_ = nullptr;
     bool isQuickMenuMouseTrigger_ = false;
     float selectHotZone_ = 10.0f;
     RefPtr<DragEvent> dragEvent_;
@@ -978,7 +978,7 @@ private:
     RefPtr<ContextMenuResult> contextMenuResult_ = nullptr;
     RectF selectArea_;
     RectF cursorInfo_;
-    std::shared_ptr<OHOS::NWeb::NWebQuickMenuCallback> quickMenuCallback_ = nullptr;
+    std::shared_ptr<Keels::NWeb::NWebQuickMenuCallback> quickMenuCallback_ = nullptr;
     SelectMenuInfo selectMenuInfo_;
     bool selectOverlayDragging_ = false;
     bool selectPopupMenuShowing_ = false;
@@ -1066,6 +1066,6 @@ protected:
     OnCreateMenuCallback onCreateMenuCallback_;
     OnMenuItemClickCallback onMenuItemClick_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WEB_WEB_PATTERN_H

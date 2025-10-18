@@ -19,7 +19,7 @@
 #include "bridge/declarative_frontend/jsview/canvas/js_canvas_renderer.h"
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 JSPath2D::JSPath2D() {}
 
 void JSPath2D::Constructor(const JSCallbackInfo& args)
@@ -95,4 +95,4 @@ void JSPath2D::JsPath2DAddPath(const JSCallbackInfo& args)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

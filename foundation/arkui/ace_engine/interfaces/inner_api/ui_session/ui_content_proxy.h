@@ -21,7 +21,7 @@
 #include "ui_content_service_interface.h"
 #include "ui_report_stub.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT UIContentServiceProxy : public IRemoteProxy<IUiContentService> {
 public:
     explicit UIContentServiceProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IUiContentService>(impl) {};
@@ -44,5 +44,5 @@ private:
     sptr<UiReportStub> report_ = nullptr;
     int32_t processId_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_UI_CONTENT_PROXY_H

@@ -20,9 +20,9 @@
 
 void AceWebObject(const std::string& id, const std::string& event, void* object)
 {
-    OHOS::Ace::WebObjectEventManager::GetInstance().OnObjectEvent(id, event, (void*)object);
+    Keels::Ace::WebObjectEventManager::GetInstance().OnObjectEvent(id, event, (void*)object);
 }
 bool AceWebObjectWithBoolReturn(const std::string& id, const std::string& event, void* object)
 {
-    return OHOS::Ace::WebObjectEventManager::GetInstance().OnObjectEventWithBoolReturn(id, event, (void*)object);
+    return Keels::Ace::WebObjectEventManager::GetInstance().OnObjectEventWithBoolReturn(id, event, (void*)object);
 }

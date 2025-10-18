@@ -84,7 +84,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double ICON_SIZE = 24;
 constexpr double ICON_HOT_ZONE_SIZE = 40;
@@ -983,4 +983,4 @@ HWTEST_F(TextInputAreaTest, testFieldModelNg009, TestSize.Level1)
     EXPECT_NE(layoutProperty, nullptr);
     textFieldModelNG.SetTextAlign(TextAlign::RIGHT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

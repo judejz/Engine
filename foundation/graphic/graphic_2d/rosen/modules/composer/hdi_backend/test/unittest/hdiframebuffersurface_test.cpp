@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HdiFramebufferSurfaceTest : public testing::Test {
 public:
@@ -128,4 +128,4 @@ HWTEST_F(HdiFramebufferSurfaceTest, OnBufferAvailable001, Function | MediumTest 
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

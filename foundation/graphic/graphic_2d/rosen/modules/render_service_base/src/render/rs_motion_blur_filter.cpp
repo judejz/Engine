@@ -21,7 +21,7 @@
 #include "platform/common/rs_system_properties.h"
 #include "src/core/SkOpts.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr static float FLOAT_SCALE_THRESHOLD = 1.1f; // 1.1f scale threshold
@@ -242,4 +242,4 @@ std::string RSMotionBlurFilter::GetDescription()
     return "RSMotionBlurFilter";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

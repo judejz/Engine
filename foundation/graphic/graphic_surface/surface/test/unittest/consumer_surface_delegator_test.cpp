@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class ConsumerSurfaceDelegatorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -53,7 +53,7 @@ public:
 void ConsumerSurfaceDelegatorTest::SetUpTestCase()
 {
     consumerDelegator = ConsumerSurfaceDelegator::Create();
-    bedata = new OHOS::BufferExtraDataImpl;
+    bedata = new Keels::BufferExtraDataImpl;
     buffer = SurfaceBuffer::Create();
     bq = new BufferQueue("test");
 }
@@ -173,4 +173,4 @@ HWTEST_F(ConsumerSurfaceDelegatorTest, OnRemoteRequest001, Function | MediumTest
     int ret = consumerDelegator->OnRemoteRequest(code, dataQueue, reply, option);
     ASSERT_EQ(ret, ERR_NONE);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

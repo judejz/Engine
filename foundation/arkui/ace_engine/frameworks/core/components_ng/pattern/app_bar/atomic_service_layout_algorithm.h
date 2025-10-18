@@ -22,7 +22,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT AtomicServiceLayoutAlgorithm : public LinearLayoutAlgorithm {
     DECLARE_ACE_TYPE(AtomicServiceLayoutAlgorithm, LinearLayoutAlgorithm);
 
@@ -33,5 +33,5 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(AtomicServiceLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_ATOMIC_SERVICE_LAYOUT_ALGORITHM_H

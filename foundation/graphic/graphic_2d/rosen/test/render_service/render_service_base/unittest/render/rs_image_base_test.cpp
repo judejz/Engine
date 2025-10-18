@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSImageBaseTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -262,4 +262,4 @@ HWTEST_F(RSImageBaseTest, ProcessYUVImageTest, TestSize.Level1)
     imageBase->ProcessYUVImage(gpuContext);
     EXPECT_EQ(RSPixelMapUtil::ConvertYUVPixelMapToDrawingImage(gpuContext, pixelMap), nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

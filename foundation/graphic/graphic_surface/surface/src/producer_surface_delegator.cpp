@@ -18,7 +18,7 @@
 #include "buffer_log.h"
 #include "sync_fence.h"
 
-namespace OHOS {
+namespace Keels {
 ProducerSurfaceDelegator::~ProducerSurfaceDelegator()
 {
     map_.clear();
@@ -123,4 +123,4 @@ void ProducerSurfaceDelegator::EraseSlotFromSet(int32_t slot)
     dequeueFailedSet_.erase(slot);
 }
 
-} // namespace OHOS
+} // namespace Keels

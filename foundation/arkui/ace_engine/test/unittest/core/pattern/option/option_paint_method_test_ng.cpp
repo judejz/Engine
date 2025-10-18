@@ -46,7 +46,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Dimension DIVIDER_STROKE_WIDTH = 1.0_vp;
 const Dimension DIVIDER_START_MARGIN = 10.0_vp;
@@ -1183,4 +1183,4 @@ HWTEST_F(OptionPaintMethodTestNg, OptionPaintMethodTestNg028, TestSize.Level1)
     delete paintWrapper;
     paintWrapper = nullptr;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

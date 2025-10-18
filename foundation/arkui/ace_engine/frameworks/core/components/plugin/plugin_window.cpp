@@ -15,7 +15,7 @@
 
 #include "core/components/plugin/plugin_window.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void PluginWindow::RequestFrame()
 {
     auto context = outSidePipelineContext_.Upgrade();
@@ -38,4 +38,4 @@ void PluginWindow::SetVsyncCallback(AceVsyncCallback&& callback)
     }
     context->SetSubWindowVsyncCallback(std::move(callback), pluginWindowId_);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

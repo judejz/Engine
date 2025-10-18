@@ -24,7 +24,7 @@
 #include "memory/rs_dfx_string.h"
 #include "memory/rs_memory_track.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class PixelMap;
 }
@@ -84,5 +84,5 @@ private:
     std::unordered_set<uint64_t> uniqueIdList_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_IMAGE_CACHE_H

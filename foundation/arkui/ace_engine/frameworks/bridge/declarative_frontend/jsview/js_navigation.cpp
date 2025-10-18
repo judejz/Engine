@@ -38,7 +38,7 @@
 #include "core/components_ng/pattern/navigation/navigation_model_ng.h"
 #include "core/components_ng/pattern/navigation/navigation_options.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<NavigationModel> NavigationModel::instance_ = nullptr;
 std::mutex NavigationModel::mutex_;
 constexpr int32_t NAVIGATION_ANIMATION_TIMEOUT = 1000; // ms
@@ -61,9 +61,9 @@ NavigationModel* NavigationModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr int32_t TITLE_MODE_RANGE = 2;
 constexpr int32_t NAVIGATION_MODE_RANGE = 2;
@@ -965,4 +965,4 @@ void JSNavigation::SetSystemBarStyle(const JSCallbackInfo& info)
     }
     NavigationModel::GetInstance()->SetSystemBarStyle(style);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

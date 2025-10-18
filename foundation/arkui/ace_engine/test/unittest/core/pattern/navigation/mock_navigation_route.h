@@ -18,8 +18,8 @@
 
 #include "frameworks/core/components_ng/pattern/navigation/navigation_route.h"
 
-class MockNavigationRoute : public OHOS::Ace::NG::NavigationRoute {
-    DECLARE_ACE_TYPE(MockNavigationRoute, OHOS::Ace::NG::NavigationRoute);
+class MockNavigationRoute : public Keels::Ace::NG::NavigationRoute {
+    DECLARE_ACE_TYPE(MockNavigationRoute, Keels::Ace::NG::NavigationRoute);
 
 public:
     explicit MockNavigationRoute(const std::string& bundleName) {}

@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSDividedUICaptureTest : public testing::Test {
@@ -377,4 +377,4 @@ HWTEST_F(RSDividedUICaptureTest, PrepareEffectRenderNode, TestSize.Level1)
     EXPECT_TRUE(true);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

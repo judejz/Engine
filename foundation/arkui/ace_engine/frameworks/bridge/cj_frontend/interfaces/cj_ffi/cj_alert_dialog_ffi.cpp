@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/dialog/alert_dialog_model_ng.h"
 #endif
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 #ifdef DIALOG_COMPONENTS_SUPPORTED
 namespace {

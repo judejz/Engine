@@ -21,7 +21,7 @@
 #include "frameworks/bridge/common/utils/utils.h"
 #include "core/components/indexer/indexer_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int FONT_SIZE_INDEX = 0;
 constexpr int FONT_WEIGHT_INDEX = 1;
@@ -43,7 +43,7 @@ void SetPopupItemFont(ArkUINodeHandle node, ArkUI_Float32 size, int unit, const 
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension fontSize = Dimension(size, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension fontSize = Dimension(size, static_cast<Keels::Ace::DimensionUnit>(unit));
     IndexerModelNG::SetFontSize(frameNode, fontSize);
     IndexerModelNG::SetFontWeight(frameNode, StringUtils::StringToFontWeight(std::string(weight), FontWeight::MEDIUM));
 }
@@ -317,7 +317,7 @@ void SetPopupHorizontalSpace(ArkUINodeHandle node, ArkUI_Float32 value, int unit
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    IndexerModelNG::SetPopupHorizontalSpace(frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+    IndexerModelNG::SetPopupHorizontalSpace(frameNode, Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit)));
 }
 
 void ResetPopupHorizontalSpace(ArkUINodeHandle node)
@@ -377,7 +377,7 @@ void SetItemSize(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    IndexerModelNG::SetItemSize(frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+    IndexerModelNG::SetItemSize(frameNode, Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit)));
 }
 
 void ResetItemSize(ArkUINodeHandle node)
@@ -391,8 +391,8 @@ void SetPopupPosition(ArkUINodeHandle node, ArkUI_Float32 xValue, int xUnit, Ark
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    IndexerModelNG::SetPopupPositionX(frameNode, Dimension(xValue, static_cast<OHOS::Ace::DimensionUnit>(xUnit)));
-    IndexerModelNG::SetPopupPositionY(frameNode, Dimension(yValue, static_cast<OHOS::Ace::DimensionUnit>(yUnit)));
+    IndexerModelNG::SetPopupPositionX(frameNode, Dimension(xValue, static_cast<Keels::Ace::DimensionUnit>(xUnit)));
+    IndexerModelNG::SetPopupPositionY(frameNode, Dimension(yValue, static_cast<Keels::Ace::DimensionUnit>(yUnit)));
 }
 
 void ResetPopupPosition(ArkUINodeHandle node)
@@ -409,9 +409,9 @@ void SetPopupItemBorderRadius(ArkUINodeHandle node, ArkUI_Float32 radiusValue, A
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetPopupItemBorderRadius(
-        frameNode, Dimension(radiusValue, static_cast<OHOS::Ace::DimensionUnit>(radiusUnit)));
+        frameNode, Dimension(radiusValue, static_cast<Keels::Ace::DimensionUnit>(radiusUnit)));
     IndexerModelNG::SetPopupBorderRadius(
-        frameNode, Dimension(popupValue, static_cast<OHOS::Ace::DimensionUnit>(popupUnit)));
+        frameNode, Dimension(popupValue, static_cast<Keels::Ace::DimensionUnit>(popupUnit)));
 }
 void ResetPopupItemBorderRadius(ArkUINodeHandle node)
 {
@@ -432,9 +432,9 @@ void SetItemBorderRadius(ArkUINodeHandle node, ArkUI_Float32 radiusValue, ArkUI_
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetItemBorderRadius(
-        frameNode, Dimension(radiusValue, static_cast<OHOS::Ace::DimensionUnit>(radiusUnit)));
+        frameNode, Dimension(radiusValue, static_cast<Keels::Ace::DimensionUnit>(radiusUnit)));
     IndexerModelNG::SetIndexerBorderRadius(
-        frameNode, Dimension(indexerValue, static_cast<OHOS::Ace::DimensionUnit>(indexerUnit)));
+        frameNode, Dimension(indexerValue, static_cast<Keels::Ace::DimensionUnit>(indexerUnit)));
 }
 void ResetItemBorderRadius(ArkUINodeHandle node)
 {
@@ -671,4 +671,4 @@ void SetIndexerCreatChangeEvent(ArkUINodeHandle node, void* extraParam)
     IndexerModelNG::SetCreatChangeEvent(frameNode, std::move(onEvent));
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

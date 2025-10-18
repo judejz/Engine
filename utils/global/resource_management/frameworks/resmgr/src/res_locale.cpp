@@ -30,7 +30,7 @@
 #include "utils/common.h"
 #include "utils/utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 #ifdef SUPPORT_GRAPHICS
@@ -484,4 +484,4 @@ void FindAndSort(const std::string localeStr, std::vector<std::string> &candidat
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

@@ -24,7 +24,7 @@
 #undef LOG_TAG
 #define LOG_TAG "IstreamSourceStream"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 using namespace ImagePlugin;
@@ -214,4 +214,4 @@ void IstreamSourceStream::ResetReadBuffer()
     }
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

@@ -31,7 +31,7 @@
 #include "base/utils/utils.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
-namespace OHOS::Ace::NodeModel {
+namespace Keels::Ace::NodeModel {
 namespace {
 #if defined(WINDOWS_PLATFORM)
 #include <windows.h>
@@ -104,8 +104,8 @@ bool InitialFullNodeImpl(int version)
         }
     }
 
-    impl->getBasicAPI()->registerNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerEvent);
-    impl->getExtendedAPI()->registerCustomNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerCustomEvent);
+    impl->getBasicAPI()->registerNodeAsyncEventReceiver(Keels::Ace::NodeModel::HandleInnerEvent);
+    impl->getExtendedAPI()->registerCustomNodeAsyncEventReceiver(Keels::Ace::NodeModel::HandleInnerCustomEvent);
     return true;
 }
 } // namespace
@@ -677,7 +677,7 @@ void* GetParseJsMedia()
     }
     return reinterpret_cast<void*>(parseJsMedia);
 }
-} // namespace OHOS::Ace::NodeModel
+} // namespace Keels::Ace::NodeModel
 
 #ifdef __cplusplus
 extern "C" {
@@ -685,35 +685,35 @@ extern "C" {
 
 int32_t OH_ArkUI_NodeContent_AddNode(ArkUI_NodeContentHandle content, ArkUI_NodeHandle node)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(impl, OHOS::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND);
-    CHECK_NULL_RETURN(node, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(impl, Keels::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND);
+    CHECK_NULL_RETURN(node, Keels::Ace::ERROR_CODE_PARAM_INVALID);
     return impl->getNodeModifiers()->getNodeContentModifier()->addChild(
         reinterpret_cast<ArkUINodeContentHandle>(content), node->uiNodeHandle);
 }
 
 int32_t OH_ArkUI_NodeContent_InsertNode(ArkUI_NodeContentHandle content, ArkUI_NodeHandle node, int32_t position)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(impl, OHOS::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND);
-    CHECK_NULL_RETURN(node, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(impl, Keels::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND);
+    CHECK_NULL_RETURN(node, Keels::Ace::ERROR_CODE_PARAM_INVALID);
     return impl->getNodeModifiers()->getNodeContentModifier()->insertChild(
         reinterpret_cast<ArkUINodeContentHandle>(content), node->uiNodeHandle, position);
 }
 
 int32_t OH_ArkUI_NodeContent_RemoveNode(ArkUI_NodeContentHandle content, ArkUI_NodeHandle node)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(impl, OHOS::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND);
-    CHECK_NULL_RETURN(node, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(impl, Keels::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND);
+    CHECK_NULL_RETURN(node, Keels::Ace::ERROR_CODE_PARAM_INVALID);
     return impl->getNodeModifiers()->getNodeContentModifier()->removeChild(
         reinterpret_cast<ArkUINodeContentHandle>(content), node->uiNodeHandle);
 }
 
 int32_t OH_ArkUI_NodeContent_RegisterCallback(ArkUI_NodeContentHandle content, ArkUI_NodeContentCallback callback)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(impl, OHOS::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND);
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(impl, Keels::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND);
     auto innerCallback = reinterpret_cast<void (*)(ArkUINodeContentEvent * event)>(callback);
     return impl->getNodeModifiers()->getNodeContentModifier()->registerEvent(
         reinterpret_cast<ArkUINodeContentHandle>(content), nullptr, innerCallback);
@@ -735,15 +735,15 @@ ArkUI_NodeContentHandle OH_ArkUI_NodeContentEvent_GetNodeContentHandle(ArkUI_Nod
 
 int32_t OH_ArkUI_NodeContent_SetUserData(ArkUI_NodeContentHandle content, void* userData)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(impl, OHOS::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND);
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(impl, Keels::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND);
     return impl->getNodeModifiers()->getNodeContentModifier()->setUserData(
         reinterpret_cast<ArkUINodeContentHandle>(content), userData);
 }
 
 void* OH_ArkUI_NodeContent_GetUserData(ArkUI_NodeContentHandle content)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     CHECK_NULL_RETURN(impl, nullptr);
     return impl->getNodeModifiers()->getNodeContentModifier()->getUserData(
         reinterpret_cast<ArkUINodeContentHandle>(content));

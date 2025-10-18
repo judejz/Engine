@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/text_picker/textpicker_properties.h"
 #include "core/components_ng/render/node_paint_method.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT TextPickerPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(TextPickerPaintMethod, NodePaintMethod)
@@ -73,5 +73,5 @@ private:
     void PaintLine(const OffsetF& offset, const DividerInfo& info, RSCanvas& canvas);
     bool SetStrokeWidth(const ItemDivider& divider, double dividerHeight, DividerInfo& info);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_PICKER_TEXT_PICKER_PAINT_METHOD_H

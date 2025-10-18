@@ -36,7 +36,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float PERCENT_REFERENCE = 1.0;
 constexpr float TEST_VALUE = 30.0;
@@ -1130,4 +1130,4 @@ HWTEST_F(MeasureUtilsTestNg, MeasureUtilsTestNg032, TestSize.Level1)
     EXPECT_EQ(optionResult.Height(), std::nullopt);
     EXPECT_EQ(optionResult.Width(), std::nullopt);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

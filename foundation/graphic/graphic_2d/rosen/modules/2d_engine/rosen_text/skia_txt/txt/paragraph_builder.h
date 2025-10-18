@@ -26,7 +26,7 @@
 #include "text_style.h"
 #include "utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 class ParagraphBuilder {
@@ -51,6 +51,6 @@ private:
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_PARAGRAPH_BUILDER_H

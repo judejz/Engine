@@ -20,9 +20,9 @@
 #include "core/components_ng/pattern/grid/grid_item_event_hub.h"
 #include "core/components_ng/pattern/grid/grid_item_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT GridItemModelNG : public OHOS::Ace::GridItemModel {
+class ACE_EXPORT GridItemModelNG : public Keels::Ace::GridItemModel {
 public:
     void Create(GridItemStyle gridItemStyle) override;
     void Create(std::function<void(int32_t)>&& deepRenderFunc, bool isLazy, GridItemStyle gridItemStyle) override;
@@ -44,5 +44,5 @@ public:
     static void SetColumnStart(FrameNode* frameNode, int32_t columnStart);
     static void SetColumnEnd(FrameNode* frameNode, int32_t columnEnd);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_GRID_GRID_ITEM_MODEL_NG_H

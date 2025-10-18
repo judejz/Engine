@@ -30,11 +30,11 @@ constexpr int64_t SEC_TO_NANOSEC = 1000000000;
 
 - (instancetype)init;
 - (void)requestNextVsync;
-- (void)setVsyncCallback:(OHOS::Rosen::RSVsyncClient::VsyncCallback) callback;
+- (void)setVsyncCallback:(Keels::Rosen::RSVsyncClient::VsyncCallback) callback;
 - (void)invalidate;
 
 @end
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::unique_ptr<RSVsyncClient> RSVsyncClient::Create()
 {
@@ -63,10 +63,10 @@ void RSVsyncClientIOS::SetVsyncCallback(VsyncCallback callback)
     [vsyncIOS_ setVsyncCallback:callback];
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 @implementation RSVsyncIOS {
-    OHOS::Rosen::RSVsyncClient::VsyncCallback callback_;
+    Keels::Rosen::RSVsyncClient::VsyncCallback callback_;
     NSLock *lock_;
     CADisplayLink* displayLink_;
 }
@@ -86,7 +86,7 @@ void RSVsyncClientIOS::SetVsyncCallback(VsyncCallback callback)
     displayLink_.paused = NO;
 }
 
-- (void)setVsyncCallback:(OHOS::Rosen::RSVsyncClient::VsyncCallback) callback {
+- (void)setVsyncCallback:(Keels::Rosen::RSVsyncClient::VsyncCallback) callback {
     [lock_ lock];
     callback_ = callback;
     [lock_ unlock];

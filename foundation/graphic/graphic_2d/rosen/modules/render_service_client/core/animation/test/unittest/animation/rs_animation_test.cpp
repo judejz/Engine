@@ -35,7 +35,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void RSAnimationTest::SetUpTestCase() {}
 void RSAnimationTest::TearDownTestCase() {}
@@ -745,4 +745,4 @@ HWTEST_F(RSAnimationTest, TransitionTest001, TestSize.Level1)
     EXPECT_TRUE(animation != nullptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

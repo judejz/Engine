@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /**
  * @tc.name: GetFilterTypeTest001
@@ -162,4 +162,4 @@ HWTEST_F(AlgoFilterUnittest, SetValue003, TestSize.Level1)
     contrast->SetValue("contrast", vContrast.lock(), 1);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

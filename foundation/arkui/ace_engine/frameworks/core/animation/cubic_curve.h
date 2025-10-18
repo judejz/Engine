@@ -18,7 +18,7 @@
 
 #include "core/animation/curve.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class NativeCurveHelper;
 
 // Third-order bezier curve. Formula as follows:
@@ -72,6 +72,6 @@ private:
     friend class NativeCurveHelper;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_CUBIC_CURVE_H

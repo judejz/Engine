@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void FocusHubTestNg::SetUpTestSuite()
 {
     MockPipelineContext::SetUp();
@@ -1946,4 +1946,4 @@ HWTEST_F(FocusHubTestNg, SetLastWeakFocusToPreviousInFocusView001, TestSize.Leve
     focusHub->SetLastWeakFocusToPreviousInFocusView();
     ASSERT_FALSE(focusHub->lastWeakFocusNode_.Upgrade());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

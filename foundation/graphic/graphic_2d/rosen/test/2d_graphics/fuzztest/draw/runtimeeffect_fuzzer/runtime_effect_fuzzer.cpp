@@ -26,7 +26,7 @@
 #include "effect/runtime_shader_builder.h"
 #include "image/image.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 static constexpr int32_t WIDTH = 300;
@@ -156,14 +156,14 @@ bool RuntimeBlenderFuzzTest(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::RuntimeEffectFuzzTest(data, size);
-    OHOS::Rosen::Drawing::RuntimeShaderFuzzTest(data, size);
-    OHOS::Rosen::Drawing::RuntimeBlenderFuzzTest(data, size);
+    Keels::Rosen::Drawing::RuntimeEffectFuzzTest(data, size);
+    Keels::Rosen::Drawing::RuntimeShaderFuzzTest(data, size);
+    Keels::Rosen::Drawing::RuntimeBlenderFuzzTest(data, size);
     return 0;
 }

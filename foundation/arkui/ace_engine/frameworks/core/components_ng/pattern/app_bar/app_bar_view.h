@@ -22,7 +22,7 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /**
  * The structure of Atomic Service (install free):
  * |--AtomicService(Column)
@@ -63,5 +63,5 @@ private:
 
     WeakPtr<FrameNode> atomicService_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_APP_BAR_VIEW_H

@@ -23,7 +23,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/base/geometry/size.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 
 class GridContainerUtils : public AceType {
     DECLARE_ACE_TYPE(GridContainerUtils, AceType);
@@ -40,5 +40,5 @@ public:
     static int32_t ProcessColumn(GridSizeType sizeType, const RefPtr<GridContainerSize>& columnNum);
     static double ProcessColumnWidth(const std::pair<double, double>& gutter, int32_t columnNum, double size);
 };
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_GRID_LAYOUT_GRID_COL_UTILS_H

@@ -22,7 +22,7 @@
 #include "ffi_remote_data.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 namespace Framework {
 
@@ -44,6 +44,6 @@ public:
 
 } // namespace Framework
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ACE_ENGINE_CJ_LAZYFOREACH_H

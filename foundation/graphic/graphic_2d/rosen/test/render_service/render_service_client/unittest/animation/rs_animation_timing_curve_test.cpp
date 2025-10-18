@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSAnimationTimingCurveTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -71,4 +71,4 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateInterpolatingSpringTest, Level1)
     rsAnimationTimingCurve.CreateInterpolatingSpring(velocity, mass, stiffness, damping);
     ASSERT_EQ(velocity, -1.0f);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -21,7 +21,7 @@
 
 #include "testing_rect.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingImageInfo;
 typedef uint32_t ColorQuad;
 
@@ -79,5 +79,5 @@ public:
 
     virtual void Build(const int width, const int height, const BitmapFormat& format) {}
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_BITMAP_H

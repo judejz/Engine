@@ -15,7 +15,7 @@
 #ifndef COLORSPACE
 #define COLORSPACE
 
-namespace OHOS {
+namespace Keels {
 namespace ColorManager {
 
 enum ColorSpaceName : uint32_t {
@@ -81,5 +81,5 @@ private:
     ColorSpaceName mColorSpaceName = ColorSpaceName::SRGB;
 };
 } // namespace ColorManager
-} // namespace OHOS
+} // namespace Keels
 #endif // COLORSPACE

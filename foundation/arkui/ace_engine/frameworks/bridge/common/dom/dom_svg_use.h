@@ -19,7 +19,7 @@
 #include "frameworks/bridge/common/dom/dom_svg_base.h"
 #include "frameworks/core/components/svg/svg_use_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT DOMSvgUse final : public DOMSvgBase {
     DECLARE_ACE_TYPE(DOMSvgUse, DOMSvgBase);
@@ -38,6 +38,6 @@ private:
     RefPtr<SvgUseComponent> useComponent_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_USE_H

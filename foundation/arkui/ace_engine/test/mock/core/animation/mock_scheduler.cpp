@@ -15,7 +15,7 @@
 
 #include "core/animation/scheduler.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void Scheduler::OnFrame(uint64_t nanoTimestamp) {}
 
 void Scheduler::Start()
@@ -54,4 +54,4 @@ bool Scheduler::PrintVsyncInfoIfNeed() const
 {
     return false;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

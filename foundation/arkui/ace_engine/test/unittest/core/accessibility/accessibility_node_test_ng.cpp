@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const double TEST_NUMBER = 10.0;
 const char VALUE[] = "value";
@@ -339,4 +339,4 @@ HWTEST_F(AccessibilityNodeTestNg, accessibilityNodeTest007, TestSize.Level1)
     accessibilityNode.SetFocusChangeEventMarker(marker);
     EXPECT_FALSE(accessibilityNode.focusChangeEventId_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSPropertyDrawableTest : public testing::Test {
 public:
@@ -320,4 +320,4 @@ HWTEST_F(RSPropertyDrawableTest, UpdateSaveRestore009, TestSize.Level1)
     EXPECT_EQ(drawableVec.empty(), false);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -23,7 +23,7 @@
 #include "frameworks/core/gestures/tap_gesture.h"
 #include "frameworks/core/pipeline/base/component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 using RemoteCallback = std::function<void(const BaseEventInfo* info)>;
 
@@ -60,5 +60,5 @@ private:
     static void SplitString(const std::string& str, char tag, std::vector<std::string>& strList);
 }; // class JSInteractableView
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_INTERACTABLE_VIEW_H

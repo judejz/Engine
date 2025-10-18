@@ -19,7 +19,7 @@
 #include <utility>
 #include "core/components_ng/event/event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class NodeContainerEventHub : public EventHub {
     DECLARE_ACE_TYPE(NodeContainerEventHub, EventHub)
@@ -43,6 +43,6 @@ private:
     std::function<void()> onDisAppearCallback_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NODE_CONTAINER_EVENT_HUB_H

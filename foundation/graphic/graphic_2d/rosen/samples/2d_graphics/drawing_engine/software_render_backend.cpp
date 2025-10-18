@@ -18,7 +18,7 @@
 #include "drawing_utils.h"
 #include "surface_ohos_raster.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 SkCanvas* SoftwareRenderBackend::AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame)
 {
@@ -43,4 +43,4 @@ SkCanvas* SoftwareRenderBackend::AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& 
     return skCanvas_.get();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

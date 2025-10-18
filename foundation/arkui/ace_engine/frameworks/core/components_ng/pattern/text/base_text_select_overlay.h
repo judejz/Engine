@@ -29,7 +29,7 @@
 #include "core/event/ace_events.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct OverlayRequest {
     bool menuIsShow = true;
     bool hideHandle = false;
@@ -317,5 +317,5 @@ private:
     RectF globalPaintRect_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_TEXT_BASE_SELECT_OVERLAY_H

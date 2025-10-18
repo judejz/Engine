@@ -34,7 +34,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/components/select/select_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr double DEFAULT_PROGRESS_VALUE = 0;
 constexpr int32_t MIN_COLOR_STOPS_VALUE_INDEX = 0;
 constexpr int32_t MIN_COLOR_STOPS_HAS_DIMENSION_INDEX = 1;
@@ -117,9 +117,9 @@ void SetProgressGradientColor(ArkUINodeHandle node, const struct ArkUIGradientTy
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    OHOS::Ace::NG::Gradient tempGradient;
+    Keels::Ace::NG::Gradient tempGradient;
     for (int32_t j = 0; j < length; j++) {
-        OHOS::Ace::NG::GradientColor gradientColor;
+        Keels::Ace::NG::GradientColor gradientColor;
         gradientColor.SetLinearColor(LinearColor(Color(gradient->color[j])));
         gradientColor.SetDimension(
             Dimension(gradient->offset[j].number, static_cast<DimensionUnit>(gradient->offset[j].unit)));
@@ -169,9 +169,9 @@ void ResetProgressColor(ArkUINodeHandle node)
         colorVal = progressTheme->GetTrackSelectedColor();
     }
 
-    OHOS::Ace::NG::Gradient gradient;
-    OHOS::Ace::NG::GradientColor endSideColor;
-    OHOS::Ace::NG::GradientColor beginSideColor;
+    Keels::Ace::NG::Gradient gradient;
+    Keels::Ace::NG::GradientColor endSideColor;
+    Keels::Ace::NG::GradientColor beginSideColor;
     endSideColor.SetLinearColor(LinearColor(endColor));
     endSideColor.SetDimension(Dimension(0.0f));
     beginSideColor.SetLinearColor(LinearColor(beginColor));
@@ -453,4 +453,4 @@ const CJUIProgressModifier* GetCJUIProgressModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

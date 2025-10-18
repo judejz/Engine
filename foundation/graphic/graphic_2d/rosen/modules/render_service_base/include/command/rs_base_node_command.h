@@ -19,7 +19,7 @@
 #include "command/rs_command_templates.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum RSBaseNodeCommandType : uint16_t {
@@ -62,6 +62,6 @@ ADD_COMMAND(
 ADD_COMMAND(
     RSBaseNodeClearChild, ARG(BASE_NODE, BASE_NODE_CLEAR_CHILDREN, BaseNodeCommandHelper::ClearChildren, NodeId))
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_BASE_NODE_COMMAND_H

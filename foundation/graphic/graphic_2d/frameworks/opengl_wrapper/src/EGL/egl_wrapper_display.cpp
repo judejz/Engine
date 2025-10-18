@@ -28,7 +28,7 @@
 #include "surface.h"
 #include "window.h"
 
-namespace OHOS {
+namespace Keels {
 static constexpr const char* VENDOR_VALUE = "OpenHarmony";
 static constexpr const char* VERSION_VALUE_1_4 = "1.4 OpenHarmony EGL";
 static constexpr const char* VERSION_VALUE_1_5 = "1.5 OpenHarmony EGL";
@@ -1210,4 +1210,4 @@ EGLBoolean EglWrapperDisplay::SwapBuffersWithDamageEXT(EGLSurface surface, const
     }
     return ret;
 }
-} // namespace OHOS
+} // namespace Keels

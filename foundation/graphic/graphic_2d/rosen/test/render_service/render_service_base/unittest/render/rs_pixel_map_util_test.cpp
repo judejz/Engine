@@ -19,7 +19,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSPixelMapUtilTest : public testing::Test {
@@ -74,16 +74,16 @@ HWTEST_F(RSPixelMapUtilTest, ExtractDrawingImage, TestSize.Level1)
     int width = 200;
     int height = 300;
     pixelMap = CreatePixelMap(width, height);
-    pixelMap->imageInfo_.alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
+    pixelMap->imageInfo_.alphaType = Keels::Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
     pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::RGB_565;
     EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
+    pixelMap->imageInfo_.alphaType = Keels::Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
     pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::RGBA_8888;
     EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
+    pixelMap->imageInfo_.alphaType = Keels::Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
     pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::BGRA_8888;
     EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
-    pixelMap->imageInfo_.alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL;
+    pixelMap->imageInfo_.alphaType = Keels::Media::AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL;
     pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::ALPHA_8;
     EXPECT_NE(nullptr, RSPixelMapUtil::ExtractDrawingImage(pixelMap));
     pixelMap->imageInfo_.pixelFormat = Media::PixelFormat::RGBA_F16;
@@ -235,4 +235,4 @@ HWTEST_F(RSPixelMapUtilTest, IsSupportZeroCopyTest, TestSize.Level1)
     EXPECT_FALSE(RSPixelMapUtil::IsSupportZeroCopy(pixelmap, sampling));
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

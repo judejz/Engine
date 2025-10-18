@@ -17,7 +17,7 @@
 
 #include "image/gpu_context.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 

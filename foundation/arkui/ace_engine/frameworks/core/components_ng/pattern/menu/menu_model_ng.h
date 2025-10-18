@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/menu/menu_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT MenuModelNG : public OHOS::Ace::MenuModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT MenuModelNG : public Keels::Ace::MenuModel {
 public:
     void Create() override;
     void SetFontSize(const Dimension& fontSize) override;
@@ -51,5 +51,5 @@ public:
     static void SetItemGroupDivider(FrameNode* frameNode, const V2::ItemDivider& divider);
     static void SetExpandingMode(FrameNode* frameNode, const SubMenuExpandingMode& expandingMode);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_MODEL_NG_H

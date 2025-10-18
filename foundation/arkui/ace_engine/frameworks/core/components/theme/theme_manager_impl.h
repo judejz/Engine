@@ -19,7 +19,7 @@
 #include "core/components/theme/resource_adapter.h"
 #include "core/components/theme/theme_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT ThemeManagerImpl : public ThemeManager {
     DECLARE_ACE_TYPE(ThemeManagerImpl, ThemeManager);
 
@@ -107,5 +107,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(ThemeManagerImpl);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_THEME_MANAGER_H

@@ -16,7 +16,7 @@
 #ifndef OHOS_ABILITY_RUNTIME_ABILITY_LIFECYCLE_EXECUTOR_H
 #define OHOS_ABILITY_RUNTIME_ABILITY_LIFECYCLE_EXECUTOR_H
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class AbilityLifecycleExecutor {
 public:
@@ -54,5 +54,5 @@ private:
     AbilityLifecycleExecutor::LifecycleState state_ = UNINITIALIZED;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_RUNTIME_ABILITY_LIFECYCLE_EXECUTOR_H

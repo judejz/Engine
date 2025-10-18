@@ -17,7 +17,7 @@
 
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSLinearGradient::JSBind(BindingTarget globalObj)
 {
     JSClass<JSLinearGradient>::Declare("LinearGradient");
@@ -75,4 +75,4 @@ void JSLinearGradient::Destructor(JSLinearGradient* jsLinearGradientPtr)
         jsLinearGradientPtr->DecRefCount();
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

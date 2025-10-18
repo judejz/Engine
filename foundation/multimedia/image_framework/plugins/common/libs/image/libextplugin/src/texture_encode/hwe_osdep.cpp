@@ -22,7 +22,7 @@
 #define ID_AA64PFR0_ADVSIMD_BIT 20
 #define MVFR1_ADVSIMD_BIT 8
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 // detect cpu simd capibility
 HWE_KernelType HWE_DetectSimdCapibility(void)
@@ -285,4 +285,4 @@ int32_t HWE_SetThreadPriority(const HWE_Pthread* thread, int32_t schedPriority)
 }
 #endif
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

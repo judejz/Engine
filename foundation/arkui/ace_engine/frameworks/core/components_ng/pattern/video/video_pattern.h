@@ -32,10 +32,10 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/base/geometry/rect.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ImageAnalyzerManager;
 }
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class VideoPattern : public Pattern {
     DECLARE_ACE_TYPE(VideoPattern, Pattern);
 
@@ -410,6 +410,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(VideoPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_VIDEO_VIDEO_PATTERN_H

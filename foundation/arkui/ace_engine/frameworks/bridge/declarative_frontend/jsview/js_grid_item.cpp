@@ -22,7 +22,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/grid/grid_item_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<GridItemModel> GridItemModel::instance_ = nullptr;
 std::mutex GridItemModel::mutex_;
@@ -46,9 +46,9 @@ GridItemModel* GridItemModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSGridItem::Create(const JSCallbackInfo& args)
 {
@@ -201,4 +201,4 @@ void JSGridItem::JSBind(BindingTarget globalObj)
     JSClass<JSGridItem>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

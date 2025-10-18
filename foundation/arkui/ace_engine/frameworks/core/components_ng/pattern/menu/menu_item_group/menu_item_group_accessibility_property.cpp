@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/menu/menu_item_group/menu_item_group_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string MenuItemGroupAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -27,4 +27,4 @@ std::string MenuItemGroupAccessibilityProperty::GetText() const
     CHECK_NULL_RETURN(menuItemGroupPattern, "");
     return menuItemGroupPattern->GetHeaderContent();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

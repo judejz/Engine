@@ -17,7 +17,7 @@
 
 #include "render_backend_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 bool RenderBackendUtils::RenderBackendUtils::IsValidFrame(const std::shared_ptr<RSRenderSurfaceFrame>& frame)
 {
@@ -53,4 +53,4 @@ bool RenderBackendUtils::RenderBackendUtils::IsValidFrame(const std::shared_ptr<
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

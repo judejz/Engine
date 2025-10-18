@@ -19,10 +19,10 @@
 #include "core/components/box/box_component.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void BlankModelImpl::Create()
 {
-    auto specializedBox = AceType::MakeRefPtr<OHOS::Ace::BoxComponent>();
+    auto specializedBox = AceType::MakeRefPtr<Keels::Ace::BoxComponent>();
 
     // specialized component should be firstly pushed.
     ViewStackProcessor::GetInstance()->ClaimElementId(specializedBox);
@@ -55,4 +55,4 @@ void BlankModelImpl::SetColor(const Color& color)
     CHECK_NULL_VOID(blank);
     blank->SetColor(color);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

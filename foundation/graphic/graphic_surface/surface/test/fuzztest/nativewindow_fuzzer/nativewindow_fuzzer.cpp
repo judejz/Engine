@@ -26,7 +26,7 @@
 #include "iconsumer_surface.h"
 #include "native_window.h"
 
-namespace OHOS {
+namespace Keels {
 namespace {
 constexpr size_t STR_LEN = 10;
 constexpr int DEFAULT_FENCE = 100;
@@ -109,14 +109,14 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     uint32_t reserveInts = GetData<uint32_t>() % 0x100000; // no more than 0x100000
 
     // test
-    sptr<OHOS::IConsumerSurface> cSurface = IConsumerSurface::Create();
+    sptr<Keels::IConsumerSurface> cSurface = IConsumerSurface::Create();
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     cSurface->RegisterConsumerListener(listener);
-    sptr<OHOS::IBufferProducer> producer = cSurface->GetProducer();
-    sptr<OHOS::Surface> pSurface = Surface::CreateSurfaceAsProducer(producer);
+    sptr<Keels::IBufferProducer> producer = cSurface->GetProducer();
+    sptr<Keels::Surface> pSurface = Surface::CreateSurfaceAsProducer(producer);
     cSurface->SetDefaultWidthAndHeight(0x100, 0x100); // width and height is 0x100
     OHNativeWindow* nativeWindow = CreateNativeWindowFromSurface(&pSurface);
-    sptr<OHOS::SurfaceBuffer> sBuffer = new SurfaceBufferImpl(seqNum);
+    sptr<Keels::SurfaceBuffer> sBuffer = new SurfaceBufferImpl(seqNum);
     OHNativeWindowBuffer* nwBuffer = CreateNativeWindowBufferFromSurfaceBuffer(&sBuffer);
     NativeWindowRequestBuffer(nativeWindow, &nwBuffer, &fenceFd);
     NativeObjectReference(nwBuffer);
@@ -135,12 +135,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
 
     return true;
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

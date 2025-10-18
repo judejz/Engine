@@ -30,7 +30,7 @@
 
 const std::string UNIFIED_KEY_SCHEMA = "udmf://";
 const std::string UNIFIED_INTENTION = "drag";
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::mutex UdmfClientImpl::unifiedDataLock_;
 std::map<std::string, RefPtr<UnifiedData>> UdmfClientImpl::unifiedDataMap_;
 int32_t UdmfClientImpl::groupId_ = 0;
@@ -218,4 +218,4 @@ std::vector<uint8_t> UdmfClientImpl::GetSpanStringRecord(const RefPtr<UnifiedDat
     return {};
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

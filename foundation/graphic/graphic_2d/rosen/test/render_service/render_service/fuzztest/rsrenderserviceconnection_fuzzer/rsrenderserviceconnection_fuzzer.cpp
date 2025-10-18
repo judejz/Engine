@@ -39,7 +39,7 @@
 #include "transaction/rs_render_service_connection_stub.h"
 #include "transaction/rs_transaction_proxy.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr size_t MAX_SIZE = 4;
 constexpr size_t SCREEN_WIDTH = 100;
@@ -928,45 +928,45 @@ bool DoGetHwcDisabledReasonInfo(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoRegisterApplicationAgent(data, size);
-    OHOS::Rosen::DoCommitTransaction(data, size);
-    OHOS::Rosen::DoExecuteSynchronousTask(data, size);
-    OHOS::Rosen::DoGetMemoryGraphic(data, size);
-    OHOS::Rosen::DoCreateNodeAndSurface(data, size);
-    OHOS::Rosen::DoGetScreenBacklight(data, size);
-    OHOS::Rosen::DoGetScreenType(data, size);
-    OHOS::Rosen::DoRegisterBufferAvailableListener(data, size);
-    OHOS::Rosen::DoSetScreenSkipFrameInterval(data, size);
-    OHOS::Rosen::DoSetVirtualScreenResolution(data, size);
-    OHOS::Rosen::DoGetScreenSupportedColorGamuts(data, size);
-    OHOS::Rosen::DoGetScreenSupportedModes(data, size);
-    OHOS::Rosen::DoGetScreenColorGamut(data, size);
-    OHOS::Rosen::DoSetScreenPowerStatus(data, size);
-    OHOS::Rosen::DoSetScreenGamutMap(data, size);
-    OHOS::Rosen::DoSetAppWindowNum(data, size);
-    OHOS::Rosen::DoCreateVirtualScreen(data, size);
-    OHOS::Rosen::DoSetScreenActiveMode(data, size);
-    OHOS::Rosen::DoSetRefreshRateMode(data, size);
-    OHOS::Rosen::DoCreateVSyncConnection(data, size);
-    OHOS::Rosen::DoSetScreenRefreshRate(data, size);
-    OHOS::Rosen::DoGetBitmap(data, size);
-    OHOS::Rosen::DoGetScreenCapability(data, size);
-    OHOS::Rosen::DoGetScreenData(data, size);
-    OHOS::Rosen::DoGetScreenHDRCapability(data, size);
-    OHOS::Rosen::DoRegisterOcclusionChangeCallback(data, size);
-    OHOS::Rosen::DoShowWatermark(data, size);
-    OHOS::Rosen::DoTakeSurfaceCapture(data, size);
-    OHOS::Rosen::DoSetScreenChangeCallback(data, size);
-    OHOS::Rosen::DoSetFocusAppInfo(data, size);
-    OHOS::Rosen::DoGetActiveDirtyRegionInfo(data, size);
-    OHOS::Rosen::DoGetGlobalDirtyRegionInfo(data, size);
-    OHOS::Rosen::DoGetLayerComposeInfo(data, size);
-    OHOS::Rosen::DoGetHwcDisabledReasonInfo(data, size);
+    Keels::Rosen::DoRegisterApplicationAgent(data, size);
+    Keels::Rosen::DoCommitTransaction(data, size);
+    Keels::Rosen::DoExecuteSynchronousTask(data, size);
+    Keels::Rosen::DoGetMemoryGraphic(data, size);
+    Keels::Rosen::DoCreateNodeAndSurface(data, size);
+    Keels::Rosen::DoGetScreenBacklight(data, size);
+    Keels::Rosen::DoGetScreenType(data, size);
+    Keels::Rosen::DoRegisterBufferAvailableListener(data, size);
+    Keels::Rosen::DoSetScreenSkipFrameInterval(data, size);
+    Keels::Rosen::DoSetVirtualScreenResolution(data, size);
+    Keels::Rosen::DoGetScreenSupportedColorGamuts(data, size);
+    Keels::Rosen::DoGetScreenSupportedModes(data, size);
+    Keels::Rosen::DoGetScreenColorGamut(data, size);
+    Keels::Rosen::DoSetScreenPowerStatus(data, size);
+    Keels::Rosen::DoSetScreenGamutMap(data, size);
+    Keels::Rosen::DoSetAppWindowNum(data, size);
+    Keels::Rosen::DoCreateVirtualScreen(data, size);
+    Keels::Rosen::DoSetScreenActiveMode(data, size);
+    Keels::Rosen::DoSetRefreshRateMode(data, size);
+    Keels::Rosen::DoCreateVSyncConnection(data, size);
+    Keels::Rosen::DoSetScreenRefreshRate(data, size);
+    Keels::Rosen::DoGetBitmap(data, size);
+    Keels::Rosen::DoGetScreenCapability(data, size);
+    Keels::Rosen::DoGetScreenData(data, size);
+    Keels::Rosen::DoGetScreenHDRCapability(data, size);
+    Keels::Rosen::DoRegisterOcclusionChangeCallback(data, size);
+    Keels::Rosen::DoShowWatermark(data, size);
+    Keels::Rosen::DoTakeSurfaceCapture(data, size);
+    Keels::Rosen::DoSetScreenChangeCallback(data, size);
+    Keels::Rosen::DoSetFocusAppInfo(data, size);
+    Keels::Rosen::DoGetActiveDirtyRegionInfo(data, size);
+    Keels::Rosen::DoGetGlobalDirtyRegionInfo(data, size);
+    Keels::Rosen::DoGetLayerComposeInfo(data, size);
+    Keels::Rosen::DoGetHwcDisabledReasonInfo(data, size);
     return 0;
 }

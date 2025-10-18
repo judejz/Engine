@@ -20,7 +20,7 @@
 #include <list>
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TraceContent {
@@ -93,4 +93,4 @@ void Trace::Disable()
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

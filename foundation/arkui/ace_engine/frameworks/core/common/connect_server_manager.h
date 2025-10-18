@@ -24,7 +24,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT ConnectServerManager {
 public:
@@ -59,6 +59,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ConnectServerManager);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_CONNECT_SERVER_MANAGER_H

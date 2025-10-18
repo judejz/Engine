@@ -19,7 +19,7 @@
 #include "core/common/environment/environment_interface.h"
 #include "core/common/environment/environment_proxy.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const std::string RET_TEST = "true";
 
 class MockEnvironmentImpl : public Environment {
@@ -51,5 +51,5 @@ RefPtr<Environment> MockEnvironmentProxyImpl::GetEnvironment(const RefPtr<TaskEx
 {
     return AceType::MakeRefPtr<MockEnvironmentImpl>(taskExecutor);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

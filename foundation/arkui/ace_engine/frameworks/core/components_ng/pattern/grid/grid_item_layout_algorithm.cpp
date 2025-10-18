@@ -18,7 +18,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/grid/grid_item_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void GridItemLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
     auto props = AceType::DynamicCast<GridItemLayoutProperty>(layoutWrapper->GetLayoutProperty());
@@ -64,4 +64,4 @@ LayoutConstraintF GridItemLayoutAlgorithm::CreateChildConstraint(LayoutWrapper* 
     }
     return layoutConstraint;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

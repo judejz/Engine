@@ -28,7 +28,7 @@
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/render/paint_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void GaugePaintMethod::UpdateForegroundModifier(PaintWrapper* paintWrapper)
 {
     CHECK_NULL_VOID(gaugeModifier_);
@@ -52,4 +52,4 @@ void GaugePaintMethod::UpdateForegroundModifier(PaintWrapper* paintWrapper)
     gaugeModifier_->SetBoundsRect(boundsRect);
     gaugeModifier_->UpdateValue();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

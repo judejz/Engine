@@ -22,9 +22,9 @@
 #include "bridge/common/utils/utils.h"
 #include "core/components/text_field/textfield_theme.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 namespace {
 const std::vector<BorderStyle> BORDER_STYLES = { BorderStyle::SOLID, BorderStyle::DASHED, BorderStyle::DOTTED };
@@ -170,7 +170,7 @@ void FfiOHOSAceFrameworkTextFieldSetPlaceholderFont(
         sizeDime.SetValue(0.0);
     }
 
-    OHOS::Ace::Font font;
+    Keels::Ace::Font font;
 
     font.fontWeight = ConvertStrToFontWeight(weight);
     font.fontSize = sizeDime;

@@ -23,7 +23,7 @@
 #include "core/components/theme/theme_manager.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 /**
  * HyperlinkTheme defines styles of Hyperlink. HyperlinkTheme should be built
  * using HyperlinkTheme::Builder.
@@ -130,6 +130,6 @@ private:
     TextDecoration textSelectedDecoration_;
     TextDecoration textUnSelectedDecoration_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_HYPERLINK_HYPERLINK_THEME_H

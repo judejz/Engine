@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/navigation/navigation_declaration.h"
 #include "core/components_ng/pattern/navrouter/navdestination_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using NavPathList = std::vector<std::pair<std::string, RefPtr<UINode>>>;
 class NavDestinationContext;
 class RouteInfo : public virtual AceType {
@@ -224,5 +224,5 @@ protected:
     bool animated_ = true;
     WeakPtr<UINode> navigationNode_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_NAVIGATION_STACK_H

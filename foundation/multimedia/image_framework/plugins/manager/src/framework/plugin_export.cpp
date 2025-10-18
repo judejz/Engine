@@ -51,25 +51,25 @@ const std::string PACKAGE_NAME = ("LibImagePluginsExport");
 
 // register implement classes of this plugin.
 PLUGIN_EXPORT_REGISTER_CLASS_BEGIN
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::BmpDecoder)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::BmpFormatAgent)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::JpegDecoder)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::JpegEncoder)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::JpegFormatAgent)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::PngDecoder)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::PngFormatAgent)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::GifEncoder)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::GifFormatAgent)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::WebpDecoder)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::WebpEncoder)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::WebpFormatAgent)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::WbmpFormatAgent)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::RawDecoder)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::RawFormatAgent)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::SvgDecoder)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::SvgFormatAgent)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::ExtDecoder)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::ExtEncoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::BmpDecoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::BmpFormatAgent)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::JpegDecoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::JpegEncoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::JpegFormatAgent)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::PngDecoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::PngFormatAgent)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::GifEncoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::GifFormatAgent)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::WebpDecoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::WebpEncoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::WebpFormatAgent)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::WbmpFormatAgent)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::RawDecoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::RawFormatAgent)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::SvgDecoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::SvgFormatAgent)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::ExtDecoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::ExtEncoder)
 PLUGIN_EXPORT_REGISTER_CLASS_END
 
 using std::string;
@@ -77,7 +77,7 @@ using std::string;
 // define the external interface of this plugin.
 PLUGIN_EXPORT_DEFAULT_EXTERNAL_START()
 PLUGIN_EXPORT_DEFAULT_EXTERNAL_STOP()
-OHOS::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const string& className)
+Keels::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const string& className)
 {
     IMAGE_LOGD("LibImagePluginsExport: create object for package: %{public}s, class: %{public}s.", PACKAGE_NAME.c_str(),
         className.c_str());

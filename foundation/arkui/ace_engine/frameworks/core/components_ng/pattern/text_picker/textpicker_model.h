@@ -25,7 +25,7 @@
 #include "core/components/text/text_theme.h"
 #include "core/components_ng/pattern/picker/picker_type_define.h"
 #include "core/components_ng/pattern/text_picker/textpicker_properties.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct TextPickerDialog {
     CalcDimension height;
     uint32_t selectedValue;
@@ -108,5 +108,5 @@ private:
     static std::unique_ptr<TextPickerDialogModel> textPickerDialogInstance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_PICKER_TEXT_PICKER_MODEL_H

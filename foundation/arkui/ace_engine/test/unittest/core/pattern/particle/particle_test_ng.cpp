@@ -26,7 +26,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ParticleTestNg : public testing::Test {
 public:
@@ -180,4 +180,4 @@ HWTEST_F(ParticleTestNg, ParticleTest003, TestSize.Level1)
     EXPECT_EQ(pattern->GetDisturbance().size(), 2);     // 2 is the size of disturbance_
     EXPECT_EQ(pattern->GetEmitterProperty().size(), 2); // 2 is the size of emitterProperty_
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

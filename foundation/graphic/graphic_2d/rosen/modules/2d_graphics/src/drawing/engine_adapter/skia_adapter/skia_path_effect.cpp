@@ -29,7 +29,7 @@
 #include "utils/data.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaPathEffect::SkiaPathEffect() noexcept : pathEffect_(nullptr) {}
@@ -109,4 +109,4 @@ bool SkiaPathEffect::Deserialize(std::shared_ptr<Data> data)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

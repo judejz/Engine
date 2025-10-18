@@ -27,7 +27,7 @@
 #include "core/components/theme/theme_attributes.h"
 #include "resource_path_util.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 constexpr char DELIMITER[] = "/";
@@ -632,7 +632,7 @@ void ResourceAdapterImpl::UpdateResourceManager(const std::string& bundleName, c
 bool ResourceAdapterImpl::GetRawFileDescription(
     const std::string& rawfileName, RawfileDescription& rawfileDescription) const
 {
-    OHOS::Global::Resource::ResourceManager::RawFileDescriptor descriptor;
+    Keels::Global::Resource::ResourceManager::RawFileDescriptor descriptor;
     std::shared_lock<std::shared_mutex> lock(resourceMutex_);
     CHECK_NULL_RETURN(resourceManager_, false);
     auto state = resourceManager_->GetRawFileDescriptorFromHap(rawfileName, descriptor);
@@ -691,4 +691,4 @@ void ResourceAdapterImpl::AddResourceManagerByModuleName(const std::string modul
     packagePathStr_ = appResPath;
     rawFilePaths_[moduleName] = packagePathStr_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

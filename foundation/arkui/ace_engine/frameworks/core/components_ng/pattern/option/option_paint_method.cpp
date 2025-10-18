@@ -24,7 +24,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 CanvasDrawFunction OptionPaintMethod::GetOverlayDrawFunction(PaintWrapper* paintWrapper)
 {
@@ -114,4 +114,4 @@ void OptionPaintMethod::PaintDivider(RSCanvas& canvas, PaintWrapper* paintWrappe
     canvas.DrawPath(path);
     canvas.DetachBrush();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

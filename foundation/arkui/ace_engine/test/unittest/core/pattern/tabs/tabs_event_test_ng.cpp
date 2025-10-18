@@ -17,7 +17,7 @@
 
 #include "base/error/error_code.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1652,4 +1652,4 @@ HWTEST_F(TabsEventTestNg, ObserverTestNg001, TestSize.Level1)
     frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
     FlushLayoutTask(frameNode_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

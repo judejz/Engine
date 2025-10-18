@@ -22,7 +22,7 @@
 #include "input_data_stream.h"
 #include "nocopyable.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class ExtStream : public SkStream, NoCopyable {
 public:
@@ -42,6 +42,6 @@ private:
     ImagePlugin::InputDataStream* stream_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_EXT_STREAM_H

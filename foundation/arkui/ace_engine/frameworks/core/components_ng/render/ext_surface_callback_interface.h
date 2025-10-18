@@ -20,7 +20,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ExtSurfaceCallbackInterface : public virtual AceType {
 public:
     /**
@@ -49,6 +49,6 @@ public:
      */
     virtual void ProcessTextureRefresh(int32_t instanceId, int64_t textureId) {};
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_EXT_SURFACE_CALLBACK_INTERFACE_H

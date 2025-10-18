@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/tabs/tab_bar_pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RectF TabBarLayoutProperty::GetIndicatorRect(int32_t index)
 {
@@ -46,4 +46,4 @@ RectF TabBarLayoutProperty::GetIndicatorRect(int32_t index)
     return indicator;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

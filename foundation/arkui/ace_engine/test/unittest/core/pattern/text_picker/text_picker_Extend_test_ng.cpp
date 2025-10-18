@@ -59,7 +59,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr int32_t HALF_INDEX_NUM = 5;
@@ -1900,4 +1900,4 @@ HWTEST_F(TextPickerExTestNg, TextPickerModelNGSetGradientHeight001, TestSize.Lev
     ASSERT_TRUE(textPickerLayoutProperty->HasGradientHeight());
     EXPECT_EQ(height, textPickerLayoutProperty->GetGradientHeightValue());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

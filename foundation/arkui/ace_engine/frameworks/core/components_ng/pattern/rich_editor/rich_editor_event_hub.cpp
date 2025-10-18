@@ -20,7 +20,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void RichEditorInsertValue::SetInsertOffset(int32_t insertOffset)
 {
     insertOffset_ = insertOffset;
@@ -659,4 +659,4 @@ bool RichEditorEventHub::HasOnStyledStringDidChange() const
 {
     return static_cast<bool>(onStyledStringDidChange_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

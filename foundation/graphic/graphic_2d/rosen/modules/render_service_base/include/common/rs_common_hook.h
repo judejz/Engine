@@ -21,7 +21,7 @@
 #include <string>
 #include <unordered_map>
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RsCommonHook {
 public:
     static RsCommonHook& Instance();
@@ -46,5 +46,5 @@ private:
     std::atomic<bool> hardwareEnabledByHwcnodeSkippedFlag_ { false };
     std::atomic<bool> hardwareEnabledByBackgroundAlphaSkippedFlag_ { false };
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif

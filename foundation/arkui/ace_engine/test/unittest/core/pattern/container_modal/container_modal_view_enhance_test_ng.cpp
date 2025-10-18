@@ -56,7 +56,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const Dimension MENU_FLOAT_X = 226.0_vp;
 const Dimension MENU_FLOAT_Y = 28.0_vp;
 const Dimension MENU_ITEM_TEXT_PADDING = 8.0_vp;
@@ -107,7 +107,7 @@ void ContainerModalViewEnhanceTestNg::CreateContainerModal()
     auto* stack = ViewStackProcessor::GetInstance();
     int32_t nodeId = stack->ClaimNodeId();
     auto frameNode = FrameNode::GetOrCreateFrameNode(V2::CONTAINER_MODAL_ETS_TAG, nodeId,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::ContainerModalPatternEnhance>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::ContainerModalPatternEnhance>(); });
     ViewStackProcessor::GetInstance()->Push(frameNode);
     GetInstance();
     FlushLayoutTask(frameNode_);
@@ -888,4 +888,4 @@ HWTEST_F(ContainerModalViewEnhanceTestNg, ContainerModalViewEnhanceTestNgTest031
         SUCCEED();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/render_node/render_node_paint_method.h"
 #include "core/components_ng/pattern/render_node/render_node_paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using DrawCallback = std::function<void(DrawingContext)>;
 
 class ACE_EXPORT RenderNodePattern : public Pattern {
@@ -118,6 +118,6 @@ private:
     RefPtr<RenderNodeModifier> renderNodeModifier_;
     std::string label_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RENDER_NODE_RENDER_NODE_PATTERN_H

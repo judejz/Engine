@@ -22,7 +22,7 @@
 #include "bridge/declarative_frontend/jsview/models/grid_col_model_impl.h"
 #include "core/components_ng/pattern/grid_col/grid_col_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<GridColModel> GridColModel::instance_;
 std::mutex GridColModel::mutex_;
@@ -46,8 +46,8 @@ GridColModel* GridColModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 namespace {
 constexpr size_t XS = 0;
 constexpr size_t SM = 1;
@@ -192,4 +192,4 @@ void JSGridCol::JSBind(BindingTarget globalObj)
     JSClass<JSGridCol>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

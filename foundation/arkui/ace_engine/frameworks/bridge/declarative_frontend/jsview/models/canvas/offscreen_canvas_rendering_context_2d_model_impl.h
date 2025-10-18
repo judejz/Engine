@@ -19,11 +19,11 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/canvas/rendering_context_2d_model.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class OffscreenCanvas;
 }
-namespace OHOS::Ace::Framework {
-class OffscreenCanvasRenderingContext2DModelImpl : public OHOS::Ace::OffscreenCanvasRenderingContext2DModel {
+namespace Keels::Ace::Framework {
+class OffscreenCanvasRenderingContext2DModelImpl : public Keels::Ace::OffscreenCanvasRenderingContext2DModel {
     DECLARE_ACE_TYPE(OffscreenCanvasRenderingContext2DModelImpl, OffscreenCanvasRenderingContext2DModel)
 
 public:
@@ -109,5 +109,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(OffscreenCanvasRenderingContext2DModelImpl);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_OFFSCREEN_CANVAS_RENDERING_CONTEXT_2D_MODEL_IMPL_H

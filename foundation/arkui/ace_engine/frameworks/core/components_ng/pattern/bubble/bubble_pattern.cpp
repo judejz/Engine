@@ -33,7 +33,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float VISIABLE_ALPHA = 1.0f;
 constexpr float INVISIABLE_ALPHA = 0.0f;
@@ -777,4 +777,4 @@ void BubblePattern::UpdateAgingTextSize()
     CHECK_NULL_VOID(messageNode_);
     messageNode_->MarkDirtyNode();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -33,7 +33,7 @@
 #include "platformview_layout_algorithm.h"
 #include "platformview_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PlatformViewPattern : public Pattern {
     DECLARE_ACE_TYPE(PlatformViewPattern, Pattern);
 
@@ -113,5 +113,5 @@ private:
     SizeF drawSize_;
     SizeF surfaceSize_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORMVIEW_PATTERN_H

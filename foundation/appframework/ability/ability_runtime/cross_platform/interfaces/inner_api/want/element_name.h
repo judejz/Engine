@@ -20,7 +20,7 @@
 
 // #include "parcel.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 // class ElementName : public Parcelable {
 class ElementName {
@@ -98,5 +98,5 @@ private:
     std::string moduleName_;
 };
 }  // namespace AppExecFwk
-}  // namespace OHOS
+}  // namespace Keels
 #endif  // OHOS_ABILITY_BASE_ELEMENT_NAME_H

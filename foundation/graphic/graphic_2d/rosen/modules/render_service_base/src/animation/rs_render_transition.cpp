@@ -19,7 +19,7 @@
 #include "platform/common/rs_log.h"
 #include "transaction/rs_marshalling_helper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSRenderTransition::RSRenderTransition(
     AnimationId id, const std::vector<std::shared_ptr<RSRenderTransitionEffect>>& effects, bool isTransitionIn)
@@ -136,4 +136,4 @@ void RSRenderTransition::OnDetach()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

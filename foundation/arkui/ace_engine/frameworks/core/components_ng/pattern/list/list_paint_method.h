@@ -22,7 +22,7 @@
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_v2/list/list_properties.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct DividerInfo {
     float constrainStrokeWidth = 0.0f;
     float crossSize = 0.0f;
@@ -138,5 +138,5 @@ private:
     WeakPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
     bool isReverse_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LIST_LIST_PAINT_METHOD_H

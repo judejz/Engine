@@ -21,7 +21,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "base/geometry/dimension.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const int32_t DEFAULT_VISIBILITY = 0;
 const int32_t DEFAULT_FORM_DIM = 1;
 const bool DEFAULT_ALLOW_UPDATE = true;
@@ -60,8 +60,8 @@ void SetFormSize(ArkUINodeHandle node, ArkUI_Float32 widthValue, ArkUI_Int32 wid
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    FormModelNG::SetSize(frameNode, Dimension(widthValue, static_cast<OHOS::Ace::DimensionUnit>(widthUnit)),
-        Dimension(heightValue, static_cast<OHOS::Ace::DimensionUnit>(heightUnit)));
+    FormModelNG::SetSize(frameNode, Dimension(widthValue, static_cast<Keels::Ace::DimensionUnit>(widthUnit)),
+        Dimension(heightValue, static_cast<Keels::Ace::DimensionUnit>(heightUnit)));
 }
 
 void ResetFormVisibility(ArkUINodeHandle node)
@@ -114,4 +114,4 @@ const CJUIFormComponentModifier* GetCJUIFormComponentModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

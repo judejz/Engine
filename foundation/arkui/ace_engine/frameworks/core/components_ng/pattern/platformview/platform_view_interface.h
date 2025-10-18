@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/render/render_surface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using CommonEvent = std::function<void()>;
 using TextureRefreshEvent = std::function<void(uint32_t, uint64_t)>;
 using PlatformViewReadyEvent = std::function<void()>;
@@ -56,6 +56,6 @@ protected:
 
     ACE_DISALLOW_COPY_AND_MOVE(PlatformViewInterface);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORM_VIEW_INTERFACE_H

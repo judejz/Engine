@@ -18,7 +18,7 @@
 #include "ui/rs_node.h"
 #include "screen_manager/screen_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSC_EXPORT RSDisplayNode : public RSNode {
@@ -79,6 +79,6 @@ private:
     bool isBootAnimation_ = false;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_DISPLAY_NODE_H

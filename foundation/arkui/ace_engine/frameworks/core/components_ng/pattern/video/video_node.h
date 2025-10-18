@@ -21,7 +21,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/video/video_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 constexpr int32_t PREVIEW_IMAGE_INDEX = 1;
 constexpr int32_t CONTROLLER_ROW_INDEX = 2;
@@ -102,5 +102,5 @@ private:
     std::optional<int32_t> controllerRowId_;
     std::optional<int32_t> mediaColumnId_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_VIDEO_VIDEO_NODE_H

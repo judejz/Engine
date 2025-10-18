@@ -18,7 +18,7 @@
 #include "include/core/SkData.h"
 #include "include/utils/SkBase64.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 bool Base64Util::Decode(const std::string& src, std::string& dst)
 {
@@ -38,4 +38,4 @@ bool Base64Util::Decode(const std::string& src, std::string& dst)
     return true;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

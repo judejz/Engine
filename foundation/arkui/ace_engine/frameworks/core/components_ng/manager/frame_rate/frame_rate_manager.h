@@ -22,7 +22,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t UI_ANIMATION_FRAME_RATE_TYPE = 2;
 constexpr int32_t DISPLAY_SYNC_FRAME_RATE_TYPE = 3;
 constexpr int32_t ACE_COMPONENT_FRAME_RATE_TYPE = 4;
@@ -60,5 +60,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(FrameRateManager);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_FRAME_RATE_FRAME_RATE_MANAGER_H

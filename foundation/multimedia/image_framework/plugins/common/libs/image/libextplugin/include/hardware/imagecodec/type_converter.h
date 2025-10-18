@@ -19,7 +19,7 @@
 #include <cstdint>
 #include "surface_type.h" // foundation/graphic/graphic_2d/interfaces/inner_api/surface/
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 struct PixelFmt {
     GraphicPixelFormat graphicFmt; // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_type.h
     std::string strFmt;
@@ -30,6 +30,6 @@ public:
     // pixel format
     static std::optional<PixelFmt> GraphicFmtToFmt(GraphicPixelFormat format);
 };
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin
 
 #endif // IMAGE_CODEC_TYPE_CONVERTOR_H

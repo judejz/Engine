@@ -26,14 +26,14 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/view_abstract_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void GridModelImpl::Create(
     const RefPtr<ScrollControllerBase>& positionController, const RefPtr<ScrollProxy>& scrollProxy)
 {
     auto controller = AceType::DynamicCast<V2::GridPositionController>(positionController);
-    std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
-    RefPtr<OHOS::Ace::GridLayoutComponent> gridComponent = AceType::MakeRefPtr<GridLayoutComponent>(componentChildren);
+    std::list<RefPtr<Keels::Ace::Component>> componentChildren;
+    RefPtr<Keels::Ace::GridLayoutComponent> gridComponent = AceType::MakeRefPtr<GridLayoutComponent>(componentChildren);
     ViewStackProcessor::GetInstance()->ClaimElementId(gridComponent);
     gridComponent->SetDeclarative();
     gridComponent->SetNeedShrink(true);
@@ -285,4 +285,4 @@ RefPtr<ScrollProxy> GridModelImpl::CreateScrollBarProxy()
     return AceType::MakeRefPtr<ScrollBarProxy>();
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

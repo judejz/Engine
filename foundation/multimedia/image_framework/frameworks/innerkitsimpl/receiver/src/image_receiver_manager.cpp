@@ -14,7 +14,7 @@
  */
 
 #include "image_receiver_manager.h"
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 
@@ -49,4 +49,4 @@ void ImageReceiverManager::ReleaseReceiverById(string id)
     manager.receiverManager_.release(id);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

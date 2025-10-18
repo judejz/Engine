@@ -39,9 +39,9 @@
 #include <future>
 #include "base/thread/background_task_executor.h"
 
-using namespace OHOS::FFI;
+using namespace Keels::FFI;
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 // [TODO] all comments below, uncomment them if necessary:
@@ -227,7 +227,7 @@ int32_t FFIAbilityContextStartAbility(int64_t id, WantHandle want)
     std::promise<int32_t> promise;
     std::future<int32_t> future = promise.get_future();
     
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([&]() {
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([&]() {
         int32_t result = context->StartAbility(*actualWant);
         promise.set_value(result);
     });
@@ -349,7 +349,7 @@ int32_t FFIAbilityContextTerminateSelf(int64_t id)
     std::promise<int32_t> promise;
     std::future<int32_t> future = promise.get_future();
     
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([&]() {
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([&]() {
         int32_t result = context->TerminateSelf();
         promise.set_value(result);
     });
@@ -744,7 +744,7 @@ int32_t FFIAbilityContextTerminateSelf(int64_t id)
 //         return ERR_INVALID_INSTANCE_CODE;
 //     }
 //     auto type = std::string(cType);
-//     auto wantParm = OHOS::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(cWantParams);
+//     auto wantParm = Keels::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(cWantParams);
 //     std::shared_ptr<CjUIExtensionCallback> callback = std::make_shared<CjUIExtensionCallback>();
 //     callback->SetCjCallbackOnResult(CJLambda::Create(onResult));
 //     callback->SetCjCallbackOnError(CJLambda::Create(onError));
@@ -793,7 +793,7 @@ int32_t FFIAbilityContextTerminateSelf(int64_t id)
 //     AAFwk::StartOptions startOptions;
 //     if (cAtomicServiceOptions.hasValue) {
 //         AAFwk::WantParams wantParams =
-//             OHOS::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(cAtomicServiceOptions.parameters);
+//             Keels::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(cAtomicServiceOptions.parameters);
 //         want.SetParams(wantParams);
 //         if (cAtomicServiceOptions.flags != 0) {
 //             want.SetFlags(cAtomicServiceOptions.flags);
@@ -832,7 +832,7 @@ int32_t FFIAbilityContextTerminateSelf(int64_t id)
 //     }
 //     if (cOpenLinkOptions.hasValue) {
 //         AAFwk::WantParams wantParams =
-//             OHOS::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(cOpenLinkOptions.parameters);
+//             Keels::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(cOpenLinkOptions.parameters);
 //         want.SetParams(wantParams);
 //         bool appLinkingOnly = cOpenLinkOptions.appLinkingOnly;
 //         openLinkOptions.SetAppLinkingOnly(appLinkingOnly);
@@ -1101,4 +1101,4 @@ EXPORT void* FFIGetContext(int64_t id)
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

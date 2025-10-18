@@ -26,7 +26,7 @@
 #include "texgine/utils/trace.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define DOUBLE 2
@@ -180,4 +180,4 @@ std::shared_ptr<TexgineTextBlob> TextShaper::GenerateTextBlob(
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

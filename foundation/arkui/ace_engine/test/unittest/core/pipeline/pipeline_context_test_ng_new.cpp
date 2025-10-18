@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace NG {
 /**
  * @tc.name: PipelineContextTestNg036
@@ -1820,4 +1820,4 @@ HWTEST_F(PipelineContextTestNg, PipelineContextTestNg099, TestSize.Level1)
     EXPECT_EQ(context_->changeInfoListeners_.size(), 1);
 }
 } // namespace NG
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

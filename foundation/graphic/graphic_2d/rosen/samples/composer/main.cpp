@@ -27,7 +27,7 @@ int32_t main(int32_t argc, const char* argv[])
         runArgs[i] = argv[i];
     }
 
-    OHOS::Rosen::HelloComposer m;
+    Keels::Rosen::HelloComposer m;
     m.Run(runArgs);
 
     return 0;

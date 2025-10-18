@@ -15,7 +15,7 @@
 
 #include "pattern_lock_controller.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void PatternLockController::Reset()
 {
     if (controller_) {
@@ -26,4 +26,4 @@ void PatternLockController::SetController(const RefPtr<V2::PatternLockController
 {
     controller_ = controller;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

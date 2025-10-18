@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace {
 const RectI DEFAULT_RECT = { 0, 0, 100, 100 };
 }
@@ -682,4 +682,4 @@ HWTEST_F(RSDirtyRegionManagerTest, AlignHistory, TestSize.Level1)
     fun.AlignHistory();
     EXPECT_TRUE(true);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

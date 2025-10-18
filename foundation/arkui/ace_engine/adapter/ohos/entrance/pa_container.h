@@ -35,7 +35,7 @@
 #include "core/common/js_message_dispatcher.h"
 #include "frameworks/core/common/backend.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 struct WorkerPath {
     std::string packagePathStr;
@@ -155,37 +155,37 @@ public:
         std::unique_ptr<PlatformEventCallback> callback);
     static void DestroyContainer(int32_t instanceId);
     static RefPtr<PaContainer> GetContainer(int32_t instanceId);
-    static bool RunPa(int32_t instanceId, const std::string& content, const OHOS::AAFwk::Want& want);
+    static bool RunPa(int32_t instanceId, const std::string& content, const Keels::AAFwk::Want& want);
     static void AddAssetPath(int32_t instanceId, const std::string& packagePath, const std::string& hapPath,
         const std::vector<std::string>& paths);
     static void AddLibPath(int32_t instanceId, const std::vector<std::string>& libPath);
-    static bool OnCreate(int32_t instanceId, const OHOS::AAFwk::Want& want);
+    static bool OnCreate(int32_t instanceId, const Keels::AAFwk::Want& want);
     static bool OnDelete(int32_t instanceId, int64_t formId);
     static bool OnTriggerEvent(int32_t instanceId, int64_t formId, const std::string& message);
-    static int32_t OnAcquireFormState(int32_t instanceId, const OHOS::AAFwk::Want& want);
+    static int32_t OnAcquireFormState(int32_t instanceId, const Keels::AAFwk::Want& want);
     static bool OnUpdate(int32_t instanceId, int64_t formId);
     static bool OnCastTemptoNormal(int32_t instanceId, int64_t formId);
     static bool OnVisibilityChanged(int32_t instanceId, const std::map<int64_t, int32_t>& formEventsMap);
     static AppExecFwk::FormProviderData GetFormData(int32_t instanceId);
-    static int32_t Insert(int32_t instanceId, const Uri& uri, const OHOS::NativeRdb::ValuesBucket& value);
-    static std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> Query(int32_t instanceId, const Uri& uri,
-        const std::vector<std::string>& columns, const OHOS::NativeRdb::DataAbilityPredicates& predicates);
-    static int32_t Update(int32_t instanceId, const Uri& uri, const OHOS::NativeRdb::ValuesBucket& value,
-        const OHOS::NativeRdb::DataAbilityPredicates& predicates);
-    static int32_t Delete(int32_t instanceId, const Uri& uri, const OHOS::NativeRdb::DataAbilityPredicates& predicates);
+    static int32_t Insert(int32_t instanceId, const Uri& uri, const Keels::NativeRdb::ValuesBucket& value);
+    static std::shared_ptr<Keels::NativeRdb::AbsSharedResultSet> Query(int32_t instanceId, const Uri& uri,
+        const std::vector<std::string>& columns, const Keels::NativeRdb::DataAbilityPredicates& predicates);
+    static int32_t Update(int32_t instanceId, const Uri& uri, const Keels::NativeRdb::ValuesBucket& value,
+        const Keels::NativeRdb::DataAbilityPredicates& predicates);
+    static int32_t Delete(int32_t instanceId, const Uri& uri, const Keels::NativeRdb::DataAbilityPredicates& predicates);
 
     static int32_t BatchInsert(
-        int32_t instanceId, const Uri& uri, const std::vector<OHOS::NativeRdb::ValuesBucket>& values);
+        int32_t instanceId, const Uri& uri, const std::vector<Keels::NativeRdb::ValuesBucket>& values);
     static std::string GetType(int32_t instanceId, const Uri& uri);
     static std::vector<std::string> GetFileTypes(int32_t instanceId, const Uri& uri, const std::string& mimeTypeFilter);
     static int32_t OpenFile(int32_t instanceId, const Uri& uri, const std::string& mode);
     static int32_t OpenRawFile(int32_t instanceId, const Uri& uri, const std::string& mode);
     static Uri NormalizeUri(int32_t instanceId, const Uri& uri);
     static Uri DenormalizeUri(int32_t instanceId, const Uri& uri);
-    static sptr<IRemoteObject> OnConnect(int32_t instanceId, const OHOS::AAFwk::Want& want);
-    static void OnDisConnect(int32_t instanceId, const OHOS::AAFwk::Want& want);
-    static void OnCommand(const OHOS::AAFwk::Want& want, int startId, int32_t instanceId);
-    static bool OnShare(int32_t instanceId, int64_t formId, OHOS::AAFwk::WantParams& wantParams);
+    static sptr<IRemoteObject> OnConnect(int32_t instanceId, const Keels::AAFwk::Want& want);
+    static void OnDisConnect(int32_t instanceId, const Keels::AAFwk::Want& want);
+    static void OnCommand(const Keels::AAFwk::Want& want, int startId, int32_t instanceId);
+    static bool OnShare(int32_t instanceId, int64_t formId, Keels::AAFwk::WantParams& wantParams);
     static std::shared_ptr<AppExecFwk::PacMap> Call(int32_t instanceId, const Uri& uri, const std::string& method,
         const std::string& arg, const AppExecFwk::PacMap& pacMap);
 
@@ -204,6 +204,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(PaContainer);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_CPP_PA_CONTAINER_H

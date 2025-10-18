@@ -15,7 +15,7 @@
 
 #include "base/log/frame_report.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 FrameReport& FrameReport::GetInstance()
 {
@@ -137,4 +137,4 @@ void FrameReport::DisableSelfRender()
     disableSelfRenderFunc_ = nullptr;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

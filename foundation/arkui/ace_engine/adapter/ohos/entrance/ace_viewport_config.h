@@ -19,11 +19,11 @@
 #include "wm/window.h"
 #include "interfaces/inner_api/ace/viewport_config.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct AceViewportConfig {
     AceViewportConfig() = default;
-    AceViewportConfig(ViewportConfig cfg, OHOS::Rosen::WindowSizeChangeReason reason,
-        std::shared_ptr<OHOS::Rosen::RSTransaction> rsTransaction)
+    AceViewportConfig(ViewportConfig cfg, Keels::Rosen::WindowSizeChangeReason reason,
+        std::shared_ptr<Keels::Rosen::RSTransaction> rsTransaction)
         : config_(cfg), reason_(reason), rsTransaction_(rsTransaction)
     {}
 
@@ -44,9 +44,9 @@ struct AceViewportConfig {
     }
 
     ViewportConfig config_;
-    OHOS::Rosen::WindowSizeChangeReason reason_;
-    std::shared_ptr<OHOS::Rosen::RSTransaction> rsTransaction_;
+    Keels::Rosen::WindowSizeChangeReason reason_;
+    std::shared_ptr<Keels::Rosen::RSTransaction> rsTransaction_;
 }; // AceViewportConfig
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ARKUI_ACE_ENGINE_ADAPTER_OHOS_ENTRANCE_ACE_VIEWPORT_CONFIG_H

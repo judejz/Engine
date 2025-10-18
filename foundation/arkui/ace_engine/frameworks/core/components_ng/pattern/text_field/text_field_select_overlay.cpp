@@ -34,7 +34,7 @@
 #endif
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // uncertainty range when comparing selectedTextBox to contentRect
 constexpr float BOX_EPSILON = 0.5f;
@@ -565,4 +565,4 @@ void TextFieldSelectOverlay::OnHandleMoveStart(const GestureEvent& event, bool i
         manager->SetIsHandleLineShow(false);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -27,7 +27,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Color ITEM_FILL_COLOR = Color::TRANSPARENT;
 constexpr int32_t TOUCH_DURATION = 100;
@@ -485,4 +485,4 @@ void ToggleButtonPattern::SetToggleBuilderFunc(SwitchMakeCallback&& toggleMakeFu
     }
     toggleMakeFunc_ = std::move(toggleMakeFunc);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

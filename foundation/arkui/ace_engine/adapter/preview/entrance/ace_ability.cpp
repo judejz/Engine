@@ -38,7 +38,7 @@
 #include "frameworks/bridge/common/utils/utils.h"
 #include "frameworks/core/common/ace_engine.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 
 constexpr char ASSET_PATH_SHARE[] = "share";
@@ -72,7 +72,7 @@ std::string GetCustomAssetPath(std::string assetPath)
         return std::string();
     }
     std::string customAssetPath;
-    if (OHOS::Ace::Framework::EndWith(assetPath, DELIMITER)) {
+    if (Keels::Ace::Framework::EndWith(assetPath, DELIMITER)) {
         assetPath = assetPath.substr(0, assetPath.size() - 1);
     }
     customAssetPath = assetPath.substr(0, assetPath.find_last_of(DELIMITER) + 1);
@@ -104,7 +104,7 @@ inline void DumpAceRunArgs(const AceRunArgs& runArgs)
 
 } // namespace
 
-NG::SafeAreaInsets ConvertAvoidArea(const OHOS::Rosen::AvoidArea& avoidArea)
+NG::SafeAreaInsets ConvertAvoidArea(const Keels::Rosen::AvoidArea& avoidArea)
 {
     return NG::SafeAreaInsets({ avoidArea.leftRect_.posX_, avoidArea.leftRect_.posX_ + avoidArea.leftRect_.width_ },
         { avoidArea.topRect_.posY_, avoidArea.topRect_.posY_ + avoidArea.topRect_.height_ },
@@ -112,7 +112,7 @@ NG::SafeAreaInsets ConvertAvoidArea(const OHOS::Rosen::AvoidArea& avoidArea)
         { avoidArea.bottomRect_.posY_, avoidArea.bottomRect_.posY_ + avoidArea.bottomRect_.height_ });
 }
 
-NG::SafeAreaInsets GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType type, sptr<OHOS::Rosen::Window> rsWindow)
+NG::SafeAreaInsets GetViewSafeAreaByType(Keels::Rosen::AvoidAreaType type, sptr<Keels::Rosen::Window> rsWindow)
 {
     CHECK_NULL_RETURN(rsWindow, {});
     Rosen::AvoidArea avoidArea;
@@ -126,7 +126,7 @@ NG::SafeAreaInsets GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType type, sptr<O
     return {};
 }
 
-class IIgnoreViewSafeAreaListenerPreview : public OHOS::Rosen::IIgnoreViewSafeAreaListener {
+class IIgnoreViewSafeAreaListenerPreview : public Keels::Rosen::IIgnoreViewSafeAreaListener {
 public:
     explicit IIgnoreViewSafeAreaListenerPreview(int32_t instanceId) : instanceId_(instanceId) {}
     ~IIgnoreViewSafeAreaListenerPreview() = default;
@@ -150,12 +150,12 @@ private:
     int32_t instanceId_ = -1;
 };
 
-class AvoidAreaChangedListenerPreview : public OHOS::Rosen::IAvoidAreaChangedListener {
+class AvoidAreaChangedListenerPreview : public Keels::Rosen::IAvoidAreaChangedListener {
 public:
     explicit AvoidAreaChangedListenerPreview(int32_t instanceId) : instanceId_(instanceId) {}
     ~AvoidAreaChangedListenerPreview() = default;
 
-    void OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea avoidArea, OHOS::Rosen::AvoidAreaType type)
+    void OnAvoidAreaChanged(const Keels::Rosen::AvoidArea avoidArea, Keels::Rosen::AvoidAreaType type)
     {
         LOGD("Avoid area changed, type:%{public}d, topRect: avoidArea:x:%{public}d, y:%{public}d, "
              "width:%{public}d, height:%{public}d; bottomRect: avoidArea:x:%{public}d, y:%{public}d, "
@@ -286,7 +286,7 @@ void AceAbility::InitEnv()
     std::vector<std::string> paths;
     paths.push_back(runArgs_.assetPath);
     std::string appResourcesPath(runArgs_.appResourcesPath);
-    if (!OHOS::Ace::Framework::EndWith(appResourcesPath, DELIMITER)) {
+    if (!Keels::Ace::Framework::EndWith(appResourcesPath, DELIMITER)) {
         appResourcesPath.append(DELIMITER);
     }
     if (runArgs_.projectModel == ProjectModel::STAGE) {
@@ -325,10 +325,10 @@ void AceAbility::InitEnv()
     window->RegisterAvoidAreaChangeListener(avoidAreaChangedListener_);
     ignoreViewSafeAreaListener_ = new IIgnoreViewSafeAreaListenerPreview(ACE_INSTANCE_ID);
     window->RegisterIgnoreViewSafeAreaListener(ignoreViewSafeAreaListener_);
-    UIEnvCallback callback = [window, id = ACE_INSTANCE_ID](const OHOS::Ace::RefPtr<PipelineContext>& context) mutable {
+    UIEnvCallback callback = [window, id = ACE_INSTANCE_ID](const Keels::Ace::RefPtr<PipelineContext>& context) mutable {
         CHECK_NULL_VOID(context);
         CHECK_NULL_VOID(window);
-        auto director = OHOS::Rosen::RSUIDirector::Create();
+        auto director = Keels::Rosen::RSUIDirector::Create();
         CHECK_NULL_VOID(director);
         director->SetRSSurfaceNode(window->GetSurfaceNode());
         auto container = AceContainer::GetContainerInstance(id);
@@ -370,7 +370,7 @@ void AceAbility::InitEnv()
     }
     pipelineContext->UpdateNavSafeArea(GetViewSafeAreaByType(Rosen::AvoidAreaType::TYPE_NAVIGATION_INDICATOR, window));
     AceContainer::AddRouterChangeCallback(ACE_INSTANCE_ID, runArgs_.onRouterChange);
-    OHOS::Ace::Framework::InspectorClient::GetInstance().RegisterFastPreviewErrorCallback(runArgs_.onError);
+    Keels::Ace::Framework::InspectorClient::GetInstance().RegisterFastPreviewErrorCallback(runArgs_.onError);
     // Should make it possible to update surface changes by using viewWidth and viewHeight.
     view->NotifySurfaceChanged(runArgs_.deviceWidth, runArgs_.deviceHeight);
     view->NotifyDensityChanged(runArgs_.deviceConfig.density);
@@ -455,7 +455,7 @@ void AceAbility::SetConfigChanges(const std::string& configChanges)
         return;
     }
     std::vector<std::string> configChangesSplitter;
-    OHOS::Ace::StringUtils::StringSplitter(configChanges, ',', configChangesSplitter);
+    Keels::Ace::StringUtils::StringSplitter(configChanges, ',', configChangesSplitter);
     for (const auto& singleConfig : configChangesSplitter) {
         if (singleConfig == "locale") {
             configChanges_.watchLocale = true;
@@ -567,7 +567,7 @@ std::string AceAbility::GetJSONTree()
     auto taskExecutor = container->GetTaskExecutor();
     CHECK_NULL_RETURN(taskExecutor, "");
     taskExecutor->PostSyncTask(
-        [&jsonTreeStr] { OHOS::Ace::Framework::InspectorClient::GetInstance().AssembleJSONTreeStr(jsonTreeStr); },
+        [&jsonTreeStr] { Keels::Ace::Framework::InspectorClient::GetInstance().AssembleJSONTreeStr(jsonTreeStr); },
         TaskExecutor::TaskType::UI, "ArkUIGetJsonTreeStr");
     LOGI("Inspector end");
     return jsonTreeStr;
@@ -582,7 +582,7 @@ std::string AceAbility::GetDefaultJSONTree()
     CHECK_NULL_RETURN(taskExecutor, "");
     taskExecutor->PostSyncTask(
         [&defaultJsonTreeStr] {
-            OHOS::Ace::Framework::InspectorClient::GetInstance().AssembleDefaultJSONTreeStr(defaultJsonTreeStr);
+            Keels::Ace::Framework::InspectorClient::GetInstance().AssembleDefaultJSONTreeStr(defaultJsonTreeStr);
         },
         TaskExecutor::TaskType::UI, "ArkUIGetDefaultJsonTreeStr");
     return defaultJsonTreeStr;
@@ -610,9 +610,9 @@ bool AceAbility::OperateComponent(const std::string& attrsJson)
     taskExecutor->PostTask(
         [attrsJson, instanceId = ACE_INSTANCE_ID] {
             ContainerScope scope(instanceId);
-            bool result = OHOS::Ace::Framework::InspectorClient::GetInstance().OperateComponent(attrsJson);
+            bool result = Keels::Ace::Framework::InspectorClient::GetInstance().OperateComponent(attrsJson);
             if (!result) {
-                OHOS::Ace::Framework::InspectorClient::GetInstance().CallFastPreviewErrorCallback(attrsJson);
+                Keels::Ace::Framework::InspectorClient::GetInstance().CallFastPreviewErrorCallback(attrsJson);
             }
         },
         TaskExecutor::TaskType::UI, "ArkUIOperateComponent");
@@ -620,14 +620,14 @@ bool AceAbility::OperateComponent(const std::string& attrsJson)
     return true;
 }
 
-void AceAbility::SetWindow(sptr<OHOS::Rosen::Window> rsWindow)
+void AceAbility::SetWindow(sptr<Keels::Rosen::Window> rsWindow)
 {
     rsWindow_ = rsWindow;
 }
 
-sptr<OHOS::Rosen::Window> AceAbility::GetWindow()
+sptr<Keels::Rosen::Window> AceAbility::GetWindow()
 {
     return rsWindow_;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

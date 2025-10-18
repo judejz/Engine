@@ -63,7 +63,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct TestProperty {
     std::optional<std::string> src;
     std::optional<double> progressRate;
@@ -1221,4 +1221,4 @@ HWTEST_F(VideoTestNg, VideoPatternPlayerTest001, TestSize.Level1)
     bool result = pattern->HasPlayer();
     EXPECT_TRUE(result);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

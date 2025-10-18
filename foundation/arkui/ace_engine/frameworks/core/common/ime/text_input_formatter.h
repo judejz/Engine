@@ -18,7 +18,7 @@
 
 #include <regex>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct TextEditingValue;
 
@@ -91,6 +91,6 @@ private:
     const uint32_t limit_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_TEXT_INPUT_FORMATTER_H

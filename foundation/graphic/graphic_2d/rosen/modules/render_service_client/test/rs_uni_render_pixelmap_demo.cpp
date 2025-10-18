@@ -29,8 +29,8 @@
 #include "ui/rs_surface_extractor.h"
 #include "ui/rs_ui_director.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 using namespace std;
 
 namespace {

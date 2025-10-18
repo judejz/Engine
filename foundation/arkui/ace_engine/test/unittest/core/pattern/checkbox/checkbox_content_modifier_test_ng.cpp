@@ -40,7 +40,7 @@ using namespace testing;
 using namespace testing::ext;
 using CheckboxBuilderFunc = std::optional<std::function<void()>>;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string NAME = "checkbox";
 const std::string GROUP_NAME = "checkboxGroup";
@@ -2550,4 +2550,4 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest050, TestSize
      */
     EXPECT_EQ(isSelected, true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

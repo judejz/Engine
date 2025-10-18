@@ -8,13 +8,13 @@
 
 `#include <rwlock.h>`
 
-Inherits from OHOS::NoCopyable
+Inherits from Keels::NoCopyable
 
 ## 涉及功能
 
 ### 接口说明
 
-### OHOS::RWLOCK
+### Keels::RWLOCK
 
 | 返回类型 | 名称                                                     |
 | -------- | -------------------------------------------------------- |
@@ -26,14 +26,14 @@ Inherits from OHOS::NoCopyable
 | void     | **LockWrite**()<br/>获取写锁                            |
 | void     | **UnLockWrite**()<br/>释放写锁                          |
 
-### OHOS::UniqueWriteGuard
+### Keels::UniqueWriteGuard
 
 | 返回类型 | 名称                                                      |
 | -------- | --------------------------------------------------------- |
 |          | **UniqueWriteGuard**(RWLockable &rwLockable)<br/>构造函数 |
 |          | **~UniqueWriteGuard**()<br/>析构函数                      |
 
-### OHOS::UniqueReadGuard
+### Keels::UniqueReadGuard
 
 | 返回类型 | 名称                                                     |
 | -------- | -------------------------------------------------------- |

@@ -22,7 +22,7 @@
 #include "xpower_event_jsvm.h"
 #endif
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 const std::vector<SeekMode> SEEK_MODE = { SeekMode::SEEK_PREVIOUS_SYNC, SeekMode::SEEK_NEXT_SYNC,
@@ -138,4 +138,4 @@ void JSVideoController::ExitFullscreen(const JSCallbackInfo& args)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

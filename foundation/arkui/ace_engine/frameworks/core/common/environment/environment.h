@@ -20,7 +20,7 @@
 #include "base/thread/task_executor.h"
 #include "core/common/ace_application_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class Environment : public AceType {
     DECLARE_ACE_TYPE(Environment, AceType);
@@ -35,6 +35,6 @@ protected:
     RefPtr<TaskExecutor> taskExecutor_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ENVIRONMENT_ENVIRONMENT_H

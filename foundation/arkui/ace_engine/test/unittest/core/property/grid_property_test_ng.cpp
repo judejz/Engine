@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 
@@ -328,4 +328,4 @@ HWTEST_F(GridPropertyTestNg, GetContainerPositionTest01, TestSize.Level1)
     auto result = gridProperty->GetContainerPosition();
     EXPECT_EQ(result, OffsetF());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

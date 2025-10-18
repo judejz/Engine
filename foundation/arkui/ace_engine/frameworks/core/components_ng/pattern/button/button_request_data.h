@@ -22,7 +22,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct CreateWithPara {
     std::optional<bool> parseSuccess;
     std::optional<std::string> label;
@@ -45,6 +45,6 @@ struct ButtonParameters {
     std::optional<std::vector<std::string>> fontFamily;
     std::optional<Ace::FontStyle> fontStyle;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BUTTON_BUTTON_REQUEST_DATA_H

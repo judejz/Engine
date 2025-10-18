@@ -67,7 +67,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr int32_t SHEET_INFO_IDX = -2;
@@ -1621,4 +1621,4 @@ void DialogPattern::InitHostWindowRect()
         hostWindowRect_ = RectF(rect.Left(), rect.Top(), rect.Width(), rect.Height());
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

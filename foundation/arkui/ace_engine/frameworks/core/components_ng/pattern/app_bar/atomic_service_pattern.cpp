@@ -25,7 +25,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t ATOMIC_SERVICE_MIN_SIZE = 2;
 constexpr int32_t FIRST_OVERLAY_INDEX = 1;
 
@@ -368,4 +368,4 @@ void AtomicServicePattern::UpdateIconLayout(RefPtr<AppBarTheme>& theme, RefPtr<F
     icon->MarkModifyDone();
     icon->MarkDirtyNode();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

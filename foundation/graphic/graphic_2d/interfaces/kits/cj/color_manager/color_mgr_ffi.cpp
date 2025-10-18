@@ -16,9 +16,9 @@
 #include "cj_color_manager.h"
 #include "color_mgr_ffi.h"
 
-using namespace OHOS::FFI;
+using namespace Keels::FFI;
 
-namespace OHOS {
+namespace Keels {
 namespace ColorManager {
 extern "C" {
 const int32_t OK = 0;
@@ -105,4 +105,4 @@ float CJ_ColorMgrGetGamma(int64_t id, int32_t* errCode)
 }
 }
 } // namespace ColorManager
-} // namespace OHOS
+} // namespace Keels

@@ -30,7 +30,7 @@
 #include "platform/common/rs_surface_ext.h"
 #include "platform/ios/cf_ref.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfacePlatformTextureIOS : public RSSurfaceExt {
 public:
@@ -62,11 +62,11 @@ private:
 
     CVPixelBufferRef* ref_;
     std::atomic<bool> bufferAvailable_ = false;
-    OHOS::CFRef<CVOpenGLESTextureCacheRef> cache_ref_;
-    OHOS::CFRef<CVOpenGLESTextureRef> texture_ref_;
-    OHOS::CFRef<CVPixelBufferRef> buffer_ref_;
+    Keels::CFRef<CVOpenGLESTextureCacheRef> cache_ref_;
+    Keels::CFRef<CVOpenGLESTextureRef> texture_ref_;
+    Keels::CFRef<CVPixelBufferRef> buffer_ref_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RS_SURFACE_PLATFORM_TEXTURE_IOS_H

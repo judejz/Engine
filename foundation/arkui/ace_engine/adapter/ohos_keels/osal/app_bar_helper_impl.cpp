@@ -17,11 +17,11 @@
 
 #include "core/components_ng/pattern/ui_extension/ui_extension_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::string AppBarHelper::QueryAppGalleryBundleName()
 {
     return "";
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

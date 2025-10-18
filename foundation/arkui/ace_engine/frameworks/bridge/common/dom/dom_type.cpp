@@ -15,7 +15,7 @@
 
 #include "frameworks/bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Use DOM_ROOT_NODE_ID_BASE plus page id as the root node id, to ensure it is unique,
 // if not, composedElementMap_ in PipelineContext would have problem when doing page
@@ -231,4 +231,4 @@ const char DOM_SVG_FE_K2[] = "k2";
 const char DOM_SVG_FE_K3[] = "k3";
 const char DOM_SVG_FE_K4[] = "k4";
 const char DOM_SVG_FE_OPERATOR_TYPE[] = "operator";
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

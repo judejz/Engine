@@ -18,11 +18,11 @@
 
 #include "core/components_ng/pattern/grid_container/grid_container_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT GridContainerModelNG : public GridContainerModel {
 public:
     void Create(const RefPtr<GridContainerInfo>& containerInfo) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

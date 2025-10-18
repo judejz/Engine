@@ -19,7 +19,7 @@
 #include <EGL/egl.h>
 #include "egl_wrapper_object.h"
 #include "egl_defs.h"
-namespace OHOS {
+namespace Keels {
 class EglWrapperDisplay;
 
 class EglWrapperContext : public EglWrapperObject {
@@ -47,5 +47,5 @@ private:
     EGLSurface draw_;
     EGLint version_;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_CONTEXT_H

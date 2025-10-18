@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/animation/simple_spring_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class BilateralSpringAdapter : public SimpleSpringAdapter {
     DECLARE_ACE_TYPE(BilateralSpringAdapter, SimpleSpringAdapter);
@@ -40,6 +40,6 @@ private:
     void MoveNode(const RefPtr<SpringNode>& srcNode, int32_t dstIndex);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_BILATERAL_SPRING_ADAPTER_H

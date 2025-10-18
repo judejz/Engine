@@ -21,7 +21,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 #include "frameworks/core/components_ng/pattern/text_field/text_field_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSTextEditableController final : public Referenced {
 public:
     JSTextEditableController() = default;
@@ -49,5 +49,5 @@ private:
     JSRef<JSObject> CreateRectangle(const Rect& info);
     ACE_DISALLOW_COPY_AND_MOVE(JSTextEditableController);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_TEXT_EDITABLE_CONTROLLER_H

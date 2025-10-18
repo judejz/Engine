@@ -18,10 +18,10 @@
 
 #include "core/components_ng/pattern/remote_window/remote_window_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT RemoteWindowModelNG : public OHOS::Ace::RemoteWindowModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT RemoteWindowModelNG : public Keels::Ace::RemoteWindowModel {
 public:
-    void Create(const std::shared_ptr<OHOS::Rosen::RSNode>& rsNode) override;
+    void Create(const std::shared_ptr<Keels::Rosen::RSNode>& rsNode) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_REMOTE_WINDOW_MODEL_NG_H

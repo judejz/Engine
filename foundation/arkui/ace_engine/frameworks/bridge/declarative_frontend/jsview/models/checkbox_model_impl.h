@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/checkbox/checkbox_model.h"
 
-namespace OHOS::Ace::Framework {
-class ACE_EXPORT CheckBoxModelImpl : public OHOS::Ace::CheckBoxModel {
+namespace Keels::Ace::Framework {
+class ACE_EXPORT CheckBoxModelImpl : public Keels::Ace::CheckBoxModel {
 public:
     void Create(const std::optional<std::string>& name, const std::optional<std::string>& groupName,
         const std::string& tagName) override;
@@ -32,5 +32,5 @@ public:
     void SetChangeEvent(std::function<void(bool)>&& changeEvent) override {};
     void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) override {};
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_CHECKBOX_MODEL_IMPL_H

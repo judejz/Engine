@@ -18,7 +18,7 @@
 
 #include "system_ability_status_change_stub.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class VSyncSystemAbilityListener : public SystemAbilityStatusChangeStub {
 public:
@@ -37,5 +37,5 @@ private:
     std::string tid_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

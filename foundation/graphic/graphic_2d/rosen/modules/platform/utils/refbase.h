@@ -45,7 +45,7 @@
 #define RS_EXPORT __attribute__((visibility("default")))
 #endif
 
-namespace OHOS {
+namespace Keels {
 /**
  * @ingroup SmartPointer
  * @brief A value indicates no strong references exist ever.
@@ -1488,7 +1488,7 @@ inline wptr<T>::~wptr()
     }
 }
 
-} // namespace OHOS
+} // namespace Keels
 
 #endif
 

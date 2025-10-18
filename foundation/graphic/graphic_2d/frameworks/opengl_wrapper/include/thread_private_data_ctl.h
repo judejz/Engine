@@ -20,7 +20,7 @@
 #include <EGL/egl.h>
 
 #include "hook.h"
-namespace OHOS {
+namespace Keels {
 struct ThreadPrivateData {
     ThreadPrivateData() : error(EGL_SUCCESS), ctx(nullptr), table(nullptr) {}
     EGLint error;
@@ -46,5 +46,5 @@ private:
     static pthread_key_t key_;
     static pthread_once_t onceCtl_;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_OPENGL_WRAPPER_THREAD_PRIVATE_DATA_H

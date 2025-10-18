@@ -23,7 +23,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SelectOverlayClient::InitSelectOverlay()
 {
     selectOverlayInfo_.menuCallback.onCopy = [weak = WeakClaim(this)]() {
@@ -312,4 +312,4 @@ RectF SelectOverlayClient::GetVisibleContentRect(WeakPtr<FrameNode> parent, Rect
     parentNode = parentNode->GetAncestorNodeOfFrame();
     return GetVisibleContentRect(parentNode, intersectRect);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

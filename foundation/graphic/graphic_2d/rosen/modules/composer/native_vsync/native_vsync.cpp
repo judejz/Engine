@@ -18,11 +18,11 @@
 #include "vsync_log.h"
 #include "native_vsync.h"
 
-using namespace OHOS;
+using namespace Keels;
 
 namespace {
 struct NativeVSync {
-    std::shared_ptr<OHOS::Rosen::VSyncReceiver> receiver_;
+    std::shared_ptr<Keels::Rosen::VSyncReceiver> receiver_;
 };
 } // namespace
 static NativeVSync* OH_NativeVSync_OHNativeVSyncToNativeVSync(OH_NativeVSync* ohNativeVSync)
@@ -42,8 +42,8 @@ OH_NativeVSync* OH_NativeVSync_Create(const char* name, unsigned int length)
         return nullptr;
     }
     std::string vsyncName(name, length);
-    auto& rsClient = OHOS::Rosen::RSInterfaces::GetInstance();
-    std::shared_ptr<OHOS::Rosen::VSyncReceiver> receiver = rsClient.CreateVSyncReceiver(vsyncName);
+    auto& rsClient = Keels::Rosen::RSInterfaces::GetInstance();
+    std::shared_ptr<Keels::Rosen::VSyncReceiver> receiver = rsClient.CreateVSyncReceiver(vsyncName);
     if (receiver == nullptr) {
         VLOGE("Create VSyncReceiver failed");
         return nullptr;
@@ -75,7 +75,7 @@ int OH_NativeVSync_RequestFrame(OH_NativeVSync* ohNativeVSync, OH_NativeVSync_Fr
         VLOGE("parameter is nullptr, please check");
         return VSYNC_ERROR_INVALID_ARGUMENTS;
     }
-    OHOS::Rosen::VSyncReceiver::FrameCallback frameCallback = {
+    Keels::Rosen::VSyncReceiver::FrameCallback frameCallback = {
         .userData_ = data,
         .callback_ = callback,
     };
@@ -90,7 +90,7 @@ int OH_NativeVSync_RequestFrameWithMultiCallback(
         VLOGE("parameter is nullptr, please check");
         return VSYNC_ERROR_INVALID_ARGUMENTS;
     }
-    OHOS::Rosen::VSyncReceiver::FrameCallback frameCallback = {
+    Keels::Rosen::VSyncReceiver::FrameCallback frameCallback = {
         .userData_ = data,
         .callback_ = callback,
     };

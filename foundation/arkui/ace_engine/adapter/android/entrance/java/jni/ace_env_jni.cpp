@@ -21,7 +21,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 bool AceEnvJni::SetThreadInfo(int32_t threadId)
 {
     if (threadId < 0) {
@@ -55,4 +55,4 @@ bool AceEnvJni::SetThreadInfo(int32_t threadId)
     }
     return ret;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

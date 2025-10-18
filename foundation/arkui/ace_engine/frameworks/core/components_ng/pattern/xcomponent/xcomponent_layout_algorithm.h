@@ -21,7 +21,7 @@
 #include "core/components_ng/layout/box_layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PipelineContext;
 
 class ACE_EXPORT XComponentLayoutAlgorithm : public BoxLayoutAlgorithm {
@@ -42,6 +42,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(XComponentLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_XCOMPONENT_XCOMPONENT_LAYOUT_ALGORITHM_H

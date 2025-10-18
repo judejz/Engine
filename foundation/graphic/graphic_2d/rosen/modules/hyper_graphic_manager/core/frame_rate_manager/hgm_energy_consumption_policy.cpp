@@ -25,7 +25,7 @@
 #include "common/rs_common_def.h"
 #include "common/rs_common_hook.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 static const std::string IS_ANIMATION_ENERGY_ASSURANCE_ENABLE = "animation_energy_assurance_enable";
 static const std::string ANIMATION_IDLE_FPS = "animation_idle_fps";
 static const std::string ANIMATION_IDLE_DURATION = "animation_idle_duration";
@@ -182,4 +182,4 @@ void HgmEnergyConsumptionPolicy::SetEnergyConsumptionRateRange(FrameRateRange& r
     rsRange.min_ = std::min(rsRange.min_, idleFps);
     rsRange.preferred_ = std::min(rsRange.preferred_, idleFps);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

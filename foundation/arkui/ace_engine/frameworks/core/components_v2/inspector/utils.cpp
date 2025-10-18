@@ -15,7 +15,7 @@
 
 #include "core/components_v2/inspector/utils.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 
 std::string GetTextStyleInJson(const TextStyle& textStyle)
 {
@@ -50,4 +50,4 @@ std::string GetTextStyleInJson(const TextStyle& textStyle)
     return jsonValue->ToString();
 }
 
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2

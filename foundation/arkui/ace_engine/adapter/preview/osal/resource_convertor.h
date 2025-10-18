@@ -22,7 +22,7 @@
 #include "base/utils/resource_configuration.h"
 #include "core/common/ace_application_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr double DPI_BASE = 160.0;
 
@@ -36,6 +36,6 @@ DeviceType ConvertDeviceTypeToAce(Global::Resource::DeviceType type);
 DeviceOrientation ConvertDirectionToAce(Global::Resource::Direction orientation);
 double ConvertDensityToAce(Global::Resource::ScreenDensity density);
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_OSAL_RESOURCE_CONVERTOR_H

@@ -19,7 +19,7 @@
 #include "core/components_ng/layout/layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT BadgeLayoutAlgorithm : public LayoutAlgorithm {
     DECLARE_ACE_TYPE(BadgeLayoutAlgorithm, LayoutAlgorithm);
@@ -59,6 +59,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(BadgeLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_BADGE_BADGE_LAYOUT_ALGORITHM_H

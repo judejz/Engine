@@ -21,7 +21,7 @@
 #include "core/components_ng/property/calc_length.h"
 #include "core/components_ng/property/measure_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const decltype(WaterFlowLayoutInfo::items_) ITEM_MAP_1 = {
     {
         // segment 0
@@ -254,6 +254,6 @@ const std::vector<WaterFlowSections::Section> SECTION_11 = {
         .rowsGap = 2.0_px,
         .margin = MARGIN_3 },
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_PATTERN_WATER_FLOW_ITEM_MAPS_H

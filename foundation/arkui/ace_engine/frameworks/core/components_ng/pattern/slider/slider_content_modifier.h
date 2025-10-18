@@ -26,7 +26,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class SliderStatus : uint32_t {
     DEFAULT,
     CLICK,
@@ -365,5 +365,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(SliderContentModifier);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SLIDER_SLIDER_CONTENT_MODIFIER_H

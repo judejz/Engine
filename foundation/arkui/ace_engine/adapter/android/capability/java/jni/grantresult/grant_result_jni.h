@@ -20,7 +20,7 @@
 
 #include "jni.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class GrantResultJni {
 public:
     GrantResultJni() = delete;
@@ -29,5 +29,5 @@ public:
     static bool Register(std::shared_ptr<JNIEnv> env);
     static void OnRequestPremissionCallback(JNIEnv* env, jobject obj, jobjectArray stringArray, jintArray intArray);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_CAPABILITY_JAVA_JNI_GRANT_RESULT_JNI_H

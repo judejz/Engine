@@ -30,7 +30,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<LazyForEachNode> LazyForEachNode::GetOrCreateLazyForEachNode(
     int32_t nodeId, const RefPtr<LazyForEachBuilder>& forEachBuilder)
@@ -613,4 +613,4 @@ void LazyForEachNode::ParseOperations(const std::list<V2::Operation>& dataOperat
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

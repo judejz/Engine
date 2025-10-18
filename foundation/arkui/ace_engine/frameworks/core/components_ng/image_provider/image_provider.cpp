@@ -45,7 +45,7 @@
 #include "core/image/sk_image_cache.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void ImageProvider::CacheImageObject(const RefPtr<ImageObject>& obj)
 {
@@ -361,4 +361,4 @@ void ImageProvider::MakeCanvasImageHelper(const RefPtr<ImageObject>& obj, const 
         FailCallback(key, "Failed to decode image");
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

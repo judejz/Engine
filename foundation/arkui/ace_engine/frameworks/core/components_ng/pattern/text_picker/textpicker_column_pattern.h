@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/text_picker/textpicker_paint_method.h"
 #include "core/components_ng/pattern/text_picker/toss_animation_controller.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using EventCallback = std::function<void(bool)>;
 using ColumnChangeCallback = std::function<void(const RefPtr<FrameNode>&, bool, uint32_t, bool)>;
 
@@ -496,6 +496,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(TextPickerColumnPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_PICKER_TEXT_PICKER_COLUMN_PATTERN_H

@@ -21,7 +21,7 @@
 #include "core/components/swiper/swiper_indicator_theme.h"
 #include "core/components_ng/base/modifier.h"
 #include "core/components_ng/pattern/swiper_indicator/dot_indicator/dot_indicator_modifier.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float ONE_IN_TWO = 0.5f;
 constexpr float THREE_QUARTERS = 0.75f;
 class OverlengthDotIndicatorModifier : public DotIndicatorModifier {
@@ -245,6 +245,6 @@ private:
     bool isHorizontalAndRTL_ = false;
     ACE_DISALLOW_COPY_AND_MOVE(OverlengthDotIndicatorModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SWIPER_OVER_INDICATOR_SWIPER_INDICATOR_MODIFIER_H

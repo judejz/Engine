@@ -30,14 +30,14 @@
 
 struct hb_blob_t;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define DECLARE_CLASS_RMU(type) void type::ReportMemoryUsage(const std::string& member, bool needThis) const
 
 #define DECLARE_RMU(type) void ReportMemoryUsage(const std::string& member, type const& that, bool needThis)
 
-#define MEMORY_USAGE_REPORT(member) OHOS::Rosen::TextEngine::ReportMemoryUsage(#member, currentVal.member, false)
+#define MEMORY_USAGE_REPORT(member) Keels::Rosen::TextEngine::ReportMemoryUsage(#member, currentVal.member, false)
 
 #define MEMORY_USAGE_SCOPE(classname, var)                     \
     MemoryUsageScope s(std::string(classname) + " " + member); \
@@ -182,6 +182,6 @@ void ReportMemoryUsage(const std::string& member, const std::map<K, V>& that, bo
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_UTILS_MEMORY_REPORTER_H

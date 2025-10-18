@@ -19,7 +19,7 @@
 #include <cinttypes>
 #include <image_type.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 struct I420Info {
     uint32_t width;
@@ -132,6 +132,6 @@ public:
         [[maybe_unused]] ColorSpace colorSpace);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_COMMON_INCLUDE_IMAGE_FORMAT_CONVERT_EXT_UTILS_H

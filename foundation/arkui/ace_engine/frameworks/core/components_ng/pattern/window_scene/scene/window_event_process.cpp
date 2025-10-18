@@ -18,7 +18,7 @@
 #include "frameworks/core/event/ace_events.h"
 #include "pointer_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 WindowEventProcess::WindowEventProcess() {}
 
 WindowEventProcess::~WindowEventProcess() {}
@@ -145,4 +145,4 @@ void WindowEventProcess::DispatchPointerEvent(
     CHECK_NULL_VOID(pointerEvent);
     session->TransferPointerEvent(pointerEvent);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

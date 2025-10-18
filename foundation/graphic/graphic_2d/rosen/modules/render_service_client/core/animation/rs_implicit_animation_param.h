@@ -24,7 +24,7 @@
 #include "animation/rs_animation_timing_protocol.h"
 #include "modifier/rs_property.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class ImplicitAnimationParamType {
     INVALID,
@@ -172,6 +172,6 @@ private:
     const std::shared_ptr<const RSTransitionEffect> effect_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_IMPLICIT_ANIMATION_PARAM_H

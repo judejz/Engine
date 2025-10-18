@@ -25,7 +25,7 @@
 #include <thread>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 class EventReactor;
 /**
@@ -147,6 +147,6 @@ private:
 };
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels
 #endif
 

@@ -21,7 +21,7 @@
 #include "font_collection.h"
 #include "measurer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class MockMeasurer : public Measurer {
@@ -32,6 +32,6 @@ public:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEST_TEXGINE_UNITTEST_MOCK_MOCK_MEASURER_H

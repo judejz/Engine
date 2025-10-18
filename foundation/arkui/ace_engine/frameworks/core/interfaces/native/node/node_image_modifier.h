@@ -18,7 +18,7 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUIImageModifier* GetImageModifier();
 const CJUIImageModifier* GetCJUIImageModifier();
 void SetImageOnComplete(ArkUINodeHandle node, void* extraParam);
@@ -30,5 +30,5 @@ void ResetImageOnComplete(ArkUINodeHandle node);
 void ResetImageOnError(ArkUINodeHandle node);
 void ResetImageOnSvgPlayFinish(ArkUINodeHandle node);
 void ResetImageOnDownloadProgress(ArkUINodeHandle node);
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 #endif

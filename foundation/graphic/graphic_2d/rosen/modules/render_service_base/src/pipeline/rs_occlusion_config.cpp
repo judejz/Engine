@@ -14,7 +14,7 @@
  */
 #include "pipeline/rs_occlusion_config.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSOcclusionConfig& RSOcclusionConfig::GetInstance()
 {
@@ -47,4 +47,4 @@ bool RSOcclusionConfig::IsDividerBar(std::string win)
     return win.find(dividerBar_) != std::string::npos;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

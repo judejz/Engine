@@ -6,13 +6,13 @@ Parcel对象是一个数据容器，其提供一个内存空间以供数据写�
 
 ## 涉及功能
 
-### OHOS::Parcel
+### Keels::Parcel
 数据/消息的容器类。
 
 #### 具体描述
 
 ```cpp
-class OHOS::Parcel;
+class Keels::Parcel;
 ```
 
 包含用于写入以及读出多种类型的数据，包括基本类型、Parcelable对象等。 
@@ -153,21 +153,21 @@ class OHOS::Parcel;
 | bool | **EnsureObjectsCapacity**()<br>确保当前写入对象数量小于对象容量。  |
 | bool | **WriteObjectOffset**(binder_size_t offset)<br>记录待写入对象的具体位置，该位置表示为相对于数据区域起始处的偏移量。  |
 
-### OHOS::Parcelable
+### Keels::Parcelable
 
 定义了实例可被写入至某一Parcel的类接口。 
 
 #### 具体描述
 
 ```cpp
-class OHOS::Parcelable;
+class Keels::Parcelable;
 ```
 
 **提示**: 如果当前对象为remote，其地址将被用于在内核中进行数据传输。 
 
 `#include <parcel.h>`
 
-继承自 OHOS::RefBase
+继承自 Keels::RefBase
 
 #### Public Types
 

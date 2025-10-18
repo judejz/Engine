@@ -50,7 +50,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr int32_t DEFAULT_MIN_CHILDREN_SIZE = 3;
@@ -1409,4 +1409,4 @@ void SideBarContainerPattern::SetAccessibilityEvent()
     // use TEXT_CHANGE event to report information update
     controlButton->OnAccessibilityEvent(AccessibilityEventType::TEXT_CHANGE, "", "");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

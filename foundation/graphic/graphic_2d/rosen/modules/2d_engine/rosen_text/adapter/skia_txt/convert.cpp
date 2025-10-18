@@ -17,16 +17,16 @@
 
 #include "txt/paint_record.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTxt {
 const std::string WGHT_AXIS = "wght";
 constexpr float FONT_WEIGHT_MULTIPLE = 100.0;
 
-std::shared_ptr<OHOS::Rosen::AdapterTxt::FontCollection> Convert(
-    const std::shared_ptr<OHOS::Rosen::FontCollection>& fontCollection)
+std::shared_ptr<Keels::Rosen::AdapterTxt::FontCollection> Convert(
+    const std::shared_ptr<Keels::Rosen::FontCollection>& fontCollection)
 {
-    return std::static_pointer_cast<OHOS::Rosen::AdapterTxt::FontCollection>(fontCollection);
+    return std::static_pointer_cast<Keels::Rosen::AdapterTxt::FontCollection>(fontCollection);
 }
 
 IndexAndAffinity Convert(const SPText::PositionWithAffinity& pos)
@@ -273,4 +273,4 @@ TextStyle Convert(const SPText::TextStyle& style)
 }
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

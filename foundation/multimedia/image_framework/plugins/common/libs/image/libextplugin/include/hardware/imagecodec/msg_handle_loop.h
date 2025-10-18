@@ -24,7 +24,7 @@
 #include <list>
 #include "param_bundle.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using MsgType = int32_t;
 using MsgId = uint64_t;
 struct MsgInfo {
@@ -62,5 +62,5 @@ private:
     std::map<MsgId, ParamSP> m_replies;
     std::condition_variable m_replyCond;
 };
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin
 #endif // IMAGE_CODEC_MSGQUEUETHREAD_H

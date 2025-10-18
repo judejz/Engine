@@ -25,7 +25,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 class UtilsDirectoryTest : public testing::Test {
 public :
@@ -583,4 +583,4 @@ HWTEST_F(UtilsDirectoryTest, testPathToRealPath006, TestSize.Level0)
     EXPECT_EQ(ret, false);
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

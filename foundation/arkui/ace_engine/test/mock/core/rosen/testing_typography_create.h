@@ -24,7 +24,7 @@
 #include "testing_typography_properties.h"
 #include "testing_typography_style.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingTypographyCreate {
 public:
     TestingTypographyCreate() = default;
@@ -66,5 +66,5 @@ public:
         return std::make_unique<TestingTypography>();
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_TYPOGRAPHY_CREATE_H

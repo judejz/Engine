@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/custom_frame_node/custom_frame_node_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT CustomFrameNode : public FrameNode {
     DECLARE_ACE_TYPE(CustomFrameNode, FrameNode);
@@ -45,5 +45,5 @@ public:
     }
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CUSTOM_FRAME_NODE_CUSTOM_FRAME_NODE_H

@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/menu/menu_view.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<SelectModel> SelectModel::instance_ = nullptr;
 std::mutex SelectModel::mutex_;
 
@@ -39,9 +39,9 @@ SelectModel* SelectModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 void SetSelectDefaultSize(const RefPtr<FrameNode>& select)
 {
@@ -808,4 +808,4 @@ void SelectModelNG::BackgroundColor(const Color& color)
     ViewAbstract::SetBackgroundColor(color);
     ACE_UPDATE_PAINT_PROPERTY(SelectPaintProperty, BackgroundColorSetByUser, true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

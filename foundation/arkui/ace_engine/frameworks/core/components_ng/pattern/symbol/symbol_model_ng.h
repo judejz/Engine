@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/symbol/symbol_effect_options.h"
 #include "core/components_ng/pattern/symbol/symbol_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT SymbolModelNG : public SymbolModel {
 public:
     void Create(const std::uint32_t& unicode) override;
@@ -40,6 +40,6 @@ public:
     static void InitialSymbol(FrameNode* frameNode, const std::uint32_t& unicode);
     static void SetSymbolEffectOptions(FrameNode* frameNode, NG::SymbolEffectOptions& symbolEffectOptions);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SYMBOL_SYMBOL_MODEL_NG_H

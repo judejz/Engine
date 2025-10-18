@@ -19,7 +19,7 @@
 #include "platform/common/rs_log.h"
 #include "effect/color_matrix.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSLightUpEffectFilter::RSLightUpEffectFilter(float lightUpDegree)
     : RSDrawingFilterOriginal(RSLightUpEffectFilter::CreateLightUpEffectFilter(lightUpDegree)),
@@ -143,4 +143,4 @@ bool RSLightUpEffectFilter::IsEqualZero() const
     return ROSEN_EQ(lightUpDegree_, 0.0f);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

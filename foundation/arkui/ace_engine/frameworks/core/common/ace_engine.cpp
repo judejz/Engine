@@ -27,7 +27,7 @@
 #include "core/common/plugin_manager.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 #ifdef OHOS_STANDARD_SYSTEM
@@ -270,4 +270,4 @@ void AceEngine::ForceFullGC() const
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

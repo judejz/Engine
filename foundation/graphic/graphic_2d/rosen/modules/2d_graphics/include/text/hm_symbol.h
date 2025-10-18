@@ -23,7 +23,7 @@
 
 #include "draw/path.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 typedef unsigned U8CPU;
@@ -146,5 +146,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

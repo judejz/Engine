@@ -18,7 +18,7 @@
 
 #include "core/event/ace_event_handler.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT CJViewStackProcessor {
 public:
@@ -28,5 +28,5 @@ public:
     static void ImplicitPopBeforeContinue();
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_VIEW_STACK_PROCESSOR_H

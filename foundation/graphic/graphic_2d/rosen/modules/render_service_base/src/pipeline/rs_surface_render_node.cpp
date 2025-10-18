@@ -41,7 +41,7 @@
 #include "metadata_helper.h"
 #include <v1_0/cm_color_space.h>
 #endif
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 // set the offset value to prevent the situation where the float number
@@ -2643,4 +2643,4 @@ const std::unordered_map<NodeId, NodeId>& RSSurfaceRenderNode::GetSecUIExtension
     return secUIExtensionNodes_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

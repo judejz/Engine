@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/linear_split/linear_split_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr bool DEFAULT_COLUMN_SPLIT_RESIZABLE = false;
 constexpr Dimension DEFAULT_DIVIDER_START = Dimension(0.0, DimensionUnit::VP);
 constexpr Dimension DEFAULT_DIVIDER_END = Dimension(0.0, DimensionUnit::VP);
@@ -73,4 +73,4 @@ const CJUIColumnSplitModifier* GetCJUIColumnSplitModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

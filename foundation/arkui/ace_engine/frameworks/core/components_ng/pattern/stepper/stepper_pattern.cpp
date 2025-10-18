@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/swiper/swiper_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void StepperPattern::OnModifyDone()
 {
@@ -735,4 +735,4 @@ void StepperPattern::OnLanguageConfigurationUpdate()
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -43,7 +43,7 @@ public:                                                                         
 private:                                                                                                       \
     std::function<type(const std::shared_ptr<BaseEventInfo>& info)> prop##name##Event_
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WebEventHub : public EventHub {
     DECLARE_ACE_TYPE(WebEventHub, EventHub)
 
@@ -186,6 +186,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(WebEventHub);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WEB_WEB_EVENT_HUB_H

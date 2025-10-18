@@ -21,7 +21,7 @@
 #include "frameworks/core/components_ng/svg/parse/svg_attributes_parser.h"
 #include "frameworks/core/components_ng/svg/parse/svg_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SvgAnimation : public SvgNode, public SvgAnimate {
     DECLARE_ACE_TYPE(SvgAnimation, SvgNode, SvgAnimate);
 
@@ -55,6 +55,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SvgAnimation);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_ANIMATION_H

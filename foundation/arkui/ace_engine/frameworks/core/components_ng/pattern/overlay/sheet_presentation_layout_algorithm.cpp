@@ -32,7 +32,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t SHEET_HALF_SIZE = 2;
 constexpr Dimension WINDOW_EDGE_SPACE = 6.0_vp;
@@ -462,4 +462,4 @@ bool SheetPresentationLayoutAlgorithm::SheetInSplitWindow() const
     }
     return false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

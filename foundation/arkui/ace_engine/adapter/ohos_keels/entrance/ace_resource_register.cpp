@@ -24,7 +24,7 @@
 #include "core/common/container_scope.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 AceResourceRegister::AceResourceRegister(int32_t instanceId)
     : instanceId_(instanceId)
@@ -58,4 +58,4 @@ bool AceResourceRegister::IsRunOnPlatfromThread()
 {
     return true;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

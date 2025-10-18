@@ -22,7 +22,7 @@
 #include "get_object.h"
 #include "text/font_arguments.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 bool FontArgumentsFuzzTest001(const uint8_t* data, size_t size)
@@ -90,14 +90,14 @@ bool FontArgumentsFuzzTest003(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::FontArgumentsFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::FontArgumentsFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::FontArgumentsFuzzTest003(data, size);
+    Keels::Rosen::Drawing::FontArgumentsFuzzTest001(data, size);
+    Keels::Rosen::Drawing::FontArgumentsFuzzTest002(data, size);
+    Keels::Rosen::Drawing::FontArgumentsFuzzTest003(data, size);
     return 0;
 }

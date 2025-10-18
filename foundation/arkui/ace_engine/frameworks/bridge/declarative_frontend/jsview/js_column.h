@@ -18,7 +18,7 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_flex.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSColumn : public JSFlex {
 public:
@@ -60,5 +60,5 @@ private:
     HorizontalAlign align_ { HorizontalAlign::CENTER };
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_COLUMN_H

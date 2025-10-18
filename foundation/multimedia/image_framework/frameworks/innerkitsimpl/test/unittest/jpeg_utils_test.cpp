@@ -19,7 +19,7 @@
 #include "jpeg_decoder.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class JpegUtilsTest : public testing::Test {
 public:
@@ -181,4 +181,4 @@ HWTEST_F(JpegUtilsTest, SkipInputDataTest002, TestSize.Level3)
     GTEST_LOG_(INFO) << "JpegUtilsTest: SkipInputDataTest002 end";
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

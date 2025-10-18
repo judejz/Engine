@@ -25,7 +25,7 @@
 namespace {
 constexpr static size_t SIZE_ZERO = 0;
 }
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 struct InputStream {
     uint8_t* buf;
@@ -110,4 +110,4 @@ size_t ExtStream::getLength() const
     return stream_ == nullptr ? 0 : stream_->GetStreamSize();
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

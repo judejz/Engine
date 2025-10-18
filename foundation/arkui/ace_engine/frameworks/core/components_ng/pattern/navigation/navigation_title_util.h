@@ -40,7 +40,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/syntax/shallow_builder.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class NavigationTitleUtil {
 public:
@@ -98,6 +98,6 @@ private:
         const std::vector<NG::BarItem>& menuItems);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_NAVIGATION_TITLE_UTIL_H

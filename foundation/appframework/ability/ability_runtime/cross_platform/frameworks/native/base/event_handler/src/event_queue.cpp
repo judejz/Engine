@@ -23,7 +23,7 @@
 #include "hilog.h"
 #include "none_io_waiter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace {
 // Help to insert events into the event queue sorted by handle time.
@@ -620,4 +620,4 @@ bool EventQueue::IsQueueEmpty()
     return idleEvents_.size() == 0;
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

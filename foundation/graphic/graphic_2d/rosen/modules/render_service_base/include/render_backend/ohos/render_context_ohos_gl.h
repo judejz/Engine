@@ -28,7 +28,7 @@
 #include "common/rs_rect.h"
 #include "render_context_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderContextOhosGl : public RenderContextBase {
 public:
@@ -57,5 +57,5 @@ private:
     std::mutex shareContextMutex_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -74,7 +74,7 @@ using namespace testing;
 using namespace testing::ext;
 using NodeId = int32_t;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double ICON_SIZE = 24;
 constexpr double ICON_HOT_ZONE_SIZE = 40;
@@ -598,7 +598,7 @@ HWTEST_F(TextFieldModifyTest, DoCallback005, TestSize.Level1)
      * @tc.steps: step2. callback the InitDragDrop in OnModifyDone.
      * @tc.expected: Check if return true.
      */
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
 
     /**
      * @tc.steps: step3. mock drag start.
@@ -689,7 +689,7 @@ HWTEST_F(TextFieldModifyTest, DoCallback008, TestSize.Level1)
      * @tc.steps: step2. callback the InitDragDrop in OnModifyDone.
      * @tc.expected: Check if return true.
      */
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
 
     /**
      * @tc.steps: step3. mock drag drop.
@@ -716,7 +716,7 @@ HWTEST_F(TextFieldModifyTest, DoCallback009, TestSize.Level1)
      * @tc.steps: step2. callback the InitDragDrop in OnModifyDone.
      * @tc.expected: Check if return true.
      */
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
 
     /**
      * @tc.steps: step3. mock drag drop.
@@ -744,7 +744,7 @@ HWTEST_F(TextFieldModifyTest, DoCallback010, TestSize.Level1)
      * @tc.steps: step2. callback the InitDragDrop in OnModifyDone.
      * @tc.expected: Check if return true.
      */
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
 
     /**
      * @tc.steps: step3. mock drag drop.
@@ -1893,4 +1893,4 @@ HWTEST_F(TextFieldModifyTest, SetTextFieldText001, TestSize.Level1)
         EXPECT_EQ(textValue, HELLO_TEXT);
     });
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

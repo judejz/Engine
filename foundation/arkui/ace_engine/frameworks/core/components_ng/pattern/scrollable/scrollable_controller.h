@@ -18,7 +18,7 @@
 
 #include "core/components/scroll/scroll_controller_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ScrollablePattern;
 class ACE_EXPORT ScrollableController : public ScrollControllerBase {
     DECLARE_ACE_TYPE(ScrollableController, ScrollControllerBase);
@@ -53,6 +53,6 @@ public:
 protected:
     WeakPtr<ScrollablePattern> scroll_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCROLLABLE_SCROLL_CONTROLLER_H

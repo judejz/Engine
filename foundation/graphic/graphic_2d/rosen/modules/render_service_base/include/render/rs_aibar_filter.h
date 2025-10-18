@@ -20,7 +20,7 @@
 #include "effect/runtime_effect.h"
 #include "effect/runtime_shader_builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSB_EXPORT RSAIBarFilter : public RSDrawingFilterOriginal {
@@ -59,6 +59,6 @@ private:
     friend class RSMarshallingHelper;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_BLUR_FILTER_H

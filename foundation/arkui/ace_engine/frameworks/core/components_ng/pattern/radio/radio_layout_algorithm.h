@@ -20,7 +20,7 @@
 #include "core/components_ng/layout/layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT RadioLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(RadioLayoutAlgorithm, BoxLayoutAlgorithm);
@@ -47,6 +47,6 @@ private:
 
     void InitializeParam();
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RADIO_RADIO_LAYOUT_ALGORITHM_H

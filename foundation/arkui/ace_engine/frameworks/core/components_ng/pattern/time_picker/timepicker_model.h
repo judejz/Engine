@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/picker/picker_model.h"
 #include "core/components_ng/pattern/picker/picker_type_define.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using ChangeEvent = std::function<void(const BaseEventInfo* info)>;
 struct TimePickerDialogEvent {
     std::function<void()> onDidAppear;
@@ -73,5 +73,5 @@ private:
     static std::unique_ptr<TimePickerDialogModel> timePickerDialogInstance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TIME_PICKER_TIME_PICKER_MODEL_H

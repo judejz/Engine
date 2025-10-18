@@ -27,11 +27,11 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void HyperlinkModelImpl::Create(const std::string& address, const std::string& summary)
 {
     std::list<RefPtr<Component>> children;
-    RefPtr<OHOS::Ace::HyperlinkComponent> component = AceType::MakeRefPtr<HyperlinkComponent>(children);
+    RefPtr<Keels::Ace::HyperlinkComponent> component = AceType::MakeRefPtr<HyperlinkComponent>(children);
     component->SetAddress(address);
     if (!summary.empty()) {
         component->SetSummary(summary);
@@ -45,21 +45,21 @@ void HyperlinkModelImpl::Create(const std::string& address, const std::string& s
 void HyperlinkModelImpl::Pop()
 {
     auto hyperlink =
-        AceType::DynamicCast<OHOS::Ace::HyperlinkComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
+        AceType::DynamicCast<Keels::Ace::HyperlinkComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
     JSContainerBase::Pop();
     if (hyperlink) {
         std::string summary = hyperlink->GetSummary();
         std::list<RefPtr<Component>> children = hyperlink->GetChildren();
         std::list<RefPtr<Component>> flexChild;
         if (!summary.empty()) {
-            RefPtr<OHOS::Ace::TextComponent> text = AceType::MakeRefPtr<TextComponent>(summary);
+            RefPtr<Keels::Ace::TextComponent> text = AceType::MakeRefPtr<TextComponent>(summary);
             flexChild.emplace_back(text);
         }
         for (const auto& child : children) {
             flexChild.emplace_back(child);
         }
-        RefPtr<OHOS::Ace::ColumnComponent> columnComponent =
-            AceType::MakeRefPtr<OHOS::Ace::ColumnComponent>(FlexAlign::FLEX_START, FlexAlign::CENTER, flexChild);
+        RefPtr<Keels::Ace::ColumnComponent> columnComponent =
+            AceType::MakeRefPtr<Keels::Ace::ColumnComponent>(FlexAlign::FLEX_START, FlexAlign::CENTER, flexChild);
         columnComponent->SetMainAxisSize(MainAxisSize::MIN);
         columnComponent->SetCrossAxisSize(CrossAxisSize::MIN);
         hyperlink->ClearChildren();
@@ -85,4 +85,4 @@ RefPtr<HyperlinkComponent> HyperlinkModelImpl::GetComponent()
     }
     return AceType::DynamicCast<HyperlinkComponent>(stack->GetMainComponent());
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

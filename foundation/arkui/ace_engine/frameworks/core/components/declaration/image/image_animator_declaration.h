@@ -20,7 +20,7 @@
 #include "base/image/image_source.h"
 #include "core/components/common/properties/border.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct ImageProperties {
     std::string src;
@@ -34,6 +34,6 @@ struct ImageProperties {
     int32_t duration = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DECLARATION_IMAGE_ANIMATOR_IMAGE_ANIMATOR_DECLARATION_H

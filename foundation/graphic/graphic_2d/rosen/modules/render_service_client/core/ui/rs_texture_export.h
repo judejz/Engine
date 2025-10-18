@@ -18,7 +18,7 @@
 #include "ui/rs_ui_director.h"
 #include "ui/rs_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSC_EXPORT RSTextureExport {
@@ -37,6 +37,6 @@ private:
     std::shared_ptr<RSNode> virtualRootNode_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_TEXTURE_EXPORT_H

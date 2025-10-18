@@ -25,7 +25,7 @@
 #include "hdi_log.h"
 #include "hdi_display_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static const std::map<GraphicTransformType, std::string> TransformTypeStrs = {
     { GRAPHIC_ROTATE_NONE, "0 <no rotation>" },
@@ -611,6 +611,6 @@ private:
     bool arsrTag_ = true;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HDI_BACKEND_HDI_LAYER_INFO_H

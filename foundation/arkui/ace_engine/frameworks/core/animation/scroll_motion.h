@@ -20,7 +20,7 @@
 #include "core/animation/motion.h"
 #include "core/animation/spring_motion.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT ExtentPair {
 public:
@@ -79,6 +79,6 @@ private:
     RefPtr<ScrollSpringMotion> springMotion_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SCROLL_MOTION_H

@@ -24,9 +24,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr int32_t DEFAULT_CANVAS_SIZE = 100;
 constexpr NodeId DEFAULT_ID = 0xFFFF;
 class RSUIFirstSurfaceRenderNodeDrawableTest : public testing::Test {
@@ -427,4 +427,4 @@ HWTEST_F(RSUIFirstSurfaceRenderNodeDrawableTest, ClearCacheSurfaceInThreadTest, 
     RSUifirstManager::Instance().useDmaBuffer_ = false;
     surfaceDrawable_->name_ = str;
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

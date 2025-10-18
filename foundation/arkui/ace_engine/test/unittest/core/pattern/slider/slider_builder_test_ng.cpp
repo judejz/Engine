@@ -48,7 +48,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Color TEST_COLOR = Color::BLUE;
 constexpr float SLIDER_CONTENT_MODIFIER_TRACK_THICKNESS = 10.0f;
@@ -1907,4 +1907,4 @@ HWTEST_F(SliderBuilderTestNg, SliderContentModifierBuilderTest048, TestSize.Leve
     sliderPattern->SetBuilderFunc(node);
     sliderPattern->BuildContentModifierNode();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

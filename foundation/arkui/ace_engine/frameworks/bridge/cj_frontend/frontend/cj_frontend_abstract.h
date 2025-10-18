@@ -32,7 +32,7 @@
 #include "adapter/preview/osal/response_data.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT CJFrontendAbstract : public Frontend {
     DECLARE_ACE_TYPE(CJFrontendAbstract, Frontend)
@@ -243,6 +243,6 @@ public:
         return nullptr;
     };
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_FRONTEDN_COMMON_H

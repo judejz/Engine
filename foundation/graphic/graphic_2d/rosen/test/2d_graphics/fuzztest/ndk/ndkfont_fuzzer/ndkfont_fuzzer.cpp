@@ -25,7 +25,7 @@
 #include "drawing_font.h"
 #include "drawing_typeface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -240,17 +240,17 @@ void NativeDrawingFontTest006(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingFontTest001(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingFontTest002(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingFontTest003(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingFontTest004(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingFontTest005(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingFontTest006(data, size);
+    Keels::Rosen::Drawing::NativeDrawingFontTest001(data, size);
+    Keels::Rosen::Drawing::NativeDrawingFontTest002(data, size);
+    Keels::Rosen::Drawing::NativeDrawingFontTest003(data, size);
+    Keels::Rosen::Drawing::NativeDrawingFontTest004(data, size);
+    Keels::Rosen::Drawing::NativeDrawingFontTest005(data, size);
+    Keels::Rosen::Drawing::NativeDrawingFontTest006(data, size);
     return 0;
 }

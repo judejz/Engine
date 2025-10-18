@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class VsyncReceiverTest : public testing::Test {
 public:
@@ -328,4 +328,4 @@ HWTEST_F(VsyncReceiverTest, SetVSyncRate002, Function | MediumTest | Level3)
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

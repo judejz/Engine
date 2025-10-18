@@ -20,7 +20,7 @@
 
 #include "base/subwindow/subwindow.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT MockSubwindow : public Subwindow {
     DECLARE_ACE_TYPE(MockSubwindow, Subwindow)
 
@@ -92,5 +92,5 @@ public:
     MOCK_METHOD0(MarkDirtyDialogSafeArea, void());
     MOCK_METHOD0(Close, bool());
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_TEST_MOCK_BASE_MOCK_SUBWINDOW_H

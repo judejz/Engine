@@ -22,7 +22,7 @@
 #include <securec.h>
 #include <zlib.h>
 
-namespace OHOS {
+namespace Keels {
 namespace {
 DEFINE_HILOG_LABEL("RawMaker");
 } // namespace
@@ -210,4 +210,4 @@ int32_t RawMaker::DoFirstFrame()
     ofs.close();
     return 0;
 }
-} // namespace OHOS
+} // namespace Keels

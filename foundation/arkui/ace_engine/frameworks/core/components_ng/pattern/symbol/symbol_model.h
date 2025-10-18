@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/text/text_styles.h"
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT SymbolModel {
 public:
     static SymbolModel* GetInstance();
@@ -50,6 +50,6 @@ private:
     static std::unique_ptr<SymbolModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SYMBOL_SYMBOL_MODEL_H

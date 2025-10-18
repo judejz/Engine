@@ -19,7 +19,7 @@
 #include <stdint.h>
 #include <vector>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ImageMesh final {
 public:
     ImageMesh() = default;
@@ -63,5 +63,5 @@ private:
     int32_t column_;
     int32_t row_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

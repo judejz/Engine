@@ -20,7 +20,7 @@
 
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MockParagraph : public Paragraph {
     DECLARE_ACE_TYPE(MockParagraph, Paragraph);
 
@@ -96,5 +96,5 @@ public:
     static RefPtr<MockParagraph> paragraph_;
     static bool enabled_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_TEST_MOCK_CORE_RENDER_MOCK_PARAGRAPH_H

@@ -57,9 +57,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr float COLUMN_HEIGHT = 200.0f;
@@ -292,4 +292,4 @@ HWTEST_F(SearchDecorationTestNg, TextDecorationPattern002, TestSize.Level1)
     EXPECT_EQ(textFieldLayoutProperty->GetTextDecorationColor(), Color::BLUE);
     EXPECT_EQ(textFieldLayoutProperty->GetTextDecorationStyle(), Ace::TextDecorationStyle::DASHED);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

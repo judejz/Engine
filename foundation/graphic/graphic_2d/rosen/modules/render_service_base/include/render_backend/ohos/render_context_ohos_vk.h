@@ -23,7 +23,7 @@
 #include "render_context_base.h"
 #include "rs_render_surface_frame.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderContextOhosVk : public RenderContextBase {
 public:
@@ -40,5 +40,5 @@ private:
     std::shared_ptr<vulkan::VulkanWindow> vulkanWindow_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

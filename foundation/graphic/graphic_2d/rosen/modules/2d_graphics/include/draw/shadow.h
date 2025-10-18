@@ -16,7 +16,7 @@
 #ifndef SHADOW_H
 #define SHADOW_H
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 enum class ShadowFlags {
@@ -33,5 +33,5 @@ enum class ShadowFlags {
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

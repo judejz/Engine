@@ -21,7 +21,7 @@
 #include "iremote_broker.h"
 #include "iremote_object.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class MockFormRenderDelegateStub : public FormRendererDelegateStub {
 public:
@@ -38,5 +38,5 @@ public:
     MOCK_METHOD2(OnGetRectRelativeToWindow, int32_t(int32_t& top, int32_t& left));
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif

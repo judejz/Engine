@@ -25,7 +25,7 @@
 #include "base/geometry/axis.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 template<typename T>
 class SizeT {
@@ -900,6 +900,6 @@ private:
 
 using OptionalSizeF = OptionalSize<float>;
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_NG_PROPERTIES_SIZE_H

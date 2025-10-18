@@ -18,10 +18,10 @@
 #include "tiff_parser.h"
 #include "image_log.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test_exif.jpg";
 
@@ -106,4 +106,4 @@ HWTEST_F(TiffParserTest, Encode001, TestSize.Level3)
     ASSERT_NE(dataPtr, nullptr);
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

@@ -25,7 +25,7 @@
 #include "rs_iwindow_animation_controller.h"
 #include "rs_window_animation_proxy.h"
 
-namespace OHOS {
+namespace Keels {
 using namespace Rosen;
 namespace {
 const uint8_t* g_data = nullptr;
@@ -123,12 +123,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
 
     return true;
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

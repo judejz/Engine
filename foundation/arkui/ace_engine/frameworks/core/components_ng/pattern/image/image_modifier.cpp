@@ -17,7 +17,7 @@
 
 #include <cstdlib>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 ImageModifier::ImageModifier()
 {
     imageFit_ = AceType::MakeRefPtr<AnimatablePropertyFloat>(0.0f);
@@ -146,4 +146,4 @@ void ImageModifier::UpdatePaintConfig(float ratio)
         config.srcRect_.SetRect(GetValue(x), GetValue(y), GetValue(width), GetValue(height));
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

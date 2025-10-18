@@ -18,7 +18,7 @@
 
 #include "core/components_ng/layout/box_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT LoadingProgressLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(LoadingProgressLayoutAlgorithm, BoxLayoutAlgorithm);
@@ -34,6 +34,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(LoadingProgressLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PROGRESS_LOADING_PROGRESS_LAYOUT_ALGORITHM_H

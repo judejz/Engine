@@ -19,7 +19,7 @@
 #include "image_packer.h"
 #include "packer_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class ImagePackerEx : public ImagePacker {
 public:
@@ -32,6 +32,6 @@ private:
     DISALLOW_COPY_AND_MOVE(ImagePackerEx);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_COMMON_INCLUDE_IMAGE_PACKER_EX_H

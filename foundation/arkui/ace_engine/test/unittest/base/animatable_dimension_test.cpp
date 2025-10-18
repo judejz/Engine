@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const double DEFAULT_DOUBLE1 = 1.0;
 constexpr double DEFAULT_DOUBLE2 = 2.0;
@@ -224,4 +224,4 @@ HWTEST_F(AnimatableDimensionTest, AnimatableDimensionTest006, TestSize.Level1)
     animatableDimensionObj1.SetContextAndCallback(nullptr, nullptr);
     animatableDimensionObj1 = animatableDimensionObj2;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -15,7 +15,7 @@
 
 #include "color_space_convertor.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ColorManager {
 ColorSpaceConvertor::ColorSpaceConvertor(const ColorSpace& src, const ColorSpace& dst, GamutMappingMode mappingMode)
     : srcColorSpace(src), dstColorSpace(dst), mappingMode(mappingMode)
@@ -52,4 +52,4 @@ Vector3 ColorSpaceConvertor::ConvertLinear(const Vector3& v) const
     return dstLinear;
 }
 } // namespace ColorManager
-} // namespace OHOS
+} // namespace Keels

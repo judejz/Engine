@@ -18,9 +18,9 @@
 
 #include "core/components_ng/pattern/shape/shape_abstract_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ShapeAbstractModelImpl : public OHOS::Ace::ShapeAbstractModel {
+class ShapeAbstractModelImpl : public Keels::Ace::ShapeAbstractModel {
 public:
     void SetStroke(const Color& color) override;
     void SetFill(const Color& color) override;
@@ -37,5 +37,5 @@ public:
     void SetHeight(Dimension& height) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_SHAPE_ABSTRACT_MODEL_IMPL_H

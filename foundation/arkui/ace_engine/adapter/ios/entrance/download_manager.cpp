@@ -22,7 +22,7 @@
 #include "base/utils/utils.h"
 #include "ace_download_bridge.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<DownloadManager> DownloadManager::instance_ = nullptr;
 std::mutex DownloadManager::mutex_;
 class DownloadManagerImpl final : public DownloadManager {
@@ -70,4 +70,4 @@ DownloadManager* DownloadManager::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

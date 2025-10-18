@@ -26,11 +26,11 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/base/ui_node.h"
 
-namespace OHOS::Accessibility {
+namespace Keels::Accessibility {
 class ExtraElementInfo;
 }
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using ActionNoParam = std::function<void()>;
 using ActionSetTextImpl = std::function<void(const std::string&)>;
 using ActionScrollForwardImpl = ActionNoParam;
@@ -754,6 +754,6 @@ protected:
     std::optional<int32_t> currentValue_;
     std::optional<std::string> textValue_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

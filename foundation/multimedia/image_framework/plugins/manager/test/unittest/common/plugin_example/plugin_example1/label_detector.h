@@ -19,9 +19,9 @@
 #include "abs_image_detector.h"
 #include "plugin_class_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace PluginExample {
-class LabelDetector final : public AbsImageDetector, public OHOS::MultimediaPlugin::PluginClassBase {
+class LabelDetector final : public AbsImageDetector, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     LabelDetector();
     ~LabelDetector();
@@ -33,6 +33,6 @@ private:
     static const std::string RESULT_STR;
 };
 } // namespace PluginExample
-} // namespace OHOS
+} // namespace Keels
 
 #endif // LABEL_DETECTOR_H

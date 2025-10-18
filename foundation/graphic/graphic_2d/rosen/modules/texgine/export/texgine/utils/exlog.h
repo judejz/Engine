@@ -18,7 +18,7 @@
 
 #include "logger.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 void ExTime(Logger& logger, enum Logger::LOG_PHASE phase);
@@ -81,6 +81,6 @@ void ExTime(Logger& logger, enum Logger::LOG_PHASE phase);
 #endif
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_EXPORT_TEXGINE_UTILS_EXLOG_H

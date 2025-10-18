@@ -19,7 +19,7 @@
 #include "gmock/gmock.h"
 #include "base/resource/asset_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockAsset final : public Asset {
 public:
     ~MockAsset() override = default;
@@ -57,5 +57,5 @@ public:
     MOCK_METHOD(
         bool, GetFileInfo, (const std::string& /* fileName */, MediaFileInfo& /* fileInfo */), (const, override));
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_TEST_UNITTEST_ROSEN_MOCK_ROSEN_H

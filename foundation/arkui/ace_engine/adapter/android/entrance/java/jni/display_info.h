@@ -25,7 +25,7 @@
 #include "wm_single_instance.h"
 #include "nocopyable.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 constexpr int ROTATION_0 = 0;
 constexpr int ROTATION_90 = 1;
@@ -69,5 +69,5 @@ private:
     float scaledDensity_ { 0.0 };
     int densityDpi_ { 0 };
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // FOUNDATION_DMSERVER_DISPLAY_INFO_H

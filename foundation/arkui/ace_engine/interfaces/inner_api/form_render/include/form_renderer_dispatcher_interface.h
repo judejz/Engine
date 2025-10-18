@@ -24,13 +24,13 @@
 #include "base/utils/macros.h"
 #include "interfaces/inner_api/ace/serialized_gesture.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 /**
  * @class IFormRendererDispatcher
  * IFormRendererDispatcher interface is used to form render dispatcher.
  */
-class ACE_EXPORT IFormRendererDispatcher : public OHOS::IRemoteBroker {
+class ACE_EXPORT IFormRendererDispatcher : public Keels::IRemoteBroker {
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"ohos.ace.FormRendererDispatcher")
 
@@ -41,7 +41,7 @@ public:
      * @param pointerEvent The pointer event info.
      */
     virtual void DispatchPointerEvent(
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture) = 0;
+        const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture) = 0;
     /**
      * @brief Set AllowUpdate.
      * @param allowUpdate The allowUpdate.
@@ -70,5 +70,5 @@ public:
     };
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DISPATCHER_INTERFACE_H

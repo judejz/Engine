@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/web/touch_event_listener.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 TouchEventListener::TouchEventListener() {}
 
 TouchEventListener::~TouchEventListener() {}
@@ -31,4 +31,4 @@ WeakPtr<NG::Pattern> TouchEventListener::GetPatternFromListener()
 {
     return pattern_;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

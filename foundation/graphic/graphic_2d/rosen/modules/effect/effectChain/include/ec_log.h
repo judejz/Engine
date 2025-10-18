@@ -21,20 +21,20 @@
 #include <functional>
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #define LOGD(fmt, ...)               \
-    ::OHOS::HiviewDFX::HiLog::Debug( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "EffectChain" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+    ::Keels::HiviewDFX::HiLog::Debug( \
+        ::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "EffectChain" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 #define LOGI(fmt, ...)              \
-    ::OHOS::HiviewDFX::HiLog::Info( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "EffectChain" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+    ::Keels::HiviewDFX::HiLog::Info( \
+        ::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "EffectChain" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 #define LOGW(fmt, ...)              \
-    ::OHOS::HiviewDFX::HiLog::Warn( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "EffectChain" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+    ::Keels::HiviewDFX::HiLog::Warn( \
+        ::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "EffectChain" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 #define LOGE(fmt, ...)               \
-    ::OHOS::HiviewDFX::HiLog::Error( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "EffectChain" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+    ::Keels::HiviewDFX::HiLog::Error( \
+        ::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "EffectChain" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // EFFECT_LOG_H

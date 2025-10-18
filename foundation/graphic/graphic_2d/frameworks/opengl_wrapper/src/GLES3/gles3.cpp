@@ -20,7 +20,7 @@
 #include "thread_private_data_ctl.h"
 #include "wrapper_log.h"
 
-using GetGlHookTableFunc = OHOS::GlHookTable* (*)();
+using GetGlHookTableFunc = Keels::GlHookTable* (*)();
 template<typename Func = void*>
 Func GetEglApi(const char* procname)
 {
@@ -43,7 +43,7 @@ static GetGlHookTableFunc g_pfnGetGlHookTable = GetEglApi<GetGlHookTableFunc>("G
 #undef CALL_HOOK_API
 #define CALL_HOOK_API(api, ...)                           \
     do {                                                  \
-        OHOS::GlHookTable* table = g_pfnGetGlHookTable(); \
+        Keels::GlHookTable* table = g_pfnGetGlHookTable(); \
         if (table && table->table3.api) {                 \
             table->table3.api(__VA_ARGS__);               \
         } else {                                          \
@@ -55,7 +55,7 @@ static GetGlHookTableFunc g_pfnGetGlHookTable = GetEglApi<GetGlHookTableFunc>("G
 #undef CALL_HOOK_API_RET
 #define CALL_HOOK_API_RET(api, ...)                       \
     do {                                                  \
-        OHOS::GlHookTable* table = g_pfnGetGlHookTable(); \
+        Keels::GlHookTable* table = g_pfnGetGlHookTable(); \
         if (table && table->table3.api) {                 \
             return table->table3.api(__VA_ARGS__);        \
         } else {                                          \

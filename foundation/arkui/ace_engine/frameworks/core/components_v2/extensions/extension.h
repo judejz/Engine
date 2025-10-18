@@ -18,12 +18,12 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 
 class Extension : public AceType {
     DECLARE_ACE_TYPE(Extension, AceType);
 };
 
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_EXTENSIONS_H

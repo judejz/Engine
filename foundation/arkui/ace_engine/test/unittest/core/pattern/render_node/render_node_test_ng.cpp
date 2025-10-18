@@ -34,7 +34,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RenderNodeTestNg : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -321,4 +321,4 @@ HWTEST_F(RenderNodeTestNg, RenderNodeLayoutAlgorithmTest006, TestSize.Level1)
     renderNodeLayoutAlgorithm->Measure(AceType::RawPtr(layoutWrapper));
     EXPECT_EQ(layoutWrapper->GetGeometryNode()->GetFrameSize().ToString(), "[1.00 x 0.00]");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

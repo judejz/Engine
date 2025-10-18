@@ -37,7 +37,7 @@ extern "C" {
 }
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 struct XYaxis {
@@ -94,6 +94,6 @@ public:
         ImageInfo& info, YUVStrideInfo& strides);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_PIXEL_YUV_UTILS_H

@@ -17,7 +17,7 @@
 
 #include "config_policy_utils.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 int32_t XMLParser::LoadConfiguration(const char* fileDir)
 {
     HGM_LOGI("XMLParser opening xml file");
@@ -542,4 +542,4 @@ bool XMLParser::IsNumber(const std::string& str)
     return number == str.length() || (str.compare(0, 1, "-") == 0 && number == str.length() - 1);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

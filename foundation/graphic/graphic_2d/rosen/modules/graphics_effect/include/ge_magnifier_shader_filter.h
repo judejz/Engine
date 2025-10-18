@@ -25,7 +25,7 @@
 #include "effect/runtime_shader_builder.h"
 #include "image/image.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class GEMagnifierParams {
@@ -76,6 +76,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GRAPHICS_EFFECT_GE_MAGNIFIER_SHADER_FILTER_H

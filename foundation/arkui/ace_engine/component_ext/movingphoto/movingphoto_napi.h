@@ -19,7 +19,7 @@
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 napi_value JsCreate(napi_env env, napi_callback_info info);
 napi_value JsMuted(napi_env env, napi_callback_info info);
 napi_value JsObjectFit(napi_env env, napi_callback_info info);
@@ -31,5 +31,5 @@ napi_value JsOnError(napi_env env, napi_callback_info info);
 napi_value StartPlayback(napi_env env, napi_callback_info info);
 napi_value StopPlayback(napi_env env, napi_callback_info info);
 napi_value MovingPhotoControllerConstructor(napi_env env, napi_callback_info info);
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_NAPI_H

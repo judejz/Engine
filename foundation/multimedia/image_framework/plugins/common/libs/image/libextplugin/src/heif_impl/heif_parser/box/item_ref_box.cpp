@@ -17,7 +17,7 @@
 
 #include <algorithm>
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 void HeifIrefBox::ParseItemRef(HeifStreamReader& reader, Reference& ref)
 {
@@ -138,4 +138,4 @@ void HeifIrefBox::AddReferences(heif_item_id from_id, uint32_t type, const std::
     references_.push_back(ref);
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

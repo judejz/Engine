@@ -19,7 +19,7 @@
 #include "base/geometry/offset.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr float LIGHT_HEIGHT = 600.0f;     // System recommended value.
 constexpr float LIGHT_RADIUS = 800.0f;     // System recommended value.
@@ -257,6 +257,6 @@ private:
     ShadowColorStrategy colorStrategy_ = ShadowColorStrategy::NONE;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_SHADOW_H

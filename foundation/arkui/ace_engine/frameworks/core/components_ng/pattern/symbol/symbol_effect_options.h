@@ -22,7 +22,7 @@
 #include "base/json/json_util.h"
 #include "core/components_ng/pattern/symbol/constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SymbolEffectOptions {
 public:
     explicit SymbolEffectOptions(SymbolEffectType effectType);
@@ -212,6 +212,6 @@ private:
     int16_t isTxtActiveSource_ = -1; // -1:未设置开关   0:isActive   1:用户js接口的Trigger
     int32_t repeatCount_ = 1;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SYMBOL_SYMBOL_SOURCE_INFO_H

@@ -22,9 +22,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr int32_t DEFAULT_CANVAS_SIZE = 100;
 constexpr NodeId DEFAULT_ID = 0xFFFF;
 class RSDmaBufferSurfaceRenderNodeDrawableTest : public testing::Test {
@@ -151,7 +151,7 @@ HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, DrawUIFirstCacheWithDmaTest, 
     surfaceDrawable_->surfaceHandlerUiFirst_->bufferAvailableCount_ = DEFAULT_CANVAS_SIZE;
     result = surfaceDrawable_->DrawUIFirstCacheWithDma(*canvas_, *surfaceParams);
     ASSERT_FALSE(result);
-    surfaceDrawable_->surfaceHandlerUiFirst_->buffer_.buffer = OHOS::SurfaceBuffer::Create();
+    surfaceDrawable_->surfaceHandlerUiFirst_->buffer_.buffer = Keels::SurfaceBuffer::Create();
     result = surfaceDrawable_->DrawUIFirstCacheWithDma(*canvas_, *surfaceParams);
     ASSERT_FALSE(result);
 
@@ -174,7 +174,7 @@ HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, DrawUIFirstCacheWithDmaTest, 
 HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, DrawDmaBufferWithGPUTest, TestSize.Level1)
 {
     ASSERT_NE(surfaceDrawable_, nullptr);
-    surfaceDrawable_->surfaceHandlerUiFirst_->buffer_.buffer = OHOS::SurfaceBuffer::Create();
+    surfaceDrawable_->surfaceHandlerUiFirst_->buffer_.buffer = Keels::SurfaceBuffer::Create();
     RSUniRenderThread::Instance().uniRenderEngine_ = std::make_shared<RSUniRenderEngine>();
     surfaceDrawable_->DrawDmaBufferWithGPU(*canvas_);
     ASSERT_TRUE(surfaceDrawable_->surfaceHandlerUiFirst_->GetBuffer());
@@ -215,4 +215,4 @@ HWTEST_F(RSDmaBufferSurfaceRenderNodeDrawableTest, ClearBufferQueueTest, TestSiz
     ASSERT_FALSE(surfaceDrawable_->surfaceHandlerUiFirst_->GetConsumer());
     ASSERT_FALSE(surfaceDrawable_->surface_);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

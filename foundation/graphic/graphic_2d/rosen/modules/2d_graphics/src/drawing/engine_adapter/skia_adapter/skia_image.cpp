@@ -40,7 +40,7 @@
 #include "skia_gpu_context.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaImage::SkiaImage() noexcept : skiaImage_(nullptr) {}
@@ -660,4 +660,4 @@ bool SkiaImage::Deserialize(std::shared_ptr<Data> data)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

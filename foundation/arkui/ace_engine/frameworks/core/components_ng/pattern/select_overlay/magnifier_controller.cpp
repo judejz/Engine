@@ -22,7 +22,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void MagnifierController::UpdateShowMagnifier(bool isShowMagnifier)
 {
     isShowMagnifier_ = isShowMagnifier;
@@ -312,4 +312,4 @@ void MagnifierController::CreateMagnifierChildNode()
     magnifierFrameNode_ = childNode;
     visible_ = false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

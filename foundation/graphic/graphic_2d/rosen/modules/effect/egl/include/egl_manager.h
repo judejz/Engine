@@ -25,7 +25,7 @@
 extern "C" {
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class EglManager {
 public:
@@ -59,7 +59,7 @@ private:
     int EGLHeight_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #ifdef __cplusplus
 }

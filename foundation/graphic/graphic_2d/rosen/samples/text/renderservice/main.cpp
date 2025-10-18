@@ -51,7 +51,7 @@
 #include "ui/rs_ui_director.h"
 
 using namespace std;
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace rosen;
 using namespace Drawing;
@@ -109,14 +109,14 @@ void DoDraw(uint8_t* addr, uint32_t width, uint32_t height, size_t index)
 
 void DrawSurface(std::shared_ptr<RSSurfaceNode> surfaceNode, int32_t width, int32_t height, size_t index)
 {
-    sptr<OHOS::Surface> surface = surfaceNode->GetSurface();
+    sptr<Keels::Surface> surface = surfaceNode->GetSurface();
     if (surface == nullptr) {
         return;
     }
 
-    sptr<OHOS::SurfaceBuffer> buffer;
+    sptr<Keels::SurfaceBuffer> buffer;
     int32_t releaseFence;
-    OHOS::BufferRequestConfig config = {
+    Keels::BufferRequestConfig config = {
         .width = width,
         .height = height,
         .strideAlignment = 0x8,
@@ -124,7 +124,7 @@ void DrawSurface(std::shared_ptr<RSSurfaceNode> surfaceNode, int32_t width, int3
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
     };
 
-    OHOS::SurfaceError ret = surface->RequestBuffer(buffer, releaseFence, config);
+    Keels::SurfaceError ret = surface->RequestBuffer(buffer, releaseFence, config);
     LOGD("request buffer ret is: %{public}s", SurfaceErrorStr(ret).c_str());
 
     if (buffer == nullptr) {
@@ -142,7 +142,7 @@ void DrawSurface(std::shared_ptr<RSSurfaceNode> surfaceNode, int32_t width, int3
     DoDraw(addr, buffer->GetWidth(), buffer->GetHeight(), index);
     LOGD("DoDraw end");
 
-    OHOS::BufferFlushConfig flushConfig = {
+    Keels::BufferFlushConfig flushConfig = {
         .damage = {
             .w = buffer->GetWidth(),
             .h = buffer->GetHeight(),

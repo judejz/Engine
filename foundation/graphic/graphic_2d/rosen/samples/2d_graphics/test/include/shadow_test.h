@@ -22,7 +22,7 @@
 #include "draw/pen.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class ShadowTest {
@@ -86,5 +86,5 @@ std::vector<ShadowTest::TestFunc> ShadowTest::ShadowTestCase()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // SHADOW_TEST_H

@@ -21,7 +21,7 @@
 #include "image_receiver.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 class ImageNativeTest : public testing::Test {
@@ -167,4 +167,4 @@ HWTEST_F(ImageNativeTest, OH_ImageNative_GetComponentTypesTest002, TestSize.Leve
     GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetComponentTypesTest002 end";
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

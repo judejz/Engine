@@ -33,7 +33,7 @@
 #include "core/components_ng/pattern/text_picker/textpicker_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const DimensionOffset TEXT_PICKER_OFFSET_DEFAULT_TOP = DimensionOffset(0.0_vp, 40.0_vp);
 const std::vector<DialogAlignment> DIALOG_ALIGNMENT = { DialogAlignment::TOP, DialogAlignment::CENTER,
@@ -65,9 +65,9 @@ TextPickerModel* TextPickerModel::GetInstance()
     return textPickerInstance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float PICKER_MAXFONTSCALE = 1.0f;
 const int32_t BUFFER_NODE_NUMBER = 2;
@@ -1234,4 +1234,4 @@ void TextPickerModelNG::HasUserDefinedOpacity()
     CHECK_NULL_VOID(renderContext);
     textPickerPattern->SetUserDefinedOpacity(renderContext->GetOpacityValue(1.0));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

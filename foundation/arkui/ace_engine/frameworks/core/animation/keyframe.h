@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/animation/curve.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 template<typename T>
 class Keyframe : public AceType {
@@ -73,6 +73,6 @@ private:
     RefPtr<Curve> curve_ { Curves::EASE };
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_KEYFRAME_H

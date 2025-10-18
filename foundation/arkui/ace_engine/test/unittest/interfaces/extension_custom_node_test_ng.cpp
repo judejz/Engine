@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ExtensionCustomNodeTestNg : public testing::Test {
 public:
     static void SetUpTestSuite()
@@ -61,4 +61,4 @@ HWTEST_F(ExtensionCustomNodeTestNg, ExtensionCustomNodeTestNg001, TestSize.Level
     customNode->OnMeasure(extensionLayoutConstraint);
     customNode->OnLayout(100, 100, 10, 10);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

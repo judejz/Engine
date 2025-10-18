@@ -20,8 +20,8 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "base/memory/ace_type.h"
 #include "base/subwindow/subwindow_manager.h"
-namespace OHOS::Ace::NG {
-class ACE_EXPORT CustomDialogControllerModelNG : public OHOS::Ace::CustomDialogControllerModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT CustomDialogControllerModelNG : public Keels::Ace::CustomDialogControllerModel {
 public:
     void SetOpenDialog(DialogProperties& dialogProperties, const WeakPtr<AceType>& controller,
         std::vector<WeakPtr<AceType>>& dialogs, bool& pending, bool& isShown, std::function<void()>&& cancelTask,
@@ -34,5 +34,5 @@ public:
         std::list<DialogOperation>& dialogOperation) override;
     static void SetCloseDialogForNDK(FrameNode* dialogNode);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_DIALOG_JS_CUSTOM_DIALOG_CONTROLLER_H

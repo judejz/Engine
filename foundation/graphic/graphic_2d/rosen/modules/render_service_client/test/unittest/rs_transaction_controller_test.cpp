@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSTransactionMock : public RSTransaction {
@@ -133,4 +133,4 @@ HWTEST_F(RSTransactionControllerTest, RSTransactionControllerTest004, TestSize.L
     GTEST_LOG_(INFO) << "RSTransactionControllerTest RSTransactionControllerTest004 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

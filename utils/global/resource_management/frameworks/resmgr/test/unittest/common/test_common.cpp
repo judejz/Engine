@@ -27,7 +27,7 @@
 #include <malloc.h>
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 std::string FormatFullPath(const char *fileRelativePath)
@@ -98,4 +98,4 @@ std::shared_ptr<ResConfigImpl> InitDefaultResConfig()
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

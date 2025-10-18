@@ -17,7 +17,7 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 InputEventActuator::InputEventActuator(const WeakPtr<InputEventHub>& inputEventHub) : inputEventHub_(inputEventHub)
 {
@@ -164,4 +164,4 @@ void InputEventActuator::OnCollectAxisEvent(
     onAxisResult.emplace_back(axisEventTarget_);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

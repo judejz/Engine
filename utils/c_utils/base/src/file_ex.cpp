@@ -31,7 +31,7 @@ using namespace std;
 
 const int MAX_FILE_LENGTH = 32 * 1024 * 1024;
 
-namespace OHOS {
+namespace Keels {
 #ifdef UTILS_CXX_RUST
 bool RustLoadStringFromFile(const rust::String& filePath, rust::String& content)
 {

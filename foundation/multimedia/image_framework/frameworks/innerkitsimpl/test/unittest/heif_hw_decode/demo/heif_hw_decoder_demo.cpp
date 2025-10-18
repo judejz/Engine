@@ -15,7 +15,7 @@
 
 #include "mock_heif_hw_decode_flow.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 
 extern "C" {
@@ -30,4 +30,4 @@ int main(int argc, char* argv[])
     return 0;
 }
 }
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

@@ -36,7 +36,7 @@
 #include "scene_adapter/scene_bridge.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<ModelView> ModelView::instance_ = nullptr;
 std::mutex ModelView::mutex_;
@@ -60,9 +60,9 @@ ModelView* ModelView::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 static const std::regex MODEL_RES_ID_REGEX(R"(^resource://\w+/([0-9]+)\.\w+$)", std::regex::icase);
 static const std::regex MODEL_APP_RES_PATH_REGEX(R"(^resource://RAWFILE/(.*)$)");
 static const std::regex MODEL_APP_RES_ID_REGEX(R"(^resource://.*/([0-9]+)\.\w+$)", std::regex::icase);
@@ -248,7 +248,7 @@ void JSSceneView::Create(const JSCallbackInfo& info)
     std::string bundleName;
     std::string moduleName;
 
-    Render3D::SurfaceType surfaceType = OHOS::Render3D::SurfaceType::SURFACE_TEXTURE;
+    Render3D::SurfaceType surfaceType = Keels::Render3D::SurfaceType::SURFACE_TEXTURE;
 #if defined(KIT_3D_ENABLE)
     std::shared_ptr<Render3D::ISceneAdapter> scene = nullptr;
     bool isSceneApi = false;
@@ -280,7 +280,7 @@ void JSSceneView::Create(const JSCallbackInfo& info)
     }
 
     surfaceType =
-        (surfaceData == 0) ? OHOS::Render3D::SurfaceType::SURFACE_TEXTURE : OHOS::Render3D::SurfaceType::SURFACE_WINDOW;
+        (surfaceData == 0) ? Keels::Render3D::SurfaceType::SURFACE_TEXTURE : Keels::Render3D::SurfaceType::SURFACE_WINDOW;
 
     std::string ohosPath("");
     SetOhosPath(srcPath, ohosPath);
@@ -424,10 +424,10 @@ void JSSceneView::JsShaderInputBuffer(const JSCallbackInfo& info)
     }
 
     auto modelView = ModelView::GetInstance();
-    std::shared_ptr<OHOS::Render3D::ShaderInputBuffer> buffer = nullptr;
+    std::shared_ptr<Keels::Render3D::ShaderInputBuffer> buffer = nullptr;
 
     // same shader input buffer would be rejected to update for nearEqual check
-    buffer = std::make_shared<OHOS::Render3D::ShaderInputBuffer>();
+    buffer = std::make_shared<Keels::Render3D::ShaderInputBuffer>();
     if (!buffer->Alloc(length)) {
         return;
     }
@@ -469,4 +469,4 @@ void JSSceneView::JSBind(BindingTarget globalObj)
     JSClass<JSSceneView>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

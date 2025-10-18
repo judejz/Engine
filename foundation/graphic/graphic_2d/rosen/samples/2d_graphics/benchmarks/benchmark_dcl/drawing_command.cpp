@@ -17,7 +17,7 @@
 #include <sstream>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 DCLCommand::DCLCommand(int32_t argc, char* argv[])
 {
@@ -151,4 +151,4 @@ void DCLCommand::CheckParameter()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

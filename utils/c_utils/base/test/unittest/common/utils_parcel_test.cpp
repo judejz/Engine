@@ -24,7 +24,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 const int MAX_PARCEL_SIZE = 1000;
 char g_data[MAX_PARCEL_SIZE];
@@ -2251,4 +2251,4 @@ HWTEST_F(UtilsParcelTest, test_WriteStringDataLength_001, TestSize.Level0)
 }
 #endif
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

@@ -84,7 +84,7 @@
 #undef private
 #undef protected
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using namespace testing;
 using namespace testing::ext;
 const InspectorFilter filter;
@@ -118,7 +118,7 @@ const InputStyle DEFAULT_INPUT_STYLE = InputStyle::INLINE;
 const CopyOptions DEFAULT_COPY_OPTIONS = CopyOptions::InApp;
 const TextAlign DEFAULT_TEXT_ALIGN = TextAlign::LEFT;
 const CaretStyle DEFAULT_CARET_STYLE = { Dimension(3, DimensionUnit::VP) };
-const OHOS::Ace::DisplayMode DEFAULT_DISPLAY_MODE = OHOS::Ace::DisplayMode::AUTO;
+const Keels::Ace::DisplayMode DEFAULT_DISPLAY_MODE = Keels::Ace::DisplayMode::AUTO;
 const TextInputAction DEFAULT_ENTER_KEY_TYPE = TextInputAction::BEGIN;
 const std::list<std::pair<std::string, int32_t>> FONT_FEATURE_VALUE_1 = ParseFontFeatureSettings("\"ss01\" 1");
 const std::list<std::pair<std::string, int32_t>> FONT_FEATURE_VALUE_0 = ParseFontFeatureSettings("\"ss01\" 0");
@@ -170,6 +170,6 @@ protected:
     RefPtr<TextFieldLayoutProperty> layoutProperty_;
     RefPtr<TextFieldAccessibilityProperty> accessibilityProperty_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_TEXTFIELD_TEXTINPUT_TEST_NG_H

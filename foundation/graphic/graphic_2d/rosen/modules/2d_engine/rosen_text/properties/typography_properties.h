@@ -41,9 +41,9 @@ public:
     };
 
     struct TextBox {
-        OHOS::Rosen::Drawing::Rect rect_;
+        Keels::Rosen::Drawing::Rect rect_;
         TextDirection direction_;
-        TextBox(OHOS::Rosen::Drawing::Rect rect, TextDirection direction) : rect_(rect), direction_(direction) {}
+        TextBox(Keels::Rosen::Drawing::Rect rect, TextDirection direction) : rect_(rect), direction_(direction) {}
     };
 
     struct PositionAndAffinity {

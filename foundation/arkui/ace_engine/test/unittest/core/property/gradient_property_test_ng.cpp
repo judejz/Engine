@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Dimension TEST_LENGTH1 = 10.0_vp;
 const Dimension TEST_LENGTH2 = 15.0_vp;
@@ -361,4 +361,4 @@ HWTEST_F(GradientPropertyTestNg, gradientPropertyTest006, TestSize.Level1)
     str = radialJson->GetString("radius");
     EXPECT_EQ(str, "");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

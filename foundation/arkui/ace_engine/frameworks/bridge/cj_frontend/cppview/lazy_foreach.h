@@ -27,7 +27,7 @@
 #include "core/components_ng/syntax/lazy_for_each_model.h"
 #include "core/components_ng/syntax/lazy_for_each_builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 namespace Framework {
 
@@ -66,6 +66,6 @@ private:
 
 } // namespace Framework
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ACE_ENGINE_CJ_LAZYFOREACH_H

@@ -17,7 +17,7 @@
 #include "ge_log.h"
 #include "ge_system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 namespace {
@@ -541,4 +541,4 @@ std::string GELinearGradientBlurShaderFilter::GetDetailedDescription()
     return "GELinearGradientBlurShaderFilterBlur, radius: " + std::to_string(linearGradientBlurPara_->blurRadius_);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

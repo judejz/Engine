@@ -31,7 +31,7 @@
 #include "core/components_ng/render/ext_surface_callback_interface.h"
 #include "core/components_ng/render/render_surface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t SURFACE_QUEUE_SIZE = 5;
 #ifdef OHOS_PLATFORM
 struct SurfaceBufferNode;
@@ -114,7 +114,7 @@ public:
     void DrawBufferForXComponent(RSCanvas& canvas, float width, float height, float offsetX, float offsetY) override;
 
 #ifdef OHOS_PLATFORM
-    OHOS::sptr<OHOS::Surface> GetSurface() const
+    Keels::sptr<Keels::Surface> GetSurface() const
     {
         return producerSurface_;
     }
@@ -156,11 +156,11 @@ private:
     Axis axis_ = Axis::NONE;
     float webOffset_ = 0.0;
 #ifdef OHOS_PLATFORM
-    OHOS::sptr<OHOS::Surface> producerSurface_ = nullptr;
-    OHOS::sptr<IConsumerSurface> consumerSurface_ = nullptr;
-    OHOS::sptr<IBufferConsumerListener> drawBufferListener_ = nullptr;
+    Keels::sptr<Keels::Surface> producerSurface_ = nullptr;
+    Keels::sptr<IConsumerSurface> consumerSurface_ = nullptr;
+    Keels::sptr<IBufferConsumerListener> drawBufferListener_ = nullptr;
     struct NativeWindow* nativeWindow_ = nullptr;
-    sptr<OHOS::SurfaceDelegate> surfaceDelegate_;
+    sptr<Keels::SurfaceDelegate> surfaceDelegate_;
     std::queue<std::shared_ptr<SurfaceBufferNode>> availableBuffers_;
     std::list<std::shared_ptr<SurfaceBufferNode>> availableBufferList_;
     std::shared_ptr<Rosen::SurfaceBufferCallback> bufferCallback_;
@@ -199,7 +199,7 @@ private:
 #endif
 
 #ifdef OHOS_PLATFORM
-class ExtSurfaceCallback : public OHOS::SurfaceDelegate::ISurfaceCallback {
+class ExtSurfaceCallback : public Keels::SurfaceDelegate::ISurfaceCallback {
 public:
     explicit ExtSurfaceCallback(const WeakPtr<ExtSurfaceCallbackInterface>& interface) : weakInterface_(interface) {}
 
@@ -215,5 +215,5 @@ private:
     WeakPtr<ExtSurfaceCallbackInterface> weakInterface_;
 };
 #endif
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_ADAPTER_ROSEN_RENDER_SURFACE_H

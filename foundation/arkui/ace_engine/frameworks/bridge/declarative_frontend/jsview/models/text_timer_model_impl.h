@@ -21,7 +21,7 @@
 #include "core/components/texttimer/texttimer_controller.h"
 #include "core/components_ng/pattern/texttimer/text_timer_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class ACE_EXPORT TextTimerModelImpl : public TextTimerModel {
 public:
     RefPtr<TextTimerController> Create() override;
@@ -39,5 +39,5 @@ public:
 private:
     static RefPtr<TextTimerComponent> GetComponent();
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_TEXT_TIMER_MODEL_IMPL_H

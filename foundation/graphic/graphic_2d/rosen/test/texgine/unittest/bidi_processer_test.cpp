@@ -88,7 +88,7 @@ void InitMyMockVars(Style style)
 }
 } // namespace
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class BidiProcesserTest : public testing::Test {
@@ -347,4 +347,4 @@ HWTEST_F(BidiProcesserTest, ProcessBidiText3, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

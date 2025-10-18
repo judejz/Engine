@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components/common/layout/screen_system_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using GridSizeType = ScreenSizeType;
 
@@ -50,6 +50,6 @@ class GridLayoutInfo : public virtual AceType {
     DECLARE_ACE_TYPE(GridLayoutInfo, AceType);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_LAYOUT_GRID_LAYOUT_INFO_H

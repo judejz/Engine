@@ -20,8 +20,8 @@
 #include "pipeline/rs_render_thread.h"
 #include "ui/rs_surface_extractor.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 using namespace std;
 
 constexpr float X_RATIO = 0.5;

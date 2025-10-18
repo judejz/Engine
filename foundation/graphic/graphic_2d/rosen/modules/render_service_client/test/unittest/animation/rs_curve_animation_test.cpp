@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace ANIMATIONTEST;
 class RSCurveAnimationTest : public RSAnimationBaseTest {};
@@ -369,4 +369,4 @@ HWTEST_F(RSCurveAnimationTest, SetIsCustomTest002, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSCurveAnimationTest SetIsCustomTest002 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

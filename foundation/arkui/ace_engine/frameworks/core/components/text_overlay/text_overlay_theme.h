@@ -27,7 +27,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /**
  * DialogTheme defines color and styles of PopupComponent. PopupTheme should be built
@@ -273,6 +273,6 @@ private:
     InternalResource::ResourceId moreResourceId_ = InternalResource::ResourceId::NO_ID;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_OVERLAY_TEXT_OVERLAY_THEME_H

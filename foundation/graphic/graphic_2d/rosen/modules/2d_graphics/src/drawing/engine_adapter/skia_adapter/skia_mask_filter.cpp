@@ -19,7 +19,7 @@
 #include "utils/data.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaMaskFilter::SkiaMaskFilter() noexcept : filter_(nullptr) {}
@@ -61,4 +61,4 @@ bool SkiaMaskFilter::Deserialize(std::shared_ptr<Data> data)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

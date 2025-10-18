@@ -29,7 +29,7 @@
 #undef LOG_TAG
 #define LOG_TAG "TiffParser"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 namespace {
 constexpr auto TIFF_BYTEORDER_SIZE = 4;
@@ -100,4 +100,4 @@ size_t TiffParser::FindTiffPos(const byte* dataBuf, size_t bufLength)
     return tiffPos;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

@@ -23,7 +23,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class DividerPainter {
 public:
     DividerPainter(float constrainStrokeWidth, float dividerLength, bool vertical, std::optional<Color> dividerColor,
@@ -56,5 +56,5 @@ private:
     std::optional<Color> dividerColor_;
     std::optional<LineCap> lineCap_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_DIVIDER_PAINTER_H

@@ -17,7 +17,7 @@
 
 #include "rs_profiler_archive.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 RSCaptureData::RSCaptureData() = default;
 
@@ -140,4 +140,4 @@ void RSCaptureData::Serialize(Archive& archive)
     }
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

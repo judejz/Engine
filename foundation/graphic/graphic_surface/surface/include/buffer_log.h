@@ -18,7 +18,7 @@
 
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace {
 // The "0xD001401" is the domain ID for graphic module that alloted by the OS.
 #undef LOG_DOMAIN
@@ -122,6 +122,6 @@ namespace {
         }                                              \
     } else                                             \
         void(0)
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_SURFACE_INCLUDE_BUFFER_LOG_H

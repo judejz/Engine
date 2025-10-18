@@ -18,7 +18,7 @@
 
 #include "base/geometry/size.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class LayoutParam {
 public:
@@ -147,6 +147,6 @@ enum class MeasureType {
     DEFAULT  // user hasn't set the component size
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_LAYOUT_LAYOUT_PARAM_H

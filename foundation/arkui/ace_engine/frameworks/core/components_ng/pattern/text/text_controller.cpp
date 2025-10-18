@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void TextController::SetPattern(const WeakPtr<TextPattern>& pattern)
 {
     pattern_ = pattern;
@@ -48,4 +48,4 @@ WeakPtr<LayoutInfoInterface> TextController::GetLayoutInfoInterface()
     CHECK_NULL_RETURN(textPattern, nullptr);
     return textPattern->GetLayoutInfoInterface();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -29,7 +29,7 @@
 #include "pipeline/rs_render_content.h"
 #include "property/rs_property_drawable_frame_geometry.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace Drawing;
 namespace {
@@ -131,14 +131,14 @@ bool DoRSColorFilterDrawable(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoRSFrameGeometryDrawable(data, size); // RSFrameGeometryDrawable
-    OHOS::Rosen::DoRSClipFrameDrawable(data, size);     // RSClipFrameDrawable
-    OHOS::Rosen::DoRSColorFilterDrawable(data, size);   // RSColorFilterDrawable
+    Keels::Rosen::DoRSFrameGeometryDrawable(data, size); // RSFrameGeometryDrawable
+    Keels::Rosen::DoRSClipFrameDrawable(data, size);     // RSClipFrameDrawable
+    Keels::Rosen::DoRSColorFilterDrawable(data, size);   // RSColorFilterDrawable
     return 0;
 }

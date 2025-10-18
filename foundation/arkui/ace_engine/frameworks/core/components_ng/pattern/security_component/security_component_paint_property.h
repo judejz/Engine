@@ -21,7 +21,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SecurityComponentPaintProperty : public PaintProperty {
     DECLARE_ACE_TYPE(SecurityComponentPaintProperty, PaintProperty)
 
@@ -57,5 +57,5 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(BackgroundBorderStyle, BorderStyle, PROPERTY_UPDATE_RENDER);
     ACE_DISALLOW_COPY_AND_MOVE(SecurityComponentPaintProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SECURITY_COMPONENT_PAINT_PROPERTY_H

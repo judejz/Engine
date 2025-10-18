@@ -19,7 +19,7 @@
 
 #include "core/components_ng/render/adapter/rosen_window.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<FoldableWindow> FoldableWindow::CreateFoldableWindow(int32_t instanceId)
 {
     return AceType::MakeRefPtr<FoldableWindowOhos>(instanceId);
@@ -39,4 +39,4 @@ bool FoldableWindowOhos::IsFoldExpand()
         return false;
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

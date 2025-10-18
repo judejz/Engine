@@ -15,7 +15,7 @@
 
 #include "texgine/text_style.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 void FontFeatures::SetFeature(const std::string& ftag, int fvalue)
@@ -56,4 +56,4 @@ bool TextStyle::operator==(TextStyle const& rhs) const
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

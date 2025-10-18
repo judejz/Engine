@@ -18,9 +18,9 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUINavigatorModifier* GetNavigatorModifier();
 const CJUINavigatorModifier* GetCJUINavigatorModifier();
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_NAVIGATOR_MODIFIER_H

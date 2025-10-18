@@ -30,10 +30,10 @@
 #include "core/components_ng/pattern/web/web_model_ng.h"
 #include "core/pipeline/pipeline_base.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
-using namespace OHOS::Webview;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
+using namespace Keels::Webview;
 
 struct FfiWebEvent {
     const char* url;
@@ -42,7 +42,7 @@ struct FfiWebEvent {
     RefPtr<Result>* result;
 };
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 bool g_cjWebDebuggingAccess = false;
 constexpr int32_t PARENT_FIRST_VALUE = 2;
 RequestResultCallback g_requestResultcb = nullptr;
@@ -217,7 +217,7 @@ void RequestPermissionsFromUserWeb(CJWebPermissionRequest& request)
 
     free(cPermission);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 std::unordered_map<int32_t, CJWebWindowNewHandler::ChildWindowInfo> CJWebWindowNewHandler::controller_map_;
 extern "C" {
 void FfiOHOSAceFrameworkWebSetCallback(RequestResultCallback cb)
@@ -241,9 +241,9 @@ void FfiOHOSAceFrameworkWebCreate(const char* src, int64_t controllerId, int32_t
         std::function<void(const std::shared_ptr<BaseEventInfo>&)> requestPermissionsFromUserCallback = nullptr;
         requestPermissionsFromUserCallback = [controller](const std::shared_ptr<BaseEventInfo>& info) {
             auto* eventInfo = TypeInfoHelper::DynamicCast<WebPermissionRequestEvent>(info.get());
-            auto permissionObj = OHOS::Ace::Framework::CJWebPermissionRequest();
+            auto permissionObj = Keels::Ace::Framework::CJWebPermissionRequest();
             permissionObj.SetEvent(*eventInfo);
-            OHOS::Ace::Framework::RequestPermissionsFromUserWeb(permissionObj);
+            Keels::Ace::Framework::RequestPermissionsFromUserWeb(permissionObj);
         };
 
         int32_t parentNWebId = -1;

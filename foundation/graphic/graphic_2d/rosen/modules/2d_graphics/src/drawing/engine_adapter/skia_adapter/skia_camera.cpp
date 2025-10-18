@@ -16,7 +16,7 @@
 #include "skia_camera.h"
 
 #include "skia_matrix.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaCamera::SkiaCamera() noexcept : view_() {}
@@ -94,4 +94,4 @@ void SkiaCamera::ApplyToMatrix(Matrix& m)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

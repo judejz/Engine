@@ -19,10 +19,10 @@
 #include "core/event/ace_event_handler.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void CalendarModelImpl::Create(const CalendarModelData& calendarModelData)
 {
-    auto calendarComponent = AceType::MakeRefPtr<OHOS::Ace::CalendarComponentV2>("", "calendar");
+    auto calendarComponent = AceType::MakeRefPtr<Keels::Ace::CalendarComponentV2>("", "calendar");
     calendarComponent->SetCalendarDate(calendarModelData.date);
     calendarComponent->SetCalendarData(calendarModelData.currentData);
     calendarComponent->SetCalendarData(calendarModelData.preData);
@@ -344,4 +344,4 @@ RefPtr<CalendarComponentV2> CalendarModelImpl::GetComponent()
 
     return component;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

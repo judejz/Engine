@@ -26,7 +26,7 @@
 #include <unicode/plurrule.h>
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 class HapManager {
@@ -430,5 +430,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

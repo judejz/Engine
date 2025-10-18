@@ -19,7 +19,7 @@
 #include "ffrt_inner.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const static uint32_t NORMAL_RATE_MIN = 1;
@@ -101,4 +101,4 @@ void RSVideoFrameRateVote::DoReleaseCallback()
     releaseCallback_(surfaceNodeId_);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

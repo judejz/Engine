@@ -27,7 +27,7 @@
 // const char* FUNC_CONVERT_HAP_INFO = "OHOS_ConvertHapInfoV2";
 // }
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 CConfiguration CallConvertConfig(std::shared_ptr<Configuration> configuration)
@@ -117,4 +117,4 @@ CConfiguration CJAbilityStageContext::GetConfiguration()
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

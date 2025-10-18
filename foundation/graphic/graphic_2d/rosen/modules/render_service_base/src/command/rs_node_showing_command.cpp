@@ -19,7 +19,7 @@
 #include "platform/common/rs_log.h"
 #include "transaction/rs_marshalling_helper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSNodeGetShowingPropertyAndCancelAnimation::Registrar RSNodeGetShowingPropertyAndCancelAnimation::instance_;
 RSNodeGetShowingPropertiesAndCancelAnimation::Registrar RSNodeGetShowingPropertiesAndCancelAnimation::instance_;
@@ -228,4 +228,4 @@ void RSNodeGetAnimationsValueFraction::Process(RSContext& context)
     fraction_ = animation->GetValueFraction();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

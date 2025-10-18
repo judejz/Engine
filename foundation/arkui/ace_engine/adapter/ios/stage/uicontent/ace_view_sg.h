@@ -34,7 +34,7 @@
 #include "adapter/ios/entrance/mmi_event_convertor.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class ACE_FORCE_EXPORT AceViewSG : public AceView {
 public:
     explicit AceViewSG(int32_t id) : instanceId_(id)
@@ -46,7 +46,7 @@ public:
     ~AceViewSG() override = default;
 
     static AceViewSG* CreateView(int32_t instanceId);
-    static void SurfaceCreated(AceViewSG* view, OHOS::Rosen::Window* window);
+    static void SurfaceCreated(AceViewSG* view, Keels::Rosen::Window* window);
     static void SurfaceChanged(AceViewSG* view, int32_t width, int32_t height, int32_t orientation,
         WindowSizeChangeReason type = WindowSizeChangeReason::UNDEFINED);
     static void SurfacePositionChanged(AceViewSG* view, int32_t posX, int32_t posY);
@@ -101,9 +101,9 @@ public:
 #endif
 
     bool DispatchTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-        const RefPtr<OHOS::Ace::NG::FrameNode>& node = nullptr, const std::function<void()>& callback = nullptr);
+        const RefPtr<Keels::Ace::NG::FrameNode>& node = nullptr, const std::function<void()>& callback = nullptr);
     bool DispatchTouchEventTargetHitTest(
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::string& target);
+        const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, const std::string& target);
     bool DispatchKeyEvent(const KeyEventInfo& eventInfo);
 
     void DispatchEventToPerf(const TouchEvent& pointerEvent);
@@ -114,11 +114,11 @@ public:
     void NotifyDensityChanged(double density);
 
     void ProcessTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-        const RefPtr<OHOS::Ace::NG::FrameNode>& node = nullptr, const std::function<void()>& callback = nullptr);
+        const RefPtr<Keels::Ace::NG::FrameNode>& node = nullptr, const std::function<void()>& callback = nullptr);
     void ProcessDragEvent(
-        const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<OHOS::Ace::NG::FrameNode>& node);
+        const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<Keels::Ace::NG::FrameNode>& node);
     void ProcessDragEvent(
-        int32_t x, int32_t y, const DragEventAction& action, const RefPtr<OHOS::Ace::NG::FrameNode>& node);
+        int32_t x, int32_t y, const DragEventAction& action, const RefPtr<Keels::Ace::NG::FrameNode>& node);
 
     void SetPlatformResRegister(const RefPtr<PlatformResRegister>& resRegister)
     {
@@ -163,6 +163,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(AceViewSG);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_IOS_STAGE_ACE_VIEW_SG_H

@@ -23,7 +23,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/navigation/bar_item_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT BarItemLayoutAlgorithm : public LayoutAlgorithm {
     DECLARE_ACE_TYPE(BarItemLayoutAlgorithm, LayoutAlgorithm);
@@ -54,6 +54,6 @@ private:
     Dimension menuHeight_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_NAVIGATION_BAR_ITEM_LAYOUT_ALGORITHM_H

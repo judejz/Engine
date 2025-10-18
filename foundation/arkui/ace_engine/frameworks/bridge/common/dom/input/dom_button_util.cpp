@@ -17,7 +17,7 @@
 
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr uint32_t WATCH_BACKGROUND_COLOR = 0xff007dff;
@@ -273,4 +273,4 @@ void DOMButtonUtil::AddChildEvent(const RefPtr<ButtonComponent>& component, int3
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

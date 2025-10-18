@@ -27,7 +27,7 @@
 #include "image/image.h"
 #include "image/gpu_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSPixelMapUtil {
 public:
@@ -45,5 +45,5 @@ public:
         std::shared_ptr<Drawing::GPUContext> gpuContext, std::shared_ptr<Media::PixelMap> pixelMap);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_BASE_RENDER_RS_PIXEL_MAP_UTIL_H

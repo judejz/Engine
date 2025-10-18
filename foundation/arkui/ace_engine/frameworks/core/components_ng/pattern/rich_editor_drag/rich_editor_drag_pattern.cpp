@@ -23,7 +23,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<FrameNode> RichEditorDragPattern::CreateDragNode(
     const RefPtr<FrameNode>& hostNode, const RichEditorDragInfo& info)
 {
@@ -106,4 +106,4 @@ RefPtr<FrameNode> RichEditorDragPattern::CreateDragNode(
     dragPattern->InitSpanImageLayout(realImageChildren, realRectsForPlaceholders);
     return dragNode;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

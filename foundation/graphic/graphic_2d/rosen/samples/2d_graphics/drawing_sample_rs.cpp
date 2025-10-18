@@ -55,7 +55,7 @@
 #include "image_type.h"
 #include "pixel_map.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Media;
 using namespace Rosen;
 using namespace Drawing;
@@ -64,8 +64,8 @@ using namespace std;
 using TestFunc = std::function<void(Canvas&, uint32_t, uint32_t)>;
 namespace {
 #define LOG(fmt, ...)               \
-    ::OHOS::HiviewDFX::HiLog::Info( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "DrawingSampleRS" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+    ::Keels::HiviewDFX::HiLog::Info( \
+        ::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "DrawingSampleRS" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 } // namespace
 
 std::vector<TestFunc> testFuncVec;

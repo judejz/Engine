@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/scrollable/scrollable_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using ScrollIndexFunc = std::function<void(int32_t, int32_t)>;
 
 class WaterFlowEventHub : public ScrollableEventHub {
@@ -38,5 +38,5 @@ public:
 private:
     ScrollIndexFunc onScrollIndexEvent_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WATERFLOW_WATER_FLOW_EVENT_HUB_H

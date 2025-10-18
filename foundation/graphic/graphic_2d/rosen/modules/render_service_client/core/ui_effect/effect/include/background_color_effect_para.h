@@ -18,7 +18,7 @@
 #include "brightness_blender.h"
 #include "visual_effect_para.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class BackgroundColorEffectPara : public VisualEffectPara {
 public:
@@ -42,5 +42,5 @@ private:
     std::shared_ptr<Blender> blender_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // UIEFFECT_EFFECT_BACKGROUND_COLOR_EFFECT_PARA_H

@@ -16,7 +16,7 @@
 #define OHOS_RESOURCE_MANAGER_LOCALEMATCHER_H
 #include "res_locale.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 class LocaleMatcher {
@@ -89,5 +89,5 @@ public:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

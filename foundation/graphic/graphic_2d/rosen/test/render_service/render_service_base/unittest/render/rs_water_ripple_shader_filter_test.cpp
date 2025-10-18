@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSWaterRippleShaderFilterTest : public testing::Test {
 public:
@@ -55,4 +55,4 @@ HWTEST_F(RSWaterRippleShaderFilterTest, GenerateGEVisualEffectTest, TestSize.Lev
     EXPECT_FALSE(visualEffectContainer->filterVec_.empty());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

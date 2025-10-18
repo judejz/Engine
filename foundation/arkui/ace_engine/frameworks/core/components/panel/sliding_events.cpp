@@ -17,7 +17,7 @@
 
 #include "base/json/json_util.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::string SlidingPanelSizeChangeEvent::ToJSONString() const
 {
@@ -39,4 +39,4 @@ std::string SlidingPanelSizeChangeEvent::ToJSONString() const
     return std::string(R"("sizechange",)").append(result->ToString());
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

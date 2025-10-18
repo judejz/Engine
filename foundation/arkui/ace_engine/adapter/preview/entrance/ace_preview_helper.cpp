@@ -18,7 +18,7 @@
 #include <memory>
 #include <mutex>
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 std::unique_ptr<AcePreviewHelper> instance_ = nullptr;
 std::mutex mutex_;
@@ -33,4 +33,4 @@ AcePreviewHelper* AcePreviewHelper::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

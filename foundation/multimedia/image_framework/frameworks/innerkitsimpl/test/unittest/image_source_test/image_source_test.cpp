@@ -42,8 +42,8 @@
 #include "exif_metadata.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Media {
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test.jpg";
 static const std::string IMAGE_INPUT_EXIF_JPEG_PATH = "/data/local/tmp/image/test_exif.jpg";
@@ -169,7 +169,7 @@ HWTEST_F(ImageSourceTest, CreateImageSource004, TestSize.Level3)
     ASSERT_EQ(ret, true);
     uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
+    ret = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
     uint32_t size = 0;
     uint32_t errorCode = 0;
@@ -336,7 +336,7 @@ HWTEST_F(ImageSourceTest, CreateIncrementalPixelMap001, TestSize.Level3)
     ASSERT_EQ(fileRet, true);
     uint8_t* buffer = reinterpret_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    fileRet = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
+    fileRet = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(fileRet, true);
     uint32_t errorCode = 0;
     IncrementalSourceOptions incOpts;
@@ -511,7 +511,7 @@ HWTEST_F(ImageSourceTest, GetDecodeEvent001, TestSize.Level3)
     ASSERT_EQ(ret, true);
     uint8_t* buffer = reinterpret_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
+    ret = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -1901,13 +1901,13 @@ HWTEST_F(ImageSourceTest, ModifyImageProperty007, TestSize.Level3)
     uint32_t index = 0;
     std::string key = "GPSLongitudeRef";
     uint32_t retGetIn = imageSource->GetImagePropertyString(index, key, valueGetIn);
-    ASSERT_EQ(retGetIn, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retGetIn, Keels::Media::SUCCESS);
     ASSERT_EQ(valueGetIn, "W");
     std::string valueModify = "E";
     const int fd = open(IMAGE_INPUT_EXIF_JPEG_PATH.c_str(), O_RDWR | S_IRUSR | S_IWUSR);
     ASSERT_NE(fd, -1);
     int32_t retModify = imageSource->ModifyImageProperty(index, key, valueModify, fd);
-    ASSERT_EQ(retModify, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retModify, Keels::Media::SUCCESS);
 
     std::string checkStr;
     imageSource->GetImagePropertyString(index, key, checkStr);
@@ -1918,10 +1918,10 @@ HWTEST_F(ImageSourceTest, ModifyImageProperty007, TestSize.Level3)
         ImageSource::CreateImageSource(IMAGE_INPUT_EXIF_JPEG_PATH, opts, errorCode);
     ASSERT_NE(imageSourceOut, nullptr);
     uint32_t retGet = imageSourceOut->GetImagePropertyString(index, key, value);
-    ASSERT_EQ(retGet, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retGet, Keels::Media::SUCCESS);
     ASSERT_EQ(value, "E");
     retModify = imageSource->ModifyImageProperty(index, key, "W", fd);
-    ASSERT_EQ(retModify, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retModify, Keels::Media::SUCCESS);
 }
 
 /**
@@ -1940,11 +1940,11 @@ HWTEST_F(ImageSourceTest, ModifyImageProperty008, TestSize.Level3)
     uint32_t index = 0;
     std::string key = "GPSLongitudeRef";
     uint32_t retGetIn = imageSource->GetImagePropertyString(index, key, valueGetIn);
-    ASSERT_EQ(retGetIn, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retGetIn, Keels::Media::SUCCESS);
     ASSERT_EQ(valueGetIn, "W");
     std::string valueModify = "E";
     uint32_t retModify = imageSource->ModifyImageProperty(index, key, valueModify, IMAGE_INPUT_EXIF_JPEG_PATH);
-    ASSERT_EQ(retModify, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retModify, Keels::Media::SUCCESS);
 
     std::string checkStr;
     imageSource->GetImagePropertyString(index, key, checkStr);
@@ -1955,11 +1955,11 @@ HWTEST_F(ImageSourceTest, ModifyImageProperty008, TestSize.Level3)
         ImageSource::CreateImageSource(IMAGE_INPUT_EXIF_JPEG_PATH, opts, errorCode);
     ASSERT_NE(imageSourceOut, nullptr);
     uint32_t retGet = imageSourceOut->GetImagePropertyString(index, key, value);
-    ASSERT_EQ(retGet, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retGet, Keels::Media::SUCCESS);
     ASSERT_EQ(value, "E");
 
     retModify = imageSource->ModifyImageProperty(index, key, "W", IMAGE_INPUT_EXIF_JPEG_PATH);
-    ASSERT_EQ(retModify, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retModify, Keels::Media::SUCCESS);
 }
 
 /**
@@ -2114,4 +2114,4 @@ HWTEST_F(ImageSourceTest, ApplyGainMap001, TestSize.Level3)
     ASSERT_EQ(ret, false);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

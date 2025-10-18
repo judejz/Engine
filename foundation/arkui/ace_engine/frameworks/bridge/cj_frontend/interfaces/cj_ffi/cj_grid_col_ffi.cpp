@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/grid_col/grid_col_model_ng.h"
 #endif
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 #ifdef GRID_SUPPORTED
 namespace {

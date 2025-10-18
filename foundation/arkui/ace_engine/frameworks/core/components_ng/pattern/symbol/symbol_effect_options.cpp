@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/symbol/symbol_effect_options.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 SymbolEffectOptions::SymbolEffectOptions(SymbolEffectType effectType)
 {
@@ -35,4 +35,4 @@ bool SymbolEffectOptions::operator!=(const SymbolEffectOptions& other) const
     return !(operator==(other));
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

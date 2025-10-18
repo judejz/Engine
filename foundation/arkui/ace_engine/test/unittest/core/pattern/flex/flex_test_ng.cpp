@@ -38,7 +38,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const float OFFSET_TOP = 20.0f;
 const float OFFSET_LEFT = 0.0f;
@@ -1538,4 +1538,4 @@ HWTEST_F(FlexTestNg, FlexRowLayoutTest010, TestSize.Level1)
             childOffset, OffsetF(horizontalRemaining / 2 + i * (TWENTY_PERCENT_WIDTH + horizontalRemaining), 0.0f));
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

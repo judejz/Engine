@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/scroll_bar/scroll_bar_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool ScrollBarAccessibilityProperty::IsScrollable() const
 {
     auto frameNode = host_.Upgrade();
@@ -60,4 +60,4 @@ void ScrollBarAccessibilityProperty::SetSpecificSupportAction()
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

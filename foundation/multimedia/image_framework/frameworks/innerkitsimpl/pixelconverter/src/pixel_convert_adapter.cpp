@@ -36,7 +36,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PixelConvertAdapter"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 
@@ -282,4 +282,4 @@ bool PixelConvertAdapter::YUV420ToRGB888(const uint8_t* in, YuvImageInfo& srcInf
 }
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

@@ -58,7 +58,7 @@
 #define IF_COLOR(x) x
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 namespace {
@@ -367,4 +367,4 @@ void ScopedLogger::Finish()
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -31,7 +31,7 @@
 #include "platform/ohos/backend/rs_surface_ohos_vulkan.h"
 #include "platform/ohos/rs_render_service_connect_hub.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace Drawing;
 
@@ -300,23 +300,23 @@ bool DoCreateVkSemaphore(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoIsValid(data, size);                   // IsValid
-    OHOS::Rosen::DoDestroySemaphore(data, size);          // DestroySemaphore
-    OHOS::Rosen::DoRequestFrame(data, size);              // RequestFrame
-    OHOS::Rosen::DoFlushFrame(data, size);                // FlushFrame
-    OHOS::Rosen::DoSetColorSpace(data, size);             // SetColorSpace
-    OHOS::Rosen::DoSetSurfaceBufferUsage(data, size);     // SetSurfaceBufferUsage
-    OHOS::Rosen::DoSetSurfacePixelFormat(data, size);     // SetSurfacePixelFormat
-    OHOS::Rosen::DoSetUiTimeStamp(data, size);            // SetUiTimeStamp
-    OHOS::Rosen::DoSetSkContext(data, size);              // SetSkContext
-    OHOS::Rosen::DoSetNativeWindowInfo(data, size);       // SetNativeWindowInfo
-    OHOS::Rosen::DoRequestNativeWindowBuffer(data, size); // RequestNativeWindowBuffer
-    OHOS::Rosen::DoCreateVkSemaphore(data, size);         // CreateVkSemaphore
+    Keels::Rosen::DoIsValid(data, size);                   // IsValid
+    Keels::Rosen::DoDestroySemaphore(data, size);          // DestroySemaphore
+    Keels::Rosen::DoRequestFrame(data, size);              // RequestFrame
+    Keels::Rosen::DoFlushFrame(data, size);                // FlushFrame
+    Keels::Rosen::DoSetColorSpace(data, size);             // SetColorSpace
+    Keels::Rosen::DoSetSurfaceBufferUsage(data, size);     // SetSurfaceBufferUsage
+    Keels::Rosen::DoSetSurfacePixelFormat(data, size);     // SetSurfacePixelFormat
+    Keels::Rosen::DoSetUiTimeStamp(data, size);            // SetUiTimeStamp
+    Keels::Rosen::DoSetSkContext(data, size);              // SetSkContext
+    Keels::Rosen::DoSetNativeWindowInfo(data, size);       // SetNativeWindowInfo
+    Keels::Rosen::DoRequestNativeWindowBuffer(data, size); // RequestNativeWindowBuffer
+    Keels::Rosen::DoCreateVkSemaphore(data, size);         // CreateVkSemaphore
     return 0;
 }

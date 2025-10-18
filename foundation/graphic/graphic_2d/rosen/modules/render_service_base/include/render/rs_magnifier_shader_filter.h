@@ -18,7 +18,7 @@
 #include "render/rs_magnifier_para.h"
 #include "render/rs_shader_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSB_EXPORT RSMagnifierShaderFilter : public RSShaderFilter {
@@ -49,6 +49,6 @@ private:
     int32_t rotateDegree_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_MAGNIFIER_SHADER_FILTER_H

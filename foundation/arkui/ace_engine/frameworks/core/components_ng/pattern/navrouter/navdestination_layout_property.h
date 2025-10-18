@@ -24,7 +24,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT NavDestinationLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(NavDestinationLayoutProperty, LayoutProperty);
@@ -61,6 +61,6 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IgnoreLayoutSafeArea, SafeAreaExpandOpts, PROPERTY_UPDATE_MEASURE);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVROUTER_NAVDESTINATION_LAYOUT_PROPERTY_H

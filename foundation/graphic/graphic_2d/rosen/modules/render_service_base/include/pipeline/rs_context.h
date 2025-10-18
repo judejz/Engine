@@ -27,7 +27,7 @@
 #include "pipeline/rs_render_node_map.h"
 #include "pipeline/rs_render_frame_rate_linker_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum ClearMemoryMoment : uint32_t {
     FILTER_INVALID = 0,
@@ -196,6 +196,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_PIPELINE_RS_CONTEXT_H

@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/loading_progress/loading_progress_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 bool LoadingProgressPattern::OnDirtyLayoutWrapperSwap(
     const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool skipLayout)
@@ -178,4 +178,4 @@ RefPtr<FrameNode> LoadingProgressPattern::BuildContentModifierNode()
     LoadingProgressConfiguration loadingProgressConfiguration(enableLoading, enabled);
     return (makeFunc_.value())(loadingProgressConfiguration);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

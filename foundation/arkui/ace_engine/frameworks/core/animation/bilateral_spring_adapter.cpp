@@ -15,7 +15,7 @@
 
 #include "core/animation/bilateral_spring_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 double BilateralSpringAdapter::ResetControl(int32_t delta)
 {
@@ -106,4 +106,4 @@ void BilateralSpringAdapter::SetDeltaValue(double delta)
     }
 }
 
-}; // namespace OHOS::Ace
+}; // namespace Keels::Ace

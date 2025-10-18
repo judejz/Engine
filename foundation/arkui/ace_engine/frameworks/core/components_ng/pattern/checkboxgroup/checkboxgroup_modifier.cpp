@@ -23,7 +23,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint8_t ENABLED_ALPHA = 255;
 constexpr uint8_t DISABLED_ALPHA = 102;
@@ -307,4 +307,4 @@ void CheckBoxGroupModifier::DrawRectOrCircle(RSCanvas& canvas, const RSRoundRect
         canvas.DrawCircle(centerPt, radius);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

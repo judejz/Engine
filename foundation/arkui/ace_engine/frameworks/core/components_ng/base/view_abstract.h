@@ -50,7 +50,7 @@
 #include "core/components_ng/property/progress_mask_property.h"
 #include "core/components_ng/property/transition_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct OptionParam {
     std::string value;
     std::string icon;
@@ -167,10 +167,10 @@ public:
     static void SetBorderImageSource(const std::string& bdImageSrc);
 
     // visual
-    static void SetVisualEffect(const OHOS::Rosen::VisualEffect* visualEffect);
-    static void SetBackgroundFilter(const OHOS::Rosen::Filter* backgroundFilter);
-    static void SetForegroundFilter(const OHOS::Rosen::Filter* foregroundFilter);
-    static void SetCompositingFilter(const OHOS::Rosen::Filter* compositingFilter);
+    static void SetVisualEffect(const Keels::Rosen::VisualEffect* visualEffect);
+    static void SetBackgroundFilter(const Keels::Rosen::Filter* backgroundFilter);
+    static void SetForegroundFilter(const Keels::Rosen::Filter* foregroundFilter);
+    static void SetCompositingFilter(const Keels::Rosen::Filter* compositingFilter);
 
     // outer border
     static void SetOuterBorderRadius(const BorderRadiusProperty& value);
@@ -294,21 +294,21 @@ public:
     static void SetDraggable(bool draggable);
     static void SetDragPreviewOptions(const DragPreviewOption& previewOption);
     static void SetOnDragStart(
-        std::function<DragDropInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragStart);
+        std::function<DragDropInfo(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragStart);
     static void SetOnPreDrag(std::function<void(const PreDragStatus)>&& onPreDragFunc);
     static void SetOnPreDrag(FrameNode* frameNode, std::function<void(const PreDragStatus)>&& onPreDragFunc);
     static void SetOnDragEnter(
-        std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragEnter);
+        std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragEnter);
     static void SetOnDragLeave(
-        std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragLeave);
+        std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragLeave);
     static void SetOnDragMove(
-        std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragMove);
-    static void SetOnDrop(std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDrop);
+        std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragMove);
+    static void SetOnDrop(std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDrop);
     static void SetOnDrop(FrameNode* frameNode, NG::OnDragDropFunc&& onDrop);
 
-    static void SetOnDragEnd(std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)>&& onDragEnd);
+    static void SetOnDragEnd(std::function<void(const RefPtr<Keels::Ace::DragEvent>&)>&& onDragEnd);
     static void SetOnDragEnd(
-        FrameNode* frameNode, std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)>&& onDragEnd);
+        FrameNode* frameNode, std::function<void(const RefPtr<Keels::Ace::DragEvent>&)>&& onDragEnd);
     static void SetMonopolizeEvents(bool monopolizeEvents);
     static void SetDragEventStrictReportingEnabled(bool dragEventStrictReportingEnabled);
 
@@ -610,13 +610,13 @@ public:
         double distanceThreshold = std::numeric_limits<double>::infinity());
     static void SetOnTouch(FrameNode* frameNode, TouchEventFunc&& touchEventFunc);
     static void SetOnDragStart(FrameNode* frameNode,
-        std::function<DragDropInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragStart);
+        std::function<DragDropInfo(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragStart);
     static void SetOnDragEnter(FrameNode* frameNode,
-        std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragEnter);
+        std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragEnter);
     static void SetOnDragMove(FrameNode* frameNode,
-        std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragMove);
+        std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragMove);
     static void SetOnDragLeave(FrameNode* frameNode,
-        std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragLeave);
+        std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragLeave);
     static void SetOnMouse(FrameNode* frameNode, OnMouseEventFunc&& onMouseEventFunc);
     static void SetOnHover(FrameNode* frameNode, OnHoverFunc&& onHoverEventFunc);
     static void SetOnKeyEvent(FrameNode* frameNode, OnKeyCallbackFunc&& onKeyCallback);
@@ -758,6 +758,6 @@ private:
     static void AddOverlayToFrameNode(const RefPtr<NG::FrameNode>& overlayNode, const std::optional<Alignment>& align,
         const std::optional<Dimension>& offsetX, const std::optional<Dimension>& offsetY);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_VIEW_ABSTRACT_H

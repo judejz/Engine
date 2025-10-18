@@ -20,11 +20,11 @@
 
 #include "core/common/interaction/interaction_interface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
-class SurfaceNodeListener : public OHOS::Rosen::IWindowSurfaceNodeListener {
+class SurfaceNodeListener : public Keels::Rosen::IWindowSurfaceNodeListener {
 public:
-    explicit SurfaceNodeListener(std::shared_ptr<OHOS::Rosen::Window> dragWindow, const DragDataCore& dragData)
+    explicit SurfaceNodeListener(std::shared_ptr<Keels::Rosen::Window> dragWindow, const DragDataCore& dragData)
         : dragWindow_(dragWindow), dragData(dragData) {};
     ~SurfaceNodeListener() = default;
 
@@ -34,7 +34,7 @@ public:
 
     void OnSurfaceNodeDestroyed() {}
 
-    std::shared_ptr<OHOS::Rosen::Window> dragWindow_;
+    std::shared_ptr<Keels::Rosen::Window> dragWindow_;
     DragDataCore dragData;
 };
 
@@ -49,7 +49,7 @@ public:
     int32_t SetMouseDragMonitorState(bool state) override;
 
     int32_t StartDrag(
-        const DragDataCore& dragData, std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback) override;
+        const DragDataCore& dragData, std::function<void(const Keels::Ace::DragNotifyMsg&)> callback) override;
 
     int32_t UpdateDragStyle(DragCursorStyleCore style, const int32_t eventId = -1) override;
 
@@ -81,10 +81,10 @@ public:
     int32_t UpdatePointAction(const std::shared_ptr<MMI::PointerEvent>& pointerEvent);
 
 private:
-    std::shared_ptr<OHOS::Rosen::Window> GetDragWindow();
+    std::shared_ptr<Keels::Rosen::Window> GetDragWindow();
     void RegisterDragWindow();
     void SetSVGFilePath();
-    OHOS::sptr<SurfaceNodeListener> surfaceNodeListener_;
+    Keels::sptr<SurfaceNodeListener> surfaceNodeListener_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_INTERACTION_IMPL_H

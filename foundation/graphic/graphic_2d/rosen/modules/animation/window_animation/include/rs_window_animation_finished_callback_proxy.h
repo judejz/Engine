@@ -22,7 +22,7 @@
 
 #include "rs_iwindow_animation_finished_callback.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSWindowAnimationFinishedCallbackProxy : public IRemoteProxy<RSIWindowAnimationFinishedCallback> {
 public:
@@ -36,6 +36,6 @@ private:
     static inline BrokerDelegator<RSWindowAnimationFinishedCallbackProxy> delegator_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // WINDOW_ANIMATION_RS_WINDOW_ANIMATION_FINISHED_CALLBACK_PROXY_H

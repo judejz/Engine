@@ -21,7 +21,7 @@
 #include "base/geometry/ng/rect_t.h"
 #include "core/components_ng//pattern/text_field/text_selector.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT InputAIChecker {
 public:
     constexpr static float FLOAT_DIFF_COMPARE = 1.0f;
@@ -35,6 +35,6 @@ public:
 
     static bool IsMultiClickAtBoundary(const NG::OffsetF& handleOffset, const NG::RectF& textRect);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // OPENHARMONY_TEXT_INPUT_AI_CHECKER_H

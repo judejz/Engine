@@ -23,7 +23,7 @@
 #include "text/font_mgr.h"
 #include "utils/drawing_macros.h"
 
-using RSFontMgr = OHOS::Rosen::Drawing::FontMgr;
+using RSFontMgr = Keels::Rosen::Drawing::FontMgr;
 
 namespace rosen {
 class DRAWING_API FontCollectionTxt : public FontCollectionTxtBase {

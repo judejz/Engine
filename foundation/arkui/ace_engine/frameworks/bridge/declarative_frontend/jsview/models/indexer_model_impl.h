@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/indexer/indexer_model.h"
 
-namespace OHOS::Ace::Framework {
-class IndexerModelImpl : public OHOS::Ace::IndexerModel {
+namespace Keels::Ace::Framework {
+class IndexerModelImpl : public Keels::Ace::IndexerModel {
 public:
     void Create(std::vector<std::string>& indexerArray, int32_t selectedVal) override;
     void SetSelectedColor(const std::optional<Color>& color) override;
@@ -45,5 +45,5 @@ public:
     void SetAutoCollapse(bool state) override {}
     void SetEnableHapticFeedback(bool state) override {}
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_FORM_MODEL_IMPL_H

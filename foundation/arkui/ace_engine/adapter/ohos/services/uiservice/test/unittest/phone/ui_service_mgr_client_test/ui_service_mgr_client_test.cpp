@@ -26,7 +26,7 @@
 using namespace testing::ext;
 using namespace testing;
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class UIServiceMgrClientTest : public testing::Test {
 public:
@@ -161,4 +161,4 @@ HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_ReturnRequest_0100, TestSize
     GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_ReturnRequest_0100 end";
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

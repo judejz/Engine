@@ -18,7 +18,7 @@
 #include <iremote_proxy.h>
 #include "ui_service_interface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class UIServiceProxy : public IRemoteProxy<IUIService> {
 public:
@@ -34,5 +34,5 @@ private:
     static inline BrokerDelegator<UIServiceProxy> delegator_;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_AAFWK_UI_SERVICE_PROXY_H

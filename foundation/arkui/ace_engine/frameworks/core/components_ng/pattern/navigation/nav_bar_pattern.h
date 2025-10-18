@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/navigation/title_bar_layout_property.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class NavBarPattern : public Pattern, public FocusView {
     DECLARE_ACE_TYPE(NavBarPattern, Pattern, FocusView);
@@ -198,6 +198,6 @@ private:
     bool isWindowFocus_ = true;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_NAV_BAR_PATTERN_H

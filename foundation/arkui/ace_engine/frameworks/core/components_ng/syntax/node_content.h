@@ -22,7 +22,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/base/ui_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class NodeContent : public AceType {
     DECLARE_ACE_TYPE(NodeContent, AceType)
@@ -75,5 +75,5 @@ private:
     bool onMainTree_ = false;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_NODE_CONTENT_H

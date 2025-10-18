@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_ng/property/measure_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void GridAdaptiveLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
@@ -210,4 +210,4 @@ OffsetF GridAdaptiveLayoutAlgorithm::CalculateChildOffset(int32_t index, LayoutW
     return padding.Offset() + OffsetF(positionX, positionY);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

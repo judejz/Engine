@@ -18,7 +18,7 @@
 #include <string>
 #include <securec.h>
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr int STRING_BUF_SIZE = 4096;
 class DfxString {
 public:
@@ -60,5 +60,5 @@ private:
     }
     std::string str_;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif

@@ -19,7 +19,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 class UtilsSortedVector : public testing::Test {
 };
@@ -596,4 +596,4 @@ HWTEST_F(UtilsSortedVector, testAddNotAllowDuplicate, TestSize.Level0)
     }
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

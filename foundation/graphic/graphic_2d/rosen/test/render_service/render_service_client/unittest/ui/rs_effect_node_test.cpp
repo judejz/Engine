@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSEffectNodeTest : public testing::Test {
 public:
@@ -86,4 +86,4 @@ HWTEST_F(RSEffectNodeTest, SetFreeze, TestSize.Level1)
     RSTransactionProxy::instance_ = new RSTransactionProxy();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

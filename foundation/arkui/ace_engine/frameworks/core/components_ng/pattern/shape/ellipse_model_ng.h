@@ -19,13 +19,13 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/shape/ellipse_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT EllipseModelNG : public OHOS::Ace::EllipseModel {
+class ACE_EXPORT EllipseModelNG : public Keels::Ace::EllipseModel {
 public:
     void Create() override;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_ELLIPSE_MODEL_NG_H

@@ -20,7 +20,7 @@
 
 #include "variant_span.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define MAX_INT_VALUE 0x7FFFFFFF
@@ -54,6 +54,6 @@ struct LineMetrics {
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_LINE_METRICS_H

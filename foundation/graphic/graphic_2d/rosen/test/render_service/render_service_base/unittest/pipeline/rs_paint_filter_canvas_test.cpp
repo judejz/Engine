@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 const float_t SET_ALPHA = 0.1f;
 const float_t SET_XORY1 = 0.1f;
@@ -1481,4 +1481,4 @@ HWTEST_F(RSPaintFilterCanvasTest, AttachBrushAndAttachBrushTest007, TestSize.Lev
     paintFilterCanvasBase->SaveLayer(saveLayerRec);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

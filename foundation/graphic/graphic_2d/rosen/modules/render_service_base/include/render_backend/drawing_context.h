@@ -24,7 +24,7 @@
 
 #include "rs_render_surface_frame.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class DrawingContext {
 public:
@@ -43,5 +43,5 @@ private:
     RenderType renderType_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

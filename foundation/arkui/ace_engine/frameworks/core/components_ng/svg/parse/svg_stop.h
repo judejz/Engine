@@ -19,7 +19,7 @@
 #include "core/components_ng/svg/parse/svg_attributes_parser.h"
 #include "core/components_ng/svg/parse/svg_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgStop : public SvgNode {
     DECLARE_ACE_TYPE(SvgStop, SvgNode);
@@ -36,6 +36,6 @@ private:
     SvgStopAttribute stopAttr_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_STOP_H

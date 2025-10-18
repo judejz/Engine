@@ -74,7 +74,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double ICON_SIZE = 24;
 constexpr double ICON_HOT_ZONE_SIZE = 40;
@@ -1478,4 +1478,4 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue034, TestSize.Level1)
      */
     EXPECT_EQ(json->GetString("lineHeight"), "3.00px");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

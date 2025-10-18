@@ -25,8 +25,8 @@
 #include <include/core/SkPicture.h>
 #include <include/core/SkRegion.h>
 
-using namespace OHOS::Rosen;
-namespace OHOS {
+using namespace Keels::Rosen;
+namespace Keels {
 namespace {
 const uint8_t* g_data = nullptr;
 size_t g_size = 0;
@@ -55,12 +55,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
 {
     return true;
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

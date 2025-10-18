@@ -43,7 +43,7 @@
 #include "core/event/mouse_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<ViewAbstractModel> ViewAbstractModel::instance_ = nullptr;
 std::mutex ViewAbstractModel::mutex_;
@@ -68,9 +68,9 @@ ViewAbstractModel* ViewAbstractModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t LONG_PRESS_DURATION = 800;
 constexpr int32_t HOVER_IMAGE_LONG_PRESS_DURATION = 250;
@@ -710,4 +710,4 @@ std::string ViewAbstractModelNG::GetAccessibilityImportance(FrameNode* frameNode
     return accessibilityProperty->GetAccessibilityLevel();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

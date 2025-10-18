@@ -27,7 +27,7 @@
 #include "errors.h"
 #include "common_errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 
 /**

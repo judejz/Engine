@@ -21,7 +21,7 @@
 #include "line_metrics.h"
 #include "texgine/typography_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 struct ScoredSpan {
@@ -47,6 +47,6 @@ public:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_LINE_BREAKER_H

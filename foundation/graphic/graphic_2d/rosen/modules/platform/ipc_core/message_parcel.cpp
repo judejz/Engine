@@ -17,7 +17,7 @@
 
 #include "iremote_object.h"
 
-namespace OHOS {
+namespace Keels {
 MessageParcel::MessageParcel()
     : Parcel(), writeRawDataFd_(-1), readRawDataFd_(-1), kernelMappedWrite_(nullptr), kernelMappedRead_(nullptr),
       rawData_(nullptr), rawDataSize_(0)
@@ -120,4 +120,4 @@ int32_t MessageParcel::ReadException()
 {
     return -1;
 }
-} // namespace OHOS
+} // namespace Keels

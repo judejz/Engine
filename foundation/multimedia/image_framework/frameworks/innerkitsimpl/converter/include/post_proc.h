@@ -22,7 +22,7 @@
 #include "pixel_map.h"
 #include "scan_line_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 enum class CropValue : int32_t { INVALID, VALID, NOCROP };
 
@@ -70,6 +70,6 @@ private:
     DecodeOptions decodeOpts_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_CONVERTER_INCLUDE_POST_PROC_H

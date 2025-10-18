@@ -22,7 +22,7 @@
 
 #include "core/image/image_cache.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct CachedImage {
 #ifndef USE_ROSEN_DRAWING
@@ -35,6 +35,6 @@ struct CachedImage {
     uint32_t uniqueId = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_SK_IMAGE_CACHE_H

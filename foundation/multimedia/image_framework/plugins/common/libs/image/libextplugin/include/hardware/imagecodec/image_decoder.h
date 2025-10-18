@@ -18,7 +18,7 @@
 
 #include "hardware/imagecodec/image_codec.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 class ImageDecoder : public ImageCodec {
 public:
     ImageDecoder();
@@ -58,6 +58,6 @@ private:
     bool enableHeifGrid_ = false;
     sptr<SurfaceBuffer> outputBuffer_;
 };
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin
 
 #endif // IMAGE_DECODER_H

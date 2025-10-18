@@ -17,7 +17,7 @@
 #include "render/rs_image_cache.h"
 #include "pixel_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // modify the RSImageCache instance as global to extend life cycle, fix destructor crash
 
@@ -262,4 +262,4 @@ void RSImageCache::ReleaseDrawingImageCacheByPixelMapId(uint64_t uniqueId, pid_t
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

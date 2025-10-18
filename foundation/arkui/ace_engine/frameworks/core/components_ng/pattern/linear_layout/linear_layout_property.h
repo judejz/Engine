@@ -25,7 +25,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/components_v2/inspector/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT LinearLayoutProperty : public FlexLayoutProperty {
     DECLARE_ACE_TYPE(LinearLayoutProperty, FlexLayoutProperty);
 
@@ -138,6 +138,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(LinearLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_LAYOUTS_LAYOUT_PROPERTY_H

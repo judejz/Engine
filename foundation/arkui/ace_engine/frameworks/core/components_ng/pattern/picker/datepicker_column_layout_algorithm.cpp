@@ -24,7 +24,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const int32_t DIVIDER_SIZE = 2;
 const float ITEM_HEIGHT_HALF = 2.0f;
@@ -268,4 +268,4 @@ float DatePickerColumnLayoutAlgorithm::ReCalcItemHeightScale(const Dimension& us
     return fontScale;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

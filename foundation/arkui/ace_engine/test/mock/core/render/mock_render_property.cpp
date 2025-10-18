@@ -15,7 +15,7 @@
 
 #include "core/components_ng/render/render_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void BorderProperty::ToJsonValue(std::unique_ptr<JsonValue>& json) const {}
 void RenderPositionProperty::ToJsonValue(std::unique_ptr<JsonValue>& json) const {}
 void GraphicsProperty::ToJsonValue(std::unique_ptr<JsonValue>& json) const {}
@@ -25,4 +25,4 @@ void ClipProperty::ToJsonValue(std::unique_ptr<JsonValue>& json) const {}
 void GradientProperty::ToJsonValue(std::unique_ptr<JsonValue>& json) const {}
 void TransformProperty::ToJsonValue(std::unique_ptr<JsonValue>& json) const {}
 void PointLightProperty::ToJsonValue(std::unique_ptr<JsonValue>& json) const {}
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

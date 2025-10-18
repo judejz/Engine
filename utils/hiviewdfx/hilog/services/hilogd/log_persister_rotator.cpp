@@ -27,7 +27,7 @@
 constexpr uint8_t MAX_TIME_BUF_SIZE = 32;
 constexpr uint8_t MAX_LOG_INDEX_LEN = 4;
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 std::string GetFileNameIndex(const int index)
 {
@@ -194,4 +194,4 @@ void LogPersisterRotator::WriteRecoveryInfo()
     m_infoFile.sync();
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

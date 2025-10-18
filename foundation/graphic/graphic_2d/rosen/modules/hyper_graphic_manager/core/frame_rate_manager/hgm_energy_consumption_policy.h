@@ -22,7 +22,7 @@
 
 #include "animation/rs_frame_rate_range.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class HgmEnergyConsumptionPolicy {
 public:
     static HgmEnergyConsumptionPolicy& Instance();
@@ -57,6 +57,6 @@ private:
     void ConverStrToInt(int& targetNum, std::string sourceStr, int defaultValue);
     void SetEnergyConsumptionRateRange(FrameRateRange& rsRange, int idleFps);
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif

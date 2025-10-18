@@ -21,14 +21,14 @@
 #include "core/components/divider/divider_theme.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void DividerModelImpl::Create()
 {
-    RefPtr<Component> dividerComponent = AceType::MakeRefPtr<OHOS::Ace::DividerComponent>();
+    RefPtr<Component> dividerComponent = AceType::MakeRefPtr<Keels::Ace::DividerComponent>();
     auto theme = JSViewAbstract::GetTheme<DividerTheme>();
     if (theme) {
-        auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(dividerComponent);
+        auto component = AceType::DynamicCast<Keels::Ace::DividerComponent>(dividerComponent);
         component->SetDividerColor(theme->GetColor());
     }
     ViewStackProcessor::GetInstance()->ClaimElementId(dividerComponent);
@@ -37,7 +37,7 @@ void DividerModelImpl::Create()
 void DividerModelImpl::Vertical(bool value)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::DividerComponent>(stack->GetMainComponent());
     if (component) {
         component->SetVertical(value);
     }
@@ -52,7 +52,7 @@ void DividerModelImpl::Vertical(bool value)
 void DividerModelImpl::DividerColor(const Color& value)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::DividerComponent>(stack->GetMainComponent());
     if (component) {
         component->SetDividerColor(value);
     }
@@ -60,7 +60,7 @@ void DividerModelImpl::DividerColor(const Color& value)
 void DividerModelImpl::StrokeWidth(const Dimension& value)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::DividerComponent>(stack->GetMainComponent());
     if (component) {
         component->SetStrokeWidth(value);
     }
@@ -68,10 +68,10 @@ void DividerModelImpl::StrokeWidth(const Dimension& value)
 void DividerModelImpl::LineCap(const enum LineCap& value)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::DividerComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::DividerComponent>(stack->GetMainComponent());
     if (component) {
         component->SetLineCap(value);
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

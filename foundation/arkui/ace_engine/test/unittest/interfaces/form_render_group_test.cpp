@@ -25,7 +25,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr char FORM_RENDER_STATE[] = "ohos.extra.param.key.form_render_state";
 constexpr char FORM_RENDERER_COMP_ID[] = "ohos.extra.param.key.form_comp_id";
@@ -43,13 +43,13 @@ public:
 HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_001, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "FormRenderGroupTest_001 start";
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderGroupTest_001");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderGroupTest_001");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto group = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(group);
-    OHOS::AAFwk::Want want;
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AAFwk::Want want;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formJsInfo.bundleName = "bundleName";
     formJsInfo.moduleName = "moduleName";
     formJsInfo.formId = 1;
@@ -67,9 +67,9 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_001, TestSize.Level1)
 HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_002, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "FormRenderGroupTest_002 start";
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderGroupTest_002");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderGroupTest_002");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto group = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(group);
     group->OnUnlock();
@@ -83,12 +83,12 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_002, TestSize.Level1)
 HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_003, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "FormRenderGroupTest_003 start";
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderGroupTest_003");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderGroupTest_003");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto group = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(group);
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formJsInfo.bundleName = "bundleName";
     formJsInfo.moduleName = "moduleName";
     group->UpdateForm(formJsInfo);
@@ -104,9 +104,9 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_003, TestSize.Level1)
 HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_004, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "FormRenderGroupTest_004 start";
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderGroupTest_004");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderGroupTest_004");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto group = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(group);
     std::string id = "123456";
@@ -121,13 +121,13 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_004, TestSize.Level1)
 HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_005, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "FormRenderGroupTest_005 start";
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderGroupTest_005");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderGroupTest_005");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto group = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(group);
-    OHOS::AAFwk::Want want;
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AAFwk::Want want;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formJsInfo.bundleName = "bundleName";
     formJsInfo.moduleName = "moduleName";
     group->AddForm(want, formJsInfo);
@@ -142,12 +142,12 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_005, TestSize.Level1)
 HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_006, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "FormRenderGroupTest_006 start";
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderGroupTest_006");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderGroupTest_006");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto group = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(group);
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formJsInfo.bundleName = "bundleName";
     formJsInfo.moduleName = "moduleName";
     formJsInfo.formId = 2;
@@ -163,12 +163,12 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_006, TestSize.Level1)
 HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_007, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "FormRenderGroupTest_007 start";
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderGroupTest_007");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderGroupTest_007");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto group = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(group);
-    std::shared_ptr<OHOS::AppExecFwk::Configuration> config;
+    std::shared_ptr<Keels::AppExecFwk::Configuration> config;
     group->UpdateConfiguration(config);
     GTEST_LOG_(INFO) << "FormRenderGroupTest_007 end";
 }
@@ -180,9 +180,9 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_007, TestSize.Level1)
 HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_008, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "FormRenderGroupTest_008 start";
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderGroupTest_008");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderGroupTest_008");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto group = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(group);
     EXPECT_EQ(true, group->IsFormRequestsEmpty());
@@ -196,9 +196,9 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_008, TestSize.Level1)
 HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_009, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "FormRenderGroupTest_009 start";
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderGroupTest_009");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderGroupTest_009");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto group = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(group);
     std::vector<FormRequest> from_ = group->GetAllRendererFormRequests();
@@ -212,9 +212,9 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_009, TestSize.Level1)
 HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_010, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "FormRenderGroupTest_010 start";
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderGroupTest_010");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderGroupTest_010");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto group = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(group);
     std::string data = "123";
@@ -229,9 +229,9 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_010, TestSize.Level1)
 HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_011, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "FormRenderGroupTest_011 start";
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderGroupTest_011");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderGroupTest_011");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     FormRendererGroup group(nullptr, nullptr, eventHandler);
     GTEST_LOG_(INFO) << "FormRenderGroupTest_011 end";
 }
@@ -244,16 +244,16 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_011, TestSize.Level1)
 HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_022, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "FormRenderGroupTest_022 start";
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderGroupTest_022");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderGroupTest_022");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto group = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(group);
     std::pair<std::vector<std::string>, std::string> compIdPair = group->GetOrderedAndCurrentCompIds();
     EXPECT_EQ(true, compIdPair.first.empty());
     EXPECT_EQ(true, compIdPair.second.empty());
-    OHOS::AAFwk::Want want;
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AAFwk::Want want;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formJsInfo.formId = 1;
     std::string compId1 = "comp1";
     want.SetParam(FORM_RENDERER_COMP_ID, compId1);
@@ -282,13 +282,13 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_022, TestSize.Level1)
 HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_023, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "FormRenderGroupTest_023 start";
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderGroupTest_023");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderGroupTest_023");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     auto group = FormRendererGroup::Create(nullptr, nullptr, eventHandler);
     EXPECT_TRUE(group);
-    OHOS::AAFwk::Want want;
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AAFwk::Want want;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formJsInfo.formId = 1;
     std::string compId1 = "comp1";
     want.SetParam(FORM_RENDERER_COMP_ID, compId1);
@@ -316,4 +316,4 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_023, TestSize.Level1)
     EXPECT_EQ(compId2, compIdPair.second);
     GTEST_LOG_(INFO) << "FormRenderGroupTest_023 end";
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

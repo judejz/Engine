@@ -27,7 +27,7 @@
 #include "base/utils/noncopyable.h"
 #include "base/utils/singleton.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class WebResourceRequestObject : public Referenced {
 public:
     virtual std::map<std::string, std::string> GetRequestHeader(void* object) = 0;
@@ -344,5 +344,5 @@ private:
 };
 inline WebObjectEventManager::WebObjectEventManager() = default;
 inline WebObjectEventManager::~WebObjectEventManager() = default;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

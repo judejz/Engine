@@ -21,7 +21,7 @@
 
 #include "core/components_ng/render/color_filter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // Paint is interface for drawing styles.
 class SkiaColorFilter : public ColorFilter {
@@ -36,6 +36,6 @@ private:
     sk_sp<SkColorFilter> rawColorFilter_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_SKIA_COLOR_FILTER_H

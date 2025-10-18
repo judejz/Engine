@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/hyperlink/hyperlink_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class HyperlinkPattern : public TextPattern {
     DECLARE_ACE_TYPE(HyperlinkPattern, TextPattern);
 
@@ -68,6 +68,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(HyperlinkPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_HYPERLINK_HYPERLINK_PATTERN_H

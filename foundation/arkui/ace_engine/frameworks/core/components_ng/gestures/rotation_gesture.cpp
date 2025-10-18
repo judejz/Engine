@@ -17,7 +17,7 @@
 
 #include "core/components_ng/gestures/recognizers/rotation_recognizer.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double MAX_ANGLE = 360.0;
 } // namespace
@@ -63,4 +63,4 @@ RefPtr<NGGestureRecognizer> RotationGesture::CreateRecognizer()
     return rotationRecognizer;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -17,7 +17,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class SymbolModifier : public AceType {
     DECLARE_ACE_TYPE(SymbolModifier, AceType);
@@ -27,6 +27,6 @@ public:
     ~SymbolModifier() override = default;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYMBOL_MODIFIER_H

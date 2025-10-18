@@ -25,7 +25,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/picker/picker_type_define.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class CalendarEdgeAlign {
     EDGE_ALIGN_START = 0,
     EDGE_ALIGN_CENTER,
@@ -53,5 +53,5 @@ struct CalendarPickerOption {
     DimensionOffset offset = DimensionOffset();
     PickerTextStyle textStyle;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CALENDAR_CALENDAR_TYPE_DEFINE_H

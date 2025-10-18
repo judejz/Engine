@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class ConsumerSurfaceTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -165,10 +165,10 @@ HWTEST_F(ConsumerSurfaceTest, QueueSize001, Function | MediumTest | Level2)
 {
     ASSERT_EQ(cs->GetQueueSize(), (uint32_t)SURFACE_DEFAULT_QUEUE_SIZE);
     GSError ret = cs->SetQueueSize(2);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = cs->SetQueueSize(SURFACE_MAX_QUEUE_SIZE + 1);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 
     ASSERT_EQ(cs->GetQueueSize(), 2u);
 }
@@ -189,10 +189,10 @@ HWTEST_F(ConsumerSurfaceTest, QueueSize002, Function | MediumTest | Level2)
     ASSERT_EQ(bqp->GetQueueSize(), 2u);
 
     GSError ret = cs->SetQueueSize(1);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = cs->SetQueueSize(2);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -209,7 +209,7 @@ HWTEST_F(ConsumerSurfaceTest, QueueSize003, Function | MediumTest | Level2)
     uint32_t size = surface_->GetQueueSize();
     ASSERT_EQ(size, 0);
     GSError ret = surface_->SetQueueSize(1);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -227,7 +227,7 @@ HWTEST_F(ConsumerSurfaceTest, DefaultWidthAndHeight001, Function | MediumTest | 
     int32_t width = 0;
     int32_t height = 0;
     GSError ret = surface_->SetDefaultWidthAndHeight(width, height);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     width = surface_->GetDefaultWidth();
     ASSERT_EQ(width, -1);
     height = surface_->GetDefaultHeight();
@@ -250,7 +250,7 @@ HWTEST_F(ConsumerSurfaceTest, DefaultWidthAndHeight002, Function | MediumTest | 
     int32_t width = 100;  // 100 test value for width
     int32_t height = 100; // 100 test value for height
     GSError ret = cs->SetDefaultWidthAndHeight(width, height);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     int32_t value = cs->GetDefaultWidth();
     ASSERT_EQ(value, width);
     value = cs->GetDefaultHeight();
@@ -269,7 +269,7 @@ HWTEST_F(ConsumerSurfaceTest, DefaultWidthAndHeight002, Function | MediumTest | 
 HWTEST_F(ConsumerSurfaceTest, DefaultUsage001, Function | MediumTest | Level2)
 {
     GSError ret = surface_->SetDefaultUsage(0);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     uint64_t value = surface_->GetDefaultUsage();
     ASSERT_EQ(value, 0);
 }
@@ -291,7 +291,7 @@ HWTEST_F(ConsumerSurfaceTest, DefaultUsage002, Function | MediumTest | Level2)
     uint32_t value = cs->GetDefaultUsage();
     ASSERT_EQ(value, 0);
     GSError ret = cs->SetDefaultUsage(usage);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     value = cs->GetDefaultUsage();
     ASSERT_EQ(value, usage);
 }
@@ -307,9 +307,9 @@ HWTEST_F(ConsumerSurfaceTest, DefaultUsage002, Function | MediumTest | Level2)
 HWTEST_F(ConsumerSurfaceTest, AcquireBuffer001, Function | MediumTest | Level2)
 {
     sptr<SurfaceBuffer> buffer = SurfaceBuffer::Create();
-    sptr<OHOS::SyncFence> fence;
+    sptr<Keels::SyncFence> fence;
     GSError ret = surface_->AcquireBuffer(buffer, fence, timestamp, damage);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -323,13 +323,13 @@ HWTEST_F(ConsumerSurfaceTest, AcquireBuffer001, Function | MediumTest | Level2)
 HWTEST_F(ConsumerSurfaceTest, AcquireBuffer002, Function | MediumTest | Level2)
 {
     sptr<SurfaceBuffer> buffer = nullptr;
-    sptr<OHOS::SyncFence> fence;
+    sptr<Keels::SyncFence> fence;
     GSError ret = surface_->AcquireBuffer(buffer, fence, timestamp, damage);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     buffer = SurfaceBuffer::Create();
     fence = nullptr;
     ret = surface_->AcquireBuffer(buffer, fence, timestamp, damage);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -343,9 +343,9 @@ HWTEST_F(ConsumerSurfaceTest, AcquireBuffer002, Function | MediumTest | Level2)
 HWTEST_F(ConsumerSurfaceTest, ReleaseBuffer001, Function | MediumTest | Level2)
 {
     sptr<SurfaceBuffer> buffer = SurfaceBuffer::Create();
-    sptr<OHOS::SyncFence> fence;
+    sptr<Keels::SyncFence> fence;
     GSError ret = surface_->ReleaseBuffer(buffer, fence);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -359,9 +359,9 @@ HWTEST_F(ConsumerSurfaceTest, ReleaseBuffer001, Function | MediumTest | Level2)
 HWTEST_F(ConsumerSurfaceTest, ReleaseBuffer002, Function | MediumTest | Level2)
 {
     sptr<SurfaceBuffer> buffer = nullptr;
-    sptr<OHOS::SyncFence> fence;
+    sptr<Keels::SyncFence> fence;
     GSError ret = surface_->ReleaseBuffer(buffer, fence);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -376,7 +376,7 @@ HWTEST_F(ConsumerSurfaceTest, DetachBuffer001, Function | MediumTest | Level2)
 {
     sptr<SurfaceBuffer> buffer;
     GSError ret = surface_->DetachBuffer(buffer);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -391,7 +391,7 @@ HWTEST_F(ConsumerSurfaceTest, DetachBuffer002, Function | MediumTest | Level2)
 {
     sptr<SurfaceBuffer> buffer = nullptr;
     GSError ret = surface_->DetachBuffer(buffer);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -438,17 +438,17 @@ HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel001, Function | MediumTest | Level2
     int releaseFence = -1;
 
     GSError ret = ps->RequestBuffer(buffer, releaseFence, requestConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
     firstSeqnum = buffer->GetSeqNum();
 
     ret = ps->FlushBuffer(buffer, -1, flushConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = ps->RequestBuffer(buffer, releaseFence, requestConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ret = ps->FlushBuffer(buffer, -1, flushConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -466,11 +466,11 @@ HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel002, Function | MediumTest | Level2
     int32_t flushFence;
 
     GSError ret = cs->AcquireBuffer(buffer, flushFence, timestamp, damage);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
 
     ret = cs->ReleaseBuffer(buffer, -1);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -488,14 +488,14 @@ HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel003, Function | MediumTest | Level2
     int32_t flushFence;
 
     GSError ret = cs->AcquireBuffer(buffer, flushFence, timestamp, damage);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
 
     ret = cs->ReleaseBuffer(buffer, -1);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = cs->ReleaseBuffer(buffer, -1);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -513,10 +513,10 @@ HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel004, Function | MediumTest | Level2
     int releaseFence = -1;
 
     GSError ret = ps->RequestBuffer(buffer, releaseFence, requestConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = ps->CancelBuffer(buffer);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -540,11 +540,11 @@ HWTEST_F(ConsumerSurfaceTest, UserData001, Function | MediumTest | Level2)
 
         strs[i] = str;
         ret = cs->SetUserData(strs[i], "magic");
-        ASSERT_EQ(ret, OHOS::GSERROR_OK);
+        ASSERT_EQ(ret, Keels::GSERROR_OK);
     }
 
     ret = cs->SetUserData("-1", "error");
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 
     std::string retStr;
     for (int i = 0; i < SURFACE_MAX_USER_DATA_COUNT; i++) {
@@ -565,37 +565,37 @@ HWTEST_F(ConsumerSurfaceTest, UserData001, Function | MediumTest | Level2)
 HWTEST_F(ConsumerSurfaceTest, UserDataChangeListen001, Function | MediumTest | Level2)
 {
     sptr<IConsumerSurface> csTestUserData = IConsumerSurface::Create();
-    GSError ret1 = OHOS::GSERROR_INVALID_ARGUMENTS;
-    GSError ret2 = OHOS::GSERROR_INVALID_ARGUMENTS;
-    auto func1 = [&ret1](const std::string& key, const std::string& value) { ret1 = OHOS::GSERROR_OK; };
-    auto func2 = [&ret2](const std::string& key, const std::string& value) { ret2 = OHOS::GSERROR_OK; };
+    GSError ret1 = Keels::GSERROR_INVALID_ARGUMENTS;
+    GSError ret2 = Keels::GSERROR_INVALID_ARGUMENTS;
+    auto func1 = [&ret1](const std::string& key, const std::string& value) { ret1 = Keels::GSERROR_OK; };
+    auto func2 = [&ret2](const std::string& key, const std::string& value) { ret2 = Keels::GSERROR_OK; };
     csTestUserData->RegisterUserDataChangeListener("func1", func1);
     csTestUserData->RegisterUserDataChangeListener("func2", func2);
     csTestUserData->RegisterUserDataChangeListener("func3", nullptr);
-    ASSERT_EQ(csTestUserData->RegisterUserDataChangeListener("func2", func2), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(csTestUserData->RegisterUserDataChangeListener("func2", func2), Keels::GSERROR_INVALID_ARGUMENTS);
 
-    if (csTestUserData->SetUserData("Regist", "OK") == OHOS::GSERROR_OK) {
-        ASSERT_EQ(ret1, OHOS::GSERROR_OK);
-        ASSERT_EQ(ret2, OHOS::GSERROR_OK);
+    if (csTestUserData->SetUserData("Regist", "OK") == Keels::GSERROR_OK) {
+        ASSERT_EQ(ret1, Keels::GSERROR_OK);
+        ASSERT_EQ(ret2, Keels::GSERROR_OK);
     }
 
-    ret1 = OHOS::GSERROR_INVALID_ARGUMENTS;
-    ret2 = OHOS::GSERROR_INVALID_ARGUMENTS;
+    ret1 = Keels::GSERROR_INVALID_ARGUMENTS;
+    ret2 = Keels::GSERROR_INVALID_ARGUMENTS;
     csTestUserData->UnRegisterUserDataChangeListener("func1");
-    ASSERT_EQ(csTestUserData->UnRegisterUserDataChangeListener("func1"), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(csTestUserData->UnRegisterUserDataChangeListener("func1"), Keels::GSERROR_INVALID_ARGUMENTS);
 
-    if (csTestUserData->SetUserData("UnRegist", "INVALID") == OHOS::GSERROR_OK) {
-        ASSERT_EQ(ret1, OHOS::GSERROR_INVALID_ARGUMENTS);
-        ASSERT_EQ(ret2, OHOS::GSERROR_OK);
+    if (csTestUserData->SetUserData("UnRegist", "INVALID") == Keels::GSERROR_OK) {
+        ASSERT_EQ(ret1, Keels::GSERROR_INVALID_ARGUMENTS);
+        ASSERT_EQ(ret2, Keels::GSERROR_OK);
     }
 
-    ret1 = OHOS::GSERROR_INVALID_ARGUMENTS;
-    ret2 = OHOS::GSERROR_INVALID_ARGUMENTS;
+    ret1 = Keels::GSERROR_INVALID_ARGUMENTS;
+    ret2 = Keels::GSERROR_INVALID_ARGUMENTS;
     csTestUserData->ClearUserDataChangeListener();
     csTestUserData->RegisterUserDataChangeListener("func1", func1);
-    if (csTestUserData->SetUserData("Clear", "OK") == OHOS::GSERROR_OK) {
-        ASSERT_EQ(ret1, OHOS::GSERROR_OK);
-        ASSERT_EQ(ret2, OHOS::GSERROR_INVALID_ARGUMENTS);
+    if (csTestUserData->SetUserData("Clear", "OK") == Keels::GSERROR_OK) {
+        ASSERT_EQ(ret1, Keels::GSERROR_OK);
+        ASSERT_EQ(ret2, Keels::GSERROR_INVALID_ARGUMENTS);
     }
 }
 
@@ -614,7 +614,7 @@ HWTEST_F(ConsumerSurfaceTest, UserDataChangeListen002, Function | MediumTest | L
 
     auto func = [&csTestUserData](const std::string& FuncName) {
         constexpr int32_t RegisterListenerNum = 1000;
-        std::vector<GSError> ret(RegisterListenerNum, OHOS::GSERROR_INVALID_ARGUMENTS);
+        std::vector<GSError> ret(RegisterListenerNum, Keels::GSERROR_INVALID_ARGUMENTS);
         std::string strs[RegisterListenerNum];
         constexpr int32_t stringLengthMax = 32;
         char str[stringLengthMax] = {};
@@ -623,13 +623,13 @@ HWTEST_F(ConsumerSurfaceTest, UserDataChangeListen002, Function | MediumTest | L
             ASSERT_GT(secRet, 0);
             strs[i] = str;
             ASSERT_EQ(csTestUserData->RegisterUserDataChangeListener(strs[i],
-                          [i, &ret](const std::string& key, const std::string& value) { ret[i] = OHOS::GSERROR_OK; }),
-                OHOS::GSERROR_OK);
+                          [i, &ret](const std::string& key, const std::string& value) { ret[i] = Keels::GSERROR_OK; }),
+                Keels::GSERROR_OK);
         }
 
-        if (csTestUserData->SetUserData("Regist", FuncName) == OHOS::GSERROR_OK) {
+        if (csTestUserData->SetUserData("Regist", FuncName) == Keels::GSERROR_OK) {
             for (int i = 0; i < RegisterListenerNum; i++) {
-                ASSERT_EQ(ret[i], OHOS::GSERROR_OK);
+                ASSERT_EQ(ret[i], Keels::GSERROR_OK);
             }
         }
 
@@ -675,12 +675,12 @@ HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener001, Function | MediumTest
 
     sptr<IBufferConsumerListener> listener = new TestConsumerListener();
     GSError ret = cs->RegisterConsumerListener(listener);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     sptr<SurfaceBuffer> buffer;
     int releaseFence = -1;
     ret = ps->RequestBuffer(buffer, releaseFence, requestConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
 
     int32_t* p = (int32_t*)buffer->GetVirAddr();
@@ -692,13 +692,13 @@ HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener001, Function | MediumTest
 
     GraphicTransformType tranformType = ps->GetTransform();
     ret = ps->FlushBuffer(buffer, -1, flushConfig);
-    ASSERT_EQ(ps->SetTransform(GraphicTransformType::GRAPHIC_ROTATE_180), OHOS::GSERROR_OK);
+    ASSERT_EQ(ps->SetTransform(GraphicTransformType::GRAPHIC_ROTATE_180), Keels::GSERROR_OK);
     GraphicTransformType bufferTranformType = GraphicTransformType::GRAPHIC_ROTATE_NONE;
-    ASSERT_EQ(cs->GetSurfaceBufferTransformType(nullptr, &bufferTranformType), OHOS::SURFACE_ERROR_INVALID_PARAM);
-    ASSERT_EQ(cs->GetSurfaceBufferTransformType(buffer, nullptr), OHOS::SURFACE_ERROR_INVALID_PARAM);
-    ASSERT_EQ(cs->GetSurfaceBufferTransformType(buffer, &bufferTranformType), OHOS::GSERROR_OK);
+    ASSERT_EQ(cs->GetSurfaceBufferTransformType(nullptr, &bufferTranformType), Keels::SURFACE_ERROR_INVALID_PARAM);
+    ASSERT_EQ(cs->GetSurfaceBufferTransformType(buffer, nullptr), Keels::SURFACE_ERROR_INVALID_PARAM);
+    ASSERT_EQ(cs->GetSurfaceBufferTransformType(buffer, &bufferTranformType), Keels::GSERROR_OK);
     ASSERT_EQ(bufferTranformType, tranformType);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     listener->OnTunnelHandleChange();
     listener->OnGoBackground();
     listener->OnCleanCache();
@@ -725,12 +725,12 @@ HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener002, Function | MediumTest
 {
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     GSError ret = cs->RegisterConsumerListener(listener);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     sptr<SurfaceBuffer> buffer;
     int releaseFence = -1;
     ret = ps->RequestBuffer(buffer, releaseFence, requestConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
 
     int32_t* p = (int32_t*)buffer->GetVirAddr();
@@ -739,21 +739,21 @@ HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener002, Function | MediumTest
             p[i] = i;
         }
     }
-    ASSERT_EQ(ps->SetTransform(GraphicTransformType::GRAPHIC_ROTATE_90), OHOS::GSERROR_OK);
+    ASSERT_EQ(ps->SetTransform(GraphicTransformType::GRAPHIC_ROTATE_90), Keels::GSERROR_OK);
     ret = ps->FlushBuffer(buffer, -1, flushConfig);
     GraphicTransformType bufferTranformType = GraphicTransformType::GRAPHIC_ROTATE_NONE;
-    ASSERT_EQ(cs->GetSurfaceBufferTransformType(buffer, &bufferTranformType), OHOS::GSERROR_OK);
+    ASSERT_EQ(cs->GetSurfaceBufferTransformType(buffer, &bufferTranformType), Keels::GSERROR_OK);
     ASSERT_EQ(bufferTranformType, GraphicTransformType::GRAPHIC_ROTATE_90);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
-    ASSERT_EQ(ps->SetTransform(GraphicTransformType::GRAPHIC_ROTATE_NONE), OHOS::GSERROR_OK);
-    sptr<OHOS::SyncFence> flushFence;
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
+    ASSERT_EQ(ps->SetTransform(GraphicTransformType::GRAPHIC_ROTATE_NONE), Keels::GSERROR_OK);
+    sptr<Keels::SyncFence> flushFence;
     ret = cs->AcquireBuffer(buffer, flushFence, timestamp, damage);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
     bool isInCache = false;
-    ASSERT_EQ(cs->IsSurfaceBufferInCache(buffer->GetSeqNum(), isInCache), OHOS::GSERROR_OK);
+    ASSERT_EQ(cs->IsSurfaceBufferInCache(buffer->GetSeqNum(), isInCache), Keels::GSERROR_OK);
     ASSERT_EQ(isInCache, true);
-    ASSERT_EQ(cs->IsSurfaceBufferInCache(0xFFFFFFFF, isInCache), OHOS::GSERROR_OK);
+    ASSERT_EQ(cs->IsSurfaceBufferInCache(0xFFFFFFFF, isInCache), Keels::GSERROR_OK);
     ASSERT_EQ(isInCache, false);
 }
 
@@ -768,10 +768,10 @@ HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener002, Function | MediumTest
 HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener003, Function | MediumTest | Level2)
 {
     GSError ret = surface_->RegisterConsumerListener(nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     ret = surface_->RegisterConsumerListener(listener);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -785,10 +785,10 @@ HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener003, Function | MediumTest
 HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener004, Function | MediumTest | Level2)
 {
     GSError ret = surface_->RegisterConsumerListener(nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     TestConsumerListenerClazz* listenerClazz = new TestConsumerListenerClazz();
     ret = surface_->RegisterConsumerListener(listenerClazz);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     delete listenerClazz;
 }
 
@@ -804,7 +804,7 @@ HWTEST_F(ConsumerSurfaceTest, RegisterReleaseListener001, Function | MediumTest 
 {
     OnReleaseFunc onBufferRelease = nullptr;
     GSError ret = surface_->RegisterReleaseListener(onBufferRelease);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -822,7 +822,7 @@ HWTEST_F(ConsumerSurfaceTest, RegisterReleaseListener002, Function | MediumTest 
     ASSERT_NE(surface_->consumer_, nullptr);
     OnReleaseFunc onBufferRelease = nullptr;
     GSError ret = surface_->RegisterReleaseListener(onBufferRelease);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -837,7 +837,7 @@ HWTEST_F(ConsumerSurfaceTest, RegisterReleaseListener003, Function | MediumTest 
 {
     OnReleaseFuncWithFence func = nullptr;
     GSError ret = surface_->RegisterReleaseListener(func);
-    ASSERT_EQ(ret, OHOS::GSERROR_NOT_SUPPORT);
+    ASSERT_EQ(ret, Keels::GSERROR_NOT_SUPPORT);
 }
 
 /*
@@ -851,7 +851,7 @@ HWTEST_F(ConsumerSurfaceTest, RegisterReleaseListener003, Function | MediumTest 
 HWTEST_F(ConsumerSurfaceTest, UnRegisterReleaseListener001, Function | MediumTest | Level2)
 {
     GSError ret = surface_->UnRegisterReleaseListener();
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -866,7 +866,7 @@ HWTEST_F(ConsumerSurfaceTest, RegisterDeleteBufferListener001, Function | Medium
 {
     OnDeleteBufferFunc func = nullptr;
     GSError ret = surface_->RegisterDeleteBufferListener(func, false);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -884,9 +884,9 @@ HWTEST_F(ConsumerSurfaceTest, RegisterDeleteBufferListener002, Function | Medium
     ASSERT_NE(surface_->consumer_, nullptr);
     OnDeleteBufferFunc func = nullptr;
     GSError ret = surface_->RegisterDeleteBufferListener(func, false);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     ret = surface_->RegisterDeleteBufferListener(func, true);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -900,7 +900,7 @@ HWTEST_F(ConsumerSurfaceTest, RegisterDeleteBufferListener002, Function | Medium
 HWTEST_F(ConsumerSurfaceTest, UnregisterConsumerListener001, Function | MediumTest | Level2)
 {
     GSError ret = surface_->UnregisterConsumerListener();
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -917,7 +917,7 @@ HWTEST_F(ConsumerSurfaceTest, UnregisterConsumerListener002, Function | MediumTe
     surface_->consumer_ = new BufferQueueConsumer(queue);
     ASSERT_NE(surface_->consumer_, nullptr);
     GSError ret = surface_->UnregisterConsumerListener();
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -931,7 +931,7 @@ HWTEST_F(ConsumerSurfaceTest, UnregisterConsumerListener002, Function | MediumTe
 HWTEST_F(ConsumerSurfaceTest, RegisterUserDataChangeListener001, Function | MediumTest | Level2)
 {
     GSError ret = surface_->RegisterUserDataChangeListener("test", nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -945,7 +945,7 @@ HWTEST_F(ConsumerSurfaceTest, RegisterUserDataChangeListener001, Function | Medi
 HWTEST_F(ConsumerSurfaceTest, GoBackground001, Function | MediumTest | Level2)
 {
     GSError ret = surface_->GoBackground();
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -962,11 +962,11 @@ HWTEST_F(ConsumerSurfaceTest, GoBackground002, Function | MediumTest | Level2)
     surface_->consumer_ = new BufferQueueConsumer(queue);
     ASSERT_NE(surface_->consumer_, nullptr);
     GSError ret = surface_->GoBackground();
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     surface_->producer_ = new BufferQueueProducer(queue);
     ASSERT_NE(surface_->producer_, nullptr);
     ret = surface_->GoBackground();
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -1025,7 +1025,7 @@ HWTEST_F(ConsumerSurfaceTest, transform002, Function | MediumTest | Level1)
 {
     GraphicTransformType transform = GraphicTransformType::GRAPHIC_ROTATE_90;
     GSError ret = ps->SetTransform(transform);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(cs->GetTransform(), GraphicTransformType::GRAPHIC_ROTATE_90);
 }
 
@@ -1041,7 +1041,7 @@ HWTEST_F(ConsumerSurfaceTest, transform003, Function | MediumTest | Level1)
 {
     GraphicTransformType transform = GraphicTransformType::GRAPHIC_ROTATE_180;
     GSError ret = ps->SetTransform(transform);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(cs->GetTransform(), GraphicTransformType::GRAPHIC_ROTATE_180);
 }
 
@@ -1057,7 +1057,7 @@ HWTEST_F(ConsumerSurfaceTest, transform004, Function | MediumTest | Level1)
 {
     GraphicTransformType transform = GraphicTransformType::GRAPHIC_ROTATE_270;
     GSError ret = ps->SetTransform(transform);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(cs->GetTransform(), GraphicTransformType::GRAPHIC_ROTATE_270);
 }
 
@@ -1073,7 +1073,7 @@ HWTEST_F(ConsumerSurfaceTest, transform005, Function | MediumTest | Level1)
 {
     GraphicTransformType transform = GraphicTransformType::GRAPHIC_ROTATE_NONE;
     GSError ret = ps->SetTransform(transform);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(cs->GetTransform(), GraphicTransformType::GRAPHIC_ROTATE_NONE);
 }
 
@@ -1089,7 +1089,7 @@ HWTEST_F(ConsumerSurfaceTest, transform006, Function | MediumTest | Level1)
 {
     GraphicTransformType transform = GraphicTransformType::GRAPHIC_ROTATE_NONE;
     GSError ret = surface_->SetTransform(transform);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     ASSERT_EQ(surface_->GetTransform(), GraphicTransformType::GRAPHIC_ROTATE_BUTT);
 }
 
@@ -1104,9 +1104,9 @@ HWTEST_F(ConsumerSurfaceTest, scalingMode001, Function | MediumTest | Level2)
 {
     ScalingMode scalingMode = ScalingMode::SCALING_MODE_SCALE_TO_WINDOW;
     GSError ret = cs->SetScalingMode(-1, scalingMode);
-    ASSERT_EQ(ret, OHOS::GSERROR_NO_ENTRY);
+    ASSERT_EQ(ret, Keels::GSERROR_NO_ENTRY);
     ret = cs->GetScalingMode(-1, scalingMode);
-    ASSERT_EQ(ret, OHOS::GSERROR_NO_ENTRY);
+    ASSERT_EQ(ret, Keels::GSERROR_NO_ENTRY);
 }
 
 /*
@@ -1123,20 +1123,20 @@ HWTEST_F(ConsumerSurfaceTest, scalingMode002, Function | MediumTest | Level1)
     sptr<SurfaceBuffer> buffer;
     int releaseFence = -1;
     GSError ret = ps->RequestBuffer(buffer, releaseFence, requestConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
 
     uint32_t sequence = buffer->GetSeqNum();
     ret = cs->SetScalingMode(sequence, scalingMode);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ScalingMode scalingModeGet = ScalingMode::SCALING_MODE_FREEZE;
     ret = cs->GetScalingMode(sequence, scalingModeGet);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(scalingMode, scalingModeGet);
 
     ret = ps->CancelBuffer(buffer);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -1150,7 +1150,7 @@ HWTEST_F(ConsumerSurfaceTest, scalingMode003, Function | MediumTest | Level2)
 {
     ScalingMode scalingMode = ScalingMode::SCALING_MODE_SCALE_TO_WINDOW;
     GSError ret = cs->SetScalingMode(scalingMode);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -1165,11 +1165,11 @@ HWTEST_F(ConsumerSurfaceTest, scalingMode004, Function | MediumTest | Level1)
 {
     ScalingMode scalingMode = ScalingMode::SCALING_MODE_SCALE_TO_WINDOW;
     GSError ret = surface_->SetScalingMode(firstSeqnum, scalingMode);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     ret = surface_->SetScalingMode(scalingMode);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     ret = surface_->GetScalingMode(firstSeqnum, scalingMode);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1183,7 +1183,7 @@ HWTEST_F(ConsumerSurfaceTest, QueryMetaDataType001, Function | MediumTest | Leve
 {
     HDRMetaDataType type = HDRMetaDataType::HDR_META_DATA;
     GSError ret = cs->QueryMetaDataType(firstSeqnum, type);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(type, HDRMetaDataType::HDR_NOT_USED);
 }
 
@@ -1204,11 +1204,11 @@ HWTEST_F(ConsumerSurfaceTest, QueryMetaDataType002, Function | MediumTest | Leve
     };
     metaData.push_back(data);
     GSError ret = cs->SetMetaData(firstSeqnum, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     HDRMetaDataType type = HDRMetaDataType::HDR_NOT_USED;
     ret = cs->QueryMetaDataType(firstSeqnum, type);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(type, HDRMetaDataType::HDR_META_DATA);
 }
 
@@ -1227,11 +1227,11 @@ HWTEST_F(ConsumerSurfaceTest, QueryMetaDataType003, Function | MediumTest | Leve
     uint8_t data = 1;
     metaData.push_back(data);
     GSError ret = cs->SetMetaDataSet(firstSeqnum, key, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     HDRMetaDataType type = HDRMetaDataType::HDR_NOT_USED;
     ret = cs->QueryMetaDataType(firstSeqnum, type);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(type, HDRMetaDataType::HDR_META_DATA_SET);
 }
 
@@ -1246,7 +1246,7 @@ HWTEST_F(ConsumerSurfaceTest, QueryMetaDataType004, Function | MediumTest | Leve
 {
     HDRMetaDataType type = HDRMetaDataType::HDR_META_DATA;
     GSError ret = surface_->QueryMetaDataType(firstSeqnum, type);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1260,7 +1260,7 @@ HWTEST_F(ConsumerSurfaceTest, metaData001, Function | MediumTest | Level2)
 {
     std::vector<GraphicHDRMetaData> metaData;
     GSError ret = cs->SetMetaData(firstSeqnum, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1279,7 +1279,7 @@ HWTEST_F(ConsumerSurfaceTest, metaData002, Function | MediumTest | Level1)
     };
     metaData.push_back(data);
     GSError ret = cs->SetMetaData(firstSeqnum, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -1302,24 +1302,24 @@ HWTEST_F(ConsumerSurfaceTest, metaData003, Function | MediumTest | Level1)
     sptr<SurfaceBuffer> buffer;
     int releaseFence = -1;
     GSError ret = ps->RequestBuffer(buffer, releaseFence, requestConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
 
     uint32_t sequence = buffer->GetSeqNum();
     ret = cs->SetMetaData(sequence, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     std::vector<GraphicHDRMetaData> metaDataGet;
     ret = cs->GetMetaData(sequence, metaDataGet);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(metaData[0].key, metaDataGet[0].key);
     ASSERT_EQ(metaData[0].value, metaDataGet[0].value);
 
     ret = cs->GetMetaData(sequence + 1, metaDataGet);
-    ASSERT_EQ(ret, OHOS::GSERROR_NO_ENTRY);
+    ASSERT_EQ(ret, Keels::GSERROR_NO_ENTRY);
 
     ret = ps->CancelBuffer(buffer);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -1333,9 +1333,9 @@ HWTEST_F(ConsumerSurfaceTest, metaData004, Function | MediumTest | Level2)
 {
     std::vector<GraphicHDRMetaData> metaData;
     GSError ret = surface_->SetMetaData(firstSeqnum, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     ret = surface_->GetMetaData(firstSeqnum, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1350,7 +1350,7 @@ HWTEST_F(ConsumerSurfaceTest, metaDataSet001, Function | MediumTest | Level2)
     GraphicHDRMetadataKey key = GraphicHDRMetadataKey::GRAPHIC_MATAKEY_HDR10_PLUS;
     std::vector<uint8_t> metaData;
     GSError ret = cs->SetMetaDataSet(firstSeqnum, key, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1367,7 +1367,7 @@ HWTEST_F(ConsumerSurfaceTest, metaDataSet002, Function | MediumTest | Level1)
     uint8_t data = 10; // for test
     metaData.push_back(data);
     GSError ret = cs->SetMetaDataSet(firstSeqnum, key, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -1388,25 +1388,25 @@ HWTEST_F(ConsumerSurfaceTest, metaDataSet003, Function | MediumTest | Level1)
     sptr<SurfaceBuffer> buffer;
     int releaseFence = -1;
     GSError ret = ps->RequestBuffer(buffer, releaseFence, requestConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
 
     uint32_t sequence = buffer->GetSeqNum();
     ret = cs->SetMetaDataSet(sequence, key, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     GraphicHDRMetadataKey keyGet = GraphicHDRMetadataKey::GRAPHIC_MATAKEY_RED_PRIMARY_X;
     std::vector<uint8_t> metaDataGet;
     ret = cs->GetMetaDataSet(sequence, keyGet, metaDataGet);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(key, keyGet);
     ASSERT_EQ(metaData[0], metaDataGet[0]);
 
     ret = cs->GetMetaDataSet(sequence + 1, keyGet, metaDataGet);
-    ASSERT_EQ(ret, OHOS::GSERROR_NO_ENTRY);
+    ASSERT_EQ(ret, Keels::GSERROR_NO_ENTRY);
 
     ret = ps->CancelBuffer(buffer);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -1421,9 +1421,9 @@ HWTEST_F(ConsumerSurfaceTest, metaDataSet004, Function | MediumTest | Level2)
     GraphicHDRMetadataKey key = GraphicHDRMetadataKey::GRAPHIC_MATAKEY_HDR10_PLUS;
     std::vector<uint8_t> metaData;
     GSError ret = surface_->SetMetaDataSet(firstSeqnum, key, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     ret = surface_->GetMetaDataSet(firstSeqnum, key, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1437,7 +1437,7 @@ HWTEST_F(ConsumerSurfaceTest, TunnelHandle001, Function | MediumTest | Level2)
 {
     GraphicExtDataHandle* handle = nullptr;
     GSError ret = cs->SetTunnelHandle(handle);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1454,7 +1454,7 @@ HWTEST_F(ConsumerSurfaceTest, TunnelHandle002, Function | MediumTest | Level2)
     handle->fd = -1;
     handle->reserveInts = 0;
     GSError ret = cs->SetTunnelHandle(handle);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1474,10 +1474,10 @@ HWTEST_F(ConsumerSurfaceTest, TunnelHandle003, Function | MediumTest | Level1)
     handle->reserveInts = 1;
     handle->reserve[0] = 0;
     GSError ret = cs->SetTunnelHandle(handle);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = cs->SetTunnelHandle(handle);
-    ASSERT_EQ(ret, OHOS::GSERROR_NO_ENTRY);
+    ASSERT_EQ(ret, Keels::GSERROR_NO_ENTRY);
 
     sptr<SurfaceTunnelHandle> handleGet = nullptr;
     handleGet = cs->GetTunnelHandle();
@@ -1499,7 +1499,7 @@ HWTEST_F(ConsumerSurfaceTest, TunnelHandle004, Function | MediumTest | Level2)
 {
     GraphicExtDataHandle* handle = nullptr;
     GSError ret = surface_->SetTunnelHandle(handle);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     sptr<SurfaceTunnelHandle> tunnelHandle = surface_->GetTunnelHandle();
     ASSERT_EQ(tunnelHandle, nullptr);
 }
@@ -1516,7 +1516,7 @@ HWTEST_F(ConsumerSurfaceTest, presentTimestamp002, Function | MediumTest | Level
 {
     GraphicPresentTimestamp timestamp = { GRAPHIC_DISPLAY_PTS_UNSUPPORTED, 0 };
     GSError ret = cs->SetPresentTimestamp(-1, timestamp);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1531,7 +1531,7 @@ HWTEST_F(ConsumerSurfaceTest, presentTimestamp003, Function | MediumTest | Level
 {
     GraphicPresentTimestamp timestamp = { GRAPHIC_DISPLAY_PTS_DELAY, 0 };
     GSError ret = cs->SetPresentTimestamp(-1, timestamp);
-    ASSERT_EQ(ret, OHOS::GSERROR_NO_ENTRY);
+    ASSERT_EQ(ret, Keels::GSERROR_NO_ENTRY);
 }
 
 /*
@@ -1546,7 +1546,7 @@ HWTEST_F(ConsumerSurfaceTest, presentTimestamp004, Function | MediumTest | Level
 {
     GraphicPresentTimestamp timestamp = { GRAPHIC_DISPLAY_PTS_DELAY, 0 };
     GSError ret = cs->SetPresentTimestamp(firstSeqnum, timestamp);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -1561,7 +1561,7 @@ HWTEST_F(ConsumerSurfaceTest, presentTimestamp005, Function | MediumTest | Level
 {
     GraphicPresentTimestamp timestamp = { GRAPHIC_DISPLAY_PTS_TIMESTAMP, 0 };
     GSError ret = cs->SetPresentTimestamp(firstSeqnum, timestamp);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -1575,10 +1575,10 @@ HWTEST_F(ConsumerSurfaceTest, presentTimestamp006, Function | MediumTest | Level
 {
     GraphicPresentTimestamp timestamp = { GRAPHIC_DISPLAY_PTS_TIMESTAMP, 0 };
     GSError ret = surface_->SetPresentTimestamp(firstSeqnum, timestamp);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     int64_t time = 0;
     ret = surface_->GetPresentTimestamp(firstSeqnum, GraphicPresentTimestampType::GRAPHIC_DISPLAY_PTS_TIMESTAMP, time);
-    ASSERT_EQ(ret, OHOS::GSERROR_NOT_SUPPORT);
+    ASSERT_EQ(ret, Keels::GSERROR_NOT_SUPPORT);
 }
 
 /*
@@ -1596,15 +1596,15 @@ HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel005, Function | MediumTest | Level2
     int releaseFence = -1;
 
     GSError ret = ps->RequestBuffer(buffer, releaseFence, requestConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
 
     ret = ps->FlushBuffer(buffer, SyncFence::INVALID_FENCE, flushConfigWithDamages);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
-    sptr<OHOS::SyncFence> flushFence;
+    sptr<Keels::SyncFence> flushFence;
     ret = cs->AcquireBuffer(buffer, flushFence, timestamp, damages);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
     ASSERT_EQ(damages.size(), flushConfigWithDamages.damages.size());
     for (decltype(damages.size()) i = 0; i < damages.size(); i++) {
@@ -1616,7 +1616,7 @@ HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel005, Function | MediumTest | Level2
 
     ASSERT_EQ(timestamp, flushConfigWithDamages.timestamp);
     ret = cs->ReleaseBuffer(buffer, -1);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -1632,7 +1632,7 @@ HWTEST_F(ConsumerSurfaceTest, AttachBuffer001, Function | MediumTest | Level2)
     sptr<SurfaceBuffer> buffer = SurfaceBuffer::Create();
     ASSERT_NE(buffer, nullptr);
     GSError ret = cs->AttachBuffer(buffer);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -1649,7 +1649,7 @@ HWTEST_F(ConsumerSurfaceTest, AttachBuffer002, Function | MediumTest | Level2)
     ASSERT_NE(buffer, nullptr);
     int32_t timeOut = 1;
     GSError ret = cs->AttachBuffer(buffer, timeOut);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -1899,7 +1899,7 @@ HWTEST_F(ConsumerSurfaceTest, transformHint001, Function | MediumTest | Level1)
 {
     GraphicTransformType typeSet = GraphicTransformType::GRAPHIC_ROTATE_BUTT;
     GSError ret = surface_->SetTransformHint(typeSet);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     GraphicTransformType typeGet = surface_->GetTransformHint();
     ASSERT_EQ(typeGet, GraphicTransformType::GRAPHIC_ROTATE_BUTT);
 }
@@ -1916,7 +1916,7 @@ HWTEST_F(ConsumerSurfaceTest, SurfaceSourceType001, Function | MediumTest | Leve
 {
     OHSurfaceSource sourceType = OHSurfaceSource::OH_SURFACE_SOURCE_VIDEO;
     GSError ret = cs->SetSurfaceSourceType(sourceType);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(cs->GetSurfaceSourceType(), OH_SURFACE_SOURCE_VIDEO);
 }
 
@@ -1932,7 +1932,7 @@ HWTEST_F(ConsumerSurfaceTest, SurfaceSourceType002, Function | MediumTest | Leve
 {
     OHSurfaceSource sourceTypeSet = OHSurfaceSource::OH_SURFACE_SOURCE_VIDEO;
     GSError ret = surface_->SetSurfaceSourceType(sourceTypeSet);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     OHSurfaceSource sourceTypeGet = surface_->GetSurfaceSourceType();
     ASSERT_EQ(sourceTypeGet, OHSurfaceSource::OH_SURFACE_SOURCE_DEFAULT);
 }
@@ -1949,7 +1949,7 @@ HWTEST_F(ConsumerSurfaceTest, SurfaceAppFrameworkType001, Function | MediumTest 
 {
     std::string type = "test";
     GSError ret = cs->SetSurfaceAppFrameworkType(type);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(cs->GetSurfaceAppFrameworkType(), "test");
 }
 
@@ -1965,7 +1965,7 @@ HWTEST_F(ConsumerSurfaceTest, SurfaceAppFrameworkType002, Function | MediumTest 
 {
     std::string type = "test";
     GSError ret = surface_->SetSurfaceAppFrameworkType(type);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     ASSERT_EQ(surface_->GetSurfaceAppFrameworkType(), "");
 }
 
@@ -1984,4 +1984,4 @@ HWTEST_F(ConsumerSurfaceTest, WhitePointBrightness001, Function | MediumTest | L
     ret = surface_->GetSdrWhitePointBrightness();
     ASSERT_EQ(static_cast<int32_t>(ret), 0);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -20,7 +20,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 static int times = 0;
 using ThreadRunFunc = bool (*)(int& data);
@@ -81,7 +81,7 @@ bool TestRun03(int& data)
 constexpr int DEFAULT_PRIO = 0;
 const std::string& DEFAULT_THREAD_NAME = "default";
 
-class TestThread : public OHOS::Thread {
+class TestThread : public Keels::Thread {
 public:
     TestThread(const int data, const bool readyToWork, ThreadRunFunc runFunc)
         : data_(data), priority_(DEFAULT_PRIO), name_(DEFAULT_THREAD_NAME), readyToWork_(readyToWork), runFunc_(runFunc)
@@ -339,7 +339,7 @@ HWTEST_F(UtilsThreadTest, testThread008, TestSize.Level0)
     EXPECT_EQ(pthread_equal(test->GetThread(), -1) != 0, (test->IsRunning() ? false : true));
 }
 
-class TestThread2 : public OHOS::Thread {
+class TestThread2 : public Keels::Thread {
 public:
     TestThread2(const int data, ThreadRunFunc runFunc)
         : data_(data), priority_(DEFAULT_PRIO), name_(DEFAULT_THREAD_NAME), runFunc_(runFunc)
@@ -395,4 +395,4 @@ HWTEST_F(UtilsThreadTest, testThread009, TestSize.Level0)
 }
 
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

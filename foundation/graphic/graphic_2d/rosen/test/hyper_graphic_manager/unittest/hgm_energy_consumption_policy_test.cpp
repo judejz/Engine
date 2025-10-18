@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr int DEFAULT_MAX_FPS = 120;
 constexpr int IDLE_FPS = 60;
@@ -325,4 +325,4 @@ HWTEST_F(HgmEnergyConsumptionPolicyTest, GetDisplaySoloistIdleFpsTest1, TestSize
     ASSERT_EQ(rsRange.preferred_, 33);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

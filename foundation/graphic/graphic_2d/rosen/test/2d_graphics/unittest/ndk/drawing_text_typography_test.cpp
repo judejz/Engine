@@ -39,12 +39,12 @@
 #ifndef USE_GRAPHIC_TEXT_GINE
 using namespace rosen;
 #else
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 #endif
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 const double LEFT_POS = 50.0;
 const double RIGHT_POS = 150.0;
@@ -2912,4 +2912,4 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest107, TestSize.Level
     OH_Drawing_PointDestroy(offset);
     EXPECT_TRUE(shadow != nullptr);
 }
-} // namespace OHOS
+} // namespace Keels

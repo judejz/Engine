@@ -19,7 +19,7 @@
 #include "core/components_v2/extensions/events/on_area_change_extension.h"
 #include "core/components_v2/extensions/extension.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 
 class EventExtensions : public Extension {
     DECLARE_ACE_TYPE(EventExtensions, Extension);
@@ -45,6 +45,6 @@ private:
     RefPtr<OnAreaChangeExtension> onAreaChangeExtension_;
 };
 
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_EXTENSIONS_EVENTS_EVENT_EXTENSIONS_H

@@ -22,7 +22,7 @@
 
 #include "ivsync_connection.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class VSyncConnectionStub : public IRemoteStub<IVSyncConnection> {
 public:
@@ -33,6 +33,6 @@ private:
     bool CheckCallingPermission();
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // VSYNC_VSYNC_CONNECTION_STUB_H

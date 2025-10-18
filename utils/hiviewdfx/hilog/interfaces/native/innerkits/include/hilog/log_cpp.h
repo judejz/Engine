@@ -19,7 +19,7 @@
 #include "hilog/log_c.h"
 
 #ifdef __cplusplus
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 /**
  * @brief Initialize log parameters: type, domain and tag.
@@ -54,7 +54,7 @@ public:
     static int Fatal(const HiLogLabel &label, const char *fmt, ...) __attribute__((__format__(os_log, 2, 3)));
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 
 /**
  * @brief Hilog C++ macro interface of different log level.

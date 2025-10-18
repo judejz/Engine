@@ -30,7 +30,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderModifierTest : public testing::Test {
 public:
     constexpr static float floatData[] = {
@@ -482,4 +482,4 @@ HWTEST_F(RSRenderModifierTest, CalculateInvertColor, TestSize.Level1)
     bool ret = true;
     ASSERT_TRUE(ret == true);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

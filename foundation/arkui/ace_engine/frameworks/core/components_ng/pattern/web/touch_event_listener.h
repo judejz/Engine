@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/web/itouch_event_callback.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TouchEventListener : public ITouchEventCallback {
 public:
     TouchEventListener();
@@ -37,5 +37,5 @@ public:
 private:
     WeakPtr<NG::Pattern> pattern_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WEB_TOUCH_EVENT_LISTENER_H

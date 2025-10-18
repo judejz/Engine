@@ -26,7 +26,7 @@
 #undef LOG_TAG
 #define LOG_TAG "JpegMpfParser"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 using namespace std;
@@ -221,4 +221,4 @@ std::vector<uint8_t> JpegMpfPacker::PackHdrJpegMpfMarker(SingleJpegImage base, S
     return bytes;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

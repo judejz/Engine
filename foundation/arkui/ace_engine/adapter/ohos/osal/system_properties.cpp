@@ -37,7 +37,7 @@
 #include "systemcapability.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr char PROPERTY_DEVICE_TYPE[] = "const.product.devicetype";
 constexpr char PROPERTY_NEED_AVOID_WINDOW[] = "const.window.need_avoid_window";
@@ -819,4 +819,4 @@ bool SystemProperties::IsNeedSymbol()
 {
     return true;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

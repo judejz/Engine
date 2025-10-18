@@ -20,7 +20,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT AceChecker final {
 public:
     static bool IsPerformanceCheckEnabled();
@@ -79,5 +79,5 @@ private:
     static int32_t foreachItems_;
     static int32_t flexLayouts_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_LOG_ACE_HICHECKER_H

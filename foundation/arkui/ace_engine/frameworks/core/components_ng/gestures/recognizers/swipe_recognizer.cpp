@@ -29,7 +29,7 @@
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t MAX_SWIPE_FINGERS = 10;
 constexpr int32_t RATIO_MS_TO_S = 1000;
@@ -485,4 +485,4 @@ RefPtr<GestureSnapshot> SwipeRecognizer::Dump() const
     return info;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

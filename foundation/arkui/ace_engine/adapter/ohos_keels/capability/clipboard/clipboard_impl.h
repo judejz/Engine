@@ -25,7 +25,7 @@
 #include "core/common/clipboard/clipboard.h"
 #include "core/common/clipboard/clipboard_interface.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 using CallbackSetClipboardPixmapData = std::function<void(const RefPtr<PixelMap>&)>;
 using CallbackGetClipboardPixmapData = std::function<const RefPtr<PixelMap>(void)>;
@@ -63,6 +63,6 @@ private:
     CallbackGetClipboardPixmapData callbackGetClipboardPixmapData_;
     ACE_DISALLOW_COPY_AND_MOVE(ClipboardImpl);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_CLIPBOARD_CLIPBOARD_PROXY_IMPL_H

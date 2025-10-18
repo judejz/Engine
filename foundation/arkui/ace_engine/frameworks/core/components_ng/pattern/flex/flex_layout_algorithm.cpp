@@ -39,7 +39,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 /**
@@ -1159,4 +1159,4 @@ FlexAlign FlexLayoutAlgorithm::GetSelfAlign(const RefPtr<LayoutWrapper>& layoutW
     return flexItemProperty->GetAlignSelf().value_or(crossAxisAlign);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

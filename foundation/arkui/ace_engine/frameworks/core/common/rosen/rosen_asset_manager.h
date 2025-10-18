@@ -24,7 +24,7 @@
 #include "base/resource/asset_manager.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class RSAsset final : public Asset {
 public:
@@ -110,6 +110,6 @@ private:
     std::string appLibPathKey_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ROSEN_ROSEN_ASSET_MANAGER_H

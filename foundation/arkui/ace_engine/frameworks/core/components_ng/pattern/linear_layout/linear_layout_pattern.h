@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/linear_layout/linear_layout_property.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // PagePattern is the base class for page render node.
 class LinearLayoutPattern : virtual public Pattern {
     DECLARE_ACE_TYPE(LinearLayoutPattern, Pattern);
@@ -76,6 +76,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(LinearLayoutPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LINEAR_LAYOUT_PATTERN_H

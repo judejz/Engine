@@ -18,7 +18,7 @@
 
 #include "box/heif_box.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifFtypBox : public HeifBox {
 public:
@@ -65,6 +65,6 @@ private:
     std::string name_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_BASIC_BOX_H

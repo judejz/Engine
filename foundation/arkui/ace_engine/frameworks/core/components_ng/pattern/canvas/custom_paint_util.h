@@ -25,7 +25,7 @@
 #include "include/utils/SkBase64.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 const std::string UNSUPPORTED = "data:image/png";
 const std::string URL_PREFIX = "data:";
@@ -56,5 +56,5 @@ double GetQuality(const std::string& type, const double quality);
 // Encode Image Format
 bool EncodeImage(std::string& type, const double quality, SkPixmap& src, SkDynamicMemoryWStream& dst);
 #endif
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CUSTOM_PAINT_CUSTOM_PAINT_UTIL_H

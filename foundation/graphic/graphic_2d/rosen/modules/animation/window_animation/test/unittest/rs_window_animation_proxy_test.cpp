@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class MockIRemoteObject : public IRemoteObject {
 public:
@@ -300,4 +300,4 @@ HWTEST_F(RSWindowAnimationProxyTest, OnWallpaperUpdate001, TestSize.Level1)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

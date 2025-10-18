@@ -30,7 +30,7 @@
 #include "core/components/dialog/dialog_properties.h"
 #include "core/components_ng/render/adapter/rosen_window.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class DialogContainer : public Container, public JsMessageDispatcher {
     DECLARE_ACE_TYPE(DialogContainer, Container, JsMessageDispatcher);
 
@@ -176,15 +176,15 @@ public:
     static bool CloseWindow(int32_t instanceId);
     static bool HideWindow(int32_t instanceId);
 
-    static void SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window>& uiWindow);
-    static sptr<OHOS::Rosen::Window> GetUIWindow(int32_t instanceId);
+    static void SetUIWindow(int32_t instanceId, sptr<Keels::Rosen::Window>& uiWindow);
+    static sptr<Keels::Rosen::Window> GetUIWindow(int32_t instanceId);
 
     static void DestroyContainer(int32_t instanceId, const std::function<void()>& destroyCallback = nullptr);
     static RefPtr<DialogContainer> GetContainer(int32_t instanceId);
     static void SetView(const RefPtr<AceView>& view, double density, int32_t width, int32_t height,
-        sptr<OHOS::Rosen::Window>& rsWindow);
+        sptr<Keels::Rosen::Window>& rsWindow);
     static void SetViewNew(const RefPtr<AceView>& view, double density, int32_t width, int32_t height,
-        sptr<OHOS::Rosen::Window>& rsWindow);
+        sptr<Keels::Rosen::Window>& rsWindow);
     static bool OnBackPressed(int32_t instanceId);
 
     void SetFontScaleAndWeightScale(int32_t instanceId);
@@ -208,10 +208,10 @@ private:
 
     void AttachView(std::shared_ptr<Window> window, const RefPtr<AceView>& view, double density, int32_t width,
         int32_t height, uint32_t windowId);
-    void SetUIWindowInner(sptr<OHOS::Rosen::Window> uiWindow);
-    sptr<OHOS::Rosen::Window> GetUIWindowInner() const;
+    void SetUIWindowInner(sptr<Keels::Rosen::Window> uiWindow);
+    sptr<Keels::Rosen::Window> GetUIWindowInner() const;
 
-    uint32_t windowId_ = OHOS::Rosen::INVALID_WINDOW_ID;
+    uint32_t windowId_ = Keels::Rosen::INVALID_WINDOW_ID;
     int32_t instanceId_ = -1;
     RefPtr<AceView> aceView_;
     RefPtr<TaskExecutor> taskExecutor_;
@@ -221,7 +221,7 @@ private:
     RefPtr<Frontend> frontend_;
     FrontendType type_ = FrontendType::DECLARATIVE_JS;
     ResourceInfo resourceInfo_;
-    sptr<OHOS::Rosen::Window> uiWindow_ = nullptr;
+    sptr<Keels::Rosen::Window> uiWindow_ = nullptr;
     std::string windowName_;
     WindowModal windowModal_ { WindowModal::NORMAL };
     ColorScheme colorScheme_ { ColorScheme::FIRST_VALUE };
@@ -230,6 +230,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(DialogContainer);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_CPP_DIALOG_CONTAINER_H

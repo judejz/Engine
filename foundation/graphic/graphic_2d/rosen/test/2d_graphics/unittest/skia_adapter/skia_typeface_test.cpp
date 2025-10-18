@@ -28,7 +28,7 @@ using namespace testing::ext;
     ((uint32_t)((((uint32_t)(c1)&0xFF) << 24) | (((uint32_t)(c2)&0xFF) << 16) | (((uint32_t)(c3)&0xFF) << 8) | \
                 ((uint32_t)(c4)&0xFF)))
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaTypefaceTest : public testing::Test {
@@ -439,4 +439,4 @@ HWTEST_F(SkiaTypefaceTest, Serialize001, TestSize.Level1)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

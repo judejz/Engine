@@ -27,7 +27,7 @@
 #include "frameworks/bridge/common/dom/dom_list_item_group.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr int32_t DEFAULT_NODE_INDEX = -1;
@@ -568,7 +568,7 @@ bool DOMList::SetSpecializedStyle(const std::pair<std::string, std::string>& sty
         { DOM_SCROLL_SCROLLBAR_OFFSET,
             [](const std::string& val, DOMList& list) {
                 std::vector<std::string> offset;
-                OHOS::Ace::StringUtils::StringSplitter(val, ',', offset);
+                Keels::Ace::StringUtils::StringSplitter(val, ',', offset);
                 list.scrollbarPositionX_.first = true;
                 auto position = list.ParseDimension(offset[0]);
                 list.scrollbarPositionX_.second = position.IsValid() ? position : Dimension();
@@ -982,4 +982,4 @@ void DOMList::AdjustSpecialParamInLiteMode()
     itemScale_ = false;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

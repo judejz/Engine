@@ -30,7 +30,7 @@
 #include <sys/types.h>
 #include <string_view>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std::chrono;
 using namespace std::literals;
@@ -106,4 +106,4 @@ std::optional<HilogMsgWrapper> KmsgParser::ParseKmsg(const std::vector<char>& km
     return msgWrap;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

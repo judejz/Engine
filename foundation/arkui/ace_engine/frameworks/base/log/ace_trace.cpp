@@ -19,7 +19,7 @@
 #include "securec.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const size_t MAX_STRING_SIZE = 512;
 }
@@ -148,4 +148,4 @@ AceAsyncScopedTrace::~AceAsyncScopedTrace()
         AceAsyncTraceEnd(taskId_, name_.c_str());
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

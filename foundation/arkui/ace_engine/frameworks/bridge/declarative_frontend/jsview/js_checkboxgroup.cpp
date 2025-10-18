@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/checkboxgroup/checkboxgroup_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr float CHECK_BOX_GROUP_MARK_SIZE_INVALID_VALUE = -1.0f;
 }
@@ -51,9 +51,9 @@ CheckBoxGroupModel* CheckBoxGroupModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 JSRef<JSVal> CheckboxGroupResultEventToJSValue(const CheckboxGroupResult& eventInfo)
 {
     JSRef<JSObject> obj = JSRef<JSObject>::New();
@@ -401,4 +401,4 @@ void JSCheckboxGroup::SetCheckboxGroupStyle(int32_t checkBoxGroupStyle)
     CheckBoxStyle curCheckBoxGroupStyle = static_cast<CheckBoxStyle>(checkBoxGroupStyle);
     CheckBoxGroupModel::GetInstance()->SetCheckboxGroupStyle(curCheckBoxGroupStyle);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

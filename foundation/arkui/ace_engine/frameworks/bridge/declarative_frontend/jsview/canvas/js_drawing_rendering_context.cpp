@@ -26,7 +26,7 @@
 #include "bridge/declarative_frontend/jsview/js_utils.h"
 #include "core/components_ng/base/modifier.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSDrawingRenderingContext::JSBind(BindingTarget globalObj)
 {
@@ -102,7 +102,7 @@ void JSDrawingRenderingContext::SetRSCanvasCallback(RefPtr<AceType>& canvasPatte
         width /= density;
         context->size_.SetHeight(height);
         context->size_.SetWidth(width);
-        auto jsCanvas = OHOS::Rosen::Drawing::JsCanvas::CreateJsCanvas(env, canvas);
+        auto jsCanvas = Keels::Rosen::Drawing::JsCanvas::CreateJsCanvas(env, canvas);
         JsiRef<JsiValue> jsCanvasVal = JsConverter::ConvertNapiValueToJsVal(jsCanvas);
         context->jsCanvasVal_ = JSRef<JSVal>::Cast(jsCanvasVal);
     };
@@ -119,4 +119,4 @@ void JSDrawingRenderingContext::SetInvalidate(const JSCallbackInfo& info)
     CHECK_NULL_VOID(customPaintPattern);
     customPaintPattern->SetInvalidate();
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

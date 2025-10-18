@@ -24,7 +24,7 @@
 #include "core/pipeline/base/component.h"
 #include "frameworks/bridge/common/dom/dom_input.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMTextFieldUtil final {
 public:
@@ -59,6 +59,6 @@ private:
     static Radius defaultRadius_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_INPUT_DOM_TEXTFIELD_UTIL_H

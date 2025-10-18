@@ -20,11 +20,11 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT WindowSceneModel {
 public:
     static void Create(int32_t persistentId);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WINDOW_SCENE_MODEL_H

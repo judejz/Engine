@@ -22,7 +22,7 @@
 #include <map>
 #include <set>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT AnimatorGroup : public AceType, public StatusListenable {
     DECLARE_ACE_TYPE(AnimatorGroup, AceType);
@@ -44,6 +44,6 @@ private:
     AnimatorGroupStatus status_ = AnimatorGroupStatus::STOPPED;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_ANIMATOR_GROUP_H

@@ -24,7 +24,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PixelMap"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 PixelMapFromSurface::PixelMapFromSurface() {}
@@ -65,7 +65,7 @@ bool PixelMapFromSurface::GetNativeWindowBufferFromSurface(const sptr<Surface>& 
     // a 4 * 4 idetity matrix
     float matrix[16] = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
     int ret = surface->GetLastFlushedBuffer(surfaceBuffer_, fence, matrix);
-    if (ret != OHOS::GSERROR_OK || surfaceBuffer_ == nullptr) {
+    if (ret != Keels::GSERROR_OK || surfaceBuffer_ == nullptr) {
         Clear();
         IMAGE_LOGE("CreatePixelMapFromSurface: GetLastFlushedBuffer from nativeWindow failed, err: %{public}d", ret);
         return false;
@@ -223,4 +223,4 @@ std::unique_ptr<PixelMap> CreatePixelMapFromSurfaceId(uint64_t surfaceId, const 
     return helper->Create(surfaceId, srcRect);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

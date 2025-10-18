@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/plugin/plugin_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT PluginModelNG : public OHOS::Ace::PluginModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT PluginModelNG : public Keels::Ace::PluginModel {
 public:
     void Create(const RequestPluginInfo& pluginInfo) override;
     void SetOnComplete(std::function<void(const std::string&)>&& OnComplete) override;
@@ -33,5 +33,5 @@ public:
     static void SetWidth(FrameNode* frameNode, const Dimension& width);
     static void SetHeight(FrameNode* frameNode, const Dimension& height);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PLUGIN_PLUGIN_MODEL_NG_H

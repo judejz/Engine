@@ -5,7 +5,7 @@
   "libraryPath":"libsvgplugin.z.so",
   "classes": [
     {
-      "className":"OHOS::ImagePlugin::SvgDecoder",
+      "className":"Keels::ImagePlugin::SvgDecoder",
       "services": [
         {
           "interfaceID":2,

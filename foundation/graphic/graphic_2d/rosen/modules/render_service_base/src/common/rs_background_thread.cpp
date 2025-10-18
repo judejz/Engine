@@ -30,7 +30,7 @@
 #include "qos.h"
 #endif
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 RSBackgroundThread& RSBackgroundThread::Instance()
 {
     static RSBackgroundThread instance;
@@ -43,7 +43,7 @@ RSBackgroundThread::RSBackgroundThread()
     handler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
 #ifdef RES_BASE_SCHED_ENABLE
     PostTask([this]() {
-        auto ret = OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
+        auto ret = Keels::QOS::SetThreadQos(Keels::QOS::QosLevel::QOS_USER_INTERACTIVE);
         RS_LOGI("RSBackgroundThread: SetThreadQos retcode = %{public}d", ret);
     });
 #endif
@@ -157,4 +157,4 @@ void RSBackgroundThread::CleanGrResource()
     });
 }
 #endif
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

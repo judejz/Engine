@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/text_field/text_selector.h"
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum class MouseStatus { PRESSED, RELEASED, MOVE, NONE };
 
@@ -222,5 +222,5 @@ protected:
     Dimension avoidKeyboardOffset_ = 24.0_vp;
     ACE_DISALLOW_COPY_AND_MOVE(TextBase);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_TEXT_BASE_H

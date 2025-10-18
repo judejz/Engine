@@ -20,7 +20,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 Date Date::Current()
 {
@@ -95,4 +95,4 @@ int64_t Date::GetMilliSecondsByDateTime(std::tm& dateTime)
     auto milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(duration).count();
     return milliseconds;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

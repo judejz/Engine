@@ -28,7 +28,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/base/ui_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // custom sorting for std::set only works with struct
 // with operator() inside
@@ -308,6 +308,6 @@ private:
     std::unordered_map<std::string, CacheItem> node4key_;
 }; // class NodeCache
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_REPEAT_VIRTUAL_SCROLL_CACHES_H

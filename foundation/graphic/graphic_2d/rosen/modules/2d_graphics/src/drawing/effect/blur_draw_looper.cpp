@@ -18,7 +18,7 @@
 
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 BlurDrawLooper::BlurDrawLooper(float blurRadius, scalar dx, scalar dy, const Color& color) noexcept
@@ -89,4 +89,4 @@ std::shared_ptr<BlurDrawLooper> BlurDrawLooper::Deserialize(std::shared_ptr<Data
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

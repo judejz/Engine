@@ -19,7 +19,7 @@
 #include "core/components/declaration/badge/badge_declaration.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMBadge::DOMBadge(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -85,4 +85,4 @@ void DOMBadge::SetBadgeConfig(const BadgeConfig& badgeConfig)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

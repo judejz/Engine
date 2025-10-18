@@ -18,7 +18,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr uint32_t FRAME_RATE_30_HZ = 30;
@@ -193,4 +193,4 @@ HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Destroy002, Function | Medi
 
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

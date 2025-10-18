@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT CustomPattern : public Pattern {
     DECLARE_ACE_TYPE(CustomPattern, Pattern);
@@ -36,6 +36,6 @@ public:
         return { focusHub->GetFocusType(), focusHub->GetFocusable() };
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CUSTOM_FRAME_NODE_CUSTOM_PATTERN_H

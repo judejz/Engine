@@ -27,7 +27,7 @@
 #include "render_service_client/core/ui/rs_ui_director.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<CanvasImage> CanvasImage::Create(const RefPtr<PixelMap>& pixelMap)
 {
 #ifndef NG_BUILD
@@ -74,7 +74,7 @@ void PixelMapImage::DrawToRSCanvas(
         LOGE("skCanvas is nullptr.");
         return;
     }
-    auto recordingCanvas = static_cast<OHOS::Rosen::RSRecordingCanvas*>(skCanvas);
+    auto recordingCanvas = static_cast<Keels::Rosen::RSRecordingCanvas*>(skCanvas);
     if (recordingCanvas == nullptr) {
         LOGE("recordingCanvas is nullptr.");
         return;
@@ -124,4 +124,4 @@ void PixelMapImage::DrawToRSCanvas(
 }
 #endif
 #endif
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

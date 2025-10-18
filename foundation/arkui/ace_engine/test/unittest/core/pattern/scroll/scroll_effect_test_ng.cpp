@@ -15,7 +15,7 @@
 
 #include "scroll_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {} // namespace
 
 class ScrolleEffectTestNg : public ScrollTestNg {
@@ -683,4 +683,4 @@ HWTEST_F(ScrolleEffectTestNg, AttrEdgeEffect001, TestSize.Level1)
     CreateDone(frameNode_);
     EXPECT_EQ(pattern_->GetEdgeEffect(), EdgeEffect::FADE);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

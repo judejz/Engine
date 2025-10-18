@@ -25,24 +25,24 @@ namespace {
 static constexpr char ZH_CN_TTF[] = "/system/fonts/HarmonyOS_Sans_SC.ttf";
 } // namespace
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class PixelMap;
 }
-} // namespace OHOS
+} // namespace Keels
 
 class DrawingCanvasUtils {
 public:
-    static void DrawPixelMapRect(OHOS::Rosen::Drawing::Canvas* canvas, std::shared_ptr<OHOS::Media::PixelMap> pixelMap,
-        const OHOS::Rosen::Drawing::Rect* src, const OHOS::Rosen::Drawing::Rect* dst,
-        const OHOS::Rosen::Drawing::SamplingOptions* sampling);
+    static void DrawPixelMapRect(Keels::Rosen::Drawing::Canvas* canvas, std::shared_ptr<Keels::Media::PixelMap> pixelMap,
+        const Keels::Rosen::Drawing::Rect* src, const Keels::Rosen::Drawing::Rect* dst,
+        const Keels::Rosen::Drawing::SamplingOptions* sampling);
 };
 
-inline std::shared_ptr<OHOS::Rosen::Drawing::Typeface> g_LoadZhCnTypeface()
+inline std::shared_ptr<Keels::Rosen::Drawing::Typeface> g_LoadZhCnTypeface()
 {
-    auto typeface = OHOS::Rosen::Drawing::Typeface::MakeFromFile(ZH_CN_TTF);
+    auto typeface = Keels::Rosen::Drawing::Typeface::MakeFromFile(ZH_CN_TTF);
     if (typeface == nullptr) {
-        typeface = OHOS::Rosen::Drawing::Typeface::MakeDefault();
+        typeface = Keels::Rosen::Drawing::Typeface::MakeDefault();
     }
     return typeface;
 }

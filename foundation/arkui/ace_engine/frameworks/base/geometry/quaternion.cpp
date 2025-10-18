@@ -17,7 +17,7 @@
 
 #include <cmath>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr double KEPSILON = 1e-5;
@@ -64,4 +64,4 @@ Quaternion Quaternion::Slerp(const Quaternion& to, double t) const
     return (scaleA * from) + (scaleB * to);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

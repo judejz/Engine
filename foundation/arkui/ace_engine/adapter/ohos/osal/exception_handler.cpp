@@ -21,7 +21,7 @@
 
 #include "core/common/ace_application_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const std::string NAME = "name";
 const std::string MESSAGE = "message";
 const std::string STACK = "stack";
@@ -52,4 +52,4 @@ void ExceptionHandler::HandleJsException(const std::string& exceptionMsg, const 
         KillApplicationByUid();
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

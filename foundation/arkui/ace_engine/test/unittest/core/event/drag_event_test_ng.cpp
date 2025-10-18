@@ -18,7 +18,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void DragEventTestNg::SetUpTestSuite()
 {
     GTEST_LOG_(INFO) << "DragEventTestNg SetUpTestCase";
@@ -324,7 +324,7 @@ HWTEST_F(DragEventTestNg, DragEventTestNg002, TestSize.Level1)
     auto eventHub = frameNode->GetEventHub<EventHub>();
     EXPECT_NE(eventHub, nullptr);
     eventHub->AttachHost(frameNode);
-    auto onDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+    auto onDragStart = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         DragDropInfo info;
         void* voidPtr = static_cast<void*>(new char[0]);
         info.pixelMap = PixelMap::CreatePixelMap(voidPtr);
@@ -910,7 +910,7 @@ HWTEST_F(DragEventTestNg, DragEventExecutePreDragActionTest001, TestSize.Level1)
     EXPECT_CALL(mockOnPreFunction, Call(PreDragStatus::ACTION_CANCELED_BEFORE_DRAG)).WillOnce(Return());
     std::function<void(const PreDragStatus&)> mockOnPreDragFunc = mockOnPreFunction.AsStdFunction();
 
-    auto onDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+    auto onDragStart = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         DragDropInfo info;
         return info;
     };
@@ -974,7 +974,7 @@ HWTEST_F(DragEventTestNg, DragEventExecutePreDragActionTest002, TestSize.Level1)
     EXPECT_CALL(mockOnPreFunction, Call(PreDragStatus::ACTION_CANCELED_BEFORE_DRAG)).WillOnce(Return());
     std::function<void(const PreDragStatus&)> mockOnPreDragFunc = mockOnPreFunction.AsStdFunction();
 
-    auto onDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+    auto onDragStart = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         DragDropInfo info;
         return info;
     };
@@ -1258,7 +1258,7 @@ HWTEST_F(DragEventTestNg, TestCreateGatherNode001, TestSize.Level1)
      * @tc.steps: step3. Create DragEventActuator.
      */
     auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto onDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+    auto onDragStart = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         DragDropInfo info;
         return info;
     };
@@ -1316,7 +1316,7 @@ HWTEST_F(DragEventTestNg, TestCreateGatherNode002, TestSize.Level1)
      */
     auto eventHub = AceType::MakeRefPtr<EventHub>();
     eventHub->host_ = AceType::WeakClaim(AceType::RawPtr(gridItemNode1));
-    auto onDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+    auto onDragStart = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         DragDropInfo info;
         return info;
     };
@@ -1455,7 +1455,7 @@ HWTEST_F(DragEventTestNg, TestIsBelongToMultiItemNode001, TestSize.Level1)
      * @tc.steps: step3. Create frameNode's DragEventActuator.
      */
     auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto onDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+    auto onDragStart = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         DragDropInfo info;
         return info;
     };
@@ -1504,7 +1504,7 @@ HWTEST_F(DragEventTestNg, TestIsBelongToMultiItemNode002, TestSize.Level1)
      * @tc.steps: step3. Create frameNode's DragEventActuator.
      */
     auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto onDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+    auto onDragStart = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         DragDropInfo info;
         return info;
     };
@@ -1547,7 +1547,7 @@ HWTEST_F(DragEventTestNg, TestIsSelectedItemNode001, TestSize.Level1)
      * @tc.steps: step2. Create GridItemNode's DragEventActuator.
      */
     auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto onDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+    auto onDragStart = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         DragDropInfo info;
         return info;
     };
@@ -1590,7 +1590,7 @@ HWTEST_F(DragEventTestNg, TestIsSelectedItemNode002, TestSize.Level1)
      * @tc.steps: step2. Create ListItemNode's DragEventActuator.
      */
     auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto onDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+    auto onDragStart = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         DragDropInfo info;
         return info;
     };
@@ -1648,7 +1648,7 @@ HWTEST_F(DragEventTestNg, TestIsNeedGather001, TestSize.Level1)
      * @tc.steps: step3. Create DragEventActuator.
      */
     auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto onDragStart = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+    auto onDragStart = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         DragDropInfo info;
         return info;
     };
@@ -1932,4 +1932,4 @@ HWTEST_F(DragEventTestNg, GetSetPressedKeyCodesTest001, TestSize.Level1)
     EXPECT_EQ(pressedKeyCodes.size(), 2);
     EXPECT_EQ(pressedKeyCodes[1], KeyCode::KEY_DPAD_RIGHT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

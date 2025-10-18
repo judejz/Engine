@@ -24,7 +24,7 @@
 #include "base/utils/macros.h"
 #include "want.h"
 
-namespace OHOS::AbilityRuntime::Platform {
+namespace Keels::AbilityRuntime::Platform {
 class AbilityContextAdapter {
 public:
     AbilityContextAdapter() = default;
@@ -53,5 +53,5 @@ private:
     static std::shared_ptr<AbilityContextAdapter> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::AbilityRuntime::Platform
+} // namespace Keels::AbilityRuntime::Platform
 #endif // FOUNDATION_ACE_ADAPTER_IOS_STAGE_ABILITY_ABILITY_CONTEXT_ADAPTER_H

@@ -21,7 +21,7 @@
 #endif
 #include "core/components_ng/render/media_player.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<MediaPlayer> MediaPlayer::Create()
 {
 #if defined(PLAYER_FRAMEWORK_EXISTS)
@@ -37,4 +37,4 @@ RefPtr<MediaPlayer> MediaPlayer::Create()
 #endif
     return MakeRefPtr<MediaPlayer>();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

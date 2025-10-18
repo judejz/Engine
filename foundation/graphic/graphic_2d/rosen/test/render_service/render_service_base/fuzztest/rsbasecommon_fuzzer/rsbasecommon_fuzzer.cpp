@@ -34,7 +34,7 @@
 #include "common/rs_obj_abs_geometry.h"
 #include "common/rs_occlusion_region.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -207,15 +207,15 @@ bool RSThreadHandlerGenericFuzzTest(const uint8_t* data, size_t size)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::RSColorFuzzTest(data, size);
-    OHOS::Rosen::RSObjAbsGeometryFuzzTest(data, size);
-    OHOS::Rosen::RSObjOcclusionFuzzTest(data, size);
-    OHOS::Rosen::RSThreadHandlerGenericFuzzTest(data, size);
+    Keels::Rosen::RSColorFuzzTest(data, size);
+    Keels::Rosen::RSObjAbsGeometryFuzzTest(data, size);
+    Keels::Rosen::RSObjOcclusionFuzzTest(data, size);
+    Keels::Rosen::RSThreadHandlerGenericFuzzTest(data, size);
     return 0;
 }

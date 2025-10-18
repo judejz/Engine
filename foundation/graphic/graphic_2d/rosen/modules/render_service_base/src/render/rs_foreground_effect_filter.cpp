@@ -20,7 +20,7 @@
 #include "platform/common/rs_log.h"
 #include "src/core/SkOpts.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSForegroundEffectFilter::RSForegroundEffectFilter(float blurRadius) : RSDrawingFilterOriginal(nullptr)
 {
@@ -211,4 +211,4 @@ void RSForegroundEffectFilter::DrawImageRect(Drawing::Canvas& canvas, const std:
     ApplyForegroundEffect(canvas, image, param);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

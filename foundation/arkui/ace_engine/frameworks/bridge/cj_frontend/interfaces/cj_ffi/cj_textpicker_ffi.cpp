@@ -22,11 +22,11 @@
 #include "core/components_ng/pattern/text_picker/textpicker_model_ng.h"
 #include "core/components_ng/base/view_abstract_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::map<std::string, NG::DialogTextEvent> TextPickerDialogEvent(
     std::function<void(CJTextPickerResult)> accept, std::function<void(CJTextPickerResult)> change)
 {
@@ -136,7 +136,7 @@ void TextPickerDialogShow(std::vector<std::string> range, uint32_t selected, con
         TaskExecutor::TaskType::UI, "CJTextPickerDialogShow");
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 extern "C" {
 void FfiOHOSAceFrameworkTextPickerCreate(VectorStringPtr vecContent, uint32_t selected, const char* value)

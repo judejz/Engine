@@ -38,7 +38,7 @@
 #include "core/components/common/properties/text_style_parser.h"
 #include "bridge/declarative_frontend/ark_theme/theme_apply/js_search_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<SearchModel> SearchModel::instance_ = nullptr;
 std::mutex SearchModel::mutex_;
@@ -62,9 +62,9 @@ SearchModel* SearchModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const std::vector<TextAlign> TEXT_ALIGNS = { TextAlign::START, TextAlign::CENTER, TextAlign::END };
 constexpr double DEFAULT_OPACITY = 0.2;
@@ -1146,4 +1146,4 @@ void JSSearch::SetEnablePreviewText(const JSCallbackInfo& info)
     }
     SearchModel::GetInstance()->SetEnablePreviewText(jsValue->ToBoolean());
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

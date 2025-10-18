@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/menu/menu_item/menu_item_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT MenuItemModelNG : public OHOS::Ace::MenuItemModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT MenuItemModelNG : public Keels::Ace::MenuItemModel {
 public:
     void Create(const RefPtr<NG::UINode>& customNode) override;
     void Create(const MenuItemProperties& props) override;
@@ -58,5 +58,5 @@ public:
 private:
     void UpdateMenuProperty(const RefPtr<NG::FrameNode>& menuItem, const MenuItemProperties& menuItemProps);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_ITEM_MODEL_NG_H

@@ -28,7 +28,7 @@
 #include "core/components/common/properties/paint_state.h"
 #include "core/components_ng/pattern/canvas/custom_paint_util.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr Dimension DEFAULT_FONT_SIZE = 14.0_px;
 OffscreenCanvasPaintMethod::OffscreenCanvasPaintMethod(int32_t width, int32_t height)
 {
@@ -57,14 +57,14 @@ void OffscreenCanvasPaintMethod::InitBitmap()
 RefPtr<PixelMap> OffscreenCanvasPaintMethod::TransferToImageBitmap()
 {
 #ifdef PIXEL_MAP_SUPPORTED
-    OHOS::Media::InitializationOptions options;
-    options.alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
-    options.pixelFormat = OHOS::Media::PixelFormat::RGBA_8888;
-    options.scaleMode = OHOS::Media::ScaleMode::CENTER_CROP;
+    Keels::Media::InitializationOptions options;
+    options.alphaType = Keels::Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
+    options.pixelFormat = Keels::Media::PixelFormat::RGBA_8888;
+    options.scaleMode = Keels::Media::ScaleMode::CENTER_CROP;
     options.size.width = width_;
     options.size.height = height_;
     options.editable = true;
-    auto pixelMap = Ace::PixelMap::Create(OHOS::Media::PixelMap::Create(options));
+    auto pixelMap = Ace::PixelMap::Create(Keels::Media::PixelMap::Create(options));
     CHECK_NULL_RETURN(pixelMap, nullptr);
     std::shared_ptr<Ace::ImageData> imageData = std::make_shared<Ace::ImageData>();
     imageData->pixelMap = pixelMap;
@@ -253,4 +253,4 @@ void OffscreenCanvasPaintMethod::ConvertTxtStyle(const TextStyle& textStyle, Ros
     Constants::ConvertTxtStyle(textStyle, txtStyle);
 }
 #endif
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

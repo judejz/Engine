@@ -17,7 +17,7 @@
 
 #include "frameworks/base/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 ModalUIExtensionProxyImpl::ModalUIExtensionProxyImpl(const RefPtr<SessionWrapper>& sessionWrapper)
     : sessionWrapper_(sessionWrapper)
 {}
@@ -27,4 +27,4 @@ void ModalUIExtensionProxyImpl::SendData(const AAFwk::WantParams& params)
     CHECK_NULL_VOID(sessionWrapper_);
     sessionWrapper_->SendDataAsync(params);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

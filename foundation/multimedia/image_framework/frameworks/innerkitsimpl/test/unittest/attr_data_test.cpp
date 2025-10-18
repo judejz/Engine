@@ -21,9 +21,9 @@
 #include "plugin_errors.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::MultimediaPlugin;
-namespace OHOS {
+using namespace Keels::Media;
+using namespace Keels::MultimediaPlugin;
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test.jpg";
 static constexpr uint8_t LOWER_BOUND_INDEX = 0;
@@ -1445,4 +1445,4 @@ HWTEST_F(AttrDataTest, InRangeTest003, TestSize.Level3)
     GTEST_LOG_(INFO) << "AttrDataTest: InRangeTest003 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

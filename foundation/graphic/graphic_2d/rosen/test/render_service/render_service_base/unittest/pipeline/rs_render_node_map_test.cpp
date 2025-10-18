@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderNodeMapTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -125,7 +125,7 @@ HWTEST_F(RSRenderNodeMapTest, GetVisibleLeashWindowCountTest, TestSize.Level1)
 HWTEST_F(RSRenderNodeMapTest, RegisterRenderNode, TestSize.Level1)
 {
     NodeId id = 1;
-    auto node = std::make_shared<OHOS::Rosen::RSRenderNode>(id);
+    auto node = std::make_shared<Keels::Rosen::RSRenderNode>(id);
     RSRenderNodeMap rsRenderNodeMap;
     rsRenderNodeMap.RegisterRenderNode(node);
     auto result = rsRenderNodeMap.RegisterRenderNode(node);
@@ -160,7 +160,7 @@ HWTEST_F(RSRenderNodeMapTest, RegisterDisplayRenderNode, TestSize.Level1)
 HWTEST_F(RSRenderNodeMapTest, EraseAbilityComponentNumsInProcess, TestSize.Level1)
 {
     NodeId id = 1;
-    auto node = std::make_shared<OHOS::Rosen::RSSurfaceRenderNode>(id);
+    auto node = std::make_shared<Keels::Rosen::RSSurfaceRenderNode>(id);
     RSRenderNodeMap rsRenderNodeMap;
     rsRenderNodeMap.EraseAbilityComponentNumsInProcess(id);
     auto rssurfaceRenderNode = std::make_shared<RSSurfaceRenderNode>(id);
@@ -197,7 +197,7 @@ HWTEST_F(RSRenderNodeMapTest, UnregisterRenderNodeTest, TestSize.Level1)
 HWTEST_F(RSRenderNodeMapTest, MoveRenderNodeMap, TestSize.Level1)
 {
     NodeId id = 1;
-    auto node = std::make_shared<OHOS::Rosen::RSRenderNode>(id);
+    auto node = std::make_shared<Keels::Rosen::RSRenderNode>(id);
     RSRenderNodeMap rsRenderNodeMap;
     std::shared_ptr<std::unordered_map<NodeId, std::shared_ptr<RSBaseRenderNode>>> subRenderNodeMap;
     pid_t pid = 1;
@@ -216,7 +216,7 @@ HWTEST_F(RSRenderNodeMapTest, MoveRenderNodeMap, TestSize.Level1)
 HWTEST_F(RSRenderNodeMapTest, FilterNodeByPid, TestSize.Level1)
 {
     NodeId id = 0;
-    auto node = std::make_shared<OHOS::Rosen::RSRenderNode>(id);
+    auto node = std::make_shared<Keels::Rosen::RSRenderNode>(id);
     RSRenderNodeMap rsRenderNodeMap;
     rsRenderNodeMap.FilterNodeByPid(1);
 
@@ -240,7 +240,7 @@ HWTEST_F(RSRenderNodeMapTest, FilterNodeByPid, TestSize.Level1)
 HWTEST_F(RSRenderNodeMapTest, GetRenderNode, TestSize.Level1)
 {
     NodeId id = 0;
-    auto node = std::make_shared<OHOS::Rosen::RSRenderNode>(id);
+    auto node = std::make_shared<Keels::Rosen::RSRenderNode>(id);
     RSRenderNodeMap rsRenderNodeMap;
     rsRenderNodeMap.GetRenderNode(1);
     EXPECT_EQ(rsRenderNodeMap.GetRenderNode(1), nullptr);
@@ -255,7 +255,7 @@ HWTEST_F(RSRenderNodeMapTest, GetRenderNode, TestSize.Level1)
 HWTEST_F(RSRenderNodeMapTest, GetAnimationFallbackNode, TestSize.Level1)
 {
     NodeId id = 0;
-    auto node = std::make_shared<OHOS::Rosen::RSRenderNode>(id);
+    auto node = std::make_shared<Keels::Rosen::RSRenderNode>(id);
     RSRenderNodeMap rsRenderNodeMap;
     rsRenderNodeMap.renderNodeMap_.clear();
     rsRenderNodeMap.GetAnimationFallbackNode();
@@ -273,7 +273,7 @@ HWTEST_F(RSRenderNodeMapTest, GetAnimationFallbackNode, TestSize.Level1)
 HWTEST_F(RSRenderNodeMapTest, IsUIExtensionSurfaceNode001, TestSize.Level1)
 {
     NodeId id = 1;
-    auto node = std::make_shared<OHOS::Rosen::RSRenderNode>(id);
+    auto node = std::make_shared<Keels::Rosen::RSRenderNode>(id);
     EXPECT_NE(node, nullptr);
     RSRenderNodeMap rsRenderNodeMap;
     bool isUIExtensionSurfaceNode = rsRenderNodeMap.IsUIExtensionSurfaceNode(id);
@@ -352,4 +352,4 @@ HWTEST_F(RSRenderNodeMapTest, IsUIExtensionSurfaceNode004, TestSize.Level1)
     isUIExtensionSurfaceNode = rsRenderNodeMap.IsUIExtensionSurfaceNode(id);
     EXPECT_FALSE(isUIExtensionSurfaceNode);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -47,7 +47,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float MARQUEE_WIDTH_500 = 500.0f;
 constexpr float MARQUEE_HEIGHT_100 = 100.0f;
@@ -1472,4 +1472,4 @@ HWTEST_F(MarqueeTestNg, MarqueeTest023, TestSize.Level1)
     offset = pattern->GetTextOffset();
     EXPECT_EQ(offset, 0.0f);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

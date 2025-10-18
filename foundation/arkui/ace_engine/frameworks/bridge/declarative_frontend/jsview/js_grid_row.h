@@ -19,7 +19,7 @@
 #include "bridge/declarative_frontend/jsview/js_container_base.h"
 #include "core/components/common/layout/grid_container_info.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSGridRow : public JSContainerBase {
 public:
     static void JSBind(BindingTarget globalObj);
@@ -30,5 +30,5 @@ public:
     static void ParseAlignItems(int32_t alignItem);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_GRID_ROW_H

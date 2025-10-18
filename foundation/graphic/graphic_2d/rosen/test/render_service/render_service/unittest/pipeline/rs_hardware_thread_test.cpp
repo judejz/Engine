@@ -28,7 +28,7 @@ const int DEFAULT_WIDTH = 2160;
 const int DEFAULT_HEIGHT = 1080;
 }; // namespace
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSHardwareThreadTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -41,7 +41,7 @@ public:
 
 public:
     std::unique_ptr<RSComposerAdapter> composerAdapter_;
-    sptr<OHOS::Rosen::RSScreenManager> screenManager_;
+    sptr<Keels::Rosen::RSScreenManager> screenManager_;
 
     int32_t offsetX = 0; // screenOffset on x axis equals to 0
     int32_t offsetY = 0; // screenOffset on y axis equals to 0
@@ -77,14 +77,14 @@ void RSHardwareThreadTest::SetUpTestCase()
 void RSHardwareThreadTest::TearDownTestCase() {}
 void RSHardwareThreadTest::TearDown()
 {
-    screenManager_ = OHOS::Rosen::impl::RSScreenManager::GetInstance();
-    OHOS::Rosen::impl::RSScreenManager& screenManager =
-        static_cast<OHOS::Rosen::impl::RSScreenManager&>(*screenManager_);
+    screenManager_ = Keels::Rosen::impl::RSScreenManager::GetInstance();
+    Keels::Rosen::impl::RSScreenManager& screenManager =
+        static_cast<Keels::Rosen::impl::RSScreenManager&>(*screenManager_);
     screenManager.screens_.erase(screenId_);
 }
 void RSHardwareThreadTest::SetUp()
 {
-    screenManager_ = OHOS::Rosen::impl::RSScreenManager::GetInstance();
+    screenManager_ = Keels::Rosen::impl::RSScreenManager::GetInstance();
     std::unique_ptr<impl::RSScreen> rsScreen =
         std::make_unique<impl::RSScreen>(screenId_, true, HdiOutput::CreateHdiOutput(screenId_), nullptr);
     screenId_ = rsScreen->Id();
@@ -216,7 +216,7 @@ HWTEST_F(RSHardwareThreadTest, Start004, TestSize.Level1)
     sptr<SyncFence> flushFence = SyncFence::INVALID_FENCE;
     ret = sProducer->FlushBuffer(buffer, flushFence, flushConfig);
     ASSERT_EQ(ret, GSERROR_OK);
-    OHOS::sptr<SurfaceBuffer> cbuffer;
+    Keels::sptr<SurfaceBuffer> cbuffer;
     Rect damage;
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     int64_t timestamp = 0;
@@ -241,4 +241,4 @@ HWTEST_F(RSHardwareThreadTest, ClearFrameBuffers002, TestSize.Level1)
         ASSERT_EQ(ret, GSERROR_OK);
     }
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

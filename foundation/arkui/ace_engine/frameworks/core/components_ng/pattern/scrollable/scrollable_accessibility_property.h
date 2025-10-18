@@ -18,7 +18,7 @@
 
 #include "core/components_ng/property/accessibility_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ScrollableAccessibilityProperty : public AccessibilityProperty {
     DECLARE_ACE_TYPE(ScrollableAccessibilityProperty, AccessibilityProperty);
 
@@ -32,6 +32,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(ScrollableAccessibilityProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLLABLE_ACCESSIBILITY_PROPERTY_H

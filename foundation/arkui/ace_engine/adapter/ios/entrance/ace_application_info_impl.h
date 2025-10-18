@@ -25,7 +25,7 @@
 #include "core/common/ace_application_info.h"
 #include "resource_manager.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class ACE_FORCE_EXPORT AceApplicationInfoImpl : public AceApplicationInfo {
 public:
@@ -58,6 +58,6 @@ private:
     std::map<std::string, std::string> jsEngineParams_;
     std::shared_ptr<Global::Resource::ResourceManager> resMgr_;
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_ACE_APPLICATION_INFO_IMPL_H

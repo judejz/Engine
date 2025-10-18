@@ -43,16 +43,16 @@
 #define JPEG_HW_LOGI(x, ...) IMAGE_LOGI(LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
 #define JPEG_HW_LOGD(x, ...) IMAGE_LOGD(LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class JpegHardwareDecoder {
 public:
     JpegHardwareDecoder();
     ~JpegHardwareDecoder();
 
-    bool IsHardwareDecodeSupported(const std::string& srcImgFormat, OHOS::Media::Size srcImgSize);
-    uint32_t Decode(SkCodec* codec, ImagePlugin::InputDataStream* srcStream, OHOS::Media::Size srcImgSize,
-        uint32_t sampleSize, OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBuffer);
+    bool IsHardwareDecodeSupported(const std::string& srcImgFormat, Keels::Media::Size srcImgSize);
+    uint32_t Decode(SkCodec* codec, ImagePlugin::InputDataStream* srcStream, Keels::Media::Size srcImgSize,
+        uint32_t sampleSize, Keels::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBuffer);
 
 private:
     class LifeSpanTimer {
@@ -77,7 +77,7 @@ private:
     }
     bool InitDecoder();
     bool AssembleComponentInfo(jpeg_decompress_struct* jpegCompressInfo);
-    bool HuffmanTblTransform(JHUFF_TBL* huffTbl, OHOS::HDI::Codec::Image::V2_0::CodecJpegHuffTable& tbl);
+    bool HuffmanTblTransform(JHUFF_TBL* huffTbl, Keels::HDI::Codec::Image::V2_0::CodecJpegHuffTable& tbl);
     void AssembleHuffmanTable(jpeg_decompress_struct* jpegCompressInfo);
     void AssembleQuantizationTable(jpeg_decompress_struct* jpegCompressInfo);
     bool AssembleJpegImgHeader(jpeg_decompress_struct* jpegCompressInfo);
@@ -86,19 +86,19 @@ private:
     bool JumpOverCurrentJpegMarker(const uint8_t* data, unsigned int& curPos, unsigned int totalLen, uint16_t marker);
     bool GetCompressedDataStart();
     bool PrepareInputData(SkCodec* codec, ImagePlugin::InputDataStream* srcStream);
-    bool DoDecode(OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBufferHandle);
+    bool DoDecode(Keels::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBufferHandle);
     void RecycleAllocatedResource();
-    static OHOS::HDI::Display::Buffer::V1_0::IDisplayBuffer* GetBufferMgr();
+    static Keels::HDI::Display::Buffer::V1_0::IDisplayBuffer* GetBufferMgr();
     bool CheckInputColorFmt(SkCodec* codec);
 
 private:
     static constexpr char JPEG_FORMAT_DESC[] = "image/jpeg";
-    OHOS::sptr<OHOS::HDI::Codec::Image::V2_0::ICodecImage> hwDecoder_;
-    OHOS::HDI::Display::Buffer::V1_0::IDisplayBuffer* bufferMgr_;
-    OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer inputBuffer_;
-    OHOS::HDI::Codec::Image::V2_0::CodecJpegDecInfo decodeInfo_;
+    Keels::sptr<Keels::HDI::Codec::Image::V2_0::ICodecImage> hwDecoder_;
+    Keels::HDI::Display::Buffer::V1_0::IDisplayBuffer* bufferMgr_;
+    Keels::HDI::Codec::Image::V2_0::CodecImageBuffer inputBuffer_;
+    Keels::HDI::Codec::Image::V2_0::CodecJpegDecInfo decodeInfo_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // JPEG_HARDWARE_DECODER_H

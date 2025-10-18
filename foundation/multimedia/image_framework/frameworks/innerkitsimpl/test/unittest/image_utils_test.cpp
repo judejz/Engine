@@ -35,9 +35,9 @@ constexpr int32_t NV21_BYTES = 2; // Each pixel is sorted on 3/2 bytes.
 constexpr int32_t ASTC_4X4_BYTES = 1;
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::MultimediaPlugin;
-namespace OHOS {
+using namespace Keels::Media;
+using namespace Keels::MultimediaPlugin;
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test.jpg";
 static constexpr int32_t LENGTH = 8;
@@ -534,4 +534,4 @@ HWTEST_F(ImageUtilsTest, ImageUtilsTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageUtilsTest: ImageUtilsTest001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

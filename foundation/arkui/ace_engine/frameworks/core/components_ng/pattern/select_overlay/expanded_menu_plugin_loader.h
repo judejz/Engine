@@ -20,7 +20,7 @@
 #include <dlfcn.h>
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ExpandedMenuPluginLoader {
 #if (defined(__aarch64__) || defined(__x86_64__))
@@ -88,5 +88,5 @@ public:
     void* expandedMenuPluginHandle;
     CreateDeviceMenuFunc createDeviceMenu;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_EXPANDED_MENU_PLUGIN_LOADER_H

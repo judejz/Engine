@@ -20,7 +20,7 @@
 #include "core/event/key_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void FocusView::FocusViewShow(bool isTriggerByStep)
 {
@@ -309,4 +309,4 @@ bool FocusView::TriggerFocusMove()
     });
     return viewFocusHub->GoToFocusByTabNodeIdx(tabIndexNodes, 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

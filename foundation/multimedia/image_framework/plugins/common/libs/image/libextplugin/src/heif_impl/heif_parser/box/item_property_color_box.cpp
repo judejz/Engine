@@ -19,7 +19,7 @@ namespace {
 const uint8_t FILL_RANGE_FLAG_SHIFT = 7;
 }
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 heif_error HeifColrBox::ParseContent(HeifStreamReader& reader)
 {
@@ -79,4 +79,4 @@ heif_error HeifColrBox::Write(HeifStreamWriter& writer) const
     return heif_error_ok;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

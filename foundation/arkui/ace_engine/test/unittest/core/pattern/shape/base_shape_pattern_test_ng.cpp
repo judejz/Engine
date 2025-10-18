@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/shape/shape_pattern.h"
 #include "core/components_ng/property/layout_constraint.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void BaseShapePatternTestNg::CheckSize(bool hasValue)
 {
@@ -299,4 +299,4 @@ void BaseShapePatternTestNg::SetSize(ShapeAbstractModelNG& shapeAbstractModelNG)
     shapeAbstractModelNG.SetHeight(height);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

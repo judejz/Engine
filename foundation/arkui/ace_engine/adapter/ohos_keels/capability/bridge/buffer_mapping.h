@@ -24,7 +24,7 @@
 #include "base/utils/macros.h"
 #include "securec.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class ACE_EXPORT BufferMapping {
 public:
     BufferMapping() : data_(nullptr), size_(0) {}
@@ -83,5 +83,5 @@ private:
     uint8_t* data_;
     size_t size_;
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif

@@ -20,7 +20,7 @@
 
 #include "core/common/plugin_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockPluginUtils final : public PluginUtils {
 public:
     MockPluginUtils() = default;
@@ -32,5 +32,5 @@ public:
         return 1;
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_COMMON_PLUGIN_MOCK_PLUGIN_TUILS_H

@@ -22,16 +22,16 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/scrollable/nestable_scroll_container.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MockNestableScrollContainer : public NestableScrollContainer {
     DECLARE_ACE_TYPE(MockNestableScrollContainer, NestableScrollContainer);
 
 public:
-    MOCK_METHOD(OHOS::Ace::Axis, GetAxis, (), (const, override));
+    MOCK_METHOD(Keels::Ace::Axis, GetAxis, (), (const, override));
     MOCK_METHOD(ScrollResult, HandleScroll, (float, int32_t, NestedState, float), (override));
     MOCK_METHOD(bool, HandleScrollVelocity, (float, const RefPtr<NestableScrollContainer>&), (override));
     MOCK_METHOD(void, OnScrollStartRecursive, (float, float), (override));
     MOCK_METHOD(void, OnScrollEndRecursive, (const std::optional<float>&), (override));
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_PATTERN_SCROLLABLE_MOCK_NESTABLE_SCROLL_CONTAINER_H

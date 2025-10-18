@@ -16,7 +16,7 @@
 #include "core/components_ng/render/modifier_adapter.h"
 #include "core/components_ng/base/modifier.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ModifierAdapter::RemoveModifier(int32_t modifierId) {}
 template<>
 void NodeAnimatableProperty<float, AnimatablePropertyFloat>::AnimateWithVelocity(
@@ -28,4 +28,4 @@ void NodeAnimatableProperty<float, AnimatablePropertyFloat>::SetThresholdType(Th
 template<>
 void NodeAnimatableProperty<float, AnimatablePropertyFloat>::SetPropertyUnit(PropertyUnit unit)
 {}
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

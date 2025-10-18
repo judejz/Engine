@@ -21,7 +21,7 @@
 #include <parameters.h>
 #endif
 
-namespace OHOS {
+namespace Keels {
 #ifdef TXT_TRACE_DISABLE
 #define DRAWING_TRACE_NAME_FMT_LEVEL(Level, fmt, ...) \
     do {                                              \
@@ -38,10 +38,10 @@ namespace OHOS {
 int GetDebugTraceLevel()
 {
     static int openDebugTraceLevel =
-        std::atoi((OHOS::system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str());
+        std::atoi((Keels::system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str());
     return openDebugTraceLevel;
 }
 #endif
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_COMMON_H

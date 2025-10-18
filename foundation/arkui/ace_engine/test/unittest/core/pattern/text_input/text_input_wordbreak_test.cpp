@@ -85,7 +85,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double ICON_SIZE = 24;
 constexpr double ICON_HOT_ZONE_SIZE = 40;
@@ -340,7 +340,7 @@ HWTEST_F(TextInputWordBreakTest, textInputWordBreak004, TestSize.Level1)
      * @tc.step: step2. Set wordBreak invalid value
      */
     const uint32_t invalidValue = 3;
-    layoutProperty_->UpdateWordBreak((OHOS::Ace::WordBreak)invalidValue);
+    layoutProperty_->UpdateWordBreak((Keels::Ace::WordBreak)invalidValue);
     frameNode_->MarkModifyDone();
     EXPECT_EQ((uint32_t)(layoutProperty_->GetWordBreak().value()), invalidValue);
 }
@@ -362,7 +362,7 @@ HWTEST_F(TextInputWordBreakTest, textInputWordBreak005, TestSize.Level1)
      * @tc.step: step2. Set wordBreak invalid value
      */
     const int32_t invalidValue = -1;
-    layoutProperty_->UpdateWordBreak((OHOS::Ace::WordBreak)invalidValue);
+    layoutProperty_->UpdateWordBreak((Keels::Ace::WordBreak)invalidValue);
     frameNode_->MarkModifyDone();
     EXPECT_EQ((int32_t)(layoutProperty_->GetWordBreak().value()), invalidValue);
 }
@@ -486,7 +486,7 @@ HWTEST_F(TextInputWordBreakTest, textInputLayout004, TestSize.Level1)
      * @tc.step: step2. Set wordBreak invalid value
      */
     const uint32_t invalidValue = 3;
-    layoutProperty_->UpdateWordBreak((OHOS::Ace::WordBreak)invalidValue);
+    layoutProperty_->UpdateWordBreak((Keels::Ace::WordBreak)invalidValue);
     frameNode_->MarkModifyDone();
     EXPECT_EQ((uint32_t)(layoutProperty_->GetWordBreak().value()), invalidValue);
 
@@ -522,7 +522,7 @@ HWTEST_F(TextInputWordBreakTest, textInputLayout005, TestSize.Level1)
      * @tc.step: step2. Set wordBreak invalid value
      */
     const int32_t invalidValue = -1;
-    layoutProperty_->UpdateWordBreak((OHOS::Ace::WordBreak)invalidValue);
+    layoutProperty_->UpdateWordBreak((Keels::Ace::WordBreak)invalidValue);
     frameNode_->MarkModifyDone();
     EXPECT_EQ((int32_t)(layoutProperty_->GetWordBreak().value()), invalidValue);
 
@@ -540,4 +540,4 @@ HWTEST_F(TextInputWordBreakTest, textInputLayout005, TestSize.Level1)
     textInputLayoutAlgorithm->ConstructTextStyles(frameNode_, textStyle, textContent, showPlaceHolder);
     EXPECT_EQ((int32_t)(textStyle.GetWordBreak()), invalidValue);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

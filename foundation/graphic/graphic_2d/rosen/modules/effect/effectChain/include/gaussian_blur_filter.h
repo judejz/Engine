@@ -22,7 +22,7 @@
 #include "vertical_blur_filter.h"
 #include "scale_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class GaussianBlurFilter : public AlgoFilter {
 public:
@@ -43,5 +43,5 @@ private:
     VerticalBlurFilter* verticalBlurFilter_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // GAUSSIAN_BLUR_FILTER_H

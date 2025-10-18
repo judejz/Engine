@@ -14,7 +14,7 @@
  */
 #include "image_creator_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 extern "C" {
 ImageCreatorImpl::ImageCreatorImpl(int32_t width, int32_t height, int32_t format, int32_t capacity)
@@ -28,4 +28,4 @@ std::shared_ptr<ImageCreator> ImageCreatorImpl::GetImageCreator()
 }
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

@@ -16,7 +16,7 @@
 #ifndef RENDER_SERVICE_BASE_COMMON_RS_SINGLETON_H
 #define RENDER_SERVICE_BASE_COMMON_RS_SINGLETON_H
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 #define RS_DECLARE_SINGLETON(MyClass)            \
@@ -52,6 +52,6 @@ template<typename T>
 T RSSingleton<T>::instance_;
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_COMMON_RS_SINGLETON_H

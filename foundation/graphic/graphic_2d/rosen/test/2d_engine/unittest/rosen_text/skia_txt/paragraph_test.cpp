@@ -20,9 +20,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen;
-using namespace OHOS::Rosen::Drawing;
-using namespace OHOS::Rosen::SPText;
+using namespace Keels::Rosen;
+using namespace Keels::Rosen::Drawing;
+using namespace Keels::Rosen::SPText;
 
 namespace txt {
 class ParagraphTest : public testing::Test {

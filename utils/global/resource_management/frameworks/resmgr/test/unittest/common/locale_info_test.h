@@ -16,7 +16,7 @@
 #ifndef RESOURCE_MANAGER_LOCALE_INFO_TEST_H
 #define RESOURCE_MANAGER_LOCALE_INFO_TEST_H
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 int LocaleInfoFindAndSortTest001(void);
@@ -48,5 +48,5 @@ int LocaleInfoBuildFromStringTest0010(void);
 int LocaleInfoPerformanceFuncTest001(void);
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif // RESOURCE_MANAGER_LOCALE_INFO_TEST_H

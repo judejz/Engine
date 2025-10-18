@@ -18,7 +18,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /**
  * @tc.name: ViewAbstractTest031
  * @tc.desc: Test the operation of View_Abstract
@@ -1778,4 +1778,4 @@ HWTEST_F(ViewAbstractTestNg, SetForegroundEffectTest, TestSize.Level1)
     ViewAbstract::SetForegroundEffect(1.1f);
     ASSERT_EQ(frameNode->GetRenderContext()->GetForegroundEffect(), 1.1f);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

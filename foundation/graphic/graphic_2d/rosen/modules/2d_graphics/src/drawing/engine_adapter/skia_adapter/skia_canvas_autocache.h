@@ -23,7 +23,7 @@
 #include "include/utils/SkNWayCanvas.h"
 #include "include/core/SkCanvasVirtualEnforcer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaCanvasAutoCache : public SkiaCanvasOp {
@@ -129,5 +129,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

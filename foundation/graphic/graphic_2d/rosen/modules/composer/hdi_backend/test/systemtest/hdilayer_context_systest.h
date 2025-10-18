@@ -18,7 +18,7 @@
 
 #include "hdi_layer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace MockSys {
 class HdiLayerContext {
@@ -40,5 +40,5 @@ private:
 };
 } // namespace MockSys
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // GRAPHIC_2D_COMPOSER_LAYER_CONTEXT_MOCK_H

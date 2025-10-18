@@ -27,7 +27,7 @@
 #include "draw/surface.h"
 #include "platform/ohos/backend/rs_surface_frame_ohos_vulkan.cpp"
 #include "platform/ohos/backend/rs_surface_frame_ohos_vulkan.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -110,7 +110,7 @@ bool DoSetDamageRegion(const uint8_t* data, size_t size)
     int32_t width1 = GetData<int32_t>();
     int32_t height1 = GetData<int32_t>();
     rsSurfaceFrameOhosVulkan->SetDamageRegion(left, top, width1, height1);
-    std::vector<OHOS::Rosen::RectI> rects;
+    std::vector<Keels::Rosen::RectI> rects;
     rsSurfaceFrameOhosVulkan->SetDamageRegion(rects);
     return true;
 }
@@ -174,17 +174,17 @@ bool DoGetBufferAge(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoGetCanvas(data, size);
-    OHOS::Rosen::DoGetSurface(data, size);
-    OHOS::Rosen::DoSetDamageRegion(data, size);
-    OHOS::Rosen::DoGetReleaseFence(data, size);
-    OHOS::Rosen::DoSetReleaseFence(data, size);
-    OHOS::Rosen::DoGetBufferAge(data, size);
+    Keels::Rosen::DoGetCanvas(data, size);
+    Keels::Rosen::DoGetSurface(data, size);
+    Keels::Rosen::DoSetDamageRegion(data, size);
+    Keels::Rosen::DoGetReleaseFence(data, size);
+    Keels::Rosen::DoSetReleaseFence(data, size);
+    Keels::Rosen::DoGetBufferAge(data, size);
     return 0;
 }

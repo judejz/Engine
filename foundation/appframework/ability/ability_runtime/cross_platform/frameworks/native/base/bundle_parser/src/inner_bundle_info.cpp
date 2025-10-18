@@ -22,7 +22,7 @@
 #include "common_profile.h"
 #include "hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace ProfileReader {
 thread_local int32_t parseResult;
@@ -2057,4 +2057,4 @@ void InnerBundleInfo::ResetApplyQuickFixFrequency()
     applyQuickFixFrequency_ = 0;
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

@@ -15,7 +15,7 @@
 
 #include "adapter/preview/external/ability/stage/stage_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 StageContext::StageContext()
     : appInfo_(Referenced::MakeRefPtr<StageAppInfo>()), hapModuleInfo_(Referenced::MakeRefPtr<StageHapModuleInfo>()),
       pkgContextInfo_(Referenced::MakeRefPtr<StagePkgContextInfo>())
@@ -46,4 +46,4 @@ const RefPtr<StagePkgContextInfo>& StageContext::GetPkgContextInfo() const
 {
     return pkgContextInfo_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double VP_SCALE = 10.0;
 constexpr double FP_SCALE = 10.0;
@@ -67,4 +67,4 @@ HWTEST_F(CalcLengthTestNg, calcLengthTest001, TestSize.Level1)
     calc.NormalizeToPx(VP_SCALE, FP_SCALE, LPX_SCALE, PARENT_LENGTH, result);
     EXPECT_TRUE(calcBool);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -24,7 +24,7 @@
 
 #include "base/want/want_wrap.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class WantParamsWrapOhos : public WantParamsWrap {
     DECLARE_ACE_TYPE(WantParamsWrapOhos, WantParamsWrap);
 
@@ -60,5 +60,5 @@ public:
 private:
     AAFwk::Want want_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_WANT_WRAP_OHOS_H

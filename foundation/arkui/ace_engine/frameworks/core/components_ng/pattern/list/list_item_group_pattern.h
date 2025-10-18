@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/syntax/shallow_builder.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct ListItemGroupPaintInfo {
     TextDirection layoutDirection = TextDirection::LTR;
@@ -272,6 +272,6 @@ private:
     float mainSize_ = 0.0f;
     ACE_DISALLOW_COPY_AND_MOVE(ListItemGroupPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LIST_LIST_ITEM_PATTERN_H

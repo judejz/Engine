@@ -18,7 +18,7 @@
 
 #include "rs_render_particle.h"
 #include "rs_particle_noise_field.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSRenderParticleEffector {
@@ -56,6 +56,6 @@ public:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_RENDER_PARTICLE_EFFECTOR_H

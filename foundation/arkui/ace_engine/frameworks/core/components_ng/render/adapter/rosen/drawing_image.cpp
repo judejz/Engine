@@ -32,7 +32,7 @@
 #include "pipeline/rs_recording_canvas.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // The [GRAY_COLOR_MATRIX] is of dimension [4 x 5], which transforms a RGB source color (R, G, B, A) to the
 // destination color (R', G', B', A').
@@ -430,11 +430,11 @@ void DrawingImage::DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRec
 #else // !ENABLE_ROSEN_BACKEND
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void ImageCache::Purge()
 {
     SkGraphics::PurgeResourceCache();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

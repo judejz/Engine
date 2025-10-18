@@ -14,7 +14,7 @@
  */
 #include "progress_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 DirtySwapConfig config;
 ProgressModelNG progressModel;
@@ -1145,4 +1145,4 @@ HWTEST_F(ProgressTestNg, ProgressIsRightToLeftTest001, TestSize.Level1)
     pattern->OnLanguageConfigurationUpdate();
     EXPECT_EQ(modifier->isRightToLeft_->Get(), false);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

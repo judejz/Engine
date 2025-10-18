@@ -15,9 +15,9 @@
 
 #include "drawing_lattice_android.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<DrawingLattice> DrawingLattice::CreateDrawingLattice(void* sptrAddr)
 {
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

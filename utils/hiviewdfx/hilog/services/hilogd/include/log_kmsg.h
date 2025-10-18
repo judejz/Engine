@@ -19,7 +19,7 @@
 #include "log_buffer.h"
 #include "kmsg_parser.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 class LogKmsg {
 public:
@@ -50,5 +50,5 @@ private:
     std::mutex startMtx;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif

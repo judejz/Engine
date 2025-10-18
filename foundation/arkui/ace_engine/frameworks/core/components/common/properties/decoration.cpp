@@ -15,7 +15,7 @@
 
 #include "core/components/common/properties/decoration.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void Gradient::AddColor(const GradientColor& color)
 {
@@ -514,4 +514,4 @@ std::string CanvasPath2D::ToString() const
     return str;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

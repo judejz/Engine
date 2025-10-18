@@ -23,7 +23,7 @@
 
 #include "modifier/rs_render_modifier.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSPaintFilterCanvas;
 class RSProperties;
 class RSRenderContent;
@@ -132,5 +132,5 @@ public:
         std::unordered_set<RSPropertyDrawableSlot>& dirtySlots);
     static void UpdateSaveRestore(RSRenderContent& content, DrawableVec& drawableVec, uint8_t& drawableVecStatus);
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // RENDER_SERVICE_BASE_PROPERTY_RS_PROPERTY_DRAWABLE_H

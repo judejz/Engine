@@ -17,7 +17,7 @@
 
 #include <limits.h>
 #include "common/rs_occlusion_region.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Occlusion {
 
@@ -110,5 +110,5 @@ public:
 };
 } // namespace Occlusion
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_BASE_CORE_COMMON_RS_OCCLUSION_REGION_HELPER_H

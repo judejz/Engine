@@ -32,7 +32,7 @@
 #include "platform/common/rs_system_properties.h"
 #include "render/rs_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSDrawingFilter;
 // Note: we don't care about if the filter will be applied to background or foreground, the caller should take care of
@@ -138,7 +138,7 @@ private:
     static inline std::atomic_bool filterInvalid_ = false;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif
 
 #endif // RENDER_SERVICE_BASE_PROPERTY_RS_FILTER_CACHE_MANAGER_H

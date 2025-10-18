@@ -26,7 +26,7 @@
 #include "core/components/theme/theme_constants_defines.h"
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /**
  * TextFieldTheme defines color and styles of SliderComponent. TextFieldTheme should be built
@@ -710,6 +710,6 @@ private:
     std::string hiddenPasswordPromptInformation_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_FIELD_TEXTFIELD_THEME_H

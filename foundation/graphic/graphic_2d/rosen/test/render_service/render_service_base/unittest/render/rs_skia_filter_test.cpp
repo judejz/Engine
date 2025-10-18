@@ -19,7 +19,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSSkiaFilterTest : public testing::Test {
@@ -64,4 +64,4 @@ HWTEST_F(RSSkiaFilterTest, DrawImageRectTest001, TestSize.Level1)
     EXPECT_NE(image, nullptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

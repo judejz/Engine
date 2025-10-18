@@ -26,20 +26,20 @@
 #endif
 
 #ifdef ENABLE_DRAG_FRAMEWORK
-using namespace OHOS::Msdp::DeviceStatus;
+using namespace Keels::Msdp::DeviceStatus;
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 #ifdef ENABLE_DRAG_FRAMEWORK
-Msdp::DeviceStatus::DragCursorStyle TranslateDragCursorStyle(OHOS::Ace::DragCursorStyleCore style);
+Msdp::DeviceStatus::DragCursorStyle TranslateDragCursorStyle(Keels::Ace::DragCursorStyleCore style);
 Msdp::DeviceStatus::DragResult TranslateDragResult(DragRet dragResult);
 DragRet TranslateDragResult(Msdp::DeviceStatus::DragResult dragResult);
-Msdp::DeviceStatus::DragBehavior TranslateDragBehavior(OHOS::Ace::DragBehavior dragBehavior);
-OHOS::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior);
+Msdp::DeviceStatus::DragBehavior TranslateDragBehavior(Keels::Ace::DragBehavior dragBehavior);
+Keels::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior);
 #endif
 
 bool g_dragging = false;
-OHOS::Ace::DragCursorStyleCore g_style = OHOS::Ace::DragCursorStyleCore::DEFAULT;
+Keels::Ace::DragCursorStyleCore g_style = Keels::Ace::DragCursorStyleCore::DEFAULT;
 
 InteractionInterface* InteractionInterface::GetInstance()
 {
@@ -47,7 +47,7 @@ InteractionInterface* InteractionInterface::GetInstance()
     return &instance;
 }
 
-int32_t InteractionImpl::UpdateShadowPic(const OHOS::Ace::ShadowInfoCore& shadowInfo)
+int32_t InteractionImpl::UpdateShadowPic(const Keels::Ace::ShadowInfoCore& shadowInfo)
 {
 #ifdef ENABLE_DRAG_FRAMEWORK
     auto pixelMap = shadowInfo.pixelMap;
@@ -76,11 +76,11 @@ int32_t InteractionImpl::SetMouseDragMonitorState(bool state)
 }
 
 int32_t InteractionImpl::StartDrag(
-    const DragDataCore& dragData, std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback)
+    const DragDataCore& dragData, std::function<void(const Keels::Ace::DragNotifyMsg&)> callback)
 {
     RegisterDragWindow();
     SetSVGFilePath();
-    std::shared_ptr<OHOS::Rosen::Window> window = GetDragWindow();
+    std::shared_ptr<Keels::Rosen::Window> window = GetDragWindow();
     surfaceNodeListener_ = new SurfaceNodeListener(window, dragData);
     window->RegisterSurfaceNodeListener(surfaceNodeListener_);
     window->ShowWindow();
@@ -88,7 +88,7 @@ int32_t InteractionImpl::StartDrag(
     return 0;
 }
 
-int32_t InteractionImpl::UpdateDragStyle(OHOS::Ace::DragCursorStyleCore style, const int32_t eventId)
+int32_t InteractionImpl::UpdateDragStyle(Keels::Ace::DragCursorStyleCore style, const int32_t eventId)
 {
     g_style = style;
 #ifdef ENABLE_DRAG_FRAMEWORK
@@ -97,13 +97,13 @@ int32_t InteractionImpl::UpdateDragStyle(OHOS::Ace::DragCursorStyleCore style, c
     return -1;
 }
 
-int32_t InteractionImpl::UpdatePreviewStyle(const OHOS::Ace::PreviewStyle& previewStyle)
+int32_t InteractionImpl::UpdatePreviewStyle(const Keels::Ace::PreviewStyle& previewStyle)
 {
     return -1;
 }
 
 int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(
-    const OHOS::Ace::PreviewStyle& previewStyle, const OHOS::Ace::PreviewAnimation& animation)
+    const Keels::Ace::PreviewStyle& previewStyle, const Keels::Ace::PreviewAnimation& animation)
 {
     return -1;
 }
@@ -211,16 +211,16 @@ int32_t InteractionImpl::UnRegisterCoordinationListener()
 }
 
 #ifdef ENABLE_DRAG_FRAMEWORK
-Msdp::DeviceStatus::DragCursorStyle TranslateDragCursorStyle(OHOS::Ace::DragCursorStyleCore style)
+Msdp::DeviceStatus::DragCursorStyle TranslateDragCursorStyle(Keels::Ace::DragCursorStyleCore style)
 {
     switch (style) {
-        case OHOS::Ace::DragCursorStyleCore::DEFAULT:
+        case Keels::Ace::DragCursorStyleCore::DEFAULT:
             return Msdp::DeviceStatus::DragCursorStyle::DEFAULT;
-        case OHOS::Ace::DragCursorStyleCore::FORBIDDEN:
+        case Keels::Ace::DragCursorStyleCore::FORBIDDEN:
             return Msdp::DeviceStatus::DragCursorStyle::FORBIDDEN;
-        case OHOS::Ace::DragCursorStyleCore::COPY:
+        case Keels::Ace::DragCursorStyleCore::COPY:
             return Msdp::DeviceStatus::DragCursorStyle::COPY;
-        case OHOS::Ace::DragCursorStyleCore::MOVE:
+        case Keels::Ace::DragCursorStyleCore::MOVE:
             return Msdp::DeviceStatus::DragCursorStyle::MOVE;
         default:
             return Msdp::DeviceStatus::DragCursorStyle::DEFAULT;
@@ -255,26 +255,26 @@ DragRet TranslateDragResult(Msdp::DeviceStatus::DragResult dragResult)
     }
 }
 
-Msdp::DeviceStatus::DragBehavior TranslateDragBehavior(OHOS::Ace::DragBehavior dragBehavior)
+Msdp::DeviceStatus::DragBehavior TranslateDragBehavior(Keels::Ace::DragBehavior dragBehavior)
 {
     switch (dragBehavior) {
-        case OHOS::Ace::DragBehavior::COPY:
+        case Keels::Ace::DragBehavior::COPY:
             return Msdp::DeviceStatus::DragBehavior::COPY;
-        case OHOS::Ace::DragBehavior::MOVE:
+        case Keels::Ace::DragBehavior::MOVE:
             return Msdp::DeviceStatus::DragBehavior::MOVE;
         default:
             return Msdp::DeviceStatus::DragBehavior::UNKNOWN;
     }
 }
-OHOS::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior)
+Keels::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior)
 {
     switch (dragBehavior) {
         case Msdp::DeviceStatus::DragBehavior::COPY:
-            return OHOS::Ace::DragBehavior::COPY;
+            return Keels::Ace::DragBehavior::COPY;
         case Msdp::DeviceStatus::DragBehavior::MOVE:
-            return OHOS::Ace::DragBehavior::MOVE;
+            return Keels::Ace::DragBehavior::MOVE;
         default:
-            return OHOS::Ace::DragBehavior::UNKNOWN;
+            return Keels::Ace::DragBehavior::UNKNOWN;
     }
 }
 #endif
@@ -321,7 +321,7 @@ void InteractionImpl::SetSVGFilePath()
 #endif
 }
 
-std::shared_ptr<OHOS::Rosen::Window> InteractionImpl::GetDragWindow()
+std::shared_ptr<Keels::Rosen::Window> InteractionImpl::GetDragWindow()
 {
     auto containerId = Container::CurrentId();
     auto container = Platform::AceContainerSG::GetContainer(containerId);
@@ -353,4 +353,4 @@ void SurfaceNodeListener::OnSurfaceNodeChanged(int32_t width, int32_t height, fl
     }
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

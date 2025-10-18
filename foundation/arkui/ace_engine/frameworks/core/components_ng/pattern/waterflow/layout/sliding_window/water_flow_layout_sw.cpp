@@ -30,7 +30,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/property/templates_parser.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void WaterFlowLayoutSW::Measure(LayoutWrapper* wrapper)
 {
     info_->BeginUpdate();
@@ -677,4 +677,4 @@ inline int32_t WaterFlowLayoutSW::nodeIdx(int32_t idx) const
 {
     return idx + info_->footerIndex_ + 1;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/security_component/security_component_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT PasteButtonModelNG : public SecurityComponentModelNG {
 public:
     static PasteButtonModelNG* GetInstance();
@@ -31,5 +31,5 @@ private:
     static std::unique_ptr<PasteButtonModelNG> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PASTE_BUTTON_PASTE_BUTTON_MODEL_NG_H

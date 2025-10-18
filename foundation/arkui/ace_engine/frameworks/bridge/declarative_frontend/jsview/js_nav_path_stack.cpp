@@ -29,7 +29,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "interfaces/napi/kits/utils/napi_utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr char JS_NAV_PATH_STACK_CLASS_NAME[] = "NavPathStack";
 constexpr char JS_SET_NATIVESTACK_FUNC[] = "setNativeStack";
@@ -244,4 +244,4 @@ bool JSNavPathStack::CheckIsValid(JSValueWrapper object)
     napi_instanceof(env, stack, constructor, &isInstance);
     return isInstance;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

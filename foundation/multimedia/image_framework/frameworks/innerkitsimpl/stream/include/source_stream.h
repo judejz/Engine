@@ -20,7 +20,7 @@
 #include "image/input_data_stream.h"
 #include "media_errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class SourceStream : public ImagePlugin::InputDataStream {
 public:
@@ -30,6 +30,6 @@ public:
     }
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_STREAM_INCLUDE_SOURCE_STREAM_H

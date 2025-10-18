@@ -20,7 +20,7 @@
 #include "core/common/font_manager.h"
 #include "core/common/udmf/udmf_client.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void HyperlinkPattern::OnAttachToFrameNode()
 {
     auto pipeline = PipelineContext::GetCurrentContextSafely();
@@ -43,7 +43,7 @@ void HyperlinkPattern::OnDetachFromFrameNode(FrameNode* node)
 
 void HyperlinkPattern::EnableDrag()
 {
-    auto dragStart = [weak = WeakClaim(this)](const RefPtr<OHOS::Ace::DragEvent>& event,
+    auto dragStart = [weak = WeakClaim(this)](const RefPtr<Keels::Ace::DragEvent>& event,
                          const std::string& /* extraParams */) -> DragDropInfo {
         DragDropInfo info;
         auto hyperlinkPattern = weak.Upgrade();
@@ -318,4 +318,4 @@ void HyperlinkPattern::OnMouseEvent(MouseInfo& info)
             frameId, MouseFormat::HAND_POINTING, 0, info.GetAction() == MouseAction::WINDOW_LEAVE);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

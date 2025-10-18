@@ -19,7 +19,7 @@
 #include <memory>
 #include <mutex>
 
-namespace OHOS {
+namespace Keels {
 
 /**
  * The purpose of the following macro definitions is to reduce the need
@@ -212,6 +212,6 @@ private:
 
 template<typename T>
 T Singleton<T>::instance_;
-} // namespace OHOS
+} // namespace Keels
 
 #endif

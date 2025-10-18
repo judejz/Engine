@@ -24,7 +24,7 @@
 #include "core/components_v2/common/element_proxy.h"
 #include "core/pipeline/base/component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 RefPtr<AceType> ViewPartialUpdateModelImpl::CreateNode(NodeInfoPU&& info)
 {
@@ -165,4 +165,4 @@ void ViewPartialUpdateModelImpl::FinishUpdate(
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

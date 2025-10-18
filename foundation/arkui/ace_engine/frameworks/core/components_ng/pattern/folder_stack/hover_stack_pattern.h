@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class HoverStackPattern : public Pattern {
     DECLARE_ACE_TYPE(HoverStackPattern, Pattern)
 public:
@@ -49,5 +49,5 @@ public:
         return { FocusType::SCOPE, true };
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

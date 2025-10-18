@@ -26,7 +26,7 @@
 #include "common/rs_macros.h"
 #endif
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class Archive;
 
@@ -76,6 +76,6 @@ private:
     static std::map<uint64_t, Image> cache_;
 };
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // RS_PROFILER_CACHE_H

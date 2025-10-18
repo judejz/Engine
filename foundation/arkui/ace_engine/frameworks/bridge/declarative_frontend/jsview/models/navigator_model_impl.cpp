@@ -19,12 +19,12 @@
 #include "core/components/navigator/navigator_component.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void NavigatorModelImpl::Create()
 {
-    RefPtr<OHOS::Ace::Component> child;
-    auto navigatorComponent = AceType::MakeRefPtr<OHOS::Ace::NavigatorComponent>(child);
+    RefPtr<Keels::Ace::Component> child;
+    auto navigatorComponent = AceType::MakeRefPtr<Keels::Ace::NavigatorComponent>(child);
     ViewStackProcessor::GetInstance()->Push(navigatorComponent);
 }
 
@@ -74,4 +74,4 @@ void NavigatorModelImpl::SetIsDefHeight(bool isDefHeight)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

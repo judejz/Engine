@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 static const std::string IMAGE_BMP_FORMAT = "image/bmp";
@@ -30,6 +30,6 @@ static const std::string IMAGE_GIF_FORMAT = "image/gif";
 static const std::string IMAGE_ICO_FORMAT = "image/x-ico";
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_INCLUDE_IMAGE_MIME_TYPE_H

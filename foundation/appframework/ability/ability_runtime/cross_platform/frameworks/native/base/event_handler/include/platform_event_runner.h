@@ -18,7 +18,7 @@
 
 #include "event_inner_runner.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class PlatformIoWaiter;
 
@@ -37,6 +37,6 @@ private:
     std::shared_ptr<PlatformIoWaiter> ioWaiter_;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_PLATFORM_EVENT_HANDLER_H

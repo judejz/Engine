@@ -33,7 +33,7 @@
 #include "core/components_ng/pattern/node_container/node_container_model_ng.h"
 #include "core/components_ng/pattern/node_container/node_container_pattern.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const char* NODE_CONTAINER_ID = "_nodeContainerId";
 const char* INTERNAL_FIELD_VALUE = "_value";
@@ -93,9 +93,9 @@ NodeContainerModel* NodeContainerModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSNodeContainer::Create(const JSCallbackInfo& info)
 {
     NodeContainerModel* nodeContainerModelInstance = NodeContainerModel::GetInstance();
@@ -331,4 +331,4 @@ void JSNodeContainer::JSBind(BindingTarget globalObj)
 
     JSClass<JSNodeContainer>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

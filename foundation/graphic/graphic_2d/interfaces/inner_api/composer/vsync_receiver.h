@@ -30,9 +30,9 @@
 
 #undef __OHOS__
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
-class VSyncCallBackListener : public OHOS::AppExecFwk::FileDescriptorListener {
+class VSyncCallBackListener : public Keels::AppExecFwk::FileDescriptorListener {
 public:
     using VSyncCallback = std::function<void(int64_t, void*)>;
     using VSyncCallbackWithId = std::function<void(int64_t, int64_t, void*)>;
@@ -126,7 +126,7 @@ public:
     using FrameCallback = VSyncCallBackListener::FrameCallback;
 
     VSyncReceiver(const sptr<IVSyncConnection>& conn, const sptr<IRemoteObject>& token = nullptr,
-        const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper = nullptr,
+        const std::shared_ptr<Keels::AppExecFwk::EventHandler>& looper = nullptr,
         const std::string& name = "Uninitialized");
     ~VSyncReceiver();
     // nocopyable
@@ -158,7 +158,7 @@ private:
     VsyncError Destroy();
     sptr<IVSyncConnection> connection_;
     sptr<IRemoteObject> token_;
-    std::shared_ptr<OHOS::AppExecFwk::EventHandler> looper_;
+    std::shared_ptr<Keels::AppExecFwk::EventHandler> looper_;
     std::shared_ptr<VSyncCallBackListener> listener_;
 
     std::mutex initMutex_;
@@ -182,6 +182,6 @@ public:
 };
 #endif
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

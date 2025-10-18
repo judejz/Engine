@@ -40,7 +40,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr SideBarContainerType SIDE_BAR_CONTAINER_TYPE = SideBarContainerType::EMBED;
 constexpr bool IS_SHOW = true;
@@ -394,7 +394,7 @@ HWTEST_F(SideBarPatternTestNg, SideBarPatternTestNg012, TestSize.Level1)
     pattern->AttachToFrameNode(frameNode);
     int32_t imgNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto imgNode = FrameNode::GetOrCreateFrameNode(
-        OHOS::Ace::V2::IMAGE_ETS_TAG, imgNodeId, []() { return AceType::MakeRefPtr<ImagePattern>(); });
+        Keels::Ace::V2::IMAGE_ETS_TAG, imgNodeId, []() { return AceType::MakeRefPtr<ImagePattern>(); });
     EXPECT_FALSE(imgNode == nullptr);
     auto imgHub = imgNode->GetEventHub<EventHub>();
     EXPECT_FALSE(imgHub == nullptr);
@@ -1162,7 +1162,7 @@ HWTEST_F(SideBarPatternTestNg, SideBarPatternTestNg037, TestSize.Level1)
     pattern->AttachToFrameNode(frameNode);
     int32_t imgNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto imgNode = FrameNode::GetOrCreateFrameNode(
-        OHOS::Ace::V2::IMAGE_ETS_TAG, imgNodeId, []() { return AceType::MakeRefPtr<ImagePattern>(); });
+        Keels::Ace::V2::IMAGE_ETS_TAG, imgNodeId, []() { return AceType::MakeRefPtr<ImagePattern>(); });
     ASSERT_NE(imgNode, nullptr);
     auto imgHub = imgNode->GetEventHub<EventHub>();
     ASSERT_NE(imgHub, nullptr);
@@ -1362,7 +1362,7 @@ HWTEST_F(SideBarPatternTestNg, SideBarPatternTestNg043, TestSize.Level1)
     pattern->AttachToFrameNode(frameNode);
     int32_t imgNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto imgNode = FrameNode::GetOrCreateFrameNode(
-        OHOS::Ace::V2::IMAGE_ETS_TAG, imgNodeId, []() { return AceType::MakeRefPtr<ImagePattern>(); });
+        Keels::Ace::V2::IMAGE_ETS_TAG, imgNodeId, []() { return AceType::MakeRefPtr<ImagePattern>(); });
     ASSERT_NE(imgNode, nullptr);
     auto imgHub = imgNode->GetEventHub<EventHub>();
     ASSERT_NE(imgHub, nullptr);
@@ -1990,4 +1990,4 @@ HWTEST_F(SideBarPatternTestNg, SideBarContainerPattern003, TestSize.Level1)
     pattern->sideBarStatus_ = SideBarStatus::SHOW;
     pattern->OnUpdateShowSideBar(sideBarLayoutProperty);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

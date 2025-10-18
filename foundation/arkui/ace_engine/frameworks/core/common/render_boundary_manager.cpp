@@ -22,7 +22,7 @@
 #include "core/common/container.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void RenderBoundaryManager::PostTaskRenderBoundary(bool isDebugBoundary, const RefPtr<Container>& container)
 {
     std::lock_guard<std::mutex> lock(renderLayoutBoundaryTaskMutex_);
@@ -84,4 +84,4 @@ void RenderBoundaryManager::RemoveCurrentRenderBoundaryTask()
         renderLayoutBoundaryTaskQueue_.pop_front();
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

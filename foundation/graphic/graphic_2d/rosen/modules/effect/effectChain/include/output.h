@@ -21,7 +21,7 @@
 #include "image_source.h"
 #include "image_packer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class Output : public AlgoFilter {
 public:
@@ -32,7 +32,7 @@ public:
     std::string GetVertexShader() override;
     std::string GetFragmentShader() override;
     virtual FILTER_TYPE GetFilterType() override;
-    std::unique_ptr<OHOS::Media::PixelMap> GetPixelMap();
+    std::unique_ptr<Keels::Media::PixelMap> GetPixelMap();
     std::shared_ptr<uint8_t> GetColorBuffer();
 
 protected:
@@ -42,12 +42,12 @@ protected:
     void WriteToBuffer(ProcessData& data);
     std::string format_;
     std::string dstImagePath_;
-    std::unique_ptr<OHOS::Media::PixelMap> pixelMap_ = nullptr;
+    std::unique_ptr<Keels::Media::PixelMap> pixelMap_ = nullptr;
     std::shared_ptr<uint8_t> colorBuffer_ = nullptr;
 
 private:
     void LoadFilterParams() override {};
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // OUTPUT_H

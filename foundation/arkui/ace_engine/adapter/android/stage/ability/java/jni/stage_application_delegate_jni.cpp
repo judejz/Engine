@@ -26,7 +26,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 bool StageApplicationDelegateJni::Register(const std::shared_ptr<JNIEnv>& env)
@@ -303,4 +303,4 @@ void StageApplicationDelegateJni::AttachStageApplicationDelegate(JNIEnv* env, jc
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

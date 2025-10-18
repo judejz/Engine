@@ -21,7 +21,7 @@
 #include <mutex>
 #include <set>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class ThreadLooperMessage {
 public:
@@ -79,6 +79,6 @@ private:
     bool wakeup_ = false;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_ADAPTER_GENERIC_RS_THREAD_LOOPER_IMPL_H

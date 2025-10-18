@@ -28,7 +28,7 @@
 #include "common/rs_rect.h"
 #include "common/rs_vector2.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSObjAbsGeometry : public RSObjGeometry {
 public:
@@ -70,5 +70,5 @@ private:
     std::optional<Drawing::Matrix> contextMatrix_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_COMMON_RS_OBJ_ABS_GEOMETRY_H

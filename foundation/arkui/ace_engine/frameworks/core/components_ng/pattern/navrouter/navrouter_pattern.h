@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/navrouter/navrouter_event_hub.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT NavRouterPattern : public Pattern {
     DECLARE_ACE_TYPE(NavRouterPattern, Pattern);
@@ -67,6 +67,6 @@ private:
     RefPtr<RouteInfo> routeInfo_;
     NavRouteMode mode_ = NavRouteMode::PUSH_WITH_RECREATE;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVROUTER_NAVROUTER_PATTERN_H

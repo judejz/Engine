@@ -20,10 +20,10 @@
 
 #include "core/components/common/properties/decoration.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT NativeCanvasGradient : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeCanvasGradient, OHOS::FFI::FFIData)
+class ACE_EXPORT NativeCanvasGradient : public Keels::FFI::FFIData {
+    DECL_TYPE(NativeCanvasGradient, Keels::FFI::FFIData)
 public:
     explicit NativeCanvasGradient(const Gradient& gradient);
     ~NativeCanvasGradient() override;
@@ -38,5 +38,5 @@ private:
     Gradient gradient_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_CAVANS_GRADIENT_H

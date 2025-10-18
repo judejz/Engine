@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/time_picker/timepicker_model_ng.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT TimePickerLayoutProperty : public LinearLayoutProperty {
     DECLARE_ACE_TYPE(TimePickerLayoutProperty, LinearLayoutProperty);
 
@@ -141,6 +141,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(TimePickerLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TIME_PICKER_TIME_PICKER_LAYOUT_PROPERTY_H

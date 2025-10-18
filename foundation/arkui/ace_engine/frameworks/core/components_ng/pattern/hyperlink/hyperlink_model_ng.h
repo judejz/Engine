@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/hyperlink/hyperlink_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT HyperlinkModelNG : public HyperlinkModel {
 public:
     void Create(const std::string& address, const std::string& content) override;
@@ -33,6 +33,6 @@ public:
 private:
     void SetTextStyle(const RefPtr<FrameNode>& textNode, const std::string& content, const std::string& address);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_HYPERLINK_HYPERLINK_MODEL_NG_H

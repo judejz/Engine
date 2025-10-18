@@ -18,9 +18,9 @@
 
 #include "core/interfaces/native/node/node_api.h"
 #include "core/components_ng/pattern/checkboxgroup/checkboxgroup_model_ng.h"
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUICheckboxGroupModifier* GetCheckboxGroupModifier();
 const CJUICheckboxGroupModifier* GetCJUICheckboxGroupModifier();
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_CHECKBOXGROUP_MODIFIER_H

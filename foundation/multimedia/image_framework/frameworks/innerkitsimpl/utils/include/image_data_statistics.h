@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class ImageDataStatistics {
 public:
@@ -36,6 +36,6 @@ private:
     uint32_t memorySize_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_IMAGE_DATA_TRACE_H

@@ -26,7 +26,7 @@
 #include "hilog_common.h"
 #include "socket.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 SocketClient::SocketClient(std::string serverPath, uint32_t socketType) : Socket(socketType)
 {
@@ -43,4 +43,4 @@ int SocketClient::Connect()
     return TEMP_FAILURE_RETRY(connect(socketHandler, reinterpret_cast<sockaddr*>(&serverAddr), sizeof(serverAddr)));
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

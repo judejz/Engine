@@ -23,7 +23,7 @@
 
 #include "impl_interface/runtime_shader_builder_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class RuntimeEffect;
@@ -60,5 +60,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

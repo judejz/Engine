@@ -21,8 +21,8 @@
 #include "cj_lambda.h"
 #include "core/components_ng/pattern/image/image_model_ng.h"
 
-using namespace OHOS::Ace::Framework;
-using namespace OHOS::Ace;
+using namespace Keels::Ace::Framework;
+using namespace Keels::Ace;
 
 namespace {
 const std::vector<ImageRepeat> OBJECT_REPEATS = { ImageRepeat::NO_REPEAT, ImageRepeat::REPEAT_X, ImageRepeat::REPEAT_Y,
@@ -56,12 +56,12 @@ void FfiOHOSAceFrameworkImageCreateWithPixelMap(int64_t id)
     // #ifndef __NON_OHOS__
     //     std::string bundleName;
     //     std::string moduleName;
-    //     auto instance = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(id);
+    //     auto instance = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(id);
     //     if (!instance) {
     //         LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
     //         return;
     //     }
-    //     std::shared_ptr<OHOS::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
+    //     std::shared_ptr<Keels::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
     //     RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
     //     ImageInfoConfig imageInfoConfig;
     //     imageInfoConfig.src = nullptr;
@@ -94,12 +94,12 @@ void FfiOHOSAceFrameworkImageSetAltWithPixelMap(int64_t pixelMapId)
 {
     // [TODO] support pixelMap
     // #ifndef __NON_OHOS__
-    //     auto instance = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(pixelMapId);
+    //     auto instance = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(pixelMapId);
     //     if (!instance) {
     //         LOGE("[PixelMap] instance not exist %{public}" PRId64, pixelMapId);
     //         return;
     //     }
-    //     std::shared_ptr<OHOS::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
+    //     std::shared_ptr<Keels::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
     //     RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
     //     auto srcInfo = ImageSourceInfo(pixelMapRef);
     //     ImageModel::GetInstance()->SetAlt(srcInfo);
@@ -126,7 +126,7 @@ void FfiOHOSAceFrameworkImageSetObjectFit(int32_t objectFit)
 
 void FfiOHOSAceFrameworkImageSetObjectRepeat(int32_t objectRepeat)
 {
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(objectRepeat, OBJECT_REPEATS.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(objectRepeat, OBJECT_REPEATS.size())) {
         LOGE("invalid value for image repeat");
         return;
     }
@@ -135,7 +135,7 @@ void FfiOHOSAceFrameworkImageSetObjectRepeat(int32_t objectRepeat)
 
 void FfiOHOSAceFrameworkImageSetInterpolation(int32_t interpolation)
 {
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(interpolation, IMAGE_INTERPOLATIONS.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(interpolation, IMAGE_INTERPOLATIONS.size())) {
         LOGE("invalid value for image interpolation");
         return;
     }
@@ -144,7 +144,7 @@ void FfiOHOSAceFrameworkImageSetInterpolation(int32_t interpolation)
 
 void FfiOHOSAceFrameworkImageSetRenderMode(int32_t renderMode)
 {
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(renderMode, IMAGE_RENDER_MODES.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(renderMode, IMAGE_RENDER_MODES.size())) {
         LOGE("invalid value for image render mode");
         return;
     }
@@ -191,7 +191,7 @@ void FfiOHOSAceFrameworkImageSetColorFilter(void* vectorHandle)
 
 void FfiOHOSAceFrameworkImageDynamicRangeMode(int32_t value)
 {
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(value, IMAGE_DYNAMICRANGE_MODES.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(value, IMAGE_DYNAMICRANGE_MODES.size())) {
         LOGE("invalid value for image dynamic rangeMode");
         return;
     }
@@ -200,7 +200,7 @@ void FfiOHOSAceFrameworkImageDynamicRangeMode(int32_t value)
 
 void FfiOHOSAceFrameworkImageCopyOption(int32_t value)
 {
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(value, IMAGE_COPY_OPTIONS.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(value, IMAGE_COPY_OPTIONS.size())) {
         LOGE("invalid value for image copy option");
         return;
     }

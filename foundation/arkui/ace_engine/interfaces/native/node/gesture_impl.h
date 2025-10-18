@@ -21,7 +21,7 @@
 #include "native_node.h"
 #include "native_type.h"
 
-namespace OHOS::Ace::GestureModel {
+namespace Keels::Ace::GestureModel {
 
 ArkUI_GestureRecognizer* CreateTapGesture(int32_t count, int32_t fingers);
 
@@ -64,5 +64,5 @@ int32_t SetGestureInterrupterToNode(
 int32_t SetInnerGestureParallelTo(ArkUI_NodeHandle node, void* userData,
     ArkUI_GestureRecognizer* (*parallelInnerGesture)(ArkUI_ParallelInnerGestureEvent* event));
 
-}; // namespace OHOS::Ace::GestureModel
+}; // namespace Keels::Ace::GestureModel
 #endif

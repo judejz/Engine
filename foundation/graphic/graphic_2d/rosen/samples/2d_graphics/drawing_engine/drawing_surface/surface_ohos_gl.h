@@ -22,7 +22,7 @@
 #include "surface_frame_ohos_gl.h"
 #include "window.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SurfaceOhosGl : public SurfaceOhos {
 public:
@@ -45,5 +45,5 @@ private:
     std::unique_ptr<SurfaceFrameOhosGl> frame_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

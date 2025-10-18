@@ -21,7 +21,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<RecycleDummyNode> RecycleDummyNode::CreateRecycleDummyNode(int32_t nodeId)
 {
     auto node = MakeRefPtr<RecycleDummyNode>(nodeId);
@@ -54,4 +54,4 @@ RecycleDummyNode::~RecycleDummyNode()
     CHECK_NULL_VOID(customNode);
     customNode->FireRecycleSelf();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -35,7 +35,7 @@
 #undef LOG_TAG
 #define LOG_TAG "SvgDecoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 using namespace Media;
@@ -149,7 +149,7 @@ bool AllocDmaBuffer(DecodeContext& context, uint64_t byteCount, SkSize& svgSize)
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return false;
     }
@@ -643,4 +643,4 @@ uint32_t SvgDecoder::DoDecode(uint32_t index, DecodeContext& context)
     return Media::SUCCESS;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

@@ -19,7 +19,7 @@
 #include "bridge/common/utils/utils.h"
 #include "core/components_ng/base/view_stack_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<ViewStackModel> ViewStackModel::instance_ = nullptr;
 std::mutex ViewStackModel::mutex_;
@@ -43,9 +43,9 @@ ViewStackModel* ViewStackModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void CJViewStackProcessor::StartGetAccessRecordingFor(int32_t elmtId)
 {
     return ViewStackModel::GetInstance()->StartGetAccessRecordingFor(elmtId);
@@ -66,4 +66,4 @@ void CJViewStackProcessor::ImplicitPopBeforeContinue()
     ViewStackModel::GetInstance()->ImplicitPopBeforeContinue();
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

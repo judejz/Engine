@@ -19,7 +19,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using DragExtFunc = void (*)();
 
 void ACE_EXPORT CallDragExtFunc();
@@ -33,6 +33,6 @@ private:
     AceEngineExt() = default;
     ~AceEngineExt() = default;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ACE_ENGINE_EXT_H

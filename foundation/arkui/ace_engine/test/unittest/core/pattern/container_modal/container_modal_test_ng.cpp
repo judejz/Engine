@@ -42,7 +42,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double MOUSE_MOVE_POPUP_DISTANCE = 5.0; // 5.0px
 } // namespace
@@ -1008,4 +1008,4 @@ HWTEST_F(ContainerModelTestNg, AddButtonOnEvent, TestSize.Level1)
     }
     EXPECT_TRUE(result);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

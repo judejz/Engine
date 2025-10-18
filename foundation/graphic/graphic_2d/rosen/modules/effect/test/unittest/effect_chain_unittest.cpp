@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 /**
@@ -237,4 +237,4 @@ HWTEST_F(EffectChainUnittest, BuilderCreateFromConfigTest008, TestSize.Level1)
     system("rm -rf test.json");
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

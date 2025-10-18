@@ -18,7 +18,7 @@
 
 #include <refbase.h>
 
-namespace OHOS {
+namespace Keels {
 class EglData : public RefBase {
 public:
     virtual ~EglData() = default;
@@ -26,6 +26,6 @@ public:
     virtual uint32_t GetFrameBufferObj() const = 0;
     virtual uint32_t GetTexture() const = 0;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_SURFACE_EGL_DATA_H

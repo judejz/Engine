@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 int32_t testOnReadyEvent = 0;
 int32_t testAboutToIMEInput = 0;
@@ -520,12 +520,12 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleOnDragDropStyledString001, Test
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
-    RefPtr<OHOS::Ace::DragEvent> event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    RefPtr<Keels::Ace::DragEvent> event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     ASSERT_NE(event, nullptr);
     RefPtr<UnifiedData> unifiedData = AceType::MakeRefPtr<MockUnifiedData>();
     ASSERT_NE(unifiedData, nullptr);
     std::string selectedStr = "test123";
-    OHOS::Ace::UdmfClient::GetInstance()->AddPlainTextRecord(unifiedData, selectedStr);
+    Keels::Ace::UdmfClient::GetInstance()->AddPlainTextRecord(unifiedData, selectedStr);
     event->SetData(unifiedData);
     richEditorPattern->HandleOnDragDropStyledString(event);
     EXPECT_NE(event->GetData(), nullptr);
@@ -577,12 +577,12 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleOnDragDrop001, TestSize.Level1)
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<RichEditorTheme>()));
     PipelineBase::GetCurrentContext()->themeManager_ = themeManager;
 
-    RefPtr<OHOS::Ace::DragEvent> event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    RefPtr<Keels::Ace::DragEvent> event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     ASSERT_NE(event, nullptr);
     RefPtr<UnifiedData> unifiedData = AceType::MakeRefPtr<MockUnifiedData>();
     ASSERT_NE(unifiedData, nullptr);
     std::string selectedStr = "test123";
-    OHOS::Ace::UdmfClient::GetInstance()->AddPlainTextRecord(unifiedData, selectedStr);
+    Keels::Ace::UdmfClient::GetInstance()->AddPlainTextRecord(unifiedData, selectedStr);
     event->SetData(unifiedData);
 
     auto focusHub = richEditorPattern->GetFocusHub();
@@ -803,10 +803,10 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, GetDelPartiallySpanItem002, TestSize.
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
     richEditorPattern->spans_.clear();
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem1 = AceType::MakeRefPtr<SpanItem>();
+    Keels::Ace::RefPtr<Keels::Ace::NG::SpanItem> spanItem1 = AceType::MakeRefPtr<SpanItem>();
     spanItem1->unicode = 0;
     richEditorPattern->spans_.emplace_back(spanItem1);
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem2 = AceType::MakeRefPtr<SpanItem>();
+    Keels::Ace::RefPtr<Keels::Ace::NG::SpanItem> spanItem2 = AceType::MakeRefPtr<SpanItem>();
     spanItem2->unicode = 0;
     richEditorPattern->spans_.emplace_back(spanItem2);
     RichEditorChangeValue changeValue;
@@ -828,7 +828,7 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, GetDelPartiallySpanItem002, TestSize.
     /**
      * @tc.steps: step3. change parameter and call function.
      */
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem3 = AceType::MakeRefPtr<SpanItem>();
+    Keels::Ace::RefPtr<Keels::Ace::NG::SpanItem> spanItem3 = AceType::MakeRefPtr<SpanItem>();
     spanItem3->unicode = 0;
     richEditorPattern->spans_.emplace_back(spanItem3);
     ret = richEditorPattern->GetDelPartiallySpanItem(changeValue, originalStr, originalPos);
@@ -1094,4 +1094,4 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, SetCustomKeyboard001, TestSize.Level1
         ViewStackProcessor::GetInstance()->GetMainFrameNode()->GetPattern<RichEditorPattern>()->keyboardAvoidance_;
     EXPECT_TRUE(result);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

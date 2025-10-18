@@ -23,7 +23,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "frameworks/core/components/common/layout/constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr ArkUI_Bool DEFAULT_CONTROLS_VALUE = true;
 constexpr ArkUI_Bool DEFAULT_LOOP = false;
 constexpr ArkUI_Bool DEFAULT_MUTED = false;
@@ -135,4 +135,4 @@ const CJUIVideoModifier* GetCJUIVideoModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

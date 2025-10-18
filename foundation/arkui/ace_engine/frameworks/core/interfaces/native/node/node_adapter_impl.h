@@ -29,7 +29,7 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "core/interfaces/cjui/cjui_api.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class NativeLazyForEachBuilder : public LazyForEachBuilder {
     DECLARE_ACE_TYPE(NativeLazyForEachBuilder, LazyForEachBuilder)
 public:
@@ -230,10 +230,10 @@ private:
     std::function<void(ArkUINodeHandle, int32_t)> updateChildFunc_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
-namespace OHOS::Ace::NodeAdapter {
+namespace Keels::Ace::NodeAdapter {
 const ArkUINodeAdapterAPI* GetNodeAdapterAPI();
 const CJUINodeAdapterAPI* GetCJUINodeAdapterAPI();
-} // namespace OHOS::Ace::NodeAdapter
+} // namespace Keels::Ace::NodeAdapter
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_ADAPTER_IMPL_H

@@ -26,7 +26,7 @@
 
 #include "typeface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define SIMPLIFIED_CHINESE "zh-hans"
@@ -133,6 +133,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_FONT_PARSER_H

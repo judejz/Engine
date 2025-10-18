@@ -23,7 +23,7 @@
 #include "bridge/declarative_frontend/jsview/models/page_transition_model_impl.h"
 #include "core/components_ng/pattern/stage/page_transition_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<PageTransitionModel> PageTransitionModel::instance_ = nullptr;
 std::mutex PageTransitionModel::mutex_;
 
@@ -45,9 +45,9 @@ PageTransitionModel* PageTransitionModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSPageTransition::JSBind(BindingTarget globalObj)
 {
@@ -259,4 +259,4 @@ void JSPageTransitionExit::Create(const JSCallbackInfo& info)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -39,7 +39,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const float RK356_WIDTH = 720.0f;
 const float RK356_HEIGHT = 1136.0f;
@@ -819,4 +819,4 @@ HWTEST_F(BoxLayoutAlgorithmTestNg, BoxLayoutAlgorithmTest_PerformMeasureSelfWith
     EXPECT_EQ(layoutWrapper->GetGeometryNode()->frame_.rect_.height_, 0);
     EXPECT_EQ(layoutWrapper->GetGeometryNode()->frame_.rect_.width_, RK356_WIDTH);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

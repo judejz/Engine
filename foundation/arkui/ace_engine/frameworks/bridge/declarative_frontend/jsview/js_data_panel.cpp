@@ -27,7 +27,7 @@
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/pattern/data_panel/data_panel_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<DataPanelModel> DataPanelModel::instance_ = nullptr;
 std::mutex DataPanelModel::mutex_;
@@ -51,8 +51,8 @@ DataPanelModel* DataPanelModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 namespace {
 constexpr uint32_t TYPE_CYCLE = 0;
 
@@ -196,7 +196,7 @@ void JSDataPanel::ValueColors(const JSCallbackInfo& info)
         return;
     }
 
-    std::vector<OHOS::Ace::NG::Gradient> valueColors;
+    std::vector<Keels::Ace::NG::Gradient> valueColors;
     if (!info[0]->IsArray() || info[0]->IsEmpty()) {
         ConvertThemeColor(valueColors);
         DataPanelModel::GetInstance()->SetValueColors(valueColors);
@@ -208,7 +208,7 @@ void JSDataPanel::ValueColors(const JSCallbackInfo& info)
     size_t count = std::min(length, MAX_COUNT);
     for (size_t i = 0; i < count; ++i) {
         auto item = paramArray->GetValueAt(i);
-        OHOS::Ace::NG::Gradient gradient;
+        Keels::Ace::NG::Gradient gradient;
         if (!ConvertGradientColor(item, gradient)) {
             valueColors.clear();
             ConvertThemeColor(valueColors);
@@ -260,7 +260,7 @@ void JSDataPanel::StrokeWidth(const JSCallbackInfo& info)
 
 void JSDataPanel::ShadowOption(const JSCallbackInfo& info)
 {
-    OHOS::Ace::NG::DataPanelShadow shadow;
+    Keels::Ace::NG::DataPanelShadow shadow;
     if (info[0]->IsNull()) {
         shadow.isShadowVisible = false;
         DataPanelModel::GetInstance()->SetShadowOption(shadow);
@@ -270,7 +270,7 @@ void JSDataPanel::ShadowOption(const JSCallbackInfo& info)
     double radius = theme->GetTrackShadowRadius().ConvertToVp();
     double offsetX = theme->GetTrackShadowOffsetX().ConvertToVp();
     double offsetY = theme->GetTrackShadowOffsetY().ConvertToVp();
-    std::vector<OHOS::Ace::NG::Gradient> shadowColors;
+    std::vector<Keels::Ace::NG::Gradient> shadowColors;
     ConvertThemeColor(shadowColors);
     if (info[0]->IsObject()) {
         auto paramObject = JSRef<JSObject>::Cast(info[0]);
@@ -297,7 +297,7 @@ void JSDataPanel::ShadowOption(const JSCallbackInfo& info)
         auto colorsArray = JSRef<JSArray>::Cast(colors);
         for (size_t i = 0; i < colorsArray->Length(); ++i) {
             auto item = colorsArray->GetValueAt(i);
-            OHOS::Ace::NG::Gradient gradient;
+            Keels::Ace::NG::Gradient gradient;
             if (!ConvertGradientColor(item, gradient)) {
                 shadowColors.clear();
                 ConvertThemeColor(shadowColors);
@@ -314,7 +314,7 @@ void JSDataPanel::ShadowOption(const JSCallbackInfo& info)
     DataPanelModel::GetInstance()->SetShadowOption(shadow);
 }
 
-bool JSDataPanel::ConvertGradientColor(const JsiRef<JsiValue>& itemParam, OHOS::Ace::NG::Gradient& gradient)
+bool JSDataPanel::ConvertGradientColor(const JsiRef<JsiValue>& itemParam, Keels::Ace::NG::Gradient& gradient)
 {
     if (!itemParam->IsObject()) {
         return ConvertResourceColor(itemParam, gradient);
@@ -330,7 +330,7 @@ bool JSDataPanel::ConvertGradientColor(const JsiRef<JsiValue>& itemParam, OHOS::
         return false;
     }
     for (size_t colorIndex = 0; colorIndex < colorLength; ++colorIndex) {
-        OHOS::Ace::NG::GradientColor gradientColor;
+        Keels::Ace::NG::GradientColor gradientColor;
         gradientColor.SetLinearColor(LinearColor(jsLinearGradient->GetGradient().at(colorIndex).first));
         gradientColor.SetDimension(jsLinearGradient->GetGradient().at(colorIndex).second);
         gradient.AddColor(gradientColor);
@@ -338,34 +338,34 @@ bool JSDataPanel::ConvertGradientColor(const JsiRef<JsiValue>& itemParam, OHOS::
     return true;
 }
 
-bool JSDataPanel::ConvertResourceColor(const JsiRef<JsiValue>& itemParam, OHOS::Ace::NG::Gradient& gradient)
+bool JSDataPanel::ConvertResourceColor(const JsiRef<JsiValue>& itemParam, Keels::Ace::NG::Gradient& gradient)
 {
     Color color;
     if (!ParseJsColor(itemParam, color)) {
         return false;
     }
-    OHOS::Ace::NG::GradientColor gradientColorStart;
+    Keels::Ace::NG::GradientColor gradientColorStart;
     gradientColorStart.SetLinearColor(LinearColor(color));
     gradientColorStart.SetDimension(Dimension(0.0));
     gradient.AddColor(gradientColorStart);
-    OHOS::Ace::NG::GradientColor gradientColorEnd;
+    Keels::Ace::NG::GradientColor gradientColorEnd;
     gradientColorEnd.SetLinearColor(LinearColor(color));
     gradientColorEnd.SetDimension(Dimension(1.0));
     gradient.AddColor(gradientColorEnd);
     return true;
 }
 
-void JSDataPanel::ConvertThemeColor(std::vector<OHOS::Ace::NG::Gradient>& colors)
+void JSDataPanel::ConvertThemeColor(std::vector<Keels::Ace::NG::Gradient>& colors)
 {
     RefPtr<DataPanelTheme> theme = GetTheme<DataPanelTheme>();
     auto themeColors = theme->GetColorsArray();
     for (const auto& item : themeColors) {
-        OHOS::Ace::NG::Gradient gradient;
-        OHOS::Ace::NG::GradientColor gradientColorStart;
+        Keels::Ace::NG::Gradient gradient;
+        Keels::Ace::NG::GradientColor gradientColorStart;
         gradientColorStart.SetLinearColor(LinearColor(item.first));
         gradientColorStart.SetDimension(Dimension(0.0));
         gradient.AddColor(gradientColorStart);
-        OHOS::Ace::NG::GradientColor gradientColorEnd;
+        Keels::Ace::NG::GradientColor gradientColorEnd;
         gradientColorEnd.SetLinearColor(LinearColor(item.second));
         gradientColorEnd.SetDimension(Dimension(1.0));
         gradient.AddColor(gradientColorEnd);
@@ -393,4 +393,4 @@ void JSDataPanel::BorderRadius(const JSCallbackInfo& info)
         JSViewAbstract::ParseBorderRadius(info[0]);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

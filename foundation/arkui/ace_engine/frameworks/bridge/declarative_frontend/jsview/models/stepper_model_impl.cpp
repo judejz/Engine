@@ -22,12 +22,12 @@
 #include "frameworks/core/components/stepper/stepper_component.h"
 #include "frameworks/core/components/stepper/stepper_theme.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void StepperModelImpl::Create(uint32_t index)
 {
-    std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
-    auto stepperComponent = AceType::MakeRefPtr<OHOS::Ace::StepperComponent>(componentChildren);
+    std::list<RefPtr<Keels::Ace::Component>> componentChildren;
+    auto stepperComponent = AceType::MakeRefPtr<Keels::Ace::StepperComponent>(componentChildren);
     stepperComponent->SetIndex(static_cast<int32_t>(index));
     RefPtr<StepperTheme> theme = JSViewAbstract::GetTheme<StepperTheme>();
     if (theme) {
@@ -103,4 +103,4 @@ void StepperModelImpl::SetOnPrevious(IndexCallbackEvent&& eventOnPrevious)
     component->SetOnPrevious(std::move(eventOnPrevious));
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

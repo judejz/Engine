@@ -39,7 +39,7 @@
 
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace HiviewDFX;
 using DisplayId = ScreenId;
@@ -359,4 +359,4 @@ HWTEST_F(RSUiCaptureTaskParallelTest, RSUiCaptureTaskParallel_CreateSurfaceSyncC
 #endif
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

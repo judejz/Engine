@@ -17,9 +17,9 @@
 #include <string>
 #include "cj_transitioneffect_ffi.h"
 
-using namespace OHOS::FFI;
+using namespace Keels::FFI;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 extern "C" {
 int64_t FfiOHOSAceFrameworkTransitionEffectOpacity(double number)
 {
@@ -92,4 +92,4 @@ int64_t FfiOHOSAceFrameworkTransitionEffectSlideSwitch()
     return nativeTransitionEffect->GetID();
 }
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

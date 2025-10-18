@@ -21,7 +21,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double FULL_ALPHA = 255.0;
 constexpr float HALF = 0.5f;
@@ -305,4 +305,4 @@ void ScrollBarOverlayModifier::CheckMainModeNearEqual()
     lastMainModeHeight_ = MainModeHeight;
     lastMainModeOffset_ = MainModeOffset;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

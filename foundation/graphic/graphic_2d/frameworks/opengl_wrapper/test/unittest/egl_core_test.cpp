@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class EglCoreTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -57,4 +57,4 @@ HWTEST_F(EglCoreTest, EglCoreInit002, Level2)
 
     gWrapperHook.isLoad = temp;
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

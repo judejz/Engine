@@ -21,7 +21,7 @@
 #include "core/components/font/rosen_font_collection.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void TxtFontCollectionWarmup()
 {
@@ -79,4 +79,4 @@ TxtFontCollection::TxtFontCollection(const std::shared_ptr<Rosen::FontCollection
     : collection_(fontCollection)
 {}
 #endif
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

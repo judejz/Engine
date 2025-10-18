@@ -17,7 +17,7 @@
 
 #include "core/common/container.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 RefPtr<TabController> TabController::GetController(int32_t id)
 {
@@ -115,4 +115,4 @@ bool TabController::IsIndexDefined() const
     return indexDefined_;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

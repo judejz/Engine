@@ -17,7 +17,7 @@
 
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void DialogEventHub::FireCancelEvent() const
 {
@@ -34,4 +34,4 @@ void DialogEventHub::FireSuccessEvent(int32_t buttonIdx)
         TaskExecutor::TaskType::JS, "ArkUIDialogSuccessEvent");
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

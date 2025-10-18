@@ -22,7 +22,7 @@
 #include "frameworks/bridge/declarative_frontend/engine/bindings_defines.h"
 #include "frameworks/bridge/declarative_frontend/engine/js_ref_ptr.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSLocalStorage : public AceType {
     DECLARE_ACE_TYPE(JSLocalStorage, AceType);
 
@@ -42,5 +42,5 @@ public:
 private:
     static thread_local std::unordered_map<int32_t, JSRef<JSObject>> storages_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_LOCAL_STORAGE_H

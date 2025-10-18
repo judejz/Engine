@@ -19,7 +19,7 @@
 #include "command/rs_command_templates.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum RSCanvasDrawingNodeCommandType : uint16_t {
@@ -40,6 +40,6 @@ ADD_COMMAND(
                                          RSCanvasDrawingNodeCommandHelper::ResetSurface, NodeId, int32_t, int32_t))
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_CANVAS_DRAWING_NODE_COMMAND_H

@@ -20,7 +20,7 @@ using namespace testing::ext;
 #include <iostream>
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 class UtilsDateTimeTest : public testing::Test {
 public :
@@ -165,4 +165,4 @@ HWTEST_F(UtilsDateTimeTest, testGetMicroTickCount001, TestSize.Level0)
     EXPECT_TRUE(end - begin < 120000);
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

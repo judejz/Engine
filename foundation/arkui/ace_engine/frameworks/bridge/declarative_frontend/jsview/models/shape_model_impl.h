@@ -18,9 +18,9 @@
 
 #include "core/components_ng/pattern/shape/shape_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ShapeModelImpl : public OHOS::Ace::ShapeModel {
+class ShapeModelImpl : public Keels::Ace::ShapeModel {
 public:
     void Create() override;
     void SetBitmapMesh(std::vector<double>& mesh, int32_t column, int32_t row) override;
@@ -42,5 +42,5 @@ public:
     void SetHeight() override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_SHAPE_MODEL_IMPL_H

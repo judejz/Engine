@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/badge/badge_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/jsview/models/badge_model_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<BadgeModel> BadgeModel::instance_ = nullptr;
 std::mutex BadgeModel::mutex_;
 
@@ -46,9 +46,9 @@ BadgeModel* BadgeModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSBadge::Create(const JSCallbackInfo& info)
 {
     if (!info[0]->IsObject()) {
@@ -215,4 +215,4 @@ void JSBadge::JSBind(BindingTarget globalObj)
 
     JSClass<JSBadge>::InheritAndBind<JSContainerBase>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

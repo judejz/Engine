@@ -21,7 +21,7 @@
 #include "image_creator.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Media {
 const std::string DATA_SIZE_TAG = "dataSize";
 static constexpr int32_t NUMI_0 = 0;
@@ -519,4 +519,4 @@ HWTEST_F(NativeImageTest, ScalePixelMapTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "NativeImageTest: ScalePixelMapTest001 end";
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

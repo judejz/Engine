@@ -109,7 +109,7 @@
 #endif
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // should be moved to theme.
 constexpr int32_t TOAST_ANIMATION_DURATION = 100;
@@ -6743,4 +6743,4 @@ bool OverlayManager::IsRootExpansive() const
     const auto& opts = layoutProp->GetSafeAreaExpandOpts();
     return opts && opts->Expansive();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,7 +20,7 @@
 #include "ability_context_impl.h"
 #include "ffi_remote_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class CJAbilityContext : public FFI::FFIData {
@@ -67,7 +67,7 @@ public:
 
     // #ifdef SUPPORT_GRAPHICS
     //     int32_t SetMissionLabel(const std::string& label);
-    //     int32_t SetMissionIcon(const std::shared_ptr<OHOS::Media::PixelMap>& icon);
+    //     int32_t SetMissionIcon(const std::shared_ptr<Keels::Media::PixelMap>& icon);
     // #endif
 
 private:
@@ -75,6 +75,6 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_ABILITY_CJ_ABILITY_CONTEXT_H

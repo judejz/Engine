@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRectTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -361,4 +361,4 @@ HWTEST_F(RSRectTest, Unmarshalling001, TestSize.Level1)
     rect.SetAll(1.f, 1.f, 1.f, 1.f);
     ASSERT_FALSE(rect.Unmarshalling(parcel));
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

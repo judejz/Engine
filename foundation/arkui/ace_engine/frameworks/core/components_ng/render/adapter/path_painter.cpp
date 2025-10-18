@@ -24,7 +24,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void PathPainter::DrawPath(RSCanvas& canvas, const PathPaintProperty& pathPaintProperty)
 {
     if (!pathPaintProperty.HasCommands()) {
@@ -54,4 +54,4 @@ SizeF PathPainter::GetPathSize(const std::string& commands)
     return DrawingPainter::GetPathSize(commands);
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

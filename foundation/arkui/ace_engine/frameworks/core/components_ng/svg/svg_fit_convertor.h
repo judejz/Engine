@@ -20,7 +20,7 @@
 #include "core/components/common/properties/alignment.h"
 #include "core/components/common/layout/constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SvgFitConvertor {
 public:
     SvgFitConvertor();
@@ -48,5 +48,5 @@ public:
     static void DrawNothing(RSCanvas& canvas);
     static const std::vector<void (*)(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)> FIT_OPERATIONS;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_SVG_IMAGE_FIT_CONVERTOR_H

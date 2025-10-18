@@ -33,7 +33,7 @@
         ROSEN_LOGE("Could not acquire proc: vk" #name);   \
     }
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 thread_local std::shared_ptr<Drawing::GPUContext> RsVulkanContext::drawingContext_ = nullptr;
@@ -655,4 +655,4 @@ void RsVulkanContext::ClearGrContext(bool isProtected)
     GetDrawingContext()->ResetContext();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -18,7 +18,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string INIT_STRING_1 = "初始属性字符串";
 const std::string INIT_STRING_2 = "Hellow World";
@@ -34,7 +34,7 @@ const BorderRadiusProperty TEST_BORDER_RADIUS = { 4.0_vp, 4.0_vp, 4.0_vp, 4.0_vp
 const LeadingMarginSize TEST_LEADING_MARGIN_SIZE = { Dimension(5.0), Dimension(10.0) };
 const LeadingMargin TEST_LEADING_MARGIN = { .size = TEST_LEADING_MARGIN_SIZE };
 const Font TEST_FONT = { FONT_WEIGHT_BOLD, FONT_SIZE_VALUE, ITALIC_FONT_STYLE_VALUE, FONT_FAMILY_VALUE,
-    OHOS::Ace::Color::RED, FONT_FAMILY_VALUE };
+    Keels::Ace::Color::RED, FONT_FAMILY_VALUE };
 const SpanParagraphStyle TEST_PARAGRAPH_STYLE = { TextAlign::END, TEST_MAX_LINE, WordBreak::BREAK_ALL,
     TextOverflow::ELLIPSIS, TEST_LEADING_MARGIN, TEST_TEXT_INDENT };
 StyledStringChangeValue onStyledStringWillChangeValue;
@@ -260,4 +260,4 @@ HWTEST_F(RichEditorContentModifierTestNg, PaintCustomSpan001, TestSize.Level1)
     DrawingContext context { canvas, CONTEXT_WIDTH_VALUE, CONTEXT_HEIGHT_VALUE };
     richEditorPattern->contentMod_->PaintCustomSpan(context);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

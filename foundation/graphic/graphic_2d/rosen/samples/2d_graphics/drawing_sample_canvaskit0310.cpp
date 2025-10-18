@@ -47,7 +47,7 @@
 #include "utils/matrix.h"
 #include "utils/camera3d.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 
@@ -225,7 +225,7 @@ void HelloDrawing::DoDrawBaseData(void* image, uint32_t width, uint32_t height, 
 SurfaceError HelloDrawing::ProduceBuffer(
     sptr<Surface>& produceSurface, uint32_t width, uint32_t height, uint32_t index, bool baseLayer)
 {
-    OHOS::sptr<SurfaceBuffer> buffer;
+    Keels::sptr<SurfaceBuffer> buffer;
     int32_t releaseFence = -1;
     BufferRequestConfig config = {
         .width = width,
@@ -366,10 +366,10 @@ bool HelloDrawing::FillBaseLayer(
         return false;
     }
 
-    OHOS::sptr<SurfaceBuffer> cbuffer = nullptr;
+    Keels::sptr<SurfaceBuffer> cbuffer = nullptr;
     int32_t fence;
     int64_t timestamp;
-    OHOS::Rect damage;
+    Keels::Rect damage;
     SurfaceError ret = cSurface->AcquireBuffer(cbuffer, fence, timestamp, damage);
     if (ret != SURFACE_ERROR_OK) {
         LOGE("Acquire cBuffer failed");
@@ -406,14 +406,14 @@ bool HelloDrawing::FillBaseLayer(
 
 void HelloDrawing::Sync(int64_t, void* data)
 {
-    struct OHOS::FrameCallback cb = {
+    struct Keels::FrameCallback cb = {
         .frequency_ = freq_,
         .timestamp_ = 0,
         .userdata_ = data,
         .callback_ = std::bind(&HelloDrawing::Sync, this, SYNC_FUNC_ARG),
     };
 
-    OHOS::VsyncError ret = OHOS::VsyncHelper::Current()->RequestFrameCallback(cb);
+    Keels::VsyncError ret = Keels::VsyncHelper::Current()->RequestFrameCallback(cb);
     if (ret) {
         LOGE("RequestFrameCallback inner %{public}d\n", ret);
     }
@@ -618,7 +618,7 @@ int32_t main(int32_t argc, const char* argv[])
     HelloDrawing m;
 
     LOGI("start to HdiBackend::GetInstance");
-    HdiBackend* backend = OHOS::Rosen::HdiBackend::GetInstance();
+    HdiBackend* backend = Keels::Rosen::HdiBackend::GetInstance();
     if (backend == nullptr) {
         LOGE("HdiBackend::GetInstance fail");
         return -1;
@@ -645,8 +645,8 @@ int32_t main(int32_t argc, const char* argv[])
     m.height_ = 960; // display height
     sleep(1);        // wait 1s
 
-    auto runner = OHOS::AppExecFwk::EventRunner::Create(false);
-    auto handler = std::make_shared<OHOS::AppExecFwk::EventHandler>(runner);
+    auto runner = Keels::AppExecFwk::EventRunner::Create(false);
+    auto handler = std::make_shared<Keels::AppExecFwk::EventHandler>(runner);
     handler->PostTask(std::bind(&HelloDrawing::Init, &m, m.width_, m.height_, backend));
     runner->Run();
     return 0;

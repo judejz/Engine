@@ -37,7 +37,7 @@
 #include "core/components_ng/pattern/text_picker/textpicker_properties.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const DimensionOffset TEXT_PICKER_OFFSET_DEFAULT_TOP = DimensionOffset(0.0_vp, 40.0_vp);
 const std::vector<DialogAlignment> DIALOG_ALIGNMENT = { DialogAlignment::TOP, DialogAlignment::CENTER,
@@ -89,9 +89,9 @@ TextPickerDialogModel* TextPickerDialogModel::GetInstance()
     }
     return textPickerDialogInstance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 void ParseFontOfButtonStyle(const JSRef<JSObject>& pickerButtonParamObject, ButtonInfo& buttonInfo)
 {
@@ -1811,4 +1811,4 @@ void JSTextPickerDialog::ParseText(RefPtr<PickerTextComponent>& component, const
     component->SetSelected(selectedValue);
     component->SetRange(getRangeVector);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

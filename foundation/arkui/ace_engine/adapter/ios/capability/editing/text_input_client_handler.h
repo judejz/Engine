@@ -21,7 +21,7 @@
 
 #include "core/common/ime/text_input_connection.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class TextInputClientHandler : public Singleton<TextInputClientHandler> {
     DECLARE_SINGLETON(TextInputClientHandler);
@@ -48,6 +48,6 @@ private:
     RefPtr<TextInputConnection> currentConnection_;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_IOS_CAPABILITY_EDITING_TEXT_INPUT_CLIENT_HANDLER_H

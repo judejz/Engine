@@ -15,7 +15,7 @@
 
 #include "image_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1982,4 +1982,4 @@ HWTEST_F(ImageTestOneNg, ImageModelNGFailedTest001, TestSize.Level1)
     ImageModelNGFailedTest001_Properties03(image);
     frameNode->MarkModifyDone();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

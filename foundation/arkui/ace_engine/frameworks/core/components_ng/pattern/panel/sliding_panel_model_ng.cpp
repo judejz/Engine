@@ -30,7 +30,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<SlidingPanelModel> SlidingPanelModel::instance_ = nullptr;
 std::mutex SlidingPanelModel::mutex_;
@@ -54,9 +54,9 @@ SlidingPanelModel* SlidingPanelModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 const Dimension PANEL_RADIUS = 32.0_vp;
@@ -332,4 +332,4 @@ void SlidingPanelModelNG::ResetPanelFullHeight(FrameNode* frameNode)
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(SlidingPanelLayoutProperty, FullHeight, fullHeight, frameNode);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

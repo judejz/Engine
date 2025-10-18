@@ -26,7 +26,7 @@
 #include "core/animation/native_curve_helper.h"
 #include "core/components_ng/render/animation_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 std::unordered_map<int32_t, std::shared_ptr<RSModifier>> g_ModifiersMap;
 std::mutex g_ModifiersMapLock;
@@ -305,4 +305,4 @@ void NodeAnimatableProperty<float, AnimatablePropertyFloat>::SetPropertyUnit(Pro
     CHECK_NULL_VOID(property);
     property->SetPropertyUnit(static_cast<Rosen::RSPropertyUnit>(unit));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -19,7 +19,7 @@
 #include <vector>
 #include <unordered_map>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class IterateType {
     ITERATE_FRAME,
@@ -99,6 +99,6 @@ private:
     std::string outputFilePath_ = "/data/lkx/";
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

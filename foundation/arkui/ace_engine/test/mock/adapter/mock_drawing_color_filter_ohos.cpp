@@ -17,7 +17,7 @@
 
 #include "core/components_ng/render/drawing_mock.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(void* sptrAddr)
 {
     return nullptr;
@@ -38,4 +38,4 @@ void* DrawingColorFilterOhos::GetDrawingColorFilterSptrAddr()
     auto colorFilter = std::make_shared<RSColorFilter>();
     return static_cast<void*>(&colorFilter);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

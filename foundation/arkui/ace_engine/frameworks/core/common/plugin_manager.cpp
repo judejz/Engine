@@ -19,7 +19,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 PluginManager::PluginManager() {}
 
 PluginManager::~PluginManager()
@@ -137,4 +137,4 @@ int32_t PluginManager::GetPluginParentContainerId(int64_t pluginId)
         return 0;
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

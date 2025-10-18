@@ -24,10 +24,10 @@
 #include "txt/paragraph.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTxt {
-class Typography : public ::OHOS::Rosen::Typography {
+class Typography : public ::Keels::Rosen::Typography {
 public:
     Typography(std::unique_ptr<txt::Paragraph> paragraph);
 
@@ -60,6 +60,6 @@ private:
 };
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_ADAPTER_TXT_TYPOGRAPHY_H

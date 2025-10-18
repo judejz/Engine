@@ -19,7 +19,7 @@
 #include "qos.h"
 #include "hardware/imagecodec/image_codec_log.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 
 MsgHandleLoop::MsgHandleLoop()
@@ -111,7 +111,7 @@ void MsgHandleLoop::MainLoop()
 {
     LOGD("increase thread priority");
     pthread_setname_np(pthread_self(), "OS_ImageCodecLoop");
-    OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
+    Keels::QOS::SetThreadQos(Keels::QOS::QosLevel::QOS_USER_INTERACTIVE);
     while (true) {
         MsgInfo info;
         {
@@ -139,4 +139,4 @@ MsgHandleLoop::TimeUs MsgHandleLoop::GetNowUs()
     auto now = chrono::steady_clock::now();
     return chrono::duration_cast<chrono::microseconds>(now.time_since_epoch()).count();
 }
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

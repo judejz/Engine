@@ -5,7 +5,7 @@
   "libraryPath":"libpngplugin.z.so",
   "classes": [
     {
-      "className":"OHOS::ImagePlugin::PngDecoder",
+      "className":"Keels::ImagePlugin::PngDecoder",
       "services": [
         {
           "interfaceID":2,

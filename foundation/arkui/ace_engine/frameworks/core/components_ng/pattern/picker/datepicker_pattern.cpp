@@ -35,7 +35,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t SINGLE_CHILD_SIZE = 1;
 constexpr int32_t CHILD_SIZE = 3;
@@ -2215,4 +2215,4 @@ void DatePickerPattern::SetFocusEnable()
 
     focusHub->SetFocusable(true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -18,7 +18,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct VectorF {
     VectorF(float xF, float yF) : x(xF), y(yF) {}
@@ -95,5 +95,5 @@ struct Vector5F {
     float v = 0.0f;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_NG_PROPERTIES_VECTORF_H

@@ -21,14 +21,14 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/node_paint_method.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT GaugePaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(GaugePaintMethod, NodePaintMethod)
 public:
     GaugePaintMethod() = default;
     ~GaugePaintMethod() override = default;
 
-    GaugePaintMethod(const WeakPtr<OHOS::Ace::NG::Pattern>& pattern, const RefPtr<GaugeModifier>& gaugeModifier)
+    GaugePaintMethod(const WeakPtr<Keels::Ace::NG::Pattern>& pattern, const RefPtr<GaugeModifier>& gaugeModifier)
         : pattern_(pattern), gaugeModifier_(gaugeModifier)
     {}
 
@@ -44,6 +44,6 @@ private:
     RefPtr<GaugeModifier> gaugeModifier_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GAUGE_GAUGE_PAINT_METHOD_H

@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/calendar/calendar_controller_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<AceType> CalendarControllerModelNG::GetController()
 {
     return Referenced::MakeRefPtr<NG::CalendarControllerNg>();
@@ -37,4 +37,4 @@ void CalendarControllerModelNG::GoTo(
     CHECK_NULL_VOID(controllerNG);
     controllerNG->GoTo(year, month, day);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

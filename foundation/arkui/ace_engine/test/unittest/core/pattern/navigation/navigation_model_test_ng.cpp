@@ -35,7 +35,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::string TEST_TAG = "test";
@@ -1794,4 +1794,4 @@ HWTEST_F(NavigationModelTestNg, SetNavigationPathInfo001, TestSize.Level1)
     EXPECT_EQ(navigationGroupNode->navigationModuleName_, "TestName");
     EXPECT_EQ(navigationGroupNode->navigationPathInfo_, "TestPath");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

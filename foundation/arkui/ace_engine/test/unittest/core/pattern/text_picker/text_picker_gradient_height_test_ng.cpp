@@ -59,7 +59,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class TextPickerGradientHeightTestNg : public testing::Test {
 public:
@@ -1702,4 +1702,4 @@ HWTEST_F(TextPickerGradientHeightTestNg, TextPickerModelNGSetGradientHeight052, 
     ASSERT_TRUE(textPickerLayoutProperty->HasGradientHeight());
     EXPECT_EQ(height, textPickerLayoutProperty->GetGradientHeightValue());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

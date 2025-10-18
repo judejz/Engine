@@ -21,7 +21,7 @@
 #include "core/components_ng/image_provider/image_object.h"
 #include "core/image/image_object.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<ImageCache> ImageCache::Create()
 {
     return MakeRefPtr<ImageCache>();
@@ -238,4 +238,4 @@ void ImageCache::DumpCacheInfo()
     }
     DumpLog::GetInstance().Print("Cache total size: " + std::to_string(totalCount));
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

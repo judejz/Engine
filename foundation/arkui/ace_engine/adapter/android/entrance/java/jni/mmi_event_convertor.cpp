@@ -21,7 +21,7 @@
 #include "core/event/ace_events.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 constexpr double SIZE_DIVIDE = 2.0;
 constexpr int8_t ACTION_POINT = 1;
@@ -103,45 +103,45 @@ void ConvertTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent, s
 void SetTouchEventType(int32_t orgAction, TouchEvent& event)
 {
     switch (orgAction) {
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_CANCEL:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_CANCEL:
             event.type = TouchType::CANCEL;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_DOWN:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_DOWN:
             event.type = TouchType::DOWN;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_MOVE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_MOVE:
             event.type = TouchType::MOVE;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_UP:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_UP:
             event.type = TouchType::UP;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_DOWN:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_DOWN:
             event.type = TouchType::PULL_DOWN;
             event.pullType = TouchType::PULL_DOWN;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE:
             event.type = TouchType::PULL_MOVE;
             event.pullType = TouchType::PULL_MOVE;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_UP:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP:
             event.type = TouchType::PULL_UP;
             event.pullType = TouchType::PULL_UP;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW:
             event.type = TouchType::PULL_IN_WINDOW;
             event.pullType = TouchType::PULL_IN_WINDOW;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW:
             event.type = TouchType::PULL_OUT_WINDOW;
             event.pullType = TouchType::PULL_OUT_WINDOW;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_HOVER_ENTER:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_HOVER_ENTER:
             event.type = TouchType::HOVER_ENTER;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_HOVER_MOVE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_HOVER_MOVE:
             event.type = TouchType::HOVER_MOVE;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_HOVER_EXIT:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_HOVER_EXIT:
             event.type = TouchType::HOVER_EXIT;
             return;
         default:
@@ -185,7 +185,7 @@ void CreatePointerEventFromBytes(std::shared_ptr<MMI::PointerEvent>& pointerEven
         if (current == origin) {
             pointerEvent->SetPointerId(current->pointerId_);
         }
-        OHOS::MMI::PointerEvent::PointerItem pointerItem;
+        Keels::MMI::PointerEvent::PointerItem pointerItem;
         pointerItem.SetPointerId(static_cast<int32_t>(current->pointerId_));
         pointerItem.SetDownTime(current->downTime_);
         pointerItem.SetWindowX(static_cast<int32_t>(current->windowX_));
@@ -208,15 +208,15 @@ void SetPointerEventAction(AceActionData::ActionType actionType, std::shared_ptr
 {
     switch (actionType) {
         case AceActionData::ActionType::CANCEL:
-            pointerEvent->SetPointerAction(OHOS::MMI::PointerEvent::POINTER_ACTION_CANCEL);
+            pointerEvent->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_CANCEL);
         case AceActionData::ActionType::DOWN:
-            pointerEvent->SetPointerAction(OHOS::MMI::PointerEvent::POINTER_ACTION_DOWN);
+            pointerEvent->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_DOWN);
             return;
         case AceActionData::ActionType::MOVE:
-            pointerEvent->SetPointerAction(OHOS::MMI::PointerEvent::POINTER_ACTION_MOVE);
+            pointerEvent->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_MOVE);
             return;
         case AceActionData::ActionType::UP:
-            pointerEvent->SetPointerAction(OHOS::MMI::PointerEvent::POINTER_ACTION_UP);
+            pointerEvent->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_UP);
             return;
         default:
             return;
@@ -242,4 +242,4 @@ void SetPointerItemPressed(AceActionData::ActionType actionType, MMI::PointerEve
             return;
     }
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

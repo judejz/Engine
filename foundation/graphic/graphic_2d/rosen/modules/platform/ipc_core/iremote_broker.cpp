@@ -15,7 +15,7 @@
 
 #include "iremote_broker.h"
 
-namespace OHOS {
+namespace Keels {
 BrokerRegistration& BrokerRegistration::Get()
 {
     static BrokerRegistration instance;
@@ -36,4 +36,4 @@ sptr<IRemoteBroker> BrokerRegistration::NewInstance(const std::u16string& descri
 {
     return nullptr;
 }
-} // namespace OHOS
+} // namespace Keels

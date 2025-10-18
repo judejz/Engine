@@ -15,7 +15,7 @@
 
 #include "rs_surface_frame_ohos.h"
 #include "rs_surface_ohos.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RenderContext* RSSurfaceOhos::GetRenderContext()
 {
@@ -57,4 +57,4 @@ void RSSurfaceOhos::SetTimeOut(int32_t timeOut)
     timeOut_ = timeOut;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

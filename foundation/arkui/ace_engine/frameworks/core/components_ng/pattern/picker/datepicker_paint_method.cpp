@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/picker/datepicker_row_layout_property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr float DIVIDER_LINE_WIDTH = 1.0f;
@@ -95,4 +95,4 @@ void DatePickerPaintMethod::PaintDisable(RSCanvas& canvas, double X, double Y)
     canvas.DetachPen();
     canvas.DetachBrush();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

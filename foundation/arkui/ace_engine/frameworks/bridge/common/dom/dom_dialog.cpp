@@ -20,7 +20,7 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMDialog::DOMDialog(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -177,4 +177,4 @@ RefPtr<Component> DOMDialog::CompositeSpecializedComponent(const std::vector<Ref
     return box;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -22,7 +22,7 @@
 #include "core/event/mouse_event.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNode>& root, const MouseEvent& event)
 {
     if (root == nullptr || !AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ||
@@ -250,4 +250,4 @@ bool AccessibilityManagerNG::ConvertPointFromAncestorToNode(const RefPtr<NG::Fra
     }
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

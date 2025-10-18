@@ -47,7 +47,7 @@
 #include "core/pipeline_ng/ui_task_scheduler.h"
 #include "interfaces/inner_api/ace/modal_ui_extension_config.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct PopupInfo {
     int32_t popupId = -1;
@@ -848,6 +848,6 @@ private:
     // Only hasValue when isAllowedBeCovered is false
     std::set<int32_t> curSessionIds_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OVERLAY_OVERLAY_MANAGER_H

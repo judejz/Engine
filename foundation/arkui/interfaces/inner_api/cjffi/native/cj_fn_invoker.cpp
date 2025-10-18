@@ -19,8 +19,8 @@
 
 // #include "hilog/log_cpp.h"
 
-using namespace OHOS;
-// using namespace OHOS::HiviewDFX;
+using namespace Keels;
+// using namespace Keels::HiviewDFX;
 
 // namespace {
 // constexpr HiLogLabel LABEL = { LOG_CORE, 0xD003901, "CJ-FFIFuncs" };

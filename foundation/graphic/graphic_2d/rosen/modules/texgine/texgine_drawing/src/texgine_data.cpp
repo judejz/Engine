@@ -15,7 +15,7 @@
 
 #include "texgine_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::shared_ptr<RSData> TexgineData::GetData() const
@@ -35,4 +35,4 @@ std::shared_ptr<TexgineData> TexgineData::MakeFromFileName(const std::string& pa
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

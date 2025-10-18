@@ -30,7 +30,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/property/templates_parser.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool WaterFlowSegmentLayoutBase::IsDataValid(const RefPtr<WaterFlowLayoutInfoBase>& info, int32_t childrenCnt)
 {
     if (info->segmentTails_.empty()) {
@@ -488,4 +488,4 @@ void WaterFlowSegmentedLayout::LayoutItem(int32_t idx, float crossPos, const Off
         info_->storedOffset_ = mainOffset;
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

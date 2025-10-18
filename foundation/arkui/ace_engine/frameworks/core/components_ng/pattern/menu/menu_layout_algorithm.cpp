@@ -42,7 +42,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr uint32_t MIN_GRID_COUNTS = 2;
@@ -2494,4 +2494,4 @@ bool MenuLayoutAlgorithm::CheckIsEmbeddedMode(LayoutWrapper* layoutWrapper)
     return layoutProps->GetExpandingMode().value_or(SubMenuExpandingMode::SIDE) == SubMenuExpandingMode::EMBEDDED;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

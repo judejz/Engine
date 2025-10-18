@@ -24,7 +24,7 @@
 #include "base/memory/referenced.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 struct SourceMapInfo {
     int32_t beforeRow = 0;
@@ -65,6 +65,6 @@ private:
     static bool VlqRevCode(const std::string& vStr, std::vector<int32_t>& ans);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_SOURCE_MAP_H

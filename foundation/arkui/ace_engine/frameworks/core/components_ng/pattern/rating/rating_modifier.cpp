@@ -20,7 +20,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components_ng/render/image_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RatingModifier::RatingModifier()
     : needDraw_(AceType::MakeRefPtr<PropertyBool>(false)), starNum_(AceType::MakeRefPtr<PropertyInt>(0)),
       touchStar_(AceType::MakeRefPtr<PropertyInt>(0)), drawScore_(AceType::MakeRefPtr<PropertyFloat>(.0f)),
@@ -190,4 +190,4 @@ void RatingModifier::PaintReverseStar(DrawingContext& context)
     }
     canvas.Restore();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

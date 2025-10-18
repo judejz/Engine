@@ -18,7 +18,7 @@
 
 #include "pixel_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class PixelMapManager {
 public:
@@ -66,8 +66,8 @@ public:
     ~PixelMapManager() {}
 
 private:
-    ::OHOS::sptr<PixelMap> pixelMap_ = nullptr;
+    ::Keels::sptr<PixelMap> pixelMap_ = nullptr;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // INTERFACES_INNERKITS_INCLUDE_PIXEL_MAP_MANAGER_H

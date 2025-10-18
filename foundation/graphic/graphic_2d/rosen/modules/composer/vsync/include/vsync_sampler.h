@@ -23,7 +23,7 @@
 #include <refbase.h>
 #include "graphic_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class VSyncSampler : public RefBase {
 public:
@@ -53,9 +53,9 @@ protected:
 sptr<VSyncSampler> CreateVSyncSampler();
 
 namespace impl {
-class VSyncSampler : public OHOS::Rosen::VSyncSampler {
+class VSyncSampler : public Keels::Rosen::VSyncSampler {
 public:
-    static sptr<OHOS::Rosen::VSyncSampler> GetInstance() noexcept;
+    static sptr<Keels::Rosen::VSyncSampler> GetInstance() noexcept;
 
     // nocopyable
     VSyncSampler(const VSyncSampler&) = delete;
@@ -77,7 +77,7 @@ public:
     virtual void ClearAllSamples() override;
 
 private:
-    friend class OHOS::Rosen::VSyncSampler;
+    friend class Keels::Rosen::VSyncSampler;
     enum : uint32_t { MAX_SAMPLES = 32 };
     enum : uint32_t { MIN_SAMPLES_FOR_UPDATE = 6 };
     enum : uint32_t { MAX_SAMPLES_WITHOUT_PRESENT = 4 };
@@ -108,12 +108,12 @@ private:
     mutable std::mutex mutex_;
 
     static std::once_flag createFlag_;
-    static sptr<OHOS::Rosen::VSyncSampler> instance_;
+    static sptr<Keels::Rosen::VSyncSampler> instance_;
     bool hardwareVSyncStatus_ = true;
     int64_t pendingPeriod_ = 0;
 };
 } // namespace impl
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // VSYNC_VSYNC_SAMPLER_H

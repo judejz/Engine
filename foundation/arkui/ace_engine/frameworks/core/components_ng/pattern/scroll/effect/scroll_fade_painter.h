@@ -22,7 +22,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class OverScrollDirection {
     UP = 0,
     DOWN,
@@ -84,6 +84,6 @@ protected:
     float opacity_ = 0.0f;
     float scaleFactor_ = 0.0f;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLL_EFFECT_SCROLL_FADE_PAINTER_H

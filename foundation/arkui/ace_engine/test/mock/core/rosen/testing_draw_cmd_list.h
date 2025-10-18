@@ -20,7 +20,7 @@
 
 #include "testing_canvas.h"
 #include "testing_rect.h"
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingDrawCmdList {
 public:
     TestingDrawCmdList() = default;
@@ -62,5 +62,5 @@ private:
     int32_t width_ = 0;
     int32_t height_ = 0;
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_DRAW_CMD_LIST_H

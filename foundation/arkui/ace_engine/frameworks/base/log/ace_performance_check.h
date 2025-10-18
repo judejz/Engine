@@ -28,7 +28,7 @@
 #include "base/utils/noncopyable.h"
 #include "bridge/common/utils/source_map.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct PerformanceCheckNode {
     int32_t pageDepth = 0;      // node depth
     int32_t childrenSize = 0;   // node children size
@@ -91,5 +91,5 @@ private:
     static std::vector<std::pair<int64_t, std::string>> records_;
     ACE_DISALLOW_COPY_AND_MOVE(AceScopedPerformanceCheck);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_LOG_ACE_PERFORMANCE_CHECK_H

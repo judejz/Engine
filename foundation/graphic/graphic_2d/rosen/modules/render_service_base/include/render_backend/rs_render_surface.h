@@ -30,7 +30,7 @@
 #include "rs_render_surface_frame.h"
 #include "render_context_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderSurface {
 public:
@@ -68,5 +68,5 @@ protected:
     std::shared_ptr<DrawingContext> drawingContext_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

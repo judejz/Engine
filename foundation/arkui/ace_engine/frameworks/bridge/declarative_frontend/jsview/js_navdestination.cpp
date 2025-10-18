@@ -32,7 +32,7 @@
 #include "core/components_ng/pattern/navigation/navigation_options.h"
 #include "core/components_ng/pattern/navrouter/navdestination_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<NavDestinationModel> NavDestinationModel::instance_ = nullptr;
 std::mutex NavDestinationModel::mutex_;
 
@@ -45,9 +45,9 @@ NavDestinationModel* NavDestinationModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 namespace {
 constexpr uint32_t SAFE_AREA_TYPE_LIMIT = 3;
@@ -512,4 +512,4 @@ void JSNavDestination::SetSystemBarStyle(const JSCallbackInfo& info)
     }
     NavDestinationModel::GetInstance()->SetSystemBarStyle(style);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

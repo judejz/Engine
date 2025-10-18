@@ -15,7 +15,7 @@
 
 #include "base/image/pixel_map.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void* PixelMap::GetReleaseContext(const RefPtr<PixelMap>& pixelMap)
 {
@@ -31,4 +31,4 @@ void PixelMap::ReleaseProc(const void* /* pixels */, void* context)
     rawPtr->DecRefCount();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

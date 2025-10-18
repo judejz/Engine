@@ -35,7 +35,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr bool IS_ON = true;
 constexpr int BIG_INT = 100000000;
@@ -1257,4 +1257,4 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg034, Test
     auto paintProperty = switchFrameNode->GetPaintProperty<SwitchPaintProperty>();
     EXPECT_EQ(paintProperty, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

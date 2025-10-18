@@ -31,7 +31,7 @@
 #include "utils/data.h"
 #include "utils/rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class StaticFactory {
@@ -85,5 +85,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // STATIC_FACTORY_H

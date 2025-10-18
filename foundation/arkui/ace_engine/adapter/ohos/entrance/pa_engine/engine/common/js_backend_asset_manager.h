@@ -18,7 +18,7 @@
 
 #include "base/resource/asset_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class JsBackendAssetManager : public AceType {
     DECLARE_ACE_TYPE(JsBackendAssetManager, AceType);
 
@@ -39,6 +39,6 @@ private:
     void GetFileInfo(const std::string& fileUri, std::string& fileName, std::string& filePath);
     RefPtr<AssetManager> assetManager_ = nullptr;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_PA_ENGINE_ENGINE_COMMON_JS_BACKEND_ASSET_MANAGER_H

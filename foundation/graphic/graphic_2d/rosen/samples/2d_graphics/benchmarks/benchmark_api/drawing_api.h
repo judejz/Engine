@@ -16,7 +16,7 @@
 #ifndef DRAWING_API_H
 #define DRAWING_API_H
 #include "benchmark.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class DrawingApi : public BenchMark {
 public:
@@ -29,5 +29,5 @@ public:
     virtual void Output() override {}
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

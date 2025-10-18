@@ -32,7 +32,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr std::array<std::array<float, 2>, 4> RADIUS = { { { 21, 4 }, { 3, 33 }, { 22, 44 }, { 0, 44 } } };
 constexpr Dimension RADIUS_WIDTH = Dimension(20);
@@ -248,4 +248,4 @@ HWTEST_F(RectPatternTestNg, RectPaintProperty004, TestSize.Level1)
     EXPECT_EQ(rect->bottomLeftRadius_, rect04);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

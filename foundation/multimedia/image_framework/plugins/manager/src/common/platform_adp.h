@@ -25,7 +25,7 @@
 #else
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class PlatformAdp final : public NoCopyable {
 public:
@@ -47,6 +47,6 @@ public:
     static const std::string LIBRARY_FILE_SUFFIX;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLATFORM_ADP_H

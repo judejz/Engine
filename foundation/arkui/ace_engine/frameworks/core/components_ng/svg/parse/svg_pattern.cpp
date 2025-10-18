@@ -19,7 +19,7 @@
 #include "bridge/common/dom/dom_type.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 SvgPattern::SvgPattern() : SvgQuote() {}
 
@@ -80,4 +80,4 @@ bool SvgPattern::ParseAndSetSpecializedAttr(const std::string& name, const std::
     return false;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

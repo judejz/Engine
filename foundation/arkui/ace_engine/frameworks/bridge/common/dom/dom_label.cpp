@@ -23,7 +23,7 @@
 #include "frameworks/bridge/common/dom/input/dom_radio_util.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMLabel::DOMLabel(NodeId nodeId, const std::string& nodeName) : DOMText(nodeId, nodeName) {}
 
@@ -60,4 +60,4 @@ RefPtr<Component> DOMLabel::GetSpecializedComponent()
     return labelComponent_;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

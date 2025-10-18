@@ -18,7 +18,7 @@
 
 #include "frameworks/bridge/common/dom/dom_picker_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMPickerView final : public DOMPickerBase {
     DECLARE_ACE_TYPE(DOMPickerView, DOMPickerBase);
@@ -28,6 +28,6 @@ public:
     ~DOMPickerView() override = default;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_PICKER_VIEW_H

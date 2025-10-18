@@ -24,8 +24,8 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "base/log/ace_trace.h"
 
-namespace OHOS::Ace::NG {
-RichEditorOverlayModifier::RichEditorOverlayModifier(const WeakPtr<OHOS::Ace::NG::Pattern>& pattern,
+namespace Keels::Ace::NG {
+RichEditorOverlayModifier::RichEditorOverlayModifier(const WeakPtr<Keels::Ace::NG::Pattern>& pattern,
     const WeakPtr<ScrollBarOverlayModifier>& scrollbarOverlayModifier, WeakPtr<ScrollEdgeEffect>&& edgeEffect)
     : TextOverlayModifier(), pattern_(pattern), edgeEffect_(edgeEffect),
       scrollBarOverlayModifier_(scrollbarOverlayModifier)
@@ -261,4 +261,4 @@ void RichEditorOverlayModifier::UpdateScrollBar(PaintWrapper* paintWrapper)
     scrollBarOverlayModifier->SetBarColor(scrollBar->GetForegroundColor());
     scrollBar->SetOpacityAnimationType(OpacityAnimationType::NONE);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

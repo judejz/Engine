@@ -39,9 +39,9 @@
 extern "C" {
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
-using OHOS::HiviewDFX::HiLog;
+using Keels::HiviewDFX::HiLog;
 
 std::shared_ptr<Media::PixelMap> ColorPicker::CreateScaledPixelMap(const std::shared_ptr<Media::PixelMap>& pixmap)
 {
@@ -50,10 +50,10 @@ std::shared_ptr<Media::PixelMap> ColorPicker::CreateScaledPixelMap(const std::sh
         EFFECT_LOG_I("[ColorPicker]failed to create ScaledPixelMap with null pixmap.");
         return nullptr;
     }
-    OHOS::Media::InitializationOptions options;
+    Keels::Media::InitializationOptions options;
     options.alphaType = pixmap->GetAlphaType();
     options.pixelFormat = pixmap->GetPixelFormat();
-    options.scaleMode = OHOS::Media::ScaleMode::FIT_TARGET_SIZE;
+    options.scaleMode = Keels::Media::ScaleMode::FIT_TARGET_SIZE;
     options.size.width = 100;  // 100 represents scaled pixelMap's width
     options.size.height = 100; // 100 represents scaled pixelMap's height
     options.editable = true;
@@ -111,10 +111,10 @@ std::shared_ptr<ColorPicker> ColorPicker::CreateColorPicker(
 std::shared_ptr<Media::PixelMap> ColorPicker::GetScaledPixelMap()
 {
     // Create scaled pixelmap
-    OHOS::Media::InitializationOptions options;
+    Keels::Media::InitializationOptions options;
     options.alphaType = pixelmap_->GetAlphaType();
     options.pixelFormat = pixelmap_->GetPixelFormat();
-    options.scaleMode = OHOS::Media::ScaleMode::FIT_TARGET_SIZE;
+    options.scaleMode = Keels::Media::ScaleMode::FIT_TARGET_SIZE;
     options.size.width = 1;
     options.size.height = 1;
     options.editable = true;
@@ -376,7 +376,7 @@ uint32_t ColorPicker::HSVtoRGB(HSV hsv) const
     return rgb;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #ifdef __cplusplus
 }

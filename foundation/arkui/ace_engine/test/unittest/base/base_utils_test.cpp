@@ -39,7 +39,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr uint32_t DEFAULT_YEAR = 1900;
 constexpr uint32_t DEFAULT_MONTH = 0;
@@ -1314,4 +1314,4 @@ HWTEST_F(BaseUtilsTest, TimeUtilsTest001, TestSize.Level1)
     std::string ret = ConvertTimestampToStr(timestamp);
     EXPECT_EQ(ret, "1970-01-20 03:43:31.200");
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

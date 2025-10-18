@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class RSSkiaMemoryTracerTest : public testing::Test {
 public:
@@ -64,4 +64,4 @@ HWTEST_F(RSSkiaMemoryTracerTest, LogOutputTest, testing::ext::TestSize.Level1)
     DfxString log;
     skiaMemoryTracer.LogOutput(log);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

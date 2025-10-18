@@ -18,7 +18,7 @@
 #include "base/utils/string_utils.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr uint32_t METHOD_GO_TO_ARGS_SIZE = 1;
@@ -374,4 +374,4 @@ bool DomCalendar::SetSpecializedStyle(const std::pair<std::string, std::string>&
     return false;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

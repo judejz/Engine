@@ -20,7 +20,7 @@
 #include "utils/drawing_macros.h"
 #include "utils/extend_object.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 enum class TileMode {
@@ -162,5 +162,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -28,9 +28,9 @@
 #include "base/utils/utils.h"
 #include "core/common/backend.h"
 
-namespace OHOS::Ace {
-using namespace OHOS::AAFwk;
-using namespace OHOS::AppExecFwk;
+namespace Keels::Ace {
+using namespace Keels::AAFwk;
+using namespace Keels::AppExecFwk;
 using FormPlatformFinish = std::function<void()>;
 class FormPlatformEventCallback final : public Platform::PlatformEventCallback {
 public:
@@ -64,7 +64,7 @@ AceFormAbility::AceFormAbility()
     instanceId_ = Container::GenerateId<PA_FORM_CONTAINER>();
 }
 
-void AceFormAbility::LoadFormEnv(const OHOS::AAFwk::Want& want)
+void AceFormAbility::LoadFormEnv(const Keels::AAFwk::Want& want)
 {
     // get url
     std::string parsedUrl;
@@ -116,11 +116,11 @@ void AceFormAbility::LoadFormEnv(const OHOS::AAFwk::Want& want)
     Platform::PaContainer::RunPa(instanceId_, parsedUrl, want);
 }
 
-OHOS::AppExecFwk::FormProviderInfo AceFormAbility::OnCreate(const OHOS::AAFwk::Want& want)
+Keels::AppExecFwk::FormProviderInfo AceFormAbility::OnCreate(const Keels::AAFwk::Want& want)
 {
     std::string formId = want.GetStringParam(AppExecFwk::Constants::PARAM_FORM_IDENTITY_KEY);
     Platform::PaContainer::OnCreate(instanceId_, want);
-    OHOS::AppExecFwk::FormProviderInfo formProviderInfo;
+    Keels::AppExecFwk::FormProviderInfo formProviderInfo;
     formProviderInfo.SetFormData(Platform::PaContainer::GetFormData(instanceId_));
     std::string formData = formProviderInfo.GetFormData().GetDataString();
     TAG_LOGI(AceLogTag::ACE_FORM, "AceFormAbility OnCreate formId = %{public}s, formData: %{public}s", formId.c_str(),
@@ -140,7 +140,7 @@ void AceFormAbility::OnTriggerEvent(const int64_t formId, const std::string& mes
     Platform::PaContainer::OnTriggerEvent(instanceId_, formId, message);
 }
 
-AppExecFwk::FormState AceFormAbility::OnAcquireFormState(const OHOS::AAFwk::Want& want)
+AppExecFwk::FormState AceFormAbility::OnAcquireFormState(const Keels::AAFwk::Want& want)
 {
     TAG_LOGI(AceLogTag::ACE_FORM, "AceFormAbility OnAcquireState called");
     int32_t formState = Platform::PaContainer::OnAcquireFormState(instanceId_, want);
@@ -170,12 +170,12 @@ void AceFormAbility::OnVisibilityChanged(const std::map<int64_t, int32_t>& formE
     Platform::PaContainer::OnVisibilityChanged(instanceId_, formEventsMap);
 }
 
-bool AceFormAbility::OnShare(int64_t formId, OHOS::AAFwk::WantParams& wantParams)
+bool AceFormAbility::OnShare(int64_t formId, Keels::AAFwk::WantParams& wantParams)
 {
     return Platform::PaContainer::OnShare(instanceId_, formId, wantParams);
 }
 
-void AceFormAbility::OnStart(const OHOS::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
+void AceFormAbility::OnStart(const Keels::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
 {
     TAG_LOGI(AceLogTag::ACE_FORM, "AceFormAbility OnStart start");
     Ability::OnStart(want, sessionInfo);
@@ -215,4 +215,4 @@ sptr<IRemoteObject> AceFormAbility::GetFormRemoteObject()
     }
     return formProviderRemoteObject_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

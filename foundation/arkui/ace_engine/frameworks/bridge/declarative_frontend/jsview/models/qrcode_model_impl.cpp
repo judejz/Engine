@@ -19,10 +19,10 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/qrcode/qrcode_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void QRCodeModelImpl::Create(const std::string& value)
 {
-    RefPtr<QrcodeComponent> qrcode = AceType::MakeRefPtr<OHOS::Ace::QrcodeComponent>();
+    RefPtr<QrcodeComponent> qrcode = AceType::MakeRefPtr<Keels::Ace::QrcodeComponent>();
     qrcode->SetValue(value);
     qrcode->SetQrcodeColor(Color::BLACK);
     qrcode->SetBackgroundColor(Color::WHITE);
@@ -45,4 +45,4 @@ void QRCodeModelImpl::SetQRBackgroundColor(const Color& color)
         qrcode->SetBackgroundColor(color);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

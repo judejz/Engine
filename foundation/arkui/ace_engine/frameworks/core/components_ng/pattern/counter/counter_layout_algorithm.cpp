@@ -21,7 +21,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/components_ng/pattern/button/button_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t SUB_BUTTON = 0;
 constexpr int32_t CONTENT = 1;
@@ -179,4 +179,4 @@ void CounterLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

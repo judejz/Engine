@@ -28,7 +28,7 @@
 #include "render/rs_shader_filter.h"
 #include "render/rs_hps_blur.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSPaintFilterCanvas;
 class RSDrawingFilter : public RSFilter {
@@ -101,6 +101,6 @@ private:
     friend class RSMarshallingHelper;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_DRAWING_RS_DRAWING_FILTER_H

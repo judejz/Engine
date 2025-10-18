@@ -24,7 +24,7 @@
 #include "effect/runtime_effect.h"
 #include "effect/runtime_shader_builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -141,6 +141,6 @@ private:
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GRAPHICS_EFFECT_GE_VISUAL_EFFECT_IMPL_H

@@ -20,7 +20,7 @@
 
 #include "common/rs_thread_handler.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSThreadLooper {
 public:
@@ -34,5 +34,5 @@ public:
     virtual void WakeUp() = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_BASE_CORE_COMMON_RS_THREAD_LOOPER_H

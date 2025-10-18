@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace ANIMATIONTEST;
 class RSSpringAnimationTest : public RSAnimationBaseTest {};
@@ -325,4 +325,4 @@ HWTEST_F(RSSpringAnimationTest, SetZeroThreshold002, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSSpringAnimationTest SetZeroThreshold002 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

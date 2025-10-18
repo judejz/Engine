@@ -22,7 +22,7 @@
 #include "ui_content.h"
 #include "event_handler.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class EventHandler;
 }
@@ -35,14 +35,14 @@ class FormRenderer;
 class ACE_EXPORT FormRendererDispatcherImpl : public FormRendererDispatcherStub {
 public:
     FormRendererDispatcherImpl(const std::shared_ptr<UIContent> uiContent,
-        const std::shared_ptr<FormRenderer> formRenderer, std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler);
+        const std::shared_ptr<FormRenderer> formRenderer, std::weak_ptr<Keels::AppExecFwk::EventHandler> eventHandler);
     ~FormRendererDispatcherImpl() override = default;
     /**
      * @brief Dispatcher pointer event.
      * @param pointerEvent The pointer event info.
      */
     void DispatchPointerEvent(
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture) override;
+        const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture) override;
     /**
      * @brief Set AllowUpdate.
      * @param allowUpdate The allowUpdate.
@@ -61,9 +61,9 @@ public:
 private:
     std::weak_ptr<UIContent> uiContent_;
     std::weak_ptr<FormRenderer> formRenderer_;
-    std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler_;
+    std::weak_ptr<Keels::AppExecFwk::EventHandler> eventHandler_;
     bool allowUpdate_ = true;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DISPATCHER_IMPL_H

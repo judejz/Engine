@@ -18,11 +18,11 @@
 
 #include "frameworks/core/components_ng/pattern/preview_mock/preview_mock_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT PreviewMockModelNG : public PreviewMockModel {
 public:
     void Create(const std::string& content) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PREVIEW_MOCK_PREVIEW_MOCK_MODEL_NG_H

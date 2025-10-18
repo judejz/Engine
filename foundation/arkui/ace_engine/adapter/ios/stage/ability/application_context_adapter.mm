@@ -16,7 +16,7 @@
 #import <Foundation/Foundation.h>
 #import "application_context_adapter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::shared_ptr<ApplicationContextAdapter> ApplicationContextAdapter::instance_ = nullptr;
@@ -48,4 +48,4 @@ std::vector<RunningProcessInfo> ApplicationContextAdapter::GetRunningProcessInfo
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

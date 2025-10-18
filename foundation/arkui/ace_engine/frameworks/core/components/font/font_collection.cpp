@@ -19,7 +19,7 @@
 #include "core/components/font/rosen_font_collection.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 FontCollection* FontCollection::GetInstance()
 {
@@ -30,4 +30,4 @@ FontCollection* FontCollection::GetInstance()
 #endif
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -33,7 +33,7 @@
 #include "frame_rate_report.h"
 #include "hisysevent.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr float MARGIN = 0.00001;
@@ -359,8 +359,8 @@ void HgmFrameRateManager::ReportHiSysEvent(const VoteInfo& frameRateVoteInfo)
         for (auto& [timestamp, voteInfo] : frameRateVoteInfoVec_) {
             msg += voteInfo.ToString(timestamp);
         }
-        HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, "HGM_VOTER_INFO",
-            OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, "MSG", msg);
+        HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::GRAPHIC, "HGM_VOTER_INFO",
+            Keels::HiviewDFX::HiSysEvent::EventType::STATISTIC, "MSG", msg);
         frameRateVoteInfoVec_.clear();
     }
     if (needAdd) {
@@ -1349,4 +1349,4 @@ void HgmFrameRateManager::ProcessVoteLog(const VoteInfo& curVoteInfo, bool isSki
         curVoteInfo.pid, curVoteInfo.min, curVoteInfo.max, isSkip ? "true" : "false");
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -28,7 +28,7 @@
 #include "screen_manager/rs_screen_props.h"
 #include "screen_manager/screen_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSScreenData : public Parcelable {
 public:
@@ -58,6 +58,6 @@ private:
     ScreenPowerStatus powerStatus_ = INVALID_POWER_STATUS;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RS_SCREEN_DATA

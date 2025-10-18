@@ -44,7 +44,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 std::vector<std::string> CREATE_ARRAY = { "AAAAAAAA", "BBBB", "C", "D", "E", "FFFFF", "G", "H", "I", "J", "K", "L",
     "MMMMMMMM", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z" };
@@ -954,4 +954,4 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg012, TestSize.Level1)
     EXPECT_EQ(letterRenderContext->GetBackgroundColorValue(), Color::RED);
     Container::Current()->SetApiTargetVersion(apiTargetVersion);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

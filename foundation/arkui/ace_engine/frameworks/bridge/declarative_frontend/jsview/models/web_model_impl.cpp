@@ -18,7 +18,7 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/event/ace_event_handler.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void WebModelImpl::Create(const std::string& src, const RefPtr<WebController>& webController,
     RenderMode /* renderMode */, bool incognitoMode, const std::string& sharedRenderProcessToken)
 {
@@ -485,7 +485,7 @@ void WebModelImpl::SetSearchResultReceiveEventId(std::function<void(const BaseEv
 }
 
 void WebModelImpl::SetOnDragStart(
-    std::function<NG::DragDropBaseInfo(const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams)>&&
+    std::function<NG::DragDropBaseInfo(const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams)>&&
         onDragStart)
 {
     auto webComponent = AceType::DynamicCast<WebComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
@@ -503,7 +503,7 @@ void WebModelImpl::SetOnDragStart(
 }
 
 void WebModelImpl::SetOnDragEnter(
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragStart)
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragStart)
 {
     auto webComponent = AceType::DynamicCast<WebComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
     CHECK_NULL_VOID(webComponent);
@@ -675,4 +675,4 @@ void WebModelImpl::SetAdsBlockedEventId(std::function<void(const BaseEventInfo* 
 }
 
 void WebModelImpl::SetUpdateInstanceIdCallback(std::function<void(int32_t)>&& callback) {}
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

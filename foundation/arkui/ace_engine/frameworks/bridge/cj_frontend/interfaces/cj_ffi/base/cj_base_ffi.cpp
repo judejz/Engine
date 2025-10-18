@@ -17,7 +17,7 @@
 
 #include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
 
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void* FfiOHOSBaseGetUISchedulerHandle()

@@ -25,10 +25,10 @@
 #include "webp_format_agent.h"
 
 using namespace testing::ext;
-using namespace OHOS::MultimediaPlugin;
-using namespace OHOS::ImagePlugin;
+using namespace Keels::MultimediaPlugin;
+using namespace Keels::ImagePlugin;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test.jpg";
 constexpr uint32_t LEAST_SIZE = 8;
@@ -210,4 +210,4 @@ HWTEST_F(FormatAgentPluginSrcTest, CheckFormatTest005, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginSrcTest: HeifFormatAgent::CheckFormatTest005 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

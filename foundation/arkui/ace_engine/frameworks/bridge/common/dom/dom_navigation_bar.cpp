@@ -21,7 +21,7 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 const char EMPHASIZE[] = "emphasize";
@@ -199,4 +199,4 @@ bool DomNavigationBar::AddSpecializedEvent(int32_t pageId, const std::string& ev
     return true;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

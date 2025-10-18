@@ -18,7 +18,7 @@
 #include "refbase.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 class MockRefbaseTest : public testing::Test {
 public:
@@ -476,4 +476,4 @@ HWTEST_F(MockRefbaseTest, IsExtendLifeTimeSet001, TestSize.Level3)
     GTEST_LOG_(INFO) << "MockRefbaseTest: IsExtendLifeTimeSet001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

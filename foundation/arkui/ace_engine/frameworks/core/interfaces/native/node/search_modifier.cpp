@@ -30,7 +30,7 @@
 #include "core/components/common/properties/alignment.h"
 #include "core/components/common/properties/text_style_parser.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr uint32_t DEFAULT_SEARCH_COLOR = 0x99182431;
 constexpr Dimension DEFAULT_FONT_SIZE = 16.0_fp;
 constexpr FontWeight DEFAULT_FONT_WEIGHT = FontWeight::NORMAL;
@@ -55,7 +55,7 @@ void SetSearchTextFont(ArkUINodeHandle node, const struct ArkUIFontStruct* value
     font.fontSize = Dimension(value->fontSizeNumber, static_cast<DimensionUnit>(value->fontSizeUnit));
     font.fontWeight = static_cast<FontWeight>(value->fontWeight);
     font.fontFamilies.assign(value->fontFamilies, value->fontFamilies + value->familyLength);
-    font.fontStyle = static_cast<OHOS::Ace::FontStyle>(value->fontStyle);
+    font.fontStyle = static_cast<Keels::Ace::FontStyle>(value->fontStyle);
 
     SearchModelNG::SetTextFont(frameNode, font);
 }
@@ -174,7 +174,7 @@ void SetSearchPlaceholderFont(ArkUINodeHandle node, const struct ArkUIFontStruct
     font.fontSize = Dimension(value->fontSizeNumber, static_cast<DimensionUnit>(value->fontSizeUnit));
     font.fontWeight = static_cast<FontWeight>(value->fontWeight);
     font.fontFamilies.assign(value->fontFamilies, value->fontFamilies + value->familyLength);
-    font.fontStyle = static_cast<OHOS::Ace::FontStyle>(value->fontStyle);
+    font.fontStyle = static_cast<Keels::Ace::FontStyle>(value->fontStyle);
 
     SearchModelNG::SetPlaceholderFont(frameNode, font);
 }
@@ -638,7 +638,7 @@ ArkUINodeHandle GetSearchController(ArkUINodeHandle node)
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto controller = SearchModelNG::GetSearchController(frameNode);
     CHECK_NULL_RETURN(controller, nullptr);
-    auto nodecontroller = reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(controller));
+    auto nodecontroller = reinterpret_cast<ArkUINodeHandle>(Keels::Ace::AceType::RawPtr(controller));
     return nodecontroller;
 }
 
@@ -955,4 +955,4 @@ void SetOnSearchPaste(ArkUINodeHandle node, void* extraParam)
     SearchModelNG::SetOnPasteWithEvent(frameNode, std::move(onEvent));
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -19,7 +19,7 @@
 
 #include "transaction/rs_interfaces.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -171,7 +171,7 @@ bool RSPhysicalScreenFuzzTest(const uint8_t* data, size_t size)
 }
 
 #ifdef TP_FEATURE_ENABLE
-bool OHOS::Rosen::DoSetTpFeatureConfigFuzzTest(const uint8_t* data, size_t size)
+bool Keels::Rosen::DoSetTpFeatureConfigFuzzTest(const uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return false;
@@ -193,15 +193,15 @@ bool OHOS::Rosen::DoSetTpFeatureConfigFuzzTest(const uint8_t* data, size_t size)
 }
 #endif
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::RSPhysicalScreenFuzzTest(data, size);
+    Keels::Rosen::RSPhysicalScreenFuzzTest(data, size);
 #ifdef TP_FEATURE_ENABLE
-    OHOS::Rosen::DoSetTpFeatureConfigFuzzTest(data, size);
+    Keels::Rosen::DoSetTpFeatureConfigFuzzTest(data, size);
 #endif
     return 0;
 }

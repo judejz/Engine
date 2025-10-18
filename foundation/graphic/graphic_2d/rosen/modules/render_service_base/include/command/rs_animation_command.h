@@ -28,7 +28,7 @@
 #include "common/rs_macros.h"
 #include "pipeline/rs_render_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum RSAnimationCommandType : uint16_t {
     // curve animation
@@ -214,6 +214,6 @@ ADD_COMMAND(RSInteractiveAnimatorSetFraction,
     ARG(ANIMATION, INTERACTIVE_ANIMATOR_SET_FRACTION, AnimationCommandHelper::SetFractionInteractiveAnimator,
         InteractiveImplictAnimatorId, float))
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_ANIMATION_COMMAND_H

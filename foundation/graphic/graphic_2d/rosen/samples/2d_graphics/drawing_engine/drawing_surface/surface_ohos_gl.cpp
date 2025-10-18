@@ -18,7 +18,7 @@
 #include <hilog/log.h>
 #include "window.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 SurfaceOhosGl::SurfaceOhosGl(const sptr<Surface>& producer) : SurfaceOhos(producer), frame_(nullptr) {}
 
@@ -90,4 +90,4 @@ Drawing::Canvas* SurfaceOhosGl::GetCanvas(std::unique_ptr<SurfaceFrame>& frame)
     return drawingProxy_->AcquireDrCanvas(frame);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

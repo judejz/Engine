@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSInterfacesVirtualScreenTest : public testing::Test {
 public:
@@ -123,4 +123,4 @@ HWTEST_F(RSInterfacesVirtualScreenTest, VirtualScreenTest, Function | MediumTest
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -23,7 +23,7 @@
 #include "transaction/rs_hgm_config_data.h"
 #include "modifier/rs_modifier_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -251,22 +251,22 @@ bool DoHgmRefreshRateModeChangeCallback(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoGetInstance(data, size);
-    OHOS::Rosen::DoRegisterHgmConfigChangeCallback(data, size);
-    OHOS::Rosen::DoGetPreferredFps(data, size);
-    OHOS::Rosen::DoGetRefreshRateModeName(data, size);
-    OHOS::Rosen::DoGetExpectedFrameRate001(data, size);
-    OHOS::Rosen::DoGetExpectedFrameRate002(data, size);
-    OHOS::Rosen::DoGetExpectedFrameRate003(data, size);
-    OHOS::Rosen::DoGetExpectedFrameRate004(data, size);
-    OHOS::Rosen::DoGetExpectedFrameRate005(data, size);
-    OHOS::Rosen::DoHgmConfigChangeCallback(data, size);
-    OHOS::Rosen::DoHgmRefreshRateModeChangeCallback(data, size);
+    Keels::Rosen::DoGetInstance(data, size);
+    Keels::Rosen::DoRegisterHgmConfigChangeCallback(data, size);
+    Keels::Rosen::DoGetPreferredFps(data, size);
+    Keels::Rosen::DoGetRefreshRateModeName(data, size);
+    Keels::Rosen::DoGetExpectedFrameRate001(data, size);
+    Keels::Rosen::DoGetExpectedFrameRate002(data, size);
+    Keels::Rosen::DoGetExpectedFrameRate003(data, size);
+    Keels::Rosen::DoGetExpectedFrameRate004(data, size);
+    Keels::Rosen::DoGetExpectedFrameRate005(data, size);
+    Keels::Rosen::DoHgmConfigChangeCallback(data, size);
+    Keels::Rosen::DoHgmRefreshRateModeChangeCallback(data, size);
     return 0;
 }

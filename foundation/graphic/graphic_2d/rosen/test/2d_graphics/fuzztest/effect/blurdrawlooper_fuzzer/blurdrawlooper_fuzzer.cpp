@@ -19,7 +19,7 @@
 #include "get_object.h"
 #include "effect/blur_draw_looper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -53,12 +53,12 @@ bool BlurDrawLooperFuzzTest(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::BlurDrawLooperFuzzTest(data, size);
+    Keels::Rosen::Drawing::BlurDrawLooperFuzzTest(data, size);
     return 0;
 }

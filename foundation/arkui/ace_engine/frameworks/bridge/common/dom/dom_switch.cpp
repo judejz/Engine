@@ -20,7 +20,7 @@
 #include "base/utils/utils.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr Dimension BOX_HOVER_RADIUS = 8.0_vp;
@@ -198,4 +198,4 @@ void DOMSwitch::PrepareSpecializedComponent()
 #endif
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -17,7 +17,7 @@
 
 #include <string>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 SafeAreaInsets SafeAreaInsets::Combine(const SafeAreaInsets& other) const
 {
     SafeAreaInsets res;
@@ -64,4 +64,4 @@ bool SafeAreaInsets::Inset::IsOverlapped(float pos) const
     return IsValid() && LessOrNearEqual(static_cast<float>(start), pos) &&
            LessOrNearEqual(pos, static_cast<float>(end));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

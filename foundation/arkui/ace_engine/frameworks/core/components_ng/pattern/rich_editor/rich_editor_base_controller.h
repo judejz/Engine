@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/rich_editor/rich_editor_model.h"
 #include "core/components_ng/pattern/text/layout_info_interface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RichEditorPattern;
 
 class ACE_EXPORT RichEditorBaseController : virtual public RichEditorBaseControllerBase {
@@ -43,5 +43,5 @@ public:
 protected:
     WeakPtr<RichEditorPattern> pattern_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RICH_EDITOR_RICH_EDITOR_BASE_CONTROLLER_H

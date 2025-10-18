@@ -29,7 +29,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void BoxLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
@@ -181,4 +181,4 @@ void BoxLayoutAlgorithm::PerformLayout(LayoutWrapper* layoutWrapper)
         content->SetOffset(translate);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

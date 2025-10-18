@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const int64_t PLUGIN_ID = 10000;
 const int32_t PARENT_ID = 1000;
@@ -213,4 +213,4 @@ HWTEST_F(PluginManagerTest, StartAbility001, TestSize.Level1)
     auto result = pluginManager.StartAbility("", "", "");
     EXPECT_EQ(result, 1);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

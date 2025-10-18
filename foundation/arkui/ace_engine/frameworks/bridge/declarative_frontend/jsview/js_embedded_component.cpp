@@ -39,7 +39,7 @@
 #include "core/components_ng/pattern/ui_extension/ui_extension_model_ng.h"
 #include "frameworks/core/components_ng/base/view_abstract_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 const CalcDimension EMBEDDED_COMPONENT_MIN_WIDTH(10.0f, DimensionUnit::VP);
 const CalcDimension EMBEDDED_COMPONENT_MIN_HEIGHT(10.0f, DimensionUnit::VP);
 
@@ -68,7 +68,7 @@ void JSEmbeddedComponent::Create(const JSCallbackInfo& info)
         return;
     }
     auto wantObj = JSRef<JSObject>::Cast(info[0]);
-    RefPtr<OHOS::Ace::WantWrap> want = CreateWantWrapFromNapiValue(wantObj);
+    RefPtr<Keels::Ace::WantWrap> want = CreateWantWrapFromNapiValue(wantObj);
 
     NG::SessionType sessionType = NG::SessionType::EMBEDDED_UI_EXTENSION;
     if (info.Length() > 1 && info[1]->IsNumber()) {
@@ -165,4 +165,4 @@ void JSEmbeddedComponent::JsHeight(const JSCallbackInfo& info)
         ViewAbstractModel::GetInstance()->SetHeight(value);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

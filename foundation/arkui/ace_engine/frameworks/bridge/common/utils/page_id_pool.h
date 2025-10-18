@@ -21,7 +21,7 @@
 
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 inline constexpr int32_t INVALID_PAGE_ID = -1;
 inline constexpr int32_t MAX_PAGE_ID_SIZE = sizeof(uint64_t) * 8;
@@ -52,6 +52,6 @@ private:
     std::atomic<uint64_t> pageIdPool_ = 0;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_PAGE_ID_POOL_H

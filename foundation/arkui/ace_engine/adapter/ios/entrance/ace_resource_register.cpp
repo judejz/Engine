@@ -20,14 +20,14 @@
 #include "adapter/ios/entrance/ace_bridge.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const char PARAM_AND[] = "#HWJS-&-#";
 const char PARMA_EQUALS[] = "#HWJS-=-#";
 const char PARAM_AT[] = "@";
 const int SPLIT_COUNT = 2;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 AceResourceRegister::AceResourceRegister(void* object) : client_(object) {}
 
@@ -58,4 +58,4 @@ bool AceResourceRegister::ReleaseResource(const std::string& resourceHash)
     return CallOC_ReleaseResource(client_, resourceHash);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

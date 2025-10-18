@@ -18,7 +18,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<PlatformWindow> PlatformWindow::Create(AceView* view)
 {
@@ -82,4 +82,4 @@ void RSWindow::VsyncThreadMain()
 }
 
 } // namespace Platform
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

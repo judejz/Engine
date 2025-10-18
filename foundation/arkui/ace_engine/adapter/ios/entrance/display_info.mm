@@ -21,7 +21,7 @@
 #import <sys/utsname.h>
 
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 std::map<UIDeviceOrientation, DisplayOrientation> gUIDeviceOrientationToOrientationMap = {
     {UIDeviceOrientationUnknown, DisplayOrientation::PORTRAIT},
     {UIDeviceOrientationPortrait, DisplayOrientation::PORTRAIT},
@@ -266,4 +266,4 @@ int32_t DisplayInfo::GetDevicePpi() const
     return devicePpi;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -15,7 +15,7 @@
 
 #include "application_context_manager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 ApplicationContextManager::ApplicationContextManager() {}
@@ -44,4 +44,4 @@ std::shared_ptr<NativeReference> ApplicationContextManager::GetGlobalObject()
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

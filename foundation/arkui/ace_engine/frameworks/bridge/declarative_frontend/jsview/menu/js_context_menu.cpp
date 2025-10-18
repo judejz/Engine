@@ -21,7 +21,7 @@
 #include "bridge/common/utils/engine_helper.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSContextMenu::Close(const JSCallbackInfo& args)
 {
@@ -66,4 +66,4 @@ void JSContextMenu::JSBind(BindingTarget globalObj)
     JSClass<JSContextMenu>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

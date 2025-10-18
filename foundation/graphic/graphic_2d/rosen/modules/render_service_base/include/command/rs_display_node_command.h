@@ -20,7 +20,7 @@
 #include "screen_manager/screen_types.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum RSDisplayNodeCommandType : uint16_t {
@@ -76,6 +76,6 @@ ADD_COMMAND(
     RSDisplayNodeSetNodePid, ARG(DISPLAY_NODE, DISPLAY_NODE_SET_NODE_PID, DisplayNodeCommandHelper::SetScbNodePid,
                                  NodeId, std::vector<int32_t>, int32_t))
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_DISPLAY_NODE_COMMAND_H

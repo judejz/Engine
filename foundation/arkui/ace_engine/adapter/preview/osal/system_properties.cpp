@@ -17,7 +17,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int32_t ORIENTATION_PORTRAIT = 0;
 constexpr int32_t ORIENTATION_LANDSCAPE = 1;
@@ -330,4 +330,4 @@ bool SystemProperties::IsNeedSymbol()
 {
     return true;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

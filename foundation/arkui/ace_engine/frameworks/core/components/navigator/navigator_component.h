@@ -18,10 +18,10 @@
 
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class NavigatorType { DEFAULT = 0, PUSH, REPLACE, BACK };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NAVIGATOR_NAVIGATOR_COMPONENT_H

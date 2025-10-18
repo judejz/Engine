@@ -28,7 +28,7 @@
 
 #include <map>
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 enum heif_header_option { heif_header_data, heif_no_header, heif_only_header };
 
@@ -201,6 +201,6 @@ private:
     void SetTiffOffset();
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_PARSER_H
