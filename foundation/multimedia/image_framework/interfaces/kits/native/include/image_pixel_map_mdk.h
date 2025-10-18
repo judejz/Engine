@@ -49,14 +49,14 @@ extern "C" {
  * @since 10
  * @version 1.0
  */
-struct NativePixelMap_;
+struct Keels_NativePixelMap_;
 
 /**
  * @brief Defines the data type name of the native pixel map.
  * @since 10
  * @version 1.0
  */
-typedef struct NativePixelMap_ NativePixelMap;
+typedef struct Keels_NativePixelMap_ NativePixelMap;
 
 /**
  * @brief Defines the pixel map information.

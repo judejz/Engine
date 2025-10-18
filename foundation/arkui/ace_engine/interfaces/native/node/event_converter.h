@@ -22,11 +22,11 @@
 
 #include "core/interfaces/arkoala/arkoala_api.h"
 
-struct ArkUI_NodeEvent {
+struct Keels_ArkUI_NodeEvent {
     int32_t category;
     int32_t kind;
     int32_t targetId;
-    ArkUI_NodeHandle node;
+    Keels_ArkUI_NodeHandle node;
     void* userData;
     void* origin;
     int32_t eventId;
@@ -42,12 +42,12 @@ enum NodeEventCategory {
 
 namespace OHOS::Ace::NodeModel {
 // for error info, use int instead of ArkUINodeEventType
-ArkUI_Int32 ConvertOriginEventType(ArkUI_NodeEventType type, int32_t nodeType);
+ArkUI_Int32 ConvertOriginEventType(Keels_ArkUI_NodeEventType type, int32_t nodeType);
 ArkUI_Int32 ConvertToNodeEventType(ArkUIEventSubKind type);
 bool IsStringEvent(ArkUI_Int32 type);
 bool IsTouchEvent(ArkUI_Int32 type);
 
-bool ConvertEvent(ArkUINodeEvent* origin, ArkUI_NodeEvent* event);
+bool ConvertEvent(ArkUINodeEvent* origin, Keels_ArkUI_NodeEvent* event);
 
 void HandleInnerEvent(ArkUINodeEvent* innerEvent);
 int32_t ConvertToCTouchActionType(int32_t originActionType);

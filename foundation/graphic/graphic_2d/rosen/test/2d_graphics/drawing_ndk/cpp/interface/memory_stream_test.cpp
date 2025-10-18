@@ -34,18 +34,18 @@
 
 #include "common/log_common.h"
 
-void MemoryStreamCreate::OnTestPerformance(OH_Drawing_Canvas* canvas)
+void MemoryStreamCreate::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 100, 100); // 0, 0, 100, 100 创建矩形
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(0, 0, 100, 100); // 0, 0, 100, 100 创建矩形
     unsigned char data[] = { 0x01, 0x02, 0x03, 0x04, 0x05 };
     size_t length = sizeof(data);
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
-    OH_Drawing_MemoryStream* memoryStream = nullptr;
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
+    Keels_Drawing_MemoryStream* memoryStream = nullptr;
     for (int i = 0; i < testCount_; i++) {
-        memoryStream = OH_Drawing_MemoryStreamCreate(data, length, copyData);
-        OH_Drawing_MemoryStreamDestroy(memoryStream);
+        memoryStream = Keels_Drawing_MemoryStreamCreate(data, length, copyData);
+        Keels_Drawing_MemoryStreamDestroy(memoryStream);
     }
-    OH_Drawing_CanvasDrawRect(canvas, rect);
-    OH_Drawing_FontDestroy(font);
-    OH_Drawing_RectDestroy(rect);
+    Keels_Drawing_CanvasDrawRect(canvas, rect);
+    Keels_Drawing_FontDestroy(font);
+    Keels_Drawing_RectDestroy(rect);
 }

@@ -23,149 +23,149 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static Rect* CastToRect(OH_Drawing_Rect* cRect)
+static Rect* CastToRect(Keels_Drawing_Rect* cRect)
 {
     return reinterpret_cast<Rect*>(cRect);
 }
 
-OH_Drawing_Rect* OH_Drawing_RectCreate(float left, float top, float right, float bottom)
+Keels_Drawing_Rect* Keels_Drawing_RectCreate(float left, float top, float right, float bottom)
 {
-    return (OH_Drawing_Rect*)new Rect(left, top, right, bottom);
+    return (Keels_Drawing_Rect*)new Rect(left, top, right, bottom);
 }
 
-bool OH_Drawing_RectIntersect(OH_Drawing_Rect* cRect, const OH_Drawing_Rect* other)
+bool Keels_Drawing_RectIntersect(Keels_Drawing_Rect* cRect, const Keels_Drawing_Rect* other)
 {
     Rect* rect = CastToRect(cRect);
     const Rect* otherRect = reinterpret_cast<const Rect*>(other);
     if (rect == nullptr || otherRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return rect->Intersect(*otherRect);
 }
 
-bool OH_Drawing_RectJoin(OH_Drawing_Rect* cRect, const OH_Drawing_Rect* other)
+bool Keels_Drawing_RectJoin(Keels_Drawing_Rect* cRect, const Keels_Drawing_Rect* other)
 {
     Rect* rect = CastToRect(cRect);
     const Rect* otherRect = reinterpret_cast<const Rect*>(other);
     if (rect == nullptr || otherRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return rect->Join(*otherRect);
 }
 
-void OH_Drawing_RectSetTop(OH_Drawing_Rect* cRect, float top)
+void Keels_Drawing_RectSetTop(Keels_Drawing_Rect* cRect, float top)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     rect->SetTop(top);
 }
 
-void OH_Drawing_RectSetBottom(OH_Drawing_Rect* cRect, float bottom)
+void Keels_Drawing_RectSetBottom(Keels_Drawing_Rect* cRect, float bottom)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     rect->SetBottom(bottom);
 }
 
-void OH_Drawing_RectSetLeft(OH_Drawing_Rect* cRect, float left)
+void Keels_Drawing_RectSetLeft(Keels_Drawing_Rect* cRect, float left)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     rect->SetLeft(left);
 }
 
-void OH_Drawing_RectSetRight(OH_Drawing_Rect* cRect, float right)
+void Keels_Drawing_RectSetRight(Keels_Drawing_Rect* cRect, float right)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     rect->SetRight(right);
 }
 
-float OH_Drawing_RectGetTop(OH_Drawing_Rect* cRect)
+float Keels_Drawing_RectGetTop(Keels_Drawing_Rect* cRect)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return rect->GetTop();
 }
 
-float OH_Drawing_RectGetBottom(OH_Drawing_Rect* cRect)
+float Keels_Drawing_RectGetBottom(Keels_Drawing_Rect* cRect)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return rect->GetBottom();
 }
 
-float OH_Drawing_RectGetLeft(OH_Drawing_Rect* cRect)
+float Keels_Drawing_RectGetLeft(Keels_Drawing_Rect* cRect)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return rect->GetLeft();
 }
 
-float OH_Drawing_RectGetRight(OH_Drawing_Rect* cRect)
+float Keels_Drawing_RectGetRight(Keels_Drawing_Rect* cRect)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return rect->GetRight();
 }
 
-float OH_Drawing_RectGetHeight(OH_Drawing_Rect* cRect)
+float Keels_Drawing_RectGetHeight(Keels_Drawing_Rect* cRect)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return rect->GetHeight();
 }
 
-float OH_Drawing_RectGetWidth(OH_Drawing_Rect* cRect)
+float Keels_Drawing_RectGetWidth(Keels_Drawing_Rect* cRect)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return rect->GetWidth();
 }
 
-void OH_Drawing_RectCopy(OH_Drawing_Rect* sRect, OH_Drawing_Rect* dRect)
+void Keels_Drawing_RectCopy(Keels_Drawing_Rect* sRect, Keels_Drawing_Rect* dRect)
 {
     Rect* rectSrc = CastToRect(dRect);
     if (rectSrc == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
 
     Rect* rectDst = CastToRect(sRect);
     if (rectDst == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
 
@@ -175,7 +175,7 @@ void OH_Drawing_RectCopy(OH_Drawing_Rect* sRect, OH_Drawing_Rect* dRect)
     rectSrc->SetBottom(rectDst->GetBottom());
 }
 
-void OH_Drawing_RectDestroy(OH_Drawing_Rect* cRect)
+void Keels_Drawing_RectDestroy(Keels_Drawing_Rect* cRect)
 {
     if (!cRect) {
         return;

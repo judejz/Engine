@@ -55,37 +55,37 @@ void PenFuzzTest000(const uint8_t* data, size_t size)
     float width = GetObject<float>();
     float miter = GetObject<float>();
 
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
 
-    OH_Drawing_PenSetAntiAlias(nullptr, static_cast<bool>(aa % PATH_CONST));
-    OH_Drawing_PenSetAntiAlias(pen, static_cast<bool>(aa % PATH_CONST));
-    OH_Drawing_PenIsAntiAlias(nullptr);
-    OH_Drawing_PenIsAntiAlias(pen);
+    Keels_Drawing_PenSetAntiAlias(nullptr, static_cast<bool>(aa % PATH_CONST));
+    Keels_Drawing_PenSetAntiAlias(pen, static_cast<bool>(aa % PATH_CONST));
+    Keels_Drawing_PenIsAntiAlias(nullptr);
+    Keels_Drawing_PenIsAntiAlias(pen);
 
-    OH_Drawing_PenSetColor(nullptr, color);
-    OH_Drawing_PenSetColor(pen, color);
-    OH_Drawing_PenGetColor(nullptr);
-    OH_Drawing_PenGetColor(pen);
+    Keels_Drawing_PenSetColor(nullptr, color);
+    Keels_Drawing_PenSetColor(pen, color);
+    Keels_Drawing_PenGetColor(nullptr);
+    Keels_Drawing_PenGetColor(pen);
 
-    OH_Drawing_PenSetAlpha(nullptr, alpha);
-    OH_Drawing_PenSetAlpha(pen, alpha);
-    OH_Drawing_PenGetAlpha(nullptr);
-    OH_Drawing_PenGetAlpha(pen);
+    Keels_Drawing_PenSetAlpha(nullptr, alpha);
+    Keels_Drawing_PenSetAlpha(pen, alpha);
+    Keels_Drawing_PenGetAlpha(nullptr);
+    Keels_Drawing_PenGetAlpha(pen);
 
-    OH_Drawing_PenSetWidth(nullptr, width);
-    OH_Drawing_PenSetWidth(pen, width);
-    OH_Drawing_PenGetWidth(nullptr);
-    OH_Drawing_PenGetWidth(pen);
+    Keels_Drawing_PenSetWidth(nullptr, width);
+    Keels_Drawing_PenSetWidth(pen, width);
+    Keels_Drawing_PenGetWidth(nullptr);
+    Keels_Drawing_PenGetWidth(pen);
 
-    OH_Drawing_PenSetMiterLimit(nullptr, miter);
-    OH_Drawing_PenSetMiterLimit(pen, miter);
-    OH_Drawing_PenGetMiterLimit(nullptr);
-    OH_Drawing_PenGetMiterLimit(pen);
+    Keels_Drawing_PenSetMiterLimit(nullptr, miter);
+    Keels_Drawing_PenSetMiterLimit(pen, miter);
+    Keels_Drawing_PenGetMiterLimit(nullptr);
+    Keels_Drawing_PenGetMiterLimit(pen);
 
-    OH_Drawing_PenReset(nullptr);
-    OH_Drawing_PenReset(pen);
+    Keels_Drawing_PenReset(nullptr);
+    Keels_Drawing_PenReset(pen);
 
-    OH_Drawing_PenDestroy(pen);
+    Keels_Drawing_PenDestroy(pen);
 }
 
 void PenFuzzTest001(const uint8_t* data, size_t size)
@@ -97,25 +97,25 @@ void PenFuzzTest001(const uint8_t* data, size_t size)
     uint32_t enum_1 = GetObject<uint32_t>();
     uint32_t color = GetObject<uint32_t>();
 
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
 
-    OH_Drawing_PenSetCap(nullptr, static_cast<OH_Drawing_PenLineCapStyle>(enum_1 % PATH_THREE));
-    OH_Drawing_PenSetCap(pen, static_cast<OH_Drawing_PenLineCapStyle>(enum_1 % PATH_THREE));
-    OH_Drawing_PenGetCap(nullptr);
-    OH_Drawing_PenGetCap(pen);
+    Keels_Drawing_PenSetCap(nullptr, static_cast<Keels_Drawing_PenLineCapStyle>(enum_1 % PATH_THREE));
+    Keels_Drawing_PenSetCap(pen, static_cast<Keels_Drawing_PenLineCapStyle>(enum_1 % PATH_THREE));
+    Keels_Drawing_PenGetCap(nullptr);
+    Keels_Drawing_PenGetCap(pen);
 
-    OH_Drawing_PenSetJoin(nullptr, static_cast<OH_Drawing_PenLineJoinStyle>(enum_1 % PATH_THREE));
-    OH_Drawing_PenSetJoin(pen, static_cast<OH_Drawing_PenLineJoinStyle>(enum_1 % PATH_THREE));
-    OH_Drawing_PenGetJoin(nullptr);
-    OH_Drawing_PenGetJoin(pen);
+    Keels_Drawing_PenSetJoin(nullptr, static_cast<Keels_Drawing_PenLineJoinStyle>(enum_1 % PATH_THREE));
+    Keels_Drawing_PenSetJoin(pen, static_cast<Keels_Drawing_PenLineJoinStyle>(enum_1 % PATH_THREE));
+    Keels_Drawing_PenGetJoin(nullptr);
+    Keels_Drawing_PenGetJoin(pen);
 
-    OH_Drawing_ShaderEffect* cShaderEffect = OH_Drawing_ShaderEffectCreateColorShader(color);
-    OH_Drawing_PenSetShaderEffect(nullptr, cShaderEffect);
-    OH_Drawing_PenSetShaderEffect(pen, nullptr);
-    OH_Drawing_PenSetShaderEffect(pen, cShaderEffect);
+    Keels_Drawing_ShaderEffect* cShaderEffect = Keels_Drawing_ShaderEffectCreateColorShader(color);
+    Keels_Drawing_PenSetShaderEffect(nullptr, cShaderEffect);
+    Keels_Drawing_PenSetShaderEffect(pen, nullptr);
+    Keels_Drawing_PenSetShaderEffect(pen, cShaderEffect);
 
-    OH_Drawing_ShaderEffectDestroy(cShaderEffect);
-    OH_Drawing_PenDestroy(pen);
+    Keels_Drawing_ShaderEffectDestroy(cShaderEffect);
+    Keels_Drawing_PenDestroy(pen);
 }
 
 void PenFuzzTest002(const uint8_t* data, size_t size)
@@ -134,39 +134,39 @@ void PenFuzzTest002(const uint8_t* data, size_t size)
     float right = GetObject<float>();
     float bottom = GetObject<float>();
 
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_ShadowLayer* cShadowlayer = OH_Drawing_ShadowLayerCreate(blurRadius, x, y, color);
-    OH_Drawing_PenSetShadowLayer(nullptr, cShadowlayer);
-    OH_Drawing_PenSetShadowLayer(pen, nullptr);
-    OH_Drawing_PenSetShadowLayer(pen, cShadowlayer);
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_ShadowLayer* cShadowlayer = Keels_Drawing_ShadowLayerCreate(blurRadius, x, y, color);
+    Keels_Drawing_PenSetShadowLayer(nullptr, cShadowlayer);
+    Keels_Drawing_PenSetShadowLayer(pen, nullptr);
+    Keels_Drawing_PenSetShadowLayer(pen, cShadowlayer);
 
-    OH_Drawing_Filter* cFilter = OH_Drawing_FilterCreate();
-    OH_Drawing_PenSetFilter(nullptr, cFilter);
-    OH_Drawing_PenSetFilter(pen, nullptr);
-    OH_Drawing_PenSetFilter(pen, cFilter);
-    OH_Drawing_PenGetFilter(nullptr, cFilter);
-    OH_Drawing_PenGetFilter(pen, nullptr);
-    OH_Drawing_PenGetFilter(pen, cFilter);
+    Keels_Drawing_Filter* cFilter = Keels_Drawing_FilterCreate();
+    Keels_Drawing_PenSetFilter(nullptr, cFilter);
+    Keels_Drawing_PenSetFilter(pen, nullptr);
+    Keels_Drawing_PenSetFilter(pen, cFilter);
+    Keels_Drawing_PenGetFilter(nullptr, cFilter);
+    Keels_Drawing_PenGetFilter(pen, nullptr);
+    Keels_Drawing_PenGetFilter(pen, cFilter);
 
-    OH_Drawing_PenSetBlendMode(nullptr, static_cast<OH_Drawing_BlendMode>(cBlendMode % PATH_TWENTY_NINE));
-    OH_Drawing_PenSetBlendMode(pen, static_cast<OH_Drawing_BlendMode>(cBlendMode % PATH_TWENTY_NINE));
+    Keels_Drawing_PenSetBlendMode(nullptr, static_cast<Keels_Drawing_BlendMode>(cBlendMode % PATH_TWENTY_NINE));
+    Keels_Drawing_PenSetBlendMode(pen, static_cast<Keels_Drawing_BlendMode>(cBlendMode % PATH_TWENTY_NINE));
 
-    OH_Drawing_Path* src = OH_Drawing_PathCreate();
-    OH_Drawing_Path* dst = OH_Drawing_PathCreate();
-    OH_Drawing_Rect* cRect = OH_Drawing_RectCreate(left, top, right, bottom);
-    OH_Drawing_Matrix* cMatrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_PenGetFillPath(nullptr, src, dst, cRect, cMatrix);
-    OH_Drawing_PenGetFillPath(pen, nullptr, dst, cRect, cMatrix);
-    OH_Drawing_PenGetFillPath(pen, src, nullptr, cRect, cMatrix);
-    OH_Drawing_PenGetFillPath(pen, src, dst, cRect, cMatrix);
+    Keels_Drawing_Path* src = Keels_Drawing_PathCreate();
+    Keels_Drawing_Path* dst = Keels_Drawing_PathCreate();
+    Keels_Drawing_Rect* cRect = Keels_Drawing_RectCreate(left, top, right, bottom);
+    Keels_Drawing_Matrix* cMatrix = Keels_Drawing_MatrixCreate();
+    Keels_Drawing_PenGetFillPath(nullptr, src, dst, cRect, cMatrix);
+    Keels_Drawing_PenGetFillPath(pen, nullptr, dst, cRect, cMatrix);
+    Keels_Drawing_PenGetFillPath(pen, src, nullptr, cRect, cMatrix);
+    Keels_Drawing_PenGetFillPath(pen, src, dst, cRect, cMatrix);
 
-    OH_Drawing_RectDestroy(cRect);
-    OH_Drawing_MatrixDestroy(cMatrix);
-    OH_Drawing_PathDestroy(src);
-    OH_Drawing_PathDestroy(dst);
-    OH_Drawing_FilterDestroy(cFilter);
-    OH_Drawing_ShadowLayerDestroy(cShadowlayer);
-    OH_Drawing_PenDestroy(pen);
+    Keels_Drawing_RectDestroy(cRect);
+    Keels_Drawing_MatrixDestroy(cMatrix);
+    Keels_Drawing_PathDestroy(src);
+    Keels_Drawing_PathDestroy(dst);
+    Keels_Drawing_FilterDestroy(cFilter);
+    Keels_Drawing_ShadowLayerDestroy(cShadowlayer);
+    Keels_Drawing_PenDestroy(pen);
 }
 
 void PenFuzzTest003(const uint8_t* data, size_t size)
@@ -177,9 +177,9 @@ void PenFuzzTest003(const uint8_t* data, size_t size)
 
     float phase = GetObject<float>();
 
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_Pen* pen1 = OH_Drawing_PenCopy(nullptr);
-    pen1 = OH_Drawing_PenCopy(pen);
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_Pen* pen1 = Keels_Drawing_PenCopy(nullptr);
+    pen1 = Keels_Drawing_PenCopy(pen);
 
     uint32_t size_temp = GetObject<uint32_t>() % MAX_ARRAY_SIZE;
     uint32_t size_path = size_temp - (size_temp % PATH_CONST) + PATH_CONST;
@@ -187,17 +187,17 @@ void PenFuzzTest003(const uint8_t* data, size_t size)
     for (size_t i = 0; i < size_path; i++) {
         intervals[i] = GetObject<float>();
     }
-    OH_Drawing_PathEffect* PathEffect = OH_Drawing_CreateDashPathEffect(intervals, size_path, phase);
-    OH_Drawing_PenSetPathEffect(nullptr, PathEffect);
-    OH_Drawing_PenSetPathEffect(pen, nullptr);
-    OH_Drawing_PenSetPathEffect(pen, PathEffect);
+    Keels_Drawing_PathEffect* PathEffect = Keels_Drawing_CreateDashPathEffect(intervals, size_path, phase);
+    Keels_Drawing_PenSetPathEffect(nullptr, PathEffect);
+    Keels_Drawing_PenSetPathEffect(pen, nullptr);
+    Keels_Drawing_PenSetPathEffect(pen, PathEffect);
     if (intervals != nullptr) {
         delete[] intervals;
         intervals = nullptr;
     }
-    OH_Drawing_PathEffectDestroy(PathEffect);
-    OH_Drawing_PenDestroy(pen);
-    OH_Drawing_PenDestroy(pen1);
+    Keels_Drawing_PathEffectDestroy(PathEffect);
+    Keels_Drawing_PenDestroy(pen);
+    Keels_Drawing_PenDestroy(pen1);
 }
 } // namespace Drawing
 } // namespace Rosen

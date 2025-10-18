@@ -36,29 +36,29 @@ public:
  */
 HWTEST_F(NativeGestureTest, NativeGestureTest001, TestSize.Level1)
 {
-    auto gestureAPI = reinterpret_cast<ArkUI_NativeGestureAPI_1*>(
-        OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_GESTURE, "ArkUI_NativeGestureAPI_1"));
-    auto nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1*>(
-        OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-    auto gestureNode = nodeAPI->createNode(ARKUI_NODE_STACK);
-    auto group = gestureAPI->createGroupGesture(EXCLUSIVE_GROUP);
+    auto gestureAPI = reinterpret_cast<Keels_ArkUI_NativeGestureAPI_1*>(
+        Keels_ArkUI_QueryModuleInterfaceByName(KEELS_ARKUI_NATIVE_GESTURE, "Keels_ArkUI_NativeGestureAPI_1"));
+    auto nodeAPI = reinterpret_cast<Keels_ArkUI_NativeNodeAPI_1*>(
+        Keels_ArkUI_QueryModuleInterfaceByName(KEELS_ARKUI_NATIVE_NODE, "Keels_ArkUI_NativeNodeAPI_1"));
+    auto gestureNode = nodeAPI->createNode(KEELS_ARKUI_NODE_STACK);
+    auto group = gestureAPI->createGroupGesture(KEELS_EXCLUSIVE_GROUP);
     auto tapGesture = gestureAPI->createTapGesture(1, 1);
     auto tapGesture1 = gestureAPI->createTapGesture(0, 11);
     auto longPressGesture = gestureAPI->createLongPressGesture(1, true, 500);
-    auto panGesture = gestureAPI->createPanGesture(1, GESTURE_DIRECTION_DOWN, 5);
+    auto panGesture = gestureAPI->createPanGesture(1, KEELS_GESTURE_DIRECTION_DOWN, 5);
     auto swipeGesture = gestureAPI->createSwipeGesture(1, 1, 5);
     auto pinchGesture = gestureAPI->createPinchGesture(2, 20);
     auto rotateGesture = gestureAPI->createRotationGesture(2, 90);
     gestureAPI->addChildGesture(group, tapGesture);
     gestureAPI->addChildGesture(group, tapGesture1);
     gestureAPI->addChildGesture(group, longPressGesture);
-    auto onActionCallBack = [](ArkUI_GestureEvent* event, void* extraParam) {};
-    gestureAPI->setGestureEventTarget(longPressGesture, GESTURE_EVENT_ACTION_ACCEPT, gestureNode, onActionCallBack);
-    auto onInterruptCallback = [](ArkUI_GestureInterruptInfo* info) -> ArkUI_GestureInterruptResult {
-        return GESTURE_INTERRUPT_RESULT_REJECT;
+    auto onActionCallBack = [](Keels_ArkUI_GestureEvent* event, void* extraParam) {};
+    gestureAPI->setGestureEventTarget(longPressGesture, KEELS_GESTURE_EVENT_ACTION_ACCEPT, gestureNode, onActionCallBack);
+    auto onInterruptCallback = [](Keels_ArkUI_GestureInterruptInfo* info) -> Keels_ArkUI_GestureInterruptResult {
+        return KEELS_GESTURE_INTERRUPT_RESULT_REJECT;
     };
     gestureAPI->setGestureInterrupterToNode(gestureNode, onInterruptCallback);
-    auto ret = gestureAPI->addGestureToNode(gestureNode, group, PRIORITY, NORMAL_GESTURE_MASK);
+    auto ret = gestureAPI->addGestureToNode(gestureNode, group, PRIORITY, KEELS_NORMAL_GESTURE_MASK);
     EXPECT_EQ(ret, 0);
     gestureAPI->removeGestureFromNode(gestureNode, group);
     gestureAPI->removeChildGesture(group, tapGesture);
@@ -79,11 +79,11 @@ HWTEST_F(NativeGestureTest, NativeGestureTest001, TestSize.Level1)
  */
 HWTEST_F(NativeGestureTest, NativeGestureTest002, TestSize.Level1)
 {
-    auto gestureAPI = reinterpret_cast<ArkUI_NativeGestureAPI_1*>(
-        OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_GESTURE, "ArkUI_NativeGestureAPI_1"));
+    auto gestureAPI = reinterpret_cast<Keels_ArkUI_NativeGestureAPI_1*>(
+        Keels_ArkUI_QueryModuleInterfaceByName(KEELS_ARKUI_NATIVE_GESTURE, "Keels_ArkUI_NativeGestureAPI_1"));
     auto pinchGesture = gestureAPI->createPinchGesture(2, 0.0f);
     auto swipeGesture = gestureAPI->createSwipeGesture(1, 1, 0.0f);
-    auto panGesture = gestureAPI->createPanGesture(0, GESTURE_DIRECTION_DOWN, 5);
+    auto panGesture = gestureAPI->createPanGesture(0, KEELS_GESTURE_DIRECTION_DOWN, 5);
     gestureAPI->dispose(pinchGesture);
     gestureAPI->dispose(swipeGesture);
     gestureAPI->dispose(panGesture);

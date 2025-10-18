@@ -21,14 +21,14 @@ using namespace testing::ext;
 
 namespace OHOS {
 namespace Rosen {
-class OH_Drawing_FontCollectionTest : public testing::Test {};
+class Keels_Drawing_FontCollectionTest : public testing::Test {};
 
 /*
- * @tc.name: OH_Drawing_FontCollectionTest001
+ * @tc.name: Keels_Drawing_FontCollectionTest001
  * @tc.desc: test for constuctor of FontCollection
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_FontCollectionTest, OH_Drawing_FontCollectionTest001, TestSize.Level1)
+HWTEST_F(Keels_Drawing_FontCollectionTest, Keels_Drawing_FontCollectionTest001, TestSize.Level1)
 {
     std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
     fontCollection->DisableFallback();
@@ -43,11 +43,11 @@ HWTEST_F(OH_Drawing_FontCollectionTest, OH_Drawing_FontCollectionTest001, TestSi
 }
 
 /*
- * @tc.name: OH_Drawing_FontCollectionTest002
+ * @tc.name: Keels_Drawing_FontCollectionTest002
  * @tc.desc: test for RegisterTypeface
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_FontCollectionTest, OH_Drawing_FontCollectionTest002, TestSize.Level1)
+HWTEST_F(Keels_Drawing_FontCollectionTest, Keels_Drawing_FontCollectionTest002, TestSize.Level1)
 {
     auto fontCollection = OHOS::Rosen::FontCollection::From(nullptr);
     auto typeface = OHOS::Rosen::Drawing::Typeface::MakeDefault();
@@ -62,11 +62,11 @@ HWTEST_F(OH_Drawing_FontCollectionTest, OH_Drawing_FontCollectionTest002, TestSi
 }
 
 /*
- * @tc.name: OH_Drawing_FontCollectionTest003
+ * @tc.name: Keels_Drawing_FontCollectionTest003
  * @tc.desc: test for ClearCaches
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_FontCollectionTest, OH_Drawing_FontCollectionTest003, TestSize.Level1)
+HWTEST_F(Keels_Drawing_FontCollectionTest, Keels_Drawing_FontCollectionTest003, TestSize.Level1)
 {
     auto fontCollection = OHOS::Rosen::FontCollection::From(nullptr);
     fontCollection->ClearCaches();

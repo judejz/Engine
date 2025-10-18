@@ -42,33 +42,33 @@ void NativeDrawingMemoryStreamTest::TearDown() {}
 
 /**
  * @tc.name: NativeDrawingCastToMemoryStreamTest001
- * @tc.desc: test for OH_Drawing_MemoryStreamCreate.
+ * @tc.desc: test for Keels_Drawing_MemoryStreamCreate.
  * @tc.type: FUNC
  * @tc.require: AR20240104201189
  */
 HWTEST_F(NativeDrawingMemoryStreamTest, NativeDrawingMemoryStreamCreateTest001, TestSize.Level1)
 {
     char data[10] = { 0 };
-    OH_Drawing_MemoryStream* stream = OH_Drawing_MemoryStreamCreate(data, 10, false);
+    Keels_Drawing_MemoryStream* stream = Keels_Drawing_MemoryStreamCreate(data, 10, false);
     ASSERT_TRUE(stream != nullptr);
-    OH_Drawing_MemoryStreamCreate(nullptr, 0, false);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_MemoryStreamCreate(stream, 0, false);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_MemoryStreamCreate(nullptr, 0, false);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_MemoryStreamCreate(stream, 0, false);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
 /**
  * @tc.name: NativeDrawingMemoryStreamDestroyTest001
- * @tc.desc: test for OH_Drawing_MemoryStreamCreate.
+ * @tc.desc: test for Keels_Drawing_MemoryStreamCreate.
  * @tc.type: FUNC
  * @tc.require: AR20240104201189
  */
 HWTEST_F(NativeDrawingMemoryStreamTest, NativeDrawingMemoryStreamDestroyTest001, TestSize.Level1)
 {
     char data[10] = { 0 };
-    OH_Drawing_MemoryStream* stream = OH_Drawing_MemoryStreamCreate(data, 10, false);
+    Keels_Drawing_MemoryStream* stream = Keels_Drawing_MemoryStreamCreate(data, 10, false);
     ASSERT_TRUE(stream != nullptr);
-    OH_Drawing_MemoryStreamDestroy(stream);
+    Keels_Drawing_MemoryStreamDestroy(stream);
 }
 
 } // namespace Drawing

@@ -706,7 +706,7 @@ HWTEST_F(XComponentTestNg, XComponentAxisEventTest012, TestSize.Level1)
      * @tc.steps: step3. register axis event for nativeXComponent instance
      */
     auto callback = [](OH_NativeXComponent* /* nativeXComponent */, ArkUI_UIInputEvent* event,
-                        ArkUI_UIInputEvent_Type type) { isAxis = true; };
+                        Keels_Keels_ArkUI_UIInputEvent_Type type) { isAxis = true; };
     nativeXComponent->RegisterUIAxisEventCallback(callback);
 
     /**

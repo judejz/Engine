@@ -23,62 +23,62 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static Path* CastToPath(OH_Drawing_Path* cPath)
+static Path* CastToPath(Keels_Drawing_Path* cPath)
 {
     return reinterpret_cast<Path*>(cPath);
 }
 
-static const Matrix* CastToMatrix(const OH_Drawing_Matrix* cMatrix)
+static const Matrix* CastToMatrix(const Keels_Drawing_Matrix* cMatrix)
 {
     return reinterpret_cast<const Matrix*>(cMatrix);
 }
 
-static Matrix* CastToMatrix(OH_Drawing_Matrix* cMatrix)
+static Matrix* CastToMatrix(Keels_Drawing_Matrix* cMatrix)
 {
     return reinterpret_cast<Matrix*>(cMatrix);
 }
 
-static const Rect& CastToRect(const OH_Drawing_Rect& cRect)
+static const Rect& CastToRect(const Keels_Drawing_Rect& cRect)
 {
     return reinterpret_cast<const Rect&>(cRect);
 }
 
-static Rect* CastToRect(OH_Drawing_Rect* cRect)
+static Rect* CastToRect(Keels_Drawing_Rect* cRect)
 {
     return reinterpret_cast<Rect*>(cRect);
 }
 
-static const RoundRect& CastToRoundRect(const OH_Drawing_RoundRect& cRoundRect)
+static const RoundRect& CastToRoundRect(const Keels_Drawing_RoundRect& cRoundRect)
 {
     return reinterpret_cast<const RoundRect&>(cRoundRect);
 }
 
-static Point* CastToPoint(OH_Drawing_Point2D* cPoint)
+static Point* CastToPoint(Keels_Drawing_Point2D* cPoint)
 {
     return reinterpret_cast<Point*>(cPoint);
 }
 
-static const Point* CastToPoint(const OH_Drawing_Point2D* cPoint)
+static const Point* CastToPoint(const Keels_Drawing_Point2D* cPoint)
 {
     return reinterpret_cast<const Point*>(cPoint);
 }
 
-OH_Drawing_Path* OH_Drawing_PathCreate()
+Keels_Drawing_Path* Keels_Drawing_PathCreate()
 {
-    return (OH_Drawing_Path*)new Path;
+    return (Keels_Drawing_Path*)new Path;
 }
 
-OH_Drawing_Path* OH_Drawing_PathCopy(OH_Drawing_Path* cPath)
+Keels_Drawing_Path* Keels_Drawing_PathCopy(Keels_Drawing_Path* cPath)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    return (OH_Drawing_Path*)new Path(*path);
+    return (Keels_Drawing_Path*)new Path(*path);
 }
 
-void OH_Drawing_PathDestroy(OH_Drawing_Path* cPath)
+void Keels_Drawing_PathDestroy(Keels_Drawing_Path* cPath)
 {
     if (!cPath) {
         return;
@@ -86,217 +86,217 @@ void OH_Drawing_PathDestroy(OH_Drawing_Path* cPath)
     delete CastToPath(cPath);
 }
 
-void OH_Drawing_PathMoveTo(OH_Drawing_Path* cPath, float x, float y)
+void Keels_Drawing_PathMoveTo(Keels_Drawing_Path* cPath, float x, float y)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->MoveTo(x, y);
 }
 
-void OH_Drawing_PathRMoveTo(OH_Drawing_Path* cPath, float x, float y)
+void Keels_Drawing_PathRMoveTo(Keels_Drawing_Path* cPath, float x, float y)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->RMoveTo(x, y);
 }
 
-void OH_Drawing_PathLineTo(OH_Drawing_Path* cPath, float x, float y)
+void Keels_Drawing_PathLineTo(Keels_Drawing_Path* cPath, float x, float y)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->LineTo(x, y);
 }
 
-void OH_Drawing_PathRLineTo(OH_Drawing_Path* cPath, float x, float y)
+void Keels_Drawing_PathRLineTo(Keels_Drawing_Path* cPath, float x, float y)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->RLineTo(x, y);
 }
 
-void OH_Drawing_PathArcTo(
-    OH_Drawing_Path* cPath, float x1, float y1, float x2, float y2, float startDeg, float sweepDeg)
+void Keels_Drawing_PathArcTo(
+    Keels_Drawing_Path* cPath, float x1, float y1, float x2, float y2, float startDeg, float sweepDeg)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->ArcTo(x1, y1, x2, y2, startDeg, sweepDeg);
 }
 
-void OH_Drawing_PathQuadTo(OH_Drawing_Path* cPath, float ctrlX, float ctrlY, float endX, float endY)
+void Keels_Drawing_PathQuadTo(Keels_Drawing_Path* cPath, float ctrlX, float ctrlY, float endX, float endY)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->QuadTo(ctrlX, ctrlY, endX, endY);
 }
 
-void OH_Drawing_PathRQuadTo(OH_Drawing_Path* cPath, float ctrlX, float ctrlY, float endX, float endY)
+void Keels_Drawing_PathRQuadTo(Keels_Drawing_Path* cPath, float ctrlX, float ctrlY, float endX, float endY)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->RQuadTo(ctrlX, ctrlY, endX, endY);
 }
 
-void OH_Drawing_PathConicTo(OH_Drawing_Path* cPath, float ctrlX, float ctrlY, float endX, float endY, float weight)
+void Keels_Drawing_PathConicTo(Keels_Drawing_Path* cPath, float ctrlX, float ctrlY, float endX, float endY, float weight)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->ConicTo(ctrlX, ctrlY, endX, endY, weight);
 }
 
-void OH_Drawing_PathRConicTo(OH_Drawing_Path* cPath, float ctrlX, float ctrlY, float endX, float endY, float weight)
+void Keels_Drawing_PathRConicTo(Keels_Drawing_Path* cPath, float ctrlX, float ctrlY, float endX, float endY, float weight)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->RConicTo(ctrlX, ctrlY, endX, endY, weight);
 }
 
-void OH_Drawing_PathCubicTo(
-    OH_Drawing_Path* cPath, float ctrlX1, float ctrlY1, float ctrlX2, float ctrlY2, float endX, float endY)
+void Keels_Drawing_PathCubicTo(
+    Keels_Drawing_Path* cPath, float ctrlX1, float ctrlY1, float ctrlX2, float ctrlY2, float endX, float endY)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->CubicTo(ctrlX1, ctrlY1, ctrlX2, ctrlY2, endX, endY);
 }
 
-void OH_Drawing_PathRCubicTo(
-    OH_Drawing_Path* cPath, float ctrlX1, float ctrlY1, float ctrlX2, float ctrlY2, float endX, float endY)
+void Keels_Drawing_PathRCubicTo(
+    Keels_Drawing_Path* cPath, float ctrlX1, float ctrlY1, float ctrlX2, float ctrlY2, float endX, float endY)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->RCubicTo(ctrlX1, ctrlY1, ctrlX2, ctrlY2, endX, endY);
 }
 
-void OH_Drawing_PathAddRect(
-    OH_Drawing_Path* cPath, float left, float top, float right, float bottom, OH_Drawing_PathDirection dir)
+void Keels_Drawing_PathAddRect(
+    Keels_Drawing_Path* cPath, float left, float top, float right, float bottom, Keels_Drawing_PathDirection dir)
 {
-    if (dir < PATH_DIRECTION_CW || dir > PATH_DIRECTION_CCW) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (dir < KEELS_PATH_DIRECTION_CW || dir > KEELS_PATH_DIRECTION_CCW) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->AddRect(left, top, right, bottom, static_cast<PathDirection>(dir));
 }
 
-void OH_Drawing_PathAddRectWithInitialCorner(
-    OH_Drawing_Path* cPath, const OH_Drawing_Rect* cRect, OH_Drawing_PathDirection dir, uint32_t start)
+void Keels_Drawing_PathAddRectWithInitialCorner(
+    Keels_Drawing_Path* cPath, const Keels_Drawing_Rect* cRect, Keels_Drawing_PathDirection dir, uint32_t start)
 {
-    if (dir < PATH_DIRECTION_CW || dir > PATH_DIRECTION_CCW) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (dir < KEELS_PATH_DIRECTION_CW || dir > KEELS_PATH_DIRECTION_CCW) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     if (cRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->AddRect(CastToRect(*cRect), start, static_cast<PathDirection>(dir));
 }
 
-void OH_Drawing_PathAddRoundRect(
-    OH_Drawing_Path* cPath, const OH_Drawing_RoundRect* roundRect, OH_Drawing_PathDirection dir)
+void Keels_Drawing_PathAddRoundRect(
+    Keels_Drawing_Path* cPath, const Keels_Drawing_RoundRect* roundRect, Keels_Drawing_PathDirection dir)
 {
-    if (dir < PATH_DIRECTION_CW || dir > PATH_DIRECTION_CCW) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (dir < KEELS_PATH_DIRECTION_CW || dir > KEELS_PATH_DIRECTION_CCW) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     if (roundRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->AddRoundRect(CastToRoundRect(*roundRect), static_cast<PathDirection>(dir));
 }
 
-void OH_Drawing_PathAddOvalWithInitialPoint(
-    OH_Drawing_Path* cPath, const OH_Drawing_Rect* oval, uint32_t start, OH_Drawing_PathDirection dir)
+void Keels_Drawing_PathAddOvalWithInitialPoint(
+    Keels_Drawing_Path* cPath, const Keels_Drawing_Rect* oval, uint32_t start, Keels_Drawing_PathDirection dir)
 {
-    if (dir < PATH_DIRECTION_CW || dir > PATH_DIRECTION_CCW) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (dir < KEELS_PATH_DIRECTION_CW || dir > KEELS_PATH_DIRECTION_CCW) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     if (oval == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->AddOval(CastToRect(*oval), start, static_cast<PathDirection>(dir));
 }
 
-void OH_Drawing_PathAddArc(OH_Drawing_Path* cPath, const OH_Drawing_Rect* arc, float startAngle, float sweepAngle)
+void Keels_Drawing_PathAddArc(Keels_Drawing_Path* cPath, const Keels_Drawing_Rect* arc, float startAngle, float sweepAngle)
 {
     if (arc == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->AddArc(CastToRect(*arc), startAngle, sweepAngle);
 }
 
-void OH_Drawing_PathAddPath(OH_Drawing_Path* cPath, const OH_Drawing_Path* src, const OH_Drawing_Matrix* matrix)
+void Keels_Drawing_PathAddPath(Keels_Drawing_Path* cPath, const Keels_Drawing_Path* src, const Keels_Drawing_Matrix* matrix)
 {
     if (src == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
-    Path* srcPath = CastToPath(const_cast<OH_Drawing_Path*>(src));
+    Path* srcPath = CastToPath(const_cast<Keels_Drawing_Path*>(src));
     if (matrix == nullptr) {
         path->AddPath(*srcPath);
         return;
@@ -304,21 +304,21 @@ void OH_Drawing_PathAddPath(OH_Drawing_Path* cPath, const OH_Drawing_Path* src, 
     path->AddPath(*srcPath, *CastToMatrix(matrix));
 }
 
-void OH_Drawing_PathAddPathWithMatrixAndMode(
-    OH_Drawing_Path* cPath, const OH_Drawing_Path* src, const OH_Drawing_Matrix* cMatrix, OH_Drawing_PathAddMode mode)
+void Keels_Drawing_PathAddPathWithMatrixAndMode(
+    Keels_Drawing_Path* cPath, const Keels_Drawing_Path* src, const Keels_Drawing_Matrix* cMatrix, Keels_Drawing_PathAddMode mode)
 {
-    if (mode < PATH_ADD_MODE_APPEND || mode > PATH_ADD_MODE_EXTEND) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (mode < KEELS_PATH_ADD_MODE_APPEND || mode > KEELS_PATH_ADD_MODE_EXTEND) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
-    Path* srcPath = CastToPath(const_cast<OH_Drawing_Path*>(src));
+    Path* srcPath = CastToPath(const_cast<Keels_Drawing_Path*>(src));
     if (srcPath == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     const Matrix* matrix = CastToMatrix(cMatrix);
@@ -329,72 +329,72 @@ void OH_Drawing_PathAddPathWithMatrixAndMode(
     path->AddPath(*srcPath, *matrix, static_cast<PathAddMode>(mode));
 }
 
-void OH_Drawing_PathAddPathWithMode(OH_Drawing_Path* cPath, const OH_Drawing_Path* src, OH_Drawing_PathAddMode mode)
+void Keels_Drawing_PathAddPathWithMode(Keels_Drawing_Path* cPath, const Keels_Drawing_Path* src, Keels_Drawing_PathAddMode mode)
 {
-    if (mode < PATH_ADD_MODE_APPEND || mode > PATH_ADD_MODE_EXTEND) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (mode < KEELS_PATH_ADD_MODE_APPEND || mode > KEELS_PATH_ADD_MODE_EXTEND) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
-    Path* srcPath = CastToPath(const_cast<OH_Drawing_Path*>(src));
+    Path* srcPath = CastToPath(const_cast<Keels_Drawing_Path*>(src));
     if (srcPath == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->AddPath(*srcPath, static_cast<PathAddMode>(mode));
 }
 
-void OH_Drawing_PathAddPathWithOffsetAndMode(
-    OH_Drawing_Path* cPath, const OH_Drawing_Path* src, float dx, float dy, OH_Drawing_PathAddMode mode)
+void Keels_Drawing_PathAddPathWithOffsetAndMode(
+    Keels_Drawing_Path* cPath, const Keels_Drawing_Path* src, float dx, float dy, Keels_Drawing_PathAddMode mode)
 {
-    if (mode < PATH_ADD_MODE_APPEND || mode > PATH_ADD_MODE_EXTEND) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (mode < KEELS_PATH_ADD_MODE_APPEND || mode > KEELS_PATH_ADD_MODE_EXTEND) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
-    Path* srcPath = CastToPath(const_cast<OH_Drawing_Path*>(src));
+    Path* srcPath = CastToPath(const_cast<Keels_Drawing_Path*>(src));
     if (srcPath == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->AddPath(*srcPath, dx, dy, static_cast<PathAddMode>(mode));
 }
 
-void OH_Drawing_PathAddOval(OH_Drawing_Path* cPath, const OH_Drawing_Rect* oval, OH_Drawing_PathDirection dir)
+void Keels_Drawing_PathAddOval(Keels_Drawing_Path* cPath, const Keels_Drawing_Rect* oval, Keels_Drawing_PathDirection dir)
 {
-    if (dir < PATH_DIRECTION_CW || dir > PATH_DIRECTION_CCW) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (dir < KEELS_PATH_DIRECTION_CW || dir > KEELS_PATH_DIRECTION_CCW) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     if (oval == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->AddOval(CastToRect(*oval), static_cast<PathDirection>(dir));
 }
 
-void OH_Drawing_PathAddPolygon(OH_Drawing_Path* cPath, const OH_Drawing_Point2D* cPoints, uint32_t count, bool isClosed)
+void Keels_Drawing_PathAddPolygon(Keels_Drawing_Path* cPath, const Keels_Drawing_Point2D* cPoints, uint32_t count, bool isClosed)
 {
     if (cPoints == nullptr || count == 0) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     const Point* points = CastToPoint(cPoints);
@@ -405,193 +405,193 @@ void OH_Drawing_PathAddPolygon(OH_Drawing_Path* cPath, const OH_Drawing_Point2D*
     path->AddPoly(pointsTemp, count, isClosed);
 }
 
-void OH_Drawing_PathAddCircle(OH_Drawing_Path* cPath, float x, float y, float radius, OH_Drawing_PathDirection dir)
+void Keels_Drawing_PathAddCircle(Keels_Drawing_Path* cPath, float x, float y, float radius, Keels_Drawing_PathDirection dir)
 {
-    if (dir < PATH_DIRECTION_CW || dir > PATH_DIRECTION_CCW) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (dir < KEELS_PATH_DIRECTION_CW || dir > KEELS_PATH_DIRECTION_CCW) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     if (radius <= 0) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->AddCircle(x, y, radius, static_cast<PathDirection>(dir));
 }
 
-bool OH_Drawing_PathBuildFromSvgString(OH_Drawing_Path* cPath, const char* str)
+bool Keels_Drawing_PathBuildFromSvgString(Keels_Drawing_Path* cPath, const char* str)
 {
     if (str == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return path->BuildFromSVGString(str);
 }
 
-bool OH_Drawing_PathContains(OH_Drawing_Path* cPath, float x, float y)
+bool Keels_Drawing_PathContains(Keels_Drawing_Path* cPath, float x, float y)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return path->Contains(x, y);
 }
 
-void OH_Drawing_PathTransform(OH_Drawing_Path* cPath, const OH_Drawing_Matrix* matrix)
+void Keels_Drawing_PathTransform(Keels_Drawing_Path* cPath, const Keels_Drawing_Matrix* matrix)
 {
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->Transform(*CastToMatrix(matrix));
 }
 
-void OH_Drawing_PathTransformWithPerspectiveClip(
-    OH_Drawing_Path* cPath, const OH_Drawing_Matrix* cMatrix, OH_Drawing_Path* dstPath, bool applyPerspectiveClip)
+void Keels_Drawing_PathTransformWithPerspectiveClip(
+    Keels_Drawing_Path* cPath, const Keels_Drawing_Matrix* cMatrix, Keels_Drawing_Path* dstPath, bool applyPerspectiveClip)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     const Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->TransformWithPerspectiveClip(*matrix, CastToPath(dstPath), applyPerspectiveClip);
 }
 
-void OH_Drawing_PathSetFillType(OH_Drawing_Path* cPath, OH_Drawing_PathFillType fillstyle)
+void Keels_Drawing_PathSetFillType(Keels_Drawing_Path* cPath, Keels_Drawing_PathFillType fillstyle)
 {
-    if (fillstyle < PATH_FILL_TYPE_WINDING || fillstyle > PATH_FILL_TYPE_INVERSE_EVEN_ODD) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (fillstyle < KEELS_PATH_FILL_TYPE_WINDING || fillstyle > KEELS_PATH_FILL_TYPE_INVERSE_EVEN_ODD) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->SetFillStyle(static_cast<PathFillType>(fillstyle));
 }
 
-void OH_Drawing_PathClose(OH_Drawing_Path* cPath)
+void Keels_Drawing_PathClose(Keels_Drawing_Path* cPath)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->Close();
 }
 
-void OH_Drawing_PathOffset(OH_Drawing_Path* cPath, OH_Drawing_Path* dst, float dx, float dy)
+void Keels_Drawing_PathOffset(Keels_Drawing_Path* cPath, Keels_Drawing_Path* dst, float dx, float dy)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
-    Path* dstPath = CastToPath(const_cast<OH_Drawing_Path*>(dst));
+    Path* dstPath = CastToPath(const_cast<Keels_Drawing_Path*>(dst));
     path->Offset(dstPath, dx, dy);
 }
 
-void OH_Drawing_PathReset(OH_Drawing_Path* cPath)
+void Keels_Drawing_PathReset(Keels_Drawing_Path* cPath)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     path->Reset();
 }
 
-float OH_Drawing_PathGetLength(OH_Drawing_Path* cPath, bool forceClosed)
+float Keels_Drawing_PathGetLength(Keels_Drawing_Path* cPath, bool forceClosed)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return -1;
     }
     return path->GetLength(forceClosed);
 }
 
-bool OH_Drawing_PathIsClosed(OH_Drawing_Path* cPath, bool forceClosed)
+bool Keels_Drawing_PathIsClosed(Keels_Drawing_Path* cPath, bool forceClosed)
 {
     Path* path = CastToPath(cPath);
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return path->IsClosed(forceClosed);
 }
 
-bool OH_Drawing_PathGetPositionTangent(OH_Drawing_Path* cPath, bool forceClosed, float distance,
-    OH_Drawing_Point2D* cPosition, OH_Drawing_Point2D* cTangent)
+bool Keels_Drawing_PathGetPositionTangent(Keels_Drawing_Path* cPath, bool forceClosed, float distance,
+    Keels_Drawing_Point2D* cPosition, Keels_Drawing_Point2D* cTangent)
 {
     Path* path = CastToPath(cPath);
     Point* position = CastToPoint(cPosition);
     Point* tangent = CastToPoint(cTangent);
     if (path == nullptr || position == nullptr || tangent == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return path->GetPositionAndTangent(distance, *position, *tangent, forceClosed);
 }
 
-bool OH_Drawing_PathOp(OH_Drawing_Path* cPath, const OH_Drawing_Path* src, OH_Drawing_PathOpMode op)
+bool Keels_Drawing_PathOp(Keels_Drawing_Path* cPath, const Keels_Drawing_Path* src, Keels_Drawing_PathOpMode op)
 {
-    if (op < PATH_OP_MODE_DIFFERENCE || op > PATH_OP_MODE_REVERSE_DIFFERENCE) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (op < KEELS_PATH_OP_MODE_DIFFERENCE || op > KEELS_PATH_OP_MODE_REVERSE_DIFFERENCE) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return false;
     }
     Path* path = CastToPath(cPath);
-    Path* srcPath = CastToPath(const_cast<OH_Drawing_Path*>(src));
+    Path* srcPath = CastToPath(const_cast<Keels_Drawing_Path*>(src));
     if (path == nullptr || srcPath == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return path->Op(*path, *srcPath, static_cast<PathOp>(op));
 }
 
-bool OH_Drawing_PathGetMatrix(OH_Drawing_Path* cPath, bool forceClosed, float distance, OH_Drawing_Matrix* cMatrix,
-    OH_Drawing_PathMeasureMatrixFlags flag)
+bool Keels_Drawing_PathGetMatrix(Keels_Drawing_Path* cPath, bool forceClosed, float distance, Keels_Drawing_Matrix* cMatrix,
+    Keels_Drawing_PathMeasureMatrixFlags flag)
 {
-    if (flag < GET_POSITION_MATRIX || flag > GET_POSITION_AND_TANGENT_MATRIX) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (flag < KEELS_GET_POSITION_MATRIX || flag > KEELS_GET_POSITION_AND_TANGENT_MATRIX) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return false;
     }
     Path* path = CastToPath(cPath);
     Matrix* matrix = CastToMatrix(cMatrix);
     if (path == nullptr || matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return path->GetMatrix(forceClosed, distance, matrix, static_cast<PathMeasureMatrixFlags>(flag));
 }
 
-void OH_Drawing_PathGetBounds(OH_Drawing_Path* cPath, OH_Drawing_Rect* cRect)
+void Keels_Drawing_PathGetBounds(Keels_Drawing_Path* cPath, Keels_Drawing_Rect* cRect)
 {
     Path* path = CastToPath(cPath);
     Rect* rect = CastToRect(cRect);
     if (path == nullptr || rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     *rect = path->GetBounds();

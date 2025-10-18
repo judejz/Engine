@@ -39,45 +39,45 @@ void NativeDrawingTypefaceTest::SetUp() {}
 void NativeDrawingTypefaceTest::TearDown() {}
 
 /*
- * @tc.name: OH_Drawing_TypefaceCreateFromFile
- * @tc.desc: Test OH_Drawing_TypefaceCreateFromFile
+ * @tc.name: Keels_Drawing_TypefaceCreateFromFile
+ * @tc.desc: Test Keels_Drawing_TypefaceCreateFromFile
  * @tc.type: FUNC
  */
-HWTEST_F(NativeDrawingTypefaceTest, OH_Drawing_TypefaceCreateFromFile, TestSize.Level1)
+HWTEST_F(NativeDrawingTypefaceTest, Keels_Drawing_TypefaceCreateFromFile, TestSize.Level1)
 {
     const char* path = "oom_score_adj";
     ASSERT_TRUE(path != nullptr);
-    OH_Drawing_Typeface* typeface = OH_Drawing_TypefaceCreateFromFile(path, 0);
+    Keels_Drawing_Typeface* typeface = Keels_Drawing_TypefaceCreateFromFile(path, 0);
     ASSERT_TRUE(typeface == nullptr);
 }
 
 /*
- * @tc.name: OH_Drawing_TypefaceCreateFromFile
- * @tc.desc: Test OH_Drawing_TypefaceCreateFromFile
+ * @tc.name: Keels_Drawing_TypefaceCreateFromFile
+ * @tc.desc: Test Keels_Drawing_TypefaceCreateFromFile
  * @tc.type: FUNC
  */
-HWTEST_F(NativeDrawingTypefaceTest, OH_Drawing_TypefaceCreateFromStream, TestSize.Level1)
+HWTEST_F(NativeDrawingTypefaceTest, Keels_Drawing_TypefaceCreateFromStream, TestSize.Level1)
 {
     char testData[] = "Hello";
     size_t length = sizeof(testData) - 1;
-    OH_Drawing_MemoryStream* memoryStream = OH_Drawing_MemoryStreamCreate(testData, length, false);
+    Keels_Drawing_MemoryStream* memoryStream = Keels_Drawing_MemoryStreamCreate(testData, length, false);
     ASSERT_TRUE(memoryStream != nullptr);
-    OH_Drawing_Typeface* typeface = OH_Drawing_TypefaceCreateFromStream(memoryStream, 1);
-    OH_Drawing_TypefaceCreateFromStream(nullptr, 1);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_Typeface* typeface = Keels_Drawing_TypefaceCreateFromStream(memoryStream, 1);
+    Keels_Drawing_TypefaceCreateFromStream(nullptr, 1);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
     ASSERT_TRUE(typeface == nullptr);
 }
 
 /*
- * @tc.name: OH_Drawing_TypefaceDestroy
- * @tc.desc: Test OH_Drawing_TypefaceDestroy
+ * @tc.name: Keels_Drawing_TypefaceDestroy
+ * @tc.desc: Test Keels_Drawing_TypefaceDestroy
  * @tc.type: FUNC
  */
-HWTEST_F(NativeDrawingTypefaceTest, OH_Drawing_TypefaceDestroy, TestSize.Level1)
+HWTEST_F(NativeDrawingTypefaceTest, Keels_Drawing_TypefaceDestroy, TestSize.Level1)
 {
-    OH_Drawing_Typeface* typeface = OH_Drawing_TypefaceCreateDefault();
+    Keels_Drawing_Typeface* typeface = Keels_Drawing_TypefaceCreateDefault();
     ASSERT_TRUE(typeface != nullptr);
-    OH_Drawing_TypefaceDestroy(typeface);
+    Keels_Drawing_TypefaceDestroy(typeface);
     ASSERT_TRUE(typeface != nullptr);
 }
 } // namespace Drawing

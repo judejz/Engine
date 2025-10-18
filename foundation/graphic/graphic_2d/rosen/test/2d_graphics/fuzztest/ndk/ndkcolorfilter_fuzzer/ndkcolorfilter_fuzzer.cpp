@@ -46,17 +46,17 @@ void NativeDrawingColorFilterTest001(const uint8_t* data, size_t size)
 
     uint32_t color = GetObject<uint32_t>();
     uint32_t mode = GetObject<uint32_t>();
-    OH_Drawing_ColorFilter* colorFilterOne =
-        OH_Drawing_ColorFilterCreateBlendMode(color, static_cast<OH_Drawing_BlendMode>(mode % BLENDMODE_SIZE));
-    OH_Drawing_ColorFilter* colorFilterTwo =
-        OH_Drawing_ColorFilterCreateBlendMode(color, static_cast<OH_Drawing_BlendMode>(mode % BLENDMODE_SIZE));
-    OH_Drawing_ColorFilter* colorFilterThree = OH_Drawing_ColorFilterCreateCompose(nullptr, colorFilterTwo);
-    OH_Drawing_ColorFilter* colorFilter = OH_Drawing_ColorFilterCreateCompose(colorFilterOne, colorFilterTwo);
+    Keels_Drawing_ColorFilter* colorFilterOne =
+        Keels_Drawing_ColorFilterCreateBlendMode(color, static_cast<Keels_Drawing_BlendMode>(mode % BLENDMODE_SIZE));
+    Keels_Drawing_ColorFilter* colorFilterTwo =
+        Keels_Drawing_ColorFilterCreateBlendMode(color, static_cast<Keels_Drawing_BlendMode>(mode % BLENDMODE_SIZE));
+    Keels_Drawing_ColorFilter* colorFilterThree = Keels_Drawing_ColorFilterCreateCompose(nullptr, colorFilterTwo);
+    Keels_Drawing_ColorFilter* colorFilter = Keels_Drawing_ColorFilterCreateCompose(colorFilterOne, colorFilterTwo);
 
-    OH_Drawing_ColorFilterDestroy(colorFilterOne);
-    OH_Drawing_ColorFilterDestroy(colorFilterTwo);
-    OH_Drawing_ColorFilterDestroy(colorFilterThree);
-    OH_Drawing_ColorFilterDestroy(colorFilter);
+    Keels_Drawing_ColorFilterDestroy(colorFilterOne);
+    Keels_Drawing_ColorFilterDestroy(colorFilterTwo);
+    Keels_Drawing_ColorFilterDestroy(colorFilterThree);
+    Keels_Drawing_ColorFilterDestroy(colorFilter);
 }
 
 void NativeDrawingColorFilterTest002(const uint8_t* data, size_t size)
@@ -69,13 +69,13 @@ void NativeDrawingColorFilterTest002(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_ColorFilter* colorFilterOne = OH_Drawing_ColorFilterCreateLinearToSrgbGamma();
-    OH_Drawing_ColorFilter* colorFilterTwo = OH_Drawing_ColorFilterCreateSrgbGammaToLinear();
-    OH_Drawing_ColorFilter* colorFilterThree = OH_Drawing_ColorFilterCreateLuma();
+    Keels_Drawing_ColorFilter* colorFilterOne = Keels_Drawing_ColorFilterCreateLinearToSrgbGamma();
+    Keels_Drawing_ColorFilter* colorFilterTwo = Keels_Drawing_ColorFilterCreateSrgbGammaToLinear();
+    Keels_Drawing_ColorFilter* colorFilterThree = Keels_Drawing_ColorFilterCreateLuma();
 
-    OH_Drawing_ColorFilterDestroy(colorFilterOne);
-    OH_Drawing_ColorFilterDestroy(colorFilterTwo);
-    OH_Drawing_ColorFilterDestroy(colorFilterThree);
+    Keels_Drawing_ColorFilterDestroy(colorFilterOne);
+    Keels_Drawing_ColorFilterDestroy(colorFilterTwo);
+    Keels_Drawing_ColorFilterDestroy(colorFilterThree);
 }
 
 void NativeDrawingColorFilterTest003(const uint8_t* data, size_t size)
@@ -92,11 +92,11 @@ void NativeDrawingColorFilterTest003(const uint8_t* data, size_t size)
     for (size_t i = 0; i < MATRIX_SIZE; i++) {
         matrix[i] = GetObject<float>();
     }
-    OH_Drawing_ColorFilter* colorFilter = OH_Drawing_ColorFilterCreateMatrix(matrix);
-    OH_Drawing_ColorFilter* colorFilterOne = OH_Drawing_ColorFilterCreateMatrix(nullptr);
+    Keels_Drawing_ColorFilter* colorFilter = Keels_Drawing_ColorFilterCreateMatrix(matrix);
+    Keels_Drawing_ColorFilter* colorFilterOne = Keels_Drawing_ColorFilterCreateMatrix(nullptr);
 
-    OH_Drawing_ColorFilterDestroy(colorFilter);
-    OH_Drawing_ColorFilterDestroy(colorFilterOne);
+    Keels_Drawing_ColorFilterDestroy(colorFilter);
+    Keels_Drawing_ColorFilterDestroy(colorFilterOne);
 }
 
 } // namespace Drawing

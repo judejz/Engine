@@ -51,12 +51,12 @@ void NativeDrawingTypefaceTest001(const uint8_t* data, size_t size)
         path[i] = GetObject<char>();
     }
     path[path_size - 1] = '\0';
-    OH_Drawing_Typeface* typeface = OH_Drawing_TypefaceCreateDefault();
-    OH_Drawing_TypefaceCreateFromFile(nullptr, 0);
-    OH_Drawing_Typeface* typefaceOne = OH_Drawing_TypefaceCreateFromFile(path, index);
+    Keels_Drawing_Typeface* typeface = Keels_Drawing_TypefaceCreateDefault();
+    Keels_Drawing_TypefaceCreateFromFile(nullptr, 0);
+    Keels_Drawing_Typeface* typefaceOne = Keels_Drawing_TypefaceCreateFromFile(path, index);
 
     char pathTwo[] = "system/fonts/NotoSansBengaliUI-Bold.ttf";
-    OH_Drawing_Typeface* typefaceTwo = OH_Drawing_TypefaceCreateFromFile(pathTwo, index);
+    Keels_Drawing_Typeface* typefaceTwo = Keels_Drawing_TypefaceCreateFromFile(pathTwo, index);
 
     bool copyData = GetObject<bool>();
     uint32_t str_size = GetObject<uint32_t>() % MAX_ARRAY_SIZE;
@@ -65,8 +65,8 @@ void NativeDrawingTypefaceTest001(const uint8_t* data, size_t size)
         str[i] = GetObject<char>();
     }
     int32_t streamIndex = GetObject<int32_t>() % MAX_ARRAY_SIZE;
-    OH_Drawing_MemoryStream* memoryStream = OH_Drawing_MemoryStreamCreate(str, str_size, copyData);
-    OH_Drawing_TypefaceCreateFromStream(nullptr, streamIndex);
+    Keels_Drawing_MemoryStream* memoryStream = Keels_Drawing_MemoryStreamCreate(str, str_size, copyData);
+    Keels_Drawing_TypefaceCreateFromStream(nullptr, streamIndex);
     if (path != nullptr) {
         delete[] path;
         path = nullptr;
@@ -76,10 +76,10 @@ void NativeDrawingTypefaceTest001(const uint8_t* data, size_t size)
         str = nullptr;
     }
 
-    OH_Drawing_TypefaceDestroy(typeface);
-    OH_Drawing_TypefaceDestroy(typefaceOne);
-    OH_Drawing_TypefaceDestroy(typefaceTwo);
-    OH_Drawing_MemoryStreamDestroy(memoryStream);
+    Keels_Drawing_TypefaceDestroy(typeface);
+    Keels_Drawing_TypefaceDestroy(typefaceOne);
+    Keels_Drawing_TypefaceDestroy(typefaceTwo);
+    Keels_Drawing_MemoryStreamDestroy(memoryStream);
 }
 void NativeDrawingTypefaceTest002(const uint8_t* data, size_t size)
 {
@@ -98,14 +98,14 @@ void NativeDrawingTypefaceTest002(const uint8_t* data, size_t size)
         str[i] = GetObject<char>();
     }
     int32_t streamIndex = GetObject<int32_t>() % MAX_ARRAY_SIZE;
-    OH_Drawing_MemoryStream* memoryStream = OH_Drawing_MemoryStreamCreate(str, str_size, copyData);
-    OH_Drawing_Typeface* typeface = OH_Drawing_TypefaceCreateFromStream(memoryStream, streamIndex);
+    Keels_Drawing_MemoryStream* memoryStream = Keels_Drawing_MemoryStreamCreate(str, str_size, copyData);
+    Keels_Drawing_Typeface* typeface = Keels_Drawing_TypefaceCreateFromStream(memoryStream, streamIndex);
 
     if (str != nullptr) {
         delete[] str;
         str = nullptr;
     }
-    OH_Drawing_TypefaceDestroy(typeface);
+    Keels_Drawing_TypefaceDestroy(typeface);
 }
 
 } // namespace Drawing

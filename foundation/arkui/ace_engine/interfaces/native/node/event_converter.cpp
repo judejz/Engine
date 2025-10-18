@@ -49,7 +49,7 @@ constexpr int32_t ORIGIN_MOUSE_BUTTON_FORWARD = 16;
 
 void ConvertToOriginEvent(const ArkUITouchEvent& origin, ArkUI_NodeTouchEvent& event)
 {
-    if (origin.sourceType == UI_INPUT_EVENTT_SOURCE_TYPE_TOUCH_SCREEN) {
+    if (origin.sourceType == KEELS_UI_INPUT_EVENTT_SOURCE_TYPE_TOUCH_SCREEN) {
         event.sourceType = NODE_SOURCE_TYPE_TOUCH_SCREEN;
     } else {
         event.sourceType = NODE_SOURCE_TYPE_UNKNOWN;
@@ -126,211 +126,211 @@ void ConvertToTouchEvent(const ArkUITouchEvent& origin, ArkUI_NodeTouchEvent& ev
 }
 
 } // namespace
-ArkUI_Int32 ConvertOriginEventType(ArkUI_NodeEventType type, int32_t nodeType)
+ArkUI_Int32 ConvertOriginEventType(Keels_ArkUI_NodeEventType type, int32_t nodeType)
 {
-    auto arkUINodeType = static_cast<ArkUI_NodeType>(nodeType);
+    auto arkUINodeType = static_cast<KEELS_ArkUI_NodeType>(nodeType);
     switch (type) {
-        case NODE_TEXT_INPUT_ON_CHANGE:
+        case KEELS_NODE_TEXT_INPUT_ON_CHANGE:
             return ON_TEXT_INPUT_CHANGE;
-        case NODE_SCROLL_EVENT_ON_SCROLL:
-            if (arkUINodeType == ARKUI_NODE_LIST) {
+        case KEELS_NODE_SCROLL_EVENT_ON_SCROLL:
+            if (arkUINodeType == KEELS_ARKUI_NODE_LIST) {
                 return ON_LIST_SCROLL;
             }
             return ON_SCROLL;
-        case NODE_SCROLL_EVENT_ON_SCROLL_FRAME_BEGIN:
-            if (arkUINodeType == ARKUI_NODE_LIST) {
+        case KEELS_NODE_SCROLL_EVENT_ON_SCROLL_FRAME_BEGIN:
+            if (arkUINodeType == KEELS_ARKUI_NODE_LIST) {
                 return ON_LIST_SCROLL_FRAME_BEGIN;
-            } else if (arkUINodeType == ARKUI_NODE_WATER_FLOW) {
+            } else if (arkUINodeType == KEELS_ARKUI_NODE_WATER_FLOW) {
                 return ON_WATER_FLOW_SCROLL_FRAME_BEGIN;
             }
             return ON_SCROLL_FRAME_BEGIN;
-        case NODE_SCROLL_EVENT_ON_WILL_SCROLL:
+        case KEELS_NODE_SCROLL_EVENT_ON_WILL_SCROLL:
             return ON_SCROLL_WILL_SCROLL;
-        case NODE_SCROLL_EVENT_ON_DID_SCROLL:
+        case KEELS_NODE_SCROLL_EVENT_ON_DID_SCROLL:
             return ON_SCROLL_DID_SCROLL;
-        case NODE_SCROLL_EVENT_ON_SCROLL_START:
-            if (arkUINodeType == ARKUI_NODE_LIST) {
+        case KEELS_NODE_SCROLL_EVENT_ON_SCROLL_START:
+            if (arkUINodeType == KEELS_ARKUI_NODE_LIST) {
                 return ON_LIST_SCROLL_START;
-            } else if (arkUINodeType == ARKUI_NODE_WATER_FLOW) {
+            } else if (arkUINodeType == KEELS_ARKUI_NODE_WATER_FLOW) {
                 return ON_WATER_FLOW_SCROLL_START;
             }
             return ON_SCROLL_START;
-        case NODE_SCROLL_EVENT_ON_SCROLL_STOP:
-            if (arkUINodeType == ARKUI_NODE_LIST) {
+        case KEELS_NODE_SCROLL_EVENT_ON_SCROLL_STOP:
+            if (arkUINodeType == KEELS_ARKUI_NODE_LIST) {
                 return ON_LIST_SCROLL_STOP;
-            } else if (arkUINodeType == ARKUI_NODE_WATER_FLOW) {
+            } else if (arkUINodeType == KEELS_ARKUI_NODE_WATER_FLOW) {
                 return ON_WATER_FLOW_SCROLL_STOP;
             }
             return ON_SCROLL_STOP;
-        case NODE_EVENT_ON_APPEAR:
+        case KEELS_NODE_EVENT_ON_APPEAR:
             return ON_APPEAR;
-        case NODE_EVENT_ON_DISAPPEAR:
+        case KEELS_NODE_EVENT_ON_DISAPPEAR:
             return ON_DISAPPEAR;
-        case NODE_EVENT_ON_AREA_CHANGE:
+        case KEELS_NODE_EVENT_ON_AREA_CHANGE:
             return ON_AREA_CHANGE;
-        case NODE_TEXT_AREA_ON_CHANGE:
+        case KEELS_NODE_TEXT_AREA_ON_CHANGE:
             return ON_TEXTAREA_CHANGE;
-        case NODE_ON_FOCUS:
+        case KEELS_NODE_ON_FOCUS:
             return ON_FOCUS;
-        case NODE_ON_BLUR:
+        case KEELS_NODE_ON_BLUR:
             return ON_BLUR;
-        case NODE_TEXT_INPUT_ON_SUBMIT:
+        case KEELS_NODE_TEXT_INPUT_ON_SUBMIT:
             return ON_TEXT_INPUT_SUBMIT;
-        case NODE_REFRESH_STATE_CHANGE:
+        case KEELS_NODE_REFRESH_STATE_CHANGE:
             return ON_REFRESH_STATE_CHANGE;
-        case NODE_REFRESH_ON_REFRESH:
+        case KEELS_NODE_REFRESH_ON_REFRESH:
             return ON_REFRESH_REFRESHING;
-        case NODE_SCROLL_EVENT_ON_SCROLL_EDGE:
+        case KEELS_NODE_SCROLL_EVENT_ON_SCROLL_EDGE:
             return ON_SCROLL_EDGE;
-        case NODE_TOGGLE_ON_CHANGE:
+        case KEELS_NODE_TOGGLE_ON_CHANGE:
             return ON_TOGGLE_CHANGE;
-        case NODE_IMAGE_ON_COMPLETE:
+        case KEELS_NODE_IMAGE_ON_COMPLETE:
             return ON_IMAGE_COMPLETE;
-        case NODE_IMAGE_ON_ERROR:
+        case KEELS_NODE_IMAGE_ON_ERROR:
             return ON_IMAGE_ERROR;
-        case NODE_IMAGE_ON_SVG_PLAY_FINISH:
+        case KEELS_NODE_IMAGE_ON_SVG_PLAY_FINISH:
             return ON_IMAGE_SVG_PLAY_FINISH;
-        case NODE_IMAGE_ON_DOWNLOAD_PROGRESS:
+        case KEELS_NODE_IMAGE_ON_DOWNLOAD_PROGRESS:
             return ON_IMAGE_DOWNLOAD_PROGRESS;
-        case NODE_TEXT_PICKER_EVENT_ON_CHANGE:
+        case KEELS_NODE_TEXT_PICKER_EVENT_ON_CHANGE:
             return ON_TEXT_PICKER_CHANGE;
-        case NODE_DATE_PICKER_EVENT_ON_DATE_CHANGE:
+        case KEELS_NODE_DATE_PICKER_EVENT_ON_DATE_CHANGE:
             return ON_DATE_PICKER_DATE_CHANGE;
-        case NODE_TIME_PICKER_EVENT_ON_CHANGE:
+        case KEELS_NODE_TIME_PICKER_EVENT_ON_CHANGE:
             return ON_TIME_PICKER_CHANGE;
-        case NODE_CALENDAR_PICKER_EVENT_ON_CHANGE:
+        case KEELS_NODE_CALENDAR_PICKER_EVENT_ON_CHANGE:
             return ON_CALENDAR_PICKER_CHANGE;
-        case NODE_TOUCH_EVENT:
+        case KEELS_NODE_TOUCH_EVENT:
             return ON_TOUCH;
-        case NODE_ON_CLICK:
+        case KEELS_NODE_ON_CLICK:
             return ON_CLICK;
-        case NODE_ON_DRAG_START:
+        case KEELS_NODE_ON_DRAG_START:
             return ON_DRAG_START;
-        case NODE_ON_DRAG_ENTER:
+        case KEELS_NODE_ON_DRAG_ENTER:
             return ON_DRAG_ENTER;
-        case NODE_ON_DROP:
+        case KEELS_NODE_ON_DROP:
             return ON_DRAG_DROP;
-        case NODE_ON_DRAG_MOVE:
+        case KEELS_NODE_ON_DRAG_MOVE:
             return ON_DRAG_MOVE;
-        case NODE_ON_DRAG_LEAVE:
+        case KEELS_NODE_ON_DRAG_LEAVE:
             return ON_DRAG_LEAVE;
-        case NODE_ON_DRAG_END:
+        case KEELS_NODE_ON_DRAG_END:
             return ON_DRAG_END;
-        case NODE_ON_PRE_DRAG:
+        case KEELS_NODE_ON_PRE_DRAG:
             return ON_PRE_DRAG;
-        case NODE_CHECKBOX_EVENT_ON_CHANGE:
+        case KEELS_NODE_CHECKBOX_EVENT_ON_CHANGE:
             return ON_CHECKBOX_CHANGE;
-        case NODE_SLIDER_EVENT_ON_CHANGE:
+        case KEELS_NODE_SLIDER_EVENT_ON_CHANGE:
             return ON_SLIDER_CHANGE;
-        case NODE_TEXT_INPUT_ON_CUT:
+        case KEELS_NODE_TEXT_INPUT_ON_CUT:
             return ON_TEXT_INPUT_CUT;
-        case NODE_TEXT_INPUT_ON_PASTE:
+        case KEELS_NODE_TEXT_INPUT_ON_PASTE:
             return ON_TEXT_INPUT_PASTE;
-        case NODE_TEXT_INPUT_ON_TEXT_SELECTION_CHANGE:
+        case KEELS_NODE_TEXT_INPUT_ON_TEXT_SELECTION_CHANGE:
             return ON_TEXT_INPUT_TEXT_SELECTION_CHANGE;
-        case NODE_TEXT_INPUT_ON_EDIT_CHANGE:
+        case KEELS_NODE_TEXT_INPUT_ON_EDIT_CHANGE:
             return ON_TEXT_INPUT_EDIT_CHANGE;
-        case NODE_TEXT_INPUT_ON_CONTENT_SIZE_CHANGE:
+        case KEELS_NODE_TEXT_INPUT_ON_CONTENT_SIZE_CHANGE:
             return ON_TEXT_INPUT_CONTENT_SIZE_CHANGE;
-        case NODE_TEXT_INPUT_ON_INPUT_FILTER_ERROR:
+        case KEELS_NODE_TEXT_INPUT_ON_INPUT_FILTER_ERROR:
             return ON_TEXT_INPUT_INPUT_FILTER_ERROR;
-        case NODE_TEXT_INPUT_ON_CONTENT_SCROLL:
+        case KEELS_NODE_TEXT_INPUT_ON_CONTENT_SCROLL:
             return ON_TEXT_INPUT_CONTENT_SCROLL;
-        case NODE_TEXT_AREA_ON_INPUT_FILTER_ERROR:
+        case KEELS_NODE_TEXT_AREA_ON_INPUT_FILTER_ERROR:
             return ON_TEXT_AREA_INPUT_FILTER_ERROR;
-        case NODE_TEXT_INPUT_ON_WILL_INSERT:
+        case KEELS_NODE_TEXT_INPUT_ON_WILL_INSERT:
             return ON_TEXT_INPUT_WILL_INSERT;
-        case NODE_TEXT_INPUT_ON_DID_INSERT:
+        case KEELS_NODE_TEXT_INPUT_ON_DID_INSERT:
             return ON_TEXT_INPUT_DID_INSERT;
-        case NODE_TEXT_INPUT_ON_WILL_DELETE:
+        case KEELS_NODE_TEXT_INPUT_ON_WILL_DELETE:
             return ON_TEXT_INPUT_WILL_DELETE;
-        case NODE_TEXT_INPUT_ON_DID_DELETE:
+        case KEELS_NODE_TEXT_INPUT_ON_DID_DELETE:
             return ON_TEXT_INPUT_DID_DELETE;
-        case NODE_TEXT_AREA_ON_EDIT_CHANGE:
+        case KEELS_NODE_TEXT_AREA_ON_EDIT_CHANGE:
             return ON_TEXTAREA_EDIT_CHANGE;
-        case NODE_TEXT_AREA_ON_SUBMIT:
+        case KEELS_NODE_TEXT_AREA_ON_SUBMIT:
             return ON_TEXTAREA_ON_SUBMIT;
-        case NODE_TEXT_AREA_ON_CONTENT_SIZE_CHANGE:
+        case KEELS_NODE_TEXT_AREA_ON_CONTENT_SIZE_CHANGE:
             return ON_TEXTAREA_CONTENT_SIZE_CHANGE;
-        case NODE_TEXT_AREA_ON_PASTE:
+        case KEELS_NODE_TEXT_AREA_ON_PASTE:
             return ON_TEXTAREA_PASTE;
-        case NODE_TEXT_AREA_ON_TEXT_SELECTION_CHANGE:
+        case KEELS_NODE_TEXT_AREA_ON_TEXT_SELECTION_CHANGE:
             return ON_TEXTAREA_TEXT_SELECTION_CHANGE;
-        case NODE_TEXT_AREA_ON_CONTENT_SCROLL:
+        case KEELS_NODE_TEXT_AREA_ON_CONTENT_SCROLL:
             return ON_TEXT_AREA_CONTENT_SCROLL;
-        case NODE_TEXT_AREA_ON_WILL_INSERT:
+        case KEELS_NODE_TEXT_AREA_ON_WILL_INSERT:
             return ON_TEXT_AREA_WILL_INSERT;
-        case NODE_TEXT_AREA_ON_DID_INSERT:
+        case KEELS_NODE_TEXT_AREA_ON_DID_INSERT:
             return ON_TEXT_AREA_DID_INSERT;
-        case NODE_TEXT_AREA_ON_WILL_DELETE:
+        case KEELS_NODE_TEXT_AREA_ON_WILL_DELETE:
             return ON_TEXT_AREA_WILL_DELETE;
-        case NODE_TEXT_AREA_ON_DID_DELETE:
+        case KEELS_NODE_TEXT_AREA_ON_DID_DELETE:
             return ON_TEXT_AREA_DID_DELETE;
-        case NODE_SWIPER_EVENT_ON_CHANGE:
+        case KEELS_NODE_SWIPER_EVENT_ON_CHANGE:
             return ON_SWIPER_CHANGE;
-        case NODE_SWIPER_EVENT_ON_ANIMATION_START:
+        case KEELS_NODE_SWIPER_EVENT_ON_ANIMATION_START:
             return ON_SWIPER_ANIMATION_START;
-        case NODE_SWIPER_EVENT_ON_ANIMATION_END:
+        case KEELS_NODE_SWIPER_EVENT_ON_ANIMATION_END:
             return ON_SWIPER_ANIMATION_END;
-        case NODE_SWIPER_EVENT_ON_GESTURE_SWIPE:
+        case KEELS_NODE_SWIPER_EVENT_ON_GESTURE_SWIPE:
             return ON_SWIPER_GESTURE_SWIPE;
-        case NODE_ON_WILL_SCROLL:
+        case KEELS_NODE_ON_WILL_SCROLL:
             return ON_WATER_FLOW_WILL_SCROLL;
-        case NODE_ON_TOUCH_INTERCEPT:
+        case KEELS_NODE_ON_TOUCH_INTERCEPT:
             return ON_TOUCH_INTERCEPT;
-        case NODE_EVENT_ON_VISIBLE_AREA_CHANGE:
+        case KEELS_NODE_EVENT_ON_VISIBLE_AREA_CHANGE:
             return ON_VISIBLE_AREA_CHANGE;
-        case NODE_ON_HOVER:
+        case KEELS_NODE_ON_HOVER:
             return ON_HOVER;
-        case NODE_ON_MOUSE:
+        case KEELS_NODE_ON_MOUSE:
             return ON_MOUSE;
-        case NODE_SCROLL_EVENT_ON_REACH_START:
-            if (arkUINodeType == ARKUI_NODE_LIST) {
+        case KEELS_NODE_SCROLL_EVENT_ON_REACH_START:
+            if (arkUINodeType == KEELS_ARKUI_NODE_LIST) {
                 return ON_LIST_REACH_START;
-            } else if (arkUINodeType == ARKUI_NODE_WATER_FLOW) {
+            } else if (arkUINodeType == KEELS_ARKUI_NODE_WATER_FLOW) {
                 return ON_WATER_FLOW_REACH_START;
             }
             return ON_SCROLL_REACH_START;
-        case NODE_SCROLL_EVENT_ON_REACH_END:
-            if (arkUINodeType == ARKUI_NODE_LIST) {
+        case KEELS_NODE_SCROLL_EVENT_ON_REACH_END:
+            if (arkUINodeType == KEELS_ARKUI_NODE_LIST) {
                 return ON_LIST_REACH_END;
-            } else if (arkUINodeType == ARKUI_NODE_WATER_FLOW) {
+            } else if (arkUINodeType == KEELS_ARKUI_NODE_WATER_FLOW) {
                 return ON_WATER_FLOW_REACH_END;
             }
             return ON_SCROLL_REACH_END;
-        case NODE_WATER_FLOW_ON_DID_SCROLL:
+        case KEELS_NODE_WATER_FLOW_ON_DID_SCROLL:
             return ON_WATER_FLOW_DID_SCROLL;
-        case NODE_LIST_ON_SCROLL_INDEX:
+        case KEELS_NODE_LIST_ON_SCROLL_INDEX:
             return ON_LIST_SCROLL_INDEX;
-        case NODE_WATER_FLOW_ON_SCROLL_INDEX:
+        case KEELS_NODE_WATER_FLOW_ON_SCROLL_INDEX:
             return ON_WATER_FLOW_SCROLL_INDEX;
-        case NODE_TEXT_ON_DETECT_RESULT_UPDATE:
+        case KEELS_NODE_TEXT_ON_DETECT_RESULT_UPDATE:
             return ON_DETECT_RESULT_UPDATE;
-        case NODE_RADIO_EVENT_ON_CHANGE:
+        case KEELS_NODE_RADIO_EVENT_ON_CHANGE:
             return ON_RADIO_CHANGE;
-        case NODE_LIST_ON_DID_SCROLL:
+        case KEELS_NODE_LIST_ON_DID_SCROLL:
             return ON_LIST_DID_SCROLL;
-        case NODE_EVENT_ON_ATTACH:
+        case KEELS_NODE_EVENT_ON_ATTACH:
             return ON_ATTACH;
-        case NODE_EVENT_ON_DETACH:
+        case KEELS_NODE_EVENT_ON_DETACH:
             return ON_DETACH;
-        case NODE_LIST_ON_WILL_SCROLL:
+        case KEELS_NODE_LIST_ON_WILL_SCROLL:
             return ON_LIST_WILL_SCROLL;
-        case NODE_SWIPER_EVENT_ON_CONTENT_DID_SCROLL:
+        case KEELS_NODE_SWIPER_EVENT_ON_CONTENT_DID_SCROLL:
             return ON_SWIPER_DID_CONTENT_SCROLL;
-        case NODE_ON_ACCESSIBILITY_ACTIONS:
+        case KEELS_NODE_ON_ACCESSIBILITY_ACTIONS:
             return ON_ACCESSIBILITY_ACTIONS;
-        case NODE_REFRESH_ON_OFFSET_CHANGE:
+        case KEELS_NODE_REFRESH_ON_OFFSET_CHANGE:
             return ON_REFRESH_ON_OFFSET_CHANGE;
-        case NODE_IMAGE_ANIMATOR_EVENT_ON_START:
+        case KEELS_NODE_IMAGE_ANIMATOR_EVENT_ON_START:
             return ON_IMAGE_ANIMATOR_ON_START;
-        case NODE_IMAGE_ANIMATOR_EVENT_ON_CANCEL:
+        case KEELS_NODE_IMAGE_ANIMATOR_EVENT_ON_CANCEL:
             return ON_IMAGE_ANIMATOR_ON_CANCEL;
-        case NODE_IMAGE_ANIMATOR_EVENT_ON_PAUSE:
+        case KEELS_NODE_IMAGE_ANIMATOR_EVENT_ON_PAUSE:
             return ON_IMAGE_ANIMATOR_ON_PAUSE;
-        case NODE_IMAGE_ANIMATOR_EVENT_ON_REPEAT:
+        case KEELS_NODE_IMAGE_ANIMATOR_EVENT_ON_REPEAT:
             return ON_IMAGE_ANIMATOR_ON_REPEAT;
-        case NODE_IMAGE_ANIMATOR_EVENT_ON_FINISH:
+        case KEELS_NODE_IMAGE_ANIMATOR_EVENT_ON_FINISH:
             return ON_IMAGE_ANIMATOR_ON_FINISH;
         default:
             return -1;
@@ -341,201 +341,201 @@ ArkUI_Int32 ConvertToNodeEventType(ArkUIEventSubKind type)
 {
     switch (type) {
         case ON_TEXT_INPUT_CHANGE:
-            return NODE_TEXT_INPUT_ON_CHANGE;
+            return KEELS_NODE_TEXT_INPUT_ON_CHANGE;
         case ON_SCROLL:
-            return NODE_SCROLL_EVENT_ON_SCROLL;
+            return KEELS_NODE_SCROLL_EVENT_ON_SCROLL;
         case ON_SCROLL_FRAME_BEGIN:
-            return NODE_SCROLL_EVENT_ON_SCROLL_FRAME_BEGIN;
+            return KEELS_NODE_SCROLL_EVENT_ON_SCROLL_FRAME_BEGIN;
         case ON_SCROLL_WILL_SCROLL:
-            return NODE_SCROLL_EVENT_ON_WILL_SCROLL;
+            return KEELS_NODE_SCROLL_EVENT_ON_WILL_SCROLL;
         case ON_SCROLL_DID_SCROLL:
-            return NODE_SCROLL_EVENT_ON_DID_SCROLL;
+            return KEELS_NODE_SCROLL_EVENT_ON_DID_SCROLL;
         case ON_SCROLL_START:
-            return NODE_SCROLL_EVENT_ON_SCROLL_START;
+            return KEELS_NODE_SCROLL_EVENT_ON_SCROLL_START;
         case ON_SCROLL_STOP:
-            return NODE_SCROLL_EVENT_ON_SCROLL_STOP;
+            return KEELS_NODE_SCROLL_EVENT_ON_SCROLL_STOP;
         case ON_APPEAR:
-            return NODE_EVENT_ON_APPEAR;
+            return KEELS_NODE_EVENT_ON_APPEAR;
         case ON_DISAPPEAR:
-            return NODE_EVENT_ON_DISAPPEAR;
+            return KEELS_NODE_EVENT_ON_DISAPPEAR;
         case ON_AREA_CHANGE:
-            return NODE_EVENT_ON_AREA_CHANGE;
+            return KEELS_NODE_EVENT_ON_AREA_CHANGE;
         case ON_TEXTAREA_CHANGE:
-            return NODE_TEXT_AREA_ON_CHANGE;
+            return KEELS_NODE_TEXT_AREA_ON_CHANGE;
         case ON_FOCUS:
-            return NODE_ON_FOCUS;
+            return KEELS_NODE_ON_FOCUS;
         case ON_BLUR:
-            return NODE_ON_BLUR;
+            return KEELS_NODE_ON_BLUR;
         case ON_TEXT_INPUT_SUBMIT:
-            return NODE_TEXT_INPUT_ON_SUBMIT;
+            return KEELS_NODE_TEXT_INPUT_ON_SUBMIT;
         case ON_REFRESH_STATE_CHANGE:
-            return NODE_REFRESH_STATE_CHANGE;
+            return KEELS_NODE_REFRESH_STATE_CHANGE;
         case ON_REFRESH_REFRESHING:
-            return NODE_REFRESH_ON_REFRESH;
+            return KEELS_NODE_REFRESH_ON_REFRESH;
         case ON_SCROLL_EDGE:
-            return NODE_SCROLL_EVENT_ON_SCROLL_EDGE;
+            return KEELS_NODE_SCROLL_EVENT_ON_SCROLL_EDGE;
         case ON_TOGGLE_CHANGE:
-            return NODE_TOGGLE_ON_CHANGE;
+            return KEELS_NODE_TOGGLE_ON_CHANGE;
         case ON_IMAGE_COMPLETE:
-            return NODE_IMAGE_ON_COMPLETE;
+            return KEELS_NODE_IMAGE_ON_COMPLETE;
         case ON_IMAGE_ERROR:
-            return NODE_IMAGE_ON_ERROR;
+            return KEELS_NODE_IMAGE_ON_ERROR;
         case ON_IMAGE_SVG_PLAY_FINISH:
-            return NODE_IMAGE_ON_SVG_PLAY_FINISH;
+            return KEELS_NODE_IMAGE_ON_SVG_PLAY_FINISH;
         case ON_IMAGE_DOWNLOAD_PROGRESS:
-            return NODE_IMAGE_ON_DOWNLOAD_PROGRESS;
+            return KEELS_NODE_IMAGE_ON_DOWNLOAD_PROGRESS;
         case ON_TEXT_PICKER_CHANGE:
-            return NODE_TEXT_PICKER_EVENT_ON_CHANGE;
+            return KEELS_NODE_TEXT_PICKER_EVENT_ON_CHANGE;
         case ON_DATE_PICKER_DATE_CHANGE:
-            return NODE_DATE_PICKER_EVENT_ON_DATE_CHANGE;
+            return KEELS_NODE_DATE_PICKER_EVENT_ON_DATE_CHANGE;
         case ON_TIME_PICKER_CHANGE:
-            return NODE_TIME_PICKER_EVENT_ON_CHANGE;
+            return KEELS_NODE_TIME_PICKER_EVENT_ON_CHANGE;
         case ON_CALENDAR_PICKER_CHANGE:
-            return NODE_CALENDAR_PICKER_EVENT_ON_CHANGE;
+            return KEELS_NODE_CALENDAR_PICKER_EVENT_ON_CHANGE;
         case ON_TOUCH:
-            return NODE_TOUCH_EVENT;
+            return KEELS_NODE_TOUCH_EVENT;
         case ON_CLICK:
-            return NODE_ON_CLICK;
+            return KEELS_NODE_ON_CLICK;
         case ON_DRAG_START:
-            return NODE_ON_DRAG_START;
+            return KEELS_NODE_ON_DRAG_START;
         case ON_DRAG_ENTER:
-            return NODE_ON_DRAG_ENTER;
+            return KEELS_NODE_ON_DRAG_ENTER;
         case ON_DRAG_DROP:
-            return NODE_ON_DROP;
+            return KEELS_NODE_ON_DROP;
         case ON_DRAG_MOVE:
-            return NODE_ON_DRAG_MOVE;
+            return KEELS_NODE_ON_DRAG_MOVE;
         case ON_DRAG_LEAVE:
-            return NODE_ON_DRAG_LEAVE;
+            return KEELS_NODE_ON_DRAG_LEAVE;
         case ON_DRAG_END:
-            return NODE_ON_DRAG_END;
+            return KEELS_NODE_ON_DRAG_END;
         case ON_PRE_DRAG:
-            return NODE_ON_PRE_DRAG;
+            return KEELS_NODE_ON_PRE_DRAG;
         case ON_CHECKBOX_CHANGE:
-            return NODE_CHECKBOX_EVENT_ON_CHANGE;
+            return KEELS_NODE_CHECKBOX_EVENT_ON_CHANGE;
         case ON_SLIDER_CHANGE:
-            return NODE_SLIDER_EVENT_ON_CHANGE;
+            return KEELS_NODE_SLIDER_EVENT_ON_CHANGE;
         case ON_TEXT_INPUT_CUT:
-            return NODE_TEXT_INPUT_ON_CUT;
+            return KEELS_NODE_TEXT_INPUT_ON_CUT;
         case ON_TEXT_INPUT_PASTE:
-            return NODE_TEXT_INPUT_ON_PASTE;
+            return KEELS_NODE_TEXT_INPUT_ON_PASTE;
         case ON_TEXT_INPUT_TEXT_SELECTION_CHANGE:
-            return NODE_TEXT_INPUT_ON_TEXT_SELECTION_CHANGE;
+            return KEELS_NODE_TEXT_INPUT_ON_TEXT_SELECTION_CHANGE;
         case ON_TEXT_INPUT_EDIT_CHANGE:
-            return NODE_TEXT_INPUT_ON_EDIT_CHANGE;
+            return KEELS_NODE_TEXT_INPUT_ON_EDIT_CHANGE;
         case ON_TEXT_INPUT_CONTENT_SIZE_CHANGE:
-            return NODE_TEXT_INPUT_ON_CONTENT_SIZE_CHANGE;
+            return KEELS_NODE_TEXT_INPUT_ON_CONTENT_SIZE_CHANGE;
         case ON_TEXT_INPUT_INPUT_FILTER_ERROR:
-            return NODE_TEXT_INPUT_ON_INPUT_FILTER_ERROR;
+            return KEELS_NODE_TEXT_INPUT_ON_INPUT_FILTER_ERROR;
         case ON_TEXT_INPUT_CONTENT_SCROLL:
-            return NODE_TEXT_INPUT_ON_CONTENT_SCROLL;
+            return KEELS_NODE_TEXT_INPUT_ON_CONTENT_SCROLL;
         case ON_TEXT_AREA_INPUT_FILTER_ERROR:
-            return NODE_TEXT_AREA_ON_INPUT_FILTER_ERROR;
+            return KEELS_NODE_TEXT_AREA_ON_INPUT_FILTER_ERROR;
         case ON_TEXT_INPUT_WILL_INSERT:
-            return NODE_TEXT_INPUT_ON_WILL_INSERT;
+            return KEELS_NODE_TEXT_INPUT_ON_WILL_INSERT;
         case ON_TEXT_INPUT_DID_INSERT:
-            return NODE_TEXT_INPUT_ON_DID_INSERT;
+            return KEELS_NODE_TEXT_INPUT_ON_DID_INSERT;
         case ON_TEXT_INPUT_WILL_DELETE:
-            return NODE_TEXT_INPUT_ON_WILL_DELETE;
+            return KEELS_NODE_TEXT_INPUT_ON_WILL_DELETE;
         case ON_TEXT_INPUT_DID_DELETE:
-            return NODE_TEXT_INPUT_ON_DID_DELETE;
+            return KEELS_NODE_TEXT_INPUT_ON_DID_DELETE;
         case ON_TEXTAREA_EDIT_CHANGE:
-            return NODE_TEXT_AREA_ON_EDIT_CHANGE;
+            return KEELS_NODE_TEXT_AREA_ON_EDIT_CHANGE;
         case ON_TEXTAREA_ON_SUBMIT:
-            return NODE_TEXT_AREA_ON_SUBMIT;
+            return KEELS_NODE_TEXT_AREA_ON_SUBMIT;
         case ON_TEXTAREA_CONTENT_SIZE_CHANGE:
-            return NODE_TEXT_AREA_ON_CONTENT_SIZE_CHANGE;
+            return KEELS_NODE_TEXT_AREA_ON_CONTENT_SIZE_CHANGE;
         case ON_TEXTAREA_PASTE:
-            return NODE_TEXT_AREA_ON_PASTE;
+            return KEELS_NODE_TEXT_AREA_ON_PASTE;
         case ON_TEXTAREA_TEXT_SELECTION_CHANGE:
-            return NODE_TEXT_AREA_ON_TEXT_SELECTION_CHANGE;
+            return KEELS_NODE_TEXT_AREA_ON_TEXT_SELECTION_CHANGE;
         case ON_TEXT_AREA_CONTENT_SCROLL:
-            return NODE_TEXT_AREA_ON_CONTENT_SCROLL;
+            return KEELS_NODE_TEXT_AREA_ON_CONTENT_SCROLL;
         case ON_TEXT_AREA_WILL_INSERT:
-            return NODE_TEXT_AREA_ON_WILL_INSERT;
+            return KEELS_NODE_TEXT_AREA_ON_WILL_INSERT;
         case ON_TEXT_AREA_DID_INSERT:
-            return NODE_TEXT_AREA_ON_DID_INSERT;
+            return KEELS_NODE_TEXT_AREA_ON_DID_INSERT;
         case ON_TEXT_AREA_WILL_DELETE:
-            return NODE_TEXT_AREA_ON_WILL_DELETE;
+            return KEELS_NODE_TEXT_AREA_ON_WILL_DELETE;
         case ON_TEXT_AREA_DID_DELETE:
-            return NODE_TEXT_AREA_ON_DID_DELETE;
+            return KEELS_NODE_TEXT_AREA_ON_DID_DELETE;
         case ON_SWIPER_CHANGE:
-            return NODE_SWIPER_EVENT_ON_CHANGE;
+            return KEELS_NODE_SWIPER_EVENT_ON_CHANGE;
         case ON_SWIPER_ANIMATION_START:
-            return NODE_SWIPER_EVENT_ON_ANIMATION_START;
+            return KEELS_NODE_SWIPER_EVENT_ON_ANIMATION_START;
         case ON_SWIPER_ANIMATION_END:
-            return NODE_SWIPER_EVENT_ON_ANIMATION_END;
+            return KEELS_NODE_SWIPER_EVENT_ON_ANIMATION_END;
         case ON_SWIPER_GESTURE_SWIPE:
-            return NODE_SWIPER_EVENT_ON_GESTURE_SWIPE;
+            return KEELS_NODE_SWIPER_EVENT_ON_GESTURE_SWIPE;
         case ON_LIST_SCROLL:
-            return NODE_SCROLL_EVENT_ON_SCROLL;
+            return KEELS_NODE_SCROLL_EVENT_ON_SCROLL;
         case ON_LIST_SCROLL_FRAME_BEGIN:
-            return NODE_SCROLL_EVENT_ON_SCROLL_FRAME_BEGIN;
+            return KEELS_NODE_SCROLL_EVENT_ON_SCROLL_FRAME_BEGIN;
         case ON_LIST_SCROLL_START:
-            return NODE_SCROLL_EVENT_ON_SCROLL_START;
+            return KEELS_NODE_SCROLL_EVENT_ON_SCROLL_START;
         case ON_LIST_WILL_SCROLL:
-            return NODE_LIST_ON_WILL_SCROLL;
+            return KEELS_NODE_LIST_ON_WILL_SCROLL;
         case ON_LIST_SCROLL_STOP:
-            return NODE_SCROLL_EVENT_ON_SCROLL_STOP;
+            return KEELS_NODE_SCROLL_EVENT_ON_SCROLL_STOP;
         case ON_WATER_FLOW_WILL_SCROLL:
-            return NODE_ON_WILL_SCROLL;
+            return KEELS_NODE_ON_WILL_SCROLL;
         case ON_TOUCH_INTERCEPT:
-            return NODE_ON_TOUCH_INTERCEPT;
+            return KEELS_NODE_ON_TOUCH_INTERCEPT;
         case ON_VISIBLE_AREA_CHANGE:
-            return NODE_EVENT_ON_VISIBLE_AREA_CHANGE;
+            return KEELS_NODE_EVENT_ON_VISIBLE_AREA_CHANGE;
         case ON_HOVER:
-            return NODE_ON_HOVER;
+            return KEELS_NODE_ON_HOVER;
         case ON_MOUSE:
-            return NODE_ON_MOUSE;
+            return KEELS_NODE_ON_MOUSE;
         case ON_LIST_REACH_END:
-            return NODE_SCROLL_EVENT_ON_REACH_END;
+            return KEELS_NODE_SCROLL_EVENT_ON_REACH_END;
         case ON_WATER_FLOW_REACH_END:
-            return NODE_SCROLL_EVENT_ON_REACH_END;
+            return KEELS_NODE_SCROLL_EVENT_ON_REACH_END;
         case ON_SCROLL_REACH_END:
-            return NODE_SCROLL_EVENT_ON_REACH_END;
+            return KEELS_NODE_SCROLL_EVENT_ON_REACH_END;
         case ON_WATER_FLOW_DID_SCROLL:
-            return NODE_WATER_FLOW_ON_DID_SCROLL;
+            return KEELS_NODE_WATER_FLOW_ON_DID_SCROLL;
         case ON_WATER_FLOW_SCROLL_FRAME_BEGIN:
-            return NODE_SCROLL_EVENT_ON_SCROLL_FRAME_BEGIN;
+            return KEELS_NODE_SCROLL_EVENT_ON_SCROLL_FRAME_BEGIN;
         case ON_WATER_FLOW_SCROLL_START:
-            return NODE_SCROLL_EVENT_ON_SCROLL_START;
+            return KEELS_NODE_SCROLL_EVENT_ON_SCROLL_START;
         case ON_WATER_FLOW_SCROLL_STOP:
-            return NODE_SCROLL_EVENT_ON_SCROLL_STOP;
+            return KEELS_NODE_SCROLL_EVENT_ON_SCROLL_STOP;
         case ON_LIST_SCROLL_INDEX:
-            return NODE_LIST_ON_SCROLL_INDEX;
+            return KEELS_NODE_LIST_ON_SCROLL_INDEX;
         case ON_LIST_DID_SCROLL:
-            return NODE_LIST_ON_DID_SCROLL;
+            return KEELS_NODE_LIST_ON_DID_SCROLL;
         case ON_WATER_FLOW_SCROLL_INDEX:
-            return NODE_WATER_FLOW_ON_SCROLL_INDEX;
+            return KEELS_NODE_WATER_FLOW_ON_SCROLL_INDEX;
         case ON_WATER_FLOW_REACH_START:
-            return NODE_SCROLL_EVENT_ON_REACH_START;
+            return KEELS_NODE_SCROLL_EVENT_ON_REACH_START;
         case ON_SCROLL_REACH_START:
-            return NODE_SCROLL_EVENT_ON_REACH_START;
+            return KEELS_NODE_SCROLL_EVENT_ON_REACH_START;
         case ON_LIST_REACH_START:
-            return NODE_SCROLL_EVENT_ON_REACH_START;
+            return KEELS_NODE_SCROLL_EVENT_ON_REACH_START;
         case ON_DETECT_RESULT_UPDATE:
-            return NODE_TEXT_ON_DETECT_RESULT_UPDATE;
+            return KEELS_NODE_TEXT_ON_DETECT_RESULT_UPDATE;
         case ON_ATTACH:
-            return NODE_EVENT_ON_ATTACH;
+            return KEELS_NODE_EVENT_ON_ATTACH;
         case ON_DETACH:
-            return NODE_EVENT_ON_DETACH;
+            return KEELS_NODE_EVENT_ON_DETACH;
         case ON_RADIO_CHANGE:
-            return NODE_RADIO_EVENT_ON_CHANGE;
+            return KEELS_NODE_RADIO_EVENT_ON_CHANGE;
         case ON_SWIPER_DID_CONTENT_SCROLL:
-            return NODE_SWIPER_EVENT_ON_CONTENT_DID_SCROLL;
+            return KEELS_NODE_SWIPER_EVENT_ON_CONTENT_DID_SCROLL;
         case ON_ACCESSIBILITY_ACTIONS:
-            return NODE_ON_ACCESSIBILITY_ACTIONS;
+            return KEELS_NODE_ON_ACCESSIBILITY_ACTIONS;
         case ON_REFRESH_ON_OFFSET_CHANGE:
-            return NODE_REFRESH_ON_OFFSET_CHANGE;
+            return KEELS_NODE_REFRESH_ON_OFFSET_CHANGE;
         case ON_IMAGE_ANIMATOR_ON_START:
-            return NODE_IMAGE_ANIMATOR_EVENT_ON_START;
+            return KEELS_NODE_IMAGE_ANIMATOR_EVENT_ON_START;
         case ON_IMAGE_ANIMATOR_ON_PAUSE:
-            return NODE_IMAGE_ANIMATOR_EVENT_ON_PAUSE;
+            return KEELS_NODE_IMAGE_ANIMATOR_EVENT_ON_PAUSE;
         case ON_IMAGE_ANIMATOR_ON_REPEAT:
-            return NODE_IMAGE_ANIMATOR_EVENT_ON_REPEAT;
+            return KEELS_NODE_IMAGE_ANIMATOR_EVENT_ON_REPEAT;
         case ON_IMAGE_ANIMATOR_ON_CANCEL:
-            return NODE_IMAGE_ANIMATOR_EVENT_ON_CANCEL;
+            return KEELS_NODE_IMAGE_ANIMATOR_EVENT_ON_CANCEL;
         case ON_IMAGE_ANIMATOR_ON_FINISH:
-            return NODE_IMAGE_ANIMATOR_EVENT_ON_FINISH;
+            return KEELS_NODE_IMAGE_ANIMATOR_EVENT_ON_FINISH;
         default:
             return -1;
     }
@@ -544,11 +544,11 @@ ArkUI_Int32 ConvertToNodeEventType(ArkUIEventSubKind type)
 bool IsStringEvent(ArkUI_Int32 type)
 {
     switch (type) {
-        case NODE_TEXT_INPUT_ON_CHANGE:
-        case NODE_TEXT_INPUT_ON_CUT:
-        case NODE_TEXT_INPUT_ON_PASTE:
-        case NODE_TEXT_AREA_ON_CHANGE:
-        case NODE_TEXT_AREA_ON_PASTE:
+        case KEELS_NODE_TEXT_INPUT_ON_CHANGE:
+        case KEELS_NODE_TEXT_INPUT_ON_CUT:
+        case KEELS_NODE_TEXT_INPUT_ON_PASTE:
+        case KEELS_NODE_TEXT_AREA_ON_CHANGE:
+        case KEELS_NODE_TEXT_AREA_ON_PASTE:
             return true;
         default:
             return false;
@@ -558,15 +558,15 @@ bool IsStringEvent(ArkUI_Int32 type)
 bool IsTouchEvent(ArkUI_Int32 type)
 {
     switch (type) {
-        case NODE_TOUCH_EVENT:
-        case NODE_ON_TOUCH_INTERCEPT:
+        case KEELS_NODE_TOUCH_EVENT:
+        case KEELS_NODE_ON_TOUCH_INTERCEPT:
             return true;
         default:
             return false;
     }
 }
 
-bool ConvertEvent(ArkUINodeEvent* origin, ArkUI_NodeEvent* event)
+bool ConvertEvent(ArkUINodeEvent* origin, Keels_ArkUI_NodeEvent* event)
 {
     ArkUIEventCategory eventCategory = static_cast<ArkUIEventCategory>(origin->kind);
     switch (eventCategory) {
@@ -632,13 +632,13 @@ int32_t ConvertToCTouchActionType(int32_t originActionType)
 {
     switch (originActionType) {
         case ORIGIN_TOUCH_ACTION_DOWN:
-            return static_cast<int32_t>(UI_TOUCH_EVENT_ACTION_DOWN);
+            return static_cast<int32_t>(KEELS_UI_TOUCH_EVENT_ACTION_DOWN);
         case ORIGIN_TOUCH_ACTION_UP:
-            return static_cast<int32_t>(UI_TOUCH_EVENT_ACTION_UP);
+            return static_cast<int32_t>(KEELS_UI_TOUCH_EVENT_ACTION_UP);
         case ORIGIN_TOUCH_ACTION_MOVE:
-            return static_cast<int32_t>(UI_TOUCH_EVENT_ACTION_MOVE);
+            return static_cast<int32_t>(KEELS_UI_TOUCH_EVENT_ACTION_MOVE);
         case ORIGIN_TOUCH_ACTION_CANCEL:
-            return static_cast<int32_t>(UI_TOUCH_EVENT_ACTION_CANCEL);
+            return static_cast<int32_t>(KEELS_UI_TOUCH_EVENT_ACTION_CANCEL);
         default:
             break;
     }
@@ -649,51 +649,51 @@ int32_t ConvertToCInputEventToolType(int32_t originSourceToolType)
 {
     switch (originSourceToolType) {
         case ORIGIN_INPUT_EVENT_TOOL_TYPE_FINGER:
-            return static_cast<int32_t>(UI_INPUT_EVENT_TOOL_TYPE_FINGER);
+            return static_cast<int32_t>(KEELS_UI_INPUT_EVENT_TOOL_TYPE_FINGER);
         case ORIGIN_INPUT_EVENT_TOOL_TYPE_PEN:
-            return static_cast<int32_t>(UI_INPUT_EVENT_TOOL_TYPE_PEN);
+            return static_cast<int32_t>(KEELS_UI_INPUT_EVENT_TOOL_TYPE_PEN);
         case ORIGIN_INPUT_EVENT_TOOL_TYPE_MOUSE:
-            return static_cast<int32_t>(UI_INPUT_EVENT_TOOL_TYPE_MOUSE);
+            return static_cast<int32_t>(KEELS_UI_INPUT_EVENT_TOOL_TYPE_MOUSE);
         case ORIGIN_INPUT_EVENT_TOOL_TYPE_TOUCHPAD:
-            return static_cast<int32_t>(UI_INPUT_EVENT_TOOL_TYPE_TOUCHPAD);
+            return static_cast<int32_t>(KEELS_UI_INPUT_EVENT_TOOL_TYPE_TOUCHPAD);
         default:
             break;
     }
-    return static_cast<int32_t>(UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN);
+    return static_cast<int32_t>(KEELS_UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN);
 }
 
 int32_t ConvertToCMouseActionType(int32_t originActionType)
 {
     switch (originActionType) {
         case ORIGIN_MOUSE_ACTION_PRESS:
-            return static_cast<int32_t>(UI_MOUSE_EVENT_ACTION_PRESS);
+            return static_cast<int32_t>(KEELS_UI_MOUSE_EVENT_ACTION_PRESS);
         case ORIGIN_MOUSE_ACTION_RELEASE:
-            return static_cast<int32_t>(UI_MOUSE_EVENT_ACTION_RELEASE);
+            return static_cast<int32_t>(KEELS_UI_MOUSE_EVENT_ACTION_RELEASE);
         case ORIGIN_MOUSE_ACTION_MOVE:
-            return static_cast<int32_t>(UI_MOUSE_EVENT_ACTION_MOVE);
+            return static_cast<int32_t>(KEELS_UI_MOUSE_EVENT_ACTION_MOVE);
         default:
             break;
     }
-    return static_cast<int32_t>(UI_MOUSE_EVENT_ACTION_UNKNOWN);
+    return static_cast<int32_t>(KEELS_UI_MOUSE_EVENT_ACTION_UNKNOWN);
 }
 
 int32_t ConvertToCMouseEventButtonType(int32_t originButtonType)
 {
     switch (originButtonType) {
         case ORIGIN_MOUSE_BUTTON_LEFT:
-            return static_cast<int32_t>(UI_MOUSE_EVENT_BUTTON_LEFT);
+            return static_cast<int32_t>(KEELS_UI_MOUSE_EVENT_BUTTON_LEFT);
         case ORIGIN_MOUSE_BUTTON_RIGHT:
-            return static_cast<int32_t>(UI_MOUSE_EVENT_BUTTON_RIGHT);
+            return static_cast<int32_t>(KEELS_UI_MOUSE_EVENT_BUTTON_RIGHT);
         case ORIGIN_MOUSE_BUTTON_MIDDLE:
-            return static_cast<int32_t>(UI_MOUSE_EVENT_BUTTON_MIDDLE);
+            return static_cast<int32_t>(KEELS_UI_MOUSE_EVENT_BUTTON_MIDDLE);
         case ORIGIN_MOUSE_BUTTON_BACK:
-            return static_cast<int32_t>(UI_MOUSE_EVENT_BUTTON_BACK);
+            return static_cast<int32_t>(KEELS_UI_MOUSE_EVENT_BUTTON_BACK);
         case ORIGIN_MOUSE_BUTTON_FORWARD:
-            return static_cast<int32_t>(UI_MOUSE_EVENT_BUTTON_FORWARD);
+            return static_cast<int32_t>(KEELS_UI_MOUSE_EVENT_BUTTON_FORWARD);
         default:
             break;
     }
-    return static_cast<int32_t>(UI_MOUSE_EVENT_BUTTON_NONE);
+    return static_cast<int32_t>(KEELS_UI_MOUSE_EVENT_BUTTON_NONE);
 }
 
 bool ConvertEvent(ArkUINodeEvent* origin, ArkUI_CompatibleNodeEvent* event)
@@ -703,8 +703,8 @@ bool ConvertEvent(ArkUINodeEvent* origin, ArkUI_CompatibleNodeEvent* event)
         case COMPONENT_ASYNC_EVENT: {
             ArkUIEventSubKind subKind = static_cast<ArkUIEventSubKind>(origin->componentAsyncEvent.subKind);
             event->kind = ConvertToNodeEventType(subKind);
-            if (memcpy_sp(event->componentEvent.data, MAX_COMPONENT_EVENT_ARG_NUM * sizeof(ArkUI_NumberValue),
-                    origin->componentAsyncEvent.data, MAX_COMPONENT_EVENT_ARG_NUM * sizeof(ArkUI_NumberValue)) != 0) {
+            if (memcpy_sp(event->componentEvent.data, KEELS_MAX_COMPONENT_EVENT_ARG_NUM * sizeof(Keels_ArkUI_NumberValue),
+                    origin->componentAsyncEvent.data, KEELS_MAX_COMPONENT_EVENT_ARG_NUM * sizeof(Keels_ArkUI_NumberValue)) != 0) {
                 TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "fail to convert origin event data");
                 return false;
             }
@@ -736,8 +736,8 @@ bool ConvertEventResult(ArkUI_CompatibleNodeEvent* event, ArkUINodeEvent* origin
         return true;
     }
     if (!IsStringEvent(event->kind)) {
-        if (memcpy_sp(origin->componentAsyncEvent.data, MAX_COMPONENT_EVENT_ARG_NUM * sizeof(ArkUI_NumberValue),
-                event->componentEvent.data, MAX_COMPONENT_EVENT_ARG_NUM * sizeof(ArkUI_NumberValue)) != 0) {
+        if (memcpy_sp(origin->componentAsyncEvent.data, KEELS_MAX_COMPONENT_EVENT_ARG_NUM * sizeof(Keels_ArkUI_NumberValue),
+                event->componentEvent.data, KEELS_MAX_COMPONENT_EVENT_ARG_NUM * sizeof(Keels_ArkUI_NumberValue)) != 0) {
             TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "fail to convert event result data");
             return false;
         }
@@ -751,15 +751,15 @@ bool ConvertEventResult(ArkUI_CompatibleNodeEvent* event, ArkUINodeEvent* origin
 extern "C" {
 #endif
 
-ArkUI_NodeEventType OH_ArkUI_NodeEvent_GetEventType(ArkUI_NodeEvent* event)
+Keels_ArkUI_NodeEventType Keels_ArkUI_NodeEvent_GetEventType(Keels_ArkUI_NodeEvent* event)
 {
     if (!event || event->kind < 0) {
-        return ArkUI_NodeEventType::NODE_TOUCH_EVENT;
+        return Keels_ArkUI_NodeEventType::KEELS_NODE_TOUCH_EVENT;
     }
-    return static_cast<ArkUI_NodeEventType>(event->kind);
+    return static_cast<Keels_ArkUI_NodeEventType>(event->kind);
 }
 
-int32_t OH_ArkUI_NodeEvent_GetTargetId(ArkUI_NodeEvent* event)
+int32_t Keels_ArkUI_NodeEvent_GetTargetId(Keels_ArkUI_NodeEvent* event)
 {
     if (!event) {
         return -1;
@@ -767,23 +767,23 @@ int32_t OH_ArkUI_NodeEvent_GetTargetId(ArkUI_NodeEvent* event)
     return event->eventId;
 }
 
-ArkUI_NodeHandle OH_ArkUI_NodeEvent_GetNodeHandle(ArkUI_NodeEvent* event)
+Keels_ArkUI_NodeHandle Keels_ArkUI_NodeEvent_GetNodeHandle(Keels_ArkUI_NodeEvent* event)
 {
     if (!event) {
         return nullptr;
     }
-    return reinterpret_cast<ArkUI_NodeHandle>(event->node);
+    return reinterpret_cast<Keels_ArkUI_NodeHandle>(event->node);
 }
 
-ArkUI_UIInputEvent* OH_ArkUI_NodeEvent_GetInputEvent(ArkUI_NodeEvent* event)
+Keels_ArkUI_UIInputEvent* Keels_ArkUI_NodeEvent_GetInputEvent(Keels_ArkUI_NodeEvent* event)
 {
     if (!event || event->category != static_cast<int32_t>(NODE_EVENT_CATEGORY_INPUT_EVENT)) {
         return nullptr;
     }
-    return reinterpret_cast<ArkUI_UIInputEvent*>(event->origin);
+    return reinterpret_cast<Keels_ArkUI_UIInputEvent*>(event->origin);
 }
 
-ArkUI_NodeComponentEvent* OH_ArkUI_NodeEvent_GetNodeComponentEvent(ArkUI_NodeEvent* event)
+Keels_ArkUI_NodeComponentEvent* Keels_ArkUI_NodeEvent_GetNodeComponentEvent(Keels_ArkUI_NodeEvent* event)
 {
     if (!event || event->category != static_cast<int32_t>(NODE_EVENT_CATEGORY_COMPONENT_EVENT)) {
         return nullptr;
@@ -792,11 +792,11 @@ ArkUI_NodeComponentEvent* OH_ArkUI_NodeEvent_GetNodeComponentEvent(ArkUI_NodeEve
     if (!originNodeEvent) {
         return nullptr;
     }
-    return const_cast<ArkUI_NodeComponentEvent*>(
-        reinterpret_cast<const ArkUI_NodeComponentEvent*>(&(originNodeEvent->componentAsyncEvent)));
+    return const_cast<Keels_ArkUI_NodeComponentEvent*>(
+        reinterpret_cast<const Keels_ArkUI_NodeComponentEvent*>(&(originNodeEvent->componentAsyncEvent)));
 }
 
-ArkUI_StringAsyncEvent* OH_ArkUI_NodeEvent_GetStringAsyncEvent(ArkUI_NodeEvent* event)
+Keels_ArkUI_StringAsyncEvent* Keels_ArkUI_NodeEvent_GetStringAsyncEvent(Keels_ArkUI_NodeEvent* event)
 {
     if (!event || event->category != static_cast<int32_t>(NODE_EVENT_CATEGORY_STRING_ASYNC_EVENT)) {
         return nullptr;
@@ -805,11 +805,11 @@ ArkUI_StringAsyncEvent* OH_ArkUI_NodeEvent_GetStringAsyncEvent(ArkUI_NodeEvent* 
     if (!originNodeEvent) {
         return nullptr;
     }
-    return const_cast<ArkUI_StringAsyncEvent*>(
-        reinterpret_cast<const ArkUI_StringAsyncEvent*>(&(originNodeEvent->textInputEvent)));
+    return const_cast<Keels_ArkUI_StringAsyncEvent*>(
+        reinterpret_cast<const Keels_ArkUI_StringAsyncEvent*>(&(originNodeEvent->textInputEvent)));
 }
 
-void* OH_ArkUI_NodeEvent_GetUserData(ArkUI_NodeEvent* event)
+void* Keels_ArkUI_NodeEvent_GetUserData(Keels_ArkUI_NodeEvent* event)
 {
     if (!event) {
         return nullptr;
@@ -817,7 +817,7 @@ void* OH_ArkUI_NodeEvent_GetUserData(ArkUI_NodeEvent* event)
     return event->userData;
 }
 
-int32_t OH_ArkUI_NodeEvent_GetNumberValue(ArkUI_NodeEvent* event, int32_t index, ArkUI_NumberValue* value)
+int32_t Keels_ArkUI_NodeEvent_GetNumberValue(Keels_ArkUI_NodeEvent* event, int32_t index, Keels_ArkUI_NumberValue* value)
 {
     if (!event || event->category != static_cast<int32_t>(NODE_EVENT_CATEGORY_MIXED_EVENT)) {
         return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
@@ -838,7 +838,7 @@ int32_t OH_ArkUI_NodeEvent_GetNumberValue(ArkUI_NodeEvent* event, int32_t index,
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeEvent_GetStringValue(ArkUI_NodeEvent* event, int32_t index, char** string, int32_t* stringSize)
+int32_t Keels_ArkUI_NodeEvent_GetStringValue(Keels_ArkUI_NodeEvent* event, int32_t index, char** string, int32_t* stringSize)
 {
     if (!event || event->category != static_cast<int32_t>(NODE_EVENT_CATEGORY_MIXED_EVENT)) {
         return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
@@ -873,7 +873,7 @@ int32_t OH_ArkUI_NodeEvent_GetStringValue(ArkUI_NodeEvent* event, int32_t index,
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeEvent_SetReturnNumberValue(ArkUI_NodeEvent* event, ArkUI_NumberValue* value, int32_t size)
+int32_t Keels_ArkUI_NodeEvent_SetReturnNumberValue(Keels_ArkUI_NodeEvent* event, Keels_ArkUI_NumberValue* value, int32_t size)
 {
     if (!event || event->category != static_cast<int32_t>(NODE_EVENT_CATEGORY_MIXED_EVENT)) {
         return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_NODE_EVENT_PARAM_INVALID;
@@ -889,7 +889,7 @@ int32_t OH_ArkUI_NodeEvent_SetReturnNumberValue(ArkUI_NodeEvent* event, ArkUI_Nu
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_DragEvent* OH_ArkUI_NodeEvent_GetDragEvent(ArkUI_NodeEvent* nodeEvent)
+Keels_ArkUI_DragEvent* Keels_ArkUI_NodeEvent_GetDragEvent(Keels_ArkUI_NodeEvent* nodeEvent)
 {
     if (!nodeEvent || nodeEvent->category != static_cast<int32_t>(NODE_EVENT_CATEGORY_COMPONENT_EVENT)) {
         return nullptr;
@@ -898,7 +898,7 @@ ArkUI_DragEvent* OH_ArkUI_NodeEvent_GetDragEvent(ArkUI_NodeEvent* nodeEvent)
     if (!originNodeEvent) {
         return nullptr;
     }
-    return const_cast<ArkUI_DragEvent*>(reinterpret_cast<const ArkUI_DragEvent*>(&(originNodeEvent->dragEvent)));
+    return const_cast<Keels_ArkUI_DragEvent*>(reinterpret_cast<const Keels_ArkUI_DragEvent*>(&(originNodeEvent->dragEvent)));
 }
 
 #ifdef __cplusplus

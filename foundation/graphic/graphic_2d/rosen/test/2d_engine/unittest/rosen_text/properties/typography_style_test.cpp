@@ -35,14 +35,14 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
-class OH_Drawing_TypographyStyleTest : public testing::Test {};
+class Keels_Drawing_TypographyStyleTest : public testing::Test {};
 
 /*
- * @tc.name: OH_Drawing_TypographyStyleTest001
+ * @tc.name: Keels_Drawing_TypographyStyleTest001
  * @tc.desc: test for creating TypographyStyle
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyStyleTest, OH_Drawing_TypographyStyleTest001, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyStyleTest, Keels_Drawing_TypographyStyleTest001, TestSize.Level1)
 {
     TypographyStyle typoStyle;
     TextStyle textstyle = typoStyle.GetTextStyle();
@@ -64,11 +64,11 @@ HWTEST_F(OH_Drawing_TypographyStyleTest, OH_Drawing_TypographyStyleTest001, Test
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyStyleTest002
+ * @tc.name: Keels_Drawing_TypographyStyleTest002
  * @tc.desc: test for TypographyStyle EffectiveAlign
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyStyleTest, OH_Drawing_TypographyStyleTest002, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyStyleTest, Keels_Drawing_TypographyStyleTest002, TestSize.Level1)
 {
     TypographyStyle typoStyle;
 #ifndef USE_GRAPHIC_TEXT_GINE

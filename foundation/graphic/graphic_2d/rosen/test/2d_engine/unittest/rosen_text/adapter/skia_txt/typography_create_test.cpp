@@ -23,14 +23,14 @@ using namespace testing::ext;
 
 namespace OHOS {
 namespace Rosen {
-class OH_Drawing_TypographyCreateTest : public testing::Test {};
+class Keels_Drawing_TypographyCreateTest : public testing::Test {};
 
 /*
- * @tc.name: OH_Drawing_TypographyCreateTest001
+ * @tc.name: Keels_Drawing_TypographyCreateTest001
  * @tc.desc: test for constuctor of TypographyCreate
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyCreateTest, OH_Drawing_TypographyCreateTest001, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyCreateTest, Keels_Drawing_TypographyCreateTest001, TestSize.Level1)
 {
     OHOS::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
@@ -39,11 +39,11 @@ HWTEST_F(OH_Drawing_TypographyCreateTest, OH_Drawing_TypographyCreateTest001, Te
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyCreateTest002
+ * @tc.name: Keels_Drawing_TypographyCreateTest002
  * @tc.desc: test for constuctor of TypographyCreate
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyCreateTest, OH_Drawing_TypographyCreateTest002, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyCreateTest, Keels_Drawing_TypographyCreateTest002, TestSize.Level1)
 {
     OHOS::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();

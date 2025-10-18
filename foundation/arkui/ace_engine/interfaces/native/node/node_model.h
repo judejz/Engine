@@ -31,12 +31,12 @@
 extern "C" {
 #endif
 
-struct ArkUI_Node {
+struct Keels_ArkUI_Node {
     int32_t type;
     ArkUINodeHandle uiNodeHandle = nullptr;
     void* extraData = nullptr;
     void* extraCustomData = nullptr;
-    ArkUI_LengthMetricUnit lengthMetricUnit = ARKUI_LENGTH_METRIC_UNIT_DEFAULT;
+    Keels_ArkUI_LengthMetricUnit lengthMetricUnit = KEELS_ARKUI_LENGTH_METRIC_UNIT_DEFAULT;
     void* eventListeners = nullptr;
     void* barrierOption = nullptr;
     void* guidelineOption = nullptr;
@@ -48,51 +48,51 @@ struct ArkUI_Node {
     void* altDrawableDescriptor = nullptr;
     void* drawableDescriptor = nullptr;
     void* imageFrameInfos = nullptr;
-    ArkUI_AttributeItem* areaChangeRadio = nullptr;
+    Keels_ArkUI_AttributeItem* areaChangeRadio = nullptr;
     void* transitionOption = nullptr;
 };
 
-struct ArkUI_Context {
+struct Keels_ArkUI_Context {
     int32_t id;
 };
 
 constexpr int BASIC_COMPONENT_NUM = 20;
 struct ArkUI_GuidelineStyle {
     std::string id;
-    ArkUI_Axis direction;
+    Keels_ArkUI_Axis direction;
     float start;
     bool hasStart;
     float end;
     bool hasEnd;
 };
 
-struct ArkUI_GuidelineOption {
+struct Keels_ArkUI_GuidelineOption {
     std::vector<ArkUI_GuidelineStyle> styles;
 };
 
 struct ArkUI_BarrierStyle {
     std::string id;
-    ArkUI_BarrierDirection direction;
+    Keels_ArkUI_BarrierDirection direction;
     std::vector<std::string> referencedId;
 };
 
-struct ArkUI_BarrierOption {
+struct Keels_ArkUI_BarrierOption {
     std::vector<ArkUI_BarrierStyle> styles;
 };
 
 struct ArkUI_HorizontalAlignRule {
     bool hasValue;
     std::string anchor;
-    ArkUI_HorizontalAlignment align;
+    Keels_ArkUI_HorizontalAlignment align;
 };
 
 struct ArkUI_VerticalAlignRule {
     bool hasValue;
     std::string anchor;
-    ArkUI_VerticalAlignment align;
+    Keels_ArkUI_VerticalAlignment align;
 };
 
-struct ArkUI_AlignmentRuleOption {
+struct Keels_ArkUI_AlignmentRuleOption {
     ArkUI_HorizontalAlignRule left;
     ArkUI_HorizontalAlignRule middle;
     ArkUI_HorizontalAlignRule right;
@@ -110,49 +110,49 @@ struct ArkUIFullNodeAPI;
 
 namespace OHOS::Ace::NodeModel {
 
-inline bool UsePXUnit(ArkUI_NodeHandle nodePtr)
+inline bool UsePXUnit(Keels_ArkUI_NodeHandle nodePtr)
 {
-    return nodePtr && (nodePtr->lengthMetricUnit == ARKUI_LENGTH_METRIC_UNIT_PX);
+    return nodePtr && (nodePtr->lengthMetricUnit == KEELS_ARKUI_LENGTH_METRIC_UNIT_PX);
 }
 
 bool InitialFullImpl();
 ArkUIFullNodeAPI* GetFullImpl();
-ArkUI_NodeHandle CreateNode(ArkUI_NodeType type);
-void DisposeNode(ArkUI_NodeHandle nativePtr);
-bool IsValidArkUINode(ArkUI_NodeHandle nodePtr);
+Keels_ArkUI_NodeHandle CreateNode(KEELS_ArkUI_NodeType type);
+void DisposeNode(Keels_ArkUI_NodeHandle nativePtr);
+bool IsValidArkUINode(Keels_ArkUI_NodeHandle nodePtr);
 
-int32_t AddChild(ArkUI_NodeHandle parentNode, ArkUI_NodeHandle childNode);
-int32_t RemoveChild(ArkUI_NodeHandle parentNode, ArkUI_NodeHandle childNode);
-int32_t InsertChildAfter(ArkUI_NodeHandle parentNode, ArkUI_NodeHandle childNode, ArkUI_NodeHandle siblingNode);
-int32_t InsertChildBefore(ArkUI_NodeHandle parentNode, ArkUI_NodeHandle childNode, ArkUI_NodeHandle siblingNode);
-int32_t InsertChildAt(ArkUI_NodeHandle parentNode, ArkUI_NodeHandle childNode, int32_t position);
+int32_t AddChild(Keels_ArkUI_NodeHandle parentNode, Keels_ArkUI_NodeHandle childNode);
+int32_t RemoveChild(Keels_ArkUI_NodeHandle parentNode, Keels_ArkUI_NodeHandle childNode);
+int32_t InsertChildAfter(Keels_ArkUI_NodeHandle parentNode, Keels_ArkUI_NodeHandle childNode, Keels_ArkUI_NodeHandle siblingNode);
+int32_t InsertChildBefore(Keels_ArkUI_NodeHandle parentNode, Keels_ArkUI_NodeHandle childNode, Keels_ArkUI_NodeHandle siblingNode);
+int32_t InsertChildAt(Keels_ArkUI_NodeHandle parentNode, Keels_ArkUI_NodeHandle childNode, int32_t position);
 
 // deprecated.
-[[deprecated]] void SetAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute, const char* value);
+[[deprecated]] void SetAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute, const char* value);
 
-int32_t SetAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute, const ArkUI_AttributeItem* value);
-const ArkUI_AttributeItem* GetAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute);
-int32_t ResetAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute);
+int32_t SetAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute, const Keels_ArkUI_AttributeItem* value);
+const Keels_ArkUI_AttributeItem* GetAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute);
+int32_t ResetAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute);
 
-int32_t RegisterNodeEvent(ArkUI_NodeHandle nodePtr, ArkUI_NodeEventType eventType, int32_t targetId);
-int32_t RegisterNodeEvent(ArkUI_NodeHandle nodePtr, ArkUI_NodeEventType eventType, int32_t targetId, void* userData);
-void UnregisterNodeEvent(ArkUI_NodeHandle nodePtr, ArkUI_NodeEventType eventType);
-void RegisterOnEvent(void (*eventReceiver)(ArkUI_NodeEvent* event));
+int32_t RegisterNodeEvent(Keels_ArkUI_NodeHandle nodePtr, Keels_ArkUI_NodeEventType eventType, int32_t targetId);
+int32_t RegisterNodeEvent(Keels_ArkUI_NodeHandle nodePtr, Keels_ArkUI_NodeEventType eventType, int32_t targetId, void* userData);
+void UnregisterNodeEvent(Keels_ArkUI_NodeHandle nodePtr, Keels_ArkUI_NodeEventType eventType);
+void RegisterOnEvent(void (*eventReceiver)(Keels_ArkUI_NodeEvent* event));
 void RegisterOnEvent(void (*eventReceiver)(ArkUI_CompatibleNodeEvent* event));
 void UnregisterOnEvent();
-int32_t CheckEvent(ArkUI_NodeEvent* event);
+int32_t CheckEvent(Keels_ArkUI_NodeEvent* event);
 void HandleInnerNodeEvent(ArkUINodeEvent* innerEvent);
 int32_t GetNativeNodeEventType(ArkUINodeEvent* innerEvent);
-void HandleNodeEvent(ArkUI_NodeEvent* event);
-void TriggerNodeEvent(ArkUI_NodeEvent* event, std::set<void (*)(ArkUI_NodeEvent*)>* eventListenersSet);
-void ApplyModifierFinish(ArkUI_NodeHandle nodePtr);
-void MarkDirty(ArkUI_NodeHandle nodePtr, ArkUI_NodeDirtyFlag dirtyFlag);
+void HandleNodeEvent(Keels_ArkUI_NodeEvent* event);
+void TriggerNodeEvent(Keels_ArkUI_NodeEvent* event, std::set<void (*)(Keels_ArkUI_NodeEvent*)>* eventListenersSet);
+void ApplyModifierFinish(Keels_ArkUI_NodeHandle nodePtr);
+void MarkDirty(Keels_ArkUI_NodeHandle nodePtr, Keels_ArkUI_NodeDirtyFlag dirtyFlag);
 
-int32_t SetUserData(ArkUI_NodeHandle node, void* userData);
-void* GetUserData(ArkUI_NodeHandle node);
-int32_t SetLengthMetricUnit(ArkUI_NodeHandle nodePtr, ArkUI_LengthMetricUnit unit);
-int32_t AddNodeEventReceiver(ArkUI_NodeHandle node, void (*eventReceiver)(ArkUI_NodeEvent* event));
-int32_t RemoveNodeEventReceiver(ArkUI_NodeHandle node, void (*eventReceiver)(ArkUI_NodeEvent* event));
+int32_t SetUserData(Keels_ArkUI_NodeHandle node, void* userData);
+void* GetUserData(Keels_ArkUI_NodeHandle node);
+int32_t SetLengthMetricUnit(Keels_ArkUI_NodeHandle nodePtr, Keels_ArkUI_LengthMetricUnit unit);
+int32_t AddNodeEventReceiver(Keels_ArkUI_NodeHandle node, void (*eventReceiver)(Keels_ArkUI_NodeEvent* event));
+int32_t RemoveNodeEventReceiver(Keels_ArkUI_NodeHandle node, void (*eventReceiver)(Keels_ArkUI_NodeEvent* event));
 void* GetParseJsMedia();
 };     // namespace OHOS::Ace::NodeModel
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_MODEL_H

@@ -50,10 +50,10 @@ void NativeDrawingBitmapTest(const uint8_t* data, size_t size)
 
     uint32_t width = static_cast<uint32_t>(data[0]);
     uint32_t height = static_cast<uint32_t>(data[1]);
-    OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat bitmapFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL };
-    OH_Drawing_BitmapBuild(bitmap, width, height, &bitmapFormat);
-    OH_Drawing_BitmapDestroy(bitmap);
+    Keels_Drawing_Bitmap* bitmap = Keels_Drawing_BitmapCreate();
+    Keels_Drawing_BitmapFormat bitmapFormat { KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_UNPREMUL };
+    Keels_Drawing_BitmapBuild(bitmap, width, height, &bitmapFormat);
+    Keels_Drawing_BitmapDestroy(bitmap);
 }
 
 void NativeDrawingBrushTest(const uint8_t* data, size_t size)
@@ -66,12 +66,12 @@ void NativeDrawingBrushTest(const uint8_t* data, size_t size)
     uint32_t gree = static_cast<uint32_t>(data[1]);
     uint32_t blue = static_cast<uint32_t>(data[0]);
     uint32_t alpha = static_cast<uint32_t>(data[1]);
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_BrushSetAntiAlias(brush, false);
-    OH_Drawing_BrushIsAntiAlias(brush);
-    OH_Drawing_BrushSetColor(brush, OH_Drawing_ColorSetArgb(alpha, red, gree, blue));
-    OH_Drawing_BrushGetColor(brush);
-    OH_Drawing_BrushDestroy(brush);
+    Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
+    Keels_Drawing_BrushSetAntiAlias(brush, false);
+    Keels_Drawing_BrushIsAntiAlias(brush);
+    Keels_Drawing_BrushSetColor(brush, Keels_Drawing_ColorSetArgb(alpha, red, gree, blue));
+    Keels_Drawing_BrushGetColor(brush);
+    Keels_Drawing_BrushDestroy(brush);
 }
 
 void NativeDrawingCanvasBitmapTest(const uint8_t* data, size_t size)
@@ -84,11 +84,11 @@ void NativeDrawingCanvasBitmapTest(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_Canvas* canvas = OH_Drawing_CanvasCreate();
-    OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_CanvasBind(canvas, bitmap);
-    OH_Drawing_CanvasDestroy(canvas);
-    OH_Drawing_BitmapDestroy(bitmap);
+    Keels_Drawing_Canvas* canvas = Keels_Drawing_CanvasCreate();
+    Keels_Drawing_Bitmap* bitmap = Keels_Drawing_BitmapCreate();
+    Keels_Drawing_CanvasBind(canvas, bitmap);
+    Keels_Drawing_CanvasDestroy(canvas);
+    Keels_Drawing_BitmapDestroy(bitmap);
 }
 
 void NativeDrawingCanvasPenTest(const uint8_t* data, size_t size)
@@ -101,12 +101,12 @@ void NativeDrawingCanvasPenTest(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_Canvas* canvas = OH_Drawing_CanvasCreate();
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_CanvasAttachPen(canvas, pen);
-    OH_Drawing_CanvasDetachPen(canvas);
-    OH_Drawing_CanvasDestroy(canvas);
-    OH_Drawing_PenDestroy(pen);
+    Keels_Drawing_Canvas* canvas = Keels_Drawing_CanvasCreate();
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_CanvasAttachPen(canvas, pen);
+    Keels_Drawing_CanvasDetachPen(canvas);
+    Keels_Drawing_CanvasDestroy(canvas);
+    Keels_Drawing_PenDestroy(pen);
 }
 
 void NativeDrawingCanvasBrushTest(const uint8_t* data, size_t size)
@@ -119,12 +119,12 @@ void NativeDrawingCanvasBrushTest(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_Canvas* canvas = OH_Drawing_CanvasCreate();
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_CanvasAttachBrush(canvas, brush);
-    OH_Drawing_CanvasDetachBrush(canvas);
-    OH_Drawing_CanvasDestroy(canvas);
-    OH_Drawing_BrushDestroy(brush);
+    Keels_Drawing_Canvas* canvas = Keels_Drawing_CanvasCreate();
+    Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
+    Keels_Drawing_CanvasAttachBrush(canvas, brush);
+    Keels_Drawing_CanvasDetachBrush(canvas);
+    Keels_Drawing_CanvasDestroy(canvas);
+    Keels_Drawing_BrushDestroy(brush);
 }
 
 void NativeDrawingCanvasDrawLineTest(const uint8_t* data, size_t size)
@@ -137,9 +137,9 @@ void NativeDrawingCanvasDrawLineTest(const uint8_t* data, size_t size)
     float y1 = static_cast<float>(data[1]);
     float x2 = static_cast<float>(data[1]);
     float y2 = static_cast<float>(data[0]);
-    OH_Drawing_Canvas* canvas = OH_Drawing_CanvasCreate();
-    OH_Drawing_CanvasDrawLine(canvas, x1, y1, x2, y2);
-    OH_Drawing_CanvasDestroy(canvas);
+    Keels_Drawing_Canvas* canvas = Keels_Drawing_CanvasCreate();
+    Keels_Drawing_CanvasDrawLine(canvas, x1, y1, x2, y2);
+    Keels_Drawing_CanvasDestroy(canvas);
 }
 
 void NativeDrawingCanvasDrawPathTest(const uint8_t* data, size_t size)
@@ -152,13 +152,13 @@ void NativeDrawingCanvasDrawPathTest(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_Canvas* canvas = OH_Drawing_CanvasCreate();
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_CanvasDrawPath(canvas, path);
-    OH_Drawing_CanvasSave(canvas);
-    OH_Drawing_CanvasRestore(canvas);
-    OH_Drawing_CanvasDestroy(canvas);
-    OH_Drawing_PathDestroy(path);
+    Keels_Drawing_Canvas* canvas = Keels_Drawing_CanvasCreate();
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_CanvasDrawPath(canvas, path);
+    Keels_Drawing_CanvasSave(canvas);
+    Keels_Drawing_CanvasRestore(canvas);
+    Keels_Drawing_CanvasDestroy(canvas);
+    Keels_Drawing_PathDestroy(path);
 }
 
 void NativeDrawingCanvasClearTest(const uint8_t* data, size_t size)
@@ -172,9 +172,9 @@ void NativeDrawingCanvasClearTest(const uint8_t* data, size_t size)
     g_pos = 0;
 
     uint32_t color = GetObject<uint32_t>();
-    OH_Drawing_Canvas* canvas = OH_Drawing_CanvasCreate();
-    OH_Drawing_CanvasClear(canvas, color);
-    OH_Drawing_CanvasDestroy(canvas);
+    Keels_Drawing_Canvas* canvas = Keels_Drawing_CanvasCreate();
+    Keels_Drawing_CanvasClear(canvas, color);
+    Keels_Drawing_CanvasDestroy(canvas);
 }
 
 void NativeDrawingColorTest(const uint8_t* data, size_t size)
@@ -188,12 +188,12 @@ void NativeDrawingColorTest(const uint8_t* data, size_t size)
     g_pos = 0;
 
     uint32_t color = GetObject<uint32_t>();
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_BrushSetAntiAlias(brush, false);
-    OH_Drawing_BrushIsAntiAlias(brush);
-    OH_Drawing_BrushSetColor(brush, color);
-    OH_Drawing_BrushGetColor(brush);
-    OH_Drawing_BrushDestroy(brush);
+    Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
+    Keels_Drawing_BrushSetAntiAlias(brush, false);
+    Keels_Drawing_BrushIsAntiAlias(brush);
+    Keels_Drawing_BrushSetColor(brush, color);
+    Keels_Drawing_BrushGetColor(brush);
+    Keels_Drawing_BrushDestroy(brush);
 }
 
 void OHDrawingFontCollectionTest(const uint8_t* data, size_t size)
@@ -206,8 +206,8 @@ void OHDrawingFontCollectionTest(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_FontCollection* fontCollection = OH_Drawing_CreateFontCollection();
-    OH_Drawing_DestroyFontCollection(fontCollection);
+    Keels_Drawing_FontCollection* fontCollection = Keels_Drawing_CreateFontCollection();
+    Keels_Drawing_DestroyFontCollection(fontCollection);
 }
 
 void NativeDrawingPathMoveToTest(const uint8_t* data, size_t size)
@@ -218,9 +218,9 @@ void NativeDrawingPathMoveToTest(const uint8_t* data, size_t size)
 
     float x = static_cast<float>(data[0]);
     float y = static_cast<float>(data[1]);
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_PathMoveTo(path, x, y);
-    OH_Drawing_PathDestroy(path);
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathMoveTo(path, x, y);
+    Keels_Drawing_PathDestroy(path);
 }
 
 void NativeDrawingPathLineToTest(const uint8_t* data, size_t size)
@@ -231,9 +231,9 @@ void NativeDrawingPathLineToTest(const uint8_t* data, size_t size)
 
     float x = static_cast<float>(data[0]);
     float y = static_cast<float>(data[1]);
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_PathLineTo(path, x, y);
-    OH_Drawing_PathDestroy(path);
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathLineTo(path, x, y);
+    Keels_Drawing_PathDestroy(path);
 }
 
 void NativeDrawingPathResetTest(const uint8_t* data, size_t size)
@@ -244,10 +244,10 @@ void NativeDrawingPathResetTest(const uint8_t* data, size_t size)
 
     float x = static_cast<float>(data[0]);
     float y = static_cast<float>(data[1]);
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_PathMoveTo(path, x, y);
-    OH_Drawing_PathReset(path);
-    OH_Drawing_PathDestroy(path);
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathMoveTo(path, x, y);
+    Keels_Drawing_PathReset(path);
+    Keels_Drawing_PathDestroy(path);
 }
 
 void NativeDrawingPathArcToTest(const uint8_t* data, size_t size)
@@ -262,9 +262,9 @@ void NativeDrawingPathArcToTest(const uint8_t* data, size_t size)
     float y2 = static_cast<float>(data[0]);
     float startDeg = static_cast<float>(data[0]);
     float sweepDeg = static_cast<float>(data[1]);
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_PathArcTo(path, x1, y1, x2, y2, startDeg, sweepDeg);
-    OH_Drawing_PathDestroy(path);
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathArcTo(path, x1, y1, x2, y2, startDeg, sweepDeg);
+    Keels_Drawing_PathDestroy(path);
 }
 
 void NativeDrawingPathQuadToTest(const uint8_t* data, size_t size)
@@ -277,9 +277,9 @@ void NativeDrawingPathQuadToTest(const uint8_t* data, size_t size)
     float ctrlY = static_cast<float>(data[1]);
     float endX = static_cast<float>(data[1]);
     float endY = static_cast<float>(data[0]);
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_PathQuadTo(path, ctrlX, ctrlY, endX, endY);
-    OH_Drawing_PathDestroy(path);
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathQuadTo(path, ctrlX, ctrlY, endX, endY);
+    Keels_Drawing_PathDestroy(path);
 }
 
 void NativeDrawingPathCubicToTest(const uint8_t* data, size_t size)
@@ -294,9 +294,9 @@ void NativeDrawingPathCubicToTest(const uint8_t* data, size_t size)
     float ctrlY2 = static_cast<float>(data[0]);
     float endX = static_cast<float>(data[0]);
     float endY = static_cast<float>(data[1]);
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_PathCubicTo(path, ctrlX1, ctrlY1, ctrlX2, ctrlY2, endX, endY);
-    OH_Drawing_PathDestroy(path);
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathCubicTo(path, ctrlX1, ctrlY1, ctrlX2, ctrlY2, endX, endY);
+    Keels_Drawing_PathDestroy(path);
 }
 
 void NativeDrawingPathCloseTest(const uint8_t* data, size_t size)
@@ -307,10 +307,10 @@ void NativeDrawingPathCloseTest(const uint8_t* data, size_t size)
 
     float x = static_cast<float>(data[0]);
     float y = static_cast<float>(data[1]);
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_PathLineTo(path, x, y);
-    OH_Drawing_PathClose(path);
-    OH_Drawing_PathDestroy(path);
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathLineTo(path, x, y);
+    Keels_Drawing_PathClose(path);
+    Keels_Drawing_PathDestroy(path);
 }
 
 void OHDrawingTypographyTest(const uint8_t* data, size_t size)
@@ -325,44 +325,44 @@ void OHDrawingTypographyTest(const uint8_t* data, size_t size)
     uint32_t gree = static_cast<float>(data[1]);
     uint32_t blue = static_cast<float>(data[0]);
     uint32_t alpha = static_cast<float>(data[1]);
-    OH_Drawing_TypographyStyle* typoStyle = OH_Drawing_CreateTypographyStyle();
-    OH_Drawing_TextStyle* txtStyle = OH_Drawing_CreateTextStyle();
-    OH_Drawing_TypographyCreate* handler =
-        OH_Drawing_CreateTypographyHandler(typoStyle, OH_Drawing_CreateFontCollection());
-    OH_Drawing_SetTextStyleColor(txtStyle, OH_Drawing_ColorSetArgb(alpha, red, gree, blue));
-    OH_Drawing_SetTextStyleFontSize(txtStyle, static_cast<float>(data[0]));
-    OH_Drawing_SetTextStyleFontWeight(txtStyle, FONT_WEIGHT_400);
-    OH_Drawing_SetTextStyleBaseLine(txtStyle, TEXT_BASELINE_ALPHABETIC);
+    Keels_Drawing_TypographyStyle* typoStyle = Keels_Drawing_CreateTypographyStyle();
+    Keels_Drawing_TextStyle* txtStyle = Keels_Drawing_CreateTextStyle();
+    Keels_Drawing_TypographyCreate* handler =
+        Keels_Drawing_CreateTypographyHandler(typoStyle, Keels_Drawing_CreateFontCollection());
+    Keels_Drawing_SetTextStyleColor(txtStyle, Keels_Drawing_ColorSetArgb(alpha, red, gree, blue));
+    Keels_Drawing_SetTextStyleFontSize(txtStyle, static_cast<float>(data[0]));
+    Keels_Drawing_SetTextStyleFontWeight(txtStyle, KEELS_FONT_WEIGHT_400);
+    Keels_Drawing_SetTextStyleBaseLine(txtStyle, KEELS_TEXT_BASELINE_ALPHABETIC);
     const char* fontFamilies[] = { "Roboto" };
-    OH_Drawing_SetTextStyleFontFamilies(txtStyle, 1, fontFamilies);
-    OH_Drawing_TypographyHandlerPushTextStyle(handler, txtStyle);
-    OH_Drawing_TypographyHandlerAddText(handler, "OpenHarmony\n");
-    OH_Drawing_TypographyHandlerPopTextStyle(handler);
-    OH_Drawing_Typography* typography = OH_Drawing_CreateTypography(handler);
-    OH_Drawing_TypographyLayout(typography, static_cast<float>(data[0]));
-    OH_Drawing_TypographyGetMaxWidth(typography);
+    Keels_Drawing_SetTextStyleFontFamilies(txtStyle, 1, fontFamilies);
+    Keels_Drawing_TypographyHandlerPushTextStyle(handler, txtStyle);
+    Keels_Drawing_TypographyHandlerAddText(handler, "OpenHarmony\n");
+    Keels_Drawing_TypographyHandlerPopTextStyle(handler);
+    Keels_Drawing_Typography* typography = Keels_Drawing_CreateTypography(handler);
+    Keels_Drawing_TypographyLayout(typography, static_cast<float>(data[0]));
+    Keels_Drawing_TypographyGetMaxWidth(typography);
     double position[2] = { 10.0, 15.0 }; // 2 mean array number, 10.0 mean first number and 15.0 mean second number
-    OH_Drawing_Bitmap* cBitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
-    OH_Drawing_BitmapBuild(cBitmap, width, height, &cFormat);
-    OH_Drawing_BitmapGetWidth(cBitmap);
-    OH_Drawing_BitmapGetHeight(cBitmap);
-    OH_Drawing_Canvas* cCanvas = OH_Drawing_CanvasCreate();
-    OH_Drawing_CanvasBind(cCanvas, cBitmap);
-    OH_Drawing_CanvasClear(cCanvas, OH_Drawing_ColorSetArgb(alpha, red, gree, blue));
-    OH_Drawing_TypographyGetHeight(typography);
-    OH_Drawing_TypographyGetLongestLine(typography);
-    OH_Drawing_TypographyGetMinIntrinsicWidth(typography);
-    OH_Drawing_TypographyGetMaxIntrinsicWidth(typography);
-    OH_Drawing_TypographyGetAlphabeticBaseline(typography);
-    OH_Drawing_TypographyGetIdeographicBaseline(typography);
-    OH_Drawing_TypographyPaint(typography, cCanvas, position[0], position[1]);
-    OH_Drawing_DestroyTypography(typography);
-    OH_Drawing_DestroyTypographyHandler(handler);
-    OH_Drawing_BitmapDestroy(cBitmap);
-    OH_Drawing_CanvasDestroy(cCanvas);
-    OH_Drawing_DestroyTypographyStyle(typoStyle);
-    OH_Drawing_DestroyTextStyle(txtStyle);
+    Keels_Drawing_Bitmap* cBitmap = Keels_Drawing_BitmapCreate();
+    Keels_Drawing_BitmapFormat cFormat { KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_OPAQUE };
+    Keels_Drawing_BitmapBuild(cBitmap, width, height, &cFormat);
+    Keels_Drawing_BitmapGetWidth(cBitmap);
+    Keels_Drawing_BitmapGetHeight(cBitmap);
+    Keels_Drawing_Canvas* cCanvas = Keels_Drawing_CanvasCreate();
+    Keels_Drawing_CanvasBind(cCanvas, cBitmap);
+    Keels_Drawing_CanvasClear(cCanvas, Keels_Drawing_ColorSetArgb(alpha, red, gree, blue));
+    Keels_Drawing_TypographyGetHeight(typography);
+    Keels_Drawing_TypographyGetLongestLine(typography);
+    Keels_Drawing_TypographyGetMinIntrinsicWidth(typography);
+    Keels_Drawing_TypographyGetMaxIntrinsicWidth(typography);
+    Keels_Drawing_TypographyGetAlphabeticBaseline(typography);
+    Keels_Drawing_TypographyGetIdeographicBaseline(typography);
+    Keels_Drawing_TypographyPaint(typography, cCanvas, position[0], position[1]);
+    Keels_Drawing_DestroyTypography(typography);
+    Keels_Drawing_DestroyTypographyHandler(handler);
+    Keels_Drawing_BitmapDestroy(cBitmap);
+    Keels_Drawing_CanvasDestroy(cCanvas);
+    Keels_Drawing_DestroyTypographyStyle(typoStyle);
+    Keels_Drawing_DestroyTextStyle(txtStyle);
 }
 
 void NativeDrawingPenTest(const uint8_t* data, size_t size)
@@ -377,20 +377,20 @@ void NativeDrawingPenTest(const uint8_t* data, size_t size)
     uint32_t alpha = static_cast<float>(data[0]);
     float width = static_cast<float>(data[1]);
     float miter = static_cast<float>(data[1]);
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetAntiAlias(pen, true);
-    OH_Drawing_PenIsAntiAlias(pen);
-    OH_Drawing_PenSetColor(pen, OH_Drawing_ColorSetArgb(alpha, red, gree, blue));
-    OH_Drawing_PenGetColor(pen);
-    OH_Drawing_PenSetWidth(pen, width);
-    OH_Drawing_PenGetWidth(pen);
-    OH_Drawing_PenSetMiterLimit(pen, miter);
-    OH_Drawing_PenGetMiterLimit(pen);
-    OH_Drawing_PenSetCap(pen, OH_Drawing_PenLineCapStyle::LINE_SQUARE_CAP);
-    OH_Drawing_PenGetCap(pen);
-    OH_Drawing_PenSetJoin(pen, OH_Drawing_PenLineJoinStyle::LINE_ROUND_JOIN);
-    OH_Drawing_PenGetJoin(pen);
-    OH_Drawing_PenDestroy(pen);
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_PenSetAntiAlias(pen, true);
+    Keels_Drawing_PenIsAntiAlias(pen);
+    Keels_Drawing_PenSetColor(pen, Keels_Drawing_ColorSetArgb(alpha, red, gree, blue));
+    Keels_Drawing_PenGetColor(pen);
+    Keels_Drawing_PenSetWidth(pen, width);
+    Keels_Drawing_PenGetWidth(pen);
+    Keels_Drawing_PenSetMiterLimit(pen, miter);
+    Keels_Drawing_PenGetMiterLimit(pen);
+    Keels_Drawing_PenSetCap(pen, Keels_Drawing_PenLineCapStyle::KEELS_LINE_SQUARE_CAP);
+    Keels_Drawing_PenGetCap(pen);
+    Keels_Drawing_PenSetJoin(pen, Keels_Drawing_PenLineJoinStyle::KEELS_LINE_ROUND_JOIN);
+    Keels_Drawing_PenGetJoin(pen);
+    Keels_Drawing_PenDestroy(pen);
 }
 
 void NativeDrawingShadowLayerTest(const uint8_t* data, size_t size)
@@ -405,14 +405,14 @@ void NativeDrawingShadowLayerTest(const uint8_t* data, size_t size)
     float x = GetObject<float>();
     float y = GetObject<float>();
     uint32_t color = GetObject<uint32_t>();
-    OH_Drawing_ShadowLayer* shadowLayer = OH_Drawing_ShadowLayerCreate(blurRadius, x, y, color);
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_BrushSetShadowLayer(brush, shadowLayer);
-    OH_Drawing_PenSetShadowLayer(pen, shadowLayer);
-    OH_Drawing_ShadowLayerDestroy(shadowLayer);
-    OH_Drawing_PenDestroy(pen);
-    OH_Drawing_BrushDestroy(brush);
+    Keels_Drawing_ShadowLayer* shadowLayer = Keels_Drawing_ShadowLayerCreate(blurRadius, x, y, color);
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
+    Keels_Drawing_BrushSetShadowLayer(brush, shadowLayer);
+    Keels_Drawing_PenSetShadowLayer(pen, shadowLayer);
+    Keels_Drawing_ShadowLayerDestroy(shadowLayer);
+    Keels_Drawing_PenDestroy(pen);
+    Keels_Drawing_BrushDestroy(brush);
 }
 } // namespace Drawing
 } // namespace Rosen

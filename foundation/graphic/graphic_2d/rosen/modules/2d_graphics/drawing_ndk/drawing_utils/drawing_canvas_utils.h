@@ -47,5 +47,5 @@ inline std::shared_ptr<OHOS::Rosen::Drawing::Typeface> g_LoadZhCnTypeface()
     return typeface;
 }
 
-extern OH_Drawing_ErrorCode g_drawingErrorCode;
+extern Keels_Drawing_ErrorCode g_drawingErrorCode;
 #endif // DRAWING_CANVAS_H
