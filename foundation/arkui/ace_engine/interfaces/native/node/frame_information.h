@@ -24,9 +24,9 @@
 extern "C" {
 #endif
 
-struct ArkUI_ImageAnimatorFrameInfo {
+struct Keels_ArkUI_ImageAnimatorFrameInfo {
     std::string src;
-    ArkUI_DrawableDescriptor* drawableDescriptor;
+    Keels_ArkUI_DrawableDescriptor* drawableDescriptor;
     std::optional<int32_t> width;
     std::optional<int32_t> height;
     std::optional<int32_t> top;

@@ -47,32 +47,32 @@ public:
 
     void SetFileName(std::string fileName);
     void SetTestCount(uint32_t testCount);
-    OH_Drawing_Bitmap* GetBitmap();
+    Keels_Drawing_Bitmap* GetBitmap();
     uint32_t GetTime();
     void Destroy();
 
-    void ClipCanvasToDrawSize(OH_Drawing_Canvas* canvas);
+    void ClipCanvasToDrawSize(Keels_Drawing_Canvas* canvas);
     void TestFunctionCpu(napi_env env);
-    void TestFunctionGpu(OH_Drawing_Canvas* canvas);
+    void TestFunctionGpu(Keels_Drawing_Canvas* canvas);
     void TestFunctionGpu(napi_env env);
     void TestPerformanceCpu(napi_env env);
-    void TestPerformanceGpu(OH_Drawing_Canvas* canvas);
+    void TestPerformanceGpu(Keels_Drawing_Canvas* canvas);
     void TestPerformanceGpu(napi_env env);
     void TestStabilityCpu();
     // CPU drawing function test, save drawing results to image (filename_)
-    virtual void OnTestFunction(OH_Drawing_Canvas* canvas) {};
+    virtual void OnTestFunction(Keels_Drawing_Canvas* canvas) {};
     // CPU drawing performance test, execute critical interface testCount_ times repeatedly
-    virtual void OnTestPerformance(OH_Drawing_Canvas* canvas) {};
+    virtual void OnTestPerformance(Keels_Drawing_Canvas* canvas) {};
     // CPU drawing stability test
-    virtual void OnTestStability(OH_Drawing_Canvas* canvas) {};
+    virtual void OnTestStability(Keels_Drawing_Canvas* canvas) {};
 
     enum {                   // 公共的pen，brush，filter等配置,在执行性能用例前设置
         DRAW_STYLE_NONE = 0, // 无配置
         DRAW_STYLE_COMPLEX,  // 保证性能测试稳定性: 绘制一个红色填充
     };
     int styleType_ = DRAW_STYLE_NONE;
-    void StyleSettings(OH_Drawing_Canvas* canvas, int32_t type);
-    void StyleSettingsDestroy(OH_Drawing_Canvas* canvas);
+    void StyleSettings(Keels_Drawing_Canvas* canvas, int32_t type);
+    void StyleSettingsDestroy(Keels_Drawing_Canvas* canvas);
 
     uint32_t GetBitmapWidth();
     uint32_t GetBitmapHeight();
@@ -84,7 +84,7 @@ protected:
     void BitmapCanvasToFile();
     void GpuCanvasToFile(napi_env env, bool saveFile = true);
     void Pixmap2RawFile(void* pixelmap, uint32_t pixelMapSize);
-    void Pixmap2ImageFile(OH_PixelmapNative* pixelMap);
+    void Pixmap2ImageFile(Keels_PixelmapNative* pixelMap);
 
     unsigned long long LogStart();
     void LogEnd(unsigned long long longstart);
@@ -92,12 +92,12 @@ protected:
     void* dstPixels_ = nullptr;
 
     // pixmap to file
-    OH_Drawing_Bitmap* bitmap_ = nullptr;
-    OH_Drawing_Canvas* bitmapCanvas_ = nullptr;
-    OH_Drawing_Canvas* gpuCanvas_ = nullptr;
-    OH_Drawing_GpuContext* gpuContext_ = nullptr;
-    OH_Drawing_Surface* surface_ = nullptr;
-    OH_Drawing_Image_Info imageInfo_;
+    Keels_Drawing_Bitmap* bitmap_ = nullptr;
+    Keels_Drawing_Canvas* bitmapCanvas_ = nullptr;
+    Keels_Drawing_Canvas* gpuCanvas_ = nullptr;
+    Keels_Drawing_GpuContext* gpuContext_ = nullptr;
+    Keels_Drawing_Surface* surface_ = nullptr;
+    Keels_Drawing_Image_Info imageInfo_;
 
     // bitmapcanvas cfg
     uint32_t bitmapWidth_ = DEFAULT_WIDTH;
@@ -111,13 +111,13 @@ protected:
     uint32_t testCount_ = DEFAULT_TESTCOUNT;
     uint32_t usedTime_ = 0;
 
-    OH_Drawing_Brush* styleBrush_ = nullptr;
-    OH_Drawing_Pen* stylePen_ = nullptr;
-    OH_Drawing_MaskFilter* styleMask_ = nullptr;
-    OH_Drawing_Filter* styleFilter_ = nullptr;
-    OH_Drawing_Point* styleCenter_ = nullptr;
-    OH_Drawing_ShaderEffect* styleEffect_ = nullptr;
-    OH_Drawing_PathEffect* stylePathEffect_ = nullptr;
+    Keels_Drawing_Brush* styleBrush_ = nullptr;
+    Keels_Drawing_Pen* stylePen_ = nullptr;
+    Keels_Drawing_MaskFilter* styleMask_ = nullptr;
+    Keels_Drawing_Filter* styleFilter_ = nullptr;
+    Keels_Drawing_Point* styleCenter_ = nullptr;
+    Keels_Drawing_ShaderEffect* styleEffect_ = nullptr;
+    Keels_Drawing_PathEffect* stylePathEffect_ = nullptr;
 };
 
 #endif // TEST_BASE_H

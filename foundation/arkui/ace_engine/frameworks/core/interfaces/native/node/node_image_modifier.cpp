@@ -19,7 +19,6 @@
 #include "base/utils/utils.h"
 #include "base/image/drawing_color_filter.h"
 #include "core/components/common/properties/alignment.h"
-// #include "core/components/image/image_component.h" // [TODO] support or remove
 #include "core/components/image/image_theme.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_abstract.h"
@@ -367,13 +366,13 @@ void ResetImageInterpolation(ArkUINodeHandle node)
 
 void SetColorFilter(ArkUINodeHandle node, const ArkUI_Float32* array, int length)
 {
-    // CHECK_NULL_VOID(array);
-    // if (length != COLOR_FILTER_MATRIX_SIZE) {
-    //     return;
-    // }
-    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    // CHECK_NULL_VOID(frameNode);
-    // ImageModelNG::SetColorFilterMatrix(frameNode, std::vector<float>(array, array + length));
+    CHECK_NULL_VOID(array);
+    if (length != MAX_COLOR_FILTER_SIZE) {
+        return;
+    }
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    CHECK_NULL_VOID(frameNode);
+    ImageModelNG::SetColorFilterMatrix(frameNode, std::vector<float>(array, array + length));
 }
 
 void GetColorFilter(ArkUINodeHandle node, ArkUIFilterColorType* colorFilter)

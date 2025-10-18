@@ -27,8 +27,8 @@
  * @version 1.0
  */
 
-#ifndef _NATIVE_INTERFACE_XCOMPONENT_KEY_EVENT_H_
-#define _NATIVE_INTERFACE_XCOMPONENT_KEY_EVENT_H_
+#ifndef _KEELS_INTERFACE_XCOMPONENT_KEY_EVENT_H_
+#define _KEELS_INTERFACE_XCOMPONENT_KEY_EVENT_H_
 
 #ifdef __cplusplus
 extern "C" {
@@ -388,4 +388,4 @@ typedef enum {
 #ifdef __cplusplus
 };
 #endif
-#endif // _NATIVE_INTERFACE_XCOMPONENT_KEY_EVENT_H_
+#endif // _KEELS_INTERFACE_XCOMPONENT_KEY_EVENT_H_

@@ -48,7 +48,7 @@ ArkUI_NativeNodeAPI_Compatible nodeImpl_compatible = {
     Keels::Ace::NodeModel::MarkDirty,
 };
 
-ArkUI_NativeNodeAPI_1 nodeImpl_1 = {
+Keels_ArkUI_NativeNodeAPI_1 nodeImpl_1 = {
     CURRENT_NATIVE_NODE_API_VERSION,
     Keels::Ace::NodeModel::CreateNode,
     Keels::Ace::NodeModel::DisposeNode,
@@ -92,7 +92,7 @@ ArkUI_NativeNodeAPI_1 nodeImpl_1 = {
     Keels::Ace::NodeModel::RemoveAllChildren,
 };
 
-ArkUI_NativeDialogAPI_1 dialogImpl_1 = {
+Keels_ArkUI_NativeDialogAPI_1 dialogImpl_1 = {
     Keels::Ace::DialogModel::Create,
     Keels::Ace::DialogModel::Dispose,
     Keels::Ace::DialogModel::SetContent,
@@ -114,7 +114,7 @@ ArkUI_NativeDialogAPI_1 dialogImpl_1 = {
 };
 
 constexpr int32_t CURRENT_NATIVE_GESTURE_API_VERSION = 1;
-ArkUI_NativeGestureAPI_1 gestureImpl_1 = {
+Keels_ArkUI_NativeGestureAPI_1 gestureImpl_1 = {
     CURRENT_NATIVE_GESTURE_API_VERSION,
     Keels::Ace::GestureModel::CreateTapGesture,
     Keels::Ace::GestureModel::CreateLongPressGesture,
@@ -135,7 +135,7 @@ ArkUI_NativeGestureAPI_1 gestureImpl_1 = {
     Keels::Ace::GestureModel::CreateTapGestureWithDistanceThreshold,
 };
 
-ArkUI_NativeAnimateAPI_1 animateImpl_1 = {
+Keels_ArkUI_NativeAnimateAPI_1 animateImpl_1 = {
     Keels::Ace::AnimateModel::AnimateTo,
     Keels::Ace::AnimateModel::KeyframeAnimateTo,
     Keels::Ace::AnimateModel::CreateAnimator,
@@ -148,7 +148,7 @@ ArkUI_NativeAnimateAPI_1 animateImpl_1 = {
 extern "C" {
 #endif
 
-void* OH_ArkUI_QueryModuleInterface(ArkUI_NativeAPIVariantKind type, int32_t version)
+void* OH_ArkUI_QueryModuleInterface(Keels_ArkUI_NativeAPIVariantKind type, int32_t version)
 {
     if (!Keels::Ace::NodeModel::InitialFullImpl()) {
         TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
@@ -156,7 +156,7 @@ void* OH_ArkUI_QueryModuleInterface(ArkUI_NativeAPIVariantKind type, int32_t ver
         return nullptr;
     }
     switch (type) {
-        case ARKUI_NATIVE_NODE: {
+        case KEELS_ARKUI_NATIVE_NODE: {
             switch (version) {
                 case 0:
                 case 1:
@@ -169,7 +169,7 @@ void* OH_ArkUI_QueryModuleInterface(ArkUI_NativeAPIVariantKind type, int32_t ver
             }
             break;
         }
-        case ARKUI_NATIVE_DIALOG: {
+        case KEELS_ARKUI_NATIVE_DIALOG: {
             switch (version) {
                 case 0:
                 case 1:
@@ -181,7 +181,7 @@ void* OH_ArkUI_QueryModuleInterface(ArkUI_NativeAPIVariantKind type, int32_t ver
                 }
             }
         }
-        case ARKUI_NATIVE_GESTURE: {
+        case KEELS_ARKUI_NATIVE_GESTURE: {
             switch (version) {
                 case 0:
                 case 1:
@@ -202,12 +202,12 @@ void* OH_ArkUI_QueryModuleInterface(ArkUI_NativeAPIVariantKind type, int32_t ver
     }
 }
 
-void* OH_ArkUI_GetNativeAPI(ArkUI_NativeAPIVariantKind type, int32_t version)
+void* OH_ArkUI_GetNativeAPI(Keels_ArkUI_NativeAPIVariantKind type, int32_t version)
 {
     return OH_ArkUI_QueryModuleInterface(type, version);
 }
 
-void* OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type, const char* structName)
+void* Keels_ArkUI_QueryModuleInterfaceByName(Keels_ArkUI_NativeAPIVariantKind type, const char* structName)
 {
     if (!Keels::Ace::NodeModel::InitialFullImpl()) {
         TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
@@ -215,23 +215,23 @@ void* OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type, const
         return nullptr;
     }
     switch (type) {
-        case ARKUI_NATIVE_NODE:
-            if (strcmp(structName, "ArkUI_NativeNodeAPI_1") == 0) {
+        case KEELS_ARKUI_NATIVE_NODE:
+            if (strcmp(structName, "Keels_ArkUI_NativeNodeAPI_1") == 0) {
                 return &nodeImpl_1;
             }
             break;
-        case ARKUI_NATIVE_DIALOG:
-            if (strcmp(structName, "ArkUI_NativeDialogAPI_1") == 0) {
+        case KEELS_ARKUI_NATIVE_DIALOG:
+            if (strcmp(structName, "Keels_ArkUI_NativeDialogAPI_1") == 0) {
                 return &dialogImpl_1;
             }
             break;
-        case ARKUI_NATIVE_GESTURE:
-            if (strcmp(structName, "ArkUI_NativeGestureAPI_1") == 0) {
+        case KEELS_ARKUI_NATIVE_GESTURE:
+            if (strcmp(structName, "Keels_ArkUI_NativeGestureAPI_1") == 0) {
                 return &gestureImpl_1;
             }
             break;
-        case ARKUI_NATIVE_ANIMATE:
-            if (strcmp(structName, "ArkUI_NativeAnimateAPI_1") == 0) {
+        case KEELS_ARKUI_NATIVE_ANIMATE:
+            if (strcmp(structName, "Keels_ArkUI_NativeAnimateAPI_1") == 0) {
                 return &animateImpl_1;
             }
             break;

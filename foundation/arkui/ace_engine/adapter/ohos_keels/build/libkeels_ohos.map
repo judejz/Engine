@@ -256,6 +256,9 @@
       Keels_Drawing_*;
       Keels_Drawing_DestroyTypographyHandler;
       Keels_StartRenderPipeline;
+      Keels_RequestFrame;
+      Keels_StartRenderPipeline;
+      Keels_MountRoot;
     };
   local:
     *;

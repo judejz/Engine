@@ -87,14 +87,14 @@ HWTEST_F(OH_Drawing_TextShadowTest, OH_Drawing_TextShadowTest002, TestSize.Level
 #endif
 }
 
-class OH_Drawing_TextStyleTest : public testing::Test {};
+class Keels_Drawing_TextStyleTest : public testing::Test {};
 
 /*
- * @tc.name: OH_Drawing_TextStyleTest001
+ * @tc.name: Keels_Drawing_TextStyleTest001
  * @tc.desc: test for TextStyle comparison
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TextStyleTest, OH_Drawing_TextStyleTest001, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TextStyleTest, Keels_Drawing_TextStyleTest001, TestSize.Level1)
 {
     TextStyle textStyle;
     TextStyle textStyle2;
@@ -106,11 +106,11 @@ HWTEST_F(OH_Drawing_TextStyleTest, OH_Drawing_TextStyleTest001, TestSize.Level1)
 }
 
 /*
- * @tc.name: OH_Drawing_TextStyleTest002
+ * @tc.name: Keels_Drawing_TextStyleTest002
  * @tc.desc: test for TextStyle font features
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TextStyleTest, OH_Drawing_TextStyleTest002, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TextStyleTest, Keels_Drawing_TextStyleTest002, TestSize.Level1)
 {
     TextStyle textStyle;
 #ifndef USE_GRAPHIC_TEXT_GINE
