@@ -34,7 +34,7 @@
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 ImageSourceInfo CreateSourceInfo(const std::shared_ptr<std::string>& srcRef, RefPtr<PixelMap>& pixmap,
@@ -71,9 +71,9 @@ ImageModel* __attribute__((optnone)) ImageModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::vector<float> DEFAULT_COLOR_FILTER = { 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0 };
 ImageSourceInfo CreateSourceInfo(const std::shared_ptr<std::string>& src, RefPtr<PixelMap>& pixmap,
@@ -477,7 +477,7 @@ void ImageModelNG::SetOnDragStart(OnDragStartFunc&& onDragStart)
 {
 #ifndef ACE_UNITTEST
     auto dragStart = [dragStartFunc = std::move(onDragStart)](
-                         const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+                         const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         auto dragInfo = dragStartFunc(event, extraParams);
         DragDropInfo info;
         info.extraInfo = dragInfo.extraInfo;
@@ -508,7 +508,7 @@ void ImageModelNG::InitImage(FrameNode* frameNode, std::string& src)
 {
     std::string bundleName;
     std::string moduleName;
-    RefPtr<OHOS::Ace::PixelMap> pixMapPtr;
+    RefPtr<Keels::Ace::PixelMap> pixMapPtr;
     auto srcInfo = CreateSourceInfo(src, pixMapPtr, bundleName, moduleName);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, ImageSourceInfo, srcInfo, frameNode);
 }
@@ -992,5 +992,5 @@ void ImageModelNG::ResetImageAlt(FrameNode* frameNode)
     CHECK_NULL_VOID(pattern);
     pattern->ResetAltImage();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_IMAGE_IMAGE_MODEL_NG_CPP

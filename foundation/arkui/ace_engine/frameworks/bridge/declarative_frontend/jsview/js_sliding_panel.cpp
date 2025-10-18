@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/panel/sliding_panel_model.h"
 #include "core/components_ng/pattern/panel/sliding_panel_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<SlidingPanelModel> SlidingPanelModel::instance_ = nullptr;
 std::mutex SlidingPanelModel::mutex_;
@@ -51,8 +51,8 @@ SlidingPanelModel* SlidingPanelModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 namespace {
 
 const std::vector<PanelMode> PANEL_MODES = { PanelMode::MINI, PanelMode::HALF, PanelMode::FULL, PanelMode::AUTO };
@@ -449,4 +449,4 @@ void JSSlidingPanel::Pop()
     SlidingPanelModel::GetInstance()->Pop();
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

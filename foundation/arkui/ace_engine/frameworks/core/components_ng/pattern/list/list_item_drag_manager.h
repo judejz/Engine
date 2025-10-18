@@ -20,7 +20,7 @@
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/syntax/for_each_base_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ListItemDragManager : public AceType {
     DECLARE_ACE_TYPE(ListItemDragManager, AceType)
 
@@ -85,6 +85,6 @@ private:
     Shadow prevShadow_;
     int32_t prevZIndex_ = 0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LIST_LIST_ITEM_DRAG_MANAGER_H

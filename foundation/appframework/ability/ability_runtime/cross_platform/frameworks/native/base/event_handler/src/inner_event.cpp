@@ -23,7 +23,7 @@
 #include "hilog.h"
 #include "singleton.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 constexpr static uint32_t DEFAULT_INDEX = 0u;
 namespace {
@@ -284,4 +284,4 @@ std::string InnerEvent::Dump()
     return content;
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

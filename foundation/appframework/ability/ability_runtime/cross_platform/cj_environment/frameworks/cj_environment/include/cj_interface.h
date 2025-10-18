@@ -20,7 +20,7 @@
 
 using CJThreadHandle = void*;
 
-namespace OHOS {
+namespace Keels {
 
 enum RTLogLevel {
     RTLOG_VERBOSE,
@@ -73,5 +73,5 @@ struct RuntimeParam {
 #if defined(__OHOS__) && (__OHOS__ == 1)
 using LogHandle = void (*)(const char*);
 #endif
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_CJ_ENVIRONMENT_CJ_INTERFACE_H

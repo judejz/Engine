@@ -23,7 +23,7 @@
 #include "core/components_ng/render/paint_property.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class QRCodePaintProperty : public PaintProperty {
     DECLARE_ACE_TYPE(QRCodePaintProperty, PaintProperty)
@@ -76,5 +76,5 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Opacity, double, PROPERTY_UPDATE_RENDER);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_QRCODE_QRCODE_PAINT_PROPERTY_H

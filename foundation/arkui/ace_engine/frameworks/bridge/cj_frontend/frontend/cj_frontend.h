@@ -18,7 +18,7 @@
 
 #include "bridge/cj_frontend/frontend/cj_frontend_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class CJPageRouter;
 
@@ -73,6 +73,6 @@ private:
     WeakPtr<CJFrontend> frontend_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_FRONTEND_H

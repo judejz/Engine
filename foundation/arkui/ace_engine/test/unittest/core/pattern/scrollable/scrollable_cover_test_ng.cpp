@@ -32,7 +32,7 @@
 #include "core/components_ng/pattern/scrollable/scrollable_paint_property.h"
 #include "core/components/scroll/scroll_bar_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ScrollableCoverTestNg : public ScrollableTestNg {
 public:
     void SetUp() override;
@@ -707,4 +707,4 @@ HWTEST_F(ScrollableCoverTestNg, GetSnapPropertyCallbackTest001, TestSize.Level1)
     callback(0.0f);
     EXPECT_TRUE(scrollable->isSnapScrollAnimationStop_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

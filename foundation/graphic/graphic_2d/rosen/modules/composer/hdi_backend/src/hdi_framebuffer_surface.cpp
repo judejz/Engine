@@ -18,9 +18,9 @@
 #include "hdi_log.h"
 #include "sync_fence.h"
 
-using namespace OHOS;
+using namespace Keels;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class BufferConsumerListener : public IBufferConsumerListener {
@@ -123,7 +123,7 @@ void HdiFramebufferSurface::OnBufferAvailable()
     bufferCond_.notify_one();
 }
 
-sptr<OHOS::Surface> HdiFramebufferSurface::GetSurface()
+sptr<Keels::Surface> HdiFramebufferSurface::GetSurface()
 {
     return producerSurface_;
 }
@@ -174,4 +174,4 @@ void HdiFramebufferSurface::Dump(std::string& result)
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -24,7 +24,7 @@
 #include "core/common/ime/text_input_action.h"
 #include "core/event/key_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr uint32_t KEY_NULL = 0;
 constexpr uint32_t KEY_ALT = 1 << 0;
@@ -200,6 +200,6 @@ protected:
     int32_t instanceId_ = -1;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_TEXT_INPUT_CLIENT_H

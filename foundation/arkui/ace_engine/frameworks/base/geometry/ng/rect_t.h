@@ -26,7 +26,7 @@
 #include "base/utils/string_utils.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 template<typename T>
 class RectT {
 public:
@@ -588,6 +588,6 @@ inline RectF RoundRect::GetRect() const
 {
     return rect_;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_NG_RECT_H

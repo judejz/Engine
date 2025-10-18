@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ABILITY_JAVA_JNI_STAGE_JNI_REGISTRY_H
 #define FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ABILITY_JAVA_JNI_STAGE_JNI_REGISTRY_H
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class StageJniRegistry {
@@ -25,5 +25,5 @@ public:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ABILITY_JAVA_JNI_STAGE_JNI_REGISTRY_H

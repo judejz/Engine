@@ -19,7 +19,7 @@
 #include <mutex>
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class CommonViewModel {
 public:
     static CommonViewModel* GetInstance();
@@ -31,5 +31,5 @@ private:
     static std::unique_ptr<CommonViewModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_COMMON_VIEW_COMMON_VIEW_MODEL_H

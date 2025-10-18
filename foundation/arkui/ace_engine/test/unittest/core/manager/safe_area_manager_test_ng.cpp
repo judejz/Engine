@@ -21,7 +21,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr double DISPLAY_WIDTH = 720;
@@ -91,4 +91,4 @@ HWTEST_F(SafeAreaManagerTest, UpdateCutoutTest, TestSize.Level1)
     EXPECT_EQ(safeArea.top_.start, 0.0f);
     EXPECT_EQ(safeArea.bottom_.end, DISPLAY_HEIGHT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

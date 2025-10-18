@@ -17,9 +17,9 @@
 
 #include "vibrator_agent.h"
 
-using namespace OHOS::Sensors;
+using namespace Keels::Sensors;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 static std::vector<const char*> effectIdNames = { VIBRATOR_TYPE_SLIDE, VIBRATOR_TYPE_SLIDE_LIGHT,
     VIBRATOR_TYPE_CHARGING, VIBRATOR_TYPE_CLOCK_TIMER };
@@ -50,4 +50,4 @@ void VibratorImpl::StartVibraFeedback()
     }
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

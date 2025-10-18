@@ -20,7 +20,7 @@
 #include "base/log/log_wrapper.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void ShapePaintProperty::UpdateShapeProperty(const RefPtr<ShapePaintProperty>& target)
 {
@@ -60,4 +60,4 @@ void ShapePaintProperty::UpdateShapeProperty(const RefPtr<ShapePaintProperty>& t
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

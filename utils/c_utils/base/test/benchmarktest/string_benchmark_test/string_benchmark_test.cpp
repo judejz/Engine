@@ -20,7 +20,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 static constexpr int32_t COMPARE_STRING_RESULT = 0;
@@ -760,6 +760,6 @@ BENCHMARK_F(BenchmarkStringTest, DexToHexString_01)(benchmark::State& state)
     BENCHMARK_LOGD("StringTest DexToHexString_01 end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

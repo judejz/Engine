@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class AcePage : public virtual AceType {
     DECLARE_ACE_TYPE(AcePage, AceType);
@@ -52,6 +52,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(AcePage);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ACE_PAGE_H

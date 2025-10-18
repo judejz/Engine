@@ -30,9 +30,9 @@
 #include "recording/cmd_list.h"
 
 #define REGISTER_UNMARSHALLING_FUNC(name, type, func) \
-    bool isRegistered##name = OHOS::Rosen::Drawing::UnmarshallingPlayer::RegisterUnmarshallingFunc(type, func)
+    bool isRegistered##name = Keels::Rosen::Drawing::UnmarshallingPlayer::RegisterUnmarshallingFunc(type, func)
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DrawCmdList;
@@ -1343,5 +1343,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

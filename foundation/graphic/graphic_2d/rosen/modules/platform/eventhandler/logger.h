@@ -16,7 +16,7 @@
 #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_LOGGER_H
 #define BASE_EVENTHANDLER_INTERFACES_INNER_API_LOGGER_H
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class Logger {
 public:
@@ -28,6 +28,6 @@ public:
     virtual void Log(const std::string& line) = 0;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // BASE_EVENTHANDLER_INTERFACES_INNER_API_LOGGER_H

@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/grid/grid_layout_info.h"
 #include "core/components_ng/pattern/grid/grid_layout_options.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class GridPattern;
 
 class GridLayoutUtils {
@@ -50,5 +50,5 @@ private:
     // helper to add the GridItem build task to Pipeline
     static void PreloadGridItemsHelper(const RefPtr<GridPattern>& pattern, const BuildGridItemCallback& buildCb);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_LAYOUT_UTILS_H

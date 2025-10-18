@@ -22,7 +22,7 @@
 #include "core/common/clipboard/clipboard_interface.h"
 #include "core/common/clipboard/clipboard_proxy.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const std::string TEST = "test";
 
 class MockClipboardImpl : public Clipboard {
@@ -74,5 +74,5 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(MockClipboardProxyImpl);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

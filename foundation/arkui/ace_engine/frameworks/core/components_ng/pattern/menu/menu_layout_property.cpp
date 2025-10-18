@@ -19,7 +19,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/pattern/menu/menu_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void MenuLayoutProperty::BindToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
 {
     auto host = GetHost();
@@ -98,4 +98,4 @@ void MenuLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const Ins
     json->Put("subMenuExpandingMode", expandingMode);
     DividerToJsonValue(json);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -19,7 +19,7 @@
 #include "pipeline/rs_render_node_gc.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 void DisplayNodeCommandHelper::Create(RSContext& context, NodeId id, const RSDisplayNodeConfig& config)
@@ -134,4 +134,4 @@ void DisplayNodeCommandHelper::SetScbNodePid(
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

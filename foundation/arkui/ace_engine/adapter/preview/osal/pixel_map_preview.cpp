@@ -19,7 +19,7 @@
 #include "base/log/log_wrapper.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<PixelMap> PixelMap::CreatePixelMap(void* rawPtr)
 {
     return nullptr;
@@ -126,4 +126,4 @@ void PixelMapPreview::Scale(float xAxis, float yAxis) {}
 
 void PixelMapPreview::Scale(float xAxis, float yAxis, const AceAntiAliasingOption& option) {}
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

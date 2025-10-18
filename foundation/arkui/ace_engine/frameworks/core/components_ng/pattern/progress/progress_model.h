@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/text/text_styles.h"
 #include "core/components_ng/property/gradient_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT ProgressModel {
 public:
@@ -62,5 +62,5 @@ private:
     static std::unique_ptr<ProgressModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PROGRESS_PROGRESS_MODEL_H

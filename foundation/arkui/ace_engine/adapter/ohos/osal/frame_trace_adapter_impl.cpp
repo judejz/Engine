@@ -22,7 +22,7 @@
 
 #include "base/log/log_wrapper.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr char INTERVAL_LIMIT[] = "ffrt.interval.limit";
 
@@ -73,10 +73,10 @@ bool FrameTraceAdapterImpl::IsEnabled()
 
 void FrameTraceAdapterImpl::SetFrameTraceLimit()
 {
-    bool limitEnabled = OHOS::system::GetBoolParameter(INTERVAL_LIMIT, false);
+    bool limitEnabled = Keels::system::GetBoolParameter(INTERVAL_LIMIT, false);
     if (!limitEnabled) {
         LOGI("Set FrameTraceLimit");
-        OHOS::system::SetParameter(INTERVAL_LIMIT, "true");
+        Keels::system::SetParameter(INTERVAL_LIMIT, "true");
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

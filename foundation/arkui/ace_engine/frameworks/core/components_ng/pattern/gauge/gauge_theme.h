@@ -21,7 +21,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 inline constexpr float DEFAULT_START_DEGREE = 0.0f;
 inline constexpr float DEFAULT_END_DEGREE = 360.0f;
@@ -132,5 +132,5 @@ private:
     Dimension limitValueMinFontSize_;
     Dimension trackThickness_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GAUGE_GAUGE_THEME_H

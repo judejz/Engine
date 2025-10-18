@@ -33,7 +33,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderServiceVisitorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -1088,4 +1088,4 @@ HWTEST_F(RSRenderServiceVisitorTest, ShouldForceSerial, TestSize.Level1)
     RSRenderServiceVisitor rsRenderServiceVisitor;
     ASSERT_EQ(false, rsRenderServiceVisitor.ShouldForceSerial());
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

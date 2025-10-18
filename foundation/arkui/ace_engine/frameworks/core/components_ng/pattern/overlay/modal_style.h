@@ -20,7 +20,7 @@
 
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum ModalTransition {
     DEFAULT,
     NONE,
@@ -40,6 +40,6 @@ struct ModalStyle {
                  prohibitedRemoveByRouter != modelStyle.prohibitedRemoveByRouter);
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OVERLAY_SHEET_STYLE_H

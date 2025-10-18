@@ -17,7 +17,7 @@
 
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<MockParagraph> MockParagraph::paragraph_;
 bool MockParagraph::enabled_ = true;
 
@@ -47,4 +47,4 @@ void MockParagraph::TearDown()
 }
 
 void MockParagraph::UpdateColor(size_t from, size_t to, const Color& color) {}
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -28,7 +28,7 @@
 #undef LOG_TAG
 #define LOG_TAG "WebpFormatAgent"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 
@@ -69,4 +69,4 @@ bool WebpFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
            !memcmp(&head[WEBP_HEADER_OFFSET], WEBP_HEADER_POST, WEBP_HEADER_POST_LENGTH);
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

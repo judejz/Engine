@@ -29,11 +29,11 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/view_context/view_context_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr uint32_t DEFAULT_DURATION = 1000; // ms
 constexpr int64_t MICROSEC_TO_MILLISEC = 1000;
@@ -194,4 +194,4 @@ void FfiOHOSAceFrameworkViewContextAnimationTo(NativeAnimateParam animateParam, 
     }
 }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

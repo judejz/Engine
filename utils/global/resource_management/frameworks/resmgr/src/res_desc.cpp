@@ -29,7 +29,7 @@
 #include "parameters.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 const std::string PROPERTY_DEVICE_TYPE = "const.product.devicetype";
@@ -349,4 +349,4 @@ std::string ResDesc::GetCurrentDeviceType()
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

@@ -25,12 +25,12 @@
 #include "core/components_ng/render/animation_utils.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextFieldContentModifier : public ContentModifier {
     DECLARE_ACE_TYPE(TextFieldContentModifier, ContentModifier);
 
 public:
-    explicit TextFieldContentModifier(const WeakPtr<OHOS::Ace::NG::Pattern>& pattern);
+    explicit TextFieldContentModifier(const WeakPtr<Keels::Ace::NG::Pattern>& pattern);
     ~TextFieldContentModifier() override = default;
 
     void onDraw(DrawingContext& context) override;
@@ -43,7 +43,7 @@ public:
     void SetAdaptMaxFontSize(const Dimension& value);
     void SetFontWeight(const FontWeight& value);
     void SetTextColor(const Color& value);
-    void SetFontStyle(const OHOS::Ace::FontStyle& value);
+    void SetFontStyle(const Keels::Ace::FontStyle& value);
     void SetContentOffset(OffsetF& value);
     float GetContentOffsetY();
     void SetContentSize(SizeF& value);
@@ -124,6 +124,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(TextFieldContentModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_FIELD_TEXT_FIELD_CONTENT_MODIFIER_H

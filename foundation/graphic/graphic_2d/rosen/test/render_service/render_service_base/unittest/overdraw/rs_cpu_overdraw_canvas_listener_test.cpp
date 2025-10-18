@@ -30,7 +30,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr float SET_XORY1 = 1.0f;
 constexpr float SET_XORY2 = 2.0f;
@@ -282,4 +282,4 @@ HWTEST_F(RSCPUOverdrawCanvasListenerTest, DrawImageRectanglesTest006, TestSize.L
     canvasListener.DrawImageRect(imageTest3, Drawing::Rect(0, 0, SET_TOP, SET_BOTTOM), samplingTest3);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

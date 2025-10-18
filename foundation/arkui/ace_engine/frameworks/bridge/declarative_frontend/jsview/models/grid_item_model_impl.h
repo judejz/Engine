@@ -19,9 +19,9 @@
 #include "core/components_ng/pattern/grid/grid_item_model.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class GridItemModelImpl : public OHOS::Ace::GridItemModel {
+class GridItemModelImpl : public Keels::Ace::GridItemModel {
 public:
     void Create(NG::GridItemStyle gridItemStyle) override;
     void Create(std::function<void(int32_t)>&& deepRenderFunc, bool isLazy, NG::GridItemStyle gridItemStyle) override;
@@ -36,5 +36,5 @@ public:
     void SetOnSelect(std::function<void(bool)>&& onSelect) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_GRID_ITEM_MODEL_IMPL_H

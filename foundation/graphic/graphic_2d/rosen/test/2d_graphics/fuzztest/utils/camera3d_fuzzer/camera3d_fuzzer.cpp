@@ -24,7 +24,7 @@
 #include "utils/matrix.h"
 #include "utils/scalar.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 bool Camera3dFuzzTest(const uint8_t* data, size_t size)
@@ -62,12 +62,12 @@ bool Camera3dFuzzTest(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::Camera3dFuzzTest(data, size);
+    Keels::Rosen::Drawing::Camera3dFuzzTest(data, size);
     return 0;
 }

@@ -21,7 +21,7 @@
 #include "base/geometry/ng/rect_t.h"
 #include "core/components/common/properties/animation_option.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class FrameNode;
 class LayoutWrapper;
 class LayoutProperty;
@@ -109,6 +109,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(GeometryTransition);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_ANIMATION_GEOMETRY_TRANSITION_H

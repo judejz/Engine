@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/text/text_styles.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension CIRCULAR_HORIZON_OFFSET = 13.86_vp;
 constexpr Dimension ARROW_HORIZON_OFFSET = 1.5_vp;
@@ -619,4 +619,4 @@ bool SliderTipModifier::UpdateOverlayRect(const SizeF& frameSize)
     }
     return false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

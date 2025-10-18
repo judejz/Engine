@@ -21,7 +21,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT StylusDetectorDefault final : public StylusDetectorInterface, public NonCopyable {
 public:
     static StylusDetectorDefault* GetInstance();
@@ -43,5 +43,5 @@ private:
     std::string defaultText_ = "Now use default stylus for input text.";
     int32_t defaultNodeId_ = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_STYLUS_STYLUS_DETECTOR_DEFAULT_H

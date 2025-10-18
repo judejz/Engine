@@ -26,7 +26,7 @@
 #include "string_wrapper.h"
 #include "want_params_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Array, Object, IArray);
 
@@ -413,4 +413,4 @@ void Array::ForEach(IArray* array,         /* [in] */
     }
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels

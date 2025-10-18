@@ -23,7 +23,7 @@ extern "C" {
 #endif
 
 struct OH_ImageNative {
-    OHOS::Media::NativeImage* imgNative = nullptr;
+    Keels::Media::NativeImage* imgNative = nullptr;
 };
 
 #ifdef __cplusplus

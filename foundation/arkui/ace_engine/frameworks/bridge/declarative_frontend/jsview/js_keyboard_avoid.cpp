@@ -20,7 +20,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 const std::vector<KeyBoardAvoidMode> KEYBOARD_AVOID_MODES = { KeyBoardAvoidMode::OFFSET, KeyBoardAvoidMode::RESIZE };
 
 void JSKeyboardAvoid::SetKeyboardAvoidMode(const JSCallbackInfo& info)
@@ -65,4 +65,4 @@ void JSKeyboardAvoid::JSBind(BindingTarget globalObj)
     JSClass<JSKeyboardAvoid>::StaticMethod("getKeyboardAvoid", &JSKeyboardAvoid::GetKeyboardAvoidMode);
     JSClass<JSKeyboardAvoid>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -15,7 +15,7 @@
 
 #include "core/event/key_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 
@@ -165,4 +165,4 @@ std::string KeyEvent::ConvertCodeToString() const
     return "";
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

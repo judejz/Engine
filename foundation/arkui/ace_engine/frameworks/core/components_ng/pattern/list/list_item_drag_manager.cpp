@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/list/list_pattern.h"
 #include "core/components_ng/syntax/lazy_for_each_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 static constexpr Dimension HOT_ZONE_HEIGHT_VP_DIM = 59.0_vp;
 static constexpr Dimension HOT_ZONE_WIDTH_VP_DIM = 26.0_vp;
@@ -530,4 +530,4 @@ int32_t ListItemDragManager::GetLanes() const
     CHECK_NULL_RETURN(pattern, 1);
     return pattern->GetLanes();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

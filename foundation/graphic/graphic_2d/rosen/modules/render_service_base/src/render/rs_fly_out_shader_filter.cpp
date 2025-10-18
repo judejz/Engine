@@ -19,7 +19,7 @@
 #include "platform/common/rs_log.h"
 #include "src/core/SkOpts.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // 0.22 means the ratio of deformation distance of the first four points a, a1, b1, b to width when fly out
 static const float FLYOUT_DEFORM_PERCENTAGE_ONE = 0.22f;
@@ -184,4 +184,4 @@ void RSFlyOutShaderFilter::DrawImageRect(Drawing::Canvas& canvas, const std::sha
     canvas.DetachBrush();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -23,7 +23,7 @@
 #include "base/log/log.h"
 #include "base/memory/referenced.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class PipelineBase;
 
@@ -72,6 +72,6 @@ private:
     WeakPtr<PipelineBase> pipelineContext_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PLATFORM_RES_REGISTER_H

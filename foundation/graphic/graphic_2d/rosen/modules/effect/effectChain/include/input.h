@@ -24,7 +24,7 @@
 #include "mesh.h"
 #include "image_source.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class Input : public Filter {
 public:
@@ -40,11 +40,11 @@ protected:
     void DecodeFromBuffer(ProcessData& data);
     std::string format_;
     std::string srcImagePath_;
-    std::shared_ptr<OHOS::Media::PixelMap> pixelMap_ = nullptr;
+    std::shared_ptr<Keels::Media::PixelMap> pixelMap_ = nullptr;
     std::shared_ptr<uint8_t> buffer_ = nullptr;
     int bufferWidth_ = 0;
     int bufferHeight_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // INPUT_H

@@ -17,7 +17,7 @@
 
 #include "ui/rs_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSC_EXPORT RSEffectNode : public RSNode {
@@ -42,5 +42,5 @@ protected:
     RSEffectNode& operator=(const RSEffectNode&&) = delete;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_EFFECT_NODE_H

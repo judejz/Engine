@@ -31,7 +31,7 @@
 #include "core/components_ng/render/paint_property.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class OptionPattern : public Pattern {
     DECLARE_ACE_TYPE(OptionPattern, Pattern);
 
@@ -247,6 +247,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(OptionPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OPTION_OPTION_PATTERN_H

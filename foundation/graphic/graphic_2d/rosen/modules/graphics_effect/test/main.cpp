@@ -15,8 +15,8 @@
 
 #include "ge_log.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 
 int main()
 {

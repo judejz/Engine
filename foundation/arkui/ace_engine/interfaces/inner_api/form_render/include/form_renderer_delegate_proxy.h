@@ -21,7 +21,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 /**
  * @class FormRendererDelegateProxy
@@ -33,10 +33,10 @@ public:
     ~FormRendererDelegateProxy() override = default;
 
     int32_t OnSurfaceCreate(const std::shared_ptr<Rosen::RSSurfaceNode>& surfaceNode,
-        const OHOS::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want) override;
+        const Keels::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want) override;
 
     int32_t OnSurfaceReuse(
-        uint64_t surfaceId, const OHOS::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want) override;
+        uint64_t surfaceId, const Keels::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want) override;
 
     int32_t OnSurfaceDetach(uint64_t surfaceId) override;
 
@@ -58,5 +58,5 @@ private:
     static inline BrokerDelegator<FormRendererDelegateProxy> delegator_;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DELEGATE_PROXY_H

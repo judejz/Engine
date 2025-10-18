@@ -21,7 +21,7 @@
 #include "get_object.h"
 #include "effect/color_matrix.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t MATRIX_SIZE = 20;
@@ -96,14 +96,14 @@ bool ColorMatrixFuzzTest003(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::ColorMatrixFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::ColorMatrixFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::ColorMatrixFuzzTest003(data, size);
+    Keels::Rosen::Drawing::ColorMatrixFuzzTest001(data, size);
+    Keels::Rosen::Drawing::ColorMatrixFuzzTest002(data, size);
+    Keels::Rosen::Drawing::ColorMatrixFuzzTest003(data, size);
     return 0;
 }

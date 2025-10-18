@@ -8,11 +8,11 @@
 
 `#include <thread_pool.h>`
 
-Inherits from OHOS::NoCopyable
+Inherits from Keels::NoCopyable
 
 
 ## 涉及功能
-### OHOS::ThreadPool
+### Keels::ThreadPool
 #### 接口说明
 |                | Name           |
 | -------------- | -------------- |

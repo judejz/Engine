@@ -24,7 +24,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 class BenchmarkSafeBlockQueueTracking : public benchmark::Fixture {
@@ -663,6 +663,6 @@ BENCHMARK_F(BenchmarkSafeBlockQueueTracking, testPushNoWait001)(benchmark::State
     BENCHMARK_LOGD("SafeBlockQueueTracking testPushNoWait001 end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

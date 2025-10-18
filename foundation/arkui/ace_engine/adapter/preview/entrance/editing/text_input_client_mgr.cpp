@@ -23,7 +23,7 @@
 #include "core/common/ime/text_input_proxy.h"
 #include "adapter/preview/entrance/editing/text_input_impl.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 TextInputClientMgr::TextInputClientMgr() : clientId_(IME_CLIENT_ID_NONE), currentConnection_(nullptr) {}
 
@@ -128,4 +128,4 @@ bool TextInputClientMgr::PerformAction(const TextInputAction action)
     return true;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

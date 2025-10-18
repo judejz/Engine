@@ -26,7 +26,7 @@
 #endif
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #if defined(NEW_RENDER_CONTEXT)
 sptr<Surface> RSSurfaceConverter::ConvertToOhosSurface(std::shared_ptr<RSRenderSurface> surface)
@@ -66,4 +66,4 @@ sptr<Surface> RSSurfaceConverter::ConvertToOhosSurface(std::shared_ptr<RSSurface
 #endif
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

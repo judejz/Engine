@@ -85,7 +85,7 @@ static EGLDisplay GetPlatformEglDisplay(EGLenum platform, void* nativeDisplay, c
 void AddBuffer(OHNativeWindow* nativeWindow)
 {
     int code = SET_USAGE;
-    int32_t usage = OHOS::BUFFER_USAGE_CPU_READ | OHOS::BUFFER_USAGE_CPU_WRITE | OHOS::BUFFER_USAGE_MEM_DMA;
+    int32_t usage = Keels::BUFFER_USAGE_CPU_READ | Keels::BUFFER_USAGE_CPU_WRITE | Keels::BUFFER_USAGE_MEM_DMA;
     int32_t ret = NativeWindowHandleOpt(nativeWindow, code, usage);
     if (ret != GSERROR_OK) {
         std::cout << "NativeWindowHandleOpt SET_USAGE faile" << std::endl;

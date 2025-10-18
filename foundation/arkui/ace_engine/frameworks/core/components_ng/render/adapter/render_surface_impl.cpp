@@ -22,7 +22,7 @@
 #include "base/utils/utils.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RenderSurfaceImpl::~RenderSurfaceImpl()
 {
@@ -177,4 +177,4 @@ void RenderSurfaceImpl::SetIsFullScreen(bool isFullScreen)
         TaskExecutor::TaskType::PLATFORM, "ArkUISetIsFullScreen");
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

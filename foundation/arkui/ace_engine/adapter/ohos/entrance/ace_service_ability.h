@@ -26,17 +26,17 @@
 
 #include "adapter/ohos/entrance/pa_engine/pa_backend.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
-class AceServiceAbility final : public OHOS::AppExecFwk::Ability {
+class AceServiceAbility final : public Keels::AppExecFwk::Ability {
 public:
     AceServiceAbility();
     virtual ~AceServiceAbility() = default;
 
-    void OnStart(const OHOS::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo = nullptr) override;
+    void OnStart(const Keels::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo = nullptr) override;
     void OnStop() override;
-    sptr<IRemoteObject> OnConnect(const OHOS::AAFwk::Want& want) override;
-    void OnDisconnect(const OHOS::AAFwk::Want& want) override;
+    sptr<IRemoteObject> OnConnect(const Keels::AAFwk::Want& want) override;
+    void OnDisconnect(const Keels::AAFwk::Want& want) override;
     void OnCommand(const AAFwk::Want& want, bool restart, int startId) override;
 
 private:
@@ -46,6 +46,6 @@ private:
     static const std::string URI;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CPP_ACE_SERVICE_ABILITY_H

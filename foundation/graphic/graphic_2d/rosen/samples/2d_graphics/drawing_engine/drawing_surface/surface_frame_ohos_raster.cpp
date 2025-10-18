@@ -17,7 +17,7 @@
 
 #include <cstdint>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 SurfaceFrameOhosRaster::SurfaceFrameOhosRaster(int32_t width, int32_t height) : buffer_(nullptr)
 {
@@ -47,4 +47,4 @@ GraphicColorGamut SurfaceFrameOhosRaster::GetColorSpace() const
     return colorSpace_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

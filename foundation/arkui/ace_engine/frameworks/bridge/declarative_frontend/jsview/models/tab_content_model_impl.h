@@ -19,9 +19,9 @@
 #include "core/components_ng/pattern/tabs/tab_content_model.h"
 #include "core/components_v2/tabs/tab_content_item_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class TabContentModelImpl : public OHOS::Ace::TabContentModel {
+class TabContentModelImpl : public Keels::Ace::TabContentModel {
 public:
     void Create(std::function<void()>&& deepRenderFunc) override;
     void Create() override;
@@ -54,5 +54,5 @@ private:
         RefPtr<V2::TabContentItemComponent>& tabContent, const std::optional<std::string>& textVal);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_TAB_CONTENT_MODEL_IMPL_H

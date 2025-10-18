@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/scrollable/scrollable_event_hub.h"
 #include "core/components_v2/grid/grid_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using ScrollToIndexFunc = std::function<void(const BaseEventInfo*)>;
 using ScrollBarUpdateFunc = std::function<std::pair<std::optional<float>, std::optional<float>>(int32_t, Dimension)>;
@@ -161,5 +161,5 @@ private:
     ScrollIndexFunc onScrollIndexEvent_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_EVENT_HUB_H

@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/calendar/calendar_model.h"
 #include "core/components_ng/pattern/calendar/calendar_paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct CalendarData {
     CalendarDay date;
     ObtainedMonth currentData;
@@ -31,7 +31,7 @@ struct CalendarData {
     RefPtr<CalendarControllerNg> controller = nullptr;
 };
 
-class ACE_EXPORT CalendarModelNG : public OHOS::Ace::CalendarModel {
+class ACE_EXPORT CalendarModelNG : public Keels::Ace::CalendarModel {
 public:
     void Create(const CalendarModelData& calendarModelData) override;
     void SetOffDays(const std::string& offDays) override;
@@ -63,5 +63,5 @@ private:
     static void SetWeekStyle(const WeekStyle& weekStyle);
     static void SetWorkStateStyle(const WorkStateStyle& workStateStyle);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CALENDAR_CALENDAR_MODEL_NG_H

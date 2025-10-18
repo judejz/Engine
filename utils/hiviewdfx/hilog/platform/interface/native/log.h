@@ -22,7 +22,7 @@
 
 #define __FILENAME__ strrchr(__FILE__, '/') + 1
 
-namespace OHOS::HiviewDFX::Hilog::Platform {
+namespace Keels::HiviewDFX::Hilog::Platform {
 
 enum class LogLevel : uint32_t {
     Debug = 0,
@@ -32,12 +32,12 @@ enum class LogLevel : uint32_t {
     Fatal,
 };
 
-void LogPrint(OHOS::Ace::LogLevel level, const char* fmt, ...);
-void LogPrint(OHOS::Ace::LogLevel level, const char* fmt, va_list args);
+void LogPrint(Keels::Ace::LogLevel level, const char* fmt, ...);
+void LogPrint(Keels::Ace::LogLevel level, const char* fmt, va_list args);
 
 #define LOG_PRINT(Level, fmt, ...) \
-    OHOS::Ace::Platform::LogPrint(OHOS::HiviewDFX::Hilog::Platform::LogLevel::Level, \
+    Keels::Ace::Platform::LogPrint(Keels::HiviewDFX::Hilog::Platform::LogLevel::Level, \
         "[%-20s(%s)] " fmt, __FILENAME__, __FUNCTION__, ##__VA_ARGS__)
-} // namespace OHOS::HiviewDFX::Hilog::Platform
+} // namespace Keels::HiviewDFX::Hilog::Platform
 
 #endif // PLATFORM_INTERFACE_NATIVE_LOG_H

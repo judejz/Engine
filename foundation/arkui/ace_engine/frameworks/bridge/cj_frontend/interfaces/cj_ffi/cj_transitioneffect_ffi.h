@@ -23,7 +23,7 @@
 #include "cj_transitioneffect.h"
 #include "cj_animate_param_ffi.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 extern "C" {
 CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectOpacity(double number);
 
@@ -45,6 +45,6 @@ CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectIdentity();
 
 CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectSlideSwitch();
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_TRANSITIONEFFECT_FFI_H

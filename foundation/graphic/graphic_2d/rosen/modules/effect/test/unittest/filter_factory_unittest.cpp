@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /**
  * @tc.name: GetFilter001
@@ -90,4 +90,4 @@ HWTEST_F(FilterFactoryUnittest, GetFilter003, TestSize.Level1)
     EXPECT_TRUE(testResult);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

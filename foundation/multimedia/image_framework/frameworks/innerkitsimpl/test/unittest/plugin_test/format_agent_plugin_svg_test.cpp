@@ -19,9 +19,9 @@
 #include "svg_format_agent.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_SVG_PATH = "/data/local/tmp/image/test.svg";
 static const std::string SVG_FORMAT_TYPE = "image/svg+xml";
@@ -160,4 +160,4 @@ HWTEST_F(FormatAgentPluginSvgTest, SvgCheckFormatTest002, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginSvgTest: SvgCheckFormatTest002 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

@@ -32,7 +32,7 @@
 #include "securec.h"
 #include "utils_log.h"
 
-namespace OHOS {
+namespace Keels {
 static pthread_mutex_t g_ashmemLock = PTHREAD_MUTEX_INITIALIZER;
 
 #ifdef UTILS_CXX_RUST

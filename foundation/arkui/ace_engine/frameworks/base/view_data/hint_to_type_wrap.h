@@ -18,10 +18,10 @@
 
 #include "base/view_data/ace_auto_fill_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct HintToTypeWrap {
     AceAutoFillType autoFillType = AceAutoFillType::ACE_UNSPECIFIED;
     std::string metadata = "";
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_HINT_TO_TYPE_WRAP_H

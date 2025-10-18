@@ -20,7 +20,7 @@
 #include "movingphoto_controller.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT MovingPhotoModelNG {
 public:
@@ -43,5 +43,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_MODEL_NG_H

@@ -31,7 +31,7 @@
 #include "core/common/window.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT FormRenderWindow : public Window {
 public:
     using OnVsyncCallback = std::function<void(int64_t, int64_t, void*)>;
@@ -46,7 +46,7 @@ public:
     void FlushFrameRate(int32_t rate, int32_t animatorExpectedFrameRate, int32_t rateType) override;
 
 #ifdef ENABLE_ROSEN_BACKEND
-    std::shared_ptr<OHOS::Rosen::RSUIDirector> GetRsUIDirector() const
+    std::shared_ptr<Keels::Rosen::RSUIDirector> GetRsUIDirector() const
     {
         return rsUIDirector_;
     }
@@ -102,13 +102,13 @@ private:
     std::shared_ptr<Rosen::VSyncReceiver> receiver_ = nullptr;
     Rosen::VSyncReceiver::FrameCallback frameCallback_;
     OnVsyncCallback onVsyncCallback_;
-    std::shared_ptr<OHOS::Rosen::RSUIDirector> rsUIDirector_;
+    std::shared_ptr<Keels::Rosen::RSUIDirector> rsUIDirector_;
     std::shared_ptr<Rosen::RSSurfaceNode> rsSurfaceNode_;
     std::shared_ptr<Rosen::RSFrameRateLinker> frameRateLinker_ = nullptr;
     std::tuple<int32_t, int32_t, int32_t> frameRateData_ { 0, 0, 0 };
 #endif
     ACE_DISALLOW_COPY_AND_MOVE(FormRenderWindow);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENT_FORM_FORM_RENDER_WINDOW_H

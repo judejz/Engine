@@ -26,7 +26,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::NodeModel;
+using namespace Keels::Ace::NodeModel;
 
 class NodeExtenedTest : public testing::Test {
 public:
@@ -65,7 +65,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest002, TestSize.Level1)
     void* userData = nullptr;
     int32_t ret =
         RegisterNodeCustomEvent(nullptr, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE, 0, userData);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_PARAM_INVALID);
 }
 
 /**
@@ -80,7 +80,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest003, TestSize.Level1)
 
     void* userData = nullptr;
     int32_t ret = RegisterNodeCustomEvent(nodeHandle, static_cast<ArkUI_NodeCustomEventType>(-1), 0, userData);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED);
 
     DisposeNode(nodeHandle);
     nodeHandle = nullptr;
@@ -99,7 +99,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest004, TestSize.Level1)
     void* userData = nullptr;
     int32_t ret =
         RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE, 0, userData);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED);
 
     DisposeNode(nodeHandle);
     nodeHandle = nullptr;
@@ -118,7 +118,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest005, TestSize.Level1)
     void* userData = nullptr;
     int32_t ret =
         RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE, 0, userData);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE);
     ASSERT_EQ(nodeHandle->extraCustomData, nullptr);
     DisposeNode(nodeHandle);
@@ -138,7 +138,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest006, TestSize.Level1)
     void* userData = nullptr;
     int32_t ret =
         RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT, 0, userData);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED);
 
     DisposeNode(nodeHandle);
     nodeHandle = nullptr;
@@ -157,7 +157,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest007, TestSize.Level1)
     void* userData = nullptr;
     int32_t ret =
         RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT, 0, userData);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT);
     ASSERT_EQ(nodeHandle->extraCustomData, nullptr);
     DisposeNode(nodeHandle);
@@ -177,7 +177,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest008, TestSize.Level1)
     void* userData = nullptr;
     int32_t ret =
         RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_DRAW, 0, userData);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_DRAW);
     ASSERT_EQ(nodeHandle->extraCustomData, nullptr);
     DisposeNode(nodeHandle);
@@ -197,7 +197,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest009, TestSize.Level1)
     void* userData = nullptr;
     int32_t ret = RegisterNodeCustomEvent(
         nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW, 0, userData);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW);
     ASSERT_EQ(nodeHandle->extraCustomData, nullptr);
     DisposeNode(nodeHandle);
@@ -217,7 +217,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest010, TestSize.Level1)
     void* userData = nullptr;
     int32_t ret = RegisterNodeCustomEvent(
         nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW, 0, userData);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW);
     ASSERT_EQ(nodeHandle->extraCustomData, nullptr);
     DisposeNode(nodeHandle);
@@ -275,7 +275,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest013, TestSize.Level1)
     void* userData = nullptr;
     int32_t ret =
         RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE, 0, userData);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE);
     ASSERT_EQ(nodeHandle->extraCustomData, nullptr);
     DisposeNode(nodeHandle);
@@ -295,7 +295,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest014, TestSize.Level1)
     void* userData = nullptr;
     int32_t ret =
         RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE, 0, userData);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW);
     ASSERT_NE(nodeHandle->extraCustomData, nullptr);
     DisposeNode(nodeHandle);
@@ -319,9 +319,9 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest015, TestSize.Level1)
     HandleCustomEvent(&event);
 
     int32_t ret = SetMeasuredSize(nullptr, 0, 0);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_PARAM_INVALID);
     ret = SetMeasuredSize(nodeHandle, 1, 1);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     ArkUI_IntSize size = GetMeasuredSize(nodeHandle);
     ASSERT_EQ(size.width, 1);
     ASSERT_EQ(size.height, 1);
@@ -345,9 +345,9 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest016, TestSize.Level1)
     HandleCustomEvent(&event);
 
     int32_t ret = SetLayoutPosition(nullptr, 0, 0);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_PARAM_INVALID);
     ret = SetLayoutPosition(nodeHandle, 1, 1);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     ArkUI_IntOffset offset = GetLayoutPosition(nodeHandle);
     ASSERT_EQ(offset.x, 1);
     ASSERT_EQ(offset.y, 1);
@@ -376,7 +376,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest017, TestSize.Level1)
 HWTEST_F(NodeExtenedTest, NodeExtenedTest018, TestSize.Level1)
 {
     int32_t ret = AddNodeCustomEventReceiver(nullptr, nullptr);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_PARAM_INVALID);
 }
 
 /**
@@ -389,7 +389,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest019, TestSize.Level1)
     ArkUI_NodeHandle nodeHandle = CreateNode(ArkUI_NodeType::ARKUI_NODE_SWIPER);
     ASSERT_NE(nodeHandle, nullptr);
     int32_t ret = AddNodeCustomEventReceiver(nodeHandle, EventReceiverHandle);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     DisposeNode(nodeHandle);
     nodeHandle = nullptr;
 }
@@ -405,7 +405,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest020, TestSize.Level1)
     ASSERT_NE(nodeHandle, nullptr);
     nodeHandle->customEventListeners = new std::set<void (*)(ArkUI_NodeCustomEvent*)>();
     int32_t ret = AddNodeCustomEventReceiver(nodeHandle, EventReceiverHandle);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     DisposeNode(nodeHandle);
     nodeHandle = nullptr;
 }
@@ -418,7 +418,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest020, TestSize.Level1)
 HWTEST_F(NodeExtenedTest, NodeExtenedTest021, TestSize.Level1)
 {
     int32_t ret = RemoveNodeCustomEventReceiver(nullptr, nullptr);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_PARAM_INVALID);
 }
 
 /**
@@ -432,7 +432,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest022, TestSize.Level1)
     ASSERT_NE(nodeHandle, nullptr);
     nodeHandle->customEventListeners = new std::set<void (*)(ArkUI_NodeCustomEvent*)>();
     int32_t ret = RemoveNodeCustomEventReceiver(nodeHandle, EventReceiverHandle);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     DisposeNode(nodeHandle);
     nodeHandle = nullptr;
 }
@@ -445,12 +445,12 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest022, TestSize.Level1)
 HWTEST_F(NodeExtenedTest, NodeExtenedTest023, TestSize.Level1)
 {
     int32_t ret = GetLayoutConstraint(nullptr, nullptr);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_PARAM_INVALID);
     ArkUI_NodeHandle nodeHandle = CreateNode(ArkUI_NodeType::ARKUI_NODE_SWIPER);
     ASSERT_NE(nodeHandle, nullptr);
     struct ArkUI_LayoutConstraint layoutConstraint = { 0, 0, 0, 0, 0, 0 };
     ret = GetLayoutConstraint(nodeHandle, &layoutConstraint);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     DisposeNode(nodeHandle);
     nodeHandle = nullptr;
 }
@@ -463,7 +463,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest023, TestSize.Level1)
 HWTEST_F(NodeExtenedTest, NodeExtenedTest024, TestSize.Level1)
 {
     int32_t ret = MeasureNode(nullptr, nullptr);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_PARAM_INVALID);
 }
 
 /**
@@ -477,7 +477,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest025, TestSize.Level1)
     ASSERT_NE(nodeHandle, nullptr);
     struct ArkUI_LayoutConstraint layoutConstraint = { 0, 0, 0, 0, 0, 0 };
     int32_t ret = MeasureNode(nodeHandle, &layoutConstraint);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     DisposeNode(nodeHandle);
     nodeHandle = nullptr;
 }
@@ -490,11 +490,11 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest025, TestSize.Level1)
 HWTEST_F(NodeExtenedTest, NodeExtenedTest026, TestSize.Level1)
 {
     int32_t ret = LayoutNode(nullptr, 0, 0);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_PARAM_INVALID);
     ArkUI_NodeHandle nodeHandle = CreateNode(ArkUI_NodeType::ARKUI_NODE_SWIPER);
     ASSERT_NE(nodeHandle, nullptr);
     ret = LayoutNode(nodeHandle, 0, 0);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     DisposeNode(nodeHandle);
     nodeHandle = nullptr;
 }
@@ -611,7 +611,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest033, TestSize.Level1)
     ArkUI_NodeHandle nodeHandle = CreateNode(ArkUI_NodeType::ARKUI_NODE_SWIPER);
     ASSERT_NE(nodeHandle, nullptr);
     int32_t ret = RemoveAllChildren(nodeHandle);
-    ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
+    ASSERT_EQ(ret, Keels::Ace::ERROR_CODE_NO_ERROR);
     DisposeNode(nodeHandle);
     nodeHandle = nullptr;
 }

@@ -20,7 +20,7 @@
 #include <cstdint>
 #include <map>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class MonitorTag {
     COMPONENT_CREATION = 0,
@@ -83,6 +83,6 @@ private:
     int64_t monitorStatus_;
     int32_t displaySyncRate_ = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_LOG_ACE_PERFORMANCE_MONITOR_H

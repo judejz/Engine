@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 static const float MIN_VALUE = 1e-6;
@@ -195,4 +195,4 @@ HWTEST_F(OHHmSymbolRunTest, GetAnimationGroups001, TestSize.Level1)
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

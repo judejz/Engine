@@ -22,7 +22,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 using GrantResult =
     std::function<void(const std::vector<std::string>& permissions, const std::vector<int>& grantResults)>;
 class ACE_EXPORT GrantResultManager final {
@@ -37,5 +37,5 @@ public:
 private:
     static GrantResult grantResult_;
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_CAPABILITY_GRANT_RESULT_MANAGER_H

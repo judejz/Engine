@@ -18,7 +18,7 @@
 
 #include <cstdint>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 // A style class indicates the way to render blendMode effect
 enum class BlendMode : int16_t {
     NONE = 0, // Note: The NONE blend mode is different from SRC_OVER. When using it with
@@ -69,5 +69,5 @@ enum class BlendApplyType : int16_t {
                // back to the screen
     MAX
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_BLEND_MODE_H

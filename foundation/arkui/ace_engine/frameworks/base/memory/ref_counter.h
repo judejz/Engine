@@ -21,7 +21,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Reference counter.
 class RefCounter {
@@ -162,6 +162,6 @@ private:
 using ThreadSafeRef = RefCounterImpl<ThreadSafeCounter>;
 using ThreadUnsafeRef = RefCounterImpl<ThreadUnsafeCounter>;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_MEMORY_REF_COUNTER_H

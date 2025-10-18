@@ -24,7 +24,7 @@
 #include "base/geometry/dimension.h"
 #include "base/memory/ace_type.h"
 
-namespace OHOS {
+namespace Keels {
 
 namespace Ace {
 class Rect;
@@ -181,6 +181,6 @@ public:
 };
 
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_IMAGE_ACE_PIXEL_MAP_H

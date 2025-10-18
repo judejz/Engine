@@ -20,7 +20,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT BaseId {
 public:
@@ -38,6 +38,6 @@ private:
     IdType id_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_BASE_ID_H

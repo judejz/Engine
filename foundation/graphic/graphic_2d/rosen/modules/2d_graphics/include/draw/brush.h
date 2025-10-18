@@ -25,7 +25,7 @@
 #include "utils/drawing_macros.h"
 #include "utils/rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API Brush {
@@ -344,5 +344,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

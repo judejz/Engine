@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/scroll_bar/scroll_bar_pattern.h"
 #include "core/components_ng/pattern/scroll_bar/scroll_bar_model.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT ScrollBarModel {
 public:
     static ScrollBarModel* GetInstance();
@@ -38,5 +38,5 @@ private:
     static std::unique_ptr<ScrollBarModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLL_BAR_SCROLL_BAR_MODEL_H

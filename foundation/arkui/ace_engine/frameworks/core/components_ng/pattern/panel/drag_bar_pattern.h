@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/panel/drag_bar_paint_property.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using ClickArrowCallback = std::function<void()>;
 
@@ -138,5 +138,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(DragBarPattern);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PANEL_DRAG_BAR_PATTERN_H

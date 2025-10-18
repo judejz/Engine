@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float PROGRESS_DEFAULT_VALUE = 0.0f;
 }
@@ -431,4 +431,4 @@ RefPtr<FrameNode> ProgressPattern::BuildContentModifierNode()
     auto enabled = eventHub->IsEnabled();
     return (makeFunc_.value())(ProgressConfiguration { value, total, enabled });
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

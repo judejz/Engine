@@ -43,7 +43,7 @@
 #include "core/components/custom_paint/rosen_render_custom_paint.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr int32_t MENU_OFFSET_RATIO = 9;
@@ -1096,4 +1096,4 @@ float TitleBarLayoutAlgorithm::ParseCalcDimensionToPx(
     }
     return result;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

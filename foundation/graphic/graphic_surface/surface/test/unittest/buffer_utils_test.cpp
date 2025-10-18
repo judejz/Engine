@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class BufferUtilsTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -86,7 +86,7 @@ HWTEST_F(BufferUtilsTest, DumpToFileAsyncTest001, Function | MediumTest | Level2
 
     // Call DumpToFileAsync
     GSError ret = DumpToFileAsync(pid, name_, buffer);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     // Expect Buffer Dump to be completed within 20ms.
     std::chrono::milliseconds dura(20);
@@ -112,4 +112,4 @@ HWTEST_F(BufferUtilsTest, DumpToFileAsyncTest001, Function | MediumTest | Level2
 
     ASSERT_EQ(dumpFileSize, buffer->GetSize());
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

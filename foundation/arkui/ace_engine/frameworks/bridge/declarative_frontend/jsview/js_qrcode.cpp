@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/qrcode/qrcode_model.h"
 #include "core/components_ng/pattern/qrcode/qrcode_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<QRCodeModel> QRCodeModel::instance_ = nullptr;
 std::mutex QRCodeModel::mutex_;
@@ -48,9 +48,9 @@ QRCodeModel* QRCodeModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSQRCode::Create(const std::string& value)
 {
@@ -119,4 +119,4 @@ void JSQRCode::JSBind(BindingTarget globalObj)
     JSClass<JSQRCode>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -19,7 +19,7 @@
 #include "iservice_registry.h"
 #include "system_ability_definition.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::string AppBarHelper::QueryAppGalleryBundleName()
 {
@@ -42,4 +42,4 @@ std::string AppBarHelper::QueryAppGalleryBundleName()
     return bundleName;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

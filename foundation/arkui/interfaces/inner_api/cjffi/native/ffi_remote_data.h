@@ -25,7 +25,7 @@
 #include "cj_fn_invoker.h"
 #include "runtimetype.h"
 
-namespace OHOS::FFI {
+namespace Keels::FFI {
 
 constexpr int64_t MAX_INT64 = 0x7fffffffffffffff;
 
@@ -95,7 +95,7 @@ public:                                \
     className() = delete;              \
                                        \
 protected:                             \
-    explicit className(int64_t id) : OHOS::FFI::RemoteData(id) {}
+    explicit className(int64_t id) : Keels::FFI::RemoteData(id) {}
 
 /**
  * a reference of cj FFIData object.
@@ -214,6 +214,6 @@ private:
     int64_t id_;
 };
 
-} // namespace OHOS::FFI
+} // namespace Keels::FFI
 
 #endif // OHOS_FFI_FFI_REMOTE_DATA_H

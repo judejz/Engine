@@ -18,7 +18,7 @@
 
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMSvg::DOMSvg(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName)
 {
@@ -79,4 +79,4 @@ void DOMSvg::PrepareSpecializedComponent()
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

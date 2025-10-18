@@ -20,7 +20,7 @@
 #include "modifier/rs_render_property.h"
 #include "render/rs_material_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 Quaternion RSValueEstimator::Estimate(float fraction, const Quaternion& startValue, const Quaternion& endValue)
 {
@@ -88,4 +88,4 @@ float RSCurveValueEstimator<float>::EstimateFraction(const std::shared_ptr<RSInt
 
 template class RSCurveValueEstimator<float>;
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

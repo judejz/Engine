@@ -20,8 +20,8 @@
 #include "core/components_ng/pattern/list/list_item_model.h"
 #include "core/components_ng/base/view_stack_model.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 namespace {
 const std::vector<V2::StickyMode> STICKY_MODES = { V2::StickyMode::NONE, V2::StickyMode::NORMAL,

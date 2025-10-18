@@ -22,7 +22,7 @@
 #include "drawing/engine_adapter/impl_interface/bitmap_impl.h"
 #include "image/yuv_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace Media;
 namespace {
@@ -281,4 +281,4 @@ bool RSPixelMapUtil::IsSupportZeroCopy(
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

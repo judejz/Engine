@@ -22,7 +22,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/components_ng/pattern/time_picker/timepicker_row_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t DIVIDER_SIZE = 2;
 constexpr float ITEM_HEIGHT_HALF = 2.0f;
@@ -244,4 +244,4 @@ float TimePickerColumnLayoutAlgorithm::ReCalcItemHeightScale(const Dimension& us
     return fontScale;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

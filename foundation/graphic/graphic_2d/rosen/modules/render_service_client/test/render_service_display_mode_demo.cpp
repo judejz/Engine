@@ -34,11 +34,11 @@
 #include "foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/rs_surface_frame_ohos.h"
 #include "foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/rs_surface_ohos.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 using namespace std;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 #ifdef ACE_ENABLE_GPU
 RenderContext* rc_ = nullptr;
 #endif
@@ -288,7 +288,7 @@ private:
     int screenWidth_ = 0;
     int screenHeight_ = 0;
 }; // class RSDisplayModeTestCase
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 int main()
 {

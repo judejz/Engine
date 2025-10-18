@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void BarItemPattern::OnModifyDone()
 {
@@ -208,4 +208,4 @@ void BarItemPattern::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspect
     CHECK_NULL_VOID(textLayoutProperty);
     json->PutExtAttr("label", textLayoutProperty->GetContentValue("").c_str(), filter);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

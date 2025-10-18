@@ -21,7 +21,7 @@
 #include "pixel_map_impl.h"
 #include "image_ffi.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 const uint32_t NUM_2 = 2;
 const uint32_t NUM_3 = 3;
@@ -324,4 +324,4 @@ void ImageSourceImpl::SetBuffer(uint8_t* data, uint32_t size)
     bufferSize_ = size;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

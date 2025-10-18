@@ -57,10 +57,10 @@
 #if defined(ENABLE_STANDARD_INPUT)
 #include "utils/c_utils/base/include/refbase.h"
 
-namespace OHOS::MiscServices {
+namespace Keels::MiscServices {
 class OnTextChangedListener;
 struct TextConfig;
-} // namespace OHOS::MiscServices
+} // namespace Keels::MiscServices
 #endif
 #endif
 
@@ -87,7 +87,7 @@ struct TextConfig;
         }                     \
     } while (false)
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 // TextPattern is the base class for text render node to perform paint text.
@@ -892,9 +892,9 @@ private:
     void HandleFocusEvent();
     void HandleClickEvent(GestureEvent& info);
     void HandleSingleClickEvent(GestureEvent& info);
-    bool HandleClickSelection(const OHOS::Ace::GestureEvent& info);
+    bool HandleClickSelection(const Keels::Ace::GestureEvent& info);
     Offset ConvertTouchOffsetToTextOffset(const Offset& touchOffset);
-    bool IsShowSingleHandleByClick(const OHOS::Ace::GestureEvent& info, int32_t lastCaretPosition,
+    bool IsShowSingleHandleByClick(const Keels::Ace::GestureEvent& info, int32_t lastCaretPosition,
         const RectF& lastCaretRect, bool isCaretTwinkling);
     bool RepeatClickCaret(const Offset& offset, int32_t lastCaretPosition, const RectF& lastCaretRect);
     bool RepeatClickCaret(const Offset& offset, const RectF& lastCaretRect);
@@ -954,7 +954,7 @@ private:
     void OnDragStartAndEnd();
     void onDragDropAndLeave();
     void ClearDragDropEvent();
-    void OnDragMove(const RefPtr<OHOS::Ace::DragEvent>& event);
+    void OnDragMove(const RefPtr<Keels::Ace::DragEvent>& event);
     void OnDragEnd(const RefPtr<Ace::DragEvent>& event);
     void ResetDragSpanItems();
     void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
@@ -1098,7 +1098,7 @@ private:
 
     RectF GetSelectArea();
     bool IsTouchInFrameArea(const PointF& touchPoint);
-    void HandleOnDragDrop(const RefPtr<OHOS::Ace::DragEvent>& event);
+    void HandleOnDragDrop(const RefPtr<Keels::Ace::DragEvent>& event);
     void DeleteForward(int32_t currentPosition, int32_t length);
     void HandleOnDragDropTextOperation(const std::string& insertValue, bool isDeleteSelect);
     void UndoDrag(const OperationRecord& record);
@@ -1110,7 +1110,7 @@ private:
     void CloseSystemMenu();
     void SetAccessibilityAction() override;
     void SetAccessibilityEditAction();
-    void HandleTripleClickEvent(OHOS::Ace::GestureEvent& info);
+    void HandleTripleClickEvent(Keels::Ace::GestureEvent& info);
     bool CheckTripClickEvent(GestureEvent& info);
     void HandleSelect(GestureEvent& info, int32_t selectStart, int32_t selectEnd);
     TextStyleResult GetTextStyleBySpanItem(const RefPtr<SpanItem>& spanItem);
@@ -1133,7 +1133,7 @@ private:
     void AddSpansByPaste(const std::list<RefPtr<NG::SpanItem>>& spans);
     TextSpanOptions GetTextSpanOptions(const RefPtr<SpanItem>& spanItem);
     void HandleOnCopyStyledString();
-    void HandleOnDragDropStyledString(const RefPtr<OHOS::Ace::DragEvent>& event);
+    void HandleOnDragDropStyledString(const RefPtr<Keels::Ace::DragEvent>& event);
     void NotifyExitTextPreview();
     void ProcessInsertValue(const std::string& insertValue, bool isIME = false, bool calledbyImf = false);
     void FinishTextPreviewInner();
@@ -1164,7 +1164,7 @@ private:
     OffsetF GetGlobalOffset() const;
 
 #if defined(ENABLE_STANDARD_INPUT)
-    sptr<OHOS::MiscServices::OnTextChangedListener> richEditTextChangeListener_;
+    sptr<Keels::MiscServices::OnTextChangedListener> richEditTextChangeListener_;
 #else
     RefPtr<TextInputConnection> connection_ = nullptr;
 #endif
@@ -1273,6 +1273,6 @@ private:
     bool isModifyingContent_ = false;
     bool needToRequestKeyboardOnFocus_ = true;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RICH_EDITOR_RICH_EDITOR_PATTERN_H

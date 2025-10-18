@@ -19,7 +19,7 @@
 #include "base/log/log_wrapper.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool ResponseCtrl::ShouldResponse(const WeakPtr<NG::FrameNode>& frameNode)
 {
     if (state_ != MonopolizeState::ON) {
@@ -52,4 +52,4 @@ void ResponseCtrl::Reset()
     state_ = MonopolizeState::INIT;
     firstResponseNode_.Reset();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

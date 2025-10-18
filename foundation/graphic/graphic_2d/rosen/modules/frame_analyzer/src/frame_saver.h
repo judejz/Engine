@@ -19,7 +19,7 @@
 #include <cstdint>
 #include <fstream>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class FrameEventType;
 
@@ -34,6 +34,6 @@ private:
     std::ofstream ofs_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULE_FRAME_ANALYZER_SRC_FRAME_SAVER_H

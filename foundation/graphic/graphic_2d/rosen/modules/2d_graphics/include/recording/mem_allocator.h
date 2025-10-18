@@ -20,7 +20,7 @@
 #include <mutex>
 #include "utils/drawing_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API MemAllocator {
@@ -123,6 +123,6 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // MEM_ALLOCATOR_H

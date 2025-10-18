@@ -22,7 +22,7 @@
 #include "base/geometry/rect.h"
 #include "core/components/common/properties/paint_state.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class OffscreenCanvas : public virtual AceType {
     DECLARE_ACE_TYPE(OffscreenCanvas, AceType);
 
@@ -273,6 +273,6 @@ protected:
     // PaintHolder includes fillState, strokeState, globalState and shadow for save
     std::stack<PaintHolder> saveStates_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CUSTOM_PAINT_OFFSCREEN_CANVAS_H

@@ -19,8 +19,8 @@
 #include "core/common/container.h"
 #include "frameworks/core/components_ng/pattern/recycle_view/recycle_view_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkRecycleCreate()

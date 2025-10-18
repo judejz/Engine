@@ -27,7 +27,7 @@
 
 #include "platform/ohos/backend/rs_surface_frame_ohos_raster.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -181,18 +181,18 @@ bool DoSetReleaseFence(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoGetCanvas(data, size);
-    OHOS::Rosen::DoGetSurface(data, size);      // GetSurface
-    OHOS::Rosen::DoGetBuffer(data, size);       // GetBuffer
-    OHOS::Rosen::DoSetDamageRegion(data, size); // SetDamageRegion
-    OHOS::Rosen::DoGetBufferAge(data, size);    // GetBufferAge
-    OHOS::Rosen::DoGetReleaseFence(data, size); // GetReleaseFence
-    OHOS::Rosen::DoSetReleaseFence(data, size); // SetReleaseFence
+    Keels::Rosen::DoGetCanvas(data, size);
+    Keels::Rosen::DoGetSurface(data, size);      // GetSurface
+    Keels::Rosen::DoGetBuffer(data, size);       // GetBuffer
+    Keels::Rosen::DoSetDamageRegion(data, size); // SetDamageRegion
+    Keels::Rosen::DoGetBufferAge(data, size);    // GetBufferAge
+    Keels::Rosen::DoGetReleaseFence(data, size); // GetReleaseFence
+    Keels::Rosen::DoSetReleaseFence(data, size); // SetReleaseFence
     return 0;
 }

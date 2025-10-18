@@ -18,7 +18,7 @@
 
 #include "interfaces/inner_api/ace/ai/image_analyzer_interface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT ImageAnalyzerDefault final : public ImageAnalyzerInterface {
 public:
     explicit ImageAnalyzerDefault() {}
@@ -37,5 +37,5 @@ public:
     void UpdateOverlayActiveStatus(void** overlayData, bool status) override {}
     void UpdateAIButtonConfig(void** overlayData, AIButtonConfig* config) override {}
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_IMAGE_ANALYZER_DEFAULT_H

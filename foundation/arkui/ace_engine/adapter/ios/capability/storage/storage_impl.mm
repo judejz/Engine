@@ -17,7 +17,7 @@
 
 #import <Foundation/Foundation.h>
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 StorageImpl::StorageImpl() : Storage() {}
 
@@ -121,4 +121,4 @@ void StorageImpl::Delete(const std::string& key)
     }
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

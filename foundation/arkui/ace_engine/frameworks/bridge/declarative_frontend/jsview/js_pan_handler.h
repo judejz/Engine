@@ -21,14 +21,14 @@
 #include "frameworks/bridge/declarative_frontend/engine/functions/js_pan_function.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSPanHandler {
 private:
     enum class PanEvent { START, UPDATE, END, CANCEL };
 
 private:
-    RefPtr<OHOS::Ace::Component> component_;
+    RefPtr<Keels::Ace::Component> component_;
     RefPtr<JsPanFunction> jsOnStartFunc_;
     RefPtr<JsPanFunction> jsOnUpdateFunc_;
     RefPtr<JsPanFunction> jsOnEndFunc_;
@@ -38,7 +38,7 @@ public:
     JSPanHandler() = default;
     virtual ~JSPanHandler() {}
 
-    virtual RefPtr<OHOS::Ace::SingleChild> CreateComponent(const JSCallbackInfo& args);
+    virtual RefPtr<Keels::Ace::SingleChild> CreateComponent(const JSCallbackInfo& args);
 
     static void JSBind(BindingTarget globalObj);
 
@@ -49,5 +49,5 @@ public:
     void JsHandlerOnCancel(const JSCallbackInfo& args);
 }; // JSPanHandler
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FOUNDATION_ACE_ACE_ENGINE_FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JSVIEW_JS_PAN_HANDLER_H

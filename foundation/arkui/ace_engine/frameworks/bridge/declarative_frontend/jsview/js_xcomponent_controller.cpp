@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/xcomponent/xcomponent_controller_ng.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_common_def.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 struct XComponentAsyncCxt {
     napi_env env = nullptr;
     napi_deferred deferred = nullptr;
@@ -309,4 +309,4 @@ void JSXComponentController::GetXComponentSurfaceRotation(const JSCallbackInfo& 
     retObj->SetProperty("lock", lock);
     args.SetReturnValue(retObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -31,7 +31,7 @@
 #include "refbase.h"
 #include "parcel.h"
 
-namespace OHOS {
+namespace Keels {
 class Ashmem;
 
 #ifdef UTILS_CXX_RUST
@@ -239,5 +239,5 @@ private:
 
     bool CheckValid(int32_t size, int32_t offset, int cmd) const;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif

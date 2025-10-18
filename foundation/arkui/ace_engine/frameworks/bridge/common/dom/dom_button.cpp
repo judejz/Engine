@@ -20,7 +20,7 @@
 #include "frameworks/bridge/common/dom/dom_div.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 // Button types definition
@@ -593,4 +593,4 @@ bool DOMButton::IsPlatformFive() const
     return context && context->GetMinPlatformVersion() <= PLATFORM_VERSION_FIVE;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

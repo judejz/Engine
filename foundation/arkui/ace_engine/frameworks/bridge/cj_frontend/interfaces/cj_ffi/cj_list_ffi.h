@@ -23,9 +23,9 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "core/components/scroll/scroll_controller_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class ACE_EXPORT NativeListScroller : public NativeNGScroller {
-    DECL_TYPE(ListScroller, OHOS::FFI::FFIData)
+    DECL_TYPE(ListScroller, Keels::FFI::FFIData)
 public:
     Rect GetItemRectInGroup(int32_t index, int32_t indexInGroup);
     void ScrollToItemInGroup(int32_t index, int32_t indexInGroup, bool smooth, ScrollAlign align);
@@ -33,7 +33,7 @@ public:
     void CloseAllSwipeActions();
     void CloseAllSwipeActionsWithCallback(const std::function<void()>& onFinishCallback);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 struct DividerParams {

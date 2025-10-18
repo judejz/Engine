@@ -24,7 +24,7 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "core/components_ng/base/view_abstract.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 ArkUI_Bool IsModifiable(ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
@@ -40,7 +40,7 @@ ArkUINodeHandle CreateFrameNode()
     auto node = NG::CustomFrameNode::GetOrCreateCustomFrameNode(nodeId);
     node->SetExclusiveEventForChild(true);
     node->SetIsArkTsFrameNode(true);
-    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
+    return reinterpret_cast<ArkUINodeHandle>(Keels::Ace::AceType::RawPtr(node));
 }
 
 void InvalidateInFrameNode(ArkUINodeHandle node)
@@ -196,7 +196,7 @@ ArkUINodeHandle GetParent(ArkUINodeHandle node)
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(currentNode, nullptr);
     auto parent = GetParentNode(currentNode);
-    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(parent));
+    return reinterpret_cast<ArkUINodeHandle>(Keels::Ace::AceType::RawPtr(parent));
 }
 
 ArkUI_Int32 GetIdByNodePtr(ArkUINodeHandle node)
@@ -383,19 +383,19 @@ ArkUI_CharPtr GetInspectorInfo(ArkUINodeHandle node)
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, "{}");
     static std::string inspectorInfo;
-    inspectorInfo = NG::Inspector::GetInspectorOfNode(OHOS::Ace::AceType::Claim<FrameNode>(currentNode));
+    inspectorInfo = NG::Inspector::GetInspectorOfNode(Keels::Ace::AceType::Claim<FrameNode>(currentNode));
     return inspectorInfo.c_str();
 }
 
 ArkUINodeHandle GetFrameNodeById(ArkUI_Int32 nodeId)
 {
-    auto node = OHOS::Ace::ElementRegister::GetInstance()->GetNodeById(nodeId);
-    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
+    auto node = Keels::Ace::ElementRegister::GetInstance()->GetNodeById(nodeId);
+    return reinterpret_cast<ArkUINodeHandle>(Keels::Ace::AceType::RawPtr(node));
 }
 
 ArkUINodeHandle GetFrameNodeByUniqueId(ArkUI_Int32 uniqueId)
 {
-    auto node = AceType::DynamicCast<NG::UINode>(OHOS::Ace::ElementRegister::GetInstance()->GetNodeById(uniqueId));
+    auto node = AceType::DynamicCast<NG::UINode>(Keels::Ace::ElementRegister::GetInstance()->GetNodeById(uniqueId));
     CHECK_NULL_RETURN(node, nullptr);
     if (node->GetTag() == "root" || node->GetTag() == "stage" || node->GetTag() == "page") {
         return nullptr;
@@ -410,19 +410,19 @@ ArkUINodeHandle GetFrameNodeByUniqueId(ArkUI_Int32 uniqueId)
         }
     }
 
-    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
+    return reinterpret_cast<ArkUINodeHandle>(Keels::Ace::AceType::RawPtr(node));
 }
 
 ArkUINodeHandle GetFrameNodeByKey(ArkUI_CharPtr key)
 {
     auto node = NG::Inspector::GetFrameNodeByKey(key, true);
-    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
+    return reinterpret_cast<ArkUINodeHandle>(Keels::Ace::AceType::RawPtr(node));
 }
 
 ArkUINodeHandle GetAttachedFrameNodeById(ArkUI_CharPtr key)
 {
     auto node = ElementRegister::GetInstance()->GetAttachedFrameNodeById(key);
-    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
+    return reinterpret_cast<ArkUINodeHandle>(Keels::Ace::AceType::RawPtr(node));
 }
 
 ArkUINodeHandle GetFirstUINode(ArkUINodeHandle node)
@@ -526,4 +526,4 @@ const CJUIFrameNodeModifier* GetCJUIFrameNodeModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

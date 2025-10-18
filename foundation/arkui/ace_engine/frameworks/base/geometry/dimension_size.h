@@ -24,7 +24,7 @@
 #include "base/geometry/dimension.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class DimensionSize {
 public:
@@ -93,6 +93,6 @@ private:
     Dimension height_ = 0.0_vp;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_DIMENSION_SIZE_H

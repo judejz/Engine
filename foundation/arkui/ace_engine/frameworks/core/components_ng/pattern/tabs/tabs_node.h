@@ -22,7 +22,7 @@
 #include "core/components_ng/base/group_node.h"
 #include "core/components_ng/pattern/tabs/tabs_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t SWIPER_INDEX = 0;
 constexpr int32_t DIVIDER_INDEX = 1;
@@ -163,5 +163,5 @@ private:
     std::map<int32_t, RefPtr<UINode>> builderNode_; // Key is id of TabContent, value is id of builder of TabBar.
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TABS_NODE_H

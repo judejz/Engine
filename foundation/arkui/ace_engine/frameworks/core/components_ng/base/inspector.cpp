@@ -34,7 +34,7 @@
 #include "frameworks/base/memory/type_info_base.h"
 #include "foundation/arkui/ace_engine/frameworks/base/utils/utf.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const char INSPECTOR_TYPE[] = "$type";
 const char INSPECTOR_ID[] = "$ID";
@@ -137,7 +137,7 @@ void GetFrameNodeChildren(const RefPtr<NG::UINode>& uiNode, std::vector<RefPtr<N
 }
 
 void GetSpanInspector(
-    const RefPtr<NG::UINode>& parent, std::unique_ptr<OHOS::Ace::JsonValue>& jsonNodeArray, int pageId)
+    const RefPtr<NG::UINode>& parent, std::unique_ptr<Keels::Ace::JsonValue>& jsonNodeArray, int pageId)
 {
     // span rect follows parent text size
     auto spanParentNode = parent->GetParent();
@@ -175,7 +175,7 @@ void GetSpanInspector(
     jsonNodeArray->PutRef(std::move(jsonNode));
 }
 
-void GetInspectorChildren(const RefPtr<NG::UINode>& parent, std::unique_ptr<OHOS::Ace::JsonValue>& jsonNodeArray,
+void GetInspectorChildren(const RefPtr<NG::UINode>& parent, std::unique_ptr<Keels::Ace::JsonValue>& jsonNodeArray,
     int pageId, bool isActive, const InspectorFilter& filter = InspectorFilter(), uint32_t depth = UINT32_MAX,
     bool isLayoutInspector = false)
 {
@@ -264,7 +264,7 @@ void GetFrameNodeChildren(const RefPtr<NG::UINode>& uiNode, std::vector<RefPtr<N
 }
 
 void GetSpanInspector(
-    const RefPtr<NG::UINode>& parent, std::unique_ptr<OHOS::Ace::JsonValue>& jsonNodeArray, int pageId)
+    const RefPtr<NG::UINode>& parent, std::unique_ptr<Keels::Ace::JsonValue>& jsonNodeArray, int pageId)
 {
     // span rect follows parent text size
     auto spanParentNode = parent->GetParent();
@@ -290,7 +290,7 @@ void GetSpanInspector(
     jsonNodeArray->PutRef(std::move(jsonNode));
 }
 
-void GetCustomNodeInfo(const RefPtr<NG::UINode>& customNode, std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode)
+void GetCustomNodeInfo(const RefPtr<NG::UINode>& customNode, std::unique_ptr<Keels::Ace::JsonValue>& jsonNode)
 {
     // custom node rect follows parent size
     auto hostNode = customNode->GetParent();
@@ -312,7 +312,7 @@ void GetCustomNodeInfo(const RefPtr<NG::UINode>& customNode, std::unique_ptr<OHO
     jsonNode->Put(INSPECTOR_CUSTOM_VIEW_TAG, node->GetCustomTag().c_str());
 }
 
-void GetInspectorChildren(const RefPtr<NG::UINode>& parent, std::unique_ptr<OHOS::Ace::JsonValue>& jsonNodeArray,
+void GetInspectorChildren(const RefPtr<NG::UINode>& parent, std::unique_ptr<Keels::Ace::JsonValue>& jsonNodeArray,
     int pageId, bool isActive, const InspectorFilter& filter = InspectorFilter(), uint32_t depth = UINT32_MAX,
     bool isLayoutInspector = false)
 {
@@ -639,7 +639,7 @@ std::string Inspector::GetSubWindowInspector(bool isLayoutInspector)
     return GetInspectorInfo(children, 0, std::move(jsonRoot), isLayoutInspector);
 }
 
-void FillSimplifiedInspectorAttrs(const RefPtr<NG::UINode>& parent, std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode)
+void FillSimplifiedInspectorAttrs(const RefPtr<NG::UINode>& parent, std::unique_ptr<Keels::Ace::JsonValue>& jsonNode)
 {
     auto tmpJson = JsonUtil::Create(true);
 
@@ -662,7 +662,7 @@ void FillSimplifiedInspectorAttrs(const RefPtr<NG::UINode>& parent, std::unique_
 }
 
 void GetSimplifiedSpanInspector(
-    const RefPtr<NG::UINode>& parent, std::unique_ptr<OHOS::Ace::JsonValue>& jsonNodeArray, int pageId)
+    const RefPtr<NG::UINode>& parent, std::unique_ptr<Keels::Ace::JsonValue>& jsonNodeArray, int pageId)
 {
     // span rect follows parent text size
     auto spanParentNode = parent->GetParent();
@@ -680,7 +680,7 @@ void GetSimplifiedSpanInspector(
 }
 
 void GetSimplifiedInspectorChildren(
-    const RefPtr<NG::UINode>& parent, std::unique_ptr<OHOS::Ace::JsonValue>& jsonNodeArray, int pageId, bool isActive)
+    const RefPtr<NG::UINode>& parent, std::unique_ptr<Keels::Ace::JsonValue>& jsonNodeArray, int pageId, bool isActive)
 {
     // Span is a special case in Inspector since span inherits from UINode
     if (AceType::InstanceOf<SpanNode>(parent)) {
@@ -837,4 +837,4 @@ void Inspector::RemoveOffscreenNode(RefPtr<FrameNode> node)
     offscreenNodes.erase(node);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

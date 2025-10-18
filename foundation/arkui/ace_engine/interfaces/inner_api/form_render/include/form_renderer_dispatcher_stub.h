@@ -23,7 +23,7 @@
 #include "iremote_object.h"
 #include "iremote_stub.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 /**
  * @class FormRendererDispatcherStub
@@ -58,5 +58,5 @@ private:
     DISALLOW_COPY_AND_MOVE(FormRendererDispatcherStub);
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DISPATCHER_STUB_H

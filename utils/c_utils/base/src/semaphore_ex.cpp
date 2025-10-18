@@ -25,7 +25,7 @@
 
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 void Semaphore::Wait()
 {
     std::unique_lock<std::mutex> lck(mutex_);
@@ -42,4 +42,4 @@ void Semaphore::Post()
     }
 }
 
-} // namespace OHOS
+} // namespace Keels

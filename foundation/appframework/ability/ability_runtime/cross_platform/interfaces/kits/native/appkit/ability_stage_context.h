@@ -19,7 +19,7 @@
 #include "configuration.h"
 #include "context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class AbilityStageContext : public Context {
@@ -60,5 +60,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_ABILITY_STAGE_CONTEXT_H

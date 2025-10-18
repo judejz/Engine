@@ -17,7 +17,7 @@
 
 #include "test/mock/core/rosen/mock_canvas.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SwiperTestNg::SetUpTestSuite()
 {
     TestNG::SetUpTestSuite();
@@ -1980,4 +1980,4 @@ HWTEST_F(SwiperTestNg, SwiperSetFrameRateTest001, TestSize.Level1)
     EXPECT_EQ(iter->second, expectedRate);
     EXPECT_TRUE(frameRateManager->isRateChanged_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

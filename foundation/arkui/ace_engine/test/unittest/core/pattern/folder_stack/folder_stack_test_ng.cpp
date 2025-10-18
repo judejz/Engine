@@ -38,7 +38,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float ZERO = 0.0f;
 const OffsetF ORIGIN_POINT(ZERO, ZERO);
@@ -634,4 +634,4 @@ HWTEST_F(FolderStackTestNg, FolderStackTestNgTest015, TestSize.Level1)
     container->SetOrientation(Orientation::SENSOR);
     pattern->SetAutoRotate();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

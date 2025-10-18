@@ -20,7 +20,7 @@
 #include "core/components_ng/syntax/content_slot_model_ng.h"
 #include "core/components_ng/syntax/node_content.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSContentSlot::JSBind(BindingTarget globalObj)
 {
@@ -78,4 +78,4 @@ void JSNodeContent::JSBind(BindingTarget globalObj)
     JSClass<NG::NodeContent>::Bind(globalObj, JSNodeContent::Constructor, JSNodeContent::Destructor);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

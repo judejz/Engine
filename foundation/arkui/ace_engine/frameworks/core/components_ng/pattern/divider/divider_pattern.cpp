@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/divider/divider_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool DividerPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config)
 {
     if (config.skipMeasure || dirty->SkipMeasureContent()) {
@@ -31,4 +31,4 @@ bool DividerPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty
     strokeWidthLimitation_ = dividerLayoutAlgorithm->GetStrokeWidthLimitation();
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

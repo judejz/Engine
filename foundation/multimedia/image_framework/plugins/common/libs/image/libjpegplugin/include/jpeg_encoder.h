@@ -24,9 +24,9 @@
 #include "jpeglib.h"
 #include "plugin_class_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
-class JpegEncoder : public AbsImageEncoder, public OHOS::MultimediaPlugin::PluginClassBase {
+class JpegEncoder : public AbsImageEncoder, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     JpegEncoder();
     ~JpegEncoder() override;
@@ -53,5 +53,5 @@ private:
     ICCProfileInfo iccProfileInfo_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // JPEG_ENCODER_H

@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "base/ressched/ressched_report.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const std::string RES_SCHED_CLIENT_SO = "libressched_client.z.so";
 }
@@ -34,4 +34,4 @@ ReportDataFunc LoadReportDataFunc()
     }
     return func;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

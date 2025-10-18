@@ -35,7 +35,7 @@
 
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr double LOCATION_X = 200.0;
@@ -2550,4 +2550,4 @@ HWTEST_F(GesturesTest, MultiLongPressRecognizer002, TestSize.Level1)
     ASSERT_TRUE(onLongPress.GetMultiLongPressCancel());
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

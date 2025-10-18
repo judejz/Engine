@@ -21,7 +21,7 @@
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 const bool KAWASE_BLUR_ENABLED = RSSystemProperties::GetKawaseEnabled();
 const auto BLUR_TYPE = KAWASE_BLUR_ENABLED ? Drawing::ImageBlurType::KAWASE : Drawing::ImageBlurType::GAUSS;
@@ -175,4 +175,4 @@ bool RSBlurFilter::CanSkipFrame() const
     return blurRadiusX_ > HEAVY_BLUR_THRESHOLD && blurRadiusY_ > HEAVY_BLUR_THRESHOLD;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

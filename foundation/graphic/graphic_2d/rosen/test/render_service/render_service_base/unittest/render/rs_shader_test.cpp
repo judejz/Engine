@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSShaderTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -79,4 +79,4 @@ HWTEST_F(RSShaderTest, CreateRSShaderTest001, TestSize.Level1)
     EXPECT_EQ(rsShader->GetDrawingShader(), nullptr);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

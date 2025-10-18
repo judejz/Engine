@@ -30,7 +30,7 @@
 #include "core/event/ace_event_handler.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class UpdateType {
     STYLE,
@@ -52,6 +52,6 @@ enum class HoverAnimationType : int32_t {
     UNKNOWN,
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_COMPONENT_H

@@ -15,7 +15,7 @@
 
 #include "tabs_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1501,4 +1501,4 @@ HWTEST_F(TabsAttrTestNg, TabsModelSetEdgeEffect001, TestSize.Level1)
     model.SetEdgeEffect(EdgeEffect::NONE);
     EXPECT_EQ(swiperPaintProperty_->GetEdgeEffect(), EdgeEffect::NONE);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

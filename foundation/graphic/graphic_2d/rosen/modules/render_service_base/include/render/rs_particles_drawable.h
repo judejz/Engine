@@ -20,7 +20,7 @@
 #include "draw/canvas.h"
 #include "image/image.h"
 #include "render/rs_image.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSParticlesDrawable {
 public:
@@ -60,5 +60,5 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_PARTICLE_DRAWABLE_H

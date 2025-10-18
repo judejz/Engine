@@ -49,7 +49,7 @@
 #include "extractor.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 #ifdef SUPPORT_GRAPHICS
@@ -1166,4 +1166,4 @@ bool HapManager::IsThemeSystemResEnableHap()
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

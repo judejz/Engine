@@ -25,7 +25,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const RefPtr<FrameNode> FRAME_NODE_PARENT =
     FrameNode::CreateFrameNode("parent", 0, AceType::MakeRefPtr<Pattern>(), true);
@@ -89,6 +89,6 @@ public:
     explicit TestNode(int32_t nodeId) : UINode("TestNode", nodeId) {}
     ~TestNode() override = default;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // TEST_UNITTEST_CORE_BASE_FRAME_NODE_TEST_NG_H

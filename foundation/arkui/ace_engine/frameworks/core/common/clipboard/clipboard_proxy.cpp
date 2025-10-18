@@ -17,7 +17,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 ClipboardProxy* ClipboardProxy::inst_ = nullptr;
 std::mutex ClipboardProxy::mutex_;
@@ -44,4 +44,4 @@ RefPtr<Clipboard> ClipboardProxy::GetClipboard(const RefPtr<TaskExecutor>& taskE
     return delegate_->GetClipboard(taskExecutor);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

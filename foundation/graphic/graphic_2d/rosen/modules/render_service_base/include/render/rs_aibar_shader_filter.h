@@ -17,7 +17,7 @@
 
 #include "render/rs_shader_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSAIBarShaderFilter : public RSShaderFilter {
 public:
@@ -35,6 +35,6 @@ private:
     friend class RSMarshallingHelper;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_AIBAR_SHADER_FILTER_H

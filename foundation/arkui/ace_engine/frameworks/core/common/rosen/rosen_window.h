@@ -26,7 +26,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/platform_window.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class RSWindow final : public PlatformWindow {
 public:
@@ -46,6 +46,6 @@ private:
     std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ROSEN_ROSEN_WINDOW_H

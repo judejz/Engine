@@ -18,13 +18,13 @@
 
 #include "core/components_ng/pattern/shape/path_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class PathModelImpl : public OHOS::Ace::PathModel {
+class PathModelImpl : public Keels::Ace::PathModel {
 public:
     void Create() override;
     void SetCommands(const std::string& pathCmd) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_PATH_MODEL_IMPL_H

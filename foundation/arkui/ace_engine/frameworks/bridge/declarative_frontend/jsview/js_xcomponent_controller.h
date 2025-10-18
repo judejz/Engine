@@ -20,7 +20,7 @@
 #include "bridge/declarative_frontend/engine/bindings.h"
 #include "core/components_ng/pattern/xcomponent/inner_xcomponent_controller.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSXComponentController : public Referenced {
 public:
     JSXComponentController() = default;
@@ -75,5 +75,5 @@ private:
     bool isImageAnalyzing_ = false;
     ACE_DISALLOW_COPY_AND_MOVE(JSXComponentController);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_XCOMPONENT_CONTROLLER_H

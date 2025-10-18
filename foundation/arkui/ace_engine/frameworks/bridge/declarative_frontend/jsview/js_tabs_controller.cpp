@@ -21,7 +21,7 @@
 #include "bridge/declarative_frontend/jsview/js_utils.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 #ifndef NG_BUILD
@@ -173,4 +173,4 @@ void JSTabsController::PreloadItems(const JSCallbackInfo& args)
     ReturnPromise(args, promise);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

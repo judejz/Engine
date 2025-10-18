@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 class AcquireFenceTrackerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -76,4 +76,4 @@ HWTEST_F(AcquireFenceTrackerTest, SetContainerNodeNum001, Function | MediumTest 
     int containerNodeNum = 1000;
     AcquireFenceTracker::SetContainerNodeNum(containerNodeNum);
 }
-} // namespace OHOS
+} // namespace Keels

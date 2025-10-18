@@ -24,7 +24,7 @@
 #include "base/log/log.h"
 #include "core/common/ime/text_input_proxy.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 
 static const char* const TEXT_INPUT_PLUGIN_CLASS_NAME = "ohos/ace/adapter/capability/editing/TextInputPluginBase";
@@ -346,4 +346,4 @@ void TextInputJni::ReleaseInstance(int32_t instanceId)
     g_jobjects.erase(instanceId);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

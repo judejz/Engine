@@ -21,7 +21,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSModifierManager;
 
@@ -44,6 +44,6 @@ private:
     static std::shared_ptr<RSModifierManagerMap> instance_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_MODIFIER_RS_MODIFIER_MANAGER_MAP_H

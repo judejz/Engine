@@ -15,10 +15,10 @@
 
 #include "adapter/android/osal/system_bar_style_ohos.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<SystemBarStyle> SystemBarStyle::CreateStyleFromJsObj(void* env, void* value)
 {
     LOGI("Not supported in previewer");
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

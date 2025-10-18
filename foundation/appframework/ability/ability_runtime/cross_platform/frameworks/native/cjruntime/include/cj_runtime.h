@@ -27,7 +27,7 @@
 using AppLibPathMap = std::map<std::string, std::vector<std::string>>;
 using AppLibPathVec = std::vector<std::string>;
 
-namespace OHOS {
+namespace Keels {
 struct CJUncaughtExceptionInfo;
 namespace AbilityRuntime {
 
@@ -87,6 +87,6 @@ private:
     static AppLibPathVec appLibPaths_;
 };
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ABILITY_RUNTIME_CJ_RUNTIME_H

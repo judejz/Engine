@@ -17,7 +17,7 @@
 
 #include "impl_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Matrix44::Matrix44() : impl_(ImplFactory::CreateMatrix44Impl()) {}
@@ -75,4 +75,4 @@ void Matrix44::SetCol(int column, scalar x, scalar y, scalar z, scalar w)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

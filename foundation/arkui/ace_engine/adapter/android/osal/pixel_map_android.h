@@ -17,7 +17,7 @@
 #include "pixel_map.h"
 #include "pixel_map_manager.h"
 #include "base/image/pixel_map.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PixelMapAndroid : public PixelMap {
     DECLARE_ACE_TYPE(PixelMapAndroid, PixelMap)
 public:
@@ -49,5 +49,5 @@ public:
 private:
     std::shared_ptr<Media::PixelMap> pixmap_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_PIXEL_MAP_ANDROID_H

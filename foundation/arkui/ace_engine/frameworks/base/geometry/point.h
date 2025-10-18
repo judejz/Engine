@@ -21,7 +21,7 @@
 #include "base/utils/utils.h"
 #include "core/event/ace_events.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT Point {
 public:
@@ -125,6 +125,6 @@ private:
     SourceType sourceType_ = SourceType::NONE;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_POINT_H

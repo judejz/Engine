@@ -20,7 +20,7 @@
 #include "core/components/common/properties/color.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr double MAX_OPACITY = 255.0;
@@ -81,4 +81,4 @@ void DOMSwiper::AdjustSpecialParamInLiteMode()
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

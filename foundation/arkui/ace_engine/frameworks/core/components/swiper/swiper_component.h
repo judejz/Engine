@@ -18,7 +18,7 @@
 
 #include "core/event/ace_event_handler.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using SwiperChangeEndListener = std::function<void(int32_t)>;
 using MoveCallback = std::function<void(int32_t)>;
@@ -44,6 +44,6 @@ private:
     int32_t index_ = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SWIPER_SWIPER_COMPONENT_H

@@ -20,11 +20,11 @@
 #include "core/components/slider/slider_component.h"
 #include "core/components/slider/slider_theme.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void SliderModelImpl::Create(float value, float step, float min, float max)
 {
-    auto sliderComponent = AceType::MakeRefPtr<OHOS::Ace::SliderComponent>(value, step, min, max);
+    auto sliderComponent = AceType::MakeRefPtr<Keels::Ace::SliderComponent>(value, step, min, max);
     ViewStackProcessor::GetInstance()->ClaimElementId(sliderComponent);
     auto theme = JSViewAbstract::GetTheme<SliderTheme>();
     CHECK_NULL_VOID(theme);
@@ -140,4 +140,4 @@ void SliderModelImpl::SetOnChange(std::function<void(float, int32_t)>&& eventOnC
     slider->SetOnChange(std::move(eventOnChange));
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

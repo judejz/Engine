@@ -27,7 +27,7 @@
 #include <malloc.h>
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr uint32_t PNGSize22 = 22;
 constexpr uint32_t PNGSize24 = 24;
 constexpr uint32_t PNGSize25 = 25;
@@ -850,4 +850,4 @@ uint8_t* PNGImageDecoder::GetFrameData(uint32_t index, uint32_t* size, bool oldW
 
     return frameData;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

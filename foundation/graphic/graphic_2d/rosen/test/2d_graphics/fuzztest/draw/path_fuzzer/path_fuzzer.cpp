@@ -23,7 +23,7 @@
 #include "draw/path.h"
 #include "utils/rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t MAX_ARRAY_SIZE = 5000;
@@ -279,19 +279,19 @@ bool PathFuzzTest006(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::PathAddFuzzTest(data, size);
-    OHOS::Rosen::Drawing::PathOpFuzzTest(data, size);
-    OHOS::Rosen::Drawing::PathFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::PathFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::PathFuzzTest003(data, size);
-    OHOS::Rosen::Drawing::PathFuzzTest004(data, size);
-    OHOS::Rosen::Drawing::PathFuzzTest005(data, size);
-    OHOS::Rosen::Drawing::PathFuzzTest006(data, size);
+    Keels::Rosen::Drawing::PathAddFuzzTest(data, size);
+    Keels::Rosen::Drawing::PathOpFuzzTest(data, size);
+    Keels::Rosen::Drawing::PathFuzzTest001(data, size);
+    Keels::Rosen::Drawing::PathFuzzTest002(data, size);
+    Keels::Rosen::Drawing::PathFuzzTest003(data, size);
+    Keels::Rosen::Drawing::PathFuzzTest004(data, size);
+    Keels::Rosen::Drawing::PathFuzzTest005(data, size);
+    Keels::Rosen::Drawing::PathFuzzTest006(data, size);
     return 0;
 }

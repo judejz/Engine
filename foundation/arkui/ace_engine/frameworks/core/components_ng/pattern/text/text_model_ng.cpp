@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/text_field/text_field_event_hub.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<TextModel> TextModel::instance_ = nullptr;
 std::mutex TextModel::mutex_;
@@ -55,9 +55,9 @@ TextModel* TextModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void TextModelNG::Create(const std::string& content)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -465,7 +465,7 @@ void TextModelNG::SetTextSelection(int32_t startIndex, int32_t endIndex)
 void TextModelNG::SetOnDragStart(NG::OnDragStartFunc&& onDragStart)
 {
     auto dragStart = [dragStartFunc = std::move(onDragStart)](
-                         const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+                         const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         auto dragInfo = dragStartFunc(event, extraParams);
         DragDropInfo info;
         info.extraInfo = dragInfo.extraInfo;
@@ -763,11 +763,11 @@ uint32_t TextModelNG::GetMaxLines(FrameNode* frameNode)
 
 TextAlign TextModelNG::GetTextAlign(FrameNode* frameNode)
 {
-    CHECK_NULL_RETURN(frameNode, OHOS::Ace::TextAlign::START);
+    CHECK_NULL_RETURN(frameNode, Keels::Ace::TextAlign::START);
     auto layoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
-    CHECK_NULL_RETURN(layoutProperty, OHOS::Ace::TextAlign::START);
+    CHECK_NULL_RETURN(layoutProperty, Keels::Ace::TextAlign::START);
     auto& textLineStyle = layoutProperty->GetTextLineStyle();
-    CHECK_NULL_RETURN(textLineStyle, OHOS::Ace::TextAlign::START);
+    CHECK_NULL_RETURN(textLineStyle, Keels::Ace::TextAlign::START);
     return textLineStyle->GetTextAlign().value_or(TextAlign::START);
 }
 
@@ -1139,4 +1139,4 @@ bool TextModelNG::GetHalfLeading(FrameNode* frameNode)
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TextLayoutProperty, HalfLeading, value, frameNode, value);
     return value;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

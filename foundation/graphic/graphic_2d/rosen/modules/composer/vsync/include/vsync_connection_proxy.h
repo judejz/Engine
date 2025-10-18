@@ -21,7 +21,7 @@
 #include "graphic_common.h"
 #include "ivsync_connection.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class VSyncConnectionProxy : public IRemoteProxy<IVSyncConnection> {
 public:
@@ -40,6 +40,6 @@ private:
     static inline BrokerDelegator<VSyncConnectionProxy> delegator_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // VSYNC_VSYNC_CONNECTION_PROXY_H

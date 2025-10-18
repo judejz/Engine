@@ -26,7 +26,7 @@
 #include "rs_trace.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 const std::string ANIMATION_LOG_PATH = "/etc/rosen/";
 const std::string CONFIG_FILE_NAME = "property.config";
@@ -196,4 +196,4 @@ bool RSPropertyTrace::IsNeedPropertyTrace(const std::string& nodeName)
     return needTraceAllNode_ || (nodeNameSet_.find(nodeName) != nodeNameSet_.end());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

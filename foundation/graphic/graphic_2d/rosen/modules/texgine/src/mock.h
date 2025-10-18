@@ -19,7 +19,7 @@
 #include <fstream>
 #include <system_error>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class MockIFStream : public std::ifstream {
@@ -46,6 +46,6 @@ bool StdFilesystemExists(const std::string& p);
 #endif
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_MOCK_H

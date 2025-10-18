@@ -43,7 +43,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 // Using UX spec: Constrain max height within 4/5 of screen height.
@@ -917,4 +917,4 @@ void DialogLayoutAlgorithm::UpdateIsScrollHeightNegative(LayoutWrapper* layoutWr
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

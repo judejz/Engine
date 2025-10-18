@@ -18,7 +18,7 @@
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "core/components_ng/pattern/waterflow/water_flow_sections.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 bool SetMarginProperty(const JSRef<JSObject>& paddingObj, NG::MarginProperty& margin)
 {
     std::optional<CalcDimension> left;
@@ -165,4 +165,4 @@ bool JSWaterFlowSections::ParseSectionOptions(
     section.onGetItemMainSizeByIndex = std::move(onGetItemMainSizeByIndex);
     return true;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

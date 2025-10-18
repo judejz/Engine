@@ -19,7 +19,7 @@
 #include <EGL/eglext.h>
 #include <GLES3/gl3.h>
 
-namespace OHOS {
+namespace Keels {
 class EGLCore {
 public:
     explicit EGLCore() {};
@@ -49,5 +49,5 @@ private:
     int height_ = 0;
     GLfloat widthpercent_;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // EGL_CORE_H

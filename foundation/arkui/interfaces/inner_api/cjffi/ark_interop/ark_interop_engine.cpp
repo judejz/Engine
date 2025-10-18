@@ -31,7 +31,7 @@ struct ARKTS_Engine_ {
     ArkNativeEngine* engine;
     std::unordered_map<std::string, std::string> loadedAbcs;
 #ifdef __OHOS__
-    std::shared_ptr<OHOS::AppExecFwk::EventHandler> eventHandler;
+    std::shared_ptr<Keels::AppExecFwk::EventHandler> eventHandler;
 #endif
 };
 
@@ -136,7 +136,7 @@ ARKTS_Engine ARKTS_CreateEngine()
 #ifdef __OHOS__
     uv_run(loop, UV_RUN_NOWAIT);
     auto fd = uv_backend_fd(loop);
-    uint32_t events = OHOS::AppExecFwk::FILE_DESCRIPTOR_INPUT_EVENT | OHOS::AppExecFwk::FILE_DESCRIPTOR_OUTPUT_EVENT;
+    uint32_t events = Keels::AppExecFwk::FILE_DESCRIPTOR_INPUT_EVENT | Keels::AppExecFwk::FILE_DESCRIPTOR_OUTPUT_EVENT;
     result->eventHandler->AddFileDescriptorListener(fd, events, std::make_shared<UVLoopHandler>(loop), "uvLoopTask");
 #endif
     return result;

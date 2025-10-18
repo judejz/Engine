@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/effect_component/effect_component_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void EffectComponentModelNG::Create()
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -31,4 +31,4 @@ void EffectComponentModelNG::Create()
         V2::EFFECT_COMPONENT_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<EffectComponentPattern>(); });
     stack->Push(frameNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

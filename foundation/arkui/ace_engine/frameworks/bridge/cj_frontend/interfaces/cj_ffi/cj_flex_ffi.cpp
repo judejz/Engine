@@ -18,8 +18,8 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "core/components_ng/pattern/flex/flex_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 namespace {
 const std::vector<FlexAlign> FLEX_ALIGNS = { FlexAlign::AUTO, FlexAlign::FLEX_START, FlexAlign::CENTER,
@@ -75,7 +75,7 @@ void FfiOHOSAceFrameworkFlexCreateByOptions(CJFlexOptions options)
 }
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void FlexCreateFlexComponent(CJFlexParams params)
 {
     FlexModel::GetInstance()->CreateFlexRow();
@@ -171,4 +171,4 @@ void FlexCreateWrapComponentByOptions(CJFlexOptions options)
             CalcDimension(options.crossSpace, static_cast<DimensionUnit>(options.crossSpaceUnit)));
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -21,7 +21,7 @@
 #include "frameworks/bridge/common/dom/dom_node.h"
 #include "frameworks/bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMQrcode final : public DOMNode {
     DECLARE_ACE_TYPE(DOMQrcode, DOMNode);
@@ -43,6 +43,6 @@ private:
     RefPtr<QrcodeComponent> qrcodeChild_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_DOM_DOM_QRCODE_H

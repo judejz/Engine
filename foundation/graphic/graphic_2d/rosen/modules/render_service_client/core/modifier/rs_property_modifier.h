@@ -18,7 +18,7 @@
 
 #include "modifier/rs_modifier.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSC_EXPORT RSBoundsModifier : public RSGeometryModifier {
 public:
@@ -1270,6 +1270,6 @@ protected:
     std::shared_ptr<RSRenderModifier> CreateRenderModifier() const override;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_MODIFIER_RS_PROPERTY_MODIFIER_H

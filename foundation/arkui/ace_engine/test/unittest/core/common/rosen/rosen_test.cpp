@@ -32,7 +32,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const std::string RET_TEST = "error";
 const std::string HAPPATTH = "/system/app/com.ohos.photos/Photos.hap";
@@ -429,4 +429,4 @@ HWTEST_F(RosenTest, CastToRosenTest0012, TestSize.Level1)
     auto ret = object.GetAsset(hapPath);
     EXPECT_EQ(ret, nullptr);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

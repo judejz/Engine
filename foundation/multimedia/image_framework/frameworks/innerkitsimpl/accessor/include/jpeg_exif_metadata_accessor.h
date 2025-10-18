@@ -23,7 +23,7 @@
 #include "data_buf.h"
 #include "metadata_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class JpegExifMetadataAccessor : public AbstractExifMetadataAccessor {
 public:
@@ -51,6 +51,6 @@ private:
     uint32_t UpdateData(uint8_t* dataBlob, uint32_t size);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_JPEG_EXIF_METADATA_ACCESSOR_H

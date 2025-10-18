@@ -20,7 +20,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/texttimer/text_timer_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextTimerConfiguration : public CommonConfiguration {
 public:
     TextTimerConfiguration(double count, bool isCountDown, bool started, int64_t elapsedTime, bool enabled)
@@ -33,7 +33,7 @@ public:
     uint64_t elapsedTime_ = 0;
 };
 using TextTimerMakeCallback = std::function<RefPtr<FrameNode>(const TextTimerConfiguration& textTimerConfiguration)>;
-class ACE_EXPORT TextTimerModelNG : public OHOS::Ace::TextTimerModel {
+class ACE_EXPORT TextTimerModelNG : public Keels::Ace::TextTimerModel {
 public:
     RefPtr<TextTimerController> Create() override;
     void SetFormat(const std::string& format) override;
@@ -55,6 +55,6 @@ public:
     static void SetTextShadow(FrameNode* frameNode, const std::vector<Shadow>& value);
     static void SetBuilderFunc(FrameNode* frameNode, TextTimerMakeCallback&& jsMake);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_TIMER_MODEL_NG_H

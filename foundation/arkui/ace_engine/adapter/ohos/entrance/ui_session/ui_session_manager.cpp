@@ -16,7 +16,7 @@
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 
 #include "adapter/ohos/entrance/ui_session/include/ui_service_hilog.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::mutex UiSessionManager::mutex_;
 constexpr int32_t ONCE_IPC_SEND_DATA_MAX_SIZE = 4096;
 UiSessionManager& UiSessionManager::GetInstance()
@@ -246,4 +246,4 @@ void UiSessionManager::SendBaseInfo(int32_t processId)
         reportService->SendBaseInfo(baseInfo_);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

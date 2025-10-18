@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr char sub[] = "-";
 constexpr char add[] = "+";
@@ -333,4 +333,4 @@ void CounterModelNG::SetBackgroundColor(FrameNode* frameNode, const Color& value
 {
     ACE_UPDATE_NODE_RENDER_CONTEXT(BackgroundColor, value, frameNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

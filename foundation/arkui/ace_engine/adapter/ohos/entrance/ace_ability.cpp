@@ -51,7 +51,7 @@
 #include "core/common/plugin_manager.h"
 #include "core/common/plugin_utils.h"
 #include "core/image/image_file_cache.h"
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 namespace {
 
@@ -99,8 +99,8 @@ FrontendType GetFrontendTypeFromManifest(const std::string& packagePath, const s
 
 } // namespace
 
-using namespace OHOS::AAFwk;
-using namespace OHOS::AppExecFwk;
+using namespace Keels::AAFwk;
+using namespace Keels::AppExecFwk;
 
 using AcePlatformFinish = std::function<void()>;
 using AcePlatformStartAbility = std::function<void(const std::string& address)>;
@@ -142,14 +142,14 @@ const std::string AceAbility::PAGE_URI = "url";
 const std::string AceAbility::CONTINUE_PARAMS_KEY = "__remoteData";
 
 REGISTER_AA(AceAbility)
-void AceWindowListener::OnDrag(int32_t x, int32_t y, OHOS::Rosen::DragEvent event)
+void AceWindowListener::OnDrag(int32_t x, int32_t y, Keels::Rosen::DragEvent event)
 {
     CHECK_NULL_VOID(callbackOwner_);
     callbackOwner_->OnDrag(x, y, event);
 }
 
-void AceWindowListener::OnSizeChange(const sptr<OHOS::Rosen::OccupiedAreaChangeInfo>& info,
-    const std::shared_ptr<OHOS::Rosen::RSTransaction>& rsTransaction)
+void AceWindowListener::OnSizeChange(const sptr<Keels::Rosen::OccupiedAreaChangeInfo>& info,
+    const std::shared_ptr<Keels::Rosen::RSTransaction>& rsTransaction)
 {
     CHECK_NULL_VOID(callbackOwner_);
     callbackOwner_->OnSizeChange(info, rsTransaction);
@@ -167,14 +167,14 @@ uint32_t AceWindowListener::GetBackgroundColor()
     return callbackOwner_->GetBackgroundColor();
 }
 
-void AceWindowListener::OnSizeChange(OHOS::Rosen::Rect rect, OHOS::Rosen::WindowSizeChangeReason reason,
-    const std::shared_ptr<OHOS::Rosen::RSTransaction>& rsTransaction)
+void AceWindowListener::OnSizeChange(Keels::Rosen::Rect rect, Keels::Rosen::WindowSizeChangeReason reason,
+    const std::shared_ptr<Keels::Rosen::RSTransaction>& rsTransaction)
 {
     CHECK_NULL_VOID(callbackOwner_);
     callbackOwner_->OnSizeChange(rect, reason, rsTransaction);
 }
 
-void AceWindowListener::OnModeChange(OHOS::Rosen::WindowMode mode, bool hasDeco)
+void AceWindowListener::OnModeChange(Keels::Rosen::WindowMode mode, bool hasDeco)
 {
     CHECK_NULL_VOID(callbackOwner_);
     callbackOwner_->OnModeChange(mode, hasDeco);
@@ -198,7 +198,7 @@ bool AceWindowListener::OnInputEvent(const std::shared_ptr<MMI::AxisEvent>& axis
     return callbackOwner_->OnInputEvent(axisEvent);
 }
 
-void AceWindowListener::OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea avoidArea, OHOS::Rosen::AvoidAreaType type)
+void AceWindowListener::OnAvoidAreaChanged(const Keels::Rosen::AvoidArea avoidArea, Keels::Rosen::AvoidAreaType type)
 {
     CHECK_NULL_VOID(callbackOwner_);
     return callbackOwner_->OnAvoidAreaChanged(avoidArea, type);
@@ -238,9 +238,9 @@ void AceAbility::OnStart(const Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
     LOGI("AceAbility OnStart called, apiCompatibleVersion: %{public}d, apiTargetVersion: %{public}d, "
          "and apiReleaseType: %{public}s, useNewPipe: %{public}d",
         apiCompatibleVersion, apiTargetVersion, apiReleaseType.c_str(), useNewPipe);
-    OHOS::sptr<OHOS::Rosen::Window> window = Ability::GetWindow();
+    Keels::sptr<Keels::Rosen::Window> window = Ability::GetWindow();
     std::shared_ptr<AceAbility> self = std::static_pointer_cast<AceAbility>(shared_from_this());
-    OHOS::sptr<AceWindowListener> aceWindowListener = new AceWindowListener(self);
+    Keels::sptr<AceWindowListener> aceWindowListener = new AceWindowListener(self);
     // register surface change callback and window mode change callback
     window->RegisterWindowChangeListener(aceWindowListener);
     // register drag event callback
@@ -282,7 +282,7 @@ void AceAbility::OnStart(const Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
             LOGW("localeInfo is null.");
             AceApplicationInfo::GetInstance().SetLocale("", "", "", "");
         }
-        if (resConfig->GetColorMode() == OHOS::Global::Resource::ColorMode::DARK) {
+        if (resConfig->GetColorMode() == Keels::Global::Resource::ColorMode::DARK) {
             SystemProperties::SetColorMode(ColorMode::DARK);
             LOGI("UIContent set dark mode");
         } else {
@@ -314,10 +314,10 @@ void AceAbility::OnStart(const Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
     FrontendType frontendType = GetFrontendTypeFromManifest(packagePath, srcPath, isHap);
     useNewPipe = useNewPipe && (frontendType == FrontendType::ETS_CARD || frontendType == FrontendType::DECLARATIVE_JS);
 #ifdef ENABLE_ROSEN_BACKEND
-    std::shared_ptr<OHOS::Rosen::RSUIDirector> rsUiDirector;
+    std::shared_ptr<Keels::Rosen::RSUIDirector> rsUiDirector;
 #ifndef NG_BUILD
     if (SystemProperties::GetRosenBackendEnabled() && !useNewPipe) {
-        rsUiDirector = OHOS::Rosen::RSUIDirector::Create();
+        rsUiDirector = Keels::Rosen::RSUIDirector::Create();
         auto surfaceNode = window->GetSurfaceNode();
         rsUiDirector->SetRSSurfaceNode(surfaceNode);
         rsUiDirector->SetCacheDir(cacheDir);
@@ -414,7 +414,7 @@ void AceAbility::OnStart(const Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
         Ace::Platform::UIEnvCallback callback = nullptr;
 #ifdef ENABLE_ROSEN_BACKEND
         callback = [window, id = abilityId_, aceView, rsUiDirector](
-                       const OHOS::Ace::RefPtr<OHOS::Ace::PipelineContext>& context) mutable {
+                       const Keels::Ace::RefPtr<Keels::Ace::PipelineContext>& context) mutable {
             if (rsUiDirector) {
                 rsUiDirector->SetUITaskRunner(
                     [taskExecutor = Platform::AceContainer::GetContainer(id)->GetTaskExecutor(), id](
@@ -503,7 +503,7 @@ void AceAbility::OnStart(const Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
     auto windowRect = window->GetRect();
     if (!windowRect.IsUninitializedRect()) {
         LOGW("notify window rect explicitly");
-        OnSizeChange(windowRect, OHOS::Rosen::WindowSizeChangeReason::UNDEFINED);
+        OnSizeChange(windowRect, Keels::Rosen::WindowSizeChangeReason::UNDEFINED);
     }
     // run page.
     Platform::AceContainer::RunPage(abilityId_, parsedPageUrl, want.GetStringParam(START_PARAMS_KEY));
@@ -598,20 +598,20 @@ void AceAbility::OnConfigurationUpdated(const Configuration& configuration)
             auto container = weakContainer.Upgrade();
             CHECK_NULL_VOID(container);
             Platform::ParsedConfig parsedConfig;
-            parsedConfig.colorMode = configuration.GetItem(OHOS::AppExecFwk::GlobalConfigurationKey::SYSTEM_COLORMODE);
+            parsedConfig.colorMode = configuration.GetItem(Keels::AppExecFwk::GlobalConfigurationKey::SYSTEM_COLORMODE);
             parsedConfig.deviceAccess =
-                configuration.GetItem(OHOS::AppExecFwk::GlobalConfigurationKey::INPUT_POINTER_DEVICE);
-            parsedConfig.languageTag = configuration.GetItem(OHOS::AppExecFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE);
-            parsedConfig.direction = configuration.GetItem(OHOS::AppExecFwk::ConfigurationInner::APPLICATION_DIRECTION);
+                configuration.GetItem(Keels::AppExecFwk::GlobalConfigurationKey::INPUT_POINTER_DEVICE);
+            parsedConfig.languageTag = configuration.GetItem(Keels::AppExecFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE);
+            parsedConfig.direction = configuration.GetItem(Keels::AppExecFwk::ConfigurationInner::APPLICATION_DIRECTION);
             parsedConfig.densitydpi =
-                configuration.GetItem(OHOS::AppExecFwk::ConfigurationInner::APPLICATION_DENSITYDPI);
+                configuration.GetItem(Keels::AppExecFwk::ConfigurationInner::APPLICATION_DENSITYDPI);
             container->UpdateConfiguration(parsedConfig, configuration.GetName());
         },
         TaskExecutor::TaskType::UI, "ArkUIAbilityUpdateConfiguration");
     LOGI("AceAbility OnConfigurationUpdated called End, name:%{public}s", configuration.GetName().c_str());
 }
 
-void AceAbility::OnAbilityResult(int requestCode, int resultCode, const OHOS::AAFwk::Want& resultData)
+void AceAbility::OnAbilityResult(int requestCode, int resultCode, const Keels::AAFwk::Want& resultData)
 {
     LOGI("AceAbility OnAbilityResult called ");
     AbilityProcess::GetInstance()->OnAbilityResult(this, requestCode, resultCode, resultData);
@@ -624,7 +624,7 @@ bool AceAbility::OnStartContinuation()
     return ret;
 }
 
-bool AceAbility::OnSaveData(OHOS::AAFwk::WantParams& saveData)
+bool AceAbility::OnSaveData(Keels::AAFwk::WantParams& saveData)
 {
     LOGI("AceAbility OnSaveData called.");
     std::string data = Platform::AceContainer::OnSaveData(abilityId_);
@@ -636,30 +636,30 @@ bool AceAbility::OnSaveData(OHOS::AAFwk::WantParams& saveData)
         return false;
     }
     if (json->Contains(PAGE_URI)) {
-        saveData.SetParam(PAGE_URI, OHOS::AAFwk::String::Box(json->GetString(PAGE_URI)));
+        saveData.SetParam(PAGE_URI, Keels::AAFwk::String::Box(json->GetString(PAGE_URI)));
     }
     if (json->Contains(CONTINUE_PARAMS_KEY)) {
         std::string params = json->GetObject(CONTINUE_PARAMS_KEY)->ToString();
-        saveData.SetParam(CONTINUE_PARAMS_KEY, OHOS::AAFwk::String::Box(params));
+        saveData.SetParam(CONTINUE_PARAMS_KEY, Keels::AAFwk::String::Box(params));
     }
     return true;
 }
 
-bool AceAbility::OnRestoreData(OHOS::AAFwk::WantParams& restoreData)
+bool AceAbility::OnRestoreData(Keels::AAFwk::WantParams& restoreData)
 {
     LOGI("AceAbility OnRestoreData called.");
     if (restoreData.HasParam(PAGE_URI)) {
         auto value = restoreData.GetParam(PAGE_URI);
-        OHOS::AAFwk::IString* ao = OHOS::AAFwk::IString::Query(value);
+        Keels::AAFwk::IString* ao = Keels::AAFwk::IString::Query(value);
         if (ao != nullptr) {
-            remotePageUrl_ = OHOS::AAFwk::String::Unbox(ao);
+            remotePageUrl_ = Keels::AAFwk::String::Unbox(ao);
         }
     }
     if (restoreData.HasParam(CONTINUE_PARAMS_KEY)) {
         auto value = restoreData.GetParam(CONTINUE_PARAMS_KEY);
-        OHOS::AAFwk::IString* ao = OHOS::AAFwk::IString::Query(value);
+        Keels::AAFwk::IString* ao = Keels::AAFwk::IString::Query(value);
         if (ao != nullptr) {
-            remoteData_ = OHOS::AAFwk::String::Unbox(ao);
+            remoteData_ = Keels::AAFwk::String::Unbox(ao);
         }
     }
     return true;
@@ -678,8 +678,8 @@ void AceAbility::OnRemoteTerminated()
     Platform::AceContainer::OnRemoteTerminated(abilityId_);
 }
 
-void AceAbility::OnSizeChange(const OHOS::Rosen::Rect& rect, OHOS::Rosen::WindowSizeChangeReason reason,
-    const std::shared_ptr<OHOS::Rosen::RSTransaction>& rsTransaction)
+void AceAbility::OnSizeChange(const Keels::Rosen::Rect& rect, Keels::Rosen::WindowSizeChangeReason reason,
+    const std::shared_ptr<Keels::Rosen::RSTransaction>& rsTransaction)
 {
     LOGI("width: %{public}u, height: %{public}u, left: %{public}d, top: %{public}d", rect.width_, rect.height_,
         rect.posX_, rect.posY_);
@@ -714,7 +714,7 @@ void AceAbility::OnSizeChange(const OHOS::Rosen::Rect& rect, OHOS::Rosen::Window
         TaskExecutor::TaskType::PLATFORM, "ArkUIAbilitySurfaceChanged");
 }
 
-void AceAbility::OnModeChange(OHOS::Rosen::WindowMode mode, bool hasDeco)
+void AceAbility::OnModeChange(Keels::Rosen::WindowMode mode, bool hasDeco)
 {
     LOGI("OnModeChange, window mode is %{public}d", mode);
     auto container = Platform::AceContainer::GetContainer(abilityId_);
@@ -726,19 +726,19 @@ void AceAbility::OnModeChange(OHOS::Rosen::WindowMode mode, bool hasDeco)
         [container, mode, hasDeco]() {
             auto pipelineContext = container->GetPipelineContext();
             CHECK_NULL_VOID(pipelineContext);
-            pipelineContext->ShowContainerTitle(mode == OHOS::Rosen::WindowMode::WINDOW_MODE_FLOATING, hasDeco);
+            pipelineContext->ShowContainerTitle(mode == Keels::Rosen::WindowMode::WINDOW_MODE_FLOATING, hasDeco);
         },
         TaskExecutor::TaskType::UI, "ArkUIWindowModeChange");
 }
 
-void AceAbility::OnSizeChange(const sptr<OHOS::Rosen::OccupiedAreaChangeInfo>& info,
-    const std::shared_ptr<OHOS::Rosen::RSTransaction>& rsTransaction)
+void AceAbility::OnSizeChange(const sptr<Keels::Rosen::OccupiedAreaChangeInfo>& info,
+    const std::shared_ptr<Keels::Rosen::RSTransaction>& rsTransaction)
 {
     auto rect = info->rect_;
     auto type = info->type_;
     Rect keyboardRect = Rect(rect.posX_, rect.posY_, rect.width_, rect.height_);
     LOGI("AceAbility OccupiedAreaChange rect:%{public}s type: %{public}d", keyboardRect.ToString().c_str(), type);
-    if (type == OHOS::Rosen::OccupiedAreaType::TYPE_INPUT) {
+    if (type == Keels::Rosen::OccupiedAreaType::TYPE_INPUT) {
         auto container = Platform::AceContainer::GetContainer(abilityId_);
         CHECK_NULL_VOID(container);
         auto taskExecutor = container->GetTaskExecutor();
@@ -765,7 +765,7 @@ void AceAbility::Dump(const std::vector<std::string>& params, std::vector<std::s
         [container, params, &info] { container->Dump(params, info); }, TaskExecutor::TaskType::UI, "ArkUIAbilityDump");
 }
 
-void AceAbility::OnDrag(int32_t x, int32_t y, OHOS::Rosen::DragEvent event)
+void AceAbility::OnDrag(int32_t x, int32_t y, Keels::Rosen::DragEvent event)
 {
     LOGI("AceAbility OnDrag called ");
     auto container = Platform::AceContainer::GetContainer(abilityId_);
@@ -774,16 +774,16 @@ void AceAbility::OnDrag(int32_t x, int32_t y, OHOS::Rosen::DragEvent event)
     CHECK_NULL_VOID(aceView);
     DragEventAction action;
     switch (event) {
-        case OHOS::Rosen::DragEvent::DRAG_EVENT_END:
+        case Keels::Rosen::DragEvent::DRAG_EVENT_END:
             action = DragEventAction::DRAG_EVENT_END;
             break;
-        case OHOS::Rosen::DragEvent::DRAG_EVENT_OUT:
+        case Keels::Rosen::DragEvent::DRAG_EVENT_OUT:
             action = DragEventAction::DRAG_EVENT_OUT;
             break;
-        case OHOS::Rosen::DragEvent::DRAG_EVENT_MOVE:
+        case Keels::Rosen::DragEvent::DRAG_EVENT_MOVE:
             action = DragEventAction::DRAG_EVENT_MOVE;
             break;
-        case OHOS::Rosen::DragEvent::DRAG_EVENT_IN:
+        case Keels::Rosen::DragEvent::DRAG_EVENT_IN:
         default:
             action = DragEventAction::DRAG_EVENT_START;
             break;
@@ -868,7 +868,7 @@ uint32_t AceAbility::GetBackgroundColor()
     return bgColor;
 }
 
-void AceAbility::OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea& avoidArea, OHOS::Rosen::AvoidAreaType type)
+void AceAbility::OnAvoidAreaChanged(const Keels::Rosen::AvoidArea& avoidArea, Keels::Rosen::AvoidAreaType type)
 {
     auto container = Platform::AceContainer::GetContainer((abilityId_));
     CHECK_NULL_VOID(container);
@@ -885,9 +885,9 @@ void AceAbility::OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea& avoidArea, OHO
     ContainerScope scope(abilityId_);
     taskExecutor->PostTask(
         [pipeline, safeArea, type]() {
-            if (type == OHOS::Rosen::AvoidAreaType::TYPE_SYSTEM) {
+            if (type == Keels::Rosen::AvoidAreaType::TYPE_SYSTEM) {
                 pipeline->UpdateSystemSafeArea(safeArea);
-            } else if (type == OHOS::Rosen::AvoidAreaType::TYPE_CUTOUT) {
+            } else if (type == Keels::Rosen::AvoidAreaType::TYPE_CUTOUT) {
                 pipeline->UpdateCutoutSafeArea(safeArea);
             }
         },
@@ -895,4 +895,4 @@ void AceAbility::OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea& avoidArea, OHO
 }
 
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

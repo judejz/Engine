@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 // stores module information about an application
 struct ModuleInfo {
@@ -26,5 +26,5 @@ struct ModuleInfo {
     std::string moduleSourceDir;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_INTERFACES_INNERKITS_APPEXECFWK_BASE_INCLUDE_MODULE_INFO_H

@@ -39,7 +39,7 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct RSSurfaceNodeConfig {
     std::string SurfaceNodeName = "SurfaceNode";
@@ -109,7 +109,7 @@ public:
     void SetTextureExport(bool isTextureExportNode) override;
 
 #ifndef ROSEN_CROSS_PLATFORM
-    sptr<OHOS::Surface> GetSurface() const;
+    sptr<Keels::Surface> GetSurface() const;
 #endif
     void SetColorSpace(GraphicColorGamut colorSpace);
     GraphicColorGamut GetColorSpace()
@@ -199,6 +199,6 @@ private:
     friend class RSSurfaceCallback;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_SURFACE_NODE_H

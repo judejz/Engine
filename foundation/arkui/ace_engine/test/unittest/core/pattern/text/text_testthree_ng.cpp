@@ -15,7 +15,7 @@
 
 #include "text_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1173,7 +1173,7 @@ HWTEST_F(TextTestThreeNg, HandleDragEvent001, TestSize.Level1)
      * @tc.steps: step2. test text OnDragStart.
      * @tc.expect: expect OnDragStart result return GetSelectedText range [2, 6], status: Status::DRAGGING
      */
-    auto event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     auto gesture = frameNode->GetOrCreateGestureEventHub();
     EXPECT_TRUE(gesture->GetTextDraggable());
     gesture->SetIsTextDraggable(true);
@@ -1253,7 +1253,7 @@ HWTEST_F(TextTestThreeNg, HandleDragEvent002, TestSize.Level1)
      * @tc.steps: step2. test textPattern OnDragStart.
      * @tc.expect: expect childSpanNode selected add into dragResultObjects.
      */
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     auto eventHub = frameNode->GetEventHub<EventHub>();
     auto onDragStart = eventHub->GetDefaultOnDragStart();
     auto dragDropInfo = onDragStart(dragEvent, "");
@@ -1310,7 +1310,7 @@ HWTEST_F(TextTestThreeNg, GetTextResultObject001, TestSize.Level1)
      *    SPAN_URL dragResult range [0, 13], the SPAN_PHONE dragResult range [0, 2]
      */
     pattern->textSelector_.Update(0, 15);
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     auto eventHub = frameNode->GetEventHub<EventHub>();
     auto onDragStart = eventHub->GetDefaultOnDragStart();
     auto dragDropInfo = onDragStart(dragEvent, "");
@@ -1379,7 +1379,7 @@ HWTEST_F(TextTestThreeNg, GetSymbolSpanResultObject001, TestSize.Level1)
      * @tc.steps: step2. symbol spanNode drag select range as expected.
      * @tc.expect: symbol spanNode len is 2, thus last dragResultObject is partial selected, range [0, 1]
      */
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     auto eventHub = frameNode->GetEventHub<EventHub>();
     auto onDragStart = eventHub->GetDefaultOnDragStart();
     pattern->dragResultObjects_.clear();
@@ -1453,7 +1453,7 @@ HWTEST_F(TextTestThreeNg, GetImageResultObject001, TestSize.Level1)
      *     dragResultObjects_ size is 2.
      */
     pattern->textSelector_.Update(0, 20);
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     auto eventHub = frameNode->GetEventHub<EventHub>();
     auto onDragStart = eventHub->GetDefaultOnDragStart();
     auto dragDropInfo = onDragStart(dragEvent, "");
@@ -1797,7 +1797,7 @@ HWTEST_F(TextTestThreeNg, CreateParagphDragTest001, TestSize.Level1)
      * @tc.steps: step2. test text OnDragStart.
      * @tc.expect: expect createParagraphDrag run normally.
      */
-    auto event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     auto gesture = frameNode->GetOrCreateGestureEventHub();
     EXPECT_TRUE(gesture->GetTextDraggable());
     gesture->SetIsTextDraggable(true);
@@ -1924,4 +1924,4 @@ HWTEST_F(TextTestThreeNg, UpdateFontFeature001, TestSize.Level1)
     TextModelNG::SetFontFeature(frameNode, FONT_FEATURE_VALUE_1);
     EXPECT_EQ(textLayoutProperty->GetFontFeature(), FONT_FEATURE_VALUE_1);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

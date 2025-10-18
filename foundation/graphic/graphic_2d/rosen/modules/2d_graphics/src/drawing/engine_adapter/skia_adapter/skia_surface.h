@@ -22,7 +22,7 @@
 #include "draw/surface.h"
 #include "impl_interface/surface_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaSurface : public SurfaceImpl {
@@ -79,5 +79,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // SKIA_SURFACE_H

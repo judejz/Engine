@@ -22,7 +22,7 @@
 
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 const uint8_t MAX_DIR_LENGTH = 15;
 const uint8_t MAX_DIR_LEVEL = 10;
 const uint8_t MAX_DIR_NUM = 10;
@@ -72,12 +72,12 @@ void DirectoryTestFunc(FuzzedDataProvider* dataProvider)
     FUZZ_LOGI("DirectoryTestFunc end");
 }
 
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     FuzzedDataProvider dataProvider(data, size);
-    OHOS::DirectoryTestFunc(&dataProvider);
+    Keels::DirectoryTestFunc(&dataProvider);
     return 0;
 }

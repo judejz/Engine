@@ -18,12 +18,12 @@
 #include "bridge/cj_frontend/cppview/data_change_listener.h"
 #include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
-using namespace OHOS::FFI;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
+using namespace Keels::FFI;
 using namespace std;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 string LazyForEachFuncs::GenerateKey(int64_t index)
 {
@@ -124,4 +124,4 @@ void LazyForEachFuncs::RemoveChildGroupById(const std::string& composedId)
     cjFunc(GetID(), composedId.c_str());
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

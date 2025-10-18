@@ -24,7 +24,7 @@
 #include "base/utils/utils.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 RefPtr<MouseStyle> MouseStyle::CreateMouseStyle()
 {
@@ -169,4 +169,4 @@ void MouseStyleOhos::SetPointerVisible(MouseFormat pointerStyle) const
         inputManager->SetPointerVisible(false);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

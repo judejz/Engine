@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/dialog/custom_dialog_controller_model.h"
 
-namespace OHOS::Ace::Framework {
-class CustomDialogControllerModelImpl : public OHOS::Ace::CustomDialogControllerModel {
+namespace Keels::Ace::Framework {
+class CustomDialogControllerModelImpl : public Keels::Ace::CustomDialogControllerModel {
 public:
     void SetOpenDialog(DialogProperties& dialogProperties, const WeakPtr<AceType>& controller,
         std::vector<WeakPtr<AceType>>& dialogs, bool& pending, bool& isShown, std::function<void()>&& cancelTask,
@@ -41,5 +41,5 @@ private:
         bool& isShown, std::function<void()>&& cancelTask, RefPtr<AceType>& dialogComponent,
         RefPtr<AceType>& customDialog, std::list<DialogOperation>& dialogOperation);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_DIALOG_CUSTOM_DIALOG_CONTROLLER_MODEL_IMPL_H

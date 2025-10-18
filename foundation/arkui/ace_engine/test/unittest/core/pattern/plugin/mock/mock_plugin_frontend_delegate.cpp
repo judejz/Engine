@@ -15,7 +15,7 @@
 
 // #include "bridge/plugin_frontend/plugin_frontend_delegate.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 PluginFrontendDelegate::PluginFrontendDelegate(const RefPtr<TaskExecutor>& taskExecutor,
     const LoadJsCallback& loadCallback, const JsMessageDispatcherSetterCallback& transferCallback,
     const EventCallback& asyncEventCallback, const EventCallback& syncEventCallback,
@@ -350,4 +350,4 @@ RefPtr<PipelineBase> PluginFrontendDelegate::GetPipelineContext()
 void PluginFrontendDelegate::RebuildAllPages() {}
 
 void PluginFrontendDelegate::UpdatePlugin(const std::string& content) {}
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

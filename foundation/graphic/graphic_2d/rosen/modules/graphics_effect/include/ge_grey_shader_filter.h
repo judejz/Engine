@@ -18,7 +18,7 @@
 #include "ge_shader_filter.h"
 #include "ge_visual_effect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class GEGreyShaderFilter : public GEShaderFilter {
@@ -37,6 +37,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GRAPHICS_EFFECT_GE_GREY_SHADER_FILTER_H

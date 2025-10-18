@@ -15,7 +15,7 @@
 
 #include "rosen_text/typography_style.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 TextStyle TypographyStyle::GetTextStyle() const
 {
@@ -98,4 +98,4 @@ bool TypographyStyle::IsEllipsized() const
 #endif
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

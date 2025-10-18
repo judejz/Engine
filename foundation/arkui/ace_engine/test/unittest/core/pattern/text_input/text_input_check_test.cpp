@@ -15,7 +15,7 @@
 
 #include "text_input_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1093,4 +1093,4 @@ HWTEST_F(TextInputCheckTest, GetCaretMetrics, TestSize.Level1)
     EXPECT_EQ(caretMetrics.offset, OffsetF(0, 0));
     EXPECT_EQ(caretMetrics.height, 50);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

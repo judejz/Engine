@@ -18,8 +18,8 @@
 
 #include "ability_context.h"
 
-namespace OHOS::Ace::CJUtils {
+namespace Keels::Ace::CJUtils {
 void* LoadCjFrontend(bool isNewPipeline, bool isStageModel);
-bool IsCJFrontendContext(OHOS::AbilityRuntime::Context* context);
-} // namespace OHOS::Ace::CJUtils
+bool IsCJFrontendContext(Keels::AbilityRuntime::Context* context);
+} // namespace Keels::Ace::CJUtils
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_ENTRANCE_CJ_UTILS_H

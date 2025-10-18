@@ -5,14 +5,14 @@
 使用linux内核提供的驱动`dev/ashmem`，申请内核空间中的一块内存区域并映射至用户空间。利用其共享机制，可以实现较大数据量的进程间通信。
 
 ## 涉及功能
-### OHOS::Ashmem
+### Keels::Ashmem
 
 C++公共基础库中的Ashmem实现，用于操作匿名共享内存(Ashmem)。 
 
 #### 具体描述
 
 ```cpp
-class OHOS::Ashmem;
+class Keels::Ashmem;
 ```
 具体操作包括创建并映射一块ashmem内存区域并对其进行读写等。
 **提示**: 尽管被智能指针管理，Ashmem对象仍需手动解除映射并关闭。 
@@ -20,7 +20,7 @@ class OHOS::Ashmem;
 
 `#include <ashmem.h>`
 
-继承自 OHOS::RefBase
+继承自 Keels::RefBase
 
 #### Public Functions
 

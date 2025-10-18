@@ -19,15 +19,15 @@
 #include "core/components_ng/pattern/relative_container/relative_container_model.h"
 #include "frameworks/core/components/relative_container/relative_container_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT RelativeContainerModelImpl : public OHOS::Ace::RelativeContainerModel {
+class ACE_EXPORT RelativeContainerModelImpl : public Keels::Ace::RelativeContainerModel {
 public:
     void Create() override;
     void SetBarrier(const std::vector<BarrierInfo>& barrierInfo) override {}
     void SetGuideline(const std::vector<GuidelineInfo>& guidelineInfo) override {}
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_RELATIVE_CONTAINER_MODEL_IMPL_H

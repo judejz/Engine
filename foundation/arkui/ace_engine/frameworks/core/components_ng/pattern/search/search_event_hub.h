@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/search/search_gesture_event_hub.h"
 #include "core/common/recorder/event_recorder.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using ChangeAndSubmitEvent = std::function<void(const std::string)>;
 class SearchEventHub : public EventHub {
     DECLARE_ACE_TYPE(SearchEventHub, EventHub)
@@ -133,6 +133,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(SearchEventHub);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SEARCH_SEARCH_EVENT_HUB_H

@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/indexer/indexer_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 int32_t IndexerAccessibilityProperty::GetCollectionItemCounts() const
 {
     auto frameNode = host_.Upgrade();
@@ -63,4 +63,4 @@ std::string IndexerAccessibilityProperty::GetText() const
     }
     return "";
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

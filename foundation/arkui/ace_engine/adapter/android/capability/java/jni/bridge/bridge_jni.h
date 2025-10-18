@@ -26,7 +26,7 @@
 #include "base/utils/macros.h"
 #include "jni.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 using CallBackJsMethod = std::function<void(std::string)>;
 class BridgeJni {
 public:
@@ -71,5 +71,5 @@ public:
     static void ReleaseInstance(int32_t instanceId);
     static int32_t GetCurrentInstanceId();
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_CAPABILITY_JAVA_JNI_BRIDGE_ACE_BRIDGE_JNI_H

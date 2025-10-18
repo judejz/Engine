@@ -25,7 +25,7 @@
 #include <deque>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 /**
  * @brief Provides interfaces for thread-safe thread pool operations.
  *
@@ -113,7 +113,7 @@ private:
     bool running_;
 };
 
-} // namespace OHOS
+} // namespace Keels
 
 #endif
 

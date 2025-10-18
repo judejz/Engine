@@ -21,7 +21,7 @@
 #include "base/geometry/dimension.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct SelectDivider final {
     Dimension strokeWidth = 0.0_vp;
     Dimension startMargin = 0.0_vp;
@@ -34,6 +34,6 @@ struct SelectDivider final {
                (endMargin == itemDivider.endMargin) && (color == itemDivider.color) && (isRtl == itemDivider.isRtl);
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SELECT_SELECT_PROPERTIES_H

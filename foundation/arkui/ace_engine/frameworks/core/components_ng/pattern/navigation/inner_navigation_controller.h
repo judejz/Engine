@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "interfaces/inner_api/ace/navigation_controller.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 namespace NG {
 class NavigationPattern;
@@ -28,7 +28,7 @@ class NavigationPattern;
 /**
  * @class InnerNavigationController
  */
-class InnerNavigationController : public OHOS::Ace::NavigationController {
+class InnerNavigationController : public Keels::Ace::NavigationController {
 public:
     explicit InnerNavigationController(const WeakPtr<NG::NavigationPattern>& pattern, int32_t containerId);
     bool IsNavDestinationInTopStack() override;
@@ -43,5 +43,5 @@ private:
     int32_t containerId_;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_NAVIGATION_INNER_NAVIGATION_CONTROLLER_H

@@ -24,7 +24,7 @@
 
 #define ACE_REMOVE(...)
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 template<class T>
 class RefPtr;
@@ -489,6 +489,6 @@ private:
     RefCounter* refCounter_ { nullptr };
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_MEMORY_REFERENCED_H

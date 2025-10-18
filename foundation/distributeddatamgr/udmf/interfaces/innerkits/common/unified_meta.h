@@ -29,7 +29,7 @@
 #include "string_ex.h"
 #include "want.h"
 
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 enum UDType : int32_t {
     ENTITY = 0,
@@ -502,7 +502,7 @@ public:
 
 struct Object;
 using ValueType = std::variant<std::monostate, int32_t, int64_t, double, bool, std::string, std::vector<uint8_t>,
-    std::shared_ptr<OHOS::AAFwk::Want>, std::shared_ptr<OHOS::Media::PixelMap>, std::shared_ptr<Object>, nullptr_t>;
+    std::shared_ptr<Keels::AAFwk::Want>, std::shared_ptr<Keels::Media::PixelMap>, std::shared_ptr<Object>, nullptr_t>;
 
 struct Object {
     bool GetValue(const std::string& key, std::string& value);
@@ -532,5 +532,5 @@ bool ConvertVariant(T&& input, std::variant<Types...>& output)
 }
 } // namespace ObjectUtils
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels
 #endif // UNIFIED_META_H

@@ -15,7 +15,7 @@
 
 #include "byte_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Byte, Object, IByte);
 
@@ -62,4 +62,4 @@ sptr<IByte> Byte::Parse(const std::string& str) /* [in] */
     return object;
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels

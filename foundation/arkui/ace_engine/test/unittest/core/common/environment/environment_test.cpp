@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 // namespace
 class EnvironmentTest : public testing::Test {
 public:
@@ -91,4 +91,4 @@ HWTEST_F(EnvironmentTest, CastToEnvironmentTest003, TestSize.Level1)
     std::string value = environment->GetAccessibilityEnabled();
     EXPECT_EQ(value, RET_TEST);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

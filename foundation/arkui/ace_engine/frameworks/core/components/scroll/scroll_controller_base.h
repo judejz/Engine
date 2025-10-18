@@ -25,7 +25,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/event/ace_events.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr uint32_t POSITION_MIDDLE = 0;
 constexpr uint32_t POSITION_TOP = 1 << 0;
@@ -120,6 +120,6 @@ public:
 
     virtual void CloseAllSwipeActions(OnFinishFunc&& onFinishCallback) {}
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SCROLL_SCROLL_CONTROLLER_BASE_H

@@ -26,7 +26,7 @@
 #include "frameworks/core/pipeline/base/element_register.h"
 #include "foundation/arkui/ace_engine/frameworks/core/common/ace_application_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<ViewStackModel> ViewStackModel::instance_ = nullptr;
 std::mutex ViewStackModel::mutex_;
@@ -50,8 +50,8 @@ ViewStackModel* ViewStackModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 
 void JSViewStackProcessor::JSVisualState(const JSCallbackInfo& info)
 {
@@ -190,4 +190,4 @@ void JSViewStackProcessor::JsGetAndPushFrameNode(const JSCallbackInfo& info)
     ViewStackModel::GetInstance()->GetAndPushFrameNode(info[0]->ToString(), info[1]->ToNumber<int32_t>());
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

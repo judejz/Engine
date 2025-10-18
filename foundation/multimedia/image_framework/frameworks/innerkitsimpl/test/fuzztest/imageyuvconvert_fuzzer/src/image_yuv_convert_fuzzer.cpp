@@ -37,7 +37,7 @@
 #include "image_utils.h"
 #include "media_errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 constexpr int32_t TREE_ORIGINAL_WIDTH = 800;
@@ -645,13 +645,13 @@ void YuvToRgbFuzzTest001()
 }
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Media::RgbToYuvFuzzTest001();
-    OHOS::Media::YuvToRgbFuzzTest001();
+    Keels::Media::RgbToYuvFuzzTest001();
+    Keels::Media::YuvToRgbFuzzTest001();
     return 0;
 }

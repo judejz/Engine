@@ -18,11 +18,11 @@
 
 #include <cinttypes>
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 NGNativeTextAreaController::NGNativeTextAreaController() : FFIData()
 {
@@ -84,7 +84,7 @@ CJCaretOffset NGNativeTextAreaController::GetCaretOffset()
     }
     return result;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 void FfiOHOSAceFrameworkTextAreaCreate(const char* placeholder, const char* text, int64_t controllerId)
@@ -139,9 +139,9 @@ void FfiOHOSAceFrameworkTextAreaControllerSetTextSelection(
     if (selectionStart < 0) {
         selectionStart = 0;
     }
-    std::optional<OHOS::Ace::SelectionOptions> options = std::nullopt;
+    std::optional<Keels::Ace::SelectionOptions> options = std::nullopt;
     SelectionOptions optionTemp;
-    optionTemp.menuPolicy = static_cast<OHOS::Ace::MenuPolicy>(option);
+    optionTemp.menuPolicy = static_cast<Keels::Ace::MenuPolicy>(option);
     options = optionTemp;
     auto self = FFIData::GetData<NGNativeTextAreaController>(selfID);
     if (self != nullptr) {

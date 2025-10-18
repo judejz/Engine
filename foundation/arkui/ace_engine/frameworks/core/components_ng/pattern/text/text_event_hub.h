@@ -22,7 +22,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/components_ng/event/event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextEventHub : public EventHub {
     DECLARE_ACE_TYPE(TextEventHub, EventHub)
 
@@ -59,5 +59,5 @@ private:
     std::function<void(int32_t, int32_t)> onSelectionChange_;
     ACE_DISALLOW_COPY_AND_MOVE(TextEventHub);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_TEXT_EVENT_HUB_H

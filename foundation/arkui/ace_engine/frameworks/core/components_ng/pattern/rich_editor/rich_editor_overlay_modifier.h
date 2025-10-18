@@ -22,12 +22,12 @@
 #include "core/components_ng/pattern/text/text_overlay_modifier.h"
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RichEditorOverlayModifier : public TextOverlayModifier {
     DECLARE_ACE_TYPE(RichEditorOverlayModifier, TextOverlayModifier)
 
 public:
-    RichEditorOverlayModifier(const WeakPtr<OHOS::Ace::NG::Pattern>& pattern,
+    RichEditorOverlayModifier(const WeakPtr<Keels::Ace::NG::Pattern>& pattern,
         const WeakPtr<ScrollBarOverlayModifier>& scrollbarOverlayModifier, WeakPtr<ScrollEdgeEffect>&& edgeEffect);
     void SetCaretOffsetAndHeight(const OffsetF& cursorOffset, float height);
     void SetCaretColor(uint32_t caretColor);
@@ -73,5 +73,5 @@ private:
     PreviewTextStyle previewTextStyle_;
     ACE_DISALLOW_COPY_AND_MOVE(RichEditorOverlayModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

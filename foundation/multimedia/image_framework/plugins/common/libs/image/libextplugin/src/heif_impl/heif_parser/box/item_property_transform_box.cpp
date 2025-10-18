@@ -17,7 +17,7 @@
 
 static const uint8_t ROTATE_NINETY_DEGREES = 90;
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 heif_error HeifIrotBox::ParseContent(HeifStreamReader& reader)
 {
@@ -52,4 +52,4 @@ heif_error HeifImirBox::Write(HeifStreamWriter& writer) const
     return heif_error_ok;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

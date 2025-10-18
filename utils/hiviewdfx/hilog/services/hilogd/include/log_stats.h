@@ -23,7 +23,7 @@
 #include <hilog_common.h>
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 enum class StatsType {
     STATS_MASTER,
@@ -180,5 +180,5 @@ private:
     void UpdatePidTable(const StatsInfo &info);
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif // LOG_STATS_H

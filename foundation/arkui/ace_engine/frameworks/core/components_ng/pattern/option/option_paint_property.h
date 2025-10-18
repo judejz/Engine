@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/select/select_properties.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // PaintProperty are used to set paint properties.
 class ACE_EXPORT OptionPaintProperty : public PaintProperty {
@@ -89,6 +89,6 @@ private:
     float idealWidth_ = -1;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_OPTION_OPTION_PAINT_PROPERTY_H

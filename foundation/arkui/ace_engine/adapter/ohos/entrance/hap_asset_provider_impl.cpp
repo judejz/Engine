@@ -19,7 +19,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 bool HapAssetProviderImpl::Initialize(
     const std::string& hapPath, const std::vector<std::string>& assetBasePaths, bool useCache)
 {
@@ -151,7 +151,7 @@ bool HapAssetProviderImpl::GetFileInfo(const std::string& fileName, MediaFileInf
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_NULL_RETURN(runtimeExtractor_, false);
-    OHOS::AbilityBase::FileInfo fileInfoAbility;
+    Keels::AbilityBase::FileInfo fileInfoAbility;
     auto state = runtimeExtractor_->GetFileInfo(fileName, fileInfoAbility);
     if (!state) {
         LOGE("GetFileInfo failed, fileName=%{public}s", fileName.c_str());
@@ -164,4 +164,4 @@ bool HapAssetProviderImpl::GetFileInfo(const std::string& fileName, MediaFileInf
     fileInfo.lastModDate = fileInfoAbility.lastModDate;
     return true;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

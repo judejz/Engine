@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/common/font_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class FontPlatform : public AceType {
     DECLARE_ACE_TYPE(FontPlatform, AceType);
@@ -31,5 +31,5 @@ public:
     virtual bool GetSystemFont(const std::string& fontName, FontInfo& fontInfo) = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_FONT_FONT_PLATFORM_H

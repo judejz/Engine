@@ -15,7 +15,7 @@
 
 #include "image_test.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 static constexpr int32_t BITMAP_WIDTH = 300;
@@ -93,4 +93,4 @@ std::vector<ImageTest::TestFunc> ImageTest::ImageTestCase()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

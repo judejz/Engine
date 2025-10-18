@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/counter/counter_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<CounterNode> CounterNode::GetOrCreateCounterNode(
     const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
@@ -60,4 +60,4 @@ void CounterNode::DeleteChildFromGroup(int32_t slot)
     contentNode->RemoveChild(contentNode->GetFirstChild());
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

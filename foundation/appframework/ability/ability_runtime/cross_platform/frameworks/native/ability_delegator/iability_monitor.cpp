@@ -18,7 +18,7 @@
 
 using namespace std::chrono_literals;
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 IAbilityMonitor::IAbilityMonitor(const std::string& abilityName) : abilityName_(abilityName) {}
 
@@ -96,4 +96,4 @@ void IAbilityMonitor::OnWindowStageRestore(const std::weak_ptr<NativeReference>&
 
 void IAbilityMonitor::OnWindowStageDestroy(const std::weak_ptr<NativeReference>& abilityObj) {}
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

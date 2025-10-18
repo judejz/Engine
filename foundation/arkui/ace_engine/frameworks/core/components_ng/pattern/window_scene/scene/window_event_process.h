@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/window_scene/scene/window_node.h"
 #include "session/host/include/session.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WindowEventProcess {
     DECLARE_DELAYED_SINGLETON(WindowEventProcess);
 
@@ -52,5 +52,5 @@ private:
     wptr<Rosen::Session> lastDragSession_ { nullptr };
     std::shared_ptr<MMI::PointerEvent> lastDragPointEvent_ { nullptr };
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // OHOS_ACE_NG_WINDOW_SCENE_WINDOW_EVENT_PROCESS_H

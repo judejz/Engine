@@ -19,7 +19,7 @@
 #include "buffer_log.h"
 #include "sync_fence.h"
 
-namespace OHOS {
+namespace Keels {
 void TransactSurfaceDelegatorStub::SetSurface(sptr<Surface> surface) {}
 
 bool TransactSurfaceDelegatorStub::SetClient(sptr<IRemoteObject> surface)
@@ -47,4 +47,4 @@ NativeHandleT* TransactSurfaceDelegatorStub::ReadNativeHandleWithoutVersion(Mess
 {
     return nullptr;
 }
-} // namespace OHOS
+} // namespace Keels

@@ -20,17 +20,17 @@
 #include "convert.h"
 #include "typography.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::unique_ptr<TypographyCreate> TypographyCreate::Create(
-    const TypographyStyle& style, std::shared_ptr<OHOS::Rosen::FontCollection> collection)
+    const TypographyStyle& style, std::shared_ptr<Keels::Rosen::FontCollection> collection)
 {
     return std::make_unique<AdapterTextEngine::TypographyCreate>(style, collection);
 }
 
 namespace AdapterTextEngine {
 TypographyCreate::TypographyCreate(
-    const TypographyStyle& style, std::shared_ptr<OHOS::Rosen::FontCollection> collection)
+    const TypographyStyle& style, std::shared_ptr<Keels::Rosen::FontCollection> collection)
 {
     auto paragraphStyle = Convert(style);
     auto fontProviders = Convert(collection)->Get();
@@ -103,10 +103,10 @@ void TypographyCreate::AppendPlaceholder(const PlaceholderSpan& span)
     builder_->AppendSpan(anyspan);
 }
 
-std::unique_ptr<OHOS::Rosen::Typography> TypographyCreate::CreateTypography()
+std::unique_ptr<Keels::Rosen::Typography> TypographyCreate::CreateTypography()
 {
     return std::make_unique<Typography>(builder_->Build());
 }
 } // namespace AdapterTextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

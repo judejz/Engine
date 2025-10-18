@@ -19,7 +19,7 @@ namespace {
 constexpr double EXTRA_OFFSET = 1.0;
 } // namespace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 BorderImagePainter::BorderImagePainter(BorderImageProperty bdImageProps,
     const std::unique_ptr<BorderWidthProperty>& widthProp, const SizeF& paintSize, const RSImage& image,
     const DisplayScaleInfo& dipscaleInfo)
@@ -528,4 +528,4 @@ void BorderImagePainter::ParseNegativeNumberToZeroOrCeil(double& value)
     }
     value = std::ceil(value);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -19,7 +19,7 @@
 #include "core/components_ng/image_provider/adapter/rosen/drawing_image_data.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 static int32_t frameCount { 0 };
 #ifndef USE_ROSEN_DRAWING
 SkiaImageData::SkiaImageData(const void* data, size_t length)
@@ -118,4 +118,4 @@ std::string DrawingImageData::ToString() const
     return "";
 }
 #endif
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

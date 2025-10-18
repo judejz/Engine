@@ -24,7 +24,7 @@
 #include "core/components/theme/theme_constants_defines.h"
 #include "core/components_ng/pattern/container_modal/container_modal_view.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum ControlBtnColorType {
     NORMAL,
@@ -155,6 +155,6 @@ private:
     Color normalBtnImageHoverFillColor_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BUTTON_BUTTON_THEME_H

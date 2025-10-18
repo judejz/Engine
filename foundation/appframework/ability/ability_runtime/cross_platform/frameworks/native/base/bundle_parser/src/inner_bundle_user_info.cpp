@@ -15,7 +15,7 @@
 
 #include "inner_bundle_user_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace {
 const std::string INNER_BUNDLE_USER_INFO_UID = "uid";
@@ -64,4 +64,4 @@ void from_json(const nlohmann::json& jsonObject, InnerBundleUserInfo& innerBundl
         innerBundleUserInfo.bundleUserInfo, JsonType::OBJECT, false, parseResult, ArrayType::NOT_ARRAY);
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

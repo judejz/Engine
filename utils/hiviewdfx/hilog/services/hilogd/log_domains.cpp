@@ -18,7 +18,7 @@
 
 #include "log_domains.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 
@@ -103,4 +103,4 @@ bool IsValidDomain(LogType type, uint32_t domain)
     }
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

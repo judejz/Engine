@@ -21,7 +21,7 @@
 #include "base/log/log.h"
 #include "base/log/log_wrapper.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 const char SOURCES[] = "sources";
 const char NAMES[] = "names";
@@ -421,4 +421,4 @@ void RevSourceMap::StageModeSourceMapSplit(
         sourceMaps.emplace(key, curMapData);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

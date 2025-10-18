@@ -15,7 +15,7 @@
 
 #include "texgine_text_blob_builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::shared_ptr<RSTextBlobBuilder> TexgineTextBlobBuilder::GetTextBlobBuilder() const
@@ -43,4 +43,4 @@ std::shared_ptr<TexgineTextBlob> TexgineTextBlobBuilder::Make()
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

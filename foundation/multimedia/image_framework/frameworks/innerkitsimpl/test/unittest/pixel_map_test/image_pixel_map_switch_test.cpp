@@ -20,9 +20,9 @@
 #include "color_space.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 constexpr int32_t MAX_DIMENSION = INT32_MAX >> 2;
 static constexpr int32_t PIXEL_MAP_TEST_WIDTH = 3;
@@ -1193,4 +1193,4 @@ HWTEST_F(ImagePixelMapSwitchTest, ImagePixelMapSwitchTest035, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImagePixelMapSwitchTest: ImagePixelMapSwitchTest035 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

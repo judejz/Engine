@@ -24,7 +24,7 @@
 #include "base/log/dump_log.h"
 #include "core/components_ng/pattern/qrcode/qrcode_paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void QRCodePattern::OnAttachToFrameNode()
 {
@@ -85,4 +85,4 @@ FocusPattern QRCodePattern::GetFocusPattern() const
     focusPaintParam.SetPaintColor(focusedColor);
     return { FocusType::NODE, true, FocusStyleType::INNER_BORDER, focusPaintParam };
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

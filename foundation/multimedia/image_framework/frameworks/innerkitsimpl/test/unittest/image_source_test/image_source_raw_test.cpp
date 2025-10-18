@@ -25,9 +25,9 @@
 #include "pixel_map.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_DNG_PATH = "/data/local/tmp/image/test.dng";
 static const std::string IMAGE_INPUT_RAW_PATH = "/data/local/tmp/image/raw1.dng";
@@ -70,7 +70,7 @@ HWTEST_F(ImageSourceRawTest, RawImageDecode001, TestSize.Level3)
      * @tc.steps: step3. compress the pixel map to jpeg file.
      * @tc.expected: step3. pack pixel map success and compare the jpeg compress file size.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
 }
 
@@ -106,7 +106,7 @@ HWTEST_F(ImageSourceRawTest, RawImageDecode002, TestSize.Level3)
      * @tc.steps: step3. compress the pixel map to jpeg file.
      * @tc.expected: step3. pack pixel map success and compare the jpeg compress file size.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
 }
 
@@ -171,7 +171,7 @@ HWTEST_F(ImageSourceRawTest, RawImageDecode004, TestSize.Level3)
      * @tc.steps: step3. compress the pixel map to jpeg file.
      * @tc.expected: step3. pack pixel map success and compare the jpeg compress file size.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
 }
 
@@ -238,7 +238,7 @@ HWTEST_F(ImageSourceRawTest, RawImageDecode007, TestSize.Level3)
     ASSERT_EQ(ret, true);
     auto* buffer = reinterpret_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_DNG_PATH, buffer, bufferSize);
+    ret = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_DNG_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -268,7 +268,7 @@ HWTEST_F(ImageSourceRawTest, RawImageDecode007, TestSize.Level3)
      * @tc.expected: step3. pack pixel map success and compare the jpeg compress file size.
      */
     ImagePacker imagePacker;
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
     free(buffer);
 }
@@ -306,7 +306,7 @@ HWTEST_F(ImageSourceRawTest, RawImageDecode008, TestSize.Level3)
      * @tc.steps: step3. compress the pixel map to jpeg file.
      * @tc.expected: step3. pack pixel map success and the jpeg compress file size.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
 }
 
@@ -347,9 +347,9 @@ HWTEST_F(ImageSourceRawTest, RawImageDecode009, TestSize.Level3)
      * @tc.steps: step4. compress the pixel map to jpeg file.
      * @tc.expected: step4. pack pixel map success and compare the jpeg compress file size.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap1));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap1));
     ASSERT_NE(packSize, 0);
-    packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap2));
+    packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_DNG_FILE_PATH, std::move(pixelMap2));
     ASSERT_NE(packSize, 0);
 }
 
@@ -370,7 +370,7 @@ HWTEST_F(ImageSourceRawTest, RawImageDecode010, TestSize.Level3)
     ASSERT_EQ(ret, true);
     auto* buffer = reinterpret_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_DNG_PATH, buffer, bufferSize);
+    ret = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_DNG_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
     buffer[bufferSize] = 43;
     uint32_t errorCode = 0;
@@ -555,4 +555,4 @@ HWTEST_F(ImageSourceRawTest, RawGetEncodedFormat001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageSourceRawTest: RawGetEncodedFormat001 imageinfo2: " << imageinfo2.encodedFormat;
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

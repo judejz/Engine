@@ -23,7 +23,7 @@
 #include "base/memory/referenced.h"
 #include "base/memory/type_info_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class SwiperContentTransitionProxy : public AceType {
     DECLARE_ACE_TYPE(SwiperContentTransitionProxy, AceType);
@@ -99,6 +99,6 @@ struct SwiperContentAnimatedTransition {
     std::function<void(const RefPtr<SwiperContentTransitionProxy>&)> transition;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SWIPER_SWIPER_CONTENT_TRANSITION_PROXY_H

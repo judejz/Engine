@@ -22,7 +22,7 @@
 #include "base/utils/system_properties.h"
 #include "core/components/theme/resource_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 ResourceWrapper::ResourceWrapper(
     RefPtr<ThemeConstants>& themeConstants, RefPtr<ResourceAdapter>& resourceAdapter, ColorMode colorMode)
     : themeConstants_(themeConstants), resourceAdapter_(resourceAdapter), localColorMode_(colorMode)
@@ -38,4 +38,4 @@ ResourceWrapper::~ResourceWrapper()
         resourceAdapter_->UpdateColorMode(SystemProperties::GetColorMode());
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

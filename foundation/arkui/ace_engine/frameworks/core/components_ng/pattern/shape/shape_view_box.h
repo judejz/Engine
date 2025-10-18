@@ -18,7 +18,7 @@
 
 #include "base/geometry/dimension.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ShapeViewBox final {
 public:
@@ -98,6 +98,6 @@ private:
     Dimension height_ = Dimension(-1.0);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

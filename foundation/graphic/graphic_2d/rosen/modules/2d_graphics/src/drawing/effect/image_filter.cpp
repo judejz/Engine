@@ -19,7 +19,7 @@
 
 #include "impl_interface/image_filter_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 ImageFilter::ImageFilter(
@@ -181,4 +181,4 @@ ImageFilter::ImageFilter(FilterType t, std::shared_ptr<ShaderEffect> shader, con
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

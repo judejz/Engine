@@ -23,7 +23,7 @@
 #include "rs_trace.h"
 #include "xml_parser.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 static PolicyConfigData::ScreenSetting defaultScreenSetting;
@@ -496,4 +496,4 @@ void HgmMultiAppStrategy::CheckPackageInConfigList(const std::vector<std::string
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -16,7 +16,7 @@
 #include "common/rs_obj_abs_geometry.h"
 #include "utils/camera3d.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr unsigned RECT_POINT_NUM = 4;
 constexpr unsigned LEFT_TOP_POINT = 0;
@@ -395,4 +395,4 @@ const Drawing::Matrix& RSObjAbsGeometry::GetAbsMatrix() const
     return absMatrix_ ? *absMatrix_ : matrix_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

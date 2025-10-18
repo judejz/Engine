@@ -31,7 +31,7 @@
 #include "testing_save_layer_ops.h"
 #include "testing_shadowflags.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 enum class ClipOp {
     DIFFERENCE,
     INTERSECT,
@@ -132,5 +132,5 @@ public:
         return TestingMatrix();
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_CANVAS_H

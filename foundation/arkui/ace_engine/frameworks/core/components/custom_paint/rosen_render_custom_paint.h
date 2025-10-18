@@ -38,7 +38,7 @@
 #include "core/image/image_provider.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class RosenRenderCustomPaint {
 public:
     static double MeasureTextInner(const MeasureContext& context);
@@ -46,5 +46,5 @@ public:
     static bool IsApplyIndent(const MeasureContext& context, double& indent);
     static void ApplyLineHeightInNumUnit(const MeasureContext& context, Rosen::TextStyle& txtStyle);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CUSTOM_PAINT_ROSEN_RENDER_CUSTOM_PAINT_H

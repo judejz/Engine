@@ -16,7 +16,7 @@
 #define OHOS_RESOURCE_MANAGER_LOCK_H
 #include <mutex>
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 class Lock {
@@ -36,5 +36,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

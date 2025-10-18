@@ -28,7 +28,7 @@
     className(className&&) = delete; \
     className& operator=(className&&) = delete
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class NonCopyable {
 protected:
@@ -39,6 +39,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(NonCopyable);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_NONCOPYABLE_H

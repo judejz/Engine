@@ -23,7 +23,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ModelViewNG::Create(const ModelViewContext& context)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -156,4 +156,4 @@ std::optional<std::shared_ptr<Render3D::ShaderInputBuffer>> ModelViewNG::GetShad
     return paintProperty->CloneModelShaderInputBuffer();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

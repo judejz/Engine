@@ -24,7 +24,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 template<typename T, typename = std::enable_if_t<std::is_trivially_default_constructible<T>::value &&
                                                  std::is_trivially_destructible<T>::value>>
@@ -162,6 +162,6 @@ private:
     static constexpr uint32_t INT32VALUE = 0xFFFFFFFF;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CUSTOM_PAINT_CANVAS_PAINT_MEM_H

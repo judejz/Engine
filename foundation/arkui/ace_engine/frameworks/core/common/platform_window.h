@@ -23,7 +23,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using AceVsyncCallback = std::function<void(uint64_t, uint32_t)>;
 class AceView;
@@ -53,6 +53,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(PlatformWindow);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PLATFORM_WINDOW_H

@@ -18,7 +18,7 @@
 #include "base_types.h"
 #include "errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 #define INTERFACE_INNER struct
 
@@ -152,5 +152,5 @@ namespace AAFwk {
     } while (0);
 #endif
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_BASE_BASE_DEF_H

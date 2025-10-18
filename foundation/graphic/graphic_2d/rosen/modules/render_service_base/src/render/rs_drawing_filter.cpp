@@ -31,7 +31,7 @@
 #include "render/rs_maskcolor_shader_filter.h"
 #include "src/core/SkOpts.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr int SHADER_FILTERS_SIZE = 10;
@@ -351,4 +351,4 @@ void RSDrawingFilter::PostProcess(Drawing::Canvas& canvas)
     std::for_each(shaderFilters_.begin(), shaderFilters_.end(), [&](auto& filter) { filter->PostProcess(canvas); });
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -22,7 +22,7 @@
 #include "common/rs_macros.h"
 #include "event_handler.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSTransaction;
 
@@ -54,6 +54,6 @@ private:
     static RSSyncTransactionController* instance_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_SYNC_TRANSACTION_CONTROLLER_H

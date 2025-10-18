@@ -75,7 +75,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string CIRCLE_SVG_LABEL =
     "<svg width=\"400px\" height=\"400px\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"60px\" "
@@ -1980,4 +1980,4 @@ HWTEST_F(ParseTestNg, ParseNodeTest009, TestSize.Level1)
     svgNode->SetAttr("patterntransform", "testPatterntransform");
     EXPECT_EQ(svgNode->GetBaseAttributes().transform, "testPatterntransform");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

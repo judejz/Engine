@@ -33,7 +33,7 @@
 #include "core/event/ace_events.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class LayoutStyle {
     ALWAYS_CENTER,
     ALWAYS_AVERAGE_SPLIT,
@@ -161,5 +161,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TABS_TABS_MODEL_H

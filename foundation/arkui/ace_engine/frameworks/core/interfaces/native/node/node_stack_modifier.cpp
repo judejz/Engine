@@ -21,7 +21,7 @@
 #include "core/components/common/properties/alignment.h"
 #include "core/components_ng/pattern/stack/stack_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 Alignment DEFAULT_STACK_ALIGNMENT = Alignment::CENTER;
 constexpr int NUM_0 = 0;
@@ -123,4 +123,4 @@ const CJUIStackModifier* GetCJUIStackModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

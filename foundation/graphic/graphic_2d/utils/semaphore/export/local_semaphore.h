@@ -18,7 +18,7 @@
 
 #include <semaphore.h>
 
-namespace OHOS {
+namespace Keels {
 class LocalSemaphore {
 public:
     LocalSemaphore(int count = 0);
@@ -30,6 +30,6 @@ public:
 private:
     sem_t sem;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // UTILS_INCLUDE_LOCAL_SEMAPHORE_H

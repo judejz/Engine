@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::vector<ScoredSpan> GenScoredSpansByBreaks(const std::vector<std::pair<double, double>>& breaks)
@@ -250,4 +250,4 @@ HWTEST_F(LineBreakerTest, GenerateLineMetrics, TestSize.Level1)
 #undef PARAMFUNC
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

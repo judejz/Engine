@@ -17,7 +17,7 @@
 #include "base_def.h"
 #include "base_obj.h"
 #include "want_params.h"
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 class WantParams;
 INTERFACE(IWantParams, a75b9db6 - 9813 - 4371 - 8848 - d2966ce6ec68)
@@ -75,5 +75,5 @@ private:
     WantParams wantParams_;
 };
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_BASE_WANT_PARAMS_WRAPPER_H

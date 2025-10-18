@@ -23,7 +23,7 @@
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/render/paint_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT LinearSplitPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(LinearSplitPaintMethod, NodePaintMethod)
 public:
@@ -43,6 +43,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(LinearSplitPaintMethod);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LINEAR_SPLIT_LINEAR_SPLIT_PAINT_METHOD_H

@@ -23,7 +23,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/base/view_partial_update_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT ViewPartialUpdateModelNG : public ViewPartialUpdateModel {
 public:
@@ -37,6 +37,6 @@ public:
         std::function<void(const UpdateTask&)>&& emplaceTaskFunc) override;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_VIEW_PARTIAL_UPDATE_MODEL_NG_H

@@ -17,7 +17,7 @@
 #include "core/common/container.h"
 #include "frameworks/core/components_ng/pattern/navrouter/navdestination_group_node.h"
 #include "frameworks/core/components_ng/pattern/navrouter/navdestination_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void NavDestinationEventHub::FireOnDisappear()
 {
     auto navDestination = AceType::DynamicCast<NavDestinationGroupNode>(GetFrameNode());
@@ -190,4 +190,4 @@ bool NavDestinationEventHub::FireOnBackPressedEvent()
     }
     return false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

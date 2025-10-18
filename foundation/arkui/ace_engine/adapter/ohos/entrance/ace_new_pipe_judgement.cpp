@@ -23,7 +23,7 @@
 #include "base/utils/system_properties.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 const std::string CONFIG_PATH = "/etc/";
@@ -138,4 +138,4 @@ void AceNewPipeJudgement::InitAceNewPipeWithConfigFile()
     configFile.close();
     InitedAceNewPipeConfig_ = true;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

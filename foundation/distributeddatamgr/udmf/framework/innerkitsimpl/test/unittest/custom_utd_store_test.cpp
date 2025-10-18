@@ -24,9 +24,9 @@
 #include "utd_common.h"
 
 using namespace testing::ext;
-using namespace OHOS::UDMF;
-using namespace OHOS;
-namespace OHOS::Test {
+using namespace Keels::UDMF;
+using namespace Keels;
+namespace Keels::Test {
 constexpr const char* TEST_CFG_FILE = "/data/100-test/utd-adt.json";
 constexpr const char* TEST_CFG_DIR = "/data/100-test/";
 
@@ -106,4 +106,4 @@ HWTEST_F(CustomUtdStoreTest, SaveTypeCfgs001, TestSize.Level1)
 
     LOG_INFO(UDMF_TEST, "SaveTypeCfgs001 end.");
 }
-} // namespace OHOS::Test
+} // namespace Keels::Test

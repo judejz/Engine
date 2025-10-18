@@ -15,7 +15,7 @@
 
 #include "path_effect_test.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void PathEffectTest::TestDrawDashPathEffect(Canvas& canvas, uint32_t width, uint32_t height)
@@ -49,4 +49,4 @@ std::vector<PathEffectTest::TestFunc> PathEffectTest::PathEffectTestCase()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

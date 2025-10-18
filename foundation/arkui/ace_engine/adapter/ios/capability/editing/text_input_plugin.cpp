@@ -19,7 +19,7 @@
 #include "adapter/ios/capability/editing/text_input_connection_impl.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 RefPtr<TextInputConnection> TextInputPlugin::Attach(const WeakPtr<TextInputClient>& client,
     const TextInputConfiguration& config, const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId)
@@ -30,4 +30,4 @@ RefPtr<TextInputConnection> TextInputPlugin::Attach(const WeakPtr<TextInputClien
     return connection;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

@@ -42,12 +42,12 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 uint32_t testKey = UINT32_MAX / 2;
 std::string testPath = "/data/local";
 constexpr int32_t PLATFORM_VERSION_11 = 11;
-Render3D::SurfaceType testSurfaceType = OHOS::Render3D::SurfaceType::SURFACE_WINDOW;
+Render3D::SurfaceType testSurfaceType = Keels::Render3D::SurfaceType::SURFACE_WINDOW;
 ModelViewContext testContext { "moudleTest", "moudleTest", testSurfaceType };
 } // namespace
 
@@ -138,8 +138,8 @@ HWTEST_F(ModelTestNg, ModelViewNgTest001, TestSize.Level1)
 
     // ShaderInputBuffer
     // Buffer test begin
-    std::shared_ptr<OHOS::Render3D::ShaderInputBuffer> buffer = nullptr;
-    buffer = std::make_shared<OHOS::Render3D::ShaderInputBuffer>();
+    std::shared_ptr<Keels::Render3D::ShaderInputBuffer> buffer = nullptr;
+    buffer = std::make_shared<Keels::Render3D::ShaderInputBuffer>();
     int length = 3; // 3: buffer length
 
     ASSERT_TRUE(buffer->Alloc(length));
@@ -197,8 +197,8 @@ HWTEST_F(ModelTestNg, ModelViewNgTest002, TestSize.Level1)
     auto modelPattern = frameNode->GetPattern<ModelPattern>();
     ASSERT_NE(modelPattern, nullptr);
 
-    std::shared_ptr<OHOS::Render3D::ShaderInputBuffer> buffer = nullptr;
-    buffer = std::make_shared<OHOS::Render3D::ShaderInputBuffer>();
+    std::shared_ptr<Keels::Render3D::ShaderInputBuffer> buffer = nullptr;
+    buffer = std::make_shared<Keels::Render3D::ShaderInputBuffer>();
     int length = 3; // 3: buffer length
 
     ASSERT_TRUE(buffer->Alloc(length));
@@ -470,4 +470,4 @@ HWTEST_F(ModelTestNg, ModelViewNgTest006, TestSize.Level1)
     EXPECT_EQ(modelTouchHandler.HandleTouchEvent(touchEventInfo, 1, 0), true);
     EXPECT_EQ(modelTouchHandler.HandleTouchEvent(touchEventInfo, 0, 0), true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

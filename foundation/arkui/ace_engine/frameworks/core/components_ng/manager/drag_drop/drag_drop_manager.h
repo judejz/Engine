@@ -28,11 +28,11 @@
 #include "core/gestures/velocity_tracker.h"
 #include "core/components_ng/manager/drag_drop/utils/internal_drag_action.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class UnifiedData;
 class GridColumnInfo;
-} // namespace OHOS::Ace
-namespace OHOS::Ace::NG {
+} // namespace Keels::Ace
+namespace Keels::Ace::NG {
 enum class DragDropMgrState : int32_t { IDLE, ABOUT_TO_PREVIEW, DRAGGING };
 
 class ACE_EXPORT DragDropManager : public virtual AceType {
@@ -102,8 +102,8 @@ public:
     RefPtr<UnifiedData> RequestUDMFDataWithUDKey(const std::string& udKey);
     void TryGetDataBackGround(const RefPtr<FrameNode>& dragFrameNode, const PointerEvent& pointerEvent,
         const std::string& udKey, int32_t count = 0);
-    void OnDragDrop(RefPtr<OHOS::Ace::DragEvent>& event, const RefPtr<FrameNode>& dragFrameNode,
-        const OHOS::Ace::PointerEvent& pointerEvent);
+    void OnDragDrop(RefPtr<Keels::Ace::DragEvent>& event, const RefPtr<FrameNode>& dragFrameNode,
+        const Keels::Ace::PointerEvent& pointerEvent);
     void ResetDragDropStatus(const Point& point, const DragDropRet& dragDropRet, int32_t windowId);
     bool CheckRemoteData(
         const RefPtr<FrameNode>& dragFrameNode, const PointerEvent& pointerEvent, const std::string& udKey);
@@ -140,7 +140,7 @@ public:
     void HideDragPreviewOverlay();
     void HideDragPreviewWindow(int32_t containerId);
     bool IsMSDPDragging() const;
-    void UpdateDragEvent(RefPtr<OHOS::Ace::DragEvent>& event, const OHOS::Ace::PointerEvent& pointerEvent);
+    void UpdateDragEvent(RefPtr<Keels::Ace::DragEvent>& event, const Keels::Ace::PointerEvent& pointerEvent);
     void UpdateNotifyDragEvent(
         RefPtr<NotifyDragEvent>& notifyEvent, const Point& point, const DragEventType dragEventType);
     bool CheckDragDropProxy(int64_t id) const;
@@ -217,7 +217,7 @@ public:
         dragCursorStyleCore_ = dragCursorStyleCore;
     }
 
-    std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> GetDragAction()
+    std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction> GetDragAction()
     {
         return dragAction_;
     }
@@ -323,8 +323,8 @@ public:
         const RefPtr<OverlayManager>& overlayManager, const GestureEvent& event, bool isSubwindowOverlay = false);
     void DragStartAnimation(const Offset& newOffset, const RefPtr<OverlayManager>& overlayManager,
         const OffsetF& gatherNodeCenter, Point point = { 1, 1 });
-    void SetDragResult(const DragNotifyMsgCore& notifyMessage, const RefPtr<OHOS::Ace::DragEvent>& dragEvent);
-    void SetDragBehavior(const DragNotifyMsgCore& notifyMessage, const RefPtr<OHOS::Ace::DragEvent>& dragEvent);
+    void SetDragResult(const DragNotifyMsgCore& notifyMessage, const RefPtr<Keels::Ace::DragEvent>& dragEvent);
+    void SetDragBehavior(const DragNotifyMsgCore& notifyMessage, const RefPtr<Keels::Ace::DragEvent>& dragEvent);
     void ResetDragPreviewInfo()
     {
         info_ = DragPreviewInfo();
@@ -457,7 +457,7 @@ public:
 
     bool IsDropAllowed(const RefPtr<FrameNode>& dragFrameNode);
 
-    void SetDragAction(const std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction>& dragAction)
+    void SetDragAction(const std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction>& dragAction)
     {
         dragAction_ = dragAction;
     }
@@ -500,14 +500,14 @@ public:
 
 private:
     double CalcDragPreviewDistanceWithPoint(
-        const OHOS::Ace::Dimension& preserverHeight, int32_t x, int32_t y, const DragPreviewInfo& info);
+        const Keels::Ace::Dimension& preserverHeight, int32_t x, int32_t y, const DragPreviewInfo& info);
     Offset CalcDragMoveOffset(
-        const OHOS::Ace::Dimension& preserverHeight, int32_t x, int32_t y, const DragPreviewInfo& info);
+        const Keels::Ace::Dimension& preserverHeight, int32_t x, int32_t y, const DragPreviewInfo& info);
     bool UpdateDragMovePositionFinished(
         bool needDoDragMoveAnimate, bool isMenuShow, const Offset& newOffset, int32_t containerId);
     void UpdateDragPreviewScale();
     bool GetDragPreviewInfo(
-        const OHOS::Ace::RefPtr<OHOS::Ace::NG::OverlayManager>& overlayManager, DragPreviewInfo& dragPreviewInfo);
+        const Keels::Ace::RefPtr<Keels::Ace::NG::OverlayManager>& overlayManager, DragPreviewInfo& dragPreviewInfo);
     bool IsNeedDoDragMoveAnimate(const PointerEvent& pointerEvent);
     const RefPtr<NG::OverlayManager> GetDragAnimationOverlayManager(int32_t containerId);
     RefPtr<FrameNode> FindDragFrameNodeByPosition(
@@ -523,10 +523,10 @@ private:
     RefPtr<FrameNode> CreateDragRootNode(const RefPtr<UINode>& customNode);
     void ClearVelocityInfo();
     void UpdateVelocityTrackerPoint(const Point& point, bool isEnd = false);
-    void PrintDragFrameNode(const OHOS::Ace::PointerEvent& pointerEvent, const RefPtr<FrameNode>& dragFrameNode);
+    void PrintDragFrameNode(const Keels::Ace::PointerEvent& pointerEvent, const RefPtr<FrameNode>& dragFrameNode);
     void PrintGridDragFrameNode(const float globalX, const float globalY, const RefPtr<FrameNode>& dragFrameNode);
     void FireOnDragEventWithDragType(const RefPtr<EventHub>& eventHub, DragEventType type,
-        RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams);
+        RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams);
     void NotifyDragFrameNode(
         const Point& point, const DragEventType& dragEventType, const DragRet& dragRet = DragRet::DRAG_DEFAULT);
     void TransDragWindowToDragFwk(int32_t windowContainerId);
@@ -600,10 +600,10 @@ private:
     RefPtr<GridColumnInfo> columnInfo_;
     uint32_t dampingOverflowCount_ = 0;
     WeakPtr<FrameNode> menuWrapperNode_;
-    std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> dragAction_;
+    std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction> dragAction_;
 
     ACE_DISALLOW_COPY_AND_MOVE(DragDropManager);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_DRAG_DROP_DRAG_DROP_MANAGER_H

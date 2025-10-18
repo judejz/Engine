@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/rating/rating_render_property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void RatingModelNG::Create(double rating, bool indicator)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -158,4 +158,4 @@ void RatingModelNG::SetChangeValue(FrameNode* frameNode, double value)
     CHECK_NULL_VOID(pattern);
     pattern->SetRatingScore(value);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

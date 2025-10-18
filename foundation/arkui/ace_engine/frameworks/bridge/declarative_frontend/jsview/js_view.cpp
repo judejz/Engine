@@ -47,7 +47,7 @@
 #include "core/components_ng/pattern/recycle_view/recycle_dummy_node.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<ViewFullUpdateModel> ViewFullUpdateModel::instance_ = nullptr;
 std::mutex ViewFullUpdateModel::mutex_;
@@ -86,9 +86,9 @@ ViewPartialUpdateModel* ViewPartialUpdateModel::GetInstance()
     }
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSView::JSBind(BindingTarget object)
 {
@@ -1147,4 +1147,4 @@ void JSViewPartialUpdate::FindChildByIdForPreview(const JSCallbackInfo& info)
     return;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

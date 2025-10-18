@@ -18,7 +18,7 @@
 #include "base/log/log.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 bool CheckThread(TaskExecutor::TaskType threadType)
 {
@@ -38,4 +38,4 @@ bool CheckThread(TaskExecutor::TaskType threadType)
     return false;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

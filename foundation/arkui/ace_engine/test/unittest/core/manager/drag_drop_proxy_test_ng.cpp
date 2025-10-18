@@ -35,7 +35,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int64_t PROXY_ID = 1;
 constexpr int64_t PROXY_ID_NOT_FIT = 101;
@@ -555,4 +555,4 @@ HWTEST_F(DragDropProxyTestNg, DragDropProxyTest012, TestSize.Level1)
     proxy->DestroyDragWindow();
     EXPECT_EQ(manager->currentId_, -1);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

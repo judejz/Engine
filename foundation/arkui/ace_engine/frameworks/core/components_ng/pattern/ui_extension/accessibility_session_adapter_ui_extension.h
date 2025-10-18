@@ -18,7 +18,7 @@
 
 #include "core/accessibility/accessibility_session_adapter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SessionWrapper;
 
 class AccessibilitySessionAdapterUIExtension : public AccessibilitySessionAdapter {
@@ -36,6 +36,6 @@ public:
 private:
     WeakPtr<SessionWrapper> sessionWrapper_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

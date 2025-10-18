@@ -21,7 +21,7 @@
 #undef LOG_TAG
 #define LOG_TAG "RawStream"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 
 RawStream::RawStream(InputDataStream& sourceStream)
@@ -79,4 +79,4 @@ piex::Error RawStream::GetData(const size_t offset, const size_t length, uint8_t
     return piex::kOk;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

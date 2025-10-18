@@ -24,7 +24,7 @@
 
 #include "render_backend_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using GetPlatformDisplayExt = PFNEGLGETPLATFORMDISPLAYEXTPROC;
 constexpr const char* EGL_EXT_PLATFORM_WAYLAND = "EGL_EXT_platform_wayland";
@@ -374,4 +374,4 @@ void RenderContextOhosGl::SetEGLState()
     LOGD("Set egl state successfully");
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -19,7 +19,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float BOUNDARY_STROKE_WIDTH = 1.0;
 // offset to show right and bottom boundary for some components when paint exceed layout and cliped
@@ -109,4 +109,4 @@ void DebugBoundaryPainter::PaintDebugCorner(RSCanvas& canvas, const OffsetF& off
     canvas.DetachPen();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

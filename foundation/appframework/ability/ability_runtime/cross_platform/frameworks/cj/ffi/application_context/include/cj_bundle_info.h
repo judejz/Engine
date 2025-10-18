@@ -18,7 +18,7 @@
 
 #include "cj_utils_ffi.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 struct RetMetadata {
@@ -323,6 +323,6 @@ struct RetHapModuleInfoV2 {
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_ABILITY_RUNTIME_CJ_BUNDLE_INFO_H

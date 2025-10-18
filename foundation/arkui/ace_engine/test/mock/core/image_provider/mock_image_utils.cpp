@@ -21,7 +21,7 @@ namespace {
 constexpr unsigned int MAX_THREADS = 2;
 } // namespace
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::vector<std::thread> g_threads;
 
 namespace NG {
@@ -43,4 +43,4 @@ void ImageUtils::PostToBg(
     g_threads.emplace_back(std::thread(task));
 }
 } // namespace NG
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

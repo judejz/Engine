@@ -53,7 +53,7 @@
 #endif
 
 using namespace std;
-using namespace OHOS::HiviewDFX;
+using namespace Keels::HiviewDFX;
 static RegisterFunc g_registerFunc = nullptr;
 static LogCallback g_logCallback = nullptr;
 static atomic_int g_hiLogGetIdCallCount = 0;

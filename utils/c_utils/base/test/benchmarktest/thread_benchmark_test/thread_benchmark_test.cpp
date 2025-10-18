@@ -24,7 +24,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 class BenchmarkThreadTest : public benchmark::Fixture {
@@ -88,7 +88,7 @@ bool TestRun03(int& data)
     return false;
 }
 
-class TestThread : public OHOS::Thread {
+class TestThread : public Keels::Thread {
 public:
     TestThread(const int data, const bool readyToWork, ThreadRunFunc runFunc)
         : data_(data),
@@ -433,7 +433,7 @@ BENCHMARK_F(BenchmarkThreadTest, testThread008)(benchmark::State& state)
     BENCHMARK_LOGD("ThreadTest testThread008 end.");
 }
 
-class TestThread2 : public OHOS::Thread {
+class TestThread2 : public Keels::Thread {
 public:
     TestThread2(const int data, ThreadRunFunc runFunc)
         : data_(data), priority_(DEFAULT_PRIO), name_(DEFAULT_THREAD_NAME), runFunc_(runFunc)
@@ -486,6 +486,6 @@ BENCHMARK_F(BenchmarkThreadTest, testThread009)(benchmark::State& state)
     BENCHMARK_LOGD("ThreadTest testThread009 end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

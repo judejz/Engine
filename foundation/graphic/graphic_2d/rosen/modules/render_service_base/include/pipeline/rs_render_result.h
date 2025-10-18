@@ -21,7 +21,7 @@
 #include "common/rs_rect.h"
 #include "pipeline/rs_draw_cmd_list.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderResult final {
 public:
@@ -44,6 +44,6 @@ private:
 
 using RenderFinishedCallback = std::function<void(const RSRenderResult&)>;
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_RENDER_RESULT_H

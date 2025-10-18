@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderContentTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -116,4 +116,4 @@ HWTEST_F(RSRenderContentTest, DrawPropertyDrawableRangeTest002, TestSize.Level1)
     canvas.canvas_ = &extendRecordingCanvas;
     renderContent->DrawPropertyDrawableRange(RSPropertyDrawableSlot::ALPHA, RSPropertyDrawableSlot::ALPHA, canvas);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

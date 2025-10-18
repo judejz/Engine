@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/linear_split/linear_split_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<LinearSplitModel> LinearSplitModel::instance_ = nullptr;
 std::mutex LinearSplitModel::mutex_;
@@ -44,5 +44,5 @@ LinearSplitModel* LinearSplitModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_LINEAR_SPLIT_H

@@ -27,7 +27,7 @@
 #include "rs_animation_rate_decider.h"
 #include "rs_frame_rate_range.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSDirtyRegionManager;
 class RSPaintFilterCanvas;
@@ -94,6 +94,6 @@ private:
     FrameRateGetFunc frameRateGetFunc_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_ANIMATION_MANAGER_H

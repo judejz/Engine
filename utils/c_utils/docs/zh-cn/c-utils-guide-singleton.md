@@ -30,7 +30,7 @@
 #include <iostream>
 #include "../include/singleton.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace std;
 
 class DemoDelayedSingleton

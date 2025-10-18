@@ -19,7 +19,7 @@
 #include "base/log/log_wrapper.h"
 #include "base/network/download_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using CreateDownloadManagerFunc = DownloadManager* (*)();
 std::unique_ptr<DownloadManager> DownloadManager::instance_ = nullptr;
 std::mutex DownloadManager::mutex_;
@@ -56,4 +56,4 @@ DownloadManager* DownloadManager::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

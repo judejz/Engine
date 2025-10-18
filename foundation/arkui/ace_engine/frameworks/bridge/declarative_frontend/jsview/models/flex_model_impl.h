@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/flex/flex_model.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class FlexModelImpl : public FlexModel {
 public:
@@ -50,5 +50,5 @@ public:
     void SetCrossSpace(const std::optional<Dimension>& space) override {};
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_FLEX_MODEL_IMPL_H

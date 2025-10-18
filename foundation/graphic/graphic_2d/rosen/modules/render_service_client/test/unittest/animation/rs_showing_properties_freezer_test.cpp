@@ -26,7 +26,7 @@ using namespace testing::ext;
 constexpr float SHOWING_FLOAT_NUM = 100.f;
 constexpr int SHOWING_COLOR_NUM = 255;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSShowingPropertiesFreezerTest : public testing::Test {
 public:
@@ -446,4 +446,4 @@ HWTEST_F(RSShowingPropertiesFreezerTest, GetDegreeTest, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSShowingPropertiesFreezerTest GetDegreeTest end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -25,7 +25,7 @@
 #include "surface_type.h"
 #include "surface_tunnel_handle.h"
 
-namespace OHOS {
+namespace Keels {
 class IConsumerSurface : public Surface {
 public:
     static sptr<IConsumerSurface> Create(std::string name = "noname", bool isShared = false);
@@ -152,6 +152,6 @@ public:
 protected:
     IConsumerSurface() = default;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_SURFACE_SURFACE_H

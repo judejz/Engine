@@ -24,7 +24,7 @@
 #include "utils/matrix.h"
 #include "utils/scalar.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t ELEMENT_SIZE = 9;
@@ -160,14 +160,14 @@ void MatrixFuzzTest002(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::MatrixFuzzTest000(data, size);
-    OHOS::Rosen::Drawing::MatrixFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::MatrixFuzzTest002(data, size);
+    Keels::Rosen::Drawing::MatrixFuzzTest000(data, size);
+    Keels::Rosen::Drawing::MatrixFuzzTest001(data, size);
+    Keels::Rosen::Drawing::MatrixFuzzTest002(data, size);
     return 0;
 }

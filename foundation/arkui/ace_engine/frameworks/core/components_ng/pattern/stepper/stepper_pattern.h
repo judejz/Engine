@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/swiper/swiper_event_hub.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class StepperPattern : public Pattern {
     DECLARE_ACE_TYPE(StepperPattern, Pattern);
@@ -136,6 +136,6 @@ private:
     RefPtr<FocusHub> leftFocusHub_ = nullptr;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STEPPER_STEPPER_PATTERN_H

@@ -23,7 +23,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/models/stack_model_impl.h"
 #include "frameworks/core/components_ng/pattern/stack/stack_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<StackModel> StackModel::instance_ = nullptr;
 std::mutex StackModel::mutex_;
@@ -46,8 +46,8 @@ StackModel* StackModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 
 #define SET_ALIGNMENT(info, name)                        \
     do {                                                 \
@@ -223,4 +223,4 @@ void JSStack::JSBind(BindingTarget globalObj)
     JSClass<JSStack>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

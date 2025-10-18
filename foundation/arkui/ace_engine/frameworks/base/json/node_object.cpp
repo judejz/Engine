@@ -22,7 +22,7 @@
 #include "base/log/log_wrapper.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 std::shared_ptr<UObject> FromJsonObject(const std::unique_ptr<JsonValue>& json)
 {
@@ -254,4 +254,4 @@ extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_CreateNodeObject()
 {
     return new NodeObject();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -18,7 +18,7 @@
 #include "core/common/ai/image_analyzer_mgr.h"
 #include "core/common/ai/image_analyzer_default.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 ImageAnalyzerMgr& ImageAnalyzerMgr::GetInstance()
 {
@@ -45,4 +45,4 @@ void ImageAnalyzerMgr::UpdateConfig(void** overlayData, void* config) {}
 void ImageAnalyzerMgr::UpdateInnerConfig(void** overlayData, ImageAnalyzerInnerConfig* config) {}
 
 void ImageAnalyzerMgr::Release(void** overlayData) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

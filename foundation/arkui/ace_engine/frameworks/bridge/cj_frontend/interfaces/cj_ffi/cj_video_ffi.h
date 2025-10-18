@@ -24,9 +24,9 @@
 #include "core/components_ng/pattern/video/video_model_ng.h"
 #include "ffi_remote_data.h"
 
-namespace OHOS::Ace::Framework {
-class ACE_EXPORT NativeVideoController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativePatternLockController, OHOS::FFI::FFIData)
+namespace Keels::Ace::Framework {
+class ACE_EXPORT NativeVideoController : public Keels::FFI::FFIData {
+    DECL_TYPE(NativePatternLockController, Keels::FFI::FFIData)
 public:
     NativeVideoController();
 
@@ -49,7 +49,7 @@ public:
 private:
     RefPtr<VideoControllerV2> videoController_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkVideoCreate(

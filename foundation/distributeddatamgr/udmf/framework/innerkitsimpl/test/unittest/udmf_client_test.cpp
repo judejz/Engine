@@ -43,10 +43,10 @@
 #include "video.h"
 
 using namespace testing::ext;
-using namespace OHOS::Security::AccessToken;
-using namespace OHOS::UDMF;
-using namespace OHOS;
-namespace OHOS::Test {
+using namespace Keels::Security::AccessToken;
+using namespace Keels::UDMF;
+using namespace Keels;
+namespace Keels::Test {
 constexpr int SLEEP_TIME = 50; // 50 ms
 class UdmfClientTest : public testing::Test {
 public:
@@ -2390,4 +2390,4 @@ HWTEST_F(UdmfClientTest, QueryUDSData005, TestSize.Level1)
     ASSERT_EQ(std::get<int32_t>(obj2->value_["detail2"]), 1234);
     LOG_INFO(UDMF_TEST, "QueryUDSData005 end.");
 }
-} // namespace OHOS::Test
+} // namespace Keels::Test

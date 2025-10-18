@@ -19,7 +19,7 @@
 #include <unistd.h>
 #endif
 
-namespace OHOS {
+namespace Keels {
 
 WeakRefCounter::WeakRefCounter(RefCounter *counter, void *cookie)
     : atomicWeak_(0), refCounter_(counter), cookie_(cookie)
@@ -655,4 +655,4 @@ void RefBase::EnableTracker()
 }
 #endif
 
-}  // namespace OHOS
+}  // namespace Keels

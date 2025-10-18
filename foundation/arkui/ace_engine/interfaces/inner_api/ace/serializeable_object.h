@@ -22,7 +22,7 @@
 
 #include "macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT SerializeableObject {
 public:
     SerializeableObject() = default;
@@ -52,6 +52,6 @@ public:
 };
 
 using SerializeableObjectArray = std::list<std::unique_ptr<SerializeableObject>>;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_SERIALIZEABLE_OBJECT_H

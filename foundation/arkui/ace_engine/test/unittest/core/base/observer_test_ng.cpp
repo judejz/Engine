@@ -34,7 +34,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ObserverTestNg : public testing::Test {
 public:
@@ -229,4 +229,4 @@ HWTEST_F(ObserverTestNg, ObserverTestNg009, TestSize.Level1)
     ASSERT_NE(handleFunc, nullptr);
     ASSERT_NE(func, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

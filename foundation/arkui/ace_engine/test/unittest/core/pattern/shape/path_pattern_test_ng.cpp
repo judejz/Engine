@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 
@@ -179,4 +179,4 @@ HWTEST_F(PathPatternTestNg, COMMONDS003, TestSize.Level1)
     EXPECT_EQ(size04, SizeF());
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

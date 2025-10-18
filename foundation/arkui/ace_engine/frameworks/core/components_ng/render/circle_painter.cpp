@@ -20,7 +20,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components_ng/render/shape_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void CirclePainter::DrawCircle(
     RSCanvas& canvas, float radius, const OffsetF& offset, const ShapePaintProperty& shapePaintProperty)
 {
@@ -36,4 +36,4 @@ void CirclePainter::DrawCircle(
     canvas.DetachBrush();
     canvas.DetachPen();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

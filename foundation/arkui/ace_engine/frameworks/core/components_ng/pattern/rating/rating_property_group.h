@@ -23,7 +23,7 @@
 #include "core/image/image_source_info.h"
 #include "core/pipeline/base/constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct RatingPropertyGroup {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(Indicator, bool);
     ACE_DEFINE_PROPERTY_GROUP_ITEM(Stars, int32_t);
@@ -48,6 +48,6 @@ struct RatingPropertyGroup {
     }
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RATING_RATING_PROPERTY_GROUP_H

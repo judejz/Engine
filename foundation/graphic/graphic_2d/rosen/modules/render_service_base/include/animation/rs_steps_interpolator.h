@@ -19,7 +19,7 @@
 #include "animation/rs_interpolator.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class StepsCurvePosition {
     START,
@@ -48,6 +48,6 @@ private:
     float fractionMax = 1.0f;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_ENGINE_CORE_ANIMATION_RS_STEPS_INTERPOLATOR_H

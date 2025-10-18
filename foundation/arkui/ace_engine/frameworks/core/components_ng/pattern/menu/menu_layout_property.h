@@ -29,7 +29,7 @@
 #include "core/components_v2/list/list_properties.h"
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 enum class SubMenuExpandingMode { SIDE, EMBEDDED, STACK };
@@ -136,6 +136,6 @@ public:
     void DividerToJsonValue(std::unique_ptr<JsonValue>& json) const;
     ACE_DISALLOW_COPY_AND_MOVE(MenuLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MENU_MENU_LAYOUT_PROPERTY_H

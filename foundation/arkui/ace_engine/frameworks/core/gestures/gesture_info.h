@@ -32,7 +32,7 @@
 #include "core/event/ace_events.h"
 #include "core/gestures/velocity.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr int32_t DEFAULT_PAN_FINGER = 1;
 constexpr Dimension DEFAULT_PAN_DISTANCE = 5.0_vp;
@@ -249,6 +249,6 @@ struct FingerInfo {
     SourceType sourceType_ = SourceType::NONE;
     SourceTool sourceTool_ = SourceTool::UNKNOWN;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_GESTURES_GESTURE_INFO_H

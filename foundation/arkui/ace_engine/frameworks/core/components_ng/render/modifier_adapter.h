@@ -21,7 +21,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_FORCE_EXPORT ModifierAdapter final {
 public:
@@ -33,5 +33,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ModifierAdapter);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_MODIFIER_ADAPTER_H

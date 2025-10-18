@@ -40,7 +40,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PixelYuvExt"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 
@@ -71,7 +71,7 @@ static sk_sp<SkColorSpace> ToSkColorSpace(PixelMap* pixelmap)
 #endif
 }
 
-static bool isSameColorSpace(const OHOS::ColorManager::ColorSpace& src, const OHOS::ColorManager::ColorSpace& dst)
+static bool isSameColorSpace(const Keels::ColorManager::ColorSpace& src, const Keels::ColorManager::ColorSpace& dst)
 {
     auto skSrc = src.ToSkColorSpace();
     auto skDst = dst.ToSkColorSpace();
@@ -287,7 +287,7 @@ void PixelYuvExt::SetPixelsAddr(void* addr, void* context, uint32_t size, Alloca
 }
 
 #ifdef IMAGE_COLORSPACE_FLAG
-bool PixelYuvExt::CheckColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace)
+bool PixelYuvExt::CheckColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace)
 {
     auto grName = grColorSpace.GetColorSpaceName();
     if (grColorSpace_ != nullptr && isSameColorSpace(*grColorSpace_, grColorSpace)) {
@@ -318,7 +318,7 @@ int32_t PixelYuvExt::ColorSpaceBGRAToYuv(uint8_t* bgraData, SkTransYuvInfo& dst,
     return SUCCESS;
 }
 
-uint32_t PixelYuvExt::ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace)
+uint32_t PixelYuvExt::ApplyColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace)
 {
     if (!IsYuvFormat()) {
         return ERR_IMAGE_COLOR_CONVERT;
@@ -372,4 +372,4 @@ uint32_t PixelYuvExt::ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grCo
 }
 #endif
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

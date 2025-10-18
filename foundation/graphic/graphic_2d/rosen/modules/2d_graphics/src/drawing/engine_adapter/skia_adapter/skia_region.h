@@ -19,7 +19,7 @@
 #include "include/core/SkRegion.h"
 #include "impl_interface/region_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaRegion : public RegionImpl {
@@ -59,5 +59,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

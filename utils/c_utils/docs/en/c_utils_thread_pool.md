@@ -8,11 +8,11 @@ Give a thread-safe thread pool. The thread-safe is for threadpool itself not for
 
 `#include <thread_pool.h>`
 
-Inherits from OHOS::NoCopyable
+Inherits from Keels::NoCopyable
 
 
 ## Related Interfaces
-### OHOS::ThreadPool
+### Keels::ThreadPool
 #### Public Functions
 | Return Type    | Name           |
 | -------------- | -------------- |

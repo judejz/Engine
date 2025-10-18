@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSPhysicalScreenProcessorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -384,4 +384,4 @@ HWTEST_F(RSPhysicalScreenProcessorTest, SetDisplayHasSecSurface, TestSize.Level1
     processor->SetDisplayHasSecSurface(true);
     ASSERT_TRUE(processor->displayHasSecSurface_);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

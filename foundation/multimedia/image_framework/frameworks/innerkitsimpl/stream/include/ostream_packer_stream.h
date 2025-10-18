@@ -20,7 +20,7 @@
 #include "nocopyable.h"
 #include "packer_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class OstreamPackerStream : public PackerStream {
 public:
@@ -36,6 +36,6 @@ private:
     std::ostream* outputStream_ = nullptr;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_STREAM_INCLUDE_OSTREAM_PACKER_STREAM_H

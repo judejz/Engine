@@ -21,7 +21,7 @@
 
 #include "transaction/rs_render_service_security_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* DATA = nullptr;
@@ -64,12 +64,12 @@ bool RSRSRenderServiceSecurityUtilsFuzztest(const uint8_t* data, size_t size)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::RSRSRenderServiceSecurityUtilsFuzztest(data, size);
+    Keels::Rosen::RSRSRenderServiceSecurityUtilsFuzztest(data, size);
     return 0;
 }

@@ -25,7 +25,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr uint32_t THEME_ID_MIN_SIZE = 5; // Input should contain "@id"
@@ -187,4 +187,4 @@ std::string ThemeUtils::ProcessImageSource(const std::string& imageSrc, const Re
     return result;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

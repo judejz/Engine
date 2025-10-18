@@ -15,7 +15,7 @@
 
 #include "text_input_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -379,4 +379,4 @@ HWTEST_F(TextFieldUXTest, TextInputTypeToString007, TestSize.Level1)
      */
     EXPECT_EQ(pattern_->TextInputTypeToString(), "InputType.URL");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

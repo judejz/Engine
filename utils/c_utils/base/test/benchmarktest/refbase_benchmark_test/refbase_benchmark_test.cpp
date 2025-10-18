@@ -29,7 +29,7 @@
 #include <future>
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 class BenchmarkRefbaseTest : public benchmark::Fixture {
@@ -1891,6 +1891,6 @@ BENCHMARK_F(BenchmarkRefbaseTest, testRefCounter008)(benchmark::State& state)
     BENCHMARK_LOGD("RefbaseTest testRefCounter008 end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

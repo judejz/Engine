@@ -29,7 +29,7 @@
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "render/rs_gradient_blur_para.h"
 #include "render/rs_linear_gradient_blur_filter.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace Drawing;
 
@@ -445,26 +445,26 @@ bool DoDrawMeanLinearGradientBlur(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoPostProcess(data, size);
-    OHOS::Rosen::DoOtherFunc(data, size);
-    OHOS::Rosen::DoDrawImageRect(data, size);
-    OHOS::Rosen::DoPreProcess(data, size);
-    OHOS::Rosen::DoCompose(data, size);
-    OHOS::Rosen::DoSetGeometry(data, size);
-    OHOS::Rosen::DoIsOffscreenCanvas(data, size);
-    OHOS::Rosen::DoTransformGradientBlurDirection(data, size);
-    OHOS::Rosen::DoComputeScale(data, size);
-    OHOS::Rosen::DoCalcDirectionBias(data, size);
-    OHOS::Rosen::DoGetGradientDirectionPoints(data, size);
-    OHOS::Rosen::DoMakeAlphaGradientShader(data, size);
-    OHOS::Rosen::DoDrawMaskLinearGradientBlur(data, size);
-    OHOS::Rosen::DoMakeMaskLinearGradientBlurShader(data, size);
-    OHOS::Rosen::DoDrawMeanLinearGradientBlur(data, size);
+    Keels::Rosen::DoPostProcess(data, size);
+    Keels::Rosen::DoOtherFunc(data, size);
+    Keels::Rosen::DoDrawImageRect(data, size);
+    Keels::Rosen::DoPreProcess(data, size);
+    Keels::Rosen::DoCompose(data, size);
+    Keels::Rosen::DoSetGeometry(data, size);
+    Keels::Rosen::DoIsOffscreenCanvas(data, size);
+    Keels::Rosen::DoTransformGradientBlurDirection(data, size);
+    Keels::Rosen::DoComputeScale(data, size);
+    Keels::Rosen::DoCalcDirectionBias(data, size);
+    Keels::Rosen::DoGetGradientDirectionPoints(data, size);
+    Keels::Rosen::DoMakeAlphaGradientShader(data, size);
+    Keels::Rosen::DoDrawMaskLinearGradientBlur(data, size);
+    Keels::Rosen::DoMakeMaskLinearGradientBlurShader(data, size);
+    Keels::Rosen::DoDrawMeanLinearGradientBlur(data, size);
     return 0;
 }

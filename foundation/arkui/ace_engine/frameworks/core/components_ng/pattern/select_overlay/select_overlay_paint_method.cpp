@@ -23,7 +23,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float AGING_MIN_SCALE = 1.75f;
 constexpr float HALF = 2.0f;
 void SelectOverlayPaintMethod::UpdateOverlayModifier(PaintWrapper* paintWrapper)
@@ -184,4 +184,4 @@ void SelectOverlayPaintMethod::CheckHandleIsShown()
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

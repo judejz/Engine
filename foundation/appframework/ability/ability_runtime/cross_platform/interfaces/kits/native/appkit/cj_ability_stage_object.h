@@ -44,20 +44,20 @@ struct CJAbilityStageFuncs {
     int64_t (*LoadAbilityStage)(const char* moduleName);
     void (*ReleaseAbilityStage)(int64_t handle);
     void (*AbilityStageOnCreate)(int64_t handle);
-    char* (*AbilityStageOnAcceptWant)(int64_t handle, OHOS::AAFwk::Want* want);
+    char* (*AbilityStageOnAcceptWant)(int64_t handle, Keels::AAFwk::Want* want);
     void (*AbilityStageOnConfigurationUpdated)(int64_t id, CJConfiguration configuration);
     void (*AbilityStageOnMemoryLevel)(int64_t id, int32_t level);
     void (*AbilityStageInit)(int64_t id, void* abilityStage);
     void (*AbilityStageOnConfigurationUpdated2)(
-        int64_t id, OHOS::AbilityRuntime::Platform::CConfiguration configuration);
+        int64_t id, Keels::AbilityRuntime::Platform::CConfiguration configuration);
     void (*AbilityStageOnDestroy)(int64_t id);
-    char* (*AbilityStageOnNewProcessRequest)(int64_t id, OHOS::AAFwk::Want* want);
+    char* (*AbilityStageOnNewProcessRequest)(int64_t id, Keels::AAFwk::Want* want);
 };
 
 CJ_EXPORT void RegisterCJAbilityStageFuncs(void (*registerFunc)(CJAbilityStageFuncs* result));
 }
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class CJAbilityStageObject {
@@ -84,6 +84,6 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_CJ_ABILITY_STAGE_OBJECT_H

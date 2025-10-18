@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 CanvasDrawFunction SideBarContainerPaintMethod::GetContentDrawFunction(PaintWrapper* paintWrapper)
 {
     auto paintFunc = [weak = WeakClaim(this), paintWrapper](RSCanvas& canvas) {
@@ -45,4 +45,4 @@ void SideBarContainerPaintMethod::ClipPadding(PaintWrapper* paintWrapper, RSCanv
         canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

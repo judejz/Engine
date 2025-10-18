@@ -35,7 +35,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr float DEFAULT_SPAN_WIDTH = 100.0f;
@@ -1679,4 +1679,4 @@ HWTEST_F(GridRowTestNg, GridColDefault002, TestSize.Level1)
     auto order = layoutProperty->GetOrder();
     EXPECT_TRUE(order.has_value());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

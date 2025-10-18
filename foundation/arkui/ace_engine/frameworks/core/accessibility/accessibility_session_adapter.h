@@ -21,7 +21,7 @@
 #include "base/geometry/ng/point_t.h"
 #include "base/utils/type_definition.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class SourceType;
 namespace NG {
 enum class AccessibilityHoverEventType;
@@ -47,6 +47,6 @@ public:
     static RefPtr<AccessibilitySessionAdapter> GetSessionAdapter(const RefPtr<FrameNode>& node);
 };
 } // namespace NG
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif

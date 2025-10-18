@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components/common/layout/constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PixelMap;
 
 class ACE_EXPORT ImageSource : public AceType {
@@ -45,6 +45,6 @@ public:
     virtual uint32_t GetFrameCount() = 0;
     virtual std::string GetEncodedFormat() = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_IMAGE_ACE_IMAGE_SOURCE_H

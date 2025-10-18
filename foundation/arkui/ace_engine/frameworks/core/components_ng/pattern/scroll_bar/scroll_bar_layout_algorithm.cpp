@@ -29,7 +29,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_ng/property/measure_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 void UpdateChildConstraint(Axis axis, const OptionalSizeF& selfIdealSize, LayoutConstraintF& contentConstraint)
@@ -156,4 +156,4 @@ void ScrollBarLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     scrollBarPattern->SetChildRect(childGeometryNode->GetFrameRect());
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

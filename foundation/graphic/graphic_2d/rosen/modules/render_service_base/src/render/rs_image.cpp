@@ -31,7 +31,7 @@
 #include "render/rs_colorspace_convert.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr int32_t CORNER_SIZE = 4;
@@ -694,4 +694,4 @@ void RSImage::ProcessImageAfterCreation(
 }
 #endif
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/slider/slider_style.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // PaintProperty are used to set render properties.
 class SliderPaintProperty : public PaintProperty {
     DECLARE_ACE_TYPE(SliderPaintProperty, PaintProperty)
@@ -233,5 +233,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(SliderPaintProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SLIDER_SLIDER_RENDER_PROPERTY_H

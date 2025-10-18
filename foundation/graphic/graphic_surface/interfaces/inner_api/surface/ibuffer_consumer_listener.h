@@ -19,7 +19,7 @@
 #include <refbase.h>
 #include "surface_type.h"
 
-namespace OHOS {
+namespace Keels {
 class IBufferConsumerListener : public RefBase {
 public:
     virtual ~IBufferConsumerListener() = default;
@@ -39,6 +39,6 @@ public:
     virtual void OnCleanCache() {};
     virtual void OnTransformChange() {};
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_SURFACE_IBUFFER_CONSUMER_LISTENER_H

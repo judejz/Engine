@@ -29,7 +29,7 @@
 #include "pipeline/rs_render_content.h"
 #include "property/rs_property_drawable_utilities.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 using namespace Drawing;
@@ -247,19 +247,19 @@ bool DoRSModifierDrawable(const uint8_t* data, size_t size)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoRSAliasDrawable(data, size);          // RSAliasDrawable
-    OHOS::Rosen::DoRSSaveDrawable(data, size);           // RSSaveDrawable
-    OHOS::Rosen::DoRSRestoreDrawable(data, size);        // RSRestoreDrawable
-    OHOS::Rosen::DoRSCustomSaveDrawable(data, size);     // RSCustomSaveDrawable
-    OHOS::Rosen::DoRSCustomRestoreDrawable(data, size);  // RSCustomRestoreDrawable
-    OHOS::Rosen::DoRSAlphaDrawable(data, size);          // RSAlphaDrawable  RSAlphaDrawable
-    OHOS::Rosen::DoRSAlphaOffscreenDrawable(data, size); // RSAlphaOffscreenDrawable
-    OHOS::Rosen::DoRSModifierDrawable(data, size);       // RSModifierDrawable
+    Keels::Rosen::DoRSAliasDrawable(data, size);          // RSAliasDrawable
+    Keels::Rosen::DoRSSaveDrawable(data, size);           // RSSaveDrawable
+    Keels::Rosen::DoRSRestoreDrawable(data, size);        // RSRestoreDrawable
+    Keels::Rosen::DoRSCustomSaveDrawable(data, size);     // RSCustomSaveDrawable
+    Keels::Rosen::DoRSCustomRestoreDrawable(data, size);  // RSCustomRestoreDrawable
+    Keels::Rosen::DoRSAlphaDrawable(data, size);          // RSAlphaDrawable  RSAlphaDrawable
+    Keels::Rosen::DoRSAlphaOffscreenDrawable(data, size); // RSAlphaOffscreenDrawable
+    Keels::Rosen::DoRSModifierDrawable(data, size);       // RSModifierDrawable
     return 0;
 }

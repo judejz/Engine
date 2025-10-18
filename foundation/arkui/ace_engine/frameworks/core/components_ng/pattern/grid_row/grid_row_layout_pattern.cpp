@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {} // namespace
 
 void GridRowLayoutPattern::OnAttachToFrameNode()
@@ -55,4 +55,4 @@ void GridRowLayoutPattern::MarkDirty()
     CHECK_NULL_VOID(host);
     host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

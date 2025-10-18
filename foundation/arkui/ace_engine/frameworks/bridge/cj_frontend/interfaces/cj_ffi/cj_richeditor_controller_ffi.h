@@ -190,12 +190,12 @@ CJ_EXPORT void FfiOHOSAceFrameworkRichEditorControllerUpdateParagraphStyle(
     int64_t id, int32_t start, int32_t end, NativeRichEditorParagraphStyle params);
 }
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 enum MarginType { NONE = 0, MARGIN_LENGTH = 1, MARGIN_PLACEHOLDER = 2 };
 
-class ACE_EXPORT NativeRichEditorController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeRichEditorController, OHOS::FFI::FFIData)
+class ACE_EXPORT NativeRichEditorController : public Keels::FFI::FFIData {
+    DECL_TYPE(NativeRichEditorController, Keels::FFI::FFIData)
 public:
     NativeRichEditorController();
 
@@ -255,6 +255,6 @@ private:
     struct UpdateSpanStyle updateSpanStyle_;
     int32_t instanceId_ = INSTANCE_ID_UNDEFINED;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_RICHEDITOR_CONTROLLER_FFI_H

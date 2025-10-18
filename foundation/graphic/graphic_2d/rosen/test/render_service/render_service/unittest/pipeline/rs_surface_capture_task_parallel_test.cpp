@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceCaptureTaskParallelTest : public testing::Test {
 public:
@@ -53,4 +53,4 @@ HWTEST_F(RSSurfaceCaptureTaskParallelTest, CalPixelMapRotation, TestSize.Level2)
     ASSERT_EQ(task.CalPixelMapRotation(), RS_ROTATION_180);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

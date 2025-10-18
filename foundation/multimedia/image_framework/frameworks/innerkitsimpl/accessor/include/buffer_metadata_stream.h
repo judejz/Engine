@@ -23,7 +23,7 @@
 
 #include "metadata_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 #if defined(FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_BUFFER_METADATA_STREAM_TESTS_PRIVATE)
 #define FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_BUFFER_METADATA_STREAM_PRIVATE_UNLESS_TESTED public
@@ -257,5 +257,5 @@ private:
     MemoryMode memoryMode_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_BUFFER_METADATA_STREAM_H

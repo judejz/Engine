@@ -26,7 +26,7 @@
 #include "core/common/container.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float SPEED_0_75_X = 0.75;
 constexpr float SPEED_1_00_X = 1.00;
@@ -39,32 +39,32 @@ const std::regex MEDIA_RES_ID_REGEX(R"(^resource://\w+/([0-9]+)\.\w+$)", std::re
 const std::regex MEDIA_APP_RES_ID_REGEX(R"(^resource://.*/([0-9]+)\.\w+$)", std::regex::icase);
 const std::string FA_RESOURCE_PREFIX = "assets/entry/";
 
-OHOS::Media::PlayerSeekMode ConvertToMediaSeekMode(SeekMode seekMode)
+Keels::Media::PlayerSeekMode ConvertToMediaSeekMode(SeekMode seekMode)
 {
-    OHOS::Media::PlayerSeekMode mode = OHOS::Media::SEEK_PREVIOUS_SYNC;
+    Keels::Media::PlayerSeekMode mode = Keels::Media::SEEK_PREVIOUS_SYNC;
     if (seekMode == SeekMode::SEEK_NEXT_SYNC) {
-        mode = OHOS::Media::SEEK_NEXT_SYNC;
+        mode = Keels::Media::SEEK_NEXT_SYNC;
     } else if (seekMode == SeekMode::SEEK_CLOSEST_SYNC) {
-        mode = OHOS::Media::SEEK_CLOSEST_SYNC;
+        mode = Keels::Media::SEEK_CLOSEST_SYNC;
     } else if (seekMode == SeekMode::SEEK_CLOSEST) {
-        mode = OHOS::Media::SEEK_CLOSEST;
+        mode = Keels::Media::SEEK_CLOSEST;
     }
     return mode;
 }
 
-OHOS::Media::PlaybackRateMode ConvertToMediaPlaybackSpeed(float speed)
+Keels::Media::PlaybackRateMode ConvertToMediaPlaybackSpeed(float speed)
 {
-    OHOS::Media::PlaybackRateMode mode = OHOS::Media::SPEED_FORWARD_1_00_X;
+    Keels::Media::PlaybackRateMode mode = Keels::Media::SPEED_FORWARD_1_00_X;
     if (NearEqual(speed, SPEED_0_75_X)) {
-        mode = OHOS::Media::PlaybackRateMode::SPEED_FORWARD_0_75_X;
+        mode = Keels::Media::PlaybackRateMode::SPEED_FORWARD_0_75_X;
     } else if (NearEqual(speed, SPEED_1_00_X)) {
-        mode = OHOS::Media::PlaybackRateMode::SPEED_FORWARD_1_00_X;
+        mode = Keels::Media::PlaybackRateMode::SPEED_FORWARD_1_00_X;
     } else if (NearEqual(speed, SPEED_1_25_X)) {
-        mode = OHOS::Media::PlaybackRateMode::SPEED_FORWARD_1_25_X;
+        mode = Keels::Media::PlaybackRateMode::SPEED_FORWARD_1_25_X;
     } else if (NearEqual(speed, SPEED_1_75_X)) {
-        mode = OHOS::Media::PlaybackRateMode::SPEED_FORWARD_1_75_X;
+        mode = Keels::Media::PlaybackRateMode::SPEED_FORWARD_1_75_X;
     } else if (NearEqual(speed, SPEED_2_00_X)) {
-        mode = OHOS::Media::PlaybackRateMode::SPEED_FORWARD_2_00_X;
+        mode = Keels::Media::PlaybackRateMode::SPEED_FORWARD_2_00_X;
     } else {
         LOGW("speed is not supported yet.");
     }
@@ -84,7 +84,7 @@ void RosenMediaPlayer::CreateMediaPlayer()
         LOGE("CreateMediaPlayer has exist");
         return;
     }
-    mediaPlayer_ = OHOS::Media::PlayerFactory::CreatePlayer();
+    mediaPlayer_ = Keels::Media::PlayerFactory::CreatePlayer();
 }
 
 void RosenMediaPlayer::ResetMediaPlayer()
@@ -107,7 +107,7 @@ void RosenMediaPlayer::SetVolume(float leftVolume, float rightVolume)
 void RosenMediaPlayer::SetMediaMuted(int32_t type, bool isMuted)
 {
     CHECK_NULL_VOID(mediaPlayer_);
-    mediaPlayer_->SetMediaMuted(static_cast<OHOS::Media::MediaType>(type), isMuted);
+    mediaPlayer_->SetMediaMuted(static_cast<Keels::Media::MediaType>(type), isMuted);
 }
 
 bool RosenMediaPlayer::SetSource(const std::string& src)
@@ -442,11 +442,11 @@ int32_t RosenMediaPlayer::Stop()
     return mediaPlayer_->Stop();
 }
 
-int32_t RosenMediaPlayer::Seek(int32_t mSeconds, OHOS::Ace::SeekMode mode)
+int32_t RosenMediaPlayer::Seek(int32_t mSeconds, Keels::Ace::SeekMode mode)
 {
     LOGI("Media player start to seek.");
     CHECK_NULL_RETURN(mediaPlayer_, -1);
     return mediaPlayer_->Seek(mSeconds, ConvertToMediaSeekMode(mode));
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

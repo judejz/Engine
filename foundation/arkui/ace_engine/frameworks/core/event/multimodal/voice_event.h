@@ -20,7 +20,7 @@
 #include <utility>
 #include <vector>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class SceneLabel {
     COMMON = 0,
@@ -80,6 +80,6 @@ private:
     std::vector<std::pair<std::string, std::string>> badges_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_MULTIMODAL_VOICE_EVENT_H

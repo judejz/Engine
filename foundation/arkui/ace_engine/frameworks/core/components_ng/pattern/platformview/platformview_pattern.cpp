@@ -34,7 +34,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "platformview_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 PlatformViewPattern::PlatformViewPattern(const std::string& id) : id_(id) {}
 
 void PlatformViewPattern::RequestFocus()
@@ -429,4 +429,4 @@ void PlatformViewPattern::UpdateSurfaceBounds(bool needForceRender, bool frameOf
         host->MarkNeedRenderOnly();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

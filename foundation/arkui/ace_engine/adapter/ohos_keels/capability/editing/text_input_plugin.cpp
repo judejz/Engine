@@ -19,7 +19,7 @@
 #include "adapter/ohos_keels/capability/editing/text_input_connection_impl.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 // C++ --> Java
 RefPtr<TextInputConnection> TextInputPlugin::Attach(const WeakPtr<TextInputClient>& client,
@@ -31,4 +31,4 @@ RefPtr<TextInputConnection> TextInputPlugin::Attach(const WeakPtr<TextInputClien
     return connection;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

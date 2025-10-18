@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class OH_Drawing_RunTest : public testing::Test {};
 
@@ -35,15 +35,15 @@ class OH_Drawing_RunTest : public testing::Test {};
  */
 HWTEST_F(OH_Drawing_RunTest, OH_Drawing_RunTest001, TestSize.Level1)
 {
-    OHOS::Rosen::TypographyStyle typographyStyle;
-    std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
-        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
+    Keels::Rosen::TypographyStyle typographyStyle;
+    std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
+    std::unique_ptr<Keels::Rosen::TypographyCreate> typographyCreate =
+        Keels::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
     const char* text = "test";
     const std::u16string wideText =
         std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(text);
     typographyCreate->AppendText(wideText);
-    std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
+    std::unique_ptr<Keels::Rosen::Typography> typography = typographyCreate->CreateTypography();
     Drawing::Canvas* canvas = new Drawing::Canvas();
     // 200 for unit test
     typography->Layout(200);
@@ -51,7 +51,7 @@ HWTEST_F(OH_Drawing_RunTest, OH_Drawing_RunTest001, TestSize.Level1)
     typography->Paint(canvas, 100, 100);
     std::vector<std::unique_ptr<TextLineBase>> vectorTextLineBase = typography->GetTextLines();
     if (vectorTextLineBase.size() > 0) {
-        std::vector<std::unique_ptr<OHOS::Rosen::Run>> vectorRun = vectorTextLineBase[0]->GetGlyphRuns();
+        std::vector<std::unique_ptr<Keels::Rosen::Run>> vectorRun = vectorTextLineBase[0]->GetGlyphRuns();
         EXPECT_EQ(vectorRun.size() > 0, true);
         vectorRun[0]->GetFont();
         EXPECT_EQ(vectorRun[0]->GetGlyphCount() > 0, true);
@@ -65,4 +65,4 @@ HWTEST_F(OH_Drawing_RunTest, OH_Drawing_RunTest001, TestSize.Level1)
     canvas = nullptr;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

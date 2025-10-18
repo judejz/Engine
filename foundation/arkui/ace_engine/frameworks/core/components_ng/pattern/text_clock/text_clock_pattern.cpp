@@ -29,7 +29,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/event/time/time_event_proxy.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t STRING_NEXT_POS = 1;
 constexpr int32_t TOTAL_SECONDS_OF_HOUR = 60 * 60;
@@ -842,4 +842,4 @@ void TextClockPattern::DumpInfo()
     DumpLog::GetInstance().AddDesc("isInVisibleArea: ", isInVisibleArea_ ? "true" : "false");
     DumpLog::GetInstance().AddDesc("isStart: ", isStart_ ? "true" : "false");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

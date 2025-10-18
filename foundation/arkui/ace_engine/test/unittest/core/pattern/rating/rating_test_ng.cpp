@@ -42,7 +42,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const bool RATING_INDICATOR = true;
@@ -850,7 +850,7 @@ HWTEST_F(RatingTestNg, RatingPaintPropertyTest001, TestSize.Level1)
 
     ratingPaintMethod->UpdateContentModifier(paintWrapper1);
     EXPECT_EQ(ratingPaintMethod->ratingModifier_->touchStar_->Get(), RATING_TOUCH_STAR);
-    auto mockCanvas = OHOS::Ace::Testing::MockCanvas();
+    auto mockCanvas = Keels::Ace::Testing::MockCanvas();
     DrawingContext context = { mockCanvas, 10.0f, 10.0f };
     EXPECT_CALL(mockCanvas, DrawBackground(_)).Times(RATING_DRAW_BACKGROUND_TIMES);
     EXPECT_CALL(mockCanvas, Save()).Times(AtLeast(RATING_SAVE_TIMES));
@@ -870,7 +870,7 @@ HWTEST_F(RatingTestNg, RatingPaintPropertyTest001, TestSize.Level1)
     ratingPaintMethod->UpdateContentModifier(paintWrapper2);
     EXPECT_EQ(ratingPaintMethod->ratingModifier_->touchStar_->Get(), RATING_INVALID_TOUCH_STAR);
     EXPECT_EQ(ratingPaintMethod->ratingModifier_->drawScore_->Get(), RATING_SCORE_4);
-    auto mockCanvas2 = OHOS::Ace::Testing::MockCanvas();
+    auto mockCanvas2 = Keels::Ace::Testing::MockCanvas();
     DrawingContext context2 = { mockCanvas2, 10.0f, 10.0f };
 
     EXPECT_CALL(mockCanvas2, Save()).Times(AtLeast(RATING_SAVE_TIMES_1));
@@ -887,7 +887,7 @@ HWTEST_F(RatingTestNg, RatingPaintPropertyTest001, TestSize.Level1)
     auto* paintWrapper3 = new PaintWrapper(renderContext, geometryNode, ratingPaintProperty);
     ratingPaintMethod->UpdateContentModifier(paintWrapper3);
     EXPECT_EQ(ratingPaintMethod->ratingModifier_->touchStar_->Get(), RATING_INVALID_TOUCH_STAR_2);
-    auto mockCanvas3 = OHOS::Ace::Testing::MockCanvas();
+    auto mockCanvas3 = Keels::Ace::Testing::MockCanvas();
     DrawingContext context3 = { mockCanvas3, 10.0f, 10.0f };
     EXPECT_CALL(mockCanvas3, Save()).Times(AtLeast(RATING_SAVE_TIMES_1));
     EXPECT_CALL(mockCanvas3, Restore()).Times(AtLeast(RATING_RESTORE_TIMES_1));
@@ -1632,4 +1632,4 @@ HWTEST_F(RatingTestNg, RatingPatternTest071, TestSize.Level1)
     ratingPattern->SetBuilderFunc(node);
     ratingPattern->BuildContentModifierNode();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -17,7 +17,7 @@
 
 #include <include/core/SkFontTypes.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define DEFAULT_ITALIC 1.0f
@@ -74,4 +74,4 @@ void TexgineFont::SetBold()
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

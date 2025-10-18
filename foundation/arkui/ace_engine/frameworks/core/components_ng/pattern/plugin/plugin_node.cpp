@@ -21,7 +21,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<PluginNode> PluginNode::GetOrCreatePluginNode(
     const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
@@ -45,4 +45,4 @@ RefPtr<PluginNode> PluginNode::GetOrCreatePluginNode(
     return pluginNode;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

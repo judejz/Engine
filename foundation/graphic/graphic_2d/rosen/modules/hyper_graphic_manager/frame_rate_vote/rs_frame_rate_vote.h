@@ -23,7 +23,7 @@
 #include "hgm_frame_rate_manager.h"
 #include "singleton.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSFrameRateVote {
     DECLARE_DELAYED_SINGLETON(RSFrameRateVote);
@@ -59,5 +59,5 @@ private:
     ffrt::task_handle taskHandler_ { nullptr };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RS_FRAME_RATE_VOTE_H

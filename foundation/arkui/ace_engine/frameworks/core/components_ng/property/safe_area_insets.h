@@ -18,7 +18,7 @@
 #include <cstdint>
 #include <string>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /**
  * @brief Represents the safe area insets in all four directions of the screen.
  *
@@ -197,5 +197,5 @@ struct SafeAreaExpandOpts {
         }
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMPONENTS_NG_PROPERTIES_SAFE_AREA_INSETS_H

@@ -19,7 +19,7 @@
 
 #include "core/components_ng/property/particle_property.h"
 #include "core/components_ng/property/particle_property_animation.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<ParticleModel> ParticleModel::instance_ = nullptr;
 std::mutex ParticleModel::mutex_;
 ParticleModel* ParticleModel::GetInstance()
@@ -38,8 +38,8 @@ ParticleModel* ParticleModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 namespace {
 constexpr int32_t ARRAY_SIZE = 2;
 constexpr int32_t PARTICLE_DEFAULT_EMITTER_RATE = 5;
@@ -185,7 +185,7 @@ void ParseAnimationFloatArray(JSRef<JSArray>& curveConfigJsArray,
     }
 }
 
-bool ParseFloatRandomConfig(JSRef<JSVal>& configJsValue, OHOS::Ace::NG::ParticleFloatPropertyUpdater& updater)
+bool ParseFloatRandomConfig(JSRef<JSVal>& configJsValue, Keels::Ace::NG::ParticleFloatPropertyUpdater& updater)
 {
     if (!configJsValue->IsArray()) {
         return false;
@@ -205,7 +205,7 @@ bool ParseFloatRandomConfig(JSRef<JSVal>& configJsValue, OHOS::Ace::NG::Particle
     return true;
 }
 
-bool ParseFloatCurveConfig(JSRef<JSVal>& configJsValue, OHOS::Ace::NG::ParticleFloatPropertyUpdater& updater,
+bool ParseFloatCurveConfig(JSRef<JSVal>& configJsValue, Keels::Ace::NG::ParticleFloatPropertyUpdater& updater,
     float defaultValue, float minValue, float maxValue)
 {
     if (!configJsValue->IsArray()) {
@@ -220,7 +220,7 @@ bool ParseFloatCurveConfig(JSRef<JSVal>& configJsValue, OHOS::Ace::NG::ParticleF
     return true;
 }
 
-bool ParseFloatUpdater(JSRef<JSObject>& updaterJsObject, OHOS::Ace::NG::ParticleFloatPropertyUpdater& updater,
+bool ParseFloatUpdater(JSRef<JSObject>& updaterJsObject, Keels::Ace::NG::ParticleFloatPropertyUpdater& updater,
     float defaultValue, float minValue, float maxValue)
 {
     auto typeJsValue = updaterJsObject->GetProperty("type");
@@ -253,7 +253,7 @@ bool ParseFloatUpdater(JSRef<JSObject>& updaterJsObject, OHOS::Ace::NG::Particle
     return false;
 }
 
-void ParseFloatInitRange(JSRef<JSVal>& floatRangeJsValue, OHOS::Ace::NG::ParticleFloatPropertyOption& floatOption,
+void ParseFloatInitRange(JSRef<JSVal>& floatRangeJsValue, Keels::Ace::NG::ParticleFloatPropertyOption& floatOption,
     float defaultValue, float minValue, float maxValue)
 {
     auto defaultPair = std::pair<float, float>(defaultValue, defaultValue);
@@ -296,7 +296,7 @@ void ParseFloatInitRange(JSRef<JSVal>& floatRangeJsValue, OHOS::Ace::NG::Particl
     floatOption.SetRange(range);
 }
 
-void ParseFloatOption(JSRef<JSObject>& floatJsObject, OHOS::Ace::NG::ParticleFloatPropertyOption& floatOption,
+void ParseFloatOption(JSRef<JSObject>& floatJsObject, Keels::Ace::NG::ParticleFloatPropertyOption& floatOption,
     float defaultValue, float minValue, float maxValue)
 {
     auto floatRangeJsValue = floatJsObject->GetProperty("range");
@@ -317,7 +317,7 @@ void ParseFloatOption(JSRef<JSObject>& floatJsObject, OHOS::Ace::NG::ParticleFlo
     floatOption.SetUpdater(updater);
 }
 
-bool ParseParticleObject(JSRef<JSObject>& particleJsObject, OHOS::Ace::NG::Particle& particle)
+bool ParseParticleObject(JSRef<JSObject>& particleJsObject, Keels::Ace::NG::Particle& particle)
 {
     auto typeJsValue = particleJsObject->GetProperty("type");
     auto typeValue = NG::ParticleType::POINT;
@@ -406,14 +406,14 @@ bool ParseParticleObject(JSRef<JSObject>& particleJsObject, OHOS::Ace::NG::Parti
     return true;
 }
 
-bool ParseEmitterOption(JSRef<JSObject>& emitterJsObject, OHOS::Ace::NG::EmitterOption& emitterOption)
+bool ParseEmitterOption(JSRef<JSObject>& emitterJsObject, Keels::Ace::NG::EmitterOption& emitterOption)
 {
     auto particleJsValue = emitterJsObject->GetProperty("particle");
     if (!particleJsValue->IsObject()) {
         return false;
     }
     auto particleJsObject = JSRef<JSObject>::Cast(particleJsValue);
-    OHOS::Ace::NG::Particle particle;
+    Keels::Ace::NG::Particle particle;
     if (!ParseParticleObject(particleJsObject, particle)) {
         return false;
     }
@@ -425,13 +425,13 @@ bool ParseEmitterOption(JSRef<JSObject>& emitterJsObject, OHOS::Ace::NG::Emitter
     }
     emitterOption.SetEmitterRate(emitRate);
 
-    auto emitShape = OHOS::Ace::NG::ParticleEmitterShape::RECTANGLE;
+    auto emitShape = Keels::Ace::NG::ParticleEmitterShape::RECTANGLE;
     auto emitShapeJsValue = emitterJsObject->GetProperty("shape");
     if (emitShapeJsValue->IsNumber()) {
         auto emitShapeInt = emitShapeJsValue->ToNumber<int32_t>();
-        if (emitShapeInt >= static_cast<int32_t>(OHOS::Ace::NG::ParticleEmitterShape::RECTANGLE) &&
-            emitShapeInt <= static_cast<int32_t>(OHOS::Ace::NG::ParticleEmitterShape::ELLIPSE)) {
-            emitShape = static_cast<OHOS::Ace::NG::ParticleEmitterShape>(emitShapeInt);
+        if (emitShapeInt >= static_cast<int32_t>(Keels::Ace::NG::ParticleEmitterShape::RECTANGLE) &&
+            emitShapeInt <= static_cast<int32_t>(Keels::Ace::NG::ParticleEmitterShape::ELLIPSE)) {
+            emitShape = static_cast<Keels::Ace::NG::ParticleEmitterShape>(emitShapeInt);
         }
     }
     emitterOption.SetShape(emitShape);
@@ -497,7 +497,7 @@ void ParseAnimationColorArray(
     }
 }
 
-void ParseColorRandomUpdater(JSRef<JSVal> configJsValue, OHOS::Ace::NG::ParticleColorPropertyUpdater& updater)
+void ParseColorRandomUpdater(JSRef<JSVal> configJsValue, Keels::Ace::NG::ParticleColorPropertyUpdater& updater)
 {
     NG::ParticleColorPropertyUpdaterConfig randomUpdaterConfig;
     NG::ColorParticleRandomUpdateConfig colorRandomConfig;
@@ -529,7 +529,7 @@ void ParseColorRandomUpdater(JSRef<JSVal> configJsValue, OHOS::Ace::NG::Particle
     updater.SetConfig(randomUpdaterConfig);
 }
 
-void ParseColorCurveUpdater(JSRef<JSVal> configJsValue, OHOS::Ace::NG::ParticleColorPropertyUpdater& updater)
+void ParseColorCurveUpdater(JSRef<JSVal> configJsValue, Keels::Ace::NG::ParticleColorPropertyUpdater& updater)
 {
     std::list<NG::ParticlePropertyAnimation<Color>> particleAnimationColorArray;
     NG::ParticleColorPropertyUpdaterConfig randomUpdaterConfig;
@@ -544,7 +544,7 @@ void ParseColorCurveUpdater(JSRef<JSVal> configJsValue, OHOS::Ace::NG::ParticleC
     updater.SetConfig(randomUpdaterConfig);
 }
 
-bool ParseColorUpdater(JSRef<JSObject>& updaterJsObject, OHOS::Ace::NG::ParticleColorPropertyUpdater& updater)
+bool ParseColorUpdater(JSRef<JSObject>& updaterJsObject, Keels::Ace::NG::ParticleColorPropertyUpdater& updater)
 {
     auto typeJsValue = updaterJsObject->GetProperty("type");
     if (typeJsValue->IsNumber()) {
@@ -566,7 +566,7 @@ bool ParseColorUpdater(JSRef<JSObject>& updaterJsObject, OHOS::Ace::NG::Particle
     return false;
 }
 
-void ParseColorInitRange(JSRef<JSVal> colorRangeJsValue, OHOS::Ace::NG::ParticleColorPropertyOption& colorOption)
+void ParseColorInitRange(JSRef<JSVal> colorRangeJsValue, Keels::Ace::NG::ParticleColorPropertyOption& colorOption)
 {
     Color fromColor(DEFAULT_COLOR);
     Color toColor(DEFAULT_COLOR);
@@ -586,18 +586,18 @@ void ParseColorInitRange(JSRef<JSVal> colorRangeJsValue, OHOS::Ace::NG::Particle
     colorOption.SetRange(range);
 }
 
-void ParseColorOption(JSRef<JSObject>& colorJsObject, OHOS::Ace::NG::ParticleColorPropertyOption& colorOption)
+void ParseColorOption(JSRef<JSObject>& colorJsObject, Keels::Ace::NG::ParticleColorPropertyOption& colorOption)
 {
     auto colorRangeJsValue = colorJsObject->GetProperty("range");
     ParseColorInitRange(colorRangeJsValue, colorOption);
 
-    auto colorDist = OHOS::Ace::NG::DistributionType::UNIFORM;
+    auto colorDist = Keels::Ace::NG::DistributionType::UNIFORM;
     auto colorDistJsValue = colorJsObject->GetProperty("distributionType");
     if (colorDistJsValue->IsNumber()) {
         auto colorDistInt = colorDistJsValue->ToNumber<int32_t>();
-        if (colorDistInt >= static_cast<int32_t>(OHOS::Ace::NG::DistributionType::UNIFORM) &&
-            colorDistInt <= static_cast<int32_t>(OHOS::Ace::NG::DistributionType::GAUSSIAN)) {
-            colorDist = static_cast<OHOS::Ace::NG::DistributionType>(colorDistInt);
+        if (colorDistInt >= static_cast<int32_t>(Keels::Ace::NG::DistributionType::UNIFORM) &&
+            colorDistInt <= static_cast<int32_t>(Keels::Ace::NG::DistributionType::GAUSSIAN)) {
+            colorDist = static_cast<Keels::Ace::NG::DistributionType>(colorDistInt);
         }
     }
     colorOption.SetDistribution(colorDist);
@@ -618,7 +618,7 @@ void ParseColorOption(JSRef<JSObject>& colorJsObject, OHOS::Ace::NG::ParticleCol
     colorOption.SetUpdater(updater);
 }
 
-void ParseParticleVelocity(JSRef<JSVal> jsValue, OHOS::Ace::NG::VelocityProperty& velocity)
+void ParseParticleVelocity(JSRef<JSVal> jsValue, Keels::Ace::NG::VelocityProperty& velocity)
 {
     auto defaultPair = std::pair<float, float>(0.0f, 0.0f);
     if (!jsValue->IsObject()) {
@@ -643,7 +643,7 @@ void ParseParticleVelocity(JSRef<JSVal> jsValue, OHOS::Ace::NG::VelocityProperty
     }
 }
 
-void ParseParticleAcceleration(JSRef<JSVal> jsValue, OHOS::Ace::NG::AccelerationProperty& acceleration)
+void ParseParticleAcceleration(JSRef<JSVal> jsValue, Keels::Ace::NG::AccelerationProperty& acceleration)
 {
     if (!jsValue->IsObject()) {
         return;
@@ -651,13 +651,13 @@ void ParseParticleAcceleration(JSRef<JSVal> jsValue, OHOS::Ace::NG::Acceleration
     auto jsValueObj = JSRef<JSObject>::Cast(jsValue);
     auto speedValue = jsValueObj->GetProperty("speed");
     auto alphaValue = jsValueObj->GetProperty("angle");
-    OHOS::Ace::NG::ParticleFloatPropertyOption speedOption;
+    Keels::Ace::NG::ParticleFloatPropertyOption speedOption;
     if (speedValue->IsObject()) {
         auto speedObject = JSRef<JSObject>::Cast(speedValue);
         ParseFloatOption(speedObject, speedOption, DEFAULT_SPEED, MIN_SPEED, MAX_SPEED);
         acceleration.SetSpeed(speedOption);
     }
-    OHOS::Ace::NG::ParticleFloatPropertyOption angleOption;
+    Keels::Ace::NG::ParticleFloatPropertyOption angleOption;
     if (alphaValue->IsObject()) {
         auto alphaObject = JSRef<JSObject>::Cast(alphaValue);
         ParseFloatOption(alphaObject, angleOption, DEFAULT_ANGLE, MIN_ANGLE, MAX_ANGLE);
@@ -665,7 +665,7 @@ void ParseParticleAcceleration(JSRef<JSVal> jsValue, OHOS::Ace::NG::Acceleration
     }
 }
 
-bool ParseParticleOption(JSRef<JSObject>& particleJsObj, OHOS::Ace::NG::ParticleOption& particleOption)
+bool ParseParticleOption(JSRef<JSObject>& particleJsObj, Keels::Ace::NG::ParticleOption& particleOption)
 {
     auto emitterJsValue = particleJsObj->GetProperty("emitter");
     if (!emitterJsValue->IsObject()) {
@@ -673,7 +673,7 @@ bool ParseParticleOption(JSRef<JSObject>& particleJsObj, OHOS::Ace::NG::Particle
     }
 
     auto emitterJsObj = JSRef<JSObject>::Cast(emitterJsValue);
-    OHOS::Ace::NG::EmitterOption emitterOption;
+    Keels::Ace::NG::EmitterOption emitterOption;
     if (!ParseEmitterOption(emitterJsObj, emitterOption)) {
         return false;
     }
@@ -682,7 +682,7 @@ bool ParseParticleOption(JSRef<JSObject>& particleJsObj, OHOS::Ace::NG::Particle
     auto colorJsValue = particleJsObj->GetProperty("color");
     if (colorJsValue->IsObject()) {
         auto colorJsObj = JSRef<JSObject>::Cast(colorJsValue);
-        OHOS::Ace::NG::ParticleColorPropertyOption colorOption;
+        Keels::Ace::NG::ParticleColorPropertyOption colorOption;
         ParseColorOption(colorJsObj, colorOption);
         particleOption.SetParticleColorOption(colorOption);
     }
@@ -690,7 +690,7 @@ bool ParseParticleOption(JSRef<JSObject>& particleJsObj, OHOS::Ace::NG::Particle
     auto opacityJsValue = particleJsObj->GetProperty("opacity");
     if (opacityJsValue->IsObject()) {
         auto opacityJsObj = JSRef<JSObject>::Cast(opacityJsValue);
-        OHOS::Ace::NG::ParticleFloatPropertyOption opacityOption;
+        Keels::Ace::NG::ParticleFloatPropertyOption opacityOption;
         ParseFloatOption(opacityJsObj, opacityOption, DEFAULT_OPACITY, MIN_OPACITY, MAX_OPACITY);
         particleOption.SetParticleOpacityOption(opacityOption);
     }
@@ -698,38 +698,38 @@ bool ParseParticleOption(JSRef<JSObject>& particleJsObj, OHOS::Ace::NG::Particle
     auto scaleJsValue = particleJsObj->GetProperty("scale");
     if (scaleJsValue->IsObject()) {
         auto scaleJsObj = JSRef<JSObject>::Cast(scaleJsValue);
-        OHOS::Ace::NG::ParticleFloatPropertyOption scaleOption;
+        Keels::Ace::NG::ParticleFloatPropertyOption scaleOption;
         ParseFloatOption(scaleJsObj, scaleOption, DEFAULT_SCALE, MIN_SCALE, MAX_SCALE);
         particleOption.SetParticleScaleOption(scaleOption);
     }
 
     auto velocityJsValue = particleJsObj->GetProperty("velocity");
-    OHOS::Ace::NG::VelocityProperty velocity;
+    Keels::Ace::NG::VelocityProperty velocity;
     ParseParticleVelocity(velocityJsValue, velocity);
     particleOption.SetParticleVelocityOption(velocity);
 
     auto accelerationJsValue = particleJsObj->GetProperty("acceleration");
-    OHOS::Ace::NG::AccelerationProperty acceleration;
+    Keels::Ace::NG::AccelerationProperty acceleration;
     ParseParticleAcceleration(accelerationJsValue, acceleration);
     particleOption.SetParticleAccelerationOption(acceleration);
 
     auto spinJsValue = particleJsObj->GetProperty("spin");
     if (spinJsValue->IsObject()) {
         auto spinJsObj = JSRef<JSObject>::Cast(spinJsValue);
-        OHOS::Ace::NG::ParticleFloatPropertyOption spinOption;
+        Keels::Ace::NG::ParticleFloatPropertyOption spinOption;
         ParseFloatOption(spinJsObj, spinOption, DEFAULT_SPIN, MIN_SPIN, MAX_SPIN);
         particleOption.SetParticleSpinOption(spinOption);
     }
     return true;
 }
 
-void ParseParticleArray(JSRef<JSArray>& paramArray, std::list<OHOS::Ace::NG::ParticleOption>& arrayValue)
+void ParseParticleArray(JSRef<JSArray>& paramArray, std::list<Keels::Ace::NG::ParticleOption>& arrayValue)
 {
     for (size_t i = 0; i < paramArray->Length(); i++) {
         if (!paramArray->GetValueAt(i)->IsObject()) {
             continue;
         }
-        OHOS::Ace::NG::ParticleOption option;
+        Keels::Ace::NG::ParticleOption option;
         auto particleJsObj = JSRef<JSObject>::Cast(paramArray->GetValueAt(i));
         if (!ParseParticleOption(particleJsObj, option)) {
             continue;
@@ -743,7 +743,7 @@ void JSParticle::Create(const JSCallbackInfo& args)
     if (args.Length() < 1) {
         return;
     }
-    std::list<OHOS::Ace::NG::ParticleOption> arrayValue;
+    std::list<Keels::Ace::NG::ParticleOption> arrayValue;
     if (args[0]->IsObject()) {
         JSRef<JSObject> paramObj = JSRef<JSObject>::Cast(args[0]);
         auto particlesJsArray = paramObj->GetProperty("particles");
@@ -754,7 +754,7 @@ void JSParticle::Create(const JSCallbackInfo& args)
     }
     ParticleModel::GetInstance()->Create(arrayValue);
 }
-void JSParticle::AddDisturbance(std::vector<OHOS::Ace::ParticleDisturbance>& dataArray, const JSRef<JSObject>& paramObj)
+void JSParticle::AddDisturbance(std::vector<Keels::Ace::ParticleDisturbance>& dataArray, const JSRef<JSObject>& paramObj)
 {
     float strength = paramObj->GetProperty("strength")->ToNumber<float>();
     int shape = paramObj->GetProperty("shape")->ToNumber<int>();
@@ -833,7 +833,7 @@ void JSParticle::JsDisturbanceFields(const JSCallbackInfo& args)
     ParticleModel::GetInstance()->DisturbanceField(dataArray);
 }
 
-void JSParticle::ParseEmitterProperty(std::vector<OHOS::Ace::EmitterProperty>& data, const JSRef<JSObject>& paramObj)
+void JSParticle::ParseEmitterProperty(std::vector<Keels::Ace::EmitterProperty>& data, const JSRef<JSObject>& paramObj)
 {
     EmitterProperty emitterProperty;
     uint32_t index = 0u;
@@ -894,4 +894,4 @@ void JSParticle::JSBind(BindingTarget globalObj)
     JSClass<JSParticle>::StaticMethod("emitter", &JSParticle::JsEmitter);
     JSClass<JSParticle>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

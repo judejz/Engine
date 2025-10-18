@@ -19,9 +19,9 @@
 #include "file_packer_stream.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 class ImagePackerNdk2Test : public testing::Test {
 public:
@@ -221,4 +221,4 @@ HWTEST_F(ImagePackerNdk2Test, OH_ImagePackerNative_Release, TestSize.Level3)
 }
 
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

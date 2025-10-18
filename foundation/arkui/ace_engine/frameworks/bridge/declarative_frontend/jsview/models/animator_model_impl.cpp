@@ -23,7 +23,7 @@
 #include "bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
 #endif
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 RefPtr<JsAcePage> GetCurrentPage()
 {
@@ -108,4 +108,4 @@ void AnimatorModelImpl::AddEventListener(
             break;
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

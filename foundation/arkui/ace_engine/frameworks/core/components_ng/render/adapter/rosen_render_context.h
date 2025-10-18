@@ -44,7 +44,7 @@
 #include "core/components_ng/render/adapter/rosen_transition_effect.h"
 #include "core/components_ng/render/render_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class BackgroundModifier;
 class BorderImageModifier;
 class DebugBoundaryModifier;
@@ -196,10 +196,10 @@ public:
     void OnParticleOptionArrayUpdate(const std::list<ParticleOption>& optionList) override;
     void OnClickEffectLevelUpdate(const ClickEffectInfo& info) override;
 
-    void UpdateVisualEffect(const OHOS::Rosen::VisualEffect* visualEffect) override;
-    void UpdateBackgroundFilter(const OHOS::Rosen::Filter* backgroundFilter) override;
-    void UpdateForegroundFilter(const OHOS::Rosen::Filter* foregroundFilter) override;
-    void UpdateCompositingFilter(const OHOS::Rosen::Filter* compositingFilter) override;
+    void UpdateVisualEffect(const Keels::Rosen::VisualEffect* visualEffect) override;
+    void UpdateBackgroundFilter(const Keels::Rosen::Filter* backgroundFilter) override;
+    void UpdateForegroundFilter(const Keels::Rosen::Filter* foregroundFilter) override;
+    void UpdateCompositingFilter(const Keels::Rosen::Filter* compositingFilter) override;
 
     Rosen::SHADOW_COLOR_STRATEGY ToShadowColorStrategy(ShadowColorStrategy shadowColorStrategy);
     void OnBackShadowUpdate(const Shadow& shadow) override;
@@ -346,9 +346,9 @@ public:
     std::vector<double> transInfo_;
     std::vector<double> GetTrans() override;
 #ifndef USE_ROSEN_DRAWING
-    bool GetBitmap(SkBitmap& bitmap, std::shared_ptr<OHOS::Rosen::DrawCmdList> drawCmdList = nullptr);
+    bool GetBitmap(SkBitmap& bitmap, std::shared_ptr<Keels::Rosen::DrawCmdList> drawCmdList = nullptr);
     bool GetPixelMap(const std::shared_ptr<Media::PixelMap>& pixelMap,
-        std::shared_ptr<OHOS::Rosen::DrawCmdList> drawCmdList = nullptr, SkRect* rect = nullptr);
+        std::shared_ptr<Keels::Rosen::DrawCmdList> drawCmdList = nullptr, SkRect* rect = nullptr);
 #else
     bool GetBitmap(RSBitmap& bitmap, std::shared_ptr<RSDrawCmdList> drawCmdList = nullptr);
     bool GetPixelMap(const std::shared_ptr<Media::PixelMap>& pixelMap,
@@ -362,7 +362,7 @@ public:
     void UnregisterSharedTransition(const RefPtr<RenderContext>& other) override;
 
     void SetUsingContentRectForRenderFrame(bool value, bool adjustRSFrameByContentRect = false) override;
-    void SetFrameGravity(OHOS::Rosen::Gravity gravity) override;
+    void SetFrameGravity(Keels::Rosen::Gravity gravity) override;
 
     int32_t CalcExpectedFrameRate(const std::string& scene, float speed) override;
 
@@ -529,9 +529,9 @@ protected:
     Rosen::ParticleAcceleration ConvertParticleDefaultAccelerationOption();
     Rosen::ParticleColorParaType ConvertParticleColorOption(const ParticleColorPropertyOption& colorOption);
     Rosen::ParticleColorParaType ConvertParticleDefaultColorOption(
-        std::optional<OHOS::Rosen::Range<OHOS::Rosen::RSColor>> rsInitRangeOpt);
+        std::optional<Keels::Rosen::Range<Keels::Rosen::RSColor>> rsInitRangeOpt);
     Rosen::ParticleParaType<float> ConvertParticleFloatOption(const ParticleFloatPropertyOption& floatOption);
-    Rosen::ParticleParaType<float> ConvertParticleDefaultFloatOption(OHOS::Rosen::Range<float>& rsInitRange);
+    Rosen::ParticleParaType<float> ConvertParticleDefaultFloatOption(Keels::Rosen::Range<float>& rsInitRange);
     bool NeedPreloadImage(const std::list<ParticleOption>& optionList, RectF& rect);
     void LoadParticleImage(const std::string& src, Dimension& width, Dimension& height);
     void OnParticleImageLoaded(const std::string& src, const RefPtr<CanvasImage> canvas);
@@ -704,6 +704,6 @@ protected:
 
     ACE_DISALLOW_COPY_AND_MOVE(RosenRenderContext);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_ADAPTER_ROSEN_RENDER_CONTEXT_H

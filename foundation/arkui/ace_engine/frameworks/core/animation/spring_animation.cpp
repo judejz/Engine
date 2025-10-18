@@ -15,7 +15,7 @@
 
 #include "core/animation/spring_animation.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr float DEFAULT_VALUE_THRESHOLD = 0.001f;
@@ -98,4 +98,4 @@ RefPtr<Curve> SpringAnimation::GetCurve()
     });
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

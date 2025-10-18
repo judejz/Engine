@@ -23,7 +23,7 @@
 #include "skia_adapter/skia_canvas.h"
 #include "utils/matrix44.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t MATH_ONE = 1;
@@ -78,13 +78,13 @@ void Martix44FuzzTest001(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::Martix44FuzzTest000(data, size);
-    OHOS::Rosen::Drawing::Martix44FuzzTest001(data, size);
+    Keels::Rosen::Drawing::Martix44FuzzTest000(data, size);
+    Keels::Rosen::Drawing::Martix44FuzzTest001(data, size);
     return 0;
 }

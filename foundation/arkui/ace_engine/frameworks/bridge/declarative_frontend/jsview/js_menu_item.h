@@ -18,7 +18,7 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSMenuItem : public JSContainerBase {
 public:
     static void Create(const JSCallbackInfo& info);
@@ -33,5 +33,5 @@ public:
     static void LabelFont(const JSCallbackInfo& info);
     static void LabelFontColor(const JSCallbackInfo& info);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_MENU_ITEM_H

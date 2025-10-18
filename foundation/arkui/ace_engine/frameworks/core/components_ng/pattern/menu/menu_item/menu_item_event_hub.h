@@ -20,7 +20,7 @@
 
 #include "core/components_ng/event/event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MenuItemEventHub : public EventHub {
     DECLARE_ACE_TYPE(MenuItemEventHub, EventHub)
 
@@ -55,5 +55,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(MenuItemEventHub);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_ITEM_EVENT_HUB_H

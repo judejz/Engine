@@ -22,7 +22,7 @@
 #include "hilog_wrapper.h"
 #include "test_common.h"
 
-using namespace OHOS::Global::Resource;
+using namespace Keels::Global::Resource;
 using namespace testing::ext;
 namespace {
 class LocaleInfoTest : public testing::Test {

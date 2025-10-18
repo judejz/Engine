@@ -25,9 +25,9 @@
 #include "core/components_ng/pattern/tabs/tab_content_model_ng.h"
 #endif
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 #ifdef TABS_SUPPORTED
 namespace {
@@ -48,7 +48,7 @@ const std::vector<TextOverflow> TEXT_OVER_FLOWS = { TextOverflow::CLIP, TextOver
     TextOverflow::MARQUEE };
 } // namespace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 namespace {
 
@@ -104,7 +104,7 @@ void TabsController::SetTabBarOpacity(double opacity)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif
 
 extern "C" {
@@ -611,7 +611,7 @@ void FfiOHOSAceFrameworkTabsControllerPreloadItems(int64_t selfId, VectorInt32Pt
 }
 
 void FfiOHOSAceFrameworkTabsControllerSetTabBarTranslate(
-    int64_t selfId, OHOS::Ace::Framework::CTranslateOptions translate)
+    int64_t selfId, Keels::Ace::Framework::CTranslateOptions translate)
 {
 #ifdef TABS_SUPPORTED
     auto self_ = FFIData::GetData<TabsController>(selfId);

@@ -24,7 +24,7 @@
 #include "rs_surface_frame_ohos_gl.h"
 #include "window.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceOhosGl : public RSSurfaceOhos {
 public:
@@ -58,6 +58,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_PLATFORM_RS_SURFACE_OHOS_H

@@ -28,7 +28,7 @@
 #undef LOG_TAG
 #define LOG_TAG "HeifExifMetadataAccessor"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace ImagePlugin;
 
@@ -209,4 +209,4 @@ bool HeifExifMetadataAccessor::GetExifItemIdByHeifParser(
     return false;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

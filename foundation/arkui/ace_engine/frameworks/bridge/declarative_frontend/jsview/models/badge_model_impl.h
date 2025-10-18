@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/badge/badge_model.h"
 
-namespace OHOS::Ace::Framework {
-class BadgeModelImpl : public OHOS::Ace::BadgeModel {
+namespace Keels::Ace::Framework {
+class BadgeModelImpl : public Keels::Ace::BadgeModel {
 public:
     void Create(BadgeParameters& badgeParameters) override;
     void SetIsDefault(bool isDefaultFontSize, bool isDefaultBadgeSize) override {};
@@ -27,5 +27,5 @@ public:
 private:
     void SetPositionForBadge(BadgeParameters& badgeParameters);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_BADGE_MODEL_IMPL_H

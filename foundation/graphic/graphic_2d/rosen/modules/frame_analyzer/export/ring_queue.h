@@ -18,7 +18,7 @@
 
 #include <array>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 template<class T, int cap>
 class RingQueue {
@@ -181,6 +181,6 @@ private:
     int back_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULE_FRAME_ANALYZER_EXPORT_RING_QUEUE_H

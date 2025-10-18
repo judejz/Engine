@@ -28,7 +28,7 @@
 #undef DOUBLE_CLICK
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using OnAccessibilityCallback = std::function<void()>;
 
@@ -258,6 +258,6 @@ struct SelectionMenuParams {
     {}
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_TEXT_SELECTOR_H

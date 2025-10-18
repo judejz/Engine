@@ -24,7 +24,7 @@
 #include "core/components_ng/render/ext_surface_callback_interface.h"
 #include "core/components_ng/render/render_surface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class RenderSurfaceImpl : public RenderSurface {
     DECLARE_ACE_TYPE(RenderSurfaceImpl, NG::RenderSurface)
@@ -80,5 +80,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(RenderSurfaceImpl);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_RENDER_SURFACE_IMPL_H

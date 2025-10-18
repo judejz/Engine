@@ -22,7 +22,7 @@
 #include "base/log/log_wrapper.h"
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum class ImageLoadingState {
     UNLOADED = 0,
@@ -68,6 +68,6 @@ private:
     ImageLoadingState state_ = ImageLoadingState::UNLOADED;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_IMAGE_STATE_MANAGER_H

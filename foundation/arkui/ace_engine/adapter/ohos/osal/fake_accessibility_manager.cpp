@@ -15,9 +15,9 @@
 
 #include "frameworks/bridge/common/accessibility/accessibility_node_manager.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 RefPtr<AccessibilityNodeManager> AccessibilityNodeManager::Create()
 {
     return AceType::MakeRefPtr<AccessibilityNodeManager>();
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

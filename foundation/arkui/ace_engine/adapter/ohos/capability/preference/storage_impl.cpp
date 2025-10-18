@@ -16,7 +16,7 @@
 #include "base/utils/utils.h"
 #include "storage_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::shared_ptr<NativePreferences::Preferences> StorageImpl::GetPreference(const std::string& fileName)
 {
     auto it = preferences_.find(fileName);
@@ -69,4 +69,4 @@ RefPtr<Storage> StorageProxyImpl::GetStorage() const
 {
     return AceType::MakeRefPtr<StorageImpl>();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

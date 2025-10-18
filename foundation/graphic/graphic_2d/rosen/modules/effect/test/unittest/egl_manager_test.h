@@ -18,7 +18,7 @@
 
 #include <gtest/gtest.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class EglManagerTest : public testing::Test {
@@ -30,6 +30,6 @@ public:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // EGL_MANAGER_TEST_H

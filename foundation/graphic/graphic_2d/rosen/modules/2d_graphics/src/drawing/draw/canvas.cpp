@@ -15,7 +15,7 @@
 
 #include "draw/canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Canvas* Canvas::GetRecordingCanvas() const
@@ -78,4 +78,4 @@ bool Canvas::GetUICapture() const
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

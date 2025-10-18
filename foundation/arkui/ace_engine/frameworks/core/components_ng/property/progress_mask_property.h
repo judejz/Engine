@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ProgressMaskProperty : public AceType {
     DECLARE_ACE_TYPE(ProgressMaskProperty, AceType);
 
@@ -90,5 +90,5 @@ private:
     Color color_ = Color(0x99182431);
     bool enableBreathe_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PROPERTIES_PROGRESS_MASK_PROPERTY_H

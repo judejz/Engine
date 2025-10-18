@@ -17,7 +17,7 @@
 
 #include "impl_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 MemoryStream::MemoryStream() : memoryStreamImpl_(ImplFactory::CreateMemoryStreamImpl()) {}
@@ -27,4 +27,4 @@ MemoryStream::MemoryStream(const void* data, size_t length, bool copyData)
 {}
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

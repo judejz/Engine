@@ -22,9 +22,9 @@
 
 using EglWrapperFuncPointer = __eglMustCastToProperFunctionPointerType;
 
-namespace OHOS {
+namespace Keels {
 EGLint EglGetErrorImpl();
 EglWrapperFuncPointer FindEglWrapperApi(const std::string& name);
 bool CheckEglWrapperApi(const std::string& name);
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_ENTRY_H

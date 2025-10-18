@@ -55,35 +55,35 @@
 #include "core/interfaces/native/node/touch_event_convertor.h"
 #include "core/interfaces/native/node/view_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace NodeModifier {
-uint64_t CalculateModifierKeyState(const std::vector<OHOS::Ace::KeyCode>& status)
+uint64_t CalculateModifierKeyState(const std::vector<Keels::Ace::KeyCode>& status)
 {
     uint64_t modifierKeysState = 0;
     // check ctrl
-    if ((std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_CTRL_LEFT) != std::end(status)) ||
-        (std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_CTRL_RIGHT) != std::end(status))) {
+    if ((std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_CTRL_LEFT) != std::end(status)) ||
+        (std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_CTRL_RIGHT) != std::end(status))) {
         modifierKeysState |= ARKUI_MODIFIER_KEY_CTRL;
     }
     // check alt
-    if ((std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_ALT_LEFT) != std::end(status)) ||
-        (std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_ALT_RIGHT) != std::end(status))) {
+    if ((std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_ALT_LEFT) != std::end(status)) ||
+        (std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_ALT_RIGHT) != std::end(status))) {
         modifierKeysState |= ARKUI_MODIFIER_KEY_ALT;
     }
     // check shift
-    if ((std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_SHIFT_LEFT) != std::end(status)) ||
-        (std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_SHIFT_RIGHT) != std::end(status))) {
+    if ((std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_SHIFT_LEFT) != std::end(status)) ||
+        (std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_SHIFT_RIGHT) != std::end(status))) {
         modifierKeysState |= ARKUI_MODIFIER_KEY_SHIFT;
     }
     // check fn
-    if (std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_FN) != std::end(status)) {
+    if (std::find(status.begin(), status.end(), Keels::Ace::KeyCode::KEY_FN) != std::end(status)) {
         modifierKeysState |= ARKUI_MODIFIER_KEY_FN;
     }
 
     return modifierKeysState;
 }
 
-void SetDragEventProperty(const RefPtr<OHOS::Ace::DragEvent>& info, ArkUINodeEvent& event,
+void SetDragEventProperty(const RefPtr<Keels::Ace::DragEvent>& info, ArkUINodeEvent& event,
     std::vector<const char*>& strList, std::vector<std::string>& keepStr)
 {
     event.dragEvent.touchPointX = info->GetPreviewRect().GetOffset().GetX();
@@ -124,7 +124,7 @@ void SetOnDragDrop(ArkUINodeHandle node, void* extraParam)
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDragDrop = [frameNode, nodeId, extraParam](
-                          const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) -> void {
+                          const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams) -> void {
         ArkUINodeEvent event;
         event.kind = ArkUIEventCategory::DRAG_EVENT;
         event.nodeId = nodeId;
@@ -156,7 +156,7 @@ void SetOnDragStart(ArkUINodeHandle node, void* extraParam)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
-    auto onDragStart = [frameNode, nodeId, extraParam](const RefPtr<OHOS::Ace::DragEvent>& info,
+    auto onDragStart = [frameNode, nodeId, extraParam](const RefPtr<Keels::Ace::DragEvent>& info,
                            const std::string& extraParams) -> NG::DragDropBaseInfo {
         ArkUINodeEvent event;
         event.kind = ArkUIEventCategory::DRAG_EVENT;
@@ -188,7 +188,7 @@ void SetOnDragEnter(ArkUINodeHandle node, void* extraParam)
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDragEnter = [frameNode, nodeId, extraParam](
-                           const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
+                           const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams) {
         ArkUINodeEvent event;
         event.kind = ArkUIEventCategory::DRAG_EVENT;
         event.nodeId = nodeId;
@@ -220,7 +220,7 @@ void SetOnDragMove(ArkUINodeHandle node, void* extraParam)
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDragMove = [frameNode, nodeId, extraParam](
-                          const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
+                          const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams) {
         ArkUINodeEvent event;
         event.kind = ArkUIEventCategory::DRAG_EVENT;
         event.nodeId = nodeId;
@@ -251,7 +251,7 @@ void SetOnDragLeave(ArkUINodeHandle node, void* extraParam)
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDragLeave = [frameNode, nodeId, extraParam](
-                           const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
+                           const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams) {
         ArkUINodeEvent event;
         event.kind = ArkUIEventCategory::DRAG_EVENT;
         event.nodeId = nodeId;
@@ -282,7 +282,7 @@ void SetOnDragEnd(ArkUINodeHandle node, void* extraParam)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
-    auto onDragEnd = [frameNode, nodeId, extraParam](const RefPtr<OHOS::Ace::DragEvent>& info) -> void {
+    auto onDragEnd = [frameNode, nodeId, extraParam](const RefPtr<Keels::Ace::DragEvent>& info) -> void {
         ArkUINodeEvent event;
         event.kind = ArkUIEventCategory::DRAG_EVENT;
         event.nodeId = nodeId;
@@ -342,4 +342,4 @@ void SetOnPreDrag(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnPreDrag(frameNode, onPreDrag);
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

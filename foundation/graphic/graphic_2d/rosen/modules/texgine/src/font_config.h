@@ -22,7 +22,7 @@
 #include <map>
 
 struct cJSON;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class FontConfig {
@@ -122,5 +122,5 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif /* FONT_CONFIG_H */

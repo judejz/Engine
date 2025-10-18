@@ -24,7 +24,7 @@
 #include "core/common/window.h"
 #include "core/pipeline/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT PluginWindow : public Window {
 public:
     explicit PluginWindow(WeakPtr<PipelineBase> context) : Window(nullptr), outSidePipelineContext_(context) {}
@@ -56,5 +56,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(PluginWindow);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENT_PLUGIN_PLUGIN_WINDOW_H

@@ -19,7 +19,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/clipboard/clipboard_interface.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class ClipboardProxyImpl final : public ClipboardInterface {
 public:
@@ -32,6 +32,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ClipboardProxyImpl);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_IOS_CAPABILITY_CLIPBOARD_CLIPBOARD_IMPL_H

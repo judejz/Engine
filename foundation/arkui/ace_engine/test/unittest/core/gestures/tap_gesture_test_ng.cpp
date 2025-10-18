@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TapGestureTestNg : public GesturesCommonTestNg {
 public:
     static void SetUpTestSuite();
@@ -156,4 +156,4 @@ HWTEST_F(TapGestureTestNg, GestureTest001, TestSize.Level1)
     auto swipeGestureNG = AceType::DynamicCast<NG::SwipeGesture>(gestureProcessor->TopGestureNG());
     EXPECT_EQ(swipeGestureNG->speed_, speedNum);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,7 +20,7 @@
 #include "unistd.h"
 
 using namespace std;
-namespace OHOS {
+namespace Keels {
 string ExtractFileExt(const string& fileName)
 {
     string::size_type pos = fileName.rfind(".");
@@ -123,4 +123,4 @@ bool PathToRealPath(const string& path, string& realPath)
     }
     return true;
 }
-} // namespace OHOS
+} // namespace Keels

@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/grid/grid_layout_property.h"
 #include "core/components_ng/pattern/grid/grid_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 GridItemSize GridLayoutUtils::GetItemSize(const GridLayoutInfo* info, const LayoutWrapper* wrapper, int32_t idx)
 {
     GridItemSize size { 1, 1 };
@@ -102,4 +102,4 @@ void GridLayoutUtils::PreloadGridItemsHelper(const RefPtr<GridPattern>& pattern,
         }
     });
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

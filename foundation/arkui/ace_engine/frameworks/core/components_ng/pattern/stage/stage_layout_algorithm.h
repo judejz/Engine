@@ -20,7 +20,7 @@
 #include "core/components_ng/layout/box_layout_algorithm.h"
 #include "core/components_ng/property/safe_area_insets.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // not in use
 // Stage using default BoxLayoutAlgorithm
 class [[deprecated]] StageLayoutAlgorithm : public BoxLayoutAlgorithm {
@@ -38,6 +38,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(StageLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STAGE_STAGE_LAYOUT_ALGORITHM_H

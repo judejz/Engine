@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PasteDataMix : public AceType {
     DECLARE_ACE_TYPE(PasteDataMix, AceType);
 
@@ -26,5 +26,5 @@ public:
     PasteDataMix() = default;
     ~PasteDataMix() = default;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

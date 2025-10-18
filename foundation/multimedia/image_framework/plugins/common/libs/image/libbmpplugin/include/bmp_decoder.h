@@ -23,7 +23,7 @@
 #include "bmp_stream.h"
 #include "plugin_class_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 
@@ -36,7 +36,7 @@ enum class BmpDecodingState : int32_t {
     IMAGE_DECODED = 5
 };
 
-class BmpDecoder : public AbsImageDecoder, public OHOS::MultimediaPlugin::PluginClassBase {
+class BmpDecoder : public AbsImageDecoder, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     BmpDecoder() = default;
     virtual ~BmpDecoder() override {};
@@ -67,6 +67,6 @@ private:
     BmpDecodingState state_ = BmpDecodingState::UNDECIDED;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // BMP_DECODER_H

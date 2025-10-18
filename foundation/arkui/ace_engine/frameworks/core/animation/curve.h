@@ -22,7 +22,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class NativeCurveHelper;
 
 constexpr double SQUARE = 2.0;
@@ -420,6 +420,6 @@ private:
     float minimumAmplitudeRatio_ = DEFAULT_INTERPOLATING_SPRING_AMPLITUDE_RATIO;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_CURVE_H

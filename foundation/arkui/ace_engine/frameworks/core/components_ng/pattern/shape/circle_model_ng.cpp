@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/shape/circle_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<CircleModel> CircleModel::instance_ = nullptr;
 std::mutex CircleModel::mutex_;
@@ -46,9 +46,9 @@ CircleModel* CircleModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void CircleModelNG::Create()
 {
@@ -65,5 +65,5 @@ RefPtr<FrameNode> CircleModelNG::CreateFrameNode(int32_t nodeId)
     return FrameNode::CreateFrameNode(V2::CIRCLE_ETS_TAG, nodeId, AceType::MakeRefPtr<CirclePattern>());
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_CIRCLE_MODEL_NG_CPP

@@ -27,7 +27,7 @@
 
 #define ACE_FUNCTION_TRACK() AceScopedTracker aceScopedTracker(__func__)
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT AceTracker final {
 public:
@@ -58,6 +58,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(AceScopedTracker);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_LOG_ACE_TRACKER_H

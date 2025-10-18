@@ -20,7 +20,7 @@
     TypeName(const TypeName&) = delete;    \
     TypeName& operator=(const TypeName&) = delete
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 template<typename T>
@@ -38,5 +38,5 @@ struct Range {
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // ROSEN_MODULES_SPTEXT_UTILS_H

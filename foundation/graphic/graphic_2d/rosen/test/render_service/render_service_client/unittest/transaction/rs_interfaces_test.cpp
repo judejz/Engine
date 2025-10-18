@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSInterfacesTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -333,4 +333,4 @@ HWTEST_F(RSInterfacesTest, SetTpFeatureConfig001, TestSize.Level1)
     EXPECT_TRUE(instance.renderServiceClient_ != nullptr);
 }
 #endif
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

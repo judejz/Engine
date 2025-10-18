@@ -16,12 +16,12 @@
 #ifndef OHOS_UDMF_ADAPTER_FRAMEWORK_INNERKITSIMPL_CLIENT_CONCURRENT_MAP_H
 #define OHOS_UDMF_ADAPTER_FRAMEWORK_INNERKITSIMPL_CLIENT_CONCURRENT_MAP_H
 
-namespace OHOS {
+namespace Keels {
 template<typename _Key, typename _Tp>
 class ConcurrentMap {
 public:
     ConcurrentMap() = default;
     ~ConcurrentMap() = default;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_UDMF_ADAPTER_FRAMEWORK_INNERKITSIMPL_CLIENT_CONCURRENT_MAP_H

@@ -41,10 +41,10 @@ extern "C" {
         int32_t id;
     };
 
-    FFI_EXPORT int64_t CJ_GetResourceManagerStageMode(OHOS::AbilityRuntime::Context* context);
+    FFI_EXPORT int64_t CJ_GetResourceManagerStageMode(Keels::AbilityRuntime::Context* context);
     FFI_EXPORT int32_t CJ_CloseRawFd(int64_t id, const char* path);
     FFI_EXPORT int32_t CJ_GetRawFd(int64_t id, const char* rawFileName,
-        OHOS::Global::Resource::ResourceManager::RawFileDescriptor &descriptor);
+        Keels::Global::Resource::ResourceManager::RawFileDescriptor &descriptor);
     FFI_EXPORT RetDataCArrUI8 CJ_GetRawFileContent(int64_t id, const char* path);
     FFI_EXPORT RetDataCArrString CJ_GetRawFileList(int64_t id, const char* path);
     FFI_EXPORT RetDataCString CJ_GetPluralStringValue(int64_t id, uint32_t resId, int64_t num);
@@ -65,8 +65,8 @@ extern "C" {
     FFI_EXPORT int32_t CJ_GetNumber(int64_t id, uint32_t resId, RetGetNumber &data);
     FFI_EXPORT int32_t CJ_GetNumberByResource(int64_t id, CResource resource, RetGetNumber &data);
     FFI_EXPORT int32_t CJ_GetNumberByName(int64_t id, const char* name, RetGetNumber &data);
-    FFI_EXPORT int32_t CJ_GetConfiguration(int64_t id, OHOS::Resource::Configuration &cfg);
-    FFI_EXPORT int32_t CJ_GetDeviceCapability(int64_t id, OHOS::Resource::DeviceCapability &deviceCapability);
+    FFI_EXPORT int32_t CJ_GetConfiguration(int64_t id, Keels::Resource::Configuration &cfg);
+    FFI_EXPORT int32_t CJ_GetDeviceCapability(int64_t id, Keels::Resource::DeviceCapability &deviceCapability);
     FFI_EXPORT RetDataCArrUI8 CJ_GetMediaByName(int64_t id, const char* resName, uint32_t density);
     FFI_EXPORT RetDataCArrUI8 CJ_GetMediaContent(int64_t id, uint32_t resId, uint32_t density);
     FFI_EXPORT RetDataCArrUI8 CJ_GetMediaContentByResource(int64_t id, CResource resource, uint32_t density);

@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace GraphicsEffectEngine {
 
 using namespace Rosen;
@@ -371,4 +371,4 @@ HWTEST_F(GEVisualEffectImplTest, MakeWaterRippleParams001, TestSize.Level1)
     ASSERT_NE(geVisualEffectImpl.GetWaterRippleParams(), nullptr);
 }
 } // namespace GraphicsEffectEngine
-} // namespace OHOS
+} // namespace Keels

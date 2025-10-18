@@ -15,7 +15,7 @@
 
 #include "core/common/ime/text_editing_value.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void TextEditingValue::ParseFromJson(const JsonValue& json) {}
 
 std::string TextEditingValue::ToJsonString() const
@@ -77,4 +77,4 @@ std::string TextEditingValue::GetAfterSelection() const
 void TextEditingValue::Delete(int32_t start, int32_t end) {}
 
 void TextEditingValue::Append(const std::string& newText) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

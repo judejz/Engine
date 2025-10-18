@@ -18,7 +18,7 @@
 #include "base_interfaces.h"
 #include "refbase.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 INTERFACE(IObject, 8321f710 - a0c0 - 4cbe-bfbc - 5a78f1312b1b)
 {
@@ -89,5 +89,5 @@ public:
     static std::string ToString(IInterface& object); /* [in] */
 };
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_BASE_BASE_OBJECT_H

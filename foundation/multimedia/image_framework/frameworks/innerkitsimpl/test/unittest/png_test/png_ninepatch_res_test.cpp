@@ -19,7 +19,7 @@
 #include "png_ninepatch_res.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 class PngNinepatchResTest : public testing::Test {
 public:
@@ -69,4 +69,4 @@ HWTEST_F(PngNinepatchResTest, SerializedSize001, TestSize.Level3)
     GTEST_LOG_(INFO) << "PngNinepatchResTest: SerializedSize001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

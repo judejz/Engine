@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/qrcode/qrcode_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double DEFAULT_OPACITY = 1.0f;
 } // namespace
@@ -84,4 +84,4 @@ void QRCodeModelNG::SetContentOpacity(FrameNode* frameNode, const double opacity
 {
     ACE_UPDATE_NODE_PAINT_PROPERTY(QRCodePaintProperty, Opacity, opacity, frameNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -29,7 +29,7 @@ using namespace std;
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class BufferConsumerListener : public IBufferConsumerListener {
 public:
     void OnBufferAvailable() override {}
@@ -76,10 +76,10 @@ public:
 
     static inline BufferRequestConfig requestConfig = {};
     static inline BufferFlushConfig flushConfig = {};
-    static inline sptr<OHOS::IConsumerSurface> cSurface = nullptr;
-    static inline sptr<OHOS::IBufferProducer> producer = nullptr;
-    static inline sptr<OHOS::Surface> pSurface = nullptr;
-    static inline sptr<OHOS::SurfaceBuffer> sBuffer = nullptr;
+    static inline sptr<Keels::IConsumerSurface> cSurface = nullptr;
+    static inline sptr<Keels::IBufferProducer> producer = nullptr;
+    static inline sptr<Keels::Surface> pSurface = nullptr;
+    static inline sptr<Keels::SurfaceBuffer> sBuffer = nullptr;
     static inline NativeWindow* nativeWindow = nullptr;
     static inline NativeWindowBuffer* nativeWindowBuffer = nullptr;
     static inline uint32_t firstSeqnum = 0;
@@ -161,7 +161,7 @@ HWTEST_F(NativeWindowTest, CreateNativeWindow003, Function | MediumTest | Level2
 {
     uint64_t surfaceId = 0;
     int32_t ret = OH_NativeWindow_GetSurfaceId(nativeWindow, &surfaceId);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(surfaceId, pSurface->GetUniqueId());
 }
 
@@ -178,10 +178,10 @@ HWTEST_F(NativeWindowTest, CreateNativeWindowFromSurfaceId001, Function | Medium
     uint64_t surfaceId = static_cast<uint64_t>(pSurface->GetUniqueId());
     OHNativeWindow* window = nullptr;
     int32_t ret = OH_NativeWindow_CreateNativeWindowFromSurfaceId(surfaceId, &window);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     surfaceId = 0;
     ret = OH_NativeWindow_GetSurfaceId(window, &surfaceId);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(surfaceId, pSurface->GetUniqueId());
     OH_NativeWindow_DestroyNativeWindow(window);
 }
@@ -197,9 +197,9 @@ HWTEST_F(NativeWindowTest, CreateNativeWindowFromSurfaceId001, Function | Medium
 HWTEST_F(NativeWindowTest, CreateNativeWindowFromSurfaceId002, Function | MediumTest | Level2)
 {
     int32_t ret = OH_NativeWindow_CreateNativeWindowFromSurfaceId(0, nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     ret = OH_NativeWindow_GetSurfaceId(nullptr, nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -212,23 +212,23 @@ HWTEST_F(NativeWindowTest, CreateNativeWindowFromSurfaceId002, Function | Medium
  */
 HWTEST_F(NativeWindowTest, CreateNativeWindowFromSurfaceId003, Function | MediumTest | Level2)
 {
-    sptr<OHOS::IConsumerSurface> cSurfaceTmp = IConsumerSurface::Create();
+    sptr<Keels::IConsumerSurface> cSurfaceTmp = IConsumerSurface::Create();
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     cSurfaceTmp->RegisterConsumerListener(listener);
-    sptr<OHOS::IBufferProducer> producerTmp = cSurfaceTmp->GetProducer();
-    sptr<OHOS::Surface> pSurfaceTmp = Surface::CreateSurfaceAsProducer(producerTmp);
+    sptr<Keels::IBufferProducer> producerTmp = cSurfaceTmp->GetProducer();
+    sptr<Keels::Surface> pSurfaceTmp = Surface::CreateSurfaceAsProducer(producerTmp);
 
     uint64_t surfaceId = static_cast<uint64_t>(pSurfaceTmp->GetUniqueId());
     auto utils = SurfaceUtils::GetInstance();
     utils->Add(surfaceId, pSurfaceTmp);
     OHNativeWindow* nativeWindowTmp = nullptr;
     int32_t ret = OH_NativeWindow_CreateNativeWindowFromSurfaceId(0xFFFFFFFF, &nativeWindowTmp);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     ret = OH_NativeWindow_CreateNativeWindowFromSurfaceId(surfaceId, &nativeWindowTmp);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     surfaceId = 0;
     ret = OH_NativeWindow_GetSurfaceId(nativeWindowTmp, &surfaceId);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(surfaceId, pSurfaceTmp->GetUniqueId());
 
     cSurfaceTmp = nullptr;
@@ -249,7 +249,7 @@ HWTEST_F(NativeWindowTest, HandleOpt001, Function | MediumTest | Level2)
 {
     int code = SET_USAGE;
     uint64_t usage = BUFFER_USAGE_CPU_READ;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nullptr, code, usage), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nullptr, code, usage), Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -264,11 +264,11 @@ HWTEST_F(NativeWindowTest, HandleOpt002, Function | MediumTest | Level2)
 {
     int code = SET_USAGE;
     uint64_t usageSet = BUFFER_USAGE_CPU_READ;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, usageSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, usageSet), Keels::GSERROR_OK);
 
     code = GET_USAGE;
     uint64_t usageGet = BUFFER_USAGE_CPU_WRITE;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &usageGet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &usageGet), Keels::GSERROR_OK);
     ASSERT_EQ(usageSet, usageGet);
 }
 
@@ -285,12 +285,12 @@ HWTEST_F(NativeWindowTest, HandleOpt003, Function | MediumTest | Level2)
     int code = SET_BUFFER_GEOMETRY;
     int32_t heightSet = 0x100;
     int32_t widthSet = 0x100;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, heightSet, widthSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, heightSet, widthSet), Keels::GSERROR_OK);
 
     code = GET_BUFFER_GEOMETRY;
     int32_t heightGet = 0;
     int32_t widthGet = 0;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &heightGet, &widthGet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &heightGet, &widthGet), Keels::GSERROR_OK);
     ASSERT_EQ(heightSet, heightGet);
     ASSERT_EQ(widthSet, widthGet);
 }
@@ -307,11 +307,11 @@ HWTEST_F(NativeWindowTest, HandleOpt004, Function | MediumTest | Level2)
 {
     int code = SET_FORMAT;
     int32_t formatSet = GRAPHIC_PIXEL_FMT_RGBA_8888;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, formatSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, formatSet), Keels::GSERROR_OK);
 
     code = GET_FORMAT;
     int32_t formatGet = GRAPHIC_PIXEL_FMT_CLUT8;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &formatGet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &formatGet), Keels::GSERROR_OK);
     ASSERT_EQ(formatSet, formatGet);
 }
 
@@ -327,11 +327,11 @@ HWTEST_F(NativeWindowTest, HandleOpt005, Function | MediumTest | Level2)
 {
     int code = SET_STRIDE;
     int32_t strideSet = 0x8;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, strideSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, strideSet), Keels::GSERROR_OK);
 
     code = GET_STRIDE;
     int32_t strideGet = 0;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &strideGet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &strideGet), Keels::GSERROR_OK);
     ASSERT_EQ(strideSet, strideGet);
 }
 
@@ -347,11 +347,11 @@ HWTEST_F(NativeWindowTest, HandleOpt006, Function | MediumTest | Level2)
 {
     int code = SET_COLOR_GAMUT;
     int32_t colorGamutSet = static_cast<int32_t>(GraphicColorGamut::GRAPHIC_COLOR_GAMUT_DCI_P3);
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, colorGamutSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, colorGamutSet), Keels::GSERROR_OK);
 
     code = GET_COLOR_GAMUT;
     int32_t colorGamutGet = 0;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &colorGamutGet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &colorGamutGet), Keels::GSERROR_OK);
     ASSERT_EQ(colorGamutSet, colorGamutGet);
 }
 
@@ -367,11 +367,11 @@ HWTEST_F(NativeWindowTest, HandleOpt007, Function | MediumTest | Level2)
 {
     int code = SET_TIMEOUT;
     int32_t timeoutSet = 10; // 10: for test
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, timeoutSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, timeoutSet), Keels::GSERROR_OK);
 
     code = GET_TIMEOUT;
     int32_t timeoutGet = 0;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &timeoutGet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &timeoutGet), Keels::GSERROR_OK);
     ASSERT_EQ(timeoutSet, timeoutGet);
 }
 
@@ -387,16 +387,16 @@ HWTEST_F(NativeWindowTest, HandleOpt008, Function | MediumTest | Level1)
 {
     int code = GET_TRANSFORM;
     int32_t transform = 0;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &transform), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &transform), Keels::GSERROR_OK);
     transform = GraphicTransformType::GRAPHIC_ROTATE_90;
     code = SET_TRANSFORM;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, transform), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, transform), Keels::GSERROR_OK);
     int32_t transformTmp = 0;
     code = GET_TRANSFORM;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &transformTmp), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &transformTmp), Keels::GSERROR_OK);
     ASSERT_EQ(transformTmp, GraphicTransformType::GRAPHIC_ROTATE_90);
     nativeWindow->surface->SetTransform(GraphicTransformType::GRAPHIC_ROTATE_180);
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &transformTmp), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &transformTmp), Keels::GSERROR_OK);
     ASSERT_EQ(transformTmp, GraphicTransformType::GRAPHIC_ROTATE_180);
 }
 
@@ -412,10 +412,10 @@ HWTEST_F(NativeWindowTest, HandleOpt009, Function | MediumTest | Level1)
 {
     int code = GET_BUFFERQUEUE_SIZE;
     int32_t queueSize = 0;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &queueSize), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &queueSize), Keels::GSERROR_OK);
     ASSERT_EQ(queueSize, 3);
     nativeWindow->surface->SetQueueSize(5);
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &queueSize), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &queueSize), Keels::GSERROR_OK);
     ASSERT_EQ(queueSize, 5);
 }
 
@@ -432,20 +432,20 @@ HWTEST_F(NativeWindowTest, HandleOpt010, Function | MediumTest | Level2)
     int code = SET_USAGE;
     uint64_t usageSet = NATIVEBUFFER_USAGE_HW_RENDER | NATIVEBUFFER_USAGE_HW_TEXTURE |
                         NATIVEBUFFER_USAGE_CPU_READ_OFTEN | NATIVEBUFFER_USAGE_ALIGNMENT_512;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, usageSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, usageSet), Keels::GSERROR_OK);
 
     code = GET_USAGE;
     uint64_t usageGet = usageSet;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &usageGet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &usageGet), Keels::GSERROR_OK);
     ASSERT_EQ(usageSet, usageGet);
 
     code = SET_FORMAT;
     int32_t formatSet = NATIVEBUFFER_PIXEL_FMT_YCBCR_P010;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, formatSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, formatSet), Keels::GSERROR_OK);
 
     code = GET_FORMAT;
     int32_t formatGet = NATIVEBUFFER_PIXEL_FMT_YCBCR_P010;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &formatGet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &formatGet), Keels::GSERROR_OK);
     ASSERT_EQ(formatSet, formatGet);
 }
 
@@ -461,11 +461,11 @@ HWTEST_F(NativeWindowTest, HandleOpt011, Function | MediumTest | Level1)
 {
     int code = SET_SOURCE_TYPE;
     OHSurfaceSource typeSet = OHSurfaceSource::OH_SURFACE_SOURCE_GAME;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, typeSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, typeSet), Keels::GSERROR_OK);
 
     code = GET_SOURCE_TYPE;
     OHSurfaceSource typeGet = OHSurfaceSource::OH_SURFACE_SOURCE_DEFAULT;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &typeGet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &typeGet), Keels::GSERROR_OK);
     ASSERT_EQ(typeSet, typeGet);
 }
 
@@ -481,11 +481,11 @@ HWTEST_F(NativeWindowTest, HandleOpt012, Function | MediumTest | Level1)
 {
     int code = SET_APP_FRAMEWORK_TYPE;
     const char* typeSet = "test";
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, typeSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, typeSet), Keels::GSERROR_OK);
 
     code = GET_APP_FRAMEWORK_TYPE;
     const char* typeGet;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &typeGet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, &typeGet), Keels::GSERROR_OK);
     ASSERT_EQ(0, strcmp(typeSet, typeGet));
 }
 
@@ -501,35 +501,35 @@ HWTEST_F(NativeWindowTest, HandleOpt013, Function | MediumTest | Level1)
 {
     int code = SET_HDR_WHITE_POINT_BRIGHTNESS;
     float brightness = 0.8;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), Keels::GSERROR_OK);
 
     code = SET_SDR_WHITE_POINT_BRIGHTNESS;
     brightness = 0.5;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), Keels::GSERROR_OK);
 
     ASSERT_EQ(fabs(cSurface->GetHdrWhitePointBrightness() - 0.8) < 1e-6, true);
     ASSERT_EQ(fabs(cSurface->GetSdrWhitePointBrightness() - 0.5) < 1e-6, true);
 
     code = SET_HDR_WHITE_POINT_BRIGHTNESS;
     brightness = 1.8;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), Keels::GSERROR_OK);
     ASSERT_EQ(fabs(cSurface->GetHdrWhitePointBrightness() - 0.8) < 1e-6, true);
     brightness = -0.5;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), Keels::GSERROR_OK);
     ASSERT_EQ(fabs(cSurface->GetHdrWhitePointBrightness() - 0.8) < 1e-6, true);
     brightness = 0.5;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), Keels::GSERROR_OK);
     ASSERT_EQ(fabs(cSurface->GetHdrWhitePointBrightness() - 0.5) < 1e-6, true);
 
     code = SET_SDR_WHITE_POINT_BRIGHTNESS;
     brightness = 1.5;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), Keels::GSERROR_OK);
     ASSERT_EQ(fabs(cSurface->GetSdrWhitePointBrightness() - 0.5) < 1e-6, true);
     brightness = -0.1;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), Keels::GSERROR_OK);
     ASSERT_EQ(fabs(cSurface->GetSdrWhitePointBrightness() - 0.5) < 1e-6, true);
     brightness = 0.8;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, brightness), Keels::GSERROR_OK);
     ASSERT_EQ(fabs(cSurface->GetSdrWhitePointBrightness() - 0.8) < 1e-6, true);
 }
 
@@ -543,38 +543,38 @@ HWTEST_F(NativeWindowTest, HandleOpt013, Function | MediumTest | Level1)
  */
 HWTEST_F(NativeWindowTest, NativeWindowAttachBuffer001, Function | MediumTest | Level1)
 {
-    ASSERT_EQ(OH_NativeWindow_NativeWindowAttachBuffer(nullptr, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nullptr, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(OH_NativeWindow_NativeWindowAttachBuffer(nativeWindow, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindow, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowAttachBuffer(nullptr, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nullptr, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowAttachBuffer(nativeWindow, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindow, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 void SetNativeWindowConfig(NativeWindow* nativeWindow)
 {
     int code = SET_USAGE;
     uint64_t usageSet = BUFFER_USAGE_CPU_READ;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, usageSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, usageSet), Keels::GSERROR_OK);
 
     code = SET_BUFFER_GEOMETRY;
     int32_t heightSet = 0x100;
     int32_t widthSet = 0x100;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, heightSet, widthSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, heightSet, widthSet), Keels::GSERROR_OK);
 
     code = SET_FORMAT;
     int32_t formatSet = GRAPHIC_PIXEL_FMT_RGBA_8888;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, formatSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, formatSet), Keels::GSERROR_OK);
 
     code = SET_STRIDE;
     int32_t strideSet = 0x8;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, strideSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, strideSet), Keels::GSERROR_OK);
 
     code = SET_COLOR_GAMUT;
     int32_t colorGamutSet = static_cast<int32_t>(GraphicColorGamut::GRAPHIC_COLOR_GAMUT_DCI_P3);
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, colorGamutSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, colorGamutSet), Keels::GSERROR_OK);
 
     code = SET_TIMEOUT;
     int32_t timeoutSet = 10; // 10: for test
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, timeoutSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, timeoutSet), Keels::GSERROR_OK);
 }
 
 /*
@@ -587,11 +587,11 @@ void SetNativeWindowConfig(NativeWindow* nativeWindow)
  */
 HWTEST_F(NativeWindowTest, NativeWindowAttachBuffer002, Function | MediumTest | Level1)
 {
-    sptr<OHOS::IConsumerSurface> cSurfaceTmp = IConsumerSurface::Create();
+    sptr<Keels::IConsumerSurface> cSurfaceTmp = IConsumerSurface::Create();
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     cSurfaceTmp->RegisterConsumerListener(listener);
-    sptr<OHOS::IBufferProducer> producerTmp = cSurfaceTmp->GetProducer();
-    sptr<OHOS::Surface> pSurfaceTmp = Surface::CreateSurfaceAsProducer(producerTmp);
+    sptr<Keels::IBufferProducer> producerTmp = cSurfaceTmp->GetProducer();
+    sptr<Keels::Surface> pSurfaceTmp = Surface::CreateSurfaceAsProducer(producerTmp);
 
     NativeWindow* nativeWindowTmp = OH_NativeWindow_CreateNativeWindow(&pSurfaceTmp);
     ASSERT_NE(nativeWindowTmp, nullptr);
@@ -604,20 +604,20 @@ HWTEST_F(NativeWindowTest, NativeWindowAttachBuffer002, Function | MediumTest | 
 
     int code = GET_BUFFERQUEUE_SIZE;
     int32_t queueSize = 0;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindowTmp, code, &queueSize), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindowTmp, code, &queueSize), Keels::GSERROR_OK);
     ASSERT_EQ(queueSize, 3);
 
-    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindowTmp, nativeWindowBuffer), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindowTmp, nativeWindowBuffer), Keels::GSERROR_OK);
 
-    ASSERT_EQ(OH_NativeWindow_NativeWindowAttachBuffer(nativeWindow, nativeWindowBuffer), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowAttachBuffer(nativeWindow, nativeWindowBuffer), Keels::GSERROR_OK);
 
-    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindow, nativeWindowBuffer), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindow, nativeWindowBuffer), Keels::GSERROR_OK);
 
-    ASSERT_EQ(OH_NativeWindow_NativeWindowAttachBuffer(nativeWindowTmp, nativeWindowBuffer), OHOS::GSERROR_OK);
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindowTmp, code, &queueSize), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowAttachBuffer(nativeWindowTmp, nativeWindowBuffer), Keels::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindowTmp, code, &queueSize), Keels::GSERROR_OK);
     ASSERT_EQ(queueSize, 3);
     ASSERT_EQ(
-        OH_NativeWindow_NativeWindowAttachBuffer(nativeWindowTmp, nativeWindowBuffer), OHOS::GSERROR_BUFFER_IS_INCACHE);
+        OH_NativeWindow_NativeWindowAttachBuffer(nativeWindowTmp, nativeWindowBuffer), Keels::GSERROR_BUFFER_IS_INCACHE);
 
     struct Region* region = new Region();
     struct Region::Rect* rect = new Region::Rect();
@@ -651,12 +651,12 @@ void NativeWindowAttachBuffer003Test(NativeWindow* nativeWindowTmp, NativeWindow
 
     int code = GET_BUFFERQUEUE_SIZE;
     int32_t queueSize = 0;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindowTmp, code, &queueSize), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindowTmp, code, &queueSize), Keels::GSERROR_OK);
     ASSERT_EQ(queueSize, 3);
 
-    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindowTmp, nativeWindowBuffer1), OHOS::GSERROR_OK);
-    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindowTmp, nativeWindowBuffer2), OHOS::GSERROR_OK);
-    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindowTmp, nativeWindowBuffer3), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindowTmp, nativeWindowBuffer1), Keels::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindowTmp, nativeWindowBuffer2), Keels::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindowTmp, nativeWindowBuffer3), Keels::GSERROR_OK);
 
     NativeWindowBuffer* nativeWindowBuffer4 = nullptr;
     fenceFd = -1;
@@ -679,7 +679,7 @@ void NativeWindowAttachBuffer003Test(NativeWindow* nativeWindowTmp, NativeWindow
     ASSERT_EQ(ret, GSERROR_OK);
 
     ASSERT_EQ(OH_NativeWindow_NativeWindowAttachBuffer(nativeWindowTmp1, nativeWindowBuffer1),
-        OHOS::SURFACE_ERROR_BUFFER_QUEUE_FULL);
+        Keels::SURFACE_ERROR_BUFFER_QUEUE_FULL);
 }
 
 /*
@@ -692,21 +692,21 @@ void NativeWindowAttachBuffer003Test(NativeWindow* nativeWindowTmp, NativeWindow
  */
 HWTEST_F(NativeWindowTest, NativeWindowAttachBuffer003, Function | MediumTest | Level1)
 {
-    sptr<OHOS::IConsumerSurface> cSurfaceTmp = IConsumerSurface::Create();
+    sptr<Keels::IConsumerSurface> cSurfaceTmp = IConsumerSurface::Create();
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     cSurfaceTmp->RegisterConsumerListener(listener);
-    sptr<OHOS::IBufferProducer> producerTmp = cSurfaceTmp->GetProducer();
-    sptr<OHOS::Surface> pSurfaceTmp = Surface::CreateSurfaceAsProducer(producerTmp);
+    sptr<Keels::IBufferProducer> producerTmp = cSurfaceTmp->GetProducer();
+    sptr<Keels::Surface> pSurfaceTmp = Surface::CreateSurfaceAsProducer(producerTmp);
 
     NativeWindow* nativeWindowTmp = OH_NativeWindow_CreateNativeWindow(&pSurfaceTmp);
     ASSERT_NE(nativeWindowTmp, nullptr);
     SetNativeWindowConfig(nativeWindowTmp);
 
-    sptr<OHOS::IConsumerSurface> cSurfaceTmp1 = IConsumerSurface::Create();
+    sptr<Keels::IConsumerSurface> cSurfaceTmp1 = IConsumerSurface::Create();
     sptr<IBufferConsumerListener> listener1 = new BufferConsumerListener();
     cSurfaceTmp1->RegisterConsumerListener(listener1);
-    sptr<OHOS::IBufferProducer> producerTmp1 = cSurfaceTmp1->GetProducer();
-    sptr<OHOS::Surface> pSurfaceTmp1 = Surface::CreateSurfaceAsProducer(producerTmp1);
+    sptr<Keels::IBufferProducer> producerTmp1 = cSurfaceTmp1->GetProducer();
+    sptr<Keels::Surface> pSurfaceTmp1 = Surface::CreateSurfaceAsProducer(producerTmp1);
 
     NativeWindow* nativeWindowTmp1 = OH_NativeWindow_CreateNativeWindow(&pSurfaceTmp1);
     ASSERT_NE(nativeWindowTmp1, nullptr);
@@ -728,11 +728,11 @@ HWTEST_F(NativeWindowTest, NativeWindowAttachBuffer003, Function | MediumTest | 
  */
 HWTEST_F(NativeWindowTest, NativeWindowAttachBuffer004, Function | MediumTest | Level1)
 {
-    sptr<OHOS::IConsumerSurface> cSurfaceTmp = IConsumerSurface::Create();
+    sptr<Keels::IConsumerSurface> cSurfaceTmp = IConsumerSurface::Create();
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     cSurfaceTmp->RegisterConsumerListener(listener);
-    sptr<OHOS::IBufferProducer> producerTmp = cSurfaceTmp->GetProducer();
-    sptr<OHOS::Surface> pSurfaceTmp = Surface::CreateSurfaceAsProducer(producerTmp);
+    sptr<Keels::IBufferProducer> producerTmp = cSurfaceTmp->GetProducer();
+    sptr<Keels::Surface> pSurfaceTmp = Surface::CreateSurfaceAsProducer(producerTmp);
 
     NativeWindow* nativeWindowTmp = OH_NativeWindow_CreateNativeWindow(&pSurfaceTmp);
     ASSERT_NE(nativeWindowTmp, nullptr);
@@ -754,10 +754,10 @@ HWTEST_F(NativeWindowTest, NativeWindowAttachBuffer004, Function | MediumTest | 
     ASSERT_EQ(ret, GSERROR_OK);
 
     ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindowTmp, nativeWindowBuffer),
-        OHOS::SURFACE_ERROR_BUFFER_STATE_INVALID);
+        Keels::SURFACE_ERROR_BUFFER_STATE_INVALID);
 
     ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindow, nativeWindowBuffer),
-        OHOS::SURFACE_ERROR_BUFFER_NOT_INCACHE);
+        Keels::SURFACE_ERROR_BUFFER_NOT_INCACHE);
 
     OH_NativeWindow_DestroyNativeWindow(nativeWindowTmp);
 }
@@ -772,11 +772,11 @@ HWTEST_F(NativeWindowTest, NativeWindowAttachBuffer004, Function | MediumTest | 
  */
 HWTEST_F(NativeWindowTest, NativeWindowAttachBuffer005, Function | MediumTest | Level1)
 {
-    sptr<OHOS::IConsumerSurface> cSurfaceTmp = IConsumerSurface::Create();
+    sptr<Keels::IConsumerSurface> cSurfaceTmp = IConsumerSurface::Create();
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     cSurfaceTmp->RegisterConsumerListener(listener);
-    sptr<OHOS::IBufferProducer> producerTmp = cSurfaceTmp->GetProducer();
-    sptr<OHOS::Surface> pSurfaceTmp = Surface::CreateSurfaceAsProducer(producerTmp);
+    sptr<Keels::IBufferProducer> producerTmp = cSurfaceTmp->GetProducer();
+    sptr<Keels::Surface> pSurfaceTmp = Surface::CreateSurfaceAsProducer(producerTmp);
 
     NativeWindow* nativeWindowTmp = OH_NativeWindow_CreateNativeWindow(&pSurfaceTmp);
     ASSERT_NE(nativeWindowTmp, nullptr);
@@ -809,11 +809,11 @@ HWTEST_F(NativeWindowTest, NativeWindowAttachBuffer005, Function | MediumTest | 
  */
 HWTEST_F(NativeWindowTest, NativeWindowAttachBuffer006, Function | MediumTest | Level1)
 {
-    sptr<OHOS::IConsumerSurface> cSurfaceTmp = IConsumerSurface::Create();
+    sptr<Keels::IConsumerSurface> cSurfaceTmp = IConsumerSurface::Create();
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     cSurfaceTmp->RegisterConsumerListener(listener);
-    sptr<OHOS::IBufferProducer> producerTmp = cSurfaceTmp->GetProducer();
-    sptr<OHOS::Surface> pSurfaceTmp = Surface::CreateSurfaceAsProducer(producerTmp);
+    sptr<Keels::IBufferProducer> producerTmp = cSurfaceTmp->GetProducer();
+    sptr<Keels::Surface> pSurfaceTmp = Surface::CreateSurfaceAsProducer(producerTmp);
 
     NativeWindow* nativeWindowTmp = OH_NativeWindow_CreateNativeWindow(&pSurfaceTmp);
     ASSERT_NE(nativeWindowTmp, nullptr);
@@ -826,17 +826,17 @@ HWTEST_F(NativeWindowTest, NativeWindowAttachBuffer006, Function | MediumTest | 
 
     int code = GET_BUFFERQUEUE_SIZE;
     int32_t queueSize = 0;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindowTmp, code, &queueSize), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindowTmp, code, &queueSize), Keels::GSERROR_OK);
     ASSERT_EQ(queueSize, 3);
     clock_t startTime, endTime;
     startTime = clock();
     for (int32_t i = 0; i < 1000; i++) {
-        ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindowTmp, nativeWindowBuffer1), OHOS::GSERROR_OK);
-        ASSERT_EQ(OH_NativeWindow_NativeWindowAttachBuffer(nativeWindowTmp, nativeWindowBuffer1), OHOS::GSERROR_OK);
+        ASSERT_EQ(OH_NativeWindow_NativeWindowDetachBuffer(nativeWindowTmp, nativeWindowBuffer1), Keels::GSERROR_OK);
+        ASSERT_EQ(OH_NativeWindow_NativeWindowAttachBuffer(nativeWindowTmp, nativeWindowBuffer1), Keels::GSERROR_OK);
     }
     endTime = clock();
     cout << "DetachBuffer and AttachBuffer 1000 times cost time: " << (endTime - startTime) << "ms" << endl;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindowTmp, code, &queueSize), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindowTmp, code, &queueSize), Keels::GSERROR_OK);
     ASSERT_EQ(queueSize, 3);
     OH_NativeWindow_DestroyNativeWindow(nativeWindowTmp);
 }
@@ -896,7 +896,7 @@ HWTEST_F(NativeWindowTest, CreateNativeWindowBuffer003, Function | MediumTest | 
 HWTEST_F(NativeWindowTest, RequestBuffer001, Function | MediumTest | Level2)
 {
     ASSERT_EQ(OH_NativeWindow_NativeWindowRequestBuffer(nullptr, &nativeWindowBuffer, nullptr),
-        OHOS::GSERROR_INVALID_ARGUMENTS);
+        Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -910,7 +910,7 @@ HWTEST_F(NativeWindowTest, RequestBuffer001, Function | MediumTest | Level2)
 HWTEST_F(NativeWindowTest, RequestBuffer002, Function | MediumTest | Level2)
 {
     ASSERT_EQ(
-        OH_NativeWindow_NativeWindowRequestBuffer(nativeWindow, nullptr, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
+        OH_NativeWindow_NativeWindowRequestBuffer(nativeWindow, nullptr, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -962,7 +962,7 @@ HWTEST_F(NativeWindowTest, FlushBuffer001, Function | MediumTest | Level2)
     region->rects = rect;
 
     ASSERT_EQ(
-        OH_NativeWindow_NativeWindowFlushBuffer(nullptr, nullptr, fenceFd, *region), OHOS::GSERROR_INVALID_ARGUMENTS);
+        OH_NativeWindow_NativeWindowFlushBuffer(nullptr, nullptr, fenceFd, *region), Keels::GSERROR_INVALID_ARGUMENTS);
     delete region;
 }
 
@@ -986,7 +986,7 @@ HWTEST_F(NativeWindowTest, FlushBuffer002, Function | MediumTest | Level2)
     region->rects = rect;
 
     ASSERT_EQ(OH_NativeWindow_NativeWindowFlushBuffer(nativeWindow, nullptr, fenceFd, *region),
-        OHOS::GSERROR_INVALID_ARGUMENTS);
+        Keels::GSERROR_INVALID_ARGUMENTS);
     delete region;
 }
 
@@ -1005,7 +1005,7 @@ HWTEST_F(NativeWindowTest, FlushBuffer003, Function | MediumTest | Level2)
     region->rectNumber = 0;
     region->rects = nullptr;
     ASSERT_EQ(
-        OH_NativeWindow_NativeWindowFlushBuffer(nativeWindow, nativeWindowBuffer, fenceFd, *region), OHOS::GSERROR_OK);
+        OH_NativeWindow_NativeWindowFlushBuffer(nativeWindow, nativeWindowBuffer, fenceFd, *region), Keels::GSERROR_OK);
 
     region->rectNumber = 1;
     struct Region::Rect* rect = new Region::Rect();
@@ -1015,7 +1015,7 @@ HWTEST_F(NativeWindowTest, FlushBuffer003, Function | MediumTest | Level2)
     rect->h = 0x100;
     region->rects = rect;
     ASSERT_EQ(OH_NativeWindow_NativeWindowFlushBuffer(nativeWindow, nativeWindowBuffer, fenceFd, *region),
-        OHOS::SURFACE_ERROR_BUFFER_STATE_INVALID);
+        Keels::SURFACE_ERROR_BUFFER_STATE_INVALID);
     delete rect;
     delete region;
 }
@@ -1044,11 +1044,11 @@ HWTEST_F(NativeWindowTest, GetLastFlushedBuffer001, Function | MediumTest | Leve
 {
     int code = SET_TRANSFORM;
     int32_t transform = GraphicTransformType::GRAPHIC_ROTATE_90;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, transform), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, transform), Keels::GSERROR_OK);
 
     code = SET_FORMAT;
     int32_t format = GRAPHIC_PIXEL_FMT_RGBA_8888;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, format), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowHandleOpt(nativeWindow, code, format), Keels::GSERROR_OK);
 
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
     int fenceFd = -1;
@@ -1071,12 +1071,12 @@ HWTEST_F(NativeWindowTest, GetLastFlushedBuffer001, Function | MediumTest | Leve
     ASSERT_EQ(OH_NativeWindow_GetLastFlushedBuffer(nativeWindow, &lastFlushedBuffer, nullptr, matrix),
         SURFACE_ERROR_INVALID_PARAM);
     ASSERT_EQ(OH_NativeWindow_GetLastFlushedBuffer(nativeWindow, &lastFlushedBuffer, &lastFlushedFenceFd, matrix),
-        OHOS::GSERROR_OK);
+        Keels::GSERROR_OK);
     BufferHandle* lastFlushedHanlde = OH_NativeWindow_GetBufferHandleFromNative(lastFlushedBuffer);
     ASSERT_EQ(bufferHanlde->virAddr, lastFlushedHanlde->virAddr);
 
     ASSERT_EQ(OH_NativeWindow_GetLastFlushedBufferV2(nativeWindow, &lastFlushedBuffer, &lastFlushedFenceFd, matrix),
-        OHOS::GSERROR_OK);
+        Keels::GSERROR_OK);
     float matrix90[16] = { 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
     bool bRet = CheckMatricIsSame(matrix90, matrix);
     ASSERT_EQ(bRet, true);
@@ -1097,7 +1097,7 @@ HWTEST_F(NativeWindowTest, GetLastFlushedBuffer002, Function | MediumTest | Leve
 {
     int code = SET_USAGE;
     uint64_t usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_MEM_DMA | BUFFER_USAGE_PROTECTED;
-    ASSERT_EQ(NativeWindowHandleOpt(nativeWindow, code, usage), OHOS::GSERROR_OK);
+    ASSERT_EQ(NativeWindowHandleOpt(nativeWindow, code, usage), Keels::GSERROR_OK);
 
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
     int fenceFd = -1;
@@ -1117,7 +1117,7 @@ HWTEST_F(NativeWindowTest, GetLastFlushedBuffer002, Function | MediumTest | Leve
     int lastFlushedFenceFd;
     float matrix[16];
     ASSERT_EQ(OH_NativeWindow_GetLastFlushedBuffer(nativeWindow, &lastFlushedBuffer, &lastFlushedFenceFd, matrix),
-        OHOS::SURFACE_ERROR_NOT_SUPPORT);
+        Keels::SURFACE_ERROR_NOT_SUPPORT);
 }
 
 /*
@@ -1452,7 +1452,7 @@ HWTEST_F(NativeWindowTest, OH_NativeWindow_GetMetadataValue003, Function | Mediu
  */
 HWTEST_F(NativeWindowTest, CancelBuffer001, Function | MediumTest | Level2)
 {
-    ASSERT_EQ(OH_NativeWindow_NativeWindowAbortBuffer(nullptr, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowAbortBuffer(nullptr, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1465,7 +1465,7 @@ HWTEST_F(NativeWindowTest, CancelBuffer001, Function | MediumTest | Level2)
  */
 HWTEST_F(NativeWindowTest, CancelBuffer002, Function | MediumTest | Level2)
 {
-    ASSERT_EQ(OH_NativeWindow_NativeWindowAbortBuffer(nativeWindow, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowAbortBuffer(nativeWindow, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1478,7 +1478,7 @@ HWTEST_F(NativeWindowTest, CancelBuffer002, Function | MediumTest | Level2)
  */
 HWTEST_F(NativeWindowTest, CancelBuffer003, Function | MediumTest | Level2)
 {
-    ASSERT_EQ(OH_NativeWindow_NativeWindowAbortBuffer(nativeWindow, nativeWindowBuffer), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowAbortBuffer(nativeWindow, nativeWindowBuffer), Keels::GSERROR_OK);
 }
 
 /*
@@ -1493,7 +1493,7 @@ HWTEST_F(NativeWindowTest, Reference001, Function | MediumTest | Level2)
 {
     struct NativeWindowBuffer* buffer = new NativeWindowBuffer();
     buffer->sfbuffer = sBuffer;
-    ASSERT_EQ(OH_NativeWindow_NativeObjectReference(reinterpret_cast<void*>(buffer)), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeObjectReference(reinterpret_cast<void*>(buffer)), Keels::GSERROR_OK);
     delete buffer;
 }
 
@@ -1509,7 +1509,7 @@ HWTEST_F(NativeWindowTest, Unreference001, Function | MediumTest | Level2)
 {
     struct NativeWindowBuffer* buffer = new NativeWindowBuffer();
     buffer->sfbuffer = sBuffer;
-    ASSERT_EQ(OH_NativeWindow_NativeObjectUnreference(reinterpret_cast<void*>(buffer)), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeObjectUnreference(reinterpret_cast<void*>(buffer)), Keels::GSERROR_OK);
     delete buffer;
 }
 
@@ -1562,7 +1562,7 @@ HWTEST_F(NativeWindowTest, OH_NativeWindow_DestroyNativeWindowBuffer002, Functio
 HWTEST_F(NativeWindowTest, SetScalingMode001, Function | MediumTest | Level2)
 {
     OHScalingMode scalingMode = OHScalingMode::OH_SCALING_MODE_SCALE_TO_WINDOW;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowSetScalingMode(nullptr, -1, scalingMode), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowSetScalingMode(nullptr, -1, scalingMode), Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1575,7 +1575,7 @@ HWTEST_F(NativeWindowTest, SetScalingMode001, Function | MediumTest | Level2)
 HWTEST_F(NativeWindowTest, SetScalingMode002, Function | MediumTest | Level2)
 {
     OHScalingMode scalingMode = OHScalingMode::OH_SCALING_MODE_SCALE_TO_WINDOW;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowSetScalingMode(nativeWindow, -1, scalingMode), OHOS::GSERROR_NO_ENTRY);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowSetScalingMode(nativeWindow, -1, scalingMode), Keels::GSERROR_NO_ENTRY);
 }
 
 /*
@@ -1589,7 +1589,7 @@ HWTEST_F(NativeWindowTest, SetScalingMode003, Function | MediumTest | Level2)
 {
     ASSERT_EQ(OH_NativeWindow_NativeWindowSetScalingMode(nativeWindow, firstSeqnum,
                   static_cast<OHScalingMode>(OHScalingMode::OH_SCALING_MODE_NO_SCALE_CROP + 1)),
-        OHOS::GSERROR_INVALID_ARGUMENTS);
+        Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1603,7 +1603,7 @@ HWTEST_F(NativeWindowTest, SetScalingMode003, Function | MediumTest | Level2)
 HWTEST_F(NativeWindowTest, SetScalingMode004, Function | MediumTest | Level1)
 {
     OHScalingMode scalingMode = OHScalingMode::OH_SCALING_MODE_SCALE_TO_WINDOW;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowSetScalingMode(nativeWindow, firstSeqnum, scalingMode), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowSetScalingMode(nativeWindow, firstSeqnum, scalingMode), Keels::GSERROR_OK);
 }
 
 /*
@@ -1617,7 +1617,7 @@ HWTEST_F(NativeWindowTest, SetScalingMode004, Function | MediumTest | Level1)
 HWTEST_F(NativeWindowTest, SetScalingMode005, Function | MediumTest | Level1)
 {
     OHScalingModeV2 scalingMode = OHScalingModeV2::OH_SCALING_MODE_SCALE_TO_WINDOW_V2;
-    ASSERT_EQ(OH_NativeWindow_NativeWindowSetScalingModeV2(nativeWindow, scalingMode), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowSetScalingModeV2(nativeWindow, scalingMode), Keels::GSERROR_OK);
 }
 
 /*
@@ -1629,7 +1629,7 @@ HWTEST_F(NativeWindowTest, SetScalingMode005, Function | MediumTest | Level1)
  */
 HWTEST_F(NativeWindowTest, SetMetaData001, Function | MediumTest | Level2)
 {
-    ASSERT_EQ(OH_NativeWindow_NativeWindowSetMetaData(nullptr, -1, 0, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowSetMetaData(nullptr, -1, 0, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1641,7 +1641,7 @@ HWTEST_F(NativeWindowTest, SetMetaData001, Function | MediumTest | Level2)
  */
 HWTEST_F(NativeWindowTest, SetMetaData002, Function | MediumTest | Level2)
 {
-    ASSERT_EQ(OH_NativeWindow_NativeWindowSetMetaData(nativeWindow, -1, 0, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowSetMetaData(nativeWindow, -1, 0, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1655,7 +1655,7 @@ HWTEST_F(NativeWindowTest, SetMetaData002, Function | MediumTest | Level2)
 HWTEST_F(NativeWindowTest, SetMetaData003, Function | MediumTest | Level2)
 {
     ASSERT_EQ(OH_NativeWindow_NativeWindowSetMetaData(nativeWindow, firstSeqnum, 0, nullptr),
-        OHOS::GSERROR_INVALID_ARGUMENTS);
+        Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1669,7 +1669,7 @@ HWTEST_F(NativeWindowTest, SetMetaData004, Function | MediumTest | Level2)
 {
     int32_t size = 1;
     ASSERT_EQ(OH_NativeWindow_NativeWindowSetMetaData(nativeWindow, firstSeqnum, size, nullptr),
-        OHOS::GSERROR_INVALID_ARGUMENTS);
+        Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1683,7 +1683,7 @@ HWTEST_F(NativeWindowTest, SetMetaData005, Function | MediumTest | Level2)
 {
     int32_t size = 1;
     const OHHDRMetaData metaData[] = { { OH_METAKEY_RED_PRIMARY_X, 0 } };
-    ASSERT_EQ(OH_NativeWindow_NativeWindowSetMetaData(nativeWindow, -1, size, metaData), OHOS::GSERROR_NO_ENTRY);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowSetMetaData(nativeWindow, -1, size, metaData), Keels::GSERROR_NO_ENTRY);
 }
 
 /*
@@ -1697,7 +1697,7 @@ HWTEST_F(NativeWindowTest, SetMetaData006, Function | MediumTest | Level1)
 {
     int32_t size = 1;
     const OHHDRMetaData metaData[] = { { OH_METAKEY_RED_PRIMARY_X, 0 } };
-    ASSERT_EQ(OH_NativeWindow_NativeWindowSetMetaData(nativeWindow, firstSeqnum, size, metaData), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowSetMetaData(nativeWindow, firstSeqnum, size, metaData), Keels::GSERROR_OK);
 }
 
 /*
@@ -1711,7 +1711,7 @@ HWTEST_F(NativeWindowTest, SetMetaDataSet001, Function | MediumTest | Level2)
 {
     OHHDRMetadataKey key = OHHDRMetadataKey::OH_METAKEY_HDR10_PLUS;
     ASSERT_EQ(
-        OH_NativeWindow_NativeWindowSetMetaDataSet(nullptr, -1, key, 0, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
+        OH_NativeWindow_NativeWindowSetMetaDataSet(nullptr, -1, key, 0, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1725,7 +1725,7 @@ HWTEST_F(NativeWindowTest, SetMetaDataSet002, Function | MediumTest | Level2)
 {
     OHHDRMetadataKey key = OHHDRMetadataKey::OH_METAKEY_HDR10_PLUS;
     ASSERT_EQ(
-        OH_NativeWindow_NativeWindowSetMetaDataSet(nativeWindow, -1, key, 0, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
+        OH_NativeWindow_NativeWindowSetMetaDataSet(nativeWindow, -1, key, 0, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1739,7 +1739,7 @@ HWTEST_F(NativeWindowTest, SetMetaDataSet003, Function | MediumTest | Level2)
 {
     OHHDRMetadataKey key = OHHDRMetadataKey::OH_METAKEY_HDR10_PLUS;
     ASSERT_EQ(OH_NativeWindow_NativeWindowSetMetaDataSet(nativeWindow, firstSeqnum, key, 0, nullptr),
-        OHOS::GSERROR_INVALID_ARGUMENTS);
+        Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1754,7 +1754,7 @@ HWTEST_F(NativeWindowTest, SetMetaDataSet004, Function | MediumTest | Level2)
     int32_t size = 1;
     OHHDRMetadataKey key = OHHDRMetadataKey::OH_METAKEY_HDR10_PLUS;
     ASSERT_EQ(OH_NativeWindow_NativeWindowSetMetaDataSet(nativeWindow, firstSeqnum, key, size, nullptr),
-        OHOS::GSERROR_INVALID_ARGUMENTS);
+        Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1770,7 +1770,7 @@ HWTEST_F(NativeWindowTest, SetMetaDataSet005, Function | MediumTest | Level2)
     OHHDRMetadataKey key = OHHDRMetadataKey::OH_METAKEY_HDR10_PLUS;
     const uint8_t metaData[] = { 0 };
     ASSERT_EQ(
-        OH_NativeWindow_NativeWindowSetMetaDataSet(nativeWindow, -1, key, size, metaData), OHOS::GSERROR_NO_ENTRY);
+        OH_NativeWindow_NativeWindowSetMetaDataSet(nativeWindow, -1, key, size, metaData), Keels::GSERROR_NO_ENTRY);
 }
 
 /*
@@ -1786,7 +1786,7 @@ HWTEST_F(NativeWindowTest, SetMetaDataSet006, Function | MediumTest | Level1)
     OHHDRMetadataKey key = OHHDRMetadataKey::OH_METAKEY_HDR10_PLUS;
     const uint8_t metaData[] = { 0 };
     ASSERT_EQ(
-        OH_NativeWindow_NativeWindowSetMetaDataSet(nativeWindow, firstSeqnum, key, size, metaData), OHOS::GSERROR_OK);
+        OH_NativeWindow_NativeWindowSetMetaDataSet(nativeWindow, firstSeqnum, key, size, metaData), Keels::GSERROR_OK);
 }
 
 /*
@@ -1798,7 +1798,7 @@ HWTEST_F(NativeWindowTest, SetMetaDataSet006, Function | MediumTest | Level1)
  */
 HWTEST_F(NativeWindowTest, SetTunnelHandle001, Function | MediumTest | Level2)
 {
-    ASSERT_EQ(OH_NativeWindow_NativeWindowSetTunnelHandle(nullptr, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowSetTunnelHandle(nullptr, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1810,7 +1810,7 @@ HWTEST_F(NativeWindowTest, SetTunnelHandle001, Function | MediumTest | Level2)
  */
 HWTEST_F(NativeWindowTest, SetTunnelHandle002, Function | MediumTest | Level2)
 {
-    ASSERT_EQ(OH_NativeWindow_NativeWindowSetTunnelHandle(nativeWindow, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowSetTunnelHandle(nativeWindow, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -1824,7 +1824,7 @@ HWTEST_F(NativeWindowTest, SetTunnelHandle003, Function | MediumTest | Level2)
 {
     uint32_t reserveInts = 1;
     OHExtDataHandle* handle = AllocOHExtDataHandle(reserveInts);
-    ASSERT_EQ(OH_NativeWindow_NativeWindowSetTunnelHandle(nativeWindow, handle), OHOS::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowSetTunnelHandle(nativeWindow, handle), Keels::GSERROR_OK);
     FreeOHExtDataHandle(handle);
 }
 
@@ -1842,8 +1842,8 @@ HWTEST_F(NativeWindowTest, SetTunnelHandle004, Function | MediumTest | Level1)
     OHExtDataHandle* handle = AllocOHExtDataHandle(reserveInts);
     nativeWindow = OH_NativeWindow_CreateNativeWindow(&pSurface);
     ASSERT_NE(nativeWindow, nullptr);
-    ASSERT_EQ(OH_NativeWindow_NativeWindowSetTunnelHandle(nativeWindow, handle), OHOS::GSERROR_OK);
-    ASSERT_EQ(OH_NativeWindow_NativeWindowSetTunnelHandle(nativeWindow, handle), OHOS::GSERROR_NO_ENTRY);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowSetTunnelHandle(nativeWindow, handle), Keels::GSERROR_OK);
+    ASSERT_EQ(OH_NativeWindow_NativeWindowSetTunnelHandle(nativeWindow, handle), Keels::GSERROR_NO_ENTRY);
     FreeOHExtDataHandle(handle);
 }
 
@@ -1858,11 +1858,11 @@ HWTEST_F(NativeWindowTest, SetTunnelHandle004, Function | MediumTest | Level1)
 HWTEST_F(NativeWindowTest, NativeWindowGetTransformHint001, Function | MediumTest | Level1)
 {
     OH_NativeBuffer_TransformType transform = OH_NativeBuffer_TransformType::NATIVEBUFFER_ROTATE_180;
-    ASSERT_EQ(NativeWindowGetTransformHint(nullptr, &transform), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(NativeWindowSetTransformHint(nullptr, transform), OHOS::GSERROR_INVALID_ARGUMENTS);
-    ASSERT_EQ(NativeWindowSetTransformHint(nativeWindow, transform), OHOS::GSERROR_OK);
+    ASSERT_EQ(NativeWindowGetTransformHint(nullptr, &transform), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(NativeWindowSetTransformHint(nullptr, transform), Keels::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(NativeWindowSetTransformHint(nativeWindow, transform), Keels::GSERROR_OK);
     transform = OH_NativeBuffer_TransformType::NATIVEBUFFER_ROTATE_NONE;
-    ASSERT_EQ(NativeWindowGetTransformHint(nativeWindow, &transform), OHOS::GSERROR_OK);
+    ASSERT_EQ(NativeWindowGetTransformHint(nativeWindow, &transform), Keels::GSERROR_OK);
     ASSERT_EQ(transform, OH_NativeBuffer_TransformType::NATIVEBUFFER_ROTATE_180);
 }
 
@@ -1876,11 +1876,11 @@ HWTEST_F(NativeWindowTest, NativeWindowGetTransformHint001, Function | MediumTes
  */
 HWTEST_F(NativeWindowTest, NativeWindowGetDefaultWidthAndHeight001, Function | MediumTest | Level1)
 {
-    ASSERT_EQ(NativeWindowGetDefaultWidthAndHeight(nullptr, nullptr, nullptr), OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(NativeWindowGetDefaultWidthAndHeight(nullptr, nullptr, nullptr), Keels::GSERROR_INVALID_ARGUMENTS);
     cSurface->SetDefaultWidthAndHeight(300, 400);
     int32_t width;
     int32_t height;
-    ASSERT_EQ(NativeWindowGetDefaultWidthAndHeight(nativeWindow, &width, &height), OHOS::GSERROR_OK);
+    ASSERT_EQ(NativeWindowGetDefaultWidthAndHeight(nativeWindow, &width, &height), Keels::GSERROR_OK);
     ASSERT_EQ(width, 300);
     ASSERT_EQ(height, 400);
 }
@@ -1902,7 +1902,7 @@ HWTEST_F(NativeWindowTest, NativeWindowSetBufferHold001, Function | MediumTest |
     region->rectNumber = 0;
     region->rects = nullptr;
     ASSERT_EQ(OH_NativeWindow_NativeWindowFlushBuffer(nativeWindow, nativeWindowBuffer, fenceFd, *region),
-        OHOS::SURFACE_ERROR_INVALID_PARAM);
+        Keels::SURFACE_ERROR_INVALID_PARAM);
     region->rectNumber = 1;
     struct Region::Rect* rect = new Region::Rect();
     rect->x = 0x100;
@@ -1911,7 +1911,7 @@ HWTEST_F(NativeWindowTest, NativeWindowSetBufferHold001, Function | MediumTest |
     rect->h = 0x100;
     region->rects = rect;
     ASSERT_EQ(OH_NativeWindow_NativeWindowFlushBuffer(nativeWindow, nativeWindowBuffer, fenceFd, *region),
-        OHOS::SURFACE_ERROR_INVALID_PARAM);
+        Keels::SURFACE_ERROR_INVALID_PARAM);
     delete rect;
     delete region;
     cSurface->SetBufferHold(false);
@@ -1927,12 +1927,12 @@ HWTEST_F(NativeWindowTest, NativeWindowSetBufferHold001, Function | MediumTest |
  */
 HWTEST_F(NativeWindowTest, NativeWindowReadWriteWindow001, Function | MediumTest | Level1)
 {
-    using namespace OHOS;
-    sptr<OHOS::IConsumerSurface> cSurface = IConsumerSurface::Create();
+    using namespace Keels;
+    sptr<Keels::IConsumerSurface> cSurface = IConsumerSurface::Create();
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     cSurface->RegisterConsumerListener(listener);
-    sptr<OHOS::IBufferProducer> producer = cSurface->GetProducer();
-    sptr<OHOS::Surface> pSurface = Surface::CreateSurfaceAsProducer(producer);
+    sptr<Keels::IBufferProducer> producer = cSurface->GetProducer();
+    sptr<Keels::Surface> pSurface = Surface::CreateSurfaceAsProducer(producer);
     OHNativeWindow* nativeWindow = CreateNativeWindowFromSurface(&pSurface);
     auto uniqueId = nativeWindow->surface->GetUniqueId();
     ASSERT_NE(nativeWindow, nullptr);
@@ -1983,7 +1983,7 @@ HWTEST_F(NativeWindowTest, NativeWindowReadWriteWindow001, Function | MediumTest
  */
 HWTEST_F(NativeWindowTest, NativeWindowReadWriteWindow002, Function | MediumTest | Level1)
 {
-    using namespace OHOS;
+    using namespace Keels;
     // test for no surface->GetUniqueId
     OHNativeWindow* nativeWindow1 = new OHNativeWindow();
     ASSERT_NE(nativeWindow1, nullptr);
@@ -2048,18 +2048,18 @@ HWTEST_F(NativeWindowTest, NativeWindowSetRequestWidthAndHeight001, Function | M
     ASSERT_EQ(NativeWindowSetRequestWidthAndHeight(nullptr, 0, 0), SURFACE_ERROR_INVALID_PARAM);
     cSurface->SetDefaultWidthAndHeight(300, 400);
     //分支1：走使用requestWidth/Height新建config分支
-    ASSERT_EQ(NativeWindowSetRequestWidthAndHeight(nativeWindow, 100, 200), OHOS::GSERROR_OK);
+    ASSERT_EQ(NativeWindowSetRequestWidthAndHeight(nativeWindow, 100, 200), Keels::GSERROR_OK);
     NativeWindowBuffer* nativeWindowBuffer1 = nullptr;
     ASSERT_EQ(OH_NativeWindow_NativeWindowRequestBuffer(nativeWindow, &nativeWindowBuffer1, &fence), GSERROR_OK);
     ASSERT_EQ(nativeWindowBuffer1->sfbuffer->GetWidth(), 100);
     ASSERT_EQ(nativeWindowBuffer1->sfbuffer->GetHeight(), 200);
     ASSERT_EQ(NativeWindowCancelBuffer(nativeWindow, nativeWindowBuffer1), GSERROR_OK);
     //分支2：使用surface成员变量windowConfig_(未初始化)
-    ASSERT_EQ(NativeWindowSetRequestWidthAndHeight(nativeWindow, 0, 200), OHOS::GSERROR_OK);
+    ASSERT_EQ(NativeWindowSetRequestWidthAndHeight(nativeWindow, 0, 200), Keels::GSERROR_OK);
     ASSERT_EQ(
         OH_NativeWindow_NativeWindowRequestBuffer(nativeWindow, &nativeWindowBuffer1, &fence), SURFACE_ERROR_UNKOWN);
-    ASSERT_EQ(NativeWindowSetRequestWidthAndHeight(nativeWindow, 100, 0), OHOS::GSERROR_OK);
+    ASSERT_EQ(NativeWindowSetRequestWidthAndHeight(nativeWindow, 100, 0), Keels::GSERROR_OK);
     ASSERT_EQ(
         OH_NativeWindow_NativeWindowRequestBuffer(nativeWindow, &nativeWindowBuffer1, &fence), SURFACE_ERROR_UNKOWN);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

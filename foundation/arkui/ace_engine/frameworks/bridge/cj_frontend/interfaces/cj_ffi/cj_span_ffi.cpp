@@ -21,8 +21,8 @@
 #include "cj_lambda.h"
 #include "base/utils/utf_helper.h"
 
-using namespace OHOS::Ace::Framework;
-using namespace OHOS::Ace;
+using namespace Keels::Ace::Framework;
+using namespace Keels::Ace;
 
 namespace {
 const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };

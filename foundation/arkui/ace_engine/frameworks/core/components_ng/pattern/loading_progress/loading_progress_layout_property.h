@@ -18,7 +18,7 @@
 
 #include "core/components_ng/layout/layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT LoadingProgressLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(LoadingProgressLayoutProperty, LayoutProperty);
@@ -43,6 +43,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(LoadingProgressLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_PROGRESS_LOADING_PROGRESS_LAYOUT_PROPERTY_H

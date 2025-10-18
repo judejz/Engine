@@ -20,18 +20,18 @@
 #include "core/components/split_container/column_split_component.h"
 #include "core/components/split_container/row_split_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void LinearSplitModelImpl::Create(NG::SplitType splitType)
 {
     if (splitType == NG::SplitType::ROW_SPLIT) {
-        std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
+        std::list<RefPtr<Keels::Ace::Component>> componentChildren;
         auto rowSplit = AceType::MakeRefPtr<RowSplitComponent>(componentChildren);
         ViewStackProcessor::GetInstance()->Push(rowSplit);
         auto box = ViewStackProcessor::GetInstance()->GetBoxComponent();
         box->SetBoxClipFlag(true);
     } else if (splitType == NG::SplitType::COLUMN_SPLIT) {
-        std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
+        std::list<RefPtr<Keels::Ace::Component>> componentChildren;
         auto columnSplit = AceType::MakeRefPtr<ColumnSplitComponent>(componentChildren);
         ViewStackProcessor::GetInstance()->ClaimElementId(columnSplit);
         ViewStackProcessor::GetInstance()->Push(columnSplit);
@@ -58,4 +58,4 @@ void LinearSplitModelImpl::SetResizable(NG::SplitType splitType, bool resizable)
 
 void LinearSplitModelImpl::SetDivider(NG::SplitType splitType, const NG::ItemDivider& divider) {}
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

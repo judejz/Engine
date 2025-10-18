@@ -21,7 +21,7 @@
 #include "effect/runtime_shader_builder.h"
 #include "render/rs_foreground_effect_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSColorfulShadowFilter : public RSForegroundEffectFilter {
 public:
@@ -41,6 +41,6 @@ private:
     float offsetY_ {};
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_FOREGROUND_EFFECT_FILTER_H

@@ -18,7 +18,7 @@
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "core/components/picker/picker_text_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void TextPickerModelImpl::Create(RefPtr<PickerTheme> pickerTheme, uint32_t columnKind)
 {
     (void)columnKind;
@@ -112,4 +112,4 @@ void TextPickerDialogModelImpl::SetTextPickerDialogShow(RefPtr<AceType>& PickerT
     pickerText->SetDialogName("pickerTextDialog");
     pickerText->OpenDialog(properties);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -18,7 +18,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/pattern/particle/particle_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RosenRenderParticle : public AceType {
 public:
     static void UpdateDisturbance(
@@ -26,6 +26,6 @@ public:
     static void updateEmitterPosition(const RefPtr<FrameNode>& frameNode, std::vector<EmitterProperty>& props);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_ADAPTER_ROSEN_PARTICLE_CONTEXT_H

@@ -23,7 +23,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/event/focus_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 const char ENTRY_ANY_FOCUSVIEW[] = "entry_any_view";
 
@@ -115,6 +115,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(FocusView);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_FOCUS_FOCUS_VIEW_H

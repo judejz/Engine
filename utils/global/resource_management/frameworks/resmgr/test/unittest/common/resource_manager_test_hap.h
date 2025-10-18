@@ -16,7 +16,7 @@
 #ifndef RESOURCE_MANAGER_RESOURCE_MANANGER_TEST_HAP_H
 #define RESOURCE_MANAGER_RESOURCE_MANANGER_TEST_HAP_H
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 int ResourceManagerAddResourceFromHapTest001(void);
@@ -92,5 +92,5 @@ int ResourceManagerGetDrawableInfoByNameFromHapTest001(void);
 int ResourceManagerGetDrawableInfoByNameFromHapTest002(void);
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -22,7 +22,7 @@
 
 #include "impl_interface/text_blob_builder_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaTextBlobBuilder : public TextBlobBuilderImpl {
@@ -51,5 +51,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

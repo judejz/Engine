@@ -31,7 +31,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const std::string UISYNCTASK = "ui task has executed";
 const std::string BACKGROUNDSYNCTASK = "background task has executed";
@@ -376,4 +376,4 @@ HWTEST_F(ThreadTest, Thread_Model_Impl01, TestSize.Level1)
     threadModel->CreateThreadModel(true, false, true);
     EXPECT_TRUE(test_taskRunner.GetGPUTaskRunner());
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

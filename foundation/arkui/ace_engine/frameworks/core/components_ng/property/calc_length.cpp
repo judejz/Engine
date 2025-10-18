@@ -19,7 +19,7 @@
 #include "base/utils/utils.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 ScaleProperty ScaleProperty::CreateScaleProperty()
 {
@@ -48,4 +48,4 @@ bool CalcLength::NormalizeToPx(
     return dimension_.NormalizeToPx(vpScale, fpScale, lpxScale, parentLength, result);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

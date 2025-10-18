@@ -22,7 +22,7 @@
 
 #include "base/memory/referenced.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ScrollableItem;
 class Pattern;
 using PatternCreator = std::function<RefPtr<Pattern>(void)>;
@@ -50,5 +50,5 @@ struct ObjectPoolDeleter {
         }
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCROLLABLE_SCROLLABLE_ITEM_POOL_H

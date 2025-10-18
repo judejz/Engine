@@ -22,7 +22,7 @@
 #endif
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 enum class ClipOp {
@@ -31,5 +31,5 @@ enum class ClipOp {
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

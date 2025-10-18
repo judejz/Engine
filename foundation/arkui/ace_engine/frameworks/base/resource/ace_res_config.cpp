@@ -28,7 +28,7 @@
 #include "base/utils/utils.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 const std::unordered_map<std::string, std::string> DEFAULT_LANG {
@@ -1105,4 +1105,4 @@ std::string AceResConfig::ConvertDeclarativeResConfigToTag(const AceResConfig& r
     return resTag;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

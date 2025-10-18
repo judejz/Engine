@@ -18,7 +18,7 @@
 
 #include <iremote_broker.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct RSWindowAnimationTarget;
 
@@ -33,6 +33,6 @@ public:
     virtual void OnAnimationFinished() = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // WINDOW_ANIMATION_RS_IWINDOW_ANIMATION_FINISHED_CALLBACK_H

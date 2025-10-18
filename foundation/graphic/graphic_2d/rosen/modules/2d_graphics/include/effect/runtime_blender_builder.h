@@ -19,7 +19,7 @@
 #include "drawing/engine_adapter/impl_interface/runtime_blender_builder_impl.h"
 #include "utils/drawing_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class RuntimeEffect;
@@ -38,5 +38,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

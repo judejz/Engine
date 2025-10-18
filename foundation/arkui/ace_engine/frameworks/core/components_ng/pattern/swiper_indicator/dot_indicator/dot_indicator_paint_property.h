@@ -20,7 +20,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct DotIndicatorStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(Size, Dimension);
     ACE_DEFINE_PROPERTY_GROUP_ITEM(ItemWidth, Dimension);
@@ -66,6 +66,6 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsCustomSize, bool, PROPERTY_UPDATE_RENDER);
     ACE_DISALLOW_COPY_AND_MOVE(DotIndicatorPaintProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SWIPER_INDICATOR_DOT_INDICATOR_PAINT_PROPERTY_H

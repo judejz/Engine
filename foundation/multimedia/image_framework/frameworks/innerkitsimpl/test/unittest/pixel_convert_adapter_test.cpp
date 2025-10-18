@@ -25,8 +25,8 @@
 #include "pixel_map.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 class PixelConvertAdapterTest : public testing::Test {
 public:
@@ -391,4 +391,4 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest0010, TestSize.Level3)
     GTEST_LOG_(INFO) << "PixelConvertAdapterTest: PixelConvertAdapterTest0010 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

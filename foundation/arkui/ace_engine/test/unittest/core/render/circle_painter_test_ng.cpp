@@ -32,7 +32,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 Dimension test { 0, DimensionUnit::PX };
 
@@ -86,4 +86,4 @@ HWTEST_F(CirclePainterTestNg, CirclePainterTestNg_DrawCircle001, TestSize.Level1
     bool result1 = NG::ShapePainter::SetPen(pen, shapePaintProperty);
     EXPECT_FALSE(result1);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

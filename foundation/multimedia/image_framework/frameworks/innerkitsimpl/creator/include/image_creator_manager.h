@@ -24,7 +24,7 @@
 #include "image_creator.h"
 #include "image_holder_manager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 class ImageCreatorManager {
@@ -47,6 +47,6 @@ private:
     ImageHolderManager<ImageCreator> creatorManager_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // IMAGE_CREATOR_MANAGER_H

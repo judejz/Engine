@@ -19,7 +19,7 @@
 #include "metadata_helper.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSColorSpaceConvert::RSColorSpaceConvert()
@@ -136,4 +136,4 @@ bool RSColorSpaceConvert::ConvertColorGamutToSpaceInfo(
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

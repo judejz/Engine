@@ -20,7 +20,7 @@
 #include "base/utils/utils.h"
 #include "bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 RefPtr<TextTimerController> TextTimerModelImpl::Create()
 {
     auto timerComponent = AceType::MakeRefPtr<TextTimerComponent>();
@@ -116,4 +116,4 @@ RefPtr<TextTimerComponent> TextTimerModelImpl::GetComponent()
     auto component = AceType::DynamicCast<TextTimerComponent>(stack->GetMainComponent());
     return component;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

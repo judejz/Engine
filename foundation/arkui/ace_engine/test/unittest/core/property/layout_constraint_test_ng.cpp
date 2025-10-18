@@ -31,7 +31,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class LayoutConstraintTestNg : public testing::Test {
 public:
     static void SetUpTestSuite() {};
@@ -499,4 +499,4 @@ HWTEST_F(LayoutConstraintTestNg, LayoutConstraintTestNg009, TestSize.Level1)
     EXPECT_EQ(layoutConstraint.minSize.Width(), 0);
     EXPECT_EQ(layoutConstraint.minSize.Height(), 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

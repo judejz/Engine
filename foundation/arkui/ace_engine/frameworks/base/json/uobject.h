@@ -20,7 +20,7 @@
 #include <string>
 #include <unordered_map>
 
-namespace OHOS {
+namespace Keels {
 enum class ItemType : uint8_t {
     STRING = 0,
     SIZE_T,
@@ -102,6 +102,6 @@ private:
     std::unordered_map<std::string, bool> boolItems_;
     std::unordered_map<std::string, std::shared_ptr<UObject>> children_;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_JSON_UOBJECT_H

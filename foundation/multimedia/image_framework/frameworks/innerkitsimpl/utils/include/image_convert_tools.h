@@ -22,7 +22,7 @@
 #include "image_converter.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 #ifdef EXT_PIXEL
 class ConverterHandle {
@@ -30,7 +30,7 @@ public:
     static ConverterHandle& GetInstance();
     void InitConverter();
     void DeInitConverter();
-    const OHOS::OpenSourceLibyuv::ImageYuvConverter& GetHandle();
+    const Keels::OpenSourceLibyuv::ImageYuvConverter& GetHandle();
     using DlHandle = void*;
 
 private:
@@ -45,9 +45,9 @@ private:
     };
     std::atomic<bool> isInited_ = false;
     DlHandle dlHandler_ = nullptr;
-    OHOS::OpenSourceLibyuv::ImageYuvConverter converter_ = { 0 };
+    Keels::OpenSourceLibyuv::ImageYuvConverter converter_ = { 0 };
 };
 #endif
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_IMAGE_CONVERTER_TOOLS_H

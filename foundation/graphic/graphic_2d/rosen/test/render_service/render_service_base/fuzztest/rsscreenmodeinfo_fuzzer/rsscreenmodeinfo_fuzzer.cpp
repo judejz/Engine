@@ -21,7 +21,7 @@
 
 #include "screen_manager/rs_screen_mode_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -243,22 +243,22 @@ bool DoRSScreenModeInfo(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoMarshalling(data, size);
-    OHOS::Rosen::DoUnmarshalling(data, size);
-    OHOS::Rosen::DoGetScreenWidth(data, size);
-    OHOS::Rosen::DoGetScreenHeight(data, size);
-    OHOS::Rosen::DoGetScreenRefreshRate(data, size);
-    OHOS::Rosen::DoGetScreenModeId(data, size);
-    OHOS::Rosen::DoSetScreenWidth(data, size);
-    OHOS::Rosen::DoSetScreenHeight(data, size);
-    OHOS::Rosen::DoSetScreenRefreshRate(data, size);
-    OHOS::Rosen::DoSetScreenModeId(data, size);
-    OHOS::Rosen::DoRSScreenModeInfo(data, size);
+    Keels::Rosen::DoMarshalling(data, size);
+    Keels::Rosen::DoUnmarshalling(data, size);
+    Keels::Rosen::DoGetScreenWidth(data, size);
+    Keels::Rosen::DoGetScreenHeight(data, size);
+    Keels::Rosen::DoGetScreenRefreshRate(data, size);
+    Keels::Rosen::DoGetScreenModeId(data, size);
+    Keels::Rosen::DoSetScreenWidth(data, size);
+    Keels::Rosen::DoSetScreenHeight(data, size);
+    Keels::Rosen::DoSetScreenRefreshRate(data, size);
+    Keels::Rosen::DoSetScreenModeId(data, size);
+    Keels::Rosen::DoRSScreenModeInfo(data, size);
     return 0;
 }

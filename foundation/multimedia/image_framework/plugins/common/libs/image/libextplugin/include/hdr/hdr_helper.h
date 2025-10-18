@@ -20,7 +20,7 @@
 #include "include/codec/SkCodec.h"
 #include "hdr_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HdrHelper {
 public:
@@ -48,6 +48,6 @@ public:
     static bool PackIT35Info(Media::HdrMetadata& metadata, std::vector<uint8_t>& info);
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HDR_HDR_HELPER_H

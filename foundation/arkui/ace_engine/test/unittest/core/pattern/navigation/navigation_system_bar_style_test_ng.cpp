@@ -30,7 +30,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string TEST_TAG = "test";
 } // namespace
@@ -288,4 +288,4 @@ HWTEST_F(NavigationSystemBarStyleTestNg, TryRestoreSystemBarStyle001, TestSize.L
     ASSERT_TRUE(funcCalled);
     ASSERT_EQ(navigationPattern->backupStyle_, styleForSet);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

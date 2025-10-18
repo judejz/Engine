@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class SurfaceBufferImplTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -108,7 +108,7 @@ HWTEST_F(SurfaceBufferImplTest, State002, Function | MediumTest | Level2)
     ASSERT_EQ(buffer->GetBufferHandle(), nullptr);
 
     GSError ret = buffer->Alloc(requestConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ASSERT_NE(buffer->GetBufferHandle(), nullptr);
     ASSERT_NE(buffer->GetVirAddr(), nullptr);
@@ -133,7 +133,7 @@ HWTEST_F(SurfaceBufferImplTest, Parcel001, Function | MediumTest | Level2)
 {
     sptr<SurfaceBuffer> sbi = new SurfaceBufferImpl(0);
     auto sret = sbi->Alloc(requestConfig);
-    ASSERT_EQ(sret, OHOS::GSERROR_OK);
+    ASSERT_EQ(sret, Keels::GSERROR_OK);
 
     MessageParcel parcel;
     WriteSurfaceBufferImpl(parcel, sbi->GetSeqNum(), sbi);
@@ -179,42 +179,42 @@ HWTEST_F(SurfaceBufferImplTest, Metadata001, Function | MediumTest | Level2)
 
     sptr<SurfaceBuffer> sbi = new SurfaceBufferImpl(0);
     auto sret = sbi->Alloc(requestConfig);
-    ASSERT_EQ(sret, OHOS::GSERROR_OK);
+    ASSERT_EQ(sret, Keels::GSERROR_OK);
 
     uint32_t metadataKey = 2;
 
     uint32_t setMetadata = 4260097;
     std::vector<uint8_t> setData;
-    ASSERT_EQ(MetadataHelper::ConvertMetadataToVec(setMetadata, setData), OHOS::GSERROR_OK);
+    ASSERT_EQ(MetadataHelper::ConvertMetadataToVec(setMetadata, setData), Keels::GSERROR_OK);
     sret = sbi->SetMetadata(metadataKey, setData);
-    ASSERT_TRUE(sret == OHOS::GSERROR_OK || GSErrorStr(sret) == "<500 api call failed>with low error <Not supported>");
+    ASSERT_TRUE(sret == Keels::GSERROR_OK || GSErrorStr(sret) == "<500 api call failed>with low error <Not supported>");
 
     std::vector<uint8_t> getData;
     sret = sbi->GetMetadata(metadataKey, getData);
-    ASSERT_TRUE(sret == OHOS::GSERROR_OK || GSErrorStr(sret) == "<500 api call failed>with low error <Not supported>");
+    ASSERT_TRUE(sret == Keels::GSERROR_OK || GSErrorStr(sret) == "<500 api call failed>with low error <Not supported>");
 
-    if (sret == OHOS::GSERROR_OK) {
+    if (sret == Keels::GSERROR_OK) {
         uint32_t getMetadata;
-        ASSERT_EQ(MetadataHelper::ConvertVecToMetadata(getData, getMetadata), OHOS::GSERROR_OK);
+        ASSERT_EQ(MetadataHelper::ConvertVecToMetadata(getData, getMetadata), Keels::GSERROR_OK);
         ASSERT_EQ(setMetadata, getMetadata);
     }
 
     std::vector<uint32_t> keys;
 
     sret = sbi->ListMetadataKeys(keys);
-    ASSERT_TRUE(sret == OHOS::GSERROR_OK || GSErrorStr(sret) == "<500 api call failed>with low error <Not supported>");
-    if (sret == OHOS::GSERROR_OK) {
-        ASSERT_EQ(sret, OHOS::GSERROR_OK);
+    ASSERT_TRUE(sret == Keels::GSERROR_OK || GSErrorStr(sret) == "<500 api call failed>with low error <Not supported>");
+    if (sret == Keels::GSERROR_OK) {
+        ASSERT_EQ(sret, Keels::GSERROR_OK);
         ASSERT_EQ(keys.size(), 1);
         ASSERT_EQ(keys[0], metadataKey);
     }
 
     sret = sbi->EraseMetadataKey(metadataKey);
-    ASSERT_TRUE(sret == OHOS::GSERROR_OK || GSErrorStr(sret) == "<500 api call failed>with low error <Not supported>");
+    ASSERT_TRUE(sret == Keels::GSERROR_OK || GSErrorStr(sret) == "<500 api call failed>with low error <Not supported>");
 
     sret = sbi->ListMetadataKeys(keys);
-    ASSERT_TRUE(sret == OHOS::GSERROR_OK || GSErrorStr(sret) == "<500 api call failed>with low error <Not supported>");
-    if (sret == OHOS::GSERROR_OK) {
+    ASSERT_TRUE(sret == Keels::GSERROR_OK || GSErrorStr(sret) == "<500 api call failed>with low error <Not supported>");
+    if (sret == Keels::GSERROR_OK) {
         ASSERT_EQ(keys.size(), 0);
     }
 }
@@ -239,4 +239,4 @@ HWTEST_F(SurfaceBufferImplTest, BufferRequestConfig001, Function | MediumTest | 
     ASSERT_EQ(buffer->WriteBufferRequestConfig(parcel), GSERROR_OK);
     ASSERT_EQ(buffer->ReadBufferRequestConfig(parcel), GSERROR_OK);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

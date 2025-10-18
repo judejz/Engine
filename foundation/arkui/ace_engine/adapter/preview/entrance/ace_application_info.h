@@ -20,7 +20,7 @@
 
 #include "core/common/ace_application_info.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class AceApplicationInfoImpl : public AceApplicationInfo {
 public:
@@ -46,6 +46,6 @@ private:
     std::shared_ptr<Global::Resource::ResourceManager> resourceManager_;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // #ifndef FOUNDATION_ACE_ADAPTER_PREVIEW_ACE_APPLICATION_INFO_H

@@ -20,7 +20,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/checkbox/checkbox_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class CheckBoxConfiguration : public CommonConfiguration {
 public:
     CheckBoxConfiguration(const std::string& name, bool selected, bool enabled)
@@ -30,7 +30,7 @@ public:
     bool selected_;
 };
 using CheckBoxMakeCallback = std::function<RefPtr<FrameNode>(const CheckBoxConfiguration& checkBoxConfiguration)>;
-class ACE_EXPORT CheckBoxModelNG : public OHOS::Ace::CheckBoxModel {
+class ACE_EXPORT CheckBoxModelNG : public Keels::Ace::CheckBoxModel {
 public:
     void Create(const std::optional<std::string>& name, const std::optional<std::string>& groupName,
         const std::string& tagName) override;
@@ -74,5 +74,5 @@ public:
 
     static void SetOnChange(FrameNode* frameNode, ChangeEvent&& onChange);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CHECKBOX_CHECKBOX_MODEL_NG_H

@@ -21,7 +21,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class SemiModalTheme : public virtual Theme {
     DECLARE_ACE_TYPE(SemiModalTheme, Theme);
@@ -67,6 +67,6 @@ private:
     Color bgColor_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SEMI_MODAL_SEMI_MODAL_THEME_H

@@ -19,7 +19,7 @@
 #include "core/components_ng/animation/animatable_arithmetic.h"
 #include "core/components_ng/property/gradient_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class GradientArithmetic : public AnimatableArithmetic<GradientArithmetic> {
 public:
     GradientArithmetic() = default;
@@ -111,5 +111,5 @@ public:
 private:
     Gradient gradientValue_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_GRADIENT_ARITHMETIC_H

@@ -27,9 +27,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUniRenderUtilTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -374,7 +374,7 @@ HWTEST_F(RSUniRenderUtilTest, CreateBufferDrawParam_002, Function | SmallTest | 
     ASSERT_NE(displayDrawable, nullptr);
     auto surfaceHandler = displayDrawable->GetRSSurfaceHandlerOnDraw();
     ASSERT_NE(surfaceHandler, nullptr);
-    surfaceHandler->buffer_.buffer = OHOS::SurfaceBuffer::Create();
+    surfaceHandler->buffer_.buffer = Keels::SurfaceBuffer::Create();
     node->renderDrawable_ = std::shared_ptr<RSDisplayRenderNodeDrawable>(displayDrawable);
     EXPECT_TRUE(RSUniRenderUtil::CreateBufferDrawParam(*node, forceCPU).buffer);
 }
@@ -914,7 +914,7 @@ HWTEST_F(RSUniRenderUtilTest, DealWithNodeGravityTest, Function | SmallTest | Le
     NodeId id = 0;
     RSSurfaceRenderNode node(id);
     ScreenInfo screenInfo;
-    node.GetRSSurfaceHandler()->buffer_.buffer = OHOS::SurfaceBuffer::Create();
+    node.GetRSSurfaceHandler()->buffer_.buffer = Keels::SurfaceBuffer::Create();
     node.renderContent_->renderProperties_.frameGravity_ = Gravity::RESIZE;
     RSUniRenderUtil::DealWithNodeGravity(node, screenInfo);
     node.renderContent_->renderProperties_.frameGravity_ = Gravity::TOP_LEFT;
@@ -1040,7 +1040,7 @@ HWTEST_F(RSUniRenderUtilTest, UpdateRealSrcRectTest, Function | SmallTest | Leve
     NodeId id = 0;
     RSSurfaceRenderNode node(id);
     RectI absRect;
-    node.GetRSSurfaceHandler()->buffer_.buffer = OHOS::SurfaceBuffer::Create();
+    node.GetRSSurfaceHandler()->buffer_.buffer = Keels::SurfaceBuffer::Create();
     node.GetRSSurfaceHandler()->consumer_ = IConsumerSurface::Create();
     RSUniRenderUtil::UpdateRealSrcRect(node, absRect);
 
@@ -1059,7 +1059,7 @@ HWTEST_F(RSUniRenderUtilTest, CheckForceHardwareAndUpdateDstRectTest, Function |
 {
     NodeId id = 0;
     RSSurfaceRenderNode node(id);
-    node.GetRSSurfaceHandler()->buffer_.buffer = OHOS::SurfaceBuffer::Create();
+    node.GetRSSurfaceHandler()->buffer_.buffer = Keels::SurfaceBuffer::Create();
     RSUniRenderUtil::CheckForceHardwareAndUpdateDstRect(node);
     node.isFixRotationByUser_ = true;
     RSUniRenderUtil::CheckForceHardwareAndUpdateDstRect(node);
@@ -1156,7 +1156,7 @@ HWTEST_F(RSUniRenderUtilTest, LayerScaleDownTest, TestSize.Level1)
     rsUniRenderUtil.LayerScaleDown(nodesTest1);
 
     RSSurfaceRenderNode nodesTest2(1);
-    nodesTest2.GetRSSurfaceHandler()->buffer_.buffer = OHOS::SurfaceBuffer::Create();
+    nodesTest2.GetRSSurfaceHandler()->buffer_.buffer = Keels::SurfaceBuffer::Create();
     nodesTest2.GetRSSurfaceHandler()->consumer_ = nullptr;
     rsUniRenderUtil.LayerScaleDown(nodesTest2);
 }
@@ -1366,4 +1366,4 @@ HWTEST_F(RSUniRenderUtilTest, TraverseAndCollectUIExtensionInfo_003, TestSize.Le
     ASSERT_FALSE(callbackData[hostNodeId].empty());
     ASSERT_FALSE(callbackData[hostNodeId][0].upperNodes.empty());
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

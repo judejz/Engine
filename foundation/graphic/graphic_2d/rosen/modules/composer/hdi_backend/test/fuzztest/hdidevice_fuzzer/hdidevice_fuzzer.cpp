@@ -20,9 +20,9 @@
 #include "hdi_device.h"
 #include "hdi_backend.h"
 #include "surface.h"
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 constexpr int DEFAULT_FENCE = 100;
 const uint8_t* data_ = nullptr;
@@ -187,12 +187,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
 
     return true;
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

@@ -25,7 +25,7 @@
 #include <GLES/gl.h>
 #include <GLES/glext.h>
 
-namespace OHOS {
+namespace Keels {
 #undef CALL_HOOK_API
 #define CALL_HOOK_API(...)
 #undef CALL_HOOK_API_RET
@@ -64,5 +64,5 @@ struct GlHookTable {
     GlHookTable2 table2;
     GlHookTable3 table3;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_OPENGL_WRAPPER_HOOK_H

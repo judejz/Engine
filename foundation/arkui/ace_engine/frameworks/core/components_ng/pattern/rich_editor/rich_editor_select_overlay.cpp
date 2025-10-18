@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/rich_editor/rich_editor_pattern.h"
 #include "core/components/text_overlay/text_overlay_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float BOX_EPSILON = 0.5f;
 constexpr float DOUBLE = 2.0f;
@@ -578,4 +578,4 @@ float RichEditorSelectOverlay::GetHandleHotZoneRadius()
     return hotZoneRadius;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

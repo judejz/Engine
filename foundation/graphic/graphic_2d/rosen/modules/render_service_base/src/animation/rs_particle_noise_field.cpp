@@ -15,7 +15,7 @@
 
 #include "animation/rs_particle_noise_field.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr float EPSILON = 1e-3;
 constexpr float HALF = 0.5f;
@@ -216,4 +216,4 @@ Vector2f PerlinNoise2D::Curl(float x, float y)
     return Vector2f(curlx, curly);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

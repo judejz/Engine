@@ -18,7 +18,7 @@
 #include "base/log/log_wrapper.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 bool PostEventManager::PostEvent(const RefPtr<NG::UINode>& uiNode, TouchEvent& touchEvent)
 {
@@ -171,4 +171,4 @@ bool PostEventManager::CheckPointValidity(const TouchEvent& touchEvent)
         return actionItem.touchEvent.id == touchEvent.id && actionItem.touchEvent.time == touchEvent.time;
     });
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

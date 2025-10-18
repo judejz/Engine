@@ -20,7 +20,7 @@
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class AshmemAllocator : public Allocator {
 public:
@@ -55,6 +55,6 @@ public:
     static void InjectFileDescriptor(std::shared_ptr<MessageParcel>& dataParcel, MessageParcel* ashmemParcel);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_TRANSACTION_RS_ASHMEM_HELPER_H

@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_PARTICLE_MODEL_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_PARTICLE_MODEL_H
 #include "core/components_ng/pattern/particle/particle_model.h"
-namespace OHOS::Ace::NG {
-class ACE_EXPORT ParticleModelNG : public OHOS::Ace::ParticleModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT ParticleModelNG : public Keels::Ace::ParticleModel {
 public:
     void Create(std::list<ParticleOption>& arrayValue) override;
     void DisturbanceField(const std::vector<ParticleDisturbance>& disturbanceArray) override;
@@ -25,5 +25,5 @@ public:
     void updateEmitter(std::vector<EmitterProperty>& property) override;
     static void updateEmitter(std::vector<EmitterProperty>& property, NG::FrameNode* frameNode);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

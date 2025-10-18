@@ -10,7 +10,7 @@ This is a timer manager. After "Timer" started, users can register several timed
 `#include <timer.h>`
 
 ## Related Interfaces
-### OHOS::Utils::Timer
+### Keels::Utils::Timer
 #### Public Functions
 | Return Type    | Name           |
 | -------------- | -------------- |

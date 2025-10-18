@@ -19,7 +19,7 @@
 #include "hdi_device_impl.h"
 #include "hdi_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 HdiDevice* HdiDevice::GetInstance()
 {
@@ -35,4 +35,4 @@ HdiDevice* HdiDevice::GetInstance()
     return &instance;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

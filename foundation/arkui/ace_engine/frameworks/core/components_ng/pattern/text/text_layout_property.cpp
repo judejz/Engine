@@ -19,7 +19,7 @@
 #include "core/components/common/properties/text_style.h"
 #include "core/components_ng/base/inspector_filter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float MINFONTSCALE = 0.85f;
 constexpr float MAXFONTSCALE = 3.20f;
@@ -158,4 +158,4 @@ void TextLayoutProperty::FromJson(const std::unique_ptr<JsonValue>& json)
     UpdateMaxLines(StringUtils::StringToUint(json->GetString("maxLines")));
     LayoutProperty::FromJson(json);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

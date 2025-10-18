@@ -18,11 +18,11 @@
 
 #include "frameworks/core/components_ng/pattern/stage/page_transition_model.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PageTransition;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class PageTransitionModelImpl : public PageTransitionModel {
 public:
     PageTransitionModelImpl() = default;
@@ -41,6 +41,6 @@ public:
 private:
     static RefPtr<PageTransition> GetPageTransition();
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JSVIEW_MODELS_PAGE_TRANSITION_MODEL_IMPL_H

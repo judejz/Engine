@@ -15,7 +15,7 @@
 
 #include "core/components_ng/syntax/node_content.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void NodeContent::AttachToNode(UINode* node)
 {
@@ -101,4 +101,4 @@ void NodeContent::OnDetachFromMainTree()
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

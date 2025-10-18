@@ -22,7 +22,7 @@
 #include "input_data_stream.h"
 #include "nocopyable.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class BmpStream : public SkStream {
 public:
@@ -49,6 +49,6 @@ private:
     ImagePlugin::InputDataStream* inputStream_ = nullptr;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // BMP_STREAM_H

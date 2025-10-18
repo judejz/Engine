@@ -20,7 +20,7 @@
 #include "animation/rs_spring_model.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSSpringInterpolator : public RSSpringModel<float>, public RSInterpolator {
 public:
@@ -42,6 +42,6 @@ private:
     float estimatedDuration_ = 0.0f;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_ENGINE_CORE_ANIMATION_RS_SPRING_INTERPOLATOR_H

@@ -22,9 +22,9 @@
 #include "custom_utd_json_parser.h"
 
 using namespace testing::ext;
-using namespace OHOS::UDMF;
-using namespace OHOS;
-namespace OHOS::Test {
+using namespace Keels::UDMF;
+using namespace Keels;
+namespace Keels::Test {
 constexpr const char* TEST_DATA1 = "{\
     \"UniformDataTypeDeclarations\": [{\
     \"typeId\": \"com.example.utdtest.document\",\
@@ -94,4 +94,4 @@ HWTEST_F(CustomUtdJsonParserTest, ParseJsonData001, TestSize.Level1)
 
     LOG_INFO(UDMF_TEST, "ParseJsonData001 end.");
 }
-} // namespace OHOS::Test
+} // namespace Keels::Test

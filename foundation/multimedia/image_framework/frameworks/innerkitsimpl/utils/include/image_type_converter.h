@@ -19,7 +19,7 @@
 
 #include "image_type.h"
 #include "include/core/SkImageInfo.h"
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class ImageTypeConverter {
 public:
@@ -34,5 +34,5 @@ public:
     static const std::string ToName(const SkAlphaType type);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_IMAGE_TYPE_CONVERTER_H

@@ -24,7 +24,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using ModelEventCallback = std::function<void(const Render3D::PointerEvent&)>;
 
@@ -69,6 +69,6 @@ private:
     bool isHandleCameraMove_ = true;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_TOUCH_HANDLER_H

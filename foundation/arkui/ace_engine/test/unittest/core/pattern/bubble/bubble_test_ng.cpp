@@ -51,7 +51,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float ZERO = 0.0f;
 constexpr bool BUBBLE_PROPERTY_SHOW = true;
@@ -2712,4 +2712,4 @@ HWTEST_F(BubbleTestNg, BubbleAlgorithmTest008, TestSize.Level1)
     layoutAlgorithm->UpdateChildPosition(offset);
     EXPECT_EQ(layoutAlgorithm->showArrow_, false);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

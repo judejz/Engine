@@ -30,9 +30,9 @@
 #include "frameworks/core/components_ng/gestures/swipe_gesture.h"
 #include "frameworks/core/components_ng/gestures/tap_gesture.h"
 
-using namespace OHOS::FFI;
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::FFI;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 namespace {
 constexpr int32_t DEFAULT_TAP_FINGER = 1;
@@ -478,7 +478,7 @@ void FfiOHOSAceFrameworkPinchGestureCreate(int32_t fingers, double distance)
 // SwipeGesture
 void FfiOHOSAceFrameworkSwipeGestureCreate(int32_t fingers, uint32_t direction, double speed)
 {
-    OHOS::Ace::SwipeDirection swipeDirection;
+    Keels::Ace::SwipeDirection swipeDirection;
     swipeDirection.type = direction;
 
     RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
@@ -506,7 +506,7 @@ void FfiOHOSAceFrameworkRotationGestureCreate(int32_t fingers, double angle)
 // PanGesture
 void FfiOHOSAceFrameworkPanGestureCreate(int32_t fingers, uint32_t direction, double distance)
 {
-    OHOS::Ace::PanDirection panDirection;
+    Keels::Ace::PanDirection panDirection;
     panDirection.type = direction;
 
     RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
@@ -547,7 +547,7 @@ void FfiOHOSAceFrameworkGestureGroupCreate(int32_t mode)
 
 int64_t FfiOHOSAceFrameworkPanGestureOptionsCtor(int32_t fingers, uint32_t direction, double distance)
 {
-    OHOS::Ace::PanDirection panDirection;
+    Keels::Ace::PanDirection panDirection;
     panDirection.type = direction;
 
     int32_t fingersNum = Utils::CheckRange(DEFAULT_PAN_FINGER, MAX_PAN_FINGER, DEFAULT_PAN_FINGER, fingers);
@@ -569,7 +569,7 @@ void FfiOHOSAceFrameworkPanGestureOptionsSetFingers(int64_t selfID, int32_t fing
 
 void FfiOHOSAceFrameworkPanGestureOptionsSetDirection(int64_t selfID, uint32_t direction)
 {
-    OHOS::Ace::PanDirection panDirection;
+    Keels::Ace::PanDirection panDirection;
     panDirection.type = direction;
 
     auto self = FFIData::GetData<NativePanGestureOption>(selfID);

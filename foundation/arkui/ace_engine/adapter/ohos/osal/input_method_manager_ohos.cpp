@@ -26,7 +26,7 @@
 #endif
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<InputMethodManager> InputMethodManager::instance_ = nullptr;
 std::mutex InputMethodManager::mtx_;
 
@@ -240,4 +240,4 @@ void InputMethodManager::ProcessModalPageScene()
         CloseKeyboard();
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

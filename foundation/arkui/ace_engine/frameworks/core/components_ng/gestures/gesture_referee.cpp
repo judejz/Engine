@@ -22,7 +22,7 @@
 #include "core/components_ng/gestures/recognizers/parallel_recognizer.h"
 #include "core/components_ng/gestures/recognizers/recognizer_group.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void GestureScope::AddMember(const RefPtr<NGGestureRecognizer>& recognizer)
 {
@@ -512,4 +512,4 @@ bool GestureReferee::HasGestureAccepted(size_t touchId) const
     return scope->HasGestureAccepted();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

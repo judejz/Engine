@@ -21,7 +21,7 @@
 #include "napi/native_api.h"
 #include "runtime.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace {
 const std::map<int32_t, int32_t> ERROR_CODE_MAP = { { ERR_OK, ERR_OK } };
@@ -125,4 +125,4 @@ std::string AbilityRuntimeErrorUtil::GetErrMessage(int32_t errCode)
     return errMsg;
 }
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class SpringChainItem : public AceType {
     DECLARE_ACE_TYPE(SpringChainItem, AceType);
 
@@ -56,5 +56,5 @@ private:
     double value_ = 0.0;
     double velocity_ = 0.0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_TEST_MOCK_SPRING_CHAIN_H

@@ -17,10 +17,10 @@
 #include <vector>
 #include "utils.h"
 
-using namespace OHOS::FFI;
-using namespace OHOS::Global::Resource;
+using namespace Keels::FFI;
+using namespace Keels::Global::Resource;
 
-namespace OHOS {
+namespace Keels {
 namespace Resource {
 extern "C" {
 void ClearCharPointer(char** ptr, int count)
@@ -55,7 +55,7 @@ CArrString VectorToCArrString(std::vector<std::string>& vec, int32_t &code)
     return ret;
 }
 
-int64_t CJ_GetResourceManagerStageMode(OHOS::AbilityRuntime::Context* context)
+int64_t CJ_GetResourceManagerStageMode(Keels::AbilityRuntime::Context* context)
 {
     if (context == nullptr) {
         return ERR_INVALID_INSTANCE_CODE;
@@ -181,7 +181,7 @@ RetDataCString CJ_GetPluralStringValueByResource(int64_t id, CResource resource,
         LOGE("ResourceManager instance not exist %{public}" PRId64, id);
         return ret;
     }
-    OHOS::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
+    Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
         .moduleName = std::string(resource.moduleName), .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -243,7 +243,7 @@ RetDataCArrString CJ_GetStringArrayValueByResource(int64_t id, CResource resourc
         LOGE("ResourceManager instance not exist %{public}" PRId64, id);
         return ret;
     }
-    OHOS::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
+    Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
         .moduleName = std::string(resource.moduleName), .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -306,7 +306,7 @@ RetDataCString CJ_GetStringByResource(int64_t id, CResource resource)
         LOGE("ResourceManager instance not exist %{public}" PRId64, id);
         return ret;
     }
-    OHOS::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
+    Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
         .moduleName = std::string(resource.moduleName), .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -373,7 +373,7 @@ int32_t CJ_GetColorByResource(int64_t id, CResource resource, uint32_t &data)
         LOGE("ResourceManager instance not exist %{public}" PRId64, id);
         return ERR_INVALID_INSTANCE_CODE;
     }
-    OHOS::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
+    Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
         .moduleName = std::string(resource.moduleName), .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -403,7 +403,7 @@ int32_t CJ_GetBooleanByResource(int64_t id, CResource resource, bool &data)
         LOGE("ResourceManager instance not exist %{public}" PRId64, id);
         return ERR_INVALID_INSTANCE_CODE;
     }
-    OHOS::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
+    Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
         .moduleName = std::string(resource.moduleName), .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -450,7 +450,7 @@ int32_t CJ_GetNumberByResource(int64_t id, CResource resource, RetGetNumber &dat
         LOGE("ResourceManager instance not exist %{public}" PRId64, id);
         return ERR_INVALID_INSTANCE_CODE;
     }
-    OHOS::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
+    Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
         .moduleName = std::string(resource.moduleName), .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -484,7 +484,7 @@ int32_t CJ_GetNumberByName(int64_t id, const char* name, RetGetNumber &data)
     return state;
 }
 
-int32_t CJ_GetConfiguration(int64_t id, OHOS::Resource::Configuration &cfg)
+int32_t CJ_GetConfiguration(int64_t id, Keels::Resource::Configuration &cfg)
 {
     LOGI("CJ_GetConfiguration start");
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
@@ -496,7 +496,7 @@ int32_t CJ_GetConfiguration(int64_t id, OHOS::Resource::Configuration &cfg)
     return SUCCESS_CODE;
 }
 
-int32_t CJ_GetDeviceCapability(int64_t id, OHOS::Resource::DeviceCapability &deviceCapability)
+int32_t CJ_GetDeviceCapability(int64_t id, Keels::Resource::DeviceCapability &deviceCapability)
 {
     LOGI("CJ_GetDeviceCapability start");
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
@@ -555,7 +555,7 @@ RetDataCArrUI8 CJ_GetMediaContentByResource(int64_t id, CResource resource, uint
         LOGE("ResourceManager instance not exist %{public}" PRId64, id);
         return ret;
     }
-    OHOS::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
+    Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
         .moduleName = std::string(resource.moduleName), .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -601,7 +601,7 @@ RetDataCString CJ_GetMediaContentBase64ByResource(int64_t id, CResource resource
         LOGE("ResourceManager instance not exist %{public}" PRId64, id);
         return ret;
     }
-    OHOS::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
+    Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
         .moduleName = std::string(resource.moduleName), .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -662,7 +662,7 @@ RetDataI64 CJ_GetDrawableDescriptorByResource(int64_t id, CResource resource, ui
         LOGE("ResourceManager instance not exist %{public}" PRId64, id);
         return ret;
     }
-    OHOS::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
+    Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
         .moduleName = std::string(resource.moduleName), .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -672,7 +672,7 @@ RetDataI64 CJ_GetDrawableDescriptorByResource(int64_t id, CResource resource, ui
         return ret;
     }
     RState state;
-    auto drawableDescriptor = OHOS::Resource::GetDrawableDescriptorPtr(resId, resMgr, density, state);
+    auto drawableDescriptor = Keels::Resource::GetDrawableDescriptorPtr(resId, resMgr, density, state);
     ret.code = state;
     if (ret.code != SUCCESS) {
         LOGE("Failed to Create drawableDescriptor by %{public}" PRIu32, resId);

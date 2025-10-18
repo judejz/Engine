@@ -23,7 +23,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_utils.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void ImageModelImpl::SetAlt(const ImageSourceInfo& src)
 {
@@ -121,7 +121,7 @@ void ImageModelImpl::SetSvgAnimatorFinishEvent(std::function<void()>&& callback)
 void ImageModelImpl::Create(const ImageInfoConfig& imageInfoConfig, RefPtr<PixelMap>& pixmap)
 {
     RefPtr<ImageComponent> image =
-        AceType::MakeRefPtr<OHOS::Ace::ImageComponent>(imageInfoConfig.src ? *imageInfoConfig.src : "");
+        AceType::MakeRefPtr<Keels::Ace::ImageComponent>(imageInfoConfig.src ? *imageInfoConfig.src : "");
     image->SetBundleInfo(imageInfoConfig.bundleName, imageInfoConfig.moduleName);
     ViewStackProcessor::GetInstance()->ClaimElementId(image);
     image->SetUseSkiaSvg(false);
@@ -261,4 +261,4 @@ bool ImageModelImpl::GetIsAnimation()
     return false;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

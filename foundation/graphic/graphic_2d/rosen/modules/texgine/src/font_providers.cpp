@@ -17,7 +17,7 @@
 #include "texgine/font_providers.h"
 #include "texgine/system_font_provider.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::shared_ptr<FontProviders> FontProviders::Create() noexcept(true)
@@ -83,4 +83,4 @@ std::shared_ptr<FontCollection> FontProviders::GenerateFontCollection(const std:
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

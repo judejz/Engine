@@ -50,7 +50,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/components/theme/shadow_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float PAN_MAX_VELOCITY = 2000.0f;
 constexpr Dimension MIN_SELECT_MENU_WIDTH = 64.0_vp;
@@ -1765,4 +1765,4 @@ bool MenuPattern::IsMenuScrollable() const
     return false;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -25,7 +25,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT PreviewMockModel {
 public:
     static PreviewMockModel* GetInstance();
@@ -37,6 +37,6 @@ private:
     static std::unique_ptr<PreviewMockModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PREVIEW_MOCK_PREVIEW_MOCK_MODEL_H

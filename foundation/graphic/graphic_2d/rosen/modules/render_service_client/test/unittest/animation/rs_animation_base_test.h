@@ -23,7 +23,7 @@
 #include "ui/rs_root_node.h"
 #include "wm/window.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSAnimationBaseTest : public testing::Test {
@@ -47,5 +47,5 @@ protected:
     void NotifyStartAnimation();
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // ROSEN_MODULES_RENDER_SERVICE_CLIENT_TEST_UNITTEST_ANIMATION_RS_ANIMATION_BASE_TEST_H

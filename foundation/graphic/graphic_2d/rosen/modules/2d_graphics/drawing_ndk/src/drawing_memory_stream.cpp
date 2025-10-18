@@ -22,7 +22,7 @@
 
 #include "utils/memory_stream.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 

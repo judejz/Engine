@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/shape/line_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<LineModel> LineModel::instance_ = nullptr;
 std::mutex LineModel::mutex_;
@@ -47,9 +47,9 @@ LineModel* LineModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void LineModelNG::Create()
 {
@@ -81,5 +81,5 @@ void LineModelNG::EndPoint(FrameNode* frameNode, const ShapePoint& value)
     ACE_UPDATE_NODE_PAINT_PROPERTY(LinePaintProperty, EndPoint, value, frameNode);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_LINE_MODEL_NG_CPP

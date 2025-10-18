@@ -25,7 +25,7 @@
 #include "include/utils/SkParsePath.h"
 #include "render_service_client/core/ui/rs_node.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 
@@ -774,4 +774,4 @@ RSMatrix RosenSvgPainter::ToDrawingMatrix(const Matrix4& matrix4)
 }
 #endif
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -19,7 +19,7 @@
 #include <vector>
 #include <unordered_map>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 template<typename K, typename V>
 class KVMap {
@@ -107,5 +107,5 @@ void PrintErrorno(int err);
 int WaitingToDo(int max, const std::string& path, std::function<int(const std::string &path)> func);
 std::wstring StringToWstring(const std::string& input);
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif // LOG_UTILS_H

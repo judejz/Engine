@@ -38,7 +38,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string CHILD_NODE = "ChildNode";
 } // namespace
@@ -846,4 +846,4 @@ HWTEST_F(NodeContainerTestNg, PaintWrapperTest006, TestSize.Level1)
         AceType::DynamicCast<OverlayModifier>(imageMethod->GetOverlayModifier(AceType::RawPtr(paintWrapper)));
     EXPECT_EQ(overlayModifier->extensionHandler_, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

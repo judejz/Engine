@@ -41,7 +41,7 @@ using namespace testing;
 using namespace testing::ext;
 using CheckboxBuilderFunc = std::optional<std::function<void()>>;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string NAME = "checkbox";
 const std::string GROUP_NAME = "checkboxGroup";
@@ -1619,4 +1619,4 @@ HWTEST_F(CheckBoxPatternTestNG, CheckBoxPatternTest045, TestSize.Level1)
     eventHub->getInnerFocusRectFunc_(paintRect);
     EXPECT_EQ(paintRect.GetRect().ToString(), "RectT (-105.00, -105.00) - [400.00 x 400.00]");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

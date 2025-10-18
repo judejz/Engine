@@ -32,7 +32,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 thread_local int64_t currentAccessibilityId_ = 0;
 
@@ -194,7 +194,7 @@ void UINode::TraversingCheck(RefPtr<UINode> node, bool withAbort)
             LOGF("Try to remove all the children of node [%{public}s][%{public}d] when its children is traversing",
                 GetTag().c_str(), GetId());
         }
-        OHOS::Ace::LogBacktrace();
+        Keels::Ace::LogBacktrace();
 
         if (withAbort) {
             abort();
@@ -1657,4 +1657,4 @@ void UINode::NotifyChange(int32_t changeIdx, int32_t count, int64_t id, Notifica
         parent->NotifyChange(updateFrom, count, accessibilityId, notificationType);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/text/text_base.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension RESERVE_BOTTOM_HEIGHT = 24.0_vp;
 } // namespace
@@ -399,4 +399,4 @@ TextFieldManagerNG::~TextFieldManagerNG()
 {
     textFieldInfoMap_.clear();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

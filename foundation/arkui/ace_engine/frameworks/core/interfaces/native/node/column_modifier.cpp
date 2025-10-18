@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/linear_layout/column_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr FlexAlign DEFAULT_JUSTIFY_CONTENT = FlexAlign::FLEX_START;
 const int32_t ERROR_INT_CODE = -1;
 
@@ -79,7 +79,7 @@ void SetColumnSpace(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    const auto space = CalcDimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    const auto space = CalcDimension(value, static_cast<Keels::Ace::DimensionUnit>(unit));
     ColumnModelNG::SetSpace(frameNode, space);
 }
 
@@ -138,4 +138,4 @@ const CJUIColumnModifier* GetCJUIColumnModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

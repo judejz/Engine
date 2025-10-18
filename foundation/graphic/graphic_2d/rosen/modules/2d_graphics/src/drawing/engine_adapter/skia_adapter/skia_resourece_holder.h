@@ -20,7 +20,7 @@
 #include "impl_interface/resource_holder_impl.h"
 #include "skia_image.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaResourceHolder : public ResourceHolderImpl {
@@ -67,5 +67,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // SKIA_RESOURCE_HOLDER_H

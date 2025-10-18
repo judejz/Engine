@@ -37,7 +37,7 @@
 // Integrate it into class declaration to support 'DynamicCast'.
 #define DECLARE_ACE_TYPE(...) DECLARE_RELATIONSHIP_OF_CLASSES(__VA_ARGS__)
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Inherit 'AceType' to manager pointers using 'RefPtr', 'WeakPtr' and 'AceType::DynamicCast'.
 class AceType : public virtual TypeInfoBase, public virtual Referenced {
@@ -129,6 +129,6 @@ protected:
     AceType() = default;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_MEMORY_ACE_TYPE_H

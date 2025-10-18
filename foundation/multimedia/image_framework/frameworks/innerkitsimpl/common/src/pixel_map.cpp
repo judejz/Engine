@@ -79,7 +79,7 @@ extern "C" {
 #undef LOG_TAG
 #define LOG_TAG "PixelMap"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 constexpr int32_t MAX_DIMENSION = INT32_MAX >> 2;
@@ -817,7 +817,7 @@ static void SetDstPixelMapInfo(
         dstPixelMap.SetPixelsAddr(dstPixels, nullptr, dstPixelsSize, AllocatorType::HEAP_ALLOC, nullptr);
     }
 #ifdef IMAGE_COLORSPACE_FLAG
-    OHOS::ColorManager::ColorSpace colorspace = source.InnerGetGrColorSpace();
+    Keels::ColorManager::ColorSpace colorspace = source.InnerGetGrColorSpace();
     dstPixelMap.InnerSetColorSpace(colorspace);
 #endif
 }
@@ -1335,7 +1335,7 @@ bool PixelMap::IsHdr()
         return false;
     }
 #ifdef IMAGE_COLORSPACE_FLAG
-    OHOS::ColorManager::ColorSpace colorSpace = InnerGetGrColorSpace();
+    Keels::ColorManager::ColorSpace colorSpace = InnerGetGrColorSpace();
     if (colorSpace.GetColorSpaceName() != ColorManager::BT2020_HLG &&
         colorSpace.GetColorSpaceName() != ColorManager::BT2020_PQ &&
         colorSpace.GetColorSpaceName() != ColorManager::BT2020_HLG_LIMIT &&
@@ -2341,8 +2341,8 @@ bool PixelMap::ReadPropertiesFromParcel(
 
     int32_t csm = parcel.ReadInt32();
     if (csm != ERR_MEDIA_INVALID_VALUE) {
-        OHOS::ColorManager::ColorSpaceName colorSpaceName = static_cast<OHOS::ColorManager::ColorSpaceName>(csm);
-        OHOS::ColorManager::ColorSpace grColorSpace = OHOS::ColorManager::ColorSpace(colorSpaceName);
+        Keels::ColorManager::ColorSpaceName colorSpaceName = static_cast<Keels::ColorManager::ColorSpaceName>(csm);
+        Keels::ColorManager::ColorSpace grColorSpace = Keels::ColorManager::ColorSpace(colorSpaceName);
         InnerSetColorSpace(grColorSpace);
     }
 
@@ -3559,39 +3559,39 @@ uint32_t PixelMap::ToSdr(PixelFormat format, bool toSRGB)
     imageInfo.pixelFormat = outFormat;
     SetImageInfo(imageInfo, true);
 #ifdef IMAGE_COLORSPACE_FLAG
-    InnerSetColorSpace(OHOS::ColorManager::ColorSpace(toSRGB ? ColorManager::SRGB : ColorManager::DISPLAY_P3));
+    InnerSetColorSpace(Keels::ColorManager::ColorSpace(toSRGB ? ColorManager::SRGB : ColorManager::DISPLAY_P3));
 #endif
     return SUCCESS;
 #endif
 }
 
 #ifdef IMAGE_COLORSPACE_FLAG
-void PixelMap::InnerSetColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace, bool direct)
+void PixelMap::InnerSetColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace, bool direct)
 {
     if (direct) {
-        grColorSpace_ = std::make_shared<OHOS::ColorManager::ColorSpace>(grColorSpace);
+        grColorSpace_ = std::make_shared<Keels::ColorManager::ColorSpace>(grColorSpace);
     } else {
-        grColorSpace_ = std::make_shared<OHOS::ColorManager::ColorSpace>(
+        grColorSpace_ = std::make_shared<Keels::ColorManager::ColorSpace>(
             grColorSpace.ToSkColorSpace(), grColorSpace.GetColorSpaceName());
     }
 }
 
-OHOS::ColorManager::ColorSpace PixelMap::InnerGetGrColorSpace()
+Keels::ColorManager::ColorSpace PixelMap::InnerGetGrColorSpace()
 {
     if (grColorSpace_ == nullptr) {
-        grColorSpace_ = std::make_shared<OHOS::ColorManager::ColorSpace>(OHOS::ColorManager::ColorSpaceName::SRGB);
+        grColorSpace_ = std::make_shared<Keels::ColorManager::ColorSpace>(Keels::ColorManager::ColorSpaceName::SRGB);
     }
     return *grColorSpace_;
 }
 
-static bool isSameColorSpace(const OHOS::ColorManager::ColorSpace& src, const OHOS::ColorManager::ColorSpace& dst)
+static bool isSameColorSpace(const Keels::ColorManager::ColorSpace& src, const Keels::ColorManager::ColorSpace& dst)
 {
     auto skSrc = src.ToSkColorSpace();
     auto skDst = dst.ToSkColorSpace();
     return SkColorSpace::Equals(skSrc.get(), skDst.get());
 }
 
-uint32_t PixelMap::ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace)
+uint32_t PixelMap::ApplyColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace)
 {
     auto grName = grColorSpace.GetColorSpaceName();
     if (grColorSpace_ != nullptr && isSameColorSpace(*grColorSpace_, grColorSpace)) {
@@ -3633,7 +3633,7 @@ uint32_t PixelMap::ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColor
     }
     // Restore target infomation into pixelmap
     ToImageInfo(imageInfo, dst.info);
-    grColorSpace_ = std::make_shared<OHOS::ColorManager::ColorSpace>(dst.info.refColorSpace(), grName);
+    grColorSpace_ = std::make_shared<Keels::ColorManager::ColorSpace>(dst.info.refColorSpace(), grName);
     SetPixelsAddr(m->data.data, m->extend.data, m->data.size, m->GetType(), nullptr);
     SetImageInfo(imageInfo, true);
     return SUCCESS;
@@ -3641,4 +3641,4 @@ uint32_t PixelMap::ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColor
 #endif
 // LCOV_EXCL_STOP
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

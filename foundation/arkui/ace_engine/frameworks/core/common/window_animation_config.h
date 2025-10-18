@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_WINDOW_ANIMATION_CONFIG_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_WINDOW_ANIMATION_CONFIG_H
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class WindowSizeChangeReason : uint32_t {
     UNDEFINED = 0,
     MAXIMIZE,
@@ -35,6 +35,6 @@ enum class WindowSizeChangeReason : uint32_t {
     FULL_TO_FLOATING,
     FLOATING_TO_FULL,
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_WINDOW_ANIMATION_CONFIG_H

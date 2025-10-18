@@ -15,7 +15,7 @@
 
 #include "buffer_queue_consumer.h"
 
-namespace OHOS {
+namespace Keels {
 BufferQueueConsumer::BufferQueueConsumer(sptr<BufferQueue>& bufferQueue)
 {
     bufferQueue_ = bufferQueue;
@@ -274,4 +274,4 @@ GSError BufferQueueConsumer::IsSurfaceBufferInCache(uint32_t seqNum, bool& isInC
     }
     return bufferQueue_->IsSurfaceBufferInCache(seqNum, isInCache);
 }
-} // namespace OHOS
+} // namespace Keels

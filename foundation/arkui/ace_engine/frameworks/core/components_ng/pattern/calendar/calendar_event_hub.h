@@ -22,7 +22,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using DialogEvent = std::function<void(const std::string&)>;
 using DialogCancelEvent = std::function<void()>;
@@ -98,6 +98,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(CalendarEventHub);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CALENDAR_CALENDAR_EVENT_HUB_H

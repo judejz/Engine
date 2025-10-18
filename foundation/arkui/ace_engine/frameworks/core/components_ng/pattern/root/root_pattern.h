@@ -26,7 +26,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // RootPattern is the base class for root render node.
 class ACE_EXPORT RootPattern : public Pattern {
     DECLARE_ACE_TYPE(RootPattern, Pattern);
@@ -115,6 +115,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(RootPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_ROOT_ROOT_PATTERN_H

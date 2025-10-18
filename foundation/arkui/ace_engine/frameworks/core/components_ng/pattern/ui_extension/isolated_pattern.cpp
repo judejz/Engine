@@ -28,7 +28,7 @@
 #include "session/host/include/session.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr char RESOURCE_PATH[] = "resourcePath";
 constexpr char ABC_PATH[] = "abcPath";
@@ -85,7 +85,7 @@ void IsolatedPattern::InitializeDynamicComponent(
     InitializeRender(runtime);
 }
 
-void IsolatedPattern::InitializeIsolatedComponent(const RefPtr<OHOS::Ace::WantWrap>& wantWrap, void* runtime)
+void IsolatedPattern::InitializeIsolatedComponent(const RefPtr<Keels::Ace::WantWrap>& wantWrap, void* runtime)
 {
     auto want = AceType::DynamicCast<WantWrapOhos>(wantWrap)->GetWant();
     auto resourcePath = want.GetStringParam(RESOURCE_PATH);
@@ -281,4 +281,4 @@ void IsolatedPattern::DumpInfo()
         std::string("limitedWorkerInitTime: ").append(std::to_string(rendererDumpInfo.limitedWorkerInitTime)));
     DumpLog::GetInstance().AddDesc(std::string("loadAbcTime: ").append(std::to_string(rendererDumpInfo.loadAbcTime)));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

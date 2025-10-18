@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr int64_t PLATFORM_VIEW_INVALID_ID = -1;
 
@@ -85,6 +85,6 @@ protected:
     ErrorCallback onError_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // PLUGINS_COMPONENT_PLATFORMVIEW_RESOURCE_PLATFORM_VIEW_RESOURCE_H

@@ -22,7 +22,7 @@
 #include "image/trace_memory_dump.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 inline const char* RESOURCE_CATEGORY = "Image";
@@ -74,6 +74,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

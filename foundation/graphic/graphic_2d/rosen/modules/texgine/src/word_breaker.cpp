@@ -18,7 +18,7 @@
 #include "texgine_exception.h"
 #include "texgine/utils/exlog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define LIMIT_DATA 10000
@@ -87,4 +87,4 @@ std::vector<Boundary> WordBreaker::GetBoundary(const std::vector<uint16_t>& u16s
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -15,7 +15,7 @@
 
 #include "frame_trace_adapter_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void FrameTraceAdapterFakeImpl::QuickExecute(std::function<void()>&& func)
 {
     return;
@@ -41,4 +41,4 @@ bool FrameTraceAdapterFakeImpl::IsEnabled()
 {
     return false;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

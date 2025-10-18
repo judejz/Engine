@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_DEVICE_TYPE_H
 #define FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_DEVICE_TYPE_H
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class DeviceType {
     PHONE,
@@ -29,6 +29,6 @@ enum class DeviceType {
     UNKNOWN,
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_DEVICE_TYPE_H

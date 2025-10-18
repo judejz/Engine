@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSPropertyDrawableForegroundTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -479,4 +479,4 @@ HWTEST_F(RSPropertyDrawableForegroundTest, DrawBorderTest001, TestSize.Level1)
     border->dashGap_.clear();
     borderDrawable->DrawBorder(properties, canvas, border, true);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

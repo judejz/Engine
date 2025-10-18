@@ -29,7 +29,7 @@
 #include "brightness_filter.h"
 #include "filter_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class Builder {
 public:
@@ -46,5 +46,5 @@ private:
     std::shared_ptr<FilterFactory> filterFactory = std::make_shared<FilterFactory>();
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // BUILDER_H

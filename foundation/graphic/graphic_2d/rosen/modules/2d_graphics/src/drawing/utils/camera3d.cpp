@@ -17,7 +17,7 @@
 
 #include "engine_adapter/impl_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Camera3D::Camera3D() noexcept : impl_(ImplFactory::CreateCameraImpl()) {}
@@ -79,4 +79,4 @@ void Camera3D::ApplyToMatrix(Matrix& m)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -17,7 +17,7 @@
 #include "base/log/log_wrapper.h"
 #include "base/subwindow/subwindow_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 static RefPtr<Subwindow> g_currentWindow;
 } // namespace
@@ -74,4 +74,4 @@ const RefPtr<Subwindow> SubwindowManager::GetSubwindow(int32_t instanceId)
 void SubwindowManager::ResizeWindowForFoldStatus(int32_t parentContainerId) {}
 
 void SubwindowManager::MarkDirtyDialogSafeArea() {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -18,7 +18,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class VSyncControllerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -129,4 +129,4 @@ HWTEST_F(VSyncControllerTest, SetPhaseOffset002, Function | MediumTest | Level2)
 {
     ASSERT_EQ(VSyncControllerTest::vsyncController_->SetPhaseOffset(2), VSYNC_ERROR_INVALID_OPERATING);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

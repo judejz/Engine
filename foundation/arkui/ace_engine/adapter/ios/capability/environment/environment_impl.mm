@@ -17,7 +17,7 @@
 
 #import <UIKit/UIKit.h>
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 EnvironmentImpl::EnvironmentImpl(const RefPtr<TaskExecutor>& taskExecutor) : Environment(taskExecutor) {}
 
@@ -37,4 +37,4 @@ std::string EnvironmentImpl::GetAccessibilityEnabled()
     return result;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

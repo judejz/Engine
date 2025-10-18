@@ -22,7 +22,7 @@
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSRenderDisplaySync : public std::enable_shared_from_this<RSRenderDisplaySync> {
 public:
@@ -54,6 +54,6 @@ private:
     std::weak_ptr<RSRenderAnimation> renderAnimation_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_PIPELINE_RS_RENDER_DISPLAY_SYNC_H

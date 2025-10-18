@@ -15,7 +15,7 @@
 
 #include "core/components/dialog/dialog_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void DialogTheme::Builder::ParsePattern(
     const RefPtr<ThemeConstants>& themeConstants, const RefPtr<DialogTheme>& theme) const
 {
@@ -199,4 +199,4 @@ void DialogTheme::Builder::ParseNewPattern(
     theme->columnMeasureType_ = static_cast<NG::MeasureType>(
         dialogPattern->GetAttr<int>("dialog_column_measure_type", DEFAULT_DIALOG_COLUMN_MEASURE_TYPE));
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

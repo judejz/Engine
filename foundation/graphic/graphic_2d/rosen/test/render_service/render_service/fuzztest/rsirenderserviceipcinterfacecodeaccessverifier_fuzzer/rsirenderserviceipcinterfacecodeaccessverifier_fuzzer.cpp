@@ -22,7 +22,7 @@
 #include "platform/ohos/rs_irender_service_ipc_interface_code_access_verifier.h"
 #include "platform/ohos/rs_irender_service_ipc_interface_code.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* DATA = nullptr;
@@ -73,12 +73,12 @@ bool RSIRenderServiceInterfaceCodeAccessVerifierFuzztest(const uint8_t* data, si
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::RSIRenderServiceInterfaceCodeAccessVerifierFuzztest(data, size);
+    Keels::Rosen::RSIRenderServiceInterfaceCodeAccessVerifierFuzztest(data, size);
     return 0;
 }

@@ -17,7 +17,7 @@
 
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void StagePattern::OnAttachToFrameNode()
 {
     auto host = GetHost();
@@ -31,4 +31,4 @@ void StagePattern::OnAttachToFrameNode()
     CHECK_NULL_VOID(pipeline);
     host->GetRenderContext()->UpdateBackgroundColor(pipeline->GetAppBgColor());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -19,7 +19,7 @@
 #include "hardware/imagecodec/grid_info.h"
 #include "image_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 struct HevcSoftDecodeParam {
     GridInfo gridInfo {};
@@ -30,6 +30,6 @@ struct HevcSoftDecodeParam {
     void* hwBuffer = nullptr;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEVC_SW_DECODE_PARAM_H

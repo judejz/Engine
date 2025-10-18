@@ -15,7 +15,7 @@
 
 #include <effect/filter.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Filter::Filter() noexcept
@@ -98,4 +98,4 @@ bool operator!=(const Filter& f1, const Filter& f2)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

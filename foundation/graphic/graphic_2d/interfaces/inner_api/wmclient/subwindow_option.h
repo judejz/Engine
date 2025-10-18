@@ -21,7 +21,7 @@
 
 #include "window_manager_type.h"
 
-namespace OHOS {
+namespace Keels {
 class SubwindowOption : public RefBase {
 public:
     static sptr<SubwindowOption> Get();
@@ -40,6 +40,6 @@ public:
     virtual uint32_t GetHeight() const = 0;
     virtual sptr<Surface> GetConsumerSurface() const = 0;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WMCLIENT_SUBWINDOW_OPTION_H

@@ -18,9 +18,9 @@
 
 #include "v1_0/buffer_handle_meta_key_type.h"
 
-using namespace OHOS::HDI::Display::Graphic::Common::V1_0;
+using namespace Keels::HDI::Display::Graphic::Common::V1_0;
 
-namespace OHOS {
+namespace Keels {
 GSError MetadataHelper::ConvertColorSpaceTypeToInfo(
     const CM_ColorSpaceType& colorSpaceType, CM_ColorSpaceInfo& colorSpaceInfo)
 {
@@ -194,4 +194,4 @@ GSError MetadataHelper::GetHDRStaticMetadata(const sptr<SurfaceBuffer>& buffer, 
 
     return buffer->GetMetadata(ATTRKEY_HDR_STATIC_METADATA, hdrStaticMetadata);
 }
-} // namespace OHOS
+} // namespace Keels

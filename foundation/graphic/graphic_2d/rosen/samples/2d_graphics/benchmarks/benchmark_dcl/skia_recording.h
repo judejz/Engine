@@ -27,7 +27,7 @@
 #include "src/utils/SkMultiPictureDocument.h"
 #include "tools/SkSharingProc.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SkiaRecording {
 public:
@@ -59,6 +59,6 @@ private:
     std::unique_ptr<SkNWayCanvas> nwayCanvas_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

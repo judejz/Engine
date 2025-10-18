@@ -15,7 +15,7 @@
 
 #include "message_option.h"
 
-namespace OHOS {
+namespace Keels {
 MessageOption::MessageOption(int flags, int waitTime) {}
 
 void MessageOption::SetFlags(int flags) {}
@@ -31,4 +31,4 @@ int MessageOption::GetWaitTime() const
 {
     return -1;
 }
-} // namespace OHOS
+} // namespace Keels

@@ -18,7 +18,7 @@
 
 #include "box/heif_box.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifIspeBox : public HeifFullBox {
 public:
@@ -78,6 +78,6 @@ private:
     std::vector<uint8_t> bitNums_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_ITEM_PROPERTY_BASIC_BOX_H

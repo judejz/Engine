@@ -25,7 +25,7 @@
 #include "core/components_ng/svg/svg_dom.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t ASTC_FRAME_COUNT = 1;
 
 SkiaImageData::SkiaImageData(const void* data, size_t length)
@@ -121,4 +121,4 @@ std::string SkiaImageData::ToString() const
 {
     return "SkiaImageData Size" + std::to_string(skData_->size()) + "(B)";
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

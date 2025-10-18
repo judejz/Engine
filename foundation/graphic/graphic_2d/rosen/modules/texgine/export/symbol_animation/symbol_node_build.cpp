@@ -15,7 +15,7 @@
 #include "symbol_node_build.h"
 #include "include/pathops/SkPathOps.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 static void MergePath(RSPath& multPath, const std::vector<RSGroupInfo>& groupInfos, std::vector<RSPath>& pathLayers)
@@ -120,4 +120,4 @@ bool SymbolNodeBuild::DecomposeSymbolAndDraw()
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

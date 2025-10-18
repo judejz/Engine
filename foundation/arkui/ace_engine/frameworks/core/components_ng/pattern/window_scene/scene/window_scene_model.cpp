@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/window_scene/scene/window_scene.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void WindowSceneModel::Create(int32_t persistentId)
 {
     auto sceneSession = Rosen::SceneSessionManager::GetInstance().GetSceneSession(persistentId);
@@ -58,4 +58,4 @@ void WindowSceneModel::Create(int32_t persistentId)
         windowNode->SetHitTestMode(HitTestMode::HTMBLOCK);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

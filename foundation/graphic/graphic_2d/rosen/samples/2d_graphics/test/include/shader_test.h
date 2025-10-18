@@ -24,7 +24,7 @@
 #include "utils/log.h"
 #include "utils/rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class ShaderTest {
@@ -45,5 +45,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // SHADER_TEST_H

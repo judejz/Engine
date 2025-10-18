@@ -30,7 +30,7 @@
 #include "typography_types.h"
 #include "symbol_animation_config.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class TextRectWidthStyle {
     TIGHT,
@@ -153,7 +153,7 @@ public:
     virtual bool GetLineInfo(int lineNumber, bool oneLine, bool includeWhitespace, LineMetrics* lineMetrics) = 0;
     virtual std::vector<LineMetrics> GetLineMetrics() = 0;
     virtual bool GetLineMetricsAt(int lineNumber, LineMetrics* lineMetrics) = 0;
-    virtual Drawing::FontMetrics GetFontMetrics(const OHOS::Rosen::TextStyle& textStyle) = 0;
+    virtual Drawing::FontMetrics GetFontMetrics(const Keels::Rosen::TextStyle& textStyle) = 0;
     virtual bool GetLineFontMetrics(
         const size_t lineNumber, size_t& charNumber, std::vector<Drawing::FontMetrics>& fontMetrics) = 0;
     virtual std::vector<std::unique_ptr<TextLineBase>> GetTextLines() const = 0;
@@ -162,6 +162,6 @@ public:
     virtual double GetLongestLineWithIndent() const = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_EXPORT_ROSEN_TEXT_TYPOGRAPHY_H

@@ -24,31 +24,31 @@
 
 #include "pixel_map.h"
 
-namespace OHOS::AppExecFwk {
+namespace Keels::AppExecFwk {
 class DataAbilityHelper;
 class Context;
-} // namespace OHOS::AppExecFwk
+} // namespace Keels::AppExecFwk
 
-namespace OHOS::AbilityRuntime {
+namespace Keels::AbilityRuntime {
 class Context;
 }
 
-namespace OHOS::DataShare {
+namespace Keels::DataShare {
 class DataShareHelper;
 }
 
-namespace OHOS {
+namespace Keels {
 class Uri;
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT DataAbilityHelperStandard : public DataAbilityHelper {
     DECLARE_ACE_TYPE(DataAbilityHelperStandard, DataAbilityHelper)
 
 public:
-    DataAbilityHelperStandard(const std::shared_ptr<OHOS::AppExecFwk::Context>& context,
-        const std::shared_ptr<OHOS::AbilityRuntime::Context>& runtimeContext, bool useStageModel);
+    DataAbilityHelperStandard(const std::shared_ptr<Keels::AppExecFwk::Context>& context,
+        const std::shared_ptr<Keels::AbilityRuntime::Context>& runtimeContext, bool useStageModel);
     ~DataAbilityHelperStandard() override = default;
 
     int32_t OpenFile(const std::string& uriStr, const std::string& mode) override;
@@ -63,13 +63,13 @@ private:
     bool useStageModel_ = false;
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper_;
     std::shared_ptr<AppExecFwk::DataAbilityHelper> dataAbilityHelper_;
-    std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext_;
-    std::weak_ptr<OHOS::AppExecFwk::Context> context_;
+    std::weak_ptr<Keels::AbilityRuntime::Context> runtimeContext_;
+    std::weak_ptr<Keels::AppExecFwk::Context> context_;
 #ifdef MEDIA_LIBRARY_EXISTS
-    OHOS::Media::MediaLibraryManager mgr_;
+    Keels::Media::MediaLibraryManager mgr_;
 #endif
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CPP_DATA_ABILITY_HELPER_STANDARD_H

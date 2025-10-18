@@ -30,7 +30,7 @@
 #include "effect/runtime_shader_builder.h"
 #include "image/image.h"
 
-namespace OHOS {
+namespace Keels {
 namespace GraphicsEffectEngine {
 
 using namespace Rosen;
@@ -53,6 +53,6 @@ private:
 };
 
 } // namespace GraphicsEffectEngine
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GRAPHICS_EFFECT_GE_RENDER_H

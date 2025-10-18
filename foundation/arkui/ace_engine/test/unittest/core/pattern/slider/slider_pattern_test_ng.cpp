@@ -51,7 +51,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr float VALUE = 50.0f;
@@ -1161,4 +1161,4 @@ HWTEST_F(SliderPatternTestNg, SliderPatternTest021, TestSize.Level1)
     EXPECT_EQ(sliderPattern->mouseEvent_, nullptr);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

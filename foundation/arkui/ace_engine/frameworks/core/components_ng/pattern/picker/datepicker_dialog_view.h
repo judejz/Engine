@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/time_picker/timepicker_row_pattern.h"
 #include "core/components_ng/pattern/picker/date_time_animation_controller.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class DateTimeAnimationController;
 class ACE_EXPORT DatePickerDialogView {
 public:
@@ -167,6 +167,6 @@ private:
     static Dimension normalTextStyleFont_;
     static Dimension disappearTextStyleFont_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATE_PICKER_DATE_PICKER_DIALOG_VIEW_H

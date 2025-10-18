@@ -22,7 +22,7 @@
 #include "get_object.h"
 #include "utils/scalar.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void ScalarFuzzTest000(const uint8_t* data, size_t size)
@@ -42,13 +42,13 @@ void ScalarFuzzTest000(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::ScalarFuzzTest000(data, size);
+    Keels::Rosen::Drawing::ScalarFuzzTest000(data, size);
 
     return 0;
 }

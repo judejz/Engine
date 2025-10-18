@@ -18,7 +18,7 @@
 
 #include "errors.h"
 
-namespace OHOS {
+namespace Keels {
 enum {
     APPEXECFWK_MODULE_BUNDLEMGR = 0x02,
 };
@@ -262,6 +262,6 @@ enum {
     ERR_ZLIB_DEST_FILE_DISABLED,
     ERR_ZLIB_SERVICE_DISABLED,
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_APPEXECFWK_INTERFACES_INNERKITS_APPEXECFWK_BASE_INCLUDE_APPEXECFWK_ERRORS_H

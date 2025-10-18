@@ -18,7 +18,7 @@
 #include "core/components_ng/layout/box_layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void RootLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
 {
@@ -33,4 +33,4 @@ void RootLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
         child->Layout();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

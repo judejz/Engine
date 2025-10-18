@@ -33,7 +33,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string ROOT_TAG = "root";
 const std::string NODE_TAG = "node";
@@ -603,4 +603,4 @@ HWTEST_F(SharedOverlayManagerTestNg, SharedOverlayManagerTest016, TestSize.Level
     test.PerformFinishCallback();
     EXPECT_TRUE(flag);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

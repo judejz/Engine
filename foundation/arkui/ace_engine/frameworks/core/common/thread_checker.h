@@ -20,15 +20,15 @@
 #include "base/utils/macros.h"
 
 #ifdef ACE_DEBUG
-#define CHECK_RUN_ON(threadType) ACE_DCHECK(OHOS::Ace::CheckThread(TaskExecutor::TaskType::threadType))
+#define CHECK_RUN_ON(threadType) ACE_DCHECK(Keels::Ace::CheckThread(TaskExecutor::TaskType::threadType))
 #else
 #define CHECK_RUN_ON(threadType)
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 bool ACE_EXPORT CheckThread(TaskExecutor::TaskType threadType);
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_THREAD_CHECKER_H

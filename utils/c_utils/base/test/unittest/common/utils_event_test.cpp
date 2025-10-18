@@ -36,9 +36,9 @@
 #include "io_event_reactor.h"
 
 using namespace testing::ext;
-using namespace OHOS::Utils;
+using namespace Keels::Utils;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 class UtilsEventTest : public testing::Test {
@@ -541,7 +541,7 @@ HWTEST_F(UtilsEventTest, testEvent006, TestSize.Level0)
     loopThread.join();
 }
 
-// Try to substitue underlying implementation of OHOS::UTILS::TIMER
+// Try to substitue underlying implementation of Keels::UTILS::TIMER
 class TimerEventHandler {
 public:
     using TimerEventCallback = std::function<void(TimerEventHandler*)>;
@@ -1173,4 +1173,4 @@ HWTEST_F(UtilsEventTest, testNewTimer008, TestSize.Level0)
 
 
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

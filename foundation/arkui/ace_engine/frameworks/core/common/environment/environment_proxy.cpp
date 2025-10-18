@@ -18,7 +18,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 EnvironmentProxy* EnvironmentProxy::inst_ = nullptr;
 
@@ -46,4 +46,4 @@ RefPtr<Environment> EnvironmentProxy::GetEnvironment(const RefPtr<TaskExecutor>&
     return delegate_->GetEnvironment(taskExecutor);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -22,7 +22,7 @@
 #include "core/components/theme/theme.h"
 #include "core/components/theme/theme_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /**
  * AppTheme defines color and styles of whole app. AppTheme should be built
@@ -152,6 +152,6 @@ private:
     Dimension focusOutPaddingVp_ = 2.0_vp; // General distance between focus border and component border
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_APP_THEME_H

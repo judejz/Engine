@@ -19,9 +19,9 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/linear_split/linear_split_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT LinearSplitModelNG : public OHOS::Ace::LinearSplitModel {
+class ACE_EXPORT LinearSplitModelNG : public Keels::Ace::LinearSplitModel {
 public:
     void Create(SplitType splitType) override;
     void SetResizable(NG::SplitType splitType, bool resizable) override;
@@ -30,5 +30,5 @@ public:
     static void SetDivider(FrameNode* frameNode, NG::SplitType splitType, const NG::ItemDivider& divider);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LINEAR_SPLIT_LINEAR_SPLIT_MODEL_NG_H

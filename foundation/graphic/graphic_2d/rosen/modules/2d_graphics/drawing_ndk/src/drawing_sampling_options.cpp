@@ -17,7 +17,7 @@
 #include "utils/sampling_options.h"
 #include "drawing_canvas_utils.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 

@@ -17,11 +17,11 @@
 
 #include "adapter/ohos_keels/capability/font/font_platform_impl.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 RefPtr<FontPlatform> FontPlatformProxyImpl::GetFontPlatform() const
 {
     return AceType::MakeRefPtr<FontPlatformImpl>();
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

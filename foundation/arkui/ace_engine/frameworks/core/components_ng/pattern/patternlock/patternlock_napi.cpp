@@ -33,7 +33,7 @@ extern const char* _binary_arkui_patternlock_js_end;
 extern const char* _binary_arkui_patternlock_abc_end;
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 static constexpr const size_t MAX_ARG_NUM = 10;
 } // namespace
@@ -309,7 +309,7 @@ napi_value InitController(napi_env env, napi_value exports)
     NAPI_CALL(env, napi_set_named_property(env, exports, "PatternLockController", patternLockControllerClass));
     return exports;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 extern "C" __attribute__((visibility("default"))) void NAPI_arkui_patternlock_GetJSCode(const char** buf, int* bufLen)
 {
@@ -337,7 +337,7 @@ static napi_module_with_js modules = {
     .nm_filename = "arkui/libpatternlock.z.so/arkui_patternlock.js",
     .nm_version = 1,
     .nm_flags = 0,
-    .nm_register_func = OHOS::Ace::Init,
+    .nm_register_func = Keels::Ace::Init,
     .nm_modname = "arkui.patternlock",
     .nm_priv = ((void*)0),
     .nm_get_abc_code = NAPI_arkui_patternlock_GetABCCode,
@@ -348,7 +348,7 @@ static napi_module patternLockControllerModule = {
     .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
-    .nm_register_func = OHOS::Ace::InitController,
+    .nm_register_func = Keels::Ace::InitController,
     .nm_modname = "arkui.patternlockcontroller",
     .nm_priv = ((void*)0),
     .reserved = { 0 },

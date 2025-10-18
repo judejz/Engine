@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSEventMgrTest : public testing::Test {
 public:
@@ -290,4 +290,4 @@ HWTEST_F(RSEventMgrTest, EventReportTest, TestSize.Level1)
     EXPECT_FALSE(eventManager->eventStateList_.empty());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

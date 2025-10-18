@@ -30,7 +30,7 @@
 #undef LOG_TAG
 #define LOG_TAG "ScanLineFilter"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 ScanlineFilter::ScanlineFilter(const PixelFormat& srcPixelFormat) : srcBpp_(ImageUtils::GetPixelBytes(srcPixelFormat))
@@ -108,4 +108,4 @@ bool ScanlineFilter::ConvertPixels(void* destRowPixels, const uint8_t* startPixe
     return true;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 #include "base/geometry/size.h"
 #include "frameworks/base/utils/macros.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 template<typename T>
 class ACE_EXPORT LinearVector : public std::vector<T> {
 public:
@@ -73,6 +73,6 @@ public:
         return true;
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_LINEAR_VECTOR_H

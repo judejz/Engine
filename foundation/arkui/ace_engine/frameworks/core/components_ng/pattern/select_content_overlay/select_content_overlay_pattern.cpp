@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/select_overlay/select_overlay_pattern.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SelectContentOverlayPattern::UpdateMenuIsShow(bool menuIsShow, bool noAnimation)
 {
     if (info_->menuInfo.menuIsShow == menuIsShow) {
@@ -249,4 +249,4 @@ void SelectContentOverlayPattern::SetIsHandleLineShow(bool isShow)
         host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

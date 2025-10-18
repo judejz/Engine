@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace {
 constexpr uint32_t OLED_MIN_HZ = 0;
 constexpr uint32_t OLED_120_HZ = 120;
@@ -50,7 +50,7 @@ HWTEST_F(RSUIDisplaySoloistTest, InsertAndRemoveSoloistTest001, TestSize.Level1)
     RSDisplaySoloistManager& soloistManager = RSDisplaySoloistManager::GetInstance();
     EXPECT_FALSE(soloistManager.InitVsyncReceiver());
 
-    std::shared_ptr<SoloistId> soloistIdObj = OHOS::Rosen::SoloistId::Create();
+    std::shared_ptr<SoloistId> soloistIdObj = Keels::Rosen::SoloistId::Create();
     int32_t soloistId = soloistIdObj->GetId();
     size_t size = 0;
     EXPECT_EQ(size, soloistManager.GetIdToSoloistMap().size());
@@ -76,7 +76,7 @@ HWTEST_F(RSUIDisplaySoloistTest, InsertAndRemoveSoloistTest002, TestSize.Level1)
     RSDisplaySoloistManager& soloistManager = RSDisplaySoloistManager::GetInstance();
     EXPECT_FALSE(soloistManager.InitVsyncReceiver());
 
-    std::shared_ptr<SoloistId> soloistIdObj = OHOS::Rosen::SoloistId::Create();
+    std::shared_ptr<SoloistId> soloistIdObj = Keels::Rosen::SoloistId::Create();
     int32_t soloistId = soloistIdObj->GetId();
     soloistManager.InsertUseExclusiveThreadFlag(soloistId, false);
     size_t size = 1;
@@ -106,7 +106,7 @@ HWTEST_F(RSUIDisplaySoloistTest, SetFrameRateLinkerEnable001, TestSize.Level1)
     RSDisplaySoloistManager& soloistManager = RSDisplaySoloistManager::GetInstance();
     EXPECT_FALSE(soloistManager.InitVsyncReceiver());
 
-    std::shared_ptr<SoloistId> soloistIdObj = OHOS::Rosen::SoloistId::Create();
+    std::shared_ptr<SoloistId> soloistIdObj = Keels::Rosen::SoloistId::Create();
     int32_t soloistId = soloistIdObj->GetId();
     soloistManager.InsertUseExclusiveThreadFlag(soloistId, false);
     EXPECT_NE(0, soloistManager.GetIdToSoloistMap().size());
@@ -138,7 +138,7 @@ HWTEST_F(RSUIDisplaySoloistTest, SetFrameRateLinkerEnable002, TestSize.Level1)
     RSDisplaySoloistManager& soloistManager = RSDisplaySoloistManager::GetInstance();
     EXPECT_FALSE(soloistManager.InitVsyncReceiver());
 
-    std::shared_ptr<SoloistId> soloistIdObj = OHOS::Rosen::SoloistId::Create();
+    std::shared_ptr<SoloistId> soloistIdObj = Keels::Rosen::SoloistId::Create();
     int32_t soloistId = soloistIdObj->GetId();
     soloistManager.InsertUseExclusiveThreadFlag(soloistId, true);
 
@@ -180,7 +180,7 @@ HWTEST_F(RSUIDisplaySoloistTest, SetMainFrameRateLinkerEnable, TestSize.Level1)
     RSDisplaySoloistManager& soloistManager = RSDisplaySoloistManager::GetInstance();
     EXPECT_FALSE(soloistManager.InitVsyncReceiver());
 
-    std::shared_ptr<SoloistId> soloistIdObj = OHOS::Rosen::SoloistId::Create();
+    std::shared_ptr<SoloistId> soloistIdObj = Keels::Rosen::SoloistId::Create();
     int32_t soloistId = soloistIdObj->GetId();
     soloistManager.InsertUseExclusiveThreadFlag(soloistId, false);
 
@@ -188,7 +188,7 @@ HWTEST_F(RSUIDisplaySoloistTest, SetMainFrameRateLinkerEnable, TestSize.Level1)
     EXPECT_TRUE(frameRateRange1.IsValid());
     soloistManager.InsertFrameRateRange(soloistId, frameRateRange1);
 
-    std::shared_ptr<SoloistId> soloistIdObj2 = OHOS::Rosen::SoloistId::Create();
+    std::shared_ptr<SoloistId> soloistIdObj2 = Keels::Rosen::SoloistId::Create();
     int32_t soloistId2 = soloistIdObj2->GetId();
     soloistManager.InsertUseExclusiveThreadFlag(soloistId2, false);
 
@@ -211,4 +211,4 @@ HWTEST_F(RSUIDisplaySoloistTest, SetMainFrameRateLinkerEnable, TestSize.Level1)
     size_t size = 0;
     EXPECT_EQ(size, soloistManager.GetIdToSoloistMap().size());
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

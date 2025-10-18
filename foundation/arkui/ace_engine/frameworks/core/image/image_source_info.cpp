@@ -21,7 +21,7 @@
 #include "core/common/container.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr uint32_t FILE_SUFFIX_LEN = 4;
@@ -441,4 +441,4 @@ std::string ImageSourceInfo::GetKey() const
     return cacheKey_;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

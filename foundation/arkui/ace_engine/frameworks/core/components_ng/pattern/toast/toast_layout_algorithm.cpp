@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/text/text_layout_algorithm.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void UpdateToastAlign(int32_t& alignment)
 {
     bool isRtl = AceApplicationInfo::GetInstance().IsRightToLeft();
@@ -110,4 +110,4 @@ void ToastLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     text->Measure(layoutConstraint);
     PerformMeasureSelf(layoutWrapper);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

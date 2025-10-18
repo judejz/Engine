@@ -21,7 +21,7 @@
 #include <vector>
 #include "heif_error.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifInputStream {
 public:
@@ -169,6 +169,6 @@ private:
     size_t position_ = 0;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_STREAM_H

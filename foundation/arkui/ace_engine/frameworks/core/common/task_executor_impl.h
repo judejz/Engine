@@ -27,7 +27,7 @@
 #include "core/common/task_runner_adapter.h"
 #include "core/common/thread_model_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT TaskExecutorImpl final : public TaskExecutor {
     DECLARE_ACE_TYPE(TaskExecutorImpl, TaskExecutor);
 
@@ -103,5 +103,5 @@ private:
 
     std::shared_ptr<TaskWrapper> taskWrapper_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMMON_TASK_EXECUTOR_IMPL_H

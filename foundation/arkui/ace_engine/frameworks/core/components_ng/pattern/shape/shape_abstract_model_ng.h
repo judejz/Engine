@@ -22,7 +22,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/shape/shape_abstract_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT ShapeAbstractModelNG : public ShapeAbstractModel {
 public:
@@ -48,6 +48,6 @@ public:
     static void SetStrokeWidth(FrameNode* frameNode, const Ace::Dimension& lineWidth);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

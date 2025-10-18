@@ -27,7 +27,7 @@
 
 #include "wrapper_log.h"
 
-namespace OHOS {
+namespace Keels {
 
 namespace {
 
@@ -207,4 +207,4 @@ std::vector<std::string> EglSystemLayersManager::GetSystemLayers()
     return GetSystemLayersFromConfig(appModeSection, std::string(pname));
 }
 
-} // namespace OHOS
+} // namespace Keels

@@ -28,7 +28,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
-namespace OHOS::Ace::NodeModel {
+namespace Keels::Ace::NodeModel {
 
 struct InnerCustomExtraParam {
     int32_t targetId;
@@ -456,4 +456,4 @@ int32_t RemoveAllChildren(ArkUI_NodeHandle parentNode)
     impl->getNodeModifiers()->getFrameNodeModifier()->clearChildren(parentNode->uiNodeHandle);
     return ERROR_CODE_NO_ERROR;
 }
-} // namespace OHOS::Ace::NodeModel
+} // namespace Keels::Ace::NodeModel

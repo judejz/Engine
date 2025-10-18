@@ -19,7 +19,7 @@
 #include <cstring>
 #include <vector>
 #include "ace_pointer_data.h"
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class AcePointerDataPacket {
 public:
@@ -38,5 +38,5 @@ public:
 private:
     std::vector<uint8_t> data_;
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ADAPTER_IOS_ENTRANCE_ACE_POINTER_DATA_PACKET_H

@@ -16,7 +16,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 RefPtr<FrameNode> CreateFrameNodeGroup(int32_t targetId, size_t childCount)
 {
@@ -257,7 +257,7 @@ HWTEST_F(EventManagerTestNg, EventManagerTest038, TestSize.Level1)
      */
     RotationEvent event;
     event.value = 0.1;
-    auto animatablePoperties = AceType::MakeRefPtr<OHOS::Ace::AnimatableProperties>();
+    auto animatablePoperties = AceType::MakeRefPtr<Keels::Ace::AnimatableProperties>();
     auto renderNode = AceType::DynamicCast<RenderNode>(animatablePoperties);
     const RefPtr<RenderNode> requestNode = nullptr;
     auto ret = eventManager->DispatchRotationEvent(event, renderNode, requestNode);
@@ -1178,4 +1178,4 @@ HWTEST_F(EventManagerTestNg, GetSetPressedKeyCodesTest001, TestSize.Level1)
     EXPECT_EQ(pressedKeyCodes.size(), 2);
     EXPECT_EQ(pressedKeyCodes[1], KeyCode::KEY_CTRL_RIGHT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

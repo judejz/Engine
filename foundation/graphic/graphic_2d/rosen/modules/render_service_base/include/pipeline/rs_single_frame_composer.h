@@ -24,7 +24,7 @@
 #include "modifier/rs_modifier_type.h"
 #include "modifier/rs_render_modifier.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSSingleFrameComposer {
 public:
@@ -53,6 +53,6 @@ private:
     static std::mutex appPidMapMutex_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

@@ -54,7 +54,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct TestProperty {
     std::optional<std::string> imageSrc;
     std::optional<bool> muted;
@@ -881,4 +881,4 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoPatternTest020, TestSize.Level1)
     ASSERT_TRUE(movingphotoPattern->GetPlayByController());
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

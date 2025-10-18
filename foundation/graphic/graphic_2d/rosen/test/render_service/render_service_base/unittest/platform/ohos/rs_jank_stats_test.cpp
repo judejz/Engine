@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 const int64_t ASSERTION_MIN = 99;
 const int64_t ASSERTION_MAX = 2988;
@@ -567,4 +567,4 @@ HWTEST_F(RSJankStatsTest, GetTraceIdInitTest009, TestSize.Level1)
     EXPECT_NE(rsJankStats->ConvertTimeToSystime(1), 0);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

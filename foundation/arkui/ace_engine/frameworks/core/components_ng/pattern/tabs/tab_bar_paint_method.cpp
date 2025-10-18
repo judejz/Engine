@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/tabs/tab_bar_paint_property.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int8_t LEFT_GRADIENT = 0;
 constexpr int8_t RIGHT_GRADIENT = 1;
@@ -177,4 +177,4 @@ void TabBarPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
     tabBarModifier_->SetIndicatorMarginTop(indicatorStyle_.marginTop.ConvertToPx());
     tabBarModifier_->SetHasIndicator(hasIndicator_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

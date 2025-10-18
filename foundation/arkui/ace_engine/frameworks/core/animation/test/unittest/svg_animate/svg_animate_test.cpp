@@ -31,7 +31,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 Platform::JniEnvironment::JniEnvironment() {}
 
 Platform::JniEnvironment::~JniEnvironment() = default;
@@ -511,4 +511,4 @@ HWTEST_F(SvgAnimateTest, SvgAnimateTest009, TestSize.Level1)
     platformWindowRaw_->TriggerFrames(70);
     EXPECT_NEAR(flushEventMock->motionValue_, 1.0, CUBIC_ERROR_BOUND);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -18,7 +18,7 @@
 #include "base/utils/string_utils.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 template<typename T>
@@ -170,4 +170,4 @@ RefPtr<Component> DOMPanel::CompositeSpecializedComponent(const std::vector<RefP
     return box;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

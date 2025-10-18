@@ -20,7 +20,7 @@
 #include "core/animation/bilateral_spring_adapter.h"
 #include "core/animation/simple_spring_node.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class BilateralSpringNode : public SimpleSpringNode {
     DECLARE_ACE_TYPE(BilateralSpringNode, SimpleSpringNode);
@@ -50,6 +50,6 @@ private:
     double lastTheoryValue_ = 0.0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_BILATERAL_SPRING_NODE_H

@@ -27,7 +27,7 @@
 
 #include "render/rs_shader.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace Drawing;
 namespace {
@@ -100,13 +100,13 @@ bool DoGetDrawingShader(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoCreateRSShader(data, size);
-    OHOS::Rosen::DoSetDrawingShader(data, size);
-    OHOS::Rosen::DoGetDrawingShader(data, size);
+    Keels::Rosen::DoCreateRSShader(data, size);
+    Keels::Rosen::DoSetDrawingShader(data, size);
+    Keels::Rosen::DoGetDrawingShader(data, size);
     return 0;
 }

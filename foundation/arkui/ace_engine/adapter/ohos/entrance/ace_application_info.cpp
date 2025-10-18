@@ -31,7 +31,7 @@
 #include "base/utils/utils.h"
 #include "core/common/ace_engine.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 AceApplicationInfoImpl::AceApplicationInfoImpl() {}
 AceApplicationInfoImpl::~AceApplicationInfoImpl() = default;
 
@@ -109,13 +109,13 @@ AceApplicationInfoImpl& AceApplicationInfoImpl::GetInstance()
     return instance;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 AceApplicationInfo& AceApplicationInfo::GetInstance()
 {
     return Platform::AceApplicationInfoImpl::GetInstance();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

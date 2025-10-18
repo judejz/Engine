@@ -22,7 +22,7 @@
 
 #include "adapter/android/entrance/java/jni/jni_environment.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class DownloadManagerJni {
 public:
@@ -37,6 +37,6 @@ private:
     static jmethodID downloadMethod_;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_DOWNLOAD_MANAGER_JNI_H

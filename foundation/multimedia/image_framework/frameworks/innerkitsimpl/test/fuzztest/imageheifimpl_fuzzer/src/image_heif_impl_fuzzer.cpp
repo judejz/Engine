@@ -42,9 +42,9 @@
 #include "buffer_source_stream.h"
 #include "ext_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
-using namespace OHOS::ImagePlugin;
+using namespace Keels::ImagePlugin;
 
 void ItemPropertyBoxTest001(HeifIprpBox* heifiprpbox, HeifIpcoBox* heifipcobox, HeifIpmaBox* heifipmabox,
     HeifStreamReader& reader, HeifStreamWriter& writer)
@@ -275,12 +275,12 @@ void HeifImplFuzzTest001(const uint8_t* data, size_t size)
 }
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Media::HeifImplFuzzTest001(data, size);
+    Keels::Media::HeifImplFuzzTest001(data, size);
     return 0;
 }

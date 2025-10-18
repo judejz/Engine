@@ -21,7 +21,7 @@
 
 #include "core/common/font_manager.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 using FontInfoMap = std::map<std::string, FontInfo>;
 
@@ -38,5 +38,5 @@ private:
 
     static std::unique_ptr<FontInfoMap> fontInfoMap_;
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_CAPABILITY_SYSTEM_FONT_MANAGER_H

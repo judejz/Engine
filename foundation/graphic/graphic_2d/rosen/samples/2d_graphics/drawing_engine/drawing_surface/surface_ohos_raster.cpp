@@ -19,7 +19,7 @@
 #include "surface_frame_ohos_raster.h"
 #include "drawing_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 SurfaceOhosRaster::SurfaceOhosRaster(const sptr<Surface>& producer) : SurfaceOhos(producer), frame_(nullptr) {}
 
@@ -88,4 +88,4 @@ SkCanvas* SurfaceOhosRaster::GetSkCanvas(std::unique_ptr<SurfaceFrame>& frame)
     return drawingProxy_->AcquireSkCanvas(frame);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

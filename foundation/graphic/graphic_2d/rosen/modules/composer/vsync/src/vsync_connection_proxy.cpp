@@ -17,7 +17,7 @@
 #include "graphic_common.h"
 #include "vsync_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 VSyncConnectionProxy::VSyncConnectionProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IVSyncConnection>(impl) {}
 
@@ -127,4 +127,4 @@ VsyncError VSyncConnectionProxy::Destroy()
     return VSYNC_ERROR_OK;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

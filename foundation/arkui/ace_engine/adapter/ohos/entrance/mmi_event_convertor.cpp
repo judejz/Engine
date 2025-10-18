@@ -27,7 +27,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "adapter/ohos/entrance/ace_container.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 constexpr int32_t ANGLE_0 = 0;
 constexpr int32_t ANGLE_90 = 90;
@@ -39,23 +39,23 @@ constexpr double SIZE_DIVIDE = 2.0;
 SourceTool GetSourceTool(int32_t orgToolType)
 {
     switch (orgToolType) {
-        case OHOS::MMI::PointerEvent::TOOL_TYPE_FINGER:
+        case Keels::MMI::PointerEvent::TOOL_TYPE_FINGER:
             return SourceTool::FINGER;
-        case OHOS::MMI::PointerEvent::TOOL_TYPE_PEN:
+        case Keels::MMI::PointerEvent::TOOL_TYPE_PEN:
             return SourceTool::PEN;
-        case OHOS::MMI::PointerEvent::TOOL_TYPE_RUBBER:
+        case Keels::MMI::PointerEvent::TOOL_TYPE_RUBBER:
             return SourceTool::RUBBER;
-        case OHOS::MMI::PointerEvent::TOOL_TYPE_BRUSH:
+        case Keels::MMI::PointerEvent::TOOL_TYPE_BRUSH:
             return SourceTool::BRUSH;
-        case OHOS::MMI::PointerEvent::TOOL_TYPE_PENCIL:
+        case Keels::MMI::PointerEvent::TOOL_TYPE_PENCIL:
             return SourceTool::PENCIL;
-        case OHOS::MMI::PointerEvent::TOOL_TYPE_AIRBRUSH:
+        case Keels::MMI::PointerEvent::TOOL_TYPE_AIRBRUSH:
             return SourceTool::AIRBRUSH;
-        case OHOS::MMI::PointerEvent::TOOL_TYPE_MOUSE:
+        case Keels::MMI::PointerEvent::TOOL_TYPE_MOUSE:
             return SourceTool::MOUSE;
-        case OHOS::MMI::PointerEvent::TOOL_TYPE_LENS:
+        case Keels::MMI::PointerEvent::TOOL_TYPE_LENS:
             return SourceTool::LENS;
-        case OHOS::MMI::PointerEvent::TOOL_TYPE_TOUCHPAD:
+        case Keels::MMI::PointerEvent::TOOL_TYPE_TOUCHPAD:
             return SourceTool::TOUCHPAD;
         default:
             LOGW("unknown tool type");
@@ -193,7 +193,7 @@ TouchEvent ConvertTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEv
     GetEventDevice(orgDevice, event);
     int32_t orgAction = pointerEvent->GetPointerAction();
     SetTouchEventType(orgAction, event);
-    event.isPrivacyMode = pointerEvent->HasFlag(OHOS::MMI::InputEvent::EVENT_FLAG_PRIVACY_MODE);
+    event.isPrivacyMode = pointerEvent->HasFlag(Keels::MMI::InputEvent::EVENT_FLAG_PRIVACY_MODE);
     UpdateTouchEvent(pointerEvent, event);
     if (event.sourceType == SourceType::TOUCH && event.sourceTool == SourceTool::PEN) {
         // Pen use type double XY position.
@@ -212,48 +212,48 @@ TouchEvent ConvertTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEv
 void SetTouchEventType(int32_t orgAction, TouchEvent& event)
 {
     switch (orgAction) {
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_CANCEL:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_CANCEL:
             event.type = TouchType::CANCEL;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_DOWN:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_DOWN:
             event.type = TouchType::DOWN;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_MOVE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_MOVE:
             event.type = TouchType::MOVE;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_UP:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_UP:
             event.type = TouchType::UP;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_DOWN:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_DOWN:
             event.type = TouchType::PULL_DOWN;
             event.pullType = TouchType::PULL_DOWN;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE:
             event.type = TouchType::PULL_MOVE;
             event.pullType = TouchType::PULL_MOVE;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_UP:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP:
             event.type = TouchType::PULL_UP;
             event.pullType = TouchType::PULL_UP;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW:
             event.type = TouchType::PULL_IN_WINDOW;
             event.pullType = TouchType::PULL_IN_WINDOW;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW:
             event.type = TouchType::PULL_OUT_WINDOW;
             event.pullType = TouchType::PULL_OUT_WINDOW;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_HOVER_ENTER:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_HOVER_ENTER:
             event.type = TouchType::HOVER_ENTER;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_HOVER_MOVE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_HOVER_MOVE:
             event.type = TouchType::HOVER_MOVE;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_HOVER_EXIT:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_HOVER_EXIT:
             event.type = TouchType::HOVER_EXIT;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_HOVER_CANCEL:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_HOVER_CANCEL:
             event.type = TouchType::HOVER_CANCEL;
             return;
         default:
@@ -265,38 +265,38 @@ void SetTouchEventType(int32_t orgAction, TouchEvent& event)
 void GetMouseEventAction(int32_t action, MouseEvent& events, bool isScenceBoardWindow)
 {
     switch (action) {
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_BUTTON_DOWN:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_BUTTON_DOWN:
             events.action = MouseAction::PRESS;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_BUTTON_UP:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_BUTTON_UP:
             events.action = MouseAction::RELEASE;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_ENTER_WINDOW:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_ENTER_WINDOW:
             events.action = MouseAction::WINDOW_ENTER;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_LEAVE_WINDOW:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_LEAVE_WINDOW:
             events.action = MouseAction::WINDOW_LEAVE;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_MOVE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_MOVE:
             events.action = MouseAction::MOVE;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_DOWN:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_DOWN:
             events.action = MouseAction::PRESS;
             events.pullAction = MouseAction::PULL_DOWN;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE:
             events.action = MouseAction::MOVE;
             events.pullAction = MouseAction::PULL_MOVE;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW:
             events.action = MouseAction::WINDOW_ENTER;
             events.pullAction = MouseAction::PULL_MOVE;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW:
             events.action = MouseAction::WINDOW_LEAVE;
             events.pullAction = MouseAction::PULL_MOVE;
             return;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_UP:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP:
             events.action = MouseAction::RELEASE;
             events.pullAction = MouseAction::PULL_UP;
             break;
@@ -309,19 +309,19 @@ void GetMouseEventAction(int32_t action, MouseEvent& events, bool isScenceBoardW
 void GetMouseEventButton(int32_t button, MouseEvent& events)
 {
     switch (button) {
-        case OHOS::MMI::PointerEvent::MOUSE_BUTTON_LEFT:
+        case Keels::MMI::PointerEvent::MOUSE_BUTTON_LEFT:
             events.button = MouseButton::LEFT_BUTTON;
             break;
-        case OHOS::MMI::PointerEvent::MOUSE_BUTTON_RIGHT:
+        case Keels::MMI::PointerEvent::MOUSE_BUTTON_RIGHT:
             events.button = MouseButton::RIGHT_BUTTON;
             break;
-        case OHOS::MMI::PointerEvent::MOUSE_BUTTON_MIDDLE:
+        case Keels::MMI::PointerEvent::MOUSE_BUTTON_MIDDLE:
             events.button = MouseButton::MIDDLE_BUTTON;
             break;
-        case OHOS::MMI::PointerEvent::MOUSE_BUTTON_SIDE:
+        case Keels::MMI::PointerEvent::MOUSE_BUTTON_SIDE:
             events.button = MouseButton::BACK_BUTTON;
             break;
-        case OHOS::MMI::PointerEvent::MOUSE_BUTTON_EXTRA:
+        case Keels::MMI::PointerEvent::MOUSE_BUTTON_EXTRA:
             events.button = MouseButton::FORWARD_BUTTON;
             break;
         default:
@@ -351,20 +351,20 @@ void ConvertMouseEvent(
     GetMouseEventButton(orgButton, events);
     int32_t orgDevice = pointerEvent->GetSourceType();
     GetEventDevice(orgDevice, events);
-    events.isPrivacyMode = pointerEvent->HasFlag(OHOS::MMI::InputEvent::EVENT_FLAG_PRIVACY_MODE);
+    events.isPrivacyMode = pointerEvent->HasFlag(Keels::MMI::InputEvent::EVENT_FLAG_PRIVACY_MODE);
     events.targetDisplayId = pointerEvent->GetTargetDisplayId();
     events.originalId = item.GetOriginPointerId();
     events.deviceId = pointerEvent->GetDeviceId();
 
     std::set<int32_t> pressedSet = pointerEvent->GetPressedButtons();
     uint32_t pressedButtons = 0;
-    if (pressedSet.find(OHOS::MMI::PointerEvent::MOUSE_BUTTON_LEFT) != pressedSet.end()) {
+    if (pressedSet.find(Keels::MMI::PointerEvent::MOUSE_BUTTON_LEFT) != pressedSet.end()) {
         pressedButtons &= static_cast<uint32_t>(MouseButton::LEFT_BUTTON);
     }
-    if (pressedSet.find(OHOS::MMI::PointerEvent::MOUSE_BUTTON_RIGHT) != pressedSet.end()) {
+    if (pressedSet.find(Keels::MMI::PointerEvent::MOUSE_BUTTON_RIGHT) != pressedSet.end()) {
         pressedButtons &= static_cast<uint32_t>(MouseButton::RIGHT_BUTTON);
     }
-    if (pressedSet.find(OHOS::MMI::PointerEvent::MOUSE_BUTTON_MIDDLE) != pressedSet.end()) {
+    if (pressedSet.find(Keels::MMI::PointerEvent::MOUSE_BUTTON_MIDDLE) != pressedSet.end()) {
         pressedButtons &= static_cast<uint32_t>(MouseButton::MIDDLE_BUTTON);
     }
     events.pressedButtons = static_cast<int32_t>(pressedButtons);
@@ -384,16 +384,16 @@ void ConvertMouseEvent(
 void GetAxisEventAction(int32_t action, AxisEvent& event)
 {
     switch (action) {
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_AXIS_BEGIN:
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_ROTATE_BEGIN:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_AXIS_BEGIN:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_ROTATE_BEGIN:
             event.action = AxisAction::BEGIN;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_AXIS_UPDATE:
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_ROTATE_UPDATE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_AXIS_UPDATE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_ROTATE_UPDATE:
             event.action = AxisAction::UPDATE;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_AXIS_END:
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_ROTATE_END:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_AXIS_END:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_ROTATE_END:
             event.action = AxisAction::END;
             break;
         default:
@@ -417,10 +417,10 @@ void ConvertAxisEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent, Ax
     event.y = static_cast<float>(item.GetWindowY());
     event.screenX = static_cast<float>(item.GetDisplayX());
     event.screenY = static_cast<float>(item.GetDisplayY());
-    event.horizontalAxis = pointerEvent->GetAxisValue(OHOS::MMI::PointerEvent::AxisType::AXIS_TYPE_SCROLL_HORIZONTAL);
-    event.verticalAxis = pointerEvent->GetAxisValue(OHOS::MMI::PointerEvent::AxisType::AXIS_TYPE_SCROLL_VERTICAL);
-    event.pinchAxisScale = pointerEvent->GetAxisValue(OHOS::MMI::PointerEvent::AxisType::AXIS_TYPE_PINCH);
-    event.rotateAxisAngle = pointerEvent->GetAxisValue(OHOS::MMI::PointerEvent::AxisType::AXIS_TYPE_ROTATE);
+    event.horizontalAxis = pointerEvent->GetAxisValue(Keels::MMI::PointerEvent::AxisType::AXIS_TYPE_SCROLL_HORIZONTAL);
+    event.verticalAxis = pointerEvent->GetAxisValue(Keels::MMI::PointerEvent::AxisType::AXIS_TYPE_SCROLL_VERTICAL);
+    event.pinchAxisScale = pointerEvent->GetAxisValue(Keels::MMI::PointerEvent::AxisType::AXIS_TYPE_PINCH);
+    event.rotateAxisAngle = pointerEvent->GetAxisValue(Keels::MMI::PointerEvent::AxisType::AXIS_TYPE_ROTATE);
     int32_t orgAction = pointerEvent->GetPointerAction();
     GetAxisEventAction(orgAction, event);
     event.isRotationEvent = (orgAction >= MMI::PointerEvent::POINTER_ACTION_ROTATE_BEGIN) &&
@@ -448,9 +448,9 @@ void ConvertKeyEvent(const std::shared_ptr<MMI::KeyEvent>& keyEvent, KeyEvent& e
     event.rawKeyEvent = keyEvent;
     event.code = static_cast<KeyCode>(keyEvent->GetKeyCode());
     event.keyIntention = static_cast<KeyIntention>(keyEvent->GetKeyIntention());
-    if (keyEvent->GetKeyAction() == OHOS::MMI::KeyEvent::KEY_ACTION_UP) {
+    if (keyEvent->GetKeyAction() == Keels::MMI::KeyEvent::KEY_ACTION_UP) {
         event.action = KeyAction::UP;
-    } else if (keyEvent->GetKeyAction() == OHOS::MMI::KeyEvent::KEY_ACTION_DOWN) {
+    } else if (keyEvent->GetKeyAction() == Keels::MMI::KeyEvent::KEY_ACTION_DOWN) {
         event.action = KeyAction::DOWN;
     } else {
         event.action = KeyAction::UNKNOWN;
@@ -473,28 +473,28 @@ void ConvertKeyEvent(const std::shared_ptr<MMI::KeyEvent>& keyEvent, KeyEvent& e
 void GetPointerEventAction(int32_t action, PointerEvent& event)
 {
     switch (action) {
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_CANCEL:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_CANCEL:
             event.action = PointerAction::CANCEL;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_DOWN:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_DOWN:
             event.action = PointerAction::DOWN;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_MOVE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_MOVE:
             event.action = PointerAction::MOVE;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_UP:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_UP:
             event.action = PointerAction::UP;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE:
             event.action = PointerAction::PULL_MOVE;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_UP:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP:
             event.action = PointerAction::PULL_UP;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW:
             event.action = PointerAction::PULL_IN_WINDOW;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW:
             event.action = PointerAction::PULL_OUT_WINDOW;
             break;
         default:
@@ -506,10 +506,10 @@ void GetPointerEventAction(int32_t action, PointerEvent& event)
 void UpdatePointerAction(std::shared_ptr<MMI::PointerEvent>& pointerEvent, const PointerAction action)
 {
     if (action == PointerAction::PULL_IN_WINDOW) {
-        pointerEvent->SetPointerAction(OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW);
+        pointerEvent->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW);
     }
     if (action == PointerAction::PULL_OUT_WINDOW) {
-        pointerEvent->SetPointerAction(OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW);
+        pointerEvent->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW);
     }
 }
 
@@ -544,7 +544,7 @@ void ConvertPointerEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
 
 void LogPointInfo(const std::shared_ptr<MMI::PointerEvent>& pointerEvent, int32_t instanceId)
 {
-    if (pointerEvent->GetPointerAction() == OHOS::MMI::PointerEvent::POINTER_ACTION_DOWN) {
+    if (pointerEvent->GetPointerAction() == Keels::MMI::PointerEvent::POINTER_ACTION_DOWN) {
         auto container = Platform::AceContainer::GetContainer(instanceId);
         if (container) {
             auto pipelineContext = container->GetPipelineContext();
@@ -589,8 +589,8 @@ void CalculatePointerEvent(const NG::OffsetF& offsetF, const std::shared_ptr<MMI
     if (ret) {
         float xRelative = item.GetWindowX();
         float yRelative = item.GetWindowY();
-        if (point->GetSourceType() == OHOS::MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN &&
-            item.GetToolType() == OHOS::MMI::PointerEvent::TOOL_TYPE_PEN) {
+        if (point->GetSourceType() == Keels::MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN &&
+            item.GetToolType() == Keels::MMI::PointerEvent::TOOL_TYPE_PEN) {
             xRelative = item.GetWindowXPos();
             yRelative = item.GetWindowYPos();
         }
@@ -646,8 +646,8 @@ void CalculateWindowCoordinate(const NG::OffsetF& offsetF, const std::shared_ptr
         }
         float xRelative = item.GetDisplayX();
         float yRelative = item.GetDisplayY();
-        if (point->GetSourceType() == OHOS::MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN &&
-            item.GetToolType() == OHOS::MMI::PointerEvent::TOOL_TYPE_PEN) {
+        if (point->GetSourceType() == Keels::MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN &&
+            item.GetToolType() == Keels::MMI::PointerEvent::TOOL_TYPE_PEN) {
             xRelative = item.GetDisplayXPos();
             yRelative = item.GetDisplayYPos();
         }
@@ -683,4 +683,4 @@ void CalculateWindowCoordinate(const NG::OffsetF& offsetF, const std::shared_ptr
         point->UpdatePointerItem(id, item);
     }
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

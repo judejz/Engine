@@ -21,7 +21,7 @@
 
 #include "render_backend_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RenderContextOhosVk::~RenderContextOhosVk()
 {
@@ -110,4 +110,4 @@ void RenderContextOhosVk::SwapBuffers(const std::shared_ptr<RSRenderSurfaceFrame
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

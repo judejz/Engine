@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/scroll/scroll_edge_effect.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT ScrollLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(ScrollLayoutProperty, LayoutProperty);
 
@@ -81,6 +81,6 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ScrollContentEndOffset, float, PROPERTY_UPDATE_MEASURE);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCROLL_SCROLL_LAYOUT_PROPERTY_H

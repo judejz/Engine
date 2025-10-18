@@ -24,7 +24,7 @@
 #include "common/rs_rect.h"
 #include "memory/rs_dfx_string.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr int BYTE_CONVERT = 1024;
 enum MEMORY_TYPE { MEM_PIXELMAP, MEM_SKIMAGE, MEM_RENDER_NODE };
@@ -84,5 +84,5 @@ private:
     std::unordered_map<pid_t, std::vector<MemoryNodeOfPid>> memNodeOfPidMap_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

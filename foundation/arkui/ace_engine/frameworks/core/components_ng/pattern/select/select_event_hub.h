@@ -20,7 +20,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using SelectEvent = std::function<void(int32_t, const std::string&)>;
 using SelectChangeEvent = std::function<void(int32_t)>;
@@ -71,6 +71,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(SelectEventHub);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SELECT_SELECT_EVENT_HUB_H

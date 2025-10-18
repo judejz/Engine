@@ -20,7 +20,7 @@
 
 #include "frameworks/base/log/log_wrapper.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 #if (defined(__aarch64__) || defined(__x86_64__))
 const std::string STYLUS_CLIENT_SO_PATH = "/system/lib64/libstylus_innerapi.z.so";
@@ -88,4 +88,4 @@ void StylusDetectorLoader::Close()
     destroyStylusDetectorInstance_ = nullptr;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

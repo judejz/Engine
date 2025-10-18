@@ -19,7 +19,7 @@
 #include "core/animation/curve.h"
 #include "core/animation/spring_motion.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT SpringCurve : public Curve {
     DECLARE_ACE_TYPE(SpringCurve, Curve);
@@ -87,6 +87,6 @@ private:
     friend class NativeCurveHelper;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SPRING_CURVE_H

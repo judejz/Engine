@@ -25,10 +25,10 @@
 #include "core/components_ng/pattern/security_component/save_button/save_button_model_ng.h"
 #include "core/components_ng/pattern/security_component/security_component_theme.h"
 
-using OHOS::Ace::NG::SaveButtonModelNG;
-using OHOS::Ace::NG::SecurityComponentTheme;
+using Keels::Ace::NG::SaveButtonModelNG;
+using Keels::Ace::NG::SecurityComponentTheme;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 bool JSSaveButton::ParseComponentStyle(
     const JSCallbackInfo& info, SaveButtonSaveDescription& text, SaveButtonIconStyle& icon, int32_t& bg)
 {
@@ -174,4 +174,4 @@ void JSSaveButton::JSBind(BindingTarget globalObj)
     JSClass<JSSaveButton>::StaticMethod("debugLine", &JSViewAbstract::JsDebugLine);
     JSClass<JSSaveButton>::Bind<>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

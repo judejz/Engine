@@ -23,7 +23,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/pattern/text/span/span_string.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class AroundSpecialNode { AFTER = 0, BEFORE, BETWEEN, NONE };
 
 class ACE_EXPORT MutableSpanString : public SpanString {
@@ -68,6 +68,6 @@ private:
     void ProcessSpanBaseList(std::list<RefPtr<SpanBase>>& spans, int32_t start, int32_t end, const std::string& other,
         SpanStringOperation op, SpanType spanType);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_SPAN_MUTABLE_SPAN_STRING_H

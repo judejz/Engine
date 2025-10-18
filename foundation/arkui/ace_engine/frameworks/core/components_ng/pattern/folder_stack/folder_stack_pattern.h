@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/stack/stack_pattern.h"
 #include <ctime>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT FolderStackPattern : public StackPattern {
     DECLARE_ACE_TYPE(FolderStackPattern, Pattern);
 
@@ -134,6 +134,6 @@ private:
     std::time_t lastTime_ = std::time(0);
     bool hasFoldStatusDelayTask_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_FOLDER_STACK_FOLDER_STACK_PATTERN_H

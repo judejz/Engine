@@ -21,7 +21,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace::CJUtils {
+namespace Keels::Ace::CJUtils {
 constexpr char CJ_FRONTEND_LIB_NAME[] = "libcj_frontend_ohos.z.so";
 constexpr char CJ_FRONTEND_CREATE_FUNC[] = "OHOS_ACE_CreateCJFrontend";
 using GetCJFrontendCreateFunc = void* (*)(bool, bool);
@@ -49,7 +49,7 @@ bool isCjAbility(const std::string& info)
     return std::regex_match(info, std::regex(pattern));
 }
 
-bool IsCJFrontendContext(OHOS::AbilityRuntime::Context* context)
+bool IsCJFrontendContext(Keels::AbilityRuntime::Context* context)
 {
     LOGD("IsCJFrontendContext start.");
     if (!context) {
@@ -65,4 +65,4 @@ bool IsCJFrontendContext(OHOS::AbilityRuntime::Context* context)
     }
     return isCjAbility(abilityInfos.front().srcEntrance);
 }
-} // namespace OHOS::Ace::CJUtils
+} // namespace Keels::Ace::CJUtils

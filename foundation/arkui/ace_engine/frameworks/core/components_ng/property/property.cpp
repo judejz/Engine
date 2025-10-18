@@ -15,7 +15,7 @@
 
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool CheckNeedRender(PropertyChangeFlag propertyChangeFlag)
 {
     return ((propertyChangeFlag & PROPERTY_UPDATE_RENDER) == PROPERTY_UPDATE_RENDER) ||
@@ -85,4 +85,4 @@ bool CheckNoChanged(PropertyChangeFlag propertyChangeFlag)
     return (propertyChangeFlag == PROPERTY_UPDATE_NORMAL);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

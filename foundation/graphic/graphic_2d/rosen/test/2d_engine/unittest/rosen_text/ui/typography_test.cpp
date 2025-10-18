@@ -21,7 +21,7 @@
 #ifndef USE_GRAPHIC_TEXT_GINE
 using namespace rosen;
 #else
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 #endif
 using namespace testing;
 using namespace testing::ext;
@@ -29,11 +29,11 @@ using namespace testing::ext;
 using RectHeightStyle = rosen::TypographyProperties::RectHeightStyle;
 using RectWidthStyle = rosen::TypographyProperties::RectWidthStyle;
 #else
-using RectHeightStyle = OHOS::Rosen::TextRectHeightStyle;
-using RectWidthStyle = OHOS::Rosen::TextRectWidthStyle;
+using RectHeightStyle = Keels::Rosen::TextRectHeightStyle;
+using RectWidthStyle = Keels::Rosen::TextRectWidthStyle;
 #endif
 
-namespace OHOS {
+namespace Keels {
 class OH_Drawing_UI_TypographyTest : public testing::Test {};
 
 /*
@@ -109,4 +109,4 @@ HWTEST_F(OH_Drawing_UI_TypographyTest, OH_Drawing_UI_DidExceedMaxLinesTest001, T
     result = typography->GetGlyphPositionAtCoordinate();
 #endif
 }
-} // namespace OHOS
+} // namespace Keels

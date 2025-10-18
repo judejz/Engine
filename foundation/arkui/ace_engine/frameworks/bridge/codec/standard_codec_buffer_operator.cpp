@@ -25,7 +25,7 @@
 #include "bridge/codec/byte_buffer_operator.h"
 #include "bridge/codec/codec_data.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 template<class T>
@@ -188,4 +188,4 @@ void StandardCodecBufferWriter::WriteData(const CodecData& data)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

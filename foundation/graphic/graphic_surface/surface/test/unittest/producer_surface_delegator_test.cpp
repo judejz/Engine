@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class ProducerSurfaceDelegatorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -387,4 +387,4 @@ HWTEST_F(ProducerSurfaceDelegatorTest, EraseSlotFromSet, Function | MediumTest |
     delegator->EraseSlotFromSet(0);
     ASSERT_EQ(delegator->HasSlotInSet(0), false);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

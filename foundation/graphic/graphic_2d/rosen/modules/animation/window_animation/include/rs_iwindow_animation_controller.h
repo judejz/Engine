@@ -20,7 +20,7 @@
 
 #include <iremote_broker.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct RSWindowAnimationTarget;
 class RSIWindowAnimationFinishedCallback;
@@ -73,6 +73,6 @@ public:
     virtual void OnWallpaperUpdate(const sptr<RSWindowAnimationTarget>& wallpaperTarget) = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // WINDOW_ANIMATION_RS_IWINDOW_ANIMATION_CONTROLLER_H

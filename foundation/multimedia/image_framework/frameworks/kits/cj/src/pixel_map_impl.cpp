@@ -16,7 +16,7 @@
 #include "image_log.h"
 #include "media_errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 std::shared_ptr<PixelMap> PixelMapImpl::GetRealPixelMap()
 {
@@ -204,7 +204,7 @@ bool PixelMapImpl::GetIsStrideAlignment()
     return isDMA;
 }
 
-uint32_t PixelMapImpl::SetColorSpace(std::shared_ptr<OHOS::ColorManager::ColorSpace> colorSpace)
+uint32_t PixelMapImpl::SetColorSpace(std::shared_ptr<Keels::ColorManager::ColorSpace> colorSpace)
 {
 #ifdef IMAGE_COLORSPACE_FLAG
     if (real_ == nullptr) {
@@ -217,7 +217,7 @@ uint32_t PixelMapImpl::SetColorSpace(std::shared_ptr<OHOS::ColorManager::ColorSp
 #endif
 }
 
-std::shared_ptr<OHOS::ColorManager::ColorSpace> PixelMapImpl::GetColorSpace()
+std::shared_ptr<Keels::ColorManager::ColorSpace> PixelMapImpl::GetColorSpace()
 {
 #ifdef IMAGE_COLORSPACE_FLAG
     if (real_ == nullptr) {
@@ -231,7 +231,7 @@ std::shared_ptr<OHOS::ColorManager::ColorSpace> PixelMapImpl::GetColorSpace()
 #endif
 }
 
-uint32_t PixelMapImpl::ApplyColorSpace(std::shared_ptr<OHOS::ColorManager::ColorSpace> colorSpace)
+uint32_t PixelMapImpl::ApplyColorSpace(std::shared_ptr<Keels::ColorManager::ColorSpace> colorSpace)
 {
     if (real_ == nullptr) {
         return ERR_IMAGE_READ_PIXELMAP_FAILED;
@@ -239,4 +239,4 @@ uint32_t PixelMapImpl::ApplyColorSpace(std::shared_ptr<OHOS::ColorManager::Color
     return real_->ApplyColorSpace(*colorSpace);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

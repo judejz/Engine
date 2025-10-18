@@ -20,7 +20,7 @@
 #include "animation/rs_render_property_animation.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSPath;
 
@@ -103,6 +103,6 @@ private:
     std::shared_ptr<RSPath> animationPath_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_RENDER_PATH_ANIMATION_H

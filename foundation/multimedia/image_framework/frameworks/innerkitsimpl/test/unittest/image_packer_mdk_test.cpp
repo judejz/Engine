@@ -18,9 +18,9 @@
 #include "file_packer_stream.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static constexpr int TEST_FD = -1;
 static constexpr size_t TEST_SIZE = 0;
@@ -109,4 +109,4 @@ HWTEST_F(ImagePackerMdkTest, OH_ImagePacker_Release, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImagePackerMdkTest: OH_ImagePacker_Release end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

@@ -26,7 +26,7 @@
 #include "core/components/theme/theme_manager.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr double QRCODE_SIZE = 200.0;
 } // namespace
@@ -116,6 +116,6 @@ private:
     Dimension qrcodeHeight_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_QRCODE_QRCODE_THEME_H

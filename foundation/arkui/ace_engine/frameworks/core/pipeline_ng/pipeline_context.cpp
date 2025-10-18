@@ -120,7 +120,7 @@ constexpr uint8_t SINGLECOLOR_UPDATE_ALPHA = 75;
 constexpr int8_t RENDERING_SINGLE_COLOR = 1;
 } // namespace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 PipelineContext::PipelineContext(std::shared_ptr<Window> window, RefPtr<TaskExecutor> taskExecutor,
     RefPtr<AssetManager> assetManager, RefPtr<PlatformResRegister> platformResRegister,
@@ -2211,7 +2211,7 @@ void PipelineContext::OnTouchEvent(const TouchEvent& point, const RefPtr<FrameNo
             }
         }
         for (const auto& weakContext : touchPluginPipelineContext_) {
-            auto pipelineContext = DynamicCast<OHOS::Ace::PipelineBase>(weakContext.Upgrade());
+            auto pipelineContext = DynamicCast<Keels::Ace::PipelineBase>(weakContext.Upgrade());
             if (!pipelineContext) {
                 continue;
             }
@@ -4389,11 +4389,11 @@ bool PipelineContext::CheckThreadSafe() const
     return true;
 #else
     CHECK_NULL_RETURN(taskExecutor_, true);
-    if (!isFormRender_ && !taskExecutor_->WillRunOnCurrentThread(OHOS::Ace::TaskExecutor::TaskType::UI)) {
-        OHOS::Ace::LogBacktrace();
+    if (!isFormRender_ && !taskExecutor_->WillRunOnCurrentThread(Keels::Ace::TaskExecutor::TaskType::UI)) {
+        Keels::Ace::LogBacktrace();
         return false;
     }
     return true;
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

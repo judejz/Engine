@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class ThreadPrivateDataCtlTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -112,4 +112,4 @@ HWTEST_F(ThreadPrivateDataCtlTest, GetGlHookTable002, Level2)
     ASSERT_EQ(nullptr, threadPrivateDataCtl.GetGlHookTable());
     threadPrivateDataCtl.~ThreadPrivateDataCtl();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -23,7 +23,7 @@
 #include "ui/rs_surface_node.h"
 #include "window.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Test {
 #define RS_GRAVITY_CASE_STR(value) \
@@ -155,12 +155,12 @@ private:
 };
 } // namespace Test
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 int main()
 {
     std::cout << "rs gravity demo start!" << std::endl;
-    OHOS::Rosen::Test::RsSurfaceNodeGravityTestDemo demo;
+    Keels::Rosen::Test::RsSurfaceNodeGravityTestDemo demo;
     demo.Run();
     std::cout << "rs gravity demo end!" << std::endl;
     return 0;

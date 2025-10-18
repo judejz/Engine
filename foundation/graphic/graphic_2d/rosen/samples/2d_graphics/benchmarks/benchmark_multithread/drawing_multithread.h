@@ -16,7 +16,7 @@
 #define DRAWING_MULTITHREAD_H
 #include "benchmark.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class DrawingMultithread : public BenchMark {
 public:
@@ -28,5 +28,5 @@ public:
     virtual void Output() override;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

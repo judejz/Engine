@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSDisplayModeTest : public testing::Test {
 public:
@@ -188,4 +188,4 @@ HWTEST_F(RSDisplayModeTest, SetDisplayNodeMirrorConfigMirror, Function | MediumT
     displayNode->RemoveFromTree();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

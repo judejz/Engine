@@ -23,7 +23,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 namespace {
 constexpr char FORM_RENDERER_ALLOW_UPDATE[] = "allowUpdate";
@@ -33,11 +33,11 @@ constexpr char TRANSPARENT_COLOR[] = "#00FFFFFF";
 constexpr int32_t DOUBLE = 2;
 } // namespace
 
-using EventHandler = OHOS::AppExecFwk::EventHandler;
+using EventHandler = Keels::AppExecFwk::EventHandler;
 
-FormRenderer::FormRenderer(const std::shared_ptr<OHOS::AbilityRuntime::Context> context,
-    const std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime,
-    std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler)
+FormRenderer::FormRenderer(const std::shared_ptr<Keels::AbilityRuntime::Context> context,
+    const std::shared_ptr<Keels::AbilityRuntime::Runtime> runtime,
+    std::weak_ptr<Keels::AppExecFwk::EventHandler> eventHandler)
     : context_(context), runtime_(runtime), eventHandler_(eventHandler)
 {
     HILOG_INFO("FormRenderer %{public}p created.", this);
@@ -52,7 +52,7 @@ FormRenderer::~FormRenderer()
     HILOG_DEBUG("called");
 }
 
-void FormRenderer::PreInitUIContent(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
+void FormRenderer::PreInitUIContent(const Keels::AAFwk::Want& want, const Keels::AppExecFwk::FormJsInfo& formJsInfo)
 {
     HILOG_INFO("InitUIContent width = %{public}f , height = %{public}f, borderWidth = %{public}f.", width_, height_,
         borderWidth_);
@@ -64,19 +64,19 @@ void FormRenderer::PreInitUIContent(const OHOS::AAFwk::Want& want, const OHOS::A
     uiContent_->UpdateFormSharedImage(formJsInfo.imageDataMap);
     uiContent_->UpdateFormData(formJsInfo.formData);
     uiContent_->PreInitializeForm(nullptr, formJsInfo.formSrc, nullptr);
-    backgroundColor_ = want.GetStringParam(OHOS::AppExecFwk::Constants::PARAM_FORM_TRANSPARENCY_KEY);
+    backgroundColor_ = want.GetStringParam(Keels::AppExecFwk::Constants::PARAM_FORM_TRANSPARENCY_KEY);
     if (!backgroundColor_.empty()) {
         uiContent_->SetFormBackgroundColor(backgroundColor_);
     }
 }
 
-void FormRenderer::RunFormPageInner(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
+void FormRenderer::RunFormPageInner(const Keels::AAFwk::Want& want, const Keels::AppExecFwk::FormJsInfo& formJsInfo)
 {
     if (renderingMode_ == AppExecFwk::Constants::RenderingMode::SINGLE_COLOR) {
         uiContent_->SetFormRenderingMode(static_cast<int8_t>(renderingMode_));
     }
     uiContent_->RunFormPage();
-    backgroundColor_ = want.GetStringParam(OHOS::AppExecFwk::Constants::PARAM_FORM_TRANSPARENCY_KEY);
+    backgroundColor_ = want.GetStringParam(Keels::AppExecFwk::Constants::PARAM_FORM_TRANSPARENCY_KEY);
     if (!backgroundColor_.empty()) {
         uiContent_->SetFormBackgroundColor(backgroundColor_);
     }
@@ -122,26 +122,26 @@ void FormRenderer::RunFormPageInner(const OHOS::AAFwk::Want& want, const OHOS::A
     uiContent_->Foreground();
 }
 
-void FormRenderer::InitUIContent(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
+void FormRenderer::InitUIContent(const Keels::AAFwk::Want& want, const Keels::AppExecFwk::FormJsInfo& formJsInfo)
 {
     PreInitUIContent(want, formJsInfo);
     RunFormPageInner(want, formJsInfo);
 }
 
-void FormRenderer::ParseWant(const OHOS::AAFwk::Want& want)
+void FormRenderer::ParseWant(const Keels::AAFwk::Want& want)
 {
     allowUpdate_ = want.GetBoolParam(FORM_RENDERER_ALLOW_UPDATE, true);
-    width_ = want.GetDoubleParam(OHOS::AppExecFwk::Constants::PARAM_FORM_WIDTH_KEY, 0.0f);
-    height_ = want.GetDoubleParam(OHOS::AppExecFwk::Constants::PARAM_FORM_HEIGHT_KEY, 0.0f);
+    width_ = want.GetDoubleParam(Keels::AppExecFwk::Constants::PARAM_FORM_WIDTH_KEY, 0.0f);
+    height_ = want.GetDoubleParam(Keels::AppExecFwk::Constants::PARAM_FORM_HEIGHT_KEY, 0.0f);
     proxy_ = want.GetRemoteObject(FORM_RENDERER_PROCESS_ON_ADD_SURFACE);
     renderingMode_ = (AppExecFwk::Constants::RenderingMode)want.GetIntParam(
-        OHOS::AppExecFwk::Constants::PARAM_FORM_RENDERINGMODE_KEY, 0);
-    borderWidth_ = want.GetFloatParam(OHOS::AppExecFwk::Constants::PARAM_FORM_BORDER_WIDTH_KEY, 0.0f);
-    fontScaleFollowSystem_ = want.GetBoolParam(OHOS::AppExecFwk::Constants::PARAM_FONT_FOLLOW_SYSTEM_KEY, true);
-    obscurationMode_ = want.GetBoolParam(OHOS::AppExecFwk::Constants::PARAM_FORM_OBSCURED_KEY, false);
+        Keels::AppExecFwk::Constants::PARAM_FORM_RENDERINGMODE_KEY, 0);
+    borderWidth_ = want.GetFloatParam(Keels::AppExecFwk::Constants::PARAM_FORM_BORDER_WIDTH_KEY, 0.0f);
+    fontScaleFollowSystem_ = want.GetBoolParam(Keels::AppExecFwk::Constants::PARAM_FONT_FOLLOW_SYSTEM_KEY, true);
+    obscurationMode_ = want.GetBoolParam(Keels::AppExecFwk::Constants::PARAM_FORM_OBSCURED_KEY, false);
 }
 
-void FormRenderer::AddForm(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
+void FormRenderer::AddForm(const Keels::AAFwk::Want& want, const Keels::AppExecFwk::FormJsInfo& formJsInfo)
 {
     if (uiContent_ == nullptr) {
         HILOG_ERROR("uiContent is null!");
@@ -151,15 +151,15 @@ void FormRenderer::AddForm(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk
     ParseWant(want);
     InitUIContent(want, formJsInfo);
     SetRenderDelegate(proxy_);
-    if (want.HasParameter(OHOS::AppExecFwk::Constants::FORM_STATUS_DATA)) {
-        std::string statusData = want.GetStringParam(OHOS::AppExecFwk::Constants::FORM_STATUS_DATA);
+    if (want.HasParameter(Keels::AppExecFwk::Constants::FORM_STATUS_DATA)) {
+        std::string statusData = want.GetStringParam(Keels::AppExecFwk::Constants::FORM_STATUS_DATA);
         RecoverForm(statusData);
     }
     OnSurfaceCreate(
-        formJsInfo, want.GetBoolParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false));
+        formJsInfo, want.GetBoolParam(Keels::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false));
 }
 
-void FormRenderer::PreInitAddForm(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
+void FormRenderer::PreInitAddForm(const Keels::AAFwk::Want& want, const Keels::AppExecFwk::FormJsInfo& formJsInfo)
 {
     if (uiContent_ == nullptr) {
         HILOG_ERROR("uiContent is null!");
@@ -170,7 +170,7 @@ void FormRenderer::PreInitAddForm(const OHOS::AAFwk::Want& want, const OHOS::App
     PreInitUIContent(want, formJsInfo);
 }
 
-void FormRenderer::RunFormPage(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
+void FormRenderer::RunFormPage(const Keels::AAFwk::Want& want, const Keels::AppExecFwk::FormJsInfo& formJsInfo)
 {
     if (uiContent_ == nullptr) {
         HILOG_ERROR("uiContent is null!");
@@ -179,12 +179,12 @@ void FormRenderer::RunFormPage(const OHOS::AAFwk::Want& want, const OHOS::AppExe
     ParseWant(want);
     RunFormPageInner(want, formJsInfo);
     SetRenderDelegate(proxy_);
-    if (want.HasParameter(OHOS::AppExecFwk::Constants::FORM_STATUS_DATA)) {
-        std::string statusData = want.GetStringParam(OHOS::AppExecFwk::Constants::FORM_STATUS_DATA);
+    if (want.HasParameter(Keels::AppExecFwk::Constants::FORM_STATUS_DATA)) {
+        std::string statusData = want.GetStringParam(Keels::AppExecFwk::Constants::FORM_STATUS_DATA);
         RecoverForm(statusData);
     }
     OnSurfaceCreate(
-        formJsInfo, want.GetBoolParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false));
+        formJsInfo, want.GetBoolParam(Keels::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false));
 }
 
 void FormRenderer::ReloadForm(const std::string& url)
@@ -216,7 +216,7 @@ void FormRenderer::SetAllowUpdate(bool allowUpdate)
     formRendererDispatcherImpl_->SetAllowUpdate(allowUpdate);
 }
 
-void FormRenderer::UpdateForm(const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
+void FormRenderer::UpdateForm(const Keels::AppExecFwk::FormJsInfo& formJsInfo)
 {
     if (!IsAllowUpdate()) {
         HILOG_ERROR("Not allow update");
@@ -270,7 +270,7 @@ void FormRenderer::OnSurfaceChange(float width, float height, float borderWidth)
     borderWidth_ = borderWidth;
 }
 
-void FormRenderer::OnSurfaceCreate(const OHOS::AppExecFwk::FormJsInfo& formJsInfo, bool isRecoverFormToHandleClickEvent)
+void FormRenderer::OnSurfaceCreate(const Keels::AppExecFwk::FormJsInfo& formJsInfo, bool isRecoverFormToHandleClickEvent)
 {
     if (!formRendererDispatcherImpl_) {
         HILOG_ERROR("form renderer dispatcher is null!");
@@ -280,16 +280,16 @@ void FormRenderer::OnSurfaceCreate(const OHOS::AppExecFwk::FormJsInfo& formJsInf
         HILOG_ERROR("form renderer delegate is null!");
         return;
     }
-    OHOS::AAFwk::Want newWant;
+    Keels::AAFwk::Want newWant;
     newWant.SetParam(FORM_RENDERER_DISPATCHER, formRendererDispatcherImpl_->AsObject());
     newWant.SetParam(
-        OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, isRecoverFormToHandleClickEvent);
+        Keels::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, isRecoverFormToHandleClickEvent);
     auto rsSurfaceNode = uiContent_->GetFormRootNode();
     HILOG_INFO("Form OnSurfaceCreate!");
     formRendererDelegate_->OnSurfaceCreate(rsSurfaceNode, formJsInfo, newWant);
 }
 
-void FormRenderer::OnSurfaceReuse(const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
+void FormRenderer::OnSurfaceReuse(const Keels::AppExecFwk::FormJsInfo& formJsInfo)
 {
     if (!formRendererDispatcherImpl_) {
         HILOG_ERROR("form renderer dispatcher is null!");
@@ -304,7 +304,7 @@ void FormRenderer::OnSurfaceReuse(const OHOS::AppExecFwk::FormJsInfo& formJsInfo
         HILOG_ERROR("form renderer rsSurfaceNode is null!");
         return;
     }
-    OHOS::AAFwk::Want newWant;
+    Keels::AAFwk::Want newWant;
     newWant.SetParam(FORM_RENDERER_DISPATCHER, formRendererDispatcherImpl_->AsObject());
     HILOG_INFO("Form OnSurfaceReuse.");
     formRendererDelegate_->OnSurfaceReuse(rsSurfaceNode->GetId(), formJsInfo, newWant);
@@ -400,7 +400,7 @@ void FormRenderer::ResetRenderDelegate()
     formRendererDelegate_ = nullptr;
 }
 
-void FormRenderer::UpdateConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config)
+void FormRenderer::UpdateConfiguration(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config)
 {
     if (!uiContent_) {
         HILOG_ERROR("uiContent_ is null");
@@ -422,7 +422,7 @@ void FormRenderDelegateRecipient::OnRemoteDied(const wptr<IRemoteObject>& remote
     }
 }
 
-void FormRenderer::AttachForm(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
+void FormRenderer::AttachForm(const Keels::AAFwk::Want& want, const Keels::AppExecFwk::FormJsInfo& formJsInfo)
 {
     if (uiContent_ == nullptr) {
         HILOG_ERROR("uiContent is null!");
@@ -435,7 +435,7 @@ void FormRenderer::AttachForm(const OHOS::AAFwk::Want& want, const OHOS::AppExec
     OnSurfaceReuse(formJsInfo);
 }
 
-void FormRenderer::AttachUIContent(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
+void FormRenderer::AttachUIContent(const Keels::AAFwk::Want& want, const Keels::AppExecFwk::FormJsInfo& formJsInfo)
 {
     HILOG_INFO("AttachUIContent width = %{public}f , height = %{public}f, borderWidth_ = %{public}f.", width_, height_,
         borderWidth_);
@@ -455,7 +455,7 @@ void FormRenderer::AttachUIContent(const OHOS::AAFwk::Want& want, const OHOS::Ap
         uiContent_->OnFormSurfaceChange(width, height);
         rsSurfaceNode->SetBounds(borderWidth_, borderWidth_, width, height);
     }
-    auto backgroundColor = want.GetStringParam(OHOS::AppExecFwk::Constants::PARAM_FORM_TRANSPARENCY_KEY);
+    auto backgroundColor = want.GetStringParam(Keels::AppExecFwk::Constants::PARAM_FORM_TRANSPARENCY_KEY);
     if (backgroundColor_ != backgroundColor) {
         backgroundColor_ = backgroundColor;
         uiContent_->SetFormBackgroundColor(backgroundColor_);
@@ -495,4 +495,4 @@ void FormRenderer::RecoverForm(const std::string& statusData)
     uiContent_->RecoverForm(statusData);
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

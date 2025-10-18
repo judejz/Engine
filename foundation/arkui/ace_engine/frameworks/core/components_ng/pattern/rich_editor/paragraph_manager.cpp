@@ -21,7 +21,7 @@
 #include "base/utils/utils.h"
 #include "core/components/common/properties/text_layout_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 float ParagraphManager::GetHeight() const
 {
     float res = 0.0f;
@@ -406,4 +406,4 @@ std::string ParagraphManager::ParagraphInfo::ToString() const
 {
     return "Paragraph start: " + std::to_string(start) + ", end: " + std::to_string(end);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

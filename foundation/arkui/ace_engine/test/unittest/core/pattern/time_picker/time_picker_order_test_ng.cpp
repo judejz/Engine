@@ -63,9 +63,9 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {} // namespace OHOS::Ace
+namespace Keels::Ace {} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const int32_t CURRENT_INDEX = 3;
@@ -1918,4 +1918,4 @@ HWTEST_F(TimePickerOrderTestNg, TimePickerOrder027, TestSize.Level1)
     auto secondTextLayoutProperty = secondTextPattern->GetLayoutProperty<TextLayoutProperty>();
     EXPECT_EQ(secondTextLayoutProperty->GetContentValue(), "08:00:00");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

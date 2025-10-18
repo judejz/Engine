@@ -18,13 +18,13 @@
 
 #include "core/components_ng/pattern/qrcode/qrcode_model.h"
 
-namespace OHOS::Ace::Framework {
-class QRCodeModelImpl : public OHOS::Ace::QRCodeModel {
+namespace Keels::Ace::Framework {
+class QRCodeModelImpl : public Keels::Ace::QRCodeModel {
 public:
     void Create(const std::string& value) override;
     void SetQRCodeColor(const Color& color) override;
     void SetQRBackgroundColor(const Color& color) override;
     void SetContentOpacity(const double opacity) override {};
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_QRCODE_MODEL_IMPL_H

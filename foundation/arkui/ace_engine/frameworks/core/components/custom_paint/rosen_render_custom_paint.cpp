@@ -31,7 +31,7 @@
 #include "core/components/text/text_theme.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const std::u16string ELLIPSIS = u"\u2026";
 const std::string FONTWEIGHT = "wght";
@@ -322,4 +322,4 @@ Size RosenRenderCustomPaint::MeasureTextSizeInner(const MeasureContext& context)
     return Size(sizeWidth, heightFinal);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

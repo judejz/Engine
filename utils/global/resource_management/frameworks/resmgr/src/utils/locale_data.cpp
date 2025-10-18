@@ -14,7 +14,7 @@
  */
 #include <cstdint>
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 const uint16_t NEW_LANGUAGES_CODES[] = {
@@ -1145,4 +1145,4 @@ const uint64_t TYPICAL_CODES_VALUE[] = {
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

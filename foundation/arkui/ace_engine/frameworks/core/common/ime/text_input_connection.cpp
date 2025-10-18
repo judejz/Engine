@@ -15,8 +15,8 @@
 
 #include "core/common/ime/text_input_connection.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::atomic_int32_t TextInputConnection::id_ = IME_CLIENT_ID_START;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

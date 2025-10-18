@@ -19,7 +19,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/environment/environment_interface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class EnvironmentProxyImpl final : public EnvironmentInterface {
 public:
@@ -31,6 +31,6 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(EnvironmentProxyImpl);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_CAPABILITY_ENVIRONMENT_PROXY_IMPL_H

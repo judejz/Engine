@@ -19,7 +19,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSResourceManagerTest : public testing::Test {
@@ -88,4 +88,4 @@ HWTEST_F(RSResourceManagerTest, SetUploadTextureFunctionTest001, TestSize.Level1
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

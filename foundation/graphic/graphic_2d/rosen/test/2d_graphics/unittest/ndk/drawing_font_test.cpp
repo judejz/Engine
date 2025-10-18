@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class NativeFontTest : public testing::Test {
@@ -417,4 +417,4 @@ HWTEST_F(NativeFontTest, NativeFontTest_FontMeasureSingleCharacter015, TestSize.
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

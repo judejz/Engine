@@ -19,7 +19,7 @@
 #include "platform/common/rs_log.h"
 #include "utils/point.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static const Vector2f CENTER_NODE_COORDINATE = { 0.5f, 0.5f }; // scale center node
 static const std::string SCALE_PROP_X = "sx";
@@ -61,21 +61,21 @@ float CurveArgsInMap(const std::string& curElement, const std::map<std::string, 
     return element->second;
 }
 
-void CreateAnimationTimingCurve(const OHOS::Rosen::Drawing::DrawingCurveType type,
+void CreateAnimationTimingCurve(const Keels::Rosen::Drawing::DrawingCurveType type,
     const std::map<std::string, float>& curveArgs, RSAnimationTimingCurve& curve)
 {
     curve = RSAnimationTimingCurve();
-    if (type == OHOS::Rosen::Drawing::DrawingCurveType::LINEAR) {
+    if (type == Keels::Rosen::Drawing::DrawingCurveType::LINEAR) {
         curve = RSAnimationTimingCurve::LINEAR;
-    } else if (type == OHOS::Rosen::Drawing::DrawingCurveType::SPRING) {
+    } else if (type == Keels::Rosen::Drawing::DrawingCurveType::SPRING) {
         float scaleVelocity = CurveArgsInMap("velocity", curveArgs);
         float scaleMass = CurveArgsInMap("mass", curveArgs);
         float scaleStiffness = CurveArgsInMap("stiffness", curveArgs);
         float scaleDamping = CurveArgsInMap("damping", curveArgs);
         curve =
             RSAnimationTimingCurve::CreateInterpolatingSpring(scaleMass, scaleStiffness, scaleDamping, scaleVelocity);
-    } else if (type == OHOS::Rosen::Drawing::DrawingCurveType::FRICTION ||
-               type == OHOS::Rosen::Drawing::DrawingCurveType::SHARP) {
+    } else if (type == Keels::Rosen::Drawing::DrawingCurveType::FRICTION ||
+               type == Keels::Rosen::Drawing::DrawingCurveType::SHARP) {
         float ctrlX1 = CurveArgsInMap("ctrlX1", curveArgs);
         float ctrlY1 = CurveArgsInMap("ctrlY1", curveArgs);
         float ctrlX2 = CurveArgsInMap("ctrlX2", curveArgs);
@@ -847,4 +847,4 @@ void RSSymbolAnimation::AlphaAnimationBase(const std::shared_ptr<RSNode>& rsNode
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

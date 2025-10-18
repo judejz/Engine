@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/divider/divider_model_ng.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<DividerModel> DividerModel::instance_ = nullptr;
 std::mutex DividerModel::mutex_;
@@ -46,9 +46,9 @@ DividerModel* DividerModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSDivider::Create()
 {
     DividerModel::GetInstance()->Create();
@@ -126,4 +126,4 @@ void JSDivider::JSBind(BindingTarget globalObj)
 
     JSClass<JSDivider>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

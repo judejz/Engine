@@ -15,7 +15,7 @@
 
 #include "text_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1955,4 +1955,4 @@ HWTEST_F(TextTestFourNg, TextContentModifier029, TestSize.Level1)
     }
     textPattern->pManager_->Reset();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

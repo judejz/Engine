@@ -18,7 +18,7 @@
 
 #include "transaction/rs_irender_client.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSRenderThreadClient : public RSIRenderClient {
@@ -31,6 +31,6 @@ public:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_RENDER_THREAD_CLIENT_H

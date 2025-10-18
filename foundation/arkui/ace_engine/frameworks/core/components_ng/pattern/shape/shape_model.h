@@ -24,7 +24,7 @@
 #include "base/memory/referenced.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT ShapeModel {
 public:
     static ShapeModel* GetInstance();
@@ -53,5 +53,5 @@ private:
     static std::unique_ptr<ShapeModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_SHAPE_MODEL_H

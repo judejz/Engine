@@ -19,7 +19,7 @@
 #include "base/subwindow/subwindow_manager.h"
 #include "core/common/container.h"
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 extern "C" {
 void FfiOHOSAceFrameworkContextMenuClose()

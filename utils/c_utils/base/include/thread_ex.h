@@ -28,7 +28,7 @@
 #include <mutex>
 #include <condition_variable>
 
-namespace OHOS {
+namespace Keels {
 
 enum class ThreadStatus {
     OK,
@@ -142,7 +142,7 @@ private:
     volatile bool running_; // flag of thread running
 };
 
-} // namespace OHOS
+} // namespace Keels
 
 #endif
 

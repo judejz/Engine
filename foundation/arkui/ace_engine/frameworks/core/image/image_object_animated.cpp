@@ -20,7 +20,7 @@
 #include "drawing/engine_adapter/skia_adapter/skia_data.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class AnimatedImageObject : public ImageObject {
     DECLARE_ACE_TYPE(AnimatedImageObject, ImageObject);
 
@@ -132,4 +132,4 @@ RefPtr<ImageObject> CreateAnimatedImageObject(
 {
     return Referenced::MakeRefPtr<AnimatedImageObject>(source, imageSize, frameCount, data);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

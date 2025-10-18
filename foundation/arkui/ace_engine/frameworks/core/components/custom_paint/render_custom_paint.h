@@ -21,7 +21,7 @@
 #include "core/components/custom_paint/canvas_render_context_base.h"
 #include "core/components/custom_paint/offscreen_canvas.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class RenderOffscreenCanvas : public OffscreenCanvas {
     DECLARE_ACE_TYPE(RenderOffscreenCanvas, OffscreenCanvas);
@@ -36,6 +36,6 @@ public:
     static Size MeasureTextSize(const MeasureContext& context);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CUSTOM_PAINT_RENDER_CUSTOM_PAINT_H

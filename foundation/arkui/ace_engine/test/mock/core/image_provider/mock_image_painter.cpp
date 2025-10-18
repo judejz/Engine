@@ -15,7 +15,7 @@
 
 #include "core/components_ng/render/image_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ImagePainter::DrawImage(RSCanvas& canvas, const OffsetF& offset, const SizeF& contentSize) const {}
 
 void ImagePainter::DrawSVGImage(RSCanvas& canvas, const OffsetF& offset, const SizeF& svgContainerSize) const {}
@@ -41,4 +41,4 @@ SizeF ImagePainter::CalculateBgImageSize(
 {
     return { 0.0f, 0.0f };
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

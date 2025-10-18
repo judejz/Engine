@@ -36,7 +36,7 @@
 using namespace testing;
 using namespace testing::ext;
 using RadioBuilderFunc = std::function<void()>;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string NAME = "radio";
 const std::string VALUE = "radio";
@@ -1001,4 +1001,4 @@ HWTEST_F(RadioNodeTestNg, RadioNodeTest017, TestSize.Level1)
      */
     EXPECT_EQ(isChecked, true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

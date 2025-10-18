@@ -15,9 +15,9 @@
 
 #include "core/components/common/properties/border_image_edge.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 BorderImageEdge::BorderImageEdge(
     const Dimension& slice, const Dimension& outset, const Dimension& width, BorderImageRepeat repeat)
     : borderImageSlice_(slice), borderImageOutset_(outset), borderImageWidth_(width), repeat_(repeat)
 {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -20,7 +20,7 @@
 
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MockPattern : public Pattern {
     DECLARE_ACE_TYPE(MockPattern, Pattern);
 
@@ -65,5 +65,5 @@ public:
     MOCK_METHOD0(OnAreaChangedInner, void());
     MOCK_METHOD3(OnWindowSizeChanged, void(int32_t width, int32_t height, WindowSizeChangeReason type));
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_PATTERN_H

@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/grid/grid_layout_options.h"
 #include "core/components_ng/property/layout_constraint.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct GridPredictLayoutParam {
     LayoutConstraintF layoutConstraint;
@@ -427,5 +427,5 @@ private:
     float lastRegularMainSize_ = 0.0f;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_LAYOUT_ALGORITHM_H

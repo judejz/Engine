@@ -15,7 +15,7 @@
 
 #include "file_descriptor_listener.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 void FileDescriptorListener::OnReadable(int32_t) {}
 
@@ -25,4 +25,4 @@ void FileDescriptorListener::OnShutdown(int32_t) {}
 
 void FileDescriptorListener::OnException(int32_t) {}
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 #include "base/memory/referenced.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct PostEventAction {
     RefPtr<NG::UINode> targetNode = nullptr;
@@ -52,6 +52,6 @@ private:
     std::list<PostEventAction> postEventAction_;
     std::map<int32_t, PostEventAction> lastEventMap_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_POST_EVENT_POST_EVENT_MANAGER_H

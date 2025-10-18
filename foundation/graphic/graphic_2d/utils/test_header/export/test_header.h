@@ -18,8 +18,8 @@
 
 #include "hilog/log.h"
 
-namespace OHOS {
-static inline ::OHOS::HiviewDFX::HiLogLabel TEST_HEADER_HILOG_LABEL = { LOG_CORE, 0, "TEST" };
+namespace Keels {
+static inline ::Keels::HiviewDFX::HiLogLabel TEST_HEADER_HILOG_LABEL = { LOG_CORE, 0, "TEST" };
 #define WMT_CPRINTF(color, func, fmt, ...) \
     func(TEST_HEADER_HILOG_LABEL,          \
         "\033[" #color "m"                 \
@@ -44,6 +44,6 @@ static inline ::OHOS::HiviewDFX::HiLogLabel TEST_HEADER_HILOG_LABEL = { LOG_CORE
 #define STEP_ASSERT_LE(l, r) STEP_ASSERT_(l, r, LE, "<=")
 #define STEP_ASSERT_GT(l, r) STEP_ASSERT_(l, r, GT, ">")
 #define STEP_ASSERT_LT(l, r) STEP_ASSERT_(l, r, LT, "<")
-} // namespace OHOS
+} // namespace Keels
 
 #endif // UTILS_INCLUDE_TEST_HEADER_H

@@ -27,7 +27,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_ng/render/paint_property.h"
 #include "core/pipeline_ng/pipeline_context.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension INDICATOR_ITEM_SPACE = 8.0_vp;
 constexpr Dimension INDICATOR_PADDING_HOVER = 12.0_vp;
@@ -128,4 +128,4 @@ double DotIndicatorLayoutAlgorithm::GetValidEdgeLength(float swiperLength, float
 {
     return SwiperIndicatorUtils::GetValidEdgeLength(swiperLength, indicatorLength, edge);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

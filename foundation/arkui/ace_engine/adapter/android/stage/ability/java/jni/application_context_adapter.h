@@ -24,7 +24,7 @@
 #include "running_process_info.h"
 #include "want.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class ApplicationContextAdapter {
@@ -49,5 +49,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ABILITY_JAVA_JNI_APPLICATION_CONTEXT_ADAPTER_H

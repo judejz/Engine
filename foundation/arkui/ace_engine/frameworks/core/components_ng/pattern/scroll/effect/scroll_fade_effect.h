@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/scroll/effect/scroll_fade_controller.h"
 #include "core/components_ng/pattern/scroll/effect/scroll_fade_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float SCALE_THRESHOLD = 0.3f;
 constexpr float OVER_SCROLL_THRESHOLD = 2.0f;
 
@@ -55,6 +55,6 @@ private:
     RefPtr<ScrollFadeController> fadeController_;
     HandleOverScrollCallback handleOverScrollCallback_ = nullptr;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLL_EFFECT_SCROLL_FADE_EFFECT_H

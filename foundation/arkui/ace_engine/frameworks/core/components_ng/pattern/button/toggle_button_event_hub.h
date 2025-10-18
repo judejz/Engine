@@ -24,7 +24,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/pattern/button/button_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using ChangeEvent = std::function<void(const bool)>;
 
@@ -74,6 +74,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(ToggleButtonEventHub);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_BUTTON_TOGGLE_BUTTON_EVENT_HUB_H

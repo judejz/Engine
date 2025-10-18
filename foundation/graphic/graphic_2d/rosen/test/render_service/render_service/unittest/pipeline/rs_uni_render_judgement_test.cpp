@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUniRenderJudgementTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -98,4 +98,4 @@ HWTEST_F(RSUniRenderJudgementTest, TestUniRenderJudgement003, TestSize.Level1)
     rsCmd = "rm " + configFilePath;
     (void)system(rsCmd.c_str());
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -28,7 +28,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<BlankModel> BlankModel::instance_ = nullptr;
 std::mutex BlankModel::mutex_;
 
@@ -50,9 +50,9 @@ BlankModel* BlankModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void BlankModelNG::Create()
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -146,4 +146,4 @@ void BlankModelNG::SetBlankMin(FrameNode* frameNode, const Dimension& blankMin)
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(BlankLayoutProperty, FlexBasis, result, frameNode);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -52,9 +52,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string SELECT_TEXT = "select";
 const std::string OPTION_TEXT = "aaa";
@@ -283,7 +283,7 @@ HWTEST_F(SelectControlSizeNg, SetControlSize004, TestSize.Level1)
      * @tc.expected: SelectPattern's ControlSize and the set value are equal. Restore the default value.
      */
     auto backupControlSize = selectPattern->GetControlSize();
-    auto settingControlSize = (OHOS::Ace::ControlSize)2; // invalid value
+    auto settingControlSize = (Keels::Ace::ControlSize)2; // invalid value
     selectModelInstance.SetControlSize(settingControlSize);
     EXPECT_EQ(selectPattern->GetControlSize(), ControlSize::NORMAL);
     selectModelInstance.SetControlSize(backupControlSize);
@@ -317,7 +317,7 @@ HWTEST_F(SelectControlSizeNg, SetControlSize005, TestSize.Level1)
      * @tc.expected: SelectPattern's ControlSize and the set value are equal. Restore the default value.
      */
     auto backupControlSize = selectPattern->GetControlSize();
-    auto settingControlSize = (OHOS::Ace::ControlSize)-1; // invalid value
+    auto settingControlSize = (Keels::Ace::ControlSize)-1; // invalid value
     selectModelInstance.SetControlSize(settingControlSize);
     EXPECT_EQ(selectPattern->GetControlSize(), ControlSize::NORMAL);
     selectModelInstance.SetControlSize(backupControlSize);
@@ -454,7 +454,7 @@ HWTEST_F(SelectControlSizeNg, SetControlSize009, TestSize.Level1)
      * @tc.expected: SelectPattern's ControlSize and the set value are equal. Restore the default value.
      */
     auto backupControlSize = selectPattern->GetControlSize();
-    auto settingControlSize = (OHOS::Ace::ControlSize)2; // invalid value
+    auto settingControlSize = (Keels::Ace::ControlSize)2; // invalid value
     SelectModelNG::SetControlSize(selectFrameNode, settingControlSize);
     EXPECT_EQ(selectPattern->GetControlSize(), ControlSize::NORMAL);
     SelectModelNG::SetControlSize(selectFrameNode, backupControlSize);
@@ -488,10 +488,10 @@ HWTEST_F(SelectControlSizeNg, SetControlSize010, TestSize.Level1)
      * @tc.expected: SelectPattern's ControlSize and the set value are equal. Restore the default value.
      */
     auto backupControlSize = selectPattern->GetControlSize();
-    auto settingControlSize = (OHOS::Ace::ControlSize)-1; // invalid value
+    auto settingControlSize = (Keels::Ace::ControlSize)-1; // invalid value
     SelectModelNG::SetControlSize(selectFrameNode, settingControlSize);
     EXPECT_EQ(selectPattern->GetControlSize(), ControlSize::NORMAL);
     SelectModelNG::SetControlSize(selectFrameNode, std::nullopt);
     EXPECT_EQ(selectPattern->GetControlSize(), backupControlSize);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

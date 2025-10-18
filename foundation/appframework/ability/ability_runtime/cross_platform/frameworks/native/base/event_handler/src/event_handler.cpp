@@ -24,8 +24,8 @@
 #include "hilog.h"
 #include "thread_local_data.h"
 
-using namespace OHOS::HiviewDFX;
-namespace OHOS {
+using namespace Keels::HiviewDFX;
+namespace Keels {
 namespace AppExecFwk {
 static constexpr int DATETIME_STRING_LENGTH = 80;
 
@@ -364,4 +364,4 @@ bool EventHandler::IsIdle()
 
 void EventHandler::ProcessEvent(const InnerEvent::Pointer&) {}
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

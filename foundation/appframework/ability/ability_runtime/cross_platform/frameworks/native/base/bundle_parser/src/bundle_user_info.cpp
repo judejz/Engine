@@ -25,7 +25,7 @@
 
 using uint = unsigned int;
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace {
 const std::string BUNDLE_USER_INFO_USER_ID = "userId";
@@ -101,4 +101,4 @@ void from_json(const nlohmann::json& jsonObject, BundleUserInfo& bundleUserInfo)
         bundleUserInfo.disabledAbilities, JsonType::ARRAY, false, parseResult, ArrayType::STRING);
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

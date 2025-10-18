@@ -26,7 +26,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t CORNER_NUMS = 4;
 constexpr uint32_t COLOR_MASK = 0xff000000;
@@ -1165,4 +1165,4 @@ RSImage DrawingDecorationPainter::CreateBorderImageGradient(const NG::Gradient& 
     rsImage.BuildFromBitmap(rsBitmap);
     return rsImage;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

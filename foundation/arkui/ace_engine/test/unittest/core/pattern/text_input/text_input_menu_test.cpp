@@ -15,7 +15,7 @@
 
 #include "text_input_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -742,4 +742,4 @@ HWTEST_F(TextInputMenuTestNg, SetTextSelection009, TestSize.Level1)
     ret = pattern_->selectOverlay_->IsCurrentMenuVisibile();
     EXPECT_FALSE(ret);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

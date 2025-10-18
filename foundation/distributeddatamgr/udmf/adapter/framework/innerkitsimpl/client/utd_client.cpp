@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 #include "utd_client.h"
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 UtdClient::UtdClient()
 {
@@ -66,4 +66,4 @@ Status UtdClient::IsUtd(std::string typeId, bool& result)
     return Status::E_OK;
 }
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels

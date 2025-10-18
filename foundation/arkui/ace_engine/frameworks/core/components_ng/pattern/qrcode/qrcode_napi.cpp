@@ -32,7 +32,7 @@ extern const char* _binary_arkui_qrcode_js_end;
 extern const char* _binary_arkui_qrcode_abc_end;
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 static constexpr const size_t MAX_ARG_NUM = 10;
 static constexpr const int32_t ARG_NUM_1 = 1;
@@ -117,7 +117,7 @@ napi_value Init(napi_env env, napi_value exports)
     NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc));
     return exports;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 extern "C" __attribute__((visibility("default"))) void NAPI_arkui_qrcode_GetJSCode(const char** buf, int* bufLen)
 {
@@ -145,7 +145,7 @@ static napi_module_with_js modules = {
     .nm_filename = "arkui/libqrcode.z.so/arkui_qrcode.js",
     .nm_version = 1,
     .nm_flags = 0,
-    .nm_register_func = OHOS::Ace::Init,
+    .nm_register_func = Keels::Ace::Init,
     .nm_modname = "arkui.qrcode",
     .nm_priv = ((void*)0),
     .nm_get_abc_code = NAPI_arkui_qrcode_GetABCCode,

@@ -21,7 +21,7 @@
 #include "core/common/font/font_platform_proxy.h"
 #endif
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 
 static const char* const SYSTEM_FONT_MANAGER_PLUGIN_CLASS_NAME = "ohos/ace/adapter/capability/font/SystemFontManager";
@@ -201,4 +201,4 @@ void SystemFontJni::GetSystemFontInfo(std::vector<FontInfoAndroid>& fontInfos)
         env->DeleteLocalRef(jResult);
     }
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

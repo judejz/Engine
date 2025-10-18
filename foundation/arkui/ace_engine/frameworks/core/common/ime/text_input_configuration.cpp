@@ -17,7 +17,7 @@
 
 #include "base/json/json_util.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 // Negotiated fields with Java
@@ -56,4 +56,4 @@ std::string TextInputConfiguration::ToJsonString() const
     return json->ToString();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

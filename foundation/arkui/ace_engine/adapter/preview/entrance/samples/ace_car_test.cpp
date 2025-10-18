@@ -75,13 +75,13 @@ auto&& pageCallback = [](const std::string currentPagePath) -> bool {
 
 int main(int argc, const char* argv[])
 {
-    OHOS::Ace::Platform::AceRunArgs args = {
+    Keels::Ace::Platform::AceRunArgs args = {
         .assetPath = assetPathJs,
         .systemResourcesPath = systemResourcesPath,
         .appResourcesPath = appResourcesPath,
-        .deviceConfig.orientation = OHOS::Ace::DeviceOrientation::LANDSCAPE,
+        .deviceConfig.orientation = Keels::Ace::DeviceOrientation::LANDSCAPE,
         .deviceConfig.density = 1,
-        .deviceConfig.deviceType = OHOS::Ace::DeviceType::CAR,
+        .deviceConfig.deviceType = Keels::Ace::DeviceType::CAR,
         .windowTitle = "ACE Car",
         .deviceWidth = 1280,
         .deviceHeight = 800,
@@ -92,40 +92,40 @@ int main(int argc, const char* argv[])
     if (argc == MAX_ARGS_COUNT) {
         if (!std::strcmp(argv[1], ACE_VERSION_2)) {
             args.assetPath = assetPathEts;
-            args.aceVersion = OHOS::Ace::Platform::AceVersion::ACE_2_0;
+            args.aceVersion = Keels::Ace::Platform::AceVersion::ACE_2_0;
         } else if (!std::strcmp(argv[1], MODEL_STAGE)) {
             args.assetPath = assetPathEtsStage;
-            args.aceVersion = OHOS::Ace::Platform::AceVersion::ACE_2_0;
+            args.aceVersion = Keels::Ace::Platform::AceVersion::ACE_2_0;
             args.appResourcesPath = appResourcesPathStage;
-            args.projectModel = OHOS::Ace::Platform::ProjectModel::STAGE;
+            args.projectModel = Keels::Ace::Platform::ProjectModel::STAGE;
         }
     }
 
     // Initialize and create the glfw window.
-    auto ctx = OHOS::Rosen::GlfwRenderContext::GetGlobal();
+    auto ctx = Keels::Rosen::GlfwRenderContext::GetGlobal();
     if (!ctx->Init()) {
         LOGI("Failed to initialize the glfw.");
         return -1;
     }
     ctx->CreateGlfwWindow(args.deviceWidth, args.deviceHeight, true);
-    OHOS::Ace::Sample::EventAdapter::GetInstance().Initialize(ctx);
-    OHOS::Ace::Platform::AcePreviewHelper::GetInstance()->SetCallbackOfPostTask(
-        OHOS::AppExecFwk::EventHandler::PostTask);
-    OHOS::Ace::Platform::AcePreviewHelper::GetInstance()->SetCallbackOfIsCurrentRunnerThread(
-        OHOS::AppExecFwk::EventHandler::IsCurrentRunnerThread);
+    Keels::Ace::Sample::EventAdapter::GetInstance().Initialize(ctx);
+    Keels::Ace::Platform::AcePreviewHelper::GetInstance()->SetCallbackOfPostTask(
+        Keels::AppExecFwk::EventHandler::PostTask);
+    Keels::Ace::Platform::AcePreviewHelper::GetInstance()->SetCallbackOfIsCurrentRunnerThread(
+        Keels::AppExecFwk::EventHandler::IsCurrentRunnerThread);
 
     // Create the ace ability
-    auto ability = OHOS::Ace::Platform::AceAbility::CreateInstance(args);
+    auto ability = Keels::Ace::Platform::AceAbility::CreateInstance(args);
     CHECK_NULL_RETURN(ability, -1);
 
     auto&& keyEventCallback = [&ability](
                                   const std::shared_ptr<KeyEvent>& keyEvent) { ability->OnInputEvent(keyEvent); };
-    OHOS::Ace::Sample::EventAdapter::GetInstance().RegisterKeyEventCallback(keyEventCallback);
+    Keels::Ace::Sample::EventAdapter::GetInstance().RegisterKeyEventCallback(keyEventCallback);
 
     auto&& pointerEventCallback = [&ability](const std::shared_ptr<PointerEvent>& pointerEvent) {
         ability->OnInputEvent(pointerEvent);
     };
-    OHOS::Ace::Sample::EventAdapter::GetInstance().RegisterPointerEventCallback(pointerEventCallback);
+    Keels::Ace::Sample::EventAdapter::GetInstance().RegisterPointerEventCallback(pointerEventCallback);
 
     auto&& inspectorCallback = [&ability]() {
         constexpr char FILE_NAME[] = "InspectorTree.json";
@@ -136,18 +136,18 @@ int main(int argc, const char* argv[])
         fileWriter << std::endl;
         fileWriter.close();
     };
-    OHOS::Ace::Sample::EventAdapter::GetInstance().RegisterInspectorCallback(inspectorCallback);
+    Keels::Ace::Sample::EventAdapter::GetInstance().RegisterInspectorCallback(inspectorCallback);
 
-    OHOS::Rosen::WMError errCode;
-    OHOS::sptr<OHOS::Rosen::WindowOption> sp = nullptr;
-    auto window = OHOS::Rosen::Window::Create("previewer", sp, nullptr, errCode);
+    Keels::Rosen::WMError errCode;
+    Keels::sptr<Keels::Rosen::WindowOption> sp = nullptr;
+    auto window = Keels::Rosen::Window::Create("previewer", sp, nullptr, errCode);
     window->CreateSurfaceNode("preview_surface", args.onRender);
     ability->SetWindow(window);
 
     ability->InitEnv();
     LOGI("Ace initialize done. run event loop now");
     while (!ctx->WindowShouldClose()) {
-        OHOS::AppExecFwk::EventHandler::Run();
+        Keels::AppExecFwk::EventHandler::Run();
         ctx->PollEvents();
         std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }

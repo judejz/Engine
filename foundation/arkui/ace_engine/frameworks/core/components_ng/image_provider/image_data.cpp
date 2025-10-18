@@ -17,7 +17,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 size_t PixmapData::GetSize() const
 {
@@ -34,4 +34,4 @@ std::string PixmapData::ToString() const
            std::to_string(pixmap_->GetWidth()) + "*" + std::to_string(pixmap_->GetHeight()) + "]" +
            ", ByteCount: " + std::to_string(pixmap_->GetByteCount()) + "(B)";
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

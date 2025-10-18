@@ -26,7 +26,7 @@
 
 #include "window_manager_service_type.h"
 
-namespace OHOS {
+namespace Keels {
 class IWindowManagerService : public RefBase {
 public:
     virtual ~IWindowManagerService() = default;
@@ -83,6 +83,6 @@ public:
         return GSERROR_NOT_SUPPORT;
     }
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WMSERVICE_IWINDOW_MANAGER_SERVICE_H

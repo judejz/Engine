@@ -18,7 +18,7 @@
 #include "render/rs_pixel_map_util.h"
 #include "transaction/rs_marshalling_helper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSPixelMapShader::RSPixelMapShader(std::shared_ptr<Media::PixelMap> pixelMap, Drawing::TileMode tileX,
     Drawing::TileMode tileY, const Drawing::SamplingOptions& sampling, const Drawing::Matrix& matrix)
@@ -52,4 +52,4 @@ void* RSPixelMapShader::GenerateBaseObject()
         Drawing::ShaderEffect::ShaderEffectType::IMAGE, *image, tileX_, tileY_, sampling_, matrix_);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -22,7 +22,7 @@
 #include "egl_wrapper_display.h"
 #include "egl_wrapper_surface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace {
 const uint8_t* data_ = nullptr;
 size_t size_ = 0;
@@ -71,12 +71,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     wrapperSurface->Release();
     return true;
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

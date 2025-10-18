@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/web/web_delegate_interface.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class WebResourceRequsetImpl : public AceType {
     DECLARE_ACE_TYPE(WebResourceRequsetImpl, AceType);
 
@@ -502,6 +502,6 @@ private:
 
     int instanceId_ = -1;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif

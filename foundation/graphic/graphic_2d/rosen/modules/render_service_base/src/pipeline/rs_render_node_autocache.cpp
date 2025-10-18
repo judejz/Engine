@@ -21,7 +21,7 @@
 #endif
 #include "common/rs_optional_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 constexpr int64_t MIN_REUSECOUNT = 10;
@@ -187,4 +187,4 @@ void RSRenderNode::NodeCacheStateReset(NodeCacheState nodeCacheState)
     isOpincRootFlag_ = false;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

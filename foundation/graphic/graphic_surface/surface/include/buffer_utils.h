@@ -23,7 +23,7 @@
 
 #include "surface_buffer.h"
 
-namespace OHOS {
+namespace Keels {
 void ReadFileDescriptor(MessageParcel& parcel, int32_t& fd);
 void WriteFileDescriptor(MessageParcel& parcel, int32_t fd);
 
@@ -49,6 +49,6 @@ void ReadExtDataHandle(MessageParcel& parcel, sptr<SurfaceTunnelHandle>& handle)
 void WriteExtDataHandle(MessageParcel& parcel, const GraphicExtDataHandle* handle);
 
 GSError DumpToFileAsync(pid_t pid, std::string name, sptr<SurfaceBuffer>& buffer);
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_SURFACE_INCLUDE_BUFFER_UTILS_H

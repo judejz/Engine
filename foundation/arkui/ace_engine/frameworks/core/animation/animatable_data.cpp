@@ -15,7 +15,7 @@
 
 #include "core/animation/animatable_data.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 template<>
 Dimension AnimatableData<Dimension>::Blend(const Dimension& start, const Dimension& end, float process)
@@ -67,4 +67,4 @@ BackgroundImageSize AnimatableData<BackgroundImageSize>::Blend(
     return start * scaleB + end * scaleA;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

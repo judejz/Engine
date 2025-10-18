@@ -20,7 +20,7 @@
 #include "core/gestures/velocity_tracker.h"
 #include "frameworks/base/memory/ace_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class TextPickerOverscroller final {
 public:
@@ -89,6 +89,6 @@ private:
     VelocityTracker velocityTracker_;
     ACE_DISALLOW_COPY_AND_MOVE(TextPickerOverscroller);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_PICKER_TEXT_PICKER_OVERSCROLL_H

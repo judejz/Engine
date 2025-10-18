@@ -19,7 +19,7 @@
 #include "line_metrics.h"
 #include "texgine/typography_style.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 struct EllipsisParams {
@@ -120,6 +120,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_SHAPER_H

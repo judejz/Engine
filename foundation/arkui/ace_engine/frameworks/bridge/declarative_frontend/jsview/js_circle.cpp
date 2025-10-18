@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/shape/circle_model.h"
 #include "core/components_ng/pattern/shape/circle_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<CircleModel> CircleModel::instance_ = nullptr;
 std::mutex CircleModel::mutex_;
@@ -45,9 +45,9 @@ CircleModel* CircleModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSCircle::Create(const JSCallbackInfo& info)
 {
@@ -117,4 +117,4 @@ void JSCircle::JSBind(BindingTarget globalObj)
         globalObj, JSCircle::ConstructorCallback, JSCircle::DestructorCallback);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

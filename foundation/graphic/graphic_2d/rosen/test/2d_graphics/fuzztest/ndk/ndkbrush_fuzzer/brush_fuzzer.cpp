@@ -29,7 +29,7 @@
 #include "drawing_types.h"
 #include "draw/brush.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 namespace {
@@ -112,13 +112,13 @@ void BrushFuzzTest001(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::BrushFuzzTest000(data, size);
-    OHOS::Rosen::Drawing::BrushFuzzTest001(data, size);
+    Keels::Rosen::Drawing::BrushFuzzTest000(data, size);
+    Keels::Rosen::Drawing::BrushFuzzTest001(data, size);
     return 0;
 }

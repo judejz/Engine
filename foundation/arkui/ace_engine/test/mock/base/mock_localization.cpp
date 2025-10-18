@@ -15,7 +15,7 @@
 
 #include "base/i18n/localization.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int32_t DAY_COUNTS_OF_WEEK = 7;
 } // namespace
@@ -142,4 +142,4 @@ std::string Localization::NumberFormat(double number)
 {
     return std::to_string(number);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

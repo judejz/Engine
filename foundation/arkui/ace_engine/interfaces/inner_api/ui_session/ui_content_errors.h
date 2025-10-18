@@ -18,7 +18,7 @@
 
 #include "errors.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum ErrorCode { NO_ERROR = NO_ERROR, NOT_CONNECTED, FAILED, REPLY_ERROR };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_UI_CONTENT_ERRORS_H

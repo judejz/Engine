@@ -21,7 +21,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/text/span/span_string.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 #ifndef SYSTEM_CLIPBOARD_SUPPORTED
 namespace {
 std::string g_clipboard;
@@ -58,7 +58,7 @@ void ClipboardImpl::HasData(const std::function<void(bool hasData)>& callback)
     bool hasData = false;
     CHECK_NULL_VOID(taskExecutor_);
     taskExecutor_->PostSyncTask(
-        [&hasData]() { hasData = OHOS::MiscServices::PasteboardClient::GetInstance()->HasPasteData(); },
+        [&hasData]() { hasData = Keels::MiscServices::PasteboardClient::GetInstance()->HasPasteData(); },
         TaskExecutor::TaskType::PLATFORM, "ArkUIClipboardHasData");
     callback(hasData);
 #endif
@@ -73,7 +73,7 @@ void ClipboardImpl::HasDataType(
     taskExecutor_->PostSyncTask(
         [&hasData, mimeTypes]() {
             for (auto mimeType = mimeTypes.begin(); mimeType != mimeTypes.end(); ++mimeType) {
-                hasData = OHOS::MiscServices::PasteboardClient::GetInstance()->HasDataType(*mimeType);
+                hasData = Keels::MiscServices::PasteboardClient::GetInstance()->HasDataType(*mimeType);
                 if (hasData) {
                     break;
                 }
@@ -91,11 +91,11 @@ void ClipboardImpl::SetData(const std::string& data, CopyOptions copyOption, boo
     auto shareOption = TransitionCopyOption(copyOption);
     taskExecutor_->PostTask(
         [data, shareOption, isDragData]() {
-            auto pasteData = OHOS::MiscServices::PasteboardClient::GetInstance()->CreatePlainTextData(data);
+            auto pasteData = Keels::MiscServices::PasteboardClient::GetInstance()->CreatePlainTextData(data);
             CHECK_NULL_VOID(pasteData);
             pasteData->SetShareOption(shareOption);
             pasteData->SetDraggedDataFlag(isDragData);
-            OHOS::MiscServices::PasteboardClient::GetInstance()->SetPasteData(*pasteData);
+            Keels::MiscServices::PasteboardClient::GetInstance()->SetPasteData(*pasteData);
         },
         TaskExecutor::TaskType::PLATFORM, "ArkUIClipboardSetDataWithCopyOption");
 #else
@@ -114,12 +114,12 @@ void ClipboardImpl::SetPixelMapData(const RefPtr<PixelMap>& pixmap, CopyOptions 
             CHECK_NULL_VOID(pixmap);
             auto pixmapOhos = AceType::DynamicCast<PixelMapOhos>(pixmap);
             CHECK_NULL_VOID(pixmapOhos);
-            auto pasteData = OHOS::MiscServices::PasteboardClient::GetInstance()->CreatePixelMapData(
+            auto pasteData = Keels::MiscServices::PasteboardClient::GetInstance()->CreatePixelMapData(
                 pixmapOhos->GetPixelMapSharedPtr());
             CHECK_NULL_VOID(pasteData);
             pasteData->SetShareOption(shareOption);
             LOGI("Set pixmap to system clipboard");
-            OHOS::MiscServices::PasteboardClient::GetInstance()->SetPasteData(*pasteData);
+            Keels::MiscServices::PasteboardClient::GetInstance()->SetPasteData(*pasteData);
         },
         TaskExecutor::TaskType::PLATFORM, "ArkUIClipboardSetPixelMapWithCopyOption");
 #else
@@ -199,7 +199,7 @@ void ClipboardImpl::AddImageRecord(const RefPtr<PasteDataMix>& pasteData, const 
     auto peData = AceType::DynamicCast<PasteDataImpl>(pasteData);
     CHECK_NULL_VOID(peData);
     LOGI("add url record to pasteData, url:  %{public}s", uri.c_str());
-    peData->GetPasteDataData()->AddUriRecord(OHOS::Uri(uri));
+    peData->GetPasteDataData()->AddUriRecord(Keels::Uri(uri));
 #endif
 }
 
@@ -237,7 +237,7 @@ void ClipboardImpl::SetData(const RefPtr<PasteDataMix>& pasteData, CopyOptions c
             auto pasteData = peData->GetPasteDataData();
             pasteData->SetShareOption(shareOption);
             LOGI("add pasteData to clipboard, shareOption:  %{public}d", shareOption);
-            OHOS::MiscServices::PasteboardClient::GetInstance()->SetPasteData(*pasteData);
+            Keels::MiscServices::PasteboardClient::GetInstance()->SetPasteData(*pasteData);
         },
         TaskExecutor::TaskType::PLATFORM, "ArkUIClipboardSetMixDataWithCopyOption");
 #endif
@@ -278,10 +278,10 @@ void ClipboardImpl::GetDataSync(const std::function<void(const std::string&)>& c
     std::string result;
     taskExecutor_->PostSyncTask(
         [&result]() {
-            auto has = OHOS::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
+            auto has = Keels::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
             CHECK_NULL_VOID(has);
-            OHOS::MiscServices::PasteData pasteData;
-            auto ok = OHOS::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
+            Keels::MiscServices::PasteData pasteData;
+            auto ok = Keels::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
             CHECK_NULL_VOID(ok);
             for (const auto& pasteDataRecord : pasteData.AllRecords()) {
                 if (pasteDataRecord == nullptr) {
@@ -326,14 +326,14 @@ void ClipboardImpl::GetDataAsync(const std::function<void(const std::string&)>& 
             auto clip = weak.Upgrade();
             auto taskExecutor = weakExecutor.Upgrade();
             CHECK_NULL_VOID(taskExecutor);
-            if (!OHOS::MiscServices::PasteboardClient::GetInstance()->HasPasteData()) {
+            if (!Keels::MiscServices::PasteboardClient::GetInstance()->HasPasteData()) {
                 LOGW("GetDataAsync: SystemKeyboardData is not exist from MiscServices");
                 taskExecutor->PostTask(
                     [callback]() { callback(""); }, TaskExecutor::TaskType::UI, "ArkUIClipboardHasDataFailed");
                 return;
             }
-            OHOS::MiscServices::PasteData pasteData;
-            if (!OHOS::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData)) {
+            Keels::MiscServices::PasteData pasteData;
+            if (!Keels::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData)) {
                 LOGW("GetDataAsync: Get SystemKeyboardData fail from MiscServices");
                 taskExecutor->PostTask(
                     [callback]() { callback(""); }, TaskExecutor::TaskType::UI, "ArkUIClipboardGetDataFailed");
@@ -395,12 +395,12 @@ void ClipboardImpl::GetDataSync(const std::function<void(const std::string&, boo
     const std::function<void(const std::string&, bool isLastRecord)>& urlCallback)
 {
     LOGI("get data from clipboard, sync");
-    OHOS::MiscServices::PasteData pasteData;
+    Keels::MiscServices::PasteData pasteData;
     taskExecutor_->PostSyncTask(
         [&pasteData]() {
-            auto has = OHOS::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
+            auto has = Keels::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
             CHECK_NULL_VOID(has);
-            auto ok = OHOS::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
+            auto ok = Keels::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
             CHECK_NULL_VOID(ok);
         },
         TaskExecutor::TaskType::PLATFORM, "ArkUIClipboardGetPasteDataSync");
@@ -437,10 +437,10 @@ void ClipboardImpl::GetDataAsync(const std::function<void(const std::string&, bo
     taskExecutor_->PostTask(
         [textCallback, pixelMapCallback, urlCallback, weakExecutor = WeakClaim(RawPtr(taskExecutor_))]() {
             auto taskExecutor = weakExecutor.Upgrade();
-            auto has = OHOS::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
+            auto has = Keels::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
             CHECK_NULL_VOID(has);
-            OHOS::MiscServices::PasteData pasteData;
-            auto ok = OHOS::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
+            Keels::MiscServices::PasteData pasteData;
+            auto ok = Keels::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
             CHECK_NULL_VOID(ok);
             auto count = pasteData.GetRecordCount();
             size_t index = 0;
@@ -493,10 +493,10 @@ void ClipboardImpl::GetSpanStringDataHelper(
         CHECK_NULL_VOID(clip);
         auto taskExecutor = weakExecutor.Upgrade();
         CHECK_NULL_VOID(taskExecutor);
-        auto hasData = OHOS::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
+        auto hasData = Keels::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
         CHECK_NULL_VOID(hasData);
-        OHOS::MiscServices::PasteData pasteData;
-        auto getDataRes = OHOS::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
+        Keels::MiscServices::PasteData pasteData;
+        auto getDataRes = Keels::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
         CHECK_NULL_VOID(getDataRes);
         std::vector<uint8_t> arr;
         std::string text;
@@ -517,7 +517,7 @@ void ClipboardImpl::GetSpanStringDataHelper(
 }
 
 void ClipboardImpl::ProcessSpanStringData(
-    std::vector<uint8_t>& arr, const OHOS::MiscServices::PasteData& pasteData, std::string& text)
+    std::vector<uint8_t>& arr, const Keels::MiscServices::PasteData& pasteData, std::string& text)
 {
     for (const auto& pasteDataRecord : pasteData.AllRecords()) {
         if (pasteDataRecord == nullptr) {
@@ -551,10 +551,10 @@ void ClipboardImpl::GetPixelMapDataSync(const std::function<void(const RefPtr<Pi
     RefPtr<PixelMap> pixmap;
     taskExecutor_->PostSyncTask(
         [&pixmap]() {
-            auto has = OHOS::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
+            auto has = Keels::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
             CHECK_NULL_VOID(has);
-            OHOS::MiscServices::PasteData pasteData;
-            auto ok = OHOS::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
+            Keels::MiscServices::PasteData pasteData;
+            auto ok = Keels::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
             CHECK_NULL_VOID(ok);
             auto imageData = pasteData.GetPrimaryPixelMap();
             CHECK_NULL_VOID(imageData);
@@ -570,15 +570,15 @@ void ClipboardImpl::GetPixelMapDataAsync(const std::function<void(const RefPtr<P
         [callback, weakExecutor = WeakClaim(RawPtr(taskExecutor_))]() {
             auto taskExecutor = weakExecutor.Upgrade();
             CHECK_NULL_VOID(taskExecutor);
-            auto has = OHOS::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
+            auto has = Keels::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
             if (!has) {
                 LOGW("SystemKeyboardData is not exist from MiscServices");
                 taskExecutor->PostTask(
                     [callback]() { callback(nullptr); }, TaskExecutor::TaskType::UI, "ArkUIClipboardHasDataFailed");
                 return;
             }
-            OHOS::MiscServices::PasteData pasteData;
-            auto ok = OHOS::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
+            Keels::MiscServices::PasteData pasteData;
+            auto ok = Keels::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
             if (!ok) {
                 LOGW("Get SystemKeyboardData fail from MiscServices");
                 taskExecutor->PostTask(
@@ -602,4 +602,4 @@ void ClipboardImpl::GetPixelMapDataAsync(const std::function<void(const RefPtr<P
 
 void ClipboardImpl::Clear() {}
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

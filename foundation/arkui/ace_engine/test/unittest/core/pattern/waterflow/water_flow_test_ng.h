@@ -35,7 +35,7 @@
 #undef private
 #undef protected
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using namespace testing;
 using namespace testing::ext;
 const InspectorFilter filter;
@@ -75,5 +75,5 @@ protected:
     RefPtr<WaterFlowLayoutProperty> layoutProperty_;
     RefPtr<WaterFlowAccessibilityProperty> accessibilityProperty_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_PATTERN_WATER_FLOW_TEST_NG_H

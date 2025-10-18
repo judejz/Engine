@@ -22,7 +22,7 @@
 #include "unified_key.h"
 #include "unified_meta.h"
 
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 enum DataStatus : int32_t { WORKING = 0, HISTORY, DELETED, FADE };
 
@@ -76,5 +76,5 @@ struct QueryOption {
     uint32_t tokenId {};
 };
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels
 #endif // UDMF_UNIFIED_TYPES_H

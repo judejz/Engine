@@ -65,7 +65,7 @@ using ALooperRemoveFdFun = int (*)(ALooper*, int);
 };
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace {
 using AndroidLooper = std::unique_ptr<ALooper, ALooperReleaseFun>;
@@ -511,4 +511,4 @@ bool PlatformEventRunner::Init()
     return ioWaiter_->StartTimer(std::bind(&PlatformEventRunner::Run, this));
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

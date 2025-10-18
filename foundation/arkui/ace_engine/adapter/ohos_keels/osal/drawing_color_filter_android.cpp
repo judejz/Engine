@@ -15,7 +15,7 @@
 
 #include "drawing_color_filter_android.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(void* sptrAddr)
 {
     return nullptr;
@@ -35,4 +35,4 @@ void* DrawingColorFilterAndroid::GetDrawingColorFilterSptrAddr()
 {
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

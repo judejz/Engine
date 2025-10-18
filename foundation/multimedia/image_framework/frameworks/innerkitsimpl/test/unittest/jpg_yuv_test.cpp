@@ -29,10 +29,10 @@
 #include "pixel_yuv.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImageSourceUtil;
+using namespace Keels::Media;
+using namespace Keels::ImageSourceUtil;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_JPG_PATH = "/data/local/tmp/image/";
 static const std::string IMAGE_OUTPUT_JPG_PATH = "/data/local/tmp/";
@@ -89,7 +89,7 @@ public:
     void FlipYuv420(std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize, size_t i);
     void FlipYuv420P010(PixelFormat outfmt, std::string& outname, ImageSize& imageSize, size_t i);
     void ApplyColorSpaceYuv420(std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize,
-        const OHOS::ColorManager::ColorSpace& grColorSpace);
+        const Keels::ColorManager::ColorSpace& grColorSpace);
     void TranslateYuv420(
         std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize, Coordinate& coordinate);
     void TranslateYuv420P010(PixelFormat outfmt, std::string& outname, ImageSize& imageSize, Coordinate& coordinate);
@@ -1451,9 +1451,9 @@ HWTEST_F(JpgYuvTest, JpgYuvTest026, TestSize.Level3)
 }
 
 #ifdef IMAGE_COLORSPACE_FLAG
-// using namespace OHOS::ColorManager;
+// using namespace Keels::ColorManager;
 void JpgYuvTest::ApplyColorSpaceYuv420(std::string& srcjpg, PixelFormat outfmt, std::string& outname,
-    ImageSize& imageSize, const OHOS::ColorManager::ColorSpace& grColorSpace)
+    ImageSize& imageSize, const Keels::ColorManager::ColorSpace& grColorSpace)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -1489,32 +1489,32 @@ HWTEST_F(JpgYuvTest, JpgYuvTest027, TestSize.Level3)
 {
     PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
     const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
-    OHOS::ColorManager::ColorSpace colorSpaces[] = { OHOS::ColorManager::ColorSpace(
-                                                         OHOS::ColorManager::ColorSpaceName::SRGB),
-        OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::ADOBE_RGB),
-        OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::DISPLAY_P3),
-        OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::BT2020) };
+    Keels::ColorManager::ColorSpace colorSpaces[] = { Keels::ColorManager::ColorSpace(
+                                                         Keels::ColorManager::ColorSpaceName::SRGB),
+        Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::ADOBE_RGB),
+        Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::DISPLAY_P3),
+        Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::BT2020) };
     std::filesystem::path dir("applyCorlorSpace");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
     }
     for (size_t j = 0; j < sizeof(outfmt) / sizeof(PixelFormat); j++) {
-        for (size_t i = 0; i < sizeof(colorSpaces) / sizeof(OHOS::ColorManager::ColorSpace); i++) {
+        for (size_t i = 0; i < sizeof(colorSpaces) / sizeof(Keels::ColorManager::ColorSpace); i++) {
             std::string jpgpath = IMAGE_INPUT_JPG_PATH;
             jpgpath.append("test-treeodd-444.jpg");
             std::string outname;
             outname.append("testhw");
             switch (colorSpaces[i].GetColorSpaceName()) {
-                case OHOS::ColorManager::ColorSpaceName::SRGB:
+                case Keels::ColorManager::ColorSpaceName::SRGB:
                     outname.append("-SRGB-");
                     break;
-                case OHOS::ColorManager::ColorSpaceName::ADOBE_RGB:
+                case Keels::ColorManager::ColorSpaceName::ADOBE_RGB:
                     outname.append("-ADOBE_RGB-");
                     break;
-                case OHOS::ColorManager::ColorSpaceName::DISPLAY_P3:
+                case Keels::ColorManager::ColorSpaceName::DISPLAY_P3:
                     outname.append("-DISPLAY_P3-");
                     break;
-                case OHOS::ColorManager::ColorSpaceName::BT2020:
+                case Keels::ColorManager::ColorSpaceName::BT2020:
                     outname.append("-BT2020-");
                     break;
                 default:
@@ -1905,4 +1905,4 @@ HWTEST_F(JpgYuvTest, JpgRgbaTest006, TestSize.Level3)
     GTEST_LOG_(INFO) << "JpgYuvTest: JpgRgbaTest006 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

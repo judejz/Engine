@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSPointerRenderManagerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -138,4 +138,4 @@ HWTEST_F(RSPointerRenderManagerTest, ColorPickerWithoutImage, TestSize.Level1)
     RSPointerRenderManager::GetInstance().ProcessColorPicker(rsUniRenderProcessor, paintFilterCanvas.GetGPUContext());
     RSPointerRenderManager::GetInstance().SetCacheImgForPointer(nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

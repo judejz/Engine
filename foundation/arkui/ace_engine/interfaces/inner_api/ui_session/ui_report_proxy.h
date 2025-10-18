@@ -22,7 +22,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT UiReportProxy : public IRemoteProxy<ReportService> {
 public:
     explicit UiReportProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<ReportService>(impl) {};
@@ -66,5 +66,5 @@ public:
 private:
     static inline BrokerDelegator<UiReportProxy> delegator_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_UI_CONTENT_PROXY_H

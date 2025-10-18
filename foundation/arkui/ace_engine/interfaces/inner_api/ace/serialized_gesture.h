@@ -18,10 +18,10 @@
 
 #include <vector>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct SerializedGesture {
     std::vector<char> data;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_SERIALIZED_GESTURE_H

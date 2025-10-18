@@ -19,7 +19,7 @@
 #include "core/components/xcomponent/xcomponent_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class ACE_EXPORT DOMXComponent final : public DOMNode {
     DECLARE_ACE_TYPE(DOMXComponent, DOMNode);
 
@@ -41,6 +41,6 @@ protected:
 private:
     RefPtr<XComponentComponent> xComponentChild_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_XCOMPONENT_H

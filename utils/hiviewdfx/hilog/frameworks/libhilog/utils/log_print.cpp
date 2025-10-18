@@ -22,7 +22,7 @@
 #include "log_utils.h"
 #include "log_print.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 
@@ -200,4 +200,4 @@ void LogPrintWithFormat(const LogContent& content, const LogFormat& format, std:
     return;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

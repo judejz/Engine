@@ -19,7 +19,7 @@
 #include "platform/common/rs_log.h"
 #include "transaction/rs_transaction_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSMessageProcessor& RSMessageProcessor::Instance()
 {
@@ -86,4 +86,4 @@ std::unordered_map<uint32_t, std::shared_ptr<RSTransactionData>>&& RSMessageProc
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

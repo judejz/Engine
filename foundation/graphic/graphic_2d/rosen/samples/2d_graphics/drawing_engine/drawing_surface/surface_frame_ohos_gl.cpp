@@ -15,7 +15,7 @@
 
 #include "surface_frame_ohos_gl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 SurfaceFrameOhosGl::SurfaceFrameOhosGl(int32_t width, int32_t height)
     : SurfaceFrameOhos(width, height), eglSurface_(EGL_NO_SURFACE),
@@ -39,4 +39,4 @@ void SurfaceFrameOhosGl::SetSurface(EGLSurface surface)
     eglSurface_ = surface;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

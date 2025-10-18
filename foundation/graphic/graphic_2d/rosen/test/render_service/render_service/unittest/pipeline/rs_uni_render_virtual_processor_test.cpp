@@ -27,13 +27,13 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
 namespace {
 constexpr uint32_t DEFAULT_CANVAS_WIDTH = 800;
 constexpr uint32_t DEFAULT_CANVAS_HEIGHT = 600;
 } // namespace
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUniRenderVirtualProcessorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -264,7 +264,7 @@ HWTEST_F(RSUniRenderVirtualProcessorTest, ProcessDisplaySurfaceTest, TestSize.Le
     auto displayDrawable =
         static_cast<RSDisplayRenderNodeDrawable*>(RSDisplayRenderNodeDrawable::OnGenerate(rsDisplayRenderNode));
     auto surfaceHandler = displayDrawable->GetRSSurfaceHandlerOnDraw();
-    surfaceHandler->buffer_.buffer = OHOS::SurfaceBuffer::Create();
+    surfaceHandler->buffer_.buffer = Keels::SurfaceBuffer::Create();
     processor->ProcessDisplaySurface(*rsDisplayRenderNode);
     EXPECT_FALSE(processor->forceCPU_);
 }
@@ -286,4 +286,4 @@ HWTEST_F(RSUniRenderVirtualProcessorTest, CanvasClipRegion_001, TestSize.Level2)
     auto canvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
     virtualProcessor->CanvasClipRegion(*canvas, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

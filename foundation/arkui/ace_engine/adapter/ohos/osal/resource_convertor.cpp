@@ -15,7 +15,7 @@
 
 #include "adapter/ohos/osal/resource_convertor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 Global::Resource::DeviceType ConvertDeviceTypeToGlobal(DeviceType type)
 {
@@ -159,4 +159,4 @@ double ConvertDensityToAce(Global::Resource::ScreenDensity density)
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -15,7 +15,7 @@
 
 #include "core/common/ime/text_input_action.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 TextInputAction CastToTextInputAction(int32_t value)
 {
@@ -25,4 +25,4 @@ TextInputAction CastToTextInputAction(int32_t value)
     return static_cast<TextInputAction>(value);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

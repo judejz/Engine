@@ -19,7 +19,7 @@
 #include "common/rs_common_def.h"
 #include "rs_frame_rate_range.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class FillMode {
     NONE,
@@ -145,6 +145,6 @@ protected:
     FinishCallbackType finishCallbackType_ { FinishCallbackType::TIME_SENSITIVE };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_ANIMATION_TIMING_PROTOCOL_H

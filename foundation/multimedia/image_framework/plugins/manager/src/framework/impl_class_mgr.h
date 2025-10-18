@@ -26,7 +26,7 @@
 #include "priority_scheme.h"
 #include "singleton.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class ImplClass;
 class Plugin;
@@ -59,6 +59,6 @@ private:
     ServiceClassMultimap srvSearchMultimap_;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // IMPL_CLASS_MGR_H

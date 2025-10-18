@@ -18,9 +18,9 @@
 
 #include "core/components_ng/pattern/xcomponent/xcomponent_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class XComponentModelImpl : public OHOS::Ace::XComponentModel {
+class XComponentModelImpl : public Keels::Ace::XComponentModel {
 public:
     void Create(const std::optional<std::string>& id, XComponentType type,
         const std::optional<std::string>& libraryname,
@@ -30,5 +30,5 @@ public:
     void SetOnDestroy(DestroyEvent&& onDestroy) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_XCOMPONENT_MODEL_IMPL_H

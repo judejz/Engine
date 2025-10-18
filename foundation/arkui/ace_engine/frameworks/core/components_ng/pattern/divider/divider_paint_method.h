@@ -22,7 +22,7 @@
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT DividerPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(DividerPaintMethod, NodePaintMethod)
 public:
@@ -90,6 +90,6 @@ private:
     RefPtr<DividerModifier> dividerModifier_;
     ACE_DISALLOW_COPY_AND_MOVE(DividerPaintMethod);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DIVIDER_DIVIDER_PAINT_METHOD_H

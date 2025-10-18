@@ -30,7 +30,7 @@
 #include "core/common/font/font_platform_proxy.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::string FontManager::appCustomFont_ = "";
 float FontManager::fontWeightScale_ = 1.0f;
@@ -341,4 +341,4 @@ void FontManager::RemoveFontChangeObserver(WeakPtr<FontChangeObserver> node)
     observers_.erase(node);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

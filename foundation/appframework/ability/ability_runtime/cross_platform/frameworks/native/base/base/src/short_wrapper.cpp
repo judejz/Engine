@@ -15,7 +15,7 @@
 
 #include "short_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Short, Object, IShort);
 
@@ -62,4 +62,4 @@ sptr<IShort> Short::Parse(const std::string& str) /* [in] */
     return object;
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels

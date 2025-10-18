@@ -28,7 +28,7 @@
 #endif
 #include "texgine/utils/exlog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define SUCCESSED 0
@@ -541,4 +541,4 @@ void FontConfigJson::Dump() const
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

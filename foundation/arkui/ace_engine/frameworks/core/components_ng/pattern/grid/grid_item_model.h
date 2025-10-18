@@ -21,7 +21,7 @@
 #include <mutex>
 #include "core/components_ng/pattern/grid/grid_item_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT GridItemModel {
 public:
     static GridItemModel* GetInstance();
@@ -45,5 +45,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_ITEM_MODEL_H

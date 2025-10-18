@@ -18,12 +18,12 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/video/video_component_v2.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void VideoModelImpl::Create(const RefPtr<VideoControllerV2>& videoController)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto videoComponent = AceType::MakeRefPtr<OHOS::Ace::VideoComponentV2>();
+    auto videoComponent = AceType::MakeRefPtr<Keels::Ace::VideoComponentV2>();
     videoComponent->SetSaveComponentEvent([videoComponent](std::unordered_map<std::string, RefPtr<Component>> map) {
         videoComponent->SetGestureComponentMap(std::move(map));
     });
@@ -173,4 +173,4 @@ void VideoModelImpl::SetOnFullScreenChange(VideoEventFunc&& onFullScreenChange)
     videoComponent->SetFullscreenChangeEventId(
         EventMarker([func = std::move(onFullScreenChange)](const std::string& param) { func(param); }));
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

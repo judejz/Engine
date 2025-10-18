@@ -26,12 +26,12 @@
 #ifndef USE_GRAPHIC_TEXT_GINE
 using namespace rosen;
 #else
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 #endif
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 class OH_Drawing_RosenConverterTest : public testing::Test {};
 
 /*
@@ -498,7 +498,7 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest009, TestSi
 
 HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest010, TestSize.Level1)
 {
-    OHOS::Rosen::Drawing::Point offset;
+    Keels::Rosen::Drawing::Point offset;
     TextShadow textShadow(Rosen::Drawing::Color::COLOR_BLACK, offset, 0.0);
     TextStyle style;
 #ifndef USE_GRAPHIC_TEXT_GINE
@@ -578,4 +578,4 @@ HWTEST_F(OH_Drawing_RosenConverterTest, OH_Drawing_RosenConverterTest014, TestSi
     TypographyProperties::PositionAndAffinity TxtConvertPosAndAffinity();
 #endif
 }
-} // namespace OHOS
+} // namespace Keels

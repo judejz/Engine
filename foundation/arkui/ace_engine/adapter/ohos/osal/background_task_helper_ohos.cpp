@@ -21,7 +21,7 @@
 
 #include "core/common/ace_application_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 BackgroundTaskHelper& BackgroundTaskHelper::GetInstance()
 {
@@ -36,7 +36,7 @@ bool BackgroundTaskHelperOhos::HasBackgroundTask()
 
     std::vector<std::shared_ptr<BackgroundTaskMgr::ContinuousTaskCallbackInfo>> continuousTaskList;
     ErrCode code = BackgroundTaskMgr::BackgroundTaskMgrHelper::GetContinuousTaskApps(continuousTaskList);
-    if (code != OHOS::ERR_OK) {
+    if (code != Keels::ERR_OK) {
         TAG_LOGW(AceLogTag::ACE_VIDEO, "uid=%{public}d no continuous task list, code=%{public}d", creatorUid, code);
         return false;
     }
@@ -58,4 +58,4 @@ bool BackgroundTaskHelperOhos::HasBackgroundTask()
     return false;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

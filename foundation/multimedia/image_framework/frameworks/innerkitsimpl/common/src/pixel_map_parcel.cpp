@@ -34,7 +34,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PixelMapParcel"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 
@@ -61,7 +61,7 @@ void PixelMapParcel::ReleaseMemory(AllocatorType allocType, void* addr, void* co
     }
 }
 
-uint8_t* PixelMapParcel::ReadAshmemDataFromParcel(OHOS::MessageParcel& data, int32_t bufferSize, int32_t*& context)
+uint8_t* PixelMapParcel::ReadAshmemDataFromParcel(Keels::MessageParcel& data, int32_t bufferSize, int32_t*& context)
 {
     uint8_t* base = nullptr;
     int fd = data.ReadFileDescriptor();
@@ -87,7 +87,7 @@ uint8_t* PixelMapParcel::ReadAshmemDataFromParcel(OHOS::MessageParcel& data, int
     return base;
 }
 
-uint8_t* PixelMapParcel::ReadHeapDataFromParcel(OHOS::MessageParcel& data, int32_t bufferSize)
+uint8_t* PixelMapParcel::ReadHeapDataFromParcel(Keels::MessageParcel& data, int32_t bufferSize)
 {
     const uint8_t* addr = data.ReadBuffer(bufferSize);
     uint8_t* base = nullptr;
@@ -113,7 +113,7 @@ uint8_t* PixelMapParcel::ReadHeapDataFromParcel(OHOS::MessageParcel& data, int32
     return base;
 }
 
-std::unique_ptr<PixelMap> PixelMapParcel::CreateFromParcel(OHOS::MessageParcel& data)
+std::unique_ptr<PixelMap> PixelMapParcel::CreateFromParcel(Keels::MessageParcel& data)
 {
     unique_ptr<PixelMap> pixelMap = make_unique<PixelMap>();
     if (pixelMap == nullptr) {
@@ -150,7 +150,7 @@ std::unique_ptr<PixelMap> PixelMapParcel::CreateFromParcel(OHOS::MessageParcel& 
     return pixelMap;
 }
 
-bool PixelMapParcel::WriteImageInfo(PixelMap* pixelMap, OHOS::MessageParcel& data)
+bool PixelMapParcel::WriteImageInfo(PixelMap* pixelMap, Keels::MessageParcel& data)
 {
     int32_t bufferSize = pixelMap->GetByteCount();
     if (static_cast<size_t>(bufferSize + PIXEL_MAP_INFO_MAX_LENGTH) > data.GetDataCapacity() &&
@@ -193,7 +193,7 @@ bool PixelMapParcel::WriteImageInfo(PixelMap* pixelMap, OHOS::MessageParcel& dat
     return true;
 }
 
-bool PixelMapParcel::WriteToParcel(PixelMap* pixelMap, OHOS::MessageParcel& data)
+bool PixelMapParcel::WriteToParcel(PixelMap* pixelMap, Keels::MessageParcel& data)
 {
     if (pixelMap == nullptr) {
         return false;
@@ -229,4 +229,4 @@ bool PixelMapParcel::WriteToParcel(PixelMap* pixelMap, OHOS::MessageParcel& data
     return true;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

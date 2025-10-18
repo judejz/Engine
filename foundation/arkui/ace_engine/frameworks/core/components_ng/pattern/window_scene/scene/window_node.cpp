@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/window_scene/scene/window_pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float MOUSE_RECT_HOT_VP = 4.0f;
 constexpr float TOUCH_RECT_HOT_VP = 20.0f;
@@ -149,4 +149,4 @@ RectF WindowNode::ConvertHotRect(const RectF& rect, int32_t sourceType)
     RectF rectHot(hotX, hotY, hotWidth, hotHeight);
     return rectHot;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

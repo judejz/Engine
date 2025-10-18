@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class EglWrapperLayerTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -96,4 +96,4 @@ HWTEST_F(EglWrapperLayerTest, InitBundleInfo001, Level1)
     bool result = EglWrapperLayer::GetInstance().InitBundleInfo();
     ASSERT_FALSE(result);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

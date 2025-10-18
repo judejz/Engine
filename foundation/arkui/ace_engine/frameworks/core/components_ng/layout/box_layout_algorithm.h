@@ -19,7 +19,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/components_ng/layout/layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // BoxLayout is the class for box type measure, layout.
 class ACE_FORCE_EXPORT BoxLayoutAlgorithm : public LayoutAlgorithm {
     DECLARE_ACE_TYPE(BoxLayoutAlgorithm, LayoutAlgorithm)
@@ -48,6 +48,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(BoxLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_LAYOUTS_BOX_LAYOUT_ALGORITHM_H

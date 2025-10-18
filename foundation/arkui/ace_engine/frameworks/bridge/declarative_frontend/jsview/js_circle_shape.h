@@ -19,7 +19,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_shape_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSCircleShape : public JSShapeAbstract {
     DECLARE_ACE_TYPE(JSCircleShape, JSShapeAbstract);
@@ -30,5 +30,5 @@ public:
     static void DestructorCallback(JSCircleShape* obj);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_CIRCLE_SHAPE_H

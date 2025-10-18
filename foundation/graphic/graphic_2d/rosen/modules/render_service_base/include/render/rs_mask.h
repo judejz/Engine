@@ -26,7 +26,7 @@
 #endif
 #include "transaction/rs_marshalling_helper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class MaskType { NONE = 0, SVG, GRADIENT, PATH, PIXEL_MAP };
 
@@ -95,6 +95,6 @@ private:
     std::shared_ptr<Drawing::Image> image_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_MASK_H

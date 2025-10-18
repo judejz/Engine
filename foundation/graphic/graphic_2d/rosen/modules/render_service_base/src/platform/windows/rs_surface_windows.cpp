@@ -22,7 +22,7 @@
 #include "platform/common/rs_log.h"
 #include "rs_surface_frame_windows.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSSurfaceWindows::RSSurfaceWindows(OnRenderFunc onRender) : onRender_(onRender) {}
 
@@ -189,4 +189,4 @@ void RSSurfaceWindows::ResetBufferAge()
     ROSEN_LOGD("RSSurfaceWindows: Reset Buffer Age!");
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

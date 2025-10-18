@@ -24,7 +24,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr int64_t SEC_TO_MICROSEC = 1000000;
@@ -200,4 +200,4 @@ bool IsDayTime(const TimeOfZone& timeOfZone)
            LessNotEqual(timeOfZone.hour24_, DAY_TIME_UPPER_LIMIT);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -20,8 +20,8 @@
 #include <event_handler.h>
 #include <iostream>
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 
 static const int DRAWING_WIDTH = 1200;
 static const int DRAWING_HEIGHT = 800;
@@ -30,7 +30,7 @@ static const int SYNC_WAIT_TIMEOUT = 100;
 void RenderContextSample::Run()
 {
     std::cout << "start to HdiBackend::GetInstance" << std::endl;
-    backend_ = OHOS::Rosen::HdiBackend::GetInstance();
+    backend_ = Keels::Rosen::HdiBackend::GetInstance();
     if (backend_ == nullptr) {
         std::cout << "HdiBackend::GetInstance fail" << std::endl;
         return;
@@ -55,8 +55,8 @@ void RenderContextSample::Run()
 
     sleep(1);
 
-    auto runner = OHOS::AppExecFwk::EventRunner::Create(false);
-    auto handler = std::make_shared<OHOS::AppExecFwk::EventHandler>(runner);
+    auto runner = Keels::AppExecFwk::EventRunner::Create(false);
+    auto handler = std::make_shared<Keels::AppExecFwk::EventHandler>(runner);
     handler->PostTask([this]() { this->Init(); });
     runner->Run();
 }
@@ -113,14 +113,14 @@ void RenderContextSample::Init()
 
 void RenderContextSample::Sync(int64_t, void* data)
 {
-    struct OHOS::FrameCallback cb = {
+    struct Keels::FrameCallback cb = {
         .frequency_ = freq_,
         .timestamp_ = 0,
         .userdata_ = data,
         .callback_ = [this, data]() { this->Sync(SYNC_FUNC_ARG, data); },
     };
 
-    OHOS::VsyncError ret = OHOS::VsyncHelper::Current()->RequestFrameCallback(cb);
+    Keels::VsyncError ret = Keels::VsyncHelper::Current()->RequestFrameCallback(cb);
     if (ret) {
         std::cout << "RequestFrameCallback inner " << ret << std::endl;
     }
@@ -164,7 +164,7 @@ void RenderContextSample::OnBufferAvailable() {}
 
 SurfaceError RenderContextSample::ProduceBackGroundBuffer(uint32_t width, uint32_t height)
 {
-    OHOS::sptr<SurfaceBuffer> buffer;
+    Keels::sptr<SurfaceBuffer> buffer;
     int32_t releaseFence = -1;
     BufferRequestConfig config = {
         .width = width,
@@ -339,7 +339,7 @@ bool RenderContextSample::FillDrawingLayer(
         return false;
     }
 
-    OHOS::sptr<SurfaceBuffer> cbuffer = nullptr;
+    Keels::sptr<SurfaceBuffer> cbuffer = nullptr;
     int32_t fence = -1;
     int64_t timestamp;
     Rect damage;
@@ -389,7 +389,7 @@ bool RenderContextSample::FillBackGroundLayer(
         return false;
     }
 
-    OHOS::sptr<SurfaceBuffer> cbuffer = nullptr;
+    Keels::sptr<SurfaceBuffer> cbuffer = nullptr;
     int32_t fence = -1;
     int64_t timestamp;
     Rect damage;

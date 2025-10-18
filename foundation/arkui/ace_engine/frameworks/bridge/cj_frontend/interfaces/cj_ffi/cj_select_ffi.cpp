@@ -22,8 +22,8 @@
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/pattern/select/select_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 VectorNativeSelectOptionHandle FFICJCreateVectorNativeSelectOption(int64_t size)

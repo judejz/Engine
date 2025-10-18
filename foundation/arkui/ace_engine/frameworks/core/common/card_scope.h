@@ -23,7 +23,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr uint64_t INVALID_CARD_ID = 0;
 
@@ -51,6 +51,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(CardScope);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_CARD_SCOPE_H

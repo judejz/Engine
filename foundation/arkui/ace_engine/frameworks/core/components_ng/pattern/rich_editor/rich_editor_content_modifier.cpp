@@ -18,9 +18,9 @@
 #include "core/components_ng/render/drawing.h"
 #include "base/log/ace_trace.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RichEditorContentModifier::RichEditorContentModifier(const std::optional<TextStyle>& textStyle,
-    const ParagraphManager* pManager, const WeakPtr<OHOS::Ace::NG::Pattern>& pattern)
+    const ParagraphManager* pManager, const WeakPtr<Keels::Ace::NG::Pattern>& pattern)
     : TextContentModifier(textStyle, pattern), pManager_(pManager), pattern_(pattern)
 {
     auto richEditorPattern = AceType::DynamicCast<RichEditorPattern>(pattern_.Upgrade());
@@ -86,4 +86,4 @@ void RichEditorContentModifier::PaintCustomSpan(DrawingContext& drawingContext)
         customSpanPlaceholder.onDraw(drawingContext, customSpanOptions);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

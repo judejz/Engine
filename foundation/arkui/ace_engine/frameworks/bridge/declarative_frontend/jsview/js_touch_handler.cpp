@@ -17,9 +17,9 @@
 
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-RefPtr<OHOS::Ace::SingleChild> JSTouchHandler::CreateComponent(const JSCallbackInfo& args)
+RefPtr<Keels::Ace::SingleChild> JSTouchHandler::CreateComponent(const JSCallbackInfo& args)
 {
     auto touchComponent = ViewStackProcessor::GetInstance()->GetTouchListenerComponent();
 
@@ -140,4 +140,4 @@ void JSTouchHandler::JSBind(BindingTarget globalObj)
     JSClass<JSTouchHandler>::CustomMethod("onCancel", &JSTouchHandler::JsHandlerOnCancel);
     JSClass<JSTouchHandler>::Bind<>(globalObj);
 }
-}; // namespace OHOS::Ace::Framework
+}; // namespace Keels::Ace::Framework

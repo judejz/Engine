@@ -18,7 +18,7 @@
 #include "plugin_export.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 class WebpPluginExportTest : public testing::Test {
 public:
@@ -41,4 +41,4 @@ HWTEST_F(WebpPluginExportTest, PluginExternalCreate001, TestSize.Level3)
     GTEST_LOG_(INFO) << "WebpPluginExportTest: PluginExternalCreate001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

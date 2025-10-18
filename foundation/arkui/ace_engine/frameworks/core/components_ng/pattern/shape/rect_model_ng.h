@@ -21,9 +21,9 @@
 #include "core/components_ng/pattern/shape/rect_model.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT RectModelNG : public OHOS::Ace::RectModel {
+class ACE_EXPORT RectModelNG : public Keels::Ace::RectModel {
 public:
     void Create() override;
     void SetRadiusWidth(const Dimension& value) override;
@@ -49,6 +49,6 @@ private:
     static void UpdateRadius(FrameNode* frameNode, const Radius& radius);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_RECT_MODEL_NG_H

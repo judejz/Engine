@@ -20,10 +20,10 @@
 
 #include "core/components_ng/pattern/effect_component/effect_component_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class EffectComponentModelImpl : public EffectComponentModel {
 public:
     void Create() override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_EFFECT_COMPONENT_MODEL_IMPL_H

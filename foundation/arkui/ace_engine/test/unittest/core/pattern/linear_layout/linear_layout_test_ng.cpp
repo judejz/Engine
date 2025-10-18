@@ -44,7 +44,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float FULL_SCREEN_WIDTH = 720.0f;
 constexpr float FULL_SCREEN_HEIGHT = 1136.0f;
@@ -1118,4 +1118,4 @@ HWTEST_F(LinearLayoutTestNg, LinearLayoutPatternTest001, TestSize.Level1)
     EXPECT_NE(rowLayoutProperty, nullptr);
     EXPECT_EQ(rowPattern->isVertical_, false);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

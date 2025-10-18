@@ -22,7 +22,7 @@
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSCommand;
 using UnmarshallingFunc = RSCommand* (*)(Parcel& parcel);
@@ -52,6 +52,6 @@ public:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_COMMAND_FACTORY_H

@@ -22,9 +22,9 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/navigator/navigator_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT NavigatorModelNG : public OHOS::Ace::NavigatorModel {
+class ACE_EXPORT NavigatorModelNG : public Keels::Ace::NavigatorModel {
 public:
     void Create() override;
     void SetType(NavigatorType value) override;
@@ -40,6 +40,6 @@ public:
     static void SetActive(FrameNode* frameNode, bool active);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATOR_NAVIGATOR_MODEL_NG_H

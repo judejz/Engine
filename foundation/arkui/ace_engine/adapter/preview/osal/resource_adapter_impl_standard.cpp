@@ -22,7 +22,7 @@
 #include "core/common/container.h"
 #include "core/components/theme/theme_attributes.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 #ifdef WINDOWS_PLATFORM
@@ -502,7 +502,7 @@ ColorMode ResourceAdapterImpl::GetResourceColorMode() const
     CHECK_NULL_RETURN(resourceManager_, ColorMode::LIGHT);
     std::unique_ptr<Global::Resource::ResConfig> resConfig(Global::Resource::CreateResConfig());
     resourceManager_->GetResConfig(*resConfig);
-    return resConfig->GetColorMode() == OHOS::Global::Resource::ColorMode::DARK ? ColorMode::DARK : ColorMode::LIGHT;
+    return resConfig->GetColorMode() == Keels::Global::Resource::ColorMode::DARK ? ColorMode::DARK : ColorMode::LIGHT;
 }
 
 RefPtr<ResourceAdapter> ResourceAdapterImpl::GetOverrideResourceAdapter(
@@ -522,4 +522,4 @@ RefPtr<ResourceAdapter> ResourceAdapterImpl::GetOverrideResourceAdapter(
     auto overrideResMgr = resourceManager_->GetOverrideResourceManager(overrideResConfig);
     return AceType::MakeRefPtr<ResourceAdapterImpl>(overrideResMgr);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

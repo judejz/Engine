@@ -21,7 +21,7 @@
 #include "sync_fence_tracker.h"
 #include "sync_fence.h"
 
-namespace OHOS {
+namespace Keels {
 class AcquireFenceTracker {
 public:
     AcquireFenceTracker() = default;
@@ -33,5 +33,5 @@ public:
 private:
     static SyncFenceTracker* tracker_;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // UTILS_INCLUDE_SYNC_FENCE_TRACKER_H

@@ -21,7 +21,7 @@
 #include "core/animation/animator.h"
 #include "core/animation/curve_animation.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class SliderEvent {
     MOVE_START = 0,
@@ -60,6 +60,6 @@ private:
     TouchRegionPoint topLeftPoint_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SLIDER_RENDER_SLIDER_H

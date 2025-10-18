@@ -50,7 +50,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/components/common/properties/text_style_parser.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<TextFieldModel> TextFieldModel::instance_ = nullptr;
 std::mutex TextFieldModel::mutex_;
@@ -74,9 +74,9 @@ TextFieldModel* TextFieldModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 namespace {
 
@@ -1172,7 +1172,7 @@ void JSTextField::SetPasswordIcon(const JSCallbackInfo& info)
 
 void JSTextField::UpdateDecoration(const RefPtr<BoxComponent>& boxComponent,
     const RefPtr<TextFieldComponent>& component, const Border& boxBorder,
-    const OHOS::Ace::RefPtr<OHOS::Ace::TextFieldTheme>& textFieldTheme)
+    const Keels::Ace::RefPtr<Keels::Ace::TextFieldTheme>& textFieldTheme)
 {
     if (!textFieldTheme) {
         return;
@@ -1753,4 +1753,4 @@ void JSTextField::SetEnablePreviewText(const JSCallbackInfo& info)
     }
     TextFieldModel::GetInstance()->SetEnablePreviewText(jsValue->ToBoolean());
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

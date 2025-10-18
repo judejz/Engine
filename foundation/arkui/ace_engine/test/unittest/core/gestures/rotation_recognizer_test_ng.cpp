@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RotationRecognizerTestNg : public GesturesCommonTestNg {
 public:
     static void SetUpTestSuite();
@@ -1049,4 +1049,4 @@ HWTEST_F(RotationRecognizerTestNg, RotationRecognizerHandleAxisEventTest004, Tes
     recognizer->HandleTouchCancelEvent(event);
     EXPECT_EQ(recognizer->refereeState_, RefereeState::SUCCEED);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

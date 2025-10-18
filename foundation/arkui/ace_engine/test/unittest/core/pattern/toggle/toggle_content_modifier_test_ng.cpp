@@ -35,7 +35,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr bool IS_ON = true;
 constexpr int BIG_INT = 100000000;
@@ -1967,4 +1967,4 @@ HWTEST_F(ToggleContentModifierTestNg, ToggleContentModifierTest053, TestSize.Lev
     }
     EXPECT_EQ(isOn, IS_ON);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

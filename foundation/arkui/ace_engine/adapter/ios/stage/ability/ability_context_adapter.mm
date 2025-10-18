@@ -35,7 +35,7 @@ dispatch_async(dispatch_get_main_queue(), block);\
 #define URL_QUERY_PARAMS_KEY @"params"
 #define ABILITY_NAME @"Ability"
 
-namespace OHOS::AbilityRuntime::Platform {
+namespace Keels::AbilityRuntime::Platform {
 namespace {
 NSString * GetOCstring(const std::string& c_string)
 {
@@ -203,7 +203,7 @@ void AbilityContextAdapter::TerminateSelf(const std::string& instanceName)
 
         if (topVC.presentingViewController) {
             [topVC dismissViewControllerAnimated:YES completion:nil];
-            OHOS::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnDestroy(instanceName);
+            Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnDestroy(instanceName);
             return;
         }
 
@@ -213,7 +213,7 @@ void AbilityContextAdapter::TerminateSelf(const std::string& instanceName)
         }
         if (size == 1) {
             NSLog(@"%s, exit", __func__);
-            OHOS::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnDestroy(instanceName);
+            Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnDestroy(instanceName);
         }
         if ([topVC respondsToSelector:@selector(instanceName)]&&[topVC.instanceName isEqualToString:targetName]) {
             NSLog(@"%s, pop", __func__);

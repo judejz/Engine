@@ -32,7 +32,7 @@
 #include <iostream>
 #include "../include/observer.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace std;
 
 // 被观察者类，一个图书列表

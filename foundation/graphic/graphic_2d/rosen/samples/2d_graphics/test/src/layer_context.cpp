@@ -19,7 +19,7 @@
 
 #include "hdi_log.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 
@@ -30,7 +30,7 @@ LayerContext::LayerContext(GraphicIRect dst, GraphicIRect src, uint32_t zorder, 
     cSurface_->SetDefaultWidthAndHeight(src.w, src.h);
     cSurface_->SetDefaultUsage(BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA);
 
-    OHOS::sptr<IBufferProducer> producer = cSurface_->GetProducer();
+    Keels::sptr<IBufferProducer> producer = cSurface_->GetProducer();
     pSurface_ = Surface::CreateSurfaceAsProducer(producer);
     cSurface_->RegisterConsumerListener(this);
 
@@ -55,7 +55,7 @@ const std::shared_ptr<HdiLayerInfo> LayerContext::GetHdiLayer()
 
 SurfaceError LayerContext::DrawBuffer(TestFunc testFunc)
 {
-    OHOS::sptr<SurfaceBuffer> buffer;
+    Keels::sptr<SurfaceBuffer> buffer;
     int32_t releaseFence = -1;
     BufferRequestConfig config = {
         .width = src_.w,
@@ -101,10 +101,10 @@ SurfaceError LayerContext::DrawBuffer(TestFunc testFunc)
 
 SurfaceError LayerContext::FillHDILayer()
 {
-    OHOS::sptr<SurfaceBuffer> buffer = nullptr;
+    Keels::sptr<SurfaceBuffer> buffer = nullptr;
     int32_t acquireFence = -1;
     int64_t timestamp;
-    OHOS::Rect damage;
+    Keels::Rect damage;
     SurfaceError ret = cSurface_->AcquireBuffer(buffer, acquireFence, timestamp, damage);
     UniqueFd acquireFenceFd(acquireFence);
     if (ret != SURFACE_ERROR_OK) {

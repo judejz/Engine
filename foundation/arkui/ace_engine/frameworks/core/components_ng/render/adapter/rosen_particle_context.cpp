@@ -17,7 +17,7 @@
 
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RosenRenderContext;
 void RosenRenderParticle::UpdateDisturbance(
     const RefPtr<FrameNode>& frameNode, const std::vector<ParticleDisturbance>& disturbanceArray)
@@ -73,4 +73,4 @@ void RosenRenderParticle::updateEmitterPosition(const RefPtr<FrameNode>& frameNo
         rsNode->SetEmitterUpdater(emitUpdater);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

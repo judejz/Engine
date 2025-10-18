@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {} // namespace
 
 class CommonViewTestNg : public testing::Test {
@@ -46,4 +46,4 @@ HWTEST_F(CommonViewTestNg, CommonViewTest001, TestSize.Level1)
     EXPECT_EQ(blankNode->IsAtomicNode(), false);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

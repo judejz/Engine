@@ -20,7 +20,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "core/components_ng/pattern/particle/particle_model_ng.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSParticle : public JSViewAbstract, public JSInteractableView {
 public:
     static void Create(const JSCallbackInfo& info);
@@ -32,5 +32,5 @@ public:
     static void JsEmitter(const JSCallbackInfo& args);
     static void ParseEmitterProperty(std::vector<EmitterProperty>& dataArray, const JSRef<JSObject>& paramObj);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_PARTICLE_H

@@ -18,7 +18,7 @@
 
 #include "core/components_ng/animation/animatable_arithmetic.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class AnimatableArithmeticProxy : public AnimatableArithmetic<AnimatableArithmeticProxy> {
 public:
     AnimatableArithmeticProxy() = default;
@@ -75,6 +75,6 @@ public:
 private:
     RefPtr<CustomAnimatableArithmetic> object_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMPONENTS_NG_PROPERTIES_ANIMATABLE_ARITHMETIC_PROXY_H

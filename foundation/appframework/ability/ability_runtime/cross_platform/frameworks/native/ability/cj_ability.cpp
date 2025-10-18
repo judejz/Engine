@@ -23,14 +23,14 @@
 #include "cj_ability_object.h"
 #include "window_view_adapter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 namespace {
-sptr<OHOS::Rosen::CJWindowStageImpl> CreateCJWindowStage(std::shared_ptr<Rosen::WindowStage> windowStage)
+sptr<Keels::Rosen::CJWindowStageImpl> CreateCJWindowStage(std::shared_ptr<Rosen::WindowStage> windowStage)
 {
     auto id = OHOS_CreateCJWindowStage(windowStage);
-    return OHOS::FFI::FFIData::GetData<OHOS::Rosen::CJWindowStageImpl>(id);
+    return Keels::FFI::FFIData::GetData<Keels::Rosen::CJWindowStageImpl>(id);
 }
 } // namespace
 
@@ -120,4 +120,4 @@ void CJAbility::OnWindowStageCreated()
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

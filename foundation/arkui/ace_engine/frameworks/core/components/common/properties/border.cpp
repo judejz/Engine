@@ -15,7 +15,7 @@
 
 #include "core/components/common/properties/border.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 Border::Border(const BorderEdge& left, const BorderEdge& top, const BorderEdge& right, const BorderEdge& bottom)
     : left_(left), top_(top), right_(right), bottom_(bottom)
@@ -80,4 +80,4 @@ BorderEdge Border::GetValidEdge() const
     return BorderEdge();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -25,7 +25,7 @@
 #include "core/animation/scheduler.h"
 #include "core/animation/spring_motion.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class ChainEdgeEffect {
     DEFAULT,
     STRETCH,
@@ -130,5 +130,5 @@ private:
     bool isOverDrag_ = false;
     ChainEdgeEffect edgeEffect_ = ChainEdgeEffect::DEFAULT;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

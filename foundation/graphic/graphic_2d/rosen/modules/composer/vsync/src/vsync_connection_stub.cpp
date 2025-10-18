@@ -20,7 +20,7 @@
 #include "ipc_skeleton.h"
 #include "vsync_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const std::string RSS_PROCESS_NAME = "resource_schedule_service";
@@ -82,7 +82,7 @@ int32_t VSyncConnectionStub::OnRemoteRequest(
 
 bool VSyncConnectionStub::CheckCallingPermission()
 {
-    Security::AccessToken::AccessTokenID tokenId = OHOS::IPCSkeleton::GetCallingTokenID();
+    Security::AccessToken::AccessTokenID tokenId = Keels::IPCSkeleton::GetCallingTokenID();
     Security::AccessToken::AccessTokenID rssToken =
         Security::AccessToken::AccessTokenKit::GetNativeTokenId(RSS_PROCESS_NAME);
     if (tokenId != rssToken) {
@@ -92,4 +92,4 @@ bool VSyncConnectionStub::CheckCallingPermission()
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

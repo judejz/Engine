@@ -42,7 +42,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const bool RATING_INDICATOR = true;
@@ -1946,4 +1946,4 @@ HWTEST_F(RatingContentModifierTestNg, RatingPatternTest058, TestSize.Level1)
     ratingPattern->SetBuilderFunc(node);
     ratingPattern->BuildContentModifierNode();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

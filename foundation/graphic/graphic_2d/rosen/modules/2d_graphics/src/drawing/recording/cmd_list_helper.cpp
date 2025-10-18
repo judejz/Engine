@@ -32,7 +32,7 @@
 #include "skia_adapter/skia_path.h"
 #include "skia_adapter/skia_picture.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 static int ColorTypeToBytesPerPixel(ColorType colorType)
@@ -860,4 +860,4 @@ std::shared_ptr<ExtendObject> CmdListHelper::GetExtendObjectFromCmdList(const Cm
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

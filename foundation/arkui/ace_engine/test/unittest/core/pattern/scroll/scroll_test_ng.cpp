@@ -15,7 +15,7 @@
 
 #include "scroll_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ScrollTestNg::SetUpTestSuite()
 {
     TestNG::SetUpTestSuite();
@@ -2130,4 +2130,4 @@ HWTEST_F(ScrollTestNg, ToJsonValue001, TestSize.Level1)
     EXPECT_EQ(initialOffset->GetString("xOffset"), "");
     EXPECT_EQ(initialOffset->GetString("yOffset"), "");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

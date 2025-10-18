@@ -17,8 +17,8 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiFontManagerRegisterFont(const char* familyName, const char* familySrc)

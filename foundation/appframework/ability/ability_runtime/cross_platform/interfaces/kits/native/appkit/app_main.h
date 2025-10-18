@@ -26,7 +26,7 @@
 #include "event_handler.h"
 
 class NativeReference;
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 using Want = AAFwk::Want;
@@ -72,7 +72,7 @@ private:
     std::shared_ptr<Application> application_ = nullptr;
     std::shared_ptr<AppExecFwk::BundleContainer> bundleContainer_ = nullptr;
     std::shared_ptr<AppExecFwk::EventHandler> eventHandler_ = nullptr;
-    std::shared_ptr<OHOS::AppExecFwk::EventRunner> runner_ = nullptr;
+    std::shared_ptr<Keels::AppExecFwk::EventRunner> runner_ = nullptr;
     int32_t pid_ { 0 };
     int32_t uid_ { 0 };
     static std::shared_ptr<AppMain> instance_;
@@ -80,5 +80,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_APP_MAIN_H

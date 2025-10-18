@@ -19,9 +19,9 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/shape/path_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT PathModelNG : public OHOS::Ace::PathModel {
+class ACE_EXPORT PathModelNG : public Keels::Ace::PathModel {
 public:
     void Create() override;
     void SetCommands(const std::string& pathCmd) override;
@@ -29,6 +29,6 @@ public:
     static void SetCommands(FrameNode* frameNode, const std::string& pathCmd);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_PATH_MODEL_NG_H

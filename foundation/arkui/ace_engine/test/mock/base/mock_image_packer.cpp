@@ -15,11 +15,11 @@
 
 #include "test/mock/base/mock_image_packer.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<MockImagePacker> MockImagePacker::mockImagePacker_ = nullptr;
 
 RefPtr<ImagePacker> ImagePacker::Create()
 {
     return MockImagePacker::mockImagePacker_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

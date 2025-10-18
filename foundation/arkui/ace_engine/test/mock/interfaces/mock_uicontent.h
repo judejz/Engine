@@ -25,7 +25,7 @@
 #include "accessibility_element_info.h"
 #include "serialized_gesture.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class MockUIContent : public UIContent {
 public:
@@ -33,32 +33,32 @@ public:
     ~MockUIContent() override = default;
 
     MOCK_METHOD3(
-        Initialize, UIContentErrorCode(OHOS::Rosen::Window* window, const std::string& url, napi_value storage));
-    MOCK_METHOD3(Initialize, UIContentErrorCode(OHOS::Rosen::Window* window,
+        Initialize, UIContentErrorCode(Keels::Rosen::Window* window, const std::string& url, napi_value storage));
+    MOCK_METHOD3(Initialize, UIContentErrorCode(Keels::Rosen::Window* window,
                                  const std::shared_ptr<std::vector<uint8_t>>& content, napi_value storage));
     MOCK_METHOD3(
-        InitializeByName, UIContentErrorCode(OHOS::Rosen::Window* window, const std::string& name, napi_value storage));
+        InitializeByName, UIContentErrorCode(Keels::Rosen::Window* window, const std::string& name, napi_value storage));
     MOCK_METHOD4(Initialize,
-        void(OHOS::Rosen::Window* window, const std::string& url, napi_value storage, uint32_t focusWindowID));
+        void(Keels::Rosen::Window* window, const std::string& url, napi_value storage, uint32_t focusWindowID));
     MOCK_METHOD0(Foreground, void());
     MOCK_METHOD0(Background, void());
     MOCK_METHOD0(Focus, void());
     MOCK_METHOD0(UnFocus, void());
     MOCK_METHOD0(Destroy, void());
-    MOCK_METHOD1(OnNewWant, void(const OHOS::AAFwk::Want& want));
+    MOCK_METHOD1(OnNewWant, void(const Keels::AAFwk::Want& want));
     MOCK_METHOD3(
-        Restore, UIContentErrorCode(OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage));
+        Restore, UIContentErrorCode(Keels::Rosen::Window* window, const std::string& contentInfo, napi_value storage));
     MOCK_CONST_METHOD0(GetContentInfo, std::string());
     MOCK_METHOD0(DestroyUIDirector, void());
     MOCK_METHOD0(ProcessBackPressed, bool());
-    MOCK_METHOD1(ProcessPointerEvent, bool(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent));
+    MOCK_METHOD1(ProcessPointerEvent, bool(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent));
     MOCK_METHOD2(ProcessPointerEventWithCallback,
-        bool(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback));
-    MOCK_METHOD2(ProcessKeyEvent, bool(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme));
-    MOCK_METHOD1(ProcessAxisEvent, bool(const std::shared_ptr<OHOS::MMI::AxisEvent>& axisEvent));
+        bool(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback));
+    MOCK_METHOD2(ProcessKeyEvent, bool(const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent, bool isPreIme));
+    MOCK_METHOD1(ProcessAxisEvent, bool(const std::shared_ptr<Keels::MMI::AxisEvent>& axisEvent));
     MOCK_METHOD1(ProcessVsyncEvent, bool(uint64_t timeStampNanos));
-    MOCK_METHOD1(UpdateConfiguration, void(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config));
-    MOCK_METHOD2(UpdateWindowMode, void(OHOS::Rosen::WindowMode mode, bool hasDeco));
+    MOCK_METHOD1(UpdateConfiguration, void(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config));
+    MOCK_METHOD2(UpdateWindowMode, void(Keels::Rosen::WindowMode mode, bool hasDeco));
     MOCK_METHOD2(UpdateTitleInTargetPos, void(bool isShow, int32_t height));
     MOCK_METHOD2(UpdateDecorVisible, void(bool visible, bool hasDeco));
     MOCK_METHOD3(HideWindowTitleButton, void(bool hideSplit, bool hideMaximize, bool hideMinimize));
@@ -70,12 +70,12 @@ public:
     MOCK_METHOD1(NotifyMemoryLevel, void(int32_t level));
     MOCK_METHOD1(SetAppWindowTitle, void(const std::string& title));
     MOCK_METHOD1(SetAppWindowIcon, void(const std::shared_ptr<Media::PixelMap>& pixelMap));
-    MOCK_METHOD3(PreInitializeForm, void(OHOS::Rosen::Window* window, const std::string& url, napi_value storage));
+    MOCK_METHOD3(PreInitializeForm, void(Keels::Rosen::Window* window, const std::string& url, napi_value storage));
     MOCK_METHOD0(RunFormPage, void());
     MOCK_METHOD0(GetFormRootNode, std::shared_ptr<Rosen::RSSurfaceNode>());
     MOCK_METHOD1(UpdateFormData, void(const std::string& data));
     MOCK_METHOD1(
-        UpdateFormSharedImage, void(const std::map<std::string, sptr<OHOS::AppExecFwk::FormAshmem>>& imageDataMap));
+        UpdateFormSharedImage, void(const std::map<std::string, sptr<Keels::AppExecFwk::FormAshmem>>& imageDataMap));
     MOCK_METHOD1(SetFormWidth, void(const float width));
     MOCK_METHOD1(SetFormHeight, void(const float height));
     MOCK_METHOD0(GetFormWidth, float());
@@ -119,16 +119,16 @@ public:
     MOCK_METHOD4(FocusMoveSearch, void(int64_t elementId, int32_t direction, int64_t baseParent,
                                       Accessibility::AccessibilityElementInfo& output));
 #endif
-    MOCK_METHOD1(GetAppPaintSize, void(OHOS::Rosen::Rect&));
-    MOCK_METHOD1(GetWindowPaintSize, void(OHOS::Rosen::Rect&));
+    MOCK_METHOD1(GetAppPaintSize, void(Keels::Rosen::Rect&));
+    MOCK_METHOD1(GetWindowPaintSize, void(Keels::Rosen::Rect&));
     MOCK_METHOD3(
         CreateCustomPopupUIExtension, int32_t(const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks,
                                           const CustomPopupUIExtensionConfig& config));
     MOCK_METHOD1(DestroyCustomPopupUIExtension, void(int32_t nodeId));
-    MOCK_METHOD1(UpdateTransform, void(const OHOS::Rosen::Transform& transform));
+    MOCK_METHOD1(UpdateTransform, void(const Keels::Rosen::Transform& transform));
     MOCK_METHOD1(SetContentNodeGrayScale, void(float grayscale));
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_TEST_MOCK_MOCK_UICONTENT_H

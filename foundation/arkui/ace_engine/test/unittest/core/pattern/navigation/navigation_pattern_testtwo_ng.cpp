@@ -41,7 +41,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::string TEST_TAG = "test";
@@ -182,4 +182,4 @@ HWTEST_F(NavigationPatternTestNgOne, NavigationPatternTestOne_003, TestSize.Leve
     navigationPattern->OnColorConfigurationUpdate();
     EXPECT_NE(navigationPattern, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,7 +20,7 @@
 #include "frameworks/bridge/common/dom/dom_div.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DomGridContainer : public DOMDiv {
     DECLARE_ACE_TYPE(DomGridContainer, DOMDiv);
@@ -43,6 +43,6 @@ private:
     GridContainerInfo::Builder infoBuilder_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_GRID_CONTAINER_H

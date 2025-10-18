@@ -18,10 +18,10 @@
 
 #include "hilog_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 void HilogShowLogStatsInfo(const StatsQueryRsp& rsp);
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif

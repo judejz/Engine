@@ -22,7 +22,7 @@
 #include "core/pipeline/base/rosen_render_context.h"
 #include "core/pipeline/layers/layer.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<DrawDelegate> RosenRenderPlugin::GetDrawDelegate()
 {
@@ -74,4 +74,4 @@ void RosenRenderPlugin::NotifyPaintFinish()
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

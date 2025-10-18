@@ -18,7 +18,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 typedef void* EventReport;
 
 class ACE_EXPORT ILongFrame final {
@@ -31,6 +31,6 @@ public:
 private:
     EventReport reporter = nullptr;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_LONGFRAME_LONG_FRAME_REPORT_H

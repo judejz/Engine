@@ -31,7 +31,7 @@ ArkUI_DrawableDescriptor* OH_ArkUI_DrawableDescriptor_CreateFromPixelMap(OH_Pixe
         new ArkUI_DrawableDescriptor { nullptr, nullptr, 0, nullptr, nullptr, nullptr, nullptr };
     drawableDescriptor->pixelMap = pixelMap;
     drawableDescriptor->drawableDescriptor =
-        std::make_shared<OHOS::Ace::Napi::DrawableDescriptor>(pixelMap->GetInnerPixelmap());
+        std::make_shared<Keels::Ace::Napi::DrawableDescriptor>(pixelMap->GetInnerPixelmap());
     return drawableDescriptor;
 }
 
@@ -43,7 +43,7 @@ ArkUI_DrawableDescriptor* OH_ArkUI_DrawableDescriptor_CreateFromAnimatedPixelMap
         new ArkUI_DrawableDescriptor { nullptr, nullptr, 0, nullptr, nullptr, nullptr, nullptr };
     drawableDescriptor->pixelMapArray = array;
     drawableDescriptor->size = size;
-    std::vector<std::shared_ptr<OHOS::Media::PixelMap>> pixelMapList;
+    std::vector<std::shared_ptr<Keels::Media::PixelMap>> pixelMapList;
     for (int32_t index = 0; index < size; index++) {
         if (!array[index]) {
             continue;
@@ -53,7 +53,7 @@ ArkUI_DrawableDescriptor* OH_ArkUI_DrawableDescriptor_CreateFromAnimatedPixelMap
     int32_t duration = -1;
     int32_t iteration = 1;
     drawableDescriptor->animatedDrawableDescriptor =
-        std::make_shared<OHOS::Ace::Napi::AnimatedDrawableDescriptor>(pixelMapList, duration, iteration);
+        std::make_shared<Keels::Ace::Napi::AnimatedDrawableDescriptor>(pixelMapList, duration, iteration);
     return drawableDescriptor;
 }
 

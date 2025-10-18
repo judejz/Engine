@@ -32,7 +32,7 @@ constexpr uint32_t NUM_2 = 2;
 const std::string DATA_SIZE_TAG = "dataSize";
 } // namespace
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 NativeImage::NativeImage(sptr<SurfaceBuffer> buffer, std::shared_ptr<IBufferProcessor> releaser)
     : buffer_(buffer), releaser_(releaser), timestamp_(0)
@@ -349,4 +349,4 @@ void NativeImage::release()
     buffer_ = nullptr;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

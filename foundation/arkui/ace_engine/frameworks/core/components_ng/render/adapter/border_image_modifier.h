@@ -23,7 +23,7 @@
 #include "core/components_ng/property/gradient_property.h"
 #include "core/components_ng/render/adapter/rosen_modifier_adapter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class BorderImageModifier : public Rosen::RSForegroundStyleModifier {
 public:
@@ -64,6 +64,6 @@ private:
     std::function<void(RSCanvas&)> paintTask_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_BORDER_IMAGE_MODIFIER_H

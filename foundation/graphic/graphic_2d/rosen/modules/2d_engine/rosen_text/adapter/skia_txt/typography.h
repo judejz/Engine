@@ -20,10 +20,10 @@
 #include "rosen_text/typography.h"
 #include "txt/paragraph.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTxt {
-class Typography : public ::OHOS::Rosen::Typography {
+class Typography : public ::Keels::Rosen::Typography {
 public:
     explicit Typography(std::unique_ptr<SPText::Paragraph> paragraph);
 
@@ -61,18 +61,18 @@ public:
     double GetLineHeight(int lineNumber) override;
     double GetLineWidth(int lineNumber) override;
     void SetAnimation(
-        std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc)
+        std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc)
         override;
     void SetParagraghId(uint32_t id) override;
     Drawing::FontMetrics MeasureText() override;
     bool GetLineInfo(int lineNumber, bool oneLine, bool includeWhitespace, LineMetrics* lineMetrics) override;
     std::vector<LineMetrics> GetLineMetrics() override;
     bool GetLineMetricsAt(int lineNumber, LineMetrics* lineMetrics) override;
-    Drawing::FontMetrics GetFontMetrics(const OHOS::Rosen::TextStyle& textStyle) override;
+    Drawing::FontMetrics GetFontMetrics(const Keels::Rosen::TextStyle& textStyle) override;
     bool GetLineFontMetrics(
         const size_t lineNumber, size_t& charNumber, std::vector<Drawing::FontMetrics>& fontMetrics) override;
     std::vector<std::unique_ptr<TextLineBase>> GetTextLines() const override;
-    std::unique_ptr<OHOS::Rosen::Typography> CloneSelf() override;
+    std::unique_ptr<Keels::Rosen::Typography> CloneSelf() override;
     void UpdateColor(size_t from, size_t to, const Drawing::Color& color) override;
 
 private:
@@ -83,6 +83,6 @@ private:
 };
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_ADAPTER_TXT_TYPOGRAPHY_H

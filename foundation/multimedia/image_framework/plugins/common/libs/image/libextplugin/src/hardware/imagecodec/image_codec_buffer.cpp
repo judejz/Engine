@@ -18,7 +18,7 @@
 #include "sys/mman.h"
 #include "ashmem.h" // utils/c_utils/base/include/ashmem.h
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 
 /*============================ ImageCodecBuffer ====================================*/
@@ -134,4 +134,4 @@ sptr<SurfaceBuffer> ImageSurfaceBuffer::GetSurfaceBuffer()
 {
     return surfaceBuffer_;
 }
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

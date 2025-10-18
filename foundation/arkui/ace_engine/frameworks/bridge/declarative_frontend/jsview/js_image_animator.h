@@ -20,7 +20,7 @@
 
 #include "core/components/image/image_animator_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 using AnimatorEvent = std::function<void()>;
 
@@ -49,5 +49,5 @@ private:
     static AnimatorEvent GetAnimatorEvent(const JSCallbackInfo& info, std::string&& eventName);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_IMAGE_ANIMATOR_H

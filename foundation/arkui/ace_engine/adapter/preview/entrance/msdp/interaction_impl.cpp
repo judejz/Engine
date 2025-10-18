@@ -16,14 +16,14 @@
 #include "adapter/preview/entrance/msdp/interaction_impl.h"
 #include "core/common/interaction/interaction_data.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 InteractionInterface* InteractionInterface::GetInstance()
 {
     static InteractionImpl instance;
     return &instance;
 }
 
-int32_t InteractionImpl::UpdateShadowPic(const OHOS::Ace::ShadowInfoCore& shadowInfo)
+int32_t InteractionImpl::UpdateShadowPic(const Keels::Ace::ShadowInfoCore& shadowInfo)
 {
     return -1;
 }
@@ -39,23 +39,23 @@ int32_t InteractionImpl::SetMouseDragMonitorState(bool state)
 }
 
 int32_t InteractionImpl::StartDrag(
-    const DragDataCore& dragData, std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback)
+    const DragDataCore& dragData, std::function<void(const Keels::Ace::DragNotifyMsg&)> callback)
 {
     return -1;
 }
 
-int32_t InteractionImpl::UpdateDragStyle(OHOS::Ace::DragCursorStyleCore style, const int32_t eventId)
+int32_t InteractionImpl::UpdateDragStyle(Keels::Ace::DragCursorStyleCore style, const int32_t eventId)
 {
     return -1;
 }
 
-int32_t InteractionImpl::UpdatePreviewStyle(const OHOS::Ace::PreviewStyle& previewStyle)
+int32_t InteractionImpl::UpdatePreviewStyle(const Keels::Ace::PreviewStyle& previewStyle)
 {
     return -1;
 }
 
 int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(
-    const OHOS::Ace::PreviewStyle& previewStyle, const OHOS::Ace::PreviewAnimation& animation)
+    const Keels::Ace::PreviewStyle& previewStyle, const Keels::Ace::PreviewAnimation& animation)
 {
     return -1;
 }
@@ -110,4 +110,4 @@ int32_t InteractionImpl::UnRegisterCoordinationListener()
     return -1;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

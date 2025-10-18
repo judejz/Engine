@@ -24,7 +24,7 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/property/particle_property.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class ParticleDisturbanceShapeType : uint32_t { RECT, CIRCLE, ELLIPSE };
 
@@ -66,5 +66,5 @@ private:
     static std::unique_ptr<ParticleModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

@@ -15,7 +15,7 @@
 
 #include "core/components/common/properties/border_image.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void BorderImage::SetEdgeSlice(BorderImageDirection direction, const Dimension& sliceDimension)
 {
@@ -132,4 +132,4 @@ BorderImageEdge& BorderImage::GetBorderImageEdge(BorderImageDirection direction)
             return borderImageLeft_;
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

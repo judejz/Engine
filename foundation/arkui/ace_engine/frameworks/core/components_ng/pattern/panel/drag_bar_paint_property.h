@@ -25,7 +25,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct DragBarProperty {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(DragBarWidth, Dimension);
@@ -74,5 +74,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(DragBarPaintProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PANEL_DRAG_BAR_PAINT_PROPERTY_H

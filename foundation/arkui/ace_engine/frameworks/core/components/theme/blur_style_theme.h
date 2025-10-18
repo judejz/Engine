@@ -20,7 +20,7 @@
 #include "core/components/theme/theme.h"
 #include "core/components/theme/theme_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class BlurStyle;
 enum class ThemeColorMode;
@@ -50,6 +50,6 @@ private:
     std::unordered_map<uint32_t, BlurParameter> blurParams_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_BLUR_STYLE_THEME_H

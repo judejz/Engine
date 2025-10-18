@@ -36,8 +36,8 @@ using std::string;
 static const string PACKAGE_NAME = "plugin_example1";
 using ImplClassMap = map<const string, PluginObjectCreatorFunc>;
 
-static ImplClassMap implClassMap = { PLUGIN_EXPORT_REGISTER_CLASS(OHOS::PluginExample::LabelDetector)
-        PLUGIN_EXPORT_REGISTER_CLASS(OHOS::PluginExample::CloudLabelDetector) };
+static ImplClassMap implClassMap = { PLUGIN_EXPORT_REGISTER_CLASS(Keels::PluginExample::LabelDetector)
+        PLUGIN_EXPORT_REGISTER_CLASS(Keels::PluginExample::CloudLabelDetector) };
 
 bool PluginExternalStart()
 {
@@ -55,7 +55,7 @@ void PluginExternalStop()
     return;
 }
 
-OHOS::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const string& className)
+Keels::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const string& className)
 {
     IMAGE_LOGD("PluginExternalCreate: create object for package: %{public}s, class: %{public}s.", PACKAGE_NAME.c_str(),
         className.c_str());

@@ -19,7 +19,7 @@
 #include <memory>
 
 #include "base/memory/ace_type.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 template<typename T>
 class ACE_EXPORT Arithmetic {
 public:
@@ -99,6 +99,6 @@ public:
         return true;
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMPONENTS_NG_PROPERTIES_ANIMATABLE_ARITHMETIC_H

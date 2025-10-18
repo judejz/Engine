@@ -26,9 +26,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string EMPTY_TEXT = "";
 const std::string WEB_CONTENT = "web";
@@ -61,4 +61,4 @@ HWTEST_F(WebAccessibilityPropertyTestNg, WebAccessibilityPropertyIsScrollable001
     webPaintProperty->SetWebPaintData(WEB_CONTENT);
     EXPECT_EQ(webAccessibilityProperty->GetText(), WEB_CONTENT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

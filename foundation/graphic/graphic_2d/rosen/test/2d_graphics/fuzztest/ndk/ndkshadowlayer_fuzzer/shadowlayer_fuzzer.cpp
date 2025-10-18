@@ -22,7 +22,7 @@
 
 #include "drawing_shadow_layer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -52,12 +52,12 @@ void NativeShadowLayerTest(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeShadowLayerTest(data, size);
+    Keels::Rosen::Drawing::NativeShadowLayerTest(data, size);
     return 0;
 }

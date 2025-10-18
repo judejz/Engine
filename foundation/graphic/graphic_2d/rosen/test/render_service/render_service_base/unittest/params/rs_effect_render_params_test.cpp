@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSEffectRenderParamsTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -103,4 +103,4 @@ HWTEST_F(RSEffectRenderParamsTest, SetHasEffectChildren001, TestSize.Level1)
     params.hasEffectChildren_ = true;
     params.SetHasEffectChildren(true);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

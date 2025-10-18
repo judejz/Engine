@@ -18,7 +18,7 @@
 #include "core/components/common/properties/alignment.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void ModalPresentationPattern::OnAttachToFrameNode()
 {
@@ -37,4 +37,4 @@ void ModalPresentationPattern::ModalInteractiveDismiss()
     overlayManager->SetDismissTarget(DismissTarget(targetId_));
     CallOnWillDismiss(static_cast<int32_t>(ContentCoverDismissReason::BACK_PRESSED));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

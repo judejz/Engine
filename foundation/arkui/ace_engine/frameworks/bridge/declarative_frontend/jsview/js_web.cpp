@@ -43,7 +43,7 @@
 #include "core/components_ng/pattern/web/web_model_ng.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const std::string RAWFILE_PREFIX = "resource://RAWFILE/";
 const std::string BUNDLE_NAME_PREFIX = "bundleName:";
@@ -83,9 +83,9 @@ WebModel* WebModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 bool JSWeb::webDebuggingAccess_ = false;
 class JSWebDialog : public Referenced {
 public:
@@ -4053,7 +4053,7 @@ JSRef<JSObject> FaviconReceivedEventToJSValue(const FaviconReceivedEvent& eventI
     }
     NativeEngine* nativeEngine = engine->GetNativeEngine();
     napi_env env = reinterpret_cast<napi_env>(nativeEngine);
-    napi_value napiValue = OHOS::Media::PixelMapNapi::CreatePixelMap(env, pixelMapToJs);
+    napi_value napiValue = Keels::Media::PixelMapNapi::CreatePixelMap(env, pixelMapToJs);
     auto jsPixelMap = JsConverter::ConvertNapiValueToJsVal(napiValue);
     obj->SetPropertyObject("favicon", jsPixelMap);
     return JSRef<JSObject>::Cast(obj);
@@ -4528,9 +4528,9 @@ JSRef<JSObject> CreateTouchInfo(const TouchLocationInfo& touchInfo, TouchEventIn
     JSRef<JSObjTemplate> objectTemplate = JSRef<JSObjTemplate>::New();
     objectTemplate->SetInternalFieldCount(1);
     JSRef<JSObject> touchInfoObj = objectTemplate->NewInstance();
-    const OHOS::Ace::Offset& globalLocation = touchInfo.GetGlobalLocation();
-    const OHOS::Ace::Offset& localLocation = touchInfo.GetLocalLocation();
-    const OHOS::Ace::Offset& screenLocation = touchInfo.GetScreenLocation();
+    const Keels::Ace::Offset& globalLocation = touchInfo.GetGlobalLocation();
+    const Keels::Ace::Offset& localLocation = touchInfo.GetLocalLocation();
+    const Keels::Ace::Offset& screenLocation = touchInfo.GetScreenLocation();
     touchInfoObj->SetProperty<int32_t>("type", static_cast<int32_t>(touchInfo.GetTouchType()));
     touchInfoObj->SetProperty<int32_t>("id", touchInfo.GetFingerId());
     touchInfoObj->SetProperty<double>("displayX", screenLocation.GetX());
@@ -5123,4 +5123,4 @@ void JSWeb::EditMenuOptions(const JSCallbackInfo& info)
     WebModel::GetInstance()->SetEditMenuOptions(std::move(onCreateMenuCallback), std::move(onMenuItemClick));
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 #include "core/components_ng/pattern/ui_extension/ui_extension_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct SessionCreateParam {
     WeakPtr<SecurityUIExtensionPattern> hostPattern = nullptr;
     int32_t instanceId = 0;
@@ -36,5 +36,5 @@ public:
     static RefPtr<SessionWrapper> CreateSessionWrapper(
         SessionType sessionType, const SessionCreateParam& sessionCreateParam);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_SESSION_WRAPPER_FACTORY_H

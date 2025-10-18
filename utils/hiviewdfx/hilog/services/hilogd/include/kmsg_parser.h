@@ -19,7 +19,7 @@
 #include "log_collector.h"
 #include "log_msg_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 class KmsgParser {
 public:
@@ -28,5 +28,5 @@ public:
     static BootTp BootTime();
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif

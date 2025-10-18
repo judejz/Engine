@@ -18,7 +18,7 @@
 #include "common.h"
 #include "hwe_osdep.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 constexpr const uint32_t MAX_MEMORY_NUM = 0xfffff;
 
@@ -71,5 +71,5 @@ HWE_ReturnVal HWE_InitMemoryManager(
 
 HWE_ReturnVal HWE_FreeMemory(HWE_HANDLE memoryHandle);
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // MEMORYMANAGER_H

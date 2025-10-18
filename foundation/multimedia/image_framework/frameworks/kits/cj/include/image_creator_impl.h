@@ -20,10 +20,10 @@
 #include "image_log.h"
 #include "image_creator.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
-class ImageCreatorImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(ImageCreatorImpl, OHOS::FFI::FFIData)
+class ImageCreatorImpl : public Keels::FFI::FFIData {
+    DECL_TYPE(ImageCreatorImpl, Keels::FFI::FFIData)
 public:
     ImageCreatorImpl(int32_t width, int32_t height, int32_t format, int32_t capacity);
     std::shared_ptr<ImageCreator> GetImageCreator();
@@ -36,5 +36,5 @@ private:
     std::shared_ptr<ImageCreator> real_ = nullptr;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // IMAGE_CREATOR_IMPL_H

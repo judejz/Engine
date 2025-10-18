@@ -23,7 +23,7 @@
 #include "testing_typography.h"
 #include "testing_typography_properties.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingTypographyStyle {
 public:
     static const std::u16string ELLIPSIS;
@@ -47,5 +47,5 @@ public:
     std::string fontFamily;
 #endif
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_TYPOGRAPHY_STYLE_H

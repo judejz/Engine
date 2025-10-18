@@ -26,7 +26,7 @@
 #endif
 #include "transaction/rs_transaction_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSyncTask;
 
@@ -42,6 +42,6 @@ public:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_TRANSACTION_RS_IRENDER_CLIENT_H

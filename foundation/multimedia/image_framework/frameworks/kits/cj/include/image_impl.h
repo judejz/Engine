@@ -20,11 +20,11 @@
 #include "image_holder_manager.h"
 #include "native_image.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
-class ImageImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(ImageImpl, OHOS::FFI::FFIData)
+class ImageImpl : public Keels::FFI::FFIData {
+    DECL_TYPE(ImageImpl, Keels::FFI::FFIData)
 public:
     explicit ImageImpl(std::shared_ptr<NativeImage> nativeImage);
     std::shared_ptr<NativeImage> GetNativeImage();
@@ -41,6 +41,6 @@ private:
     static ImageHolderManager<NativeImage> sNativeImageHolder_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif

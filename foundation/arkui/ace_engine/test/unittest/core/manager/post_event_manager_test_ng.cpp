@@ -35,7 +35,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string ROOT_TAG("root");
 } // namespace
@@ -766,4 +766,4 @@ HWTEST_F(PostEventManagerTestNg, PostDownEventTest001, TestSize.Level1)
     EXPECT_TRUE(postEventManager_->postEventAction_.empty());
     EXPECT_TRUE(postEventManager_->lastEventMap_.empty());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

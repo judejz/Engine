@@ -19,7 +19,7 @@
 #include "include/core/SkVertices.h"
 #include "impl_interface/vertices_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaVertices : public VerticesImpl {
@@ -77,5 +77,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -24,9 +24,9 @@
 #include "core/components_ng/pattern/text_clock/text_clock_model_ng.h"
 #include "ffi_remote_data.h"
 
-namespace OHOS::Ace::Framework {
-class ACE_EXPORT NativeTextClockController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeTextClockController, OHOS::FFI::FFIData)
+namespace Keels::Ace::Framework {
+class ACE_EXPORT NativeTextClockController : public Keels::FFI::FFIData {
+    DECL_TYPE(NativeTextClockController, Keels::FFI::FFIData)
 public:
     NativeTextClockController();
 
@@ -40,7 +40,7 @@ public:
 private:
     RefPtr<TextClockController> controller_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 using VectorDoubleHandle = void*;
 using VectorStringPtr = void*;

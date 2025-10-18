@@ -21,7 +21,7 @@
 #include "base_interfaces.h"
 #include "refbase.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 extern const char* FD;
 extern const char* REMOTE_OBJECT;
@@ -128,6 +128,6 @@ private:
     std::map<std::string, int> fds_;
 };
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_ABILITY_BASE_WANT_PARAMS_H

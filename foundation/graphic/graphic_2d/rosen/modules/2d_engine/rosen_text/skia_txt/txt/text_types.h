@@ -16,7 +16,7 @@
 #ifndef ROSEN_MODULES_SPTEXT_TEXT_TYPES_H
 #define ROSEN_MODULES_SPTEXT_TEXT_TYPES_H
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 // FontStyle is font italic style.
@@ -108,6 +108,6 @@ enum class EllipsisModal {
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_TEXT_TYPES_H

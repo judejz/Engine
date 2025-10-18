@@ -19,7 +19,7 @@
 #include <algorithm>
 #include <cstring>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 template<typename T>
 struct LinearMapNode {
     const char* key;
@@ -57,6 +57,6 @@ int64_t BinarySearchFindIndex(const LinearEnumMapNode<K, V>* vec, size_t length,
         return it - vec;
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_LINEAR_MAP_H

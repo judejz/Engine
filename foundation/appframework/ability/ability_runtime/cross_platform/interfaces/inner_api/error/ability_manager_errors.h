@@ -20,7 +20,7 @@
 
 #include "errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 enum {
     /**
@@ -471,5 +471,5 @@ enum NativeFreeInstallError {
     UNDEFINE_ERROR_CODE = 3,
 };
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_RUNTIME_ABILITY_MANAGER_ERRORS_H

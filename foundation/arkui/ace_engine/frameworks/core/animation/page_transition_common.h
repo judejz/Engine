@@ -18,7 +18,7 @@
 
 #include "frameworks/base/memory/referenced.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class Curve;
 
@@ -55,6 +55,6 @@ struct PageTransitionOption {
     RefPtr<Curve> curve;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PAGE_TRANSITION_PAGE_TRANSITION_COMMON_H

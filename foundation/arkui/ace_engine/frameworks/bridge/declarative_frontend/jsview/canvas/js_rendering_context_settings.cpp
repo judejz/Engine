@@ -18,7 +18,7 @@
 #include "bridge/declarative_frontend/jsview/canvas/js_rendering_context.h"
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 JSRenderingContextSettings::JSRenderingContextSettings() {}
 
@@ -53,4 +53,4 @@ void JSRenderingContextSettings::JSBind(BindingTarget globalObj)
         globalObj, JSRenderingContextSettings::Constructor, JSRenderingContextSettings::Destructor);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

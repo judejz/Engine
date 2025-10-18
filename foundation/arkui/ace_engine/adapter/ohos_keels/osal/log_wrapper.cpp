@@ -26,7 +26,7 @@
 #include "core/common/container.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr int LOG_LEVEL[] = { LOG_DEBUG, LOG_INFO, LOG_WARN, LOG_ERROR, LOG_FATAL };
@@ -97,4 +97,4 @@ bool LogBacktrace(size_t maxFrameNums)
     return true;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

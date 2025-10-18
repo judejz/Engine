@@ -21,7 +21,7 @@
 #include "core/components/theme/theme.h"
 #include "core/components/theme/theme_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT ThemeManager : public AceType {
     DECLARE_ACE_TYPE(ThemeManager, AceType);
 
@@ -63,5 +63,5 @@ public:
         return 0;
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_THEME_MANAGER_H

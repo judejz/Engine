@@ -21,7 +21,7 @@
 #include "pipeline/rs_node_map.h"
 #include "platform/common/rs_log.h"
 #include "transaction/rs_transaction_proxy.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSDisplayNode::SharedPtr RSDisplayNode::Create(const RSDisplayNodeConfig& displayNodeConfig)
@@ -247,4 +247,4 @@ void RSDisplayNode::SetScbNodePid(const std::vector<int32_t>& oldScbPids, int32_
 RSDisplayNode::~RSDisplayNode() = default;
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

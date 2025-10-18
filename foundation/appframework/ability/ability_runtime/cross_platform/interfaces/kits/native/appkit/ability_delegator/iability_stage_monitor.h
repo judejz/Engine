@@ -22,7 +22,7 @@
 
 #include "ability_delegator_infos.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class IAbilityStageMonitor {
 public:
@@ -85,5 +85,5 @@ private:
     std::mutex mtxMatch_;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_RUNTIME_IABILITY_STAGE_MONITORE_H

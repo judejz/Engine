@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ScrollProxy : public AceType {
     DECLARE_ACE_TYPE(ScrollProxy, AceType);
@@ -28,6 +28,6 @@ public:
     ~ScrollProxy() override = default;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLL_BAR_PROXY_SCROLL_PROXY_H

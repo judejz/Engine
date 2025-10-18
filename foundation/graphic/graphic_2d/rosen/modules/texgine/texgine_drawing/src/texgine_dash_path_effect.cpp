@@ -17,7 +17,7 @@
 
 #include "drawing.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::shared_ptr<TexginePathEffect> TexgineDashPathEffect::Make(const float intervals[], int count, float phase)
@@ -29,4 +29,4 @@ std::shared_ptr<TexginePathEffect> TexgineDashPathEffect::Make(const float inter
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

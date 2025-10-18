@@ -25,7 +25,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT RepeatModel {
 public:
@@ -42,6 +42,6 @@ public:
     virtual void CreateNewChildFinish(const std::string& key) = 0;
     virtual void OnMove(std::function<void(int32_t, int32_t)>&& onMove) = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_REPEAT_H

@@ -21,7 +21,7 @@
 
 #include "core/event/ace_event_handler.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 
 class ACE_EXPORT InspectorFunctionImpl : public AceType {
     DECLARE_ACE_TYPE(InspectorFunctionImpl, AceType);
@@ -46,6 +46,6 @@ private:
     std::function<void(BaseEventInfo&)> updateEventInfoimpl_;
 };
 
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_INSPECTOR_COMPOSED_COMPONENT_H

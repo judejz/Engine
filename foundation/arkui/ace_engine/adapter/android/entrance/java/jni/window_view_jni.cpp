@@ -21,7 +21,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 static jmethodID gRegisterWindowMethodID;
 static jmethodID gUnRegisterWindowMethodID;
@@ -268,4 +268,4 @@ bool WindowViewJni::RegisterNatives(JNIEnv* env)
     env->DeleteLocalRef(myClass);
     return true;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

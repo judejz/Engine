@@ -17,7 +17,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Security {
 namespace SecurityComponent {
 class ISecCompProbe {
@@ -26,5 +26,5 @@ public:
 };
 } // namespace SecurityComponent
 } // namespace Security
-} // namespace OHOS
+} // namespace Keels
 #endif // I_ACE_MOCK_SECURITY_COMPONENT_PROPE_H

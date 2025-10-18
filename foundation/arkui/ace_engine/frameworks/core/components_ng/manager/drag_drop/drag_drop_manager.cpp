@@ -39,7 +39,7 @@
 #include "base/geometry/rect.h"
 #include "core/common/udmf/udmf_client.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 int64_t g_proxyId = 0;
 constexpr int32_t MAX_RETRY_TIMES = 3;
@@ -524,7 +524,7 @@ void DragDropManager::OnDragStart(const Point& point)
 }
 
 void DragDropManager::PrintDragFrameNode(
-    const OHOS::Ace::PointerEvent& pointerEvent, const RefPtr<FrameNode>& dragFrameNode)
+    const Keels::Ace::PointerEvent& pointerEvent, const RefPtr<FrameNode>& dragFrameNode)
 {
     CHECK_NULL_VOID(dragFrameNode);
     auto container = Container::Current();
@@ -864,7 +864,7 @@ void DragDropManager::RequestDragSummaryInfoAndPrivilege()
 void DragDropManager::DoDropAction(const RefPtr<FrameNode>& dragFrameNode, const PointerEvent& pointerEvent,
     const RefPtr<UnifiedData>& unifiedData, const std::string& udKey)
 {
-    RefPtr<OHOS::Ace::DragEvent> event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    RefPtr<Keels::Ace::DragEvent> event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     if (!udKey.empty()) {
         event->SetUdKey(udKey);
     }
@@ -946,8 +946,8 @@ bool DragDropManager::CheckRemoteData(
     return isRemoteData;
 }
 
-void DragDropManager::OnDragDrop(RefPtr<OHOS::Ace::DragEvent>& event, const RefPtr<FrameNode>& dragFrameNode,
-    const OHOS::Ace::PointerEvent& pointerEvent)
+void DragDropManager::OnDragDrop(RefPtr<Keels::Ace::DragEvent>& event, const RefPtr<FrameNode>& dragFrameNode,
+    const Keels::Ace::PointerEvent& pointerEvent)
 {
     auto point = pointerEvent.GetPoint();
     auto eventHub = dragFrameNode->GetEventHub<EventHub>();
@@ -1063,7 +1063,7 @@ void DragDropManager::onDragCancel()
 }
 
 void DragDropManager::FireOnDragEventWithDragType(const RefPtr<EventHub>& eventHub, DragEventType type,
-    RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams)
+    RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams)
 {
     switch (type) {
         case DragEventType::ENTER: {
@@ -1115,7 +1115,7 @@ void DragDropManager::FireOnDragEvent(const RefPtr<FrameNode>& frameNode, const 
     }
     auto point = pointerEvent.GetPoint();
     auto extraParams = eventHub->GetDragExtraParams(extraInfo_.empty() ? extraInfo : extraInfo_, point, type);
-    RefPtr<OHOS::Ace::DragEvent> event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    RefPtr<Keels::Ace::DragEvent> event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     event->SetX((double)point.GetX());
     event->SetY((double)point.GetY());
     event->SetScreenX((double)point.GetScreenX());
@@ -1164,7 +1164,7 @@ void DragDropManager::OnItemDragMove(float globalX, float globalY, int32_t dragg
     const float windowY = globalY * windowScale;
     UpdateDragWindowPosition(static_cast<int32_t>(windowX), static_cast<int32_t>(windowY));
 
-    OHOS::Ace::ItemDragInfo itemDragInfo;
+    Keels::Ace::ItemDragInfo itemDragInfo;
     itemDragInfo.SetX(windowX);
     itemDragInfo.SetY(windowY);
 
@@ -1223,7 +1223,7 @@ void DragDropManager::OnItemDragEnd(float globalX, float globalY, int32_t dragge
     auto windowX = globalX * windowScale;
     auto windowY = globalY * windowScale;
 
-    OHOS::Ace::ItemDragInfo itemDragInfo;
+    Keels::Ace::ItemDragInfo itemDragInfo;
     itemDragInfo.SetX(windowX);
     itemDragInfo.SetY(windowY);
 
@@ -1269,7 +1269,7 @@ void DragDropManager::onItemDragCancel()
 }
 
 void DragDropManager::FireOnItemDragEvent(const RefPtr<FrameNode>& frameNode, DragType dragType,
-    const OHOS::Ace::ItemDragInfo& itemDragInfo, DragEventType type, int32_t draggedIndex, int32_t insertIndex)
+    const Keels::Ace::ItemDragInfo& itemDragInfo, DragEventType type, int32_t draggedIndex, int32_t insertIndex)
 {
     if (dragType == DragType::GRID) {
 #ifdef GRID_SUPPORTED
@@ -1309,7 +1309,7 @@ void DragDropManager::FireOnItemDragEvent(const RefPtr<FrameNode>& frameNode, Dr
 }
 
 bool DragDropManager::FireOnItemDropEvent(const RefPtr<FrameNode>& frameNode, DragType dragType,
-    const OHOS::Ace::ItemDragInfo& itemDragInfo, int32_t draggedIndex, int32_t insertIndex, bool isSuccess)
+    const Keels::Ace::ItemDragInfo& itemDragInfo, int32_t draggedIndex, int32_t insertIndex, bool isSuccess)
 {
     if (dragType == DragType::GRID) {
 #ifdef GRID_SUPPORTED
@@ -1498,7 +1498,7 @@ void DragDropManager::UpdateNotifyDragEvent(
     }
 }
 
-void DragDropManager::UpdateDragEvent(RefPtr<OHOS::Ace::DragEvent>& event, const OHOS::Ace::PointerEvent& pointerEvent)
+void DragDropManager::UpdateDragEvent(RefPtr<Keels::Ace::DragEvent>& event, const Keels::Ace::PointerEvent& pointerEvent)
 {
     auto point = pointerEvent.GetPoint();
     event->SetX(point.GetX());
@@ -1641,7 +1641,7 @@ bool DragDropManager::IsNeedScaleDragPreview()
 }
 
 double DragDropManager::CalcDragPreviewDistanceWithPoint(
-    const OHOS::Ace::Dimension& preserverHeight, int32_t x, int32_t y, const DragPreviewInfo& info)
+    const Keels::Ace::Dimension& preserverHeight, int32_t x, int32_t y, const DragPreviewInfo& info)
 {
     CHECK_NULL_RETURN(info.imageNode, 0.0);
     auto nodeOffset = info.imageNode->GetTransformRelativeOffset();
@@ -1661,7 +1661,7 @@ double DragDropManager::CalcDragPreviewDistanceWithPoint(
 }
 
 Offset DragDropManager::CalcDragMoveOffset(
-    const OHOS::Ace::Dimension& preserverHeight, int32_t x, int32_t y, const DragPreviewInfo& info)
+    const Keels::Ace::Dimension& preserverHeight, int32_t x, int32_t y, const DragPreviewInfo& info)
 {
     CHECK_NULL_RETURN(info.imageNode, Offset(0.0f, 0.0f));
     auto originPoint = info.imageNode->GetOffsetRelativeToWindow();
@@ -1871,7 +1871,7 @@ void DragDropManager::DragStartAnimation(
 }
 
 void DragDropManager::SetDragResult(
-    const DragNotifyMsgCore& notifyMessage, const RefPtr<OHOS::Ace::DragEvent>& dragEvent)
+    const DragNotifyMsgCore& notifyMessage, const RefPtr<Keels::Ace::DragEvent>& dragEvent)
 {
     DragRet result = DragRet::DRAG_FAIL;
     switch (notifyMessage.result) {
@@ -1892,7 +1892,7 @@ void DragDropManager::SetDragResult(
 }
 
 void DragDropManager::SetDragBehavior(
-    const DragNotifyMsgCore& notifyMessage, const RefPtr<OHOS::Ace::DragEvent>& dragEvent)
+    const DragNotifyMsgCore& notifyMessage, const RefPtr<Keels::Ace::DragEvent>& dragEvent)
 {
     DragBehavior dragBehavior = DragBehavior::UNKNOWN;
     switch (notifyMessage.dragBehavior) {
@@ -2157,4 +2157,4 @@ const RefPtr<NG::OverlayManager> DragDropManager::GetDragAnimationOverlayManager
     CHECK_NULL_RETURN(subwindow, nullptr);
     return subwindow->GetOverlayManager();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,9 +20,9 @@
 #include "core/components_ng/pattern/tabs/tabs_model.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class TabsModelImpl : public OHOS::Ace::TabsModel {
+class TabsModelImpl : public Keels::Ace::TabsModel {
 public:
     void Create(BarPosition barPosition, int32_t index, const RefPtr<TabController>& tabController,
         const RefPtr<SwiperController>& swiperController) override;
@@ -54,5 +54,5 @@ private:
     RefPtr<TabTheme> GetTheme() const;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_TABS_MODEL_IMPL_H

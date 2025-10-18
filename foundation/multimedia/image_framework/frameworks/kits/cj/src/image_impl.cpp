@@ -16,7 +16,7 @@
 #include "image_log.h"
 #include "media_errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 const int32_t DEFAULT_FORMAT = 12;
@@ -134,4 +134,4 @@ uint32_t ImageImpl::GetComponent(int32_t componentType, CRetComponent* ret)
 
 void ImageImpl::Release() {}
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

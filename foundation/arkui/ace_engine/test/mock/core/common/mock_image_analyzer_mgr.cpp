@@ -16,7 +16,7 @@
 #define NAPI_VERSION 8
 
 #include "core/common/ai/image_analyzer_mgr.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 ImageAnalyzerMgr& ImageAnalyzerMgr::GetInstance()
 {
     static ImageAnalyzerMgr instance;
@@ -43,4 +43,4 @@ void ImageAnalyzerMgr::UpdateOverlayStatus(void** overlayData, ImageAnalyzerInne
 void ImageAnalyzerMgr::UpdateOverlayActiveStatus(void** overlayData, bool status) {}
 
 void ImageAnalyzerMgr::UpdateAIButtonConfig(void** overlayData, AIButtonConfig* config) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

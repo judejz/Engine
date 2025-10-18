@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/side_bar/side_bar_container_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT SideBarContainerModelNG : public SideBarContainerModel {
 public:
     void Create() override;
@@ -80,5 +80,5 @@ private:
     void MarkNeedInitRealSideBarWidth() override;
     static void MarkNeedInitRealSideBarWidth(FrameNode* frameNode);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SIDE_BAR_CONTAINER_MODEL_H

@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "core/common/recorder/event_config.h"
 
-namespace OHOS::Ace::Recorder {
+namespace Keels::Ace::Recorder {
 class ExposureProcessor : public AceType {
     DECLARE_ACE_TYPE(ExposureProcessor, AceType)
 
@@ -70,5 +70,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(ExposureProcessor);
 };
-} // namespace OHOS::Ace::Recorder
+} // namespace Keels::Ace::Recorder
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_RECORDER_EXPOSURE_PROCESSOR_H

@@ -22,7 +22,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::unique_ptr<PasteButtonModelNG> PasteButtonModelNG::instance_ = nullptr;
 std::mutex PasteButtonModelNG::mutex_;
 
@@ -74,4 +74,4 @@ bool PasteButtonModelNG::GetTextResource(int32_t textStyle, std::string& text)
     text = theme->GetPasteDescriptions(textStyle);
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

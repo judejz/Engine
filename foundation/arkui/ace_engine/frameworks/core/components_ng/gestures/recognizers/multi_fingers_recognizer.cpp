@@ -18,7 +18,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/gestures/recognizers/recognizer_group.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t DEFAULT_MAX_FINGERS = 10;
 } // namespace
@@ -111,4 +111,4 @@ void MultiFingersRecognizer::UpdateTouchPointWithAxisEvent(const AxisEvent& even
     touchPoints_[event.id].sourceTool = event.sourceTool;
     touchPoints_[event.id].originalId = event.originalId;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -22,7 +22,7 @@
 
 #include <string>
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 extern "C" {
 void FfiOHOSAceFrameworkRichTextCreate(const char* content)

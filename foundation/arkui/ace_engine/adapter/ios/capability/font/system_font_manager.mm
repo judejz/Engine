@@ -17,7 +17,7 @@
 #import <Foundation/foundation.h>
 #import <UIKit/UIKit.h>
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 std::unique_ptr<FontNameFamilyMap> SystemFontManager::fontNameFamilyMap_ = nullptr;
 
@@ -98,4 +98,4 @@ void SystemFontManager::GetSystemFontNameFamilyMap()
         }
     }
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

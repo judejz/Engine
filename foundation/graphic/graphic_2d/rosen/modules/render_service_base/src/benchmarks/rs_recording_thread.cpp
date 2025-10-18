@@ -25,7 +25,7 @@
 #include "platform/ohos/backend/rs_vulkan_context.h"
 #endif
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 RSRecordingThread::~RSRecordingThread()
 {
     RS_LOGI("RSRecordingThread::~RSRecordingThread()");
@@ -167,7 +167,7 @@ void RSRecordingThread::FinishRecordingOneFrameTask(RecordingMode modeSubThread)
         } else if (modeSubThread == RecordingMode::LOW_SPEED_RECORDING) {
             messageParcel = messageParcelVec_[curFrameIndex];
         }
-        OHOS::Rosen::Benchmarks::WriteMessageParcelToFile(messageParcel, opsDescription, curFrameIndex, fileDir_);
+        Keels::Rosen::Benchmarks::WriteMessageParcelToFile(messageParcel, opsDescription, curFrameIndex, fileDir_);
     }
     drawCmdListVec_.clear();
     messageParcelVec_.clear();
@@ -222,4 +222,4 @@ void RSRecordingThread::RecordingToFile(const std::shared_ptr<Drawing::DrawCmdLi
 
     FinishRecordingOneFrame();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

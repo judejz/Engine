@@ -36,7 +36,7 @@
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr int32_t TEXTFIELD_INDEX = 0;
@@ -2105,4 +2105,4 @@ const Dimension SearchPattern::ConvertImageIconScaleLimit(const Dimension& iconS
     return iconSizeValue;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

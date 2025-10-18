@@ -25,7 +25,7 @@
 #include "core/components_ng/render/drawing_forward.h"
 #include "frameworks/base/memory/referenced.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class MagnifierController : public virtual AceType {
     DECLARE_ACE_TYPE(MagnifierController, AceType);
@@ -103,6 +103,6 @@ private:
     Dimension magnifierNodeWidth_;
     Dimension magnifierNodeHeight_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_PATTERN_MAGNIFIER_CONTROLLER_H

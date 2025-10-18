@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRoundCornerDisplayTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -696,4 +696,4 @@ HWTEST_F(RSRoundCornerDisplayTest, RSRcdSurfaceRenderNode, TestSize.Level1)
     }
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

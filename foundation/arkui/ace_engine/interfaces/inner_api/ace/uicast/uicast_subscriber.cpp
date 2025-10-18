@@ -21,7 +21,7 @@
 
 #include "arkui_log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const std::string COMMON_EVENT_UICAST_START = "uicast.start";
 const std::string COMMON_EVENT_UICAST_STOP = "uicast.stop";
 const std::string COMMON_EVENT_UICAST_CAST_SESSION_KEY = "uicast.castSessionIdKey";
@@ -146,4 +146,4 @@ void UICastEventSubscriber::OnReceiveEvent(const CommonEventData& data)
         UICastProxyStop();
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

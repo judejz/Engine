@@ -17,7 +17,7 @@
 
 #include "ability_manager_client.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 int32_t PluginUtilsImpl::StartAbility(
     const std::string& bundleName, const std::string& abilityName, const std::string& params)
 {
@@ -28,4 +28,4 @@ int32_t PluginUtilsImpl::StartAbility(
     int32_t error = AAFwk::AbilityManagerClient::GetInstance()->StartAbility(want);
     return error;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

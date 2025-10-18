@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSSpringAnimationTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -87,4 +87,4 @@ HWTEST_F(RSSpringAnimationTest, StartRenderAnimationTest, Level1)
     ASSERT_NE(byValue, nullptr);
     ASSERT_NE(animation, nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

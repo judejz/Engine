@@ -19,7 +19,7 @@
 #define RENDER_MULTIPLE_COLOR 1
 #define RENDER_MULTIPLE_OPACITY 2
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 // the symbol animation type mapping table
@@ -156,4 +156,4 @@ Drawing::DrawingCommonSubType HMSymbolTxt::GetCommonSubType() const
     return commonSubType_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

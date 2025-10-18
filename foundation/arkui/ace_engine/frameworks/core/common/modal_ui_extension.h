@@ -20,15 +20,15 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::AAFwk {
+namespace Keels::AAFwk {
 class Want;
-} // namespace OHOS::AAFwk
+} // namespace Keels::AAFwk
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct ModalUIExtensionCallbacks;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ModalUIExtension final {
 public:
     static RefPtr<NG::FrameNode> Create(const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks,
@@ -39,5 +39,5 @@ public:
     static void SetBindModalCallback(const RefPtr<NG::FrameNode>& uiExtNode, std::function<void()>&& bindModalCallback);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_MODAL_UI_EXTENSION_HELPER_H

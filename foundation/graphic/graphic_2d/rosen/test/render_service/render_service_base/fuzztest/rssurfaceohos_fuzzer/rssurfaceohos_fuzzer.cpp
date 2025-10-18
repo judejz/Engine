@@ -27,7 +27,7 @@
 #include "render_context/render_context.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -97,12 +97,12 @@ bool RSSurfaceOhosFuzzTest(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::RSSurfaceOhosFuzzTest(data, size);
+    Keels::Rosen::RSSurfaceOhosFuzzTest(data, size);
     return 0;
 }

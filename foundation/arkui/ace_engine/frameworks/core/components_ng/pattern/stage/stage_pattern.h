@@ -21,7 +21,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // StagePattern is the base class for root render node to perform page switch.
 class ACE_EXPORT StagePattern : public Pattern {
     DECLARE_ACE_TYPE(StagePattern, Pattern);
@@ -67,6 +67,6 @@ protected:
 
     ACE_DISALLOW_COPY_AND_MOVE(StagePattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STAGE_STAGE_PATTERN_H

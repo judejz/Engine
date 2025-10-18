@@ -23,7 +23,7 @@
 #include "ge_visual_effect_impl.h"
 #include "ge_water_ripple_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace GraphicsEffectEngine {
 
 GERender::GERender() {}
@@ -116,4 +116,4 @@ std::vector<std::shared_ptr<GEShaderFilter>> GERender::GenerateShaderFilter(
 }
 
 } // namespace GraphicsEffectEngine
-} // namespace OHOS
+} // namespace Keels

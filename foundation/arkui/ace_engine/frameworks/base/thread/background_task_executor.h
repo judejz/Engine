@@ -24,7 +24,7 @@
 
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class BgTaskPriority {
     DEFAULT,
@@ -62,6 +62,6 @@ private:
     uint32_t purgeFlags_ { 0 };
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_THREAD_BACKGROUND_TASK_EXECUTOR_H

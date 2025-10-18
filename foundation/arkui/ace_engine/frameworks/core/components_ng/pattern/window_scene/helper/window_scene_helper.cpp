@@ -41,7 +41,7 @@
 #endif
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<UINode> WindowSceneHelper::FindWindowScene(const RefPtr<FrameNode>& targetNode)
 {
     CHECK_NULL_RETURN(targetNode, nullptr);
@@ -185,7 +185,7 @@ void WindowSceneHelper::IsCloseKeyboard(const RefPtr<FrameNode>& frameNode)
 #endif
 }
 
-void CaculatePoint(const RefPtr<FrameNode>& node, const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
+void CaculatePoint(const RefPtr<FrameNode>& node, const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
     CHECK_NULL_VOID(node);
     CHECK_NULL_VOID(pointerEvent);
@@ -200,8 +200,8 @@ void CaculatePoint(const RefPtr<FrameNode>& node, const std::shared_ptr<OHOS::MM
         renderContext->GetPointTransform(tmp);
         item.SetWindowX(static_cast<int32_t>(std::round(tmp.GetX())));
         item.SetWindowY(static_cast<int32_t>(std::round(tmp.GetY())));
-        if (pointerEvent->GetSourceType() == OHOS::MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN &&
-            item.GetToolType() == OHOS::MMI::PointerEvent::TOOL_TYPE_PEN) {
+        if (pointerEvent->GetSourceType() == Keels::MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN &&
+            item.GetToolType() == Keels::MMI::PointerEvent::TOOL_TYPE_PEN) {
             // CaculatePoint for double XY Position.
             PointF tmpPos(item.GetWindowXPos() + rect.GetX(), item.GetWindowYPos() + rect.GetY());
             renderContext->GetPointTransform(tmpPos);
@@ -213,7 +213,7 @@ void CaculatePoint(const RefPtr<FrameNode>& node, const std::shared_ptr<OHOS::MM
 }
 
 void WindowSceneHelper::InjectPointerEvent(
-    const std::string& targetNodeName, const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
+    const std::string& targetNodeName, const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
     if (!pointerEvent) {
         TAG_LOGE(AceLogTag::ACE_INPUTTRACKING, "InjectPointerEvent pointerEvent is null return.");
@@ -252,7 +252,7 @@ void WindowSceneHelper::InjectPointerEvent(
 }
 
 void WindowSceneHelper::InjectPointerEvent(
-    const RefPtr<FrameNode>& node, const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
+    const RefPtr<FrameNode>& node, const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
     if (!pointerEvent) {
         TAG_LOGE(AceLogTag::ACE_INPUTTRACKING, "InjectPointerEvent pointerEvent is null return.");
@@ -275,7 +275,7 @@ void WindowSceneHelper::InjectPointerEvent(
         return;
     }
     CaculatePoint(node, pointerEvent);
-    auto aceView = AceType::DynamicCast<OHOS::Ace::Platform::AceViewOhos>(container->GetAceView());
+    auto aceView = AceType::DynamicCast<Keels::Ace::Platform::AceViewOhos>(container->GetAceView());
     if (!aceView) {
         MMI::InputManager::GetInstance()->MarkProcessed(
             pointerEvent->GetId(), pointerEvent->GetActionTime(), pointerEvent->IsMarkEnabled());
@@ -283,10 +283,10 @@ void WindowSceneHelper::InjectPointerEvent(
             pointerEvent->GetId());
         return;
     }
-    OHOS::Ace::Platform::AceViewOhos::DispatchTouchEvent(aceView, pointerEvent, node, nullptr, true);
+    Keels::Ace::Platform::AceViewOhos::DispatchTouchEvent(aceView, pointerEvent, node, nullptr, true);
 }
 
-bool WindowSceneHelper::InjectKeyEvent(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme)
+bool WindowSceneHelper::InjectKeyEvent(const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent, bool isPreIme)
 {
     CHECK_NULL_RETURN(keyEvent, false);
     if (!SystemProperties::GetAceCommercialLogEnabled()) {
@@ -299,8 +299,8 @@ bool WindowSceneHelper::InjectKeyEvent(const std::shared_ptr<OHOS::MMI::KeyEvent
 
     auto container = Container::Current();
     CHECK_NULL_RETURN(container, false);
-    auto aceView = AceType::DynamicCast<OHOS::Ace::Platform::AceViewOhos>(container->GetAceView());
+    auto aceView = AceType::DynamicCast<Keels::Ace::Platform::AceViewOhos>(container->GetAceView());
     CHECK_NULL_RETURN(aceView, false);
-    return OHOS::Ace::Platform::AceViewOhos::DispatchKeyEvent(aceView, keyEvent, isPreIme);
+    return Keels::Ace::Platform::AceViewOhos::DispatchKeyEvent(aceView, keyEvent, isPreIme);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

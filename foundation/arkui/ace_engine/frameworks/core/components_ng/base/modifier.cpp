@@ -17,7 +17,7 @@
 
 #include "core/components_ng/base/extension_handler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 Modifier::Modifier()
 {
     static std::atomic<int32_t> genId = 0;
@@ -87,4 +87,4 @@ void ForegroundModifier::SetExtensionHandler(ExtensionHandler* extensionHandler)
     extensionHandler_->SetInnerForegroundDrawImpl([this](DrawingContext& context) { onDraw(context); });
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

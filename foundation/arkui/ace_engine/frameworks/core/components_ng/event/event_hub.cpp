@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void EventHub::AttachHost(const WeakPtr<FrameNode>& host)
 {
@@ -177,7 +177,7 @@ void EventHub::SetCustomerOnDragFunc(DragFuncType dragFuncType, OnNewDragFunc&& 
 }
 
 void EventHub::FireCustomerOnDragFunc(
-    DragFuncType dragFuncType, const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)
+    DragFuncType dragFuncType, const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams)
 {
     switch (dragFuncType) {
         case DragFuncType::DRAG_ENTER: {
@@ -221,7 +221,7 @@ void EventHub::FireCustomerOnDragFunc(
     }
 }
 
-void EventHub::FireOnDragEnter(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)
+void EventHub::FireOnDragEnter(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams)
 {
     if (SystemProperties::GetDebugEnabled()) {
         TAG_LOGD(AceLogTag::ACE_DRAG, "DragDropManager fire onDragEnter");
@@ -233,7 +233,7 @@ void EventHub::FireOnDragEnter(const RefPtr<OHOS::Ace::DragEvent>& info, const s
     }
 }
 
-void EventHub::FireOnDragLeave(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)
+void EventHub::FireOnDragLeave(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams)
 {
     if (SystemProperties::GetDebugEnabled()) {
         TAG_LOGD(AceLogTag::ACE_DRAG, "DragDropManager fire onDragLeave");
@@ -245,7 +245,7 @@ void EventHub::FireOnDragLeave(const RefPtr<OHOS::Ace::DragEvent>& info, const s
     }
 }
 
-void EventHub::FireOnDragMove(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)
+void EventHub::FireOnDragMove(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams)
 {
     if (SystemProperties::GetDebugEnabled()) {
         TAG_LOGD(AceLogTag::ACE_DRAG, "DragDropManager fire onDragMove");
@@ -257,7 +257,7 @@ void EventHub::FireOnDragMove(const RefPtr<OHOS::Ace::DragEvent>& info, const st
     }
 }
 
-void EventHub::FireOnDrop(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)
+void EventHub::FireOnDrop(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams)
 {
     if (SystemProperties::GetDebugEnabled()) {
         TAG_LOGD(AceLogTag::ACE_DRAG, "DragDropManager fire onDrop");
@@ -269,13 +269,13 @@ void EventHub::FireOnDrop(const RefPtr<OHOS::Ace::DragEvent>& info, const std::s
     }
 }
 
-bool EventHub::IsFireOnDrop(const RefPtr<OHOS::Ace::DragEvent>& info)
+bool EventHub::IsFireOnDrop(const RefPtr<Keels::Ace::DragEvent>& info)
 {
     return !HasCustomerOnDrop() || info->GetResult() == DragRet::DRAG_DEFAULT ||
            info->GetResult() == DragRet::ENABLE_DROP || info->GetResult() == DragRet::DISABLE_DROP;
 }
 
-void EventHub::HandleInternalOnDrop(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)
+void EventHub::HandleInternalOnDrop(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams)
 {
     if (IsFireOnDrop(info)) {
         FireOnDrop(info, extraParams);
@@ -482,4 +482,4 @@ void EventHub::FireOnDetach()
         onDetach();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -29,7 +29,7 @@
 #include "pipeline/rs_render_node_map.h"
 #include "pipeline/rs_surface_render_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -66,12 +66,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     uint64_t id = GetData<uint64_t>();
     int pid = GetData<int>();
     RSDisplayNodeConfig config;
-    auto node = std::make_shared<OHOS::Rosen::RSRenderNode>(id);
+    auto node = std::make_shared<Keels::Rosen::RSRenderNode>(id);
     RSDisplayRenderNode* rsDisplayRenderNode = new RSDisplayRenderNode(id, config);
     std::shared_ptr<RSDisplayRenderNode> nodePtr(rsDisplayRenderNode);
     std::shared_ptr<std::unordered_map<NodeId, std::shared_ptr<RSBaseRenderNode>>> subRenderNodeMap;
     auto func = [](const std::shared_ptr<RSBaseRenderNode>& node) {};
-    auto surfaceNode = std::make_shared<OHOS::Rosen::RSSurfaceRenderNode>(id);
+    auto surfaceNode = std::make_shared<Keels::Rosen::RSSurfaceRenderNode>(id);
     RSRenderNodeMap rsRenderNodeMap;
     rsRenderNodeMap.RegisterRenderNode(node);
     rsRenderNodeMap.RegisterDisplayRenderNode(nodePtr);
@@ -95,12 +95,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::Rosen::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

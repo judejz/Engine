@@ -25,7 +25,7 @@
 #include "buffer_queue_producer.h"
 #include "buffer_queue_consumer.h"
 
-namespace OHOS {
+namespace Keels {
 class ConsumerSurface : public IConsumerSurface {
 public:
     ConsumerSurface(const std::string& name, bool isShared = false);
@@ -178,6 +178,6 @@ private:
     std::map<std::string, OnUserDataChangeFunc> onUserDataChange_;
     std::mutex lockMutex_;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_SURFACE_INCLUDE_CONSUMER_SURFACE_H

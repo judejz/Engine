@@ -22,7 +22,7 @@
 
 #include "transact_surface_delegator_stub.h"
 
-namespace OHOS {
+namespace Keels {
 class ProducerSurfaceDelegator : public TransactSurfaceDelegatorStub {
 public:
     ~ProducerSurfaceDelegator();
@@ -59,5 +59,5 @@ private:
     void InsertSlotIntoSet(int32_t slot);
     void EraseSlotFromSet(int32_t slot);
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // PRODUCER_SURFACE_DELEGATOR_H

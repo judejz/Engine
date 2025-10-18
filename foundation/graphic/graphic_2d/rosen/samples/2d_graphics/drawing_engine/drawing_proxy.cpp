@@ -17,7 +17,7 @@
 
 #include "drawing_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 DrawingProxy::DrawingProxy()
 {
@@ -75,4 +75,4 @@ void DrawingProxy::Destroy()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

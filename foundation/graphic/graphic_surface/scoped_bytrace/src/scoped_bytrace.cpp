@@ -40,7 +40,7 @@ void ScopedBytrace::End()
 }
 
 bool ScopedDebugTrace::debugTraceEnabled_ =
-    std::atoi((OHOS::system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str()) != 0;
+    std::atoi((Keels::system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str()) != 0;
 ScopedDebugTrace::ScopedDebugTrace(const std::string& traceStr)
 {
     if (debugTraceEnabled_) {

@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/security_component/security_component_layout_property.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SecurityComponentLayoutElement {
 public:
     SecurityComponentLayoutElement() = default;
@@ -174,5 +174,5 @@ private:
     RefPtr<LayoutWrapper> textWrap_;
     std::optional<SizeF> minTextSize_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

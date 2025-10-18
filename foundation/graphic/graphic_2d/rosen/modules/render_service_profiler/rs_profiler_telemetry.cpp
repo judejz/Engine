@@ -17,7 +17,7 @@
 
 #include "rs_profiler_settings.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 static const StringParameter TERMAL("paths.termal");
 static const StringParameter CURRENT("paths.current");
@@ -352,4 +352,4 @@ std::string RSTelemetry::GetCpuAffinityString()
 
     return out;
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

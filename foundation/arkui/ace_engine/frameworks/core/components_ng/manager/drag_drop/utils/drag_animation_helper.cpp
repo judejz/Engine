@@ -25,7 +25,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t BEFORE_LIFTING_TIME = 650;
 constexpr int32_t IMAGE_SHOW_TIME = 50;
@@ -369,4 +369,4 @@ void DragAnimationHelper::UpdateBadgeLayoutAndRenderContext(
     borderRadius.SetRadius(BADGE_DEFAULT_SIZE);
     textRenderContext->UpdateBorderRadius(borderRadius);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

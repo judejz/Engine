@@ -20,7 +20,7 @@
 #include "text/font_mgr.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Font::Font() : fontImpl_(ImplFactory::CreateFontImpl()) {}
@@ -235,4 +235,4 @@ int Font::CountText(const void* text, size_t byteLength, TextEncoding encoding) 
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -18,7 +18,7 @@
 
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 struct SingleJpegImage {
     uint32_t offset;
@@ -41,6 +41,6 @@ public:
     static std::vector<uint8_t> PackHdrJpegMpfMarker(SingleJpegImage base, SingleJpegImage gainmap);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_HDR_INCLUDE_JPEG_MPF_PARSER_H

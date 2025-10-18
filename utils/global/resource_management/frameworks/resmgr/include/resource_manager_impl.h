@@ -23,7 +23,7 @@
 #include "utils/psue_manager.h"
 #include "theme_pack_manager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 class ResourceManagerImpl : public ResourceManager {
@@ -357,7 +357,7 @@ public:
      * Get the MEDIA resource by resource id
      * @param id the resource id
      * @param outValue the obtain resource path write to
-     * @param density the screen density, within the area of OHOS::Global::Resource::ScreenDensity
+     * @param density the screen density, within the area of Keels::Global::Resource::ScreenDensity
      * @return SUCCESS if resource exist, else NOT_FOUND
      */
     virtual RState GetMediaById(uint32_t id, std::string &outValue, uint32_t density = 0);
@@ -366,7 +366,7 @@ public:
      * Get the MEDIA resource by resource name
      * @param name the resource name
      * @param outValue the obtain resource path write to
-     * @param density the screen density, within the area of OHOS::Global::Resource::ScreenDensity
+     * @param density the screen density, within the area of Keels::Global::Resource::ScreenDensity
      * @return SUCCESS if resource exist, else NOT_FOUND
      */
     virtual RState GetMediaByName(const char *name, std::string &outValue, uint32_t density = 0);
@@ -413,7 +413,7 @@ public:
      * @param id the resource id
      * @param len the data len write to
      * @param outValue the obtain resource path write to
-     * @param density the screen density, within the area of OHOS::Global::Resource::ScreenDensity
+     * @param density the screen density, within the area of Keels::Global::Resource::ScreenDensity
      * @return SUCCESS if resource exist, else NOT_FOUND
      */
     virtual RState GetMediaDataById(uint32_t id, size_t &len, std::unique_ptr<uint8_t[]> &outValue,
@@ -424,7 +424,7 @@ public:
      * @param name the resource name
      * @param len the data len write to
      * @param outValue the obtain resource path write to
-     * @param density the screen density, within the area of OHOS::Global::Resource::ScreenDensity
+     * @param density the screen density, within the area of Keels::Global::Resource::ScreenDensity
      * @return SUCCESS if resource exist, else NOT_FOUND
      */
     virtual RState GetMediaDataByName(const char *name, size_t &len, std::unique_ptr<uint8_t[]> &outValue,
@@ -434,7 +434,7 @@ public:
      * Get the MEDIA base64 data resource by resource id
      * @param id the resource id
      * @param outValue the media base64 data
-     * @param density the screen density, within the area of OHOS::Global::Resource::ScreenDensity
+     * @param density the screen density, within the area of Keels::Global::Resource::ScreenDensity
      * @return SUCCESS if resource exist, else NOT_FOUND
      */
     virtual RState GetMediaBase64DataById(uint32_t id, std::string &outValue, uint32_t density = 0);
@@ -443,7 +443,7 @@ public:
      * Get the MEDIA base64 data resource by resource id
      * @param name the resource name
      * @param outValue the media base64 data
-     * @param density the screen density, within the area of OHOS::Global::Resource::ScreenDensity
+     * @param density the screen density, within the area of Keels::Global::Resource::ScreenDensity
      * @return SUCCESS if resource exist, else NOT_FOUND
      */
     virtual RState GetMediaBase64DataByName(const char *name, std::string &outValue, uint32_t density = 0);
@@ -817,5 +817,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

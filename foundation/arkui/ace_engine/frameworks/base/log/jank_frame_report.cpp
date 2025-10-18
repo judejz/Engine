@@ -25,7 +25,7 @@
 #include "base/perfmonitor/perf_monitor.h"
 #include "base/log/event_report.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr uint32_t JANK_FRAME_6_FREQ = 0;
 constexpr uint32_t JANK_FRAME_15_FREQ = 1;
@@ -248,4 +248,4 @@ void JankFrameReport::ReportJSAnimation()
         hasJsAnimation_ = true;
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -24,7 +24,7 @@
 #include "common/rs_vector4.h"
 #include "transaction/rs_marshalling_helper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 template<typename T>
 class RectT {
@@ -448,5 +448,5 @@ inline bool RRectT<T>::IsNearEqual(const RRectT& rrectT, T threshold) const
            (radius_[3].IsNearEqual(rrectT.radius_[3], threshold));
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

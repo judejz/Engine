@@ -20,7 +20,7 @@
 #include "texgine/utils/trace.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 void TextReverser::ReverseRTLText(std::vector<VariantSpan>& lineSpans)
@@ -131,4 +131,4 @@ void TextReverser::ProcessTypoDirection(std::vector<VariantSpan>& lineSpans, con
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -19,7 +19,7 @@
 #include "platform/common/rs_log.h"
 #include "ui/rs_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void RSAnimationGroup::AddAnimation(const std::shared_ptr<RSAnimation>& animation)
 {
@@ -456,4 +456,4 @@ const std::string RS_MODIFIER_TYPE_TO_STRING(const RSModifierType type)
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

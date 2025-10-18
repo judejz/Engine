@@ -22,7 +22,7 @@
 extern const char _binary_navpushpathhelper_abc_start[];
 extern const char _binary_navpushpathhelper_abc_end[];
 
-namespace OHOS::NavPushPathHelper {
+namespace Keels::NavPushPathHelper {
 /*
  * function for module exports
  */
@@ -71,4 +71,4 @@ extern "C" __attribute__((constructor)) void NavPushPathHelperRegisterModule(voi
 {
     napi_module_register(&NavPushPathHelperModule);
 }
-} // namespace OHOS::NavPushPathHelper
+} // namespace Keels::NavPushPathHelper

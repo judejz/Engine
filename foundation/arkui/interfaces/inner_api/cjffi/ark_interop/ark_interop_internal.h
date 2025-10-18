@@ -46,7 +46,7 @@ panda::JSValueRef* ARKTSInner_Escape(ARKTS_Env env, ARKTS_Scope scope, ARKTS_Val
 #include <memory>
 #include "event_handler.h"
 
-using ARKTS_Loop = std::shared_ptr<OHOS::AppExecFwk::EventHandler>;
+using ARKTS_Loop = std::shared_ptr<Keels::AppExecFwk::EventHandler>;
 #else
 using ARKTS_Loop = void*;
 #endif
