@@ -69,7 +69,7 @@ void ConvertTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent, s
     auto items = pointerEvent->GetAllPointerItems();
     for (auto& item : items) {
         auto touchPoint = ConvertTouchPoint(item);
-        if (actionPointMap[item.GetPointerId()] == ACTION_POINT) {
+//        if (actionPointMap[item.GetPointerId()] == ACTION_POINT) {
             std::chrono::microseconds microseconds(pointerEvent->GetActionTime());
             TimeStamp time(microseconds);
             TouchEvent event;
@@ -96,7 +96,7 @@ void ConvertTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent, s
             SetTouchEventType(orgAction, event);
             UpdateTouchEvent(pointerEvent, event);
             events.emplace_back(event);
-        }
+//        }
     }
 }
 

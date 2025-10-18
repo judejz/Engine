@@ -39,7 +39,7 @@ std::unique_ptr<ThreadModelImpl> ThreadModelImpl::CreateThreadModel(
     RefPtr<TaskRunnerAdapter> gpuRunner;
     RefPtr<TaskRunnerAdapter> uiRunner;
 
-    RefPtr<TaskRunnerAdapter> platformRunner = TaskRunnerAdapterFactory::Create(useCurrentEventRunner, "");
+    RefPtr<TaskRunnerAdapter> platformRunner = TaskRunnerAdapterFactory::Create(useCurrentEventRunner, "SpecialRunner");
     if (hasUiThread) {
         uiRunner = threadContainer.uiThread;
     } else {
