@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSVsyncClientTest : public testing::Test {
 public:
@@ -100,4 +100,4 @@ HWTEST_F(RSVsyncClientTest, OnVsyncTest, TestSize.Level1)
     vsyncClientOhos_->OnVsync(nanoTimestamp_, frameCount_, vsyncClient_.get());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

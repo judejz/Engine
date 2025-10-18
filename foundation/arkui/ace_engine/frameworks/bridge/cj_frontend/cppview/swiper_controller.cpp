@@ -15,7 +15,7 @@
 
 #include "bridge/cj_frontend/cppview/swiper_controller.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 NativeSwiperController::NativeSwiperController() : FFIData()
 {
@@ -66,4 +66,4 @@ void NativeSwiperController::ChangeIndex(int32_t index, bool useAnimation)
     controller_->ChangeIndex(index, useAnimation);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

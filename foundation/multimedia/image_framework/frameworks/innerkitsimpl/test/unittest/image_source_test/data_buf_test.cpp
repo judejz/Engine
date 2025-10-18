@@ -18,9 +18,9 @@
 
 using namespace testing::ext;
 using namespace testing;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class DataBufTest : public testing::Test {
 public:
@@ -126,4 +126,4 @@ HWTEST_F(DataBufTest, DataBufTest_GetULong001, TestSize.Level3)
     ASSERT_EQ(result, 0x01020304);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

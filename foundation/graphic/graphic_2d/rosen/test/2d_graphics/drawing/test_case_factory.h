@@ -16,7 +16,7 @@
 #define TEST_CASE_FACTORY_H
 #include "test_case/test_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class TestCaseFactory {
 public:
@@ -26,5 +26,5 @@ public:
     static std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> GetPerformanceCase();
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // TEST_CASE_FACTORY_H

@@ -21,7 +21,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<ControlPartsStackNode> ControlPartsStackNode::GetOrCreateControlPartsStackNode(
     const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
 {
@@ -33,4 +33,4 @@ RefPtr<ControlPartsStackNode> ControlPartsStackNode::GetOrCreateControlPartsStac
     ElementRegister::GetInstance()->AddUINode(controlPartsStackNode);
     return controlPartsStackNode;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -25,7 +25,7 @@
 #include "include/core/SkColorSpace.h"
 #include "include/third_party/skcms/skcms.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ColorManager {
 #define DIMES_3 3
 #define DIMES_2 2
@@ -219,5 +219,5 @@ private:
     TransferFunc transferFunc = {};
 };
 } // namespace ColorManager
-} // namespace OHOS
+} // namespace Keels
 #endif // COLORSPACE

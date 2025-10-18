@@ -22,7 +22,7 @@
 #include "core/components_ng/gestures/recognizers/gesture_recognizer.h"
 #include "core/components_ng/gestures/gesture_group.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void RecognizerGroup::OnBeginGestureReferee(int32_t touchId, bool needUpdateChild)
 {
@@ -261,4 +261,4 @@ bool RecognizerGroup::IsReady()
     }
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

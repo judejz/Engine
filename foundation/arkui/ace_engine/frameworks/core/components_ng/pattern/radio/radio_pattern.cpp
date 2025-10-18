@@ -27,7 +27,7 @@
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr int FOR_HOTZONESIZE_CALCULATE_MULTIPLY_TWO = 2;
@@ -920,4 +920,4 @@ void RadioPattern::SetPrePageIdToLastPageId()
         SetPrePageId(pageNode->GetId());
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

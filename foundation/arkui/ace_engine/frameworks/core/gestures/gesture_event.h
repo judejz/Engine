@@ -17,11 +17,11 @@
 
 #include "core/gestures/gesture_info.h"
 
-namespace OHOS::MMI {
+namespace Keels::MMI {
 class PointerEvent;
-} // namespace OHOS::MMI
+} // namespace Keels::MMI
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class GestureEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(GestureEvent, BaseEventInfo);
@@ -441,6 +441,6 @@ protected:
     std::unique_ptr<GestureEventNoParameter> onActionCancelId_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_GESTURES_GESTURE_EVENT_H

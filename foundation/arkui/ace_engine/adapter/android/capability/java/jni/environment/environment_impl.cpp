@@ -17,7 +17,7 @@
 
 #include "adapter/android/capability/java/jni/environment/environment_jni.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 EnvironmentImpl::EnvironmentImpl(const RefPtr<TaskExecutor>& taskExecutor) : Environment(taskExecutor) {}
 
@@ -31,4 +31,4 @@ std::string EnvironmentImpl::GetAccessibilityEnabled()
     return result;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/list/list_item_group_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int CALL_ARG_0 = 0;
 constexpr int CALL_ARG_1 = 1;
 constexpr int CALL_ARG_2 = 2;
@@ -40,9 +40,9 @@ void ListItemGroupSetDivider(
 
     V2::ItemDivider divider;
     divider.color = Color(color);
-    divider.strokeWidth = Dimension(values[CALL_ARG_0], static_cast<OHOS::Ace::DimensionUnit>(units[CALL_ARG_0]));
-    divider.startMargin = Dimension(values[CALL_ARG_1], static_cast<OHOS::Ace::DimensionUnit>(units[CALL_ARG_1]));
-    divider.endMargin = Dimension(values[CALL_ARG_2], static_cast<OHOS::Ace::DimensionUnit>(units[CALL_ARG_2]));
+    divider.strokeWidth = Dimension(values[CALL_ARG_0], static_cast<Keels::Ace::DimensionUnit>(units[CALL_ARG_0]));
+    divider.startMargin = Dimension(values[CALL_ARG_1], static_cast<Keels::Ace::DimensionUnit>(units[CALL_ARG_1]));
+    divider.endMargin = Dimension(values[CALL_ARG_2], static_cast<Keels::Ace::DimensionUnit>(units[CALL_ARG_2]));
 
     ListItemGroupModelNG::SetDivider(frameNode, divider);
 }
@@ -80,12 +80,12 @@ void SetListItemGroupChildrenMainSize(ArkUINodeHandle node, ArkUIListChildrenMai
     for (uint32_t i = 0; i < option->mainSize.size(); i++) {
         if (option->mainSize[i] > 0) {
             option->mainSize[i] =
-                Dimension(option->mainSize[i], static_cast<OHOS::Ace::DimensionUnit>(unit)).ConvertToPx();
+                Dimension(option->mainSize[i], static_cast<Keels::Ace::DimensionUnit>(unit)).ConvertToPx();
         }
     }
     if (option->defaultMainSize > 0) {
         option->defaultMainSize =
-            Dimension(option->defaultMainSize, static_cast<OHOS::Ace::DimensionUnit>(unit)).ConvertToPx();
+            Dimension(option->defaultMainSize, static_cast<Keels::Ace::DimensionUnit>(unit)).ConvertToPx();
     }
     ListItemGroupModelNG::SetListChildrenMainSize(frameNode, option->defaultMainSize, option->mainSize);
 }
@@ -154,4 +154,4 @@ const CJUIListItemGroupModifier* GetCJUIListItemGroupModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

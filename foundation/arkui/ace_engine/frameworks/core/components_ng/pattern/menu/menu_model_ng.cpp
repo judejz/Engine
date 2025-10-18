@@ -18,7 +18,7 @@
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_stack_processor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void MenuModelNG::Create()
 {
@@ -208,4 +208,4 @@ void MenuModelNG::SetWidth(FrameNode* frameNode, const Dimension& width)
     ViewAbstract::SetWidth(frameNode, NG::CalcLength(width));
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

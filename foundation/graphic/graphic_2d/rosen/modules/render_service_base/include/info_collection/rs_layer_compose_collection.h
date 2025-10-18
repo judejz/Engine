@@ -20,7 +20,7 @@
 
 #include "common/rs_common_def.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 struct LayerComposeInfo {
@@ -55,6 +55,6 @@ private:
     mutable std::mutex layerMtx_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RS_LAYER_COMPOSE_COLLECTION_H

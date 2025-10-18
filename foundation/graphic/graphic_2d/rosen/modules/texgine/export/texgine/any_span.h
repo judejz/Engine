@@ -21,7 +21,7 @@
 #include "texgine/typography_types.h"
 #include "texgine/utils/memory_object.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define MAXRGB 255
@@ -135,6 +135,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_EXPORT_TEXGINE_ANY_SPAN_H

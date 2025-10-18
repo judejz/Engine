@@ -20,7 +20,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr bool IS_CLOSE_EFFECT = true;
 constexpr double DEFAULT_STROKE_WIDTH = 24.0;
@@ -61,7 +61,7 @@ void SetDataPanelStrokeWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t 
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     DataPanelModelNG::SetStrokeWidth(frameNode, Dimension(value, unitEnum));
 }
 
@@ -72,7 +72,7 @@ void ResetDataPanelStrokeWidth(ArkUINodeHandle node)
     DataPanelModelNG::SetStrokeWidth(frameNode, Dimension(DEFAULT_STROKE_WIDTH, DimensionUnit::VP));
 }
 
-void ConvertThemeColor(std::vector<OHOS::Ace::NG::Gradient>& colors)
+void ConvertThemeColor(std::vector<Keels::Ace::NG::Gradient>& colors)
 {
     auto container = Container::Current();
     CHECK_NULL_VOID(container);
@@ -83,12 +83,12 @@ void ConvertThemeColor(std::vector<OHOS::Ace::NG::Gradient>& colors)
     RefPtr<DataPanelTheme> theme = themeManager->GetTheme<DataPanelTheme>();
     auto themeColors = theme->GetColorsArray();
     for (const auto& item : themeColors) {
-        OHOS::Ace::NG::Gradient gradient;
-        OHOS::Ace::NG::GradientColor gradientColorStart;
+        Keels::Ace::NG::Gradient gradient;
+        Keels::Ace::NG::GradientColor gradientColorStart;
         gradientColorStart.SetLinearColor(LinearColor(item.first));
         gradientColorStart.SetDimension(Dimension(0.0));
         gradient.AddColor(gradientColorStart);
-        OHOS::Ace::NG::GradientColor gradientColorEnd;
+        Keels::Ace::NG::GradientColor gradientColorEnd;
         gradientColorEnd.SetLinearColor(LinearColor(item.second));
         gradientColorEnd.SetDimension(Dimension(1.0));
         gradient.AddColor(gradientColorEnd);
@@ -100,7 +100,7 @@ void SetValueColors(ArkUINodeHandle node, const struct ArkUIGradientType* gradie
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    std::vector<OHOS::Ace::NG::Gradient> shadowColors(gradient->length);
+    std::vector<Keels::Ace::NG::Gradient> shadowColors(gradient->length);
     uint32_t pos = 0;
     for (uint32_t i = 0; i < gradient->length; i++) {
         if (gradient->gradientLength[i] == 0) {
@@ -108,9 +108,9 @@ void SetValueColors(ArkUINodeHandle node, const struct ArkUIGradientType* gradie
             ConvertThemeColor(shadowColors);
             break;
         }
-        OHOS::Ace::NG::Gradient tempGradient;
+        Keels::Ace::NG::Gradient tempGradient;
         for (uint32_t j = 0; j < gradient->gradientLength[i]; j++, pos++) {
-            OHOS::Ace::NG::GradientColor gradientColor;
+            Keels::Ace::NG::GradientColor gradientColor;
             gradientColor.SetLinearColor(LinearColor(Color(gradient->color[pos])));
             gradientColor.SetDimension(
                 Dimension(gradient->offset[pos].number, static_cast<DimensionUnit>(gradient->offset[pos].unit)));
@@ -125,7 +125,7 @@ void ResetValueColors(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    std::vector<OHOS::Ace::NG::Gradient> colors;
+    std::vector<Keels::Ace::NG::Gradient> colors;
     ConvertThemeColor(colors);
     DataPanelModelNG::SetValueColors(frameNode, colors);
 }
@@ -135,9 +135,9 @@ void SetTrackShadow(ArkUINodeHandle node, const struct ArkUIGradientType* gradie
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    OHOS::Ace::NG::DataPanelShadow shadow;
+    Keels::Ace::NG::DataPanelShadow shadow;
 
-    std::vector<OHOS::Ace::NG::Gradient> shadowColors(gradient->length);
+    std::vector<Keels::Ace::NG::Gradient> shadowColors(gradient->length);
     uint32_t pos = 0;
     for (uint32_t i = 0; i < gradient->length; i++) {
         if (gradient->gradientLength[i] == 0) {
@@ -145,9 +145,9 @@ void SetTrackShadow(ArkUINodeHandle node, const struct ArkUIGradientType* gradie
             ConvertThemeColor(shadowColors);
             break;
         }
-        OHOS::Ace::NG::Gradient tempGradient;
+        Keels::Ace::NG::Gradient tempGradient;
         for (uint32_t j = 0; j < gradient->gradientLength[i]; j++, pos++) {
-            OHOS::Ace::NG::GradientColor gradientColor;
+            Keels::Ace::NG::GradientColor gradientColor;
             gradientColor.SetLinearColor(LinearColor(Color(gradient->color[pos])));
             gradientColor.SetDimension(
                 Dimension(gradient->offset[pos].number, static_cast<DimensionUnit>(gradient->offset[pos].unit)));
@@ -181,7 +181,7 @@ void ResetTrackShadow(ArkUINodeHandle node)
     shadow.radius = DEFAULT_RADIUS;
     shadow.offsetX = DEFAULT_OFFSET_X;
     shadow.offsetY = DEFAULT_OFFSET_Y;
-    std::vector<OHOS::Ace::NG::Gradient> colors;
+    std::vector<Keels::Ace::NG::Gradient> colors;
     ConvertThemeColor(colors);
     shadow.colors = colors;
     DataPanelModelNG::SetShadowOption(frameNode, shadow);
@@ -206,4 +206,4 @@ const CJUIDataPanelModifier* GetCJUIDataPanelModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

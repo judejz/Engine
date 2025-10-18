@@ -44,7 +44,7 @@
 #define DRAWING_PERFORMANCE_STOP_CACULATE
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class PerformanceCaculate {
@@ -76,5 +76,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -20,7 +20,7 @@
 #include "frameworks/bridge/common/dom/dom_div.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DomGridRow : public DOMDiv {
     DECLARE_ACE_TYPE(DomGridRow, DOMDiv);
@@ -42,6 +42,6 @@ private:
     GridColumnType columnType_ = GridColumnType::NONE;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_GRID_ROW_H

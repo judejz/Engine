@@ -54,7 +54,7 @@
 #include "core/event/ace_event_handler.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<TextModel> TextModel::instance_ = nullptr;
 std::mutex TextModel::mutex_;
@@ -78,9 +78,9 @@ TextModel* TextModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 const std::vector<TextCase> TEXT_CASES = { TextCase::NORMAL, TextCase::LOWERCASE, TextCase::UPPERCASE };
@@ -1190,4 +1190,4 @@ void JSText::EditMenuOptions(const JSCallbackInfo& info)
     JSViewAbstract::ParseEditMenuOptions(info, onCreateMenuCallback, onMenuItemClick);
     TextModel::GetInstance()->SetSelectionMenuOptions(std::move(onCreateMenuCallback), std::move(onMenuItemClick));
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

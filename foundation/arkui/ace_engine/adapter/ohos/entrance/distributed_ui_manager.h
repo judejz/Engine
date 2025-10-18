@@ -22,7 +22,7 @@
 #include "core/common/container_scope.h"
 #include "core/components_ng/base/distributed_ui.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class DistributedUIManager {
 public:
     DistributedUIManager(int32_t instanceid, const std::shared_ptr<NG::DistributedUI>& distributedUI)
@@ -90,6 +90,6 @@ private:
     int32_t instanceId_ = -1;
     std::shared_ptr<NG::DistributedUI> distributedUI_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_DISTRIBUTE_UI_MANAGER_H

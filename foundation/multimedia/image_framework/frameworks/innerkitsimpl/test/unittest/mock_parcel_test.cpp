@@ -18,7 +18,7 @@
 #include "parcel.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const size_t SIZE_TEST = 0;
 class MockParcelTest : public testing::Test {
@@ -102,4 +102,4 @@ HWTEST_F(MockParcelTest, ReadBuffer001, TestSize.Level3)
     GTEST_LOG_(INFO) << "MockParcelTest: ReadBuffer001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

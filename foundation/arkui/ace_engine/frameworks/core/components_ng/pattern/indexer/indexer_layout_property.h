@@ -25,7 +25,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT IndexerLayoutProperty : public LayoutProperty {
@@ -118,6 +118,6 @@ private:
     static std::unique_ptr<JsonValue> ToJsonObjectValue(const TextStyle& textStyle);
     static std::string AlignStyleToString(const AlignStyle& alignStyle);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_INDEXER_INDEXER_LAYOUT_PROPERTY_H

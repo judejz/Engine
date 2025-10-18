@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSCanvasRenderNodeTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -380,4 +380,4 @@ HWTEST_F(RSCanvasRenderNodeTest, OpincGetNodeSupportFlag001, TestSize.Level1)
     property.SetColorBlend(colorBlend);
     EXPECT_FALSE(rsCanvasRenderNode->OpincGetNodeSupportFlag());
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

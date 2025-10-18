@@ -20,7 +20,7 @@
 #include "hgm_log.h"
 #include "rs_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr uint32_t TARGET_TIME_TRIGGER_PULSE_NUM = 6;
@@ -119,4 +119,4 @@ uint32_t HgmVSyncGeneratorController::GetCurrentRate() const
     return currentRate_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

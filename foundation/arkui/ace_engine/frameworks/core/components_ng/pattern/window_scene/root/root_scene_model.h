@@ -18,11 +18,11 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT RootSceneModel {
 public:
     static void Create();
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_ROOT_SCENE_MODEL_H

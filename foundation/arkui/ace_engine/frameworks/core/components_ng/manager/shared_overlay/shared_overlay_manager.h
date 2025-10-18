@@ -22,7 +22,7 @@
 #include "core/animation/animator.h"
 #include "core/components_ng/manager/shared_overlay/shared_transition_effect.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class FrameNode;
 
 // SharedOverlayManager is for root render node to perform shared transition.
@@ -54,6 +54,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SharedOverlayManager);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_SHARED_OVERLAY_SHARED_OVERLAY_MANAGER_H

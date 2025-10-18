@@ -24,7 +24,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PluginClassBase"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 
 PluginClassBase::~PluginClassBase()
@@ -47,4 +47,4 @@ uint32_t PluginClassBase::SetImplClassKey(AbsImplClassKey& key)
     return MAGIC_CODE;
 }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

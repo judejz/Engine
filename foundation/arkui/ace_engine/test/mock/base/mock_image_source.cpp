@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 #include "test/mock/base/mock_image_source.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<MockImageSource> MockImageSource::mockImageSource_ = nullptr;
 
 RefPtr<ImageSource> ImageSource::Create(int32_t fd)
@@ -41,4 +41,4 @@ ImageSource::Size ImageSource::GetASTCInfo(const uint8_t* data, size_t size)
     return { 0, 0 };
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

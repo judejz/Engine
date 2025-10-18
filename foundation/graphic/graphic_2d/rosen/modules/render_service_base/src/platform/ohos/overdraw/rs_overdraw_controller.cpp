@@ -23,7 +23,7 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 // param set debug.graphic.overdraw true/false
@@ -148,4 +148,4 @@ void RSOverdrawController::OnColorChange(const char* key, const char* value, voi
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

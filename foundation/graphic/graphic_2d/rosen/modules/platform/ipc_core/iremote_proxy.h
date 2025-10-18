@@ -20,7 +20,7 @@
 #include "peer_holder.h"
 #include "iremote_object.h"
 
-namespace OHOS {
+namespace Keels {
 template<typename INTERFACE>
 class IRemoteProxy : public PeerHolder, public INTERFACE {
 public:
@@ -40,5 +40,5 @@ sptr<IRemoteObject> IRemoteProxy<INTERFACE>::AsObject()
 {
     return Remote();
 }
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_IPC_IREMOTE_PROXY_H

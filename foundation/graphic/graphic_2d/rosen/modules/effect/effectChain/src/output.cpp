@@ -18,7 +18,7 @@
 #include <cmath>
 #include <memory>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 Output::Output()
 {
@@ -30,7 +30,7 @@ FILTER_TYPE Output::GetFilterType()
     return FILTER_TYPE::OUTPUT;
 }
 
-std::unique_ptr<OHOS::Media::PixelMap> Output::GetPixelMap()
+std::unique_ptr<Keels::Media::PixelMap> Output::GetPixelMap()
 {
     return std::move(pixelMap_);
 }
@@ -56,8 +56,8 @@ void Output::DoProcess(ProcessData& data)
 void Output::EncodeToFile(ProcessData& data)
 {
     EncodeToPixelMap(data);
-    OHOS::Media::ImagePacker imagePacker;
-    OHOS::Media::PackOption option;
+    Keels::Media::ImagePacker imagePacker;
+    Keels::Media::PackOption option;
     option.format = format_;
     std::set<std::string> formats;
     uint32_t ret = imagePacker.GetSupportedFormats(formats);
@@ -159,4 +159,4 @@ std::string Output::GetFragmentShader()
     )SHADER";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

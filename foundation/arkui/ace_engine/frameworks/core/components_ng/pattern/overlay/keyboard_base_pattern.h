@@ -20,7 +20,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT KeyboardPattern : public LinearLayoutPattern {
     DECLARE_ACE_TYPE(KeyboardPattern, LinearLayoutPattern);
 
@@ -64,6 +64,6 @@ private:
     bool supportAvoidance_ = false;
     float safeHeight_ = 0.0f;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_KEYBOARD_BASE_PATTERN_H

@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSPathAnimationTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -279,4 +279,4 @@ HWTEST_F(RSPathAnimationTest, InitInterpolationVector4fTest, Level1)
     ASSERT_NE(animationPath, nullptr);
     ASSERT_EQ(res, true);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

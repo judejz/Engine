@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/rich_editor/rich_editor_model_ng.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr bool DEFAULT_ENABLE_TEXT_DETECTOR = false;
 
 void SetRichEditorDetectEnable(ArkUINodeHandle node, ArkUI_Uint32 value)
@@ -369,4 +369,4 @@ const CJUIRichEditorModifier* GetCJUIRichEditorModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

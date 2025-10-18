@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/image_animator/image_animator_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<ImageAnimatorModel> ImageAnimatorModel::instance_ = nullptr;
 std::mutex ImageAnimatorModel::mutex_;
 ImageAnimatorModel* ImageAnimatorModel::GetInstance()
@@ -42,9 +42,9 @@ ImageAnimatorModel* ImageAnimatorModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 constexpr uint32_t DEFAULT_DURATION = 1000; // ms
 constexpr uint32_t DEFAULT_ITERATIONS = 1;
@@ -274,4 +274,4 @@ void JSImageAnimator::ParseImages(const JSRef<JSVal>& image, ImageProperties& im
     ParseJsInt32(jsObjImage->GetProperty("duration"), imageProperties.duration);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

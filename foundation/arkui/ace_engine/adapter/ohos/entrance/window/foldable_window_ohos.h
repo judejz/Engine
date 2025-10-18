@@ -18,7 +18,7 @@
 
 #include "base/window/foldable_window.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class FoldableWindowOhos : public FoldableWindow {
     DECLARE_ACE_TYPE(FoldableWindowOhos, FoldableWindow)
 
@@ -30,6 +30,6 @@ public:
 private:
     int32_t windowId_ = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_SHEET_WINDOW_OHOS_H

@@ -21,7 +21,7 @@
 #include "base/utils/utils.h"
 #include "unicode/unistr.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr int32_t LINE_FEED = 0x0A;
@@ -814,4 +814,4 @@ bool TextEmojiProcessor::HandleDeleteAction(std::u32string& u32Content, int32_t 
     return false;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

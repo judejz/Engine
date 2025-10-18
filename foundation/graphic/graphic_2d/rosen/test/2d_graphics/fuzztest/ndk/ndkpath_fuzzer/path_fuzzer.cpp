@@ -25,7 +25,7 @@
 #include "drawing_round_rect.h"
 #include "drawing_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -457,20 +457,20 @@ void NativeDrawingPathTest009(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingPathTest001(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathTest002(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathTest003(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathTest004(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathTest005(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathTest006(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathTest007(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathTest008(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingPathTest009(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathTest001(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathTest002(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathTest003(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathTest004(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathTest005(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathTest006(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathTest007(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathTest008(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPathTest009(data, size);
     return 0;
 }

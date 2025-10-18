@@ -19,7 +19,7 @@
 #include "draw/brush.h"
 #include "draw/pen.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API Paint {
@@ -201,5 +201,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // PAINT_H

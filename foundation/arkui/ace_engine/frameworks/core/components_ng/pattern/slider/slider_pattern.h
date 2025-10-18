@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/slider/slider_paint_method.h"
 #include "core/components_ng/pattern/slider/slider_paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SliderPattern : public Pattern {
     DECLARE_ACE_TYPE(SliderPattern, Pattern);
 
@@ -300,5 +300,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SliderPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SLIDER_SLIDER_PATTERN_H

@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSProfilerCaptureDataTest : public testing::Test {
 public:
     static void SetUpTestCase() {};
@@ -229,4 +229,4 @@ HWTEST_F(RSProfilerCaptureDataTest, SerializationTest, testing::ext::TestSize.Le
     EXPECT_EQ(initialData.properties_, recoveredData.properties_);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSCanvasDrawingRenderNodeDrawableAdapterTest : public DrawableV2::RSRenderNodeDrawableAdapter {
 public:
     explicit RSCanvasDrawingRenderNodeDrawableAdapterTest(std::shared_ptr<const RSRenderNode> node)
@@ -379,7 +379,7 @@ HWTEST_F(RSCanvasDrawingRenderNodeTest, GetPixelmap, TestSize.Level1)
         Drawing::Rect rect(1, 1, 1, 1);
         std::shared_ptr<Drawing::DrawCmdList> drawCmdList = std::make_shared<Drawing::DrawCmdList>(width, height);
         rsCanvasDrawingRenderNode.surface_ = std::make_shared<Drawing::Surface>();
-        uint64_t tidTwo = OHOS::Rosen::UNI_MAIN_THREAD_INDEX;
+        uint64_t tidTwo = Keels::Rosen::UNI_MAIN_THREAD_INDEX;
         ASSERT_FALSE(rsCanvasDrawingRenderNode.GetPixelmap(pixelmap, &rect, tid, drawCmdList));
         ASSERT_FALSE(rsCanvasDrawingRenderNode.GetPixelmap(pixelmap, &rect, tidTwo, drawCmdList));
     }
@@ -627,4 +627,4 @@ HWTEST_F(RSCanvasDrawingRenderNodeTest, ClearResourceTest, TestSize.Level1)
     rsCanvasDrawingRenderNode->ClearResource();
     EXPECT_FALSE(drawable->IsDrawCmdListsVisited());
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

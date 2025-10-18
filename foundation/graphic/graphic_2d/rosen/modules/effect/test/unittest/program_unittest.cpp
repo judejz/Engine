@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /**
  * @tc.name: Compile001
@@ -118,4 +118,4 @@ HWTEST_F(ProgramUnittest, UseProgram001, TestSize.Level1)
     program->UseProgram();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

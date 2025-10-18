@@ -29,7 +29,7 @@
 #include "core/components_ng/base/ui_node.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::Recorder {
+namespace Keels::Ace::Recorder {
 constexpr int32_t PAGE_URL_SUFFIX_LENGTH = 3;
 constexpr uint32_t EXPOSURE_REGISTER_DELAY = 500;
 
@@ -232,4 +232,4 @@ void EventController::NotifyEventSync(EventCategory category, int32_t eventType,
         }
     }
 }
-} // namespace OHOS::Ace::Recorder
+} // namespace Keels::Ace::Recorder

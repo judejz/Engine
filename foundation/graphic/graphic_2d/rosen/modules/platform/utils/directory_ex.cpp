@@ -22,7 +22,7 @@
 #include "utils_log.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 
 #if !defined(__APPLE__) && !defined(_WIN32)
 string GetCurrentProcFullFileName()
@@ -322,4 +322,4 @@ bool PathToRealPath(const string& path, string& realPath)
     return true;
 }
 
-} // namespace OHOS
+} // namespace Keels

@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 int32_t testOnReadyEvent = 0;
 int32_t testAboutToIMEInput = 0;
@@ -2378,4 +2378,4 @@ HWTEST_F(RichEditorBaseTestNg, AddSpanByPasteData001, TestSize.Level1)
     richEditorPattern->AddSpanByPasteData(spanString);
     EXPECT_EQ(richEditorPattern->spans_.size(), 2);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

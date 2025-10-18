@@ -15,7 +15,7 @@
 
 #include "frameworks/bridge/codec/byte_buffer_operator.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 bool ByteBufferReader::ReadData(std::map<std::string, std::string>& mapValue) const
 {
@@ -77,4 +77,4 @@ void ByteBufferWriter::WriteData(const std::set<std::string>& setValue)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

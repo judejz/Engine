@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
 #include "core/components_ng/pattern/stack/stack_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT CustomFrameNodePattern : public Pattern {
     DECLARE_ACE_TYPE(CustomFrameNodePattern, Pattern);
@@ -96,5 +96,5 @@ private:
     std::function<void(DrawingContext& context)> drawCallback_;
     RefPtr<RenderNodeModifier> renderNodeModifier_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CUSTOM_FRAME_NODE_CUSTOM_FRAME_NODE_PATTERN_H

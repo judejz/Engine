@@ -25,7 +25,7 @@
 #undef LOG_TAG
 #define LOG_TAG "HeifDecoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 using namespace Media;
@@ -215,4 +215,4 @@ bool HeifDecoder::IsHeifImageParaValid(Size heifSize, uint32_t bytesPerPixel)
     return true;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

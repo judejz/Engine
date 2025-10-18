@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSBaseRenderEngineTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -104,4 +104,4 @@ HWTEST_F(RSBaseRenderEngineTest, TestRSBaseRenderEngine002, TestSize.Level1)
     // recover default mode
     renderEngine_->SetColorFilterMode(defaultMode);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

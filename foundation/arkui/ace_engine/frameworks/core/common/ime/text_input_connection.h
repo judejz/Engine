@@ -24,7 +24,7 @@
 #include "core/common/ime/text_editing_value.h"
 #include "core/common/ime/text_input_client.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class TextInputConnection : public AceType {
     DECLARE_ACE_TYPE(TextInputConnection, AceType);
@@ -66,6 +66,6 @@ protected:
     RefPtr<TaskExecutor> taskExecutor_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_TEXT_INPUT_CONNECTION_H

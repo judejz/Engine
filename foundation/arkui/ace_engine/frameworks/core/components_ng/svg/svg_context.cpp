@@ -18,7 +18,7 @@
 #include "core/common/thread_checker.h"
 #include "core/components_ng/svg/parse/svg_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t MILLISECOND_DIVIDER = 1000;
 }
@@ -144,4 +144,4 @@ std::string SvgContext::GetCurrentTimeString()
     oss << std::put_time(now_time, "%Y-%m-%d %H:%M:%S:");
     return oss.str().append(std::to_string(ms.count()));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ExclusiveRecognizerTestNg : public GesturesCommonTestNg {
 public:
     static void SetUpTestSuite();
@@ -900,4 +900,4 @@ HWTEST_F(ExclusiveRecognizerTestNg, ExclusiveRecognizerTest008, TestSize.Level1)
     result = exclusiveRecognizer.HandleEvent(axisEvent);
     EXPECT_EQ(result, true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

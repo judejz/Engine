@@ -37,7 +37,7 @@
 
 #include "core/components_ng/pattern/web/cross_platform/web_delegate_cross.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 constexpr int32_t SINGLE_CLICK_NUM = 1;
 constexpr int32_t DOUBLE_CLICK_NUM = 2;
@@ -1309,4 +1309,4 @@ void WebPattern::UpdateEditMenuOptions(
 {
     // cross platform is not support now;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -49,7 +49,7 @@
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 #include "test/unittest/core/pattern/test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using namespace testing;
 using namespace testing::ext;
 const InspectorFilter filter;
@@ -119,6 +119,6 @@ public:
     RefPtr<ProgressPaintProperty> paintProperty_;
     RefPtr<ProgressAccessibilityProperty> accessibilityProperty_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_PROGRESS_PROGRESS_TEST_NG_H

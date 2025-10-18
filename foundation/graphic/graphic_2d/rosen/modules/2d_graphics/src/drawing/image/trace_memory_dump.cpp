@@ -17,7 +17,7 @@
 
 #include "impl_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 TraceMemoryDump::TraceMemoryDump(const char* categoryKey, bool itemizeType)
@@ -34,12 +34,12 @@ void TraceMemoryDump::DumpStringValue(const char* dumpName, const char* valueNam
     impl_->DumpStringValue(dumpName, valueName, value);
 }
 
-void TraceMemoryDump::LogOutput(OHOS::Rosen::DfxString& log)
+void TraceMemoryDump::LogOutput(Keels::Rosen::DfxString& log)
 {
     impl_->LogOutput(log);
 }
 
-void TraceMemoryDump::LogTotals(OHOS::Rosen::DfxString& log)
+void TraceMemoryDump::LogTotals(Keels::Rosen::DfxString& log)
 {
     impl_->LogTotals(log);
 }
@@ -55,4 +55,4 @@ float TraceMemoryDump::GetGLMemorySize() const
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

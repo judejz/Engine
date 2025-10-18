@@ -35,7 +35,7 @@
 #undef LOG_TAG
 #define LOG_TAG "MemoryManager"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static const size_t SIZE_ZERO = 0;
 static const int LINUX_SUCCESS = 0;
@@ -190,7 +190,7 @@ uint32_t DmaMemory::Create()
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return ERR_DMA_DATA_ABNORMAL;
     }
@@ -211,7 +211,7 @@ uint32_t DmaMemory::Release()
     data.size = SIZE_ZERO;
     if (extend.data != nullptr) {
         int32_t err = ImageUtils::SurfaceBuffer_Unreference(static_cast<SurfaceBuffer*>(extend.data));
-        if (err != OHOS::GSERROR_OK) {
+        if (err != Keels::GSERROR_OK) {
             IMAGE_LOGE("NativeBufferReference failed");
             return ERR_DMA_DATA_ABNORMAL;
         }
@@ -282,4 +282,4 @@ std::unique_ptr<AbsMemory> MemoryManager::TransMemoryType(
     return res;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

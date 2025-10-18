@@ -24,7 +24,7 @@
 #include "ui/rs_surface_node.h"
 #include "window.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Test {
 constexpr int DEFAULT_DISPLAY_ID = 0;
@@ -147,12 +147,12 @@ private:
 };
 } // namespace Test
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 int main()
 {
     std::cout << "rs surface node scale demo start!" << std::endl;
-    OHOS::Rosen::Test::RsSurfaceNodeScaleTestDemo demo;
+    Keels::Rosen::Test::RsSurfaceNodeScaleTestDemo demo;
     demo.Run();
     std::cout << "rs surface node scale demo end!" << std::endl;
     return 0;

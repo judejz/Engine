@@ -24,7 +24,7 @@
 #include "skia_adapter/skia_typeface.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaFontStyleSet::SkiaFontStyleSet(sk_sp<SkFontStyleSet> skFontStyleSet) : skFontStyleSet_(skFontStyleSet) {}
@@ -92,4 +92,4 @@ int SkiaFontStyleSet::Count()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

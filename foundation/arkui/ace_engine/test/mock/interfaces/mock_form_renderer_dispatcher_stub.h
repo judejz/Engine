@@ -18,12 +18,12 @@
 #include <gmock/gmock.h>
 #include "form_renderer_dispatcher_stub.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class MockFormRendererDispatherStub : public Ace::FormRendererDispatcherStub {
 public:
     MOCK_METHOD2(DispatchPointerEvent,
-        void(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, Ace::SerializedGesture& serializedGesture));
+        void(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, Ace::SerializedGesture& serializedGesture));
     MOCK_METHOD1(SetAllowUpdate, void(bool allowUpdate));
     MOCK_METHOD3(DispatchSurfaceChangeEvent, void(float width, float height, float borderWidth));
     MOCK_METHOD1(SetObscured, void(bool isObscured));
@@ -41,5 +41,5 @@ public:
     bool SendRequest_called = false;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // MOCK_FROM_RENDERER_DISPATCHER_STUB_H

@@ -18,10 +18,10 @@
 
 #include "core/common/task_runner_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class TaskRunnerAdapterFactory {
 public:
     static RefPtr<TaskRunnerAdapter> Create(bool useCurrentEventRunner, const std::string& threadName);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMMON_TASK_RUNNER_ADAPTER_FACTORY_H

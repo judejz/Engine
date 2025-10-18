@@ -15,7 +15,7 @@
 
 #include "core/components_ng/render/adapter/pixelmap_image.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 int32_t PixelMapImage::GetWidth() const
 {
     return 0;
@@ -44,4 +44,4 @@ void PixelMapImage::DrawToRSCanvas(
 void PixelMapImage::DrawRect(RSCanvas& canvas, const RSRect& dstRect) {}
 
 void PixelMapImage::DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect) {}
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

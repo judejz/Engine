@@ -15,7 +15,7 @@
 
 #include "core/components/theme/icon_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 static std::unordered_map<InternalResource::ResourceId, std::string> RESOURCE_ICON_MAP = {
     { InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_CLOSE, "container_modal_window_close" },
@@ -142,4 +142,4 @@ std::string IconTheme::GetIconPath(const InternalResource::ResourceId& resourceI
     }
     return pattern_->GetAttr<std::string>(iter->second, "");
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

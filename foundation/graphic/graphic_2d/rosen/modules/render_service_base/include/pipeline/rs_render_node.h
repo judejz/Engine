@@ -44,7 +44,7 @@
 #include "property/rs_properties.h"
 #include "drawable/rs_render_node_drawable_adapter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace DrawableV2 {
 class RSRenderNodeDrawableAdapter;
@@ -1105,6 +1105,6 @@ private:
     bool crossApplication_ = false;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_RENDER_NODE_H

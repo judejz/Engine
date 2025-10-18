@@ -23,7 +23,7 @@
 
 #include <string>
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class CJPageRouterNG final : public CJPageRouterAbstract {
     DECLARE_ACE_TYPE(CJPageRouterNG, CJPageRouterAbstract)
 public:
@@ -96,6 +96,6 @@ protected:
     ACE_DISALLOW_COPY_AND_MOVE(CJPageRouterNG);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_PAGE_ROUTER_NG_H

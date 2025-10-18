@@ -27,7 +27,7 @@
 #include "core/common/asset_manager_impl.h"
 #include "pack_asset_provider.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class ACE_EXPORT AssetProvider : public Ace::AssetProviderImpl {
@@ -159,5 +159,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ABILITY_JAVA_JNI_STAGE_ASSET_PROVIDER_H

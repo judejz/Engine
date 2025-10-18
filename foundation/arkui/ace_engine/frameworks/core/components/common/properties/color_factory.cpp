@@ -15,7 +15,7 @@
 
 #include "core/components/common/properties/color_factory.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 ColorFactory::ColorFactory()
 {
@@ -79,4 +79,4 @@ std::pair<Color, Color> ColorFactory::GetColorTuple(const std::string& colorName
     return std::make_pair<Color, Color>(Color(), Color());
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -17,11 +17,11 @@
 
 #include "core/common/ai/data_detector_mgr.h"
 #include "gmock/gmock.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT MockDataDetectorMgr : public DataDetectorMgr {
 public:
     MOCK_METHOD2(GetCursorPosition, int8_t(const std::string& text, int8_t offset));
     MOCK_METHOD2(GetWordSelection, std::vector<int8_t>(const std::string& text, int8_t offset));
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_MOCK_DATA_DETECTOR_MGR_H

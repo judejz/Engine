@@ -25,11 +25,11 @@
 #include "pixel_map.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImageSourceUtil;
-using namespace OHOS::ImagePlugin;
+using namespace Keels::Media;
+using namespace Keels::ImageSourceUtil;
+using namespace Keels::ImagePlugin;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_JPG_PATH = "/data/local/tmp/image/test.jpg";
 static constexpr uint32_t MAXSIZE = 10000;
@@ -580,4 +580,4 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest0018, TestSize.Level3)
     GTEST_LOG_(INFO) << "BufferSourceStreamTest: BufferSourceStreamTest0018 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

@@ -15,7 +15,7 @@
 
 #include "shader_test.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void ShaderTest::TestDrawShader(Canvas& canvas, uint32_t width, uint32_t height)
@@ -44,4 +44,4 @@ std::vector<ShaderTest::TestFunc> ShaderTest::ShaderTestCase()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

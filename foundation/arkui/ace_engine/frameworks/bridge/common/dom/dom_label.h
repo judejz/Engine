@@ -24,7 +24,7 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/bridge/frontend_delegate/frontend_delegate_impl.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMLabel : public DOMText {
     DECLARE_ACE_TYPE(DOMLabel, DOMText);
@@ -66,6 +66,6 @@ private:
     EventMarker clickMarker_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_LABEL_H

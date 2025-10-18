@@ -22,7 +22,7 @@
 #include "core/common/recorder/event_recorder.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void NavigatorEventHub::NavigatePage()
 {
@@ -85,4 +85,4 @@ void NavigatorEventHub::ToJsonValue(std::unique_ptr<JsonValue>& json, const Insp
     json->PutExtAttr("params", params_.c_str(), filter);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

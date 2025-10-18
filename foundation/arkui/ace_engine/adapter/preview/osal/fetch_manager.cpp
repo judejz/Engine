@@ -33,7 +33,7 @@
         }                                                                                           \
     } while (0)
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 class FetchManagerImpl final : public FetchManager, public Singleton<FetchManagerImpl> {
@@ -198,4 +198,4 @@ FetchManager& FetchManager::GetInstance()
     return Singleton<FetchManagerImpl>::GetInstance();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

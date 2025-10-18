@@ -18,7 +18,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/syntax/content_slot_node.h"
 
-namespace OHOS::Ace::NG::ContentSlotModel {
+namespace Keels::Ace::NG::ContentSlotModel {
 
 void Create(NodeContent* content)
 {
@@ -33,4 +33,4 @@ void Create(NodeContent* content)
     }
 }
 
-} // namespace OHOS::Ace::NG::ContentSlotModel
+} // namespace Keels::Ace::NG::ContentSlotModel

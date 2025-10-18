@@ -25,7 +25,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class ScreenSizeType {
     UNDEFINED = 0,
     XS,
@@ -151,6 +151,6 @@ public:
 private:
     std::array<T, SCREEN_SIZE_COUNT> values_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_LAYOUT_SCREEN_SYSTEM_MANAGER_H

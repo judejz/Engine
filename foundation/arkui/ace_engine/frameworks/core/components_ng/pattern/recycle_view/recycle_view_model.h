@@ -20,7 +20,7 @@
 #include <mutex>
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT RecycleViewModel {
 public:
     static RecycleViewModel* GetInstance();
@@ -32,6 +32,6 @@ private:
     static std::unique_ptr<RecycleViewModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RECYCLE_VIEW_RECYCLE_VIEW_MODEL_H

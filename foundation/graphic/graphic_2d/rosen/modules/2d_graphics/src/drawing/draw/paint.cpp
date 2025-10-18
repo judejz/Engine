@@ -15,7 +15,7 @@
 
 #include "draw/paint.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Paint::Paint() noexcept : filter_() {}
@@ -285,4 +285,4 @@ bool operator!=(const Paint& p1, const Paint& p2)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

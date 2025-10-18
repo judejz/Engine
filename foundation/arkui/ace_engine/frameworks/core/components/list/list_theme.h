@@ -20,7 +20,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /**
  * ListTheme defines styles of list. ListTheme should be built
@@ -128,6 +128,6 @@ private:
     double chainDamping_ = 0.0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_LIST_LIST_THEME_H

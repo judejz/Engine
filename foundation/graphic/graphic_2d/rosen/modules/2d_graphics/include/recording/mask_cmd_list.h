@@ -22,7 +22,7 @@
 #include "draw/path.h"
 #include "draw/brush.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -130,6 +130,6 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

@@ -21,7 +21,7 @@
 #include <unordered_map>
 #include <shared_mutex>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 using NotifyFrameInfoFunc = bool (*)(int32_t, const std::string&, int64_t, const std::string&);
@@ -70,6 +70,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // UTILS_INCLUDE_FRAME_REPORT_H

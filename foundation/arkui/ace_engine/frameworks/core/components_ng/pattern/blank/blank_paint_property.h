@@ -18,7 +18,7 @@
 
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/render/paint_property.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // PaintProperty are used to set render properties.
 class BlankPaintProperty : public PaintProperty {
     DECLARE_ACE_TYPE(BlankPaintProperty, PaintProperty)
@@ -43,5 +43,5 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(BlankPaintProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_Blank_Blank_PAINT_PROPERTY_H

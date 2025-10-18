@@ -24,7 +24,7 @@
 #ifdef __cplusplus
 #include "buffer_handle.h"
 #include "message_parcel.h"
-namespace OHOS {
+namespace Keels {
 /* *
  * @Description: Write BufferHanedle to MessageParcel
  * @param parcel which the buffer handle will write to
@@ -39,7 +39,7 @@ bool WriteBufferHandle(MessageParcel& parcel, const BufferHandle& handle);
  * @return  Returns pointer to buffer handle if the operation is successful; returns <b>nullptr</b> otherwise.
  */
 BufferHandle* ReadBufferHandle(MessageParcel& parcel);
-} // namespace OHOS
+} // namespace Keels
 #endif // __cplusplus
 
 #endif // UTILS_INCLUDE_BUFFER_HANDLE_PARCEL_H

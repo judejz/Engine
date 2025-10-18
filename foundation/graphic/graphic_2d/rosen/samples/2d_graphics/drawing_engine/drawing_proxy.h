@@ -18,7 +18,7 @@
 #include "canvas_context.h"
 #include "draw/canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class DrawingProxy {
 public:
@@ -37,5 +37,5 @@ private:
     CanvasContext* canvasContext_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

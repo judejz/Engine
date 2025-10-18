@@ -18,7 +18,7 @@
 #include "core/common/container.h"
 #include "core/components/theme/theme_manager.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 namespace {
 
@@ -105,4 +105,4 @@ void ManifestAppInfo::ParseI18nJsonInfo()
     appName_ = ParseI18nAppName(appName_);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

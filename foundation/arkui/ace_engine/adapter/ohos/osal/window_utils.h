@@ -19,11 +19,11 @@
 #include "base/utils/device_config.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT WindowUtils final {
 public:
     static DeviceOrientation GetDeviceOrientation(int32_t windowOrientation);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif

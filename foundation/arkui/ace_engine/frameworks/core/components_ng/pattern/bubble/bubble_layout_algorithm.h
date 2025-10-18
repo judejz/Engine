@@ -25,7 +25,7 @@
 #include "core/components/common/properties/placement.h"
 #include "core/components_ng/layout/layout_algorithm.h"
 #include "core/components_ng/pattern/bubble/bubble_layout_property.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class ArrowOfTargetOffset {
     START,
     CENTER,
@@ -267,5 +267,5 @@ private:
         { 0.0f, 0.0f } };
     bool isGreatWrapperWidth_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_BUBBLE_BUBBLE_LAYOUT_ALGORITHM_H

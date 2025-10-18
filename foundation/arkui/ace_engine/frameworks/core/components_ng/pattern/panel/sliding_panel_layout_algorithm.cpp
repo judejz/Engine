@@ -32,7 +32,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 
@@ -232,4 +232,4 @@ float SlidingPanelLayoutAlgorithm::GetMaxWidthByScreenSizeType(const SizeF& maxS
     }
     return width;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

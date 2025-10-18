@@ -50,7 +50,7 @@
 #undef private
 #undef protected
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Dimension WIDTH { 50.0, DimensionUnit::PX };
 const Dimension HEIGHT { 100.0, DimensionUnit::PX };
@@ -113,6 +113,6 @@ public:
     }
     void TearDown() override {}
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // TEST_UNITTEST_CORE_BASE_VIEW_ABSTRACT_TEST_NG_H

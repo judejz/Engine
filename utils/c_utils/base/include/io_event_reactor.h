@@ -27,7 +27,7 @@
 #include "errors.h"
 #include "io_event_handler.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 
 class IOEventEpoll;
@@ -105,5 +105,5 @@ private:
 };
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels
 #endif

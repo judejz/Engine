@@ -21,7 +21,7 @@
 #include "context.h"
 #include "running_process_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class ApplicationContext : public Context, public std::enable_shared_from_this<ApplicationContext> {
@@ -74,5 +74,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_APPLICATION_CONTEXT_H

@@ -19,7 +19,7 @@
 #include "core/components_ng/base/ui_node.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 thread_local ElementRegister* ElementRegister::instance_ = nullptr;
 std::mutex ElementRegister::mutex_;
 
@@ -242,4 +242,4 @@ void ElementRegister::RemoveFrameNodeByInspectorId(const std::string& key, int32
         inspectorIdMap_.erase(it);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -18,7 +18,7 @@
 
 #include <map>
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 template<class K>
 struct PointerComparator {
@@ -38,6 +38,6 @@ using PointerKeyMap = std::map<K*, T, PointerComparator<K>>;
 template<class K, class T>
 using PointerKeyMultimap = std::multimap<K*, T, PointerComparator<K>>;
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // POINTER_KEY_MAP_H

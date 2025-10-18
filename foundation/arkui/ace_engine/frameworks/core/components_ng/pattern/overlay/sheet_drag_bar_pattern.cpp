@@ -25,7 +25,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // Maximum displacement of the control bar in the x direction when dragging the control bar.
 constexpr Dimension MAX_DRAG_X = 12.0_vp;
@@ -245,4 +245,4 @@ void SheetDragBarPattern::CreatePropertyCallback()
     };
     property_ = AceType::MakeRefPtr<NodeAnimatablePropertyFloat>(0.0, std::move(propertyCallback));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

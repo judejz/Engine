@@ -30,7 +30,7 @@
 #include "core/components_ng/pattern/select_overlay/select_overlay_modifier.h"
 #include "core/components_ng/pattern/select_overlay/select_overlay_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT SelectOverlayPattern : public MenuWrapperPattern {
     DECLARE_ACE_TYPE(SelectOverlayPattern, MenuWrapperPattern);
@@ -272,6 +272,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STAGE_PAGE_PATTERN_H

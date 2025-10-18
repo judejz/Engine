@@ -17,7 +17,7 @@
 
 #include "transaction/rs_interfaces.h"
 
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 using namespace std;
 
 int main()

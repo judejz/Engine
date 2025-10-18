@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class OH_Drawing_ConvertTest : public testing::Test {};
 
@@ -31,8 +31,8 @@ class OH_Drawing_ConvertTest : public testing::Test {};
  */
 HWTEST_F(OH_Drawing_ConvertTest, OH_Drawing_ConvertTest001, TestSize.Level1)
 {
-    std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::shared_ptr<OHOS::Rosen::AdapterTxt::FontCollection> adapterFontCollection =
+    std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
+    std::shared_ptr<Keels::Rosen::AdapterTxt::FontCollection> adapterFontCollection =
         AdapterTxt::Convert(fontCollection);
     EXPECT_EQ(adapterFontCollection != nullptr, true);
 }
@@ -156,4 +156,4 @@ HWTEST_F(OH_Drawing_ConvertTest, OH_Drawing_ConvertTest010, TestSize.Level2)
     EXPECT_EQ(sptextStyle.fontSize == fontParam, true);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

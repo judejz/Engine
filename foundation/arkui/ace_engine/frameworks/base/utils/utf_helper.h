@@ -23,7 +23,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace::UtfUtils {
+namespace Keels::Ace::UtfUtils {
 ACE_EXPORT extern const std::string DEFAULT_STR;
 ACE_EXPORT extern const std::u16string DEFAULT_U16STR;
 ACE_EXPORT extern const std::u32string DEFAULT_U32STR;
@@ -63,6 +63,6 @@ void HandleInvalidUTF16(uint16_t* utf16In, size_t utf16Len, size_t start);
 
 bool IsIndexInPairedSurrogates(int32_t index, const std::u16string& utf16);
 
-} // namespace OHOS::Ace::UtfUtils
+} // namespace Keels::Ace::UtfUtils
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_UTF_HELPER_H

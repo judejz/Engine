@@ -24,7 +24,7 @@
 using namespace testing::ext;
 using namespace testing;
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class UIServiceStubTest : public testing::Test {
 public:
@@ -176,4 +176,4 @@ HWTEST_F(UIServiceStubTest, UIServiceStub_OnReturnRequest_001, TestSize.Level1)
     EXPECT_EQ(res, ERR_OK);
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

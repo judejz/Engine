@@ -24,7 +24,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/components_ng/pattern/checkbox/checkbox_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class CheckBoxPaintProperty : public PaintProperty {
@@ -84,6 +84,6 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CheckBoxSelectedStyle, CheckBoxStyle, PROPERTY_UPDATE_RENDER);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CHECKBOX_CHECKBOX_PAINT_PROPERTY_H

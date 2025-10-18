@@ -21,7 +21,7 @@
 #include "render/rs_path.h"
 #include "rs_profiler.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSRenderPathAnimation::RSRenderPathAnimation(AnimationId id, const PropertyId& propertyId,
     const std::shared_ptr<RSRenderPropertyBase>& originPosition,
@@ -360,4 +360,4 @@ void RSRenderPathAnimation::InitValueEstimator()
     valueEstimator_->InitCurveAnimationValue(property_, startValue_, endValue_, lastValue_);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSProxyTest : public testing::Test {
 public:
@@ -100,4 +100,4 @@ HWTEST_F(RSProxyTest, SetRenderContext, TestSize.Level1)
     ASSERT_NE(raster.renderContext_, nullptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

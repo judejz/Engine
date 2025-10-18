@@ -21,7 +21,7 @@
 #include "utils/drawing_macros.h"
 #include "utils/scalar.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class RectF;
@@ -463,5 +463,5 @@ inline bool operator!=(const RectF& r1, const RectF& r2)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

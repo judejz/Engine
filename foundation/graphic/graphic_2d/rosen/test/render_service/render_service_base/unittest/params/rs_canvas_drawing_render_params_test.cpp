@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSCanvasDrawingRenderParamsTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -71,4 +71,4 @@ HWTEST_F(RSCanvasDrawingRenderParamsTest, OnSync002, TestSize.Level1)
     EXPECT_EQ(params.isNeedProcess_, targetDrawingRenderParam->isNeedProcess_);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

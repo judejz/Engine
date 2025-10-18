@@ -20,7 +20,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr int64_t INVALID_ID = -1;
 constexpr int64_t CREATING_ID = -2;
@@ -80,6 +80,6 @@ protected:
     WeakPtr<PipelineBase> context_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_FORM_RESOURCE_FORM_MANAGER_RESOURCE_H

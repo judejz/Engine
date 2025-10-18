@@ -23,7 +23,7 @@
 
 #include "gtest/gtest.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float DEFAULT_BUTTON_SIZE = 20.0f;
 class SecurityComponentModelTestNg : public testing::Test {
 public:
@@ -55,5 +55,5 @@ public:
         layoutWrapper->GetGeometryNode()->SetFrameSize(frameSize);
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_SECURITY_COMPONENT_TEST_NG_H

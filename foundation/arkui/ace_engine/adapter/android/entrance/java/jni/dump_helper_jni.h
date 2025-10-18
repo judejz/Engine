@@ -20,7 +20,7 @@
 
 #include "jni.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class DumpHelperJni {
 public:
@@ -34,6 +34,6 @@ private:
         JNIEnv* env, jclass myClass, jint instanceId, jstring prefix, jobject fileDescriptor, jobjectArray args);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_DUMP_HELPER_JNI_H

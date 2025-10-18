@@ -27,7 +27,7 @@
 #ifdef SUPPORT_GRAPHICS
 using icu::Locale;
 #endif
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 struct ParseResult {
@@ -130,5 +130,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -28,7 +28,7 @@
 #include "core/pipeline/base/composed_element.h"
 #include "core/pipeline/base/render_element.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 inline RefPtr<RenderNode> GetRenderNode(const RefPtr<FocusNode>& node)
@@ -880,4 +880,4 @@ int32_t FocusGroup::GetFocusingTabNodeIdx(TabIndexNodeList& tabIndexNodes)
     return res;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

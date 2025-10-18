@@ -20,7 +20,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 static constexpr ssize_t SVECTOR_START_POS_ASSIGN = 0;
@@ -819,6 +819,6 @@ BENCHMARK_F(BenchmarkSortedVector, testErase)(benchmark::State& state)
     BENCHMARK_LOGD("SortedVector testErase end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

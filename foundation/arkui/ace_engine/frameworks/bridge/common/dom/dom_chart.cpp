@@ -22,7 +22,7 @@
 #include "base/utils/utils.h"
 #include "core/components/common/properties/color_factory.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 const char LIGHT_RED_COLOR[] = "#EB4034";
@@ -525,4 +525,4 @@ void DOMChart::UpdateChartData(int32_t coorY, std::vector<MainChart>& data)
     data[seriesNum_].SetHeadPoint(headPoint);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

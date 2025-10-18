@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/gauge/gauge_paint_property.h"
 #include "frameworks/base/geometry/dimension.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT GaugeModel {
 public:
     static GaugeModel* GetInstance();
@@ -56,6 +56,6 @@ private:
     static std::unique_ptr<GaugeModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_GAUGE_MODEL_H

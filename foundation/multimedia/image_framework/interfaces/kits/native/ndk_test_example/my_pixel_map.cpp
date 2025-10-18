@@ -28,7 +28,7 @@
 namespace {
 constexpr uint32_t TEST_ARG_SUM = 1;
 }
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static const std::string CLASS_NAME = "MyPixelMap";
 napi_ref MyPixelMap::sConstructor_ = nullptr;
@@ -197,4 +197,4 @@ extern "C" __attribute__((constructor)) void MyPixelMapRegisterModule(void)
     napi_module_register(&g_module);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

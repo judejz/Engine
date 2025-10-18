@@ -22,7 +22,7 @@
 
 #include "graphic_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MetadataManager {
 // GSERROR_OK for success, GSERROR_API_FAILED for fail
 template<typename T>
@@ -48,6 +48,6 @@ static int32_t ConvertVecToMetadata(const std::vector<uint8_t>& data, T& metadat
     return GSERROR_OK;
 }
 } // namespace MetadataManager
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_COMMON_METADATA_CONVERTOR_H

@@ -17,7 +17,7 @@
 #define VSYNC_TYPE_H
 
 #include <cstdint>
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr uint32_t VSYNC_MAX_REFRESHRATE = 360; // 360hz at most
 } // namespace Rosen
@@ -38,6 +38,6 @@ typedef enum {
      */
     VSYNC_MODE_INVALID
 } VSyncMode;
-} // namespace OHOS
+} // namespace Keels
 
 #endif // VSYNC_TYPE_H

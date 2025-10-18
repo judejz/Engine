@@ -18,7 +18,7 @@
 
 #include "frameworks/bridge/test/unittest/jsfrontend/dom_mock.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class GestureTestUtils {
 public:
     GestureTestUtils() = delete;
@@ -34,6 +34,6 @@ public:
         return std::make_unique<Window>(std::move(platformWindow));
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_TEST_UNITTEST_JSFRONTEND_GESTURE_MOCK_H

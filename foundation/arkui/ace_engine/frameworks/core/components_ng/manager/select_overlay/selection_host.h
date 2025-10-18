@@ -19,7 +19,7 @@
 #include "base/geometry/offset.h"
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // selection interface of Patterns that can be selected
 // inherited directly by TextBase and ImagePattern
 class SelectionHost : public virtual AceType {
@@ -32,5 +32,5 @@ public:
         return BetweenSelectedPosition(touchOffset);
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_SELECT_OVERLAY_SELECTION_HOST_H

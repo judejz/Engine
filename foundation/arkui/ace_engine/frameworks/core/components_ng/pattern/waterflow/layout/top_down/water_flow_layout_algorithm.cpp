@@ -24,7 +24,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/property/templates_parser.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string UNIT_AUTO = "auto";
 } // namespace
@@ -406,4 +406,4 @@ void WaterFlowLayoutAlgorithm::ModifyCurrentOffsetWhenReachEnd(float mainSize, L
         layoutInfo_->offsetEnd_ = false;
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

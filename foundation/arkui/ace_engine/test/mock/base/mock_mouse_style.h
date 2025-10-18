@@ -20,7 +20,7 @@
 
 #include "base/mousestyle/mouse_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockMouseStyle : public MouseStyle {
     DECLARE_ACE_TYPE(MockMouseStyle, MouseStyle);
 
@@ -32,5 +32,5 @@ public:
     MOCK_CONST_METHOD2(GetPointerStyle, int32_t(int32_t, int32_t&));
     MOCK_CONST_METHOD2(ChangePointerStyle, bool(int32_t, MouseFormat));
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_TEST_MOCK_MOCK_MOUSE_STYLE_H

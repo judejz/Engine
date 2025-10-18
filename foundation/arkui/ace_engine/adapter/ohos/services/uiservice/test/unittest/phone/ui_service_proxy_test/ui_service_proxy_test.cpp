@@ -20,7 +20,7 @@
 
 using namespace testing::ext;
 using namespace testing;
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class UIServiceProxyTest : public testing::Test {
 public:
@@ -113,4 +113,4 @@ HWTEST_F(UIServiceProxyTest, UIServiceProxy_OnReturnRequest_001, TestSize.Level1
     }
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

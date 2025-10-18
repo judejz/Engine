@@ -34,7 +34,7 @@
 #include "platform/drawing/rs_surface_frame.h"
 #include "surface/surface_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderContext;
 class AndroidSurfaceTexture;
@@ -120,6 +120,6 @@ private:
     float height_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_SRC_PLATFORM_ANDROID_RS_SURFACE_ANDROID_H

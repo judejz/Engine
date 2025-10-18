@@ -22,7 +22,7 @@
 #define DOCUMENTS_SUBDIR_FILES @"files"
 #define DOCUMENTS_SUBDIR_DATABASE @"database"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::shared_ptr<StageAssetProvider> StageAssetProvider::instance_ = nullptr;
@@ -328,4 +328,4 @@ std::vector<uint8_t> StageAssetProvider::GetAotBuffer(const std::string &fileNam
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

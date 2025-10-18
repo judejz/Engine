@@ -21,7 +21,7 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::shared_ptr<RSPath> RSPath::CreateRSPath()
 {
@@ -109,4 +109,4 @@ bool RSPath::GetPosTan(float distance, Vector4f& pos, float& degrees) const
     return res;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

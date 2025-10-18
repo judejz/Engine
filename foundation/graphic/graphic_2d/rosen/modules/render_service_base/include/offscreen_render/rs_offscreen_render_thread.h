@@ -24,7 +24,7 @@
 
 #include "common/rs_common_def.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RenderContext;
 class RSB_EXPORT RSOffscreenRenderThread {
 public:
@@ -54,5 +54,5 @@ private:
 #endif
     std::map<NodeId, std::function<void()>> taskMap_;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // RS_OFFSCREEN_RENDER_THREAD_H

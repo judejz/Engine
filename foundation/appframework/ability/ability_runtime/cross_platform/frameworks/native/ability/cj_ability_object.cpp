@@ -17,10 +17,10 @@
 
 #include "hilog.h"
 
-using namespace OHOS;
-using namespace OHOS::AppExecFwk;
-using namespace OHOS::AbilityRuntime;
-using namespace OHOS::AbilityRuntime::Platform;
+using namespace Keels;
+using namespace Keels::AppExecFwk;
+using namespace Keels::AbilityRuntime;
+using namespace Keels::AbilityRuntime::Platform;
 
 using WantHandle = void*;
 
@@ -49,7 +49,7 @@ void RegisterCJAbilityFuncs(void (*registerFunc)(CJAbilityFuncs*))
     HILOG_INFO("RegisterCJAbilityFuncs end");
 }
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::shared_ptr<CJAbilityObject> CJAbilityObject::LoadModule(const std::string& name)
@@ -97,7 +97,7 @@ void CJAbilityObject::OnCreate(const AAFwk::Want& want, const LaunchParam& launc
 //     g_cjAbilityFuncs->cjAbilityOnStop(id_);
 // }
 
-void CJAbilityObject::OnWindowStageCreated(OHOS::Rosen::CJWindowStageImpl* cjWindowStage) const
+void CJAbilityObject::OnWindowStageCreated(Keels::Rosen::CJWindowStageImpl* cjWindowStage) const
 {
     if (g_cjAbilityFuncs == nullptr) {
         HILOG_ERROR("null cjAbilityFunc");
@@ -107,7 +107,7 @@ void CJAbilityObject::OnWindowStageCreated(OHOS::Rosen::CJWindowStageImpl* cjWin
     g_cjAbilityFuncs->cjAbilityOnSceneCreated(id_, windowStage);
 }
 
-// void CJAbilityObject::OnSceneRestored(OHOS::Rosen::CJWindowStageImpl* cjWindowStage) const
+// void CJAbilityObject::OnSceneRestored(Keels::Rosen::CJWindowStageImpl* cjWindowStage) const
 // {
 //     if (g_cjAbilityFuncs == nullptr) {
 //         HILOG_ERROR("null cjAbilityFunc");
@@ -208,4 +208,4 @@ void CJAbilityObject::Init(AbilityHandle ability) const
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

@@ -19,7 +19,7 @@
 #include "core/common/font_loader.h"
 #include "core/common/rosen/rosen_asset_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 extern const char FONT_SRC_NETWORK[5];
 extern const char FONT_SRC_RESOURCE[9];
@@ -47,6 +47,6 @@ private:
     void NotifyCallbacks();
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_FONT_ROSEN_FONT_LOADER_H

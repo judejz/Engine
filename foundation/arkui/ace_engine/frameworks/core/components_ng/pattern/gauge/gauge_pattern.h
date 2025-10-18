@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/gauge/gauge_paint_property.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class GaugePattern : public Pattern {
     DECLARE_ACE_TYPE(GaugePattern, Pattern);
 
@@ -202,5 +202,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(GaugePattern);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_GAUGE_GAUGE_PATTERN_H

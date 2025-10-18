@@ -25,7 +25,7 @@
 #include "utils/matrix.h"
 #include "utils/rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum RSSurfaceNodeCommandType : uint16_t {
@@ -178,5 +178,5 @@ ADD_COMMAND(RSSurfaceNodeSetHDRPresent,
 ADD_COMMAND(RSSurfaceNodeSetSkipDraw,
     ARG(SURFACE_NODE, SURFACE_NODE_SET_SKIP_DRAW, SurfaceNodeCommandHelper::SetSkipDraw, NodeId, bool))
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_SURFACE_NODE_COMMAND_H

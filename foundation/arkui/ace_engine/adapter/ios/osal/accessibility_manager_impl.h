@@ -21,11 +21,11 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/bridge/common/accessibility/accessibility_node_manager.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 struct ComponentInfo;
 }
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT AccessibilityManagerImpl : public AccessibilityNodeManager {
     DECLARE_ACE_TYPE(AccessibilityManagerImpl, AccessibilityNodeManager);
@@ -33,7 +33,7 @@ class ACE_EXPORT AccessibilityManagerImpl : public AccessibilityNodeManager {
 public:
     AccessibilityManagerImpl() = default;
     ~AccessibilityManagerImpl() override = default;
-    bool GetAllComponents(NodeId nodeID, OHOS::Ace::Platform::ComponentInfo& rootComponent);
+    bool GetAllComponents(NodeId nodeID, Keels::Ace::Platform::ComponentInfo& rootComponent);
 
 protected:
     void DumpHandleEvent(const std::vector<std::string>& params) override;
@@ -46,6 +46,6 @@ private:
     bool ExecuteActionNG(int32_t elementId, AceAction action, const RefPtr<PipelineBase>& context);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_INSPECTOR_JS_INSPECTOR_MANAGER_H

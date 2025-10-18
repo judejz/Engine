@@ -21,12 +21,12 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT AppBarHelper final {
 public:
     static std::string QueryAppGalleryBundleName();
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_APP_BAR_HELPER_H

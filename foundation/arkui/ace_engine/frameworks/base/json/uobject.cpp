@@ -22,7 +22,7 @@
 
 #include "base/log/log_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace {
 template<typename T>
 size_t HashItem(const std::string& key, const T& value)
@@ -500,4 +500,4 @@ void UObject::ReadKV()
         AddItemToObject(key, obj);
     }
 }
-} // namespace OHOS
+} // namespace Keels

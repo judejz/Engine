@@ -18,8 +18,8 @@
 #include "pixel_map.h"
 #include "transaction/rs_interfaces.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 using namespace std;
 
 constexpr uint32_t SIZE_WIDTH = 1;

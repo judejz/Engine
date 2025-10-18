@@ -54,7 +54,7 @@
 #include "test/mock/core/rosen/testing_typography_create.h"
 #include "test/mock/core/rosen/testing_typography_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace RSDrawing = Testing;
 using RSCanvas = Testing::TestingCanvas;
 using RSPen = Testing::TestingPen;
@@ -134,5 +134,5 @@ using RSTextRectHeightStyle = Testing::TestingTypographyProperties::TextRectHeig
 using RSTextRectWidthStyle = Testing::TestingTypographyProperties::TextRectWidthStyle;
 using RSTextRect = Testing::TestingTypographyProperties::TextRect;
 #endif
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_DRAWING_MOCK_H

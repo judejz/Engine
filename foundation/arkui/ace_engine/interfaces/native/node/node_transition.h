@@ -52,8 +52,8 @@ struct ArkUI_TransitionEffect {
 };
 #endif
 
-namespace OHOS::Ace::TransitionModel {
+namespace Keels::Ace::TransitionModel {
 ArkUITransitionEffectOption* ConvertToEffectOption(ArkUI_TransitionEffect* effectOption);
-}; // namespace OHOS::Ace::TransitionModel
+}; // namespace Keels::Ace::TransitionModel
 
 #endif

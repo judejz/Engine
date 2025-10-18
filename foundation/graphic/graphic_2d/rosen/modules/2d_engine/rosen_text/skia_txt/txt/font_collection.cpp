@@ -41,7 +41,7 @@ void FontCollection::SetupDefaultFontManager()
 {
     std::unique_lock lock(collectionMutex_);
     if (!defaultFontManager_) {
-        defaultFontManager_ = OHOS::Rosen::SPText::GetDefaultFontManager();
+        defaultFontManager_ = Keels::Rosen::SPText::GetDefaultFontManager();
         sktFontCollection_.reset();
     }
 }
@@ -121,7 +121,7 @@ sk_sp<skia::textlayout::FontCollection> FontCollection::CreateSktFontCollection(
         sktFontCollection_ = sk_make_sp<skia::textlayout::FontCollection>();
 
         std::vector<SkString> defaultFontFamilies;
-        for (const std::string& family : OHOS::Rosen::SPText::GetDefaultFontFamilies()) {
+        for (const std::string& family : Keels::Rosen::SPText::GetDefaultFontFamilies()) {
             defaultFontFamilies.emplace_back(family);
         }
         sktFontCollection_->setDefaultFontManager(defaultFontManager_, defaultFontFamilies);

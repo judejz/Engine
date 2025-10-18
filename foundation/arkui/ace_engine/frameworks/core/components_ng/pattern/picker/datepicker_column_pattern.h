@@ -32,7 +32,7 @@
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using ColumnChangeCallback = std::function<void(const RefPtr<FrameNode>&, bool, uint32_t, bool)>;
 using ColumnFinishCallback = std::function<void(bool)>;
@@ -379,6 +379,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(DatePickerColumnPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATE_PICKER_DATE_PICKER_COLUMN_PATTERN_H

@@ -17,14 +17,14 @@
 #include "form_renderer_delegate_interface.h"
 #include "form_renderer_hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 FormRendererDelegateProxy::FormRendererDelegateProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IFormRendererDelegate>(impl)
 {}
 
 int32_t FormRendererDelegateProxy::OnSurfaceCreate(const std::shared_ptr<Rosen::RSSurfaceNode>& surfaceNode,
-    const OHOS::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want)
+    const Keels::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -67,7 +67,7 @@ int32_t FormRendererDelegateProxy::OnSurfaceCreate(const std::shared_ptr<Rosen::
 }
 
 int32_t FormRendererDelegateProxy::OnSurfaceReuse(
-    uint64_t surfaceId, const OHOS::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want)
+    uint64_t surfaceId, const Keels::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -305,4 +305,4 @@ bool FormRendererDelegateProxy::WriteInterfaceToken(MessageParcel& data)
     return true;
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

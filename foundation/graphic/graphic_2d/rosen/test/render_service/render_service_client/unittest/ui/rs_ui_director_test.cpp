@@ -28,7 +28,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUIDirectorTest : public testing::Test {
 public:
     static constexpr int g_normalInt_1 = 123;
@@ -511,4 +511,4 @@ HWTEST_F(RSUIDirectorTest, SetRequestVsyncCallbackTest003, TestSize.Level1)
     director->SetRequestVsyncCallback(callback);
     EXPECT_TRUE(nullptr == director->requestVsyncCallback_);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

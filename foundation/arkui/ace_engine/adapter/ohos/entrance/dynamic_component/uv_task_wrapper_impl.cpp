@@ -15,7 +15,7 @@
 
 #include "uv_task_wrapper_impl.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 UVTaskWrapperImpl::UVTaskWrapperImpl(napi_env env)
 {
@@ -52,4 +52,4 @@ void UVTaskWrapperImpl::Call(const TaskExecutor::Task& task)
             delete workWrapper;
         });
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

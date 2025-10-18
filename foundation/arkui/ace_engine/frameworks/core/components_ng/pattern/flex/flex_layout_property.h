@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/flex/flex_layout_styles.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT FlexLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(FlexLayoutProperty, LayoutProperty);
 
@@ -71,6 +71,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(FlexLayoutProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FLEX_FLEX_LAYOUT_PROPERTY_H

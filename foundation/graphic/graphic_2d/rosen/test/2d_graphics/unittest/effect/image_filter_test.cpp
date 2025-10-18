@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class ImageFilterTest : public testing::Test {
@@ -64,7 +64,7 @@ HWTEST_F(ImageFilterTest, CreateBlurImageFilterTest001, TestSize.Level1)
  */
 HWTEST_F(ImageFilterTest, CreateColorFilterImageFilterTest001, TestSize.Level1)
 {
-    auto colorFilter = ColorFilter::CreateBlendModeColorFilter(11, OHOS::Rosen::Drawing::BlendMode::CLEAR);
+    auto colorFilter = ColorFilter::CreateBlendModeColorFilter(11, Keels::Rosen::Drawing::BlendMode::CLEAR);
     auto input = ImageFilter::CreateColorFilterImageFilter(*colorFilter, nullptr);
     EXPECT_TRUE(input != nullptr);
     auto imageFilter = ImageFilter::CreateColorFilterImageFilter(*colorFilter, input);
@@ -153,7 +153,7 @@ HWTEST_F(ImageFilterTest, ImageFilterCreateTest001, TestSize.Level1)
  */
 HWTEST_F(ImageFilterTest, ImageFilterCreateTest002, TestSize.Level1)
 {
-    auto colorFilter = ColorFilter::CreateBlendModeColorFilter(11, OHOS::Rosen::Drawing::BlendMode::CLEAR);
+    auto colorFilter = ColorFilter::CreateBlendModeColorFilter(11, Keels::Rosen::Drawing::BlendMode::CLEAR);
     auto imageFilter = std::make_shared<ImageFilter>(ImageFilter::FilterType::COLOR_FILTER, *colorFilter, nullptr);
     ASSERT_TRUE(imageFilter != nullptr);
 }
@@ -301,4 +301,4 @@ HWTEST_F(ImageFilterTest, CreateShaderImageFilterTest003, TestSize.Level1)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -24,7 +24,7 @@
 #include "frameworks/core/components/common/properties/color.h"
 #include "frameworks/core/components_ng/pattern/refresh/refresh_pattern.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT RefreshModel {
 public:
@@ -67,6 +67,6 @@ private:
     static std::unique_ptr<RefreshModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_REFRESH_MODEL_H

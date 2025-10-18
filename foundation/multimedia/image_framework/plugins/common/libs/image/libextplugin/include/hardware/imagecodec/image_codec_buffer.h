@@ -19,7 +19,7 @@
 #include "surface_type.h"   // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_type.h
 #include "surface_buffer.h" // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_buffer.h
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 enum YuvSemiPlanarArrangement { PLANE_Y = 0, PLANE_U, PLANE_V, PLANE_BUTT };
 
 class ImageCodecBuffer {
@@ -115,5 +115,5 @@ private:
     uint8_t* addr_ = nullptr;
 };
 
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin
 #endif

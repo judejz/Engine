@@ -17,9 +17,9 @@
 #include <string>
 #include "image_dfx.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string ERROR_MESSAGE = "ImageEventTest SetDecodeErrorMsg";
 class ImageEventTest : public testing::Test {
@@ -80,4 +80,4 @@ HWTEST_F(ImageEventTest, ImageEvent004, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent004 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

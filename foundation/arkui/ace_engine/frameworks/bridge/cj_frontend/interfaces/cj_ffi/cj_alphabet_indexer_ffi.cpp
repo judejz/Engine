@@ -20,8 +20,8 @@
 #include "bridge/common/utils/utils.h"
 #include "core/components_ng/pattern/indexer/indexer_model.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 #ifdef INDEXER_SUPPORTED
 namespace {

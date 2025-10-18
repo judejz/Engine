@@ -18,7 +18,7 @@
 
 #include "property/rs_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSPropertyDrawableUtils {
 public:
@@ -34,6 +34,6 @@ private:
     inline static int g_blurCnt = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_DRAWABLE_RS_PROPERTY_DRAWABLE_UTILS_H

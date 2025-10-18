@@ -18,7 +18,7 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUISwiperModifier* GetSwiperModifier();
 const CJUISwiperModifier* GetCJUISwiperModifier();
 void SetSwiperChange(ArkUINodeHandle node, void* extraParam);
@@ -26,5 +26,5 @@ void SetSwiperAnimationStart(ArkUINodeHandle node, void* extraParam);
 void SetSwiperAnimationEnd(ArkUINodeHandle node, void* extraParam);
 void SetSwiperGestureSwipe(ArkUINodeHandle node, void* extraParam);
 void SetSwiperOnContentDidScroll(ArkUINodeHandle node, void* extraParam);
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_SWIPER_MODIFIER_H

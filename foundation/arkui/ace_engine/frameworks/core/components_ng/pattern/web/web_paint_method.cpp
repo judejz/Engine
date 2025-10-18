@@ -17,7 +17,7 @@
 #include "surface_utils.h"
 #include "render_service_client/core/ui/rs_surface_node.h"
 #include "core/components_ng/render/adapter/rosen_render_surface.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 CanvasDrawFunction WebPaintMethod::GetForegroundDrawFunction(PaintWrapper* paintWrapper)
 {
     const auto& geometryNode = paintWrapper->GetGeometryNode();
@@ -36,4 +36,4 @@ CanvasDrawFunction WebPaintMethod::GetForegroundDrawFunction(PaintWrapper* paint
         }
     };
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,7 +20,7 @@
 #include "frameworks/base/json/json_util.h"
 #include "frameworks/base/log/log_wrapper.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void StagePkgContextInfo::SetPkgNameList(const std::map<std::string, std::string>& map)
 {
     pkgNameMap_ = map;
@@ -86,4 +86,4 @@ const std::map<std::string, std::vector<std::vector<std::string>>>& StagePkgCont
 {
     return pkgContextInfoMap_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -23,7 +23,7 @@
 
 #include "base/json/json_util.h"
 
-namespace OHOS::Ace::Recorder {
+namespace Keels::Ace::Recorder {
 enum class EventCategory {
     CATEGORY_PAGE,
     CATEGORY_COMPONENT,
@@ -76,5 +76,5 @@ private:
 
     std::shared_ptr<Config> config_;
 };
-} // namespace OHOS::Ace::Recorder
+} // namespace Keels::Ace::Recorder
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_RECORDER_EVENT_CONFIG_H

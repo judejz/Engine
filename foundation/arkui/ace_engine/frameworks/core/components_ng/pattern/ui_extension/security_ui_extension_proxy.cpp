@@ -18,7 +18,7 @@
 #include "adapter/ohos/osal/want_wrap_ohos.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 SecurityUIExtensionProxy::SecurityUIExtensionProxy(
     const RefPtr<SessionWrapper>& sessionWrapper, const RefPtr<SecurityUIExtensionPattern>& pattern)
     : sessionWrapper_(sessionWrapper), pattern_(pattern)
@@ -42,4 +42,4 @@ RefPtr<SecurityUIExtensionPattern> SecurityUIExtensionProxy::GetPattern() const
 {
     return pattern_.Upgrade();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -24,7 +24,7 @@
 #undef LOG_TAG
 #define LOG_TAG "JpegUtils"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 
 // these functions are called by libjpeg-turbo third_party library, no need check input parameter.
@@ -206,4 +206,4 @@ std::string DoubleToString(double num)
     return result;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

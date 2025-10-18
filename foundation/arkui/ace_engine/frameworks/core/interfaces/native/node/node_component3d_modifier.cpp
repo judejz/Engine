@@ -23,7 +23,7 @@
 #include "frameworks/core/components/common/layout/constants.h"
 #include "frameworks/core/components_ng/pattern/model/model_view_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 void SetShaderInputBuffer(ArkUINodeHandle node, ArkUI_Float32* buffer, ArkUI_Int32 size)
 {
@@ -32,9 +32,9 @@ void SetShaderInputBuffer(ArkUINodeHandle node, ArkUI_Float32* buffer, ArkUI_Int
     if (size <= 0) {
         return;
     }
-    std::shared_ptr<OHOS::Render3D::ShaderInputBuffer> bufferArray = nullptr;
+    std::shared_ptr<Keels::Render3D::ShaderInputBuffer> bufferArray = nullptr;
     // same shader input buffer would be rejected to update for nearEqual check
-    bufferArray = std::make_shared<OHOS::Render3D::ShaderInputBuffer>();
+    bufferArray = std::make_shared<Keels::Render3D::ShaderInputBuffer>();
     if (!bufferArray->Alloc(size)) {
         return;
     }
@@ -48,9 +48,9 @@ void ResetShaderInputBuffer(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    std::shared_ptr<OHOS::Render3D::ShaderInputBuffer> bufferArray = nullptr;
+    std::shared_ptr<Keels::Render3D::ShaderInputBuffer> bufferArray = nullptr;
     // same shader input buffer would be rejected to update for nearEqual check
-    bufferArray = std::make_shared<OHOS::Render3D::ShaderInputBuffer>();
+    bufferArray = std::make_shared<Keels::Render3D::ShaderInputBuffer>();
     ModelViewNG::AddShaderInputBuffer(frameNode, bufferArray);
 }
 } // namespace
@@ -76,4 +76,4 @@ const CJUIComponent3DModifier* GetCJUIComponent3DModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

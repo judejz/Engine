@@ -23,7 +23,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class StageAssetProvider {
@@ -62,6 +62,6 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ACE_ADAPTER_IOS_STAGE_ABILITY_STAGE_ASSET_PROVIDER_H

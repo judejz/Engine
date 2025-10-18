@@ -16,7 +16,7 @@
 #include "animation/rs_animation_callback.h"
 #include "rs_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 AnimationCallback::AnimationCallback(const std::function<void()>&& callback) : callback_(std::move(callback))
 {
@@ -56,4 +56,4 @@ InteractiveAnimatorFinishCallback::InteractiveAnimatorFinishCallback(std::functi
     : AnimationCallback(std::move(callback))
 {}
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

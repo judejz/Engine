@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr static float FLOAT_DATA_ZERO = 0.0f;
 constexpr static float FLOAT_DATA_POSITIVE = 485.44f;
 constexpr static float FLOAT_DATA_NEGATIVE = -34.4f;
@@ -3789,4 +3789,4 @@ HWTEST_F(RSCanvasNodeTest, OnBoundsSizeChanged001, TestSize.Level1)
     canvasNode->OnBoundsSizeChanged();
     EXPECT_TRUE(RSTransactionProxy::instance_ != nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

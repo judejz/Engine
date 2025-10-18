@@ -16,8 +16,8 @@
 
 #include "base/log/dump_log.h"
 
-using namespace OHOS::Ace::NG;
-namespace OHOS::Ace {
+using namespace Keels::Ace::NG;
+namespace Keels::Ace {
 bool InputAIChecker::NeedAIAnalysis(const std::string& content, const NG::CaretUpdateType targetType,
     std::chrono::duration<float, std::ratio<1, SECONDS_TO_MILLISECONDS>> timeout)
 {
@@ -68,4 +68,4 @@ bool InputAIChecker::IsMultiClickAtBoundary(const NG::OffsetF& handleOffset, con
     }
     return false;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

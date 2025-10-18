@@ -77,7 +77,7 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/text/text_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
     void OhosSetLocal();
 }
 
@@ -115,7 +115,7 @@ constexpr float HIGHT_RATIO_LIMIT = 0.8;
 constexpr int32_t MIN_OPINC_AREA = 10000;
 } // namespace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 const std::set<std::string> FrameNode::layoutTags_ = { "Flex", "Stack", "Row", "Column", "WindowScene", "root",
     "__Common__", "Swiper", "Grid", "GridItem", "page", "stage", "FormComponent", "Tabs", "TabContent" };
@@ -467,12 +467,12 @@ private:
     uint32_t inUse_ = 0;
     bool delayReset_ = false;
     bool needResetChild_ = false;
-}; // namespace OHOS::Ace::NG
+}; // namespace Keels::Ace::NG
 
 RefPtr<FrameNode> ohosRoot;
 
 void OhosCreateFrameNodeTree() {
-    OHOS::Ace::OhosSetLocal();
+    Keels::Ace::OhosSetLocal();
     auto tp = AceType::MakeRefPtr<TextPattern>();
     auto ohosRoot = ElementRegister::GetInstance()->GetUINodeById(0);
     auto ohosStage = ElementRegister::GetInstance()->GetUINodeById(1);
@@ -5161,4 +5161,4 @@ void FrameNode::ResetPredictNodes()
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -16,7 +16,7 @@
 #include "animation/rs_render_particle_system.h"
 
 #include <cstddef>
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSRenderParticleSystem::RSRenderParticleSystem(
     const std::vector<std::shared_ptr<ParticleRenderParams>>& particlesRenderParams)
@@ -101,4 +101,4 @@ void RSRenderParticleSystem::UpdateNoiseField(const std::shared_ptr<ParticleNois
     particleNoiseFields_ = particleNoiseFields;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -27,7 +27,7 @@
 #define CJ_EXPORT __attribute__((visibility("default")))
 #endif
 
-namespace OHOS {
+namespace Keels {
 struct CJRuntimeAPI;
 
 using TaskFuncType = void (*)();
@@ -93,6 +93,6 @@ private:
 };
 
 CJEnvMethods* OHOS_GetCJEnvInstance();
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_ABILITY_RUNTIME_CJ_ENVIRONMENT_H

@@ -15,7 +15,7 @@
 
 #include "core/components/theme/theme_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr InternalResource::ResourceId ERROR_VALUE_RESOURCE_ID = InternalResource::ResourceId::NO_ID;
 constexpr double BLEND_ALPHA_MAX = 1.0;
@@ -186,4 +186,4 @@ std::shared_ptr<Media::PixelMap> ThemeConstants::GetPixelMap(uint32_t key) const
 {
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -18,7 +18,7 @@
 
 #include "include/pathops/SkPathOps.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgDefs : public SvgNode {
     DECLARE_ACE_TYPE(SvgDefs, SvgNode);
@@ -55,6 +55,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_SVG_DEFS_H

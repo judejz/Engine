@@ -23,7 +23,7 @@
 #include "common/rs_macros.h"
 #include "modifier/rs_render_property.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderNode;
 
@@ -257,6 +257,6 @@ private:
 #endif
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_RENDER_ANIMATION_H

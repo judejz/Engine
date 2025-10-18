@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/waterflow/layout/water_flow_layout_algorithm_base.h"
 #include "core/components_ng/pattern/waterflow/layout/water_flow_layout_info_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t EMPTY_NEW_START_INDEX = -1;
 constexpr int32_t INVALID_NEW_START_INDEX = -2;
 /**
@@ -261,5 +261,5 @@ struct WaterFlowLayoutInfoSW::Lane {
     float endPos = 0.0f;
     std::deque<ItemInfo> items_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_LAYOUT_INFO_SW_H

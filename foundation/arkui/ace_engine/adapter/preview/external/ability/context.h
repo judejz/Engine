@@ -22,7 +22,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class Context : public AceType {
     DECLARE_ACE_TYPE(Context, AceType);
 
@@ -33,6 +33,6 @@ public:
     static RefPtr<Context> CreateContext(bool isStage, const std::string& rootDir);
     ACE_DISALLOW_COPY_AND_MOVE(Context);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_ABILITY_CONTEXT_H

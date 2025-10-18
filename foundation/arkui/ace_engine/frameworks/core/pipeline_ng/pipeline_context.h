@@ -56,7 +56,7 @@
 #include "core/components_ng/property/safe_area_insets.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using VsyncCallbackFun = std::function<void()>;
 using FrameCallbackFunc = std::function<void(uint64_t nanoTimestamp)>;
@@ -1112,6 +1112,6 @@ private:
     bool isFirstRootLayout_ = true;
     bool isFirstFlushMessages_ = true;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PIPELINE_NG_CONTEXT_H

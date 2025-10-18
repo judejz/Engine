@@ -21,7 +21,7 @@
 #include "core/components/progress/progress_theme.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const int32_t DEFALUT_PROGRESS_SCALE_NUMBER = 100;
 const Dimension DEFALUT_PROGRESS_SCALE_WIDTH = Dimension(2);
@@ -29,7 +29,7 @@ const Dimension DEFALUT_PROGRESS_SCALE_WIDTH = Dimension(2);
 
 void ProgressModelImpl::Create(double min, double value, double cachedValue, double max, NG::ProgressType type)
 {
-    auto progressComponent = AceType::MakeRefPtr<OHOS::Ace::ProgressComponent>(
+    auto progressComponent = AceType::MakeRefPtr<Keels::Ace::ProgressComponent>(
         min, value, cachedValue, max, static_cast<ProgressType>(type));
     ViewStackProcessor::GetInstance()->ClaimElementId(progressComponent);
     auto theme = JSViewAbstract::GetTheme<ProgressTheme>();
@@ -133,4 +133,4 @@ void ProgressModelImpl::SetScaleWidth(const Dimension& value)
     progress->SetScaleWidth(value);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

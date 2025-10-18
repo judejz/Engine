@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/data_panel/data_panel_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t TYPE_CYCLE = 0;
 
@@ -116,4 +116,4 @@ void DataPanelModelNG::SetBuilderFunc(FrameNode* frameNode, NG::DataPanelMakeCal
     CHECK_NULL_VOID(pattern);
     pattern->SetBuilderFunc(std::move(makeFunc));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

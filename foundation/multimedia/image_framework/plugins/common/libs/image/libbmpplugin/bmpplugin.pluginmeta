@@ -5,7 +5,7 @@
   "libraryPath":"libbmpplugin.z.so",
   "classes": [
     {
-      "className":"OHOS::ImagePlugin::BmpDecoder",
+      "className":"Keels::ImagePlugin::BmpDecoder",
       "services": [
         {
           "interfaceID":2,

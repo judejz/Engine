@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT FolderStackGroupNode : public GroupNode {
     DECLARE_ACE_TYPE(FolderStackGroupNode, GroupNode)
 public:
@@ -88,5 +88,5 @@ private:
     std::vector<RefPtr<UINode>> childNode_;
     bool isChangeItemId_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

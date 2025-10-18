@@ -21,7 +21,7 @@
 
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RenderContextTest : public testing::Test {
 public:
     static constexpr HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0, "RenderContextTest" };
@@ -256,4 +256,4 @@ HWTEST_F(RenderContextTest, PixelFormatTest001, Level1)
     ASSERT_EQ(renderContext.GetPixelFormat(), GRAPHIC_PIXEL_FMT_RGBA_1010102);
 #endif
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

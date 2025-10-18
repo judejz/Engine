@@ -19,7 +19,7 @@
 #include "bridge/declarative_frontend/jsview/js_column.h"
 #include "core/components/common/layout/grid_container_info.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSGridContainer : public JSColumn {
 public:
     static void JSBind(BindingTarget globalObj);
@@ -27,5 +27,5 @@ public:
     static void Pop();
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_GRID_CONTAINER_H

@@ -33,7 +33,7 @@
 #include "core/components_ng/pattern/stage/page_pattern.h"
 #include "core/components_ng/pattern/text_field/text_field_manager.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 constexpr int32_t NAVIMODE_CHANGE_ANIMATION_DURATION = 250;
 constexpr int32_t OPACITY_ANIMATION_DURATION_APPEAR = 150;
@@ -2550,4 +2550,4 @@ bool NavigationPattern::GetIsFocusable(const RefPtr<FrameNode>& frameNode)
     CHECK_NULL_RETURN(currentFocusHub, false);
     return currentFocusHub->IsFocusableNode();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

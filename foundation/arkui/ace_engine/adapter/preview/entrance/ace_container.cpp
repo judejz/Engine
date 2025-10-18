@@ -62,7 +62,7 @@
 #include "core/pipeline/pipeline_context.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 const char LANGUAGE_TAG[] = "language";
 const char COUNTRY_TAG[] = "countryOrRegion";
@@ -251,7 +251,7 @@ void AceContainer::InitializeCallback()
     auto weak = AceType::WeakClaim(AceType::RawPtr(pipelineContext_));
     auto&& touchEventCallback = [weak, id = instanceId_](const TouchEvent& event,
                                     const std::function<void()>& ignoreMark,
-                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                    const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         auto context = weak.Upgrade();
         if (context == nullptr) {
@@ -277,7 +277,7 @@ void AceContainer::InitializeCallback()
 
     auto&& mouseEventCallback = [weak, id = instanceId_](const MouseEvent& event,
                                     const std::function<void()>& ignoreMark,
-                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                    const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         auto context = weak.Upgrade();
         if (context == nullptr) {
@@ -289,7 +289,7 @@ void AceContainer::InitializeCallback()
     aceView_->RegisterMouseEventCallback(mouseEventCallback);
 
     auto&& axisEventCallback = [weak, id = instanceId_](const AxisEvent& event, const std::function<void()>& ignoreMark,
-                                   const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                   const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         auto context = weak.Upgrade();
         if (context == nullptr) {
@@ -664,7 +664,7 @@ void AceContainer::SetResourcesPathAndThemeStyle(int32_t instanceId, const std::
     }
     ContainerScope scope(instanceId);
     auto resConfig = container->resourceInfo_.GetResourceConfiguration();
-    resConfig.SetColorMode(static_cast<OHOS::Ace::ColorMode>(colorMode));
+    resConfig.SetColorMode(static_cast<Keels::Ace::ColorMode>(colorMode));
     container->resourceInfo_.SetResourceConfiguration(resConfig);
     container->resourceInfo_.SetPackagePath(appResourcesPath);
     container->resourceInfo_.SetSystemPackagePath(systemResourcesPath);
@@ -1013,7 +1013,7 @@ void AceContainer::LoadDocument(const std::string& url, const std::string& compo
         LOGE("Component Preview failed: 1.0 not support");
         return;
     }
-    auto frontend = AceType::DynamicCast<OHOS::Ace::DeclarativeFrontend>(frontend_);
+    auto frontend = AceType::DynamicCast<Keels::Ace::DeclarativeFrontend>(frontend_);
     if (!frontend) {
         LOGE("Component Preview failed: the frontend is nullptr");
         return;
@@ -1042,4 +1042,4 @@ void AceContainer::NotifyConfigurationChange(bool, const ConfigurationChange& co
         },
         TaskExecutor::TaskType::UI, "ArkUINotifyConfigurationChange");
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ViewportConfigTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -88,4 +88,4 @@ HWTEST_F(ViewportConfigTest, ViewportConfigTest002, TestSize.Level1)
     ASSERT_EQ(
         toString, "Viewport config: size: (0, 1) orientation: 0 density: 1.000000 position: (0, 0) transformHint: 0");
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

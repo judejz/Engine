@@ -18,7 +18,7 @@
 #include <string>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 using UTF8String = std::vector<uint8_t>;
@@ -36,6 +36,6 @@ public:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_TEXT_CONVERTER_H

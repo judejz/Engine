@@ -33,7 +33,7 @@
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t TEXT_MAX_LINES_TWO = 2;
 } // namespace
@@ -720,4 +720,4 @@ void NavDestinationModelNG::SetSystemBarStyle(const RefPtr<SystemBarStyle>& styl
     CHECK_NULL_VOID(pattern);
     pattern->SetSystemBarStyle(style);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

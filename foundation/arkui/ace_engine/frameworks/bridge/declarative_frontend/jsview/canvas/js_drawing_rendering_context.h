@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/canvas/canvas_pattern.h"
 #include "core/pipeline/base/rosen_render_context.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSDrawingRenderingContext : public Referenced {
 public:
@@ -78,6 +78,6 @@ private:
     NG::OptionalSizeF size_;
     CanvasUnit unit_ = CanvasUnit::DEFAULT;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORK_JAVASCRIPT_BRIDGE_JS_VIEW_JS_DRAWING_RENDERING_CONTEXT_H

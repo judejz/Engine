@@ -23,7 +23,7 @@
 #include "text/font_style_set.h"
 #include "impl_interface/font_style_set_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaFontStyleSet : public FontStyleSetImpl {
@@ -51,5 +51,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -17,7 +17,7 @@
 
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/particle/particle_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ParticleModelNG::Create(std::list<ParticleOption>& arrayValue)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -60,4 +60,4 @@ void ParticleModelNG::updateEmitter(std::vector<EmitterProperty>& property)
     CHECK_NULL_VOID(pattern);
     pattern->updateEmitterPosition(property);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

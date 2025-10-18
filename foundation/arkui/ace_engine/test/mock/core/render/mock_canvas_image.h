@@ -20,7 +20,7 @@
 
 #include "core/components_ng/render/canvas_image.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MockCanvasImage : public CanvasImage {
     DECLARE_ACE_TYPE(MockCanvasImage, CanvasImage)
 public:
@@ -44,5 +44,5 @@ public:
     std::function<void()> redrawCallback_ = nullptr;
     std::function<void()> onFinishCallback_ = nullptr;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_RENDER_MOCK_CANVAS_IMAGE__H

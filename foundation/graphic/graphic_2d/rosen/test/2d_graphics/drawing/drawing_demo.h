@@ -27,7 +27,7 @@
 
 #include "test_case/test_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #define ALL_TAST_CASE "ALL"
 #define DEFAULT_DISPLAY_TIME 10
@@ -64,7 +64,7 @@ protected:
     std::vector<std::string> argv_;
     std::shared_ptr<RSNode> rootNode_ = nullptr;
     std::shared_ptr<RSCanvasNode> canvasNode_ = nullptr;
-    sptr<OHOS::Rosen::Window> window_ = nullptr;
+    sptr<Keels::Rosen::Window> window_ = nullptr;
     std::shared_ptr<RSUIDirector> rsUiDirector_ = nullptr;
     Rect rect_;
     std::string testType_;
@@ -74,5 +74,5 @@ protected:
     int testCount_ = DEFAULT_TEST_COUNT;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // DRAWING_DEMO_H

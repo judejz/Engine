@@ -14,7 +14,7 @@
  */
 
 #include "image_creator_manager.h"
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 string ImageCreatorManager::SaveImageCreator(shared_ptr<ImageCreator> imageCreator)
@@ -39,4 +39,4 @@ void ImageCreatorManager::ReleaseCreatorById(string id)
     manager.creatorManager_.release(id);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

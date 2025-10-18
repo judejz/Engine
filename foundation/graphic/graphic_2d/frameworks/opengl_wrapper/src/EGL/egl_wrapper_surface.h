@@ -22,7 +22,7 @@
 #include "surface.h"
 #include "window.h"
 
-namespace OHOS {
+namespace Keels {
 class EglWrapperDisplay;
 
 class EglWrapperSurface : public EglWrapperObject {
@@ -48,5 +48,5 @@ private:
     EGLSurface surf_;
     NativeWindowType window_;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_SURFACE_H

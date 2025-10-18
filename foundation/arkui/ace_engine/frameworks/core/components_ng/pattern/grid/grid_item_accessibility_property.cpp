@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/grid/grid_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool GridItemAccessibilityProperty::IsSelected() const
 {
     auto frameNode = host_.Upgrade();
@@ -69,4 +69,4 @@ void GridItemAccessibilityProperty::SetSpecificSupportAction()
     AddSupportAction(AceAction::ACTION_SELECT);
     AddSupportAction(AceAction::ACTION_CLEAR_SELECTION);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -22,7 +22,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/components/common/properties/popup_param.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum ServiceCollaborationCode {
     SEND_PHOTO_SUCCESS = 1001202000,
@@ -134,5 +134,5 @@ private:
     static constexpr int32_t TARGET_SPACE = 8;
     static constexpr uint32_t ICON_COLOR = 0x99000000;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SERVICE_COLLABORATION_MENU_ACE_HELPER

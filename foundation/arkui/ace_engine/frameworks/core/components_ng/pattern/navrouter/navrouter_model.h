@@ -20,7 +20,7 @@
 
 #include "core/components_ng/pattern/navigation/navigation_declaration.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class NavRouterModel {
 public:
     static NavRouterModel* GetInstance();
@@ -34,6 +34,6 @@ private:
     static std::unique_ptr<NavRouterModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVEROUTER_NAVEROUTER_MODEL_H

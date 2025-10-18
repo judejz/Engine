@@ -21,7 +21,7 @@
 #include "base/log/log_wrapper.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 #if (defined(__aarch64__) || defined(__x86_64__))
 const std::string DRAG_EXTENSION_SO_PATH = "system/lib64/module/autorun/libhmos_drag_drop.z.so";
@@ -44,4 +44,4 @@ void CallDragExtFunc()
     dragFunc();
     dlclose(handle);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -30,7 +30,7 @@
 #include "hdr_type.h"
 
 #ifdef HEIF_HW_ENCODE_ENABLE
-namespace OHOS::HDI::Codec::Image::V2_0 {
+namespace Keels::HDI::Codec::Image::V2_0 {
 struct ImageItem;
 struct SharedBuffer;
 struct ColourInfo;
@@ -41,16 +41,16 @@ struct MetaItem;
 struct ItemRef;
 struct ToneMapMetadata;
 struct ToneMapChannel;
-} // namespace OHOS::HDI::Codec::Image::V2_0
+} // namespace Keels::HDI::Codec::Image::V2_0
 #endif
 
-namespace OHOS::Media {
+namespace Keels::Media {
 class AbsMemory;
 }
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
-class ExtEncoder : public AbsImageEncoder, public OHOS::MultimediaPlugin::PluginClassBase {
+class ExtEncoder : public AbsImageEncoder, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     ExtEncoder();
     ~ExtEncoder() override;
@@ -120,6 +120,6 @@ private:
     std::vector<std::shared_ptr<Media::AbsMemory>> tmpMemoryList_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_EXT_ENCODER_H

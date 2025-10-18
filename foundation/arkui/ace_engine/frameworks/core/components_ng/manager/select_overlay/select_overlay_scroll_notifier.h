@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SelectOverlayScrollNotifier {
 public:
     static inline void NotifyOnScrollCallback(WeakPtr<ScrollablePattern> pattern, float offset, int32_t source)
@@ -45,5 +45,5 @@ public:
             host->GetId(), scrollablePattern->GetAxis(), offset, source);
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_SELECT_OVERLAY_SELECT_OVERLAY_SCROLL_NOTIFIER_H

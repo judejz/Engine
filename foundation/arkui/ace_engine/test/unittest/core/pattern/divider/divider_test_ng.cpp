@@ -32,7 +32,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct TestProperty {
     std::optional<bool> vertical = std::nullopt;
     std::optional<Color> dividerColor = std::nullopt;
@@ -321,4 +321,4 @@ HWTEST_F(DividerTestNg, DivideAlgorithmTest004, TestSize.Level1)
     dividerLayoutAlgorithm->MeasureContent(layoutConstraintF, &layoutWrapper);
     EXPECT_EQ(dividerLayoutAlgorithm->GetVertical(), testProperty.vertical);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

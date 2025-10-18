@@ -20,7 +20,7 @@
 #include <stdint.h>
 #include <sys/types.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 /*
@@ -34,5 +34,5 @@ enum InnerState {
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -21,7 +21,7 @@
 
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static constexpr int DEFAULT_WIDTH = 1280;
 static constexpr int DEFAULT_HEIGHT = 800;
@@ -31,10 +31,10 @@ public:
     static void SetUpTestCase();
     static void TearDownTestCase();
 
-    static inline sptr<OHOS::Surface> cSurface;
+    static inline sptr<Keels::Surface> cSurface;
     class ConsumerSurfaceListener : public IBufferConsumerListener {
     public:
-        explicit ConsumerSurfaceListener(const sptr<OHOS::Surface>& cSurface) : surface(cSurface) {}
+        explicit ConsumerSurfaceListener(const sptr<Keels::Surface>& cSurface) : surface(cSurface) {}
         void OnBufferAvailable()
         {
             if (surface == nullptr) {
@@ -44,7 +44,7 @@ public:
             sptr<SurfaceBuffer> buffer = nullptr;
             int fence = -1;
             int64_t timestamp;
-            OHOS::Rect damage;
+            Keels::Rect damage;
             auto ret = surface->AcquireBuffer(buffer, fence, timestamp, damage);
             if (ret != SURFACE_ERROR_OK) {
                 close(fence);
@@ -56,11 +56,11 @@ public:
         };
 
     private:
-        sptr<OHOS::Surface> surface;
+        sptr<Keels::Surface> surface;
         sptr<SurfaceBuffer> lastBuffer;
     };
-    static inline sptr<OHOS::IBufferConsumerListener> consumerListener;
-    static inline sptr<OHOS::Surface> pSurface;
+    static inline sptr<Keels::IBufferConsumerListener> consumerListener;
+    static inline sptr<Keels::Surface> pSurface;
     static inline NativeWindow* nativeWindow = nullptr;
 
     static void Draw();
@@ -108,7 +108,7 @@ void EglImageTest::Draw()
 void EglImageTest::SetUpTestCase()
 {
     cSurface = Surface::CreateSurfaceAsConsumer("imageFrameWorkEglImageTestSurface");
-    consumerListener = sptr<OHOS::IBufferConsumerListener>(new ConsumerSurfaceListener(cSurface));
+    consumerListener = sptr<Keels::IBufferConsumerListener>(new ConsumerSurfaceListener(cSurface));
 
     if (cSurface != nullptr) {
         auto producer = cSurface->GetProducer();
@@ -535,4 +535,4 @@ HWTEST_F(EglImageTest, CreatePbufferSurface001, TestSize.Level3)
     EXPECT_EQ(ret, false);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

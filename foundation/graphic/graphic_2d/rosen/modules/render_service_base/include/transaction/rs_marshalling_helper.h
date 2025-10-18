@@ -28,7 +28,7 @@
 #include "image/image.h"
 #include "text/hm_symbol.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class PixelMap;
 }
@@ -424,6 +424,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_TRANSACTION_RS_MARSHALLING_HELPER_H

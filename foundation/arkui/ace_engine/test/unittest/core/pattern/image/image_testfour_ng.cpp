@@ -15,7 +15,7 @@
 
 #include "image_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -482,7 +482,7 @@ HWTEST_F(ImageTestFourNg, ImagePatternTest001, TestSize.Level1)
 HWTEST_F(ImageTestFourNg, ImagePatternTest002, TestSize.Level1)
 {
     ImagePattern imagePattern;
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     imagePattern.UpdateDragEvent(dragEvent);
 }
 
@@ -545,4 +545,4 @@ HWTEST_F(ImageTestFourNg, ImagePatternTest007, TestSize.Level1)
     RefPtr<PixelMap> pixelMapRef;
     imagePattern.FindCacheImageNode(pixelMapRef);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

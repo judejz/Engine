@@ -17,7 +17,7 @@
 
 #include "core/components_ng/base/inspector_filter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 const Color DEFAULT_GROUP_SELECTED_COLOR = Color(0xFF007DFF);
@@ -54,4 +54,4 @@ void CheckBoxGroupPaintProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, c
             std::to_string((int)(GetCheckBoxGroupSelectedStyleValue(CheckBoxStyle::CIRCULAR_STYLE))).c_str());
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

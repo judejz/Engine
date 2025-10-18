@@ -31,7 +31,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr float SCROLL_BY_SPEED = 250.0f; // move 250 pixels per second
@@ -1226,4 +1226,4 @@ bool ScrollPattern::OnScrollSnapCallback(double targetOffset, double velocity)
 {
     return ScrollSnapTrigger();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

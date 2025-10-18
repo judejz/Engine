@@ -20,7 +20,7 @@
 #include "bridge/declarative_frontend/jsview/models/stepper_item_model_impl.h"
 #include "core/components_ng/pattern/stepper/stepper_item_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<StepperItemModel> StepperItemModel::instance_ = nullptr;
 std::mutex StepperItemModel::mutex_;
@@ -44,9 +44,9 @@ StepperItemModel* StepperItemModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 namespace {} // namespace
 
@@ -133,4 +133,4 @@ void JSStepperItem::SetStatus(const JSCallbackInfo& info)
     StepperItemModel::GetInstance()->SetStatus(status);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

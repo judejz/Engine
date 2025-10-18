@@ -25,7 +25,7 @@
 #include "core/common/ime/text_compose.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class JsonValue;
 
@@ -85,6 +85,6 @@ struct TextEditingValue {
 #endif
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_TEXT_EDITING_VALUE_H

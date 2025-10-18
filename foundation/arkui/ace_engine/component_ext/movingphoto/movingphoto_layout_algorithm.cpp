@@ -19,7 +19,7 @@
 
 #include "base/geometry/ng/size_t.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void MovingPhotoLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
 {
@@ -66,4 +66,4 @@ std::optional<SizeF> MovingPhotoLayoutAlgorithm::MeasureContent(
     return layoutSize;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

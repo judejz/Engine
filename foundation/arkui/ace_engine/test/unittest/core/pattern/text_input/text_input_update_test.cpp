@@ -15,7 +15,7 @@
 
 #include "text_input_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -516,7 +516,7 @@ HWTEST_F(TextInputUpdateTestNg, OnDragStart, TestSize.Level1)
      * @tc.steps: step2. callback the InitDragDrop in OnModifyDone.
      * @tc.expected: Check if return true.
      */
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
 
     /**
      * @tc.steps: step3. mock drag start.
@@ -1121,4 +1121,4 @@ HWTEST_F(TextInputUpdateTestNg, ChangeTextCallbackTest005, TestSize.Level1)
     EXPECT_EQ(didOffset, 1);
     EXPECT_EQ(didValue, "b");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

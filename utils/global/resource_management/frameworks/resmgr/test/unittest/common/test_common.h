@@ -26,7 +26,7 @@
 #include <string>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 // this is relative path
@@ -51,5 +51,5 @@ Locale GetLocale(const char *language, const char *script, const char *region);
 std::shared_ptr<ResConfigImpl> InitDefaultResConfig();
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

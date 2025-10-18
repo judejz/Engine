@@ -34,7 +34,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/property/position_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 // GeometryNode acts as a physical property of the size and position of the component
@@ -408,6 +408,6 @@ private:
     OffsetF pixelGridRoundOffset_;
     SizeF pixelGridRoundSize_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_GEOMETRY_NODE_H

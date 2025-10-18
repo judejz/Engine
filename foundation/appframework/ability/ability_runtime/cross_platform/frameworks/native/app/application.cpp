@@ -19,7 +19,7 @@
 #include "hilog.h"
 #include "base/log/ace_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 Application::Application() {}
@@ -206,4 +206,4 @@ void Application::DispatchOnAbilityResult(
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

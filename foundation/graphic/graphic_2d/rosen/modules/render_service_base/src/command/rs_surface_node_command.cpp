@@ -24,7 +24,7 @@
 #include "surface_type.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr const char* ARKTS_CARD_NODE = "ArkTSCardNode";
@@ -301,4 +301,4 @@ void SurfaceNodeCommandHelper::SetSkipDraw(RSContext& context, NodeId nodeId, bo
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

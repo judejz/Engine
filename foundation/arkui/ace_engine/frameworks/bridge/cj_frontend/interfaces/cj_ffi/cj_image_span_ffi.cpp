@@ -24,8 +24,8 @@
 // #ifndef __NON_OHOS__
 // #include "pixel_map_impl.h"
 // #endif
-using namespace OHOS::Ace::Framework;
-using namespace OHOS::Ace;
+using namespace Keels::Ace::Framework;
+using namespace Keels::Ace;
 
 namespace {
 const std::vector<VerticalAlign> VERTICAL_ALIGNS = { VerticalAlign::TOP, VerticalAlign::CENTER, VerticalAlign::BOTTOM,
@@ -87,7 +87,7 @@ void FfiOHOSAceFrameworkImageSpanCreateWithPixelMap(int64_t id)
 
 void FfiOHOSAceFrameworkImageSpanVerticalAlign(int32_t value)
 {
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(value, VERTICAL_ALIGNS.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(value, VERTICAL_ALIGNS.size())) {
         LOGE("invalid value for vertical align");
         return;
     }
@@ -119,12 +119,12 @@ void FfiOHOSAceFrameworkImageSpanAlt(int64_t pixelMapId)
 {
     // [TODO] support pixelMap
     // #ifndef __NON_OHOS__
-    //     auto instance = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(pixelMapId);
+    //     auto instance = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(pixelMapId);
     //     if (!instance) {
     //         LOGE("[PixelMap] instance not exist %{public}" PRId64, pixelMapId);
     //         return;
     //     }
-    //     std::shared_ptr<OHOS::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
+    //     std::shared_ptr<Keels::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
     //     RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
     //     auto srcInfo = ImageSourceInfo(pixelMapRef);
     //     ImageModel::GetInstance()->SetAlt(srcInfo);

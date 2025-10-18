@@ -58,7 +58,7 @@ constexpr uint32_t STRIDES_PER_PLANE = 8;
 #undef LOG_TAG
 #define LOG_TAG "ImageFormatConvert"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 using namespace HDI::Display::Graphic::Common::V1_0;
@@ -492,7 +492,7 @@ std::unique_ptr<AbsMemory> ImageFormatConvert::CreateMemory(
     GSError retVal = sb->GetPlanesInfo(reinterpret_cast<void**>(&planes));
     auto stride = sb->GetStride();
     strides = { stride, 0, 0, 0 };
-    if (retVal != OHOS::GSERROR_OK || planes == nullptr) {
+    if (retVal != Keels::GSERROR_OK || planes == nullptr) {
         IMAGE_LOGE("CreateMemory Get planesInfo failed, retVal:%{public}d", retVal);
     } else if (planes->planeCount >= NUM_2) {
         int32_t pixelFmt = sb->GetFormat();
@@ -712,7 +712,7 @@ uint32_t ImageFormatConvert::MakeDestPixelMap(
 #ifdef IMAGE_COLORSPACE_FLAG
     if (info.pixelFormat == PixelFormat::RGBA_1010102 || info.pixelFormat == PixelFormat::YCBCR_P010 ||
         info.pixelFormat == PixelFormat::YCRCB_P010) {
-        pixelMap->InnerSetColorSpace(OHOS::ColorManager::ColorSpace(ColorManager::ColorSpaceName::BT2020_HLG));
+        pixelMap->InnerSetColorSpace(Keels::ColorManager::ColorSpace(ColorManager::ColorSpaceName::BT2020_HLG));
     }
 #endif
     destPixelMap = std::move(pixelMap);
@@ -766,11 +766,11 @@ uint32_t ImageFormatConvert::MakeDestPixelMapUnique(
 #ifdef IMAGE_COLORSPACE_FLAG
     if (info.pixelFormat == PixelFormat::RGBA_1010102 || info.pixelFormat == PixelFormat::YCBCR_P010 ||
         info.pixelFormat == PixelFormat::YCRCB_P010) {
-        pixelMap->InnerSetColorSpace(OHOS::ColorManager::ColorSpace(ColorManager::ColorSpaceName::BT2020_HLG));
+        pixelMap->InnerSetColorSpace(Keels::ColorManager::ColorSpace(ColorManager::ColorSpaceName::BT2020_HLG));
     }
 #endif
     destPixelMap = std::move(pixelMap);
     return SUCCESS;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

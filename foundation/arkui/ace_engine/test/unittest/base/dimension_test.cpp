@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const double DEFAULT_DOUBLE = 1.0;
 const double ZERO_DOUBLE = 0.0;
@@ -315,4 +315,4 @@ HWTEST_F(DimensionTest, DimensionTest008, TestSize.Level1)
     dimension.SetUnit(DimensionUnit::PX);
     EXPECT_DOUBLE_EQ(dimension.ConvertToPxWithSize(5.0), DEFAULT_DOUBLE);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

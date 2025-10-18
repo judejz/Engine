@@ -20,7 +20,7 @@
 
 #include "jni.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class StageApplicationDelegateJni {
@@ -46,5 +46,5 @@ public:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ABILITY_JAVA_JNI_STAGE_APPLICATION_DELEGATE_JNI_H

@@ -24,7 +24,7 @@
 
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSScreenSkipFrameTest : public testing::Test {
 public:
@@ -459,4 +459,4 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval015, Function | SmallT
     EXPECT_EQ(ret, StatusCode::SUCCESS);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_linear_split.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSColumnSplit::Create()
 {
@@ -85,4 +85,4 @@ void JSColumnSplit::JSBind(BindingTarget globalObj)
     JSClass<JSColumnSplit>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

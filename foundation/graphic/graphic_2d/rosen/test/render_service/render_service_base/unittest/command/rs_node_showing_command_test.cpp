@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSNodeGetShowingPropertyAndCancelAnimationTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -311,4 +311,4 @@ HWTEST_F(RSNodeGetShowingPropertiesAndCancelAnimationTest, Process003, TestSize.
     animation.nodeId_ = 1;
     animation.Process(context);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

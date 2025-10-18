@@ -15,7 +15,7 @@
 
 #include "hm_symbol_txt.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 static const float MINLOSE = 1E-6;
@@ -113,4 +113,4 @@ Drawing::DrawingCommonSubType HMSymbolTxt::GetCommonSubType() const
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

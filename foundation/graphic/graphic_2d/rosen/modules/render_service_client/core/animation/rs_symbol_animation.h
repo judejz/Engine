@@ -32,7 +32,7 @@
 #include "ui/rs_canvas_node.h"
 #include "ui/rs_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSC_EXPORT RSSymbolAnimation {
 public:
@@ -139,6 +139,6 @@ private:
     std::vector<Drawing::DrawingEffectStrategy> upAndDownSupportAnimations_ = {};
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

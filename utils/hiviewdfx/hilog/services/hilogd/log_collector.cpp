@@ -26,7 +26,7 @@
 #include "log_domains.h"
 #include "log_collector.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 
@@ -141,4 +141,4 @@ void LogCollector::SetDebuggable(bool on)
     debug = on;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

@@ -28,7 +28,7 @@
 #include <rs_trace.h>
 #include "qos.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr int32_t INVALID_FD = -1;
@@ -113,8 +113,8 @@ void VSyncCallBackListener::HandleVsyncCallbacks(int64_t data[], ssize_t dataCou
             cb.callbackWithId_(now, data[2], cb.userData_); // data[2] is vsyncId
         }
     }
-    if (OHOS::Rosen::RsFrameReportExt::GetInstance().GetEnable()) {
-        OHOS::Rosen::RsFrameReportExt::GetInstance().ReceiveVSync();
+    if (Keels::Rosen::RsFrameReportExt::GetInstance().GetEnable()) {
+        Keels::Rosen::RsFrameReportExt::GetInstance().ReceiveVSync();
     }
 }
 
@@ -142,7 +142,7 @@ void VSyncCallBackListener::CloseFd(int32_t fd)
 }
 
 VSyncReceiver::VSyncReceiver(const sptr<IVSyncConnection>& conn, const sptr<IRemoteObject>& token,
-    const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper, const std::string& name)
+    const std::shared_ptr<Keels::AppExecFwk::EventHandler>& looper, const std::string& name)
     : connection_(conn), token_(token), looper_(looper), listener_(std::make_shared<VSyncCallBackListener>()),
       init_(false), fd_(INVALID_FD), name_(name) {};
 
@@ -206,8 +206,8 @@ VsyncError VSyncReceiver::RequestNextVSync(FrameCallback callback, const std::st
     listener_->SetCallback(callback);
     listener_->SetRNVFlag(true);
     ScopedDebugTrace func("VSyncReceiver::RequestNextVSync:" + name_);
-    if (OHOS::Rosen::RsFrameReportExt::GetInstance().GetEnable()) {
-        OHOS::Rosen::RsFrameReportExt::GetInstance().RequestNextVSync();
+    if (Keels::Rosen::RsFrameReportExt::GetInstance().GetEnable()) {
+        Keels::Rosen::RsFrameReportExt::GetInstance().RequestNextVSync();
     }
     return connection_->RequestNextVSync(fromWhom, lastVSyncTS);
 }
@@ -222,8 +222,8 @@ VsyncError VSyncReceiver::RequestNextVSyncWithMultiCallback(FrameCallback callba
     listener_->AddCallback(callback);
     listener_->SetRNVFlag(true);
     ScopedDebugTrace func("VSyncReceiver::RequestNextVSync:" + name_);
-    if (OHOS::Rosen::RsFrameReportExt::GetInstance().GetEnable()) {
-        OHOS::Rosen::RsFrameReportExt::GetInstance().RequestNextVSync();
+    if (Keels::Rosen::RsFrameReportExt::GetInstance().GetEnable()) {
+        Keels::Rosen::RsFrameReportExt::GetInstance().RequestNextVSync();
     }
     return connection_->RequestNextVSync();
 }
@@ -335,4 +335,4 @@ VsyncError VSyncReceiver::SetUiDvsyncConfig(int32_t bufferCount)
     return connection_->SetUiDvsyncConfig(bufferCount);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

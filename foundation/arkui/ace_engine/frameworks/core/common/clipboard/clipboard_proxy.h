@@ -21,7 +21,7 @@
 #include "base/utils/singleton.h"
 #include "core/common/clipboard/clipboard_interface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT ClipboardProxy : public ClipboardInterface {
 public:
@@ -39,6 +39,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ClipboardProxy);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_CLIPBOARD_CLIPBOARD_PROXY_H

@@ -61,9 +61,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr int32_t TARGET_ID = 3;
@@ -704,9 +704,9 @@ HWTEST_F(MenuLayout2TestNg, MenuLayoutAlgorithmTestNg4800, TestSize.Level1)
      * @tc.expected: the placement of the menu defaults to BOTTOM_LEFT
      */
     menuAlgorithm->Measure(&layoutWrapper);
-    EXPECT_EQ(menuAlgorithm->placement_, OHOS::Ace::Placement::BOTTOM_LEFT);
+    EXPECT_EQ(menuAlgorithm->placement_, Keels::Ace::Placement::BOTTOM_LEFT);
     ASSERT_TRUE(menuLayoutProperty->GetMenuPlacement().has_value());
-    EXPECT_EQ(menuLayoutProperty->GetMenuPlacement().value(), OHOS::Ace::Placement::BOTTOM_LEFT);
+    EXPECT_EQ(menuLayoutProperty->GetMenuPlacement().value(), Keels::Ace::Placement::BOTTOM_LEFT);
 }
 
 /**
@@ -752,7 +752,7 @@ HWTEST_F(MenuLayout2TestNg, MenuLayoutAlgorithmTestNg4900, TestSize.Level1)
      * @tc.expected: the placement of the menu defaults to RIGHT_TOP
      */
     menuAlgorithm->Measure(&layoutWrapper);
-    EXPECT_EQ(menuAlgorithm->placement_, OHOS::Ace::Placement::BOTTOM_LEFT);
+    EXPECT_EQ(menuAlgorithm->placement_, Keels::Ace::Placement::BOTTOM_LEFT);
 }
 
 /**
@@ -798,7 +798,7 @@ HWTEST_F(MenuLayout2TestNg, MenuLayoutAlgorithmTestNg5000, TestSize.Level1)
      * @tc.expected: the placement of the menu defaults to RIGHT_TOP
      */
     menuAlgorithm->Measure(&layoutWrapper);
-    EXPECT_EQ(menuAlgorithm->placement_, OHOS::Ace::Placement::BOTTOM_LEFT);
+    EXPECT_EQ(menuAlgorithm->placement_, Keels::Ace::Placement::BOTTOM_LEFT);
 }
 
 /**
@@ -1914,4 +1914,4 @@ HWTEST_F(MenuLayout2TestNg, MenuLayoutAlgorithmTestNg043, TestSize.Level1)
     auto result = menuAlgorithm->VerticalLayout(size, clickPosition, true);
     EXPECT_EQ(result, clickPosition);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

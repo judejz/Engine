@@ -23,7 +23,7 @@
 #include "property/rs_properties_painter.h"
 #include "property/rs_property_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -333,13 +333,13 @@ bool RSPropertiesPainterFuzzTest(const uint8_t* data, size_t size)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::RSPropertiesFuzzTest(data, size);
-    OHOS::Rosen::RSPropertiesPainterFuzzTest(data, size);
+    Keels::Rosen::RSPropertiesFuzzTest(data, size);
+    Keels::Rosen::RSPropertiesPainterFuzzTest(data, size);
     return 0;
 }

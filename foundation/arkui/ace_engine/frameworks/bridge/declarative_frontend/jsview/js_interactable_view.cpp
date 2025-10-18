@@ -41,7 +41,7 @@
 #include "core/common/plugin_manager.h"
 #endif
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSInteractableView::JsOnTouch(const JSCallbackInfo& args)
 {
@@ -444,4 +444,4 @@ void JSInteractableView::SplitString(const std::string& str, char tag, std::vect
         strList.push_back(subStr);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

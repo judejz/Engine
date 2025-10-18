@@ -18,7 +18,7 @@
 #include "frameworks/bridge/common/utils/utils.h"
 #include "frameworks/core/components/declaration/svg/svg_animate_declaration.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 const char ANIMATION_FILL_MODE_FREEZE[] = "freeze";
@@ -83,4 +83,4 @@ CalcMode DOMSvgAnimate::ConvertCalcMode(const std::string& val) const
     return calcMode;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -15,7 +15,7 @@
 
 #include "text_input_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class TextInputDecorationUXTest : public TextInputBases {};
 
@@ -1273,4 +1273,4 @@ HWTEST_F(TextInputDecorationUXTest, TextInputToJsonValue034, TestSize.Level1)
      */
     EXPECT_EQ(json->GetString("lineHeight"), "3.00px");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

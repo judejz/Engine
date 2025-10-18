@@ -30,7 +30,7 @@
 
 #import <os/log.h>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr uint32_t MAX_BUFFER_SIZE = 4000; // MAX_BUFFER_SIZE same with hilog
@@ -145,4 +145,4 @@ bool LogBacktrace(size_t maxFrameNums)
     return true;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

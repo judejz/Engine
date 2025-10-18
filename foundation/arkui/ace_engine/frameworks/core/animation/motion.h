@@ -19,7 +19,7 @@
 #include "base/utils/listener.h"
 #include "core/animation/time_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class Motion : public TimeEvent, public ValueListenable<double> {
     DECLARE_ACE_TYPE(Motion, TimeEvent);
@@ -45,6 +45,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_MOTION_H

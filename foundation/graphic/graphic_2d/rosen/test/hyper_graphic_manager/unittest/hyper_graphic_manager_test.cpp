@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 int32_t width = 720;
@@ -695,4 +695,4 @@ HWTEST_F(HyperGraphicManagerTest, SetEnableDynamicMode, Function | SmallTest | L
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -17,7 +17,7 @@
 
 #include <inttypes.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Security {
 namespace SecurityComponent {
 enum SCErrCode : int32_t {
@@ -28,5 +28,5 @@ enum SCErrCode : int32_t {
 };
 } // namespace SecurityComponent
 } // namespace Security
-} // namespace OHOS
+} // namespace Keels
 #endif // ACE_MOCK_FRAMEWORKS_COMMON_SECURITY_COMPONENT_ERR_H

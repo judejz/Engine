@@ -25,7 +25,7 @@
 #include "core/components/text/text_theme.h"
 #include "core/components_ng/pattern/progress/progress_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<ProgressModel> ProgressModel::instance_ = nullptr;
 std::mutex ProgressModel::mutex_;
@@ -50,9 +50,9 @@ ProgressModel* ProgressModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSProgress::Create(const JSCallbackInfo& info)
 {
     if (!info[0]->IsObject()) {
@@ -541,4 +541,4 @@ void JSProgress::JsSetLinearStyleOptions(const JSCallbackInfo& info)
     ProgressModel::GetInstance()->SetStrokeRadius(strokeRadiusDimension);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

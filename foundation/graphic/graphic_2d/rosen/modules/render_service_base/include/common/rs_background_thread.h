@@ -22,7 +22,7 @@
 #include "image/gpu_context.h"
 #endif
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RenderContext;
 
 class RSB_EXPORT RSBackgroundThread final {
@@ -55,5 +55,5 @@ private:
     std::shared_ptr<Drawing::GPUContext> gpuContext_ = nullptr;
 #endif
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // RS_BACKGROUND_THREAD_H

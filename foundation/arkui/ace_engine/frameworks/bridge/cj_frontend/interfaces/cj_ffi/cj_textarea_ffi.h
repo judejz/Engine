@@ -21,10 +21,10 @@
 #include "core/components/text_field/text_field_controller.h"
 #include "ffi_remote_data.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT NGNativeTextAreaController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NGNativeTextAreaController, OHOS::FFI::FFIData)
+class ACE_EXPORT NGNativeTextAreaController : public Keels::FFI::FFIData {
+    DECL_TYPE(NGNativeTextAreaController, Keels::FFI::FFIData)
 public:
     NGNativeTextAreaController();
 
@@ -42,7 +42,7 @@ public:
 private:
     RefPtr<TextFieldControllerBase> controller_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkTextAreaCreate(const char* placeholder, const char* text, int64_t controllerID);

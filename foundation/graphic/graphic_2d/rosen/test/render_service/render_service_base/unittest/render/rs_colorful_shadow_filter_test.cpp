@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSColorfulShadowFilterTest : public testing::Test {
@@ -97,4 +97,4 @@ HWTEST_F(RSColorfulShadowFilterTest, DrawImageRectTest002, TestSize.Level1)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

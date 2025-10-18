@@ -25,8 +25,8 @@
 #include "core/components_ng/pattern/panel/sliding_panel_model_ng.h"
 #endif
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 #ifdef PANEL_SUPPORTED
 namespace {

@@ -29,7 +29,7 @@
 #include <unistd.h>
 
 #include "ipc_callbacks/rs_application_agent_stub.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* DATA = nullptr;
@@ -67,7 +67,7 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     MessageParcel value;
     MessageParcel reply;
     MessageOption option;
-    class MyApplicationAgentStub : public OHOS::Rosen::RSApplicationAgentStub {
+    class MyApplicationAgentStub : public Keels::Rosen::RSApplicationAgentStub {
     public:
         void OnTransaction(std::shared_ptr<RSTransactionData> transactionData) override
         {
@@ -81,12 +81,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::Rosen::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

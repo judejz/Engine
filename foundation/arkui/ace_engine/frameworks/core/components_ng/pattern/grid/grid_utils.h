@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/grid/grid_layout_property.h"
 #include "core/components_ng/property/measure_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 template<typename Key, typename Value>
 Value GetOrDefault(const std::map<Key, Value>& map, const Key& key, const Value& defaultValue)
@@ -45,5 +45,5 @@ public:
     static float GetCrossGap(const RefPtr<GridLayoutProperty>& props, const SizeF& frameSize, Axis axis);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_UTILS_H

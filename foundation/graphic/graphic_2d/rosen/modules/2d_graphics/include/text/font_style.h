@@ -26,7 +26,7 @@ static constexpr const T& TPin(const T& x, const T& lo, const T& hi)
     return std::max(lo, std::min(x, hi));
 }
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 // BIT16 and BIT24 used to shift operation.
@@ -98,5 +98,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

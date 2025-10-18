@@ -27,7 +27,7 @@
 
 #ifdef ACE_INSTANCE_LOG
 #define ACE_FMT_PREFIX "[%{public}s(%{public}d)-(%{public}s)] "
-#define ACE_LOG_ID_WITH_REASON , OHOS::Ace::LogWrapper::GetIdWithReason().c_str()
+#define ACE_LOG_ID_WITH_REASON , Keels::Ace::LogWrapper::GetIdWithReason().c_str()
 #else
 #define ACE_FMT_PREFIX "[%{private}s(%{private}d)] "
 #define ACE_LOG_ID_WITH_REASON
@@ -39,35 +39,35 @@ constexpr uint32_t ACE_DOMAIN = 0xD003900;
 constexpr uint32_t APP_DOMAIN = 0xC0D0;
 #ifdef IS_RELEASE_VERSION
 #define PRINT_LOG(level, tag, fmt, ...)                                                               \
-    HILOG_IMPL(LOG_CORE, LOG_##level, (tag + ACE_DOMAIN), (OHOS::Ace::g_DOMAIN_CONTENTS_MAP.at(tag)), \
-        "[(%{public}s)] " fmt, OHOS::Ace::LogWrapper::GetIdWithReason().c_str(), ##__VA_ARGS__)
+    HILOG_IMPL(LOG_CORE, LOG_##level, (tag + ACE_DOMAIN), (Keels::Ace::g_DOMAIN_CONTENTS_MAP.at(tag)), \
+        "[(%{public}s)] " fmt, Keels::Ace::LogWrapper::GetIdWithReason().c_str(), ##__VA_ARGS__)
 #else
 #define PRINT_LOG(level, tag, fmt, ...)                                                                         \
-    HILOG_IMPL(LOG_CORE, LOG_##level, (tag + ACE_DOMAIN), (OHOS::Ace::g_DOMAIN_CONTENTS_MAP.at(tag)),           \
-        ACE_FMT_PREFIX fmt, OHOS::Ace::LogWrapper::GetBriefFileName(__FILE__), __LINE__ ACE_LOG_ID_WITH_REASON, \
+    HILOG_IMPL(LOG_CORE, LOG_##level, (tag + ACE_DOMAIN), (Keels::Ace::g_DOMAIN_CONTENTS_MAP.at(tag)),           \
+        ACE_FMT_PREFIX fmt, Keels::Ace::LogWrapper::GetBriefFileName(__FILE__), __LINE__ ACE_LOG_ID_WITH_REASON, \
         ##__VA_ARGS__)
 #endif
 #define PRINT_APP_LOG(level, fmt, ...) HILOG_IMPL(LOG_APP, LOG_##level, APP_DOMAIN, "JSAPP", fmt, ##__VA_ARGS__)
 #else
 #define PRINT_LOG(level, tag, fmt, ...)                                                                       \
     do {                                                                                                      \
-        if (OHOS::Ace::LogWrapper::JudgeLevel(OHOS::Ace::LogLevel::level)) {                                  \
-            OHOS::Ace::LogWrapper::PrintLog(OHOS::Ace::LogDomain::FRAMEWORK, OHOS::Ace::LogLevel::level, tag, \
-                ACE_FMT_PREFIX fmt, OHOS::Ace::LogWrapper::GetBriefFileName(__FILE__),                        \
+        if (Keels::Ace::LogWrapper::JudgeLevel(Keels::Ace::LogLevel::level)) {                                  \
+            Keels::Ace::LogWrapper::PrintLog(Keels::Ace::LogDomain::FRAMEWORK, Keels::Ace::LogLevel::level, tag, \
+                ACE_FMT_PREFIX fmt, Keels::Ace::LogWrapper::GetBriefFileName(__FILE__),                        \
                 __LINE__ ACE_LOG_ID_WITH_REASON, ##__VA_ARGS__);                                              \
         }                                                                                                     \
     } while (0)
 
 #define PRINT_APP_LOG(level, fmt, ...)                                                        \
-    OHOS::Ace::LogWrapper::PrintLog(OHOS::Ace::LogDomain::JS_APP, OHOS::Ace::LogLevel::level, \
-        OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
+    Keels::Ace::LogWrapper::PrintLog(Keels::Ace::LogDomain::JS_APP, Keels::Ace::LogLevel::level, \
+        Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
 #endif
 
-#define LOGD(fmt, ...) TAG_LOGD(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
-#define LOGI(fmt, ...) TAG_LOGI(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
-#define LOGW(fmt, ...) TAG_LOGW(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
-#define LOGE(fmt, ...) TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
-#define LOGF(fmt, ...) TAG_LOGF(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
+#define LOGD(fmt, ...) TAG_LOGD(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
+#define LOGI(fmt, ...) TAG_LOGI(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
+#define LOGW(fmt, ...) TAG_LOGW(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
+#define LOGE(fmt, ...) TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
+#define LOGF(fmt, ...) TAG_LOGF(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
 
 #define TAG_LOGD(tag, fmt, ...) PRINT_LOG(DEBUG, tag, fmt, ##__VA_ARGS__)
 #define TAG_LOGI(tag, fmt, ...) PRINT_LOG(INFO, tag, fmt, ##__VA_ARGS__)
@@ -110,7 +110,7 @@ constexpr uint32_t APP_DOMAIN = 0xC0D0;
         }                                                      \
     } while (0)
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum AceLogTag : uint8_t {
     ACE_DEFAULT_DOMAIN = 0,   // C03900
     ACE_ALPHABET_INDEXER,     // C03901
@@ -286,6 +286,6 @@ private:
 };
 
 bool LogBacktrace(size_t maxFrameNums = 256);
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_LOG_LOG_WRAPPER_H

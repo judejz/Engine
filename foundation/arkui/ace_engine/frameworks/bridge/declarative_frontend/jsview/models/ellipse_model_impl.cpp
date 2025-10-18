@@ -19,11 +19,11 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/shape/shape_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void EllipseModelImpl::Create()
 {
-    RefPtr<Component> ellipseComponent = AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(ShapeType::ELLIPSE);
+    RefPtr<Component> ellipseComponent = AceType::MakeRefPtr<Keels::Ace::ShapeComponent>(ShapeType::ELLIPSE);
     ViewStackProcessor::GetInstance()->ClaimElementId(ellipseComponent);
     ViewStackProcessor::GetInstance()->Push(ellipseComponent);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

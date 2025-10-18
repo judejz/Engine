@@ -20,7 +20,7 @@
 #include "frameworks/core/components_ng/layout/layout_property.h"
 #include "frameworks/core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum class RefreshStatus {
     // The default status.
@@ -107,6 +107,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(RefreshLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_TEXT_LAYOUT_PROPERTY_H

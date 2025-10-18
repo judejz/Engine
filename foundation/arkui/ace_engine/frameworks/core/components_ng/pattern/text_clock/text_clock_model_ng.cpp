@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/text_clock/text_clock_layout_property.h"
 #include "core/components_ng/pattern/text_clock/text_clock_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<TextClockController> TextClockModelNG::Create()
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -192,4 +192,4 @@ void TextClockModelNG::SetDateTimeOptions(FrameNode* frameNode, const ZeroPrefix
     CHECK_NULL_VOID(frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextClockLayoutProperty, PrefixHour, hourType, frameNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

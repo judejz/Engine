@@ -26,7 +26,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SymbolSourceInfo {
 public:
     explicit SymbolSourceInfo(std::uint32_t unicode);
@@ -46,6 +46,6 @@ private:
     std::uint32_t unicode;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SYMBOL_SYMBOL_SOURCE_INFO_H

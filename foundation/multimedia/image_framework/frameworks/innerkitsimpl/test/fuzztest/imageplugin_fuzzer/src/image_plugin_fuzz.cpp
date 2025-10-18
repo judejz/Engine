@@ -33,9 +33,9 @@
 #undef LOG_TAG
 #define LOG_TAG "PLUGIN_FUZZ"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
-using namespace OHOS::ImagePlugin;
+using namespace Keels::ImagePlugin;
 void ExtDecoderFuncTest001(int fd)
 {
     IMAGE_LOGI("%{public}s IN", __func__);
@@ -64,7 +64,7 @@ void ExtDecoderFuncTest001(int fd)
     extDecoder->DoHardWareDecode(context);
     extDecoder->GetJpegYuvOutFmt(dstFormat);
     extDecoder->DecodeToYuv420(0, context);
-    OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer outputBuffer;
+    Keels::HDI::Codec::Image::V2_0::CodecImageBuffer outputBuffer;
     extDecoder->AllocOutputBuffer(context, outputBuffer);
     extDecoder->CheckContext(context);
     AllocatorType allocatorType = AllocatorType::DEFAULT;
@@ -132,12 +132,12 @@ void ImagePluginFuzzTest001(const uint8_t* data, size_t size)
     close(fd);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Media::ImagePluginFuzzTest001(data, size);
+    Keels::Media::ImagePluginFuzzTest001(data, size);
     return 0;
 }

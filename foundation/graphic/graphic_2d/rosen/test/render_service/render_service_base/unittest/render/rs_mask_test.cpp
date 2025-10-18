@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSMaskTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -433,4 +433,4 @@ HWTEST_F(RSMaskTest, GetPixelMapTest, TestSize.Level1)
     std::shared_ptr<RSMask> mask = RSMask::CreateGradientMask(brush);
     ASSERT_EQ(mask->GetPixelMap(), nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

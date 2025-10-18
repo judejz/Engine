@@ -21,7 +21,7 @@
 
 #include "base/geometry/rect.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // define accessibility node tags
 extern const char ACCESSIBILITY_TAG_DIV[];
@@ -206,6 +206,6 @@ enum class AccessibilityScrollType : int32_t {
 
 bool CheckBetterRect(const Rect& nodeRect, int direction, const Rect& itemRect, const Rect& tempBest);
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ACCESSIBILITY_ACCESSIBILITY_UTILS_H

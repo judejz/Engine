@@ -18,9 +18,9 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUIScrollerModifier* GetScrollerModifier();
 const CJUIScrollerModifier* GetCJUIScrollerModifier();
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_SCROLLER_MODIFIER_H

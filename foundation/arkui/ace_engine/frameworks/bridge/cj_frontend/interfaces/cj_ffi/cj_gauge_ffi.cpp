@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/gauge/gauge_model_ng.h"
 #endif
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 #ifdef GAUGE_SUPPORTED
 namespace {

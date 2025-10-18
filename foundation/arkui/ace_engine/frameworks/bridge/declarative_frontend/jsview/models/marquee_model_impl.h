@@ -21,7 +21,7 @@
 #include "core/components/marquee/marquee_component.h"
 #include "core/components_ng/pattern/marquee/marquee_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class ACE_EXPORT MarqueeModelImpl : public MarqueeModel {
 public:
     void Create() override;
@@ -42,5 +42,5 @@ public:
 private:
     static RefPtr<MarqueeComponent> GetComponent();
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_MARQUEE_MODEL_IMPL_H

@@ -18,7 +18,7 @@
 
 #include "include/core/SkStream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class MockSkWStream : public SkWStream {
 public:
@@ -40,6 +40,6 @@ private:
     size_t bytesWritten_ = 0;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // MOCK_SKW_STREAM_H

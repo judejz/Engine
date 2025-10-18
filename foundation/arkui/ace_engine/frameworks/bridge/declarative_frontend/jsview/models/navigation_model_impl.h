@@ -18,7 +18,7 @@
 
 #include "frameworks/core/components_ng/pattern/navigation/navigation_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class NavigationModelImpl : public NavigationModel {
 public:
     void Create() override;
@@ -63,5 +63,5 @@ public:
     void SetCustomTransition(NavigationTransitionEvent&& animationTransition) override;
     void SetIgnoreLayoutSafeArea(const NG::SafeAreaExpandOpts& opts) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_NAVIGATION_MODEL_IMPL_H

@@ -24,7 +24,7 @@
 #include "hilog.h"
 #include "inner_event.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 inline const int64_t NANOSECONDS_PER_ONE_MILLISECOND = 1000000;
 inline const int64_t NANOSECONDS_PER_ONE_SECOND = 1000000000;
@@ -63,6 +63,6 @@ static inline void GetLastErr(char* errmsg, size_t size = MAX_ERRORMSG_LEN)
     strerror_r(errno, errmsg, size);
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EVENT_HANDLER_UTILS_H

@@ -15,7 +15,7 @@
 
 #include "scroll_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {} // namespace
 
 class ScrolleInnerTestNg : public ScrollTestNg {
@@ -152,4 +152,4 @@ HWTEST_F(ScrolleInnerTestNg, GetHoverOffset001, TestSize.Level1)
     modifer.GetHoverOffset(Size(width, hight));
     EXPECT_EQ(modifer.GetHoverOffset(Size(width, hight)), Offset::Zero());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

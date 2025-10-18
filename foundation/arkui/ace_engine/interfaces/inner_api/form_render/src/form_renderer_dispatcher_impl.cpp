@@ -21,17 +21,17 @@
 #include "form_renderer_hilog.h"
 #include "core/components_ng/gestures/gesture_group.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 constexpr int32_t PROCESS_WAIT_TIME = 20;
 constexpr float DOUBLE = 2.0;
 FormRendererDispatcherImpl::FormRendererDispatcherImpl(const std::shared_ptr<UIContent> uiContent,
-    const std::shared_ptr<FormRenderer> formRenderer, std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler)
+    const std::shared_ptr<FormRenderer> formRenderer, std::weak_ptr<Keels::AppExecFwk::EventHandler> eventHandler)
     : uiContent_(uiContent), formRenderer_(formRenderer), eventHandler_(eventHandler)
 {}
 
 void FormRendererDispatcherImpl::DispatchPointerEvent(
-    const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture)
+    const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture)
 {
     auto handler = eventHandler_.lock();
     if (!handler) {
@@ -40,7 +40,7 @@ void FormRendererDispatcherImpl::DispatchPointerEvent(
     }
     serializedGesture.data.clear();
 
-    if (pointerEvent && pointerEvent->GetPointerAction() == OHOS::MMI::PointerEvent::POINTER_ACTION_DOWN) {
+    if (pointerEvent && pointerEvent->GetPointerAction() == Keels::MMI::PointerEvent::POINTER_ACTION_DOWN) {
         HILOG_INFO("renderer receive down event");
         auto uiContent = uiContent_.lock();
         if (!uiContent) {
@@ -223,4 +223,4 @@ void FormRendererDispatcherImpl::OnAccessibilityTransferHoverEvent(
     });
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

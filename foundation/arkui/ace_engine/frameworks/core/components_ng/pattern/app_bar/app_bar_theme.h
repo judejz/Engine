@@ -29,7 +29,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_style.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class AppBarTheme : public virtual Theme {
     DECLARE_ACE_TYPE(AppBarTheme, Theme);
@@ -372,5 +372,5 @@ private:
     Dimension iconVerticalMargin_;
     Dimension blurRadius_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_APP_BAR_THEME_H

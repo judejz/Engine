@@ -33,7 +33,7 @@
 #include "core/components_ng/pattern/scrollable/nestable_scroll_container.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum class BindSheetDismissReason {
     BACK_PRESSED = 0,
@@ -726,6 +726,6 @@ private:
     std::optional<SizeT<int32_t>> windowSize_;
     float scale_ = 1.0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OVERLAY_SHEET_PRESENTATION_PATTERN_H

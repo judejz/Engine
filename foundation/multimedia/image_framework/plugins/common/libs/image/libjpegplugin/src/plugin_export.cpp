@@ -32,9 +32,9 @@ const std::string PACKAGE_NAME = ("LibJpegPlugin");
 
 // register implement classes of this plugin.
 PLUGIN_EXPORT_REGISTER_CLASS_BEGIN
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::JpegDecoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::JpegDecoder)
 #if !defined(_WIN32) && !defined(_APPLE)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::JpegEncoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::JpegEncoder)
 #endif
 PLUGIN_EXPORT_REGISTER_CLASS_END
 
@@ -43,7 +43,7 @@ using std::string;
 // define the external interface of this plugin.
 PLUGIN_EXPORT_DEFAULT_EXTERNAL_START()
 PLUGIN_EXPORT_DEFAULT_EXTERNAL_STOP()
-OHOS::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const string& className)
+Keels::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const string& className)
 {
     IMAGE_LOGD("PluginExternalCreate: create object for package: %{public}s, class: %{public}s.", PACKAGE_NAME.c_str(),
         className.c_str());

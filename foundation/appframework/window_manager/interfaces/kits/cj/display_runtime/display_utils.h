@@ -56,7 +56,7 @@ typedef struct {
 } CFoldCreaseRegion;
 }
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class DisplayRetCode : int32_t {
     RET_OK = 0,
@@ -64,6 +64,6 @@ enum class DisplayRetCode : int32_t {
     RET_FIND_EXISTS = 0xf0000000,
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_DISPLAY_UTILS_H

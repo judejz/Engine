@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ScheduleTask : public AceType {
     DECLARE_ACE_TYPE(ScheduleTask, AceType);
@@ -27,6 +27,6 @@ public:
     virtual void OnFrame(uint64_t nanoTimestamp) = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SCHEDULE_TASK_H

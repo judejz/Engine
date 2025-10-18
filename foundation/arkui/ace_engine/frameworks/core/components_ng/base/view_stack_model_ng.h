@@ -24,7 +24,7 @@
 #include "core/components_ng/base/view_stack_model.h"
 #include "core/components_ng/base/view_stack_processor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT ViewStackModelNG : public ViewStackModel {
 public:
@@ -130,5 +130,5 @@ private:
     std::unique_ptr<ScopedViewStackProcessor> scopeStack_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_VIEW_STACK_MODEL_NG_H

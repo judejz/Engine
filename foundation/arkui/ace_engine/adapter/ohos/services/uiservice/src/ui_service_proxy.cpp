@@ -20,7 +20,7 @@
 
 #include "ui_service_hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 UIServiceProxy::UIServiceProxy(const sptr<IRemoteObject>& remote) : IRemoteProxy<IUIService>(remote) {}
 UIServiceProxy::~UIServiceProxy() {}
@@ -33,9 +33,9 @@ void UIServiceProxy::OnPushCallBack(const AAFwk::Want& want, const std::string& 
         return;
     }
 
-    OHOS::MessageParcel dataParcel;
-    OHOS::MessageParcel reply;
-    OHOS::MessageOption option(MessageOption::TF_ASYNC);
+    Keels::MessageParcel dataParcel;
+    Keels::MessageParcel reply;
+    Keels::MessageOption option(MessageOption::TF_ASYNC);
 
     if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
         LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false", __func__);
@@ -73,9 +73,9 @@ void UIServiceProxy::OnRequestCallBack(const AAFwk::Want& want, const std::strin
         return;
     }
 
-    OHOS::MessageParcel dataParcel;
-    OHOS::MessageParcel reply;
-    OHOS::MessageOption option(MessageOption::TF_ASYNC);
+    Keels::MessageParcel dataParcel;
+    Keels::MessageParcel reply;
+    Keels::MessageOption option(MessageOption::TF_ASYNC);
 
     if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
         LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false", __func__);
@@ -108,9 +108,9 @@ void UIServiceProxy::OnReturnRequest(
         return;
     }
 
-    OHOS::MessageParcel dataParcel;
-    OHOS::MessageParcel reply;
-    OHOS::MessageOption option(MessageOption::TF_ASYNC);
+    Keels::MessageParcel dataParcel;
+    Keels::MessageParcel reply;
+    Keels::MessageOption option(MessageOption::TF_ASYNC);
 
     if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
         LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false", __func__);
@@ -138,4 +138,4 @@ void UIServiceProxy::OnReturnRequest(
     }
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

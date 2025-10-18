@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/grid_row/grid_row_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT GridRowModelNG : public GridRowModel {
 public:
     void Create() override;
@@ -36,6 +36,6 @@ public:
     static void SetOnBreakPointChange(
         FrameNode* frameNode, std::function<void(const std::string)>&& onBreakPointChange);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

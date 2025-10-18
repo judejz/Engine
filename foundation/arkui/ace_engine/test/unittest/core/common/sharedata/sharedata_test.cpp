@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ShareDataTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -80,4 +80,4 @@ HWTEST_F(ShareDataTest, CastToShareDataTest001, TestSize.Level1)
      */
     ShareData::ReleaseShareBufferById(errorBufferId);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

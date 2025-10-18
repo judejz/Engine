@@ -28,7 +28,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/models/stack_model_impl.h"
 #include "frameworks/core/components_ng/pattern/folder_stack/folder_stack_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<FolderStackModel> FolderStackModel::instance_ = nullptr;
 std::mutex FolderStackModel::mutex_;
 
@@ -48,8 +48,8 @@ FolderStackModel* FolderStackModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 const static std::array<Alignment, 9> ALIGNMENT_ARR { Alignment::TOP_LEFT, Alignment::TOP_CENTER, Alignment::TOP_RIGHT,
     Alignment::CENTER_LEFT, Alignment::CENTER, Alignment::CENTER_RIGHT, Alignment::BOTTOM_LEFT,
     Alignment::BOTTOM_CENTER, Alignment::BOTTOM_RIGHT };
@@ -186,4 +186,4 @@ void JSFolderStack::JSBind(BindingTarget globalObj)
     JSClass<JSFolderStack>::StaticMethod("onHoverStatusChange", &JSFolderStack::JSOnHoverStatusChange);
     JSClass<JSFolderStack>::InheritAndBind<JSContainerBase>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -22,7 +22,7 @@
 #include "visibility.h"
 #include "unified_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 class API_EXPORT UnifiedRecord {
 public:
@@ -51,5 +51,5 @@ private:
     std::string uid_; // unique identifier
 };
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels
 #endif // UDMF_UNIFIED_RECORD_H

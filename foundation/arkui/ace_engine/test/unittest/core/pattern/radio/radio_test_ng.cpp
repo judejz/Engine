@@ -38,7 +38,7 @@
 using namespace testing;
 using namespace testing::ext;
 using RadioBuilderFunc = std::function<void()>;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string NAME = "radio";
 const std::string VALUE = "radio";
@@ -1976,4 +1976,4 @@ HWTEST_F(RadioTestNg, RadioReverseLayout003, TestSize.Level1)
     EXPECT_TRUE(IsEqual(childWrapper->GetGeometryNode()->GetMarginFrameOffset(), child_offset));
     MockContainer::Current()->SetApiTargetVersion(backupApiVersion);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 FocusManager::FocusManager(const RefPtr<PipelineContext>& pipeline) : pipeline_(pipeline)
 {
@@ -443,4 +443,4 @@ void FocusManager::WindowFocus(bool isFocus)
     }
     pipeline->RequestFrame();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

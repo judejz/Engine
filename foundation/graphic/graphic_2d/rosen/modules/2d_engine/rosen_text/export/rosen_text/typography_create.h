@@ -24,7 +24,7 @@
 #include "typography.h"
 #include "typography_style.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class PlaceholderVerticalAlignment {
     OFFSET_AT_BASELINE,
@@ -56,6 +56,6 @@ public:
     virtual void AppendSymbol(const uint32_t& symbolId) {}
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_EXPORT_ROSEN_TEXT_TYPOGRAPHY_CREATE_H

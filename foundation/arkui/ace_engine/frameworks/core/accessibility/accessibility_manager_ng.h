@@ -24,7 +24,7 @@
 #include "base/utils/type_definition.h"
 #include "core/event/ace_events.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct MouseEvent;
 struct TouchEvent;
 
@@ -76,6 +76,6 @@ private:
     AccessibilityHoverState hoverState_;
 };
 } // namespace NG
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif

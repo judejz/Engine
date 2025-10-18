@@ -20,7 +20,7 @@
 #include "core/animation/anticipate_curve.h"
 #include "core/animation/cubic_curve.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT Curves {
 public:
@@ -48,6 +48,6 @@ public:
     static std::string ToString(const RefPtr<Curve>& curve);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_CURVES_H

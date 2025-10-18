@@ -21,7 +21,7 @@
 #include "heif_error.h"
 #include "heif_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 
 heif_error HeifMdcvBox::ParseContent(HeifStreamReader& reader)
@@ -76,4 +76,4 @@ heif_error HeifClliBox::Write(HeifStreamWriter& writer) const
     return heif_error_ok;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

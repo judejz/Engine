@@ -22,7 +22,7 @@
 #include "utils/drawing_macros.h"
 #include "draw/blend_mode.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API Blender {
@@ -49,5 +49,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

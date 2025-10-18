@@ -37,9 +37,9 @@ CJ_EXPORT void FfiOHOSAceFrameworkRouterClear();
 CJ_EXPORT int32_t FfiOHOSAceFrameworkRouterGetLength();
 CJ_EXPORT void FfiOHOSAceFrameworkRouterSetHideAlertBeforeBackPage();
 CJ_EXPORT void FfiOHOSAceFrameworkRouterSetShowAlertBeforeBackPage(const char* msg, RouterCallback callbackRef);
-CJ_EXPORT void FfiOHOSAceFrameworkRouterGetState(OHOS::Ace::CJPageRouterAbstract::RouterState* info);
-CJ_EXPORT void FfiOHOSAceFrameworkRouterGetStateByIndex(OHOS::Ace::CJPageRouterAbstract::RouterState* info);
-CJ_EXPORT OHOS::Ace::CJPageRouterAbstract::RouterStateList FfiOHOSAceFrameworkRouterGetStateByUrl(const char* url);
+CJ_EXPORT void FfiOHOSAceFrameworkRouterGetState(Keels::Ace::CJPageRouterAbstract::RouterState* info);
+CJ_EXPORT void FfiOHOSAceFrameworkRouterGetStateByIndex(Keels::Ace::CJPageRouterAbstract::RouterState* info);
+CJ_EXPORT Keels::Ace::CJPageRouterAbstract::RouterStateList FfiOHOSAceFrameworkRouterGetStateByUrl(const char* url);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_ROUTER_CJ_ROUTER_FFI_H

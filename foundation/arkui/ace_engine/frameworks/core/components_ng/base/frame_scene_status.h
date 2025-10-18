@@ -17,12 +17,12 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_FRAME_SCENE_STATUS_H
 
 #include <cstdint>
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class SceneStatus : int8_t {
     START = 0,
     RUNNING,
     END,
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_FRAME_SCENE_STATUS_H

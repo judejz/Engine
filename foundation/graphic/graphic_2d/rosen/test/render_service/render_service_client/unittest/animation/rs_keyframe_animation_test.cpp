@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSKeyframeAnimationTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -84,4 +84,4 @@ HWTEST_F(RSKeyframeAnimationTest, StartUIAnimationTest, Level1)
     rsKeyframeAnimation.StartUIAnimation(animation);
     ASSERT_NE(value, nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

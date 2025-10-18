@@ -24,7 +24,7 @@
 #include "core/common/container.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 PlatformViewImpl::~PlatformViewImpl()
 {
@@ -135,4 +135,4 @@ void PlatformViewImpl::Dispose()
     CHECK_NULL_VOID(platformViewDelegate_);
     platformViewDelegate_->Dispose();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

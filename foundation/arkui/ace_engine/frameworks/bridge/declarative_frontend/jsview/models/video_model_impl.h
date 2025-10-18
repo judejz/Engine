@@ -18,9 +18,9 @@
 
 #include "core/components_ng/pattern/video/video_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class VideoModelImpl : public OHOS::Ace::VideoModel {
+class VideoModelImpl : public Keels::Ace::VideoModel {
 public:
     void Create(const RefPtr<VideoControllerV2>& videoController) override;
     void SetSrc(const std::string& src) override;
@@ -45,5 +45,5 @@ public:
     void SetOnFullScreenChange(VideoEventFunc&& onFullScreenChange) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_VIDEO_MODEL_IMPL_H

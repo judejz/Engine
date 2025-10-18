@@ -16,7 +16,7 @@
 #include "swiper_test_ng.h"
 #include "core/components_ng/pattern/swiper/swiper_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1571,4 +1571,4 @@ HWTEST_F(SwiperIndicatorModifierTestNg, UpdateShrinkPaintProperty002, TestSize.L
     modifier->UpdateShrinkPaintProperty(offset, normalItemHalfSizes, vectorBlackPointCenterX, longPointCenterX);
     EXPECT_FALSE(modifier->longPointLeftAnimEnd_ && modifier->longPointRightAnimEnd_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

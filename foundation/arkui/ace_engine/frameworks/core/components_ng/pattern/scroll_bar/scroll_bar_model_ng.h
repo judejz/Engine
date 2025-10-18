@@ -19,12 +19,12 @@
 #include "core/components_ng/pattern/scroll_bar/scroll_bar_model.h"
 #include "frameworks/base/utils/macros.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT ScrollBarModelNG : public OHOS::Ace::ScrollBarModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT ScrollBarModelNG : public Keels::Ace::ScrollBarModel {
 public:
     RefPtr<ScrollProxy> GetScrollBarProxy(const RefPtr<ScrollProxy>& scrollProxy) override;
     void Create(
         const RefPtr<ScrollProxy>& proxy, bool infoflag, bool proxyFlag, int directionValue, int stateValue) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCROLL_BAR_SCROLL_BAR_MODEL_NG_H

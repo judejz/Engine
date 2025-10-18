@@ -21,7 +21,7 @@
 #include "screen_manager/rs_screen_hdr_capability.h"
 #include "screen_manager/rs_screen_props.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -133,13 +133,13 @@ bool RSScreenPropsFuzzTest(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
-    OHOS::Rosen::RSScreenCapabilityFuzzTest(data, size);
-    OHOS::Rosen::RSScreenHdrCapabilityFuzzTest(data, size);
-    OHOS::Rosen::RSScreenPropsFuzzTest(data, size);
+    Keels::Rosen::RSScreenCapabilityFuzzTest(data, size);
+    Keels::Rosen::RSScreenHdrCapabilityFuzzTest(data, size);
+    Keels::Rosen::RSScreenPropsFuzzTest(data, size);
     return 0;
 }

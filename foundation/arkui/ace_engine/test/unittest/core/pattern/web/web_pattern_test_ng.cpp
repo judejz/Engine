@@ -25,9 +25,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
-namespace OHOS::NWeb {
+namespace Keels::NWeb {
 class NWebDateTimeChooserCallbackMock : public NWebDateTimeChooserCallback {
 public:
     void Continue(bool success, const DateTime& value) override {}
@@ -39,9 +39,9 @@ public:
 
     void Cancel() override {}
 };
-} // namespace OHOS::NWeb
+} // namespace Keels::NWeb
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WebPatternTestNg : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -282,14 +282,14 @@ HWTEST_F(WebPatternTestNg, InitDragEvent006, TestSize.Level1)
     webPattern->InitDragEvent(gestureHub);
     webPattern->InitDragEvent(gestureHub);
     EXPECT_NE(webPattern->dragEvent_, nullptr);
-    OHOS::NWeb::NWebCursorInfo info;
-    rerult = webPattern->OnCursorChange(OHOS::NWeb::CursorType::CT_CROSS, info);
+    Keels::NWeb::NWebCursorInfo info;
+    rerult = webPattern->OnCursorChange(Keels::NWeb::CursorType::CT_CROSS, info);
     EXPECT_FALSE(rerult);
-    std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params =
-        std::make_shared<OHOS::NWeb::NWebSelectPopupMenuParam>();
+    std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuParam> params =
+        std::make_shared<Keels::NWeb::NWebSelectPopupMenuParam>();
     EXPECT_NE(params, nullptr);
-    std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallbackMock> callback =
-        std::make_shared<OHOS::NWeb::NWebSelectPopupMenuCallbackMock>();
+    std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuCallbackMock> callback =
+        std::make_shared<Keels::NWeb::NWebSelectPopupMenuCallbackMock>();
     EXPECT_NE(callback, nullptr);
     webPattern->OnSelectPopupMenu(params, callback);
 #endif
@@ -334,8 +334,8 @@ HWTEST_F(WebPatternTestNg, ShowDateTimeDialog007, TestSize.Level1)
         .label = "test",
     };
     suggestions.push_back(dateTime);
-    std::shared_ptr<OHOS::NWeb::NWebDateTimeChooserCallbackMock> chooserCallback =
-        std::make_shared<OHOS::NWeb::NWebDateTimeChooserCallbackMock>();
+    std::shared_ptr<Keels::NWeb::NWebDateTimeChooserCallbackMock> chooserCallback =
+        std::make_shared<Keels::NWeb::NWebDateTimeChooserCallbackMock>();
     EXPECT_NE(chooserCallback, nullptr);
     webPattern->ShowDateTimeDialog(chooser, suggestions, chooserCallback);
     webPattern->ShowTimeDialog(chooser, suggestions, chooserCallback);
@@ -364,11 +364,11 @@ HWTEST_F(WebPatternTestNg, GetSelectPopupPostion008, TestSize.Level1)
     stack->Push(frameNode);
     auto webPattern = frameNode->GetPattern<WebPattern>();
     EXPECT_NE(webPattern, nullptr);
-    std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallbackMock> callback =
-        std::make_shared<OHOS::NWeb::NWebSelectPopupMenuCallbackMock>();
+    std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuCallbackMock> callback =
+        std::make_shared<Keels::NWeb::NWebSelectPopupMenuCallbackMock>();
     EXPECT_NE(callback, nullptr);
-    std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params =
-        std::make_shared<OHOS::NWeb::NWebSelectPopupMenuParam>();
+    std::shared_ptr<Keels::NWeb::NWebSelectPopupMenuParam> params =
+        std::make_shared<Keels::NWeb::NWebSelectPopupMenuParam>();
     EXPECT_NE(params, nullptr);
     webPattern->RegisterSelectPopupCallback(frameNode, callback, params);
 #endif
@@ -392,8 +392,8 @@ HWTEST_F(WebPatternTestNg, WebPatternTestNg_004, TestSize.Level1)
     stack->Push(frameNode);
     auto webPattern = frameNode->GetPattern<WebPattern>();
     EXPECT_NE(webPattern, nullptr);
-    OHOS::NWeb::NWebCursorInfo info;
-    bool rerult = webPattern->OnCursorChange(OHOS::NWeb::CursorType::CT_CONTEXTMENU, info);
+    Keels::NWeb::NWebCursorInfo info;
+    bool rerult = webPattern->OnCursorChange(Keels::NWeb::CursorType::CT_CONTEXTMENU, info);
     EXPECT_FALSE(rerult);
 #endif
 }
@@ -653,4 +653,4 @@ HWTEST_F(WebPatternTestNg, UpdateJavaScriptOnDocumentEnd010, TestSize.Level1)
     EXPECT_FALSE(webPattern->onDocumentEndScriptItems_);
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

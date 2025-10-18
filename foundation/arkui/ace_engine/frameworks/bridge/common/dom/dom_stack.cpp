@@ -25,7 +25,7 @@
 #include "core/components/scroll/scroll_spring_effect.h"
 #include "core/components/theme/theme_manager.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMStack::DOMStack(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -152,4 +152,4 @@ void DOMStack::CompositeComponents()
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

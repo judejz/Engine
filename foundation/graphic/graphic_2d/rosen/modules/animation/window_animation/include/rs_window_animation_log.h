@@ -18,7 +18,7 @@
 
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // The "0xD001404" is the domain ID for graphic module that allocated by the OS.
 #undef LOG_DOMAIN
@@ -32,6 +32,6 @@ namespace Rosen {
 #define WALOGW(fmt, ...) HILOG_WARN(LOG_CORE, fmt, ##__VA_ARGS__)
 #define WALOGE(fmt, ...) HILOG_ERROR(LOG_CORE, fmt, ##__VA_ARGS__)
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // WINDOW_ANIMATION_RS_WINDOW_ANIMATION_LOG_H

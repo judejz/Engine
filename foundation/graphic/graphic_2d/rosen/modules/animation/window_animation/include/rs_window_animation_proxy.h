@@ -22,7 +22,7 @@
 
 #include "rs_iwindow_animation_controller.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSWindowAnimationProxy : public IRemoteProxy<RSIWindowAnimationController> {
 public:
@@ -63,6 +63,6 @@ private:
     static inline BrokerDelegator<RSWindowAnimationProxy> delegator_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // WINDOW_ANIMATION_RS_WINDOW_ANIMATION_PROXY_H

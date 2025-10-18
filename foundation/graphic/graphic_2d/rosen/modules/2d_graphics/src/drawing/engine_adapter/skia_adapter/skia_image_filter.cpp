@@ -28,7 +28,7 @@
 #include "utils/data.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 static constexpr size_t numberOfCoefficients = 4;
@@ -209,4 +209,4 @@ void SkiaImageFilter::InitWithShader(std::shared_ptr<ShaderEffect> shader, const
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

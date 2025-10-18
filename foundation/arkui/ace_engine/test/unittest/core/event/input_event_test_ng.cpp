@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float WIDTH = 400.0f;
 constexpr float HEIGHT = 400.0f;
@@ -293,4 +293,4 @@ HWTEST_F(InputEventTestNg, InputEventTest009, TestSize.Level1)
     inputEventHub->axisEventActuator_->OnCollectAxisEvent(COORDINATE_OFFSET, getEventTargetImpl, Result);
     EXPECT_NE(inputEventHub, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -28,7 +28,7 @@
 #include "base/log/log.h"
 #include "base/utils/string_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 namespace {
@@ -748,4 +748,4 @@ std::vector<uint8_t> StageAssetProvider::GetAotBuffer(const std::string& fileNam
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

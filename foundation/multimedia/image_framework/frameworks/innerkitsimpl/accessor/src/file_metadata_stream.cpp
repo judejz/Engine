@@ -32,7 +32,7 @@
 #undef LOG_TAG
 #define LOG_TAG "FileMetadataStream"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 ssize_t FileWrapper::FWrite(const void* src, size_t size, ssize_t nmemb, FILE* file)
 {
@@ -508,4 +508,4 @@ ssize_t FileMetadataStream::GetSize()
     return fileSize;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

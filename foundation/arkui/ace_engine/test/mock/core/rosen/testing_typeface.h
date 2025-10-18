@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_TYPEFACE_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_TYPEFACE_H
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingTypeface {
 public:
     TestingTypeface() = default;
@@ -27,5 +27,5 @@ public:
         return std::make_shared<TestingTypeface>();
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_TYPEFACE_H

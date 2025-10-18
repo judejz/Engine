@@ -22,10 +22,10 @@
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/pattern/security_component/security_component_theme.h"
 
-using OHOS::Ace::NG::SecurityComponentModelNG;
-using OHOS::Ace::NG::SecurityComponentTheme;
+using Keels::Ace::NG::SecurityComponentModelNG;
+using Keels::Ace::NG::SecurityComponentTheme;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSSecButtonBase::SetIconSize(const JSCallbackInfo& info)
 {
     auto theme = GetTheme<SecurityComponentTheme>();
@@ -240,4 +240,4 @@ void JSSecButtonBase::SetTextIconSpace(const JSCallbackInfo& info)
         SecurityComponentModelNG::SetTextIconSpace(length);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

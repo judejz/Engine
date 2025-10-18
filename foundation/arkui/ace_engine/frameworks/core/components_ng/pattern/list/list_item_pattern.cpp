@@ -30,7 +30,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float SWIPER_TH = 0.25f;
 constexpr float NEW_SWIPER_TH = 0.5f;
@@ -1209,4 +1209,4 @@ void ListItemPattern::OnDetachFromMainTree()
     CHECK_NULL_VOID(listPattern);
     listPattern->SetSwiperItemEnd(AceType::WeakClaim(this));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

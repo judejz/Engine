@@ -18,7 +18,7 @@
 
 #include <cstddef>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class TextDirection {
     RTL,
@@ -130,6 +130,6 @@ struct Boundary {
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_EXPORT_ROSEN_TEXT_TYPOGRAPHY_TYPES_H

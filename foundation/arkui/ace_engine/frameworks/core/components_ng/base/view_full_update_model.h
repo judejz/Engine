@@ -25,7 +25,7 @@
 #include "base/memory/referenced.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct NodeInfo {
     std::string viewId;
@@ -50,5 +50,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_VIEW_FULL_UPDATE_MODEL_H

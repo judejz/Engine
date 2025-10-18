@@ -33,9 +33,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr int32_t HOURS_WEST = -8;
@@ -1693,4 +1693,4 @@ HWTEST_F(TextClockContentModifierAddTestNG, TextClockContentModifierAddTest036, 
     pattern->SetBuilderFunc(node);
     pattern->BuildContentModifierNode();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

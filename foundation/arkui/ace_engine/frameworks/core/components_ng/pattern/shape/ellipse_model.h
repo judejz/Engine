@@ -20,7 +20,7 @@
 #include <mutex>
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT EllipseModel {
 public:
     static EllipseModel* GetInstance();
@@ -32,5 +32,5 @@ private:
     static std::unique_ptr<EllipseModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_ELLIPSE_ELLIPSE_MODEL_H

@@ -19,7 +19,7 @@
 #include "frameworks/core/components_ng/svg/parse/svg_attributes_parser.h"
 #include "frameworks/core/components_ng/svg/parse/svg_graphic.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgLine : public SvgGraphic {
     DECLARE_ACE_TYPE(SvgLine, SvgGraphic);
@@ -41,6 +41,6 @@ private:
     SvgLineAttribute lineAttr_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_LINE_H

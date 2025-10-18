@@ -20,7 +20,7 @@
 #include "frameworks/bridge/common/dom/input/dom_textfield_util.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr uint32_t TEXTAREA_MAXLENGTH_VALUE_DEFAULT = std::numeric_limits<uint32_t>::max();
@@ -386,4 +386,4 @@ void DOMTextarea::UpdateDecoration()
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

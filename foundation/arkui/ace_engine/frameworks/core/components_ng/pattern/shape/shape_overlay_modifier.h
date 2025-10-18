@@ -22,7 +22,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/base/modifier.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class Pattern;
 
 class ShapeOverlayModifier : public OverlayModifier {
@@ -39,6 +39,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(ShapeOverlayModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

@@ -37,7 +37,7 @@
 #include "scene_adapter/intf_scene_adapter.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct CameraProperty {
     Render3D::Position position_;
@@ -69,7 +69,7 @@ public:
     void OnDirtyLayoutWrapperSwap(const Render3D::WindowChangeInfo& windowChangeInfo);
     std::shared_future<void> Deinit();
 
-    OHOS::Render3D::SurfaceType GetSurfaceType()
+    Keels::Render3D::SurfaceType GetSurfaceType()
     {
         return surfaceType_;
     }
@@ -109,5 +109,5 @@ private:
 #endif
     ACE_DISALLOW_COPY_AND_MOVE(ModelAdapterWrapper);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_ADAPTER_WRAPPER_H

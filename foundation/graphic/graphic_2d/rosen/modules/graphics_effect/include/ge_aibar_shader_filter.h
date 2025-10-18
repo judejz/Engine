@@ -21,7 +21,7 @@
 #include "effect/runtime_effect.h"
 #include "effect/runtime_shader_builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class GEAIBarShaderFilter : public GEShaderFilter {
@@ -47,6 +47,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GRAPHICS_EFFECT_GE_AIBAR_SHADER_FILTER_H

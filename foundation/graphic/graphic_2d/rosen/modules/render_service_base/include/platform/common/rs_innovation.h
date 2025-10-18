@@ -15,7 +15,7 @@
 
 #ifndef RENDER_SERVICE_BASE_COMMON_RS_INNOVATION_H
 #define RENDER_SERVICE_BASE_COMMON_RS_INNOVATION_H
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSInnovation {
 public:
@@ -43,6 +43,6 @@ private:
     static void ResetParallelCompositionFunc();
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_COMMON_RS_INNOVATION_H

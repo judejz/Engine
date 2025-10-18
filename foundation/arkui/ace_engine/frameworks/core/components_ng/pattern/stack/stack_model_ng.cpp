@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/stack/stack_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<StackModel> StackModel::instance_ = nullptr;
 std::mutex StackModel::mutex_;
@@ -45,9 +45,9 @@ StackModel* StackModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void StackModelNG::Create()
 {
@@ -91,4 +91,4 @@ Alignment StackModelNG::GetAlignment(FrameNode* frameNode)
     CHECK_NULL_RETURN(layoutProperty->GetPositionProperty(), Alignment::CENTER);
     return layoutProperty->GetPositionProperty()->GetAlignment().value_or(Alignment::CENTER);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -30,7 +30,7 @@
 #include "core/event/ace_event_handler.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct ButtonProperties {
     bool showButton = false;
@@ -526,6 +526,6 @@ private:
     RefPtr<NG::ChainedTransitionEffect> transitionEffects_ = nullptr;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_POPUP_PARAM_H

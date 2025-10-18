@@ -17,9 +17,9 @@
 #include <string>
 #include "image_data_statistics.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const uint32_t BUFFER = 1024 * 1024;
 static const std::string INPUT_STRING = "hello10,title";
@@ -55,4 +55,4 @@ HWTEST_F(ImageDataStatisticsTest, DataStatistics002, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImagePackerTest: StartPacking002 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

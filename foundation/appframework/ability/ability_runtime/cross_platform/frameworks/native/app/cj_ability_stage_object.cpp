@@ -43,7 +43,7 @@ void RegisterCJAbilityStageFuncs(void (*registerFunc)(CJAbilityStageFuncs* resul
     registerFunc(&g_cjAbilityStageFuncs);
 }
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::shared_ptr<CJAbilityStageObject> CJAbilityStageObject::LoadModule(const std::string& moduleName)
@@ -154,4 +154,4 @@ void CJAbilityStageObject::OnMemoryLevel(int32_t level) const
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

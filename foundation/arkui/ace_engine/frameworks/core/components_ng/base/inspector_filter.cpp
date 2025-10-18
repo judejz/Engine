@@ -19,7 +19,7 @@
 #include <map>
 #include <string>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const static std::map<std::string, FixedAttrBit> FIXED_ATTR_MAP = {
     { "id", FIXED_ATTR_ID },
@@ -117,4 +117,4 @@ bool InspectorFilter::FilterEmpty() const
     return !filterFixed && filterExt.empty();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr int INVALID_ID = -1;
 
 class WebResource : public virtual AceType {
@@ -67,6 +67,6 @@ protected:
     WeakPtr<PipelineBase> context_;
     ErrorCallback onError_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WEB_CORS_WEB_RESOURCE_H

@@ -20,7 +20,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 class DelayedSingletonDeclearTest {
     DECLARE_DELAYED_SINGLETON(DelayedSingletonDeclearTest);
@@ -164,4 +164,4 @@ HWTEST_F(UtilsSingletonTest, test_DelayedRefSingletonDeclearTest, TestSize.Level
     EXPECT_EQ(p1.GetObjAddr(), p2.GetObjAddr());
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

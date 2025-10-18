@@ -86,7 +86,7 @@
 #undef LOG_TAG
 #define LOG_TAG "ImageSource"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 using namespace ImagePlugin;
@@ -799,7 +799,7 @@ unique_ptr<PixelMap> ImageSource::CreatePixelMapExtended(uint32_t index, const D
     ParseHdrType();
 #ifdef IMAGE_QOS_ENABLE
     if (IsSupportSize(info.size) && getpid() != gettid()) {
-        OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
+        Keels::QOS::SetThreadQos(Keels::QOS::QosLevel::QOS_USER_INTERACTIVE);
     }
 #endif
     SetDecodeInfoOptions(index, opts, info, imageEvent);
@@ -963,13 +963,13 @@ void ImageSource::SetPixelMapColorSpace(ImagePlugin::DecodeContext& context, uni
     }
     // If the original image is a single-layer HDR, colorSpace needs to be obtained from the DecodeContext.
     if (context.hdrType > ImageHdrType::SDR || IsSingleHdrImage(sourceHdrType_)) {
-        pixelMap->InnerSetColorSpace(OHOS::ColorManager::ColorSpace(context.grColorSpaceName));
+        pixelMap->InnerSetColorSpace(Keels::ColorManager::ColorSpace(context.grColorSpaceName));
         IMAGE_LOGD("hdr set pixelmap colorspace is %{public}d-%{public}d", context.grColorSpaceName,
             pixelMap->InnerGetGrColorSpace().GetColorSpaceName());
         return;
     }
     if (isSupportICCProfile) {
-        OHOS::ColorManager::ColorSpace grColorSpace = decoder->getGrColorSpace();
+        Keels::ColorManager::ColorSpace grColorSpace = decoder->getGrColorSpace();
         pixelMap->InnerSetColorSpace(grColorSpace);
     }
 #endif
@@ -1225,7 +1225,7 @@ unique_ptr<PixelMap> ImageSource::CreatePixelMap(uint32_t index, const DecodeOpt
     // add graphic colorspace object to pixelMap.
     bool isSupportICCProfile = mainDecoder_->IsSupportICCProfile();
     if (isSupportICCProfile) {
-        OHOS::ColorManager::ColorSpace grColorSpace = mainDecoder_->getGrColorSpace();
+        Keels::ColorManager::ColorSpace grColorSpace = mainDecoder_->getGrColorSpace();
         pixelMap->InnerSetColorSpace(grColorSpace);
     }
 #endif
@@ -3472,7 +3472,7 @@ static uint32_t AllocSurfaceBuffer(DecodeContext& context, uint32_t format)
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return ERR_DMA_DATA_ABNORMAL;
     }
@@ -3557,7 +3557,7 @@ void ImageSource::SetDmaContextYuvInfo(DecodeContext& context)
     }
     OH_NativeBuffer_Planes* planes = nullptr;
     GSError retVal = surfaceBuffer->GetPlanesInfo(reinterpret_cast<void**>(&planes));
-    if (retVal != OHOS::GSERROR_OK || planes == nullptr) {
+    if (retVal != Keels::GSERROR_OK || planes == nullptr) {
         IMAGE_LOGE("SetDmaContextYuvInfo, GetPlanesInfo failed retVal:%{public}d", retVal);
         return;
     }
@@ -3822,7 +3822,7 @@ static uint32_t AllocHdrSurfaceBuffer(DecodeContext& context, ImageHdrType hdrTy
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         return ERR_DMA_DATA_ABNORMAL;
     }
     SetContext(context, sb, nativeBuffer, GRAPHIC_PIXEL_FMT_RGBA_1010102);
@@ -4019,7 +4019,7 @@ static uint32_t CopyContextIntoSurfaceBuffer(
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return ERR_DMA_DATA_ABNORMAL;
     }
@@ -4288,4 +4288,4 @@ DecodeContext ImageSource::DecodeImageDataToContextExtended(
     return context;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

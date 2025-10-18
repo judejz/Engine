@@ -21,11 +21,11 @@
 
 #include "core/animation/animator_info.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 enum class EventOperation;
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT AnimatorModel {
 public:
     static AnimatorModel* GetInstance();
@@ -40,6 +40,6 @@ private:
     static std::unique_ptr<AnimatorModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_ANIMATOR_ANIMATOR_MODEL_H

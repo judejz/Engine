@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/waterflow/layout/water_flow_layout_algorithm_base.h"
 #include "core/components_ng/property/calc_length.h"
 #include "core/components_ng/property/measure_utils.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<WaterFlowLayoutInfoBase> WaterFlowLayoutInfoBase::Create(WaterFlowLayoutMode mode)
 {
     switch (mode) {
@@ -64,4 +64,4 @@ void WaterFlowLayoutInfoBase::InitMargins(
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

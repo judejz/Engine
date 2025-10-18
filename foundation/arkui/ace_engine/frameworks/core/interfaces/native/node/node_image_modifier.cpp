@@ -29,7 +29,7 @@
 
 #include "effect/color_filter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int NUM_1 = 1;
 constexpr int NUM_2 = 2;
@@ -401,8 +401,8 @@ void SetDrawingColorFilter(ArkUINodeHandle node, void* colorFilter)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto filter = reinterpret_cast<OHOS::Rosen::Drawing::ColorFilter*>(colorFilter);
-    auto filterPtr = std::make_shared<OHOS::Rosen::Drawing::ColorFilter>(*filter);
+    auto filter = reinterpret_cast<Keels::Rosen::Drawing::ColorFilter*>(colorFilter);
+    auto filterPtr = std::make_shared<Keels::Rosen::Drawing::ColorFilter>(*filter);
     auto drawingColorFilter = DrawingColorFilter::CreateDrawingColorFilterFromNative(static_cast<void*>(&filterPtr));
     ImageModelNG::SetDrawingColorFilter(frameNode, drawingColorFilter);
 }
@@ -413,7 +413,7 @@ void* GetDrawingColorFilter(ArkUINodeHandle node)
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto drawingColorFilter = ImageModelNG::GetDrawingColorFilter(frameNode);
     CHECK_NULL_RETURN(drawingColorFilter, nullptr);
-    auto filterSptr = reinterpret_cast<std::shared_ptr<OHOS::Rosen::Drawing::ColorFilter>*>(
+    auto filterSptr = reinterpret_cast<std::shared_ptr<Keels::Rosen::Drawing::ColorFilter>*>(
         drawingColorFilter->GetDrawingColorFilterSptrAddr());
     CHECK_NULL_RETURN(filterSptr, nullptr);
     return (*filterSptr).get();
@@ -937,4 +937,4 @@ void ResetImageOnDownloadProgress(ArkUINodeHandle node)
     ImageModelNG::SetOnDownloadProgress(frameNode, nullptr);
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

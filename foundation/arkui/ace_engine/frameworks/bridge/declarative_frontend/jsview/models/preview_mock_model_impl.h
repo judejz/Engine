@@ -24,7 +24,7 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components_ng/pattern/preview_mock/preview_mock_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr Dimension DEFAULT_FONT_SIZE = 30.0_px;
 constexpr double DEFAULT_OFFSET = 25;
@@ -35,7 +35,7 @@ class ACE_EXPORT PreviewMockModelImpl : public PreviewMockModel {
 public:
     void Create(const std::string& content)
     {
-        RefPtr<OHOS::Ace::CustomPaintComponent> mockComponent = AceType::MakeRefPtr<OHOS::Ace::CustomPaintComponent>();
+        RefPtr<Keels::Ace::CustomPaintComponent> mockComponent = AceType::MakeRefPtr<Keels::Ace::CustomPaintComponent>();
         auto jsContext = Referenced::MakeRefPtr<JSRenderingContext>();
         jsContext->SetAnti(true);
         jsContext->SetCanvasPattern(mockComponent->GetTaskPool());
@@ -56,6 +56,6 @@ public:
         mountBox->SetHeight(DEFAULT_HEIGHT);
     }
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_PREVIEW_MOCK_MODEL_IMPL_H

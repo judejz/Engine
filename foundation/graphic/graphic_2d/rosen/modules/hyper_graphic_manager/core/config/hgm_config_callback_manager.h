@@ -23,7 +23,7 @@
 #include "ipc_callbacks/rs_ihgm_config_change_callback.h"
 #include "refbase.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class HgmConfigCallbackManager : public RefBase {
 public:
     static sptr<HgmConfigCallbackManager> GetInstance() noexcept;
@@ -50,5 +50,5 @@ private:
     std::unordered_map<pid_t, sptr<RSIHgmConfigChangeCallback>> refreshRateModeCallbacks_;
     std::unordered_map<pid_t, sptr<RSIHgmConfigChangeCallback>> refreshRateUpdateCallbacks_;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // HGM_CONFIG_CALLBACK_MANAGER_H

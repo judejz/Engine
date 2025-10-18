@@ -27,7 +27,7 @@
 #include <mutex>
 #endif
 
-namespace OHOS {
+namespace Keels {
 class IRemoteObject;
 class MessageParcel : public Parcel {
 public:
@@ -76,5 +76,5 @@ private:
     std::shared_ptr<char> rawData_;
     size_t rawDataSize_;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_IPC_MESSAGE_PARCEL_H

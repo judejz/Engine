@@ -25,7 +25,7 @@
 #include "common/graphic_common.h"
 
 #ifdef __cplusplus
-namespace OHOS {
+namespace Keels {
 #endif
 
 #define WINDOW_TYPE_LIST(macro)                                                                              \
@@ -134,7 +134,7 @@ struct WindowConfig {
     FuncSync sync;
 };
 #ifdef __cplusplus
-} // namespace OHOS
+} // namespace Keels
 #endif // __cplusplus
 
 #endif // INTERFACES_INNERKITS_WMCLIENT_WM_COMMON_H

@@ -23,8 +23,8 @@
 #include "core/components_ng/pattern/data_panel/data_panel_model_ng.h"
 #endif
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 #ifdef DATAPANEL_SUPPORTED
 namespace {
@@ -108,16 +108,16 @@ void FfiOHOSAceFrameworkDataPanelSetValueColors(VectorStringPtr vecContent)
 #ifdef DATAPANEL_SUPPORTED
     auto nativeLinearGradientVec = *reinterpret_cast<std::vector<NativeLinearGradient>*>(vecContent);
 
-    std::vector<OHOS::Ace::NG::Gradient> valueColors;
+    std::vector<Keels::Ace::NG::Gradient> valueColors;
 
     for (size_t i = 0; i < nativeLinearGradientVec.size(); i++) {
-        OHOS::Ace::NG::Gradient gradient;
-        OHOS::Ace::NG::GradientColor gradientColorStart;
+        Keels::Ace::NG::Gradient gradient;
+        Keels::Ace::NG::GradientColor gradientColorStart;
 
         gradientColorStart.SetLinearColor(LinearColor(nativeLinearGradientVec[i].firstColor));
         gradientColorStart.SetDimension(Dimension(0.0));
         gradient.AddColor(gradientColorStart);
-        OHOS::Ace::NG::GradientColor gradientColorEnd;
+        Keels::Ace::NG::GradientColor gradientColorEnd;
 
         gradientColorEnd.SetLinearColor(LinearColor(nativeLinearGradientVec[i].secondColor));
         gradientColorEnd.SetDimension(Dimension(1.0));
@@ -152,22 +152,22 @@ void FfiOHOSAceFrameworkDataPanelSetTrackShadow(NativeDataPanelShadow nativeData
 #ifdef DATAPANEL_SUPPORTED
     auto nativeLinearGradientVec = *reinterpret_cast<std::vector<NativeLinearGradient>*>(nativeDataPanelShadow.colors);
 
-    std::vector<OHOS::Ace::NG::Gradient> valueColors;
+    std::vector<Keels::Ace::NG::Gradient> valueColors;
     for (size_t i = 0; i < nativeLinearGradientVec.size(); i++) {
-        OHOS::Ace::NG::Gradient gradient;
-        OHOS::Ace::NG::GradientColor gradientColorStart;
+        Keels::Ace::NG::Gradient gradient;
+        Keels::Ace::NG::GradientColor gradientColorStart;
 
         gradientColorStart.SetLinearColor(LinearColor(nativeLinearGradientVec[i].firstColor));
         gradientColorStart.SetDimension(Dimension(0.0));
         gradient.AddColor(gradientColorStart);
-        OHOS::Ace::NG::GradientColor gradientColorEnd;
+        Keels::Ace::NG::GradientColor gradientColorEnd;
 
         gradientColorEnd.SetLinearColor(LinearColor(nativeLinearGradientVec[i].secondColor));
         gradientColorEnd.SetDimension(Dimension(1.0));
         gradient.AddColor(gradientColorEnd);
         valueColors.emplace_back(gradient);
     }
-    OHOS::Ace::NG::DataPanelShadow shadow;
+    Keels::Ace::NG::DataPanelShadow shadow;
     shadow.radius = nativeDataPanelShadow.radius;
     shadow.offsetX = nativeDataPanelShadow.offsetX;
     shadow.offsetY = nativeDataPanelShadow.offsetY;

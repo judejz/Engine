@@ -23,7 +23,7 @@
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 #include "frameworks/core/components_ng/pattern/flex/flex_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<FlexModel> FlexModel::instance_ = nullptr;
 std::mutex FlexModel::mutex_;
@@ -47,8 +47,8 @@ FlexModel* FlexModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 
 void JSFlex::SetFillParent()
 {
@@ -160,4 +160,4 @@ void JSFlex::JsSize(const JSCallbackInfo& info)
     SetHeight(sizeObj->GetProperty("height"));
 }
 
-}; // namespace OHOS::Ace::Framework
+}; // namespace Keels::Ace::Framework

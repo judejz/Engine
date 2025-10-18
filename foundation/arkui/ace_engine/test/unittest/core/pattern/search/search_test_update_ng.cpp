@@ -57,9 +57,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr float FULL_SCREEN_WIDTH = 720.0f;
@@ -868,4 +868,4 @@ HWTEST_F(SearchUpdateTestNg, testSelectedBackgroundColor024, TestSize.Level1)
     frameNode->MarkModifyDone();
     EXPECT_EQ(paintProperty->GetSelectedBackgroundColor(), Color::GRAY);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

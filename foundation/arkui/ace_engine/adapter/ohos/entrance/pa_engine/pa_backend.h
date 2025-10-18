@@ -33,7 +33,7 @@
 #include "core/common/backend.h"
 #include "frameworks/bridge/common/manifest/manifest_parser.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class PaBackend : public Backend {
     DECLARE_ACE_TYPE(PaBackend, Backend);
@@ -55,25 +55,25 @@ public:
 
     void SetAssetManager(const RefPtr<AssetManager>& assetManager) override;
 
-    void RunPa(const std::string& url, const OHOS::AAFwk::Want& want);
-    void OnCreate(const OHOS::AAFwk::Want& want);
+    void RunPa(const std::string& url, const Keels::AAFwk::Want& want);
+    void OnCreate(const Keels::AAFwk::Want& want);
     void OnDelete(const int64_t formId);
     void OnTriggerEvent(const int64_t formId, const std::string& message);
     void OnUpdate(const int64_t formId);
     void OnCastTemptoNormal(const int64_t formId);
     void OnVisibilityChanged(const std::map<int64_t, int32_t>& formEventsMap);
-    int32_t OnAcquireFormState(const OHOS::AAFwk::Want& want);
-    sptr<IRemoteObject> OnConnect(const OHOS::AAFwk::Want& want);
-    void OnDisConnect(const OHOS::AAFwk::Want& want);
+    int32_t OnAcquireFormState(const Keels::AAFwk::Want& want);
+    sptr<IRemoteObject> OnConnect(const Keels::AAFwk::Want& want);
+    void OnDisConnect(const Keels::AAFwk::Want& want);
 
-    int32_t Insert(const Uri& uri, const OHOS::NativeRdb::ValuesBucket& value);
-    std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> Query(const Uri& uri, const std::vector<std::string>& columns,
-        const OHOS::NativeRdb::DataAbilityPredicates& predicates);
-    int32_t Update(const Uri& uri, const OHOS::NativeRdb::ValuesBucket& value,
-        const OHOS::NativeRdb::DataAbilityPredicates& predicates);
-    int32_t Delete(const Uri& uri, const OHOS::NativeRdb::DataAbilityPredicates& predicates);
+    int32_t Insert(const Uri& uri, const Keels::NativeRdb::ValuesBucket& value);
+    std::shared_ptr<Keels::NativeRdb::AbsSharedResultSet> Query(const Uri& uri, const std::vector<std::string>& columns,
+        const Keels::NativeRdb::DataAbilityPredicates& predicates);
+    int32_t Update(const Uri& uri, const Keels::NativeRdb::ValuesBucket& value,
+        const Keels::NativeRdb::DataAbilityPredicates& predicates);
+    int32_t Delete(const Uri& uri, const Keels::NativeRdb::DataAbilityPredicates& predicates);
 
-    int32_t BatchInsert(const Uri& uri, const std::vector<OHOS::NativeRdb::ValuesBucket>& values);
+    int32_t BatchInsert(const Uri& uri, const std::vector<Keels::NativeRdb::ValuesBucket>& values);
     std::string GetType(const Uri& uri);
     std::vector<std::string> GetFileTypes(const Uri& uri, const std::string& mimeTypeFilter);
     int32_t OpenFile(const Uri& uri, const std::string& mode);
@@ -82,7 +82,7 @@ public:
     Uri DenormalizeUri(const Uri& uri);
     std::shared_ptr<AppExecFwk::PacMap> Call(
         const Uri& uri, const std::string& method, const std::string& arg, const AppExecFwk::PacMap& pacMap);
-    bool OnShare(int64_t formId, OHOS::AAFwk::WantParams& wantParams);
+    bool OnShare(int64_t formId, Keels::AAFwk::WantParams& wantParams);
 
     AppExecFwk::FormProviderData GetFormData() const
     {
@@ -94,11 +94,11 @@ public:
         }
     }
 
-    void OnCommand(const OHOS::AAFwk::Want& want, int startId);
+    void OnCommand(const Keels::AAFwk::Want& want, int startId);
 
 private:
     void ParseManifest();
-    void LoadPa(const std::string& url, const OHOS::AAFwk::Want& want);
+    void LoadPa(const std::string& url, const Keels::AAFwk::Want& want);
 
     BackendType type_ = BackendType::SERVICE;
     SrcLanguage language_ = SrcLanguage::ETS;
@@ -113,6 +113,6 @@ private:
     std::condition_variable condition_;
     bool isStagingPageExist_ = false;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_PA_ENGINE_PA_BACKEND_H

@@ -17,7 +17,7 @@
 #include "platform/common/rs_log.h"
 #include "rs_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 // class RSC_EXPORT SoloistId
@@ -99,8 +99,8 @@ void RSDisplaySoloist::Init()
             subVsyncHandler_ = std::make_shared<AppExecFwk::EventHandler>(
                 AppExecFwk::EventRunner::Create(std::to_string(instanceId_) + "_SubDisplaySoloist"));
         }
-        auto& rsClient = OHOS::Rosen::RSInterfaces::GetInstance();
-        frameRateLinker_ = OHOS::Rosen::RSFrameRateLinker::Create();
+        auto& rsClient = Keels::Rosen::RSInterfaces::GetInstance();
+        frameRateLinker_ = Keels::Rosen::RSFrameRateLinker::Create();
         while (!subReceiver_) {
             subReceiver_ = rsClient.CreateVSyncReceiver(
                 std::to_string(instanceId_) + "_SubDisplaySoloist", frameRateLinker_->GetId(), subVsyncHandler_);
@@ -371,8 +371,8 @@ bool RSDisplaySoloistManager::InitVsyncReceiver()
         vsyncHandler_ =
             std::make_shared<AppExecFwk::EventHandler>(AppExecFwk::EventRunner::Create("MainDisplaySoloist"));
     }
-    auto& rsClient = OHOS::Rosen::RSInterfaces::GetInstance();
-    frameRateLinker_ = OHOS::Rosen::RSFrameRateLinker::Create();
+    auto& rsClient = Keels::Rosen::RSInterfaces::GetInstance();
+    frameRateLinker_ = Keels::Rosen::RSFrameRateLinker::Create();
     while (!receiver_) {
         receiver_ = rsClient.CreateVSyncReceiver("MainDisplaySoloist", frameRateLinker_->GetId(), vsyncHandler_);
     }
@@ -653,4 +653,4 @@ void RSDisplaySoloistManager::OnVsyncTimeOut()
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

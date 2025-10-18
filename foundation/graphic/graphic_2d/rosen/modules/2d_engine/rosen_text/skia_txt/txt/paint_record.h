@@ -24,13 +24,13 @@
 #include "draw/pen.h"
 #include "symbol_engine/hm_symbol_txt.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 struct PaintRecord {
-    using RSBrush = OHOS::Rosen::Drawing::Brush;
-    using RSPen = OHOS::Rosen::Drawing::Pen;
-    using RSColor = OHOS::Rosen::Drawing::Color;
+    using RSBrush = Keels::Rosen::Drawing::Brush;
+    using RSPen = Keels::Rosen::Drawing::Pen;
+    using RSColor = Keels::Rosen::Drawing::Color;
 
     RSColor color;
     std::optional<RSBrush> brush;
@@ -70,6 +70,6 @@ struct PaintRecord {
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_PAINT_RECORD_H

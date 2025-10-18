@@ -81,7 +81,7 @@ static void SystemCallSetThreadName(const std::string& name)
 #endif
 }
 
-namespace OHOS {
+namespace Keels {
 
 namespace Rosen {
 namespace {
@@ -345,7 +345,7 @@ void RSRenderThread::RenderLoop()
 #endif
 
 #ifdef RES_CLINET_SCHED_ENABLE
-    auto ret = OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
+    auto ret = Keels::QOS::SetThreadQos(Keels::QOS::QosLevel::QOS_USER_INTERACTIVE);
     RS_LOGI("RSRenderThread: SetThreadQos retcode = %{public}d", ret);
 #endif
 
@@ -592,4 +592,4 @@ void RSRenderThread::PostPreTask()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

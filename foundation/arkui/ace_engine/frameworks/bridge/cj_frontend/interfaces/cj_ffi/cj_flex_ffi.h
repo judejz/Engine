@@ -49,11 +49,11 @@ CJ_EXPORT void FfiOHOSAceFrameworkFlexSetFlexSize(double width, int32_t widthUni
 CJ_EXPORT void FfiOHOSAceFrameworkFlexCreateByOptions(CJFlexOptions options);
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void FlexCreateFlexComponent(CJFlexParams params);
 void FlexCreateWrapComponent(CJFlexParams params);
 void FlexCreateFlexComponentByOptions(CJFlexOptions options);
 void FlexCreateWrapComponentByOptions(CJFlexOptions options);
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_FLEX_FFI_H

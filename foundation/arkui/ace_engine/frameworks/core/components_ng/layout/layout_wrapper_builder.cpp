@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<LayoutWrapper> LayoutWrapperBuilder::GetOrCreateWrapperByIndex(int32_t index)
 {
@@ -45,4 +45,4 @@ void LayoutWrapperBuilder::RemoveAllChildInRenderTree()
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

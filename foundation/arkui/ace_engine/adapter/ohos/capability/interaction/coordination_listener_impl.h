@@ -20,10 +20,10 @@
 
 #include "i_coordination_listener.h"
 
-using DragOutCallback = std::function<void(OHOS::Msdp::CoordinationMessage)>;
+using DragOutCallback = std::function<void(Keels::Msdp::CoordinationMessage)>;
 
-namespace OHOS::Ace {
-class CoordinationListenerImpl : public OHOS::Msdp::ICoordinationListener {
+namespace Keels::Ace {
+class CoordinationListenerImpl : public Keels::Msdp::ICoordinationListener {
 public:
     CoordinationListenerImpl() = default;
     explicit CoordinationListenerImpl(DragOutCallback callback) : callback_(callback) {}
@@ -38,5 +38,5 @@ public:
 private:
     DragOutCallback callback_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_INTERACTION_COORDINATION_LISTENER_IMPL_H

@@ -27,7 +27,7 @@
 
 #include "surface_buffer_impl.h"
 
-namespace OHOS {
+namespace Keels {
 class BufferClientProducer : public IRemoteProxy<IBufferProducer> {
 public:
     BufferClientProducer(const sptr<IRemoteObject>& impl);
@@ -120,6 +120,6 @@ private:
     sptr<IBufferProducerToken> token_;
     GraphicTransformType lastSetTransformType_ = GraphicTransformType::GRAPHIC_ROTATE_BUTT;
 };
-}; // namespace OHOS
+}; // namespace Keels
 
 #endif // FRAMEWORKS_SURFACE_INCLUDE_BUFFER_CLIENT_PRODUCER_H

@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/checkbox/checkbox_modifier.h"
 #include "core/components_ng/pattern/checkbox/checkbox_paint_property.h"
 #include "core/components_ng/render/node_paint_method.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float CHECKBOX_MARK_STROKEWIDTH_LIMIT_RATIO = 0.25f;
 class CheckBoxPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(CheckBoxPaintMethod, NodePaintMethod)
@@ -221,6 +221,6 @@ private:
 
     RefPtr<CheckBoxModifier> checkboxModifier_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_CHECKBOX_CHECKBOX_PAINT_METHOD_H

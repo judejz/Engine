@@ -32,7 +32,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float PICKER_MAXFONTSCALE = 1.75f;
 constexpr int32_t BUFFER_NODE_NUMBER = 2;
@@ -729,4 +729,4 @@ const Dimension TimePickerModelNG::ConvertFontScaleValue(const Dimension& fontSi
     return fontSizeValue;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

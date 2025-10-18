@@ -24,9 +24,9 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components_ng/render/image_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 TextFieldOverlayModifier::TextFieldOverlayModifier(
-    const WeakPtr<OHOS::Ace::NG::Pattern>& pattern, WeakPtr<ScrollEdgeEffect>&& edgeEffect)
+    const WeakPtr<Keels::Ace::NG::Pattern>& pattern, WeakPtr<ScrollEdgeEffect>&& edgeEffect)
     : pattern_(pattern), edgeEffect_(edgeEffect)
 {
     auto textFieldPattern = DynamicCast<TextFieldPattern>(pattern_.Upgrade());
@@ -437,4 +437,4 @@ void TextFieldOverlayModifier::SetPreviewTextStyle(PreviewTextStyle style)
 {
     previewTextStyle_ = style;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

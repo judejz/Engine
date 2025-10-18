@@ -74,7 +74,7 @@ struct CJAbilityFuncs {
     void (*cjAbilityInit)(int64_t id, void* ability);
     bool (*cjAbilityOnBackPress)(int64_t id);
     void (*cjAbilityOnSceneWillDestroy)(int64_t id, WindowStagePtr cjWindowStage);
-    void (*cjAbilityOnConfigurationUpdate)(int64_t id, OHOS::AbilityRuntime::Platform::CConfiguration configuration);
+    void (*cjAbilityOnConfigurationUpdate)(int64_t id, Keels::AbilityRuntime::Platform::CConfiguration configuration);
     void (*cjAbilityOnMemoryLevel)(int64_t id, int32_t level);
     bool (*cjAbilityOnPrepareTerminate)(int64_t id);
     CJNumberParmas (*cjAbilityOnSaveState)(int64_t id_, int32_t reason, const char* params);
@@ -87,7 +87,7 @@ struct CJAbilityFuncs {
 CJ_EXPORT void RegisterCJAbilityFuncs(void (*registerFunc)(CJAbilityFuncs*));
 }
 
-namespace OHOS {
+namespace Keels {
 
 namespace Rosen {
 class CJWindowStageImpl;
@@ -103,8 +103,8 @@ public:
     ~CJAbilityObject();
     void OnCreate(const AAFwk::Want& want, const LaunchParam& launchParam) const;
     // void OnDestroy() const;
-    // void OnSceneCreated(OHOS::Rosen::CJWindowStageImpl* cjWindowStage) const;
-    void OnWindowStageCreated(OHOS::Rosen::CJWindowStageImpl* cjWindowStage) const;
+    // void OnSceneCreated(Keels::Rosen::CJWindowStageImpl* cjWindowStage) const;
+    void OnWindowStageCreated(Keels::Rosen::CJWindowStageImpl* cjWindowStage) const;
     // void OnSceneDestroyed() const;
     void OnForeground(const AAFwk::Want& want) const;
     // void OnBackground() const;
@@ -119,6 +119,6 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_ABILITY_CJ_ABILITY_OBJECT_H

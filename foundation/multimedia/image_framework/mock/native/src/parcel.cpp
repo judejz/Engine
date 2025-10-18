@@ -15,7 +15,7 @@
 
 #include "parcel.h"
 
-namespace OHOS {
+namespace Keels {
 Parcelable::Parcelable() : Parcelable(false) {}
 
 Parcelable::Parcelable(bool asRemote) {}
@@ -52,4 +52,4 @@ const uint8_t* Parcel::ReadBuffer(size_t length)
     (void)length;
     return nullptr;
 }
-} // namespace OHOS
+} // namespace Keels

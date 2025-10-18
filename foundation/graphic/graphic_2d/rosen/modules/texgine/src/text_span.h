@@ -26,7 +26,7 @@
 #include "texgine/typography_style.h"
 #include "symbol_animation_config.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TextSpan : public std::enable_shared_from_this<TextSpan> {
@@ -79,7 +79,7 @@ public:
 
     uint64_t symbolId_ = 0; // 0: text_span, > 0: symbol
 
-    void SetAnimation(const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
+    void SetAnimation(const std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)>&
             animationFunc)
     {
         if (animationFunc) {
@@ -93,7 +93,7 @@ public:
     }
 
 private:
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
+    std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
         nullptr;
 
     friend class TextBreaker;
@@ -109,6 +109,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_TEXT_SPAN_H

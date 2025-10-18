@@ -22,7 +22,7 @@
 
 #include "module_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace {
 const std::string AVAILABLELEVEL_NORMAL = "normal";
@@ -177,5 +177,5 @@ struct ApplicationInfo {
     std::string appDetailAbilityLibraryPath;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_INTERFACES_INNERKITS_APPEXECFWK_BASE_INCLUDE_APPLICATION_INFO_H

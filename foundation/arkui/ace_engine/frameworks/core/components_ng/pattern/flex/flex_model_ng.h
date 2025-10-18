@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/flex/flex_model.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT FlexModelNG : public FlexModel {
 public:
@@ -68,5 +68,5 @@ public:
     static void SetCrossSpace(FrameNode* frameNode, const std::optional<Dimension>& space);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FLEX_FLEX_MODEL_NG_H

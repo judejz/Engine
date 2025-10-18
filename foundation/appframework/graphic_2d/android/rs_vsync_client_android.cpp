@@ -22,7 +22,7 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::unique_ptr<RSVsyncClient> RSVsyncClient::Create()
 {
@@ -104,4 +104,4 @@ void RSVsyncClientAndroid::VsyncThreadMain()
 #endif
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

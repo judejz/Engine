@@ -30,7 +30,7 @@
 #include "core/pipeline/base/constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Color ITEM_FILL_COLOR = Color::TRANSPARENT;
 constexpr int32_t DEFAULT_CHECKBOX_ANIMATION_DURATION = 100;
@@ -879,4 +879,4 @@ RefPtr<GroupManager> CheckBoxPattern::GetGroupManager()
     groupManager_ = GroupManager::GetGroupManager();
     return groupManager_.Upgrade();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

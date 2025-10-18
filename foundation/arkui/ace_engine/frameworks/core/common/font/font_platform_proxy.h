@@ -21,7 +21,7 @@
 #include "base/utils/singleton.h"
 #include "core/common/font/font_platform_interface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class FontPlatformProxy : public Singleton<FontPlatformProxy>, public FontPlatformInterface {
     DECLARE_SINGLETON(FontPlatformProxy);
@@ -34,5 +34,5 @@ private:
     std::unique_ptr<FontPlatformInterface> delegate_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_FONT_FONT_PLATFORM_PROXY_H

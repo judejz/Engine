@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/swiper/swiper_paint_property.h"
 #include "core/components_ng/property/measure_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension SWIPER_MARGIN = 16.0_vp;
 constexpr Dimension SWIPER_GUTTER = 16.0_vp;
@@ -199,5 +199,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(DestructSetter);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SWIPER_SWIPER_UTILS_H

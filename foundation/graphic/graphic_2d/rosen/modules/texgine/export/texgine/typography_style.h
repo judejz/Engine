@@ -25,7 +25,7 @@
 #include "texgine/text_style.h"
 #include "texgine/typography_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 /*
@@ -81,6 +81,6 @@ struct TypographyStyle {
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_EXPORT_TEXGINE_TYPOGRAPHY_STYLE_H

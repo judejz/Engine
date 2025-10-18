@@ -24,7 +24,7 @@
 #include "base/utils/macros.h"
 #include "bridge_receiver.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class ACE_EXPORT BridgeManager final {
 public:
     BridgeManager() = default;
@@ -70,5 +70,5 @@ private:
 
     static std::shared_ptr<BridgeReceiver> FindReceiver(int32_t instanceId, const std::string& bridgeName);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_CAPABILITY_BRIDGE_MANAGER_H

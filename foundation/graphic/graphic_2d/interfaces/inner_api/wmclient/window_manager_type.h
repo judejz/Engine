@@ -26,7 +26,7 @@
 #include "common/graphic_common.h"
 
 #ifdef __cplusplus
-namespace OHOS {
+namespace Keels {
 #endif
 
 enum SubwindowType {
@@ -109,7 +109,7 @@ struct WMDisplayInfo {
 using WindowModeChangeFunc = std::function<void(WindowMode mode)>;
 using BeforeFrameSubmitFunc = std::function<void()>;
 using SplitStatusChangeFunc = std::function<void(SplitStatus status)>;
-} // namespace OHOS
+} // namespace Keels
 #endif
 
 #endif // INTERFACES_INNERKITS_WMCLIENT_WINDOW_MANAGER_TYPE_H

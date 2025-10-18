@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/grid/irregular/grid_irregular_layout_algorithm.h"
 #include "core/components_ng/pattern/grid/irregular/grid_layout_range_solver.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class GridIrregularLayoutTest : public GridTestNg {};
 
 /**
@@ -1958,4 +1958,4 @@ HWTEST_F(GridIrregularLayoutTest, Stretch002, TestSize.Level1)
     auto childRect4 = pattern_->GetItemRect(4);
     EXPECT_EQ(childRect4.Height(), 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -28,7 +28,7 @@
 #include "rs_render_service_connection_proxy.h"
 #include "rs_render_service_proxy.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::once_flag RSRenderServiceConnectHub::flag_;
 sptr<RSRenderServiceConnectHub> RSRenderServiceConnectHub::instance_ = nullptr;
@@ -178,4 +178,4 @@ void RSRenderServiceConnectHub::RenderServiceDeathRecipient::OnRemoteDied(const 
     rsConnHub->ConnectDied();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

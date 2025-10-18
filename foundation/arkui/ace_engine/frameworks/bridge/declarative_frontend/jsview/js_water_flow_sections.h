@@ -20,7 +20,7 @@
 #include "bridge/declarative_frontend/engine/js_types.h"
 #include "core/components_ng/pattern/waterflow/water_flow_sections.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSWaterFlowSections : public Referenced {
 public:
     JSWaterFlowSections() = default;
@@ -31,6 +31,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(JSWaterFlowSections);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_WATER_FLOW_SECTIONS_H

@@ -18,7 +18,7 @@
 #include "platform/common/rs_log.h"
 #include "platform/ohos/overdraw/rs_canvas_listener.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSListenedCanvas::RSListenedCanvas(Drawing::Canvas& canvas) : RSPaintFilterCanvas(&canvas) {}
 
@@ -244,4 +244,4 @@ CoreCanvas& RSListenedCanvas::DetachBrush()
     return *this;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/swiper/swiper_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class CalendarDialogPattern : public LinearLayoutPattern {
     DECLARE_ACE_TYPE(CalendarDialogPattern, LinearLayoutPattern);
 
@@ -192,6 +192,6 @@ private:
     CalendarSettingData currentSettingData_;
     std::optional<int32_t> surfaceChangedCallbackId_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CALENDAR_PICKER_CALENDAR_DIALOG_PATTERN_H

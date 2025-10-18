@@ -15,7 +15,7 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_cached_image.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 static bool IsASTCResource(const JSRef<JSVal>& jsValue)
 {
@@ -62,4 +62,4 @@ void JSCachedImage::JSBindMediaCachedImage(BindingTarget globalObj)
     JSClass<JSCachedImage>::InheritAndBind<JSImage>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

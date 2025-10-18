@@ -19,7 +19,7 @@
 #include <refbase.h>
 #include "wm_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /**
  * @class IWindowLifeCycle
@@ -110,5 +110,5 @@ public:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ROSEN_WINDOW_INTERFACE_H

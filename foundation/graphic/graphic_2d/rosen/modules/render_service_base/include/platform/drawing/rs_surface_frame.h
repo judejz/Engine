@@ -22,7 +22,7 @@
 #include "draw/canvas.h"
 #include "draw/surface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderContext;
 class RSSurfaceFrame {
@@ -44,6 +44,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_DRAWING_RS_SURFACE_FRAME_H

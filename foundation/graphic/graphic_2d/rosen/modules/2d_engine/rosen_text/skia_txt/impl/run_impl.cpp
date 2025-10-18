@@ -17,7 +17,7 @@
 #include "drawing_painter_impl.h"
 #include "text/font.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 namespace skt = skia::textlayout;
@@ -77,4 +77,4 @@ void RunImpl::Paint(Drawing::Canvas* canvas, double x, double y)
 
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

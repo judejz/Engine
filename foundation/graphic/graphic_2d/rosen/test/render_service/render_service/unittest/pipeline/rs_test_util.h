@@ -21,7 +21,7 @@
 #include "pipeline/rs_base_render_util.h"
 #include "pipeline/rs_render_service_listener.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSTestUtil {
@@ -48,5 +48,5 @@ private:
     static NodeId id;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RS_TEST_UTIL_H

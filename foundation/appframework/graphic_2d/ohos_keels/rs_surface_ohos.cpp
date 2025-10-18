@@ -26,7 +26,7 @@
 #include "rs_surface_frame_android.h"
 #include "render_context/render_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSSurfaceOhos::RSSurfaceOhos(ANativeWindow* data) : nativeWindow_(data)
 {
@@ -287,4 +287,4 @@ void OhosSurfaceTexture::DrawTextureImage(RSPaintFilterCanvas& canvas, bool free
 #endif
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

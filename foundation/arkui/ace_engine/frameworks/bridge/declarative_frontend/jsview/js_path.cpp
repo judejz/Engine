@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/shape/path_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<PathModel> PathModel::instance_ = nullptr;
 std::mutex PathModel::mutex_;
@@ -46,9 +46,9 @@ PathModel* PathModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSPath::Create(const JSCallbackInfo& info)
 {
@@ -124,4 +124,4 @@ void JSPath::JSBind(BindingTarget globalObj)
         globalObj, JSPath::ConstructorCallback, JSPath::DestructorCallback);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

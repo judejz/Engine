@@ -18,7 +18,7 @@
 
 #include "draw/canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 class Run {
@@ -34,6 +34,6 @@ public:
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_RUN_H

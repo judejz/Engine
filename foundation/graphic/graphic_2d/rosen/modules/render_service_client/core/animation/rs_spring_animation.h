@@ -22,7 +22,7 @@
 #include "animation/rs_property_animation.h"
 #include "animation/rs_animation_timing_curve.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderSpringAnimation;
 
@@ -65,6 +65,6 @@ private:
     std::shared_ptr<RSPropertyBase> initialVelocity_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_SPRING_ANIMATION_H

@@ -19,7 +19,7 @@
 #include "core/components_ng/svg/parse/svg_attributes_parser.h"
 #include "core/components_ng/svg/parse/svg_graphic.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgUse : public SvgGraphic {
     DECLARE_ACE_TYPE(SvgUse, SvgGraphic);
@@ -49,6 +49,6 @@ private:
     SvgAttributes useAttr_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_USE_H

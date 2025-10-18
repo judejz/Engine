@@ -20,7 +20,7 @@
 
 #include <include/core/SkSurface.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceFrameAndroid : public RSSurfaceFrame {
 public:
@@ -56,6 +56,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_SRC_PLATFORM_ANDROID_RS_SURFACE_FRAME_ANDROID_H

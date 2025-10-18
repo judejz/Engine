@@ -22,12 +22,12 @@
 #include "core/components_ng/pattern/plugin/plugin_event_hub.h"
 #include "core/components_ng/pattern/plugin/plugin_layout_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PluginSubContainer;
 class PluginManagerDelegate;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PluginPattern : public Pattern {
     DECLARE_ACE_TYPE(PluginPattern, Pattern);
 
@@ -94,5 +94,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(PluginPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PLUGIN_PLUGIN_PATTERN_H

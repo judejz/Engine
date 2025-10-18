@@ -21,7 +21,7 @@
 #include "rosen_text/font_collection.h"
 
 #ifdef USE_GRAPHIC_TEXT_GINE
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #endif
 namespace TextEngine {
@@ -32,13 +32,13 @@ class SystemFontProvider;
 } // namespace TextEngine
 #ifdef USE_GRAPHIC_TEXT_GINE
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTextEngine {
-class FontCollection : public ::OHOS::Rosen::FontCollection {
+class FontCollection : public ::Keels::Rosen::FontCollection {
 public:
     FontCollection();
     std::shared_ptr<TextEngine::FontProviders> Get();
@@ -58,6 +58,6 @@ private:
 };
 } // namespace AdapterTextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_ADAPTER_TEXGINE_FONT_COLLECTION_H

@@ -18,7 +18,7 @@
 
 #include "frameworks/core/components_ng/svg/parse/svg_quote.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgClipPath : public SvgQuote {
     DECLARE_ACE_TYPE(SvgClipPath, SvgQuote);
@@ -29,6 +29,6 @@ public:
     static RefPtr<SvgNode> Create();
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_CLIP_PATH_H

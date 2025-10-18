@@ -22,7 +22,7 @@
 #include "texgine/utils/memory_object.h"
 #include "texgine_font_manager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class VariantFontStyleSet;
@@ -56,6 +56,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_EXPORT_TEXGINE_IFONT_PROVIDER_H

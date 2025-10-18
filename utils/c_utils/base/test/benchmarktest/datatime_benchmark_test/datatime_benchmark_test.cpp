@@ -21,7 +21,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 class BenchmarkDateTimeTest : public benchmark::Fixture {
@@ -208,6 +208,6 @@ BENCHMARK_F(BenchmarkDateTimeTest, testGetMicroTickCount001)(benchmark::State& s
     BENCHMARK_LOGD("DateTimeTest testGetMicroTickCount001 end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

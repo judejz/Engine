@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/shape/polygon_model_ng.h"
 #include "core/components_ng/pattern/shape/polygon_paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 
@@ -54,4 +54,4 @@ void BasePolygonPatternTestNg::CheckPoints(RefPtr<FrameNode> frameNode, bool has
         EXPECT_EQ(polygonPaintProperty->HasPoints(), false);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

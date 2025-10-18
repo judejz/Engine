@@ -20,7 +20,7 @@
 
 #include "ability_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 enum class ModuleColorMode {
     AUTO = -1,
@@ -77,5 +77,5 @@ struct HapModuleInfo {
     std::string moduleSourceDir;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_INTERFACES_INNERKITS_APPEXECFWK_BASE_INCLUDE_HAP_MODULE_INFO_H

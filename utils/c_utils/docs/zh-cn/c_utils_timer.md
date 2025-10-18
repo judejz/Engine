@@ -10,7 +10,7 @@
 `#include <timer.h>`
 
 ## 涉及功能
-### OHOS::Utils::Timer
+### Keels::Utils::Timer
 #### 接口说明
 |                | Name           |
 | -------------- | -------------- |

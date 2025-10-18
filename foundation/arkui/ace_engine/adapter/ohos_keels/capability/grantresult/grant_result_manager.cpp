@@ -15,7 +15,7 @@
 
 #include "adapter/ohos_keels/capability/grantresult/grant_result_manager.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 GrantResult GrantResultManager::grantResult_ = nullptr;
 void GrantResultManager::JSRegisterGrantResult(GrantResult callback)
 {
@@ -30,4 +30,4 @@ void GrantResultManager::OnRequestPremissionCallback(
         grantResult_ = nullptr;
     }
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

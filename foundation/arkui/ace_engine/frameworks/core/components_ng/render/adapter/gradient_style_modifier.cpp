@@ -26,7 +26,7 @@
 #include "core/components_ng/render/adapter/rosen/drawing_decoration_painter.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double MAX_COLOR_STOP = 100.0;
 } // namespace
@@ -321,4 +321,4 @@ bool ColorStopAnimatableArithmetic::IsEqual(const ColorStopAnimatableArithmetic&
     }
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

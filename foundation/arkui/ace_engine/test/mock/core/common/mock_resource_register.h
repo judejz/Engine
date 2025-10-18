@@ -18,7 +18,7 @@
 
 #include "core/common/platform_res_register.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockResourceRegister final : public PlatformResRegister {
 public:
     MockResourceRegister() = default;
@@ -39,5 +39,5 @@ public:
         return false;
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_TEST_MOCK_MOCK_RESOURCE_REGISTER_H

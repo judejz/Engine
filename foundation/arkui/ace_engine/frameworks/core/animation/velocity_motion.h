@@ -17,7 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_VELOCITY_MOTION_H
 #include "core/animation/motion.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using MotionCompleteCallback = std::function<bool(float)>;
 constexpr float OFFSET_UNIT_CONVERT = 1000.0f;
 
@@ -103,5 +103,5 @@ private:
     // Record the last time given by the move function
     float lastOffsetTime_ = 0.0f;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_VELOCITY_MOTION_H

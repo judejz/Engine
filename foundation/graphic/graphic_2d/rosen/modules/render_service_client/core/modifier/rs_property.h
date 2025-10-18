@@ -58,7 +58,7 @@
 #define gettid []() -> int32_t { return static_cast<int32_t>(syscall(SYS_gettid)); }
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // used to determine when the spring animation ends visually
 enum class ThresholdType {
@@ -762,6 +762,6 @@ RSC_EXPORT RSRenderPropertyType RSAnimatableProperty<Vector4<Color>>::GetPropert
 template<>
 RSC_EXPORT RSRenderPropertyType RSAnimatableProperty<RRect>::GetPropertyType() const;
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_MODIFIER_RS_PROPERTY_H

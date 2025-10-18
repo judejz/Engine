@@ -31,7 +31,7 @@
 #include <hilog/log.h>
 #include <log_utils.h>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 
@@ -153,4 +153,4 @@ LogKmsg::~LogKmsg()
     close(kmsgCtl);
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

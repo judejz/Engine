@@ -43,7 +43,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 const double MAX_WIDTH = 2.0;
@@ -232,9 +232,9 @@ HWTEST_F(CanvasCustomPaintMethodTestNg, CanvasCustomPaintMethodTest005, TestSize
 
     gradient.GetConicGradient().startAngle = animatableDimension;
     EXPECT_EQ(gradient.GetConicGradient().startAngle.has_value(), true);
-    OHOS::Ace::GradientColor gradientColor1(Color::BLACK);
-    OHOS::Ace::GradientColor gradientColor2(Color::RED);
-    OHOS::Ace::GradientColor gradientColor3(Color::BLUE);
+    Keels::Ace::GradientColor gradientColor1(Color::BLACK);
+    Keels::Ace::GradientColor gradientColor2(Color::RED);
+    Keels::Ace::GradientColor gradientColor3(Color::BLUE);
     gradient.AddColor(gradientColor1);
     gradient.AddColor(gradientColor2);
     gradient.AddColor(gradientColor3);
@@ -659,7 +659,7 @@ HWTEST_F(CanvasCustomPaintMethodTestNg, CanvasCustomPaintMethodTest019, TestSize
      * @tc.expected: return value are as expected.
      */
     paintMethod->rsCanvas_ = std::make_shared<RSCanvas>();
-    paintMethod->state_.fillState.paintStyle_ = OHOS::Ace::PaintStyle::Color;
+    paintMethod->state_.fillState.paintStyle_ = Keels::Ace::PaintStyle::Color;
     paintMethod->state_.globalState.SetType(CompositeOperation::SOURCE_OVER);
     paintMethod->state_.shadow.SetOffset(offset);
     EXPECT_CALL(brush, SetColor(_)).WillRepeatedly(Return());
@@ -671,7 +671,7 @@ HWTEST_F(CanvasCustomPaintMethodTestNg, CanvasCustomPaintMethodTest019, TestSize
     EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
     paintMethod->Fill();
 
-    paintMethod->state_.fillState.paintStyle_ = OHOS::Ace::PaintStyle::Gradient;
+    paintMethod->state_.fillState.paintStyle_ = Keels::Ace::PaintStyle::Gradient;
     paintMethod->state_.globalState.SetType(CompositeOperation::SOURCE_ATOP);
     EXPECT_CALL(brush, SetAlphaF(_)).WillRepeatedly(Return());
     EXPECT_CALL(canvas, SaveLayer(_)).WillRepeatedly(Return());
@@ -703,7 +703,7 @@ HWTEST_F(CanvasCustomPaintMethodTestNg, CanvasCustomPaintMethodTest020, TestSize
      * @tc.expected: return value are as expected.
      */
     paintMethod->rsCanvas_ = std::make_shared<RSCanvas>();
-    paintMethod->state_.fillState.paintStyle_ = OHOS::Ace::PaintStyle::Color;
+    paintMethod->state_.fillState.paintStyle_ = Keels::Ace::PaintStyle::Color;
     paintMethod->state_.globalState.SetAlpha(1.0);
     EXPECT_TRUE(paintMethod->state_.globalState.HasGlobalAlpha());
     paintMethod->state_.globalState.SetType(CompositeOperation::SOURCE_OVER);
@@ -715,7 +715,7 @@ HWTEST_F(CanvasCustomPaintMethodTestNg, CanvasCustomPaintMethodTest020, TestSize
     EXPECT_CALL(canvas, DetachBrush()).WillRepeatedly(ReturnRef(canvas));
     paintMethod->Path2DFill();
 
-    paintMethod->state_.fillState.paintStyle_ = OHOS::Ace::PaintStyle::Gradient;
+    paintMethod->state_.fillState.paintStyle_ = Keels::Ace::PaintStyle::Gradient;
     paintMethod->state_.globalState.SetType(CompositeOperation::SOURCE_ATOP);
     EXPECT_CALL(brush, SetAlphaF(_)).WillRepeatedly(Return());
     EXPECT_CALL(canvas, SaveLayer(_)).WillRepeatedly(Return());
@@ -747,7 +747,7 @@ HWTEST_F(CanvasCustomPaintMethodTestNg, CanvasCustomPaintMethodTest021, TestSize
      * @tc.expected: return value are as expected.
      */
     paintMethod->rsCanvas_ = std::make_shared<RSCanvas>();
-    paintMethod->state_.fillState.paintStyle_ = OHOS::Ace::PaintStyle::Color;
+    paintMethod->state_.fillState.paintStyle_ = Keels::Ace::PaintStyle::Color;
     paintMethod->state_.globalState.SetType(CompositeOperation::SOURCE_OVER);
     paintMethod->state_.shadow.SetOffset(offset);
     EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
@@ -1381,4 +1381,4 @@ HWTEST_F(CanvasCustomPaintMethodTestNg, CanvasCustomPaintMethodTest038, TestSize
     paintMethod->SetPaintImage(&pen, &brush);
     EXPECT_FALSE(paintMethod->CheckNumberAndPercentage(filter.filterParam_, true, percentNum));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

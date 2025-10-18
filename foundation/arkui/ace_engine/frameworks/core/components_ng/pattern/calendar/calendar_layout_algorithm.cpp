@@ -25,7 +25,7 @@
 #include "core/pipeline/base/constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t CALENDAR_MIN_WIDTH = 350;
 constexpr int32_t CALENDAR_MIN_HEIGHT = 230;
@@ -70,4 +70,4 @@ std::optional<SizeF> CalendarLayoutAlgorithm::MeasureContent(
     maxHeight_ = constrainSize.Height();
     return maxSize;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -25,7 +25,7 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/core/components/declaration/button/button_declaration.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMButton final : public DOMNode {
     DECLARE_ACE_TYPE(DOMButton, DOMNode);
@@ -99,6 +99,6 @@ private:
     bool disabledColorEffected_ = false;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_BUTTON_H

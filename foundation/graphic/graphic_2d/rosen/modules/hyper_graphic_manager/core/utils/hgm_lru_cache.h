@@ -19,7 +19,7 @@
 #include <list>
 #include <unordered_map>
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 template<typename ValueType>
 class HgmLRUCache {
 public:
@@ -80,5 +80,5 @@ private:
     typename std::list<Value> valueCache_;
     std::unordered_map<Value, typename std::list<Value>::iterator> searchHelper_;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // HGM_LRU_CACHE_H

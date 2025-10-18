@@ -24,7 +24,7 @@
 #include "core/components_ng/gestures/gesture_info.h"
 #include "core/components_ng/gestures/recognizers/pan_recognizer.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class GestureEventHub;
 class PanRecognizer;
@@ -125,6 +125,6 @@ private:
     float distance_ = 0.0;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_PAN_EVENT_H

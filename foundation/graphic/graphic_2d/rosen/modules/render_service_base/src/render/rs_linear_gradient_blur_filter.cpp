@@ -18,7 +18,7 @@
 #include "common/rs_optional_trace.h"
 #include "draw/surface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr static float FLOAT_ZERO_THRESHOLD = 0.001f;
@@ -63,7 +63,7 @@ void RSLinearGradientBlurFilter::DrawImageRect(Drawing::Canvas& canvas, const st
         return;
     }
 
-    if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
+    if (Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::DDGR) {
         DrawImageRectByDDGRGpuApiType(canvas, directionBias, clipIPadding, image, para);
         return;
     }
@@ -480,4 +480,4 @@ std::string RSLinearGradientBlurFilter::GetDetailedDescription()
     return "RSLinearGradientBlurFilterBlur, radius: " + std::to_string(linearGradientBlurPara_->blurRadius_);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 
 #include "typography_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::unique_ptr<TypographyBuilder> TypographyBuilder::Create(
@@ -116,4 +116,4 @@ std::shared_ptr<Typography> TypographyBuilderImpl::Build()
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

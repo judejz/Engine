@@ -23,7 +23,7 @@
 #include "base/utils/utils.h"
 #include "core/common/resource/resource_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr uint32_t COLOR_ALPHA_OFFSET = 24;
@@ -604,4 +604,4 @@ void Color::UpdateColorByResourceId()
 #endif
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

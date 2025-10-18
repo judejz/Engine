@@ -24,7 +24,7 @@
 
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 const uint8_t MAX_OPS = 100;
 const uint8_t MAX_STRING_LENGTH = 255;
 const int MAX_TIME_MS = 100;
@@ -87,12 +87,12 @@ void TimerTestFunc(const uint8_t* data, size_t size, FuzzedDataProvider* dataPro
     FUZZ_LOGI("TimerTestFunc end");
 }
 
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     FuzzedDataProvider dataProvider(data, size);
-    OHOS::TimerTestFunc(data, size, &dataProvider);
+    Keels::TimerTestFunc(data, size, &dataProvider);
     return 0;
 }

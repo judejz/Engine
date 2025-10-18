@@ -22,7 +22,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/toast/toast_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT ToastView {
 public:
@@ -33,6 +33,6 @@ private:
         bool isRightToLeft, const std::optional<Color>& textColor);
     static void UpdateToastContext(const RefPtr<FrameNode>& toastContext);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TOAST_TOAST_VIEW_H

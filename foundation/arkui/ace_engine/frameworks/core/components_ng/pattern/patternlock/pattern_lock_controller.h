@@ -20,7 +20,7 @@
 #include "frameworks/base/memory/referenced.h"
 #include "napi/native_api.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PatternLockController {
 public:
     PatternLockController() = default;
@@ -31,5 +31,5 @@ public:
 private:
     RefPtr<V2::PatternLockController> controller_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PATTERNLOCK_PATTERN_LOCK_CONTROLLER_H

@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr float MIN_RECT_X = 0.0f;
@@ -264,4 +264,4 @@ HWTEST_F(TextFieldContentModifierTest, TextFieldContentModifierTest001, TestSize
     EXPECT_NE(contentRectWidth, MIN_RECT_WIDTH);
     EXPECT_NE(contentRectHeight, MIN_RECT_HEIGHT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

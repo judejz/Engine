@@ -19,7 +19,7 @@
 #include "adapter/preview/entrance/editing/text_input_client_mgr.h"
 #include "adapter/preview/entrance/editing/text_input_connection_impl.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 RefPtr<TextInputConnection> TextInputImpl::Attach(const WeakPtr<TextInputClient>& client,
     const TextInputConfiguration& config, const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId)
@@ -32,4 +32,4 @@ RefPtr<TextInputConnection> TextInputImpl::Attach(const WeakPtr<TextInputClient>
     return connection;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

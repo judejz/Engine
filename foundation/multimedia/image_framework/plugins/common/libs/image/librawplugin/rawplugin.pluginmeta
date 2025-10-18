@@ -5,7 +5,7 @@
   "libraryPath":"librawplugin.z.so",
   "classes": [
     {
-      "className":"OHOS::ImagePlugin::RawDecoder",
+      "className":"Keels::ImagePlugin::RawDecoder",
       "services": [
         {
           "interfaceID":2,

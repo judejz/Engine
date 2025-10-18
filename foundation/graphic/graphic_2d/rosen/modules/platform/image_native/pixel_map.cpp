@@ -15,7 +15,7 @@
 
 #include "pixel_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 std::unique_ptr<PixelMap> PixelMap::Create(const InitializationOptions& opts)
@@ -66,15 +66,15 @@ PixelMap* PixelMap::Unmarshalling(Parcel& data)
 }
 
 #ifdef IMAGE_COLORSPACE_FLAG
-void PixelMap::InnerSetColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace)
+void PixelMap::InnerSetColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace)
 {
     return;
 }
 
-OHOS::ColorManager::ColorSpace PixelMap::InnerGetGrColorSpace()
+Keels::ColorManager::ColorSpace PixelMap::InnerGetGrColorSpace()
 {
-    return OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+    return Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::SRGB);
 }
 #endif
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

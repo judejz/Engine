@@ -24,7 +24,7 @@
 #include "pipeline/rs_render_node.h"
 #include "screen_manager/rs_screen_info.h"
 #include "pipeline/rs_surface_render_node.h"
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSB_EXPORT RSDisplayRenderParams : public RSRenderParams {
 public:
     explicit RSDisplayRenderParams(NodeId id);
@@ -193,5 +193,5 @@ private:
     GraphicColorGamut newColorSpace_ = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
     GraphicPixelFormat newPixelFormat_ = GraphicPixelFormat::GRAPHIC_PIXEL_FMT_RGBA_8888;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // RENDER_SERVICE_BASE_PARAMS_RS_DISPLAY_RENDER_PARAMS_H

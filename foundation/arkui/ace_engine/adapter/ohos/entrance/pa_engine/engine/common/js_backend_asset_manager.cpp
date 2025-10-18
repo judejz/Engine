@@ -17,7 +17,7 @@
 
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const char SLASH = '/';
 const char SLASHSTR[] = "/";
 const char SUPDIRECTORY[] = "../";
@@ -139,4 +139,4 @@ std::string JsBackendAssetManager::GetAppLibPathKey() const
     }
     return assetManager_->GetAppLibPathKey();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

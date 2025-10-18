@@ -18,7 +18,7 @@
 
 #include "rs_render_surface_frame.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderContextBase {
 public:
@@ -78,5 +78,5 @@ protected:
     RenderType renderType_ = RenderType::GLES;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

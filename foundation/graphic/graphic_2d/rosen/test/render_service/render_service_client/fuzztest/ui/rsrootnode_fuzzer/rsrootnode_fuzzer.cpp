@@ -22,7 +22,7 @@
 #include "ui/rs_root_node.h"
 #include "ui/rs_surface_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -142,16 +142,16 @@ bool DoOnBoundsSizeChanged(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoCreate(data, size);
-    OHOS::Rosen::DoGetType(data, size);
-    OHOS::Rosen::DoAttachRSSurfaceNode(data, size);
-    OHOS::Rosen::DoSetEnableRender(data, size);
-    OHOS::Rosen::DoOnBoundsSizeChanged(data, size);
+    Keels::Rosen::DoCreate(data, size);
+    Keels::Rosen::DoGetType(data, size);
+    Keels::Rosen::DoAttachRSSurfaceNode(data, size);
+    Keels::Rosen::DoSetEnableRender(data, size);
+    Keels::Rosen::DoOnBoundsSizeChanged(data, size);
     return 0;
 }

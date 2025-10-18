@@ -24,7 +24,7 @@
 #include "qos.h"
 #endif
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 RSOffscreenRenderThread& RSOffscreenRenderThread::Instance()
 {
@@ -54,7 +54,7 @@ RSOffscreenRenderThread::RSOffscreenRenderThread()
 
 #ifdef RES_BASE_SCHED_ENABLE
     PostTask([this]() {
-        auto ret = OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
+        auto ret = Keels::QOS::SetThreadQos(Keels::QOS::QosLevel::QOS_USER_INTERACTIVE);
         RS_LOGI("RSOffscreenRenderThread: SetThreadQos retcode = %{public}d", ret);
     });
 #endif
@@ -112,4 +112,4 @@ void RSOffscreenRenderThread::CleanGrResource()
     });
 }
 #endif
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

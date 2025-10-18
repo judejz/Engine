@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSWindowAnimationStubMock : public RSWindowAnimationStub {
 public:
@@ -527,4 +527,4 @@ HWTEST_F(RSWindowAnimationStubTest, WallpaperUpdate001, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest WallpaperUpdate001 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

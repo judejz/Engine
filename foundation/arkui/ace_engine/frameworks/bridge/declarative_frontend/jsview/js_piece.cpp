@@ -23,7 +23,7 @@
 #include "core/components/piece/piece_component.h"
 #include "core/components/piece/piece_theme.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
 
@@ -221,8 +221,8 @@ void JSPiece::SetIconPosition(const JSCallbackInfo& info)
         return;
     }
 
-    auto pieceIconPosition = static_cast<OHOS::Ace::IconPosition>(info[0]->ToNumber<int32_t>());
+    auto pieceIconPosition = static_cast<Keels::Ace::IconPosition>(info[0]->ToNumber<int32_t>());
     component->SetIconPosition(pieceIconPosition);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

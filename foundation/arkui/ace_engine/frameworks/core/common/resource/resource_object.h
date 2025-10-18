@@ -23,7 +23,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class ResourceObjectParamType { NONE, INT, STRING, FLOAT };
 
 struct ResourceObjectParams {
@@ -75,6 +75,6 @@ private:
     std::string bundleName_;
     std::string moduleName_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif

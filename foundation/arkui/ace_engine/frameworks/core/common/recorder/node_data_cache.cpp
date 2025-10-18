@@ -22,7 +22,7 @@
 #include "core/common/recorder/event_recorder.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
 
-namespace OHOS::Ace::Recorder {
+namespace Keels::Ace::Recorder {
 constexpr int32_t PAGE_URL_SUFFIX_LENGTH = 3;
 
 std::string GetPageUrlByNode(const RefPtr<NG::FrameNode>& node)
@@ -233,4 +233,4 @@ void NodeDataCache::GetExposureCfg(const std::string& pageUrl, const std::string
     cfg.ratio = cfgIter->ratio;
     cfg.duration = cfgIter->duration;
 }
-} // namespace OHOS::Ace::Recorder
+} // namespace Keels::Ace::Recorder

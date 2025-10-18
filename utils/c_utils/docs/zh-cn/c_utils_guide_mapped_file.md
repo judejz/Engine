@@ -63,10 +63,10 @@ class MapMode {
 }
 
 ```
-### OHOS::Utils::MapMode
+### Keels::Utils::MapMode
 #### 描述
 ```cpp
-enum class OHOS::Utils::MapMode;
+enum class Keels::Utils::MapMode;
 ```
 映射模式枚举类，包含一系列枚举值以指定文件的映射模式。
 
@@ -80,11 +80,11 @@ enum class OHOS::Utils::MapMode;
 | READ_WRITE | DEFAULT|  读写映射模式。该模式下支持对映射区域的读写操作  |
 | CREATE_IF_ABSENT | 8|  创建模式。当指定路径文件不存在时将创建文件后再进行映射  |
 
-### OHOS::Utils::MappedFile
+### Keels::Utils::MappedFile
 
 #### 描述
 ```cpp
-class OHOS::Utils::MappedFile;
+class Keels::Utils::MappedFile;
 ```
 文件映射封装类，其用于管理一个文件的映射。 
 

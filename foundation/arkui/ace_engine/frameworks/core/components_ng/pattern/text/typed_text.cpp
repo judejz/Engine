@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/text/typed_text.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint8_t UTF8_TO_UNICODE_SHIFT1 = 6;
 constexpr uint8_t UTF8_TO_UNICODE_SHIFT2 = 12;
@@ -95,4 +95,4 @@ uint32_t TypedText::GetUTF8Next(const char* text, uint32_t i, uint32_t& j)
     j++;
     return unicode;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

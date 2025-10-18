@@ -15,7 +15,7 @@
 
 #include "search_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SearchBases::SetUpTestSuite()
 {
     MockContainer::SetUp();
@@ -89,4 +89,4 @@ PaddingProperty SearchBases::CreatePadding(float left, float top, float right, f
     padding.bottom = CalcLength(bottom);
     return padding;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

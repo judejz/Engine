@@ -17,7 +17,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr float UNIT_CONVERT = 1000.0f;
@@ -132,4 +132,4 @@ std::string SpringMotion::GetMotionType() const
     return "spring";
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

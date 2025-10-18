@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class StaticFactoryTest : public testing::Test {
@@ -190,4 +190,4 @@ HWTEST_F(StaticFactoryTest, GetGroupParameters001, TestSize.Level1)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

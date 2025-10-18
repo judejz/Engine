@@ -42,7 +42,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float MAX = 100.0f;
 constexpr float MIN = 0.0f;
@@ -1646,4 +1646,4 @@ HWTEST_F(GaugePatternTestNg, GaugePatternTest088, TestSize.Level1)
     gaugePattern->SetBuilderFunc(node);
     gaugePattern->BuildContentModifierNode();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

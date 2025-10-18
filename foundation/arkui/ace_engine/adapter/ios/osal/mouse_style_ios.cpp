@@ -15,7 +15,7 @@
 
 #include "adapter/ios/osal/mouse_style_ios.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 RefPtr<MouseStyle> MouseStyle::CreateMouseStyle()
 {
@@ -37,4 +37,4 @@ bool MouseStyleIOS::ChangePointerStyle(int32_t windowId, MouseFormat mouseFormat
     return false;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

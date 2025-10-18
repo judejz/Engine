@@ -21,7 +21,7 @@
 #include "render/rs_maskcolor_shader_filter.h"
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSMaskColorShaderFilterTest : public testing::Test {
@@ -38,4 +38,4 @@ void RSMaskColorShaderFilterTest::SetUp() {}
 void RSMaskColorShaderFilterTest::TearDown() {}
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

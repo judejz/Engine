@@ -39,7 +39,7 @@
 #include <mutex>
 #endif
 
-namespace OHOS {
+namespace Keels {
 /**
  * @ingroup SmartPointer
  * @brief A value indicates no strong references ever.
@@ -1520,7 +1520,7 @@ inline wptr<T>::~wptr()
     }
 }
 
-} // namespace OHOS
+} // namespace Keels
 
 #endif
 

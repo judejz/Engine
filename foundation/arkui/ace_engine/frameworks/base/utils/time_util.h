@@ -24,7 +24,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr int32_t DEFAULT_HOURS_WEST = -8;
 
 /**
@@ -82,6 +82,6 @@ TimeOfZone GetTimeOfZone(int32_t hoursWest = DEFAULT_HOURS_WEST);
 
 bool IsDayTime(const TimeOfZone& timeOfZone);
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_TIME_UTIL_H

@@ -20,9 +20,9 @@
 #include "core/components_ng/pattern/canvas/offscreen_canvas_pattern.h"
 #include "core/components_ng/pattern/canvas/rendering_context_2d_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT OffscreenCanvasRenderingContext2DModelNG : public OHOS::Ace::OffscreenCanvasRenderingContext2DModel {
+class ACE_EXPORT OffscreenCanvasRenderingContext2DModelNG : public Keels::Ace::OffscreenCanvasRenderingContext2DModel {
     DECLARE_ACE_TYPE(OffscreenCanvasRenderingContext2DModelNG, OffscreenCanvasRenderingContext2DModel)
 
 public:
@@ -117,5 +117,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(OffscreenCanvasRenderingContext2DModelNG);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CANVAS_OFFSCREEN_CANVAS_RENDERING_CONTEXT_2D_MODEL_NG_H

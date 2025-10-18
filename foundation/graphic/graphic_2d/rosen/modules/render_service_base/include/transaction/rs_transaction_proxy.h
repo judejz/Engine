@@ -28,7 +28,7 @@
 #include "transaction/rs_irender_client.h"
 #include "transaction/rs_transaction_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSyncTask;
 using FlushEmptyCallback = std::function<bool(const uint64_t)>;
@@ -94,6 +94,6 @@ private:
     FlushEmptyCallback flushEmptyCallback_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_RS_TRANSACTION_PROXY_H

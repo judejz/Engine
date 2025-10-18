@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/overlay/modal_style.h"
 #include "core/components_ng/pattern/overlay/popup_base_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class ContentCoverDismissReason {
     BACK_PRESSED = 0,
     TOUCH_OUTSIDE,
@@ -203,6 +203,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(ModalPresentationPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OVERLAY_MODAL_PRESENTATION_PATTERN_H

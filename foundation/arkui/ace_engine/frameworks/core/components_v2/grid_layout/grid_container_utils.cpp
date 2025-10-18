@@ -21,7 +21,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 namespace {
 RefPtr<GridSizeInfo> ParseBreakpoints(const BreakPoints& breakpoints)
 {
@@ -126,4 +126,4 @@ double GridContainerUtils::ProcessColumnWidth(const std::pair<double, double>& g
     return 0.0;
 }
 
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2

@@ -21,7 +21,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSShapeAbstract : public AceType, public JSInteractableView, public JSViewAbstract {
     DECLARE_ACE_TYPE(JSShapeAbstract, AceType);
@@ -71,5 +71,5 @@ protected:
     RefPtr<BasicShape> basicShape_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SHAPE_ABSTRACT_H

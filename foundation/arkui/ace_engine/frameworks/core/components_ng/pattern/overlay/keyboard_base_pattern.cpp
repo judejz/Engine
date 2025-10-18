@@ -20,7 +20,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void KeyboardPattern::BeforeCreateLayoutWrapper()
 {
     auto host = GetHost();
@@ -66,7 +66,7 @@ void KeyboardPattern::DumpInfo()
 
 void KeyboardPattern::OnModifyDone()
 {
-    auto context = OHOS::Ace::NG::PipelineContext::GetCurrentContext();
+    auto context = Keels::Ace::NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
     context->AddOnAreaChangeNode(GetHost()->GetId());
 }
@@ -85,7 +85,7 @@ void KeyboardPattern::OnAreaChangedInner()
     auto boundaryHeight = 0.0f;
     // Check that the effective height of the keyboard is captured
     if (std::abs(customHeight) > boundaryHeight) {
-        auto pipeline = OHOS::Ace::NG::PipelineContext::GetCurrentContext();
+        auto pipeline = Keels::Ace::NG::PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(pipeline);
         Rect keyboardRect = Rect(0.0f, 0.0f, 0.0f, customHeight);
         TAG_LOGI(ACE_KEYBOARD, "customKeyboardHeight Change to %{public}f, safeHeight: %{public}f", customHeight,
@@ -101,7 +101,7 @@ void KeyboardPattern::SetKeyboardAreaChange(bool keyboardAvoidance)
         auto host = GetHost();
         CHECK_NULL_VOID(host);
         auto keyboardHeight = GetKeyboardHeight();
-        auto pipeline = OHOS::Ace::NG::PipelineContext::GetCurrentContext();
+        auto pipeline = Keels::Ace::NG::PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(pipeline);
         Rect keyboardRect = Rect(0.0f, 0.0f, 0.0f, keyboardHeight);
         TAG_LOGI(ACE_KEYBOARD, "customKeyboardHeight Change to %{public}f, safeHeight: %{public}f", keyboardHeight,
@@ -140,4 +140,4 @@ void KeyboardPattern::OnDetachFromFrameNode(FrameNode* node)
     pipeline->RemoveOnAreaChangeNode(node->GetId());
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

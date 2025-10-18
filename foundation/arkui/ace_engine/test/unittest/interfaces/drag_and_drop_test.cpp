@@ -31,7 +31,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const float WINDOW_X = 1.0f;
 const float WINDOW_Y = 1.0f;
@@ -185,7 +185,7 @@ HWTEST_F(DragAndDropTest, DragAndDropTest005, TestSize.Level1)
     event.kind = ArkUIEventCategory::COMPONENT_ASYNC_EVENT;
     event.componentAsyncEvent.subKind = ON_PRE_DRAG;
     event.componentAsyncEvent.data[0].i32 =
-        static_cast<ArkUI_Int32>(OHOS::Ace::PreDragStatus::READY_TO_TRIGGER_DRAG_ACTION);
+        static_cast<ArkUI_Int32>(Keels::Ace::PreDragStatus::READY_TO_TRIGGER_DRAG_ACTION);
     nodeEvent.origin = &event;
     nodeEvent.category = NodeEventCategory::NODE_EVENT_CATEGORY_COMPONENT_EVENT;
     auto ret1 = OH_ArkUI_NodeEvent_GetPreDragStatus(&nodeEvent);
@@ -571,31 +571,31 @@ HWTEST_F(DragAndDropTest, DragAndDropTest019, TestSize.Level1)
 {
     int32_t ret;
     int32_t nodeType = static_cast<int32_t>(NODE_ON_PRE_DRAG);
-    ret = OHOS::Ace::NodeModel::ConvertOriginEventType(NODE_ON_PRE_DRAG, nodeType);
+    ret = Keels::Ace::NodeModel::ConvertOriginEventType(NODE_ON_PRE_DRAG, nodeType);
     EXPECT_EQ(ret, static_cast<int32_t>(ON_PRE_DRAG));
 
     nodeType = static_cast<int32_t>(NODE_ON_DRAG_START);
-    ret = OHOS::Ace::NodeModel::ConvertOriginEventType(NODE_ON_DRAG_START, nodeType);
+    ret = Keels::Ace::NodeModel::ConvertOriginEventType(NODE_ON_DRAG_START, nodeType);
     EXPECT_EQ(ret, static_cast<int32_t>(ON_DRAG_START));
 
     nodeType = static_cast<int32_t>(NODE_ON_DRAG_ENTER);
-    ret = OHOS::Ace::NodeModel::ConvertOriginEventType(NODE_ON_DRAG_ENTER, nodeType);
+    ret = Keels::Ace::NodeModel::ConvertOriginEventType(NODE_ON_DRAG_ENTER, nodeType);
     EXPECT_EQ(ret, static_cast<int32_t>(ON_DRAG_ENTER));
 
     nodeType = static_cast<int32_t>(NODE_ON_DRAG_MOVE);
-    ret = OHOS::Ace::NodeModel::ConvertOriginEventType(NODE_ON_DRAG_MOVE, nodeType);
+    ret = Keels::Ace::NodeModel::ConvertOriginEventType(NODE_ON_DRAG_MOVE, nodeType);
     EXPECT_EQ(ret, static_cast<int32_t>(ON_DRAG_MOVE));
 
     nodeType = static_cast<int32_t>(NODE_ON_DRAG_LEAVE);
-    ret = OHOS::Ace::NodeModel::ConvertOriginEventType(NODE_ON_DRAG_LEAVE, nodeType);
+    ret = Keels::Ace::NodeModel::ConvertOriginEventType(NODE_ON_DRAG_LEAVE, nodeType);
     EXPECT_EQ(ret, static_cast<int32_t>(ON_DRAG_LEAVE));
 
     nodeType = static_cast<int32_t>(NODE_ON_DROP);
-    ret = OHOS::Ace::NodeModel::ConvertOriginEventType(NODE_ON_DROP, nodeType);
+    ret = Keels::Ace::NodeModel::ConvertOriginEventType(NODE_ON_DROP, nodeType);
     EXPECT_EQ(ret, static_cast<int32_t>(ON_DRAG_DROP));
 
     nodeType = static_cast<int32_t>(NODE_ON_DRAG_END);
-    ret = OHOS::Ace::NodeModel::ConvertOriginEventType(NODE_ON_DRAG_END, nodeType);
+    ret = Keels::Ace::NodeModel::ConvertOriginEventType(NODE_ON_DRAG_END, nodeType);
     EXPECT_EQ(ret, static_cast<int32_t>(ON_DRAG_END));
 }
 
@@ -607,25 +607,25 @@ HWTEST_F(DragAndDropTest, DragAndDropTest019, TestSize.Level1)
 HWTEST_F(DragAndDropTest, DragAndDropTest020, TestSize.Level1)
 {
     int32_t ret;
-    ret = OHOS::Ace::NodeModel::ConvertToNodeEventType(ON_PRE_DRAG);
+    ret = Keels::Ace::NodeModel::ConvertToNodeEventType(ON_PRE_DRAG);
     EXPECT_EQ(ret, static_cast<int32_t>(NODE_ON_PRE_DRAG));
 
-    ret = OHOS::Ace::NodeModel::ConvertToNodeEventType(ON_DRAG_START);
+    ret = Keels::Ace::NodeModel::ConvertToNodeEventType(ON_DRAG_START);
     EXPECT_EQ(ret, static_cast<int32_t>(NODE_ON_DRAG_START));
 
-    ret = OHOS::Ace::NodeModel::ConvertToNodeEventType(ON_DRAG_ENTER);
+    ret = Keels::Ace::NodeModel::ConvertToNodeEventType(ON_DRAG_ENTER);
     EXPECT_EQ(ret, static_cast<int32_t>(NODE_ON_DRAG_ENTER));
 
-    ret = OHOS::Ace::NodeModel::ConvertToNodeEventType(ON_DRAG_MOVE);
+    ret = Keels::Ace::NodeModel::ConvertToNodeEventType(ON_DRAG_MOVE);
     EXPECT_EQ(ret, static_cast<int32_t>(NODE_ON_DRAG_MOVE));
 
-    ret = OHOS::Ace::NodeModel::ConvertToNodeEventType(ON_DRAG_LEAVE);
+    ret = Keels::Ace::NodeModel::ConvertToNodeEventType(ON_DRAG_LEAVE);
     EXPECT_EQ(ret, static_cast<int32_t>(NODE_ON_DRAG_LEAVE));
 
-    ret = OHOS::Ace::NodeModel::ConvertToNodeEventType(ON_DRAG_DROP);
+    ret = Keels::Ace::NodeModel::ConvertToNodeEventType(ON_DRAG_DROP);
     EXPECT_EQ(ret, static_cast<int32_t>(NODE_ON_DROP));
 
-    ret = OHOS::Ace::NodeModel::ConvertToNodeEventType(ON_DRAG_END);
+    ret = Keels::Ace::NodeModel::ConvertToNodeEventType(ON_DRAG_END);
     EXPECT_EQ(ret, static_cast<int32_t>(NODE_ON_DRAG_END));
 }
 
@@ -653,4 +653,4 @@ HWTEST_F(DragAndDropTest, DragAndDropTest021, TestSize.Level1)
     EXPECT_EQ(OH_ArkUI_DragEvent_GetDropOperation(nullptr, &operation), ARKUI_ERROR_CODE_PARAM_INVALID);
     EXPECT_EQ(OH_ArkUI_DragEvent_GetDropOperation(drag_Event, nullptr), ARKUI_ERROR_CODE_PARAM_INVALID);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

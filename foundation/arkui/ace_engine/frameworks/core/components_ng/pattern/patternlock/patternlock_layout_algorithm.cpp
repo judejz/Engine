@@ -16,7 +16,7 @@
 #include "core/components_ng/pattern/patternlock/patternlock_layout_algorithm.h"
 #include "core/components_ng/pattern/patternlock/patternlock_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 std::optional<SizeF> PatternLockLayoutAlgorithm::MeasureContent(
     const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
@@ -39,4 +39,4 @@ std::optional<SizeF> PatternLockLayoutAlgorithm::MeasureContent(
     length = std::min(maxLength, length);
     return SizeF(length, length);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

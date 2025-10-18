@@ -26,11 +26,11 @@
 #include "core/common/platform_res_register.h"
 #include "core/common/platform_window.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSTransaction;
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class AceView : public AceType {
     DECLARE_ACE_TYPE(AceView, AceType);
@@ -206,6 +206,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(AceView);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ACE_VIEW_H

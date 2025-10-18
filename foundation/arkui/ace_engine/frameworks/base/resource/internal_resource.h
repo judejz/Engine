@@ -21,7 +21,7 @@
 
 #include "base/utils/singleton.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class InternalResource final : public Singleton<InternalResource> {
     DECLARE_SINGLETON(InternalResource);
@@ -142,6 +142,6 @@ public:
     const uint8_t* GetResource(const ResourceId id, size_t& size) const;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_RESOURCE_INTERNAL_RESOURCE_H

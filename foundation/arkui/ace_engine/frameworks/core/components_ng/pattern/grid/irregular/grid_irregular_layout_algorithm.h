@@ -28,7 +28,7 @@
  * INVARIANT: startMainLineIndex_ always corresponds to where Item [startIndex_] is placed.
  * But endMainLineIndex_ corresponds to the last line in viewport.
  */
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class GridIrregularLayoutAlgorithm : public GridLayoutBaseAlgorithm {
     DECLARE_ACE_TYPE(GridIrregularLayoutAlgorithm, GridLayoutBaseAlgorithm);
 
@@ -157,5 +157,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(GridIrregularLayoutAlgorithm);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_IRREGULAR_LAYOUT_ALGORITHM_H

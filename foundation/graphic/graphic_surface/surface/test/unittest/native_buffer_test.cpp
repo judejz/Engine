@@ -26,7 +26,7 @@ using namespace std;
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class BufferConsumerListener : public IBufferConsumerListener {
 public:
     void OnBufferAvailable() override {}
@@ -67,7 +67,7 @@ void NativeBufferTest::TearDownTestCase()
  */
 HWTEST_F(NativeBufferTest, OH_NativeBufferFromSurfaceBuffer001, Function | MediumTest | Level2)
 {
-    sptr<OHOS::SurfaceBuffer> surfaceBuffer = OHOS::SurfaceBuffer::Create();
+    sptr<Keels::SurfaceBuffer> surfaceBuffer = Keels::SurfaceBuffer::Create();
     NativeWindowBuffer* nativeWindowBuffer = OH_NativeWindow_CreateNativeWindowBufferFromSurfaceBuffer(&surfaceBuffer);
     ASSERT_NE(nativeWindowBuffer, nullptr);
     nativeWindowBuffer->sfbuffer = nullptr;
@@ -600,13 +600,13 @@ HWTEST_F(NativeBufferTest, NativeBufferFromNativeWindowBuffer001, Function | Med
  */
 HWTEST_F(NativeBufferTest, NativeBufferFromNativeWindowBuffer002, Function | MediumTest | Level2)
 {
-    sptr<OHOS::IConsumerSurface> cSurface = IConsumerSurface::Create();
+    sptr<Keels::IConsumerSurface> cSurface = IConsumerSurface::Create();
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     cSurface->RegisterConsumerListener(listener);
-    sptr<OHOS::IBufferProducer> producer = cSurface->GetProducer();
-    sptr<OHOS::Surface> pSurface = Surface::CreateSurfaceAsProducer(producer);
+    sptr<Keels::IBufferProducer> producer = cSurface->GetProducer();
+    sptr<Keels::Surface> pSurface = Surface::CreateSurfaceAsProducer(producer);
     int32_t fence;
-    sptr<OHOS::SurfaceBuffer> sBuffer = nullptr;
+    sptr<Keels::SurfaceBuffer> sBuffer = nullptr;
     BufferRequestConfig requestConfig = {
         .width = 0x100,  // small
         .height = 0x100, // small
@@ -624,16 +624,16 @@ HWTEST_F(NativeBufferTest, NativeBufferFromNativeWindowBuffer002, Function | Med
     ASSERT_NE(nativeBuffer, nullptr);
 
     int32_t ret = OH_NativeBuffer_FromNativeWindowBuffer(nativeWindowBuffer, nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     OH_NativeBuffer* nativeBufferTmp = nullptr;
     ret = OH_NativeBuffer_FromNativeWindowBuffer(nativeWindowBuffer, &nativeBufferTmp);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(nativeBuffer, nativeBufferTmp);
 
     void* virAddr = nullptr;
     OH_NativeBuffer_Planes outPlanes;
     ret = OH_NativeBuffer_MapPlanes(nativeBuffer, &virAddr, &outPlanes);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 
     sBuffer = nullptr;
     cSurface = nullptr;
@@ -654,11 +654,11 @@ HWTEST_F(NativeBufferTest, NativeBufferFromNativeWindowBuffer002, Function | Med
 HWTEST_F(NativeBufferTest, NativeBufferFromNativeWindowBuffer003, Function | MediumTest | Level2)
 {
     int32_t ret = OH_NativeBuffer_FromNativeWindowBuffer(nullptr, nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 
     NativeWindowBuffer nativeWindowBuffer;
     ret = OH_NativeBuffer_FromNativeWindowBuffer(&nativeWindowBuffer, nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -672,15 +672,15 @@ HWTEST_F(NativeBufferTest, NativeBufferFromNativeWindowBuffer003, Function | Med
 HWTEST_F(NativeBufferTest, OHNativeBufferMapPlanes001, Function | MediumTest | Level2)
 {
     int32_t ret = OH_NativeBuffer_MapPlanes(nullptr, nullptr, nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 
     OH_NativeBuffer* buffer = (OH_NativeBuffer*)0xFFFFFFFF;
     ret = OH_NativeBuffer_MapPlanes(buffer, nullptr, nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 
     void* virAddr = nullptr;
     ret = OH_NativeBuffer_MapPlanes(buffer, &virAddr, nullptr);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -693,13 +693,13 @@ HWTEST_F(NativeBufferTest, OHNativeBufferMapPlanes001, Function | MediumTest | L
  */
 HWTEST_F(NativeBufferTest, OHNativeBufferMapPlanes002, Function | MediumTest | Level2)
 {
-    sptr<OHOS::IConsumerSurface> cSurface = IConsumerSurface::Create();
+    sptr<Keels::IConsumerSurface> cSurface = IConsumerSurface::Create();
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     cSurface->RegisterConsumerListener(listener);
-    sptr<OHOS::IBufferProducer> producer = cSurface->GetProducer();
-    sptr<OHOS::Surface> pSurface = Surface::CreateSurfaceAsProducer(producer);
+    sptr<Keels::IBufferProducer> producer = cSurface->GetProducer();
+    sptr<Keels::Surface> pSurface = Surface::CreateSurfaceAsProducer(producer);
     int32_t fence;
-    sptr<OHOS::SurfaceBuffer> sBuffer = nullptr;
+    sptr<Keels::SurfaceBuffer> sBuffer = nullptr;
     BufferRequestConfig requestConfig = { .width = 0x100,
         .height = 0x100,
         .strideAlignment = 0x8,
@@ -725,7 +725,7 @@ HWTEST_F(NativeBufferTest, OHNativeBufferMapPlanes002, Function | MediumTest | L
         OH_NativeBuffer_Planes outPlanes;
         int32_t ret = OH_NativeBuffer_MapPlanes(nativeBuffer, &virAddr, &outPlanes);
         if (ret != 50001999) {
-            ASSERT_EQ(ret, OHOS::GSERROR_OK);
+            ASSERT_EQ(ret, Keels::GSERROR_OK);
             ASSERT_NE(virAddr, nullptr);
             ASSERT_EQ(outPlanes.planeCount, 3);
             ASSERT_EQ(outPlanes.planes[0].offset, 0);
@@ -757,13 +757,13 @@ HWTEST_F(NativeBufferTest, OHNativeBufferMapPlanes002, Function | MediumTest | L
  */
 HWTEST_F(NativeBufferTest, OHNativeBufferMapPlanes003, Function | MediumTest | Level2)
 {
-    sptr<OHOS::IConsumerSurface> cSurface = IConsumerSurface::Create();
+    sptr<Keels::IConsumerSurface> cSurface = IConsumerSurface::Create();
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     cSurface->RegisterConsumerListener(listener);
-    sptr<OHOS::IBufferProducer> producer = cSurface->GetProducer();
-    sptr<OHOS::Surface> pSurface = Surface::CreateSurfaceAsProducer(producer);
+    sptr<Keels::IBufferProducer> producer = cSurface->GetProducer();
+    sptr<Keels::Surface> pSurface = Surface::CreateSurfaceAsProducer(producer);
     int32_t fence;
-    sptr<OHOS::SurfaceBuffer> sBuffer = nullptr;
+    sptr<Keels::SurfaceBuffer> sBuffer = nullptr;
     BufferRequestConfig requestConfig = { .width = 0x100,
         .height = 0x100,
         .strideAlignment = 0x8,
@@ -785,7 +785,7 @@ HWTEST_F(NativeBufferTest, OHNativeBufferMapPlanes003, Function | MediumTest | L
     OH_NativeBuffer* nativeBufferTmp = nullptr;
     for (int32_t i = 0; i < 1000; i++) {
         int32_t ret = OH_NativeBuffer_FromNativeWindowBuffer(nativeWindowBuffer, &nativeBufferTmp);
-        ASSERT_EQ(ret, OHOS::GSERROR_OK);
+        ASSERT_EQ(ret, Keels::GSERROR_OK);
         ASSERT_EQ(nativeBuffer, nativeBufferTmp);
     }
     void* virAddr = nullptr;
@@ -795,7 +795,7 @@ HWTEST_F(NativeBufferTest, OHNativeBufferMapPlanes003, Function | MediumTest | L
     for (int32_t i = 0; i < 1000; i++) {
         int32_t ret = OH_NativeBuffer_MapPlanes(nativeBuffer, &virAddr, &outPlanes);
         if (ret != 50001999) {
-            ASSERT_EQ(ret, OHOS::GSERROR_OK);
+            ASSERT_EQ(ret, Keels::GSERROR_OK);
             ASSERT_NE(virAddr, nullptr);
             ASSERT_EQ(outPlanes.planeCount, 3);
             ASSERT_EQ(outPlanes.planes[0].offset, 0);
@@ -812,4 +812,4 @@ HWTEST_F(NativeBufferTest, OHNativeBufferMapPlanes003, Function | MediumTest | L
     nativeWindow = nullptr;
     nativeWindowBuffer = nullptr;
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

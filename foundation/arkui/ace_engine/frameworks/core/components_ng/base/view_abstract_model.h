@@ -49,11 +49,11 @@
 #include "core/gestures/gesture_info.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using ClickEventFunc = std::function<void(const ClickInfo* info)>;
 using RemoteCallback = std::function<void(const BaseEventInfo* info)>;
-using OnNewDragFunc = std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)>;
+using OnNewDragFunc = std::function<void(const RefPtr<Keels::Ace::DragEvent>&)>;
 using BiasPair = std::pair<float, float>;
 enum class ResponseType : int32_t {
     RIGHT_CLICK = 0,
@@ -127,10 +127,10 @@ public:
     virtual void SetBorderImageGradient(const NG::Gradient& gradient) = 0;
 
     // visual
-    virtual void SetVisualEffect(const OHOS::Rosen::VisualEffect* visualEffect) {};
-    virtual void SetBackgroundFilter(const OHOS::Rosen::Filter* backgroundFilter) {};
-    virtual void SetForegroundFilter(const OHOS::Rosen::Filter* foregroundFilter) {};
-    virtual void SetCompositingFilter(const OHOS::Rosen::Filter* compositingFilter) {};
+    virtual void SetVisualEffect(const Keels::Rosen::VisualEffect* visualEffect) {};
+    virtual void SetBackgroundFilter(const Keels::Rosen::Filter* backgroundFilter) {};
+    virtual void SetForegroundFilter(const Keels::Rosen::Filter* foregroundFilter) {};
+    virtual void SetCompositingFilter(const Keels::Rosen::Filter* compositingFilter) {};
 
     // outerBorder
     virtual void SetOuterBorderRadius(const Dimension& value) = 0;
@@ -407,6 +407,6 @@ private:
     static std::unique_ptr<ViewAbstractModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_VIEW_ABSTRACT_MODEL_H

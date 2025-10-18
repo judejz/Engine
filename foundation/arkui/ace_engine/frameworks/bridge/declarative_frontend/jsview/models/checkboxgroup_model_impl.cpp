@@ -23,11 +23,11 @@
 #include "core/components/checkable/checkable_component.h"
 #include "core/components/checkable/checkable_theme.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void CheckBoxGroupModelImpl::Create(const std::optional<std::string>& groupName)
 {
     RefPtr<CheckboxTheme> checkBoxTheme = JSViewAbstract::GetTheme<CheckboxTheme>();
-    auto checkboxComponent = AceType::MakeRefPtr<OHOS::Ace::CheckboxComponent>(checkBoxTheme);
+    auto checkboxComponent = AceType::MakeRefPtr<Keels::Ace::CheckboxComponent>(checkBoxTheme);
 
     if (groupName.has_value()) {
         const auto& checkboxGroupName = groupName.value();
@@ -131,4 +131,4 @@ void CheckBoxGroupModelImpl::SetPadding(const NG::PaddingPropertyF& args, const 
         checkboxComponent->SetHorizontalPadding(Dimension(args.top.value(), DimensionUnit::VP));
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

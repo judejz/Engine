@@ -20,7 +20,7 @@
 #include "ability_delegator_args.h"
 #include "bundle_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 class Runtime;
 }
@@ -64,6 +64,6 @@ public:
     virtual bool Initialize();
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_ABILITY_RUNTIME_TEST_RUNNER_H

@@ -22,7 +22,7 @@
 
 #include "want.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class AbilityContextAdapter {
@@ -59,5 +59,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ABILITY_ABILITY_CONTEXT_ADAPTER_H

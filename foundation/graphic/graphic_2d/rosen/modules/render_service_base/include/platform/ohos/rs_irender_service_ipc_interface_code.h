@@ -18,12 +18,12 @@
 
 #include "ipc_security/rs_ipc_interface_code_underlying_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class RSIRenderServiceInterfaceCode : CodeUnderlyingType {
     CREATE_CONNECTION = 0,
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_TRANSACTION_RS_IRENDER_SERVICE_INTERFACE_CODE_H

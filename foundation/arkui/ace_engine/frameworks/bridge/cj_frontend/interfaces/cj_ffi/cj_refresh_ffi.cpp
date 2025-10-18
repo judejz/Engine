@@ -23,8 +23,8 @@
 #include "core/components/refresh/refresh_theme.h"
 #include "core/components_ng/pattern/refresh/refresh_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkRefreshCreate(bool refreshing, double offsetValue, int32_t offsetUnit, int32_t friction)
@@ -172,7 +172,7 @@ void FfiOHOSAceFrameworkRefreshOffset(double offsetValue, int32_t offsetUnit)
         return;
     }
     RefreshModel::GetInstance()->SetRefreshOffset(
-        Dimension(offsetValue, static_cast<OHOS::Ace::DimensionUnit>(offsetUnit)));
+        Dimension(offsetValue, static_cast<Keels::Ace::DimensionUnit>(offsetUnit)));
 }
 
 void FfiOHOSAceFrameworkRefreshPullToRefresh(bool value)

@@ -22,16 +22,16 @@
 #include "ui_service_mgr_stub.h"
 #include "ui_service_stub.h"
 
-namespace OHOS {
+namespace Keels {
 int IPCObjectStub::SendRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     int TEST_RETVAL_ONREMOTEREQUEST = 1000;
     reply.WriteInt32(TEST_RETVAL_ONREMOTEREQUEST);
     return NO_ERROR;
 }
-} // namespace OHOS
+} // namespace Keels
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class MockUIServiceMgrStub : public UIServiceMgrStub {
 public:
@@ -44,7 +44,7 @@ public:
         int(const AAFwk::Want& want, const std::string& source, const std::string& data, const std::string& extraData));
     MOCK_METHOD9(
         ShowDialog, int(const std::string& name, const std::string& params, uint32_t windowType, int x, int y,
-                        int width, int height, const sptr<OHOS::Ace::IDialogCallback>& dialogCallback, int* id));
+                        int width, int height, const sptr<Keels::Ace::IDialogCallback>& dialogCallback, int* id));
     MOCK_METHOD1(CancelDialog, int(int id));
     MOCK_METHOD2(UpdateDialog, int(int id, const std::string& data));
     MOCK_METHOD2(AttachToUiService, int32_t(const sptr<IRemoteObject>& dialog, int32_t pid));
@@ -62,5 +62,5 @@ public:
                                       const std::string& extraData));
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif /* MOCK_UI_SERVICE_MGR_STUB_H */

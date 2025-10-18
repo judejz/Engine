@@ -15,4 +15,4 @@
 
 #include "params/rs_render_thread_params.h"
 
-namespace OHOS::Rosen {} // namespace OHOS::Rosen
+namespace Keels::Rosen {} // namespace Keels::Rosen

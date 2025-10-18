@@ -16,7 +16,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "test/mock/core/render/mock_rosen_render_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void RenderContext::SetRequestFrame(const std::function<void()>& requestFrame)
 {
     requestFrame_ = requestFrame;
@@ -54,4 +54,4 @@ const std::shared_ptr<Rosen::RSNode>& RosenRenderContext::GetRSNode()
 }
 
 void RosenRenderContext::SetRSNode(const std::shared_ptr<Rosen::RSNode>& rsNode) {}
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

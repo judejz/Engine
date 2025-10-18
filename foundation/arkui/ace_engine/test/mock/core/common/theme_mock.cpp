@@ -19,7 +19,7 @@
 #include "core/components/theme/theme_attributes.h"
 #include "core/pipeline/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 std::unordered_map<int32_t, std::unordered_map<std::string, ResValueWrapper>> g_themes = {
@@ -302,4 +302,4 @@ void PipelineBase::PostAsyncEvent(
 
 void PipelineBase::PostAsyncEvent(std::function<void()>&& task, const std::string& name, TaskExecutor::TaskType type) {}
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

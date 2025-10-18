@@ -15,7 +15,7 @@
 
 #include "frameworks/core/components_ng/pattern/waterflow/water_flow_sections.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // push: start, 0, newSection
 // update: start, 0, newSection
 // splice: start, deleteCount, newSections
@@ -87,4 +87,4 @@ void WaterFlowSections::NotifySectionChange(
         notifyDataChange_(itemCount + std::max(addItemCount, deleteItemCount), 0);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

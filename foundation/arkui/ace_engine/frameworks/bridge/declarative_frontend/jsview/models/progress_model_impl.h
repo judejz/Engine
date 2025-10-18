@@ -19,9 +19,9 @@
 #include "core/components_ng/pattern/progress/progress_model.h"
 #include "bridge/declarative_frontend/jsview/js_interactable_view.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ProgressModelImpl : public OHOS::Ace::ProgressModel {
+class ProgressModelImpl : public Keels::Ace::ProgressModel {
 public:
     void Create(double min, double value, double cachedValue, double max, NG::ProgressType type) override;
     void SetValue(double value) override;
@@ -48,5 +48,5 @@ public:
     void SetSmoothEffect(bool value) override {};
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_IMAGE_MODEL_IMPL_H

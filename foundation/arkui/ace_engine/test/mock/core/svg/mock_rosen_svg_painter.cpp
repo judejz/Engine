@@ -19,7 +19,7 @@
 
 #include "core/components/common/painter/rosen_svg_painter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void RosenSvgPainter::SetMask(RSCanvas* canvas) {}
 RSMatrix RosenSvgPainter::ToDrawingMatrix(const Matrix4& matrix4)
 {
@@ -28,4 +28,4 @@ RSMatrix RosenSvgPainter::ToDrawingMatrix(const Matrix4& matrix4)
 }
 
 void RosenSvgPainter::StringToPoints(const char str[], std::vector<Testing::TestingPoint>& points) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

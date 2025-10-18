@@ -15,7 +15,7 @@
 
 #include "double_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Double, Object, IDouble);
 
@@ -62,4 +62,4 @@ sptr<IDouble> Double::Parse(const std::string& str) /* [in] */
     return object;
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels

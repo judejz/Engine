@@ -19,7 +19,7 @@
 
 #include "adapter/ohos/entrance/ui_session/include/ui_service_hilog.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 int32_t UIContentServiceProxy::GetInspectorTree(const std::function<void(std::string, int32_t, bool)>& eventCallback)
 {
@@ -281,4 +281,4 @@ int32_t UIContentServiceProxy::UnregisterWebUnfocusEventCallback()
     }
     return NO_ERROR;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

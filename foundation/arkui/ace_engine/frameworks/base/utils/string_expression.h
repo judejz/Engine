@@ -23,7 +23,7 @@
 
 #include "base/geometry/dimension.h"
 
-namespace OHOS::Ace::StringExpression {
+namespace Keels::Ace::StringExpression {
 
 void InitMapping(std::map<std::string, int>& mapping);
 
@@ -44,6 +44,6 @@ bool CalculateFourOperationsExp(const std::string& exp, const Dimension& num1, c
 bool CalculateExpImpl(const std::vector<std::string>& rpnexp, const std::function<double(const Dimension&)>& calcFunc,
     std::vector<Dimension>& result, double& opRes);
 #endif
-} // namespace OHOS::Ace::StringExpression
+} // namespace Keels::Ace::StringExpression
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_STRING_EXPRESSION_H

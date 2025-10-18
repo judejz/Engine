@@ -18,7 +18,7 @@
 
 #include "impl_interface/base_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class MemoryStreamImpl : public BaseImpl {
@@ -30,5 +30,5 @@ protected:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

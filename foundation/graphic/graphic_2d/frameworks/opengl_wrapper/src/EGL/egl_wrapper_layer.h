@@ -20,7 +20,7 @@
 #include "egl_defs.h"
 #include "egl_system_layers_manager.h"
 
-namespace OHOS {
+namespace Keels {
 using GetNextLayerAddr = void* (*)(void*, const char*);
 using LayerInitFunc = EglWrapperFuncPointer (*)(const void*, GetNextLayerAddr);
 using LayerSetupFunc = EglWrapperFuncPointer (*)(const char*, EglWrapperFuncPointer);
@@ -56,5 +56,5 @@ private:
     bool iGraphicsLogic = false;
 #endif
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_LAYER_H

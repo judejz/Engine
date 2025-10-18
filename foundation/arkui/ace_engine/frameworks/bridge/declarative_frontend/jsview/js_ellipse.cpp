@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/shape/ellipse_model.h"
 #include "core/components_ng/pattern/shape/ellipse_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<EllipseModel> EllipseModel::instance_ = nullptr;
 std::mutex EllipseModel::mutex_;
@@ -44,9 +44,9 @@ EllipseModel* EllipseModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSEllipse::Create(const JSCallbackInfo& info)
 {
@@ -116,4 +116,4 @@ void JSEllipse::JSBind(BindingTarget globalObj)
         globalObj, JSEllipse::ConstructorCallback, JSEllipse::DestructorCallback);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

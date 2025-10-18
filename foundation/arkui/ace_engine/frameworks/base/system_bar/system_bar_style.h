@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class SystemBarStyle : public AceType {
     DECLARE_ACE_TYPE(SystemBarStyle, AceType)
 public:
@@ -28,5 +28,5 @@ public:
 
     static RefPtr<SystemBarStyle> CreateStyleFromJsObj(void* env, void* value);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_SYSTEM_BAR_SYSTEM_BAR_STYLE_H

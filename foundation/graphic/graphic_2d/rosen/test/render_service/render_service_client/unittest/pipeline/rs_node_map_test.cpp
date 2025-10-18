@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSNodeMapTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -177,4 +177,4 @@ HWTEST_F(RSNodeMapTest, GetAnimationFallbackNode001, TestSize.Level1)
     auto rsNode = RSNodeMap::MutableInstance().GetAnimationFallbackNode();
     EXPECT_NE(rsNode, nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

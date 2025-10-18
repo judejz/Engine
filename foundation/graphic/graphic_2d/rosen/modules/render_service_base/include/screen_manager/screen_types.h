@@ -19,7 +19,7 @@
 #include <cstdint>
 #include <type_traits>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // Logical ScreenId for both physical and virtual screen.
 using ScreenId = uint64_t;
@@ -268,6 +268,6 @@ inline int32_t ScreenRotationMapping(ScreenRotation screenCorrection)
                : static_cast<int32_t>(screenCorrection) * RS_ROTATION_90;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RS_BASE_SCREEN_TYPES

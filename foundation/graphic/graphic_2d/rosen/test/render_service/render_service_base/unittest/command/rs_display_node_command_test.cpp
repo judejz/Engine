@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSDisplayNodeCommandTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -279,4 +279,4 @@ HWTEST_F(RSDisplayNodeCommandTest, SetScbNodePid001, TestSize.Level1)
     DisplayNodeCommandHelper::SetScbNodePid(context, id, oldScbPids, currentScbPid);
     DisplayNodeCommandHelper::SetScbNodePid(context, 5, oldScbPids, currentScbPid);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

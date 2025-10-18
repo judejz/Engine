@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_COMMON_CONFIGURATION_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_COMMON_CONFIGURATION_H
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class CommonConfiguration {
 public:
     CommonConfiguration(bool enable) : enabled_(enable) {};
@@ -24,5 +24,5 @@ public:
     bool enabled_ = false;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_COMMON_CONFIGURATION_H

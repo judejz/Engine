@@ -34,7 +34,7 @@ using FrontendDialogCallback = std::function<void(const std::string& event, cons
 
 typedef struct napi_value__* napi_value;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 #ifndef WEARABLE_PRODUCT
 constexpr int32_t DEFAULT_DESIGN_WIDTH = 720;
@@ -340,6 +340,6 @@ protected:
     mutable std::mutex destructMutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_FRONTEND_H

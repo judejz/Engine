@@ -19,11 +19,11 @@
 #include <cstdint>
 #include "macros.h"
 
-namespace OHOS::AAFwk {
+namespace Keels::AAFwk {
 class WantParams;
-}; // namespace OHOS::AAFwk
+}; // namespace Keels::AAFwk
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT ModalUIExtensionProxy {
 public:
     ModalUIExtensionProxy() = default;
@@ -36,5 +36,5 @@ public:
      */
     virtual void SendData(const AAFwk::WantParams& params) = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_UI_EXTENSION_PROXY_H

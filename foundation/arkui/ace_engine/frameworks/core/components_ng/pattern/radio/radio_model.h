@@ -21,7 +21,7 @@
 
 #include "core/components_ng/pattern/radio/radio_event_hub.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT RadioModel {
 public:
@@ -48,6 +48,6 @@ private:
     static std::unique_ptr<RadioModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RADIO_RADIO_MODEL_H

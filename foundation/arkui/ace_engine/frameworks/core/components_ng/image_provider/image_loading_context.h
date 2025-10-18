@@ -24,7 +24,7 @@
 #include "core/components_ng/image_provider/image_provider.h"
 #include "core/components_ng/image_provider/image_state_manager.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using PendingMakeCanvasImageTask = std::function<void()>;
 // [ImageLoadingContext] do two things:
@@ -245,6 +245,6 @@ private:
     std::function<void(const uint32_t& dlNow, const uint32_t& dlTotal)> onProgressCallback_ = nullptr;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_IMAGE_LOADING_CONTEXT_H

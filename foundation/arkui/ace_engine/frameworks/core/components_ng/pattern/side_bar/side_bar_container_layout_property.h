@@ -24,7 +24,7 @@
 #include "core/image/image_source_info.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct ControlButtonStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(ControlButtonWidth, Dimension);
@@ -207,5 +207,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(SideBarContainerLayoutProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SIDE_BAR_SIDE_BAR_CONTAINER_LAYOUT_PROPERTY_H

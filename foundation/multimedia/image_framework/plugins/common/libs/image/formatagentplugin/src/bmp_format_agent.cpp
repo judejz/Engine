@@ -26,7 +26,7 @@
 #undef LOG_TAG
 #define LOG_TAG "BmpFormatAgent"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 namespace {
@@ -63,4 +63,4 @@ bool BmpFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
     return true;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

@@ -28,10 +28,10 @@
 
 #include "base/window/drag_window.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class DragWindowOhos : public DragWindow {
 public:
-    explicit DragWindowOhos(OHOS::sptr<OHOS::Rosen::Window> dragWindow) : dragWindow_(dragWindow) {}
+    explicit DragWindowOhos(Keels::sptr<Keels::Rosen::Window> dragWindow) : dragWindow_(dragWindow) {}
     ~DragWindowOhos() = default;
 
     void MoveTo(int32_t x, int32_t y) const override;
@@ -54,12 +54,12 @@ public:
     void DrawTextNG(const RefPtr<NG::Paragraph>& paragraph, const RefPtr<NG::TextPattern>& textPattern) override;
 
 private:
-    OHOS::sptr<Rosen::Window> dragWindow_;
+    Keels::sptr<Rosen::Window> dragWindow_;
 #ifdef ENABLE_ROSEN_BACKEND
     std::shared_ptr<Rosen::RSNode> rootNode_;
     std::shared_ptr<Rosen::RSUIDirector> rsUiDirector_;
 #endif
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_DRAG_WINDOW_OHOS_H

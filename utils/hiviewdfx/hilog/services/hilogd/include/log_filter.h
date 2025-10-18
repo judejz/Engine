@@ -22,7 +22,7 @@
 
 #include <hilog_cmd.h>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 struct LogFilter {
     uint16_t types;
@@ -62,5 +62,5 @@ struct LogFilter {
     }
 } __attribute__((__packed__));
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif // LOG_FILTER_H

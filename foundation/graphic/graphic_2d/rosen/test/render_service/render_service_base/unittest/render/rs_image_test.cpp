@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSImageTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -546,4 +546,4 @@ HWTEST_F(RSImageTest, dumpTest, TestSize.Level1)
     rsImage->dump(desc, 0);
     EXPECT_NE(desc, "dump ");
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

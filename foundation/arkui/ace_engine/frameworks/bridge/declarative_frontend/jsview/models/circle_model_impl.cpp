@@ -19,11 +19,11 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/shape/shape_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void CircleModelImpl::Create()
 {
-    RefPtr<Component> circleComponent = AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(ShapeType::CIRCLE);
+    RefPtr<Component> circleComponent = AceType::MakeRefPtr<Keels::Ace::ShapeComponent>(ShapeType::CIRCLE);
     ViewStackProcessor::GetInstance()->ClaimElementId(circleComponent);
     ViewStackProcessor::GetInstance()->Push(circleComponent);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

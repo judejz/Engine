@@ -15,11 +15,11 @@
 
 #include "core/components_v2/grid/grid_event.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 
 std::string GridEventInfo::ToJSONString() const
 {
     return std::string(R"("grid",{"first":)").append(std::to_string(scrollIndex_)).append("},null");
 }
 
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2

@@ -19,7 +19,7 @@
 
 #include "egl_wrapper_entry.h"
 #include "hook.h"
-namespace OHOS {
+namespace Keels {
 struct EglWrapperDispatchTable {
     enum { GLESV1_INDEX = 0, GLESV2_INDEX = 1 };
     inline EglWrapperDispatchTable() noexcept : isLoad(false) {}
@@ -46,6 +46,6 @@ extern GlHookTable g_glHookSingle;
 #endif
 
 using EglWrapperDispatchTablePtr = EglWrapperDispatchTable*;
-}; // namespace OHOS
+}; // namespace Keels
 
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_DEFS_H

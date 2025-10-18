@@ -21,7 +21,7 @@
 #include "nocopyable.h"
 #include "refbase.h"
 
-namespace OHOS {
+namespace Keels {
 class Parcel;
 
 class Parcelable : public virtual RefBase {
@@ -52,5 +52,5 @@ public:
 
     const uint8_t* ReadBuffer(size_t length);
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // MOCK_NATIVE_INCLUDE_PARCEL_H

@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/image_animator/image_animator_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t DEFAULT_DURATION = 1000; // ms
 constexpr int32_t DEFAULT_ITERATION = 1;
 constexpr FillMode DEFAULT_FILL_MODE = FillMode::FORWARDS;
@@ -399,4 +399,4 @@ void ResetImageAnimatorOnFinish(ArkUINodeHandle node)
     ImageAnimatorModelNG::SetOnFinish(frameNode, nullptr);
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

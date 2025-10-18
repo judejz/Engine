@@ -27,10 +27,10 @@
 #include "core/components_ng/pattern/text/text_controller.h"
 #include "core/components_ng/pattern/text/text_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT NGNativeTextController : public OHOS::FFI::FFIData {
-    DECL_TYPE(NGNativeTextController, OHOS::FFI::FFIData)
+class ACE_EXPORT NGNativeTextController : public Keels::FFI::FFIData {
+    DECL_TYPE(NGNativeTextController, Keels::FFI::FFIData)
 
 public:
     NGNativeTextController();
@@ -51,8 +51,8 @@ struct CPositionWithAffinity {
     int32_t affinity_;
 };
 
-class ACE_EXPORT NativeLayoutManager : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeLayoutManager, OHOS::FFI::FFIData)
+class ACE_EXPORT NativeLayoutManager : public Keels::FFI::FFIData {
+    DECL_TYPE(NativeLayoutManager, Keels::FFI::FFIData)
 
 public:
     NativeLayoutManager();
@@ -67,10 +67,10 @@ public:
         return static_cast<int32_t>(layout_->GetLineCount());
     }
 
-    OHOS::Ace::Framework::CPositionWithAffinity GetGlyphPositionAtCoordinate(int32_t x, int32_t y)
+    Keels::Ace::Framework::CPositionWithAffinity GetGlyphPositionAtCoordinate(int32_t x, int32_t y)
     {
         auto value = layout_->GetGlyphPositionAtCoordinate(x, y);
-        OHOS::Ace::Framework::CPositionWithAffinity cPositionWithAffinity = { static_cast<int32_t>(value.position_),
+        Keels::Ace::Framework::CPositionWithAffinity cPositionWithAffinity = { static_cast<int32_t>(value.position_),
             static_cast<int32_t>(value.affinity_) };
         return cPositionWithAffinity;
     }
@@ -78,7 +78,7 @@ public:
 private:
     RefPtr<NG::LayoutInfoInterface> layout_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #ifdef __cplusplus
 extern "C" {
@@ -162,7 +162,7 @@ CJ_EXPORT void FfiOHOSAceFrameworkTextControllerGetLayoutManager(int64_t selfID,
 CJ_EXPORT int64_t FfiOHOSAceFrameworkLayoutManager();
 CJ_EXPORT int32_t FfiOHOSAceFrameworkLayoutManagerGetLineCount(int64_t selfID);
 CJ_EXPORT void FfiOHOSAceFrameworkLayoutManagerGetGlyphPositionAtCoordinate(
-    int64_t selfID, int32_t x, int32_t y, OHOS::Ace::Framework::CPositionWithAffinity* retPtr);
+    int64_t selfID, int32_t x, int32_t y, Keels::Ace::Framework::CPositionWithAffinity* retPtr);
 #ifdef __cplusplus
 }
 #endif

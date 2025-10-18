@@ -27,7 +27,7 @@ struct JsFrames {
     uintptr_t* nativePointer = nullptr;
 };
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class EventRunner;
 } // namespace AppExecFwk
@@ -67,5 +67,5 @@ public:
     Runtime& operator=(Runtime&&) = delete;
 };
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_RUNTIME_RUNTIME_H

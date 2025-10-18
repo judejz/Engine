@@ -59,7 +59,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/event/package/package_event_proxy.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double HALF = 0.5;
 constexpr double PARENT_PAGE_OFFSET = 0.2;
@@ -1161,7 +1161,7 @@ void NavigationGroupNode::OnAttachToMainTree(bool recursive)
     }
     auto* eventProxy = PackageEventProxy::GetInstance();
     if (eventProxy) {
-        auto container = OHOS::Ace::Container::CurrentSafely();
+        auto container = Keels::Ace::Container::CurrentSafely();
         CHECK_NULL_VOID(container);
         auto navigationRoute = container->GetNavigationRoute();
         CHECK_NULL_VOID(navigationRoute);
@@ -1289,4 +1289,4 @@ void NavigationGroupNode::DealRemoveDestination(const RefPtr<NavDestinationGroup
     }
     contentNode_->RemoveChild(navDestination, true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

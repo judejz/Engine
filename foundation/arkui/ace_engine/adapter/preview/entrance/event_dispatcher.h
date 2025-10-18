@@ -27,7 +27,7 @@
 #include "flutter/shell/platform/glfw/public/flutter_glfw.h"
 #endif
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class ACE_FORCE_EXPORT EventDispatcher : public Singleton<EventDispatcher> {
     DECLARE_SINGLETON(EventDispatcher);
@@ -54,6 +54,6 @@ private:
 #endif
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_ENTRANCE_EVENT_DISPATCHER_H

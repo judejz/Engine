@@ -5,7 +5,7 @@
   "libraryPath":"libimageformatagent.z.so",
   "classes": [
     {
-      "className":"OHOS::ImagePlugin::JpegFormatAgent",
+      "className":"Keels::ImagePlugin::JpegFormatAgent",
       "services": [
         {
           "interfaceID":1,
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "className":"OHOS::ImagePlugin::PngFormatAgent",
+      "className":"Keels::ImagePlugin::PngFormatAgent",
       "services": [
         {
           "interfaceID":1,
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "className":"OHOS::ImagePlugin::GifFormatAgent",
+      "className":"Keels::ImagePlugin::GifFormatAgent",
       "services": [
         {
           "interfaceID":1,
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "className":"OHOS::ImagePlugin::HeifFormatAgent",
+      "className":"Keels::ImagePlugin::HeifFormatAgent",
       "services": [
         {
           "interfaceID":1,
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "className":"OHOS::ImagePlugin::WebpFormatAgent",
+      "className":"Keels::ImagePlugin::WebpFormatAgent",
       "services": [
         {
           "interfaceID":1,
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "className":"OHOS::ImagePlugin::BmpFormatAgent",
+      "className":"Keels::ImagePlugin::BmpFormatAgent",
       "services": [
         {
           "interfaceID":1,
@@ -107,7 +107,7 @@
       ]
     },
     {
-      "className":"OHOS::ImagePlugin::WbmpFormatAgent",
+      "className":"Keels::ImagePlugin::WbmpFormatAgent",
       "services": [
         {
           "interfaceID":1,
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "className":"OHOS::ImagePlugin::SvgFormatAgent",
+      "className":"Keels::ImagePlugin::SvgFormatAgent",
       "services": [
         {
           "interfaceID":1,
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "className":"OHOS::ImagePlugin::RawFormatAgent",
+      "className":"Keels::ImagePlugin::RawFormatAgent",
       "services": [
         {
           "interfaceID":1,

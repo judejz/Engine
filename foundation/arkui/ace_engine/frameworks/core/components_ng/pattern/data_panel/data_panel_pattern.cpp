@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/data_panel/data_panel_paint_property.h"
 #include "core/components_ng/render/animation_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void DataPanelPattern::OnAttachToFrameNode() {}
 
@@ -127,4 +127,4 @@ RefPtr<FrameNode> DataPanelPattern::BuildContentModifierNode()
     DataPanelConfiguration config(tmpArry, max, enabled);
     return (makeFunc_.value())(config);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

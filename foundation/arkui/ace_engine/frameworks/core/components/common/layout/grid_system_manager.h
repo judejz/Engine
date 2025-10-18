@@ -23,7 +23,7 @@
 #include "core/components/common/layout/grid_layout_info.h"
 #include "core/components/common/layout/screen_system_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class GridColumnInfo;
 struct SystemGridInfo {
@@ -86,6 +86,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(GridSystemManager);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_LAYOUT_GRID_SYSTEM_MANAGER_H

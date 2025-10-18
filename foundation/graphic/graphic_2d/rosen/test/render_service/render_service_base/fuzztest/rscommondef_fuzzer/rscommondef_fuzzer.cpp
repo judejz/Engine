@@ -28,7 +28,7 @@
 #include "common/rs_common_def.cpp"
 #include "common/rs_common_def.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -103,13 +103,13 @@ bool DoMemObject(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoInline(data, size);    // inline
-    OHOS::Rosen::DoMemObject(data, size); // MemObject
+    Keels::Rosen::DoInline(data, size);    // inline
+    Keels::Rosen::DoMemObject(data, size); // MemObject
     return 0;
 }

@@ -20,13 +20,13 @@
 #include "heif_decoder_interface.h"
 #include "input_data_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifDecoderWrapper {
 public:
     static std::unique_ptr<HeifDecoderInterface> CreateHeifDecoderInterface(InputDataStream& stream);
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HEIF_DECODER_WRAPPER_H

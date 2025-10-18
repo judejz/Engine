@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/linear_split/linear_split_layout_property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<LinearSplitModel> LinearSplitModel::instance_ = nullptr;
 std::mutex LinearSplitModel::mutex_;
@@ -48,9 +48,9 @@ LinearSplitModel* LinearSplitModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void LinearSplitModelNG::Create(SplitType splitType)
 {
     std::string tag = splitType == SplitType::ROW_SPLIT ? V2::ROW_SPLIT_ETS_TAG : V2::COLUMN_SPLIT_ETS_TAG;
@@ -83,5 +83,5 @@ void LinearSplitModelNG::SetDivider(FrameNode* frameNode, NG::SplitType splitTyp
     CHECK_NULL_VOID(frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearSplitLayoutProperty, Divider, divider, frameNode);
 }
-} // namespace OHOS::Ace::NG
-// namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
+// namespace Keels::Ace::NG

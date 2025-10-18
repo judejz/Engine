@@ -27,7 +27,7 @@
 
 #include "pipeline/rs_render_display_sync.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -198,19 +198,19 @@ bool DoGetNearestFrameRate(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoGetId(data, size);
-    OHOS::Rosen::DoOnFrameSkip(data, size);
-    OHOS::Rosen::DoSetExpectedFrameRateRange(data, size);
-    OHOS::Rosen::DoGetExpectedFrameRange(data, size);
-    OHOS::Rosen::DoSetAnimateResult(data, size);
-    OHOS::Rosen::DoGetAnimateResult(data, size);
-    OHOS::Rosen::DoCalcSkipRateCount(data, size);
-    OHOS::Rosen::DoGetNearestFrameRate(data, size);
+    Keels::Rosen::DoGetId(data, size);
+    Keels::Rosen::DoOnFrameSkip(data, size);
+    Keels::Rosen::DoSetExpectedFrameRateRange(data, size);
+    Keels::Rosen::DoGetExpectedFrameRange(data, size);
+    Keels::Rosen::DoSetAnimateResult(data, size);
+    Keels::Rosen::DoGetAnimateResult(data, size);
+    Keels::Rosen::DoCalcSkipRateCount(data, size);
+    Keels::Rosen::DoGetNearestFrameRate(data, size);
     return 0;
 }

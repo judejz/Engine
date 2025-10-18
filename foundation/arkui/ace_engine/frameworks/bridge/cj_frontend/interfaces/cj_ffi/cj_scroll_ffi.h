@@ -27,10 +27,10 @@
 using VectorInt32Ptr = void*;
 using VectorFloat32Ptr = void*;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT NativeNGScroller : public OHOS::FFI::FFIData {
-    DECL_TYPE(Scroller, OHOS::FFI::FFIData)
+class ACE_EXPORT NativeNGScroller : public Keels::FFI::FFIData {
+    DECL_TYPE(Scroller, Keels::FFI::FFIData)
 public:
     NativeNGScroller();
 
@@ -75,7 +75,7 @@ private:
     RefPtr<ScrollProxy> scrollBarProxy_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 struct ScrollSnapOptionsParams {

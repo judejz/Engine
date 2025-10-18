@@ -26,7 +26,7 @@
 #include "test/fuzztest/utilmost_fuzzer/radius.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using ShapePoint = std::pair<Dimension, Dimension>;
 using ShapePoints = std::vector<ShapePoint>;
@@ -534,6 +534,6 @@ private:
     Radius bottomLeftRadius_ = Radius(-1.0);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_SHAPE_H

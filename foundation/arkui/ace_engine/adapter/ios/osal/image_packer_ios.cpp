@@ -15,7 +15,7 @@
 
 #include "image_packer_ios.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<ImagePacker> ImagePacker::Create()
 {
     return nullptr;
@@ -35,4 +35,4 @@ uint32_t ImagePackerIos::FinalizePacking(int64_t& packedSize)
 {
     return 0;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -24,7 +24,7 @@
 #include "image/gpu_context.h"
 #include "src/core/SkOpts.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr float BLUR_SIGMA_SCALE = 0.57735f;
 enum BLUR_COLOR_MODE : int {
@@ -153,6 +153,6 @@ protected:
     friend RSB_EXPORT std::shared_ptr<RSFilter> operator*(const std::shared_ptr<RSFilter>& lhs, float rhs);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_ENGINE_CORE_RENDER_RS_FILTER_H

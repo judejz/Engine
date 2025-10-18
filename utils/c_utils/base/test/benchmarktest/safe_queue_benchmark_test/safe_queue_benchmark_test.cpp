@@ -24,7 +24,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 const unsigned int QUEUE_SLOTS = 10;
@@ -438,6 +438,6 @@ BENCHMARK_F(BenchmarkSafeQueue, testMutilthreadEraseAndEmptyConcurrently)(benchm
     BENCHMARK_LOGD("SafeQueue testMutilthreadEraseAndEmptyConcurrently end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

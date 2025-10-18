@@ -19,7 +19,7 @@
 #include "command/rs_command_templates.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum RSRootNodeCommandType : uint16_t {
@@ -52,6 +52,6 @@ ADD_COMMAND(
                                              RootNodeCommandHelper::UpdateSuggestedBufferSize, NodeId, float, float))
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_ROOT_COMMAND_RS_ROOT_NODE_COMMAND_H

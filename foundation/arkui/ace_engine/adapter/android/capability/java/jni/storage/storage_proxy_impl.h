@@ -19,7 +19,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/storage/storage_interface.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class StorageProxyImpl final : public StorageInterface {
 public:
@@ -31,6 +31,6 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(StorageProxyImpl);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_STORAGE_STORAGE_PROXY_IMPL_H

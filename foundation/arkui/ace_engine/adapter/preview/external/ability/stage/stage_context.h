@@ -27,7 +27,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class StageContext : public Context {
     DECLARE_ACE_TYPE(StageContext, Context);
 
@@ -45,6 +45,6 @@ private:
     RefPtr<StagePkgContextInfo> pkgContextInfo_;
     ACE_DISALLOW_COPY_AND_MOVE(StageContext);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_ABILITY_STAGE_CONTEXT_H

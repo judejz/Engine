@@ -18,7 +18,7 @@
 #include "frameworks/bridge/common/utils/utils.h"
 #include "frameworks/core/components/svg/svg_tspan_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMSvgTspan::DOMSvgTspan(NodeId nodeId, const std::string& nodeName) : DOMSvgText(nodeId, nodeName) {}
 
@@ -30,4 +30,4 @@ void DOMSvgTspan::PrepareSpecializedComponent()
     DOMSvgText::PrepareSpecializedComponent();
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

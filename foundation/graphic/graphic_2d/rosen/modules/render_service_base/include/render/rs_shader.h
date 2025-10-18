@@ -20,7 +20,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSShader {
 public:
@@ -41,6 +41,6 @@ private:
     std::shared_ptr<Drawing::ShaderEffect> drShader_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_SHADER_H

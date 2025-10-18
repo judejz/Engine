@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/model/model_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 ModelPaintMethod::ModelPaintMethod(const WeakPtr<ModelAdapterWrapper>& adapter) : modelAdapter_(adapter) {}
 
@@ -47,4 +47,4 @@ void ModelPaintMethod::PerformPaint(RSCanvas& canvas, PaintWrapper* paintWrapper
     CHECK_NULL_VOID(paintProperty);
     adapter->OnPaint3D(paintProperty);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

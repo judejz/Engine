@@ -22,7 +22,7 @@
 #include "utils/matrix.h"
 #include "utils/rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct KawaseParameter {
     Drawing::Rect src;
@@ -99,5 +99,5 @@ private:
     std::shared_ptr<Drawing::RuntimeEffect> blurEffectAF_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_KAWASE_BLUR_H

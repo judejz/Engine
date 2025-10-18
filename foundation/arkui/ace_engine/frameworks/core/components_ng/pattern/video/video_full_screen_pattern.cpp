@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/video/video_full_screen_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void VideoFullScreenPattern::InitFullScreenParam(const RefPtr<VideoPattern>& videoPattern,
     const RefPtr<RenderSurface>& renderSurface, const RefPtr<MediaPlayer>& mediaPlayer,
     const RefPtr<RenderContext>& context)
@@ -142,4 +142,4 @@ void VideoFullScreenPattern::UpdateState()
     fullScreenNode->MarkModifyDone();
     fullScreenNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF_AND_CHILD);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

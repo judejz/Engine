@@ -18,7 +18,7 @@
 
 #include "mmi_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MMI {
 #ifndef RET_OK
 #define RET_OK (0)
@@ -415,5 +415,5 @@ inline constexpr int32_t INVALID_PID { -1 };
         }                                              \
     } while (0)
 } // namespace MMI
-} // namespace OHOS
+} // namespace Keels
 #endif // DEFINE_MULTIMODAL_H

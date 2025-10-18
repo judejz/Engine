@@ -18,7 +18,7 @@
 #include <algorithm>
 #include <optional>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 void CheckExtremePoint(const LeastSquareImpl& axis, double extremX, uint32_t valSize)
 {
@@ -197,4 +197,4 @@ void VelocityTracker::DumpVelocityPoints() const
     func(xAxis_, "xAxis");
     func(yAxis_, "yAxis");
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

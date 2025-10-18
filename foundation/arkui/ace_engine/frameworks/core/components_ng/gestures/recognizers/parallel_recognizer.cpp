@@ -24,7 +24,7 @@
 #include "core/components_ng/gestures/gesture_referee.h"
 #include "core/components_ng/gestures/recognizers/gesture_recognizer.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void ParallelRecognizer::OnAccepted()
 {
@@ -234,4 +234,4 @@ void ParallelRecognizer::ForceCleanRecognizer()
     MultiFingersRecognizer::ForceCleanRecognizer();
     currentBatchRecognizer_ = nullptr;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

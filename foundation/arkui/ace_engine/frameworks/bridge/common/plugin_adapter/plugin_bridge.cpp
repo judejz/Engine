@@ -19,7 +19,7 @@
 #include "core/common/ace_application_info.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void PluginBridge::ProcessSystemParam(std::unique_ptr<JsonValue>& infoList)
 {
     std::string tmp = SystemProperties::GetBrand();
@@ -100,4 +100,4 @@ std::pair<std::string, bool> PluginBridge::GetDeviceInfo()
     }
     return std::make_pair<std::string, bool>(infoList->ToString(), std::move(isParamValid));
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

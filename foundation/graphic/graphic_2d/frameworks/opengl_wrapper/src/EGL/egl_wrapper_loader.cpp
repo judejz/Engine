@@ -23,8 +23,8 @@
 #include "egl_defs.h"
 #include "wrapper_log.h"
 
-using namespace OHOS;
-namespace OHOS {
+using namespace Keels;
+namespace Keels {
 namespace {
 #if (defined(__aarch64__) || defined(__x86_64__))
 constexpr const char* VENDOR_LIB_PATH = "/vendor/lib64/chipsetsdk/";
@@ -262,4 +262,4 @@ void* EglWrapperLoader::GetProcAddrFromDriver(const char* name)
 
     return func;
 }
-} // namespace OHOS
+} // namespace Keels

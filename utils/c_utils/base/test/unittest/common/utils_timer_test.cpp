@@ -24,7 +24,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 int64_t CurMs()
 {
@@ -404,4 +404,4 @@ HWTEST_F(UtilsTimerTest, testTimer013, TestSize.Level0)
     timer1.Shutdown(false);
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

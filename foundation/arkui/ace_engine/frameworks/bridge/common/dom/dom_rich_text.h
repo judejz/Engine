@@ -19,7 +19,7 @@
 #include "core/components/web/web_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMRichText final : public DOMNode {
     DECLARE_ACE_TYPE(DOMRichText, DOMNode);
@@ -41,6 +41,6 @@ private:
     RefPtr<WebComponent> childComponent_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_RICH_TEXT_H

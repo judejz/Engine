@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/slider/slider_model_ng.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct SliderLayoutStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(SliderMode, SliderModel::SliderMode)
     ACE_DEFINE_PROPERTY_GROUP_ITEM(Direction, Axis)
@@ -70,5 +70,5 @@ struct SliderTipStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(TipColor, Color)
     ACE_DEFINE_PROPERTY_GROUP_ITEM(CustomContent, std::string)
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SLIDER_SLIDER_STYLE_H

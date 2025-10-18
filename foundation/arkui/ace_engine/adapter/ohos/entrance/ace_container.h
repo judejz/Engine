@@ -45,16 +45,16 @@
 #include "core/components/common/layout/constants.h"
 #include "core/pipeline/pipeline_context.h"
 
-namespace OHOS::Accessibility {
+namespace Keels::Accessibility {
 class AccessibilityElementInfo;
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class FontManager;
 }
 
-namespace OHOS::Ace::Platform {
-using UIEnvCallback = std::function<void(const OHOS::Ace::RefPtr<OHOS::Ace::PipelineContext>& context)>;
+namespace Keels::Ace::Platform {
+using UIEnvCallback = std::function<void(const Keels::Ace::RefPtr<Keels::Ace::PipelineContext>& context)>;
 using SharePanelCallback = std::function<void(const std::string& bundleName, const std::string& abilityName)>;
 
 struct ParsedConfig {
@@ -86,15 +86,15 @@ class ACE_FORCE_EXPORT AceContainer : public Container, public JsMessageDispatch
     DECLARE_ACE_TYPE(AceContainer, Container, JsMessageDispatcher);
 
 public:
-    AceContainer(int32_t instanceId, FrontendType type, std::shared_ptr<OHOS::AppExecFwk::Ability> aceAbility,
+    AceContainer(int32_t instanceId, FrontendType type, std::shared_ptr<Keels::AppExecFwk::Ability> aceAbility,
         std::unique_ptr<PlatformEventCallback> callback, bool useCurrentEventRunner = false,
         bool useNewPipeline = false);
-    AceContainer(int32_t instanceId, FrontendType type, std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext,
-        std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
+    AceContainer(int32_t instanceId, FrontendType type, std::weak_ptr<Keels::AbilityRuntime::Context> runtimeContext,
+        std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
         bool useCurrentEventRunner = false, bool isSubContainer = false, bool useNewPipeline = false);
 
-    AceContainer(int32_t instanceId, FrontendType type, std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext,
-        std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
+    AceContainer(int32_t instanceId, FrontendType type, std::weak_ptr<Keels::AbilityRuntime::Context> runtimeContext,
+        std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
         std::shared_ptr<TaskWrapper> taskWrapper, bool useCurrentEventRunner = false, bool isSubContainer = false,
         bool useNewPipeline = false);
 
@@ -319,7 +319,7 @@ public:
 
     void ForceFullGC() override;
 
-    void SetLocalStorage(NativeReference* storage, const std::shared_ptr<OHOS::AbilityRuntime::Context>& context);
+    void SetLocalStorage(NativeReference* storage, const std::shared_ptr<Keels::AbilityRuntime::Context>& context);
 
     bool ParseThemeConfig(const std::string& themeConfig);
 
@@ -414,7 +414,7 @@ public:
     bool IsTransparentBg() const;
 
     static void CreateContainer(int32_t instanceId, FrontendType type, const std::string& instanceName,
-        std::shared_ptr<OHOS::AppExecFwk::Ability> aceAbility, std::unique_ptr<PlatformEventCallback> callback,
+        std::shared_ptr<Keels::AppExecFwk::Ability> aceAbility, std::unique_ptr<PlatformEventCallback> callback,
         bool useCurrentEventRunner = false, bool useNewPipeline = false);
 
     static void DestroyContainer(int32_t instanceId, const std::function<void()>& destroyCallback = nullptr);
@@ -442,13 +442,13 @@ public:
         const std::vector<std::string>& paths);
     static void AddLibPath(int32_t instanceId, const std::vector<std::string>& libPath);
     static void SetView(const RefPtr<AceView>& view, double density, int32_t width, int32_t height,
-        sptr<OHOS::Rosen::Window> rsWindow, UIEnvCallback callback = nullptr);
+        sptr<Keels::Rosen::Window> rsWindow, UIEnvCallback callback = nullptr);
     static UIContentErrorCode SetViewNew(
-        const RefPtr<AceView>& view, double density, float width, float height, sptr<OHOS::Rosen::Window> rsWindow);
-    static void SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window> uiWindow);
-    static sptr<OHOS::Rosen::Window> GetUIWindow(int32_t instanceId);
-    static OHOS::AppExecFwk::Ability* GetAbility(int32_t instanceId);
-    static OHOS::AbilityRuntime::Context* GetRuntimeContext(int32_t instanceId);
+        const RefPtr<AceView>& view, double density, float width, float height, sptr<Keels::Rosen::Window> rsWindow);
+    static void SetUIWindow(int32_t instanceId, sptr<Keels::Rosen::Window> uiWindow);
+    static sptr<Keels::Rosen::Window> GetUIWindow(int32_t instanceId);
+    static Keels::AppExecFwk::Ability* GetAbility(int32_t instanceId);
+    static Keels::AbilityRuntime::Context* GetRuntimeContext(int32_t instanceId);
     static void SetWindowStyle(int32_t instanceId, WindowModal windowModal, ColorScheme colorScheme);
     static std::pair<std::string, UIContentErrorCode> RestoreRouterStack(
         int32_t instanceId, const std::string& contentInfo);
@@ -504,7 +504,7 @@ public:
     void InitializeSubContainer(int32_t parentContainerId);
     static void SetDialogCallback(int32_t instanceId, FrontendDialogCallback callback);
 
-    std::shared_ptr<OHOS::AbilityRuntime::Context> GetAbilityContextByModule(
+    std::shared_ptr<Keels::AbilityRuntime::Context> GetAbilityContextByModule(
         const std::string& bundle, const std::string& module);
 
     void UpdateConfiguration(const ParsedConfig& parsedConfig, const std::string& configuration);
@@ -544,14 +544,14 @@ public:
         return webHapPath_;
     }
 
-    NG::SafeAreaInsets GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType type);
+    NG::SafeAreaInsets GetViewSafeAreaByType(Keels::Rosen::AvoidAreaType type);
 
     NG::SafeAreaInsets GetKeyboardSafeArea() override;
 
     Rosen::AvoidArea GetAvoidAreaByType(Rosen::AvoidAreaType type);
 
     // ArkTSCard
-    void UpdateFormSharedImage(const std::map<std::string, sptr<OHOS::AppExecFwk::FormAshmem>>& imageDataMap);
+    void UpdateFormSharedImage(const std::map<std::string, sptr<Keels::AppExecFwk::FormAshmem>>& imageDataMap);
     void UpdateResource();
 
     void GetNamesOfSharedImage(std::vector<std::string>& picNameArray);
@@ -651,8 +651,8 @@ public:
 
     void RegisterOverlayNodePositionsUpdateCallback(const std::function<void(std::vector<Ace::RectF>)>&& callback);
 
-    OHOS::Rosen::WMError RegisterAvoidAreaChangeListener(sptr<OHOS::Rosen::IAvoidAreaChangedListener>& listener);
-    OHOS::Rosen::WMError UnregisterAvoidAreaChangeListener(sptr<OHOS::Rosen::IAvoidAreaChangedListener>& listener);
+    Keels::Rosen::WMError RegisterAvoidAreaChangeListener(sptr<Keels::Rosen::IAvoidAreaChangedListener>& listener);
+    Keels::Rosen::WMError UnregisterAvoidAreaChangeListener(sptr<Keels::Rosen::IAvoidAreaChangedListener>& listener);
 
     bool NeedFullUpdate(uint32_t limitKey);
     void NotifyDensityUpdate();
@@ -683,10 +683,10 @@ private:
 
     void AttachView(std::shared_ptr<Window> window, const RefPtr<AceView>& view, double density, float width,
         float height, uint32_t windowId, UIEnvCallback callback = nullptr);
-    void SetUIWindowInner(sptr<OHOS::Rosen::Window> uiWindow);
-    sptr<OHOS::Rosen::Window> GetUIWindowInner() const;
-    std::weak_ptr<OHOS::AppExecFwk::Ability> GetAbilityInner() const;
-    std::weak_ptr<OHOS::AbilityRuntime::Context> GetRuntimeContextInner() const;
+    void SetUIWindowInner(sptr<Keels::Rosen::Window> uiWindow);
+    sptr<Keels::Rosen::Window> GetUIWindowInner() const;
+    std::weak_ptr<Keels::AppExecFwk::Ability> GetAbilityInner() const;
+    std::weak_ptr<Keels::AbilityRuntime::Context> GetRuntimeContextInner() const;
 
     void RegisterStopDragCallback(int32_t pointerId, StopDragCallback&& stopDragCallback);
     void SetFontScaleAndWeightScale(const ParsedConfig& parsedConfig, ConfigurationChange& configurationChange);
@@ -711,16 +711,16 @@ private:
     WindowModal windowModal_ { WindowModal::NORMAL };
     ColorScheme colorScheme_ { ColorScheme::FIRST_VALUE };
     ResourceInfo resourceInfo_;
-    std::weak_ptr<OHOS::AppExecFwk::Ability> aceAbility_;
-    std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext_;
-    std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo_;
+    std::weak_ptr<Keels::AppExecFwk::Ability> aceAbility_;
+    std::weak_ptr<Keels::AbilityRuntime::Context> runtimeContext_;
+    std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo_;
     void* sharedRuntime_ = nullptr;
     std::string pageProfile_;
     int32_t pageId_ = 0;
     bool useCurrentEventRunner_ = false;
-    sptr<OHOS::Rosen::Window> uiWindow_ = nullptr;
+    sptr<Keels::Rosen::Window> uiWindow_ = nullptr;
     std::string windowName_;
-    uint32_t windowId_ = OHOS::Rosen::INVALID_WINDOW_ID;
+    uint32_t windowId_ = Keels::Rosen::INVALID_WINDOW_ID;
     float windowScale_ = 1.0f;
     sptr<IRemoteObject> token_;
     sptr<IRemoteObject> parentToken_;
@@ -767,6 +767,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(AceContainer);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_CPP_ACE_CONTAINER_H

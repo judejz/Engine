@@ -28,7 +28,7 @@
 constexpr int32_t MAX_TEXTURE_SIZE = 500000;
 constexpr int32_t MAX_SURFACE_SIZE = 8000;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 WebLayoutAlgorithm::WebLayoutAlgorithm() = default;
 
 void WebLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
@@ -62,4 +62,4 @@ bool WebLayoutAlgorithm::IsValidRootLayer(int32_t x, RenderMode renderMode)
     }
     return x > 0 && x <= maxSize;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/scroll/inner/scroll_bar_overlay_modifier.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void GridPaintMethod::PaintEdgeEffect(PaintWrapper* paintWrapper, RSCanvas& canvas)
 {
     auto edgeEffect = edgeEffect_.Upgrade();
@@ -53,4 +53,4 @@ void GridPaintMethod::UpdateOverlayModifier(PaintWrapper* paintWrapper)
     scrollBarOverlayModifier->SetBarColor(scrollBar->GetForegroundColor());
     scrollBar->SetOpacityAnimationType(OpacityAnimationType::NONE);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

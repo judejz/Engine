@@ -25,7 +25,7 @@
 #include "core/components_ng/render/image_painter.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const FontWeight FONT_WEIGHT_CONVERT_MAP[] = {
     FontWeight::W100,
@@ -70,7 +70,7 @@ float CalCounterWidth(const RefPtr<TextFieldPattern>& textFieldPattern)
 }
 } // namespace
 
-TextFieldContentModifier::TextFieldContentModifier(const WeakPtr<OHOS::Ace::NG::Pattern>& pattern) : pattern_(pattern)
+TextFieldContentModifier::TextFieldContentModifier(const WeakPtr<Keels::Ace::NG::Pattern>& pattern) : pattern_(pattern)
 {
     SetDefaultAnimatablePropertyValue();
     SetDefaultPropertyValue();
@@ -367,7 +367,7 @@ void TextFieldContentModifier::SetTextOverflow(const TextOverflow value)
     }
 }
 
-void TextFieldContentModifier::SetFontStyle(const OHOS::Ace::FontStyle& value)
+void TextFieldContentModifier::SetFontStyle(const Keels::Ace::FontStyle& value)
 {
     if (fontStyle_->Get() != static_cast<int32_t>(value)) {
         fontStyle_->Set(static_cast<int32_t>(value));
@@ -615,4 +615,4 @@ void TextFieldContentModifier::UpdateTextDecorationMeasureFlag(PropertyChangeFla
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

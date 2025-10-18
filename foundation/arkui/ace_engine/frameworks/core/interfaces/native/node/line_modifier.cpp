@@ -20,15 +20,15 @@
 #include "core/components/common/layout/constants.h"
 #include "base/geometry/shape.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SetStartPoint(
     ArkUINodeHandle node, const ArkUI_Float32* pointValues, const ArkUI_Int32* pointUnits, const char* pointStr[])
 {
     ShapePoint point;
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    point.first = Dimension(pointValues[0], static_cast<OHOS::Ace::DimensionUnit>(pointUnits[0]));
-    point.second = Dimension(pointValues[1], static_cast<OHOS::Ace::DimensionUnit>(pointUnits[1]));
+    point.first = Dimension(pointValues[0], static_cast<Keels::Ace::DimensionUnit>(pointUnits[0]));
+    point.second = Dimension(pointValues[1], static_cast<Keels::Ace::DimensionUnit>(pointUnits[1]));
     LineModelNG::StartPoint(frameNode, point);
 }
 
@@ -48,8 +48,8 @@ void SetEndPoint(
     ShapePoint point;
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    point.first = Dimension(pointValues[0], static_cast<OHOS::Ace::DimensionUnit>(pointUnits[0]));
-    point.second = Dimension(pointValues[1], static_cast<OHOS::Ace::DimensionUnit>(pointUnits[1]));
+    point.first = Dimension(pointValues[0], static_cast<Keels::Ace::DimensionUnit>(pointUnits[0]));
+    point.second = Dimension(pointValues[1], static_cast<Keels::Ace::DimensionUnit>(pointUnits[1]));
     LineModelNG::EndPoint(frameNode, point);
 }
 
@@ -76,4 +76,4 @@ const CJUILineModifier* GetCJUILineModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

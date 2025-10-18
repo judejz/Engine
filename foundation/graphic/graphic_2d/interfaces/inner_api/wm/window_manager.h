@@ -26,7 +26,7 @@
 #include <../wmclient/iscreen_shot_callback.h>
 #include <../wmclient/iwindow_shot_callback.h>
 
-namespace OHOS {
+namespace Keels {
 /**
  * @brief The IWindowManager class is an abstract definition of windows manager.
  *        Provides a series of client/interfaces for window management, event processing, etc.
@@ -104,6 +104,6 @@ private:
 
     void init();
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WM_WINDOW_MANAGER_H

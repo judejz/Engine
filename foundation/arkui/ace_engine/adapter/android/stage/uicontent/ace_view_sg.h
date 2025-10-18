@@ -32,7 +32,7 @@
 #include "adapter/android/entrance/java/jni/virtual_rs_window.h"
 #endif
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class ACE_FORCE_EXPORT AceViewSG : public AceView {
 public:
     explicit AceViewSG(int32_t id) : instanceId_(id)
@@ -44,7 +44,7 @@ public:
     ~AceViewSG() override = default;
 
     static AceViewSG* CreateView(int32_t instanceId);
-    static void SurfaceCreated(AceViewSG* view, OHOS::Rosen::Window* window);
+    static void SurfaceCreated(AceViewSG* view, Keels::Rosen::Window* window);
     static void SurfaceChanged(AceViewSG* view, int32_t width, int32_t height, int32_t orientation,
         WindowSizeChangeReason type = WindowSizeChangeReason::UNDEFINED);
     static void SurfacePositionChanged(AceViewSG* view, int32_t posX, int32_t posY);
@@ -97,16 +97,16 @@ public:
     }
 #endif
     bool DispatchBasicEvent(const std::vector<TouchEvent>& touchEvents);
-    bool DispatchTouchEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent);
+    bool DispatchTouchEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent);
     bool DispatchKeyEvent(const KeyEventInfo& eventInfo);
     bool DispatchMouseEvent(const std::vector<uint8_t>& data);
 
     void DispatchEventToPerf(const TouchEvent& pointerEvent);
     void DispatchEventToPerf(const KeyEvent& keyEvent);
 
-    void ProcessTouchEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent);
-    void ProcessDragEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent,
-        const RefPtr<OHOS::Ace::NG::FrameNode>& node = nullptr);
+    void ProcessTouchEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent);
+    void ProcessDragEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent,
+        const RefPtr<Keels::Ace::NG::FrameNode>& node = nullptr);
 
     void NotifySurfaceDestroyed() const;
     void NotifySurfaceChanged(int32_t width, int32_t height, WindowSizeChangeReason type);
@@ -155,6 +155,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(AceViewSG);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ACE_VIEW_SG_H

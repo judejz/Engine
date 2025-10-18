@@ -26,7 +26,7 @@
 #include "core/common/container.h"
 #include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 template<typename T>
 class sptr;
 namespace Rosen {
@@ -34,9 +34,9 @@ class AvoidArea;
 enum class WSError;
 class OccupiedAreaChangeInfo;
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t UI_EXTENSION_UNKNOW_ID = 0;
 constexpr int32_t UI_EXTENSION_ID_FIRST_MAX = 10;
@@ -125,9 +125,9 @@ private:
     WeakPtr<UIExtensionPattern> uiExtensionFocused_;
     WeakPtr<SecurityUIExtensionPattern> securityUiExtensionFocused_;
     WeakPtr<SessionWrapper> sessionWrapper_;
-    std::map<int32_t, OHOS::Ace::WeakPtr<UIExtensionPattern>> aliveUIExtensions_;
-    std::map<int32_t, OHOS::Ace::WeakPtr<SecurityUIExtensionPattern>> aliveSecurityUIExtensions_;
+    std::map<int32_t, Keels::Ace::WeakPtr<UIExtensionPattern>> aliveUIExtensions_;
+    std::map<int32_t, Keels::Ace::WeakPtr<SecurityUIExtensionPattern>> aliveSecurityUIExtensions_;
     std::unique_ptr<UIExtensionIdUtility> extensionIdUtility_ = std::make_unique<UIExtensionIdUtility>();
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_UI_EXTENSION_MANAGER_H

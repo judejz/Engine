@@ -15,7 +15,7 @@
 
 #include "ability_delegator_registry.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 std::shared_ptr<AbilityDelegator> AbilityDelegatorRegistry::abilityDelegator_ {};
 std::shared_ptr<AbilityDelegatorArgs> AbilityDelegatorRegistry::abilityDelegatorArgs_ {};
@@ -43,4 +43,4 @@ void AbilityDelegatorRegistry::RegisterInstance(
     abilityDelegatorArgs_ = args;
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

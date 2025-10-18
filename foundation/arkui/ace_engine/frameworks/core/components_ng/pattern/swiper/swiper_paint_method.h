@@ -21,7 +21,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SwiperPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(SwiperPaintMethod, NodePaintMethod)
@@ -52,6 +52,6 @@ private:
     Axis axis_;
     float mainDelta_ = 0.0f;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_SWIPER_SWIPER_PAINT_METHOD_H

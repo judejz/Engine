@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class RSEffectRenderNodeTest : public testing::Test {
 public:
@@ -288,4 +288,4 @@ HWTEST_F(RSEffectRenderNodeTest, QuickPrepareTest, TestSize.Level1)
     rsEffectRenderNode.QuickPrepare(visitor);
     EXPECT_FALSE(rsEffectRenderNode.preStaticStatus_);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

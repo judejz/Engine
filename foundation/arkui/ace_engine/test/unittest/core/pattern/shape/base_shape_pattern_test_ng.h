@@ -21,7 +21,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/shape/shape_abstract_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class BaseShapePatternTestNg : public testing::Test {
 public:
@@ -55,4 +55,4 @@ public:
     static constexpr std::array<float, 2> STROKE_DASH_ARRAY = { 3, 5 };
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

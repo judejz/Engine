@@ -65,7 +65,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const int SHOW_COUNT = 7;
 } // namespace
@@ -1439,8 +1439,8 @@ HWTEST_F(TimePickerPatternTestUpdate, SetDisappearTextStyle001, TestSize.Level1)
     int32_t POS_0 = 0;
     const char delimiter = '|';
     int32_t style = 0;
-    const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL,
-        OHOS::Ace::FontStyle::ITALIC };
+    const std::vector<Keels::Ace::FontStyle> FONT_STYLES = { Keels::Ace::FontStyle::NORMAL,
+        Keels::Ace::FontStyle::ITALIC };
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
     ASSERT_NE(theme, nullptr);
@@ -1475,8 +1475,8 @@ HWTEST_F(TimePickerPatternTestUpdate, SetNormalTextStyle001, TestSize.Level1)
     int32_t POS_0 = 0;
     const char delimiter = '|';
     int32_t style = 0;
-    const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL,
-        OHOS::Ace::FontStyle::ITALIC };
+    const std::vector<Keels::Ace::FontStyle> FONT_STYLES = { Keels::Ace::FontStyle::NORMAL,
+        Keels::Ace::FontStyle::ITALIC };
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
     ASSERT_NE(theme, nullptr);
@@ -1511,8 +1511,8 @@ HWTEST_F(TimePickerPatternTestUpdate, SetNormalTextStyle002, TestSize.Level1)
     int32_t POS_0 = 0;
     const char delimiter = '|';
     int32_t style = 0;
-    const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL,
-        OHOS::Ace::FontStyle::ITALIC };
+    const std::vector<Keels::Ace::FontStyle> FONT_STYLES = { Keels::Ace::FontStyle::NORMAL,
+        Keels::Ace::FontStyle::ITALIC };
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
     ASSERT_NE(theme, nullptr);
@@ -1547,8 +1547,8 @@ HWTEST_F(TimePickerPatternTestUpdate, SetSelectedTextStyle001, TestSize.Level1)
     int32_t POS_0 = 0;
     const char delimiter = '|';
     int32_t style = 0;
-    const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL,
-        OHOS::Ace::FontStyle::ITALIC };
+    const std::vector<Keels::Ace::FontStyle> FONT_STYLES = { Keels::Ace::FontStyle::NORMAL,
+        Keels::Ace::FontStyle::ITALIC };
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
     ASSERT_NE(theme, nullptr);
@@ -1583,8 +1583,8 @@ HWTEST_F(TimePickerPatternTestUpdate, SetSelectedTextStyle002, TestSize.Level1)
     int32_t POS_0 = 0;
     const char delimiter = '|';
     int32_t style = 0;
-    const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL,
-        OHOS::Ace::FontStyle::ITALIC };
+    const std::vector<Keels::Ace::FontStyle> FONT_STYLES = { Keels::Ace::FontStyle::NORMAL,
+        Keels::Ace::FontStyle::ITALIC };
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
     ASSERT_NE(theme, nullptr);
@@ -1745,4 +1745,4 @@ HWTEST_F(TimePickerPatternTestUpdate, GetCurrentTime001, TestSize.Level1)
     timePickerRowPattern->SetHasSecond(true);
     timePickerRowPattern->GetCurrentTime();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

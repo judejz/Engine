@@ -17,7 +17,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 FontPlatformProxy::FontPlatformProxy() = default;
 
@@ -34,4 +34,4 @@ RefPtr<FontPlatform> FontPlatformProxy::GetFontPlatform() const
     return delegate_->GetFontPlatform();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

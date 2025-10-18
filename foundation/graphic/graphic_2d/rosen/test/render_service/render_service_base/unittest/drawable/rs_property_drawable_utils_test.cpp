@@ -23,7 +23,7 @@
 #include "skia_adapter/skia_image_info.h"
 #include "skia_adapter/skia_surface.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSPropertyDrawableUtilsTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -517,4 +517,4 @@ HWTEST_F(RSPropertyDrawableUtilsTest, GetShadowRegionImageTest018, testing::ext:
     auto resultTest2 = rsPropertyDrawableUtilsTest->GetShadowRegionImage(&paintFilterCanvas, drPath, matrix);
     EXPECT_EQ(resultTest2, nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

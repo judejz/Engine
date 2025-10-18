@@ -23,7 +23,7 @@
 #include "draw/pen.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class PathTest {
@@ -69,5 +69,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // PATH_TEST_H

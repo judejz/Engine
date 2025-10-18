@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 static void CreatePixelMap(OH_PixelmapNative*** pixelmap)
@@ -235,4 +235,4 @@ HWTEST_F(EffectFilterUnittest, OH_Filter_Release001, TestSize.Level1)
     OH_PixelmapNative_Release(*pixMap);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

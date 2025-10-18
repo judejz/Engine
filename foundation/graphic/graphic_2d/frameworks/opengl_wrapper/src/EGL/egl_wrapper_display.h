@@ -20,7 +20,7 @@
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
 
-namespace OHOS {
+namespace Keels {
 class EglWrapperObject;
 class EglWrapperContext;
 class EglWrapperSurface;
@@ -138,5 +138,5 @@ private:
     std::string clientApiValue_ {};
     std::string extensionValue_ {};
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_DISPLAY_H

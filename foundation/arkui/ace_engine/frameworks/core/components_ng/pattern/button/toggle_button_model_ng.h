@@ -22,7 +22,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT ToggleButtonModelNG {
 public:
     static void Create(const std::string& tagName);
@@ -32,6 +32,6 @@ public:
     static void SetSelectedColor(FrameNode* frameNode, const Color& selectedColor);
     static void SetBackgroundColor(FrameNode* frameNode, const Color& backgroundColor);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_BUTTON_TOGGLE_BUTTON_MODEL_H

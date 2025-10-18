@@ -20,7 +20,7 @@
 
 #include "adapter/ohos/entrance/ui_session/include/ui_service_hilog.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 int32_t UiContentStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     if (data.ReadInterfaceToken() != GetDescriptor()) {
@@ -171,4 +171,4 @@ int32_t UiContentStub::UnregisterWebUnfocusEventCallbackInner(
     reply.WriteInt32(UnregisterWebUnfocusEventCallback());
     return NO_ERROR;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

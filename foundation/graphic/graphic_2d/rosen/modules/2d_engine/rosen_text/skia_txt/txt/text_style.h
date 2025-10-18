@@ -27,7 +27,7 @@
 #include "text_types.h"
 #include "symbol_engine/hm_symbol_txt.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 // FontFeatures is the container that stores the
@@ -142,6 +142,6 @@ public:
 
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_TEXT_STYLE_H

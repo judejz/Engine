@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int32_t ID = 1;
 const uint32_t DENSITY = 0;
@@ -566,4 +566,4 @@ HWTEST_F(DrawableDescriptorTest, DrawableDescTest0017, TestSize.Level1)
      */
     EXPECT_FALSE(ret);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

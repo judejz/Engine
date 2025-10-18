@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/relative_container/relative_container_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<RelativeContainerModel> RelativeContainerModel::instance_ = nullptr;
 std::mutex RelativeContainerModel::mutex_;
@@ -45,15 +45,15 @@ RelativeContainerModel* RelativeContainerModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void RelativeContainerModelNG::Create()
 {
     auto* stack = ViewStackProcessor::GetInstance();
     int32_t nodeId = stack->ClaimNodeId();
     auto frameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, nodeId,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     ViewStackProcessor::GetInstance()->Push(frameNode);
 }
 
@@ -76,7 +76,7 @@ void RelativeContainerModelNG::SetGuideline(const std::vector<GuidelineInfo>& gu
 RefPtr<FrameNode> RelativeContainerModelNG::CreateFrameNode(int32_t nodeId)
 {
     auto frameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, nodeId,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     CHECK_NULL_RETURN(frameNode, frameNode);
     return frameNode;
 }
@@ -121,4 +121,4 @@ void RelativeContainerModelNG::ResetBarrier(FrameNode* frameNode)
     CHECK_NULL_VOID(frameNode);
     ACE_RESET_NODE_LAYOUT_PROPERTY(RelativeContainerLayoutProperty, Barrier, frameNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

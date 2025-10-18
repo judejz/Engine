@@ -24,7 +24,7 @@
 #include "common/rs_common_def.h"
 #include "modifier/rs_modifier_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class AnimationCallback;
 
@@ -48,6 +48,6 @@ protected:
     std::list<std::shared_ptr<RSAnimation>> animations_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_ANIMATION_GROUP_H

@@ -22,7 +22,7 @@
 
 #include "core/components_ng/pattern/time_picker/timepicker_haptic_interface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TimepickerAudioHapticFactory {
 public:
     TimepickerAudioHapticFactory() = delete;
@@ -33,5 +33,5 @@ private:
     static std::shared_ptr<ITimepickerAudioHaptic> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_ENGINE_ADAPTER_OHOS_TIMEPICKER_AUDIO_HAPTIC_FACTORY_H

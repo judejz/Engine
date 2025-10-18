@@ -22,9 +22,9 @@
 #include "graph.h"
 
 using namespace testing::ext;
-using namespace OHOS::UDMF;
-using namespace OHOS;
-namespace OHOS::Test {
+using namespace Keels::UDMF;
+using namespace Keels;
+namespace Keels::Test {
 enum TestNodes : uint32_t { POINT_A = 0, POINT_B, POINT_C, POINT_D, POINT_E, POINT_F, POINT_G, POINT_H };
 class GraphTest : public testing::Test {
 public:
@@ -333,4 +333,4 @@ HWTEST_F(GraphTest, DfsHasData002, TestSize.Level1)
     EXPECT_EQ(isFind, false);
     LOG_INFO(UDMF_TEST, "DfsHasData002 end.");
 }
-} // namespace OHOS::Test
+} // namespace Keels::Test

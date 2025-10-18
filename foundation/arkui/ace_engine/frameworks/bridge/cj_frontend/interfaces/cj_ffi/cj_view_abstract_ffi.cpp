@@ -31,10 +31,10 @@
 #include "bridge/cj_frontend/cppview/view_abstract.h"
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Matrix4;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Matrix4;
+using namespace Keels::Ace::Framework;
 
 namespace {
 using DoubleBindCallback = std::function<void(const std::string&)>;
@@ -79,8 +79,8 @@ const std::vector<VisibleType> VISIBILITIES = {
     VisibleType::INVISIBLE,
     VisibleType::GONE,
 };
-const std::vector<OHOS::Ace::Framework::CJResponseType> RESPONSE_TYPES = {
-    OHOS::Ace::Framework::CJResponseType::RIGHT_CLICK, OHOS::Ace::Framework::CJResponseType::LONGPRESS
+const std::vector<Keels::Ace::Framework::CJResponseType> RESPONSE_TYPES = {
+    Keels::Ace::Framework::CJResponseType::RIGHT_CLICK, Keels::Ace::Framework::CJResponseType::LONGPRESS
 };
 
 const std::vector<Align> ALIGNS = { Align::TOP_LEFT, Align::TOP_CENTER, Align::TOP_RIGHT, Align::CENTER_LEFT,
@@ -1365,7 +1365,7 @@ void FfiOHOSAceFrameworkViewAbstractBindContextMenu(void (*builder)(), int32_t r
     auto buildFunc = CJLambda::Create(builder);
     auto emptyFunc = std::function([] {});
     ViewAbstractModel::GetInstance()->BindContextMenu(
-        static_cast<OHOS::Ace::ResponseType>(responseType), buildFunc, options, emptyFunc);
+        static_cast<Keels::Ace::ResponseType>(responseType), buildFunc, options, emptyFunc);
 }
 
 static void NewGetCjGradientColorStops(NG::Gradient& gradient, CArrCColors cjColors)
@@ -1527,7 +1527,7 @@ void FfiOHOSAceFrameworkViewAbstractRadialGradient(RadialGradientParam radialGra
 
 void FfiOHOSAceFrameworkViewAbstractRenderFit(int32_t fitMode)
 {
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(fitMode, RENDERFITS.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(fitMode, RENDERFITS.size())) {
         LOGE("invalid value for fitMode");
         return;
     }
@@ -1931,7 +1931,7 @@ void FfiOHOSAceFrameworkViewAbstractHoverEffect(int32_t hoverEffectValue)
 }
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 bool ParseCjDimension(int64_t id, Dimension& result)
 {
     auto themeConstants = ViewAbstract::GetThemeConstants();
@@ -2042,4 +2042,4 @@ void ParseVectorStringPtr(VectorStringPtr vecContent, std::vector<DimensionRect>
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

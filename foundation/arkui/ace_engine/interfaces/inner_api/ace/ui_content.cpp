@@ -22,7 +22,7 @@
 #include "interfaces/inner_api/ace/uicast/uicast_subscriber.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using CreateCardFunc = UIContent* (*)(void*, void*, bool);
 using CreateFunc = UIContent* (*)(void*, void*);
@@ -34,7 +34,7 @@ constexpr char Card_CREATE_FUNC[] = "OHOS_ACE_CreateFormContent";
 constexpr char SUB_WINDOW_UI_CONTENT_CREATE_FUNC[] = "OHOS_ACE_CreateSubWindowUIContent";
 constexpr char GET_UI_CONTENT_CREATE_FUNC[] = "OHOS_ACE_GetUIContent";
 
-OHOS::AbilityRuntime::Context* context_ = nullptr;
+Keels::AbilityRuntime::Context* context_ = nullptr;
 
 UIContent* CreateUIContent(void* context, bool isFormRender)
 {
@@ -95,21 +95,21 @@ UIContent* CreateUIContent(void* ability)
     return content;
 }
 
-std::unique_ptr<UIContent> UIContent::Create(OHOS::AbilityRuntime::Context* context)
+std::unique_ptr<UIContent> UIContent::Create(Keels::AbilityRuntime::Context* context)
 {
     std::unique_ptr<UIContent> content;
     content.reset(CreateUIContent(reinterpret_cast<void*>(context)));
     return content;
 }
 
-std::unique_ptr<UIContent> UIContent::Create(OHOS::AbilityRuntime::Context* context, bool isFormRender)
+std::unique_ptr<UIContent> UIContent::Create(Keels::AbilityRuntime::Context* context, bool isFormRender)
 {
     std::unique_ptr<UIContent> content;
     content.reset(CreateUIContent(reinterpret_cast<void*>(context), isFormRender));
     return content;
 }
 
-std::unique_ptr<UIContent> UIContent::Create(OHOS::AppExecFwk::Ability* ability)
+std::unique_ptr<UIContent> UIContent::Create(Keels::AppExecFwk::Ability* ability)
 {
     std::unique_ptr<UIContent> content;
     content.reset(CreateUIContent(reinterpret_cast<void*>(ability)));
@@ -162,4 +162,4 @@ std::string UIContent::GetCurrentUIStackInfo()
 
     return content;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

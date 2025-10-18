@@ -18,7 +18,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/text_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr uint8_t UINT32_LEFT_SHIFT_24 = 24;
 constexpr uint8_t UINT32_LEFT_SHIFT_16 = 16;
@@ -338,4 +338,4 @@ RSTextStyle ToRSTextStyle(const RefPtr<PipelineBase>& context, const TextStyle& 
     }
     return rsTextStyle;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -294,7 +294,7 @@ struct CJGestureEventV2 {
     float axisHorizontal;
     float axisVertical;
     int64_t deviceId;
-    const OHOS::Ace::BaseEventInfo* baseEventInfoPtr;
+    const Keels::Ace::BaseEventInfo* baseEventInfoPtr;
 };
 
 struct CJGestureEvent {
@@ -436,18 +436,18 @@ struct CJIndicator {
 };
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void TransformNativeTouchLocationInfo(
-    CJTouchInfo* sources, const std::list<OHOS::Ace::TouchLocationInfo>& touchLocationInfoList);
+    CJTouchInfo* sources, const std::list<Keels::Ace::TouchLocationInfo>& touchLocationInfoList);
 
-void TransformNativeCJFingerInfo(CJFingerInfo* sources, const std::list<OHOS::Ace::FingerInfo>& fingerInfoList);
+void TransformNativeCJFingerInfo(CJFingerInfo* sources, const std::list<Keels::Ace::FingerInfo>& fingerInfoList);
 
 void AssambleCJEventTarget(
-    const OHOS::Ace::EventTarget& eventTarget, CJArea& area, CJPosition& position, CJPosition& globalPosition);
+    const Keels::Ace::EventTarget& eventTarget, CJArea& area, CJPosition& position, CJPosition& globalPosition);
 
-void AssambleCJClickInfo(const OHOS::Ace::GestureEvent& event, CJClickInfo& clickInfo, CJEventTarget& eventTarget,
+void AssambleCJClickInfo(const Keels::Ace::GestureEvent& event, CJClickInfo& clickInfo, CJEventTarget& eventTarget,
     CJArea& area, CJPosition& position, CJPosition& globalPosition);
 
 void ReleaseCJDragItemInfo(CJDragItemInfo& info);
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // OHOS_ACE_FRAMEWORK_CJ_COMMON_FFI_H

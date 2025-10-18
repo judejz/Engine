@@ -17,11 +17,11 @@
 
 #include "include/pathops/SkPathOps.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<SvgNode> SvgClipPath::Create()
 {
     return AceType::MakeRefPtr<SvgClipPath>();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

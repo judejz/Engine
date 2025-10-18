@@ -15,8 +15,8 @@
 
 #include "core/common/layout_inspector.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void LayoutInspector::SupportInspector() {}
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

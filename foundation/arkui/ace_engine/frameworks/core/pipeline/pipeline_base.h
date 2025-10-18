@@ -59,12 +59,12 @@
 #include "core/components_ng/manager/display_sync/ui_display_sync_manager.h"
 #include "interfaces/inner_api/ace/serialized_gesture.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSTransaction;
 class AvoidArea;
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct WindowBlurInfo {
     float progress_;
@@ -1540,6 +1540,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(PipelineBase);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_PIPELINE_BASE_H

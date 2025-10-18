@@ -17,7 +17,7 @@
 
 #include "pipeline/rs_recording_canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSRenderContent::RSRenderContent() = default;
 
@@ -87,4 +87,4 @@ RSRenderNodeType RSRenderContent::GetType() const
     return type_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -15,10 +15,10 @@
 
 #include "test/mock/core/common/mock_xcollieInterface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 XcollieInterface& XcollieInterface::GetInstance()
 {
     static XcollieInterfaceImpl instance;
     return instance;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

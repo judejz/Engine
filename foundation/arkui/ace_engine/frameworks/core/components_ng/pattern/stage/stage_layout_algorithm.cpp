@@ -19,7 +19,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void StageLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
     // apply safe area to page nodes
@@ -41,4 +41,4 @@ void StageLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
         child->Layout();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

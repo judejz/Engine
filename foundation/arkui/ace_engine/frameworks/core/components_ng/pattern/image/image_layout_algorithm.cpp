@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/image/image_render_property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // returns maximum size of image component
 // if maxSize is infinite, match screen size and retain aspectRatio
@@ -181,4 +181,4 @@ bool ImageLayoutAlgorithm::IsImageAnimationLayout(LayoutWrapper* layoutWrapper)
     CHECK_EQUAL_RETURN(pattern->GetIsAnimation(), true, true);
     return false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

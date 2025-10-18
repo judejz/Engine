@@ -30,7 +30,7 @@
 #include "core/components_ng/pattern/panel/sliding_panel_layout_property.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class SlidingPanelPattern : public Pattern, public FocusView {
@@ -168,6 +168,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SlidingPanelPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PANEL_PANEL_PATTERN_H

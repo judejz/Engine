@@ -15,7 +15,7 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_circle_shape.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSCircleShape::ConstructorCallback(const JSCallbackInfo& info)
 {
@@ -66,4 +66,4 @@ void JSCircleShape::JSBind(BindingTarget globalObj)
         globalObj, JSCircleShape::ConstructorCallback, JSCircleShape::DestructorCallback);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -26,7 +26,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 class Surface;
 
 namespace Rosen {
@@ -399,5 +399,5 @@ inline typename Container::size_type EraseIf(Container& container, Predicate pre
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_COMMON_RS_COMMON_DEF_H

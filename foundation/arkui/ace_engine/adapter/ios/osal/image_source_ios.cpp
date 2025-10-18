@@ -20,7 +20,7 @@
 #include "image_type.h"
 #include "base/image/pixel_map.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<ImageSource> ImageSource::Create(int32_t fd)
 {
     uint32_t errorCode;
@@ -131,4 +131,4 @@ std::string ImageSourceIOS::GetEncodedFormat()
 {
     return "";
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

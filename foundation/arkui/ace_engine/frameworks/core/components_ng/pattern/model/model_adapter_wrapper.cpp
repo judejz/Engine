@@ -20,7 +20,7 @@
 #include "render_service_client/core/ui/rs_ui_director.h"
 #include "render_service_client/core/ui/rs_ui_share_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 Render3D::HapInfo ModelAdapterWrapper::SetHapInfo()
 {
@@ -466,4 +466,4 @@ void ModelAdapterWrapper::UpdateShaderInputBuffers(const RefPtr<ModelPaintProper
         adapter->widgetAdapter_->UpdateShaderInputBuffer(shaderInputBuffer);
     });
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

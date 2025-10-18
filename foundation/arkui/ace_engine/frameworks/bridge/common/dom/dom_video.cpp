@@ -18,7 +18,7 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr uint32_t METHOD_VIDEO_TO_ARGS_SIZE = 1;
@@ -31,7 +31,7 @@ DOMVideo::DOMVideo(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId,
     videoChild_->SetFullscreenEvent([weak = AceType::WeakClaim(this)](bool fullscreen, const WeakPtr<Player>& player,
                                         const WeakPtr<Texture>& texture) {
         auto client = weak.Upgrade();
-        RefPtr<OHOS::Ace::Component> result;
+        RefPtr<Keels::Ace::Component> result;
         if (client) {
             result = client->FireFullscreen(fullscreen, player, texture);
         }
@@ -297,4 +297,4 @@ ImageObjectPosition DOMVideo::ConvertStrToPosition(const std::string& position)
     return objectPosition;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

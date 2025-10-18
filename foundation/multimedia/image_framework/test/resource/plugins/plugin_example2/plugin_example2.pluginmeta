@@ -5,7 +5,7 @@
   "libraryPath":"libpluginexample2.z.so",
   "classes": [
     {
-      "className":"OHOS::PluginExample::LabelDetector2",
+      "className":"Keels::PluginExample::LabelDetector2",
       "services": [
         {
           "interfaceID":0,
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "className":"OHOS::PluginExample::CloudLabelDetector2",
+      "className":"Keels::PluginExample::CloudLabelDetector2",
       "services": [
         {
           "interfaceID":0,

@@ -48,7 +48,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float ZERO = 0.0f;
 constexpr float BUTTON_WIDTH = 200.0f;
@@ -1855,4 +1855,4 @@ HWTEST_F(ButtonTestNg, NeedAgingMeasureTest001, TestSize.Level1)
     bool result = buttonLayoutAlgorithm->NeedAgingMeasure(AccessibilityManager::RawPtr(layoutWrapper));
     EXPECT_TRUE(result);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

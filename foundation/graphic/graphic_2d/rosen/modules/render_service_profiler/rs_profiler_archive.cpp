@@ -15,7 +15,7 @@
 
 #include "rs_profiler_archive.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 void Archive::Serialize(char& value)
 {
@@ -92,4 +92,4 @@ void Archive::Serialize(void* data, size_t size)
     }
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

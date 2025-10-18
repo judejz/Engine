@@ -20,7 +20,7 @@
 #include "common/rs_macros.h"
 #include "ui/rs_surface_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSC_EXPORT RSExtNodeOperation final {
 public:
@@ -36,5 +36,5 @@ private:
     RSExtNodeOperation& operator=(const RSExtNodeOperation&) = delete;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_EXT_NODE_OPERATION_H

@@ -15,7 +15,7 @@
 
 #include "adapter/preview/osal/response_data.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<JsonValue> ResponseData::GetResultString() const
 {
@@ -76,4 +76,4 @@ int ResponseData::GetActionCode() const
         return ACTION_FAIL;
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

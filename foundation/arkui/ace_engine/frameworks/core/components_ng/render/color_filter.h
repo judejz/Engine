@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ColorFilter : public virtual AceType {
     DECLARE_ACE_TYPE(NG::ColorFilter, AceType)
@@ -26,6 +26,6 @@ class ColorFilter : public virtual AceType {
 public:
     static RefPtr<ColorFilter> MakeFromMatrix(const float rowMajor[20]);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_COLOR_FILTER_H

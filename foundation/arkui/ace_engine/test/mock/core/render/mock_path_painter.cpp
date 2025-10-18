@@ -15,7 +15,7 @@
 
 #include "core/components_ng/render/path_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float PATH_WIDTH = 100.0f;
 constexpr float PATH_HEIGHT = 100.0f;
@@ -26,4 +26,4 @@ SizeF PathPainter::GetPathSize(const std::string& commands)
 {
     return SizeF(PATH_WIDTH, PATH_HEIGHT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

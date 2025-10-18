@@ -26,7 +26,7 @@
 #include "core/components_ng/manager/select_content_overlay/select_overlay_callback.h"
 #include "core/components_ng/pattern/select_overlay/select_overlay_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT SelectOverlayHolder : public virtual AceType {
     DECLARE_ACE_TYPE(SelectOverlayHolder, AceType);
 
@@ -108,5 +108,5 @@ private:
     WeakPtr<AceType> bindManager_;
     ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayHolder);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_SELECT_CONTENT_OVERLAY_SELECT_OVERLAY_HOLDER_H

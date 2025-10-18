@@ -16,7 +16,7 @@
 #ifndef RESOURCE_MANAGER_HAP_RESOURCE_TEST_H
 #define RESOURCE_MANAGER_HAP_RESOURCE_TEST_H
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 int HapParserFuncTest001(void);
@@ -26,5 +26,5 @@ int HapParserFuncTest004(void);
 int HapParserFuncTest005(void);
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

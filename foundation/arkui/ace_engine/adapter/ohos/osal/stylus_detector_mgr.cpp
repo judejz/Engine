@@ -36,7 +36,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/base/log/log_wrapper.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const static std::unordered_set<std::string> TEXT_FIELD_COMPONENT_TAGS = {
     V2::TEXTINPUT_ETS_TAG,
     V2::TEXTAREA_ETS_TAG,
@@ -318,4 +318,4 @@ bool StylusDetectorMgr::IsHitCleanNodeResponseArea(
     globalFrameRect.SetOffset(cleanNodeFrameNode->CalculateCachedTransformRelativeOffset(nanoTimestamp));
     return globalFrameRect.IsInRegion(point);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

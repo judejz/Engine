@@ -14,7 +14,7 @@
  */
 #include "frame_rate_manager.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool FrameRateManager::IsRateChanged()
 {
     return isRateChanged_;
@@ -90,4 +90,4 @@ std::pair<int32_t, int32_t> FrameRateManager::GetExpectedRate()
     }
     return { expectedRate, rateType };
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

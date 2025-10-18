@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class FormRenderDispatcherImplTest : public testing::Test {
 public:
     static void SetUpTestCase() {};
@@ -32,8 +32,8 @@ public:
     {
         std::shared_ptr<UIContent> uiContent = UIContent::Create(nullptr, nullptr);
         std::shared_ptr<FormRenderer> formRenderer = nullptr;
-        auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("GetFormRendererDispatcherImpl");
-        auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+        auto eventRunner = Keels::AppExecFwk::EventRunner::Create("GetFormRendererDispatcherImpl");
+        auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
         sptr<FormRendererDispatcherImpl> renderDispatcher =
             new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
         return renderDispatcher;
@@ -51,15 +51,15 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest001, TestSize
 {
     std::shared_ptr<UIContent> uiContent = UIContent::Create(nullptr, nullptr);
     std::shared_ptr<FormRenderer> formRenderer = nullptr;
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest001");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest001");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     sptr<FormRendererDispatcherImpl> renderDispatcher =
         new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     if (renderDispatcher != nullptr) {
-        std::shared_ptr<OHOS::MMI::PointerEvent> pointerEvent = OHOS::MMI::PointerEvent::Create();
-        pointerEvent->pointerAction_ = OHOS::MMI::PointerEvent::POINTER_ACTION_DOWN;
+        std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent = Keels::MMI::PointerEvent::Create();
+        pointerEvent->pointerAction_ = Keels::MMI::PointerEvent::POINTER_ACTION_DOWN;
         SerializedGesture serializedGesture;
         renderDispatcher->DispatchPointerEvent(pointerEvent, serializedGesture);
         flag = true;
@@ -78,15 +78,15 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest002, TestSize
 {
     std::shared_ptr<UIContent> uiContent = nullptr;
     std::shared_ptr<FormRenderer> formRenderer = nullptr;
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest002");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest002");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     sptr<FormRendererDispatcherImpl> renderDispatcher =
         new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     if (renderDispatcher != nullptr) {
-        std::shared_ptr<OHOS::MMI::PointerEvent> pointerEvent = OHOS::MMI::PointerEvent::Create();
-        pointerEvent->pointerAction_ = OHOS::MMI::PointerEvent::POINTER_ACTION_DOWN;
+        std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent = Keels::MMI::PointerEvent::Create();
+        pointerEvent->pointerAction_ = Keels::MMI::PointerEvent::POINTER_ACTION_DOWN;
         SerializedGesture serializedGesture;
         renderDispatcher->DispatchPointerEvent(pointerEvent, serializedGesture);
         flag = true;
@@ -105,15 +105,15 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest003, TestSize
 {
     std::shared_ptr<UIContent> uiContent = UIContent::Create(nullptr, nullptr);
     std::shared_ptr<FormRenderer> formRenderer = nullptr;
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest003");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest003");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     sptr<FormRendererDispatcherImpl> renderDispatcher =
         new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     if (renderDispatcher != nullptr) {
-        std::shared_ptr<OHOS::MMI::PointerEvent> pointerEvent = OHOS::MMI::PointerEvent::Create();
-        pointerEvent->pointerAction_ = OHOS::MMI::PointerEvent::POINTER_ACTION_UP;
+        std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent = Keels::MMI::PointerEvent::Create();
+        pointerEvent->pointerAction_ = Keels::MMI::PointerEvent::POINTER_ACTION_UP;
         SerializedGesture serializedGesture;
         renderDispatcher->DispatchPointerEvent(pointerEvent, serializedGesture);
         flag = true;
@@ -132,15 +132,15 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest004, TestSize
 {
     std::shared_ptr<UIContent> uiContent = nullptr;
     std::shared_ptr<FormRenderer> formRenderer = nullptr;
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest004");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest004");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     sptr<FormRendererDispatcherImpl> renderDispatcher =
         new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
     if (renderDispatcher != nullptr) {
-        std::shared_ptr<OHOS::MMI::PointerEvent> pointerEvent = OHOS::MMI::PointerEvent::Create();
-        pointerEvent->pointerAction_ = OHOS::MMI::PointerEvent::POINTER_ACTION_UP;
+        std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent = Keels::MMI::PointerEvent::Create();
+        pointerEvent->pointerAction_ = Keels::MMI::PointerEvent::POINTER_ACTION_UP;
         SerializedGesture serializedGesture;
         renderDispatcher->DispatchPointerEvent(pointerEvent, serializedGesture);
         flag = true;
@@ -159,9 +159,9 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest005, TestSize
 {
     std::shared_ptr<UIContent> uiContent = UIContent::Create(nullptr, nullptr);
     std::shared_ptr<FormRenderer> formRenderer = nullptr;
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest005");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest005");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     sptr<FormRendererDispatcherImpl> renderDispatcher =
         new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
@@ -183,9 +183,9 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest006, TestSize
 {
     std::shared_ptr<UIContent> uiContent = UIContent::Create(nullptr, nullptr);
     std::shared_ptr<FormRenderer> formRenderer = nullptr;
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest006");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest006");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     sptr<FormRendererDispatcherImpl> renderDispatcher =
         new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
@@ -210,9 +210,9 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest007, TestSize
 {
     std::shared_ptr<UIContent> uiContent = UIContent::Create(nullptr, nullptr);
     std::shared_ptr<FormRenderer> formRenderer = nullptr;
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest007");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest007");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     sptr<FormRendererDispatcherImpl> renderDispatcher =
         new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
@@ -234,9 +234,9 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest008, TestSize
 {
     std::shared_ptr<UIContent> uiContent = nullptr;
     std::shared_ptr<FormRenderer> formRenderer = nullptr;
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest008");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest008");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     sptr<FormRendererDispatcherImpl> renderDispatcher =
         new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
@@ -260,9 +260,9 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest009, TestSize
 {
     std::shared_ptr<UIContent> uiContent = UIContent::Create(nullptr, nullptr);
     std::shared_ptr<FormRenderer> formRenderer = nullptr;
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest009");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest009");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     sptr<FormRendererDispatcherImpl> renderDispatcher =
         new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
@@ -286,9 +286,9 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest010, TestSize
 {
     std::shared_ptr<UIContent> uiContent = UIContent::Create(nullptr, nullptr);
     std::shared_ptr<FormRenderer> formRenderer = nullptr;
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest010");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest010");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     sptr<FormRendererDispatcherImpl> renderDispatcher =
         new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
@@ -315,9 +315,9 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest011, TestSize
 {
     std::shared_ptr<UIContent> uiContent = UIContent::Create(nullptr, nullptr);
     std::shared_ptr<FormRenderer> formRenderer = nullptr;
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest011");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest011");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     sptr<FormRendererDispatcherImpl> renderDispatcher =
         new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
     bool flag = false;
@@ -340,11 +340,11 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest011, TestSize
 HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest012, TestSize.Level1)
 {
     std::shared_ptr<UIContent> uiContent = UIContent::Create(nullptr, nullptr);
-    // std::shared_ptr<OHOS::AbilityRuntime::Context> context = std::make_shared<OHOS::AbilityRuntime::ContextImpl>();
+    // std::shared_ptr<Keels::AbilityRuntime::Context> context = std::make_shared<Keels::AbilityRuntime::ContextImpl>();
     // std::shared_ptr<FormRenderer> formRenderer = std::make_shared<FormRenderer>(context_, runtime_, eventHandler_);
-    auto eventRunner = OHOS::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest012");
+    auto eventRunner = Keels::AppExecFwk::EventRunner::Create("FormRenderDispatcherImplTest012");
     ASSERT_TRUE(eventRunner);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner);
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner);
     std::shared_ptr<FormRenderer> formRenderer = std::make_shared<FormRenderer>(nullptr, nullptr, eventHandler);
     sptr<FormRendererDispatcherImpl> renderDispatcher =
         new FormRendererDispatcherImpl(uiContent, formRenderer, eventHandler);
@@ -369,7 +369,7 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest013, TestSize
     constexpr uint32_t code = static_cast<uint32_t>(IFormRendererDispatcher::Message::DISPATCH_POINTER_EVENT);
     MessageParcel data;
     data.WriteInterfaceToken(FormRendererDispatcherImpl::GetDescriptor());
-    std::shared_ptr<OHOS::MMI::PointerEvent> pointerEvent = OHOS::MMI::PointerEvent::Create();
+    std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent = Keels::MMI::PointerEvent::Create();
     pointerEvent->WriteToParcel(data);
     MessageParcel reply;
     MessageOption option;
@@ -600,4 +600,4 @@ HWTEST_F(FormRenderDispatcherImplTest, FormRenderDispatcherImplTest023, TestSize
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

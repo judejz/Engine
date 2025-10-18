@@ -37,9 +37,9 @@
 #include <sys/time.h>
 #include "benchmark_log.h"
 #include "benchmark_assert.h"
-using namespace OHOS::Utils;
+using namespace Keels::Utils;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 class BenchmarkEventTest : public benchmark::Fixture {
@@ -673,7 +673,7 @@ BENCHMARK_F(BenchmarkEventTest, testEvent006)(benchmark::State& state)
     BENCHMARK_LOGD("EventTest testEvent006 end.");
 }
 
-// Try to substitue underlying implementation of OHOS::UTILS::TIMER
+// Try to substitue underlying implementation of Keels::UTILS::TIMER
 class TimerEventHandler {
 public:
     using TimerEventCallback = std::function<void(TimerEventHandler*)>;
@@ -1437,6 +1437,6 @@ BENCHMARK_F(BenchmarkEventTest, testIOEventHandlerConstructor001)(benchmark::Sta
     BENCHMARK_LOGD("EventTest testIOEventHandlerConstructor001 end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

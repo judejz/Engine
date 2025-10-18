@@ -23,7 +23,7 @@
 #include <sys/stat.h>
 #include <algorithm>
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 
 void HeifHwDecoderFlow::InputParser::SplitString(const std::string& src, char sep, std::vector<std::string>& vec)
@@ -214,4 +214,4 @@ bool HeifHwDecoderFlow::DoDecode()
     }
     return true;
 }
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

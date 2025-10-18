@@ -23,7 +23,7 @@
 #include "base/utils/macros.h"
 #include "core/components/navigator/navigator_component.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT NavigatorModel {
 public:
@@ -43,6 +43,6 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATOR_NAVIGATOR_MODEL_H

@@ -22,7 +22,7 @@
 #include "core/components/picker/picker_data.h"
 #include "frameworks/base/i18n/time_format.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // update flag of text properties
 const uint32_t FLAG_DISAPPEAR_COLOR = 0x0001;
 const uint32_t FLAG_COLOR = 0x0002;
@@ -97,5 +97,5 @@ struct TimePickerSettingData {
     DateTimeType dateTimeOptions;
     bool showSecond;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PICKER_PICKER_TYPE_DEFINE_H

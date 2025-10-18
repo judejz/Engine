@@ -21,7 +21,7 @@
 #include "draw/color.h"
 #include "rs_color_extract.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 struct HSV {
@@ -52,6 +52,6 @@ private:
     uint32_t HSVtoRGB(HSV hsv) const;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RS_COLOR_PICKER_H

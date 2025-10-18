@@ -19,10 +19,10 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 uint8_t* GetPngBuffer(size_t& bufSize);
 uint8_t* GetJpgBuffer(size_t& bufSize);
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

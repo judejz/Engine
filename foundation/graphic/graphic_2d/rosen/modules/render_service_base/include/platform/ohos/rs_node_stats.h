@@ -26,7 +26,7 @@
 #include "common/rs_common_def.h"
 #include "nocopyable.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using RSNodeCount = uint32_t;
 using RSNodeDescription = std::string;
@@ -76,6 +76,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_RS_NODE_STATS_H

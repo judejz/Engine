@@ -34,7 +34,7 @@
 #include "log_persister_rotator.h"
 #include "log_compress.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using LogPersistQueryResult = struct {
     int32_t result;
@@ -111,5 +111,5 @@ private:
 
 std::list<std::string> LogDataToFormatedStrings(HilogData *data);
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif

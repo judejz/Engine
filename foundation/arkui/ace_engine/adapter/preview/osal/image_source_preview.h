@@ -18,7 +18,7 @@
 
 #include "base/image/image_source.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ImageSourcePreview : public ImageSource {
     DECLARE_ACE_TYPE(ImageSourcePreview, ImageSource)
 
@@ -33,5 +33,5 @@ public:
     uint32_t GetFrameCount() override;
     std::string GetEncodedFormat() override;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_OSAL_IMAGE_SOURCE_PREVIEW_H

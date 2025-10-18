@@ -17,7 +17,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 FontLoader::FontLoader(const std::string& familyName, const std::string& familySrc)
     : familyName_(familyName), familySrc_(familySrc)
@@ -48,4 +48,4 @@ void FontLoader::SetOnLoadedNG(const WeakPtr<NG::UINode>& node, const std::funct
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

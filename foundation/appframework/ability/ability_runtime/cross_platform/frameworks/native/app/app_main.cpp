@@ -38,7 +38,7 @@
 #include "base/utils/string_utils.h"
 #include "base/thread/background_task_executor.h"
 
-namespace OHOS {
+namespace Keels {
 
 namespace Rosen {
 void ClearRSImageCache();
@@ -102,16 +102,16 @@ void AppMain::LaunchApplication(bool isCopyNativeLibs)
         return;
     }
 
-    // OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { OHOS::Ace::RosenSvgPainterInitFontType(); })
+    // Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { Keels::Ace::RosenSvgPainterInitFontType(); })
 
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
-        OHOS::Media::InitImageSourceformatAgentMap();
-        OHOS::Media::InitExifMetadatFormatterValueFormatConvertConfig();
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
+        Keels::Media::InitImageSourceformatAgentMap();
+        Keels::Media::InitExifMetadatFormatterValueFormatConvertConfig();
     });
 
 #ifdef ANDROID_PLATFORM
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
-        OHOS::Ace::PreloadPatterMap(
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
+        Keels::Ace::PreloadPatterMap(
             AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResourcesFilePrefixPath());
     });
 #endif
@@ -120,15 +120,15 @@ void AppMain::LaunchApplication(bool isCopyNativeLibs)
     std::string appRes;
     std::string sysRes;
     AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResIndexPath("entry", appRes, sysRes);
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask(
-        [appRes, sysRes]() { OHOS::Ace::PreloadPatterMap(appRes, sysRes); });
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask(
+        [appRes, sysRes]() { Keels::Ace::PreloadPatterMap(appRes, sysRes); });
 #endif
 
 #ifdef ANDROID_PLATFORM
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { eglGetDisplay((void*)0); });
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { eglGetDisplay((void*)0); });
 #endif
 
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { OHOS::Ace::NG::TxtFontCollectionWarmup(); });
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { Keels::Ace::NG::TxtFontCollectionWarmup(); });
 
     auto task = [isCopyNativeLibs]() { AppMain::GetInstance()->ScheduleLaunchApplication(isCopyNativeLibs); };
     eventHandler_->PostTask(task);
@@ -216,7 +216,7 @@ bool AppMain::CreateRuntime(const std::string& bundleName, bool isBundle, bool i
 {
     HILOG_INFO("AppMain::CreateRuntime,bundleName:%{public}s,isBundle:%{public}d,isCJApp:%{public}d",
         bundleName.c_str(), isBundle, isCJApp);
-    OHOS::AbilityRuntime::Runtime::Options options;
+    Keels::AbilityRuntime::Runtime::Options options;
     options.lang = isCJApp ? AbilityRuntime::Runtime::Language::CJ : AbilityRuntime::Runtime::Language::JS;
     options.loadAce = true;
     options.eventRunner = runner_;
@@ -277,7 +277,7 @@ void AppMain::DispatchOnCreate(const std::string& instanceName, const std::strin
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
-    eventHandler_->PostTask([]() { OHOS::Rosen::StartRSRenderThread(); });
+    eventHandler_->PostTask([]() { Keels::Rosen::StartRSRenderThread(); });
     auto task = [instanceName, params]() { AppMain::GetInstance()->HandleDispatchOnCreate(instanceName, params); };
     eventHandler_->PostTask(task);
 }
@@ -313,7 +313,7 @@ void AppMain::DispatchOnBackground(const std::string& instanceName)
     }
     auto task = [instanceName]() { AppMain::GetInstance()->HandleDispatchOnBackground(instanceName); };
     eventHandler_->PostSyncTask(task);
-    eventHandler_->PostSyncTask([]() { OHOS::Rosen::ClearRSImageCache(); });
+    eventHandler_->PostSyncTask([]() { Keels::Rosen::ClearRSImageCache(); });
 }
 
 void AppMain::DispatchOnDestroy(const std::string& instanceName)
@@ -325,7 +325,7 @@ void AppMain::DispatchOnDestroy(const std::string& instanceName)
     }
     auto task = [instanceName]() { AppMain::GetInstance()->HandleDispatchOnDestroy(instanceName); };
     eventHandler_->PostSyncTask(task);
-    eventHandler_->PostSyncTask([]() { OHOS::Rosen::ClearRSImageCache(); });
+    eventHandler_->PostSyncTask([]() { Keels::Rosen::ClearRSImageCache(); });
 }
 
 void AppMain::OnConfigurationUpdate(const std::string& jsonConfiguration)
@@ -550,7 +550,7 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
 
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 
 // ohos platform
 #ifdef OHOS_KEELS_PLATFORM
@@ -559,7 +559,7 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
 #include <ace/xcomponent/native_interface_xcomponent.h>
 #include "foundation/arkui/ace_engine/frameworks/base/utils/system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void CreateOhosWindow(void* window, uint64_t width, uint64_t height);
 }
@@ -647,8 +647,8 @@ static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
         return 0;
     }
     KeelsGlue keels(env, glue);
-    OHOS::Ace::SystemProperties::SetResolution(keels.GetDisplayDensity());
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "displayDensity=%{public}f", OHOS::Ace::SystemProperties::GetResolution());
+    Keels::Ace::SystemProperties::SetResolution(keels.GetDisplayDensity());
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "displayDensity=%{public}f", Keels::Ace::SystemProperties::GetResolution());
     
     return 0;
 }
@@ -658,9 +658,9 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
                  width, height, reinterpret_cast<int64_t>(window));
-    OHOS::Rosen::CreateOhosWindow(window, width, height);
-    OHOS::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
-    OHOS::Ace::NG::OhosCreateFrameNodeTree();
+    Keels::Rosen::CreateOhosWindow(window, width, height);
+    Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
+    Keels::Ace::NG::OhosCreateFrameNodeTree();
 }
 
 static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {

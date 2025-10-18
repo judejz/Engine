@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/time_picker/timepicker_row_accessibility_property.h"
 #include "core/components_v2/inspector/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Dimension TIME_FOCUS_PAINT_WIDTH = 2.0_vp;
 }
@@ -626,6 +626,6 @@ private:
     float paintDividerSpacing_ = 1.0f;
     PickerTextProperties textProperties_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TIME_PICKER_TIME_PICKER_ROW_PATTERN_H

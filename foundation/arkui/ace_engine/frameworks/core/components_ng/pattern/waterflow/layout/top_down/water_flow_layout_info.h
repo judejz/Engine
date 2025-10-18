@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/waterflow/layout/water_flow_layout_info_base.h"
 #include "core/components_ng/pattern/waterflow/water_flow_sections.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct FlowItemIndex {
     int32_t crossIndex = 0;
     int32_t lastItemIndex = 0;
@@ -224,5 +224,5 @@ struct WaterFlowLayoutInfo::ItemInfo {
     float mainSize = 0.0f;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_LAYOUT_INFO_H

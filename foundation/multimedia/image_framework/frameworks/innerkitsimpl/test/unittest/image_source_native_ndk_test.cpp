@@ -20,7 +20,7 @@
 #include "image_source_native_impl.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class ImagSourceNdk2Test : public testing::Test {
 public:
@@ -392,4 +392,4 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_Release, TestSize.Level3)
 }
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

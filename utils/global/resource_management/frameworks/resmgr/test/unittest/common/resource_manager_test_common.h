@@ -29,7 +29,7 @@
 #include "utils/string_utils.h"
 #include "utils/utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 class ResourceManagerTestCommon {
@@ -132,5 +132,5 @@ public:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

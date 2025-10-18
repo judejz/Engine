@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSAIBarFilterTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -115,4 +115,4 @@ HWTEST_F(RSAIBarFilterTest, testGetDetailedDescription, TestSize.Level1)
     std::string expectRet = "RSAIBarFilterBlur";
     EXPECT_EQ(filter->GetDetailedDescription(), expectRet);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -18,7 +18,7 @@
 #include "hilog.h"
 #include "stage_application_info_adapter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::string AbilityStageContext::GetBundleName() const
@@ -169,7 +169,7 @@ void AbilityStageContext::InitResourceManeger()
             resConfig->SetDirection(Global::Resource::Direction::DIRECTION_HORIZONTAL);
         }
         auto densityDpi =
-            configuration_->GetItem(OHOS::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DENSITYDPI);
+            configuration_->GetItem(Keels::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DENSITYDPI);
         if (!densityDpi.empty()) {
             double density = std::stoi(densityDpi) / 160.0f;
             resConfig->SetScreenDensity(density);
@@ -221,4 +221,4 @@ void AbilityStageContext::GetResourcePaths(std::vector<std::string>& appResource
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

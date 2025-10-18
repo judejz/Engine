@@ -38,7 +38,7 @@
 #undef LOG_TAG
 #define LOG_TAG "JpegDecoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 using namespace Media;
@@ -412,7 +412,7 @@ uint32_t JpegDecoder::DoSwDecode(DecodeContext& context) __attribute__((no_sanit
             }
             void* nativeBuffer = sb.GetRefPtr();
             int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-            if (err != OHOS::GSERROR_OK) {
+            if (err != Keels::GSERROR_OK) {
                 IMAGE_LOGE("NativeBufferReference failed");
                 return ERR_DMA_DATA_ABNORMAL;
             }
@@ -485,7 +485,7 @@ uint32_t JpegDecoder::DoSwDecode(DecodeContext& context) __attribute__((no_sanit
 #ifdef IMAGE_COLORSPACE_FLAG
     // parser icc profile info
     uint32_t iccPaseredResult = iccProfileInfo_.ParsingICCProfile(&decodeInfo_);
-    if (iccPaseredResult == OHOS::Media::ERR_IMAGE_DENCODE_ICC_FAILED) {
+    if (iccPaseredResult == Keels::Media::ERR_IMAGE_DENCODE_ICC_FAILED) {
         IMAGE_LOGE("dencode image icc error.");
         return iccPaseredResult;
     }
@@ -1101,9 +1101,9 @@ uint32_t JpegDecoder::GetFilterArea(const int& privacyType, std::vector<std::pai
 }
 
 #ifdef IMAGE_COLORSPACE_FLAG
-OHOS::ColorManager::ColorSpace JpegDecoder::getGrColorSpace()
+Keels::ColorManager::ColorSpace JpegDecoder::getGrColorSpace()
 {
-    OHOS::ColorManager::ColorSpace grColorSpace = iccProfileInfo_.getGrColorSpace();
+    Keels::ColorManager::ColorSpace grColorSpace = iccProfileInfo_.getGrColorSpace();
     return grColorSpace;
 }
 
@@ -1114,4 +1114,4 @@ bool JpegDecoder::IsSupportICCProfile()
 }
 #endif
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/pattern/tabs/tab_bar_item_accessibility_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TabBarItemPattern : public LinearLayoutPattern {
     DECLARE_ACE_TYPE(TabBarItemPattern, Pattern);
 
@@ -36,6 +36,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(TabBarItemPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TAB_BAR_ITEM_PATTERN_H

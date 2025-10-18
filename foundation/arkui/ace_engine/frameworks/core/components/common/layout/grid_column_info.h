@@ -19,7 +19,7 @@
 #include "core/components/common/layout/grid_container_info.h"
 #include "core/components/common/layout/screen_system_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr uint32_t DEFAULT_GRID_COLUMN_SPAN = 0;
 
@@ -138,6 +138,6 @@ private:
     RefPtr<GridContainerInfo> parent_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_LAYOUT_GRID_COLUMN_INFO_H

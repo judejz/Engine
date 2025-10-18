@@ -24,7 +24,7 @@
 #include "image/gpu_context.h"
 #include "image/image_info.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 

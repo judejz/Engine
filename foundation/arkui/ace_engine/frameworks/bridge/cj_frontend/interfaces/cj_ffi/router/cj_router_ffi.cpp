@@ -19,8 +19,8 @@
 
 #include "bridge/cj_frontend/frontend/cj_frontend_abstract.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkRouterPush(const char* url, const char* param)
@@ -180,7 +180,7 @@ void FfiOHOSAceFrameworkRouterSetShowAlertBeforeBackPage(const char* msg, Router
     auto callback = [ffiGetErrcode = CJLambda::Create(callbackRef)](int32_t errorCode) { ffiGetErrcode(errorCode); };
     frontend->SetShowAlertBeforeBackPage(msg, std::move(callback));
 }
-void FfiOHOSAceFrameworkRouterGetState(OHOS::Ace::CJPageRouterAbstract::RouterState* info)
+void FfiOHOSAceFrameworkRouterGetState(Keels::Ace::CJPageRouterAbstract::RouterState* info)
 {
     if (Container::CurrentId() < 0) {
         LOGE("RouterGetState fail, no current container");
@@ -193,7 +193,7 @@ void FfiOHOSAceFrameworkRouterGetState(OHOS::Ace::CJPageRouterAbstract::RouterSt
     }
     frontend->GetState(info);
 }
-void FfiOHOSAceFrameworkRouterGetStateByIndex(OHOS::Ace::CJPageRouterAbstract::RouterState* info)
+void FfiOHOSAceFrameworkRouterGetStateByIndex(Keels::Ace::CJPageRouterAbstract::RouterState* info)
 {
     if (Container::CurrentId() < 0) {
         LOGE("RouterGetStateByIndex fail, no current container");
@@ -206,9 +206,9 @@ void FfiOHOSAceFrameworkRouterGetStateByIndex(OHOS::Ace::CJPageRouterAbstract::R
     }
     frontend->GetStateByIndex(info);
 }
-OHOS::Ace::CJPageRouterAbstract::RouterStateList FfiOHOSAceFrameworkRouterGetStateByUrl(const char* url)
+Keels::Ace::CJPageRouterAbstract::RouterStateList FfiOHOSAceFrameworkRouterGetStateByUrl(const char* url)
 {
-    OHOS::Ace::CJPageRouterAbstract::RouterStateList ret;
+    Keels::Ace::CJPageRouterAbstract::RouterStateList ret;
     if (Container::CurrentId() < 0) {
         LOGE("RouterGetStateByUrl fail, no current container");
         return ret;

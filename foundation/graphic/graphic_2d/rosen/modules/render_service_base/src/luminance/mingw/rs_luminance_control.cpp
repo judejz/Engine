@@ -19,7 +19,7 @@ namespace {
 constexpr float HDR_DEFAULT_TMO_NIT = 1000.0f;
 }
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSLuminanceControl::~RSLuminanceControl()
 {
@@ -82,4 +82,4 @@ double RSLuminanceControl::GetHdrBrightnessRatio(ScreenId screenId, int mode)
     return 1.0; // 1.0 refers to default value, no need to process.
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

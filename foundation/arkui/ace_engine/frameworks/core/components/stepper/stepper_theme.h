@@ -23,7 +23,7 @@
 #include "core/components/theme/theme_constants_defines.h"
 #include "core/components/theme/theme_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr double DEFAULT_ALPHA_VALUE = 0.9;
 constexpr Dimension STEPPER_FOCUSED_BORDER_WIDTH = 2.0_vp;
@@ -232,6 +232,6 @@ private:
     double defaultAlpha_ = 0.9;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_STEPPER_STEPPER_THEME_H

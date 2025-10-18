@@ -19,9 +19,9 @@
 
 #include "core/pipeline_ng/pipeline_context.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 #ifdef DIALOG_COMPONENTS_SUPPORTED
 namespace {
@@ -32,7 +32,7 @@ const std::vector<DialogAlignment> DIALOG_ALIGNMENT = { DialogAlignment::TOP, Di
 } // namespace
 #endif
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
 void ParseCjCustomDialogControllerOffset(DimensionOffset& offset, NativeCustomDialogControllerOptions options)
 {
@@ -348,7 +348,7 @@ void NativeCustomDialogController::CloseDialog()
         dialogs_, pending_, isShown_, std::move(cancelTask), dialogComponent_, customDialog_, dialogOperation_);
 #endif
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 int64_t FfiOHOSAceFrameworkCustomDialogControllerCtor(NativeCustomDialogControllerOptions options)

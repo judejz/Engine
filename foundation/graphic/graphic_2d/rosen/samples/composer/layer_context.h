@@ -20,7 +20,7 @@
 #include "hdi_layer_info.h"
 #include "sync_fence.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum LayerType : uint32_t { LAYER_STATUS, LAYER_LAUNCHER, LAYER_NAVIGATION, LAYER_EXTRA };
 
@@ -69,9 +69,9 @@ private:
     uint32_t color_ = 0xffff1111;
     uint32_t zorder_ = 0;
     sptr<SyncFence> prevFence_;
-    OHOS::sptr<Surface> pSurface_;
-    OHOS::sptr<IConsumerSurface> cSurface_;
-    OHOS::sptr<SurfaceBuffer> prevBuffer_;
+    Keels::sptr<Surface> pSurface_;
+    Keels::sptr<IConsumerSurface> cSurface_;
+    Keels::sptr<SurfaceBuffer> prevBuffer_;
     std::shared_ptr<HdiLayerInfo> hdiLayer_;
     LayerType layerType_ = LayerType::LAYER_EXTRA;
     bool testClient_ = false;
@@ -88,6 +88,6 @@ private:
     void SetLayerCompositionType();
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // LAYER_CONTEXT_H

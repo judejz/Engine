@@ -20,7 +20,7 @@
 #include "core/components_ng/render/animation_utils.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension INDICATOR_ITEM_SPACE = 8.0_vp;
 constexpr Dimension INDICATOR_PADDING_DEFAULT = 12.0_vp;
@@ -838,4 +838,4 @@ void DotIndicatorModifier::StopAnimation(bool ifImmediately)
     longPointRightAnimEnd_ = true;
     ifNeedFinishCallback_ = false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

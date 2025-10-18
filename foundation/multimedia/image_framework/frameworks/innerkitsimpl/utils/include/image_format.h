@@ -16,7 +16,7 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_IMAGE_FORMAT_H
 #define FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_IMAGE_FORMAT_H
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 enum class ImageFormat : int32_t {
     UNKNOWN = 0,
@@ -42,6 +42,6 @@ enum class ComponentType {
     H265 = 8
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_IMAGE_FORMAT_H

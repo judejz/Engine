@@ -20,7 +20,7 @@
 #include "window_hilog.h"
 #include "window_option.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 WindowStage::~WindowStage() {}
 
@@ -70,11 +70,11 @@ std::vector<std::shared_ptr<Window>> WindowStage::GetSubWindow()
 }
 
 void WindowStage::UpdateConfigurationForAll(
-    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config)
+    const std::shared_ptr<Keels::AbilityRuntime::Platform::Configuration>& config)
 {
     if (mainWindow_ != nullptr) {
         mainWindow_->UpdateConfiguration(config);
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

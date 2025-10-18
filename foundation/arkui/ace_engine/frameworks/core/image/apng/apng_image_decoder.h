@@ -24,7 +24,7 @@
 #include "include/core/SkImage.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 /*
  PNG  spec: http://www.libpng.org/pub/png/spec/1.2/PNG-Structure.html
  APNG spec: https://wiki.mozilla.org/APNG_Specification
@@ -261,6 +261,6 @@ private:
     bool dataCheck_ = false;
     bool isApng_ = false;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_PNG_IMAGE_DECODER_H

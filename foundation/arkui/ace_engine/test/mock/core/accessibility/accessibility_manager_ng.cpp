@@ -15,7 +15,7 @@
 
 #include "core/accessibility/accessibility_manager_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNode>& root, const MouseEvent& event)
 {
     return;
@@ -42,4 +42,4 @@ void AccessibilityManagerNG::HoverTestDebug(
 {
     return;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

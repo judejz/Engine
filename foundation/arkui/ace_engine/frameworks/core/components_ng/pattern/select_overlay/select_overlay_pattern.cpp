@@ -34,7 +34,7 @@
 #include "core/pipeline/base/constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint32_t HIDDEN_HANDLE_TIMER_MS = 4000; // 4000ms
 } // namespace
@@ -780,4 +780,4 @@ void SelectOverlayPattern::OnDpiConfigurationUpdate()
     CHECK_NULL_VOID(host);
     host->UpdateToolBar(true, true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

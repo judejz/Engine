@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/progress/progress_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 AccessibilityValue ProgressAccessibilityProperty::GetAccessibilityValue() const
 {
     AccessibilityValue accessibilityValue;
@@ -41,4 +41,4 @@ std::string ProgressAccessibilityProperty::GetText() const
     CHECK_NULL_RETURN(progressPaintProperty, "");
     return std::to_string(progressPaintProperty->GetValue().value_or(0));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

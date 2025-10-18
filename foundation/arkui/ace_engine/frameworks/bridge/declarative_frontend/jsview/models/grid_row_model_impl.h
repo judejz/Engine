@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/grid_row/grid_row_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class GridRowModelImpl : public GridRowModel {
 public:
     void Create() override;
@@ -28,6 +28,6 @@ public:
     void SetHeight() override;
     void SetAlignItems(FlexAlign alignItem) override {};
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif

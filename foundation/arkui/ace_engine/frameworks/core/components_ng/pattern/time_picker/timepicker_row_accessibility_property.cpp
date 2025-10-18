@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/time_picker/timepicker_row_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const int DOUBLE_DIGIT = 10;
 const std::string COLON = ":";
@@ -120,4 +120,4 @@ void TimePickerRowAccessibilityProperty::GetSecondText(std::string& result) cons
         result += COLON + textSecond;
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

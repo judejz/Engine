@@ -15,7 +15,7 @@
 
 #include "ge_system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 std::string GESystemProperties::GetEventProperty(const std::string& paraName)
@@ -45,4 +45,4 @@ int GESystemProperties::ConvertToInt(const char* originValue, int defaultValue)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

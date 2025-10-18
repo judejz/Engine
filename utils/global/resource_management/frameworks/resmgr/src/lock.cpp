@@ -14,7 +14,7 @@
  */
 #include "lock.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 Lock::Lock():mtx_(new std::mutex)
@@ -38,4 +38,4 @@ bool Lock::unlock()
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 #include "core/common/container.h"
 #include "core/components_ng/render/animation_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 Rosen::FinishCallbackType ToAnimationFinishCallbackType(const FinishCallbackType finishCallbackType)
@@ -75,7 +75,7 @@ std::function<void()> GetWrappedCallback(const std::function<void()>& callback)
 
 class AnimationUtils::Animation {
 private:
-    std::vector<std::shared_ptr<OHOS::Rosen::RSAnimation>> animations_;
+    std::vector<std::shared_ptr<Keels::Rosen::RSAnimation>> animations_;
 
     friend AnimationUtils;
 };
@@ -283,4 +283,4 @@ void AnimationUtils::AddInteractiveAnimation(
     CHECK_NULL_VOID(interactiveAnimation->interactiveAnimation_);
     interactiveAnimation->interactiveAnimation_->AddAnimation(callback);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -18,8 +18,8 @@
 #include "image_creator_manager.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 class ImageCreatorManagerTest : public testing::Test {
 public:
@@ -109,4 +109,4 @@ HWTEST_F(ImageCreatorManagerTest, GetImageCreatorByKeyId001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageCreatorManagerTest: GetImageCreatorByKeyId001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

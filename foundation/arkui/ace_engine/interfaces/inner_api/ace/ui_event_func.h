@@ -23,7 +23,7 @@
 #include "ui_event_observer.h"
 #include "utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using RegisterUIEventObserverFunc = void (*)(const std::string&, const std::shared_ptr<UIEventObserver>&);
 using UnregisterUIEventObserverFunc = void (*)(const std::shared_ptr<UIEventObserver>&);
 using GetNodePropertyFunc = void (*)(const std::string&, std::unordered_map<std::string, std::string>&);
@@ -55,5 +55,5 @@ private:
     GetSimplifiedInspectorTreeFunc getTreeFunc_;
     LIBHANDLE handle_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_UI_EVENT_FUNC_H

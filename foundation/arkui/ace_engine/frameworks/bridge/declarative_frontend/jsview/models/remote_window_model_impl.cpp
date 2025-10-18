@@ -18,11 +18,11 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/remote_window/remote_window_component.h"
 
-namespace OHOS::Ace::Framework {
-void RemoteWindowModelImpl::Create(const std::shared_ptr<OHOS::Rosen::RSNode>& rsNode)
+namespace Keels::Ace::Framework {
+void RemoteWindowModelImpl::Create(const std::shared_ptr<Keels::Rosen::RSNode>& rsNode)
 {
-    auto specializedComponent = AceType::MakeRefPtr<OHOS::Ace::RemoteWindowComponent>();
+    auto specializedComponent = AceType::MakeRefPtr<Keels::Ace::RemoteWindowComponent>();
     ViewStackProcessor::GetInstance()->Push(specializedComponent);
     specializedComponent->SetExternalRSNode(rsNode);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

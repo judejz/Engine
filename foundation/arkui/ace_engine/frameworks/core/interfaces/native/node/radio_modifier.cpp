@@ -25,7 +25,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr bool DEFAULT_CHECKED = false;
 const int32_t ERROR_INT_CODE = -1;
@@ -77,7 +77,7 @@ void SetRadioWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, 
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     if (unitEnum == DimensionUnit::CALC) {
         ViewAbstract::SetWidth(frameNode, CalcLength(CalcLength(std::string(calcValue))));
     } else {
@@ -96,7 +96,7 @@ void SetRadioHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit,
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     if (unitEnum == DimensionUnit::CALC) {
         ViewAbstract::SetHeight(frameNode, CalcLength(CalcLength(std::string(calcValue))));
     } else {
@@ -116,8 +116,8 @@ void SetRadioSize(ArkUINodeHandle node, ArkUI_Float32 widthValue, ArkUI_Int32 wi
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    RadioModelNG::SetWidth(frameNode, Dimension(widthValue, static_cast<OHOS::Ace::DimensionUnit>(widthUnit)));
-    RadioModelNG::SetHeight(frameNode, Dimension(heightValue, static_cast<OHOS::Ace::DimensionUnit>(heightUnit)));
+    RadioModelNG::SetWidth(frameNode, Dimension(widthValue, static_cast<Keels::Ace::DimensionUnit>(widthUnit)));
+    RadioModelNG::SetHeight(frameNode, Dimension(heightValue, static_cast<Keels::Ace::DimensionUnit>(heightUnit)));
 }
 
 void ResetRadioSize(ArkUINodeHandle node)
@@ -143,8 +143,8 @@ void SetRadioHoverEffect(ArkUINodeHandle node, ArkUI_Int32 hoverEffectValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    OHOS::Ace::HoverEffectType hoverEffect = OHOS::Ace::HoverEffectType::AUTO;
-    hoverEffect = static_cast<OHOS::Ace::HoverEffectType>(hoverEffectValue);
+    Keels::Ace::HoverEffectType hoverEffect = Keels::Ace::HoverEffectType::AUTO;
+    hoverEffect = static_cast<Keels::Ace::HoverEffectType>(hoverEffectValue);
     RadioModelNG::SetHoverEffect(frameNode, hoverEffect);
 }
 
@@ -152,7 +152,7 @@ void ResetRadioHoverEffect(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    RadioModelNG::SetHoverEffect(frameNode, OHOS::Ace::HoverEffectType::AUTO);
+    RadioModelNG::SetHoverEffect(frameNode, Keels::Ace::HoverEffectType::AUTO);
 }
 
 void SetRadioPadding(ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
@@ -340,4 +340,4 @@ void SetOnRadioChange(ArkUINodeHandle node, void* extraParam)
     RadioModelNG::SetOnChange(frameNode, std::move(onChange));
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

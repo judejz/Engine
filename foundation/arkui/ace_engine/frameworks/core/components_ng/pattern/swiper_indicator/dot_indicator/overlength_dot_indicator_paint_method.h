@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/swiper_indicator/dot_indicator/overlength_dot_indicator_modifier.h"
 #include "core/components_ng/render/paint_wrapper.h"
 #include "core/components_ng/pattern/swiper_indicator/dot_indicator/dot_indicator_paint_method.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t DISPLAY_COUNT_MIN = 6;
 constexpr int32_t DISPLAY_COUNT_MAX = 9;
 constexpr int32_t NUMBER_ONE = 1;
@@ -93,6 +93,6 @@ private:
     std::pair<float, float> overlongSelectedCenterX_ = { 0.0f, 0.0f };
     ACE_DISALLOW_COPY_AND_MOVE(OverlengthDotIndicatorPaintMethod);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SWIPER_OVER_INDICATOR_DOT_INDICATOR_PAINT_METHOD_H

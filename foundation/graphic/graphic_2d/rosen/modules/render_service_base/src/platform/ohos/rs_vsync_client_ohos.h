@@ -24,7 +24,7 @@
 
 #include "platform/drawing/rs_vsync_client.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSVsyncClientOhos : public RSVsyncClient {
 public:
@@ -46,6 +46,6 @@ private:
     std::shared_ptr<VSyncReceiver> receiver_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_ADAPTER_RS_VSYNC_CLIENT_OHOS_H

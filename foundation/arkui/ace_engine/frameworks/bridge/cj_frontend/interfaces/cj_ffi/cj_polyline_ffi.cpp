@@ -20,8 +20,8 @@
 #include "core/components_ng/pattern/shape/polygon_model.h"
 #include "core/components_ng/pattern/shape/polygon_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 namespace {
 const int SIZE_CHECK = 2;

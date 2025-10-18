@@ -15,7 +15,7 @@
 
 #include "rs_profiler_packet.h"
 #include <set>
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 Packet::Packet(PacketType type, uint32_t reserve)
 {
@@ -119,4 +119,4 @@ void Packet::InitData(PacketType type)
     return true;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

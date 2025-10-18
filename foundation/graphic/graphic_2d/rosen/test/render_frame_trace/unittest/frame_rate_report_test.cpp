@@ -17,7 +17,7 @@
 
 #include "frame_rate_report.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace testing;
 using namespace testing::ext;
@@ -66,4 +66,4 @@ HWTEST_F(FrameRateReportTest, SendFrameRatesToRss001, TestSize.Level1)
     FrameRateReport::GetInstance().SendFrameRatesToRss(rates);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

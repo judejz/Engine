@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/stepper/stepper_item_layout_property.h"
 #include "core/components_ng/pattern/stepper/stepper_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT StepperItemPattern : public Pattern {
     DECLARE_ACE_TYPE(StepperItemPattern, Pattern);
@@ -77,6 +77,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(StepperItemPattern);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STEPPER_STEPPER_ITEM_PATTERN_H

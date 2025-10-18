@@ -16,7 +16,7 @@
 #include "hdi_layer.h"
 #include "hdi_log.h"
 #include <algorithm>
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr float SIXTY_SIX_INTERVAL_IN_MS = 66.f;
 constexpr float THIRTY_THREE_INTERVAL_IN_MS = 33.f;
@@ -825,4 +825,4 @@ void HdiLayer::ClearBufferCache()
     bufferCache_.clear();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

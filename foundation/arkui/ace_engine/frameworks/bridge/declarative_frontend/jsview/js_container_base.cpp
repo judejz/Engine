@@ -17,7 +17,7 @@
 
 #include "core/components_ng/base/view_stack_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSContainerBase::Pop()
 {
     ViewStackModel::GetInstance()->PopContainer();
@@ -31,4 +31,4 @@ void JSContainerBase::JSBind(BindingTarget globalObj)
     JSClass<JSContainerBase>::StaticMethod("pop", &JSContainerBase::Pop, opt);
     JSClass<JSContainerBase>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

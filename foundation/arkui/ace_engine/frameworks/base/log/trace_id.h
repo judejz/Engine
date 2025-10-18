@@ -18,7 +18,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class TraceId {
 public:
@@ -29,6 +29,6 @@ public:
     virtual void ClearTraceId() {}
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_LOG_TRACE_ID_H

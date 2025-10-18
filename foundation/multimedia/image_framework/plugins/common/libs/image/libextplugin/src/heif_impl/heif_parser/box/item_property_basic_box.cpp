@@ -15,7 +15,7 @@
 
 #include "box/item_property_basic_box.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 heif_error HeifIspeBox::ParseContent(HeifStreamReader& reader)
 {
@@ -63,4 +63,4 @@ heif_error HeifPixiBox::Write(HeifStreamWriter& writer) const
     return heif_error_ok;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

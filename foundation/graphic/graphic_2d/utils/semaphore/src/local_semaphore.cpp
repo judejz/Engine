@@ -18,7 +18,7 @@
 #include <cerrno>
 #include <cstdint>
 
-namespace OHOS {
+namespace Keels {
 LocalSemaphore::LocalSemaphore(int count)
 {
     sem_init(&sem, false, static_cast<unsigned int>(count));
@@ -41,4 +41,4 @@ void LocalSemaphore::Dec()
         ret = sem_wait(&sem);
     } while (ret == -1 && errno == EINTR);
 }
-} // namespace OHOS
+} // namespace Keels

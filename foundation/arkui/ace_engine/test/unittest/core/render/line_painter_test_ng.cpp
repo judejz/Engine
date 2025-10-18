@@ -31,7 +31,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const double START_VALUE = 10.0;
 const double END_VALUE = 30.0;
@@ -94,4 +94,4 @@ HWTEST_F(LinePainterTestNg, LinePainterTestNg001, TestSize.Level1)
     EXPECT_FALSE(result_test);
     EXPECT_TRUE(linePaintProperty.HasStrokeWidth());
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

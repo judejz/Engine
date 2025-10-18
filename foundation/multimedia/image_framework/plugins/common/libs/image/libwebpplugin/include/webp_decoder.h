@@ -22,7 +22,7 @@
 #include "webp/decode.h"
 #include "webp/demux.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 
@@ -37,7 +37,7 @@ enum class WebpDecodingState : int32_t {
     IMAGE_DECODED = 7
 };
 
-class WebpDecoder : public AbsImageDecoder, public OHOS::MultimediaPlugin::PluginClassBase {
+class WebpDecoder : public AbsImageDecoder, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     WebpDecoder();
     ~WebpDecoder() override;
@@ -80,6 +80,6 @@ private:
     PixelFormat outputFormat_ = PixelFormat::UNKNOWN;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // WEBP_DECODER_H

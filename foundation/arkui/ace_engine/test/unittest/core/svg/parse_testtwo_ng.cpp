@@ -75,7 +75,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string CIRCLE_SVG_LABEL =
     "<svg width=\"400px\" height=\"400px\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"60px\" "
@@ -957,4 +957,4 @@ HWTEST_F(ParseTestTwoNg, SvgDomTest001, TestSize.Level1)
     EXPECT_EQ(svgAnimateDom->colorFilter_->colorFilterDrawing_, nullptr);
     EXPECT_EQ(svgAnimateDom->colorFilter_->colorFilterMatrix_, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

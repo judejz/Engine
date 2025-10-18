@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSShowingNodeCommandTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -81,4 +81,4 @@ HWTEST_F(RSShowingNodeCommandTest, RSShowingNodeCommandTest002, TestSize.Level1)
     EXPECT_TRUE(result != nullptr);
     GTEST_LOG_(INFO) << "RSShowingNodeCommandTest RSShowingNodeCommandTest002 end";
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

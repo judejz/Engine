@@ -56,7 +56,7 @@
 #include "core/common/udmf/udmf_client.h"
 static const int64_t MAX_NUMBER_OF_JS = 0x20000000000000;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double FORM_CLICK_OPEN_LIMIT_DISTANCE = 20.0;
 constexpr uint32_t DELAY_TIME_FOR_FORM_SUBCONTAINER_CACHE = 30000;
@@ -676,7 +676,7 @@ void FormPattern::AddFormComponent(const RequestFormInfo& info)
     TAG_LOGI(AceLogTag::ACE_FORM, "width: %{public}f   height: %{public}f  borderWidth: %{public}f", info.width.Value(),
         info.height.Value(), info.borderWidth);
     cardInfo_ = info;
-    if (info.dimension == static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1) ||
+    if (info.dimension == static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_1_1) ||
         info.shape == FORM_SHAPE_CIRCLE) {
         BorderRadiusProperty borderRadius;
         Dimension diameter = std::min(info.width, info.height);
@@ -797,7 +797,7 @@ void FormPattern::UpdateFormComponentSize(const RequestFormInfo& info)
         LoadFormSkeleton(true);
     }
 
-    if (info.dimension == static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1)) {
+    if (info.dimension == static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_1_1)) {
         BorderRadiusProperty borderRadius;
         Dimension diameter = std::min(info.width, info.height);
         borderRadius.SetRadius(diameter / ARC_RADIUS_TO_DIAMETER);
@@ -964,13 +964,13 @@ bool FormPattern::ShouldLoadFormSkeleton(bool isTransparencyEnabled, const Reque
         return true;
     }
 
-    if (!wantWrap || !wantWrap->GetWant().GetBoolParam(OHOS::AppExecFwk::Constants::FORM_ENABLE_SKELETON_KEY, false)) {
+    if (!wantWrap || !wantWrap->GetWant().GetBoolParam(Keels::AppExecFwk::Constants::FORM_ENABLE_SKELETON_KEY, false)) {
         TAG_LOGD(AceLogTag::ACE_FORM, "LoadFormSkeleton ignored, not enable.");
         return false;
     }
 
     if (isTransparencyEnabled) {
-        auto color = wantWrap->GetWant().GetStringParam(OHOS::AppExecFwk::Constants::PARAM_FORM_TRANSPARENCY_KEY);
+        auto color = wantWrap->GetWant().GetStringParam(Keels::AppExecFwk::Constants::PARAM_FORM_TRANSPARENCY_KEY);
         Color bgColor;
         if (Color::ParseColorString(color, bgColor) && bgColor == Color::TRANSPARENT) {
             TAG_LOGD(AceLogTag::ACE_FORM, "LoadFormSkeleton ignored, bgColor: %{public}s", color.c_str());
@@ -978,7 +978,7 @@ bool FormPattern::ShouldLoadFormSkeleton(bool isTransparencyEnabled, const Reque
         }
     }
 
-    if (info.renderingMode == static_cast<int32_t>(OHOS::AppExecFwk::Constants::RenderingMode::SINGLE_COLOR)) {
+    if (info.renderingMode == static_cast<int32_t>(Keels::AppExecFwk::Constants::RenderingMode::SINGLE_COLOR)) {
         TAG_LOGD(AceLogTag::ACE_FORM, "LoadFormSkeleton ignored, single mode.");
         return false;
     }
@@ -988,8 +988,8 @@ bool FormPattern::ShouldLoadFormSkeleton(bool isTransparencyEnabled, const Reque
 int32_t FormPattern::GetFormDimensionHeight(int32_t dimension)
 {
     auto iter =
-        OHOS::AppExecFwk::Constants::DIMENSION_MAP.find(static_cast<OHOS::AppExecFwk::Constants::Dimension>(dimension));
-    if (iter == OHOS::AppExecFwk::Constants::DIMENSION_MAP.end()) {
+        Keels::AppExecFwk::Constants::DIMENSION_MAP.find(static_cast<Keels::AppExecFwk::Constants::Dimension>(dimension));
+    if (iter == Keels::AppExecFwk::Constants::DIMENSION_MAP.end()) {
         TAG_LOGE(AceLogTag::ACE_FORM, "GetFormDimensionHeight failed, invalid dimension: %{public}d", dimension);
         return 0;
     }
@@ -1377,9 +1377,9 @@ void FormPattern::GetRectRelativeToWindow(int32_t& top, int32_t& left)
 
 void FormPattern::ProcDeleteImageNode(const AAFwk::Want& want)
 {
-    if (want.GetBoolParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM, false)) {
+    if (want.GetBoolParam(Keels::AppExecFwk::Constants::FORM_IS_RECOVER_FORM, false)) {
         DelayDeleteImageNode(
-            want.GetBoolParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false));
+            want.GetBoolParam(Keels::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false));
     } else {
         RemoveFormChildNode(FormChildNodeType::FORM_STATIC_IMAGE_NODE);
     }
@@ -1404,7 +1404,7 @@ void FormPattern::AttachRSNode(const std::shared_ptr<Rosen::RSSurfaceNode>& node
     externalRenderContext->SetBounds(
         round(cardInfo_.borderWidth), round(cardInfo_.borderWidth), round(boundWidth), round(boundHeight));
 
-    bool isRecover = want.GetBoolParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM, false);
+    bool isRecover = want.GetBoolParam(Keels::AppExecFwk::Constants::FORM_IS_RECOVER_FORM, false);
     if (isRecover ||
         formChildrenNodeMap_.find(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE) != formChildrenNodeMap_.end()) {
         TAG_LOGI(AceLogTag::ACE_FORM, "surfaceNode: %{public}s setOpacity:0", std::to_string(node->GetId()).c_str());
@@ -1441,7 +1441,7 @@ void FormPattern::FireFormSurfaceNodeCallback(
     isLoaded_ = true;
     isUnTrust_ = false;
     isFrsNodeDetached_ = false;
-    isDynamic_ = want.GetBoolParam(OHOS::AppExecFwk::Constants::FORM_IS_DYNAMIC, false);
+    isDynamic_ = want.GetBoolParam(Keels::AppExecFwk::Constants::FORM_IS_DYNAMIC, false);
 
     ProcDeleteImageNode(want);
 
@@ -1609,7 +1609,7 @@ std::unique_ptr<DrawDelegate> FormPattern::GetDrawDelegate()
         });
 
     drawDelegate->SetDrawRSFrameByRenderContextCallback(
-        [weak = WeakClaim(this)](RefPtr<OHOS::Ace::NG::RenderContext>& renderContext) {
+        [weak = WeakClaim(this)](RefPtr<Keels::Ace::NG::RenderContext>& renderContext) {
             auto context = DynamicCast<NG::RosenRenderContext>(renderContext);
             CHECK_NULL_VOID(context);
             auto node = context->GetRSNode();
@@ -1780,17 +1780,17 @@ void FormPattern::DispatchPointerEvent(
     CHECK_NULL_VOID(pointerEvent);
     CHECK_NULL_VOID(formManagerBridge_);
 
-    if (OHOS::MMI::PointerEvent::POINTER_ACTION_DOWN == pointerEvent->GetPointerAction()) {
+    if (Keels::MMI::PointerEvent::POINTER_ACTION_DOWN == pointerEvent->GetPointerAction()) {
         isManuallyClick_ = true;
         DelayResetManuallyClickFlag();
     }
 
     if (!isVisible_) {
         auto pointerAction = pointerEvent->GetPointerAction();
-        if (pointerAction == OHOS::MMI::PointerEvent::POINTER_ACTION_UP ||
-            pointerAction == OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_UP ||
-            pointerAction == OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW ||
-            pointerAction == OHOS::MMI::PointerEvent::POINTER_ACTION_CANCEL) {
+        if (pointerAction == Keels::MMI::PointerEvent::POINTER_ACTION_UP ||
+            pointerAction == Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP ||
+            pointerAction == Keels::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW ||
+            pointerAction == Keels::MMI::PointerEvent::POINTER_ACTION_CANCEL) {
             // still dispatch 'up' or 'cancel' event to finish this pointer event
             formManagerBridge_->DispatchPointerEvent(pointerEvent, serializedGesture);
         } else {
@@ -1816,7 +1816,7 @@ void FormPattern::EnableDrag()
     auto host = GetHost();
     CHECK_NULL_VOID(host);
 
-    auto dragStart = [weak = WeakClaim(this)](const RefPtr<OHOS::Ace::DragEvent>& event,
+    auto dragStart = [weak = WeakClaim(this)](const RefPtr<Keels::Ace::DragEvent>& event,
                          const std::string& /* extraParams */) -> DragDropInfo {
         DragDropInfo info;
 
@@ -1958,8 +1958,8 @@ double FormPattern::GetTimeLimitFontSize()
 bool FormPattern::IsMaskEnableForm(const RequestFormInfo& info)
 {
     return info.shape == FORM_SHAPE_CIRCLE ||
-           info.renderingMode == static_cast<int32_t>(OHOS::AppExecFwk::Constants::RenderingMode::SINGLE_COLOR) ||
-           info.dimension == static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
+           info.renderingMode == static_cast<int32_t>(Keels::AppExecFwk::Constants::RenderingMode::SINGLE_COLOR) ||
+           info.dimension == static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_1_1);
 }
 
 void FormPattern::UpdateChildNodeOpacity(FormChildNodeType formChildNodeType, double opacity)
@@ -2025,4 +2025,4 @@ void FormPattern::RemoveDelayResetManuallyClickFlagTask()
     std::string nodeIdStr = std::to_string(host->GetId());
     executor->RemoveTask(TaskExecutor::TaskType::UI, std::string("ArkUIFormResetManuallyClickFlag").append(nodeIdStr));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

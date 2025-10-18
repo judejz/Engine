@@ -21,7 +21,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 class BenchmarkRWLockTest : public benchmark::Fixture {
@@ -197,10 +197,10 @@ BENCHMARK_F(BenchmarkRWLockTest, testUniqueWriteGuardScope001)(benchmark::State&
 {
     BENCHMARK_LOGD("RWLockTest testUniqueWriteGuardScope001 start.");
     while (state.KeepRunning()) {
-        OHOS::Utils::RWLock rwLock_;
+        Keels::Utils::RWLock rwLock_;
         TestRWLock test;
         string readOut1("");
-        OHOS::Utils::UniqueWriteGuard<OHOS::Utils::RWLock> guard(rwLock_);
+        Keels::Utils::UniqueWriteGuard<Keels::Utils::RWLock> guard(rwLock_);
         test.WriteStr(WRITE_IN_1);
         test.ReadStr(readOut1);
         AssertEqual(readOut1, WRITE_IN_1, "readOut1 did not equal WRITE_IN_1 as expected.", state);
@@ -221,17 +221,17 @@ BENCHMARK_F(BenchmarkRWLockTest, testUniqueReadGuardScope001)(benchmark::State& 
 {
     BENCHMARK_LOGD("RWLockTest testUniqueReadGuardScope001 start.");
     while (state.KeepRunning()) {
-        OHOS::Utils::RWLock rwLock_;
+        Keels::Utils::RWLock rwLock_;
         TestRWLock test;
         string readOut1("");
         test.WriteStr(WRITE_IN_1);  // Write a string to the buffer before acquiring the read lock.
-        OHOS::Utils::UniqueReadGuard<OHOS::Utils::RWLock> guard(rwLock_);
+        Keels::Utils::UniqueReadGuard<Keels::Utils::RWLock> guard(rwLock_);
         test.ReadStr(readOut1);
         AssertEqual(readOut1, WRITE_IN_1, "readOut1 did not equal WRITE_IN_1 as expected.", state);
     }
     BENCHMARK_LOGD("RWLockTest testUniqueReadGuardScope001 end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

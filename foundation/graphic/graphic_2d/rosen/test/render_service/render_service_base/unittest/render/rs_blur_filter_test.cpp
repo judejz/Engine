@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSBlurFilterTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -328,4 +328,4 @@ HWTEST_F(RSBlurFilterTest, DrawImageRect, TestSize.Level1)
     rsBlurFilter.SetGreyCoef(greyCoef);
     rsBlurFilter.DrawImageRect(canvas, image, src, dst);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

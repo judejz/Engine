@@ -24,7 +24,7 @@
 #include "screen_manager/screen_types.h"
 #include "animation/rs_frame_rate_range.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 constexpr int UNI_APP_PID = -1;
 constexpr int32_t HGM_REFRESHRATE_MODE_AUTO = -1;
@@ -205,5 +205,5 @@ public:
         return 0;
     }
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // HGM_COMMAND_H

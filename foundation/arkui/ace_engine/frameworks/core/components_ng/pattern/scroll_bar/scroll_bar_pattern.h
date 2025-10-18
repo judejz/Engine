@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
 #include "core/components_ng/render/animation_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ScrollBarPattern : public Pattern {
     DECLARE_ACE_TYPE(ScrollBarPattern, Pattern);
@@ -347,6 +347,6 @@ private:
     std::list<OuterScrollBarLayoutInfo> outerScrollBarLayoutInfos_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLL_BAR_SCROLL_BAR_PATTERN_H

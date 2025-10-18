@@ -17,7 +17,7 @@
 #include <algorithm>
 #include <sstream>
 #include <unistd.h>
-namespace OHOS::Ace {
+namespace Keels::Ace {
 PackAssetProvider::PackAssetProvider(std::string dir)
     : dir_(std::move(dir))
 {
@@ -27,4 +27,4 @@ std::unique_ptr<AssetMapping> PackAssetProvider::GetAsMapping(const std::string&
 {
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

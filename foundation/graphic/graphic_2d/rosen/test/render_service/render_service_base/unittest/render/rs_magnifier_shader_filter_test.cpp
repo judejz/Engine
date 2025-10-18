@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSMagnifierShaderFilterTest : public testing::Test {
 public:
@@ -90,4 +90,4 @@ HWTEST_F(RSMagnifierShaderFilterTest, GetMagnifierOffsetTest, TestSize.Level1)
     EXPECT_EQ(rsMagnifierShaderFilter->GetMagnifierOffsetY(), 0.f);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

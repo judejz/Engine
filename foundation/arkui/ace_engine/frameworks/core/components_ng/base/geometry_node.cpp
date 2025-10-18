@@ -21,7 +21,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void GeometryNode::Reset()
 {
@@ -86,4 +86,4 @@ void GeometryNode::SetSelfAdjust(RectF selfAdjust)
 {
     selfAdjust_ = selfAdjust;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

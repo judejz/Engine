@@ -22,7 +22,7 @@
 #include "frameworks/core/components_ng/base/frame_node.h"
 #include "frameworks/core/components_ng/pattern/custom/custom_measure_layout_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 #ifdef USE_ARK_ENGINE
 
@@ -644,4 +644,4 @@ panda::Local<panda::JSValueRef> ViewMeasureLayout::JSGetBorderWidth(panda::JsiRu
 }
 #endif
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

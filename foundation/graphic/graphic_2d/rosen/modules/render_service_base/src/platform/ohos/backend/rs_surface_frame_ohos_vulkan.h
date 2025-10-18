@@ -22,7 +22,7 @@
 
 #include "platform/ohos/rs_surface_frame_ohos.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSSurfaceFrameOhosVulkan : public RSSurfaceFrameOhos {
@@ -48,6 +48,6 @@ private:
     void CreateCanvas();
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_PLATFORM_RS_SURFACE_FRAME_OHOS_H

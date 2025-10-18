@@ -15,7 +15,7 @@
 
 #ifndef FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_OBJECT_H
 #define FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_OBJECT_H
-namespace OHOS {
+namespace Keels {
 class EglWrapperDisplay;
 
 class EglWrapperObject {
@@ -31,5 +31,5 @@ protected:
 private:
     EglWrapperDisplay* display_;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_OBJECT_H

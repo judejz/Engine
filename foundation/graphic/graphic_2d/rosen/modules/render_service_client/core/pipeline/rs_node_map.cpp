@@ -21,7 +21,7 @@
 #include "ui/rs_canvas_node.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 static std::atomic_bool g_instance_valid = false;
@@ -155,4 +155,4 @@ const std::shared_ptr<RSNode> RSNodeMap::GetAnimationFallbackNode() const
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

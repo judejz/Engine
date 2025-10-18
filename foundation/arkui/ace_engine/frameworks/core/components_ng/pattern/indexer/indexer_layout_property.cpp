@@ -22,7 +22,7 @@
 #include "core/components_v2/inspector/utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float DEFAULT_SIZE = 12.0f;
 }
@@ -122,4 +122,4 @@ std::string IndexerLayoutProperty::AlignStyleToString(const AlignStyle& alignSty
     return alignStyleStr;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

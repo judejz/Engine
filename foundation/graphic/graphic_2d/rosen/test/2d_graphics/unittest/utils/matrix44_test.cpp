@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class Matrix44Test : public testing::Test {
@@ -178,4 +178,4 @@ HWTEST_F(Matrix44Test, Matrix44MultiplyTest002, TestSize.Level1)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

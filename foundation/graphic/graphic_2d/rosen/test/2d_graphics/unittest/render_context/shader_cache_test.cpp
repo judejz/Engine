@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class ShaderCacheTest : public testing::Test {
 public:
@@ -277,4 +277,4 @@ HWTEST_F(ShaderCacheTest, writing_test_002, TestSize.Level1)
 #endif
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

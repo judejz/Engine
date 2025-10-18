@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSScreenHDRCapabilityTest : public testing::Test {
 public:
@@ -92,4 +92,4 @@ HWTEST_F(RSScreenHDRCapabilityTest, marshallingAndUnmarshallling001, TestSize.Le
     ASSERT_TRUE(ret);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

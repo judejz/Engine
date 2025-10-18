@@ -19,7 +19,7 @@
 #include "platform/common/rs_log.h"
 #include "src/core/SkOpts.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSSpherizeEffectFilter::RSSpherizeEffectFilter(float spherizeDegree)
     : RSDrawingFilterOriginal(nullptr), spherizeDegree_(spherizeDegree)
@@ -133,4 +133,4 @@ void RSSpherizeEffectFilter::DrawImageRect(Drawing::Canvas& canvas, const std::s
     canvas.DetachBrush();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

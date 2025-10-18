@@ -27,7 +27,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components/common/properties/text_layout_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::u16string ELLIPSIS = u"\u2026";
 const std::u16string SYMBOL_TRANS = u"\uF0001";
@@ -161,7 +161,7 @@ int32_t TxtParagraph::AddPlaceholder(const PlaceholderRun& span)
 #ifndef USE_GRAPHIC_TEXT_GINE
     txt::PlaceholderRun txtSpan;
 #else
-    OHOS::Rosen::PlaceholderSpan txtSpan;
+    Keels::Rosen::PlaceholderSpan txtSpan;
 #endif
     Constants::ConvertPlaceholderRun(span, txtSpan);
 #ifndef USE_GRAPHIC_TEXT_GINE
@@ -785,7 +785,7 @@ void TxtParagraph::SetIndents(const std::vector<float>& indents)
 #ifndef USE_GRAPHIC_TEXT_GINE
     auto* paragraphTxt = static_cast<txt::ParagraphTxt*>(GetParagraph());
 #else
-    auto* paragraphTxt = static_cast<OHOS::Rosen::Typography*>(GetParagraph());
+    auto* paragraphTxt = static_cast<Keels::Rosen::Typography*>(GetParagraph());
 #endif
     CHECK_NULL_VOID(paragraphTxt);
     paragraphTxt->SetIndents(indents);
@@ -798,7 +798,7 @@ bool TxtParagraph::GetWordBoundary(int32_t offset, int32_t& start, int32_t& end)
 #ifndef USE_GRAPHIC_TEXT_GINE
     auto* paragraphTxt = static_cast<txt::ParagraphTxt*>(paragrah);
 #else
-    auto* paragraphTxt = static_cast<OHOS::Rosen::Typography*>(paragrah);
+    auto* paragraphTxt = static_cast<Keels::Rosen::Typography*>(paragrah);
 #endif
     CHECK_NULL_RETURN(paragraphTxt, false);
 #ifndef USE_GRAPHIC_TEXT_GINE
@@ -883,7 +883,7 @@ LineMetrics TxtParagraph::GetLineMetricsByRectF(RectF& rect)
 #ifndef USE_GRAPHIC_TEXT_GINE
     auto* paragraphTxt = static_cast<txt::ParagraphTxt*>(GetParagraph());
 #else
-    auto* paragraphTxt = static_cast<OHOS::Rosen::Typography*>(GetParagraph());
+    auto* paragraphTxt = static_cast<Keels::Rosen::Typography*>(GetParagraph());
 #endif
     LineMetrics lineMetrics;
     CHECK_NULL_RETURN(paragraphTxt, lineMetrics);
@@ -913,10 +913,10 @@ TextLineMetrics TxtParagraph::GetLineMetrics(size_t lineNumber)
 #ifndef USE_GRAPHIC_TEXT_GINE
     auto* paragraphTxt = static_cast<txt::ParagraphTxt*>(GetParagraph());
 #else
-    auto* paragraphTxt = static_cast<OHOS::Rosen::Typography*>(GetParagraph());
+    auto* paragraphTxt = static_cast<Keels::Rosen::Typography*>(GetParagraph());
 #endif
     TextLineMetrics lineMetrics;
-    OHOS::Rosen::LineMetrics resMetric;
+    Keels::Rosen::LineMetrics resMetric;
     CHECK_NULL_RETURN(paragraphTxt, lineMetrics);
     paragraphTxt->GetLineMetricsAt(lineNumber, &resMetric);
 
@@ -948,7 +948,7 @@ TextLineMetrics TxtParagraph::GetLineMetrics(size_t lineNumber)
     return lineMetrics;
 }
 
-void TxtParagraph::SetRunMetrics(RunMetrics& runMetrics, const OHOS::Rosen::RunMetrics& runMetricsRes)
+void TxtParagraph::SetRunMetrics(RunMetrics& runMetrics, const Keels::Rosen::RunMetrics& runMetricsRes)
 {
     auto textStyleRes = runMetricsRes.textStyle;
     runMetrics.textStyle.SetTextDecoration(static_cast<TextDecoration>(textStyleRes->decoration));
@@ -998,7 +998,7 @@ bool TxtParagraph::GetLineMetricsByCoordinate(const Offset& offset, LineMetrics&
 #ifndef USE_GRAPHIC_TEXT_GINE
     auto* paragraphTxt = static_cast<txt::ParagraphTxt*>(GetParagraph());
 #else
-    auto* paragraphTxt = static_cast<OHOS::Rosen::Typography*>(GetParagraph());
+    auto* paragraphTxt = static_cast<Keels::Rosen::Typography*>(GetParagraph());
 #endif
     CHECK_NULL_RETURN(paragraphTxt, false);
     auto lineCount = static_cast<int32_t>(GetLineCount());
@@ -1073,9 +1073,9 @@ void TxtParagraph::UpdateColor(size_t from, size_t to, const Color& color)
 #else
     auto paragrah = GetParagraph();
     CHECK_NULL_VOID(paragrah);
-    auto* paragraphTxt = static_cast<OHOS::Rosen::Typography*>(paragrah);
+    auto* paragraphTxt = static_cast<Keels::Rosen::Typography*>(paragrah);
     CHECK_NULL_VOID(paragraphTxt);
     paragraphTxt->UpdateColor(from, to, ToRSColor(color));
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

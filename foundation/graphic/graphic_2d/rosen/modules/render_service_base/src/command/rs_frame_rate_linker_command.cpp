@@ -16,7 +16,7 @@
 #include "command/rs_frame_rate_linker_command.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void RSFrameRateLinkerCommandHelper::Destroy(RSContext& context, FrameRateLinkerId id)
 {
@@ -40,4 +40,4 @@ void RSFrameRateLinkerCommandHelper::UpdateRange(
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

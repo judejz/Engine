@@ -21,7 +21,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/pattern/grid_container/grid_container_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 Dimension GridProperty::GetWidth()
 {
@@ -177,4 +177,4 @@ void GridProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspector
     json->PutExtAttr("useSizeType", useSizeType, filter);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

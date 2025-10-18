@@ -22,7 +22,7 @@
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 namespace {
 const TextInputAction INPUT_TEXTINPUTACTION_VALUE_DEFAULT = TextInputAction::UNSPECIFIED;
@@ -38,10 +38,10 @@ bool isPaddingChanged;
 RefPtr<TextFieldControllerBase> SearchModelImpl::Create(const std::optional<std::string>& value,
     const std::optional<std::string>& placeholder, const std::optional<std::string>& icon)
 {
-    auto searchComponent = AceType::MakeRefPtr<OHOS::Ace::SearchComponent>();
+    auto searchComponent = AceType::MakeRefPtr<Keels::Ace::SearchComponent>();
     ViewStackProcessor::GetInstance()->ClaimElementId(searchComponent);
     ViewStackProcessor::GetInstance()->Push(searchComponent);
-    auto textFieldComponent = AceType::MakeRefPtr<OHOS::Ace::TextFieldComponent>();
+    auto textFieldComponent = AceType::MakeRefPtr<Keels::Ace::TextFieldComponent>();
     auto textFieldTheme = JSViewAbstract::GetTheme<TextFieldTheme>();
     auto searchTheme = JSViewAbstract::GetTheme<SearchTheme>();
     InitializeComponent(searchComponent, textFieldComponent, searchTheme, textFieldTheme);
@@ -382,10 +382,10 @@ void SearchModelImpl::UpdateDecorationStyle(const RefPtr<BoxComponent>& boxCompo
     boxComponent->SetPadding(Edge());
 }
 
-void SearchModelImpl::InitializeComponent(OHOS::Ace::RefPtr<OHOS::Ace::SearchComponent>& searchComponent,
-    OHOS::Ace::RefPtr<OHOS::Ace::TextFieldComponent>& textFieldComponent,
-    const OHOS::Ace::RefPtr<OHOS::Ace::SearchTheme>& searchTheme,
-    const OHOS::Ace::RefPtr<OHOS::Ace::TextFieldTheme>& textFieldTheme)
+void SearchModelImpl::InitializeComponent(Keels::Ace::RefPtr<Keels::Ace::SearchComponent>& searchComponent,
+    Keels::Ace::RefPtr<Keels::Ace::TextFieldComponent>& textFieldComponent,
+    const Keels::Ace::RefPtr<Keels::Ace::SearchTheme>& searchTheme,
+    const Keels::Ace::RefPtr<Keels::Ace::TextFieldTheme>& textFieldTheme)
 {
     textFieldComponent->SetTextFieldController(AceType::MakeRefPtr<TextFieldController>());
     textFieldComponent->SetTextEditController(AceType::MakeRefPtr<TextEditController>());
@@ -428,8 +428,8 @@ void SearchModelImpl::InitializeComponent(OHOS::Ace::RefPtr<OHOS::Ace::SearchCom
     isPaddingChanged = false;
 }
 
-void SearchModelImpl::PrepareSpecializedComponent(OHOS::Ace::RefPtr<OHOS::Ace::SearchComponent>& searchComponent,
-    OHOS::Ace::RefPtr<OHOS::Ace::TextFieldComponent>& textFieldComponent)
+void SearchModelImpl::PrepareSpecializedComponent(Keels::Ace::RefPtr<Keels::Ace::SearchComponent>& searchComponent,
+    Keels::Ace::RefPtr<Keels::Ace::TextFieldComponent>& textFieldComponent)
 {
     Border boxBorder;
 
@@ -456,4 +456,4 @@ void SearchModelImpl::PrepareSpecializedComponent(OHOS::Ace::RefPtr<OHOS::Ace::S
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

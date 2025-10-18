@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 int32_t width = 720;
@@ -332,4 +332,4 @@ HWTEST_F(HgmFrameRateMgrTest, HgmOneShotTimerTest001, Function | SmallTest | Lev
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

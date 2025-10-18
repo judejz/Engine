@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class ColorFilterTest : public testing::Test {
@@ -47,7 +47,7 @@ void ColorFilterTest::TearDown() {}
  */
 HWTEST_F(ColorFilterTest, CreateBlendModeColorFilter001, TestSize.Level1)
 {
-    auto colorFilter = ColorFilter::CreateBlendModeColorFilter(11, OHOS::Rosen::Drawing::BlendMode::CLEAR);
+    auto colorFilter = ColorFilter::CreateBlendModeColorFilter(11, Keels::Rosen::Drawing::BlendMode::CLEAR);
     EXPECT_FALSE(nullptr == colorFilter);
 }
 
@@ -60,7 +60,7 @@ HWTEST_F(ColorFilterTest, CreateBlendModeColorFilter001, TestSize.Level1)
  */
 HWTEST_F(ColorFilterTest, CreateBlendModeColorFilter002, TestSize.Level1)
 {
-    auto colorFilter = ColorFilter::CreateBlendModeColorFilter(10, OHOS::Rosen::Drawing::BlendMode::SRC);
+    auto colorFilter = ColorFilter::CreateBlendModeColorFilter(10, Keels::Rosen::Drawing::BlendMode::SRC);
     EXPECT_FALSE(nullptr == colorFilter);
 }
 
@@ -215,7 +215,7 @@ HWTEST_F(ColorFilterTest, Compose002, TestSize.Level1)
 HWTEST_F(ColorFilterTest, CreateInstance001, TestSize.Level1)
 {
     auto colorFilter =
-        std::make_unique<ColorFilter>(ColorFilter::FilterType::BLEND_MODE, 10, OHOS::Rosen::Drawing::BlendMode::DST);
+        std::make_unique<ColorFilter>(ColorFilter::FilterType::BLEND_MODE, 10, Keels::Rosen::Drawing::BlendMode::DST);
     EXPECT_FALSE(colorFilter == nullptr);
 }
 
@@ -229,7 +229,7 @@ HWTEST_F(ColorFilterTest, CreateInstance001, TestSize.Level1)
 HWTEST_F(ColorFilterTest, CreateInstance002, TestSize.Level1)
 {
     auto colorFilter = std::make_unique<ColorFilter>(
-        ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR, 2, OHOS::Rosen::Drawing::BlendMode::SRC);
+        ColorFilter::FilterType::SRGB_GAMMA_TO_LINEAR, 2, Keels::Rosen::Drawing::BlendMode::SRC);
     EXPECT_FALSE(colorFilter == nullptr);
 }
 
@@ -319,4 +319,4 @@ HWTEST_F(ColorFilterTest, CreateInstance008, TestSize.Level1)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

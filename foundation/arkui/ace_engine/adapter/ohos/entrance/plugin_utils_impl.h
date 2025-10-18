@@ -19,7 +19,7 @@
 #include <string>
 #include "core/common/plugin_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PluginUtilsImpl final : public PluginUtils {
 public:
     PluginUtilsImpl() = default;
@@ -28,5 +28,5 @@ public:
     int32_t StartAbility(
         const std::string& bundleName, const std::string& abilityName, const std::string& params) override;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_ACE_PLUGIN_UTILS_IMPL_H

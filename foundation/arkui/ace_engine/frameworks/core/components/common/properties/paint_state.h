@@ -22,7 +22,7 @@
 #include "core/components/common/properties/decoration.h"
 #include "core/components/common/properties/text_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct BezierCurveParam {
     double cp1x = 0.0; // first bezier point x
@@ -425,6 +425,6 @@ struct PaintHolder {
     Shadow shadow;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_PAINT_STATE_H

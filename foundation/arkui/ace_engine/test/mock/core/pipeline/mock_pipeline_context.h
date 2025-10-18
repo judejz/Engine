@@ -20,7 +20,7 @@
 
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MockPipelineContext : public PipelineContext {
     DECLARE_ACE_TYPE(MockPipelineContext, PipelineContext);
 
@@ -52,5 +52,5 @@ protected:
     double dipScale_ = 1.0;
     RefPtr<TaskExecutor> taskExecutor_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_PIPELINE_CONTEXT_H

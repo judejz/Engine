@@ -20,9 +20,9 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 DisplayInfo::DisplayInfo()
 {
@@ -112,4 +112,4 @@ void DisplayInfo::SetDensityDpi(int dpi)
     densityDpi_ = dpi;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/data_panel/data_panel_paint_property.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class DataPanelPattern : public Pattern {
     DECLARE_ACE_TYPE(DataPanelPattern, Pattern);
@@ -79,6 +79,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(DataPanelPattern);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATA_PANEL_DATA_PANEL_PATTERN_H

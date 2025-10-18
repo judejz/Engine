@@ -19,8 +19,8 @@
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/pattern/blank/blank_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT BlankModelNG : public OHOS::Ace::BlankModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT BlankModelNG : public Keels::Ace::BlankModel {
 public:
     void Create() override;
     void SetBlankMin(const Dimension& blankMin) override;
@@ -31,5 +31,5 @@ public:
     static void SetHeight(FrameNode* frameNode, const Dimension& height);
     static void SetBlankMin(FrameNode* frameNode, const Dimension& blankMin);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_BLANK_BLANK_MODEL_NG_H

@@ -23,7 +23,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/render/render_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MockRenderContext : public RenderContext {
     DECLARE_ACE_TYPE(MockRenderContext, RenderContext)
 public:
@@ -111,5 +111,5 @@ public:
     std::vector<double> transInfo_ = { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
     float opacityMultiplier_ = 1.0f;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_RENDER_CONTEXT_H

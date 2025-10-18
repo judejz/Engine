@@ -35,7 +35,7 @@
 #include "core/event/touch_event.h"
 #include "core/image/image_cache.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 AceViewSG* AceViewSG::CreateView(int32_t instanceId)
 {
     auto* aceView = new AceViewSG(instanceId);
@@ -46,7 +46,7 @@ AceViewSG* AceViewSG::CreateView(int32_t instanceId)
     return aceView;
 }
 
-void AceViewSG::SurfaceCreated(AceViewSG* view, OHOS::Rosen::Window* window)
+void AceViewSG::SurfaceCreated(AceViewSG* view, Keels::Rosen::Window* window)
 {
     CHECK_NULL_VOID(window);
     CHECK_NULL_VOID(view);
@@ -167,7 +167,7 @@ bool AceViewSG::DispatchBasicEvent(const std::vector<TouchEvent>& touchEvents)
     return !(IsLastPage());
 }
 
-bool AceViewSG::DispatchTouchEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
+bool AceViewSG::DispatchTouchEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
     ProcessTouchEvent(pointerEvent);
     ProcessDragEvent(pointerEvent);
@@ -176,7 +176,7 @@ bool AceViewSG::DispatchTouchEvent(const std::shared_ptr<OHOS::MMI::PointerEvent
     return forbiddenToPlatform || (!IsLastPage());
 }
 
-void AceViewSG::ProcessTouchEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
+void AceViewSG::ProcessTouchEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
     CHECK_NULL_VOID(pointerEvent);
     std::vector<TouchEvent> touchEvents;
@@ -206,7 +206,7 @@ bool AceViewSG::DispatchMouseEvent(const std::vector<uint8_t>& data)
 }
 
 void AceViewSG::ProcessDragEvent(
-    const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const RefPtr<OHOS::Ace::NG::FrameNode>& node)
+    const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, const RefPtr<Keels::Ace::NG::FrameNode>& node)
 {
     CHECK_NULL_VOID(pointerEvent);
     DragEventAction action;
@@ -215,28 +215,28 @@ void AceViewSG::ProcessDragEvent(
     CHECK_NULL_VOID(dragEventCallback_);
     int32_t orgAction = pointerEvent->GetPointerAction();
     switch (orgAction) {
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE: {
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE: {
             action = DragEventAction::DRAG_EVENT_MOVE;
             event.x = event.windowX;
             event.y = event.windowY;
             dragEventCallback_(event, action, node);
             break;
         }
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_UP: {
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP: {
             action = DragEventAction::DRAG_EVENT_END;
             event.x = event.windowX;
             event.y = event.windowY;
             dragEventCallback_(event, action, node);
             break;
         }
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW: {
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW: {
             action = DragEventAction::DRAG_EVENT_START;
             event.x = event.displayX;
             event.y = event.displayY;
             dragEventCallback_(event, action, node);
             break;
         }
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW: {
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW: {
             action = DragEventAction::DRAG_EVENT_OUT;
             event.x = event.displayX;
             event.y = event.displayY;
@@ -398,4 +398,4 @@ void AceViewSG::NotifySurfacePositionChanged(int32_t posX, int32_t posY)
     posX_ = posX;
     posY_ = posY;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

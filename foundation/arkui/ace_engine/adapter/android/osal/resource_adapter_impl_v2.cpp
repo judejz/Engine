@@ -24,7 +24,7 @@
 #include "base/utils/system_properties.h"
 #include "core/components/theme/theme_attributes.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 constexpr char DELIMITER[] = "/";
@@ -552,7 +552,7 @@ bool ResourceAdapterImplV2::GetMediaData(const std::string& resName, size_t& len
 bool ResourceAdapterImplV2::GetRawFileDescription(
     const std::string& rawfileName, RawfileDescription& rawfileDescription) const
 {
-    OHOS::Global::Resource::ResourceManager::RawFileDescriptor descriptor;
+    Keels::Global::Resource::ResourceManager::RawFileDescriptor descriptor;
     CHECK_NULL_RETURN(resourceManager_, false);
     auto state = resourceManager_->GetRawFileDescriptorFromHap(rawfileName, descriptor);
     if (state != Global::Resource::SUCCESS) {
@@ -585,4 +585,4 @@ std::string ResourceAdapterImplV2::GetActualResourceName(const std::string& resN
     }
     return resName.substr(index + 1, resName.length() - index - 1);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/animator/animator_model.h"
 #include "core/components_ng/pattern/animator/animator_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<AnimatorModel> AnimatorModel::instance_ = nullptr;
 std::mutex AnimatorModel::mutex_;
@@ -48,9 +48,9 @@ AnimatorModel* AnimatorModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr int32_t FRICTION_MOTION_LENGTH = 3;
@@ -464,4 +464,4 @@ void JSMotion::DestructorCallback(JSMotion* obj)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

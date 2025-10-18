@@ -17,7 +17,7 @@
 
 #include "animation/rs_implicit_animator.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSImplicitAnimatorMap& RSImplicitAnimatorMap::Instance()
 {
@@ -35,4 +35,4 @@ const std::shared_ptr<RSImplicitAnimator>& RSImplicitAnimatorMap::GetAnimator(co
     return animator;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

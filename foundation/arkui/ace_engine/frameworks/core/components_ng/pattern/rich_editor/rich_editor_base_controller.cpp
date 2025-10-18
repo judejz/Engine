@@ -16,7 +16,7 @@
 #include "core/components_ng/pattern/rich_editor/rich_editor_base_controller.h"
 
 #include "core/components_ng/pattern/rich_editor/rich_editor_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void RichEditorBaseController::SetPattern(const WeakPtr<RichEditorPattern>& pattern)
 {
     pattern_ = pattern;
@@ -95,4 +95,4 @@ const PreviewTextInfo RichEditorBaseController::GetPreviewTextInfo() const
     CHECK_NULL_RETURN(richEditorPattern, PreviewTextInfo());
     return richEditorPattern->GetPreviewTextInfo();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

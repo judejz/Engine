@@ -21,7 +21,7 @@
 #include "core/components/common/properties/animation_option.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using RenderNodeAnimationCallback = std::function<void()>;
 
@@ -188,6 +188,6 @@ private:
     RenderNodeAnimationCallback stopCallback_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PROPERTIES_ANIMATABLE_DOUBLE_H

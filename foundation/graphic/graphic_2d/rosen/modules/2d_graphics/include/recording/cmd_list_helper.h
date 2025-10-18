@@ -26,7 +26,7 @@
 #include "utils/log.h"
 #include "utils/vertices.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DrawOpItem;
@@ -245,5 +245,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

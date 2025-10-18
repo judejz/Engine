@@ -18,7 +18,7 @@
 
 #include "core/common/vibrator/vibrator.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class VibratorImpl : public Vibrator {
 public:
@@ -29,6 +29,6 @@ public:
     void Vibrate(const std::string& effectId) override;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_VIBRATOR_VIBRATOR_IMPL_H

@@ -24,7 +24,7 @@
 #include "core/components/common/layout/constants.h"
 #include "frameworks/base/geometry/dimension.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const std::vector<WrapAlignment> WRAP_TABLE = {
     WrapAlignment::START,
@@ -79,5 +79,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FLEX_FLEX_MODEL_H

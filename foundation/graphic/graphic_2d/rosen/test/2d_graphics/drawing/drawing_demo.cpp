@@ -20,9 +20,9 @@
 #include "test_case_factory.h"
 #include "test_case/test_common.h"
 
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 DrawingDemo::DrawingDemo(int argc, char* argv[])
 {
@@ -311,7 +311,7 @@ int DrawingDemo::TestPerformance(TestDisplayCanvas* canvasExt, int type)
     return RET_OK;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 int main(int argc, char* argv[])
 {

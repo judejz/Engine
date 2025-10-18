@@ -24,16 +24,16 @@
 #include "iremote_object.h"
 #include "want.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
-class AceFormAbility final : public OHOS::AppExecFwk::Ability {
+class AceFormAbility final : public Keels::AppExecFwk::Ability {
 public:
     AceFormAbility();
     virtual ~AceFormAbility() = default;
-    void OnStart(const OHOS::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo = nullptr) override;
+    void OnStart(const Keels::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo = nullptr) override;
     void OnStop() override;
-    sptr<IRemoteObject> OnConnect(const OHOS::AAFwk::Want& want) override;
-    void OnDisconnect(const OHOS::AAFwk::Want& want) override;
+    sptr<IRemoteObject> OnConnect(const Keels::AAFwk::Want& want) override;
+    void OnDisconnect(const Keels::AAFwk::Want& want) override;
 
     /**
      * @brief Called to return a FormProviderInfo object.
@@ -50,7 +50,7 @@ public:
      *
      * @return Returns the created FormProviderInfo object.
      */
-    OHOS::AppExecFwk::FormProviderInfo OnCreate(const OHOS::AAFwk::Want& want) override;
+    Keels::AppExecFwk::FormProviderInfo OnCreate(const Keels::AAFwk::Want& want) override;
 
     /**
      * @brief Called to notify the form provider that a specified form has been deleted. Override this method if
@@ -75,7 +75,7 @@ public:
      * @param want Indicates the detailed information about the form to be obtained, including
      *             the bundle name, module name, ability name, form name and form dimension.
      */
-    virtual AppExecFwk::FormState OnAcquireFormState(const OHOS::AAFwk::Want& want) override;
+    virtual AppExecFwk::FormState OnAcquireFormState(const Keels::AAFwk::Want& want) override;
 
     /**
      * @brief Called to notify the form provider to update a specified form.
@@ -84,7 +84,7 @@ public:
      * @param wantParams Indicates the params of form to update.
      * @return none.
      */
-    void OnUpdate(const int64_t formId, const OHOS::AAFwk::WantParams& wantParams) override;
+    void OnUpdate(const int64_t formId, const Keels::AAFwk::WantParams& wantParams) override;
 
     /**
      * @brief Called when the form provider is notified that a temporary form is successfully converted to
@@ -106,7 +106,7 @@ public:
      */
     void OnVisibilityChanged(const std::map<int64_t, int32_t>& formEventsMap) override;
 
-    bool OnShare(int64_t formId, OHOS::AAFwk::WantParams& wantParams) override;
+    bool OnShare(int64_t formId, Keels::AAFwk::WantParams& wantParams) override;
 
     /**
      * @brief Acquire a form provider remote object.
@@ -115,7 +115,7 @@ public:
     sptr<IRemoteObject> GetFormRemoteObject();
 
 private:
-    void LoadFormEnv(const OHOS::AAFwk::Want& want);
+    void LoadFormEnv(const Keels::AAFwk::Want& want);
 
     int32_t instanceId_;
     static const std::string START_PARAMS_KEY;
@@ -123,5 +123,5 @@ private:
     sptr<IRemoteObject> formProviderRemoteObject_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CPP_ACE_FORM_ABILITY_H

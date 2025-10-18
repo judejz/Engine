@@ -19,7 +19,7 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUITextAreaModifier* GetTextAreaModifier();
 const CJUITextAreaModifier* GetCJUITextAreaModifier();
 void SetOnTextAreaChange(ArkUINodeHandle node, void* extraParam);
@@ -43,5 +43,5 @@ void SetTextAreaOnWillInsertValue(ArkUINodeHandle node, void* extraParam);
 void SetTextAreaOnDidInsertValue(ArkUINodeHandle node, void* extraParam);
 void SetTextAreaOnWillDeleteValue(ArkUINodeHandle node, void* extraParam);
 void SetTextAreaOnDidDeleteValue(ArkUINodeHandle node, void* extraParam);
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 #endif

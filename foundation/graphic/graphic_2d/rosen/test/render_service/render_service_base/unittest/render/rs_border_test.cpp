@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSBorderTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -698,4 +698,4 @@ HWTEST_F(RSBorderTest, GetDashGapTest, TestSize.Level1)
     EXPECT_EQ(border->GetDashGap(1), 0.2f);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

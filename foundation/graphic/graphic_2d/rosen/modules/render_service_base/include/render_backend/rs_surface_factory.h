@@ -21,7 +21,7 @@
 #include "rs_render_surface.h"
 #include "drawing_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceFactory {
 public:
@@ -29,5 +29,5 @@ public:
         const sptr<Surface>& surface, std::shared_ptr<DrawingContext> drawingContext = nullptr);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

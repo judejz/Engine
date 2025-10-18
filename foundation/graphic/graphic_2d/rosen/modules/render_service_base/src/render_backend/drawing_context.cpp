@@ -28,7 +28,7 @@
 #include "utils/log.h"
 #include "render_context_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 const int STENCIL_BUFFER_SIZE = 8;
 const std::string UNIRENDER_CACHE_DIR = "/data/service/el0/render_service";
@@ -205,4 +205,4 @@ sk_sp<SkColorSpace> DrawingContext::GetSkColorSpace(const std::shared_ptr<RSRend
     return skColorSpace;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

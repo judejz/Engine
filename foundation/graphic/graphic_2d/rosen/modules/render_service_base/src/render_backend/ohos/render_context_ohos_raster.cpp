@@ -23,7 +23,7 @@
 
 #include "render_backend_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void RenderContextOhosRaster::Init() {}
 
@@ -124,4 +124,4 @@ void RenderContextOhosRaster::SwapBuffers(const std::shared_ptr<RSRenderSurfaceF
     LOGD("SwapBuffers in raster successfully");
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

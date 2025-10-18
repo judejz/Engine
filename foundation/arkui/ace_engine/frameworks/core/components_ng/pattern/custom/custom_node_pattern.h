@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/custom/custom_node_layout_algorithm.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // CustomNodePattern is the class for custom component which has build function.
 class CustomNodePattern : public Pattern {
     DECLARE_ACE_TYPE(CustomNodePattern, Pattern);
@@ -48,6 +48,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(CustomNodePattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CUSTOM_CUSTOM_PATTERN_H

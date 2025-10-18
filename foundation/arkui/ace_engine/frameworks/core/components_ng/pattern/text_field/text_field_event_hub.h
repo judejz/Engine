@@ -25,7 +25,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class TextDeleteDirection { BACKWARD = 0, FORWARD = 1 };
 
 struct InsertValueInfo {
@@ -62,9 +62,9 @@ struct ChangeValueInfo {
     std::string oldContent;
     PreviewText oldPreviewText;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextFieldCommonEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(TextFieldCommonEvent, BaseEventInfo)
 public:
@@ -425,6 +425,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(TextFieldEventHub);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_FIELD_TEXT_FIELD_EVENT_HUB_H

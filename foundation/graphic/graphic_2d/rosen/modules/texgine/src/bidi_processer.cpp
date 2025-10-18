@@ -22,7 +22,7 @@
 #include "texgine/utils/trace.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::vector<VariantSpan> BidiProcesser::ProcessBidiText(const std::vector<VariantSpan>& spans, const TextDirection dir)
@@ -109,4 +109,4 @@ std::vector<NewSpanInfo> BidiProcesser::DoBidiProcess(const CharGroups& cgs, con
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

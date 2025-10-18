@@ -41,7 +41,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr bool IS_ON = true;
 constexpr Color SELECTED_COLOR = Color(0XFFFF0000);
@@ -469,4 +469,4 @@ HWTEST_F(ToggleButtonTestNg, ToggleButtonPatternTest011, TestSize.Level1)
     pattern->UpdateSelectStatus(isSelected);
     EXPECT_TRUE(accessibilityProperty->ActActionClearSelection());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

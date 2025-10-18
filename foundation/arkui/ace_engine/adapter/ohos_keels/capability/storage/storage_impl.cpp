@@ -15,7 +15,7 @@
 
 #include "adapter/ohos_keels/capability/storage/storage_impl.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 StorageImpl::StorageImpl() : Storage() {}
 
@@ -50,4 +50,4 @@ void StorageImpl::Clear()
 void StorageImpl::Delete(const std::string& key)
 {
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

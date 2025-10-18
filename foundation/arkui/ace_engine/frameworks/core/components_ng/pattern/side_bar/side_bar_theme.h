@@ -20,7 +20,7 @@
 #include "core/components/theme/theme.h"
 #include "core/components/theme/theme_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /**
  * SideBarTheme defines color and styles of SideBarPattern. SideBarTheme should be built
  * using SideBarTheme::Builder.
@@ -109,5 +109,5 @@ private:
     int32_t sideBarUnfocusEffectEnable_ = 0;
     Color sideBarUnfocusColor_ = Color::TRANSPARENT;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SIDE_BAR_SIDE_BAR_THEME_H

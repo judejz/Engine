@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/shape/shape_layout_algorithm.h"
 #include "core/components_ng/pattern/shape/shape_paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT PathLayoutAlgorithm : public ShapeLayoutAlgorithm {
     DECLARE_ACE_TYPE(PathLayoutAlgorithm, ShapeLayoutAlgorithm);
 
@@ -38,5 +38,5 @@ private:
     RefPtr<ShapePaintProperty> propertiesFromAncestor_;
     ACE_DISALLOW_COPY_AND_MOVE(PathLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_PATH_LAYOUT_ALGORITHM_H

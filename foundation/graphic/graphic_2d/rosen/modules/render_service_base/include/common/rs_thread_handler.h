@@ -19,7 +19,7 @@
 #include <functional>
 #include <memory>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSTaskMessage {
 public:
@@ -48,6 +48,6 @@ private:
     const RSThreadHandler& operator=(const RSThreadHandler&&) = delete;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_CORE_COMMON_RS_THREAD_HANDLER_H

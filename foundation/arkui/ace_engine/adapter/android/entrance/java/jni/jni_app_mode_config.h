@@ -21,7 +21,7 @@
 
 #include "jni.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class JniAppModeConfig {
 public:
     JniAppModeConfig() = delete;
@@ -30,5 +30,5 @@ public:
     static bool Register();
     static void InitAppMode(JNIEnv* env, jclass myclass);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_APP_MODE_CONFIG_H

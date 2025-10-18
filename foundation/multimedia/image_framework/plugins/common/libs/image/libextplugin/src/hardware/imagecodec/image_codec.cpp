@@ -20,7 +20,7 @@
 #include "syspara/parameters.h" // base/startup/init/interfaces/innerkits/include/
 #include "qos.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 using namespace HdiCodecNamespace;
 
@@ -135,8 +135,8 @@ int32_t ImageCodec::SetOutputBuffer(sptr<SurfaceBuffer> output)
 
 ImageCodec::ImageCodec(OMX_VIDEO_CODINGTYPE codingType, bool isEncoder) : isEncoder_(isEncoder), codingType_(codingType)
 {
-    debugMode_ = OHOS::system::GetBoolParameter("image.codec.debug", false);
-    dumpMode_ = OHOS::system::GetBoolParameter("image.codec.dump", false);
+    debugMode_ = Keels::system::GetBoolParameter("image.codec.debug", false);
+    dumpMode_ = Keels::system::GetBoolParameter("image.codec.dump", false);
     LOGD(">> debug mode = %{public}d, dump mode = %{public}d", debugMode_, dumpMode_);
 
     uninitializedState_ = make_shared<UninitializedState>(this);
@@ -977,4 +977,4 @@ void ImageCodec::BufferInfo::EndCpuAccess()
     }
 }
 /**************************** BufferInfo functions end ****************************/
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

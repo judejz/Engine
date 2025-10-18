@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/grid/grid_pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void GridLayoutProperty::ResetGridLayoutInfoAndMeasure() const
 {
@@ -125,4 +125,4 @@ void GridLayoutProperty::OnLayoutOptionsUpdate(const GridLayoutOptions& layoutOp
     UpdateIrregularFlag(layoutOptions);
     ResetGridLayoutInfoAndMeasure();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

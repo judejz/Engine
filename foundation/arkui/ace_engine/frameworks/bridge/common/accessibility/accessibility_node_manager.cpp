@@ -23,7 +23,7 @@
 #include "bridge/common/dom/dom_type.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 const char PAGE_CHANGE_EVENT[] = "pagechange";
@@ -602,4 +602,4 @@ void AccessibilityNodeManager::DumpTree(int32_t depth, int64_t nodeID, bool isDu
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -19,7 +19,7 @@
 #include "core/components_ng/layout/box_layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT VideoLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(VideoLayoutAlgorithm, BoxLayoutAlgorithm);
 
@@ -36,6 +36,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(VideoLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_VIDEO_VIDEO_LAYOUT_ALGORITHM_H

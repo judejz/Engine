@@ -24,7 +24,7 @@
 #include "recording/draw_cmd_list.h"
 #include "benchmark_result.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class BenchMark {
 public:
@@ -36,5 +36,5 @@ public:
     virtual void Output() = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

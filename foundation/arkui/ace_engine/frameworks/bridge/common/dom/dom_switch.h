@@ -19,7 +19,7 @@
 #include "core/components/checkable/checkable_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMSwitch final : public DOMNode {
     DECLARE_ACE_TYPE(DOMSwitch, DOMNode);
@@ -53,6 +53,6 @@ private:
     void PrepareCheckedListener();
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_SWITCH_H

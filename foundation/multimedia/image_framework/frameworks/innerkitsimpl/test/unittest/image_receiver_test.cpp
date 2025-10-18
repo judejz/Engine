@@ -24,9 +24,9 @@
 #include "image_receiver_manager.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static constexpr int32_t RECEIVER_TEST_WIDTH = 8192;
 static constexpr int32_t RECEIVER_TEST_HEIGHT = 8;
@@ -54,7 +54,7 @@ HWTEST_F(ImageReceiverTest, ImageReceiver001, TestSize.Level3)
     std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
         RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
-    OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = imageReceiver->ReadLastImage();
+    Keels::sptr<Keels::SurfaceBuffer> surfaceBuffer1 = imageReceiver->ReadLastImage();
     int fd = open("/data/receiver/Receiver_buffer7.jpg", O_RDWR | O_CREAT, S_IRUSR | S_IWUSR);
     ASSERT_NE(fd, 0);
     int32_t res = imageReceiver->SaveBufferAsImage(fd, surfaceBuffer1, opts);
@@ -77,7 +77,7 @@ HWTEST_F(ImageReceiverTest, ImageReceiver002, TestSize.Level3)
     std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
         RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
-    OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = nullptr;
+    Keels::sptr<Keels::SurfaceBuffer> surfaceBuffer1 = nullptr;
     ASSERT_EQ(surfaceBuffer1, nullptr);
     int fd = open("/data/receiver/Receiver_buffer7.jpg", O_RDWR | O_CREAT, S_IRUSR | S_IWUSR);
     ASSERT_NE(fd, 0);
@@ -101,7 +101,7 @@ HWTEST_F(ImageReceiverTest, ImageReceiver003, TestSize.Level3)
     std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
         RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
-    OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = nullptr;
+    Keels::sptr<Keels::SurfaceBuffer> surfaceBuffer1 = nullptr;
     ASSERT_EQ(surfaceBuffer1, nullptr);
     int fd = -1;
     int32_t res = imageReceiver->SaveBufferAsImage(fd, surfaceBuffer1, opts);
@@ -167,7 +167,7 @@ HWTEST_F(ImageReceiverTest, ImageReceiver006, TestSize.Level3)
     std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
         RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
-    OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = imageReceiver->ReadLastImage();
+    Keels::sptr<Keels::SurfaceBuffer> surfaceBuffer1 = imageReceiver->ReadLastImage();
     imageReceiver->ReleaseBuffer(surfaceBuffer1);
     ASSERT_EQ(surfaceBuffer1, nullptr);
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver006 end";
@@ -188,7 +188,7 @@ HWTEST_F(ImageReceiverTest, ImageReceiver007, TestSize.Level3)
     std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
         RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
-    OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = nullptr;
+    Keels::sptr<Keels::SurfaceBuffer> surfaceBuffer1 = nullptr;
     imageReceiver->ReleaseBuffer(surfaceBuffer1);
     ASSERT_EQ(surfaceBuffer1, nullptr);
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver007 end";
@@ -212,7 +212,7 @@ HWTEST_F(ImageReceiverTest, ImageReceiver008, TestSize.Level3)
     ASSERT_NE(imageReceiver->iraContext_, nullptr);
     auto listenerConsumerSurface = imageReceiver->iraContext_->GetReceiverBufferConsumer();
     listenerConsumerSurface = nullptr;
-    OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = imageReceiver->ReadLastImage();
+    Keels::sptr<Keels::SurfaceBuffer> surfaceBuffer1 = imageReceiver->ReadLastImage();
     imageReceiver->ReleaseBuffer(surfaceBuffer1);
     ASSERT_EQ(surfaceBuffer1, nullptr);
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver008 end";
@@ -278,7 +278,7 @@ HWTEST_F(ImageReceiverTest, ImageReceiver0012, TestSize.Level3)
     std::shared_ptr<ImageReceiver> imageReceiver;
     imageReceiver = ImageReceiver::CreateImageReceiver(
         RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
-    OHOS::sptr<OHOS::SurfaceBuffer> surfacebuffer = imageReceiver->ReadNextImage();
+    Keels::sptr<Keels::SurfaceBuffer> surfacebuffer = imageReceiver->ReadNextImage();
     ASSERT_EQ(surfacebuffer, nullptr);
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver0012 end";
 }
@@ -294,7 +294,7 @@ HWTEST_F(ImageReceiverTest, ImageReceiver0013, TestSize.Level3)
     std::shared_ptr<ImageReceiver> imageReceiver;
     imageReceiver = ImageReceiver::CreateImageReceiver(
         RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
-    OHOS::sptr<OHOS::SurfaceBuffer> surfacebuffer = imageReceiver->ReadLastImage();
+    Keels::sptr<Keels::SurfaceBuffer> surfacebuffer = imageReceiver->ReadLastImage();
     ASSERT_EQ(surfacebuffer, nullptr);
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver0013 end";
 }
@@ -316,7 +316,7 @@ HWTEST_F(ImageReceiverTest, ImageReceiver0014, TestSize.Level3)
     ASSERT_NE(imageReceiver, nullptr);
     ASSERT_NE(imageReceiver->iraContext_, nullptr);
     auto listenerConsumerSurface = imageReceiver->iraContext_->GetReceiverBufferConsumer();
-    OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = imageReceiver->ReadLastImage();
+    Keels::sptr<Keels::SurfaceBuffer> surfaceBuffer1 = imageReceiver->ReadLastImage();
     imageReceiver->ReleaseBuffer(surfaceBuffer1);
     ASSERT_EQ(surfaceBuffer1, nullptr);
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver0014 end";
@@ -337,7 +337,7 @@ HWTEST_F(ImageReceiverTest, ImageReceiver0015, TestSize.Level3)
     std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
         RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
-    OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = imageReceiver->ReadLastImage();
+    Keels::sptr<Keels::SurfaceBuffer> surfaceBuffer1 = imageReceiver->ReadLastImage();
     imageReceiver->iraContext_ = nullptr;
     imageReceiver->ReleaseBuffer(surfaceBuffer1);
     ASSERT_EQ(surfaceBuffer1, nullptr);
@@ -360,7 +360,7 @@ HWTEST_F(ImageReceiverTest, SaveBufferAsImage001, TestSize.Level3)
     imageReceiver = ImageReceiver::CreateImageReceiver(
         RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
-    OHOS::sptr<OHOS::SurfaceBuffer> buffer = imageReceiver->ReadLastImage();
+    Keels::sptr<Keels::SurfaceBuffer> buffer = imageReceiver->ReadLastImage();
     int fd = open("/data/receiver/Receiver_buffer7.jpg", O_RDWR | O_CREAT, S_IRUSR | S_IWUSR);
     ASSERT_NE(fd, 0);
     int32_t res = imageReceiver->SaveBufferAsImage(fd, buffer, opts);
@@ -435,7 +435,7 @@ HWTEST_F(ImageReceiverTest, SaveSTPTest001, TestSize.Level3)
     imageReceiver = ImageReceiver::CreateImageReceiver(
         RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
-    OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer = nullptr;
+    Keels::sptr<Keels::SurfaceBuffer> surfaceBuffer = nullptr;
     ASSERT_EQ(surfaceBuffer, nullptr);
     int fd = open("/data/receiver/Receiver_buffer7.jpg", O_RDWR | O_CREAT, S_IRUSR | S_IWUSR);
     ASSERT_NE(fd, 0);
@@ -476,4 +476,4 @@ HWTEST_F(ImageReceiverTest, ReleaseReceiverTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageReceiverTest: ReleaseReceiverTest001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

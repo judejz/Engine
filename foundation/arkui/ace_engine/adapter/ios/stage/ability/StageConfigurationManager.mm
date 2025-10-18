@@ -33,7 +33,7 @@
 #define DEVICE_TYPE @"const.build.characteristics"
 #define DEVICE_TYPE_PHONE @"Phone"
 #define DEVICE_TYPE_TABLET @"Tablet"
-using AppMain = OHOS::AbilityRuntime::Platform::AppMain;
+using AppMain = Keels::AbilityRuntime::Platform::AppMain;
 @interface StageConfigurationManager () <UITraitEnvironment>
 
 @property (nonatomic, strong) NSMutableDictionary *configuration;
@@ -75,7 +75,7 @@ using AppMain = OHOS::AbilityRuntime::Platform::AppMain;
         AppMain::GetInstance()->InitConfiguration(EMPTY_JSON);
     }
     AppMain::GetInstance()->InitConfiguration(json);
-    OHOS::Ace::Platform::CapabilityRegistry::Register();
+    Keels::Ace::Platform::CapabilityRegistry::Register();
 }
 
 - (void)directionUpdate:(UIDeviceOrientation)direction {

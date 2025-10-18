@@ -17,7 +17,7 @@
 
 #include "rs_window_animation_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSWindowAnimationFinishedCallback::RSWindowAnimationFinishedCallback(const std::function<void(void)>& callback)
     : callback_(callback)
@@ -33,4 +33,4 @@ void RSWindowAnimationFinishedCallback::OnAnimationFinished()
     callback_();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

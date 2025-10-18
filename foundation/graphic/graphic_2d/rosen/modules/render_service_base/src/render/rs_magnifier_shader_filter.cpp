@@ -17,7 +17,7 @@
 #include "platform/common/rs_log.h"
 #include "src/core/SkOpts.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr static float FLOAT_ZERO_THRESHOLD = 0.001f;
@@ -100,4 +100,4 @@ void RSMagnifierShaderFilter::SetMagnifierOffset(Drawing::Matrix& mat)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

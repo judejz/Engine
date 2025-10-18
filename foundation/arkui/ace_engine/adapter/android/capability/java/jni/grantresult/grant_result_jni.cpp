@@ -20,7 +20,7 @@
 #include "adapter/android/capability/java/jni/grantresult/grant_result_manager.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 const char CLASS_NAME[] = "ohos/ace/adapter/capability/grantresult/GrantResult";
 
@@ -71,4 +71,4 @@ void GrantResultJni::OnRequestPremissionCallback(JNIEnv* env, jobject obj, jobje
     env->ReleaseIntArrayElements(intArray, intArrayElements, JNI_ABORT);
     GrantResultManager::OnRequestPremissionCallback(stringVector, intVector);
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

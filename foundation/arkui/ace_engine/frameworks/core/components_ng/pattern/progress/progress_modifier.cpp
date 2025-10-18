@@ -25,7 +25,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t INT32_TWO = 2;
 constexpr int32_t ANGLE_45 = 45;
@@ -1801,4 +1801,4 @@ void ProgressModifier::PaintVerticalCapsuleForApiNine(
     canvas.DrawPath(path);
     canvas.DetachBrush();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

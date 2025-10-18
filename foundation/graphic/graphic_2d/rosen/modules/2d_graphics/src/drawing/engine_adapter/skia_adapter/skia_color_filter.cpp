@@ -24,7 +24,7 @@
 #include "utils/data.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaColorFilter::SkiaColorFilter() noexcept : filter_(nullptr) {}
@@ -130,4 +130,4 @@ bool SkiaColorFilter::AsAColorMatrix(scalar matrix[MATRIX_SIZE]) const
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

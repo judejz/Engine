@@ -23,7 +23,7 @@
 // #include "bundle_info.h"
 // #include "recoverable_application_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 
@@ -48,6 +48,6 @@ RetHapModuleInfoV2 OHOS_ConvertHapInfoV2(void* param);
 
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 
 #endif

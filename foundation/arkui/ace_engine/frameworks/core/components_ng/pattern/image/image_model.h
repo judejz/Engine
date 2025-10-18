@@ -31,7 +31,7 @@
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "interfaces/inner_api/ace/ai/image_analyzer.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct ACE_FORCE_EXPORT ImageInfoConfig {
     std::shared_ptr<std::string> src;
     std::string bundleName;
@@ -104,5 +104,5 @@ private:
     static std::unique_ptr<ImageModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_IMAGE_IMAGE_MODEL_H

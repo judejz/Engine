@@ -18,7 +18,7 @@
 #include "draw/path.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr int PARAM_DOUBLE = 2;
@@ -879,4 +879,4 @@ bool RSBorder::HasBorder() const
                styles_.begin(), styles_.end(), [](const BorderStyle& style) { return style == BorderStyle::NONE; });
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

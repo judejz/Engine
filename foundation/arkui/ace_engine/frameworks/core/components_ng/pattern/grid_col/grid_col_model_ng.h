@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/grid_col/grid_col_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT GridColModelNG : public GridColModel {
 public:
     void Create() override;
@@ -32,6 +32,6 @@ public:
     static void SetOffset(FrameNode* frameNode, const RefPtr<V2::GridContainerSize>& offset);
     static void SetOrder(FrameNode* frameNode, const RefPtr<V2::GridContainerSize>& order);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

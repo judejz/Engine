@@ -28,10 +28,10 @@
 
 #include "text/font_mgr.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTxt {
-class FontCollection : public ::OHOS::Rosen::FontCollection {
+class FontCollection : public ::Keels::Rosen::FontCollection {
 public:
     explicit FontCollection(std::shared_ptr<txt::FontCollection> fontCollection = nullptr);
     ~FontCollection();
@@ -56,6 +56,6 @@ private:
 };
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_ADAPTER_TXT_FONT_COLLECTION_H

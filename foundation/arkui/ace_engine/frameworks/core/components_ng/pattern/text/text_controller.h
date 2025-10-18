@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/text/text_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextPattern;
 
 class ACE_EXPORT TextController : public TextControllerBase {
@@ -34,5 +34,5 @@ public:
 private:
     WeakPtr<TextPattern> pattern_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_TEXT_CONTROLLER_H

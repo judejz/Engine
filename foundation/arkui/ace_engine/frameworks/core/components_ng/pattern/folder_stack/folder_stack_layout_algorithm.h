@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/folder_stack/folder_stack_layout_property.h"
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT FolderStackLayoutAlgorithm : public StackLayoutAlgorithm {
     DECLARE_ACE_TYPE(FolderStackLayoutAlgorithm, StackLayoutAlgorithm);
 
@@ -70,5 +70,5 @@ private:
     OffsetF controlPartsStackRect_;
     bool isIntoFolderStack_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FOLDER_STACK_FOLDER_STACK_LAYOUT_ALGORITHM_H

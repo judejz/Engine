@@ -54,7 +54,7 @@
 #include "core/image/image_source_info.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /**
  * The structure of container_modal enhanced is designed as follows :
  * |--container_modal(stack)
@@ -552,4 +552,4 @@ RefPtr<FrameNode> ContainerModalViewEnhance::BuildGestureRow(RefPtr<FrameNode>& 
     return gestureRow;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

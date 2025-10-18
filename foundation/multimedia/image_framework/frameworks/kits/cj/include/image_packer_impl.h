@@ -23,10 +23,10 @@
 #include "image_packer.h"
 #include "inttypes.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
-class ImagePackerImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(ImagePackerImpl, OHOS::FFI::FFIData)
+class ImagePackerImpl : public Keels::FFI::FFIData {
+    DECL_TYPE(ImagePackerImpl, Keels::FFI::FFIData)
 public:
     ImagePackerImpl();
     std::tuple<int32_t, uint8_t*, int64_t> Packing(PixelMap& source, const PackOption& option, uint64_t bufferSize);
@@ -119,5 +119,5 @@ private:
     std::shared_ptr<ImagePacker> real_ = nullptr;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // IMAGE_PACKER_IMPL_H

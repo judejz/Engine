@@ -28,7 +28,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 int g_tempCount = 0;
@@ -340,4 +340,4 @@ HWTEST_F(TextMergerTest, MergeSpans, TestSize.Level1)
 #undef PARAMFUNC
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

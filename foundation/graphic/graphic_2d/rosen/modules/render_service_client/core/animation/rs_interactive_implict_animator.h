@@ -23,7 +23,7 @@
 #include "animation/rs_animation_timing_protocol.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum class RSInteractiveAnimationState {
@@ -117,6 +117,6 @@ private:
     NodeId fractionNodeId_ { 0 };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_INTERACTIVE_IMPLICT_ANIMATOR_H

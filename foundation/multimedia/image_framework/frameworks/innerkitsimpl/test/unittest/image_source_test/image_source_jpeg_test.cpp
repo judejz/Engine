@@ -38,10 +38,10 @@
 #define LOG_TAG "ImageSourceJpegTest"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImageSourceUtil;
+using namespace Keels::Media;
+using namespace Keels::ImageSourceUtil;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static constexpr uint32_t DEFAULT_DELAY_UTIME = 10000; // 10 ms.
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test.jpg";
@@ -152,7 +152,7 @@ HWTEST_F(ImageSourceJpegTest, TC030, TestSize.Level3)
     ASSERT_EQ(ret, true);
     uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
+    ret = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -339,7 +339,7 @@ HWTEST_F(ImageSourceJpegTest, TC055, TestSize.Level3)
     ASSERT_EQ(ret, true);
     uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
+    ret = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -370,7 +370,7 @@ HWTEST_F(ImageSourceJpegTest, TC055, TestSize.Level3)
      * @tc.expected: step3. pack pixel map success and the jpeg compress file size equals to JPEG_PACK_SIZE.
      */
     ImagePacker imagePacker;
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_BUFFER_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_BUFFER_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
     free(buffer);
 }
@@ -420,7 +420,7 @@ HWTEST_F(ImageSourceJpegTest, TC056, TestSize.Level3)
      * @tc.steps: step5. compress the pixel map to jpeg file.
      * @tc.expected: step5. pack pixel map success and the jpeg compress file size equals to JPEG_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_FILE_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_FILE_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
 }
 
@@ -457,7 +457,7 @@ HWTEST_F(ImageSourceJpegTest, TC057, TestSize.Level3)
      * @tc.steps: step3. compress the pixel map to jpeg file.
      * @tc.expected: step3. pack pixel map success and the jpeg compress file size equals to JPEG_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_ISTREAM_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_ISTREAM_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
 }
 
@@ -555,7 +555,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode001, TestSize.Level3)
      * @tc.steps: step5. compress the pixel map to jpeg file.
      * @tc.expected: step5. pack pixel map success and the jpeg compress file size equals to JPEG_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_FILE_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_FILE_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
 }
 
@@ -639,7 +639,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode005, TestSize.Level3)
     ASSERT_EQ(ret, true);
     uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
+    ret = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -669,7 +669,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode005, TestSize.Level3)
      * @tc.expected: step3. pack pixel map success and the jpeg compress file size equals to JPEG_PACK_SIZE.
      */
     ImagePacker imagePacker;
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_BUFFER_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_BUFFER_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
     free(buffer);
 }
@@ -707,7 +707,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode006, TestSize.Level3)
      * @tc.steps: step3. compress the pixel map to jpeg file.
      * @tc.expected: step3. pack pixel map success and the jpeg compress file size equals to JPEG_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_ISTREAM_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_ISTREAM_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
 }
 
@@ -727,7 +727,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode007, TestSize.Level3)
     ASSERT_EQ(fileRet, true);
     uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    fileRet = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
+    fileRet = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(fileRet, true);
     uint32_t errorCode = 0;
     IncrementalSourceOptions incOpts;
@@ -766,7 +766,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode007, TestSize.Level3)
      * @tc.steps: step3. compress the pixel map to jpeg file.
      * @tc.expected: step3. pack pixel map success and the jpeg compress file size equals to JPEG_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_INC_PATH, std::move(incPixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_INC_PATH, std::move(incPixelMap));
     ASSERT_NE(packSize, 0);
     free(buffer);
 }
@@ -808,9 +808,9 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode008, TestSize.Level3)
      * @tc.steps: step4. compress the pixel map to jpeg file.
      * @tc.expected: step4. pack pixel map success and the jpeg compress file size equals to JPEG_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_MULTI_FILE1_PATH, std::move(pixelMap1));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_MULTI_FILE1_PATH, std::move(pixelMap1));
     ASSERT_NE(packSize, 0);
-    packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_MULTI_FILE2_PATH, std::move(pixelMap2));
+    packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_MULTI_FILE2_PATH, std::move(pixelMap2));
     ASSERT_NE(packSize, 0);
 }
 
@@ -830,7 +830,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode009, TestSize.Level3)
     ASSERT_EQ(fileRet, true);
     uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    fileRet = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
+    fileRet = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(fileRet, true);
     uint32_t errorCode = 0;
     IncrementalSourceOptions incOpts;
@@ -877,9 +877,9 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode009, TestSize.Level3)
      * @tc.steps: step4. compress the pixel map to jpeg file.
      * @tc.expected: step4. pack pixel map success and the jpeg compress file size equals to JPEG_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_MULTI_INC1_PATH, std::move(incPixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_MULTI_INC1_PATH, std::move(incPixelMap));
     ASSERT_NE(packSize, 0);
-    packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_MULTI_ONETIME1_PATH, std::move(pixelMap1));
+    packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_MULTI_ONETIME1_PATH, std::move(pixelMap1));
     ASSERT_NE(packSize, 0);
     free(buffer);
 }
@@ -900,7 +900,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode010, TestSize.Level3)
     ASSERT_EQ(fileRet, true);
     uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    fileRet = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
+    fileRet = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(fileRet, true);
     uint32_t errorCode = 0;
     IncrementalSourceOptions incOpts;
@@ -952,9 +952,9 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode010, TestSize.Level3)
      * @tc.steps: step4. compress the pixel map to jpeg file.
      * @tc.expected: step4. pack pixel map success and the jpeg compress file size equals to JPEG_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_MULTI_INC2_PATH, std::move(incPixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_MULTI_INC2_PATH, std::move(incPixelMap));
     ASSERT_NE(packSize, 0);
-    packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_MULTI_ONETIME2_PATH, std::move(pixelMap1));
+    packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_MULTI_ONETIME2_PATH, std::move(pixelMap1));
     ASSERT_NE(packSize, 0);
     free(buffer);
 }
@@ -1001,7 +1001,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode011, TestSize.Level3)
      */
     PixelMap* pixelMap2 = PixelMap::DecodeTlv(buff);
     std::unique_ptr<PixelMap> p(pixelMap2);
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HW_JPEG_FILE_PATH, std::move(p));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HW_JPEG_FILE_PATH, std::move(p));
     ASSERT_NE(packSize, 0);
 }
 
@@ -1076,7 +1076,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageHwDecode001, TestSize.Level3)
      * @tc.steps: step3. compress the pixel map to jpeg file.
      * @tc.expected: step3. pack pixel map success and the jpeg compress file size equals to JPEG_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HW_JPEG_FILE_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HW_JPEG_FILE_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
 }
 
@@ -3498,4 +3498,4 @@ HWTEST_F(ImageSourceJpegTest, GetEncodedFormat003, TestSize.Level3)
     ASSERT_EQ(imageinfo2.encodedFormat, IMAGE_ENCODEDFORMAT);
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

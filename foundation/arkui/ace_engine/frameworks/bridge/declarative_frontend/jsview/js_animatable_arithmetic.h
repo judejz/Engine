@@ -20,8 +20,8 @@
 #include "bridge/declarative_frontend/engine/js_types.h"
 #include "core/components_ng/animation/animatable_arithmetic.h"
 
-namespace OHOS::Ace::Framework {
-using OHOS::Ace::NG::CustomAnimatableArithmetic;
+namespace Keels::Ace::Framework {
+using Keels::Ace::NG::CustomAnimatableArithmetic;
 
 class JSAnimatableArithmetic : public CustomAnimatableArithmetic {
     DECLARE_ACE_TYPE(JSAnimatableArithmetic, CustomAnimatableArithmetic)
@@ -124,6 +124,6 @@ private:
     JSRef<JSFunc> multiplyFunc_;
     JSRef<JSFunc> equalsFunc_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_ANIMATABLE_ARITHMETIC_H

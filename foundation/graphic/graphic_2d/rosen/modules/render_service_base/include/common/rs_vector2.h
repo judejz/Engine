@@ -19,7 +19,7 @@
 
 #include "common/rs_common_def.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 template<typename T>
 class Vector2 {
@@ -291,5 +291,5 @@ bool Vector2<T>::IsNaN() const
     return IsNan(data_[0]) || IsNan(data_[1]);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_COMMON_RS_VECTOR2_H

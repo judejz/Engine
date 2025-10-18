@@ -14,7 +14,7 @@
  */
 #include "draw_textblob_test.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace Drawing;
 void DrawTextBlobTest::OnTestFunction(Drawing::Canvas* canvas)
@@ -96,4 +96,4 @@ void DrawTextBlobTest::OnTestPerformance(Drawing::Canvas* canvas)
     canvas->DetachBrush();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

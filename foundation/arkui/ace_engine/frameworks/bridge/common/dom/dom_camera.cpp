@@ -18,7 +18,7 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 const char CALLBACK_SUCCESS[] = "success";
@@ -178,4 +178,4 @@ DevicePosition DOMCamera::GetDevicePosition(const std::string& val)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/swiper_indicator/indicator_common/swiper_arrow_layout_algorithm.h"
 #include "core/components_ng/pattern/swiper_indicator/indicator_common/swiper_arrow_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SwiperArrowPattern : public Pattern {
     DECLARE_ACE_TYPE(SwiperArrowPattern, Pattern);
 
@@ -109,6 +109,6 @@ private:
     void UpdateArrowContentBySymbol(
         RefPtr<FrameNode>& buttonNode, RefPtr<SwiperArrowLayoutProperty>& swiperArrowLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SWIPER_INDICATOR_SWIPER_ARROW_PATTERN_H

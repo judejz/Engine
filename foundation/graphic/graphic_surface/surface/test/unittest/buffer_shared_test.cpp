@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class BufferSharedTest : public testing::Test, public IBufferConsumerListenerClazz {
 public:
     static void SetUpTestCase();
@@ -65,7 +65,7 @@ void BufferSharedTest::TearDownTestCase() {}
  * Rank: Important(2)
  * EnvConditions: N/A
  * CaseDescription: 1. call RequestBuffer with buffer=buffer1, buffer2，the param is same
- *                  2. check ret1 and ret2 are OHOS::GSERROR_OK, check buffer1 and buffer2 is not nullptr
+ *                  2. check ret1 and ret2 are Keels::GSERROR_OK, check buffer1 and buffer2 is not nullptr
  *                  3. check the addr of buffer1 EQ buffer2
  * */
 
@@ -90,9 +90,9 @@ HWTEST_F(BufferSharedTest, RequestBuffer001, Function | MediumTest | Level2)
         }
         STEP("2: check ret1 ret2 buffer1 buffer2")
         {
-            STEP_ASSERT_EQ(ret1, OHOS::GSERROR_OK);
+            STEP_ASSERT_EQ(ret1, Keels::GSERROR_OK);
             STEP_ASSERT_NE(buffer1, nullptr);
-            STEP_ASSERT_EQ(ret2, OHOS::GSERROR_OK);
+            STEP_ASSERT_EQ(ret2, Keels::GSERROR_OK);
             STEP_ASSERT_NE(buffer2, nullptr);
         }
         STEP("3: check buffer addr")
@@ -142,7 +142,7 @@ HWTEST_F(BufferSharedTest, RequestBufferDiff001, Function | MediumTest | Level2)
  * Rank: Important(2)
  * EnvConditions: N/A
  * CaseDescription: 1. call FlushBuffer with buffer=buffer1, buffer2
- *                  2. check ret1 and ret2 is OHOS::GSERROR_OK
+ *                  2. check ret1 and ret2 is Keels::GSERROR_OK
  * */
 HWTEST_F(BufferSharedTest, FlushBuffer001, Function | MediumTest | Level2)
 {
@@ -157,8 +157,8 @@ HWTEST_F(BufferSharedTest, FlushBuffer001, Function | MediumTest | Level2)
         }
         STEP("2: check ret1 ret2")
         {
-            STEP_ASSERT_EQ(ret1, OHOS::GSERROR_OK);
-            STEP_ASSERT_EQ(ret2, OHOS::GSERROR_OK);
+            STEP_ASSERT_EQ(ret1, Keels::GSERROR_OK);
+            STEP_ASSERT_EQ(ret2, Keels::GSERROR_OK);
         }
     }
 }
@@ -186,8 +186,8 @@ HWTEST_F(BufferSharedTest, AquiredBuffer001, Function | MediumTest | Level2)
         }
         STEP("2: check ret1 ret2")
         {
-            STEP_ASSERT_EQ(ret1, OHOS::GSERROR_OK);
-            STEP_ASSERT_EQ(ret2, OHOS::GSERROR_OK);
+            STEP_ASSERT_EQ(ret1, Keels::GSERROR_OK);
+            STEP_ASSERT_EQ(ret2, Keels::GSERROR_OK);
         }
         STEP("3: check addr sbuffer1 and sbuffer2")
         {
@@ -234,7 +234,7 @@ HWTEST_F(BufferSharedTest, CancelBuffer001, Function | MediumTest | Level2)
  * Rank: Important(2)
  * EnvConditions: N/A
  * CaseDescription: 1. releaseBuffer two times
- *                  2. check ret1 is GSERROR_INVALID_OPERATING, check ret1 is OHOS::GSERROR_OK
+ *                  2. check ret1 is GSERROR_INVALID_OPERATING, check ret1 is Keels::GSERROR_OK
  * */
 HWTEST_F(BufferSharedTest, ReleaseBuffer001, Function | MediumTest | Level2)
 {
@@ -248,9 +248,9 @@ HWTEST_F(BufferSharedTest, ReleaseBuffer001, Function | MediumTest | Level2)
         }
         STEP("2: check ret1, ret2")
         {
-            STEP_ASSERT_EQ(ret1, OHOS::GSERROR_OK);
-            STEP_ASSERT_EQ(ret2, OHOS::GSERROR_OK);
+            STEP_ASSERT_EQ(ret1, Keels::GSERROR_OK);
+            STEP_ASSERT_EQ(ret2, Keels::GSERROR_OK);
         }
     }
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

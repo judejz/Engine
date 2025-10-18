@@ -19,7 +19,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class GridLayoutInfoTest : public testing::Test {};
 
 /**
@@ -666,4 +666,4 @@ HWTEST_F(GridLayoutInfoTest, TransformAutoScrollAlign002, TestSize.Level1)
     info.endIndex_ = -1;
     EXPECT_EQ(info.TransformAutoScrollAlign(3, 1, 300.0f, 5.0f), ScrollAlign::END);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

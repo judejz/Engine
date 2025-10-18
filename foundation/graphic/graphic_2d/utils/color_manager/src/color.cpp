@@ -17,7 +17,7 @@
 #include "color.h"
 #include <cstdint>
 
-namespace OHOS {
+namespace Keels {
 namespace ColorManager {
 static float Alpha(uint64_t color)
 {
@@ -95,4 +95,4 @@ bool Color::ColorEqual(const Color& val) const
     return FloatEqual(r, val.r) && FloatEqual(g, val.g) && FloatEqual(b, val.b) && FloatEqual(a, val.a);
 }
 } // namespace ColorManager
-} // namespace OHOS
+} // namespace Keels

@@ -19,7 +19,7 @@
 #include "frameworks/core/components_ng/layout/layout_wrapper.h"
 #include "frameworks/core/components_ng/pattern/shape/shape_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT LineLayoutAlgorithm : public ShapeLayoutAlgorithm {
     DECLARE_ACE_TYPE(LineLayoutAlgorithm, ShapeLayoutAlgorithm);
 
@@ -33,5 +33,5 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(LineLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_LINE_LAYOUT_ALGORITHM_H

@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class KeyboardType : int32_t {
     NONE,
@@ -41,6 +41,6 @@ public:
     static bool IsKeyboardConnected();
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_INPUT_MANAGER_INPUT_MANAGER_H

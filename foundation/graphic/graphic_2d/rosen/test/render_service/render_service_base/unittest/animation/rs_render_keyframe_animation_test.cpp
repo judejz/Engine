@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderKeyframeAnimationTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -200,4 +200,4 @@ HWTEST_F(RSRenderKeyframeAnimationTest, OnAnimateTest, Level1)
     rsRenderKeyframeAnimation.OnAnimate(fraction);
     EXPECT_EQ(fraction, 0.0f);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

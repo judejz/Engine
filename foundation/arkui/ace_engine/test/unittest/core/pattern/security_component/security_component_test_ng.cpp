@@ -56,7 +56,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 const InspectorFilter filter;
@@ -1785,4 +1785,4 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
     renderContext->UpdateSphericalEffect(1);
     ASSERT_TRUE(SecurityComponentHandler::CheckParentNodesEffect(childFrameNode));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

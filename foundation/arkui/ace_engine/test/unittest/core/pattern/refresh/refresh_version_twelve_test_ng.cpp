@@ -15,7 +15,7 @@
 
 #include "refresh_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 constexpr Dimension TEN_OFFSET = 10.0_vp;
@@ -1384,4 +1384,4 @@ HWTEST_F(RefreshVersionTwelveTestNg, RefreshWithText002, TestSize.Level1)
     pattern_->HandleDragEnd(0.f);
     EXPECT_EQ(pattern_->refreshStatus_, RefreshStatus::INACTIVE);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

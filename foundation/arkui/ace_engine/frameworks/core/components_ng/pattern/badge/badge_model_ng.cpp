@@ -25,7 +25,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<BadgeModel> BadgeModel::instance_ = nullptr;
 std::mutex BadgeModel::mutex_;
 
@@ -47,9 +47,9 @@ BadgeModel* BadgeModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void BadgeModelNG::Create(BadgeParameters& badgeParameters)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -140,4 +140,4 @@ void BadgeModelNG::UpdateBadgeStyle(BadgeParameters& badgeParameters, const RefP
         layoutProperty->UpdateBadgeFontWeight(FontWeight::NORMAL);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

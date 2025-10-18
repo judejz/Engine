@@ -20,7 +20,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t ERROR = -1;
 
 void TextFieldController::Focus(bool focus) {}
@@ -139,4 +139,4 @@ void TextFieldController::SetPasswordState(bool flag)
 
 void TextFieldController::Insert(const std::string& args) {}
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

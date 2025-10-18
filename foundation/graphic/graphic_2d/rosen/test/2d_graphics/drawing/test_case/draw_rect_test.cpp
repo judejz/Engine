@@ -14,7 +14,7 @@
  */
 #include "draw_rect_test.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void DrawRectTest::OnTestFunction(Drawing::Canvas* canvas)
 {
@@ -37,4 +37,4 @@ void DrawRectTest::OnTestPerformance(Drawing::Canvas* canvas)
     canvas->DetachBrush();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -23,7 +23,7 @@
 #include "json_serializer.h"
 #include "module_profile.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 BundleContainer::BundleContainer() {}
 
@@ -154,4 +154,4 @@ std::string BundleContainer::GetBundleName() const
     return bundleInfo_->GetBundleName();
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

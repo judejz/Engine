@@ -16,7 +16,7 @@
 #include "hgm_idle_detector.h"
 #include "rs_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr uint64_t BUFFER_IDLE_TIME_OUT = 200000000; // 200ms
@@ -119,4 +119,4 @@ int32_t HgmIdleDetector::GetTouchUpExpectedFPS()
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

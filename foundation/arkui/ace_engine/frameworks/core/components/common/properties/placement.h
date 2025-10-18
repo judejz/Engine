@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_PLACEMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_PLACEMENT_H
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class Placement {
     LEFT,
@@ -85,6 +85,6 @@ public:
         return placementStr;
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_PLACEMENT_H

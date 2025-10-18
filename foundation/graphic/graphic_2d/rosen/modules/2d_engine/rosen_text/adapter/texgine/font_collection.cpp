@@ -21,7 +21,7 @@
 
 #include "convert.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::shared_ptr<FontCollection> g_instance;
 
@@ -90,4 +90,4 @@ void FontCollection::LoadThemeFont(const std::string& familyName, const uint8_t*
 }
 } // namespace AdapterTextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

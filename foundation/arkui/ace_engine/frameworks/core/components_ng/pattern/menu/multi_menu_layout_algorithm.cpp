@@ -25,7 +25,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/pattern/menu/menu_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void MultiMenuLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
     CHECK_NULL_VOID(layoutWrapper);
@@ -170,4 +170,4 @@ LayoutConstraintF MultiMenuLayoutAlgorithm::ResetLayoutConstraintMinWidth(
     }
     return childConstraint;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

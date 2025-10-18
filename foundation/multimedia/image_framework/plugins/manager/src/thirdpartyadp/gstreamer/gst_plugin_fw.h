@@ -26,7 +26,7 @@
 #include "plugin_common_type.h"
 #include "singleton.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class PriorityScheme;
 
@@ -41,6 +41,6 @@ public:
     DECLARE_DELAYED_REF_SINGLETON(GstPluginFw);
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GST_PLUGIN_FW_H

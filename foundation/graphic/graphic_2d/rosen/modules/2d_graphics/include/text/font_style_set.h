@@ -22,7 +22,7 @@
 #include "text/font_style.h"
 #include "text/typeface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class FontStyleSetImpl;
@@ -65,5 +65,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

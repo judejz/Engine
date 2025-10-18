@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSSingleFrameComposerTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -153,4 +153,4 @@ HWTEST_F(RSSingleFrameComposerTest, IsShouldProcessByIpcThread001, TestSize.Leve
     EXPECT_TRUE(ret);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

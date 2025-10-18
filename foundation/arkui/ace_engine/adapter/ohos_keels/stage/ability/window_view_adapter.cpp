@@ -17,7 +17,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::shared_ptr<WindowViewAdapter> WindowViewAdapter::instance_ = nullptr;
@@ -57,4 +57,4 @@ std::string WindowViewAdapter::GetWindowName(void* windowView)
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

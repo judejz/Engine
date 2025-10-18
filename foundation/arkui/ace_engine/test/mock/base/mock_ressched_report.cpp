@@ -15,7 +15,7 @@
 
 #include "base/ressched/ressched_report.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 ResSchedReport& ResSchedReport::GetInstance()
 {
     static ResSchedReport instance;
@@ -40,4 +40,4 @@ ResSchedReportScope::ResSchedReportScope(
 {}
 
 ResSchedReportScope::~ResSchedReportScope() = default;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

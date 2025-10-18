@@ -17,7 +17,7 @@
 
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t RECEDE_TIME = 600;       // milliseconds
 constexpr int32_t PULL_TIME = 167;         // milliseconds
@@ -186,4 +186,4 @@ void ScrollFadeController::SchedulePullHoldTask()
     context->GetTaskExecutor()->PostDelayedTask(
         pullTask_, TaskExecutor::TaskType::UI, PULL_HOLD_TIME, "ArkUIScrollScheduleProcessRecede");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -17,7 +17,7 @@
 
 #include "src/ports/SkFontMgr_custom.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 TexgineTypeface::TexgineTypeface() : typeface_(RSTypeface::MakeDefault()) {}
@@ -107,4 +107,4 @@ bool TexgineTypeface::DetectRawInformation() const
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -23,7 +23,7 @@
 #ifndef UTILS_BASE_PUBDEF_H
 #define UTILS_BASE_PUBDEF_H
 
-namespace OHOS {
+namespace Keels {
 
 // Used for unit conversion from byte to megabyte
 #define B_TO_M(b) ((b) / 1024 / 1024)

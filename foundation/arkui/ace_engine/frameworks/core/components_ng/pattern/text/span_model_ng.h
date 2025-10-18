@@ -23,7 +23,7 @@
 
 #include "core/components_ng/pattern/text/span_model.h"
 #include "core/components_ng/pattern/text/span_node.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT SpanModelNG : public SpanModel {
 public:
     void Create(const std::string& content) override;
@@ -100,6 +100,6 @@ public:
     static ParagraphStyle CreateParagraphStyle(ArkUI_StyledString* styledString);
 #endif
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_SPAN_MODEL_NG_H

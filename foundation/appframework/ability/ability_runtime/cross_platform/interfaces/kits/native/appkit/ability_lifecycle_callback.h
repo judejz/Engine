@@ -23,7 +23,7 @@ class NativeReference;
 typedef struct napi_env__* napi_env;
 typedef struct napi_value__* napi_value;
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class AbilityLifecycleCallback {
@@ -124,5 +124,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_ABILITY_LIFECYCLE_CALLBACK_H

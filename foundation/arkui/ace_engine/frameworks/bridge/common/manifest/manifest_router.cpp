@@ -20,7 +20,7 @@
 #include "base/log/event_report.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 std::string ManifestRouter::GetEntry(const std::string& suffix) const
 {
@@ -104,4 +104,4 @@ void ManifestRouter::RouterParse(const std::unique_ptr<JsonValue>& root)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

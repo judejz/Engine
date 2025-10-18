@@ -21,7 +21,7 @@
 #include "res_config_impl.h"
 #include "test_common.h"
 
-using namespace OHOS::Global::Resource;
+using namespace Keels::Global::Resource;
 using namespace testing::ext;
 namespace {
 class ResConfigImplTest : public testing::Test {

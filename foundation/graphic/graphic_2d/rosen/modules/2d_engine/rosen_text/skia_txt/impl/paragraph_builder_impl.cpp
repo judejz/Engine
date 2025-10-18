@@ -23,7 +23,7 @@
 
 namespace skt = skia::textlayout;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 namespace {
@@ -302,4 +302,4 @@ void ParagraphBuilderImpl::RecordDifferentPthreadCall(const char* caller) const
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

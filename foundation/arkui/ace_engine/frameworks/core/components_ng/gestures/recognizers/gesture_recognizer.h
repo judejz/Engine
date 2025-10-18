@@ -26,7 +26,7 @@
 #include "core/event/touch_event.h"
 #include "frameworks/base/geometry/ng/point_t.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct DelayedTask {
     WeakPtr<NGGestureRecognizer> recognizer;
@@ -483,6 +483,6 @@ private:
     WeakPtr<NGGestureRecognizer> eventImportGestureGroup_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_RECOGNIZERS_GESTURE_RECOGNIZER_H

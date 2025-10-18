@@ -15,7 +15,7 @@
 
 #include "swiper_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1853,4 +1853,4 @@ HWTEST_F(SwiperLayoutTestNg, SelectedItemHeight002, TestSize.Level1)
         LayoutWrapperNode(indicatorNode_, geometryNode, indicatorNode_->GetLayoutProperty());
     algorithm->Measure(&layoutWrapper);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

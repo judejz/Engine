@@ -15,7 +15,7 @@
 
 #include "swiper_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 const InspectorFilter filter;
@@ -1167,4 +1167,4 @@ HWTEST_F(SwiperAttrTestNg, SwiperPaintProperty001, TestSize.Level1)
     paintProperty_->FromJson(jsonFrom);
     EXPECT_TRUE(jsonFrom);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

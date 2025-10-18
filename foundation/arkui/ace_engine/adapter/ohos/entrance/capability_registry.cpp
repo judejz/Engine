@@ -22,7 +22,7 @@
 #include "core/common/environment/environment_proxy.h"
 #include "core/common/storage/storage_proxy.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void CapabilityRegistry::Register()
 {
@@ -31,4 +31,4 @@ void CapabilityRegistry::Register()
     EnvironmentProxy::GetInstance()->SetDelegate(std::make_unique<EnvironmentProxyImpl>());
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

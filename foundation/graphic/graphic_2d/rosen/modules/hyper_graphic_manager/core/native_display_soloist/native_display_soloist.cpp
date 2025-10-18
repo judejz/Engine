@@ -19,7 +19,7 @@
 #include "transaction/rs_interfaces.h"
 #include "vsync_receiver.h"
 
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 
 struct OH_DisplaySoloist {
     std::shared_ptr<SoloistId> soloistId_;

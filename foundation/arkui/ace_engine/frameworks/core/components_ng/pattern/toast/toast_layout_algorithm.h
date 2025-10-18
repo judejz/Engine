@@ -20,7 +20,7 @@
 #include "core/components_ng/layout/box_layout_algorithm.h"
 #include "core/components_ng/layout/layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // ToastLayoutAlgorithm uses for Toast Node.
 class ACE_EXPORT ToastLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(ToastLayoutAlgorithm, BoxLayoutAlgorithm);
@@ -36,5 +36,5 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(ToastLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TOAST_TOAST_LAYOUT_ALGORITHM_H

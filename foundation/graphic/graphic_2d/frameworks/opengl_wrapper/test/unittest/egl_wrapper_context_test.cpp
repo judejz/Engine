@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class EglWrapperContextTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -54,4 +54,4 @@ HWTEST_F(EglWrapperContextTest, GetCurrentSurface001, Level1)
     result = ctx.GetCurrentSurface(0);
     ASSERT_EQ(EGL_NO_SURFACE, result);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

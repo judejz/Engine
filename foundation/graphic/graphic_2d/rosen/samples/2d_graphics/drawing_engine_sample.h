@@ -30,17 +30,17 @@
 #include "surface_ohos.h"
 #include "benchmark.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class DrawingEngineSample : public IBufferConsumerListenerClazz {
 public:
     DrawingEngineSample() = default;
     ~DrawingEngineSample();
     void Run();
-    void SetBenchMark(OHOS::Rosen::BenchMark* benchMark);
+    void SetBenchMark(Keels::Rosen::BenchMark* benchMark);
 
 private:
-    OHOS::Rosen::BenchMark* benchMark_ = nullptr;
+    Keels::Rosen::BenchMark* benchMark_ = nullptr;
     uint32_t freq_ = 30;
     int32_t display_w = 0;
     int32_t display_h = 0;
@@ -48,7 +48,7 @@ private:
     int32_t drawingWidth = 0;
     int32_t drawingHeight = 0;
     std::vector<GraphicDisplayModeInfo> displayModeInfos_;
-    std::shared_ptr<OHOS::AppExecFwk::EventHandler> handler;
+    std::shared_ptr<Keels::AppExecFwk::EventHandler> handler;
     sptr<IConsumerSurface> drawingCSurface;
     sptr<Surface> drawingPSurface;
 
@@ -65,7 +65,7 @@ private:
 
     std::unordered_map<uint64_t, sptr<SurfaceBuffer>> prevBufferMap_;
     std::unordered_map<uint64_t, sptr<SyncFence>> prevFenceMap_;
-    OHOS::sptr<SurfaceBuffer> prevBuffer_;
+    Keels::sptr<SurfaceBuffer> prevBuffer_;
 
     void Init();
     void InitContext();
@@ -83,6 +83,6 @@ private:
     static void OnPrepareCompleted(sptr<Surface>& surface, const struct PrepareCompleteParam& param, void* data);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HELLO_COMPOSER_H

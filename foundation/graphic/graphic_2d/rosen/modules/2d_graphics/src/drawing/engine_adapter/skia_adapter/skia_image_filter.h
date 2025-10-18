@@ -21,7 +21,7 @@
 
 #include "impl_interface/image_filter_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaImageFilter : public ImageFilterImpl {
@@ -65,5 +65,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -29,7 +29,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float MULTIPLE_FACTOR = 2.0f;
 } // namespace
@@ -302,4 +302,4 @@ void MenuItemGroupLayoutAlgorithm::UpdateHeaderAndFooterMargin(LayoutWrapper* la
         footerLayoutProps->UpdateMargin(margin);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

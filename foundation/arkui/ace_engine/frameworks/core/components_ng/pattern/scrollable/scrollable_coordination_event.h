@@ -21,7 +21,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using OnCoordinatingScrollEvent = std::function<bool(float, float)>;
 using OnCoordinatingScrollStartEvent = std::function<void(bool, float)>;
 using OnCoordinatingScrollEndEvent = std::function<void(float)>;
@@ -65,6 +65,6 @@ private:
     OnCoordinatingScrollStartEvent onScrollStartEvent_;
     OnCoordinatingScrollEndEvent onScrollEndEvent_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

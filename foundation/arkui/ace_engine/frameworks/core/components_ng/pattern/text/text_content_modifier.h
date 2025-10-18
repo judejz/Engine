@@ -28,7 +28,7 @@
 #include "core/components_ng/render/animation_utils.h"
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum class MarqueeState { IDLE, RUNNING, PAUSED, STOPPED };
 
@@ -205,6 +205,6 @@ private:
     MarqueeState marqueeState_ = MarqueeState::IDLE;
     ACE_DISALLOW_COPY_AND_MOVE(TextContentModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

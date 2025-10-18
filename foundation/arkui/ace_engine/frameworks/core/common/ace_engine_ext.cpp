@@ -17,7 +17,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 AceEngineExt& AceEngineExt::GetInstance()
 {
     static AceEngineExt instance;
@@ -29,4 +29,4 @@ void AceEngineExt::DragStartExt()
     LOGI("AceEngineExt DragStartExt");
     CallDragExtFunc();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

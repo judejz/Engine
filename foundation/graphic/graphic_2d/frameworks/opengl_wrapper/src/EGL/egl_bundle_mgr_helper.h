@@ -19,7 +19,7 @@
 
 #include "bundle_mgr_interface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class EGLBundleMgrHelper : public std::enable_shared_from_this<EGLBundleMgrHelper> {
 public:
@@ -53,6 +53,6 @@ private:
 };
 
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_BUNDLE_MGR_HELPER_H

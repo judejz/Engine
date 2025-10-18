@@ -19,7 +19,7 @@
 #include "movingphoto_pattern.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 constexpr int32_t VIDEO_NODE_INDEX = 0;
 constexpr int32_t IMAGE_NODE_INDEX = 1;
@@ -76,5 +76,5 @@ private:
     std::optional<int32_t> imageId_;
     std::optional<int32_t> videoId_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_NODE_H

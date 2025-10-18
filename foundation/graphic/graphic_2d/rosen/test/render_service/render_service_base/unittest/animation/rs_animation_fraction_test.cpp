@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSAnimationFractionTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -374,4 +374,4 @@ HWTEST_F(RSAnimationFractionTest, GetRepeatCallbackEnableTest001, TestSize.Level
     bool res = rsAnimationFraction.GetRepeatCallbackEnable();
     EXPECT_EQ(res, false);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

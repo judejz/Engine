@@ -23,7 +23,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSForegroundEffectFilterTest : public testing::Test {
@@ -186,4 +186,4 @@ HWTEST_F(RSForegroundEffectFilterTest, DrawImageRectTest, TestSize.Level1)
     EXPECT_EQ(image, originImage);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

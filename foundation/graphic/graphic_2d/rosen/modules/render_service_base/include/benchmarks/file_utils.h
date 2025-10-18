@@ -21,7 +21,7 @@
 #include "message_parcel.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Benchmarks {
 RSB_EXPORT bool IsValidFile(const std::string& realPathStr, const std::string& validPath = "/data/");
@@ -34,7 +34,7 @@ RSB_EXPORT bool WriteMessageParcelToFile(std::shared_ptr<MessageParcel> messageP
     const std::string& opsDescription, int frameNum, const std::string& fileDir);
 } // namespace Benchmarks
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ENABLE_RECORDING_DCL
 #endif // RS_FILE_UTILs

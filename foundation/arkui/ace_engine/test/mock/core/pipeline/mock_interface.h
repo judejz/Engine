@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class FontManager : public AceType {
     DECLARE_ACE_TYPE(FontManager, AceType);
 };
@@ -30,5 +30,5 @@ class ManagerInterface : public AceType {
 class OffscreenCanvas : public AceType {
     DECLARE_ACE_TYPE(OffscreenCanvas, AceType);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_NG_TEST_MOCK_MOCK_INTERFACE_H

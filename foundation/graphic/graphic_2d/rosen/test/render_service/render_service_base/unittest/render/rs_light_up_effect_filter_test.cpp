@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSLightUpEffectFilterTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -253,4 +253,4 @@ HWTEST_F(RSLightUpEffectFilterTest, IsNearZero001, TestSize.Level1)
     auto filter = std::make_shared<RSLightUpEffectFilter>(lightUpDegree);
     EXPECT_TRUE(filter->IsNearZero(threshold));
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

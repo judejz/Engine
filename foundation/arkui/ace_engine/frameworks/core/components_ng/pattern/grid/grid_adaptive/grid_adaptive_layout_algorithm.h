@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/grid/grid_layout_info.h"
 #include "core/components_ng/pattern/grid/grid_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // Effect when rowsTemplate and columnsTemplate are not setted, this algorithm effect these attribute:
 // columnsGap | rowsGap | layoutDirection | maxCount | minCount | cellLength.
@@ -55,5 +55,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(GridAdaptiveLayoutAlgorithm);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_ADAPTIVE_GRID_ADAPTIVE_LAYOUT_ALGORITHM_H

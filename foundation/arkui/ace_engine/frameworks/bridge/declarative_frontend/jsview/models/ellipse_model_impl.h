@@ -18,12 +18,12 @@
 
 #include "core/components_ng/pattern/shape/ellipse_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class EllipseModelImpl : public OHOS::Ace::EllipseModel {
+class EllipseModelImpl : public Keels::Ace::EllipseModel {
 public:
     void Create() override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_ELLIPSE_MODEL_IMPL_H

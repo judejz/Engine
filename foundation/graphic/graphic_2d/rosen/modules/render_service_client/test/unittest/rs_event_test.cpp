@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSEventTest : public testing::Test {
 public:
     static constexpr HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0, "RSEventTest" };
@@ -65,4 +65,4 @@ HWTEST_F(RSEventTest, CreateAndDestroy002, Function | SmallTest | Level2)
     // Verify string id
     EXPECT_EQ(d->GetStringId(), "RS_EVENT_TEST");
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

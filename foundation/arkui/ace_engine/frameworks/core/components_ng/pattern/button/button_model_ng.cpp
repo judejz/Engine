@@ -29,7 +29,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<ButtonModel> ButtonModel::instance_ = nullptr;
 std::mutex ButtonModel::mutex_;
 
@@ -51,9 +51,9 @@ ButtonModel* ButtonModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ButtonModelNG::SetFontSize(const Dimension& fontSize)
 {
     ACE_UPDATE_LAYOUT_PROPERTY(ButtonLayoutProperty, FontSize, fontSize);
@@ -653,4 +653,4 @@ void ButtonModelNG::SetCreateWithLabel(FrameNode* frameNode, bool createWithLabe
     }
     property->UpdateCreateWithLabel(createWithLabel);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -24,7 +24,7 @@
 
 #include "core/common/ime/constant.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /**
  * Stands for what text is selected and how the directional is.
@@ -98,6 +98,6 @@ struct TextSelection {
     TextAffinity affinity = TextAffinity::UPSTREAM;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_TEXT_SELECTION_H

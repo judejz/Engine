@@ -42,7 +42,7 @@
 #include "render/rs_water_ripple_shader_filter.h"
 #include "render/rs_fly_out_shader_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr int32_t INDEX_2 = 2;
@@ -4210,4 +4210,4 @@ void RSProperties::SetHaveEffectRegion(bool haveEffectRegion)
     haveEffectRegion_ = haveEffectRegion;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

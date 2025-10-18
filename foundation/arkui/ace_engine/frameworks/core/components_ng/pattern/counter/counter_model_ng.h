@@ -20,7 +20,7 @@
 #include "core/components/counter/counter_theme.h"
 #include "core/components_ng/pattern/counter/counter_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT CounterModelNG : public CounterModel {
 public:
@@ -46,6 +46,6 @@ private:
     static RefPtr<FrameNode> CreateContentNodeChild(int32_t contentId, const RefPtr<CounterTheme>& counterTheme);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_COUNTER_COUNTER_MODEL_NG_H

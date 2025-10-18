@@ -20,7 +20,7 @@
 #include "core/components_ng/render/paint_property.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // for indicator
 constexpr Dimension INDICATOR_ITEM_SPACE = 8.0_vp;
@@ -282,4 +282,4 @@ void OverlengthDotIndicatorPaintMethod::AnalysisIndexRange(int32_t& nposStation)
         nposStation = NUM_3;
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

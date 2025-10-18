@@ -19,7 +19,7 @@
 #include "command/rs_command_templates.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum RSEffectNodeCommandType : uint16_t {
@@ -34,6 +34,6 @@ public:
 ADD_COMMAND(RSEffectNodeCreate, ARG(EFFECT_NODE, EFFECT_NODE_CREATE, EffectNodeCommandHelper::Create, NodeId, bool))
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_PROXY_COMMAND_RS_PROXY_NODE_COMMAND_H

@@ -18,7 +18,7 @@
 
 #include "core/pipeline/base/flutter_render_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ScopedCanvas final {
 public:
@@ -84,6 +84,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ScopedCanvas);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_SCOPED_CANVAS_STATE_H

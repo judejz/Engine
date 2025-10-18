@@ -21,9 +21,9 @@
 #include "core/components_ng/pattern/search/search_model.h"
 #include "core/components_ng/pattern/search/search_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT SearchModelNG : public OHOS::Ace::SearchModel {
+class ACE_EXPORT SearchModelNG : public Keels::Ace::SearchModel {
 public:
     RefPtr<TextFieldControllerBase> Create(const std::optional<std::string>& value,
         const std::optional<std::string>& placeholder, const std::optional<std::string>& icon) override;
@@ -170,6 +170,6 @@ private:
     static void CreateDivider(const RefPtr<SearchNode>& parentNode, bool hasDividerNode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SEARCH_SEARCH_MODEL_NG_H

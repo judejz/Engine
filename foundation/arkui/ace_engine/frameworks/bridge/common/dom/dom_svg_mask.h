@@ -19,7 +19,7 @@
 #include "frameworks/bridge/common/dom/dom_svg_base.h"
 #include "frameworks/core/components/svg/svg_mask_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT DOMSvgMask : public DOMSvgBase {
     DECLARE_ACE_TYPE(DOMSvgMask, DOMSvgBase);
@@ -38,6 +38,6 @@ private:
     RefPtr<SvgMaskComponent> maskComponent_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_SVG_MASK_H

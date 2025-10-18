@@ -20,7 +20,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr uint32_t DELAY_TIME_FOR_STACK = 100;
 } // namespace
@@ -248,4 +248,4 @@ void CustomDialogControllerModelImpl::SetCloseDialog(DialogProperties& dialogPro
     CloseDialog(
         dialogProperties, pending, isShown, std::move(cancelTask), dialogComponent, customDialog, dialogOperation);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

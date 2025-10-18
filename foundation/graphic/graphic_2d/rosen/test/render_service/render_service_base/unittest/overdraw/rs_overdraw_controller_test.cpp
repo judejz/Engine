@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr uint32_t SIZE1 = 5;
 constexpr uint32_t SIZE2 = 6;
@@ -275,4 +275,4 @@ HWTEST_F(RSOverdrawControllerTest, SwitchFunctionTest002, TestSize.Level1)
     EXPECT_FALSE(controller.IsEnabled());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -22,9 +22,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 RefPtr<FrameNode> g_frameNode = nullptr;
 RefPtr<WebPattern> g_webPattern = nullptr;
@@ -209,4 +209,4 @@ HWTEST_F(WebPatternEventTest, WebPatternTestNg_004, TestSize.Level1)
     EXPECT_FALSE(result);
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

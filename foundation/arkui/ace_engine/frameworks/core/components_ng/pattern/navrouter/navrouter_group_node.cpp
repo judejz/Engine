@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/navigation/nav_bar_node.h"
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<NavRouterGroupNode> NavRouterGroupNode::GetOrCreateGroupNode(
     const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
 {
@@ -185,4 +185,4 @@ void NavRouterGroupNode::AddNavDestinationToNavigation()
         navigationNode->MarkDirtyNode();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -75,7 +75,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const NG::BorderWidthProperty BORDER_WIDTH_TEST = { 1.0_vp, 1.0_vp, 1.0_vp, 0.0_vp };
 const NG::BorderStyleProperty BORDER_STYLE_TEST = { BorderStyle::SOLID, BorderStyle::SOLID, BorderStyle::SOLID,
@@ -1980,4 +1980,4 @@ HWTEST_F(OverlayManagerTestUpdateNg, OnBindSheet032, TestSize.Level1)
     ASSERT_EQ(iconNode->GetTag(), V2::SYMBOL_ETS_TAG);
     AceApplicationInfo::GetInstance().SetApiTargetVersion(static_cast<int32_t>(backupApiVersion));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

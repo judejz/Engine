@@ -21,7 +21,7 @@
 #include "output_data_stream.h"
 #include "plugin_service.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 
@@ -48,8 +48,8 @@ public:
     static constexpr uint16_t SERVICE_DEFAULT = 0;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
-DECLARE_INTERFACE(OHOS::ImagePlugin::AbsImageEncoder, IMAGE_ENCODER_IID)
+DECLARE_INTERFACE(Keels::ImagePlugin::AbsImageEncoder, IMAGE_ENCODER_IID)
 
 #endif // ABS_IMAGE_ENCODER_H

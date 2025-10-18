@@ -28,7 +28,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSAshmemTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -278,4 +278,4 @@ HWTEST_F(RSAshmemTest, ParseFromAshmemParcel001, Function | MediumTest | Level2)
     ASSERT_TRUE(ashmemParcel.WriteFileDescriptor(fd));
     ASSERT_TRUE(RSAshmemHelper::ParseFromAshmemParcel(&ashmemParcel) == nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

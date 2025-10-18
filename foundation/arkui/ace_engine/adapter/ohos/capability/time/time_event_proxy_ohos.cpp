@@ -20,7 +20,7 @@
 #include "frameworks/core/common/container.h"
 #include "frameworks/core/common/container_scope.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<TimeEventProxy> TimeEventProxy::instance_;
 std::mutex TimeEventProxy::mutex_;
 
@@ -35,10 +35,10 @@ TimeEventProxy* TimeEventProxy::GetInstance()
     return instance_.get();
 }
 
-using OHOS::EventFwk::CommonEventManager;
-using OHOS::EventFwk::CommonEventSubscribeInfo;
-using OHOS::EventFwk::CommonEventSupport;
-using OHOS::EventFwk::MatchingSkills;
+using Keels::EventFwk::CommonEventManager;
+using Keels::EventFwk::CommonEventSubscribeInfo;
+using Keels::EventFwk::CommonEventSupport;
+using Keels::EventFwk::MatchingSkills;
 
 void TimeEventSubscriber::OnReceiveEvent(const CommonEventData& /* data */)
 {
@@ -112,4 +112,4 @@ void TimeEventProxyOhos::Register(const WeakPtr<TimeChangeListener>& listener)
     }
     listeners_.insert({ listener, Container::CurrentId() });
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

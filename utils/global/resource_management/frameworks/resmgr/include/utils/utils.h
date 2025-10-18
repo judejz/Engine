@@ -22,7 +22,7 @@
 #include <set>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 enum BitOperatorNum {
@@ -124,5 +124,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

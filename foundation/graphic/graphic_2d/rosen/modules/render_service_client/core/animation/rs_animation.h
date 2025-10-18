@@ -40,7 +40,7 @@
 #define gettid []() -> int32_t { return static_cast<int32_t>(syscall(SYS_gettid)); }
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSNode;
 class AnimationFinishCallback;
@@ -151,6 +151,6 @@ private:
     friend class RSInteractiveImplictAnimator;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_ANIMATION_H

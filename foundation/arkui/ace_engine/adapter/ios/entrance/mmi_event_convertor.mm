@@ -25,7 +25,7 @@
 #include "base/log/log.h"
 #include "adapter/ios/entrance/interaction/interaction_impl.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 constexpr int32_t ANGLE_0 = 0;
 constexpr int32_t ANGLE_90 = 90;
@@ -201,24 +201,24 @@ void UpdateTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent, To
     touchEvent.CovertId();
 }
 
-using namespace OHOS::Ace::Platform;
+using namespace Keels::Ace::Platform;
 void SetPointerEventAction(AcePointerData::PointerAction change, std::shared_ptr<MMI::PointerEvent>& pointerEvent){
     switch (change) {
         case AcePointerData::PointerAction::kCanceled:
-            pointerEvent->SetPointerAction(OHOS::MMI::PointerEvent::POINTER_ACTION_CANCEL);
+            pointerEvent->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_CANCEL);
             break;
         case AcePointerData::PointerAction::kAdded:
         case AcePointerData::PointerAction::kRemoved:
         case AcePointerData::PointerAction::kHovered:
             break;
         case AcePointerData::PointerAction::kDowned:
-                pointerEvent->SetPointerAction(OHOS::MMI::PointerEvent::POINTER_ACTION_DOWN);
+                pointerEvent->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_DOWN);
             break;
         case AcePointerData::PointerAction::kMoved:
-                pointerEvent->SetPointerAction(OHOS::MMI::PointerEvent::POINTER_ACTION_MOVE);
+                pointerEvent->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_MOVE);
             break;
         case AcePointerData::PointerAction::kUped:
-                pointerEvent->SetPointerAction(OHOS::MMI::PointerEvent::POINTER_ACTION_UP);
+                pointerEvent->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_UP);
             break;
     }
 }
@@ -226,15 +226,15 @@ void SetPointerEventAction(AcePointerData::PointerAction change, std::shared_ptr
 static int32_t SourceTypeFromToolType(AcePointerData::ToolType tool_type) {
     switch (tool_type) {
         case AcePointerData::ToolType::Touch:
-            return OHOS::MMI::PointerEvent::TOOL_TYPE_FINGER;
+            return Keels::MMI::PointerEvent::TOOL_TYPE_FINGER;
         case AcePointerData::ToolType::Mouse:
-            return OHOS::MMI::PointerEvent::TOOL_TYPE_MOUSE;
+            return Keels::MMI::PointerEvent::TOOL_TYPE_MOUSE;
         case AcePointerData::ToolType::Stylus:
-            return OHOS::MMI::PointerEvent::TOOL_TYPE_PEN;
+            return Keels::MMI::PointerEvent::TOOL_TYPE_PEN;
         default:
         break;
     }
-    return OHOS::MMI::PointerEvent::TOOL_TYPE_FINGER;
+    return Keels::MMI::PointerEvent::TOOL_TYPE_FINGER;
 }
 
 void ConvertTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent, std::vector<TouchEvent>& events)
@@ -348,7 +348,7 @@ void ConvertMmiPointerEvent(std::shared_ptr<MMI::PointerEvent>& pointerEvent, co
     SetPointerEventAction(current->pointer_action, pointerEvent);
     while (current < end)
     {
-        OHOS::MMI::PointerEvent::PointerItem pointerItem;
+        Keels::MMI::PointerEvent::PointerItem pointerItem;
         pointerItem.SetPointerId(static_cast<int32_t>(current->pointer_id));
         pointerItem.SetDownTime(current->time_stamp);
         pointerItem.SetWindowX(static_cast<int32_t>(current->window_x));
@@ -373,10 +373,10 @@ void ConvertMmiPointerEvent(
     auto deviceId = static_cast<int32_t>(current->device_id);
     auto actionTime = current->time_stamp;
     auto actionType = current->pointer_action;
-    std::vector<OHOS::MMI::PointerEvent::PointerItem> items;
+    std::vector<Keels::MMI::PointerEvent::PointerItem> items;
     while (current < end)
     {
-        OHOS::MMI::PointerEvent::PointerItem pointerItem;
+        Keels::MMI::PointerEvent::PointerItem pointerItem;
         pointerItem.SetPointerId(static_cast<int32_t>(current->pointer_id));
         pointerItem.SetDownTime(current->time_stamp);
         pointerItem.SetWindowX(static_cast<int32_t>(current->window_x));
@@ -395,7 +395,7 @@ void ConvertMmiPointerEvent(
         if (!actionPointMap[pointerId]) {
             continue;
         }
-        auto pointerEvent = OHOS::MMI::PointerEvent::Create();
+        auto pointerEvent = Keels::MMI::PointerEvent::Create();
         pointerEvent->SetPointerId(pointerId);
         pointerEvent->SetDeviceId(deviceId);
         pointerEvent->SetTargetDisplayId(0);
@@ -407,4 +407,4 @@ void ConvertMmiPointerEvent(
         pointerEvents.emplace_back(pointerEvent);
     }
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

@@ -32,7 +32,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float HALF = 0.5;
 constexpr float SLIDER_MIN = .0f;
@@ -1507,4 +1507,4 @@ void SliderPattern::OnDetachFromFrameNode(FrameNode* frameNode)
     pipeline->RemoveWindowSizeChangeCallback(frameNode->GetId());
     hasVisibleChangeRegistered_ = false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

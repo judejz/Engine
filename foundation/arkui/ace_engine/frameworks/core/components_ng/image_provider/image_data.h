@@ -18,7 +18,7 @@
 
 #include "base/image/pixel_map.h"
 #include "frameworks/base/memory/ace_type.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ImageData : public AceType {
     DECLARE_ACE_TYPE(ImageData, AceType);
@@ -66,6 +66,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(PixmapData);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_IMAGE_DATA_H

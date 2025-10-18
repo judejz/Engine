@@ -15,7 +15,7 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_ellipse_shape.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSEllipseShape::ConstructorCallback(const JSCallbackInfo& info)
 {
@@ -63,4 +63,4 @@ void JSEllipseShape::JSBind(BindingTarget globalObj)
         globalObj, JSEllipseShape::ConstructorCallback, JSEllipseShape::DestructorCallback);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

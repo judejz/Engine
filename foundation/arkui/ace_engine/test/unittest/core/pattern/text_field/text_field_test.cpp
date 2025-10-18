@@ -58,7 +58,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 template<typename CheckItem, typename Expected>
 struct TestItem {
@@ -694,4 +694,4 @@ HWTEST_F(TextFieldControllerTest, ContentController003, TestSize.Level1)
     auto afterSelectedValue = pattern->contentController_->GetValueAfterIndex(3);
     EXPECT_EQ(afterSelectedValue.compare("defghijklmnopqrstuvwxyz"), 0) << "Text is " + afterSelectedValue;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

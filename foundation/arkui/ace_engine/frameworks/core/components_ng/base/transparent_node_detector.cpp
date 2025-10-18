@@ -17,7 +17,7 @@
 
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint32_t DELAY_TIME = 1000;
 } // namespace
@@ -58,4 +58,4 @@ void TransparentNodeDetector::PostCheckNodeTransparentTask(const RefPtr<FrameNod
     executor->PostDelayedTask(
         std::move(task), TaskExecutor::TaskType::UI, DELAY_TIME, "ArkUINodeCheckContextTransparent");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

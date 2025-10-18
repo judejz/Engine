@@ -29,7 +29,7 @@ namespace fs = std::filesystem;
 
 #include "drawing_sample_replayer.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 DrawingSampleReplayer::~DrawingSampleReplayer()
 {
@@ -238,18 +238,18 @@ void DrawingSampleReplayer::SetCaptureMode(CaptureMode mode)
     captureMode_ = mode;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 int32_t main(int32_t argc, char* argv[])
 {
-    OHOS::Rosen::DrawingSampleReplayer replayer;
+    Keels::Rosen::DrawingSampleReplayer replayer;
     std::string replayType = "default";
     if (argc > 1) {
         replayType = std::string(argv[1]);
         if (replayType == "skp") {
-            replayer.SetCaptureMode(OHOS::Rosen::CaptureMode::SKP);
+            replayer.SetCaptureMode(Keels::Rosen::CaptureMode::SKP);
         } else if (replayType == "rdc") {
-            replayer.SetCaptureMode(OHOS::Rosen::CaptureMode::RDC);
+            replayer.SetCaptureMode(Keels::Rosen::CaptureMode::RDC);
         }
     }
     std::cout << "Mode: " << replayType << std::endl;

@@ -17,7 +17,7 @@
 
 #include "texgine/utils/exlog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 const struct CmapTables* CmapTableParser::Parse(const char* data, int32_t size)
@@ -37,4 +37,4 @@ void CmapTableParser::Dump() const
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

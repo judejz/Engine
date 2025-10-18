@@ -19,7 +19,7 @@
 #include "get_object.h"
 #include "effect/mask_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 constexpr size_t BLURTYPE_SIZE = 4;
@@ -52,12 +52,12 @@ bool MaskFilterFuzzTest(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::MaskFilterFuzzTest(data, size);
+    Keels::Rosen::Drawing::MaskFilterFuzzTest(data, size);
     return 0;
 }

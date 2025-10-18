@@ -23,7 +23,7 @@
 #include "text/typeface.h"
 #include "utils/object_mgr.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 

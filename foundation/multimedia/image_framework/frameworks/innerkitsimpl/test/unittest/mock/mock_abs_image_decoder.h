@@ -18,7 +18,7 @@
 
 #include "abs_image_decoder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 
@@ -55,6 +55,6 @@ private:
     uint32_t returnValue_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // MOCK_ABS_IMAGE_DECODER_H

@@ -24,7 +24,7 @@
 #include "ui/rs_node.h"
 #include "ui/rs_surface_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -232,13 +232,13 @@ bool RSNodeFuzzTest(const uint8_t* data, size_t size)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::RSSurfaceNodeFuzzTest(data, size);
-    OHOS::Rosen::RSNodeFuzzTest(data, size);
+    Keels::Rosen::RSSurfaceNodeFuzzTest(data, size);
+    Keels::Rosen::RSNodeFuzzTest(data, size);
     return 0;
 }

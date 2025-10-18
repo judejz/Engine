@@ -24,7 +24,7 @@
 #else
 #include "core/components_ng/render/adapter/rosen/drawing_image.h"
 #endif
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void StaticImageObject::MakeCanvasImage(const RefPtr<ImageLoadingContext>& ctx, const SizeF& targetSize,
     bool forceResize, bool syncLoad, bool loadInVipChannel)
@@ -57,4 +57,4 @@ RefPtr<ImageObject> StaticImageObject::Clone()
 {
     return MakeRefPtr<StaticImageObject>(src_, imageSize_, data_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

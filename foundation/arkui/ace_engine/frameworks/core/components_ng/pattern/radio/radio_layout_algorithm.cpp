@@ -29,7 +29,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr double NUM_TWO = 2.0;
@@ -151,4 +151,4 @@ void RadioLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
         content->SetOffset(translate);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

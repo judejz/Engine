@@ -22,7 +22,7 @@
 #include "core/event/touch_event.h"
 #include "core/gestures/velocity.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class VelocityTracker final {
 public:
@@ -141,6 +141,6 @@ private:
     bool isVelocityDone_ = false;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_GESTURES_VELOCITY_TRACKER_H

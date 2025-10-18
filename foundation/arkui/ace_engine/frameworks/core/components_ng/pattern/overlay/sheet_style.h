@@ -22,7 +22,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/decoration.h"
 #include "core/components_ng/pattern/overlay/sheet_theme.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float SHEET_VELOCITY_THRESHOLD = 1000.0f;
 constexpr float CURVE_MASS = 1.0f;
 constexpr float CURVE_STIFFNESS = 328.0f;
@@ -165,6 +165,6 @@ struct SheetStyle {
         width = sheetStyle.width.has_value() ? sheetStyle.width : width;
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OVERLAY_SHEET_STYLE_H

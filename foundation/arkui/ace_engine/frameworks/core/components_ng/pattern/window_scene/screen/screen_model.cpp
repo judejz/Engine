@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/window_scene/screen/screen_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ScreenModel::Create(uint64_t screenId)
 {
     auto screenSession = Rosen::ScreenSessionManagerClient::GetInstance().GetScreenSession(screenId);
@@ -40,4 +40,4 @@ void ScreenModel::Create(uint64_t screenId)
     frameNode->SetExclusiveEventForChild(true);
     ACE_UPDATE_LAYOUT_PROPERTY(LayoutProperty, Alignment, Alignment::TOP_LEFT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

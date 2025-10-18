@@ -20,7 +20,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSMessageProcessorTest : public testing::Test {
@@ -149,4 +149,4 @@ HWTEST_F(RSMessageProcessorTest, AddUIMessageLvalueReferenceTest, TestSize.Level
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

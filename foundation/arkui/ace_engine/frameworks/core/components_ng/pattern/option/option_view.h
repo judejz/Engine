@@ -22,7 +22,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/select/select_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct OptionValueInfo {
     std::string value;
     bool isPasteOption = false;
@@ -50,6 +50,6 @@ public:
         const RefPtr<FrameNode>& row, const RefPtr<FrameNode>& option);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OPTION_VIEW_H

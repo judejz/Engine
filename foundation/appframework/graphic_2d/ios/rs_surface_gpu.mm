@@ -28,7 +28,7 @@
 #include "rs_surface_platform_texture_ios.h"
 #include "rs_surface_texture_ios.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSSurfaceGPU::RSSurfaceGPU(void* layer)
 {
@@ -177,4 +177,4 @@ RSSurfaceExtPtr RSSurfaceGPU::GetSurfaceExt(const RSSurfaceExtConfig& config)
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

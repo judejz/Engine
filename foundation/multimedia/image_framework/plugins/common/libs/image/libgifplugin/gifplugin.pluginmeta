@@ -5,7 +5,7 @@
   "libraryPath":"libgifplugin.z.so",
   "classes": [
     {
-      "className":"OHOS::ImagePlugin::GifEncoder",
+      "className":"Keels::ImagePlugin::GifEncoder",
       "services": [
         {
           "interfaceID":3,

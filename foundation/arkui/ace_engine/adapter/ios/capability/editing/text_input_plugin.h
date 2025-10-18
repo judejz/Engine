@@ -19,7 +19,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/ime/text_input.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class TextInputPlugin final : public TextInput {
 public:
@@ -34,6 +34,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(TextInputPlugin);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_IOS_CAPABILITY_EDITING_TEXT_INPUT_PLUGIN_H

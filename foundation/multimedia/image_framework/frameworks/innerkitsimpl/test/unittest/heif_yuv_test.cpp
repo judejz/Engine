@@ -25,9 +25,9 @@
 #include "pixel_map.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_HEIF_PATH = "/data/local/tmp/image/";
 static constexpr uint32_t MAXSIZE = 10000;
@@ -372,4 +372,4 @@ HWTEST_F(HeifYuvTest, HeifYuvTest018, TestSize.Level3)
     GTEST_LOG_(INFO) << "HeifYuvTest: HeifYuvTest018 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

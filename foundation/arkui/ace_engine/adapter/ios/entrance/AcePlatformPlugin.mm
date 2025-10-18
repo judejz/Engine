@@ -49,8 +49,8 @@
             self.instanceId = instanceId;
             _resRegister = [[AceResourceRegisterOC alloc] initWithParent:self];
             auto aceResRegister =
-                OHOS::Ace::Referenced::MakeRefPtr<OHOS::Ace::Platform::AceResourceRegister>(_resRegister);
-            OHOS::Ace::Platform::AcePlatformPlugin::InitResRegister(instanceId,aceResRegister);
+                Keels::Ace::Referenced::MakeRefPtr<Keels::Ace::Platform::AceResourceRegister>(_resRegister);
+            Keels::Ace::Platform::AcePlatformPlugin::InitResRegister(instanceId,aceResRegister);
 
             if(moduleName && moduleName.length != 0){
                 _videoResourcePlugin = [AceVideoResourcePlugin createRegister:moduleName abilityInstanceId:instanceId];
@@ -117,8 +117,8 @@
 #pragma mark IAceOnCallEvent
 - (void)onEvent:(NSString *)eventId param:(NSString *)param
 {
-    auto resRegister = OHOS::Ace::Platform::AcePlatformPlugin::GetResRegister(self.instanceId);
-    OHOS::Ace::ContainerScope scope(self.instanceId);
+    auto resRegister = Keels::Ace::Platform::AcePlatformPlugin::GetResRegister(self.instanceId);
+    Keels::Ace::ContainerScope scope(self.instanceId);
     const char* eventIdcString = [eventId UTF8String];
     const char* paramcString = [param UTF8String];
     resRegister->OnEvent(eventIdcString, paramcString);
@@ -129,19 +129,19 @@
     textureObject:(void*)textureObject
 {
     NSLog(@"AceTextureDelegate registerSurface");
-    OHOS::Ace::Platform::AcePlatformPlugin::RegisterSurface(instanceId, textureId,textureObject);
+    Keels::Ace::Platform::AcePlatformPlugin::RegisterSurface(instanceId, textureId,textureObject);
 }
 
 - (void)unregisterSurfaceWithInstanceId:(int32_t)instanceId textureId:(int64_t)textureId
 {
     NSLog(@"AceTextureDelegate unregisterSurface");
-    OHOS::Ace::Platform::AcePlatformPlugin::UnregisterSurface(instanceId,textureId);
+    Keels::Ace::Platform::AcePlatformPlugin::UnregisterSurface(instanceId,textureId);
 }
 
 - (void*)getNativeWindowWithInstanceId:(int32_t)instanceId textureId:(int64_t)textureId
 {
     NSLog(@"AceTextureDelegate getNativeWindow");
-    return OHOS::Ace::Platform::AcePlatformPlugin::GetNativeWindow(instanceId,textureId);
+    return Keels::Ace::Platform::AcePlatformPlugin::GetNativeWindow(instanceId,textureId);
 }
 
 #pragma mark IAceSurface
@@ -155,12 +155,12 @@
     texturePixelBuffer:(void*)texturePixelBuffer
 {
     // register PixelBuffer address
-    OHOS::Ace::Platform::AcePlatformPlugin::RegisterSurface(instanceId, textureId, texturePixelBuffer);
+    Keels::Ace::Platform::AcePlatformPlugin::RegisterSurface(instanceId, textureId, texturePixelBuffer);
 }
 
 - (void)unregisterBufferWithInstanceId:(int32_t)instanceId textureId:(int64_t)textureId
 {
-    OHOS::Ace::Platform::AcePlatformPlugin::UnregisterSurface(instanceId, textureId);
+    Keels::Ace::Platform::AcePlatformPlugin::UnregisterSurface(instanceId, textureId);
 }
 
 - (void)registerPlatformViewFactory:(NSObject<PlatformViewFactory> *)platformViewFactory

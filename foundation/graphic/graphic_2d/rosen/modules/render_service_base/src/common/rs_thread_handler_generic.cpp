@@ -15,7 +15,7 @@
 
 #include "rs_thread_handler_generic.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::unique_ptr<RSThreadHandler> RSThreadHandler::Create()
 {
@@ -102,4 +102,4 @@ RSTaskHandle RSThreadHandler::StaticCreateTask(const RSTaskMessage::RSTask task)
     return std::make_shared<GenericThreadMessage>(task);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

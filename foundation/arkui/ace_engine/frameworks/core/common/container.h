@@ -51,7 +51,7 @@
 #include "core/event/pointer_event.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using PageTask = std::function<void()>;
 using TouchEventCallback =
@@ -696,6 +696,6 @@ int32_t Container::GenerateId()
 template<>
 int32_t Container::GenerateId<PLUGIN_SUBCONTAINER>();
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_CONTAINER_H

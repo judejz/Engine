@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/text_field/text_field_layout_algorithm.h"
 #include "core/components_ng/pattern/text_field/text_input_response_area.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextFieldPattern;
 class TextInputLayoutAlgorithm : public TextFieldLayoutAlgorithm {
     DECLARE_ACE_TYPE(TextInputLayoutAlgorithm, TextFieldLayoutAlgorithm);
@@ -64,6 +64,6 @@ private:
         const UpdateContentPositionParams& params, const std::unique_ptr<GeometryProperty>& content);
     void UpdateTextRect(const UpdateTextRectParams& params);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_INPUT_TEXT_INPUT_PATTERN_H

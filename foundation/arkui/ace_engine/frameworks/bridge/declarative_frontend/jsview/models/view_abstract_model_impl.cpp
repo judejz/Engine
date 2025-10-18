@@ -43,7 +43,7 @@
 #undef GetMessage
 #endif
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 constexpr int32_t DEFAULT_LONG_PRESS_FINGER = 1;
 constexpr int32_t DEFAULT_LONG_PRESS_DURATION = 500;
@@ -1459,7 +1459,7 @@ RefPtr<SelectTheme> GetSelectTheme()
 void ViewAbstractModelImpl::BindBackground(std::function<void()>&& buildFunc, const Alignment& align) {}
 
 GestureEventFunc CreateMenuEventWithParams(
-    const WeakPtr<OHOS::Ace::MenuComponent>& weak, std::vector<NG::OptionParam>&& params)
+    const WeakPtr<Keels::Ace::MenuComponent>& weak, std::vector<NG::OptionParam>&& params)
 {
     return [weak, params](const GestureEvent& info) {
         auto menuComponent = weak.Upgrade();
@@ -1475,8 +1475,8 @@ GestureEventFunc CreateMenuEventWithParams(
             if (!optionTheme) {
                 continue;
             }
-            auto optionComponent = AceType::MakeRefPtr<OHOS::Ace::OptionComponent>(optionTheme);
-            auto textComponent = AceType::MakeRefPtr<OHOS::Ace::TextComponent>(param.value);
+            auto optionComponent = AceType::MakeRefPtr<Keels::Ace::OptionComponent>(optionTheme);
+            auto textComponent = AceType::MakeRefPtr<Keels::Ace::TextComponent>(param.value);
 
             optionComponent->SetTextStyle(optionTheme->GetOptionTextStyle());
             optionComponent->SetTheme(optionTheme);
@@ -1509,7 +1509,7 @@ void ExecMenuBuilder(const std::function<void()>& builderFunc, const RefPtr<Menu
         menuComponent->SetTheme(menuTheme);
     }
     auto optionTheme = GetSelectTheme();
-    auto optionComponent = AceType::MakeRefPtr<OHOS::Ace::OptionComponent>(optionTheme);
+    auto optionComponent = AceType::MakeRefPtr<Keels::Ace::OptionComponent>(optionTheme);
 
     // Set the custom component
     optionComponent->SetCustomComponent(customComponent);
@@ -1518,7 +1518,7 @@ void ExecMenuBuilder(const std::function<void()>& builderFunc, const RefPtr<Menu
 }
 
 GestureEventFunc CreateMenuEventWithBuilder(
-    const WeakPtr<OHOS::Ace::MenuComponent>& weak, std::function<void()>&& buildFunc)
+    const WeakPtr<Keels::Ace::MenuComponent>& weak, std::function<void()>&& buildFunc)
 {
     return [weak, builderFunc = std::move(buildFunc)](const GestureEvent& info) {
         auto menuComponent = weak.Upgrade();
@@ -1536,7 +1536,7 @@ void ViewAbstractModelImpl::BindMenu(
     ViewStackProcessor::GetInstance()->GetCoverageComponent();
     auto menuComponent = ViewStackProcessor::GetInstance()->GetMenuComponent(true);
     CHECK_NULL_VOID(menuComponent);
-    auto weak = WeakPtr<OHOS::Ace::MenuComponent>(menuComponent);
+    auto weak = WeakPtr<Keels::Ace::MenuComponent>(menuComponent);
     GestureEventFunc eventFunc;
     if (!params.empty()) {
         eventFunc = CreateMenuEventWithParams(weak, std::move(params));
@@ -1562,7 +1562,7 @@ void ViewAbstractModelImpl::BindContextMenu(ResponseType type, std::function<voi
     menuComponent->SetIsContextMenu(true);
 #endif
 
-    auto weak = WeakPtr<OHOS::Ace::MenuComponent>(menuComponent);
+    auto weak = WeakPtr<Keels::Ace::MenuComponent>(menuComponent);
     if (type == ResponseType::RIGHT_CLICK) {
         auto box = ViewStackProcessor::GetInstance()->GetBoxComponent();
         box->SetOnMouseId([weak, builderFunc = std::move(buildFunc)](MouseInfo& info) {
@@ -1645,4 +1645,4 @@ void ViewAbstractModelImpl::SetAccessibilityImportance(const std::string& import
     inspector->SetAccessibilityImportance(importance);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

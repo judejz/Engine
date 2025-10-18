@@ -24,7 +24,7 @@
 #include "core/components_ng/gestures/recognizers/multi_fingers_recognizer.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SwipeRecognizer : public MultiFingersRecognizer {
     DECLARE_ACE_TYPE(SwipeRecognizer, MultiFingersRecognizer);
@@ -93,6 +93,6 @@ private:
     std::set<int32_t> matchedTouch_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_RECOGNIZERS_SLIDE_RECOGNIZER_H

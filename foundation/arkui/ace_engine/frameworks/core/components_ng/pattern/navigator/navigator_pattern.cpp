@@ -18,7 +18,7 @@
 #include "base/utils/macros.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void NavigatorPattern::OnModifyDone()
 {
     Pattern::OnModifyDone();
@@ -45,4 +45,4 @@ void NavigatorPattern::OnModifyDone()
     gesture->AddClickEvent(clickListener_);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

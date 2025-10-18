@@ -19,7 +19,7 @@
 #include "core/components/stepper/stepper_item_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMStepperItem final : public DOMNode {
     DECLARE_ACE_TYPE(DOMStepperItem, DOMNode);
@@ -81,6 +81,6 @@ private:
     RefPtr<DisplayComponent> displayComponent_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_STEPPER_ITEM_H

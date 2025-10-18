@@ -22,7 +22,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/base/ui_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // ShallowBuilder对象用于ListItem和GridItem内部内容懒加载能力。
 // 在最小化更新场景下，ListItem、GridItem这些组件采用懒加载方式，内部内容在js执行时不会创建仅保存创建方法。
@@ -59,6 +59,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ShallowBuilder);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_SHALLOW_BUILDER_H

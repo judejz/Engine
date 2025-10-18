@@ -27,7 +27,7 @@
 #include "image/image.h"
 #include "utils/matrix.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaRuntimeShaderBuilder::SkiaRuntimeShaderBuilder(std::shared_ptr<RuntimeEffect> effect) noexcept
@@ -151,4 +151,4 @@ void SkiaRuntimeShaderBuilder::SetUniform(const std::string& name, float x, floa
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 #include "base/utils/singleton.h"
 #include "core/common/environment/environment_interface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT EnvironmentProxy : public EnvironmentInterface {
 public:
@@ -38,6 +38,6 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ENVIRONMENT_ENVIRONMENT_PROXY_H

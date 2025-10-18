@@ -23,7 +23,7 @@
 #include "core/components/web/web_property.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct WebPatternProperty {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(JsEnabled, bool);
@@ -80,6 +80,6 @@ struct WebPatternProperty {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(KeyboardAvoidMode, WebKeyboardAvoidMode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WEB_WEB_PATTERN_PROPERTY_H

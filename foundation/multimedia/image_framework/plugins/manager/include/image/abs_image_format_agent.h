@@ -20,7 +20,7 @@
 #include "image_plugin_type.h"
 #include "plugin_service.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class AbsImageFormatAgent {
 public:
@@ -39,8 +39,8 @@ public:
     static constexpr uint16_t SERVICE_DEFAULT = 0;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
-DECLARE_INTERFACE(OHOS::ImagePlugin::AbsImageFormatAgent, IMAGE_FORMAT_AGENT_IID)
+DECLARE_INTERFACE(Keels::ImagePlugin::AbsImageFormatAgent, IMAGE_FORMAT_AGENT_IID)
 
 #endif // ABS_IMAGE_FORMAT_AGENT_H

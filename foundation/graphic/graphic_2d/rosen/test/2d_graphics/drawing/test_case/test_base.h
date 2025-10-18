@@ -17,7 +17,7 @@
 #include "pixel_map.h"
 #include "recording/recording_canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #define DEFAULT_WIDTH 720
 #define DEFAULT_HEIGHT 720
@@ -71,10 +71,10 @@ protected:
     uint32_t testCount_ = DEFAULT_TEST_COUNT;
 
     Drawing::Bitmap bitmap_;
-    std::shared_ptr<OHOS::Media::PixelMap> pixelMap_;
+    std::shared_ptr<Keels::Media::PixelMap> pixelMap_;
     std::shared_ptr<Drawing::Canvas> bitmapCanvas_;
     std::chrono::high_resolution_clock::time_point timeStart_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // DRAWING_DEMO_TEST_BASE_H

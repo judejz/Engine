@@ -21,7 +21,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct AnimDynamicItem {
     std::string animType = "";
@@ -87,6 +87,6 @@ private:
     float yDpi_ = 1.0f;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

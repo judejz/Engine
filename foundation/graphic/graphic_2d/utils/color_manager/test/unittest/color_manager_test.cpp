@@ -24,7 +24,7 @@
 
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace ColorManager {
 constexpr uint32_t MATRIX_SIZE = 3;
 
@@ -765,4 +765,4 @@ HWTEST_F(ColorManagerTest, VectorOperator, TestSize.Level1)
     ASSERT_EQ(v2, v1);
 }
 } // namespace ColorManager
-} // namespace OHOS
+} // namespace Keels

@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_MULTIMODALINPUT_AXIS_EVENT_H
 #define FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_MULTIMODALINPUT_AXIS_EVENT_H
 
-namespace OHOS {
+namespace Keels {
 namespace MMI {
 
 class AxisEvent {
@@ -26,5 +26,5 @@ public:
 };
 
 } // namespace MMI
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_MULTIMODALINPUT_AXIS_EVENT_H

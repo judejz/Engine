@@ -21,7 +21,7 @@
 
 constexpr float HALF = 0.5f;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 int32_t WaterFlowLayoutInfo::GetCrossIndex(int32_t itemIndex) const
 {
     if (static_cast<size_t>(itemIndex) < itemInfos_.size()) {
@@ -605,4 +605,4 @@ float WaterFlowLayoutInfo::EstimateContentHeight() const
     auto estimateHeight = GetMaxMainHeight() / childCount * childrenCount_;
     return estimateHeight;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

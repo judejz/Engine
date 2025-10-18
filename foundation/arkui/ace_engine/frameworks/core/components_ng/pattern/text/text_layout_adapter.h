@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class TextLayoutadapter {
 public:
@@ -26,6 +26,6 @@ public:
     static bool IsRightToLeft(int32_t charOfShowingText);
     static bool IsRightTOLeftArabic(int32_t charOfShowingText);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_TEXT_LAYOUT_ADAPTER_H

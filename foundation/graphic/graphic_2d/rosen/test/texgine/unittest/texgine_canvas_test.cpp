@@ -23,12 +23,12 @@ using namespace testing::ext;
 
 struct MockVars {
     std::shared_ptr<SkCanvas> skCanvas_ = std::make_shared<SkCanvas>();
-    std::shared_ptr<OHOS::Rosen::TextEngine::TexginePaint> texginePaint_ =
-        std::make_shared<OHOS::Rosen::TextEngine::TexginePaint>();
-    std::shared_ptr<OHOS::Rosen::TextEngine::TexgineRect> texgineRect_ =
-        std::make_shared<OHOS::Rosen::TextEngine::TexgineRect>();
-    std::shared_ptr<OHOS::Rosen::TextEngine::TexgineTextBlob> blob_ =
-        std::make_shared<OHOS::Rosen::TextEngine::TexgineTextBlob>();
+    std::shared_ptr<Keels::Rosen::TextEngine::TexginePaint> texginePaint_ =
+        std::make_shared<Keels::Rosen::TextEngine::TexginePaint>();
+    std::shared_ptr<Keels::Rosen::TextEngine::TexgineRect> texgineRect_ =
+        std::make_shared<Keels::Rosen::TextEngine::TexgineRect>();
+    std::shared_ptr<Keels::Rosen::TextEngine::TexgineTextBlob> blob_ =
+        std::make_shared<Keels::Rosen::TextEngine::TexgineTextBlob>();
 } g_tcMockvars;
 
 void InitTcMockVars(struct MockVars&& vars)
@@ -50,7 +50,7 @@ void SkCanvas::translate(SkScalar dx, SkScalar dy) {}
 
 void SkCanvas::restore() {}
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TexgineCanvasTest : public testing::Test {};
@@ -316,4 +316,4 @@ HWTEST_F(TexgineCanvasTest, GetCanvas, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

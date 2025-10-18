@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSColorFilterDrawableTest : public testing::Test {
 public:
@@ -98,4 +98,4 @@ HWTEST_F(RSColorFilterDrawableTest, Update001, TestSize.Level1)
     EXPECT_EQ(res, true);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

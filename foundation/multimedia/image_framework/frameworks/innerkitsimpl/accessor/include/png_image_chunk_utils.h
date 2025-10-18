@@ -28,7 +28,7 @@
 
 #include "data_buf.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class PngImageChunkUtils {
 public:
@@ -85,6 +85,6 @@ private:
     static DataBuf ConvertRawTextToExifInfo(const DataBuf& rawText);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_PNG_IMAGE_CHUNK_UTILS_H

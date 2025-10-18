@@ -26,7 +26,7 @@
 #include "core/transaction/rs_interfaces.h"
 #include "utils/log.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Media;
 using namespace Rosen;
 using namespace std;

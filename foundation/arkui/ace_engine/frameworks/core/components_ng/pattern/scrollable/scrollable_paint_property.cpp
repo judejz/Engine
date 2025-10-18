@@ -17,7 +17,7 @@
 
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string ScrollablePaintProperty::ContentClipToStr() const
 {
     auto mode = propContentClip_ ? propContentClip_->first : ContentClipMode::DEFAULT;
@@ -120,4 +120,4 @@ RefPtr<PaintProperty> ScrollablePaintProperty::Clone() const
     paintProperty->CloneProps(this);
     return paintProperty;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

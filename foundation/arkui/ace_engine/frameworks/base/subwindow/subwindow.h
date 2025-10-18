@@ -27,7 +27,7 @@
 #include "core/components_ng/property/menu_property.h"
 // #include "core/pipeline/base/component.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class ToastWindowType {
     TOAST_IN_TYPE_APP_SUB_WINDOW = 0,
     TOAST_IN_TYPE_SYSTEM_SUB_WINDOW,
@@ -196,6 +196,6 @@ private:
     uint32_t mainWindowId_ = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_SUBWINDOW_SUBWINDOW_H

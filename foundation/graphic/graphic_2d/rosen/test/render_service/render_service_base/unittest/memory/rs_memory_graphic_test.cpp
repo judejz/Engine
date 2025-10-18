@@ -16,7 +16,7 @@
 #include <gtest/gtest.h>
 #include "memory/rs_memory_graphic.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSMemoryGraphicTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -109,4 +109,4 @@ HWTEST_F(RSMemoryGraphicTest, GetGpuMemorySizeTest, testing::ext::TestSize.Level
     ret = memoryGraphic.GetTotalMemorySize();
     ASSERT_EQ(ret, 2.0);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

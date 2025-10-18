@@ -23,7 +23,7 @@
 #include "res_common.h"
 #include "res_config_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 static constexpr uint32_t RES_HEADER_LEN = 136;
@@ -227,5 +227,5 @@ public:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

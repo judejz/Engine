@@ -26,7 +26,7 @@
 #undef LOG_TAG
 #define LOG_TAG "GstPluginFw"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 using std::map;
 using std::mutex;
@@ -78,4 +78,4 @@ uint32_t GstPluginFw::GstPluginFwGetClassInfo(uint16_t interfaceID, uint16_t ser
 GstPluginFw::GstPluginFw() {}
 GstPluginFw::~GstPluginFw() {}
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

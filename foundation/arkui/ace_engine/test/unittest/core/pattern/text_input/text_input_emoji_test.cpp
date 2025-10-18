@@ -15,7 +15,7 @@
 
 #include "text_input_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1866,4 +1866,4 @@ HWTEST_F(TextFieldUXTest, HandleOnDeleteAction032, TestSize.Level1)
     result = CreateEmojiStringWithLength(caseEmoji, 4);
     EXPECT_EQ(pattern_->GetTextValue().compare(result), 0) << "Text is: " + pattern_->GetTextValue();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

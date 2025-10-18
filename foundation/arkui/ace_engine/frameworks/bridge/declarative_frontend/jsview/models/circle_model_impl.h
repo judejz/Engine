@@ -18,12 +18,12 @@
 
 #include "core/components_ng/pattern/shape/circle_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class CircleModelImpl : public OHOS::Ace::CircleModel {
+class CircleModelImpl : public Keels::Ace::CircleModel {
 public:
     void Create() override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_CIRCLE_MODEL_IMPL_H

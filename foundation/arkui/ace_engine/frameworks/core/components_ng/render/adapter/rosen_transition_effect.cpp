@@ -19,7 +19,7 @@
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 #include "core/components_ng/render/adapter/rosen_transition_effect_impl.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float SLIDE_SWITCH_FRAME_PERCENT = 0.333f;
 constexpr float SLIDE_SWITCH_SCALE = 0.85f;
@@ -595,4 +595,4 @@ void RosenSlideSwitchTransitionEffect::SetAnimationOption(const std::shared_ptr<
 {
     RosenTransitionEffect::SetAnimationOption(option ? option : SLIDE_SWITCH_DEFAULT_OPTION);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

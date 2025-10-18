@@ -18,9 +18,9 @@
 
 #include "hdi_define.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 sptr<HdiCodecNamespace::ICodecComponentManager> GetManager();
 std::vector<HdiCodecNamespace::CodecCompCapability> GetCapList();
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin
 
 #endif // IMAGE_CODEC_LIST_H

@@ -18,7 +18,7 @@
 #include "render/rs_drawing_filter.h"
 #include "property/rs_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSWaterRippleShaderFilter : public RSShaderFilter {
 public:
@@ -46,6 +46,6 @@ private:
     friend class RSMarshallingHelper;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_WATER_RIPPLE_SHADER_FILTER_H

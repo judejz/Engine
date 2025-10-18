@@ -21,7 +21,7 @@
 #include "platform/common/rs_log.h"
 #include "rs_profiler.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSRenderAnimation::RSRenderAnimation(AnimationId id) : id_(id) {}
 bool RSRenderAnimation::Marshalling(Parcel& parcel) const
@@ -376,4 +376,4 @@ const std::shared_ptr<RSRenderPropertyBase>& RSRenderAnimation::GetAnimateVeloci
 
 bool RSRenderAnimation::isCalcAnimateVelocity_ = true;
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

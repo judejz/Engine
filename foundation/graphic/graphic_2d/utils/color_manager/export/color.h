@@ -18,7 +18,7 @@
 
 #include "color_space_convertor.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ColorManager {
 class Color {
 public:
@@ -43,5 +43,5 @@ public:
     ColorSpaceName srcName = ColorSpaceName::SRGB;
 };
 } // namespace ColorManager
-} // namespace OHOS
+} // namespace Keels
 #endif

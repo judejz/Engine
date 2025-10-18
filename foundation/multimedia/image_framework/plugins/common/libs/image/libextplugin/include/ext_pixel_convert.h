@@ -21,7 +21,7 @@
 
 #include "media_errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 struct ExtPixels {
     uint8_t* data;
@@ -35,6 +35,6 @@ public:
     static uint32_t RGBToRGBx(const ExtPixels& src, ExtPixels& dst);
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_EXT_PIXEL_CONVERT_H

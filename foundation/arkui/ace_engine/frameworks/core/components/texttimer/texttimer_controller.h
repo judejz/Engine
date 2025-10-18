@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include <functional>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using TimerFuncImpl = std::function<void()>;
 using TimerInputImpl = std::function<void(int32_t)>;
 
@@ -73,6 +73,6 @@ private:
     TimerFuncImpl pause_;
     TimerFuncImpl reset_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXTTIMER_TEXTTIMER_CONTROLLER_H

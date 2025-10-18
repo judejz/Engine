@@ -17,7 +17,7 @@
 
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ClickInfo : public TouchLocationInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(ClickInfo, TouchLocationInfo);
@@ -28,6 +28,6 @@ public:
 };
 using ClickCallback = std::function<void(const ClickInfo&)>;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_GESTURES_CLICK_INFO_H

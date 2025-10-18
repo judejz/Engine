@@ -19,7 +19,7 @@
 
 #include "core/components_ng/pattern/text/text_select_overlay.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RichEditorSelectOverlay : public TextSelectOverlay {
     DECLARE_ACE_TYPE(RichEditorSelectOverlay, TextSelectOverlay);
 
@@ -89,5 +89,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(RichEditorSelectOverlay);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RICH_EDITOR_RICH_EDITOR_SELECT_OVERLAY_H
