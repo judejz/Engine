@@ -1031,13 +1031,13 @@ void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<vo
     OhosLogPrint("AceContainerSG::DestroyContainer -4");
     auto taskExecutor = container->GetTaskExecutor();
     OhosLogPrint("AceContainerSG::DestroyContainer -5 taskExecutor=" + std::to_string(taskExecutor!=nullptr));
-    if (taskExecutor) {
-        taskExecutor->PostSyncTask(
-            [] { LOGI("Wait UI thread..."); }, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyContainerWaitUI");
-    }
+    // if (taskExecutor) {
+    //     taskExecutor->PostSyncTask(
+    //         [] { LOGI("Wait UI thread..."); }, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyContainerWaitUI");
+    // }
     OhosLogPrint("AceContainerSG::DestroyContainer -6");
-    taskExecutor->PostSyncTask(
-        [] { LOGI("Wait JS thread..."); }, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyContainerWaitJS");
+    // taskExecutor->PostSyncTask(
+    //     [] { LOGI("Wait JS thread..."); }, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyContainerWaitJS");
     container->DestroyView(); // Stop all threads(ui,gpu,io) for current ability.
     auto removeContainerTask = [instanceId, destroyCallback] {
         LOGI("Remove on Platform thread...");

@@ -24,6 +24,8 @@
 #include "base/utils/noncopyable.h"
 #include "base/log/log.h"
 
+void OhosLogPrint(const std::string&);
+
 namespace OHOS::Ace {
 
 // 1. Must be consistent with AppExecFwk::EventQueue::Priority.
@@ -167,12 +169,16 @@ public:
     bool PostSyncTask(
         Task&& task, TaskType type, const std::string& name, PriorityType priorityType = PriorityType::IMMEDIATE) const
     {
+        OhosLogPrint("TaskExecutor::PostSyncTask");
         if (!task || type == TaskType::BACKGROUND) {
+             OhosLogPrint("TaskExecutor::PostSyncTask -2");
             return false;
         } else if (WillRunOnCurrentThread(type)) {
             task();
+             OhosLogPrint("TaskExecutor::PostSyncTask -3");
             return true;
         }
+         OhosLogPrint("TaskExecutor::PostSyncTask -4");
         return PostTaskAndWait(CancelableTask(std::move(task)), type, name, 0ms, priorityType);
     }
 
@@ -303,6 +309,7 @@ private:
     bool PostTaskAndWait(CancelableTask&& task, TaskType type, const std::string& name,
         std::chrono::milliseconds timeoutMs = 0ms, PriorityType priorityType = PriorityType::IMMEDIATE) const
     {
+        OhosLogPrint("TaskExecutor::PostTaskAndWait");
 #ifdef ACE_DEBUG
         bool result = false;
         if (OnPreSyncTask(type)) {

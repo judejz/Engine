@@ -17,6 +17,7 @@
 
 #include <cerrno>
 #include <functional>
+#include <string>
 #if !defined(PREVIEW)
 #ifdef OHOS_STANDARD_SYSTEM
 #include <sys/prctl.h>
@@ -33,6 +34,8 @@
 #include "core/common/container.h"
 #include "core/common/container_scope.h"
 #include "core/common/task_runner_adapter_factory.h"
+
+void OhosLogPrint(const std::string &);
 
 namespace OHOS::Ace {
 namespace {
@@ -224,24 +227,32 @@ TaskExecutor::Task TaskExecutorImpl::WrapTaskWithTraceId(Task&& task, int32_t id
 
 bool TaskExecutorImpl::WillRunOnCurrentThread(TaskType type) const
 {
+    OhosLogPrint("TaskExecutorImpl::WillRunOnCurrentThread");
     switch (type) {
         case TaskType::PLATFORM:
+            OhosLogPrint("TaskExecutorImpl::WillRunOnCurrentThread PLATFORM");
             return platformRunner_ ? (taskWrapper_ != nullptr ? taskWrapper_->WillRunOnCurrentThread()
                                                               : platformRunner_->RunsTasksOnCurrentThread())
                                    : false;
         case TaskType::UI:
+            OhosLogPrint("TaskExecutorImpl::WillRunOnCurrentThread UI uiRunner_=" + std::to_string(uiRunner_!=nullptr)
+                         + ",taskWrapper_=" + std::to_string(taskWrapper_!=nullptr));
             return uiRunner_ ? (taskWrapper_ != nullptr ? taskWrapper_->WillRunOnCurrentThread()
                                                         : uiRunner_->RunsTasksOnCurrentThread())
                              : false;
         case TaskType::IO:
+            OhosLogPrint("TaskExecutorImpl::WillRunOnCurrentThread IO");
             return ioRunner_ ? ioRunner_->RunsTasksOnCurrentThread() : false;
         case TaskType::GPU:
+            OhosLogPrint("TaskExecutorImpl::WillRunOnCurrentThread GPU");
             return gpuRunner_ ? gpuRunner_->RunsTasksOnCurrentThread() : false;
         case TaskType::JS:
+            OhosLogPrint("TaskExecutorImpl::WillRunOnCurrentThread JS");
             return jsRunner_ ? (taskWrapper_ != nullptr ? taskWrapper_->WillRunOnCurrentThread()
                                                         : jsRunner_->RunsTasksOnCurrentThread())
                              : false;
         case TaskType::BACKGROUND:
+            OhosLogPrint("TaskExecutorImpl::WillRunOnCurrentThread BACKGROUND");
             // Always return false for background tasks.
             return false;
         default:

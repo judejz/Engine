@@ -14,7 +14,9 @@
  */
 
 #include "core/common/task_runner_adapter_impl.h"
+#include <string>
 
+void OhosLogPrint(const std::string &);
 namespace OHOS::Ace {
 void TaskRunnerAdapterImpl::Initialize(bool useCurrentEventRunner, const std::string& name)
 {
@@ -46,6 +48,7 @@ void TaskRunnerAdapterImpl::PostDelayedTask(
 
 bool TaskRunnerAdapterImpl::RunsTasksOnCurrentThread()
 {
+    OhosLogPrint("TaskRunnerAdapterImpl::RunsTasksOnCurrentThread core eventRunner_=" + std::to_string(eventRunner_!=nullptr));
     return eventRunner_->IsCurrentRunnerThread();
 }
 
