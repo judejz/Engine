@@ -66,37 +66,44 @@ void UpdateTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent, To
 
 void ConvertTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent, std::vector<TouchEvent>& events)
 {
+    if (!pointerEvent) {
+        LOGE("ConvertTouchEvent pointerEvent = null");
+        return;
+    }
     auto items = pointerEvent->GetAllPointerItems();
     for (auto& item : items) {
         auto touchPoint = ConvertTouchPoint(item);
-        if (actionPointMap[item.GetPointerId()] == ACTION_POINT) {
-            std::chrono::microseconds microseconds(pointerEvent->GetActionTime());
-            TimeStamp time(microseconds);
-            TouchEvent event;
-            event.SetId(touchPoint.id)
-                .SetX(touchPoint.x)
-                .SetY(touchPoint.y)
-                .SetScreenX(touchPoint.screenX)
-                .SetScreenY(touchPoint.screenY)
-                .SetType(TouchType::UNKNOWN)
-                .SetPullType(TouchType::UNKNOWN)
-                .SetTime(time)
-                .SetSize(touchPoint.size)
-                .SetForce(touchPoint.force)
-                .SetTiltX(touchPoint.tiltX)
-                .SetTiltY(touchPoint.tiltY)
-                .SetDeviceId(pointerEvent->GetDeviceId())
-                .SetTargetDisplayId(pointerEvent->GetTargetDisplayId())
-                .SetSourceType(static_cast<SourceType>(pointerEvent->GetSourceType()))
-                .SetSourceTool(touchPoint.sourceTool)
-                .SetTouchEventId(pointerEvent->GetId());
-            event.pointerEvent = pointerEvent;
-            event.originalId = item.GetOriginPointerId();
-            int32_t orgAction = pointerEvent->GetPointerAction();
-            SetTouchEventType(orgAction, event);
-            UpdateTouchEvent(pointerEvent, event);
-            events.emplace_back(event);
+        auto pointerActionType = pointerEvent->GetPointerAction();
+        if ((pointerActionType == MMI::PointerEvent::POINTER_ACTION_UP || pointerActionType == MMI::PointerEvent::POINTER_ACTION_DOWN) &&
+            pointerEvent->GetPointerId() != item.GetPointerId()) {
+            // see
+            continue;
         }
+        std::chrono::microseconds microseconds(pointerEvent->GetActionTime());
+        TimeStamp time(microseconds);
+        TouchEvent event;
+        event.SetId(touchPoint.id)
+            .SetX(touchPoint.x)
+            .SetY(touchPoint.y)
+            .SetScreenX(touchPoint.screenX)
+            .SetScreenY(touchPoint.screenY)
+            .SetPullType(TouchType::UNKNOWN) // TODO
+            .SetTime(time)
+            .SetSize(touchPoint.size)
+            .SetForce(touchPoint.force)
+            .SetTiltX(touchPoint.tiltX)
+            .SetTiltY(touchPoint.tiltY)
+            .SetDeviceId(pointerEvent->GetDeviceId())
+            .SetTargetDisplayId(pointerEvent->GetTargetDisplayId())
+            .SetSourceType(static_cast<SourceType>(pointerEvent->GetSourceType()))
+            .SetSourceTool(touchPoint.sourceTool)
+            .SetTouchEventId(pointerEvent->GetId());
+        event.pointerEvent = pointerEvent;
+        event.originalId = item.GetOriginPointerId();
+        int32_t orgAction = pointerEvent->GetPointerAction();
+        SetTouchEventType(orgAction, event);
+        UpdateTouchEvent(pointerEvent, event);
+        events.emplace_back(event);
     }
 }
 
