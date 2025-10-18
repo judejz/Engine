@@ -15,13 +15,16 @@
 
 #include "virtual_rs_window.h"
 
+#include <cmath>
 #include <cstdint>
 #include <memory>
+#include <unordered_map>
+
+#include <napi/native_api.h>
 
 #include "ability_context.h"
 #include "foundation/appframework/arkui/uicontent/ui_content.h"
 #include "hilog.h"
-#include "mmi_event_convertor.h"
 #include "render_service_client/core/pipeline/rs_render_thread.h"
 #include "transaction/rs_interfaces.h"
 #include "window_view_adapter.h"
@@ -30,8 +33,13 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 #include "core/event/touch_event.h"
+#include "pointer_event.h"
 
 using namespace Keels::Ace::Platform;
+
+void OhosLogPrintE(const char *tag, const std::string& msg);
+void OhosLogPrintW(const char *tag, const std::string& msg);
+void OhosLogPrintD(const char *tag, const std::string& msg);
 
 namespace Keels::Rosen {
 namespace {
@@ -984,14 +992,198 @@ bool Window::ProcessBasicEvent(const std::vector<Ace::TouchEvent>& touchEvents)
     return uiContent_->ProcessBasicEvent(touchEvents);
 }
 
-bool Window::ProcessPointerEvent(const std::vector<uint8_t>& data)
+namespace {
+
+// TODO: assume the event handler is on single thread for now
+std::unordered_map<int32_t, int64_t> g_pointerDownTimes;
+
+int32_t ConvertPointerAction(OH_NativeXComponent_TouchEventType type)
 {
-    if (!uiContent_) {
-        LOGW("Window::ProcessPointerEvent uiContent_ is nullptr");
+    switch (type) {
+        case OH_NATIVEXCOMPONENT_DOWN:
+            return MMI::PointerEvent::POINTER_ACTION_DOWN;
+        case OH_NATIVEXCOMPONENT_UP:
+            return MMI::PointerEvent::POINTER_ACTION_UP;
+        case OH_NATIVEXCOMPONENT_MOVE:
+            return MMI::PointerEvent::POINTER_ACTION_MOVE;
+        case OH_NATIVEXCOMPONENT_CANCEL:
+            return MMI::PointerEvent::POINTER_ACTION_CANCEL;
+        default:
+            OhosLogPrintW("Event", "ConvertPointerAction unknown type ret=" + std::to_string(static_cast<int32_t>(type)));
+            return MMI::PointerEvent::POINTER_ACTION_UNKNOWN;
+    }
+}
+
+int32_t MapToolType(OH_NativeXComponent_TouchPointToolType toolType)
+{
+    switch (toolType) {
+        case OH_NATIVEXCOMPONENT_TOOL_TYPE_FINGER:
+            return MMI::PointerEvent::TOOL_TYPE_FINGER;
+        case OH_NATIVEXCOMPONENT_TOOL_TYPE_PEN:
+            return MMI::PointerEvent::TOOL_TYPE_PEN;
+        case OH_NATIVEXCOMPONENT_TOOL_TYPE_RUBBER:
+            return MMI::PointerEvent::TOOL_TYPE_RUBBER;
+        case OH_NATIVEXCOMPONENT_TOOL_TYPE_BRUSH:
+            return MMI::PointerEvent::TOOL_TYPE_BRUSH;
+        case OH_NATIVEXCOMPONENT_TOOL_TYPE_PENCIL:
+            return MMI::PointerEvent::TOOL_TYPE_PENCIL;
+        case OH_NATIVEXCOMPONENT_TOOL_TYPE_AIRBRUSH:
+            return MMI::PointerEvent::TOOL_TYPE_AIRBRUSH;
+        case OH_NATIVEXCOMPONENT_TOOL_TYPE_MOUSE:
+            return MMI::PointerEvent::TOOL_TYPE_MOUSE;
+        case OH_NATIVEXCOMPONENT_TOOL_TYPE_LENS:
+            return MMI::PointerEvent::TOOL_TYPE_LENS;
+        default:
+            OhosLogPrintW("Event", "MapToolType unknown type ret=" + std::to_string(static_cast<int32_t>(toolType)));
+            return MMI::PointerEvent::TOOL_TYPE_FINGER;
+    }
+}
+
+int32_t QueryPointerToolType(OH_NativeXComponent* component, uint32_t index)
+{
+    if (component == nullptr) {
+        return MMI::PointerEvent::TOOL_TYPE_FINGER;
+    }
+    OH_NativeXComponent_TouchPointToolType toolType = OH_NATIVEXCOMPONENT_TOOL_TYPE_FINGER;
+    int32_t ret = OH_NativeXComponent_GetTouchPointToolType(component, index, &toolType);
+    if (ret != 0) {
+        OhosLogPrintE("Event", "OH_NativeXComponent_GetTouchPointToolType failed ret=" + std::to_string(ret));
+    }
+    return MapToolType(toolType);
+}
+
+int32_t MapSourceType(OH_NativeXComponent_EventSourceType sourceType)
+{
+    switch (sourceType) {
+        case OH_NATIVEXCOMPONENT_SOURCE_TYPE_MOUSE:
+            return MMI::PointerEvent::SOURCE_TYPE_MOUSE;
+        case OH_NATIVEXCOMPONENT_SOURCE_TYPE_TOUCHSCREEN:
+            return MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN;
+        case OH_NATIVEXCOMPONENT_SOURCE_TYPE_TOUCHPAD:
+            return MMI::PointerEvent::SOURCE_TYPE_TOUCHPAD;
+        case OH_NATIVEXCOMPONENT_SOURCE_TYPE_JOYSTICK:
+            return MMI::PointerEvent::SOURCE_TYPE_JOYSTICK;
+        default:
+            return MMI::PointerEvent::SOURCE_TYPE_UNKNOWN;
+    }
+}
+
+int32_t QueryPointerSourceType(OH_NativeXComponent* component, int32_t pointerId)
+{
+    if (component == nullptr) {
+        return MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN;
+    }
+    OH_NativeXComponent_EventSourceType sourceType = OH_NATIVEXCOMPONENT_SOURCE_TYPE_UNKNOWN;
+    int32_t ret = OH_NativeXComponent_GetTouchEventSourceType(component, pointerId, &sourceType);
+    if (ret != 0) {
+        OhosLogPrintE("Event", "OH_NativeXComponent_GetTouchEventSourceType failed ret=" + std::to_string(ret));
+    }
+    return MapSourceType(sourceType);
+}
+
+} // namespace
+
+bool ProcessOhosPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent) {
+    OhosLogPrintD("Event", "ProcessOhosPointerEvent");
+    if (!ohosWindow) {
+        OhosLogPrintE("Event", "ohosWindow is nullptr");
         return false;
     }
-    std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent = Keels::MMI::PointerEvent::Create();
-    CreatePointerEventFromBytes(pointerEvent, data);
+    return ohosWindow->ProcessPointerEvent(component, touchEvent);
+}
+
+bool Window::ProcessPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent)
+{
+    OhosLogPrintD("Event", "Window::ProcessPointerEvent");
+    if (!uiContent_) {
+        OhosLogPrintE("Event", "Window::ProcessPointerEvent uiContent_ is nullptr");
+        return false;
+    }
+    auto pointerEvent = OHOS::MMI::PointerEvent::Create();
+    if (!pointerEvent) {
+        OhosLogPrintE("Event", "PointerEvent::Create failed");
+        return false;
+    }
+
+    if (touchEvent.numPoints == 0) {
+        OhosLogPrintW("Event", "OH_NativeXComponent_GetTouchEvent numPoints 0");
+        return false;
+    }
+
+    const int32_t pointerAction = ConvertPointerAction(touchEvent.type);
+    if (pointerAction == MMI::PointerEvent::POINTER_ACTION_UNKNOWN) {
+        OhosLogPrintE("Event", "Unsupported touch action type=" + std::to_string(static_cast<int32_t>(touchEvent.type)));
+        return false;
+    }
+
+    pointerEvent->SetPointerAction(pointerAction);
+    pointerEvent->SetPointerId(touchEvent.id);
+    pointerEvent->SetDeviceId(static_cast<int32_t>(touchEvent.deviceId)); // 64bit -> 32bit
+    pointerEvent->SetActionTime(touchEvent.timeStamp);
+    pointerEvent->SetFingerCount(static_cast<int32_t>(touchEvent.numPoints));
+    pointerEvent->SetSourceType(QueryPointerSourceType(component, touchEvent.id));
+    pointerEvent->SetTargetDisplayId(0); // not available
+
+    for (uint32_t index = 0; index < touchEvent.numPoints; ++index) {
+        const auto& point = touchEvent.touchPoints[index];
+        MMI::PointerEvent::PointerItem item;
+        item.SetPointerId(point.id);
+        item.SetOriginPointerId(point.id); // not available
+        item.SetDeviceId(static_cast<int32_t>(touchEvent.deviceId));
+
+        const int32_t windowX = static_cast<int32_t>(std::lround(point.x));
+        const int32_t windowY = static_cast<int32_t>(std::lround(point.y));
+        const int32_t displayX = static_cast<int32_t>(std::lround(point.screenX));
+        const int32_t displayY = static_cast<int32_t>(std::lround(point.screenY));
+        const int32_t contactSize = static_cast<int32_t>(std::lround(point.size));
+
+        item.SetWindowX(windowX);
+        item.SetWindowY(windowY);
+        item.SetWindowXPos(static_cast<double>(point.x));
+        item.SetWindowYPos(static_cast<double>(point.y));
+        item.SetDisplayX(displayX);
+        item.SetDisplayY(displayY);
+        item.SetDisplayXPos(point.screenX);
+        item.SetDisplayYPos(point.screenY);
+        item.SetWidth(contactSize);
+        item.SetHeight(contactSize);
+        item.SetPressure(static_cast<double>(point.force));
+        item.SetToolType(QueryPointerToolType(component, index));
+        // TODO: other fields are not available
+
+        if (pointerAction == MMI::PointerEvent::POINTER_ACTION_DOWN && point.id == touchEvent.id) {
+            g_pointerDownTimes[point.id] = point.timeStamp;
+        }
+        auto downIter = g_pointerDownTimes.find(point.id);
+        const int64_t downTime = (downIter != g_pointerDownTimes.end()) ? downIter->second : point.timeStamp;
+        item.SetDownTime(downTime);
+
+        bool pressed = point.isPressed;
+        if (pointerAction == MMI::PointerEvent::POINTER_ACTION_DOWN && point.id == touchEvent.id) {
+            pressed = true;
+        }
+        if ((pointerAction == MMI::PointerEvent::POINTER_ACTION_UP ||
+            pointerAction == MMI::PointerEvent::POINTER_ACTION_CANCEL) && point.id == touchEvent.id) {
+            pressed = false;
+            g_pointerDownTimes.erase(point.id);
+        }
+        if (pointerAction == MMI::PointerEvent::POINTER_ACTION_CANCEL) {
+            pressed = false;
+        }
+        item.SetPressed(pressed);
+
+        pointerEvent->AddPointerItem(item);
+    }
+
+    if (pointerAction == MMI::PointerEvent::POINTER_ACTION_CANCEL) {
+        g_pointerDownTimes.clear();
+    }
+
+    if (g_pointerDownTimes.size() > 10) { // assume > 10 is too large
+        OhosLogPrintW("Event", "Window::ProcessPointerEvent g_pointerDownTimes leak risk");
+    }
+
+>>>>>>> c936015c83 (support ohos touch event)
 #ifdef ENABLE_DRAG_FRAMEWORK
     Ace::DragState dragState;
     Ace::InteractionInterface::GetInstance()->GetDragState(dragState);

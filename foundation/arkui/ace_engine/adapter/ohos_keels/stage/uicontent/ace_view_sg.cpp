@@ -33,6 +33,9 @@
 #include "core/event/touch_event.h"
 #include "core/image/image_cache.h"
 
+void OhosLogPrintE(const char *tag, const std::string& msg);
+void OhosLogPrintD(const char *tag, const std::string& msg);
+
 namespace Keels::Ace::Platform {
 AceViewSG* AceViewSG::CreateView(int32_t instanceId)
 {
@@ -187,6 +190,7 @@ void AceViewSG::ProcessTouchEvent(const std::shared_ptr<Keels::MMI::PointerEvent
             continue;
         }
         if (touchEventCallback_) {
+            OhosLogPrintD("Event", "ProcessTouchEvent call touchEventCallback_");
             touchEventCallback_(point, nullptr, nullptr);
         }
     }

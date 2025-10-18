@@ -42,6 +42,7 @@ namespace Keels {
 
 namespace Rosen {
 void ClearRSImageCache();
+bool ProcessOhosPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent);
 }
 
 namespace Ace {
@@ -550,3 +551,157 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
 } // namespace Platform
 } // namespace AbilityRuntime
 } // namespace Keels
+
+// TODO: ohos specific code should not be in COMMON code
+// Create a ohos WindowView Class to hold the ohos code
+// Wrapper WindowView object pointer into XComponent by napi_wrap and napi_define_properties
+// In event callback WindowView object can be retrieved
+static OH_NativeXComponent* g_nativeXComponent = nullptr;
+static bool g_isSelfRenderingReady = false;
+
+void OhosLogPrintE(const char *tag, const std::string& msg) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, tag, msg.c_str());
+}
+void OhosLogPrintW(const char *tag, const std::string& msg) {
+    OH_LOG_Print(LOG_APP, LOG_WARN, LOG_DOMAIN, tag, msg.c_str());
+}
+void OhosLogPrintD(const char *tag, const std::string& msg) {
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, tag, msg.c_str());
+}
+
+static OH_NativeXComponent* GetNativeXComponent() {
+    return g_nativeXComponent;
+}
+
+static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnCreate");
+    return 0;
+}
+
+static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
+    uint64_t width, height;
+    OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
+                 width, height, reinterpret_cast<int64_t>(window));
+    OHOS::Rosen::CreateOhosWindow(window);
+    OHOS::Rosen::StartRSRenderThread();
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    OHOS::Ace::NG::OhosInitializeRenderPipeline();
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DEBUG, "[cjmp]", "g_isSelfRenderingReady:%{public}d",
+                 g_isSelfRenderingReady);
+    g_isSelfRenderingReady = true;
+}
+static void ohosOnSurfaceCreated_cyf(OH_NativeXComponent *component, void *window) {
+    uint64_t width, height;
+    OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
+                 width, height, reinterpret_cast<int64_t>(window));
+    OHOS::Rosen::CreateOhosWindow(window);
+    OHOS::Rosen::StartRSRenderThread();
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    OHOS::Ace::NG::OhosCreateFrameNodeTree();
+}
+
+static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceChanged");
+}
+
+static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceDestroyed");
+}
+
+// TODO: ohos specific code should not be in COMMON code
+// Create a ohos WindowView Class to hold the ohos code
+// Wrapper WindowView object pointer into XComponent by napi_wrap and napi_define_properties
+// In event callback WindowView object can be retrieved
+static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosDispatchTouchEvent");
+
+    OH_NativeXComponent_TouchEvent touchEvent{};
+    int32_t ret = OH_NativeXComponent_GetTouchEvent(component, window, &touchEvent);
+    if (ret != 0) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]",
+            "OH_NativeXComponent_GetTouchEvent failed ret=%{public}d", ret);
+        return;
+    }
+
+    if (!Keels::Rosen::ProcessOhosPointerEvent(component, touchEvent)) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ProcessPointerEvent failed");
+    }
+}
+
+OH_NativeXComponent_Callback ohos_cb;
+OH_NativeXComponent_Callback ohos_cbcyf;
+extern "C" {
+static napi_value Init(napi_env env, napi_value exports) {
+    napi_property_descriptor desc[] = {
+        {"onCreate", nullptr, ohosOnCreate, nullptr, nullptr, nullptr, napi_default, nullptr},
+    };
+    napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
+
+    napi_value exportInstance = nullptr;
+    OH_NativeXComponent *xComponent = nullptr;
+
+    auto status = napi_get_named_property(env, exports, OH_NATIVE_XCOMPONENT_OBJ, &exportInstance);
+    if (status != napi_ok) {
+        return exports;
+    }
+    status = napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&xComponent));
+    if (status != napi_ok || xComponent == nullptr) {
+        return exports;
+    }
+    g_nativeXComponent = xComponent;
+    ohos_cbcyf.OnSurfaceCreated = ohosOnSurfaceCreated_cyf;
+    ohos_cbcyf.OnSurfaceChanged = ohosOnSurfaceChanged;
+    ohos_cbcyf.OnSurfaceDestroyed = ohosOnSurfaceDestroyed;
+    ohos_cbcyf.DispatchTouchEvent = ohosDispatchTouchEvent;
+    auto ret = OH_NativeXComponent_RegisterCallback(xComponent, &ohos_cbcyf);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "CJMP_NativeXComponent_RegisterCallback error code = %{public}d", ret);
+
+    return exports;
+}
+
+void CJMP_StartRenderPipeline(OH_NativeXComponent* component)
+{
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "CJMP_StartRenderPipeline");
+    if (component == nullptr) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "CJMP_StartRenderPipeline failed: component is null");
+        return;
+    }
+    g_nativeXComponent = component;
+    ohos_cb.OnSurfaceCreated = ohosOnSurfaceCreated;
+    ohos_cb.OnSurfaceChanged = ohosOnSurfaceChanged;
+    ohos_cb.OnSurfaceDestroyed = ohosOnSurfaceDestroyed;
+    ohos_cb.DispatchTouchEvent = ohosDispatchTouchEvent;
+    auto ret = OH_NativeXComponent_RegisterCallback(component, &ohos_cb);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "CJMP_NativeXComponent_RegisterCallback result code = %{public}d", ret);
+}
+
+void CJMP_RequestFrame()
+{
+    OHOS::Ace::NG::OhosRequestFrame();
+}
+
+void CJMP_MountTNRoot(void* tnRootFrameNode)
+{
+    OHOS::Ace::NG::OhosMountTNRoot(tnRootFrameNode);
+}
+
+bool CJMP_IsSelfRenderingReady()
+{
+    return g_isSelfRenderingReady;
+}
+}
+
+static napi_module ohosModule = {
+    .nm_version = 1,
+    .nm_flags = 0,
+    .nm_filename = nullptr,
+    .nm_register_func = Init,
+    .nm_modname = "frame",
+    .nm_priv = ((void *)0),
+    .reserved = { 0 },
+};
+
+extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_module_register(&ohosModule); }
+>>>>>>> c936015c83 (support ohos touch event)
