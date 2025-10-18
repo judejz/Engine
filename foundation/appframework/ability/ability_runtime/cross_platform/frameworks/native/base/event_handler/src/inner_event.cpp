@@ -279,6 +279,8 @@ std::string InnerEvent::Dump()
     } else {
         content = "No handler";
     }
+    auto handleTime = std::chrono::duration_cast<std::chrono::milliseconds>(handleTime_.time_since_epoch()).count();
+    content.append(", handleTime = " + std::to_string(handleTime));
     content.append(" }" + LINE_SEPARATOR);
 
     return content;

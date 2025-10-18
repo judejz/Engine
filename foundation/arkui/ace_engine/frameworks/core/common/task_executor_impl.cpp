@@ -132,7 +132,7 @@ TaskExecutorImpl::TaskExecutorImpl(const Keels::Ace::TaskRunners& taskRunners)
 
 void TaskExecutorImpl::InitPlatformThread(bool useCurrentEventRunner, bool isStageModel)
 {
-    platformRunner_ = TaskRunnerAdapterFactory::Create(useCurrentEventRunner, "");
+    platformRunner_ = TaskRunnerAdapterFactory::Create(useCurrentEventRunner, "PlatformRunner");
     FillTaskTypeTable(TaskType::PLATFORM);
 }
 
