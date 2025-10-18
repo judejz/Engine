@@ -359,8 +359,10 @@ WMError Window::Destroy()
     OhosLogPrint("Window::Destroy -1");
     LOGI("Window::Destroy: %s", this->GetWindowName().c_str());
     if (uiContent_ != nullptr) {
+        std::shared_ptr<void> _ = std::shared_ptr<void>(nullptr, [&](void*){OhosLogPrint("Window::Destroy 1.2");});
         OhosLogPrint("Window::Destroy -1.1");
         uiContent_->Destroy();
+        OhosLogPrint("Window::Destroy -1.3");
         uiContent_ = nullptr;
     }
 

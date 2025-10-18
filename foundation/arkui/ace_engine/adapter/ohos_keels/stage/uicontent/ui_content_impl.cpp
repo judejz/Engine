@@ -46,6 +46,7 @@
 #include "core/event/touch_event.h"
 #include "core/image/image_file_cache.h"
 #include <cassert>
+#include <memory>
 #include <string>
 
 void OhosLogPrint(const std::string &);
@@ -503,14 +504,19 @@ void UIContentImpl::Destroy()
 {
     LOGI("UIContentImpl: window destroy");
     OhosLogPrint("UIContentImpl::Destroy instanceId=" + std::to_string(instanceId_));
+    std::shared_ptr<void> _1 = std::shared_ptr<void>(nullptr,[&](void*){OhosLogPrint("UIContentImpl::Destroy -10");});
     auto container = AceEngine::Get().GetContainer(instanceId_);
     OhosLogPrint("UIContentImpl::Destroy -2");
+    std::shared_ptr<void> _2 = std::shared_ptr<void>(nullptr,[&](void*){OhosLogPrint("UIContentImpl::Destroy -9");});
     CHECK_NULL_VOID(container);
     OhosLogPrint("UIContentImpl::Destroy -3");
+    std::shared_ptr<void> _3 = std::shared_ptr<void>(nullptr,[&](void*){OhosLogPrint("UIContentImpl::Destroy -8");});
     Platform::AceContainerSG::DestroyContainer(instanceId_);
     OhosLogPrint("UIContentImpl::Destroy -4");
+    std::shared_ptr<void> _4 = std::shared_ptr<void>(nullptr,[&](void*){OhosLogPrint("UIContentImpl::Destroy -7");});
     ContainerScope::RemoveAndCheck(instanceId_);
     OhosLogPrint("UIContentImpl::Destroy -5");
+    std::shared_ptr<void> _5 = std::shared_ptr<void>(nullptr,[&](void*){OhosLogPrint("UIContentImpl::Destroy -6");});
 }
 
 void UIContentImpl::OnNewWant(const OHOS::AAFwk::Want& want)

@@ -22,9 +22,12 @@
 
 #include <mutex>
 #include <shared_mutex>
+#include <string>
 
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
+
+void OhosLogPrint(const std::string&);
 
 namespace OHOS::Ace {
 
@@ -41,11 +44,13 @@ class ACE_EXPORT ContainerScope {
 public:
     explicit ContainerScope(int32_t id)
     {
+        OhosLogPrint("ContainerScope::ContainerScope id=" + std::to_string(id));
         UpdateCurrent(id);
     }
 
     ~ContainerScope()
     {
+        OhosLogPrint("ContainerScope::~ContainerScope" + std::to_string(restoreId_));
         UpdateCurrent(restoreId_);
     }
 

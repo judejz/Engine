@@ -17,6 +17,7 @@
 
 #include "adapter/preview/entrance/ace_preview_helper.h"
 
+void OhosLogPrint(const std::string &);
 namespace OHOS::Ace {
 void TaskRunnerAdapterImpl::PostTask(std::function<void()> task, const std::string& caller, PriorityType priorityType)
 {
@@ -45,6 +46,7 @@ void TaskRunnerAdapterImpl::PostDelayedTask(
 
 bool TaskRunnerAdapterImpl::RunsTasksOnCurrentThread()
 {
+    OhosLogPrint("TaskRunnerAdapterImpl::RunsTasksOnCurrentThread preview");
     auto isCurrentRunnerThread =
         OHOS::Ace::Platform::AcePreviewHelper::GetInstance()->GetCallbackOfIsCurrentRunnerThread();
     return isCurrentRunnerThread && isCurrentRunnerThread();
