@@ -24,13 +24,13 @@ class BugFix7792 : public TestBase {
 public:
     BugFix7792();
     ~BugFix7792() override {};
-    void CanvasDrawPath1(OH_Drawing_Canvas* canvas, OH_Drawing_Path* path);
-    void CanvasDrawPath2(OH_Drawing_Canvas* canvas, OH_Drawing_Path* path);
-    void CanvasDrawPath3(OH_Drawing_Canvas* canvas, OH_Drawing_Path* path);
-    void CanvasDrawPath4(OH_Drawing_Canvas* canvas, OH_Drawing_Path* path);
-    void CanvasDrawPath5(OH_Drawing_Canvas* canvas, OH_Drawing_Path* path);
+    void CanvasDrawPath1(Keels_Drawing_Canvas* canvas, Keels_Drawing_Path* path);
+    void CanvasDrawPath2(Keels_Drawing_Canvas* canvas, Keels_Drawing_Path* path);
+    void CanvasDrawPath3(Keels_Drawing_Canvas* canvas, Keels_Drawing_Path* path);
+    void CanvasDrawPath4(Keels_Drawing_Canvas* canvas, Keels_Drawing_Path* path);
+    void CanvasDrawPath5(Keels_Drawing_Canvas* canvas, Keels_Drawing_Path* path);
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
 };
 #endif // BUGFIX7792_H

@@ -38,7 +38,7 @@ void NativeErrorCodeTest(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_ErrorCodeGet();
+    Keels_Drawing_ErrorCodeGet();
 }
 
 } // namespace Drawing

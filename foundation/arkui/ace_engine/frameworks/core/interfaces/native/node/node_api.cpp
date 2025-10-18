@@ -1770,7 +1770,7 @@ ArkUI_Int32 RegisterOnWillDialogDismiss(ArkUIDialogHandle handle, bool (*eventHa
 
 // Register closing event
 ArkUI_Int32 RegisterOnWillDismissWithUserData(
-    ArkUIDialogHandle handler, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event))
+    ArkUIDialogHandle handler, void* userData, void (*callback)(Keels_ArkUI_DialogDismissEvent* event))
 {
     return CustomDialog::RegisterOnWillDialogDismissWithUserData(handler, userData, callback);
 }

@@ -514,7 +514,7 @@ void OhosCreateFrameNodeTree() {
 
 void OhosInitializeRenderPipeline()
 {
-    OHOS::Ace::OhosSetLocal();
+    Keels::Ace::OhosSetLocal();
 }
 
 void OhosRequestFrame()
@@ -522,7 +522,7 @@ void OhosRequestFrame()
     auto pipeline = PipelineContext::GetCurrentContext();
     if (pipeline) {
         // 找到 Root 节点，从它开始进行测量和布局
-        auto root = OHOS::Ace::ElementRegister::GetInstance()->GetUINodeById(0);
+        auto root = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(0);
         if (root) {
             // 这里的 LayoutConstraintF 需要根据实际屏幕尺寸来设置
             LayoutConstraintF constraint;
@@ -537,8 +537,8 @@ void OhosRequestFrame()
 
 void OhosMountRoot(size_t id)
 {
-    auto ohosStage = OHOS::Ace::ElementRegister::GetInstance()->GetUINodeById(1);
-    auto tnNode = OHOS::Ace::ElementRegister::GetInstance()->GetUINodeById(id);
+    auto ohosStage = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(1);
+    auto tnNode = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(id);
     ohosStage->AddChild(tnNode);
 }
 

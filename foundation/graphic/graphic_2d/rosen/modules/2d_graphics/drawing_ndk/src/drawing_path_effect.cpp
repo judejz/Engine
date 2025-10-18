@@ -27,10 +27,10 @@ using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 
-OH_Drawing_PathEffect* OH_Drawing_CreateDashPathEffect(float* intervals, int count, float phase)
+Keels_Drawing_PathEffect* Keels_Drawing_CreateDashPathEffect(float* intervals, int count, float phase)
 {
     if (intervals == nullptr || count <= 0) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
     NativeHandle<PathEffect>* pathEffectHandle = new NativeHandle<PathEffect>;
@@ -39,13 +39,13 @@ OH_Drawing_PathEffect* OH_Drawing_CreateDashPathEffect(float* intervals, int cou
         delete pathEffectHandle;
         return nullptr;
     }
-    return Helper::CastTo<NativeHandle<PathEffect>*, OH_Drawing_PathEffect*>(pathEffectHandle);
+    return Helper::CastTo<NativeHandle<PathEffect>*, Keels_Drawing_PathEffect*>(pathEffectHandle);
 }
 
-void OH_Drawing_PathEffectDestroy(OH_Drawing_PathEffect* cPathEffect)
+void Keels_Drawing_PathEffectDestroy(Keels_Drawing_PathEffect* cPathEffect)
 {
     if (!cPathEffect) {
         return;
     }
-    delete Helper::CastTo<OH_Drawing_PathEffect*, NativeHandle<PathEffect>*>(cPathEffect);
+    delete Helper::CastTo<Keels_Drawing_PathEffect*, NativeHandle<PathEffect>*>(cPathEffect);
 }

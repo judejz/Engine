@@ -64,12 +64,12 @@ private:
     uint64_t width_ = 0;
     uint64_t height_ = 0;
 
-    OH_Drawing_Bitmap* cBitmap_ = nullptr;
-    OH_Drawing_Canvas* cCanvas_ = nullptr;
+    Keels_Drawing_Bitmap* cBitmap_ = nullptr;
+    Keels_Drawing_Canvas* cCanvas_ = nullptr;
 
-    OH_Drawing_Path* cPath_ = nullptr;
-    OH_Drawing_Pen* cPen_ = nullptr;
-    OH_Drawing_ColorFilter* cColorFilter_ = nullptr;
+    Keels_Drawing_Path* cPath_ = nullptr;
+    Keels_Drawing_Pen* cPen_ = nullptr;
+    Keels_Drawing_ColorFilter* cColorFilter_ = nullptr;
 
     OHNativeWindow* nativeWindow_ = nullptr;
     uint32_t* mappedAddr_ = nullptr;

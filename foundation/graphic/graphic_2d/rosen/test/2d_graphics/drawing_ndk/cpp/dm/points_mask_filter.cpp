@@ -40,49 +40,49 @@ PointsMaskFilter::PointsMaskFilter()
     fileName_ = "points_maskfilter"; // 对标 points.cpp
 }
 
-// 用例名: pointsmaskfilter 测试 OH_Drawing_MaskFilterCreateBlur
-void PointsMaskFilter::OnTestFunction(OH_Drawing_Canvas* canvas)
+// 用例名: pointsmaskfilter 测试 Keels_Drawing_MaskFilterCreateBlur
+void PointsMaskFilter::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
     float fRange = 220.0f;   // 点的x坐标范围
     float fOffset = 18.0f;   // 点的x坐标偏移量
     float fRadius = 6.0f;    // 模糊半径
     float fOffsetX = 256.0f; // 画布平移的x坐标量
     float fWidth = 10.0f;
-    OH_Drawing_Point2D pts[N];
+    Keels_Drawing_Point2D pts[N];
     TestRend testRend;
-    for (OH_Drawing_Point2D& p : pts) {
+    for (Keels_Drawing_Point2D& p : pts) {
         p.x = testRend.nextF() * fRange + fOffset;
         p.y = testRend.nextF() * fRange + fOffset;
     }
 
-    OH_Drawing_MaskFilter* maskFilter = OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType::NORMAL, fRadius, true);
+    Keels_Drawing_MaskFilter* maskFilter = Keels_Drawing_MaskFilterCreateBlur(Keels_Drawing_BlurType::KEELS_NORMAL, fRadius, true);
 
-    const OH_Drawing_PenLineCapStyle caps[] = { OH_Drawing_PenLineCapStyle::LINE_SQUARE_CAP,
-        OH_Drawing_PenLineCapStyle::LINE_ROUND_CAP };
+    const Keels_Drawing_PenLineCapStyle caps[] = { Keels_Drawing_PenLineCapStyle::KEELS_LINE_SQUARE_CAP,
+        Keels_Drawing_PenLineCapStyle::KEELS_LINE_ROUND_CAP };
     // 创建一个pen对象
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetAntiAlias(pen, true);
-    OH_Drawing_PenSetWidth(pen, fWidth);
-    OH_Drawing_Filter* filter = OH_Drawing_FilterCreate();
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_PenSetAntiAlias(pen, true);
+    Keels_Drawing_PenSetWidth(pen, fWidth);
+    Keels_Drawing_Filter* filter = Keels_Drawing_FilterCreate();
     for (auto cap : caps) {
-        OH_Drawing_PenSetCap(pen, cap);
-        OH_Drawing_FilterSetMaskFilter(filter, maskFilter);
-        OH_Drawing_PenSetFilter(pen, filter);
-        OH_Drawing_PenSetColor(pen, OH_Drawing_ColorSetArgb(0xFF, 0x00, 0x00, 0x00));
+        Keels_Drawing_PenSetCap(pen, cap);
+        Keels_Drawing_FilterSetMaskFilter(filter, maskFilter);
+        Keels_Drawing_PenSetFilter(pen, filter);
+        Keels_Drawing_PenSetColor(pen, Keels_Drawing_ColorSetArgb(0xFF, 0x00, 0x00, 0x00));
 
-        OH_Drawing_CanvasAttachPen(canvas, pen);
-        OH_Drawing_CanvasDrawPoints(canvas, OH_Drawing_PointMode::POINT_MODE_POINTS, N, pts);
-        OH_Drawing_FilterSetMaskFilter(filter, nullptr);
-        OH_Drawing_PenSetFilter(pen, filter);
-        OH_Drawing_PenSetColor(pen, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
+        Keels_Drawing_CanvasAttachPen(canvas, pen);
+        Keels_Drawing_CanvasDrawPoints(canvas, Keels_Drawing_PointMode::KEELS_POINT_MODE_POINTS, N, pts);
+        Keels_Drawing_FilterSetMaskFilter(filter, nullptr);
+        Keels_Drawing_PenSetFilter(pen, filter);
+        Keels_Drawing_PenSetColor(pen, Keels_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
 
-        OH_Drawing_CanvasAttachPen(canvas, pen);
-        OH_Drawing_CanvasDrawPoints(canvas, OH_Drawing_PointMode::POINT_MODE_POINTS, N, pts);
-        OH_Drawing_CanvasTranslate(canvas, fOffsetX, 0);
+        Keels_Drawing_CanvasAttachPen(canvas, pen);
+        Keels_Drawing_CanvasDrawPoints(canvas, Keels_Drawing_PointMode::KEELS_POINT_MODE_POINTS, N, pts);
+        Keels_Drawing_CanvasTranslate(canvas, fOffsetX, 0);
     }
-    OH_Drawing_PenDestroy(pen);
-    OH_Drawing_FilterDestroy(filter);
-    OH_Drawing_MaskFilterDestroy(maskFilter);
+    Keels_Drawing_PenDestroy(pen);
+    Keels_Drawing_FilterDestroy(filter);
+    Keels_Drawing_MaskFilterDestroy(maskFilter);
 
     DRAWING_LOGI("pointsmaskfilter::OnTestFunction end");
 }

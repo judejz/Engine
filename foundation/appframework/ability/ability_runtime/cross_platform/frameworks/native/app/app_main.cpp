@@ -727,12 +727,12 @@ void CJMP_StartRenderPipeline(OH_NativeXComponent* component)
 
 void CJMP_RequestFrame()
 {
-    OHOS::Ace::NG::OhosRequestFrame();
+    Keels::Ace::NG::OhosRequestFrame();
 }
 
 void CJMP_MountRoot(size_t id)
 {
-    OHOS::Ace::NG::OhosMountRoot(id);
+    Keels::Ace::NG::OhosMountRoot(id);
 }
 
 }

@@ -29,7 +29,7 @@ public:
     ~Points() override {};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
-    void fill_pts(OH_Drawing_Point2D pts[], size_t n, TestRend* rand);
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
+    void fill_pts(Keels_Drawing_Point2D pts[], size_t n, TestRend* rand);
 };
 #endif // AA_RECT_MODES_H

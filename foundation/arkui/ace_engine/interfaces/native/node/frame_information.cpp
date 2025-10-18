@@ -20,86 +20,86 @@
 extern "C" {
 #endif
 
-ArkUI_ImageAnimatorFrameInfo* OH_ArkUI_ImageAnimatorFrameInfo_CreateFromString(char* src)
+Keels_ArkUI_ImageAnimatorFrameInfo* Keels_ArkUI_ImageAnimatorFrameInfo_CreateFromString(char* src)
 {
     CHECK_NULL_RETURN(src, nullptr);
-    ArkUI_ImageAnimatorFrameInfo* imageInfo = new ArkUI_ImageAnimatorFrameInfo;
+    Keels_ArkUI_ImageAnimatorFrameInfo* imageInfo = new Keels_ArkUI_ImageAnimatorFrameInfo;
     imageInfo->src = src;
     imageInfo->drawableDescriptor = nullptr;
     return imageInfo;
 }
 
-ArkUI_ImageAnimatorFrameInfo* OH_ArkUI_ImageAnimatorFrameInfo_CreateFromDrawableDescriptor(
-    ArkUI_DrawableDescriptor* drawable)
+Keels_ArkUI_ImageAnimatorFrameInfo* Keels_ArkUI_ImageAnimatorFrameInfo_CreateFromDrawableDescriptor(
+    Keels_ArkUI_DrawableDescriptor* drawable)
 {
     CHECK_NULL_RETURN(drawable, nullptr);
-    ArkUI_ImageAnimatorFrameInfo* imageInfo = new ArkUI_ImageAnimatorFrameInfo;
+    Keels_ArkUI_ImageAnimatorFrameInfo* imageInfo = new Keels_ArkUI_ImageAnimatorFrameInfo;
     imageInfo->src = "";
     imageInfo->drawableDescriptor = drawable;
     return imageInfo;
 }
 
-void OH_ArkUI_ImageAnimatorFrameInfo_Dispose(ArkUI_ImageAnimatorFrameInfo* imageInfo)
+void Keels_ArkUI_ImageAnimatorFrameInfo_Dispose(Keels_ArkUI_ImageAnimatorFrameInfo* imageInfo)
 {
     CHECK_NULL_VOID(imageInfo);
     delete imageInfo;
 }
 
-void OH_ArkUI_ImageAnimatorFrameInfo_SetWidth(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t width)
+void Keels_ArkUI_ImageAnimatorFrameInfo_SetWidth(Keels_ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t width)
 {
     CHECK_NULL_VOID(imageInfo);
     imageInfo->width = width;
 }
 
-int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetWidth(ArkUI_ImageAnimatorFrameInfo* imageInfo)
+int32_t Keels_ArkUI_ImageAnimatorFrameInfo_GetWidth(Keels_ArkUI_ImageAnimatorFrameInfo* imageInfo)
 {
     CHECK_NULL_RETURN(imageInfo, 0);
     return imageInfo->width.value_or(0);
 }
 
-void OH_ArkUI_ImageAnimatorFrameInfo_SetHeight(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t height)
+void Keels_ArkUI_ImageAnimatorFrameInfo_SetHeight(Keels_ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t height)
 {
     CHECK_NULL_VOID(imageInfo);
     imageInfo->height = height;
 }
 
-int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetHeight(ArkUI_ImageAnimatorFrameInfo* imageInfo)
+int32_t Keels_ArkUI_ImageAnimatorFrameInfo_GetHeight(Keels_ArkUI_ImageAnimatorFrameInfo* imageInfo)
 {
     CHECK_NULL_RETURN(imageInfo, 0);
     return imageInfo->height.value_or(0);
 }
 
-void OH_ArkUI_ImageAnimatorFrameInfo_SetTop(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t top)
+void Keels_ArkUI_ImageAnimatorFrameInfo_SetTop(Keels_ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t top)
 {
     CHECK_NULL_VOID(imageInfo);
     imageInfo->top = top;
 }
 
-int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetTop(ArkUI_ImageAnimatorFrameInfo* imageInfo)
+int32_t Keels_ArkUI_ImageAnimatorFrameInfo_GetTop(Keels_ArkUI_ImageAnimatorFrameInfo* imageInfo)
 {
     CHECK_NULL_RETURN(imageInfo, 0);
     return imageInfo->top.value_or(0);
 }
 
-void OH_ArkUI_ImageAnimatorFrameInfo_SetLeft(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t left)
+void Keels_ArkUI_ImageAnimatorFrameInfo_SetLeft(Keels_ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t left)
 {
     CHECK_NULL_VOID(imageInfo);
     imageInfo->left = left;
 }
 
-int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetLeft(ArkUI_ImageAnimatorFrameInfo* imageInfo)
+int32_t Keels_ArkUI_ImageAnimatorFrameInfo_GetLeft(Keels_ArkUI_ImageAnimatorFrameInfo* imageInfo)
 {
     CHECK_NULL_RETURN(imageInfo, 0);
     return imageInfo->left.value_or(0);
 }
 
-void OH_ArkUI_ImageAnimatorFrameInfo_SetDuration(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t duration)
+void Keels_ArkUI_ImageAnimatorFrameInfo_SetDuration(Keels_ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t duration)
 {
     CHECK_NULL_VOID(imageInfo);
     imageInfo->duration = duration;
 }
 
-int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetDuration(ArkUI_ImageAnimatorFrameInfo* imageInfo)
+int32_t Keels_ArkUI_ImageAnimatorFrameInfo_GetDuration(Keels_ArkUI_ImageAnimatorFrameInfo* imageInfo)
 {
     CHECK_NULL_RETURN(imageInfo, 0);
     return imageInfo->duration.value_or(0);

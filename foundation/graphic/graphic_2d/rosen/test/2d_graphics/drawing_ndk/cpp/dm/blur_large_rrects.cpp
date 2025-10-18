@@ -35,31 +35,31 @@ BlurLargeRrects::BlurLargeRrects()
 
 BlurLargeRrects::~BlurLargeRrects() {}
 
-// 用例名: blurlargerrects 测试 OH_Drawing_CanvasDrawRoundRect
+// 用例名: blurlargerrects 测试 Keels_Drawing_CanvasDrawRoundRect
 // 迁移基于源码 gm\blurroundrect.cpp->dm\blur_large_rrects.cpp
-void BlurLargeRrects::OnTestFunction(OH_Drawing_Canvas* canvas)
+void BlurLargeRrects::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
     DRAWING_LOGI("BlurLargeRrects::OnTestFunction start");
     // 创建一个brush对象
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
+    Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
     // 创建一个滤波器对象
-    OH_Drawing_Filter* filter = OH_Drawing_FilterCreate();
+    Keels_Drawing_Filter* filter = Keels_Drawing_FilterCreate();
     // 创建一个模板滤波器
     float sigma = 20.f;
-    OH_Drawing_MaskFilter* maskFilter = OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType::NORMAL, sigma, true);
+    Keels_Drawing_MaskFilter* maskFilter = Keels_Drawing_MaskFilterCreateBlur(Keels_Drawing_BlurType::KEELS_NORMAL, sigma, true);
     // 为滤波器设置模板
-    OH_Drawing_FilterSetMaskFilter(filter, maskFilter);
+    Keels_Drawing_FilterSetMaskFilter(filter, maskFilter);
     // 设置画笔滤波器
-    OH_Drawing_BrushSetFilter(brush, filter);
+    Keels_Drawing_BrushSetFilter(brush, filter);
     // 创建矩形、圆角矩形
     float left = 5.f;
     float top = -20000.f;
     float right = 240.f;
     float bottom = 25.f;
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(left, top, right, bottom);
     float xRad = 40.f;
     float yRad = 40.f;
-    OH_Drawing_RoundRect* rrect = OH_Drawing_RoundRectCreate(rect, xRad, yRad);
+    Keels_Drawing_RoundRect* rrect = Keels_Drawing_RoundRectCreate(rect, xRad, yRad);
     int maxCount = 4;
     for (int i = 0; i < maxCount; ++i) {
         // 设置画笔颜色
@@ -72,30 +72,30 @@ void BlurLargeRrects::OnTestFunction(OH_Drawing_Canvas* canvas)
         // 0xFF),即一个完全不透明的黄色(红色和绿色).
         int bitwise1 = 1;
         int bitwise2 = 2;
-        OH_Drawing_BrushSetColor(brush, OH_Drawing_ColorSetArgb(0xFF, (i & bitwise1) ? 0xFF : 0x00,
+        Keels_Drawing_BrushSetColor(brush, Keels_Drawing_ColorSetArgb(0xFF, (i & bitwise1) ? 0xFF : 0x00,
                                             (i & bitwise2) ? 0xFF : 0x00, (i < bitwise2) ? 0xFF : 0x00));
         DRAWING_LOGI("BlurLargeRrects::OnTestFunction The number of times i = %{public}d ,The value of i = %{public}u",
             i,
-            OH_Drawing_ColorSetArgb(
+            Keels_Drawing_ColorSetArgb(
                 0xFF, (i & bitwise1) ? 0xFF : 0x00, (i & bitwise2) ? 0xFF : 0x00, (i < bitwise2) ? 0xFF : 0x00));
         // 上画布
-        OH_Drawing_CanvasAttachBrush(canvas, brush);
+        Keels_Drawing_CanvasAttachBrush(canvas, brush);
         // 画一个圆角矩形
-        OH_Drawing_CanvasDrawRoundRect(canvas, rrect);
+        Keels_Drawing_CanvasDrawRoundRect(canvas, rrect);
         // 设置画布旋转角度
         float degrees = 90.f;
         float px = 150.f;
         float py = 150.f;
-        OH_Drawing_CanvasRotate(canvas, degrees, px, py);
+        Keels_Drawing_CanvasRotate(canvas, degrees, px, py);
     }
 
     // 释放内存
-    OH_Drawing_MaskFilterDestroy(maskFilter);
-    OH_Drawing_FilterDestroy(filter);
-    OH_Drawing_CanvasDetachBrush(canvas);
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_RoundRectDestroy(rrect);
-    OH_Drawing_BrushDestroy(brush);
+    Keels_Drawing_MaskFilterDestroy(maskFilter);
+    Keels_Drawing_FilterDestroy(filter);
+    Keels_Drawing_CanvasDetachBrush(canvas);
+    Keels_Drawing_RectDestroy(rect);
+    Keels_Drawing_RoundRectDestroy(rrect);
+    Keels_Drawing_BrushDestroy(brush);
     brush = nullptr;
     DRAWING_LOGI("BlurLargeRrects::OnTestFunction end");
 }
