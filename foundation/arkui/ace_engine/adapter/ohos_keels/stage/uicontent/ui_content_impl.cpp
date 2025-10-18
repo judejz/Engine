@@ -294,13 +294,11 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
     }
 
     // create container
-    // if (info) {
-    //     instanceId_ = window->IsSubWindow() ? window->GetWindowId() : info->instanceId;
-    //     LOGI("acecontainer init instanceId_:%{public}d", instanceId_);
-    //     Ace::Platform::UIContent::AddUIContent(instanceId_, this);
-    // }
-
-    instanceId_ = 1;
+    if (info) {
+        instanceId_ = window->IsSubWindow() ? window->GetWindowId() : info->instanceId;
+        LOGI("acecontainer init instanceId_:%{public}d", instanceId_);
+        Ace::Platform::UIContent::AddUIContent(instanceId_, this);
+    }
 
     AceTraceBegin("CreateAndInitConatienr");
     bool isCJFrontend = CJUtils::IsCJFrontendContext(context.get());
