@@ -33,6 +33,8 @@
 #include "core/common/js_message_dispatcher.h"
 #include "core/common/platform_bridge.h"
 
+void OhosLogPrint(const std::string &msg);
+
 namespace OHOS::Ace::Platform {
 // AceContainerSG is the instance which has its own pipeline and thread models, it can contain multiple pages.
 class AceContainerSG : public Container, public JsMessageDispatcher {
@@ -44,7 +46,9 @@ public:
         std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
         bool useCurrentEventRunner = false, bool isSubContainer = false);
 
-    ~AceContainerSG() override = default;
+    ~AceContainerSG() override {
+        OhosLogPrint("AceContainerSG::~AceContainerSG");
+    }
 
     void Initialize() override;
 
