@@ -133,12 +133,12 @@ void AceContainerSG::Destroy()
     if (pipelineContext_ && taskExecutor_) {
         OhosLogPrint("AceContainerSG::Destroy -3");
         // 1. Destroy Pipeline on UI thread.
-        // RefPtr<PipelineBase> context;
-        // {
-        //     std::lock_guard<std::mutex> lock(pipelineMutex_);
-        //     context.Swap(pipelineContext_);
-        //     LOGI("AceContainerSG::Destroy pipelineContext_ start");
-        // }
+        RefPtr<PipelineBase> context;
+        {
+            std::lock_guard<std::mutex> lock(pipelineMutex_);
+            context.Swap(pipelineContext_);
+            LOGI("AceContainerSG::Destroy pipelineContext_ start");
+        }
         // auto uiTask = [context]() { context->Destroy(); };
         // if (GetSettings().usePlatformAsUIThread) {
         //     uiTask();
@@ -1030,7 +1030,7 @@ void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<vo
     AceEngine::Get().UnRegisterFromWatchDog(instanceId);
     OhosLogPrint("AceContainerSG::DestroyContainer -4");
     auto taskExecutor = container->GetTaskExecutor();
-    OhosLogPrint("AceContainerSG::DestroyContainer -5");
+    OhosLogPrint("AceContainerSG::DestroyContainer -5 taskExecutor=" + std::to_string(taskExecutor!=nullptr));
     if (taskExecutor) {
         taskExecutor->PostSyncTask(
             [] { LOGI("Wait UI thread..."); }, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyContainerWaitUI");

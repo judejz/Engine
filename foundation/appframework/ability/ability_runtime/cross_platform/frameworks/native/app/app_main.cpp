@@ -675,8 +675,8 @@ static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
 
 static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window) {
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceDestroyed");
-    OHOS::Rosen::StopRSRenderThread();
     OHOS::Rosen::DestroyOhosWindow();
+    OHOS::Rosen::StopRSRenderThread();
 }
 
 static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window) {
