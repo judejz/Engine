@@ -215,7 +215,7 @@ void KeelsMountTNRoot(void* tnRootFrameNode)
     Keels::Ace::NG::OhosMountTNRoot(tnRootFrameNode);
 }
 
-bool KeelsIsSelfRenderingReady()
+bool KeelsIsPipelineReady()
 {
     return g_isSelfRenderingReady;
 }

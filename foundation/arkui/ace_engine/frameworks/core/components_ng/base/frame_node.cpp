@@ -535,12 +535,12 @@ void OhosRequestFrame()
 void OhosMountTNRoot(void* tnRootFrameNode)
 {
     if (tnRootFrameNode == nullptr) {
-        // [TODO] log warn
+        TAG_LOGW(AceLogTag::ACE_UIEVENT, "OhosMountTNRoot: TN TML root is null. Make sure it's created");
         return;
     }
-    auto ohosStage = OHOS::Ace::ElementRegister::GetInstance()->GetUINodeById(1);
+    auto ohosStage = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(1);
     if (ohosStage == nullptr) {
-        // [TODO] log error
+        TAG_LOGE(AceLogTag::ACE_UIEVENT, "OhosMountTNRoot: Stage node is null");
         return;
     }
     auto tnRoot = Referenced::Claim(static_cast<UINode*>(reinterpret_cast<FrameNode*>(tnRootFrameNode)));

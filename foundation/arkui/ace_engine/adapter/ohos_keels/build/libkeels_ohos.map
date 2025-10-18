@@ -256,7 +256,7 @@
       KeelsStartRenderPipeline;
       KeelsRequestFrame;
       KeelsMountTNRoot;
-      KeelsIsSelfRenderingReady;
+      KeelsIsPipelineReady;
       KeelsSetDisplayDensity;
     };
   local:
