@@ -100,6 +100,8 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
+void OhosLogPrint(const std::string&);
+
 namespace {
 constexpr uint64_t ONE_MS_IN_NS = 1 * 1000 * 1000;
 constexpr uint64_t ONE_S_IN_NS = 1 * 1000 * 1000 * 1000;
@@ -135,6 +137,10 @@ PipelineContext::PipelineContext(std::shared_ptr<Window> window, RefPtr<TaskExec
     : PipelineBase(window, std::move(taskExecutor), std::move(assetManager), frontend, instanceId)
 {
     window_->OnHide();
+}
+
+PipelineContext::~PipelineContext() {
+    OhosLogPrint("PipelineContext::~PipelineContext");
 }
 
 RefPtr<PipelineContext> PipelineContext::GetCurrentContext()

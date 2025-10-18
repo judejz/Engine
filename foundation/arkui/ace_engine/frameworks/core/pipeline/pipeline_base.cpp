@@ -43,6 +43,8 @@
 #include "core/common/plugin_manager.h"
 #endif
 
+void OhosLogPrint(const std::string&);
+
 namespace OHOS::Ace {
 
 constexpr int32_t DEFAULT_VIEW_SCALE = 1;
@@ -101,6 +103,7 @@ PipelineBase::PipelineBase(std::shared_ptr<Window> window, RefPtr<TaskExecutor> 
 PipelineBase::~PipelineBase()
 {
     std::lock_guard lock(destructMutex_);
+    OhosLogPrint("PipelineBase::~PipelineBase");
     LOG_DESTROY();
 }
 
@@ -890,15 +893,16 @@ void PipelineBase::RemoveJsFormVsyncCallback(int32_t subWindowId)
 
 bool PipelineBase::MaybeRelease()
 {
-    CHECK_NULL_RETURN(taskExecutor_, true);
-    if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
-        LOGI("Destroy Pipeline on UI thread.");
-        return true;
-    } else {
-        std::lock_guard lock(destructMutex_);
-        LOGI("Post Destroy Pipeline Task to UI thread.");
-        return !taskExecutor_->PostTask([this] { delete this; }, TaskExecutor::TaskType::UI, "ArkUIDestroyPipeline");
-    }
+    return true;
+    // CHECK_NULL_RETURN(taskExecutor_, true);
+    // if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
+    //     LOGI("Destroy Pipeline on UI thread.");
+    //     return true;
+    // } else {
+    //     std::lock_guard lock(destructMutex_);
+    //     LOGI("Post Destroy Pipeline Task to UI thread.");
+    //     return !taskExecutor_->PostTask([this] { delete this; }, TaskExecutor::TaskType::UI, "ArkUIDestroyPipeline");
+    // }
 }
 
 void PipelineBase::Destroy()
