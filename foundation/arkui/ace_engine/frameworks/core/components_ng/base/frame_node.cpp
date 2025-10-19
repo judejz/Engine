@@ -81,6 +81,8 @@ namespace OHOS::Ace {
     void OhosSetLocal();
 }
 
+void OhosLogPrint(const std::string&);
+
 namespace {
 constexpr double VISIBLE_RATIO_MIN = 0.0;
 constexpr double VISIBLE_RATIO_MAX = 1.0;
@@ -472,11 +474,14 @@ private:
 RefPtr<FrameNode> ohosRoot;
 
 void OhosCreateFrameNodeTree() {
+    OhosLogPrint("OhosCreateFrameNodeTree -1");
     OHOS::Ace::OhosSetLocal();
     auto tp = AceType::MakeRefPtr<TextPattern>();
     auto ohosRoot = ElementRegister::GetInstance()->GetUINodeById(0);
     auto ohosStage = ElementRegister::GetInstance()->GetUINodeById(1);
 
+    OhosLogPrint("OhosCreateFrameNodeTree -2 ohosRoot="+ std::to_string(ohosRoot!=nullptr)
+                 + ",ohosStage=" + std::to_string(ohosStage!=nullptr));
     auto text = FrameNode::CreateFrameNode("Text", 2, tp, false);
     auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
     textLayout->UpdateContent("Hello world 1455");
@@ -485,6 +490,7 @@ void OhosCreateFrameNodeTree() {
     textPattern->SetTextController(AceType::MakeRefPtr<TextController>());
     textPattern->GetTextController()->SetPattern(WeakPtr(textPattern));
     textPattern->ClearSelectionMenu();
+    OhosLogPrint("OhosCreateFrameNodeTree -3");
 
     auto pipeline = PipelineContext::GetCurrentContextSafely();
     auto draggable = pipeline->GetDraggable<TextTheme>();
@@ -492,8 +498,12 @@ void OhosCreateFrameNodeTree() {
     auto gestureHub = text->GetOrCreateGestureEventHub();
     gestureHub->SetTextDraggable(true);
 
+    OhosLogPrint("OhosCreateFrameNodeTree -4");
+
     text->SetActive(true, true);
     ohosStage->AddChild(text);
+
+    OhosLogPrint("OhosCreateFrameNodeTree -5");
 
     LayoutConstraintF textConstraint;
     textConstraint.maxSize.SetWidth(1260);
@@ -502,14 +512,20 @@ void OhosCreateFrameNodeTree() {
     textConstraint.percentReference.SetHeight(2506);
     textConstraint.parentIdealSize.SetWidth(1260);
     textConstraint.parentIdealSize.SetHeight(2506);
+
+    OhosLogPrint("OhosCreateFrameNodeTree -6");
     text->Measure(textConstraint);
     text->Layout();
     text->MarkNeedRender(true);
+    
+    OhosLogPrint("OhosCreateFrameNodeTree -7");
 
     text->RebuildRenderContextTree();
     ohosStage->RebuildRenderContextTree();
     ohosRoot->RebuildRenderContextTree();
     pipeline->FlushVsync(0,0);
+
+    OhosLogPrint("OhosCreateFrameNodeTree -8");
 }
 
 FrameNode::FrameNode(
