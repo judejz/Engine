@@ -30,7 +30,7 @@
 #include "codec_omx_ext.h"
 #include "hdi_define.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 inline constexpr int TIME_RATIO_S_TO_MS = 1000;
 inline constexpr double US_TO_MS = 1000.0;
 inline constexpr double US_TO_S = 1000000.0;
@@ -442,6 +442,6 @@ private:
     std::list<MsgInfo> deferredQueue_;
     std::map<MsgType, std::queue<std::pair<MsgId, ParamSP>>> syncMsgToReply_;
 }; // class ImageCodec
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin
 
 #endif // IMAGE_CODEC_H

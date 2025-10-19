@@ -22,7 +22,7 @@
 #include "base/log/log.h"
 #include "base/utils/singleton.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 class FetchManagerImpl final : public FetchManager, public Singleton<FetchManagerImpl> {
@@ -51,4 +51,4 @@ FetchManager& FetchManager::GetInstance()
     return Singleton<FetchManagerImpl>::GetInstance();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

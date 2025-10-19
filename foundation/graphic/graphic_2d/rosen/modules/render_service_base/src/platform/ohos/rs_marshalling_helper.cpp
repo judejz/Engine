@@ -67,7 +67,7 @@
 #include "benchmarks/rs_recording_thread.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 namespace {
@@ -2167,4 +2167,4 @@ bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, std::shared_ptr<RSRender
     return RSRenderPropertyBase::Unmarshalling(parcel, val);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

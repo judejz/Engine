@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_VIDEO_VIDEO_UTILS_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_VIDEO_VIDEO_UTILS_H
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class SeekMode {
     /* sync to keyframes before the time point. */
@@ -46,6 +46,6 @@ enum class PlaybackSpeed {
     SPEED_FORWARD_2_00_X,
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_VIDEO_VIDEO_UTILS_H

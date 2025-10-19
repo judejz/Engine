@@ -31,7 +31,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/syntax/lazy_for_each_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 LazyLayoutWrapperBuilder::LazyLayoutWrapperBuilder(
     const RefPtr<LazyForEachBuilder>& builder, const WeakPtr<LazyForEachNode>& host)
@@ -197,4 +197,4 @@ std::optional<std::string> LazyLayoutWrapperBuilder::GetKeyByIndexFromPreNodes(i
     return std::nullopt;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

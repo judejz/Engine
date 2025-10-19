@@ -14,7 +14,7 @@
  */
 #include "core/components_ng/image_provider/adapter/image_decoder.h"
 #include "core/components_ng/render/adapter/pixelmap_image.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 ImageDecoder::ImageDecoder(const RefPtr<ImageObject>& objW, const SizeF& targetSize, bool forceResize) {}
 
 #ifndef USE_ROSEN_DRAWING
@@ -34,4 +34,4 @@ RefPtr<CanvasImage> ImageDecoder::MakePixmapImage(AIImageQuality imageQuality, b
     return MakeRefPtr<PixelMapImage>(nullptr);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

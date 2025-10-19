@@ -22,7 +22,7 @@
 
 #include "base/image/image_source.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ImageSourceIOS : public ImageSource {
     DECLARE_ACE_TYPE(ImageSourceIOS, ImageSource)
 public:
@@ -41,5 +41,5 @@ public:
 private:
     std::unique_ptr<Media::ImageSource> imageSource_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_IOS_OSAL_IMAGE_SOURCE_IOS_H

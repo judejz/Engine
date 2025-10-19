@@ -26,7 +26,7 @@
 #include "modifier/rs_modifier_type.h"
 #include "property/rs_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSPropertyTrace {
 public:
@@ -66,6 +66,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_COMMON_RS_PROPERTY_TRACE_H

@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr size_t DEFAULT_CHILD_COUNT = 4;
 constexpr float GRID_WIDTH = 480.0f;
@@ -258,4 +258,4 @@ HWTEST_F(DragAnimationHelperTestNg, CalcBadgeTextPosition001, TestSize.Level1)
     auto content = textLayoutProperty->GetContentValue("");
     EXPECT_STREQ(content.c_str(), std::to_string(overlayManager->GetGatherNodeChildrenInfo().size() + 1).c_str());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

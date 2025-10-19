@@ -21,9 +21,9 @@
 
 #include "hilog/log.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace {
-constexpr ::OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, 0xD001403, "GlfwRC" };
+constexpr ::Keels::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, 0xD001403, "GlfwRC" };
 }
 
 std::shared_ptr<GlfwRenderContext> GlfwRenderContext::GetGlobal()
@@ -41,20 +41,20 @@ std::shared_ptr<GlfwRenderContext> GlfwRenderContext::GetGlobal()
 
 int GlfwRenderContext::Init()
 {
-    ::OHOS::HiviewDFX::HiLog::Info(LABEL, "Init");
+    ::Keels::HiviewDFX::HiLog::Info(LABEL, "Init");
     external_ = false;
     int flag = glfwInit();
-    ::OHOS::HiviewDFX::HiLog::Info(LABEL, "Init end");
+    ::Keels::HiviewDFX::HiLog::Info(LABEL, "Init end");
     return flag;
 }
 
 void GlfwRenderContext::InitFrom(void* glfwWindow)
 {
     if (glfwWindow == nullptr) {
-        ::OHOS::HiviewDFX::HiLog::Error(LABEL, "InitFrom glfwWindow is nullptr");
+        ::Keels::HiviewDFX::HiLog::Error(LABEL, "InitFrom glfwWindow is nullptr");
         return;
     }
-    ::OHOS::HiviewDFX::HiLog::Info(LABEL, "InitFrom glfwWindow");
+    ::Keels::HiviewDFX::HiLog::Info(LABEL, "InitFrom glfwWindow");
 
     external_ = true;
 
@@ -73,7 +73,7 @@ void GlfwRenderContext::InitFrom(void* glfwWindow)
     glfwSetWindowUserPointer(window_, this);
 
     glfwGetWindowSize(window_, &width_, &height_);
-    ::OHOS::HiviewDFX::HiLog::Info(LABEL, "glfwSetWindowSizeCallback %{public}d %{public}d", width_, height_);
+    ::Keels::HiviewDFX::HiLog::Info(LABEL, "glfwSetWindowSizeCallback %{public}d %{public}d", width_, height_);
     glfwSetWindowSizeCallback(window_, GlfwRenderContext::OnSizeChanged);
 }
 
@@ -88,7 +88,7 @@ void GlfwRenderContext::Terminate()
 
 int GlfwRenderContext::CreateGlfwWindow(int32_t width, int32_t height, bool visible)
 {
-    ::OHOS::HiviewDFX::HiLog::Info(LABEL, "CreateGlfwWindow");
+    ::Keels::HiviewDFX::HiLog::Info(LABEL, "CreateGlfwWindow");
     if (external_) {
         return 0;
     }
@@ -100,9 +100,9 @@ int GlfwRenderContext::CreateGlfwWindow(int32_t width, int32_t height, bool visi
     auto flag = visible ? GLFW_TRUE : GLFW_FALSE;
     glfwWindowHint(GLFW_DECORATED, flag);
     glfwWindowHint(GLFW_VISIBLE, flag);
-    ::OHOS::HiviewDFX::HiLog::Info(LABEL, "CreateGlfwWindow::glfwWindowHint end");
+    ::Keels::HiviewDFX::HiLog::Info(LABEL, "CreateGlfwWindow::glfwWindowHint end");
     window_ = glfwCreateWindow(width, height, "glfw window", nullptr, nullptr);
-    ::OHOS::HiviewDFX::HiLog::Info(LABEL, "CreateGlfwWindow::glfwCreateWindow end");
+    ::Keels::HiviewDFX::HiLog::Info(LABEL, "CreateGlfwWindow::glfwCreateWindow end");
     if (window_ == nullptr) {
         return 1;
     }
@@ -111,7 +111,7 @@ int GlfwRenderContext::CreateGlfwWindow(int32_t width, int32_t height, bool visi
 
     width_ = width;
     height_ = height;
-    ::OHOS::HiviewDFX::HiLog::Info(LABEL, "glfwSetWindowSizeCallback %{public}d %{public}d", width, height);
+    ::Keels::HiviewDFX::HiLog::Info(LABEL, "glfwSetWindowSizeCallback %{public}d %{public}d", width, height);
     glfwSetWindowSizeCallback(window_, GlfwRenderContext::OnSizeChanged);
     return 0;
 }
@@ -243,13 +243,13 @@ void GlfwRenderContext::OnChar(GLFWwindow* window, unsigned int codepoint)
 
 void GlfwRenderContext::OnSizeChanged(GLFWwindow* window, int32_t width, int32_t height)
 {
-    ::OHOS::HiviewDFX::HiLog::Info(LABEL, "OnSizeChanged %{public}d %{public}d", width, height);
+    ::Keels::HiviewDFX::HiLog::Info(LABEL, "OnSizeChanged %{public}d %{public}d", width, height);
 
     const auto& that = reinterpret_cast<GlfwRenderContext*>(glfwGetWindowUserPointer(window));
     if (that->width_ != width || that->height_ != height) {
         glfwSetWindowSize(window, that->width_, that->height_);
     }
     that->onSizeChanged_(that->width_, that->height_);
-    ::OHOS::HiviewDFX::HiLog::Info(LABEL, "OnSizeChanged done %{public}d %{public}d", width, height);
+    ::Keels::HiviewDFX::HiLog::Info(LABEL, "OnSizeChanged done %{public}d %{public}d", width, height);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

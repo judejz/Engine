@@ -29,7 +29,7 @@
 #include "core/components_ng/pattern/linear_layout/linear_layout_property.h"
 #include "core/components_ng/pattern/overlay/keyboard_base_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT KeyboardView {
 public:
     static RefPtr<FrameNode> CreateKeyboard(int32_t targetId, std::function<void()> builder)
@@ -69,6 +69,6 @@ public:
         return wrapperNode;
     };
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_KEYBOARD_VIEW_H

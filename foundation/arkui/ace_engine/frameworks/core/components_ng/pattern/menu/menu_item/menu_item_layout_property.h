@@ -29,7 +29,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct MenuItemLabelFontStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(LabelFontSize, Dimension);
     ACE_DEFINE_PROPERTY_GROUP_ITEM(LabelFontColor, Color);
@@ -189,6 +189,6 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(MenuItemLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MENU_MENU_ITEM_LAYOUT_PROPERTY_H

@@ -301,19 +301,19 @@ int32_t OH_NativeXComponent_RegisterUIInputEventCallback(OH_NativeXComponent* co
     ArkUI_UIInputEvent_Type type)
 {
     if ((component == nullptr) || (callback == nullptr)) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
     if (type == ArkUI_UIInputEvent_Type::ARKUI_UIINPUTEVENT_TYPE_AXIS) {
         return component->RegisterUIAxisEventCallback(callback);
     }
-    return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+    return Keels::Ace::ERROR_CODE_PARAM_INVALID;
 }
 
 int32_t OH_NativeXComponent_RegisterOnTouchInterceptCallback(
     OH_NativeXComponent* component, HitTestMode (*callback)(OH_NativeXComponent* component, ArkUI_UIInputEvent* event))
 {
     if ((component == nullptr) || (callback == nullptr)) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
     return component->RegisterOnTouchInterceptCallback(callback);
 }
@@ -335,7 +335,7 @@ OH_NativeXComponent* OH_NativeXComponent_GetNativeXComponent(ArkUI_NodeHandle no
     if (node == nullptr || node->type != ARKUI_NODE_XCOMPONENT) {
         return nullptr;
     }
-    auto nodeModifiers = OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers();
+    auto nodeModifiers = Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers();
     return reinterpret_cast<OH_NativeXComponent*>(
         nodeModifiers->getXComponentModifier()->getNativeXComponent(node->uiNodeHandle));
 }

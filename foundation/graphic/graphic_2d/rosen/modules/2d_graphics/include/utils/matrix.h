@@ -24,7 +24,7 @@
 #include "utils/matrix44.h"
 #include "utils/scalar.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 enum class ScaleToFit {
@@ -283,5 +283,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

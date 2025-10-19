@@ -33,10 +33,10 @@
 #define LOG_TAG "ImageSourceWebpTest"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImageSourceUtil;
+using namespace Keels::Media;
+using namespace Keels::ImageSourceUtil;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static constexpr uint32_t DEFAULT_DELAY_UTIME = 10000; // 10 ms.
 static const std::string IMAGE_INPUT_WEBP_PATH = "/data/local/tmp/image/test_large.webp";
@@ -690,4 +690,4 @@ HWTEST_F(ImageSourceWebpTest, WebpGetEncodedFormat001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageSourceWebpTest: WebpGetEncodedFormat001 imageinfo2: " << imageinfo2.encodedFormat;
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

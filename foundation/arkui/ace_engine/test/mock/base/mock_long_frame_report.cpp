@@ -15,11 +15,11 @@
 
 #include "base/longframe/long_frame_report.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void ILongFrame::ReportStartEvent()
 {
     reporter = nullptr;
 }
 
 void ILongFrame::ReportEndEvent() {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

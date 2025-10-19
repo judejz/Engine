@@ -15,7 +15,7 @@
 
 #include "scroll_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {} // namespace
 
 class ScrollEventTestNg : public ScrollTestNg {
@@ -780,4 +780,4 @@ HWTEST_F(ScrollEventTestNg, OnScrollCallback005, TestSize.Level1)
     OnScrollCallback(-ITEM_HEIGHT, SCROLL_FROM_ANIMATION_SPRING);
     EXPECT_TRUE(IsEqualCurrentPosition(-ITEM_HEIGHT));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

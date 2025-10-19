@@ -33,7 +33,7 @@ namespace {
 constexpr int PARAM_DOUBLE = 2;
 constexpr int TRACE_LEVEL_TWO = 2;
 } // namespace
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 // ============================================================================
 // Bounds geometry
 void RSBoundsGeometryDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
@@ -1117,4 +1117,4 @@ void RSBlendFastRestoreDrawable::Draw(const RSRenderContent& content, RSPaintFil
     // SAVE_ALL slot will do all necessary restore
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

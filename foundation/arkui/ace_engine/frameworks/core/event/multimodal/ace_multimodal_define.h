@@ -19,7 +19,7 @@
 #include <cstdint>
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum ModuleMask {
     VOICE_MASK = 0x0,
@@ -61,6 +61,6 @@ enum class MultimodalGeneralEvent : uint32_t {
     NO_INTENT
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_MULTIMODAL_ACE_MULTIMODAL_DEFINE_H

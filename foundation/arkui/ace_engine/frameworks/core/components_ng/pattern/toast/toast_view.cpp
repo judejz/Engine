@@ -29,7 +29,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float MAX_TOAST_SCALE = 2.0f;
 RefPtr<FrameNode> ToastView::CreateToastNode(const ToastInfo& toastInfo)
 {
@@ -146,4 +146,4 @@ void ToastView::UpdateToastContext(const RefPtr<FrameNode>& toastNode)
         toastContext->UpdateBackgroundColor(toastBackgroundColor);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

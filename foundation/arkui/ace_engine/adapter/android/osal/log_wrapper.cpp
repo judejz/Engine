@@ -26,7 +26,7 @@
 #include "core/common/container.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr int LOG_LEVEL[] = { ANDROID_LOG_DEBUG, ANDROID_LOG_INFO, ANDROID_LOG_WARN, ANDROID_LOG_ERROR,
@@ -103,4 +103,4 @@ bool LogBacktrace(size_t maxFrameNums)
     return true;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -18,7 +18,7 @@
 #include "texgine_exception.h"
 #include "texgine/utils/exlog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 VariantFontStyleSet::VariantFontStyleSet(const std::shared_ptr<TexgineFontStyleSet>& tfss) noexcept(true) : tfss_(tfss)
@@ -116,4 +116,4 @@ void VariantFontStyleSet::CheckPointer(bool nullable) const noexcept(false)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

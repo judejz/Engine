@@ -20,7 +20,7 @@
 #include "base/log/log.h"
 #include "base/utils/string_utils.h"
 
-namespace OHOS::Ace::StringExpression {
+namespace Keels::Ace::StringExpression {
 void InitMapping(std::map<std::string, int>& mapping)
 {
     mapping["+"] = 0;
@@ -303,4 +303,4 @@ double CalculateExp(const std::string& expression, const std::function<double(co
     }
     return 0.0;
 }
-} // namespace OHOS::Ace::StringExpression
+} // namespace Keels::Ace::StringExpression

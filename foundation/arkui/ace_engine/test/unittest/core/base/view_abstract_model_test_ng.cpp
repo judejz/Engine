@@ -35,7 +35,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 ViewAbstractModelNG viewAbstractModelNG;
 RefPtr<MockTaskExecutor> MOCK_TASK_EXECUTOR;
@@ -993,4 +993,4 @@ HWTEST_F(ViewAbstractModelTestNg, ViewAbstractModelTestNg018, TestSize.Level1)
     focusHub->ProcessOnKeyEventInternal(event);
     EXPECT_NE(mainNode, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

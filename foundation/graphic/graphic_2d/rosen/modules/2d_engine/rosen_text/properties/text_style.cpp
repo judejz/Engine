@@ -37,7 +37,7 @@ std::string FontFeatures::GetFeatureSettings() const
     return features.GetFeatureSettings();
 }
 
-TextShadow::TextShadow(OHOS::Rosen::Drawing::Color color, OHOS::Rosen::Drawing::Point offset, double blurRadius)
+TextShadow::TextShadow(Keels::Rosen::Drawing::Color color, Keels::Rosen::Drawing::Point offset, double blurRadius)
     : color_(color), offset_(offset), blurRadius_(blurRadius)
 {}
 

@@ -22,7 +22,7 @@
 #include "utils/scalar.h"
 #include "text/hm_symbol.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 struct ImageHandle {
@@ -130,5 +130,5 @@ struct PenHandle {
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

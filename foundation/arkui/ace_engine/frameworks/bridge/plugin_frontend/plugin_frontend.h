@@ -26,7 +26,7 @@
 #include "core/common/frontend.h"
 #include "core/common/js_message_dispatcher.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 // PluginFrontend is the unique entrance from ACE backend to frontend.
 // The relationship between AceActivity, AceContainer and PluginFrontend is 1:1:1.
 // So PluginFrontend would be responsible for below things:
@@ -193,5 +193,5 @@ public:
     void HandleSyncEvent(const EventMarker& eventMarker, const std::string& componentId, const int32_t nodeId,
         const bool isDestroy) override;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_PLUGIN_FRONTEND_PLUGIN_FRONTEND_H

@@ -16,12 +16,12 @@
 #define RAW_DECODER_H
 #include "plugin_class_base.h"
 #include "abs_image_decoder.h"
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 
 class RawStream;
-class RawDecoder : public AbsImageDecoder, public OHOS::MultimediaPlugin::PluginClassBase {
+class RawDecoder : public AbsImageDecoder, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     RawDecoder();
     ~RawDecoder() override;
@@ -75,5 +75,5 @@ private:
     std::unique_ptr<AbsImageDecoder> jpegDecoder_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // RAW_DECODER_H

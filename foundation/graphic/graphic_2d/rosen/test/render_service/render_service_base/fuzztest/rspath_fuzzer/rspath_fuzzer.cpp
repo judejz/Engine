@@ -28,7 +28,7 @@
 #include "draw/path.h"
 #include "render/rs_path.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace Drawing;
 
@@ -128,14 +128,14 @@ bool DoSetDrawingPath(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoOtherFunc(data, size);      // CreateRSPath
-    OHOS::Rosen::DoCreateRSPath(data, size);   // CreateRSPath
-    OHOS::Rosen::DoGetPosTan(data, size);      // GetPosTan
-    OHOS::Rosen::DoSetDrawingPath(data, size); // SetDrawingPath
+    Keels::Rosen::DoOtherFunc(data, size);      // CreateRSPath
+    Keels::Rosen::DoCreateRSPath(data, size);   // CreateRSPath
+    Keels::Rosen::DoGetPosTan(data, size);      // GetPosTan
+    Keels::Rosen::DoSetDrawingPath(data, size); // SetDrawingPath
     return 0;
 }

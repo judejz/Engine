@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/indexer/indexer_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -696,7 +696,7 @@ HWTEST_F(TextFieldPatternTest, TextPattern028, TestSize.Level1)
      */
     CreateTextField();
     MouseInfo info;
-    info.SetAction(OHOS::Ace::MouseAction::RELEASE);
+    info.SetAction(Keels::Ace::MouseAction::RELEASE);
     auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
     ASSERT_NE(textFieldNode, nullptr);
@@ -718,7 +718,7 @@ HWTEST_F(TextFieldPatternTest, TextPattern029, TestSize.Level1)
      */
     CreateTextField();
     MouseInfo info;
-    info.SetAction(OHOS::Ace::MouseAction::RELEASE);
+    info.SetAction(Keels::Ace::MouseAction::RELEASE);
     auto textFieldNode = FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG,
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextFieldPattern>(); });
     ASSERT_NE(textFieldNode, nullptr);
@@ -2164,4 +2164,4 @@ HWTEST_F(TextFieldPatternTest, TextPattern093, TestSize.Level0)
     pattern->GetFocusHub()->currentFocus_ = false;
     pattern->TwinklingByFocus();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

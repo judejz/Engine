@@ -23,7 +23,7 @@
 #include "core/components_v2/inspector/utils.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float PROGRSS_MAX_VALUE = 100.f;
 
 void ProgressPaintProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
@@ -145,4 +145,4 @@ std::string ProgressPaintProperty::ToJsonGradientColor() const
     }
     return jsonArray->ToString();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

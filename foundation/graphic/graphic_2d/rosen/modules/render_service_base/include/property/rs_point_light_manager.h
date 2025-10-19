@@ -21,7 +21,7 @@
 #include "property/rs_properties_def.h"
 #include "screen_manager/screen_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSPointLightManager {
 public:
@@ -63,6 +63,6 @@ private:
     ScreenRotation screenRotation_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_PROPERTY_RS_GLOBAL_LIGHT_MANAGER_H

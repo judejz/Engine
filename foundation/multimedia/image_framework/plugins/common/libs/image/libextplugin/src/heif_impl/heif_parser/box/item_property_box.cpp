@@ -21,7 +21,7 @@ namespace {
 const uint8_t LARGE_PROPERTY_INDEX_FLAG = 1;
 }
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 heif_error HeifIprpBox::ParseContent(HeifStreamReader& reader)
 {
@@ -190,4 +190,4 @@ void HeifIpmaBox::MergeImpaBoxes(const HeifIpmaBox& b)
     entries_.insert(entries_.end(), b.entries_.begin(), b.entries_.end());
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

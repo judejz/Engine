@@ -17,7 +17,7 @@
 
 #include "transaction/rs_render_service_client.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 const GpuApiType RSSystemProperties::systemGpuApiType_ = GpuApiType::OPENGL;
 
@@ -367,4 +367,4 @@ uint32_t RSSystemProperties::GetUnMarshParallelSize()
     return UINT32_MAX;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

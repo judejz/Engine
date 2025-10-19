@@ -23,7 +23,7 @@
 #include "typography_types.h"
 #include "modules/skparagraph/include/TextStyle.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct TypographyStyle {
     const static inline std::u16string ELLIPSIS = u"\u2026";
@@ -100,5 +100,5 @@ struct TypographyStyle {
     bool hintingIsOn = false;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // ROSEN_TEXT_EXPORT_ROSEN_TEXT_TYPOGRAPHY_STYLE_H

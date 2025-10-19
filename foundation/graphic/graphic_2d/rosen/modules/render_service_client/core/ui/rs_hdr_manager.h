@@ -21,7 +21,7 @@
 
 #include "ui/rs_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 using HDRFunc = std::function<void(bool, NodeId)>;
@@ -45,6 +45,6 @@ private:
     NodeId nodeId_ = INVALID_NODEID;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_HDR_MANAGER_H

@@ -19,11 +19,11 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/canvas/rendering_context_2d_model.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class CanvasTaskPool;
 }
-namespace OHOS::Ace::Framework {
-class CanvasRenderingContext2DModelImpl : public OHOS::Ace::CanvasRenderingContext2DModel {
+namespace Keels::Ace::Framework {
+class CanvasRenderingContext2DModelImpl : public Keels::Ace::CanvasRenderingContext2DModel {
     DECLARE_ACE_TYPE(CanvasRenderingContext2DModelImpl, CanvasRenderingContext2DModel)
 
 public:
@@ -111,5 +111,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(CanvasRenderingContext2DModelImpl);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_CANVAS_CANVAS_RENDERING_CONTEXT_2D_MODEL_IMPL_H

@@ -27,7 +27,7 @@
 #include <hilog_common.h>
 #include <log_utils.h>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using LogPersisterBuffer = struct {
     char content[MAX_PERSISTER_BUFFER_SIZE];
@@ -80,5 +80,5 @@ private:
 #endif
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif /* HILOG_COMPRESS_H */

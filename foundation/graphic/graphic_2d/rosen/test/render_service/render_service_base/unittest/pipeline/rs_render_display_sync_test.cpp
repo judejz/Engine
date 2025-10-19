@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderDisplaySyncTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -150,7 +150,7 @@ HWTEST_F(RSRenderDisplaySyncTest, CalcSkipRateCount, TestSize.Level1)
 HWTEST_F(RSRenderDisplaySyncTest, GetNearestFrameRate, TestSize.Level1)
 {
     NodeId id = 1;
-    OHOS::Rosen::RSRenderDisplaySync sync(id);
+    Keels::Rosen::RSRenderDisplaySync sync(id);
     int32_t result = sync.GetNearestFrameRate(30, {});
     EXPECT_EQ(result, 0);
 
@@ -177,4 +177,4 @@ HWTEST_F(RSRenderDisplaySyncTest, GetNearestFrameRate, TestSize.Level1)
     result = sync.GetNearestFrameRate(70, { 60, 80 });
     EXPECT_EQ(result, 80);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

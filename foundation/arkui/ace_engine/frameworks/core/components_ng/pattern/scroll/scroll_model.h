@@ -23,7 +23,7 @@
 #include "core/components/scroll_bar/scroll_proxy.h"
 #include "core/components_ng/pattern/scroll/scroll_event_hub.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ScrollBarTheme;
 class ScrollControllerBase;
@@ -70,5 +70,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCROLL_SCROLL_MODEL_H

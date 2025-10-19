@@ -16,7 +16,7 @@
 #include "adapter/preview/osal/stage_card_parser.h"
 #include "base/log/log_wrapper.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 StageCardParser::StageCardParser() : manifestWindow_(Referenced::MakeRefPtr<Framework::ManifestWindow>()) {}
 
@@ -127,4 +127,4 @@ WindowConfig& StageCardParser::GetWindowConfig() const
     return manifestWindow_->GetWindowConfig();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

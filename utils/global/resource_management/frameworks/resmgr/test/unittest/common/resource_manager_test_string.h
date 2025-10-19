@@ -16,7 +16,7 @@
 #ifndef RESOURCE_MANAGER_RESOURCE_MANANGER_TEST_MEDIA_H
 #define RESOURCE_MANAGER_RESOURCE_MANANGER_TEST_MEDIA_H
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 int ResourceManagerGetStringByIdTest001(void);
@@ -86,5 +86,5 @@ int ResourceManagerGetStringByNameForMccMncTest019(void);
 int ResourceManagerGetStringByNameForMccMncTest020(void);
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

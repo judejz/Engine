@@ -26,7 +26,7 @@ typedef void* EGLSurface;
 typedef void* EGLContext;
 typedef void* EGLDisplay;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class RSB_EXPORT RSSharedContext final : public std::enable_shared_from_this<RSSharedContext> {
 public:
@@ -45,5 +45,5 @@ private:
     EGLContext context_ = nullptr;
     EGLSurface surface_ = nullptr;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // RENDER_SERVICE_BASE_CORE_COMMON_RS_SHARED_CONTEXT_H

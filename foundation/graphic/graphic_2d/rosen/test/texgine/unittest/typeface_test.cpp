@@ -29,7 +29,7 @@ using namespace testing::ext;
 
 struct hb_blob_t {};
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 struct Mockvars {
@@ -208,4 +208,4 @@ HWTEST_F(TypefaceTest, Has9, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

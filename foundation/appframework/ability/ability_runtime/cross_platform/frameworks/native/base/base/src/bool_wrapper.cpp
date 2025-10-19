@@ -15,7 +15,7 @@
 
 #include "bool_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Boolean, Object, IBoolean);
 ErrCode Boolean::GetValue(bool& value) /* [out] */
@@ -61,4 +61,4 @@ sptr<IBoolean> Boolean::Parse(const std::string& str) /* [in] */
     return object;
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels

@@ -25,7 +25,7 @@
 #include "core/components_ng/render/line_painter.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT LinePaintMethod : public ShapePaintMethod {
     DECLARE_ACE_TYPE(LinePaintMethod, ShapePaintMethod)
 public:
@@ -63,6 +63,6 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(LinePaintMethod);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LINE_PAINT_METHOD_H

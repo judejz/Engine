@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void AnimatorModelNG::Create(const std::string& animatorId) {}
 
 RefPtr<AnimatorInfo> AnimatorModelNG::GetAnimatorInfo(const std::string& animatorId)
@@ -34,9 +34,9 @@ RefPtr<AnimatorInfo> AnimatorModelNG::GetAnimatorInfo(const std::string& animato
     animatorInfo->SetAnimator(animator);
     return animatorInfo;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class AnimatorTestNg : public testing::Test {};
 
 /**
@@ -67,4 +67,4 @@ HWTEST_F(AnimatorTestNg, Test001, TestSize.Level1)
 
     EXPECT_TRUE(true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

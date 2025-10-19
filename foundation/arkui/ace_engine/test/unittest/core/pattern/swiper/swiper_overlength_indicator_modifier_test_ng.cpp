@@ -16,7 +16,7 @@
 #include "swiper_test_ng.h"
 #include "core/components_ng/pattern/swiper/swiper_paint_method.h"
 #include "core/components_ng/pattern/swiper_indicator/dot_indicator/overlength_dot_indicator_paint_method.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SwiperOverLengthIndicatorModifierTestNg : public SwiperTestNg {
 public:
@@ -325,4 +325,4 @@ HWTEST_F(SwiperOverLengthIndicatorModifierTestNg, OverlengthDotIndicatorModifier
     EXPECT_EQ(dotIndicatorModifier.targetSelectedIndex_, 8);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

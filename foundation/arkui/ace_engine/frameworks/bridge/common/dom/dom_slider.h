@@ -22,7 +22,7 @@
 #include "core/components/watch_slider/watch_slider_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMSlider final : public DOMNode {
     DECLARE_ACE_TYPE(DOMSlider, DOMNode);
@@ -73,6 +73,6 @@ private:
     bool showTips_ = false;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_SLIDER_H

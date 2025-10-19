@@ -17,11 +17,11 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void RSSurfaceFrameOhos::SetRenderContext(RenderContext* context)
 {
     renderContext_ = context;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

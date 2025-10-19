@@ -25,7 +25,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 const int MICROSECONDS_IN_ONE_SECOND = 1000000;
@@ -404,6 +404,6 @@ BENCHMARK_F(BenchmarkTimerTest, testTimer013)(benchmark::State& state)
     BENCHMARK_LOGD("TimerTest testTimer013 end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

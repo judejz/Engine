@@ -41,7 +41,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 constexpr static int32_t PLATFORM_VERSION_TEN = 10;
 constexpr Dimension WINDOW_WIDTH = 520.0_vp;
@@ -634,4 +634,4 @@ void NavigationLayoutAlgorithm::SetNavigationHeight(LayoutWrapper* layoutWrapper
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

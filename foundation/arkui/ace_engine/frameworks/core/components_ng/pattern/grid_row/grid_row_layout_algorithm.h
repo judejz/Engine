@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/grid_col/grid_col_layout_property.h"
 #include "core/components_ng/property/measure_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct NewLineOffset {
     int32_t newLineCount = 0;
     int32_t offset = 0;
@@ -69,6 +69,6 @@ private:
     std::list<ChildrenRow> gridColChildrenRows_ {};
     ChildrenRow gridColChildrenOfOneRow_ {};
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_ROW_LAYOUT_ALGORITHM_H

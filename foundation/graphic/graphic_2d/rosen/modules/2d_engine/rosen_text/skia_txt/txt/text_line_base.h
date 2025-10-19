@@ -22,7 +22,7 @@
 #include "run.h"
 #include "utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 class TextLineBase {
@@ -39,6 +39,6 @@ public:
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_TEXT_LINE_BASE_H

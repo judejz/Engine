@@ -25,12 +25,12 @@ namespace txt {
 class Paragraph;
 }
 #else
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class Typography;
 }
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class RenderText;
 
@@ -95,6 +95,6 @@ protected:
     int32_t offsetX_ = 0;
     int32_t offsetY_ = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_WINDOW_ACE_DRAG_WINDOW_H

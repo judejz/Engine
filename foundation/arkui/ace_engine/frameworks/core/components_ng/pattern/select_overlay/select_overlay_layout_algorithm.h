@@ -23,7 +23,7 @@
 #include "core/components_ng/layout/box_layout_algorithm.h"
 #include "core/components_ng/pattern/select_overlay/select_overlay_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct AvoidStrategyMember {
     float menuHeight = 0.f;
@@ -120,5 +120,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SELECT_OVERLAY_LAYOUT_ALGORITHM_H

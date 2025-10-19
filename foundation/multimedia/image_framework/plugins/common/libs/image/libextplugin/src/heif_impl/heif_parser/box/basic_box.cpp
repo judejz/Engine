@@ -15,7 +15,7 @@
 
 #include "box/basic_box.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 heif_error HeifFtypBox::ParseContent(HeifStreamReader& reader)
 {
@@ -78,4 +78,4 @@ heif_error HeifHdlrBox::Write(HeifStreamWriter& writer) const
     return heif_error_ok;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

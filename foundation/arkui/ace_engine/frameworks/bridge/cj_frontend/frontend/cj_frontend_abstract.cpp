@@ -30,10 +30,10 @@
 #include "core/common/font_manager.h"
 #include "third_party/bounds_checking_function/include/securec.h"
 
-using namespace OHOS::Ace::NG;
-using namespace OHOS::Ace;
+using namespace Keels::Ace::NG;
+using namespace Keels::Ace;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 std::string FA_DEFAULT_APP_LIB_PATH = "/data/storage/el1/bundle/libs/arm64/libohos_app_cangjie_default.so";
 constexpr int32_t TOAST_TIME_MAX = 10000;    // ms
@@ -77,7 +77,7 @@ CJFrontendAbstract::~CJFrontendAbstract()
     LOGD("CJFrontendAbstract destroyed.");
 }
 
-bool CJFrontendAbstract::Initialize(FrontendType type, const RefPtr<OHOS::Ace::TaskExecutor>& taskExecutor)
+bool CJFrontendAbstract::Initialize(FrontendType type, const RefPtr<Keels::Ace::TaskExecutor>& taskExecutor)
 {
     if (type != FrontendType::DECLARATIVE_CJ) {
         LOGE("CJFrontendAbstract Initialize failed, FrontendType only accept DECLARATIVE_CJ");
@@ -522,4 +522,4 @@ void CJFrontendAbstract::ReplacePageWithCallback(const std::string& url, const s
     pageRouterManager_->ReplacePageWithCallback({ url, mode, "", callback }, params);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

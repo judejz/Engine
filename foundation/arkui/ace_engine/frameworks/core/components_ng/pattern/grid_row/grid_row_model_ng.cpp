@@ -22,7 +22,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<GridRowModel> GridRowModel::instance_;
 std::mutex GridRowModel::mutex_;
@@ -46,9 +46,9 @@ GridRowModel* GridRowModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void GridRowModelNG::Create()
 {
     auto col = Referenced::MakeRefPtr<V2::GridContainerSize>();
@@ -135,4 +135,4 @@ void GridRowModelNG::SetOnBreakPointChange(
     CHECK_NULL_VOID(eventHub);
     eventHub->SetOnBreakpointChange(std::move(onBreakPointChange));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

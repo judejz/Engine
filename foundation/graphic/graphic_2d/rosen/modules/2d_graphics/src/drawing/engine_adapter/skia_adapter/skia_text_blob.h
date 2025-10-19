@@ -24,7 +24,7 @@
 #include "impl_interface/text_blob_impl.h"
 #include "text/text_blob.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API SkiaTextBlob : public TextBlobImpl {
@@ -65,5 +65,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

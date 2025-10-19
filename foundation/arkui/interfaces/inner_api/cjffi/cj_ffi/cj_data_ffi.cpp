@@ -15,7 +15,7 @@
 
 #include "cj_data_ffi.h"
 
-using namespace OHOS::FFI;
+using namespace Keels::FFI;
 
 extern "C" {
 void FfiOHOSFFIFFIDataRelease(int64_t id)

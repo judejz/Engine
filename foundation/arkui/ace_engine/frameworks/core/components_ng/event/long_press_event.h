@@ -23,7 +23,7 @@
 #include "core/components_ng/event/gesture_event_actuator.h"
 #include "core/components_ng/gestures/recognizers/long_press_recognizer.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class GestureEventHub;
 
@@ -106,6 +106,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(LongPressEventActuator);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_LONG_PRESS_EVENT_H

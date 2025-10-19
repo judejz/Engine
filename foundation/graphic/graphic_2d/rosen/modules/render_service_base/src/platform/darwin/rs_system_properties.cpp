@@ -17,7 +17,7 @@
 
 #include "transaction/rs_render_service_client.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #if (defined(ACE_ENABLE_GL) && defined(ACE_ENABLE_VK)) || (defined(RS_ENABLE_GL) && defined(RS_ENABLE_VK))
 const GpuApiType RSSystemProperties::systemGpuApiType_ = GpuApiType::OPENGL;
@@ -501,4 +501,4 @@ bool RSSystemProperties::GetLayerCursorEnable()
     return false;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

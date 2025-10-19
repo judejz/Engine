@@ -15,7 +15,7 @@
 
 #include "test/mock/core/common/mock_image_analyzer_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void ImageAnalyzerAdapter::SetImageAnalyzerConfig(void* config, bool isOptions) {};
 void* ImageAnalyzerAdapter::GetImageAnalyzerConfig()
 {
@@ -35,4 +35,4 @@ ImageAnalyzerAdapter* CreateImageAnalyzerAdapter()
 {
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

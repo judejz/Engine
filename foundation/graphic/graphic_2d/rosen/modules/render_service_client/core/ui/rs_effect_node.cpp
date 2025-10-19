@@ -21,7 +21,7 @@
 #include "pipeline/rs_node_map.h"
 #include "transaction/rs_transaction_proxy.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSEffectNode::SharedPtr RSEffectNode::Create(bool isRenderServiceNode, bool isTextureExportNode)
 {
@@ -42,4 +42,4 @@ RSEffectNode::RSEffectNode(bool isRenderServiceNode, bool isTextureExportNode)
 {}
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

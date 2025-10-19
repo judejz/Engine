@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/image_animator/image_animator_model.h"
 
-namespace OHOS::Ace::Framework {
-class ACE_EXPORT ImageAnimatorModelImpl : public OHOS::Ace::ImageAnimatorModel {
+namespace Keels::Ace::Framework {
+class ACE_EXPORT ImageAnimatorModelImpl : public Keels::Ace::ImageAnimatorModel {
 public:
     void Create() override;
     void SetImages(const std::vector<ImageProperties>& images) override;
@@ -36,5 +36,5 @@ public:
     void SetOnCancel(std::function<void()>&& OnCancel) override;
     void SetOnFinish(std::function<void()>&& OnFinish) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_IMAGE_ANIMATOR_MODEL_IMPL_H

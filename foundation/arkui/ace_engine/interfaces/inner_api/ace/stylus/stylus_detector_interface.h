@@ -21,7 +21,7 @@
 #include <optional>
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct NotifyInfo {
     int componentId;
     int x;
@@ -64,5 +64,5 @@ public:
 protected:
     virtual ~StylusDetectorInterface() {}
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_STYLUS_STYLUS_DETECTOR_INTERFACE_H

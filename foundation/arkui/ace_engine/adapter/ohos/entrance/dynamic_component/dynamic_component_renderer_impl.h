@@ -26,7 +26,7 @@
 #include "core/common/dynamic_component_renderer.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class DynamicComponentRendererImpl : public DynamicComponentRenderer {
     DECLARE_ACE_TYPE(DynamicComponentRendererImpl, DynamicComponentRenderer);
@@ -93,5 +93,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(DynamicComponentRendererImpl);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_DYNAMIC_COMPONENT_DYNAMIC_COMPONENT_RENDERER_H

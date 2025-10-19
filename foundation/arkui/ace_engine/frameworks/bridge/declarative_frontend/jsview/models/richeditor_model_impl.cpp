@@ -17,9 +17,9 @@
 
 #include "core/components_ng/pattern/rich_editor/rich_editor_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 RefPtr<RichEditorBaseControllerBase> RichEditorModelImpl::GetRichEditorController()
 {
     return nullptr;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

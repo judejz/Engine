@@ -22,7 +22,7 @@
 #include "core/components_ng/property/gradient_property.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class DrawingDecorationPainter : public virtual AceType {
     DECLARE_ACE_TYPE(DrawingDecorationPainter, AceType);
 
@@ -65,6 +65,6 @@ public:
     static RSBrush CreateMaskDrawingBrush(const RefPtr<BasicShape>& basicShape);
     static RSImage CreateBorderImageGradient(const NG::Gradient& gradients, const SizeF& paintSize);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_ROSEN_DRAWING_DECORATION_PAINTER_H

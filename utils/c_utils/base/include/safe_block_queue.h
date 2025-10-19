@@ -30,7 +30,7 @@
 #include <queue>
 #include <atomic>
 
-namespace OHOS {
+namespace Keels {
 
 /**
  * @brief Provides interfaces for thread-safe blocking queues.
@@ -282,6 +282,6 @@ protected:
     std::condition_variable cvAllTasksDone_;
 };
 
-} // namespace OHOS
+} // namespace Keels
 
 #endif

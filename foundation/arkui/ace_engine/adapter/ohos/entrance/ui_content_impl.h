@@ -40,16 +40,16 @@
 #include "core/components/common/properties/popup_param.h"
 #include "iremote_object.h"
 
-namespace OHOS::Accessibility {
+namespace Keels::Accessibility {
 class AccessibilityElementInfo;
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT UIContentImpl : public UIContent {
 public:
-    UIContentImpl(OHOS::AbilityRuntime::Context* context, void* runtime);
-    UIContentImpl(OHOS::AppExecFwk::Ability* ability);
-    UIContentImpl(OHOS::AbilityRuntime::Context* context, void* runtime, bool isCard);
+    UIContentImpl(Keels::AbilityRuntime::Context* context, void* runtime);
+    UIContentImpl(Keels::AppExecFwk::Ability* ability);
+    UIContentImpl(Keels::AbilityRuntime::Context* context, void* runtime, bool isCard);
     ~UIContentImpl()
     {
         DestroyUIDirector();
@@ -57,48 +57,48 @@ public:
     }
 
     // UI content lifeCycles
-    UIContentErrorCode Initialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage) override;
+    UIContentErrorCode Initialize(Keels::Rosen::Window* window, const std::string& url, napi_value storage) override;
     UIContentErrorCode Initialize(
-        OHOS::Rosen::Window* window, const std::shared_ptr<std::vector<uint8_t>>& content, napi_value storage) override;
+        Keels::Rosen::Window* window, const std::shared_ptr<std::vector<uint8_t>>& content, napi_value storage) override;
     UIContentErrorCode InitializeByName(
-        OHOS::Rosen::Window* window, const std::string& name, napi_value storage) override;
+        Keels::Rosen::Window* window, const std::string& name, napi_value storage) override;
     void InitializeDynamic(const std::string& hapPath, const std::string& abcPath, const std::string& entryPoint,
         const std::vector<std::string>& registerComponents) override;
     void Initialize(
-        OHOS::Rosen::Window* window, const std::string& url, napi_value storage, uint32_t focusWindowId) override;
+        Keels::Rosen::Window* window, const std::string& url, napi_value storage, uint32_t focusWindowId) override;
     void Foreground() override;
     void Background() override;
     void Focus() override;
     void UnFocus() override;
     void Destroy() override;
-    void OnNewWant(const OHOS::AAFwk::Want& want) override;
+    void OnNewWant(const Keels::AAFwk::Want& want) override;
 
     // distribute
     UIContentErrorCode Restore(
-        OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage) override;
+        Keels::Rosen::Window* window, const std::string& contentInfo, napi_value storage) override;
     std::string GetContentInfo() const override;
     void DestroyUIDirector() override;
     void SetUIContentType(UIContentType uIContentType) override;
-    void UpdateFontScale(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config);
+    void UpdateFontScale(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config);
 
     // UI content event process
     bool ProcessBackPressed() override;
     void UpdateDialogResourceConfiguration(RefPtr<Container>& container);
-    bool ProcessPointerEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent) override;
+    bool ProcessPointerEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent) override;
     bool ProcessPointerEventWithCallback(
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback) override;
-    bool ProcessKeyEvent(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme) override;
-    bool ProcessAxisEvent(const std::shared_ptr<OHOS::MMI::AxisEvent>& axisEvent) override;
+        const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback) override;
+    bool ProcessKeyEvent(const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent, bool isPreIme) override;
+    bool ProcessAxisEvent(const std::shared_ptr<Keels::MMI::AxisEvent>& axisEvent) override;
     bool ProcessVsyncEvent(uint64_t timeStampNanos) override;
-    void UpdateConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config) override;
-    void UpdateViewportConfig(const ViewportConfig& config, OHOS::Rosen::WindowSizeChangeReason reason,
-        const std::shared_ptr<OHOS::Rosen::RSTransaction>& rsTransaction = nullptr,
-        const std::map<OHOS::Rosen::AvoidAreaType, OHOS::Rosen::AvoidArea>& avoidAreas = {}) override;
-    void UpdateWindowMode(OHOS::Rosen::WindowMode mode, bool hasDeco = true) override;
+    void UpdateConfiguration(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config) override;
+    void UpdateViewportConfig(const ViewportConfig& config, Keels::Rosen::WindowSizeChangeReason reason,
+        const std::shared_ptr<Keels::Rosen::RSTransaction>& rsTransaction = nullptr,
+        const std::map<Keels::Rosen::AvoidAreaType, Keels::Rosen::AvoidArea>& avoidAreas = {}) override;
+    void UpdateWindowMode(Keels::Rosen::WindowMode mode, bool hasDeco = true) override;
     void UpdateDecorVisible(bool visible, bool hasDeco) override;
     void HideWindowTitleButton(bool hideSplit, bool hideMaximize, bool hideMinimize) override;
     void SetIgnoreViewSafeArea(bool ignoreViewSafeArea) override;
-    void UpdateMaximizeMode(OHOS::Rosen::MaximizeMode mode) override;
+    void UpdateMaximizeMode(Keels::Rosen::MaximizeMode mode) override;
     void UpdateTitleInTargetPos(bool isShow, int32_t height) override;
     void NotifyRotationAnimationEnd() override;
 
@@ -113,10 +113,10 @@ public:
     void SetOnWindowFocused(const std::function<void()>& callback) override;
 
     // Current paintSize of window
-    void GetAppPaintSize(OHOS::Rosen::Rect& paintrect) override;
+    void GetAppPaintSize(Keels::Rosen::Rect& paintrect) override;
 
     // Get paintSize of window by calculating
-    void GetWindowPaintSize(OHOS::Rosen::Rect& paintrect) override;
+    void GetWindowPaintSize(Keels::Rosen::Rect& paintrect) override;
 
     void DumpInfo(const std::vector<std::string>& params, std::vector<std::string>& info) override;
 
@@ -136,11 +136,11 @@ public:
     void SetAppWindowIcon(const std::shared_ptr<Media::PixelMap>& pixelMap) override;
 
     // ArkTS Form
-    void PreInitializeForm(OHOS::Rosen::Window* window, const std::string& url, napi_value storage) override;
+    void PreInitializeForm(Keels::Rosen::Window* window, const std::string& url, napi_value storage) override;
     void RunFormPage() override;
     std::shared_ptr<Rosen::RSSurfaceNode> GetFormRootNode() override;
     void UpdateFormData(const std::string& data) override;
-    void UpdateFormSharedImage(const std::map<std::string, sptr<OHOS::AppExecFwk::FormAshmem>>& imageDataMap) override;
+    void UpdateFormSharedImage(const std::map<std::string, sptr<Keels::AppExecFwk::FormAshmem>>& imageDataMap) override;
     void ReloadForm(const std::string& url) override;
 
     void SetFormWidth(float width) override
@@ -268,7 +268,7 @@ public:
     bool GetContainerModalButtonsRect(Rosen::Rect& containerModal, Rosen::Rect& buttons) override;
     void SubscribeContainerModalButtonsRectChange(
         std::function<void(Rosen::Rect& containerModal, Rosen::Rect& buttons)>&& callback) override;
-    void UpdateTransform(const OHOS::Rosen::Transform& transform) override;
+    void UpdateTransform(const Keels::Rosen::Transform& transform) override;
 
     SerializedGesture GetFormSerializedGesture() override;
 
@@ -319,7 +319,7 @@ public:
 
     void SetForceSplitEnable(bool isForceSplit, const std::string& homePage) override;
 
-    void UpdateDialogContainerConfig(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config);
+    void UpdateDialogContainerConfig(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config);
 
     sptr<IRemoteObject> GetRemoteObj() override
     {
@@ -328,14 +328,14 @@ public:
 
 private:
     UIContentErrorCode InitializeInner(
-        OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage, bool isNamedRouter);
+        Keels::Rosen::Window* window, const std::string& contentInfo, napi_value storage, bool isNamedRouter);
     UIContentErrorCode CommonInitialize(
-        OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage, uint32_t focusWindowId = 0);
+        Keels::Rosen::Window* window, const std::string& contentInfo, napi_value storage, uint32_t focusWindowId = 0);
     UIContentErrorCode CommonInitializeForm(
-        OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage);
-    void InitializeSubWindow(OHOS::Rosen::Window* window, bool isDialog = false);
+        Keels::Rosen::Window* window, const std::string& contentInfo, napi_value storage);
+    void InitializeSubWindow(Keels::Rosen::Window* window, bool isDialog = false);
     void DestroyCallback() const;
-    void SetConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config);
+    void SetConfiguration(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config);
 
     void InitializeSafeArea(const RefPtr<Platform::AceContainer>& container);
     void InitializeDisplayAvailableRect(const RefPtr<Platform::AceContainer>& container);
@@ -354,22 +354,22 @@ private:
     static void EnableSystemParameterTraceInputEventCallback(const char* key, const char* value, void* context);
     static void EnableSystemParameterPerformanceMonitorCallback(const char* key, const char* value, void* context);
     void AddWatchSystemParameter();
-    void StoreConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config);
+    void StoreConfiguration(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config);
 
-    std::weak_ptr<OHOS::AbilityRuntime::Context> context_;
+    std::weak_ptr<Keels::AbilityRuntime::Context> context_;
     void* runtime_ = nullptr;
-    OHOS::Rosen::Window* window_ = nullptr;
+    Keels::Rosen::Window* window_ = nullptr;
     std::string startUrl_;
     int32_t instanceId_ = -1;
-    OHOS::sptr<OHOS::Rosen::IWindowDragListener> dragWindowListener_ = nullptr;
-    OHOS::sptr<OHOS::Rosen::IOccupiedAreaChangeListener> occupiedAreaChangeListener_ = nullptr;
-    OHOS::sptr<OHOS::Rosen::IAvoidAreaChangedListener> avoidAreaChangedListener_ = nullptr;
-    OHOS::sptr<OHOS::Rosen::DisplayManager::IFoldStatusListener> foldStatusListener_ = nullptr;
-    OHOS::sptr<OHOS::Rosen::DisplayManager::IDisplayModeListener> foldDisplayModeListener_ = nullptr;
-    OHOS::sptr<OHOS::Rosen::DisplayManager::IAvailableAreaListener> availableAreaChangedListener_ = nullptr;
+    Keels::sptr<Keels::Rosen::IWindowDragListener> dragWindowListener_ = nullptr;
+    Keels::sptr<Keels::Rosen::IOccupiedAreaChangeListener> occupiedAreaChangeListener_ = nullptr;
+    Keels::sptr<Keels::Rosen::IAvoidAreaChangedListener> avoidAreaChangedListener_ = nullptr;
+    Keels::sptr<Keels::Rosen::DisplayManager::IFoldStatusListener> foldStatusListener_ = nullptr;
+    Keels::sptr<Keels::Rosen::DisplayManager::IDisplayModeListener> foldDisplayModeListener_ = nullptr;
+    Keels::sptr<Keels::Rosen::DisplayManager::IAvailableAreaListener> availableAreaChangedListener_ = nullptr;
 
     // ITouchOutsideListener is used for touching out of hot areas of window.
-    OHOS::sptr<OHOS::Rosen::ITouchOutsideListener> touchOutsideListener_ = nullptr;
+    Keels::sptr<Keels::Rosen::ITouchOutsideListener> touchOutsideListener_ = nullptr;
 
     // ArkTS Form
     bool isFormRender_ = false;
@@ -382,7 +382,7 @@ private:
     float formHeight_ = 0.0;
     std::string formData_;
     bool fontScaleFollowSystem_ = true;
-    std::map<std::string, sptr<OHOS::AppExecFwk::FormAshmem>> formImageDataMap_;
+    std::map<std::string, sptr<Keels::AppExecFwk::FormAshmem>> formImageDataMap_;
     std::unordered_map<int32_t, CustomPopupUIExtensionConfig> customPopupConfigMap_;
     std::unordered_map<int32_t, int32_t> popupUIExtensionRecords_;
     std::unique_ptr<DistributedUIManager> uiManager_;
@@ -402,6 +402,6 @@ private:
         Referenced::MakeRefPtr<UpdateConfigManager<AceViewportConfig>>();
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_ACE_UI_CONTENT_IMPL_H

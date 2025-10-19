@@ -22,7 +22,7 @@
 #include <memory>
 #include "ability_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime::Platform {
 class Configuration;
 }
@@ -71,12 +71,12 @@ public:
     std::shared_ptr<Window> CreateSubWindow(const std::string& windowName);
     std::vector<std::shared_ptr<Window>> GetSubWindow();
 
-    void UpdateConfigurationForAll(const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config);
+    void UpdateConfigurationForAll(const std::shared_ptr<Keels::AbilityRuntime::Platform::Configuration>& config);
 
 private:
     std::shared_ptr<Window> mainWindow_;
     std::shared_ptr<AbilityRuntime::Platform::Context> context_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // INTERFACES_INNERKITS_WINDOW_STAGE_H

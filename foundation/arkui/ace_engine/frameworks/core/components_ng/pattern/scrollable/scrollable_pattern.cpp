@@ -35,7 +35,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Color SELECT_FILL_COLOR = Color(0x1A000000);
 constexpr Color SELECT_STROKE_COLOR = Color(0x33FFFFFF);
@@ -351,7 +351,7 @@ bool ScrollablePattern::CoordinateWithNavigation(double& offset, int32_t source,
 
 void ScrollablePattern::SetUiDvsyncSwitch(bool on)
 {
-    auto context = OHOS::Ace::NG::PipelineContext::GetCurrentContext();
+    auto context = Keels::Ace::NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
     if (on && inScrollingStatus_) {
         inScrollingStatus_ = false;
@@ -1250,7 +1250,7 @@ void ScrollablePattern::InitCurveOffsetProperty()
             if (pattern->isAnimateOverScroll_) {
                 pattern->isAnimateOverScroll_ = false;
                 auto pauseVelocity = -pattern->currentVelocity_;
-                auto context = OHOS::Ace::NG::PipelineContext::GetCurrentContext();
+                auto context = Keels::Ace::NG::PipelineContext::GetCurrentContext();
                 CHECK_NULL_VOID(context);
                 context->MarkNeedFlushAnimationStartTime();
                 pattern->PauseAnimation(pattern->curveAnimation_);
@@ -3117,4 +3117,4 @@ void ScrollablePattern::CheckScrollBarOff()
         SetScrollBar(DisplayMode::OFF);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

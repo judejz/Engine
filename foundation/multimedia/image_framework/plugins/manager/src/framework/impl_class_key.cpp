@@ -25,7 +25,7 @@
 #undef LOG_TAG
 #define LOG_TAG "ImplClassKey"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 void ImplClassKey::OnObjectDestroy()
 {
@@ -35,4 +35,4 @@ void ImplClassKey::OnObjectDestroy()
     implClass_.OnObjectDestroy();
 }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

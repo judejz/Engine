@@ -19,7 +19,7 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 enum class SocketState { INITIAL, CREATE, ACCEPT, SHUTDOWN };
 
@@ -50,6 +50,6 @@ private:
     SocketState state_ = SocketState::INITIAL;
 };
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // RS_PROFILER_SOCKET_H

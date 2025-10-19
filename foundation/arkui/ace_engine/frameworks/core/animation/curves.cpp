@@ -17,7 +17,7 @@
 
 #include <map>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const RefPtr<DecelerationCurve> Curves::DECELE = AceType::MakeRefPtr<DecelerationCurve>();
 const RefPtr<LinearCurve> Curves::LINEAR = AceType::MakeRefPtr<LinearCurve>();
@@ -55,4 +55,4 @@ std::string Curves::ToString(const RefPtr<Curve>& curve)
     return Curves::DEFAULT_CURVE_NAME;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

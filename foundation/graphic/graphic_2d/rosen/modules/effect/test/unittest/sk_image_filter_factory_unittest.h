@@ -18,7 +18,7 @@
 
 #include <gtest/gtest.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SKImageFilterFactoryUnittest : public testing::Test {
 public:
@@ -28,6 +28,6 @@ public:
     void TearDown() override {};
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // SK_IMAGE_FILTER_FACTORY_UNITTEST_H

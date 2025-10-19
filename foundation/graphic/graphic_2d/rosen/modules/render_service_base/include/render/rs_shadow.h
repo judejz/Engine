@@ -21,7 +21,7 @@
 #include "common/rs_color.h"
 #include "common/rs_macros.h"
 #include "render/rs_path.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 const float DEFAULT_LIGHT_POSITION_X = 540.0f;
 const float DEFAULT_LIGHT_POSITION_Y = 0.0f;
@@ -80,6 +80,6 @@ private:
     int colorStrategy_ = SHADOW_COLOR_STRATEGY::COLOR_STRATEGY_NONE;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_SHADOW_H

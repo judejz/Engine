@@ -26,9 +26,9 @@
 #define LOG_TAG "ImageSourceGifExTest"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImageSourceUtil;
-namespace OHOS {
+using namespace Keels::Media;
+using namespace Keels::ImageSourceUtil;
+namespace Keels {
 namespace Media {
 namespace {
 static const std::string INPUT_PATH = "/data/local/tmp/image/";
@@ -573,4 +573,4 @@ HWTEST_F(ImageSourceGifExTest, GetLoopCount005, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount005 end";
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

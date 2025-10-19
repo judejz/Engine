@@ -53,7 +53,7 @@
 #include "base/utils/string_utils.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using namespace icu;
 
@@ -1085,4 +1085,4 @@ void Localization::ParseLocaleTag(
     region = locale.getCountry();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

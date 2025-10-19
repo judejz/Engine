@@ -24,6 +24,6 @@ static __attribute__((constructor)) void Init()
     u_setDataDirectory("/system/usr/ohos_icu");
 
 #ifdef LOGGER_ENABLE_SCOPE
-    OHOS::Rosen::TextEngine::Trace::Disable();
+    Keels::Rosen::TextEngine::Trace::Disable();
 #endif
 }

@@ -21,7 +21,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class RadioPaintProperty : public PaintProperty {
     DECLARE_ACE_TYPE(RadioPaintProperty, PaintProperty)
@@ -84,6 +84,6 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RadioIndicatorColor, Color, PROPERTY_UPDATE_RENDER);
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RadioIndicator, int32_t, PROPERTY_UPDATE_RENDER);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RADIO_RADIO_PAINT_PROPERTY_H

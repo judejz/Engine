@@ -27,7 +27,7 @@
 #include "core/animation/curve.h"
 #include "core/animation/curve_animation.h"
 #include "core/animation/spring_motion.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct AnimatorOption {
     int32_t duration = 0;
@@ -48,8 +48,8 @@ struct AnimatorOption {
 };
 
 extern RefPtr<Motion> ParseOptionToMotion(const std::shared_ptr<AnimatorOption>& option);
-class AnimatorResultImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(AnimatorResultImpl, OHOS::FFI::FFIData);
+class AnimatorResultImpl : public Keels::FFI::FFIData {
+    DECL_TYPE(AnimatorResultImpl, Keels::FFI::FFIData);
 
 public:
     AnimatorResultImpl() = default;
@@ -110,6 +110,6 @@ private:
     std::function<void(void)> onrepeat_ = nullptr;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // #define OHOS_ACE_FRAMEWORK_CJ_ANIMATOR_H

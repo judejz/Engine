@@ -18,9 +18,9 @@
 
 #include "core/components_ng/pattern/gauge/gauge_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class GaugeModelImpl : public OHOS::Ace::GaugeModel {
+class GaugeModelImpl : public Keels::Ace::GaugeModel {
 public:
     void Create(float values, float min, float max) override;
     void SetValue(float value) override;
@@ -48,5 +48,5 @@ public:
     void ResetIndicatorSpace() override {}
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_GAUGE_MODEL_IMPL_H

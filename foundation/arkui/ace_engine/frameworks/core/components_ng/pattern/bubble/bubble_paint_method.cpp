@@ -39,7 +39,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension BEZIER_WIDTH_HALF = 16.0_vp;
 constexpr Dimension BEZIER_HORIZON_OFFSET_FIRST = 1.3_vp;
@@ -207,7 +207,7 @@ bool BubblePaintMethod::IsPaintDoubleBorder(PaintWrapper* paintWrapper)
 {
     BUBBLE_ARROW_WIDTH = Dimension(arrowWidth_);
     BUBBLE_ARROW_HEIGHT = Dimension(arrowHeight_);
-    if (!OHOS::Ace::Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN) || isPaintBubble_) {
+    if (!Keels::Ace::Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN) || isPaintBubble_) {
         return false;
     }
     CHECK_NULL_RETURN(paintWrapper, false);
@@ -806,4 +806,4 @@ void BubblePaintMethod::ClipBubbleWithPath(const RefPtr<FrameNode>& frameNode)
     renderContext->UpdateClipShape(path);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

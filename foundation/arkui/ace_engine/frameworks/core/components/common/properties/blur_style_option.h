@@ -20,7 +20,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/base/inspector_filter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class BlurStyle {
     NO_MATERIAL = 0,
     THIN,
@@ -207,5 +207,5 @@ struct BlurStyleOption {
         json->PutExtAttr("backgroundBlurStyle", jsonBlurStyle, filter);
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_BLUR_STYLE_OPTION_H

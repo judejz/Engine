@@ -19,9 +19,9 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/shape/line_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT LineModelNG : public OHOS::Ace::LineModel {
+class ACE_EXPORT LineModelNG : public Keels::Ace::LineModel {
 public:
     void Create() override;
     void StartPoint(const ShapePoint& value) override;
@@ -31,6 +31,6 @@ public:
     static void EndPoint(FrameNode* frameNode, const ShapePoint& value);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_LINE_MODEL_NG_H

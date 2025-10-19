@@ -25,9 +25,9 @@
 #include "core/components_ng/pattern/text/text_model_ng.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
-using namespace OHOS::FFI;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
+using namespace Keels::FFI;
 
 namespace {
 const std::vector<TextCase> TEXT_CASES = { TextCase::NORMAL, TextCase::LOWERCASE, TextCase::UPPERCASE };
@@ -57,7 +57,7 @@ const std::vector<TextDecorationStyle> TEXT_DECORATIONS_STYLE = { TextDecoration
     TextDecorationStyle::DOUBLE, TextDecorationStyle::DOTTED, TextDecorationStyle::DASHED, TextDecorationStyle::WAVY };
 } // namespace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 NativeLayoutManager::NativeLayoutManager() : FFIData()
 {
@@ -88,7 +88,7 @@ void NGNativeTextController::GetLayoutManager(int64_t layoutId)
         layout->SetLayoutManager(nativeLayout.Upgrade());
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 void FfiOHOSAceFrameworkTextCreate(const char* content)

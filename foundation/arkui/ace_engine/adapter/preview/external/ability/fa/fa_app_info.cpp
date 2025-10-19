@@ -15,7 +15,7 @@
 
 #include "adapter/preview/external/ability/fa/fa_app_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void FaAppInfo::Parse(const std::unique_ptr<JsonValue>& root)
 {
     if (!root) {
@@ -73,4 +73,4 @@ const std::string& FaAppInfo::GetVersionName() const
 {
     return versionName_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

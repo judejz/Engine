@@ -32,7 +32,7 @@
 #include "core/components_ng/pattern/navrouter/navrouter_pattern.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT NavigationGroupNode : public GroupNode {
@@ -261,5 +261,5 @@ private:
     std::string navigationPathInfo_;
     std::string navigationModuleName_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_GROUP_NODE_H

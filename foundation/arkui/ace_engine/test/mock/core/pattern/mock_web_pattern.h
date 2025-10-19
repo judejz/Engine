@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_WEB_MOCK_WEB_PATTERN_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_WEB_MOCK_WEB_PATTERN_H
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WebPattern {
     void Backward();
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

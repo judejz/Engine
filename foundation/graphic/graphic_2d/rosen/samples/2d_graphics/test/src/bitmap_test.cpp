@@ -15,9 +15,9 @@
 
 #include "bitmap_test.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 static constexpr int32_t BITMAP_WIDTH = 200;
@@ -53,4 +53,4 @@ std::vector<BitmapTest::TestFunc> BitmapTest::BitmapTestCase()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

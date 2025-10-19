@@ -19,7 +19,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/grid/grid_item_model_ng.h"
 #include "core/components_ng/pattern/grid/grid_item_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 const Offset LEFT_TOP = Offset(ITEM_WIDTH * 0.5, ITEM_HEIGHT * 0.5);     // (60, 100)
@@ -1291,4 +1291,4 @@ HWTEST_F(GridCommonTestNg, GridDistributed001, TestSize.Level1)
     pattern_->OnRestoreInfo(ret);
     EXPECT_EQ(pattern_->gridLayoutInfo_.jumpIndex_, 1);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

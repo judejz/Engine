@@ -15,7 +15,7 @@
 
 #include "scale_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 ScaleFilter::ScaleFilter()
 {
@@ -73,4 +73,4 @@ std::string ScaleFilter::GetFragmentShader()
     )SHADER";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

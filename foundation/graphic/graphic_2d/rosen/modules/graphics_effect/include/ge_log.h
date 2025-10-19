@@ -21,14 +21,14 @@
 #include <functional>
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 #undef LOG_DOMAIN
 #define LOG_DOMAIN 0xD001406
 
 #undef LOG_TAG
-#define LOG_TAG "OHOS::GE"
+#define LOG_TAG "Keels::GE"
 
 #define LOGI(format, ...) HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
 #define LOGD(format, ...) HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
@@ -42,6 +42,6 @@ namespace Rosen {
 #define GE_LOGW(format, ...) HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)
 #define GE_LOGF(format, ...) HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GRAPHICS_EFFECT_LOG_H

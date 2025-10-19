@@ -23,7 +23,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "frameworks/core/components_ng/image_provider/image_loading_context.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSCanvasRenderer;
 
 #define DELETE_RETURN_NULL(var) \
@@ -185,6 +185,6 @@ private:
     uint32_t nativeRefCount_ = 0;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_RENDER_IMAGE_H

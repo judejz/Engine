@@ -17,7 +17,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const char REGISTER_PLATFORM_VIEW[] = "registerPlatformView";
 const char PLATFORM_VIEW_READY[] = "platformViewReady";
 const char PLATFORM_VIEW_TYPE[] = "platformViewType";
@@ -190,4 +190,4 @@ void PlatformViewDelegate::Dispose()
 {
     CallResRegisterMethod(MakeMethodHash(DISPOSE_PLATFORM_VIEW), "");
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/linear_layout/column_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/jsview/models/column_model_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<ColumnModel> ColumnModel::instance_ = nullptr;
 std::mutex ColumnModel::mutex_;
@@ -44,9 +44,9 @@ ColumnModel* ColumnModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 std::string JSColumn::inspectorTag_ = "";
 
 void JSColumn::Create(const JSCallbackInfo& info)
@@ -175,4 +175,4 @@ void HorizontalAlignDeclaration::DestructorCallback(HorizontalAlignDeclaration* 
     delete obj;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

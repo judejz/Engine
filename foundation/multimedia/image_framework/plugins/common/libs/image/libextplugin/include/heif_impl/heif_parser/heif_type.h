@@ -19,7 +19,7 @@
 #include <vector>
 #include "heif_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 static const uint32_t BOX_TYPE_FTYP = fourcc_to_code("ftyp");
 static const uint32_t BOX_TYPE_META = fourcc_to_code("meta");
@@ -98,6 +98,6 @@ struct HeifMetadata {
     std::vector<uint8_t> mData;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_TYPE_H

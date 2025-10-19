@@ -21,7 +21,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/shape/shape_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT ShapeModelNG : public ShapeModel {
 public:
@@ -61,6 +61,6 @@ public:
     static void SetHeight(FrameNode* frameNode) {}
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

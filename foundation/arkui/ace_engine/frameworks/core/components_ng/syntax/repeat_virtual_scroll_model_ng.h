@@ -25,7 +25,7 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/syntax/repeat_virtual_scroll_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT RepeatVirtualScrollModelNG : public RepeatVirtualScrollModel {
 public:
@@ -41,6 +41,6 @@ public:
     void OnMove(std::function<void(int32_t, int32_t)>&& onMove) override;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_REPEAT_H

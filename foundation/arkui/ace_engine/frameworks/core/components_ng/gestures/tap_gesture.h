@@ -27,7 +27,7 @@
 #include "core/components_ng/event/gesture_info.h"
 #include "core/components_ng/gestures/gesture_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_FORCE_EXPORT TapGesture : public Gesture {
     DECLARE_ACE_TYPE(TapGesture, Gesture);
@@ -67,6 +67,6 @@ private:
     double distanceThreshold_ = std::numeric_limits<double>::infinity();
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_TAP_GESTURE_H

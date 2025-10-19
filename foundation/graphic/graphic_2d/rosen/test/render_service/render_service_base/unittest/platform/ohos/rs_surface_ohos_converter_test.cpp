@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceConverterTest : public testing::Test {
 public:
@@ -69,4 +69,4 @@ HWTEST_F(RSSurfaceConverterTest, ConvertToOhosSurface, TestSize.Level1)
     ASSERT_TRUE(true);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

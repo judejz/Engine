@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/badge/badge_layout_property.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class BadgePattern : public Pattern {
     DECLARE_ACE_TYPE(BadgePattern, Pattern);
@@ -56,6 +56,6 @@ private:
     void DumpInfo() override;
     int32_t textNodeId_ = -2;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_BADGE_BADGE_PATTERN_H

@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/patternlock/patternlock_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<V2::PatternLockController> PatternLockModelNG::Create()
 {
@@ -165,4 +165,4 @@ void PatternLockModelNG::SetEnableWaveEffect(FrameNode* frameNode, bool enableWa
     ACE_UPDATE_NODE_PAINT_PROPERTY(PatternLockPaintProperty, EnableWaveEffect, enableWaveEffect, frameNode);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

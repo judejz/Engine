@@ -26,7 +26,7 @@
 #include "skia_adapter/skia_typeface.h"
 #include "utils/system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 std::shared_ptr<TextBlob> SkiaStaticFactory::MakeFromText(
@@ -210,4 +210,4 @@ std::shared_ptr<Blender> SkiaStaticFactory::CreateWithBlendMode(BlendMode mode)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

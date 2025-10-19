@@ -22,7 +22,7 @@
 #include "utils/point.h"
 #include "utils/rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API RoundRect {
@@ -142,5 +142,5 @@ inline scalar RoundRect::GetSimpleY() const
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

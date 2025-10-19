@@ -18,8 +18,8 @@
 #include "securec.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 #if __BYTE_ORDER == __LITTLE_ENDIAN
 constexpr bool IS_LITTLE_ENDIAN = true;
@@ -740,4 +740,4 @@ HWTEST_F(ColorConverterTest, ColorConverterTest019, TestSize.Level3)
     EXPECT_EQ(ret, 0);
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

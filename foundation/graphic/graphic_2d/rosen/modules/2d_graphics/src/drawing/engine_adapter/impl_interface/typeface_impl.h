@@ -24,7 +24,7 @@
 #include "text/font_style.h"
 #include "utils/data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class Typeface;
@@ -50,5 +50,5 @@ protected:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

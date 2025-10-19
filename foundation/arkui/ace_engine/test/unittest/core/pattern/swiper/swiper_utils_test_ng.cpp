@@ -15,7 +15,7 @@
 
 #include "swiper_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -207,4 +207,4 @@ HWTEST_F(SwiperUtilsTestNg, SwiperUtilsTest008, TestSize.Level1)
     auto result = SwiperUtils::CreateChildConstraint(layoutProperty_, setSize, getAutoFill);
     EXPECT_EQ(result.parentIdealSize, setSize);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -34,7 +34,7 @@
 #include "core/event/mouse_event.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // TextInputResponseArea begin
 void TextInputResponseArea::LayoutChild(LayoutWrapper* layoutWrapper, int32_t index, float& nodeWidth)
 {
@@ -633,4 +633,4 @@ ImageSourceInfo CleanNodeResponseArea::CreateImageSourceInfo()
     }
     return info;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

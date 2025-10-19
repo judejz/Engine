@@ -24,7 +24,7 @@
 #include "core/event/ace_events.h"
 #include "core/gestures/velocity.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr Dimension DEFAULT_DRAG_START_PAN_DISTANCE_THRESHOLD = 10.0_vp;
 constexpr float DEFAULT_DRAG_START_SCALE = 0.2;
 class PasteData : public AceType {
@@ -363,6 +363,6 @@ private:
     double y_ = 0.0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_GESTURES_CLICK_RECOGNIZER_H

@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/common/interaction/interaction_data.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT InteractionInterface : public AceType {
     DECLARE_ACE_TYPE(InteractionInterface, AceType);
 
@@ -33,7 +33,7 @@ public:
     virtual int32_t SetMouseDragMonitorState(bool state) = 0;
 
     virtual int32_t StartDrag(
-        const DragDataCore& dragData, std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback) = 0;
+        const DragDataCore& dragData, std::function<void(const Keels::Ace::DragNotifyMsg&)> callback) = 0;
 
     virtual int32_t UpdateDragStyle(DragCursorStyleCore style, const int32_t eventId = -1) = 0;
 
@@ -62,5 +62,5 @@ public:
 
     virtual int32_t UnRegisterCoordinationListener() = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_INTERACTION_INTERFACE_H

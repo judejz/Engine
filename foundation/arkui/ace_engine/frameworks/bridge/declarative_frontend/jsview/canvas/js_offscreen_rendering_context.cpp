@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/canvas/offscreen_canvas_pattern.h"
 #include "core/components_ng/pattern/canvas/offscreen_canvas_rendering_context_2d_model_ng.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 std::mutex JSOffscreenRenderingContext::mutex_;
 std::unordered_map<uint32_t, RefPtr<AceType>> JSOffscreenRenderingContext::offscreenPatternMap_;
 uint32_t JSOffscreenRenderingContext::offscreenPatternCount_ = 0;
@@ -245,4 +245,4 @@ void JSOffscreenRenderingContext::JsTransferToImageBitmap(const JSCallbackInfo& 
     info.SetReturnValue(JsConverter::ConvertNapiValueToJsVal(renderImage));
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

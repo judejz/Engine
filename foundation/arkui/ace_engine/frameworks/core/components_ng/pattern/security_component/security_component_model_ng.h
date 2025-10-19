@@ -23,7 +23,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/text_style.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct SecurityComponentElementStyle {
     int32_t text;
     int32_t icon;
@@ -96,5 +96,5 @@ private:
     static void SetDefaultTextStyle(const RefPtr<FrameNode>& textNode, const std::string& text, bool isButtonVisible);
     static void InitLayoutProperty(RefPtr<FrameNode>& node, int32_t text, int32_t icon, int32_t backgroundType);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SECURITY_COMPONENT_SECURITY_COMPONENT_MODEL_NG_H

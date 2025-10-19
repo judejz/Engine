@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/calendar_picker/calendar_picker_model.h"
 
-namespace OHOS::Ace::Framework {
-class CalendarPickerModelImpl : public OHOS::Ace::CalendarPickerModel {
+namespace Keels::Ace::Framework {
+class CalendarPickerModelImpl : public Keels::Ace::CalendarPickerModel {
 public:
     void Create(const NG::CalendarSettingData& settingData) override {};
     void SetEdgeAlign(const NG::CalendarEdgeAlign& alignType, const DimensionOffset& offset) override {};
@@ -28,5 +28,5 @@ public:
     void SetChangeEvent(NG::SelectedChangeEvent&& onChange) override {};
     void SetPadding(const NG::PaddingProperty& padding) override {};
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_CALENDAR_PICKER_MODEL_IMPL_H

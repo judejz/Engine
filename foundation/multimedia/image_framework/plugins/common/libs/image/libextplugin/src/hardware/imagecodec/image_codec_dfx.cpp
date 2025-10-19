@@ -17,7 +17,7 @@
 #include "hardware/imagecodec/image_codec.h"
 #include "hardware/imagecodec/image_codec_log.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 
 void ImageCodec::PrintAllBufferInfo()
@@ -246,4 +246,4 @@ void ImageCodec::BufferInfo::DumpLinearBuffer(const string& prefix) const
         LOGW("cannot open %{public}s", name);
     }
 }
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

@@ -16,7 +16,7 @@
 #include "base/utils/utf_helper.h"
 #include "unicode/unistr.h"
 
-namespace OHOS::Ace::UtfUtils {
+namespace Keels::Ace::UtfUtils {
 
 const std::string DEFAULT_STR = "error";
 const std::u16string DEFAULT_U16STR = u"error";
@@ -600,4 +600,4 @@ std::u16string Str32ToStr16(const std::u32string& str)
     return u"";
 }
 
-} // namespace OHOS::Ace::UtfUtils
+} // namespace Keels::Ace::UtfUtils

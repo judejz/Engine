@@ -20,7 +20,7 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT PluginNode : public FrameNode {
     DECLARE_ACE_TYPE(PluginNode, FrameNode);
@@ -36,5 +36,5 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(PluginNode);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PLUGIN_PLUGIN_NODE_H

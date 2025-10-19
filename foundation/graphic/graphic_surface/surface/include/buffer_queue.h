@@ -29,7 +29,7 @@
 #include "surface_buffer.h"
 #include "consumer_surface_delegator.h"
 
-namespace OHOS {
+namespace Keels {
 enum BufferState {
     BUFFER_STATE_RELEASED,
     BUFFER_STATE_REQUESTED,
@@ -253,6 +253,6 @@ private:
     float sdrWhitePointBrightness_ = 0.0;
     uint32_t acquireLastFlushedBufSequence_;
 };
-}; // namespace OHOS
+}; // namespace Keels
 
 #endif // FRAMEWORKS_SURFACE_INCLUDE_BUFFER_QUEUE_H

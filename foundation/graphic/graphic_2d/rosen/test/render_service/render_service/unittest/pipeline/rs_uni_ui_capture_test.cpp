@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUniUiCaptureTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -350,4 +350,4 @@ HWTEST_F(RSUniUiCaptureTest, ProcessSurfaceRenderNodeWithUni, TestSize.Level1)
     RSSurfaceRenderNode node(nodeId, context);
     rsUniUICaptureVisitor->ProcessSurfaceRenderNodeWithUni(node);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -23,7 +23,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_utils.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_xcomponent_controller.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 struct XComponentParams {
     int32_t elmtId = -1;
@@ -61,7 +61,7 @@ public:
         return iter->second;
     }
 
-    std::pair<RefPtr<OHOS::Ace::NativeXComponentImpl>, OH_NativeXComponent*> GetNativeXComponentFromXcomponentsMap(
+    std::pair<RefPtr<Keels::Ace::NativeXComponentImpl>, OH_NativeXComponent*> GetNativeXComponentFromXcomponentsMap(
         const std::string& xcomponentId)
     {
         auto idWithContainerId = xcomponentId + std::to_string(Container::CurrentId());
@@ -136,7 +136,7 @@ public:
 private:
     XComponentClient() = default;
     std::unordered_map<std::string, RefPtr<JSXComponentController>> jsXComponentControllersMap_;
-    std::unordered_map<std::string, std::pair<RefPtr<OHOS::Ace::NativeXComponentImpl>, OH_NativeXComponent*>>
+    std::unordered_map<std::string, std::pair<RefPtr<Keels::Ace::NativeXComponentImpl>, OH_NativeXComponent*>>
         nativeXcomponentsMap_;
     std::unordered_map<std::string, JSRef<JSVal>> jsValMap_;
 };
@@ -201,5 +201,5 @@ private:
     static void ParseImageAIOptions(const JSRef<JSVal>& jsValue);
     RefPtr<AceType> frameNode_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_XCOMPONENT_H

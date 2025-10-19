@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/swiper/swiper_event_hub.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t CALENDAR_WEEK_DAYS = 7;
 constexpr Dimension CALENDAR_DISTANCE_ADJUST_FOCUSED_EVENT = 4.0_vp;
@@ -326,4 +326,4 @@ int32_t CalendarMonthPattern::JudgeArea(const Offset& offset)
     }
     return (y * columnsOfData + x);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

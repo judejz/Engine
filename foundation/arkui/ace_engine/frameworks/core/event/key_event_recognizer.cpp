@@ -19,7 +19,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr int32_t LONG_PRESS_DURATION = 1;
@@ -587,4 +587,4 @@ void KeyEventRecognizer::clearPressedKey()
 {
     keys_.clear();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

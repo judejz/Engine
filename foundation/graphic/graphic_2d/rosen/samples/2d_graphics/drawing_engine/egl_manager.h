@@ -21,7 +21,7 @@
 #include "GLES3/gl32.h"
 #include "window.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class EGLManager {
 public:
@@ -43,5 +43,5 @@ private:
     EGLConfig eglConfig_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

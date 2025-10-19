@@ -25,7 +25,7 @@
 #include "platform/common/rs_log.h"
 #include "transaction/rs_marshalling_helper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSRenderParticleAnimation::RSRenderParticleAnimation(AnimationId id, const PropertyId& propertyId,
     const std::vector<std::shared_ptr<ParticleRenderParams>>& particlesRenderParams)
@@ -200,4 +200,4 @@ bool RSRenderParticleAnimation::ParseParam(Parcel& parcel)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

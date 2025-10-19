@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_TEXT_BLOB_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_TEXT_BLOB_H
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 
 enum class TestingTextEncoding {
     UTF8,
@@ -35,5 +35,5 @@ public:
         return std::make_shared<TestingTextBlob>();
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_TEXT_BLOB_H

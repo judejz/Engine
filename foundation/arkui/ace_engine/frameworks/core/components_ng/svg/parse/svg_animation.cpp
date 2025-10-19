@@ -20,7 +20,7 @@
 #include "bridge/common/dom/dom_type.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const char ANIMATION_FILL_MODE_FREEZE[] = "freeze";
 const char ANIMATION_CALC_MODE_DISCRETE[] = "discrete";
@@ -203,4 +203,4 @@ template void SvgAnimation::CreatePropertyAnimation(
     const Dimension& originalValue, std::function<void(Dimension)>&& callback);
 template void SvgAnimation::CreatePropertyAnimation(
     const double& originalValue, std::function<void(double)>&& callback);
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

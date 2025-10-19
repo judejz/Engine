@@ -23,7 +23,7 @@
 #include <algorithm>
 #include <climits>
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 using namespace HdiCodecNamespace;
 
@@ -290,7 +290,7 @@ uint32_t HeifHardwareDecoder::DoDecode(
         "input size < %{public}zu", MIN_SIZE_OF_INPUT);
     IF_TRUE_RETURN_VAL_WITH_MSG(
         heifDecoderImpl_ == nullptr, Media::ERR_IMAGE_DECODE_FAILED, "failed to create heif decoder");
-    if (OHOS::system::GetBoolParameter("image.codec.dump", false)) {
+    if (Keels::system::GetBoolParameter("image.codec.dump", false)) {
         DumpInput(gridInfo, inputs);
     }
     IF_TRUE_RETURN_VAL(!IsHardwareDecodeSupported(gridInfo), Media::ERR_IMAGE_HW_DECODE_UNSUPPORT);
@@ -317,7 +317,7 @@ uint32_t HeifHardwareDecoder::DoDecode(
     releaseThread_ = thread([this] { this->ReleaseDecoder(); });
     IF_TRUE_RETURN_VAL_WITH_MSG(hasErr_, Media::ERR_IMAGE_DECODE_FAILED, "err occured during decode");
     FlushOutput();
-    if (OHOS::system::GetBoolParameter("image.codec.dump", false)) {
+    if (Keels::system::GetBoolParameter("image.codec.dump", false)) {
         DumpOutput();
     }
     return Media::SUCCESS;
@@ -616,4 +616,4 @@ bool HeifHardwareDecoder::HasError()
     std::lock_guard<std::mutex> lk(errMtx_);
     return hasErr_;
 }
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

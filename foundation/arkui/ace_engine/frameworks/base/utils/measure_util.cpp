@@ -17,7 +17,7 @@
 #include "base/geometry/size.h"
 #include "core/components/custom_paint/render_custom_paint.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 double MeasureUtil::MeasureText(const MeasureContext& context)
 {
     return RenderCustomPaint::PaintMeasureText(context);
@@ -27,4 +27,4 @@ Size MeasureUtil::MeasureTextSize(const MeasureContext& context)
 {
     return RenderCustomPaint::MeasureTextSize(context);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

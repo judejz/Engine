@@ -26,7 +26,7 @@
 #undef LOG_TAG
 #define LOG_TAG "HeifFormatAgent"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 
@@ -159,4 +159,4 @@ uint64_t HeifFormatAgent::EndianSwap64(uint64_t value)
             ((value & 0x00FF000000000000ULL) >> (SHIFT_BASE * TIMES_FIVE)) | ((value) >> (SHIFT_BASE * TIMES_SEVEN)));
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

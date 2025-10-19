@@ -29,7 +29,7 @@
 #include "core/common/task_runner_adapter.h"
 #include "core/common/task_runner_adapter_factory.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr int32_t NORMAL_CHECK_PERIOD = 3;
@@ -429,4 +429,4 @@ void WatchDog::DefusingBomb(int32_t instanceId)
         IMMEDIATELY_PERIOD, "ArkUIWatchDogDefusingBomb");
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

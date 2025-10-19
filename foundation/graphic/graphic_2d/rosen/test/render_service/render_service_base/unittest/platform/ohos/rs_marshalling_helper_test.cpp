@@ -59,7 +59,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSMarshallingHelperTest : public testing::Test {
 public:
@@ -1506,4 +1506,4 @@ HWTEST_F(RSMarshallingHelperTest, UnmarshallingTest040, TestSize.Level1)
     EXPECT_FALSE(RSMarshallingHelper::Unmarshalling(parcel, first, args));
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

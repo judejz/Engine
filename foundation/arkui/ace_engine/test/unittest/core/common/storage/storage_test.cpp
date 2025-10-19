@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class StorageTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -140,4 +140,4 @@ HWTEST_F(StorageTest, CastToStorageTest005, TestSize.Level1)
     std::string testString = distributedStorage->GetString("test");
     EXPECT_EQ(testString, FALSE_TEST);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

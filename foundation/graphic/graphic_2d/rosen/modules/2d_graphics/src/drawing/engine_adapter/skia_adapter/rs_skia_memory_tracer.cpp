@@ -15,7 +15,7 @@
 
 #include "rs_skia_memory_tracer.h"
 #include <numeric>
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr uint32_t MEMUNIT_RATE = 1024;
 
 SkiaMemoryTracer::SkiaMemoryTracer(const std::vector<ResourcePair>& resourceMap, bool itemizeType)
@@ -200,4 +200,4 @@ float SkiaMemoryTracer::ConvertToMB(const TraceValue& value)
     return value.value;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -19,7 +19,7 @@
 #include "platform/common/rs_system_properties.h"
 #include "rs_transaction.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::once_flag RSSyncTransactionController::flag_;
 RSSyncTransactionController* RSSyncTransactionController::instance_ = nullptr;
@@ -88,4 +88,4 @@ void RSSyncTransactionController::CloseSyncTransaction()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

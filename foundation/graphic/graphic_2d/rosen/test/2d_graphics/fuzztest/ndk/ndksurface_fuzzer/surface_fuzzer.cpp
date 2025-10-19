@@ -28,7 +28,7 @@
 #include "drawing_gpu_context.h"
 #include "drawing_surface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void SurfaceFuzzTest000(const uint8_t* data, size_t size)
@@ -46,12 +46,12 @@ void SurfaceFuzzTest000(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::SurfaceFuzzTest000(data, size);
+    Keels::Rosen::Drawing::SurfaceFuzzTest000(data, size);
     return 0;
 }

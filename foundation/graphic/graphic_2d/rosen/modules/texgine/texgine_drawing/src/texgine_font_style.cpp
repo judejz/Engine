@@ -15,7 +15,7 @@
 
 #include "texgine_font_style.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 TexgineFontStyle::TexgineFontStyle() : fontStyle_(std::make_shared<RSFontStyle>()) {}
@@ -64,4 +64,4 @@ int TexgineFontStyle::GetWidth() const
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

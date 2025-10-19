@@ -29,12 +29,12 @@
 #include <parameters.h>
 
 const bool G_IS_HM_SYMBOL_TXT_ENABLE =
-    (std::atoi(OHOS::system::GetParameter("persist.sys.graphic.hmsymboltxt.enable", "1").c_str()) != 0);
+    (std::atoi(Keels::system::GetParameter("persist.sys.graphic.hmsymboltxt.enable", "1").c_str()) != 0);
 #else
 const bool G_IS_HM_SYMBOL_TXT_ENABLE = true;
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 static Drawing::Paint ConvertDecorStyle(const ParagraphPainter::DecorationStyle& decorStyle,
@@ -275,4 +275,4 @@ void RSCanvasParagraphPainter::restore()
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

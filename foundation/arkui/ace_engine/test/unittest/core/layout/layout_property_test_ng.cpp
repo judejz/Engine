@@ -36,7 +36,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::optional<float> ZERO { 0.0 };
@@ -1972,4 +1972,4 @@ HWTEST_F(LayoutPropertyTestNg, ConstraintEqual002, TestSize.Level1)
     bResult = layoutProperty->ConstraintEqual(preLayoutTemp, preContentTemp); // 1080
     EXPECT_TRUE(bResult);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -19,8 +19,8 @@
 #include "core/components_ng/pattern/menu/menu_item_group/menu_item_group_view.h"
 #include "core/common/container.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkMenuItemGroupCreateByString(const char* header, const char* footer)

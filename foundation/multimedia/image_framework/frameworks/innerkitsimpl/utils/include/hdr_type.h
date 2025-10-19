@@ -16,7 +16,7 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_HDR_TYPE_H
 #define FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_HDR_TYPE_H
 #include <vector>
-namespace OHOS {
+namespace Keels {
 namespace Media {
 enum class ImageHdrType : int32_t {
     UNKNOWN,
@@ -91,6 +91,6 @@ struct HdrMetadata {
     HDRVividExtendMetadata extendMeta;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_HDR_TYPE_H

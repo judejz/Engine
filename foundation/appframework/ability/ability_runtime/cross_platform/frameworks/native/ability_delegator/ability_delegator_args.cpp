@@ -16,7 +16,7 @@
 #include "ability_delegator_args.h"
 #include "hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 const std::string AbilityDelegatorArgs::KEY_TEST_BUNDLE_NAME { "-b" };
 const std::string AbilityDelegatorArgs::KEY_TEST_PACKAGE_NAME { "-p" };
@@ -84,4 +84,4 @@ std::string AbilityDelegatorArgs::GetParamValue(const std::string& key) const
     return "";
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

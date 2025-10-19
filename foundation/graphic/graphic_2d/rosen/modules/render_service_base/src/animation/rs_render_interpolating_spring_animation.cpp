@@ -21,7 +21,7 @@
 #include "pipeline/rs_render_node.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr float SECOND_TO_MILLISECOND = 1e3;
@@ -255,4 +255,4 @@ void RSRenderInterpolatingSpringAnimation::CallLogicallyFinishCallback() const
     RSMessageProcessor::Instance().AddUIMessage(ExtractPid(animationId), std::move(command));
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

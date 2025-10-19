@@ -20,7 +20,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct JsErrorObject {
     std::string name;
     std::string message;
@@ -30,6 +30,6 @@ class ACE_FORCE_EXPORT ExceptionHandler {
 public:
     static void HandleJsException(const std::string& exceptionMsg, const JsErrorObject& errorInfo);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif

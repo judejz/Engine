@@ -25,7 +25,7 @@
 #include "hilog_cmd.h"
 #include "seq_packet_socket_client.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 
@@ -113,5 +113,5 @@ int LogIoctl::Request(const T1& rqst, std::function<int(const T2& rsp)> handle)
     return handle(rsp);
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif // LOG_IOCTL_H

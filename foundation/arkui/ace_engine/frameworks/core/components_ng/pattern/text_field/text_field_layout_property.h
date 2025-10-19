@@ -27,7 +27,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT TextFieldLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(TextFieldLayoutProperty, LayoutProperty);
 
@@ -277,6 +277,6 @@ protected:
 
     ACE_DISALLOW_COPY_AND_MOVE(TextFieldLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_TEXT_FIELD_LAYOUT_PROPERTY_H

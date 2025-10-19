@@ -49,7 +49,7 @@
 #include "frameworks/core/components_ng/svg/svg_fit_convertor.h"
 #include "frameworks/core/components_ng/svg/svg_ulils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 const char DOM_SVG_STYLE[] = "style";
@@ -372,4 +372,4 @@ void SvgDom::SetColorFilter(const std::optional<ImageColorFilter>& colorFilter)
 {
     colorFilter_ = colorFilter;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

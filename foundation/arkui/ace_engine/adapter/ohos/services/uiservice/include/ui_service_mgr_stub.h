@@ -22,7 +22,7 @@
 #include <iremote_stub.h>
 #include <map>
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 /**
  * @class UIServiceMgrStub
@@ -46,5 +46,5 @@ private:
     std::map<uint32_t, RequestFuncType> requestFuncMap_;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_AAFWK_UI_SERVICE_MANAGER_STUB_H

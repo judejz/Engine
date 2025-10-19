@@ -20,7 +20,7 @@
 #include "core/common/recorder/event_recorder.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using RoutineCallbackEvent = std::function<void()>;
 using IndexCallbackEvent = std::function<void(int32_t, int32_t)>;
@@ -122,6 +122,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(StepperEventHub);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STEPPER_STEPPER_EVENT_HUB_H

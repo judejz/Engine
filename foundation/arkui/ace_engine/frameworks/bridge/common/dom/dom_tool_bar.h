@@ -21,7 +21,7 @@
 #include "core/components/tool_bar/tool_bar_item_component.h"
 #include "frameworks/bridge/common/dom/dom_tool_bar_item.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 constexpr int32_t TOOL_BAR_DEFAULT_SIZE = 5;
 constexpr int32_t TOOL_BAR_INVALID_INDEX = -1;
@@ -58,6 +58,6 @@ private:
     RefPtr<DOMNode> preToolBarItem_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_TOOL_BAR_H

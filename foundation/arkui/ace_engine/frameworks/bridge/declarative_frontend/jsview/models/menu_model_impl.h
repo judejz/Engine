@@ -18,7 +18,7 @@
 
 #include "frameworks/core/components_ng/pattern/menu/menu_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class MenuModelImpl : public MenuModel {
 public:
     void Create() override;
@@ -34,5 +34,5 @@ public:
     void SetItemDivider(const V2::ItemDivider& divider) override;
     void SetItemGroupDivider(const V2::ItemDivider& divider) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_MENU_MODEL_IMPL_H

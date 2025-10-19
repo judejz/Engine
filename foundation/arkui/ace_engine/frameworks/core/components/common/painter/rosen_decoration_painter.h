@@ -42,7 +42,7 @@ class SkImage;
 struct SkSize;
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class Border;
 class Offset;
@@ -117,6 +117,6 @@ public:
 #endif
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PAINTER_ROSEN_DECORATION_PAINTER_H

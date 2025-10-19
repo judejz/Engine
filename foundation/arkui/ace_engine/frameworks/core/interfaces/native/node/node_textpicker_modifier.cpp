@@ -27,7 +27,7 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t SIZE_OF_THREE = 3;
 constexpr int32_t POS_0 = 0;
@@ -39,7 +39,7 @@ const char DEFAULT_DELIMITER = '|';
 const int32_t ERROR_INT_CODE = -1;
 constexpr uint32_t MAX_SIZE = 12;
 std::string g_strValue;
-const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL, OHOS::Ace::FontStyle::ITALIC };
+const std::vector<Keels::Ace::FontStyle> FONT_STYLES = { Keels::Ace::FontStyle::NORMAL, Keels::Ace::FontStyle::ITALIC };
 
 void SetTextPickerBackgroundColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
@@ -368,7 +368,7 @@ ArkUI_CharPtr GetTextPickerSelectedTextStyle(ArkUINodeHandle node)
     g_strValue = g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
     g_strValue = g_strValue + families + ";";
     g_strValue =
-        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(OHOS::Ace::FontStyle::NORMAL));
+        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(Keels::Ace::FontStyle::NORMAL));
     return g_strValue.c_str();
 }
 
@@ -396,7 +396,7 @@ ArkUI_CharPtr GetTextPickerTextStyle(ArkUINodeHandle node)
     g_strValue = g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
     g_strValue = g_strValue + families + ";";
     g_strValue =
-        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(OHOS::Ace::FontStyle::NORMAL));
+        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(Keels::Ace::FontStyle::NORMAL));
     return g_strValue.c_str();
 }
 
@@ -424,7 +424,7 @@ ArkUI_CharPtr GetTextPickerDisappearTextStyle(ArkUINodeHandle node)
     g_strValue = g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
     g_strValue = g_strValue + families + ";";
     g_strValue =
-        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(OHOS::Ace::FontStyle::NORMAL));
+        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(Keels::Ace::FontStyle::NORMAL));
     return g_strValue.c_str();
 }
 
@@ -440,9 +440,9 @@ void SetTextPickerDivider(
 
     NG::ItemDivider divider;
     divider.color = Color(color);
-    divider.strokeWidth = Dimension(values[POS_0], static_cast<OHOS::Ace::DimensionUnit>(units[POS_0]));
-    divider.startMargin = Dimension(values[POS_1], static_cast<OHOS::Ace::DimensionUnit>(units[POS_1]));
-    divider.endMargin = Dimension(values[POS_2], static_cast<OHOS::Ace::DimensionUnit>(units[POS_2]));
+    divider.strokeWidth = Dimension(values[POS_0], static_cast<Keels::Ace::DimensionUnit>(units[POS_0]));
+    divider.startMargin = Dimension(values[POS_1], static_cast<Keels::Ace::DimensionUnit>(units[POS_1]));
+    divider.endMargin = Dimension(values[POS_2], static_cast<Keels::Ace::DimensionUnit>(units[POS_2]));
 
     TextPickerModelNG::SetDivider(frameNode, divider);
 }
@@ -675,4 +675,4 @@ void SetTextPickerOnChange(ArkUINodeHandle node, void* extraParam)
     TextPickerModelNG::SetOnCascadeChange(frameNode, std::move(onChangeEvent));
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

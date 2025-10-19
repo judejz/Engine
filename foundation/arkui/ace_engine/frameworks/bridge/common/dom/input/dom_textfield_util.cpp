@@ -17,7 +17,7 @@
 
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 const TextInputAction INPUT_TEXTINPUTACTION_VALUE_DEFAULT = TextInputAction::UNSPECIFIED;
@@ -418,4 +418,4 @@ bool DOMTextFieldUtil::IsRadiusStyle(const std::string& style)
             style == DOM_BORDER_RADIUS);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

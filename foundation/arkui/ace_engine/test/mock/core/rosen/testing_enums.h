@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_ENUMS_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_ENUMS_H
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 enum class BlendMode {
     CLEAR,
     SRC,
@@ -48,5 +48,5 @@ enum class BlendMode {
     COLOR,
     LUMINOSITY,
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_ENUMS_H

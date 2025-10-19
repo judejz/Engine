@@ -25,7 +25,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void MenuItemModelNG::Create(const RefPtr<UINode>& customNode)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -343,4 +343,4 @@ void MenuItemModelNG::SetSelectIconSymbol(
         menuProperty->SetSelectSymbol(symbolApply);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

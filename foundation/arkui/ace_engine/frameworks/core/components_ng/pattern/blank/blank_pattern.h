@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/blank/blank_paint_method.h"
 #include "core/components_ng/pattern/blank/blank_paint_property.h"
 #include "core/components_ng/pattern/pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class BlankPattern : public Pattern {
@@ -62,6 +62,6 @@ public:
 private:
     RefPtr<FrameNode> GetParentFrameNode(RefPtr<FrameNode> node);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_BLANK_BLANK_PATTERN_H

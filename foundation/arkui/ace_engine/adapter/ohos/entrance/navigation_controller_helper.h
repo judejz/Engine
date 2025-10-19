@@ -18,10 +18,10 @@
 
 #include "interfaces/inner_api/ace/navigation_controller.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class NavigationControllerHelper {
 public:
     static NavigationController* GetNavigationController(UIContent* uiContent, const std::string& navigationId);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_NAVIGATION_CONTROLLER_HELPER_H

@@ -14,8 +14,8 @@
  */
 #include "transact_surface_delegator_proxy.h"
 
-namespace OHOS {
+namespace Keels {
 TransactSurfaceDelegatorProxy::TransactSurfaceDelegatorProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<ITransactSurfaceDelegator>(impl)
 {}
-} // namespace OHOS
+} // namespace Keels

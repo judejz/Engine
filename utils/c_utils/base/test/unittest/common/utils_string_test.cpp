@@ -21,7 +21,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 class UtilsStringTest : public testing::Test
 {
@@ -666,4 +666,4 @@ HWTEST_F(UtilsStringTest, DexToHexString_01, TestSize.Level0)
     EXPECT_EQ(result, "abcdef");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

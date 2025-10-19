@@ -20,7 +20,7 @@
 #include "bridge/common/dom/dom_type.h"
 #include "frameworks/core/components/common/painter/rosen_svg_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 SvgMask::SvgMask() : SvgQuote() {}
 
@@ -129,4 +129,4 @@ bool SvgMask::ParseAndSetSpecializedAttr(const std::string& name, const std::str
     return false;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

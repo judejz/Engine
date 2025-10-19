@@ -37,7 +37,7 @@
 #include "core/image/sk_image_cache.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // BT.709
 constexpr float LUMR = 0.2126f;
@@ -588,7 +588,7 @@ void CustomPaintPaintMethod::FillRect(const Rect& rect)
     RSSamplingOptions options;
     InitImagePaint(nullptr, &brush, options);
     brush.SetAntiAlias(antiAlias_);
-    if (state_.fillState.GetPaintStyle() == OHOS::Ace::PaintStyle::Color) {
+    if (state_.fillState.GetPaintStyle() == Keels::Ace::PaintStyle::Color) {
         brush.SetColor(state_.fillState.GetColor().GetValue());
     }
     RSRect rsRect(rect.Left(), rect.Top(), rect.Right(), +rect.Bottom());
@@ -600,7 +600,7 @@ void CustomPaintPaintMethod::FillRect(const Rect& rect)
     }
     if (state_.globalState.HasGlobalAlpha()) {
         double alpha = 1.0;
-        if (state_.fillState.GetPaintStyle() == OHOS::Ace::PaintStyle::Color) {
+        if (state_.fillState.GetPaintStyle() == Keels::Ace::PaintStyle::Color) {
             alpha = static_cast<double>(state_.fillState.GetColor().GetAlpha()) / MAX_GRAYSCALE;
         }
         brush.SetAlphaF(state_.globalState.GetAlpha() * alpha);
@@ -709,7 +709,7 @@ void CustomPaintPaintMethod::Fill()
     RSSamplingOptions options;
     InitImagePaint(nullptr, &brush, options);
     brush.SetAntiAlias(antiAlias_);
-    if (state_.fillState.GetPaintStyle() == OHOS::Ace::PaintStyle::Color) {
+    if (state_.fillState.GetPaintStyle() == Keels::Ace::PaintStyle::Color) {
         brush.SetColor(state_.fillState.GetColor().GetValue());
     }
     if (state_.fillState.GetGradient().IsValid() && state_.fillState.GetPaintStyle() == PaintStyle::Gradient) {
@@ -719,7 +719,7 @@ void CustomPaintPaintMethod::Fill()
         UpdatePaintShader(state_.fillState.GetPatternValue(), nullptr, &brush);
     }
     if (state_.globalState.HasGlobalAlpha()) {
-        if (state_.fillState.GetPaintStyle() == OHOS::Ace::PaintStyle::Color) {
+        if (state_.fillState.GetPaintStyle() == Keels::Ace::PaintStyle::Color) {
             brush.SetAlphaF(state_.globalState.GetAlpha() *
                             static_cast<double>(state_.fillState.GetColor().GetAlpha()) / MAX_GRAYSCALE);
         } else {
@@ -762,7 +762,7 @@ void CustomPaintPaintMethod::Path2DFill()
     RSSamplingOptions options;
     InitImagePaint(nullptr, &brush, options);
     brush.SetAntiAlias(antiAlias_);
-    if (state_.fillState.GetPaintStyle() == OHOS::Ace::PaintStyle::Color) {
+    if (state_.fillState.GetPaintStyle() == Keels::Ace::PaintStyle::Color) {
         brush.SetColor(state_.fillState.GetColor().GetValue());
     }
     if (state_.fillState.GetGradient().IsValid() && state_.fillState.GetPaintStyle() == PaintStyle::Gradient) {
@@ -772,7 +772,7 @@ void CustomPaintPaintMethod::Path2DFill()
         UpdatePaintShader(state_.fillState.GetPatternValue(), nullptr, &brush);
     }
     if (state_.globalState.HasGlobalAlpha()) {
-        if (state_.fillState.GetPaintStyle() == OHOS::Ace::PaintStyle::Color) {
+        if (state_.fillState.GetPaintStyle() == Keels::Ace::PaintStyle::Color) {
             brush.SetAlphaF(state_.globalState.GetAlpha() *
                             static_cast<double>(state_.fillState.GetColor().GetAlpha()) / MAX_GRAYSCALE);
         } else {
@@ -2160,4 +2160,4 @@ void CustomPaintPaintMethod::UpdateFillTextStyleForeground(RSTextStyle& txtStyle
     }
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -24,7 +24,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr uint32_t SHOW_TIME = 250; // unit is ms.
 constexpr uint32_t HIDE_TIME = 250; // unit is ms.
@@ -373,6 +373,6 @@ private:
     Color fontSecondaryColor_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_POPUP_POPUP_THEME_H

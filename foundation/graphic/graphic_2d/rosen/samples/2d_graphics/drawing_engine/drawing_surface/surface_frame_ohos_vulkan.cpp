@@ -15,7 +15,7 @@
 
 #include "surface_frame_ohos_vulkan.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 SurfaceFrameOhosVulkan::SurfaceFrameOhosVulkan(std::shared_ptr<Drawing::Surface> surface, int32_t width, int32_t height)
@@ -44,4 +44,4 @@ Drawing::Surface* SurfaceFrameOhosVulkan::GetSurface()
     return surface_ != nullptr ? surface_.get() : nullptr;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

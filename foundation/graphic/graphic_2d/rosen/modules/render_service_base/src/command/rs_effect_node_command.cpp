@@ -19,7 +19,7 @@
 #include "pipeline/rs_render_node_gc.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 void EffectNodeCommandHelper::Create(RSContext& context, NodeId id, bool isTextureExportNode)
@@ -30,4 +30,4 @@ void EffectNodeCommandHelper::Create(RSContext& context, NodeId id, bool isTextu
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

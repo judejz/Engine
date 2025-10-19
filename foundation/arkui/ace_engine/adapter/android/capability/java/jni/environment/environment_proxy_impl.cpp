@@ -18,11 +18,11 @@
 #include "adapter/android/capability/java/jni/environment/environment_impl.h"
 #include "adapter/android/capability/java/jni/environment/environment_jni.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 RefPtr<Environment> EnvironmentProxyImpl::GetEnvironment(const RefPtr<TaskExecutor>& taskExecutor) const
 {
     return AceType::MakeRefPtr<EnvironmentImpl>(taskExecutor);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

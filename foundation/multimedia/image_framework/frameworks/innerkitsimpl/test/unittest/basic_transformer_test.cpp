@@ -19,8 +19,8 @@
 #include "basic_transformer.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 constexpr int32_t PIXEL_MAP_MAX_RAM_SIZE = 600 * 1024 * 1024;
 class BasicTransformerTest : public testing::Test {
@@ -149,4 +149,4 @@ HWTEST_F(BasicTransformerTest, GetAroundPixelRGB565Test001, TestSize.Level3)
     GTEST_LOG_(INFO) << "BasicTransformerTest: GetAroundPixelRGB565Test001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

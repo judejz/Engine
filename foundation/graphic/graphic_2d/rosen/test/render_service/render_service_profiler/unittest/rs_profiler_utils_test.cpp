@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSProfilerUtilsTest : public testing::Test {
 public:
     static void SetUpTestCase() {};
@@ -155,4 +155,4 @@ HWTEST_F(RSProfilerUtilsTest, UtilsIdRoutineTest, testing::ext::TestSize.Level1)
     EXPECT_TRUE(Utils::IsNodeIdPatched(Utils::PatchNodeId(id)));
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

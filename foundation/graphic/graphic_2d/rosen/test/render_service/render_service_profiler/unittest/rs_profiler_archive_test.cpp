@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSProfilerArchiveTest : public testing::Test {
 public:
     static void SetUpTestCase() {};
@@ -247,4 +247,4 @@ HWTEST_F(RSProfilerArchiveTest, SerializeVectorCustomSerializerTest, testing::ex
     EXPECT_EQ(initial, result);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -26,7 +26,7 @@
 #include "render_context/render_context.h"
 #include <unordered_map>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RenderContextSample : public IBufferConsumerListenerClazz {
@@ -88,6 +88,6 @@ private:
     static void OnPrepareCompleted(sptr<Surface>& surface, const struct PrepareCompleteParam& param, void* data);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HELLO_COMPOSER_H

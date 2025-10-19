@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class NativeDrawingPointTest : public testing::Test {
@@ -57,4 +57,4 @@ HWTEST_F(NativeDrawingPointTest, NativeDrawingPointTest_PointGetAndSet001, TestS
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -50,7 +50,7 @@
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float SHEET_VISIABLE_ALPHA = 1.0f;
 constexpr float SHEET_INVISIABLE_ALPHA = 0.0f;
@@ -2306,4 +2306,4 @@ void SheetPresentationPattern::OverlaySheetSpringBack()
     CHECK_NULL_VOID(overlayManager);
     overlayManager->SheetSpringBack();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

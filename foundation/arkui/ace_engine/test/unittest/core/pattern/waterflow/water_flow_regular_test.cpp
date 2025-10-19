@@ -14,7 +14,7 @@
  */
 #include "test/unittest/core/pattern/waterflow/water_flow_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // TEST non-segmented layout
 
 /**
@@ -209,4 +209,4 @@ HWTEST_F(WaterFlowTestNg, Property014, TestSize.Level1)
         EXPECT_LE(rect.Height(), 250.f);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

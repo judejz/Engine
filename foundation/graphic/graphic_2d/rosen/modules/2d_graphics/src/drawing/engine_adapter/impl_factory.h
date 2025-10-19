@@ -49,7 +49,7 @@
 #include "impl_interface/text_blob_builder_impl.h"
 #include "impl_interface/memory_stream_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class Matrix;
@@ -105,5 +105,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

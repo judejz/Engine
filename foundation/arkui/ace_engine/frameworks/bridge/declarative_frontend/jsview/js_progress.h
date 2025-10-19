@@ -20,7 +20,7 @@
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "core/components_ng/pattern/progress/progress_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 enum class ProgressStyle {
     Linear,
@@ -54,5 +54,5 @@ private:
     static void JsSetCommonOptions(const JSCallbackInfo& info);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_PROGRESS_H

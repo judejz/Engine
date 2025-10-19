@@ -19,7 +19,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 bool InputManager::GetDeviceIds(std::vector<int32_t>& resDeviceIds)
 {
@@ -72,4 +72,4 @@ bool InputManager::IsKeyboardConnected()
         [](int32_t id) { return GetKeyboardType(id) == KeyboardType::ALPHABETICKEYBOARD; });
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

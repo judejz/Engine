@@ -18,9 +18,9 @@
 #include "bridge/cj_frontend/cppview/lazy_foreach.h"
 #include "core/components_ng/base/view_stack_model.h"
 
-using namespace OHOS::Ace::Framework;
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
+using namespace Keels::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
 
 extern "C" {
 void FfiOHOSAceFrameworkLazyForEachCreate(int64_t viewID, int64_t parentViewID, int64_t lazyForEachFuncsID)

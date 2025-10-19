@@ -20,7 +20,7 @@
 #include "core/components/navigation_bar/navigation_bar_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMNavigationMenu final : public DOMNode {
     DECLARE_ACE_TYPE(DOMNavigationMenu, DOMNode);
@@ -51,6 +51,6 @@ private:
     RefPtr<NavigationBarComponent> navigationBar_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_NAVIGATION_MENU_H

@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSInnovationTest : public testing::Test {
 public:
@@ -83,4 +83,4 @@ HWTEST_F(RSInnovationTest, ResetParallelCompositionFuncTest, TestSize.Level1)
     RSInnovation::CloseInnovationSo();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

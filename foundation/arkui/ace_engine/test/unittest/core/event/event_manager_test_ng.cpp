@@ -17,7 +17,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void EventManagerTestNg::SetUpTestSuite()
 {
     MockContainer::SetUp();
@@ -1275,7 +1275,7 @@ HWTEST_F(EventManagerTestNg, EventManagerTest029, TestSize.Level1)
      * @tc.steps: step1. Create renderNode.
      * @tc.expected: renderNode is not null.
      */
-    auto animatablePoperties = AceType::MakeRefPtr<OHOS::Ace::AnimatableProperties>();
+    auto animatablePoperties = AceType::MakeRefPtr<Keels::Ace::AnimatableProperties>();
     auto renderNode = AceType::DynamicCast<RenderNode>(animatablePoperties);
 
     /**
@@ -1791,4 +1791,4 @@ HWTEST_F(EventManagerTestNg, ParallelRecognizerAxisDirection001, TestSize.Level1
     ASSERT_NE(parallelVerticalFree, nullptr);
     EXPECT_EQ(parallelVerticalFree->GetAxisDirection(), Axis::FREE);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

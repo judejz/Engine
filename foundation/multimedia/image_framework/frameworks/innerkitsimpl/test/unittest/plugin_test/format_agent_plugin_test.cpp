@@ -32,10 +32,10 @@
 #include "webp_format_agent.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImageSourceUtil;
+using namespace Keels::Media;
+using namespace Keels::ImageSourceUtil;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_GIF_PATH = "/data/local/tmp/image/test.gif";
 static const std::string IMAGE_INPUT_BMP_PATH = "/data/local/tmp/image/test.bmp";
@@ -807,4 +807,4 @@ HWTEST_F(FormatAgentPluginTest, JpegFormatAgentPluginTest007, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: JpegFormatAgentPluginTest007 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

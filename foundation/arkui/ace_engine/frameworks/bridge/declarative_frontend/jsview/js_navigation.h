@@ -20,7 +20,7 @@
 #include "frameworks/core/components/navigation_bar/navigation_container_component.h"
 #include "frameworks/core/components_ng/pattern/navigation/navigation_declaration.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSNavigation : public JSContainerBase {
 public:
@@ -63,6 +63,6 @@ public:
     static void SetIgnoreLayoutSafeArea(const JSCallbackInfo& info);
     static void SetSystemBarStyle(const JSCallbackInfo& info);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_NAVIGATION_VIEW_H

@@ -31,7 +31,7 @@
 #include "refbase.h"
 #include "flat_obj.h"
 
-namespace OHOS {
+namespace Keels {
 
 class Parcel;
 
@@ -898,5 +898,5 @@ sptr<T> Parcel::ReadStrongParcelable()
     return res;
 }
 
-} // namespace OHOS
+} // namespace Keels
 #endif

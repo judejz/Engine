@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr double FORM_WIDTH = 100.0f;
 constexpr double FORM_HEIGHT = 100.0f;
@@ -49,8 +49,8 @@ HWTEST_F(FormRenderDelegateProxyTest, FormRenderDelegateProxyTest_001, TestSize.
         new FormRendererDelegateProxy(static_cast<FormRendererDelegateProxy>(iremoteObject));
     ASSERT_NE(renderDelegate, nullptr);
 
-    OHOS::AAFwk::Want newWant;
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AAFwk::Want newWant;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formJsInfo.bundleName = "bundleName";
     formJsInfo.moduleName = "moduleName";
     formJsInfo.formId = 1;
@@ -59,7 +59,7 @@ HWTEST_F(FormRenderDelegateProxyTest, FormRenderDelegateProxyTest_001, TestSize.
 
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     ASSERT_NE(rsNode, nullptr);
 
     EXPECT_CALL(*iremoteObject, SendRequest(_, _, _, _)).Times(1).WillRepeatedly(Return(ERR_OK));
@@ -80,8 +80,8 @@ HWTEST_F(FormRenderDelegateProxyTest, FormRenderDelegateProxyTest_002, TestSize.
         new FormRendererDelegateProxy(static_cast<FormRendererDelegateProxy>(iremoteObject));
     ASSERT_NE(renderDelegate, nullptr);
 
-    OHOS::AAFwk::Want newWant;
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AAFwk::Want newWant;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formJsInfo.bundleName = "bundleName";
     formJsInfo.moduleName = "moduleName";
     formJsInfo.formId = 1;
@@ -89,7 +89,7 @@ HWTEST_F(FormRenderDelegateProxyTest, FormRenderDelegateProxyTest_002, TestSize.
 
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     ASSERT_NE(rsNode, nullptr);
 
     EXPECT_CALL(*iremoteObject, SendRequest(_, _, _, _)).Times(1).WillRepeatedly(Return(ERR_OK));
@@ -112,7 +112,7 @@ HWTEST_F(FormRenderDelegateProxyTest, FormRenderDelegateProxyTest_003, TestSize.
 
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     ASSERT_NE(rsNode, nullptr);
 
     EXPECT_CALL(*iremoteObject, SendRequest(_, _, _, _)).Times(1).WillRepeatedly(Return(ERR_OK));
@@ -135,7 +135,7 @@ HWTEST_F(FormRenderDelegateProxyTest, FormRenderDelegateProxyTest_004, TestSize.
 
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     ASSERT_NE(rsNode, nullptr);
 
     EXPECT_CALL(*iremoteObject, SendRequest(_, _, _, _)).Times(1).WillRepeatedly(Return(ERR_OK));
@@ -234,4 +234,4 @@ HWTEST_F(FormRenderDelegateProxyTest, FormRenderDelegateProxyTest_009, TestSize.
     EXPECT_CALL(*iremoteObject, SendRequest(_, _, _, _)).Times(1).WillRepeatedly(Return(ERR_INVALID_VALUE));
     EXPECT_EQ(renderDelegate->OnGetRectRelativeToWindow(top, left), ERR_INVALID_VALUE);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

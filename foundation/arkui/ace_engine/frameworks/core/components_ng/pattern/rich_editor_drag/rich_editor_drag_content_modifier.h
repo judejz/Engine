@@ -20,7 +20,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/base/modifier.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RichEditorDragContentModifier : public ContentModifier {
     DECLARE_ACE_TYPE(RichEditorDragContentModifier, ContentModifier);
 
@@ -33,6 +33,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(RichEditorDragContentModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RICH_EDITOR_DRAG_RICH_EDITOR_DRAG_CONTENT_MODIFIER_H

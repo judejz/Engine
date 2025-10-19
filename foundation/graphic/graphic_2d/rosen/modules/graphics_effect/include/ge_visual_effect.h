@@ -23,7 +23,7 @@
 
 #include "ge_shader_filter_params.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -67,6 +67,6 @@ private:
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GRAPHICS_EFFECT_GE_VISUAL_EFFECT_H

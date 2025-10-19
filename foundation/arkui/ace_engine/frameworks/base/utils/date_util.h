@@ -19,7 +19,7 @@
 #include <cstdint>
 #include <ctime>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct Date {
     Date() = default;
@@ -38,6 +38,6 @@ struct Date {
     uint32_t week = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_DATE_UTIL_H

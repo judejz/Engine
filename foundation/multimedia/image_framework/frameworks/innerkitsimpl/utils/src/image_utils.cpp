@@ -56,7 +56,7 @@
 #undef LOG_TAG
 #define LOG_TAG "imageUtils"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 using namespace MultimediaPlugin;
@@ -375,7 +375,7 @@ int32_t ImageUtils::SurfaceBuffer_Reference(void* buffer)
         IMAGE_LOGE("parameter error, please check input parameter");
         return ERR_SURFACEBUFFER_REFERENCE_FAILED;
     }
-    OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(buffer);
+    Keels::RefBase* ref = reinterpret_cast<Keels::RefBase*>(buffer);
     ref->IncStrongRef(ref);
     return SUCCESS;
 }
@@ -386,7 +386,7 @@ int32_t ImageUtils::SurfaceBuffer_Unreference(void* buffer)
         IMAGE_LOGE("parameter error, please check input parameter");
         return ERR_SURFACEBUFFER_UNREFERENCE_FAILED;
     }
-    OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(buffer);
+    Keels::RefBase* ref = reinterpret_cast<Keels::RefBase*>(buffer);
     ref->DecStrongRef(ref);
     return SUCCESS;
 }
@@ -723,4 +723,4 @@ size_t ImageUtils::GetAstcBytesCount(const ImageInfo& imageInfo)
     return astcBytesCount;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

@@ -1,8 +1,8 @@
 {
   global:
     extern "C++" {
-      vtable?for?OHOS::DataShare::DataSharePredicates;
-      OHOS::DataShare::DataSharePredicates::*;
+      vtable?for?Keels::DataShare::DataSharePredicates;
+      Keels::DataShare::DataSharePredicates::*;
     };
   local:
     *;

@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {} // namespace
 class FormRenderDelegateStubTest : public testing::Test {
 public:
@@ -73,7 +73,7 @@ HWTEST_F(FormRenderDelegateStubTest, FormRenderDelegateStubTest_002, TestSize.Le
 
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     ASSERT_NE(rsNode, nullptr);
     rsNode->Marshalling(data);
     EXPECT_EQ(renderDelegate.HandleOnSurfaceCreate(data, reply), ERR_INVALID_VALUE);
@@ -96,11 +96,11 @@ HWTEST_F(FormRenderDelegateStubTest, FormRenderDelegateStubTest_003, TestSize.Le
 
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     ASSERT_NE(rsNode, nullptr);
     rsNode->Marshalling(data);
 
-    OHOS::AppExecFwk::FormJsInfo formJsInfo = {};
+    Keels::AppExecFwk::FormJsInfo formJsInfo = {};
     formJsInfo.bundleName = "bundleName";
     formJsInfo.moduleName = "moduleName";
     data.WriteParcelable(&formJsInfo);
@@ -127,16 +127,16 @@ HWTEST_F(FormRenderDelegateStubTest, FormRenderDelegateStubTest_004, TestSize.Le
 
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     ASSERT_NE(rsNode, nullptr);
     rsNode->Marshalling(data);
 
-    OHOS::AppExecFwk::FormJsInfo formJsInfo = {};
+    Keels::AppExecFwk::FormJsInfo formJsInfo = {};
     formJsInfo.bundleName = "bundleName";
     formJsInfo.moduleName = "moduleName";
     data.WriteParcelable(&formJsInfo);
 
-    OHOS::AAFwk::Want want = {};
+    Keels::AAFwk::Want want = {};
     data.WriteParcelable(&want);
     EXPECT_EQ(renderDelegate.HandleOnSurfaceCreate(data, reply), ERR_OK);
     data.WriteUint64(rsNode->GetId());
@@ -163,7 +163,7 @@ HWTEST_F(FormRenderDelegateStubTest, FormRenderDelegateStubTest_005, TestSize.Le
 
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     ASSERT_NE(rsNode, nullptr);
     rsNode->Marshalling(data);
     renderDelegate.HandleOnSurfaceCreate(data, reply);
@@ -193,4 +193,4 @@ HWTEST_F(FormRenderDelegateStubTest, FormRenderDelegateStubTest_006, TestSize.Le
     EXPECT_EQ(renderDelegate.HandleOnGetRectRelativeToWindow(data, reply), ERR_OK);
     GTEST_LOG_(INFO) << "FormRenderDelegateStubTest_006 end";
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

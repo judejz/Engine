@@ -36,10 +36,10 @@
 #define LOG_TAG "ImageColorSpaceTest"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImageSourceUtil;
+using namespace Keels::Media;
+using namespace Keels::ImageSourceUtil;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_JPEG_INCLUDE_ICC_PATH = "/data/local/tmp/image/jpeg_include_icc_profile.jpg";
 static const std::string IMAGE_OUTPUT_JPEG_INCLUDE_ICC_PATH = "/data/test/test_jpeg_include_icc_profile.jpg";
@@ -83,7 +83,7 @@ HWTEST_F(ImageColorSpaceTest, JpegColorSpaceDecode001, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 #ifdef IMAGE_COLORSPACE_FLAG
-    OHOS::ColorManager::ColorSpace grColorSpace = pixelMap->InnerGetGrColorSpace();
+    Keels::ColorManager::ColorSpace grColorSpace = pixelMap->InnerGetGrColorSpace();
     EXPECT_NE(grColorSpace.ToSkColorSpace(), nullptr);
     EXPECT_NE(grColorSpace.GetWhitePoint().size(), 0UL);
     EXPECT_NE(grColorSpace.GetXYZToRGB().size(), 0UL);
@@ -122,7 +122,7 @@ HWTEST_F(ImageColorSpaceTest, JpegColorSpaceEncode001, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMapOne.get(), nullptr);
 #ifdef IMAGE_COLORSPACE_FLAG
-    OHOS::ColorManager::ColorSpace grColorSpaceOne = pixelMapOne->InnerGetGrColorSpace();
+    Keels::ColorManager::ColorSpace grColorSpaceOne = pixelMapOne->InnerGetGrColorSpace();
     EXPECT_NE(grColorSpaceOne.ToSkColorSpace(), nullptr);
 #endif
 
@@ -132,7 +132,7 @@ HWTEST_F(ImageColorSpaceTest, JpegColorSpaceEncode001, TestSize.Level3)
      * @tc.expected: step3. packing colorspace success.
      */
     ImagePacker imagePacker;
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_INCLUDE_ICC_PATH, std::move(pixelMapOne));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_INCLUDE_ICC_PATH, std::move(pixelMapOne));
     ASSERT_NE(packSize, 0);
 
     /**
@@ -152,7 +152,7 @@ HWTEST_F(ImageColorSpaceTest, JpegColorSpaceEncode001, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMapTwo.get(), nullptr);
 #ifdef IMAGE_COLORSPACE_FLAG
-    OHOS::ColorManager::ColorSpace grColorSpaceTwo = pixelMapTwo->InnerGetGrColorSpace();
+    Keels::ColorManager::ColorSpace grColorSpaceTwo = pixelMapTwo->InnerGetGrColorSpace();
     EXPECT_NE(grColorSpaceTwo.ToSkColorSpace(), nullptr);
     EXPECT_EQ(grColorSpaceOne.GetWhitePoint(), grColorSpaceTwo.GetWhitePoint());
     EXPECT_EQ(grColorSpaceOne.GetXYZToRGB(), grColorSpaceTwo.GetXYZToRGB());
@@ -191,7 +191,7 @@ HWTEST_F(ImageColorSpaceTest, JpegColorSpaceDecode002, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 #ifdef IMAGE_COLORSPACE_FLAG
-    OHOS::ColorManager::ColorSpace grColorSpace = pixelMap->InnerGetGrColorSpace();
+    Keels::ColorManager::ColorSpace grColorSpace = pixelMap->InnerGetGrColorSpace();
     EXPECT_EQ(grColorSpace.ToSkColorSpace(), nullptr);
 #endif
 }
@@ -227,7 +227,7 @@ HWTEST_F(ImageColorSpaceTest, JpegColorSpaceEncode002, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMapOne.get(), nullptr);
 #ifdef IMAGE_COLORSPACE_FLAG
-    OHOS::ColorManager::ColorSpace grColorSpaceOne = pixelMapOne->InnerGetGrColorSpace();
+    Keels::ColorManager::ColorSpace grColorSpaceOne = pixelMapOne->InnerGetGrColorSpace();
     EXPECT_EQ(grColorSpaceOne.ToSkColorSpace(), nullptr);
 #endif
 
@@ -237,7 +237,7 @@ HWTEST_F(ImageColorSpaceTest, JpegColorSpaceEncode002, TestSize.Level3)
      * @tc.expected: step3. packing colorspace success.
      */
     ImagePacker imagePacker;
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_NOT_INCLUDE_ICC_PATH, std::move(pixelMapOne));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_JPEG_NOT_INCLUDE_ICC_PATH, std::move(pixelMapOne));
     ASSERT_NE(packSize, 0);
 
     /**
@@ -257,9 +257,9 @@ HWTEST_F(ImageColorSpaceTest, JpegColorSpaceEncode002, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMapTwo.get(), nullptr);
 #ifdef IMAGE_COLORSPACE_FLAG
-    OHOS::ColorManager::ColorSpace grColorSpaceTwo = pixelMapTwo->InnerGetGrColorSpace();
+    Keels::ColorManager::ColorSpace grColorSpaceTwo = pixelMapTwo->InnerGetGrColorSpace();
     EXPECT_EQ(grColorSpaceTwo.ToSkColorSpace(), nullptr);
 #endif
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

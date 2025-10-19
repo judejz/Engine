@@ -20,7 +20,7 @@
 
 #include "core/common/task_runner_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class TaskRunnerAdapterImpl final : public TaskRunnerAdapter {
     DECLARE_ACE_TYPE(TaskRunnerAdapterImpl, TaskRunnerAdapter);
 
@@ -35,5 +35,5 @@ public:
     bool RunsTasksOnCurrentThread() override;
     void Initialize(bool useCurrentEventRunner = false, const std::string& name = "") override;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_OSAL_TASK_RUNNER_ADAPTER_IMPL_H

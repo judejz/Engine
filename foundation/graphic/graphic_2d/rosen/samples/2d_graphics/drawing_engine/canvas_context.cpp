@@ -22,7 +22,7 @@
 #include "gles_render_backend.h"
 #include "vulkan_render_backend.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 CanvasContext* CanvasContext::Create()
 {
@@ -97,4 +97,4 @@ void CanvasContext::SwapBuffers()
     renderBackend_->SwapBuffers();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

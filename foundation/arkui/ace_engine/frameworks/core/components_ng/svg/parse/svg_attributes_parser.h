@@ -23,7 +23,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/paint_state.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SvgAttributesParser {
 public:
     static Color GetColor(const std::string& str);
@@ -212,6 +212,6 @@ struct SvgGradientAttribute {
     Gradient gradient = Gradient();
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_ATTRIBUTES_PARSER_H

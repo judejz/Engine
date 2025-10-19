@@ -19,7 +19,7 @@
 #include "skia_adapter/skia_image.h"
 #include "static_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 BackendTexture::BackendTexture() noexcept : isValid_(false) {}
@@ -226,4 +226,4 @@ bool Image::Deserialize(std::shared_ptr<Data> data)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

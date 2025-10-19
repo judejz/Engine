@@ -24,7 +24,7 @@
 #include "base/utils/macros.h"
 #include "core/common/asset_manager_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT ApkAssetProvider : public AssetProviderImpl {
     DECLARE_ACE_TYPE(ApkAssetProvider, AssetProviderImpl);
 
@@ -151,6 +151,6 @@ private:
     AAssetManager* assetManager_ = nullptr;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_APK_ASSET_PROVIDER_H

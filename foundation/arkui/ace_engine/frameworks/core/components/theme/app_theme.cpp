@@ -17,7 +17,7 @@
 
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 RefPtr<AppTheme> AppTheme::Builder::Build(const RefPtr<ThemeConstants>& themeConstants) const
 {
@@ -42,4 +42,4 @@ RefPtr<AppTheme> AppTheme::Builder::Build(const RefPtr<ThemeConstants>& themeCon
     }
     return theme;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

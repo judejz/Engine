@@ -21,7 +21,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 /**
  * @class FormRendererDispatcherProxy
@@ -33,7 +33,7 @@ public:
     virtual ~FormRendererDispatcherProxy() = default;
 
     void DispatchPointerEvent(
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture) override;
+        const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture) override;
 
     void SetAllowUpdate(bool allowUpdate) override;
 
@@ -54,5 +54,5 @@ private:
     static inline BrokerDelegator<FormRendererDispatcherProxy> delegator_;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DISPATCHER_PROXY_H

@@ -18,7 +18,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class GestureRecognizerTestNg : public GesturesCommonTestNg {
 public:
     static void SetUpTestSuite();
@@ -514,4 +514,4 @@ HWTEST_F(GestureRecognizerTestNg, PanPressRecognizerHandleTouchMoveEventTest008,
     recognizerTest.SetResponseLinkRecognizers(responseLinkResult);
     SUCCEED();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

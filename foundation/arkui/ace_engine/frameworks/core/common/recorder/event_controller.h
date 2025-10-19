@@ -25,7 +25,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/recorder/event_config.h"
 
-namespace OHOS::Ace::Recorder {
+namespace Keels::Ace::Recorder {
 struct UIEventClient {
     std::shared_ptr<UIEventObserver> observer;
     EventConfig config;
@@ -55,5 +55,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(EventController);
 };
-} // namespace OHOS::Ace::Recorder
+} // namespace Keels::Ace::Recorder
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_RECORDER_EVENT_CONTROLLER_H

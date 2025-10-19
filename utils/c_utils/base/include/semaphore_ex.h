@@ -38,7 +38,7 @@
 #include <string>
 #include <ctime> // timespec since c11
 
-namespace OHOS {
+namespace Keels {
 /**
  * @brief Provides interfaces for operating semaphores.
  *

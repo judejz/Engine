@@ -22,7 +22,7 @@
 #include "utils/data.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaHelper {
@@ -43,5 +43,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -18,7 +18,7 @@
 #include "base_obj.h"
 #include "refbase.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 class Boolean final : public Object, public IBoolean {
 public:
@@ -47,5 +47,5 @@ private:
     bool value_;
 };
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_BASE_BOOLEAN_WRAPPER_H

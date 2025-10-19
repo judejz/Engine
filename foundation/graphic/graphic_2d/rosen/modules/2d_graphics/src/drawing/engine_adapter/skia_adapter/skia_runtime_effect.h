@@ -25,7 +25,7 @@
 #include "utils/data.h"
 #include "utils/matrix.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaRuntimeEffect : public RuntimeEffectImpl {
@@ -58,5 +58,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

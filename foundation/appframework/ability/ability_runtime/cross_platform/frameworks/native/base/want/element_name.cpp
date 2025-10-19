@@ -24,7 +24,7 @@
 
 #include "hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 // void ElementName::SetElementDeviceID(ElementName *element, const char *deviceId)
 // {
@@ -155,4 +155,4 @@ ElementName::~ElementName()
 //     return true;
 // }
 }  // namespace AppExecFwk
-}  // namespace OHOS
+}  // namespace Keels

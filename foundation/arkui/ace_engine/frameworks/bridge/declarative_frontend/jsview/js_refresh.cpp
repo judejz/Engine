@@ -28,7 +28,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/refresh/refresh_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int32_t DEFAULT_FRICTION = 62;
 constexpr int32_t MAX_FRICTION = 100;
@@ -55,9 +55,9 @@ RefreshModel* RefreshModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void ParseRefreshingObject(const JSCallbackInfo& info, const JSRef<JSObject>& refreshing)
 {
@@ -313,4 +313,4 @@ void JSRefresh::ParsFrictionData(const JsiRef<JsiValue>& friction)
     }
     RefreshModel::GetInstance()->SetFriction(frictionNumber);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

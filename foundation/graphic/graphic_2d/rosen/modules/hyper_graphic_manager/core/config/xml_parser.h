@@ -25,7 +25,7 @@
 #include "hgm_command.h"
 #include "hgm_log.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class XMLParser {
 public:
     int32_t LoadConfiguration(const char* fileDir);
@@ -68,5 +68,5 @@ private:
     xmlDoc* xmlDocument_ = nullptr;
     std::unique_ptr<PolicyConfigData> mParsedData_ = nullptr;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // HGM_XML_PARSER_H

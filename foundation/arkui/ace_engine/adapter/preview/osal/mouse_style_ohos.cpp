@@ -15,7 +15,7 @@
 
 #include "mouse_style_ohos.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 RefPtr<MouseStyle> MouseStyle::CreateMouseStyle()
 {
@@ -40,4 +40,4 @@ bool MouseStyleOhos::ChangePointerStyle(int32_t windowId, MouseFormat mouseForma
     return true;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

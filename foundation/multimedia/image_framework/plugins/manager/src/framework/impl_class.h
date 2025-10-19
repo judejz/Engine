@@ -26,7 +26,7 @@
 #include "impl_class_key.h"
 #include "plugin_errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class Plugin;
 class PluginClassBase;
@@ -90,6 +90,6 @@ private:
     uint16_t instanceNum_ = 0;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // IMPL_CLASS_H

@@ -16,7 +16,7 @@
 #ifndef YUV_INFO_H
 #define YUV_INFO_H
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -79,5 +79,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

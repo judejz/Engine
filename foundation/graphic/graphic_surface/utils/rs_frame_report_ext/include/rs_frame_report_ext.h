@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 using FrameGetEnableFunc = int (*)();
 using InitFunc = void (*)();
 using HandleSwapBufferFunc = void (*)();
@@ -43,5 +43,5 @@ private:
     InitFunc initFunc_ = nullptr;
     HandleSwapBufferFunc handleSwapBufferFunc_ = nullptr;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // UTILS_RS_FRAME_REPORT_EXT_H

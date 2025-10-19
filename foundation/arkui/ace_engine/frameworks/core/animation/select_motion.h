@@ -17,7 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SELECT_MOTION_H
 #include "core/animation/motion.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using CompleteCallbck = std::function<bool()>;
 // scroll by offset on each frame before complete
 class ACE_EXPORT SelectMotion : public Motion {
@@ -58,5 +58,5 @@ private:
     float offset_ = 0.0f;
     CompleteCallbck complete_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SELECT_MOTION_H

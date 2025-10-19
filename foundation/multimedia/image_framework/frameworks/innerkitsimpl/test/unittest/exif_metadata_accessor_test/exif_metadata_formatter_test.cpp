@@ -18,10 +18,10 @@
 #include "exif_metadata_formatter.h"
 #include "image_log.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test_exif.jpg";
 
@@ -95,4 +95,4 @@ HWTEST_F(ExifMetadataFormatterTest, Validate002, TestSize.Level3)
     GTEST_LOG_(INFO) << "ExifMetadataFormatterTest: Validate002 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

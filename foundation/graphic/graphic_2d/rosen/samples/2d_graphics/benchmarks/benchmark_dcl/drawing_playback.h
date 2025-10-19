@@ -37,7 +37,7 @@
 #include "tools/gpu/MemoryCache.h"
 #include "src/utils/SkOSPath.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class MSKPSrc {
 public:
@@ -105,6 +105,6 @@ private:
     sk_sp<SkPicture> skpPtr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

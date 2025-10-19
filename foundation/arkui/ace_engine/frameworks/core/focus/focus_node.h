@@ -25,7 +25,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/event/key_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class FocusNode;
 class FocusGroup;
@@ -389,6 +389,6 @@ private:
     bool isFirstFocusInPage_ { true };
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_FOCUS_FOCUS_NODE_H

@@ -16,7 +16,7 @@
 #include "platform/common/rs_event_manager.h"
 #include "platform/common/rs_system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSEventManager::~RSEventManager()
 {
@@ -176,11 +176,11 @@ void RSEventManager::EventReport(const RSSysEventMsg& eventMsg)
     if (currentTimeMs > state.prevEventTimeStampMs &&
         currentTimeMs - state.prevEventTimeStampMs > static_cast<uint64_t>(state.eventIntervalMs)) {
         if (eventMsg.pid != -1) {
-            HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, eventMsg.stringId, eventMsg.eventType, "PID",
+            HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::GRAPHIC, eventMsg.stringId, eventMsg.eventType, "PID",
                 eventMsg.pid, "UID", eventMsg.uid, "BUNDLE_NAME", eventMsg.bundleName, "ABILITY_NAME",
                 eventMsg.abilityName, "MSG", eventMsg.msg);
         } else {
-            HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, eventMsg.stringId, eventMsg.eventType, "MSG",
+            HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::GRAPHIC, eventMsg.stringId, eventMsg.eventType, "MSG",
                 eventMsg.msg);
         }
         state.prevEventTimeStampMs = currentTimeMs;
@@ -188,4 +188,4 @@ void RSEventManager::EventReport(const RSSysEventMsg& eventMsg)
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

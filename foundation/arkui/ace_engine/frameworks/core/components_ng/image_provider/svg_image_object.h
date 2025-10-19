@@ -19,7 +19,7 @@
 #include "core/components_ng/image_provider/image_object.h"
 #include "core/components_ng/image_provider/svg_dom_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgImageObject : public ImageObject {
     DECLARE_ACE_TYPE(SvgImageObject, ImageObject);
@@ -45,6 +45,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SvgImageObject);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_SVG_IMAGE_OBJECT_H

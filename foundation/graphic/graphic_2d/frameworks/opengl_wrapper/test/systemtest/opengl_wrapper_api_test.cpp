@@ -31,7 +31,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr int32_t EGL_CONTEXT_CLIENT_VERSION_NUM = 2;
 
 class BufferProcTest : public IBufferConsumerListenerClazz {
@@ -49,8 +49,8 @@ public:
     static inline EGLConfig eglConfig_ = EGL_NO_CONFIG_KHR;
     static inline EGLContext eglContext_ = EGL_NO_CONTEXT;
     static inline EGLSurface eglSurface_ = EGL_NO_SURFACE;
-    static inline sptr<OHOS::IConsumerSurface> cSurface_ = nullptr;
-    static inline sptr<OHOS::Surface> pSurface_ = nullptr;
+    static inline sptr<Keels::IConsumerSurface> cSurface_ = nullptr;
+    static inline sptr<Keels::Surface> pSurface_ = nullptr;
     static inline struct NativeWindow* gWindow_ = nullptr;
 };
 
@@ -491,4 +491,4 @@ HWTEST_F(OpenglWrapperApiTest, eglReleaseThread, TestSize.Level0)
     EGLint error = eglGetError();
     EXPECT_EQ(error, EGL_SUCCESS);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

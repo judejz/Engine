@@ -15,17 +15,17 @@
 
 #include "core/common/task_runner_adapter_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void TaskRunnerAdapterImpl::Initialize(bool useCurrentEventRunner, const std::string& name)
 {
     if (useCurrentEventRunner) {
-        eventRunner_ = OHOS::AppExecFwk::EventRunner::Current();
+        eventRunner_ = Keels::AppExecFwk::EventRunner::Current();
     } else if (name == "") {
-        eventRunner_ = OHOS::AppExecFwk::EventRunner::GetMainEventRunner();
+        eventRunner_ = Keels::AppExecFwk::EventRunner::GetMainEventRunner();
     } else {
-        eventRunner_ = OHOS::AppExecFwk::EventRunner::Create(name);
+        eventRunner_ = Keels::AppExecFwk::EventRunner::Create(name);
     }
-    eventHandler_ = std::make_shared<OHOS::AppExecFwk::EventHandler>(eventRunner_);
+    eventHandler_ = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner_);
 }
 
 void TaskRunnerAdapterImpl::PostTask(std::function<void()> task, const std::string& name, PriorityType priorityType)
@@ -72,4 +72,4 @@ AppExecFwk::EventQueue::Priority TaskRunnerAdapterImpl::ConvertPriority(Priority
             return AppExecFwk::EventQueue::Priority::LOW;
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

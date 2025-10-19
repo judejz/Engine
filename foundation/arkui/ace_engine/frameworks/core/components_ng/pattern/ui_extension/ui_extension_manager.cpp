@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/ui_extension/security_ui_extension_pattern.h"
 #include "core/components_ng/pattern/ui_extension/ui_extension_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::bitset<UI_EXTENSION_ID_FIRST_MAX> UIExtensionManager::UIExtensionIdUtility::idPool_;
 std::mutex UIExtensionManager::UIExtensionIdUtility::poolMutex_;
 int32_t UIExtensionManager::UIExtensionIdUtility::ApplyExtensionId()
@@ -76,8 +76,8 @@ bool UIExtensionManager::SendAccessibilityEventInfo(const Accessibility::Accessi
     auto instanceId = pipeline->GetInstanceId();
     auto window = Platform::AceContainer::GetUIWindow(instanceId);
     CHECK_NULL_RETURN(window, false);
-    OHOS::Rosen::WMError ret = window->TransferAccessibilityEvent(eventInfo, uiExtensionOffset);
-    return ret == OHOS::Rosen::WMError::WM_OK;
+    Keels::Rosen::WMError ret = window->TransferAccessibilityEvent(eventInfo, uiExtensionOffset);
+    return ret == Keels::Rosen::WMError::WM_OK;
 }
 
 std::pair<int64_t, int64_t> UIExtensionManager::UnWrapExtensionAbilityId(int64_t extensionOffset, int64_t elementId)
@@ -199,4 +199,4 @@ bool UIExtensionManager::IsShowPlaceholder(int32_t nodeId)
     }
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

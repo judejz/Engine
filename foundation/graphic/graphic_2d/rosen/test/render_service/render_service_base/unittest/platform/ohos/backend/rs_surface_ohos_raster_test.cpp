@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceOhosRasterTest : public testing::Test {
 public:
@@ -172,4 +172,4 @@ HWTEST_F(RSSurfaceOhosRasterTest, SetSurfacePixelFormat001, TestSize.Level1)
     ASSERT_EQ(raster.pixelFormat_, pixelFormat);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

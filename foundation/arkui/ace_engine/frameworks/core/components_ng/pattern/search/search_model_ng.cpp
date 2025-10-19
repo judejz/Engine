@@ -35,7 +35,7 @@
 #include "core/components_ng/pattern/divider/divider_layout_property.h"
 #include "core/components_ng/pattern/divider/divider_render_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<SearchModel> SearchModel::instance_ = nullptr;
 std::mutex SearchModel::mutex_;
@@ -59,9 +59,9 @@ SearchModel* SearchModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t TEXTFIELD_INDEX = 0;
 constexpr int32_t BUTTON_INDEX = 4;
@@ -1819,4 +1819,4 @@ const Dimension SearchModelNG::ConvertTextFontScaleValue(const Dimension& fontSi
     }
     return fontSizeValue;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

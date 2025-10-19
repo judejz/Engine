@@ -20,7 +20,7 @@
 #include "jpeg_decoder_yuv.h"
 #include "securec.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 
 #define EVEN_MASK 1
@@ -352,4 +352,4 @@ int I400ToI420_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest)
 }
 
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

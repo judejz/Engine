@@ -16,7 +16,7 @@
 #include "core/components_ng/pattern/canvas/custom_paint_util.h"
 #include "base/utils/string_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // If type is empty or invalid format, use default: "image/png"
 std::string GetMimeType(const std::string& type)
@@ -61,4 +61,4 @@ bool EncodeImage(std::string& type, const double quality, SkPixmap& src, SkDynam
     return encodeImageResult;
 }
 #endif
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

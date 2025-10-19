@@ -20,7 +20,7 @@
 #include "common/rs_vector2.h"
 #include "common/rs_vector4.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderPropertyBase;
 namespace {
@@ -241,6 +241,6 @@ template<>
 std::shared_ptr<RSRenderPropertyBase> RSSpringModel<std::shared_ptr<RSRenderPropertyBase>>::CalculateDisplacement(
     double time) const;
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_ENGINE_CORE_ANIMATION_RS_SPRING_MODEL_H

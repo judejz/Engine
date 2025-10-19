@@ -17,7 +17,7 @@
 
 #include "impl_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Path::Path() noexcept : impl_(ImplFactory::CreatePathImpl()) {}
@@ -297,4 +297,4 @@ bool Path::Deserialize(std::shared_ptr<Data> data)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -31,7 +31,7 @@
 #include "native_image.h"
 #include "surface_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class IBufferProcessor;
 class NativeImage;
@@ -57,14 +57,14 @@ public:
     static std::shared_ptr<ImageReceiver> CreateImageReceiver(
         int32_t width, int32_t height, int32_t format, int32_t capicity);
     sptr<Surface> GetReceiverSurface();
-    OHOS::sptr<OHOS::SurfaceBuffer> ReadNextImage();
-    OHOS::sptr<OHOS::SurfaceBuffer> ReadLastImage();
-    OHOS::sptr<OHOS::SurfaceBuffer> ReadNextImage(int64_t& timestamp);
-    OHOS::sptr<OHOS::SurfaceBuffer> ReadLastImage(int64_t& timestamp);
+    Keels::sptr<Keels::SurfaceBuffer> ReadNextImage();
+    Keels::sptr<Keels::SurfaceBuffer> ReadLastImage();
+    Keels::sptr<Keels::SurfaceBuffer> ReadNextImage(int64_t& timestamp);
+    Keels::sptr<Keels::SurfaceBuffer> ReadLastImage(int64_t& timestamp);
     int32_t SaveBufferAsImage(
-        int& fd, OHOS::sptr<OHOS::SurfaceBuffer> buffer, InitializationOptions initializationOpts);
+        int& fd, Keels::sptr<Keels::SurfaceBuffer> buffer, InitializationOptions initializationOpts);
     int32_t SaveBufferAsImage(int& fd, InitializationOptions initializationOpts);
-    void ReleaseBuffer(OHOS::sptr<OHOS::SurfaceBuffer>& buffer);
+    void ReleaseBuffer(Keels::sptr<Keels::SurfaceBuffer>& buffer);
     std::unique_ptr<PixelMap> getSurfacePixelMap(InitializationOptions initializationOpts);
     void RegisterBufferAvaliableListener(std::shared_ptr<SurfaceBufferAvaliableListener> surfaceBufferAvaliableListener)
     {
@@ -90,6 +90,6 @@ public:
     void OnBufferAvailable() override;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_RECEIVER_INCLUDE_IMAGE_RECEIVER_H

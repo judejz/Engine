@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_INNER_API_ABILITY_MANAGER_LAUNCH_PARAM_H
 #define FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_INNER_API_ABILITY_MANAGER_LAUNCH_PARAM_H
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 /**
@@ -47,5 +47,5 @@ struct LaunchParam {
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_INNER_API_ABILITY_MANAGER_LAUNCH_PARAM_H

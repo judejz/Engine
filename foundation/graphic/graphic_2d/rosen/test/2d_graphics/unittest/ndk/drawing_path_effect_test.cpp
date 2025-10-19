@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class NativeDrawingPathEffectTest : public testing::Test {
@@ -65,4 +65,4 @@ HWTEST_F(NativeDrawingPathEffectTest, NativeDrawingPathEffectTest_PathEffect001,
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

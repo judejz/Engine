@@ -19,8 +19,8 @@
 #include "core/components_ng/pattern/rich_editor/rich_editor_model.h"
 #include "core/components_ng/pattern/rich_editor/selection_info.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT RichEditorModelNG : public OHOS::Ace::RichEditorModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT RichEditorModelNG : public Keels::Ace::RichEditorModel {
 public:
     void Create(bool isStyledStringMode = false) override;
     RefPtr<RichEditorBaseControllerBase> GetRichEditorController() override;
@@ -79,5 +79,5 @@ private:
     void SetDraggable(bool draggable);
     bool isStyledStringMode_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RICH_EDITOR_RICH_EDITOR_MODEL_NG_H

@@ -28,9 +28,9 @@ struct MockReplace {
     int32_t isReplace_ = 0;
 };
 
-using NavigationInterceptionEvent = std::function<void(const OHOS::Ace::RefPtr<OHOS::Ace::NG::NavDestinationContext>,
-    const OHOS::Ace::RefPtr<OHOS::Ace::NG::NavDestinationContext>, OHOS::Ace::NG::NavigationOperation, bool)>;
-class MockNavigationStack : public OHOS::Ace::NG::NavigationStack {
+using NavigationInterceptionEvent = std::function<void(const Keels::Ace::RefPtr<Keels::Ace::NG::NavDestinationContext>,
+    const Keels::Ace::RefPtr<Keels::Ace::NG::NavDestinationContext>, Keels::Ace::NG::NavigationOperation, bool)>;
+class MockNavigationStack : public Keels::Ace::NG::NavigationStack {
     DECLARE_ACE_TYPE(MockNavigationStack, NavigationStack);
 
 public:
@@ -69,20 +69,20 @@ public:
         afterCallback_ = afterCallback;
     }
 
-    void SetInterceptionModeCallback(std::function<void(OHOS::Ace::NG::NavigationMode)> modeCallback)
+    void SetInterceptionModeCallback(std::function<void(Keels::Ace::NG::NavigationMode)> modeCallback)
     {
         modeCallback_ = modeCallback;
     }
 
-    void FireNavigationModeChange(OHOS::Ace::NG::NavigationMode mode) override
+    void FireNavigationModeChange(Keels::Ace::NG::NavigationMode mode) override
     {
         if (modeCallback_) {
             modeCallback_(mode);
         }
     }
 
-    void FireNavigationInterception(bool isBefore, const OHOS::Ace::RefPtr<OHOS::Ace::NG::NavDestinationContext>& from,
-        const OHOS::Ace::RefPtr<OHOS::Ace::NG::NavDestinationContext>& to, OHOS::Ace::NG::NavigationOperation operation,
+    void FireNavigationInterception(bool isBefore, const Keels::Ace::RefPtr<Keels::Ace::NG::NavDestinationContext>& from,
+        const Keels::Ace::RefPtr<Keels::Ace::NG::NavDestinationContext>& to, Keels::Ace::NG::NavigationOperation operation,
         bool isAnimated) override
     {
         if (isBefore) {
@@ -96,21 +96,21 @@ public:
         }
     }
 
-    MOCK_METHOD1(OnAttachToParent, void(OHOS::Ace::RefPtr<OHOS::Ace::NG::NavigationStack>));
+    MOCK_METHOD1(OnAttachToParent, void(Keels::Ace::RefPtr<Keels::Ace::NG::NavigationStack>));
     MOCK_METHOD0(OnDetachFromParent, void());
 
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::UINode> CreateNodeByIndex(
-        int32_t index, const OHOS::Ace::WeakPtr<OHOS::Ace::NG::UINode>& customNode) override
+    Keels::Ace::RefPtr<Keels::Ace::NG::UINode> CreateNodeByIndex(
+        int32_t index, const Keels::Ace::WeakPtr<Keels::Ace::NG::UINode>& customNode) override
     {
-        auto* stack = OHOS::Ace::NG::ViewStackProcessor::GetInstance();
+        auto* stack = Keels::Ace::NG::ViewStackProcessor::GetInstance();
         // navDestination node
         int32_t nodeId = stack->ClaimNodeId();
         auto frameNode =
-            OHOS::Ace::NG::NavDestinationGroupNode::GetOrCreateGroupNode(OHOS::Ace::V2::NAVDESTINATION_VIEW_ETS_TAG,
-                nodeId, []() { return OHOS::Ace::AceType::MakeRefPtr<OHOS::Ace::NG::NavDestinationPattern>(); });
+            Keels::Ace::NG::NavDestinationGroupNode::GetOrCreateGroupNode(Keels::Ace::V2::NAVDESTINATION_VIEW_ETS_TAG,
+                nodeId, []() { return Keels::Ace::AceType::MakeRefPtr<Keels::Ace::NG::NavDestinationPattern>(); });
         EXPECT_NE(frameNode, nullptr);
         auto name = names_[index];
-        auto container = OHOS::Ace::MockContainer::Current();
+        auto container = Keels::Ace::MockContainer::Current();
         auto navigationRoute = container->GetNavigationRoute();
         if (!navigationRoute) {
             return nullptr;
@@ -121,7 +121,7 @@ public:
                 return frameNode;
             }
         }
-        auto pattern = OHOS::Ace::AceType::DynamicCast<OHOS::Ace::NG::NavDestinationPattern>(frameNode->GetPattern());
+        auto pattern = Keels::Ace::AceType::DynamicCast<Keels::Ace::NG::NavDestinationPattern>(frameNode->GetPattern());
         EXPECT_NE(pattern, nullptr);
         pattern->SetName(name);
         return frameNode;
@@ -132,7 +132,7 @@ public:
         names_.push_back(name);
     }
 
-    void Push(const std::string& name, const OHOS::Ace::RefPtr<OHOS::Ace::NG::RouteInfo>& routeInfo = nullptr) override
+    void Push(const std::string& name, const Keels::Ace::RefPtr<Keels::Ace::NG::RouteInfo>& routeInfo = nullptr) override
     {
         names_.push_back(name);
     }
@@ -156,7 +156,7 @@ public:
 
     void Clear() override
     {
-        OHOS::Ace::NG::NavigationStack::Clear();
+        Keels::Ace::NG::NavigationStack::Clear();
         names_.clear();
     }
 
@@ -175,7 +175,7 @@ public:
         return lifecycleIndex_;
     }
 
-    OHOS::Ace::NG::NavPathList& GetPathList()
+    Keels::Ace::NG::NavPathList& GetPathList()
     {
         return navPathList_;
     }
@@ -185,7 +185,7 @@ private:
     std::function<void()> onStateChangedCallback_;
     NavigationInterceptionEvent beforeCallback_;
     NavigationInterceptionEvent afterCallback_;
-    std::function<void(OHOS::Ace::NG::NavigationMode)> modeCallback_;
+    std::function<void(Keels::Ace::NG::NavigationMode)> modeCallback_;
     MockReplace* mockReplace_ = new MockReplace();
     std::vector<std::string> names_;
 };

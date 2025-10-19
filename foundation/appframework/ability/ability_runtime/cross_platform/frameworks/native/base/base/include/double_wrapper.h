@@ -18,7 +18,7 @@
 #include "base_obj.h"
 #include "refbase.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 class Double final : public Object, public IDouble {
 public:
@@ -47,5 +47,5 @@ private:
     double value_;
 };
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_BASE_DOUBLE_WRAPPER_H

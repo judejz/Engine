@@ -22,7 +22,7 @@
 #include "core/components_ng/render/paragraph.h"
 #include "stage_application_info_adapter.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 void InitAceModule(void* runtime) {}
 
@@ -47,4 +47,4 @@ void DeclarativeModulePreloader::Preload(NativeEngine& runtime)
     InitAceModule(reinterpret_cast<void*>(&runtime));
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

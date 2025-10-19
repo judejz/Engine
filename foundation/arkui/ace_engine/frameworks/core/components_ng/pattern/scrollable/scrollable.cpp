@@ -30,7 +30,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 constexpr double CAP_COEFFICIENT = 0.45;
@@ -319,7 +319,7 @@ void Scrollable::HandleScrollEnd(const std::optional<float>& velocity)
     }
 }
 
-void Scrollable::HandleDragStart(const OHOS::Ace::GestureEvent& info)
+void Scrollable::HandleDragStart(const Keels::Ace::GestureEvent& info)
 {
     ACE_SCOPED_TRACE("HandleDragStart, id:%d, tag:%s", nodeId_, nodeTag_.c_str());
     if (info.GetSourceTool() == SourceTool::TOUCHPAD) {
@@ -568,7 +568,7 @@ void Scrollable::StartScrollAnimation(float mainPosition, float correctVelocity)
 void Scrollable::SetDelayedTask()
 {
     SetContinuousDragStatus(true);
-    auto context = OHOS::Ace::PipelineBase::GetCurrentContext();
+    auto context = Keels::Ace::PipelineBase::GetCurrentContext();
     CHECK_NULL_VOID(context);
     auto taskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
     task_.Reset([weak = WeakClaim(this)] {
@@ -583,7 +583,7 @@ void Scrollable::SetDelayedTask()
 
 void Scrollable::MarkNeedFlushAnimationStartTime()
 {
-    auto context = OHOS::Ace::NG::PipelineContext::GetCurrentContext();
+    auto context = Keels::Ace::NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
     context->MarkNeedFlushAnimationStartTime();
 }
@@ -956,7 +956,7 @@ void Scrollable::ProcessScrollMotionStop(bool stopFriction)
 void Scrollable::ProcessSpringMotion(double position)
 {
     TAG_LOGD(AceLogTag::ACE_SCROLLABLE, "Current Pos is %{public}f, position is %{public}f", currentPos_, position);
-    auto context = OHOS::Ace::PipelineBase::GetCurrentContext();
+    auto context = Keels::Ace::PipelineBase::GetCurrentContext();
     CHECK_NULL_VOID(context);
     uint64_t currentVsync = context->GetVsyncTime();
     uint64_t diff = currentVsync - lastVsyncTime_;
@@ -1136,7 +1136,7 @@ RefPtr<NodeAnimatablePropertyFloat> Scrollable::GetFrictionProperty()
         if (NearEqual(scroll->finalPosition_, position, 1.0)) {
             scroll->StopFrictionAnimation();
         }
-        auto context = OHOS::Ace::PipelineBase::GetCurrentContext();
+        auto context = Keels::Ace::PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         uint64_t currentVsync = context->GetVsyncTime();
         uint64_t diff = currentVsync - scroll->lastVsyncTime_;
@@ -1190,7 +1190,7 @@ RefPtr<NodeAnimatablePropertyFloat> Scrollable::GetSnapProperty()
         if (scroll->isSnapScrollAnimationStop_ && scroll->isSnapAnimationStop_) {
             return;
         }
-        auto context = OHOS::Ace::PipelineBase::GetCurrentContext();
+        auto context = Keels::Ace::PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         uint64_t currentVsync = context->GetVsyncTime();
         uint64_t diff = currentVsync - scroll->lastVsyncTime_;
@@ -1299,4 +1299,4 @@ void Scrollable::OnCollectTouchTarget(TouchTestResult& result, const RefPtr<Fram
         responseLinkResult.emplace_back(panRecognizerNG_);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

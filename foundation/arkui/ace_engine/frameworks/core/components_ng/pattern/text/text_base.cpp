@@ -20,7 +20,7 @@
 #include "core/components_ng/render/drawing_forward.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void TextBase::SetSelectionNode(const SelectedByMouseInfo& info)
 {
@@ -109,4 +109,4 @@ void TextGestureSelector::DoTextSelectionTouchMove(const TouchEventInfo& info)
     auto end = std::max(index, end_);
     OnTextGestureSelectionUpdate(start, end, info);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

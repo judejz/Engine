@@ -15,7 +15,7 @@
 
 #include "vertical_blur_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 VerticalBlurFilter::VerticalBlurFilter()
 {
@@ -94,4 +94,4 @@ std::string VerticalBlurFilter::GetFragmentShader()
     )SHADER";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

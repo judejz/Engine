@@ -21,12 +21,12 @@
 #include "core/components_ng/pattern/image/image_model.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // ImageModel is essentially the same class as ImageView
 // there should be only one left in the final implementation
 
-class ACE_EXPORT ImageModelNG : public OHOS::Ace::ImageModel {
+class ACE_EXPORT ImageModelNG : public Keels::Ace::ImageModel {
 public:
     void Create(const ImageInfoConfig& imageInfoConfig, RefPtr<PixelMap>& pixMap) override;
     void ResetImage() override;
@@ -134,5 +134,5 @@ private:
     ImagePattern* GetImagePattern();
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_IMAGE_IMAGE_MODEL_NG_H

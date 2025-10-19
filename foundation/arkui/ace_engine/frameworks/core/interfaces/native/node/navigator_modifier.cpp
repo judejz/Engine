@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/navigator/navigator_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SetTarget(ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -39,7 +39,7 @@ void SetType(ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto barMode = static_cast<OHOS::Ace::NavigatorType>(value);
+    auto barMode = static_cast<Keels::Ace::NavigatorType>(value);
     NavigatorModelNG::SetType(frameNode, barMode);
 }
 
@@ -47,7 +47,7 @@ void ResetType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    NavigatorModelNG::SetType(frameNode, OHOS::Ace::NavigatorType::PUSH);
+    NavigatorModelNG::SetType(frameNode, Keels::Ace::NavigatorType::PUSH);
 }
 
 void SetActive(ArkUINodeHandle node, ArkUI_Bool active)
@@ -96,4 +96,4 @@ const CJUINavigatorModifier* GetCJUINavigatorModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

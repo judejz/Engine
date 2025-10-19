@@ -27,7 +27,7 @@
 #include "core/components_ng/render/drawing.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ImagePainterUtils {
 public:
     static constexpr uint8_t RADIUS_POINTS_SIZE = 4;
@@ -42,6 +42,6 @@ public:
     static void AddFilter(RSBrush& brush, RSSamplingOptions& options, const ImagePaintConfig& config);
 #endif
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_IMAGE_PAINTER_UTILS_H

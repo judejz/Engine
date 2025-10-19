@@ -19,7 +19,7 @@
 #include "core/common/display_info.h"
 #include "core/event/ace_events.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT FolderEventInfo : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(FolderEventInfo, BaseEventInfo);
 
@@ -57,6 +57,6 @@ private:
     Rotation appRotation_ = Rotation::ROTATION_0;
     WindowMode windowMode_ = WindowMode::WINDOW_MODE_UNDEFINED;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FOLDER_EVENT_INFO_H

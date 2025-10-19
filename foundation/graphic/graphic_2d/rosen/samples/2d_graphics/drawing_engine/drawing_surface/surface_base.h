@@ -24,7 +24,7 @@
 
 class SkCanvas;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class DrawingProxy;
 class SurfaceBase {
@@ -54,6 +54,6 @@ protected:
     DrawingProxy* drawingProxy_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

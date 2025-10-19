@@ -27,7 +27,7 @@
 #include "plugin_errors.h"
 #include "priority_scheme.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class PluginMgr;
 class ImplClassMgr;
@@ -47,6 +47,6 @@ private:
     ImplClassMgr& implClassMgr_;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGIN_FW_H

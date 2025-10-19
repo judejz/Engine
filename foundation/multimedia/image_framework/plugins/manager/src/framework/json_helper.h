@@ -19,7 +19,7 @@
 #include <string>
 #include "json.hpp"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class JsonHelper final {
 public:
@@ -38,6 +38,6 @@ private:
     static nlohmann::json nullJson_;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // JSON_HELPER_H

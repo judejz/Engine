@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class AbsImplClassKey;
 
@@ -36,6 +36,6 @@ private:
     AbsImplClassKey* implClassKey_ = nullptr;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGIN_CLASS_BASE_H

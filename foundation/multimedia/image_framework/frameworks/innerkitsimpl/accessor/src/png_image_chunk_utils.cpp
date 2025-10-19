@@ -32,7 +32,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PngImageChunkUtils"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 namespace {
 constexpr auto ASCII_TO_HEX_MAP_SIZE = 103;
@@ -539,4 +539,4 @@ DataBuf PngImageChunkUtils::ConvertRawTextToExifInfo(const DataBuf& rawText)
     return exifInfo;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

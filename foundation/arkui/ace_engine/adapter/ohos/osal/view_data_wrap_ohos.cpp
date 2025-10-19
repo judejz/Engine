@@ -18,7 +18,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 #ifdef APP_USE_ARM
 constexpr char LIB_HINT2_TYPE_Z_SO_NAME[] = "/system/lib/module/hms/core/atomicservicecomponent/libhint2type.z.so";
 #elif defined(APP_USE_X86_64)
@@ -160,4 +160,4 @@ const AbilityBase::ViewData& ViewDataWrapOhos::GetViewData()
     }
     return viewData_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

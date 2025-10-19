@@ -20,7 +20,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/pattern/xcomponent/xcomponent_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 XComponentControllerErrorCode XComponentControllerNG::GetGlobalPosition(float& offsetX, float& offsetY)
 {
     auto pattern = pattern_.Upgrade();
@@ -194,4 +194,4 @@ bool XComponentControllerNG::GetSurfaceRotation()
     CHECK_NULL_RETURN(pattern, false);
     return pattern->GetSurfaceRotation();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -22,17 +22,17 @@
 #include <securec.h>
 #include <sync_fence.h>
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 
 namespace {
 #define LOGI(fmt, ...)              \
-    ::OHOS::HiviewDFX::HiLog::Info( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloComposer" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+    ::Keels::HiviewDFX::HiLog::Info( \
+        ::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloComposer" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 
 #define LOGE(fmt, ...)               \
-    ::OHOS::HiviewDFX::HiLog::Error( \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloComposer" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+    ::Keels::HiviewDFX::HiLog::Error( \
+        ::Keels::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloComposer" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 
 sptr<VSyncReceiver> g_receiver = nullptr;
 } // namespace
@@ -46,7 +46,7 @@ void HelloComposer::Run(const std::vector<std::string>& runArgs)
     vsyncDistributor->AddConnection(vsyncConnection);
 
     LOGI("start to run hello composer");
-    backend_ = OHOS::Rosen::HdiBackend::GetInstance();
+    backend_ = Keels::Rosen::HdiBackend::GetInstance();
     if (backend_ == nullptr) {
         LOGE("HdiBackend::GetInstance fail");
         return;
@@ -72,8 +72,8 @@ void HelloComposer::Run(const std::vector<std::string>& runArgs)
     ParseArgs(runArgs);
 
     sleep(1);
-    std::shared_ptr<OHOS::AppExecFwk::EventRunner> runner = OHOS::AppExecFwk::EventRunner::Create(false);
-    mainThreadHandler_ = std::make_shared<OHOS::AppExecFwk::EventHandler>(runner);
+    std::shared_ptr<Keels::AppExecFwk::EventRunner> runner = Keels::AppExecFwk::EventRunner::Create(false);
+    mainThreadHandler_ = std::make_shared<Keels::AppExecFwk::EventHandler>(runner);
     g_receiver = new VSyncReceiver(vsyncConnection, nullptr, mainThreadHandler_);
     g_receiver->Init();
     mainThreadHandler_->PostTask([this] { this->RequestSync(); });

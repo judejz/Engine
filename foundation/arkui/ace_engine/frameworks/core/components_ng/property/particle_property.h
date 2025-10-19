@@ -25,7 +25,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/property/particle_property_animation.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t DEFAULT_PARTICLE_COUNT = 5;
 }
@@ -913,5 +913,5 @@ private:
     std::optional<AccelerationProperty> accelerationOption_;
     std::optional<ParticleFloatPropertyOption> spinOption_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

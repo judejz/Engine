@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 constexpr uint64_t DEFAULT_WIDTH = 30;
@@ -131,4 +131,4 @@ HWTEST_F(RSUIExtensionDataTest, MarshallingMultipleNodesTest, TestSize.Level1)
         resultData[id2][0].upperNodes[0].relativeCoords.GetWidth());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

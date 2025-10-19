@@ -22,7 +22,7 @@
 #include "core/components_ng/property/border_property.h"
 #include "core/components_ng/property/measure_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr Dimension LISTITEM_MARGIN_PADDING = 12.0_vp;
 constexpr Dimension LISTITEM_LISTITEMGROUP_INTERVAL = 4.0_vp;
@@ -319,5 +319,5 @@ private:
     Dimension borderRadiusValue_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_LIST_LIST_ITEM_THEME_H

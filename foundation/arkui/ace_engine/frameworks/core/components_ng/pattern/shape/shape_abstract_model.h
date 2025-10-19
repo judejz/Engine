@@ -22,7 +22,7 @@
 #include "base/geometry/dimension.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ShapeAbstractModel {
 public:
     static ShapeAbstractModel* GetInstance();
@@ -45,5 +45,5 @@ private:
     static std::unique_ptr<ShapeAbstractModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_ABSTRACT_MODEL_H

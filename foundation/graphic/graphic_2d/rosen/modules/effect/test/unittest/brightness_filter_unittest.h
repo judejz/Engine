@@ -18,7 +18,7 @@
 
 #include <gtest/gtest.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class BrightnessFilterUnittest : public testing::Test {
 public:
@@ -28,6 +28,6 @@ public:
     void TearDown() override {};
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // BRIGHTNESS_FILTER_UNITTEST_H

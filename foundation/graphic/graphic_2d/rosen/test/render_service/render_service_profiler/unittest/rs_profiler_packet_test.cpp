@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSProfilerPacketTest : public testing::Test {
 public:
     static void SetUpTestCase() {};
@@ -222,4 +222,4 @@ HWTEST_F(RSProfilerPacketTest, PacketReleaseTest, testing::ext::TestSize.Level1)
     EXPECT_EQ(raw, rawExpected);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

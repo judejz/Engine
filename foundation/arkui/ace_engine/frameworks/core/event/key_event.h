@@ -20,11 +20,11 @@
 
 #include "core/event/ace_events.h"
 
-namespace OHOS::MMI {
+namespace Keels::MMI {
 class KeyEvent;
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class KeyCode : int32_t {
     KEY_UNKNOWN = -1,
@@ -686,5 +686,5 @@ using OnPaintFocusStateFunc = std::function<bool()>;
 using OnBlurFunc = std::function<void()>;
 using OnBlurReasonFunc = std::function<void(BlurReason reason)>;
 using OnPreFocusFunc = std::function<void()>;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_KEY_EVENT_H

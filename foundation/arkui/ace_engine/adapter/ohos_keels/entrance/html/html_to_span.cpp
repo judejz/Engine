@@ -16,7 +16,7 @@
 #include "core/components_ng/pattern/text/span/mutable_span_string.h"
 #include "core/text/html_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Currently not completed
 RefPtr<MutableSpanString> HtmlUtils::FromHtml(const std::string& str)
@@ -24,4 +24,4 @@ RefPtr<MutableSpanString> HtmlUtils::FromHtml(const std::string& str)
     return nullptr;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

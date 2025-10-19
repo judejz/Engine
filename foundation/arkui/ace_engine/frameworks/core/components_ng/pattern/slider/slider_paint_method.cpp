@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/slider/slider_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float HALF = 0.5f;
 } // namespace
@@ -129,4 +129,4 @@ void SliderPaintMethod::UpdateOverlayModifier(PaintWrapper* paintWrapper)
         paintWrapper->FlushOverlayModifier();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

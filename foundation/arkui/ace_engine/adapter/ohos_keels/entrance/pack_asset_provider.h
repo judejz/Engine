@@ -22,7 +22,7 @@
 using AAsset = void;
 using AAssetManager = void;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PackAssetProvider {
 public:
     PackAssetProvider(std::string dir);
@@ -59,5 +59,5 @@ private:
     const std::string dir_;
     AAssetManager* manager_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_PACK_ASSET_PROVIDER_H

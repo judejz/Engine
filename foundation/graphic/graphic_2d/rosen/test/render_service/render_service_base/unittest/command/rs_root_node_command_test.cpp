@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRootNodeCommandTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -108,4 +108,4 @@ HWTEST_F(RSRootNodeCommandTest, CreateTest, TestSize.Level1)
     RSContext context;
     RootNodeCommandHelper::Create(context, 1, false);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -27,10 +27,10 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::NWeb;
-using namespace OHOS::Ace;
+using namespace Keels::NWeb;
+using namespace Keels::Ace;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 #ifdef OHOS_STANDARD_SYSTEM
 bool g_isEnable = false;
@@ -273,7 +273,7 @@ HWTEST_F(WebPatternTest, HandleTouchDownTest002, TestSize.Level1)
 HWTEST_F(WebPatternTest, IsTouchHandleValid003, TestSize.Level1)
 {
 #ifdef OHOS_STANDARD_SYSTEM
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> handle = nullptr;
+    std::shared_ptr<Keels::NWeb::NWebTouchHandleState> handle = nullptr;
     bool result = g_webPattern->IsTouchHandleValid(handle);
     EXPECT_FALSE(result);
     result = g_webPattern->IsTouchHandleShow(handle);
@@ -557,4 +557,4 @@ HWTEST_F(WebPatternTest, OnWindowShowTest011, TestSize.Level1)
     g_webPattern->OnVisibleChange(true);
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

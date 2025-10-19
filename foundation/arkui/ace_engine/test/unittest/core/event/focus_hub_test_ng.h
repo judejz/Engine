@@ -46,7 +46,7 @@
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "test/unittest/core/event/frame_node_on_tree.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t FOCUS_NODE_SIZE = 2;
 constexpr int32_t NODE_SIZE = 0;
@@ -63,6 +63,6 @@ public:
     void SetUp() override;
     void TearDown() override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // TEST_UNITTEST_CORE_EVENT_FOCUS_HUB_TEST_NG_H

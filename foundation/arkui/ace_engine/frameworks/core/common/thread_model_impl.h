@@ -19,7 +19,7 @@
 #include "core/common/task_runners.h"
 #include "core/common/thread_container.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ThreadModelImpl {
 public:
     ThreadModelImpl(ThreadContainer threadContainer, TaskRunners taskRunners);
@@ -35,5 +35,5 @@ private:
     const TaskRunners taskRunners_;
     ACE_DISALLOW_COPY_AND_MOVE(ThreadModelImpl);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMMON_THREAD_MODEL_IMPL_H

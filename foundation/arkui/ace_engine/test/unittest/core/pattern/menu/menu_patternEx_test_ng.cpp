@@ -60,9 +60,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr int32_t TARGET_ID = 3;
@@ -2003,4 +2003,4 @@ HWTEST_F(MenuPattern1TestNg, MenuPatternTestNg045, TestSize.Level1)
     MneuModelInstance.SetFontSize(frameNode, Dimension(0.0));
     ASSERT_FALSE(layoutProperty->GetFontSize().has_value());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

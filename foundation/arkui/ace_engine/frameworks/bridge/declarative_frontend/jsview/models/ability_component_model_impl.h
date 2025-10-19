@@ -22,7 +22,7 @@
 #include "frameworks/core/components_ng/pattern/ability_component/ability_component_model.h"
 #include "frameworks/core/components_v2/ability_component/ability_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT AbilityComponentModelImpl : public AbilityComponentModel {
 public:
@@ -34,8 +34,8 @@ public:
     void SetHeight(Dimension value) override;
 
 private:
-    static RefPtr<OHOS::Ace::V2::AbilityComponent> GetComponent();
+    static RefPtr<Keels::Ace::V2::AbilityComponent> GetComponent();
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_ABILITY_COMPONENT_MODEL_IMPL_H

@@ -18,7 +18,7 @@
 #include "platform/common/rs_log.h"
 #include "sandbox_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const std::string VIDEO_RATE_FLAG = "VIDEO_RATE";
@@ -27,9 +27,9 @@ const std::string VIDEO_VOTE_FLAG = "VOTER_VIDEO";
 
 RSFrameRateVote::RSFrameRateVote()
 {
-    frameRateMgr_ = OHOS::Rosen::HgmCore::Instance().GetFrameRateMgr();
+    frameRateMgr_ = Keels::Rosen::HgmCore::Instance().GetFrameRateMgr();
     ffrtQueue_ = std::make_shared<ffrt::queue>("frame_rate_vote_queue");
-    auto policyConfigData = OHOS::Rosen::HgmCore::Instance().GetPolicyConfigData();
+    auto policyConfigData = Keels::Rosen::HgmCore::Instance().GetPolicyConfigData();
     if (policyConfigData != nullptr) {
         isSwitchOn_ = policyConfigData->videoFrameRateVoteSwitch_;
         RS_LOGI("video vote feature isSwitchOn:%{public}s", isSwitchOn_ ? "true" : "false");
@@ -153,4 +153,4 @@ void RSFrameRateVote::NotifyRefreshRateEvent(pid_t pid, EventInfo eventInfo)
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

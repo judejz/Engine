@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "adapter/android/entrance/java/jni/jni_environment.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 DisplayInfoStruct DisplayInfoJni::displayInfoStruct_;
 
@@ -165,4 +165,4 @@ float DisplayInfoJni::getScaledDensity()
 
     return (float)refreshRate;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

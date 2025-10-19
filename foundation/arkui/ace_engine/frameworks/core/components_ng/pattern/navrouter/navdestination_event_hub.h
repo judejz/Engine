@@ -23,7 +23,7 @@
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/components_ng/pattern/navrouter/navdestination_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using OnStateChangeEvent = std::function<void(bool)>;
 using namespace Framework;
 class NavDestinationEventHub : public EventHub {
@@ -195,6 +195,6 @@ private:
     bool isActivated_ = false;
     NavDestinationState state_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVROUTER_NAVDESTINATION_EVENT_HUB_H

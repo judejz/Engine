@@ -21,7 +21,7 @@
 #include "include/effects/SkImageFilters.h"
 #include "src/core/SkOpts.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 GEAIBarShaderFilter::GEAIBarShaderFilter(const Drawing::GEAIBarShaderFilterParams& params)
@@ -105,4 +105,4 @@ std::shared_ptr<Drawing::RuntimeShaderBuilder> GEAIBarShaderFilter::MakeBinariza
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

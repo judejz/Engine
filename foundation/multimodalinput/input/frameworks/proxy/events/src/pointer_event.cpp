@@ -22,8 +22,8 @@
 #undef MMI_LOG_TAG
 #define MMI_LOG_TAG "PointerEvent"
 
-using namespace OHOS::HiviewDFX;
-namespace OHOS {
+using namespace Keels::HiviewDFX;
+namespace Keels {
 namespace MMI {
 namespace {
 constexpr double MAX_PRESSURE { 1.0 };
@@ -1110,4 +1110,4 @@ void PointerEvent::SetDispatchTimes(int32_t dispatchTimes)
     dispatchTimes_ = dispatchTimes;
 }
 } // namespace MMI
-} // namespace OHOS
+} // namespace Keels

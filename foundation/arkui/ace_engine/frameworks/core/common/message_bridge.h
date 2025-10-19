@@ -20,7 +20,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class MessageBridge : public virtual AceType {
     DECLARE_ACE_TYPE(MessageBridge, AceType);
@@ -29,6 +29,6 @@ public:
     virtual void SendMessage(const std::string& action, const std::function<void(const std::string&)>& handler) = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_MESSAGE_BRIDGE_H

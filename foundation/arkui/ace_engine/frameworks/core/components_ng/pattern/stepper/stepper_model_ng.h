@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/stepper/stepper_model.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT StepperModelNG : public StepperModel {
 public:
@@ -36,6 +36,6 @@ private:
     static RefPtr<FrameNode> CreateSwiperChild(int32_t id, uint32_t index);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STEPPER_STEPPER_MODEL_NG_H

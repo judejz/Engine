@@ -26,7 +26,7 @@
 
 class NativeReference;
 class NativeValue;
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 class JsRuntime;
 namespace Platform {
@@ -65,5 +65,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_ABILITY_JS_ABILITY_H

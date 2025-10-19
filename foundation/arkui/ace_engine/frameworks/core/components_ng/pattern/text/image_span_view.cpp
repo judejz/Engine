@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/image/image_model_ng.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ImageSpanView::SetObjectFit(ImageFit value)
 {
     ACE_UPDATE_LAYOUT_PROPERTY(ImageLayoutProperty, ImageFit, value);
@@ -155,4 +155,4 @@ void ImageSpanView::SetOnError(FrameNode* frameNode, std::function<void(const Lo
     CHECK_NULL_VOID(eventHub);
     eventHub->SetOnError(std::move(callback));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

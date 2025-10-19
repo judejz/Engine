@@ -16,7 +16,7 @@
 #include "core/components_ng/pattern/window_scene/screen/screen_node.h"
 #include "core/components_ng/pattern/window_scene/screen/screen_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 HitTestResult ScreenNode::TouchTest(const PointF& globalPoint, const PointF& parentLocalPoint,
     const PointF& parentRevertPoint, TouchRestrict& touchRestrict, TouchTestResult& result, int32_t touchId,
     ResponseLinkResult& responseLinkResult, bool isDispatch)
@@ -56,4 +56,4 @@ RefPtr<ScreenNode> ScreenNode::GetOrCreateScreenNode(
     ElementRegister::GetInstance()->AddUINode(screenNode);
     return screenNode;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

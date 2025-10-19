@@ -22,7 +22,7 @@
 #include "screen_manager/screen_types.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr int TWO = 2;
 
@@ -179,4 +179,4 @@ Vector4f RSPointLightManager::CalculateLightPosForIlluminated(
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

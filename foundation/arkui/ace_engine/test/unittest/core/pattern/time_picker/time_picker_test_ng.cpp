@@ -64,7 +64,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<TimePickerModel> TimePickerModel::timePickerInstance_ = nullptr;
 std::unique_ptr<TimePickerDialogModel> TimePickerDialogModel::timePickerDialogInstance_ = nullptr;
 std::mutex TimePickerModel::mutex_;
@@ -91,9 +91,9 @@ TimePickerDialogModel* TimePickerDialogModel::GetInstance()
     }
     return timePickerDialogInstance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr double TOSS_DELTA = 20.0;
@@ -4708,4 +4708,4 @@ HWTEST_F(TimePickerPatternTestNg, TimePickerEnableHapticFeedback003, TestSize.Le
         EXPECT_EQ(timePickerRowPattern->GetIsEnableHaptic(), testValue);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

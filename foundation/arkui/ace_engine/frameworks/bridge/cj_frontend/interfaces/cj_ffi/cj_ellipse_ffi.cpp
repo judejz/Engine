@@ -24,7 +24,7 @@
 extern "C" {
 void FfiOHOSAceFrameworkEllipseCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
-    OHOS::Ace::EllipseModel::GetInstance()->Create();
+    Keels::Ace::EllipseModel::GetInstance()->Create();
     if (width > 0.0) {
         FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
     }
@@ -35,9 +35,9 @@ void FfiOHOSAceFrameworkEllipseCreate(double width, int32_t widthUnit, double he
 
 int64_t FfiOHOSAceFrameworkEllipseInsCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
-    OHOS::Ace::Dimension dWidth(width, static_cast<OHOS::Ace::DimensionUnit>(widthUnit));
-    OHOS::Ace::Dimension dHeight(height, static_cast<OHOS::Ace::DimensionUnit>(heightUnit));
-    auto ret_ = OHOS::FFI::FFIData::Create<OHOS::Ace::Framework::NativeEllipse>(dWidth, dHeight);
+    Keels::Ace::Dimension dWidth(width, static_cast<Keels::Ace::DimensionUnit>(widthUnit));
+    Keels::Ace::Dimension dHeight(height, static_cast<Keels::Ace::DimensionUnit>(heightUnit));
+    auto ret_ = Keels::FFI::FFIData::Create<Keels::Ace::Framework::NativeEllipse>(dWidth, dHeight);
     return ret_->GetID();
 }
 }

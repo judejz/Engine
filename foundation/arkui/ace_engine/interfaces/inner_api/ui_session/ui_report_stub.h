@@ -23,7 +23,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT UiReportStub : public IRemoteStub<ReportService> {
 public:
     virtual int32_t OnRemoteRequest(
@@ -136,5 +136,5 @@ private:
     std::function<void(std::string, int32_t, bool)> inspectorTreeCallback_;
     std::function<void(int64_t accessibilityId, const std::string& data)> unfocusEvent_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_UI_REPORT_STUB_H

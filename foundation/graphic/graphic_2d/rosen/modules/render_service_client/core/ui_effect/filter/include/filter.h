@@ -17,7 +17,7 @@
 
 #include "filter_para.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class Filter final {
 public:
@@ -38,5 +38,5 @@ private:
     std::vector<std::shared_ptr<FilterPara>> filterParas_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // UIEFFECT_FILTER_H

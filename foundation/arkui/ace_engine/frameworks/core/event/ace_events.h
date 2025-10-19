@@ -26,7 +26,7 @@
 #include "base/memory/type_info_base.h"
 #include "base/utils/type_definition.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class KeyCode : int32_t;
 
@@ -264,6 +264,6 @@ public:
     virtual std::string ToJSONString() const = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_ACE_EVENTS_H

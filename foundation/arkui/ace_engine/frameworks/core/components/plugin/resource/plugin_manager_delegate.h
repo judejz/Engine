@@ -26,7 +26,7 @@
 #include "want.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PluginManagerDelegate : public PluginManagerResource {
     DECLARE_ACE_TYPE(PluginManagerDelegate, PluginManagerResource);
 
@@ -75,5 +75,5 @@ private:
 
     State state_ { State::WAITINGFORSIZE };
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_RESOURCE_PLUGIN_MANAGER_DELEGATE_H

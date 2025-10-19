@@ -18,7 +18,7 @@
 #include "hilog.h"
 #include "nlohmann/json.hpp"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 Configuration::Configuration() {}
@@ -91,4 +91,4 @@ Global::Resource::Direction Configuration::ConvertDirection(std::string directio
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

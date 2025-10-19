@@ -56,7 +56,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_text.h"
 #include "bridge/declarative_frontend/engine/jsi/js_ui_index.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<RichEditorModel> RichEditorModel::instance_ = nullptr;
 std::mutex RichEditorModel::mutex_;
 RichEditorModel* RichEditorModel::GetInstance()
@@ -78,9 +78,9 @@ RichEditorModel* RichEditorModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 enum class RenderingStrategy { SINGLE = 0, MULTIPLE_COLOR, MULTIPLE_OPACITY };
 
 CalcDimension JSRichEditor::ParseLengthMetrics(const JSRef<JSObject>& obj)
@@ -2716,4 +2716,4 @@ void JSRichEditorStyledStringController::JSBind(BindingTarget globalObj)
     JSClass<JSRichEditorStyledStringController>::Bind(
         globalObj, JSRichEditorStyledStringController::Constructor, JSRichEditorStyledStringController::Destructor);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSCubicBezierInterpolatorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -114,4 +114,4 @@ HWTEST_F(RSCubicBezierInterpolatorTest, BinarySearchTest, TestSize.Level1)
     res = rsCubicBezierInterpolator.BinarySearch(key);
     EXPECT_NE(res, 0);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

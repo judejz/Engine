@@ -25,7 +25,7 @@
 #include "bridge/common/dom/dom_type.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 struct VisibleCallbackInfo {
     VisibleRatioCallback callback;
@@ -189,6 +189,6 @@ private:
     }
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_ACCESSIBILITY_ACCESSIBILITY_NODE_MANAGER_H

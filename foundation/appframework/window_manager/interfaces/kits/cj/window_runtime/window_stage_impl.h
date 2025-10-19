@@ -21,9 +21,9 @@
 // #include "window_scene.h"
 // #include "window_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
-class CJWindowStageImpl : public OHOS::FFI::FFIData {
+class CJWindowStageImpl : public Keels::FFI::FFIData {
 public:
     explicit CJWindowStageImpl(const std::shared_ptr<WindowStage>& windowStage) : windowStage_(windowStage) {}
     // int32_t GetMainWindow(int64_t& windowId);
@@ -39,5 +39,5 @@ private:
 
 int64_t OHOS_CreateCJWindowStage(const std::shared_ptr<WindowStage>& windowStage);
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // WINDOW_STAGE_IMPL_H

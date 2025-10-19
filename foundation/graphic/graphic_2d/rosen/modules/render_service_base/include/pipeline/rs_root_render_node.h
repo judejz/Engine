@@ -22,7 +22,7 @@
 #include "rs_render_surface.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurface;
 class RSDirtyRegionManager;
@@ -84,6 +84,6 @@ private:
     friend class RSRenderThreadVisitor;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_ROOT_RENDER_NODE_H

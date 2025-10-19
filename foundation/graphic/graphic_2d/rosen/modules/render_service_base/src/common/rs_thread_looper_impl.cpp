@@ -17,7 +17,7 @@
 
 #include <algorithm>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static thread_local std::unique_ptr<ThreadLooperImpl> g_looperInstance = nullptr;
 
@@ -155,4 +155,4 @@ void ThreadLooperImpl::RemoveMessages(const std::shared_ptr<ThreadLooperMessage>
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

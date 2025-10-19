@@ -24,8 +24,8 @@
 #include "core/components_ng/pattern/slider/slider_model_ng.h"
 #endif
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 #ifdef SLIDER_SUPPORTED
 namespace {
@@ -44,7 +44,7 @@ const std::vector<SliderModel::SliderMode> SLIDER_MODES_NG = { SliderModel::Slid
     gradientColorBegin.SetLinearColor(LinearColor(Color(color)));
     gradientColorBegin.SetDimension(Dimension(0.0f));
     gradient.AddColor(gradientColorBegin);
-    OHOS::Ace::NG::GradientColor gradientColorEnd;
+    Keels::Ace::NG::GradientColor gradientColorEnd;
     gradientColorEnd.SetLinearColor(LinearColor(Color(color)));
     gradientColorEnd.SetDimension(Dimension(1.0f));
     gradient.AddColor(gradientColorEnd);
@@ -231,7 +231,7 @@ void FfiOHOSAceFrameworkSliderBlockStyle(int32_t type, const char* image, int64_
         std::string moduleName;
         SliderModel::GetInstance()->SetBlockImage(src, bundleName, moduleName);
     } else if (blockType == SliderModel::BlockStyleType::SHAPE) {
-        auto context = OHOS::FFI::FFIData::GetData<NativeShapeAbstract>(shapeId);
+        auto context = Keels::FFI::FFIData::GetData<NativeShapeAbstract>(shapeId);
         if (context != nullptr) {
             SliderModel::GetInstance()->SetBlockShape(context->GetBasicShape());
         } else {

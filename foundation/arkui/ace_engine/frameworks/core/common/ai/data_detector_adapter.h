@@ -26,12 +26,12 @@
 #include "core/components_ng/property/property.h"
 #include "core/components_v2/inspector/utils.h"
 
-namespace OHOS::AAFwk {
+namespace Keels::AAFwk {
 class Want;
 class WantParams;
-} // namespace OHOS::AAFwk
+} // namespace Keels::AAFwk
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace NG {
 class TextPattern;
@@ -118,6 +118,6 @@ private:
     std::optional<TextDecorationStyle> entityDecorationStyle_;
     std::string textDetectConfigStr_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_AI_PROPERTIES_H

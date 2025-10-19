@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /**
  * @tc.name: SetValue001
@@ -208,4 +208,4 @@ HWTEST_F(ContrastFilterUnittest, GetFragmentShader002, TestSize.Level1)
     EXPECT_TRUE(contrast->GetFragmentShader() != result);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

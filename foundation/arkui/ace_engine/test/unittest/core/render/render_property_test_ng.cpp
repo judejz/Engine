@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const NG::InspectorFilter filter;
 const std::string ZERO_STRING = "0.0px";
@@ -770,4 +770,4 @@ HWTEST_F(RenderPropertyTestNg, RenderPropertyTest009, TestSize.Level1)
     pointLightProperty.ToJsonValue(jsonValue, testFilter);
     EXPECT_EQ(jsonValue->GetValue("pointLight")->GetString("lightIntensity"), "");
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

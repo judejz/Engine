@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string UI_EXTENSION_COMPONENT_ETS_TAG = "UIExtensionComponent";
 const int32_t CODE = 10001;
@@ -175,4 +175,4 @@ HWTEST_F(UIExtensionComponentTextNg, UIExtensionComponentTest003, TestSize.Level
     uiExtensionPattern->FireOnErrorCallback(CODE, NAME, MSG);
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

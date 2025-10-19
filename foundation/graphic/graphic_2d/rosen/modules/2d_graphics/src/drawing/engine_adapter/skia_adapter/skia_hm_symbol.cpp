@@ -20,7 +20,7 @@
 #include "skia_adapter/skia_path.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void SkiaHMSymbol::PathOutlineDecompose(const Path& path, std::vector<Path>& paths)
@@ -64,4 +64,4 @@ void SkiaHMSymbol::MultilayerPath(
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

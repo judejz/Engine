@@ -17,7 +17,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::shared_ptr<StageApplicationInfoAdapter> StageApplicationInfoAdapter::instance_ = nullptr;
@@ -57,4 +57,4 @@ void StageApplicationInfoAdapter::GetLocale(std::string& language, std::string& 
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

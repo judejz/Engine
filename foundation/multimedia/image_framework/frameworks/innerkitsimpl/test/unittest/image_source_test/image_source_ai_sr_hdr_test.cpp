@@ -36,8 +36,8 @@
 #include "memory_manager.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Media {
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test.jpg";
 static const std::string IMAGE_INPUT_HDR_PIC1_PATH = "/data/local/tmp/image/hdr_1.jpg";
@@ -679,4 +679,4 @@ HWTEST_F(ImageSourceAiTest, SrHdrTestSmallerLow, TestSize.Level3)
     ASSERT_EQ(desiredHeight, pixelMap->GetHeight());
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

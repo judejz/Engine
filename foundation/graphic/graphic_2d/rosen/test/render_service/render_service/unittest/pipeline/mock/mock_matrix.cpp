@@ -15,7 +15,7 @@
 
 #include "mock_matrix.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Mock {
 MatrixMock::MatrixMock() = default;
@@ -28,4 +28,4 @@ MatrixMock* MatrixMock::GetInstance()
 }
 } // namespace Mock
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -17,7 +17,7 @@
 
 // #include "cj_environment.h"
 
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
 namespace {
 constexpr int64_t VERIFY_VERSION = 10000;

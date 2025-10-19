@@ -22,7 +22,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/video/video_controller_v2.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using VideoEventFunc = std::function<void(const std::string&)>;
 class ACE_FORCE_EXPORT VideoModel {
 public:
@@ -60,5 +60,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_VIDEO_VIDEO_MODEL_H

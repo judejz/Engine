@@ -20,7 +20,7 @@
 #include "base/utils/utils.h"
 #include "core/common/xcollie/xcollieInterface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class XcollieInterfaceImpl : public XcollieInterface {
     DECLARE_ACE_TYPE(XcollieInterfaceImpl, XcollieInterface);
 
@@ -28,5 +28,5 @@ public:
     int32_t SetTimerCount(const std::string& name, uint32_t timeLimit, int countLimit) override;
     void TriggerTimerCount(const std::string& name, bool bTrigger, const std::string& message) override;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_XCOLLIEINTERFACE_IMPL_H

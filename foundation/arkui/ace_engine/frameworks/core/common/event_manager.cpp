@@ -34,7 +34,7 @@
 #include "core/event/key_event.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr uint8_t KEYS_MAX_VALUE = 3;
 constexpr int32_t DUMP_START_NUMBER = 4;
 constexpr int32_t DUMP_LIMIT_SIZE = 500;
@@ -1858,4 +1858,4 @@ void EventManager::MockHoverCancelEventAndDispatch(const TouchEvent& touchPoint)
     mockedEvent.type = TouchType::HOVER_CANCEL;
     DispatchAccessibilityHoverEventNG(mockedEvent);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

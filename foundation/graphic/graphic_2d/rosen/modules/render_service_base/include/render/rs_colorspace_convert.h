@@ -25,7 +25,7 @@
 
 #define HDIV HDI::Display::Graphic::Common::V1_0
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class PixelMap;
 }
@@ -57,6 +57,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_COLORSPACE_CONVERT_H

@@ -19,7 +19,7 @@
 #include <memory>
 #include <mutex>
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class StageApplicationInfoAdapter {
@@ -40,5 +40,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ABILITY_STAGE_APPLICATION_INFO_ADAPTER_H

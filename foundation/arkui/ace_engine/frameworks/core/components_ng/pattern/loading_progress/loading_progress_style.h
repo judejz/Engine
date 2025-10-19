@@ -19,12 +19,12 @@
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct LoadingProgressStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(Color, Color);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LOADING_PROGRESS_LOADING_PROGRESS_STYLE_H

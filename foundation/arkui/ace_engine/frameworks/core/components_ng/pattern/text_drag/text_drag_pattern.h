@@ -23,7 +23,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr Dimension TEXT_DRAG_RADIUS = 18.0_vp;
 constexpr Dimension TEXT_DRAG_OFFSET = 8.0_vp;
 constexpr Dimension TEXT_DRAG_MIN_WIDTH = 64.0_vp;
@@ -246,6 +246,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(TextDragPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_DRAG_TEXT_DRAG_PATTERN_H

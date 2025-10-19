@@ -23,7 +23,7 @@
 #include "ibuffer_producer.h"
 #include "surface_type.h"
 
-namespace OHOS {
+namespace Keels {
 class EglSurface : public RefBase {
 public:
     static sptr<EglSurface> CreateEglSurfaceAsProducer(sptr<IBufferProducer>& producer);
@@ -41,6 +41,6 @@ protected:
     EglSurface() = default;
 };
 typedef EglSurface EglRenderSurface;
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_SURFACE_EGL_RENDER_SURFACE_H

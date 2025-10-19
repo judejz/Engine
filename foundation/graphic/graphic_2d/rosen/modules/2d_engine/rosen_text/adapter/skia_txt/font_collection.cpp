@@ -19,7 +19,7 @@
 #include "text/typeface.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #define OHOS_THEME_FONT "OhosThemeFont"
 
@@ -145,4 +145,4 @@ void FontCollection::ClearCaches()
 }
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

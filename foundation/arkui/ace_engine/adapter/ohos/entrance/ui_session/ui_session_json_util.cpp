@@ -17,7 +17,7 @@
 
 #include "cJSON.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 InspectorJsonValue::InspectorJsonValue(JsonObject* object) : object_(object) {}
 
@@ -187,4 +187,4 @@ std::shared_ptr<InspectorJsonValue> InspectorJsonUtil::Create(bool isRoot)
 {
     return std::make_shared<InspectorJsonValue>(cJSON_CreateObject(), isRoot);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

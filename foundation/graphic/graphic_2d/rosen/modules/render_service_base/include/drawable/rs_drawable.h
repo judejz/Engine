@@ -26,7 +26,7 @@
 
 #include "modifier/rs_modifier_type.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderNode;
 class RSRenderContent;
 
@@ -142,5 +142,5 @@ public:
     // Sync methods, then can access all members and do UI->RT sync
     virtual void OnSync() = 0;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // RENDER_SERVICE_BASE_DRAWABLE_RS_DRAWABLE_H

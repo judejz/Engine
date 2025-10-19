@@ -63,7 +63,7 @@
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 // TODO use theme.
@@ -6100,4 +6100,4 @@ void SwiperPattern::CheckSpecialItemCount() const
     swiperNode->SetSpecialItemCount(indicatorId_.has_value() + leftButtonId_.has_value() + rightButtonId_.has_value() +
                                     leftCaptureId_.has_value() + rightCaptureId_.has_value());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

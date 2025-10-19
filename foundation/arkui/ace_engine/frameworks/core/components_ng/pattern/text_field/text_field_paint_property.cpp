@@ -17,7 +17,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/pattern/text_field/text_field_paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void TextFieldPaintProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
 {
     PaintProperty::ToJsonValue(json, filter);
@@ -44,4 +44,4 @@ void TextFieldPaintProperty::FromJson(const std::unique_ptr<JsonValue>& json)
     UpdateCursorColor(Color::ColorFromString(json->GetString("placeholderColor")));
     PaintProperty::FromJson(json);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

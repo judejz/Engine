@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct PackOption {
     /**
      * Specify the file format of the output image.
@@ -47,6 +47,6 @@ public:
     virtual uint32_t AddImage(PixelMap& pixelMap) = 0;
     virtual uint32_t FinalizePacking(int64_t& packedSize) = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_IMAGE_ACE_IMAGE_PACKER_H

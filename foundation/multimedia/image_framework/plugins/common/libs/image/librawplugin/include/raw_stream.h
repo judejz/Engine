@@ -17,7 +17,7 @@
 #include "src/piex.h"
 #include "src/piex_types.h"
 #include "input_data_stream.h"
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class RawStream : public piex::StreamInterface {
 public:
@@ -32,5 +32,5 @@ private:
     InputDataStream* inputStream_ { nullptr };
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // RAW_STREAM_H

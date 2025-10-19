@@ -24,7 +24,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "session/host/include/extension_session.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT WindowExtensionConnectionAdapterNG : public AceType {
     DECLARE_ACE_TYPE(WindowExtensionConnectionAdapterNG, AceType);
 
@@ -43,6 +43,6 @@ public:
 protected:
     sptr<Rosen::ExtensionSession> extensionSession_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_WINDOW_WINDOW_EXTENSION_CONNECTION_ADAPTER_NG_H

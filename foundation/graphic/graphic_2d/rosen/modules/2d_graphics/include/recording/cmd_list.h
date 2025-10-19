@@ -30,7 +30,7 @@
 #include "surface_buffer.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 using CmdListData = std::pair<const void*, size_t>;
@@ -264,5 +264,5 @@ protected:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

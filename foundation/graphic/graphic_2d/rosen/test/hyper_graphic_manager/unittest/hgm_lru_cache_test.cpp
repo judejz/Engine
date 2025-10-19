@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HgmLRUCacheTest : public testing::Test {
 public:
@@ -84,4 +84,4 @@ HWTEST_F(HgmLRUCacheTest, Put, Function | SmallTest | Level1)
     ASSERT_TRUE(cache.Existed(val4));
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

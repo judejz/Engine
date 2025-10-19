@@ -20,7 +20,7 @@
 
 #include "core/components_ng/pattern/canvas/canvas_pattern.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class CanvasModel {
 public:
     ACE_FORCE_EXPORT static CanvasModel* GetInstance();
@@ -41,6 +41,6 @@ private:
     static std::unique_ptr<CanvasModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CUSTOM_PAINT_CANVAS_MODEL_H

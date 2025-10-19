@@ -19,7 +19,7 @@
 #include "core/components_ng/event/drag_event.h"
 #include "core/components_ng/pattern/menu/menu_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class FrameNode;
 class OverlayManager;
@@ -51,5 +51,5 @@ public:
     static void UpdateBadgeLayoutAndRenderContext(
         const RefPtr<FrameNode>& textNode, int32_t badgeLength, int32_t childSize);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

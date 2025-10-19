@@ -19,9 +19,9 @@
 #include "mock_heif_hw_decode_flow.h"
 #include "media_errors.h" // foundation/multimedia/image_framework/interfaces/innerkits/include/
 
-namespace OHOS::Media {
+namespace Keels::Media {
 using namespace testing::ext;
-using namespace OHOS::ImagePlugin;
+using namespace Keels::ImagePlugin;
 
 class HeifHwDecoderTest : public testing::Test {
 public:
@@ -185,4 +185,4 @@ HWTEST_F(HeifHwDecoderTest, DoDecodeOkWithGrid, TestSize.Level1)
     }
     ASSERT_TRUE(ret);
 }
-} // namespace OHOS::Media
+} // namespace Keels::Media

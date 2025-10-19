@@ -19,7 +19,7 @@
 #include <filesystem>
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 MockIFStream::MockIFStream(const std::string& filename, std::ios_base::openmode mode) : std::ifstream(filename, mode) {}
@@ -68,4 +68,4 @@ bool StdFilesystemExists(const std::string& p)
 #endif
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

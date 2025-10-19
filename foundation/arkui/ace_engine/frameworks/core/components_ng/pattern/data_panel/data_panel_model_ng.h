@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/data_panel/data_panel_model.h"
 #include "core/components_ng/base/common_configuration.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class DataPanelConfiguration : public CommonConfiguration {
 public:
     DataPanelConfiguration(std::vector<double>& values, double maxValue, bool enabled)
@@ -29,7 +29,7 @@ public:
     double maxValue_;
 };
 using DataPanelMakeCallback = std::function<RefPtr<FrameNode>(const DataPanelConfiguration& dataPanelConfiguration)>;
-class ACE_EXPORT DataPanelModelNG : public OHOS::Ace::DataPanelModel {
+class ACE_EXPORT DataPanelModelNG : public Keels::Ace::DataPanelModel {
 public:
     void Create(const std::vector<double>& values, double max, int32_t dataPanelType) override;
     void SetEffect(bool isCloseEffect) override;
@@ -45,6 +45,6 @@ public:
     static void SetValueColors(FrameNode* frameNode, const std::vector<Gradient>& valueColors);
     static void SetBuilderFunc(FrameNode* frameNode, NG::DataPanelMakeCallback&& jsMake);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATA_PANEL_MODEL_NG_H

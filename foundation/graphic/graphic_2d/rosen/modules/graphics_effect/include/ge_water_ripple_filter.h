@@ -28,7 +28,7 @@
 #include "utils/matrix.h"
 #include "utils/rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class GEWaterRippleFilter : public GEShaderFilter {
 public:
@@ -299,6 +299,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GRAPHICS_EFFECT_GE_WATER_RIPPLE_FILTER_H

@@ -18,7 +18,7 @@
 
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ImageUtils {
 public:
     static void PostToUI(std::function<void()>&& task, const std::string& name,
@@ -36,6 +36,6 @@ private:
     static void PostTask(std::function<void()>&& task, TaskExecutor::TaskType taskType, const char* taskTypeName,
         PriorityType priorityType = PriorityType::LOW);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_IMAGE_UTILS_H

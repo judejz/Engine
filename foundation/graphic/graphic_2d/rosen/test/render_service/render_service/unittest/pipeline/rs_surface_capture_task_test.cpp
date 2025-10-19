@@ -36,9 +36,9 @@
 #include "platform/common/rs_system_properties.h"
 
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace HiviewDFX;
 using DisplayId = ScreenId;
@@ -1031,7 +1031,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessDisplayRenderNode004, Function | Small
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     int64_t timestamp = 0;
     Rect damage;
-    sptr<OHOS::SurfaceBuffer> buffer = new SurfaceBufferImpl(0);
+    sptr<Keels::SurfaceBuffer> buffer = new SurfaceBufferImpl(0);
     surfaceHandler->SetBuffer(buffer, acquireFence, damage, timestamp);
     visitor_->ProcessDisplayRenderNode(*node);
     visitor_->hasSecurityOrSkipOrProtectedLayer_ = hasSecurityOrSkipOrProtectedLayer;
@@ -1141,4 +1141,4 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessDisplayRenderNode005, Function | Small
     RSMainThread::Instance()->SetCurtainScreenUsingStatus(false);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

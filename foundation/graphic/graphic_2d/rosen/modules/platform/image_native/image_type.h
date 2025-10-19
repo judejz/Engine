@@ -18,7 +18,7 @@
 
 #include <cinttypes>
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 #ifdef _WIN32
 #define NATIVEEXPORT __declspec(dllexport)
@@ -181,6 +181,6 @@ enum class ScaleMode : int32_t {
 
 enum class IncrementalMode { FULL_DATA = 0, INCREMENTAL_DATA = 1 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_INCLUDE_IMAGE_TYPE_H_

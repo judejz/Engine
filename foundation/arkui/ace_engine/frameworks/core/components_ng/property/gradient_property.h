@@ -31,7 +31,7 @@
 #include "base/utils/utils.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 constexpr float BOX_END_SIZE = 100.0f;
 
@@ -256,7 +256,7 @@ struct ACE_EXPORT SweepGradient {
     // rotation in degree
     std::optional<Dimension> rotation;
 
-    bool operator==(const OHOS::Ace::NG::SweepGradient& other) const
+    bool operator==(const Keels::Ace::NG::SweepGradient& other) const
     {
         return (centerX == other.centerX && centerY == other.centerY && startAngle == other.startAngle &&
                 endAngle == other.endAngle && rotation == other.rotation);
@@ -574,6 +574,6 @@ public:
     MagnifierParams() = default;
     ~MagnifierParams() = default;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GRADIENT_PROPERTY_H

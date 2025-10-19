@@ -23,7 +23,7 @@
 #undef LOG_TAG
 #define LOG_TAG "LabelDetector2"
 
-namespace OHOS {
+namespace Keels {
 namespace PluginExample {
 using std::string;
 const string LabelDetector2::RESULT_STR = "LabelDetector2";
@@ -50,4 +50,4 @@ string LabelDetector2::Process()
     return RESULT_STR;
 }
 } // namespace PluginExample
-} // namespace OHOS
+} // namespace Keels

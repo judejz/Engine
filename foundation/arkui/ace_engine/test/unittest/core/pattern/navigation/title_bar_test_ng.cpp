@@ -42,7 +42,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float RET_VALUE = 0.0;
 constexpr float OFFSET_HANDLED = 0.07;
@@ -92,7 +92,7 @@ void TitleBarTestNg::CreateNavBar()
     std::string barTag = NAV_BAR_ITEM_ETS_TAG;
     auto navBarNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     navBarNode_ = NavBarNode::GetOrCreateNavBarNode(
-        barTag, navBarNodeId, []() { return AceType::MakeRefPtr<OHOS::Ace::NG::NavBarPattern>(); });
+        barTag, navBarNodeId, []() { return AceType::MakeRefPtr<Keels::Ace::NG::NavBarPattern>(); });
     ASSERT_NE(navBarNode_, nullptr);
 }
 
@@ -1451,4 +1451,4 @@ HWTEST_F(TitleBarTestNg, GetFontSize001, TestSize.Level1)
     titleBarPattern_->GetFontSize(offset);
     MockPipelineContext::TearDown();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

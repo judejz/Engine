@@ -31,7 +31,7 @@
 #include "core/accessibility/accessibility_utils.h"
 #include "core/event/ace_event_handler.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct PositionInfo {
     double width = 0.0;
@@ -964,6 +964,6 @@ private:
 #endif
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ACCESSIBILITY_ACCESSIBILITY_NODE_H

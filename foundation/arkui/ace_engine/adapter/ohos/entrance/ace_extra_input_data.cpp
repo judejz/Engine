@@ -21,7 +21,7 @@
 
 #define CHECK_FALSE_RETURN CHECK_NULL_RETURN
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void AceExtraInputData::WriteToInput(const std::shared_ptr<MMI::InputEvent>& inputEvent, AceExtraInputData& data)
 {
     std::shared_ptr<uint8_t[]> dst(new uint8_t[sizeof(AceExtraInputData)], [](uint8_t* ptr) { delete[] ptr; });
@@ -69,4 +69,4 @@ void AceExtraInputData::InsertInterpolatePoints(const TouchEventInfo& info)
         location.GetX(), location.GetY(), screenLocation.GetX(), screenLocation.GetY(), info.GetTimeStamp());
     aceData.WriteToInput(pointerEvent, aceData);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

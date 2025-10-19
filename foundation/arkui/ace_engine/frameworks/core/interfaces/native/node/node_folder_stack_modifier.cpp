@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/folder_stack/folder_stack_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 void SetEnableAnimation(ArkUINodeHandle node, ArkUI_Bool value)
 {
@@ -66,4 +66,4 @@ const CJUIFolderStackModifier* GetCJUIFolderStackModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

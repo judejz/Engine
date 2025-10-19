@@ -19,9 +19,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRootRenderNodeDrawableTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -48,4 +48,4 @@ HWTEST(RSRootRenderNodeDrawableTest, CreateRootRenderNodeDrawable, TestSize.Leve
     auto drawable = RSRootRenderNodeDrawable::OnGenerate(renderNode);
     ASSERT_NE(drawable, nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

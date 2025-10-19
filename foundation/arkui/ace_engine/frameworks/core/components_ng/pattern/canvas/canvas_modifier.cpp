@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/canvas/custom_paint_util.h"
 #include "core/components_ng/render/render_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr size_t MAX_SIZE = 10;
 CanvasModifier::CanvasModifier()
 {
@@ -85,4 +85,4 @@ std::string CanvasModifier::GetDumpInfo()
     dumpInfos_.clear();
     return ret;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

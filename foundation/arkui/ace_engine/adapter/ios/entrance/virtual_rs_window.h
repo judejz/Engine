@@ -39,7 +39,7 @@ typedef struct objc_object WindowView;
 typedef struct objc_object UIViewController;
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime::Platform {
 class Context;
 class Configuration;
@@ -112,7 +112,7 @@ public:
  */
 class IAvoidAreaChangedListener : public RefBase {
 public:
-    virtual void OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea avoidArea, OHOS::Rosen::AvoidAreaType type);
+    virtual void OnAvoidAreaChanged(const Keels::Rosen::AvoidArea avoidArea, Keels::Rosen::AvoidAreaType type);
 };
 
 class Window : public RefBase {
@@ -126,18 +126,18 @@ class Window : public RefBase {
     } while (0)
 public:
     static std::shared_ptr<Window> Create(
-        std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context, void* windowView);
+        std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context, void* windowView);
 
-    static std::shared_ptr<Window> CreateSubWindow(std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context,
-        std::shared_ptr<OHOS::Rosen::WindowOption> option);
+    static std::shared_ptr<Window> CreateSubWindow(std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context,
+        std::shared_ptr<Keels::Rosen::WindowOption> option);
     /* create a window, zOrder is Max, provide a surfaceNode to draw drag path */
-    static std::shared_ptr<Window> CreateDragWindow(std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context);
+    static std::shared_ptr<Window> CreateDragWindow(std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context);
     explicit Window(std::shared_ptr<AbilityRuntime::Platform::Context> context, uint32_t windowId);
     virtual ~Window() override;
     static std::vector<std::shared_ptr<Window>> GetSubWindow(uint32_t parentId);
     static std::shared_ptr<Window> FindWindow(const std::string& name);
     static std::shared_ptr<Window> GetTopWindow(
-        const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context>& context = nullptr);
+        const std::shared_ptr<Keels::AbilityRuntime::Platform::Context>& context = nullptr);
 
     WMError ShowWindow();
     WMError Hide();
@@ -205,7 +205,7 @@ public:
 
     bool IsSubWindow() const
     {
-        return windowType_ == OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
+        return windowType_ == Keels::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
     }
 
     uint32_t GetWindowId() const
@@ -222,7 +222,7 @@ public:
         return surfaceNode_;
     }
 
-    void UpdateConfiguration(const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config);
+    void UpdateConfiguration(const std::shared_ptr<Keels::AbilityRuntime::Platform::Configuration>& config);
 
     bool IsWindowShow()
     {
@@ -282,7 +282,7 @@ public:
     WMError SetTouchHotAreas(const std::vector<Rect>& rects);
     WMError RequestFocus();
     bool IsFocused() const;
-    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> GetContext() const
+    const std::shared_ptr<Keels::AbilityRuntime::Platform::Context> GetContext() const
     {
         return context_;
     }
@@ -443,7 +443,7 @@ private:
     WindowView* windowView_ = nullptr;
     std::shared_ptr<UIViewController> viewController_ = nullptr;
     std::shared_ptr<AbilityRuntime::Platform::Context> context_;
-    std::unique_ptr<OHOS::Ace::Platform::UIContent> uiContent_;
+    std::unique_ptr<Keels::Ace::Platform::UIContent> uiContent_;
 
     std::shared_ptr<VSyncReceiver> receiver_ = nullptr;
 
@@ -490,5 +490,5 @@ private:
     static std::atomic<uint32_t> tempWindowId;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_VIRTUAL_RS_WINDOW_H

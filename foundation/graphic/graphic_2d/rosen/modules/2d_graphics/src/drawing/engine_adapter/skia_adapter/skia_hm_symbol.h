@@ -23,7 +23,7 @@
 #include "draw/path.h"
 #include "text/hm_symbol.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaHMSymbol {
@@ -35,5 +35,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

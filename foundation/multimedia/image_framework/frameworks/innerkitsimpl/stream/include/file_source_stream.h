@@ -22,7 +22,7 @@
 #include "image/input_data_stream.h"
 #include "source_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class FileSourceStream : public SourceStream {
 public:
@@ -60,6 +60,6 @@ private:
     bool mmapFdPassedOn_ = false;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_STREAM_INCLUDE_FILE_SOURCE_STREAM_H

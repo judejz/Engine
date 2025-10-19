@@ -16,7 +16,7 @@
 #include "hwe_threadpool.h"
 #include <cstdio>
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 static void HWE_Free(HWE_ThreadPool* p)
 {
@@ -238,4 +238,4 @@ void HWE_DestroyThreadPool(HWE_ThreadPool* pool)
     return;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

@@ -19,7 +19,7 @@
 #include <string>
 #include "heif_constant.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 std::string code_to_fourcc(uint32_t code);
 
@@ -29,6 +29,6 @@ constexpr inline uint32_t fourcc_to_code(const char* string)
            (string[BUFFER_INDEX_TWO] << ONE_BYTE_SHIFT) | (string[BUFFER_INDEX_THREE]);
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_UTILS_H

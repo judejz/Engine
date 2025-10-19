@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/dialog/alert_dialog_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT AlertDialogModelNG : public OHOS::Ace::AlertDialogModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT AlertDialogModelNG : public Keels::Ace::AlertDialogModel {
 public:
     void SetParseButtonObj(std::function<void()>&& eventFuncImpl, ButtonInfo& buttonInfo, DialogProperties& arg,
         const std::string& property) override;
@@ -27,5 +27,5 @@ public:
     void SetShowDialog(const DialogProperties& arg) override;
     void SetOnWillDismiss(std::function<void(const int32_t& info)>&& onWillDismissFunc, DialogProperties& arg) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_DIALOG_FORM_FORM_MODEL_NG_H

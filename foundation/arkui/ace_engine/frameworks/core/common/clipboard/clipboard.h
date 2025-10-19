@@ -22,7 +22,7 @@
 #include "core/common/clipboard/paste_data.h"
 #include "core/components/common/layout/constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class Clipboard : public AceType {
     DECLARE_ACE_TYPE(Clipboard, AceType);
@@ -57,6 +57,6 @@ protected:
     RefPtr<TaskExecutor> taskExecutor_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_CLIPBOARD_CLIPBOARD_H

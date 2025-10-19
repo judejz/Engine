@@ -17,7 +17,7 @@
 
 #include "core/components_ng/image_provider/image_loading_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 ImageLoadingState ImageStateManager::GetCurrentState()
 {
@@ -124,4 +124,4 @@ void ImageStateManager::SetState(ImageLoadingState state)
 {
     state_ = state;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -18,7 +18,7 @@
 #include <functional>
 #include <memory>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSVsyncClient {
 public:
@@ -31,6 +31,6 @@ public:
     virtual void SetVsyncCallback(VsyncCallback callback) = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_CORE_PIPELINE_RS_VSYNC_CLIENT_H

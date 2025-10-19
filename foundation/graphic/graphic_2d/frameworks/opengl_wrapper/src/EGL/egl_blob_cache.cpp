@@ -22,7 +22,7 @@
 #include <fcntl.h>
 #include <thread>
 
-namespace OHOS {
+namespace Keels {
 static const char* CACHE_MAGIC = "OSOH";
 BlobCache* BlobCache::blobCache_;
 
@@ -417,4 +417,4 @@ void EglSetCacheDir(const std::string dir)
 {
     BlobCache::Get()->SetCacheDir(dir);
 }
-} // namespace OHOS
+} // namespace Keels

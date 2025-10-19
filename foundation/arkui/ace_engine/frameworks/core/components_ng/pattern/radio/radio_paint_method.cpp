@@ -23,7 +23,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint8_t ENABLED_ALPHA = 255;
 constexpr uint8_t DISABLED_ALPHA = 102;
@@ -376,4 +376,4 @@ void RadioModifier::DrawTouchAndHoverBoard(RSCanvas& canvas, const SizeF& conten
     canvas.DetachBrush();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

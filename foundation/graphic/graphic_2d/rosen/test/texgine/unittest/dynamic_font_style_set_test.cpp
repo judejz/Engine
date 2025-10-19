@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 struct Mockvars {
@@ -156,4 +156,4 @@ HWTEST_F(DynamicFontStyleSetTest, MatchStyle, TestSize.Level1)
 #undef PARAMFUNC
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

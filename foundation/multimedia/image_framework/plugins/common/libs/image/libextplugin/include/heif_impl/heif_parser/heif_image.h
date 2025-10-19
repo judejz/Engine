@@ -20,7 +20,7 @@
 #include "box/item_property_display_box.h"
 #include "heif_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifImage {
 public:
@@ -147,6 +147,6 @@ private:
     std::vector<uint8_t> isoMetadata_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_IMAGE_H

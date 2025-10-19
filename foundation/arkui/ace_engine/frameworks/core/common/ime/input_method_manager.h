@@ -19,7 +19,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class InputMethodManager final {
 public:
     static InputMethodManager* GetInstance();
@@ -49,6 +49,6 @@ private:
     WeakPtr<NG::FrameNode> curFocusNode_;
     bool lastKeep_ = false;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_INPUT_METHOD_MANAGER_H

@@ -17,7 +17,7 @@
 
 #include "include/pathops/SkPathOps.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 SvgG::SvgG() : SvgGroup() {}
 
@@ -48,4 +48,4 @@ RSRecordingPath SvgG::AsPath(const Size& viewPort) const
 }
 #endif
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

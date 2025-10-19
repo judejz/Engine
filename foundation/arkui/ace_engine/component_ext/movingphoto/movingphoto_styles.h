@@ -21,7 +21,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct MovingPhotoStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(VideoSource, int32_t);
@@ -31,6 +31,6 @@ struct MovingPhotoStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(MovingPhotoUri, std::string);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_STYLES_H

@@ -17,7 +17,7 @@
 #include "core/components_ng/pattern/calendar/calendar_pattern.h"
 #include "core/components_ng/pattern/calendar/calendar_controller_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void CalendarControllerNg::BackToToday()
 {
@@ -37,4 +37,4 @@ void CalendarControllerNg::GoTo(int32_t year, int32_t month, int32_t day)
     calendarPattern->SetGoTo(true);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

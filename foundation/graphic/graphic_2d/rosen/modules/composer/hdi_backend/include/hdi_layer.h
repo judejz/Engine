@@ -22,7 +22,7 @@
 #include "hdi_device.h"
 #include "hdi_layer_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 using LayerInfoPtr = std::shared_ptr<HdiLayerInfo>;
@@ -132,6 +132,6 @@ private:
     void ClearBufferCache();
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HDI_BACKEND_HDI_LAYER_H

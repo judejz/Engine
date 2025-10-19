@@ -21,7 +21,7 @@
 #include "core/components/theme/theme.h"
 #include "frameworks/base/geometry/dimension.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr Dimension GRADIENT_HEIGHT = Dimension(50, DimensionUnit::VP);
 
 constexpr uint8_t GRADIENT_END_GRADIENT = 255;
@@ -373,6 +373,6 @@ private:
     int32_t textMaxLines_ = std::numeric_limits<int32_t>::max();
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_THEME_H

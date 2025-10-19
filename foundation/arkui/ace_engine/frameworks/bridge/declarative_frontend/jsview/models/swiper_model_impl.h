@@ -18,9 +18,9 @@
 
 #include "core/components_ng/pattern/swiper/swiper_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT SwiperModelImpl : public OHOS::Ace::SwiperModel {
+class ACE_EXPORT SwiperModelImpl : public Keels::Ace::SwiperModel {
 public:
     RefPtr<SwiperController> Create() override;
     void SetDirection(Axis axis) override;
@@ -52,6 +52,6 @@ public:
     void SetOnChangeEvent(std::function<void(const BaseEventInfo* info)>&& onChangeEvent) override {};
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_SWIPER_MODEL_IMPL_H

@@ -66,7 +66,7 @@ protected:                                                                      
     }                                                                                                 \
     DECLARE_CLASS_GET_TYPE_SIZE(classname)
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Define the base class, inherit this class to support partial 'RTTI' feature.
 class TypeInfoBase {
@@ -162,6 +162,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_MEMORY_TYPE_INFO_BASE_H

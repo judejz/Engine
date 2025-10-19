@@ -29,7 +29,7 @@
 #include "core/components_ng/render/paint_property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension INDICATOR_PADDING = 8.0_vp;
 } // namespace
@@ -105,4 +105,4 @@ void DigitIndicatorLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     backTextGeometryNode->SetMarginFrameOffset(backTextCurrentOffset);
     backTextWrapper->Layout();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

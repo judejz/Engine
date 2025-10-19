@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static int64_t SystemTime()
 {
@@ -413,4 +413,4 @@ HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest008, Function | MediumTest |
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

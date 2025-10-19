@@ -15,7 +15,7 @@
 
 #include "core/common/ime/text_input_proxy.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 TextInputProxy::TextInputProxy() = default;
 
@@ -35,4 +35,4 @@ RefPtr<TextInputConnection> TextInputProxy::Attach(const WeakPtr<TextInputClient
     return delegate_->Attach(client, config, taskExecutor, instanceId);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

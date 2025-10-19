@@ -27,7 +27,7 @@
 #include "core/pipeline/pipeline_context.h"
 #include "frameworks/bridge/common/accessibility/accessibility_node_manager.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JsInspectorManager : public AccessibilityNodeManager {
     DECLARE_ACE_TYPE(JsInspectorManager, AccessibilityNodeManager);
@@ -65,6 +65,6 @@ private:
     std::unordered_map<int32_t, WeakPtr<NG::UINode>> parents_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_INSPECTOR_JS_INSPECTOR_MANAGER_H

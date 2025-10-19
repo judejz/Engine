@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSClipBoundsDrawableTest : public testing::Test {
 public:
@@ -1307,4 +1307,4 @@ HWTEST_F(RSBlendFastDrawableTest, Draw001, TestSize.Level1)
     EXPECT_NE(drawable, nullptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

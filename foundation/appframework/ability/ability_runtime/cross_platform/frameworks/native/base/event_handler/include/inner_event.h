@@ -23,14 +23,14 @@
 #include <typeinfo>
 #include <variant>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 class HiTraceId;
 }
 
 namespace AppExecFwk {
 constexpr static uint32_t TYPE_U32_INDEX = 0u;
-using HiTraceId = OHOS::HiviewDFX::HiTraceId;
+using HiTraceId = Keels::HiviewDFX::HiTraceId;
 
 class EventHandler;
 
@@ -563,6 +563,6 @@ private:
     std::shared_ptr<HiTraceId> hiTraceId_;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_INNER_EVENT_H

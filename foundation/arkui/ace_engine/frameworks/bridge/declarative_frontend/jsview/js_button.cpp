@@ -32,7 +32,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/models/button_model_impl.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<ButtonModel> ButtonModel::instance_ = nullptr;
 std::mutex ButtonModel::mutex_;
 
@@ -54,9 +54,9 @@ ButtonModel* ButtonModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 const std::vector<TextOverflow> TEXT_OVERFLOWS = { TextOverflow::NONE, TextOverflow::CLIP, TextOverflow::ELLIPSIS,
     TextOverflow::MARQUEE };
 const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
@@ -702,4 +702,4 @@ void JSButton::ParseButtonRole(const JSRef<JSObject>& optionObj, CreateWithPara&
         }
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

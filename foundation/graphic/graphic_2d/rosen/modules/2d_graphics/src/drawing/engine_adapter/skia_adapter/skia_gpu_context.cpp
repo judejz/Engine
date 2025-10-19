@@ -25,7 +25,7 @@
 #include "skia_trace_memory_dump.h"
 #include "utils/system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaPersistentCache::SkiaPersistentCache(GPUContextOptions::PersistentCache* cache) : cache_(cache) {}
@@ -407,4 +407,4 @@ void SkiaGPUContext::VmaDefragment()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

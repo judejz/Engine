@@ -26,7 +26,7 @@
 #include "skia_adapter/skia_typeface.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaFontMgr::SkiaFontMgr(sk_sp<SkFontMgr> skFontMgr) : skFontMgr_(skFontMgr) {}
@@ -191,4 +191,4 @@ FontStyleSet* SkiaFontMgr::CreateStyleSet(int index) const
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

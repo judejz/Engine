@@ -19,7 +19,7 @@
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/pattern/preview_mock/preview_mock_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void PreviewMockModelNG::Create(const std::string& content)
 {
     constexpr double DEFAULT_HEIGHT = 150;
@@ -41,4 +41,4 @@ void PreviewMockModelNG::Create(const std::string& content)
     }
     ViewAbstract::SetHeight(CalcLength(DEFAULT_HEIGHT));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -7,7 +7,7 @@
 #include "native_vsync.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::unique_ptr<RSVsyncClient> RSVsyncClient::Create() {
     return std::make_unique<RSVsyncClientOhos>();
@@ -54,4 +54,4 @@ void RSVsyncClientOhos::SetVsyncCallback(VsyncCallback callback)
     vsyncCallback_ = callback;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

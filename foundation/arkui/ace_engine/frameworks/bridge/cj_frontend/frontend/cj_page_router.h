@@ -21,7 +21,7 @@
 #include "base/utils/base_id.h"
 #include "bridge/cj_frontend/frontend/cj_page_router_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class CJPageRouter final : public CJPageRouterAbstract {
     DECLARE_ACE_TYPE(CJPageRouter, CJPageRouterAbstract)
 public:
@@ -65,6 +65,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(CJPageRouter);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_PAGE_ROUTER_H

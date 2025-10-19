@@ -39,7 +39,7 @@
 #include "core/components_ng/syntax/lazy_for_each_model.h"
 #include "core/components_ng/syntax/lazy_for_each_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 LazyForEachModel* LazyForEachModel::GetInstance()
 {
 #ifdef NG_BUILD
@@ -55,9 +55,9 @@ LazyForEachModel* LazyForEachModel::GetInstance()
     }
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSDataChangeListener::JSBind(BindingTarget globalObj)
 {
@@ -229,4 +229,4 @@ void JSLazyForEach::OnMove(const JSCallbackInfo& info)
         LazyForEachModel::GetInstance()->OnMove(nullptr);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

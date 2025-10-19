@@ -21,9 +21,9 @@
 #include "base/memory/referenced.h"
 #include "core/components/common/properties/decoration.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT NativeCanvasPath : public OHOS::FFI::FFIData {
+class ACE_EXPORT NativeCanvasPath : public Keels::FFI::FFIData {
 public:
     NativeCanvasPath();
     explicit NativeCanvasPath(const std::string& capStr);
@@ -50,5 +50,5 @@ protected:
     RefPtr<CanvasPath2D> path2d_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_CAVANS_PATH_H

@@ -26,7 +26,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // Syntax nodes are used for ForEach, LazyForEach, and IfElse nodes to wrap up the generated sub components and are
 // uniquely identified by keys.
@@ -76,6 +76,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(SyntaxItem);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_FOR_EACH_ITEM_H

@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WebModelTestNg : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -229,4 +229,4 @@ HWTEST_F(WebModelTestNg, SetOnLoadIntercept005, TestSize.Level1)
     webModelNG.SetNativeVideoPlayerConfig(true, false);
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

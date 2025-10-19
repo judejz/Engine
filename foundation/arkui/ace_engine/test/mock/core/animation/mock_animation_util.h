@@ -29,7 +29,7 @@
 #include "core/components/transform/render_transform.h"
 #include "core/pipeline/base/render_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class MockPlatformWindow final : public PlatformWindow {
 public:
@@ -174,5 +174,5 @@ public:
         return std::make_unique<Window>(std::move(platformWindow));
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_TEST_MOCK_ANIMATION_UTILS_H

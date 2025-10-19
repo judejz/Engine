@@ -21,7 +21,7 @@
 
 #include "impl_interface/blender_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaBlender : public BlenderImpl {
@@ -46,5 +46,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

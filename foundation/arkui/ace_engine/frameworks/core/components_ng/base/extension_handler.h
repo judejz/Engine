@@ -26,7 +26,7 @@
 #include "core/components_ng/base/modifier.h"
 #include "core/components_ng/property/layout_constraint.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct ExtensionLayoutConstraint {
     int32_t maxWidth { 0 };
     int32_t minWidth { 0 };
@@ -160,6 +160,6 @@ private:
     FrameNode* node_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_EXTENSION_HANDLER_H

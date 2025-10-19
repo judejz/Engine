@@ -26,7 +26,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // Dimension(0) will update radius, but Dimension(-1) will not.
 const Dimension DEFAULT_RADIUS_VALUE(0, DimensionUnit::PX);
@@ -266,5 +266,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(RectPaintProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_RECT_PAINT_PROPERTY_H

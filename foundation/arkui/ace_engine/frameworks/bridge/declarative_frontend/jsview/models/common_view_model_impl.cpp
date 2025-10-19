@@ -18,11 +18,11 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/proxy/proxy_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void CommonViewModelImpl::Create(bool isLayoutNode)
 {
-    auto specializedBox = AceType::MakeRefPtr<OHOS::Ace::ProxyComponent>();
+    auto specializedBox = AceType::MakeRefPtr<Keels::Ace::ProxyComponent>();
     specializedBox->SetPassMinSize(false);
     ViewStackProcessor::GetInstance()->Push(specializedBox);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

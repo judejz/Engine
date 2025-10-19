@@ -21,7 +21,7 @@
 constexpr uint32_t DEFAULT_DURATION = 1000; // ms
 constexpr uint32_t DEFAULT_ITERATIONS = 1;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void ImageAnimatorModelImpl::Create()
 {
     RefPtr<ImageAnimatorComponent> imageAnimator = AceType::MakeRefPtr<ImageAnimatorComponent>("ImageAnimator");
@@ -173,4 +173,4 @@ void ImageAnimatorModelImpl::SetOnFinish(std::function<void()>&& OnFinish)
         controller->SetStopEvent(startEvent);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

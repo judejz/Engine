@@ -18,7 +18,7 @@
 
 #include "iremote_object.h"
 
-namespace OHOS {
+namespace Keels {
 class PeerHolder {
 protected:
     PeerHolder(const sptr<IRemoteObject>& object);
@@ -30,5 +30,5 @@ protected:
 private:
     const sptr<IRemoteObject> remoteObject_;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_IPC_PEER_HOLDER_H

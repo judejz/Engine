@@ -38,7 +38,7 @@
 #include "core/image/image_file_cache.h"
 #include "core/image/image_object.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 // If a picture is a wide color gamut picture, its area value will be larger than this threshold.
@@ -930,4 +930,4 @@ RSColorType ImageProvider::PixelFormatToDrawingColorType(const RefPtr<PixelMap>&
 }
 #endif
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

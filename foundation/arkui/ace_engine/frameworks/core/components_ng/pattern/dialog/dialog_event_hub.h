@@ -20,7 +20,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using DialogOnCancelEvent = std::function<void()>;
 
@@ -51,6 +51,6 @@ private:
     std::function<void(int32_t, int32_t)> onSuccess_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DIALOG_DIALOG_EVENT_HUB_H

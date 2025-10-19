@@ -19,7 +19,7 @@
 #include "draw/canvas.h"
 #include "image/image.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class GEShaderFilter {
 public:
@@ -39,6 +39,6 @@ protected:
     uint32_t hash_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GRAPHICS_EFFECT_GE_SHADER_FILTER_H

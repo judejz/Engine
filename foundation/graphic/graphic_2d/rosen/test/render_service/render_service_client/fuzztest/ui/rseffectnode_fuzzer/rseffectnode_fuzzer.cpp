@@ -22,7 +22,7 @@
 #include "ui/rs_effect_node.h"
 #include "transaction/rs_transaction_proxy.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -96,13 +96,13 @@ bool DoSetFreeze(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoCreate(data, size);
-    OHOS::Rosen::DoSetFreeze(data, size);
+    Keels::Rosen::DoCreate(data, size);
+    Keels::Rosen::DoSetFreeze(data, size);
     return 0;
 }

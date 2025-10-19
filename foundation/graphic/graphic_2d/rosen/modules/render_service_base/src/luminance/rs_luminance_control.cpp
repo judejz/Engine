@@ -27,7 +27,7 @@ constexpr int32_t DEFAULT_LEVEL = 255;
 constexpr std::string_view EXT_LIB_PATH = "system/lib64/libluminance_ext.z.so";
 } // namespace
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSLuminanceControl& RSLuminanceControl::Get()
 {
@@ -231,4 +231,4 @@ double RSLuminanceControl::GetHdrBrightnessRatio(ScreenId screenId, int32_t mode
     return (initStatus_ && getNonlinearRatio_ != nullptr) ? getNonlinearRatio_(screenId, mode) : 1.0;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

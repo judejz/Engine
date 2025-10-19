@@ -13,7 +13,7 @@
 
 //! File_ex provides interfaces for operating on file.
 
-#[cxx::bridge(namespace = "OHOS")]
+#[cxx::bridge(namespace = "Keels")]
 /// Module file_ex::ffi. Includes interfaces which will call c++ counterparts
 /// via FFI.
 pub mod ffi {

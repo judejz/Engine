@@ -18,9 +18,9 @@
 #include "file_packer_stream.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::MultimediaPlugin;
-namespace OHOS {
+using namespace Keels::Media;
+using namespace Keels::MultimediaPlugin;
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test.jpg";
 
@@ -54,4 +54,4 @@ HWTEST_F(ImagePackerExTest, ImagePackerExTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImagePackerExTest: ImagePackerExTest001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

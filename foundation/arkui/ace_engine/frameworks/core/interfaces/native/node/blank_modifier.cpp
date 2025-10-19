@@ -21,7 +21,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/base/view_abstract.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SetColor(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -79,4 +79,4 @@ const CJUIBlankModifier* GetCJUIBlankModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

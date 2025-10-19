@@ -20,7 +20,7 @@
 #include "core/components/proxy/proxy_component.h"
 #include "core/components/scroll_bar/scroll_bar_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const std::vector<DisplayMode> DISPLAY_MODE = { DisplayMode::OFF, DisplayMode::AUTO, DisplayMode::ON };
 const std::vector<Axis> AXIS = { Axis::VERTICAL, Axis::HORIZONTAL, Axis::NONE };
@@ -40,7 +40,7 @@ void ScrollBarModelImpl::Create(
     const RefPtr<ScrollProxy>& proxy, bool infoflag, bool proxyFlag, int directionValue, int stateValue)
 {
     RefPtr<Component> child;
-    auto scrollBarComponent = AceType::MakeRefPtr<OHOS::Ace::ScrollBarComponent>(child);
+    auto scrollBarComponent = AceType::MakeRefPtr<Keels::Ace::ScrollBarComponent>(child);
 
     if (infoflag) {
         if (proxyFlag) {
@@ -61,4 +61,4 @@ void ScrollBarModelImpl::Create(
     ViewStackProcessor::GetInstance()->Push(scrollBarComponent);
     ViewStackProcessor::GetInstance()->GetDisplayComponent();
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

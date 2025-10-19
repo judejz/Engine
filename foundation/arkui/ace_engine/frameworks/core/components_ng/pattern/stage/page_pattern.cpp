@@ -28,7 +28,7 @@
 #include "core/components_ng/base/observer_handler.h"
 #include "bridge/declarative_frontend/ng/entry_page_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr int32_t INVALID_PAGE_INDEX = -1;
@@ -493,4 +493,4 @@ void PagePattern::MarkDirtyOverlay()
     CHECK_NULL_VOID(overlayManager_);
     overlayManager_->MarkDirtyOverlay();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

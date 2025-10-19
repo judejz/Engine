@@ -15,7 +15,7 @@
 
 #include "core/common/card_scope.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 thread_local uint64_t CardScope::currentId_ = 0;
 
@@ -29,4 +29,4 @@ void CardScope::UpdateCurrent(uint64_t id)
     currentId_ = id;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

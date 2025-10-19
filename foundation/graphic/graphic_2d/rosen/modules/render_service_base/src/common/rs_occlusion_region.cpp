@@ -20,7 +20,7 @@
 #include <set>
 #include "platform/common/rs_innovation.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Occlusion {
 
@@ -396,4 +396,4 @@ int Region::IntersectArea(const Rect& r) const
 
 } // namespace Occlusion
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

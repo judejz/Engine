@@ -15,7 +15,7 @@
 
 #include "skia_blender.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaBlender::SkiaBlender() noexcept : blender_(nullptr) {}
@@ -42,4 +42,4 @@ std::shared_ptr<Blender> SkiaBlender::CreateWithBlendMode(BlendMode mode)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

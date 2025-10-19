@@ -24,7 +24,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct OverlayOptions {
     OverlayOptions() = default;
@@ -59,6 +59,6 @@ struct OverlayOptions {
     }
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PROPERTIES_OVERLAY_PROPERTY_H

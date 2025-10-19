@@ -18,7 +18,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUIShareContextTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -48,4 +48,4 @@ HWTEST_F(RSUIShareContextTest, GetRsRenderContext001, TestSize.Level1)
     auto context = RSUIShareContext::GetInstance().GetRsRenderContext();
     (void)(context);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -26,7 +26,7 @@
 #undef LOG_TAG
 #define LOG_TAG "DngExifMetadataAccessor"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 namespace {
 using uint_8 = byte;
@@ -68,7 +68,7 @@ uint32_t DngExifMetadataAccessor::Read()
     }
 
     tiffOffset_ = static_cast<long>(tiffHeaderPos);
-    exifMetadata_ = std::make_shared<OHOS::Media::ExifMetadata>(exifData);
+    exifMetadata_ = std::make_shared<Keels::Media::ExifMetadata>(exifData);
     return SUCCESS;
 }
 
@@ -87,4 +87,4 @@ uint32_t DngExifMetadataAccessor::WriteBlob(DataBuf& blob)
     return ERROR;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

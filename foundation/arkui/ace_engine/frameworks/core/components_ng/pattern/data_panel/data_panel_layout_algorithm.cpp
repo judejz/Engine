@@ -19,7 +19,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/components_ng/pattern/data_panel/data_panel_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 DataPanelLayoutAlgorithm::DataPanelLayoutAlgorithm() = default;
 
 void DataPanelLayoutAlgorithm::OnReset() {}
@@ -83,4 +83,4 @@ std::optional<SizeF> DataPanelLayoutAlgorithm::MeasureContent(
     return contentConstraint.percentReference;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

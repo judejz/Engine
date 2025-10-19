@@ -78,7 +78,7 @@
 #include "core/components_ng/pattern/menu/menu_theme.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 template<class T>
 RefPtr<Theme> ThemeBuildFunc(const RefPtr<ThemeConstants>& themeConstants)
@@ -207,4 +207,4 @@ void ThemeManagerImpl::LoadResourceThemes()
     themes_.clear();
     themeConstants_->LoadTheme(currentThemeId_);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

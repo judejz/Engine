@@ -20,7 +20,7 @@
 #include "core/components/text/text_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMMenu final : public DOMNode {
     DECLARE_ACE_TYPE(DOMMenu, DOMNode);
@@ -57,6 +57,6 @@ private:
     bool isClickType_ = true;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_MENU_H

@@ -27,7 +27,7 @@
 
 #include "pipeline/rs_task_dispatcher.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 using RSTask = std::function<void()>;
@@ -108,14 +108,14 @@ bool DoHasRegisteredTask(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoRegisterTaskDispatchFunc(data, size);
-    OHOS::Rosen::DoPostTask(data, size);
-    OHOS::Rosen::DoHasRegisteredTask(data, size);
+    Keels::Rosen::DoRegisterTaskDispatchFunc(data, size);
+    Keels::Rosen::DoPostTask(data, size);
+    Keels::Rosen::DoHasRegisteredTask(data, size);
     return 0;
 }

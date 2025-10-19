@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 CustomNodeBase::~CustomNodeBase()
 {
@@ -98,4 +98,4 @@ void CustomNodeBase::SetOnDumpInspectorFunc(std::function<std::string()>&& func)
 {
     onDumpInspectorFunc_ = func;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

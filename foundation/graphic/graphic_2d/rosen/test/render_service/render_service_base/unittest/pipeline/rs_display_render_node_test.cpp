@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSDisplayRenderNodeTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -590,4 +590,4 @@ HWTEST_F(RSDisplayRenderNodeTest, SetSecurityExemption001, TestSize.Level1)
     displayNode->SetSecurityExemption(true);
     EXPECT_EQ(displayNode->GetSecurityExemption(), true);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

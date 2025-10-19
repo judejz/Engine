@@ -18,7 +18,7 @@
 
 #include "draw/canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSCanvasListener {
 public:
@@ -79,6 +79,6 @@ protected:
     Drawing::Canvas& canvas_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_OVERDRAW_RS_CANVAS_LISTENER_H

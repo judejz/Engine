@@ -16,7 +16,7 @@
 #include "hardware/imagecodec/format.h"
 #include <cinttypes>
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 
 Format::Format(const Format& src)
@@ -34,4 +34,4 @@ bool Format::ContainKey(const std::string& key) const
 {
     return (m_items.find(key) != m_items.end());
 }
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

@@ -35,9 +35,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr double INPUT_COUNT = 60000.0;
@@ -883,4 +883,4 @@ HWTEST_F(TextTimerTestNg, TextTimerTest014, TestSize.Level1)
     pattern->SetBuilderFunc(node);
     pattern->BuildContentModifierNode();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

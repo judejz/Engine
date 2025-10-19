@@ -19,12 +19,12 @@
 #include <cstdio>
 #include <unistd.h>
 
-namespace OHOS {
+namespace Keels {
 #ifdef _WIN32
 __attribute__((dllexport)) pid_t GetRealPid(void);
 #else
 __attribute__((visibility("default"))) pid_t GetRealPid(void);
 #endif
-} // namespace OHOS
+} // namespace Keels
 
 #endif // SANDBOX_UTILS_H

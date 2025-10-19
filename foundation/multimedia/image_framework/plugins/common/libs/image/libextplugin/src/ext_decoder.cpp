@@ -85,11 +85,11 @@ constexpr static int32_t SK_REPETITION_COUNT_INFINITE = -1;
 constexpr static int32_t SK_REPETITION_COUNT_ERROR_VALUE = -2;
 } // namespace
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
-using namespace OHOS::HDI::Base;
+using namespace Keels::HDI::Base;
 #endif
 using namespace std;
 const static string DEFAULT_EXIF_VALUE = "default_exif_value";
@@ -120,8 +120,8 @@ const static std::string HW_MNOTE_TAG_SCENE_NIGHT_CONF = "HwMnoteSceneNightConf"
 const static std::string HW_MNOTE_TAG_SCENE_TEXT_CONF = "HwMnoteSceneTextConf";
 const static std::string HW_MNOTE_TAG_FACE_COUNT = "HwMnoteFaceCount";
 const static std::string HW_MNOTE_TAG_FOCUS_MODE = "HwMnoteFocusMode";
-// SUCCESS is existed in both OHOS::HiviewDFX and OHOS::Media
-#define SUCCESS OHOS::Media::SUCCESS
+// SUCCESS is existed in both Keels::HiviewDFX and Keels::Media
+#define SUCCESS Keels::Media::SUCCESS
 const static std::string DEFAULT_PACKAGE_NAME = "entry";
 const static std::string DEFAULT_VERSION_ID = "1";
 const static std::string UNKNOWN_IMAGE = "unknown";
@@ -251,7 +251,7 @@ uint32_t ExtDecoder::DmaMemAlloc(DecodeContext& context, uint64_t count, SkImage
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return ERR_DMA_DATA_ABNORMAL;
     }
@@ -284,7 +284,7 @@ static uint32_t HeapMemAlloc(DecodeContext& context, uint64_t count)
     return SUCCESS;
 }
 
-uint32_t ExtDecoder::HeifYUVMemAlloc(OHOS::ImagePlugin::DecodeContext& context)
+uint32_t ExtDecoder::HeifYUVMemAlloc(Keels::ImagePlugin::DecodeContext& context)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
     HeifHardwareDecoder decoder;
@@ -304,7 +304,7 @@ uint32_t ExtDecoder::HeifYUVMemAlloc(OHOS::ImagePlugin::DecodeContext& context)
 
     void* nativeBuffer = hwBuffer.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("HeifYUVMemAlloc Reference failed");
         return ERR_DMA_DATA_ABNORMAL;
     }
@@ -316,7 +316,7 @@ uint32_t ExtDecoder::HeifYUVMemAlloc(OHOS::ImagePlugin::DecodeContext& context)
         context, AllocatorType::DMA_ALLOC, static_cast<uint8_t*>(hwBuffer->GetVirAddr()), yuvBufferSize, nativeBuffer);
     OH_NativeBuffer_Planes* planes = nullptr;
     GSError retVal = hwBuffer->GetPlanesInfo(reinterpret_cast<void**>(&planes));
-    if (retVal != OHOS::GSERROR_OK || planes == nullptr || planes->planeCount < NUM_2) {
+    if (retVal != Keels::GSERROR_OK || planes == nullptr || planes->planeCount < NUM_2) {
         IMAGE_LOGE("heif yuv decode, Get planesInfo failed, retVal:%{public}d", retVal);
     } else {
         uint32_t uvPlaneOffset =
@@ -503,7 +503,7 @@ static inline bool IsLowDownScale(const Size& size, SkImageInfo& info)
 }
 
 // LCOV_EXCL_START
-static inline bool IsValidCrop(const OHOS::Media::Rect& crop, SkImageInfo& info, SkIRect& out)
+static inline bool IsValidCrop(const Keels::Media::Rect& crop, SkImageInfo& info, SkIRect& out)
 {
     out = SkIRect::MakeXYWH(crop.left, crop.top, crop.width, crop.height);
     if (out.fLeft < ZERO || out.fTop < ZERO) {
@@ -1052,7 +1052,7 @@ void ExtDecoder::ReportImageType(SkEncodedImageFormat skEncodeFormat)
 }
 #ifdef JPEG_HW_DECODE_ENABLE
 uint32_t ExtDecoder::AllocOutputBuffer(
-    DecodeContext& context, OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBuffer)
+    DecodeContext& context, Keels::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBuffer)
 {
     uint64_t byteCount = static_cast<uint64_t>(hwDstInfo_.height() * hwDstInfo_.width() * hwDstInfo_.bytesPerPixel());
     uint32_t ret = DmaMemAlloc(context, byteCount, hwDstInfo_);
@@ -1114,7 +1114,7 @@ uint32_t ExtDecoder::HardWareDecode(DecodeContext& context)
     }
 
     Media::AllocatorType tmpAllocatorType = context.allocatorType;
-    OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer outputBuffer;
+    Keels::HDI::Codec::Image::V2_0::CodecImageBuffer outputBuffer;
     uint32_t ret = AllocOutputBuffer(context, outputBuffer);
     if (ret != SUCCESS) {
         IMAGE_LOGE("Decode failed, Alloc OutputBuffer failed, ret=%{public}d", ret);
@@ -1133,7 +1133,7 @@ uint32_t ExtDecoder::HardWareDecode(DecodeContext& context)
     if (sbuffer) {
         OH_NativeBuffer_Planes* planes = nullptr;
         GSError retVal = sbuffer->GetPlanesInfo(reinterpret_cast<void**>(&planes));
-        if (retVal != OHOS::GSERROR_OK || planes == nullptr) {
+        if (retVal != Keels::GSERROR_OK || planes == nullptr) {
             IMAGE_LOGE("jpeg hardware decode, Get planesInfo failed, retVal:%{public}d", retVal);
         } else if (planes->planeCount >= PLANE_COUNT_TWO) {
             context.yuvInfo.yStride = planes->planes[0].columnStride;
@@ -1418,19 +1418,19 @@ struct ICCTag {
 
 struct ColorSpaceNameEnum {
     std::string desc;
-    OHOS::ColorManager::ColorSpaceName name;
+    Keels::ColorManager::ColorSpaceName name;
 };
 
 static std::vector<ColorSpaceNameEnum> sColorSpaceNamedMap = {
-    { "Display P3", OHOS::ColorManager::ColorSpaceName::DISPLAY_P3 },
-    { "sRGB EOTF with DCI-P3 Color Gamut", OHOS::ColorManager::ColorSpaceName::DISPLAY_P3 },
-    { "DCI-P3 D65 Gamut with sRGB Transfer", OHOS::ColorManager::ColorSpaceName::DISPLAY_P3 },
-    { "Adobe RGB (1998)", OHOS::ColorManager::ColorSpaceName::ADOBE_RGB },
-    { "DCI P3", OHOS::ColorManager::ColorSpaceName::DCI_P3 }, { "sRGB", OHOS::ColorManager::ColorSpaceName::SRGB }
-    /*{"BT.2020", OHOS::ColorManager::ColorSpaceName::BT2020}*/
+    { "Display P3", Keels::ColorManager::ColorSpaceName::DISPLAY_P3 },
+    { "sRGB EOTF with DCI-P3 Color Gamut", Keels::ColorManager::ColorSpaceName::DISPLAY_P3 },
+    { "DCI-P3 D65 Gamut with sRGB Transfer", Keels::ColorManager::ColorSpaceName::DISPLAY_P3 },
+    { "Adobe RGB (1998)", Keels::ColorManager::ColorSpaceName::ADOBE_RGB },
+    { "DCI P3", Keels::ColorManager::ColorSpaceName::DCI_P3 }, { "sRGB", Keels::ColorManager::ColorSpaceName::SRGB }
+    /*{"BT.2020", Keels::ColorManager::ColorSpaceName::BT2020}*/
 };
 
-static bool MatchColorSpaceName(const uint8_t* buf, uint32_t size, OHOS::ColorManager::ColorSpaceName& name)
+static bool MatchColorSpaceName(const uint8_t* buf, uint32_t size, Keels::ColorManager::ColorSpaceName& name)
 {
     if (buf == nullptr || size <= OFFSET_5) {
         return false;
@@ -1458,7 +1458,7 @@ static bool MatchColorSpaceName(const uint8_t* buf, uint32_t size, OHOS::ColorMa
     return false;
 }
 
-static bool GetColorSpaceName(const skcms_ICCProfile* profile, OHOS::ColorManager::ColorSpaceName& name)
+static bool GetColorSpaceName(const skcms_ICCProfile* profile, Keels::ColorManager::ColorSpaceName& name)
 {
     if (profile == nullptr || profile->buffer == nullptr) {
         IMAGE_LOGD("profile is nullptr");
@@ -1483,7 +1483,7 @@ static bool GetColorSpaceName(const skcms_ICCProfile* profile, OHOS::ColorManage
     return false;
 }
 
-static OHOS::ColorManager::ColorSpaceName GetHeifNclxColor(SkCodec* codec)
+static Keels::ColorManager::ColorSpaceName GetHeifNclxColor(SkCodec* codec)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
     auto decoder = reinterpret_cast<HeifDecoder*>(codec->getHeifContext());
@@ -1502,13 +1502,13 @@ static OHOS::ColorManager::ColorSpaceName GetHeifNclxColor(SkCodec* codec)
     return ColorManager::NONE;
 }
 
-OHOS::ColorManager::ColorSpace ExtDecoder::getGrColorSpace()
+Keels::ColorManager::ColorSpace ExtDecoder::getGrColorSpace()
 {
     if (dstColorSpace_ != nullptr) {
         return *dstColorSpace_;
     }
     auto skColorSpace = dstInfo_.isEmpty() ? info_.refColorSpace() : dstInfo_.refColorSpace();
-    OHOS::ColorManager::ColorSpaceName name = OHOS::ColorManager::ColorSpaceName::CUSTOM;
+    Keels::ColorManager::ColorSpaceName name = Keels::ColorManager::ColorSpaceName::CUSTOM;
     if (codec_ != nullptr) {
         auto profile = codec_->getICCProfile();
         if (profile != nullptr) {
@@ -1530,7 +1530,7 @@ OHOS::ColorManager::ColorSpace ExtDecoder::getGrColorSpace()
             }
         }
     }
-    return OHOS::ColorManager::ColorSpace(skColorSpace, name);
+    return Keels::ColorManager::ColorSpace(skColorSpace, name);
 }
 
 bool ExtDecoder::IsSupportICCProfile()
@@ -1834,7 +1834,7 @@ bool ExtDecoder::IsHeifToYuvDecode(const DecodeContext& context) const
     return codec_->getEncodedFormat() == SkEncodedImageFormat::kHEIF && IsYuv420Format(context.info.pixelFormat);
 }
 
-uint32_t ExtDecoder::DoHeifToYuvDecode(OHOS::ImagePlugin::DecodeContext& context)
+uint32_t ExtDecoder::DoHeifToYuvDecode(Keels::ImagePlugin::DecodeContext& context)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
     auto decoder = reinterpret_cast<HeifDecoder*>(codec_->getHeifContext());
@@ -2033,7 +2033,7 @@ uint32_t ExtDecoder::GetHeifParseErr()
     return heifParseErr_;
 }
 
-void ExtDecoder::SetHeifDecodeError(OHOS::ImagePlugin::DecodeContext& context)
+void ExtDecoder::SetHeifDecodeError(Keels::ImagePlugin::DecodeContext& context)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
     if (codec_ == nullptr || codec_->getEncodedFormat() != SkEncodedImageFormat::kHEIF) {
@@ -2095,4 +2095,4 @@ void ExtDecoder::SetHeifParseError()
     free(fileMem);
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

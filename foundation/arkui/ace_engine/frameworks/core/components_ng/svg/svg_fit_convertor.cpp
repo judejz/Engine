@@ -15,7 +15,7 @@
 #include "core/components_ng/svg/svg_fit_convertor.h"
 #include "core/common/ace_application_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float HALF = 0.5f;
 constexpr double SCALE_BASE = 1.0;
@@ -140,4 +140,4 @@ void SvgFitConvertor::DrawNothing(RSCanvas& canvas)
     RSRect clipRect(0.0f, 0.0f, 0.0f, 0.0f);
     canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

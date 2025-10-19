@@ -28,7 +28,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr uint32_t MAX_LINES = 3;
 }
@@ -136,4 +136,4 @@ void JSTextAreaController::JSBind(BindingTarget globalObj)
     JSClass<JSTextEditableController>::Declare("TextAreaController");
     JSTextEditableController::JSBind(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -50,7 +50,7 @@
 #include "core/common/container.h"
 #include "core/common/udmf/udmf_client.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t DEFAULT_DURATION = 1000; // ms
 constexpr uint32_t CRITICAL_TIME = 50;     // ms. If show time of image is less than this, use more cacheImages.
@@ -1084,7 +1084,7 @@ void ImagePattern::EnableDrag()
 {
     auto host = GetHost();
     CHECK_NULL_VOID(host);
-    auto dragStart = [weak = WeakClaim(this)](const RefPtr<OHOS::Ace::DragEvent>& event,
+    auto dragStart = [weak = WeakClaim(this)](const RefPtr<Keels::Ace::DragEvent>& event,
                          const std::string& /*extraParams*/) -> DragDropInfo {
         DragDropInfo info;
         auto imagePattern = weak.Upgrade();
@@ -1411,7 +1411,7 @@ void ImagePattern::DumpAdvanceInfo()
     }
 }
 
-void ImagePattern::UpdateDragEvent(const RefPtr<OHOS::Ace::DragEvent>& event)
+void ImagePattern::UpdateDragEvent(const RefPtr<Keels::Ace::DragEvent>& event)
 {
     RefPtr<UnifiedData> unifiedData = UdmfClient::GetInstance()->CreateUnifiedData();
     if (loadingCtx_ && image_ && loadingCtx_->GetSourceInfo().IsPixmap()) {
@@ -2170,4 +2170,4 @@ void ImagePattern::TriggerVisibleAreaChangeForChild(const RefPtr<UINode>& node, 
         TriggerVisibleAreaChangeForChild(childNode, visible, ratio);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

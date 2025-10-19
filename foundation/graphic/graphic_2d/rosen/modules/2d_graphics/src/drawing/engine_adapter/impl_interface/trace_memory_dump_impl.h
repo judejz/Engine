@@ -21,7 +21,7 @@
 #include "base_impl.h"
 #include "memory/rs_dfx_string.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class TraceMemoryDumpImpl : public BaseImpl {
@@ -33,9 +33,9 @@ public:
 
     virtual void DumpStringValue(const char* dumpName, const char* valueName, const char* value) = 0;
 
-    virtual void LogOutput(OHOS::Rosen::DfxString& log) = 0;
+    virtual void LogOutput(Keels::Rosen::DfxString& log) = 0;
 
-    virtual void LogTotals(OHOS::Rosen::DfxString& log) = 0;
+    virtual void LogTotals(Keels::Rosen::DfxString& log) = 0;
 
     virtual float GetGpuMemorySizeInMB() = 0;
 
@@ -43,5 +43,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // TRACE_MEMORY_DUMP_IMPL_H

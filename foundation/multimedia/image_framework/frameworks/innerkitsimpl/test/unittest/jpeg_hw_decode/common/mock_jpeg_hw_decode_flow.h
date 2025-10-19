@@ -20,7 +20,7 @@
 #include "command_parser.h"
 #include "hardware/jpeg_hw_decoder.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 class JpegHwDecoderFlow {
 public:
     JpegHwDecoderFlow();
@@ -40,16 +40,16 @@ private:
 private:
     static constexpr uint32_t ALIGN_8 = 8;
     static constexpr uint32_t ALIGN_16 = 16;
-    OHOS::Media::Size orgImgSize_;
-    OHOS::Media::Size scaledImgSize_;
-    OHOS::Media::Size outputBufferSize_;
+    Keels::Media::Size orgImgSize_;
+    Keels::Media::Size scaledImgSize_;
+    Keels::Media::Size outputBufferSize_;
     uint32_t sampleSize_;
     PixelFormat outputColorFmt_;
     std::string inputFile_;
     std::string outputPath_;
-    OHOS::HDI::Display::Buffer::V1_0::IDisplayBuffer* bufferMgr_;
-    OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer outputBuffer_;
+    Keels::HDI::Display::Buffer::V1_0::IDisplayBuffer* bufferMgr_;
+    Keels::HDI::Codec::Image::V2_0::CodecImageBuffer outputBuffer_;
 };
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin
 
 #endif // JPEG_HW_DECODER_DEMO_H

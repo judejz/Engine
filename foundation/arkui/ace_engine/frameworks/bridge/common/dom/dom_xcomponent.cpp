@@ -19,7 +19,7 @@
 #include "core/components/declaration/xcomponent/xcomponent_declaration.h"
 #include "frameworks/bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 DOMXComponent::DOMXComponent(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
     xComponentChild_ = AceType::MakeRefPtr<XComponentComponent>(nodeName);
@@ -65,4 +65,4 @@ void DOMXComponent::SetSurfaceSize(uint32_t surfaceWidth, uint32_t surfaceHeight
     }
     controller->ConfigSurface(surfaceWidth, surfaceHeight);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

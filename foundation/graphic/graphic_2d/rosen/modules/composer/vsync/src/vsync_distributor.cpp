@@ -35,7 +35,7 @@
 #include "system_ability_definition.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr int32_t SOFT_VSYNC_PERIOD = 16;
@@ -1213,4 +1213,4 @@ void VSyncDistributor::SetHardwareTaskNum(uint32_t num)
 #endif
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

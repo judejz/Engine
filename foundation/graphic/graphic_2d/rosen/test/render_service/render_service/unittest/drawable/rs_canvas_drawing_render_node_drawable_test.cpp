@@ -21,9 +21,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr NodeId DEFAULT_ID = 0xFFFF;
 class RSCanvasDrawingRenderNodeDrawableTest : public testing::Test {
 public:
@@ -554,4 +554,4 @@ HWTEST_F(RSCanvasDrawingRenderNodeDrawableTest, GetCurrentContextAndImageTest, T
     ASSERT_TRUE(res);
 }
 #endif
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

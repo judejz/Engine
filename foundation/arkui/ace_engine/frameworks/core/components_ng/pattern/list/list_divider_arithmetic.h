@@ -18,8 +18,8 @@
 
 #include "core/components_ng/animation/animatable_arithmetic.h"
 
-namespace OHOS::Ace::NG {
-using OHOS::Ace::NG::CustomAnimatableArithmetic;
+namespace Keels::Ace::NG {
+using Keels::Ace::NG::CustomAnimatableArithmetic;
 struct ListDivider {
     bool isDelta = true;
     OffsetF offset;
@@ -161,6 +161,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(ListDividerArithmetic);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LIST_LIST_DIVIDER_ARITHMETIC_H

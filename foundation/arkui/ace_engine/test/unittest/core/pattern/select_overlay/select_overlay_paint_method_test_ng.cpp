@@ -49,7 +49,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t NODE_ID = 143;
 constexpr float AGING_MIN_SCALE = 1.75f;
@@ -1678,4 +1678,4 @@ HWTEST_F(SelectOverlayPaintMethodTestNg, UpdateOverlayModifier007, TestSize.Leve
     ASSERT_NE(overlayModifier->menuOptionOffset_, nullptr);
     EXPECT_TRUE(overlayModifier->isReverse_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,7 +20,7 @@
 #include "skia_adapter/skia_canvas.h"
 #include "core/components_ng/render/drawing_forward.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 union SkColorEx {
     struct {
@@ -147,4 +147,4 @@ void SkiaSvgDom::SetContainerSize(const SizeF& containerSize)
     skiaDom_->setContainerSize({ containerSize.Width(), containerSize.Height() });
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

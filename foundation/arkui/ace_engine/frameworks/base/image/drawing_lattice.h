@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class ACE_EXPORT DrawingLattice : public AceType {
     DECLARE_ACE_TYPE(DrawingLattice, AceType)
@@ -30,6 +30,6 @@ public:
 };
 
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_IMAGE_ACE_DRAWING_LATTICE_H

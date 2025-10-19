@@ -15,7 +15,7 @@
 
 #include "heif_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 std::string code_to_fourcc(uint32_t code)
 {
@@ -27,4 +27,4 @@ std::string code_to_fourcc(uint32_t code)
     return fourcc;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

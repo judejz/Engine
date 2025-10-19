@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/shape/polygon_model.h"
 #include "core/components_ng/pattern/shape/polygon_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<PolygonModel> PolygonModel::instance_ = nullptr;
 std::mutex PolygonModel::mutex_;
@@ -44,9 +44,9 @@ PolygonModel* PolygonModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSPolygon::Create(const JSCallbackInfo& info)
 {
@@ -109,4 +109,4 @@ void JSPolygon::JsPoints(const JSCallbackInfo& info)
     PolygonModel::GetInstance()->SetPoints(shapePoints);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

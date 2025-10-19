@@ -61,7 +61,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void ViewAbstract::SetWidth(const CalcLength& width)
 {
@@ -1347,7 +1347,7 @@ void ViewAbstract::SetDragPreviewOptions(const DragPreviewOption& previewOption)
 }
 
 void ViewAbstract::SetOnDragStart(
-    std::function<DragDropInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragStart)
+    std::function<DragDropInfo(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragStart)
 {
     auto gestureHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeGestureEventHub();
     CHECK_NULL_VOID(gestureHub);
@@ -1359,7 +1359,7 @@ void ViewAbstract::SetOnDragStart(
 }
 
 void ViewAbstract::SetOnDragStart(FrameNode* frameNode,
-    std::function<DragDropInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragStart)
+    std::function<DragDropInfo(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragStart)
 {
     CHECK_NULL_VOID(frameNode);
     auto gestureHub = frameNode->GetOrCreateGestureEventHub();
@@ -1372,7 +1372,7 @@ void ViewAbstract::SetOnDragStart(FrameNode* frameNode,
 }
 
 void ViewAbstract::SetOnDragEnter(
-    FrameNode* frameNode, std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragEnter)
+    FrameNode* frameNode, std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragEnter)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<EventHub>();
@@ -1383,7 +1383,7 @@ void ViewAbstract::SetOnDragEnter(
 }
 
 void ViewAbstract::SetOnDragMove(
-    FrameNode* frameNode, std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragMove)
+    FrameNode* frameNode, std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragMove)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<EventHub>();
@@ -1394,7 +1394,7 @@ void ViewAbstract::SetOnDragMove(
 }
 
 void ViewAbstract::SetOnDragLeave(
-    FrameNode* frameNode, std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragLeave)
+    FrameNode* frameNode, std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragLeave)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<EventHub>();
@@ -1420,7 +1420,7 @@ void ViewAbstract::SetOnPreDrag(FrameNode* frameNode, std::function<void(const P
 }
 
 void ViewAbstract::SetOnDragEnter(
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragEnter)
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragEnter)
 {
     auto eventHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
@@ -1430,7 +1430,7 @@ void ViewAbstract::SetOnDragEnter(
 }
 
 void ViewAbstract::SetOnDragLeave(
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragLeave)
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragLeave)
 {
     auto eventHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
@@ -1440,7 +1440,7 @@ void ViewAbstract::SetOnDragLeave(
 }
 
 void ViewAbstract::SetOnDragMove(
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragMove)
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragMove)
 {
     auto eventHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
@@ -1449,7 +1449,7 @@ void ViewAbstract::SetOnDragMove(
     AddDragFrameNodeToManager();
 }
 
-void ViewAbstract::SetOnDrop(std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDrop)
+void ViewAbstract::SetOnDrop(std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDrop)
 {
     auto eventHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
@@ -1458,7 +1458,7 @@ void ViewAbstract::SetOnDrop(std::function<void(const RefPtr<OHOS::Ace::DragEven
     AddDragFrameNodeToManager();
 }
 
-void ViewAbstract::SetOnDragEnd(std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)>&& onDragEnd)
+void ViewAbstract::SetOnDragEnd(std::function<void(const RefPtr<Keels::Ace::DragEvent>&)>&& onDragEnd)
 {
     auto eventHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
@@ -1468,7 +1468,7 @@ void ViewAbstract::SetOnDragEnd(std::function<void(const RefPtr<OHOS::Ace::DragE
 }
 
 void ViewAbstract::SetOnDragEnd(
-    FrameNode* frameNode, std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)>&& onDragEnd)
+    FrameNode* frameNode, std::function<void(const RefPtr<Keels::Ace::DragEvent>&)>&& onDragEnd)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<EventHub>();
@@ -1479,7 +1479,7 @@ void ViewAbstract::SetOnDragEnd(
 }
 
 void ViewAbstract::SetOnDrop(
-    FrameNode* frameNode, std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDrop)
+    FrameNode* frameNode, std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDrop)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<EventHub>();
@@ -2500,7 +2500,7 @@ void ViewAbstract::SetBorderImageGradient(const Gradient& gradient)
     ACE_UPDATE_RENDER_CONTEXT(BorderSourceFromImage, false);
 }
 
-void ViewAbstract::SetVisualEffect(const OHOS::Rosen::VisualEffect* visualEffect)
+void ViewAbstract::SetVisualEffect(const Keels::Rosen::VisualEffect* visualEffect)
 {
     if (!ViewStackProcessor::GetInstance()->IsCurrentVisualStateProcess()) {
         return;
@@ -2508,7 +2508,7 @@ void ViewAbstract::SetVisualEffect(const OHOS::Rosen::VisualEffect* visualEffect
     ACE_UPDATE_RENDER_CONTEXT(VisualEffect, visualEffect);
 }
 
-void ViewAbstract::SetBackgroundFilter(const OHOS::Rosen::Filter* backgroundFilter)
+void ViewAbstract::SetBackgroundFilter(const Keels::Rosen::Filter* backgroundFilter)
 {
     if (!ViewStackProcessor::GetInstance()->IsCurrentVisualStateProcess()) {
         return;
@@ -2516,7 +2516,7 @@ void ViewAbstract::SetBackgroundFilter(const OHOS::Rosen::Filter* backgroundFilt
     ACE_UPDATE_RENDER_CONTEXT(BackgroundFilter, backgroundFilter);
 }
 
-void ViewAbstract::SetForegroundFilter(const OHOS::Rosen::Filter* foregroundFilter)
+void ViewAbstract::SetForegroundFilter(const Keels::Rosen::Filter* foregroundFilter)
 {
     if (!ViewStackProcessor::GetInstance()->IsCurrentVisualStateProcess()) {
         return;
@@ -2524,7 +2524,7 @@ void ViewAbstract::SetForegroundFilter(const OHOS::Rosen::Filter* foregroundFilt
     ACE_UPDATE_RENDER_CONTEXT(ForegroundFilter, foregroundFilter);
 }
 
-void ViewAbstract::SetCompositingFilter(const OHOS::Rosen::Filter* compositingFilter)
+void ViewAbstract::SetCompositingFilter(const Keels::Rosen::Filter* compositingFilter)
 {
     if (!ViewStackProcessor::GetInstance()->IsCurrentVisualStateProcess()) {
         return;
@@ -4918,4 +4918,4 @@ void ViewAbstract::SetSystemFontChangeEvent(FrameNode* frameNode, std::function<
     CHECK_NULL_VOID(frameNode);
     frameNode->SetNDKFontUpdateCallback(std::move(onFontChange));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

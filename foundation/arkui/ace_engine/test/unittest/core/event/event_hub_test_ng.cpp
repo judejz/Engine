@@ -30,7 +30,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr bool EVENT_HUB_ENABLE = false;
 const std::string DRAG_STARR_EVENT_TYPE = "drag start";
@@ -234,9 +234,9 @@ HWTEST_F(EventHubTestNg, EventHubDragEventsTest004, TestSize.Level1)
      * @tc.steps: step2. Set EventHub OnDragStart event and fire it.
      * @tc.expected: OnDragStart is invoked and the temp values are assigned with correct values.
      */
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     std::string dragEventType;
-    auto OnDragStartFunc = [&dragEventType](const RefPtr<OHOS::Ace::DragEvent>& /* dragEvent */,
+    auto OnDragStartFunc = [&dragEventType](const RefPtr<Keels::Ace::DragEvent>& /* dragEvent */,
                                const std::string& eventType) -> DragDropInfo {
         dragEventType = eventType;
         return {};
@@ -251,7 +251,7 @@ HWTEST_F(EventHubTestNg, EventHubDragEventsTest004, TestSize.Level1)
      * @tc.steps: step3. Set EventHub OnDragEnter event and fire it.
      * @tc.expected: OnDragEnter is invoked and the temp values are assigned with correct values.
      */
-    auto OnDragFunc = [&dragEventType](const RefPtr<OHOS::Ace::DragEvent>& /* dragEvent */,
+    auto OnDragFunc = [&dragEventType](const RefPtr<Keels::Ace::DragEvent>& /* dragEvent */,
                           const std::string& eventType) { dragEventType = eventType; };
     auto onDragEnter = OnDragFunc;
     eventHub->SetOnDragEnter(onDragEnter);
@@ -340,9 +340,9 @@ HWTEST_F(EventHubTestNg, EventHubDragEventsTest006, TestSize.Level1)
      * @tc.steps: step2. Set EventHub Customer OnDragEnter event and fire it.
      * @tc.expected: OnDragEnter is invoked and the temp values are assigned with correct values.
      */
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     std::string dragEventType;
-    auto OnDragFunc = [&dragEventType](const RefPtr<OHOS::Ace::DragEvent>& /* dragEvent */,
+    auto OnDragFunc = [&dragEventType](const RefPtr<Keels::Ace::DragEvent>& /* dragEvent */,
                           const std::string& eventType) { dragEventType = eventType; };
     auto onDragEnter = OnDragFunc;
     eventHub->SetCustomerOnDragFunc(DragFuncType::DRAG_ENTER, onDragEnter);
@@ -382,7 +382,7 @@ HWTEST_F(EventHubTestNg, EventHubDragEventsTest006, TestSize.Level1)
      * @tc.expected: OnDragEnd is invoked and the temp values are assigned with correct values.
      */
     auto OnDragEnd = [&dragEventType](
-                         const RefPtr<OHOS::Ace::DragEvent>& /* dragEvent */) { dragEventType = DRAG_END_EVENT_TYPE; };
+                         const RefPtr<Keels::Ace::DragEvent>& /* dragEvent */) { dragEventType = DRAG_END_EVENT_TYPE; };
     eventHub->SetCustomerOnDragFunc(DragFuncType::DRAG_END, OnDragEnd);
     eventHub->FireCustomerOnDragFunc(DragFuncType::DRAG_END, dragEvent);
     EXPECT_EQ(dragEventType, DRAG_END_EVENT_TYPE);
@@ -603,7 +603,7 @@ HWTEST_F(EventHubTestNg, EventHubTest001, TestSize.Level1)
      * @tc.steps: step2. Create DragEvent.
      * @tc.expected: DragEvent is not null.
      */
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     EXPECT_NE(dragEvent, nullptr);
 
     /**
@@ -641,14 +641,14 @@ HWTEST_F(EventHubTestNg, EventHubTest002, TestSize.Level1)
      * @tc.steps: step2. Create DragEvent.
      * @tc.expected: DragEvent is not null.
      */
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     EXPECT_NE(dragEvent, nullptr);
 
     /**
      * @tc.steps: step3. construct OnDragFunc.
      */
     std::string dragEventType;
-    auto onDragFunc = [&dragEventType](const RefPtr<OHOS::Ace::DragEvent>& /* dragEvent */,
+    auto onDragFunc = [&dragEventType](const RefPtr<Keels::Ace::DragEvent>& /* dragEvent */,
                           const std::string& eventType) { dragEventType = eventType; };
 
     /**
@@ -677,7 +677,7 @@ HWTEST_F(EventHubTestNg, EventHubTest003, TestSize.Level1)
      * @tc.steps: step2. Create DragEvent.
      * @tc.expected: DragEvent is not null.
      */
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     EXPECT_NE(dragEvent, nullptr);
 
     /**
@@ -685,7 +685,7 @@ HWTEST_F(EventHubTestNg, EventHubTest003, TestSize.Level1)
      */
     std::string dragEventType;
     auto onDragFunc = [&dragEventType](
-                          const RefPtr<OHOS::Ace::DragEvent>& /* dragEvent */) { dragEventType = DRAG_END_EVENT_TYPE; };
+                          const RefPtr<Keels::Ace::DragEvent>& /* dragEvent */) { dragEventType = DRAG_END_EVENT_TYPE; };
 
     /**
      * @tc.steps: step4. Call SetCustomerOnDragFunc with OnDragFunc.
@@ -964,7 +964,7 @@ HWTEST_F(EventHubTestNg, EventHubFrameNodeTest005, TestSize.Level1)
 HWTEST_F(EventHubTestNg, EventHubTest006, TestSize.Level1)
 {
     auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     RectF tempOldRect;
     OffsetF tempOldOrigin;
     RectF tempNewRect;
@@ -1035,7 +1035,7 @@ HWTEST_F(EventHubTestNg, EventHubTest007, TestSize.Level1)
 HWTEST_F(EventHubTestNg, EventHubTest008, TestSize.Level1)
 {
     auto eventHub = AceType::MakeRefPtr<EventHub>();
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     RectF tempOldRect;
     OffsetF tempOldOrigin;
     RectF tempNewRect;
@@ -1254,11 +1254,11 @@ HWTEST_F(EventHubTestNg, EventHubTest020, TestSize.Level1)
 {
     auto eventHub = AceType::MakeRefPtr<EventHub>();
     SystemProperties::debugEnabled_ = true;
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     eventHub->FireOnDragEnter(dragEvent, DRAG_ENTER_EVENT_TYPE);
     eventHub->FireOnDragLeave(dragEvent, DRAG_ENTER_EVENT_TYPE);
     eventHub->FireOnDragMove(dragEvent, DRAG_ENTER_EVENT_TYPE);
     eventHub->FireOnDrop(dragEvent, DRAG_ENTER_EVENT_TYPE);
     EXPECT_NE(eventHub->GetOrCreateGestureEventHub(), nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

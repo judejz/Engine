@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/waterflow/water_flow_item_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT WaterFlowItemPattern : public Pattern {
     DECLARE_ACE_TYPE(WaterFlowItemPattern, Pattern);
 
@@ -49,5 +49,5 @@ public:
         return OPINC_NODE;
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WATERFLOW_WATER_FLOW_ITEM_PATTERN_H

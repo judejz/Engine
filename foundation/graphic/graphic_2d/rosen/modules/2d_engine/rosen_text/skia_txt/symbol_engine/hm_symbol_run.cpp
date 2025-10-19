@@ -17,7 +17,7 @@
 #include "draw/path.h"
 #include "hm_symbol_node_build.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 static const std::vector<RSEffectStrategy> COMMON_ANIMATION_TYPES = { RSEffectStrategy::SCALE, RSEffectStrategy::APPEAR,
@@ -94,7 +94,7 @@ void HMSymbolRun::DrawSymbol(RSCanvas* canvas, RSTextBlob* blob, const RSPoint& 
     RSTextBlob::GetDrawingGlyphIDforTextBlob(blob, glyphIds);
     if (glyphIds.size() == 1) {
         uint16_t glyphId = glyphIds[0];
-        OHOS::Rosen::Drawing::Path path = RSTextBlob::GetDrawingPathforTextBlob(glyphId, blob);
+        Keels::Rosen::Drawing::Path path = RSTextBlob::GetDrawingPathforTextBlob(glyphId, blob);
         RSHMSymbolData symbolData;
 
         symbolData.symbolInfo_ = GetSymbolLayers(glyphId, symbolTxt);
@@ -180,4 +180,4 @@ bool HMSymbolRun::GetAnimationGroups(
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

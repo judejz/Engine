@@ -34,7 +34,7 @@ public:                                                           \
     JsEventCallback(JsEventCallback&&) = default;                 \
     JsEventCallback& operator=(JsEventCallback&&) = default
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 template<class T>
 JSRef<JSVal> ConvertToJSValue(T&& value);
@@ -165,7 +165,7 @@ bool JSViewBindEvent(
 template<class C, class F>
 bool JSViewBindEvent(void (C::*setMethod)(std::function<F>&&), const JSCallbackInfo& args);
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #include "js_view_common_def.inl"
 

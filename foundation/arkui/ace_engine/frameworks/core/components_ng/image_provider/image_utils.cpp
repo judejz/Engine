@@ -16,7 +16,7 @@
 #include "core/common/container.h"
 #include "core/common/container_scope.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ImageUtils::PostTask(
     std::function<void()>&& task, TaskExecutor::TaskType taskType, const char* taskTypeName, PriorityType priorityType)
 {
@@ -51,4 +51,4 @@ void ImageUtils::PostToBg(
     CHECK_NULL_VOID(task);
     ImageUtils::PostTask(std::move(task), TaskExecutor::TaskType::BACKGROUND, name.c_str(), priorityType);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

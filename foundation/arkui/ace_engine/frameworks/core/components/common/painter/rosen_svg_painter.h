@@ -30,7 +30,7 @@
 #include "frameworks/core/components/common/properties/motion_path_evaluator.h"
 #include "frameworks/core/components/common/properties/svg_paint_state.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct SvgTextInfo {
     FillState fillState;
@@ -104,6 +104,6 @@ public:
 #endif
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PAINTER_ROSEN_SVG_PAINTER_H

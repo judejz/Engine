@@ -47,7 +47,7 @@ constexpr uint32_t ENUM_RANGE_TWENTY_EIGHT = 28;
 constexpr uint32_t WIDTH_FACTOR = 4;
 constexpr size_t DATA_MIN_SIZE = 2;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void CanvasFuzzTest009(const uint8_t* data, size_t size)
@@ -541,21 +541,21 @@ void CanvasFuzzTest010(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::CanvasFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::CanvasFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::CanvasFuzzTest003(data, size);
-    OHOS::Rosen::Drawing::CanvasFuzzTest004(data, size);
-    OHOS::Rosen::Drawing::CanvasFuzzTest005(data, size);
-    OHOS::Rosen::Drawing::CanvasFuzzTest006(data, size);
-    OHOS::Rosen::Drawing::CanvasFuzzTest007(data, size);
-    OHOS::Rosen::Drawing::CanvasFuzzTest008(data, size);
-    OHOS::Rosen::Drawing::CanvasFuzzTest009(data, size);
-    OHOS::Rosen::Drawing::CanvasFuzzTest010(data, size);
+    Keels::Rosen::Drawing::CanvasFuzzTest001(data, size);
+    Keels::Rosen::Drawing::CanvasFuzzTest002(data, size);
+    Keels::Rosen::Drawing::CanvasFuzzTest003(data, size);
+    Keels::Rosen::Drawing::CanvasFuzzTest004(data, size);
+    Keels::Rosen::Drawing::CanvasFuzzTest005(data, size);
+    Keels::Rosen::Drawing::CanvasFuzzTest006(data, size);
+    Keels::Rosen::Drawing::CanvasFuzzTest007(data, size);
+    Keels::Rosen::Drawing::CanvasFuzzTest008(data, size);
+    Keels::Rosen::Drawing::CanvasFuzzTest009(data, size);
+    Keels::Rosen::Drawing::CanvasFuzzTest010(data, size);
     return 0;
 }

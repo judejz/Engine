@@ -83,9 +83,9 @@ CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerOpen(int64_t id);
 CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerClose(int64_t id);
 }
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT NativeCustomDialogController : public OHOS::FFI::FFIData, public virtual AceType {
+class ACE_EXPORT NativeCustomDialogController : public Keels::FFI::FFIData, public virtual AceType {
     DECLARE_ACE_TYPE(NativeCustomDialogController, AceType)
 public:
     NativeCustomDialogController(NativeCustomDialogControllerOptions options);
@@ -120,6 +120,6 @@ private:
     RefPtr<AceType> refself_;
     std::list<DialogOperation> dialogOperation_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_CUSTOMDIALOG__CONTROLLER_FFI_H

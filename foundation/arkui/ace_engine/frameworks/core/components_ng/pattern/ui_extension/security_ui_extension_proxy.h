@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/ui_extension/security_ui_extension_pattern.h"
 #include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SecurityUIExtensionPattern;
 class SecurityUIExtensionProxy : public AceType {
     DECLARE_ACE_TYPE(SecurityUIExtensionProxy, AceType);
@@ -37,5 +37,5 @@ private:
     RefPtr<SessionWrapper> sessionWrapper_;
     WeakPtr<SecurityUIExtensionPattern> pattern_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_SECURITY_UI_EXTENSION_PROXY_H

@@ -31,7 +31,7 @@
 #include "io_waiter.h"
 #include "ios_message_loop.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class PlatformIoWaiter final : public IoWaiter,
                                public IEventObserver,
@@ -236,4 +236,4 @@ bool PlatformEventRunner::Init()
     return ioWaiter_->StartTimer(std::bind(&PlatformEventRunner::Run, this));
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

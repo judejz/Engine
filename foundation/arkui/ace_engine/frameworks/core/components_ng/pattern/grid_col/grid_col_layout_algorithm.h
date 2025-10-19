@@ -22,7 +22,7 @@
 #include "core/components_ng/layout/layout_algorithm.h"
 #include "core/components_ng/property/measure_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT GridColLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(GridColLayoutAlgorithm, BoxLayoutAlgorithm);
@@ -30,6 +30,6 @@ class ACE_EXPORT GridColLayoutAlgorithm : public BoxLayoutAlgorithm {
 public:
     void Layout(LayoutWrapper* layoutWrapper) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_COL_LAYOUT_ALGORITHM_H

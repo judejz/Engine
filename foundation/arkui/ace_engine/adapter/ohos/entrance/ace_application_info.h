@@ -26,7 +26,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/ace_application_info.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class ACE_FORCE_EXPORT AceApplicationInfoImpl : public AceApplicationInfo {
 public:
@@ -64,6 +64,6 @@ private:
     std::map<std::string, std::string> jsEngineParams_;
     std::shared_ptr<Global::Resource::ResourceManager> resourceManager_;
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_COMMON_CPP_ACE_APPLICATION_INFO_H

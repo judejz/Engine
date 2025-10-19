@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double GESTURE_EVENT_PROPERTY_VALUE = 10.0;
 const TouchRestrict LONG_PRESS_TOUCH_RESTRICT = { TouchRestrict::CLICK };
@@ -179,4 +179,4 @@ HWTEST_F(LongPressEventTestNg, LongPressEventActuatorTest002, TestSize.Level1)
     longPressEventActuator->SetOnAccessibility(onAccessibility);
     longPressEventActuator->GetGestureEventFunc()(info);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

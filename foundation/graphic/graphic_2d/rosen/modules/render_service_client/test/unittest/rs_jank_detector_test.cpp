@@ -20,7 +20,7 @@
 
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSJankDetectorTest : public testing::Test {
 public:
     static constexpr HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0, "RSJankDetectorTest" };
@@ -81,4 +81,4 @@ HWTEST_F(RSJankDetectorTest, GetSysTimeNsTest, Function | SmallTest | Level1)
     uint64_t endTimeStamp = jankDetector->GetSysTimeNs();
     EXPECT_FALSE(endTimeStamp == 0);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

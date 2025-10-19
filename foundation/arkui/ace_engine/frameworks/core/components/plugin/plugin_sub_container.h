@@ -23,7 +23,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT PluginSubContainer : public virtual AceType {
     DECLARE_ACE_TYPE(PluginSubContainer, AceType);
 
@@ -142,5 +142,5 @@ private:
     WeakPtr<NG::PluginPattern> pluginPattern_;
     WeakPtr<NG::FrameNode> pluginNode_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_SUB_CONTAINER_H

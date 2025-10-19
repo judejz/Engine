@@ -16,7 +16,7 @@
 
 #include "pipeline/rs_paint_filter_canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSGreyShaderFilter::RSGreyShaderFilter(float greyCoefLow, float greyCoefHigh)
     : greyCoefLow_(greyCoefLow), greyCoefHigh_(greyCoefHigh)
@@ -46,4 +46,4 @@ void RSGreyShaderFilter::GenerateGEVisualEffect(std::shared_ptr<Drawing::GEVisua
     visualEffectContainer->AddToChainedFilter(greyFilter);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

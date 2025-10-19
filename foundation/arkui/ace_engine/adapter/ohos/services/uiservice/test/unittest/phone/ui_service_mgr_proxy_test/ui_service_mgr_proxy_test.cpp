@@ -21,7 +21,7 @@
 
 #include "ui_service_mgr_proxy.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 namespace {
 constexpr int32_t TEST_RETVAL_ONREMOTEREQUEST = 1000;
@@ -171,4 +171,4 @@ HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_ReturnRequest_0100, TestSi
     GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_ReturnRequest_0100 end";
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

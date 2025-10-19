@@ -23,7 +23,7 @@
 #include "plugin_errors.h"
 #include "pointer_key_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class PlatformAdp;
 class Plugin;
@@ -46,6 +46,6 @@ private:
     PluginMap plugins_;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGIN_MGR_H

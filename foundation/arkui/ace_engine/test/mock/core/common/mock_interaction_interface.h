@@ -22,7 +22,7 @@
 #include "base/memory/ace_type.h"
 #include "core/common/interaction/interaction_interface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockInteractionInterface : public InteractionInterface {
     DECLARE_ACE_TYPE(MockInteractionInterface, InteractionInterface);
 
@@ -34,7 +34,7 @@ public:
     MOCK_METHOD(int32_t, SetMouseDragMonitorState, (bool state), (override));
 
     MOCK_METHOD(int32_t, StartDrag,
-        (const DragDataCore& dragData, std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback), (override));
+        (const DragDataCore& dragData, std::function<void(const Keels::Ace::DragNotifyMsg&)> callback), (override));
 
     MOCK_METHOD(int32_t, UpdateDragStyle, (DragCursorStyleCore style, const int32_t eventId), (override));
 
@@ -63,5 +63,5 @@ public:
 
     MOCK_METHOD(int32_t, UnRegisterCoordinationListener, (), (override));
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_TEST_MOCK_CORE_COMMON_MOCK_INTERACTION_H

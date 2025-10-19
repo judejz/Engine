@@ -19,7 +19,7 @@
 #include "base/geometry/ng/rect_t.h"
 #include "base/json/json_util.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class FormLinkInfo final {
 public:
     FormLinkInfo() = default;
@@ -49,6 +49,6 @@ private:
     std::string action_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FORM_LINK_INFO_H

@@ -15,7 +15,7 @@
 
 #include "ipc_object_stub.h"
 
-namespace OHOS {
+namespace Keels {
 IPCObjectStub::IPCObjectStub(const std::u16string& descriptor) : IRemoteObject(descriptor) {}
 
 IPCObjectStub::~IPCObjectStub() {}
@@ -116,4 +116,4 @@ int32_t IPCObjectStub::AddAuthInfo(MessageParcel& data, MessageParcel& reply, ui
     return -1;
 }
 #endif
-} // namespace OHOS
+} // namespace Keels

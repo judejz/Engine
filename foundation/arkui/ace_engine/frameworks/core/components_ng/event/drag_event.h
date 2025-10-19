@@ -26,7 +26,7 @@
 #include "core/gestures/drag_event.h"
 #include "core/components/common/properties/decoration.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class GestureEventHub;
 class PanRecognizer;
@@ -141,7 +141,7 @@ public:
     static void UpdatePreviewPositionAndScale(
         const RefPtr<FrameNode>& imageNode, const OffsetF& frameOffset, float scale = -1.0f);
     static void UpdatePreviewAttr(const RefPtr<FrameNode>& frameNode, const RefPtr<FrameNode>& imageNode);
-    static void CreatePreviewNode(const RefPtr<FrameNode>& frameNode, OHOS::Ace::RefPtr<FrameNode>& imageNode);
+    static void CreatePreviewNode(const RefPtr<FrameNode>& frameNode, Keels::Ace::RefPtr<FrameNode>& imageNode);
     static void SetPreviewDefaultAnimateProperty(const RefPtr<FrameNode>& imageNode);
     static void MountPixelMap(const RefPtr<OverlayManager>& overlayManager, const RefPtr<GestureEventHub>& manager,
         const RefPtr<FrameNode>& imageNode, const RefPtr<FrameNode>& textNode);
@@ -330,6 +330,6 @@ private:
     bool isRedragStart_ = false;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_DRAG_EVENT_H

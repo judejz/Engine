@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSVBlankIdleCorrectorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -49,4 +49,4 @@ HWTEST_F(RSVBlankIdleCorrectorTest, SetScreenVBlankIdle001, TestSize.Level1)
     sleep(1); // wait 1s for processing data
     rsVBlankIdleCorrector = nullptr;
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

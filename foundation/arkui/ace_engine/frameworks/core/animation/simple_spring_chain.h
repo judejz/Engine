@@ -20,7 +20,7 @@
 #include "core/animation/param_transfer.h"
 #include "core/animation/simple_spring_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class SpringChainProperty {
 public:
@@ -275,6 +275,6 @@ private:
     RefPtr<ParamTransfer> dampingTransfer_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SIMPLE_SPRING_CHAIN_H

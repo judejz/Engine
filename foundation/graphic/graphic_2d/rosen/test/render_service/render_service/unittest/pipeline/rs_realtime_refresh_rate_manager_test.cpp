@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRealtimeRefreshRateManagerTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -105,4 +105,4 @@ HWTEST_F(RSRealtimeRefreshRateManagerTest, RSInterface001, TestSize.Level1)
     ret = instance.GetShowRefreshRateEnabled();
     ASSERT_EQ(ret, false);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

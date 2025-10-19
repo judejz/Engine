@@ -28,7 +28,7 @@
 
 #include "log_buffer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 
@@ -442,4 +442,4 @@ static int GenerateHilogMsgInside(HilogMsg& hilogMsg, const string& msg, uint16_
     return RET_SUCCESS;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

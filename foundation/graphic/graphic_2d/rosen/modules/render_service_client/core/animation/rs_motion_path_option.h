@@ -21,7 +21,7 @@
 #include "animation/rs_animation_common.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSC_EXPORT RSMotionPathOption {
@@ -83,6 +83,6 @@ private:
     RotationMode rotationMode_ { RotationMode::ROTATE_NONE };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_MOTION_PATH_OPTION_H

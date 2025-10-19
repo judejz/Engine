@@ -30,7 +30,7 @@
 #include "core/common/watch_dog.h"
 #include "core/common/window.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class AcePage;
 
@@ -65,6 +65,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(AceEngine);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ACE_ENGINE_H

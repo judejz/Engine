@@ -22,7 +22,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 // PaintProperty are used to set render properties.
@@ -51,6 +51,6 @@ protected:
 
     ACE_DISALLOW_COPY_AND_MOVE(PaintProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_PAINT_PROPERTY_H

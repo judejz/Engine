@@ -16,7 +16,7 @@
 #include "params/rs_effect_render_params.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 RSEffectRenderParams::RSEffectRenderParams(NodeId id) : RSRenderParams(id) {}
 
 void RSEffectRenderParams::OnSync(const std::unique_ptr<RSRenderParams>& target)
@@ -59,4 +59,4 @@ bool RSEffectRenderParams::GetHasEffectChildren() const
     return hasEffectChildren_;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

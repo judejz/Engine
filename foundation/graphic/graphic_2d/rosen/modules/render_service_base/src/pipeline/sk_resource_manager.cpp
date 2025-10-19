@@ -18,7 +18,7 @@
 #include "platform/common/rs_log.h"
 #include "pipeline/rs_task_dispatcher.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 SKResourceManager& SKResourceManager::Instance()
 {
     static SKResourceManager instance;
@@ -108,4 +108,4 @@ void SKResourceManager::ReleaseResource()
     }
 #endif
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

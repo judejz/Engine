@@ -22,7 +22,7 @@
 #include "base/utils/utils.h"
 #include "core/common/clipboard/clipboard_proxy.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 namespace {
 
@@ -241,4 +241,4 @@ bool ClipboardJni::Clear()
     return true;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

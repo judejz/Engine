@@ -18,7 +18,7 @@
 #include <string>
 
 #include "base/geometry/dimension.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class Radius final {
 public:
     Radius() = default;
@@ -96,5 +96,5 @@ private:
     Dimension x_;
     Dimension y_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

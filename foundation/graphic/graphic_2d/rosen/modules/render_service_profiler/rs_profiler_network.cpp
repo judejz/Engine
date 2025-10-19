@@ -29,7 +29,7 @@
 
 #include "pipeline/rs_main_thread.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 bool Network::isRunning_ = false;
 std::atomic<bool> Network::forceShutdown_ = false;
@@ -449,4 +449,4 @@ void Network::ReportStats()
     SendMessage(out);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

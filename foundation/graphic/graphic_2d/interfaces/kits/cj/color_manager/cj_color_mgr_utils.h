@@ -25,15 +25,15 @@
 
 #define FFI_EXPORT __attribute__((visibility("default")))
 
-namespace OHOS {
+namespace Keels {
 namespace ColorManager {
 #ifndef TITLE
 #define TITLE __func__
 #endif
 
-constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001400, "CjColorSpace" };
-#define CMLOGE(fmt, args...) (void)OHOS::HiviewDFX::HiLog::Error(LOG_LABEL, "%{public}s: " fmt, TITLE, ##args)
-#define CMLOGI(fmt, args...) (void)OHOS::HiviewDFX::HiLog::Info(LOG_LABEL, "%{public}s: " fmt, TITLE, ##args)
+constexpr Keels::HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001400, "CjColorSpace" };
+#define CMLOGE(fmt, args...) (void)Keels::HiviewDFX::HiLog::Error(LOG_LABEL, "%{public}s: " fmt, TITLE, ##args)
+#define CMLOGI(fmt, args...) (void)Keels::HiviewDFX::HiLog::Info(LOG_LABEL, "%{public}s: " fmt, TITLE, ##args)
 
 enum class ApiColorSpaceType : uint32_t {
     UNKNOWN = 0,
@@ -160,7 +160,7 @@ const std::map<CMError, CMErrorCode> CJ_TO_ERROR_CODE_MAP {
     { CMError::CM_ERROR_INVALID_ENUM_USAGE, CMErrorCode::CM_ERROR_ABNORMAL_PARAM_VALUE },
 };
 } // namespace ColorManager
-} // namespace OHOS
+} // namespace Keels
 
 class FFI_EXPORT Utils {
 public:

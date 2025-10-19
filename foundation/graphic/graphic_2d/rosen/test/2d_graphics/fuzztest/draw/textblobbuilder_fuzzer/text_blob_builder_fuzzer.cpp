@@ -19,7 +19,7 @@
 #include "get_object.h"
 #include "text/text_blob_builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t MAX_SIZE = 5000;
@@ -62,13 +62,13 @@ bool TextBlobBuilderFuzzTest002(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::TextBlobBuilderFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::TextBlobBuilderFuzzTest002(data, size);
+    Keels::Rosen::Drawing::TextBlobBuilderFuzzTest001(data, size);
+    Keels::Rosen::Drawing::TextBlobBuilderFuzzTest002(data, size);
     return 0;
 }

@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SequencedRecognizerTestNg : public GesturesCommonTestNg {
 public:
     static void SetUpTestSuite();
@@ -841,4 +841,4 @@ HWTEST_F(SequencedRecognizerTestNg, SequencedRecognizerTest015, TestSize.Level1)
     sequencedRecognizer.ForceCleanRecognizer();
     SUCCEED();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

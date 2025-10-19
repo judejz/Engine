@@ -21,14 +21,14 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void* OHOS_ACE_CreateCJFrontend(bool useNewPipeline, bool isStageModel);
 }
 
-namespace OHOS::Ace::Platform::CJUtils {
+namespace Keels::Ace::Platform::CJUtils {
 void* LoadCjFrontend(bool isNewPipeline, bool isStageModel)
 {
-    return OHOS::Ace::Framework::OHOS_ACE_CreateCJFrontend(isNewPipeline, isStageModel);
+    return Keels::Ace::Framework::OHOS_ACE_CreateCJFrontend(isNewPipeline, isStageModel);
 }
 
 bool isCjAbility(const std::string& info)
@@ -38,7 +38,7 @@ bool isCjAbility(const std::string& info)
     return std::regex_match(info, std::regex(pattern));
 }
 
-bool IsCJFrontendContext(OHOS::AbilityRuntime::Platform::Context* context)
+bool IsCJFrontendContext(Keels::AbilityRuntime::Platform::Context* context)
 {
     LOGD("IsCJFrontendContext start");
     if (!context) {
@@ -54,4 +54,4 @@ bool IsCJFrontendContext(OHOS::AbilityRuntime::Platform::Context* context)
     }
     return isCjAbility(abilityInfos.front().srcEntrance);
 }
-} // namespace OHOS::Ace::Platform::CJUtils
+} // namespace Keels::Ace::Platform::CJUtils

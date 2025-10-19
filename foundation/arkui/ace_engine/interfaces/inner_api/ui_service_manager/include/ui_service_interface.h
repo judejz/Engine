@@ -20,9 +20,9 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
-class ACE_FORCE_EXPORT IUIService : public OHOS::IRemoteBroker {
+class ACE_FORCE_EXPORT IUIService : public Keels::IRemoteBroker {
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"ohos.ace.UIService");
 
@@ -52,5 +52,5 @@ public:
         const AAFwk::Want& want, const std::string& source, const std::string& data, const std::string& extraData) = 0;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_AAFWK_UI_SERVICE_INTERFACE_H

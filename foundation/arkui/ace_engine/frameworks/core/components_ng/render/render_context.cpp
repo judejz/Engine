@@ -20,7 +20,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 std::string RenderFitToString(RenderFit renderFit)
 {
@@ -196,4 +196,4 @@ void RenderContext::FromJson(const std::unique_ptr<JsonValue>& json)
         LOGE("UITree |ERROR| invalid clip=%{public}s", clip.c_str());
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

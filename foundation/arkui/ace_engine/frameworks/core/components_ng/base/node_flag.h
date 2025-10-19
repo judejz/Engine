@@ -16,13 +16,13 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_NODE_FLAG_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_NODE_FLAG_H
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace NodeFlag {
 constexpr uint32_t WEB_TAG = 1 << 0;
 constexpr uint32_t WEB_CORE_TAG = 1 << 1;
 }; // namespace NodeFlag
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_NODE_FLAG_H

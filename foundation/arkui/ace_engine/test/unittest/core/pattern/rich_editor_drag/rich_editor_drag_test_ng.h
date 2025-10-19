@@ -25,7 +25,7 @@
 #include "frameworks/core/components_ng/pattern/rich_editor/rich_editor_pattern.h"
 #include "frameworks/core/components_ng/pattern/rich_editor_drag/rich_editor_drag_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RichEditorDragTestNG : public TestNG {
 public:
     using Callback = std::function<void(RichEditorModelNG& model)>;
@@ -42,5 +42,5 @@ public:
     RefPtr<FrameNode> dragNode_;
     RefPtr<RichEditorDragPattern> dragPattern_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

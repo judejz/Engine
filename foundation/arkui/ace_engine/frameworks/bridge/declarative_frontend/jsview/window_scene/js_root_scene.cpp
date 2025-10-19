@@ -18,7 +18,7 @@
 #include "core/components_ng/base/view_stack_model.h"
 #include "core/components_ng/pattern/window_scene/root/root_scene_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSRootScene::JSBind(BindingTarget globalObj)
 {
     JSClass<JSRootScene>::Declare("RootScene");
@@ -41,4 +41,4 @@ void JSRootScene::Pop()
 {
     ViewStackModel::GetInstance()->PopContainer();
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

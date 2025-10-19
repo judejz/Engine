@@ -18,11 +18,11 @@
 #include "adapter/android/capability/java/jni/vibrator/vibrator_impl.h"
 #include "adapter/android/capability/java/jni/vibrator/vibrator_jni.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 RefPtr<Vibrator> VibratorProxyImpl::GetVibrator(const RefPtr<TaskExecutor>& taskExecutor)
 {
     return AceType::MakeRefPtr<VibratorImpl>(taskExecutor);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

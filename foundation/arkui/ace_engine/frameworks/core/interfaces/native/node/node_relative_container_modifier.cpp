@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/relative_container/relative_container_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 void SetGuideLine(ArkUINodeHandle node, ArkUIGuidelineStyle* values, ArkUI_Int32 size)
@@ -142,4 +142,4 @@ const CJUIRelativeContainerModifier* GetCJUIRelativeContainerModifier()
 }
 } // namespace NodeModifier
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

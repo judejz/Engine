@@ -15,7 +15,7 @@
 
 #include "core/components/common/properties/alignment.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int NUM_0 = 0;
 constexpr int NUM_1 = 1;
@@ -150,4 +150,4 @@ std::optional<Alignment> Alignment::ParseAlignment(int32_t alignment)
     }
     return std::nullopt;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

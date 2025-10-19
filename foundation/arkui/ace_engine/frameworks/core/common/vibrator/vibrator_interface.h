@@ -20,7 +20,7 @@
 #include "base/thread/task_executor.h"
 #include "core/common/vibrator/vibrator.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class VibratorInterface {
 public:
@@ -29,6 +29,6 @@ public:
     virtual RefPtr<Vibrator> GetVibrator(const RefPtr<TaskExecutor>& taskExecutor) = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_VIBRATOR_VIBRATOR_INTERFACE_H

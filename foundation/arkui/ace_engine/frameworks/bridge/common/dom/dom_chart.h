@@ -22,7 +22,7 @@
 #include "core/components/progress/progress_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ChartOptions {
 public:
@@ -226,6 +226,6 @@ private:
     double animationDuration_ = -1.0;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_CHART_H

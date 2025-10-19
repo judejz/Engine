@@ -23,7 +23,7 @@
 
 #include "exif_maker_note.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 struct DirectoryEntry {
     ExifTag tag;
@@ -199,5 +199,5 @@ private:
     uint32_t TransformTiffOffsetToFilePos(const uint32_t& offset);
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // EXIF_INFO_H

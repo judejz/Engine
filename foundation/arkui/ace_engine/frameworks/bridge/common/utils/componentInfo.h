@@ -21,7 +21,7 @@
 #include "base/geometry/ng/size_t.h"
 #include "base/geometry/rect.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct TranslateOption {
     double x = 0.0;
     double y = 0.0;
@@ -52,5 +52,5 @@ struct Rectangle {
     RotateOption rotate;
     Matrix4 matrix4;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_COMPONENTINFO_H

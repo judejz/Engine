@@ -15,7 +15,7 @@
 
 #include "image_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ImageBases::SetUpTestSuite()
 {
     MockPipelineContext::SetUp();
@@ -142,4 +142,4 @@ void PushUINodes(std::vector<RefPtr<UINode>>& vec)
         ViewStackProcessor::GetInstance()->Push(*it);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

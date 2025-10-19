@@ -18,7 +18,7 @@
 
 #include "core/animation/curve.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class AnticipateCurve : public Curve {
     DECLARE_ACE_TYPE(AnticipateCurve, Curve);
@@ -35,6 +35,6 @@ private:
     const float tension_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_ANTICIPATE_CURVE_H

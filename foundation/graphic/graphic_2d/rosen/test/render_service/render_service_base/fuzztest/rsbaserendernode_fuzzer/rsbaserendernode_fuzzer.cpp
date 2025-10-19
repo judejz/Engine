@@ -24,7 +24,7 @@ const int FUZZ_SND_DATA = 1;
 const int FUZZ_TRD_DATA = 2;
 const int FUZZ_FTH_DATA = 3;
 
-namespace OHOS {
+namespace Keels {
 bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
 {
     bool result = false;
@@ -34,12 +34,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     }
     return result;
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

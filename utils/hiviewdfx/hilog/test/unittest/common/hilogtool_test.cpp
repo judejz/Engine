@@ -23,8 +23,8 @@
 
 using namespace std;
 using namespace testing::ext;
-using namespace OHOS;
-using namespace OHOS::HiviewDFX;
+using namespace Keels;
+using namespace Keels::HiviewDFX;
 
 static int GetCmdLinesFromPopen(const std::string& cmd)
 {

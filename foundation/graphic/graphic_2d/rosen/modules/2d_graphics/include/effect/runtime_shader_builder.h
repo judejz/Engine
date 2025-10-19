@@ -20,7 +20,7 @@
 #include "utils/drawing_macros.h"
 #include "utils/matrix44.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class RuntimeEffect;
@@ -48,5 +48,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RUNTIMR_SHADER_BUILDER_H

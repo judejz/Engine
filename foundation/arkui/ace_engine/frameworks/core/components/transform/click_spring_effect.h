@@ -18,10 +18,10 @@
 
 #include <functional>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class ClickSpringEffectType { NONE, SMALL, MEDIUM, LARGE };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TRANSFORM_CLICK_SPRING_EFFECT_H

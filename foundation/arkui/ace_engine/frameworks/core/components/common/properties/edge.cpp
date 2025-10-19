@@ -19,7 +19,7 @@
 
 #include "base/utils/string_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 double GetValueInPx(const Dimension& value, double dipScale)
@@ -104,4 +104,4 @@ double Edge::VerticalInPx(double dipScale) const
     return GetValueInPx(top_, dipScale) + GetValueInPx(bottom_, dipScale);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

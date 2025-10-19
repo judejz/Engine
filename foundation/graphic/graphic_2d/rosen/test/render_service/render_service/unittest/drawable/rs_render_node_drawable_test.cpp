@@ -20,9 +20,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr NodeId DEFAULT_ID = 0xFFFF;
 class RSRenderNodeDrawableTest : public testing::Test {
 public:
@@ -838,4 +838,4 @@ HWTEST_F(RSRenderNodeDrawableTest, CheckRegionAndDrawWithFilter, TestSize.Level1
     drawable->CheckRegionAndDrawWithFilter(begin, filterInfoVec, canvas, params);
     ASSERT_FALSE(drawable->filterInfoVec_.empty());
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

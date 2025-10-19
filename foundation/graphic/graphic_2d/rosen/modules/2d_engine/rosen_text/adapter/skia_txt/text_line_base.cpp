@@ -17,7 +17,7 @@
 #include "convert.h"
 #include "run_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTxt {
 TextLineBaseImpl::TextLineBaseImpl(std::unique_ptr<SPText::TextLineBase> textlinebase)
@@ -67,4 +67,4 @@ void TextLineBaseImpl::Paint(Drawing::Canvas* canvas, double x, double y)
 }
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

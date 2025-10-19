@@ -20,7 +20,7 @@
 #include <list>
 #include "iconsumer_surface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class ImageReceiverContext {
 public:
@@ -29,7 +29,7 @@ public:
     {
         currentBuffer_ = nullptr;
     };
-    OHOS::sptr<OHOS::SurfaceBuffer> currentBuffer_;
+    Keels::sptr<Keels::SurfaceBuffer> currentBuffer_;
     static std::shared_ptr<ImageReceiverContext> CreateImageReceiverContext();
     void SetReceiverBufferConsumer(sptr<IConsumerSurface>& consumer)
     {
@@ -87,18 +87,18 @@ public:
     {
         return receiverKey_;
     }
-    OHOS::sptr<OHOS::SurfaceBuffer> GetCurrentBuffer() const
+    Keels::sptr<Keels::SurfaceBuffer> GetCurrentBuffer() const
     {
         return currentBuffer_;
     }
-    void SetCurrentBuffer(OHOS::sptr<OHOS::SurfaceBuffer> currentBuffer)
+    void SetCurrentBuffer(Keels::sptr<Keels::SurfaceBuffer> currentBuffer)
     {
         currentBuffer_ = currentBuffer;
     }
 
 private:
-    OHOS::sptr<IConsumerSurface> receiverConsumerSurface_;
-    OHOS::sptr<Surface> receiverProducerSurface_;
+    Keels::sptr<IConsumerSurface> receiverConsumerSurface_;
+    Keels::sptr<Surface> receiverProducerSurface_;
     int32_t width_;
     int32_t height_;
     int32_t format_;
@@ -106,6 +106,6 @@ private:
     std::string receiverKey_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_RECEIVER_INCLUDE_IMAGE_RECEIVER_CONTEXT_H

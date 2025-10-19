@@ -23,7 +23,7 @@
 #undef private
 #undef protected
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void TestNG::SetUpTestSuite()
 {
     MockContainer::SetUp();
@@ -112,4 +112,4 @@ RefPtr<ThemeConstants> TestNG::CreateThemeConstants(const std::string& patternNa
     themeConstants->currentThemeStyle_->SetAttributes(attributes);
     return themeConstants;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

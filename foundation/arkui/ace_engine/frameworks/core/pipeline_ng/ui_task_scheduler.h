@@ -26,7 +26,7 @@
 #include "base/memory/referenced.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class CustomNode;
 class FrameNode;
@@ -195,6 +195,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(UITaskScheduler);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PIPELINE_NG_UI_TASK_SCHEDULER_H

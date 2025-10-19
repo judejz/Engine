@@ -20,8 +20,8 @@
 #undef CALL_HOOK_API
 #define CALL_HOOK_API(api, ...)                                      \
     do {                                                             \
-        if (OHOS::EglCoreInit() && OHOS::CheckEglWrapperApi(#api)) { \
-            OHOS::gWrapperHook.wrapper.api(__VA_ARGS__);             \
+        if (Keels::EglCoreInit() && Keels::CheckEglWrapperApi(#api)) { \
+            Keels::gWrapperHook.wrapper.api(__VA_ARGS__);             \
         } else {                                                     \
             WLOGE("%{public}s is invalid.", #api);                   \
         }                                                            \
@@ -31,8 +31,8 @@
 #undef CALL_HOOK_API_RET
 #define CALL_HOOK_API_RET(api, ...)                                  \
     do {                                                             \
-        if (OHOS::EglCoreInit() && OHOS::CheckEglWrapperApi(#api)) { \
-            return OHOS::gWrapperHook.wrapper.api(__VA_ARGS__);      \
+        if (Keels::EglCoreInit() && Keels::CheckEglWrapperApi(#api)) { \
+            return Keels::gWrapperHook.wrapper.api(__VA_ARGS__);      \
         } else {                                                     \
             WLOGE("%{public}s is invalid.", #api);                   \
             return 0;                                                \
@@ -48,11 +48,11 @@ extern "C" {
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #include "egl_hook_entries.in"
 
-OHOS::GlHookTable* GetHookTable()
+Keels::GlHookTable* GetHookTable()
 {
-    auto hookTable = OHOS::ThreadPrivateDataCtl::GetGlHookTable();
+    auto hookTable = Keels::ThreadPrivateDataCtl::GetGlHookTable();
     if (hookTable == nullptr) {
-        return &OHOS::gWrapperHook.gl;
+        return &Keels::gWrapperHook.gl;
     }
     return hookTable;
 }
@@ -60,7 +60,7 @@ OHOS::GlHookTable* GetHookTable()
 #pragma GCC diagnostic warning "-Wunused-parameter"
 }
 
-namespace OHOS {
+namespace Keels {
 const std::map<std::string, EglWrapperFuncPointer> gExtensionMap = {
     { "eglLockSurfaceKHR", (EglWrapperFuncPointer)&eglLockSurfaceKHR },
     { "eglUnlockSurfaceKHR", (EglWrapperFuncPointer)&eglUnlockSurfaceKHR },

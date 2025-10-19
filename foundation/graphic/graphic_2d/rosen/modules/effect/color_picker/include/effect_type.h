@@ -16,7 +16,7 @@
 #ifndef EFFECT_TYPE_H
 #define EFFECT_TYPE_H
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #ifdef _WIN32
 #define NATIVEEXPORT __declspec(dllexport)
@@ -24,6 +24,6 @@ namespace Rosen {
 #define NATIVEEXPORT
 #endif
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // EFFECT_TYPE_H

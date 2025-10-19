@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class MockIRemoteObject : public IRemoteObject {
 public:
@@ -115,4 +115,4 @@ HWTEST_F(RSWindowAnimationFinishedCallbackProxyTest, OnAnimationFinished002, Tes
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest OnAnimationFinished002 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

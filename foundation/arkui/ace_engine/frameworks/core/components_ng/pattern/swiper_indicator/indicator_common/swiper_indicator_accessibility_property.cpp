@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/swiper/swiper_accessibility_property.h"
 #include "core/components_ng/pattern/swiper/swiper_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 int32_t SwiperIndicatorAccessibilityProperty::GetCurrentIndex() const
 {
     auto swiper = GetSwiperNode();
@@ -84,4 +84,4 @@ RefPtr<FrameNode> SwiperIndicatorAccessibilityProperty::GetSwiperNode() const
     CHECK_NULL_RETURN(swiperNode, nullptr);
     return DynamicCast<FrameNode>(swiperNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

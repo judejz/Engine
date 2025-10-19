@@ -21,7 +21,7 @@
 #include "base/image/pixel_map.h"
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ImageAnalyzerAdapter : public AceType {
     DECLARE_ACE_TYPE(ImageAnalyzerAdapter, AceType);
 
@@ -32,5 +32,5 @@ public:
     virtual bool HasImageAnalyzerConfig() = 0;
 };
 ImageAnalyzerAdapter* CreateImageAnalyzerAdapter();
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

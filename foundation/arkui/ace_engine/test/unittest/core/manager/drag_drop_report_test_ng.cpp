@@ -49,7 +49,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string NODE_TAG("custom_node");
 const std::string EXTRA_INFO("extra info");
@@ -2458,4 +2458,4 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest036, TestSize.Level1)
     ASSERT_TRUE(preTargetNode);
     ASSERT_FALSE(reportingEnabledFalse);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

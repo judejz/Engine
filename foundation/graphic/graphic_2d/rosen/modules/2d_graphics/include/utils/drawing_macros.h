@@ -16,7 +16,7 @@
 #ifndef UTILS_DRAWING_MACROS_H
 #define UTILS_DRAWING_MACROS_H
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 #ifndef DRAWING_API
@@ -35,5 +35,5 @@ namespace Drawing {
 #endif
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -19,7 +19,7 @@
 
 #include "benchmark.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class BenchMarkName {
     SINGLETHREAD = 0,
@@ -37,5 +37,5 @@ public:
     static enum BenchMarkName benchMarkType_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

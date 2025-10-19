@@ -20,7 +20,7 @@
 #include "nocopyable.h"
 #include "output_data_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 enum {
     BUFFER_SOURCE_TYPE,
@@ -97,6 +97,6 @@ public:
     virtual ~InputDataStream() {}
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INPUT_DATA_STREAM_H

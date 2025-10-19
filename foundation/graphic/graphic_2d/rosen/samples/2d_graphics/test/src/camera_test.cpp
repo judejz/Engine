@@ -15,7 +15,7 @@
 
 #include "camera_test.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 static constexpr scalar POSITION_RIGHT = 500;
@@ -57,4 +57,4 @@ std::vector<CameraTest::TestFunc> CameraTest::CameraTestCase()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -56,7 +56,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 }
@@ -492,7 +492,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentInitChildInfo001, TestSi
 {
     RefPtr<SecurityComponentPattern> pattern = AceType::MakeRefPtr<SecurityComponentPattern>();
     RefPtr<FrameNode> node = AceType::MakeRefPtr<FrameNode>(V2::LOCATION_BUTTON_ETS_TAG, 1, pattern, false);
-    OHOS::Security::SecurityComponent::SecCompBase buttonInfo;
+    Keels::Security::SecurityComponent::SecCompBase buttonInfo;
     EXPECT_FALSE(SecurityComponentHandler::InitChildInfo(buttonInfo, node));
 }
 
@@ -1478,4 +1478,4 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLayoutAlgorithmFillBlank
     EXPECT_EQ(buttonAlgorithm2.top_.height_, 1.0);
     EXPECT_EQ(buttonAlgorithm2.bottom_.height_, 1.0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

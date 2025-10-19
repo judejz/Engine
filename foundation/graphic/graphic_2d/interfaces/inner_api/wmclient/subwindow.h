@@ -21,7 +21,7 @@
 
 #include "window_manager_type.h"
 
-namespace OHOS {
+namespace Keels {
 using FrameAvailableFunc = std::function<int32_t(sptr<SurfaceBuffer>& buffer)>;
 class Subwindow : public RefBase {
 public:
@@ -40,6 +40,6 @@ public:
         return GSERROR_NOT_SUPPORT;
     }
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WMCLIENT_SUBWINDOW_H

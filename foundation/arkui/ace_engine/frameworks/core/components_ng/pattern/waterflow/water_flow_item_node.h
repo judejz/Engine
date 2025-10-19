@@ -18,7 +18,7 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WaterFlowItemNode : public FrameNode {
     DECLARE_ACE_TYPE(WaterFlowItemNode, FrameNode);
 
@@ -39,5 +39,5 @@ private:
      */
     bool RequestParentDirty() override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WATERFLOW_WATER_FLOW_ITEM_NODE_H

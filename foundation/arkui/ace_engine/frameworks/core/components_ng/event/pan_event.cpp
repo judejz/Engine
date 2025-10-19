@@ -20,7 +20,7 @@
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/components_ng/gestures/recognizers/pan_recognizer.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 PanEventActuator::PanEventActuator(const WeakPtr<GestureEventHub>& gestureEventHub, PanDirection direction,
     int32_t fingers, float distance, bool isOverrideDistance)
@@ -148,4 +148,4 @@ void PanEventActuator::SetPanEventType(GestureTypeName typeName)
     gestureInfo->SetIsSystemGesture(true);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

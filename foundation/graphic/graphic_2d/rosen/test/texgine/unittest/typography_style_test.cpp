@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TypographyStyleTest : public testing::Test {};
@@ -111,4 +111,4 @@ HWTEST_F(TypographyStyleTest, GetEquivalentAlign6, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

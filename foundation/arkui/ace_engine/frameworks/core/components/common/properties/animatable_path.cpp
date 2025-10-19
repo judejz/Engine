@@ -21,7 +21,7 @@
 
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 AnimatablePath& AnimatablePath::operator=(const AnimatablePath& newValue)
 {
@@ -143,4 +143,4 @@ std::string AnimatablePath::FormatPathString(const std::string& path)
     return outString.c_str();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -20,7 +20,7 @@
 #include "js_native_api.h"
 #include "js_native_api_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 enum class PixelFormat : int32_t {
     ALPHA_8 = 6,
@@ -149,5 +149,5 @@ public:
     }
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif

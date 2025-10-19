@@ -22,7 +22,7 @@
 #include "json_serializer.h"
 #include "module_profile.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 int32_t BundleParser::Parse(const std::vector<uint8_t>& buf, InnerBundleInfo& bundleInfo)
 {
@@ -31,4 +31,4 @@ int32_t BundleParser::Parse(const std::vector<uint8_t>& buf, InnerBundleInfo& bu
     return moduleProfile.TransformTo(buf, bundleInfo);
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

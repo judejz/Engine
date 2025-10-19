@@ -51,7 +51,7 @@ extern "C" {
 #undef LOG_TAG
 #define LOG_TAG "PostProc"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 constexpr uint32_t NEED_NEXT = 1;
@@ -533,7 +533,7 @@ void PostProc::ReleaseBuffer(
     if (allocatorType == AllocatorType::DMA_ALLOC) {
         if (nativeBuffer != nullptr) {
             int32_t err = ImageUtils::SurfaceBuffer_Unreference(static_cast<SurfaceBuffer*>(nativeBuffer));
-            if (err != OHOS::GSERROR_OK) {
+            if (err != Keels::GSERROR_OK) {
                 IMAGE_LOGE("PostProc NativeBufferReference failed");
             }
         }
@@ -852,4 +852,4 @@ bool PostProc::ScalePixelMapEx(const Size& desiredSize, PixelMap& pixelMap, cons
 }
 #endif
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

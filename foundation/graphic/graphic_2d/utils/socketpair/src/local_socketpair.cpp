@@ -23,8 +23,8 @@
 #include <cerrno>
 #include <scoped_bytrace.h>
 
-namespace OHOS {
-using namespace OHOS::HiviewDFX;
+namespace Keels {
+using namespace Keels::HiviewDFX;
 #undef LOG_DOMAIN
 #define LOG_DOMAIN 0xD001400
 
@@ -203,4 +203,4 @@ void LocalSocketPair::CloseFd(int32_t& fd)
         fd = INVALID_FD;
     }
 }
-} // namespace OHOS
+} // namespace Keels

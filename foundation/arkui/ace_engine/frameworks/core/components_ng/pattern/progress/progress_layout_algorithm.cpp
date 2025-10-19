@@ -31,7 +31,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Dimension DEFALT_RING_DIAMETER = 72.0_vp;
 const Dimension DEFALT_CAPSULE_WIDTH = 28.0_vp;
@@ -200,4 +200,4 @@ float ProgressLayoutAlgorithm::GetChildHeight(LayoutWrapper* layoutWrapper, floa
 
     return childHeight;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

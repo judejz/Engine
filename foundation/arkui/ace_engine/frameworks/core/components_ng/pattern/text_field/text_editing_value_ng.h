@@ -22,7 +22,7 @@
 
 #include "base/utils/string_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct TextEditingValueNG {
     bool operator==(const TextEditingValueNG& other) const
@@ -134,6 +134,6 @@ struct TextEditingValueNG {
     int32_t caretPosition = 0;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_FIELD_TEXT_EDITING_VALUE_H

@@ -26,9 +26,9 @@
 #include "core/components_ng/pattern/grid/grid_event_hub.h"
 #include "core/components_ng/pattern/grid/grid_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT GridModelNG : public OHOS::Ace::GridModel {
+class ACE_EXPORT GridModelNG : public Keels::Ace::GridModel {
 public:
     void Create(
         const RefPtr<ScrollControllerBase>& positionController, const RefPtr<ScrollProxy>& scrollProxy) override;
@@ -110,5 +110,5 @@ private:
     void AddDragFrameNodeToManager() const;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_GRID_GRID_MODEL_NG_H

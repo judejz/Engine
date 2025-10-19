@@ -21,7 +21,7 @@
 #include "texgine_paint.h"
 #include "texgine_rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define COLOR_GRAY 4287137928U
@@ -79,5 +79,5 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // ROSEN_TEST_TEXGINE_UNITTEST_MY_ANY_SPAN_H

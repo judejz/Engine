@@ -21,7 +21,7 @@
 #include "jni.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 typedef struct FontInfoAndroidTag {
     std::string path;
@@ -46,6 +46,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(SystemFontJni);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_SYSTEM_FONT_JNI_H

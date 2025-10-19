@@ -31,7 +31,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const NG::InspectorFilter filter;
 std::string srcimages = "test";
@@ -469,4 +469,4 @@ HWTEST_F(RenderContextTestNg, RenderContextTest012, TestSize.Level1)
     renderContextThree.FromJson(jsonThree);
     EXPECT_TRUE(renderContextThree.GetClipEdge().value());
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

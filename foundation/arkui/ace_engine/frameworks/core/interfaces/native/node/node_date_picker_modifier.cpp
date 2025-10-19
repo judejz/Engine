@@ -31,7 +31,7 @@
 #include "frameworks/core/components/common/properties/text_style.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t POS_0 = 0;
 constexpr int32_t POS_1 = 1;
@@ -41,7 +41,7 @@ constexpr int YEAR_1970 = 1970;
 const char DEFAULT_DELIMITER = '|';
 const int32_t ERROR_INT_CODE = -1;
 std::string g_strValue;
-const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL, OHOS::Ace::FontStyle::ITALIC };
+const std::vector<Keels::Ace::FontStyle> FONT_STYLES = { Keels::Ace::FontStyle::NORMAL, Keels::Ace::FontStyle::ITALIC };
 
 ArkUI_CharPtr GetSelectedTextStyle(ArkUINodeHandle node)
 {
@@ -460,4 +460,4 @@ void SetDatePickerOnDateChange(ArkUINodeHandle node, void* extraParam)
     DatePickerModelNG::SetOnDateChange(frameNode, std::move(onDateChange));
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -21,7 +21,7 @@
 #include "core/components_v2/pattern_lock/pattern_lock_theme.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class PatternLockPaintProperty : public PaintProperty {
     DECLARE_ACE_TYPE(PatternLockPaintProperty, PaintProperty)
@@ -105,6 +105,6 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EnableWaveEffect, bool, PROPERTY_UPDATE_RENDER);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PATTERNLOCK_PATTERNLOCK_PAINT_PROPERTY_H

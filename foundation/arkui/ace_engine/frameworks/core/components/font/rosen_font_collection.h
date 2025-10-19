@@ -28,7 +28,7 @@
 
 #include "core/components/font/font_collection.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT RosenFontCollection : public FontCollection {
 public:
@@ -85,6 +85,6 @@ private:
     static RosenFontCollection instance;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_FONT_ROSEN_FONT_COLLECTION_H

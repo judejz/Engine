@@ -17,7 +17,7 @@
 #include "hgm_task_handle_thread.h"
 #include "xcollie/watchdog.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace {
 constexpr uint32_t WATCHDOG_TIMEVAL = 5000;
 }
@@ -70,4 +70,4 @@ void HgmTaskHandleThread::RemoveEvent(std::string eventId)
         handler_->RemoveTask(eventId);
     }
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

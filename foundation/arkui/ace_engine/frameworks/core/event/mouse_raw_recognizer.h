@@ -20,7 +20,7 @@
 
 #include "core/event/mouse_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class MouseEventInfo : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(MouseEventInfo, BaseEventInfo);
@@ -102,6 +102,6 @@ private:
 
 using MouseRawResult = std::list<RefPtr<MouseRawRecognizer>>;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_MOUSE_RAW_RECOGNIZER_H

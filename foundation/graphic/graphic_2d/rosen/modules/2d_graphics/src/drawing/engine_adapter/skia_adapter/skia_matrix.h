@@ -22,7 +22,7 @@
 
 #include "impl_interface/matrix_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaMatrix : public MatrixImpl {
@@ -95,5 +95,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

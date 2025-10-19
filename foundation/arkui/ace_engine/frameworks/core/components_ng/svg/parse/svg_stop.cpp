@@ -17,7 +17,7 @@
 
 #include "bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 const char DOM_SVG_SRC_STOP_COLOR[] = "stop-color";
@@ -72,4 +72,4 @@ bool SvgStop::ParseAndSetSpecializedAttr(const std::string& name, const std::str
     return false;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

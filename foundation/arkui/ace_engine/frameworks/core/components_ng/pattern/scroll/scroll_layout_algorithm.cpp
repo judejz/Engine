@@ -29,7 +29,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_ng/property/measure_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 void UpdateChildConstraint(Axis axis, const OptionalSizeF& selfIdealSize, LayoutConstraintF& contentConstraint)
@@ -172,4 +172,4 @@ void ScrollLayoutAlgorithm::UpdateScrollAlignment(Alignment& scrollAlignment)
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

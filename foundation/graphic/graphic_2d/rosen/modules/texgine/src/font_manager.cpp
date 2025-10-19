@@ -20,7 +20,7 @@
 #include "font_parser.h"
 #include "texgine/utils/exlog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 
@@ -167,4 +167,4 @@ FontParser::FontDescriptor* FontManager::FindFont(ResultSet* fontSrc, FontParser
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

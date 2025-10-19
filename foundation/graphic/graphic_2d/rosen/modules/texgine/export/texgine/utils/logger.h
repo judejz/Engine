@@ -25,7 +25,7 @@
 #include <sstream>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class Logger : public std::stringstream {
@@ -235,6 +235,6 @@ private:
         Logger::OutputByFileLog, FILE_LABEL, NULL)
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_EXPORT_TEXGINE_UTILS_LOGGER_H

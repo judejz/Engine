@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using FrameGetEnableFunc = int (*)();
 using InitFunc = void (*)();
@@ -66,5 +66,5 @@ private:
     SetFrameParamFunc setFrameParamFunc_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // ROSEN_MODULE_RS_FRAME_REPORT_H

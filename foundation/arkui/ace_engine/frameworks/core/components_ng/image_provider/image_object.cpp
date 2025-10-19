@@ -17,7 +17,7 @@
 
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const SizeF& ImageObject::GetImageSize() const
 {
     return imageSize_;
@@ -57,4 +57,4 @@ void ImageObject::SetFrameCount(int32_t frameCount)
 {
     frameCount_ = frameCount;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

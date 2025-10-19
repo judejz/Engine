@@ -22,7 +22,7 @@
 
 #include "socket.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 class SocketClient : public Socket {
 public:
@@ -33,5 +33,5 @@ private:
     sockaddr_un serverAddr;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif /* SOCKET_CLIENT_H */

@@ -18,7 +18,7 @@
 
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // The "0xD001405" is the domain ID for graphic module that alloted by the OS.
 #undef LOG_DOMAIN
@@ -33,5 +33,5 @@ namespace Rosen {
 
 #define EFFECT_LOG_E(fmt, ...) HILOG_ERROR(LOG_CORE, fmt, ##__VA_ARGS__)
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // EFFECT_UTILS_H

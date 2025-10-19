@@ -20,7 +20,7 @@
 
 #include "frameworks/base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 extern const char TRANSFORM[];
 
@@ -29,6 +29,6 @@ extern const double DEFAULT_RATING_SCORE;
 extern const double DEFAULT_RATING_STEP_SIZE;
 // columnSplit constants
 extern const double DEFAULT_SPLIT_HEIGHT;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_CONSTANTS_H

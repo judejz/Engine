@@ -28,7 +28,7 @@
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr int32_t SEQUENCE_GESTURE_TIMEOUT = 300;
@@ -390,4 +390,4 @@ void SequencedRecognizer::ForceCleanRecognizer()
     currentIndex_ = 0;
     childTouchTestList_.clear();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

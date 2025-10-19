@@ -26,7 +26,7 @@
 #include "apng_image_decoder.h"
 #include "core/pipeline/base/scoped_canvas_state.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /**
 Dispose method specifies how the area used by the current frame is to be treated
@@ -220,6 +220,6 @@ private:
 #endif
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_APNG_APNG_IMAGE_PLAYER_H

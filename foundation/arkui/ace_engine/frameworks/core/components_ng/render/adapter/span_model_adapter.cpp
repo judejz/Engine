@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/text/text_styles.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 #ifdef USE_GRAPHIC_TEXT_GINE
 
@@ -157,4 +157,4 @@ ParagraphStyle SpanModelNG::CreateParagraphStyle(ArkUI_StyledString* styledStrin
 }
 #endif
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

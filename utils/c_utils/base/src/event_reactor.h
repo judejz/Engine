@@ -22,7 +22,7 @@
 #include <mutex>
 #include <list>
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 
 class EventDemultiplexer;
@@ -76,5 +76,5 @@ private:
 };
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels
 #endif

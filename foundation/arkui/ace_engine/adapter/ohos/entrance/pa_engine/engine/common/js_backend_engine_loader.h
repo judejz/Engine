@@ -18,7 +18,7 @@
 
 #include "adapter/ohos/entrance/pa_engine/engine/common/js_backend_engine.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class JsBackendEngineLoader {
 public:
@@ -29,6 +29,6 @@ public:
     virtual RefPtr<JsBackendEngine> CreateJsBackendEngine(int32_t instanceId) const = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_PA_ENGINE_ENGINE_COMMON_JS_BACKEND_ENGINE_LOADER_H

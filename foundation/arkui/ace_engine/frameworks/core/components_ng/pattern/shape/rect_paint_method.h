@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/shape/rect_paint_property.h"
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/render/rect_painter.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT RectPaintMethod : public ShapePaintMethod {
     DECLARE_ACE_TYPE(RectPaintMethod, ShapePaintMethod)
@@ -73,6 +73,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(RectPaintMethod);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SHAPE_RECT_PAINT_METHOD_H

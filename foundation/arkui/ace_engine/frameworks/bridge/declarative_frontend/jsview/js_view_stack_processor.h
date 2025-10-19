@@ -24,7 +24,7 @@
 #include "core/components/common/properties/state_attributes.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSViewStackProcessor {
 public:
@@ -102,5 +102,5 @@ private:
     static std::map<std::string, JSRef<JSObject>> viewMap_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_STACK_PROCESSOR_H

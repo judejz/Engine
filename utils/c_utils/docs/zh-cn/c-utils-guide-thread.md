@@ -12,7 +12,7 @@
 
 ### 接口说明
 
-### OHOS::Thread
+### Keels::Thread
 
 
 |返回值类型 | 名称                                                       |

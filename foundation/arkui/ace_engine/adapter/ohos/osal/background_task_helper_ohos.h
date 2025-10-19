@@ -18,7 +18,7 @@
 
 #include "base/background_task_helper/background_task_helper.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class BackgroundTaskHelperOhos : public BackgroundTaskHelper {
     DECLARE_ACE_TYPE(BackgroundTaskHelperOhos, BackgroundTaskHelper);
@@ -27,6 +27,6 @@ public:
     bool HasBackgroundTask() override;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_BACKGROUND_TASK_HELPER_OHOS_H

@@ -20,7 +20,7 @@
 #include <mutex>
 #include <queue>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 template<class T>
 class SemQueue {
 public:
@@ -48,5 +48,5 @@ private:
     std::condition_variable cv_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_THREAD_SEM_QUEUE_H

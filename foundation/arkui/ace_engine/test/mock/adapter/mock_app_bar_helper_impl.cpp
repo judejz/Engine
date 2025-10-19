@@ -15,11 +15,11 @@
 
 #include "core/common/app_bar_helper.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::string AppBarHelper::QueryAppGalleryBundleName()
 {
     return "";
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

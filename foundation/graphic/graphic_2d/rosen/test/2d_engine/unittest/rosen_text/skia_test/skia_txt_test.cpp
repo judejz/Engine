@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class OHSkiaTxtTest : public testing::Test {};
 
@@ -116,4 +116,4 @@ HWTEST_F(OHSkiaTxtTest, OHSkiaTxtTest002, TestSize.Level1)
     EXPECT_EQ(boundary1 == boundary2, true);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

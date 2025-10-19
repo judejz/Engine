@@ -20,8 +20,8 @@
 
 using namespace std;
 using namespace testing::ext;
-using namespace OHOS;
-using namespace OHOS::HiviewDFX;
+using namespace Keels;
+using namespace Keels::HiviewDFX;
 
 static std::string GetCmdResultFromPopen(const std::string& cmd)
 {

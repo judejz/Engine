@@ -20,7 +20,7 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMWeb::DOMWeb(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -36,4 +36,4 @@ void DOMWeb::PrepareSpecializedComponent()
     webChild_->SetDeclaration(webDeclaration);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

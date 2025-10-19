@@ -42,7 +42,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr double CENTER_OFFSET = 50.0;
 constexpr double FULL_IMG_SIZE = 100.0;
@@ -939,6 +939,6 @@ private:
     std::vector<std::pair<PathCmd, PathArgs>> caches_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_DECORATION_H

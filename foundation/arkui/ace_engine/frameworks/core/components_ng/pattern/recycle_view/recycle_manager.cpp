@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/custom/custom_node_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void RecycleManager::Push(int32_t elmtId, WeakPtr<CustomNodeBase>&& node)
 {
@@ -88,4 +88,4 @@ void RecycleManager::NotifyConfigurationChange(const ConfigurationChange& config
         state.second->MergeConfig(config);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

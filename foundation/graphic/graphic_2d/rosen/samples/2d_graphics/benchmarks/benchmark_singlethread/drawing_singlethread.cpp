@@ -15,7 +15,7 @@
 
 #include "drawing_singlethread.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void DrawingSinglethread::Start()
 {
@@ -38,4 +38,4 @@ void DrawingSinglethread::Test(Drawing::Canvas* canvas, int width, int height)
 
 void DrawingSinglethread::Output() {}
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

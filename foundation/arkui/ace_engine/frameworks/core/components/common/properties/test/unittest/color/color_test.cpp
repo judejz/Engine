@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 const std::string COLOR_ID_NORMAL = "\"@id003\"";
@@ -112,4 +112,4 @@ HWTEST_F(ColorPropertyTest, ParseColorId004, TestSize.Level0)
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

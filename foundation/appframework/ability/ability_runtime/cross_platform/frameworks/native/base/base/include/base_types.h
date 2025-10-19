@@ -18,7 +18,7 @@
 #include <stdint.h>
 #include <string.h>
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 using HANDLE = uintptr_t;
 using byte = char;
@@ -51,5 +51,5 @@ inline bool operator!=(const InterfaceID& iid1, /* [in] */
     return memcmp(&iid1, &iid2, sizeof(InterfaceID));
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_BASE_BASE_TYPES_H

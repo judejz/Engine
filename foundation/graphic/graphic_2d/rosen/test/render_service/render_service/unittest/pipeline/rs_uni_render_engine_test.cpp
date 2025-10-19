@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUniRenderEngineTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -171,4 +171,4 @@ HWTEST(RSUniRenderEngineTest, DrawHdiLayerWithParams001, TestSize.Level1)
     param.useCPU = true;
     uniRenderEngine->DrawHdiLayerWithParams(*canvas, layer, param);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -21,7 +21,7 @@
 #include "rs_surface_frame.h"
 #include "surface_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderContext;
 class RSSurfaceExt;
@@ -61,6 +61,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_DRAWING_RS_SURFACE_H

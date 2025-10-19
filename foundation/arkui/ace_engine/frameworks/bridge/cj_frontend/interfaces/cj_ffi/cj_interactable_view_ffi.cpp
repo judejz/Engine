@@ -31,10 +31,10 @@
 // #include "adapter/ohos/osal/pixel_map_ohos.h"
 #endif
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 // const std::vector<NG::TouchTestStrategy> TOUCH_TEST_STRATEGY = { NG::TouchTestStrategy::DEFAULT,
 //     NG::TouchTestStrategy::FORWARD_COMPETITION, NG::TouchTestStrategy::FORWARD };
 
@@ -67,7 +67,7 @@ RefPtr<AceType> ParseDragNode(void (*builder)())
 //     if (pixelMapId == 0) {
 //         return nullptr;
 //     }
-//     auto pixelMapImpl = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(pixelMapId);
+//     auto pixelMapImpl = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(pixelMapId);
 //     if (pixelMapImpl == nullptr) {
 //         LOGE("DragStart error, Cannot get PixelMapProxy by id: %{public}" PRId64, pixelMapId);
 //         return nullptr;
@@ -116,7 +116,7 @@ bool CheckKeysPressed(const std::vector<KeyCode>& pressedKeyCodes, std::vector<s
         }
     return true;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 extern "C" {
 std::string CJClickInfo::ToString() const

@@ -35,7 +35,7 @@ void InitTphMockVars(struct MockVars&& vars)
 
 } // namespace
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TexginePathTest : public testing::Test {};
@@ -108,4 +108,4 @@ HWTEST_F(TexginePathTest, LineTo, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

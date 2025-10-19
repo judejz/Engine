@@ -25,9 +25,9 @@
 #include "core/components_part_upd/foreach/foreach_element.h"
 #include "core/components_v2/common/element_proxy.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-void ForEachModelImpl::Create(const std::string& compilerGenId, const OHOS::Ace::ForEachFunc& ForEachFunc)
+void ForEachModelImpl::Create(const std::string& compilerGenId, const Keels::Ace::ForEachFunc& ForEachFunc)
 {
     if (compilerGenId == "") {
         LOGE("Missing ForEach id");
@@ -86,4 +86,4 @@ void ForEachModelImpl::CreateNewChildFinish(const std::string& id)
     LOGE("CreateNewChildFinish unsupported by ForEachModelImpl");
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

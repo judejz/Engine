@@ -19,7 +19,7 @@
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "bridge/declarative_frontend/jsview/js_interactable_view.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSRichText : public JSViewAbstract {
 public:
     static void Create(const JSCallbackInfo& info);
@@ -28,5 +28,5 @@ public:
     static void OnStart(const JSCallbackInfo& info);
     static void OnComplete(const JSCallbackInfo& info);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_RICHTEXT_H

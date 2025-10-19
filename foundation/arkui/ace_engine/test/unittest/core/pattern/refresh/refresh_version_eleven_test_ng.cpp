@@ -15,7 +15,7 @@
 
 #include "refresh_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -273,4 +273,4 @@ HWTEST_F(RefreshVersionElevenTestNg, AttrRefreshing002, TestSize.Level1)
     FlushLayoutTask(frameNode_);
     EXPECT_EQ(pattern_->refreshStatus_, RefreshStatus::REFRESH);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -17,7 +17,7 @@
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/gestures/recognizers/gesture_recognizer.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void TargetComponent::SetNode(const WeakPtr<UINode>& uiNode)
 {
@@ -73,4 +73,4 @@ GestureRecognizerJudgeFunc TargetComponent::GetOnGestureRecognizerJudgeBegin() c
 {
     return gestureRecognizerJudgeFunc_;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

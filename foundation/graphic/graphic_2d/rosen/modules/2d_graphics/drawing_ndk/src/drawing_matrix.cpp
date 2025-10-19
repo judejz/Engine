@@ -23,7 +23,7 @@
 #include "utils/rect.h"
 
 static constexpr int POLY_POINT_COUNT_MAX = 4;
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 

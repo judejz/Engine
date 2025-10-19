@@ -25,7 +25,7 @@
 #include "frameworks/bridge/common/dom/dom_node.h"
 #include "frameworks/bridge/common/dom/dom_proxy.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 // DOMDocument is owned by JsAcePage, to maintain the component structures.
 // As the [Component] can't completely one-one correspondence with Ace [Component],
@@ -115,6 +115,6 @@ private:
     std::vector<std::pair<std::string, WeakPtr<DOMNode>>> nodeWithTargetVec_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_DOCUMENT_H

@@ -30,7 +30,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float DEFAULT_BIAS = 0.5f;
 constexpr float HALF_MULTIPLY = 0.5f;
@@ -1806,4 +1806,4 @@ void RelativeContainerLayoutAlgorithm::AdjustOffsetRtl(LayoutWrapper* layoutWrap
         recordOffsetMap_[nodeName] = OffsetF(newNodeX, oldNodeY);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

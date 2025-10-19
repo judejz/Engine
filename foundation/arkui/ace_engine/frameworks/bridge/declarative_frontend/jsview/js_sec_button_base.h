@@ -24,7 +24,7 @@
 #include "core/event/mouse_event.h"
 #include "core/gestures/click_recognizer.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSSecButtonBase : public JSViewAbstract, public JSInteractableView {
 public:
     static void SetIconSize(const JSCallbackInfo& info);
@@ -43,5 +43,5 @@ public:
     static void SetBackgroundBorderColor(const JSCallbackInfo& info);
     static void SetBackgroundBorderRadius(const JSCallbackInfo& info);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SEC_BUTTON_BASE_H

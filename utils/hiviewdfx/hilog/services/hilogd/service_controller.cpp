@@ -43,7 +43,7 @@
 
 #include "service_controller.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 static const string LOG_PERSISTER_DIR = HILOG_FILE_DIR;
@@ -1010,4 +1010,4 @@ int RestorePersistJobs(HilogBuffer& hilogBuffer, HilogBuffer& kmsgBuffer)
     return EXIT_SUCCESS;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

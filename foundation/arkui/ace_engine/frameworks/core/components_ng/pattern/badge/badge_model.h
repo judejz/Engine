@@ -19,7 +19,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/pattern/badge/badge_data.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT BadgeModel {
 public:
     static BadgeModel* GetInstance();
@@ -32,6 +32,6 @@ private:
     static std::unique_ptr<BadgeModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_BADGE_BADGE_MODEL_H

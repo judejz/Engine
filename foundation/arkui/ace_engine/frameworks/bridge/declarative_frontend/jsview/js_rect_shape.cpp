@@ -16,7 +16,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_rect_shape.h"
 #include "core/components_ng/base/view_stack_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const int32_t LENGTH_RADIUS_ARRAY = 2;
 const int32_t LENGTH_ARRAY = 4;
@@ -244,4 +244,4 @@ void JSRectShape::JSBind(BindingTarget globalObj)
         globalObj, JSRectShape::ConstructorCallback, JSRectShape::DestructorCallback);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

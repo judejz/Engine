@@ -20,7 +20,7 @@
 
 #include "core/components/theme/theme_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockThemeManager : public ThemeManager {
     DECLARE_ACE_TYPE(MockThemeManager, ThemeManager);
 
@@ -33,5 +33,5 @@ public:
     MOCK_METHOD(RefPtr<ThemeConstants>, GetThemeConstants,
         (const std::string& bundleName, const std::string& moduleName), (const));
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_THEME_MOCK_THEME_MANAGER_H

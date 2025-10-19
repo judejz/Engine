@@ -17,7 +17,7 @@
 
 #include "dgram_socket_client.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 int DgramSocketClient::CheckSocket()
 {
@@ -45,4 +45,4 @@ int DgramSocketClient::CheckSocket()
     return ret;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

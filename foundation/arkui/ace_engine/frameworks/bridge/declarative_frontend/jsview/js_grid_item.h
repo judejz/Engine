@@ -24,7 +24,7 @@
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 #include "frameworks/core/components/grid_layout/grid_layout_item_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSGridItem : public JSContainerBase {
 public:
@@ -76,5 +76,5 @@ protected:
     static void CreateForPartialUpdate(const JSCallbackInfo& args);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_GRID_ITEM_H

@@ -18,7 +18,7 @@
 #include <string>
 
 #include "core/animation/curve.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 template<typename T>
 struct ParticlePropertyAnimation {
 public:
@@ -95,5 +95,5 @@ private:
     int32_t endMills_ = 0;
     RefPtr<Curve> curve_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

@@ -18,7 +18,7 @@
 #include <cstdint>
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Security {
 namespace SecurityComponent {
 struct PaddingSize {
@@ -89,5 +89,5 @@ public:
 };
 } // namespace SecurityComponent
 } // namespace Security
-} // namespace OHOS
+} // namespace Keels
 #endif // ACE_MOCK_SECURITY_COMPONENT_BASE_H

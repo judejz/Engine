@@ -20,7 +20,7 @@
 #include "cache_data.h"
 #include "shader_cache.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class MemoryHandler {
 public:
@@ -35,5 +35,5 @@ private:
     inline static const std::string mUniRenderCacheDir = "/data/service/el0/render_service";
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_MEMORY_HANDLER_H

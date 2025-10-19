@@ -39,7 +39,7 @@
 #include "core/components/multimodal/multimodal_component.h"
 #endif
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 // If no insertion location is specified, new child will be added to the end of children list by default.
 inline constexpr int32_t DEFAULT_ITEM_INDEX = -1;
@@ -860,6 +860,6 @@ private:
 #endif
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_NODE_H

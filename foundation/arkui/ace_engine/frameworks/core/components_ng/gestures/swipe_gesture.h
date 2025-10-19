@@ -21,7 +21,7 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/gestures/gesture_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_FORCE_EXPORT SwipeGesture : public Gesture {
     DECLARE_ACE_TYPE(SwipeGesture, Gesture);
@@ -51,6 +51,6 @@ private:
     double speed_ = 0.0;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_SLIDE_GESTURE_H

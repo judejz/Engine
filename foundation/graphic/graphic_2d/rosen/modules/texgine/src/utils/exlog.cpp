@@ -19,7 +19,7 @@
 #include <ctime>
 #include <iomanip>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 void ExTime(Logger& algnlogger, enum Logger::LOG_PHASE phase)
@@ -58,4 +58,4 @@ void ExTime(Logger& algnlogger, enum Logger::LOG_PHASE phase)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

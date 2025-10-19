@@ -38,10 +38,10 @@
 #define LOG_TAG "ImageSourceHeifTest"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImageSourceUtil;
+using namespace Keels::Media;
+using namespace Keels::ImageSourceUtil;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_HEIF_PATH = "/data/local/tmp/image/test.heic";
 static const std::string IMAGE_INPUT_HW_HEIF_PATH = "/data/local/tmp/image/test_hw.heic";
@@ -131,7 +131,7 @@ HWTEST_F(ImageSourceHeifTest, TC030, TestSize.Level3)
     ASSERT_EQ(ret, true);
     uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_HEIF_PATH, buffer, bufferSize);
+    ret = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_HEIF_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -319,7 +319,7 @@ HWTEST_F(ImageSourceHeifTest, TC055, TestSize.Level3)
     ASSERT_EQ(ret, true);
     uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_HEIF_PATH, buffer, bufferSize);
+    ret = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_HEIF_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -350,7 +350,7 @@ HWTEST_F(ImageSourceHeifTest, TC055, TestSize.Level3)
      * @tc.expected: step3. pack pixel map success and the heif compress file size equals to HEIF_PACK_SIZE.
      */
     ImagePacker imagePacker;
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_BUFFER_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_BUFFER_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
     free(buffer);
 
@@ -403,7 +403,7 @@ HWTEST_F(ImageSourceHeifTest, TC056, TestSize.Level3)
      * @tc.steps: step5. compress the pixel map to heif file.
      * @tc.expected: step5. pack pixel map success and the heif compress file size equals to HEIF_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_FILE_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_FILE_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
     GTEST_LOG_(INFO) << "ImageSourceHeifTest: TC056 end";
 }
@@ -442,7 +442,7 @@ HWTEST_F(ImageSourceHeifTest, TC057, TestSize.Level3)
      * @tc.steps: step3. compress the pixel map to heif file.
      * @tc.expected: step3. pack pixel map success and the heif compress file size equals to HEIF_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_ISTREAM_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_ISTREAM_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
 
     GTEST_LOG_(INFO) << "ImageSourceHeifTest: TC057 end";
@@ -546,7 +546,7 @@ HWTEST_F(ImageSourceHeifTest, HeifImageDecode001, TestSize.Level3)
      * @tc.steps: step5. compress the pixel map to heif file.
      * @tc.expected: step5. pack pixel map success and the heif compress file size equals to HEIF_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_FILE_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_FILE_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
 }
 
@@ -630,7 +630,7 @@ HWTEST_F(ImageSourceHeifTest, HeifImageDecode005, TestSize.Level3)
     ASSERT_EQ(ret, true);
     uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_HEIF_PATH, buffer, bufferSize);
+    ret = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_HEIF_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -660,7 +660,7 @@ HWTEST_F(ImageSourceHeifTest, HeifImageDecode005, TestSize.Level3)
      * @tc.expected: step3. pack pixel map success and the heif compress file size equals to HEIF_PACK_SIZE.
      */
     ImagePacker imagePacker;
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_BUFFER_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_BUFFER_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
     free(buffer);
 }
@@ -698,7 +698,7 @@ HWTEST_F(ImageSourceHeifTest, HeifImageDecode006, TestSize.Level3)
      * @tc.steps: step3. compress the pixel map to heif file.
      * @tc.expected: step3. pack pixel map success and the heif compress file size equals to HEIF_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_ISTREAM_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_ISTREAM_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
 }
 
@@ -739,9 +739,9 @@ HWTEST_F(ImageSourceHeifTest, HeifImageDecode008, TestSize.Level3)
      * @tc.steps: step4. compress the pixel map to heif file.
      * @tc.expected: step4. pack pixel map success and the heif compress file size equals to HEIF_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_MULTI_FILE1_PATH, std::move(pixelMap1));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_MULTI_FILE1_PATH, std::move(pixelMap1));
     ASSERT_NE(packSize, 0);
-    packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_MULTI_FILE2_PATH, std::move(pixelMap2));
+    packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HEIF_MULTI_FILE2_PATH, std::move(pixelMap2));
     ASSERT_NE(packSize, 0);
 }
 
@@ -787,7 +787,7 @@ HWTEST_F(ImageSourceHeifTest, HeifImageDecode011, TestSize.Level3)
      */
     PixelMap* pixelMap2 = PixelMap::DecodeTlv(buff);
     std::unique_ptr<PixelMap> p(pixelMap2);
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HW_HEIF_FILE_PATH, std::move(p));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HW_HEIF_FILE_PATH, std::move(p));
     ASSERT_NE(packSize, 0);
 }
 
@@ -862,7 +862,7 @@ HWTEST_F(ImageSourceHeifTest, HeifImageHwDecode001, TestSize.Level3)
      * @tc.steps: step3. compress the pixel map to heif file.
      * @tc.expected: step3. pack pixel map success and the heif compress file size equals to HEIF_PACK_SIZE.
      */
-    int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HW_HEIF_FILE_PATH, std::move(pixelMap));
+    int64_t packSize = Keels::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HW_HEIF_FILE_PATH, std::move(pixelMap));
     ASSERT_NE(packSize, 0);
 }
 
@@ -1031,4 +1031,4 @@ HWTEST_F(ImageSourceHeifTest, GetEncodedFormat003, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageSourceHeifTest: GetEncodedFormat003 imageinfo2: " << imageinfo2.encodedFormat;
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

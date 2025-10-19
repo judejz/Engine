@@ -19,16 +19,16 @@
 #include "core/components/custom_paint/custom_paint_component.h"
 #include "core/event/ace_event_handler.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 RefPtr<AceType> CanvasModelImpl::Create()
 {
-    auto paintChild = AceType::MakeRefPtr<OHOS::Ace::CustomPaintComponent>();
+    auto paintChild = AceType::MakeRefPtr<Keels::Ace::CustomPaintComponent>();
     if (!paintChild) {
         return nullptr;
     }
     ViewStackProcessor::GetInstance()->ClaimElementId(paintChild);
     ViewStackProcessor::GetInstance()->Push(paintChild);
-    return AceType::DynamicCast<OHOS::Ace::CustomPaintComponent>(paintChild)->GetTaskPool();
+    return AceType::DynamicCast<Keels::Ace::CustomPaintComponent>(paintChild)->GetTaskPool();
 }
 
 void CanvasModelImpl::SetOnReady(std::function<void(uint32_t)>&& readyEvent)
@@ -57,4 +57,4 @@ void CanvasModelImpl::SetOnReady(std::function<void(uint32_t)>&& readyEvent)
 
     component->SetOnReadyEvent(onReadyEvent, context);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -15,7 +15,7 @@
 
 #include "texgine_text_blob.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::shared_ptr<RSTextBlob> TexgineTextBlob::GetTextBlob() const
@@ -40,4 +40,4 @@ RSPath TexgineTextBlob::GetPathbyGlyphID(const uint16_t& glyphId)
 
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

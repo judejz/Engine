@@ -26,7 +26,7 @@
 #include "core/components/common/properties/animation_option.h"
 #include "core/components/common/properties/state_attributes.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT ViewStackModel {
 public:
@@ -58,5 +58,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_VIEW_STACK_MODEL_H

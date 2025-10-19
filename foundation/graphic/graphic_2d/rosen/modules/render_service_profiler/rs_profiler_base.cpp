@@ -44,7 +44,7 @@
 #include "pipeline/rs_surface_render_node.h"
 #include "transaction/rs_ashmem_helper.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 static Mode g_mode;
 static std::vector<pid_t> g_pids;
@@ -1028,4 +1028,4 @@ uint32_t RSProfiler::GetNodeDepth(const std::shared_ptr<RSRenderNode> node)
     return depth;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

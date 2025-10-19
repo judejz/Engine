@@ -29,7 +29,7 @@
 #include "core/components_ng/svg/parse/svg_style.h"
 #include "core/components_ng/svg/svg_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SvgDom : public SvgDomBase {
     DECLARE_ACE_TYPE(SvgDom, SvgDomBase);
 
@@ -82,6 +82,6 @@ private:
     std::optional<ImageColorFilter> colorFilter_;
     std::function<void()> onFinishCallback_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_SVG_DOM_H

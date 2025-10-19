@@ -21,7 +21,7 @@
 #ifdef ENABLE_DDGR_OPTIMIZE
 #include "ddgr_static_factory.h"
 #endif
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 using EngineStaticFactory = SkiaStaticFactory;
@@ -368,4 +368,4 @@ void StaticFactory::SetVmaCacheStatus(bool flag)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

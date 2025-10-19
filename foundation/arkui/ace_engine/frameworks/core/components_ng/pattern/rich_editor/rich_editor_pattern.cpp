@@ -91,7 +91,7 @@
 #include "core/components/custom_paint/rosen_render_custom_paint.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 #if defined(ENABLE_STANDARD_INPUT)
 // should be moved to theme
@@ -2191,7 +2191,7 @@ void RichEditorPattern::HandleClickEvent(GestureEvent& info)
     HandleSingleClickEvent(info);
 }
 
-bool RichEditorPattern::HandleClickSelection(const OHOS::Ace::GestureEvent& info)
+bool RichEditorPattern::HandleClickSelection(const Keels::Ace::GestureEvent& info)
 {
     if (info.GetSourceDevice() == SourceType::MOUSE || !BetweenSelection(info.GetGlobalLocation())) {
         return false;
@@ -2206,7 +2206,7 @@ bool RichEditorPattern::HandleClickSelection(const OHOS::Ace::GestureEvent& info
     return true;
 }
 
-void RichEditorPattern::HandleSingleClickEvent(OHOS::Ace::GestureEvent& info)
+void RichEditorPattern::HandleSingleClickEvent(Keels::Ace::GestureEvent& info)
 {
     TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "handleSingleClick");
     hasClicked_ = true;
@@ -2262,7 +2262,7 @@ Offset RichEditorPattern::ConvertTouchOffsetToTextOffset(const Offset& touchOffs
 }
 
 bool RichEditorPattern::IsShowSingleHandleByClick(
-    const OHOS::Ace::GestureEvent& info, int32_t lastCaretPosition, const RectF& lastCaretRect, bool isCaretTwinkling)
+    const Keels::Ace::GestureEvent& info, int32_t lastCaretPosition, const RectF& lastCaretRect, bool isCaretTwinkling)
 {
     CHECK_NULL_RETURN(isCaretTwinkling && (info.GetSourceDevice() != SourceType::MOUSE), false);
     auto offset = info.GetLocalLocation();
@@ -2332,7 +2332,7 @@ void RichEditorPattern::MoveCaretAndStartFocus(const Offset& textOffset)
     UseHostToUpdateTextFieldManager();
 }
 
-void RichEditorPattern::HandleDoubleClickEvent(OHOS::Ace::GestureEvent& info)
+void RichEditorPattern::HandleDoubleClickEvent(Keels::Ace::GestureEvent& info)
 {
     TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "HandleDoubleClickEvent");
     caretUpdateType_ = CaretUpdateType::DOUBLE_CLICK;
@@ -3077,7 +3077,7 @@ void RichEditorPattern::InitDragDropEvent()
     auto eventHub = host->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     auto onDragMove = [weakPtr = WeakClaim(this)](
-                          const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) {
+                          const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) {
         auto pattern = weakPtr.Upgrade();
         CHECK_NULL_VOID(pattern);
         pattern->showSelect_ = false;
@@ -3094,7 +3094,7 @@ void RichEditorPattern::OnDragStartAndEnd()
     CHECK_NULL_VOID(host);
     auto eventHub = host->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
-    auto onDragStart = [weakPtr = WeakClaim(this)](const RefPtr<OHOS::Ace::DragEvent>& event,
+    auto onDragStart = [weakPtr = WeakClaim(this)](const RefPtr<Keels::Ace::DragEvent>& event,
                            const std::string& extraParams) -> NG::DragDropInfo {
         NG::DragDropInfo itemInfo;
         auto pattern = weakPtr.Upgrade();
@@ -3103,7 +3103,7 @@ void RichEditorPattern::OnDragStartAndEnd()
     };
     eventHub->SetDefaultOnDragStart(std::move(onDragStart));
     auto onDragEnd = [weakPtr = WeakClaim(this), scopeId = Container::CurrentId()](
-                         const RefPtr<OHOS::Ace::DragEvent>& event) {
+                         const RefPtr<Keels::Ace::DragEvent>& event) {
         ContainerScope scope(scopeId);
         auto pattern = weakPtr.Upgrade();
         CHECK_NULL_VOID(pattern);
@@ -3144,7 +3144,7 @@ void RichEditorPattern::onDragDropAndLeave()
     auto eventHub = host->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     auto onDragDrop = [weakPtr = WeakClaim(this), scopeId = Container::CurrentId()](
-                          const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& value) {
+                          const RefPtr<Keels::Ace::DragEvent>& event, const std::string& value) {
         ContainerScope scope(scopeId);
         auto pattern = weakPtr.Upgrade();
         CHECK_NULL_VOID(pattern);
@@ -3161,7 +3161,7 @@ void RichEditorPattern::onDragDropAndLeave()
     };
     eventHub->SetOnDrop(std::move(onDragDrop));
     auto onDragDragLeave = [weakPtr = WeakClaim(this), scopeId = Container::CurrentId()](
-                               const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& value) {
+                               const RefPtr<Keels::Ace::DragEvent>& event, const std::string& value) {
         ContainerScope scope(scopeId);
         auto pattern = weakPtr.Upgrade();
         CHECK_NULL_VOID(pattern);
@@ -3187,7 +3187,7 @@ void RichEditorPattern::ClearDragDropEvent()
     eventHub->SetOnDrop(nullptr);
 }
 
-void RichEditorPattern::OnDragMove(const RefPtr<OHOS::Ace::DragEvent>& event)
+void RichEditorPattern::OnDragMove(const RefPtr<Keels::Ace::DragEvent>& event)
 {
     auto weakPtr = WeakClaim(this);
     auto pattern = weakPtr.Upgrade();
@@ -3306,7 +3306,7 @@ TextStyleResult RichEditorPattern::GetTextStyleBySpanItem(const RefPtr<SpanItem>
         textStyle.fontSize =
             spanItem->fontStyle->GetFontSize().value_or(Dimension(16.0f, DimensionUnit::VP)).ConvertToFp();
         textStyle.fontStyle =
-            static_cast<int32_t>(spanItem->fontStyle->GetItalicFontStyle().value_or(OHOS::Ace::FontStyle::NORMAL));
+            static_cast<int32_t>(spanItem->fontStyle->GetItalicFontStyle().value_or(Keels::Ace::FontStyle::NORMAL));
         textStyle.fontWeight = static_cast<int32_t>(spanItem->fontStyle->GetFontWeight().value_or(FontWeight::NORMAL));
         std::string fontFamilyValue;
         const std::vector<std::string> defaultFontFamily = { "HarmonyOS Sans" };
@@ -4585,7 +4585,7 @@ bool RichEditorPattern::AfterIMEInsertValue(const RefPtr<SpanNode>& spanNode, in
     retInfo.SetOffsetInSpan(caretPosition_ - retInfo.GetSpanRangeStart());
     retInfo.SetFontColor(spanNode->GetTextColorValue(Color::BLACK).ColorToString());
     retInfo.SetFontSize(spanNode->GetFontSizeValue(Dimension(16.0f, DimensionUnit::VP)).ConvertToVp());
-    retInfo.SetFontStyle(spanNode->GetItalicFontStyleValue(OHOS::Ace::FontStyle::NORMAL));
+    retInfo.SetFontStyle(spanNode->GetItalicFontStyleValue(Keels::Ace::FontStyle::NORMAL));
     retInfo.SetFontWeight(static_cast<int32_t>(spanNode->GetFontWeightValue(FontWeight::NORMAL)));
     retInfo.SetTextStyle(GetTextStyleObject(spanNode));
     std::string fontFamilyValue;
@@ -8109,7 +8109,7 @@ Color RichEditorPattern::GetSelectedBackgroundColor()
     return selectedBackgroundColor;
 }
 
-void RichEditorPattern::HandleOnDragDropStyledString(const RefPtr<OHOS::Ace::DragEvent>& event)
+void RichEditorPattern::HandleOnDragDropStyledString(const RefPtr<Keels::Ace::DragEvent>& event)
 {
     CHECK_NULL_VOID(event);
     auto data = event->GetData();
@@ -8142,7 +8142,7 @@ void RichEditorPattern::HandleOnDragDropStyledString(const RefPtr<OHOS::Ace::Dra
     }
 }
 
-void RichEditorPattern::HandleOnDragDrop(const RefPtr<OHOS::Ace::DragEvent>& event)
+void RichEditorPattern::HandleOnDragDrop(const RefPtr<Keels::Ace::DragEvent>& event)
 {
     auto host = GetHost();
     CHECK_NULL_VOID(host);
@@ -8524,7 +8524,7 @@ void RichEditorPattern::CreateSpanResult(RichEditorChangeValue& changeValue, int
     } else {
         retInfo.SetFontColor((Color::BLACK).ColorToString());
         retInfo.SetFontSize(Dimension(16.0f, DimensionUnit::VP).ConvertToVp());
-        retInfo.SetFontStyle(OHOS::Ace::FontStyle::NORMAL);
+        retInfo.SetFontStyle(Keels::Ace::FontStyle::NORMAL);
         retInfo.SetFontWeight(static_cast<int32_t>(FontWeight::NORMAL));
         retInfo.SetTextDecoration(TextDecoration::NONE);
         retInfo.SetColor((Color::BLACK).ColorToString());
@@ -9035,7 +9035,7 @@ int32_t RichEditorPattern::CalcLineEndPosition()
     return position;
 }
 
-void RichEditorPattern::HandleTripleClickEvent(OHOS::Ace::GestureEvent& info)
+void RichEditorPattern::HandleTripleClickEvent(Keels::Ace::GestureEvent& info)
 {
     CHECK_EQUAL_VOID(IsPreviewTextInputting(), true);
     CHECK_EQUAL_VOID(IsDragging(), true);
@@ -9251,8 +9251,8 @@ bool RichEditorPattern::IsResponseRegionExpandingNeededForStylus(const TouchEven
 
 RectF RichEditorPattern::ExpandDefaultResponseRegion(RectF& rect)
 {
-    return rect + NG::SizeF(0, OHOS::Ace::HOT_AREA_ADJUST_SIZE.ConvertToPx() * OHOS::Ace::HOT_AREA_EXPAND_TIME) +
-           NG::OffsetF(0, -OHOS::Ace::HOT_AREA_ADJUST_SIZE.ConvertToPx());
+    return rect + NG::SizeF(0, Keels::Ace::HOT_AREA_ADJUST_SIZE.ConvertToPx() * Keels::Ace::HOT_AREA_EXPAND_TIME) +
+           NG::OffsetF(0, -Keels::Ace::HOT_AREA_ADJUST_SIZE.ConvertToPx());
 }
 
 bool RichEditorPattern::IsTextEditableForStylus() const
@@ -9273,4 +9273,4 @@ bool RichEditorPattern::IsTextEditableForStylus() const
     }
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

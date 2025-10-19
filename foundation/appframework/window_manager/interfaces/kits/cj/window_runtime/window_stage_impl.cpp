@@ -22,7 +22,7 @@
 // #include "window_utils.h"
 #include "wm_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // void CreateCjSubWindowArrayObject(std::vector<sptr<Window>> &vec, RetStruct &ret)
 // {
@@ -195,11 +195,11 @@ int32_t CJWindowStageImpl::OnLoadContent(
 
 int64_t OHOS_CreateCJWindowStage(const std::shared_ptr<WindowStage>& windowStage)
 {
-    auto ptr = OHOS::FFI::FFIData::Create<OHOS::Rosen::CJWindowStageImpl>(windowStage);
+    auto ptr = Keels::FFI::FFIData::Create<Keels::Rosen::CJWindowStageImpl>(windowStage);
     if (ptr == nullptr) {
         return 0;
     }
     return ptr->GetID();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

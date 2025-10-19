@@ -19,7 +19,7 @@
 #include "base/geometry/offset.h"
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ManagerInterface : public AceType {
     DECLARE_ACE_TYPE(ManagerInterface, AceType);
@@ -43,6 +43,6 @@ public:
     virtual void SetNeedToRequestKeyboard(bool val) {}
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_MANAGER_INTERFACE_H

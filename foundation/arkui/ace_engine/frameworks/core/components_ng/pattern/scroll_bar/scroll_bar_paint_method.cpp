@@ -21,7 +21,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/pipeline/base/constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void ScrollBarPaintMethod::UpdateOverlayModifier(PaintWrapper* paintWrapper)
 {
@@ -49,4 +49,4 @@ void ScrollBarPaintMethod::UpdateOverlayModifier(PaintWrapper* paintWrapper)
     scrollBarOverlayModifier->SetBarColor(scrollBar->GetForegroundColor());
     scrollBar->SetOpacityAnimationType(OpacityAnimationType::NONE);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

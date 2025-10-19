@@ -40,7 +40,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string NAVIGATION_TITLE = "NavdestinationTestNg";
 const std::string NAVIGATION_SUBTITLE = "NavdestinationSubtitle";
@@ -822,4 +822,4 @@ HWTEST_F(NavdestinationTestNg, TitleBarLayoutAlgorithmGetFullModeTitleOffsetYTes
     EXPECT_EQ(ui.titleBarLayoutAlgorithm->GetFullModeTitleOffsetY(titleHeight, subtitleHeight, titleBarGeometryNode),
         offsetY);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

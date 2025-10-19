@@ -20,7 +20,7 @@
 
 #include "property/rs_property_drawable.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSFrameGeometryDrawable : public RSPropertyDrawable {
 public:
     explicit RSFrameGeometryDrawable() = default;
@@ -54,5 +54,5 @@ public:
 private:
     Drawing::Brush brush_;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // RENDER_SERVICE_BASE_PROPERTY_RS_PROPERTY_DRAWABLE_FRAME_GEOMETRY_H

@@ -18,7 +18,7 @@
 #include "filter_para.h"
 #include "common/rs_vector2.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class WaterRipplePara : public FilterPara {
 public:
@@ -86,5 +86,5 @@ private:
     uint32_t rippleMode_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // UIEFFECT_FILTER_WATER_RIPPPLE_PARA_H

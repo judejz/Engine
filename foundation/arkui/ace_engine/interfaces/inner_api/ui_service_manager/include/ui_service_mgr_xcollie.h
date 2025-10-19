@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class UIServiceMgrXCollie {
 public:
@@ -33,6 +33,6 @@ private:
     bool isCanceled_;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_ACE_UI_SERVICE_MANAGER_XCOLLIE_H

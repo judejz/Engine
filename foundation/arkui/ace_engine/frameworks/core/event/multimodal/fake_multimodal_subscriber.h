@@ -18,7 +18,7 @@
 
 #include "core/event/multimodal/multimodal_subscriber.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class FakeMultimodalSubscriber : public MultimodalSubscriber {
     DECLARE_ACE_TYPE(FakeMultimodalSubscriber, MultimodalSubscriber)
@@ -38,6 +38,6 @@ public:
     void UnSubscribeAllEvents() override {}
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_MULTIMODAL_FAKE_MULTIMODAL_SUBSCRIBER_H

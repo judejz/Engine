@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/panel/sliding_panel_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void SlidingPanelNode::AddChildToGroup(const RefPtr<UINode>& child, int32_t slot)
 {
@@ -32,4 +32,4 @@ void SlidingPanelNode::AddChildToGroup(const RefPtr<UINode>& child, int32_t slot
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

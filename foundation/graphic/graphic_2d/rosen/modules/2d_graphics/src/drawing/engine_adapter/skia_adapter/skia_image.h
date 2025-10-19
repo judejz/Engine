@@ -33,7 +33,7 @@
 
 #include "impl_interface/image_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API SkiaImage : public ImageImpl {
@@ -122,5 +122,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

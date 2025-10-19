@@ -19,7 +19,7 @@
 #include "bridge/declarative_frontend/engine/functions/js_function.h"
 #include "bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSIndexer : public JSContainerBase {
 public:
     static void ParseIndexerSelectedObject(
@@ -58,5 +58,5 @@ public:
     static void SetWidth(const JSCallbackInfo& args);
     static void SetEnableHapticFeedback(const JSCallbackInfo& args);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_INDEXER_H

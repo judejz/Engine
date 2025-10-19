@@ -43,7 +43,7 @@ namespace {
     const std::string SH_NAMES[] = { "sh", "/bin/sh", "/system/bin/sh", "/xbin/sh", "/system/xbin/sh"};
 }
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 using namespace std::chrono;
@@ -527,4 +527,4 @@ std::wstring StringToWstring(const std::string& input)
     return converter.from_bytes(input);
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

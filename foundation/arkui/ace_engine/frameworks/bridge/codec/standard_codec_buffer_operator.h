@@ -24,7 +24,7 @@
 #include "frameworks/bridge/codec/byte_buffer_operator.h"
 #include "frameworks/bridge/codec/codec_data.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT StandardCodecBufferReader final {
 public:
@@ -59,6 +59,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(StandardCodecBufferWriter);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CODEC_STANDARD_CODEC_BUFFER_OPERATOR_H

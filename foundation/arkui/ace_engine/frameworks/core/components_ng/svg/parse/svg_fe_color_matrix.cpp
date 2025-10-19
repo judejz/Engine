@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 static constexpr float HUE_R = 0.213f;
 static constexpr float HUE_G = 0.715f;
@@ -158,4 +158,4 @@ bool SvgFeColorMatrix::ParseAndSetSpecializedAttr(const std::string& name, const
     return SvgFe::ParseAndSetSpecializedAttr(name, value);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

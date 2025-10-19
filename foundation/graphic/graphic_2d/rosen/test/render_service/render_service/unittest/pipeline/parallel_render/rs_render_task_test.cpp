@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderTaskTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -187,4 +187,4 @@ HWTEST_F(RSRenderTaskTest, RSCompositionTask, TestSize.Level1)
     ASSERT_EQ(compositionTask->GetIdx(), 20);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

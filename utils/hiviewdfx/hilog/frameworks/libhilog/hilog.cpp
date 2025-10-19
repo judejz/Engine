@@ -19,7 +19,7 @@
 #include <cstdarg>
 #include <cstdio>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 #define HILOG_VA_ARGS_PROCESS(ret, level) \
     do { \
@@ -64,4 +64,4 @@ int HiLog::Fatal(const HiLogLabel &label, const char *fmt, ...)
     return ret;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

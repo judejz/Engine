@@ -34,7 +34,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 
@@ -1150,4 +1150,4 @@ RSImage SkiaDecorationPainter::CreateBorderImageGradient(const NG::Gradient& gra
     return RSImage(&skImage);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

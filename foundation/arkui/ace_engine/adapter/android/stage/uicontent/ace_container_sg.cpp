@@ -58,7 +58,7 @@
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 #endif
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 const std::string ORI_MODE_KEY { "orientation" };
 const std::string ORI_MODE_PORTRAIT { "PORTRAIT" };
@@ -100,8 +100,8 @@ void ParseLocaleTag(const std::string& localeTag, std::string& language, std::st
 } // namespace
 
 AceContainerSG::AceContainerSG(int32_t instanceId, FrontendType type,
-    std::weak_ptr<OHOS::AbilityRuntime::Platform::Context> runtimeContext,
-    std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
+    std::weak_ptr<Keels::AbilityRuntime::Platform::Context> runtimeContext,
+    std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
     bool useCurrentEventRunner, bool isSubAceContainer)
     : messageBridge_(AceType::MakeRefPtr<PlatformBridge>()), type_(type), instanceId_(instanceId),
       runtimeContext_(std::move(runtimeContext)), abilityInfo_(std::move(abilityInfo)),
@@ -245,7 +245,7 @@ void AceContainerSG::InitializeCallback()
     auto weak = AceType::WeakClaim(AceType::RawPtr(pipelineContext_));
     auto instanceId = aceView_->GetInstanceId();
     auto&& touchEventCallback = [weak, instanceId](const TouchEvent& event, const std::function<void()>& markProcess,
-                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                    const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         auto context = weak.Upgrade();
         CHECK_NULL_VOID(context);
 
@@ -280,7 +280,7 @@ void AceContainerSG::InitializeCallback()
     aceView_->RegisterKeyEventCallback(keyEventCallback);
 
     auto&& mouseEventCallback = [weak, instanceId](const MouseEvent& event, const std::function<void()>& markProcess,
-                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                    const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         auto context = weak.Upgrade();
         CHECK_NULL_VOID(context);
 
@@ -544,7 +544,7 @@ bool AceContainerSG::Dump(const std::vector<std::string>& params, std::vector<st
 }
 
 void AceContainerSG::SetView(
-    AceView* view, double density, int32_t width, int32_t height, OHOS::Rosen::Window* rsWindow)
+    AceView* view, double density, int32_t width, int32_t height, Keels::Rosen::Window* rsWindow)
 {
     CHECK_NULL_VOID(view);
     auto container = AceType::DynamicCast<AceContainerSG>(AceEngine::Get().GetContainer(view->GetInstanceId()));
@@ -553,7 +553,7 @@ void AceContainerSG::SetView(
 #ifdef ENABLE_ROSEN_BACKEND
     auto* aceView = static_cast<AceViewSG*>(view);
     CHECK_NULL_VOID(aceView);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(OHOS::AppExecFwk::EventRunner::Current());
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(Keels::AppExecFwk::EventRunner::Current());
     rsWindow->CreateVSyncReceiver(eventHandler);
     auto window = std::make_unique<NG::RosenWindow>(rsWindow, container->GetTaskExecutor(), view->GetInstanceId());
     AceContainerSG::SetUIWindow(view->GetInstanceId(), rsWindow);
@@ -690,8 +690,8 @@ void AceContainerSG::UpdateConfiguration(const std::string& colorMode, const std
 
 void InitResourceAndThemeManager(const RefPtr<PipelineBase>& pipelineContext, const RefPtr<AssetManager>& assetManager,
     const ColorScheme& colorScheme, const ResourceInfo& resourceInfo, AceView* aceView,
-    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context>& context,
-    const std::shared_ptr<OHOS::AppExecFwk::AbilityInfo>& abilityInfo)
+    const std::shared_ptr<Keels::AbilityRuntime::Platform::Context>& context,
+    const std::shared_ptr<Keels::AppExecFwk::AbilityInfo>& abilityInfo)
 {
     auto resourceAdapter = ResourceAdapter::CreateV2();
     resourceAdapter->Init(resourceInfo);
@@ -728,7 +728,7 @@ void AceContainerSG::InitThemeManager()
     auto initThemeManagerTask = [pipelineContext = pipelineContext_, assetManager = assetManager_,
                                     colorScheme = colorScheme_, resourceInfo = resourceInfo_, aceView = aceView_,
                                     context = runtimeContext_.lock(), abilityInfo = abilityInfo_.lock()]() {
-        ACE_SCOPED_TRACE("OHOS::LoadThemes()");
+        ACE_SCOPED_TRACE("Keels::LoadThemes()");
         LOGI("UIContent load theme");
         if (SystemProperties::GetResourceDecoupling()) {
             InitResourceAndThemeManager(
@@ -1088,7 +1088,7 @@ bool AceContainerSG::MaybeRelease()
     }
 }
 
-void AceContainerSG::SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window> uiWindow)
+void AceContainerSG::SetUIWindow(int32_t instanceId, sptr<Keels::Rosen::Window> uiWindow)
 {
     CHECK_NULL_VOID(uiWindow);
     auto container = AceType::DynamicCast<AceContainerSG>(AceEngine::Get().GetContainer(instanceId));
@@ -1096,19 +1096,19 @@ void AceContainerSG::SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window> u
     container->SetUIWindowInner(uiWindow);
 }
 
-sptr<OHOS::Rosen::Window> AceContainerSG::GetUIWindow(int32_t instanceId)
+sptr<Keels::Rosen::Window> AceContainerSG::GetUIWindow(int32_t instanceId)
 {
     auto container = AceType::DynamicCast<AceContainerSG>(AceEngine::Get().GetContainer(instanceId));
     CHECK_NULL_RETURN(container, nullptr);
     return container->GetUIWindowInner();
 }
 
-void AceContainerSG::SetUIWindowInner(sptr<OHOS::Rosen::Window> uiWindow)
+void AceContainerSG::SetUIWindowInner(sptr<Keels::Rosen::Window> uiWindow)
 {
     uiWindow_ = uiWindow;
 }
 
-sptr<OHOS::Rosen::Window> AceContainerSG::GetUIWindowInner() const
+sptr<Keels::Rosen::Window> AceContainerSG::GetUIWindowInner() const
 {
     return uiWindow_;
 }
@@ -1124,4 +1124,4 @@ void AceContainerSG::InitializeSubContainer(int32_t parentContainerId)
     GetSettings().usePlatformAsUIThread = parentSettings.usePlatformAsUIThread;
     GetSettings().usingSharedRuntime = parentSettings.usingSharedRuntime;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

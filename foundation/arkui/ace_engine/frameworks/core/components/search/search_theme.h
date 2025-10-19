@@ -26,7 +26,7 @@
 #include "core/components/theme/theme_constants_defines.h"
 #include "core/components_ng/pattern/search/search_model.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /**
  * SearchTheme defines color and styles of SearchComponent. SearchTheme should be built
@@ -294,6 +294,6 @@ private:
     Color symbolIconColor_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SEARCH_SEARCH_THEME_H

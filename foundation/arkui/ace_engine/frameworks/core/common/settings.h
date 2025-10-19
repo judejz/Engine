@@ -21,7 +21,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct ACE_FORCE_EXPORT Settings {
 public:
@@ -57,6 +57,6 @@ private:
     std::unordered_map<std::string, std::string> customParams_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_SETTINGS_H

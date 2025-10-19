@@ -24,7 +24,7 @@
 #include <ostream>
 #include <unistd.h>
 
-namespace OHOS {
+namespace Keels {
 #endif
 
 #include "graphic_common_c.h"
@@ -120,7 +120,7 @@ inline bool operator!=(GSError a, GSError b)
 using WMError = GSError;
 using SurfaceError = GSError;
 using VsyncError = GSError;
-} // namespace OHOS
+} // namespace Keels
 #endif // __cplusplus
 
 #endif // INTERFACES_INNERKITS_COMMON_GRAPHIC_COMMON_H

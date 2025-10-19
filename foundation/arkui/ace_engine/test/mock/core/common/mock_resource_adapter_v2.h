@@ -18,7 +18,7 @@
 
 #include "core/components/theme/resource_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockResourceAdapterV2 : public ResourceAdapter {
     DECLARE_ACE_TYPE(MockResourceAdapterV2, ResourceAdapter);
 
@@ -56,6 +56,6 @@ public:
         return 0;
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif

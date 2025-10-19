@@ -33,7 +33,7 @@
 #include "rs_adapt.h"
 #endif // REPLAY_TOOL_CLIENT
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 // Time routines
 uint64_t Utils::Now()
@@ -567,4 +567,4 @@ void Utils::FileWrite(const void* data, size_t size, size_t count, FILE* file)
     FileWrite(file, data, size * count);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

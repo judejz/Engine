@@ -19,7 +19,7 @@
 #include "base/longframe/long_frame_report.h"
 #include "ffrt_inner.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class LongFrameReportImpl {
 public:
     LongFrameReportImpl() = default;
@@ -30,6 +30,6 @@ public:
 private:
     ffrt::task_handle ffrtTask;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_LONG_FRAME_REPORT_IMPL_H

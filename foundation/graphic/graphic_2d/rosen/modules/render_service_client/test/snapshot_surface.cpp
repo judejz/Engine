@@ -25,8 +25,8 @@
 #include "pipeline/rs_surface_capture_task.h"
 #include "transaction/rs_interfaces.h"
 
-using namespace OHOS::Rosen;
-using namespace OHOS::Media;
+using namespace Keels::Rosen;
+using namespace Keels::Media;
 using namespace std;
 
 class SurfaceCaptureFuture : public SurfaceCaptureCallback {

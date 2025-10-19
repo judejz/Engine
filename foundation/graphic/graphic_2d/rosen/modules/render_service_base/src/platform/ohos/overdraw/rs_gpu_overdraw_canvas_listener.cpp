@@ -22,7 +22,7 @@
 
 #include "platform/ohos/overdraw/rs_overdraw_controller.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSGPUOverdrawCanvasListener::RSGPUOverdrawCanvasListener(Drawing::Canvas& canvas) : RSCanvasListener(canvas)
 {
@@ -282,4 +282,4 @@ void RSGPUOverdrawCanvasListener::DetachBrush()
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

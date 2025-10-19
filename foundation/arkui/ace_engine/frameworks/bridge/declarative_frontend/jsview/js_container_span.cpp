@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/text/span_model.h"
 #include "core/components_ng/pattern/text/span_model_ng.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSContainerSpan::SetTextBackgroundStyle(const JSCallbackInfo& info)
 {
     auto textBackgroundStyle = JSContainerSpan::ParseTextBackgroundStyle(info);
@@ -75,4 +75,4 @@ void JSContainerSpan::Create(const JSCallbackInfo& info)
 {
     SpanModel::GetInstance()->CreateContainSpan();
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

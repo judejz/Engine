@@ -20,7 +20,7 @@
 #include "OMX_VideoExt.h"   // third_party/openmax/api/1.1.2/OMX_VideoExt.h
 #include "surface_buffer.h" // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_buffer.h
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 
 ImageDecoder::ImageDecoder() : ImageCodec(static_cast<OMX_VIDEO_CODINGTYPE>(CODEC_OMX_VIDEO_CodingHEVC), false) {}
@@ -399,4 +399,4 @@ void ImageDecoder::EraseBufferFromPool(OMX_DIRTYPE portIndex, size_t i)
     pool.erase(pool.begin() + i);
 }
 
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

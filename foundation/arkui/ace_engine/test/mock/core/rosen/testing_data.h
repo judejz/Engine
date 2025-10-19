@@ -18,7 +18,7 @@
 
 #include <cstddef>
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingData {
 public:
     TestingData() = default;
@@ -39,5 +39,5 @@ public:
         return nullptr;
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_DATA_H

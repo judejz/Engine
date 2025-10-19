@@ -28,7 +28,7 @@ SkScalar SkFont::getMetrics(SkFontMetrics* metrics) const
     return 1.0; // set getMetrics return value
 }
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TexgineFontTest : public testing::Test {};
@@ -76,4 +76,4 @@ HWTEST_F(TexgineFontTest, GetMetrics, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

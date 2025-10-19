@@ -22,7 +22,7 @@
 #include "get_object.h"
 #include "image/picture.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -58,12 +58,12 @@ bool PictureFuzzTest(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::PictureFuzzTest(data, size);
+    Keels::Rosen::Drawing::PictureFuzzTest(data, size);
     return 0;
 }

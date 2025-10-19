@@ -18,7 +18,7 @@
 
 #include "frameworks/core/components_ng/svg/parse/svg_graphic.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgPath : public SvgGraphic {
     DECLARE_ACE_TYPE(SvgPath, SvgGraphic);
@@ -39,6 +39,6 @@ private:
     std::string d_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_PATH_H

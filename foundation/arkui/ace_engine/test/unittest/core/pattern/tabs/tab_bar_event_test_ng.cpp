@@ -16,7 +16,7 @@
 #include "tabs_test_ng.h"
 #include "core/components_ng/pattern/dialog/dialog_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -868,4 +868,4 @@ HWTEST_F(TabBarEventTestNg, ScrollableEvent002, TestSize.Level1)
     EXPECT_EQ(tabBarPattern_->visibleItemPosition_.begin()->first, 0);
     EXPECT_EQ(tabBarPattern_->visibleItemPosition_.begin()->second.startPos, 0.0f);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

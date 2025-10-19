@@ -15,7 +15,7 @@
 
 #include "core/gestures/raw_recognizer.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void RawRecognizer::HandleRawEvent(const TouchEvent& point, uint32_t stage) {}
 
 bool RawRecognizer::DispatchEvent(const TouchEvent& point)
@@ -35,4 +35,4 @@ TouchEventInfo RawRecognizer::CreateTouchEventInfo(
     return info;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

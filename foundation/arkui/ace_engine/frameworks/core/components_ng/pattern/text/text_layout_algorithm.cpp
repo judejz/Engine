@@ -33,7 +33,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/text/text_emoji_processor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 TextLayoutAlgorithm::TextLayoutAlgorithm(
     std::list<RefPtr<SpanItem>> spans, RefPtr<ParagraphManager> pManager, bool isSpanStringMode, bool isMarquee)
@@ -674,4 +674,4 @@ size_t TextLayoutAlgorithm::GetLineCount() const
     }
     return count;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

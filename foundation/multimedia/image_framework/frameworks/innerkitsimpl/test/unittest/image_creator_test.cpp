@@ -23,8 +23,8 @@
 #include "image_creator_manager.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 class ImageCreatorTest : public testing::Test {
 public:
@@ -97,7 +97,7 @@ HWTEST_F(ImageCreatorTest, SaveSenderBufferAsImage001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageCreatorTest: SaveSenderBufferAsImage001 start";
     ImageCreator creat;
-    OHOS::sptr<OHOS::SurfaceBuffer> buffer = nullptr;
+    Keels::sptr<Keels::SurfaceBuffer> buffer = nullptr;
     InitializationOptions initializationOpts;
     int32_t savesend = creat.SaveSenderBufferAsImage(buffer, initializationOpts);
     ASSERT_EQ(savesend, 0);
@@ -113,7 +113,7 @@ HWTEST_F(ImageCreatorTest, SaveSenderBufferAsImage002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageCreatorTest: SaveSenderBufferAsImage002start";
     ImageCreator creat;
-    OHOS::sptr<OHOS::SurfaceBuffer> buffer;
+    Keels::sptr<Keels::SurfaceBuffer> buffer;
     InitializationOptions initializationOpts;
     int32_t savesend = creat.SaveSenderBufferAsImage(buffer, initializationOpts);
     ASSERT_EQ(savesend, 0);
@@ -192,7 +192,7 @@ HWTEST_F(ImageCreatorTest, DequeueImage001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageCreatorTest: DequeueImage001 start";
     std::shared_ptr<ImageCreator> creator = ImageCreator::CreateImageCreator(1, 1, 1, 1);
     ASSERT_NE(creator, nullptr);
-    OHOS::sptr<OHOS::SurfaceBuffer> buffer = creator->DequeueImage();
+    Keels::sptr<Keels::SurfaceBuffer> buffer = creator->DequeueImage();
     ASSERT_NE(buffer, nullptr);
     GTEST_LOG_(INFO) << "ImageCreatorTest: DequeueImage001 end";
 }
@@ -207,7 +207,7 @@ HWTEST_F(ImageCreatorTest, OnBufferRelease001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageCreatorTest: OnBufferRelease001 start";
     std::shared_ptr<ImageCreator> creator = ImageCreator::CreateImageCreator(1, 1, 1, 1);
     ASSERT_NE(creator, nullptr);
-    OHOS::sptr<OHOS::SurfaceBuffer> buffer = creator->DequeueImage();
+    Keels::sptr<Keels::SurfaceBuffer> buffer = creator->DequeueImage();
     ASSERT_NE(buffer, nullptr);
     (void)ImageCreator::OnBufferRelease(buffer);
     GTEST_LOG_(INFO) << "ImageCreatorTest: OnBufferRelease001 end";
@@ -223,7 +223,7 @@ HWTEST_F(ImageCreatorTest, QueueImage001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageCreatorTest: QueueImage001 start";
     std::shared_ptr<ImageCreator> creator = ImageCreator::CreateImageCreator(1, 1, 1, 1);
     ASSERT_NE(creator, nullptr);
-    OHOS::sptr<OHOS::SurfaceBuffer> buffer;
+    Keels::sptr<Keels::SurfaceBuffer> buffer;
     creator->QueueImage(buffer);
     GTEST_LOG_(INFO) << "ImageCreatorTest: QueueImage001 end";
 }
@@ -240,7 +240,7 @@ HWTEST_F(ImageCreatorTest, SaveSTP003, TestSize.Level3)
     uint32_t color[64] = {};
     uint32_t colorlength = 64;
     InitializationOptions opts;
-    opts.pixelFormat = OHOS::Media::PixelFormat::ARGB_8888;
+    opts.pixelFormat = Keels::Media::PixelFormat::ARGB_8888;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
     opts.size.height = 8;
     opts.size.width = 8;
@@ -307,4 +307,4 @@ HWTEST_F(ImageCreatorTest, QueueNativeImage001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageCreatorTest: QueueNativeImage001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

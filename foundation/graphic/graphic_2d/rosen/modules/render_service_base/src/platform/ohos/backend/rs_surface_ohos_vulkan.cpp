@@ -30,7 +30,7 @@
 #include "engine_adapter/skia_adapter/skia_surface.h"
 #include "rs_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSTimer {
@@ -151,7 +151,7 @@ int32_t RSSurfaceOhosVulkan::RequestNativeWindowBuffer(NativeWindowBuffer** nati
     NativeWindowHandleOpt(mNativeWindow, SET_UI_TIMESTAMP, duration);
 
     auto res = NativeWindowRequestBuffer(mNativeWindow, nativeWindowBuffer, &fenceFd);
-    if (res != OHOS::GSERROR_OK) {
+    if (res != Keels::GSERROR_OK) {
         ROSEN_LOGE("RSSurfaceOhosVulkan: OH_NativeWindow_NativeWindowRequestBuffer failed %{public}d", res);
         NativeWindowCancelBuffer(mNativeWindow, *nativeWindowBuffer);
     }
@@ -174,7 +174,7 @@ std::unique_ptr<RSSurfaceFrame> RSSurfaceOhosVulkan::RequestFrame(
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
     int fenceFd = -1;
     if (RequestNativeWindowBuffer(&nativeWindowBuffer, width, height, fenceFd, useAFBC, isProtected) !=
-        OHOS::GSERROR_OK) {
+        Keels::GSERROR_OK) {
         return nullptr;
     }
 
@@ -298,7 +298,7 @@ bool RSSurfaceOhosVulkan::FlushFrame(std::unique_ptr<RSSurfaceFrame>& frame, uin
     callbackInfo->mFenceFd = ::dup(fenceFd);
 
     auto ret = NativeWindowFlushBuffer(surface.window, surface.nativeWindowBuffer, fenceFd, {});
-    if (ret != OHOS::GSERROR_OK) {
+    if (ret != Keels::GSERROR_OK) {
         RsVulkanInterface::CallbackSemaphoreInfo::DestroyCallbackRefs(callbackInfo);
         callbackInfo = nullptr;
         ROSEN_LOGE("RSSurfaceOhosVulkan NativeWindowFlushBuffer failed");
@@ -355,4 +355,4 @@ void RSSurfaceOhosVulkan::ResetBufferAge()
     ROSEN_LOGD("RSSurfaceOhosVulkan: Reset Buffer Age!");
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

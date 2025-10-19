@@ -25,7 +25,7 @@
 #include "core/components_ng/property/property.h"
 #include "frameworks/core/components/common/layout/grid_container_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT GridContainerLayoutProperty : public LinearLayoutProperty {
@@ -93,5 +93,5 @@ private:
     OffsetF globalOffset_;
     ACE_DISALLOW_COPY_AND_MOVE(GridContainerLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

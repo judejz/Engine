@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/toggle/switch_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string SWITCH_TAG = "Switch";
 }
@@ -41,4 +41,4 @@ std::string SwitchAccessibilityProperty::GetHintText() const
 {
     return SWITCH_TAG;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

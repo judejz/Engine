@@ -21,7 +21,7 @@
 #include "hgm_command.h"
 #include "screen_manager/screen_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum HgmScreenType {
@@ -68,5 +68,5 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // HYPER_GRAPHIC_MANAGER_CORE_HGM_SCREEN_INFO_H

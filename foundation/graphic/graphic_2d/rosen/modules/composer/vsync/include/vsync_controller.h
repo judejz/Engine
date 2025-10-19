@@ -22,7 +22,7 @@
 #include "vsync_generator.h"
 #include "graphic_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class VSyncController : public VSyncGenerator::Callback {
 public:
@@ -59,6 +59,6 @@ private:
     bool enabled_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 /**
  * @brief an interface for time change listeners. Listeners need to register to TimeEventProxy to receive time change
  */
@@ -37,6 +37,6 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(TimeChangeListener);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_TIME_CHANGE_LISTENER_H

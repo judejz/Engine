@@ -21,7 +21,7 @@
 #include "core/common/container.h"
 #include "core/components/dialog/dialog_properties.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ActionSheetModel {
 public:
     static ActionSheetModel* GetInstance();
@@ -39,5 +39,5 @@ private:
     static std::unique_ptr<ActionSheetModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_ACTION_SHEET_ACTION_SHEET_MODEL_H

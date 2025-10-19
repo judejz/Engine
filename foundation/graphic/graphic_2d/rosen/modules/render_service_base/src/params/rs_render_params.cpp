@@ -21,7 +21,7 @@
 #include "property/rs_properties.h"
 #include "property/rs_properties_painter.h"
 #include "screen_manager/rs_screen_info.h"
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace {
 thread_local Drawing::Matrix parentSurfaceMatrix_;
 }
@@ -522,4 +522,4 @@ DrawableV2::RSRenderNodeDrawableAdapter::WeakPtr RSRenderParams::GetMirrorSource
     static DrawableV2::RSRenderNodeDrawableAdapter::WeakPtr defaultPtr;
     return defaultPtr;
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

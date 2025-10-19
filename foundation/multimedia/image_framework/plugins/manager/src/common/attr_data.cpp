@@ -40,7 +40,7 @@
 #undef LOG_TAG
 #define LOG_TAG "AttrData"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 using std::set;
 using std::string;
@@ -708,4 +708,4 @@ bool AttrData::InRange(const uint32_t (&uint32Rang)[RANGE_ARRAY_SIZE]) const
     }
 }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

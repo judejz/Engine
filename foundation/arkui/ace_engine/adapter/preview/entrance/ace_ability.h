@@ -35,13 +35,13 @@
 #include "frameworks/base/utils/macros.h"
 #include "frameworks/core/common/window_animation_config.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class Window;
 class IAvoidAreaChangedListener;
 class IIgnoreViewSafeAreaListener;
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 struct ConfigChanges {
     bool watchLocale = false;
@@ -59,9 +59,9 @@ struct SystemParams {
     std::string language = "zh";
     std::string region = "CN";
     std::string script = "";
-    OHOS::Ace::DeviceType deviceType { DeviceType::PHONE };
-    OHOS::Ace::ColorMode colorMode { ColorMode::LIGHT };
-    OHOS::Ace::DeviceOrientation orientation { DeviceOrientation::PORTRAIT };
+    Keels::Ace::DeviceType deviceType { DeviceType::PHONE };
+    Keels::Ace::ColorMode colorMode { ColorMode::LIGHT };
+    Keels::Ace::DeviceOrientation orientation { DeviceOrientation::PORTRAIT };
 };
 
 class ACE_FORCE_EXPORT AceAbility {
@@ -89,8 +89,8 @@ public:
     std::string GetJSONTree();
     std::string GetDefaultJSONTree();
     bool OperateComponent(const std::string& attrsJson);
-    void SetWindow(sptr<OHOS::Rosen::Window> rsWindow);
-    sptr<OHOS::Rosen::Window> GetWindow();
+    void SetWindow(sptr<Keels::Rosen::Window> rsWindow);
+    sptr<Keels::Rosen::Window> GetWindow();
 
     std::string GetBundleName()
     {
@@ -108,9 +108,9 @@ private:
 
     AceRunArgs runArgs_;
     ConfigChanges configChanges_;
-    sptr<OHOS::Rosen::Window> rsWindow_;
-    sptr<OHOS::Rosen::IAvoidAreaChangedListener> avoidAreaChangedListener_;
-    sptr<OHOS::Rosen::IIgnoreViewSafeAreaListener> ignoreViewSafeAreaListener_;
+    sptr<Keels::Rosen::Window> rsWindow_;
+    sptr<Keels::Rosen::IAvoidAreaChangedListener> avoidAreaChangedListener_;
+    sptr<Keels::Rosen::IIgnoreViewSafeAreaListener> ignoreViewSafeAreaListener_;
 
     std::string bundleName_;
     std::string moduleName_;
@@ -121,6 +121,6 @@ private:
     bool useNewPipeline_ = true;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_ACE_ABILITY_H

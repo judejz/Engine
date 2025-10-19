@@ -21,7 +21,7 @@
 
 #include "nlohmann/json.hpp"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 struct WantParamsJson {
     std::string key;
@@ -39,5 +39,5 @@ void from_json(const nlohmann::json& jsonObject, JsonWant& jsonWant);
 void to_json(nlohmann::json& jsonObject, const WantParamsJson& wantParams);
 void from_json(const nlohmann::json& jsonObject, WantParamsJson& wantParams);
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_BASE_WANT_H

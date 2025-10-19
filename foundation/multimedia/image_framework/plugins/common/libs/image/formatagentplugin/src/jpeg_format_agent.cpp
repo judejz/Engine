@@ -26,7 +26,7 @@
 #undef LOG_TAG
 #define LOG_TAG "JpegFormatAgent"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 
@@ -62,4 +62,4 @@ bool JpegFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
     return true;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

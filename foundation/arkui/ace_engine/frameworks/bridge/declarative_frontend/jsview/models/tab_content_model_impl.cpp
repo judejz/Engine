@@ -26,7 +26,7 @@
 #include "core/components/tab_bar/tab_theme.h"
 #include "core/components_v2/tabs/tabs_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr char DEFAULT_TAB_BAR_NAME[] = "TabBar";
@@ -199,4 +199,4 @@ RefPtr<Component> TabContentModelImpl::ProcessTabBarTextIconPair(RefPtr<V2::TabC
     return nullptr;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

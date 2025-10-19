@@ -28,7 +28,7 @@
 #include "sync_fence.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using OnDeleteBufferFunc = std::function<void(int32_t)>;
 class RSB_EXPORT RSSurfaceHandler {
@@ -300,5 +300,5 @@ private:
     std::shared_ptr<SurfaceBufferEntry> holdBuffer_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_SURFACE_HANDLER_H

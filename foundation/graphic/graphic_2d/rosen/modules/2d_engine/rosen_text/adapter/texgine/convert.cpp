@@ -15,13 +15,13 @@
 
 #include "convert.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTextEngine {
-std::shared_ptr<OHOS::Rosen::AdapterTextEngine::FontCollection> Convert(
-    const std::shared_ptr<OHOS::Rosen::FontCollection>& fontCollection)
+std::shared_ptr<Keels::Rosen::AdapterTextEngine::FontCollection> Convert(
+    const std::shared_ptr<Keels::Rosen::FontCollection>& fontCollection)
 {
-    return std::static_pointer_cast<OHOS::Rosen::AdapterTextEngine::FontCollection>(fontCollection);
+    return std::static_pointer_cast<Keels::Rosen::AdapterTextEngine::FontCollection>(fontCollection);
 }
 
 TextEngine::TypographyStyle Convert(const TypographyStyle& style)
@@ -387,4 +387,4 @@ TextEngine::RectStyle Convert(const RectStyle& rectStyle)
 }
 } // namespace AdapterTextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

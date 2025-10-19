@@ -23,7 +23,7 @@
 #undef MMI_LOG_TAG
 #define MMI_LOG_TAG "InputEvent"
 
-namespace OHOS {
+namespace Keels {
 namespace MMI {
 namespace {
 int64_t g_nextEventId = 1;
@@ -327,4 +327,4 @@ bool InputEvent::ReadFromParcel(Parcel& in)
     return true;
 }
 } // namespace MMI
-} // namespace OHOS
+} // namespace Keels

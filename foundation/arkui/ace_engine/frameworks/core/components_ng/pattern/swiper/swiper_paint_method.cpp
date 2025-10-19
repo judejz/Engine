@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/swiper/swiper_paint_property.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 CanvasDrawFunction SwiperPaintMethod::GetOverlayDrawFunction(PaintWrapper* paintWrapper)
 {
@@ -135,4 +135,4 @@ void SwiperPaintMethod::ClipPadding(PaintWrapper* paintWrapper, RSCanvas& canvas
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

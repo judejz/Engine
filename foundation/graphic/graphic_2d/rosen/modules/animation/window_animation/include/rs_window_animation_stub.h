@@ -23,7 +23,7 @@
 
 #include "rs_iwindow_animation_controller.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSWindowAnimationStub;
 class RSWindowAnimationStub : public IRemoteStub<RSIWindowAnimationController> {
@@ -55,6 +55,6 @@ private:
     DISALLOW_COPY_AND_MOVE(RSWindowAnimationStub);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // WINDOW_ANIMATION_RS_WINDOW_ANIMATION_STUB_H

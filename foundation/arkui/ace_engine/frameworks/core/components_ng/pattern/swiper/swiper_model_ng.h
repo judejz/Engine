@@ -26,8 +26,8 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/swiper/swiper_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT SwiperModelNG : public OHOS::Ace::SwiperModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT SwiperModelNG : public Keels::Ace::SwiperModel {
 public:
     RefPtr<SwiperController> Create() override;
     void SetDirection(Axis axis) override;
@@ -139,6 +139,6 @@ public:
     static bool GetIndicatorInteractive(FrameNode* frameNode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SWIPER_SWIPER_MODEL_NG_H

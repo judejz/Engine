@@ -16,7 +16,7 @@
 #ifndef UTILS_BASE_NOCOPYABLE_H
 #define UTILS_BASE_NOCOPYABLE_H
 
-namespace OHOS {
+namespace Keels {
 
 /**
  * @brief Disables the copy and move construct/assignment method.

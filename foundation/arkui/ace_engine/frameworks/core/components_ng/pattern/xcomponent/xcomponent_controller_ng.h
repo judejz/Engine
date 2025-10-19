@@ -19,10 +19,10 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/pattern/xcomponent/inner_xcomponent_controller.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class XComponentPattern;
 
-class XComponentControllerNG : public OHOS::Ace::InnerXComponentController {
+class XComponentControllerNG : public Keels::Ace::InnerXComponentController {
 public:
     XComponentControllerNG() = default;
     ~XComponentControllerNG() override = default;
@@ -67,5 +67,5 @@ public:
 private:
     WeakPtr<XComponentPattern> pattern_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_XCOMPONENT_XCOMPONENT_CONTROLLER_NG_H

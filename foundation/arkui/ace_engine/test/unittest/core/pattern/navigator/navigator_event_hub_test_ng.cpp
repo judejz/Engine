@@ -36,7 +36,7 @@ public:
     void TearDown() {}
 };
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const int32_t NAVIGATOR_TYPE_OUTSIDE_DEFINE = 1001;
 } // namespace
@@ -230,4 +230,4 @@ HWTEST_F(NavigatorEventHubTestNg, NavigatePage007, TestSize.Level1)
     EXPECT_TRUE(Recorder::EventRecorder::Get().IsComponentRecordEnable());
     EXPECT_NE(navigatorEventHub.GetFrameNode(), nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

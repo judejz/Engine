@@ -23,7 +23,7 @@
 #include "texgine/utils/trace.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define DYNAMIC_FONT_WEIGHT 6
@@ -143,4 +143,4 @@ bool Typeface::DetectionFakeBold() const
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

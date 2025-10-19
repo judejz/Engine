@@ -26,7 +26,7 @@
 #include "bundle_info.h"
 #include "inner_bundle_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class BundleContainer {
 public:
@@ -49,5 +49,5 @@ private:
     std::shared_ptr<InnerBundleInfo> bundleInfo_ = nullptr;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_SERVICES_BUNDLEMGR_INCLUDE_BUNDLE_CONTAINER_H

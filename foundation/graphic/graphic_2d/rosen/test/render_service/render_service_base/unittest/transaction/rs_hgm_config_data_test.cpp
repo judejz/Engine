@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSHgmConfigDataTest : public testing::Test {
@@ -98,4 +98,4 @@ HWTEST_F(RSHgmConfigDataTest, MarshallingTest, TestSize.Level1)
     ASSERT_TRUE(marshalling);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

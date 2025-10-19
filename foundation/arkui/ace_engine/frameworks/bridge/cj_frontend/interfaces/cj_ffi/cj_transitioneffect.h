@@ -24,7 +24,7 @@
 #include "core/components_ng/property/transition_property.h"
 #include "cj_animate_param_ffi.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 struct CTranslateOptions {
     double x;
@@ -59,8 +59,8 @@ struct CRotateOptions {
     float perspective;
 };
 
-class ACE_EXPORT NativeTransitionEffect : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeTransitionEffect, OHOS::FFI::FFIData)
+class ACE_EXPORT NativeTransitionEffect : public Keels::FFI::FFIData {
+    DECL_TYPE(NativeTransitionEffect, Keels::FFI::FFIData)
 
 public:
     explicit NativeTransitionEffect(RefPtr<NG::ChainedTransitionEffect> effect);
@@ -126,12 +126,12 @@ public:
         return AceType::MakeRefPtr<NG::ChainedSlideSwitchEffect>();
     }
 
-    void Combine(sptr<OHOS::Ace::Framework::NativeTransitionEffect> tagEffect);
+    void Combine(sptr<Keels::Ace::Framework::NativeTransitionEffect> tagEffect);
 
     void Animation(const std::shared_ptr<AnimationOption> option);
 
     RefPtr<NG::ChainedTransitionEffect> effect;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_TRANSITIONEFFECT_H

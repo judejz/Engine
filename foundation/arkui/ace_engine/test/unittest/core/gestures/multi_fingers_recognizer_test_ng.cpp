@@ -21,7 +21,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MultiFingersRecognizerTestNg : public testing::Test {
 public:
     static void SetUpTestSuite();
@@ -246,4 +246,4 @@ HWTEST_F(MultiFingersRecognizerTestNg, Test007, TestSize.Level1)
     fingersRecognizer->MultiFingersRecognizer::CleanRecognizerState();
     SUCCEED();
 }
-}; // namespace OHOS::Ace::NG
+}; // namespace Keels::Ace::NG

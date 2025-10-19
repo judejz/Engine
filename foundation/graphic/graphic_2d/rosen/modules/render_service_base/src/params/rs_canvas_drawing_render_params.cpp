@@ -15,7 +15,7 @@
 
 #include "params/rs_canvas_drawing_render_params.h"
 #include "platform/common/rs_log.h"
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 RSCanvasDrawingRenderParams::RSCanvasDrawingRenderParams(NodeId id) : RSRenderParams(id) {}
 
 void RSCanvasDrawingRenderParams::OnSync(const std::unique_ptr<RSRenderParams>& target)
@@ -28,4 +28,4 @@ void RSCanvasDrawingRenderParams::OnSync(const std::unique_ptr<RSRenderParams>& 
     targetCanvasDrawingParam->isNeedProcess_.store(isNeedProcess_);
     RSRenderParams::OnSync(target);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

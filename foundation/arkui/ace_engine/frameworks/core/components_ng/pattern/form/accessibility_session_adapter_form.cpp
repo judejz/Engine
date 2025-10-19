@@ -21,7 +21,7 @@
 #include "core/components/form/resource/form_manager_delegate.h"
 #include "core/event/ace_events.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool AccessibilitySessionAdapterForm::IgnoreHostNode() const
 {
     return true;
@@ -40,4 +40,4 @@ void AccessibilitySessionAdapterForm::TransferHoverEvent(
     formManagerDelegate->OnAccessibilityTransferHoverEvent(
         point.GetX(), point.GetY(), static_cast<int32_t>(source), static_cast<int32_t>(eventType), timeMs);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,7 +20,7 @@
 
 #include "base/system_bar/system_bar_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockSystemBarStyle : public SystemBarStyle {
     DECLARE_ACE_TYPE(MockSystemBarStyle, SystemBarStyle);
 
@@ -28,5 +28,5 @@ public:
     MockSystemBarStyle() = default;
     ~MockSystemBarStyle() override = default;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_TEST_MOCK_MOCK_SYSTEM_BAR_STYLE_H

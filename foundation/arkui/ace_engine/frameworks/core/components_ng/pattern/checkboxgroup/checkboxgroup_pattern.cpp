@@ -26,7 +26,7 @@
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Color ITEM_FILL_COLOR = Color::TRANSPARENT;
 }
@@ -705,4 +705,4 @@ void CheckBoxGroupPattern::SetCheckBoxStyle(const RefPtr<CheckBoxPaintProperty>&
         checkboxNode->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

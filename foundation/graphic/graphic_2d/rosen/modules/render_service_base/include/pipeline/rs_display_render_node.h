@@ -39,7 +39,7 @@
 #include "platform/drawing/rs_surface.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceRenderNode;
 class RSB_EXPORT RSDisplayRenderNode : public RSRenderNode {
@@ -501,6 +501,6 @@ private:
     int64_t lastRefreshTime_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_DISPLAY_RENDER_NODE_H

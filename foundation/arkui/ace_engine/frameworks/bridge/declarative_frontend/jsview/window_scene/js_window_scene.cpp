@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/window_scene/scene/window_scene_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSWindowScene::JSBind(BindingTarget globalObj)
 {
     JSClass<JSWindowScene>::Declare("WindowScene");
@@ -44,4 +44,4 @@ void JSWindowScene::Create(const JSCallbackInfo& info)
     auto persistentId = static_cast<int32_t>(info[0]->ToNumber<double>());
     NG::WindowSceneModel::Create(persistentId);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

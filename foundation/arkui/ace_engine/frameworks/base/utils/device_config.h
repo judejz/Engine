@@ -21,7 +21,7 @@
 
 #include "base/utils/device_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class DeviceOrientation : int32_t {
     PORTRAIT,
@@ -50,6 +50,6 @@ struct DeviceResourceInfo {
     int32_t themeId { -1 };
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_DEVICE_CONFIG_H

@@ -16,8 +16,8 @@
 #include "egl_manager.h"
 #include "builder.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 
 int main()
 {

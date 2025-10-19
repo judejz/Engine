@@ -21,7 +21,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT BorderImageEdge final {
 public:
     BorderImageEdge() = default;
@@ -98,5 +98,5 @@ private:
     Dimension borderImageWidth_;
     BorderImageRepeat repeat_ { BorderImageRepeat::STRETCH };
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_BORDER_IMAGE_EDGE_H

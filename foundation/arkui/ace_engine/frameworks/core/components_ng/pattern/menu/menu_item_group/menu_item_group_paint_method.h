@@ -28,7 +28,7 @@
 #include "core/components_ng/render/paint_wrapper.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct GroupDividerInfo {
     float strokeWidth = 0.0f;
     float startMargin = 0.0f;
@@ -52,5 +52,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(MenuItemGroupPaintMethod);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_ITEM_GROUP_MENU_ITEM_GROUP_PAINT_METHOD_H

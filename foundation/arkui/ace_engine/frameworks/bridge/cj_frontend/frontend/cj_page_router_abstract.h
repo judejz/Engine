@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "bridge/common/manifest/manifest_parser.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class CJFrontendAbstract;
 
@@ -180,6 +180,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(CJPageRouterAbstract);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_PAGE_ROUTER_ABSTRACT_H

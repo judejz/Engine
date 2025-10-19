@@ -40,7 +40,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class NavrouterModelTestNg : public testing::Test {
 public:
@@ -1757,4 +1757,4 @@ HWTEST_F(NavrouterModelTestNg, AccessibilityTest001, TestSize.Level1)
     auto text2 = AccessibilityProperty2->GetAccessibilityText();
     EXPECT_EQ(text2, "NavdestinationMenu");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

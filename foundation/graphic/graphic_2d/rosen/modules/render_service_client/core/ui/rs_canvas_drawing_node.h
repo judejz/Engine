@@ -22,7 +22,7 @@
 
 class SkCanvas;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSNodeMap;
 
@@ -54,6 +54,6 @@ protected:
     void CreateTextureExportRenderNodeInRT() override;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_CANVAS_DRAWING_NODE_H

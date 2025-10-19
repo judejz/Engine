@@ -27,7 +27,7 @@
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 RefPtr<EventManager> GetCurrentEventManager()
 {
@@ -529,4 +529,4 @@ bool NGGestureRecognizer::AboutToMinusCurrentFingers(int32_t touchId)
         node ? node->GetTag().c_str() : "null", node ? std::to_string(node->GetId()).c_str() : "invalid");
     return false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

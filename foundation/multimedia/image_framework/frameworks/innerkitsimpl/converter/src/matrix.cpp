@@ -23,7 +23,7 @@
 #undef LOG_TAG
 #define LOG_TAG "Matrix"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 Matrix& Matrix::Reset()
@@ -244,4 +244,4 @@ void Matrix::Print()
         fMat_[IMAGE_TRANSY], fMat_[IMAGE_PERSP0], fMat_[IMAGE_PERSP1], fMat_[IMAGE_PERSP2]);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

@@ -28,7 +28,7 @@
 #include "core/components/common/properties/alignment.h"
 #include "core/components_ng/pattern/folder_stack/folder_stack_event_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT FolderStackModel {
 public:
     static FolderStackModel* GetInstance();
@@ -45,5 +45,5 @@ private:
     static std::unique_ptr<FolderStackModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_FOLDER_STACK_FOLDER_STACK_MODEL_H

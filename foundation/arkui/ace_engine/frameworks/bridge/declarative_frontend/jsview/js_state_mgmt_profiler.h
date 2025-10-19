@@ -22,7 +22,7 @@
 #include "base/memory/referenced.h"
 #include "frameworks/bridge/declarative_frontend/engine/bindings.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSStateMgmtProfiler : public AceType {
     DECLARE_ACE_TYPE(JSStateMgmtProfiler, AceType);
 
@@ -105,5 +105,5 @@ private:
     std::stack<std::shared_ptr<ProfileBlock>> currentBlocks_;
     std::string profilerPackage_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_STATE_MGMT_PROFILER_H

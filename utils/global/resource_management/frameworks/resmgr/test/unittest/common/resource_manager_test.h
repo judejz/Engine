@@ -16,7 +16,7 @@
 #ifndef RESOURCE_MANAGER_RESOURCE_MANANGER_TEST_H
 #define RESOURCE_MANAGER_RESOURCE_MANANGER_TEST_H
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 int ResourceManagerAddResourceTest001(void);
@@ -117,5 +117,5 @@ int ResourceManagerGetRawFileList002(void);
 int CreateResourceManagerTest001(void);
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

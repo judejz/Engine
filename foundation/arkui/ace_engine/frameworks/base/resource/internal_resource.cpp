@@ -37,7 +37,7 @@ extern uint8_t _binary_indexletter_bar_json_end[];
 extern uint8_t _binary_entry_json_start[];
 extern uint8_t _binary_entry_json_end[];
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 struct ResourceData final {
@@ -75,4 +75,4 @@ const uint8_t* InternalResource::GetResource(const ResourceId id, size_t& size) 
     return nullptr;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -22,7 +22,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using SelectedChangeEvent = std::function<void(const std::string&)>;
 using LayoutChangeEvent = std::function<void()>;
 
@@ -89,6 +89,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(CalendarPickerEventHub);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CALENDAR_PICKER_CALENDAR_PICKER_EVENT_HUB_H

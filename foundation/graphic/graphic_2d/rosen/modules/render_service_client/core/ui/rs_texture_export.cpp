@@ -19,7 +19,7 @@
 #include "ui/rs_root_node.h"
 #include "ui/rs_surface_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSTextureExport::RSTextureExport(std::shared_ptr<RSNode> rootNode, SurfaceId surfaceId)
@@ -81,4 +81,4 @@ void RSTextureExport::StopTextureExport()
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

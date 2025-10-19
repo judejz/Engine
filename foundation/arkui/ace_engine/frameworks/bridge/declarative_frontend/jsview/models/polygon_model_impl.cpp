@@ -19,12 +19,12 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/shape/shape_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void PolygonModelImpl::Create(bool isPolygon)
 {
     RefPtr<Component> polygonComponent =
-        AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(isPolygon ? ShapeType::POLYGON : ShapeType::POLYLINE);
+        AceType::MakeRefPtr<Keels::Ace::ShapeComponent>(isPolygon ? ShapeType::POLYGON : ShapeType::POLYLINE);
     ViewStackProcessor::GetInstance()->ClaimElementId(polygonComponent);
     ViewStackProcessor::GetInstance()->Push(polygonComponent);
 }
@@ -39,4 +39,4 @@ void PolygonModelImpl::SetPoints(const ShapePoints& points)
     polygon->SetPoints(points);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

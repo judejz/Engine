@@ -19,7 +19,7 @@
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 napi_value Create(napi_env env, napi_callback_info info);
 napi_value SideLength(napi_env env, napi_callback_info info);
 napi_value CircleRadius(napi_env env, napi_callback_info info);
@@ -34,5 +34,5 @@ napi_value Reset(napi_env env, napi_callback_info info);
 napi_value PatternLockControllerConstructor(napi_env env, napi_callback_info info);
 static napi_value Init(napi_env env, napi_value exports);
 static napi_value InitController(napi_env env, napi_value exports);
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_PATTERNLOCK_NAPI_H

@@ -27,7 +27,7 @@
 #include "base/utils/system_properties.h"
 #include "core/components/theme/theme_attributes.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 constexpr char DELIMITER[] = "/";
@@ -202,7 +202,7 @@ ColorMode ResourceAdapterImpl::GetResourceColorMode() const
     CHECK_NULL_RETURN(resourceManager_, ColorMode::LIGHT);
     std::unique_ptr<Global::Resource::ResConfig> resConfig(Global::Resource::CreateResConfig());
     resourceManager_->GetResConfig(*resConfig);
-    return resConfig->GetColorMode() == OHOS::Global::Resource::ColorMode::DARK ? ColorMode::DARK : ColorMode::LIGHT;
+    return resConfig->GetColorMode() == Keels::Global::Resource::ColorMode::DARK ? ColorMode::DARK : ColorMode::LIGHT;
 }
 
 RefPtr<ThemeStyle> ResourceAdapterImpl::GetTheme(int32_t themeId)
@@ -630,7 +630,7 @@ void ResourceAdapterImpl::UpdateResourceManager(const std::string& bundleName, c
 bool ResourceAdapterImpl::GetRawFileDescription(
     const std::string& rawfileName, RawfileDescription& rawfileDescription) const
 {
-    OHOS::Global::Resource::ResourceManager::RawFileDescriptor descriptor;
+    Keels::Global::Resource::ResourceManager::RawFileDescriptor descriptor;
     std::shared_lock<std::shared_mutex> lock(resourceMutex_);
     CHECK_NULL_RETURN(resourceManager_, false);
     auto state = resourceManager_->GetRawFileDescriptorFromHap(rawfileName, descriptor);
@@ -688,4 +688,4 @@ void ResourceAdapterImpl::AddResourceManagerByModuleName(const std::string modul
     packagePathStr_ = resourcePathStr_ + DELIMITER + moduleName;
     rawFilePaths_[moduleName] = packagePathStr_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

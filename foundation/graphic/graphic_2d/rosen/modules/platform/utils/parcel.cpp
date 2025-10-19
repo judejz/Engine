@@ -18,7 +18,7 @@
 #include "securec.h"
 #include "utils_log.h"
 
-namespace OHOS {
+namespace Keels {
 
 Parcelable::Parcelable() : Parcelable(false) {}
 
@@ -665,4 +665,4 @@ bool Parcel::ReadString16Vector(std::vector<std::u16string>* val)
 {
     return {};
 }
-} // namespace OHOS
+} // namespace Keels

@@ -19,7 +19,7 @@
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "core/components_ng/render/adapter/matrix2d.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 constexpr int SET_TRANSFORM_PARAMETER_SIZE = 1;
 void JSCanvasPattern::Constructor(const JSCallbackInfo& info)
 {
@@ -68,4 +68,4 @@ void JSCanvasPattern::JSSetTransform(const JSCallbackInfo& info)
         canvasRenderer->SetTransform(GetId(), param);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

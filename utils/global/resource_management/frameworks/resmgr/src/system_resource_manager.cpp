@@ -18,7 +18,7 @@
 #include "hilog_wrapper.h"
 #include "utils/utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 const std::string SystemResourceManager::SYSTEM_RESOURCE_PATH = "/data/storage/el1/bundle/ohos.global.systemres" \
@@ -135,4 +135,4 @@ bool SystemResourceManager::LoadSystemResource(ResourceManagerImpl *impl, bool i
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

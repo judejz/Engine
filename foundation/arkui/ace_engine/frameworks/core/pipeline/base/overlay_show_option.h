@@ -18,7 +18,7 @@
 
 #include "base/geometry/offset.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Operations trigger update overlay position.
 enum class UpdateOverlayType {
@@ -40,6 +40,6 @@ struct OverlayShowOption {
     OverlayShowOption() = default;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_OVERLAY_SHOW_OPTION_H

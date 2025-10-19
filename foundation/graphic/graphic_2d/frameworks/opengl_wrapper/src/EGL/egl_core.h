@@ -15,7 +15,7 @@
 #ifndef FRAMEWORKS_OPENGL_WRAPPER_EGL_CORE_H
 #define FRAMEWORKS_OPENGL_WRAPPER_EGL_CORE_H
 
-namespace OHOS {
+namespace Keels {
 bool EglCoreInit();
-};     // namespace OHOS
+};     // namespace Keels
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_CORE_H

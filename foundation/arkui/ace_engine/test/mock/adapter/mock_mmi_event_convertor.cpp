@@ -15,7 +15,7 @@
 
 #include "adapter/ohos/entrance/mmi_event_convertor.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 void CalculatePointerEvent(const NG::OffsetF& offsetF, const std::shared_ptr<MMI::PointerEvent>& point,
     const NG::VectorF& scale, int32_t udegree)
 {}
@@ -23,4 +23,4 @@ void CalculateWindowCoordinate(const NG::OffsetF& offsetF, const std::shared_ptr
     const NG::VectorF& scale, const int32_t udegree)
 {}
 void UpdatePointerAction(std::shared_ptr<MMI::PointerEvent>& pointerEvent, const PointerAction action) {}
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

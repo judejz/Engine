@@ -20,7 +20,7 @@
 #include <stdio.h>
 #include <string.h>
 
-class AceWebResourceObjectWrapper final : public OHOS::Ace::WebResourceRequestObject {
+class AceWebResourceObjectWrapper final : public Keels::Ace::WebResourceRequestObject {
 public:
     std::map<std::string, std::string> GetRequestHeader(void* object);
     std::string GetRequestUrl(void* object);
@@ -67,7 +67,7 @@ bool AceWebResourceObjectWrapper::IsRedirect(void* object)
     return false;
 }
 
-class AceWebResourceErrorObject final : public OHOS::Ace::WebResourceErrorObject {
+class AceWebResourceErrorObject final : public Keels::Ace::WebResourceErrorObject {
 public:
     std::string GetErrorInfo(void* object);
     int GetErrorCode(void* object);
@@ -85,7 +85,7 @@ int AceWebResourceErrorObject::GetErrorCode(void* object)
     return acePtr ? acePtr->GetErrorCode() : 0;
 }
 
-class AceWebScrollObjectWrapper final : public OHOS::Ace::WebScrollObject {
+class AceWebScrollObjectWrapper final : public Keels::Ace::WebScrollObject {
 public:
     float GetX(void* object);
     float GetY(void* object);
@@ -103,7 +103,7 @@ float AceWebScrollObjectWrapper::GetY(void* object)
     return acePtr ? acePtr->GetY() : 0.f;
 }
 
-class AceWebScaleChangeObjectWrapper final : public OHOS::Ace::WebScaleChangeObject {
+class AceWebScaleChangeObjectWrapper final : public Keels::Ace::WebScaleChangeObject {
 public:
     float GetNewScale(void* object);
     float GetOldScale(void* object);
@@ -121,7 +121,7 @@ float AceWebScaleChangeObjectWrapper::GetOldScale(void* object)
     return acePtr ? acePtr->GetOldScale() : 0.f;
 }
 
-class AceWebConsoleMessageObjectWrapper final : public OHOS::Ace::WebConsoleMessageObject {
+class AceWebConsoleMessageObjectWrapper final : public Keels::Ace::WebConsoleMessageObject {
 public:
     std::string GetMessage(void* object);
     int GetMessageLevel(void* object);
@@ -151,7 +151,7 @@ std::string AceWebConsoleMessageObjectWrapper::GetSourceId(void* object)
     return "SourceId";
 }
 
-class AceWebResourceResponseObjectWrapper final : public OHOS::Ace::WebResourceResponseObject {
+class AceWebResourceResponseObjectWrapper final : public Keels::Ace::WebResourceResponseObject {
 public:
     std::map<std::string, std::string> GetResponseHeader(void* object);
     std::string GetMimeType(void* object);
@@ -194,7 +194,7 @@ int AceWebResourceResponseObjectWrapper::GetStatusCode(void* object)
     return acePtr ? acePtr->GetStatusCode() : 0;
 }
 
-class AceWebDialogObjectWrapper final : public OHOS::Ace::WebCommonDialogObject {
+class AceWebDialogObjectWrapper final : public Keels::Ace::WebCommonDialogObject {
 public:
     std::string GetUrl(void* object);
     std::string GetMessage(void* object);
@@ -252,7 +252,7 @@ void AceWebDialogObjectWrapper::Cancel(void* object, int index)
     }
 }
 
-class AceWebPermissionRequestObjectWrapper final : public OHOS::Ace::WebPermissionRequestObject {
+class AceWebPermissionRequestObjectWrapper final : public Keels::Ace::WebPermissionRequestObject {
 public:
     std::string GetOrigin(void* object);
     int GetResourcesId(void* object);
@@ -292,7 +292,7 @@ void AceWebPermissionRequestObjectWrapper::Deny(void* object, int index)
     }
 }
 
-class AceWebHttpAuthRequestObjectWrapper final : public OHOS::Ace::WebHttpAuthRequestObject {
+class AceWebHttpAuthRequestObjectWrapper final : public Keels::Ace::WebHttpAuthRequestObject {
 public:
     std::string GetHost(void* object);
     std::string GetRealm(void* object);
@@ -345,7 +345,7 @@ void AceWebHttpAuthRequestObjectWrapper::Cancel(void* object, int index)
     }
 }
 
-class AceWebDownloadResponseObjectWrapper final : public OHOS::Ace::WebDownloadResponseObject {
+class AceWebDownloadResponseObjectWrapper final : public Keels::Ace::WebDownloadResponseObject {
 public:
     std::string GetUrl(void* object);
     std::string GetMimetype(void* object);
@@ -385,24 +385,24 @@ std::string AceWebDownloadResponseObjectWrapper::GetUserAgent(void* object)
 
 void InjectAceWebResourceObject()
 {
-    auto aceWebResourceObjectWrapper = OHOS::Ace::Referenced::MakeRefPtr<AceWebResourceObjectWrapper>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetResourceRequestObject(aceWebResourceObjectWrapper);
-    auto aceWebResourceErrorObject = OHOS::Ace::Referenced::MakeRefPtr<AceWebResourceErrorObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetResourceErrorObject(aceWebResourceErrorObject);
-    auto aceWebOnScrollObject = OHOS::Ace::Referenced::MakeRefPtr<AceWebScrollObjectWrapper>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetScrollObject(aceWebOnScrollObject);
-    auto aceWebOnScaleChangeObject = OHOS::Ace::Referenced::MakeRefPtr<AceWebScaleChangeObjectWrapper>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetScaleChangeObject(aceWebOnScaleChangeObject);
-    auto aceWebOnConsoleObject = OHOS::Ace::Referenced::MakeRefPtr<AceWebConsoleMessageObjectWrapper>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetConsoleMessageObject(aceWebOnConsoleObject);
-    auto aceWebResourceResponseObject = OHOS::Ace::Referenced::MakeRefPtr<AceWebResourceResponseObjectWrapper>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetResourceResponseObject(aceWebResourceResponseObject);
-    auto aceCommonDialogObject = OHOS::Ace::Referenced::MakeRefPtr<AceWebDialogObjectWrapper>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetCommonDialogObject(aceCommonDialogObject);
-    auto acePermissionRequestObject = OHOS::Ace::Referenced::MakeRefPtr<AceWebPermissionRequestObjectWrapper>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetPermissionRequestObject(acePermissionRequestObject);
-    auto aceWebHttpAuthRequestObject = OHOS::Ace::Referenced::MakeRefPtr<AceWebHttpAuthRequestObjectWrapper>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetHttpAuthRequestObject(aceWebHttpAuthRequestObject);
-    auto aceWebDownloadResponseObject = OHOS::Ace::Referenced::MakeRefPtr<AceWebDownloadResponseObjectWrapper>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetDownloadResponseObject(aceWebDownloadResponseObject);
+    auto aceWebResourceObjectWrapper = Keels::Ace::Referenced::MakeRefPtr<AceWebResourceObjectWrapper>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetResourceRequestObject(aceWebResourceObjectWrapper);
+    auto aceWebResourceErrorObject = Keels::Ace::Referenced::MakeRefPtr<AceWebResourceErrorObject>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetResourceErrorObject(aceWebResourceErrorObject);
+    auto aceWebOnScrollObject = Keels::Ace::Referenced::MakeRefPtr<AceWebScrollObjectWrapper>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetScrollObject(aceWebOnScrollObject);
+    auto aceWebOnScaleChangeObject = Keels::Ace::Referenced::MakeRefPtr<AceWebScaleChangeObjectWrapper>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetScaleChangeObject(aceWebOnScaleChangeObject);
+    auto aceWebOnConsoleObject = Keels::Ace::Referenced::MakeRefPtr<AceWebConsoleMessageObjectWrapper>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetConsoleMessageObject(aceWebOnConsoleObject);
+    auto aceWebResourceResponseObject = Keels::Ace::Referenced::MakeRefPtr<AceWebResourceResponseObjectWrapper>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetResourceResponseObject(aceWebResourceResponseObject);
+    auto aceCommonDialogObject = Keels::Ace::Referenced::MakeRefPtr<AceWebDialogObjectWrapper>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetCommonDialogObject(aceCommonDialogObject);
+    auto acePermissionRequestObject = Keels::Ace::Referenced::MakeRefPtr<AceWebPermissionRequestObjectWrapper>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetPermissionRequestObject(acePermissionRequestObject);
+    auto aceWebHttpAuthRequestObject = Keels::Ace::Referenced::MakeRefPtr<AceWebHttpAuthRequestObjectWrapper>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetHttpAuthRequestObject(aceWebHttpAuthRequestObject);
+    auto aceWebDownloadResponseObject = Keels::Ace::Referenced::MakeRefPtr<AceWebDownloadResponseObjectWrapper>();
+    Keels::Ace::WebObjectEventManager::GetInstance().SetDownloadResponseObject(aceWebDownloadResponseObject);
 }

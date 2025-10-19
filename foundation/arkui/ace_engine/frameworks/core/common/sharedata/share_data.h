@@ -21,7 +21,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT ShareData {
 public:
@@ -39,5 +39,5 @@ private:
     static std::mutex shareDataMapMutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FRAMEWORKS_CORE_COMMON_SHARE_DATA_SHARE_DATA_H

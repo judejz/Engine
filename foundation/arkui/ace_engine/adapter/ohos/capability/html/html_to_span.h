@@ -42,7 +42,7 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/pattern/text/text_styles.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class SpanStringBase;
 
@@ -181,6 +181,6 @@ private:
     static constexpr double PT_TO_PX = 1.3;
     static constexpr double ROUND_TO_INT = 0.5;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_SPAN_HTML_TO_SPAN_H

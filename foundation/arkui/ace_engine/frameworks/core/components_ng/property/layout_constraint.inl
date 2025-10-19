@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 template<typename T>
 void LayoutConstraintT<T>::ApplyAspectRatio(
     float ratio, const std::optional<CalcSize>& calcSize, bool greaterThanApiTen)
@@ -209,4 +209,4 @@ SizeF LayoutConstraintT<T>::Constrain(const SizeF& size) const
     constrainSize.SetHeight(std::clamp(size.Height(), minSize.Height(), maxSize.Height()));
     return constrainSize;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

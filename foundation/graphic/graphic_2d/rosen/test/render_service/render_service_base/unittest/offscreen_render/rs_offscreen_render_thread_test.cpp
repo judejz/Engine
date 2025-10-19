@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSOffscreenRenderThreadTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -107,4 +107,4 @@ HWTEST_F(RSOffscreenRenderThreadTest, GetRenderContextTest001, TestSize.Level1)
     thread->renderContext_->drGPUContext_ = drGPUContext;
     thread->CleanGrResource();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

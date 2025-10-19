@@ -19,7 +19,7 @@
 #include "base/error/error_code.h"
 #include "core/components_ng/pattern/dialog/custom_dialog_controller_model_ng.h"
 
-namespace OHOS::Ace::NG::CustomDialog {
+namespace Keels::Ace::NG::CustomDialog {
 namespace {
 constexpr int32_t DEFAULT_DIALOG_ALIGNMENT = -1;
 constexpr uint32_t DEFAULT_MASK_COLOR = 0x33000000;
@@ -334,4 +334,4 @@ ArkUI_Int32 RegisterOnWillDialogDismissWithUserData(
     return ERROR_CODE_NO_ERROR;
 }
 
-} // namespace OHOS::Ace::NG::CustomDialog
+} // namespace Keels::Ace::NG::CustomDialog

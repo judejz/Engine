@@ -20,7 +20,7 @@
 #include <cstdint>
 #include <map>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // NOTE:
 // 1. Following LUTs must be updated according when this enum is updated :
@@ -194,6 +194,6 @@ enum class RSPropertyUnit : int16_t {
 const std::string RS_MODIFIER_TYPE_TO_STRING(const RSModifierType type);
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_MODIFIER_TYPE_H

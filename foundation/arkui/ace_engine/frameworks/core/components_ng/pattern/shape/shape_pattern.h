@@ -30,7 +30,7 @@
 #include "core/components_ng/pattern/shape/shape_paint_property.h"
 #include "core/components_ng/pattern/shape/shape_view_box.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ShapePattern : public Pattern {
     DECLARE_ACE_TYPE(ShapePattern, Pattern);
 
@@ -129,6 +129,6 @@ private:
     }
     ACE_DISALLOW_COPY_AND_MOVE(ShapePattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_PATTERN_H

@@ -22,7 +22,7 @@
 #include "frameworks/core/components_ng/pattern/calendar_picker/calendar_picker_model_ng.h"
 #include "frameworks/core/components_ng/pattern/picker/picker_type_define.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int NUM_0 = 0;
 constexpr int NUM_1 = 1;
@@ -139,8 +139,8 @@ void SetEdgeAlign(ArkUINodeHandle node, const ArkUI_Float32* values, const int* 
         return;
     }
 
-    Dimension dx = Dimension(values[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_0]));
-    Dimension dy = Dimension(values[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_1]));
+    Dimension dx = Dimension(values[NUM_0], static_cast<Keels::Ace::DimensionUnit>(units[NUM_0]));
+    Dimension dy = Dimension(values[NUM_1], static_cast<Keels::Ace::DimensionUnit>(units[NUM_1]));
     NG::CalendarEdgeAlign align = static_cast<NG::CalendarEdgeAlign>(alignType);
     DimensionOffset offset = DimensionOffset(dx, dy);
     CalendarPickerModelNG::SetEdgeAlign(frameNode, align, offset);
@@ -317,4 +317,4 @@ void SetCalendarPickerOnChange(ArkUINodeHandle node, void* extraParam)
     CalendarPickerModelNG::SetOnChangeWithNode(frameNode, std::move(onEvent));
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -25,7 +25,7 @@
 #include "core/components_ng/base/view_partial_update_model.h"
 #include "ffi_remote_data.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class NativeView;
 
@@ -216,5 +216,5 @@ private:
     std::list<UpdateTask> pendingUpdateTasks_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_NATIVE_VIEW_H

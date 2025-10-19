@@ -29,7 +29,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "form_skeleton_params.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MMI {
 class PointerEvent;
 } // namespace MMI
@@ -247,6 +247,6 @@ private:
 };
 } // namespace NG
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FORM_FORM_PATTERN_H

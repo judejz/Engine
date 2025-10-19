@@ -23,7 +23,7 @@
 #include "core/components/common/properties/text_style.h"
 #include "core/components/text_clock/text_clock_controller.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT TextClockModel {
 public:
     static TextClockModel* GetInstance();
@@ -47,6 +47,6 @@ private:
     static std::unique_ptr<TextClockModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_CLOCK_MODEL_H

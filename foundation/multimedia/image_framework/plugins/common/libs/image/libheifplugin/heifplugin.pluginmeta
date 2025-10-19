@@ -5,7 +5,7 @@
   "libraryPath":"libheifplugin.z.so",
   "classes": [
     {
-      "className":"OHOS::ImagePlugin::HeifDecoder",
+      "className":"Keels::ImagePlugin::HeifDecoder",
       "services": [
         {
           "interfaceID":2,

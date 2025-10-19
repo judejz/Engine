@@ -21,10 +21,10 @@
 #include "image_receiver_manager.h"
 #include "image_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
-class ImageReceiverImpl : public OHOS::FFI::FFIData {
-    DECL_TYPE(ImageReceiverImpl, OHOS::FFI::FFIData)
+class ImageReceiverImpl : public Keels::FFI::FFIData {
+    DECL_TYPE(ImageReceiverImpl, Keels::FFI::FFIData)
 public:
     explicit ImageReceiverImpl(std::shared_ptr<ImageReceiver> imageReceiver);
     static int64_t CreateImageReceiver(int32_t width, int32_t height, int32_t format, int32_t capacity);
@@ -41,6 +41,6 @@ private:
 };
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif

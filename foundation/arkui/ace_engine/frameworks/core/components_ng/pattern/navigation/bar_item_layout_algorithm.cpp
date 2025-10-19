@@ -28,7 +28,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void BarItemLayoutAlgorithm::MeasureIcon(LayoutWrapper* layoutWrapper, const RefPtr<BarItemNode>& hostNode,
     const RefPtr<LayoutProperty>& barItemLayoutProperty)
@@ -190,4 +190,4 @@ void BarItemLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     LayoutText(layoutWrapper, hostNode, barItemLayoutProperty, iconOffsetY);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

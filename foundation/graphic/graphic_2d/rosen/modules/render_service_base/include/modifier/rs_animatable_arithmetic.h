@@ -25,7 +25,7 @@
 #include "common/rs_vector4.h"
 #include "render/rs_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 template<typename T>
 class RSB_EXPORT RSArithmetic {
@@ -82,6 +82,6 @@ public:
     }
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_ANIMATABLE_ARITHMETIC_H

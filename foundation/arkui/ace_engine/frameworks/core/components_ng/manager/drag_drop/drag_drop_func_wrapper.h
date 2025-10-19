@@ -23,12 +23,12 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/gestures/gesture_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /* DragDropFuncWrapper as a utility class, all function calls must use containerId. */
 class FrameNode;
 class ACE_FORCE_EXPORT DragDropFuncWrapper {
 public:
-    static int32_t StartDragAction(std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> dragAction);
+    static int32_t StartDragAction(std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction> dragAction);
     static void SetDraggingPointerAndPressedState(int32_t currentPointerId, int32_t containerId);
     static void DecideWhetherToStopDragging(const PointerEvent& pointerEvent, const std::string& extraParams,
         int32_t currentPointerId, int32_t containerId);
@@ -48,6 +48,6 @@ public:
     [[maybe_unused]] static double GetScaleWidth(int32_t containerId);
     static void SetExtraInfo(int32_t containerId, std::string extraInfo);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_DRAG_DROP_DRAG_DROP_FUNC_WRAPPER_H

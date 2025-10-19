@@ -42,7 +42,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::string TEST_TAG = "test";
@@ -238,7 +238,7 @@ HWTEST_F(NavigationBranchTestNg, NavigationTestNg001, TestSize.Level1)
     navigationModel.SetNavigationStack();
     navigationModel.SetTitle("NavigationTestNg", false);
     int32_t nodeId = TEST_DATA;
-    auto patternCreator = AceType::MakeRefPtr<OHOS::Ace::NG::NavigationPattern>();
+    auto patternCreator = AceType::MakeRefPtr<Keels::Ace::NG::NavigationPattern>();
     NavigationGroupNode navigationGroupNode(TEST_TAG, nodeId, patternCreator);
     auto navigationStack = AceType::MakeRefPtr<NavigationStack>();
     navigationGroupNode.GetPattern<NavigationPattern>()->SetNavigationStack(std::move(navigationStack));
@@ -258,16 +258,16 @@ HWTEST_F(NavigationBranchTestNg, NavigationTestNg002, TestSize.Level1)
     navigationModel.SetNavigationStack();
     navigationModel.SetTitle("NavigationTestNg", false);
     int32_t nodeId = TEST_DATA;
-    auto patternCreator = AceType::MakeRefPtr<OHOS::Ace::NG::NavigationPattern>();
+    auto patternCreator = AceType::MakeRefPtr<Keels::Ace::NG::NavigationPattern>();
     NavigationGroupNode navigationGroupNode(TEST_TAG, nodeId, patternCreator);
     auto navigationStack = AceType::MakeRefPtr<NavigationStack>();
     navigationGroupNode.GetPattern<NavigationPattern>()->SetNavigationStack(std::move(navigationStack));
     std::unique_ptr<JsonValue> json = JsonUtil::Create(true);
     json->isRoot_ = true;
     ASSERT_NE(json, nullptr);
-    RefPtr<NavBarNode> navBarNode = AceType::MakeRefPtr<OHOS::Ace::NG::NavBarNode>(TEST_TAG, nodeId, patternCreator);
+    RefPtr<NavBarNode> navBarNode = AceType::MakeRefPtr<Keels::Ace::NG::NavBarNode>(TEST_TAG, nodeId, patternCreator);
     navigationGroupNode.SetNavBarNode(navBarNode);
-    auto narbar = AceType::DynamicCast<OHOS::Ace::NG::NavBarNode>(navigationGroupNode.GetNavBarNode());
+    auto narbar = AceType::DynamicCast<Keels::Ace::NG::NavBarNode>(navigationGroupNode.GetNavBarNode());
     ASSERT_NE(narbar, nullptr);
 }
 
@@ -283,7 +283,7 @@ HWTEST_F(NavigationBranchTestNg, NavigationTestNg003, TestSize.Level1)
     navigationModel.SetNavigationStack();
     navigationModel.SetTitle("NavigationTestNg", false);
     int32_t nodeId = TEST_DATA;
-    auto patternCreator = AceType::MakeRefPtr<OHOS::Ace::NG::NavigationPattern>();
+    auto patternCreator = AceType::MakeRefPtr<Keels::Ace::NG::NavigationPattern>();
     NavigationGroupNode navigationGroupNode(TEST_TAG, nodeId, patternCreator);
     RefPtr<FrameNode> frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
     RefPtr<NavigationPattern> pattern = frameNode->GetPattern<NavigationPattern>();
@@ -291,14 +291,14 @@ HWTEST_F(NavigationBranchTestNg, NavigationTestNg003, TestSize.Level1)
     ASSERT_NE(AceType::DynamicCast<NavigationPattern>(navigationGroupNode.GetPattern()), nullptr);
     auto navigationStack = AceType::MakeRefPtr<NavigationStack>();
     navigationGroupNode.GetPattern<NavigationPattern>()->SetNavigationStack(std::move(navigationStack));
-    RefPtr<NavBarNode> navBarNode = AceType::MakeRefPtr<OHOS::Ace::NG::NavBarNode>(TEST_TAG, nodeId, patternCreator);
+    RefPtr<NavBarNode> navBarNode = AceType::MakeRefPtr<Keels::Ace::NG::NavBarNode>(TEST_TAG, nodeId, patternCreator);
     navigationGroupNode.SetNavBarNode(navBarNode);
-    auto navBar = AceType::DynamicCast<OHOS::Ace::NG::NavBarNode>(navigationGroupNode.GetNavBarNode());
+    auto navBar = AceType::DynamicCast<Keels::Ace::NG::NavBarNode>(navigationGroupNode.GetNavBarNode());
     navBar->SetNavBarContentNode(navBarNode);
     auto contentNode = navBar->GetNavBarContentNode();
     ASSERT_NE(navBar, nullptr);
     auto child = NavBarNode::GetOrCreateNavBarNode(
-        V2::NAVBAR_ETS_TAG, TEST_DATA, []() { return AceType::MakeRefPtr<OHOS::Ace::NG::NavBarPattern>(); });
+        V2::NAVBAR_ETS_TAG, TEST_DATA, []() { return AceType::MakeRefPtr<Keels::Ace::NG::NavBarPattern>(); });
     ASSERT_NE(child, nullptr);
     navigationGroupNode.AddChildToGroup(child);
 }
@@ -1781,4 +1781,4 @@ HWTEST_F(NavigationBranchTestNg, NavigationPatternTest050, TestSize.Level1)
     int32_t indexs = 0;
     EXPECT_EQ(NavigationTitleUtil::CreatePopupDialogNode(frameNode, toolBarItems, indexs), nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

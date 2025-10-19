@@ -23,7 +23,7 @@
 #include "text/typeface.h"
 #include "utils/memory_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaTypeface : public TypefaceImpl {
@@ -73,5 +73,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

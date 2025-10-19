@@ -23,7 +23,7 @@
 #include "save_button/save_button_common.h"
 #include "security_component_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string SecurityComponentAccessibilityProperty::GetText() const
 {
     std::string value = "";
@@ -63,4 +63,4 @@ std::string SecurityComponentAccessibilityProperty::GetText() const
     }
     return value;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -15,7 +15,7 @@
 
 #include "movingphoto_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<MovingPhotoNode> MovingPhotoNode::GetOrCreateMovingPhotoNode(
     const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
 {
@@ -37,4 +37,4 @@ RefPtr<MovingPhotoNode> MovingPhotoNode::GetOrCreateMovingPhotoNode(
     ElementRegister::GetInstance()->AddUINode(movingPhotoNode);
     return movingPhotoNode;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

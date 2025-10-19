@@ -27,7 +27,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 static constexpr int FLAG_OF_CONS = 1;
 static constexpr int FLAG_OF_DEST = 2;
@@ -1147,4 +1147,4 @@ HWTEST_F(UtilsRefbaseTest, testRefbaseDebug004, TestSize.Level1)
     EXPECT_EQ(testObject3->GetWptrRefCount(), 2);
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

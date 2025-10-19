@@ -21,7 +21,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/models/blank_model_impl.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<BlankModel> BlankModel::instance_ = nullptr;
 std::mutex BlankModel::mutex_;
 
@@ -43,9 +43,9 @@ BlankModel* BlankModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSBlank::Create(const JSCallbackInfo& info)
 {
     CalcDimension blankMin(0.0, DimensionUnit::VP);
@@ -103,4 +103,4 @@ void JSBlank::JSBind(BindingTarget globalObj)
 
     JSClass<JSBlank>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -15,7 +15,7 @@
 
 #include "core/common/ai/image_analyzer_adapter_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void ImageAnalyzerAdapterImpl::SetImageAnalyzerConfig(void* config, bool isOptions) {};
 void* ImageAnalyzerAdapterImpl::GetImageAnalyzerConfig()
 {
@@ -35,4 +35,4 @@ ImageAnalyzerAdapter* CreateImageAnalyzerAdapter()
 {
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

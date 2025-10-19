@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSCanvasDrawingNodeCommandTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -50,4 +50,4 @@ HWTEST_F(RSCanvasDrawingNodeCommandTest, CreateTest, TestSize.Level1)
     RSCanvasDrawingNodeCommandHelper::ResetSurface(context, 0, width, height);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

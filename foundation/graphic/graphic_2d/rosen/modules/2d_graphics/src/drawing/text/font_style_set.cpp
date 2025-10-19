@@ -18,7 +18,7 @@
 #include "impl_interface/font_style_set_impl.h"
 #include "static_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 FontStyleSet::FontStyleSet(std::shared_ptr<FontStyleSetImpl> fontStyleSetImpl) noexcept
@@ -58,4 +58,4 @@ int FontStyleSet::Count()
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

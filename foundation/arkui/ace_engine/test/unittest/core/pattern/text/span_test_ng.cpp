@@ -42,7 +42,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::string CREATE_VALUE = "Hello World";
@@ -1201,4 +1201,4 @@ HWTEST_F(SpanTestNg, SpanNodeDumpInfo001, TestSize.Level1)
     EXPECT_EQ(symbolNode->GetTag(), V2::SYMBOL_SPAN_ETS_TAG);
     EXPECT_NE(DumpLog::GetInstance().description_.size(), 1);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

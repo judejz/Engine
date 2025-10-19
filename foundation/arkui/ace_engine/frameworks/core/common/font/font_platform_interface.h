@@ -19,7 +19,7 @@
 #include "base/memory/referenced.h"
 #include "core/common/font/font_platform.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class FontPlatformInterface {
 public:
@@ -28,5 +28,5 @@ public:
     virtual RefPtr<FontPlatform> GetFontPlatform() const = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_FONT_FONT_PLATFORM_INTERFACE_H

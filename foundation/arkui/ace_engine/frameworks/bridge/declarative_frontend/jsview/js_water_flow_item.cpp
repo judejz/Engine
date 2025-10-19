@@ -18,7 +18,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/models/water_flow_item_model_impl.h"
 #include "frameworks/core/components_ng/pattern/waterflow/water_flow_item_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<WaterFlowItemModel> WaterFlowItemModel::instance_ = nullptr;
 std::mutex WaterFlowItemModel::mutex_;
 
@@ -40,9 +40,9 @@ WaterFlowItemModel* WaterFlowItemModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSWaterFlowItem::Create()
 {
     WaterFlowItemModel::GetInstance()->Create();
@@ -67,4 +67,4 @@ void JSWaterFlowItem::JSBind(BindingTarget globalObj)
 
     JSClass<JSWaterFlowItem>::InheritAndBind<JSContainerBase>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

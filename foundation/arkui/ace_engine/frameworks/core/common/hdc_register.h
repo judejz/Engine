@@ -22,7 +22,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 // Callback in core/common/register/define.h
 // do not include define.h to avoid libuv
 using Callback = std::function<void(int fd, std::string str)>;
@@ -44,6 +44,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(HdcRegister);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_HDC_REGISTER_H

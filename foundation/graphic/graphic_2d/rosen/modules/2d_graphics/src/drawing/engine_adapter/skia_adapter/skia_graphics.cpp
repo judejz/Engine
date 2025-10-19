@@ -15,7 +15,7 @@
 
 #include "skia_graphics.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 size_t SkiaGraphics::GetFontCacheUsed()
@@ -49,4 +49,4 @@ void SkiaGraphics::PurgeResourceCache()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

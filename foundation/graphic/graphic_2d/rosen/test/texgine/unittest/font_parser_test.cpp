@@ -28,7 +28,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 static const std::string FILE_NAME = "/system/fonts/visibility_list.json";
@@ -264,4 +264,4 @@ HWTEST_F(FontParserTest, RangesTest1, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -23,11 +23,11 @@
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::MMI {
+namespace Keels::MMI {
 class PointerEvent;
-} // namespace OHOS::MMI
+} // namespace Keels::MMI
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class MouseInfo;
 constexpr int32_t MOUSE_PRESS_LEFT = 1;
@@ -562,5 +562,5 @@ private:
 using MouseTestResult = std::list<RefPtr<MouseEventTarget>>;
 using HoverTestResult = std::list<RefPtr<HoverEventTarget>>;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_MOUSE_EVENT_H

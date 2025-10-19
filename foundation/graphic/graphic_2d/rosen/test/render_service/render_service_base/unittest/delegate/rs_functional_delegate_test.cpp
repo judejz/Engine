@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSFunctionalDelegateTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -62,4 +62,4 @@ HWTEST_F(RSFunctionalDelegateTest, Repaint002, TestSize.Level1)
     rsfunctionaldelegate_->SetRepaintCallback(nullptr);
     rsfunctionaldelegate_->Repaint();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

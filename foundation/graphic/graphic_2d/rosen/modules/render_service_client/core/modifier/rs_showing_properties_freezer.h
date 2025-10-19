@@ -19,7 +19,7 @@
 #include "common/rs_common_def.h"
 #include "property/rs_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSNode;
 
@@ -81,6 +81,6 @@ private:
     std::optional<T> GetPropertyImpl() const;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_MODIFIER_RS_SHOWING_PROPERTIES_FREEZER_H

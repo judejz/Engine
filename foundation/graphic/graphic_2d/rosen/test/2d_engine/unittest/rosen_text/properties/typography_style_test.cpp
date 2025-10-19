@@ -29,12 +29,12 @@
 #ifndef USE_GRAPHIC_TEXT_GINE
 using namespace rosen;
 #else
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 #endif
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 class OH_Drawing_TypographyStyleTest : public testing::Test {};
 
 /*
@@ -98,4 +98,4 @@ HWTEST_F(OH_Drawing_TypographyStyleTest, OH_Drawing_TypographyStyleTest002, Test
 #endif
     EXPECT_EQ(textAlign, TextAlign::CENTER);
 }
-} // namespace OHOS
+} // namespace Keels

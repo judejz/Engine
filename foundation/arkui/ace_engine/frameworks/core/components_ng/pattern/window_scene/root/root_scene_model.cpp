@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/window_scene/root/root_scene_node.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void RootSceneModel::Create()
 {
     auto stack = ViewStackProcessor::GetInstance();
@@ -28,4 +28,4 @@ void RootSceneModel::Create()
     auto rootSceneNode = RootSceneNode::GetOrCreateRootSceneNode(nodeId);
     stack->Push(rootSceneNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

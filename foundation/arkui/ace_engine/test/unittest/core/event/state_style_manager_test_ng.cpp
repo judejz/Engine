@@ -34,7 +34,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class StateStyleManagerTestNg : public testing::Test {
 public:
     static void SetUpTestSuite();
@@ -592,4 +592,4 @@ HWTEST_F(StateStyleManagerTestNg, StateStyleTest017, TestSize.Level1)
     stateStyleMgr->FireStateFunc(hasScrollingParent);
     EXPECT_EQ(true, hasScrollingParent);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

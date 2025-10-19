@@ -39,7 +39,7 @@
 #include "platform/ohos/backend/native_buffer_utils.h"
 #include "platform/ohos/backend/rs_vulkan_context.h"
 #endif
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 RSImageBase::~RSImageBase()
 {
     if (pixelMap_) {
@@ -456,4 +456,4 @@ void RSImageBase::BindPixelMapToDrawingImage(Drawing::Canvas& canvas)
     }
 }
 #endif
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

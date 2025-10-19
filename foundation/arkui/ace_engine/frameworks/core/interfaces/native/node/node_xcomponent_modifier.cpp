@@ -22,7 +22,7 @@
 #include "frameworks/bridge/common/utils/utils.h"
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const uint32_t ERROR_UINT_CODE = -1;
 std::string g_strValue;
@@ -224,4 +224,4 @@ const CJUIXComponentModifier* GetCJUIXComponentModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

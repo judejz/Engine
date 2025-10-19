@@ -24,7 +24,7 @@
 #include "core/components_ng/render/paint_property.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct DataPanelShadow {
     bool isShadowVisible = true;
     double radius = 5.0;
@@ -230,6 +230,6 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(DataPanelPaintProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DATA_PANEL_DATA_PANEL_PAINT_PROPERTY_H

@@ -21,7 +21,7 @@
 
 #include "core/interfaces/native/node/extension_companion_node.h"
 
-namespace OHOS::Ace::NG::ViewModel {
+namespace Keels::Ace::NG::ViewModel {
 
 void* CreateNode(ArkUINodeType tag, ArkUI_Int32 nodeId);
 
@@ -62,5 +62,5 @@ void SetAttachNodePtr(ArkUINodeHandle nodePtr, void* attachNode);
 void* GetAttachNodePtr(ArkUINodeHandle nodePtr);
 
 ArkUI_Bool IsBuilderNode(void* nodePtr);
-} // namespace OHOS::Ace::NG::ViewModel
+} // namespace Keels::Ace::NG::ViewModel
 #endif

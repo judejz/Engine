@@ -23,7 +23,7 @@ limitations under the License.
 #include "hilog_common.h"
 #include "hilog_input_socket_client.h"
 
-namespace OHOS {
+namespace Keels {
     static const char FUZZ_TEST[] = "fuzz test";
     static const uint32_t FUZZ_DOMAIN = 0xD002D01;
     bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
@@ -58,6 +58,6 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
         return 0;
     }
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

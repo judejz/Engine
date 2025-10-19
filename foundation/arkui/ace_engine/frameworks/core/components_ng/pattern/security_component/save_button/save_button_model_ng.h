@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/security_component/security_component_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT SaveButtonModelNG : public SecurityComponentModelNG {
 public:
     static SaveButtonModelNG* GetInstance();
@@ -30,5 +30,5 @@ private:
     static std::unique_ptr<SaveButtonModelNG> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SAVE_BUTTON_SAVE_BUTTON_MODEL_NG_H

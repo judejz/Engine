@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const int32_t VALID_ROW0 = 0;
 const int32_t VALID_COL0 = 0;
@@ -165,4 +165,4 @@ HWTEST_F(AnimatableMatrix4Test, AnimatableMatrix4Test006, TestSize.Level1)
     animatableMatrix4Obj2.SetContextAndCallback(nullptr, [&flagEventCbk]() { flagEventCbk = true; });
     animatableMatrix4Obj2 = animatableMatrix4Obj1;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

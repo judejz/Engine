@@ -26,7 +26,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/custom/custom_measure_layout_param.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using RenderFunction = std::function<RefPtr<UINode>()>;
 
@@ -72,6 +72,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(CustomNodeLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CUSTOM_CUSTOM_NODE_LAYOUT_ALGORITHM_H

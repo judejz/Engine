@@ -18,7 +18,7 @@
 
 #include "pixel_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 typedef struct {
     uint8_t magic[4];
@@ -86,6 +86,6 @@ private:
     uint32_t astcId_ = 0;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_INCLUDE_PIXEL_ASTC_H

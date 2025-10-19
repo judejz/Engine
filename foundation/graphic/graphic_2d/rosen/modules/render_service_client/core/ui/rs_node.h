@@ -44,7 +44,7 @@
 
 #include "recording/recording_canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using DrawFunc = std::function<void(std::shared_ptr<Drawing::Canvas>)>;
 using PropertyCallback = std::function<void()>;
@@ -282,9 +282,9 @@ public:
     void SetOutlineRadius(const Vector4f& radius);
 
     // UIEffect
-    void SetUIBackgroundFilter(const OHOS::Rosen::Filter* backgroundFilter);
-    void SetUICompositingFilter(const OHOS::Rosen::Filter* compositingFilter);
-    void SetUIForegroundFilter(const OHOS::Rosen::Filter* foregroundFilter);
+    void SetUIBackgroundFilter(const Keels::Rosen::Filter* backgroundFilter);
+    void SetUICompositingFilter(const Keels::Rosen::Filter* compositingFilter);
+    void SetUIForegroundFilter(const Keels::Rosen::Filter* foregroundFilter);
     void SetVisualEffect(const VisualEffect* visualEffect);
 
     void SetForegroundEffectRadius(const float blurRadius);
@@ -448,7 +448,7 @@ public:
     std::unordered_map<uint64_t, std::unordered_map<NodeId, SharedPtr>> canvasNodesListMap;
 
     // key: status : 1 appear, -1 invalid, value:symbol node animation config
-    std::unordered_map<int, std::unordered_map<NodeId, OHOS::Rosen::AnimationNodeConfig>> replaceNodesSwapMap;
+    std::unordered_map<int, std::unordered_map<NodeId, Keels::Rosen::AnimationNodeConfig>> replaceNodesSwapMap;
 
     void SetInstanceId(int32_t instanceId);
     int32_t GetInstanceId() const
@@ -593,6 +593,6 @@ private:
 // backward compatibility
 using RSBaseNode = RSNode;
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_NODE_H

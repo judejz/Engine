@@ -30,7 +30,7 @@
 #include "core/common/storage/storage_proxy.h"
 #include "core/common/vibrator/vibrator_proxy.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 void CapabilityRegistry::Register()
 {
@@ -44,4 +44,4 @@ void CapabilityRegistry::Register()
 #endif
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

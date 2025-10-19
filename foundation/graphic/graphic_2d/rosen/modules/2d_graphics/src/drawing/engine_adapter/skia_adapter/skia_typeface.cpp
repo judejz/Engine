@@ -24,7 +24,7 @@
 #include "skia_adapter/skia_memory_stream.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaTypeface::SkiaTypeface(sk_sp<SkTypeface> skTypeface) : skTypeface_(skTypeface) {}
@@ -301,4 +301,4 @@ void SkiaTypeface::SetHash(uint32_t hash)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

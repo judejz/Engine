@@ -22,7 +22,7 @@
 #include "core/components_ng/image_provider/image_loading_context.h"
 #include "frameworks/core/components_ng/render/adapter/animated_image.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void AnimatedImageObject::MakeCanvasImage(const RefPtr<ImageLoadingContext>& ctx, const SizeF& size, bool forceResize,
     bool /*syncLoad*/, bool /*loadInVipChannel*/)
 {
@@ -47,4 +47,4 @@ RefPtr<ImageObject> AnimatedImageObject::Clone()
 {
     return Claim(this);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

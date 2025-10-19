@@ -30,7 +30,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t DEFAULT_DURATION = 200;
 const Color ITEM_FILL_COLOR = Color::TRANSPARENT;
@@ -652,4 +652,4 @@ RefPtr<FrameNode> SwitchPattern::BuildContentModifierNode()
     ToggleConfiguration toggleConfiguration(enabled, isOn);
     return (makeFunc_.value())(toggleConfiguration);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

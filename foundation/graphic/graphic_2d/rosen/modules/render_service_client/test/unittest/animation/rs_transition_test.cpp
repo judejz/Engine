@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace ANIMATIONTEST;
 class RSTransitionTest : public RSAnimationBaseTest {};
@@ -664,4 +664,4 @@ HWTEST_F(RSTransitionTest, RSNodeAnimateTest003, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSTransitionTest RSNodeAnimateTest003 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

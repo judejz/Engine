@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSInterpolatorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -164,4 +164,4 @@ HWTEST_F(RSCustomInterpolatorTest, InterpolateImplTest, TestSize.Level1)
     res = rsCustomInterpolator.InterpolateImpl(input);
     EXPECT_NE(res, 0.f);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -22,7 +22,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSCommand;
 class RSB_EXPORT RSMessageProcessor final {
@@ -51,5 +51,5 @@ private:
     std::unordered_map<uint32_t, std::shared_ptr<RSTransactionData>> transactionMap_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_MESSAGE_RS_MESSAGE_PROCESSOR_H

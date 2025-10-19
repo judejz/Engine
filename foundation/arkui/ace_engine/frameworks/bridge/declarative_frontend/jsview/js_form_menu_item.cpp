@@ -38,7 +38,7 @@
 #include "core/components_ng/pattern/menu/menu_item/menu_item_model.h"
 #include "core/components_ng/pattern/menu/menu_item/menu_item_model_ng.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr int NUM_WANT_1 = 0;
 constexpr int NUM_DATA_2 = 1;
@@ -144,4 +144,4 @@ void JSFormMenuItem::OnClickParameterCheck(const JSCallbackInfo& info, bool& ret
     }
     retFlag = false;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

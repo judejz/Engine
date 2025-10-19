@@ -22,7 +22,7 @@
 
 #include "impl_interface/font_mgr_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaFontMgr : public FontMgrImpl {
@@ -59,5 +59,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

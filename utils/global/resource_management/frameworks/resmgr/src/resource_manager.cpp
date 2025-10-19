@@ -22,7 +22,7 @@
 #include "resource_manager_ext_mgr.h"
 #endif
 #include "theme_pack_manager.h"
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 static std::map<std::string, std::shared_ptr<ResourceManager>> resMgrMap;
@@ -123,4 +123,4 @@ ResourceManager::~ResourceManager()
 {}
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

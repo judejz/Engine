@@ -23,7 +23,7 @@
 #import "BridgePluginManager+internal.h"
 #import "BridgeManagerHolder.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 std::map<int32_t, std::map<std::string, std::shared_ptr<BridgeReceiver>>> BridgeManager::bridgeList_;
 std::mutex BridgeManager::bridgeLock_;
 static int32_t g_currentInstanceId;
@@ -295,4 +295,4 @@ void BridgeManager::SetCurrentInstanceId(int32_t instanceId) {
 int32_t BridgeManager::GetCurrentInstanceId() {
     return g_currentInstanceId;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

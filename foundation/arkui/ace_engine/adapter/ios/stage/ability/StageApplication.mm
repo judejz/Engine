@@ -22,7 +22,7 @@
 #include "app_main.h"
 #include "stage_application_info_adapter.h"
 
-using AppMain = OHOS::AbilityRuntime::Platform::AppMain;
+using AppMain = Keels::AbilityRuntime::Platform::AppMain;
 @implementation StageApplication
 
 #pragma mark - publice
@@ -89,7 +89,7 @@ using AppMain = OHOS::AbilityRuntime::Platform::AppMain;
     int pid = [[NSProcessInfo processInfo] processIdentifier];
     int32_t uid = 0;
     NSLog(@"%s pid : %d", __func__, pid);
-    OHOS::AbilityRuntime::Platform::AppMain::GetInstance()->SetPidAndUid(pid, uid);
+    Keels::AbilityRuntime::Platform::AppMain::GetInstance()->SetPidAndUid(pid, uid);
 }
 
 + (void)setLocale {
@@ -123,7 +123,7 @@ using AppMain = OHOS::AbilityRuntime::Platform::AppMain;
     }
     NSLog(@"%s, language : %s, country : %s script : %s",
         __FUNCTION__, language.c_str(), country.c_str(), script.c_str());
-    OHOS::AbilityRuntime::Platform::StageApplicationInfoAdapter::GetInstance()->SetLocale(language, country, script);
+    Keels::AbilityRuntime::Platform::StageApplicationInfoAdapter::GetInstance()->SetLocale(language, country, script);
 }
 
 + (void)setLocaleWithLanguage:(NSString *)language country:(NSString *)country script:(NSString *)script {
@@ -139,7 +139,7 @@ using AppMain = OHOS::AbilityRuntime::Platform::AppMain;
     if (script.length) {
         scriptString = [script UTF8String];
     }
-    OHOS::AbilityRuntime::Platform::StageApplicationInfoAdapter::GetInstance()->SetLocale(languageString,
+    Keels::AbilityRuntime::Platform::StageApplicationInfoAdapter::GetInstance()->SetLocale(languageString,
         countryString, scriptString);
 }
 

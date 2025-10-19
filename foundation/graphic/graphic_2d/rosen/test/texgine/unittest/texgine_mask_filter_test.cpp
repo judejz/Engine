@@ -16,7 +16,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TexgineMaskFilterTest : public testing::Test {};
@@ -35,4 +35,4 @@ HWTEST_F(TexgineMaskFilterTest, MakeBlur, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

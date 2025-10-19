@@ -60,7 +60,7 @@ constexpr int32_t LENGTH_63 = 63;
 constexpr int32_t LENGTH_128 = 128;
 int32_t callbackFlag = 0;
 } // namespace
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ImageProviderTestNg : public testing::Test {
 public:
     static void SetUpTestSuite();
@@ -1336,4 +1336,4 @@ HWTEST_F(ImageProviderTestNg, MakeCanvasImageIfNeed002, TestSize.Level1)
     auto res = ctx->MakeCanvasImageIfNeed(dstSize, true, ImageFit::COVER);
     EXPECT_TRUE(res);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

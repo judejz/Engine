@@ -22,7 +22,7 @@
 #include <securec.h>
 #include "render_context_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 CacheData::CacheData(
     const size_t maxKeySize, const size_t maxValueSize, const size_t maxTotalSize, const std::string& fileName)
@@ -425,4 +425,4 @@ CacheData::ShaderPointer::ShaderPointer(const ShaderPointer& sp)
     : keyPointer_(sp.keyPointer_), valuePointer_(sp.valuePointer_)
 {}
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

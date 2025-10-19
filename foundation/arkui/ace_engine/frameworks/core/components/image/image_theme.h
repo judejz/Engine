@@ -22,7 +22,7 @@
 #include "core/components/theme/theme_manager.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /**
  * ImageTheme defines color and styles of Image. ImageTheme should be built
@@ -90,6 +90,6 @@ private:
     float minEdgeAntialiasing_ = 0.0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_IMAGE_IMAGE_THEME_H

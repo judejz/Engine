@@ -30,7 +30,7 @@
 #include "core/components/theme/theme_constants_defines.h"
 #include "core/components/theme/theme_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class IndexerTheme : public virtual Theme {
     DECLARE_ACE_TYPE(IndexerTheme, Theme);
 
@@ -325,5 +325,5 @@ private:
     static constexpr uint32_t POPUP_BACKGROUND_COLOR_API_TWELVE = 0x66808080;
     static constexpr float HOVER_TEXT_SIZE_API_TWELVE = 10.0f;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

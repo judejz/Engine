@@ -19,8 +19,8 @@
 #include "pixel_map_parcel.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 class PixelMapParcelTest : public testing::Test {
 public:
@@ -78,4 +78,4 @@ HWTEST_F(PixelMapParcelTest, PixelMapParcelTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "PixelMapParcelTest: PixelMapParcelTest001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

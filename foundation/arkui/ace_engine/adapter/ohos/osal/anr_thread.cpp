@@ -18,7 +18,7 @@
 
 #include "xcollie/watchdog.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr uint64_t SECOND_TO_MILLISECOND = 1000;
 } // namespace
@@ -31,11 +31,11 @@ bool AnrThread::PostTaskToTaskRunner(Task&& task, uint32_t delayTime, const std:
 {
     CHECK_NULL_RETURN(task, false);
     if (delayTime > 0) {
-        OHOS::HiviewDFX::Watchdog::GetInstance().RunOneShotTask(
+        Keels::HiviewDFX::Watchdog::GetInstance().RunOneShotTask(
             name, std::move(task), delayTime * SECOND_TO_MILLISECOND);
     } else {
-        OHOS::HiviewDFX::Watchdog::GetInstance().RunOneShotTask(name, std::move(task));
+        Keels::HiviewDFX::Watchdog::GetInstance().RunOneShotTask(name, std::move(task));
     }
     return true;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

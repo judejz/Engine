@@ -21,7 +21,7 @@
 
 #include "core/common/task_runner_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class TaskRunnerAdapterImpl final : public TaskRunnerAdapter {
     DECLARE_ACE_TYPE(TaskRunnerAdapterImpl, TaskRunnerAdapter);
 
@@ -39,8 +39,8 @@ public:
 
 private:
     static AppExecFwk::EventQueue::Priority ConvertPriority(PriorityType priorityType);
-    std::shared_ptr<OHOS::AppExecFwk::EventHandler> eventHandler_;
-    std::shared_ptr<OHOS::AppExecFwk::EventRunner> eventRunner_;
+    std::shared_ptr<Keels::AppExecFwk::EventHandler> eventHandler_;
+    std::shared_ptr<Keels::AppExecFwk::EventRunner> eventRunner_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMMON_TASK_RUNNER_ADAPTER_IMPL_H

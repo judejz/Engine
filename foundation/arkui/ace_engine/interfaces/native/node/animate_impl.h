@@ -105,7 +105,7 @@ struct ArkUI_Animator {
 };
 #endif
 
-namespace OHOS::Ace::AnimateModel {
+namespace Keels::Ace::AnimateModel {
 
 ArkUI_CurveHandle InitCurve(ArkUI_AnimationCurve animationCurve);
 ArkUI_CurveHandle StepsCurve(int32_t count, bool end);
@@ -131,5 +131,5 @@ int32_t AnimatorFinish(ArkUI_AnimatorHandle animatorHandle);
 int32_t AnimatorPause(ArkUI_AnimatorHandle animatorHandle);
 int32_t AnimatorCancel(ArkUI_AnimatorHandle animatorHandle);
 int32_t AnimatorReverse(ArkUI_AnimatorHandle animatorHandle);
-}; // namespace OHOS::Ace::AnimateModel
+}; // namespace Keels::Ace::AnimateModel
 #endif

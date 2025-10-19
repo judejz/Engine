@@ -18,13 +18,13 @@
 #include <string>
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT FileUriHelper : public AceType {
     DECLARE_ACE_TYPE(FileUriHelper, AceType)
 
 public:
     static std::string GetRealPath(std::string fileUriStr);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_IMAGE_ACE_FILE_URI_HELPER_H

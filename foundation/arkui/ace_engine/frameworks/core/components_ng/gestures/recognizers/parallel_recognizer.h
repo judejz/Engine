@@ -22,7 +22,7 @@
 #include "core/components_ng/gestures/gesture_info.h"
 #include "core/components_ng/gestures/recognizers/recognizer_group.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // ParallelRecognizer identifies events in parallel recognizers.
 // For long press and double click, see: LongPressRecognizer and DoubleClickRecognizer.
@@ -74,6 +74,6 @@ private:
     RefPtr<NGGestureRecognizer> currentBatchRecognizer_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_RECOGNIZERS_PARALLEL_RECOGNIZER_H

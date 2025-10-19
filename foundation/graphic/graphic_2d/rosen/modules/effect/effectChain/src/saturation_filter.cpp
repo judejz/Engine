@@ -15,7 +15,7 @@
 
 #include "saturation_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 SaturationFilter::SaturationFilter()
 {
@@ -75,4 +75,4 @@ std::string SaturationFilter::GetFragmentShader()
     )SHADER";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

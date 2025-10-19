@@ -44,14 +44,14 @@
 #include "core/components_ng/render/drawing_forward.h"
 #include "core/components_ng/render/render_property.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class DrawCmdList;
 class VisualEffect;
 class Filter;
 enum class Gravity;
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 typedef enum {
     OPINC_INVALID,
@@ -295,10 +295,10 @@ public:
     virtual void RemoveClipWithRRect() {}
 
     // visual
-    virtual void UpdateVisualEffect(const OHOS::Rosen::VisualEffect* visualEffect) {}
-    virtual void UpdateBackgroundFilter(const OHOS::Rosen::Filter* backgroundFilter) {}
-    virtual void UpdateForegroundFilter(const OHOS::Rosen::Filter* foregroundFilter) {}
-    virtual void UpdateCompositingFilter(const OHOS::Rosen::Filter* compositingFilter) {}
+    virtual void UpdateVisualEffect(const Keels::Rosen::VisualEffect* visualEffect) {}
+    virtual void UpdateBackgroundFilter(const Keels::Rosen::Filter* backgroundFilter) {}
+    virtual void UpdateForegroundFilter(const Keels::Rosen::Filter* foregroundFilter) {}
+    virtual void UpdateCompositingFilter(const Keels::Rosen::Filter* compositingFilter) {}
 
     virtual void OpacityAnimation(const AnimationOption& option, double begin, double end) {}
     virtual void ScaleAnimation(const AnimationOption& option, double begin, double end) {}
@@ -654,7 +654,7 @@ public:
     {
         return std::vector<double>();
     }
-    virtual void SetFrameGravity(OHOS::Rosen::Gravity gravity) {}
+    virtual void SetFrameGravity(Keels::Rosen::Gravity gravity) {}
 
     virtual int32_t CalcExpectedFrameRate(const std::string& scene, float speed)
     {
@@ -794,6 +794,6 @@ private:
     RefPtr<OneCenterTransitionOptionType> oneCenterTransition_;
     ACE_DISALLOW_COPY_AND_MOVE(RenderContext);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_RENDER_CONTEXT_H

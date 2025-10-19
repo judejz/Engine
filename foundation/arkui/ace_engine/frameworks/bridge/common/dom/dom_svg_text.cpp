@@ -17,7 +17,7 @@
 
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMSvgText::DOMSvgText(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
 
@@ -71,4 +71,4 @@ double DOMSvgText::GetRotate() const
     return declaration->GetRotate();
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

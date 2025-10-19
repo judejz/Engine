@@ -36,7 +36,7 @@
 #include "core/common/asset_manager_impl.h"
 #include "core/common/rosen/rosen_asset_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT RSDirAssetProvider : public RSAssetProvider {
     DECLARE_ACE_TYPE(RSDirAssetProvider, RSAssetProvider);
 
@@ -148,6 +148,6 @@ private:
     std::string basePath_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_ENTRANCE_RS_DIR_ASSET_PROVIDER_H

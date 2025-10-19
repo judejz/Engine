@@ -32,8 +32,8 @@ const std::string PACKAGE_NAME = ("LibWebpPlugin");
 
 // register implement classes of this plugin.
 PLUGIN_EXPORT_REGISTER_CLASS_BEGIN
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::WebpDecoder)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::ImagePlugin::WebpEncoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::WebpDecoder)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::ImagePlugin::WebpEncoder)
 PLUGIN_EXPORT_REGISTER_CLASS_END
 
 using std::string;
@@ -41,7 +41,7 @@ using std::string;
 // define the external interface of this plugin.
 PLUGIN_EXPORT_DEFAULT_EXTERNAL_START()
 PLUGIN_EXPORT_DEFAULT_EXTERNAL_STOP()
-OHOS::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const string& className)
+Keels::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const string& className)
 {
     IMAGE_LOGD("PluginExternalCreate: create object for package: %{public}s, class: %{public}s.", PACKAGE_NAME.c_str(),
         className.c_str());

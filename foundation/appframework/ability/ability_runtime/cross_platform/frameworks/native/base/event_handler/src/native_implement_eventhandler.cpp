@@ -32,7 +32,7 @@ struct FileDescriptorCallbacks {
     const FileFDCallback exceptionCallback_;
 };
 
-class NativeFileDescriptorListener : public OHOS::AppExecFwk::FileDescriptorListener {
+class NativeFileDescriptorListener : public Keels::AppExecFwk::FileDescriptorListener {
 public:
     explicit NativeFileDescriptorListener(const struct FileDescriptorCallbacks* fileDescriptorCallbacks)
     {
@@ -141,7 +141,7 @@ ErrCode EventRunnerNativeImplement::RunEventRunnerNativeObj() const
     if (eventRunner_ != nullptr) {
         return eventRunner_->Run();
     }
-    return OHOS::AppExecFwk::EVENT_HANDLER_ERR_NO_EVENT_RUNNER;
+    return Keels::AppExecFwk::EVENT_HANDLER_ERR_NO_EVENT_RUNNER;
 }
 
 ErrCode EventRunnerNativeImplement::StopEventRunnerNativeObj() const
@@ -149,7 +149,7 @@ ErrCode EventRunnerNativeImplement::StopEventRunnerNativeObj() const
     if (eventRunner_ != nullptr) {
         return eventRunner_->Stop();
     }
-    return OHOS::AppExecFwk::EVENT_HANDLER_ERR_NO_EVENT_RUNNER;
+    return Keels::AppExecFwk::EVENT_HANDLER_ERR_NO_EVENT_RUNNER;
 }
 
 ErrCode EventRunnerNativeImplement::AddFileDescriptorListener(

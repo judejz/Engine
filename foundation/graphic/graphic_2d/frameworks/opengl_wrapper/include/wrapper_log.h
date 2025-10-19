@@ -16,7 +16,7 @@
 #define FRAMEWORKS_OPENGL_WRAPPER_WRAPPER_LOG_H
 
 #include <hilog/log.h>
-namespace OHOS {
+namespace Keels {
 #if (defined(__aarch64__) || defined(__x86_64__))
 #define WPUBI64 "%{public}ld"
 #define WPUB_SIZE "%{public}lu"
@@ -42,5 +42,5 @@ namespace OHOS {
 #define WLOGI(fmt, ...) HILOG_INFO(LOG_CORE, fmt, ##__VA_ARGS__)
 #define WLOGW(fmt, ...) HILOG_WARN(LOG_CORE, fmt, ##__VA_ARGS__)
 #define WLOGE(fmt, ...) HILOG_ERROR(LOG_CORE, fmt, ##__VA_ARGS__)
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_OPENGL_WRAPPER_WRAPPER_LOG_H

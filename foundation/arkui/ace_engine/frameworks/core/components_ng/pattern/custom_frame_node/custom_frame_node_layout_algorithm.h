@@ -19,7 +19,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT CustomFrameNodeLayoutAlgorithm : public StackLayoutAlgorithm {
     DECLARE_ACE_TYPE(CustomFrameNodeLayoutAlgorithm, StackLayoutAlgorithm);
 
@@ -43,6 +43,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(CustomFrameNodeLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CUSTOM_FRAME_NODE_FRAME_CUSTOM_NODE_LAYOUT_ALGORITHM_H

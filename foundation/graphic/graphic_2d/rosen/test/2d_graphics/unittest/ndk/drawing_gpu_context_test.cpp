@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class NativeDrawingGpuContextTest : public testing::Test {
@@ -121,4 +121,4 @@ HWTEST_F(NativeDrawingGpuContextTest, NativeDrawingGpuContextTest_GpuContextDest
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

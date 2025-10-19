@@ -25,7 +25,7 @@
 #include "core/components_ng/render/adapter/rosen/drawing_image.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ImageDecoder : public virtual AceType {
 public:
     ImageDecoder(const RefPtr<ImageObject>& obj, const SizeF& size, bool forceResize);
@@ -80,6 +80,6 @@ private:
     const SizeF desiredSize_;
     const bool forceResize_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_ADAPTER_IMAGE_DECODER_H

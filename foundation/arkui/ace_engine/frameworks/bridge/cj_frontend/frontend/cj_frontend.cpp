@@ -20,7 +20,7 @@
 #include "core/gestures/swipe_recognizer.h"
 #include "core/components/navigator/navigator_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void CJFrontend::InternalInitialize()
 {
     LOGE("CJFrontend InternalInitialize begin.");
@@ -174,7 +174,7 @@ void SwipeInfoToString(const BaseEventInfo& info, std::string& eventParam)
 
 } // namespace
 
-void CJEventHandler::HandleAsyncEvent(const OHOS::Ace::EventMarker& eventMarker)
+void CJEventHandler::HandleAsyncEvent(const Keels::Ace::EventMarker& eventMarker)
 {
     auto frontend = frontend_.Upgrade();
     CHECK_NULL_VOID(frontend);
@@ -192,7 +192,7 @@ void CJEventHandler::HandleAsyncEvent(const OHOS::Ace::EventMarker& eventMarker)
     frontend->GetAccessibilityManager()->SendAccessibilityAsyncEvent(accessibilityEvent);
 }
 
-void CJEventHandler::HandleAsyncEvent(const OHOS::Ace::EventMarker& eventMarker, const BaseEventInfo& info)
+void CJEventHandler::HandleAsyncEvent(const Keels::Ace::EventMarker& eventMarker, const BaseEventInfo& info)
 {
     auto frontend = frontend_.Upgrade();
     CHECK_NULL_VOID(frontend);
@@ -355,4 +355,4 @@ void CJEventHandler::HandleSyncEvent(
     const EventMarker& eventMarker, const std::string& componentId, const int32_t nodeId, const bool isDestroy)
 {}
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

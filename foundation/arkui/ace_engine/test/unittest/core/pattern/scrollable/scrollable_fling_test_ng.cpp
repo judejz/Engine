@@ -32,7 +32,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void ScrollableFlingTestNg::SetUpTestSuite()
 {
@@ -1539,4 +1539,4 @@ HWTEST_F(ScrollableFlingTestNg, Fling018, TestSize.Level1)
     EXPECT_EQ(finalPosition_, finalPosition);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

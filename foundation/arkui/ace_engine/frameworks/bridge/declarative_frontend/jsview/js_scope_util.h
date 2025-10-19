@@ -21,7 +21,7 @@
 #include "bridge/declarative_frontend/engine/bindings.h"
 #include "frameworks/bridge/declarative_frontend/engine/functions/js_function.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSScopeUtil : public Referenced {
 public:
     JSScopeUtil();
@@ -31,5 +31,5 @@ public:
     static void SyncInstanceId(const JSCallbackInfo& info);
     static void RestoreInstanceId(const JSCallbackInfo& info);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_SCOPE_UTIL_H

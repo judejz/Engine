@@ -22,7 +22,7 @@
 #include <fstream>
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 class RawMaker {
 public:
     void SetFilename(const std::string& filename);
@@ -59,6 +59,6 @@ private:
         const uint8_t* data;
     } writing;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_BOOTANIMATION_INCLUDE_RAW_MAKER_H

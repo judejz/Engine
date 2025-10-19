@@ -27,7 +27,7 @@
 #include <securec.h>
 #endif
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 enum class PackageID {
     RS_PROFILER_HEADER,
@@ -208,6 +208,6 @@ template<typename T>
     return false;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // RS_PROFILER_MESSAGE_HELPER_H

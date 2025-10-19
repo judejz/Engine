@@ -36,7 +36,7 @@
 #include "frameworks/base/subwindow/subwindow_manager.h"
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 DialogContainer::DialogContainer(int32_t instanceId, FrontendType type) : instanceId_(instanceId), type_(type)
 {
     auto taskExecutorImpl = Referenced::MakeRefPtr<TaskExecutorImpl>();
@@ -52,7 +52,7 @@ void DialogContainer::InitializeTouchEventCallback()
     ACE_DCHECK(aceView_ && taskExecutor_ && pipelineContext_);
     auto&& touchEventCallback = [context = pipelineContext_, id = instanceId_](const TouchEvent& event,
                                     const std::function<void()>& markProcess,
-                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                    const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->GetTaskExecutor()->PostTask(
             [context, event, markProcess]() {
@@ -71,7 +71,7 @@ void DialogContainer::InitializeMouseEventCallback()
     ACE_DCHECK(aceView_ && taskExecutor_ && pipelineContext_);
     auto&& mouseEventCallback = [context = pipelineContext_, id = instanceId_](const MouseEvent& event,
                                     const std::function<void()>& markProcess,
-                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                    const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->GetTaskExecutor()->PostTask(
             [context, event, markProcess]() {
@@ -89,7 +89,7 @@ void DialogContainer::InitializeAxisEventCallback()
     ACE_DCHECK(aceView_ && taskExecutor_ && pipelineContext_);
     auto&& axisEventCallback = [context = pipelineContext_, id = instanceId_](const AxisEvent& event,
                                    const std::function<void()>& markProcess,
-                                   const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                   const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->GetTaskExecutor()->PostTask(
             [context, event, markProcess]() {
@@ -187,7 +187,7 @@ void DialogContainer::InitializeDragEventCallback()
 {
     ACE_DCHECK(aceView_ && taskExecutor_ && pipelineContext_);
     auto&& dragEventCallback = [context = pipelineContext_, id = instanceId_](const PointerEvent& pointerEvent,
-                                   const DragEventAction& action, const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                   const DragEventAction& action, const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->GetTaskExecutor()->PostTask(
             [context, pointerEvent, action, node]() { context->OnDragEvent(pointerEvent, action, node); },
@@ -283,7 +283,7 @@ void DialogContainer::DestroyView()
 }
 
 void DialogContainer::SetView(
-    const RefPtr<AceView>& view, double density, int32_t width, int32_t height, sptr<OHOS::Rosen::Window>& rsWindow)
+    const RefPtr<AceView>& view, double density, int32_t width, int32_t height, sptr<Keels::Rosen::Window>& rsWindow)
 {
     CHECK_NULL_VOID(view);
     auto container = AceType::DynamicCast<DialogContainer>(AceEngine::Get().GetContainer(view->GetInstanceId()));
@@ -302,7 +302,7 @@ void DialogContainer::SetView(
 }
 
 void DialogContainer::SetViewNew(
-    const RefPtr<AceView>& view, double density, int32_t width, int32_t height, sptr<OHOS::Rosen::Window>& rsWindow)
+    const RefPtr<AceView>& view, double density, int32_t width, int32_t height, sptr<Keels::Rosen::Window>& rsWindow)
 {
 #ifdef ENABLE_ROSEN_BACKEND
     CHECK_NULL_VOID(view);
@@ -351,7 +351,7 @@ void DialogContainer::AttachView(std::shared_ptr<Window> window, const RefPtr<Ac
         themeManager->InitResource(resourceInfo_);
         taskExecutor_->PostTask(
             [themeManager, assetManager = assetManager_, colorScheme = colorScheme_] {
-                ACE_SCOPED_TRACE("OHOS::LoadThemes()");
+                ACE_SCOPED_TRACE("Keels::LoadThemes()");
                 TAG_LOGI(AceLogTag::ACE_DIALOG, "UIContent load theme");
                 themeManager->SetColorScheme(colorScheme);
                 themeManager->LoadCustomTheme(assetManager);
@@ -418,7 +418,7 @@ void DialogContainer::DumpHeapSnapshot(bool isPrivate)
         },
         TaskExecutor::TaskType::JS, "ArkUIDialogDumpHeapSnapshot");
 }
-void DialogContainer::SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window>& uiWindow)
+void DialogContainer::SetUIWindow(int32_t instanceId, sptr<Keels::Rosen::Window>& uiWindow)
 {
     CHECK_NULL_VOID(uiWindow);
     auto container = AceType::DynamicCast<DialogContainer>(AceEngine::Get().GetContainer(instanceId));
@@ -426,19 +426,19 @@ void DialogContainer::SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window>&
     container->SetUIWindowInner(uiWindow);
 }
 
-sptr<OHOS::Rosen::Window> DialogContainer::GetUIWindow(int32_t instanceId)
+sptr<Keels::Rosen::Window> DialogContainer::GetUIWindow(int32_t instanceId)
 {
     auto container = AceType::DynamicCast<DialogContainer>(AceEngine::Get().GetContainer(instanceId));
     CHECK_NULL_RETURN(container, nullptr);
     return container->GetUIWindowInner();
 }
 
-void DialogContainer::SetUIWindowInner(sptr<OHOS::Rosen::Window> uiWindow)
+void DialogContainer::SetUIWindowInner(sptr<Keels::Rosen::Window> uiWindow)
 {
     uiWindow_ = std::move(uiWindow);
 }
 
-sptr<OHOS::Rosen::Window> DialogContainer::GetUIWindowInner() const
+sptr<Keels::Rosen::Window> DialogContainer::GetUIWindowInner() const
 {
     return uiWindow_;
 }
@@ -535,20 +535,20 @@ bool DialogContainer::ShowToastDialogWindow(
         window->SetTouchable(false);
     }
     window->SetNeedDefaultAnimation(false);
-    OHOS::Rosen::WMError ret = window->MoveTo(posX, posY);
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    Keels::Rosen::WMError ret = window->MoveTo(posX, posY);
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGW(AceLogTag::ACE_DIALOG, "DialogContainer ShowToastDialogWindow MoveTo window failed code: %{public}d",
             static_cast<int32_t>(ret));
         return false;
     }
     ret = window->Resize(width, height);
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGW(AceLogTag::ACE_DIALOG, "DialogContainer ShowToastDialogWindow Resize window failed code: %{public}d",
             static_cast<int32_t>(ret));
         return false;
     }
     ret = window->Show();
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_DIALOG, "DialogContainer ShowToastDialogWindow Show window failed code: %{public}d",
             static_cast<int32_t>(ret));
         return false;
@@ -563,12 +563,12 @@ bool DialogContainer::HideWindow(int32_t instanceId)
     CHECK_NULL_RETURN(container, false);
     auto window = container->GetUIWindowInner();
     CHECK_NULL_RETURN(window, false);
-    OHOS::Rosen::WMError ret = window->Hide();
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    Keels::Rosen::WMError ret = window->Hide();
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_DIALOG, "DialogContainer HideWindow Failed to hide the window.");
         return false;
     }
-    sptr<OHOS::Rosen::Window> uiWindow = nullptr;
+    sptr<Keels::Rosen::Window> uiWindow = nullptr;
     DialogContainer::SetUIWindow(instanceId, uiWindow);
     return true;
 }
@@ -580,12 +580,12 @@ bool DialogContainer::CloseWindow(int32_t instanceId)
     CHECK_NULL_RETURN(container, false);
     auto window = container->GetUIWindowInner();
     CHECK_NULL_RETURN(window, false);
-    OHOS::Rosen::WMError ret = window->Close();
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    Keels::Rosen::WMError ret = window->Close();
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_DIALOG, "DialogContainer CloseWindow Failed to close the window.");
         return false;
     }
-    sptr<OHOS::Rosen::Window> uiWindow = nullptr;
+    sptr<Keels::Rosen::Window> uiWindow = nullptr;
     DialogContainer::SetUIWindow(instanceId, uiWindow);
     return true;
 }
@@ -630,4 +630,4 @@ void DialogContainer::UpdateConfiguration(const ParsedConfig& parsedConfig)
     // change color mode and theme to clear image cache
     pipelineContext_->ClearImageCache();
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

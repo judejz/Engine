@@ -18,7 +18,7 @@
 
 #include <string>
 #include <vector>
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 struct ComponentInfo {
 public:
     std::string text;
@@ -38,5 +38,5 @@ public:
     bool longClickable = false;
     std::vector<ComponentInfo> children;
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif

@@ -16,7 +16,7 @@
 #include "bridge/declarative_frontend/engine/jsi/jsi_bindings.h"
 #include "bridge/declarative_frontend/engine/jsi/modules/jsi_curves_module.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSMockBaseNode::JSBind(BindingTarget globalObj)
 {
     JSClass<JSMockBaseNode>::Declare("__JSBaseNode__");
@@ -116,4 +116,4 @@ bool JSMock::PreloadWorkerRequireNative(const shared_ptr<JsRuntime>& runtime, co
 {
     return global->SetProperty(runtime, "requireNativeModule", runtime->NewFunction(MockRequireNativeModule));
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -22,7 +22,7 @@
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/components_v2/list/list_properties.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ListItemEventHub : public EventHub {
     DECLARE_ACE_TYPE(ListItemEventHub, EventHub)
 
@@ -164,6 +164,6 @@ private:
     OnStateChangedEvent startOnStateChangeEvent_;
     OnStateChangedEvent endOnStateChangeEvent_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LIST_LIST_ITEM_EVENT_HUB_H

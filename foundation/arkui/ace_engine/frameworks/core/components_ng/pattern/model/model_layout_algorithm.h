@@ -20,7 +20,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/model/model_adapter_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT ModelLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(ModelLayoutAlgorithm, BoxLayoutAlgorithm);
@@ -36,6 +36,6 @@ private:
     WeakPtr<ModelAdapterWrapper> modelAdapter_;
     ACE_DISALLOW_COPY_AND_MOVE(ModelLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_LAYOUT_ALGORITHM_H

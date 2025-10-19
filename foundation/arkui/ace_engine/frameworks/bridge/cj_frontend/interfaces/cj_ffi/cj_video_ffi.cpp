@@ -21,11 +21,11 @@
 #include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 NativeVideoController::NativeVideoController() : FFIData()
 {
     RefPtr<VideoControllerV2> controller = AceType::MakeRefPtr<VideoControllerV2>();
@@ -76,7 +76,7 @@ void NativeVideoController::ExitFullscreen()
         videoController_->ExitFullscreen(false);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 void FfiOHOSAceFrameworkVideoCreate(const char* src, double progressRate, const char* preview, int64_t controllerId)

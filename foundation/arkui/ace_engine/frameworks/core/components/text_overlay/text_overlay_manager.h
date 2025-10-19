@@ -32,7 +32,7 @@ namespace txt {
 class Paragraph;
 }
 #else
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class Typography;
 }
 #endif
@@ -41,7 +41,7 @@ class Typography;
 class SkCanvas;
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class Animator;
 class StackElement;
@@ -84,6 +84,6 @@ struct CaretMetrics {
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_OVERLAY_TEXT_OVERLAY_MANAGER_H

@@ -18,7 +18,7 @@
 
 #include <fstream>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SceneBoardJudgement final {
 public:
@@ -31,6 +31,6 @@ private:
     static void InitWithConfigFile(const char* filePath, bool& enabled);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_SCENE_BOARD_JUDGEMENT_H

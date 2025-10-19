@@ -28,7 +28,7 @@
 #include <unistd.h>
 
 #include "ipc_callbacks/rs_surface_occlusion_change_callback_stub.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -66,7 +66,7 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     MessageParcel messageParcel;
     MessageParcel reply;
     MessageOption option;
-    class MySurfaceOcclusionChangeCallbackStub : public OHOS::Rosen::RSSurfaceOcclusionChangeCallbackStub {
+    class MySurfaceOcclusionChangeCallbackStub : public Keels::Rosen::RSSurfaceOcclusionChangeCallbackStub {
     public:
         void OnSurfaceOcclusionVisibleChanged(float visibleAreaRatio) override {}
     };
@@ -75,12 +75,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::Rosen::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

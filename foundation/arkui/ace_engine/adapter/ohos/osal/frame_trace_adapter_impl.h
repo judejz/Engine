@@ -19,7 +19,7 @@
 #include <functional>
 #include "base/thread/frame_trace_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class FrameTraceAdapterImpl : public FrameTraceAdapter {
 public:
     FrameTraceAdapterImpl() = default;
@@ -43,5 +43,5 @@ public:
     bool EnableFrameTrace(const std::string& traceTag) override;
     bool IsEnabled() override;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

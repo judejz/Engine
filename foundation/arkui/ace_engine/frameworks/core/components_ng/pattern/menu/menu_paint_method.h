@@ -25,7 +25,7 @@
 #include "core/components_ng/render/node_paint_method.h"
 
 // @deprecated
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT MenuPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(MenuPaintMethod, NodePaintMethod)
 public:
@@ -49,5 +49,5 @@ private:
     float verticalOffsetThird_ = 0.0f;
     ACE_DISALLOW_COPY_AND_MOVE(MenuPaintMethod);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MENU_MENU_PAINT_METHOD_H

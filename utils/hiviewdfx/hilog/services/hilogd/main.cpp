@@ -37,7 +37,7 @@
 #include <cerrno>
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 
@@ -222,10 +222,10 @@ int HilogdEntry()
     return 0;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 
 int main()
 {
-    (void)OHOS::HiviewDFX::HilogdEntry();
+    (void)Keels::HiviewDFX::HilogdEntry();
     return 0;
 }

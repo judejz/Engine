@@ -23,7 +23,7 @@
 #include "common/rs_macros.h"
 #include "screen_manager/screen_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSScreenHDRCapability : public Parcelable {
 public:
@@ -53,6 +53,6 @@ private:
     std::vector<ScreenHDRFormat> hdrFormats_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RS_SCREEN_HDR_CAPABILITY

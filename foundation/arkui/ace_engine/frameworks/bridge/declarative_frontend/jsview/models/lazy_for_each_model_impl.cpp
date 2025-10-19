@@ -19,7 +19,7 @@
 #include "bridge/declarative_frontend/jsview/js_lazy_foreach_component.h"
 #include "core/components_v2/tabs/tabs_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void LazyForEachModelImpl::Create(const RefPtr<LazyForEachActuator>& actuator)
 {
@@ -33,4 +33,4 @@ void LazyForEachModelImpl::Create(const RefPtr<LazyForEachActuator>& actuator)
     ViewStackProcessor::GetInstance()->Push(component);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

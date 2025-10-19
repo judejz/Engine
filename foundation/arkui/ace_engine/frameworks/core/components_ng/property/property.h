@@ -23,7 +23,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using PropertyChangeFlag = uint32_t;
 
 inline constexpr PropertyChangeFlag PROPERTY_UPDATE_NORMAL = 0;
@@ -401,6 +401,6 @@ protected:
 
     ACE_DISALLOW_COPY_AND_MOVE(Property);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PROPERTIES_PROPERTY_H

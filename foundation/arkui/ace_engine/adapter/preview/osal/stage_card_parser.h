@@ -24,7 +24,7 @@
 #include "frameworks/base/json/json_util.h"
 #include "frameworks/bridge/common/manifest/manifest_window.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class StageCardParser : public Referenced {
 public:
@@ -60,6 +60,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(StageCardParser);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_OSAL_STAGE_CARD_PARSER_H

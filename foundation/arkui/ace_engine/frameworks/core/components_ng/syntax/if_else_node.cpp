@@ -24,7 +24,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<IfElseNode> IfElseNode::GetOrCreateIfElseNode(int32_t nodeId)
 {
@@ -112,4 +112,4 @@ bool IfElseNode::TryRetake(const std::string& id)
     return false;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSScreenTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -553,4 +553,4 @@ HWTEST_F(RSScreenTest, PowerStatusDump_002, testing::ext::TestSize.Level1)
     rsScreen->PowerStatusDump(dumpString);
     ASSERT_TRUE(dumpString == "powerstatus=POWER_STATUS_OFF_ADVANCED");
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

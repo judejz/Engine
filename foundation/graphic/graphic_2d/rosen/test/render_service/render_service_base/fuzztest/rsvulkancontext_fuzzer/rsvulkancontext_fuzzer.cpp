@@ -28,7 +28,7 @@
 
 #include "platform/ohos/backend/rs_vulkan_context.cpp"
 #include "platform/ohos/backend/rs_vulkan_context.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -82,7 +82,7 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     rsVulkanInterface.OpenLibraryHandle();
     rsVulkanInterface.SetupLoaderProcAddresses();
     rsVulkanInterface.CloseLibraryHandle();
-    auto& rsVulkanContext = OHOS::Rosen::RsVulkanContext::GetSingleton();
+    auto& rsVulkanContext = Keels::Rosen::RsVulkanContext::GetSingleton();
     rsVulkanContext.SetIsProtected(true);
     rsVulkanContext.GetRsVulkanInterface();
     rsVulkanContext.IsValid();
@@ -103,12 +103,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::Rosen::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

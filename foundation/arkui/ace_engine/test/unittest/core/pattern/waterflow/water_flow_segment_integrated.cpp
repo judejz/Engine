@@ -20,7 +20,7 @@
 // mocks
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WaterFlowSegmentIntegratedTest : public WaterFlowTestNg {
 public:
     static void SetUpTestSuite()
@@ -575,4 +575,4 @@ HWTEST_F(WaterFlowSegmentIntegratedTest, Replace006, TestSize.Level1)
     EXPECT_EQ(info->currentOffset_, 0.0f);
     EXPECT_EQ(GetChildY(frameNode_, 0), 0.0f);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

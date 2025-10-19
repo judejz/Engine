@@ -93,10 +93,10 @@ EventEpoll --o IOEventReactor
 ### 
 
 ## 涉及功能
-### OHOS::Utils::Events
+### Keels::Utils::Events
 #### 描述
 ```cpp
-namespace OHOS::Utils::Events;
+namespace Keels::Utils::Events;
 ```
 命名空间`Events`包含了c_utils中事件处理器功能中各兴趣事件的事件类型。
 
@@ -114,10 +114,10 @@ namespace OHOS::Utils::Events;
 | constexpr EventId | **EVENT_READ** <br>可读事件。表明当前事件监听“可读”事件。  |
 | constexpr EventId | **EVENT_WRITE** <br>可写事件。表明当前事件监听“可写”事件。  |
 
-### OHOS::Utils::IOEventHandler
+### Keels::Utils::IOEventHandler
 #### 描述
 ```cpp
-class OHOS::Utils::IOEventHandler;
+class Keels::Utils::IOEventHandler;
 ```
 事件描述类。其描述了兴趣IO事件的具体事件类型以及具体响应行为。
 当事件系统捕获到响应类型的事件时，将按照该事件描述类对象中定义的响应行为进行响应。
@@ -152,10 +152,10 @@ class OHOS::Utils::IOEventHandler;
 | bool | **Stop**(IOEventReactor * reactor)<br>停止当前事件监听  |
 | bool | **Update**(IOEventReactor * reactor)<br>更新当前事件状态。当指定事件类型、响应行为变化时需要对其进行更新。  |
 
-### OHOS::Utils::IOEventReactor
+### Keels::Utils::IOEventReactor
 #### 描述
 ```cpp
-class OHOS::Utils::IOEventReactor;
+class Keels::Utils::IOEventReactor;
 ```
 事件响应器类。其作为事件处理系统的中心调度器，负责管理外部添加的各个事件描述，按照描述添加对事件的监听、对各被监听对象进行轮询并对事件进行分发并处理。
 

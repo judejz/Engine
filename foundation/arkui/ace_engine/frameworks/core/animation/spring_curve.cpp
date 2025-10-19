@@ -16,7 +16,7 @@
 #include "core/animation/spring_curve.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr float DEFAULT_VALUE_THRESHOLD = 0.001f;
@@ -120,4 +120,4 @@ const std::string SpringCurve::ToString()
     return curveString;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr double MAX_COLOR_STOP = 100.0;
@@ -65,4 +65,4 @@ HWTEST_F(GradientStyleModifierTest, gradientStyleModifierTest001, TestSize.Level
      */
     EXPECT_EQ(outputGradient.GetColors().size(), gradient.GetColors().size());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

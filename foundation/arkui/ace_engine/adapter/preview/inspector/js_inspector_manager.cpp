@@ -33,7 +33,7 @@
 #include "core/components_v2/inspector/shape_composed_element.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr char INSPECTOR_CURRENT_VERSION[] = "1.0";
@@ -467,4 +467,4 @@ RefPtr<AccessibilityNodeManager> AccessibilityNodeManager::Create()
 {
     return AceType::MakeRefPtr<JsInspectorManager>();
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

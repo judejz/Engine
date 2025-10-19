@@ -23,7 +23,7 @@
 
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static const int nodeId1 = 1;
 static const int nodeId2 = 2;
@@ -208,4 +208,4 @@ HWTEST_F(RSDropframeTest, ClearChildren, Function | SmallTest | Level2)
     EXPECT_EQ(child2IsOnTheTree, false);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

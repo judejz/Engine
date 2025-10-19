@@ -19,7 +19,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void AceCountTrace(const char* key, int32_t count) {}
 
@@ -52,4 +52,4 @@ void AceAsyncTraceEndCommercial(int32_t taskId, const char* name, bool isAnimati
 void AceTraceBeginCommercial(const char* name) {}
 void AceTraceEndCommercial() {}
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

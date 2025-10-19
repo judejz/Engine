@@ -18,7 +18,7 @@
 
 #include "core/common/container.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class LayoutInspector {
     using ProfilerStatusCallback = std::function<void(bool)>&&;
@@ -44,5 +44,5 @@ private:
     static std::function<void(bool)> jsStateProfilerStatusCallback_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_LAYOUT_INSPECTOR_H

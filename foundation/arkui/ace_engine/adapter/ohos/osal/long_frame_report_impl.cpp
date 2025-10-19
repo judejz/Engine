@@ -20,7 +20,7 @@
 #include "base/longframe/long_frame_report.h"
 #include "base/ressched/ressched_report.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int32_t LONG_FRAME_EVENT_DELAY = 10000;
 }
@@ -50,4 +50,4 @@ void ILongFrame::ReportEndEvent()
     static_cast<LongFrameReportImpl*>(reporter)->CancelEvent();
     delete static_cast<LongFrameReportImpl*>(reporter);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

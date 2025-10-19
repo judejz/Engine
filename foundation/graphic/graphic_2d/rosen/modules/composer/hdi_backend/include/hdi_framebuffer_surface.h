@@ -24,7 +24,7 @@
 #include <sync_fence.h>
 #include "surface_buffer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct FrameBufferEntry {
     FrameBufferEntry(sptr<SurfaceBuffer> buf, sptr<SyncFence> fence, int64_t timeStamp, const Rect& damage)
@@ -41,7 +41,7 @@ struct FrameBufferEntry {
 class HdiFramebufferSurface : public RefBase {
 public:
     static sptr<HdiFramebufferSurface> CreateFramebufferSurface();
-    sptr<OHOS::Surface> GetSurface();
+    sptr<Keels::Surface> GetSurface();
     std::unique_ptr<FrameBufferEntry> GetFramebuffer();
     uint32_t GetBufferQueueSize();
     int32_t ReleaseFramebuffer(sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& releaseFence);
@@ -51,8 +51,8 @@ public:
 private:
     mutable std::mutex mutex_;
     std::condition_variable bufferCond_;
-    sptr<OHOS::IConsumerSurface> consumerSurface_ = nullptr;
-    sptr<OHOS::Surface> producerSurface_ = nullptr;
+    sptr<Keels::IConsumerSurface> consumerSurface_ = nullptr;
+    sptr<Keels::Surface> producerSurface_ = nullptr;
     std::queue<std::unique_ptr<FrameBufferEntry>> availableBuffers_;
 
     static constexpr uint32_t MAX_BUFFER_SIZE = 3;
@@ -61,13 +61,13 @@ private:
     virtual ~HdiFramebufferSurface() noexcept;
 
     void OnBufferAvailable();
-    OHOS::SurfaceError SetBufferQueueSize(uint32_t bufferSize);
-    OHOS::SurfaceError CreateSurface();
+    Keels::SurfaceError SetBufferQueueSize(uint32_t bufferSize);
+    Keels::SurfaceError CreateSurface();
 
     friend class BufferConsumerListener;
     sptr<IBufferConsumerListener> listener_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HDI_BACKEND_HDI_FRAMEBUFFER_SURFACE_H

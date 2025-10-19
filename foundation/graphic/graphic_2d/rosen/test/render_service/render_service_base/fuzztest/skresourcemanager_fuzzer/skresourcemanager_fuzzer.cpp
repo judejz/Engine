@@ -28,7 +28,7 @@
 #include "draw/surface.h"
 #include "image/image.h"
 #include "pipeline/sk_resource_manager.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -82,13 +82,13 @@ bool DoReleaseResource(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoHoldResource(data, size);
-    OHOS::Rosen::DoReleaseResource(data, size);
+    Keels::Rosen::DoHoldResource(data, size);
+    Keels::Rosen::DoReleaseResource(data, size);
     return 0;
 }

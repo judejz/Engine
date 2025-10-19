@@ -24,7 +24,7 @@
 #include <securec.h>
 #include "utils/utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 constexpr int FIRST_ELEMENT = 0;
@@ -454,4 +454,4 @@ void ThemePackManager::UpdateUserId(int32_t userId)
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

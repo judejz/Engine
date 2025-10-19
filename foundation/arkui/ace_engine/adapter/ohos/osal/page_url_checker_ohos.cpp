@@ -30,7 +30,7 @@
 #include "system_ability_definition.h"
 #include "want.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const char BUNDLE_TAG[] = "@bundle:";
 constexpr size_t BUNDLE_START_POS = 8;
 constexpr int32_t SILENT_INSTALL_SUCCESS = 0;
@@ -204,7 +204,7 @@ void PageUrlCheckerOhos::LoadPageUrl(const std::string& url, const std::function
 
     auto appInfo = context_->GetApplicationInfo();
     if (appInfo) {
-        std::vector<OHOS::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
+        std::vector<Keels::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
         auto res = std::any_of(moduleList.begin(), moduleList.end(),
             [moduleName](const auto& module) { return module.moduleName == moduleName; });
         if (res) {
@@ -318,4 +318,4 @@ void PageUrlCheckerOhos::SetModuleNameCallback(std::function<std::string(const s
 {
     moduleNameCallback_ = std::move(callback);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

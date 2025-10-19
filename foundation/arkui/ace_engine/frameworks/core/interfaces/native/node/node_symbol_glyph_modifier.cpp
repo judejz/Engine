@@ -25,7 +25,7 @@
 #include "frameworks/core/components/common/properties/text_style.h"
 #include "frameworks/core/components_ng/pattern/symbol/symbol_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 FontWeight ConvertStrToFontWeight(ArkUI_CharPtr weight, FontWeight defaultFontWeight = FontWeight::NORMAL)
 {
@@ -79,16 +79,16 @@ void SetFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSize, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
 
-    if (fontSize < 0 || unitEnum < OHOS::Ace::DimensionUnit::PX || unitEnum > OHOS::Ace::DimensionUnit::CALC ||
-        unitEnum == OHOS::Ace::DimensionUnit::PERCENT) {
+    if (fontSize < 0 || unitEnum < Keels::Ace::DimensionUnit::PX || unitEnum > Keels::Ace::DimensionUnit::CALC ||
+        unitEnum == Keels::Ace::DimensionUnit::PERCENT) {
         auto theme = GetTheme<TextTheme>();
         CHECK_NULL_VOID(theme);
         CalcDimension fontSize = theme->GetTextStyle().GetFontSize();
         SymbolModelNG::SetFontSize(frameNode, fontSize);
     } else {
-        SymbolModelNG::SetFontSize(frameNode, Dimension(fontSize, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+        SymbolModelNG::SetFontSize(frameNode, Dimension(fontSize, static_cast<Keels::Ace::DimensionUnit>(unit)));
     }
 }
 
@@ -200,4 +200,4 @@ const CJUISymbolGlyphModifier* GetCJUISymbolGlyphModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

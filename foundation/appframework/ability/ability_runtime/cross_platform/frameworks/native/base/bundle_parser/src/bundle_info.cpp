@@ -17,7 +17,7 @@
 
 #include "json_util.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace {
 const std::string BUNDLE_INFO_NAME = "name";
@@ -278,4 +278,4 @@ void from_json(const nlohmann::json& jsonObject, BundleInfo& bundleInfo)
     }
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

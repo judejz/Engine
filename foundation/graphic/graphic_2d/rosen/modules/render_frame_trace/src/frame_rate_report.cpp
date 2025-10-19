@@ -31,9 +31,9 @@ bool FrameRateReport::SendFrameRates(const std::unordered_map<int, uint32_t>& ra
         return true;
     }
 #ifdef QOS_MANAGER
-    OHOS::ConcurrentTask::DeadlineReply ddlReply;
-    OHOS::ConcurrentTask::ConcurrentTaskClient::GetInstance().QueryDeadline(
-        OHOS::ConcurrentTask::DDL_RATE, ddlReply, rates);
+    Keels::ConcurrentTask::DeadlineReply ddlReply;
+    Keels::ConcurrentTask::ConcurrentTaskClient::GetInstance().QueryDeadline(
+        Keels::ConcurrentTask::DDL_RATE, ddlReply, rates);
     return ddlReply.setStatus;
 #else
     return true;
@@ -50,8 +50,8 @@ void FrameRateReport::SendFrameRatesToRss(const std::unordered_map<int, uint32_t
     for (auto it = rates.begin(); it != rates.end(); ++it) {
         mapPayload[std::to_string(it->first)] = std::to_string(it->second);
     }
-    OHOS::ResourceSchedule::ResSchedClient::GetInstance().ReportData(
-        OHOS::ResourceSchedule::ResType::RES_TYPE_FRAME_RATE_REPORT, 0, mapPayload);
+    Keels::ResourceSchedule::ResSchedClient::GetInstance().ReportData(
+        Keels::ResourceSchedule::ResType::RES_TYPE_FRAME_RATE_REPORT, 0, mapPayload);
 #endif
 }
 

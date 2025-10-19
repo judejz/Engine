@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSSurfaceHandlerTest : public testing::Test, public IBufferConsumerListenerClazz {
 public:
     static inline NodeId id;
@@ -312,4 +312,4 @@ HWTEST_F(RSSurfaceHandlerTest, GetBufferFromCache003, TestSize.Level2)
     rSSurfaceHandlerPtr_->ReleaseBuffer(buffer2);
 }
 #endif
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

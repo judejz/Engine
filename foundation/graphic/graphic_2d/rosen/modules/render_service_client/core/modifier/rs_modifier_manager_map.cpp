@@ -17,7 +17,7 @@
 
 #include "modifier/rs_modifier_manager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::shared_ptr<RSModifierManagerMap> RSModifierManagerMap::instance_ =
     std::shared_ptr<RSModifierManagerMap>(new RSModifierManagerMap());
@@ -37,4 +37,4 @@ const std::shared_ptr<RSModifierManager>& RSModifierManagerMap::GetModifierManag
     return manager;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

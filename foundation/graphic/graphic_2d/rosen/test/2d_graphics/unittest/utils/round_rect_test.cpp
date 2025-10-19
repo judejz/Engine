@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class RoundRectTest : public testing::Test {
@@ -192,4 +192,4 @@ HWTEST_F(RoundRectTest, RoundRectRoundRectOffsetTest002, TestSize.Level1)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

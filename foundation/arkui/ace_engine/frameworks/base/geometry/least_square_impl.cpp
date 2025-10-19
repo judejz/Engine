@@ -18,7 +18,7 @@
 #include "base/geometry/matrix3.h"
 #include "base/geometry/matrix4.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 bool LeastSquareImpl::GetLeastSquareParams(std::vector<double>& params)
 {
     if (xVals_.size() <= 1 || ((paramsNum_ != Matrix3::DIMENSION) && (paramsNum_ != Matrix4::DIMENSION))) {
@@ -89,4 +89,4 @@ bool LeastSquareImpl::GetLeastSquareParams(std::vector<double>& params)
     }
     return ret;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

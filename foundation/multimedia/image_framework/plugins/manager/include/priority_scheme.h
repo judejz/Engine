@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 enum class PriorityType : int32_t {
     PRIORITY_TYPE_NULL,
@@ -48,6 +48,6 @@ private:
     std::string attrKey_;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PRIORITY_SCHEME_H

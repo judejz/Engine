@@ -27,7 +27,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension DRAG_ICON_WIDTH = 64.0_vp;
 constexpr Dimension DRAG_ICON_HEIGHT = 24.0_vp;
@@ -63,4 +63,4 @@ std::optional<SizeF> DragBarLayoutAlgorithm::MeasureContent(
     return idealSize;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

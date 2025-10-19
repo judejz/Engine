@@ -36,7 +36,7 @@
         continue;                \
     }
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class DistributedUI {
 public:
     enum UpdateType : uint8_t {
@@ -129,6 +129,6 @@ private:
     std::unordered_map<int32_t, std::size_t> nodeHashs_;
     std::list<RefPtr<NG::UINode>> sinkPageChildren_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_DISTRIBUTE_UI_H

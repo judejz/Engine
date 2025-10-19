@@ -28,7 +28,7 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_hdr_manager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSCanvasNode::SharedPtr RSCanvasNode::Create(bool isRenderServiceNode, bool isTextureExportNode)
 {
@@ -176,4 +176,4 @@ void RSCanvasNode::SetBoundsChangedCallback(BoundsChangedCallback callback)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

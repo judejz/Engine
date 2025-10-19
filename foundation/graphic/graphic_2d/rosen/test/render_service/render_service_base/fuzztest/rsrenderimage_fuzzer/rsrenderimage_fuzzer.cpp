@@ -28,7 +28,7 @@
 #include "render/rs_shader.h"
 #include "render/rs_shadow.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -349,19 +349,19 @@ bool RSShadowFuzzTest(const uint8_t* data, size_t size)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::RSBlurFilterFuzzTest(data, size);
-    OHOS::Rosen::RSBorderFuzzTest(data, size);
-    OHOS::Rosen::RSImageCacheFuzzTest(data, size);
-    OHOS::Rosen::RSImageFuzzTest(data, size);
-    OHOS::Rosen::RSMaskFuzzTest(data, size);
-    OHOS::Rosen::RSPathFuzzTest(data, size);
-    OHOS::Rosen::RSShaderFuzzTest(data, size);
-    OHOS::Rosen::RSShadowFuzzTest(data, size);
+    Keels::Rosen::RSBlurFilterFuzzTest(data, size);
+    Keels::Rosen::RSBorderFuzzTest(data, size);
+    Keels::Rosen::RSImageCacheFuzzTest(data, size);
+    Keels::Rosen::RSImageFuzzTest(data, size);
+    Keels::Rosen::RSMaskFuzzTest(data, size);
+    Keels::Rosen::RSPathFuzzTest(data, size);
+    Keels::Rosen::RSShaderFuzzTest(data, size);
+    Keels::Rosen::RSShadowFuzzTest(data, size);
     return 0;
 }

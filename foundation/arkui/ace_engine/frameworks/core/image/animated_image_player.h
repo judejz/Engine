@@ -27,7 +27,7 @@
 #include "core/image/image_source_info.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class AnimatedImagePlayer : public virtual AceType {
     DECLARE_ACE_TYPE(AnimatedImagePlayer, AceType);
@@ -132,6 +132,6 @@ private:
     int32_t lastRequiredFrameIndex_ = -1;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_ANIMATED_IMAGE_PLAYER_H

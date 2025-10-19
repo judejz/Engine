@@ -19,10 +19,10 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/form_link/form_link_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT FormLinkModelNG : public OHOS::Ace::FormLinkModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT FormLinkModelNG : public Keels::Ace::FormLinkModel {
 public:
     void Create(const std::string& action) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FORM_LINK_MODEL_NG_H

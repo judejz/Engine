@@ -31,7 +31,7 @@
 #undef LOG_TAG
 #define LOG_TAG "WebpDecoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 using namespace Media;
@@ -486,7 +486,7 @@ static bool DmaMemoryCreate(DecodeContext& context, const uint32_t& byteCount, c
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return false;
     }
@@ -523,4 +523,4 @@ bool WebpDecoder::AllocOutputBuffer(DecodeContext& context, bool isIncremental)
     return true;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

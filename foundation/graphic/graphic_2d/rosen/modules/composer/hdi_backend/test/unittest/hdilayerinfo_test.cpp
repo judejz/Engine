@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HdiLayerInfoTest : public testing::Test {
 public:
@@ -347,7 +347,7 @@ HWTEST_F(HdiLayerInfoTest, TunnelHandle002, Function | MediumTest | Level1)
 
     uint32_t reserveInts = 1;
     GraphicExtDataHandle* handleSet = AllocExtDataHandle(reserveInts);
-    ASSERT_EQ(tunnelHandle->SetHandle(handleSet), OHOS::GSERROR_OK);
+    ASSERT_EQ(tunnelHandle->SetHandle(handleSet), Keels::GSERROR_OK);
     ASSERT_NE(tunnelHandle, nullptr);
     HdiLayerInfoTest::hdiLayerInfo_->SetTunnelHandle(tunnelHandle);
     ASSERT_EQ(HdiLayerInfoTest::hdiLayerInfo_->GetTunnelHandle()->GetHandle()->fd, tunnelHandle->GetHandle()->fd);
@@ -589,4 +589,4 @@ HWTEST_F(HdiLayerInfoTest, SetLayerMaskInfo002, Function | MediumTest | Level1)
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -33,7 +33,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 
 namespace vulkan::loader {
 class VulkanLoaderUnitTest : public testing::Test {
@@ -182,7 +182,7 @@ OHNativeWindow* VulkanLoaderUnitTest::CreateNativeWindow(std::string name)
     struct RSSurfaceNodeConfig rsSurfaceNodeConfig;
     rsSurfaceNodeConfig.SurfaceNodeName = "createSurface_test";
     auto surfaceNode = RSSurfaceNode::Create(rsSurfaceNodeConfig, RSSurfaceNodeType::DEFAULT);
-    OHOS::sptr<OHOS::Surface> surf = surfaceNode->GetSurface();
+    Keels::sptr<Keels::Surface> surf = surfaceNode->GetSurface();
     OHNativeWindow* nativeWindow = CreateNativeWindowFromSurface(&surf);
     return nativeWindow;
 }
@@ -1066,7 +1066,7 @@ HWTEST_F(VulkanLoaderUnitTest, translateNativeToVulkanTransform_Test, TestSize.L
         VkSurfaceKHR surface = VK_NULL_HANDLE;
         for (decltype(transformArray.size()) i = 0; i < transformArray.size(); i++) {
             int res = NativeWindowSetTransformHint(nativeWindow, transformArray[i]);
-            EXPECT_EQ(res, OHOS::GSERROR_OK);
+            EXPECT_EQ(res, Keels::GSERROR_OK);
 
             VkSurfaceCreateInfoOHOS surfaceCreateInfo = {};
             surfaceCreateInfo.sType = VK_STRUCTURE_TYPE_SURFACE_CREATE_INFO_OHOS;

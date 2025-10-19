@@ -20,7 +20,7 @@
 #include "modifier/rs_modifier_type.h"
 #include "rs_frame_rate_range.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderPropertyBase;
 using FrameRateGetFunc = std::function<int32_t(RSPropertyUnit, float)>;
@@ -54,6 +54,6 @@ private:
     std::unordered_map<PropertyId, std::pair<PropertyValue, FrameRateRange>> decisionElements_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_ANIMATION_RS_ANIMATION_RATE_DECIDER_H

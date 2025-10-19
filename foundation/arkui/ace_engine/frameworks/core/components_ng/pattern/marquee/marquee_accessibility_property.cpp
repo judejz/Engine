@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/marquee/marquee_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string MarqueeAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -34,4 +34,4 @@ std::string MarqueeAccessibilityProperty::GetGroupText(bool) const
 {
     return GetText();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,7 +20,7 @@
 #include "base/log/event_report.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 constexpr uint32_t KEYBOARD_SHOW_DELAY_TIME = 50;
 
@@ -74,4 +74,4 @@ bool TextInputConnectionImpl::Attached(int32_t instanceId)
     return TextInputClientHandler::GetInstance().ConnectionIsCurrent(instanceId, this);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

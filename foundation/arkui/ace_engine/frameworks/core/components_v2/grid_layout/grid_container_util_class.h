@@ -23,7 +23,7 @@
 #include "base/memory/referenced.h"
 #include "core/components/common/layout/grid_container_info.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 
 constexpr int32_t DEFAULT_COLUMN_NUMBER = 12;
 struct GridContainerSize : public Referenced {
@@ -138,5 +138,5 @@ public:
     std::vector<std::string> breakpoints { "320vp", "600vp", "840vp" };
 };
 
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_GRID_LAYOUT_GRID_CONTAINER_UTIL_CLASS_H

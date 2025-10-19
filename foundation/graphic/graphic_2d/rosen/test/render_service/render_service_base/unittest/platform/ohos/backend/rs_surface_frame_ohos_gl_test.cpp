@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceFrameOhosGlTest : public testing::Test {
 public:
@@ -211,4 +211,4 @@ HWTEST_F(RSSurfaceFrameOhosGlTest, GetCanvasAndGetSurface001, TestSize.Level1)
     EXPECT_EQ(rsSurfaceTest2.GetSurface(), nullptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

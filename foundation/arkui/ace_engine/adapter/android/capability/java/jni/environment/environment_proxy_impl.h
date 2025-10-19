@@ -20,7 +20,7 @@
 
 #include "core/common/environment/environment_interface.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class EnvironmentProxyImpl final : public EnvironmentInterface {
 public:
@@ -32,6 +32,6 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(EnvironmentProxyImpl);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_ENVIRONMENT_PROXY_IMPL_H

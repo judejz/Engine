@@ -20,7 +20,7 @@
 
 #include "core/common/ime/constant.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 /**
  * Stands for what text is selected and how the directional is.
  * We use base/extent to indicate the start/end position because of uncertain direction.
@@ -73,5 +73,5 @@ struct TextCompose {
     // When paints caret, this is where the caret position is.
     int32_t extentOffset = -1;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_TEXT_COMPOSE_H

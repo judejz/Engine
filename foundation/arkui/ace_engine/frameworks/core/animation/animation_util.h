@@ -24,7 +24,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "frameworks/bridge/common/utils/transform_convertor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class AnimationUtil final {
 public:
@@ -92,6 +92,6 @@ private:
     RefPtr<ThemeConstants> themeConstants_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_ANIMATION_UTIL_H

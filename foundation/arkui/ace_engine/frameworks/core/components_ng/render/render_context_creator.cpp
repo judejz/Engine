@@ -21,7 +21,7 @@
 #endif
 #include "core/components_ng/render/render_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<RenderContext> RenderContext::Create()
 {
     if (SystemProperties::GetRosenBackendEnabled()) {
@@ -35,4 +35,4 @@ RefPtr<RenderContext> RenderContext::Create()
     return nullptr;
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

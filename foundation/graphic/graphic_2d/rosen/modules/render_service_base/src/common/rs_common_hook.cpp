@@ -15,7 +15,7 @@
 
 #include "common/rs_common_hook.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 RsCommonHook& RsCommonHook::Instance()
 {
     static RsCommonHook rch;
@@ -65,4 +65,4 @@ bool RsCommonHook::GetHardwareEnabledByBackgroundAlphaFlag() const
     return hardwareEnabledByBackgroundAlphaSkippedFlag_;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

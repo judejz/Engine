@@ -15,7 +15,7 @@
 
 #include "irregular_matrices.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 GridLayoutOptions GetOptionDemo1()
 {
     GridLayoutOptions option;
@@ -313,4 +313,4 @@ GridLayoutOptions GetOptionDemo16()
     option.getSizeByIndex = std::move(onGetIrregularSizeByIndex);
     return option;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

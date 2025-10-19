@@ -17,7 +17,7 @@
 
 #include "visual_effect_para.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class VisualEffect final {
 public:
@@ -38,5 +38,5 @@ private:
     std::vector<std::shared_ptr<VisualEffectPara>> visualEffectParas_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // UIEFFECT_EFFECT_VISUAL_EFFECT_H

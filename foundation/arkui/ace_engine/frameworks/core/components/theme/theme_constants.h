@@ -31,7 +31,7 @@
 #include "core/components/theme/resource_adapter.h"
 #include "core/components/theme/theme_attributes.h"
 #include "core/components/theme/theme_style.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT ThemeConstants : public AceType {
     DECLARE_ACE_TYPE(ThemeConstants, AceType);
@@ -386,6 +386,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ThemeConstants);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_THEME_CONSTANTS_H

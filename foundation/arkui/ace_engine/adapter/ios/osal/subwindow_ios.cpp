@@ -23,7 +23,7 @@
 #include "interfaces/inner_api/ace/viewport_config.h"
 #include "window_option.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const Rect MIN_WINDOW_HOT_AREA = Rect(0.0f, 0.0f, 1.0f, 1.0f);
 const std::string SUBWINDOW_PREFIX = "ARK_APP_SUBWINDOW_";
@@ -248,14 +248,14 @@ void SubwindowIos::HideWindow()
 
     ContainerModalUnFocus();
 
-    OHOS::Rosen::WMError ret = window_->Hide();
+    Keels::Rosen::WMError ret = window_->Hide();
     auto parentContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
     CHECK_NULL_VOID(parentContainer);
     if (parentContainer->IsScenceBoardWindow()) {
         window_->SetTouchable(true);
     }
 
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "Hide window failed with errCode: %{public}d", static_cast<int32_t>(ret));
         return;
     }
@@ -746,4 +746,4 @@ void SubwindowIos::HideEventColumn()
     ContainerScope scope(parentContainerId_);
     manager->RemoveEventColumn();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace GraphicsEffectEngine {
 
 using namespace Rosen;
@@ -105,4 +105,4 @@ HWTEST_F(GEWaterRippleFilterTest, ProcessImage004, TestSize.Level1)
     EXPECT_NE(geWaterRippleFilter->ProcessImage(canvas_, image_, src_, dst_), image_);
 }
 } // namespace GraphicsEffectEngine
-} // namespace OHOS
+} // namespace Keels

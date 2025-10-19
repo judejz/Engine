@@ -15,7 +15,7 @@
 
 #include "contrast_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 ContrastFilter::ContrastFilter()
 {
@@ -71,4 +71,4 @@ std::string ContrastFilter::GetFragmentShader()
     )SHADER";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

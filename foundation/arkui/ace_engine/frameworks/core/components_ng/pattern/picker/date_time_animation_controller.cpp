@@ -16,7 +16,7 @@
 #include "core/components_ng/layout/layout_property.h"
 #include "date_time_animation_controller.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t CHILD_SIZE = 3;
 constexpr double SEMI_CIRCLE_ANGEL = 180;
@@ -450,4 +450,4 @@ void DateTimeAnimationController::Play(bool isIn)
         PlayOutAnimation();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

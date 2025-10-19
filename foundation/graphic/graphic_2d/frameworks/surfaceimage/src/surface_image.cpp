@@ -32,7 +32,7 @@
 #include <GLES/gl.h>
 #include <GLES/glext.h>
 
-namespace OHOS {
+namespace Keels {
 namespace {
 // Get a uniqueID in a process
 static int GetProcessUniqueId()
@@ -441,4 +441,4 @@ SurfaceError SurfaceImage::ReleaseNativeWindowBuffer(OHNativeWindowBuffer* nativ
     NativeObjectUnreference(nativeWindowBuffer);
     return SURFACE_ERROR_OK;
 }
-} // namespace OHOS
+} // namespace Keels

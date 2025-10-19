@@ -22,7 +22,7 @@
 #include "application_context_adapter.h"
 #include "base/utils/string_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 AbilityDelegator::AbilityDelegator(
     const std::shared_ptr<AbilityRuntime::Platform::Context>& context, std::unique_ptr<TestRunner> runner)
@@ -715,4 +715,4 @@ void AbilityDelegator::RemoveUIContent(int32_t instanceId)
     }
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

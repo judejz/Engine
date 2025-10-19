@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/navrouter/navrouter_model_ng.h"
 #include "core/components/common/layout/constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SetNavRouteMode(ArkUINodeHandle node, int32_t mode)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -49,4 +49,4 @@ const CJUINavRouterModifier* GetCJUINavRouterModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

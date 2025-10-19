@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSVulkanContextTest : public testing::Test {
 public:
@@ -254,4 +254,4 @@ HWTEST_F(RSVulkanContextTest, SetIsProtected001, TestSize.Level1)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

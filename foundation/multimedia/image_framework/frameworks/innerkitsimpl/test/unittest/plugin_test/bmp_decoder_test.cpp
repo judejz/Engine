@@ -22,8 +22,8 @@
 #include "mock_data_stream.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace ImagePlugin {
 class BmpDecoderTest : public testing::Test {
 public:
@@ -709,4 +709,4 @@ HWTEST_F(BmpDecoderTest, SetDecodeOptionsTest008, TestSize.Level3)
     GTEST_LOG_(INFO) << "BmpDecoderTest: SetDecodeOptionsTest008 end";
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

@@ -18,7 +18,7 @@
 
 #include <set>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct GridItemSize {
     int32_t rows = 1;
     int32_t columns = 1;
@@ -69,6 +69,6 @@ struct GridLayoutOptions {
         return !operator==(options);
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_LAYOUT_OPTIONS_H

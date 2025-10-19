@@ -15,7 +15,7 @@
 
 #include "core/animation/animator.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 float Animator::scale_ = 1.0f;
 
 void Animator::SetDurationScale(float scale)
@@ -295,4 +295,4 @@ bool Animator::PrintVsyncInfoIfNeed() const
 {
     return false;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

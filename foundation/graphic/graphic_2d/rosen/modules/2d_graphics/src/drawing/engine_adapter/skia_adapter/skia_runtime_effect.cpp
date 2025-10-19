@@ -22,7 +22,7 @@
 #include "skia_adapter/skia_matrix.h"
 #include "skia_shader_effect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void SkiaRuntimeEffect::GlslToSksl(std::string& sksl, std::string& glsl)
@@ -130,4 +130,4 @@ void SkiaRuntimeEffect::SetRuntimeEffect(const sk_sp<SkRuntimeEffect>& skRuntime
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

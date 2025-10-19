@@ -27,7 +27,7 @@ namespace txt {
 class FontCollection;
 } // namespace txt
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RS_EXPORT FontCollection {
 public:
@@ -47,6 +47,6 @@ public:
     virtual void ClearCaches() = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_EXPORT_ROSEN_TEXT_FONT_COLLECTION_H

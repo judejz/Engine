@@ -20,7 +20,7 @@
 #include "include/core/SkCanvas.h"
 #include "include/core/SkImageInfo.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SoftwareRenderBackend : public IRenderBackend {
 public:
@@ -46,5 +46,5 @@ protected:
     std::shared_ptr<SkCanvas> skCanvas_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif
