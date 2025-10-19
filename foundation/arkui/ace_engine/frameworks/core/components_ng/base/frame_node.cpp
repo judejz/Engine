@@ -473,6 +473,10 @@ private:
 
 RefPtr<FrameNode> ohosRoot;
 
+void OhosResetNodeId() {
+    ElementRegister::GetInstance()->ResetUniqueId();
+}
+
 void OhosCreateFrameNodeTree() {
     OhosLogPrint("OhosCreateFrameNodeTree -1");
     OHOS::Ace::OhosSetLocal();
@@ -543,6 +547,7 @@ FrameNode::FrameNode(
     layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
     layoutProperty_->SetHost(WeakClaim(this));
     layoutSeperately_ = true;
+    OhosLogPrint("FrameNode::FrameNode tag=" + tag +",nodeId=" + std::to_string(nodeId));
 }
 
 FrameNode::~FrameNode()

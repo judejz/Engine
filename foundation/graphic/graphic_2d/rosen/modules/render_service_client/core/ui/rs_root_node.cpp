@@ -14,6 +14,7 @@
  */
 
 #include "ui/rs_root_node.h"
+#include <string>
 
 #include "command/rs_root_node_command.h"
 #include "pipeline/rs_node_map.h"
@@ -22,6 +23,8 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_surface_node.h"
 #include "ui/rs_ui_director.h"
+
+void OhosLogPrint(const std::string&msg);
 
 namespace OHOS {
 namespace Rosen {
@@ -59,6 +62,8 @@ std::shared_ptr<RSNode> RSRootNode::Create(bool isRenderServiceNode, bool isText
 
     std::shared_ptr<RSRootNode> node(new RSRootNode(isRenderServiceNode, isTextureExportNode));
     RSNodeMap::MutableInstance().RegisterNode(node);
+
+    OhosLogPrint("RSRootNode::Create id=" + std::to_string(node->GetId()));
 
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy == nullptr) {

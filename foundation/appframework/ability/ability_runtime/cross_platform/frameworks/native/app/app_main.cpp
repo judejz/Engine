@@ -59,6 +59,7 @@ namespace NG {
 void TxtFontCollectionWarmup();
 class FrameNode;
 void OhosCreateFrameNodeTree();
+void OhosResetNodeId();
 }
 
 } // namespace Ace
@@ -680,6 +681,7 @@ static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window)
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceDestroyed");
     OHOS::Rosen::StopRSRenderThread();
     OHOS::Rosen::DestroyOhosWindow();
+    OHOS::Ace::NG::OhosResetNodeId();
 }
 
 static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window) {
