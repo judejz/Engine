@@ -27,7 +27,7 @@
 #include "core/common/asset_manager_impl.h"
 #include "core/common/asset_mapping.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT FileAssetProviderImpl : public AssetProviderImpl {
     DECLARE_ACE_TYPE(FileAssetProviderImpl, AssetProviderImpl);
 
@@ -70,5 +70,5 @@ private:
     std::string packagePath_;
     std::vector<std::string> assetBasePaths_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_CPP_FILE_ASSET_PROVIDER_IMPL_H

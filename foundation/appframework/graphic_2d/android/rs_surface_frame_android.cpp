@@ -19,7 +19,7 @@
 #include "render_context/render_context.h"
 #include "rs_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSSurfaceFrameAndroid::RSSurfaceFrameAndroid(int32_t width, int32_t height) : width_(width), height_(height) {}
 
@@ -83,4 +83,4 @@ bool RSSurfaceFrameAndroid::CreateSurface()
     return surface_ != nullptr;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

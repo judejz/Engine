@@ -40,7 +40,7 @@ void InitDffpMockVars(MockVars vars)
 }
 } // namespace
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 bool StdFilesystemExists(const std::string& p, std::error_code& ec)
@@ -201,4 +201,4 @@ HWTEST_F(DynamicFileFontProviderTest, LoadFont8, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

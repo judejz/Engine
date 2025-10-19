@@ -17,7 +17,7 @@
 
 #include "static_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Pen::Pen() noexcept
@@ -252,4 +252,4 @@ bool operator!=(const Pen& p1, const Pen& p2)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

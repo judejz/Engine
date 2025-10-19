@@ -33,7 +33,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr bool STOP_PROPAGATION_VALUE = true;
 constexpr int32_t TOUCH_TEST_RESULT_SIZE_1 = 1;
@@ -600,4 +600,4 @@ HWTEST_F(TouchEventTestNg, TouchEventTest006, TestSize.Level1)
     touchEventActuator->commonTouchEventCallback_ = AceType::MakeRefPtr<TouchEventImpl>(std::move(callback_1));
     EXPECT_TRUE(touchEventActuator->TriggerTouchCallBack(touchEvent));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

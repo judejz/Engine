@@ -24,7 +24,7 @@
 #include "core/common/udmf/unified_data.h"
 #include "core/components/form/resource/form_request_data.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const std::string DROP_TYPE_PLAIN_TEXT = "general.plain-text";
 const std::string DROP_TYPE_HYPERLINK = "general.hyperlink";
 struct PixelMapRecordDetails {
@@ -68,5 +68,5 @@ public:
     virtual void AddSpanStringRecord(const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data) = 0;
     virtual std::vector<uint8_t> GetSpanStringRecord(const RefPtr<UnifiedData>& unifiedData) = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

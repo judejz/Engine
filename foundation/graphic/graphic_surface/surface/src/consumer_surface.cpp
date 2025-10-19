@@ -21,7 +21,7 @@
 #include "buffer_queue_producer.h"
 #include "sync_fence.h"
 
-namespace OHOS {
+namespace Keels {
 sptr<Surface> Surface::CreateSurfaceAsConsumer(std::string name, bool isShared)
 {
     sptr<ConsumerSurface> surf = new ConsumerSurface(name, isShared);
@@ -773,4 +773,4 @@ GSError ConsumerSurface::ReleaseLastFlushedBuffer(sptr<SurfaceBuffer> buffer)
 {
     return GSERROR_NOT_SUPPORT;
 }
-} // namespace OHOS
+} // namespace Keels

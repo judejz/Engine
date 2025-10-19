@@ -18,7 +18,7 @@
 #include "impl_factory.h"
 #include "impl_interface/font_mgr_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 FontMgr::FontMgr(std::shared_ptr<FontMgrImpl> fontMgrImpl) noexcept : fontMgrImpl_(fontMgrImpl) {}
@@ -111,4 +111,4 @@ FontStyleSet* FontMgr::CreateStyleSet(int index) const
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

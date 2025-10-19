@@ -21,7 +21,7 @@
 #include "core/components/common/properties/alignment.h"
 #include "core/components_ng/pattern/grid_row/grid_row_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int XS = 0;
 constexpr int SM = 1;
 constexpr int MD = 2;
@@ -72,7 +72,7 @@ void InheritGridRowGutterOption(const RefPtr<V2::Gutter>& gutter, int32_t* gutte
     gutter->yXXl = Dimension(gutterSizeArray[Y_XXL], DimensionUnit::VP);
 }
 
-void InheritGridRowOption(const RefPtr<OHOS::Ace::V2::GridContainerSize>& gridContainerSize,
+void InheritGridRowOption(const RefPtr<Keels::Ace::V2::GridContainerSize>& gridContainerSize,
     int32_t* containerSizeArray, int32_t size, int32_t defaultVal)
 {
     if (containerSizeArray[0] == -1) {
@@ -209,4 +209,4 @@ const CJUIGridRowModifier* GetCJUIGridRowModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -26,11 +26,11 @@
 #endif
 #include "core/components_ng/render/render_surface.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRecordingCanvas;
 }
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class Pattern;
 
 class WebContentModifier : public ContentModifier {
@@ -42,6 +42,6 @@ public:
     void onDraw(DrawingContext& drawingContext) override;
     RefPtr<NG::RenderSurface> renderSuface_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

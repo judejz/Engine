@@ -19,7 +19,7 @@
 #include "platform/common/rs_log.h"
 #include "sandbox_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class StartAnimationErrorCode : int32_t {
     SUCCESS = 0,
@@ -405,4 +405,4 @@ void RSInteractiveImplictAnimator::CallFinishCallback()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

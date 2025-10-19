@@ -19,7 +19,7 @@
 #include "draw/canvas.h"
 #include "recording/cmd_list.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DrawOpItem;
@@ -214,6 +214,6 @@ private:
 using DrawCmdListPtr = std::shared_ptr<DrawCmdList>;
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // DRAW_CMD_LIST_H

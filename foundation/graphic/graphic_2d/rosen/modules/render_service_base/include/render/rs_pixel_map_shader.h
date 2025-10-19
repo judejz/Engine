@@ -19,7 +19,7 @@
 #include "pixel_map.h"
 #include "utils/extend_object.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSPixelMapShader : public Drawing::ExtendObject {
 public:
@@ -42,6 +42,6 @@ private:
     Drawing::Matrix matrix_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_PIXEL_MAP_SHADER_H

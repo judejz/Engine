@@ -29,7 +29,7 @@
 #include "recording/draw_cmd_list.h"
 #include "utils/matrix.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSProperties;
 class RSPaintFilterCanvas;
@@ -320,6 +320,6 @@ DECLARE_NOANIMATABLE_MODIFIER(Particles, RSRenderParticleVector, PARTICLE, Foreg
 #undef DECLARE_ANIMATABLE_MODIFIER
 #undef DECLARE_NOANIMATABLE_MODIFIER
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_RENDER_MODIFIER_H

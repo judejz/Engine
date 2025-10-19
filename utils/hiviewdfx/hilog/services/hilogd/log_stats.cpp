@@ -20,7 +20,7 @@
 
 #include "log_stats.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 
@@ -291,4 +291,4 @@ void LogStats::Print()
     }
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

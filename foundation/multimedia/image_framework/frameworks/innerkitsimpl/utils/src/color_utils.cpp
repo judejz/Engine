@@ -14,7 +14,7 @@
  */
 #include "color_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 enum CicpColorPrimaries {
     CICP_COLORPRIMARIES_UNKNOWN = 0,
@@ -191,4 +191,4 @@ void ColorUtils::ColorSpaceGetCicp(
 }
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

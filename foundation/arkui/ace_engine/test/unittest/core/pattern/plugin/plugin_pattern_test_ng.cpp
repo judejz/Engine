@@ -51,7 +51,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct CreateProperty {
     std::optional<double> maxValue = std::nullopt;
     std::optional<double> value = std::nullopt;
@@ -631,4 +631,4 @@ HWTEST_F(PluginPatternTestNg, PluginLayoutTestNg, TestSize.Level1)
     layout->Clone();
     layout.Reset();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

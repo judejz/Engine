@@ -20,7 +20,7 @@
 #include "base/log/log_wrapper.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<WantParamsWrap> WantParamsWrap::CreateWantWrap(napi_env env, napi_value value)
 {
     return AceType::MakeRefPtr<WantParamsWrapOhos>(env, value);
@@ -30,14 +30,14 @@ WantParamsWrapOhos::WantParamsWrapOhos(napi_env env, napi_value value)
     AppExecFwk::UnwrapWantParams(env, value, params_);
 }
 
-napi_value WantWrap::ConvertToNativeValue(const OHOS::AAFwk::Want& want, napi_env env)
+napi_value WantWrap::ConvertToNativeValue(const Keels::AAFwk::Want& want, napi_env env)
 {
-    return OHOS::AppExecFwk::WrapWant(env, want);
+    return Keels::AppExecFwk::WrapWant(env, want);
 }
 
-napi_value WantWrap::ConvertParamsToNativeValue(const OHOS::AAFwk::WantParams& wantParams, napi_env env)
+napi_value WantWrap::ConvertParamsToNativeValue(const Keels::AAFwk::WantParams& wantParams, napi_env env)
 {
-    return OHOS::AppExecFwk::WrapWantParams(env, wantParams);
+    return Keels::AppExecFwk::WrapWantParams(env, wantParams);
 }
 
 RefPtr<WantWrap> WantWrap::CreateWantWrap(napi_env env, napi_value value)
@@ -59,7 +59,7 @@ WantWrapOhos::WantWrapOhos(const AAFwk::Want& want) : want_(want) {}
 
 WantWrapOhos::WantWrapOhos(napi_env env, napi_value value)
 {
-    OHOS::AppExecFwk::UnwrapWant(env, value, want_);
+    Keels::AppExecFwk::UnwrapWant(env, value, want_);
 }
 
 WantWrapOhos::WantWrapOhos(const std::string& bundleName, const std::string& abilityName)
@@ -86,4 +86,4 @@ std::string WantWrapOhos::ToString() const
 {
     return want_.ToString();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

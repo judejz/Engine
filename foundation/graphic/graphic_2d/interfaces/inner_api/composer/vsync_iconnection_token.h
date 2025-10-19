@@ -19,7 +19,7 @@
 #include <iremote_broker.h>
 #include <iremote_proxy.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class VSyncIConnectionToken : public IRemoteBroker {
 public:
@@ -38,6 +38,6 @@ private:
     static inline BrokerDelegator<VSyncIConnectionTokenProxy> delegator_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // VSYNC_ICONNECTION_TOKEN_H

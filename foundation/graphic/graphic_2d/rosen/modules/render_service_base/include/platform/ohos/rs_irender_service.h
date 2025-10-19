@@ -18,7 +18,7 @@
 
 #include "rs_irender_service_connection.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSIConnectionToken : public IRemoteBroker {
 public:
@@ -38,6 +38,6 @@ public:
     virtual sptr<RSIRenderServiceConnection> CreateConnection(const sptr<RSIConnectionToken>& token) = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_TRANSACTION_RS_IRENDER_SERVICE_H

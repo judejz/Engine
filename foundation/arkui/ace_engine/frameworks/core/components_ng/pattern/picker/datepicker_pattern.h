@@ -33,7 +33,7 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/pattern/picker/datepicker_dialog_view.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 namespace {
 const Dimension FOCUS_PAINT_WIDTH = 2.0_vp;
@@ -777,6 +777,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(DatePickerPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATE_PICKER_DATE_PICKER_PATTERN_H

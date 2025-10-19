@@ -19,7 +19,7 @@
 #include <sys/stat.h>
 #include "unified_data.h"
 #include "visibility.h"
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 class API_EXPORT UnifiedDataHelper {
 public:
@@ -40,5 +40,5 @@ private:
     static std::string rootPath_;
 };
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels
 #endif // UDMF_UNIFIED_DATA_HELPER_H

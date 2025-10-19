@@ -15,7 +15,7 @@
 
 #include "texgine_string.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::string* TexgineString::GetString()
@@ -37,4 +37,4 @@ std::string TexgineString::ToString() const
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

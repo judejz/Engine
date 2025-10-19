@@ -34,10 +34,10 @@
 #undef LOG_TAG
 #define LOG_TAG "VpeUtils"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
-using namespace OHOS::HDI::Display::Graphic::Common::V1_0;
+using namespace Keels::HDI::Display::Graphic::Common::V1_0;
 static constexpr uint32_t TRANSFUNC_OFFSET = 8;
 static constexpr uint32_t MATRIX_OFFSET = 16;
 static constexpr uint32_t RANGE_OFFSET = 21;
@@ -482,4 +482,4 @@ void VpeUtils::CopySurfaceBufferInfo(sptr<SurfaceBuffer>& source, sptr<SurfaceBu
 }
 #endif
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

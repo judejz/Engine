@@ -22,7 +22,7 @@
 #include "core/components_ng/base/view_full_update_model.h"
 #include "core/pipeline/base/component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ViewFullUpdateModelImpl : public ViewFullUpdateModel {
 public:
@@ -30,5 +30,5 @@ public:
     bool MarkNeedUpdate(const WeakPtr<AceType>& node) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_VIEW_FULL_UPDATE_MODEL_IMPL_H

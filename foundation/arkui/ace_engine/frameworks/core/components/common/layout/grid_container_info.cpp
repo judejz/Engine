@@ -20,7 +20,7 @@
 #include "core/components/common/layout/grid_layout_info.h"
 #include "core/components/common/layout/grid_system_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 template<typename T>
 const T& GetValue(const T& current, const T& system, const T& defaultValue)
@@ -110,4 +110,4 @@ Dimension GridContainerInfo::GetMarginRight() const
     return marginRight_;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

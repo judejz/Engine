@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSVirtualScreenProcessorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -185,4 +185,4 @@ HWTEST_F(RSVirtualScreenProcessorTest, ProcessRcdSurfaceTest, TestSize.Level1)
     RSVirtualScreenProcessor rsVirtualScreenProcessor;
     rsVirtualScreenProcessor.ProcessRcdSurface(node);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

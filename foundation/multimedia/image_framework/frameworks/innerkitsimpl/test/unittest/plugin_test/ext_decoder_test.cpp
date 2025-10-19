@@ -27,10 +27,10 @@
 #include "file_source_stream.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::HDI::Base;
-using namespace OHOS::MultimediaPlugin;
-namespace OHOS {
+using namespace Keels::Media;
+using namespace Keels::HDI::Base;
+using namespace Keels::MultimediaPlugin;
+namespace Keels {
 namespace ImagePlugin {
 constexpr int32_t PIXEL_MAP_MAX_RAM_SIZE = 600 * 1024 * 1024;
 constexpr static int32_t ZERO = 0;
@@ -1120,4 +1120,4 @@ HWTEST_F(ExtDecoderTest, EncodeSdrImageTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ExtDecoderTest: EncodeSdrImageTest001 end";
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

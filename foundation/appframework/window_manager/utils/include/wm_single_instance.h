@@ -15,7 +15,7 @@
 
 #ifndef OHOS_WM_SINGLE_INSTANCE_H
 #define OHOS_WM_SINGLE_INSTANCE_H
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #define WM_DECLARE_SINGLE_INSTANCE_BASE(className)   \
 public:                                              \
@@ -39,5 +39,5 @@ protected:                                     \
     }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_SINGLE_INSTANCE_H

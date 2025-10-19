@@ -42,7 +42,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 const float ZERO = 0.0;
@@ -468,4 +468,4 @@ HWTEST_F(ShapePatternTestNg, GetChildrenSize002, TestSize.Level1)
     auto childFrame = shapeContainerLayoutAlgorithm->GetChildrenSize(&layoutWrapper, SizeF(0, 0));
     EXPECT_TRUE(childFrame.IsNonNegative());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

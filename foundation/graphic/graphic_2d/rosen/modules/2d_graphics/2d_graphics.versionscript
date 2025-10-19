@@ -16,10 +16,10 @@
         *;
     local:
         extern "C++" {
-            OHOS::Rosen::Drawing::Impl*;
-            OHOS::Rosen::Drawing::SkiaCamera*;
-            OHOS::Rosen::Drawing::SkiaPicture*;
-            OHOS::Rosen::Drawing::SkiaMask*;
-            OHOS::Rosen::Drawing::SkiaImpl*;
+            Keels::Rosen::Drawing::Impl*;
+            Keels::Rosen::Drawing::SkiaCamera*;
+            Keels::Rosen::Drawing::SkiaPicture*;
+            Keels::Rosen::Drawing::SkiaMask*;
+            Keels::Rosen::Drawing::SkiaImpl*;
         };
 };

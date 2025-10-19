@@ -17,7 +17,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const char PLUGIN_MANAGER_PARAM_NONE[] = "";
 const char PLUGIN_MANAGER_PARAM_AND[] = "#HWJS-&-#";
 const char PLUGIN_MANAGER_PARAM_VALUE[] = "value";
@@ -183,4 +183,4 @@ std::string PluginManagerResource::GetStringParam(const std::string& param, cons
     }
     return result;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

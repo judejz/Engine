@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class VSyncConnectionTest : public testing::Test {
 public:
@@ -130,4 +130,4 @@ HWTEST_F(VSyncConnectionTest, GetReceiveFd001, Function | MediumTest | Level3)
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

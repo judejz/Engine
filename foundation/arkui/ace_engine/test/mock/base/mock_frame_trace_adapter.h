@@ -19,7 +19,7 @@
 
 #include "base/thread/frame_trace_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockFrameTraceAdapter : public FrameTraceAdapter {
 public:
     MockFrameTraceAdapter() = default;
@@ -31,5 +31,5 @@ public:
     MOCK_METHOD0(IsEnabled, bool());
     MOCK_METHOD0(SetFrameTraceLimit, void());
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

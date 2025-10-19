@@ -38,7 +38,7 @@
 #include "core/pipeline/base/render_node.h"
 #include "core/pipeline/base/rosen_render_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr int32_t DOUBLE_WIDTH = 2;
@@ -1786,4 +1786,4 @@ void RosenDecorationPainter::PaintShadow(
 }
 #endif
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

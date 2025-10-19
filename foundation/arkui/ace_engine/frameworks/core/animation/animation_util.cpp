@@ -17,7 +17,7 @@
 
 #include "bridge/common/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int PARAMS_NUM = 4;
 constexpr int INITIAL_VELOCITY = 0;
@@ -150,4 +150,4 @@ Dimension AnimationUtil::ParseDimension(const std::string& value) const
     return ParseThemeReference<Dimension>(value, noRefFunc, idRefFunc, Dimension());
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

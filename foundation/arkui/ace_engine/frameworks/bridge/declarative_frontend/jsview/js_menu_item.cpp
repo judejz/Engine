@@ -24,7 +24,7 @@
 #include "bridge/declarative_frontend/ark_theme/theme_apply/js_menu_item_theme.h"
 #include "core/components_ng/pattern/symbol/symbol_source_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<MenuItemModel> MenuItemModel::instance_ = nullptr;
 std::mutex MenuItemModel::mutex_;
 
@@ -46,9 +46,9 @@ MenuItemModel* MenuItemModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSMenuItem::Create(const JSCallbackInfo& info)
 {
     if (info.Length() < 1 || (!info[0]->IsObject() && !info[0]->IsFunction())) {
@@ -349,4 +349,4 @@ void JSMenuItem::LabelFontColor(const JSCallbackInfo& info)
     }
     MenuItemModel::GetInstance()->SetLabelFontColor(color);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

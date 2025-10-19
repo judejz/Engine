@@ -18,7 +18,7 @@
 #include "base_obj.h"
 #include "refbase.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 class Long final : public Object, public ILong {
 public:
@@ -47,5 +47,5 @@ private:
     long value_;
 };
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_BASE_LONG_WRAPPER_H

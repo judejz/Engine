@@ -36,7 +36,7 @@
 
 #include "include/gpu/GrDirectContext.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr int32_t CORNER_SIZE = 4;
 #if defined(ROSEN_OHOS) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
@@ -880,4 +880,4 @@ bool DrawSurfaceBufferOpItem::CreateEglTextureId()
 #endif
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

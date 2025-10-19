@@ -17,7 +17,7 @@
 #include "impl_factory.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Vertices::Vertices() noexcept : verticesImplPtr_(ImplFactory::CreateVerticesImpl()) {}
@@ -90,4 +90,4 @@ std::shared_ptr<Vertices> Vertices::Builder::Detach()
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

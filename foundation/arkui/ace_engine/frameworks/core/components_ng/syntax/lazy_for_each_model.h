@@ -24,7 +24,7 @@
 #include "core/components_ng/syntax/lazy_for_each_builder.h"
 #include "core/components_ng/syntax/lazy_for_each_node.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class LazyForEachActuator : public AceType {
     DECLARE_ACE_TYPE(LazyForEachActuator, AceType)
@@ -42,6 +42,6 @@ public:
     virtual void OnMove(std::function<void(int32_t, int32_t)>&& onMove) = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_FOR_EACH_FOR_EACH_MODEL_H

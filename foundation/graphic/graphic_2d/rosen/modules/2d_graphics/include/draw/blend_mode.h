@@ -23,7 +23,7 @@
 #endif
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 enum class BlendMode {
@@ -59,5 +59,5 @@ enum class BlendMode {
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

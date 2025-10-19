@@ -15,7 +15,7 @@
 
 #include "float_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Float, Object, IFloat);
 
@@ -62,4 +62,4 @@ sptr<IFloat> Float::Parse(const std::string& str) /* [in] */
     return object;
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels

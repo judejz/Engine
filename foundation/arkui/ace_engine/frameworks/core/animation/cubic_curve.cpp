@@ -18,7 +18,7 @@
 #include "base/log/log_wrapper.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr float FRACTION_PARAMETER_MAX = 1.0f;
@@ -79,4 +79,4 @@ float CubicCurve::CalculateCubic(float a, float b, float m)
     return 3.0f * a * (1.0f - m) * (1.0f - m) * m + 3.0f * b * (1.0f - m) * m * m + m * m * m;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

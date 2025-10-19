@@ -21,8 +21,8 @@
 #include "resource_manager_impl.h"
 #include "rstate.h"
 
-using namespace OHOS::Global::Resource;
-using namespace OHOS::Ace::Napi;
+using namespace Keels::Global::Resource;
+using namespace Keels::Ace::Napi;
 
 struct NativeResourceManager {
     std::shared_ptr<ResourceManager> resManager = nullptr;

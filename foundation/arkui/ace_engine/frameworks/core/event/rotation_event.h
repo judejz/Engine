@@ -16,12 +16,12 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_ROTATION_EVENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_ROTATION_EVENT_H
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct RotationEvent final {
     double value = 0.0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_ROTATION_EVENT_H

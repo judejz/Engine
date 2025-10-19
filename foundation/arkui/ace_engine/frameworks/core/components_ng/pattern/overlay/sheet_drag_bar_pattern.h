@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/overlay/sheet_drag_bar_paint_property.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using ClickArrowCallback = std::function<void()>;
 
 class ACE_EXPORT SheetDragBarPattern : public Pattern {
@@ -89,5 +89,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SheetDragBarPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OVERLAY_SHEET_DRAG_BAR_PATTERN_H

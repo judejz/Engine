@@ -26,7 +26,7 @@
 #include "text_span.h"
 #include "symbol_animation_config.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 enum class DumpType {
@@ -97,7 +97,7 @@ public:
     bool operator==(const VariantSpan& rhs) const noexcept(false);
     bool operator!=(std::nullptr_t) const noexcept(false);
     bool operator!=(const VariantSpan& rhs) const noexcept(false);
-    void SetAnimation(const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
+    void SetAnimation(const std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)>&
             animationFunc)
     {
         if (animationFunc != nullptr && ts_ != nullptr) {
@@ -126,6 +126,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_VARIANT_SPAN_H

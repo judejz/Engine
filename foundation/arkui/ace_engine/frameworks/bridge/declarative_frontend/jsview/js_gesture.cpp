@@ -22,7 +22,7 @@
 #include "frameworks/bridge/declarative_frontend/engine/functions/js_gesture_function.h"
 #include "frameworks/core/gestures/timeout_gesture.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<GestureModel> GestureModel::instance_ = nullptr;
 std::mutex GestureModel::mutex_;
 GestureModel* GestureModel::GetInstance()
@@ -211,9 +211,9 @@ TimeoutGestureModel* TimeoutGestureModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr int32_t DEFAULT_TAP_FINGER = 1;
 constexpr int32_t DEFAULT_TAP_COUNT = 1;
@@ -736,4 +736,4 @@ void JSTimeoutGesture::JSBind(BindingTarget globalObj)
 
     JSClass<JSTimeoutGesture>::Bind<>(globalObj);
 }
-}; // namespace OHOS::Ace::Framework
+}; // namespace Keels::Ace::Framework

@@ -20,14 +20,14 @@
 #include "core/components/swiper/swiper_component.h"
 #include "core/components_ng/base/view_abstract_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 RefPtr<SwiperController> SwiperModelImpl::Create()
 {
-    std::list<RefPtr<OHOS::Ace::Component>> componentChildren;
-    RefPtr<OHOS::Ace::SwiperComponent> component = AceType::MakeRefPtr<OHOS::Ace::SwiperComponent>(componentChildren);
+    std::list<RefPtr<Keels::Ace::Component>> componentChildren;
+    RefPtr<Keels::Ace::SwiperComponent> component = AceType::MakeRefPtr<Keels::Ace::SwiperComponent>(componentChildren);
 
-    auto indicator = AceType::MakeRefPtr<OHOS::Ace::SwiperIndicator>();
+    auto indicator = AceType::MakeRefPtr<Keels::Ace::SwiperIndicator>();
     auto indicatorTheme = JSViewAbstract::GetTheme<SwiperIndicatorTheme>();
     if (indicatorTheme) {
         indicator->InitStyle(indicatorTheme);
@@ -48,7 +48,7 @@ RefPtr<SwiperController> SwiperModelImpl::Create()
 void SwiperModelImpl::SetDirection(Axis axis)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->SetAxis(axis);
     }
@@ -57,7 +57,7 @@ void SwiperModelImpl::SetDirection(Axis axis)
 void SwiperModelImpl::SetIndex(uint32_t index)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->SetIndex(index);
     }
@@ -66,7 +66,7 @@ void SwiperModelImpl::SetIndex(uint32_t index)
 void SwiperModelImpl::SetDisplayMode(SwiperDisplayMode displayMode)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (!swiper) {
         return;
     }
@@ -77,7 +77,7 @@ void SwiperModelImpl::SetDisplayMode(SwiperDisplayMode displayMode)
 void SwiperModelImpl::SetDisplayCount(int32_t displayCount)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (!swiper) {
         return;
     }
@@ -87,7 +87,7 @@ void SwiperModelImpl::SetDisplayCount(int32_t displayCount)
 void SwiperModelImpl::SetShowIndicator(bool showIndicator)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->SetShowIndicator(showIndicator);
         if (!showIndicator) {
@@ -99,7 +99,7 @@ void SwiperModelImpl::SetShowIndicator(bool showIndicator)
 void SwiperModelImpl::SetItemSpace(const Dimension& itemSpace)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->SetItemSpace(itemSpace);
     }
@@ -108,7 +108,7 @@ void SwiperModelImpl::SetItemSpace(const Dimension& itemSpace)
 void SwiperModelImpl::SetCachedCount(int32_t cachedCount)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->SetCachedSize(cachedCount);
     }
@@ -117,7 +117,7 @@ void SwiperModelImpl::SetCachedCount(int32_t cachedCount)
 void SwiperModelImpl::SetAutoPlay(bool autoPlay)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->SetAutoPlay(autoPlay);
     }
@@ -126,7 +126,7 @@ void SwiperModelImpl::SetAutoPlay(bool autoPlay)
 void SwiperModelImpl::SetAutoPlayInterval(uint32_t interval)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->SetAutoPlayInterval(interval);
     }
@@ -135,7 +135,7 @@ void SwiperModelImpl::SetAutoPlayInterval(uint32_t interval)
 void SwiperModelImpl::SetDuration(uint32_t duration)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->SetDuration(duration);
     }
@@ -144,7 +144,7 @@ void SwiperModelImpl::SetDuration(uint32_t duration)
 void SwiperModelImpl::SetLoop(bool loop)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->SetLoop(loop);
     }
@@ -153,7 +153,7 @@ void SwiperModelImpl::SetLoop(bool loop)
 void SwiperModelImpl::SetEnabled(bool enabled)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->SetDisabledStatus(!enabled);
     }
@@ -162,7 +162,7 @@ void SwiperModelImpl::SetEnabled(bool enabled)
 void SwiperModelImpl::SetDisableSwipe(bool disableSwipe)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->DisableSwipe(disableSwipe);
     }
@@ -171,7 +171,7 @@ void SwiperModelImpl::SetDisableSwipe(bool disableSwipe)
 void SwiperModelImpl::SetEdgeEffect(EdgeEffect edgeEffect)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (!swiper) {
         return;
     }
@@ -188,7 +188,7 @@ void SwiperModelImpl::SetEdgeEffect(EdgeEffect edgeEffect)
 void SwiperModelImpl::SetCurve(const RefPtr<Curve>& curve)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     swiper->SetCurve(curve);
 }
 
@@ -196,7 +196,7 @@ void SwiperModelImpl::SetOnChange(std::function<void(const BaseEventInfo* info)>
 {
     auto onChangeEvent = EventMarker(std::move(onChange));
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->SetChangeEventId(onChangeEvent);
     }
@@ -206,7 +206,7 @@ void SwiperModelImpl::SetOnAnimationStart(std::function<void(const BaseEventInfo
 {
     auto onAnimationStartEvent = EventMarker(std::move(onAnimationStart));
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->SetAnimationStartEventId(onAnimationStartEvent);
     }
@@ -216,7 +216,7 @@ void SwiperModelImpl::SetOnAnimationEnd(std::function<void(const BaseEventInfo* 
 {
     auto onAnimationEndEvent = EventMarker(std::move(onAnimationEnd));
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         swiper->SetAnimationEndEventId(onAnimationEndEvent);
     }
@@ -237,7 +237,7 @@ void SwiperModelImpl::SetRemoteMessageEventId(RemoteCallback&& remoteCallback)
 void SwiperModelImpl::SetIndicatorStyle(const SwiperParameters& swiperParameters)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         auto indicator = swiper->GetIndicator();
         if (!indicator) {
@@ -278,7 +278,7 @@ void SwiperModelImpl::SetOnClick(
     std::function<void(const BaseEventInfo* info, const RefPtr<V2::InspectorFunctionImpl>& impl)>&& value)
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     auto inspector = ViewStackProcessor::GetInstance()->GetInspectorComposedComponent();
     if (!inspector) {
         LOGE("fail to get inspector for on get click event marker");
@@ -301,7 +301,7 @@ void SwiperModelImpl::SetOnClick(
 void SwiperModelImpl::SetMainSwiperSizeWidth()
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         if (swiper->GetMainSwiperSize() == MainSwiperSize::MAX ||
             swiper->GetMainSwiperSize() == MainSwiperSize::MAX_Y) {
@@ -315,7 +315,7 @@ void SwiperModelImpl::SetMainSwiperSizeWidth()
 void SwiperModelImpl::SetMainSwiperSizeHeight()
 {
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
-    auto swiper = AceType::DynamicCast<OHOS::Ace::SwiperComponent>(component);
+    auto swiper = AceType::DynamicCast<Keels::Ace::SwiperComponent>(component);
     if (swiper) {
         if (swiper->GetMainSwiperSize() == MainSwiperSize::MAX ||
             swiper->GetMainSwiperSize() == MainSwiperSize::MAX_X) {
@@ -326,4 +326,4 @@ void SwiperModelImpl::SetMainSwiperSizeHeight()
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

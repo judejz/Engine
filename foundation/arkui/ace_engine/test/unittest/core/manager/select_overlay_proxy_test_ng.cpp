@@ -38,7 +38,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t NODE_ID = 143;
 constexpr int32_t NODE_ID_2 = 601;
@@ -173,4 +173,4 @@ HWTEST_F(SelectOverlayProxyTestNg, SelectOverlayProxyIsHandleShow001, TestSize.L
     auto selectOverlayProxy = AceType::MakeRefPtr<SelectOverlayProxy>(NODE_ID);
     EXPECT_FALSE(selectOverlayProxy->IsHandleShow());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

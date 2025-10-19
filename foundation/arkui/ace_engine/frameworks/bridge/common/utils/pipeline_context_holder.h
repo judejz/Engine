@@ -21,7 +21,7 @@
 #include "base/thread/task_executor.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class PipelineContextHolder {
 public:
@@ -67,5 +67,5 @@ private:
     RefPtr<PipelineBase> pipelineContext_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_PIPELINE_CONTEXT_HOLDER_H

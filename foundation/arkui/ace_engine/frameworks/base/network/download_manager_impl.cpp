@@ -40,7 +40,7 @@
         }                                                      \
     } while (0)
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int32_t MAXIMUM_WAITING_PERIOD = 2800;
 
@@ -424,4 +424,4 @@ extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_CreateDownloadManager()
 {
     return new DownloadManagerImpl();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

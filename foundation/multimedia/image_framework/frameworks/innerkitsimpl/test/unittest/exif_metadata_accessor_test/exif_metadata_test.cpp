@@ -22,10 +22,10 @@
 #include "exif_metadata_formatter.h"
 #include "image_log.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test_metadata.jpg";
 static const std::string IMAGE_INPUT_JPEG_BLANKEXIF_PATH = "/data/local/tmp/image/test_exif_blank.jpg";
@@ -1665,4 +1665,4 @@ HWTEST_F(ExifMetadataTest, RemoveBatch001, TestSize.Level3)
 }
 
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

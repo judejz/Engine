@@ -20,13 +20,13 @@
 #include "core/components/xcomponent/xcomponent_component_client.h"
 #include "bridge/declarative_frontend/jsview/js_xcomponent.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void XComponentModelImpl::Create(const std::optional<std::string>& id, XComponentType /* type */,
     const std::optional<std::string>& libraryname,
     const std::shared_ptr<InnerXComponentController>& xcomponentController)
 {
-    auto xcomponentComponent = AceType::MakeRefPtr<OHOS::Ace::XComponentComponent>("xcomponent");
+    auto xcomponentComponent = AceType::MakeRefPtr<Keels::Ace::XComponentComponent>("xcomponent");
     xcomponentComponent->SetId(id.value_or(""));
     xcomponentComponent->SetXComponentType("surface");
     xcomponentComponent->SetLibraryName(libraryname.value_or(""));
@@ -76,4 +76,4 @@ void XComponentModelImpl::SetOnDestroy(DestroyEvent&& onDestroy)
     xcomponentComponent->SetXComponentDestroyEventId(
         EventMarker([func = std::move(onDestroy)](const std::string& param) { func(); }));
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSAnimationCommandTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -208,4 +208,4 @@ HWTEST_F(RSAnimationCommandTest, InteractiveAnimator001, TestSize.Level1)
     AnimationCommandHelper::DestoryInteractiveAnimator(context, targetIdI);
     EXPECT_TRUE(context.GetInteractiveImplictAnimatorMap().GetInteractiveImplictAnimator(targetId) == nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

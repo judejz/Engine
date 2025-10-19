@@ -30,7 +30,7 @@
 #include "purgeable_mem_builder.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using TransColorProc = bool (*)(const uint8_t* in, uint32_t inCount, uint32_t* out, uint32_t outCount);
 using CustomFreePixelMap = void (*)(void* addr, void* context, uint32_t size);
@@ -243,13 +243,13 @@ public:
     }
 #ifdef IMAGE_COLORSPACE_FLAG
     // -------[inner api for ImageSource/ImagePacker codec] it will get a colorspace object pointer----begin----
-    NATIVEEXPORT void InnerSetColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace, bool direct = false);
-    NATIVEEXPORT OHOS::ColorManager::ColorSpace InnerGetGrColorSpace();
-    NATIVEEXPORT std::shared_ptr<OHOS::ColorManager::ColorSpace> InnerGetGrColorSpacePtr()
+    NATIVEEXPORT void InnerSetColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace, bool direct = false);
+    NATIVEEXPORT Keels::ColorManager::ColorSpace InnerGetGrColorSpace();
+    NATIVEEXPORT std::shared_ptr<Keels::ColorManager::ColorSpace> InnerGetGrColorSpacePtr()
     {
         return grColorSpace_;
     }
-    NATIVEEXPORT virtual uint32_t ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace);
+    NATIVEEXPORT virtual uint32_t ApplyColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace);
     // -------[inner api for ImageSource/ImagePacker codec] it will get a colorspace object pointer----end-------
 #endif
 
@@ -442,7 +442,7 @@ protected:
     Size astcrealSize_;
 
 #ifdef IMAGE_COLORSPACE_FLAG
-    std::shared_ptr<OHOS::ColorManager::ColorSpace> grColorSpace_ = nullptr;
+    std::shared_ptr<Keels::ColorManager::ColorSpace> grColorSpace_ = nullptr;
 #else
     std::shared_ptr<uint8_t> grColorSpace_ = nullptr;
 #endif
@@ -459,6 +459,6 @@ protected:
     bool toSdrColorIsSRGB_ = false;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_INCLUDE_PIXEL_MAP_H_

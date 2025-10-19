@@ -20,7 +20,7 @@
 #include "core/common/clipboard/clipboard.h"
 #include "adapter/preview/entrance/clipboard/clipboard_impl.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class ACE_FORCE_EXPORT ClipboardProxyImpl : public ClipboardInterface {
 public:
@@ -30,6 +30,6 @@ public:
     RefPtr<Clipboard> GetClipboard(const RefPtr<TaskExecutor>& taskExecutor) const override;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_PREVIEW_ENTRANCE_CLIPBOARD_CLIPBOARD_PROXY_IMPL_H

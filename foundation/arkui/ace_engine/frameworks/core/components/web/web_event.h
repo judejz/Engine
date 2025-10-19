@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "core/event/ace_events.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class WebHitTestType : int { EDIT = 0, EMAIL, HTTP, HTTP_IMG, IMG, MAP, PHONE, UNKNOWN };
 
@@ -1978,6 +1978,6 @@ private:
     std::vector<std::string> adsBlocked_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_WEB_WEB_EVENT_H

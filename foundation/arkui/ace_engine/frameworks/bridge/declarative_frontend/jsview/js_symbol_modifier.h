@@ -17,7 +17,7 @@
 
 #include "base/memory/ace_type.h"
 #include "core/components_ng/base/symbol_modifier.h"
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSSymbolGlyphModifier : public SymbolModifier {
     DECLARE_ACE_TYPE(JSSymbolGlyphModifier, SymbolModifier);
@@ -28,6 +28,6 @@ public:
     JSRef<JSVal> symbol_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SYMBOL_MODIFIER_H

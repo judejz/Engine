@@ -35,7 +35,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 
@@ -716,4 +716,4 @@ bool CalendarPaintMethod::IsOffDay(const CalendarDay& dayInfo) const
     }
     return false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

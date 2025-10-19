@@ -82,7 +82,7 @@ int32_t FreeBufferHandle(BufferHandle* handle)
     return 0;
 }
 
-namespace OHOS {
+namespace Keels {
 bool WriteBufferHandle(MessageParcel& parcel, const BufferHandle& handle)
 {
     if (!parcel.WriteUint32(handle.reserveFds) || !parcel.WriteUint32(handle.reserveInts) ||
@@ -172,4 +172,4 @@ BufferHandle* ReadBufferHandle(MessageParcel& parcel)
     }
     return handle;
 }
-} // namespace OHOS
+} // namespace Keels

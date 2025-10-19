@@ -27,7 +27,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum InterpolatorType : uint16_t {
@@ -105,6 +105,6 @@ private:
     std::function<float(float)> interpolateFunc_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_INTERPOLATOR_H

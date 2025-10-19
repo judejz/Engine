@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct ClockConfig final {
     // ratio of digit-radius and half of side length of clock-face-image.
@@ -46,6 +46,6 @@ struct ClockConfig final {
     std::string digitColorNight_ = "#00000000";
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DECLARATION_CLOCK_CLOCK_DECLARATION_H

@@ -20,7 +20,7 @@
 #include "core/animation/curve.h"
 #include "core/animation/interpolator.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 template<typename T>
 class ACE_FORCE_EXPORT Animation : public Interpolator, public ValueListenable<T> {
@@ -57,6 +57,6 @@ private:
     bool inited_ = false;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_ANIMATION_H

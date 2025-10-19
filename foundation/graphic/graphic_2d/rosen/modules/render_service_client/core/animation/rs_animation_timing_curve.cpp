@@ -22,7 +22,7 @@
 #include "common/rs_common_def.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 const RSAnimationTimingCurve RSAnimationTimingCurve::LINEAR =
     RSAnimationTimingCurve(std::make_shared<LinearInterpolator>());
@@ -128,4 +128,4 @@ std::shared_ptr<RSInterpolator> RSAnimationTimingCurve::GetInterpolator(int dura
     return interpolator_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -29,9 +29,9 @@
 #include "src/codec/SkJpegDecoderMgr.h"
 #include "src/codec/SkJpegCodec.h"
 
-namespace OHOS::ImagePlugin {
-using namespace OHOS::HDI::Codec::Image::V2_0;
-using namespace OHOS::HDI::Display::Buffer::V1_0;
+namespace Keels::ImagePlugin {
+using namespace Keels::HDI::Codec::Image::V2_0;
+using namespace Keels::HDI::Display::Buffer::V1_0;
 
 static std::mutex g_codecMtx;
 static sptr<ICodecImage> g_codecMgr;
@@ -58,7 +58,7 @@ static sptr<ICodecImage> GetCodecManager()
         return nullptr;
     }
     bool isDeathRecipientAdded = false;
-    const sptr<OHOS::IRemoteObject>& remote = OHOS::HDI::hdi_objcast<ICodecImage>(g_codecMgr);
+    const sptr<Keels::IRemoteObject>& remote = Keels::HDI::hdi_objcast<ICodecImage>(g_codecMgr);
     if (remote) {
         sptr<CodecJpegDeathRecipient> deathCallBack(new CodecJpegDeathRecipient());
         isDeathRecipientAdded = remote->AddDeathRecipient(deathCallBack);
@@ -102,7 +102,7 @@ JpegHardwareDecoder::~JpegHardwareDecoder()
 }
 
 // LCOV_EXCL_START
-bool JpegHardwareDecoder::IsHardwareDecodeSupported(const std::string& srcImgFormat, OHOS::Media::Size srcImgSize)
+bool JpegHardwareDecoder::IsHardwareDecodeSupported(const std::string& srcImgFormat, Keels::Media::Size srcImgSize)
 {
     if (hwDecoder_ == nullptr) {
         JPEG_HW_LOGE("failed to get hardware decoder!");
@@ -170,7 +170,7 @@ bool JpegHardwareDecoder::CheckInputColorFmt(SkCodec* codec)
 }
 
 uint32_t JpegHardwareDecoder::Decode(SkCodec* codec, ImagePlugin::InputDataStream* srcStream,
-    OHOS::Media::Size srcImgSize, uint32_t sampleSize, CodecImageBuffer& outputBuffer)
+    Keels::Media::Size srcImgSize, uint32_t sampleSize, CodecImageBuffer& outputBuffer)
 {
     LifeSpanTimer decodeTimer("jpeg hardware decode");
     JPEG_HW_LOGD("img=[%{public}ux%{public}u], sampleSize=%{public}u", srcImgSize.width, srcImgSize.height, sampleSize);
@@ -440,9 +440,9 @@ void JpegHardwareDecoder::RecycleAllocatedResource()
     }
 }
 
-OHOS::HDI::Display::Buffer::V1_0::IDisplayBuffer* JpegHardwareDecoder::GetBufferMgr()
+Keels::HDI::Display::Buffer::V1_0::IDisplayBuffer* JpegHardwareDecoder::GetBufferMgr()
 {
-    static OHOS::HDI::Display::Buffer::V1_0::IDisplayBuffer* staticBufferMgr = IDisplayBuffer::Get();
+    static Keels::HDI::Display::Buffer::V1_0::IDisplayBuffer* staticBufferMgr = IDisplayBuffer::Get();
     return staticBufferMgr;
 }
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

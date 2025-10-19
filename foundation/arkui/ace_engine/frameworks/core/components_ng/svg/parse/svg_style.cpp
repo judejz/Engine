@@ -15,7 +15,7 @@
 
 #include "frameworks/core/components_ng/svg/parse/svg_style.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<SvgNode> SvgStyle::Create()
 {
@@ -81,4 +81,4 @@ std::vector<std::string> SvgStyle::SplitString(const std::string& source, const 
     return res;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -15,7 +15,7 @@
 
 #include "adapter/preview/entrance/clipboard/clipboard_proxy_impl.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 ClipboardProxyImpl::ClipboardProxyImpl() {}
 
@@ -24,4 +24,4 @@ RefPtr<Clipboard> ClipboardProxyImpl::GetClipboard(const RefPtr<TaskExecutor>& t
     return AceType::MakeRefPtr<ClipboardImpl>(taskExecutor);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

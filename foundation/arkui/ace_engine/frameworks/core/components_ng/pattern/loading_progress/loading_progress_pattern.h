@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // ProgressPattern is the base class for text render node to perform paint progress.
 class LoadingProgressPattern : public Pattern {
     DECLARE_ACE_TYPE(LoadingProgressPattern, Pattern);
@@ -115,6 +115,6 @@ private:
     RefPtr<LoadingProgressModifier> loadingProgressModifier_;
     ACE_DISALLOW_COPY_AND_MOVE(LoadingProgressPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LOADING_PROGRESS_LOADING_PROGRESS_PATTERN_H

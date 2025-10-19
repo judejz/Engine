@@ -19,8 +19,8 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/qrcode/qrcode_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT QRCodeModelNG : public OHOS::Ace::QRCodeModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT QRCodeModelNG : public Keels::Ace::QRCodeModel {
 public:
     void Create(const std::string& value) override;
     void SetQRCodeColor(const Color& color) override;
@@ -31,5 +31,5 @@ public:
     static void SetQRBackgroundColor(FrameNode* frameNode, const Color& color);
     static void SetContentOpacity(FrameNode* frameNode, const double opacity);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_QRCODE_QRCODE_MODEL_NG_H

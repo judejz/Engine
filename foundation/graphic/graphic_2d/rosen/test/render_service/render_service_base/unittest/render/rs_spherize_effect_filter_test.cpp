@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSSpherizeEffectFilterTest : public testing::Test {
@@ -109,4 +109,4 @@ HWTEST_F(RSSpherizeEffectFilterTest, IsValidTest, TestSize.Level1)
     EXPECT_FALSE(effectFilter.IsValid());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

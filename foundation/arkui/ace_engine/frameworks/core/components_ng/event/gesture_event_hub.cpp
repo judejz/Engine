@@ -64,7 +64,7 @@
 #include "core/components_ng/pattern/web/cross_platform/web_pattern.h"
 #endif
 #endif
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 #if defined(PIXEL_MAP_SUPPORTED)
 constexpr int32_t CREATE_PIXELMAP_TIME = 30;
@@ -746,7 +746,7 @@ void GestureEventHub::HandleOnDragStart(const GestureEvent& info)
         SetMouseDragMonitorState(true);
     }
 
-    RefPtr<OHOS::Ace::DragEvent> event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    RefPtr<Keels::Ace::DragEvent> event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     if (frameNode->GetTag() == V2::WEB_ETS_TAG) {
         event->SetX(pipeline->ConvertPxToVp(Dimension(info.GetGlobalPoint().GetX(), DimensionUnit::PX)));
         event->SetY(pipeline->ConvertPxToVp(Dimension(info.GetGlobalPoint().GetY(), DimensionUnit::PX)));
@@ -835,7 +835,7 @@ void GestureEventHub::HandleOnDragStart(const GestureEvent& info)
 }
 
 void GestureEventHub::OnDragStart(const GestureEvent& info, const RefPtr<PipelineBase>& context,
-    const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& dragEvent)
+    const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<Keels::Ace::DragEvent>& dragEvent)
 {
     auto eventHub = eventHub_.Upgrade();
     CHECK_NULL_VOID(eventHub);
@@ -1218,7 +1218,7 @@ void GestureEventHub::HandleOnDragEnd(const GestureEvent& info)
         // Only the onDrop callback of dragged frame node is triggered.
         // The onDrop callback of target frame node is triggered in PipelineContext::OnDragEvent.
         if (eventHub->HasOnDrop() || eventHub->HasCustomerOnDrop()) {
-            RefPtr<OHOS::Ace::DragEvent> event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+            RefPtr<Keels::Ace::DragEvent> event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
             if (frameNode->GetTag() == V2::WEB_ETS_TAG) {
                 event->SetX(pipeline->ConvertPxToVp(Dimension(info.GetGlobalPoint().GetX(), DimensionUnit::PX)));
                 event->SetY(pipeline->ConvertPxToVp(Dimension(info.GetGlobalPoint().GetY(), DimensionUnit::PX)));
@@ -1552,7 +1552,7 @@ OnDragCallbackCore GestureEventHub::GetDragCallback(const RefPtr<PipelineBase>& 
     auto dragDropManager = pipeline->GetDragDropManager();
     CHECK_NULL_RETURN(dragDropManager, ret);
     auto eventManager = pipeline->GetEventManager();
-    RefPtr<OHOS::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    RefPtr<Keels::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     auto callback = [id = Container::CurrentId(), eventHub, dragEvent, taskScheduler, dragDropManager, eventManager](
                         const DragNotifyMsgCore& notifyMessage) {
         ContainerScope scope(id);
@@ -1695,7 +1695,7 @@ bool GestureEventHub::IsDragForbidden()
 }
 
 DragDropInfo GestureEventHub::GetDragDropInfo(const GestureEvent& info, const RefPtr<FrameNode> frameNode,
-    DragDropInfo& dragPreviewInfo, const RefPtr<OHOS::Ace::DragEvent>& dragEvent)
+    DragDropInfo& dragPreviewInfo, const RefPtr<Keels::Ace::DragEvent>& dragEvent)
 {
     DragDropInfo dragDropInfo;
     CHECK_NULL_RETURN(dragEventActuator_, dragDropInfo);
@@ -1729,7 +1729,7 @@ DragDropInfo GestureEventHub::GetDragDropInfo(const GestureEvent& info, const Re
 }
 
 RefPtr<UnifiedData> GestureEventHub::GetUnifiedData(
-    const std::string& frameTag, DragDropInfo& dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& dragEvent)
+    const std::string& frameTag, DragDropInfo& dragDropInfo, const RefPtr<Keels::Ace::DragEvent>& dragEvent)
 {
     auto eventHub = eventHub_.Upgrade();
     CHECK_NULL_RETURN(eventHub, nullptr);
@@ -1934,7 +1934,7 @@ void GestureEventHub::FireCustomerOnDragEnd(const RefPtr<PipelineBase>& context,
     CHECK_NULL_VOID(pipeline);
     auto dragDropManager = pipeline->GetDragDropManager();
     CHECK_NULL_VOID(dragDropManager);
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     CHECK_NULL_VOID(dragEvent);
     dragEvent->SetResult(DragRet::DRAG_FAIL);
     dragEvent->SetDragBehavior(DragBehavior::UNKNOWN);
@@ -2003,7 +2003,7 @@ void GestureEventHub::CheckImageDecode(std::list<RefPtr<FrameNode>>& imageNodes)
 }
 
 void GestureEventHub::StartDragForCustomBuilder(const GestureEvent& info, const RefPtr<PipelineBase>& pipeline,
-    const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& event)
+    const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<Keels::Ace::DragEvent>& event)
 {
     SnapshotParam param;
     param.delay = CREATE_PIXELMAP_TIME;
@@ -2047,4 +2047,4 @@ void GestureEventHub::SetMouseDragMonitorState(bool state)
     }
     TAG_LOGI(AceLogTag::ACE_DRAG, "Set mouse drag monitor state %{public}d success", state);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

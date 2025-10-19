@@ -17,7 +17,7 @@
 
 #include "frameworks/bridge/common/dom/dom_navigation_bar.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMNavigationMenu::DOMNavigationMenu(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -95,4 +95,4 @@ void DOMNavigationMenu::UpdateNavigationBar()
     pipelineContext->ScheduleUpdate(GetParentNode()->GetRootComponent());
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

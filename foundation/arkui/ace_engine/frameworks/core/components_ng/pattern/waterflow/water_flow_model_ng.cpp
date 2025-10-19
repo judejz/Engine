@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/waterflow/water_flow_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void WaterFlowModelNG::Create()
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -670,4 +670,4 @@ void WaterFlowModelNG::SetLayoutMode(FrameNode* frameNode, WaterFlowLayoutMode m
     CHECK_NULL_VOID(pattern);
     pattern->SetLayoutMode(mode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

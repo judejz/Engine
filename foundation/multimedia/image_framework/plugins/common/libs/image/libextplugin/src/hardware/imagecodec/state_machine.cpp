@@ -16,7 +16,7 @@
 #include "hardware/imagecodec/state_machine.h"
 #include "hardware/imagecodec/image_codec_log.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 void StateMachine::ChangeStateTo(const std::shared_ptr<State>& targetState)
 {
     if (currState_ == targetState) {
@@ -38,4 +38,4 @@ void StateMachine::OnMsgReceived(const MsgInfo& info)
 {
     currState_->OnMsgReceived(info);
 }
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

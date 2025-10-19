@@ -33,7 +33,7 @@
 class NativeEngine;
 typedef struct napi_value__* napi_value;
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime::Platform {
 class Context;
 class Configuration;
@@ -102,10 +102,10 @@ class Window : public RefBase {
 public:
     static bool Register(const std::shared_ptr<JNIEnv>& env);
     static std::shared_ptr<Window> Create(
-        std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context, JNIEnv* env, jobject windowView);
-    static std::shared_ptr<Window> CreateSubWindow(std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context,
-        std::shared_ptr<OHOS::Rosen::WindowOption> option);
-    static std::shared_ptr<Window> CreateDragWindow(std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context);
+        std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context, JNIEnv* env, jobject windowView);
+    static std::shared_ptr<Window> CreateSubWindow(std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context,
+        std::shared_ptr<Keels::Rosen::WindowOption> option);
+    static std::shared_ptr<Window> CreateDragWindow(std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context);
 
     explicit Window(std::shared_ptr<AbilityRuntime::Platform::Context> context);
     explicit Window(std::shared_ptr<AbilityRuntime::Platform::Context> context, uint32_t windowId);
@@ -114,7 +114,7 @@ public:
     static std::vector<std::shared_ptr<Window>> GetSubWindow(uint32_t parentId);
     static std::shared_ptr<Window> FindWindow(const std::string& name);
     static std::shared_ptr<Window> GetTopWindow(
-        const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context>& context);
+        const std::shared_ptr<Keels::AbilityRuntime::Platform::Context>& context);
 
     WMError ShowWindow();
     WMError MoveWindowTo(int32_t x, int32_t y);
@@ -147,7 +147,7 @@ public:
 
     bool IsSubWindow() const
     {
-        return windowType_ == OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
+        return windowType_ == Keels::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
     }
     // event process
     bool ProcessBackPressed();
@@ -275,7 +275,7 @@ public:
         return isForground_;
     }
 
-    void UpdateConfiguration(const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config);
+    void UpdateConfiguration(const std::shared_ptr<Keels::AbilityRuntime::Platform::Configuration>& config);
 
     int64_t GetVSyncPeriod()
     {
@@ -284,7 +284,7 @@ public:
 
     void SetUpThreadInfo();
 
-    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> GetContext() const
+    const std::shared_ptr<Keels::AbilityRuntime::Platform::Context> GetContext() const
     {
         return context_;
     }
@@ -350,7 +350,7 @@ private:
 
     jobject windowView_ = nullptr;
     std::shared_ptr<AbilityRuntime::Platform::Context> context_;
-    std::unique_ptr<OHOS::Ace::Platform::UIContent> uiContent_;
+    std::unique_ptr<Keels::Ace::Platform::UIContent> uiContent_;
 
     std::shared_ptr<VSyncReceiver> receiver_ = nullptr;
 
@@ -493,5 +493,5 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_VIRTUAL_RS_WINDOW_H

@@ -21,7 +21,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr float DRAG_BACKGROUND_OPACITY = 0.95f;
 /**
  * TextTheme defines color and styles of ThemeComponent. TextTheme should be built
@@ -120,6 +120,6 @@ private:
     bool isShowHandle_ = false;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_TEXT_THEME_H

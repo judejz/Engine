@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 /**
  * @brief an interface for package change listeners.
  *        Listeners need to register to PackageEventProxy to receive package change
@@ -40,6 +40,6 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(PackageChangeListener);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_PACKAGE_CHANGE_LISTENER_H

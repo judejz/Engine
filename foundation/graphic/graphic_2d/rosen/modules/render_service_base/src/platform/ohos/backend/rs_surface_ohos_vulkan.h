@@ -30,7 +30,7 @@
 #include "rs_surface_frame_ohos_vulkan.h"
 #include <surface.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct DestroySemaphoreInfo {
     PFN_vkDestroySemaphore mDestroyFunction;
@@ -104,6 +104,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RS_SURFACE_OHOS_VULKAN_H

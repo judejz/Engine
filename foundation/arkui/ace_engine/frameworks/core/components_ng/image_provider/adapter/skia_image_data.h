@@ -21,7 +21,7 @@
 #include "core/components_ng/image_provider/image_data.h"
 #include "core/components_ng/image_provider/svg_dom_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SkiaImageData : public ImageData {
     DECLARE_ACE_TYPE(SkiaImageData, ImageData);
@@ -42,6 +42,6 @@ private:
     sk_sp<SkData> skData_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_ADAPTER_SKIA_IMAGE_DATA_H

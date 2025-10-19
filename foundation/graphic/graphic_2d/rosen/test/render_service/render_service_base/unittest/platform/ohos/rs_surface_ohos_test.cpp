@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceOhosTest : public testing::Test {
 public:
@@ -161,4 +161,4 @@ HWTEST_F(RSSurfaceOhosTest, ClearAllBuffer, TestSize.Level1)
     ASSERT_EQ(rsSurfaceTwo->producer_, nullptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

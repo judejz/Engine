@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class ColorTest : public testing::Test {
@@ -673,4 +673,4 @@ HWTEST_F(ColorTest, OverrideNotEquals002, TestSize.Level1)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

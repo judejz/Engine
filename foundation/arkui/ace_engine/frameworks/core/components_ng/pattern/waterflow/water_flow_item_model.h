@@ -19,7 +19,7 @@
 #include <memory>
 #include <mutex>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class WaterFlowItemModel {
 public:
     static WaterFlowItemModel* GetInstance();
@@ -31,5 +31,5 @@ private:
     static std::unique_ptr<WaterFlowItemModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_ITEM_MODEL_H

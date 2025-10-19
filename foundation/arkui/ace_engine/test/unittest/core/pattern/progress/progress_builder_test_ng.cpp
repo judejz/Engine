@@ -46,7 +46,7 @@
 #include "core/components_ng/property/progress_mask_property.h"
 #include "core/components_ng/render/render_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 using namespace testing;
 using namespace testing::ext;
@@ -982,4 +982,4 @@ HWTEST_F(ProgressBuilderTestNg, ProgressConPatternTest019, TestSize.Level1)
     pattern_->SetBuilderFunc(node);
     pattern_->BuildContentModifierNode();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

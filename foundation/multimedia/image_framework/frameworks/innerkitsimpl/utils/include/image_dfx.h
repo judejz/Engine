@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 const uint16_t INNER_INTERFACE = 0;
 const uint16_t JS_INTERFACE = 1;
@@ -73,5 +73,5 @@ private:
 void ReportCreateImageSourceFault(uint32_t width, uint32_t height, std::string type, std::string message);
 void ReportEncodeFault(uint32_t width, uint32_t height, std::string mimeType, std::string message);
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_IMAGE_DFX_H

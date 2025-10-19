@@ -42,7 +42,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float SCROLL_WIDTH = 480.f;
 constexpr float SCROLL_HEIGHT = 800.f;
@@ -1810,4 +1810,4 @@ HWTEST_F(PatternLockTestNg, AddPassPointToChoosePoint, TestSize.Level1)
     patternLockPattern->AddPassPointToChoosePoint(2, 1, choosePoint);
     patternLockPattern->AddPassPointToChoosePoint(1, 2, choosePoint);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

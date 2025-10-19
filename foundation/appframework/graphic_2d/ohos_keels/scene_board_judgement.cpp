@@ -15,7 +15,7 @@
 
 #include "scene_board_judgement.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 bool SceneBoardJudgement::IsSceneBoardEnabled()
 {
@@ -30,4 +30,4 @@ std::ifstream& SceneBoardJudgement::SafeGetLine(std::ifstream& configFile, std::
 
 void SceneBoardJudgement::InitWithConfigFile(const char* filePath, bool& enabled) {}
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

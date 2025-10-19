@@ -26,7 +26,7 @@
 #include "core/components/theme/theme_manager.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /**
  * ToolBarTheme defines color and styles of ToolBar. ToolBarTheme should be built
@@ -166,6 +166,6 @@ private:
     Color iconMoreColor_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TOOL_BAR_TOOL_BAR_THEME_H

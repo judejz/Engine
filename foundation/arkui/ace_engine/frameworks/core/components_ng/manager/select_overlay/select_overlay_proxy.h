@@ -24,7 +24,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/components_ng/pattern/select_overlay/select_overlay_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // SelectOverlayProxy is the class to control select handle and select menu.
 class ACE_EXPORT SelectOverlayProxy : public virtual AceType {
@@ -78,6 +78,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayProxy);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_SELECT_OVERLAY_SELECT_OVERLAY_PROXY_H

@@ -23,7 +23,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/event/package/package_change_listener.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 /**
  * @class PackageEventProxy
  * @brief The PackageEventProxy class is responsible for managing package event subscriptions and notifying subscribers
@@ -56,5 +56,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(PackageEventProxy);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_PACKAGE_EVENT_PROXY_H

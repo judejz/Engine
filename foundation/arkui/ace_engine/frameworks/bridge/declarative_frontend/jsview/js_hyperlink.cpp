@@ -25,7 +25,7 @@
 #include "frameworks/core/components_ng/pattern/hyperlink/hyperlink_model.h"
 #include "frameworks/core/components_ng/pattern/hyperlink/hyperlink_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<HyperlinkModel> HyperlinkModel::instance_ = nullptr;
 std::mutex HyperlinkModel::mutex_;
@@ -49,9 +49,9 @@ HyperlinkModel* HyperlinkModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSHyperlink::JSBind(BindingTarget globalObj)
 {
@@ -124,4 +124,4 @@ void JSHyperlink::JsResponseRegion(const JSCallbackInfo& info)
     HyperlinkModel::GetInstance()->SetResponseRegion(true);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

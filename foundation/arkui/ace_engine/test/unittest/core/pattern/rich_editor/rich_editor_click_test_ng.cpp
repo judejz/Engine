@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 int32_t testOnReadyEvent = 0;
 int32_t testAboutToIMEInput = 0;
@@ -1174,4 +1174,4 @@ HWTEST_F(RichEditorClickTestNg, RichEditorKeyBoardShortCuts207, TestSize.Level1)
     richEditorPattern->textSelector_.Update(4, 10);
     EXPECT_EQ(richEditorPattern->textSelector_.GetTextEnd(), 10);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

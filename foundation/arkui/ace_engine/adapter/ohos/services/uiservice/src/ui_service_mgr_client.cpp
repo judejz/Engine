@@ -23,7 +23,7 @@
 #include "system_ability_definition.h"
 #include "ui_service_hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 constexpr int32_t UI_MGR_SERVICE_SA_ID = 7001;
 std::shared_ptr<UIServiceMgrClient> UIServiceMgrClient::instance_ = nullptr;
@@ -112,7 +112,7 @@ ErrCode UIServiceMgrClient::ReturnRequest(
 }
 
 ErrCode UIServiceMgrClient::ShowDialog(const std::string& name, const std::string& params,
-    OHOS::Rosen::WindowType windowType, int32_t x, int32_t y, int32_t width, int32_t height, DialogCallback callback,
+    Keels::Rosen::WindowType windowType, int32_t x, int32_t y, int32_t width, int32_t height, DialogCallback callback,
     int32_t* id)
 {
     return GET_UI_SERVICE_FAILED;
@@ -152,4 +152,4 @@ ErrCode UIServiceMgrClient::Connect()
     return ERR_OK;
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

@@ -22,8 +22,8 @@
 #include "base/thread/task_executor.h"
 #include "i_sec_comp_probe.h"
 
-namespace OHOS::Ace::NG {
-class SecurityComponentProbe : public OHOS::Security::SecurityComponent::ISecCompProbe {
+namespace Keels::Ace::NG {
+class SecurityComponentProbe : public Keels::Security::SecurityComponent::ISecCompProbe {
 public:
     SecurityComponentProbe() = default;
     ~SecurityComponentProbe() = default;
@@ -35,5 +35,5 @@ private:
     std::timed_mutex tmux_;
     std::optional<SingleTaskExecutor> taskExec_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SECURITY_COMPONENT_SECURITY_COMPONENT_PROBE_H

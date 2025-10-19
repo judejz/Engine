@@ -15,7 +15,7 @@
 
 #include "texgine_rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 TexgineRect::TexgineRect() : rect_(std::make_shared<RSRect>())
@@ -85,4 +85,4 @@ void TexgineRect::SetRRect(const RSRoundRect& rrect)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -28,7 +28,7 @@
 #include "nocopyable.h"
 #include "transaction/rs_render_service_client.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr uint32_t STANDARD_REFRESH_RATE = 60;
 constexpr int64_t TIMESTAMP_INITIAL = -1;
@@ -225,6 +225,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_JANK_STATS_H

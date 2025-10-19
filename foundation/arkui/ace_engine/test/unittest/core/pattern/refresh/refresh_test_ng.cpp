@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/linear_layout/column_model_ng.h"
 #include "test/mock/core/pattern/mock_nestable_scroll_container.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 constexpr float WIDTH = 480.f;
 constexpr float SWIPER_HEIGHT = 400.f;
@@ -919,4 +919,4 @@ HWTEST_F(RefreshTestNg, GetTargetOffset001, TestSize.Level1)
     pattern_->HandleDragEnd(0.f);
     EXPECT_FLOAT_EQ(pattern_->GetTargetOffset(), TRIGGER_REFRESH_DISTANCE.ConvertToPx());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

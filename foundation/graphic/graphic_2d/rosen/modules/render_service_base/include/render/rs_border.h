@@ -31,7 +31,7 @@
 #include "utils/rect.h"
 #include "utils/round_rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class BorderStyle : uint32_t { SOLID = 0, DASHED, DOTTED, NONE };
 
@@ -120,6 +120,6 @@ private:
     Vector4f radius_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_BORDER_H

@@ -33,7 +33,7 @@
 
 #include "render_context_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using GetPlatformDisplayExt = PFNEGLGETPLATFORMDISPLAYEXTPROC;
 constexpr const char* EGL_EXT_PLATFORM_WAYLAND = "EGL_EXT_platform_wayland";
@@ -548,4 +548,4 @@ RenderContextFactory& RenderContextFactory::GetInstance()
     return rf;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

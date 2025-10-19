@@ -18,7 +18,7 @@
 
 #include "base/geometry/ng/size_t.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ITouchEventCallback {
 public:
     ITouchEventCallback() {};
@@ -26,5 +26,5 @@ public:
     virtual void OnTouchEvent() = 0;
     virtual WeakPtr<NG::Pattern> GetPatternFromListener() = 0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WEB_I_TOUCH_EVENT_CALLBACK_H

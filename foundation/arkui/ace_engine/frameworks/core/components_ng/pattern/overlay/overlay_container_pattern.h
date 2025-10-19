@@ -19,7 +19,7 @@
 #include "core/components_ng/manager/focus/focus_view.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT OverlayContainerPattern : public Pattern, public FocusView {
     DECLARE_ACE_TYPE(OverlayContainerPattern, Pattern, FocusView);
 
@@ -39,6 +39,6 @@ public:
         return {};
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_OVERLAY_PATTERN_H

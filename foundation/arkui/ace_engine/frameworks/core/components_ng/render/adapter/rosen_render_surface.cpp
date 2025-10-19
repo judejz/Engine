@@ -29,7 +29,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const char* const SURFACE_STRIDE_ALIGNMENT = "8";
 constexpr int32_t EXT_SURFACE_DEFAULT_SIZE = 1;
@@ -120,7 +120,7 @@ void RosenRenderSurface::InitSurface()
         auto context = PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(context);
         auto windowId = context->GetWindowId();
-        surfaceDelegate_ = new OHOS::SurfaceDelegate(windowId);
+        surfaceDelegate_ = new Keels::SurfaceDelegate(windowId);
         surfaceDelegate_->CreateSurface();
         if (extSurfaceCallbackInterface_) {
             surfaceDelegate_->AddSurfaceCallback(new ExtSurfaceCallback(extSurfaceCallbackInterface_));
@@ -135,7 +135,7 @@ void RosenRenderSurface::InitSurface()
         auto rsNode = rosenRenderContext->GetRSNode();
         CHECK_NULL_VOID(rsNode);
         if (isTexture_) {
-            rsNode->SetFrameGravity(OHOS::Rosen::Gravity::RESIZE);
+            rsNode->SetFrameGravity(Keels::Rosen::Gravity::RESIZE);
             consumerSurface_ = IConsumerSurface::Create();
             if (consumerSurface_ == nullptr) {
                 return;
@@ -153,7 +153,7 @@ void RosenRenderSurface::InitSurface()
             }
             consumerSurface_->RegisterConsumerListener(drawBufferListener_);
         } else {
-            auto surfaceNode = OHOS::Rosen::RSBaseNode::ReinterpretCast<OHOS::Rosen::RSSurfaceNode>(rsNode);
+            auto surfaceNode = Keels::Rosen::RSBaseNode::ReinterpretCast<Keels::Rosen::RSSurfaceNode>(rsNode);
             CHECK_NULL_VOID(surfaceNode);
             producerSurface_ = surfaceNode->GetSurface();
         }
@@ -377,7 +377,7 @@ void RosenRenderSurface::ConsumeWebBuffer()
     sptr<SurfaceBuffer> surfaceBuffer = nullptr;
     sptr<SyncFence> fence = SyncFence::INVALID_FENCE;
     int64_t timestamp = 0;
-    OHOS::Rect damage;
+    Keels::Rect damage;
 
     SurfaceError surfaceErr = consumerSurface_->AcquireBuffer(surfaceBuffer, fence, timestamp, damage);
     if (surfaceErr != SURFACE_ERROR_OK) {
@@ -448,7 +448,7 @@ void RosenRenderSurface::ConsumeXComponentBuffer()
     sptr<SurfaceBuffer> surfaceBuffer = nullptr;
     sptr<SyncFence> fence = SyncFence::INVALID_FENCE;
     int64_t timestamp = 0;
-    OHOS::Rect damage;
+    Keels::Rect damage;
 
     SurfaceError surfaceErr = consumerSurface_->AcquireBuffer(surfaceBuffer, fence, timestamp, damage);
     if (surfaceErr != SURFACE_ERROR_OK || !surfaceBuffer) {
@@ -524,7 +524,7 @@ void RosenRenderSurface::DrawBufferForXComponent(
     CHECK_NULL_VOID(rsCanvas);
     auto* skCanvas = rsCanvas->ExportSkCanvas();
     CHECK_NULL_VOID(skCanvas);
-    auto* recordingCanvas = static_cast<OHOS::Rosen::RSRecordingCanvas*>(skCanvas);
+    auto* recordingCanvas = static_cast<Keels::Rosen::RSRecordingCanvas*>(skCanvas);
     CHECK_NULL_VOID(recordingCanvas);
     Rosen::RSSurfaceBufferInfo info { surfaceNode->buffer_, offsetX, offsetY, static_cast<int32_t>(width),
         static_cast<int32_t>(height) };
@@ -626,4 +626,4 @@ void ExtSurfaceCallback::OnSurfaceDestroyed()
         interface->ProcessSurfaceDestroy();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

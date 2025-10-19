@@ -28,7 +28,7 @@
 #include "base/utils/string_utils.h"
 #include "interfaces/inner_api/ace/ace_forward_compatibility.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class PlatformVersion {
     VERSION_FIVE = 5,
@@ -250,6 +250,6 @@ protected:
     int32_t missionId_ = -1;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ACE_APPLICATION_INFO_H

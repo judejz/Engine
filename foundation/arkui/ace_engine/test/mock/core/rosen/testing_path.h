@@ -23,7 +23,7 @@
 #include "testing_rect.h"
 #include "testing_round_rect.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 enum class TestingPathDirection {
     CW_DIRECTION,
     CCW_DIRECTION,
@@ -124,5 +124,5 @@ public:
         return "";
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_PATH_H

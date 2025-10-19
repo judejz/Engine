@@ -16,7 +16,7 @@
 #include "core/components_ng/pattern/data_panel/data_panel_paint_method.h"
 
 #include "core/components_ng/property/gradient_property.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<Modifier> DataPanelPaintMethod::GetContentModifier(PaintWrapper* paintWrapper)
 {
@@ -96,4 +96,4 @@ void DataPanelPaintMethod::CreateGradient(const std::pair<Color, Color>& itemPar
     gradient.AddColor(gradientColorEnd);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

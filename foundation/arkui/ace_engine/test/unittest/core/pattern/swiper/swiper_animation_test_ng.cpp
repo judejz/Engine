@@ -15,7 +15,7 @@
 
 #include "swiper_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1081,4 +1081,4 @@ HWTEST_F(SwiperAnimationTestNg, StopTranslateAnimation001, TestSize.Level1)
     FlushLayoutTask(frameNode_);
     EXPECT_EQ(pattern_->GetCurrentShownIndex(), 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

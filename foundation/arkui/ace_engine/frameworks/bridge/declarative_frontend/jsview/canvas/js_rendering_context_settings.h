@@ -20,7 +20,7 @@
 #include "bridge/declarative_frontend/engine/bindings_defines.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSRenderingContextSettings : public Referenced {
 public:
@@ -55,6 +55,6 @@ private:
     bool antialias_ = false;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_RENDERING_CONTEXT_SETTINGS_H

@@ -21,13 +21,13 @@
 
 #include "hilog/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #undef LOG_DOMAIN
 #define LOG_DOMAIN 0xD001400
 
 #undef LOG_TAG
-#define LOG_TAG "OHOS::RS"
+#define LOG_TAG "Keels::RS"
 #define LOGI(fmt, ...) HILOG_INFO(LOG_CORE, fmt, ##__VA_ARGS__)
 #define LOGE(fmt, ...) HILOG_ERROR(LOG_CORE, fmt, ##__VA_ARGS__)
 namespace {
@@ -218,4 +218,4 @@ void RsFrameReport::SetFrameParam(int requestId, int load, int schedFrameNum, in
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -16,7 +16,7 @@
 #ifndef INTERFACES_INNERKITS_WMSERVICE_IWINDOW_CHANGE_LISTENER_CLAZZ_H
 #define INTERFACES_INNERKITS_WMSERVICE_IWINDOW_CHANGE_LISTENER_CLAZZ_H
 
-namespace OHOS {
+namespace Keels {
 class IWindowChangeListenerClazz {
 public:
     virtual ~IWindowChangeListenerClazz() = default;
@@ -24,6 +24,6 @@ public:
     virtual void OnWindowCreate(int32_t pid, int32_t wid) = 0;
     virtual void OnWindowDestroy(int32_t pid, int32_t wid) = 0;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WMSERVICE_IWINDOW_CHANGE_LISTENER_CLAZZ_H

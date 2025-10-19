@@ -27,7 +27,7 @@
 #include <sstream>
 #include <sys/time.h>
 
-namespace OHOS {
+namespace Keels {
 void ReadFileDescriptor(MessageParcel& parcel, int32_t& fd)
 {
     fd = parcel.ReadInt32();
@@ -391,4 +391,4 @@ GSError DumpToFileAsync(pid_t pid, std::string name, sptr<SurfaceBuffer>& buffer
 
     return GSERROR_OK;
 }
-} // namespace OHOS
+} // namespace Keels

@@ -25,7 +25,7 @@
 #include "core/components_ng/syntax/node_content.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT ContentSlotNode : public UINode {
     DECLARE_ACE_TYPE(ContentSlotNode, UINode);
@@ -82,5 +82,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ContentSlotNode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_CONTENT_SLOT_NODE_H

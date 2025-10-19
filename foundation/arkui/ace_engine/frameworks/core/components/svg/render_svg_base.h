@@ -25,7 +25,7 @@
 #include "frameworks/core/components/svg/svg_transform.h"
 #include "frameworks/core/pipeline/base/render_node.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const char ATTR_NAME_WIDTH[] = "width";
 const char ATTR_NAME_HEIGHT[] = "height";
@@ -191,6 +191,6 @@ private:
     std::string ParseIdFromUrl(const std::string& url);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SVG_RENDER_SVG_BASE_H

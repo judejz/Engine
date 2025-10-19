@@ -23,7 +23,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/recorder/event_config.h"
 
-namespace OHOS::Ace::Recorder {
+namespace Keels::Ace::Recorder {
 enum EventType : int32_t {
     INVALID = 0,
     PAGE_SHOW,
@@ -185,5 +185,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(EventRecorder);
 };
-} // namespace OHOS::Ace::Recorder
+} // namespace Keels::Ace::Recorder
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_RECORDER_EVENT_RECORDER_H

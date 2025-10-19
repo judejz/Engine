@@ -20,7 +20,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 static constexpr uint32_t ERROR_ENV = 0;
 } // namespace
@@ -137,7 +137,7 @@ void SubWindowManagerJni::OnSubWindowHide(JNIEnv* env, jobject obj, jlong window
     }
 }
 
-bool SubWindowManagerJni::CreateSubWindow(std::shared_ptr<OHOS::Rosen::WindowOption> option)
+bool SubWindowManagerJni::CreateSubWindow(std::shared_ptr<Keels::Rosen::WindowOption> option)
 {
     JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
     if (env == nullptr) {
@@ -191,7 +191,7 @@ uint32_t SubWindowManagerJni::GetWindowId(const std::string& name)
     JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
     if (env == nullptr) {
         LOGE("SubWindowManagerJni::GetWindowId: env is NULL");
-        return OHOS::Rosen::INVALID_WINDOW_ID;
+        return Keels::Rosen::INVALID_WINDOW_ID;
     }
 
     jstring windowName = env->NewStringUTF(name.c_str());
@@ -557,10 +557,10 @@ int32_t SubWindowManagerJni::GetScreenOrientation()
     return static_cast<int32_t>(orientationType);
 }
 
-OHOS::Rosen::Rect SubWindowManagerJni::GetSafeArea()
+Keels::Rosen::Rect SubWindowManagerJni::GetSafeArea()
 {
     JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    OHOS::Rosen::Rect rect = { 0, 0, 0, 0 };
+    Keels::Rosen::Rect rect = { 0, 0, 0, 0 };
     if (env == nullptr) {
         LOGE("SubWindowManagerJni::GetSafeArea: env is NULL");
         return rect;
@@ -664,7 +664,7 @@ bool SubWindowManagerJni::RequestFocus(const std::string& name)
     }
 }
 
-bool SubWindowManagerJni::SetTouchHotAreas(const std::string& name, const std::vector<OHOS::Rosen::Rect>& rects)
+bool SubWindowManagerJni::SetTouchHotAreas(const std::string& name, const std::vector<Keels::Rosen::Rect>& rects)
 {
     JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
     if (env == nullptr) {
@@ -779,4 +779,4 @@ bool SubWindowManagerJni::UnregisterSubWindow(const std::string& name)
         return false;
     }
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

@@ -25,7 +25,7 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/gestures/gesture_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_FORCE_EXPORT PinchGesture : public Gesture {
     DECLARE_ACE_TYPE(PinchGesture, Gesture);
@@ -50,6 +50,6 @@ private:
     double distance_ = 0.0;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_PINCH_GESTURE_H

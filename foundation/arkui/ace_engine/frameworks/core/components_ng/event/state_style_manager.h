@@ -24,7 +24,7 @@
 #include "base/memory/referenced.h"
 #include "base/thread/cancelable_callback.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class FrameNode;
 class TouchEventImpl;
@@ -210,6 +210,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(StateStyleManager);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_STATE_STYLE_MANAGER_H

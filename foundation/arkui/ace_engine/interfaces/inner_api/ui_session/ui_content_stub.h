@@ -21,7 +21,7 @@
 
 #include "ui_content_service_interface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class UiContentStub : public IRemoteStub<IUiContentService> {
 public:
     virtual int32_t OnRemoteRequest(
@@ -42,5 +42,5 @@ private:
         MessageParcel& data, MessageParcel& reply, MessageOption& option);
     int32_t UnregisterWebUnfocusEventCallbackInner(MessageParcel& data, MessageParcel& reply, MessageOption& option);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_UI_CONTENT_STUB_H

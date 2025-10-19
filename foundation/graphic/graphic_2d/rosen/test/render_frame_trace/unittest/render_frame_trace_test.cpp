@@ -20,7 +20,7 @@
 #include "render_frame_trace_impl.h"
 #undef private
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace testing;
 using namespace testing::ext;
@@ -125,4 +125,4 @@ HWTEST_F(RenderFrameTraceTest, renderservice, TestSize.Level1)
     RenderFrameTrace::implInstance_->RenderEndFrameTrace(traceTag);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

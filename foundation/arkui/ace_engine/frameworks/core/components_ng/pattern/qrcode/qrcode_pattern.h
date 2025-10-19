@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/qrcode/qrcode_paint_method.h"
 #include "core/components_ng/pattern/qrcode/qrcode_paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class QRCodePattern : public Pattern {
     DECLARE_ACE_TYPE(QRCodePattern, Pattern);
@@ -64,5 +64,5 @@ private:
     RefPtr<QRCodeModifier> qrCodeModifier_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_QRCODE_QRCODE_PATTERN_H

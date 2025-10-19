@@ -22,12 +22,12 @@
 #include "rs_log.h"
 #include "base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/hisysevent.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct RSSysEventMsg final {
     std::string stringId;
     std::string msg;
-    OHOS::HiviewDFX::HiSysEvent::EventType eventType;
+    Keels::HiviewDFX::HiSysEvent::EventType eventType;
     int32_t pid;
     int32_t uid;
     std::string bundleName;
@@ -113,6 +113,6 @@ private:
     std::atomic_uint64_t startTimeStampMs_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_COMMON_RS_DETECTOR_H

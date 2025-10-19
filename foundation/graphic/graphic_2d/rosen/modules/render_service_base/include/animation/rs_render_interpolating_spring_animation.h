@@ -20,7 +20,7 @@
 #include "animation/rs_spring_model.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSRenderInterpolatingSpringAnimation : public RSRenderPropertyAnimation, public RSSpringModel<float> {
 public:
@@ -69,6 +69,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_RENDER_INTERPOLATING_SPRING_ANIMATION_H

@@ -26,7 +26,7 @@
 #endif
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t SECONDS_TO_MILLISECONDS = 1000;
 } // namespace
@@ -279,7 +279,7 @@ int32_t MediaPlayerImpl::Stop()
     return 0;
 }
 
-int32_t MediaPlayerImpl::Seek(int32_t mSeconds, OHOS::Ace::SeekMode mode)
+int32_t MediaPlayerImpl::Seek(int32_t mSeconds, Keels::Ace::SeekMode mode)
 {
     CHECK_NULL_RETURN(player_, -1);
     LOGI("Media player start to seek.");
@@ -316,4 +316,4 @@ void MediaPlayerImpl::ProcessTextureRefresh(int32_t instanceId, int64_t textureI
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

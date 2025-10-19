@@ -26,15 +26,15 @@
 #include "core/event/ace_events.h"
 #include "core/event/axis_event.h"
 
-namespace OHOS::MMI {
+namespace Keels::MMI {
 class PointerEvent;
-} // namespace OHOS::MMI
+} // namespace Keels::MMI
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class FrameNode;
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 static const int32_t TOUCH_TOOL_BASE_ID = 100;
 
@@ -1043,6 +1043,6 @@ using TouchEventFunc = std::function<void(TouchEventInfo&)>;
 using OnTouchEventCallback = std::function<void(const TouchEventInfo&)>;
 using CatchTouchEventCallback = std::function<void()>;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_TOUCH_EVENT_H

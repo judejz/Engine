@@ -44,10 +44,10 @@
 #include "core/components_ng/manager/display_sync/ui_display_sync.h"
 #include "core/gestures/velocity.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ImageAnalyzerManager;
 }
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class XComponentExtSurfaceCallbackClient;
 class XComponentPattern : public Pattern {
     DECLARE_ACE_TYPE(XComponentPattern, Pattern);
@@ -107,7 +107,7 @@ public:
         return nativeXComponentImpl_ ? nativeXComponentImpl_->IsNeedSoftKeyboard() : false;
     }
 
-    std::pair<RefPtr<OHOS::Ace::NativeXComponentImpl>, std::weak_ptr<OH_NativeXComponent>> GetNativeXComponent()
+    std::pair<RefPtr<Keels::Ace::NativeXComponentImpl>, std::weak_ptr<OH_NativeXComponent>> GetNativeXComponent()
     {
         if (!nativeXComponent_ || !nativeXComponentImpl_) {
             // for XComponentType::NODE
@@ -450,6 +450,6 @@ private:
     SurfaceCallbackMode surfaceCallbackMode_ = SurfaceCallbackMode::DEFAULT;
     std::function<void(SurfaceCallbackMode)> surfaceCallbackModeChangeEvent_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_XCOMPONENT_XCOMPONENT_PATTERN_H

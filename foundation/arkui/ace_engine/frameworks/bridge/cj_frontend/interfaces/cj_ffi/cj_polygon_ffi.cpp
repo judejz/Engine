@@ -19,7 +19,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_shape_ffi.h"
 #include "core/components_ng/pattern/shape/polygon_model_ng.h"
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 extern "C" {
 void FfiOHOSAceFrameworkPolygonCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)

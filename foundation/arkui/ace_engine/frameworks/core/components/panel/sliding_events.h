@@ -20,7 +20,7 @@
 
 #include "core/event/ace_events.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT SlidingPanelSizeChangeEvent : public BaseEventInfo, public EventToJSONStringAdapter {
     DECLARE_RELATIONSHIP_OF_CLASSES(SlidingPanelSizeChangeEvent, BaseEventInfo, EventToJSONStringAdapter);
@@ -55,6 +55,6 @@ private:
     double height_ = 0.0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PANEL_SLIDING_EVENTS_H

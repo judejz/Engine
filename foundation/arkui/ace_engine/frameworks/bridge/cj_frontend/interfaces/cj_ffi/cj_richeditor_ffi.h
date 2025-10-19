@@ -33,15 +33,15 @@ struct CJTextRange {
     int32_t end;
 };
 
-class ACE_EXPORT NativePasteEvent : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeTextCommonEvent, OHOS::FFI::FFIData)
+class ACE_EXPORT NativePasteEvent : public Keels::FFI::FFIData {
+    DECL_TYPE(NativeTextCommonEvent, Keels::FFI::FFIData)
 public:
-    explicit NativePasteEvent(OHOS::Ace::NG::TextCommonEvent* event)
+    explicit NativePasteEvent(Keels::Ace::NG::TextCommonEvent* event)
     {
         event_ = event;
     }
 
-    OHOS::Ace::NG::TextCommonEvent* GetEvent()
+    Keels::Ace::NG::TextCommonEvent* GetEvent()
     {
         return event_;
     }
@@ -52,7 +52,7 @@ public:
     }
 
 private:
-    OHOS::Ace::NG::TextCommonEvent* event_;
+    Keels::Ace::NG::TextCommonEvent* event_;
 };
 
 CJ_EXPORT void FfiOHOSAceFrameworkRichEditorCreateWithController(int64_t controller);

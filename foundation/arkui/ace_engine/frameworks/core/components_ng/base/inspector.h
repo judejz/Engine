@@ -22,7 +22,7 @@
 #include "bridge/common/utils/componentInfo.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_FORCE_EXPORT Inspector {
@@ -43,6 +43,6 @@ public:
 private:
     static std::set<RefPtr<FrameNode>> offscreenNodes;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_INSPECTOR_INSPECTOR_H

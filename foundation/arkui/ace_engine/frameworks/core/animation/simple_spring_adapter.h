@@ -21,7 +21,7 @@
 #include "core/animation/simple_spring_node.h"
 #include "core/animation/spring_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class SimpleSpringAdapter : public SpringAdapter {
     DECLARE_ACE_TYPE(SimpleSpringAdapter, SpringAdapter);
@@ -66,6 +66,6 @@ protected:
     std::unordered_map<int32_t, RefPtr<SpringNode>> nodes_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SIMPLE_SPRING_ADAPTER_H

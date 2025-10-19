@@ -20,7 +20,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/components/theme/theme_manager.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SetHyperlinkColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -73,4 +73,4 @@ const CJUIHyperlinkModifier* GetCJUIHyperlinkModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

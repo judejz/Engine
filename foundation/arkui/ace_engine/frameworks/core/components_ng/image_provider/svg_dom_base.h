@@ -25,7 +25,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/render/canvas_image.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgDomBase : public AceType {
     DECLARE_ACE_TYPE(SvgDomBase, AceType);
@@ -126,6 +126,6 @@ public:
     std::unique_ptr<BorderRadiusArray> radius_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_SVG_DOM_BASE_H

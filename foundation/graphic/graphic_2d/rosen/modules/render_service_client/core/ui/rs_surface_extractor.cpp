@@ -17,7 +17,7 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #ifdef NEW_RENDER_CONTEXT
 std::shared_ptr<RSRenderSurface> RSSurfaceExtractor::ExtractRSSurface(std::shared_ptr<RSSurfaceNode> node)
@@ -33,4 +33,4 @@ std::shared_ptr<RSSurface> RSSurfaceExtractor::ExtractRSSurface(std::shared_ptr<
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

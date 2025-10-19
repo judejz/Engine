@@ -31,7 +31,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSImplicitAnimationParamTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -175,4 +175,4 @@ HWTEST_F(RSImplicitAnimationParamTest, AddKeyframe001, TestSize.Level1)
 
     GTEST_LOG_(INFO) << "RSImplicitAnimationParamTest AddKeyframe001 end";
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -29,7 +29,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/lru/count_limit_lru.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct CachedImage;
 class ImageObject;
@@ -114,6 +114,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ImageCache);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_IMAGE_CACHE_H

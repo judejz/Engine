@@ -20,7 +20,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using ExternalEvent = std::function<void(const std::string&, const uint32_t, const bool)>;
 class PlatformViewEventHub : public EventHub {
     DECLARE_ACE_TYPE(PlatformViewEventHub, EventHub)
@@ -44,5 +44,5 @@ public:
 private:
     ExternalEvent surfaceInitEvent_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORMVIEW_EVENT_HUB_H

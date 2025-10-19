@@ -20,7 +20,7 @@
 
 #include "core/components_ng/event/event_hub.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT BlankModel {
 public:
     static BlankModel* GetInstance();
@@ -35,6 +35,6 @@ private:
     static std::unique_ptr<BlankModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_BLANK_BLANK_MODEL_H

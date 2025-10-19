@@ -25,7 +25,7 @@
 #include "base/log/event_report.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 TextInputConnectionImpl::TextInputConnectionImpl(
     const WeakPtr<TextInputClient>& client, const RefPtr<TaskExecutor>& taskExecutor)
@@ -240,4 +240,4 @@ void TextInputConnectionImpl::Close(int32_t instanceId){
 }
 
 }
-// namespace OHOS::Ace::Platform
+// namespace Keels::Ace::Platform

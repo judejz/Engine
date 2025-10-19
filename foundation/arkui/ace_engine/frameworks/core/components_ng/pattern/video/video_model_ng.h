@@ -19,9 +19,9 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/video/video_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT VideoModelNG : public OHOS::Ace::VideoModel {
+class ACE_EXPORT VideoModelNG : public Keels::Ace::VideoModel {
 public:
     void Create(const RefPtr<VideoControllerV2>& videoController) override;
     void SetSrc(const std::string& src) override;
@@ -58,5 +58,5 @@ private:
     void AddDragFrameNodeToManager() const;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_VIDEO_VIDEO_MODEL_NG_H

@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class UnifiedData : public AceType {
     DECLARE_ACE_TYPE(UnifiedData, AceType);
 
@@ -27,5 +27,5 @@ public:
     ~UnifiedData() = default;
     virtual int64_t GetSize() = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

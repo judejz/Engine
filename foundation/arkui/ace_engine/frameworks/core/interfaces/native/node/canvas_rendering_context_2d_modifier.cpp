@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/canvas/canvas_renderer_type.h"
 #include "core/components_ng/pattern/canvas/canvas_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void SetCanvasBeginPath(ArkUINodeHandle node)
 {
@@ -289,4 +289,4 @@ const CJUICanvasRenderingContext2DModifier* GetCJUICanvasRenderingContext2DModif
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

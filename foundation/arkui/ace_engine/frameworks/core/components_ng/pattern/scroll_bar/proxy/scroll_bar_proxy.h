@@ -22,7 +22,7 @@
 #include "core/components/scroll_bar/scroll_proxy.h"
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ScrollablePattern;
 struct ScrollableNodeInfo {
@@ -118,6 +118,6 @@ private:
     std::list<WeakPtr<ScrollBarPattern>> scrollBars_; // ScrollBar should effect with scrollable node.
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLL_BAR_PROXY_SCROLL_BAR_PROXY_H

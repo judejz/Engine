@@ -26,7 +26,7 @@
 #include "text_line_impl.h"
 #include "utils/txt_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 namespace skt = skia::textlayout;
@@ -194,7 +194,7 @@ double ParagraphImpl::GetGlyphsBoundsRight()
     return paragraph_->getGlyphsBoundsRight();
 }
 
-OHOS::Rosen::Drawing::FontMetrics ParagraphImpl::MeasureText()
+Keels::Rosen::Drawing::FontMetrics ParagraphImpl::MeasureText()
 {
     RecordDifferentPthreadCall(__FUNCTION__);
     return paragraph_->measureText();
@@ -331,7 +331,7 @@ Drawing::FontMetrics ParagraphImpl::GetFontMetricsResult(const SPText::TextStyle
     RecordDifferentPthreadCall(__FUNCTION__);
 
     auto skTextStyle = ParagraphBuilderImpl::ConvertTextStyleToSkStyle(textStyle);
-    OHOS::Rosen::Drawing::FontMetrics fontMetrics;
+    Keels::Rosen::Drawing::FontMetrics fontMetrics;
     skTextStyle.getFontMetrics(&fontMetrics);
     return fontMetrics;
 }
@@ -397,4 +397,4 @@ void ParagraphImpl::RecordDifferentPthreadCall(const char* caller) const
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -16,7 +16,7 @@
 #define BENCHMARK_RESULT_H
 
 #include <iostream>
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class BenchMarkResult {
 public:
@@ -42,5 +42,5 @@ private:
     double avgFramePerSecond;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

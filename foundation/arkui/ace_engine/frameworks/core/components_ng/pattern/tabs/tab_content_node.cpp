@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/tabs/tab_content_model_ng.h"
 #include "core/components_ng/pattern/tabs/tab_content_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int DEFAULT_MAXLINES = 1;
 } // namespace
@@ -212,4 +212,4 @@ std::string TabContentNode::ConvertLayoutModeToString(LayoutMode layoutMode) con
     }
     return "LayoutMode.AUTO";
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -35,7 +35,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension MIN_OPTION_WIDTH = 56.0_vp;
 constexpr Dimension OPTION_MARGIN = 8.0_vp;
@@ -550,4 +550,4 @@ float OptionPattern::GetSelectOptionWidth()
     return MIN_OPTION_WIDTH.ConvertToPx();
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

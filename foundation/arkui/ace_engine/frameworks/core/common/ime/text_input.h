@@ -22,7 +22,7 @@
 #include "core/common/ime/text_input_configuration.h"
 #include "core/common/ime/text_input_connection.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class TextInput {
 public:
@@ -32,6 +32,6 @@ public:
         const TextInputConfiguration& config, const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId) = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_TEXT_INPUT_H

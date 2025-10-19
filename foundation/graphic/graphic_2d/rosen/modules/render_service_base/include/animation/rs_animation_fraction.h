@@ -21,7 +21,7 @@
 #include "animation/rs_animation_timing_protocol.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class ForwardDirection {
     NORMAL = 0,
@@ -83,6 +83,6 @@ private:
     bool isRepeatCallbackEnable_ { false };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_ANIMATION_FRACTION_H

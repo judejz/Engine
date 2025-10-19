@@ -18,7 +18,7 @@
 
 #include "impl_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 RuntimeShaderBuilder::RuntimeShaderBuilder(std::shared_ptr<RuntimeEffect> runtimeEffect) noexcept
@@ -82,4 +82,4 @@ void RuntimeShaderBuilder::SetUniformVec4(const std::string& name, float x, floa
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

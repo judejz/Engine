@@ -29,7 +29,7 @@
 #include "core/components_ng/pattern/select_overlay/select_overlay_property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension MORE_MENU_INTERVAL = 8.0_vp;
 constexpr float ROUND_EPSILON = 0.5f;
@@ -736,4 +736,4 @@ void SelectOverlayLayoutAlgorithm::CheckHandleIsInClipViewPort()
             handleOnBottom.paintRect.Bottom());
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

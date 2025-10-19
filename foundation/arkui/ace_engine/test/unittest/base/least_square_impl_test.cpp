@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const double NUM_D1 = 1.0;
 const double NUM_D2 = 0.2;
@@ -67,4 +67,4 @@ HWTEST_F(LeastSquareImplTest, LeastSquareImplTest001, TestSize.Level1)
     // In the second call, the function is not calculated and returns directly.
     EXPECT_TRUE(leastSquareImpl4.GetLeastSquareParams(params));
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

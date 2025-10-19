@@ -30,7 +30,7 @@
 #include "frameworks/bridge/common/manifest/manifest_parser.h"
 #include "frameworks/bridge/common/utils/pipeline_context_holder.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 enum class AlertState { USER_CANCEL = 0, USER_CONFIRM, RECOVERY };
 
@@ -156,6 +156,6 @@ private:
     IsPagePathInvalidCallback isPagePathInvalidCallback_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_JS_FRONTEND_FRONTEND_DELEGATE_IMPL_H

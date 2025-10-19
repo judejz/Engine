@@ -21,7 +21,7 @@
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 #undef private
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WaterFlowSWTest : public WaterFlowTestNg {
 protected:
     void GetInstance() override
@@ -977,4 +977,4 @@ HWTEST_F(WaterFlowSWTest, NotifyDataChange002, TestSize.Level1)
     secObj->ChangeData(6, 1, newSections);
     EXPECT_EQ(info_->newStartIndex_, -2);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

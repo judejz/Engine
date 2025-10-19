@@ -21,7 +21,7 @@
 #include "animation/rs_animation.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSPropertyBase;
 
@@ -73,6 +73,6 @@ private:
     void InitAdditiveMode();
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_PROPERTY_ANIMATION_H

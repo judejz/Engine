@@ -19,7 +19,7 @@
 #include "base/geometry/ng/offset_t.h"
 #include "core/components_ng/layout/layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MenuWrapperLayoutAlgorithm : public LayoutAlgorithm {
     DECLARE_ACE_TYPE(MenuWrapperLayoutAlgorithm, LayoutAlgorithm)
 public:
@@ -32,6 +32,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(MenuWrapperLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MENU_MENU_WRAPPER_LAYOUT_ALGORITHM_H

@@ -23,12 +23,12 @@
 
 #include "modal_ui_extension_proxy.h"
 
-namespace OHOS::AAFwk {
+namespace Keels::AAFwk {
 class Want;
 class WantParams;
-} // namespace OHOS::AAFwk
+} // namespace Keels::AAFwk
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct ModalUIExtensionConfig {
     bool isProhibitBack = false;
     bool isAsyncModalBinding = false;
@@ -45,5 +45,5 @@ struct ModalUIExtensionCallbacks {
     std::function<void(const std::shared_ptr<ModalUIExtensionProxy>&)> onRemoteReady;
     std::function<void()> onDestroy;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_MODAL_CONFIG_H

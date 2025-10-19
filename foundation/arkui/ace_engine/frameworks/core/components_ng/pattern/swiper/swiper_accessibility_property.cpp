@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/swiper/swiper_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 int32_t SwiperAccessibilityProperty::GetCurrentIndex() const
 {
     auto frameNode = host_.Upgrade();
@@ -106,4 +106,4 @@ void SwiperAccessibilityProperty::SetSpecificSupportAction()
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -24,7 +24,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 static const char *TEST_FILE_NAME = "testfilename.test";
@@ -292,6 +292,6 @@ BENCHMARK_F(BenchmarkUniqueFd, testUtilsUniqueFdMoveAssignment)(benchmark::State
     BENCHMARK_LOGD("UniqueFd testUtilsUniqueFdMoveAssignment end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

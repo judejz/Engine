@@ -20,7 +20,7 @@
 #include "v1_1/include/idisplay_composer_interface.h"
 #include "v1_2/include/idisplay_composer_interface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HdiDeviceImpl : public HdiDevice {
 public:
@@ -114,5 +114,5 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // HDI_BACKEND_HDI_DEVICE_IMPL_H

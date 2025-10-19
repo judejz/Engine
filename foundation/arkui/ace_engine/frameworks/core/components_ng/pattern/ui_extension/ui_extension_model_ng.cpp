@@ -28,7 +28,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<FrameNode> UIExtensionModelNG::Create(const std::string& bundleName, const std::string& abilityName,
     const std::map<std::string, std::string>& params, std::function<void(int32_t)>&& onRelease,
     std::function<void(int32_t, const std::string&, const std::string&)>&& onError)
@@ -73,7 +73,7 @@ RefPtr<FrameNode> UIExtensionModelNG::Create(
     return frameNode;
 }
 
-void UIExtensionModelNG::Create(const RefPtr<OHOS::Ace::WantWrap>& wantWrap, const RefPtr<FrameNode>& placeholderNode,
+void UIExtensionModelNG::Create(const RefPtr<Keels::Ace::WantWrap>& wantWrap, const RefPtr<FrameNode>& placeholderNode,
     bool transferringCaller, bool densityDpi)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -95,7 +95,7 @@ void UIExtensionModelNG::Create(const RefPtr<OHOS::Ace::WantWrap>& wantWrap, con
 }
 
 // for EmbeddedComponent
-void UIExtensionModelNG::Create(const RefPtr<OHOS::Ace::WantWrap>& wantWrap, SessionType sessionType)
+void UIExtensionModelNG::Create(const RefPtr<Keels::Ace::WantWrap>& wantWrap, SessionType sessionType)
 {
     auto* stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
@@ -173,7 +173,7 @@ void UIExtensionModelNG::InitializeDynamicComponent(const RefPtr<FrameNode>& fra
 }
 
 void UIExtensionModelNG::InitializeIsolatedComponent(
-    const RefPtr<NG::FrameNode>& frameNode, const RefPtr<OHOS::Ace::WantWrap>& wantWrap, void* runtime)
+    const RefPtr<NG::FrameNode>& frameNode, const RefPtr<Keels::Ace::WantWrap>& wantWrap, void* runtime)
 {
     auto pattern = frameNode->GetPattern<IsolatedPattern>();
     CHECK_NULL_VOID(pattern);
@@ -294,4 +294,4 @@ void UIExtensionModelNG::SetPlatformOnError(
     CHECK_NULL_VOID(pattern);
     pattern->SetOnErrorCallback(std::move(onError));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

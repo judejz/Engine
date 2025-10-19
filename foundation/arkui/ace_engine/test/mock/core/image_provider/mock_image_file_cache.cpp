@@ -16,9 +16,9 @@
 #include "core/image/image_cache.h"
 #include "core/image/image_file_cache.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 ImageFileCache::ImageFileCache() = default;
 ImageFileCache::~ImageFileCache() = default;
 void ImageFileCache::DumpCacheInfo() {}
 void ImageFileCache::EraseCacheFile(const std::string& url) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

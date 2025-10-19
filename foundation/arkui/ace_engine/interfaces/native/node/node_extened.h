@@ -120,9 +120,9 @@ struct ArkUI_DrawableDescriptor {
     OH_PixelmapNativeHandle pixelMap;
     OH_PixelmapNativeHandle* pixelMapArray;
     ArkUI_Int32 size;
-    std::shared_ptr<OHOS::Ace::Napi::DrawableDescriptor> drawableDescriptor;
-    std::shared_ptr<OHOS::Ace::Napi::AnimatedDrawableDescriptor> animatedDrawableDescriptor;
-    std::shared_ptr<OHOS::Ace::Napi::LayeredDrawableDescriptor> layeredDrawableDescriptor;
+    std::shared_ptr<Keels::Ace::Napi::DrawableDescriptor> drawableDescriptor;
+    std::shared_ptr<Keels::Ace::Napi::AnimatedDrawableDescriptor> animatedDrawableDescriptor;
+    std::shared_ptr<Keels::Ace::Napi::LayeredDrawableDescriptor> layeredDrawableDescriptor;
     std::shared_ptr<ArkUI_Resource> resource;
 };
 
@@ -159,7 +159,7 @@ struct ArkUI_CustomSpanDrawInfo {
 };
 #endif
 
-namespace OHOS::Ace::NodeModel {
+namespace Keels::Ace::NodeModel {
 
 void NodeAddExtraData(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType, int32_t targetId, void* userData);
 int32_t RegisterNodeCustomEvent(
@@ -188,5 +188,5 @@ ArkUI_NodeHandle GetPreviousSibling(ArkUI_NodeHandle node);
 ArkUI_NodeHandle GetNextSibling(ArkUI_NodeHandle node);
 ArkUI_NodeHandle GetParent(ArkUI_NodeHandle node);
 int32_t RemoveAllChildren(ArkUI_NodeHandle parentNode);
-} // namespace OHOS::Ace::NodeModel
+} // namespace Keels::Ace::NodeModel
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_EXTENED_H

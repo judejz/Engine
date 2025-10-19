@@ -39,11 +39,11 @@
 #include "frameworks/core/components_ng/pattern/web/web_pattern.h"
 #include "nlohmann/json.hpp"
 
-using namespace OHOS::Accessibility;
-using namespace OHOS::AccessibilityConfig;
+using namespace Keels::Accessibility;
+using namespace Keels::AccessibilityConfig;
 using namespace std;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const char DUMP_ORDER[] = "-accessibility";
 const char DUMP_INSPECTOR[] = "-inspector";
@@ -664,7 +664,7 @@ RefPtr<NG::FrameNode> FindAccessibilityFocus(const RefPtr<NG::UINode>& node, int
                  (NG::UI_EXTENSION_OFFSET_MAX == uiExtensionOffset)) ||
                 (extensionNode->GetUiExtensionId() <= NG::UI_EXTENSION_ID_OTHER_MAX))) {
             SearchParameter transferSearchParam { NG::UI_EXTENSION_ROOT_ID, "", focusType, uiExtensionOffset };
-            OHOS::Ace::Framework::FindFocusedExtensionElementInfoNG(transferSearchParam, extensionNode, info);
+            Keels::Ace::Framework::FindFocusedExtensionElementInfoNG(transferSearchParam, extensionNode, info);
             if (info.GetAccessibilityId() < 0) {
                 continue;
             }
@@ -757,7 +757,7 @@ RefPtr<NG::FrameNode> FindInputFocus(const RefPtr<NG::UINode>& node, int32_t foc
                  (NG::UI_EXTENSION_OFFSET_MAX == uiExtensionOffset)) ||
                 (extensionNode->GetUiExtensionId() <= NG::UI_EXTENSION_ID_OTHER_MAX))) {
             SearchParameter transferSearchParam { NG::UI_EXTENSION_ROOT_ID, "", focusType, uiExtensionOffset };
-            OHOS::Ace::Framework::FindFocusedExtensionElementInfoNG(transferSearchParam, extensionNode, info);
+            Keels::Ace::Framework::FindFocusedExtensionElementInfoNG(transferSearchParam, extensionNode, info);
             if (info.GetAccessibilityId() < 0) {
                 continue;
             }
@@ -2209,7 +2209,7 @@ bool JsAccessibilityManager::SubscribeToastObserver()
         toastObserver_ = std::make_shared<ToastAccessibilityConfigObserver>();
     }
     CHECK_NULL_RETURN(toastObserver_, false);
-    auto& config = OHOS::AccessibilityConfig::AccessibilityConfig::GetInstance();
+    auto& config = Keels::AccessibilityConfig::AccessibilityConfig::GetInstance();
     bool isSuccess = config.InitializeContext();
     if (!isSuccess) {
         return false;
@@ -2221,7 +2221,7 @@ bool JsAccessibilityManager::SubscribeToastObserver()
 bool JsAccessibilityManager::UnsubscribeToastObserver()
 {
     CHECK_NULL_RETURN(toastObserver_, false);
-    auto& config = OHOS::AccessibilityConfig::AccessibilityConfig::GetInstance();
+    auto& config = Keels::AccessibilityConfig::AccessibilityConfig::GetInstance();
     bool isSuccess = config.InitializeContext();
     if (!isSuccess) {
         return false;
@@ -3627,7 +3627,7 @@ void JsAccessibilityManager::SearchElementInfosByText(const int64_t elementId, c
     auto node = jsAccessibilityManager->GetAccessibilityNodeFromPage(nodeId);
     CHECK_NULL_VOID(node);
     std::list<RefPtr<AccessibilityNode>> nodeList;
-    OHOS::Ace::Framework::FindText(node, text, nodeList);
+    Keels::Ace::Framework::FindText(node, text, nodeList);
     if (!nodeList.empty()) {
         for (const auto& node : nodeList) {
             AccessibilityElementInfo nodeInfo;
@@ -3740,7 +3740,7 @@ void JsAccessibilityManager::FindFocusedElementInfoNG(int64_t elementId, int32_t
     }
     if (IsExtensionComponent(node) && !IsUIExtensionShowPlaceholder(node)) {
         SearchParameter transferSearchParam { NG::UI_EXTENSION_ROOT_ID, "", focusType, uiExtensionOffset };
-        OHOS::Ace::Framework::FindFocusedExtensionElementInfoNG(transferSearchParam, node, info);
+        Keels::Ace::Framework::FindFocusedExtensionElementInfoNG(transferSearchParam, node, info);
         return SetUiExtensionAbilityParentIdForFocus(node, uiExtensionOffset, info);
     }
     RefPtr<NG::FrameNode> resultNode;
@@ -3773,7 +3773,7 @@ void JsAccessibilityManager::FindFocusedExtensionElementInfoNG(const SearchParam
     auto uiExtensionNode = uiExtensionManager->GetFocusUiExtensionNode();
     CHECK_NULL_VOID(uiExtensionNode);
     SearchParameter transferSearchParam { elementIdPair.second, "", searchParam.mode, searchParam.uiExtensionOffset };
-    OHOS::Ace::Framework::FindFocusedExtensionElementInfoNG(transferSearchParam, uiExtensionNode, info);
+    Keels::Ace::Framework::FindFocusedExtensionElementInfoNG(transferSearchParam, uiExtensionNode, info);
     SetUiExtensionAbilityParentIdForFocus(uiExtensionNode, searchParam.uiExtensionOffset, info);
 #endif
 }
@@ -4092,7 +4092,7 @@ bool JsAccessibilityManager::ExecuteActionNG(int64_t elementId,
         CHECK_NULL_RETURN(rootNode, result);
         auto uiExtensionNode = FindNodeFromRootByExtensionId(rootNode, uiExtensionId);
         CHECK_NULL_RETURN(uiExtensionNode, result);
-        return OHOS::Ace::Framework::TransferExecuteAction(
+        return Keels::Ace::Framework::TransferExecuteAction(
             childWrapId, uiExtensionNode, actionArguments, action, uiExtensionOffset);
     }
 #endif
@@ -5088,7 +5088,7 @@ void JsAccessibilityManager::FocusExtensionElementMoveSearchNG(const SearchParam
     outputExtensionNode = uiExtensionManager->GetFocusUiExtensionNode();
     CHECK_NULL_VOID(outputExtensionNode);
     SearchParameter transferSearchParam { elementIdPair.second, "", searchParam.mode, searchParam.uiExtensionOffset };
-    OHOS::Ace::Framework::FocusExtensionElementMoveSearchNG(transferSearchParam, outputExtensionNode, info);
+    Keels::Ace::Framework::FocusExtensionElementMoveSearchNG(transferSearchParam, outputExtensionNode, info);
     AccessibilityElementInfo parentInfo;
     ConvertExtensionAccessibilityId(info, outputExtensionNode, searchParam.uiExtensionOffset, parentInfo);
 #endif
@@ -5278,4 +5278,4 @@ void JsAccessibilityManager::FindTextByTextHint(const RefPtr<NG::UINode>& node,
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -23,7 +23,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSPatternLock : public JSViewAbstract {
 public:
     static void Create(const JSCallbackInfo& info);
@@ -46,7 +46,7 @@ protected:
     static void SetDotConnect(const JSCallbackInfo& info);
 
 private:
-    static void SetDefaultTheme(OHOS::Ace::RefPtr<OHOS::Ace::V2::PatternLockComponent>& patternLock);
+    static void SetDefaultTheme(Keels::Ace::RefPtr<Keels::Ace::V2::PatternLockComponent>& patternLock);
     static JSRef<JSArray> ChoosePointToJSValue(std::vector<int> input);
 };
 
@@ -68,5 +68,5 @@ private:
     RefPtr<V2::PatternLockController> controller_;
     ACE_DISALLOW_COPY_AND_MOVE(JSPatternLockController);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_PATTERN_LOCK_H

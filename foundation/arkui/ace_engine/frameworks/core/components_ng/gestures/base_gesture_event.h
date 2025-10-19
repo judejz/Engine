@@ -17,7 +17,7 @@
 
 #include "core/gestures/gesture_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT BaseGestureEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(BaseGestureEvent, BaseEventInfo);
@@ -208,6 +208,6 @@ private:
     double angle_ = 0.0;
     double speed_ = 0.0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_BASE_GESTURE_EVENT_H

@@ -33,7 +33,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class BufferClientProducerRemoteTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -171,10 +171,10 @@ HWTEST_F(BufferClientProducerRemoteTest, QueueSize001, Function | MediumTest | L
     ASSERT_EQ(bp->GetQueueSize(), (uint32_t)SURFACE_DEFAULT_QUEUE_SIZE);
 
     GSError ret = bp->SetQueueSize(2);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bp->SetQueueSize(SURFACE_MAX_QUEUE_SIZE + 1);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 
     ASSERT_EQ(bp->GetQueueSize(), 2u);
 }
@@ -191,12 +191,12 @@ HWTEST_F(BufferClientProducerRemoteTest, ReqCan001, Function | MediumTest | Leve
 {
     IBufferProducer::RequestBufferReturnValue retval;
     GSError ret = bp->RequestBuffer(requestConfig, bedata, retval);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(retval.buffer, nullptr);
     firstSeqnum = retval.buffer->GetSeqNum();
 
     ret = bp->CancelBuffer(retval.sequence, bedata);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -211,14 +211,14 @@ HWTEST_F(BufferClientProducerRemoteTest, ReqCan002, Function | MediumTest | Leve
 {
     IBufferProducer::RequestBufferReturnValue retval;
     GSError ret = bp->RequestBuffer(requestConfig, bedata, retval);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(retval.buffer, nullptr);
 
     ret = bp->CancelBuffer(retval.sequence, bedata);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bp->CancelBuffer(retval.sequence, bedata);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -236,25 +236,25 @@ HWTEST_F(BufferClientProducerRemoteTest, ReqCan003, Function | MediumTest | Leve
     GSError ret;
 
     ret = bp->RequestBuffer(requestConfig, bedata, retval1);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(retval1.buffer, nullptr);
 
     ret = bp->RequestBuffer(requestConfig, bedata, retval2);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(retval2.buffer, nullptr);
 
     ret = bp->RequestBuffer(requestConfig, bedata, retval3);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
     ASSERT_EQ(retval3.buffer, nullptr);
 
     ret = bp->CancelBuffer(retval1.sequence, bedata);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bp->CancelBuffer(retval2.sequence, bedata);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bp->CancelBuffer(retval3.sequence, bedata);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -269,18 +269,18 @@ HWTEST_F(BufferClientProducerRemoteTest, ReqCan003, Function | MediumTest | Leve
 HWTEST_F(BufferClientProducerRemoteTest, SetQueueSizeDeleting001, Function | MediumTest | Level2)
 {
     GSError ret = bp->SetQueueSize(1);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     IBufferProducer::RequestBufferReturnValue retval;
     ret = bp->RequestBuffer(requestConfig, bedata, retval);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(retval.buffer, nullptr);
 
     ret = bp->CancelBuffer(retval.sequence, bedata);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bp->SetQueueSize(2);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -295,11 +295,11 @@ HWTEST_F(BufferClientProducerRemoteTest, ReqFlu001, Function | MediumTest | Leve
 {
     IBufferProducer::RequestBufferReturnValue retval;
     GSError ret = bp->RequestBuffer(requestConfig, bedata, retval);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     ret = bp->FlushBuffer(retval.sequence, bedata, acquireFence, flushConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -314,14 +314,14 @@ HWTEST_F(BufferClientProducerRemoteTest, ReqFlu002, Function | MediumTest | Leve
 {
     IBufferProducer::RequestBufferReturnValue retval;
     GSError ret = bp->RequestBuffer(requestConfig, bedata, retval);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     ret = bp->FlushBuffer(retval.sequence, bedata, acquireFence, flushConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bp->FlushBuffer(retval.sequence, bedata, acquireFence, flushConfig);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -334,12 +334,12 @@ HWTEST_F(BufferClientProducerRemoteTest, ReqFlu002, Function | MediumTest | Leve
  */
 HWTEST_F(BufferClientProducerRemoteTest, AttachDetach001, Function | MediumTest | Level2)
 {
-    sptr<OHOS::SurfaceBuffer> buffer = new SurfaceBufferImpl(0);
+    sptr<Keels::SurfaceBuffer> buffer = new SurfaceBufferImpl(0);
     GSError ret = bp->AttachBuffer(buffer);
-    ASSERT_EQ(ret, OHOS::GSERROR_NOT_SUPPORT);
+    ASSERT_EQ(ret, Keels::GSERROR_NOT_SUPPORT);
 
     ret = bp->DetachBuffer(buffer);
-    ASSERT_EQ(ret, OHOS::GSERROR_NOT_SUPPORT);
+    ASSERT_EQ(ret, Keels::GSERROR_NOT_SUPPORT);
 }
 
 /*
@@ -354,7 +354,7 @@ HWTEST_F(BufferClientProducerRemoteTest, RegisterReleaseListener001, Function | 
     OnReleaseFunc onBufferRelease = nullptr;
     sptr<IProducerListener> listener = new BufferReleaseProducerListener(onBufferRelease);
     GSError ret = bp->RegisterReleaseListener(listener);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -367,7 +367,7 @@ HWTEST_F(BufferClientProducerRemoteTest, RegisterReleaseListener001, Function | 
 HWTEST_F(BufferClientProducerRemoteTest, UnRegisterReleaseListener001, Function | MediumTest | Level2)
 {
     GSError ret = bp->UnRegisterReleaseListener();
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -381,7 +381,7 @@ HWTEST_F(BufferClientProducerRemoteTest, GetName001, Function | MediumTest | Lev
 {
     std::string name;
     GSError ret = bp->GetName(name);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -421,7 +421,7 @@ HWTEST_F(BufferClientProducerRemoteTest, SetTransform001, Function | MediumTest 
 {
     GraphicTransformType transform = GraphicTransformType::GRAPHIC_ROTATE_90;
     GSError ret = bp->SetTransform(transform);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -436,7 +436,7 @@ HWTEST_F(BufferClientProducerRemoteTest, isSupportedAlloc001, Function | MediumT
     std::vector<BufferVerifyAllocInfo> infos;
     std::vector<bool> supporteds;
     GSError ret = bp->IsSupportedAlloc(infos, supporteds);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -451,7 +451,7 @@ HWTEST_F(BufferClientProducerRemoteTest, isSupportedAlloc002, Function | MediumT
     std::vector<BufferVerifyAllocInfo> infos;
     std::vector<bool> supporteds;
     GSError ret = bp->IsSupportedAlloc(infos, supporteds);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     BufferVerifyAllocInfo info = {
         .width = 0x100,
@@ -466,7 +466,7 @@ HWTEST_F(BufferClientProducerRemoteTest, isSupportedAlloc002, Function | MediumT
     infos.push_back(info);
 
     ret = bp->IsSupportedAlloc(infos, supporteds);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -480,7 +480,7 @@ HWTEST_F(BufferClientProducerRemoteTest, SetScalingMode001, Function | MediumTes
 {
     ScalingMode scalingMode = ScalingMode::SCALING_MODE_SCALE_TO_WINDOW;
     GSError ret = bp->SetScalingMode(-1, scalingMode);
-    ASSERT_EQ(ret, OHOS::GSERROR_NO_ENTRY);
+    ASSERT_EQ(ret, Keels::GSERROR_NO_ENTRY);
 }
 
 /*
@@ -494,7 +494,7 @@ HWTEST_F(BufferClientProducerRemoteTest, SetScalingMode002, Function | MediumTes
 {
     ScalingMode scalingMode = ScalingMode::SCALING_MODE_SCALE_TO_WINDOW;
     GSError ret = bp->SetScalingMode(scalingMode);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -508,7 +508,7 @@ HWTEST_F(BufferClientProducerRemoteTest, SetMetaData001, Function | MediumTest |
 {
     std::vector<GraphicHDRMetaData> metaData;
     GSError ret = bp->SetMetaData(firstSeqnum, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -524,7 +524,7 @@ HWTEST_F(BufferClientProducerRemoteTest, SetMetaDataSet001, Function | MediumTes
     std::vector<uint8_t> metaData;
 
     GSError ret = bp->SetMetaDataSet(firstSeqnum, key, metaData);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
@@ -537,7 +537,7 @@ HWTEST_F(BufferClientProducerRemoteTest, SetMetaDataSet001, Function | MediumTes
 HWTEST_F(BufferClientProducerRemoteTest, GoBackground001, Function | MediumTest | Level2)
 {
     GSError ret = bp->GoBackground();
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -553,11 +553,11 @@ HWTEST_F(BufferClientProducerRemoteTest, AttachBuffer001, Function | MediumTest 
     sptr<SurfaceBuffer> buffer = SurfaceBuffer::Create();
     ASSERT_NE(buffer, nullptr);
     ret = buffer->Alloc(requestConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     sptr<SyncFence> fence = SyncFence::INVALID_FENCE;
     int32_t timeOut = 1;
     ret = bp->AttachBuffer(buffer, timeOut);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -575,7 +575,7 @@ HWTEST_F(BufferClientProducerRemoteTest, SurfaceSourceType001, Function | Medium
     ASSERT_EQ(sourceType, OH_SURFACE_SOURCE_DEFAULT);
 
     GSError ret = bp->SetSurfaceSourceType(OH_SURFACE_SOURCE_VIDEO);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     bp->GetSurfaceSourceType(sourceType);
     ASSERT_EQ(sourceType, OH_SURFACE_SOURCE_VIDEO);
 }
@@ -595,7 +595,7 @@ HWTEST_F(BufferClientProducerRemoteTest, SurfaceAppFrameworkType001, Function | 
     ASSERT_EQ(appFrameworkType, "");
 
     GSError ret = bp->SetSurfaceAppFrameworkType("test");
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     bp->GetSurfaceAppFrameworkType(appFrameworkType);
     ASSERT_EQ(appFrameworkType, "test");
 }
@@ -616,17 +616,17 @@ HWTEST_F(BufferClientProducerRemoteTest, RequestBuffersAndFlushBuffers, Function
     std::vector<BufferFlushConfigWithDamages> flushConfigs;
     retvalues.resize(size);
     GSError ret = bp->RequestBuffers(requestConfig, bedatas, retvalues);
-    EXPECT_EQ(ret, OHOS::SURFACE_ERROR_UNKOWN);
+    EXPECT_EQ(ret, Keels::SURFACE_ERROR_UNKOWN);
     for (uint32_t i = 0; i < size * 10; ++i) {
         sptr<BufferExtraData> data = new BufferExtraDataImpl;
         bedatas.emplace_back(data);
         flushConfigs.emplace_back(flushConfig);
     }
     ret = bp->RequestBuffers(requestConfig, bedatas, retvalues);
-    EXPECT_EQ(ret, OHOS::SURFACE_ERROR_UNKOWN);
+    EXPECT_EQ(ret, Keels::SURFACE_ERROR_UNKOWN);
     bedatas.resize(size);
     ret = bp->RequestBuffers(requestConfig, bedatas, retvalues);
-    EXPECT_EQ(ret, OHOS::GSERROR_OK);
+    EXPECT_EQ(ret, Keels::GSERROR_OK);
     for (const auto& retval : retvalues) {
         EXPECT_NE(retval.buffer, nullptr);
     }
@@ -634,7 +634,7 @@ HWTEST_F(BufferClientProducerRemoteTest, RequestBuffersAndFlushBuffers, Function
     std::vector<sptr<SyncFence>> acquireFences;
     std::vector<uint32_t> sequences;
     ret = bp->FlushBuffers(sequences, bedatas, acquireFences, flushConfigs);
-    EXPECT_EQ(ret, OHOS::SURFACE_ERROR_UNKOWN);
+    EXPECT_EQ(ret, Keels::SURFACE_ERROR_UNKOWN);
     for (const auto& i : retvalues) {
         sequences.emplace_back(i.sequence);
     }
@@ -643,10 +643,10 @@ HWTEST_F(BufferClientProducerRemoteTest, RequestBuffersAndFlushBuffers, Function
         sequences.emplace_back(i);
     }
     ret = bp->FlushBuffers(sequences, bedatas, acquireFences, flushConfigs);
-    EXPECT_EQ(ret, OHOS::SURFACE_ERROR_UNKOWN);
+    EXPECT_EQ(ret, Keels::SURFACE_ERROR_UNKOWN);
     sequences.resize(retvalues.size());
     acquireFences.resize(retvalues.size());
     ret = bp->FlushBuffers(sequences, bedatas, acquireFences, flushConfigs);
-    EXPECT_EQ(ret, OHOS::GSERROR_OK);
+    EXPECT_EQ(ret, Keels::GSERROR_OK);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

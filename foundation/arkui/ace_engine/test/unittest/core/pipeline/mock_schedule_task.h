@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "core/animation/schedule_task.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockScheduleTask : public ScheduleTask {
     DECLARE_ACE_TYPE(MockScheduleTask, ScheduleTask);
 
@@ -39,5 +39,5 @@ public:
 private:
     uint64_t nanoTimestamp_ = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_NG_TEST_UNITTEST_MOCK_SCHEDULE_TASK_H

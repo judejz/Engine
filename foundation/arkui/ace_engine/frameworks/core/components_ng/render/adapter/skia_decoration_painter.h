@@ -28,11 +28,11 @@
 #include "core/components/common/properties/clip_path.h"
 #include "core/components_ng/property/gradient_property.h"
 
-namespace OHOS::Rosen::Drawing {
+namespace Keels::Rosen::Drawing {
 class Image;
-} // namespace OHOS::Rosen::Drawing
+} // namespace Keels::Rosen::Drawing
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using RSImage = Rosen::Drawing::Image;
 class SkiaDecorationPainter : public virtual AceType {
     DECLARE_ACE_TYPE(SkiaDecorationPainter, AceType);
@@ -75,6 +75,6 @@ public:
     static SkPaint CreateMaskSkPaint(const RefPtr<BasicShape>& basicShape);
     static RSImage CreateBorderImageGradient(const NG::Gradient& gradients, const SizeF& paintSize);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PAINTER_DECORATION_PAINTER_H

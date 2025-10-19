@@ -25,7 +25,7 @@
 #include "common/rs_vector2.h"
 
 #include "draw/path.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSPath {
 public:
@@ -60,6 +60,6 @@ RSB_EXPORT bool RSPath::GetPosTan(float distance, Vector2f& pos, float& degrees)
 template<>
 RSB_EXPORT bool RSPath::GetPosTan(float distance, Vector4f& pos, float& degrees) const;
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_PATH_H

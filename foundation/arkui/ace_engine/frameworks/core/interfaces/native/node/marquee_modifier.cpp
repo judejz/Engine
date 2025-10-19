@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/marquee/marquee_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr bool DEFAULT_ALLOW_SCALE = true;
 constexpr Ace::FontWeight DEFAULT_FONT_WEIGHT = Ace::FontWeight::NORMAL;
 const std::string DEFAULT_FONT_FAMILY = "cursive";
@@ -31,10 +31,10 @@ void SetMarqueeFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSize, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
 
-    if (fontSize < 0 || unitEnum < OHOS::Ace::DimensionUnit::PX || unitEnum > OHOS::Ace::DimensionUnit::CALC ||
-        unitEnum == OHOS::Ace::DimensionUnit::PERCENT) {
+    if (fontSize < 0 || unitEnum < Keels::Ace::DimensionUnit::PX || unitEnum > Keels::Ace::DimensionUnit::CALC ||
+        unitEnum == Keels::Ace::DimensionUnit::PERCENT) {
         auto pipelineContext = PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(pipelineContext);
         auto theme = pipelineContext->GetTheme<TextTheme>();
@@ -42,7 +42,7 @@ void SetMarqueeFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSize, int unit)
         CalcDimension fontSize = theme->GetTextStyle().GetFontSize();
         MarqueeModelNG::SetFontSize(frameNode, fontSize);
     } else {
-        MarqueeModelNG::SetFontSize(frameNode, Dimension(fontSize, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+        MarqueeModelNG::SetFontSize(frameNode, Dimension(fontSize, static_cast<Keels::Ace::DimensionUnit>(unit)));
     }
 }
 
@@ -121,14 +121,14 @@ void SetMarqueeUpdateStrategy(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    MarqueeModelNG::SetMarqueeUpdateStrategy(frameNode, static_cast<OHOS::Ace::MarqueeUpdateStrategy>(value));
+    MarqueeModelNG::SetMarqueeUpdateStrategy(frameNode, static_cast<Keels::Ace::MarqueeUpdateStrategy>(value));
 }
 
 void ResetMarqueeUpdateStrategy(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    MarqueeModelNG::SetMarqueeUpdateStrategy(frameNode, OHOS::Ace::MarqueeUpdateStrategy::DEFAULT);
+    MarqueeModelNG::SetMarqueeUpdateStrategy(frameNode, Keels::Ace::MarqueeUpdateStrategy::DEFAULT);
 }
 
 void SetMarqueeOnStart(ArkUINodeHandle node, void* callback)
@@ -209,4 +209,4 @@ const CJUIMarqueeModifier* GetCJUIMarqueeModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -19,7 +19,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 bool CheckBeforeAddNode(const RefPtr<UINode>& hostNode, const RefPtr<UINode>& newNode)
 {
@@ -178,4 +178,4 @@ void NodeContainerPattern::OnMountToParentDone()
 {
     SetExportTextureInfoIfNeeded();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

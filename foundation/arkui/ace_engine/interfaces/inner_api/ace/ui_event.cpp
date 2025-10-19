@@ -17,7 +17,7 @@
 
 #include "ui_event_func.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void UIEvent::RegisterUIEventObserver(const std::string& config, const std::shared_ptr<UIEventObserver>& observer)
 {
     UIEventFunc::RegisterUIEventObserver(config, observer);
@@ -37,4 +37,4 @@ void UIEvent::GetSimplifiedInspectorTree(std::string& tree)
 {
     UIEventFunc::GetSimplifiedInspectorTree(tree);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

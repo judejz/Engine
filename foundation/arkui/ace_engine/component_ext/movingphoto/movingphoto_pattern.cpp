@@ -27,7 +27,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t LONG_PRESS_DELAY = 300;
 constexpr int32_t ANIMATION_DURATION_300 = 300;
@@ -1022,4 +1022,4 @@ MovingPhotoPattern::~MovingPhotoPattern()
         close(fd_);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -18,7 +18,7 @@
 #include "core/accessibility/accessibility_constants.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr uint64_t ACTIONS = std::numeric_limits<uint64_t>::max();
 std::unordered_set<AceAction> AccessibilityProperty::GetSupportAction() const
 {
@@ -593,4 +593,4 @@ std::string AccessibilityProperty::GetUserTextValue()
 {
     return textValue_.value_or("");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

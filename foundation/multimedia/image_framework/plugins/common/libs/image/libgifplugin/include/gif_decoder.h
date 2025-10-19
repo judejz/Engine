@@ -30,11 +30,11 @@
 #include "memory.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 static constexpr uint8_t PIXEL_FORMAT_BYTE_SIZE = 4;
 
-class GifDecoder : public AbsImageDecoder, public OHOS::MultimediaPlugin::PluginClassBase {
+class GifDecoder : public AbsImageDecoder, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     GifDecoder();
     ~GifDecoder() override;
@@ -90,6 +90,6 @@ private:
     int32_t savedFrameIndex_ = -1;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GIF_DECODER_H

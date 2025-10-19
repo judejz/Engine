@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/pattern/texttimer/text_timer_pattern.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<TextTimerModel> TextTimerModel::instance_ = nullptr;
 std::mutex TextTimerModel::mutex_;
@@ -44,9 +44,9 @@ TextTimerModel* TextTimerModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<TextTimerController> TextTimerModelNG::Create()
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -170,4 +170,4 @@ void TextTimerModelNG::SetBuilderFunc(FrameNode* frameNode, TextTimerMakeCallbac
     CHECK_NULL_VOID(pattern);
     pattern->SetBuilderFunc(std::move(makeFunc));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

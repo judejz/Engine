@@ -15,7 +15,7 @@
 
 #include "bridge/common/utils/engine_helper.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 ScopedDelegate::ScopedDelegate(const RefPtr<Framework::FrontendDelegate>& delegate, int32_t id)
     : delegate_(delegate), scope_(new ContainerScope(id))
@@ -47,4 +47,4 @@ std::pair<int32_t, int32_t> EngineHelper::GetPositionOnJsCode()
 {
     return { 0, 0 };
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

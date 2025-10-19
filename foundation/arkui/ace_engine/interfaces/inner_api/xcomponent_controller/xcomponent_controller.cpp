@@ -24,7 +24,7 @@
 #include "bridge/declarative_frontend/jsview/js_xcomponent_controller.h"
 #include "core/components_ng/pattern/xcomponent/xcomponent_pattern.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const char* NODEPTR_OF_UINODE = "nodePtr_";
 } // namespace
@@ -68,4 +68,4 @@ XComponentControllerErrorCode XComponentController::SetSurfaceCallbackMode(
     xcPattern->ChangeSurfaceCallbackMode(mode);
     return XComponentControllerErrorCode::XCOMPONENT_CONTROLLER_NO_ERROR;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

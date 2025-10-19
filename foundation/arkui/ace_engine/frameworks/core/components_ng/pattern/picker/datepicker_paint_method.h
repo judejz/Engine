@@ -25,7 +25,7 @@
 #include "core/components_ng/render/divider_painter.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT DatePickerPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(DatePickerPaintMethod, NodePaintMethod)
@@ -57,5 +57,5 @@ private:
 
     WeakPtr<Pattern> pattern_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DATEPICKER_DATEPICKER_PAINT_METHOD_H

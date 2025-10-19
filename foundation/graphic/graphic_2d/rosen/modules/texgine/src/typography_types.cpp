@@ -22,7 +22,7 @@
 #include "texgine_exception.h"
 #include "text_span.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 TextAlign operator&(TextAlign a, TextAlign b)
@@ -101,4 +101,4 @@ void operator+=(TextDecoration& a, const TextDecoration& b)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

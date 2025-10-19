@@ -23,7 +23,7 @@
 #include "image_type.h"
 #include "metadata.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class ExifMetadata : public Metadata {
 public:
@@ -63,6 +63,6 @@ private:
     ExifData* exifData_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_EXIF_METADATA_H

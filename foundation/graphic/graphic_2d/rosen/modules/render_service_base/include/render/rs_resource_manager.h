@@ -26,7 +26,7 @@
 #include "image/gpu_context.h"
 #include "image/image.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class RSB_EXPORT RSResourceManager final {
 public:
@@ -54,5 +54,5 @@ private:
     TextureUpload hookFunction_ = nullptr;
 };
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif

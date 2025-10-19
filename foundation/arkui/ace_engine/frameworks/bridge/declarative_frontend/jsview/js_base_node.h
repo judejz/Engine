@@ -26,7 +26,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "frameworks/bridge/declarative_frontend/engine/bindings_defines.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSBaseNode : public AceType {
     DECLARE_ACE_TYPE(JSBaseNode, AceType)
 public:
@@ -58,5 +58,5 @@ private:
     std::string surfaceId_;
     std::unique_ptr<NG::ScopedViewStackProcessor> scopedViewStackProcessor_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_BASE_NODE_H

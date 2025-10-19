@@ -21,7 +21,7 @@
 #include "base/log/event_report.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 namespace {
 
@@ -153,4 +153,4 @@ JniEnvironment& JniEnvironment::GetInstance()
     return instance_;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

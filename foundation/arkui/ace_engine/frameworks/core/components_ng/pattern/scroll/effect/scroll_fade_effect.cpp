@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/scroll/effect/scroll_fade_effect.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ScrollFadeEffect::InitialEdgeEffect()
 {
     ResetFadeEffect(fadeColor_);
@@ -174,4 +174,4 @@ void ScrollFadeEffect::SetHandleOverScrollCallback(const HandleOverScrollCallbac
 {
     handleOverScrollCallback_ = callback;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

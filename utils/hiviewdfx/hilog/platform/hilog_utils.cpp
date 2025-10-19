@@ -15,7 +15,7 @@
 
 #include "properties.h"
 
-namespace OHOS::HiviewDFX {
+namespace Keels::HiviewDFX {
 bool IsDebugOn()
 {
     return false;
@@ -25,4 +25,4 @@ bool IsPrivateSwitchOn()
 {
     return true;
 }
-} // namespace OHOS::HiviewDFX
+} // namespace Keels::HiviewDFX

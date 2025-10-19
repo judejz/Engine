@@ -20,7 +20,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSTextureExportTest : public testing::Test {
 public:
     constexpr static float floatData[] = {
@@ -104,4 +104,4 @@ HWTEST_F(RSTextureExportTest, StopTextureExport, TestSize.Level1)
     res = false;
     ASSERT_TRUE(res == false);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

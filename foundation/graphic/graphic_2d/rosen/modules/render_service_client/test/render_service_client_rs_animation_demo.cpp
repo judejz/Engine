@@ -29,8 +29,8 @@
 #include "window.h"
 #include "window_scene.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 using namespace std;
 
 constexpr uint32_t SLEEP_TIME = 5;
@@ -110,8 +110,8 @@ int main()
 
     auto rsUiDirector = RSUIDirector::Create();
     rsUiDirector->Init();
-    auto runner = OHOS::AppExecFwk::EventRunner::Create(true);
-    auto handler = std::make_shared<OHOS::AppExecFwk::EventHandler>(runner);
+    auto runner = Keels::AppExecFwk::EventRunner::Create(true);
+    auto handler = std::make_shared<Keels::AppExecFwk::EventHandler>(runner);
     rsUiDirector->SetUITaskRunner(
         [handler](const std::function<void()>& task, uint32_t delay) { handler->PostTask(task); });
     runner->Run();

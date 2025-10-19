@@ -29,7 +29,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 float GetChildMainAxisSize(LayoutWrapper* layoutWrapper, bool isVertical)
 {
@@ -267,23 +267,23 @@ void LinearLayoutUtils::LayoutCondition(
             childNum++;
         }
         switch (layoutConditions.mainAlign) {
-            case OHOS::Ace::FlexAlign::CENTER:
+            case Keels::Ace::FlexAlign::CENTER:
                 blankSpace =
                     (layoutConditions.size.Height() - frameHeightSum - (childNum - 1) * layoutConditions.space) / 2;
                 yPos += blankSpace;
                 break;
-            case OHOS::Ace::FlexAlign::FLEX_END:
+            case Keels::Ace::FlexAlign::FLEX_END:
                 blankSpace = layoutConditions.size.Height() - frameHeightSum - (childNum - 1) * layoutConditions.space;
                 yPos += blankSpace;
                 break;
-            case OHOS::Ace::FlexAlign::SPACE_BETWEEN:
+            case Keels::Ace::FlexAlign::SPACE_BETWEEN:
                 blankSpace = (layoutConditions.size.Height() - frameHeightSum) / (childNum - 1);
                 break;
-            case OHOS::Ace::FlexAlign::SPACE_AROUND:
+            case Keels::Ace::FlexAlign::SPACE_AROUND:
                 blankSpace = (layoutConditions.size.Height() - frameHeightSum) / childNum;
                 yPos += blankSpace / 2;
                 break;
-            case OHOS::Ace::FlexAlign::SPACE_EVENLY:
+            case Keels::Ace::FlexAlign::SPACE_EVENLY:
                 blankSpace = (layoutConditions.size.Height() - frameHeightSum) / (childNum + 1);
                 yPos += blankSpace;
                 break;
@@ -317,22 +317,22 @@ void LinearLayoutUtils::LayoutCondition(
         childNum++;
     }
     switch (layoutConditions.mainAlign) {
-        case OHOS::Ace::FlexAlign::CENTER:
+        case Keels::Ace::FlexAlign::CENTER:
             blankSpace = (layoutConditions.size.Width() - frameWidthSum - layoutConditions.space * (childNum - 1)) / 2;
             xPos += blankSpace;
             break;
-        case OHOS::Ace::FlexAlign::FLEX_END:
+        case Keels::Ace::FlexAlign::FLEX_END:
             blankSpace = layoutConditions.size.Width() - frameWidthSum - layoutConditions.space * (childNum - 1);
             xPos += blankSpace;
             break;
-        case OHOS::Ace::FlexAlign::SPACE_BETWEEN:
+        case Keels::Ace::FlexAlign::SPACE_BETWEEN:
             blankSpace = (layoutConditions.size.Width() - frameWidthSum) / (childNum - 1);
             break;
-        case OHOS::Ace::FlexAlign::SPACE_AROUND:
+        case Keels::Ace::FlexAlign::SPACE_AROUND:
             blankSpace = (layoutConditions.size.Width() - frameWidthSum) / childNum;
             xPos += blankSpace / 2;
             break;
-        case OHOS::Ace::FlexAlign::SPACE_EVENLY:
+        case Keels::Ace::FlexAlign::SPACE_EVENLY:
             blankSpace = (layoutConditions.size.Width() - frameWidthSum) / (childNum + 1);
             xPos += blankSpace;
             break;
@@ -353,4 +353,4 @@ void LinearLayoutUtils::LayoutCondition(
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

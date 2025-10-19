@@ -14,7 +14,7 @@
  */
 #include "image_type_converter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 const static int DEFAULT_INDEX = 0;
 using std::string;
@@ -117,4 +117,4 @@ const string ImageTypeConverter::ToName(const SkAlphaType type)
     return res.skAlphaTypeName;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

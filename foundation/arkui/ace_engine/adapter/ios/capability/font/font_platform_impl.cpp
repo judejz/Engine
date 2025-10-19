@@ -17,7 +17,7 @@
 
 #include "adapter/ios/capability/font/system_font_manager.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 void FontPlatformImpl::GetSystemFontList(std::vector<std::string>& fontList)
 {
@@ -31,4 +31,4 @@ bool FontPlatformImpl::GetSystemFont(const std::string& fontName, FontInfo& font
     return systemFontManager.GetSystemFont(fontName, fontInfo);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

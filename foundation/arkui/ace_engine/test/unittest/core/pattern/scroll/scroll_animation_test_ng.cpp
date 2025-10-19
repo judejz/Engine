@@ -15,7 +15,7 @@
 
 #include "scroll_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {} // namespace
 
 class ScrolleAnimationTestNg : public ScrollTestNg {
@@ -122,4 +122,4 @@ HWTEST_F(ScrolleAnimationTestNg, StopHoverAnimation001, TestSize.Level1)
     modifer.StopHoverAnimation();
     EXPECT_NE(modifer.hoverAnimation_, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

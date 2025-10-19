@@ -22,7 +22,7 @@
 #include "platform/common/rs_system_properties.h"
 #include "rs_profiler.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 static constexpr size_t PARCEL_MAX_CPACITY = 4000 * 1024;     // upper bound of parcel capacity
@@ -330,4 +330,4 @@ std::string RSTransactionData::PrintCommandMapDesc(
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

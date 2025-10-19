@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 int32_t testOnReadyEvent = 0;
 int32_t testAboutToIMEInput = 0;
@@ -1520,4 +1520,4 @@ HWTEST_F(RichEditorOverlayTestNg, IsSelectLineHeadAndUseLeadingMargin001, TestSi
     bool ret = richEditorPattern->paragraphs_.IsSelectLineHeadAndUseLeadingMargin(0);
     EXPECT_EQ(ret, false);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

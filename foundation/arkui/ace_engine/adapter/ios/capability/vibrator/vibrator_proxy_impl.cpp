@@ -16,11 +16,11 @@
 #include "adapter/ios/capability/vibrator/vibrator_proxy_impl.h"
 #include "adapter/ios/capability/vibrator/vibrator_impl.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 RefPtr<Vibrator> VibratorProxyImpl::GetVibrator(const RefPtr<TaskExecutor>& taskExecutor)
 {
     return AceType::MakeRefPtr<VibratorImpl>(taskExecutor);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

@@ -17,11 +17,11 @@
 
 #include "base/utils/utf_helper.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 NGNativeTextInputController::NGNativeTextInputController() : FFIData()
 {
@@ -91,7 +91,7 @@ CJCaretOffset NGNativeTextInputController::GetCaretOffset()
     }
     return result;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 void FfiOHOSAceFrameworkTextInputCreate(const char* placeholder, const char* text, int64_t controllerId)

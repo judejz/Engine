@@ -22,7 +22,7 @@
 #include "base/geometry/dimension.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct RequestPluginInfo {
     int32_t id = 0;
     std::string pluginName;
@@ -53,5 +53,5 @@ struct RequestPluginInfo {
                width == pluginInfo.width && height == pluginInfo.height && index == pluginInfo.index;
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_RESOURCE_PLUGIN_REQUEST_DATA_H

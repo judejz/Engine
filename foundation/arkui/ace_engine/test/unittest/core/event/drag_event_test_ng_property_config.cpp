@@ -18,7 +18,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /**
  * @tc.name: DragEventActuatorRestartDragTaskTest001
  * @tc.desc: Test RestartDragTask function.
@@ -1000,4 +1000,4 @@ HWTEST_F(DragEventTestNg, DragEventActuatorMountGatherNodeTest009, TestSize.Leve
     dragEventActuator->GetFrameNodePreviewPixelMap(framenode);
     SUCCEED();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -21,7 +21,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSSymbolSpan : public JSContainerBase {
 public:
@@ -34,6 +34,6 @@ public:
     static void SetSymbolRenderingStrategy(const JSCallbackInfo& info);
     static void SetSymbolEffect(const JSCallbackInfo& info);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SYMBOL_SPAN_H

@@ -18,7 +18,7 @@
 #include "platform_view_resource.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const char PLATFORM_VIEW_PARAM_NONE[] = "";
 const char PLATFORM_VIEW_PARAM_AND[] = "#HWJS-&-#";
@@ -272,4 +272,4 @@ void PlatformViewResource::CallSyncResRegisterMethod(
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

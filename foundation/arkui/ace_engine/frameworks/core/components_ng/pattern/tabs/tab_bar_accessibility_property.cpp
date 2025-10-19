@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/tabs/tab_bar_pattern.h"
 #include "core/components_ng/pattern/tabs/tabs_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 int32_t TabBarAccessibilityProperty::GetCollectionItemCounts() const
 {
     auto frameNode = host_.Upgrade();
@@ -88,4 +88,4 @@ void TabBarAccessibilityProperty::SetSpecificSupportAction()
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

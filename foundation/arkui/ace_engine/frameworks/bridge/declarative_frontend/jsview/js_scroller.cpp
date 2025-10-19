@@ -24,7 +24,7 @@
 #include "core/common/container.h"
 #include "core/components/common/layout/align_declaration.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr Axis DIRECTION_TABLE[] = { Axis::VERTICAL, Axis::HORIZONTAL };
@@ -358,4 +358,4 @@ void JSScroller::GetItemRect(const JSCallbackInfo& args)
         JSException::Throw(ERROR_CODE_NAMED_ROUTE_ERROR, "%s", "Controller not bound to component.");
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

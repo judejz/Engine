@@ -33,7 +33,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Color COLOR_DEFAULT = Color::RED;
 const std::string VALUE = "loadingProgress";
@@ -804,4 +804,4 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest014, TestSize.Level
     auto isUsed = loadingProgressPattern->UseContentModifier();
     EXPECT_EQ(true, isUsed);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -17,7 +17,7 @@
 #include "ec_log.h"
 #include "builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 ImageChain* Builder::CreateFromConfig(std::string path)
 {
@@ -146,4 +146,4 @@ void Builder::ConnectPipeline(cJSON* connections)
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

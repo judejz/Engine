@@ -19,8 +19,8 @@
 #include "core/components_ng/pattern/gesture/gesture_model.h"
 #include "frameworks/base/utils/macros.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT GestureModelNG : public OHOS::Ace::GestureModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT GestureModelNG : public Keels::Ace::GestureModel {
 public:
     void Create(int32_t priorityNum, int32_t gestureMaskNum) override;
     void Finish() override;
@@ -30,46 +30,46 @@ public:
     void SetTag(const std::string& tag) override;
 };
 
-class ACE_EXPORT TapGestureModelNG : public OHOS::Ace::TapGestureModel {
+class ACE_EXPORT TapGestureModelNG : public Keels::Ace::TapGestureModel {
 public:
     void Create(int32_t countNum, int32_t fingersNum,
         double distanceThreshold = std::numeric_limits<double>::infinity()) override;
 };
 
-class ACE_EXPORT LongPressGestureModelNG : public OHOS::Ace::LongPressGestureModel {
+class ACE_EXPORT LongPressGestureModelNG : public Keels::Ace::LongPressGestureModel {
 public:
     void Create(int32_t fingersNum, bool repeatResult, int32_t durationNum) override;
 };
 
-class ACE_EXPORT PanGestureModelNG : public OHOS::Ace::PanGestureModel {
+class ACE_EXPORT PanGestureModelNG : public Keels::Ace::PanGestureModel {
 public:
     void Create(int32_t fingersNum, const PanDirection& panDirection, double distanceNum) override;
     void SetPanGestureOption(const RefPtr<PanGestureOption>& panGestureOption) override;
 };
 
-class ACE_EXPORT SwipeGestureModelNG : public OHOS::Ace::SwipeGestureModel {
+class ACE_EXPORT SwipeGestureModelNG : public Keels::Ace::SwipeGestureModel {
 public:
     void Create(int32_t fingersNum, const SwipeDirection& slideDirection, double speedNum) override;
 };
 
-class ACE_EXPORT PinchGestureModelNG : public OHOS::Ace::PinchGestureModel {
+class ACE_EXPORT PinchGestureModelNG : public Keels::Ace::PinchGestureModel {
 public:
     void Create(int32_t fingersNum, double distanceNum) override;
 };
 
-class ACE_EXPORT RotationGestureModelNG : public OHOS::Ace::RotationGestureModel {
+class ACE_EXPORT RotationGestureModelNG : public Keels::Ace::RotationGestureModel {
 public:
     void Create(int32_t fingersNum, double angleNum) override;
 };
 
-class ACE_EXPORT GestureGroupModelNG : public OHOS::Ace::GestureGroupModel {
+class ACE_EXPORT GestureGroupModelNG : public Keels::Ace::GestureGroupModel {
 public:
     void Create(int32_t gestureMode) override;
 };
 
-class ACE_EXPORT TimeoutGestureModelNG : public OHOS::Ace::TimeoutGestureModel {
+class ACE_EXPORT TimeoutGestureModelNG : public Keels::Ace::TimeoutGestureModel {
 public:
     RefPtr<GestureProcessor> GetGestureProcessor() override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GESTURE_GESTURE_VIEW_MODEL_NG_H

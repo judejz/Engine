@@ -18,7 +18,7 @@
 
 #include <CoreFoundation/CoreFoundation.h>
 
-namespace OHOS {
+namespace Keels {
 template<class T>
 class CFRef {
 public:
@@ -56,5 +56,5 @@ private:
     CFRef(const CFRef&) = delete;
     CFRef& operator=(const CFRef&) = delete;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_PLATFORM_IOS_CF_REF_H_

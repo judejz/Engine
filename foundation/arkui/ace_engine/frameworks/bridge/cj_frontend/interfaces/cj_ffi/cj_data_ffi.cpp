@@ -15,7 +15,7 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_data_ffi.h"
 
-using namespace OHOS::FFI;
+using namespace Keels::FFI;
 
 extern "C" {
 void FfiOHOSAceFrameworkFFIDataRelease(int64_t id)

@@ -36,14 +36,14 @@
 #undef LOG_TAG
 #define LOG_TAG "HeifHwEncoderTest"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
-using namespace OHOS::HiviewDFX;
-using namespace OHOS::ImagePlugin;
-using namespace OHOS::MultimediaPlugin;
-namespace OHOS {
+using namespace Keels::HiviewDFX;
+using namespace Keels::ImagePlugin;
+using namespace Keels::MultimediaPlugin;
+namespace Keels {
 namespace Multimedia {
-static constexpr OHOS::HiviewDFX::HiLogLabel LABEL_TEST = { LOG_CORE, LOG_TAG_DOMAIN_ID_IMAGE, "ImageSourceHdrTest" };
+static constexpr Keels::HiviewDFX::HiLogLabel LABEL_TEST = { LOG_CORE, LOG_TAG_DOMAIN_ID_IMAGE, "ImageSourceHdrTest" };
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test_packing.jpg";
 static const std::string IMAGE_JPG_SRC = "/data/local/tmp/image/test_packing_exif.jpg";
 static const std::string IMAGE_JPG2HEIF_DEST = "/data/local/tmp/image/test_jpeg2heif_out.jpg";
@@ -68,7 +68,7 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeif001, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_JPG_SRC, opts, errorCode);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     ASSERT_NE(imageSource, nullptr);
 
     ImagePacker pack;
@@ -77,15 +77,15 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeif001, TestSize.Level3)
     PackOption option;
     option.format = "image/heif";
     uint32_t startpc = pack.StartPacking(fd, option);
-    ASSERT_EQ(startpc, OHOS::Media::SUCCESS);
+    ASSERT_EQ(startpc, Keels::Media::SUCCESS);
     uint32_t retAddimgae = pack.AddImage(*imageSource);
-    ASSERT_EQ(retAddimgae, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retAddimgae, Keels::Media::SUCCESS);
     uint32_t retFinalizePacking = pack.FinalizePacking();
-    ASSERT_EQ(retFinalizePacking, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retFinalizePacking, Keels::Media::SUCCESS);
 
     const int fdDest = open(IMAGE_JPG2HEIF_DEST.c_str(), O_RDWR, S_IRUSR | S_IWUSR);
     std::unique_ptr<ImageSource> imageSourceDest = ImageSource::CreateImageSource(fdDest, opts, errorCode);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     ASSERT_NE(imageSourceDest, nullptr);
 
     close(fd);
@@ -107,12 +107,12 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeif002, TestSize.Level3)
     SourceOptions opts;
     std::string srcJpeg = IMAGE_INPUT_JPEG_PATH;
     std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(srcJpeg.c_str(), opts, errorCode);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     ASSERT_NE(imageSource, nullptr);
     DecodeOptions dstOpts;
     dstOpts.desiredPixelFormat = PixelFormat::NV21;
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMapEx(0, dstOpts, errorCode);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     ASSERT_NE(pixelMap, nullptr);
 
     const int fileSize = 1024 * 1024 * 35;
@@ -122,11 +122,11 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeif002, TestSize.Level3)
     PackOption option;
     option.format = "image/heif";
     errorCode = pack.StartPacking(outputData.data(), fileSize, option);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     errorCode = pack.AddImage(*(pixelMap.get()));
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     uint32_t retFinalizePacking = pack.FinalizePacking();
-    ASSERT_EQ(retFinalizePacking, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retFinalizePacking, Keels::Media::SUCCESS);
 
     GTEST_LOG_(INFO) << "HeifHwEncoderTest: EncodeHeif002 end";
 }
@@ -144,12 +144,12 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeif003, TestSize.Level3)
     SourceOptions opts;
     std::string srcJpeg = IMAGE_INPUT_JPEG_PATH;
     std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(srcJpeg.c_str(), opts, errorCode);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     ASSERT_NE(imageSource, nullptr);
     DecodeOptions dstOpts;
     dstOpts.desiredPixelFormat = PixelFormat::NV12;
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMapEx(0, dstOpts, errorCode);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     ASSERT_NE(pixelMap, nullptr);
 
     const int fileSize = 1024 * 1024 * 35;
@@ -158,11 +158,11 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeif003, TestSize.Level3)
     PackOption option;
     option.format = "image/heif";
     errorCode = pack.StartPacking(outputData.data(), fileSize, option);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     errorCode = pack.AddImage(*(pixelMap.get()));
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     uint32_t retFinalizePacking = pack.FinalizePacking();
-    ASSERT_EQ(retFinalizePacking, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retFinalizePacking, Keels::Media::SUCCESS);
 
     GTEST_LOG_(INFO) << "HeifHwEncoderTest: EncodeHeif002 end";
 }
@@ -198,11 +198,11 @@ HWTEST_F(HeifHwEncoderTest, EncodeDualHdrHeif001, TestSize.Level3)
     option.format = "image/heif";
     option.desiredDynamicRange = EncodeDynamicRange::SDR;
     errorCode = pack.StartPacking(outputData.data(), fileSize, option);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     errorCode = pack.AddImage(*(pixelMap.get()));
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     uint32_t retFinalizePacking = pack.FinalizePacking();
-    ASSERT_EQ(retFinalizePacking, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retFinalizePacking, Keels::Media::SUCCESS);
 
     GTEST_LOG_(INFO) << "HeifHwEncoderTest: EncodeDualHdrHeif001 end";
 }
@@ -238,11 +238,11 @@ HWTEST_F(HeifHwEncoderTest, EncodeDualHdrHeif002, TestSize.Level3)
     option.format = "image/heif";
     option.desiredDynamicRange = EncodeDynamicRange::AUTO;
     errorCode = pack.StartPacking(outputData.data(), fileSize, option);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     errorCode = pack.AddImage(*(pixelMap.get()));
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     uint32_t retFinalizePacking = pack.FinalizePacking();
-    ASSERT_EQ(retFinalizePacking, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retFinalizePacking, Keels::Media::SUCCESS);
 
     GTEST_LOG_(INFO) << "HeifHwEncoderTest: EncodeDualHdrHeif002 end";
 }
@@ -277,11 +277,11 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeifByAuto001, TestSize.Level3)
     option.format = "image/heif";
     option.desiredDynamicRange = EncodeDynamicRange::AUTO;
     errorCode = pack.StartPacking(outputData.data(), fileSize, option);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     errorCode = pack.AddImage(*(pixelMap.get()));
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     uint32_t retFinalizePacking = pack.FinalizePacking();
-    ASSERT_EQ(retFinalizePacking, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retFinalizePacking, Keels::Media::SUCCESS);
 
     GTEST_LOG_(INFO) << "HeifHwEncoderTest: EncodeHeifByAuto001 end";
 }
@@ -316,11 +316,11 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeifExif001, TestSize.Level3)
     option.format = "image/heif";
     option.needsPackProperties = true;
     errorCode = pack.StartPacking(outputData.data(), fileSize, option);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     errorCode = pack.AddImage(*(pixelMap.get()));
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     uint32_t retFinalizePacking = pack.FinalizePacking();
-    ASSERT_EQ(retFinalizePacking, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retFinalizePacking, Keels::Media::SUCCESS);
 
     GTEST_LOG_(INFO) << "HeifHwEncoderTest: EncodeHeifExif001 end";
 }
@@ -357,11 +357,11 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeifExif002, TestSize.Level3)
     option.desiredDynamicRange = EncodeDynamicRange::AUTO;
     option.needsPackProperties = true;
     errorCode = pack.StartPacking(outputData.data(), fileSize, option);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     errorCode = pack.AddImage(*(pixelMap.get()));
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     uint32_t retFinalizePacking = pack.FinalizePacking();
-    ASSERT_EQ(retFinalizePacking, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retFinalizePacking, Keels::Media::SUCCESS);
 
     GTEST_LOG_(INFO) << "HeifHwEncoderTest: EncodeHeifExif002 end";
 }
@@ -397,11 +397,11 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeifExif003, TestSize.Level3)
     option.format = "image/heif";
     option.needsPackProperties = false;
     errorCode = pack.StartPacking(outputData.data(), fileSize, option);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     errorCode = pack.AddImage(*(pixelMap.get()));
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     uint32_t retFinalizePacking = pack.FinalizePacking();
-    ASSERT_EQ(retFinalizePacking, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retFinalizePacking, Keels::Media::SUCCESS);
 
     GTEST_LOG_(INFO) << "HeifHwEncoderTest: EncodeHeifExif002 end";
 }
@@ -436,13 +436,13 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeifExif004, TestSize.Level3)
     option.format = "image/heif";
     option.needsPackProperties = true;
     errorCode = pack.StartPacking(outputData.data(), fileSize, option);
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     errorCode = pack.AddImage(*(pixelMap.get()));
-    ASSERT_EQ(errorCode, OHOS::Media::SUCCESS);
+    ASSERT_EQ(errorCode, Keels::Media::SUCCESS);
     uint32_t retFinalizePacking = pack.FinalizePacking();
-    ASSERT_EQ(retFinalizePacking, OHOS::Media::SUCCESS);
+    ASSERT_EQ(retFinalizePacking, Keels::Media::SUCCESS);
 
     GTEST_LOG_(INFO) << "HeifHwEncoderTest: EncodeHeifExif004 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

@@ -23,7 +23,7 @@
 
 #include "core/components_ng/render/adapter/rosen_modifier_adapter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class BackgroundModifier : public Rosen::RSBackgroundStyleModifier {
 public:
     BackgroundModifier() = default;
@@ -142,6 +142,6 @@ private:
     std::shared_ptr<Rosen::RSProperty<bool>> flag_;
     WeakPtr<FrameNode> host_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_BACKGROUND_MODIFIER_H

@@ -16,7 +16,7 @@
 #include "hgm_one_shot_timer.h"
 #include <sstream>
 #include "hgm_log.h"
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace {
 using namespace std::chrono_literals;
 using nsecs_t = int64_t;
@@ -158,4 +158,4 @@ std::string HgmOneShotTimer::Dump() const
     stream << interval_.count() << "ms";
     return stream.str();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

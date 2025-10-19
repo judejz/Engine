@@ -26,7 +26,7 @@
 #include "core/event/key_event.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 
 const wchar_t UPPER_CASE_A = L'A';
@@ -180,31 +180,31 @@ void EventDispatcher::DispatchIdleEvent(int64_t deadline)
     aceView->ProcessIdleEvent(deadline);
 }
 
-static void GetMouseEventAction(int32_t action, OHOS::Ace::MouseEvent& mouseEvent)
+static void GetMouseEventAction(int32_t action, Keels::Ace::MouseEvent& mouseEvent)
 {
     switch (action) {
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_BUTTON_DOWN:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_BUTTON_DOWN:
             mouseEvent.action = MouseAction::PRESS;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_BUTTON_UP:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_BUTTON_UP:
             mouseEvent.action = MouseAction::RELEASE;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_ENTER_WINDOW:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_ENTER_WINDOW:
             mouseEvent.action = MouseAction::WINDOW_ENTER;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_LEAVE_WINDOW:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_LEAVE_WINDOW:
             mouseEvent.action = MouseAction::WINDOW_LEAVE;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_MOVE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_MOVE:
             mouseEvent.action = MouseAction::MOVE;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_DOWN:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_DOWN:
             mouseEvent.action = MouseAction::PRESS;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE:
             mouseEvent.action = MouseAction::MOVE;
             break;
-        case OHOS::MMI::PointerEvent::POINTER_ACTION_PULL_UP:
+        case Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP:
             mouseEvent.action = MouseAction::RELEASE;
             break;
         default:
@@ -346,11 +346,11 @@ bool EventDispatcher::DispatchTouchEvent(const std::shared_ptr<MMI::PointerEvent
     if (pointerEvent->sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
         if (pointerEvent->pointerAction_ >= MMI::PointerEvent::POINTER_ACTION_AXIS_BEGIN &&
             pointerEvent->pointerAction_ <= MMI::PointerEvent::POINTER_ACTION_AXIS_END) {
-            OHOS::Ace::AxisEvent axisEvent;
+            Keels::Ace::AxisEvent axisEvent;
             ConvertAxisEvent(pointerEvent, axisEvent);
             return aceView->HandleAxisEvent(axisEvent);
         } else {
-            OHOS::Ace::MouseEvent mouseEvent;
+            Keels::Ace::MouseEvent mouseEvent;
             ConvertMouseEvent(pointerEvent, mouseEvent);
             return aceView->HandleMouseEvent(mouseEvent);
         }
@@ -463,4 +463,4 @@ bool EventDispatcher::HandleTextKeyEvent(const std::shared_ptr<MMI::KeyEvent>& k
     return TextInputClientMgr::GetInstance().AddCharacter(keyChar);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

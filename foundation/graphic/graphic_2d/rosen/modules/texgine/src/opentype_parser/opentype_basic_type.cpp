@@ -15,7 +15,7 @@
 
 #include "opentype_basic_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 namespace OpenTypeBasicType {
@@ -86,4 +86,4 @@ float Fixed::Get() const
 } // namespace OpenTypeBasicType
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

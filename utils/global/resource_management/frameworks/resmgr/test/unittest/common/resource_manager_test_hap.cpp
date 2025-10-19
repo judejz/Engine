@@ -17,7 +17,7 @@
 
 #include "resource_manager_test_common.h"
 
-using namespace OHOS::Global::Resource;
+using namespace Keels::Global::Resource;
 using namespace testing::ext;
 namespace {
 static constexpr uint32_t DATA_ALL_HAP_LIMIT_KEYS = 1503;

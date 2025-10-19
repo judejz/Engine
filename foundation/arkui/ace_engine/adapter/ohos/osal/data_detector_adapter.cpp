@@ -22,7 +22,7 @@
 #include "core/common/ai/data_detector_mgr.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr int32_t AI_TEXT_MAX_LENGTH = 500;
 constexpr int32_t AI_TEXT_GAP = 100;
@@ -412,4 +412,4 @@ void DataDetectorAdapter::StartAITask()
     taskExecutor->PostDelayedTask(
         aiDetectDelayTask_, TaskExecutor::TaskType::UI, AI_DELAY_TIME, "ArkUITextStartAIDetect");
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

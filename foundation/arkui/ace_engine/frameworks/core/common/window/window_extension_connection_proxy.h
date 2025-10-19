@@ -19,11 +19,11 @@
 #include "base/memory/referenced.h"
 #include "core/common/window/window_extension_connection_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT WindowExtensionConnectionProxy {
 public:
     static RefPtr<WindowExtensionConnectionAdapter> CreateAdapter();
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_WINDOW_WINDOW_EXTENSION_CONNECTION_PROXY_H

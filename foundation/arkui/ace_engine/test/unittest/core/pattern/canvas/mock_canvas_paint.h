@@ -23,7 +23,7 @@
 #include "test/mock/core/rosen/testing_path.h"
 #include "test/mock/core/rosen/testing_typography.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class MockPen : public TestingPen {
 public:
     MockPen() = default;
@@ -80,5 +80,5 @@ public:
     MOCK_METHOD1(Layout, void(double width));
     MOCK_METHOD3(Paint, void(TestingCanvas* canvas, double x, double y));
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_CANVAS_MOCK_CANVAS_PAINT_H

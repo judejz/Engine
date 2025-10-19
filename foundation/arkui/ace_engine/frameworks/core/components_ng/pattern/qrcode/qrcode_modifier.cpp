@@ -26,7 +26,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 QRCodeModifier::QRCodeModifier()
     : opacity_(AceType::MakeRefPtr<AnimatablePropertyFloat>(1.0f)),
       qrCodeSize_(AceType::MakeRefPtr<PropertyFloat>(0.0f)), value_(AceType::MakeRefPtr<PropertyString>("")),
@@ -167,4 +167,4 @@ void QRCodeModifier::SetQRCodeBackgroundColor(const Color& bgColor)
         backgroundColor_->Set(bgColor);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

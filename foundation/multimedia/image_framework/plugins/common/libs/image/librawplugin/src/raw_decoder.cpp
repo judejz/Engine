@@ -26,7 +26,7 @@
 #undef LOG_TAG
 #define LOG_TAG "RawDecoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 using namespace Media;
@@ -369,4 +369,4 @@ uint32_t RawDecoder::DoDecode(uint32_t index, DecodeContext& context)
     return ret;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

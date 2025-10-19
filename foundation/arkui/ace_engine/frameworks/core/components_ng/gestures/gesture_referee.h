@@ -25,7 +25,7 @@
 #include "base/utils/singleton.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class NGGestureRecognizer;
 
@@ -157,6 +157,6 @@ private:
     bool lastIsAxis_ = false;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_GESTURE_REFEREE_H

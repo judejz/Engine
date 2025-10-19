@@ -33,7 +33,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/property/templates_parser.h"
 #include "core/pipeline_ng/pipeline_context.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void GridScrollLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
     auto gridLayoutProperty = AceType::DynamicCast<GridLayoutProperty>(layoutWrapper->GetLayoutProperty());
@@ -2408,4 +2408,4 @@ bool GridScrollLayoutAlgorithm::SkipLargeLineHeightLines(float mainSize)
     }
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

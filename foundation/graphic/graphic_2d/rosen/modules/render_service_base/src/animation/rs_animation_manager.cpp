@@ -28,7 +28,7 @@
 #include "pipeline/rs_render_node.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRootRenderNode;
 
@@ -298,4 +298,4 @@ std::shared_ptr<RSRenderAnimation> RSAnimationManager::GetParticleAnimation()
     return GetAnimation(particleAnimations_.begin()->second);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

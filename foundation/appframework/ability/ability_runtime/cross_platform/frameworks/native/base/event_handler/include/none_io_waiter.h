@@ -21,7 +21,7 @@
 
 #include "io_waiter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 // Io waiter which does not support listening file descriptor.
 class NoneIoWaiter final : public IoWaiter {
@@ -47,6 +47,6 @@ private:
     bool pred_ { false };
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_NONE_IO_WAITER_H

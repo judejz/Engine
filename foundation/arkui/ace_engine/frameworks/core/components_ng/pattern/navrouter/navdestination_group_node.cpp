@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 NavDestinationGroupNode::~NavDestinationGroupNode()
 {
@@ -143,4 +143,4 @@ void NavDestinationGroupNode::ToJsonValue(std::unique_ptr<JsonValue>& json, cons
     json->PutExtAttr("mode",
         mode_ == NavDestinationMode::DIALOG ? "NavDestinationMode::DIALOG" : "NavDestinationMode::STANDARD", filter);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

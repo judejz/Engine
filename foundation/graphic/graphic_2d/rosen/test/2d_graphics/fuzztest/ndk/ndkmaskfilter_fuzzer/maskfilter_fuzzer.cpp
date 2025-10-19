@@ -22,7 +22,7 @@
 
 #include "drawing_mask_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -51,12 +51,12 @@ void MaskFilterTest(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::MaskFilterTest(data, size);
+    Keels::Rosen::Drawing::MaskFilterTest(data, size);
     return 0;
 }

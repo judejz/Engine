@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class RSHDRManagerTest : public testing::Test {
 public:
@@ -203,4 +203,4 @@ HWTEST_F(RSHDRManagerTest, UnRegisterSetHDRPresent001, TestSize.Level1)
     EXPECT_FALSE(manager.nodeId_);
     EXPECT_FALSE(manager.setHDRPresent_);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

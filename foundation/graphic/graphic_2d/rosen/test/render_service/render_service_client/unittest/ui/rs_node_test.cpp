@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr static float FLOAT_DATA_ZERO = 0.0f;
 constexpr static float FLOAT_DATA_POSITIVE = 485.44f;
 constexpr static float FLOAT_DATA_NEGATIVE = -34.4f;
@@ -6962,4 +6962,4 @@ HWTEST_F(RSNodeTest, SetWaterRippleParams, TestSize.Level1)
     rsNode->SetWaterRippleParams(rs_water_ripple_param, progress);
     EXPECT_EQ(waveCount, 2);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

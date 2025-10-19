@@ -18,7 +18,7 @@
 
 #include "utils/drawing_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 enum class FilterMode {
@@ -119,5 +119,5 @@ inline bool operator!=(const SamplingOptions& a, const SamplingOptions& b)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -17,7 +17,7 @@
 
 #include <stddef.h>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ITimepickerAudioHaptic {
 public:
     ITimepickerAudioHaptic() = default;
@@ -27,5 +27,5 @@ public:
     virtual void Stop() = 0;
     virtual void HandleDelta(double dy) = 0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TIME_PICKER_AUDIO_HAPTIC_INTERFACE_H

@@ -19,7 +19,7 @@
 #include "property/rs_properties.h"
 #include "property/rs_properties_painter.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 // ============================================================================
 // alias (reference or soft link) of another drawable
 RSAliasDrawable::RSAliasDrawable(RSPropertyDrawableSlot slot) : slot_(slot) {}
@@ -124,4 +124,4 @@ void RSAlphaOffscreenDrawable::Draw(const RSRenderContent& content, RSPaintFilte
     Drawing::SaveLayerOps slr(&rect, &brush);
     canvas.SaveLayer(slr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

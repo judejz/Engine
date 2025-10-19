@@ -19,9 +19,9 @@
 #include "bridge/cj_frontend/cppview/interactable_view.h"
 #include "bridge/cj_frontend/cppview/view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT NativeShapeAbstract : public OHOS::FFI::FFIData {
+class ACE_EXPORT NativeShapeAbstract : public Keels::FFI::FFIData {
 public:
     NativeShapeAbstract();
     ~NativeShapeAbstract() override;
@@ -72,5 +72,5 @@ public:
     ~NativePath() override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_SHAPE_ABSTRACT_H

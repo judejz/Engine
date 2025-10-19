@@ -31,8 +31,8 @@
 #include "ui/rs_surface_node.h"
 #include "ui/rs_ui_director.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 using namespace std;
 
 std::shared_ptr<RSNode> rootNode;
@@ -128,8 +128,8 @@ int main()
     std::cout << "rs app demo stage " << cnt++ << std::endl;
     auto rsUiDirector = RSUIDirector::Create();
     rsUiDirector->Init();
-    auto runner = OHOS::AppExecFwk::EventRunner::Create(true);
-    auto handler = std::make_shared<OHOS::AppExecFwk::EventHandler>(runner);
+    auto runner = Keels::AppExecFwk::EventRunner::Create(true);
+    auto handler = std::make_shared<Keels::AppExecFwk::EventHandler>(runner);
     rsUiDirector->SetUITaskRunner(
         [handler](const std::function<void()>& task, uint32_t delay) { handler->PostTask(task); });
     runner->Run();

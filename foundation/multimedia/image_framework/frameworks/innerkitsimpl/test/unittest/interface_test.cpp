@@ -31,8 +31,8 @@
 #include "image_receiver_manager.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test.jpg";
 static const std::string OPTION_FORMAT_TEST = "image/jpeg";
@@ -255,4 +255,4 @@ HWTEST_F(InterfaceTest, InterfaceTest0012, TestSize.Level3)
     GTEST_LOG_(INFO) << "InterfaceTest: InterfaceTest0012 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

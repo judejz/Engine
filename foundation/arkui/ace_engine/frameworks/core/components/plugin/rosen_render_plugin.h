@@ -19,7 +19,7 @@
 #include "base/geometry/offset.h"
 #include "core/components/plugin/render_plugin.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class RosenRenderPlugin : public RenderPlugin {
     DECLARE_ACE_TYPE(RosenRenderPlugin, RenderPlugin);
 
@@ -33,5 +33,5 @@ public:
 
     void NotifyPaintFinish() override;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_ROSEN_RENDER_PLUGIN_H

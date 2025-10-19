@@ -17,7 +17,7 @@
 
 #include "app_main.h"
 
-using AppMain = OHOS::AbilityRuntime::Platform::AppMain;
+using AppMain = Keels::AbilityRuntime::Platform::AppMain;
 #define FILTER_FILE_MODULE_JSON @"module.json"
 #define FILTER_FILE_ABILITYSTAGE_ABC @"AbilityStage.abc"
 #define MODULE_STAGE_ABC_NAME @"modules.abc"

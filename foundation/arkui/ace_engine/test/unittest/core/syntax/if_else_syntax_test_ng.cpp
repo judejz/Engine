@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t IF_ELSE_BRANCH_ID = 1;
 constexpr int32_t IF_ELSE_BRANCH_ID_2 = 2;
@@ -249,4 +249,4 @@ HWTEST_F(IfElseSyntaxTestNg, IfElseSyntaxTest007, TestSize.Level1)
     bool result3 = ifElseNode->TryRetake("node2");
     EXPECT_FALSE(result3);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

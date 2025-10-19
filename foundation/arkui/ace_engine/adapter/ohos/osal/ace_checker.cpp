@@ -24,7 +24,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int32_t PAGE_NODES = 1000;
 constexpr int32_t PAGE_DEPTH = 30;
@@ -83,4 +83,4 @@ void AceChecker::NotifyCaution(const std::string& tag) {}
 void AceChecker::InitPerformanceParameters() {}
 #endif
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

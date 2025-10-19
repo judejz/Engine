@@ -20,7 +20,7 @@
 #include "utils/log.h"
 #include "utils/system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Surface::Surface() : impl_(ImplFactory::CreateSurfaceImpl()), cachedCanvas_(nullptr) {}
@@ -188,4 +188,4 @@ int Surface::Height() const
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

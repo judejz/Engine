@@ -18,7 +18,7 @@
 #include "platform/common/rs_log.h"
 #include "render_context/render_context.h"
 #include "pipeline/sk_resource_manager.h"
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace NativeBufferUtils {
 void DeleteVkImage(void* context)
 {
@@ -348,4 +348,4 @@ Drawing::BackendTexture MakeBackendTextureFromNativeBuffer(
     return backendTexture;
 }
 } // namespace NativeBufferUtils
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -20,7 +20,7 @@
 #include "base/utils/utils.h"
 #include "bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 SvgPath::SvgPath() : SvgGraphic() {}
 
@@ -64,4 +64,4 @@ RSRecordingPath SvgPath::AsPath(const Size& /* viewPort */) const
 }
 #endif
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

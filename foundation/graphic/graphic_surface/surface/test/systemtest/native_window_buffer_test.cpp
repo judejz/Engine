@@ -28,7 +28,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class NativeWindowBufferTest : public testing::Test, public IBufferConsumerListenerClazz {
 public:
     static void SetUpTestCase();
@@ -38,7 +38,7 @@ public:
     pid_t ChildProcessMain();
     int32_t InitNativeWindowAndBuffer(sptr<IRemoteObject> robj);
 
-    static inline sptr<OHOS::IConsumerSurface> cSurface = nullptr;
+    static inline sptr<Keels::IConsumerSurface> cSurface = nullptr;
     static inline int32_t pipeFd[2] = {};
     static inline int32_t ipcSystemAbilityID = 34156;
 };
@@ -129,11 +129,11 @@ int32_t NativeWindowBufferTest::InitNativeWindowAndBuffer(sptr<IRemoteObject> ro
 
     int32_t fenceFd = -1;
     auto ret = OH_NativeWindow_NativeWindowRequestBuffer(nativeWindow, &nativeWindowBuffer, &fenceFd);
-    if (ret != OHOS::GSERROR_OK) {
+    if (ret != Keels::GSERROR_OK) {
         return ret;
     }
     ret = SetData(nativeWindowBuffer, nativeWindow);
-    if (ret != OHOS::GSERROR_OK) {
+    if (ret != Keels::GSERROR_OK) {
         return ret;
     }
 
@@ -144,14 +144,14 @@ int32_t NativeWindowBufferTest::InitNativeWindowAndBuffer(sptr<IRemoteObject> ro
     region->rects = rect;
     region->rectNumber = 1;
     ret = OH_NativeWindow_NativeWindowFlushBuffer(nativeWindow, nativeWindowBuffer, -1, *region);
-    if (ret != OHOS::GSERROR_OK) {
+    if (ret != Keels::GSERROR_OK) {
         delete rect;
         delete region;
         return ret;
     }
     delete rect;
     delete region;
-    return OHOS::GSERROR_OK;
+    return Keels::GSERROR_OK;
 }
 
 pid_t NativeWindowBufferTest::ChildProcessMain()
@@ -175,7 +175,7 @@ pid_t NativeWindowBufferTest::ChildProcessMain()
         sleep(0);
     }
     int32_t ret = InitNativeWindowAndBuffer(robj);
-    if (ret != OHOS::GSERROR_OK) {
+    if (ret != Keels::GSERROR_OK) {
         data = ret;
         write(pipeFd[1], &data, sizeof(data));
         exit(0);
@@ -235,19 +235,19 @@ HWTEST_F(NativeWindowBufferTest, Surface001, Function | MediumTest | Level2)
     write(pipeFd[1], &data, sizeof(data));
     usleep(1000); // sleep 1000 microseconds (equals 1 milliseconds)
     read(pipeFd[0], &data, sizeof(data));
-    EXPECT_EQ(data, OHOS::GSERROR_OK);
+    EXPECT_EQ(data, Keels::GSERROR_OK);
 
-    OHOS::sptr<SurfaceBuffer> buffer = nullptr;
+    Keels::sptr<SurfaceBuffer> buffer = nullptr;
     int32_t fence = -1;
     int64_t timestamp;
     Rect damage;
     auto ret = cSurface->AcquireBuffer(buffer, fence, timestamp, damage);
-    EXPECT_EQ(ret, OHOS::GSERROR_OK);
+    EXPECT_EQ(ret, Keels::GSERROR_OK);
     EXPECT_NE(buffer, nullptr);
     EXPECT_EQ(GetData(buffer), true);
 
     ret = cSurface->ReleaseBuffer(buffer, -1);
-    EXPECT_EQ(ret, OHOS::GSERROR_OK);
+    EXPECT_EQ(ret, Keels::GSERROR_OK);
 
     write(pipeFd[1], &data, sizeof(data));
     close(pipeFd[0]);
@@ -255,4 +255,4 @@ HWTEST_F(NativeWindowBufferTest, Surface001, Function | MediumTest | Level2)
     sam->RemoveSystemAbility(ipcSystemAbilityID);
     waitpid(pid, nullptr, 0);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

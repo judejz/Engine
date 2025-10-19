@@ -19,7 +19,7 @@
 #include "core/image/image_object.h"
 #include "apng_image_player.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ApngImageObject : public ImageObject {
     DECLARE_ACE_TYPE(ApngImageObject, ImageObject);
 
@@ -85,6 +85,6 @@ private:
     RefPtr<PNGImageDecoder> apngDecoder_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_APNG_APNG_IMAGE_OBJECT_H

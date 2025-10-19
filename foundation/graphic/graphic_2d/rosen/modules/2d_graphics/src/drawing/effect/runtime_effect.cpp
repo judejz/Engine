@@ -17,7 +17,7 @@
 
 #include "impl_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 RuntimeEffect::RuntimeEffect(const std::string& sl, const RuntimeEffectOptions& options) noexcept : RuntimeEffect()
@@ -71,4 +71,4 @@ std::shared_ptr<ShaderEffect> RuntimeEffect::MakeShader(std::shared_ptr<Data> un
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

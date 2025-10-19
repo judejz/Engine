@@ -19,7 +19,7 @@
 #include <iostream>
 #include <ostream>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 SeqPacketSocketResult SeqPacketSocketClient::Init()
@@ -44,4 +44,4 @@ int SeqPacketSocketClient::RecvMsg(char *buffer, unsigned int len)
     return Recv(buffer, len, 0);
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

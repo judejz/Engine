@@ -21,7 +21,7 @@
 #include <sys/uio.h>
 #include <unistd.h>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 Socket::Socket(int socketType) : socketType(socketType) {}
 
@@ -151,4 +151,4 @@ Socket::~Socket()
     socketHandler = -1;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

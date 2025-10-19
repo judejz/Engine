@@ -18,7 +18,7 @@
 #include "platform/common/rs_accessibility.h"
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RRSAccessibilityTest : public testing::Test {
 public:
@@ -44,4 +44,4 @@ HWTEST_F(RRSAccessibilityTest, ListenHighContrastChangeTest, TestSize.Level1)
     RSAccessibility::GetInstance().ListenHighContrastChange(callback);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

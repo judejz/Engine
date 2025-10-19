@@ -23,7 +23,7 @@
 #include "core/components_ng/syntax/lazy_for_each_builder.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class MockLazyForEachBuilder : public NG::LazyForEachBuilder, public MockLazyForEachActuator {
     DECLARE_ACE_TYPE(MockLazyForEachBuilder, NG::LazyForEachBuilder, MockLazyForEachActuator);
 
@@ -61,6 +61,6 @@ protected:
     void KeepRemovedItemInCache(
         NG::LazyForEachChild node, std::unordered_map<std::string, NG::LazyForEachCacheChild>& cachedItems) override {};
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_SYNTAX_MOCK_LAZY_FOR_EACH_BUILDER_H

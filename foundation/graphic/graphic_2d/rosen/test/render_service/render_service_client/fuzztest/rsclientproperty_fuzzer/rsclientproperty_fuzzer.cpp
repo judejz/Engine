@@ -26,7 +26,7 @@
 #include "modifier/rs_property.h"
 #include "modifier/rs_property_modifier.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -440,32 +440,32 @@ bool DoUpdateOnAllAnimationFinish(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoSetAndGet(data, size);
-    OHOS::Rosen::DoSetThresholdType001(data, size);
-    OHOS::Rosen::DoSetThresholdType002(data, size);
-    OHOS::Rosen::DoSetThresholdType003(data, size);
-    OHOS::Rosen::DoSetThresholdType004(data, size);
-    OHOS::Rosen::DoSetThresholdType005(data, size);
-    OHOS::Rosen::DoSetThresholdType006(data, size);
-    OHOS::Rosen::DoSetThresholdType007(data, size);
-    OHOS::Rosen::DoGetRenderProperty(data, size);
-    OHOS::Rosen::DoSetValueFromRender(data, size);
-    OHOS::Rosen::DoAttachModifier(data, size);
-    OHOS::Rosen::DoAdd(data, size);
-    OHOS::Rosen::DoAddPathAnimation(data, size);
-    OHOS::Rosen::DoAnimateWithInitialVelocity(data, size);
-    OHOS::Rosen::DoGetId(data, size);
-    OHOS::Rosen::DoGetShowingValueAndCancelAnimation(data, size);
-    OHOS::Rosen::DoGetStagingValue(data, size);
-    OHOS::Rosen::DoRequestCancelAnimation(data, size);
-    OHOS::Rosen::DoSetPropertyUnit(data, size);
-    OHOS::Rosen::DoUpdateCustomAnimation(data, size);
-    OHOS::Rosen::DoUpdateOnAllAnimationFinish(data, size);
+    Keels::Rosen::DoSetAndGet(data, size);
+    Keels::Rosen::DoSetThresholdType001(data, size);
+    Keels::Rosen::DoSetThresholdType002(data, size);
+    Keels::Rosen::DoSetThresholdType003(data, size);
+    Keels::Rosen::DoSetThresholdType004(data, size);
+    Keels::Rosen::DoSetThresholdType005(data, size);
+    Keels::Rosen::DoSetThresholdType006(data, size);
+    Keels::Rosen::DoSetThresholdType007(data, size);
+    Keels::Rosen::DoGetRenderProperty(data, size);
+    Keels::Rosen::DoSetValueFromRender(data, size);
+    Keels::Rosen::DoAttachModifier(data, size);
+    Keels::Rosen::DoAdd(data, size);
+    Keels::Rosen::DoAddPathAnimation(data, size);
+    Keels::Rosen::DoAnimateWithInitialVelocity(data, size);
+    Keels::Rosen::DoGetId(data, size);
+    Keels::Rosen::DoGetShowingValueAndCancelAnimation(data, size);
+    Keels::Rosen::DoGetStagingValue(data, size);
+    Keels::Rosen::DoRequestCancelAnimation(data, size);
+    Keels::Rosen::DoSetPropertyUnit(data, size);
+    Keels::Rosen::DoUpdateCustomAnimation(data, size);
+    Keels::Rosen::DoUpdateOnAllAnimationFinish(data, size);
     return 0;
 }

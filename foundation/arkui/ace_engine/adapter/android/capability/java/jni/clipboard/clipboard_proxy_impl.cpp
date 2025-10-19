@@ -17,11 +17,11 @@
 
 #include "adapter/android/capability/java/jni/clipboard/clipboard_impl.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 RefPtr<Clipboard> ClipboardProxyImpl::GetClipboard(const RefPtr<TaskExecutor>& taskExecutor) const
 {
     return AceType::MakeRefPtr<ClipboardImpl>(taskExecutor);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

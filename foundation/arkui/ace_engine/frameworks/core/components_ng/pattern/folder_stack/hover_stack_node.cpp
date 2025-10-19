@@ -20,7 +20,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<HoverStackNode> HoverStackNode::GetOrCreateHoverStackNode(
     const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
 {
@@ -32,4 +32,4 @@ RefPtr<HoverStackNode> HoverStackNode::GetOrCreateHoverStackNode(
     ElementRegister::GetInstance()->AddUINode(hoverStackNode);
     return hoverStackNode;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -27,10 +27,10 @@
 #include "preset_type_descriptors.h"
 
 using namespace testing::ext;
-using namespace OHOS::Security::AccessToken;
-using namespace OHOS::UDMF;
-using namespace OHOS;
-namespace OHOS::Test {
+using namespace Keels::Security::AccessToken;
+using namespace Keels::UDMF;
+using namespace Keels;
+namespace Keels::Test {
 class UtdClientTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -1433,4 +1433,4 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMETypeByPrefix002, TestSize.Level1
     EXPECT_EQ(descriptor->GetTypeId(), currType2);
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByMIMETypeByPrefix002 end.");
 }
-} // namespace OHOS::Test
+} // namespace Keels::Test

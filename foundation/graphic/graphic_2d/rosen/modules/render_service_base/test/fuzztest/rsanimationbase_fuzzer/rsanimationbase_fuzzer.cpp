@@ -29,7 +29,7 @@
 #include "animation/rs_spring_interpolator.h"
 #include "animation/rs_steps_interpolator.h"
 
-namespace OHOS {
+namespace Keels {
 using namespace Rosen;
 namespace {
 const uint8_t* data_ = nullptr;
@@ -215,12 +215,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     RSStepsInterpolatorFuzzerTest();
     return true;
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

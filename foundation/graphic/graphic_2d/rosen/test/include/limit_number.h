@@ -18,7 +18,7 @@
 
 #include <limits>
 
-namespace OHOS::Rosen::TestSrc::limitNumber {
+namespace Keels::Rosen::TestSrc::limitNumber {
 constexpr static float floatLimit[] = {
     0.0f,
     485.44f,
@@ -29,6 +29,6 @@ constexpr static float floatLimit[] = {
 
 static constexpr uint64_t Uint64[] = { std::numeric_limits<uint64_t>::min(), std::numeric_limits<uint64_t>::max(),
     std::numeric_limits<int64_t>::max(), std::numeric_limits<int64_t>::min(), 1, 255, 256, 300 };
-} // namespace OHOS::Rosen::TestSrc::limitNumber
+} // namespace Keels::Rosen::TestSrc::limitNumber
 
 #endif // ROSEN_TEST_LIMIT_H

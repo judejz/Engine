@@ -20,7 +20,7 @@
 
 #include "ui/rs_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSC_EXPORT RSProxyNode : public RSNode {
 public:
@@ -71,6 +71,6 @@ private:
     std::string name_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_PROXY_NODE_H

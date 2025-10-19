@@ -17,7 +17,7 @@
 
 #include "core/common/ai/data_detector_default.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 DataDetectorMgr& DataDetectorMgr::GetInstance()
 {
@@ -113,4 +113,4 @@ int8_t DataDetectorMgr::GetCursorPosition(const std::string& text, int8_t offset
 
     return -1;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

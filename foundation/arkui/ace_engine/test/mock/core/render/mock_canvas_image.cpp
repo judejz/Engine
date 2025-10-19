@@ -17,7 +17,7 @@
 
 #include "base/image/pixel_map.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<CanvasImage> CanvasImage::Create(void* rawImage)
 {
     return nullptr;
@@ -33,4 +33,4 @@ RefPtr<CanvasImage> CanvasImage::Create(const RefPtr<PixelMap>& pixelMap)
     return nullptr;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

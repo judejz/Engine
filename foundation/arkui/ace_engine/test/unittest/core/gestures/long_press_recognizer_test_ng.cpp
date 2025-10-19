@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class LongPressRecognizerTestNg : public GesturesCommonTestNg {
 public:
     static void SetUpTestSuite();
@@ -1263,4 +1263,4 @@ HWTEST_F(LongPressRecognizerTestNg, DeadlineTimerTest, TestSize.Level1)
     longPressRecognizerPtr->DeadlineTimer(1, true);
     ASSERT_NE(longPressRecognizerPtr, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -23,7 +23,7 @@
 #include "output.h"
 #include "filter_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::shared_ptr<Filter> FilterFactory::GetFilter(std::string filterType)
 {
@@ -72,4 +72,4 @@ std::shared_ptr<Filter> FilterFactory::GetFilter(std::string filterType)
     return nullptr;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "base/utils/string_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const char LINECAP_ROUND[] = "round";
 const char LINECAP_SQUARE[] = "square";
@@ -217,4 +217,4 @@ double SvgAttributesParser::ParseDouble(const std::string& value)
     return StringUtils::StringToDouble(value);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

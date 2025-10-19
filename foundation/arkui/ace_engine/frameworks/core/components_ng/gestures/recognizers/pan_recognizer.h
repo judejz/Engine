@@ -22,7 +22,7 @@
 #include "core/components_ng/gestures/pan_gesture.h"
 #include "core/components_ng/gestures/recognizers/multi_fingers_recognizer.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class PanRecognizer : public MultiFingersRecognizer {
     DECLARE_ACE_TYPE(PanRecognizer, MultiFingersRecognizer);
@@ -173,6 +173,6 @@ private:
     bool isStartTriggered_ = false;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_RECOGNIZERS_PAN_RECOGNIZER_H

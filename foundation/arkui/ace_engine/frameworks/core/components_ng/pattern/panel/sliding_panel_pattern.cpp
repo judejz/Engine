@@ -37,7 +37,7 @@
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 constexpr int32_t ANIMATION_BASE_DURATION = 256;
@@ -999,4 +999,4 @@ void SlidingPanelPattern::ResetLayoutWeight()
         contentLayoutProperty->UpdateLayoutWeight(0.0f);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

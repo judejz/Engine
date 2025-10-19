@@ -43,7 +43,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr Dimension DEFAULT_NAVBAR_WIDTH = 240.0_vp;
@@ -2005,4 +2005,4 @@ HWTEST_F(NavigationPatternTestNg, NavigationPatternTest_017, TestSize.Level1)
     navigationPattern->OnLanguageConfigurationUpdate();
     EXPECT_EQ(navigationPattern->isRightToLeft_, false);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

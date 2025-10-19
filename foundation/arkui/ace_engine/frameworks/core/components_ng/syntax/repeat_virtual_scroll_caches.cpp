@@ -26,7 +26,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 bool KeySorterClass::operator()(const std::string& left, const std::string& right) const
 {
@@ -865,4 +865,4 @@ std::string RepeatVirtualScrollCaches::DumpUINode(const RefPtr<UINode>& node) co
 {
     return (node == nullptr) ? "UINode nullptr" : node->GetTag() + "(" + std::to_string(node->GetId()) + ")";
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

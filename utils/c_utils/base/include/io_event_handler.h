@@ -18,7 +18,7 @@
 
 #include "errors.h"
 #include "io_event_common.h"
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 
 class IOEventReactor;
@@ -99,5 +99,5 @@ private:
 };
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels
 #endif /* UTILS_EVENT_HANDLER_H_ */

@@ -17,7 +17,7 @@
 
 #include "static_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 DrawingSymbolLayersGroups HmSymbolConfigOhos::GetSymbolLayersGroups(uint16_t glyphId)
@@ -33,4 +33,4 @@ std::vector<std::vector<DrawingPiecewiseParameter>> HmSymbolConfigOhos::GetGroup
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

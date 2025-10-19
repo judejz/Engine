@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/text_picker/textpicker_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class TextPickerModelImpl : public TextPickerModel {
 public:
     TextPickerModelImpl() = default;
@@ -83,5 +83,5 @@ public:
         std::function<void(const std::string&)>&& onChange, TextPickerDialog& textPickerDialog,
         TextPickerDialogEvent& textPickerDialogEvent, const std::vector<ButtonInfo>& buttonInfos) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_TEXTPICKER_MODEL_IMPL_H

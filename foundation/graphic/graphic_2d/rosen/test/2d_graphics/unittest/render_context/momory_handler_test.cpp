@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class MemoryHandlerTest : public testing::Test {
 public:
@@ -69,4 +69,4 @@ HWTEST_F(MemoryHandlerTest, QuerryShaderTest002, TestSize.Level1)
     MemoryHandler::QuerryShader();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

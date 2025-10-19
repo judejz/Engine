@@ -22,7 +22,7 @@
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSColor final {
 public:
@@ -75,7 +75,7 @@ private:
     };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
-using Color = OHOS::Rosen::RSColor;
+using Color = Keels::Rosen::RSColor;
 #endif // RENDER_SERVICE_CLIENT_CORE_COMMON_RS_COLOR_H

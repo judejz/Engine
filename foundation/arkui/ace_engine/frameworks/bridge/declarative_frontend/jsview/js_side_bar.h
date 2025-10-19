@@ -19,7 +19,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_stack.h"
 #include "core/components/side_bar/side_bar_container_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 enum class SideBarControlButtonType {
     SHOWN = 0,
@@ -51,5 +51,5 @@ private:
     static void ParseControlButtonNG(JSRef<JSObject> value);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SIDE_BAR_H

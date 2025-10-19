@@ -18,7 +18,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/select/select_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 int32_t SelectAccessibilityProperty::GetCurrentIndex() const
 {
     auto frameNode = host_.Upgrade();
@@ -75,4 +75,4 @@ int32_t SelectAccessibilityProperty::GetCollectionItemCounts() const
     }
     return options.size();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

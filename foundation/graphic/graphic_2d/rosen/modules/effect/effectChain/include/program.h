@@ -19,7 +19,7 @@
 #include <string>
 #include <GLES3/gl32.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class Program {
 public:
@@ -37,5 +37,5 @@ private:
     void CheckProgramLinkErrors(GLuint program);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // PROGRAM_H

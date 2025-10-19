@@ -22,7 +22,7 @@
 #endif
 #include "surface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSB_EXPORT RSSurfaceConverter {
@@ -34,6 +34,6 @@ public:
 #endif
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_SURFACE_CONVERTER_H

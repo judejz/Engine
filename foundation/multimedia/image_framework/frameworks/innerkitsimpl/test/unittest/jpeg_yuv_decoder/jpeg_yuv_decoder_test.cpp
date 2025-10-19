@@ -23,9 +23,9 @@
 #include "media_errors.h"
 
 using namespace testing::ext;
-using namespace OHOS::ImagePlugin;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::ImagePlugin;
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_JPG_PATH = "/data/local/tmp/image/";
 #define TREE_ORIGINAL_WIDTH 480
@@ -290,4 +290,4 @@ HWTEST_F(JpgYuvDecoderTest, JpgYuvDecoderTest014, TestSize.Level3)
 }
 
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

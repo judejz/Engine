@@ -19,7 +19,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/property/layout_constraint.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MeasureLayoutParam;
 
 class MeasureLayoutChild {
@@ -75,5 +75,5 @@ private:
     std::vector<MeasureLayoutChild> children_;
     int32_t count_ = 0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

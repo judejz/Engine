@@ -21,7 +21,7 @@
 #include "iremote_broker.h"
 #include "iremote_object.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class MockFormIRemoteObject : public IPCObjectStub {
 public:
@@ -34,5 +34,5 @@ public:
         int, OnRemoteRequest, (uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option));
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -62,7 +62,7 @@
 #undef private
 #undef protected
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using namespace testing;
 using namespace testing::ext;
 constexpr double RADIUS_DEFAULT = 50.0;
@@ -147,6 +147,6 @@ auto GetCompoment()
 
 std::vector<RefPtr<UINode>> PopUINodes();
 void PushUINodes(std::vector<RefPtr<UINode>>& vec);
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_TEXTFIELD_TEXTINPUT_TEST_NG_H

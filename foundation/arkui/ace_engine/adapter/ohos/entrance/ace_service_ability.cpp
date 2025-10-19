@@ -28,11 +28,11 @@
 #include "core/common/ace_engine.h"
 #include "core/common/backend.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 
-using namespace OHOS::AAFwk;
-using namespace OHOS::AppExecFwk;
+using namespace Keels::AAFwk;
+using namespace Keels::AppExecFwk;
 
 using ServicePlatformFinish = std::function<void()>;
 class ServicePlatformEventCallback final : public Platform::PlatformEventCallback {
@@ -67,7 +67,7 @@ AceServiceAbility::AceServiceAbility()
     abilityId_ = Container::GenerateId<PA_SERVICE_CONTAINER>();
 }
 
-void AceServiceAbility::OnStart(const OHOS::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
+void AceServiceAbility::OnStart(const Keels::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
 {
     Ability::OnStart(want, sessionInfo);
     LOGI("AceServiceAbility OnStart called");
@@ -155,4 +155,4 @@ void AceServiceAbility::OnCommand(const AAFwk::Want& want, bool restart, int sta
     Platform::PaContainer::OnCommand(want, startId, abilityId_);
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 #include "base/utils/singleton.h"
 #include "core/common/ime/text_input.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class TextInputProxy : public Singleton<TextInputProxy>, public TextInput {
     DECLARE_SINGLETON(TextInputProxy);
@@ -47,6 +47,6 @@ private:
     std::unique_ptr<TextInput> delegate_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_TEXT_INPUT_PROXY_H

@@ -19,9 +19,9 @@
 #include "core/components_ng/pattern/list/list_model.h"
 #include "core/components_ng/base/view_stack_model.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 namespace {
 const std::vector<Axis> AXIS = { Axis::VERTICAL, Axis::HORIZONTAL };
@@ -64,7 +64,7 @@ OnScrollBeginEvent FormatOnScrollBeginFunction(FfiOffsetRemain (*callback)(doubl
 }
 } // namespace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 Rect NativeListScroller::GetItemRectInGroup(int32_t index, int32_t indexInGroup)
 {
     auto listController = this->GetController();
@@ -115,7 +115,7 @@ void NativeListScroller::CloseAllSwipeActionsWithCallback(const std::function<vo
     std::function<void()> callback = onFinishCallback;
     listController->CloseAllSwipeActions(std::move(callback));
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 void FfiOHOSAceFrameworkListCreate(double space, int32_t unit, int32_t initialIndex, int64_t scrollerID)

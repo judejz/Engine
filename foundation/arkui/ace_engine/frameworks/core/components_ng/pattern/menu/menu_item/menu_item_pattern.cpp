@@ -48,7 +48,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Color ITEM_FILL_COLOR = Color::TRANSPARENT;
 constexpr double VELOCITY = 0.0f;
@@ -1632,4 +1632,4 @@ RefPtr<FrameNode> MenuItemPattern::FindTouchedEmbeddedMenuItem(const OffsetF& po
     }
     return menuItem;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

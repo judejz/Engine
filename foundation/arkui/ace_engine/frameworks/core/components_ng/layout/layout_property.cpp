@@ -30,7 +30,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 std::string VisibleTypeToString(VisibleType type)
 {
@@ -1643,4 +1643,4 @@ void LayoutProperty::CheckLocalizedBorderImageOutset(const TextDirection& direct
     borderImageProperty->SetEdgeOutset(BorderImageDirection::RIGHT, rightOutset);
     target->UpdateBorderImage(borderImageProperty);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -36,7 +36,7 @@
 #include "adapter/android/entrance/java/jni/web_adapter_jni.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 bool JniRegistry::Register()
 {
@@ -143,4 +143,4 @@ bool JniRegistry::ReleaseInstance(int32_t instanceId)
 
     return true;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

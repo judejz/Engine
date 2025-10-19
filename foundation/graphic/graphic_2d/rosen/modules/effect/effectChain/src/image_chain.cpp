@@ -15,7 +15,7 @@
 
 #include "image_chain.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 ImageChain::ImageChain(std::vector<std::shared_ptr<Input>> inputs) : inputs_(inputs)
 {
@@ -62,4 +62,4 @@ void ImageChain::CreatTexture(unsigned int& textureID)
     glBindTexture(GL_TEXTURE_2D, 0);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

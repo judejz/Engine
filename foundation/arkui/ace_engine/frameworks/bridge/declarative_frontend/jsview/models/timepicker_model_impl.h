@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/time_picker/timepicker_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class TimePickerModelImpl : public TimePickerModel {
 public:
     TimePickerModelImpl() = default;
@@ -49,5 +49,5 @@ public:
         std::function<void(const std::string&)>&& onChange, TimePickerDialogEvent& timePickerDialogEvent,
         const std::vector<ButtonInfo>& buttonInfos) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_TIMEPICKER_MODEL_IMPL_H

@@ -5,7 +5,7 @@
   "libraryPath":"libwebpplugin.z.so",
   "classes": [
     {
-      "className":"OHOS::ImagePlugin::WebpDecoder",
+      "className":"Keels::ImagePlugin::WebpDecoder",
       "services": [
         {
           "interfaceID":2,
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "className":"OHOS::ImagePlugin::WebpEncoder",
+      "className":"Keels::ImagePlugin::WebpEncoder",
       "services": [
         {
           "interfaceID":3,

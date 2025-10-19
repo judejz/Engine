@@ -20,7 +20,7 @@
 
 #include "core/components_ng/render/render_surface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MockRenderSurface : public RenderSurface {
     DECLARE_ACE_TYPE(MockRenderSurface, RenderSurface)
 public:
@@ -31,5 +31,5 @@ public:
     MOCK_METHOD4(SetExtSurfaceBounds, void(int32_t, int32_t, int32_t, int32_t));
     MOCK_METHOD0(ReleaseSurfaceBuffers, void());
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_RENDER_SURFACE_H

@@ -30,7 +30,7 @@
 #include "egl_wrapper_display.h"
 #include "egl_defs.h"
 
-namespace OHOS {
+namespace Keels {
 const int MAX_SHADER = 600;
 const int MAX_SHADER_DELETE = 150;
 const int HASH_NUM = 31;
@@ -147,6 +147,6 @@ private:
     std::mutex blobmutex_;
 };
 
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_BLOB_H

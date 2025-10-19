@@ -16,7 +16,7 @@
 
 #include "color_space.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ColorManager {
 const ColorSpacePrimaries CSP_ADOBE_RGB = { 0.640f, 0.330f, 0.210f, 0.710f, 0.150f, 0.060f, 0.3127f, 0.3290f };
 const ColorSpacePrimaries CSP_P3_DCI = { 0.680f, 0.320f, 0.265f, 0.690f, 0.150f, 0.060f, 0.314f, 0.351f };
@@ -381,4 +381,4 @@ skcms_Matrix3x3 ColorSpace::ToSkiaXYZ() const
     return skToXYZ;
 }
 } // namespace ColorManager
-} // namespace OHOS
+} // namespace Keels

@@ -19,7 +19,7 @@
 
 #include "core/components_ng/render/adapter/rosen_particle_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 std::unordered_map<ParticleDisturbanceShapeType, std::string> shapes = { { ParticleDisturbanceShapeType::RECT, "RECT" },
     { ParticleDisturbanceShapeType::CIRCLE, "CIRCLE" }, { ParticleDisturbanceShapeType::ELLIPSE, "ELLIPSE" } };
@@ -151,4 +151,4 @@ void ParticlePattern::updateEmitterPosition(std::vector<EmitterProperty>& props)
     SetEmitterProperty(props);
     RosenRenderParticle::updateEmitterPosition(frameNode, props);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

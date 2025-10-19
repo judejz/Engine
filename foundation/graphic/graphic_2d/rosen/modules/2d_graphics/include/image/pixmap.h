@@ -19,7 +19,7 @@
 #include "drawing/engine_adapter/impl_interface/pixmap_impl.h"
 #include "utils/drawing_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API Pixmap {
@@ -48,5 +48,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

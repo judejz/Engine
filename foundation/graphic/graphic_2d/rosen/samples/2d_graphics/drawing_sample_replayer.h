@@ -29,7 +29,7 @@
 #include "include/core/SkSerialProcs.h"
 #include "include/utils/SkNWayCanvas.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 enum CaptureMode {
     RDC = 0,
@@ -88,6 +88,6 @@ private:
     const uint32_t DEFAULT_DISPLAY_ID = 0;
 };
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // DRAWING_SAMPLE_REPLAYER_H

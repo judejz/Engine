@@ -19,7 +19,7 @@
 #include "core/components_ng/layout/box_layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT MovingPhotoLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(MovingPhotoLayoutAlgorithm, BoxLayoutAlgorithm);
 
@@ -36,6 +36,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(MovingPhotoLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_LAYOUT_ALGORITHM_H

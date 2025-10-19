@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const std::string INFO_STR_ONE = "{\"brand\":\"test_brand\","
                                  "\"manufacturer\":\"test_manufacturer\","
@@ -150,8 +150,8 @@ HWTEST_F(PluginAdapterTest, GetDevInfoTest003, TestSize.Level1)
 
 HWTEST_F(PluginAdapterTest, GetMemConfigProperty001, TestSize.Level1)
 {
-    OHOS::system::SetParameter("persist.ark.mem_config_property", "jsHeap500");
+    Keels::system::SetParameter("persist.ark.mem_config_property", "jsHeap500");
     std::string ret = SystemProperties::GetMemConfigProperty("persist.ark.mem_config_property", "");
     EXPECT_EQ(ret, "jsHeap500");
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

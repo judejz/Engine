@@ -17,7 +17,7 @@
 #include "json_want.h"
 #include "hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 const std::string Want::ABILITY_ID("ability_id");
 const std::string Want::INSTANCE_NAME("instance_name");
@@ -725,4 +725,4 @@ bool Want::IsEmpty() const
     return true;
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels

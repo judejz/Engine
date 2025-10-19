@@ -21,7 +21,7 @@
 #include <memory>
 #include "image_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 enum class AlphaConvertType : uint32_t {
     NO_CONVERT = 0,
@@ -199,6 +199,6 @@ private:
     bool isNeedConvert_ = true;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_CONVERTER_INCLUDE_PIXEL_CONVERT_H

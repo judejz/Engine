@@ -15,7 +15,7 @@
 
 #include "adapter/preview/external/ability/fa/fa_hap_module_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void FaHapModuleInfo::Parse(const std::unique_ptr<JsonValue>& root)
 {
     if (!root) {
@@ -41,4 +41,4 @@ const std::string& FaHapModuleInfo::GetPackage() const
 {
     return package_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

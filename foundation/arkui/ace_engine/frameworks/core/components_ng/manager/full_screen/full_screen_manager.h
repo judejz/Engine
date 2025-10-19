@@ -24,7 +24,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/geometry_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // FullScreenManager is the base class to display full screen.
 class ACE_EXPORT FullScreenManager : public virtual AceType {
@@ -45,6 +45,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(FullScreenManager);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_FULL_SCREEN_FULL_SCREEN_MANAGER_H

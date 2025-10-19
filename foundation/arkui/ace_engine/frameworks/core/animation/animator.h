@@ -38,7 +38,7 @@
 #define CREATE_ANIMATOR(...) Animator::CreateAnimator(__FILE__, __LINE__, ##__VA_ARGS__)
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT Animator : public AceType, public StatusListenable {
     DECLARE_ACE_TYPE(Animator, AceType);
 
@@ -275,6 +275,6 @@ private:
     std::string animatorName_ = "Animator";
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_ANIMATOR_H

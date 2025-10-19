@@ -21,7 +21,7 @@
 
 #include <refbase.h>
 
-namespace OHOS {
+namespace Keels {
 template<class T>
 class Promise : public RefBase {
 public:
@@ -94,6 +94,6 @@ bool Promise<T>::Resolve(const T& t)
     }
     return false;
 }
-} // namespace OHOS
+} // namespace Keels
 
 #endif // UTILS_INCLUDE_PROMISE_H

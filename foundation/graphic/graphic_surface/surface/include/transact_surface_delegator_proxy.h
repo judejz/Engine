@@ -18,7 +18,7 @@
 #include "itransact_surface_delegator.h"
 #include <iremote_proxy.h>
 
-namespace OHOS {
+namespace Keels {
 class TransactSurfaceDelegatorProxy : public IRemoteProxy<ITransactSurfaceDelegator> {
 public:
     explicit TransactSurfaceDelegatorProxy(const sptr<IRemoteObject>& impl);
@@ -27,5 +27,5 @@ public:
 private:
     static inline BrokerDelegator<TransactSurfaceDelegatorProxy> delegator_;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // TRANSACT_SURFACE_DELEGATOR_PROXY_H

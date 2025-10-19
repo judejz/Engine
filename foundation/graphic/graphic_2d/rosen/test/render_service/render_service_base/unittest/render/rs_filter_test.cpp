@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSFilterTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -218,4 +218,4 @@ HWTEST_F(RSFilterTest, SetSnapshotOutset, TestSize.Level1)
     rSFilter.SetSnapshotOutset(1);
     EXPECT_EQ(rSFilter.NeedSnapshotOutset(), 1);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

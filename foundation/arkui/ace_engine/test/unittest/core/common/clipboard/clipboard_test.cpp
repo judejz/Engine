@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ClipboardTest : public testing::Test {};
 
 /**
@@ -92,4 +92,4 @@ HWTEST_F(ClipboardTest, CastToClipboardTestTest003, TestSize.Level1)
     clipboard->GetData(ClipboardcallBack);
     EXPECT_EQ(g_data, "");
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

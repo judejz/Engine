@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {}
 class RSFrameRateVoteTest : public testing::Test {
@@ -188,7 +188,7 @@ HWTEST_F(RSFrameRateVoteTest, CancelVoteRate001, Function | SmallTest | Level1)
 HWTEST_F(RSFrameRateVoteTest, NotifyRefreshRateEvent001, Function | SmallTest | Level1)
 {
     DelayedSingleton<RSFrameRateVote>::GetInstance()->frameRateMgr_ =
-        OHOS::Rosen::HgmCore::Instance().GetFrameRateMgr();
+        Keels::Rosen::HgmCore::Instance().GetFrameRateMgr();
     ASSERT_NE(DelayedSingleton<RSFrameRateVote>::GetInstance()->frameRateMgr_, nullptr);
     EventInfo eventInfo1 = {
         .eventName = "VOTER_VIDEO",
@@ -207,4 +207,4 @@ HWTEST_F(RSFrameRateVoteTest, NotifyRefreshRateEvent001, Function | SmallTest | 
     ASSERT_EQ(DelayedSingleton<RSFrameRateVote>::GetInstance()->frameRateMgr_, nullptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

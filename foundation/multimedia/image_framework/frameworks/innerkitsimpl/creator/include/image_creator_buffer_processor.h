@@ -18,7 +18,7 @@
 
 #include "native_image.h"
 #include "image_creator.h"
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class ImageCreatorBufferProcessor : public IBufferProcessor {
 public:
@@ -37,6 +37,6 @@ private:
     ImageCreator* creator_ = nullptr;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_CREATOR_INCLUDE_IMAGE_CREATOR_BUFFER_PROCESSOR_H

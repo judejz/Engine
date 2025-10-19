@@ -19,8 +19,8 @@
 #include "matrix.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 class MatrixTest : public testing::Test {
 public:
@@ -540,4 +540,4 @@ HWTEST_F(MatrixTest, SetConcatTest003, TestSize.Level3)
     GTEST_LOG_(INFO) << "MatrixTest: SetConcatTest003 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

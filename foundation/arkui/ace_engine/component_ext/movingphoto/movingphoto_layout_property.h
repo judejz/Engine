@@ -24,7 +24,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT MovingPhotoLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(MovingPhotoLayoutProperty, LayoutProperty);
 
@@ -57,6 +57,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(MovingPhotoLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_LAYOUT_PROPERTY_H

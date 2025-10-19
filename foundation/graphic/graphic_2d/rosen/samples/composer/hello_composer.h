@@ -24,7 +24,7 @@
 #include "hdi_screen.h"
 #include "layer_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HelloComposer {
 public:
@@ -51,7 +51,7 @@ private:
     HdiBackend* backend_ = nullptr;
     std::vector<std::unique_ptr<HdiScreen>> screens_;
     std::shared_ptr<HdiOutput> curOutput_;
-    std::shared_ptr<OHOS::AppExecFwk::EventHandler> mainThreadHandler_;
+    std::shared_ptr<Keels::AppExecFwk::EventHandler> mainThreadHandler_;
 
     /* map: key is screenId */
     std::unordered_map<uint32_t, uint32_t> displayWidthsMap_;
@@ -78,6 +78,6 @@ private:
     static void OnPrepareCompleted(sptr<Surface>& surface, const struct PrepareCompleteParam& param, void* data);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HELLO_COMPOSER_H

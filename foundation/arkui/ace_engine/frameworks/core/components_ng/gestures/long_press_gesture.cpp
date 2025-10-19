@@ -18,7 +18,7 @@
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/components_ng/gestures/recognizers/long_press_recognizer.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<NGGestureRecognizer> LongPressGesture::CreateRecognizer()
 {
@@ -46,4 +46,4 @@ RefPtr<NGGestureRecognizer> LongPressGesture::CreateRecognizer()
     return longPressRecognizer;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

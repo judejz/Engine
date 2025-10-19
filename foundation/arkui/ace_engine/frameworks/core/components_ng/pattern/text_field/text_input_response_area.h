@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextInputResponseArea : public virtual AceType {
     DECLARE_ACE_TYPE(TextInputResponseArea, AceType);
 
@@ -206,6 +206,6 @@ private:
     Color iconColor_;
     bool isShow_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_INPUT_TEXT_INPUT_RESPONSE_AREA_H

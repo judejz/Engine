@@ -27,7 +27,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "draw/canvas.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr TextCase DEFAULT_TEXT_CASE = TextCase::NORMAL;
 constexpr FontWeight DEFAULT_FONT_WEIGHT = FontWeight::NORMAL;
@@ -338,10 +338,10 @@ void SetSpanTextBackgroundStyle(
     }
     TextBackgroundStyle font;
     NG::BorderRadiusProperty borderRadius;
-    borderRadius.radiusTopLeft = Dimension(values[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_0]));
-    borderRadius.radiusTopRight = Dimension(values[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_1]));
-    borderRadius.radiusBottomLeft = Dimension(values[NUM_2], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_2]));
-    borderRadius.radiusBottomRight = Dimension(values[NUM_3], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_3]));
+    borderRadius.radiusTopLeft = Dimension(values[NUM_0], static_cast<Keels::Ace::DimensionUnit>(units[NUM_0]));
+    borderRadius.radiusTopRight = Dimension(values[NUM_1], static_cast<Keels::Ace::DimensionUnit>(units[NUM_1]));
+    borderRadius.radiusBottomLeft = Dimension(values[NUM_2], static_cast<Keels::Ace::DimensionUnit>(units[NUM_2]));
+    borderRadius.radiusBottomRight = Dimension(values[NUM_3], static_cast<Keels::Ace::DimensionUnit>(units[NUM_3]));
     font.backgroundColor = Color(color);
     font.backgroundRadius = borderRadius;
     font.backgroundRadius->multiValued = true;
@@ -354,10 +354,10 @@ void ResetSpanTextBackgroundStyle(ArkUINodeHandle node)
     CHECK_NULL_VOID(uiNode);
     TextBackgroundStyle font;
     NG::BorderRadiusProperty borderRadius;
-    borderRadius.radiusTopLeft = Dimension(0, OHOS::Ace::DimensionUnit::VP);
-    borderRadius.radiusTopRight = Dimension(0, OHOS::Ace::DimensionUnit::VP);
-    borderRadius.radiusBottomLeft = Dimension(0, OHOS::Ace::DimensionUnit::VP);
-    borderRadius.radiusBottomRight = Dimension(0, OHOS::Ace::DimensionUnit::VP);
+    borderRadius.radiusTopLeft = Dimension(0, Keels::Ace::DimensionUnit::VP);
+    borderRadius.radiusTopRight = Dimension(0, Keels::Ace::DimensionUnit::VP);
+    borderRadius.radiusBottomLeft = Dimension(0, Keels::Ace::DimensionUnit::VP);
+    borderRadius.radiusBottomRight = Dimension(0, Keels::Ace::DimensionUnit::VP);
     font.backgroundColor = Color(0x00000000);
     font.backgroundRadius = borderRadius;
     font.backgroundRadius->multiValued = true;
@@ -501,4 +501,4 @@ void SetCustomSpanOnDraw(ArkUINodeHandle node, void* extraParam)
 }
 } // namespace NodeModifier
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

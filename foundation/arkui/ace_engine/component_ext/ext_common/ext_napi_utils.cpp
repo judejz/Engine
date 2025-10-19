@@ -21,7 +21,7 @@
 #include "napi/native_node_api.h"
 #include "securec.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 NapiAsyncEvent::NapiAsyncEvent(napi_env env, napi_value callback)
 {
@@ -142,4 +142,4 @@ bool ExtNapiUtils::CheckTypeForNapiValue(napi_env env, napi_value param, napi_va
 
     return valueType == expectType;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

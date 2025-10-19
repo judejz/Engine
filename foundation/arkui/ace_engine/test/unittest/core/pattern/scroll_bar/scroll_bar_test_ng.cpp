@@ -52,7 +52,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float DEVICE_WIDTH = 720.0f;
 constexpr float DEVICE_HEIGHT = 1136.0f;
@@ -2596,4 +2596,4 @@ HWTEST_F(ScrollBarTestNg, ScrollBarTest084, TestSize.Level1)
     EXPECT_EQ(pattern_->scrollBarOverlayModifier_->GetOpacity(), 0);
     Container::Current()->SetApiTargetVersion(apiTargetVersion);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

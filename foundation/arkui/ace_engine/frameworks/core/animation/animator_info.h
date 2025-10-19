@@ -20,7 +20,7 @@
 #include "core/animation/animator.h"
 #include "core/animation/curve.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 enum class AnimationStatus {
     INITIAL,
@@ -161,6 +161,6 @@ private:
     int32_t iteration_ = 1;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATOR_INFO_H

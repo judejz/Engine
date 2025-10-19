@@ -23,7 +23,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 const int32_t DIVIDER_SIZE = 2;
@@ -336,4 +336,4 @@ float TextPickerLayoutAlgorithm::ReCalcItemHeightScale(const Dimension& userSetH
     return fontScale;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

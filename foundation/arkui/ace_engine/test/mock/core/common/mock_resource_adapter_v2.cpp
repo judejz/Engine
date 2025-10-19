@@ -16,7 +16,7 @@
 
 #include "core/components/theme/resource_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<ResourceAdapter> ResourceAdapter::Create()
 {
     return AceType::MakeRefPtr<MockResourceAdapterV2>();
@@ -27,4 +27,4 @@ RefPtr<ResourceAdapter> ResourceAdapter::CreateNewResourceAdapter(
 {
     return AceType::MakeRefPtr<MockResourceAdapterV2>();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

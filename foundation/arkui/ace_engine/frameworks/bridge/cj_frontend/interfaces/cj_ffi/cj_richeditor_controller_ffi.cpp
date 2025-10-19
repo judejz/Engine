@@ -18,9 +18,9 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/common/utils/utils.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 namespace {
 
@@ -43,7 +43,7 @@ std::vector<ImageFit> IMAGEFIT_TYPES = { ImageFit::FILL, ImageFit::CONTAIN, Imag
 std::vector<MarginType> MARGIN_TYPES = { MarginType::NONE, MarginType::MARGIN_LENGTH, MarginType::MARGIN_PLACEHOLDER };
 } // namespace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void NativeRichEditorController::ParseTextStyleResult(
     const TextStyleResult& textStyle, NativeRichEditorTextStyleResult& nativeTextStyle)
 {
@@ -466,7 +466,7 @@ void NativeRichEditorController::UpdateParagraphStyle(int32_t start, int32_t end
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 int64_t FfiOHOSAceFrameworkRichEditorControllerCtor()

@@ -18,7 +18,7 @@
 
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT CounterLayoutAlgorithm : public LayoutAlgorithm {
     DECLARE_ACE_TYPE(CounterLayoutAlgorithm, LayoutAlgorithm);
 
@@ -32,6 +32,6 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(CounterLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_COUNTER_COUNTER_LAYOUT_ALGORITHM_H

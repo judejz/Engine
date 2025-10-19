@@ -18,7 +18,7 @@
 
 #include "base_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class Image;
@@ -32,5 +32,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RESOURCE_HOLDER_IMPL_H

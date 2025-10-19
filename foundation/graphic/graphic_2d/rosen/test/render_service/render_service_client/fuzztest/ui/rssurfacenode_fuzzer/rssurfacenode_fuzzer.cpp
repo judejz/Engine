@@ -21,7 +21,7 @@
 
 #include "ui/rs_surface_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -763,49 +763,49 @@ bool DoSplitSurfaceNodeName(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoCreate(data, size);
-    OHOS::Rosen::DoGetType(data, size);
-    OHOS::Rosen::DoCreateNodeInRenderThread(data, size);
-    OHOS::Rosen::DoRemoveChild(data, size);
-    OHOS::Rosen::DoClearChildren(data, size);
-    OHOS::Rosen::DoSetAndGet(data, size);
-    OHOS::Rosen::DoSetBufferAvailableCallback(data, size);
-    OHOS::Rosen::DoIsBufferAvailable(data, size);
-    OHOS::Rosen::DoSetBoundsChangedCallback(data, size);
-    OHOS::Rosen::DoSetAnimationFinished(data, size);
-    OHOS::Rosen::DoMarshalling(data, size);
-    OHOS::Rosen::DoUnmarshalling(data, size);
-    OHOS::Rosen::DoUnmarshallingAsProxyNode(data, size);
-    OHOS::Rosen::DoGetFollowType(data, size);
-    OHOS::Rosen::DoAttachToDisplay(data, size);
-    OHOS::Rosen::DoDetachToDisplayAndSetHardwareEnabled(data, size);
-    OHOS::Rosen::DoSetForceHardwareAndFixRotation(data, size);
-    OHOS::Rosen::DoSetTextureExport(data, size);
-    OHOS::Rosen::DoGetSurfaceAndResetContextAlpha(data, size);
-    OHOS::Rosen::DoGetNameAndBundleName(data, size);
-    OHOS::Rosen::DoSetContainerWindow(data, size);
-    OHOS::Rosen::DoSetWindowIdAndSetFreeze(data, size);
+    Keels::Rosen::DoCreate(data, size);
+    Keels::Rosen::DoGetType(data, size);
+    Keels::Rosen::DoCreateNodeInRenderThread(data, size);
+    Keels::Rosen::DoRemoveChild(data, size);
+    Keels::Rosen::DoClearChildren(data, size);
+    Keels::Rosen::DoSetAndGet(data, size);
+    Keels::Rosen::DoSetBufferAvailableCallback(data, size);
+    Keels::Rosen::DoIsBufferAvailable(data, size);
+    Keels::Rosen::DoSetBoundsChangedCallback(data, size);
+    Keels::Rosen::DoSetAnimationFinished(data, size);
+    Keels::Rosen::DoMarshalling(data, size);
+    Keels::Rosen::DoUnmarshalling(data, size);
+    Keels::Rosen::DoUnmarshallingAsProxyNode(data, size);
+    Keels::Rosen::DoGetFollowType(data, size);
+    Keels::Rosen::DoAttachToDisplay(data, size);
+    Keels::Rosen::DoDetachToDisplayAndSetHardwareEnabled(data, size);
+    Keels::Rosen::DoSetForceHardwareAndFixRotation(data, size);
+    Keels::Rosen::DoSetTextureExport(data, size);
+    Keels::Rosen::DoGetSurfaceAndResetContextAlpha(data, size);
+    Keels::Rosen::DoGetNameAndBundleName(data, size);
+    Keels::Rosen::DoSetContainerWindow(data, size);
+    Keels::Rosen::DoSetWindowIdAndSetFreeze(data, size);
 #ifdef USE_SURFACE_TEXTURE
-    OHOS::Rosen::DoSetSurfaceTexture(data, size);
-    OHOS::Rosen::DoMarkUiFrameAvailable(data, size);
-    OHOS::Rosen::DoCreateSurfaceExt(data, size);
+    Keels::Rosen::DoSetSurfaceTexture(data, size);
+    Keels::Rosen::DoMarkUiFrameAvailable(data, size);
+    Keels::Rosen::DoCreateSurfaceExt(data, size);
 #endif
-    OHOS::Rosen::DoSetForeground(data, size);
-    OHOS::Rosen::DoSetForceUIFirst(data, size);
-    OHOS::Rosen::DoSetAncoForceDoDirect(data, size);
-    OHOS::Rosen::DoSetHDRPresent(data, size);
-    OHOS::Rosen::DoNeedForcedSendToRemoteAndCreateTextureExportRenderNodeInRT(data, size);
-    OHOS::Rosen::DoRSSurfaceNode(data, size);
-    OHOS::Rosen::DoCreateNode(data, size);
-    OHOS::Rosen::DoCreateNodeAndSurface(data, size);
-    OHOS::Rosen::DoOnBoundsSizeChangedAndSetSurfaceIdToRenderNode(data, size);
-    OHOS::Rosen::DoSetIsTextureExportNode(data, size);
-    OHOS::Rosen::DoSplitSurfaceNodeName(data, size);
+    Keels::Rosen::DoSetForeground(data, size);
+    Keels::Rosen::DoSetForceUIFirst(data, size);
+    Keels::Rosen::DoSetAncoForceDoDirect(data, size);
+    Keels::Rosen::DoSetHDRPresent(data, size);
+    Keels::Rosen::DoNeedForcedSendToRemoteAndCreateTextureExportRenderNodeInRT(data, size);
+    Keels::Rosen::DoRSSurfaceNode(data, size);
+    Keels::Rosen::DoCreateNode(data, size);
+    Keels::Rosen::DoCreateNodeAndSurface(data, size);
+    Keels::Rosen::DoOnBoundsSizeChangedAndSetSurfaceIdToRenderNode(data, size);
+    Keels::Rosen::DoSetIsTextureExportNode(data, size);
+    Keels::Rosen::DoSplitSurfaceNodeName(data, size);
     return 0;
 }

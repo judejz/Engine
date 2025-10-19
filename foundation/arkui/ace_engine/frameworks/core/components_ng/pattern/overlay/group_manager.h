@@ -22,7 +22,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class GroupManager : public virtual AceType {
     DECLARE_ACE_TYPE(GroupManager, AceType)
@@ -72,6 +72,6 @@ private:
     std::unordered_map<std::string, bool> checkboxChangedMap_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OVERLAY_GROUP_MANAGER_H

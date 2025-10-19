@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr int32_t SAMPLER_NUMBER = 6;
@@ -250,4 +250,4 @@ HWTEST_F(VSyncSamplerTest, AddPresentFenceTime002, Function | MediumTest | Level
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

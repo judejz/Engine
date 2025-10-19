@@ -28,7 +28,7 @@
 #include "base/utils/system_properties.h"
 #include "ui_display_sync.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using IdType = uint64_t;
 using IdToDisplaySyncMap = std::unordered_map<IdType, WeakPtr<UIDisplaySync>>;
 
@@ -81,6 +81,6 @@ private:
     std::once_flag computeFactorsFlag_;
     std::priority_queue<int32_t> maxAnimatorRateHap_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_UI_DISPLAY_SYNC_MANAGER_H

@@ -27,7 +27,7 @@
 
 #include "log_display.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 static constexpr char colCmd = ' ';
@@ -303,4 +303,4 @@ void HilogShowLogStatsInfo(const StatsQueryRsp& rsp)
     HilogShowProcStatsInfo(rsp);
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

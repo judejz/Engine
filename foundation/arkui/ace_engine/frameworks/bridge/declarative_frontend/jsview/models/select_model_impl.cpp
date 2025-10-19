@@ -20,7 +20,7 @@
 #include "core/components/select/select_theme.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void SelectModelImpl::Create(const std::vector<SelectParam>& params)
 {
     auto selectTheme = JSViewAbstract::GetTheme<SelectTheme>();
@@ -37,10 +37,10 @@ void SelectModelImpl::Create(const std::vector<SelectParam>& params)
             LOGE("JSSelect: Get option theme is null.");
             continue;
         }
-        auto optionComponent = AceType::MakeRefPtr<OHOS::Ace::OptionComponent>(optionTheme);
-        auto textComponent = AceType::MakeRefPtr<OHOS::Ace::TextComponent>(params[i].text);
+        auto optionComponent = AceType::MakeRefPtr<Keels::Ace::OptionComponent>(optionTheme);
+        auto textComponent = AceType::MakeRefPtr<Keels::Ace::TextComponent>(params[i].text);
         if (!params[i].icon.empty()) {
-            optionComponent->SetIcon(AceType::MakeRefPtr<OHOS::Ace::ImageComponent>(params[i].icon));
+            optionComponent->SetIcon(AceType::MakeRefPtr<Keels::Ace::ImageComponent>(params[i].icon));
         }
         optionComponent->SetTheme(optionTheme);
         optionComponent->SetText(textComponent);
@@ -455,4 +455,4 @@ void SelectModelImpl::SetLayoutDirection(TextDirection value)
     CHECK_NULL_VOID(selectComponent);
     selectComponent->SetTextDirection(value);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -22,7 +22,7 @@
 #include "transaction/rs_transaction.h"
 #include "wm/window_option.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace ANIMATIONTEST;
 sptr<Window> RSAnimationBaseTest::window = nullptr;
@@ -97,8 +97,8 @@ void RSAnimationBaseTest::InitAnimationWindow()
     animationSurfaceNode = window->GetSurfaceNode();
     rsUiDirector = RSUIDirector::Create();
     rsUiDirector->Init();
-    auto runner = OHOS::AppExecFwk::EventRunner::Create(true);
-    auto handler = std::make_shared<OHOS::AppExecFwk::EventHandler>(runner);
+    auto runner = Keels::AppExecFwk::EventRunner::Create(true);
+    auto handler = std::make_shared<Keels::AppExecFwk::EventHandler>(runner);
     rsUiDirector->SetUITaskRunner(
         [handler](const std::function<void()>& task, uint32_t delay) { handler->PostTask(task); });
     runner->Run();
@@ -155,4 +155,4 @@ void RSAnimationBaseTest::NotifyStartAnimation()
     sleep(DELAY_TIME_ONE);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

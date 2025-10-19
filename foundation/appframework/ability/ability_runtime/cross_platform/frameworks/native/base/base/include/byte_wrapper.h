@@ -18,7 +18,7 @@
 #include "base_obj.h"
 #include "refbase.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 class Byte final : public Object, public IByte {
 public:
@@ -47,5 +47,5 @@ private:
     byte value_;
 };
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_BASE_BYTE_WRAPPER_H

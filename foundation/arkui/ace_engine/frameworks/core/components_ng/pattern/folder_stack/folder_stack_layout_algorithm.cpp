@@ -34,7 +34,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float OFFSET_VALUE = 1.0f;
 constexpr float OFFSET_DIVISOR = 2.0f;
@@ -350,4 +350,4 @@ void FolderStackLayoutAlgorithm::MeasureByStack(
     auto geometryNode = hoverStackWrapper->GetGeometryNode();
     geometryNode->SetFrameSize(controlPartsWrapper->GetGeometryNode()->GetFrameSize());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

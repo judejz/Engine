@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RsCommonHookTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -69,4 +69,4 @@ HWTEST_F(RsCommonHookTest, OnStartNewAnimationTest2, TestSize.Level1)
     RsCommonHook::Instance().RegisterStartNewAnimationListener(nullptr);
     RsCommonHook::Instance().OnStartNewAnimation();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

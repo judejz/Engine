@@ -22,7 +22,7 @@
 #include "core/animation/motion.h"
 #include "core/animation/spring_model.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT SpringMotion : public Motion {
     DECLARE_ACE_TYPE(SpringMotion, Motion);
@@ -82,6 +82,6 @@ public:
     double GetCurrentPosition() override;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SPRING_MOTION_H

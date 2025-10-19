@@ -20,8 +20,8 @@
 #include "core/components/text/text_component.h"
 #include "core/components_ng/pattern/button/button_model.h"
 
-namespace OHOS::Ace::Framework {
-class ButtonModelImpl : public OHOS::Ace::ButtonModel {
+namespace Keels::Ace::Framework {
+class ButtonModelImpl : public Keels::Ace::ButtonModel {
 public:
     void SetFontSize(const Dimension& fontSize) override;
     void SetFontWeight(const Ace::FontWeight& fontWeight) override;
@@ -53,5 +53,5 @@ private:
         const RefPtr<ButtonComponent>& buttonComponent);
     static void SetDefaultAttributes(const RefPtr<ButtonComponent>& buttonComponent);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_BUTTON_MODEL_IMPL_H

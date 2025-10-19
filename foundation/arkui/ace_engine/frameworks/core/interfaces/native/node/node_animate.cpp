@@ -24,22 +24,22 @@
 #include "core/common/container.h"
 #include "core/common/container_scope.h"
 
-namespace OHOS::Ace::NG::ViewAnimate {
+namespace Keels::Ace::NG::ViewAnimate {
 namespace {
-const std::vector<OHOS::Ace::RefPtr<OHOS::Ace::Curve>> CURVES_LIST = {
-    OHOS::Ace::Curves::LINEAR,
-    OHOS::Ace::Curves::EASE,
-    OHOS::Ace::Curves::EASE_IN,
-    OHOS::Ace::Curves::EASE_OUT,
-    OHOS::Ace::Curves::EASE_IN_OUT,
-    OHOS::Ace::Curves::FAST_OUT_SLOW_IN,
-    OHOS::Ace::Curves::LINEAR_OUT_SLOW_IN,
-    OHOS::Ace::Curves::FAST_OUT_LINEAR_IN,
-    OHOS::Ace::Curves::EXTREME_DECELERATION,
-    OHOS::Ace::Curves::SHARP,
-    OHOS::Ace::Curves::RHYTHM,
-    OHOS::Ace::Curves::SMOOTH,
-    OHOS::Ace::Curves::FRICTION,
+const std::vector<Keels::Ace::RefPtr<Keels::Ace::Curve>> CURVES_LIST = {
+    Keels::Ace::Curves::LINEAR,
+    Keels::Ace::Curves::EASE,
+    Keels::Ace::Curves::EASE_IN,
+    Keels::Ace::Curves::EASE_OUT,
+    Keels::Ace::Curves::EASE_IN_OUT,
+    Keels::Ace::Curves::FAST_OUT_SLOW_IN,
+    Keels::Ace::Curves::LINEAR_OUT_SLOW_IN,
+    Keels::Ace::Curves::FAST_OUT_LINEAR_IN,
+    Keels::Ace::Curves::EXTREME_DECELERATION,
+    Keels::Ace::Curves::SHARP,
+    Keels::Ace::Curves::RHYTHM,
+    Keels::Ace::Curves::SMOOTH,
+    Keels::Ace::Curves::FRICTION,
 };
 
 const std::vector<AnimationDirection> DIRECTION_LIST = {
@@ -485,4 +485,4 @@ void DisposeCurve(ArkUICurveHandle curve)
         curvePtr->DecRefCount();
     }
 }
-} // namespace OHOS::Ace::NG::ViewAnimate
+} // namespace Keels::Ace::NG::ViewAnimate

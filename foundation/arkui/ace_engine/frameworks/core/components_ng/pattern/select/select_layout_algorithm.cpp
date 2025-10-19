@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/option/option_pattern.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float MIN_SPACE = 8.0f;
 constexpr float MIN_CHAR_VAL = 2.0f;
@@ -197,4 +197,4 @@ void SelectLayoutAlgorithm::UpdateMargin(LayoutWrapper* layoutWrapper, RefPtr<Se
     CHECK_NULL_VOID(textLayoutProperty);
     textLayoutProperty->UpdateMargin(TextMargin);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

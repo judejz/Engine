@@ -15,7 +15,7 @@
 
 #include "core/common/watch_dog.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ThreadWatcher : public Referenced {};
 
 WatchDog::WatchDog() {}
@@ -25,4 +25,4 @@ WatchDog::~WatchDog() {}
 void WatchDog::Register(int32_t instanceId, const RefPtr<TaskExecutor>& taskExecutor, bool useUIAsJSThread) {}
 
 void WatchDog::Unregister(int32_t instanceId) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

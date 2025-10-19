@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 /**
@@ -220,4 +220,4 @@ HWTEST_F(SKImageChainUnittest, DestroyGPUCanvasTest001, TestSize.Level1)
     delete rRect;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

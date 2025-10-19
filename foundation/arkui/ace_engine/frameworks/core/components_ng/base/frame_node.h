@@ -53,12 +53,12 @@
 #include "core/components_ng/render/render_context.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Accessibility {
+namespace Keels::Accessibility {
 class AccessibilityElementInfo;
 class AccessibilityEventInfo;
-} // namespace OHOS::Accessibility
+} // namespace Keels::Accessibility
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 class PipelineContext;
 class Pattern;
@@ -1282,6 +1282,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(FrameNode);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_FRAME_NODE_H

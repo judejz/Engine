@@ -23,7 +23,7 @@
 #include <limits>
 #include <cstring>
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 
 const auto EXIF_ID = "Exif\0\0";
@@ -896,4 +896,4 @@ void HeifParser::SetTiffOffset()
     }
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

@@ -18,7 +18,7 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUIScrollModifier* GetScrollModifier();
 const CJUIScrollModifier* GetCJUIScrollModifier();
 
@@ -56,5 +56,5 @@ void SetOnScrollFrameBeginCallBack(ArkUINodeHandle node, void* extraParam);
 void ResetOnScrollFrameBeginCallBack(ArkUINodeHandle node);
 void SetScrollOnWillScrollCallBack(ArkUINodeHandle node, void* extraParam);
 void ResetScrollOnWillScrollCallBack(ArkUINodeHandle node);
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 #endif // FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_SCROLL_MODIFIER_H

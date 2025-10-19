@@ -30,7 +30,7 @@
 extern "C" {
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class PixelMap;
 }
@@ -303,7 +303,7 @@ private:
         std::priority_queue<VBox, std::vector<VBox>, std::less<VBox>>& queue);
 }; // ColorExtract
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #ifdef __cplusplus
 }

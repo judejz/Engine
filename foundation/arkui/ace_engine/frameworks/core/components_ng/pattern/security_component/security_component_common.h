@@ -20,7 +20,7 @@
 #include "base/geometry/dimension.h"
 #include "core/components/common/layout/constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class SecurityComponentHandleResult : int32_t {
     DROP_CLICK = -100, // do not call js function
     CLICK_SUCCESS = 0,
@@ -49,6 +49,6 @@ enum class SecurityComponentRegisterStatus : int32_t {
 };
 
 static int32_t BUTTON_TYPE_NULL = -1;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SECURITY_COMPONENT_COMMON_H

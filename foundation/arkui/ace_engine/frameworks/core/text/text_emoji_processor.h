@@ -18,7 +18,7 @@
 
 #include "base/utils/string_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class EmojiRelation { NO_EMOJI, IN_EMOJI, BEFORE_EMOJI, AFTER_EMOJI, MIDDLE_EMOJI };
 
 struct TextEmojiSubStringRange {
@@ -91,6 +91,6 @@ private:
     static std::u16string U32ToU16string(const std::u32string& u32str);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_TEXT_ACE_TEXT_EMOJI_PROCESSOR_H

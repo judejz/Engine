@@ -21,9 +21,9 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/syntax/if_else_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT IfElseModelNG : public OHOS::Ace::IfElseModel {
+class ACE_EXPORT IfElseModelNG : public Keels::Ace::IfElseModel {
 public:
     ~IfElseModelNG() override = default;
     void Create() override;
@@ -32,6 +32,6 @@ public:
     int32_t GetBranchId() override;
     bool CanRetake(const std::string& id) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_IF_ELSE_MODEL_NG_H

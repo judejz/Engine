@@ -15,7 +15,7 @@
 
 #include "core/common/task_runners.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 TaskRunners::TaskRunners(std::string label, RefPtr<TaskRunnerAdapter>& platform, RefPtr<TaskRunnerAdapter>& gpu,
     RefPtr<TaskRunnerAdapter>& ui, RefPtr<TaskRunnerAdapter>& io)
     : label_(std::move(label)), platform_(std::move(platform)), gpu_(std::move(gpu)), ui_(std::move(ui)),
@@ -51,4 +51,4 @@ bool TaskRunners::IsValid() const
 {
     return platform_ && gpu_ && ui_ && io_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

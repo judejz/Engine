@@ -25,7 +25,7 @@
 #include "core/animation/evaluator.h"
 #include "core/animation/keyframe.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 template<typename T>
 class KeyframeAnimation : public Animation<T> {
@@ -195,6 +195,6 @@ private:
     RefPtr<Evaluator<T>> evaluator_ = AceType::MakeRefPtr<LinearEvaluator<T>>();
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_KEYFRAME_ANIMATION_H

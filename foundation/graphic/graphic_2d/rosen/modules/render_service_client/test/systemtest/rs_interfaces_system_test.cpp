@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSInterfacesSystemTest : public testing::Test {
 public:
@@ -195,4 +195,4 @@ HWTEST_F(RSInterfacesSystemTest, SetVirtualScreenUsingStatus002, Function | Medi
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

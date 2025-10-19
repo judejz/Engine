@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HdiBackendTest : public testing::Test {
 public:
@@ -166,4 +166,4 @@ HWTEST_F(HdiBackendTest, OnPrepareComplete001, Function | MediumTest | Level3)
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

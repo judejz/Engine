@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/video/video_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<VideoNode> VideoNode::GetOrCreateVideoNode(
     const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
 {
@@ -37,4 +37,4 @@ RefPtr<VideoNode> VideoNode::GetOrCreateVideoNode(
     ElementRegister::GetInstance()->AddUINode(videoNode);
     return videoNode;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -21,10 +21,10 @@
 #include "log_tags.h"
 #include "media_errors.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 
 namespace {
@@ -1341,4 +1341,4 @@ HWTEST_F(JpegExifMetadataAccessorTest, testGPSFormat001, TestSize.Level3)
 }
 
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

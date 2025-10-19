@@ -18,7 +18,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/linear_split/linear_split_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr bool DEFAULT_ROW_SPLIT_RESIZABLE = false;
 void SetRowSplitResizable(ArkUINodeHandle node, ArkUI_Bool resizable)
 {
@@ -47,4 +47,4 @@ const CJUIRowSplitModifier* GetCJUIRowSplitModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -31,7 +31,7 @@ constexpr int NUM_32 = 32;
 
 } // namespace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 const std::vector<ArkUIAPINodeFlags> NODE_FLAGS = { ArkUIAPINodeFlags::CUSTOM_MEASURE, ArkUIAPINodeFlags::CUSTOM_LAYOUT,
     ArkUIAPINodeFlags::CUSTOM_DRAW, ArkUIAPINodeFlags::CUSTOM_FOREGROUND_DRAW, ArkUIAPINodeFlags::CUSTOM_OVERLAY_DRAW };
@@ -215,4 +215,4 @@ bool ExtensionCompanionNode::NeedRender() const
                         ArkUIAPINodeFlags::CUSTOM_DRAW;
     return (flags_ & mask) != 0;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

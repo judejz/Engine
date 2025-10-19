@@ -22,12 +22,12 @@
 #include "core/components_ng/pattern/patternlock/patternlock_model_ng.h"
 #include "core/components_v2/pattern_lock/pattern_lock_component.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 #ifdef PATTERNLOCK_SUPPORTED
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 NativePatternLockController::NativePatternLockController() : FFIData()
 {
     LOGI("Native NativePatternLockController constructed: %{public}" PRId64, GetID());
@@ -39,7 +39,7 @@ void NativePatternLockController::Reset()
         controller_->Reset();
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif
 
 extern "C" {

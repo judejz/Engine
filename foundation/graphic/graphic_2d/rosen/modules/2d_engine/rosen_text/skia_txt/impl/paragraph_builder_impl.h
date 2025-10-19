@@ -22,7 +22,7 @@
 #include "paragraph_impl.h"
 #include "txt/paragraph_builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 class ParagraphBuilderImpl : public ParagraphBuilder {
@@ -54,6 +54,6 @@ private:
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_PARAGRAPH_BUILDER_IMPL_H

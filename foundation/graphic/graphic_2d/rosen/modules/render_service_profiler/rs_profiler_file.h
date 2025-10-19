@@ -27,7 +27,7 @@
 #include "rs_adapt.h"
 #endif
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 #define RSFILE_VERSION_RENDER_METRICS_ADDED 0x240701
 #define RSFILE_VERSION_LATEST RSFILE_VERSION_RENDER_METRICS_ADDED
@@ -176,6 +176,6 @@ private:
     bool preparedHeaderMode_ = false;
 };
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // RS_PROFILER_FILE_H

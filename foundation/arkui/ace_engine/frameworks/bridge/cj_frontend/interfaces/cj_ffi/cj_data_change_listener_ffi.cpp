@@ -17,8 +17,8 @@
 
 #include "bridge/cj_frontend/cppview/data_change_listener.h"
 
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkDataChangeListenerOnDataReloaded(int64_t listenerId)
@@ -66,7 +66,7 @@ void FfiOHOSAceFrameworkDataChangeListenerOnDataMoved(int64_t listenerId, int64_
     listener->OnDataMoved(static_cast<size_t>(from), static_cast<size_t>(to));
 }
 
-void ParseOperation(OHOS::Ace::V2::Operation& operation, CJNativeOperation nativeOperation)
+void ParseOperation(Keels::Ace::V2::Operation& operation, CJNativeOperation nativeOperation)
 {
     if (std::string(nativeOperation.type) == "add") {
         operation.type = "add";
@@ -121,10 +121,10 @@ void FfiFrameworkDataChangeListenerOnDataSetChanged(int64_t listenerId, NativeOp
         return;
     }
 
-    std::list<OHOS::Ace::V2::Operation> dataOperations;
+    std::list<Keels::Ace::V2::Operation> dataOperations;
 
     for (int64_t i = 0; i < operations.size; i++) {
-        OHOS::Ace::V2::Operation operation;
+        Keels::Ace::V2::Operation operation;
         CJNativeOperation nativeOperation = operations.cjNativeOperation[i];
         ParseOperation(operation, nativeOperation);
         dataOperations.emplace_back(operation);

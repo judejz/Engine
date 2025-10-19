@@ -27,7 +27,7 @@
 #include "message_option.h"
 #include "sync_fence.h"
 
-namespace OHOS {
+namespace Keels {
 class ProducerListenerProxy : public IRemoteProxy<IProducerListener> {
 public:
     explicit ProducerListenerProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IProducerListener>(impl) {};
@@ -136,7 +136,7 @@ public:
     GSError OnBufferReleased() override
     {
         if (func_ != nullptr) {
-            sptr<OHOS::SurfaceBuffer> sBuffer = nullptr;
+            sptr<Keels::SurfaceBuffer> sBuffer = nullptr;
             return func_(sBuffer);
         }
         return GSERROR_INTERNAL;
@@ -153,6 +153,6 @@ private:
     OnReleaseFunc func_;
     OnReleaseFuncWithFence funcWithFence_;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_SURFACE_BUFFER_PRODUCER_LISTENER_H

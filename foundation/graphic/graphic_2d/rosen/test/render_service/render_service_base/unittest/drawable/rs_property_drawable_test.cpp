@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSPropertyDrawableTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -326,4 +326,4 @@ HWTEST_F(RSPropertyDrawableTest, MarkBlurIntersectWithDRM001, TestSize.Level1)
     EXPECT_NE(filterDrawable, nullptr);
     filterDrawable->MarkBlurIntersectWithDRM(true, true);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaRuntimeEffectTest : public testing::Test {
@@ -133,4 +133,4 @@ HWTEST_F(SkiaRuntimeEffectTest, InitForES3Shader001, TestSize.Level1)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

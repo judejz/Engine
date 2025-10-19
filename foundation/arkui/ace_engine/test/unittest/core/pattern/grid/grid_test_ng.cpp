@@ -31,7 +31,7 @@
 #ifndef TEST_IRREGULAR_GRID
 #include "test/mock/base/mock_system_properties.h"
 #endif
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void GridTestNg::SetUpTestSuite()
 {
     TestNG::SetUpTestSuite();
@@ -258,4 +258,4 @@ void GridTestNg::CreateAdaptChildSizeGridItems(int32_t itemNumber, GridItemStyle
         ViewStackProcessor::GetInstance()->StopGetAccessRecording();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

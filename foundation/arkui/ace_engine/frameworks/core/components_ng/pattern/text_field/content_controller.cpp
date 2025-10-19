@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/text/typed_text.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string DIGIT_WHITE_LIST = "[0-9]";
 const std::string DIGIT_DECIMAL_WHITE_LIST = "[0-9.]";
@@ -381,4 +381,4 @@ std::string ContentController::GetSelectedLimitValue(int32_t& index, int32_t& st
     return GetSelectedValue(startIndex, endIndex);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

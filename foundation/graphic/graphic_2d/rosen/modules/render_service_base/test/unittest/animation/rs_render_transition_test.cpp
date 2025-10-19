@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderTransitionTest : public testing::Test {
 public:
@@ -232,4 +232,4 @@ HWTEST_F(RSRenderTransitionTest, ParseParam002, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSRenderTransitionTest ParseParam002 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

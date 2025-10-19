@@ -20,7 +20,7 @@
 #include "pipeline/rs_render_node.h"
 #include "screen_manager/screen_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSEffectRenderNode : public RSRenderNode {
 public:
@@ -99,5 +99,5 @@ private:
     friend class EffectNodeCommandHelper;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_EFFECT_RENDER_NODE_H

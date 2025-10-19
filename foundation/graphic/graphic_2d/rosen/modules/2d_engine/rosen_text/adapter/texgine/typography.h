@@ -21,10 +21,10 @@
 #include "texgine/typography.h"
 #include "rosen_text/symbol_animation_config.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTextEngine {
-class Typography : public ::OHOS::Rosen::Typography {
+class Typography : public ::Keels::Rosen::Typography {
 public:
     explicit Typography(std::shared_ptr<TextEngine::Typography> typography);
 
@@ -73,6 +73,6 @@ private:
 };
 } // namespace AdapterTextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_ADAPTER_TEXGINE_TYPOGRAPHY_H

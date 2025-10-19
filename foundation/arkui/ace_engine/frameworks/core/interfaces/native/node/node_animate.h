@@ -19,7 +19,7 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "core/interfaces/native/node/node_utils.h"
 
-namespace OHOS::Ace::NG::ViewAnimate {
+namespace Keels::Ace::NG::ViewAnimate {
 
 void AnimateToInner(AnimationOption& option, const std::function<void()>& animateToFunc,
     const std::function<void()>& onFinishFunc, bool immediately);
@@ -51,6 +51,6 @@ ArkUICurveHandle CreateInterpolatingSpring(
 ArkUICurveHandle CreateCustomCurve(
     ArkUI_Float32 (*interpolate)(ArkUI_Float32 fraction, void* userData), void* userData);
 void DisposeCurve(ArkUICurveHandle curve);
-} // namespace OHOS::Ace::NG::ViewAnimate
+} // namespace Keels::Ace::NG::ViewAnimate
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NODE_ANIMATE_H

@@ -26,11 +26,11 @@
 #include "core/components/common/properties/text_style.h"
 #include "core/event/ace_events.h"
 #include "core/event/axis_event.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct SpanItem;
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 Color DEFAULT_SYMBOL_COLOR = Color::BLACK;
 }
@@ -229,6 +229,6 @@ struct ParagraphInfo {
 
     std::pair<int32_t, int32_t> range;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RICH_EDITOR_RICH_EDITOR_SELECTION_H

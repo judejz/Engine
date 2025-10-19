@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 void ReportInitResourceManagerFail(const std::string& bundleName, const std::string& errMsg);

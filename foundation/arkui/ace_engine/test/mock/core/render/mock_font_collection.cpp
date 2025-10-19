@@ -15,9 +15,9 @@
 
 #include "core/components_ng/render/font_collection.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<FontCollection> FontCollection::Current()
 {
     return nullptr;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

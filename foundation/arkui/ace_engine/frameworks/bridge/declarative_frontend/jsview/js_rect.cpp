@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/shape/rect_model.h"
 #include "core/components_ng/pattern/shape/rect_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<RectModel> RectModel::instance_ = nullptr;
 std::mutex RectModel::mutex_;
@@ -45,9 +45,9 @@ RectModel* RectModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr uint32_t HAS_RADIUS_WIDTH = 1;
 constexpr uint32_t HAS_RADIUS_HEIGHT = 1 << 1;
@@ -385,4 +385,4 @@ void JSRect::JSBind(BindingTarget globalObj)
         globalObj, JSRect::ConstructorCallback, JSRect::DestructorCallback);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -22,7 +22,7 @@
 #include "plugin_render.h"
 #include "common.h"
 
-namespace OHOS {
+namespace Keels {
 std::unordered_map<std::string, PluginRender*> PluginRender::instance_;
 OH_NativeXComponent_Callback PluginRender::callback_;
 
@@ -165,4 +165,4 @@ void PluginRender::Release(std::string& id)
         instance_.erase(instance_.find(id));
     }
 }
-} // namespace OHOS
+} // namespace Keels

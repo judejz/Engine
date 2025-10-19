@@ -26,7 +26,7 @@
 #endif
 #include "pipeline/rs_render_node_gc.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 void RootNodeCommandHelper::Create(RSContext& context, NodeId id, bool isTextureExportNode)
@@ -73,4 +73,4 @@ void RootNodeCommandHelper::UpdateSuggestedBufferSize(RSContext& context, NodeId
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

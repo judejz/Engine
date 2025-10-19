@@ -23,7 +23,7 @@
 #include <surface_buffer.h>
 #include <unordered_map>
 
-struct NativeWindowMagic : public OHOS::RefBase {
+struct NativeWindowMagic : public Keels::RefBase {
     NativeWindowMagic(NativeObjectMagic m) : magic(m) {}
     virtual ~NativeWindowMagic() {}
     NativeObjectMagic magic;
@@ -32,7 +32,7 @@ struct NativeWindowMagic : public OHOS::RefBase {
 struct NativeWindow : public NativeWindowMagic {
     NativeWindow();
     ~NativeWindow();
-    OHOS::sptr<OHOS::Surface> surface;
+    Keels::sptr<Keels::Surface> surface;
     int64_t uiTimestamp = 0;
     uint32_t lastBufferSeqNum = 0;
     std::unordered_map<uint32_t, NativeWindowBuffer*> bufferCache_;
@@ -41,7 +41,7 @@ struct NativeWindow : public NativeWindowMagic {
 struct NativeWindowBuffer : public NativeWindowMagic {
     NativeWindowBuffer();
     ~NativeWindowBuffer();
-    OHOS::sptr<OHOS::SurfaceBuffer> sfbuffer;
+    Keels::sptr<Keels::SurfaceBuffer> sfbuffer;
     int64_t uiTimestamp = 0;
 };
 

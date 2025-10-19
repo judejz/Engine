@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/view_context/view_context_model.h"
 
-namespace OHOS::Ace::Framework {
-class ViewContextModelImpl : public OHOS::Ace::ViewContextModel {
+namespace Keels::Ace::Framework {
+class ViewContextModelImpl : public Keels::Ace::ViewContextModel {
 public:
     void openAnimation(const AnimationOption& option) override;
     void closeAnimation(const AnimationOption& option, bool needFlush) override;
@@ -43,5 +43,5 @@ public:
         return 0;
     }
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_VIEW_CONTEXT_MODEL_IMPL_H

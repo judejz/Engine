@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderPathAnimationTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -474,4 +474,4 @@ HWTEST_F(RSRenderPathAnimationTest, UpdateVector4fPathValueTest, Level1)
     rsRenderPathAnimation.UpdateVector4fPathValue(value, position);
     EXPECT_EQ(rsRenderPathAnimation.needAddOrigin_, true);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

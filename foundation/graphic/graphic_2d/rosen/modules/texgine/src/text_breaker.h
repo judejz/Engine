@@ -21,7 +21,7 @@
 #include "variant_span.h"
 #include "word_breaker.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TextBreaker {
@@ -61,6 +61,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_TEXT_BREAKER_H

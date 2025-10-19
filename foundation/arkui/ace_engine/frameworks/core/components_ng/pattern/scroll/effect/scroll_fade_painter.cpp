@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float WIDTH_TO_HEIGHT_FACTOR = 0.20096f; // (3.0 / 4.0) * (2.0 - std::sqrt(3));
 constexpr float QUARTER_CIRCLE = 90.0f;            // 3.1415926 / 2.0;
@@ -90,4 +90,4 @@ void ScrollFadePainter::PaintSide(RSCanvas& canvas, const SizeF& size, const Off
             break;
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

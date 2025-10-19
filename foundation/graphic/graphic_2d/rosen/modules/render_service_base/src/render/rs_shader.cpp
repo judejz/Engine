@@ -15,7 +15,7 @@
 
 #include "render/rs_shader.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::shared_ptr<RSShader> RSShader::CreateRSShader()
 {
@@ -39,4 +39,4 @@ const std::shared_ptr<Drawing::ShaderEffect>& RSShader::GetDrawingShader() const
     return drShader_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSRichEditor : public JSContainerBase {
 public:
     static void Create(const JSCallbackInfo& info);
@@ -242,5 +242,5 @@ private:
     static JSRef<JSVal> CreateJsOnWillChange(const NG::StyledStringChangeValue& changeValue);
     ACE_DISALLOW_COPY_AND_MOVE(JSRichEditorStyledStringController);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_RICHEDITOR_H

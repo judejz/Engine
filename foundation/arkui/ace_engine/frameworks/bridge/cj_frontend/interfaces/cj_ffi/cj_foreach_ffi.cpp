@@ -24,9 +24,9 @@
 #include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
 #include "core/components_ng/syntax/for_each_model.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkForEachCreateFU(

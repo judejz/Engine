@@ -23,7 +23,7 @@
 #include "res_desc.h"
 #include "res_config_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 /**
@@ -345,5 +345,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

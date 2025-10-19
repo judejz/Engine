@@ -24,7 +24,7 @@
 #include "core/event/key_event.h"
 #include "core/event/rotation_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class GestureEvent;
 
@@ -249,6 +249,6 @@ public:
         const bool isDestroy = false) = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_ACE_EVENT_HANDLER_H

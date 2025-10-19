@@ -27,9 +27,9 @@
 #include "core/components_ng/pattern/window_scene/scene/system_window_scene.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
-using namespace OHOS::Security;
-using namespace OHOS::Security::SecurityComponent;
+namespace Keels::Ace::NG {
+using namespace Keels::Security;
+using namespace Keels::Security::SecurityComponent;
 namespace {
 constexpr uint64_t SECOND_TO_MILLISECOND = 1000;
 }
@@ -57,7 +57,7 @@ bool SecurityComponentHandler::GetDisplayOffset(RefPtr<FrameNode>& node, double&
 }
 
 bool SecurityComponentHandler::GetWindowRect(
-    RefPtr<FrameNode>& node, OHOS::Security::SecurityComponent::SecCompRect& winRect)
+    RefPtr<FrameNode>& node, Keels::Security::SecurityComponent::SecCompRect& winRect)
 {
     auto container = Container::Current();
     CHECK_NULL_RETURN(container, false);
@@ -361,7 +361,7 @@ bool SecurityComponentHandler::GetWindowSceneWindowId(RefPtr<FrameNode>& node, u
 }
 
 bool SecurityComponentHandler::InitBaseInfo(
-    OHOS::Security::SecurityComponent::SecCompBase& buttonInfo, RefPtr<FrameNode>& node)
+    Keels::Security::SecurityComponent::SecCompBase& buttonInfo, RefPtr<FrameNode>& node)
 {
     CHECK_NULL_RETURN(node, false);
     auto layoutProperty = AceType::DynamicCast<SecurityComponentLayoutProperty>(node->GetLayoutProperty());
@@ -410,7 +410,7 @@ bool SecurityComponentHandler::InitBaseInfo(
 }
 
 bool SecurityComponentHandler::InitChildInfo(
-    OHOS::Security::SecurityComponent::SecCompBase& buttonInfo, RefPtr<FrameNode>& node)
+    Keels::Security::SecurityComponent::SecCompBase& buttonInfo, RefPtr<FrameNode>& node)
 {
     RefPtr<FrameNode> iconNode = GetSecCompChildNode(node, V2::IMAGE_ETS_TAG);
     if (iconNode != nullptr) {
@@ -782,4 +782,4 @@ bool SecurityComponentHandler::IsSystemAppCalling()
 {
     return SecCompKit::IsSystemAppCalling();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

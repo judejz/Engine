@@ -20,7 +20,7 @@
 #include <thread>
 #include <unordered_map>
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 /*
  * Tool class, used to save thread local data.
@@ -85,6 +85,6 @@ private:
     std::unordered_map<std::thread::id, T> dataMap_;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_THREAD_LOCAL_DATA_H

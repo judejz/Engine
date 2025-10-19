@@ -18,7 +18,7 @@
 
 #include "transact_surface_delegator_stub.h"
 
-namespace OHOS {
+namespace Keels {
 class BufferQueue;
 class ConsumerSurfaceDelegator : public TransactSurfaceDelegatorStub {
 public:
@@ -38,5 +38,5 @@ private:
     std::map<int32_t, sptr<SurfaceBuffer>> slotBufferMap_;
     BufferQueue* bufferQueue_ = nullptr;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // CONSUMER_SURFACE_DELEGATOR_H

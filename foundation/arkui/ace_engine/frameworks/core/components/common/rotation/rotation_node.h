@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/event/rotation_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class RotationNode : public virtual AceType {
     DECLARE_ACE_TYPE(RotationNode, AceType);
@@ -33,6 +33,6 @@ protected:
     RotationNode() = default;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_ROTATION_NODE_H

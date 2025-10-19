@@ -23,7 +23,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace ResDefine {
 constexpr int32_t LOAD_PAGE_START_EVENT = 0;
 constexpr int32_t LOAD_PAGE_COMPLETE_EVENT = 1;
@@ -62,6 +62,6 @@ private:
     std::string name_;
     std::unordered_map<std::string, std::string> payload_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_RESSCHED_RESSCHED_REPORT_H

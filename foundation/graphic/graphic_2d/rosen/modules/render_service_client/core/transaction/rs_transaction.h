@@ -24,7 +24,7 @@
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSC_EXPORT RSTransaction : public Parcelable {
@@ -91,6 +91,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_TRANSACTION_H

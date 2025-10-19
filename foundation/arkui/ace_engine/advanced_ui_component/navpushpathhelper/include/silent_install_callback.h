@@ -24,7 +24,7 @@
 #include "want_params_wrapper.h"
 #include "want.h"
 
-namespace OHOS::NavPushPathHelper {
+namespace Keels::NavPushPathHelper {
 constexpr int32_t SILENT_INSTALL_SUCCESS = 0;
 constexpr int32_t SILENT_INSTALL_FAIL_CODE = 300001;
 constexpr char SILENT_INSTALL_FAIL_MESSAGE[] = "hsp silent install fail";
@@ -33,7 +33,7 @@ constexpr char SILENT_INSTALL_FAIL_MESSAGE[] = "hsp silent install fail";
  * @class IAtomicServiceStatusCallback
  * IAtomicServiceStatusCallback is used to notify caller ability that free install is complete.
  */
-class IAtomicServiceStatusCallback : public OHOS::IRemoteBroker {
+class IAtomicServiceStatusCallback : public Keels::IRemoteBroker {
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"ohos.IAtomicServiceStatusCallback");
 
@@ -53,7 +53,7 @@ public:
  * @class AtomicServiceStatusCallbackStub
  * AtomicServiceStatusCallbackStub.
  */
-class AtomicServiceStatusCallbackStub : public OHOS::IRemoteStub<IAtomicServiceStatusCallback> {
+class AtomicServiceStatusCallbackStub : public Keels::IRemoteStub<IAtomicServiceStatusCallback> {
 public:
     AtomicServiceStatusCallbackStub()
     {
@@ -67,17 +67,17 @@ public:
     }
 
     int32_t OnRemoteRequest(
-        uint32_t code, OHOS::MessageParcel& data, OHOS::MessageParcel& reply, OHOS::MessageOption& option) override
+        uint32_t code, Keels::MessageParcel& data, Keels::MessageParcel& reply, Keels::MessageOption& option) override
     {
-        TAG_LOGD(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN,
+        TAG_LOGD(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN,
             "AtomicServiceStatusCallbackStub::OnReceived, code = %{public}u, flags= %{public}d.", code,
             option.GetFlags());
         std::u16string descriptor = AtomicServiceStatusCallbackStub::GetDescriptor();
         std::u16string remoteDescriptor = data.ReadInterfaceToken();
         if (descriptor != remoteDescriptor) {
-            TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN,
+            TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN,
                 "%{public}s failed, local descriptor is not equal to remote", __func__);
-            return OHOS::ERR_INVALID_VALUE;
+            return Keels::ERR_INVALID_VALUE;
         }
 
         auto resultCode = data.ReadInt32();
@@ -129,11 +129,11 @@ public:
     int32_t OnActionEvent() override
     {
         if (!actionEventHandler_) {
-            TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "actionEventHandler_ is null.");
-            return OHOS::ERR_INVALID_VALUE;
+            TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "actionEventHandler_ is null.");
+            return Keels::ERR_INVALID_VALUE;
         }
         actionEventHandler_();
-        return OHOS::ERR_OK;
+        return Keels::ERR_OK;
     }
     /**
      * @brief OnError.
@@ -143,14 +143,14 @@ public:
     int32_t OnError(int32_t code, const std::string& msg) override
     {
         TAG_LOGI(
-            OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "OnError code: %{public}d, msg: %{public}s", code, msg.c_str());
+            Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "OnError code: %{public}d, msg: %{public}s", code, msg.c_str());
         if (!errorEventHandler_) {
-            TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "errorEventHandler_ is null");
-            return OHOS::ERR_INVALID_VALUE;
+            TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "errorEventHandler_ is null");
+            return Keels::ERR_INVALID_VALUE;
         }
 
         errorEventHandler_(code, msg);
-        return OHOS::ERR_OK;
+        return Keels::ERR_OK;
     }
 
     void SetActionEventHandler(const std::function<void()>& listener)
@@ -166,5 +166,5 @@ private:
     std::function<void()> actionEventHandler_;
     std::function<void(int32_t, const std::string&)> errorEventHandler_;
 };
-} // namespace OHOS::NavPushPathHelper
+} // namespace Keels::NavPushPathHelper
 #endif

@@ -28,7 +28,7 @@
 #undef LOG_TAG
 #define LOG_TAG "WebpExifMetadataAccessor"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 namespace {
 byte WEBP_PAD_ODD = 0x00;
@@ -76,7 +76,7 @@ uint32_t WebpExifMetadataAccessor::Read()
         return ERR_IMAGE_DECODE_FAILED;
     }
 
-    exifMetadata_ = std::make_shared<OHOS::Media::ExifMetadata>(exifData);
+    exifMetadata_ = std::make_shared<Keels::Media::ExifMetadata>(exifData);
 
     return SUCCESS;
 }
@@ -529,4 +529,4 @@ bool WebpExifMetadataAccessor::WirteChunkVp8x(BufferMetadataStream& bufStream, c
     return bufStream.Write(chunkData.Data(), chunkData.Size()) == (ssize_t)chunkData.Size();
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

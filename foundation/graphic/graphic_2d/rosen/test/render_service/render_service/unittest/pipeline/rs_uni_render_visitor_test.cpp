@@ -51,14 +51,14 @@ constexpr uint32_t DEFAULT_CANVAS_WIDTH = 800;
 constexpr uint32_t DEFAULT_CANVAS_HEIGHT = 600;
 constexpr uint32_t RECT_DEFAULT_SIZE = 100;
 constexpr int ROTATION_90 = 90;
-const OHOS::Rosen::RectI DEFAULT_RECT = { 0, 80, 1000, 1000 };
-const OHOS::Rosen::RectI DEFAULT_FILTER_RECT = { 0, 0, 500, 500 };
+const Keels::Rosen::RectI DEFAULT_RECT = { 0, 80, 1000, 1000 };
+const Keels::Rosen::RectI DEFAULT_FILTER_RECT = { 0, 0, 500, 500 };
 const std::string CAPTURE_WINDOW_NAME = "CapsuleWindow";
 constexpr int MAX_ALPHA = 255;
-constexpr OHOS::Rosen::NodeId DEFAULT_NODE_ID = 100;
+constexpr Keels::Rosen::NodeId DEFAULT_NODE_ID = 100;
 } // namespace
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUniRenderVisitorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -5407,4 +5407,4 @@ HWTEST_F(RSUniRenderVisitorTest, IsNodeAboveInsideOfNodeBelow, TestSize.Level1)
     rsUniRenderVisitor->IsNodeAboveInsideOfNodeBelow(rectAbove, hwcNodeRectList);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

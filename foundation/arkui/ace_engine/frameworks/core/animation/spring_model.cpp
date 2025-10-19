@@ -18,7 +18,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr double HIGH_RATIO = 4.0;
@@ -178,4 +178,4 @@ SpringModelType UnderdampedModel::GetType() const
     return SpringModelType::UNDER_DAMPED;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -29,7 +29,7 @@
 #include "modifier/rs_property.h"
 #include "modifier/rs_property_modifier.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -225,19 +225,19 @@ bool DoAttachAndDetachNode(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoGetPropertyId(data, size);
-    OHOS::Rosen::DoSet(data, size);
-    OHOS::Rosen::DoAttachProperty(data, size);
-    OHOS::Rosen::DoSetDirty(data, size);
-    OHOS::Rosen::DoResetRSNodeExtendModifierDirty(data, size);
-    OHOS::Rosen::DoGetProperty(data, size);
-    OHOS::Rosen::DoGetModifierType(data, size);
-    OHOS::Rosen::DoAttachAndDetachNode(data, size);
+    Keels::Rosen::DoGetPropertyId(data, size);
+    Keels::Rosen::DoSet(data, size);
+    Keels::Rosen::DoAttachProperty(data, size);
+    Keels::Rosen::DoSetDirty(data, size);
+    Keels::Rosen::DoResetRSNodeExtendModifierDirty(data, size);
+    Keels::Rosen::DoGetProperty(data, size);
+    Keels::Rosen::DoGetModifierType(data, size);
+    Keels::Rosen::DoAttachAndDetachNode(data, size);
     return 0;
 }

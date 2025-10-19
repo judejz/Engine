@@ -28,7 +28,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 const int MAX_PARCEL_SIZE = 1000;
@@ -499,6 +499,6 @@ BENCHMARK_F(BenchmarkAshmemTest, test_ashmem_GetAshmemFd_001)(benchmark::State& 
     BENCHMARK_LOGD("AshmemTest test_ashmem_GetAshmemFd_001 end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

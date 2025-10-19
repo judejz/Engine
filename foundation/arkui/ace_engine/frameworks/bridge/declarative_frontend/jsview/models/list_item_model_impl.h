@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/list/list_item_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ListItemModelImpl : public ListItemModel {
 public:
@@ -45,5 +45,5 @@ public:
         OnStateChangedEvent&& onStateChange, const Dimension& length, bool isStartArea) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_LIST_ITEM_MODEL_IMPL_H

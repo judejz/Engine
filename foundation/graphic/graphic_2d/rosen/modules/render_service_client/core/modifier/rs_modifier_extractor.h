@@ -20,7 +20,7 @@
 #include "property/rs_properties.h"
 #include "property/rs_properties_def.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSNode;
 
@@ -129,6 +129,6 @@ private:
     const RSNode* node_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_MODIFIER_RS_MODIFIER_EXTRACTOR_H

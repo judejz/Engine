@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderParamsTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -101,4 +101,4 @@ HWTEST_F(RSRenderParamsTest, ApplyAlphaAndMatrixToCanvas001, TestSize.Level1)
     RSPaintFilterCanvas paintFilterCanvas(&canvas);
     params.ApplyAlphaAndMatrixToCanvas(paintFilterCanvas, true);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

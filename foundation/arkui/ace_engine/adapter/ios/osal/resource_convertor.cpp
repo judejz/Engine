@@ -25,7 +25,7 @@ constexpr double DENSITY_640 = 640.0;
 constexpr double DPI_BASE = 160.0;
 } // namespace
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 Global::Resource::DeviceType ConvertDeviceTypeToGlobal(DeviceType type)
 {
     switch (type) {
@@ -152,4 +152,4 @@ double ConvertDensityToAce(Global::Resource::ScreenDensity density)
             return 0.0;
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

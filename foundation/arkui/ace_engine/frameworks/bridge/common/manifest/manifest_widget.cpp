@@ -15,7 +15,7 @@
 
 #include "frameworks/bridge/common/manifest/manifest_widget.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 const std::string& ManifestWidget::GetWidgetName() const
 {
@@ -51,4 +51,4 @@ void ManifestWidgetGroup::WidgetParse(const std::unique_ptr<JsonValue>& root)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

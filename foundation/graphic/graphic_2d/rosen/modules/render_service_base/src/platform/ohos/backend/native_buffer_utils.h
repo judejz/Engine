@@ -29,7 +29,7 @@
 #include "image/image.h"
 #include "drawing/engine_adapter/skia_adapater/skia_color_space.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace NativeBufferUtils {
 constexpr uint32_t VKIMAGE_LIMIT_SIZE = 10000 * 10000; // Vk-Image Size need less than 10000*10000
 void DeleteVkImage(void* context);
@@ -108,5 +108,5 @@ bool MakeFromNativeWindowBuffer(std::shared_ptr<Drawing::GPUContext> skContext, 
 Drawing::BackendTexture MakeBackendTextureFromNativeBuffer(
     NativeWindowBuffer* nativeWindowBuffer, int width, int height, bool isProtected = false);
 } // namespace NativeBufferUtils
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif

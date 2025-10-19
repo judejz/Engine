@@ -31,7 +31,7 @@ constexpr uint32_t DEFAULT_CANVAS_WIDTH_1K = 1920;
 constexpr uint32_t DEFAULT_CANVAS_HEIGHT_1K = 1080;
 } // namespace
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUniRenderComposerAdapterTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -56,9 +56,9 @@ void RSUniRenderComposerAdapterTest::SetUpTestCase()
 void RSUniRenderComposerAdapterTest::TearDownTestCase() {}
 void RSUniRenderComposerAdapterTest::TearDown()
 {
-    screenManager_ = OHOS::Rosen::impl::RSScreenManager::GetInstance();
-    OHOS::Rosen::impl::RSScreenManager& screenManager =
-        static_cast<OHOS::Rosen::impl::RSScreenManager&>(*screenManager_);
+    screenManager_ = Keels::Rosen::impl::RSScreenManager::GetInstance();
+    Keels::Rosen::impl::RSScreenManager& screenManager =
+        static_cast<Keels::Rosen::impl::RSScreenManager&>(*screenManager_);
     screenManager.screens_.erase(screenId_);
 }
 void RSUniRenderComposerAdapterTest::SetUp()
@@ -1374,9 +1374,9 @@ HWTEST_F(RSUniRenderComposerAdapterTest, SetBufferColorSpace003, TestSize.Level2
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     int64_t timestamp = 0;
     Rect damage;
-    sptr<OHOS::SurfaceBuffer> buffer = new SurfaceBufferImpl(0);
+    sptr<Keels::SurfaceBuffer> buffer = new SurfaceBufferImpl(0);
     auto surfaceHandler = displayDrawable->GetRSSurfaceHandlerOnDraw();
     surfaceHandler->SetBuffer(buffer, acquireFence, damage, timestamp);
     composerAdapter_->SetBufferColorSpace(*displayDrawable);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

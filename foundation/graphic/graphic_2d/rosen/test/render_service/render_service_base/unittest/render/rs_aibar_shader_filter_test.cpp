@@ -19,7 +19,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSAIBarShaderFilterTest : public testing::Test {
@@ -61,4 +61,4 @@ HWTEST_F(RSAIBarShaderFilterTest, GenerateGEVisualEffectTest, TestSize.Level1)
     EXPECT_FALSE(visualEffectContainer->filterVec_.empty());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

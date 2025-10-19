@@ -23,7 +23,7 @@
 #include "txt/paint_record.h"
 #include "txt/paragraph.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 class ParagraphImpl : public Paragraph {
@@ -124,13 +124,13 @@ private:
     std::vector<PaintRecord> paints_;
     std::optional<std::vector<LineMetrics>> lineMetrics_;
     std::vector<TextStyle> lineMetricsStyles_;
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
+    std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
         nullptr;
     uint32_t id_ = 0;
     mutable pthread_t threadId_;
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_PARAGRAPH_IMPL_H

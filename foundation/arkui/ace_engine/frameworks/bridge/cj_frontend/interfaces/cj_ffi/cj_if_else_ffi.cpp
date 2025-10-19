@@ -20,8 +20,8 @@
 #include "core/components_ng/syntax/if_else_model.h"
 #include "core/components_ng/syntax/if_else_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkIfElseCreate()

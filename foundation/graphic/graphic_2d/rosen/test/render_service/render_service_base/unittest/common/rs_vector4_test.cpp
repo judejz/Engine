@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class Vector4Test : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -513,4 +513,4 @@ HWTEST_F(Vector4Test, Mix001, TestSize.Level1)
     Vector4<float>::Mix(min, max, 2.f, result);
     EXPECT_TRUE(result.data_[1] == 3.f);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

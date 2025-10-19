@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/text/span/tlv_util.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void TLVUtil::WriteString(std::vector<uint8_t>& buff, const std::string& value)
 {
     WriteUint8(buff, TLV_STRING_TAG);
@@ -496,4 +496,4 @@ NG::LeadingMargin TLVUtil::ReadLeadingMargin(std::vector<uint8_t>& buff, int32_t
     }
     return l;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

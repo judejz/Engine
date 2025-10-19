@@ -22,7 +22,7 @@
 #include "core/components_ng/base/view_partial_update_model.h"
 #include "core/pipeline/base/component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ViewPartialUpdateModelImpl : public ViewPartialUpdateModel {
 public:
@@ -33,5 +33,5 @@ public:
         std::function<void(const UpdateTask&)>&& emplaceTaskFunc) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_VIEW_PARTIAL_UPDATE_MODEL_IMPL_H

@@ -21,7 +21,7 @@
 #include "jni.h"
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace JNI_TOOL {
 std::string GetStringFromJNI(const jobject& obj, std::string funcName);
 int GetIntFromJNI(const jobject& obj, std::string funcName);
@@ -40,5 +40,5 @@ public:
     static bool NativeOnObjectEventWithBoolReturn(
         JNIEnv* env, jobject clazz, jstring enventId, jstring param, jobject object);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif

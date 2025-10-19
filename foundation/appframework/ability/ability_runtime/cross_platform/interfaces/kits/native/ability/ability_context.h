@@ -19,7 +19,7 @@
 #include "context.h"
 #include "want.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 using ErrCode = int32_t;
@@ -58,5 +58,5 @@ protected:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_ABILITYKIT_ABILITY_CONTEXT_H

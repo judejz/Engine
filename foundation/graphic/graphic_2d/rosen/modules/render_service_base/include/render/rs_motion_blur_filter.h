@@ -21,7 +21,7 @@
 #include "effect/runtime_shader_builder.h"
 #include "render/rs_skia_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSB_EXPORT MotionBlurParam {
@@ -78,6 +78,6 @@ private:
     static std::shared_ptr<Drawing::RuntimeEffect> motionBlurShaderEffect_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_MOTION_BLUR_FILTER_H

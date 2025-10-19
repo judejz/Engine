@@ -22,7 +22,7 @@
 #include "common/rs_common_def.h"
 #include "pipeline/rs_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum RSCommandType : uint16_t {
@@ -133,6 +133,6 @@ protected:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_COMMAND_H

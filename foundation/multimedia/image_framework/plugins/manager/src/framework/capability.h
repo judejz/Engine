@@ -22,7 +22,7 @@
 #include "attr_data.h"
 #include "plugin_errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class Capability final {
 public:
@@ -52,6 +52,6 @@ private:
     CapsMap caps_;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // CAPABILITY_H

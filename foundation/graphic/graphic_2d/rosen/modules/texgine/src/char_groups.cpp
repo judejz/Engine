@@ -21,7 +21,7 @@
 #include "texgine/utils/exlog.h"
 #include "texgine_exception.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::ostream& operator<<(std::ostream& os, const struct IndexRange& range)
@@ -533,4 +533,4 @@ std::vector<uint16_t> CharGroups::GetSubCharsToU16(const int start, const int en
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

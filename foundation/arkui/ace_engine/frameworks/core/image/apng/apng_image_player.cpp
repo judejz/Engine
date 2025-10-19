@@ -24,7 +24,7 @@
 #include "include/core/SkPixelRef.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 APngImagePlayer::APngImagePlayer(ImageSourceInfo source, UploadSuccessCallback successCallback,
     const WeakPtr<PipelineBase>& weakContext, const RefPtr<PNGImageDecoder>& decoder, int32_t dstWidth,
     int32_t dstHeight)
@@ -861,4 +861,4 @@ bool APngImagePlayer::CopyTo(RSBitmap* dst, const RSBitmap& src)
  * @param paintRect
  */
 void Paint(const flutter::Paint& paint, const Offset& offset, const ScopedCanvas& canvas, const Rect& paintRect) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

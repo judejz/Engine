@@ -15,7 +15,7 @@
 
 #include "swiper_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -763,4 +763,4 @@ HWTEST_F(SwiperArrowTestNg, Arrow004, TestSize.Level1)
     });
     EXPECT_TRUE(IsEqual(GetChildRect(frameNode_, 6), RectF(224.f, 760.f, 32.f, 32.f)));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

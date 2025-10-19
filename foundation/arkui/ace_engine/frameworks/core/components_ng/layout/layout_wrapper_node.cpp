@@ -31,7 +31,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void LayoutWrapperNode::Update(
     WeakPtr<FrameNode> hostNode, RefPtr<GeometryNode> geometryNode, RefPtr<LayoutProperty> layoutProperty)
 {
@@ -395,4 +395,4 @@ void LayoutWrapperNode::LayoutOverlay()
     overlayChild_->GetGeometryNode()->SetMarginFrameOffset(translate);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

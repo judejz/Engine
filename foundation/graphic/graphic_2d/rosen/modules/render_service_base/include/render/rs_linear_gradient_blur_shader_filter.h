@@ -18,7 +18,7 @@
 #include "render/rs_gradient_blur_para.h"
 #include "render/rs_shader_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSLinearGradientBlurShaderFilter : public RSShaderFilter {
 public:
@@ -57,6 +57,6 @@ private:
     inline static Drawing::Matrix mat_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_LINEAR_GRADIENT_BLUR_SHADER_FILTER_H

@@ -28,7 +28,7 @@
 #include "drawing_sampling_options.h"
 #include "drawing_shader_effect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -283,16 +283,16 @@ void NativeShaderEffectTest005(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeShaderEffectTest001(data, size);
-    OHOS::Rosen::Drawing::NativeShaderEffectTest002(data, size);
-    OHOS::Rosen::Drawing::NativeShaderEffectTest003(data, size);
-    OHOS::Rosen::Drawing::NativeShaderEffectTest004(data, size);
-    OHOS::Rosen::Drawing::NativeShaderEffectTest005(data, size);
+    Keels::Rosen::Drawing::NativeShaderEffectTest001(data, size);
+    Keels::Rosen::Drawing::NativeShaderEffectTest002(data, size);
+    Keels::Rosen::Drawing::NativeShaderEffectTest003(data, size);
+    Keels::Rosen::Drawing::NativeShaderEffectTest004(data, size);
+    Keels::Rosen::Drawing::NativeShaderEffectTest005(data, size);
     return 0;
 }

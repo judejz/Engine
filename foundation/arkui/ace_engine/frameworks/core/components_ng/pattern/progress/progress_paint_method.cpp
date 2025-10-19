@@ -25,7 +25,7 @@
 #include "core/components/theme/theme_manager.h"
 #include "core/components_ng/pattern/progress/progress_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ProgressPaintMethod::GetThemeData()
 {
     auto pipeline = PipelineBase::GetCurrentContext();
@@ -95,4 +95,4 @@ Gradient ProgressPaintMethod::GenerateRingProgressColor(PaintWrapper* paintWrapp
     return gradient;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -25,9 +25,9 @@
 #include "file_ex.h"
 
 using namespace testing::ext;
-using namespace OHOS::Utils;
+using namespace Keels::Utils;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 class UtilsMappedFileTest : public testing::Test {
@@ -1530,4 +1530,4 @@ HWTEST_F(UtilsMappedFileTest, testMoveMappedFile004, TestSize.Level0)
 }
 
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

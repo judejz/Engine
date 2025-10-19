@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSTransactionDataTest : public testing::Test {
@@ -364,4 +364,4 @@ HWTEST_F(RSTransactionDataTest, IsCallingPidValid, TestSize.Level1)
     EXPECT_TRUE(isCallingPidValid);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

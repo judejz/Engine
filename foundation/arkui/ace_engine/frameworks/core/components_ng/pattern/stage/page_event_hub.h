@@ -25,7 +25,7 @@
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/components_ng/pattern/overlay/group_manager.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class PageEventHub : public EventHub {
     DECLARE_ACE_TYPE(PageEventHub, EventHub)
@@ -40,6 +40,6 @@ private:
     RefPtr<GroupManager> groupManager_ = MakeRefPtr<GroupManager>();
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STAGE_PAGE_EVENT_HUB_H

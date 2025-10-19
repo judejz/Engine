@@ -215,7 +215,7 @@ int32_t OH_ArkUI_SetGestureRecognizerEnabled(ArkUI_GestureRecognizer* recognizer
     if (!gestureRecognizer) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
-    return OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->setGestureRecognizerEnabled(
+    return Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->setGestureRecognizerEnabled(
         gestureRecognizer, enabled);
 }
 
@@ -225,7 +225,7 @@ bool OH_ArkUI_GetGestureRecognizerEnabled(ArkUI_GestureRecognizer* recognizer)
     if (!gestureRecognizer) {
         return false;
     }
-    return OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->getGestureRecognizerEnabled(
+    return Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->getGestureRecognizerEnabled(
         gestureRecognizer);
 }
 
@@ -237,7 +237,7 @@ int32_t OH_ArkUI_GetGestureRecognizerState(ArkUI_GestureRecognizer* recognizer, 
     }
     ArkUIGestureRecognizerState recognizerState;
     auto result =
-        OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->getGestureRecognizerState(
+        Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->getGestureRecognizerState(
             gestureRecognizer, &recognizerState);
     *state = static_cast<ArkUI_GestureRecognizerState>(recognizerState);
     return result;
@@ -259,7 +259,7 @@ int32_t OH_ArkUI_GestureEventTargetInfo_IsScrollBegin(ArkUI_GestureEventTargetIn
     if (!targetInfo) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
-    return OHOS::Ace::NodeModel::GetFullImpl()
+    return Keels::Ace::NodeModel::GetFullImpl()
         ->getNodeModifiers()
         ->getGestureModifier()
         ->gestureEventTargetInfoIsScrollBegin(targetInfo, ret);
@@ -271,7 +271,7 @@ int32_t OH_ArkUI_GestureEventTargetInfo_IsScrollEnd(ArkUI_GestureEventTargetInfo
     if (!targetInfo) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
-    return OHOS::Ace::NodeModel::GetFullImpl()
+    return Keels::Ace::NodeModel::GetFullImpl()
         ->getNodeModifiers()
         ->getGestureModifier()
         ->gestureEventTargetInfoIsScrollEnd(targetInfo, ret);
@@ -286,7 +286,7 @@ int32_t OH_ArkUI_GetPanGestureDirectionMask(
     }
     ArkUIGestureDirection direction = ArkUIGestureDirection::ArkUI_GESTURE_DIRECTION_ALL;
     auto result =
-        OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->getPanGestureDirectionMask(
+        Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->getPanGestureDirectionMask(
             gestureRecognizer, &direction);
     *directionMask = static_cast<ArkUI_GestureDirectionMask>(direction);
     return result;
@@ -298,7 +298,7 @@ bool OH_ArkUI_IsBuiltInGesture(ArkUI_GestureRecognizer* recognizer)
     if (!gestureRecognizer) {
         return false;
     }
-    return OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->isBuiltInGesture(
+    return Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->isBuiltInGesture(
         gestureRecognizer);
 }
 
@@ -308,7 +308,7 @@ int32_t OH_ArkUI_GetGestureTag(ArkUI_GestureRecognizer* recognizer, char* buffer
     if (!gestureRecognizer) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
-    return OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->getGestureTag(
+    return Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->getGestureTag(
         gestureRecognizer, buffer, bufferSize, result);
 }
 
@@ -318,7 +318,7 @@ int32_t OH_ArkUI_GetGestureBindNodeId(ArkUI_GestureRecognizer* recognizer, char*
     if (!gestureRecognizer) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
-    return OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->getGestureBindNodeId(
+    return Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->getGestureBindNodeId(
         gestureRecognizer, nodeId, size, result);
 }
 
@@ -328,7 +328,7 @@ bool OH_ArkUI_IsGestureRecognizerValid(ArkUI_GestureRecognizer* recognizer)
     if (!gestureRecognizer) {
         return false;
     }
-    return OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->isGestureRecognizerValid(
+    return Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->isGestureRecognizerValid(
         gestureRecognizer);
 }
 
@@ -360,14 +360,14 @@ int32_t OH_ArkUI_SetArkUIGestureRecognizerDisposeNotify(
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
     auto disposeCallback = reinterpret_cast<void (*)(ArkUIGestureRecognizer * recognizer, void* userData)>(callback);
-    OHOS::Ace::NodeModel::GetFullImpl()
+    Keels::Ace::NodeModel::GetFullImpl()
         ->getNodeModifiers()
         ->getGestureModifier()
         ->setArkUIGestureRecognizerDisposeNotify(gestureRecognizer, userData, disposeCallback);
     return 0;
 }
 
-namespace OHOS::Ace::GestureModel {
+namespace Keels::Ace::GestureModel {
 
 constexpr int32_t DEFAULT_PAN_FINGERS = 1;
 constexpr int32_t MAX_PAN_FINGERS = 10;
@@ -389,7 +389,7 @@ ArkUI_GestureRecognizer* CreatePanGesture(int32_t fingersNum, ArkUI_GestureDirec
         fingers = fingersNum;
     }
     auto* ndkGesture = new ArkUI_GestureRecognizer { PAN_GESTURE, nullptr, nullptr };
-    auto* gesture = OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createPanGesture(
+    auto* gesture = Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createPanGesture(
         fingers, mask, distanceNum, ndkGesture);
     ndkGesture->gesture = gesture;
     return ndkGesture;
@@ -398,7 +398,7 @@ ArkUI_GestureRecognizer* CreatePanGesture(int32_t fingersNum, ArkUI_GestureDirec
 ArkUI_GestureRecognizer* CreateTapGesture(int32_t count, int32_t fingers)
 {
     auto* ndkGesture = new ArkUI_GestureRecognizer { TAP_GESTURE, nullptr, nullptr, nullptr };
-    auto* gesture = OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createTapGesture(
+    auto* gesture = Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createTapGesture(
         count, fingers, ndkGesture);
     ndkGesture->gesture = gesture;
     return ndkGesture;
@@ -407,7 +407,7 @@ ArkUI_GestureRecognizer* CreateTapGesture(int32_t count, int32_t fingers)
 ArkUI_GestureRecognizer* CreateTapGestureWithDistanceThreshold(int32_t count, int32_t fingers, double distanceThreshold)
 {
     auto* ndkGesture = new ArkUI_GestureRecognizer { TAP_GESTURE, nullptr, nullptr, nullptr };
-    auto* gesture = OHOS::Ace::NodeModel::GetFullImpl()
+    auto* gesture = Keels::Ace::NodeModel::GetFullImpl()
                         ->getNodeModifiers()
                         ->getGestureModifier()
                         ->createTapGestureWithDistanceThreshold(count, fingers, distanceThreshold, ndkGesture);
@@ -419,7 +419,7 @@ ArkUI_GestureRecognizer* CreateLongPressGesture(int32_t fingers, bool repeatResu
 {
     auto* ndkGesture = new ArkUI_GestureRecognizer { LONG_PRESS_GESTURE, nullptr, nullptr, nullptr };
     auto* gesture =
-        OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createLongPressGesture(
+        Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createLongPressGesture(
             fingers, repeatResult, duration, ndkGesture);
     ndkGesture->gesture = gesture;
     return ndkGesture;
@@ -430,10 +430,10 @@ ArkUI_GestureRecognizer* CreatePinchGesture(int32_t fingers, double distance)
     if (LessOrEqual(distance, 0.0f)) {
         distance = DEFAULT_PINCH_DISTANCE;
     }
-    double distanceNum = OHOS::Ace::NodeModel::GetFullImpl()->getBasicAPI()->convertLengthMetricsUnit(
+    double distanceNum = Keels::Ace::NodeModel::GetFullImpl()->getBasicAPI()->convertLengthMetricsUnit(
         distance, static_cast<int32_t>(ARKUI_LENGTH_METRIC_UNIT_PX), static_cast<int32_t>(ARKUI_LENGTH_METRIC_UNIT_VP));
     auto* ndkGesture = new ArkUI_GestureRecognizer { PINCH_GESTURE, nullptr, nullptr, nullptr };
-    auto* gesture = OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createPinchGesture(
+    auto* gesture = Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createPinchGesture(
         fingers, distanceNum, ndkGesture);
     ndkGesture->gesture = gesture;
     return ndkGesture;
@@ -443,7 +443,7 @@ ArkUI_GestureRecognizer* CreateRotationGesture(int32_t fingers, double angle)
 {
     auto* ndkGesture = new ArkUI_GestureRecognizer { ROTATION_GESTURE, nullptr, nullptr, nullptr };
     auto* gesture =
-        OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createRotationGesture(
+        Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createRotationGesture(
             fingers, angle, ndkGesture);
     ndkGesture->gesture = gesture;
     return ndkGesture;
@@ -454,10 +454,10 @@ ArkUI_GestureRecognizer* CreateSwipeGesture(int32_t fingers, ArkUI_GestureDirect
     if (LessOrEqual(speed, 0.0f)) {
         speed = DEFAULT_SWIPE_SPEED;
     }
-    double speedNum = OHOS::Ace::NodeModel::GetFullImpl()->getBasicAPI()->convertLengthMetricsUnit(
+    double speedNum = Keels::Ace::NodeModel::GetFullImpl()->getBasicAPI()->convertLengthMetricsUnit(
         speed, static_cast<int32_t>(ARKUI_LENGTH_METRIC_UNIT_PX), static_cast<int32_t>(ARKUI_LENGTH_METRIC_UNIT_VP));
     auto* ndkGesture = new ArkUI_GestureRecognizer { SWIPE_GESTURE, nullptr, nullptr, nullptr };
-    auto* gesture = OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createSwipeGesture(
+    auto* gesture = Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createSwipeGesture(
         fingers, directions, speedNum, ndkGesture);
     ndkGesture->gesture = gesture;
     return ndkGesture;
@@ -465,7 +465,7 @@ ArkUI_GestureRecognizer* CreateSwipeGesture(int32_t fingers, ArkUI_GestureDirect
 
 void DisposeGesture(ArkUI_GestureRecognizer* recognizer)
 {
-    OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->dispose(recognizer->gesture);
+    Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->dispose(recognizer->gesture);
     delete reinterpret_cast<GestureInnerData*>(recognizer->extraData);
     recognizer->extraData = nullptr;
     delete recognizer;
@@ -482,7 +482,7 @@ int32_t SetGestureEventTarget(ArkUI_GestureRecognizer* recognizer, ArkUI_Gesture
         recognizer->extraData = nullptr;
     }
     recognizer->extraData = new GestureInnerData { targetReceiver, extraParam, recognizer };
-    OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->registerGestureEvent(
+    Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->registerGestureEvent(
         recognizer->gesture, mask, recognizer->extraData);
     return 0;
 }
@@ -491,7 +491,7 @@ int32_t AddGestureToNode(ArkUI_NodeHandle node, ArkUI_GestureRecognizer* recogni
     ArkUI_GestureMask mask)
 {
     recognizer->attachNode = node;
-    OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->addGestureToNode(
+    Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->addGestureToNode(
         node->uiNodeHandle, recognizer->gesture, priorityNum, mask);
     recognizer->targetInfo.uiNode = reinterpret_cast<void*>(node->uiNodeHandle);
     return 0;
@@ -499,7 +499,7 @@ int32_t AddGestureToNode(ArkUI_NodeHandle node, ArkUI_GestureRecognizer* recogni
 
 int32_t RemoveGestureFromNode(ArkUI_NodeHandle node, ArkUI_GestureRecognizer* recognizer)
 {
-    OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->removeGestureFromNode(
+    Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->removeGestureFromNode(
         node->uiNodeHandle, recognizer->gesture);
     recognizer->targetInfo.uiNode = nullptr;
     return 0;
@@ -513,20 +513,20 @@ ArkUI_GestureRecognizerType GetGestureType(ArkUI_GestureRecognizer* recognizer)
 ArkUI_GestureRecognizer* CreateGroupGesture(ArkUI_GroupGestureMode gestureMode)
 {
     auto* gesture =
-        OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createGestureGroup(gestureMode);
+        Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->createGestureGroup(gestureMode);
     return new ArkUI_GestureRecognizer { GROUP_GESTURE, gesture, nullptr };
 }
 
 int32_t AddChildGesture(ArkUI_GestureRecognizer* group, ArkUI_GestureRecognizer* child)
 {
-    OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->addGestureToGestureGroup(
+    Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->addGestureToGestureGroup(
         group->gesture, child->gesture);
     return 0;
 }
 
 int32_t RemoveChildGesture(ArkUI_GestureRecognizer* group, ArkUI_GestureRecognizer* child)
 {
-    OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->removeGestureFromGestureGroup(
+    Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->removeGestureFromGestureGroup(
         group->gesture, child->gesture);
     return 0;
 }
@@ -565,7 +565,7 @@ int32_t SetGestureInterrupterToNode(
     ArkUI_NodeHandle node, ArkUI_GestureInterruptResult (*interrupter)(ArkUI_GestureInterruptInfo* info))
 {
     auto callback = reinterpret_cast<int32_t (*)(ArkUIGestureInterruptInfo*)>(interrupter);
-    OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->setGestureInterrupterToNode(
+    Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->setGestureInterrupterToNode(
         node->uiNodeHandle, callback);
     return 0;
 }
@@ -575,9 +575,9 @@ int32_t SetInnerGestureParallelTo(ArkUI_NodeHandle node, void* userData,
 {
     auto callback =
         reinterpret_cast<ArkUIGestureRecognizer* (*)(ArkUIParallelInnerGestureEvent * current)>(parallelInnerGesture);
-    OHOS::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->setInnerGestureParallelTo(
+    Keels::Ace::NodeModel::GetFullImpl()->getNodeModifiers()->getGestureModifier()->setInnerGestureParallelTo(
         node->uiNodeHandle, userData, callback);
     return 0;
 }
 
-}; // namespace OHOS::Ace::GestureModel
+}; // namespace Keels::Ace::GestureModel

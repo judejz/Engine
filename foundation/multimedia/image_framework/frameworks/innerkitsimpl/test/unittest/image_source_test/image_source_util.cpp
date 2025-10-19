@@ -30,10 +30,10 @@
 #undef LOG_TAG
 #define LOG_TAG "ImageSourceUtil"
 
-using namespace OHOS::Media;
-using namespace OHOS::ImageSourceUtil;
+using namespace Keels::Media;
+using namespace Keels::ImageSourceUtil;
 
-namespace OHOS {
+namespace Keels {
 namespace ImageSourceUtil {
 constexpr uint32_t NUM_1 = 1;
 constexpr uint32_t NUM_100 = 100;
@@ -94,7 +94,7 @@ int64_t PackImage(std::unique_ptr<ImageSource> imageSource)
 }
 
 int64_t PackImage(
-    const std::string& filePath, std::unique_ptr<std::vector<std::unique_ptr<OHOS::Media::PixelMap>>> pixelMaps)
+    const std::string& filePath, std::unique_ptr<std::vector<std::unique_ptr<Keels::Media::PixelMap>>> pixelMaps)
 {
     ImagePacker imagePacker;
     PackOption option;
@@ -123,7 +123,7 @@ int64_t PackImage(
 bool ReadFileToBuffer(const std::string& filePath, uint8_t* buffer, size_t bufferSize)
 {
     std::string realPath;
-    if (!OHOS::PathToRealPath(filePath, realPath)) {
+    if (!Keels::PathToRealPath(filePath, realPath)) {
         IMAGE_LOGE("file path to real path failed, file path=%{public}s.", filePath.c_str());
         return false;
     }
@@ -159,4 +159,4 @@ bool ReadFileToBuffer(const std::string& filePath, uint8_t* buffer, size_t buffe
     return true;
 }
 } // namespace ImageSourceUtil
-} // namespace OHOS
+} // namespace Keels

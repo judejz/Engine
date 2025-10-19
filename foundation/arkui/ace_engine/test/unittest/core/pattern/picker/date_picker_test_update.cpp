@@ -63,7 +63,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class DatePickerTestUpdate : public testing::Test {
 public:
@@ -2112,4 +2112,4 @@ HWTEST_F(DatePickerTestUpdate, HandleLunarDayChange002, TestSize.Level1)
     ASSERT_NE(datePickerPattern, nullptr);
     datePickerPattern->HandleLunarDayChange(isAdd, index);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

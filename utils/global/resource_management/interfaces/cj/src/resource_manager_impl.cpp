@@ -21,15 +21,15 @@
 #include "utils.h"
 #include "cj_common_ffi.h"
 
-using namespace OHOS::Global::Resource;
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
+using namespace Keels::Global::Resource;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
 
-namespace OHOS::Resource {
+namespace Keels::Resource {
 std::map<std::string, std::shared_ptr<Global::Resource::ResourceManager>> g_resourceMgr;
 std::mutex g_resMapLock;
 
-ResourceManagerImpl::ResourceManagerImpl(OHOS::AbilityRuntime::Context* context)
+ResourceManagerImpl::ResourceManagerImpl(Keels::AbilityRuntime::Context* context)
 {
     LOGI("ResourceManagerImpl::ResourceManagerImpl start");
     if (context == nullptr) {
@@ -37,7 +37,7 @@ ResourceManagerImpl::ResourceManagerImpl(OHOS::AbilityRuntime::Context* context)
         return;
     }
     resMgr_ = context->GetResourceManager();
-    context_ = std::shared_ptr<OHOS::AbilityRuntime::Context>(context);
+    context_ = std::shared_ptr<Keels::AbilityRuntime::Context>(context);
     bundleName_ = context->GetBundleName();
     isSystem_ = false;
     LOGI("ResourceManagerImpl::ResourceManagerImpl success");
@@ -338,8 +338,8 @@ int32_t ResourceManagerImpl::GetMediaContentBase64ByName(const char *name, std::
 int32_t ResourceManagerImpl::GetDrawableDescriptor(uint32_t id, int64_t &outValue, uint32_t density)
 {
     RState state = SUCCESS;
-    OHOS::Ace::Napi::DrawableDescriptor::DrawableType drawableType;
-    auto drawableDescriptor = OHOS::Ace::Napi::DrawableDescriptorFactory::Create(id, resMgr_,
+    Keels::Ace::Napi::DrawableDescriptor::DrawableType drawableType;
+    auto drawableDescriptor = Keels::Ace::Napi::DrawableDescriptorFactory::Create(id, resMgr_,
         state, drawableType, density);
     if (state != SUCCESS) {
         LOGE("Failed to Create drawableDescriptor by %{public}" PRIu32, id);
@@ -356,8 +356,8 @@ int32_t ResourceManagerImpl::GetDrawableDescriptor(uint32_t id, int64_t &outValu
 int32_t ResourceManagerImpl::GetDrawableDescriptorByName(const char *name, int64_t &outValue, uint32_t density)
 {
     RState state = SUCCESS;
-    OHOS::Ace::Napi::DrawableDescriptor::DrawableType drawableType;
-    auto drawableDescriptor = OHOS::Ace::Napi::DrawableDescriptorFactory::Create(name, resMgr_,
+    Keels::Ace::Napi::DrawableDescriptor::DrawableType drawableType;
+    auto drawableDescriptor = Keels::Ace::Napi::DrawableDescriptorFactory::Create(name, resMgr_,
         state, drawableType, density);
     if (state != SUCCESS) {
         return state;
@@ -423,11 +423,11 @@ std::string ResourceManagerImpl::GetLocale(std::unique_ptr<Global::Resource::Res
     return result;
 }
 
-OHOS::Ace::Napi::DrawableDescriptor* GetDrawableDescriptorPtr(uint32_t id,
+Keels::Ace::Napi::DrawableDescriptor* GetDrawableDescriptorPtr(uint32_t id,
     std::shared_ptr<Global::Resource::ResourceManager> resMgr, uint32_t density, RState &state)
 {
-    OHOS::Ace::Napi::DrawableDescriptor::DrawableType drawableType;
-    auto drawableDescriptor = OHOS::Ace::Napi::DrawableDescriptorFactory::Create(id, resMgr, state, drawableType,
+    Keels::Ace::Napi::DrawableDescriptor::DrawableType drawableType;
+    auto drawableDescriptor = Keels::Ace::Napi::DrawableDescriptorFactory::Create(id, resMgr, state, drawableType,
     density);
     if (state != SUCCESS) {
         LOGE("Failed to Create drawableDescriptor by %{public}" PRIu32, id);

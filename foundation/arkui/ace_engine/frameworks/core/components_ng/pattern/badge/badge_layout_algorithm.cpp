@@ -29,7 +29,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float PERCENT_HALF = 0.5f;
 const double AGE_FONT_SIZE_SCALE = 1.75;
@@ -368,4 +368,4 @@ void BadgeLayoutAlgorithm::PerformMeasureSelf(LayoutWrapper* layoutWrapper)
     layoutWrapper->GetGeometryNode()->SetFrameSize(frameSize.ConvertToSizeT());
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

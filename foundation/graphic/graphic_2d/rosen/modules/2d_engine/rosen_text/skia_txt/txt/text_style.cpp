@@ -19,7 +19,7 @@
 
 #include "txt/platform.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 void FontFeatures::SetFeature(std::string tag, int value)
@@ -96,4 +96,4 @@ bool TextStyle::operator==(TextStyle const& other) const
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

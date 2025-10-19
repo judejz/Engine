@@ -28,7 +28,7 @@
 #include "core/components_ng/render/drawing_forward.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using BorderRadiusArray = std::array<PointF, 4>;
 struct ImageColorFilter {
     std::shared_ptr<std::vector<float>> colorFilterMatrix_;
@@ -135,6 +135,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(CanvasImage);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_CANVAS_IMAGE_H

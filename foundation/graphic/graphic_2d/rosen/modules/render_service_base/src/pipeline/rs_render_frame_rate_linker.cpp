@@ -18,7 +18,7 @@
 #include "platform/common/rs_log.h"
 #include "sandbox_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 FrameRateLinkerId RSRenderFrameRateLinker::GenerateId()
 {
@@ -63,4 +63,4 @@ void RSRenderFrameRateLinker::SetAnimatorExpectedFrameRate(int32_t animatorExpec
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

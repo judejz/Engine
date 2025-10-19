@@ -17,7 +17,7 @@
 
 #include <cinttypes>
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 NativePanGestureOption::NativePanGestureOption(int32_t fingers, const PanDirection& panDirection, double distance)
     : FFIData()
@@ -62,4 +62,4 @@ void NativePanGestureOption::SetFingers(int32_t fingers)
     panGestureOption_->SetFingers(fingers);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

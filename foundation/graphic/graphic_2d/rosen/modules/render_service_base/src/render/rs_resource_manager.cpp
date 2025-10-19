@@ -14,7 +14,7 @@
  */
 #include "render/rs_resource_manager.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 RSResourceManager& RSResourceManager::Instance()
 {
     static RSResourceManager sInstance;
@@ -39,4 +39,4 @@ void RSResourceManager::SetUploadTextureFunction(TextureUpload hook)
         RS_LOGE("SetUploadTextureFunction is nullptr");
     }
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

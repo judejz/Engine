@@ -23,7 +23,7 @@
 #include "impl_interface/font_impl.h"
 #include "text/font.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaFont : public FontImpl {
@@ -85,5 +85,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

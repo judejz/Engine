@@ -16,9 +16,9 @@
 #include "core/components_ng/pattern/time_picker/timepicker_haptic_factory.h"
 #include "core/components_ng/pattern/time_picker/timepicker_haptic_interface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::shared_ptr<ITimepickerAudioHaptic> TimepickerAudioHapticFactory::GetInstance()
 {
     return nullptr;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

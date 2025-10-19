@@ -18,7 +18,7 @@
 #include "bridge/declarative_frontend/jsview/models/common_view_model_impl.h"
 #include "core/components_ng/pattern/common_view/common_view_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<CommonViewModel> CommonViewModel::instance_ = nullptr;
 std::mutex CommonViewModel::mutex_;
 
@@ -40,9 +40,9 @@ CommonViewModel* CommonViewModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSCommonView::Create(const JSCallbackInfo& info)
 {
     CommonViewModel::GetInstance()->Create(false);
@@ -66,4 +66,4 @@ void JSCommonView::JSBind(BindingTarget globalObj)
 
     JSClass<JSCommonView>::InheritAndBind<JSContainerBase>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

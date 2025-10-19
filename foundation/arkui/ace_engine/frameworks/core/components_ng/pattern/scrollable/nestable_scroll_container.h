@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/scrollable/scrollable.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class NestableScrollContainer : public virtual Pattern {
     DECLARE_ACE_TYPE(NestableScrollContainer, Pattern)
 public:
@@ -174,5 +174,5 @@ private:
     bool isSearchRefresh_ = true;
     bool isNestedInterrupt_ = false; // nested scroll interrupted by change of nested mode
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLLABLE_NESTABLE_SCROLL_CONTAINER_H

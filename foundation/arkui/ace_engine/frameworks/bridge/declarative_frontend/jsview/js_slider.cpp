@@ -25,7 +25,7 @@
 #include "frameworks/bridge/declarative_frontend/engine/functions/js_function.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_shape_abstract.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int SLIDER_SHOW_TIPS_MAX_PARAMS = 2;
 } // namespace
@@ -52,9 +52,9 @@ SliderModel* SliderModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSSlider::JSBind(BindingTarget globalObj)
 {
@@ -608,4 +608,4 @@ void JSSlider::ResetBlockStyle()
     SliderModel::GetInstance()->ResetBlockImage();
     SliderModel::GetInstance()->ResetBlockShape();
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

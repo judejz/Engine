@@ -22,7 +22,7 @@
 
 #include "base/geometry/ng/rect_t.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct RichEditorDragInfo {
     std::optional<Color> handleColor;
     std::optional<Color> selectedBackgroundColor;
@@ -30,6 +30,6 @@ struct RichEditorDragInfo {
     RectF secondHandle;
     float selectedWidth = 0.0f;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RICH_EDITOR_DRAG_RICH_EDITOR_DRAG_INFO_H

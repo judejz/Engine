@@ -28,7 +28,7 @@
 #include "core/components_ng/render/adapter/rosen_window.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float DIRECTION0 = 0;
 constexpr float DIRECTION90 = 90;
@@ -206,4 +206,4 @@ float ScreenPattern::GetDensityInCurrentResolution()
     }
     return density;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

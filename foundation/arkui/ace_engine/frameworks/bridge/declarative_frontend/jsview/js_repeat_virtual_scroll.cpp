@@ -24,7 +24,7 @@
 
 #define JSFUNC(opts, propName) (JSRef<JSFunc>::Cast((opts)->GetProperty(propName)))
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<RepeatVirtualScrollModel> RepeatVirtualScrollModel::instance_ = nullptr;
 #define UNUSED_CACHED_SIZE_PARAM 2
@@ -36,9 +36,9 @@ RepeatVirtualScrollModel* RepeatVirtualScrollModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 enum {
     PARAM_TOTAL_COUNT = 0,
@@ -213,4 +213,4 @@ void JSRepeatVirtualScroll::JSBind(BindingTarget globalObj)
     JSClass<JSRepeatVirtualScroll>::Bind<>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

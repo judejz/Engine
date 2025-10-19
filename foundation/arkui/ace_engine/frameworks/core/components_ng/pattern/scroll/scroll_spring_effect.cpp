@@ -17,7 +17,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void ScrollSpringEffect::RegisterSpringCallback()
 {
@@ -71,4 +71,4 @@ void ScrollSpringEffect::ProcessSpringUpdate()
     scrollable_->UpdateSpringMotion(
         position, ExtentPair(minExtent, maxExtent), ExtentPair(initMinExtent, initMaxExtent));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

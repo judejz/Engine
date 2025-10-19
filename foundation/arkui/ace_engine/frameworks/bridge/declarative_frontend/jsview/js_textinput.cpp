@@ -35,7 +35,7 @@
 #include "frameworks/core/components/text_field/textfield_theme.h"
 #include "frameworks/core/components_ng/pattern/text_field/text_content_type.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSTextInput::JSBind(BindingTarget globalObj)
 {
@@ -143,4 +143,4 @@ void JSTextInputController::JSBind(BindingTarget globalObj)
     JSClass<JSTextEditableController>::Declare("TextInputController");
     JSTextEditableController::JSBind(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

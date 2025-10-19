@@ -21,7 +21,7 @@
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/pattern/patternlock/patternlock_model_ng.h"
 #include "core/pipeline/base/element_register.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SetPatternLockActiveColor(ArkUINodeHandle node, uint32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -225,4 +225,4 @@ const CJUIPatternLockModifier* GetCJUIPatternLockModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

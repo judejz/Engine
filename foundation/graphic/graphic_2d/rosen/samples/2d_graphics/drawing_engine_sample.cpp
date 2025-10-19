@@ -33,8 +33,8 @@
 #include "surface_ohos_vulkan.h"
 #endif
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 
 namespace {
 sptr<VSyncReceiver> g_receiver = nullptr;
@@ -52,7 +52,7 @@ DrawingEngineSample::~DrawingEngineSample()
     }
 }
 
-void DrawingEngineSample::SetBenchMark(OHOS::Rosen::BenchMark* benchMark)
+void DrawingEngineSample::SetBenchMark(Keels::Rosen::BenchMark* benchMark)
 {
     benchMark_ = benchMark;
     std::cout << "SetBenchMark is " << benchMark_ << std::endl;
@@ -67,7 +67,7 @@ void DrawingEngineSample::Run()
     vsyncDistributor->AddConnection(vsyncConnection);
 
     std::cout << "start to HdiBackend::GetInstance" << std::endl;
-    backend_ = OHOS::Rosen::HdiBackend::GetInstance();
+    backend_ = Keels::Rosen::HdiBackend::GetInstance();
     if (backend_ == nullptr) {
         std::cout << "HdiBackend::GetInstance fail" << std::endl;
         return;
@@ -92,8 +92,8 @@ void DrawingEngineSample::Run()
 
     sleep(1);
 
-    auto runner = OHOS::AppExecFwk::EventRunner::Create(false);
-    auto handler = std::make_shared<OHOS::AppExecFwk::EventHandler>(runner);
+    auto runner = Keels::AppExecFwk::EventRunner::Create(false);
+    auto handler = std::make_shared<Keels::AppExecFwk::EventHandler>(runner);
     g_receiver = new VSyncReceiver(vsyncConnection, nullptr, handler, "DrawingEngineSample");
     g_receiver->Init();
     handler->PostTask(std::bind(&DrawingEngineSample::Init, this));
@@ -203,7 +203,7 @@ SurfaceError DrawingEngineSample::DoDraw()
 {
     std::cout << "DrawingEngineSample::DoDraw+" << std::endl;
     if (surface_ == nullptr) {
-        surface_ = OHOS::Rosen::SurfaceOhos::CreateSurface(drawingPSurface);
+        surface_ = Keels::Rosen::SurfaceOhos::CreateSurface(drawingPSurface);
     }
     if (surface_ == nullptr) {
         std::cout << "DrawingEngineSample::surface_ is nullptr" << std::endl;
@@ -265,7 +265,7 @@ bool DrawingEngineSample::DrawDrawingLayer(std::shared_ptr<HdiLayerInfo>& layer)
         return false;
     }
 
-    OHOS::sptr<SurfaceBuffer> cbuffer = nullptr;
+    Keels::sptr<SurfaceBuffer> cbuffer = nullptr;
     int32_t fence = -1;
     int64_t timestamp;
     Rect damage;

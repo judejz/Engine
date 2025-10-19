@@ -32,7 +32,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float DEFAULT_BORDER_WIDTH = 1.0f;
 
 class ACE_EXPORT ProgressPaintMethod : public NodePaintMethod {
@@ -129,6 +129,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ProgressPaintMethod);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PROGRESS_PROGRESS_PAINT_METHOD_H

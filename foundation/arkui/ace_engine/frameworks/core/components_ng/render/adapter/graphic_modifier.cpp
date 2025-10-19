@@ -23,7 +23,7 @@
 #include "core/components_ng/render/adapter/rosen/drawing_decoration_painter.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void GraphicModifier::SetCornerRadius(const Rosen::Vector4f& radius)
 {
     if (!radius_) {
@@ -179,4 +179,4 @@ void ColorBlendModifier::SetCustomData(const ColorBlend& data)
         colorProp_->Set(data);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

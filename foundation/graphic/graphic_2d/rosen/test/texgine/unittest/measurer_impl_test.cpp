@@ -22,7 +22,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 
 struct hb_buffer_t {};
 struct hb_unicode_funcs_t {};
@@ -128,7 +128,7 @@ U_CAPI UBool U_EXPORT2 u_isWhitespace(UChar32 c)
     return g_measurerMockvars.retvalIsWhitespace;
 }
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 
@@ -652,4 +652,4 @@ HWTEST_F(MeasurerImplTest, GenerateHBFeatures4, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

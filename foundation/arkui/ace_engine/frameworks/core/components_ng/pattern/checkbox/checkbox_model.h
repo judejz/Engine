@@ -20,7 +20,7 @@
 
 #include "core/components_ng/pattern/checkbox/checkbox_event_hub.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class CheckBoxStyle { CIRCULAR_STYLE = 0, SQUARE_STYLE };
 enum class OriginalCheckBoxStyle { CIRCULAR_STYLE = 0, SQUARE_STYLE, NONE };
 class ACE_FORCE_EXPORT CheckBoxModel {
@@ -49,5 +49,5 @@ private:
     static std::unique_ptr<CheckBoxModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CHECKBOX_CHECKBOX_MODEL_H

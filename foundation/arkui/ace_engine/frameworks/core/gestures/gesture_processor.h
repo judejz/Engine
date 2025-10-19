@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/gestures/gesture_group.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class GestureProcessor : public virtual AceType {
     DECLARE_ACE_TYPE(GestureProcessor, AceType)
@@ -94,6 +94,6 @@ private:
     GestureMask gestureMask_ = GestureMask::Normal;
     std::stack<RefPtr<NG::Gesture>> gestureStackNG_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_GESTURES_GESTURE_PROCESSOR_H

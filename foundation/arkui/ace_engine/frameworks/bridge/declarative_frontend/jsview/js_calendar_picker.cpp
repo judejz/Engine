@@ -30,7 +30,7 @@
 #include "core/components_ng/pattern/calendar_picker/calendar_picker_model_ng.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<CalendarPickerModel> CalendarPickerModel::instance_ = nullptr;
 std::mutex CalendarPickerModel::mutex_;
 CalendarPickerModel* CalendarPickerModel::GetInstance()
@@ -51,9 +51,9 @@ CalendarPickerModel* CalendarPickerModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 void ParseFontOfButtonStyle(const JSRef<JSObject>& pickerButtonParamObject, ButtonInfo& buttonInfo)
 {
@@ -747,4 +747,4 @@ void JSCalendarPickerDialog::CalendarPickerDialogShow(const JSRef<JSObject>& par
         },
         TaskExecutor::TaskType::UI, "ArkUIDialogShowCalendarPicker");
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

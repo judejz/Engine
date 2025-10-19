@@ -22,7 +22,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/components/common/properties/text_style.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT SecurityComponentLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(SecurityComponentLayoutProperty, LayoutProperty);
 
@@ -101,6 +101,6 @@ public:
         TextIconLayoutDirection, SecurityComponentLayoutDirection, PROPERTY_UPDATE_MEASURE);
     ACE_DISALLOW_COPY_AND_MOVE(SecurityComponentLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MYCIRCLE_SECURITY_COMPONENT_LAYOUT_PROPERTY_H

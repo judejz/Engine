@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/scroll/scroll_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool ScrollAccessibilityProperty::IsScrollable() const
 {
     auto frameNode = host_.Upgrade();
@@ -47,4 +47,4 @@ void ScrollAccessibilityProperty::SetSpecificSupportAction()
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

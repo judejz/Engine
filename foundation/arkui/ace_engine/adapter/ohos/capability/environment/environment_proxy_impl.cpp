@@ -17,11 +17,11 @@
 
 #include "adapter/ohos/capability/environment/environment_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 RefPtr<Environment> EnvironmentProxyImpl::GetEnvironment(const RefPtr<TaskExecutor>& taskExecutor) const
 {
     return AceType::MakeRefPtr<EnvironmentImpl>(taskExecutor);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

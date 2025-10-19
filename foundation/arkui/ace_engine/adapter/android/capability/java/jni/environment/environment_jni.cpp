@@ -20,7 +20,7 @@
 #include "base/log/log.h"
 #include "core/common/environment/environment_proxy.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 
 static const char* const ENVIRONMENT_PLUGIN_CLASS_NAME = "ohos/ace/adapter/capability/environment/EnvironmentBase";
@@ -125,4 +125,4 @@ std::string EnvironmentJni::GetAccessibilityEnabled()
     return result;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

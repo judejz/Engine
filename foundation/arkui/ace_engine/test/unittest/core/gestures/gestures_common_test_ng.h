@@ -54,7 +54,7 @@
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 #include "core/components/scroll/scroll_bar_controller.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t DURATION = 100;
 constexpr int32_t FINGER_NUMBER = 5;
@@ -82,6 +82,6 @@ constexpr int32_t TEST_EVENT_ID = 11;
 } // namespace
 
 class GesturesCommonTestNg : public testing::Test {};
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // TEST_UNITTEST_CORE_GESTURES_GESTURES_COMMON_TEST_NG_H

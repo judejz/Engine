@@ -17,7 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ASSET_MAPPING_H
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class AssetMapping {
 public:
     AssetMapping() = default;
@@ -29,5 +29,5 @@ public:
     // Get the size
     virtual size_t GetSize() const = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ASSET_MAPPING_H

@@ -18,7 +18,7 @@
 
 #include "core/common/font/font_platform.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class FontPlatformImpl : public FontPlatform {
 public:
@@ -29,5 +29,5 @@ public:
     bool GetSystemFont(const std::string& fontName, FontInfo& fontInfo) override;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_FONT_FONT_PLATFORM_IMPL_H

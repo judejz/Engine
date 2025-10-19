@@ -34,7 +34,7 @@
 #include "core/components_ng/render/font_collection.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class OverlayTextData : public Rosen::RSArithmetic<OverlayTextData> {
 public:
@@ -181,6 +181,6 @@ private:
     std::shared_ptr<Rosen::RSProperty<OverlayTextData>> property_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_OVERLAY_MODIFIER_H

@@ -18,7 +18,7 @@
 
 #include "interfaces/inner_api/ace/ai/data_detector_interface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class DataDetectorDefault : public DataDetectorInterface {
 public:
     explicit DataDetectorDefault() {}
@@ -36,5 +36,5 @@ public:
 
     void AdjustWordSelection(int32_t& caretPos, const std::string& content, int32_t& start, int32_t& end) {}
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_DATA_DETECTOR_DEFAULT_H

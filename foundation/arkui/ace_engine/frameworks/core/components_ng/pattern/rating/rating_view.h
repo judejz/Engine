@@ -21,7 +21,7 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/rating/rating_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT RatingView {
 public:
     static void Create();
@@ -34,6 +34,6 @@ public:
     static void SetBackgroundSrc(const std::string& value);
     static void SetOnChange(ChangeEvent&& onChange);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RATING_RATING_VIEW_H

@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSFrameRateLinkerCommandTest : public testing::Test {
 public:
@@ -95,4 +95,4 @@ HWTEST_F(RSFrameRateLinkerCommandTest, UpdateRange002, TestSize.Level1)
     EXPECT_NE(linkerMap.GetFrameRateLinker(linkerId), nullptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

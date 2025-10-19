@@ -15,7 +15,7 @@
 
 #include "core/accessibility/accessibility_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const char ACCESSIBILITY_TAG_DIV[] = "div";
 const char ACCESSIBILITY_TAG_CALENDAR[] = "calendar";
@@ -229,4 +229,4 @@ bool CheckBetterRect(const Rect& nodeRect, const int direction, const Rect& item
                 MajorAxisDistance(nodeRect, tempBest, direction), MinorAxisDistance(nodeRect, tempBest, direction)));
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

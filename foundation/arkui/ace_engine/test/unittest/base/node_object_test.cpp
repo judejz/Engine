@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {} // namespace
 
 class NodeObjectTest : public testing::Test {};
@@ -142,4 +142,4 @@ HWTEST_F(NodeObjectTest, NodeObjectTest003, TestSize.Level1)
     bool ret3 = nodeObject->Put(key, value3);
     EXPECT_EQ(ret3, false);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

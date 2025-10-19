@@ -30,7 +30,7 @@
 #include "core/components_ng/pattern/dialog/dialog_layout_property.h"
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class TouchingBoundaryType {
     NotTouchBoundary = 0,
     TouchBottomBoundary,
@@ -121,5 +121,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(DialogLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DIALOG_DIALOG_LAYOUT_ALGORITHM_H

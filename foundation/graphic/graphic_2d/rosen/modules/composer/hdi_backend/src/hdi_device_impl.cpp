@@ -30,12 +30,12 @@
         }                                                            \
     } while (0)
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
-using namespace OHOS::HDI::Display::Composer::V1_0;
-using namespace OHOS::HDI::Display::Composer::V1_1;
-using namespace OHOS::HDI::Display::Composer::V1_2;
+using namespace Keels::HDI::Display::Composer::V1_0;
+using namespace Keels::HDI::Display::Composer::V1_1;
+using namespace Keels::HDI::Display::Composer::V1_2;
 using IDisplayComposerInterfaceSptr = sptr<Composer::V1_2::IDisplayComposerInterface>;
 static IDisplayComposerInterfaceSptr g_composer;
 } // namespace
@@ -687,4 +687,4 @@ int32_t HdiDeviceImpl::ClearClientBuffer(uint32_t screenId)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

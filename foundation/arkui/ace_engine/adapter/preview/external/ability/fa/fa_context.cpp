@@ -15,7 +15,7 @@
 
 #include "adapter/preview/external/ability/fa/fa_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 FaContext::FaContext()
     : appInfo_(Referenced::MakeRefPtr<FaAppInfo>()), hapModuleInfo_(Referenced::MakeRefPtr<FaHapModuleInfo>())
 {}
@@ -40,4 +40,4 @@ const RefPtr<FaHapModuleInfo>& FaContext::GetHapModuleInfo() const
 {
     return hapModuleInfo_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

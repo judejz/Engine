@@ -25,7 +25,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 RefPtr<SharedTransitionEffect> GetSharedEffect(
@@ -363,4 +363,4 @@ void SharedOverlayManager::StopSharedTransition()
     effects_.clear();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -19,7 +19,7 @@
 #include "image_type.h"
 #include "pixel_convert.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 enum class FilterRowType : int32_t { NON_REFERENCE_ROW = 0, NORMAL_REFERENCE_ROW = 1, LAST_REFERENCE_ROW = 2 };
 class ScanlineFilter {
@@ -43,6 +43,6 @@ private:
     bool needPixelConvert_ = false;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_CONVERTER_INCLUDE_SCAN_LINE_FILTER_H

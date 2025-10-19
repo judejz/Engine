@@ -14,7 +14,7 @@
  */
 
 #include "core/components_ng/property/constraint_flags.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ConstraintFlags::UpdateFlags(
     const std::optional<LayoutConstraintF>& preConstraint, const std::optional<LayoutConstraintF>& constraint)
 {
@@ -46,4 +46,4 @@ std::string ConstraintFlags::ToString() const
     result += "scaleProperty: " + std::to_string(scaleProperty);
     return result;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -30,7 +30,7 @@
 #undef LOG_TAG
 #define LOG_TAG "IncrementalSourceStream"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 using namespace ImagePlugin;
@@ -176,4 +176,4 @@ uint8_t* IncrementalSourceStream::GetDataPtr()
 }
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

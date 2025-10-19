@@ -19,7 +19,7 @@
 #include <mutex>
 #include <unordered_map>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class HgmIdleDetector {
@@ -93,5 +93,5 @@ private:
     std::vector<std::pair<std::string, int32_t>> appBufferList_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // HGM_IDLE_DETECTOR_H

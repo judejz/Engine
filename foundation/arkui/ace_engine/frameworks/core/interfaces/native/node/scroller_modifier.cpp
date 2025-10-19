@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/scroll_bar/proxy/scroll_bar_proxy.h"
 #include "core/components_ng/pattern/scrollable/scrollable_controller.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 ArkUINodeHandle GetScroller(ArkUINodeHandle node, ArkUINodeHandle proxy)
 {
@@ -48,8 +48,8 @@ void ScrollBy(ArkUINodeHandle node, ArkUI_Float32* values, ArkUI_Int32* units)
 {
     auto* scrollController = reinterpret_cast<NG::ScrollableController*>(node);
     CHECK_NULL_VOID(scrollController);
-    Dimension deltaX(values[0], static_cast<OHOS::Ace::DimensionUnit>(units[0]));
-    Dimension deltaY(values[1], static_cast<OHOS::Ace::DimensionUnit>(units[1]));
+    Dimension deltaX(values[0], static_cast<Keels::Ace::DimensionUnit>(units[0]));
+    Dimension deltaY(values[1], static_cast<Keels::Ace::DimensionUnit>(units[1]));
     scrollController->ScrollBy(deltaX.Value(), deltaY.Value(), false);
 }
 
@@ -67,8 +67,8 @@ void ScrollTo(ArkUINodeHandle node, ArkUI_Float32* xOffsetArray, ArkUI_Float32* 
 {
     auto* controller = reinterpret_cast<NG::ScrollableController*>(node);
     CHECK_NULL_VOID(controller);
-    Dimension xOffset(xOffsetArray[0], static_cast<OHOS::Ace::DimensionUnit>(xOffsetArray[1]));
-    Dimension yOffset(yOffsetArray[0], static_cast<OHOS::Ace::DimensionUnit>(yOffsetArray[1]));
+    Dimension xOffset(xOffsetArray[0], static_cast<Keels::Ace::DimensionUnit>(xOffsetArray[1]));
+    Dimension yOffset(yOffsetArray[0], static_cast<Keels::Ace::DimensionUnit>(yOffsetArray[1]));
     float duration = animationType->duration;
     RefPtr<Curve> curve = Framework::CreateCurve(Framework::CurveIntToString(animationType->curve), false);
     auto direction = controller->GetScrollDirection();
@@ -91,4 +91,4 @@ const CJUIScrollerModifier* GetCJUIScrollerModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

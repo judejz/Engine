@@ -28,7 +28,7 @@
 #include "core/pipeline/base/component.h"
 #include "core/components/common/properties/text_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class DialogType {
     COMMON = 0,
@@ -314,6 +314,6 @@ struct PromptDialogAttr {
     KeyboardAvoidMode keyboardAvoidMode = KeyboardAvoidMode::DEFAULT;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_FRAMEWORKS_CORE_COMPONENTS_COMMON_PROPERTIES_DIALOG_PROPERTIES_H

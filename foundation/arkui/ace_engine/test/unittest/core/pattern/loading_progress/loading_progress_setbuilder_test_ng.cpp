@@ -33,7 +33,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Color COLOR_DEFAULT = Color::RED;
 constexpr bool CHECKED = true;
@@ -754,4 +754,4 @@ HWTEST_F(LoadingProgressSetBuilderTestNg, LoadingProgressSetBuilderTest017, Test
     loadingProgressPattern->SetBuilderFunc(node);
     loadingProgressPattern->BuildContentModifierNode();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

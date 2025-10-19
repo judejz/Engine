@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS {
+namespace Keels {
 
 namespace Rosen {
 namespace Drawing {
@@ -38,6 +38,6 @@ public:
 };
 
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_IMAGE_ACE_DRAWING_COLOR_FILTER_H

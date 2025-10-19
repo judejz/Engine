@@ -15,7 +15,7 @@
 
 #include "filter_test.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void FilterTest::TestDrawFilter(Canvas& canvas, uint32_t width, uint32_t height)
@@ -57,4 +57,4 @@ std::vector<FilterTest::TestFunc> FilterTest::FilterTestCase()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

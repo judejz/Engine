@@ -19,7 +19,7 @@
 #include "pipeline/rs_render_thread.h"
 #include "ui/rs_ui_director.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 std::unique_ptr<RSIRenderClient> RSIRenderClient::CreateRenderThreadClient()
@@ -49,4 +49,4 @@ void RSRenderThreadClient::ExecuteSynchronousTask(const std::shared_ptr<RSSyncTa
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

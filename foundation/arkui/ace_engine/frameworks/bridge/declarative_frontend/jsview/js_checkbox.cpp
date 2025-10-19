@@ -33,7 +33,7 @@
 #include "core/components_ng/pattern/checkbox/checkbox_model_ng.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr float CHECK_BOX_MARK_SIZE_INVALID_VALUE = -1.0f;
 }
@@ -58,9 +58,9 @@ CheckBoxModel* CheckBoxModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSCheckbox::Create(const JSCallbackInfo& info)
 {
     auto checkboxName = std::optional<std::string>("");
@@ -447,4 +447,4 @@ NG::PaddingProperty JSCheckbox::GetPadding(const std::optional<CalcDimension>& t
     }
     return padding;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

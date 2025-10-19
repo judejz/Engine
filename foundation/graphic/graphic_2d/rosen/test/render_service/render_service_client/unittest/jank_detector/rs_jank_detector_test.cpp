@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSJankDetectorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -103,4 +103,4 @@ HWTEST_F(RSJankDetectorTest, SetRefreshPeriodTest, TestSize.Level1)
     rsJankDetector.SetRefreshPeriod(refreshPeriod);
     ASSERT_EQ(rsJankDetector.GetRefreshPeriod(), refreshPeriod);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

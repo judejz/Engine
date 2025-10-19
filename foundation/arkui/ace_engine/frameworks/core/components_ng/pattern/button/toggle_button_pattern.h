@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/button/toggle_button_paint_property.h"
 #include "core/components_ng/pattern/toggle/toggle_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ToggleButtonPattern : public ButtonPattern {
     DECLARE_ACE_TYPE(ToggleButtonPattern, ButtonPattern);
 
@@ -118,6 +118,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(ToggleButtonPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_BUTTON_TOGGLE_BUTTON_PATTERN_H

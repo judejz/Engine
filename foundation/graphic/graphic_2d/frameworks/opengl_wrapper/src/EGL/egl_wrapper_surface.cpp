@@ -18,13 +18,13 @@
 #include "window.h"
 #include "wrapper_log.h"
 
-namespace OHOS {
+namespace Keels {
 EglWrapperSurface::EglWrapperSurface(EglWrapperDisplay* disp, EGLSurface surf, NativeWindowType window)
     : EglWrapperObject(disp), surf_(surf), window_(window)
 {
     WLOGD("");
     if (window_) {
-        OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(window_);
+        Keels::RefBase* ref = reinterpret_cast<Keels::RefBase*>(window_);
         ref->IncStrongRef(ref);
     }
 }
@@ -33,7 +33,7 @@ EglWrapperSurface::~EglWrapperSurface()
 {
     WLOGD("");
     if (window_ != nullptr) {
-        OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(window_);
+        Keels::RefBase* ref = reinterpret_cast<Keels::RefBase*>(window_);
         ref->DecStrongRef(ref);
     }
     surf_ = nullptr;
@@ -53,4 +53,4 @@ void EglWrapperSurface::Disconnect(OHNativeWindow* window)
     }
 }
 
-} // namespace OHOS
+} // namespace Keels

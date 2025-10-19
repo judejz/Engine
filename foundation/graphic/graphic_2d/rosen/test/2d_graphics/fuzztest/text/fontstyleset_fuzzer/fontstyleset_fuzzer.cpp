@@ -23,7 +23,7 @@
 #include "text/font_style_set.h"
 #include "text/font_mgr.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t MAX_SIZE = 5000;
@@ -99,13 +99,13 @@ bool FontStyleSetFuzzTest002(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::FontStyleSetFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::FontStyleSetFuzzTest002(data, size);
+    Keels::Rosen::Drawing::FontStyleSetFuzzTest001(data, size);
+    Keels::Rosen::Drawing::FontStyleSetFuzzTest002(data, size);
     return 0;
 }

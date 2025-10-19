@@ -22,8 +22,8 @@
 #include "core/animation/curve_animation.h"
 #include "bridge/cj_frontend/frontend/cj_frontend_abstract.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
 
 constexpr int32_t ANIMATOR_OK = 0;
 constexpr int32_t INIT_ERROR = 100001;

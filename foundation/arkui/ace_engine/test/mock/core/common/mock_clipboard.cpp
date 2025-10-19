@@ -17,7 +17,7 @@
 
 #include "core/common/clipboard/clipboard_proxy.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 std::optional<std::string> saveData;
 } // namespace
@@ -90,4 +90,4 @@ RefPtr<PasteDataMix> MockClipBoard::CreatePasteDataMix()
 {
     return AceType::MakeRefPtr<PasteDataMix>();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

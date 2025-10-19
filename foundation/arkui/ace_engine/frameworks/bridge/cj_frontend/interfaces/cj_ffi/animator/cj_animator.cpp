@@ -19,13 +19,13 @@
 #include "bridge/common/utils/utils.h"
 #include "cj_lambda.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
 
 const char INTERPOLATING_SPRING[] = "interpolatingSpring";
 constexpr size_t INTERPOLATING_SPRING_PARAMS_SIZE = 4;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 AnimationDirection StringToAnimationDirection(const std::string& direction)
 {
@@ -177,4 +177,4 @@ void AnimatorResultImpl::Destroy()
         }
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

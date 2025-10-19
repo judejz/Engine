@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TexgineFontMetricsTest : public testing::Test {};
@@ -43,4 +43,4 @@ HWTEST_F(TexgineFontMetricsTest, SetFontMetrics, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

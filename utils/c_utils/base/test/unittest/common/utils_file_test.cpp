@@ -26,7 +26,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 class UtilsFileTest : public testing::Test {
 public:
@@ -787,4 +787,4 @@ HWTEST_F(UtilsFileTest, testCountStrInFile005, TestSize.Level0)
     RemoveTestFile(filename);
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

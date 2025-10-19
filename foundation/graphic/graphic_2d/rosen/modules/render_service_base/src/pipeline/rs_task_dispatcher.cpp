@@ -16,7 +16,7 @@
 #include "pipeline/rs_task_dispatcher.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSTaskDispatcher& RSTaskDispatcher::GetInstance()
 {
@@ -50,4 +50,4 @@ bool RSTaskDispatcher::HasRegisteredTask(pid_t tid) const
     return false;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -17,7 +17,7 @@
 #include "base/log/log.h"
 #include "base/log/log_wrapper.h"
 #include "core/common/ai/data_detector_loader.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 #ifdef __aarch64__
 constexpr char AI_ADAPTER_SO_PATH[] = "system/lib64/libai_text_analyzer_innerapi.z.so";
@@ -74,4 +74,4 @@ void DataDetectorLoader::Close()
     mCreateDataDetectorInstance_ = nullptr;
     mDestoryDataDetectorInstance_ = nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

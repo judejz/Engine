@@ -23,7 +23,7 @@
 constexpr uint32_t DRAGGED_TEXT_OPACITY = 0x66;
 constexpr uint32_t DRAGGED_TEXT_TRANSPARENCY = 0x40;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // inherited by TextPattern and TextFieldPattern
 // Text Drag polymorphism
@@ -83,5 +83,5 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(TextDragBase);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_DRAG_TEXT_DRAG_BASE_H

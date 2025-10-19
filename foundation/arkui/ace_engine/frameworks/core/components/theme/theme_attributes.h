@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // theme attributes
 extern const char THEME_ATTR_BG_COLOR[];
@@ -248,5 +248,5 @@ extern const char LINEAR_SPLIT_CHILD_MIN_SIZE[];
 
 // stepper attributes
 extern const char STEPPER_FOCUS_COLOR[];
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_THEME_ATTRIBUTES_H

@@ -68,7 +68,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/core/common/container.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t INVLID_VALUE = -1;
 
@@ -2198,22 +2198,22 @@ CJUIFullNodeAPI fullCJUIApi {
 };
 } // namespace
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 extern "C" {
 
 ACE_FORCE_EXPORT CJUIFullNodeAPI* GetCJUIFullNodeAPI()
 {
-    return &OHOS::Ace::NG::fullCJUIApi;
+    return &Keels::Ace::NG::fullCJUIApi;
 }
 
 ACE_FORCE_EXPORT ArkUIAnyAPI* GetArkUIAnyFullNodeAPI(int version)
 {
     switch (version) {
         case ARKUI_NODE_API_VERSION:
-            return reinterpret_cast<ArkUIAnyAPI*>(&OHOS::Ace::NG::impl_full);
+            return reinterpret_cast<ArkUIAnyAPI*>(&Keels::Ace::NG::impl_full);
         default: {
-            TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+            TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                 "Requested version %{public}d is not supported, we're version %{public}d", version,
                 ARKUI_NODE_API_VERSION);
             return nullptr;
@@ -2223,17 +2223,17 @@ ACE_FORCE_EXPORT ArkUIAnyAPI* GetArkUIAnyFullNodeAPI(int version)
 
 const ArkUIFullNodeAPI* GetArkUIFullNodeAPI()
 {
-    return &OHOS::Ace::NG::impl_full;
+    return &Keels::Ace::NG::impl_full;
 }
 
 void SendArkUIAsyncEvent(ArkUINodeEvent* event)
 {
-    OHOS::Ace::NG::NodeEvent::SendArkUIAsyncEvent(event);
+    Keels::Ace::NG::NodeEvent::SendArkUIAsyncEvent(event);
 }
 
 void SendArkUIAsyncCustomEvent(ArkUICustomNodeEvent* event)
 {
-    OHOS::Ace::NG::CustomNodeEvent::SendArkUIAsyncEvent(event);
+    Keels::Ace::NG::CustomNodeEvent::SendArkUIAsyncEvent(event);
 }
 
 ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, ArkUI_Int32 version)
@@ -2242,9 +2242,9 @@ ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, ArkUI_
         case ArkUIAPIVariantKind::BASIC: {
             switch (version) {
                 case ARKUI_BASIC_API_VERSION:
-                    return reinterpret_cast<const ArkUIAnyAPI*>(OHOS::Ace::NG::GetBasicAPI());
+                    return reinterpret_cast<const ArkUIAnyAPI*>(Keels::Ace::NG::GetBasicAPI());
                 default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                         "Requested basic version %{public}d is not supported, we're version %{public}d\n", version,
                         ARKUI_BASIC_API_VERSION);
 
@@ -2255,9 +2255,9 @@ ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, ArkUI_
         case ArkUIAPIVariantKind::FULL: {
             switch (version) {
                 case ARKUI_FULL_API_VERSION:
-                    return reinterpret_cast<const ArkUIAnyAPI*>(&OHOS::Ace::NG::impl_full);
+                    return reinterpret_cast<const ArkUIAnyAPI*>(&Keels::Ace::NG::impl_full);
                 default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                         "Requested full version %{public}d is not supported, we're version %{public}d\n", version,
                         ARKUI_FULL_API_VERSION);
 
@@ -2268,9 +2268,9 @@ ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, ArkUI_
         case ArkUIAPIVariantKind::GRAPHICS: {
             switch (version) {
                 case ARKUI_NODE_GRAPHICS_API_VERSION:
-                    return reinterpret_cast<const ArkUIAnyAPI*>(OHOS::Ace::NG::GetGraphicsAPI());
+                    return reinterpret_cast<const ArkUIAnyAPI*>(Keels::Ace::NG::GetGraphicsAPI());
                 default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                         "Requested graphics version %{public}d is not supported, we're version %{public}d\n", version,
                         ARKUI_NODE_GRAPHICS_API_VERSION);
 
@@ -2281,9 +2281,9 @@ ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, ArkUI_
         case ArkUIAPIVariantKind::EXTENDED: {
             switch (version) {
                 case ARKUI_EXTENDED_API_VERSION:
-                    return reinterpret_cast<const ArkUIAnyAPI*>(&OHOS::Ace::NG::impl_extended);
+                    return reinterpret_cast<const ArkUIAnyAPI*>(&Keels::Ace::NG::impl_extended);
                 default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                         "Requested extended version %{public}d is not supported, we're version %{public}d\n", version,
                         ARKUI_EXTENDED_API_VERSION);
 
@@ -2292,7 +2292,7 @@ ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, ArkUI_
             }
         }
         default: {
-            TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE, "API kind %{public}d is not supported\n",
+            TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE, "API kind %{public}d is not supported\n",
                 static_cast<int>(kind));
 
             return nullptr;

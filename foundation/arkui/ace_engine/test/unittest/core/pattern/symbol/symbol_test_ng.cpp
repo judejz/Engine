@@ -46,14 +46,14 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 const std::uint32_t CREATE_VALUE = 983041;
 const Dimension FONT_SIZE_VALUE = Dimension(20.1, DimensionUnit::PX);
 std::uint32_t RENDER_STRATEGY = 1;
 std::uint32_t EFFECT_STRATEGY = 1;
 SymbolEffectOptions SYMBOL_EFFECT_OPTIONS =
-    SymbolEffectOptions(OHOS::Ace::SymbolEffectType::BOUNCE, OHOS::Ace::ScopeType::WHOLE, OHOS::Ace::CommonSubType::UP);
+    SymbolEffectOptions(Keels::Ace::SymbolEffectType::BOUNCE, Keels::Ace::ScopeType::WHOLE, Keels::Ace::CommonSubType::UP);
 std::vector<Color> SYMBOL_COLOR_LIST = { Color::FromRGB(255, 100, 100), Color::FromRGB(255, 255, 100) };
 
 struct TestProperty {
@@ -362,8 +362,8 @@ HWTEST_F(SymbolTestNg, SymbolPropertyTest006, TestSize.Level1)
     ASSERT_NE(symbolStyle, nullptr);
     auto textStyle = CreateTextStyleUsingTheme(symbolStyle, nullptr, nullptr);
     auto symbolOptions = textStyle.GetSymbolEffectOptions().value_or(SymbolEffectOptions());
-    EXPECT_EQ(symbolOptions.GetEffectType(), OHOS::Ace::SymbolEffectType::BOUNCE);
-    EXPECT_EQ(symbolOptions.GetScopeType(), OHOS::Ace::ScopeType::WHOLE);
-    EXPECT_EQ(symbolOptions.GetCommonSubType(), OHOS::Ace::CommonSubType::UP);
+    EXPECT_EQ(symbolOptions.GetEffectType(), Keels::Ace::SymbolEffectType::BOUNCE);
+    EXPECT_EQ(symbolOptions.GetScopeType(), Keels::Ace::ScopeType::WHOLE);
+    EXPECT_EQ(symbolOptions.GetCommonSubType(), Keels::Ace::CommonSubType::UP);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -17,11 +17,11 @@
 
 #include "adapter/ios/capability/storage/storage_impl.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 RefPtr<Storage> StorageProxyImpl::GetStorage() const
 {
     return AceType::MakeRefPtr<StorageImpl>();
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

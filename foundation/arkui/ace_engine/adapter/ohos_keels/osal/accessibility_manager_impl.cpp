@@ -25,7 +25,7 @@
 #include "core/accessibility/accessibility_utils.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 constexpr int32_t INVALID_PARENT_ID = -2100000;
 
@@ -339,7 +339,7 @@ void AccessibilityManagerImpl::DumpTree(int32_t depth, int64_t nodeID, bool isDu
 }
 
 static void GetChildFromNode(const RefPtr<NG::UINode>& uiNode, std::vector<int32_t>& children, int32_t pageId,
-    OHOS::Ace::Platform::ComponentInfo& parentComponent)
+    Keels::Ace::Platform::ComponentInfo& parentComponent)
 {
     if (AceType::InstanceOf<NG::FrameNode>(uiNode)) {
         if (uiNode->GetTag() == "stage") {
@@ -362,9 +362,9 @@ static void GetChildFromNode(const RefPtr<NG::UINode>& uiNode, std::vector<int32
     }
 }
 
-static OHOS::Ace::Platform::ComponentInfo SetComponentInfo(const RefPtr<NG::FrameNode>& node)
+static Keels::Ace::Platform::ComponentInfo SetComponentInfo(const RefPtr<NG::FrameNode>& node)
 {
-    OHOS::Ace::Platform::ComponentInfo componentInfo;
+    Keels::Ace::Platform::ComponentInfo componentInfo;
     NG::RectF rect = node->GetTransformRectRelativeToWindow();
     componentInfo.compid = node->GetInspectorId().value_or("");
     componentInfo.text = node->GetAccessibilityProperty<NG::AccessibilityProperty>()->GetText();
@@ -386,7 +386,7 @@ static OHOS::Ace::Platform::ComponentInfo SetComponentInfo(const RefPtr<NG::Fram
     return componentInfo;
 }
 
-void GetComponents(OHOS::Ace::Platform::ComponentInfo& parentComponent, const RefPtr<NG::FrameNode>& parent,
+void GetComponents(Keels::Ace::Platform::ComponentInfo& parentComponent, const RefPtr<NG::FrameNode>& parent,
     NodeId nodeID, int32_t pageId)
 {
     auto node = GetInspectorById(parent, nodeID);
@@ -407,7 +407,7 @@ void GetComponents(OHOS::Ace::Platform::ComponentInfo& parentComponent, const Re
     }
 }
 
-bool AccessibilityManagerImpl::GetAllComponents(NodeId nodeID, OHOS::Ace::Platform::ComponentInfo& rootComponent)
+bool AccessibilityManagerImpl::GetAllComponents(NodeId nodeID, Keels::Ace::Platform::ComponentInfo& rootComponent)
 {
     auto pipeline = context_.Upgrade();
     CHECK_NULL_RETURN(pipeline, false);
@@ -548,4 +548,4 @@ RefPtr<NG::PipelineContext> AccessibilityManagerImpl::FindPipelineByElementId(
     return nullptr;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

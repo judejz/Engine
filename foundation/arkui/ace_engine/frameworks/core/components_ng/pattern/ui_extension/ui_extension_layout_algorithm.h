@@ -19,7 +19,7 @@
 #include "core/components_ng/layout/box_layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT UIExtensionLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(UIExtensionLayoutAlgorithm, BoxLayoutAlgorithm);
 
@@ -36,5 +36,5 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(UIExtensionLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_UI_EXTENSION_LAYOUT_ALGORITHM_H

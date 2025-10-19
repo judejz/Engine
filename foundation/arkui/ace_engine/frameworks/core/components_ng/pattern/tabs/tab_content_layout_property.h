@@ -22,7 +22,7 @@
 #include "core/components_ng/layout/layout_property.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT TabContentLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(TabContentLayoutProperty, LayoutProperty);
@@ -74,5 +74,5 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Text, std::string, PROPERTY_UPDATE_LAYOUT);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TABS_TAB_CONTENT_LAYOUT_PROPERTY_H

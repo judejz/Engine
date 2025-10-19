@@ -20,7 +20,7 @@
 #include "core/components/rating/rating_theme.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void RatingModelImpl::Create(double rating, bool indicator)
 {
@@ -117,4 +117,4 @@ void RatingModelImpl::SetOnChange(ChangeEvent&& onChange)
     ratingComponent->SetOnChange(onChange);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

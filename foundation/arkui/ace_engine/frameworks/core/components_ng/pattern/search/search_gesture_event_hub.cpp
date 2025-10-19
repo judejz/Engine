@@ -15,7 +15,7 @@
 
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/search/search_gesture_event_hub.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<NGGestureRecognizer> SearchGestureEventHub::PackInnerRecognizer(const Offset& offset,
     std::list<RefPtr<NGGestureRecognizer>>& innerRecognizers, int32_t touchId,
@@ -42,4 +42,4 @@ RefPtr<NGGestureRecognizer> SearchGestureEventHub::PackInnerRecognizer(const Off
     innerParallelRecognizer_->SetTargetComponent(targetComponent);
     return innerParallelRecognizer_;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

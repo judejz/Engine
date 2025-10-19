@@ -18,7 +18,7 @@
 
 #include <hitrace_meter.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 void Trace::Start(const std::string& proc)
@@ -39,5 +39,5 @@ void Trace::Count(const std::string& key, int val)
 void Trace::Disable() {}
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

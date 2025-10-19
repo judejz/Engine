@@ -23,7 +23,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components_v2/pattern_lock/pattern_lock_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void PatternLockPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
 {
     CHECK_NULL_VOID(patternlockModifier_);
@@ -91,4 +91,4 @@ void PatternLockPaintMethod::GetThemeProp()
     scaleWaveCircleRadiusEnd_ = patternLockTheme->GetLightRingCircleRadiusEndScale();
     hoverRadiusScale_ = patternLockTheme->GetHoverRadiusScale();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

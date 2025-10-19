@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct RendererDumpInfo {
     int64_t createUiContenTime = 0;
     int64_t limitedWorkerInitTime = 0;
@@ -81,5 +81,5 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(DynamicComponentRenderer);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_DYNAMIC_COMPONENT_RENDERER_H

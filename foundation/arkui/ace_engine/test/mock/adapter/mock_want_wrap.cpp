@@ -16,11 +16,11 @@
 #include "base/utils/macros.h"
 #include "base/want/want_wrap.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 ACE_WEAK_SYM RefPtr<WantWrap> WantWrap::CreateWantWrap(const std::string& bundleName, const std::string& abilityName)
 {
     return nullptr;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

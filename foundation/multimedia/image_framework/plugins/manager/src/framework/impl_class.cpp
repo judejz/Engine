@@ -29,7 +29,7 @@
 #undef LOG_TAG
 #define LOG_TAG "ImplClass"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 using nlohmann::json;
 using std::map;
@@ -366,4 +366,4 @@ PluginClassBase* ImplClass::DoCreateObject(shared_ptr<Plugin>& plugin) __attribu
     return pluginBaseObj;
 }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

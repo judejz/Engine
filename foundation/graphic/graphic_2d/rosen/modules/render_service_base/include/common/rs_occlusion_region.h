@@ -24,7 +24,7 @@
 #include "common/rs_macros.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Occlusion {
 
@@ -392,5 +392,5 @@ private:
 std::ostream& operator<<(std::ostream& os, const Region& r);
 } // namespace Occlusion
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_BASE_CORE_COMMON_RS_OCCLUSION_REGION_H

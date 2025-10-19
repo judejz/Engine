@@ -19,7 +19,7 @@
 #include "core/components/custom_dialog/custom_dialog_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMDialog : public DOMNode {
     DECLARE_ACE_TYPE(DOMDialog, DOMNode);
@@ -59,6 +59,6 @@ private:
     bool dragable_ = false;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_DIALOG_H

@@ -21,7 +21,7 @@
 
 #include "window_manager_type.h"
 
-namespace OHOS {
+namespace Keels {
 class VirtualDisplayOption : public RefBase {
 public:
     static sptr<VirtualDisplayOption> Get();
@@ -41,6 +41,6 @@ public:
     virtual bool IsSettingWidth() const = 0;
     virtual bool IsSettingHeight() const = 0;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WMCLIENT_VIRTUAL_DISPLAY_OPTION_H

@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint32_t SECONDS_TO_MILLISECONDS = 1000;
 constexpr int32_t SINGLE_CLICK_TIME = 1;
@@ -80,4 +80,4 @@ bool MultipleClickRecognizer::IsTripleClick() const
 {
     return GetClickTimes() == TRIPLE_CLICK_TIME;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

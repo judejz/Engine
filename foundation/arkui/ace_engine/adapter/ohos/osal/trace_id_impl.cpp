@@ -17,28 +17,28 @@
 
 #include "hitrace/trace.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class TraceIdImpl : public TraceId {
 public:
-    TraceIdImpl() : traceId_(std::make_unique<OHOS::HiviewDFX::HiTraceId>(OHOS::HiviewDFX::HiTraceChain::GetId())) {}
+    TraceIdImpl() : traceId_(std::make_unique<Keels::HiviewDFX::HiTraceId>(Keels::HiviewDFX::HiTraceChain::GetId())) {}
 
     ~TraceIdImpl() = default;
 
     void SetTraceId() override
     {
         if (traceId_ && traceId_->IsValid()) {
-            OHOS::HiviewDFX::HiTraceChain::SetId(*(traceId_.get()));
+            Keels::HiviewDFX::HiTraceChain::SetId(*(traceId_.get()));
         }
     }
 
     void ClearTraceId() override
     {
-        OHOS::HiviewDFX::HiTraceChain::ClearId();
+        Keels::HiviewDFX::HiTraceChain::ClearId();
     }
 
 private:
-    std::unique_ptr<OHOS::HiviewDFX::HiTraceId> traceId_;
+    std::unique_ptr<Keels::HiviewDFX::HiTraceId> traceId_;
 };
 
 TraceId* TraceId::CreateTraceId()
@@ -46,4 +46,4 @@ TraceId* TraceId::CreateTraceId()
     return new TraceIdImpl();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

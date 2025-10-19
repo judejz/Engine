@@ -22,7 +22,7 @@
 #include "pipeline/rs_render_node.h"
 #include "property/rs_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum RSNodeCommandType : uint16_t {
@@ -249,6 +249,6 @@ ADD_COMMAND(RSUnregisterGeometryTransitionNodePair,
     ARG(RS_NODE, UNREGISTER_GEOMETRY_TRANSITION, RSNodeCommandHelper::UnregisterGeometryTransitionPair, NodeId, NodeId))
 ADD_COMMAND(RSRemoveAllModifiers, ARG(RS_NODE, REMOVE_ALL_MODIFIERS, RSNodeCommandHelper::RemoveAllModifiers, NodeId))
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_NODE_COMMAND_H

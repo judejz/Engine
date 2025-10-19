@@ -15,7 +15,7 @@
 
 #include "texgine_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 TexgineMemoryStream::TexgineMemoryStream() : memoryStream_(std::make_unique<RSMemoryStream>()) {}
@@ -33,4 +33,4 @@ std::unique_ptr<TexgineMemoryStream> TexgineMemoryStream::MakeCopy(const void* d
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

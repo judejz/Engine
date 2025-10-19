@@ -46,7 +46,7 @@
 #include "utils/rect.h"
 #include "src/image/SkImage_Base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 bool g_forceBgAntiAlias = true;
@@ -1918,4 +1918,4 @@ bool RSPropertiesPainter::IsDangerousBlendMode(int blendMode, int blendApplyType
     return tmp & offscreenDangerousBit;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

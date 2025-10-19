@@ -28,7 +28,7 @@
 #undef LOG_TAG
 #define LOG_TAG "imageCreator"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 std::map<uint8_t*, ImageCreator*> ImageCreator::bufferCreatorMap_;
 std::mutex ImageCreator::creatorMutex_;
@@ -220,7 +220,7 @@ static bool AllocHeapBuffer(uint64_t bufferSize, uint8_t** buffer)
 }
 
 int32_t ImageCreator::SaveSenderBufferAsImage(
-    OHOS::sptr<OHOS::SurfaceBuffer> buffer, InitializationOptions initializationOpts)
+    Keels::sptr<Keels::SurfaceBuffer> buffer, InitializationOptions initializationOpts)
 {
     int32_t errorcode = 0;
     if (buffer != nullptr) {
@@ -241,10 +241,10 @@ int32_t ImageCreator::SaveSenderBufferAsImage(
     return errorcode;
 }
 
-OHOS::sptr<OHOS::SurfaceBuffer> ImageCreator::DequeueImage()
+Keels::sptr<Keels::SurfaceBuffer> ImageCreator::DequeueImage()
 {
     int32_t flushFence = 0;
-    OHOS::sptr<OHOS::SurfaceBuffer> buffer;
+    Keels::sptr<Keels::SurfaceBuffer> buffer;
     sptr<Surface> creatorSurface = iraContext_->GetCreatorBufferProducer();
     BufferRequestConfig config;
     config.width = iraContext_->GetWidth();
@@ -267,7 +267,7 @@ OHOS::sptr<OHOS::SurfaceBuffer> ImageCreator::DequeueImage()
     return iraContext_->currentCreatorBuffer_;
 }
 
-void ImageCreator::QueueImage(OHOS::sptr<OHOS::SurfaceBuffer>& buffer)
+void ImageCreator::QueueImage(Keels::sptr<Keels::SurfaceBuffer>& buffer)
 {
     IMAGE_LOGI("start Queue Image");
     int32_t flushFence = -1;
@@ -326,4 +326,4 @@ void ImageCreator::QueueNativeImage(std::shared_ptr<NativeImage> image)
     QueueImage(buffer);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

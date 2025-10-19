@@ -21,7 +21,7 @@
 #include "heif_parser.h"
 #include "metadata_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class HeifExifMetadataAccessor : public AbstractExifMetadataAccessor {
 public:
@@ -41,6 +41,6 @@ private:
     uint32_t WriteMetadata(DataBuf& dataBuf);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_HEIF_EXIF_METADATA_ACCESSOR_H

@@ -16,7 +16,7 @@
 #include "image_source_preview.h"
 
 #include "frameworks/base/image/image_source.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<ImageSource> ImageSource::Create(int32_t /* fd */)
 {
     return nullptr;
@@ -78,4 +78,4 @@ std::string ImageSourcePreview::GetEncodedFormat()
 {
     return "";
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

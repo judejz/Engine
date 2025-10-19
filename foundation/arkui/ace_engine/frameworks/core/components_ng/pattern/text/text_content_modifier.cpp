@@ -26,7 +26,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/core/components_ng/render/adapter/pixelmap_image.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float RACE_MOVE_PERCENT_MIN = 0.0f;
 constexpr float RACE_MOVE_PERCENT_MAX = 100.0f;
@@ -906,4 +906,4 @@ void TextContentModifier::SetMarqueeState(MarqueeState state)
     TAG_LOGI(AceLogTag::ACE_TEXT, "SetMarqueeState: id %{public}d, from state %{public}d to state %{public}d",
         host->GetId(), prevState, state);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

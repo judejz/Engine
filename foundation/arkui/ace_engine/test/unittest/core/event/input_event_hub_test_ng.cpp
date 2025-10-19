@@ -28,7 +28,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint32_t INPUT_EVENTS_SIZE = 1;
 constexpr uint32_t INPUT_EVENTS_SIZE_2 = 2;
@@ -611,4 +611,4 @@ HWTEST_F(InputEventHubTestNg, InputEventHubGetHoverEffectStr001, TestSize.Level1
     inputEventHub->hoverEffectType_ = HoverEffectType::OPACITY;
     EXPECT_EQ(inputEventHub->GetHoverEffectStr(), "HoverEffect.Auto");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

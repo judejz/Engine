@@ -25,7 +25,7 @@
 
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 const uint8_t MAX_STRING_LENGTH = 255;
 
 void StringTestFunc(FuzzedDataProvider* dataProvider)
@@ -55,12 +55,12 @@ void StringTestFunc(FuzzedDataProvider* dataProvider)
     GetFirstSubStrBetween(newStr, left, right, emptySubStr);
     FUZZ_LOGI("StringTestFunc end");
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     FuzzedDataProvider dataProvider(data, size);
-    OHOS::StringTestFunc(&dataProvider);
+    Keels::StringTestFunc(&dataProvider);
     return 0;
 }

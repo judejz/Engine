@@ -28,10 +28,10 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::DragAdapter {
+namespace Keels::Ace::DragAdapter {
 namespace {
 static void DragActionConvert(
-    ArkUIDragAction* dragAction, std::shared_ptr<OHOS::Ace::NG::ArkUIInteralDragAction> internalDragAction)
+    ArkUIDragAction* dragAction, std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction> internalDragAction)
 {
     CHECK_NULL_VOID(dragAction);
     CHECK_NULL_VOID(internalDragAction);
@@ -67,7 +67,7 @@ static void DragActionConvert(
 ArkUI_Int32 StartDrag(ArkUIDragAction* dragAction)
 {
     CHECK_NULL_RETURN(dragAction, -1);
-    auto internalDragAction = std::make_shared<OHOS::Ace::NG::ArkUIInteralDragAction>();
+    auto internalDragAction = std::make_shared<Keels::Ace::NG::ArkUIInteralDragAction>();
 
     CHECK_NULL_RETURN(internalDragAction, -1);
     auto callbacks = [listener = dragAction->listener, userData = dragAction->userData,
@@ -92,7 +92,7 @@ ArkUI_Int32 StartDrag(ArkUIDragAction* dragAction)
     };
     internalDragAction->callback = callbacks;
     DragActionConvert(dragAction, internalDragAction);
-    OHOS::Ace::NG::DragDropFuncWrapper::StartDragAction(internalDragAction);
+    Keels::Ace::NG::DragDropFuncWrapper::StartDragAction(internalDragAction);
     return 0;
 }
 
@@ -159,4 +159,4 @@ const ArkUIDragAdapterAPI* GetDragAdapterAPI()
         SetDragEventStrictReportingEnabledWithNode, SetDragEventStrictReportingEnabledWithContext };
     return &impl;
 }
-} // namespace OHOS::Ace::DragAdapter
+} // namespace Keels::Ace::DragAdapter

@@ -29,7 +29,7 @@
 #include "core/components_ng/render/render_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class NodePaintMethod;
 
 // PaintWrapper are used to flush dirty render task.
@@ -117,6 +117,6 @@ private:
     RefPtr<ExtensionHandler> extensionHandler_;
     TaskThread taskThread_ = MAIN_TASK;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_PAINT_WRAPPER_H

@@ -34,7 +34,7 @@
 #include "include/core/SkSurface.h"
 #include "include/effects/SkImageFilters.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum class DrawError { ERR_OK = 0, ERR_CPU_CANVAS, ERR_GPU_CANVAS, ERR_IMAGE_NULL, ERR_READ_PIXEL };
@@ -73,5 +73,5 @@ private:
     sk_sp<SkSurface> cpuSurface_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // IMAGE_CHAIN_H

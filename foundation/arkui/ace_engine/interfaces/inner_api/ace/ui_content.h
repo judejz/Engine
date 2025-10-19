@@ -32,7 +32,7 @@
 #include "serializeable_object.h"
 #include "viewport_config.h"
 #include "constants.h"
-namespace OHOS {
+namespace Keels {
 
 namespace AbilityRuntime {
 class Context;
@@ -83,14 +83,14 @@ class RefBase;
 class Parcelable;
 class IRemoteObject;
 
-} // namespace OHOS
+} // namespace Keels
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT UIContent {
 public:
-    static std::unique_ptr<UIContent> Create(OHOS::AbilityRuntime::Context* context, bool isFormRender);
-    static std::unique_ptr<UIContent> Create(OHOS::AbilityRuntime::Context* context);
-    static std::unique_ptr<UIContent> Create(OHOS::AppExecFwk::Ability* ability);
+    static std::unique_ptr<UIContent> Create(Keels::AbilityRuntime::Context* context, bool isFormRender);
+    static std::unique_ptr<UIContent> Create(Keels::AbilityRuntime::Context* context);
+    static std::unique_ptr<UIContent> Create(Keels::AppExecFwk::Ability* ability);
     static void ShowDumpHelp(std::vector<std::string>& info);
     static UIContent* GetUIContent(int32_t instanceId);
     static std::string GetCurrentUIStackInfo();
@@ -98,42 +98,42 @@ public:
     virtual ~UIContent() = default;
 
     // UI content life-cycles
-    virtual UIContentErrorCode Initialize(OHOS::Rosen::Window* window, const std::string& url) = 0;
+    virtual UIContentErrorCode Initialize(Keels::Rosen::Window* window, const std::string& url) = 0;
     virtual UIContentErrorCode Initialize(
-        OHOS::Rosen::Window* window, const std::shared_ptr<std::vector<uint8_t>>& content) = 0;
-    virtual UIContentErrorCode InitializeByName(OHOS::Rosen::Window* window, const std::string& name) = 0;
+        Keels::Rosen::Window* window, const std::shared_ptr<std::vector<uint8_t>>& content) = 0;
+    virtual UIContentErrorCode InitializeByName(Keels::Rosen::Window* window, const std::string& name) = 0;
     virtual void InitializeDynamic(const std::string& hapPath, const std::string& abcPath,
         const std::string& entryPoint, const std::vector<std::string>& registerComponents) {};
 
     // UIExtensionAbility initialize for focusWindow ID
-    virtual void Initialize(OHOS::Rosen::Window* window, const std::string& url, uint32_t focusWindowID) = 0;
+    virtual void Initialize(Keels::Rosen::Window* window, const std::string& url, uint32_t focusWindowID) = 0;
     virtual void Foreground() = 0;
     virtual void Background() = 0;
     virtual void Focus() = 0;
     virtual void UnFocus() = 0;
     virtual void Destroy() = 0;
-    virtual void OnNewWant(const OHOS::AAFwk::Want& want) = 0;
+    virtual void OnNewWant(const Keels::AAFwk::Want& want) = 0;
 
     // distribute
-    virtual UIContentErrorCode Restore(OHOS::Rosen::Window* window, const std::string& contentInfo) = 0;
+    virtual UIContentErrorCode Restore(Keels::Rosen::Window* window, const std::string& contentInfo) = 0;
     virtual std::string GetContentInfo() const = 0;
     virtual void DestroyUIDirector() = 0;
 
     // UI content event process
     virtual bool ProcessBackPressed() = 0;
-    virtual bool ProcessPointerEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent) = 0;
-    virtual bool ProcessKeyEvent(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme = false) = 0;
-    virtual bool ProcessAxisEvent(const std::shared_ptr<OHOS::MMI::AxisEvent>& axisEvent) = 0;
+    virtual bool ProcessPointerEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent) = 0;
+    virtual bool ProcessKeyEvent(const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent, bool isPreIme = false) = 0;
+    virtual bool ProcessAxisEvent(const std::shared_ptr<Keels::MMI::AxisEvent>& axisEvent) = 0;
     virtual bool ProcessVsyncEvent(uint64_t timeStampNanos) = 0;
     virtual void SetIsFocusActive(bool isFocusActive) = 0;
-    virtual void UpdateConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config) = 0;
-    virtual void UpdateViewportConfig(const ViewportConfig& config, OHOS::Rosen::WindowSizeChangeReason reason,
-        const std::shared_ptr<OHOS::Rosen::RSTransaction>& rsTransaction = nullptr,
-        const std::map<OHOS::Rosen::AvoidAreaType, OHOS::Rosen::AvoidArea>& avoidAreas = {}) {};
-    virtual void UpdateWindowMode(OHOS::Rosen::WindowMode mode, bool hasDeco = true) = 0;
+    virtual void UpdateConfiguration(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config) = 0;
+    virtual void UpdateViewportConfig(const ViewportConfig& config, Keels::Rosen::WindowSizeChangeReason reason,
+        const std::shared_ptr<Keels::Rosen::RSTransaction>& rsTransaction = nullptr,
+        const std::map<Keels::Rosen::AvoidAreaType, Keels::Rosen::AvoidArea>& avoidAreas = {}) {};
+    virtual void UpdateWindowMode(Keels::Rosen::WindowMode mode, bool hasDeco = true) = 0;
     virtual void HideWindowTitleButton(bool hideSplit, bool hideMaximize, bool hideMinimize) = 0;
     virtual void SetIgnoreViewSafeArea(bool ignoreViewSafeArea) = 0;
-    virtual void UpdateMaximizeMode(OHOS::Rosen::MaximizeMode mode) {};
+    virtual void UpdateMaximizeMode(Keels::Rosen::MaximizeMode mode) {};
     virtual void ProcessFormVisibleChange(bool isVisible) {};
     virtual void NotifyRotationAnimationEnd() {};
 
@@ -167,12 +167,12 @@ public:
     virtual void SetAppWindowIcon(const std::shared_ptr<Media::PixelMap>& pixelMap) = 0;
 
     // ArkTS Form
-    virtual void PreInitializeForm(OHOS::Rosen::Window* window, const std::string& url) = 0;
+    virtual void PreInitializeForm(Keels::Rosen::Window* window, const std::string& url) = 0;
     virtual void RunFormPage() = 0;
     virtual std::shared_ptr<Rosen::RSSurfaceNode> GetFormRootNode() = 0;
 
     virtual void UpdateFormData(const std::string& data) = 0;
-    virtual void UpdateFormSharedImage(const std::map<std::string, sptr<OHOS::AppExecFwk::FormAshmem>>& imageDataMap) {}
+    virtual void UpdateFormSharedImage(const std::map<std::string, sptr<Keels::AppExecFwk::FormAshmem>>& imageDataMap) {}
 
     virtual void SetFormWidth(const float width) = 0;
     virtual void SetFormHeight(const float height) = 0;
@@ -350,10 +350,10 @@ public:
     virtual void SetLatestFrameLayoutFinishCallback(std::function<void()>&& callback) {};
 
     // Current paintSize of window
-    virtual void GetAppPaintSize(OHOS::Rosen::Rect& paintrect) {};
+    virtual void GetAppPaintSize(Keels::Rosen::Rect& paintrect) {};
 
     // Get paintSize of window by calculating
-    virtual void GetWindowPaintSize(OHOS::Rosen::Rect& paintrect) {};
+    virtual void GetWindowPaintSize(Keels::Rosen::Rect& paintrect) {};
 
     /**
      * @description: Create a custom popup with UIExtensionComponent.
@@ -387,12 +387,12 @@ public:
     }
 
     virtual bool ProcessPointerEventWithCallback(
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback)
+        const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback)
     {
         return true;
     };
 
-    virtual void UpdateTransform(const OHOS::Rosen::Transform& transform) {};
+    virtual void UpdateTransform(const Keels::Rosen::Transform& transform) {};
 
     virtual void UpdateDecorVisible(bool visible, bool hasDeco = true) {};
 
@@ -418,6 +418,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_UI_CONTENT_H

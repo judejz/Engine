@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/select/select_model.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t DEFAULT_GROUP_DIVIDER_VALUES_COUNT = 3;
 const char DELIMITER = '|';
 const char* ERR_CODE = "-1";
@@ -96,8 +96,8 @@ void SetArrowPosition(ArkUINodeHandle node, ArkUI_Int32 arrowPosition)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    if (static_cast<OHOS::Ace::ArrowPosition>(arrowPosition) != OHOS::Ace::ArrowPosition::START &&
-        static_cast<OHOS::Ace::ArrowPosition>(arrowPosition) != OHOS::Ace::ArrowPosition::END) {
+    if (static_cast<Keels::Ace::ArrowPosition>(arrowPosition) != Keels::Ace::ArrowPosition::START &&
+        static_cast<Keels::Ace::ArrowPosition>(arrowPosition) != Keels::Ace::ArrowPosition::END) {
         arrowPosition = 0;
     }
     SelectModelNG::SetArrowPosition(frameNode, static_cast<ArrowPosition>(arrowPosition));
@@ -111,8 +111,8 @@ void SetMenuAlign(ArkUINodeHandle node, ArkUI_Int32 alignType, const ArkUI_Float
     MenuAlign menuAlignObj;
     menuAlignObj.alignType = static_cast<MenuAlignType>(alignType);
     if (values != nullptr && units != nullptr && size == SIZE_OF_TWO) {
-        Dimension dx = Dimension(values[0], static_cast<OHOS::Ace::DimensionUnit>(units[0]));
-        Dimension dy = Dimension(values[1], static_cast<OHOS::Ace::DimensionUnit>(units[1]));
+        Dimension dx = Dimension(values[0], static_cast<Keels::Ace::DimensionUnit>(units[0]));
+        Dimension dy = Dimension(values[1], static_cast<Keels::Ace::DimensionUnit>(units[1]));
 
         menuAlignObj.offset = DimensionOffset(dx, dy);
     }
@@ -406,7 +406,7 @@ void SetSelectWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit,
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     if (unitEnum == DimensionUnit::CALC) {
         ViewAbstract::SetWidth(frameNode, CalcLength(CalcLength(std::string(calcValue))));
     } else {
@@ -425,7 +425,7 @@ void SetSelectHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     if (unitEnum == DimensionUnit::CALC) {
         ViewAbstract::SetHeight(frameNode, CalcLength(CalcLength(std::string(calcValue))));
     } else {
@@ -501,7 +501,7 @@ void SetMenuBgBlurStyle(ArkUINodeHandle node, ArkUI_Int32 style)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     BlurStyleOption styleOption;
-    styleOption.blurStyle = static_cast<OHOS::Ace::BlurStyle>(style);
+    styleOption.blurStyle = static_cast<Keels::Ace::BlurStyle>(style);
     SelectModelNG::SetMenuBackgroundBlurStyle(frameNode, styleOption);
 }
 
@@ -549,9 +549,9 @@ void SetSelectDivider(
 
     NG::SelectDivider divider;
     divider.color = Color(color);
-    divider.strokeWidth = Dimension(values[0], static_cast<OHOS::Ace::DimensionUnit>(units[0]));
-    divider.startMargin = Dimension(values[1], static_cast<OHOS::Ace::DimensionUnit>(units[1]));
-    divider.endMargin = Dimension(values[2], static_cast<OHOS::Ace::DimensionUnit>(units[2]));
+    divider.strokeWidth = Dimension(values[0], static_cast<Keels::Ace::DimensionUnit>(units[0]));
+    divider.startMargin = Dimension(values[1], static_cast<Keels::Ace::DimensionUnit>(units[1]));
+    divider.endMargin = Dimension(values[2], static_cast<Keels::Ace::DimensionUnit>(units[2]));
 
     SelectModelNG::SetDivider(frameNode, divider);
 }
@@ -653,4 +653,4 @@ void SetOnSelectSelect(ArkUINodeHandle node, void* extraParam)
     SelectModelNG::SetOnSelect(frameNode, std::move(onEvent));
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

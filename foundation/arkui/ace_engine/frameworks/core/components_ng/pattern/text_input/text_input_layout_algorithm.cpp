@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::optional<SizeF> TextInputLayoutAlgorithm::MeasureContent(
     const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
 {
@@ -303,4 +303,4 @@ LayoutConstraintF TextInputLayoutAlgorithm::BuildLayoutConstraintWithoutResponse
     }
     return newLayoutConstraint;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -15,7 +15,7 @@
 
 #include "base/log/trace_id.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockTraceIdImpl : public TraceId {
 public:
     MockTraceIdImpl() {}
@@ -31,4 +31,4 @@ TraceId* TraceId::CreateTraceId()
 {
     return new MockTraceIdImpl();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -18,14 +18,14 @@
 
 #include "core/components_ng/pattern/linear_split/linear_split_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class LinearSplitModelImpl : public OHOS::Ace::LinearSplitModel {
+class LinearSplitModelImpl : public Keels::Ace::LinearSplitModel {
 public:
     void Create(NG::SplitType splitType) override;
     void SetResizable(NG::SplitType splitType, bool resizable) override;
     void SetDivider(NG::SplitType splitType, const NG::ItemDivider& divider) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_LINEAR_SPLIT_MODEL_IMPL_H

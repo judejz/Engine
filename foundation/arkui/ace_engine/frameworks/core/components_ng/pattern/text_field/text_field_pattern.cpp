@@ -103,7 +103,7 @@
 #include "core/components_ng/pattern/window_scene/helper/window_scene_helper.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 const BorderRadiusProperty ZERO_BORDER_RADIUS_PROPERTY(0.0_vp);
@@ -1828,9 +1828,9 @@ std::function<void(Offset)> TextFieldPattern::GetThumbnailCallback()
     return callback;
 }
 
-std::function<DragDropInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> TextFieldPattern::OnDragStart()
+std::function<DragDropInfo(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> TextFieldPattern::OnDragStart()
 {
-    auto onDragStart = [weakPtr = WeakClaim(this)](const RefPtr<OHOS::Ace::DragEvent>& event,
+    auto onDragStart = [weakPtr = WeakClaim(this)](const RefPtr<Keels::Ace::DragEvent>& event,
                            const std::string& extraParams) -> NG::DragDropInfo {
         NG::DragDropInfo itemInfo;
         auto pattern = weakPtr.Upgrade();
@@ -1882,9 +1882,9 @@ std::function<DragDropInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::strin
     return onDragStart;
 }
 
-std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> TextFieldPattern::OnDragDrop()
+std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> TextFieldPattern::OnDragDrop()
 {
-    return [weakPtr = WeakClaim(this)](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) {
+    return [weakPtr = WeakClaim(this)](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) {
         auto pattern = weakPtr.Upgrade();
         CHECK_NULL_VOID(pattern);
         auto host = pattern->GetHost();
@@ -1999,7 +1999,7 @@ void TextFieldPattern::InitDragDropCallBack()
     auto eventHub = host->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     auto onDragEnter = [weakPtr = WeakClaim(this)](
-                           const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) {
+                           const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) {
         auto pattern = weakPtr.Upgrade();
         CHECK_NULL_VOID(pattern);
         auto host = pattern->GetHost();
@@ -2030,7 +2030,7 @@ void TextFieldPattern::InitDragDropCallBack()
     eventHub->SetOnDragEnter(std::move(onDragEnter));
 
     auto onDragMove = [weakPtr = WeakClaim(this)](
-                          const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) {
+                          const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) {
         auto pattern = weakPtr.Upgrade();
         CHECK_NULL_VOID(pattern);
         auto pipeline = PipelineBase::GetCurrentContext();
@@ -2063,7 +2063,7 @@ void TextFieldPattern::InitDragDropCallBack()
     eventHub->SetOnDragMove(std::move(onDragMove));
 
     auto onDragLeave = [weakPtr = WeakClaim(this)](
-                           const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) {
+                           const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) {
         auto pattern = weakPtr.Upgrade();
         CHECK_NULL_VOID(pattern);
         auto host = pattern->GetHost();
@@ -2081,7 +2081,7 @@ void TextFieldPattern::InitDragDropCallBack()
     };
     eventHub->SetOnDragLeave(std::move(onDragLeave));
 
-    auto onDragEnd = [weakPtr = WeakClaim(this)](const RefPtr<OHOS::Ace::DragEvent>& event) {
+    auto onDragEnd = [weakPtr = WeakClaim(this)](const RefPtr<Keels::Ace::DragEvent>& event) {
         auto pattern = weakPtr.Upgrade();
         CHECK_NULL_VOID(pattern);
         pattern->ScheduleDisappearDelayTask();
@@ -3376,18 +3376,18 @@ void TextFieldPattern::HandleMouseEvent(MouseInfo& info)
             selectOverlay_->SetSelectionHoldCallback();
         }
     }
-    if (info.GetAction() == OHOS::Ace::MouseAction::RELEASE) {
+    if (info.GetAction() == Keels::Ace::MouseAction::RELEASE) {
         selectOverlay_->SetUsingMouse(false);
     }
 }
 
 void TextFieldPattern::HandleRightMouseEvent(MouseInfo& info)
 {
-    if (info.GetAction() == OHOS::Ace::MouseAction::PRESS) {
+    if (info.GetAction() == Keels::Ace::MouseAction::PRESS) {
         HandleRightMousePressEvent(info);
         return;
     }
-    if (info.GetAction() == OHOS::Ace::MouseAction::RELEASE) {
+    if (info.GetAction() == Keels::Ace::MouseAction::RELEASE) {
         HandleRightMouseReleaseEvent(info);
     }
 }
@@ -3421,15 +3421,15 @@ void TextFieldPattern::HandleRightMouseReleaseEvent(MouseInfo& info)
 void TextFieldPattern::HandleLeftMouseEvent(MouseInfo& info)
 {
     switch (info.GetAction()) {
-        case OHOS::Ace::MouseAction::PRESS: {
+        case Keels::Ace::MouseAction::PRESS: {
             HandleLeftMousePressEvent(info);
             break;
         }
-        case OHOS::Ace::MouseAction::MOVE: {
+        case Keels::Ace::MouseAction::MOVE: {
             HandleLeftMouseMoveEvent(info); // 注意鼠标拖拽的滚动效果
             break;
         }
-        case OHOS::Ace::MouseAction::RELEASE: {
+        case Keels::Ace::MouseAction::RELEASE: {
             HandleLeftMouseReleaseEvent(info);
             break;
         }
@@ -7806,8 +7806,8 @@ bool TextFieldPattern::IsResponseRegionExpandingNeededForStylus(const TouchEvent
 
 RectF TextFieldPattern::ExpandDefaultResponseRegion(RectF& rect)
 {
-    return rect + NG::SizeF(0, OHOS::Ace::HOT_AREA_ADJUST_SIZE.ConvertToPx() * OHOS::Ace::HOT_AREA_EXPAND_TIME) +
-           NG::OffsetF(0, -OHOS::Ace::HOT_AREA_ADJUST_SIZE.ConvertToPx());
+    return rect + NG::SizeF(0, Keels::Ace::HOT_AREA_ADJUST_SIZE.ConvertToPx() * Keels::Ace::HOT_AREA_EXPAND_TIME) +
+           NG::OffsetF(0, -Keels::Ace::HOT_AREA_ADJUST_SIZE.ConvertToPx());
 }
 
 bool TextFieldPattern::IsContentRectNonPositive()
@@ -8033,4 +8033,4 @@ std::optional<TouchLocationInfo> TextFieldPattern::GetAcceptedTouchLocationInfo(
     }
     return std::nullopt;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

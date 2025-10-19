@@ -15,7 +15,7 @@
 
 #include "frameworks/bridge/common/dom/dom_proxy.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void DOMProxy::Mount(int32_t slot)
 {
@@ -70,4 +70,4 @@ void DOMProxy::SetIsIgnored(bool ignore)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

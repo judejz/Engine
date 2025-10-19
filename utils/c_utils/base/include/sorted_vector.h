@@ -22,7 +22,7 @@
 #include <sys/types.h>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 
 /**
  * @brief Provides a sorted vector, in which all items are sorted automatically.
@@ -411,5 +411,5 @@ size_t SortedVector<TYPE, AllowDuplicate>::Merge(const SortedVector<TYPE, AllowD
     return vec_.size();
 }
 
-} // namespace OHOS
+} // namespace Keels
 #endif

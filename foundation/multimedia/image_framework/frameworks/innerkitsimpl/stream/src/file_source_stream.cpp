@@ -35,7 +35,7 @@
 #undef LOG_TAG
 #define LOG_TAG "FileSourceStream"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 using namespace ImagePlugin;
@@ -390,4 +390,4 @@ int FileSourceStream::GetMMapFd()
     return mmapFd_;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

@@ -15,7 +15,7 @@
 
 #include "base/network/download_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockDownloadManager final : public DownloadManager {
 public:
     MockDownloadManager() = default;
@@ -52,4 +52,4 @@ DownloadManager* DownloadManager::GetInstance()
     static MockDownloadManager manager;
     return &manager;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

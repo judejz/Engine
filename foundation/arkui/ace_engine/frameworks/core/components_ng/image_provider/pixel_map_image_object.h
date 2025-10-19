@@ -20,7 +20,7 @@
 #include "core/components_ng/image_provider/image_object.h"
 #include "core/components_ng/image_provider/image_state_manager.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class PixelMapImageObject : public ImageObject {
     DECLARE_ACE_TYPE(PixelMapImageObject, ImageObject);
@@ -47,6 +47,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(PixelMapImageObject);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_PIXEL_MAP_IMAGE_OBJECT_H

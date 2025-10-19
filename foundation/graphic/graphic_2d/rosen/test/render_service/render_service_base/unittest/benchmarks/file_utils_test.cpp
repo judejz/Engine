@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class FileUtilsTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -74,5 +74,5 @@ HWTEST_F(FileUtilsTest, CreateFileTest001, TestSize.Level1)
     bool res = Benchmarks::CreateFile(testFile1);
     EXPECT_FALSE(res);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // ENABLE_RECORDING_DCL

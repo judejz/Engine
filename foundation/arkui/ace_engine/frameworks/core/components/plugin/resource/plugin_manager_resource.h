@@ -22,7 +22,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr int64_t INVALID_ID = -1;
 constexpr int64_t CREATING_ID = -2;
 
@@ -81,5 +81,5 @@ protected:
     std::string type_;
     WeakPtr<PipelineBase> context_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_RESOURCE_PLUGIN_MANAGER_RESOURCE_H

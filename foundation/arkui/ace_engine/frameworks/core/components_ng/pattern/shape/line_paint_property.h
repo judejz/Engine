@@ -22,7 +22,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using ShapePoint = std::pair<Dimension, Dimension>;
 
@@ -86,5 +86,5 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(LinePaintProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_LINE_PAINT_PROPERTY_H

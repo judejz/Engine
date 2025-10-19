@@ -20,7 +20,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/core/components_ng/pattern/blank/blank_paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {} // namespace
 
 void BlankPaintMethod::PaintRect(RSCanvas& canvas, PaintWrapper* paintWrapper)
@@ -43,4 +43,4 @@ void BlankPaintMethod::PaintRect(RSCanvas& canvas, PaintWrapper* paintWrapper)
     canvas.DetachBrush();
     canvas.Restore();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

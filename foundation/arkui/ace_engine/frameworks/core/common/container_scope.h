@@ -26,7 +26,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class InstanceIdGenReason : uint32_t {
     SCOPE = 0,
@@ -73,6 +73,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ContainerScope);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_CONTAINER_SCOPE_H

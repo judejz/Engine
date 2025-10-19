@@ -18,7 +18,7 @@
 
 #include "hilog_cmd.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 struct LogContent {
     uint8_t level;
@@ -44,5 +44,5 @@ struct LogFormat {
 
 void LogPrintWithFormat(const LogContent& content, const LogFormat& format, std::ostream& out = std::cout);
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif /* LOG_PRINT_H */

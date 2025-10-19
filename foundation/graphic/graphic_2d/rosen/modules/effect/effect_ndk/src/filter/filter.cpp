@@ -18,9 +18,9 @@
 #include "sk_image_chain.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
-Filter::Filter(std::shared_ptr<OHOS::Media::PixelMap> pixelMap) : srcPixelMap_(pixelMap) {}
+Filter::Filter(std::shared_ptr<Keels::Media::PixelMap> pixelMap) : srcPixelMap_(pixelMap) {}
 
 void Filter::Render(bool forceCPU)
 {
@@ -38,7 +38,7 @@ void Filter::AddNextFilter(sk_sp<SkImageFilter> filter)
     skFilters_.emplace_back(filter);
 }
 
-std::shared_ptr<OHOS::Media::PixelMap> Filter::GetPixelMap()
+std::shared_ptr<Keels::Media::PixelMap> Filter::GetPixelMap()
 {
     Render(false);
     return dstPixelMap_;
@@ -94,4 +94,4 @@ bool Filter::SetColorMatrix(const PixelColorMatrix& matrix)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

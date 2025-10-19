@@ -19,7 +19,7 @@
 #include "core/common/ime/text_input_client.h"
 #include "core/common/ime/text_input_connection.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class TextInputConnectionImpl : public TextInputConnection {
 public:
@@ -36,6 +36,6 @@ private:
     bool Attached(int32_t instanceId);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_EDITING_TEXT_INPUT_CONNECTION_IMPL_H

@@ -23,7 +23,7 @@
 #include "texgine_path.h"
 #include "texgine_path_effect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TexginePath1DPathEffect {
@@ -45,6 +45,6 @@ public:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_TEXGINE_DRAWING_TEXGINE_PATH_1D_PATH_EFFECT_H

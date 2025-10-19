@@ -21,7 +21,7 @@
 #include <functional>
 #include <mutex>
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 // Interface of IO waiter
 class IoWaiter {
@@ -81,6 +81,6 @@ public:
     virtual void SetFileDescriptorEventCallback(const FileDescriptorEventCallback& callback) = 0;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_IO_WAITER_H

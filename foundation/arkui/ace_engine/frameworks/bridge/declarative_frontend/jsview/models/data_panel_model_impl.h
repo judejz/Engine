@@ -18,17 +18,17 @@
 
 #include "core/components_ng/pattern/data_panel/data_panel_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class DataPanelModelImpl : public OHOS::Ace::DataPanelModel {
+class DataPanelModelImpl : public Keels::Ace::DataPanelModel {
 public:
     void Create(const std::vector<double>& values, double max, int32_t dataPanelType) override;
     void SetEffect(bool isCloseEffect) override;
     void SetValueColors(const std::vector<NG::Gradient>& valueColors) override {}
     void SetTrackBackground(const Color& trackBackgroundColor) override {}
     void SetStrokeWidth(const Dimension& strokeWidth) override {}
-    void SetShadowOption(const OHOS::Ace::NG::DataPanelShadow& shadowOption) override {}
+    void SetShadowOption(const Keels::Ace::NG::DataPanelShadow& shadowOption) override {}
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_DATA_PANEL_MODEL_IMPL_H

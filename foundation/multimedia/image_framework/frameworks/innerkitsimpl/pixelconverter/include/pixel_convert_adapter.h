@@ -29,7 +29,7 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 struct YuvImageInfo;
@@ -45,6 +45,6 @@ public:
     static const std::map<PixelFormat, AVPixelFormat> FFMPEG_PIXEL_FORMAT_MAP;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_PIXELCONVERTER_INCLUDE_PIXEL_CONVERT_ADAPTER_H

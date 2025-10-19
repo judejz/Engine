@@ -21,7 +21,7 @@
 #include <vector>
 #include <graphic_common.h>
 
-namespace OHOS {
+namespace Keels {
 #define SURFACE_MAX_USER_DATA_COUNT 1000
 #define SURFACE_MAX_QUEUE_SIZE 64
 #define SURFACE_DEFAULT_QUEUE_SIZE 3
@@ -503,6 +503,6 @@ using GraphicExtDataHandle = struct {
     /**< the reserved data */
     int32_t reserve[0];
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_SURFACE_SURFACE_TYPE_H

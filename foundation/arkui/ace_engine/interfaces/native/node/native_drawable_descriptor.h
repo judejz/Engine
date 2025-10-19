@@ -18,14 +18,14 @@
 
 typedef struct ArkUI_DrawableDescriptor ArkUI_DrawableDescriptor;
 
-namespace OHOS::Ace::Napi {
+namespace Keels::Ace::Napi {
 
 class DrawableDescriptor;
 
-} // namespace OHOS::Ace::Napi
+} // namespace Keels::Ace::Napi
 
 extern "C" {
-ArkUI_DrawableDescriptor* OH_ArkUI_CreateFromNapiDrawable(OHOS::Ace::Napi::DrawableDescriptor* napiDrawable);
+ArkUI_DrawableDescriptor* OH_ArkUI_CreateFromNapiDrawable(Keels::Ace::Napi::DrawableDescriptor* napiDrawable);
 }
 
 #endif

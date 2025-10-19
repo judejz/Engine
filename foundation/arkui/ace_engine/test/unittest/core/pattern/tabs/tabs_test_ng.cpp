@@ -17,7 +17,7 @@
 #include "core/components/dialog/dialog_theme.h"
 #include "core/common/agingadapation/aging_adapation_dialog_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {}
 
 void TabsTestNg::SetUpTestSuite()
@@ -775,4 +775,4 @@ HWTEST_F(TabsTestNg, CustomAnimationTest002, TestSize.Level1)
     CreateTabsDone(model);
     EXPECT_FALSE(swiperPattern_->IsDisableSwipe());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

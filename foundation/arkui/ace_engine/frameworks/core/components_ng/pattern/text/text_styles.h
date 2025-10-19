@@ -24,7 +24,7 @@
 #include "core/components_ng/render/paragraph.h"
 #include "core/components_v2/inspector/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct CustomSpanMeasureInfo {
     float fontSize = 0.0f;
@@ -82,9 +82,9 @@ struct ImageSpanAttribute {
     std::optional<ImageSpanSize> size;
     std::optional<VerticalAlign> verticalAlign;
     std::optional<ImageFit> objectFit;
-    std::optional<OHOS::Ace::NG::MarginProperty> marginProp;
-    std::optional<OHOS::Ace::NG::BorderRadiusProperty> borderRadius;
-    std::optional<OHOS::Ace::NG::PaddingProperty> paddingProp;
+    std::optional<Keels::Ace::NG::MarginProperty> marginProp;
+    std::optional<Keels::Ace::NG::BorderRadiusProperty> borderRadius;
+    std::optional<Keels::Ace::NG::PaddingProperty> paddingProp;
 
     bool operator==(const ImageSpanAttribute& attribute) const
     {
@@ -145,8 +145,8 @@ struct ImageSpanOptions : SpanOptionBase {
         return jsonValue->ToString();
     }
 };
-} // namespace OHOS::Ace
-namespace OHOS::Ace::NG {
+} // namespace Keels::Ace
+namespace Keels::Ace::NG {
 constexpr Dimension TEXT_DEFAULT_FONT_SIZE = 16.0_fp;
 using FONT_FEATURES_LIST = std::list<std::pair<std::string, int32_t>>;
 struct FontStyle {
@@ -242,6 +242,6 @@ std::string GetSymbolRenderingStrategyInJson(const std::optional<uint32_t>& valu
 std::string GetSymbolEffectStrategyInJson(const std::optional<uint32_t>& value);
 std::string GetLineBreakStrategyInJson(const std::optional<Ace::LineBreakStrategy>& value);
 std::string GetSymbolEffectOptionsInJson(const std::optional<SymbolEffectOptions>& value);
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_TEXT_STYLES_H

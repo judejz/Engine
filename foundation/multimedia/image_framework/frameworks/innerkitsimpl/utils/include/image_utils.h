@@ -22,12 +22,12 @@
 #include "image_type.h"
 #include "iosfwd"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class PluginServer;
 }
-} // namespace OHOS
-namespace OHOS {
+} // namespace Keels
+namespace Keels {
 namespace Media {
 const std::string IMAGE_ENCODE_FORMAT = "encodeFormat";
 constexpr uint32_t MALLOC_MAX_LENTH = 0x40000000;
@@ -79,5 +79,5 @@ private:
     static std::string GetPixelMapName(PixelMap* pixelMap);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_IMAGE_UTILS_H

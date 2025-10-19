@@ -22,7 +22,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void GridContainerModelNG::Create(const RefPtr<GridContainerInfo>& containerInfo)
 {
@@ -35,4 +35,4 @@ void GridContainerModelNG::Create(const RefPtr<GridContainerInfo>& containerInfo
     ACE_UPDATE_LAYOUT_PROPERTY(GridContainerLayoutProperty, ContainerInfo, *containerInfo);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

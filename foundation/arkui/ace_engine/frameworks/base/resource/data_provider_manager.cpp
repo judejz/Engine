@@ -22,7 +22,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<DataProviderRes> DataProviderManager::GetDataProviderResFromUri(const std::string& uriStr)
 {
@@ -116,4 +116,4 @@ std::string DataProviderManagerStandard::GetMovingPhotoImageUri(const std::strin
     CHECK_NULL_RETURN(helper_, "");
     return helper_->GetMovingPhotoImageUri(uri);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

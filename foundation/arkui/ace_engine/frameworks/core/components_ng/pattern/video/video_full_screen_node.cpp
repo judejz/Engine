@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/pattern/video/video_full_screen_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void VideoFullScreenNode::InitVideoFullScreenNode(const RefPtr<VideoNode>& video)
 {
     if (video->HasMediaColumnNode()) {
@@ -53,4 +53,4 @@ RefPtr<VideoFullScreenNode> VideoFullScreenNode::CreateFullScreenNode(
     fullScreenNode->InitializePatternAndContext();
     return fullScreenNode;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -18,7 +18,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/pattern/shape/path_paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void DrawingPainter::DrawPath(
     RSCanvas& canvas, const std::string& commands, const ShapePaintProperty& shapePaintProperty)
 {
@@ -155,4 +155,4 @@ SizeF DrawingPainter::GetPathSize(const std::string& commands)
     auto rect = path.GetBounds();
     return SizeF(rect.GetRight(), rect.GetBottom());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

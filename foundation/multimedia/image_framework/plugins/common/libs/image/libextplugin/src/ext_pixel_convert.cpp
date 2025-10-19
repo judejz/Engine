@@ -21,7 +21,7 @@ constexpr uint32_t NUM_3 = 3;
 constexpr uint32_t NUM_4 = 4;
 } // namespace
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 
@@ -94,4 +94,4 @@ uint32_t ExtPixelConvert::RGBToRGBx(const ExtPixels& src, ExtPixels& dst)
     return SUCCESS;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

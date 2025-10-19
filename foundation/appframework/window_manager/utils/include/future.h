@@ -19,7 +19,7 @@
 #include <condition_variable>
 #include "window_hilog.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 template<class T>
 class Future {
 public:
@@ -92,5 +92,5 @@ private:
     bool flag_ { false };
     T result_;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // OHOS_WM_INCLUDE_FUTURE_H

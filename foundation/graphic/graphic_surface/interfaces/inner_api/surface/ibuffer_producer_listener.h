@@ -19,7 +19,7 @@
 #include "iremote_broker.h"
 #include "surface_buffer.h"
 
-namespace OHOS {
+namespace Keels {
 class IProducerListener : public IRemoteBroker {
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"surf.IProducerListener");
@@ -32,6 +32,6 @@ public:
         ON_BUFFER_RELEASED_WITH_FENCE = 1,
     };
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_SURFACE_IBUFFER_PRODUCER_LISTENER_H

@@ -26,7 +26,7 @@
 #include "socket.h"
 #include "seq_packet_socket_server.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 int SeqPacketSocketServer::StartAcceptingConnection(AcceptingHandler onAccepted,
                                                     milliseconds ms, TimtoutHandler timeOutFunc)
@@ -79,4 +79,4 @@ int SeqPacketSocketServer::AcceptingLoop(AcceptingHandler func, milliseconds ms,
     return acceptError;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

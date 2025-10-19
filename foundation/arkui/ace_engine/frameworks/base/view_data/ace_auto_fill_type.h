@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class AceAutoFillType {
     ACE_UNSPECIFIED = 0,
     ACE_PASSWORD,
@@ -48,5 +48,5 @@ enum class AceAutoFillType {
     ACE_DETAIL_INFO_WITHOUT_STREET,
     ACE_FORMAT_ADDRESS,
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_ACE_AUTO_FILL_TYPE_H

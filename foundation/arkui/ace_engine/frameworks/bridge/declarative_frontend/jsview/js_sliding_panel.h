@@ -22,7 +22,7 @@
 #include "core/components/panel/render_sliding_panel.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 struct BorderRadius {
     CalcDimension radiusTopLeft;
     CalcDimension radiusTopRight;
@@ -56,5 +56,5 @@ public:
     static void JsPanelBorderRadius(const JSCallbackInfo& info);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SLIDING_PANEL_H

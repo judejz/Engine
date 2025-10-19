@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /**
  * @tc.name: Use001
@@ -68,4 +68,4 @@ HWTEST_F(MeshUnittest, Delete001, TestSize.Level1)
     mesh->Delete();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

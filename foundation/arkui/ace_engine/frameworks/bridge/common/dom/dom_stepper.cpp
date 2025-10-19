@@ -23,7 +23,7 @@
 #include "frameworks/bridge/common/dom/dom_stepper_item.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr int32_t DEFAULT_NODE_INDEX = -1;
@@ -194,4 +194,4 @@ void DOMStepper::PrepareSpecializedComponent()
     stepperComponent_->SetTextDirection(IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -23,11 +23,11 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "cj_lambda.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 #ifdef NAVIGATION_SUPPORTED
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void ParseBarItems(const std::vector<NavigationItem>& items, std::vector<NG::BarItem>& barItems)
 {
@@ -43,7 +43,7 @@ void ParseBarItems(const std::vector<NavigationItem>& items, std::vector<NG::Bar
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif
 
 extern "C" {

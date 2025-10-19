@@ -24,7 +24,7 @@
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/offset.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class DimensionOffset {
 public:
@@ -95,6 +95,6 @@ private:
     std::optional<Dimension> deltaZ_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_DIMENSION_OFFSET_H

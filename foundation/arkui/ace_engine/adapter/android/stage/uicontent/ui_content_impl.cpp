@@ -47,7 +47,7 @@
 #include "core/event/touch_event.h"
 #include "core/image/image_file_cache.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 const std::string START_PARAMS_KEY = "__startParams";
 const std::string SUBWINDOW_PREFIX = "ARK_APP_SUBWINDOW_";
@@ -91,15 +91,15 @@ private:
     ContentStartAbilityCallback onStartAbility_;
 };
 
-class OccupiedAreaChangeListener : public OHOS::Rosen::IOccupiedAreaChangeListener {
+class OccupiedAreaChangeListener : public Keels::Rosen::IOccupiedAreaChangeListener {
 public:
     explicit OccupiedAreaChangeListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~OccupiedAreaChangeListener() = default;
 
-    void OnSizeChange(const OHOS::Rosen::Rect& rect, const OHOS::Rosen::OccupiedAreaType type)
+    void OnSizeChange(const Keels::Rosen::Rect& rect, const Keels::Rosen::OccupiedAreaType type)
     {
         Rect keyboardRect = Rect(rect.posX_, rect.posY_, rect.width_, rect.height_);
-        if (type == OHOS::Rosen::OccupiedAreaType::TYPE_INPUT) {
+        if (type == Keels::Rosen::OccupiedAreaType::TYPE_INPUT) {
             auto container = Platform::AceContainerSG::GetContainer(instanceId_);
             CHECK_NULL_VOID(container);
             auto taskExecutor = container->GetTaskExecutor();
@@ -119,7 +119,7 @@ private:
     int32_t instanceId_ = -1;
 };
 
-class TouchOutsideListener : public OHOS::Rosen::ITouchOutsideListener {
+class TouchOutsideListener : public Keels::Rosen::ITouchOutsideListener {
 public:
     explicit TouchOutsideListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~TouchOutsideListener() = default;
@@ -144,7 +144,7 @@ private:
     int32_t targetId_ = -1;
 };
 
-class WindowLifeCycleListener : public OHOS::Rosen::IWindowLifeCycle {
+class WindowLifeCycleListener : public Keels::Rosen::IWindowLifeCycle {
 public:
     explicit WindowLifeCycleListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~WindowLifeCycleListener() = default;
@@ -169,7 +169,7 @@ private:
     int32_t targetId_ = -1;
 };
 
-UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Platform::Context* context)
+UIContentImpl::UIContentImpl(Keels::AbilityRuntime::Platform::Context* context)
 {
     CHECK_NULL_VOID(context);
     if (CJUtils::IsCJFrontendContext(context)) {
@@ -189,12 +189,12 @@ void UIContentImpl::DestroyCallback() const
     LOGI("DestroyCallback called.");
 }
 
-void UIContentImpl::InitializeByName(OHOS::Rosen::Window* window, const std::string& name)
+void UIContentImpl::InitializeByName(Keels::Rosen::Window* window, const std::string& name)
 {
     InitializeInner(window, name, true);
 }
 
-void UIContentImpl::InitializeInner(OHOS::Rosen::Window* window, const std::string& url, bool isNamedRouter)
+void UIContentImpl::InitializeInner(Keels::Rosen::Window* window, const std::string& url, bool isNamedRouter)
 {
     if (window) {
         CommonInitialize(window, url);
@@ -206,12 +206,12 @@ void UIContentImpl::InitializeInner(OHOS::Rosen::Window* window, const std::stri
     LOGI("InitializeInner RunPage UIContentImpl done.");
 }
 
-void UIContentImpl::Initialize(OHOS::Rosen::Window* window, const std::string& url)
+void UIContentImpl::Initialize(Keels::Rosen::Window* window, const std::string& url)
 {
     InitializeInner(window, url, false);
 }
 
-void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::string& url)
+void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::string& url)
 {
     ACE_FUNCTION_TRACE();
     window_ = window;
@@ -230,8 +230,8 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
     CHECK_NULL_VOID(context);
 
     auto abilityContext =
-        OHOS::AbilityRuntime::Platform::Context::ConvertTo<OHOS::AbilityRuntime::Platform::AbilityContext>(context);
-    std::shared_ptr<OHOS::AppExecFwk::AbilityInfo> info;
+        Keels::AbilityRuntime::Platform::Context::ConvertTo<Keels::AbilityRuntime::Platform::AbilityContext>(context);
+    std::shared_ptr<Keels::AppExecFwk::AbilityInfo> info;
     CHECK_NULL_VOID(abilityContext);
     info = abilityContext->GetAbilityInfo();
     if (info) {
@@ -319,7 +319,7 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
                     return;
                 }
                 auto abilityContext =
-                    OHOS::AbilityRuntime::Platform::Context::ConvertTo<OHOS::AbilityRuntime::Platform::AbilityContext>(
+                    Keels::AbilityRuntime::Platform::Context::ConvertTo<Keels::AbilityRuntime::Platform::AbilityContext>(
                         sharedContext);
                 if (abilityContext) {
                     LOGI("callback abilitycontext to terminate self.");
@@ -442,16 +442,16 @@ void UIContentImpl::InitAceInfoFromResConfig()
             LOGI("localeInfo is nullptr, set localeInfo to default");
             AceApplicationInfo::GetInstance().SetLocale("", "", "", "");
         }
-        if (resConfig->GetColorMode() == OHOS::Global::Resource::ColorMode::DARK) {
+        if (resConfig->GetColorMode() == Keels::Global::Resource::ColorMode::DARK) {
             SystemProperties::SetColorMode(ColorMode::DARK);
             LOGI("UIContent set dark mode");
         } else {
             SystemProperties::SetColorMode(ColorMode::LIGHT);
             LOGI("UIContent set light mode");
         }
-        if (resConfig->GetDirection() == OHOS::Global::Resource::Direction::DIRECTION_VERTICAL) {
+        if (resConfig->GetDirection() == Keels::Global::Resource::Direction::DIRECTION_VERTICAL) {
             SystemProperties::SetDeviceOrientation(ORIENTATION_PORTRAIT);
-        } else if (resConfig->GetDirection() == OHOS::Global::Resource::Direction::DIRECTION_HORIZONTAL) {
+        } else if (resConfig->GetDirection() == Keels::Global::Resource::Direction::DIRECTION_HORIZONTAL) {
             SystemProperties::SetDeviceOrientation(ORIENTATION_LANDSCAPE);
         }
         SystemProperties::SetDeviceAccess(
@@ -460,7 +460,7 @@ void UIContentImpl::InitAceInfoFromResConfig()
         auto config = context->GetConfiguration();
         if (!Positive(density) && config) {
             auto densityDpi =
-                config->GetItem(OHOS::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DENSITYDPI);
+                config->GetItem(Keels::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DENSITYDPI);
             if (!densityDpi.empty()) {
                 density = std::stoi(densityDpi) / DPI_BASE;
                 LOGI("UIContent configDensity %{public}f", density);
@@ -512,7 +512,7 @@ void UIContentImpl::Destroy()
     ContainerScope::RemoveAndCheck(instanceId_);
 }
 
-void UIContentImpl::OnNewWant(const OHOS::AAFwk::Want& want)
+void UIContentImpl::OnNewWant(const Keels::AAFwk::Want& want)
 {
     LOGI("UIContent OnNewWant");
     Platform::AceContainerSG::OnShow(instanceId_);
@@ -595,7 +595,7 @@ bool UIContentImpl::ProcessBasicEvent(const std::vector<TouchEvent>& touchEvents
     return aceView->DispatchBasicEvent(touchEvents);
 }
 
-bool UIContentImpl::ProcessPointerEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
+bool UIContentImpl::ProcessPointerEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
     LOGI("UIContentImpl::ProcessPointerEvent called");
     auto container = AceEngine::Get().GetContainer(instanceId_);
@@ -632,7 +632,7 @@ bool UIContentImpl::ProcessKeyEvent(int32_t keyCode, int32_t keyAction, int32_t 
         { keyCode, keyAction, repeatTime, timeStamp, timeStampStart, metaKey, sourceDevice, deviceId, msg });
 }
 
-void UIContentImpl::UpdateConfiguration(const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config)
+void UIContentImpl::UpdateConfiguration(const std::shared_ptr<Keels::AbilityRuntime::Platform::Configuration>& config)
 {
     LOGI("UIContentImpl: UpdateConfiguration called");
     CHECK_NULL_VOID(config);
@@ -644,18 +644,18 @@ void UIContentImpl::UpdateConfiguration(const std::shared_ptr<OHOS::AbilityRunti
         [weakContainer = WeakPtr<Platform::AceContainerSG>(container), config]() {
             auto container = weakContainer.Upgrade();
             CHECK_NULL_VOID(container);
-            auto colorMode = config->GetItem(OHOS::AbilityRuntime::Platform::ConfigurationInner::SYSTEM_COLORMODE);
-            auto direction = config->GetItem(OHOS::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DIRECTION);
+            auto colorMode = config->GetItem(Keels::AbilityRuntime::Platform::ConfigurationInner::SYSTEM_COLORMODE);
+            auto direction = config->GetItem(Keels::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DIRECTION);
             auto densityDpi =
-                config->GetItem(OHOS::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DENSITYDPI);
-            auto language = config->GetItem(OHOS::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_LANGUAGE);
+                config->GetItem(Keels::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DENSITYDPI);
+            auto language = config->GetItem(Keels::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_LANGUAGE);
             container->UpdateConfiguration(colorMode, direction, densityDpi, language);
         },
         TaskExecutor::TaskType::UI, "KeelsUicontentUpdateConfiguration");
     LOGI("UIContentImpl: UpdateConfiguration called End");
 }
 
-void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Rosen::WindowSizeChangeReason reason)
+void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, Keels::Rosen::WindowSizeChangeReason reason)
 {
     LOGI("UIContentImpl: UpdateViewportConfig %{public}s", config.ToString().c_str());
     ACE_SCOPED_TRACE("UpdateViewportConfig %s", config.ToString().c_str());
@@ -685,7 +685,7 @@ void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Ros
 }
 
 // Control filtering
-bool UIContentImpl::GetAllComponents(NodeId nodeID, OHOS::Ace::Platform::ComponentInfo& components)
+bool UIContentImpl::GetAllComponents(NodeId nodeID, Keels::Ace::Platform::ComponentInfo& components)
 {
     LOGI("UIContentImpl::GetAllComponents enter.");
     auto container = Platform::AceContainerSG::GetContainer(instanceId_);
@@ -694,9 +694,9 @@ bool UIContentImpl::GetAllComponents(NodeId nodeID, OHOS::Ace::Platform::Compone
         auto accessibilityManager = container->GetPipelineContext()->GetAccessibilityManager();
         if (accessibilityManager) {
             auto accessibilityNodeManager =
-                AceType::DynamicCast<OHOS::Ace::Framework::AccessibilityNodeManager>(accessibilityManager);
+                AceType::DynamicCast<Keels::Ace::Framework::AccessibilityNodeManager>(accessibilityManager);
             auto accessibilityManagerImpl =
-                AceType::DynamicCast<OHOS::Ace::Framework::AccessibilityManagerImpl>(accessibilityNodeManager);
+                AceType::DynamicCast<Keels::Ace::Framework::AccessibilityManagerImpl>(accessibilityNodeManager);
             auto ret = accessibilityManagerImpl->GetAllComponents(nodeID, components);
             LOGI("UIContentImpl::GetAllComponents ret = %d", ret);
             return ret;
@@ -758,7 +758,7 @@ void UIContentImpl::NotifySurfaceDestroyed()
     aceView->NotifySurfaceDestroyed();
 }
 
-std::unique_ptr<UIContent> UIContent::Create(OHOS::AbilityRuntime::Platform::Context* context)
+std::unique_ptr<UIContent> UIContent::Create(Keels::AbilityRuntime::Platform::Context* context)
 {
     std::unique_ptr<UIContent> content;
     content.reset(new UIContentImpl(context));
@@ -771,8 +771,8 @@ void UIContentImpl::InitializeSubWindow()
     LOGI("The window name is %{public}s", window_->GetWindowName().c_str());
 
     instanceId_ = window_->GetWindowId();
-    std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo;
-    std::weak_ptr<OHOS::AbilityRuntime::Platform::Context> runtimeContext;
+    std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo;
+    std::weak_ptr<Keels::AbilityRuntime::Platform::Context> runtimeContext;
 
     auto frontendType = CJUtils::IsCJFrontendContext(context_.lock().get()) ? FrontendType::DECLARATIVE_CJ
                                                                             : FrontendType::DECLARATIVE_JS;
@@ -791,4 +791,4 @@ void UIContentImpl::InitializeSubWindow()
     occupiedAreaChangeListener_ = new OccupiedAreaChangeListener(instanceId_);
     window_->RegisterOccupiedAreaChangeListener(occupiedAreaChangeListener_);
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

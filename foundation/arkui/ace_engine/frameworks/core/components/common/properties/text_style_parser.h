@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_ACE_ENGINE_FRAMEWORKS_CORE_COMPONENTS_COMMON_PROPERTIES_TEXT_STYLE_PARSER_H
 #define FOUNDATION_ACE_ACE_ENGINE_FRAMEWORKS_CORE_COMPONENTS_COMMON_PROPERTIES_TEXT_STYLE_PARSER_H
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 bool ParseFontVariantCaps(const std::string& fontVariant, std::list<std::pair<std::string, int32_t>>& fontFeatures);
 bool ParseFontVariantNumeric(const std::string& fontVariant, std::list<std::pair<std::string, int32_t>>& fontFeatures);
@@ -34,6 +34,6 @@ void ParseFontFeatureSetting(
 std::list<std::pair<std::string, int32_t>> ParseFontFeatureSettings(const std::string& fontFeatureSettings);
 
 std::string UnParseFontFeatureSetting(const std::list<std::pair<std::string, int32_t>>& fontFeatureSettings);
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_FRAMEWORKS_CORE_COMPONENTS_COMMON_PROPERTIES_TEXT_STYLE_PARSER_H

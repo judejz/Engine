@@ -16,7 +16,7 @@
 #ifndef HWE_SOURCE_RECORD_H
 #define HWE_SOURCE_RECORD_H
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 void RecordMallocMemCount(void);
 void RecordFreeMemCount(void);
@@ -30,5 +30,5 @@ void RecordDestoryThreadCount(void);
 void InitResourceInfo(void);
 void DestroyResourceInfo(void);
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -22,7 +22,7 @@
 #include "base/utils/string_utils.h"
 #include "core/common/ace_page.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void AceApplicationInfo::SetPackageName(const std::string& packageName)
 {
@@ -81,4 +81,4 @@ std::string AceApplicationInfo::GetUnicodeSetting() const
     return keyValuePairsJson->ToString(); // Return a string in json format
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

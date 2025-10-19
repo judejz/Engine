@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 class FrameSchedTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -72,4 +72,4 @@ HWTEST_F(FrameSchedTest, MonitorGpuEnd001, Function | MediumTest | Level2)
     Rosen::FrameSched frameSched_;
     frameSched_.MonitorGpuEnd();
 }
-} // namespace OHOS
+} // namespace Keels

@@ -48,7 +48,7 @@ Image_ErrorCode OH_ImageNative_GetComponentTypes(OH_ImageNative* image, uint32_t
         return IMAGE_BAD_PARAMETER;
     }
 
-    image->imgNative->GetComponent(int32_t(OHOS::Media::ComponentType::JPEG));
+    image->imgNative->GetComponent(int32_t(Keels::Media::ComponentType::JPEG));
 
     auto& components = image->imgNative->GetComponents();
     *typeSize = components.size();
@@ -144,7 +144,7 @@ Image_ErrorCode OH_ImageNative_GetTimestamp(OH_ImageNative* image, int64_t* time
         IMAGE_LOGE("Invalid parameter: image=0x%{public}p, timestamp=0x%{public}p", image, timestamp);
         return IMAGE_BAD_PARAMETER;
     }
-    if (OHOS::Media::SUCCESS == image->imgNative->GetTimestamp(*timestamp)) {
+    if (Keels::Media::SUCCESS == image->imgNative->GetTimestamp(*timestamp)) {
         return IMAGE_SUCCESS;
     } else {
         IMAGE_LOGE("image buffer is unusable");

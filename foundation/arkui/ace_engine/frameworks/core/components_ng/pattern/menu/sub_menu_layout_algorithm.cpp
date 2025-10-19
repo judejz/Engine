@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/menu/menu_pattern.h"
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void SubMenuLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
 {
@@ -294,4 +294,4 @@ void SubMenuLayoutAlgorithm::CheckMenuPadding(LayoutWrapper* layoutWrapper)
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

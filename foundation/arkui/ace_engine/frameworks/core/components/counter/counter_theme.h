@@ -25,7 +25,7 @@
 #include "core/components/theme/theme_constants_defines.h"
 #include "core/components_ng/property/border_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr double BUTTON_ALPHA_DISABLED = 0.4;
 } // namespace
@@ -143,6 +143,6 @@ private:
         BorderStyle::SOLID };
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_COUNTER_COUNTER_THEME_H

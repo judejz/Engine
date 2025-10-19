@@ -28,14 +28,14 @@ namespace rosen {
 class FontCollection;
 }
 #else
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class FontCollection;
 }
-} // namespace OHOS
+} // namespace Keels
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class ObjectMgr {
@@ -62,7 +62,7 @@ public:
 #ifndef USE_GRAPHIC_TEXT_GINE
     using FontCollectionType = rosen::FontCollection;
 #else
-    using FontCollectionType = ::OHOS::Rosen::FontCollection;
+    using FontCollectionType = ::Keels::Rosen::FontCollection;
 #endif
 
     void Insert(void* key, std::shared_ptr<FontCollectionType> fontCollection);
@@ -95,5 +95,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

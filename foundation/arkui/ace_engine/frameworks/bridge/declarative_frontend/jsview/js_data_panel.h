@@ -17,7 +17,7 @@
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_DATA_PANEL_H
 
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSDataPanel : public JSViewAbstract {
 public:
@@ -31,10 +31,10 @@ public:
     static void BorderRadius(const JSCallbackInfo& info);
 
 private:
-    static bool ConvertGradientColor(const JsiRef<JsiValue>& itemParam, OHOS::Ace::NG::Gradient& gradient);
-    static bool ConvertResourceColor(const JsiRef<JsiValue>& itemParam, OHOS::Ace::NG::Gradient& gradient);
-    static void ConvertThemeColor(std::vector<OHOS::Ace::NG::Gradient>& colors);
+    static bool ConvertGradientColor(const JsiRef<JsiValue>& itemParam, Keels::Ace::NG::Gradient& gradient);
+    static bool ConvertResourceColor(const JsiRef<JsiValue>& itemParam, Keels::Ace::NG::Gradient& gradient);
+    static void ConvertThemeColor(std::vector<Keels::Ace::NG::Gradient>& colors);
     static uint32_t dataPanelType_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_DATA_PANEL_H

@@ -18,7 +18,7 @@
 #include "adapter/android/capability/java/jni/clipboard/clipboard_jni.h"
 #include "frameworks/base/utils/utils.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 void ClipboardImpl::AddPixelMapRecord(const RefPtr<PasteDataMix>& pasteData, const RefPtr<PixelMap>& pixmap) {}
 void ClipboardImpl::AddImageRecord(const RefPtr<PasteDataMix>& pasteData, const std::string& uri) {}
@@ -103,4 +103,4 @@ void ClipboardImpl::RegisterCallbackGetClipboardPixmapData(CallbackGetClipboardP
 {
     callbackGetClipboardPixmapData_ = callback;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

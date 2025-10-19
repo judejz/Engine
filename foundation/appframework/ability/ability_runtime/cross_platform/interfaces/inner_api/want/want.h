@@ -24,7 +24,7 @@
 typedef unsigned char byte;
 typedef char zchar;
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 enum {
     VALUE_TYPE_BOOLEAN = 1,
@@ -460,6 +460,6 @@ private:
     std::string abilityName_;
 };
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_ABILITY_BASE_WANT_H

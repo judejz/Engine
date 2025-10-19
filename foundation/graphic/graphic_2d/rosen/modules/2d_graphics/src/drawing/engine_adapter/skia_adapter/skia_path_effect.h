@@ -20,7 +20,7 @@
 
 #include "impl_interface/path_effect_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaPathEffect : public PathEffectImpl {
@@ -55,5 +55,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

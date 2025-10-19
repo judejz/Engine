@@ -28,7 +28,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 } // namespace
@@ -126,4 +126,4 @@ HWTEST_F(GridColTestNg, GridColDefault002, TestSize.Level1)
     propValue = layoutProperty->GetPropValue(prop, V2::GridSizeType::UNDEFINED);
     EXPECT_EQ(propValue, prop.xs);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

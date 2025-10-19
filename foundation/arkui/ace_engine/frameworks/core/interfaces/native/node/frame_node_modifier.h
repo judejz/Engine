@@ -18,9 +18,9 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUIFrameNodeModifier* GetFrameNodeModifier();
 const CJUIFrameNodeModifier* GetCJUIFrameNodeModifier();
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_FRAME_NODE_MODIFIER_H

@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components/common/layout/constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class AlignDeclaration : public virtual AceType {
     DECLARE_ACE_TYPE(AlignDeclaration, AceType);
@@ -59,6 +59,6 @@ public:
 
 using AlignDeclarationPtr = AlignDeclaration*;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_LAYOUT_ALIGN_DECLARATION_H

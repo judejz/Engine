@@ -20,7 +20,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using NodeId = int32_t;
 ACE_FORCE_EXPORT extern const NodeId DOM_ROOT_NODE_ID_BASE;
@@ -229,6 +229,6 @@ ACE_EXPORT extern const char DOM_SVG_FE_K2[];
 ACE_EXPORT extern const char DOM_SVG_FE_K3[];
 ACE_EXPORT extern const char DOM_SVG_FE_K4[];
 ACE_EXPORT extern const char DOM_SVG_FE_OPERATOR_TYPE[];
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_TYPE_H

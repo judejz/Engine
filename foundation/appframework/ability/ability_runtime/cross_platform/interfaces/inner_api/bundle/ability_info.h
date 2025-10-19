@@ -20,7 +20,7 @@
 
 #include "application_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 enum AbilityInfoFlag {
     GET_ABILITY_INFO_DEFAULT = 0x00000000,
@@ -204,5 +204,5 @@ struct AbilityInfo {
     CompileMode compileMode = CompileMode::JS_BUNDLE;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_INTERFACES_INNERKITS_APPEXECFWK_BASE_INCLUDE_ABILITY_INFO_H

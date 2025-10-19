@@ -16,7 +16,7 @@
 #include "params/rs_surface_render_params.h"
 #include "rs_trace.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 RSSurfaceRenderParams::RSSurfaceRenderParams(NodeId id) : RSRenderParams(id) {}
 
 void RSSurfaceRenderParams::SetOcclusionVisible(bool visible)
@@ -457,4 +457,4 @@ NodeId RSSurfaceRenderParams::GetRootIdOfCaptureWindow() const
 {
     return rootIdOfCaptureWindow_;
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

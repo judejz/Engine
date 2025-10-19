@@ -14,7 +14,7 @@
  */
 #include "bridge/cj_frontend/cppview/search_controller.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void SearchController::CaretPosition(int32_t caretPosition)
 {
@@ -84,4 +84,4 @@ CJCaretOffset SearchController::GetCaretOffset()
     return result;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

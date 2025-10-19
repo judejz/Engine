@@ -25,14 +25,14 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/syntax/for_each_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT ForEachModelNG : public ForEachModel {
 public:
     virtual ~ForEachModelNG() override = default;
     void Pop() override;
 
-    void Create(const std::string& compilerGenId, const OHOS::Ace::ForEachFunc& ForEachFunc) override;
+    void Create(const std::string& compilerGenId, const Keels::Ace::ForEachFunc& ForEachFunc) override;
     std::list<std::string> GetCurrentIdList(int32_t nodeId) override;
 
     void SetNewIds(std::list<std::string>&& newIds) override;
@@ -46,6 +46,6 @@ public:
 
     void OnMove(std::function<void(int32_t, int32_t)>&& onMove) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_FOR_EACH_H

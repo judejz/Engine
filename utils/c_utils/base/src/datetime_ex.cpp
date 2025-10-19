@@ -21,7 +21,7 @@
 using namespace std::chrono;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 
 int64_t GetSecondsSince1970ToNow()
 {

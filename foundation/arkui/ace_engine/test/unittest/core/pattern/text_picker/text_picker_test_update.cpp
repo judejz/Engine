@@ -60,7 +60,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextPickerTestUpdate : public testing::Test {
 public:
     static void SetUpTestSuite();
@@ -1890,4 +1890,4 @@ HWTEST_F(TextPickerTestUpdate, SetValues001, TestSize.Level1)
     TextPickerModelNG::SetValues(frameNode, value);
     EXPECT_EQ(frameNode->GetPattern<TextPickerPattern>()->GetSelected(), 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

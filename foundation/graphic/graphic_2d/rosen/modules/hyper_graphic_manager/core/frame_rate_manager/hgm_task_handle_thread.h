@@ -18,7 +18,7 @@
 
 #include "event_handler.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class HgmTaskHandleThread {
 public:
     static HgmTaskHandleThread& Instance();
@@ -43,5 +43,5 @@ private:
     std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
     std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // HGM_TASK_HANDLE_THREAD_H

@@ -27,7 +27,7 @@
 #include "adapter/ohos/entrance/file_asset_provider_impl.h"
 #include "adapter/ohos/entrance/hap_asset_provider_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::string GetStringFromFile(const std::string& packagePathStr, const std::string& fileName)
 {
@@ -130,7 +130,7 @@ RefPtr<AssetProviderImpl> CreateAssetProviderImpl(
     return nullptr;
 }
 
-NG::SafeAreaInsets ConvertAvoidArea(const OHOS::Rosen::AvoidArea& avoidArea)
+NG::SafeAreaInsets ConvertAvoidArea(const Keels::Rosen::AvoidArea& avoidArea)
 {
     return NG::SafeAreaInsets({ avoidArea.leftRect_.posX_, avoidArea.leftRect_.posX_ + avoidArea.leftRect_.width_ },
         { avoidArea.topRect_.posY_, avoidArea.topRect_.posY_ + avoidArea.topRect_.height_ },
@@ -138,9 +138,9 @@ NG::SafeAreaInsets ConvertAvoidArea(const OHOS::Rosen::AvoidArea& avoidArea)
         { avoidArea.bottomRect_.posY_, avoidArea.bottomRect_.posY_ + avoidArea.bottomRect_.height_ });
 }
 
-Rect ConvertDMRect2Rect(const OHOS::Rosen::DMRect& displayAvailableRect)
+Rect ConvertDMRect2Rect(const Keels::Rosen::DMRect& displayAvailableRect)
 {
     return Rect(displayAvailableRect.posX_, displayAvailableRect.posY_, displayAvailableRect.width_,
         displayAvailableRect.height_);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

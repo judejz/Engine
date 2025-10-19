@@ -20,7 +20,7 @@
 #include "i_sec_comp_probe.h"
 #include "sec_comp_base_mock.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Security {
 namespace SecurityComponent {
 struct ExtraInfo {
@@ -104,5 +104,5 @@ public:
 };
 } // namespace SecurityComponent
 } // namespace Security
-} // namespace OHOS
+} // namespace Keels
 #endif // ACE_MOKC_INTERFACES_INNER_API_SECURITY_COMPONENT_KIT_H

@@ -17,7 +17,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 namespace {
 
@@ -99,4 +99,4 @@ bool DownloadManagerJni::Download(const std::string& url, std::vector<uint8_t>& 
     return true;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

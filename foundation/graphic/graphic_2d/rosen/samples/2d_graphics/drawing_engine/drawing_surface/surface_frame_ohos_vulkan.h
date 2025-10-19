@@ -27,7 +27,7 @@
 
 #include "engine_adapter/skia_adapter/skia_surface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SurfaceFrameOhosVulkan : public SurfaceFrameOhos {
 public:
@@ -44,5 +44,5 @@ private:
     GraphicColorGamut colorSpace_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceFrameOhosVulkanTest : public testing::Test {
 public:
@@ -67,9 +67,9 @@ HWTEST_F(RSSurfaceFrameOhosVulkanTest, SetDamageRegion002, TestSize.Level1)
     auto value = std::make_shared<Drawing::Surface>();
     auto rsSurfaceFrameOhosVulkan = std::make_shared<RSSurfaceFrameOhosVulkan>(value, width, height, bufferAge);
 
-    std::vector<OHOS::Rosen::RectI> rects;
+    std::vector<Keels::Rosen::RectI> rects;
     rsSurfaceFrameOhosVulkan->SetDamageRegion(rects);
     EXPECT_TRUE(true);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

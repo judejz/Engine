@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/overlay/popup_base_pattern.h"
 #include "core/components_ng/pattern/overlay/sheet_wrapper_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SheetWrapperPattern : virtual public PopupBasePattern {
     DECLARE_ACE_TYPE(SheetWrapperPattern, PopupBasePattern);
 
@@ -73,6 +73,6 @@ protected:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(SheetWrapperPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_OVERLAY_SHEET_WRAPPER_PATTERN_H

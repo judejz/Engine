@@ -22,9 +22,9 @@
 #include "iosfwd"
 #include "plugin_class_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
-class HeifFormatAgent : public AbsImageFormatAgent, public OHOS::MultimediaPlugin::PluginClassBase {
+class HeifFormatAgent : public AbsImageFormatAgent, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     std::string GetFormatType() override;
     uint32_t GetHeaderSize() override;
@@ -37,6 +37,6 @@ private:
     bool IsHeif64(const void* buffer, const size_t bytesRead, int64_t& offset, uint64_t& chunkSize);
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HEIF_FORMAT_AGENT_H

@@ -70,11 +70,11 @@ struct AbilityContextBroker {
 // CJ_EXPORT int32_t FFIAbilityContextBackToCallerAbilityWithResult(int64_t id,
 //     CJAbilityResult abilityResult, char* requestCode);
 // CJ_EXPORT int32_t FFIAbilityContextSetMissionContinueState(int64_t id, int32_t state);
-// CJ_EXPORT OHOS::AbilityRuntime::CConfiguration FFIAbilityContextPropConfiguration(
+// CJ_EXPORT Keels::AbilityRuntime::CConfiguration FFIAbilityContextPropConfiguration(
 //     int64_t id, int32_t *errCode);
-// CJ_EXPORT OHOS::AbilityRuntime::RetAbilityInfoV2 FFIAbilityContextPropAbilityInfo(
+// CJ_EXPORT Keels::AbilityRuntime::RetAbilityInfoV2 FFIAbilityContextPropAbilityInfo(
 //     int64_t id, int32_t *errCode);
-// CJ_EXPORT OHOS::AbilityRuntime::RetHapModuleInfoV2 FFIAbilityContextPropCurrentHapModuleInfo(
+// CJ_EXPORT Keels::AbilityRuntime::RetHapModuleInfoV2 FFIAbilityContextPropCurrentHapModuleInfo(
 //     int64_t id, int32_t *errCode);
 // CJ_EXPORT int32_t FFIAbilityContextStartAbilityByType(int64_t id, char* cType, char* cWantParams,
 //     void (*onError)(int32_t, char*, char*), void (*onResult)(CJAbilityResult));

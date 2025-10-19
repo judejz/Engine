@@ -42,7 +42,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t NODE_ID_0 = 0;
 constexpr int32_t NODE_ID_1 = 1;
@@ -447,4 +447,4 @@ HWTEST_F(LayoutWrapperNodeTestNg, LayoutWrapperNodeTestNg012, TestSize.Level1)
     EXPECT_TRUE(geometryTransition->IsRunning(layoutWrapper->GetHostNode()));
     EXPECT_TRUE(geometryTransition->IsNodeInAndActive(layoutWrapper->GetHostNode()));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

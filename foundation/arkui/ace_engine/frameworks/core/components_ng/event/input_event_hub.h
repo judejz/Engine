@@ -23,7 +23,7 @@
 #include "core/components_ng/event/input_event.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class EventHub;
 
@@ -205,6 +205,6 @@ private:
     HoverEffectType hoverEffectAuto_ = HoverEffectType::UNKNOWN;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_INPUT_EVENT_HUB_H

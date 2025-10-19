@@ -77,7 +77,7 @@
 #include "core/interfaces/native/node/node_api.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG::ViewModel {
+namespace Keels::Ace::NG::ViewModel {
 
 ArkUIAPICallbackMethod* callbacks = nullptr;
 
@@ -813,4 +813,4 @@ ArkUI_Bool IsBuilderNode(void* nodePtr)
     auto* node = reinterpret_cast<UINode*>(nodePtr);
     return static_cast<ArkUI_Int32>(node->GetNodeStatus()) != 0;
 }
-} // namespace OHOS::Ace::NG::ViewModel
+} // namespace Keels::Ace::NG::ViewModel

@@ -21,7 +21,7 @@
 #include "draw/pen.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 constexpr static float MARGINE_SCALE_SIZE = 10.0f;
@@ -341,4 +341,4 @@ std::vector<PenTest::TestFunc> PenTest::PenTestCase()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

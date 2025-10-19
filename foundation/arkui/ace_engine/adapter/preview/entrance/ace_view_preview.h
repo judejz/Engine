@@ -26,7 +26,7 @@
 #include "core/event/key_event_recognizer.h"
 #include "core/common/thread_model_impl.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 using ReleaseCallback = std::function<void()>;
 
 class AceViewPreview : public AceView {
@@ -211,6 +211,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(AceViewPreview);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_ENTRANCE_ACE_VIEW_OHOS_H

@@ -19,7 +19,7 @@
 
 #define RANGE_MAX_REFRESHRATE 144
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr int32_t RS_ANIMATION_FRAME_RATE_TYPE = 1;
 constexpr int32_t UI_ANIMATION_FRAME_RATE_TYPE = 2;
@@ -120,5 +120,5 @@ public:
     int type_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // ROSEN_RENDER_SERVICE_BASE_ANIMATION_RS_FRAME_RATE_RANGE_H

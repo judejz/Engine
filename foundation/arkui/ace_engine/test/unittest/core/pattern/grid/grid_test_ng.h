@@ -31,7 +31,7 @@
 #define private public
 #include "core/components_ng/pattern/grid/grid_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 using namespace testing;
 using namespace testing::ext;
@@ -86,6 +86,6 @@ public:
     RefPtr<GridLayoutProperty> layoutProperty_;
     RefPtr<GridAccessibilityProperty> accessibilityProperty_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_GRID_GRID_TEST_NG_H

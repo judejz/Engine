@@ -20,7 +20,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class LinearGradientBlurFilterTest : public testing::Test {
@@ -395,4 +395,4 @@ HWTEST_F(LinearGradientBlurFilterTest, GetDetailedDescriptionTest001, TestSize.L
         "RSLinearGradientBlurFilterBlur, radius: " + std::to_string(filter->linearGradientBlurPara_->blurRadius_));
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

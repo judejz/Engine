@@ -26,7 +26,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double MULTIPLE = 2.0;
 } // namespace
@@ -86,4 +86,4 @@ void MarqueeLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     child->GetGeometryNode()->SetMarginFrameOffset(translate);
     child->Layout();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

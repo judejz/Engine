@@ -76,16 +76,16 @@
 #if defined(ENABLE_STANDARD_INPUT)
 #include "utils/c_utils/base/include/refbase.h"
 
-namespace OHOS::MiscServices {
+namespace Keels::MiscServices {
 class InspectorFilter;
 class OnTextChangedListener;
 
 struct TextConfig;
-} // namespace OHOS::MiscServices
+} // namespace Keels::MiscServices
 #endif
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum class FocuseIndex { TEXT = 0, CANCEL, UNIT };
 
@@ -1452,8 +1452,8 @@ private:
     void InitClickEvent();
     void InitDragDropEvent();
     bool ProcessFocusIndexAction();
-    std::function<DragDropInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> OnDragStart();
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> OnDragDrop();
+    std::function<DragDropInfo(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> OnDragStart();
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> OnDragDrop();
     void ShowSelectAfterDragEvent();
     void ClearDragDropEvent();
     std::function<void(Offset)> GetThumbnailCallback();
@@ -1767,7 +1767,7 @@ private:
     bool isOritationListenerRegisted_ = false;
 
 #if defined(ENABLE_STANDARD_INPUT)
-    sptr<OHOS::MiscServices::OnTextChangedListener> textChangeListener_;
+    sptr<Keels::MiscServices::OnTextChangedListener> textChangeListener_;
 #else
     RefPtr<TextInputConnection> connection_;
 #endif
@@ -1839,6 +1839,6 @@ private:
     RefPtr<MultipleClickRecognizer> multipleClickRecognizer_ = MakeRefPtr<MultipleClickRecognizer>();
     WeakPtr<FrameNode> firstAutoFillContainerNode_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_TEXT_FIELD_PATTERN_H

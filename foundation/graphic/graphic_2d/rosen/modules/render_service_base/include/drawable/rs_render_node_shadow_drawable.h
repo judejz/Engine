@@ -18,7 +18,7 @@
 
 #include "drawable/rs_render_node_drawable_adapter.h"
 
-namespace OHOS::Rosen::DrawableV2 {
+namespace Keels::Rosen::DrawableV2 {
 class RSRenderNodeShadowDrawable : public RSRenderNodeDrawableAdapter {
 public:
     explicit RSRenderNodeShadowDrawable(
@@ -31,5 +31,5 @@ private:
     RSRenderNodeDrawableAdapter::SharedPtr nodeDrawable_;
 };
 
-} // namespace OHOS::Rosen::DrawableV2
+} // namespace Keels::Rosen::DrawableV2
 #endif // RENDER_SERVICE_DRAWABLE_RS_RENDER_NODE_DRAWABLE_H

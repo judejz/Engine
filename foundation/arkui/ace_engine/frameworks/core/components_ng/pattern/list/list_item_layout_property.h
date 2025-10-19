@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/list/list_item_model.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT ListItemLayoutProperty : public LayoutProperty {
@@ -55,6 +55,6 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(StartDeleteAreaDistance, Dimension, PROPERTY_UPDATE_MEASURE);
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EndDeleteAreaDistance, Dimension, PROPERTY_UPDATE_MEASURE);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LIST_LIST_ITEM_LAYOUT_PROPERTY_H

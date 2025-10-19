@@ -23,7 +23,7 @@
 #include "render/rs_pixel_map_shader.h"
 #include "pixel_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -139,12 +139,12 @@ bool RSMainFuzzTest(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::RSMainFuzzTest(data, size);
+    Keels::Rosen::RSMainFuzzTest(data, size);
     return 0;
 }

@@ -19,8 +19,8 @@
 #include "common_utils.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Media {
 class PixelMapNdk2Test : public testing::Test {
 public:
@@ -492,4 +492,4 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_ConvertAlphaFormat, TestSize.Level3
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_ConvertAlphaFormat end";
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

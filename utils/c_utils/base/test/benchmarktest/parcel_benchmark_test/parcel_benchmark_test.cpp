@@ -25,7 +25,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 static constexpr size_t DEFAULT_CPACITY = 204800; // 200K
@@ -2548,6 +2548,6 @@ BENCHMARK_F(BenchmarkParcelTest, test_WriteObject_001)(benchmark::State& state)
     BENCHMARK_LOGD("ParcelTest test_WriteObject_001 end.");
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

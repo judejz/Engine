@@ -32,7 +32,7 @@
 #endif
 #include "utils/object_mgr.h"
 
-using namespace OHOS::Rosen::Drawing;
+using namespace Keels::Rosen::Drawing;
 
 static std::shared_ptr<ObjectMgr> objectMgr = ObjectMgr::GetInstance();
 
@@ -48,9 +48,9 @@ OH_Drawing_FontCollection* OH_Drawing_CreateFontCollection(void)
     OH_Drawing_FontCollection* fc = (OH_Drawing_FontCollection*)new rosen::FontCollection;
 #else
 #ifndef USE_TEXGINE
-    OH_Drawing_FontCollection* fc = (OH_Drawing_FontCollection*)new OHOS::Rosen::AdapterTxt::FontCollection;
+    OH_Drawing_FontCollection* fc = (OH_Drawing_FontCollection*)new Keels::Rosen::AdapterTxt::FontCollection;
 #else
-    OH_Drawing_FontCollection* fc = (OH_Drawing_FontCollection*)new OHOS::Rosen::AdapterTextEngine::FontCollection;
+    OH_Drawing_FontCollection* fc = (OH_Drawing_FontCollection*)new Keels::Rosen::AdapterTextEngine::FontCollection;
 #endif
 #endif
     objectMgr->AddObject(fc);
@@ -63,9 +63,9 @@ OH_Drawing_FontCollection* OH_Drawing_CreateSharedFontCollection(void)
     auto fc = std::make_shared<rosen::FontCollection>();
 #else
 #ifndef USE_TEXGINE
-    auto fc = std::make_shared<OHOS::Rosen::AdapterTxt::FontCollection>();
+    auto fc = std::make_shared<Keels::Rosen::AdapterTxt::FontCollection>();
 #else
-    auto fc = std::make_shared<OHOS::Rosen::AdapterTextEngine::FontCollection>();
+    auto fc = std::make_shared<Keels::Rosen::AdapterTextEngine::FontCollection>();
 #endif
 #endif
     OH_Drawing_FontCollection* pointer = reinterpret_cast<OH_Drawing_FontCollection*>(fc.get());
@@ -90,9 +90,9 @@ void OH_Drawing_DestroyFontCollection(OH_Drawing_FontCollection* fontCollection)
     delete ConvertToFontCollection<rosen::FontCollection>(fontCollection);
 #else
 #ifndef USE_TEXGINE
-    delete ConvertToFontCollection<OHOS::Rosen::AdapterTxt::FontCollection>(fontCollection);
+    delete ConvertToFontCollection<Keels::Rosen::AdapterTxt::FontCollection>(fontCollection);
 #else
-    delete ConvertToFontCollection<OHOS::Rosen::AdapterTextEngine::FontCollection>(fontCollection);
+    delete ConvertToFontCollection<Keels::Rosen::AdapterTextEngine::FontCollection>(fontCollection);
 #endif
 #endif
 }
@@ -102,7 +102,7 @@ void OH_Drawing_DisableFontCollectionFallback(OH_Drawing_FontCollection* fontCol
     if (!fontCollection) {
         return;
     }
-    ConvertToFontCollection<OHOS::Rosen::AdapterTxt::FontCollection>(fontCollection)->DisableFallback();
+    ConvertToFontCollection<Keels::Rosen::AdapterTxt::FontCollection>(fontCollection)->DisableFallback();
 }
 
 void OH_Drawing_DisableFontCollectionSystemFont(OH_Drawing_FontCollection* fontCollection)
@@ -111,9 +111,9 @@ void OH_Drawing_DisableFontCollectionSystemFont(OH_Drawing_FontCollection* fontC
     ConvertToFontCollection<rosen::FontCollection>(fontCollection)->DisableSystemFont();
 #else
 #ifndef USE_TEXGINE
-    ConvertToFontCollection<OHOS::Rosen::AdapterTxt::FontCollection>(fontCollection)->DisableSystemFont();
+    ConvertToFontCollection<Keels::Rosen::AdapterTxt::FontCollection>(fontCollection)->DisableSystemFont();
 #else
-    ConvertToFontCollection<OHOS::Rosen::AdapterTextEngine::FontCollection>(fontCollection)->DisableSystemFont();
+    ConvertToFontCollection<Keels::Rosen::AdapterTextEngine::FontCollection>(fontCollection)->DisableSystemFont();
 #endif
 #endif
 }
@@ -125,12 +125,12 @@ void OH_Drawing_ClearFontCaches(OH_Drawing_FontCollection* fontCollection)
     }
 
     if (FontCollectionMgr::GetInstance().Find(fontCollection)) {
-        ConvertToFontCollection<OHOS::Rosen::AdapterTxt::FontCollection>(fontCollection)->ClearCaches();
+        ConvertToFontCollection<Keels::Rosen::AdapterTxt::FontCollection>(fontCollection)->ClearCaches();
         return;
     }
 
     if (objectMgr->HasObject(fontCollection)) {
-        ConvertToFontCollection<OHOS::Rosen::AdapterTxt::FontCollection>(fontCollection)->ClearCaches();
+        ConvertToFontCollection<Keels::Rosen::AdapterTxt::FontCollection>(fontCollection)->ClearCaches();
         return;
     }
     return;

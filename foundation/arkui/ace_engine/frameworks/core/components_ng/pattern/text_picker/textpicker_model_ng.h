@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/text_picker/textpicker_event_hub.h"
 #include "core/components_ng/pattern/text_picker/textpicker_model.h"
 #include "core/components_ng/pattern/text_picker/textpicker_properties.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_FORCE_EXPORT TextPickerModelNG : public TextPickerModel {
 public:
     void Create(RefPtr<PickerTheme> pickerTheme, uint32_t columnKind) override;
@@ -159,6 +159,6 @@ public:
         std::function<void(const std::string&)>&& onChange, TextPickerDialog& textPickerDialog,
         TextPickerDialogEvent& textPickerDialogEvent, const std::vector<ButtonInfo>& buttonInfos) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_PICKER_TEXT_PICKER_MODEL_NG_H

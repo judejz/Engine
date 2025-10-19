@@ -47,9 +47,9 @@
 
 using namespace testing::ext;
 using namespace testing;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 const int SIZE_1024 = 1024;
 const int SIZE_512 = 512;
@@ -1564,4 +1564,4 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_CopyFrom005, TestSize.Level3)
 }
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

@@ -24,7 +24,7 @@
 #include "sec_comp_err.h"
 #include "sec_comp_kit.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SecurityComponentHandler {
 public:
     static int32_t RegisterSecurityComponent(RefPtr<FrameNode>& node, int32_t& scId);
@@ -37,8 +37,8 @@ public:
     static bool InitButtonInfo(
         std::string& componentInfo, RefPtr<FrameNode>& node, Security::SecurityComponent::SecCompType& scType);
     static bool GetDisplayOffset(RefPtr<FrameNode>& node, double& offsetX, double& offsetY);
-    static bool GetWindowRect(RefPtr<FrameNode>& node, OHOS::Security::SecurityComponent::SecCompRect& winRect);
-    static OHOS::Security::SecurityComponent::SecCompUiRegister uiRegister;
+    static bool GetWindowRect(RefPtr<FrameNode>& node, Keels::Security::SecurityComponent::SecCompRect& winRect);
+    static Keels::Security::SecurityComponent::SecCompUiRegister uiRegister;
     static SecurityComponentProbe probe;
     static int32_t ReportSecurityComponentClickEventInner(int32_t& scId, RefPtr<FrameNode>& node,
         Security::SecurityComponent::SecCompClickEvent& event,
@@ -70,8 +70,8 @@ private:
     static void GetVisibleRect(RefPtr<FrameNode>& node, RectF& visibleRect);
     static bool IsOutOfParentWithRound(const RectF& visibleRect, const RectF& renderRect);
     static bool GetWindowSceneWindowId(RefPtr<FrameNode>& node, uint32_t& windId);
-    static bool InitBaseInfo(OHOS::Security::SecurityComponent::SecCompBase& buttonInfo, RefPtr<FrameNode>& node);
-    static bool InitChildInfo(OHOS::Security::SecurityComponent::SecCompBase& buttonInfo, RefPtr<FrameNode>& node);
+    static bool InitBaseInfo(Keels::Security::SecurityComponent::SecCompBase& buttonInfo, RefPtr<FrameNode>& node);
+    static bool InitChildInfo(Keels::Security::SecurityComponent::SecCompBase& buttonInfo, RefPtr<FrameNode>& node);
     static bool CheckSecurityComponentStatus(const RefPtr<UINode>& root,
         std::unordered_map<int32_t, NG::RectF>& nodeId2Rect, int32_t secNodeId,
         std::unordered_map<int32_t, int32_t>& nodeId2Zindex);
@@ -85,5 +85,5 @@ private:
     static int32_t GetNodeZIndex(const RefPtr<UINode>& root);
     static void UpdateAllZindex(const RefPtr<UINode>& root, std::unordered_map<int32_t, int32_t>& nodeId2Zindex);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SECURITY_COMPONENT_HANDLER_H

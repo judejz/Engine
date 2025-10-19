@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::array<bool, 4> margin { false, true, false, true };
 const std::array<bool, 4> content { false, true, true, false };
@@ -61,4 +61,4 @@ HWTEST_F(GeometryNodeTestNg, GeometryNodeTestNg001, TestSize.Level1)
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -26,7 +26,7 @@
 #include "core/components_ng/syntax/for_each_base_node.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT RepeatNode : public ForEachBaseNode {
     DECLARE_ACE_TYPE(RepeatNode, ForEachBaseNode);
@@ -82,6 +82,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(RepeatNode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_REPEAT_NODE_H

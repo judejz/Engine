@@ -19,7 +19,7 @@
 #include "transaction/rs_render_service_client.h"
 #include "sandbox_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::unique_ptr<RSVsyncClient> RSVsyncClient::Create()
 {
@@ -79,4 +79,4 @@ void RSVsyncClientOhos::OnVsync(int64_t nanoTimestamp, int64_t frameCount, void*
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

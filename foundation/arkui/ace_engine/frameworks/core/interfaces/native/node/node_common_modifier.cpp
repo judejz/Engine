@@ -51,7 +51,7 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "core/interfaces/native/node/touch_event_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr VisibleType DEFAULT_VISIBILITY = static_cast<VisibleType>(0);
 constexpr float MAX_ANGLE = 360.0f;
@@ -105,20 +105,20 @@ const int32_t ERROR_INT_CODE = -1;
 const float ERROR_FLOAT_CODE = -1.0f;
 constexpr int32_t MAX_POINTS = 10;
 constexpr int32_t MAX_HISTORY_EVENT_COUNT = 20;
-const std::vector<OHOS::Ace::RefPtr<OHOS::Ace::Curve>> CURVES = {
-    OHOS::Ace::Curves::LINEAR,
-    OHOS::Ace::Curves::EASE,
-    OHOS::Ace::Curves::EASE_IN,
-    OHOS::Ace::Curves::EASE_OUT,
-    OHOS::Ace::Curves::EASE_IN_OUT,
-    OHOS::Ace::Curves::FAST_OUT_SLOW_IN,
-    OHOS::Ace::Curves::LINEAR_OUT_SLOW_IN,
-    OHOS::Ace::Curves::FAST_OUT_LINEAR_IN,
-    OHOS::Ace::Curves::EXTREME_DECELERATION,
-    OHOS::Ace::Curves::SHARP,
-    OHOS::Ace::Curves::RHYTHM,
-    OHOS::Ace::Curves::SMOOTH,
-    OHOS::Ace::Curves::FRICTION,
+const std::vector<Keels::Ace::RefPtr<Keels::Ace::Curve>> CURVES = {
+    Keels::Ace::Curves::LINEAR,
+    Keels::Ace::Curves::EASE,
+    Keels::Ace::Curves::EASE_IN,
+    Keels::Ace::Curves::EASE_OUT,
+    Keels::Ace::Curves::EASE_IN_OUT,
+    Keels::Ace::Curves::FAST_OUT_SLOW_IN,
+    Keels::Ace::Curves::LINEAR_OUT_SLOW_IN,
+    Keels::Ace::Curves::FAST_OUT_LINEAR_IN,
+    Keels::Ace::Curves::EXTREME_DECELERATION,
+    Keels::Ace::Curves::SHARP,
+    Keels::Ace::Curves::RHYTHM,
+    Keels::Ace::Curves::SMOOTH,
+    Keels::Ace::Curves::FRICTION,
 };
 
 enum TransitionEffectType {
@@ -511,7 +511,7 @@ void SetOptionalBorder(std::optional<Dimension>& optionalDimension, const ArkUI_
     bool hasValue = static_cast<bool>(values[offset]);
     if (hasValue) {
         optionalDimension =
-            Dimension(values[offset + NUM_1], static_cast<OHOS::Ace::DimensionUnit>(values[offset + NUM_2]));
+            Dimension(values[offset + NUM_1], static_cast<Keels::Ace::DimensionUnit>(values[offset + NUM_2]));
     }
     offset = offset + NUM_3;
 }
@@ -659,7 +659,7 @@ void SetBorderImageGradientValues(NG::Gradient& gradient, const ArkUIInt32orFloa
 void SetBgImgPosition(const DimensionUnit& typeX, const DimensionUnit& typeY, ArkUI_Float32 valueX,
     ArkUI_Float32 valueY, BackgroundImagePosition& bgImgPosition)
 {
-    OHOS::Ace::AnimationOption option;
+    Keels::Ace::AnimationOption option;
     auto animatableDimensionX = AnimatableDimension(valueX, typeX, option);
     auto animatableDimensionY = AnimatableDimension(valueY, typeY, option);
     if (typeX == DimensionUnit::VP || typeX == DimensionUnit::FP) {
@@ -692,7 +692,7 @@ void SetWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     if (unitEnum == DimensionUnit::CALC) {
         ViewAbstract::SetWidth(frameNode, CalcLength(CalcLength(std::string(calcValue))));
     } else {
@@ -710,7 +710,7 @@ void SetHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkU
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     if (unitEnum == DimensionUnit::CALC) {
         ViewAbstract::SetHeight(frameNode, CalcLength(CalcLength(std::string(calcValue))));
     } else {
@@ -739,10 +739,10 @@ void SetBorderRadius(ArkUINodeHandle node, const ArkUI_Float32* values, const Ar
         return;
     }
     NG::BorderRadiusProperty borderRadius;
-    borderRadius.radiusTopLeft = Dimension(values[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_0]));
-    borderRadius.radiusTopRight = Dimension(values[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_1]));
-    borderRadius.radiusBottomLeft = Dimension(values[NUM_2], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_2]));
-    borderRadius.radiusBottomRight = Dimension(values[NUM_3], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_3]));
+    borderRadius.radiusTopLeft = Dimension(values[NUM_0], static_cast<Keels::Ace::DimensionUnit>(units[NUM_0]));
+    borderRadius.radiusTopRight = Dimension(values[NUM_1], static_cast<Keels::Ace::DimensionUnit>(units[NUM_1]));
+    borderRadius.radiusBottomLeft = Dimension(values[NUM_2], static_cast<Keels::Ace::DimensionUnit>(units[NUM_2]));
+    borderRadius.radiusBottomRight = Dimension(values[NUM_3], static_cast<Keels::Ace::DimensionUnit>(units[NUM_3]));
     borderRadius.multiValued = true;
     ViewAbstract::SetBorderRadius(frameNode, borderRadius);
 }
@@ -751,7 +751,7 @@ void ResetBorderRadius(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    OHOS::Ace::CalcDimension reset;
+    Keels::Ace::CalcDimension reset;
     ViewAbstract::SetBorderRadius(frameNode, reset);
 }
 
@@ -776,20 +776,20 @@ void SetBorderWidth(ArkUINodeHandle node, const ArkUI_Float32* values, const Ark
     std::optional<CalcDimension> leftDimen;
 
     if (values[NUM_0] != -1 &&
-        static_cast<OHOS::Ace::DimensionUnit>(units[NUM_0]) != OHOS::Ace::DimensionUnit::INVALID) {
-        topDimen = Dimension(values[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_0]));
+        static_cast<Keels::Ace::DimensionUnit>(units[NUM_0]) != Keels::Ace::DimensionUnit::INVALID) {
+        topDimen = Dimension(values[NUM_0], static_cast<Keels::Ace::DimensionUnit>(units[NUM_0]));
     }
     if (values[NUM_1] != -1 &&
-        static_cast<OHOS::Ace::DimensionUnit>(units[NUM_1]) != OHOS::Ace::DimensionUnit::INVALID) {
-        rightDimen = Dimension(values[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_1]));
+        static_cast<Keels::Ace::DimensionUnit>(units[NUM_1]) != Keels::Ace::DimensionUnit::INVALID) {
+        rightDimen = Dimension(values[NUM_1], static_cast<Keels::Ace::DimensionUnit>(units[NUM_1]));
     }
     if (values[NUM_2] != -1 &&
-        static_cast<OHOS::Ace::DimensionUnit>(units[NUM_2]) != OHOS::Ace::DimensionUnit::INVALID) {
-        bottomDimen = Dimension(values[NUM_2], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_2]));
+        static_cast<Keels::Ace::DimensionUnit>(units[NUM_2]) != Keels::Ace::DimensionUnit::INVALID) {
+        bottomDimen = Dimension(values[NUM_2], static_cast<Keels::Ace::DimensionUnit>(units[NUM_2]));
     }
     if (values[NUM_3] != -1 &&
-        static_cast<OHOS::Ace::DimensionUnit>(units[NUM_3]) != OHOS::Ace::DimensionUnit::INVALID) {
-        leftDimen = Dimension(values[NUM_3], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_3]));
+        static_cast<Keels::Ace::DimensionUnit>(units[NUM_3]) != Keels::Ace::DimensionUnit::INVALID) {
+        leftDimen = Dimension(values[NUM_3], static_cast<Keels::Ace::DimensionUnit>(units[NUM_3]));
     }
 
     NG::BorderWidthProperty borderWidth;
@@ -805,7 +805,7 @@ void ResetBorderWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    OHOS::Ace::Dimension borderWidth;
+    Keels::Ace::Dimension borderWidth;
     ViewAbstract::SetBorderWidth(frameNode, borderWidth);
 }
 
@@ -873,8 +873,8 @@ void SetPosition(ArkUINodeHandle node, ArkUI_Float32 xValue, ArkUI_Int32 xUnit, 
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
 
-    ViewAbstract::SetPosition(frameNode, { Dimension(xValue, static_cast<OHOS::Ace::DimensionUnit>(xUnit)),
-                                             Dimension(yValue, static_cast<OHOS::Ace::DimensionUnit>(yUnit)) });
+    ViewAbstract::SetPosition(frameNode, { Dimension(xValue, static_cast<Keels::Ace::DimensionUnit>(xUnit)),
+                                             Dimension(yValue, static_cast<Keels::Ace::DimensionUnit>(yUnit)) });
 }
 
 void ResetPosition(ArkUINodeHandle node)
@@ -884,7 +884,7 @@ void ResetPosition(ArkUINodeHandle node)
     ViewAbstract::ResetPosition(frameNode);
 }
 
-bool ParseEdges(OHOS::Ace::EdgesParam& edges, const ArkUIStringAndFloat* options)
+bool ParseEdges(Keels::Ace::EdgesParam& edges, const ArkUIStringAndFloat* options)
 {
     bool result = false;
     std::optional<CalcDimension> top;
@@ -921,7 +921,7 @@ void SetPositionEdges(ArkUINodeHandle node, const int32_t useEdges, const ArkUIS
     bool vaild = false;
 
     if (useEdges) {
-        OHOS::Ace::EdgesParam edges;
+        Keels::Ace::EdgesParam edges;
         if (ParseEdges(edges, options)) {
             ViewAbstract::SetPositionEdges(frameNode, edges);
         } else {
@@ -1867,8 +1867,8 @@ void SetBackgroundImagePosition(
     BackgroundImagePosition bgImgPosition;
     double valueX = values[NUM_0];
     double valueY = values[NUM_1];
-    DimensionUnit typeX = static_cast<OHOS::Ace::DimensionUnit>(types[NUM_0]);
-    DimensionUnit typeY = static_cast<OHOS::Ace::DimensionUnit>(types[NUM_1]);
+    DimensionUnit typeX = static_cast<Keels::Ace::DimensionUnit>(types[NUM_0]);
+    DimensionUnit typeY = static_cast<Keels::Ace::DimensionUnit>(types[NUM_1]);
     SetBgImgPosition(typeX, typeY, valueX, valueY, bgImgPosition);
     bgImgPosition.SetIsAlign(isAlign);
     ViewAbstract::SetBackgroundImagePosition(frameNode, bgImgPosition);
@@ -1920,9 +1920,9 @@ void SetBackgroundImageSize(ArkUINodeHandle node, ArkUI_Float32 valueWidth, ArkU
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     BackgroundImageSize bgImgSize;
-    bgImgSize.SetSizeTypeX(static_cast<OHOS::Ace::BackgroundImageSizeType>(typeWidth));
+    bgImgSize.SetSizeTypeX(static_cast<Keels::Ace::BackgroundImageSizeType>(typeWidth));
     bgImgSize.SetSizeValueX(valueWidth);
-    bgImgSize.SetSizeTypeY(static_cast<OHOS::Ace::BackgroundImageSizeType>(typeHeight));
+    bgImgSize.SetSizeTypeY(static_cast<Keels::Ace::BackgroundImageSizeType>(typeHeight));
     bgImgSize.SetSizeValueY(valueHeight);
     ViewAbstract::SetBackgroundImageSize(frameNode, bgImgSize);
 }
@@ -1975,12 +1975,12 @@ void SetBackgroundImage(
     std::string srcStr(src);
     std::string bundleStr(bundle);
     std::string moduleStr(module);
-    ViewAbstract::SetBackgroundImage(frameNode, OHOS::Ace::ImageSourceInfo { srcStr, bundleStr, moduleStr });
+    ViewAbstract::SetBackgroundImage(frameNode, Keels::Ace::ImageSourceInfo { srcStr, bundleStr, moduleStr });
     auto repeat = static_cast<ImageRepeat>(repeatIndex);
-    if (repeat >= OHOS::Ace::ImageRepeat::NO_REPEAT && repeat <= OHOS::Ace::ImageRepeat::REPEAT) {
+    if (repeat >= Keels::Ace::ImageRepeat::NO_REPEAT && repeat <= Keels::Ace::ImageRepeat::REPEAT) {
         ViewAbstract::SetBackgroundImageRepeat(frameNode, repeat);
     } else {
-        ViewAbstract::SetBackgroundImageRepeat(frameNode, OHOS::Ace::ImageRepeat::NO_REPEAT);
+        ViewAbstract::SetBackgroundImageRepeat(frameNode, Keels::Ace::ImageRepeat::NO_REPEAT);
     }
 }
 
@@ -1989,13 +1989,13 @@ void SetBackgroundImagePixelMap(ArkUINodeHandle node, void* drawableDescriptor, 
 #ifndef ACE_UNITTEST
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    RefPtr<OHOS::Ace::PixelMap> pixelmap = PixelMap::GetFromDrawable(drawableDescriptor);
-    ViewAbstract::SetBackgroundImage(frameNode, OHOS::Ace::ImageSourceInfo { pixelmap });
+    RefPtr<Keels::Ace::PixelMap> pixelmap = PixelMap::GetFromDrawable(drawableDescriptor);
+    ViewAbstract::SetBackgroundImage(frameNode, Keels::Ace::ImageSourceInfo { pixelmap });
     auto repeat = static_cast<ImageRepeat>(repeatIndex);
-    if (repeat >= OHOS::Ace::ImageRepeat::NO_REPEAT && repeat <= OHOS::Ace::ImageRepeat::REPEAT) {
+    if (repeat >= Keels::Ace::ImageRepeat::NO_REPEAT && repeat <= Keels::Ace::ImageRepeat::REPEAT) {
         ViewAbstract::SetBackgroundImageRepeat(frameNode, repeat);
     } else {
-        ViewAbstract::SetBackgroundImageRepeat(frameNode, OHOS::Ace::ImageRepeat::NO_REPEAT);
+        ViewAbstract::SetBackgroundImageRepeat(frameNode, Keels::Ace::ImageRepeat::NO_REPEAT);
     }
 #endif
 }
@@ -2005,12 +2005,12 @@ void SetBackgroundImagePixelMapByPixelMapPtr(ArkUINodeHandle node, void* pixelMa
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RefPtr<PixelMap> pixelmap = PixelMap::CreatePixelMap(pixelMapPtr);
-    ViewAbstract::SetBackgroundImage(frameNode, OHOS::Ace::ImageSourceInfo { pixelmap });
+    ViewAbstract::SetBackgroundImage(frameNode, Keels::Ace::ImageSourceInfo { pixelmap });
     auto repeat = static_cast<ImageRepeat>(repeatIndex);
-    if (repeat >= OHOS::Ace::ImageRepeat::NO_REPEAT && repeat <= OHOS::Ace::ImageRepeat::REPEAT) {
+    if (repeat >= Keels::Ace::ImageRepeat::NO_REPEAT && repeat <= Keels::Ace::ImageRepeat::REPEAT) {
         ViewAbstract::SetBackgroundImageRepeat(frameNode, repeat);
     } else {
-        ViewAbstract::SetBackgroundImageRepeat(frameNode, OHOS::Ace::ImageRepeat::NO_REPEAT);
+        ViewAbstract::SetBackgroundImageRepeat(frameNode, Keels::Ace::ImageRepeat::NO_REPEAT);
     }
 }
 
@@ -2021,8 +2021,8 @@ void ResetBackgroundImage(ArkUINodeHandle node)
     std::string srcStr;
     std::string bundle;
     std::string module;
-    ViewAbstract::SetBackgroundImage(frameNode, OHOS::Ace::ImageSourceInfo { srcStr, bundle, module });
-    ViewAbstract::SetBackgroundImageRepeat(frameNode, OHOS::Ace::ImageRepeat::NO_REPEAT);
+    ViewAbstract::SetBackgroundImage(frameNode, Keels::Ace::ImageSourceInfo { srcStr, bundle, module });
+    ViewAbstract::SetBackgroundImageRepeat(frameNode, Keels::Ace::ImageRepeat::NO_REPEAT);
 }
 
 void SetTranslate(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
@@ -2035,9 +2035,9 @@ void SetTranslate(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI
     auto translateX = CalcDimension(0.0);
     auto translateY = CalcDimension(0.0);
     auto translateZ = CalcDimension(0.0);
-    translateX = Dimension(values[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_0]));
-    translateY = Dimension(values[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_1]));
-    translateZ = Dimension(values[NUM_2], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_2]));
+    translateX = Dimension(values[NUM_0], static_cast<Keels::Ace::DimensionUnit>(units[NUM_0]));
+    translateY = Dimension(values[NUM_1], static_cast<Keels::Ace::DimensionUnit>(units[NUM_1]));
+    translateZ = Dimension(values[NUM_2], static_cast<Keels::Ace::DimensionUnit>(units[NUM_2]));
 
     ViewAbstract::SetTranslate(frameNode, TranslateOptions(translateX, translateY, translateZ));
 }
@@ -2074,9 +2074,9 @@ void SetScale(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 val
     if (valLength != NUM_5) {
         return;
     }
-    auto centerX = Dimension(values[NUM_3], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_0]));
-    auto centerY = Dimension(values[NUM_4], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_1]));
-    auto centerZ = Dimension(0.0, OHOS::Ace::DimensionUnit::VP);
+    auto centerX = Dimension(values[NUM_3], static_cast<Keels::Ace::DimensionUnit>(units[NUM_0]));
+    auto centerY = Dimension(values[NUM_4], static_cast<Keels::Ace::DimensionUnit>(units[NUM_1]));
+    auto centerZ = Dimension(0.0, Keels::Ace::DimensionUnit::VP);
 
     DimensionOffset center(centerX, centerY);
     if (!NearZero(centerZ.Value())) {
@@ -2163,7 +2163,7 @@ void ResetScale(ArkUINodeHandle node)
     ViewAbstract::SetScale(frameNode, scale);
 
     DimensionOffset center(0.5_pct, 0.5_pct);
-    auto centerZ = Dimension(0.0, OHOS::Ace::DimensionUnit::VP);
+    auto centerZ = Dimension(0.0, Keels::Ace::DimensionUnit::VP);
     if (!NearZero(centerZ.Value())) {
         center.SetZ(centerZ);
     }
@@ -2186,9 +2186,9 @@ void SetRotate(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 va
     if (valLength != NUM_8 || unitLength != NUM_3) {
         return;
     }
-    auto centerX = Dimension(values[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_0]));
-    auto centerY = Dimension(values[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_1]));
-    auto centerZ = Dimension(values[NUM_2], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_2]));
+    auto centerX = Dimension(values[NUM_0], static_cast<Keels::Ace::DimensionUnit>(units[NUM_0]));
+    auto centerY = Dimension(values[NUM_1], static_cast<Keels::Ace::DimensionUnit>(units[NUM_1]));
+    auto centerZ = Dimension(values[NUM_2], static_cast<Keels::Ace::DimensionUnit>(units[NUM_2]));
     auto xDirection = values[NUM_3];
     auto yDirection = values[NUM_4];
     auto zDirection = values[NUM_5];
@@ -2285,7 +2285,7 @@ void SetOffsetEdges(ArkUINodeHandle node, ArkUI_Bool useEdges, const ArkUIString
     CHECK_NULL_VOID(frameNode);
 
     if (useEdges) {
-        OHOS::Ace::EdgesParam edges;
+        Keels::Ace::EdgesParam edges;
         ParseEdges(edges, options);
         ViewAbstract::SetOffsetEdges(frameNode, edges);
     } else {
@@ -2551,7 +2551,7 @@ void SetMotionPath(ArkUINodeHandle node, ArkUI_CharPtr path, ArkUI_Float32 from,
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    OHOS::Ace::MotionPathOption motionPathOption;
+    Keels::Ace::MotionPathOption motionPathOption;
     std::string pathString = path;
     motionPathOption.SetPath(pathString);
     motionPathOption.SetBegin(from);
@@ -2564,7 +2564,7 @@ void ResetMotionPath(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    OHOS::Ace::MotionPathOption motionPathOption = MotionPathOption();
+    Keels::Ace::MotionPathOption motionPathOption = MotionPathOption();
     ViewAbstract::SetMotionPath(frameNode, motionPathOption);
 }
 
@@ -3689,8 +3689,8 @@ void SetHoverEffect(ArkUINodeHandle node, ArkUI_Int32 hoverEffectValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    OHOS::Ace::HoverEffectType hoverEffect = OHOS::Ace::HoverEffectType::AUTO;
-    hoverEffect = static_cast<OHOS::Ace::HoverEffectType>(hoverEffectValue);
+    Keels::Ace::HoverEffectType hoverEffect = Keels::Ace::HoverEffectType::AUTO;
+    hoverEffect = static_cast<Keels::Ace::HoverEffectType>(hoverEffectValue);
     ViewAbstract::SetHoverEffect(frameNode, hoverEffect);
 }
 
@@ -3698,15 +3698,15 @@ void ResetHoverEffect(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    ViewAbstract::SetHoverEffect(frameNode, OHOS::Ace::HoverEffectType::AUTO);
+    ViewAbstract::SetHoverEffect(frameNode, Keels::Ace::HoverEffectType::AUTO);
 }
 
 void SetClickEffect(ArkUINodeHandle node, const int32_t levelValue, ArkUI_Float32 scaleValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    OHOS::Ace::ClickEffectLevel level = OHOS::Ace::ClickEffectLevel::UNDEFINED;
-    level = static_cast<OHOS::Ace::ClickEffectLevel>(levelValue);
+    Keels::Ace::ClickEffectLevel level = Keels::Ace::ClickEffectLevel::UNDEFINED;
+    level = static_cast<Keels::Ace::ClickEffectLevel>(levelValue);
     ViewAbstract::SetClickEffectLevel(frameNode, level, scaleValue);
 }
 
@@ -3714,7 +3714,7 @@ void ResetClickEffect(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    ViewAbstract::SetClickEffectLevel(frameNode, OHOS::Ace::ClickEffectLevel::UNDEFINED, 0.9f);
+    ViewAbstract::SetClickEffectLevel(frameNode, Keels::Ace::ClickEffectLevel::UNDEFINED, 0.9f);
 }
 
 void SetKeyBoardShortCut(ArkUINodeHandle node, ArkUI_CharPtr value, const ArkUI_Int32* keysIntArray, ArkUI_Int32 length)
@@ -3722,10 +3722,10 @@ void SetKeyBoardShortCut(ArkUINodeHandle node, ArkUI_CharPtr value, const ArkUI_
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     std::string valueStr = value;
-    std::vector<OHOS::Ace::ModifierKey> keysVector(length);
+    std::vector<Keels::Ace::ModifierKey> keysVector(length);
     keysVector.clear();
     for (int32_t i = 0; i < length; i++) {
-        keysVector.emplace_back(static_cast<OHOS::Ace::ModifierKey>(keysIntArray[i]));
+        keysVector.emplace_back(static_cast<Keels::Ace::ModifierKey>(keysIntArray[i]));
     }
     ViewAbstractModelNG::SetKeyboardShortcut(frameNode, valueStr, keysVector, nullptr);
 }
@@ -3734,7 +3734,7 @@ void ResetKeyBoardShortCut(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    ViewAbstractModelNG::SetKeyboardShortcut(frameNode, "", std::vector<OHOS::Ace::ModifierKey>(), nullptr);
+    ViewAbstractModelNG::SetKeyboardShortcut(frameNode, "", std::vector<Keels::Ace::ModifierKey>(), nullptr);
 }
 
 void SetPointLightPosition(ArkUINodeHandle node, const struct ArkUISizeType* positionX,
@@ -3865,26 +3865,26 @@ void SetClipShape(
     CHECK_NULL_VOID(frameNode);
     if (std::strcmp(type, "rect") == 0) {
         auto shape = AceType::MakeRefPtr<ShapeRect>();
-        auto width = Dimension(attribute[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(unit));
-        auto height = Dimension(attribute[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(unit));
-        auto radiusWidth = Dimension(attribute[NUM_2], static_cast<OHOS::Ace::DimensionUnit>(unit));
-        auto radiusHeight = Dimension(attribute[NUM_3], static_cast<OHOS::Ace::DimensionUnit>(unit));
+        auto width = Dimension(attribute[NUM_0], static_cast<Keels::Ace::DimensionUnit>(unit));
+        auto height = Dimension(attribute[NUM_1], static_cast<Keels::Ace::DimensionUnit>(unit));
+        auto radiusWidth = Dimension(attribute[NUM_2], static_cast<Keels::Ace::DimensionUnit>(unit));
+        auto radiusHeight = Dimension(attribute[NUM_3], static_cast<Keels::Ace::DimensionUnit>(unit));
         shape->SetWidth(width);
         shape->SetHeight(height);
         shape->SetRadiusWidth(radiusWidth);
         shape->SetRadiusHeight(radiusHeight);
         if (length > NUM_4) {
             auto topLeftRadius = length > NUM_4
-                                     ? Dimension(attribute[NUM_4], static_cast<OHOS::Ace::DimensionUnit>(unit))
+                                     ? Dimension(attribute[NUM_4], static_cast<Keels::Ace::DimensionUnit>(unit))
                                      : Dimension(0);
             auto bottomLeftRadius = length > NUM_5
-                                        ? Dimension(attribute[NUM_5], static_cast<OHOS::Ace::DimensionUnit>(unit))
+                                        ? Dimension(attribute[NUM_5], static_cast<Keels::Ace::DimensionUnit>(unit))
                                         : Dimension(0);
             auto topRightRadius = length > NUM_6
-                                      ? Dimension(attribute[NUM_6], static_cast<OHOS::Ace::DimensionUnit>(unit))
+                                      ? Dimension(attribute[NUM_6], static_cast<Keels::Ace::DimensionUnit>(unit))
                                       : Dimension(0);
             auto bottomRightRadius = length > NUM_7
-                                         ? Dimension(attribute[NUM_7], static_cast<OHOS::Ace::DimensionUnit>(unit))
+                                         ? Dimension(attribute[NUM_7], static_cast<Keels::Ace::DimensionUnit>(unit))
                                          : Dimension(0);
             shape->SetTopLeftRadius(Radius(topLeftRadius));
             shape->SetBottomLeftRadius(Radius(bottomLeftRadius));
@@ -3895,16 +3895,16 @@ void SetClipShape(
     }
     if (std::strcmp(type, "circle") == 0) {
         auto shape = AceType::MakeRefPtr<Circle>();
-        auto width = Dimension(attribute[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(unit));
-        auto height = Dimension(attribute[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(unit));
+        auto width = Dimension(attribute[NUM_0], static_cast<Keels::Ace::DimensionUnit>(unit));
+        auto height = Dimension(attribute[NUM_1], static_cast<Keels::Ace::DimensionUnit>(unit));
         shape->SetWidth(width);
         shape->SetHeight(height);
         ViewAbstract::SetClipShape(frameNode, shape);
     }
     if (std::strcmp(type, "ellipse") == 0) {
         auto shape = AceType::MakeRefPtr<Ellipse>();
-        auto width = Dimension(attribute[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(unit));
-        auto height = Dimension(attribute[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(unit));
+        auto width = Dimension(attribute[NUM_0], static_cast<Keels::Ace::DimensionUnit>(unit));
+        auto height = Dimension(attribute[NUM_1], static_cast<Keels::Ace::DimensionUnit>(unit));
         shape->SetWidth(width);
         shape->SetHeight(height);
         ViewAbstract::SetClipShape(frameNode, shape);
@@ -3917,8 +3917,8 @@ void SetClipPath(ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32 (
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto path = AceType::MakeRefPtr<Path>();
-    auto width = Dimension((*attribute)[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(unit));
-    auto height = Dimension((*attribute)[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(unit));
+    auto width = Dimension((*attribute)[NUM_0], static_cast<Keels::Ace::DimensionUnit>(unit));
+    auto height = Dimension((*attribute)[NUM_1], static_cast<Keels::Ace::DimensionUnit>(unit));
     std::string pathCommands(commands);
     path->SetWidth(width);
     path->SetHeight(height);
@@ -4433,13 +4433,13 @@ void SetMaskShape(ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, A
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     std::string shapeType(type);
-    auto strokeWidth_ = Dimension(strokeWidth, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    auto strokeWidth_ = Dimension(strokeWidth, static_cast<Keels::Ace::DimensionUnit>(unit));
     if (shapeType == "rect") {
         auto shape = AceType::MakeRefPtr<ShapeRect>();
-        auto width = Dimension(attribute[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(unit));
-        auto height = Dimension(attribute[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(unit));
-        auto radiusWidth = Dimension(attribute[NUM_2], static_cast<OHOS::Ace::DimensionUnit>(unit));
-        auto radiusHeight = Dimension(attribute[NUM_3], static_cast<OHOS::Ace::DimensionUnit>(unit));
+        auto width = Dimension(attribute[NUM_0], static_cast<Keels::Ace::DimensionUnit>(unit));
+        auto height = Dimension(attribute[NUM_1], static_cast<Keels::Ace::DimensionUnit>(unit));
+        auto radiusWidth = Dimension(attribute[NUM_2], static_cast<Keels::Ace::DimensionUnit>(unit));
+        auto radiusHeight = Dimension(attribute[NUM_3], static_cast<Keels::Ace::DimensionUnit>(unit));
         shape->SetWidth(width);
         shape->SetHeight(height);
         shape->SetRadiusWidth(radiusWidth);
@@ -4449,16 +4449,16 @@ void SetMaskShape(ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, A
         shape->SetStrokeWidth(strokeWidth);
         if (length > NUM_4) {
             auto topLeftRadius = length > NUM_4
-                                     ? Dimension(attribute[NUM_4], static_cast<OHOS::Ace::DimensionUnit>(unit))
+                                     ? Dimension(attribute[NUM_4], static_cast<Keels::Ace::DimensionUnit>(unit))
                                      : Dimension(0);
             auto bottomLeftRadius = length > NUM_5
-                                        ? Dimension(attribute[NUM_5], static_cast<OHOS::Ace::DimensionUnit>(unit))
+                                        ? Dimension(attribute[NUM_5], static_cast<Keels::Ace::DimensionUnit>(unit))
                                         : Dimension(0);
             auto topRightRadius = length > NUM_6
-                                      ? Dimension(attribute[NUM_6], static_cast<OHOS::Ace::DimensionUnit>(unit))
+                                      ? Dimension(attribute[NUM_6], static_cast<Keels::Ace::DimensionUnit>(unit))
                                       : Dimension(0);
             auto bottomRightRadius = length > NUM_7
-                                         ? Dimension(attribute[NUM_7], static_cast<OHOS::Ace::DimensionUnit>(unit))
+                                         ? Dimension(attribute[NUM_7], static_cast<Keels::Ace::DimensionUnit>(unit))
                                          : Dimension(0);
             shape->SetTopLeftRadius(Radius(topLeftRadius));
             shape->SetBottomLeftRadius(Radius(bottomLeftRadius));
@@ -4468,8 +4468,8 @@ void SetMaskShape(ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, A
         ViewAbstract::SetMask(frameNode, shape);
     } else if (shapeType == "circle") {
         auto shape = AceType::MakeRefPtr<Circle>();
-        auto width = Dimension(attribute[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(1));
-        auto height = Dimension(attribute[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(1));
+        auto width = Dimension(attribute[NUM_0], static_cast<Keels::Ace::DimensionUnit>(1));
+        auto height = Dimension(attribute[NUM_1], static_cast<Keels::Ace::DimensionUnit>(1));
         shape->SetWidth(width);
         shape->SetHeight(height);
         shape->SetColor(Color(fill));
@@ -4478,8 +4478,8 @@ void SetMaskShape(ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, A
         ViewAbstract::SetMask(frameNode, shape);
     } else if (shapeType == "ellipse") {
         auto shape = AceType::MakeRefPtr<Ellipse>();
-        auto width = Dimension(attribute[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(1));
-        auto height = Dimension(attribute[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(1));
+        auto width = Dimension(attribute[NUM_0], static_cast<Keels::Ace::DimensionUnit>(1));
+        auto height = Dimension(attribute[NUM_1], static_cast<Keels::Ace::DimensionUnit>(1));
         shape->SetWidth(width);
         shape->SetHeight(height);
         shape->SetColor(Color(fill));
@@ -4496,11 +4496,11 @@ void SetMaskPath(ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, Ar
     ArkUI_Float32 strokeWidth, const ArkUI_Float32 (*attribute)[2], ArkUI_CharPtr commands, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    auto strokeWidth_ = Dimension(strokeWidth, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    auto strokeWidth_ = Dimension(strokeWidth, static_cast<Keels::Ace::DimensionUnit>(unit));
     CHECK_NULL_VOID(frameNode);
     auto path = AceType::MakeRefPtr<Path>();
-    auto width = Dimension((*attribute)[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(unit));
-    auto height = Dimension((*attribute)[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(unit));
+    auto width = Dimension((*attribute)[NUM_0], static_cast<Keels::Ace::DimensionUnit>(unit));
+    auto height = Dimension((*attribute)[NUM_1], static_cast<Keels::Ace::DimensionUnit>(unit));
     std::string pathCommands(commands);
     path->SetWidth(width);
     path->SetHeight(height);
@@ -4846,16 +4846,16 @@ void SetBlendMode(ArkUINodeHandle node, int32_t blendMode, ArkUI_Int32 blendAppl
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    ViewAbstractModelNG::SetBlendMode(frameNode, static_cast<OHOS::Ace::BlendMode>(blendMode));
-    ViewAbstractModelNG::SetBlendApplyType(frameNode, static_cast<OHOS::Ace::BlendApplyType>(blendApplyTypeValue));
+    ViewAbstractModelNG::SetBlendMode(frameNode, static_cast<Keels::Ace::BlendMode>(blendMode));
+    ViewAbstractModelNG::SetBlendApplyType(frameNode, static_cast<Keels::Ace::BlendApplyType>(blendApplyTypeValue));
 }
 
 void ResetBlendMode(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    ViewAbstractModelNG::SetBlendMode(frameNode, OHOS::Ace::BlendMode::NONE);
-    ViewAbstractModelNG::SetBlendApplyType(frameNode, OHOS::Ace::BlendApplyType::FAST);
+    ViewAbstractModelNG::SetBlendMode(frameNode, Keels::Ace::BlendMode::NONE);
+    ViewAbstractModelNG::SetBlendApplyType(frameNode, Keels::Ace::BlendApplyType::FAST);
 }
 
 void SetMonopolizeEvents(ArkUINodeHandle node, ArkUI_Bool value)
@@ -5517,9 +5517,9 @@ void SetBackgroundImageSizeWithUnit(
     BackgroundImageSize bgImgSize;
     CalcDimension width(valueWidth, static_cast<DimensionUnit>(unit));
     CalcDimension height(valueHeight, static_cast<DimensionUnit>(unit));
-    bgImgSize.SetSizeTypeX(OHOS::Ace::BackgroundImageSizeType::LENGTH);
+    bgImgSize.SetSizeTypeX(Keels::Ace::BackgroundImageSizeType::LENGTH);
     bgImgSize.SetSizeValueX(width.GetNativeValue(DimensionUnit::PX));
-    bgImgSize.SetSizeTypeY(OHOS::Ace::BackgroundImageSizeType::LENGTH);
+    bgImgSize.SetSizeTypeY(Keels::Ace::BackgroundImageSizeType::LENGTH);
     bgImgSize.SetSizeValueY(height.GetNativeValue(DimensionUnit::PX));
     ViewAbstract::SetBackgroundImageSize(frameNode, bgImgSize);
 }
@@ -5983,7 +5983,7 @@ RefPtr<NG::ChainedTransitionEffect> ParseTransition(ArkUITransitionEffectOption*
             animationOption.SetCurve(AceType::Claim(curve));
         } else {
             if (animation.curve < 0 || static_cast<ArkUI_Uint32>(animation.curve) >= CURVES.size()) {
-                animationOption.SetCurve(OHOS::Ace::Curves::EASE_IN_OUT);
+                animationOption.SetCurve(Keels::Ace::Curves::EASE_IN_OUT);
             } else {
                 animationOption.SetCurve(CURVES[animation.curve]);
             }
@@ -6078,21 +6078,21 @@ void SetFocusBoxStyle(ArkUINodeHandle node, ArkUI_Float32 valueMargin, ArkUI_Int
 {
     CHECK_NULL_VOID(node);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    auto marginUnitEnum = static_cast<OHOS::Ace::DimensionUnit>(marginUnit);
-    auto widthUnitEnum = static_cast<OHOS::Ace::DimensionUnit>(widthUnit);
+    auto marginUnitEnum = static_cast<Keels::Ace::DimensionUnit>(marginUnit);
+    auto widthUnitEnum = static_cast<Keels::Ace::DimensionUnit>(widthUnit);
     NG::FocusBoxStyle style;
     if ((hasValue >> 2) & 1) { // 2: margin
         CalcDimension margin = CalcDimension(valueMargin, DimensionUnit::FP);
-        if (marginUnitEnum >= OHOS::Ace::DimensionUnit::PX && marginUnitEnum <= OHOS::Ace::DimensionUnit::CALC &&
-            marginUnitEnum != OHOS::Ace::DimensionUnit::PERCENT) {
+        if (marginUnitEnum >= Keels::Ace::DimensionUnit::PX && marginUnitEnum <= Keels::Ace::DimensionUnit::CALC &&
+            marginUnitEnum != Keels::Ace::DimensionUnit::PERCENT) {
             margin.SetUnit(marginUnitEnum);
         }
         style.margin = margin;
     }
     if ((hasValue >> 1) & 1) { // 1: strokeWidth
         CalcDimension strokeWidth = CalcDimension(valueStrokeWidth, DimensionUnit::FP);
-        if (widthUnitEnum >= OHOS::Ace::DimensionUnit::PX && widthUnitEnum <= OHOS::Ace::DimensionUnit::CALC &&
-            widthUnitEnum != OHOS::Ace::DimensionUnit::PERCENT) {
+        if (widthUnitEnum >= Keels::Ace::DimensionUnit::PX && widthUnitEnum <= Keels::Ace::DimensionUnit::CALC &&
+            widthUnitEnum != Keels::Ace::DimensionUnit::PERCENT) {
             strokeWidth.SetUnit(widthUnitEnum);
         }
         style.strokeWidth = strokeWidth;
@@ -6122,7 +6122,7 @@ ArkUI_Int32 GetNodeUniqueId(ArkUINodeHandle node)
 
 namespace NodeModifier {
 namespace {
-OHOS::Ace::TouchEventInfo globalEventInfo("global");
+Keels::Ace::TouchEventInfo globalEventInfo("global");
 }
 
 const ArkUICommonModifier* GetCommonModifier()
@@ -6470,9 +6470,9 @@ void SetOnClick(ArkUINodeHandle node, void* extraParam)
 
 void ConvertTouchLocationInfoToPoint(const TouchLocationInfo& locationInfo, ArkUITouchPoint& touchPoint, bool usePx)
 {
-    const OHOS::Ace::Offset& globalLocation = locationInfo.GetGlobalLocation();
-    const OHOS::Ace::Offset& localLocation = locationInfo.GetLocalLocation();
-    const OHOS::Ace::Offset& screenLocation = locationInfo.GetScreenLocation();
+    const Keels::Ace::Offset& globalLocation = locationInfo.GetGlobalLocation();
+    const Keels::Ace::Offset& localLocation = locationInfo.GetLocalLocation();
+    const Keels::Ace::Offset& screenLocation = locationInfo.GetScreenLocation();
     touchPoint.id = locationInfo.GetFingerId();
     double density = usePx ? 1 : PipelineBase::GetCurrentDensity();
     touchPoint.nodeX = localLocation.GetX() / density;
@@ -6826,4 +6826,4 @@ void ResetOnMouse(ArkUINodeHandle node)
     ViewAbstract::DisableOnMouse(frameNode);
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

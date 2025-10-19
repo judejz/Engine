@@ -25,7 +25,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/theme/theme_attributes.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr char COLOR_VALUE_PREFIX[] = "$color:";
@@ -483,4 +483,4 @@ uint32_t ResourceAdapterImpl::GetSymbolById(uint32_t resId) const
     resourceManger_->GetSymbolById(resId, result);
     return result;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

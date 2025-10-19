@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/canvas/canvas_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<CanvasModel> CanvasModel::instance_ = nullptr;
 std::mutex CanvasModel::mutex_;
 CanvasModel* CanvasModel::GetInstance()
@@ -45,9 +45,9 @@ CanvasModel* CanvasModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 CanvasModel* CanvasModel::GetInstanceNG()
 {
     if (!instance_) {
@@ -58,9 +58,9 @@ CanvasModel* CanvasModel::GetInstanceNG()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<AceType> CanvasModelNG::Create()
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -130,4 +130,4 @@ RefPtr<FrameNode> CanvasModelNG::CreateFrameNode(int32_t nodeId)
         V2::CANVAS_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<CanvasPattern>(); });
     return frameNode;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

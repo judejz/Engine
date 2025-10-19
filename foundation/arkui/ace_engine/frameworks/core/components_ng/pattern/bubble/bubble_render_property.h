@@ -22,7 +22,7 @@
 #include "core/components/common/properties/placement.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // PaintProperty are used to set render properties.
 class BubbleRenderProperty : public PaintProperty {
@@ -73,6 +73,6 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(BubbleRenderProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_BUBBLE_BUBBLE_RENDER_PROPERTY_H

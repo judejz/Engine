@@ -21,7 +21,7 @@
 
 #include "common/rs_common_def.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 template<typename T>
 class Vector4 {
@@ -501,5 +501,5 @@ bool Vector4<T>::IsInfinite() const
     return std::isinf(data_[0]) || std::isinf(data_[1]) || std::isinf(data_[2]) || std::isinf(data_[3]);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_COMMON_RS_VECTOR4_H

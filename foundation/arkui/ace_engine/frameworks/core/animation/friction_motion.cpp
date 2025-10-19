@@ -18,7 +18,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr float UNIT_CONVERT = 1000.0f;
@@ -131,4 +131,4 @@ std::string FrictionMotion::GetMotionType() const
     return "friction";
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

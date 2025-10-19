@@ -20,7 +20,7 @@
 #include <platform/ohos/rs_irender_service.h>
 #include <platform/ohos/rs_irender_service_ipc_interface_code.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSRenderServiceProxy : public IRemoteProxy<RSIRenderService> {
@@ -35,6 +35,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_TRANSACTION_RS_RENDER_SERVICE_PROXY_H

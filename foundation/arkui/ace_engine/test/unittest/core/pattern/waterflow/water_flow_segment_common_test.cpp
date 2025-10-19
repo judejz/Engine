@@ -17,7 +17,7 @@
 
 // mock
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WaterFlowSegmentCommonTest : public WaterFlowTestNg {
 protected:
     void GetInstance() override
@@ -991,4 +991,4 @@ HWTEST_F(WaterFlowSegmentCommonTest, overScroll001, TestSize.Level1)
     EXPECT_EQ(GetChildY(frameNode_, 36), 497.0f);
     EXPECT_TRUE(info->offsetEnd_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

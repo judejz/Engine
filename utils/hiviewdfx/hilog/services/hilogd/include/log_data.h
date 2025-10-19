@@ -23,7 +23,7 @@
 #include <hilog/log.h>
 #include <hilog_common.h>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 struct HilogData {
     uint16_t len; /* tag length plus fmt length include '\0' */
@@ -97,5 +97,5 @@ struct HilogData {
     }
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif /* HILOG_DATA_H */

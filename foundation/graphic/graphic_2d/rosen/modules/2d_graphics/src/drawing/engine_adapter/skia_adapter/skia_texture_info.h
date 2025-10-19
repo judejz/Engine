@@ -21,7 +21,7 @@
 
 #include "image/image.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaTextureInfo {
@@ -49,5 +49,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // SKIA_TEXTURE_INFO_H

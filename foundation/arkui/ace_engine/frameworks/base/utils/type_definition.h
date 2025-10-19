@@ -18,11 +18,11 @@
 
 #include <chrono>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // nano seconds.
 using TimeStamp = std::chrono::high_resolution_clock::time_point;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_TYPE_DEFINITION_H

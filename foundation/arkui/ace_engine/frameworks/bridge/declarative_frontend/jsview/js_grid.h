@@ -20,7 +20,7 @@
 #include "frameworks/core/components/grid_layout/grid_layout_component.h"
 #include "core/components_ng/pattern/grid/grid_model_ng.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSGrid : public JSScrollableBase {
 public:
@@ -69,5 +69,5 @@ public:
     static void JsOnScrollFrameBegin(const JSCallbackInfo& args);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_GRID_H

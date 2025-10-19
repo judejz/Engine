@@ -45,7 +45,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct TestProperty {
     std::optional<std::string> xcId = std::nullopt;
     std::optional<XComponentType> xcType = std::nullopt;
@@ -1358,4 +1358,4 @@ HWTEST_F(XComponentTestNg, XComponentImageAnalyzerTest, TestSize.Level1)
     pattern->imageAnalyzerManager_ = nullptr;
     EXPECT_FALSE(pattern->IsSupportImageAnalyzerFeature());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

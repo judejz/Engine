@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {}
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

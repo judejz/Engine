@@ -32,7 +32,7 @@
 #include "core/event/touch_event.h"
 #include "core/focus/focus_node.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace NG {
 class FrameNode;
 class SelectOverlayManager;
@@ -310,6 +310,6 @@ private:
     int32_t lastDownFingerNumber_ = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_EVENT_MANAGER_H

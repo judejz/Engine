@@ -19,7 +19,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/svg/parse/svg_fe.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgFeComposite : public SvgFe {
     DECLARE_ACE_TYPE(SvgFeComposite, SvgFe);
@@ -39,6 +39,6 @@ private:
     SvgFeCompositeAttribute feCompositeAttr_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_FE_COMPOSITE_H

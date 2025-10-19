@@ -22,7 +22,7 @@
 #include "common/rs_common_def.h"
 #include "animation/rs_frame_rate_range.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSC_EXPORT RSFrameRateLinker {
@@ -47,6 +47,6 @@ private:
     bool isEnabled_ = true;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_FRAME_RATE_LINKER_H

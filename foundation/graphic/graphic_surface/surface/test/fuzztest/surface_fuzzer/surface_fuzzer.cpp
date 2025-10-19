@@ -24,7 +24,7 @@
 #include "sync_fence.h"
 #include <iostream>
 
-namespace OHOS {
+namespace Keels {
 namespace {
 const uint8_t* g_data = nullptr;
 size_t g_size = 0;
@@ -96,9 +96,9 @@ void SurfaceFuzzTest2()
     std::vector<uint8_t> metaDatas2 = { metaData2 };
 
     // test
-    sptr<OHOS::IConsumerSurface> cSurface = OHOS::IConsumerSurface::Create(name, isShared);
+    sptr<Keels::IConsumerSurface> cSurface = Keels::IConsumerSurface::Create(name, isShared);
     auto producer = cSurface->GetProducer();
-    sptr<OHOS::Surface> pSurface = OHOS::Surface::CreateSurfaceAsProducer(producer);
+    sptr<Keels::Surface> pSurface = Keels::Surface::CreateSurfaceAsProducer(producer);
 
     pSurface->SetUserData(key, val);
     pSurface->IsSupportedAlloc(infos, supporteds);
@@ -145,10 +145,10 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     std::string appFrameworkType = GetStringFromData(STR_LEN);
 
     // test
-    sptr<OHOS::IConsumerSurface> cSurface = OHOS::IConsumerSurface::Create(name, isShared);
+    sptr<Keels::IConsumerSurface> cSurface = Keels::IConsumerSurface::Create(name, isShared);
     auto producer = cSurface->GetProducer();
-    sptr<OHOS::Surface> pSurface = OHOS::Surface::CreateSurfaceAsProducer(producer);
-    sptr<OHOS::SurfaceBuffer> buffer = new SurfaceBufferImpl(seqNum);
+    sptr<Keels::Surface> pSurface = Keels::Surface::CreateSurfaceAsProducer(producer);
+    sptr<Keels::SurfaceBuffer> buffer = new SurfaceBufferImpl(seqNum);
     sptr<SyncFence> syncFence = SyncFence::INVALID_FENCE;
     int32_t fenceFd = syncFence->Get();
 
@@ -177,12 +177,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
 
     return true;
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

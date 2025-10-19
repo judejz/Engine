@@ -23,7 +23,7 @@
 #include "rosen_text/symbol_animation_config.h"
 #include "symbol_engine/hm_symbol_run.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 using ParagraphPainter = skia::textlayout::ParagraphPainter;
@@ -51,7 +51,7 @@ public:
     void restore() override;
 
     void SetAnimation(
-        std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc)
+        std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc)
     {
         if (animationFunc != nullptr) {
             animationFunc_ = animationFunc;
@@ -66,13 +66,13 @@ public:
 private:
     Drawing::Canvas* canvas_;
     const std::vector<PaintRecord>& paints_;
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
+    std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
         nullptr;
     uint64_t symbolCount_ = 0;
     uint32_t paragraphId_ = 0;
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_DRAWING_PAINTER_IMPL_H

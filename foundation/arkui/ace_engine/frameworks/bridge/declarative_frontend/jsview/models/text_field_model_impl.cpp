@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 #include "core/pipeline/pipeline_context.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const std::vector<std::string> INPUT_FONT_FAMILY_VALUE = { "sans-serif" };
 constexpr Dimension INNER_PADDING = 0.0_vp;
@@ -72,7 +72,7 @@ void InitTextAreaDefaultStyle()
 {
     auto boxComponent = ViewStackProcessor::GetInstance()->GetBoxComponent();
     auto* stack = ViewStackProcessor::GetInstance();
-    auto textAreaComponent = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto textAreaComponent = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     auto pipeline = PipelineBase::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
     auto theme = pipeline->GetThemeManager()->GetTheme<TextFieldTheme>();
@@ -328,7 +328,7 @@ void TextFieldModelImpl::SetFontSize(const Dimension& value)
 void TextFieldModelImpl::SetFontWeight(FontWeight value)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     auto textStyle = component->GetEditingStyle();
     textStyle.SetFontWeight(value);
@@ -338,7 +338,7 @@ void TextFieldModelImpl::SetFontWeight(FontWeight value)
 void TextFieldModelImpl::SetTextColor(const Color& value)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     auto textStyle = component->GetEditingStyle();
     textStyle.SetTextColor(value);
@@ -348,7 +348,7 @@ void TextFieldModelImpl::SetTextColor(const Color& value)
 void TextFieldModelImpl::SetFontStyle(FontStyle value)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     auto textStyle = component->GetEditingStyle();
     textStyle.SetFontStyle(value);
@@ -358,7 +358,7 @@ void TextFieldModelImpl::SetFontStyle(FontStyle value)
 void TextFieldModelImpl::SetFontFamily(const std::vector<std::string>& value)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     auto textStyle = component->GetEditingStyle();
     textStyle.SetFontFamilies(value);
@@ -369,7 +369,7 @@ void TextFieldModelImpl::SetInputFilter(
     const std::string& value, const std::function<void(const std::string&)>& onError)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     component->SetInputFilter(value);
 
@@ -381,7 +381,7 @@ void TextFieldModelImpl::SetInputFilter(
 void TextFieldModelImpl::SetShowPasswordIcon(bool value)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     component->SetShowPasswordIcon(value);
 }
@@ -389,7 +389,7 @@ void TextFieldModelImpl::SetShowPasswordIcon(bool value)
 void TextFieldModelImpl::SetOnEditChanged(std::function<void(bool)>&& func)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     component->SetOnEditChanged(std::move(func));
 }
@@ -397,7 +397,7 @@ void TextFieldModelImpl::SetOnEditChanged(std::function<void(bool)>&& func)
 void TextFieldModelImpl::SetOnSubmit(std::function<void(int32_t)>&& func)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     component->SetOnSubmit(std::move(func));
 }
@@ -405,7 +405,7 @@ void TextFieldModelImpl::SetOnSubmit(std::function<void(int32_t)>&& func)
 void TextFieldModelImpl::SetOnChange(std::function<void(const std::string&, PreviewText&)>&& func)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     auto onChange = [func](const std::string& value) {
         if (!func) {
@@ -419,7 +419,7 @@ void TextFieldModelImpl::SetOnChange(std::function<void(const std::string&, Prev
 void TextFieldModelImpl::SetOnCopy(std::function<void(const std::string&)>&& func)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     component->SetOnCopy(std::move(func));
 }
@@ -427,7 +427,7 @@ void TextFieldModelImpl::SetOnCopy(std::function<void(const std::string&)>&& fun
 void TextFieldModelImpl::SetOnCut(std::function<void(const std::string&)>&& func)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     component->SetOnCut(std::move(func));
 }
@@ -435,7 +435,7 @@ void TextFieldModelImpl::SetOnCut(std::function<void(const std::string&)>&& func
 void TextFieldModelImpl::SetOnPaste(std::function<void(const std::string&)>&& func)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     component->SetOnPaste(std::move(func));
 }
@@ -451,7 +451,7 @@ void TextFieldModelImpl::SetBackgroundColor(const Color& color, bool tmp)
         return;
     }
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     component->SetBgColor(color);
 }
@@ -480,7 +480,7 @@ void TextFieldModelImpl::SetPadding(const NG::PaddingProperty& newPadding, Edge 
 void TextFieldModelImpl::SetBackBorder()
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::TextFieldComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::TextFieldComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
     auto decoration = component->GetDecoration();
     CHECK_NULL_VOID(decoration);
@@ -524,7 +524,7 @@ void TextFieldModelImpl::SetFocusableAndFocusNode()
 
 void TextFieldModelImpl::UpdateDecoration(const RefPtr<BoxComponent>& boxComponent,
     const RefPtr<TextFieldComponent>& component, const Border& boxBorder,
-    const OHOS::Ace::RefPtr<OHOS::Ace::TextFieldTheme>& textFieldTheme)
+    const Keels::Ace::RefPtr<Keels::Ace::TextFieldTheme>& textFieldTheme)
 {
     if (!textFieldTheme) {
         LOGI("UpdateDecoration: textFieldTheme is null.");
@@ -559,4 +559,4 @@ void TextFieldModelImpl::UpdateDecoration(const RefPtr<BoxComponent>& boxCompone
         boxComponent->SetBackDecoration(boxDecoration);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -31,7 +31,7 @@
 #include "core/components_ng/render/drawing.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT TxtFontCollection : public FontCollection {
     DECLARE_ACE_TYPE(TxtFontCollection, FontCollection)
@@ -64,6 +64,6 @@ private:
 #endif
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_TXT_FONT_COLLECTION_H

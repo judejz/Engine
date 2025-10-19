@@ -19,8 +19,8 @@
 #include "core/components/calendar/calendar_component_v2.h"
 #include "core/components_ng/pattern/calendar/calendar_model.h"
 
-namespace OHOS::Ace::Framework {
-class CalendarModelImpl : public OHOS::Ace::CalendarModel {
+namespace Keels::Ace::Framework {
+class CalendarModelImpl : public Keels::Ace::CalendarModel {
 public:
     void Create(const CalendarModelData& calendarModelData) override;
     void SetOffDays(const std::string& offDays) override;
@@ -41,5 +41,5 @@ public:
 private:
     static RefPtr<CalendarComponentV2> GetComponent();
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_CALENDAR_MODEL_IMPL_H

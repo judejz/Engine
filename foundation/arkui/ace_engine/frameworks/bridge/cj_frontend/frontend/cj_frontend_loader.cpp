@@ -23,7 +23,7 @@
 #include "bridge/cj_frontend/frontend/cj_page_router.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace Framework {
 bool LoadNativeView(const sptr<NativeView>& view)
 {
@@ -51,4 +51,4 @@ void* OHOS_ACE_CreateCJFrontend(bool useNewPipeline, bool isStageModel)
     return frontend_;
 }
 } // namespace Framework
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

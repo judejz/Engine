@@ -30,7 +30,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSCanvasDrawingNodeTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -156,4 +156,4 @@ HWTEST_F(RSCanvasDrawingNodeTest, GetPixelmapTest, TestSize.Level1)
     res = drawingNode->GetPixelmap(pixelmap, drawCmdList, &rect);
     EXPECT_EQ(res, false);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

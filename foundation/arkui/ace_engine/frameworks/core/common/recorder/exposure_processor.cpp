@@ -18,7 +18,7 @@
 #include "core/common/recorder/event_recorder.h"
 #include "core/common/recorder/node_data_cache.h"
 
-namespace OHOS::Ace::Recorder {
+namespace Keels::Ace::Recorder {
 ExposureProcessor::ExposureProcessor(const std::string& pageUrl, const std::string& inspectorId) : pageUrl_(pageUrl)
 {
     if (!inspectorId.empty()) {
@@ -69,4 +69,4 @@ void ExposureProcessor::OnVisibleChange(bool isVisible, const std::string& param
         }
     }
 }
-} // namespace OHOS::Ace::Recorder
+} // namespace Keels::Ace::Recorder

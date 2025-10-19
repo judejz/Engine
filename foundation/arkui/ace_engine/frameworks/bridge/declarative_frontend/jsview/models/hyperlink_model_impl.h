@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/hyperlink/hyperlink_model.h"
 #include "core/components/hyperlink/hyperlink_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class ACE_EXPORT HyperlinkModelImpl : public HyperlinkModel {
 public:
     void Create(const std::string& address, const std::string& summary) override;
@@ -30,6 +30,6 @@ public:
 private:
     RefPtr<HyperlinkComponent> GetComponent();
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_HYPERLINK_MODEL_IMPL_H

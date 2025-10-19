@@ -28,7 +28,7 @@
 extern "C" {
 extern char* __progname;
 }
-namespace OHOS {
+namespace Keels {
 namespace Media {
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 std::string getCurrentProcessName()
@@ -171,4 +171,4 @@ bool ImageSystemProperties::GetMediaLibraryAstcEnabled()
 }
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

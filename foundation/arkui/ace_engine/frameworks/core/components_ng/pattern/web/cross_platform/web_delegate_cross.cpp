@@ -17,7 +17,7 @@
 
 #include "bridge/frontend_delegate/frontend_delegate_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr char WEB_METHOD_RELOAD[] = "reload";
 constexpr char WEB_METHOD_ROUTER_BACK[] = "routerBack";
@@ -680,7 +680,7 @@ void WebDelegateCross::CreatePluginResource(
 
             std::string pageUrl;
             int32_t pageId;
-            OHOS::Ace::Framework::DelegateClient::GetInstance().GetWebPageUrl(pageUrl, pageId);
+            Keels::Ace::Framework::DelegateClient::GetInstance().GetWebPageUrl(pageUrl, pageId);
 
             std::stringstream paramStream;
             paramStream << NTC_PARAM_WEB << WEB_PARAM_EQUALS << webDelegate->id_ << WEB_PARAM_AND << NTC_PARAM_WIDTH
@@ -1678,4 +1678,4 @@ void WebDelegateCross::SetDrawRect(int32_t x, int32_t y, int32_t width, int32_t 
 {
     // cross platform is not support now;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

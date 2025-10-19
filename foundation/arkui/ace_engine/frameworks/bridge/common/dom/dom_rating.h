@@ -19,7 +19,7 @@
 #include "core/components/rating/rating_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMRating final : public DOMNode {
     DECLARE_ACE_TYPE(DOMRating, DOMNode);
@@ -55,6 +55,6 @@ private:
     std::pair<std::string, bool> backgroundSrc_ { "", false };
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_RATING_H

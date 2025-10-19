@@ -33,7 +33,7 @@ constexpr uint32_t DEFAULT_DRAWING_CANVAS_WIDTH = 10;
 constexpr uint32_t DEFAULT_DRAWING_CANVAS_HEIGHT = 10;
 } // namespace
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderEngineTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -639,4 +639,4 @@ HWTEST_F(RSRenderEngineTest, CaptureSingleSurfaceNodeWithUni002, Function | Smal
         visitor_->CaptureSingleSurfaceNodeWithUni(*surfaceNode);
     }
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

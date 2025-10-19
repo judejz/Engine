@@ -22,7 +22,7 @@
 #include "core/common/container.h"
 #include "frameworks/core/common/ace_engine.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 static const std::string CONVER_FAILED = "error";
 // Register the native method of jni in java.
@@ -693,4 +693,4 @@ int32_t BridgeJni::GetCurrentInstanceId()
 {
     return g_currentInstanceId;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

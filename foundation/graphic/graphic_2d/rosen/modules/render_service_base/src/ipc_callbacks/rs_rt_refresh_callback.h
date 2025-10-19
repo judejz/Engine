@@ -19,7 +19,7 @@
 #include <functional>
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSRTRefreshCallback {
 public:
@@ -36,6 +36,6 @@ private:
     friend class RSSurfaceNode;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_RT_REFRESH_CALLBACK_H

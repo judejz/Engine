@@ -26,7 +26,7 @@
 #include "pipeline/rs_surface_render_node.h"
 #include "visitor/rs_node_visitor.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSC_EXPORT RSDividedUICapture {
@@ -80,6 +80,6 @@ private:
     float scaleY_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RS_DIVIDED_UI_CAPTURE

@@ -32,7 +32,7 @@
 #include "core/components_ng/pattern/text_clock/text_clock_model_ng.h"
 #include "core/event/time/time_change_listener.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct TextClockFormatElement {
     char elementKey;
     int32_t formatElementNum = 0;
@@ -168,6 +168,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(TextClockPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_CLOCK_PATTERN_H

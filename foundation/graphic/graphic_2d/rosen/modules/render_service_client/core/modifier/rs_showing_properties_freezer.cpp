@@ -23,7 +23,7 @@
 #include "ui/rs_node.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSShowingPropertiesFreezer::RSShowingPropertiesFreezer(NodeId id) : id_(id) {}
 
@@ -251,4 +251,4 @@ std::optional<float> RSShowingPropertiesFreezer::GetDynamicDimDegree() const
     return GetPropertyImpl<float, RSModifierType::DYNAMIC_DIM_DEGREE>();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

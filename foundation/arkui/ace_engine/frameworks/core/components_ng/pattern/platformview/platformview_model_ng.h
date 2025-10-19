@@ -19,7 +19,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class FrameNode;
 
 class ACE_EXPORT PlatformViewModelNG {
@@ -32,5 +32,5 @@ private:
     static std::unique_ptr<PlatformViewModelNG> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORMVIEW_MODEL_NG_H

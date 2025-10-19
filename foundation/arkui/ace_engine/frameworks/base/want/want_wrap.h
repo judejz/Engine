@@ -22,12 +22,12 @@
 
 typedef struct napi_value__* napi_value;
 typedef struct napi_env__* napi_env;
-namespace OHOS::AAFwk {
+namespace Keels::AAFwk {
 class Want;
 class WantParams;
-} // namespace OHOS::AAFwk
+} // namespace Keels::AAFwk
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class WantParamsWrap : public AceType {
     DECLARE_ACE_TYPE(WantParamsWrap, AceType);
 
@@ -39,17 +39,17 @@ class ACE_EXPORT WantWrap : public AceType {
     DECLARE_ACE_TYPE(WantWrap, AceType);
 
 public:
-    static napi_value ConvertToNativeValue(const OHOS::AAFwk::Want& want, napi_env env);
-    static napi_value ConvertParamsToNativeValue(const OHOS::AAFwk::WantParams& wantParams, napi_env env);
+    static napi_value ConvertToNativeValue(const Keels::AAFwk::Want& want, napi_env env);
+    static napi_value ConvertParamsToNativeValue(const Keels::AAFwk::WantParams& wantParams, napi_env env);
     static RefPtr<WantWrap> CreateWantWrap(napi_env env, napi_value value);
     static RefPtr<WantWrap> CreateWantWrap(const std::string& bundleName, const std::string& abilityName);
 
     virtual void SetWantParamsFromWantWrap(void* want) = 0;
     virtual void SetWantParam(const std::map<std::string, std::string>& params) = 0;
     virtual std::string ToString() const = 0;
-    virtual const OHOS::AAFwk::Want& GetWant() const = 0;
+    virtual const Keels::AAFwk::Want& GetWant() const = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_WANT_WRAP_H

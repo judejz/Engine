@@ -21,8 +21,8 @@
 #include "media_errors.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace ImagePlugin {
 class WebpEncoderTest : public testing::Test {
 public:
@@ -1004,4 +1004,4 @@ HWTEST_F(WebpEncoderTest, DoTransformGrayTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "WebpEncoderTest: DoTransformGrayTest001 end";
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

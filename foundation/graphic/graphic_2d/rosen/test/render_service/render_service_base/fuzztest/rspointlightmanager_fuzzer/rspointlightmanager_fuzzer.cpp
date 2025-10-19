@@ -27,7 +27,7 @@
 
 #include "property/rs_point_light_manager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSPointLightManager* instance = RSPointLightManager::Instance();
@@ -229,21 +229,21 @@ bool DoCheckIlluminated(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoRegisterLightSource(data, size);             // RegisterLightSource
-    OHOS::Rosen::DoRegisterIlluminated(data, size);             // RegisterIlluminated
-    OHOS::Rosen::DoUnRegisterLightSource(data, size);           // UnRegisterLightSource
-    OHOS::Rosen::DoUnRegisterIlluminated(data, size);           // UnRegisterIlluminated
-    OHOS::Rosen::DoAddDirtyLightSource(data, size);             // AddDirtyLightSource
-    OHOS::Rosen::DoAddDirtyIlluminated(data, size);             // AddDirtyIlluminated
-    OHOS::Rosen::DoPrepareLight(data, size);                    // PrepareLight
-    OHOS::Rosen::DoCalculateLightPosForIlluminated(data, size); // CalculateLightPosForIlluminated
-    OHOS::Rosen::DoSetScreenRotation(data, size);               // SetScreenRotation
-    OHOS::Rosen::DoCheckIlluminated(data, size);                // CheckIlluminated
+    Keels::Rosen::DoRegisterLightSource(data, size);             // RegisterLightSource
+    Keels::Rosen::DoRegisterIlluminated(data, size);             // RegisterIlluminated
+    Keels::Rosen::DoUnRegisterLightSource(data, size);           // UnRegisterLightSource
+    Keels::Rosen::DoUnRegisterIlluminated(data, size);           // UnRegisterIlluminated
+    Keels::Rosen::DoAddDirtyLightSource(data, size);             // AddDirtyLightSource
+    Keels::Rosen::DoAddDirtyIlluminated(data, size);             // AddDirtyIlluminated
+    Keels::Rosen::DoPrepareLight(data, size);                    // PrepareLight
+    Keels::Rosen::DoCalculateLightPosForIlluminated(data, size); // CalculateLightPosForIlluminated
+    Keels::Rosen::DoSetScreenRotation(data, size);               // SetScreenRotation
+    Keels::Rosen::DoCheckIlluminated(data, size);                // CheckIlluminated
     return 0;
 }

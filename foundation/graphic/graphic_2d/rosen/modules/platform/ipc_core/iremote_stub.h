@@ -20,7 +20,7 @@
 #include "iremote_broker.h"
 #include "ipc_object_stub.h"
 
-namespace OHOS {
+namespace Keels {
 template<typename INTERFACE>
 class IRemoteStub : public IPCObjectStub, public INTERFACE {
 public:
@@ -45,5 +45,5 @@ sptr<IRemoteObject> IRemoteStub<INTERFACE>::AsObject()
 {
     return this;
 }
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_IPC_IREMOTE_STUB_H

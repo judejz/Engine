@@ -17,7 +17,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr double DEFAULT_SPRING_MASS = 1.0;
@@ -85,4 +85,4 @@ bool ScrollMotion::IsCompleted()
     return springMotion_->IsCompleted();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

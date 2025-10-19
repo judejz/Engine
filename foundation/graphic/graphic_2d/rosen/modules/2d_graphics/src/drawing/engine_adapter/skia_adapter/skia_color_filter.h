@@ -20,7 +20,7 @@
 
 #include "impl_interface/color_filter_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaColorFilter : public ColorFilterImpl {
@@ -61,5 +61,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

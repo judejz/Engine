@@ -42,7 +42,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float METHOD_VALUE = 2.0f;
 constexpr float METHOD_MAX = 3.0f;
@@ -2011,4 +2011,4 @@ HWTEST_F(GaugeTestNg, GaugePrivacySensitiveTest001, TestSize.Level1)
     pattern_->OnSensitiveStyleChange(true);
     EXPECT_EQ(textPattern->IsSensitiveEnalbe(), true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

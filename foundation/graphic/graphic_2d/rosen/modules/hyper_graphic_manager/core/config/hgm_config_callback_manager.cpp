@@ -19,7 +19,7 @@
 #include "hgm_frame_rate_manager.h"
 #include "hgm_log.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 std::once_flag HgmConfigCallbackManager::createFlag_;
 sptr<HgmConfigCallbackManager> HgmConfigCallbackManager::instance_ = nullptr;
 
@@ -177,4 +177,4 @@ void HgmConfigCallbackManager::UnRegisterHgmConfigChangeCallback(pid_t pid)
         HGM_LOGD("HgmRefreshRateModeCallbackManager %{public}s : remove a remote callback succeed.", __func__);
     }
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

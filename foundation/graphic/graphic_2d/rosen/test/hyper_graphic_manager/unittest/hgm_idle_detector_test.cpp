@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const std::string bufferName = "frameBuffer";
@@ -282,4 +282,4 @@ HWTEST_F(HgmIdleDetectorTest, GetTouchUpExpectFPS002, Function | SmallTest | Lev
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

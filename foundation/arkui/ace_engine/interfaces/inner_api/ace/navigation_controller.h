@@ -18,7 +18,7 @@
 
 #include <memory>
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 #ifndef ACE_EXPORT
 #define ACE_EXPORT __attribute__((visibility("default")))
@@ -78,5 +78,5 @@ public:
     virtual void DeletePIPMode(int32_t handle) {};
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_CONTROLLER_H

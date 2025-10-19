@@ -19,7 +19,7 @@
 #include <string>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 struct RunningProcessInfo {
@@ -29,5 +29,5 @@ struct RunningProcessInfo {
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_INNER_API_APP_MANAGER_RUNNING_PROCESS_INFO_H

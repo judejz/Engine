@@ -35,9 +35,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::string TEXT_TIMER_FORMAT = "HH:mm:ss.SSS";
@@ -1993,4 +1993,4 @@ HWTEST_F(TextTimerBuilderTestNg, TextTimerTest042, TestSize.Level1)
     pattern->SetBuilderFunc(thirdNode);
     pattern->BuildContentModifierNode();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

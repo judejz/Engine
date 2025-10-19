@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/shape/path_model_ng.h"
 #include "core/components/common/layout/constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void SetPathCommands(ArkUINodeHandle node, ArkUI_CharPtr commands)
 {
@@ -51,4 +51,4 @@ const CJUIPathModifier* GetCJUIPathModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -22,7 +22,7 @@
 
 #include "drawing/draw/core_canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API Canvas : public CoreCanvas {
@@ -115,5 +115,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

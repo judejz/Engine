@@ -33,7 +33,7 @@
 #include <string>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 
 /**
  * @ingroup StringOperation
@@ -264,7 +264,7 @@ int GetUtf16ToUtf8Length(const std::u16string& str16);
  */
 int Char16ToChar8(const std::u16string& str16, char *buffer, int bufferLen);
 #endif
-} // namespace OHOS
+} // namespace Keels
 
 #endif // STRING_EX_H
 

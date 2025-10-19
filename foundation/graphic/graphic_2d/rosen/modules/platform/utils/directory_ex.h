@@ -20,7 +20,7 @@
 #include <vector>
 #include <sys/stat.h>
 
-namespace OHOS {
+namespace Keels {
 
 /**
  * @brief Get the full absolute path to the current program.
@@ -142,5 +142,5 @@ bool ChangeModeDirectory(const std::string& path, const mode_t& mode);
  * @return Return true if get success, else false.
  */
 bool PathToRealPath(const std::string& path, std::string& realPath);
-} // namespace OHOS
+} // namespace Keels
 #endif

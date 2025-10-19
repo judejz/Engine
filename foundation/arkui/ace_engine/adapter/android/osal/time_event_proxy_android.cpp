@@ -14,7 +14,7 @@
  */
 #include "core/event/time/time_event_proxy.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<TimeEventProxy> TimeEventProxy::instance_;
 std::mutex TimeEventProxy::mutex_;
 
@@ -22,4 +22,4 @@ TimeEventProxy* TimeEventProxy::GetInstance()
 {
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

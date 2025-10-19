@@ -19,7 +19,7 @@
 #include <future>
 #include <refbase.h>
 
-namespace OHOS {
+namespace Keels {
 class NativeSurface : public RefBase {
     friend class SurfaceDelegate;
 
@@ -72,5 +72,5 @@ private:
 
     std::mutex mutex_;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // INTERFACES_INNERKITS_SURFACE_NATIVE_SURFACE_H

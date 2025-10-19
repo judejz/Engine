@@ -17,7 +17,7 @@
 
 #include <set>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr char COLOR_VALUE_PREFIX[] = "$color:";
 constexpr char RES_TAG[] = "resource:///";
@@ -105,4 +105,4 @@ void ResourceThemeStyle::OnParseStyle()
             .value = RefPtr<ThemeStyle>(std::move(patternStyle)) };
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

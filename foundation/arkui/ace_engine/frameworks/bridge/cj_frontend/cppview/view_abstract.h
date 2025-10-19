@@ -62,7 +62,7 @@ struct FfiTextMenuItem {
 typedef VectorTextMenuItemHandle (*CjOnCreateMenu)(VectorTextMenuItemHandle);
 typedef bool (*CjOnMenuItemClick)(FfiTextMenuItem, int32_t, int32_t);
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class ResourceType : uint32_t {
     COLOR = 10001,
     FLOAT,
@@ -79,7 +79,7 @@ enum class ResourceType : uint32_t {
 };
 }
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 RefPtr<ResourceObject> GetResourceObjectByBundleAndModule(const NativeResourceObject& obj);
 RefPtr<ResourceWrapper> CreateResourceWrapper(const NativeResourceObject& obj, RefPtr<ResourceObject>& resourceObject);
 
@@ -100,8 +100,8 @@ enum class CJResponseType : int32_t {
     LONGPRESS,
 };
 
-class ACE_EXPORT ViewAbstract : public OHOS::FFI::FFIData {
-    DECL_TYPE(ViewAbstract, OHOS::FFI::FFIData)
+class ACE_EXPORT ViewAbstract : public Keels::FFI::FFIData {
+    DECL_TYPE(ViewAbstract, Keels::FFI::FFIData)
 public:
     ViewAbstract() : FFIData() {}
 
@@ -154,5 +154,5 @@ private:
     static void ParseOnMenuItemClick(
         CjOnMenuItemClick& cjOnMenuItemClick, NG::OnMenuItemClickCallback& onMenuItemClick);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_VIEW_ABSTRACT_H

@@ -49,7 +49,7 @@
 #include "core/components/common/properties/text_style.h"
 #include "frameworks/bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 constexpr int32_t OFFSET_VALUE_NUMBER = 2;
 constexpr uint8_t UTF8_CHARATER_HEAD = 0xc0;
@@ -522,6 +522,6 @@ inline std::string ParserPluralResource(
     return valueStr;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_UTILS_UTILS_H

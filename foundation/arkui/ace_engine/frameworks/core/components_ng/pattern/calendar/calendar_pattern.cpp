@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/swiper/swiper_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void CalendarPattern::OnAttachToFrameNode()
 {
     auto host = GetHost();
@@ -450,4 +450,4 @@ void CalendarPattern::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspec
         swiperLayoutProperty->GetDirection().value_or(Axis::HORIZONTAL) == Axis::VERTICAL ? "0" : "1", filter);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

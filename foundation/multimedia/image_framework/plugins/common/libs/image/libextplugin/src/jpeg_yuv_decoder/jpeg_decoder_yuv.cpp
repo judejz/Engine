@@ -24,9 +24,9 @@
 #include "securec.h"
 #include "jpegint.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
 const std::string YUV_LIB_PATH = "libyuv.z.so";
 
@@ -606,4 +606,4 @@ int JpegDecoderYuv::ConvertFromGray(YuvPlaneInfo& srcPlaneInfo)
 }
 
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

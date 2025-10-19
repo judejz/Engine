@@ -28,11 +28,11 @@
 extern "C" {
 // [TODO]
 // // window maneger
-// FFI_EXPORT RetDataI64 FfiOHOSCreateWindow(char* name, uint32_t windowType, OHOS::AbilityRuntime::Context* context,
+// FFI_EXPORT RetDataI64 FfiOHOSCreateWindow(char* name, uint32_t windowType, Keels::AbilityRuntime::Context* context,
 //     int64_t displayId, int64_t parentId);
 // FFI_EXPORT int32_t FfiOHOSWindowSetWindowLayoutMode(uint32_t mode);
 // FFI_EXPORT int32_t FfiOHOSWindowMinimizeAll(int64_t displayId);
-// FFI_EXPORT RetDataI64 FfiOHOSGetLastWindow(OHOS::AbilityRuntime::Context* ctx);
+// FFI_EXPORT RetDataI64 FfiOHOSGetLastWindow(Keels::AbilityRuntime::Context* ctx);
 
 // // window
 // FFI_EXPORT int32_t FfiOHOSWindowHide(int64_t id);
@@ -60,7 +60,7 @@ extern "C" {
 // FFI_EXPORT int32_t FFiOHOSWindowSetWaterMarkImage(int64_t pixelMapId, bool enable);
 // FFI_EXPORT int32_t FFiOHOSWindowSetBackdropBlurStyle(int64_t id, uint32_t blurStyle);
 // FFI_EXPORT int32_t FFiOHOSWindowSetPreferredOrientation(int64_t id, uint32_t orientation);
-// FFI_EXPORT int32_t FFiOHOSWindowGetWindowAvoidArea(int64_t id, uint32_t areaType, OHOS::Rosen::CAvoidArea* retPtr);
+// FFI_EXPORT int32_t FFiOHOSWindowGetWindowAvoidArea(int64_t id, uint32_t areaType, Keels::Rosen::CAvoidArea* retPtr);
 // FFI_EXPORT int32_t FFiOHOSWindowSetShadowRadius(int64_t id, double radius);
 // FFI_EXPORT int32_t FFiOHOSWindowSetShadowColor(int64_t id, char* color);
 // FFI_EXPORT int32_t FFiOHOSWindowSetShadowOffsetX(int64_t id, double offsetX);

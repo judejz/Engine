@@ -45,7 +45,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t VALID_CURRENT_ID = 6;
 }
@@ -509,4 +509,4 @@ HWTEST_F(ContainerModalPatternEnhanceTestNg, ContainerModalPatternEnhanceTest021
     containerPattern->UpdateTitleInTargetPos(false, true);
     EXPECT_NE(containerPattern, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -19,12 +19,12 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/shape/shape_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void ShapeAbstractModelImpl::SetStroke(const Color& color)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (component) {
         AnimationOption option = stack->GetImplicitAnimationOption();
         component->SetStroke(color, option);
@@ -34,7 +34,7 @@ void ShapeAbstractModelImpl::SetStroke(const Color& color)
 void ShapeAbstractModelImpl::SetFill(const Color& color)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (!component) {
         LOGE("component is null");
         return;
@@ -46,7 +46,7 @@ void ShapeAbstractModelImpl::SetFill(const Color& color)
 void ShapeAbstractModelImpl::SetStrokeDashOffset(const Ace::Dimension& dashOffset)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (component) {
         AnimationOption option = stack->GetImplicitAnimationOption();
         component->SetStrokeDashOffset(dashOffset, option);
@@ -56,7 +56,7 @@ void ShapeAbstractModelImpl::SetStrokeDashOffset(const Ace::Dimension& dashOffse
 void ShapeAbstractModelImpl::SetStrokeLineCap(int lineCapStyle)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (!component) {
         LOGE("ShapeComponent is null");
         return;
@@ -73,7 +73,7 @@ void ShapeAbstractModelImpl::SetStrokeLineCap(int lineCapStyle)
 void ShapeAbstractModelImpl::SetStrokeLineJoin(int lineJoinStyle)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (!component) {
         LOGE("ShapeComponent is null");
         return;
@@ -90,7 +90,7 @@ void ShapeAbstractModelImpl::SetStrokeLineJoin(int lineJoinStyle)
 void ShapeAbstractModelImpl::SetStrokeMiterLimit(double miterLimit)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (!component) {
         LOGE("ShapeComponent is null");
         return;
@@ -101,7 +101,7 @@ void ShapeAbstractModelImpl::SetStrokeMiterLimit(double miterLimit)
 void ShapeAbstractModelImpl::SetStrokeOpacity(double opacity)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (component) {
         AnimationOption option = stack->GetImplicitAnimationOption();
         component->SetStrokeOpacity(opacity, option);
@@ -111,7 +111,7 @@ void ShapeAbstractModelImpl::SetStrokeOpacity(double opacity)
 void ShapeAbstractModelImpl::SetFillOpacity(double opacity)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (component) {
         AnimationOption option = stack->GetImplicitAnimationOption();
         component->SetFillOpacity(opacity, option);
@@ -121,7 +121,7 @@ void ShapeAbstractModelImpl::SetFillOpacity(double opacity)
 void ShapeAbstractModelImpl::SetStrokeWidth(const Ace::Dimension& lineWidth)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (!component) {
         LOGE("ShapeComponent is null");
         return;
@@ -133,7 +133,7 @@ void ShapeAbstractModelImpl::SetStrokeWidth(const Ace::Dimension& lineWidth)
 void ShapeAbstractModelImpl::SetStrokeDashArray(const std::vector<Ace::Dimension>& dashArray)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (!component) {
         LOGE("component is null");
         return;
@@ -143,7 +143,7 @@ void ShapeAbstractModelImpl::SetStrokeDashArray(const std::vector<Ace::Dimension
 void ShapeAbstractModelImpl::SetAntiAlias(bool antiAlias)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (component) {
         component->SetAntiAlias(antiAlias);
     }
@@ -152,7 +152,7 @@ void ShapeAbstractModelImpl::SetAntiAlias(bool antiAlias)
 void ShapeAbstractModelImpl::SetWidth(Dimension& width)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (!component) {
         LOGE("ShapeComponent is null");
         return;
@@ -164,7 +164,7 @@ void ShapeAbstractModelImpl::SetWidth(Dimension& width)
 void ShapeAbstractModelImpl::SetHeight(Dimension& height)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (!component) {
         LOGE("ShapeComponent is null");
         return;
@@ -173,4 +173,4 @@ void ShapeAbstractModelImpl::SetHeight(Dimension& height)
     component->SetHeight(height, option);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

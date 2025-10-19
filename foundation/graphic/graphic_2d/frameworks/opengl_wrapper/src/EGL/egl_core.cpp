@@ -25,7 +25,7 @@
 #endif
 #include "wrapper_log.h"
 
-namespace OHOS {
+namespace Keels {
 EglWrapperDispatchTable gWrapperHook;
 GlHookTable gGlHookNoContext;
 #if USE_IGRAPHICS_EXTENDS_HOOKS
@@ -67,7 +67,7 @@ char const* const gGlApiNames3[GL_API_NUM] = {
     nullptr
 };
 
-using namespace OHOS;
+using namespace Keels;
 
 static std::mutex gInitMutex;
 static EglPreInitializer preInitializer;
@@ -127,4 +127,4 @@ bool EglCoreInit()
 #endif
     return true;
 }
-}; // namespace OHOS
+}; // namespace Keels

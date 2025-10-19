@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/rich_editor/rich_editor_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RichEditorLayoutProperty::RichEditorLayoutProperty() = default;
 RichEditorLayoutProperty::~RichEditorLayoutProperty() = default;
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

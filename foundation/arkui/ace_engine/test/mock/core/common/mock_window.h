@@ -20,7 +20,7 @@
 
 #include "core/common/window.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT MockWindow : public Window {
 public:
     MockWindow() = default;
@@ -45,5 +45,5 @@ public:
     MOCK_METHOD1(FlushAnimation, bool(uint64_t timeStamp));
     MOCK_METHOD2(RecordFrameTime, void(uint64_t timeStamp, const std::string& name));
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_NG_TEST_MOCK_MOCK_WINDOW_H

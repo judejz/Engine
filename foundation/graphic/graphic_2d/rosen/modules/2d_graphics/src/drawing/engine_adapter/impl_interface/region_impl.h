@@ -20,7 +20,7 @@
 #include "utils/rect.h"
 #include "draw/path.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class Region;
@@ -46,5 +46,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

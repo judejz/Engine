@@ -60,9 +60,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr int32_t TARGET_ID = 3;
@@ -1365,4 +1365,4 @@ HWTEST_F(MenuItemPatternTestNg, MenuItemPatternTestNg019, TestSize.Level1)
     menuItemEventHub->SetOnChange(changeEvent);
     menuItemPattern->OnClick();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

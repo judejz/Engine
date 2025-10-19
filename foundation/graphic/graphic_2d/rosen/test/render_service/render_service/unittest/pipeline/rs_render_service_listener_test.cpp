@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderServiceListenerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -116,4 +116,4 @@ HWTEST_F(RSRenderServiceListenerTest, OnBufferAvailable001, TestSize.Level1)
     rsListener->OnBufferAvailable();
     ASSERT_EQ(node->IsNotifyUIBufferAvailable(), true);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

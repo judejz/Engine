@@ -23,7 +23,7 @@
 #include "core/common/resource/resource_manager.h"
 #include "core/common/resource/resource_object.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void ManifestWindow::WindowParse(const std::unique_ptr<JsonValue>& root)
 {
@@ -61,4 +61,4 @@ void ManifestWindow::WindowParse(const std::unique_ptr<JsonValue>& root)
 
 void ManifestWindow::PrintInfo() {}
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -17,7 +17,7 @@
 
 #include "adapter/preview/entrance/editing/text_input_client_mgr.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 void TextInputConnectionImpl::Show(bool isFocusViewChanged, int32_t instanceId) {}
 
@@ -46,4 +46,4 @@ bool TextInputConnectionImpl::Attached()
     return TextInputClientMgr::GetInstance().IsCurrentConnection(this);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

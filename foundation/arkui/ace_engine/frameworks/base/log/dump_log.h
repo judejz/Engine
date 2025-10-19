@@ -27,7 +27,7 @@
 #include "base/utils/noncopyable.h"
 #include "base/utils/singleton.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT DumpLog : public Singleton<DumpLog> {
     DECLARE_SINGLETON(DumpLog);
@@ -144,6 +144,6 @@ private:
     ACE_DISALLOW_MOVE(DumpLog);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_LOG_DUMP_LOG_H

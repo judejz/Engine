@@ -18,7 +18,7 @@
 
 #include <gtest/gtest.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class SKImageChainUnittest : public testing::Test {
@@ -30,6 +30,6 @@ public:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // SK_IMAGE_CHAIN_UNITTEST_H

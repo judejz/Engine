@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderInteractiveImplictAnimatorMapTest : public testing::Test {
 public:
@@ -83,4 +83,4 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorMapTest, UnregisterInteractiveImplict
     GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorMapTest UnregisterInteractiveImplictAnimator001 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

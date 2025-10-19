@@ -21,7 +21,7 @@
 #include "core/components/theme/theme_constants_defines.h"
 #include "core/components_ng/property/border_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class GridItemStyle {
     NONE = 0,
     PLAIN,
@@ -126,6 +126,6 @@ private:
     Dimension borderRadiusValue_;
     NG::BorderRadiusProperty borderRadius_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_ITEM_THEME_H

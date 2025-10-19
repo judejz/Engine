@@ -18,7 +18,7 @@
 
 #include "core/common/storage/storage.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class StorageImpl : public Storage {
 public:
@@ -35,6 +35,6 @@ public:
     void Delete(const std::string& key) override;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_STORAGE_STORAGE_IMPL_H

@@ -17,7 +17,7 @@
 
 ## 涉及功能
 
-### OHOS::sptr
+### Keels::sptr
 
 **模块:** **SmartPointer**
 
@@ -27,7 +27,7 @@
 
 ```cpp
 template <typename T >
-class OHOS::sptr;
+class Keels::sptr;
 ```
 
 指向RefBase(或其子类)对象的强引用智能指针。
@@ -71,7 +71,7 @@ class OHOS::sptr;
 | bool                                    | **operator==**(const T* other) const<br>sptr对象与裸指针间的相等运算符                       |
 | bool                                    | **operator==**(constwptr< T >& other) const<br>sptr对象与wptr间的相等运算符               |
 
-### OHOS::wptr
+### Keels::wptr
 
 **模块:** **SmartPointer**
 
@@ -81,7 +81,7 @@ class OHOS::sptr;
 
 ```cpp
 template <typename T >
-class OHOS::wptr;
+class Keels::wptr;
 ```
 
 指向RefBase(或其子类)对象的弱引用智能指针。
@@ -132,7 +132,7 @@ class OHOS::wptr;
 #include <iostream>
 
 using namespace std;
-using namespace OHOS;
+using namespace Keels;
 
 // 管理目标类
 class RefBaseTest : public RefBase {

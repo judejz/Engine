@@ -19,7 +19,7 @@
 #include "logger.h"
 #include "unified_key.h"
 
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 static constexpr UtdType UTD_TYPES[] = { { ENTITY, "ENTITY", "general.entity" }, { OBJECT, "OBJECT", "general.object" },
     { COMPOSITE_OBJECT, "COMPOSITE_OBJECT", "general.composite-object" }, { TEXT, "TEXT", "general.text" },
@@ -495,4 +495,4 @@ UDDetails ObjectUtils::ConvertToUDDetails(std::shared_ptr<Object> object)
     return details;
 }
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels

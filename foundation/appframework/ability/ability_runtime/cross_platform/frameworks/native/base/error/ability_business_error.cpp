@@ -19,9 +19,9 @@
 
 #include "ability_manager_errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
-using namespace OHOS::AAFwk;
+using namespace Keels::AAFwk;
 namespace {
 constexpr const char* TAG_PERMISSION = " permission:";
 constexpr const char* ERROR_MSG_OK = "OK.";
@@ -139,4 +139,4 @@ AbilityErrorCode GetJsErrorCodeByNativeError(int32_t errCode)
     return AbilityErrorCode::ERROR_CODE_INNER;
 }
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

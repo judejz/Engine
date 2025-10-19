@@ -23,7 +23,7 @@
 #include "ui/rs_node.h"
 #include "modifier/rs_property.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSCurveAnimation::RSCurveAnimation(
     std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& byValue)
@@ -102,4 +102,4 @@ bool RSCurveAnimation::IsSupportInteractiveAnimator()
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

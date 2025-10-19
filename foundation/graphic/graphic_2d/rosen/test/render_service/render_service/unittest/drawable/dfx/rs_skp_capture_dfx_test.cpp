@@ -24,9 +24,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr int32_t DEFAULT_CANVAS_SIZE = 100;
 
 class RSSkpCaptureDFXTest : public testing::Test {
@@ -81,4 +81,4 @@ HWTEST_F(RSSkpCaptureDFXTest, captureTest001, TestSize.Level1)
         ASSERT_EQ(capture.recordingCanvas_, nullptr);
     }
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

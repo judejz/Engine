@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/tabs/tabs_model.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class TabBarPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(TabBarPaintMethod, NodePaintMethod)
@@ -60,6 +60,6 @@ private:
     bool hasIndicator_ = true;
     ACE_DISALLOW_COPY_AND_MOVE(TabBarPaintMethod);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_TABS_TAB_BAR_PAINT_METHOD_H

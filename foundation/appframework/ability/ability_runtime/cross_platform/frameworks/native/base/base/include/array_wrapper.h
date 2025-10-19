@@ -21,7 +21,7 @@
 
 #include "base_obj.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 class Array : public Object, public IArray {
 public:
@@ -95,5 +95,5 @@ private:
     static sptr<IArray> ParseWantParams(const std::string& values, long size);
 };
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_BASE_ARRAY_WRAPPER_H

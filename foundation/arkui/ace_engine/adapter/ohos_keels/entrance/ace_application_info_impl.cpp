@@ -27,7 +27,7 @@
 #include "base/resource/ace_res_data_struct.h"
 #include "core/common/ace_engine.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 AceApplicationInfoImpl::AceApplicationInfoImpl() {}
 
@@ -74,13 +74,13 @@ double AceApplicationInfoImpl::GetLifeTime() const
     return std::difftime(std::time(nullptr), initiateTimeStamp_);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 AceApplicationInfo& AceApplicationInfo::GetInstance()
 {
     return Platform::AceApplicationInfoImpl::GetInstance();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

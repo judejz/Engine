@@ -26,7 +26,7 @@
 #include "core/event/key_event.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const std::string AUTO_FILL_PARAMS_USERNAME = "com.autofill.params.userName";
 const std::string AUTO_FILL_PARAMS_NEWPASSWORD = "com.autofill.params.newPassword";
 const std::string AUTO_FILL_PARAMS_OTHERACCOUNT = "com.autofill.params.otherAccount";
@@ -471,4 +471,4 @@ int32_t OnTextChangedListenerImpl::CheckPreviewTextParams(const std::u16string& 
     PostSyncTaskToUI(task, "ArkUICheckPreviewTextParams");
     return ret;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -19,8 +19,8 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
-class ACE_FORCE_EXPORT IUiContentService : public OHOS::IRemoteBroker {
+namespace Keels::Ace {
+class ACE_FORCE_EXPORT IUiContentService : public Keels::IRemoteBroker {
 public:
     using EventCallback = std::function<void(std::string)>;
     DECLARE_INTERFACE_DESCRIPTOR(u"ohos.ace.UIContentService");
@@ -114,7 +114,7 @@ public:
      */
     virtual int32_t UnregisterWebUnfocusEventCallback() = 0;
 };
-class ACE_FORCE_EXPORT ReportService : public OHOS::IRemoteBroker {
+class ACE_FORCE_EXPORT ReportService : public Keels::IRemoteBroker {
 public:
     using EventCallback = std::function<void(std::string)>;
     DECLARE_INTERFACE_DESCRIPTOR(u"ohos.ace.ReportService");
@@ -165,5 +165,5 @@ public:
      */
     virtual void SendBaseInfo(const std::string& data) = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_UI_CONTENT_SERVICE_INTERFACE_H

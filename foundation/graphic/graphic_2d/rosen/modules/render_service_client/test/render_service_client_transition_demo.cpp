@@ -36,8 +36,8 @@
 #include "ui/rs_ui_director.h"
 
 using namespace std;
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 
 constexpr int64_t START_NUMBER = 181154000809;
 constexpr int64_t INCREASE_NUMBER = 10000000;

@@ -18,7 +18,7 @@
 
 #include "core/components_ng/image_provider/image_object.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class AnimatedImageObject : public ImageObject {
     DECLARE_ACE_TYPE(AnimatedImageObject, ImageObject);
 
@@ -41,6 +41,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(AnimatedImageObject);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_GIF_IMAGE_OBJECT_H

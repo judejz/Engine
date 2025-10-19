@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderServiceUnitTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -46,4 +46,4 @@ HWTEST_F(RSRenderServiceUnitTest, TestRemoveConnection001, TestSize.Level1)
     ASSERT_NE(renderService, nullptr);
     renderService->RemoveConnection(nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

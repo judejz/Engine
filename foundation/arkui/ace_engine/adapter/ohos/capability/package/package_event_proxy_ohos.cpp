@@ -20,7 +20,7 @@
 #include "frameworks/core/common/container.h"
 #include "frameworks/core/common/container_scope.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<PackageEventProxy> PackageEventProxy::instance_;
 std::mutex PackageEventProxy::mutex_;
 
@@ -35,10 +35,10 @@ PackageEventProxy* PackageEventProxy::GetInstance()
     return instance_.get();
 }
 
-using OHOS::EventFwk::CommonEventManager;
-using OHOS::EventFwk::CommonEventSubscribeInfo;
-using OHOS::EventFwk::CommonEventSupport;
-using OHOS::EventFwk::MatchingSkills;
+using Keels::EventFwk::CommonEventManager;
+using Keels::EventFwk::CommonEventSubscribeInfo;
+using Keels::EventFwk::CommonEventSupport;
+using Keels::EventFwk::MatchingSkills;
 
 void PackageEventSubscriber::OnReceiveEvent(const CommonEventData& /* data */)
 {
@@ -88,4 +88,4 @@ void PackageEventProxyOhos::Register(const WeakPtr<PackageChangeListener>& liste
     }
     listeners_.insert({ listener, Container::CurrentId() });
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

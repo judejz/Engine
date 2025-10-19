@@ -26,33 +26,33 @@
 
 using VectorFloat32Ptr = void*;
 
-namespace OHOS::Matrix4 {
+namespace Keels::Matrix4 {
 
-class ACE_EXPORT NativeMatrix : public OHOS::FFI::FFIData {
-    DECL_TYPE(NativeMatrix, OHOS::FFI::FFIData)
+class ACE_EXPORT NativeMatrix : public Keels::FFI::FFIData {
+    DECL_TYPE(NativeMatrix, Keels::FFI::FFIData)
 public:
     NativeMatrix();
 
-    const OHOS::Ace::Matrix4& GetMatrix4()
+    const Keels::Ace::Matrix4& GetMatrix4()
     {
         return instance_;
     }
 
-    void SetMatrix4(const OHOS::Ace::Matrix4& instance)
+    void SetMatrix4(const Keels::Ace::Matrix4& instance)
     {
         instance_ = instance;
     }
 
-    void SetMatrix4(OHOS::Ace::Matrix4&& instance)
+    void SetMatrix4(Keels::Ace::Matrix4&& instance)
     {
         instance_ = std::move(instance);
     }
 
 private:
-    OHOS::Ace::Matrix4 instance_ = OHOS::Ace::Matrix4();
+    Keels::Ace::Matrix4 instance_ = Keels::Ace::Matrix4();
 };
 
-} // namespace OHOS::Matrix4
+} // namespace Keels::Matrix4
 
 extern "C" {
 struct FfiScaleParams {

@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/overlay/sheet_manager.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<ViewContextModel> ViewContextModel::instance_ = nullptr;
 std::mutex ViewContextModel::mutex_;
@@ -46,9 +46,9 @@ ViewContextModel* ViewContextModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ViewContextModelNG::closeAnimation(const AnimationOption& option, bool needFlush)
 {
     NG::ViewStackProcessor::GetInstance()->SetImplicitAnimationOption(option);
@@ -101,4 +101,4 @@ int32_t ViewContextModelNG::CloseBindSheet(const RefPtr<NG::FrameNode>& sheetCon
 {
     return SheetManager::GetInstance().CloseBindSheetByUIContext(sheetContentNode, currentInstanceId);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

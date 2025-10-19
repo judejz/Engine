@@ -23,7 +23,7 @@
 
 #include "image/image.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSPaintFilterCanvas;
 class RSSurfaceExt : public std::enable_shared_from_this<RSSurfaceExt> {
@@ -55,5 +55,5 @@ public:
 using RSSurfaceTexture = RSSurfaceExt;
 #endif
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // #define RENDER_SERVICE_BASE_COMMON_RS_SURFACE_EXT_H

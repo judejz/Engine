@@ -21,7 +21,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<DividerModel> DividerModel::instance_ = nullptr;
 std::mutex DividerModel::mutex_;
@@ -45,9 +45,9 @@ DividerModel* DividerModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void DividerModelNG::Create()
 {
@@ -106,4 +106,4 @@ void DividerModelNG::SetVertical(FrameNode* frameNode, const bool& value)
 {
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(DividerLayoutProperty, Vertical, value, frameNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

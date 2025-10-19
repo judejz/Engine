@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSScreenManagerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -743,7 +743,7 @@ HWTEST_F(RSScreenManagerTest, GetScreenActiveMode_001, testing::ext::TestSize.Le
     auto screenManager = CreateOrGetScreenManager();
     ASSERT_NE(nullptr, screenManager);
     RSScreenModeInfo screenModeInfo1;
-    screenManager->GetScreenActiveMode(OHOS::Rosen::INVALID_SCREEN_ID, screenModeInfo1);
+    screenManager->GetScreenActiveMode(Keels::Rosen::INVALID_SCREEN_ID, screenModeInfo1);
     ASSERT_EQ(screenModeInfo1.GetScreenWidth(), -1);
     ASSERT_EQ(screenModeInfo1.GetScreenHeight(), -1);
     ASSERT_EQ(screenModeInfo1.GetScreenRefreshRate(), 0);
@@ -761,7 +761,7 @@ HWTEST_F(RSScreenManagerTest, GetScreenSupportedModes_001, testing::ext::TestSiz
     auto screenManager = CreateOrGetScreenManager();
     ASSERT_NE(nullptr, screenManager);
     std::vector<RSScreenModeInfo> screenSupportedModes1;
-    screenSupportedModes1 = screenManager->GetScreenSupportedModes(OHOS::Rosen::INVALID_SCREEN_ID);
+    screenSupportedModes1 = screenManager->GetScreenSupportedModes(Keels::Rosen::INVALID_SCREEN_ID);
     ASSERT_EQ(screenSupportedModes1.size(), 0);
 }
 
@@ -806,7 +806,7 @@ HWTEST_F(RSScreenManagerTest, GetScreenHDRCapability_001, testing::ext::TestSize
     auto screenManager = CreateOrGetScreenManager();
     ASSERT_NE(nullptr, screenManager);
     RSScreenHDRCapability screenHdrCapability;
-    auto ret = screenManager->GetScreenHDRCapability(OHOS::Rosen::INVALID_SCREEN_ID, screenHdrCapability);
+    auto ret = screenManager->GetScreenHDRCapability(Keels::Rosen::INVALID_SCREEN_ID, screenHdrCapability);
     ASSERT_EQ(ret, StatusCode::SCREEN_NOT_FOUND);
 }
 
@@ -836,7 +836,7 @@ HWTEST_F(RSScreenManagerTest, GetScreenData_001, testing::ext::TestSize.Level2)
     auto screenManager = CreateOrGetScreenManager();
     ASSERT_NE(nullptr, screenManager);
     RSScreenData screenData1;
-    screenData1 = screenManager->GetScreenData(OHOS::Rosen::INVALID_SCREEN_ID);
+    screenData1 = screenManager->GetScreenData(Keels::Rosen::INVALID_SCREEN_ID);
     ASSERT_EQ(screenData1.GetSupportModeInfo().size(), 0);
 }
 
@@ -1084,8 +1084,8 @@ HWTEST_F(RSScreenManagerTest, SetScreenPowerStatus_001, TestSize.Level1)
     auto screenManager = CreateOrGetScreenManager();
     ScreenId screenId = INVALID_SCREEN_ID;
     screenManager->SetScreenPowerStatus(screenId, ScreenPowerStatus::POWER_STATUS_ON);
-    OHOS::Rosen::impl::RSScreenManager& screenManagerImpl =
-        static_cast<OHOS::Rosen::impl::RSScreenManager&>(*screenManager);
+    Keels::Rosen::impl::RSScreenManager& screenManagerImpl =
+        static_cast<Keels::Rosen::impl::RSScreenManager&>(*screenManager);
     ASSERT_EQ(screenManagerImpl.screenPowerStatus_.count(screenId), 0);
 }
 
@@ -1103,8 +1103,8 @@ HWTEST_F(RSScreenManagerTest, SetScreenPowerStatus_002, TestSize.Level1)
     auto rsScreen = std::make_unique<impl::RSScreen>(screenId, true, hdiOutput, nullptr);
     screenManager->MockHdiScreenConnected(rsScreen);
     screenManager->SetScreenPowerStatus(screenId, ScreenPowerStatus::POWER_STATUS_ON);
-    OHOS::Rosen::impl::RSScreenManager& screenManagerImpl =
-        static_cast<OHOS::Rosen::impl::RSScreenManager&>(*screenManager);
+    Keels::Rosen::impl::RSScreenManager& screenManagerImpl =
+        static_cast<Keels::Rosen::impl::RSScreenManager&>(*screenManager);
     ASSERT_EQ(screenManagerImpl.screenPowerStatus_[screenId], ScreenPowerStatus::POWER_STATUS_ON);
 }
 
@@ -1123,8 +1123,8 @@ HWTEST_F(RSScreenManagerTest, SetScreenPowerStatus_003, TestSize.Level1)
     auto rsScreen = std::make_unique<impl::RSScreen>(screenId, false, hdiOutput, nullptr);
     rsScreen->hdiScreen_->device_ = hdiDeviceMock_;
     screenManager->MockHdiScreenConnected(rsScreen);
-    OHOS::Rosen::impl::RSScreenManager& screenManagerImpl =
-        static_cast<OHOS::Rosen::impl::RSScreenManager&>(*screenManager);
+    Keels::Rosen::impl::RSScreenManager& screenManagerImpl =
+        static_cast<Keels::Rosen::impl::RSScreenManager&>(*screenManager);
     screenManager->SetScreenPowerStatus(screenId, ScreenPowerStatus::POWER_STATUS_ON);
     ASSERT_EQ(screenManagerImpl.screenPowerStatus_[screenId], POWER_STATUS_ON);
     screenManager->SetScreenPowerStatus(screenId, ScreenPowerStatus::POWER_STATUS_ON_ADVANCED);
@@ -1262,8 +1262,8 @@ HWTEST_F(RSScreenManagerTest, GetScreenPowerStatusLocked_001, TestSize.Level1)
     auto screenManager = CreateOrGetScreenManager();
     ScreenId screenId = INVALID_SCREEN_ID;
     screenManager->SetScreenPowerStatus(screenId, ScreenPowerStatus::POWER_STATUS_ON);
-    OHOS::Rosen::impl::RSScreenManager& screenManagerImpl =
-        static_cast<OHOS::Rosen::impl::RSScreenManager&>(*screenManager);
+    Keels::Rosen::impl::RSScreenManager& screenManagerImpl =
+        static_cast<Keels::Rosen::impl::RSScreenManager&>(*screenManager);
     ASSERT_EQ(screenManagerImpl.GetScreenPowerStatusLocked(screenId), INVALID_POWER_STATUS);
 }
 
@@ -1281,8 +1281,8 @@ HWTEST_F(RSScreenManagerTest, GetScreenPowerStatusLocked_002, TestSize.Level1)
     auto rsScreen = std::make_unique<impl::RSScreen>(screenId, true, hdiOutput, nullptr);
     screenManager->MockHdiScreenConnected(rsScreen);
     screenManager->SetScreenPowerStatus(screenId, ScreenPowerStatus::POWER_STATUS_ON);
-    OHOS::Rosen::impl::RSScreenManager& screenManagerImpl =
-        static_cast<OHOS::Rosen::impl::RSScreenManager&>(*screenManager);
+    Keels::Rosen::impl::RSScreenManager& screenManagerImpl =
+        static_cast<Keels::Rosen::impl::RSScreenManager&>(*screenManager);
     ASSERT_EQ(screenManagerImpl.GetScreenPowerStatusLocked(screenId), INVALID_POWER_STATUS);
 }
 
@@ -1301,8 +1301,8 @@ HWTEST_F(RSScreenManagerTest, GetScreenPowerStatusLocked_003, TestSize.Level1)
     auto rsScreen = std::make_unique<impl::RSScreen>(screenId, false, hdiOutput, nullptr);
     rsScreen->hdiScreen_->device_ = hdiDeviceMock_;
     screenManager->MockHdiScreenConnected(rsScreen);
-    OHOS::Rosen::impl::RSScreenManager& screenManagerImpl =
-        static_cast<OHOS::Rosen::impl::RSScreenManager&>(*screenManager);
+    Keels::Rosen::impl::RSScreenManager& screenManagerImpl =
+        static_cast<Keels::Rosen::impl::RSScreenManager&>(*screenManager);
     screenManager->SetScreenPowerStatus(screenId, ScreenPowerStatus::POWER_STATUS_ON);
     ASSERT_EQ(screenManagerImpl.GetScreenPowerStatusLocked(screenId), POWER_STATUS_ON);
     screenManager->SetScreenPowerStatus(screenId, ScreenPowerStatus::POWER_STATUS_ON_ADVANCED);
@@ -1601,7 +1601,7 @@ HWTEST_F(RSScreenManagerTest, ResizeVirtualScreen_001, testing::ext::TestSize.Le
     auto screenManager = CreateOrGetScreenManager();
     ASSERT_NE(nullptr, screenManager);
     auto ret =
-        screenManager->ResizeVirtualScreen(OHOS::Rosen::INVALID_SCREEN_ID, VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT);
+        screenManager->ResizeVirtualScreen(Keels::Rosen::INVALID_SCREEN_ID, VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT);
     ASSERT_EQ(SCREEN_NOT_FOUND, ret);
 }
 
@@ -1897,8 +1897,8 @@ HWTEST_F(RSScreenManagerTest, IsScreenPowerOffTest002, TestSize.Level1)
 {
     auto screenManager = CreateOrGetScreenManager();
     ASSERT_NE(nullptr, screenManager);
-    OHOS::Rosen::impl::RSScreenManager& screenManagerImpl =
-        static_cast<OHOS::Rosen::impl::RSScreenManager&>(*screenManager);
+    Keels::Rosen::impl::RSScreenManager& screenManagerImpl =
+        static_cast<Keels::Rosen::impl::RSScreenManager&>(*screenManager);
 
     ScreenId id = 1;
     screenManagerImpl.screenPowerStatus_[id] = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON;
@@ -1910,4 +1910,4 @@ HWTEST_F(RSScreenManagerTest, IsScreenPowerOffTest002, TestSize.Level1)
     screenManagerImpl.screenPowerStatus_[id] = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_SUSPEND;
     ASSERT_TRUE(screenManager->IsScreenPowerOff(id));
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

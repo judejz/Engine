@@ -18,7 +18,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/canvas/canvas_model_ng.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 
 void SetCanvasOnReady(ArkUINodeHandle node, void* extraParam)
 {
@@ -32,4 +32,4 @@ void SetCanvasOnReady(ArkUINodeHandle node, void* extraParam)
     };
     CanvasModelNG::SetOnReady(frameNode, std::move(onChange));
 }
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier

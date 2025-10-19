@@ -17,7 +17,7 @@
 #include <message_parcel.h>
 #include "buffer_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace {
 constexpr int32_t BUFFER_EXTRA_DATA_MAGIC = 0x4567;
 } // namespace
@@ -192,4 +192,4 @@ GSError BufferExtraDataImpl::ExtraSet(const std::string& key, ExtraDataType type
     datas_[key].val = val;
     return GSERROR_OK;
 }
-} // namespace OHOS
+} // namespace Keels

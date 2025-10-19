@@ -21,7 +21,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_text.h"
 #include "native_engine/impl/ark/ark_native_engine.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSLayoutManager::GetLineCount(const JSCallbackInfo& args)
 {
@@ -202,4 +202,4 @@ void JSLayoutManager::JSBind(BindingTarget globalObj)
     JSClass<JSLayoutManager>::CustomMethod("didExceedMaxLines", &JSLayoutManager::DidExceedMaxLines);
     JSClass<JSLayoutManager>::Bind(globalObj, JSLayoutManager::Constructor, JSLayoutManager::Destructor);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

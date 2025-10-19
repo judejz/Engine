@@ -15,7 +15,7 @@
 
 #include "image_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1746,7 +1746,7 @@ void ImagePatternMethods01()
     EXPECT_EQ(testData, 1);
 
     imagePattern->EnableDrag();
-    auto dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     eventHub->defaultOnDragStart_(dragEvent, string(""));
     EXPECT_EQ(dragEvent->GetData(), nullptr);
 
@@ -1770,4 +1770,4 @@ HWTEST_F(ImageTestThreeNg, ImagePatternMethods, TestSize.Level1)
     ImageTestThreeNg::CreateImageNode(IMAGE_SRC_URL, ALT_SRC_URL);
     ImagePatternMethods01();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

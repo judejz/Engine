@@ -23,7 +23,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PixelMap"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 RenderContext::RenderContext() {}
@@ -158,4 +158,4 @@ void RenderContext::Clear() noexcept
     eglDisplay_ = EGL_NO_DISPLAY;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

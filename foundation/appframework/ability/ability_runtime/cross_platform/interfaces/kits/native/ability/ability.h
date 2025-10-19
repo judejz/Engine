@@ -26,7 +26,7 @@
 #include "want.h"
 #include "window_stage.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 class Runtime;
 namespace Platform {
@@ -111,7 +111,7 @@ public:
      *
      * @return Returns the lifecycle state of this ability.
      */
-    virtual OHOS::AppExecFwk::AbilityLifecycleExecutor::LifecycleState GetState() final;
+    virtual Keels::AppExecFwk::AbilityLifecycleExecutor::LifecycleState GetState() final;
 
     virtual void OnWindowStageCreated();
     virtual void OnWindowStageDestroy();
@@ -138,16 +138,16 @@ public:
     std::shared_ptr<Rosen::WindowStage> windowStage_ = nullptr;
 
 protected:
-    std::shared_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo_ = nullptr;
+    std::shared_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo_ = nullptr;
 
 private:
     std::shared_ptr<AbilityContext> abilityContext_ = nullptr;
-    std::shared_ptr<OHOS::AppExecFwk::AbilityLifecycleExecutor> abilityLifecycleExecutor_ = nullptr;
+    std::shared_ptr<Keels::AppExecFwk::AbilityLifecycleExecutor> abilityLifecycleExecutor_ = nullptr;
     std::shared_ptr<AAFwk::Want> want_ = nullptr;
     std::string instanceName_ { "" };
     LaunchParam launchParam_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_ABILITY_ABILITY_H

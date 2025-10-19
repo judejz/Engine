@@ -23,7 +23,7 @@
 #include "base/log/log.h"
 #include "base/utils/string_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 namespace {
@@ -115,4 +115,4 @@ int32_t AbilityContextAdapter::ReportDrawnCompleted(const std::string& instanceN
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

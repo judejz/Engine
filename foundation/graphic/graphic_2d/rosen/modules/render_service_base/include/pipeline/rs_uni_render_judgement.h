@@ -20,7 +20,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class UniRenderEnabledType {
     UNI_RENDER_DISABLED = 0,
@@ -49,5 +49,5 @@ private:
 #endif
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RS_UNI_RENDER_JUDGEMENT_H

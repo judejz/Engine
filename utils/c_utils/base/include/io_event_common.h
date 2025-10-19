@@ -19,7 +19,7 @@
 #ifndef UTILS_IO_EVENT_COMMON_H
 #define UTILS_IO_EVENT_COMMON_H
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 
 using EventId = uint32_t;
@@ -42,5 +42,5 @@ namespace Events {
 }
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels
 #endif /* UTILS_IO_EVENT_COMMON_H */

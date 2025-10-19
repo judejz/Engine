@@ -16,7 +16,7 @@
 #include "params/rs_display_render_params.h"
 
 #include "platform/common/rs_log.h"
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 using RSRenderNodeDrawableAdapterSharedPtr = DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr;
 RSDisplayRenderParams::RSDisplayRenderParams(NodeId id) : RSRenderParams(id) {}
 
@@ -258,4 +258,4 @@ bool RSDisplayRenderParams::GetNeedOffscreen() const
     return needOffscreen_;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

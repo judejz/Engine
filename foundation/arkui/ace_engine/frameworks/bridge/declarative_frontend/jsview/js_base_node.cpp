@@ -44,7 +44,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const std::unordered_set<std::string> EXPORT_TEXTURE_SUPPORT_TYPES = { V2::JS_VIEW_ETS_TAG, V2::COMMON_VIEW_ETS_TAG };
 constexpr int32_t INFO_LENGTH_LIMIT = 2;
@@ -344,4 +344,4 @@ void JSBaseNode::JSBind(BindingTarget globalObj)
 
     JSClass<JSBaseNode>::Bind(globalObj, JSBaseNode::ConstructorCallback, JSBaseNode::DestructorCallback);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

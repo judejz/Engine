@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class AgingAdapationDialogUtil {
 public:
@@ -39,6 +39,6 @@ private:
     static RefPtr<FrameNode> CreateCustomDialog(const RefPtr<FrameNode>& columnNode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DIALOG_DIALOG_UTIL_H.

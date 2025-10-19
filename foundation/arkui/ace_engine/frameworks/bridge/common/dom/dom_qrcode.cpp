@@ -18,7 +18,7 @@
 #include "core/components/declaration/qrcode/qrcode_declaration.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMQrcode::DOMQrcode(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -37,4 +37,4 @@ void DOMQrcode::PrepareSpecializedComponent()
     qrcodeChild_->SetDeclaration(AceType::DynamicCast<QrcodeDeclaration>(declaration_));
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

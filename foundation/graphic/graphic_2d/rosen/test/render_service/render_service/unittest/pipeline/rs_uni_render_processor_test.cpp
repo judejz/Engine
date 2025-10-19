@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUniRenderProcessorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -154,8 +154,8 @@ HWTEST(RSUniRenderProcessorTest, CreateLayerTest, TestSize.Level1)
     node.GetRSSurfaceHandler()->SetConsumer(iConsumerSurface);
     RSSurfaceRenderParams params(0);
     RSLayerInfo layerInfo;
-    sptr<SurfaceBuffer> bufferTest = OHOS::SurfaceBuffer::Create();
-    sptr<SurfaceBuffer> preBufferTest = OHOS::SurfaceBuffer::Create();
+    sptr<SurfaceBuffer> bufferTest = Keels::SurfaceBuffer::Create();
+    sptr<SurfaceBuffer> preBufferTest = Keels::SurfaceBuffer::Create();
     params.SetBuffer(bufferTest, {});
     params.SetPreBuffer(preBufferTest);
     layerInfo.zOrder = 0;
@@ -289,4 +289,4 @@ HWTEST(RSUniRenderProcessorTest, GetForceClientForDRM004, TestSize.Level1)
     ASSERT_NE(displayDrawable->GetRenderParams(), nullptr);
     ASSERT_FALSE(renderProcessor->GetForceClientForDRM(params));
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

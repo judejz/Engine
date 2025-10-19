@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/scroll/inner/scroll_bar.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 struct ScrollBarProperty {
@@ -94,6 +94,6 @@ private:
     std::string ContentClipToStr() const;
     std::string GetBarStateString() const;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

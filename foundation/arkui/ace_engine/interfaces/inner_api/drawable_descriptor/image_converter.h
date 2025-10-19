@@ -29,7 +29,7 @@
 #include "image_source_preview.h"
 #endif
 
-namespace OHOS::Ace::Napi {
+namespace Keels::Ace::Napi {
 class ImageConverter {
 public:
     std::unique_ptr<Media::ImageSource> CreateImageSource(const char* item, uint32_t& errorCode);
@@ -47,5 +47,5 @@ public:
         const std::shared_ptr<Rosen::Drawing::Bitmap>& bitMap, Media::InitializationOptions& opts);
 #endif
 };
-} // namespace OHOS::Ace::Napi
+} // namespace Keels::Ace::Napi
 #endif // #define FOUNDATION_ACE_INTERFACE_INNERKITS_IMAGE_CONVERTER_H

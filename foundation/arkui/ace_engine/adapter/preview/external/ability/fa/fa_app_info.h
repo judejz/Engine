@@ -23,7 +23,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class FaAppInfo : public AceType {
     DECLARE_ACE_TYPE(FaAppInfo, AceType);
 
@@ -49,6 +49,6 @@ private:
     std::string versionName_;
     ACE_DISALLOW_COPY_AND_MOVE(FaAppInfo);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_ABILITY_FA_APP_INFO_H

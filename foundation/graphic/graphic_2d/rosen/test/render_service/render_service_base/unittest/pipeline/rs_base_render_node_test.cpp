@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSBaseRenderNodeTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -1711,4 +1711,4 @@ HWTEST_F(RSBaseRenderNodeTest, NodeCacheStateReset, TestSize.Level1)
     node->NodeCacheStateReset(NodeCacheState::STATE_DISABLE);
     ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_DISABLE);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

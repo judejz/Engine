@@ -20,7 +20,7 @@
 #include "text/font.h"
 #include "utils/point.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class Run {
 public:
@@ -34,6 +34,6 @@ public:
     virtual void Paint(Drawing::Canvas* canvas, double x, double y) = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_EXPORT_ROSEN_TEXT_RUN_H

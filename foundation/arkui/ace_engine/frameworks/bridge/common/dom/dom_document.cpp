@@ -114,7 +114,7 @@
 #endif
 #endif
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 RefPtr<PixelMap> DOMDocument::pixelMap_;
 int32_t DOMDocument::pixelMapOffsetX_ = 0;
 int32_t DOMDocument::pixelMapOffsetY_ = 0;
@@ -484,4 +484,4 @@ void DOMDocument::SetUpRootComponent(const RefPtr<DOMNode>& node)
     rootComposedStack_->SetChild(rootStackComponent_);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -41,7 +41,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr bool SLIDING_PANEL_SHOW = true;
 constexpr bool SLIDING_PANEL_LAYOUT_PROPERTY_HAS_DRAG_BAR = false;
@@ -3437,4 +3437,4 @@ HWTEST_F(PanelTestNg, PanelTestNg0067, TestSize.Level1)
     EXPECT_NE(layoutWrapper->GetGeometryNode()->GetFrameSize(), PANEL_SIZE);
     EXPECT_NE(layoutWrapper->GetGeometryNode()->GetFrameOffset(), ORIGIN_POINT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

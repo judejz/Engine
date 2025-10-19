@@ -35,7 +35,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const size_t ARRAY_SIZE = 1;
@@ -868,4 +868,4 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest032, TestSize.Lev
     auto result = accessibilityProperty.ProcessHoverTestRecursive(hoverPoint, root, path, debugInfo, recursiveParam);
     EXPECT_EQ(result, true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

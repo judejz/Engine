@@ -20,7 +20,7 @@
 
 #include "surface_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SurfaceFrame {
 public:
@@ -31,6 +31,6 @@ public:
     virtual void SetColorSpace(GraphicColorGamut colorSpace) = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

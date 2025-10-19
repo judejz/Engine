@@ -28,7 +28,7 @@
 #include "service_controller.h"
 #include "cmd_executor.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 static const int MAX_CLIENT_CONNECTIONS = 100;
 
@@ -125,4 +125,4 @@ void CmdExecutor::CleanFinishedClients()
     }
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

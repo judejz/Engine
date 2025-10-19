@@ -29,7 +29,7 @@
 #include "core/components/theme/theme_constants_defines.h"
 #include "core/components/dialog/dialog_properties.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr double PRIMARY_RGBA_OPACITY = 0.9f;
 constexpr double SECONDARY_RGBA_OPACITY = 0.6f;
@@ -579,6 +579,6 @@ private:
     std::string cancelText_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DIALOG_DIALOG_THEME_H

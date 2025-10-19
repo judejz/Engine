@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/text/text_styles.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<IndexerModel> IndexerModel::instance_ = nullptr;
 std::mutex IndexerModel::mutex_;
 IndexerModel* IndexerModel::GetInstance()
@@ -46,9 +46,9 @@ IndexerModel* IndexerModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void IndexerModelNG::Create(std::vector<std::string>& arrayValue, int32_t selected)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -115,7 +115,7 @@ void IndexerModelNG::SetUsingPopup(bool usingPopup)
 }
 
 void IndexerModelNG::SetSelectedFont(std::optional<Dimension>& fontSize, std::optional<FontWeight>& fontWeight,
-    std::optional<std::vector<std::string>>& fontFamily, std::optional<OHOS::Ace::FontStyle>& fontStyle)
+    std::optional<std::vector<std::string>>& fontFamily, std::optional<Keels::Ace::FontStyle>& fontStyle)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -131,7 +131,7 @@ void IndexerModelNG::SetSelectedFont(std::optional<Dimension>& fontSize, std::op
 }
 
 void IndexerModelNG::SetPopupFont(std::optional<Dimension>& fontSize, std::optional<FontWeight>& fontWeight,
-    std::optional<std::vector<std::string>>& fontFamily, std::optional<OHOS::Ace::FontStyle>& fontStyle)
+    std::optional<std::vector<std::string>>& fontFamily, std::optional<Keels::Ace::FontStyle>& fontStyle)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -147,7 +147,7 @@ void IndexerModelNG::SetPopupFont(std::optional<Dimension>& fontSize, std::optio
 }
 
 void IndexerModelNG::SetFont(std::optional<Dimension>& fontSize, std::optional<FontWeight>& fontWeight,
-    std::optional<std::vector<std::string>>& fontFamily, std::optional<OHOS::Ace::FontStyle>& fontStyle)
+    std::optional<std::vector<std::string>>& fontFamily, std::optional<Keels::Ace::FontStyle>& fontStyle)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -419,7 +419,7 @@ void IndexerModelNG::SetFontWeight(FrameNode* frameNode, const FontWeight weight
 
 void IndexerModelNG::SetSelectedFont(FrameNode* frameNode, std::optional<Dimension>& fontSize,
     std::optional<FontWeight>& fontWeight, std::optional<std::vector<std::string>>& fontFamily,
-    std::optional<OHOS::Ace::FontStyle>& fontStyle)
+    std::optional<Keels::Ace::FontStyle>& fontStyle)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -436,7 +436,7 @@ void IndexerModelNG::SetSelectedFont(FrameNode* frameNode, std::optional<Dimensi
 
 void IndexerModelNG::SetPopupFont(FrameNode* frameNode, std::optional<Dimension>& fontSize,
     std::optional<FontWeight>& fontWeight, std::optional<std::vector<std::string>>& fontFamily,
-    std::optional<OHOS::Ace::FontStyle>& fontStyle)
+    std::optional<Keels::Ace::FontStyle>& fontStyle)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -453,7 +453,7 @@ void IndexerModelNG::SetPopupFont(FrameNode* frameNode, std::optional<Dimension>
 
 void IndexerModelNG::SetFont(FrameNode* frameNode, std::optional<Dimension>& fontSize,
     std::optional<FontWeight>& fontWeight, std::optional<std::vector<std::string>>& fontFamily,
-    std::optional<OHOS::Ace::FontStyle>& fontStyle)
+    std::optional<Keels::Ace::FontStyle>& fontStyle)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -662,4 +662,4 @@ void IndexerModelNG::SetCreatChangeEvent(
     CHECK_NULL_VOID(eventHub);
     eventHub->SetCreatChangeEvent(std::move(changeEvent));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

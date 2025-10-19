@@ -16,7 +16,7 @@
 #include "acquire_fence_manager.h"
 #include "hilog/log.h"
 
-namespace OHOS {
+namespace Keels {
 
 SyncFenceTracker* AcquireFenceTracker::tracker_ = nullptr;
 
@@ -55,4 +55,4 @@ void AcquireFenceTracker::SetContainerNodeNum(int containerNodeNum)
     tracker_->SetContainerNodeNum(containerNodeNum);
 }
 
-} // namespace OHOS
+} // namespace Keels

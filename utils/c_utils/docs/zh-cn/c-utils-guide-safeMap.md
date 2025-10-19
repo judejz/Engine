@@ -38,7 +38,7 @@
 #include <functional>
 #include "../include/safe_map.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace std;
 
 constexpr int THREAD_NUM = 5;

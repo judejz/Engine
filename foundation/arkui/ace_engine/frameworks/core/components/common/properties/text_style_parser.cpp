@@ -18,7 +18,7 @@
 
 #include "core/components/common/properties/text_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr int32_t FONT_FEATURE_MAX_SIZE = 2;
@@ -354,4 +354,4 @@ std::string UnParseFontFeatureSetting(const FONT_FEATURES_LIST& fontFeatureSetti
     }
     return fontFeatures;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

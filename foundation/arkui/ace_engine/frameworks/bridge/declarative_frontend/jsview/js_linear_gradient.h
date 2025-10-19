@@ -19,7 +19,7 @@
 #include "base/memory/referenced.h"
 #include "bridge/declarative_frontend/engine/bindings.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSLinearGradient final : public Referenced {
 public:
     JSLinearGradient() = default;
@@ -37,5 +37,5 @@ private:
     std::vector<std::pair<Color, Dimension>> gradient_;
     ACE_DISALLOW_COPY_AND_MOVE(JSLinearGradient);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_LINEAR_GRADIENT_H

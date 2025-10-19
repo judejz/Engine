@@ -20,7 +20,7 @@
 
 #include "texgine/any_span.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class MockAnySpan : public AnySpan {
@@ -34,6 +34,6 @@ public:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEST_TEXGINE_UNITTEST_MOCK_MOCK_ANY_SPAN_H

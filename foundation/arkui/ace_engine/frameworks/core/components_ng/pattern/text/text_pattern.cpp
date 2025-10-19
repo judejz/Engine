@@ -63,7 +63,7 @@
 #include "core/components/custom_paint/rosen_render_custom_paint.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double DIMENSION_VALUE = 16.0;
 constexpr char COPY[] = "copy";
@@ -1674,7 +1674,7 @@ void TextPattern::InitDragEvent()
     gestureHub->SetTextDraggable(true);
     gestureHub->SetThumbnailCallback(GetThumbnailCallback());
     auto onDragStart = [weakPtr = WeakClaim(this)](
-                           const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+                           const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         NG::DragDropInfo itemInfo;
         auto pattern = weakPtr.Upgrade();
         CHECK_NULL_RETURN(pattern, itemInfo);
@@ -1688,13 +1688,13 @@ void TextPattern::InitDragEvent()
     };
     eventHub->SetDefaultOnDragStart(std::move(onDragStart));
     auto onDragMove = [weakPtr = WeakClaim(this)](
-                          const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) {
+                          const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) {
         auto pattern = weakPtr.Upgrade();
         CHECK_NULL_VOID(pattern);
         pattern->OnDragMove(event);
     };
     eventHub->SetOnDragMove(std::move(onDragMove));
-    auto onDragEnd = [weakPtr = WeakClaim(this)](const RefPtr<OHOS::Ace::DragEvent>& event) {
+    auto onDragEnd = [weakPtr = WeakClaim(this)](const RefPtr<Keels::Ace::DragEvent>& event) {
         auto pattern = weakPtr.Upgrade();
         CHECK_NULL_VOID(pattern);
         // 拖拽框架强引用导致退出页面后还能够运行到这里
@@ -3251,7 +3251,7 @@ TextStyleResult TextPattern::GetTextStyleObject(const RefPtr<SpanNode>& node)
 {
     TextStyleResult textStyle;
     textStyle.fontColor = node->GetTextColorValue(Color::BLACK).ColorToString();
-    textStyle.fontStyle = static_cast<int32_t>(node->GetItalicFontStyleValue(OHOS::Ace::FontStyle::NORMAL));
+    textStyle.fontStyle = static_cast<int32_t>(node->GetItalicFontStyleValue(Keels::Ace::FontStyle::NORMAL));
     textStyle.fontWeight = static_cast<int32_t>(node->GetFontWeightValue(FontWeight::NORMAL));
     std::string fontFamilyValue;
     const std::vector<std::string> defaultFontFamily = { "HarmonyOS Sans" };
@@ -3769,4 +3769,4 @@ void TextPattern::CalculateDefaultHandleHeight(float& height)
     height = std::max(static_cast<float>(RosenRenderCustomPaint::MeasureTextSizeInner(content).Height()), 0.0f);
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/calendar_picker/calendar_picker_model.h"
 #include "core/components_ng/pattern/calendar_picker/calendar_picker_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT CalendarPickerModelNG : public CalendarPickerModel {
 public:
     void Create(const CalendarSettingData& settingData) override;
@@ -57,5 +57,5 @@ public:
     static void SetOnChangeWithNode(FrameNode* frameNode, SelectedChangeEvent&& onChange);
     static std::map<std::size_t, std::string> GetDateNodeOrder(const CalendarSettingData& settingData);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CALENDAR_PICKER_CALENDAR_PICKER_MODEL_NG_H

@@ -21,7 +21,7 @@
 
 #include "core/common/clipboard/clipboard.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockClipBoard : public Clipboard {
     DECLARE_ACE_TYPE(MockClipBoard, Clipboard);
 
@@ -51,5 +51,5 @@ public:
     MOCK_METHOD2(GetPixelMapData, void(const std::function<void(const RefPtr<PixelMap>&)>& callback, bool syncMode));
     MOCK_METHOD0(Clear, void());
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_TEST_MOCK_CLIPBOARD_H

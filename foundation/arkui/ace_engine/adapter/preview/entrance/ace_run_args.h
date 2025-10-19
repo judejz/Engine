@@ -24,7 +24,7 @@
 #include "base/utils/device_type.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 using SendRenderDataCallback = bool (*)(const void*, const size_t, const int32_t, const int32_t, const uint64_t);
 using SendCurrentRouterCallback = bool (*)(const std::string currentRouterPath);
@@ -58,7 +58,7 @@ struct ACE_FORCE_EXPORT AceRunArgs {
     // Indicate light or dark theme.
     uint32_t themeId = THEME_ID_LIGHT;
 
-    OHOS::Ace::DeviceConfig deviceConfig = {
+    Keels::Ace::DeviceConfig deviceConfig = {
         .orientation = DeviceOrientation::PORTRAIT,
         .density = 1.0,
         .deviceType = DeviceType::PHONE,
@@ -100,6 +100,6 @@ struct ACE_FORCE_EXPORT AceRunArgs {
     std::map<std::string, std::string> packageNameList;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_ACE_RUN_OPTIONS_H

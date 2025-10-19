@@ -27,7 +27,7 @@
 
 #include "platform/common/rs_event_detector.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -68,7 +68,7 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     uint64_t costTimeMs = GetData<uint64_t>();
     int32_t focusAppPid = GetData<int32_t>();
     int32_t focusAppUid = GetData<int32_t>();
-    OHOS::Rosen::RSBaseEventDetector::EventReportCallback eventCallback = [](const RSSysEventMsg& eventMsg) {};
+    Keels::Rosen::RSBaseEventDetector::EventReportCallback eventCallback = [](const RSSysEventMsg& eventMsg) {};
     RSTimeOutDetector rsTimeOutDetector(timeOutThresholdMs, detectorStringId);
     rsTimeOutDetector.SetParam(key, value);
     rsTimeOutDetector.SetLoopStartTag();
@@ -83,12 +83,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::Rosen::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

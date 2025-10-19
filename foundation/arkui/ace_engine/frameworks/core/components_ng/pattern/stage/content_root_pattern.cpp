@@ -17,7 +17,7 @@
 #include "core/components/container_modal/container_modal_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ContentRootPattern::BeforeCreateLayoutWrapper()
 {
     auto inset = CreateSafeAreaInsets();
@@ -70,4 +70,4 @@ SafeAreaInsets ContentRootPattern::CreateSafeAreaInsets() const
         AvoidKeyboard(), AvoidTop(), AvoidCutout(), inset.ToString().c_str());
     return inset;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

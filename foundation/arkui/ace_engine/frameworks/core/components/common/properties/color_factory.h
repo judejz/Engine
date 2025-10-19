@@ -21,7 +21,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ColorFactory final {
 public:
@@ -36,6 +36,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ColorFactory);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_COLOR_FACTORY_H

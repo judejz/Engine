@@ -23,7 +23,7 @@
 #include "effect/filter.h"
 #include "utils/scalar.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr size_t BLURTYPE_SIZE = 4;
 constexpr size_t FQ_SIZE = 4;
@@ -71,12 +71,12 @@ bool FilterFuzzTest(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::FilterFuzzTest(data, size);
+    Keels::Rosen::Drawing::FilterFuzzTest(data, size);
     return 0;
 }

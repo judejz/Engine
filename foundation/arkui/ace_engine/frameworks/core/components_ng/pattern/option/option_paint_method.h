@@ -26,7 +26,7 @@
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/render/paint_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT OptionPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(OptionPaintMethod, NodePaintMethod)
@@ -41,6 +41,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(OptionPaintMethod);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_OPTION_OPTION_PAINT_METHOD_H

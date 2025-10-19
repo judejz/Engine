@@ -28,11 +28,11 @@
 #include "uds.h"
 
 using namespace testing::ext;
-using namespace OHOS::Security::AccessToken;
-using namespace OHOS::UDMF;
-using namespace OHOS;
+using namespace Keels::Security::AccessToken;
+using namespace Keels::UDMF;
+using namespace Keels;
 
-namespace OHOS::Test {
+namespace Keels::Test {
 class NdkDataConversionTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
@@ -146,4 +146,4 @@ HWTEST_F(NdkDataConversionTest, GetNdkUnifiedData_002, TestSize.Level1)
     ASSERT_EQ(E_INVALID_PARAMETERS, status);
     LOG_INFO(UDMF_TEST, "GetNdkUnifiedData_002 end.");
 }
-} // namespace OHOS::Test
+} // namespace Keels::Test

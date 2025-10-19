@@ -19,7 +19,7 @@
 #include "base/geometry/animatable_dimension.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // A radius for shapes like rect and etc.
 class Radius final {
@@ -109,6 +109,6 @@ private:
     AnimatableDimension y_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_COMMON_PROPERTIES_RADIUS_H

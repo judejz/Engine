@@ -22,7 +22,7 @@
 #include "core/common/clipboard/clipboard_proxy.h"
 #include "core/common/ime/text_input_connection.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class TextInputClientMgr : public Singleton<TextInputClientMgr> {
     DECLARE_SINGLETON(TextInputClientMgr);
@@ -46,6 +46,6 @@ private:
     RefPtr<TextInputConnection> currentConnection_;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_ENTRANCE_EDITING_TEXT_INPUT_CLIENT_MGR_H

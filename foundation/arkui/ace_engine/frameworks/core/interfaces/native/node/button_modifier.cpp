@@ -27,7 +27,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "frameworks/core/components/button/button_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t DEFAULT_BUTTON_TYPE = (int32_t)ButtonType::CAPSULE;
 constexpr bool DEFAULT_STATE_EFFECT = true;
@@ -99,7 +99,7 @@ void SetOptionalBorderRadius(
     bool hasValue = static_cast<bool>(values[offset]);
     if (hasValue) {
         optionalDimension =
-            Dimension(values[offset + OFFSET_1], static_cast<OHOS::Ace::DimensionUnit>(values[offset + OFFSET_2]));
+            Dimension(values[offset + OFFSET_1], static_cast<Keels::Ace::DimensionUnit>(values[offset + OFFSET_2]));
     }
     offset = offset + OFFSET_3;
 }
@@ -457,7 +457,7 @@ void ResetButtonBorderRadius(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    OHOS::Ace::Dimension reset;
+    Keels::Ace::Dimension reset;
     ButtonModelNG::SetBorderRadius(frameNode, reset);
 }
 
@@ -662,4 +662,4 @@ const CJUIButtonModifier* GetCJUIButtonModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

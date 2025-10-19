@@ -28,7 +28,7 @@
 #undef LOG_TAG
 #define LOG_TAG "imageReceiver"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 ImageReceiver::~ImageReceiver()
 {
@@ -108,7 +108,7 @@ static int32_t SaveSTP(uint32_t* buffer, uint32_t bufferSize, int& fd, Initializ
 }
 
 int32_t ImageReceiver::SaveBufferAsImage(
-    int& fd, OHOS::sptr<OHOS::SurfaceBuffer> buffer, InitializationOptions initializationOpts)
+    int& fd, Keels::sptr<Keels::SurfaceBuffer> buffer, InitializationOptions initializationOpts)
 {
     int32_t errorcode = 0;
     if (buffer != nullptr) {
@@ -135,7 +135,7 @@ int32_t ImageReceiver::SaveBufferAsImage(int& fd, InitializationOptions initiali
     return 0;
 }
 
-void ImageReceiver::ReleaseBuffer(OHOS::sptr<OHOS::SurfaceBuffer>& buffer) __attribute__((no_sanitize("cfi")))
+void ImageReceiver::ReleaseBuffer(Keels::sptr<Keels::SurfaceBuffer>& buffer) __attribute__((no_sanitize("cfi")))
 {
     std::lock_guard<std::mutex> guard(imageReceiverMutex_);
     if (buffer != nullptr) {
@@ -216,11 +216,11 @@ std::shared_ptr<ImageReceiver> ImageReceiver::CreateImageReceiver(
     return iva;
 }
 
-OHOS::sptr<OHOS::SurfaceBuffer> ImageReceiver::ReadNextImage(int64_t& timestamp)
+Keels::sptr<Keels::SurfaceBuffer> ImageReceiver::ReadNextImage(int64_t& timestamp)
 {
     int32_t flushFence = 0;
-    OHOS::Rect damage = {};
-    OHOS::sptr<OHOS::SurfaceBuffer> buffer;
+    Keels::Rect damage = {};
+    Keels::sptr<Keels::SurfaceBuffer> buffer;
     sptr<IConsumerSurface> listenerConsumerSurface = iraContext_->GetReceiverBufferConsumer();
     SurfaceError surfaceError = listenerConsumerSurface->AcquireBuffer(buffer, flushFence, timestamp, damage);
     if (surfaceError == SURFACE_ERROR_OK) {
@@ -232,12 +232,12 @@ OHOS::sptr<OHOS::SurfaceBuffer> ImageReceiver::ReadNextImage(int64_t& timestamp)
     return iraContext_->GetCurrentBuffer();
 }
 
-OHOS::sptr<OHOS::SurfaceBuffer> ImageReceiver::ReadNextImage()
+Keels::sptr<Keels::SurfaceBuffer> ImageReceiver::ReadNextImage()
 {
     int32_t flushFence = 0;
     int64_t timestamp = 0;
-    OHOS::Rect damage = {};
-    OHOS::sptr<OHOS::SurfaceBuffer> buffer;
+    Keels::Rect damage = {};
+    Keels::sptr<Keels::SurfaceBuffer> buffer;
     sptr<IConsumerSurface> listenerConsumerSurface = iraContext_->GetReceiverBufferConsumer();
     SurfaceError surfaceError = listenerConsumerSurface->AcquireBuffer(buffer, flushFence, timestamp, damage);
     if (surfaceError == SURFACE_ERROR_OK) {
@@ -249,12 +249,12 @@ OHOS::sptr<OHOS::SurfaceBuffer> ImageReceiver::ReadNextImage()
     return iraContext_->GetCurrentBuffer();
 }
 
-OHOS::sptr<OHOS::SurfaceBuffer> ImageReceiver::ReadLastImage(int64_t& timestamp)
+Keels::sptr<Keels::SurfaceBuffer> ImageReceiver::ReadLastImage(int64_t& timestamp)
 {
     int32_t flushFence = 0;
-    OHOS::Rect damage = {};
-    OHOS::sptr<OHOS::SurfaceBuffer> buffer;
-    OHOS::sptr<OHOS::SurfaceBuffer> bufferBefore;
+    Keels::Rect damage = {};
+    Keels::sptr<Keels::SurfaceBuffer> buffer;
+    Keels::sptr<Keels::SurfaceBuffer> bufferBefore;
     sptr<IConsumerSurface> listenerConsumerSurface = iraContext_->GetReceiverBufferConsumer();
     SurfaceError surfaceError = listenerConsumerSurface->AcquireBuffer(buffer, flushFence, timestamp, damage);
     while (surfaceError == SURFACE_ERROR_OK) {
@@ -267,13 +267,13 @@ OHOS::sptr<OHOS::SurfaceBuffer> ImageReceiver::ReadLastImage(int64_t& timestamp)
     return iraContext_->GetCurrentBuffer();
 }
 
-OHOS::sptr<OHOS::SurfaceBuffer> ImageReceiver::ReadLastImage()
+Keels::sptr<Keels::SurfaceBuffer> ImageReceiver::ReadLastImage()
 {
     int32_t flushFence = 0;
     int64_t timestamp = 0;
-    OHOS::Rect damage = {};
-    OHOS::sptr<OHOS::SurfaceBuffer> buffer;
-    OHOS::sptr<OHOS::SurfaceBuffer> bufferBefore;
+    Keels::Rect damage = {};
+    Keels::sptr<Keels::SurfaceBuffer> buffer;
+    Keels::sptr<Keels::SurfaceBuffer> bufferBefore;
     sptr<IConsumerSurface> listenerConsumerSurface = iraContext_->GetReceiverBufferConsumer();
     SurfaceError surfaceError = listenerConsumerSurface->AcquireBuffer(buffer, flushFence, timestamp, damage);
     while (surfaceError == SURFACE_ERROR_OK) {
@@ -333,4 +333,4 @@ std::shared_ptr<NativeImage> ImageReceiver::LastNativeImage()
     return std::make_shared<NativeImage>(surfaceBuffer, GetBufferProcessor(), timestamp);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

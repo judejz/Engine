@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSProxyNodeCommandTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -48,4 +48,4 @@ HWTEST_F(RSProxyNodeCommandTest, TestRSProxyNodeCommand001, TestSize.Level1)
     ProxyNodeCommandHelper::Create(context, id, targetId);
     ProxyNodeCommandHelper::ResetContextVariableCache(context, id);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

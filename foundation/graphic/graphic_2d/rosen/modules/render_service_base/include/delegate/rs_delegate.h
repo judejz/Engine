@@ -16,13 +16,13 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_RS_DELEGATE_H
 #define ROSEN_RENDER_SERVICE_BASE_RS_DELEGATE_H
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSDelegate {
 public:
     virtual ~RSDelegate() = default;
 
     virtual void Repaint() = 0;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // ROSEN_RENDER_SERVICE_BASE_RS_DELEGATE_H

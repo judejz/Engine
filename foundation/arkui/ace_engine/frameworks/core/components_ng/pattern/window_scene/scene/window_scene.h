@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/window_scene/scene/window_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WindowScene : public WindowPattern {
     DECLARE_ACE_TYPE(WindowScene, WindowPattern);
 
@@ -62,11 +62,11 @@ private:
     void SetSubWindowBufferAvailableCallback(const std::shared_ptr<Rosen::RSSurfaceNode>& surfaceNode);
 
     bool destroyed_ = false;
-    OHOS::Rosen::WindowMode initWindowMode_ = OHOS::Rosen::WindowMode::WINDOW_MODE_UNDEFINED;
+    Keels::Rosen::WindowMode initWindowMode_ = Keels::Rosen::WindowMode::WINDOW_MODE_UNDEFINED;
     CancelableCallback<void()> deleteWindowTask_;
 
     ACE_DISALLOW_COPY_AND_MOVE(WindowScene);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WINDOW_SCENE_H

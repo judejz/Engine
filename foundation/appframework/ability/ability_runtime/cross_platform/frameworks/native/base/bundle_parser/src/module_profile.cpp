@@ -22,7 +22,7 @@
 #include "bundle_constants.h"
 #include "common_profile.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace Profile {
 thread_local int32_t parseResult;
@@ -987,4 +987,4 @@ ErrCode ModuleProfile::TransformTo(const std::vector<uint8_t>& buf, InnerBundleI
     return ERR_OK;
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

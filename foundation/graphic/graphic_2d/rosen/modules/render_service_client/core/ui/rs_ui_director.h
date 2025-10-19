@@ -22,7 +22,7 @@
 #include "command/rs_animation_command.h"
 #include "common/rs_common_def.h"
 
-namespace OHOS {
+namespace Keels {
 class Surface;
 namespace Rosen {
 class RSSurfaceNode;
@@ -105,6 +105,6 @@ private:
     friend class RSImplicitAnimator;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_UI_DIRECTOR_H

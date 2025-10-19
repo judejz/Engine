@@ -25,7 +25,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class DebugBoundaryPainter {
 public:
     DebugBoundaryPainter() = default;
@@ -53,5 +53,5 @@ private:
     SizeF frameMarginSize_;
     OffsetF contentOffset_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_DEBUG_BOUNDARY_PAINTER_H

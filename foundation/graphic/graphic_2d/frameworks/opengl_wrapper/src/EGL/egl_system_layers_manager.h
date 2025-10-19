@@ -38,7 +38,7 @@ Example of json config:
 }
 */
 
-namespace OHOS {
+namespace Keels {
 
 class EglSystemLayersManager {
 public:
@@ -54,6 +54,6 @@ private:
     std::vector<std::string> GetStringVectorFromJson(const Json::Value& jsonVector);
 };
 
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_SYSTEM_LAYERS_MANAGER_H

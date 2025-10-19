@@ -25,7 +25,7 @@
 #include "core/components_ng/property/layout_constraint.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class LayoutWrapper;
 
 class ACE_EXPORT LayoutAlgorithm : public virtual AceType {
@@ -189,6 +189,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(LayoutAlgorithmWrapper);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_LAYOUTS_LAYOUT_ALGORITHM_H

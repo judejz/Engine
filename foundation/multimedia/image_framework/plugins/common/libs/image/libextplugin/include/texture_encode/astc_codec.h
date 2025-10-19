@@ -18,7 +18,7 @@
 #include "abs_image_encoder.h"
 #include "texture_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class AstcCodec {
 public:
@@ -40,5 +40,5 @@ private:
     Media::PixelMap* astcPixelMap_ = nullptr;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_TEXTURE_ENCODE_ASTC_ENCODE_H

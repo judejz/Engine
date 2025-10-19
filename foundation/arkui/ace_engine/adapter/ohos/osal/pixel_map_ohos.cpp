@@ -24,7 +24,7 @@
 #include "base/utils/utils.h"
 #include "core/image/image_file_cache.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 PixelFormat PixelMapOhos::PixelFormatConverter(Media::PixelFormat pixelFormat)
 {
@@ -92,7 +92,7 @@ RefPtr<PixelMap> PixelMap::CreatePixelMap(void* rawPtr)
 RefPtr<PixelMap> PixelMap::CopyPixelMap(const RefPtr<PixelMap>& pixelMap)
 {
     CHECK_NULL_RETURN(pixelMap, nullptr);
-    OHOS::Media::InitializationOptions opts;
+    Keels::Media::InitializationOptions opts;
     auto mediaPixelMap = pixelMap->GetPixelMapSharedPtr();
     std::unique_ptr<Media::PixelMap> uniquePixelMap = Media::PixelMap::Create(*mediaPixelMap, opts);
     CHECK_NULL_RETURN(uniquePixelMap, nullptr);
@@ -105,7 +105,7 @@ RefPtr<PixelMap> PixelMap::CopyPixelMap(const RefPtr<PixelMap>& pixelMap)
 
 RefPtr<PixelMap> PixelMap::DecodeTlv(std::vector<uint8_t>& buff)
 {
-    Media::PixelMap* pixelMapRelease = OHOS::Media::PixelMap::DecodeTlv(buff);
+    Media::PixelMap* pixelMapRelease = Keels::Media::PixelMap::DecodeTlv(buff);
     CHECK_NULL_RETURN(pixelMapRelease, nullptr);
     std::shared_ptr<Media::PixelMap> newPixelMap(pixelMapRelease);
     CHECK_NULL_RETURN(newPixelMap, nullptr);
@@ -323,8 +323,8 @@ RefPtr<PixelMap> PixelMapOhos::GetCropPixelMap(const Rect& srcRect)
     options.scaleMode = Media::ScaleMode::FIT_TARGET_SIZE;
 
     Media::Rect rect { srcRect.Left(), srcRect.Top(), srcRect.Width(), srcRect.Height() };
-    auto resPixelmap = OHOS::Media::PixelMap::Create(*pixmap_, rect, options);
+    auto resPixelmap = Keels::Media::PixelMap::Create(*pixmap_, rect, options);
     return AceType::MakeRefPtr<PixelMapOhos>(std::move(resPixelmap));
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

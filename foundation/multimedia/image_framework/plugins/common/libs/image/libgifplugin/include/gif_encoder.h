@@ -17,7 +17,7 @@
 #include <vector>
 #include "abs_image_encoder.h"
 #include "plugin_class_base.h"
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 
 const int NUM_OF_RGB = 3;
@@ -44,7 +44,7 @@ typedef struct ColorSubdivMap {
     ColorCoordinate* coordinate;
 } ColorSubdivMap;
 
-class GifEncoder : public AbsImageEncoder, public OHOS::MultimediaPlugin::PluginClassBase {
+class GifEncoder : public AbsImageEncoder, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     GifEncoder();
     ~GifEncoder() override;
@@ -92,6 +92,6 @@ private:
 };
 
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GIF_ENCODER_H

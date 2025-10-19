@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/stepper/stepper_item_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SetNextLabel(ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -93,4 +93,4 @@ const CJUIStepperItemModifier* GetCJUIStepperItemModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

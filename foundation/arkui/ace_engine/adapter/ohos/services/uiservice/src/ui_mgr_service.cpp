@@ -25,7 +25,7 @@
 #include "xcollie/watchdog.h"
 
 #include "ui_service_hilog.h"
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 namespace {
 constexpr int32_t UI_MGR_SERVICE_SA_ID = 7001;
@@ -240,4 +240,4 @@ bool UIMgrService::CheckCallBackFromMap(const std::string& key)
     return true;
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

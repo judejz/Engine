@@ -19,7 +19,7 @@
 #include "bridge/common/dom/dom_type.h"
 #include "frameworks/core/components_ng/svg/parse/svg_fe.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 SvgFilter::SvgFilter() : SvgQuote() {}
 
@@ -119,4 +119,4 @@ bool SvgFilter::ParseAndSetSpecializedAttr(const std::string& name, const std::s
     return false;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

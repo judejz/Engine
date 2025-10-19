@@ -30,11 +30,11 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-using OHOS::Ace::V2::GridContainerUtils;
-using OHOS::Ace::V2::GridSizeType;
-using OHOS::Ace::V2::Gutter;
+using Keels::Ace::V2::GridContainerUtils;
+using Keels::Ace::V2::GridSizeType;
+using Keels::Ace::V2::Gutter;
 using LayoutPair = std::pair<RefPtr<LayoutWrapper>, NewLineOffset>;
 
 namespace {
@@ -319,4 +319,4 @@ void GridRowLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

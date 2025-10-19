@@ -128,7 +128,7 @@ typedef struct {
 typedef struct {
     BufferHandle* handle;
     uint32_t cacheIndex;
-    OHOS::sptr<OHOS::SyncFence> acquireFence;
+    Keels::sptr<Keels::SyncFence> acquireFence;
     std::vector<uint32_t> deletingList;
 } GraphicLayerBuffer;
 

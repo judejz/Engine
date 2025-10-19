@@ -52,7 +52,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const int32_t OFFSETX = 10;
@@ -1946,4 +1946,4 @@ HWTEST_F(SelectTestNg, SelectLayoutPropertyTest008, TestSize.Level1)
     auto direction = layoutProps->GetNonAutoLayoutDirection();
     ASSERT_EQ(direction, TextDirection::RTL);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

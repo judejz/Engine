@@ -22,7 +22,7 @@
 #include "nocopyable.h"
 #include "png_ninepatch_res.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class NinePatchListener {
 public:
@@ -43,5 +43,5 @@ private:
     DISALLOW_COPY_AND_MOVE(NinePatchListener);
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // NINE_PATCH_LISTENER_H

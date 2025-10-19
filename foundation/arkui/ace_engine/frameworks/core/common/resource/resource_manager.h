@@ -31,7 +31,7 @@
 #include "core/components/theme/resource_adapter.h"
 #include "core/common/lru/count_limit_lru.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr char DEFAULT_RESOURCE_KEY[] = "";
 
 class ACE_FORCE_EXPORT ResourceManager final : public AceType {
@@ -161,6 +161,6 @@ private:
     std::list<CacheNode<RefPtr<ResourceAdapter>>> cacheList_;
     std::unordered_map<std::string, std::list<CacheNode<RefPtr<ResourceAdapter>>>::iterator> cache_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif

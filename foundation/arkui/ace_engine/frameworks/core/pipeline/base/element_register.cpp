@@ -22,7 +22,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 thread_local ElementRegister* ElementRegister::instance_ = nullptr;
 std::mutex ElementRegister::mutex_;
 
@@ -233,4 +233,4 @@ void ElementRegister::RemoveFrameNodeByInspectorId(const std::string& key, int32
         inspectorIdMap_.erase(it);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

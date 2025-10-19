@@ -22,7 +22,7 @@
 #include "core/components/video/video_utils.h"
 #include "foundation/multimedia/player_framework/interfaces/inner_api/native/player.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr int32_t MILLISECONDS_TO_SECONDS = 1000;
@@ -31,25 +31,25 @@ PlaybackStatus ConvertToPlaybackStatus(int32_t status)
 {
     PlaybackStatus result = PlaybackStatus::NONE;
     switch (status) {
-        case OHOS::Media::PLAYER_STATE_ERROR:
+        case Keels::Media::PLAYER_STATE_ERROR:
             result = PlaybackStatus::ERROR;
             break;
-        case OHOS::Media::PLAYER_IDLE:
+        case Keels::Media::PLAYER_IDLE:
             result = PlaybackStatus::IDLE;
             break;
-        case OHOS::Media::PLAYER_PREPARED:
+        case Keels::Media::PLAYER_PREPARED:
             result = PlaybackStatus::PREPARED;
             break;
-        case OHOS::Media::PLAYER_STARTED:
+        case Keels::Media::PLAYER_STARTED:
             result = PlaybackStatus::STARTED;
             break;
-        case OHOS::Media::PLAYER_PAUSED:
+        case Keels::Media::PLAYER_PAUSED:
             result = PlaybackStatus::PAUSED;
             break;
-        case OHOS::Media::PLAYER_STOPPED:
+        case Keels::Media::PLAYER_STOPPED:
             result = PlaybackStatus::STOPPED;
             break;
-        case OHOS::Media::PLAYER_PLAYBACK_COMPLETE:
+        case Keels::Media::PLAYER_PLAYBACK_COMPLETE:
             result = PlaybackStatus::PLAYBACK_COMPLETE;
             break;
         default:
@@ -90,35 +90,35 @@ public:
     {
         ContainerScope scope(instanceId_);
         switch (type) {
-            case OHOS::Media::INFO_TYPE_SEEKDONE:
+            case Keels::Media::INFO_TYPE_SEEKDONE:
                 if (seekDoneEvent_) {
                     seekDoneEvent_(extra / MILLISECONDS_TO_SECONDS);
                 } else if (positionUpdatedEvent_) {
                     positionUpdatedEvent_(extra / MILLISECONDS_TO_SECONDS);
                 }
                 break;
-            case OHOS::Media::INFO_TYPE_EOS:
+            case Keels::Media::INFO_TYPE_EOS:
                 if (endOfStreamEvent_) {
                     endOfStreamEvent_();
                 }
                 break;
-            case OHOS::Media::INFO_TYPE_STATE_CHANGE:
-                PrintState(static_cast<OHOS::Media::PlayerStates>(extra));
+            case Keels::Media::INFO_TYPE_STATE_CHANGE:
+                PrintState(static_cast<Keels::Media::PlayerStates>(extra));
                 if (stateChangedEvent_) {
                     stateChangedEvent_(ConvertToPlaybackStatus(extra));
                 }
                 break;
-            case OHOS::Media::INFO_TYPE_POSITION_UPDATE:
+            case Keels::Media::INFO_TYPE_POSITION_UPDATE:
                 if (positionUpdatedEvent_) {
                     positionUpdatedEvent_(extra / MILLISECONDS_TO_SECONDS);
                 }
                 break;
-            case OHOS::Media::INFO_TYPE_RESOLUTION_CHANGE:
+            case Keels::Media::INFO_TYPE_RESOLUTION_CHANGE:
                 if (resolutionChangeEvent_) {
                     resolutionChangeEvent_();
                 }
                 break;
-            case OHOS::Media::INFO_TYPE_MESSAGE:
+            case Keels::Media::INFO_TYPE_MESSAGE:
                 if (extra == Media::PlayerMessageType::PLAYER_INFO_VIDEO_RENDERING_START) {
                     if (startRenderFrameEvent_) {
                         startRenderFrameEvent_();
@@ -130,19 +130,19 @@ public:
         }
     }
 
-    void PrintState(OHOS::Media::PlayerStates state) const
+    void PrintState(Keels::Media::PlayerStates state) const
     {
         switch (state) {
-            case OHOS::Media::PLAYER_STOPPED:
+            case Keels::Media::PLAYER_STOPPED:
                 LOGI("State: Stopped");
                 break;
-            case OHOS::Media::PLAYER_PREPARED:
+            case Keels::Media::PLAYER_PREPARED:
                 LOGI("State: Buffering");
                 break;
-            case OHOS::Media::PLAYER_PAUSED:
+            case Keels::Media::PLAYER_PAUSED:
                 LOGI("State: Paused");
                 break;
-            case OHOS::Media::PLAYER_STARTED:
+            case Keels::Media::PLAYER_STARTED:
                 LOGI("State: Playing");
                 break;
             default:
@@ -197,6 +197,6 @@ private:
     int32_t instanceId_ = -1;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_VIDEO_PLAYER_CALLBACK_H

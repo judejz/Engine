@@ -29,7 +29,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class ZeroPrefixType : int32_t { AUTO = 0, HIDE = 1, SHOW = 2, OFF = 3 };
 
@@ -80,6 +80,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_I18N_TIME_FORMAT_H

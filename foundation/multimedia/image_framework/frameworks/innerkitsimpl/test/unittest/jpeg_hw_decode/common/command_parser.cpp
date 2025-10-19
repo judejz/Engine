@@ -17,7 +17,7 @@
 #include <getopt.h>
 #include <iostream>
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 enum class ShortOption {
     OPT_UNKONWN = 0,
@@ -98,4 +98,4 @@ void CommandOpt::Print() const
     std::cout << " sampleSize : " << sampleSize << endl;
     std::cout << "=================================================================" << endl;
 }
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

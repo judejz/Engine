@@ -24,7 +24,7 @@
 #include "core/animation/curve.h"
 #include "core/components_ng/manager/display_sync/ui_display_sync.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class AnimationOption final {
 public:
@@ -189,6 +189,6 @@ private:
     RefPtr<FrameRateRange> rateRange_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PROPERTIES_ANIMATION_OPTION_H

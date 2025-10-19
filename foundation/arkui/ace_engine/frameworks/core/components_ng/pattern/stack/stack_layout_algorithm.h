@@ -19,7 +19,7 @@
 #include "core/components/common/properties/alignment.h"
 #include "core/components_ng/layout/box_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT StackLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(StackLayoutAlgorithm, BoxLayoutAlgorithm);
@@ -37,5 +37,5 @@ private:
     static void PerformLayout(LayoutWrapper* layoutWrapper);
     ACE_DISALLOW_COPY_AND_MOVE(StackLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_STACK_STACK_LAYOUT_ALGORITHM_H

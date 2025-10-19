@@ -28,7 +28,7 @@
 #undef LOG_TAG
 #define LOG_TAG "GifDecoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 using namespace Media;
@@ -569,7 +569,7 @@ static uint32_t DmaMemoryCreate(PlImageBuffer& plBuffer, GifFileType* gifPtr)
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return ERR_DMA_DATA_ABNORMAL;
     }
@@ -588,7 +588,7 @@ static uint32_t DmaMemoryRelease(PlImageBuffer& plBuffer)
 #else
     if (plBuffer.context != nullptr) {
         int32_t err = ImageUtils::SurfaceBuffer_Unreference(static_cast<SurfaceBuffer*>(plBuffer.context));
-        if (err != OHOS::GSERROR_OK) {
+        if (err != Keels::GSERROR_OK) {
             IMAGE_LOGE("NativeBufferUnReference failed");
             return ERR_DMA_DATA_ABNORMAL;
         }
@@ -964,4 +964,4 @@ uint32_t GifDecoder::UpdateGifFileType(int32_t updateFrameIndex)
     return SUCCESS;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

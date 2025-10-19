@@ -23,7 +23,7 @@
 #include "plugin_render.h"
 #include "common.h"
 
-namespace OHOS {
+namespace Keels {
 bool EGLCore::EglContextInit(void* window, int width, int height)
 {
     OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "EGLCore", "EglContextInit execute");
@@ -279,4 +279,4 @@ void EGLCore::Release()
         OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "EGLCore", "Release eglTerminate failed");
     }
 }
-} // namespace OHOS
+} // namespace Keels

@@ -28,7 +28,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const NG::BorderWidthProperty BORDER_WIDTH_TEST = { 1.0_vp, 1.0_vp, 1.0_vp, 1.0_vp };
 const NG::SizeF PAINTSIZE = { 5.0, 10.0 };
@@ -562,4 +562,4 @@ HWTEST_F(BorderImagePainterTestNg, BorderImagePainter011, TestSize.Level1)
     borderImagePainter.ParseNegativeNumberToZeroOrCeil(minus);
     EXPECT_EQ(minus, ZERO_TEST);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

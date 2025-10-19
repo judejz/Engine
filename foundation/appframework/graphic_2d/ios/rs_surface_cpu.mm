@@ -27,7 +27,7 @@
 #include "rs_surface_frame_ios.h"
 @class CALayer;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSSurfaceCPU::RSSurfaceCPU(void* layer)
     : layer_(static_cast<CALayer*>(layer))
@@ -158,4 +158,4 @@ void RSSurfaceCPU::SetColorSpace(GraphicColorGamut colorSpace)
     ROSEN_LOGD("RSSurfaceCPU: SetColorSpace!");
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

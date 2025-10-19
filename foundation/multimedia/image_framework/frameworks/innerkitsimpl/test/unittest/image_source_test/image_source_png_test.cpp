@@ -33,9 +33,9 @@
 #define LOG_TAG "ImageSourcePngTest"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImageSourceUtil;
-namespace OHOS {
+using namespace Keels::Media;
+using namespace Keels::ImageSourceUtil;
+namespace Keels {
 namespace Multimedia {
 static constexpr uint32_t DEFAULT_DELAY_UTIME = 10000; // 10 ms.
 
@@ -651,4 +651,4 @@ HWTEST_F(ImageSourcePngTest, PngGetEncodedFormat001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageSourcePngTest: PngGetEncodedFormat001 imageinfo2:" << imageinfo2.encodedFormat;
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

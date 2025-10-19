@@ -29,7 +29,7 @@
 #include "core/components_ng/gestures/recognizers/multi_fingers_recognizer.h"
 #include "core/components_ng/gestures/recognizers/recognizer_group.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void ExclusiveRecognizer::OnAccepted()
 {
@@ -401,4 +401,4 @@ void ExclusiveRecognizer::DispatchEventToAllRecognizers(const TouchEvent& point)
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

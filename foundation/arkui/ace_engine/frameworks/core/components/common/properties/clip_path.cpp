@@ -17,7 +17,7 @@
 
 #include "base/utils/string_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 bool Inset::SetLength(const std::vector<Dimension>& lengths)
 {
@@ -339,4 +339,4 @@ RefPtr<ClipPath> ClipPath::CreateShape(const std::string& value)
     return nullptr;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

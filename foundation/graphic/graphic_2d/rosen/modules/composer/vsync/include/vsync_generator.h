@@ -27,7 +27,7 @@
 #include "vsync_type.h"
 #include "vsync_system_ability_listener.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class VSyncDistributor;
@@ -42,12 +42,12 @@ public:
         virtual void OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>>& refreshRates) = 0;
     };
     struct ListenerRefreshRateData {
-        sptr<OHOS::Rosen::VSyncGenerator::Callback> cb = nullptr;
+        sptr<Keels::Rosen::VSyncGenerator::Callback> cb = nullptr;
         // id, refreshRate
         std::vector<std::pair<uint64_t, uint32_t>> refreshRates;
     };
     struct ListenerPhaseOffsetData {
-        sptr<OHOS::Rosen::VSyncGenerator::Callback> cb = nullptr;
+        sptr<Keels::Rosen::VSyncGenerator::Callback> cb = nullptr;
         int32_t phaseByPulseNum = 0;
     };
     VSyncGenerator() = default;
@@ -80,18 +80,18 @@ sptr<VSyncGenerator> CreateVSyncGenerator();
 void DestroyVSyncGenerator();
 
 namespace impl {
-class VSyncGenerator : public OHOS::Rosen::VSyncGenerator {
+class VSyncGenerator : public Keels::Rosen::VSyncGenerator {
 public:
-    static sptr<OHOS::Rosen::VSyncGenerator> GetInstance() noexcept;
+    static sptr<Keels::Rosen::VSyncGenerator> GetInstance() noexcept;
     static void DeleteInstance() noexcept;
 
     // nocopyable
     VSyncGenerator(const VSyncGenerator&) = delete;
     VSyncGenerator& operator=(const VSyncGenerator&) = delete;
     VsyncError UpdateMode(int64_t period, int64_t phase, int64_t referenceTime) override;
-    VsyncError AddListener(int64_t phase, const sptr<OHOS::Rosen::VSyncGenerator::Callback>& cb) override;
-    VsyncError RemoveListener(const sptr<OHOS::Rosen::VSyncGenerator::Callback>& cb) override;
-    VsyncError ChangePhaseOffset(const sptr<OHOS::Rosen::VSyncGenerator::Callback>& cb, int64_t offset) override;
+    VsyncError AddListener(int64_t phase, const sptr<Keels::Rosen::VSyncGenerator::Callback>& cb) override;
+    VsyncError RemoveListener(const sptr<Keels::Rosen::VSyncGenerator::Callback>& cb) override;
+    VsyncError ChangePhaseOffset(const sptr<Keels::Rosen::VSyncGenerator::Callback>& cb, int64_t offset) override;
     bool IsEnable() override;
     VsyncError ChangeGeneratorRefreshRateModel(const ListenerRefreshRateData& listenerRefreshRates,
         const ListenerPhaseOffsetData& listenerPhaseOffset, uint32_t generatorRefreshRate,
@@ -112,11 +112,11 @@ public:
     void SetAppDistributor(sptr<VSyncDistributor>& rsVSyncDistributor) override;
 
 private:
-    friend class OHOS::Rosen::VSyncGenerator;
+    friend class Keels::Rosen::VSyncGenerator;
 
     struct Listener {
         int64_t phase_;
-        sptr<OHOS::Rosen::VSyncGenerator::Callback> callback_;
+        sptr<Keels::Rosen::VSyncGenerator::Callback> callback_;
         int64_t lastTime_;
         int64_t lastTimeRecord_;
     };
@@ -164,7 +164,7 @@ private:
     std::thread thread_;
     bool vsyncThreadRunning_;
     static std::once_flag createFlag_;
-    static sptr<OHOS::Rosen::VSyncGenerator> instance_;
+    static sptr<Keels::Rosen::VSyncGenerator> instance_;
     int64_t pulse_;            // by ns
     uint32_t currRefreshRate_; // by Hz
     int32_t referenceTimeOffsetPulseNum_;
@@ -196,6 +196,6 @@ private:
 };
 } // namespace impl
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

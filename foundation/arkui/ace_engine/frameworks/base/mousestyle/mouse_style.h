@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "base/image/pixel_map.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class MouseFormat : int32_t {
     DEFAULT = 0,     // Default mouse style
@@ -87,6 +87,6 @@ public:
     virtual void SetPointerVisible(MouseFormat pointerStyle) const {};
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_MOUSESTYLE_MOUSE_STYLE_MANAGER_H

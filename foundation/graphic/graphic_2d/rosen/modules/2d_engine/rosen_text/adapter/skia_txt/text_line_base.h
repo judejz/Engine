@@ -23,10 +23,10 @@
 #include <memory>
 #include <utility>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTxt {
-class TextLineBaseImpl : public ::OHOS::Rosen::TextLineBase {
+class TextLineBaseImpl : public ::Keels::Rosen::TextLineBase {
 public:
     explicit TextLineBaseImpl(std::unique_ptr<SPText::TextLineBase> textlinebase);
     size_t GetGlyphCount() const override;
@@ -39,6 +39,6 @@ private:
 };
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_ADAPTER_TXT_TEXT_LINE_BASE_H

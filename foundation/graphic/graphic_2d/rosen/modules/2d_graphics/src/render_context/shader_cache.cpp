@@ -25,7 +25,7 @@
 #include "rs_trace.h"
 #include "render_context_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 ShaderCache& ShaderCache::Instance()
 {
@@ -230,4 +230,4 @@ void ShaderCache::CleanAllShaders() const
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

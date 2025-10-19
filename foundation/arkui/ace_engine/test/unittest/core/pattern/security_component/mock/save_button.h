@@ -17,11 +17,11 @@
 
 #include "sec_comp_base_mock.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Security {
 namespace SecurityComponent {
 class SaveButton : public SecCompBase {};
 } // namespace SecurityComponent
 } // namespace Security
-} // namespace OHOS
+} // namespace Keels
 #endif // ACE_MOCK_SECURITY_COMPONENT_SAVE_BUTTON_H

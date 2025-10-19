@@ -34,7 +34,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 Platform::JniEnvironment::JniEnvironment() {}
 
@@ -235,4 +235,4 @@ HWTEST_F(SpringChainTest, SpringChainTest004, TestSize.Level1)
     EXPECT_NEAR(0.111, nodes_[adapter_->GetControlIndex()]->Value(), ERROR_BOUND);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

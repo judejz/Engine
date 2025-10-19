@@ -19,7 +19,7 @@
 #include "appexecfwk_errors.h"
 #include "inner_bundle_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 enum OverlayType : int32_t {
     OVERLAY_INTERNAL_BUNDLE = 1,
@@ -38,5 +38,5 @@ public:
     ErrCode TransformTo(const std::vector<uint8_t>& buf, InnerBundleInfo& innerBundleInfo) const;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_SERVICES_BUNDLEMGR_INCLUDE_MODULE_PROFILE_H

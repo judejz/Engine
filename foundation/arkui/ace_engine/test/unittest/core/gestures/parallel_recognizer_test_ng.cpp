@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ParallelRecognizerTestNg : public GesturesCommonTestNg {
 public:
     static void SetUpTestSuite();
@@ -602,4 +602,4 @@ HWTEST_F(ParallelRecognizerTestNg, ParallelRecognizerTest004, TestSize.Level1)
     result = parallelRecognizer.ReconcileFrom(parallelRecognizerPtr);
     EXPECT_EQ(result, false);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

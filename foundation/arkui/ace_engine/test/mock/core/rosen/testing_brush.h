@@ -23,7 +23,7 @@
 #include "testing_shader_effect.h"
 #include "testing_enums.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingBrush {
 public:
     TestingBrush() = default;
@@ -49,5 +49,5 @@ public:
 
     TestingFilter filer_;
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_BRUSH_H

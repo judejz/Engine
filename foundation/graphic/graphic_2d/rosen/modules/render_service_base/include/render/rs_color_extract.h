@@ -26,7 +26,7 @@
 
 #include "image/pixmap.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 #ifdef _WIN32
@@ -301,6 +301,6 @@ private:
         std::priority_queue<VBox, std::vector<VBox>, std::less<VBox>>& queue);
 }; // ColorExtract
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // COLOREXTRACT_H

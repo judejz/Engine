@@ -19,7 +19,7 @@
 #include "base/utils/noncopyable.h"
 #include "bridge/declarative_frontend/jsview/js_scrollable_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSScroll : public JSScrollableBase {
 public:
@@ -53,5 +53,5 @@ public:
     static void SetInitialOffset(const JSCallbackInfo& args);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SCROLL_H

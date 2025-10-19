@@ -23,7 +23,7 @@
 #include "skia_adapter/skia_canvas.h"
 #include "utils/vertices.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t ARRAY_MAX_SIZE = 5000;
@@ -103,14 +103,14 @@ void VerticesFuzzTest001(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::VerticesFuzzTest000(data, size);
-    OHOS::Rosen::Drawing::VerticesFuzzTest001(data, size);
+    Keels::Rosen::Drawing::VerticesFuzzTest000(data, size);
+    Keels::Rosen::Drawing::VerticesFuzzTest001(data, size);
 
     return 0;
 }

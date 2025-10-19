@@ -21,7 +21,7 @@
 #include "core/components_ng/layout/box_layout_algorithm.h"
 #include "core/components_ng/pattern/slider/slider_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // SliderLayoutAlgorithm acts as the underlying slider layout.
 class ACE_EXPORT SliderLayoutAlgorithm : public BoxLayoutAlgorithm {
@@ -67,5 +67,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SliderLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SLIDER_SLIDER_LAYOUT_ALGORITHM_H

@@ -15,7 +15,7 @@
 
 #include "mock_hdi_device.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Mock {
 HdiDeviceMock::HdiDeviceMock() = default;
@@ -30,4 +30,4 @@ HdiDeviceMock* HdiDeviceMock::GetInstance()
 GraphicDispPowerStatus HdiDeviceMock::powerStatusMock_ = GRAPHIC_POWER_STATUS_SUSPEND;
 } // namespace Mock
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

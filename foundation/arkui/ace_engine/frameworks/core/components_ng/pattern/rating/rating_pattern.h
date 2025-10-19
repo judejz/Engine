@@ -30,7 +30,7 @@
 #include "core/components_ng/pattern/rating/rating_render_property.h"
 #include "core/components_ng/render/canvas_image.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class RatingPattern : public Pattern {
@@ -181,9 +181,9 @@ private:
     double lastRatingScore_ = 0.0;
     RatingModifier::RatingAnimationType state_;
     float singleStarWidth_ = .0f;
-    int32_t themeStarNum_ = OHOS::Ace::DEFAULT_RATING_STAR_NUM;
-    double themeStepSize_ = OHOS::Ace::DEFAULT_RATING_STEP_SIZE;
-    double themeRatingScore_ = OHOS::Ace::DEFAULT_RATING_SCORE;
+    int32_t themeStarNum_ = Keels::Ace::DEFAULT_RATING_STAR_NUM;
+    double themeStepSize_ = Keels::Ace::DEFAULT_RATING_STEP_SIZE;
+    double themeRatingScore_ = Keels::Ace::DEFAULT_RATING_SCORE;
     Dimension themeBorderWidth_ = 0.0_vp;
 
     bool isForegroundImageInfoFromTheme_ = false;
@@ -194,6 +194,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(RatingPattern);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RATING_RATING_PATTERN_H

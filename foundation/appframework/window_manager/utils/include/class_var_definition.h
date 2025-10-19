@@ -16,7 +16,7 @@
 #ifndef OHOS_ROSEN_CLASS_VAR_DEFINITION_H
 #define OHOS_ROSEN_CLASS_VAR_DEFINITION_H
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 #define DEFINE_VAR(type, memberName) \
 private:                             \
     type memberName##_;
@@ -97,5 +97,5 @@ public:                                                                         
     DEFINE_VAR_DEFAULT(type, memberName, defaultValue)                            \
     DEFINE_FUNC_GET(type, funcName, memberName)                                   \
     DEFINE_FUNC_SET(type, funcName, memberName)
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // OHOS_ROSEN_CLASS_VAR_DEFINITION_H

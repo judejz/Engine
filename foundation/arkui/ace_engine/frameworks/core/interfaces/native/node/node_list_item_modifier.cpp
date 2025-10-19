@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/list/list_item_model_ng.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void SetOptionBuilder(FrameNode* frameNode, ArkUIListItemSwipeActionItemHandle item, bool isStart)
 {
@@ -48,7 +48,7 @@ void SetOptionBuilder(FrameNode* frameNode, ArkUIListItemSwipeActionItemHandle i
                 func(item->onExitActionAreaUserData);
             }
         };
-        auto onStateChange = [item](OHOS::Ace::SwipeActionState swipeActionState) {
+        auto onStateChange = [item](Keels::Ace::SwipeActionState swipeActionState) {
             if (item->onStateChange) {
                 using FuncType = float (*)(int32_t, void*);
                 FuncType func = reinterpret_cast<FuncType>(item->onStateChange);
@@ -157,4 +157,4 @@ void ResetListItemOnSelect(ArkUINodeHandle node)
     ListItemModelNG::SetSelectCallback(frameNode, nullptr);
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

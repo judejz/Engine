@@ -18,7 +18,7 @@
 
 #include "core/components_ng/layout/layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT StepperLayoutAlgorithm : public LayoutAlgorithm {
     DECLARE_ACE_TYPE(StepperLayoutAlgorithm, LayoutAlgorithm);
@@ -48,6 +48,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(StepperLayoutAlgorithm);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TABS_TABS_LAYOUT_ALGORITHM_H
