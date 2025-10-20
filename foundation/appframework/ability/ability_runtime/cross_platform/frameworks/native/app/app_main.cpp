@@ -69,6 +69,10 @@ void InitExifMetadatFormatterValueFormatConvertConfig();
 } // namespace Media
 namespace Rosen {
 void StartRSRenderThread();
+
+#ifdef OHOS_KEELS_PLATFORM
+void WaitForRSRenderThreadInit();
+#endif
 };
 
 namespace AbilityRuntime {
@@ -660,6 +664,7 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
                  width, height, reinterpret_cast<int64_t>(window));
     Keels::Rosen::CreateOhosWindow(window, width, height);
     Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
+    Keels::Rosen::WaitForRSRenderThreadInit();
     Keels::Ace::NG::OhosCreateFrameNodeTree();
 }
 
