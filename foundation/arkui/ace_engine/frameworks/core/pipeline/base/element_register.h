@@ -94,6 +94,10 @@ public:
         return nextUniqueElementId_++;
     }
 
+    void ResetUniqueId() {
+        nextUniqueElementId_ = 0;
+    }
+
     RefPtr<NG::GeometryTransition> GetOrCreateGeometryTransition(
         const std::string& id, bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
     void DumpGeometryTransition();

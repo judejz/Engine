@@ -174,7 +174,16 @@ void WaitForRSRenderThreadInit()
 {
     RSRenderThread::Instance().WaitForInit();
 }
+
+void RestRsRenderThreadWaitingFlag(){
+    RSRenderThread::Instance().ResetWaiting();
+}
 #endif
+
+void StopRSRenderThread()
+{
+    RSRenderThread::Instance().Stop();
+}
 
 void RSRenderThread::Start()
 {

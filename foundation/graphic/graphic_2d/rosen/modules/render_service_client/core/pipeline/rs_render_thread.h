@@ -19,8 +19,10 @@
 #include <condition_variable>
 #include <functional>
 #include <future>
+#include <memory>
 #include <mutex>
 #include <thread>
+#include <type_traits>
 #include <unordered_map>
 #include <vector>
 #include <event_handler.h>
@@ -125,12 +127,21 @@ public:
     }
 
 #ifdef ROSEN_OHOS_KEELS
-    bool WaitForInit(){
-        bool ret = waitInitFuture_.get();
+    void ResetWaiting()
+    {
+        waitInitPromise_ = std::make_shared<std::promise<bool>>();
+        waitInitFuture_ = std::make_shared<std::shared_future<bool>>(waitInitPromise_->get_future());
+    }
+
+    bool WaitForInit()
+    {
+        bool ret = waitInitFuture_->get();
         return ret;
     }
-    void OnInitFinished(){
-        waitInitPromise_.set_value(true);
+
+    void OnInitFinished()
+    {
+        waitInitPromise_->set_value(true);
     }
 #endif
 
@@ -203,8 +214,8 @@ private:
 #endif
 
 #ifdef ROSEN_OHOS_KEELS
-    std::promise<bool> waitInitPromise_;
-    std::shared_future<bool> waitInitFuture_ = waitInitPromise_.get_future();
+    std::shared_ptr<std::promise<bool>> waitInitPromise_;
+    std::shared_ptr<std::shared_future<bool>> waitInitFuture_;
 #endif
 
 };
