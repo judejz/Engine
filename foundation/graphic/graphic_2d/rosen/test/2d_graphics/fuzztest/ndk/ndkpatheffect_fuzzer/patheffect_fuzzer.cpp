@@ -48,15 +48,15 @@ void NativePathEffectTest(const uint8_t* data, size_t size)
     }
 
     float phase = GetObject<float>();
-    OH_Drawing_PathEffect* pathEffectError = OH_Drawing_CreateDashPathEffect(nullptr, number, phase);
-    OH_Drawing_PathEffect* pathEffect = OH_Drawing_CreateDashPathEffect(intervals, number, phase);
+    Keels_Drawing_PathEffect* pathEffectError = Keels_Drawing_CreateDashPathEffect(nullptr, number, phase);
+    Keels_Drawing_PathEffect* pathEffect = Keels_Drawing_CreateDashPathEffect(intervals, number, phase);
     if (intervals != nullptr) {
         delete[] intervals;
         intervals = nullptr;
     }
 
-    OH_Drawing_PathEffectDestroy(pathEffectError);
-    OH_Drawing_PathEffectDestroy(pathEffect);
+    Keels_Drawing_PathEffectDestroy(pathEffectError);
+    Keels_Drawing_PathEffectDestroy(pathEffect);
 }
 } // namespace Drawing
 } // namespace Rosen

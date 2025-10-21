@@ -36,7 +36,7 @@ public:
     ~PenReset() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 #endif // INTERFACE_PEN_TEST_H

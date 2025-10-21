@@ -30,7 +30,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawImageRect : public TestBase {
@@ -41,11 +41,11 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 /*
- * 测试void OH_Drawing_CanvasRotate
+ * 测试void Keels_Drawing_CanvasRotate
  */
 class CanvasRotate : public TestBase {
 public:
@@ -55,10 +55,10 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
-// 测试void OH_Drawing_CanvasTranslate
+// 测试void Keels_Drawing_CanvasTranslate
 class CanvasTranslate : public TestBase {
 public:
     explicit CanvasTranslate(int type) : TestBase(type) {};
@@ -67,10 +67,10 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
-// void OH_Drawing_CanvasSkew
+// void Keels_Drawing_CanvasSkew
 class CanvasScale : public TestBase {
 public:
     explicit CanvasScale(int type) : TestBase(type) {};
@@ -79,7 +79,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasConcatMatrix : public TestBase {
@@ -90,7 +90,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 // 清理画布
@@ -102,7 +102,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 // 设置画布的矩阵状态。
@@ -114,7 +114,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasResetMatrix : public TestBase {
@@ -125,7 +125,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawImageRectWithSrc : public TestBase {
@@ -136,7 +136,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 // 3
@@ -148,7 +148,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 // 4
 class CanvasReadPixelsToBitmap : public TestBase {
@@ -159,7 +159,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawShadow : public TestBase {
@@ -170,7 +170,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasSkew : public TestBase {
@@ -181,7 +181,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawVertices : public TestBase {
@@ -192,7 +192,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawPath : public TestBase {
@@ -201,7 +201,7 @@ public:
     ~CanvasDrawPath() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasRestoreToCount : public TestBase {
@@ -211,7 +211,7 @@ public:
 
 protected:
     uint32_t fSave_Count = 0; // 0 保存的数量
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawPoints : public TestBase {
@@ -221,7 +221,7 @@ public:
 
 protected:
     const int n = 10; // 10 可以同时存储的点的数量
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawLine : public TestBase {
@@ -230,7 +230,7 @@ public:
     ~CanvasDrawLine() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawLayer : public TestBase {
@@ -239,7 +239,7 @@ public:
     ~CanvasDrawLayer() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawBitmap : public TestBase {
@@ -248,7 +248,7 @@ public:
     ~CanvasDrawBitmap() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawBackground : public TestBase {
@@ -257,7 +257,7 @@ public:
     ~CanvasDrawBackground() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawRegion : public TestBase {
@@ -266,7 +266,7 @@ public:
     ~CanvasDrawRegion() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawPixelMapRect : public TestBase {
@@ -275,7 +275,7 @@ public:
     ~CanvasDrawPixelMapRect() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasSave : public TestBase {
@@ -284,7 +284,7 @@ public:
     ~CanvasSave() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawBitmapRect : public TestBase {
@@ -296,7 +296,7 @@ public:
     ~CanvasDrawBitmapRect() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawCircle : public TestBase {
@@ -308,7 +308,7 @@ public:
     ~CanvasDrawCircle() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawOval : public TestBase {
@@ -320,7 +320,7 @@ public:
     ~CanvasDrawOval() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawArc : public TestBase {
@@ -332,7 +332,7 @@ public:
     ~CanvasDrawArc() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawRoundRect : public TestBase {
@@ -344,7 +344,7 @@ public:
     ~CanvasDrawRoundRect() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasDrawTextBlob : public TestBase {
@@ -356,7 +356,7 @@ public:
     ~CanvasDrawTextBlob() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasClipRect : public TestBase {
@@ -368,7 +368,7 @@ public:
     ~CanvasClipRect() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasClipRoundRect : public TestBase {
@@ -380,7 +380,7 @@ public:
     ~CanvasClipRoundRect() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasClipPath : public TestBase {
@@ -392,7 +392,7 @@ public:
     ~CanvasClipPath() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasGetTotalMatrix : public TestBase {
@@ -404,7 +404,7 @@ public:
     ~CanvasGetTotalMatrix() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasRestore : public TestBase {
@@ -416,7 +416,7 @@ public:
     ~CanvasRestore() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasGetLocalClipBounds : public TestBase {
@@ -428,7 +428,7 @@ public:
     ~CanvasGetLocalClipBounds() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasGetSaveCount : public TestBase {
@@ -440,7 +440,7 @@ public:
     ~CanvasGetSaveCount() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasGetWidth : public TestBase {
@@ -452,7 +452,7 @@ public:
     ~CanvasGetWidth() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class CanvasGetHeight : public TestBase {
@@ -464,6 +464,6 @@ public:
     ~CanvasGetHeight() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 #endif // INTERFACE_CANVAS_TEST_H

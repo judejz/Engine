@@ -516,6 +516,29 @@ void OhosCreateFrameNodeTree() {
     pipeline->FlushVsync(0,0);
 }
 
+void OhosInitializeRenderPipeline()
+{
+    Keels::Ace::OhosSetLocal();
+}
+
+void OhosRequestFrame()
+{
+    auto pipeline = PipelineContext::GetCurrentContext();
+    if (pipeline) {
+        // 找到 Root 节点，从它开始进行测量和布局
+        auto root = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(0);        
+        // 刷新渲染
+        pipeline->FlushVsync(0, 0);
+    }
+}
+
+void OhosMountRoot(size_t id)
+{
+    auto ohosStage = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(1);
+    auto tnNode = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(id);
+    ohosStage->AddChild(tnNode);
+}
+
 FrameNode::FrameNode(
     const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot, bool isLayoutNode)
     : UINode(tag, nodeId, isRoot), LayoutWrapper(WeakClaim(this)), pattern_(pattern)

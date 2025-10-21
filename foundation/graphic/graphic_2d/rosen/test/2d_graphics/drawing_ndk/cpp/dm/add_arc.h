@@ -25,7 +25,7 @@ public:
     ~AddArcMeas() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
 };
 
 class AddArc : public TestBase {
@@ -34,7 +34,7 @@ public:
     ~AddArc() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
     bool OnAnimate();
     float fRotate;
 };

@@ -49,24 +49,24 @@ void NativeDrawingPathTest001(const uint8_t* data, size_t size)
 
     float x = GetObject<float>();
     float y = GetObject<float>();
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_PathMoveTo(nullptr, x, y);
-    OH_Drawing_PathMoveTo(path, x, y);
-    OH_Drawing_PathRMoveTo(nullptr, x, y);
-    OH_Drawing_PathRMoveTo(path, x, y);
-    OH_Drawing_PathLineTo(nullptr, x, y);
-    OH_Drawing_PathLineTo(path, x, y);
-    OH_Drawing_PathRLineTo(nullptr, x, y);
-    OH_Drawing_PathRLineTo(path, x, y);
-    OH_Drawing_PathClose(nullptr);
-    OH_Drawing_PathClose(path);
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathMoveTo(nullptr, x, y);
+    Keels_Drawing_PathMoveTo(path, x, y);
+    Keels_Drawing_PathRMoveTo(nullptr, x, y);
+    Keels_Drawing_PathRMoveTo(path, x, y);
+    Keels_Drawing_PathLineTo(nullptr, x, y);
+    Keels_Drawing_PathLineTo(path, x, y);
+    Keels_Drawing_PathRLineTo(nullptr, x, y);
+    Keels_Drawing_PathRLineTo(path, x, y);
+    Keels_Drawing_PathClose(nullptr);
+    Keels_Drawing_PathClose(path);
 
-    OH_Drawing_Path* pathCopy = OH_Drawing_PathCreate();
-    pathCopy = OH_Drawing_PathCopy(nullptr);
-    pathCopy = OH_Drawing_PathCopy(path);
+    Keels_Drawing_Path* pathCopy = Keels_Drawing_PathCreate();
+    pathCopy = Keels_Drawing_PathCopy(nullptr);
+    pathCopy = Keels_Drawing_PathCopy(path);
 
-    OH_Drawing_PathDestroy(pathCopy);
-    OH_Drawing_PathDestroy(path);
+    Keels_Drawing_PathDestroy(pathCopy);
+    Keels_Drawing_PathDestroy(path);
 }
 
 void NativeDrawingPathTest002(const uint8_t* data, size_t size)
@@ -88,32 +88,32 @@ void NativeDrawingPathTest002(const uint8_t* data, size_t size)
     float startDeg = GetObject<float>();
     float sweepDeg = GetObject<float>();
 
-    OH_Drawing_Path* pathArcTo = OH_Drawing_PathCreate();
-    OH_Drawing_PathArcTo(nullptr, x1, y1, x2, y2, startDeg, sweepDeg);
-    OH_Drawing_PathArcTo(pathArcTo, x1, y1, x2, y2, startDeg, sweepDeg);
+    Keels_Drawing_Path* pathArcTo = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathArcTo(nullptr, x1, y1, x2, y2, startDeg, sweepDeg);
+    Keels_Drawing_PathArcTo(pathArcTo, x1, y1, x2, y2, startDeg, sweepDeg);
 
-    OH_Drawing_Path* pathQuadTo = OH_Drawing_PathCreate();
-    OH_Drawing_PathQuadTo(nullptr, x1, y1, x2, y2);
-    OH_Drawing_PathQuadTo(pathQuadTo, x1, y1, x2, y2);
-    OH_Drawing_PathRQuadTo(nullptr, x1, y1, x2, y2);
-    OH_Drawing_PathRQuadTo(pathQuadTo, x1, y1, x2, y2);
+    Keels_Drawing_Path* pathQuadTo = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathQuadTo(nullptr, x1, y1, x2, y2);
+    Keels_Drawing_PathQuadTo(pathQuadTo, x1, y1, x2, y2);
+    Keels_Drawing_PathRQuadTo(nullptr, x1, y1, x2, y2);
+    Keels_Drawing_PathRQuadTo(pathQuadTo, x1, y1, x2, y2);
 
-    OH_Drawing_Path* pathConicTo = OH_Drawing_PathCreate();
-    OH_Drawing_PathConicTo(nullptr, x1, y1, x2, y2, weight);
-    OH_Drawing_PathConicTo(pathConicTo, x1, y1, x2, y2, weight);
-    OH_Drawing_PathRConicTo(nullptr, x1, y1, x2, y2, weight);
-    OH_Drawing_PathRConicTo(pathConicTo, x1, y1, x2, y2, weight);
+    Keels_Drawing_Path* pathConicTo = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathConicTo(nullptr, x1, y1, x2, y2, weight);
+    Keels_Drawing_PathConicTo(pathConicTo, x1, y1, x2, y2, weight);
+    Keels_Drawing_PathRConicTo(nullptr, x1, y1, x2, y2, weight);
+    Keels_Drawing_PathRConicTo(pathConicTo, x1, y1, x2, y2, weight);
 
-    OH_Drawing_Path* pathCubicTo = OH_Drawing_PathCreate();
-    OH_Drawing_PathCubicTo(nullptr, x1, y1, x2, y2, endX, endY);
-    OH_Drawing_PathCubicTo(pathCubicTo, x1, y1, x2, y2, endX, endY);
-    OH_Drawing_PathRCubicTo(nullptr, x1, y1, x2, y2, endX, endY);
-    OH_Drawing_PathRCubicTo(pathCubicTo, x1, y1, x2, y2, endX, endY);
+    Keels_Drawing_Path* pathCubicTo = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathCubicTo(nullptr, x1, y1, x2, y2, endX, endY);
+    Keels_Drawing_PathCubicTo(pathCubicTo, x1, y1, x2, y2, endX, endY);
+    Keels_Drawing_PathRCubicTo(nullptr, x1, y1, x2, y2, endX, endY);
+    Keels_Drawing_PathRCubicTo(pathCubicTo, x1, y1, x2, y2, endX, endY);
 
-    OH_Drawing_PathDestroy(pathArcTo);
-    OH_Drawing_PathDestroy(pathQuadTo);
-    OH_Drawing_PathDestroy(pathConicTo);
-    OH_Drawing_PathDestroy(pathCubicTo);
+    Keels_Drawing_PathDestroy(pathArcTo);
+    Keels_Drawing_PathDestroy(pathQuadTo);
+    Keels_Drawing_PathDestroy(pathConicTo);
+    Keels_Drawing_PathDestroy(pathCubicTo);
 }
 
 void NativeDrawingPathTest003(const uint8_t* data, size_t size)
@@ -134,41 +134,41 @@ void NativeDrawingPathTest003(const uint8_t* data, size_t size)
     uint32_t start = GetObject<uint32_t>();
     uint32_t pathDirection = GetObject<uint32_t>();
 
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_PathAddRect(path, left, top, right, bottom, static_cast<OH_Drawing_PathDirection>(pathDirection));
-    OH_Drawing_PathAddRect(nullptr, left, top, right, bottom,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddRect(path, left, top, right, bottom,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathAddRect(path, left, top, right, bottom, static_cast<Keels_Drawing_PathDirection>(pathDirection));
+    Keels_Drawing_PathAddRect(nullptr, left, top, right, bottom,
+        static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_PathAddRect(path, left, top, right, bottom,
+        static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
 
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
-    OH_Drawing_PathAddRectWithInitialCorner(path, rect, static_cast<OH_Drawing_PathDirection>(pathDirection), start);
-    OH_Drawing_PathAddRectWithInitialCorner(
-        nullptr, rect, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE), start);
-    OH_Drawing_PathAddRectWithInitialCorner(
-        path, nullptr, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE), start);
-    OH_Drawing_PathAddRectWithInitialCorner(
-        path, rect, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE), start);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(left, top, right, bottom);
+    Keels_Drawing_PathAddRectWithInitialCorner(path, rect, static_cast<Keels_Drawing_PathDirection>(pathDirection), start);
+    Keels_Drawing_PathAddRectWithInitialCorner(
+        nullptr, rect, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE), start);
+    Keels_Drawing_PathAddRectWithInitialCorner(
+        path, nullptr, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE), start);
+    Keels_Drawing_PathAddRectWithInitialCorner(
+        path, rect, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE), start);
 
-    OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(rect, xRad, yRad);
-    OH_Drawing_PathAddRoundRect(path, roundRect, static_cast<OH_Drawing_PathDirection>(pathDirection));
-    OH_Drawing_PathAddRoundRect(
-        nullptr, roundRect, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddRoundRect(
-        path, nullptr, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddRoundRect(
-        path, roundRect, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_RoundRect* roundRect = Keels_Drawing_RoundRectCreate(rect, xRad, yRad);
+    Keels_Drawing_PathAddRoundRect(path, roundRect, static_cast<Keels_Drawing_PathDirection>(pathDirection));
+    Keels_Drawing_PathAddRoundRect(
+        nullptr, roundRect, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_PathAddRoundRect(
+        path, nullptr, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_PathAddRoundRect(
+        path, roundRect, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
 
-    OH_Drawing_PathAddOvalWithInitialPoint(
-        nullptr, rect, start, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddOvalWithInitialPoint(
-        path, nullptr, start, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddOvalWithInitialPoint(
-        path, rect, start, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_PathAddOvalWithInitialPoint(
+        nullptr, rect, start, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_PathAddOvalWithInitialPoint(
+        path, nullptr, start, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_PathAddOvalWithInitialPoint(
+        path, rect, start, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
 
-    OH_Drawing_PathDestroy(path);
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_RoundRectDestroy(roundRect);
+    Keels_Drawing_PathDestroy(path);
+    Keels_Drawing_RectDestroy(rect);
+    Keels_Drawing_RoundRectDestroy(roundRect);
 }
 
 void NativeDrawingPathTest004(const uint8_t* data, size_t size)
@@ -197,34 +197,34 @@ void NativeDrawingPathTest004(const uint8_t* data, size_t size)
     float persp1 = GetObject<float>();
     float persp2 = GetObject<float>();
 
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
-    OH_Drawing_PathAddArc(nullptr, rect, startAngle, sweepAngle);
-    OH_Drawing_PathAddArc(path, nullptr, startAngle, sweepAngle);
-    OH_Drawing_PathAddArc(path, rect, startAngle, sweepAngle);
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(left, top, right, bottom);
+    Keels_Drawing_PathAddArc(nullptr, rect, startAngle, sweepAngle);
+    Keels_Drawing_PathAddArc(path, nullptr, startAngle, sweepAngle);
+    Keels_Drawing_PathAddArc(path, rect, startAngle, sweepAngle);
 
-    OH_Drawing_Path* destPath = OH_Drawing_PathCreate();
-    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_MatrixSetMatrix(matrix, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
+    Keels_Drawing_Path* destPath = Keels_Drawing_PathCreate();
+    Keels_Drawing_Matrix* matrix = Keels_Drawing_MatrixCreate();
+    Keels_Drawing_MatrixSetMatrix(matrix, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
 
-    OH_Drawing_PathAddPath(nullptr, path, matrix);
-    OH_Drawing_PathAddPath(destPath, nullptr, matrix);
-    OH_Drawing_PathAddPath(destPath, path, nullptr);
-    OH_Drawing_PathAddPath(destPath, path, matrix);
+    Keels_Drawing_PathAddPath(nullptr, path, matrix);
+    Keels_Drawing_PathAddPath(destPath, nullptr, matrix);
+    Keels_Drawing_PathAddPath(destPath, path, nullptr);
+    Keels_Drawing_PathAddPath(destPath, path, matrix);
 
-    OH_Drawing_PathAddPathWithMatrixAndMode(
-        nullptr, path, matrix, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithMatrixAndMode(
-        destPath, nullptr, matrix, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithMatrixAndMode(
-        destPath, path, nullptr, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithMatrixAndMode(
-        destPath, path, matrix, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    Keels_Drawing_PathAddPathWithMatrixAndMode(
+        nullptr, path, matrix, static_cast<Keels_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    Keels_Drawing_PathAddPathWithMatrixAndMode(
+        destPath, nullptr, matrix, static_cast<Keels_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    Keels_Drawing_PathAddPathWithMatrixAndMode(
+        destPath, path, nullptr, static_cast<Keels_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    Keels_Drawing_PathAddPathWithMatrixAndMode(
+        destPath, path, matrix, static_cast<Keels_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
 
-    OH_Drawing_PathDestroy(path);
-    OH_Drawing_PathDestroy(destPath);
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_MatrixDestroy(matrix);
+    Keels_Drawing_PathDestroy(path);
+    Keels_Drawing_PathDestroy(destPath);
+    Keels_Drawing_RectDestroy(rect);
+    Keels_Drawing_MatrixDestroy(matrix);
 }
 
 void NativeDrawingPathTest005(const uint8_t* data, size_t size)
@@ -245,33 +245,33 @@ void NativeDrawingPathTest005(const uint8_t* data, size_t size)
     uint32_t pathAddMode = GetObject<uint32_t>();
     uint32_t pathDirection = GetObject<uint32_t>();
 
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_Path* dstPath = OH_Drawing_PathCreate();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_Path* dstPath = Keels_Drawing_PathCreate();
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(left, top, right, bottom);
 
-    OH_Drawing_PathAddOval(
-        nullptr, rect, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddOval(
-        path, nullptr, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddOval(path, rect, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_PathAddOval(
+        nullptr, rect, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_PathAddOval(
+        path, nullptr, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_PathAddOval(path, rect, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
 
-    OH_Drawing_PathAddPathWithMode(
-        nullptr, path, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithMode(
-        dstPath, nullptr, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithMode(
-        dstPath, path, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    Keels_Drawing_PathAddPathWithMode(
+        nullptr, path, static_cast<Keels_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    Keels_Drawing_PathAddPathWithMode(
+        dstPath, nullptr, static_cast<Keels_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    Keels_Drawing_PathAddPathWithMode(
+        dstPath, path, static_cast<Keels_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
 
-    OH_Drawing_PathAddPathWithOffsetAndMode(
-        nullptr, path, dx, dy, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithOffsetAndMode(
-        dstPath, nullptr, dx, dy, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithOffsetAndMode(
-        dstPath, path, dx, dy, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    Keels_Drawing_PathAddPathWithOffsetAndMode(
+        nullptr, path, dx, dy, static_cast<Keels_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    Keels_Drawing_PathAddPathWithOffsetAndMode(
+        dstPath, nullptr, dx, dy, static_cast<Keels_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    Keels_Drawing_PathAddPathWithOffsetAndMode(
+        dstPath, path, dx, dy, static_cast<Keels_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
 
-    OH_Drawing_PathDestroy(path);
-    OH_Drawing_PathDestroy(dstPath);
-    OH_Drawing_RectDestroy(rect);
+    Keels_Drawing_PathDestroy(path);
+    Keels_Drawing_PathDestroy(dstPath);
+    Keels_Drawing_RectDestroy(rect);
 }
 
 void NativeDrawingPathTest006(const uint8_t* data, size_t size)
@@ -285,7 +285,7 @@ void NativeDrawingPathTest006(const uint8_t* data, size_t size)
 
     uint32_t count = GetObject<uint32_t>() % MAX_ARRAY_SIZE + 1;
     bool isValue = GetObject<bool>();
-    OH_Drawing_Point2D* point = new OH_Drawing_Point2D[count];
+    Keels_Drawing_Point2D* point = new Keels_Drawing_Point2D[count];
     for (size_t i = 0; i < count; i++) {
         point[i] = { GetObject<float>(), GetObject<float>() };
     }
@@ -298,32 +298,32 @@ void NativeDrawingPathTest006(const uint8_t* data, size_t size)
     float y = GetObject<float>();
     float radius = GetObject<float>();
     uint32_t pathDirection = GetObject<uint32_t>();
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
 
-    OH_Drawing_PathAddPolygon(nullptr, point, count, isValue);
-    OH_Drawing_PathAddPolygon(path, nullptr, count, isValue);
-    OH_Drawing_PathAddPolygon(path, point, 0, isValue);
-    OH_Drawing_PathAddPolygon(path, point, count, isValue);
+    Keels_Drawing_PathAddPolygon(nullptr, point, count, isValue);
+    Keels_Drawing_PathAddPolygon(path, nullptr, count, isValue);
+    Keels_Drawing_PathAddPolygon(path, point, 0, isValue);
+    Keels_Drawing_PathAddPolygon(path, point, count, isValue);
     if (point != nullptr) {
         delete[] point;
         point = nullptr;
     }
 
-    OH_Drawing_PathAddCircle(
-        nullptr, x, y, radius, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddCircle(
-        nullptr, x, y, 0, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddCircle(
-        path, x, y, radius, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_PathAddCircle(
+        nullptr, x, y, radius, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_PathAddCircle(
+        nullptr, x, y, 0, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    Keels_Drawing_PathAddCircle(
+        path, x, y, radius, static_cast<Keels_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
 
-    OH_Drawing_PathBuildFromSvgString(nullptr, str);
-    OH_Drawing_PathBuildFromSvgString(path, nullptr);
-    OH_Drawing_PathBuildFromSvgString(path, str);
+    Keels_Drawing_PathBuildFromSvgString(nullptr, str);
+    Keels_Drawing_PathBuildFromSvgString(path, nullptr);
+    Keels_Drawing_PathBuildFromSvgString(path, str);
     if (str != nullptr) {
         delete[] str;
         str = nullptr;
     }
-    OH_Drawing_PathDestroy(path);
+    Keels_Drawing_PathDestroy(path);
 }
 
 void NativeDrawingPathTest007(const uint8_t* data, size_t size)
@@ -348,39 +348,39 @@ void NativeDrawingPathTest007(const uint8_t* data, size_t size)
     float persp1 = GetObject<float>();
     float persp2 = GetObject<float>();
     uint32_t pathFillType = GetObject<uint32_t>();
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_PathContains(nullptr, x, y);
-    OH_Drawing_PathContains(path, x, y);
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathContains(nullptr, x, y);
+    Keels_Drawing_PathContains(path, x, y);
 
-    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_MatrixSetMatrix(matrix, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
-    OH_Drawing_PathTransform(nullptr, matrix);
-    OH_Drawing_PathTransform(path, nullptr);
-    OH_Drawing_PathTransform(path, matrix);
+    Keels_Drawing_Matrix* matrix = Keels_Drawing_MatrixCreate();
+    Keels_Drawing_MatrixSetMatrix(matrix, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
+    Keels_Drawing_PathTransform(nullptr, matrix);
+    Keels_Drawing_PathTransform(path, nullptr);
+    Keels_Drawing_PathTransform(path, matrix);
 
-    OH_Drawing_Path* dstPath = OH_Drawing_PathCreate();
-    OH_Drawing_PathTransformWithPerspectiveClip(nullptr, matrix, dstPath, isValue);
-    OH_Drawing_PathTransformWithPerspectiveClip(path, nullptr, dstPath, isValue);
-    OH_Drawing_PathTransformWithPerspectiveClip(path, matrix, dstPath, isValue);
+    Keels_Drawing_Path* dstPath = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathTransformWithPerspectiveClip(nullptr, matrix, dstPath, isValue);
+    Keels_Drawing_PathTransformWithPerspectiveClip(path, nullptr, dstPath, isValue);
+    Keels_Drawing_PathTransformWithPerspectiveClip(path, matrix, dstPath, isValue);
 
-    OH_Drawing_PathSetFillType(nullptr, static_cast<OH_Drawing_PathFillType>(pathFillType % PATH_FILL_TYPE_ENUM_SIZE));
-    OH_Drawing_PathSetFillType(path, static_cast<OH_Drawing_PathFillType>(pathFillType));
-    OH_Drawing_PathSetFillType(path, static_cast<OH_Drawing_PathFillType>(pathFillType % PATH_FILL_TYPE_ENUM_SIZE));
+    Keels_Drawing_PathSetFillType(nullptr, static_cast<Keels_Drawing_PathFillType>(pathFillType % PATH_FILL_TYPE_ENUM_SIZE));
+    Keels_Drawing_PathSetFillType(path, static_cast<Keels_Drawing_PathFillType>(pathFillType));
+    Keels_Drawing_PathSetFillType(path, static_cast<Keels_Drawing_PathFillType>(pathFillType % PATH_FILL_TYPE_ENUM_SIZE));
 
-    OH_Drawing_PathGetLength(nullptr, GetObject<bool>());
-    OH_Drawing_PathGetLength(path, GetObject<bool>());
-    OH_Drawing_PathClose(nullptr);
-    OH_Drawing_PathClose(path);
+    Keels_Drawing_PathGetLength(nullptr, GetObject<bool>());
+    Keels_Drawing_PathGetLength(path, GetObject<bool>());
+    Keels_Drawing_PathClose(nullptr);
+    Keels_Drawing_PathClose(path);
 
-    OH_Drawing_PathOffset(nullptr, dstPath, GetObject<float>(), GetObject<float>());
-    OH_Drawing_PathOffset(path, dstPath, GetObject<float>(), GetObject<float>());
+    Keels_Drawing_PathOffset(nullptr, dstPath, GetObject<float>(), GetObject<float>());
+    Keels_Drawing_PathOffset(path, dstPath, GetObject<float>(), GetObject<float>());
 
-    OH_Drawing_PathReset(nullptr);
-    OH_Drawing_PathReset(path);
+    Keels_Drawing_PathReset(nullptr);
+    Keels_Drawing_PathReset(path);
 
-    OH_Drawing_PathDestroy(dstPath);
-    OH_Drawing_PathDestroy(path);
-    OH_Drawing_MatrixDestroy(matrix);
+    Keels_Drawing_PathDestroy(dstPath);
+    Keels_Drawing_PathDestroy(path);
+    Keels_Drawing_MatrixDestroy(matrix);
 }
 
 void NativeDrawingPathTest008(const uint8_t* data, size_t size)
@@ -397,23 +397,23 @@ void NativeDrawingPathTest008(const uint8_t* data, size_t size)
     float right = GetObject<float>();
     float bottom = GetObject<float>();
 
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
-    OH_Drawing_PathGetBounds(nullptr, rect);
-    OH_Drawing_PathGetBounds(path, nullptr);
-    OH_Drawing_PathGetBounds(path, rect);
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(left, top, right, bottom);
+    Keels_Drawing_PathGetBounds(nullptr, rect);
+    Keels_Drawing_PathGetBounds(path, nullptr);
+    Keels_Drawing_PathGetBounds(path, rect);
 
-    OH_Drawing_PathIsClosed(nullptr, GetObject<bool>());
-    OH_Drawing_PathIsClosed(path, GetObject<bool>());
+    Keels_Drawing_PathIsClosed(nullptr, GetObject<bool>());
+    Keels_Drawing_PathIsClosed(path, GetObject<bool>());
 
-    OH_Drawing_Path* pathGetPosition = OH_Drawing_PathCreate();
-    OH_Drawing_Point2D tangent;
-    OH_Drawing_Point2D position;
-    OH_Drawing_PathGetPositionTangent(nullptr, GetObject<bool>(), GetObject<float>(), &position, &tangent);
-    OH_Drawing_PathGetPositionTangent(pathGetPosition, GetObject<bool>(), GetObject<float>(), &position, &tangent);
-    OH_Drawing_PathDestroy(path);
-    OH_Drawing_PathDestroy(pathGetPosition);
-    OH_Drawing_RectDestroy(rect);
+    Keels_Drawing_Path* pathGetPosition = Keels_Drawing_PathCreate();
+    Keels_Drawing_Point2D tangent;
+    Keels_Drawing_Point2D position;
+    Keels_Drawing_PathGetPositionTangent(nullptr, GetObject<bool>(), GetObject<float>(), &position, &tangent);
+    Keels_Drawing_PathGetPositionTangent(pathGetPosition, GetObject<bool>(), GetObject<float>(), &position, &tangent);
+    Keels_Drawing_PathDestroy(path);
+    Keels_Drawing_PathDestroy(pathGetPosition);
+    Keels_Drawing_RectDestroy(rect);
 }
 
 void NativeDrawingPathTest009(const uint8_t* data, size_t size)
@@ -435,25 +435,25 @@ void NativeDrawingPathTest009(const uint8_t* data, size_t size)
     float persp0 = GetObject<float>();
     float persp1 = GetObject<float>();
     float persp2 = GetObject<float>();
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_Path* srcPath = OH_Drawing_PathCreate();
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_Path* srcPath = Keels_Drawing_PathCreate();
 
-    OH_Drawing_PathOp(nullptr, srcPath, static_cast<OH_Drawing_PathOpMode>(pathOpMode % PATH_OP_MODE_ENUM_SIZE));
-    OH_Drawing_PathOp(path, srcPath, static_cast<OH_Drawing_PathOpMode>(pathOpMode % PATH_OP_MODE_ENUM_SIZE));
+    Keels_Drawing_PathOp(nullptr, srcPath, static_cast<Keels_Drawing_PathOpMode>(pathOpMode % PATH_OP_MODE_ENUM_SIZE));
+    Keels_Drawing_PathOp(path, srcPath, static_cast<Keels_Drawing_PathOpMode>(pathOpMode % PATH_OP_MODE_ENUM_SIZE));
 
-    OH_Drawing_Path* pathGetMatrix = OH_Drawing_PathCreate();
-    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_MatrixSetMatrix(matrix, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
+    Keels_Drawing_Path* pathGetMatrix = Keels_Drawing_PathCreate();
+    Keels_Drawing_Matrix* matrix = Keels_Drawing_MatrixCreate();
+    Keels_Drawing_MatrixSetMatrix(matrix, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
 
-    OH_Drawing_PathGetMatrix(nullptr, GetObject<bool>(), GetObject<float>(), matrix,
-        static_cast<OH_Drawing_PathMeasureMatrixFlags>(pathMatrixFlags % PATH_MATRIX_FLAGS_ENUM_SIZE));
-    OH_Drawing_PathGetMatrix(pathGetMatrix, GetObject<bool>(), GetObject<float>(), matrix,
-        static_cast<OH_Drawing_PathMeasureMatrixFlags>(pathMatrixFlags % PATH_MATRIX_FLAGS_ENUM_SIZE));
+    Keels_Drawing_PathGetMatrix(nullptr, GetObject<bool>(), GetObject<float>(), matrix,
+        static_cast<Keels_Drawing_PathMeasureMatrixFlags>(pathMatrixFlags % PATH_MATRIX_FLAGS_ENUM_SIZE));
+    Keels_Drawing_PathGetMatrix(pathGetMatrix, GetObject<bool>(), GetObject<float>(), matrix,
+        static_cast<Keels_Drawing_PathMeasureMatrixFlags>(pathMatrixFlags % PATH_MATRIX_FLAGS_ENUM_SIZE));
 
-    OH_Drawing_PathDestroy(path);
-    OH_Drawing_PathDestroy(srcPath);
-    OH_Drawing_PathDestroy(pathGetMatrix);
-    OH_Drawing_MatrixDestroy(matrix);
+    Keels_Drawing_PathDestroy(path);
+    Keels_Drawing_PathDestroy(srcPath);
+    Keels_Drawing_PathDestroy(pathGetMatrix);
+    Keels_Drawing_MatrixDestroy(matrix);
 }
 } // namespace Drawing
 } // namespace Rosen
