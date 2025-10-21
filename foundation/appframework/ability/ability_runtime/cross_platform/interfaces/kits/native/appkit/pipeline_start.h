@@ -35,10 +35,15 @@ void KeelsStartRenderPipeline(OH_NativeXComponent* component);
 void KeelsRequestFrame();
 
 /**
- * @brief 挂载TN根结点
- * @param id 从TN侧创建的树的根节点
+ * @brief 挂载TN TML组件树
+ * @param tnRootFrameNode TML组件树根节点
  */
-void KeelsMountRoot(size_t id);
+void KeelsMountTNRoot(void* tnRootFrameNode);
+
+/**
+ * @brief 自渲染管线是否准备完毕
+ */
+bool KeelsIsPipelineReady();
 
 /**
  * @brief 设置设备的密度
