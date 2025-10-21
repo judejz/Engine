@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef RENDER_SERVICE_BASE_ADAPTER_RS_TRACE_ANDROID_H
-#define RENDER_SERVICE_BASE_ADAPTER_RS_TRACE_ANDROID_H
+#ifndef RENDER_SERVICE_BASE_ADAPTER_RS_TRACE_OHOS_KEELS_H
+#define RENDER_SERVICE_BASE_ADAPTER_RS_TRACE_OHOS_KEELS_H
 
 #include <string>
 namespace Keels {
@@ -26,4 +26,4 @@ void RosenTraceEnd();
 } // namespace Rosen
 } // namespace Keels
 
-#endif // RENDER_SERVICE_BASE_ADAPTER_RS_TRACE_ANDROID_H
+#endif // RENDER_SERVICE_BASE_ADAPTER_RS_TRACE_OHOS_KEELS_H

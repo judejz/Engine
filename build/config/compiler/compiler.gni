@@ -186,8 +186,10 @@ if (symbol_level == -1) {
     symbol_level = 0
   } else if ((is_ohos && !is_component_build &&
               !(ohos_64bit_target_cpu && !build_app_secondary_abi)) ||
-             ((is_android || is_ohos_keels) && !is_component_build &&
-              !(aosp_64bit_target_cpu && !build_app_secondary_abi))) {
+             (is_android && !is_component_build &&
+              !(aosp_64bit_target_cpu && !build_app_secondary_abi)) ||
+             (is_ohos_keels && !is_component_build &&
+              !(ohos_64bit_target_cpu && !build_app_secondary_abi))) {
     # Reduce symbol level when it will cause invalid elf files to be created
     # (due to file size). https://crbug.com/648948.
     symbol_level = 1

@@ -28,19 +28,19 @@ const Rect MIN_WINDOW_HOT_AREA = Rect(0.0f, 0.0f, 1.0f, 1.0f);
 const std::string SUBWINDOW_PREFIX = "ARK_APP_SUBWINDOW_";
 } // namespace
 
-int32_t SubwindowAndroid::id_ = 0;
+int32_t SubwindowOhos::id_ = 0;
 RefPtr<Subwindow> Subwindow::CreateSubwindow(int32_t instanceId)
 {
-    return AceType::MakeRefPtr<SubwindowAndroid>(instanceId);
+    return AceType::MakeRefPtr<SubwindowOhos>(instanceId);
 }
 
-SubwindowAndroid::SubwindowAndroid(int32_t instanceId) : windowId_(id_), parentContainerId_(instanceId)
+SubwindowOhos::SubwindowOhos(int32_t instanceId) : windowId_(id_), parentContainerId_(instanceId)
 {
     SetSubwindowId(windowId_);
     id_++;
 }
 
-void SubwindowAndroid::InitContainer()
+void SubwindowOhos::InitContainer()
 {
     LOGI("Init container enter");
     auto parentContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
@@ -87,7 +87,7 @@ void SubwindowAndroid::InitContainer()
     subPipelineContextNG->SetMinPlatformVersion(parentPipeline->GetMinPlatformVersion());
 }
 
-void SubwindowAndroid::InitSubwindow(const RefPtr<Platform::AceContainerSG>& parentContainer)
+void SubwindowOhos::InitSubwindow(const RefPtr<Platform::AceContainerSG>& parentContainer)
 {
     if (window_) {
         LOGI("The window has been created, windowName: %{public}s", window_->GetWindowName().c_str());
@@ -120,7 +120,7 @@ void SubwindowAndroid::InitSubwindow(const RefPtr<Platform::AceContainerSG>& par
     }
 }
 
-bool SubwindowAndroid::InitSubContainer(const RefPtr<Platform::AceContainerSG>& parentContainer) const
+bool SubwindowOhos::InitSubContainer(const RefPtr<Platform::AceContainerSG>& parentContainer) const
 {
     auto container = Platform::AceContainerSG::GetContainer(childContainerId_);
     if (!container) {
@@ -147,7 +147,7 @@ bool SubwindowAndroid::InitSubContainer(const RefPtr<Platform::AceContainerSG>& 
     return true;
 }
 
-void SubwindowAndroid::ShowWindow(bool needFocus)
+void SubwindowOhos::ShowWindow(bool needFocus)
 {
     CHECK_NULL_VOID(window_);
     LOGI("Show the subwindow %{public}s", window_->GetWindowName().c_str());
@@ -194,7 +194,7 @@ void SubwindowAndroid::ShowWindow(bool needFocus)
     SubwindowManager::GetInstance()->SetCurrentSubwindow(AceType::Claim(this));
 }
 
-void SubwindowAndroid::ResizeWindow()
+void SubwindowOhos::ResizeWindow()
 {
     LOGI("Resize window called.");
     CHECK_NULL_VOID(window_);
@@ -211,19 +211,19 @@ void SubwindowAndroid::ResizeWindow()
     }
 }
 
-void SubwindowAndroid::HideSubWindowNG()
+void SubwindowOhos::HideSubWindowNG()
 {
     HideWindow();
 }
 
-void SubwindowAndroid::clearStatus()
+void SubwindowOhos::clearStatus()
 {
     isMenuWindow_ = false;
     SetIsToastWindow(false);
     window_->SetFullScreen(false);
 }
 
-void SubwindowAndroid::HideWindow()
+void SubwindowOhos::HideWindow()
 {
     CHECK_NULL_VOID(window_);
     LOGI("Hide the subwindow %{public}s", window_->GetWindowName().c_str());
@@ -261,7 +261,7 @@ void SubwindowAndroid::HideWindow()
     context->SendEventToAccessibility(event);
 }
 
-void SubwindowAndroid::SetHotAreas(const std::vector<Rect>& rects, int32_t overlayId)
+void SubwindowOhos::SetHotAreas(const std::vector<Rect>& rects, int32_t overlayId)
 {
     LOGI("Set hot areas enter.");
     CHECK_NULL_VOID(window_);
@@ -279,7 +279,7 @@ void SubwindowAndroid::SetHotAreas(const std::vector<Rect>& rects, int32_t overl
     window_->SetTouchHotAreas(hotAreas);
 }
 
-void SubwindowAndroid::DeleteHotAreas(int32_t overlayId)
+void SubwindowOhos::DeleteHotAreas(int32_t overlayId)
 {
     LOGI("Delete hot areas enter.");
     CHECK_NULL_VOID(window_);
@@ -293,7 +293,7 @@ void SubwindowAndroid::DeleteHotAreas(int32_t overlayId)
     window_->SetTouchHotAreas(hotAreas);
 }
 
-void SubwindowAndroid::RectConverter(const Rect& rect, Rosen::Rect& rosenRect)
+void SubwindowOhos::RectConverter(const Rect& rect, Rosen::Rect& rosenRect)
 {
     rosenRect.posX_ = static_cast<int>(rect.GetOffset().GetX());
     rosenRect.posY_ = static_cast<int>(rect.GetOffset().GetY());
@@ -303,7 +303,7 @@ void SubwindowAndroid::RectConverter(const Rect& rect, Rosen::Rect& rosenRect)
         rosenRect.posX_, rosenRect.posY_, rosenRect.width_, rosenRect.height_);
 }
 
-void SubwindowAndroid::GetPopupInfoNG(int32_t targetId, NG::PopupInfo& popupInfo)
+void SubwindowOhos::GetPopupInfoNG(int32_t targetId, NG::PopupInfo& popupInfo)
 {
     LOGI("Get popup info ng enter.");
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
@@ -315,7 +315,7 @@ void SubwindowAndroid::GetPopupInfoNG(int32_t targetId, NG::PopupInfo& popupInfo
     popupInfo = overlayManager->GetPopupInfo(targetId);
 }
 
-void SubwindowAndroid::ShowPopupNG(int32_t targetId, const NG::PopupInfo& popupInfo,
+void SubwindowOhos::ShowPopupNG(int32_t targetId, const NG::PopupInfo& popupInfo,
     const std::function<void(int32_t)>&& onWillDismiss, bool interactiveDismiss)
 {
     LOGI("Show popup ng enter.");
@@ -338,7 +338,7 @@ void SubwindowAndroid::ShowPopupNG(int32_t targetId, const NG::PopupInfo& popupI
     window_->SetFocusable(true);
 }
 
-void SubwindowAndroid::HidePopupNG(int32_t targetId)
+void SubwindowOhos::HidePopupNG(int32_t targetId)
 {
     LOGI("Hide popup ng enter");
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
@@ -358,7 +358,7 @@ void SubwindowAndroid::HidePopupNG(int32_t targetId)
     HideFilter();
 }
 
-void SubwindowAndroid::ClearPopupNG()
+void SubwindowOhos::ClearPopupNG()
 {
     LOGI("Clear popup ng enter");
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
@@ -372,7 +372,7 @@ void SubwindowAndroid::ClearPopupNG()
     context->FlushPipelineImmediately();
 }
 
-void SubwindowAndroid::ShowMenuNG(const RefPtr<NG::FrameNode> menuNode, int32_t targetId, const NG::OffsetF& offset)
+void SubwindowOhos::ShowMenuNG(const RefPtr<NG::FrameNode> menuNode, int32_t targetId, const NG::OffsetF& offset)
 {
     LOGI("Show menu ng enter");
     CHECK_NULL_VOID(window_);
@@ -390,7 +390,7 @@ void SubwindowAndroid::ShowMenuNG(const RefPtr<NG::FrameNode> menuNode, int32_t 
     overlay->ShowMenuInSubWindow(targetId, offset, menuNode);
 }
 
-void SubwindowAndroid::ShowMenuNG(const RefPtr<NG::FrameNode> customNode, const NG::MenuParam& menuParam,
+void SubwindowOhos::ShowMenuNG(const RefPtr<NG::FrameNode> customNode, const NG::MenuParam& menuParam,
     const RefPtr<NG::FrameNode>& targetNode, const NG::OffsetF& offset)
 {
     CHECK_NULL_VOID(customNode);
@@ -398,7 +398,7 @@ void SubwindowAndroid::ShowMenuNG(const RefPtr<NG::FrameNode> customNode, const 
     ShowMenuNG(customNode, targetNode->GetId(), offset);
 }
 
-void SubwindowAndroid::ShowMenuNG(std::function<void()>&& buildFunc, std::function<void()>&& previewBuildFunc,
+void SubwindowOhos::ShowMenuNG(std::function<void()>&& buildFunc, std::function<void()>&& previewBuildFunc,
     const NG::MenuParam& menuParam, const RefPtr<NG::FrameNode>& targetNode, const NG::OffsetF& offset)
 {
     LOGI("Show menu ng enter");
@@ -430,7 +430,7 @@ void SubwindowAndroid::ShowMenuNG(std::function<void()>&& buildFunc, std::functi
     overlay->ShowMenuInSubWindow(targetNode->GetId(), offset, menuNode);
 }
 
-void SubwindowAndroid::HideMenuNG(bool showPreviewAnimation, bool startDrag)
+void SubwindowOhos::HideMenuNG(bool showPreviewAnimation, bool startDrag)
 {
     LOGI("Hide menu ng enter");
     if (!isShowed_) {
@@ -451,7 +451,7 @@ void SubwindowAndroid::HideMenuNG(bool showPreviewAnimation, bool startDrag)
     HideFilter();
 }
 
-void SubwindowAndroid::HideMenuNG(const RefPtr<NG::FrameNode>& menu, int32_t targetId)
+void SubwindowOhos::HideMenuNG(const RefPtr<NG::FrameNode>& menu, int32_t targetId)
 {
     LOGI("Hide menu ng enter");
     if (!isShowed_) {
@@ -472,7 +472,7 @@ void SubwindowAndroid::HideMenuNG(const RefPtr<NG::FrameNode>& menu, int32_t tar
     HideFilter();
 }
 
-void SubwindowAndroid::ClearMenuNG(int32_t targetId, bool inWindow, bool showAnimation)
+void SubwindowOhos::ClearMenuNG(int32_t targetId, bool inWindow, bool showAnimation)
 {
     if (isMenuWindow_) {
         LOGI("Clear menu ng enter");
@@ -497,7 +497,7 @@ void SubwindowAndroid::ClearMenuNG(int32_t targetId, bool inWindow, bool showAni
     }
 }
 
-void SubwindowAndroid::UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float menuScale, bool isRedragStart)
+void SubwindowOhos::UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float menuScale, bool isRedragStart)
 {
     ContainerScope scope(childContainerId_);
     auto pipelineContext = NG::PipelineContext::GetCurrentContext();
@@ -510,7 +510,7 @@ void SubwindowAndroid::UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float m
     overlay->UpdateContextMenuDisappearPosition(offset);
 }
 
-RefPtr<NG::FrameNode> SubwindowAndroid::ShowDialogNG(
+RefPtr<NG::FrameNode> SubwindowOhos::ShowDialogNG(
     const DialogProperties& dialogProps, std::function<void()>&& buildFunc)
 {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
@@ -546,7 +546,7 @@ RefPtr<NG::FrameNode> SubwindowAndroid::ShowDialogNG(
 #endif
 }
 
-void SubwindowAndroid::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
+void SubwindowOhos::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
 {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
     LOGI("Close dialog ng enter");
@@ -561,7 +561,7 @@ void SubwindowAndroid::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
 #endif
 }
 
-void SubwindowAndroid::OpenCustomDialogNG(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback)
+void SubwindowOhos::OpenCustomDialogNG(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback)
 {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
     LOGI("Open customDialog ng subwindow enter.");
@@ -591,7 +591,7 @@ void SubwindowAndroid::OpenCustomDialogNG(const DialogProperties& dialogProps, s
 #endif
 }
 
-void SubwindowAndroid::CloseCustomDialogNG(int32_t dialogId)
+void SubwindowOhos::CloseCustomDialogNG(int32_t dialogId)
 {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
     LOGI("Close customDialog ng subwindow enter.");
@@ -606,14 +606,14 @@ void SubwindowAndroid::CloseCustomDialogNG(int32_t dialogId)
 #endif
 }
 
-void SubwindowAndroid::ShowToast(const NG::ToastInfo& toastInfo)
+void SubwindowOhos::ShowToast(const NG::ToastInfo& toastInfo)
 {
     CHECK_NULL_VOID(window_);
     SubwindowManager::GetInstance()->SetCurrentSubwindow(AceType::Claim(this));
     SetIsToastWindow(toastInfo.showMode == NG::ToastShowMode::TOP_MOST);
 }
 
-void SubwindowAndroid::ClearToast()
+void SubwindowOhos::ClearToast()
 {
     if (!IsToastWindow()) {
         LOGW("Default toast needs not to be clear");
@@ -632,7 +632,7 @@ void SubwindowAndroid::ClearToast()
     HideWindow();
 }
 
-NG::RectF SubwindowAndroid::GetRect()
+NG::RectF SubwindowOhos::GetRect()
 {
     NG::RectF rect;
     CHECK_NULL_RETURN(window_, rect);
@@ -641,7 +641,7 @@ NG::RectF SubwindowAndroid::GetRect()
     return rect;
 }
 
-Rect SubwindowAndroid::GetParentWindowRect() const
+Rect SubwindowOhos::GetParentWindowRect() const
 {
     Rect rect;
     CHECK_NULL_RETURN(parentWindow_, rect);
@@ -649,13 +649,13 @@ Rect SubwindowAndroid::GetParentWindowRect() const
     return Rect(parentWindowRect.posX_, parentWindowRect.posY_, parentWindowRect.width_, parentWindowRect.height_);
 }
 
-Rect SubwindowAndroid::GetUIExtensionHostWindowRect() const
+Rect SubwindowOhos::GetUIExtensionHostWindowRect() const
 {
     Rect rect;
     return rect;
 }
 
-bool SubwindowAndroid::CheckHostWindowStatus() const
+bool SubwindowOhos::CheckHostWindowStatus() const
 {
     auto parentContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
     CHECK_NULL_RETURN(parentContainer, false);
@@ -664,7 +664,7 @@ bool SubwindowAndroid::CheckHostWindowStatus() const
     return true;
 }
 
-void SubwindowAndroid::RequestFocus()
+void SubwindowOhos::RequestFocus()
 {
     if (window_->IsFocused()) {
         LOGI("subwindow id:%{public}u already focused", window_->GetWindowId());
@@ -678,12 +678,12 @@ void SubwindowAndroid::RequestFocus()
     LOGI("subwindow id:%{public}u request focus successfully.", window_->GetWindowId());
 }
 
-bool SubwindowAndroid::IsFocused()
+bool SubwindowOhos::IsFocused()
 {
     return window_->IsFocused();
 }
 
-const RefPtr<NG::OverlayManager> SubwindowAndroid::GetOverlayManager()
+const RefPtr<NG::OverlayManager> SubwindowOhos::GetOverlayManager()
 {
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
     CHECK_NULL_RETURN(aceContainer, nullptr);
@@ -692,7 +692,7 @@ const RefPtr<NG::OverlayManager> SubwindowAndroid::GetOverlayManager()
     return context->GetOverlayManager();
 }
 
-void SubwindowAndroid::HideFilter()
+void SubwindowOhos::HideFilter()
 {
     auto parentAceContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
     CHECK_NULL_VOID(parentAceContainer);
@@ -704,7 +704,7 @@ void SubwindowAndroid::HideFilter()
     manager->RemoveFilterAnimation();
 }
 
-void SubwindowAndroid::HidePixelMap(bool startDrag, double x, double y, bool showAnimation)
+void SubwindowOhos::HidePixelMap(bool startDrag, double x, double y, bool showAnimation)
 {
     auto parentAceContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
     CHECK_NULL_VOID(parentAceContainer);
@@ -720,7 +720,7 @@ void SubwindowAndroid::HidePixelMap(bool startDrag, double x, double y, bool sho
     }
 }
 
-void SubwindowAndroid::HideEventColumn()
+void SubwindowOhos::HideEventColumn()
 {
     auto parentAceContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
     CHECK_NULL_VOID(parentAceContainer);

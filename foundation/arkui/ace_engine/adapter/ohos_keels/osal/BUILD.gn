@@ -21,7 +21,7 @@ app_framework_resource_path = "//foundation/appframework/resource_management"
 app_framework_window_path = "//foundation/appframework/window_manager"
 
 # build static
-template("ace_osal_android_source_set") {
+template("ace_osal_OHOS_KEELS_source_set") {
   forward_variables_from(invoker, "*")
 
   ohos_source_set(target_name) {
@@ -87,7 +87,7 @@ template("ace_osal_android_source_set") {
     ]
 
     deps = [
-      "$ace_root/adapter/ohos_keels/entrance:ace_common_jni_$platform",
+      "$ace_root/adapter/ohos_keels/entrance:ace_common_$platform",
       "$ace_root/frameworks/core/components/theme:build_theme_code",
       "$app_framework_resource_path:global_resmgr",
       "$app_framework_resource_path/interfaces/native/resource:rawfile",
@@ -113,7 +113,7 @@ template("ace_osal_android_source_set") {
 foreach(item, ace_platforms) {
   platform = item.name
   if (platform == "ohos_keels") {
-    ace_osal_android_source_set("ace_osal_ohos_keels") {
+    ace_osal_OHOS_KEELS_source_set("ace_osal_ohos_keels") {
       platform = item.name
       defines = []
       config = {
