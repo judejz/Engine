@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef RENDER_SERVICE_BASE_ADAPTER_RS_VSYNC_CLIENT_ANDROID_H
-#define RENDER_SERVICE_BASE_ADAPTER_RS_VSYNC_CLIENT_ANDROID_H
+#ifndef RENDER_SERVICE_BASE_ADAPTER_RS_VSYNC_CLIENT_OHOS_KEELS_H
+#define RENDER_SERVICE_BASE_ADAPTER_RS_VSYNC_CLIENT_OHOS_KEELS_H
 
 #include "platform/drawing/rs_vsync_client.h"
 
@@ -51,4 +51,4 @@ private:
 } // namespace Rosen
 } // namespace Keels
 
-#endif // RENDER_SERVICE_BASE_ADAPTER_RS_VSYNC_CLIENT_ANDROID_H
+#endif // RENDER_SERVICE_BASE_ADAPTER_RS_VSYNC_CLIENT_OHOS_KEELS_H

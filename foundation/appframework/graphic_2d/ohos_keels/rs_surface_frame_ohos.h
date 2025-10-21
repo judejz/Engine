@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef RENDER_SERVICE_BASE_SRC_PLATFORM_ANDROID_RS_SURFACE_FRAME_ANDROID_H
-#define RENDER_SERVICE_BASE_SRC_PLATFORM_ANDROID_RS_SURFACE_FRAME_ANDROID_H
+#ifndef RENDER_SERVICE_BASE_SRC_PLATFORM_OHOS_KEELS_RS_SURFACE_FRAME_OHOS_KEELS_H
+#define RENDER_SERVICE_BASE_SRC_PLATFORM_OHOS_KEELS_RS_SURFACE_FRAME_OHOS_KEELS_H
 
 #include "platform/drawing/rs_surface_frame.h"
 
@@ -22,10 +22,10 @@
 
 namespace Keels {
 namespace Rosen {
-class RSSurfaceFrameAndroid : public RSSurfaceFrame {
+class RSSurfaceFrameOhos : public RSSurfaceFrame {
 public:
-    RSSurfaceFrameAndroid(int32_t width, int32_t height);
-    ~RSSurfaceFrameAndroid() override = default;
+    RSSurfaceFrameOhos(int32_t width, int32_t height);
+    ~RSSurfaceFrameOhos() override = default;
 
     void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) override;
     int32_t GetBufferAge() const override;
@@ -58,4 +58,4 @@ private:
 } // namespace Rosen
 } // namespace Keels
 
-#endif // RENDER_SERVICE_BASE_SRC_PLATFORM_ANDROID_RS_SURFACE_FRAME_ANDROID_H
+#endif // RENDER_SERVICE_BASE_SRC_PLATFORM_OHOS_KEELS_RS_SURFACE_FRAME_OHOS_KEELS_H

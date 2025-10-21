@@ -24,6 +24,4 @@ declare_args() {
 assert(!devtools_instrumentation_dumping || use_order_profiling,
        "devtools_instrumentation_dumping requires use_order_profiling")
 
-aosp_app_abi = "arm64-v8a"
-
-aosp_64bit_target_cpu = true
+ohos_64bit_target_cpu = true

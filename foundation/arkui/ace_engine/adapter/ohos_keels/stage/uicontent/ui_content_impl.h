@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_UI_CONTENT_IMPL_H
-#define FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_UI_CONTENT_IMPL_H
+#ifndef FOUNDATION_ACE_ADAPTER_OHOS_KEELS_STAGE_UI_CONTENT_IMPL_H
+#define FOUNDATION_ACE_ADAPTER_OHOS_KEELS_STAGE_UI_CONTENT_IMPL_H
 
 #include "adapter/ohos_keels/entrance/virtual_rs_window.h"
 
@@ -100,4 +100,4 @@ private:
     Keels::Rosen::IWindowLifeCycle* windowLifeCycleListener_ = nullptr;
 };
 } // namespace Keels::Ace::Platform
-#endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_UI_CONTENT_IMPL_H
+#endif // FOUNDATION_ACE_ADAPTER_OHOS_KEELS_STAGE_UI_CONTENT_IMPL_H
