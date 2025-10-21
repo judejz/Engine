@@ -525,18 +525,24 @@ void OhosRequestFrame()
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     if (pipeline) {
-        // 找到 Root 节点，从它开始进行测量和布局
-        auto root = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(0);        
         // 刷新渲染
         pipeline->FlushVsync(0, 0);
     }
 }
 
-void OhosMountRoot(size_t id)
+void OhosMountTNRoot(void* tnRootFrameNode)
 {
+    if (tnRootFrameNode == nullptr) {
+        TAG_LOGW(AceLogTag::ACE_UIEVENT, "OhosMountTNRoot: TN TML root is null. Make sure it's created");
+        return;
+    }
     auto ohosStage = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(1);
-    auto tnNode = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(id);
-    ohosStage->AddChild(tnNode);
+    if (ohosStage == nullptr) {
+        TAG_LOGE(AceLogTag::ACE_UIEVENT, "OhosMountTNRoot: Stage node is null");
+        return;
+    }
+    auto tnRoot = Referenced::Claim(static_cast<UINode*>(reinterpret_cast<FrameNode*>(tnRootFrameNode)));
+    ohosStage->AddChild(tnRoot);
 }
 
 FrameNode::FrameNode(

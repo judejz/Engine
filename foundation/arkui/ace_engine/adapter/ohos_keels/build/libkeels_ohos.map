@@ -255,7 +255,8 @@
       Keels_Drawing_DestroyTypographyHandler;
       KeelsStartRenderPipeline;
       KeelsRequestFrame;
-      KeelsMountRoot;
+      KeelsMountTNRoot;
+      KeelsIsPipelineReady;
       KeelsSetDisplayDensity;
     };
   local:
