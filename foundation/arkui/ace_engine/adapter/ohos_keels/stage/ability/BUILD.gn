@@ -15,7 +15,7 @@ import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 
 # build platform sources
-template("stage_android_jni_source_set") {
+template("stage_ohos_keels_source_set") {
   forward_variables_from(invoker, "*")
 
   ohos_source_set(target_name) {
@@ -42,7 +42,7 @@ template("stage_android_jni_source_set") {
     }
 
     deps = [
-      "$ace_root/adapter/ohos_keels/entrance:ace_common_jni_$platform",
+      "$ace_root/adapter/ohos_keels/entrance:ace_common_$platform",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit:cross_platform_appkit_native",
       "//foundation/arkui/interfaces:ace_interfaces",
     ]
@@ -52,7 +52,7 @@ template("stage_android_jni_source_set") {
 foreach(item, ace_platforms) {
   platform = item.name
   if (platform == "ohos_keels") {
-    stage_android_jni_source_set("stage_android_jni_" + item.name) {
+    stage_ohos_keels_source_set("stage_" + item.name) {
       platform = item.name
       defines = []
       config = {

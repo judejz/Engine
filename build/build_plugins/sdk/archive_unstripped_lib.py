@@ -36,7 +36,9 @@ def archive_unstripped_lib(unstripped_zip_file):
         'ios_clang_arm64_sim/unstripped_dylib',
         'ios_clang_arm64_release/unstripped_dylib',
         'ios_clang_arm64_profile/unstripped_dylib',
-        'ios_clang_arm64_debug/unstripped_dylib'
+        'ios_clang_arm64_debug/unstripped_dylib',
+        'ohos_keels_clang_arm64_release/lib.unstripped/ohos_keels_clang_arm64_release',
+        'ohos_keels_clang_arm64_debug/lib.unstripped/ohos_keels_clang_arm64_debug',
     ]
 
     # package sdk

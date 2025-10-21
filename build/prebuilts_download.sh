@@ -210,6 +210,12 @@ llvm_dir_mac_arm64="${code_dir}/prebuilts/clang/ohos/darwin-arm64"
 llvm_dir_ohos_arm64="${code_dir}/prebuilts/clang/ohos/ohos-arm64"
 llvm_dir_list=($llvm_dir $llvm_dir_win $llvm_dir_mac_x86 $llvm_dir_mac_arm64 $llvm_dir_ohos_arm64)
 
+if [[ "${host_platform}" == "linux" ]]; then
+    cp -r $DEVECO_SDK_HOME/default/openharmony/native/llvm $llvm_dir/llvm-ohos
+elif [[ "${host_platform}" == "darwin" ]]; then
+    cp -r $DEVECO_SDK_HOME/default/openharmony/native/llvm $llvm_dir_mac_arm64/llvm-ohos
+fi
+
 # copy libcxx-ndk library outside c++
 function copy_inside_cxx(){
 for i in ${llvm_dir_list[@]}
