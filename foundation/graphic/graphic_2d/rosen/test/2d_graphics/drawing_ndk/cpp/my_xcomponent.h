@@ -76,7 +76,7 @@ public:
 
 private:
     void InitScreenCanvas();
-    void BitmapToScreenCanvas(OH_Drawing_Bitmap* bitmap);
+    void BitmapToScreenCanvas(Keels_Drawing_Bitmap* bitmap);
     void FlushScreen();
     void DeInitializeEglContext();
     int32_t InitializeEglContext();
@@ -89,9 +89,9 @@ private:
     // This is the size of the display area, not the size of the entire screen
     uint64_t screenWidth_ = 0;
     uint64_t screenHeight_ = 0;
-    OH_Drawing_Bitmap* screenBitmap_ = nullptr;
-    OH_Drawing_Canvas* screenCanvas_ = nullptr;
-    OH_Drawing_Image_Info screenImageInfo_;
+    Keels_Drawing_Bitmap* screenBitmap_ = nullptr;
+    Keels_Drawing_Canvas* screenCanvas_ = nullptr;
+    Keels_Drawing_Image_Info screenImageInfo_;
     OH_NativeXComponent_Callback renderCallback_;
     uint32_t* mappedAddr_ = nullptr;
     BufferHandle* bufferHandle_ = nullptr;

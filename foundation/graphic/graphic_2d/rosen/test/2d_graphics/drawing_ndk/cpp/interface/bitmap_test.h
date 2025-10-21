@@ -33,12 +33,12 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class BitmapReadPixels : public TestBase {
 public:
-    explicit BitmapReadPixels(int type, OH_Drawing_ColorFormat ct, OH_Drawing_AlphaFormat at)
+    explicit BitmapReadPixels(int type, Keels_Drawing_ColorFormat ct, Keels_Drawing_AlphaFormat at)
         : TestBase(type), fCT(ct), fAT(at)
     {
         fileName_ = "BitmapReadPixels";
@@ -46,9 +46,9 @@ public:
     ~BitmapReadPixels() override = default;
 
 protected:
-    OH_Drawing_ColorFormat fCT;
-    OH_Drawing_AlphaFormat fAT;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    Keels_Drawing_ColorFormat fCT;
+    Keels_Drawing_AlphaFormat fAT;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class BitmapBuild : public TestBase {
@@ -62,7 +62,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class BitmapCreateFromPixels : public TestBase {
@@ -76,6 +76,6 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 #endif // INTERFACE_BITMAP_TEST_H

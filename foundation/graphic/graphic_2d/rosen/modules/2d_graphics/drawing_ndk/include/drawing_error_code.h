@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_ERROR_CODE_H
-#define C_INCLUDE_DRAWING_ERROR_CODE_H
+#ifndef KEELS_C_INCLUDE_DRAWING_ERROR_CODE_H
+#define KEELS_C_INCLUDE_DRAWING_ERROR_CODE_H
 
 /**
  * @addtogroup Drawing
@@ -50,20 +50,20 @@ typedef enum {
     /**
      * @error operation completed successfully.
      */
-    OH_DRAWING_SUCCESS = 0,
+    KEELS_DRAWING_SUCCESS = 0,
     /**
      * @error permission verification failed.
      */
-    OH_DRAWING_ERROR_NO_PERMISSION = 201,
+    KEELS_DRAWING_ERROR_NO_PERMISSION = 201,
     /**
      * @error invalid input parameter, for example, the pointer in the parameter is a nullptr.
      */
-    OH_DRAWING_ERROR_INVALID_PARAMETER = 401,
+    KEELS_DRAWING_ERROR_INVALID_PARAMETER = 401,
     /**
      * @error parameter is not in a valid range.
      */
-    OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE = 26200001,
-} OH_Drawing_ErrorCode;
+    KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE = 26200001,
+} Keels_Drawing_ErrorCode;
 
 /**
  * @brief Obtains the error code of the drawing module.
@@ -73,7 +73,7 @@ typedef enum {
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ErrorCode OH_Drawing_ErrorCodeGet();
+Keels_Drawing_ErrorCode Keels_Drawing_ErrorCodeGet();
 
 #ifdef __cplusplus
 }

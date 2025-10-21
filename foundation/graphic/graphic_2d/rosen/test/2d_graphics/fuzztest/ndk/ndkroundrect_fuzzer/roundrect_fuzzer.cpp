@@ -49,29 +49,29 @@ void NativeDrawingRoundRectTest001(const uint8_t* data, size_t size)
     float dx = GetObject<float>();
     float dy = GetObject<float>();
     uint32_t cornerPos = GetObject<uint32_t>();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(left, top, right, bottom);
 
-    OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(nullptr, xRad, yRad);
-    roundRect = OH_Drawing_RoundRectCreate(rect, xRad, yRad);
+    Keels_Drawing_RoundRect* roundRect = Keels_Drawing_RoundRectCreate(nullptr, xRad, yRad);
+    roundRect = Keels_Drawing_RoundRectCreate(rect, xRad, yRad);
 
-    OH_Drawing_Corner_Radii radiusXY = { GetObject<float>(), GetObject<float>() };
-    OH_Drawing_RoundRectSetCorner(
-        nullptr, static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE), radiusXY);
-    OH_Drawing_RoundRectSetCorner(
-        roundRect, static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE), radiusXY);
-    OH_Drawing_RoundRectSetCorner(roundRect, static_cast<OH_Drawing_CornerPos>(cornerPos), radiusXY);
+    Keels_Drawing_Corner_Radii radiusXY = { GetObject<float>(), GetObject<float>() };
+    Keels_Drawing_RoundRectSetCorner(
+        nullptr, static_cast<Keels_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE), radiusXY);
+    Keels_Drawing_RoundRectSetCorner(
+        roundRect, static_cast<Keels_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE), radiusXY);
+    Keels_Drawing_RoundRectSetCorner(roundRect, static_cast<Keels_Drawing_CornerPos>(cornerPos), radiusXY);
 
-    OH_Drawing_RoundRectGetCorner(
-        nullptr, static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE));
-    OH_Drawing_RoundRectGetCorner(
-        roundRect, static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE));
-    OH_Drawing_RoundRectGetCorner(roundRect, static_cast<OH_Drawing_CornerPos>(cornerPos));
+    Keels_Drawing_RoundRectGetCorner(
+        nullptr, static_cast<Keels_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE));
+    Keels_Drawing_RoundRectGetCorner(
+        roundRect, static_cast<Keels_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE));
+    Keels_Drawing_RoundRectGetCorner(roundRect, static_cast<Keels_Drawing_CornerPos>(cornerPos));
 
-    OH_Drawing_RoundRectOffset(roundRect, dx, dy);
-    OH_Drawing_RoundRectOffset(nullptr, dx, dy);
+    Keels_Drawing_RoundRectOffset(roundRect, dx, dy);
+    Keels_Drawing_RoundRectOffset(nullptr, dx, dy);
 
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_RoundRectDestroy(roundRect);
+    Keels_Drawing_RectDestroy(rect);
+    Keels_Drawing_RoundRectDestroy(roundRect);
 }
 } // namespace Drawing
 } // namespace Rosen

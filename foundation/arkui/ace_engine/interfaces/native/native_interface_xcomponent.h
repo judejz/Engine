@@ -33,8 +33,8 @@
  * @version 1.0
  */
 
-#ifndef _NATIVE_INTERFACE_XCOMPONENT_H_
-#define _NATIVE_INTERFACE_XCOMPONENT_H_
+#ifndef KEELS_NATIVE_INTERFACE_XCOMPONENT_H_
+#define KEELS_NATIVE_INTERFACE_XCOMPONENT_H_
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -701,7 +701,7 @@ int32_t OH_NativeXComponent_UnregisterOnFrameCallback(OH_NativeXComponent* compo
  *
  * @since 12
  */
-int32_t OH_NativeXComponent_AttachNativeRootNode(OH_NativeXComponent* component, ArkUI_NodeHandle root);
+int32_t OH_NativeXComponent_AttachNativeRootNode(OH_NativeXComponent* component, Keels_ArkUI_NodeHandle root);
 
 /**
  * @brief Detaches the native component of ArkUI from this <b>OH_NativeXComponent</b> instance.
@@ -713,7 +713,7 @@ int32_t OH_NativeXComponent_AttachNativeRootNode(OH_NativeXComponent* component,
  *
  * @since 12
  */
-int32_t OH_NativeXComponent_DetachNativeRootNode(OH_NativeXComponent* component, ArkUI_NodeHandle root);
+int32_t OH_NativeXComponent_DetachNativeRootNode(OH_NativeXComponent* component, Keels_ArkUI_NodeHandle root);
 
 /**
  * @brief Registers a callback for this <b>OH_NativeXComponent</b> instance.
@@ -751,8 +751,8 @@ int32_t OH_NativeXComponent_RegisterSurfaceHideCallback(
  * @since 12
  */
 int32_t OH_NativeXComponent_RegisterUIInputEventCallback(OH_NativeXComponent* component,
-    void (*callback)(OH_NativeXComponent* component, ArkUI_UIInputEvent* event, ArkUI_UIInputEvent_Type type),
-    ArkUI_UIInputEvent_Type type);
+    void (*callback)(OH_NativeXComponent* component, Keels_ArkUI_UIInputEvent* event, Keels_ArkUI_UIInputEvent_Type type),
+    Keels_ArkUI_UIInputEvent_Type type);
 
 /**
  * @brief Registers a callback for this <b>OH_NativeXComponent</b> instance.
@@ -764,7 +764,7 @@ int32_t OH_NativeXComponent_RegisterUIInputEventCallback(OH_NativeXComponent* co
  * @version 1.0
  */
 int32_t OH_NativeXComponent_RegisterOnTouchInterceptCallback(
-    OH_NativeXComponent* component, HitTestMode (*callback)(OH_NativeXComponent* component, ArkUI_UIInputEvent* event));
+    OH_NativeXComponent* component, Keels_HitTestMode (*callback)(OH_NativeXComponent* component, Keels_ArkUI_UIInputEvent* event));
 
 /**
  * @brief Set whether the <b>OH_NativeXComponent</b> instance needs soft keyboard.
@@ -801,9 +801,9 @@ int32_t OH_NativeXComponent_GetTouchEventSourceType(
  * @since 12
  * @version 1.0
  */
-OH_NativeXComponent* OH_NativeXComponent_GetNativeXComponent(ArkUI_NodeHandle node);
+OH_NativeXComponent* OH_NativeXComponent_GetNativeXComponent(Keels_ArkUI_NodeHandle node);
 
 #ifdef __cplusplus
 };
 #endif
-#endif // _NATIVE_INTERFACE_XCOMPONENT_H_
+#endif // KEELS_NATIVE_INTERFACE_XCOMPONENT_H_

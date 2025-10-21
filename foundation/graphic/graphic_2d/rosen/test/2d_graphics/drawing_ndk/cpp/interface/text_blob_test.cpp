@@ -33,9 +33,9 @@
 
 #include "common/log_common.h"
 
-void TextBlobBuilderCreate::OnTestPerformance(OH_Drawing_Canvas* canvas)
+void TextBlobBuilderCreate::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     const int count = 9; // 9 表示要创建的文本块中字符的数量
     uint16_t glyphs[9] = { 65, 227, 283, 283, 299, 2, 94, 37,
         84 }; // 65, 227, 283, 283, 299, 2, 94, 37, 84  这些数字是Unicode字符编码，代表要绘制的字符
@@ -53,118 +53,118 @@ void TextBlobBuilderCreate::OnTestPerformance(OH_Drawing_Canvas* canvas)
         t = rand.nextULessThan(bitmapHeight_);
         r = l + rand.nextULessThan(bitmapWidth_);
         b = t + rand.nextULessThan(bitmapHeight_);
-        OH_Drawing_TextBlobBuilder* builder = OH_Drawing_TextBlobBuilderCreate();
-        OH_Drawing_Rect* rect = OH_Drawing_RectCreate(l, t, r, b);
-        const OH_Drawing_RunBuffer* buffer = OH_Drawing_TextBlobBuilderAllocRunPos(builder, font, count, rect);
+        Keels_Drawing_TextBlobBuilder* builder = Keels_Drawing_TextBlobBuilderCreate();
+        Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(l, t, r, b);
+        const Keels_Drawing_RunBuffer* buffer = Keels_Drawing_TextBlobBuilderAllocRunPos(builder, font, count, rect);
         for (int idx = 0; idx < count; idx++) {
             buffer->glyphs[idx] = glyphs[idx];
             buffer->pos[idx * 2] = posX[idx];     // 2  用于位置计算
             buffer->pos[idx * 2 + 1] = posY[idx]; // 2,1  用于位置计算
         }
-        OH_Drawing_TextBlob* blob = OH_Drawing_TextBlobBuilderMake(builder);
-        OH_Drawing_CanvasDrawTextBlob(
+        Keels_Drawing_TextBlob* blob = Keels_Drawing_TextBlobBuilderMake(builder);
+        Keels_Drawing_CanvasDrawTextBlob(
             canvas, blob, rand.nextULessThan(bitmapWidth_), rand.nextULessThan(bitmapHeight_));
-        OH_Drawing_TextBlobBuilderDestroy(builder);
-        OH_Drawing_RectDestroy(rect);
-        OH_Drawing_TextBlobDestroy(blob);
+        Keels_Drawing_TextBlobBuilderDestroy(builder);
+        Keels_Drawing_RectDestroy(rect);
+        Keels_Drawing_TextBlobDestroy(blob);
     }
-    OH_Drawing_FontDestroy(font);
+    Keels_Drawing_FontDestroy(font);
 }
 
-void TextBlobCreateFromText::OnTestPerformance(OH_Drawing_Canvas* canvas)
+void TextBlobCreateFromText::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
     std::string text = "TextBlobCreateFromText";
     int len = text.length();
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     TestRend rand;
     for (int i = 0; i < testCount_; i++) {
-        OH_Drawing_TextBlob* blob = OH_Drawing_TextBlobCreateFromText(text.c_str(), len, font, TEXT_ENCODING_UTF8);
-        OH_Drawing_CanvasDrawTextBlob(
+        Keels_Drawing_TextBlob* blob = Keels_Drawing_TextBlobCreateFromText(text.c_str(), len, font, KEELS_TEXT_ENCODING_UTF8);
+        Keels_Drawing_CanvasDrawTextBlob(
             canvas, blob, rand.nextULessThan(bitmapWidth_), rand.nextULessThan(bitmapHeight_));
-        OH_Drawing_TextBlobDestroy(blob);
+        Keels_Drawing_TextBlobDestroy(blob);
     }
-    OH_Drawing_FontDestroy(font);
+    Keels_Drawing_FontDestroy(font);
 }
 
-void TextBlobCreateFromPosText::OnTestPerformance(OH_Drawing_Canvas* canvas)
+void TextBlobCreateFromPosText::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
     std::string text = "TextBlobCreateFromPosText";
     int len = text.length();
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     TestRend rand;
     for (int i = 0; i < testCount_; i++) {
-        OH_Drawing_Point2D pt;
+        Keels_Drawing_Point2D pt;
         pt.x = rand.nextULessThan(bitmapWidth_);
         pt.y = rand.nextULessThan(bitmapHeight_);
-        OH_Drawing_TextBlob* blob =
-            OH_Drawing_TextBlobCreateFromPosText(text.c_str(), len, &pt, font, TEXT_ENCODING_UTF8);
-        OH_Drawing_CanvasDrawTextBlob(
+        Keels_Drawing_TextBlob* blob =
+            Keels_Drawing_TextBlobCreateFromPosText(text.c_str(), len, &pt, font, KEELS_TEXT_ENCODING_UTF8);
+        Keels_Drawing_CanvasDrawTextBlob(
             canvas, blob, rand.nextULessThan(bitmapWidth_), rand.nextULessThan(bitmapHeight_));
-        OH_Drawing_TextBlobDestroy(blob);
+        Keels_Drawing_TextBlobDestroy(blob);
     }
-    OH_Drawing_FontDestroy(font);
+    Keels_Drawing_FontDestroy(font);
 }
 
-void TextBlobCreateFromString::OnTestPerformance(OH_Drawing_Canvas* canvas)
+void TextBlobCreateFromString::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
     std::string text = "TextBlobCreateFromString";
     int len = text.length();
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     TestRend rand;
     for (int i = 0; i < testCount_; i++) {
-        OH_Drawing_TextBlob* blob = OH_Drawing_TextBlobCreateFromString(text.c_str(), font, TEXT_ENCODING_UTF8);
-        OH_Drawing_CanvasDrawTextBlob(
+        Keels_Drawing_TextBlob* blob = Keels_Drawing_TextBlobCreateFromString(text.c_str(), font, KEELS_TEXT_ENCODING_UTF8);
+        Keels_Drawing_CanvasDrawTextBlob(
             canvas, blob, rand.nextULessThan(bitmapWidth_), rand.nextULessThan(bitmapHeight_));
-        OH_Drawing_TextBlobDestroy(blob);
+        Keels_Drawing_TextBlobDestroy(blob);
     }
-    OH_Drawing_FontDestroy(font);
+    Keels_Drawing_FontDestroy(font);
 }
 
-void TextBlobGetBounds::OnTestPerformance(OH_Drawing_Canvas* canvas)
+void TextBlobGetBounds::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
     std::string text = "TextBlobGetBounds";
     int len = text.length();
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     TestRend rand;
-    OH_Drawing_TextBlob* blob = OH_Drawing_TextBlobCreateFromString(text.c_str(), font, TEXT_ENCODING_UTF8);
-    OH_Drawing_CanvasDrawTextBlob(canvas, blob, rand.nextULessThan(bitmapWidth_), rand.nextULessThan(bitmapHeight_));
-    OH_Drawing_Rect* r = OH_Drawing_RectCreate(0, 0, 0, 0); // 0, 0, 0, 0  这些数字用于创建矩形
+    Keels_Drawing_TextBlob* blob = Keels_Drawing_TextBlobCreateFromString(text.c_str(), font, KEELS_TEXT_ENCODING_UTF8);
+    Keels_Drawing_CanvasDrawTextBlob(canvas, blob, rand.nextULessThan(bitmapWidth_), rand.nextULessThan(bitmapHeight_));
+    Keels_Drawing_Rect* r = Keels_Drawing_RectCreate(0, 0, 0, 0); // 0, 0, 0, 0  这些数字用于创建矩形
     for (int i = 0; i < testCount_; i++) {
-        OH_Drawing_TextBlobGetBounds(blob, r);
+        Keels_Drawing_TextBlobGetBounds(blob, r);
     }
-    DRAWING_LOGI("TextBlobGetBounds r = { %{public}f,%{public}f,%{public}f,%{public}f}", OH_Drawing_RectGetLeft(r),
-        OH_Drawing_RectGetTop(r), OH_Drawing_RectGetRight(r), OH_Drawing_RectGetBottom(r));
-    OH_Drawing_RectDestroy(r);
-    OH_Drawing_TextBlobDestroy(blob);
-    OH_Drawing_FontDestroy(font);
+    DRAWING_LOGI("TextBlobGetBounds r = { %{public}f,%{public}f,%{public}f,%{public}f}", Keels_Drawing_RectGetLeft(r),
+        Keels_Drawing_RectGetTop(r), Keels_Drawing_RectGetRight(r), Keels_Drawing_RectGetBottom(r));
+    Keels_Drawing_RectDestroy(r);
+    Keels_Drawing_TextBlobDestroy(blob);
+    Keels_Drawing_FontDestroy(font);
 }
 
-void TextBlobBuilderAllocRunPos::OnTestPerformance(OH_Drawing_Canvas* canvas)
+void TextBlobBuilderAllocRunPos::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
     TestRend rand;
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     const int count = 9;
-    OH_Drawing_TextBlobBuilder* builder = OH_Drawing_TextBlobBuilderCreate();
+    Keels_Drawing_TextBlobBuilder* builder = Keels_Drawing_TextBlobBuilderCreate();
     uint16_t glyphs[9] = { 65, 227, 283, 283, 299, 2, 94, 37, 84 }; // 65, 227, 283, 283, 299, 2, 94, 37, 84字形符号数组
     float posX[9] = { 0, 14.9 * 2, 25.84 * 2, 30.62 * 2, 35.4 * 2, 47.22 * 2, 52.62 * 2, 67.42 * 2,
         81.7 * 2 }; // 14.9 * 2, 25.84 * 2, 30.62 * 2, 35.4 * 2, 47.22 * 2, 52.62 * 2, 67.42 * 2, 81.7 * 2 位置数组
     float posY[9] = { 0, 0, 0, 0, 0, 0, 0, 0, 0 }; //
-    const OH_Drawing_RunBuffer* buffer;
+    const Keels_Drawing_RunBuffer* buffer;
 
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(10, 10, 300, 300); // 10, 10, 300, 300 创建矩形
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(10, 10, 300, 300); // 10, 10, 300, 300 创建矩形
     for (int i = 0; i < testCount_; i++) {
-        buffer = OH_Drawing_TextBlobBuilderAllocRunPos(builder, font, count, rect);
+        buffer = Keels_Drawing_TextBlobBuilderAllocRunPos(builder, font, count, rect);
     }
     for (int idx = 0; idx < count; idx++) {
         buffer->glyphs[idx] = glyphs[idx];
         buffer->pos[idx * 2] = posX[idx];     // 2 设置字形位置
         buffer->pos[idx * 2 + 1] = posY[idx]; // 2 1 设置字形位置
     }
-    OH_Drawing_TextBlob* blob = OH_Drawing_TextBlobBuilderMake(builder);
-    OH_Drawing_CanvasDrawTextBlob(canvas, blob, rand.nextULessThan(bitmapWidth_), rand.nextULessThan(bitmapHeight_));
+    Keels_Drawing_TextBlob* blob = Keels_Drawing_TextBlobBuilderMake(builder);
+    Keels_Drawing_CanvasDrawTextBlob(canvas, blob, rand.nextULessThan(bitmapWidth_), rand.nextULessThan(bitmapHeight_));
 
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_TextBlobDestroy(blob);
-    OH_Drawing_TextBlobBuilderDestroy(builder);
-    OH_Drawing_FontDestroy(font);
+    Keels_Drawing_RectDestroy(rect);
+    Keels_Drawing_TextBlobDestroy(blob);
+    Keels_Drawing_TextBlobBuilderDestroy(builder);
+    Keels_Drawing_FontDestroy(font);
 }

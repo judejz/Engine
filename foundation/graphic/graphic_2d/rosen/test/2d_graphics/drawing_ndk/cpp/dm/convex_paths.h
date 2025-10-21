@@ -37,7 +37,7 @@ public:
     void MakePath();
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
     void MakePath1();
     void MakePath2();
     void MakePath3();

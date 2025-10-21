@@ -249,6 +249,14 @@
       Ffi*;
       RegisterCJAbilityStageFuncs;
       RegisterCJAbilityFuncs;
+
+      Keels_ArkUI_*;
+      Keels_Drawing_*;
+      Keels_Drawing_DestroyTypographyHandler;
+      KeelsStartRenderPipeline;
+      KeelsRequestFrame;
+      KeelsMountRoot;
+      KeelsSetDisplayDensity;
     };
   local:
     *;

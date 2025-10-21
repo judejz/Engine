@@ -46,24 +46,24 @@ void BitmapFuzzTest000(const uint8_t* data, size_t size)
     uint32_t height = GetObject<uint32_t>();
     int32_t enum_1 = GetObject<int32_t>();
 
-    OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat bitmapFormat { static_cast<OH_Drawing_ColorFormat>(enum_1 % PATH_FIX),
-        static_cast<OH_Drawing_AlphaFormat>(enum_1 % PATH_FOUR) };
-    OH_Drawing_BitmapBuild(nullptr, width, height, nullptr);
-    OH_Drawing_BitmapBuild(bitmap, width, height, &bitmapFormat);
-    OH_Drawing_BitmapGetHeight(nullptr);
-    OH_Drawing_BitmapGetHeight(bitmap);
-    OH_Drawing_BitmapGetWidth(nullptr);
-    OH_Drawing_BitmapGetWidth(bitmap);
-    OH_Drawing_BitmapGetPixels(nullptr);
-    OH_Drawing_BitmapGetPixels(bitmap);
+    Keels_Drawing_Bitmap* bitmap = Keels_Drawing_BitmapCreate();
+    Keels_Drawing_BitmapFormat bitmapFormat { static_cast<Keels_Drawing_ColorFormat>(enum_1 % PATH_FIX),
+        static_cast<Keels_Drawing_AlphaFormat>(enum_1 % PATH_FOUR) };
+    Keels_Drawing_BitmapBuild(nullptr, width, height, nullptr);
+    Keels_Drawing_BitmapBuild(bitmap, width, height, &bitmapFormat);
+    Keels_Drawing_BitmapGetHeight(nullptr);
+    Keels_Drawing_BitmapGetHeight(bitmap);
+    Keels_Drawing_BitmapGetWidth(nullptr);
+    Keels_Drawing_BitmapGetWidth(bitmap);
+    Keels_Drawing_BitmapGetPixels(nullptr);
+    Keels_Drawing_BitmapGetPixels(bitmap);
 
-    OH_Drawing_BitmapGetAlphaFormat(nullptr);
-    OH_Drawing_BitmapGetAlphaFormat(bitmap);
-    OH_Drawing_BitmapGetColorFormat(nullptr);
-    OH_Drawing_BitmapGetColorFormat(bitmap);
+    Keels_Drawing_BitmapGetAlphaFormat(nullptr);
+    Keels_Drawing_BitmapGetAlphaFormat(bitmap);
+    Keels_Drawing_BitmapGetColorFormat(nullptr);
+    Keels_Drawing_BitmapGetColorFormat(bitmap);
 
-    OH_Drawing_BitmapDestroy(bitmap);
+    Keels_Drawing_BitmapDestroy(bitmap);
     return;
 }
 
@@ -76,11 +76,11 @@ void BitmapFuzzTest001(const uint8_t* data, size_t size)
     int32_t width = GetObject<int32_t>() % MAX_ARRAY_SIZE;
     int32_t height = GetObject<int32_t>() % MAX_ARRAY_SIZE;
 
-    OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_Image_Info imageInfo = { width, height, COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL };
+    Keels_Drawing_Bitmap* bitmap = Keels_Drawing_BitmapCreate();
+    Keels_Drawing_Image_Info imageInfo = { width, height, KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_UNPREMUL };
 
-    OH_Drawing_BitmapGetImageInfo(nullptr, nullptr);
-    OH_Drawing_BitmapGetImageInfo(bitmap, &imageInfo);
+    Keels_Drawing_BitmapGetImageInfo(nullptr, nullptr);
+    Keels_Drawing_BitmapGetImageInfo(bitmap, &imageInfo);
 
     uint32_t size_pix = width * height;
     uint32_t* pixels = new uint32_t[size_pix];
@@ -88,17 +88,17 @@ void BitmapFuzzTest001(const uint8_t* data, size_t size)
         pixels[i] = GetObject<uint32_t>();
     }
     uint32_t rowBytes = GetObject<uint32_t>();
-    OH_Drawing_Bitmap* bitmap1 = OH_Drawing_BitmapCreateFromPixels(nullptr, nullptr, rowBytes);
-    bitmap1 = OH_Drawing_BitmapCreateFromPixels(&imageInfo, pixels, rowBytes);
+    Keels_Drawing_Bitmap* bitmap1 = Keels_Drawing_BitmapCreateFromPixels(nullptr, nullptr, rowBytes);
+    bitmap1 = Keels_Drawing_BitmapCreateFromPixels(&imageInfo, pixels, rowBytes);
     if (pixels != nullptr) {
         delete[] pixels;
         pixels = nullptr;
     }
-    OH_Drawing_BitmapGetColorFormat(bitmap1);
-    OH_Drawing_BitmapGetAlphaFormat(bitmap1);
+    Keels_Drawing_BitmapGetColorFormat(bitmap1);
+    Keels_Drawing_BitmapGetAlphaFormat(bitmap1);
 
-    OH_Drawing_BitmapDestroy(bitmap);
-    OH_Drawing_BitmapDestroy(bitmap1);
+    Keels_Drawing_BitmapDestroy(bitmap);
+    Keels_Drawing_BitmapDestroy(bitmap1);
     return;
 }
 
@@ -113,25 +113,25 @@ void BitmapFuzzTest002(const uint8_t* data, size_t size)
     int32_t width1 = GetObject<int32_t>() % width;
     int32_t height1 = GetObject<int32_t>() % height;
 
-    OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
+    Keels_Drawing_Bitmap* bitmap = Keels_Drawing_BitmapCreate();
 
-    OH_Drawing_BitmapFormat bitmapFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL };
-    OH_Drawing_BitmapBuild(bitmap, width, height, &bitmapFormat);
-    OH_Drawing_Image_Info imageInfo = { width, height, COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL };
+    Keels_Drawing_BitmapFormat bitmapFormat { KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_UNPREMUL };
+    Keels_Drawing_BitmapBuild(bitmap, width, height, &bitmapFormat);
+    Keels_Drawing_Image_Info imageInfo = { width, height, KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_UNPREMUL };
 
     uint32_t size_pix = width * height;
     uint32_t* pixels1 = new uint32_t[size_pix];
     for (size_t i = 0; i < size_pix; i++) {
         pixels1[i] = GetObject<uint32_t>();
     }
-    OH_Drawing_BitmapReadPixels(nullptr, nullptr, nullptr, width * PATH_FOUR, width1, height1);
-    OH_Drawing_BitmapReadPixels(bitmap, &imageInfo, pixels1, width * PATH_FOUR, width1, height1);
+    Keels_Drawing_BitmapReadPixels(nullptr, nullptr, nullptr, width * PATH_FOUR, width1, height1);
+    Keels_Drawing_BitmapReadPixels(bitmap, &imageInfo, pixels1, width * PATH_FOUR, width1, height1);
     if (pixels1 != nullptr) {
         delete[] pixels1;
         pixels1 = nullptr;
     }
 
-    OH_Drawing_BitmapDestroy(bitmap);
+    Keels_Drawing_BitmapDestroy(bitmap);
     return;
 }
 } // namespace Drawing

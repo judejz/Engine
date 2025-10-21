@@ -24,14 +24,14 @@ using namespace testing::ext;
 
 namespace Keels {
 namespace Rosen {
-class OH_Drawing_TypographyTest : public testing::Test {};
+class Keels_Drawing_TypographyTest : public testing::Test {};
 
 /*
- * @tc.name: OH_Drawing_TypographyTest001
+ * @tc.name: Keels_Drawing_TypographyTest001
  * @tc.desc: test for get max width for Typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest001, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest001, TestSize.Level1)
 {
     Keels::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
@@ -42,11 +42,11 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest001, TestSize.Level
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyTest002
+ * @tc.name: Keels_Drawing_TypographyTest002
  * @tc.desc: test for get height for Typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest002, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest002, TestSize.Level1)
 {
     Keels::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
@@ -58,11 +58,11 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest002, TestSize.Level
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyTest003
+ * @tc.name: Keels_Drawing_TypographyTest003
  * @tc.desc: test for get actual width for Typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest003, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest003, TestSize.Level1)
 {
     Keels::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
@@ -74,11 +74,11 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest003, TestSize.Level
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyTest004
+ * @tc.name: Keels_Drawing_TypographyTest004
  * @tc.desc: test for get min intrinsic width for typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest004, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest004, TestSize.Level1)
 {
     Keels::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
@@ -89,11 +89,11 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest004, TestSize.Level
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyTest005
+ * @tc.name: Keels_Drawing_TypographyTest005
  * @tc.desc: test for get members for typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest005, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest005, TestSize.Level1)
 {
     Keels::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
@@ -113,11 +113,11 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest005, TestSize.Level
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyTest006
+ * @tc.name: Keels_Drawing_TypographyTest006
  * @tc.desc: test for updatting font size for typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest006, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest006, TestSize.Level1)
 {
     Keels::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
@@ -149,11 +149,11 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest006, TestSize.Level
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyTest007
+ * @tc.name: Keels_Drawing_TypographyTest007
  * @tc.desc: test for getting word boundary by index for typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest007, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest007, TestSize.Level1)
 {
     Keels::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();

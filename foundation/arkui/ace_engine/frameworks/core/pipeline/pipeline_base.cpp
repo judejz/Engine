@@ -460,6 +460,14 @@ void PipelineBase::PostSyncEvent(const TaskExecutor::Task& task, const std::stri
 void PipelineBase::UpdateRootSizeAndScale(int32_t width, int32_t height)
 {
     auto frontend = weakFrontend_.Upgrade();
+    if (frontend == nullptr) {
+        // in case of third-party UI frontend, such as TN, etc.
+        viewScale_ = DEFAULT_VIEW_SCALE;
+        dipScale_ = density_ / viewScale_;
+        rootHeight_ = height / viewScale_;
+        rootWidth_ = width / viewScale_;
+        return;
+    }
     CHECK_NULL_VOID(frontend);
     auto lock = frontend->GetLock();
     auto& windowConfig = frontend->GetWindowConfig();

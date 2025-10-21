@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_TEXT_BLOB_H
-#define C_INCLUDE_DRAWING_TEXT_BLOB_H
+#ifndef KEELS_C_INCLUDE_DRAWING_TEXT_BLOB_H
+#define KEELS_C_INCLUDE_DRAWING_TEXT_BLOB_H
 
 /**
  * @addtogroup Drawing
@@ -44,81 +44,81 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an <b>OH_Drawing_TextBlobBuilder</b> object.
+ * @brief Creates an <b>Keels_Drawing_TextBlobBuilder</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>OH_Drawing_TextBlobBuilder</b> object created.
+ * @return Returns the pointer to the <b>Keels_Drawing_TextBlobBuilder</b> object created.
  * @since 11
  * @version 1.0
  */
-OH_Drawing_TextBlobBuilder* OH_Drawing_TextBlobBuilderCreate(void);
+Keels_Drawing_TextBlobBuilder* Keels_Drawing_TextBlobBuilderCreate(void);
 
 /**
- * @brief Creates an <b>OH_Drawing_TextBlob</b> object from text.
+ * @brief Creates an <b>Keels_Drawing_TextBlob</b> object from text.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param text Indicates the the pointer to text.
  * @param byteLength Indicates the text length.
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
- * @param OH_Drawing_TextEncoding Indicates the pointer to an <b>OH_Drawing_TextEncoding</b> object.
- * @return Returns the pointer to the <b>OH_Drawing_TextBlob</b> object created.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
+ * @param Keels_Drawing_TextEncoding Indicates the pointer to an <b>Keels_Drawing_TextEncoding</b> object.
+ * @return Returns the pointer to the <b>Keels_Drawing_TextBlob</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromText(
-    const void* text, size_t byteLength, const OH_Drawing_Font*, OH_Drawing_TextEncoding);
+Keels_Drawing_TextBlob* Keels_Drawing_TextBlobCreateFromText(
+    const void* text, size_t byteLength, const Keels_Drawing_Font*, Keels_Drawing_TextEncoding);
 
 /**
- * @brief Creates an <b>OH_Drawing_TextBlob</b> object from pos text.
+ * @brief Creates an <b>Keels_Drawing_TextBlob</b> object from pos text.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param text Indicates the the pointer to text.
  * @param byteLength Indicates the text length.
- * @param OH_Drawing_Point2D Indicates the pointer to an <b>OH_Drawing_Point2D</b> array object.
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
- * @param OH_Drawing_TextEncoding Indicates the pointer to an <b>OH_Drawing_TextEncoding</b> object.
- * @return Returns the pointer to the <b>OH_Drawing_TextBlob</b> object created.
+ * @param Keels_Drawing_Point2D Indicates the pointer to an <b>Keels_Drawing_Point2D</b> array object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
+ * @param Keels_Drawing_TextEncoding Indicates the pointer to an <b>Keels_Drawing_TextEncoding</b> object.
+ * @return Returns the pointer to the <b>Keels_Drawing_TextBlob</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromPosText(
-    const void* text, size_t byteLength, OH_Drawing_Point2D*, const OH_Drawing_Font*, OH_Drawing_TextEncoding);
+Keels_Drawing_TextBlob* Keels_Drawing_TextBlobCreateFromPosText(
+    const void* text, size_t byteLength, Keels_Drawing_Point2D*, const Keels_Drawing_Font*, Keels_Drawing_TextEncoding);
 
 /**
- * @brief Creates an <b>OH_Drawing_TextBlob</b> object from pos text.
+ * @brief Creates an <b>Keels_Drawing_TextBlob</b> object from pos text.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param str Indicates the the pointer to text.
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
- * @param OH_Drawing_TextEncoding Indicates the pointer to an <b>OH_Drawing_TextEncoding</b> object.
- * @return Returns the pointer to the <b>OH_Drawing_TextBlob</b> object created.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
+ * @param Keels_Drawing_TextEncoding Indicates the pointer to an <b>Keels_Drawing_TextEncoding</b> object.
+ * @return Returns the pointer to the <b>Keels_Drawing_TextBlob</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromString(
-    const char* str, const OH_Drawing_Font*, OH_Drawing_TextEncoding);
+Keels_Drawing_TextBlob* Keels_Drawing_TextBlobCreateFromString(
+    const char* str, const Keels_Drawing_Font*, Keels_Drawing_TextEncoding);
 
 /**
- * @brief Gets the bounds of textblob, assigned to the pointer to an <b>OH_Drawing_Rect</b> object.
+ * @brief Gets the bounds of textblob, assigned to the pointer to an <b>Keels_Drawing_Rect</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TextBlob Indicates the pointer to an <b>OH_Drawing_TextBlob</b> object.
- * @param OH_Drawing_Rect Indicates the pointer to an <b>OH_Drawing_Rect</b> object.
+ * @param Keels_Drawing_TextBlob Indicates the pointer to an <b>Keels_Drawing_TextBlob</b> object.
+ * @param Keels_Drawing_Rect Indicates the pointer to an <b>Keels_Drawing_Rect</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_TextBlobGetBounds(OH_Drawing_TextBlob*, OH_Drawing_Rect*);
+void Keels_Drawing_TextBlobGetBounds(Keels_Drawing_TextBlob*, Keels_Drawing_Rect*);
 
 /**
- * @brief Gets a non-zero value unique among all <b>OH_Drawing_TextBlob</b> objects.
+ * @brief Gets a non-zero value unique among all <b>Keels_Drawing_TextBlob</b> objects.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TextBlob Indicates the pointer to an <b>OH_Drawing_TextBlob</b> object.
- * @return Returns identifier for the <b>OH_Drawing_TextBlob</b> object.
+ * @param Keels_Drawing_TextBlob Indicates the pointer to an <b>Keels_Drawing_TextBlob</b> object.
+ * @return Returns identifier for the <b>Keels_Drawing_TextBlob</b> object.
  * @since 12
  * @version 1.0
  */
-uint32_t OH_Drawing_TextBlobUniqueID(const OH_Drawing_TextBlob*);
+uint32_t Keels_Drawing_TextBlobUniqueID(const Keels_Drawing_TextBlob*);
 
 /**
  * @brief Defines a run, supplies storage for glyphs and positions.
@@ -135,53 +135,53 @@ typedef struct {
     char* utf8text;
     /** storage for glyph clusters (index of UTF-8 code unit) */
     uint32_t* clusters;
-} OH_Drawing_RunBuffer;
+} Keels_Drawing_RunBuffer;
 
 /**
  * @brief Alloc run with storage for glyphs and positions. The returned pointer does not need to be managed
- * by the caller and is forbidden to be used after OH_Drawing_TextBlobBuilderMake is called.
+ * by the caller and is forbidden to be used after Keels_Drawing_TextBlobBuilderMake is called.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TextBlobBuilder Indicates the pointer to an <b>OH_Drawing_TextBlobBuilder</b> object.
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_TextBlobBuilder Indicates the pointer to an <b>Keels_Drawing_TextBlobBuilder</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param count Indicates the number of glyphs.
- * @param OH_Drawing_Rect Indicates the optional run bounding box.
+ * @param Keels_Drawing_Rect Indicates the optional run bounding box.
  * @since 11
  * @version 1.0
  */
-const OH_Drawing_RunBuffer* OH_Drawing_TextBlobBuilderAllocRunPos(
-    OH_Drawing_TextBlobBuilder*, const OH_Drawing_Font*, int32_t count, const OH_Drawing_Rect*);
+const Keels_Drawing_RunBuffer* Keels_Drawing_TextBlobBuilderAllocRunPos(
+    Keels_Drawing_TextBlobBuilder*, const Keels_Drawing_Font*, int32_t count, const Keels_Drawing_Rect*);
 
 /**
- * @brief Make an <b>OH_Drawing_TextBlob</b> from <b>OH_Drawing_TextBlobBuilder</b>.
+ * @brief Make an <b>Keels_Drawing_TextBlob</b> from <b>Keels_Drawing_TextBlobBuilder</b>.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TextBlobBuilder Indicates the pointer to an <b>OH_Drawing_TextBlobBuilder</b> object.
- * @return Returns the pointer to the <b>OH_Drawing_TextBlob</b> object.
+ * @param Keels_Drawing_TextBlobBuilder Indicates the pointer to an <b>Keels_Drawing_TextBlobBuilder</b> object.
+ * @return Returns the pointer to the <b>Keels_Drawing_TextBlob</b> object.
  * @since 11
  * @version 1.0
  */
-OH_Drawing_TextBlob* OH_Drawing_TextBlobBuilderMake(OH_Drawing_TextBlobBuilder*);
+Keels_Drawing_TextBlob* Keels_Drawing_TextBlobBuilderMake(Keels_Drawing_TextBlobBuilder*);
 
 /**
- * @brief Destroys an <b>OH_Drawing_TextBlob</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>Keels_Drawing_TextBlob</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TextBlob Indicates the pointer to an <b>OH_Drawing_TextBlob</b> object.
+ * @param Keels_Drawing_TextBlob Indicates the pointer to an <b>Keels_Drawing_TextBlob</b> object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_TextBlobDestroy(OH_Drawing_TextBlob*);
+void Keels_Drawing_TextBlobDestroy(Keels_Drawing_TextBlob*);
 
 /**
- * @brief Destroys an <b>OH_Drawing_TextBlobBuilder</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>Keels_Drawing_TextBlobBuilder</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TextBlobBuilder Indicates the pointer to an <b>OH_Drawing_TextBlobBuilder</b> object.
+ * @param Keels_Drawing_TextBlobBuilder Indicates the pointer to an <b>Keels_Drawing_TextBlobBuilder</b> object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_TextBlobBuilderDestroy(OH_Drawing_TextBlobBuilder*);
+void Keels_Drawing_TextBlobBuilderDestroy(Keels_Drawing_TextBlobBuilder*);
 
 #ifdef __cplusplus
 }

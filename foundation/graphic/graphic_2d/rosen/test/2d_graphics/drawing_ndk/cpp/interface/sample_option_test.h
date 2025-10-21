@@ -25,7 +25,7 @@
 
 class SamplingOptionsCreate : public TestBase {
 public:
-    SamplingOptionsCreate(int type, OH_Drawing_FilterMode filterMode, OH_Drawing_MipmapMode mipmapMode)
+    SamplingOptionsCreate(int type, Keels_Drawing_FilterMode filterMode, Keels_Drawing_MipmapMode mipmapMode)
         : TestBase(type), filterMode(filterMode), mipmapMode(mipmapMode)
     {
         fileName_ = "SamplingOptionsCreate";
@@ -33,9 +33,9 @@ public:
     ~SamplingOptionsCreate() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
-    OH_Drawing_FilterMode filterMode;
-    OH_Drawing_MipmapMode mipmapMode;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
+    Keels_Drawing_FilterMode filterMode;
+    Keels_Drawing_MipmapMode mipmapMode;
 };
 
 #endif // INTERFACE_SAMPLE_OPTION_TEST_H

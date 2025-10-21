@@ -28,8 +28,8 @@ public:
     ~ShadowUtils() override {};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
-    void draw_paths(OH_Drawing_Canvas* canvas, ShadowMode mode);
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
+    void draw_paths(Keels_Drawing_Canvas* canvas, ShadowMode mode);
     ShadowMode sMode;
 };
 #endif // SHADOW_UTILS_H
