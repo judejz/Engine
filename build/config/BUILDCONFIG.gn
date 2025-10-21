@@ -512,7 +512,7 @@ if (is_standard_system) {
   } else if (target_os == "ohos_keels") {
     assert(host_os == "linux" || host_os == "mac",
            "OHOS Keels builds are only supported on Linux and Mac hosts.")
-    _default_toolchain = "//build/build_plugins/toolchain/ohos_keels:aosp_clang_$target_cpu"
+    _default_toolchain = "//build/build_plugins/toolchain/ohos_keels:ohos_keels_clang_$target_cpu"
   } else {
     assert(false, "Unsupported target_os: $target_os")
   }

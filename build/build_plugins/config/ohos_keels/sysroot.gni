@@ -7,6 +7,6 @@
 
 import("//build/build_plugins/config/ohos_keels/config.gni")
 
-sysroot = "$DEVECO_SDK_HOME/default/openharmony/native/sysroot"
+sysroot = "$ohos_ndk_root/native/sysroot"
 
 link_sysroot = sysroot

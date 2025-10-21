@@ -19,8 +19,6 @@ defines += [
   "SK_BUILD_FOR_OHOS",
 ]
 
-build_for_android = true
-
 use_build_in_js_engine = true
 accessibility_support = false
 js_pa_support = false
@@ -42,14 +40,14 @@ cflags_cc = [
 ]
 
 platform_deps = [
-  "//foundation/arkui/ace_engine/adapter/ohos_keels/entrance:ace_common_jni_ohos_keels",
+  "//foundation/arkui/ace_engine/adapter/ohos_keels/entrance:ace_common_ohos_keels",
   "//foundation/arkui/ace_engine/adapter/ohos_keels/osal:ace_osal_ohos_keels",
-  "//foundation/arkui/ace_engine/adapter/ohos_keels/stage/ability:stage_android_jni_ohos_keels",
+  "//foundation/arkui/ace_engine/adapter/ohos_keels/stage/ability:stage_ohos_keels",
   "//foundation/arkui/ace_engine/adapter/ohos_keels/stage/uicontent:ace_uicontent_ohos_keels",
 ]
 
 libace_target =
-    "//foundation/arkui/ace_engine/adapter/ohos_keels/build:libkeels_android"
+    "//foundation/arkui/ace_engine/adapter/ohos_keels/build:libkeels_ohos"
 
 if (use_components_lib) {
   defines += [ "USE_COMPONENTS_LIB" ]
