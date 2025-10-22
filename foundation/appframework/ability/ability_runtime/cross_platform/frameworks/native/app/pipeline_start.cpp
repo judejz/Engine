@@ -3,6 +3,9 @@
 #include "pipeline_start.h"
 #include <napi/native_api.h>
 #include <hilog/log.h>
+#include <thread>
+#include <list>
+#include <functional>
 #include <ace/xcomponent/native_interface_xcomponent.h>
 #include "foundation/arkui/ace_engine/frameworks/base/utils/system_properties.h"
 #include "base/thread/background_task_executor.h"
@@ -80,6 +83,63 @@ private:
     static constexpr double defaultValue_ = 3.25;
 };
 
+struct XComponentContainer {
+    OH_NativeXComponent* nativeXComponent;
+    void* window;
+    uint64_t width;
+    uint64_t height;
+    bool created;
+    std::function<void()> createNodes;
+
+    XComponentContainer(OH_NativeXComponent* n, void* w=nullptr) : nativeXComponent(n), window(w), width(0), height(0), created(false), createNodes(nullptr) {}
+
+    static std::list<XComponentContainer> xComponentList;
+    static void OnInit(OH_NativeXComponent* x) {
+        xComponentList.push_back(XComponentContainer(x));
+    }
+    static bool OnPrePipelineStarted(OH_NativeXComponent* x, void* w, uint64_t width, uint64_t height, const std::function<void()> &fun) {
+        for(auto it=xComponentList.begin(); it!=xComponentList.end(); it++) {
+            if(it->nativeXComponent == x) {
+                it->window = w;
+                it->width = width;
+                it->height = height;
+                it->createNodes = fun;
+            }
+        }
+        if (xComponentList.size() == 1) {
+            xComponentList.back().created = true;
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    static void OnSurfaceDestroyed(OH_NativeXComponent* x, void* w) {
+        auto it = xComponentList.begin();
+        while(it != xComponentList.end()) {
+            if(it->nativeXComponent==x && it->window==w && it->created) {
+                it = xComponentList.erase(it);
+                OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "XComponentContainer::OnSurfaceDestroyed erase component=%{public}ld window=%{public}ld",it->nativeXComponent, it->window);
+            } else{
+                it++;
+            }
+        }
+        if(!xComponentList.empty()) {
+            xComponentList.back().created = true;
+            Keels::Rosen::CreateOhosWindow(xComponentList.back().window, xComponentList.back().width, xComponentList.back().height);
+            Keels::Rosen::RestRsRenderThreadWaitingFlag();
+            Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
+            Keels::Rosen::WaitForRSRenderThreadInit();
+            xComponentList.back().createNodes();
+            OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "XComponentContainer::OnSurfaceDestroyed create frame node component=%{public}ld window=%{public}ld",it->nativeXComponent, it->window);
+        }
+    }
+
+
+};
+
+std::list<XComponentContainer> XComponentContainer::xComponentList = {};
+
 static OH_NativeXComponent* g_nativeXComponent = nullptr;
 bool g_isSelfRenderingReady = false;
 
@@ -121,8 +181,14 @@ static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
 static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
-                 width, height, reinterpret_cast<int64_t>(window));
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld, threadId=%{public}ld",
+                 width, height, reinterpret_cast<int64_t>(window), std::this_thread::get_id());
+    if(XComponentContainer::OnPrePipelineStarted(component,window, width, height,
+                                                 [](){Keels::Ace::NG::OhosInitializeRenderPipeline();
+                                                      g_isSelfRenderingReady = true;}) == false) {
+        OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "XComponentContainer::OnPrePipelineStarted return false");
+        return;
+    }
     Keels::Rosen::CreateOhosWindow(window, width, height);
     Keels::Rosen::RestRsRenderThreadWaitingFlag();
     Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
@@ -134,8 +200,13 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
 static void ohosOnSurfaceCreatedx(OH_NativeXComponent *component, void *window) {
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
-                 width, height, reinterpret_cast<int64_t>(window));
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreatedx, width=%{public}ld, height=%{public}ld, windows=%{public}ld, threadId=%{public}ld",
+                 width, height, reinterpret_cast<int64_t>(window), std::this_thread::get_id());
+    if(XComponentContainer::OnPrePipelineStarted(component,window, width, height,
+                                                 [](){Keels::Ace::NG::OhosCreateFrameNodeTree();}) == false) {
+        OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "XComponentContainer::OnPrePipelineStarted return false");
+        return;
+    }
     Keels::Rosen::CreateOhosWindow(window, width, height);
     Keels::Rosen::RestRsRenderThreadWaitingFlag();
     Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
@@ -148,10 +219,11 @@ static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
 }
 
 static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window) {
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceDestroyed");
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceDestroyed threadId=%{public}ld", std::this_thread::get_id());
     Keels::Rosen::StopRSRenderThread();
     Keels::Rosen::DestroyOhosWindow();
     Keels::Ace::NG::OhosResetNodeId();
+    XComponentContainer::OnSurfaceDestroyed(component, window);
 }
 
 static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window) {
@@ -177,6 +249,7 @@ static napi_value Init(napi_env env, napi_value exports) {
     if (status != napi_ok || xComponent == nullptr) {
         return exports;
     }
+    XComponentContainer::OnInit(xComponent);
     g_nativeXComponent = xComponent;
     ohosx_cb.OnSurfaceCreated = ohosOnSurfaceCreatedx;
     ohosx_cb.OnSurfaceChanged = ohosOnSurfaceChanged;
