@@ -15,12 +15,12 @@
 #include <sstream>
 #include "base/log/log_wrapper.h"
 #include "base/utils/utils.h"
-#include "adapter/ohos_keels/osal/pixel_map_android.h"
+#include "adapter/ohos_keels/osal/pixel_map_ohos.h"
 #include "core/image/image_file_cache.h"
 
 namespace Keels::Ace {
 
-PixelFormat PixelMapAndroid::PixelFormatConverter(Media::PixelFormat pixelFormat)
+PixelFormat PixelMapOhos::PixelFormatConverter(Media::PixelFormat pixelFormat)
 {
     switch (pixelFormat) {
         case Media::PixelFormat::RGB_565:
@@ -50,7 +50,7 @@ PixelFormat PixelMapAndroid::PixelFormatConverter(Media::PixelFormat pixelFormat
     }
 }
 
-AlphaType PixelMapAndroid::AlphaTypeConverter(Media::AlphaType alphaType)
+AlphaType PixelMapOhos::AlphaTypeConverter(Media::AlphaType alphaType)
 {
     switch (alphaType) {
         case Media::AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN:
@@ -71,60 +71,60 @@ RefPtr<PixelMap> PixelMap::CopyPixelMap(const RefPtr<PixelMap>& pixelMap)
     return nullptr;
 }
 
-int32_t PixelMapAndroid::GetWidth() const
+int32_t PixelMapOhos::GetWidth() const
 {
     CHECK_NULL_RETURN(pixmap_, 0);
     return pixmap_->GetWidth();
 }
 
-int32_t PixelMapAndroid::GetHeight() const
+int32_t PixelMapOhos::GetHeight() const
 {
     CHECK_NULL_RETURN(pixmap_, 0);
     return pixmap_->GetHeight();
 }
 
-bool PixelMapAndroid::GetPixelsVec(std::vector<uint8_t>& data) const
+bool PixelMapOhos::GetPixelsVec(std::vector<uint8_t>& data) const
 {
     return false;
 }
 
-const uint8_t* PixelMapAndroid::GetPixels() const
+const uint8_t* PixelMapOhos::GetPixels() const
 {
     CHECK_NULL_RETURN(pixmap_, nullptr);
     return pixmap_->GetPixels();
 }
 
-PixelFormat PixelMapAndroid::GetPixelFormat() const
+PixelFormat PixelMapOhos::GetPixelFormat() const
 {
     CHECK_NULL_RETURN(pixmap_, PixelFormat::UNKNOWN);
     return PixelFormatConverter(pixmap_->GetPixelFormat());
 }
 
-AlphaType PixelMapAndroid::GetAlphaType() const
+AlphaType PixelMapOhos::GetAlphaType() const
 {
     CHECK_NULL_RETURN(pixmap_, AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN);
     return AlphaTypeConverter(pixmap_->GetAlphaType());
 }
 
-int32_t PixelMapAndroid::GetRowStride() const
+int32_t PixelMapOhos::GetRowStride() const
 {
     CHECK_NULL_RETURN(pixmap_, 0);
     return pixmap_->GetRowStride();
 }
 
-int32_t PixelMapAndroid::GetRowBytes() const
+int32_t PixelMapOhos::GetRowBytes() const
 {
     CHECK_NULL_RETURN(pixmap_, 0);
     return pixmap_->GetRowBytes();
 }
 
-int32_t PixelMapAndroid::GetByteCount() const
+int32_t PixelMapOhos::GetByteCount() const
 {
     CHECK_NULL_RETURN(pixmap_, 0);
     return pixmap_->GetByteCount();
 }
 
-void* PixelMapAndroid::GetPixelManager() const
+void* PixelMapOhos::GetPixelManager() const
 {
     Media::InitializationOptions opts;
     CHECK_NULL_RETURN(pixmap_, nullptr);
@@ -132,13 +132,13 @@ void* PixelMapAndroid::GetPixelManager() const
     return reinterpret_cast<void*>(new Media::PixelMapManager(newPixelMap.release()));
 }
 
-void* PixelMapAndroid::GetRawPixelMapPtr() const
+void* PixelMapOhos::GetRawPixelMapPtr() const
 {
     CHECK_NULL_RETURN(pixmap_, nullptr);
     return pixmap_.get();
 }
 
-std::string PixelMapAndroid::GetId()
+std::string PixelMapOhos::GetId()
 {
     // using pixmap addr
     CHECK_NULL_RETURN(pixmap_, "nullptr");
@@ -147,22 +147,22 @@ std::string PixelMapAndroid::GetId()
     return strm.str();
 }
 
-std::string PixelMapAndroid::GetModifyId()
+std::string PixelMapOhos::GetModifyId()
 {
     return std::string();
 }
 
-std::shared_ptr<Media::PixelMap> PixelMapAndroid::GetPixelMapSharedPtr()
+std::shared_ptr<Media::PixelMap> PixelMapOhos::GetPixelMapSharedPtr()
 {
     return pixmap_;
 }
 
-RefPtr<PixelMap> PixelMapAndroid::GetCropPixelMap(const Rect& srcRect)
+RefPtr<PixelMap> PixelMapOhos::GetCropPixelMap(const Rect& srcRect)
 {
     return nullptr;
 }
 
-bool PixelMapAndroid::EncodeTlv(std::vector<uint8_t>& buff)
+bool PixelMapOhos::EncodeTlv(std::vector<uint8_t>& buff)
 {
     return false;
 }
@@ -174,12 +174,12 @@ RefPtr<PixelMap> PixelMap::CreatePixelMap(void* rawPtr)
         LOGW("pixmap pointer is nullptr when CreatePixelMap.");
         return nullptr;
     }
-    return AceType::MakeRefPtr<PixelMapAndroid>(*pixmapPtr);
+    return AceType::MakeRefPtr<PixelMapOhos>(*pixmapPtr);
 }
 
 RefPtr<PixelMap> PixelMap::Create(std::unique_ptr<Media::PixelMap>&& pixmap)
 {
-    return AceType::MakeRefPtr<PixelMapAndroid>(std::move(pixmap));
+    return AceType::MakeRefPtr<PixelMapOhos>(std::move(pixmap));
 }
 
 RefPtr<PixelMap> PixelMap::GetFromDrawable(void* ptr)
@@ -209,18 +209,18 @@ RefPtr<PixelMap> PixelMap::DecodeTlv(std::vector<uint8_t>& buff)
     return nullptr;
 }
 
-void* PixelMapAndroid::GetWritablePixels() const
+void* PixelMapOhos::GetWritablePixels() const
 {
     return pixmap_->GetWritablePixels();
 }
 
-void PixelMapAndroid::Scale(float xAxis, float yAxis)
+void PixelMapOhos::Scale(float xAxis, float yAxis)
 {
     CHECK_NULL_VOID(pixmap_);
     pixmap_->scale(xAxis, yAxis);
 }
 
-void PixelMapAndroid::Scale(float xAxis, float yAxis, const AceAntiAliasingOption& option)
+void PixelMapOhos::Scale(float xAxis, float yAxis, const AceAntiAliasingOption& option)
 {
     CHECK_NULL_VOID(pixmap_);
     switch (option) {
@@ -242,5 +242,5 @@ void PixelMapAndroid::Scale(float xAxis, float yAxis, const AceAntiAliasingOptio
     }
 }
 
-void PixelMapAndroid::SavePixelMapToFile(const std::string& dst) const {}
+void PixelMapOhos::SavePixelMapToFile(const std::string& dst) const {}
 } // namespace Keels::Ace

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_SUBWINDOW_ANDROID_H
-#define FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_SUBWINDOW_ANDROID_H
+#ifndef FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_SUBWINDOW_OHOS_KEELS_H
+#define FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_SUBWINDOW_OHOS_KEELS_H
 
 #include <unordered_map>
 
@@ -31,12 +31,12 @@ class WindowOption;
 } // namespace Keels::Rosen
 
 namespace Keels::Ace {
-class SubwindowAndroid : public Subwindow {
-    DECLARE_ACE_TYPE(SubwindowAndroid, Subwindow)
+class SubwindowOhos : public Subwindow {
+    DECLARE_ACE_TYPE(SubwindowOhos, Subwindow)
 
 public:
-    explicit SubwindowAndroid(int32_t instanceId);
-    ~SubwindowAndroid() = default;
+    explicit SubwindowOhos(int32_t instanceId);
+    ~SubwindowOhos() = default;
 
     void InitContainer() override;
 
@@ -218,4 +218,4 @@ private:
 
 } // namespace Keels::Ace
 
-#endif // FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_SUBWINDOW_ANDROID_H
+#endif // FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_SUBWINDOW_OHOS_KEELS_H

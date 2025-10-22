@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "rs_surface_frame_android.h"
+#include "rs_surface_frame_ohos.h"
 
 #include "platform/common/rs_log.h"
 #include "render_context/render_context.h"
@@ -21,9 +21,9 @@
 
 namespace Keels {
 namespace Rosen {
-RSSurfaceFrameAndroid::RSSurfaceFrameAndroid(int32_t width, int32_t height) : width_(width), height_(height) {}
+RSSurfaceFrameOhos::RSSurfaceFrameOhos(int32_t width, int32_t height) : width_(width), height_(height) {}
 
-void RSSurfaceFrameAndroid::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
+void RSSurfaceFrameOhos::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
 {
     RS_TRACE_NAME("SetDamageRegion:" + std::to_string(left) + "," + std::to_string(top) + "," + std::to_string(width) +
                   "," + std::to_string(height));
@@ -31,13 +31,13 @@ void RSSurfaceFrameAndroid::SetDamageRegion(int32_t left, int32_t top, int32_t w
     renderContext_->DamageFrame(left, top, width, height);
 }
 
-int32_t RSSurfaceFrameAndroid::GetBufferAge() const
+int32_t RSSurfaceFrameOhos::GetBufferAge() const
 {
     return static_cast<int32_t>(renderContext_->QueryEglBufferAge());
 }
 
 #ifndef USE_ROSEN_DRAWING
-SkCanvas* RSSurfaceFrameAndroid::GetCanvas()
+SkCanvas* RSSurfaceFrameOhos::GetCanvas()
 {
     if (surface_ == nullptr) {
         CreateSurface();
@@ -49,7 +49,7 @@ SkCanvas* RSSurfaceFrameAndroid::GetCanvas()
     return nullptr;
 }
 #else
-Drawing::Canvas* RSSurfaceFrameAndroid::GetCanvas()
+Drawing::Canvas* RSSurfaceFrameOhos::GetCanvas()
 {
     if (surface_ == nullptr) {
         CreateSurface();
@@ -61,7 +61,7 @@ Drawing::Canvas* RSSurfaceFrameAndroid::GetCanvas()
     return nullptr;
 }
 
-std::shared_ptr<Drawing::Surface> RSSurfaceFrameAndroid::GetSurface()
+std::shared_ptr<Drawing::Surface> RSSurfaceFrameOhos::GetSurface()
 {
     if (surface_ == nullptr) {
         CreateSurface();
@@ -70,12 +70,12 @@ std::shared_ptr<Drawing::Surface> RSSurfaceFrameAndroid::GetSurface()
 }
 #endif
 
-void RSSurfaceFrameAndroid::SetRenderContext(RenderContext* context)
+void RSSurfaceFrameOhos::SetRenderContext(RenderContext* context)
 {
     renderContext_ = context;
 }
 
-bool RSSurfaceFrameAndroid::CreateSurface()
+bool RSSurfaceFrameOhos::CreateSurface()
 {
     if (renderContext_ != nullptr) {
         surface_ = renderContext_->AcquireSurface(width_, height_);

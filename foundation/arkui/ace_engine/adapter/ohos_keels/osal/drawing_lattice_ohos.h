@@ -13,11 +13,24 @@
  * limitations under the License.
  */
 
-#include "drawing_lattice_android.h"
+#ifndef FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_DRAWING_LATTICE_OHOS_KEELS_H
+#define FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_DRAWING_LATTICE_OHOS_KEELS_H
+
+#include "draw/core_canvas.h"
+
+#include "base/image/drawing_lattice.h"
 
 namespace Keels::Ace {
-RefPtr<DrawingLattice> DrawingLattice::CreateDrawingLattice(void* sptrAddr)
-{
-    return nullptr;
-}
+class DrawingLatticePreview : public DrawingLattice {
+public:
+    explicit DrawingLatticePreview(std::shared_ptr<Rosen::Drawing::Lattice> lattice) : lattice_(std::move(lattice)) {}
+    ~DrawingLatticePreview() override = default;
+    void* GetDrawingLatticeSptrAddr() override;
+
+private:
+    std::shared_ptr<Rosen::Drawing::Lattice> lattice_;
+};
+
 } // namespace Keels::Ace
+
+#endif // FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_DRAWING_LATTICE_OHOS_KEELS_H

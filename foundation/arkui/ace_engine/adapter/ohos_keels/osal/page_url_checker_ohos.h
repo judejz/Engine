@@ -13,23 +13,23 @@
  * limitations under the License.
  */
 
-#ifndef FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_PAGE_URL_CHECKER_ANDROID_H
-#define FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_PAGE_URL_CHECKER_ANDROID_H
+#ifndef FOUNDATION_ACE_ADAPTER_OHOS_KEELS_STAGE_PAGE_URL_CHECKER_OHOS_KEELS_H
+#define FOUNDATION_ACE_ADAPTER_OHOS_KEELS_STAGE_PAGE_URL_CHECKER_OHOS_KEELS_H
 
 #include "interfaces/inner_api/ace/ui_content.h"
 
 #include "frameworks/core/common/page_url_checker.h"
 
 namespace Keels::Ace {
-class PageUrlCheckerAndroid : public PageUrlChecker {
-    DECLARE_ACE_TYPE(PageUrlCheckerAndroid, PageUrlChecker)
+class PageUrlCheckerOhos : public PageUrlChecker {
+    DECLARE_ACE_TYPE(PageUrlCheckerOhos, PageUrlChecker)
 
 public:
-    explicit PageUrlCheckerAndroid() = default;
-    ~PageUrlCheckerAndroid() = default;
+    explicit PageUrlCheckerOhos() = default;
+    ~PageUrlCheckerOhos() = default;
     void LoadPageUrl(const std::string& url, const std::function<void()>& callback,
         const std::function<void(int32_t, const std::string&)>& silentInstallErrorCallBack) override;
 };
 } // namespace Keels::Ace
 
-#endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_PAGE_URL_CHECKER_ANDROID_H
+#endif // FOUNDATION_ACE_ADAPTER_OHOS_KEELS_STAGE_PAGE_URL_CHECKER_OHOS_KEELS_H

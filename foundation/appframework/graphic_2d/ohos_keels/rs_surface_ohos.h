@@ -13,18 +13,15 @@
  * limitations under the License.
  */
 
-#ifndef RENDER_SERVICE_BASE_SRC_PLATFORM_ANDROID_RS_SURFACE_ANDROID_H
-#define RENDER_SERVICE_BASE_SRC_PLATFORM_ANDROID_RS_SURFACE_ANDROID_H
+#ifndef RENDER_SERVICE_BASE_SRC_PLATFORM_OHOS_KEELS_RS_SURFACE_OHOS_KEELS_H
+#define RENDER_SERVICE_BASE_SRC_PLATFORM_OHOS_KEELS_RS_SURFACE_OHOS_KEELS_H
 
-//#include <android/native_window.h>
 #include "EGL/egl.h"
 #include <GLES3/gl3.h>
 #include <GLES3/gl31.h>
 #include <GLES3/gl32.h>
 #include <GLES2/gl2.h>
 #include <GLES2/gl2ext.h>
-//#include <GLES/gl.h>
-//#include <GLES/glext.h>
 #include <memory>
 
 #include "common/rs_common_def.h"
@@ -122,4 +119,4 @@ private:
 } // namespace Rosen
 } // namespace Keels
 
-#endif // RENDER_SERVICE_BASE_SRC_PLATFORM_ANDROID_RS_SURFACE_ANDROID_H
+#endif // RENDER_SERVICE_BASE_SRC_PLATFORM_OHOS_KEELS_RS_SURFACE_OHOS_KEELS_H

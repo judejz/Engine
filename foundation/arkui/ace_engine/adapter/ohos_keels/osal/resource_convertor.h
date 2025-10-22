@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_RESOURCE_CONVERTOR_H
-#define FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_RESOURCE_CONVERTOR_H
+#ifndef FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_RESOURCE_CONVERTOR_H
+#define FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_RESOURCE_CONVERTOR_H
 
 #include "resource_manager.h"
 #include "base/utils/utils.h"
@@ -31,4 +31,4 @@ DeviceType ConvertDeviceTypeToAce(Global::Resource::DeviceType type);
 DeviceOrientation ConvertDirectionToAce(Global::Resource::Direction orientation);
 double ConvertDensityToAce(Global::Resource::ScreenDensity density);
 } // namespace Keels::Ace
-#endif // FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_RESOURCE_CONVERTOR_H
+#endif // FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_RESOURCE_CONVERTOR_H

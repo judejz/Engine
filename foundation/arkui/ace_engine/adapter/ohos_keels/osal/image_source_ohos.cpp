@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "image_source_android.h"
+#include "image_source_ohos.h"
 
 #include "image_source.h"
 #include "media_errors.h"
@@ -30,7 +30,7 @@ RefPtr<ImageSource> ImageSource::Create(int32_t fd)
         LOGE("create image source failed, errorCode = %{public}u", errorCode);
         return nullptr;
     }
-    return MakeRefPtr<ImageSourceAndroid>(std::move(src));
+    return MakeRefPtr<ImageSourceOhos>(std::move(src));
 }
 
 RefPtr<ImageSource> ImageSource::Create(const uint8_t* data, uint32_t size)
@@ -42,7 +42,7 @@ RefPtr<ImageSource> ImageSource::Create(const uint8_t* data, uint32_t size)
         LOGE("create image source failed, errorCode = %{public}u", errorCode);
         return nullptr;
     }
-    return MakeRefPtr<ImageSourceAndroid>(std::move(src));
+    return MakeRefPtr<ImageSourceOhos>(std::move(src));
 }
 
 RefPtr<ImageSource> ImageSource::Create(const std::string& filePath)
@@ -55,7 +55,7 @@ RefPtr<ImageSource> ImageSource::Create(const std::string& filePath)
         TAG_LOGW(AceLogTag::ACE_IMAGE, "create image source failed, errorCode = %{public}u", errorCode);
         return nullptr;
     }
-    return MakeRefPtr<ImageSourceAndroid>(std::move(src));
+    return MakeRefPtr<ImageSourceOhos>(std::move(src));
 }
 
 bool ImageSource::IsAstc(const uint8_t* data, size_t size)
@@ -68,7 +68,7 @@ ImageSource::Size ImageSource::GetASTCInfo(const uint8_t* data, size_t size)
     return { 0, 0 };
 }
 
-std::string ImageSourceAndroid::GetProperty(const std::string& key)
+std::string ImageSourceOhos::GetProperty(const std::string& key)
 {
     std::string value;
     uint32_t res = imageSource_->GetImagePropertyString(0, key, value);
@@ -78,13 +78,13 @@ std::string ImageSourceAndroid::GetProperty(const std::string& key)
     return value;
 }
 
-RefPtr<PixelMap> ImageSourceAndroid::CreatePixelMap(
+RefPtr<PixelMap> ImageSourceOhos::CreatePixelMap(
     const Size& size, AIImageQuality imageQuality, bool isHdrDecoderNeed)
 {
     return CreatePixelMap(0, size, imageQuality);
 }
 
-RefPtr<PixelMap> ImageSourceAndroid::CreatePixelMap(
+RefPtr<PixelMap> ImageSourceOhos::CreatePixelMap(
     uint32_t index, const Size& size, AIImageQuality imageQuality, bool isHdrDecoderNeed)
 {
     Media::DecodeOptions options;
@@ -100,7 +100,7 @@ RefPtr<PixelMap> ImageSourceAndroid::CreatePixelMap(
     return PixelMap::Create(std::move(pixmap));
 }
 
-RefPtr<PixelMap> ImageSourceAndroid::CreatePixelMap()
+RefPtr<PixelMap> ImageSourceOhos::CreatePixelMap()
 {
     uint32_t errorCode;
     Media::DecodeOptions decodeOpts;
@@ -112,7 +112,7 @@ RefPtr<PixelMap> ImageSourceAndroid::CreatePixelMap()
     return PixelMap::Create(std::move(pixelMap));
 }
 
-ImageSource::Size ImageSourceAndroid::GetImageSize()
+ImageSource::Size ImageSourceOhos::GetImageSize()
 {
     Media::ImageInfo info;
     auto errorCode = imageSource_->GetImageInfo(info);
@@ -123,12 +123,12 @@ ImageSource::Size ImageSourceAndroid::GetImageSize()
     return { info.size.width, info.size.height };
 }
 
-uint32_t ImageSourceAndroid::GetFrameCount()
+uint32_t ImageSourceOhos::GetFrameCount()
 {
     return 0;
 }
 
-std::string ImageSourceAndroid::GetEncodedFormat()
+std::string ImageSourceOhos::GetEncodedFormat()
 {
     return "";
 }

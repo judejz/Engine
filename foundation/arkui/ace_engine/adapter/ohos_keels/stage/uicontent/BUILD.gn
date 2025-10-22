@@ -17,7 +17,7 @@ import(
     "//foundation/arkui/ace_engine/adapter/ohos_keels/stage/uicontent/uicontent.gni")
 
 # build static
-template("ace_uicontent_android_source_set") {
+template("ace_uicontent_source_set") {
   forward_variables_from(invoker, "*")
 
   ohos_source_set(target_name) {
@@ -45,8 +45,7 @@ template("ace_uicontent_android_source_set") {
 
     deps = [
       "$ability_runtime_cross_platform_path/interfaces/kits/native/ability:cross_platform_abilitykit_native",
-      "$ace_root/adapter/ohos_keels/entrance:ace_android_jni_$platform",
-      "$ace_root/adapter/ohos_keels/entrance:ace_common_jni_$platform",
+      "$ace_root/adapter/ohos_keels/entrance:ace_common_$platform",
       "//foundation/appframework/resource_management:global_resmgr",
       "//foundation/arkui/interfaces:ace_interfaces",
       "//third_party/icu/icu4c:static_icui18n",
@@ -83,7 +82,7 @@ template("ace_uicontent_android_source_set") {
 foreach(item, ace_platforms) {
   platform = item.name
   if (platform == "ohos_keels") {
-    ace_uicontent_android_source_set("ace_uicontent_" + item.name) {
+    ace_uicontent_source_set("ace_uicontent_" + item.name) {
       platform = item.name
       defines = []
 

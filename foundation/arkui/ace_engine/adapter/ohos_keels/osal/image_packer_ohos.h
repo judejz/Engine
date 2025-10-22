@@ -13,24 +13,19 @@
  * limitations under the License.
  */
 
-#ifndef FOUNDATION_ACE_ADAPTER_OHOS_OSAL_DRAWING_COLOR_FILTER_ANDROID_H
-#define FOUNDATION_ACE_ADAPTER_OHOS_OSAL_DRAWING_COLOR_FILTER_ANDROID_H
+#ifndef FOUNDATION_ACE_ADAPTER_OHOS_OSAL_IMAGE_PACKER_OHOS_KEELS_H
+#define FOUNDATION_ACE_ADAPTER_OHOS_OSAL_IMAGE_PACKER_OHOS_KEELS_H
 
-#include "base/image/drawing_color_filter.h"
+#include "base/image/image_packer.h"
 
 namespace Keels::Ace {
-class DrawingColorFilterAndroid : public DrawingColorFilter {
+class ImagePackerOhos : public ImagePacker {
+    DECLARE_ACE_TYPE(ImagePackerOhos, ImagePacker)
 public:
-    explicit DrawingColorFilterAndroid(std::shared_ptr<Rosen::Drawing::ColorFilter> colorFilter)
-        : colorFilter_(std::move(colorFilter))
-    {}
-    ~DrawingColorFilterAndroid() override = default;
-    void* GetDrawingColorFilterSptrAddr() override;
-
-private:
-    std::shared_ptr<Rosen::Drawing::ColorFilter> colorFilter_;
+    uint32_t StartPacking(uint8_t* data, uint32_t maxSize, const PackOption& option) override;
+    uint32_t AddImage(PixelMap& pixelMap) override;
+    uint32_t FinalizePacking(int64_t& packedSize) override;
 };
-
 } // namespace Keels::Ace
 
-#endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_DRAWING_COLOR_FILTER_ANDROID_H
+#endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_IMAGE_PACKER_OHOS_KEELS_H

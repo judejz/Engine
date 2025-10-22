@@ -13,24 +13,26 @@
  * limitations under the License.
  */
 
-#ifndef FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_DRAWING_LATTICE_ANDROID_H
-#define FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_DRAWING_LATTICE_ANDROID_H
-
-#include "draw/core_canvas.h"
-
-#include "base/image/drawing_lattice.h"
+#include "drawing_color_filter_ohos.h"
 
 namespace Keels::Ace {
-class DrawingLatticePreview : public DrawingLattice {
-public:
-    explicit DrawingLatticePreview(std::shared_ptr<Rosen::Drawing::Lattice> lattice) : lattice_(std::move(lattice)) {}
-    ~DrawingLatticePreview() override = default;
-    void* GetDrawingLatticeSptrAddr() override;
+RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(void* sptrAddr)
+{
+    return nullptr;
+}
 
-private:
-    std::shared_ptr<Rosen::Drawing::Lattice> lattice_;
-};
+RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(const std::vector<float>& matrix)
+{
+    return nullptr;
+}
 
+RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilterFromNative(void* sptrAddr)
+{
+    return nullptr;
+}
+
+void* DrawingColorFilterOhos::GetDrawingColorFilterSptrAddr()
+{
+    return nullptr;
+}
 } // namespace Keels::Ace
-
-#endif // FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_DRAWING_LATTICE_ANDROID_H

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_IMAGE_SOURCE_ANDROID_H
-#define FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_IMAGE_SOURCE_ANDROID_H
+#ifndef FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_IMAGE_SOURCE_OHOS_KEELS_H
+#define FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_IMAGE_SOURCE_OHOS_KEELS_H
 
 #include <memory>
 
@@ -23,10 +23,10 @@
 #include "base/image/image_source.h"
 
 namespace Keels::Ace {
-class ImageSourceAndroid : public ImageSource {
-    DECLARE_ACE_TYPE(ImageSourceAndroid, ImageSource)
+class ImageSourceOhos : public ImageSource {
+    DECLARE_ACE_TYPE(ImageSourceOhos, ImageSource)
 public:
-    explicit ImageSourceAndroid(std::unique_ptr<Media::ImageSource>&& source) : imageSource_(std::move(source)) {}
+    explicit ImageSourceOhos(std::unique_ptr<Media::ImageSource>&& source) : imageSource_(std::move(source)) {}
 
     std::string GetProperty(const std::string& key) override;
     RefPtr<PixelMap> CreatePixelMap(
@@ -42,4 +42,4 @@ private:
     std::unique_ptr<Media::ImageSource> imageSource_;
 };
 } // namespace Keels::Ace
-#endif // FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_IMAGE_SOURCE_ANDROID_H
+#endif // FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_IMAGE_SOURCE_OHOS_KEELS_H
