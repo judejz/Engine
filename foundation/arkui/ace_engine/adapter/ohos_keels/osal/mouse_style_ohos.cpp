@@ -13,26 +13,26 @@
  * limitations under the License.
  */
 
-#include "adapter/ohos_keels/osal/mouse_style_android.h"
+#include "adapter/ohos_keels/osal/mouse_style_ohos.h"
 
 namespace Keels::Ace {
 
 RefPtr<MouseStyle> MouseStyle::CreateMouseStyle()
 {
-    return AceType::MakeRefPtr<MouseStyleAndroid>();
+    return AceType::MakeRefPtr<MouseStyleOhos>();
 }
 
-bool MouseStyleAndroid::SetPointerStyle(int32_t windowId, MouseFormat pointerStyle) const
+bool MouseStyleOhos::SetPointerStyle(int32_t windowId, MouseFormat pointerStyle) const
 {
     return false;
 }
 
-int32_t MouseStyleAndroid::GetPointerStyle(int32_t windowId, int32_t& pointerStyle) const
+int32_t MouseStyleOhos::GetPointerStyle(int32_t windowId, int32_t& pointerStyle) const
 {
     return -1;
 }
 
-bool MouseStyleAndroid::ChangePointerStyle(int32_t windowId, MouseFormat mouseFormat) const
+bool MouseStyleOhos::ChangePointerStyle(int32_t windowId, MouseFormat mouseFormat) const
 {
     return false;
 }

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef FOUNDATION_ACE_ACE_ENGINE_ADAPTER_ANDROID_ENTRANCE_CJ_UTILS_H
-#define FOUNDATION_ACE_ACE_ENGINE_ADAPTER_ANDROID_ENTRANCE_CJ_UTILS_H
+#ifndef FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_KEELS_ENTRANCE_CJ_UTILS_H
+#define FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_KEELS_ENTRANCE_CJ_UTILS_H
 
 #include "ability_context.h"
 
@@ -22,4 +22,4 @@ namespace Keels::Ace::Platform::CJUtils {
 void* LoadCjFrontend(bool isNewPipeline, bool isStageModel);
 bool IsCJFrontendContext(Keels::AbilityRuntime::Platform::Context* context);
 } // namespace Keels::Ace::Platform::CJUtils
-#endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_ANDROID_ENTRANCE_CJ_UTILS_H
+#endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_KEELS_ENTRANCE_CJ_UTILS_H

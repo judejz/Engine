@@ -28,7 +28,7 @@
 #include "adapter/ohos_keels/entrance/pack_asset_provider.h"
 #include "adapter/ohos_keels/osal/accessibility_manager_impl.h"
 #include "adapter/ohos_keels/osal/file_asset_provider.h"
-#include "adapter/ohos_keels/osal/page_url_checker_android.h"
+#include "adapter/ohos_keels/osal/page_url_checker_ohos.h"
 #include "adapter/ohos_keels/stage/uicontent/ace_container_sg.h"
 #include "adapter/ohos_keels/stage/uicontent/ace_view_sg.h"
 #include "adapter/ohos_keels/stage/uicontent/platform_event_callback.h"
@@ -358,7 +358,7 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
     // container->SetModuleName(moduleName);
     // container->SetIsModule(info->compileMode == AppExecFwk::CompileMode::ES_MODULE);
     if (!isCJFrontend) {
-        container->SetPageUrlChecker(AceType::MakeRefPtr<PageUrlCheckerAndroid>());
+        container->SetPageUrlChecker(AceType::MakeRefPtr<PageUrlCheckerOhos>());
     }
 
     std::vector<std::string> resourcePaths;

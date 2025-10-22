@@ -13,25 +13,10 @@
  * limitations under the License.
  */
 
-#include "drawing_color_filter_android.h"
+#include "drawing_lattice_ohos.h"
 
 namespace Keels::Ace {
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(void* sptrAddr)
-{
-    return nullptr;
-}
-
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilter(const std::vector<float>& matrix)
-{
-    return nullptr;
-}
-
-RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilterFromNative(void* sptrAddr)
-{
-    return nullptr;
-}
-
-void* DrawingColorFilterAndroid::GetDrawingColorFilterSptrAddr()
+RefPtr<DrawingLattice> DrawingLattice::CreateDrawingLattice(void* sptrAddr)
 {
     return nullptr;
 }

@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "image_packer_android.h"
+#include "image_packer_ohos.h"
 
 namespace Keels::Ace {
 RefPtr<ImagePacker> ImagePacker::Create()
@@ -21,17 +21,17 @@ RefPtr<ImagePacker> ImagePacker::Create()
     return nullptr;
 }
 
-uint32_t ImagePackerAndroid::AddImage(PixelMap& pixelMap)
+uint32_t ImagePackerOhos::AddImage(PixelMap& pixelMap)
 {
     return 0;
 }
 
-uint32_t ImagePackerAndroid::StartPacking(uint8_t* data, uint32_t maxSize, const PackOption& option)
+uint32_t ImagePackerOhos::StartPacking(uint8_t* data, uint32_t maxSize, const PackOption& option)
 {
     return 0;
 }
 
-uint32_t ImagePackerAndroid::FinalizePacking(int64_t& packedSize)
+uint32_t ImagePackerOhos::FinalizePacking(int64_t& packedSize)
 {
     return 0;
 }

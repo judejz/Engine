@@ -17,17 +17,17 @@
 
 namespace Keels {
 namespace Rosen {
-class RSAccessibilityAndroid : public RSAccessibility {
+class RSAccessibilityOhos : public RSAccessibility {
 public:
     void ListenHighContrastChange(OnHighContrastChange callback) override;
 };
 
 RSAccessibility& RSAccessibility::GetInstance()
 {
-    static RSAccessibilityAndroid instance;
+    static RSAccessibilityOhos instance;
     return instance;
 }
 
-void RSAccessibilityAndroid::ListenHighContrastChange(OnHighContrastChange callback) {}
+void RSAccessibilityOhos::ListenHighContrastChange(OnHighContrastChange callback) {}
 } // namespace Rosen
 } // namespace Keels

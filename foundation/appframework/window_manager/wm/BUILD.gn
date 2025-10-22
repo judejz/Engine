@@ -72,7 +72,7 @@ template("window_manager") {
     } else if (current_os == "ohos_keels") {
       defines += [ "OHOS_KEELS_PLATFORM" ]
       include_dirs += [ "//foundation/arkui/ace_engine/adapter/ohos_keels/entrance" ]
-      deps += [ "//foundation/arkui/ace_engine/adapter/ohos_keels/entrance:ace_common_jni_ohos_keels" ]
+      deps += [ "//foundation/arkui/ace_engine/adapter/ohos_keels/entrance:ace_common_ohos_keels" ]
     }
 
     deps += [

@@ -23,7 +23,7 @@
 #include <string>
 
 #include "platform/common/rs_log.h"
-#include "rs_surface_frame_android.h"
+#include "rs_surface_frame_ohos.h"
 #include "render_context/render_context.h"
 
 namespace Keels {
@@ -68,7 +68,7 @@ std::unique_ptr<RSSurfaceFrame> RSSurfaceOhos::RequestFrame(
         eglSurface_ = renderContext_->CreateEGLSurface(static_cast<EGLNativeWindowType>(nativeWindow_));
     }
 
-    auto frame = std::make_unique<RSSurfaceFrameAndroid>(width, height);
+    auto frame = std::make_unique<RSSurfaceFrameOhos>(width, height);
     renderContext_->MakeCurrent(eglSurface_);
     frame->SetRenderContext(renderContext_);
     return frame;

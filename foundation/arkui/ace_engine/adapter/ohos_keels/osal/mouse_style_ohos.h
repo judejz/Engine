@@ -13,19 +13,19 @@
  * limitations under the License.
  */
 
-#ifndef FOUNDATION_ACE_ADAPTER_OHOS_OSAL_MOUSE_STYLE_ANDROID_H
-#define FOUNDATION_ACE_ADAPTER_OHOS_OSAL_MOUSE_STYLE_ANDROID_H
+#ifndef FOUNDATION_ACE_ADAPTER_OHOS_OSAL_MOUSE_STYLE_OHOS_KEELS_H
+#define FOUNDATION_ACE_ADAPTER_OHOS_OSAL_MOUSE_STYLE_OHOS_KEELS_H
 
 #include "base/mousestyle/mouse_style.h"
 
 namespace Keels::Ace {
 
-class MouseStyleAndroid : public MouseStyle {
-    DECLARE_ACE_TYPE(MouseStyleAndroid, MouseStyle)
+class MouseStyleOhos : public MouseStyle {
+    DECLARE_ACE_TYPE(MouseStyleOhos, MouseStyle)
 
 public:
-    MouseStyleAndroid() = default;
-    ~MouseStyleAndroid() = default;
+    MouseStyleOhos() = default;
+    ~MouseStyleOhos() = default;
     bool SetPointerStyle(int32_t windowId, MouseFormat pointerStyle) const override;
     int32_t GetPointerStyle(int32_t windowId, int32_t& pointerStyle) const override;
     bool ChangePointerStyle(int32_t windowId, MouseFormat mouseFormat) const override;
@@ -33,4 +33,4 @@ public:
 
 } // namespace Keels::Ace
 
-#endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_MOUSE_STYLE_ANDROID_H
+#endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_MOUSE_STYLE_OHOS_KEELS_H

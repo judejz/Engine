@@ -12,17 +12,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_PIXEL_MAP_ANDROID_H
-#define FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_PIXEL_MAP_ANDROID_H
+#ifndef FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_PIXEL_MAP_OHOS_KEELS_H
+#define FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_PIXEL_MAP_OHOS_KEELS_H
 #include "pixel_map.h"
 #include "pixel_map_manager.h"
 #include "base/image/pixel_map.h"
 namespace Keels::Ace {
-class PixelMapAndroid : public PixelMap {
-    DECLARE_ACE_TYPE(PixelMapAndroid, PixelMap)
+class PixelMapOhos : public PixelMap {
+    DECLARE_ACE_TYPE(PixelMapOhos, PixelMap)
 public:
-    explicit PixelMapAndroid(std::shared_ptr<Media::PixelMap> pixmap) : pixmap_(pixmap) {}
-    ~PixelMapAndroid() = default;
+    explicit PixelMapOhos(std::shared_ptr<Media::PixelMap> pixmap) : pixmap_(pixmap) {}
+    ~PixelMapOhos() = default;
     static PixelFormat PixelFormatConverter(Media::PixelFormat pixelFormat);
     static AlphaType AlphaTypeConverter(Media::AlphaType alphaType);
     int32_t GetWidth() const override;
@@ -50,4 +50,4 @@ private:
     std::shared_ptr<Media::PixelMap> pixmap_;
 };
 } // namespace Keels::Ace
-#endif // FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_PIXEL_MAP_ANDROID_H
+#endif // FOUNDATION_ACE_ADAPTER_OHOS_KEELS_OSAL_PIXEL_MAP_OHOS_KEELS_H
