@@ -17,6 +17,8 @@
 #define PIPELINE_START_H
 
 #include <ace/xcomponent/native_interface_xcomponent.h>
+#include <list>
+#include <functional>
 
 #ifdef __cplusplus
 extern "C" {
@@ -53,5 +55,38 @@ void KeelsSetDisplayDensity(double displayDensity);
 #ifdef __cplusplus
 }
 #endif
+
+
+
+class XComponentContainer {
+public:
+    XComponentContainer(OH_NativeXComponent* n, void* w=nullptr) : nativeXComponent_(n), window_(w), width_(0), height_(0), created_(false), createNodes_(nullptr) {}
+
+    OH_NativeXComponent* GetNativeXComponent() { return nativeXComponent_; }
+    void* GetWindow() { return window_; }
+    uint64_t GetWidth() { return width_; }
+    uint64_t GetHeight() { return height_; }
+    bool GetCreated() { return created_; }
+    const std::function<void()>& GetCreateNodes() { return createNodes_; }
+
+private:
+    OH_NativeXComponent* nativeXComponent_;
+    void* window_;
+    uint64_t width_;
+    uint64_t height_;
+    bool created_;
+    std::function<void()> createNodes_;
+    static std::list<XComponentContainer> xComponentList_;
+
+public:
+    static std::list<XComponentContainer>& XComponentList() { return xComponentList_;}
+    static OH_NativeXComponent* GetLatestNativeXComponent();
+    static void OnInit(OH_NativeXComponent* x) ;
+    static bool OnPrePipelineStarted(OH_NativeXComponent* x, void* w, uint64_t width, uint64_t height, const std::function<void()> &fun);
+    static void OnSurfaceDestroyed(OH_NativeXComponent* x, void* w);
+
+
+};
+
 
 #endif // PIPELINE_START_H
