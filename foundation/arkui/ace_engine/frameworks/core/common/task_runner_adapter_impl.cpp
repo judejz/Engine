@@ -20,10 +20,13 @@ void TaskRunnerAdapterImpl::Initialize(bool useCurrentEventRunner, const std::st
 {
     if (useCurrentEventRunner) {
         eventRunner_ = Keels::AppExecFwk::EventRunner::Current();
+        OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "useCurrentEventRunner TaskRunnerAdapterImpl::Initialize eventRunner_ = %{public}p", eventRunner_.get());
     } else if (name == "") {
         eventRunner_ = Keels::AppExecFwk::EventRunner::GetMainEventRunner();
+        OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "name = TaskRunnerAdapterImpl::Initialize eventRunner_ = %{public}p", eventRunner_.get());
     } else {
         eventRunner_ = Keels::AppExecFwk::EventRunner::Create(name);
+        OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "TaskRunnerAdapterImpl::Initialize eventRunner_ = %{public}p, name = %{public}s", eventRunner_.get(), name.c_str());
     }
     eventHandler_ = std::make_shared<Keels::AppExecFwk::EventHandler>(eventRunner_);
 }
@@ -46,6 +49,7 @@ void TaskRunnerAdapterImpl::PostDelayedTask(
 
 bool TaskRunnerAdapterImpl::RunsTasksOnCurrentThread()
 {
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "keels", "eventRunner_ : %{public}p", eventRunner_.get());
     return eventRunner_->IsCurrentRunnerThread();
 }
 

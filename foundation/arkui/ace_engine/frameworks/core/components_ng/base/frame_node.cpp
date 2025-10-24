@@ -483,7 +483,7 @@ void OhosCreateFrameNodeTree() {
 
     auto text = FrameNode::CreateFrameNode("Text", 2, tp, false);
     auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
-    textLayout->UpdateContent("Hello world 1455");
+    textLayout->UpdateContent("Hello world 1650");
     TextModelNG::SetFontSize(text.GetRawPtr(), Dimension(100.0));
     auto textPattern = text->GetPattern<TextPattern>();
     textPattern->SetTextController(AceType::MakeRefPtr<TextController>());

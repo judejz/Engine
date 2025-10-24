@@ -2,12 +2,15 @@
 #ifdef OHOS_KEELS_PLATFORM
 #include "pipeline_start.h"
 #include <napi/native_api.h>
+#include <uv.h>
 #include <hilog/log.h>
 #include <thread>
 #include <ace/xcomponent/native_interface_xcomponent.h>
 #include "foundation/arkui/ace_engine/frameworks/base/utils/system_properties.h"
 #include "base/thread/background_task_executor.h"
 #include "app_main.h"
+
+std::thread::id g_mainThreadId;
 
 namespace Keels {
 namespace Rosen {
@@ -166,11 +169,12 @@ static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
     KeelsGlue keels(env, glue);
     Keels::Ace::SystemProperties::SetResolution(keels.GetDisplayDensity());
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "displayDensity=%{public}f", Keels::Ace::SystemProperties::GetResolution());
-    
+
     return 0;
 }
 
 static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
+    g_mainThreadId = std::this_thread::get_id();
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld, threadId=%{public}ld",
@@ -190,6 +194,7 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
 }
 
 static void ohosOnSurfaceCreatedx(OH_NativeXComponent *component, void *window) {
+    g_mainThreadId = std::this_thread::get_id();
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreatedx, width=%{public}ld, height=%{public}ld, windows=%{public}ld, threadId=%{public}ld",

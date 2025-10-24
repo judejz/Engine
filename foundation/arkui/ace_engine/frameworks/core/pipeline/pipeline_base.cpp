@@ -235,7 +235,7 @@ void PipelineBase::SetRootSize(double density, float width, float height)
         context->SetRootRect(width, height);
     };
 
-#ifdef OHOS_KEELS_PLATFORM
+#ifdef OHOS_KEELS_PLATFORM1
     task();
 #else
     if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
