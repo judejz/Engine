@@ -318,7 +318,7 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
                 }
             },
             [](const std::string& address) { LOGI("start ability with url = %{private}s", address.c_str()); }),
-        false); // TODO: pass useCurrentEventRunner: true
+        true);
 
     CHECK_NULL_VOID(container);
     AceEngine::Get().AddContainer(instanceId_, container);

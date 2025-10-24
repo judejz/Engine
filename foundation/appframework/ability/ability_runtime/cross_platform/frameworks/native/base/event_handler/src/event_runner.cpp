@@ -446,10 +446,8 @@ std::shared_ptr<EventRunner> EventRunner::Current()
         if (innerRunner->Init()) {
             return sp;
         }
-
         HILOG_ERROR("Current: Failed to start platform event runner.");
     }
-
     HILOG_ERROR("return nullptr");
     return nullptr;
 }
