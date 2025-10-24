@@ -24,9 +24,6 @@
 #include "hilog.h"
 #include "thread_local_data.h"
 
-void OhosLogPrintE(const char *tag, const std::string& msg);
-void OhosLogPrintD(const char *tag, const std::string& msg);
-
 using namespace Keels::HiviewDFX;
 namespace Keels {
 namespace AppExecFwk {
