@@ -9,6 +9,8 @@
 #include "base/thread/background_task_executor.h"
 #include "app_main.h"
 
+std::thread::id g_mainThreadId;
+
 namespace Keels {
 namespace Rosen {
 void CreateOhosWindow(void* window, uint64_t width, uint64_t height);
@@ -81,7 +83,6 @@ private:
     double displayDensity_;
     static constexpr double defaultValue_ = 3.25;
 };
-
 
 void XComponentContainer::OnInit(OH_NativeXComponent* x) {
     xComponentList_.push_back(XComponentContainer(x));
@@ -166,11 +167,11 @@ static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
     KeelsGlue keels(env, glue);
     Keels::Ace::SystemProperties::SetResolution(keels.GetDisplayDensity());
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "displayDensity=%{public}f", Keels::Ace::SystemProperties::GetResolution());
-    
     return 0;
 }
 
 static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
+    g_mainThreadId = std::this_thread::get_id();
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld, threadId=%{public}ld",
@@ -190,6 +191,7 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
 }
 
 static void ohosOnSurfaceCreatedx(OH_NativeXComponent *component, void *window) {
+    g_mainThreadId = std::this_thread::get_id();
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreatedx, width=%{public}ld, height=%{public}ld, windows=%{public}ld, threadId=%{public}ld",
