@@ -31,16 +31,6 @@ void OhosResetNodeId();
 } // Ace
 } // Keels
 
-void OhosLogPrintE(const char *tag, const std::string& msg) {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, tag, msg.c_str());
-}
-void OhosLogPrintW(const char *tag, const std::string& msg) {
-    OH_LOG_Print(LOG_APP, LOG_WARN, LOG_DOMAIN, tag, msg.c_str());
-}
-void OhosLogPrintD(const char *tag, const std::string& msg) {
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, tag, msg.c_str());
-}
-
 class KeelsGlue {
 public:
     KeelsGlue(napi_env env, napi_value glue): 
