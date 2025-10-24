@@ -22,6 +22,8 @@
 #include "event_queue.h"
 #include "logger.h"
 
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
 namespace Keels {
 namespace AppExecFwk {
 class EventInnerRunner;

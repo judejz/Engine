@@ -77,6 +77,8 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/text/text_model_ng.h"
 
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
 namespace Keels::Ace {
     void OhosSetLocal();
 }
@@ -483,7 +485,7 @@ void OhosCreateFrameNodeTree() {
 
     auto text = FrameNode::CreateFrameNode("Text", 2, tp, false);
     auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
-    textLayout->UpdateContent("Hello world 1455");
+    textLayout->UpdateContent("Hello world");
     TextModelNG::SetFontSize(text.GetRawPtr(), Dimension(100.0));
     auto textPattern = text->GetPattern<TextPattern>();
     textPattern->SetTextController(AceType::MakeRefPtr<TextController>());

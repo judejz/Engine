@@ -112,6 +112,7 @@ AceContainerSG::AceContainerSG(int32_t instanceId, FrontendType type,
     useStageModel_ = true;
     if (!isSubContainer_) {
         auto taskExecutorImpl = Referenced::MakeRefPtr<TaskExecutorImpl>();
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "AceContainerSG::AceContainerSG");
         taskExecutorImpl->InitPlatformThread(useCurrentEventRunner_, useStageModel_);
         taskExecutorImpl->InitJsThread();
         taskExecutor_ = taskExecutorImpl;
@@ -253,8 +254,10 @@ void AceContainerSG::InitializeCallback()
         auto bombId = GetMilliseconds();
         AceEngine::Get().BuriedBomb(instanceId, bombId);
         AceEngine::Get().DefusingBomb(instanceId);
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "touchEventCallback PostTask , %{public}p", context->GetTaskExecutor().GetRawPtr());
         context->GetTaskExecutor()->PostTask(
            [weak, event]() {
+                OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "touchEventCallback exectue task");
                 auto context = weak.Upgrade();
                 CHECK_NULL_VOID(context);
                 context->OnTouchEvent(event);
