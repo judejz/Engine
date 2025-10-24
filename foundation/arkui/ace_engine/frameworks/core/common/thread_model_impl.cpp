@@ -39,7 +39,7 @@ std::unique_ptr<ThreadModelImpl> ThreadModelImpl::CreateThreadModel(
     RefPtr<TaskRunnerAdapter> gpuRunner;
     RefPtr<TaskRunnerAdapter> uiRunner;
 
-#ifdef OHOS_KEELS_PLATFORM
+#ifdef OHOS_KEELS_PLATFORM1
     // TODO: unify the implementation
     RefPtr<TaskRunnerAdapter> platformRunner = TaskRunnerAdapterFactory::Create(useCurrentEventRunner, "StandaloneTaskRunner");
 #else

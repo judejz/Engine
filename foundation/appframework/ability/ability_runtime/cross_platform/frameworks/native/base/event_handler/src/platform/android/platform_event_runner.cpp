@@ -260,6 +260,7 @@ public:
 
     bool StartTimer(const TimerCallback& callback)
     {
+        HILOG_ERROR("StartTimer");
         if (!callback) {
             HILOG_ERROR("StartTimer: Invalid callback");
             return false;
@@ -295,6 +296,7 @@ public:
 
     void SetTimer(int64_t nanoseconds)
     {
+        HILOG_ERROR("SetTimer");
         if (timerFd_ < 0) {
             HILOG_ERROR("SetTimer. Timer is not start yet");
             return;
@@ -325,6 +327,7 @@ public:
 
     bool WaitFor(std::unique_lock<std::mutex>& lock, int64_t nanoseconds) final
     {
+        HILOG_ERROR("WaitFor");
         if ((!looper_) || (!ALooperFun::GetInstance().IsEqualCurrentLooper(looper_))) {
             HILOG_ERROR("WaitFor: No android looper or looper mismatch with current thread");
             return false;
@@ -367,6 +370,7 @@ public:
 
     bool AddFileDescriptor(int32_t fileDescriptor, uint32_t events) final
     {
+        HILOG_ERROR("AddFileDescriptor fileDescriptor %{public}d, events %{public}d", fileDescriptor, events);
         if (!looper_) {
             HILOG_ERROR("AddFileDescriptor: No android looper");
             return false;
@@ -405,6 +409,7 @@ public:
 
     void SetFileDescriptorEventCallback(const FileDescriptorEventCallback& callback) final
     {
+        HILOG_ERROR("SetFileDescriptorEventCallback");
         callback_ = callback;
     }
 
@@ -433,9 +438,11 @@ private:
 
     void OnFileDescriptorEvent(int32_t fileDescriptor, uint32_t aLooperEvents)
     {
+        HILOG_ERROR("OnFileDescriptorEvent fileDescriptor %{public}d, aLooperEvents %{public}d", fileDescriptor, aLooperEvents);
         if (fileDescriptor == timerFd_) {
             ResetTimerFileDescriptor();
             if (timerCallback_) {
+                HILOG_ERROR("OnFileDescriptorEvent timerCallback_");
                 timerCallback_();
             }
             return;
@@ -492,6 +499,7 @@ PlatformEventRunner::~PlatformEventRunner()
 
 void PlatformEventRunner::Run()
 {
+    HILOG_ERROR("PlatformEventRunner::Run");
     InnerEvent::TimePoint wakeUpTime = InnerEvent::TimePoint::max();
     for (auto event = queue_->GetExpiredEvent(wakeUpTime); event; event = queue_->GetExpiredEvent(wakeUpTime)) {
         std::shared_ptr<EventHandler> handler = event->GetOwner();
@@ -507,6 +515,7 @@ void PlatformEventRunner::Stop() {}
 
 bool PlatformEventRunner::Init()
 {
+    HILOG_ERROR("PlatformEventRunner::Init");
     threadId_ = std::this_thread::get_id();
     return ioWaiter_->StartTimer(std::bind(&PlatformEventRunner::Run, this));
 }

@@ -35,6 +35,8 @@
 #include "core/event/touch_event.h"
 #include "pointer_event.h"
 
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
 using namespace Keels::Ace::Platform;
 
 namespace Keels::Rosen {
@@ -781,12 +783,14 @@ bool Window::CreateVSyncReceiver(std::shared_ptr<AppExecFwk::EventHandler> handl
         return true;
     }
     auto& rsClient = Rosen::RSInterfaces::GetInstance();
-    receiver_ = rsClient.CreateVSyncReceiver("Window_Andorid", handler);
+    receiver_ = rsClient.CreateVSyncReceiver("Window_Ohos", handler);
     VsyncError ret = receiver_->Init();
     if (ret) {
-        LOGE("Window_Andorid: vsync receiver init failed: %{public}d", ret);
+        LOGE("Window_Ohos: vsync receiver init failed: %{public}d", ret);
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "Window_Ohos: vsync receiver init failed: %{public}d", ret);
         return false;
     }
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "Window_Ohos: vsync receiver init successful : %{public}d", ret);
     return true;
 }
 

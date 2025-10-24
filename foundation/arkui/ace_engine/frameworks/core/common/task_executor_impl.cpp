@@ -230,6 +230,7 @@ bool TaskExecutorImpl::WillRunOnCurrentThread(TaskType type) const
                                                               : platformRunner_->RunsTasksOnCurrentThread())
                                    : false;
         case TaskType::UI:
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "WillRunOnCurrentThread uiRunner_ %{public}p, taskWrapper_ %{public}p", uiRunner_.GetRawPtr(), taskWrapper_.get());
             return uiRunner_ ? (taskWrapper_ != nullptr ? taskWrapper_->WillRunOnCurrentThread()
                                                         : uiRunner_->RunsTasksOnCurrentThread())
                              : false;

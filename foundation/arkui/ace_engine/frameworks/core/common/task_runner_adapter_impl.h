@@ -21,6 +21,8 @@
 
 #include "core/common/task_runner_adapter.h"
 
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
 namespace Keels::Ace {
 class TaskRunnerAdapterImpl final : public TaskRunnerAdapter {
     DECLARE_ACE_TYPE(TaskRunnerAdapterImpl, TaskRunnerAdapter);
