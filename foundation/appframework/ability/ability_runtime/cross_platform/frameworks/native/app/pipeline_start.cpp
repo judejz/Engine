@@ -17,6 +17,7 @@ void DestroyOhosWindow();
 void RestRsRenderThreadWaitingFlag();
 void WaitForRSRenderThreadInit();
 void StopRSRenderThread();
+bool ProcessOhosPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent);
 } // namespace Rosen
 namespace Ace {
 namespace NG {
@@ -26,8 +27,18 @@ void OhosInitializeRenderPipeline();
 void OhosRequestFrame();
 void OhosMountTNRoot(void* tnRootFrameNode);
 void OhosResetNodeId();
+} // NG
+} // Ace
+} // Keels
+
+void OhosLogPrintE(const char *tag, const std::string& msg) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, tag, msg.c_str());
 }
+void OhosLogPrintW(const char *tag, const std::string& msg) {
+    OH_LOG_Print(LOG_APP, LOG_WARN, LOG_DOMAIN, tag, msg.c_str());
 }
+void OhosLogPrintD(const char *tag, const std::string& msg) {
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, tag, msg.c_str());
 }
 
 class KeelsGlue {
@@ -217,9 +228,26 @@ static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window)
     XComponentContainer::OnSurfaceDestroyed(component, window);
 }
 
+// TODO: ohos specific code should not be in COMMON code
+// Create a ohos WindowView Class to hold the ohos code
+// Wrapper WindowView object pointer into XComponent by napi_wrap and napi_define_properties
+// In event callback WindowView object can be retrieved
 static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window) {
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosDispatchTouchEvent");
+
+    OH_NativeXComponent_TouchEvent touchEvent{};
+    int32_t ret = OH_NativeXComponent_GetTouchEvent(component, window, &touchEvent);
+    if (ret != 0) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]",
+            "OH_NativeXComponent_GetTouchEvent failed ret=%{public}d", ret);
+        return;
+    }
+
+    if (!Keels::Rosen::ProcessOhosPointerEvent(component, touchEvent)) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "ProcessPointerEvent failed");
+    }
 }
+
 OH_NativeXComponent_Callback ohos_cb;
 OH_NativeXComponent_Callback ohosx_cb;
 extern "C" {

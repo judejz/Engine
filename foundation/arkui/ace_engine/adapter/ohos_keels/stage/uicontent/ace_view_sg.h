@@ -38,7 +38,8 @@ public:
     explicit AceViewSG(int32_t id) : instanceId_(id)
     {
 #ifdef ENABLE_ROSEN_BACKEND
-        threadModel_ = ThreadModelImpl::CreateThreadModel(true, false, false);
+        // TODO: pass useCurrentEventRunner: true
+        threadModel_ = ThreadModelImpl::CreateThreadModel(false, false, false);
 #endif
     }
     ~AceViewSG() override = default;
