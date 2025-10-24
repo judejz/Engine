@@ -259,6 +259,7 @@
       KeelsIsPipelineReady;
       KeelsSetDisplayDensity;
       Keels::Ace::Platform::KeelsPipelineInitialize::*;
+      KeelsSetUVLoop;
     };
   local:
     *;
