@@ -258,6 +258,7 @@
       KeelsMountTNRoot;
       KeelsIsPipelineReady;
       KeelsSetDisplayDensity;
+      KeelsSetUVLoop;
     };
   local:
     *;

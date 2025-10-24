@@ -437,6 +437,7 @@ std::shared_ptr<EventRunner> EventRunner::Current()
     }
 
     if (PlatformEventRunner::CheckCurrent()) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "Current: Create platform event runner on this thread.");
         HILOG_INFO("Current: Create platform event runner on this thread.");
 
         std::shared_ptr<EventRunner> sp(new EventRunner(true));
@@ -446,10 +447,10 @@ std::shared_ptr<EventRunner> EventRunner::Current()
         if (innerRunner->Init()) {
             return sp;
         }
-
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "Current: Failed to start platform event runner.");
         HILOG_ERROR("Current: Failed to start platform event runner.");
     }
-
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "return nullptr");
     HILOG_ERROR("return nullptr");
     return nullptr;
 }

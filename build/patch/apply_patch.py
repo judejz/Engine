@@ -69,5 +69,5 @@ def apply_patch(repo_path, patch_file):
 if __name__ == "__main__":
     apply_patch(nghttp2_repo_path, nghttp2_patch_file)
     apply_patch(skia_repo_path, skia_patch_file)
-    apply_patch(flutter_repo_path, flutter_patch_file)
+    #apply_patch(flutter_repo_path, flutter_patch_file)
     apply_patch(curl_repo_path, curl_patch_file)

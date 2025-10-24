@@ -77,6 +77,8 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/text/text_model_ng.h"
 
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
 namespace Keels::Ace {
     void OhosSetLocal();
 }
@@ -483,7 +485,7 @@ void OhosCreateFrameNodeTree() {
 
     auto text = FrameNode::CreateFrameNode("Text", 2, tp, false);
     auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
-    textLayout->UpdateContent("Hello world 1455");
+    textLayout->UpdateContent("Hello world");
     TextModelNG::SetFontSize(text.GetRawPtr(), Dimension(100.0));
     auto textPattern = text->GetPattern<TextPattern>();
     textPattern->SetTextController(AceType::MakeRefPtr<TextController>());
@@ -495,6 +497,12 @@ void OhosCreateFrameNodeTree() {
     text->SetDraggable(draggable);
     auto gestureHub = text->GetOrCreateGestureEventHub();
     gestureHub->SetTextDraggable(true);
+    auto clickEventActuator = ClickEventActuator(AceType::WeakClaim(AceType::RawPtr(gestureHub)));
+    GestureEventFunc callback = [&](GestureEvent& info) { OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "clickEventActuator"); };
+    auto clickEvent = AceType::MakeRefPtr<ClickEvent>(std::move(callback));
+    clickEventActuator.SetUserCallback(std::move(callback));
+    clickEventActuator.AddClickEvent(clickEvent);
+    TextModelNG::SetOnClick(text.GetRawPtr(), std::move(callback));
 
     text->SetActive(true, true);
     ohosStage->AddChild(text);

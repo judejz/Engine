@@ -21,324 +21,74 @@
 #include <sys/timerfd.h>
 #include <unistd.h>
 #include <unordered_set>
+#include <uv.h>
 
 #include "event_handler.h"
 #include "event_queue.h"
 #include "event_runner.h"
 #include "hilog.h"
 #include "io_waiter.h"
+#include "epoll_io_waiter.h"
 
-#ifdef _cplusplus
-extern "C" {
-#endif
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
 
-struct ALooper;
-using ALooper = struct ALooper;
-
-/**Result from android looper ALooper pollOnce() and ALooper pollAll().*/
-enum {
-    ANDROID_LOOPER_POLL_WAKE = -1,
-    ANDROID_LOOPER_POLL_CALLBACK = -2,
-    ANDROID_LOOPER_POLL_TIMEOUT = -3,
-    ANDROID_LOOPER_POLL_ERROR = -4,
-};
-
-/** Flags for android looper file descriptor events that a looper can monitor. */
-enum {
-    ANDROID_LOOPER_EVENT_INPUT = 1 << 0,
-    ANDROID_LOOPER_EVENT_OUTPUT = 1 << 1,
-    ANDROID_LOOPER_EVENT_ERROR = 1 << 2,
-    ANDROID_LOOPER_EVENT_HANGUP = 1 << 3,
-    ANDROID_LOOPER_EVENT_INVALID = 1 << 4,
-};
-
-using ALooperCallbackFunc = int (*)(int, int, void*);
-using ALooperForThreadFun = ALooper* (*)();
-using ALooperAcquireFun = void (*)(ALooper*);
-using ALooperReleaseFun = void (*)(ALooper*);
-using ALooperPollAllFun = int (*)(int, int*, int*, void**);
-using ALooperWakeFun = void (*)(ALooper*);
-using ALooperAddFdFun = int (*)(ALooper*, int, int, int, ALooperCallbackFunc, void*);
-using ALooperRemoveFdFun = int (*)(ALooper*, int);
-
-#ifdef _cplusplus
-};
-#endif
+extern std::thread::id g_mainThreadId;
+extern uv_loop_s* g_loop;
 
 namespace Keels {
 namespace AppExecFwk {
-namespace {
-using AndroidLooper = std::unique_ptr<ALooper, ALooperReleaseFun>;
-using LibHandle = void*;
-
-// android lib info we used
-const std::string LOOPER_FOR_THREAD = "ALooper_forThread";
-const std::string LOOPER_ACQUIRE = "ALooper_acquire";
-const std::string LOOPER_RELEASE = "ALooper_release";
-const std::string LOOPER_POLLALL = "ALooper_pollAll";
-const std::string LOOPER_WAKE = "ALooper_wake";
-const std::string LOOPER_ADD_FD = "ALooper_addFd";
-const std::string LOOPER_REMOVE_FD = "ALooper_removeFd";
-
-class ALooperFun {
-public:
-    ALooperFun();
-    ~ALooperFun();
-
-    static ALooperFun& GetInstance()
-    {
-        static ALooperFun instance;
-        return instance;
-    }
-
-    void InitAndroidLib()
-    {
-        HILOG_INFO("InitAndroidLib");
-        std::lock_guard<std::mutex> lock(libLock_);
-        if (isLibInitialed_) {
-            HILOG_INFO("isLibInitialed_ is true");
-            return;
-        }
-
-        auto handle = dlopen("libandroid.so", RTLD_NOW);
-        if (handle == nullptr) {
-            HILOG_ERROR("handle is nullptr");
-            isLibInitialed_ = true;
-            return;
-        }
-
-        ALooperForThreadFun forThreadFun = (ALooperForThreadFun)dlsym(handle, LOOPER_FOR_THREAD.c_str());
-        ALooperAcquireFun acquireFun = (ALooperAcquireFun)dlsym(handle, LOOPER_ACQUIRE.c_str());
-        ALooperReleaseFun releaseFun = (ALooperReleaseFun)dlsym(handle, LOOPER_RELEASE.c_str());
-        ALooperPollAllFun pollAllFun = (ALooperPollAllFun)dlsym(handle, LOOPER_POLLALL.c_str());
-        ALooperWakeFun wakeFun = (ALooperWakeFun)dlsym(handle, LOOPER_WAKE.c_str());
-        ALooperAddFdFun addFdFun = (ALooperAddFdFun)dlsym(handle, LOOPER_ADD_FD.c_str());
-        ALooperRemoveFdFun removeFdFun = (ALooperRemoveFdFun)dlsym(handle, LOOPER_REMOVE_FD.c_str());
-        if (forThreadFun && acquireFun && releaseFun && pollAllFun && wakeFun && addFdFun && removeFdFun) {
-            HILOG_ERROR("fun bind success.");
-            funInfo_.aLooperForThreadFun = forThreadFun;
-            funInfo_.aLooperAcquireFun = acquireFun;
-            funInfo_.aLooperReleaseFun = releaseFun;
-            funInfo_.aLooperPollAllFun = pollAllFun;
-            funInfo_.aLooperWakeFun = wakeFun;
-            funInfo_.aLooperAddFdFun = addFdFun;
-            funInfo_.aLooperRemoveFdFun = removeFdFun;
-            funInfo_.handle = handle;
-        } else {
-            HILOG_ERROR("fun bind failed.");
-            dlclose(handle);
-            handle = nullptr;
-        }
-
-        isLibInitialed_ = true;
-        return;
-    }
-
-    AndroidLooper CurrentAndroidLooper()
-    {
-        InitAndroidLib();
-        if (funInfo_.handle == nullptr) {
-            return AndroidLooper(nullptr, nullptr);
-        }
-
-        auto looper = funInfo_.aLooperForThreadFun();
-        if (looper == nullptr) {
-            return AndroidLooper(nullptr, nullptr);
-        }
-
-        funInfo_.aLooperAcquireFun(looper);
-        return AndroidLooper(looper, funInfo_.aLooperReleaseFun);
-    }
-
-    bool CheckCurrent()
-    {
-        InitAndroidLib();
-        if (funInfo_.aLooperForThreadFun != nullptr) {
-            return funInfo_.aLooperForThreadFun() != nullptr;
-        }
-        return false;
-    }
-
-    bool IsEqualCurrentLooper(const AndroidLooper& looper)
-    {
-        auto fun = funInfo_.aLooperForThreadFun;
-        if ((!looper) || (fun == nullptr)) {
-            return false;
-        }
-        return looper.get() == fun();
-    }
-
-    int PollAll(int timeoutMillis)
-    {
-        auto fun = funInfo_.aLooperPollAllFun;
-        if (fun == nullptr) {
-            return ANDROID_LOOPER_POLL_ERROR;
-        }
-        return fun(timeoutMillis, nullptr, nullptr, nullptr);
-    }
-
-    void Wake(const AndroidLooper& looper)
-    {
-        auto fun = funInfo_.aLooperWakeFun;
-        if ((!looper) || (fun == nullptr)) {
-            return;
-        }
-        fun(looper.get());
-    }
-
-    int AddFd(const AndroidLooper& looper, int fd, int events, ALooperCallbackFunc callback, uintptr_t data)
-    {
-        auto fun = funInfo_.aLooperAddFdFun;
-        if ((!looper) || (fun == nullptr)) {
-            return -1;
-        }
-        return fun(looper.get(), fd, ANDROID_LOOPER_POLL_CALLBACK, events, callback, reinterpret_cast<void*>(data));
-    }
-
-    int RemoveFd(const AndroidLooper& looper, int fd)
-    {
-        auto fun = funInfo_.aLooperRemoveFdFun;
-        if ((!looper) || (fun == nullptr)) {
-            return -1;
-        }
-        return fun(looper.get(), fd);
-    }
-
-private:
-    struct ALooperFunInfo {
-        LibHandle handle = nullptr;
-        ALooperForThreadFun aLooperForThreadFun = nullptr;
-        ALooperAcquireFun aLooperAcquireFun = nullptr;
-        ALooperReleaseFun aLooperReleaseFun = nullptr;
-        ALooperPollAllFun aLooperPollAllFun = nullptr;
-        ALooperWakeFun aLooperWakeFun = nullptr;
-        ALooperAddFdFun aLooperAddFdFun = nullptr;
-        ALooperRemoveFdFun aLooperRemoveFdFun = nullptr;
-    };
-
-    void UnInitAndroidLib()
-    {
-        std::lock_guard<std::mutex> lock(libLock_);
-        if (!isLibInitialed_) {
-            return;
-        }
-        auto handle = funInfo_.handle;
-        if (handle != nullptr) {
-            funInfo_.handle = nullptr;
-            dlclose(handle);
-        }
-    }
-
-    ALooperFunInfo funInfo_;
-    std::mutex libLock_;
-    bool isLibInitialed_ { false };
-};
-
-ALooperFun::ALooperFun() {}
-
-ALooperFun::~ALooperFun()
-{
-    UnInitAndroidLib();
-}
-} // unnamed namespace
 class PlatformIoWaiter final : public IoWaiter {
 public:
     using TimerCallback = std::function<void()>;
-    PlatformIoWaiter() : looper_(ALooperFun::GetInstance().CurrentAndroidLooper()) {}
+    PlatformIoWaiter()
+    {
+        uv_async_t* asyncHandle = new uv_async_t;
+        uv_async_init(loop_, asyncHandle, HandleAsync);
+        uv_timer_init(loop_, &timer_);
+    }
+
     ~PlatformIoWaiter() final
     {
-        if (!looper_) {
-            return;
-        }
-
         StopTimer();
-
-        for (int32_t fileDescriptor : fileDescriptors_) {
-            ALooperFun::GetInstance().RemoveFd(looper_, fileDescriptor);
-        }
     }
 
     bool StartTimer(const TimerCallback& callback)
     {
-        if (!callback) {
-            HILOG_ERROR("StartTimer: Invalid callback");
-            return false;
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "StartTimer");
+        uv_timer_start(&timer_, OnTimer, 0, 0);
+        if (std::this_thread::get_id() == g_mainThreadId) {
+            uv_async_send(&loop_->wq_async);
         }
-        if (timerFd_ < 0) {
-            int32_t fd = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK);
-            if (fd < 0) {
-                HILOG_ERROR("StartTimer Failed to create timer");
-                return false;
-            }
-
-            if (!AddFileDescriptor(fd, FILE_DESCRIPTOR_INPUT_EVENT)) {
-                HILOG_ERROR("StartTimer Failed to listen timer");
-                close(fd);
-                return false;
-            }
-            timerFd_ = fd;
-        }
-
         timerCallback_ = callback;
         return true;
     }
 
     void StopTimer()
     {
-        if (timerFd_ >= 0) {
-            RemoveFileDescriptor(timerFd_);
-            close(timerFd_);
-            timerFd_ = -1;
-        }
-        timerCallback_ = nullptr;
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "StopTimer");
+        //timer_.data = nullptr;
+        uv_timer_stop(&timer_);
+        //uv_close((uv_handle_t*)&timer_, [](uv_handle_t* handle) {
+        //    delete handle;
+        //});
     }
 
     void SetTimer(int64_t nanoseconds)
     {
-        if (timerFd_ < 0) {
-            HILOG_ERROR("SetTimer. Timer is not start yet");
-            return;
-        }
-
-        int32_t flags = 0;
-        struct itimerspec value = {
-            .it_interval = { .tv_sec = 0, .tv_nsec = 0 },
-            .it_value = { .tv_sec = 0, .tv_nsec = 0 },
-        };
-        if (nanoseconds > 0) {
-            value.it_value = {
-                .tv_sec = nanoseconds / NANOSECONDS_PER_ONE_SECOND,
-                .tv_nsec = nanoseconds % NANOSECONDS_PER_ONE_SECOND,
-            };
-        } else if (nanoseconds == 0) {
-            if (clock_gettime(CLOCK_MONOTONIC, &value.it_value) < 0) {
-                HILOG_ERROR("SetTimer Failed to get current time");
-                return;
-            }
-            flags = TFD_TIMER_ABSTIME;
-        }
-        if (timerfd_settime(timerFd_, flags, &value, nullptr) < 0) {
-            HILOG_ERROR("SetTimer Failed to set timer");
-            return;
-        }
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "SetTimer");
+        uv_timer_start(&timer_, OnTimer, nanoseconds, 0);
     }
 
     bool WaitFor(std::unique_lock<std::mutex>& lock, int64_t nanoseconds) final
     {
-        if ((!looper_) || (!ALooperFun::GetInstance().IsEqualCurrentLooper(looper_))) {
-            HILOG_ERROR("WaitFor: No android looper or looper mismatch with current thread");
-            return false;
-        }
-        ++waitingCount_;
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "WaitFor");
+        uv_timer_start(&timer_, OnTimer, nanoseconds / 1e6, 0);
         lock.unlock();
-
-        // Wait for timed out, wake up or some file descriptors to be triggered.
-        int32_t result = ALooperFun::GetInstance().PollAll(NanosecondsToTimeout(nanoseconds));
-
+        uv_run(loop_, UV_RUN_DEFAULT);
         lock.lock();
-        --waitingCount_;
-        return result != ANDROID_LOOPER_POLL_ERROR;
+        return true;
     }
+
     void NotifyOne() final
     {
         NotifyAll();
@@ -346,18 +96,9 @@ public:
 
     void NotifyAll() final
     {
-        if (!looper_) {
-            HILOG_ERROR("NotifyAll: No android looper");
-            return;
-        }
-
-        if (waitingCount_ > 0) {
-            // Wake up while android looper is waiting
-            ALooperFun::GetInstance().Wake(looper_);
-        } else {
-            // Trigger timer at once, if android looper is not blocked by us.
-            SetTimer(0);
-        }
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "NotifyAll");
+        std::lock_guard lock(timerMutex_);
+        uv_timer_start(&timer_, OnTimer, 0, 0);
     }
 
     bool SupportListeningFileDescriptor() const final
@@ -365,115 +106,75 @@ public:
         return true;
     }
 
-    bool AddFileDescriptor(int32_t fileDescriptor, uint32_t events) final
+    bool AddFileDescriptor(int32_t fd, uint32_t events) final
     {
-        if (!looper_) {
-            HILOG_ERROR("AddFileDescriptor: No android looper");
-            return false;
-        }
-        // Transform file descriptor listener events into android looper events.
-        uint32_t aLooperEvents = 0;
-        if ((events & FILE_DESCRIPTOR_INPUT_EVENT) != 0) {
-            aLooperEvents |= ANDROID_LOOPER_EVENT_INPUT;
-        }
-        if ((events & FILE_DESCRIPTOR_OUTPUT_EVENT) != 0) {
-            aLooperEvents |= ANDROID_LOOPER_EVENT_OUTPUT;
-        }
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "AddFileDescriptor fd = %{public}d, events = %{public}d", fd, events);
+        //if (!ioWaiter_) {
+        //    HILOG_ERROR("AddFileDescriptor ioWaiter_ is nullptr");
+        //    return false;
+        //}
+        //fileDescriptors_.emplace(fileDescriptor);
+        //return ioWaiter_->AddFileDescriptor(fileDescriptor, events);
+        //if (pollMap_.find(fd) != pollMap_.end()) {
+        //    return false;
+        //}
+//
+        //pollMap_[fd] = {.data = this};
+        //uv_poll_init(loop_, &pollMap_[fd], fd);
+        //uv_poll_start(&pollMap_[fd], static_cast<uint8_t>(events), OnPoll);
+        ////async_handle_.data = this;
+        ////uv_async_init(loop, &async_handle_, OnAsyncCallback);
+        //uv_async_send(&loop_->wq_async);
 
-        if (ALooperFun::GetInstance().AddFd(looper_, fileDescriptor, static_cast<int32_t>(aLooperEvents),
-                OnFileDescriptorEvent, reinterpret_cast<uintptr_t>(this)) < 0) {
-            HILOG_ERROR("Failed to add file descriptor to android looper");
-            return false;
-        }
-
-        fileDescriptors_.emplace(fileDescriptor);
         return true;
     }
 
     void RemoveFileDescriptor(int32_t fileDescriptor) final
     {
-        if (!looper_) {
-            HILOG_ERROR("RemoveFileDescriptor- No android looper");
-            return;
-        }
-        if (ALooperFun::GetInstance().RemoveFd(looper_, fileDescriptor) < 0) {
-            HILOG_ERROR("Failed to remove file descriptor to android looper");
-            return;
-        }
-        fileDescriptors_.erase(fileDescriptor);
     }
 
     void SetFileDescriptorEventCallback(const FileDescriptorEventCallback& callback) final
     {
-        callback_ = callback;
+        fdcallback_ = callback;
     }
 
 private:
-    static int OnFileDescriptorEvent(int32_t fileDescriptor, int32_t events, void* userData)
+    static void OnTimer(uv_timer_t *timer)
     {
-        auto me = reinterpret_cast<PlatformIoWaiter*>(userData);
-        if (me != nullptr) {
-            me->OnFileDescriptorEvent(fileDescriptor, static_cast<uint32_t>(events));
-            // Continue listening.
-            return 1;
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "OnTimer");
+        auto &that = GetInstance(timer);
+        std::lock_guard lock(that.timerMutex_);
+        ////uv_timer_stop(timer);
+        //that.StopTimer();
+        //uv_stop(that.loop_);
+        //that.overtime = true;
+        if (that.timerCallback_) {
+            that.timerCallback_();
         }
-
-        HILOG_ERROR("OnFileDescriptorEvent: MUST NOT RUN HERE !!!");
-        return 0;
+        
     }
 
-    void ResetTimerFileDescriptor() const
+    static void HandleAsync(uv_async_t* handle)
     {
-        uint64_t value = 0;
-        ssize_t retVal = read(timerFd_, &value, sizeof(value));
-        if (retVal < 0) {
-            HILOG_ERROR("ResetTimerFileDescriptor. Failed to read data from timer fd");
-        }
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "HandleAsync");
     }
 
-    void OnFileDescriptorEvent(int32_t fileDescriptor, uint32_t aLooperEvents)
+    template<typename T>
+    static PlatformIoWaiter &GetInstance(T *that)
     {
-        if (fileDescriptor == timerFd_) {
-            ResetTimerFileDescriptor();
-            if (timerCallback_) {
-                timerCallback_();
-            }
-            return;
-        }
-
-        // Transform epoll events into file descriptor listener events
-        uint32_t events = 0;
-        if ((aLooperEvents & ANDROID_LOOPER_EVENT_INPUT) != 0) {
-            events |= FILE_DESCRIPTOR_INPUT_EVENT;
-        }
-        if ((aLooperEvents & ANDROID_LOOPER_EVENT_OUTPUT) != 0) {
-            events |= FILE_DESCRIPTOR_OUTPUT_EVENT;
-        }
-        if ((aLooperEvents & ANDROID_LOOPER_EVENT_HANGUP) != 0) {
-            events |= FILE_DESCRIPTOR_SHUTDOWN_EVENT;
-        }
-        if ((aLooperEvents & ANDROID_LOOPER_EVENT_ERROR) != 0) {
-            events |= FILE_DESCRIPTOR_EXCEPTION_EVENT;
-        }
-        if ((aLooperEvents & ANDROID_LOOPER_EVENT_INVALID) != 0) {
-            HILOG_ERROR("File descriptor MUST NOT be closed before removed");
-        }
-        if (callback_) {
-            callback_(fileDescriptor, events);
-        }
+        return *reinterpret_cast<PlatformIoWaiter *>(that->data);
     }
 
-    AndroidLooper looper_ { nullptr, nullptr };
-    FileDescriptorEventCallback callback_;
+    uv_loop_s* loop_ = g_loop;
+    uv_timer_t timer_ = { .data = this };
+    std::mutex timerMutex_;
+    FileDescriptorEventCallback fdcallback_ = nullptr;
     TimerCallback timerCallback_;
-    uint32_t waitingCount_ { 0 };
-    std::unordered_set<int32_t> fileDescriptors_;
-    int32_t timerFd_ { -1 };
 };
 
 bool PlatformEventRunner::CheckCurrent()
 {
-    return ALooperFun::GetInstance().CheckCurrent();
+    return std::this_thread::get_id() == g_mainThreadId;
 }
 
 PlatformEventRunner::PlatformEventRunner(const std::shared_ptr<EventRunner>& runner)
@@ -492,6 +193,7 @@ PlatformEventRunner::~PlatformEventRunner()
 
 void PlatformEventRunner::Run()
 {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "PlatformEventRunner::Run");
     InnerEvent::TimePoint wakeUpTime = InnerEvent::TimePoint::max();
     for (auto event = queue_->GetExpiredEvent(wakeUpTime); event; event = queue_->GetExpiredEvent(wakeUpTime)) {
         std::shared_ptr<EventHandler> handler = event->GetOwner();
