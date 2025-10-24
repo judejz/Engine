@@ -133,6 +133,7 @@ TaskExecutorImpl::TaskExecutorImpl(const Keels::Ace::TaskRunners& taskRunners)
 void TaskExecutorImpl::InitPlatformThread(bool useCurrentEventRunner, bool isStageModel)
 {
     platformRunner_ = TaskRunnerAdapterFactory::Create(useCurrentEventRunner, "");
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "InitPlatformThread Create platformRunner_ %{public}p", platformRunner_.GetRawPtr());
     FillTaskTypeTable(TaskType::PLATFORM);
 }
 
@@ -143,6 +144,7 @@ void TaskExecutorImpl::InitJsThread(bool newThread)
     } else {
         jsRunner_ = uiRunner_;
     }
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "InitJsThread Create jsRunner_ %{public}p", jsRunner_.GetRawPtr());
 
     PostTaskToTaskRunner(
         jsRunner_, [weak = AceType::WeakClaim(this)] { FillTaskTypeTable(weak, TaskType::JS); }, 0,
@@ -230,6 +232,7 @@ bool TaskExecutorImpl::WillRunOnCurrentThread(TaskType type) const
                                                               : platformRunner_->RunsTasksOnCurrentThread())
                                    : false;
         case TaskType::UI:
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "WillRunOnCurrentThread uiRunner_ %{public}p, taskWrapper_ %{public}p", uiRunner_.GetRawPtr(), taskWrapper_.get());
             return uiRunner_ ? (taskWrapper_ != nullptr ? taskWrapper_->WillRunOnCurrentThread()
                                                         : uiRunner_->RunsTasksOnCurrentThread())
                              : false;

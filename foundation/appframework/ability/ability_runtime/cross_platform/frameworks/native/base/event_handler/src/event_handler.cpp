@@ -52,6 +52,7 @@ EventHandler::~EventHandler()
 
 bool EventHandler::SendEvent(InnerEvent::Pointer& event, int64_t delayTime, Priority priority)
 {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "EventHandler::SendEvent");
     if (!event) {
         HILOG_ERROR("SendEvent: Could not send an invalid event");
         return false;

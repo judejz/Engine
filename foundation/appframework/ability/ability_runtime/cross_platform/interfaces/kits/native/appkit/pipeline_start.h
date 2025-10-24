@@ -19,6 +19,7 @@
 #include <ace/xcomponent/native_interface_xcomponent.h>
 #include <list>
 #include <functional>
+#include <uv.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -52,6 +53,8 @@ bool KeelsIsPipelineReady();
  * @param displayDensity 从ArkTS侧传入的参数
  */
 void KeelsSetDisplayDensity(double displayDensity);
+
+void KeelsSetUVLoop(uv_loop_t* loop);
 #ifdef __cplusplus
 }
 #endif

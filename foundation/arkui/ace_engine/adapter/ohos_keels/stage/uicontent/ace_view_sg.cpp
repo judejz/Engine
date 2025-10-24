@@ -167,6 +167,7 @@ bool AceViewSG::DispatchBasicEvent(const std::vector<TouchEvent>& touchEvents)
 
 bool AceViewSG::DispatchTouchEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "AceViewSG::DispatchTouchEvent");
     ProcessTouchEvent(pointerEvent);
     ProcessDragEvent(pointerEvent);
     bool forbiddenToPlatform = false;
@@ -180,12 +181,14 @@ void AceViewSG::ProcessTouchEvent(const std::shared_ptr<Keels::MMI::PointerEvent
     std::vector<TouchEvent> touchEvents;
     ConvertTouchEvent(pointerEvent, touchEvents);
     LOGI(" ProcessTouchEvent event size%zu", touchEvents.size());
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "ProcessTouchEvent event size %{public}zu", touchEvents.size());
     for (auto& point : touchEvents) {
         DispatchEventToPerf(point);
         if (point.type == TouchType::UNKNOWN) {
             LOGW("Unknown event");
             continue;
         }
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "touchEventCallback_ %{public}p", reinterpret_cast<uintptr_t>(&touchEventCallback_));
         if (touchEventCallback_) {
             touchEventCallback_(point, nullptr, nullptr);
         }

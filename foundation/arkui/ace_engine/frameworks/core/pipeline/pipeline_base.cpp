@@ -235,15 +235,12 @@ void PipelineBase::SetRootSize(double density, float width, float height)
         context->SetRootRect(width, height);
     };
 
-#ifdef OHOS_KEELS_PLATFORM
-    task();
-#else
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "PipelineBase::SetRootSize %{public}p", taskExecutor_.GetRawPtr());
     if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
         task();
     } else {
         taskExecutor_->PostTask(task, TaskExecutor::TaskType::UI, "ArkUISetRootSize");
     }
-#endif
 }
 
 void PipelineBase::SetFontScale(float fontScale)
