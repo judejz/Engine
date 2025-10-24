@@ -224,6 +224,7 @@ TaskExecutor::Task TaskExecutorImpl::WrapTaskWithTraceId(Task&& task, int32_t id
 
 bool TaskExecutorImpl::WillRunOnCurrentThread(TaskType type) const
 {
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "keels", "uiRunner_ : %{public}p, taskWrapper_ : %{public}p", uiRunner_.GetRawPtr(), taskWrapper_.get());
     switch (type) {
         case TaskType::PLATFORM:
             return platformRunner_ ? (taskWrapper_ != nullptr ? taskWrapper_->WillRunOnCurrentThread()

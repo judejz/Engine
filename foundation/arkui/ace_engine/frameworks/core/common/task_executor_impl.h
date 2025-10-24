@@ -27,6 +27,8 @@
 #include "core/common/task_runner_adapter.h"
 #include "core/common/thread_model_impl.h"
 
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
 namespace Keels::Ace {
 class ACE_EXPORT TaskExecutorImpl final : public TaskExecutor {
     DECLARE_ACE_TYPE(TaskExecutorImpl, TaskExecutor);

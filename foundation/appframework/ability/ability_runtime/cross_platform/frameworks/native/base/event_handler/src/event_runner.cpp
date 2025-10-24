@@ -33,6 +33,8 @@
 #include "singleton.h"
 #include "thread_local_data.h"
 
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
 namespace Keels {
 namespace AppExecFwk {
 namespace {
@@ -563,6 +565,7 @@ uint64_t EventRunner::GetThreadId()
 
 bool EventRunner::IsCurrentRunnerThread()
 {
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "keels", "innerRunner_ : %{public}p, get_id : %{public}d, GetThreadId : %{public}d", innerRunner_.get(), std::this_thread::get_id(), innerRunner_->GetThreadId());
     return std::this_thread::get_id() == innerRunner_->GetThreadId();
 }
 
