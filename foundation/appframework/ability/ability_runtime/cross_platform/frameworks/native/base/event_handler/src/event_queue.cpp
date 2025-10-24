@@ -101,6 +101,7 @@ EventQueue::~EventQueue()
 
 void EventQueue::Insert(InnerEvent::Pointer& event, Priority priority)
 {
+    //OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "EventQueue Insert %{public}s", event->GetTaskName().c_str());
     HILOG_DEBUG("EventQueue Insert %{public}s", event->Dump().c_str());
     if (!event) {
         HILOG_ERROR("Insert: Could not insert an invalid event");
@@ -119,6 +120,8 @@ void EventQueue::Insert(InnerEvent::Pointer& event, Priority priority)
         case Priority::LOW: {
             auto wakeupTime = std::chrono::duration_cast<std::chrono::milliseconds>(wakeUpTime_.time_since_epoch()).count();
             needNotify = (event->GetHandleTime() < wakeUpTime_);
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "GetHandleTime %{public}d, wakeUpTime_ %{public}d, needNotify %{public}d", event->GetHandleTime(), wakeUpTime_, needNotify);
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "InnerEvent::TimePoint::max %{public}d", InnerEvent::TimePoint::max());
             InsertEventsLocked(subEventQueues_[static_cast<uint32_t>(priority)].queue, event);
             break;
         }
@@ -132,6 +135,7 @@ void EventQueue::Insert(InnerEvent::Pointer& event, Priority priority)
     }
 
     if (needNotify) {
+        //OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "EventQueue Insert %{public}s needNotify", event->GetTaskName().c_str());
         ioWaiter_->NotifyOne();
     }
 }
@@ -436,6 +440,7 @@ void EventQueue::Prepare()
 
 void EventQueue::Finish()
 {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "EventQueue::Finish");
     std::lock_guard<std::mutex> lock(queueLock_);
     if (!usable_.load()) {
         return;
@@ -517,6 +522,7 @@ void EventQueue::HandleFileDescriptorEvent(int32_t fileDescriptor, uint32_t even
 
 bool EventQueue::EnsureIoWaiterSupportListerningFileDescriptorLocked()
 {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "EnsureIoWaiterSupportListerningFileDescriptorLocked");
 #ifndef IOS_PLATFORM
     if (ioWaiter_->SupportListeningFileDescriptor()) {
         return true;

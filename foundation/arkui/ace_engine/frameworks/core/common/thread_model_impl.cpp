@@ -18,10 +18,13 @@
 #include "base/log/log.h"
 #include "core/common/task_runner_adapter_factory.h"
 
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
 namespace Keels::Ace {
 std::unique_ptr<ThreadModelImpl> ThreadModelImpl::CreateThreadModel(
     bool useCurrentEventRunner, bool hasUiThread, bool hasGpuThread)
 {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "ThreadModelImpl::CreateThreadModel");
     // Create threads
     static size_t sCount = 1;
     auto threadLabel = std::to_string(sCount++);
@@ -38,13 +41,8 @@ std::unique_ptr<ThreadModelImpl> ThreadModelImpl::CreateThreadModel(
     // Create Taskrunners
     RefPtr<TaskRunnerAdapter> gpuRunner;
     RefPtr<TaskRunnerAdapter> uiRunner;
-
-#ifdef OHOS_KEELS_PLATFORM
-    // TODO: unify the implementation
-    RefPtr<TaskRunnerAdapter> platformRunner = TaskRunnerAdapterFactory::Create(useCurrentEventRunner, "StandaloneTaskRunner");
-#else
     RefPtr<TaskRunnerAdapter> platformRunner = TaskRunnerAdapterFactory::Create(useCurrentEventRunner, "");
-#endif
+
     if (hasUiThread) {
         uiRunner = threadContainer.uiThread;
     } else {

@@ -318,7 +318,7 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
                 }
             },
             [](const std::string& address) { LOGI("start ability with url = %{private}s", address.c_str()); }),
-        false); // TODO: pass useCurrentEventRunner: true
+        true);
 
     CHECK_NULL_VOID(container);
     AceEngine::Get().AddContainer(instanceId_, container);
@@ -588,6 +588,7 @@ bool UIContentImpl::ProcessBasicEvent(const std::vector<TouchEvent>& touchEvents
 
 bool UIContentImpl::ProcessPointerEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "UIContentImpl::ProcessPointerEvent");
     auto container = AceEngine::Get().GetContainer(instanceId_);
     CHECK_NULL_RETURN(container, false);
 

@@ -4385,15 +4385,11 @@ bool PipelineContext::CatchInteractiveAnimations(const std::function<void()>& an
 
 bool PipelineContext::CheckThreadSafe() const
 {
-#ifdef OHOS_KEELS_PLATFORM
-    return true;
-#else
     CHECK_NULL_RETURN(taskExecutor_, true);
     if (!isFormRender_ && !taskExecutor_->WillRunOnCurrentThread(Keels::Ace::TaskExecutor::TaskType::UI)) {
         Keels::Ace::LogBacktrace();
         return false;
     }
     return true;
-#endif
 }
 } // namespace Keels::Ace::NG

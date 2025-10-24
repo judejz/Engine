@@ -58,6 +58,8 @@
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 #endif
 
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
 namespace Keels::Ace::Platform {
 namespace {
 const std::string ORI_MODE_KEY { "orientation" };

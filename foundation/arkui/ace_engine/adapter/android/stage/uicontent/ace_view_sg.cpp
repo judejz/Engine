@@ -54,6 +54,7 @@ void AceViewSG::SurfaceCreated(AceViewSG* view, Keels::Rosen::Window* window)
 
 void AceViewSG::RegisterTouchEventCallback(TouchEventCallback&& callback)
 {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "RegisterTouchEventCallback");
     ACE_DCHECK(callback);
     touchEventCallback_ = std::move(callback);
 }

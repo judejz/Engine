@@ -15,7 +15,7 @@ std::unique_ptr<RSVsyncClient> RSVsyncClient::Create() {
 
 RSVsyncClientOhos::RSVsyncClientOhos()
 {
-    constexpr const char* name = "cjmp";
+    constexpr const char* name = "keels";
     ohVSync_ = OH_NativeVSync_Create(name, std::strlen(name));
     OH_NativeVSync_RequestFrame(ohVSync_, OnVsync, this);
     running_ = true;
