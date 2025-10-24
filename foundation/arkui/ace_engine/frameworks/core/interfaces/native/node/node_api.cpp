@@ -70,9 +70,6 @@
 
 #include <hilog/log.h>
 
-void OhosLogPrintE(const char *tag, const std::string& msg);
-void OhosLogPrintD(const char *tag, const std::string& msg);
-
 namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t INVLID_VALUE = -1;
@@ -171,7 +168,6 @@ static EventReceiver globalEventReceiver = nullptr;
 
 void SendArkUIAsyncEvent(ArkUINodeEvent* event)
 {
-    OhosLogPrintD("Event", "SendArkUIAsyncEvent");
     if (globalEventReceiver) {
         globalEventReceiver(event);
     } else {
@@ -1221,13 +1217,11 @@ void NotifyResetComponentAsyncEvent(ArkUINodeHandle node, ArkUIEventSubKind kind
 
 void RegisterNodeAsyncEventReceiver(EventReceiver eventReceiver)
 {
-    OhosLogPrintD("Event", "RegisterNodeAsyncEventReceiver");
     NodeEvent::globalEventReceiver = eventReceiver;
 }
 
 void UnregisterNodeAsyncEventReceiver()
 {
-    OhosLogPrintD("Event", "UnregisterNodeAsyncEventReceiver");
     NodeEvent::globalEventReceiver = nullptr;
 }
 

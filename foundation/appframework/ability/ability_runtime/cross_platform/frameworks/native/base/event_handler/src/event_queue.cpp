@@ -24,9 +24,6 @@
 #include "hilog.h"
 #include "none_io_waiter.h"
 
-void OhosLogPrintE(const char *tag, const std::string& msg);
-void OhosLogPrintD(const char *tag, const std::string& msg);
-
 namespace Keels {
 namespace AppExecFwk {
 namespace {
@@ -104,7 +101,6 @@ EventQueue::~EventQueue()
 
 void EventQueue::Insert(InnerEvent::Pointer& event, Priority priority)
 {
-    OhosLogPrintE("Event", "EventQueue Insert " + event->Dump());
     if (!event) {
         HILOG_ERROR("Insert: Could not insert an invalid event");
         return;
@@ -121,7 +117,6 @@ void EventQueue::Insert(InnerEvent::Pointer& event, Priority priority)
         case Priority::HIGH:
         case Priority::LOW: {
             auto wakeupTime = std::chrono::duration_cast<std::chrono::milliseconds>(wakeUpTime_.time_since_epoch()).count();
-            OhosLogPrintD("Event", "wakeupTime " + std::to_string(wakeupTime));
             needNotify = (event->GetHandleTime() < wakeUpTime_);
             InsertEventsLocked(subEventQueues_[static_cast<uint32_t>(priority)].queue, event);
             break;

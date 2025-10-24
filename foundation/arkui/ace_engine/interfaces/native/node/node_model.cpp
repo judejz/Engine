@@ -32,9 +32,6 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "frameworks/core/interfaces/native/node/node_api.h"
 
-void OhosLogPrintE(const char *tag, const std::string& msg);
-void OhosLogPrintD(const char *tag, const std::string& msg);
-
 namespace Keels::Ace::NodeModel {
 namespace {
 #if defined(WINDOWS_PLATFORM)
@@ -350,13 +347,12 @@ int32_t RegisterNodeEvent(Keels_ArkUI_NodeHandle nodePtr, Keels_ArkUI_NodeEventT
 
 int32_t RegisterNodeEvent(Keels_ArkUI_NodeHandle nodePtr, Keels_ArkUI_NodeEventType eventType, int32_t targetId, void* userData)
 {
-    OhosLogPrintD("Event", "RegisterNodeEvent");
     if (nodePtr == nullptr) {
         return ERROR_CODE_PARAM_INVALID;
     }
     auto originEventType = ConvertOriginEventType(eventType, nodePtr->type);
     if (originEventType < 0) {
-        TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "event is not supported %{public}d", eventType);
+        TAG_LOGE(AceLogTag::ACE_UIEVENT, "event is not supported %{public}d", eventType);
         return ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED;
     }
     // already check in entry point.
@@ -454,26 +450,25 @@ void UnregisterOnEvent()
 
 void HandleInnerNodeEvent(ArkUINodeEvent* innerEvent)
 {
-    OhosLogPrintD("Event", "HandleInnerNodeEvent");
     if (!innerEvent) {
-        OhosLogPrintE("Event", "!innerEvent");
+        TAG_LOGE(AceLogTag::ACE_UIEVENT, "!innerEvent");
         return;
     }
     auto nativeNodeEventType = GetNativeNodeEventType(innerEvent);
     if (nativeNodeEventType == -1) {
-        OhosLogPrintE("Event", "nativeNodeEventType == -1");
+        TAG_LOGE(AceLogTag::ACE_UIEVENT, "nativeNodeEventType == -1");
         return;
     }
     auto eventType = static_cast<Keels_ArkUI_NodeEventType>(nativeNodeEventType);
     auto* nodePtr = reinterpret_cast<Keels_ArkUI_NodeHandle>(innerEvent->extraParam);
     auto extraData = reinterpret_cast<ExtraData*>(nodePtr->extraData);
     if (!extraData) {
-        OhosLogPrintE("Event", "!extraData");
+        TAG_LOGE(AceLogTag::ACE_UIEVENT, "!extraData");
         return;
     }
     auto innerEventExtraParam = extraData->eventMap.find(eventType);
     if (innerEventExtraParam == extraData->eventMap.end()) {
-        OhosLogPrintE("Event", "innerEventExtraParam == extraData->eventMap.end()");
+        TAG_LOGE(AceLogTag::ACE_UIEVENT, "innerEventExtraParam == extraData->eventMap.end()");
         return;
     }
     Keels_ArkUI_NodeEvent event;
@@ -482,7 +477,7 @@ void HandleInnerNodeEvent(ArkUINodeEvent* innerEvent)
     event.userData = innerEventExtraParam->second->userData;
     if (!g_eventReceiver && !g_compatibleEventReceiver &&
         (!(event.node) || (event.node && !(event.node->eventListeners)))) {
-        OhosLogPrintE("Event", "event receiver is not register");
+        TAG_LOGE(AceLogTag::ACE_UIEVENT, "event receiver is not register");
         return;
     }
     if ((g_eventReceiver || (event.node && event.node->eventListeners)) && ConvertEvent(innerEvent, &event)) {
@@ -551,7 +546,7 @@ int32_t GetNativeNodeEventType(ArkUINodeEvent* innerEvent)
     Keels_ArkUI_NodeEventType eventType = static_cast<Keels_ArkUI_NodeEventType>(ConvertToNodeEventType(subKind));
     auto innerEventExtraParam = extraData->eventMap.find(eventType);
     if (innerEventExtraParam == extraData->eventMap.end()) {
-        TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "the event of %{public}d is not register", eventType);
+        TAG_LOGE(AceLogTag::ACE_UIEVENT, "the event of %{public}d is not register", eventType);
         return invalidType;
     }
     return static_cast<int32_t>(eventType);
@@ -559,9 +554,8 @@ int32_t GetNativeNodeEventType(ArkUINodeEvent* innerEvent)
 
 void HandleNodeEvent(Keels_ArkUI_NodeEvent* event)
 {
-    OhosLogPrintD("Event", "HandleNodeEvent");
     if (!event) {
-        OhosLogPrintE("Event", "!event");
+        TAG_LOGE(AceLogTag::ACE_UIEVENT, "!event");
         return;
     }
     if (event->node && event->node->eventListeners) {
@@ -575,9 +569,8 @@ void HandleNodeEvent(Keels_ArkUI_NodeEvent* event)
 
 void TriggerNodeEvent(Keels_ArkUI_NodeEvent* event, std::set<void (*)(Keels_ArkUI_NodeEvent*)>* eventListenersSet)
 {
-    OhosLogPrintD("Event", "TriggerNodeEvent");
     if (!eventListenersSet) {
-        OhosLogPrintE("Event", "eventListenersSet empty");
+        TAG_LOGE(AceLogTag::ACE_UIEVENT, "eventListenersSet empty");
         return;
     }
     if (eventListenersSet->size() == 1) {
@@ -669,7 +662,6 @@ void MarkDirty(Keels_ArkUI_NodeHandle nodePtr, Keels_ArkUI_NodeDirtyFlag dirtyFl
 
 int32_t AddNodeEventReceiver(Keels_ArkUI_NodeHandle nodePtr, void (*eventReceiver)(Keels_ArkUI_NodeEvent* event))
 {
-    OhosLogPrintD("Event", "AddNodeEventReceiver");
     if (!nodePtr || !eventReceiver) {
         return ERROR_CODE_PARAM_INVALID;
     }
@@ -705,13 +697,13 @@ void* GetParseJsMedia()
 {
     void* module = FindModule();
     if (!module) {
-        OhosLogPrintE("Js", "fail to get module");
+        TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "fail to get module");
         return nullptr;
     }
     void (*parseJsMedia)(void* value, void* resource) = nullptr;
     parseJsMedia = reinterpret_cast<void (*)(void*, void*)>(FindFunction(module, "OHOS_ACE_ParseJsMedia"));
     if (!parseJsMedia) {
-        OhosLogPrintE("Js", "Cannot find OHOS_ACE_ParseJsMedia");
+        TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "Cannot find OHOS_ACE_ParseJsMedia");
         return nullptr;
     }
     return reinterpret_cast<void*>(parseJsMedia);
