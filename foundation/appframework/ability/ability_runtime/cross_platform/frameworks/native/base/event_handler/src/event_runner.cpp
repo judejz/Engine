@@ -33,9 +33,6 @@
 #include "singleton.h"
 #include "thread_local_data.h"
 
-void OhosLogPrintE(const char *tag, const std::string& msg);
-void OhosLogPrintD(const char *tag, const std::string& msg);
-
 namespace Keels {
 namespace AppExecFwk {
 namespace {
@@ -315,7 +312,7 @@ public:
 
         // Start event looper.
         for (auto event = queue_->GetEvent(); event; event = queue_->GetEvent()) {
-            OhosLogPrintD("Event", "EventRunnerImpl GetEvent " + event->Dump());
+            // logging->Log("EventRunnerImpl GetEvent " + event->Dump());
             std::shared_ptr<EventHandler> handler = event->GetOwner();
             // Make sure owner of the event exists.
             if (handler) {

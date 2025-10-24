@@ -56,9 +56,6 @@
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 #endif
 
-void OhosLogPrintE(const char *tag, const std::string& msg);
-void OhosLogPrintD(const char *tag, const std::string& msg);
-
 namespace Keels::Ace::Platform {
 namespace {
 const std::string ORI_MODE_KEY { "orientation" };
@@ -256,10 +253,10 @@ void AceContainerSG::InitializeCallback()
         auto bombId = GetMilliseconds();
         AceEngine::Get().BuriedBomb(instanceId, bombId);
         AceEngine::Get().DefusingBomb(instanceId);
-        OhosLogPrintD("Event", "PostTask touch event callback");
+        // LOGD("PostTask touch event callback");
         context->GetTaskExecutor()->PostTask(
            [weak, event]() {
-                OhosLogPrintD("Event", "touch event callback");
+                // LOGD("touch event callback");
                 auto context = weak.Upgrade();
                 CHECK_NULL_VOID(context);
                 context->OnTouchEvent(event);

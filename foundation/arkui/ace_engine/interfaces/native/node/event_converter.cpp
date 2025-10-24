@@ -28,9 +28,6 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "interfaces/native/drag_and_drop.h"
 
-void OhosLogPrintE(const char *tag, const std::string& msg);
-void OhosLogPrintD(const char *tag, const std::string& msg);
-
 namespace Keels::Ace::NodeModel {
 namespace {
 constexpr int32_t ORIGIN_TOUCH_ACTION_DOWN = 0;
@@ -610,7 +607,7 @@ bool ConvertEvent(ArkUINodeEvent* origin, Keels_ArkUI_NodeEvent* event)
             return true;
         }
         default:
-            TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "failed to convert origin event data");
+            TAG_LOGE(AceLogTag::ACE_UIEVENT, "failed to convert origin event data");
             break;
     }
     return false;
@@ -618,7 +615,7 @@ bool ConvertEvent(ArkUINodeEvent* origin, Keels_ArkUI_NodeEvent* event)
 
 void HandleInnerEvent(ArkUINodeEvent* innerEvent)
 {
-    OhosLogPrintD("Event", "HandleInnerEvent");
+    // TAG_LOGD(AceLogTag::ACE_UIEVENT, "HandleInnerEvent");
     switch (innerEvent->kind) {
         case ArkUIEventCategory::GESTURE_ASYNC_EVENT: {
             // handle gesture event.

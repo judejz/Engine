@@ -100,9 +100,6 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-void OhosLogPrintE(const char *tag, const std::string& msg);
-void OhosLogPrintD(const char *tag, const std::string& msg);
-
 namespace {
 constexpr uint64_t ONE_MS_IN_NS = 1 * 1000 * 1000;
 constexpr uint64_t ONE_S_IN_NS = 1 * 1000 * 1000 * 1000;
@@ -2099,7 +2096,7 @@ void PipelineContext::OnAxisEvent(const AxisEvent& event)
 
 void PipelineContext::OnTouchEvent(const TouchEvent& point, const RefPtr<FrameNode>& node, bool isSubPipe)
 {
-    OhosLogPrintD("Event", "PipelineContext::OnTouchEvent");
+    TAG_LOGD(AceLogTag::ACE_UIEVENT, "PipelineContext::OnTouchEvent");
     CHECK_RUN_ON(UI);
 
 #ifdef UICAST_COMPONENT_SUPPORTED

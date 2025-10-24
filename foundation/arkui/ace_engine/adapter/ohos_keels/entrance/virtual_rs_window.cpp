@@ -37,10 +37,6 @@
 
 using namespace Keels::Ace::Platform;
 
-void OhosLogPrintE(const char *tag, const std::string& msg);
-void OhosLogPrintW(const char *tag, const std::string& msg);
-void OhosLogPrintD(const char *tag, const std::string& msg);
-
 namespace Keels::Rosen {
 namespace {
 static constexpr Rect EMPTY_RECT = { 0, 0, 0, 0 };
@@ -1009,7 +1005,7 @@ int32_t ConvertPointerAction(OH_NativeXComponent_TouchEventType type)
         case OH_NATIVEXCOMPONENT_CANCEL:
             return MMI::PointerEvent::POINTER_ACTION_CANCEL;
         default:
-            OhosLogPrintW("Event", "ConvertPointerAction unknown type ret=" + std::to_string(static_cast<int32_t>(type)));
+            LOGW("ConvertPointerAction unknown type ret=%{public}d", static_cast<int32_t>(type));
             return MMI::PointerEvent::POINTER_ACTION_UNKNOWN;
     }
 }
@@ -1034,7 +1030,7 @@ int32_t MapToolType(OH_NativeXComponent_TouchPointToolType toolType)
         case OH_NATIVEXCOMPONENT_TOOL_TYPE_LENS:
             return MMI::PointerEvent::TOOL_TYPE_LENS;
         default:
-            OhosLogPrintW("Event", "MapToolType unknown type ret=" + std::to_string(static_cast<int32_t>(toolType)));
+            LOGW("MapToolType unknown type ret=%{public}d", static_cast<int32_t>(toolType));
             return MMI::PointerEvent::TOOL_TYPE_FINGER;
     }
 }
@@ -1047,7 +1043,7 @@ int32_t QueryPointerToolType(OH_NativeXComponent* component, uint32_t index)
     OH_NativeXComponent_TouchPointToolType toolType = OH_NATIVEXCOMPONENT_TOOL_TYPE_FINGER;
     int32_t ret = OH_NativeXComponent_GetTouchPointToolType(component, index, &toolType);
     if (ret != 0) {
-        OhosLogPrintE("Event", "OH_NativeXComponent_GetTouchPointToolType failed ret=" + std::to_string(ret));
+        LOGE("OH_NativeXComponent_GetTouchPointToolType failed ret=%{public}d", ret);
     }
     return MapToolType(toolType);
 }
@@ -1076,7 +1072,7 @@ int32_t QueryPointerSourceType(OH_NativeXComponent* component, int32_t pointerId
     OH_NativeXComponent_EventSourceType sourceType = OH_NATIVEXCOMPONENT_SOURCE_TYPE_UNKNOWN;
     int32_t ret = OH_NativeXComponent_GetTouchEventSourceType(component, pointerId, &sourceType);
     if (ret != 0) {
-        OhosLogPrintE("Event", "OH_NativeXComponent_GetTouchEventSourceType failed ret=" + std::to_string(ret));
+        LOGE("OH_NativeXComponent_GetTouchEventSourceType failed ret=%{public}d", ret);
     }
     return MapSourceType(sourceType);
 }
@@ -1084,9 +1080,8 @@ int32_t QueryPointerSourceType(OH_NativeXComponent* component, int32_t pointerId
 } // namespace
 
 bool ProcessOhosPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent) {
-    OhosLogPrintD("Event", "ProcessOhosPointerEvent");
     if (!ohosWindow) {
-        OhosLogPrintE("Event", "ohosWindow is nullptr");
+        LOGE("ohosWindow is nullptr");
         return false;
     }
     return ohosWindow->ProcessPointerEvent(component, touchEvent);
@@ -1094,25 +1089,25 @@ bool ProcessOhosPointerEvent(OH_NativeXComponent* component, const OH_NativeXCom
 
 bool Window::ProcessPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent)
 {
-    OhosLogPrintD("Event", "Window::ProcessPointerEvent");
+    LOGD("Window::ProcessPointerEvent");
     if (!uiContent_) {
-        OhosLogPrintE("Event", "Window::ProcessPointerEvent uiContent_ is nullptr");
+        LOGE("Window::ProcessPointerEvent uiContent_ is nullptr");
         return false;
     }
     auto pointerEvent = Keels::MMI::PointerEvent::Create();
     if (!pointerEvent) {
-        OhosLogPrintE("Event", "PointerEvent::Create failed");
+        LOGE("PointerEvent::Create failed");
         return false;
     }
 
     if (touchEvent.numPoints == 0) {
-        OhosLogPrintW("Event", "OH_NativeXComponent_GetTouchEvent numPoints 0");
+        LOGW("OH_NativeXComponent_GetTouchEvent numPoints 0");
         return false;
     }
 
     const int32_t pointerAction = ConvertPointerAction(touchEvent.type);
     if (pointerAction == MMI::PointerEvent::POINTER_ACTION_UNKNOWN) {
-        OhosLogPrintE("Event", "Unsupported touch action type=" + std::to_string(static_cast<int32_t>(touchEvent.type)));
+        LOGE("Unsupported touch action type=%{public}d", static_cast<int32_t>(touchEvent.type));
         return false;
     }
 
@@ -1180,7 +1175,7 @@ bool Window::ProcessPointerEvent(OH_NativeXComponent* component, const OH_Native
     }
 
     if (g_pointerDownTimes.size() > 10) { // assume > 10 is too large
-        OhosLogPrintW("Event", "Window::ProcessPointerEvent g_pointerDownTimes leak risk");
+        LOGW("Window::ProcessPointerEvent g_pointerDownTimes leak risk");
     }
 
 #ifdef ENABLE_DRAG_FRAMEWORK

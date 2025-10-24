@@ -48,9 +48,6 @@
 #include <cassert>
 #include <string>
 
-void OhosLogPrintE(const char *tag, const std::string& msg);
-void OhosLogPrintD(const char *tag, const std::string& msg);
-
 namespace Keels::Ace::Platform {
 namespace {
 const std::string START_PARAMS_KEY = "__startParams";
@@ -591,7 +588,7 @@ bool UIContentImpl::ProcessBasicEvent(const std::vector<TouchEvent>& touchEvents
 
 bool UIContentImpl::ProcessPointerEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
-    OhosLogPrintD("Event", "UIContentImpl::ProcessPointerEvent");
+    TAG_LOGD(AceLogTag::ACE_UIEVENT, "UIContentImpl::ProcessPointerEvent");
     auto container = AceEngine::Get().GetContainer(instanceId_);
     CHECK_NULL_RETURN(container, false);
 
