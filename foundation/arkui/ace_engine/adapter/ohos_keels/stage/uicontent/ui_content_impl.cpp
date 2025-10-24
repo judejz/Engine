@@ -48,6 +48,8 @@
 #include <cassert>
 #include <string>
 
+void OhosLogPrintE(const char *tag, const std::string& msg);
+void OhosLogPrintD(const char *tag, const std::string& msg);
 
 namespace Keels::Ace::Platform {
 namespace {
@@ -319,7 +321,7 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
                 }
             },
             [](const std::string& address) { LOGI("start ability with url = %{private}s", address.c_str()); }),
-        true);
+        false); // TODO: pass useCurrentEventRunner: true
 
     CHECK_NULL_VOID(container);
     AceEngine::Get().AddContainer(instanceId_, container);
@@ -589,7 +591,7 @@ bool UIContentImpl::ProcessBasicEvent(const std::vector<TouchEvent>& touchEvents
 
 bool UIContentImpl::ProcessPointerEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
-    LOGI("UIContentImpl::ProcessPointerEvent called");
+    OhosLogPrintD("Event", "UIContentImpl::ProcessPointerEvent");
     auto container = AceEngine::Get().GetContainer(instanceId_);
     CHECK_NULL_RETURN(container, false);
 
