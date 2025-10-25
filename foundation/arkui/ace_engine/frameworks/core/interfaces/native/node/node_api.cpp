@@ -68,8 +68,6 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/core/common/container.h"
 
-#include <hilog/log.h>
-
 namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t INVLID_VALUE = -1;
