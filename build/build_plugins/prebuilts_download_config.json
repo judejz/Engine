@@ -64,6 +64,27 @@
       "symlink_dest": "/lib/clang/current"
     },
     {
+      "src": "/prebuilts/clang/ohos/darwin-x86_64/clang+llvm-14.0.6-x86_64-linux-gnu-rhel-8.4.tar.xz",
+      "dest": "/prebuilts/clang/ohos/darwin-x86_64/llvm-14",
+      "rename": "true",
+      "symlink_src": "/lib/clang/14.0.6",
+      "symlink_dest": "/lib/clang/current"
+    },
+    {
+      "src": "/prebuilts/clang/ohos/darwin-x86_64/clang+llvm-14.0.6-x86_64-apple-darwin",
+      "dest": "/prebuilts/clang/ohos/darwin-x86_64/llvm",
+      "rename": "true",
+      "symlink_src": "/lib/clang/14.0.6",
+      "symlink_dest": "/lib/clang/current"
+    },
+    {
+      "src": "/prebuilts/clang/ohos/darwin-arm64/clang+llvm-14.0.6-arm64-apple-darwin22.3.0",
+      "dest": "/prebuilts/clang/ohos/darwin-arm64/llvm",
+      "rename": "true",
+      "symlink_src": "/lib/clang/14.0.6",
+      "symlink_dest": "/lib/clang/current"
+    },
+    {
       "src":"/prebuilts/build-tools/common/nodejs",
       "dest":"/prebuilts/build-tools/common/nodejs",
       "rename": "true",
@@ -140,6 +161,11 @@
           "sha256": "df297df804766f8fb18f10a188af78e55d82bb8881751408c2fa694ca19163a8"
         },
         {
+          "unzip_dir": "prebuilts/clang/ohos/linux-x86_64",
+          "file_path": "https://release-assets.githubusercontent.com/github-production-release-asset/75821432/0bbc8457-be79-4e9d-8e0e-dd6a3e170583?sp=r&sv=2018-11-09&sr=b&spr=https&se=2025-10-28T02%3A04%3A00Z&rscd=attachment%3B+filename%3Dclang%2Bllvm-14.0.6-x86_64-linux-gnu-rhel-8.4.tar.xz&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2025-10-28T01%3A03%3A39Z&ske=2025-10-28T02%3A04%3A00Z&sks=b&skv=2018-11-09&sig=zN1Nwr%2FKH%2BYoqkmm7DshrETU4IiFhQGyikcyMzjsiew%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc2MTYxNzIyNCwibmJmIjoxNzYxNjEzNjI0LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.99AAVGqqZn6aQV-gWd3oNB49SItO6kD85nNmGMM4Oso&response-content-disposition=attachment%3B%20filename%3Dclang%2Bllvm-14.0.6-x86_64-linux-gnu-rhel-8.4.tar.xz&response-content-type=application%2Foctet-stream",
+          "unzip_filename": "llvm-14"
+        },
+        {
           "unzip_dir": "prebuilts/jdk/linux-x86_64",
           "file_path": "/openharmony/compiler/open-jdk/8u252/linux/jdk8u252+9-linux-amd64.tar.gz",
           "unzip_filename": "jdk8"
@@ -214,6 +240,11 @@
           "file_path": "https://github.com/llvm/llvm-project/releases/download/llvmorg-17.0.2/clang+llvm-17.0.2-arm64-apple-darwin22.0.tar.xz",
           "unzip_filename": "llvm",
           "sha256": "dfb3226b3e16f5b8d3882f3ff0e8ebf40b26dd1e97d879197430b930d773ea84"
+        },
+        {
+          "unzip_dir": "prebuilts/clang/ohos/darwin-arm64",
+          "file_path": "https://release-assets.githubusercontent.com/github-production-release-asset/75821432/44f4fb73-07b1-4809-ac39-8a7652ef15c5?sp=r&sv=2018-11-09&sr=b&spr=https&se=2025-10-28T01%3A37%3A38Z&rscd=attachment%3B+filename%3Dclang%2Bllvm-14.0.6-arm64-apple-darwin22.3.0.tar.xz&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2025-10-28T00%3A37%3A37Z&ske=2025-10-28T01%3A37%3A38Z&sks=b&skv=2018-11-09&sig=SYiwS%2BahxX862jc1seONE990fZi1XKvigjOp62UgyI8%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc2MTYxNjgyNCwibmJmIjoxNzYxNjEzMjI0LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.xidaBPJXUzHzjZRVvv2JfG31kgESva9cFevt6PBMY3w&response-content-disposition=attachment%3B%20filename%3Dclang%2Bllvm-14.0.6-arm64-apple-darwin22.3.0.tar.xz&response-content-type=application%2Foctet-stream",
+          "unzip_filename": "llvm-14"
         },
         {
           "unzip_dir": "prebuilts/androidx",
