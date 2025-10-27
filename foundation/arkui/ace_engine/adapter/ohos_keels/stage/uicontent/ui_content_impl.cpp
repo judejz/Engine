@@ -400,17 +400,21 @@ void UIContentImpl::InitOnceAceInfo()
     auto context = context_.lock();
     CHECK_NULL_VOID(context);
     static std::once_flag onceFlag;
-    //std::call_once(onceFlag, [&context]() {
-    //    LOGI("Initialize for current process.");
-    //    Container::UpdateCurrent(INSTANCE_ID_PLATFORM);
-    //    AceApplicationInfo::GetInstance().SetProcessName(context->GetBundleName());
-    //    AceApplicationInfo::GetInstance().SetPackageName(context->GetBundleName());
-    //    AceApplicationInfo::GetInstance().SetDataFileDirPath(context->GetFilesDir());
-    //    AceApplicationInfo::GetInstance().SetUid(context->GetApplicationInfo()->uid);
-    //    AceApplicationInfo::GetInstance().SetPid(context->GetApplicationInfo()->pid);
-    //    ImageFileCache::GetInstance().SetImageCacheFilePath(context->GetCacheDir());
-    //    ImageFileCache::GetInstance().SetCacheFileInfo();
-    //});
+    std::call_once(onceFlag, [&context]() {
+        // LOGI("Initialize for current process.");
+        // Container::UpdateCurrent(INSTANCE_ID_PLATFORM);
+        // AceApplicationInfo::GetInstance().SetProcessName(context->GetBundleName());
+        // AceApplicationInfo::GetInstance().SetPackageName(context->GetBundleName());
+        // AceApplicationInfo::GetInstance().SetDataFileDirPath(context->GetFilesDir());
+        // AceApplicationInfo::GetInstance().SetUid(context->GetApplicationInfo()->uid);
+        // AceApplicationInfo::GetInstance().SetPid(context->GetApplicationInfo()->pid);
+
+        // [TOOD] use context->GetCacheDir to get cache dir, it's failed right now because application context
+        // isn't initialized in 'HandleDispatchOnCreate' correctly.
+        ImageFileCache::GetInstance().SetImageCacheFilePath("/data/storage/el2/base/haps/entry/cache");
+
+        // ImageFileCache::GetInstance().SetCacheFileInfo();
+    });
 }
 
 void UIContentImpl::InitAceInfoFromResConfig()
