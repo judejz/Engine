@@ -32,6 +32,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 
+bool g_ltf_imageLoadSuccess = false;
 namespace {
 constexpr int32_t IDLE_TASK_DELAY_MILLISECOND = 51;
 constexpr float ONE_SECOND_IN_NANO = 1000000000.0f;
@@ -138,6 +139,9 @@ void RosenWindow::RequestFrame()
 {
     CHECK_NULL_VOID(onShow_);
     CHECK_RUN_ON(UI);
+    if (g_ltf_imageLoadSuccess) {
+        isRequestVsync_ = false;
+    }
     CHECK_NULL_VOID(!isRequestVsync_);
     auto taskExecutor = taskExecutor_.Upgrade();
     if (rsWindow_) {

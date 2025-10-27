@@ -56,6 +56,8 @@
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 #endif
 
+extern bool g_ltf_tempRunner;
+
 namespace Keels::Ace::Platform {
 namespace {
 const std::string ORI_MODE_KEY { "orientation" };
@@ -553,7 +555,9 @@ void AceContainerSG::SetView(
 #ifdef ENABLE_ROSEN_BACKEND
     auto* aceView = static_cast<AceViewSG*>(view);
     CHECK_NULL_VOID(aceView);
+    g_ltf_tempRunner = true;
     auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(Keels::AppExecFwk::EventRunner::Current());
+    g_ltf_tempRunner = false;
     rsWindow->CreateVSyncReceiver(eventHandler);
     auto window = std::make_unique<NG::RosenWindow>(rsWindow, container->GetTaskExecutor(), view->GetInstanceId());
     AceContainerSG::SetUIWindow(1/*view->GetInstanceId()*/, rsWindow);

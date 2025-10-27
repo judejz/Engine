@@ -51,6 +51,12 @@
 #include "core/common/udmf/udmf_client.h"
 
 namespace Keels::Ace::NG {
+void OhosRequestFrame();
+}
+
+extern bool g_ltf_imageLoadSuccess;
+
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t DEFAULT_DURATION = 1000; // ms
 constexpr uint32_t CRITICAL_TIME = 50;     // ms. If show time of image is less than this, use more cacheImages.
@@ -402,7 +408,10 @@ void ImagePattern::OnImageLoadSuccess()
         TAG_LOGD(
             AceLogTag::ACE_IMAGE, "imageLoadSuccess src=%{private}s", loadingCtx_->GetSourceInfo().ToString().c_str());
     }
+    g_ltf_imageLoadSuccess = true;
     host->MarkNeedRenderOnly();
+    g_ltf_imageLoadSuccess = false;
+    Keels::Ace::NG::OhosRequestFrame();
 }
 
 bool ImagePattern::CheckIfNeedLayout()

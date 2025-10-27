@@ -781,10 +781,10 @@ bool Window::CreateVSyncReceiver(std::shared_ptr<AppExecFwk::EventHandler> handl
         return true;
     }
     auto& rsClient = Rosen::RSInterfaces::GetInstance();
-    receiver_ = rsClient.CreateVSyncReceiver("Window_Andorid", handler);
+    receiver_ = rsClient.CreateVSyncReceiver("Window_OHOS", handler);
     VsyncError ret = receiver_->Init();
     if (ret) {
-        LOGE("Window_Andorid: vsync receiver init failed: %{public}d", ret);
+        LOGE("Window_OHOS: vsync receiver init failed: %{public}d", ret);
         return false;
     }
     return true;

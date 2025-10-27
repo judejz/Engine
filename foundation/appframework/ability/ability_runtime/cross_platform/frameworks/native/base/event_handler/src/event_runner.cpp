@@ -33,6 +33,8 @@
 #include "singleton.h"
 #include "thread_local_data.h"
 
+bool g_ltf_tempRunner = false;
+
 namespace Keels {
 namespace AppExecFwk {
 namespace {
@@ -436,7 +438,7 @@ std::shared_ptr<EventRunner> EventRunner::Current()
         return runner;
     }
 
-    if (PlatformEventRunner::CheckCurrent()) {
+    if (PlatformEventRunner::CheckCurrent() || g_ltf_tempRunner) {
         HILOG_INFO("Current: Create platform event runner on this thread.");
 
         std::shared_ptr<EventRunner> sp(new EventRunner(true));

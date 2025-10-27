@@ -51,7 +51,7 @@ public:
         const std::string& instanceName, int32_t requestCode, int32_t resultCode, const std::string& wantParams);
     void ParseHspModuleJson(const std::string& moduleName);
 
-private:
+public:
     void ScheduleLaunchApplication(bool isCopyNativeLibs);
     bool CreateRuntime(const std::string& bundleName, bool isBundle, bool isCJApp);
     void ParseBundleComplete();

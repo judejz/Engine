@@ -26,6 +26,7 @@ template("ace_common_source_set") {
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit:appkit_native_config",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/cjruntime:cjruntime_config",
+      "//third_party/curl:curl_config_public",
     ]
 
     sources = [
@@ -78,6 +79,11 @@ template("ace_common_source_set") {
       "//foundation/appframework/arkui/uicontent:ace_uicontent_interface",
       "//foundation/distributeddatamgr/udmf/adapter:keels_udmf_data_napi",
     ]
+
+    if (target_os == "ohos_keels") {
+      # deps += ["//third_party/curl:curl"]       # source codes integration
+      deps += ["//third_party/curl:curl_shared"]  # dynamic library integration
+    }
 
     if (ace_use_new_skia) {
       deps += [ "$ace_flutter_engine_root:flutter_for_ng" ]

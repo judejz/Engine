@@ -17,8 +17,10 @@
 #define PIPELINE_START_H
 
 #include <ace/xcomponent/native_interface_xcomponent.h>
-#include <list>
 #include <functional>
+#include <list>
+
+#include "base/utils/macros.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -89,4 +91,13 @@ public:
 };
 
 
+namespace Keels::Ace::Platform {
+class ACE_EXPORT KeelsPipelineInitialize {
+public:
+    /**
+    * @brief 设置Module级缓存路径
+    */
+    static void SetCacheDir(const std::string& cacheDir);
+};
+} // Keels::Ace::Platform
 #endif // PIPELINE_START_H
