@@ -229,6 +229,7 @@ void RSRenderThread::Stop()
 
 void RSRenderThread::RecvTransactionData(std::unique_ptr<RSTransactionData>& transactionData)
 {
+    transactionData->DumpLog();
     {
         std::unique_lock<std::mutex> cmdLock(cmdMutex_);
         std::string str = "RecvCommands ptr:" + std::to_string(reinterpret_cast<uintptr_t>(transactionData.get()));
@@ -555,6 +556,10 @@ void RSRenderThread::Render()
         ROSEN_LOGE("RSRenderThread::Render, rootNode is nullptr");
         return;
     }
+    ROSEN_LOGD("RSRenderThread::Render() dump root RSRenderNode");
+    std::string str = "";
+    rootNode->DumpTree(0, str);
+    ROSEN_LOGD(str.c_str());
     if (visitor_ == nullptr) {
         visitor_ = std::make_shared<RSRenderThreadVisitor>();
     }

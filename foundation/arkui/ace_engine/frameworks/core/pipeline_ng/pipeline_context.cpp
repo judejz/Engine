@@ -1021,6 +1021,10 @@ void PipelineContext::RegisterRootEvent()
 void PipelineContext::SetupRootElement()
 {
     CHECK_RUN_ON(UI);
+    if (rootNode_) {
+        LOGW("PipelineContext::SetupRootElement already initialized.");
+        return;
+    }
     rootNode_ = FrameNode::CreateFrameNodeWithTree(
         V2::ROOT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), MakeRefPtr<RootPattern>());
     rootNode_->SetHostRootId(GetInstanceId());
@@ -1035,7 +1039,11 @@ void PipelineContext::SetupRootElement()
     auto rootFocusHub = rootNode_->GetOrCreateFocusHub();
     rootFocusHub->SetFocusType(FocusType::SCOPE);
     rootFocusHub->SetFocusable(true);
-    window_->SetRootFrameNode(rootNode_);
+    if (window_) {
+        window_->SetRootFrameNode(rootNode_);
+    } else {
+        LOGE("PipelineContext::SetupRootElement has no window to bind.");
+    }
     rootNode_->AttachToMainTree(false, this);
     auto stagePattern = ViewAdvancedRegister::GetInstance()->GeneratePattern(V2::STAGE_ETS_TAG);
     if (!stagePattern) {
@@ -1081,7 +1089,9 @@ void PipelineContext::SetupRootElement()
         DynamicCast<FrameNode>(installationFree_ ? stageNode->GetParent()->GetParent() : stageNode->GetParent()));
     fullScreenManager_ = MakeRefPtr<FullScreenManager>(rootNode_);
     selectOverlayManager_ = MakeRefPtr<SelectOverlayManager>(rootNode_);
-    fontManager_->AddFontObserver(selectOverlayManager_);
+    if (fontManager_) {
+        fontManager_->AddFontObserver(selectOverlayManager_);
+    }
     if (!privacySensitiveManager_) {
         privacySensitiveManager_ = MakeRefPtr<PrivacySensitiveManager>();
     }
@@ -1151,7 +1161,9 @@ void PipelineContext::SetupSubRootElement()
     overlayManager_ = MakeRefPtr<OverlayManager>(rootNode_);
     fullScreenManager_ = MakeRefPtr<FullScreenManager>(rootNode_);
     selectOverlayManager_ = MakeRefPtr<SelectOverlayManager>(rootNode_);
-    fontManager_->AddFontObserver(selectOverlayManager_);
+    if (fontManager_) {
+        fontManager_->AddFontObserver(selectOverlayManager_);
+    }
     dragDropManager_ = MakeRefPtr<DragDropManager>();
     focusManager_ = GetOrCreateFocusManager();
     postEventManager_ = MakeRefPtr<PostEventManager>();
@@ -1174,6 +1186,7 @@ void PipelineContext::SendEventToAccessibilityWithNode(
 
 const RefPtr<StageManager>& PipelineContext::GetStageManager()
 {
+    LOGD("PipelineContext::GetStageManager, stageManager_ = %{public}p", stageManager_.GetRawPtr());
     return stageManager_;
 }
 

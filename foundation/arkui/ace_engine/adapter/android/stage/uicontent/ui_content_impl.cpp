@@ -36,6 +36,7 @@
 #include "base/log/ace_trace.h"
 #include "base/log/event_report.h"
 #include "base/log/log.h"
+#include "base/log/dump_log.h"
 #include "base/perfmonitor/perf_monitor.h"
 #include "base/subwindow/subwindow_manager.h"
 #include "cj_utils/cj_utils.h"
@@ -46,6 +47,21 @@
 #include "core/common/container_scope.h"
 #include "core/event/touch_event.h"
 #include "core/image/image_file_cache.h"
+
+namespace {
+    uintptr_t(*thirdPartyUIContentHook_)();
+}
+#ifdef __cplusplus
+extern "C" {
+#endif
+// TODO: make this hook a formal API to third party frontend
+ACE_FORCE_EXPORT void RegisterThirdPartyUIContentHook(uintptr_t(*thirdPartyUIContentHook)())
+{
+    thirdPartyUIContentHook_ = thirdPartyUIContentHook;
+}
+#ifdef __cplusplus
+}
+#endif
 
 namespace Keels::Ace::Platform {
 namespace {
@@ -69,21 +85,21 @@ public:
 
     void OnFinish() const override
     {
-        LOGI("UIContent OnFinish");
+        LOGD("UIContent OnFinish");
         CHECK_NULL_VOID(onFinish_);
         onFinish_();
     }
 
     void OnStartAbility(const std::string& address) override
     {
-        LOGI("UIContent OnStartAbility");
+        LOGD("UIContent OnStartAbility");
         CHECK_NULL_VOID(onStartAbility_);
         onStartAbility_(address);
     }
 
     void OnStatusBarBgColorChanged(uint32_t color) override
     {
-        LOGI("UIContent OnStatusBarBgColorChanged");
+        LOGD("UIContent OnStatusBarBgColorChanged");
     }
 
 private:
@@ -126,7 +142,7 @@ public:
 
     void OnTouchOutside() override
     {
-        LOGI("window is touching outside. instance id is %{public}d", instanceId_);
+        LOGD("window is touching outside. instance id is %{public}d", instanceId_);
         auto container = Platform::AceContainerSG::GetContainer(instanceId_);
         CHECK_NULL_VOID(container);
         auto taskExecutor = container->GetTaskExecutor();
@@ -151,7 +167,7 @@ public:
 
     void AfterBackground() override
     {
-        LOGI("window is AfterBackground. The instance id is %{public}d", instanceId_);
+        LOGD("window is AfterBackground. The instance id is %{public}d", instanceId_);
         auto container = Platform::AceContainerSG::GetContainer(instanceId_);
         CHECK_NULL_VOID(container);
         auto taskExecutor = container->GetTaskExecutor();
@@ -171,22 +187,19 @@ private:
 
 UIContentImpl::UIContentImpl(Keels::AbilityRuntime::Platform::Context* context)
 {
+    LOGD("UIContentImpl construct, context: %{public}p", context);
     CHECK_NULL_VOID(context);
-    if (CJUtils::IsCJFrontendContext(context)) {
-        LOGD("UIContentImpl cj");
-        context_ = context->weak_from_this();
-        return;
-    }
+    context_ = context->weak_from_this();
 }
 
 void UIContentImpl::DestroyCallback() const
 {
+    LOGD("UIContentImpl::DestroyCallback called.");
     auto container = Platform::AceContainerSG::GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
     auto pipelineContext = container->GetPipelineContext();
     CHECK_NULL_VOID(pipelineContext);
     pipelineContext->SetNextFrameLayoutCallback(nullptr);
-    LOGI("DestroyCallback called.");
 }
 
 void UIContentImpl::InitializeByName(Keels::Rosen::Window* window, const std::string& name)
@@ -196,14 +209,68 @@ void UIContentImpl::InitializeByName(Keels::Rosen::Window* window, const std::st
 
 void UIContentImpl::InitializeInner(Keels::Rosen::Window* window, const std::string& url, bool isNamedRouter)
 {
+    LOGD("UIContentImpl::InitializeInner url = %{public}s, instanceId = %{public}d", startUrl_.c_str(), instanceId_);
     if (window) {
         CommonInitialize(window, url);
+    } else {
+        LOGE("UIContentImpl::InitializeInner, window = nullptr");
+        return;
     }
-    LOGI("InitializeInner startUrl = %{public}s", startUrl_.c_str());
 
-    Platform::AceContainerSG::RunPage(instanceId_,
-        Platform::AceContainerSG::GetContainer(instanceId_)->GeneratePageId(), startUrl_, "", isNamedRouter);
-    LOGI("InitializeInner RunPage UIContentImpl done.");
+    auto container = Platform::AceContainerSG::GetContainer(instanceId_);
+    if (!container) {
+        LOGE("UIContentImpl::InitializeInner, container = nullptr");
+        return;
+    }
+
+    if (!startUrl_.empty()) {
+        Platform::AceContainerSG::RunPage(instanceId_, container->GeneratePageId(), startUrl_, "", isNamedRouter);
+    } else { // third party frontend will have startUrl_ empty
+        auto pipelineBase = container->GetPipelineContext();
+        if (!pipelineBase) {
+            LOGE("UIContentImpl::InitializeInner, pipelineBase = nullptr");
+            return;
+        }
+
+        ContainerScope scope(instanceId_);
+        // Use async mount task to ensure SetupRootElement task finished.
+        auto mountTask = [pipelineBase]() {
+            LOGD("execute mountTask");
+            // only one Child class of PipelineBase for now, so static_cast is safe
+            auto pipelineContext = static_cast<NG::PipelineContext*>(pipelineBase.GetRawPtr());
+            auto stageManager = pipelineContext->GetStageManager();
+            if (!stageManager) {
+                LOGE("UIContentImpl::InitializeInner, stageManager = nullptr");
+                return;
+            }
+            auto stageNode = stageManager->GetStageNode();
+            if (!stageNode) {
+                LOGE("UIContentImpl::InitializeInner, stageNode = nullptr");
+                return;
+            }
+
+            if (!thirdPartyUIContentHook_) {
+                LOGE("UIContentImpl::InitializeInner, thirdPartyUIContentHook not registered");
+                return;
+            }
+            LOGD("UIContentImpl::InitializeInner invoke UI content hook");
+            auto thirdPartyUIContentRoot = thirdPartyUIContentHook_();
+            if (!thirdPartyUIContentRoot) {
+                LOGE("UIContentImpl::InitializeInner, thirdPartyUIContentRoot not created");
+                return;
+            }
+            RefPtr<NG::UINode> node = nullptr;
+            node = reinterpret_cast<NG::UINode*>(thirdPartyUIContentRoot);
+            // TODO: validate the thirdPartyUIContentRoot
+            stageNode->AddChild(node);
+
+            stageNode->LogTree();
+            LOGD("execute mountTask end.");
+        };
+
+        pipelineBase->GetTaskExecutor()->PostTask(mountTask, TaskExecutor::TaskType::UI, "MountThirdPartyUIContent");
+    }
+    LOGD("UIContentImpl::InitializeInner done.");
 }
 
 void UIContentImpl::Initialize(Keels::Rosen::Window* window, const std::string& url)
@@ -245,14 +312,14 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
     auto bundleName = info != nullptr ? info->bundleName : "";
     std::string moduleHapPath = info != nullptr ? info->hapPath : "";
     std::string pageProfile;
-    LOGI("Initialize UIContent isModelJson:%{public}s", isModelJson ? "true" : "false");
+    LOGD("Initialize UIContent isModelJson:%{public}s", isModelJson ? "true" : "false");
     if (isModelJson) {
         auto hapPath = info != nullptr ? info->hapPath : "";
         hapPath = hapPath.empty() ? "keels/" + moduleName : hapPath;
         if (hapPath.at(hapPath.size() - 1) == '/') {
             hapPath = hapPath.substr(0, hapPath.size() - 1);
         }
-        LOGI("hapPath:%{public}s", hapPath.c_str());
+        LOGD("hapPath:%{public}s", hapPath.c_str());
         // first use hap provider
         if (assetManagerImpl && !hapPath.empty()) {
             auto assetProvider = AbilityRuntime::Platform::StageAssetProvider::GetInstance();
@@ -295,7 +362,7 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
             if (pageProfile.compare(0, profilePrefix.size(), profilePrefix) == 0) {
                 pageProfile = pageProfile.substr(profilePrefix.length()).append(".json");
             }
-            LOGI("In stage mode, pageProfile:%{public}s", pageProfile.c_str());
+            LOGD("In stage mode, pageProfile:%{public}s", pageProfile.c_str());
         } else {
             LOGE("In stage mode, can't get hap info.");
         }
@@ -304,8 +371,12 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
     // create container
     if (info) {
         instanceId_ = window->IsSubWindow() ? window->GetWindowId() : info->instanceId;
-        LOGI("acecontainer init instanceId_:%{public}d", instanceId_);
+        LOGD("acecontainer init instanceId_:%{public}d", instanceId_);
         Ace::Platform::UIContent::AddUIContent(instanceId_, this);
+    } else {
+        // third party frontend has no info
+        instanceId_ = window->GetWindowId();
+        LOGD("acecontainer init instanceId_:%{public}d", instanceId_);
     }
 
     AceTraceBegin("CreateAndInitConatienr");
@@ -322,11 +393,11 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
                     Keels::AbilityRuntime::Platform::Context::ConvertTo<Keels::AbilityRuntime::Platform::AbilityContext>(
                         sharedContext);
                 if (abilityContext) {
-                    LOGI("callback abilitycontext to terminate self.");
+                    LOGD("callback abilitycontext to terminate self.");
                     abilityContext->TerminateSelf();
                 }
             },
-            [](const std::string& address) { LOGI("start ability with url = %{private}s", address.c_str()); }),
+            [](const std::string& address) { LOGD("start ability with url = %{private}s", address.c_str()); }),
         true);
 
     CHECK_NULL_VOID(container);
@@ -334,13 +405,13 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
     ContainerScope::Add(instanceId_);
     container->SetWindowName(window_->GetWindowName());
     container->SetWindowId(window_->GetWindowId());
-    container->SetInstanceName(info->name);
-    container->SetHostClassName(info->name);
+    container->SetInstanceName(info ? info->name : "");
+    container->SetHostClassName(info ? info->name : "");
     if (isCJFrontend) {
-        LOGI("settings:cj frontend set UsingSharedRuntime.");
+        LOGD("settings:cj frontend set UsingSharedRuntime.");
         container->GetSettings().SetUsingSharedRuntime(true);
     } else {
-        LOGI("settings:set not UsingSharedRuntime.");
+        LOGD("settings:set not UsingSharedRuntime.");
         container->GetSettings().SetUsingSharedRuntime(false);
     }
     container->SetPageProfile(pageProfile);
@@ -364,7 +435,7 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
     container->SetBundlePath(context->GetBundleCodeDir());
     container->SetFilesDataPath(context->GetFilesDir());
     container->SetModuleName(moduleName);
-    container->SetIsModule(info->compileMode == AppExecFwk::CompileMode::ES_MODULE);
+    container->SetIsModule(info ? info->compileMode == AppExecFwk::CompileMode::ES_MODULE : false);
     if (!isCJFrontend) {
         container->SetPageUrlChecker(AceType::MakeRefPtr<PageUrlCheckerAndroid>());
     }
@@ -397,7 +468,7 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
     if (isModelJson) {
         auto pipeline = container->GetPipelineContext();
         if (pipeline && appInfo) {
-            LOGI("SetMinPlatformVersion code is %{public}d", appInfo->apiCompatibleVersion);
+            LOGD("SetMinPlatformVersion code is %{public}d", appInfo->apiCompatibleVersion);
             pipeline->SetMinPlatformVersion(appInfo->apiCompatibleVersion);
         }
     }
@@ -405,12 +476,12 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
 
 void UIContentImpl::InitOnceAceInfo()
 {
-    LOGI("Initialize UIContentImpl start.");
+    LOGD("Initialize UIContentImpl start.");
     auto context = context_.lock();
     CHECK_NULL_VOID(context);
     static std::once_flag onceFlag;
     std::call_once(onceFlag, [&context]() {
-        LOGI("Initialize for current process.");
+        LOGD("Initialize for current process.");
         Container::UpdateCurrent(INSTANCE_ID_PLATFORM);
         AceApplicationInfo::GetInstance().SetProcessName(context->GetBundleName());
         AceApplicationInfo::GetInstance().SetPackageName(context->GetBundleName());
@@ -439,15 +510,15 @@ void UIContentImpl::InitAceInfoFromResConfig()
             AceApplicationInfo::GetInstance().SetLocale((language == nullptr) ? "" : language,
                 (region == nullptr) ? "" : region, (script == nullptr) ? "" : script, "");
         } else {
-            LOGI("localeInfo is nullptr, set localeInfo to default");
+            LOGD("localeInfo is nullptr, set localeInfo to default");
             AceApplicationInfo::GetInstance().SetLocale("", "", "", "");
         }
         if (resConfig->GetColorMode() == Keels::Global::Resource::ColorMode::DARK) {
             SystemProperties::SetColorMode(ColorMode::DARK);
-            LOGI("UIContent set dark mode");
+            LOGD("UIContent set dark mode");
         } else {
             SystemProperties::SetColorMode(ColorMode::LIGHT);
-            LOGI("UIContent set light mode");
+            LOGD("UIContent set light mode");
         }
         if (resConfig->GetDirection() == Keels::Global::Resource::Direction::DIRECTION_VERTICAL) {
             SystemProperties::SetDeviceOrientation(ORIENTATION_PORTRAIT);
@@ -463,7 +534,7 @@ void UIContentImpl::InitAceInfoFromResConfig()
                 config->GetItem(Keels::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DENSITYDPI);
             if (!densityDpi.empty()) {
                 density = std::stoi(densityDpi) / DPI_BASE;
-                LOGI("UIContent configDensity %{public}f", density);
+                LOGD("UIContent configDensity %{public}f", density);
             }
         }
         SystemProperties::SetResolution(density);
@@ -546,13 +617,13 @@ uint32_t UIContentImpl::GetBackgroundColor()
         },
         TaskExecutor::TaskType::UI, "KeelsUIContentImplGetBackgroundColor");
 
-    LOGI("UIContentImpl::GetBackgroundColor, value is %{public}u", bgColor);
+    LOGD("UIContentImpl::GetBackgroundColor, value is %{public}u", bgColor);
     return bgColor;
 }
 
 void UIContentImpl::SetBackgroundColor(uint32_t color)
 {
-    LOGI("UIContentImpl: SetBackgroundColor color is %{public}u", color);
+    LOGD("UIContentImpl: SetBackgroundColor color is %{public}u", color);
     auto container = AceEngine::Get().GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
 
@@ -575,12 +646,12 @@ bool UIContentImpl::ProcessBackPressed()
     CHECK_NULL_RETURN(container, false);
 
     PerfMonitor::GetPerfMonitor()->RecordInputEvent(LAST_UP, UNKNOWN_SOURCE, 0);
-    LOGI("UIContentImpl::ProcessBackPressed AceContainerSG");
+    LOGD("UIContentImpl::ProcessBackPressed AceContainerSG");
     if (Platform::AceContainerSG::OnBackPressed(instanceId_)) {
-        LOGI("UIContentImpl::ProcessBackPressed AceContainerSG return true");
+        LOGD("UIContentImpl::ProcessBackPressed AceContainerSG return true");
         return true;
     }
-    LOGI("ProcessBackPressed: Platform::AceContainerSG::OnBackPressed return false");
+    LOGD("ProcessBackPressed: Platform::AceContainerSG::OnBackPressed return false");
     return false;
 }
 
@@ -597,7 +668,7 @@ bool UIContentImpl::ProcessBasicEvent(const std::vector<TouchEvent>& touchEvents
 
 bool UIContentImpl::ProcessPointerEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
-    LOGI("UIContentImpl::ProcessPointerEvent called");
+    LOGD("UIContentImpl::ProcessPointerEvent called");
     auto container = AceEngine::Get().GetContainer(instanceId_);
     CHECK_NULL_RETURN(container, false);
 
@@ -609,7 +680,7 @@ bool UIContentImpl::ProcessPointerEvent(const std::shared_ptr<Keels::MMI::Pointe
 
 bool UIContentImpl::ProcessMouseEvent(const std::vector<uint8_t>& data)
 {
-    LOGI("UIContentImpl::ProcessMouseEvent called");
+    LOGD("UIContentImpl::ProcessMouseEvent called");
     auto container = AceEngine::Get().GetContainer(instanceId_);
     CHECK_NULL_RETURN(container, false);
 
@@ -621,7 +692,7 @@ bool UIContentImpl::ProcessMouseEvent(const std::vector<uint8_t>& data)
 bool UIContentImpl::ProcessKeyEvent(int32_t keyCode, int32_t keyAction, int32_t repeatTime, int64_t timeStamp,
     int64_t timeStampStart, int32_t metaKey, int32_t sourceDevice, int32_t deviceId, std::string msg)
 {
-    LOGI("UIContentImpl: OnKeyUp called");
+    LOGD("UIContentImpl: OnKeyUp called");
     auto container = AceEngine::Get().GetContainer(instanceId_);
     CHECK_NULL_RETURN(container, false);
 
@@ -634,7 +705,7 @@ bool UIContentImpl::ProcessKeyEvent(int32_t keyCode, int32_t keyAction, int32_t 
 
 void UIContentImpl::UpdateConfiguration(const std::shared_ptr<Keels::AbilityRuntime::Platform::Configuration>& config)
 {
-    LOGI("UIContentImpl: UpdateConfiguration called");
+    LOGD("UIContentImpl: UpdateConfiguration called");
     CHECK_NULL_VOID(config);
     auto container = Platform::AceContainerSG::GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
@@ -652,12 +723,12 @@ void UIContentImpl::UpdateConfiguration(const std::shared_ptr<Keels::AbilityRunt
             container->UpdateConfiguration(colorMode, direction, densityDpi, language);
         },
         TaskExecutor::TaskType::UI, "KeelsUicontentUpdateConfiguration");
-    LOGI("UIContentImpl: UpdateConfiguration called End");
+    LOGD("UIContentImpl: UpdateConfiguration called End");
 }
 
 void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, Keels::Rosen::WindowSizeChangeReason reason)
 {
-    LOGI("UIContentImpl: UpdateViewportConfig %{public}s", config.ToString().c_str());
+    LOGD("UIContentImpl: UpdateViewportConfig %{public}s", config.ToString().c_str());
     ACE_SCOPED_TRACE("UpdateViewportConfig %s", config.ToString().c_str());
 
     auto orientation = config.Height() >= config.Width() ? ORIENTATION_PORTRAIT : ORIENTATION_LANDSCAPE;
@@ -687,7 +758,7 @@ void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, Keels::Ro
 // Control filtering
 bool UIContentImpl::GetAllComponents(NodeId nodeID, Keels::Ace::Platform::ComponentInfo& components)
 {
-    LOGI("UIContentImpl::GetAllComponents enter.");
+    LOGD("UIContentImpl::GetAllComponents enter.");
     auto container = Platform::AceContainerSG::GetContainer(instanceId_);
     CHECK_NULL_RETURN(container, false);
     if (container->GetPipelineContext()) {
@@ -698,11 +769,11 @@ bool UIContentImpl::GetAllComponents(NodeId nodeID, Keels::Ace::Platform::Compon
             auto accessibilityManagerImpl =
                 AceType::DynamicCast<Keels::Ace::Framework::AccessibilityManagerImpl>(accessibilityNodeManager);
             auto ret = accessibilityManagerImpl->GetAllComponents(nodeID, components);
-            LOGI("UIContentImpl::GetAllComponents ret = %d", ret);
+            LOGD("UIContentImpl::GetAllComponents ret = %d", ret);
             return ret;
         }
     }
-    LOGI("UIContentImpl::GetAllComponents exit.");
+    LOGD("UIContentImpl::GetAllComponents exit.");
     return false;
 }
 
@@ -725,7 +796,7 @@ void UIContentImpl::SetNextFrameLayoutCallback(std::function<void()>&& callback)
 
 void UIContentImpl::NotifyMemoryLevel(int32_t level)
 {
-    LOGI("Receive Memory level notification, level: %{public}d", level);
+    LOGD("Receive Memory level notification, level: %{public}d", level);
     auto container = Platform::AceContainerSG::GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
     auto pipelineContext = container->GetPipelineContext();
@@ -736,7 +807,7 @@ void UIContentImpl::NotifyMemoryLevel(int32_t level)
 
 void UIContentImpl::NotifySurfaceCreated()
 {
-    LOGI("UIContentImpl: NotifySurfaceCreated called.");
+    LOGD("UIContentImpl: NotifySurfaceCreated called.");
     auto container = AceEngine::Get().GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
     auto pipeline = container->GetPipelineContext();
@@ -750,7 +821,7 @@ void UIContentImpl::NotifySurfaceCreated()
 
 void UIContentImpl::NotifySurfaceDestroyed()
 {
-    LOGI("UIContentImpl: NotifySurfaceDestroyed called.");
+    LOGD("UIContentImpl: NotifySurfaceDestroyed called.");
     auto container = AceEngine::Get().GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
     auto aceView = static_cast<Platform::AceViewSG*>(container->GetView());
@@ -768,7 +839,7 @@ std::unique_ptr<UIContent> UIContent::Create(Keels::AbilityRuntime::Platform::Co
 void UIContentImpl::InitializeSubWindow()
 {
     CHECK_NULL_VOID(window_);
-    LOGI("The window name is %{public}s", window_->GetWindowName().c_str());
+    LOGD("The window name is %{public}s", window_->GetWindowName().c_str());
 
     instanceId_ = window_->GetWindowId();
     std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo;
@@ -779,7 +850,7 @@ void UIContentImpl::InitializeSubWindow()
     auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, frontendType, runtimeContext,
         abilityInfo, std::make_unique<ContentEventCallback>([] {
             // Sub-window ,just return.
-            LOGI("Content event callback");
+            LOGD("Content event callback");
         }),
         false, true);
 

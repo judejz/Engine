@@ -38,6 +38,7 @@ namespace {} // namespace
 
 AceViewSG* AceViewSG::CreateView(int32_t instanceId)
 {
+    LOGI("new AceViewSG");
     auto* aceView = new AceViewSG(instanceId);
     if (aceView != nullptr) {
         aceView->IncRefCount();

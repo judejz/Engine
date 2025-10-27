@@ -111,12 +111,14 @@ void AceEngine::InitJsDumpHeadSignal()
 
 void AceEngine::AddContainer(int32_t instanceId, const RefPtr<Container>& container)
 {
+    LOGD("AceEngine::AddContainer instanceId = %{public}d", instanceId);
     std::unique_lock<std::shared_mutex> lock(mutex_);
     containerMap_.try_emplace(instanceId, container);
 }
 
 void AceEngine::RemoveContainer(int32_t instanceId)
 {
+    LOGD("AceEngine::RemoveContainer instanceId = %{public}d", instanceId);
     size_t num = 0;
     {
         std::unique_lock<std::shared_mutex> lock(mutex_);

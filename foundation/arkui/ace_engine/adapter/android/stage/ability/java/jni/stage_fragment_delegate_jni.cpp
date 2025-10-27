@@ -87,7 +87,7 @@ void StageFragmentDelegateJni::AttachFragment(JNIEnv* env, jclass myclass, jstri
         LOGE("instanceName is nullptr");
         return;
     }
-    AbilityContextAdapter::GetInstance()->AddStageActivity(instanceName, object);
+    AbilityContextAdapter::GetInstance()->AddActivity(instanceName, object);
     env->ReleaseStringUTFChars(jinstanceName, instanceName);
 }
 

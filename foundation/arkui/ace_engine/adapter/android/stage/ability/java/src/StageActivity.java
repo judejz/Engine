@@ -121,7 +121,7 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
         }
 
         activityDelegate = new StageActivityDelegate();
-        activityDelegate.attachStageActivity(getInstanceName(), this);
+        activityDelegate.attachActivity(getInstanceName(), this);
         getIntentToCreateDelegator(intent);
         Trace.beginSection("createWindowView");
         windowView = new WindowView(this);

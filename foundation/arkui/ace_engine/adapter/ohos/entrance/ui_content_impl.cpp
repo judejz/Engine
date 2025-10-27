@@ -1563,6 +1563,7 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
         auto extensionContext =
             Keels::AbilityRuntime::Context::ConvertTo<Keels::AbilityRuntime::ExtensionContext>(context);
         if (!extensionContext) {
+            LOGE("UIContent::CommonInitialize: abilityContext null and ConvertTo ExtensionContext failed.");
             return UIContentErrorCode::NULL_POINTER;
         }
         info = extensionContext->GetAbilityInfo();
@@ -1572,11 +1573,11 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
     }
     RefPtr<AssetManagerImpl> assetManagerImpl = Referenced::MakeRefPtr<AssetManagerImpl>();
     bool isModelJson = info != nullptr ? info->isModuleJson : false;
-    std::string moduleName = info != nullptr ? info->moduleName : "";
+    std::string moduleName = info != nullptr ? info->moduleName : "unnamedModule";
     auto appInfo = context->GetApplicationInfo();
-    auto bundleName = info != nullptr ? info->bundleName : "";
-    auto abilityName = info != nullptr ? info->name : "";
-    std::string moduleHapPath = info != nullptr ? info->hapPath : "";
+    auto bundleName = info != nullptr ? info->bundleName : "unnamedBundle";
+    auto abilityName = info != nullptr ? info->name : "unnamedAbility";
+    std::string moduleHapPath = info != nullptr ? info->hapPath : "noHapPath";
     std::string resPath;
     std::string pageProfile;
     LOGI("[%{public}s][%{public}s][%{public}d]: Initialize UIContent isModelJson:%{public}s", bundleName_.c_str(),
@@ -1744,16 +1745,30 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
     container->SetHapPath(hapPath);
     container->SetAssetManager(assetManagerImpl);
 
+    std::string resolvedBundleName;
+    std::string resolvedModuleName;
+    bool isEsModule = false;
+
+    if (hapModuleInfo) {
+        resolvedBundleName = hapModuleInfo->bundleName;
+        resolvedModuleName = hapModuleInfo->moduleName;
+        isEsModule = hapModuleInfo->compileMode == AppExecFwk::CompileMode::ES_MODULE;
+    } else {
+        resolvedBundleName = bundleName;
+        resolvedModuleName = moduleName;
+    }
+
     container->SetBundlePath(context->GetBundleCodeDir());
     container->SetFilesDataPath(context->GetFilesDir());
-    container->SetBundleName(hapModuleInfo->bundleName);
-    container->SetModuleName(hapModuleInfo->moduleName);
-    container->SetIsModule(hapModuleInfo->compileMode == AppExecFwk::CompileMode::ES_MODULE);
+    container->SetBundleName(resolvedBundleName);
+    container->SetModuleName(resolvedModuleName);
+    container->SetIsModule(isEsModule);
     container->SetApiTargetVersion(apiTargetVersion);
 
     // for atomic service
-    container->SetInstallationFree(hapModuleInfo && hapModuleInfo->installationFree);
-    if (hapModuleInfo->installationFree) {
+    const bool installationFree = hapModuleInfo && hapModuleInfo->installationFree;
+    container->SetInstallationFree(installationFree);
+    if (installationFree) {
         container->SetSharePanelCallback(
             [context = context_](const std::string& bundleName, const std::string& abilityName) {
                 auto sharedContext = context.lock();
@@ -1763,10 +1778,10 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
                 CHECK_NULL_VOID(abilityContext);
                 auto abilityInfo = abilityContext->GetAbilityInfo();
                 AAFwk::Want want;
-                want.SetParam("abilityName", abilityInfo->name);
-                want.SetParam("bundleName", abilityInfo->bundleName);
-                want.SetParam("moduleName", abilityInfo->moduleName);
-                want.SetParam("hostPkgName", abilityInfo->bundleName);
+                want.SetParam("abilityName", abilityInfo ? abilityInfo->name : "unnamedAbility");
+                want.SetParam("bundleName", abilityInfo ? abilityInfo->bundleName : "unnamedBundle");
+                want.SetParam("moduleName", abilityInfo ? abilityInfo->moduleName : "unnamedModule");
+                want.SetParam("hostPkgName", abilityInfo ? abilityInfo->bundleName : "unnamedHostPkg");
                 want.SetElementName(bundleName, abilityName);
                 abilityContext->StartAbility(want, REQUEST_CODE);
             });

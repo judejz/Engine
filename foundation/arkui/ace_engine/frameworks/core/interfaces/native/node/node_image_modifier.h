@@ -18,7 +18,11 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace Keels::Ace::NG::NodeModifier {
+namespace Keels::Ace {
+// defined in openharmony repo: core/components/image/image_component.h
+constexpr int32_t COLOR_FILTER_MATRIX_SIZE = 20;
+
+namespace NG::NodeModifier {
 const ArkUIImageModifier* GetImageModifier();
 const CJUIImageModifier* GetCJUIImageModifier();
 void SetImageOnComplete(ArkUINodeHandle node, void* extraParam);
@@ -31,4 +35,5 @@ void ResetImageOnError(ArkUINodeHandle node);
 void ResetImageOnSvgPlayFinish(ArkUINodeHandle node);
 void ResetImageOnDownloadProgress(ArkUINodeHandle node);
 } // namespace Keels::Ace::NG::NodeModifier
+} // namespace Keels::Ace
 #endif
