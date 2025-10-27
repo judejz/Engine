@@ -17,8 +17,10 @@
 #define PIPELINE_START_H
 
 #include <ace/xcomponent/native_interface_xcomponent.h>
-#include <list>
 #include <functional>
+#include <list>
+
+#include "base/utils/macros.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -56,8 +58,6 @@ void KeelsSetDisplayDensity(double displayDensity);
 }
 #endif
 
-
-
 class XComponentContainer {
 public:
     XComponentContainer(OH_NativeXComponent* n, void* w=nullptr) : nativeXComponent_(n), window_(w), width_(0), height_(0), created_(false), createNodes_(nullptr) {}
@@ -84,9 +84,15 @@ public:
     static void OnInit(OH_NativeXComponent* x) ;
     static bool OnPrePipelineStarted(OH_NativeXComponent* x, void* w, uint64_t width, uint64_t height, const std::function<void()> &fun);
     static void OnSurfaceDestroyed(OH_NativeXComponent* x, void* w);
-
-
 };
 
-
+namespace Keels::Ace::Platform {
+class ACE_EXPORT KeelsPipelineInitialize {
+public:
+    /**
+    * @brief 设置Module级缓存路径
+    */
+    static void SetCacheDir(const std::string& cacheDir);
+};
+} // Keels::Ace::Platform
 #endif // PIPELINE_START_H

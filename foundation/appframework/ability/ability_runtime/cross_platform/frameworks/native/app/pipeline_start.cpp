@@ -1,13 +1,16 @@
 // ohos platform
 #ifdef OHOS_KEELS_PLATFORM
 #include "pipeline_start.h"
-#include <napi/native_api.h>
-#include <hilog/log.h>
-#include <thread>
+
 #include <ace/xcomponent/native_interface_xcomponent.h>
-#include "foundation/arkui/ace_engine/frameworks/base/utils/system_properties.h"
-#include "base/thread/background_task_executor.h"
+#include <hilog/log.h>
+#include <napi/native_api.h>
+#include <thread>
+
 #include "app_main.h"
+#include "base/thread/background_task_executor.h"
+#include "foundation/arkui/ace_engine/adapter/ohos_keels/stage/ability/stage_asset_provider.h"
+#include "foundation/arkui/ace_engine/frameworks/base/utils/system_properties.h"
 
 namespace Keels {
 namespace Rosen {
@@ -181,9 +184,11 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
         OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "XComponentContainer::OnPrePipelineStarted return false");
         return;
     }
-    Keels::Rosen::CreateOhosWindow(window, width, height);
-    Keels::Rosen::RestRsRenderThreadWaitingFlag();
+    // [TODO] post task in 'DispatchOnCreate' and 'DispatchOnForeground' are failed right now. Support them later.
     Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
+    Keels::Rosen::CreateOhosWindow(window, width, height);
+    Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnForeground("keels");
+    Keels::Rosen::RestRsRenderThreadWaitingFlag();
     Keels::Rosen::WaitForRSRenderThreadInit();
     Keels::Ace::NG::OhosInitializeRenderPipeline();
     g_isSelfRenderingReady = true;
@@ -199,9 +204,10 @@ static void ohosOnSurfaceCreatedx(OH_NativeXComponent *component, void *window) 
         OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "XComponentContainer::OnPrePipelineStarted return false");
         return;
     }
-    Keels::Rosen::CreateOhosWindow(window, width, height);
-    Keels::Rosen::RestRsRenderThreadWaitingFlag();
     Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
+    Keels::Rosen::CreateOhosWindow(window, width, height);
+    Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnForeground("keels");
+    Keels::Rosen::RestRsRenderThreadWaitingFlag();
     Keels::Rosen::WaitForRSRenderThreadInit();
     Keels::Ace::NG::OhosCreateFrameNodeTree();
 }
@@ -319,5 +325,12 @@ static napi_module ohosModule = {
 };
 
 extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_module_register(&ohosModule); }
+
+namespace Keels::Ace::Platform {
+void KeelsPipelineInitialize::SetCacheDir(const std::string& cacheDir)
+{
+    AbilityRuntime::Platform::StageAssetProvider::GetInstance()->SetCacheDir(cacheDir);
+}
+}
 
 #endif
