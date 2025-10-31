@@ -173,6 +173,7 @@ public:
     bool IsCallingPidValid(
         pid_t callingPid, const RSRenderNodeMap& nodeMap, pid_t& conflictCommandPid, std::string& commandMapDesc) const;
 
+    void DumpLog() const;
 private:
     void AddCommand(std::unique_ptr<RSCommand>& command, NodeId nodeId, FollowType followType);
     void AddCommand(std::unique_ptr<RSCommand>&& command, NodeId nodeId, FollowType followType);

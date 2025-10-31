@@ -62,6 +62,7 @@ static std::mutex g_vsyncCallbackMutex;
 
 std::shared_ptr<RSUIDirector> RSUIDirector::Create()
 {
+    ROSEN_LOGD("RSUIDirector::Create");
     return std::shared_ptr<RSUIDirector>(new RSUIDirector());
 }
 
@@ -246,6 +247,7 @@ void RSUIDirector::AttachSurface()
 {
     auto node = RSNodeMap::Instance().GetNode<RSRootNode>(root_);
     auto surfaceNode = surfaceNode_.lock();
+    ROSEN_LOGD("RSUIDirector::AttachSurface RSRootNode %{public}p surfaceNode %{public}p", node.get(), surfaceNode.get());
     if (node != nullptr && surfaceNode != nullptr) {
         node->AttachRSSurfaceNode(surfaceNode);
         ROSEN_LOGD("RSUIDirector::AttachSurface [%{public}" PRIu64, surfaceNode->GetId());

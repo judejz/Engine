@@ -329,5 +329,140 @@ std::string RSTransactionData::PrintCommandMapDesc(
     return commandMapDesc;
 }
 
+class RSNode;
+const int32_t GetFrameNodeId(NodeId id);
+const std::string GetFrameNodeTag(NodeId id);
+
+const char* RSCommandTypeToString(uint16_t type) {
+    switch (type) {
+        case BASE_NODE: return "BASE_NODE";
+        case RS_NODE: return "RS_NODE";
+        case CANVAS_NODE: return "CANVAS_NODE";
+        case SURFACE_NODE: return "SURFACE_NODE";
+        case PROXY_NODE: return "PROXY_NODE";
+        case ROOT_NODE: return "ROOT_NODE";
+        case DISPLAY_NODE: return "DISPLAY_NODE";
+        case EFFECT_NODE: return "EFFECT_NODE";
+        case CANVAS_DRAWING_NODE: return "CANVAS_DRAWING_NODE";
+        case ANIMATION: return "ANIMATION";
+        case RS_NODE_SYNCHRONOUS_READ_PROPERTY: return "RS_NODE_SYNCHRONOUS_READ_PROPERTY";
+        case RS_NODE_SYNCHRONOUS_GET_VALUE_FRACTION: return "RS_NODE_SYNCHRONOUS_GET_VALUE_FRACTION";
+        case FRAME_RATE_LINKER: return "FRAME_RATE_LINKER";
+        default: return "UnknownCommandType";
+    }
+}
+
+static const char* RSNodeCommandTypeToString(uint16_t type) {
+    switch (type) {
+        case 0: return "ADD_MODIFIER";
+        case 1: return "REMOVE_MODIFIER";
+        case 2: return "UPDATE_MODIFIER_BOOL";
+        case 3: return "UPDATE_MODIFIER_FLOAT";
+        case 4: return "UPDATE_MODIFIER_INT";
+        case 5: return "UPDATE_MODIFIER_COLOR";
+        case 6: return "UPDATE_MODIFIER_GRAVITY";
+        case 7: return "UPDATE_MODIFIER_MATRIX3F";
+        case 8: return "UPDATE_MODIFIER_QUATERNION";
+        case 9: return "UPDATE_MODIFIER_FILTER_PTR";
+        case 10: return "UPDATE_MODIFIER_IMAGE_PTR";
+        case 11: return "UPDATE_MODIFIER_MASK_PTR";
+        case 12: return "UPDATE_MODIFIER_PATH_PTR";
+        case 13: return "UPDATE_MODIFIER_DYNAMIC_BRIGHTNESS";
+        case 14: return "UPDATE_MODIFIER_GRADIENT_BLUR_PTR";
+        case 15: return "UPDATE_MODIFIER_EMITTER_UPDATER_PTR";
+        case 16: return "UPDATE_MODIFIER_NOISE_FIELD_PTR";
+        case 17: return "UPDATE_MODIFIER_SHADER_PTR";
+        case 18: return "UPDATE_MODIFIER_VECTOR2F";
+        case 19: return "UPDATE_MODIFIER_VECTOR4_BORDER_STYLE";
+        case 20: return "UPDATE_MODIFIER_VECTOR4_COLOR";
+        case 21: return "UPDATE_MODIFIER_VECTOR4F";
+        case 22: return "UPDATE_MODIFIER_RRECT";
+        case 23: return "UPDATE_MODIFIER_DRAW_CMD_LIST";
+        case 24: return "UPDATE_MODIFIER_DRAWING_MATRIX";
+        case 25: return "SET_FREEZE";
+        case 26: return "SET_DRAW_REGION";
+        case 27: return "SET_OUT_OF_PARENT";
+        case 28: return "SET_TAKE_SURFACE_CAPTURE_FOR_UI_FLAG";
+        case 29: return "REGISTER_GEOMETRY_TRANSITION";
+        case 30: return "UNREGISTER_GEOMETRY_TRANSITION";
+        case 31: return "MARK_NODE_GROUP";
+        case 32: return "MARK_NODE_SINGLE_FRAME_COMPOSER";
+        case 33: return "MARK_SUGGEST_OPINC_NODE";
+        case 34: return "MARK_UIFIRST_NODE";
+        case 35: return "SET_NODE_NAME";
+        case 36: return "UPDATE_MODIFIER_MOTION_BLUR_PTR";
+        case 37: return "UPDATE_MODIFIER_MAGNIFIER_PTR";
+        case 38: return "UPDATE_MODIFIER_WATER_RIPPLE";
+        case 39: return "UPDATE_MODIFIER_FLY_OUT";
+        case 40: return "REMOVE_ALL_MODIFIERS";
+        default: return "UnknownRSNodeCommandType";
+    }
+}
+
+static const char* RSCanvasNodeCommandTypeToString(uint16_t type) {
+    switch (type) {
+        case 0: return "CANVAS_NODE_CREATE";
+        case 1: return "CANVAS_NODE_UPDATE_RECORDING";
+        case 2: return "CANVAS_NODE_CLEAR_RECORDING";
+        default: return "UnknownSubCommandType";
+    }
+}
+
+static const char* RSRootNodeCommandTypeToString(uint16_t type) {
+    switch (type) {
+        case 0: return "ROOT_NODE_CREATE";
+        case 1: return "ROOT_NODE_ATTACH";
+        case 2: return "ATTACH_TO_UNI_SURFACENODE";
+        case 3: return "SET_ENABLE_RENDER";
+        case 4: return "UPDATE_SUGGESTED_BUFFER_SIZE";
+        default: return "UnknownRSRootNodeCommandType";
+    }
+}
+
+static const char* RSBaseNodeCommandTypeToString(uint16_t type) {
+    switch (type) {
+        case 0: return "BASE_NODE_DESTROY";
+        case 1: return "BASE_NODE_ADD_CHILD";
+        case 2: return "BASE_NODE_MOVE_CHILD";
+        case 3: return "BASE_NODE_ADD_CROSS_PARENT_CHILD";
+        case 4: return "BASE_NODE_REMOVE_CHILD";
+        case 5: return "BASE_NODE_REMOVE_CROSS_PARENT_CHILD";
+        case 6: return "BASE_NODE_REMOVE_FROM_TREE";
+        case 7: return "BASE_NODE_CLEAR_CHILDREN";
+        default: return "UnknownRSBaseNodeCommandType";
+    }
+}
+
+std::string RSCommandSubTypeToString(uint16_t type, uint16_t subType) {
+    switch (type) {
+        case 0:
+            return RSBaseNodeCommandTypeToString(subType);
+        case 1:
+            return RSNodeCommandTypeToString(subType);
+        case 2:
+            return RSCanvasNodeCommandTypeToString(subType);
+        case 5:
+            return RSRootNodeCommandTypeToString(subType);
+        default:
+            return std::to_string(subType);
+    }
+}
+
+void RSTransactionData::DumpLog() const
+{
+    // Use this function as payload dumper for now
+    RS_LOGD("RSTransactionData: payload size %{public}ld", payload_.size());
+    for (size_t i = 0; i < payload_.size(); i++) {
+        auto& command = std::get<2>(payload_[i]);
+        auto rsNodeId = command->GetNodeId();
+        auto cmdType = command->GetType();
+        auto cmdSubType = command->GetSubType();
+
+        RS_LOGD("RSTransactionData: command type %{public}s, subtype %{public}s, RSNode id %{public}d, frameNode id %{public}d, tag %{public}s",
+            RSCommandTypeToString(cmdType), RSCommandSubTypeToString(cmdType, cmdSubType).c_str(),
+            rsNodeId, GetFrameNodeId(rsNodeId), GetFrameNodeTag(rsNodeId).c_str());
+    }
+}
+
 } // namespace Rosen
 } // namespace Keels

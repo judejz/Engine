@@ -90,7 +90,7 @@ jobject StageAssetProvider::GetAssetManager()
 
 std::list<std::vector<uint8_t>> StageAssetProvider::GetModuleJsonBufferList()
 {
-    LOGI("Get module json buffer list");
+    LOGD("StageAssetProvider::GetModuleJsonBufferList");
     std::vector<std::string> modulePath;
     {
         std::lock_guard<std::mutex> lock(allFilePathMutex_);
@@ -108,7 +108,7 @@ std::list<std::vector<uint8_t>> StageAssetProvider::GetModuleJsonBufferList()
         std::string filePath = path.substr(0, lastPos);
 
         auto assetProvider = CreateAndFindAssetProvider(filePath);
-        LOGI("filename : %{public}s", fileName.c_str());
+        LOGD("StageAssetProvider::GetModuleJsonBufferList, filename : %{public}s", fileName.c_str());
         auto mapping = assetProvider->GetAsMapping(fileName);
         if (mapping == nullptr) {
             LOGE("mapping is nullptr");

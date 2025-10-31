@@ -71,7 +71,7 @@ public:
      * The ability in the <b>STATE_STOP</b> is being destroyed.
      * You can override this function to implement your own processing logic.
      */
-    virtual void OnDestory();
+    virtual void OnDestroy();
 
     /**
      * @brief Called when the launch mode of an ability is set to singleInstance. This happens when you re-launch an
@@ -146,6 +146,7 @@ private:
     std::shared_ptr<AAFwk::Want> want_ = nullptr;
     std::string instanceName_ { "" };
     LaunchParam launchParam_;
+    bool isDispatchOnWindowStageCreated_ = false;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

@@ -112,11 +112,13 @@ template<>
 const std::shared_ptr<RSBaseNode> RSNodeMap::GetNode<RSBaseNode>(NodeId id) const
 {
     if (!g_instance_valid.load()) {
+        ROSEN_LOGE("RSNodeMap::GetNode: g_instance_valid false");
         return nullptr;
     }
     std::unique_lock<std::mutex> lock(mutex_);
     auto itr = nodeMap_.find(id);
     if (itr == nodeMap_.end()) {
+        ROSEN_LOGE("RSNodeMap::GetNode: node id %{public}u failed", id);
         return nullptr;
     }
     return itr->second.lock();
@@ -152,6 +154,23 @@ int32_t RSNodeMap::GetInstanceIdForReleasedNode(NodeId id) const
 const std::shared_ptr<RSNode> RSNodeMap::GetAnimationFallbackNode() const
 {
     return animationFallbackNode_;
+}
+
+const int32_t GetFrameNodeId(NodeId id) {
+    auto rsNode = RSNodeMap::MutableInstance().GetNode(id);
+    if (!rsNode) {
+        RS_LOGE("GetFrameNodeId RSNode id %{public}d not found", id);
+        return -1;
+    }
+    return rsNode->GetFrameNodeId();
+}
+const std::string GetFrameNodeTag(NodeId id) {
+    auto rsNode = RSNodeMap::MutableInstance().GetNode(id);
+    if (!rsNode) {
+        RS_LOGE("GetFrameNodeTag RSNode id %{public}d not found", id);
+        return std::to_string(id);
+    }
+    return rsNode->GetFrameNodeTag();
 }
 
 } // namespace Rosen

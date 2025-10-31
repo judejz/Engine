@@ -64,6 +64,9 @@ public:
     int32_t GetProcessRunningInformation(std::vector<RunningProcessInfo>& processInfos);
     void SetResourceManager(const std::shared_ptr<Global::Resource::ResourceManager>& resMgr);
 
+    bool GetUsingThirdPartyFrontend() const;
+    void SetUsingThirdPartyFrontend(bool usingThirdPartyFrontend);
+
 private:
     std::shared_ptr<AppExecFwk::ApplicationInfo> applicationInfo_ = nullptr;
     std::shared_ptr<Configuration> configuration_ = nullptr;
@@ -71,6 +74,7 @@ private:
     static std::vector<std::shared_ptr<AbilityLifecycleCallback>> callbacks_;
     std::mutex callbackLock_;
     std::shared_ptr<Global::Resource::ResourceManager> resourceMgr_;
+    bool usingThirdPartyFrontend_ = false;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

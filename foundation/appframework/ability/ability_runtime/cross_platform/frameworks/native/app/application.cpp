@@ -48,19 +48,19 @@ void Application::SetApplicationContext(const std::shared_ptr<ApplicationContext
 
 void Application::HandleAbilityStage(const AAFwk::Want& want)
 {
-    HILOG_INFO("Application::HandleAbilityStage");
+    std::string moduleName = want.GetModuleName();
+    HILOG_INFO("Application::HandleAbilityStage moduleName: %{public}s", moduleName.c_str());
     Ace::AceScopedTrace trace("HandleAbilityStage");
     if (applicationContext_ == nullptr) {
         HILOG_ERROR("abilityRuntimeContext_ is nullptr.");
         return;
     }
 
-    if (runtime_ == nullptr) {
+    if (!applicationContext_->GetUsingThirdPartyFrontend() && runtime_ == nullptr) {
         HILOG_ERROR("runtime_ is nullptr.");
         return;
     }
 
-    std::string moduleName = want.GetModuleName();
     auto stage = FindAbilityStage(moduleName);
     if (stage != nullptr) {
         stage->LaunchAbility(want, runtime_);
@@ -79,7 +79,7 @@ void Application::HandleAbilityStage(const AAFwk::Want& want)
         return;
     }
     auto hapModuleInfo = bundleContainer_->GetHapModuleInfo(moduleName);
-    if (hapModuleInfo == nullptr) {
+    if (!applicationContext_->GetUsingThirdPartyFrontend() && hapModuleInfo == nullptr) {
         HILOG_ERROR("hapModuleInfo is nullptr, moduleName: %{public}s", moduleName.c_str());
         return;
     }
@@ -98,6 +98,7 @@ void Application::HandleAbilityStage(const AAFwk::Want& want)
     abilityStage->OnCreate();
     abilityStage->LaunchAbility(want, runtime_);
 
+    HILOG_INFO("Application::HandleAbilityStage emplace %{public}s", moduleName.c_str());
     abilityStages_.emplace(moduleName, abilityStage);
 }
 
@@ -115,8 +116,8 @@ void Application::DispatchOnNewWant(const AAFwk::Want& want)
 
 void Application::DispatchOnForeground(const AAFwk::Want& want)
 {
-    HILOG_INFO("Application::DispatchOnForeground");
     std::string moduleName = want.GetModuleName();
+    HILOG_INFO("Application::DispatchOnForeground, moduleName: %{public}s", moduleName.c_str());
     auto stage = FindAbilityStage(moduleName);
     if (stage == nullptr) {
         HILOG_ERROR("stage is nullptr");

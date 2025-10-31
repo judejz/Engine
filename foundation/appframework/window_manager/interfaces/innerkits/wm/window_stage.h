@@ -51,7 +51,7 @@ public:
      * @return void
      */
     void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, jobject windowStageView, JNIEnv* env);
- #else
+#else
     /**
      * Init a WindowStage instance based on the parameters displayId, context, listener and option.
      *

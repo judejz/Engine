@@ -299,6 +299,16 @@ int32_t ApplicationContext::GetProcessRunningInformation(std::vector<RunningProc
     processInfos = ApplicationContextAdapter::GetInstance()->GetRunningProcessInformation();
     return 0;
 }
+
+bool ApplicationContext::GetUsingThirdPartyFrontend() const
+{
+    return usingThirdPartyFrontend_;
+}
+
+void ApplicationContext::SetUsingThirdPartyFrontend(bool usingThirdPartyFrontend)
+{
+    usingThirdPartyFrontend_ = usingThirdPartyFrontend;
+}
 } // namespace Platform
 } // namespace AbilityRuntime
 } // namespace Keels
