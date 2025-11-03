@@ -114,7 +114,7 @@ config("runtime_library") {
   }
 
   # arm builds of libc++ starting in NDK r12 depend on unwind.
-  if (current_cpu == "arm") {
+  if (current_cpu == "arm" || current_cpu == "arm64" || current_cpu == "x86_64") {
     libs += [ rebase_path("$aosp_toolchain_root/lib/clang/17/lib/linux/$aosp_prebuilt_arch/libunwind.a") ]
   }
 
