@@ -51,7 +51,7 @@ std::shared_ptr<AbilityContextAdapter> AbilityContextAdapter::GetInstance()
     return instance_;
 }
 
-void AbilityContextAdapter::AddStageActivity(const std::string& instanceName, jobject stageActivity)
+void AbilityContextAdapter::AddActivity(const std::string& instanceName, jobject activity)
 {
     LOGI("Set stage activity");
     auto env = Ace::Platform::JniEnvironment::GetInstance().GetJniEnv();
@@ -59,7 +59,7 @@ void AbilityContextAdapter::AddStageActivity(const std::string& instanceName, jo
         LOGE("env is nullptr");
         return;
     }
-    jobjects_.emplace(instanceName, Ace::Platform::JniEnvironment::MakeJavaGlobalRef(env, stageActivity));
+    jobjects_.emplace(instanceName, Ace::Platform::JniEnvironment::MakeJavaGlobalRef(env, activity));
     objectsList.push_back(instanceName);
 }
 
@@ -72,9 +72,9 @@ int32_t AbilityContextAdapter::StartAbility(const std::string& instanceName, con
         return AAFwk::INNER_ERR;
     }
 
-    jobject stageActivity = finder->second.get();
-    if (stageActivity == nullptr) {
-        LOGE("stageActivity is nullptr");
+    jobject activity = finder->second.get();
+    if (activity == nullptr) {
+        LOGE("activity is nullptr");
         return AAFwk::INNER_ERR;
     }
 
@@ -84,7 +84,7 @@ int32_t AbilityContextAdapter::StartAbility(const std::string& instanceName, con
         return AAFwk::INNER_ERR;
     }
 
-    const jclass objClass = env->GetObjectClass(stageActivity);
+    const jclass objClass = env->GetObjectClass(activity);
     if (objClass == nullptr) {
         LOGE("GetObjectClass return null");
         return AAFwk::INNER_ERR;
@@ -111,7 +111,7 @@ int32_t AbilityContextAdapter::StartAbility(const std::string& instanceName, con
         return AAFwk::INNER_ERR;
     }
 
-    auto result = env->CallIntMethod(stageActivity, startActivityMethod, jBundleName, jActivityName, jParams);
+    auto result = env->CallIntMethod(activity, startActivityMethod, jBundleName, jActivityName, jParams);
     env->DeleteLocalRef(jBundleName);
     env->DeleteLocalRef(jActivityName);
     env->DeleteLocalRef(jParams);
@@ -130,9 +130,9 @@ int32_t AbilityContextAdapter::DoAbilityForeground(const std::string& fullName)
         LOGE("Activity caller is not exist.");
         return AAFwk::INNER_ERR;
     }
-    jobject stageActivity = finder->second.get();
-    if (stageActivity == nullptr) {
-        LOGE("stageActivity is nullptr");
+    jobject activity = finder->second.get();
+    if (activity == nullptr) {
+        LOGE("activity is nullptr");
         return AAFwk::INNER_ERR;
     }
     auto env = Ace::Platform::JniEnvironment::GetInstance().GetJniEnv();
@@ -140,7 +140,7 @@ int32_t AbilityContextAdapter::DoAbilityForeground(const std::string& fullName)
         LOGE("env is nullptr");
         return AAFwk::INNER_ERR;
     }
-    const jclass objClass = env->GetObjectClass(stageActivity);
+    const jclass objClass = env->GetObjectClass(activity);
     if (objClass == nullptr) {
         LOGE("GetObjectClass return null");
         return AAFwk::INNER_ERR;
@@ -150,7 +150,7 @@ int32_t AbilityContextAdapter::DoAbilityForeground(const std::string& fullName)
         LOGE("fail to get the method doActivityForeground id");
         return AAFwk::INNER_ERR;
     }
-    auto result = env->CallIntMethod(stageActivity, doActivityForegroundMethod);
+    auto result = env->CallIntMethod(activity, doActivityForegroundMethod);
     if (result != ERR_OK) {
         LOGE("DoAbilityForeground INVALID_PARAMETERS_ERR");
         return AAFwk::INVALID_PARAMETERS_ERR;
@@ -182,9 +182,9 @@ int32_t AbilityContextAdapter::DoAbilityBackground(const std::string& fullName)
         LOGE("Activity caller is not exist.");
         return AAFwk::INNER_ERR;
     }
-    jobject stageActivity = finder->second.get();
-    if (stageActivity == nullptr) {
-        LOGE("stageActivity is nullptr");
+    jobject activity = finder->second.get();
+    if (activity == nullptr) {
+        LOGE("activity is nullptr");
         return AAFwk::INNER_ERR;
     }
     auto env = Ace::Platform::JniEnvironment::GetInstance().GetJniEnv();
@@ -192,7 +192,7 @@ int32_t AbilityContextAdapter::DoAbilityBackground(const std::string& fullName)
         LOGE("env is nullptr");
         return AAFwk::INNER_ERR;
     }
-    const jclass objClass = env->GetObjectClass(stageActivity);
+    const jclass objClass = env->GetObjectClass(activity);
     if (objClass == nullptr) {
         LOGE("GetObjectClass return null");
         return AAFwk::INNER_ERR;
@@ -203,7 +203,7 @@ int32_t AbilityContextAdapter::DoAbilityBackground(const std::string& fullName)
         return AAFwk::INNER_ERR;
     }
     env->DeleteLocalRef(objClass);
-    auto result = env->CallIntMethod(stageActivity, doActivityBackgroundMethod);
+    auto result = env->CallIntMethod(activity, doActivityBackgroundMethod);
     if (result != ERR_OK) {
         LOGE("DoAbilityBackground INVALID_PARAMETERS_ERR");
         return AAFwk::INVALID_PARAMETERS_ERR;
@@ -224,9 +224,9 @@ void AbilityContextAdapter::TerminateSelf(const std::string& instanceName)
         return;
     }
 
-    jobject stageActivity = finder->second.get();
-    if (stageActivity == nullptr) {
-        LOGE("stageActivity is nullptr");
+    jobject activity = finder->second.get();
+    if (activity == nullptr) {
+        LOGE("activity is nullptr");
         return;
     }
 
@@ -236,7 +236,7 @@ void AbilityContextAdapter::TerminateSelf(const std::string& instanceName)
         return;
     }
 
-    const jclass objClass = env->GetObjectClass(stageActivity);
+    const jclass objClass = env->GetObjectClass(activity);
     if (objClass == nullptr) {
         LOGE("GetObjectClass return null");
         return;
@@ -249,10 +249,10 @@ void AbilityContextAdapter::TerminateSelf(const std::string& instanceName)
     }
     env->DeleteLocalRef(objClass);
 
-    env->CallVoidMethod(stageActivity, finishMethod);
+    env->CallVoidMethod(activity, finishMethod);
 }
 
-void AbilityContextAdapter::RemoveStageActivity(const std::string& instanceName)
+void AbilityContextAdapter::RemoveActivity(const std::string& instanceName)
 {
     LOGI("Remove stage activity, instance name: %{public}s", instanceName.c_str());
     auto finder = jobjects_.find(instanceName);
@@ -272,9 +272,9 @@ int32_t AbilityContextAdapter::StartAbilityForResult(
         return AAFwk::INNER_ERR;
     }
 
-    jobject stageActivity = finder->second.get();
-    if (stageActivity == nullptr) {
-        LOGE("stageActivity is nullptr");
+    jobject activity = finder->second.get();
+    if (activity == nullptr) {
+        LOGE("activity is nullptr");
         return AAFwk::INNER_ERR;
     }
 
@@ -284,7 +284,7 @@ int32_t AbilityContextAdapter::StartAbilityForResult(
         return AAFwk::INNER_ERR;
     }
 
-    const jclass objClass = env->GetObjectClass(stageActivity);
+    const jclass objClass = env->GetObjectClass(activity);
     if (objClass == nullptr) {
         LOGE("GetObjectClass return null");
         return AAFwk::INNER_ERR;
@@ -312,7 +312,7 @@ int32_t AbilityContextAdapter::StartAbilityForResult(
         return AAFwk::INNER_ERR;
     }
     auto result = env->CallIntMethod(
-        stageActivity, startActivityForResultMethod, jBundleName, jActivityName, jParams, requestCode);
+        activity, startActivityForResultMethod, jBundleName, jActivityName, jParams, requestCode);
     env->DeleteLocalRef(jBundleName);
     env->DeleteLocalRef(jActivityName);
     env->DeleteLocalRef(jParams);
@@ -333,9 +333,9 @@ int32_t AbilityContextAdapter::TerminateAbilityWithResult(
         return AAFwk::INNER_ERR;
     }
 
-    jobject stageActivity = finder->second.get();
-    if (stageActivity == nullptr) {
-        LOGE("stageActivity is nullptr");
+    jobject activity = finder->second.get();
+    if (activity == nullptr) {
+        LOGE("activity is nullptr");
         return AAFwk::INNER_ERR;
     }
 
@@ -345,7 +345,7 @@ int32_t AbilityContextAdapter::TerminateAbilityWithResult(
         return AAFwk::INNER_ERR;
     }
 
-    const jclass objClass = env->GetObjectClass(stageActivity);
+    const jclass objClass = env->GetObjectClass(activity);
     if (objClass == nullptr) {
         LOGE("GetObjectClass return null");
         return AAFwk::INNER_ERR;
@@ -360,7 +360,7 @@ int32_t AbilityContextAdapter::TerminateAbilityWithResult(
     env->DeleteLocalRef(objClass);
 
     jstring jResultWantParams = env->NewStringUTF(resultWant.ToJson().c_str());
-    env->CallVoidMethod(stageActivity, terminateActivityWithResultMethod, jResultWantParams, resultCode);
+    env->CallVoidMethod(activity, terminateActivityWithResultMethod, jResultWantParams, resultCode);
 
     env->DeleteLocalRef(jResultWantParams);
     return ERR_OK;
@@ -413,8 +413,8 @@ int32_t AbilityContextAdapter::ReportDrawnCompleted(const std::string& instanceN
         return AAFwk::INNER_ERR;
     }
 
-    jobject stageActivity = finder->second.get();
-    if (stageActivity == nullptr) {
+    jobject activity = finder->second.get();
+    if (activity == nullptr) {
         LOGE("Stage activity is nullptr.");
         return AAFwk::INNER_ERR;
     }
@@ -425,7 +425,7 @@ int32_t AbilityContextAdapter::ReportDrawnCompleted(const std::string& instanceN
         return AAFwk::INNER_ERR;
     }
 
-    const jclass objClass = env->GetObjectClass(stageActivity);
+    const jclass objClass = env->GetObjectClass(activity);
     if (objClass == nullptr) {
         LOGE("Get object class return null.");
         return AAFwk::INNER_ERR;
@@ -438,7 +438,7 @@ int32_t AbilityContextAdapter::ReportDrawnCompleted(const std::string& instanceN
     }
 
     env->DeleteLocalRef(objClass);
-    env->CallVoidMethod(stageActivity, reportDrawnCompletedMethod);
+    env->CallVoidMethod(activity, reportDrawnCompletedMethod);
     return ERR_OK;
 }
 } // namespace Platform

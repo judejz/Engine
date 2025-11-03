@@ -279,6 +279,8 @@
 
       Keels_ArkUI_*;
       Keels_Drawing_*;
+
+      RegisterThirdPartyUIContentHook;
     };
   local:
     *;

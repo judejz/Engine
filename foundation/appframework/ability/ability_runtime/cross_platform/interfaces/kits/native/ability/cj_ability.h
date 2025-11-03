@@ -43,12 +43,13 @@ public:
     void OnCreate(const Want& want) override;
     void OnForeground(const Want& want) override;
     void OnWindowStageCreated() override;
+    void OnWindowStageDestroy() override;
+    void OnDestroy() override;
 
 private:
     CJRuntime& cjRuntime_;
     std::shared_ptr<CJAbilityObject> cjAbilityObj_;
     sptr<Keels::Rosen::CJWindowStageImpl> cjWindowStage_;
-    bool isDispatchOnWindowStageCreated_ = false;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

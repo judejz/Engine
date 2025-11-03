@@ -35,7 +35,7 @@ public:
     AppMain();
     ~AppMain();
     static std::shared_ptr<AppMain> GetInstance();
-    void LaunchApplication(bool isCopyNativeLibs = true);
+    void LaunchApplication(bool isCopyNativeLibs = true, bool usingThirdPartyFrontend = false);
     void DispatchOnCreate(const std::string& instanceName, const std::string& params);
     void DispatchOnNewWant(const std::string& instanceName);
     void DispatchOnForeground(const std::string& instanceName);
@@ -75,6 +75,7 @@ private:
     std::shared_ptr<Keels::AppExecFwk::EventRunner> runner_ = nullptr;
     int32_t pid_ { 0 };
     int32_t uid_ { 0 };
+    bool usingThirdPartyFrontend_ { false };
     static std::shared_ptr<AppMain> instance_;
     static std::mutex mutex_;
 };

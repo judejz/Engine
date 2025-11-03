@@ -1481,4 +1481,8 @@ WMError Window::SetOnTop(bool status)
     }
 }
 
+void MountThirdPartyUIContent(const std::shared_ptr<Window>& window)
+{
+    LOGE("MountThirdPartyUIContent not implemented yet");
+}
 } // namespace Keels::Rosen

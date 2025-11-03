@@ -53,6 +53,7 @@ RosenWindow::RosenWindow(const Keels::sptr<Keels::Rosen::Window>& window, RefPtr
     vsyncCallback_->onCallback = [weakTask = taskExecutor_, id = id_](int64_t timeStampNanos, int64_t frameCount) {
         auto taskExecutor = weakTask.Upgrade();
         auto onVsync = [id, timeStampNanos, frameCount] {
+            LOGI("RosenWindow onVsync");
             int64_t ts = GetSysTimestamp();
             ArkUIPerfMonitor::GetInstance().StartPerf();
             if (FrameReport::GetInstance().GetEnable()) {

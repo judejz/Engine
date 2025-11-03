@@ -195,6 +195,7 @@ public:
         RefPtr<ViewDataWrap> viewDataWrap, bool skipSubAutoFillContainer = false, bool needsRecordData = false);
     bool NeedRequestAutoSave();
     // DFX info.
+    void LogTree() const;
     void DumpTree(int32_t depth);
     virtual bool IsContextTransparent();
 
@@ -842,6 +843,7 @@ protected:
     int32_t CalcAbsPosition(int32_t changeIdx, int64_t id) const;
 
 private:
+    void LogTreeWithDepth(uint32_t depth) const;
     void DoAddChild(std::list<RefPtr<UINode>>::iterator& it, const RefPtr<UINode>& child, bool silently = false,
         bool addDefaultTransition = false);
 

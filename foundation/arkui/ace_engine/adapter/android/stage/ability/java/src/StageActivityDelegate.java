@@ -15,6 +15,7 @@
 
 package ohos.stage.ability.adapter;
 
+import android.app.Activity;
 import android.os.Trace;
 import android.util.Log;
 
@@ -66,9 +67,9 @@ public class StageActivityDelegate {
      * @param instanceName the activity instance name.
      * @param object       the stage activity.
      */
-    public void attachStageActivity(String instanceName, StageActivity object) {
-        Trace.beginSection("attachStageActivity");
-        nativeAttachStageActivity(instanceName, object);
+    public void attachActivity(String instanceName, Activity object) {
+        Trace.beginSection("attachActivity");
+        nativeAttachActivity(instanceName, object);
         SubWindowManager.getInstance().setActivity(object);
         Trace.endSection();
     }
@@ -80,7 +81,7 @@ public class StageActivityDelegate {
      * @param params       the want params
      */
     public void dispatchOnCreate(String instanceName, String params) {
-        Trace.beginSection("attachStageActivity");
+        Trace.beginSection("dispatchOnCreate");
         nativeDispatchOnCreate(instanceName, params);
         Trace.endSection();
     }
@@ -165,7 +166,7 @@ public class StageActivityDelegate {
         nativeDispatchOnAbilityResult(instanceName, requestCode, resultCode, resultWantParams);
     }
 
-    private native void nativeAttachStageActivity(String instanceName, StageActivity object);
+    private native void nativeAttachActivity(String instanceName, Activity object);
 
     private native void nativeDispatchOnCreate(String instanceName, String params);
 
