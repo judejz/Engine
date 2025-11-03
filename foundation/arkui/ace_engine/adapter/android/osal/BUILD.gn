@@ -26,6 +26,7 @@ template("ace_osal_android_source_set") {
 
   ohos_source_set(target_name) {
     defines += invoker.defines
+    defines += [ "ACE_DEBUG_LOG" ]
     libs = [ "log" ]
 
     sources = [

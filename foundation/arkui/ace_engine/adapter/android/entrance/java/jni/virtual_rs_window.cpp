@@ -1405,4 +1405,14 @@ WMError Window::SetOnTop(bool status)
     }
 }
 
+void MountThirdPartyUIContent(const std::shared_ptr<Window>& window)
+{
+    LOGD("MountThirdPartyUIContent");
+    if (!window) {
+        LOGE("MountThirdPartyUIContent, window = nullptr");
+        return;
+    }
+    // empty url means get third party UI content from hook
+    window->SetUIContent("", false, nullptr, false);
+}
 } // namespace Keels::Rosen

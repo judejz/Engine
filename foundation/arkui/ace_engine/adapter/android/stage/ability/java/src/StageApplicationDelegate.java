@@ -647,8 +647,12 @@ public class StageApplicationDelegate {
      * Launch application.
      */
     public void launchApplication() {
-        Log.i(LOG_TAG, "isCopyNativeLibs is " + isCopyNativeLibs);
-        nativeLaunchApplication(isCopyNativeLibs);
+        // third party frontend has its own android Application instance, not using StageApplication, like TaroNative
+        // use this to identify if we are using third party frontend
+        boolean usingThirdPartyFrontend = !(stageApplication instanceof StageApplication);
+        Log.i(LOG_TAG, "StageApplicationDelegate.launchApplication: isCopyNativeLibs "
+            + isCopyNativeLibs + " usingThirdPartyFrontend " + usingThirdPartyFrontend);
+        nativeLaunchApplication(isCopyNativeLibs, usingThirdPartyFrontend);
     }
 
     /**
@@ -833,7 +837,7 @@ public class StageApplicationDelegate {
 
     private native void nativeSetPackageName(String hapPath);
 
-    private native void nativeLaunchApplication(boolean isCopyNativeLibs);
+    private native void nativeLaunchApplication(boolean isCopyNativeLibs, boolean usingThirdPartyFrontend);
 
     private native void nativeSetAssetsFileRelativePath(String path);
 

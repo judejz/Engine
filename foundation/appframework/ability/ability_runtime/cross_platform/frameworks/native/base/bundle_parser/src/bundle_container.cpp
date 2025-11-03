@@ -32,7 +32,11 @@ BundleContainer::~BundleContainer() {}
 void BundleContainer::LoadBundleInfos(const std::list<std::vector<uint8_t>>& bufList)
 {
     BundleParser parser;
-    HILOG_INFO("BundleContainer LoadBundleInfos bufList size %{public}d", static_cast<int>(bufList.size()));
+    HILOG_INFO("BundleContainer::LoadBundleInfos bufList size %{public}d", static_cast<int>(bufList.size()));
+    if (bufList.size() == 0) {
+        bundleInfo_ = std::make_shared<InnerBundleInfo>();
+        return;
+    }
     for (auto it = bufList.begin(); it != bufList.end(); it++) {
         InnerBundleInfo bInfo;
         if (parser.Parse(*it, bInfo) == ERR_OK) {

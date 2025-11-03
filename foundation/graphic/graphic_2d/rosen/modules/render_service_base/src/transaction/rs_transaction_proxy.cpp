@@ -73,6 +73,8 @@ void RSTransactionProxy::AddCommand(
     //     return;
     // }
 
+    uint16_t commandType = command->GetType();
+
     if (!isRenderServiceCommand) {
         AddCommonCommand(command);
         return;

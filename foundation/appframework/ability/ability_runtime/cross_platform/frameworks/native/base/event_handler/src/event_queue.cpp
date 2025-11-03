@@ -101,7 +101,7 @@ EventQueue::~EventQueue()
 
 void EventQueue::Insert(InnerEvent::Pointer& event, Priority priority)
 {
-    HILOG_DEBUG("EventQueue Insert %{public}s", event->Dump().c_str());
+    // HILOG_DEBUG("EventQueue Insert %{public}s", event->Dump().c_str());
     if (!event) {
         HILOG_ERROR("Insert: Could not insert an invalid event");
         return;

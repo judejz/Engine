@@ -1448,4 +1448,9 @@ WMError Window::GetAvoidAreaByType(AvoidAreaType type, AvoidArea& avoidArea) {
     }
     return WMError::WM_OK;
 }
+
+void MountThirdPartyUIContent(const std::shared_ptr<Window>& window)
+{
+    LOGE("MountThirdPartyUIContent not implemented yet");
+}
 } // namespace Keels::Rosen

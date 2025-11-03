@@ -862,6 +862,25 @@ bool UINode::NeedRequestAutoSave()
     return false;
 }
 
+void UINode::LogTreeWithDepth(uint32_t depth) const {
+    LOGD("UINode depth %{public}d id %{public}d, tag %{public}s", depth, nodeId_, tag_.c_str());
+    for (const auto& item : GetChildren()) {
+        item->LogTreeWithDepth(depth + 1);
+    }
+    for (const auto& [item, index, branch] : disappearingChildren_) {
+        item->LogTreeWithDepth(depth + 1);
+    }
+    auto frameNode = AceType::DynamicCast<FrameNode>(this);
+    if (frameNode && frameNode->GetOverlayNode()) {
+        frameNode->GetOverlayNode()->LogTreeWithDepth(depth + 1);
+    }
+}
+
+void UINode::LogTree() const
+{
+    LogTreeWithDepth(0);
+}
+
 void UINode::DumpTree(int32_t depth)
 {
     if (DumpLog::GetInstance().GetDumpFile()) {

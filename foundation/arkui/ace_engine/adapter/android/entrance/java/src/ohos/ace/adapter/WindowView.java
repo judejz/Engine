@@ -82,7 +82,6 @@ public class WindowView extends SurfaceView implements SurfaceHolder.Callback {
     }
 
     private void initView() {
-        ALog.i(LOG_TAG, "WindowView created");
         setFocusableInTouchMode(true);
         getHolder().addCallback(this);
         setZOrderOnTop(true);
@@ -94,6 +93,7 @@ public class WindowView extends SurfaceView implements SurfaceHolder.Callback {
      * @param windowHandle the handle of navive window
      */
     public void registerWindow(long windowHandle) {
+        ALog.i(LOG_TAG, "registerWindow this " + Long.toHexString(System.identityHashCode(this)) + " nativeWindowPtr " + Long.toHexString(windowHandle));
         nativeWindowPtr = windowHandle;
         delayNotifyIfNeeded();
     }
@@ -102,6 +102,7 @@ public class WindowView extends SurfaceView implements SurfaceHolder.Callback {
      * Called by native to unregister Window Handle.
      */
     public void unRegisterWindow() {
+        ALog.i(LOG_TAG, "unRegisterWindow this " + Long.toHexString(System.identityHashCode(this)));
         nativeWindowPtr = 0L;
     }
 
@@ -161,10 +162,10 @@ public class WindowView extends SurfaceView implements SurfaceHolder.Callback {
         Surface surface = holder.getSurface();
         holder.setFormat(PixelFormat.TRANSLUCENT);
         if (nativeWindowPtr == 0L) {
-            ALog.w(LOG_TAG, "surfaceCreated nativeWindow not ready, delay notify");
+            ALog.w(LOG_TAG, "surfaceCreated nativeWindow not ready, delay notify " + Long.toHexString(System.identityHashCode(this)) );
             delayNotifyCreateSurface = surface;
         } else {
-            ALog.i(LOG_TAG, "surfaceCreated");
+            ALog.i(LOG_TAG, "surfaceCreated " + Long.toHexString(System.identityHashCode(this)) );
             nativeSurfaceCreated(nativeWindowPtr, surface);
         }
     }
@@ -174,10 +175,10 @@ public class WindowView extends SurfaceView implements SurfaceHolder.Callback {
         surfaceWidth = width;
         surfaceHeight = height;
         if (nativeWindowPtr == 0L) {
-            ALog.w(LOG_TAG, "surfaceChanged nativeWindow not ready, delay notify");
+            ALog.w(LOG_TAG, "surfaceChanged nativeWindow not ready, delay notify " + Long.toHexString(System.identityHashCode(this)) );
             delayNotifySurfaceChanged = true;
         } else {
-            ALog.i(LOG_TAG, "surfaceChanged w=" + surfaceWidth + " h=" + surfaceHeight);
+            ALog.i(LOG_TAG, "surfaceChanged w=" + surfaceWidth + " h=" + surfaceHeight + " " + Long.toHexString(System.identityHashCode(this)) );
             nativeSurfaceChanged(
                 nativeWindowPtr, surfaceWidth, surfaceHeight, getResources().getDisplayMetrics().density);
         }
@@ -187,10 +188,10 @@ public class WindowView extends SurfaceView implements SurfaceHolder.Callback {
     public void surfaceDestroyed(SurfaceHolder holder) {
         isFocused = hasFocus();
         if (nativeWindowPtr == 0L) {
-            ALog.w(LOG_TAG, "surfaceDestroyed nativeWindow not ready, delay notify");
+            ALog.w(LOG_TAG, "surfaceDestroyed nativeWindow not ready, delay notify " + Long.toHexString(System.identityHashCode(this)) );
             delayNotifySurfaceDestroyed = true;
         } else {
-            ALog.i(LOG_TAG, "surfaceDestroyed");
+            ALog.i(LOG_TAG, "surfaceDestroyed " + Long.toHexString(System.identityHashCode(this)) );
             nativeSurfaceDestroyed(nativeWindowPtr);
         }
     }
@@ -198,10 +199,10 @@ public class WindowView extends SurfaceView implements SurfaceHolder.Callback {
     @Override
     public void onWindowFocusChanged(boolean hasWindowFocus) {
         if (nativeWindowPtr == 0L) {
-            ALog.w(LOG_TAG, "onWindowFocusChanged: nativeWindow is null");
+            ALog.w(LOG_TAG, "onWindowFocusChanged: nativeWindow is null " + Long.toHexString(System.identityHashCode(this)) );
             return;
         }
-        ALog.i(LOG_TAG, "onWindowFocusChanged");
+        ALog.i(LOG_TAG, "onWindowFocusChanged " + Long.toHexString(System.identityHashCode(this)) );
         nativeOnWindowFocusChanged(nativeWindowPtr, hasWindowFocus);
     }
 
@@ -218,10 +219,10 @@ public class WindowView extends SurfaceView implements SurfaceHolder.Callback {
      */
     public void foreground() {
         if (nativeWindowPtr == 0L) {
-            ALog.w(LOG_TAG, "foreground: nativeWindow is null");
+            ALog.w(LOG_TAG, "foreground: nativeWindow is null " + Long.toHexString(System.identityHashCode(this)) );
             return;
         }
-        ALog.i(LOG_TAG, "foreground called");
+        ALog.i(LOG_TAG, "foreground called" + Long.toHexString(System.identityHashCode(this)) );
         nativeForeground(nativeWindowPtr);
     }
 
@@ -242,10 +243,10 @@ public class WindowView extends SurfaceView implements SurfaceHolder.Callback {
      */
     public void destroy() {
         if (nativeWindowPtr == 0L) {
-            ALog.w(LOG_TAG, "destroy: nativeWindow is null");
+            ALog.w(LOG_TAG, "destroy: nativeWindow is null " + Long.toHexString(System.identityHashCode(this)) );
             return;
         }
-        ALog.i(LOG_TAG, "destroy called");
+        ALog.i(LOG_TAG, "destroy called " + Long.toHexString(System.identityHashCode(this)) );
         nativeDestroy(nativeWindowPtr);
     }
 
@@ -279,10 +280,10 @@ public class WindowView extends SurfaceView implements SurfaceHolder.Callback {
      */
     public boolean backPressed() {
         if (nativeWindowPtr == 0L) {
-            ALog.w(LOG_TAG, "backPressed: nativeWindow is null");
+            ALog.w(LOG_TAG, "backPressed: nativeWindow is null " + Long.toHexString(System.identityHashCode(this)) );
             return false;
         }
-        ALog.i(LOG_TAG, "backPressed called");
+        ALog.i(LOG_TAG, "backPressed called " + Long.toHexString(System.identityHashCode(this)) );
         return nativeBackPressed(nativeWindowPtr);
     }
 

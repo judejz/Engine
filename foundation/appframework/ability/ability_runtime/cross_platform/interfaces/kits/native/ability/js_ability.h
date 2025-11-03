@@ -42,7 +42,7 @@ public:
 
     void Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo) override;
     void OnCreate(const Want& want) override;
-    void OnDestory() override;
+    void OnDestroy() override;
     void OnNewWant(const Want& want) override;
     void OnForeground(const Want& want) override;
     void OnBackground() override;
@@ -60,7 +60,6 @@ private:
     std::shared_ptr<NativeReference> jsAbilityObj_;
     std::shared_ptr<NativeReference> shellContextRef_;
     std::shared_ptr<NativeReference> jsWindowStageObj_;
-    bool isDispatchOnWindowStageCreated_ = false;
     std::string moduleName_;
 };
 } // namespace Platform

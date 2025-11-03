@@ -107,12 +107,14 @@ AceContainerSG::AceContainerSG(int32_t instanceId, FrontendType type,
       runtimeContext_(std::move(runtimeContext)), abilityInfo_(std::move(abilityInfo)),
       useCurrentEventRunner_(useCurrentEventRunner), isSubContainer_(isSubAceContainer)
 {
+    LOGD("AceContainerSG constructor, instanceId_ = %{public}d", instanceId_);
     ACE_DCHECK(callback);
 
     SetUseNewPipeline();
 
     useStageModel_ = true;
     if (!isSubContainer_) {
+        LOGD("taskExecutorImpl");
         auto taskExecutorImpl = Referenced::MakeRefPtr<TaskExecutorImpl>();
         taskExecutorImpl->InitPlatformThread(useCurrentEventRunner_, useStageModel_);
         taskExecutorImpl->InitJsThread();
@@ -133,19 +135,19 @@ void AceContainerSG::Destroy()
         {
             std::lock_guard<std::mutex> lock(pipelineMutex_);
             context.Swap(pipelineContext_);
-            LOGI("AceContainerSG::Destroy pipelineContext_ start");
+            LOGD("AceContainerSG::Destroy pipelineContext_ start");
         }
         auto uiTask = [context]() { context->Destroy(); };
         if (GetSettings().usePlatformAsUIThread) {
             uiTask();
-            LOGI("AceContainerSG::Destroy pipelineContext_ end");
+            LOGD("AceContainerSG::Destroy pipelineContext_ end");
         } else {
             taskExecutor_->PostTask(uiTask, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyPipeline");
         }
 
         if (isSubContainer_) {
             // SubAceContainerSG just return.
-            LOGI("Is sub container, just return.");
+            LOGD("Is sub container, just return.");
             return;
         }
 
@@ -157,13 +159,13 @@ void AceContainerSG::Destroy()
         }
         auto jsTask = [frontend]() {
             auto lock = frontend->GetLock();
-            LOGI("AceContainerSG::Destroy frontend start");
+            LOGD("AceContainerSG::Destroy frontend start");
             frontend->Destroy();
         };
         frontend->UpdateState(Frontend::State::ON_DESTROY);
         if (GetSettings().usePlatformAsUIThread && GetSettings().useUIAsJSThread) {
             jsTask();
-            LOGI("AceContainerSG::Destroy frontend end");
+            LOGD("AceContainerSG::Destroy frontend end");
         } else {
             taskExecutor_->PostTask(jsTask, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyFrontend");
         }
@@ -173,13 +175,14 @@ void AceContainerSG::Destroy()
     resRegister_.Reset();
     assetManager_.Reset();
     pipelineContext_.Reset();
-    LOGI("AceContainerSG::Destroy end");
+    LOGD("AceContainerSG::Destroy end");
 }
 
 void AceContainerSG::InitializeFrontend()
 {
+    LOGI("InitializeFrontend");
     if (type_ == FrontendType::DECLARATIVE_CJ) {
-        LOGI("Initialize cj Frontend");
+        LOGD("Initialize cj Frontend");
         if (!isSubContainer_) {
             auto cjFrontend = CJUtils::LoadCjFrontend(useNewPipeline_, useStageModel_);
             if (cjFrontend == nullptr) {
@@ -192,6 +195,9 @@ void AceContainerSG::InitializeFrontend()
             frontend_ = container->GetFrontend();
             return;
         }
+    } else if (type_ == FrontendType::THIRD_PARTY) {
+        LOGI("THIRD_PARTY frontend, no need to initialize");
+        return;
     } else {
         LOGE("Frontend Type not supported");
         EventReport::SendAppStartException(AppStartExcepType::FRONTEND_TYPE_ERR);
@@ -200,11 +206,11 @@ void AceContainerSG::InitializeFrontend()
 
     ACE_DCHECK(frontend_);
     frontend_->Initialize(type_, taskExecutor_);
-    if (assetManager_) {
+    if (assetManager_ && frontend_) {
         frontend_->SetAssetManager(assetManager_);
     }
 
-    LOGI("InitializeFrontend finished.");
+    LOGD("InitializeFrontend finished.");
 }
 
 void AceContainerSG::InitPiplineContext(std::unique_ptr<Window> window, double density, int32_t width, int32_t height)
@@ -212,7 +218,7 @@ void AceContainerSG::InitPiplineContext(std::unique_ptr<Window> window, double d
     LOGI("init piplinecontext start.");
     ACE_DCHECK(aceView_ && window && taskExecutor_ && assetManager_ && resRegister_ && frontend_);
     auto instanceId = aceView_->GetInstanceId();
-    LOGI("New pipeline version creating...");
+    LOGD("New pipeline version creating...");
     pipelineContext_ = AceType::MakeRefPtr<NG::PipelineContext>(
         std::move(window), taskExecutor_, assetManager_, resRegister_, frontend_, instanceId);
 
@@ -223,6 +229,7 @@ void AceContainerSG::InitPiplineContext(std::unique_ptr<Window> window, double d
     pipelineContext_->SetWindowModal(windowModal_);
     pipelineContext_->SetDrawDelegate(aceView_->GetDrawDelegate());
     pipelineContext_->SetFontScale(resourceInfo_.GetResourceConfiguration().GetFontRatio());
+    LOGD("frontend type: %d", type_);
     pipelineContext_->SetIsJsCard(type_ == FrontendType::JS_CARD);
 
     if (uiWindow_) {
@@ -235,7 +242,7 @@ void AceContainerSG::InitPiplineContext(std::unique_ptr<Window> window, double d
         pipelineContext_->SetIsSubPipeline(true);
     }
 
-    LOGI("init piplinecontext end.");
+    LOGD("init piplinecontext end.");
 }
 
 void AceContainerSG::InitializeCallback()
@@ -551,6 +558,10 @@ void AceContainerSG::SetView(
     CHECK_NULL_VOID(container);
 
 #ifdef ENABLE_ROSEN_BACKEND
+    if (!rsWindow) {
+        LOGE("AceContainerSG::SetView rsWindow not initialized.");
+        return;
+    }
     auto* aceView = static_cast<AceViewSG*>(view);
     CHECK_NULL_VOID(aceView);
     auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(Keels::AppExecFwk::EventRunner::Current());
@@ -596,6 +607,7 @@ void AceContainerSG::AttachView(
     resRegister_ = aceView_->GetPlatformResRegister();
 
     InitPiplineContext(std::move(window), density, width, height);
+
     if (resRegister_) {
         resRegister_->SetPipelineContext(pipelineContext_);
     }
@@ -606,7 +618,7 @@ void AceContainerSG::AttachView(
     SetupRootElement();
 
     aceView_->Launch();
-    if (!isSubContainer_) {
+    if (!isSubContainer_ && frontend_) {
         frontend_->AttachPipelineContext(pipelineContext_);
     }
 }
@@ -653,7 +665,7 @@ void AceContainerSG::UpdateConfiguration(const std::string& colorMode, const std
     }
     if (!densityDpi.empty()) {
         double density = std::stoi(densityDpi) / DPI_BASE;
-        LOGI("resconfig density : %{public}f", density);
+        LOGD("resconfig density : %{public}f", density);
         configurationChange.dpiUpdate = true;
         resConfig.SetDensity(density);
     }
@@ -662,7 +674,7 @@ void AceContainerSG::UpdateConfiguration(const std::string& colorMode, const std
         std::string script;
         std::string region;
         ParseLocaleTag(languageTag, language, script, region);
-        LOGI("language:%{public}s, script:%{public}s, region:%{public}s", language.c_str(), script.c_str(),
+        LOGD("language:%{public}s, script:%{public}s, region:%{public}s", language.c_str(), script.c_str(),
             region.c_str());
         if (!language.empty() || !script.empty() || !region.empty()) {
             configurationChange.languageUpdate = true;
@@ -761,16 +773,19 @@ void AceContainerSG::InitThemeManager()
 void AceContainerSG::SetupRootElement()
 {
     LOGI("Setup Root Element.");
+    if (!pipelineContext_) {
+        LOGE("AceContainerSG::SetupRootElement skipped: pipeline context is null.");
+        return;
+    }
     ContainerScope scope(instanceId_);
     auto weakContext = AceType::WeakClaim(AceType::RawPtr(pipelineContext_));
     auto setupRootElementTask = [weakContext, isSubContainer = isSubContainer_]() {
-        LOGI("execute SetupRootElement task start.");
+        LOGD("execute SetupRootElement task start. pipelineContext %{public}p", weakContext.GetRawPtr());
         auto context = weakContext.Upgrade();
-        CHECK_NULL_VOID(context);
         if (!isSubContainer) {
             context->SetupRootElement();
         }
-        LOGI("execute SetupRootElement task end.");
+        LOGD("execute SetupRootElement task end.");
     };
 
     if (GetSettings().usePlatformAsUIThread) {
@@ -830,7 +845,7 @@ bool AceContainerSG::OnBackPressed(int32_t instanceId)
 
     // When the container is for overlay, it need close the overlay first.
     if (container->IsSubContainer()) {
-        LOGI("Back press for remove overlay node");
+        LOGD("Back press for remove overlay node");
         ContainerScope scope(instanceId);
         auto subPipelineContext = DynamicCast<NG::PipelineContext>(container->GetPipelineContext());
         CHECK_NULL_RETURN(subPipelineContext, false);
@@ -1011,13 +1026,13 @@ void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<vo
     auto taskExecutor = container->GetTaskExecutor();
     if (taskExecutor) {
         taskExecutor->PostSyncTask(
-            [] { LOGI("Wait UI thread..."); }, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyContainerWaitUI");
+            [] { LOGD("Wait UI thread..."); }, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyContainerWaitUI");
     }
     taskExecutor->PostSyncTask(
-        [] { LOGI("Wait JS thread..."); }, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyContainerWaitJS");
+        [] { LOGD("Wait JS thread..."); }, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyContainerWaitJS");
     container->DestroyView(); // Stop all threads(ui,gpu,io) for current ability.
     auto removeContainerTask = [instanceId, destroyCallback] {
-        LOGI("Remove on Platform thread...");
+        LOGD("Remove on Platform thread...");
         JniRegistry::ReleaseInstance(instanceId);
         AceEngine::Get().RemoveContainer(instanceId);
         if (destroyCallback) {
@@ -1079,10 +1094,10 @@ bool AceContainerSG::MaybeRelease()
 {
     CHECK_NULL_RETURN(taskExecutor_, true);
     if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::PLATFORM)) {
-        LOGI("Destroy AceContainer on PLATFORM thread.");
+        LOGD("Destroy AceContainer on PLATFORM thread.");
         return true;
     } else {
-        LOGI("Post Destroy AceContainer Task to PLATFORM thread.");
+        LOGD("Post Destroy AceContainer Task to PLATFORM thread.");
         return !taskExecutor_->PostTask(
             [this] { delete this; }, TaskExecutor::TaskType::PLATFORM, "KeelsAceContainerSGMaybeRelease");
     }

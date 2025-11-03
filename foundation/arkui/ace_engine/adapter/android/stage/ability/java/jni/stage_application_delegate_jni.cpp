@@ -55,7 +55,7 @@ bool StageApplicationDelegateJni::Register(const std::shared_ptr<JNIEnv>& env)
         },
         {
             .name = "nativeLaunchApplication",
-            .signature = "(Z)V",
+            .signature = "(ZZ)V",
             .fnPtr = reinterpret_cast<void*>(&LaunchApplication),
         },
         {
@@ -171,10 +171,10 @@ void StageApplicationDelegateJni::SetAssetsFileRelativePath(JNIEnv* env, jclass 
     }
 }
 
-void StageApplicationDelegateJni::LaunchApplication(JNIEnv* env, jclass clazz, jboolean isCopyNativeLibs)
+void StageApplicationDelegateJni::LaunchApplication(JNIEnv* env, jclass clazz, jboolean isCopyNativeLibs, jboolean usingThirdPartyFrontend)
 {
     LOGI("Launch application");
-    AppMain::GetInstance()->LaunchApplication(isCopyNativeLibs);
+    AppMain::GetInstance()->LaunchApplication(isCopyNativeLibs, usingThirdPartyFrontend);
 }
 
 void StageApplicationDelegateJni::SetCacheDir(JNIEnv* env, jclass myclass, jstring str)
