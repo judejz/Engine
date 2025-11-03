@@ -1,0 +1,44 @@
+diff --git a/BUILD.gn b/BUILD.gn
+index 8b1d21c..4cda54a 100644
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -1688,7 +1688,7 @@ ohos_source_set("ffmpeg_dynamic") {
+ action("gen_config_header") {
+   if (current_os == "ios") {
+     script = "//third_party/ffmpeg/ios_config.sh"
+-  } else if (current_os == "android" && host_os == "mac") {
++  } else if ((current_os == "android" || current_os == "ohos_keels") && host_os == "mac") {
+     script = "//third_party/ffmpeg/android_mac_config.sh"
+   } else {
+     script = "//third_party/ffmpeg/ohos_config.sh"
+diff --git a/configure b/configure
+index 6629783..e3edcd7 100755
+--- a/configure
++++ b/configure
+@@ -4415,7 +4415,7 @@ if test -n "$cross_prefix"; then
+ fi
+ 
+ set_default target_os
+-if test "$target_os" = android; then
++if test "$target_os" = android || "$target_os" = ohos_keels; then
+     cc_default="clang"
+ fi
+ 
+@@ -5461,7 +5461,7 @@ case $target_os in
+         arflags='-Xany -r -c'
+         striptype=""
+         ;;
+-    android)
++    android | ohos_keels)
+         disable symver
+         enable section_data_rel_ro
+         add_cflags -fPIE
+@@ -5991,7 +5991,7 @@ EOF
+     enabled vfpv3   && check_insn vfpv3   'vmov.f32 s0, #1.0'
+     enabled setend  && check_insn setend  'setend be'
+ 
+-    [ $target_os = linux ] || [ $target_os = android ] ||
++    [ $target_os = linux ] || [ $target_os = android ] || [ $target_os = ohos_keels ] ||
+         map 'enabled_any ${v}_external ${v}_inline || disable $v' \
+             $ARCH_EXT_LIST_ARM
+ 
