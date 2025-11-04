@@ -14,17 +14,17 @@ if (!is_llvm_build) {
   } else {
     if (target_os == "android" && ndk_api_level < 27) {
       default_clang_base_path = "${toolchains_dir}/${host_platform_dir}/llvm-14"
-      clang_lib_path = "${toolchains_dir}/${host_platform_dir}/llvm-14/lib/clang/14.0.6/lib"
     } else {
       default_clang_base_path = "${toolchains_dir}/${host_platform_dir}/llvm"
-      clang_lib_path = "$default_clang_base_path/lib/clang/${clang_version}/lib"
     }
   }
+  clang_lib_path = "$default_clang_base_path/lib/clang/${clang_version}/lib"
 } else {
   default_clang_base_path = "//out/llvm-install"
   clang_lib_path = "//out/llvm-install/lib/clang/${clang_version}/lib"
 }
 print("using clang path: ${default_clang_base_path}")
+print("using clang lib path: ${clang_lib_path}")
 
 declare_args() {
   # Indicates if the build should use the Chrome-specific plugins for enforcing
