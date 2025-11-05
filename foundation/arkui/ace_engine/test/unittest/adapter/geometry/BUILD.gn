@@ -1,0 +1,15 @@
+import("//build/ohos.gni")
+ohos_executable("geometry_test") {
+    testonly =true 
+
+    sources =[
+        "geometry_test.cpp"
+    ]
+    deps =[
+        "//third_party/googletest:gtest",
+        "//third_party/googletest:gtest_main",
+    ]
+    include_dirs=[
+        "//foundation/arkui/ace_engine/frameworks"
+    ]
+}

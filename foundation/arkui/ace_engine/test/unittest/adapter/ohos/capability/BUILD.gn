@@ -14,6 +14,7 @@
 import("//foundation/arkui/ace_engine/test/unittest/ace_unittest.gni")
 
 ohos_unittest("html_convert_test") {
+  print("ace_packages8")
   module_out_path = adapter_test_output_path
   include_dirs = [ "$ace_root/adapter/ohos/capability/html" ]
   sources = [

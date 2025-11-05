@@ -32,6 +32,7 @@ group("unittest") {
 
 group("linux_unittest") {
   testonly = true
+  print("ace_package11")
   deps = [
     "base:linux_base_unittest(${host_toolchain})",
     "core:linux_core_unittest(${host_toolchain})",
@@ -49,6 +50,7 @@ config("ace_coverage_config") {
 
 # ace unittest config
 config("ace_unittest_config") {
+  print("ace_package12")
   visibility = [ "./../../*" ]
   if (ace_engine_feature_enable_split_mode &&
       defined(vendor_configs.ace_engine_advanced_split_mode_test_visibility)) {
