@@ -132,6 +132,7 @@ ohos_exec_script_config = {
     "//kernel/uniproton/BUILD.gn",
     "//kernel/uniproton/uniproton.gni",
     "//out/sdk-public/public_interface/sdk-js/BUILD.gn",
+    "//third_party/googletest/BUILD.gn",
     "//third_party/abseil-cpp/BUILD.gn",
     "//third_party/bzip2/BUILD.gn",
     "//third_party/cef/BUILD.gn",
