@@ -44,6 +44,7 @@ template("ace_common_source_set") {
       "$ace_root/adapter/ohos_keels/entrance/touch_event_convertor.cpp",
       "$ace_root/adapter/ohos_keels/entrance/udmf/udmf_impl.cpp",
       "$ace_root/adapter/ohos_keels/entrance/vibrator/vibrator_impl.cpp",
+      "$ace_root/adapter/ohos_keels/entrance/window_view.cpp",
       "$ace_root/adapter/ohos_keels/entrance/xcollie/xcollieInterface_impl.cpp",
     ]
 

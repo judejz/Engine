@@ -12,6 +12,12 @@
 #include "foundation/arkui/ace_engine/adapter/ohos_keels/stage/ability/stage_asset_provider.h"
 #include "foundation/arkui/ace_engine/frameworks/base/utils/system_properties.h"
 
+void LTF_print(const char* content)
+{
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[TN&CJMP]", content);
+}
+char buffer[1024];
+
 namespace Keels {
 namespace Rosen {
 void CreateOhosWindow(void* window, uint64_t width, uint64_t height);
@@ -328,10 +334,15 @@ static napi_module ohosModule = {
 extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_module_register(&ohosModule); }
 
 namespace Keels::Ace::Platform {
-void KeelsPipelineInitialize::SetCacheDir(const std::string& cacheDir)
+void KeelsPipelineInitializer::SetCacheDir(const std::string& cacheDir)
 {
     AbilityRuntime::Platform::StageAssetProvider::GetInstance()->SetCacheDir(cacheDir);
 }
+
+void KeelsPipelineInitializer::SetDisplayDensity(double displayDensity)
+{
+    Keels::Ace::SystemProperties::SetResolution(displayDensity);
 }
+} // namespace Keels::Ace::Platform
 
 #endif

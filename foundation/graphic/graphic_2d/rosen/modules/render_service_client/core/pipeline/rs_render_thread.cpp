@@ -81,6 +81,8 @@ static void SystemCallSetThreadName(const std::string& name)
 #endif
 }
 
+
+
 namespace Keels {
 
 namespace Rosen {
@@ -187,6 +189,8 @@ void StopRSRenderThread()
 
 void RSRenderThread::Start()
 {
+    sprintf(buffer, "[RSRenderThread::Start][start]");
+    LTF_print(buffer);
     if (running_.load()) {
         return;
     }
@@ -196,6 +200,8 @@ void RSRenderThread::Start()
     if (thread_ == nullptr) {
         thread_ = std::make_unique<std::thread>([this] { this->RSRenderThread::RenderLoop(); });
     }
+    sprintf(buffer, "[RSRenderThread::Start][done][id:]");
+    LTF_print(buffer);
 }
 
 void RSRenderThread::ReleasePixelMapInBackgroundThread()
@@ -208,6 +214,8 @@ void RSRenderThread::ReleasePixelMapInBackgroundThread()
 
 void RSRenderThread::Stop()
 {
+    sprintf(buffer, "[RSRenderThread::Stop][start]");
+    LTF_print(buffer);
     running_.store(false);
 
     if (handler_) {
@@ -224,6 +232,8 @@ void RSRenderThread::Stop()
     }
 
     thread_ = nullptr;
+    sprintf(buffer, "[RSRenderThread::Stop][done]");
+    LTF_print(buffer);
     ROSEN_LOGD("RSRenderThread stopped.");
 }
 

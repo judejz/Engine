@@ -42,6 +42,10 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "vsync_receiver.h"
 
+#include <stdio.h>
+void LTF_print(const char*);
+extern char buffer[1024];
+
 namespace Keels {
 namespace Rosen {
 class HighContrastObserver;
@@ -130,18 +134,28 @@ public:
     void ResetWaiting()
     {
         waitInitPromise_ = std::make_shared<std::promise<bool>>();
+        sprintf(buffer, "[RSRenderThread::ResetWaiting][waitInitPromise_ reset]");
+        LTF_print(buffer);
         waitInitFuture_ = std::make_shared<std::shared_future<bool>>(waitInitPromise_->get_future());
+        sprintf(buffer, "[RSRenderThread::ResetWaiting][waitInitFuture_ reset]");
+        LTF_print(buffer);
     }
 
     bool WaitForInit()
     {
         bool ret = waitInitFuture_->get();
+        sprintf(buffer, "[RSRenderThread::WaitForInit][waitInitFuture_ get]");
+        LTF_print(buffer);
         return ret;
     }
 
     void OnInitFinished()
     {
+        sprintf(buffer, "[RSRenderThread::OnInitFinished][waitInitFuture_ prepare to set]");
+        LTF_print(buffer);
         waitInitPromise_->set_value(true);
+        sprintf(buffer, "[RSRenderThread::OnInitFinished][waitInitPromise_ set True]");
+        LTF_print(buffer);
     }
 #endif
 

@@ -258,7 +258,8 @@
       KeelsMountTNRoot;
       KeelsIsPipelineReady;
       KeelsSetDisplayDensity;
-      Keels::Ace::Platform::KeelsPipelineInitialize::*;
+      Keels::Ace::Platform::KeelsPipelineInitializer::*;
+      Keels::Ace::Platform::WindowView::*;
     };
   local:
     *;
