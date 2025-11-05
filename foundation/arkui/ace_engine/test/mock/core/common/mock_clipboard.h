@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_TEST_MOCK_CLIPBOARD_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_TEST_MOCK_CLIPBOARD_H
 
-#include "gmock/gmock-function-mocker.h"
-#include "gmock/gmock.h"
+#include <gmock/gmock-function-mocker.h>
+#include <gmock/gmock.h>
 
 #include "core/common/clipboard/clipboard.h"
 

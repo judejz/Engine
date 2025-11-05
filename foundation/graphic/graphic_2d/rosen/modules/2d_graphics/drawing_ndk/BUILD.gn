@@ -30,6 +30,7 @@ if (enable_text_gine) {
 }
 
 template("drawing_ndk_source_set") {
+  print("ndk1")
   forward_variables_from(invoker, "*")
 
   ohos_source_set(target_name) {

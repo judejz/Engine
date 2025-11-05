@@ -1,0 +1,15 @@
+import("//build/ohos.gni")
+ohos_executable("queue_tests") {
+    testonly =true 
+
+    sources =[
+        "queue.cpp"
+    ]
+    deps =[
+        "//third_party/googletest:gtest",
+        "//third_party/googletest:gtest_main",
+    ]
+    include_dirs=[
+        "//foundation/arkui/ace_engine/test/unittest/mytest"
+    ]
+}

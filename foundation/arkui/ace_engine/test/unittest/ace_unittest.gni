@@ -82,6 +82,7 @@ template("ace_unittest") {
   # ----------------------------
 
   if (type == "components") {
+    print("ace_packages9")
     ohos_unittest(ace_unittest_name) {
       module_out_path = "ace_engine/${module_output}"
 

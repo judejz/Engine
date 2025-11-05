@@ -42,6 +42,7 @@ additional_include_dirs = [ "${ace_root}" ]
 # }
 
 ohos_shared_library("movingphotoview") {
+  print("ace_packages4")
   defines = [ "USE_ARK_ENGINE" ]
   sources = [
     "$ace_root/frameworks/core/components_ng/base/inspector_filter.cpp",

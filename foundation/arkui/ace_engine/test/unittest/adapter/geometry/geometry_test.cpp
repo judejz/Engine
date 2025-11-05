@@ -1,0 +1,39 @@
+#include "base/geometry/ng/image_mesh.h"
+#include <gtest/gtest.h>
+
+std::vector<double> mesh ={1.0,1.1,1.2};
+int column=1,row=1;
+
+class HUAWEI_TEST : public testing::Test {
+    protected:
+        OHOS::Ace::NG::ImageMesh* _p_a;
+        virtual void SetUp() override {
+            this->_p_a = new OHOS::Ace::NG::ImageMesh(mesh,1,1);
+        }
+        virtual void TearDown() override {
+            delete this->_p_a;
+        }
+};
+
+// auto invoke Setup() & TearDown() of this fixture
+TEST_F(HUAWEI_TEST,geometry_class1){
+    std::cout<<_p_a->GetColumn()<<' '<<_p_a->GetRow()<<' '<<std::endl;
+    OHOS::Ace::NG::ImageMesh x(mesh,column,row);
+    EXPECT_EQ(x,*_p_a);
+}
+
+TEST_F(HUAWEI_TEST,geometry_class2){
+    OHOS::Ace::NG::ImageMesh x(mesh,column+1,row+1);
+    EXPECT_EQ(true, *_p_a!=x);
+}
+
+TEST_F(HUAWEI_TEST,geometry_class3){
+    OHOS::Ace::NG::ImageMesh x(mesh,column+1,row+1);
+    *_p_a=x;
+    EXPECT_EQ(true, *_p_a==x);
+}
+
+
+
+
+

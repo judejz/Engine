@@ -58,6 +58,7 @@ config("preview_config") {
 }
 
 ohos_shared_library("ace_uicontent") {
+  print("ace_packages5")
   if (current_os == "ohos") {
     sanitize = {
       integer_overflow = true

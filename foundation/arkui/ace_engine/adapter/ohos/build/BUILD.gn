@@ -17,6 +17,7 @@ import("//foundation/arkui/ace_engine/build/ace_controller.gni")
 
 # Install packages
 group("ace_packages") {
+  print("ace_packages1")
   # core library for Ability Cross-platform Environment(ACE) JS
   deps = [
     "$ace_root/advanced_ui_component:advanced_ui_component",

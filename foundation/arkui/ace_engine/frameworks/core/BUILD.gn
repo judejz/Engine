@@ -381,11 +381,20 @@ template("ace_core_ng_source_set") {
     cflags_cc += invoker.cflags_cc
   }
 }
+# source_set("test") {
+#   sources =[
+#     # accessibility
+#     "accessibility/accessibility_manager_ng.cpp",
+#     "accessibility/accessibility_node.cpp",
+#     "accessibility/accessibility_session_adapter.cpp",
+#     "accessibility/accessibility_utils.cpp",
+#   ]
+# }
 
 foreach(item, ace_platforms) {
   ace_core_ng_source_set("ace_core_ng_" + item.name) {
     platform = item.name
-
+    print("ace_core_ng_",item.name)
     if (defined(item.config)) {
       config = item.config
     } else {

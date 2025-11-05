@@ -27,6 +27,7 @@ config("form_render_config") {
 }
 
 ohos_shared_library("ace_form_render") {
+  print("ace_packages6")
   if (current_os == "ohos") {
     sanitize = {
       integer_overflow = true

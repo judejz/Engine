@@ -44,3 +44,9 @@ ohos_shared_library("window_animation") {
   part_name = "graphic_2d"
   subsystem_name = "graphic"
 }
+
+group("test") {
+  testonly = true
+
+  deps = [ "test:test" ]
+}

@@ -31,6 +31,7 @@ config("xcomponent_controller_config") {
 }
 
 ohos_shared_library("ace_xcomponent_controller") {
+  print("ace_packages7")
   if (current_os == "ohos") {
     sanitize = {
       integer_overflow = true

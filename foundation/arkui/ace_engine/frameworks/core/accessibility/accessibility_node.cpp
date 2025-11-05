@@ -22,6 +22,7 @@
 #include "base/utils/utils.h"
 #include "core/accessibility/accessibility_utils.h"
 #include "core/common/container.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace {
 namespace {
@@ -460,11 +461,11 @@ void AccessibilityNode::SetFocusChangeEventMarker(const EventMarker& eventId)
 
     auto container = Container::Current();
     CHECK_NULL_VOID(container);
-#ifndef NG_BUILD
-    auto pipelineContext = AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
-    CHECK_NULL_VOID(pipelineContext);
-    focusChangeEventId_ = AceAsyncEvent<void(const std::string&)>::Create(eventId, pipelineContext);
-#endif
+// #ifndef NG_BUILD
+//     auto pipelineContext = AceType::DynamicCast<OHOS::Ace::NG::PipelineContext>(container->GetPipelineContext());
+//     CHECK_NULL_VOID(pipelineContext);
+//     focusChangeEventId_ = AceAsyncEvent<void(const std::string&)>::Create(eventId, pipelineContext);
+// #endif
 }
 
 void AccessibilityNode::OnFocusChange(bool isFocus)
