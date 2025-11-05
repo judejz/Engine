@@ -32,6 +32,16 @@ if (product_name == "ohos-sdk") {
   group("arkui_targets") {
     deps = [ "//build/build_plugins/sdk:arkui_cross_sdk" ]
   }
+  if (build_test){
+    group("tests") {
+      testonly = true
+      deps = [
+        "//foundation/arkui/ace_engine/test/unittest/adapter/geometry:geometry_test",
+        "//foundation/arkui/ace_engine/test/unittest/base/timeFormat:time_format_test",
+      ]
+    }
+  }
+  
 } else {
   group("make_all") {
     deps = [
