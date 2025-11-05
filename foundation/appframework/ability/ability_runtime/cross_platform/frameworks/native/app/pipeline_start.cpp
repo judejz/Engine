@@ -2,6 +2,10 @@
 #ifdef OHOS_KEELS_PLATFORM
 #include "pipeline_start.h"
 
+#include <napi/native_api.h>
+#include <hilog/log.h>
+#include <thread>
+#include <uv.h>
 #include <ace/xcomponent/native_interface_xcomponent.h>
 #include <hilog/log.h>
 #include <napi/native_api.h>
@@ -11,6 +15,9 @@
 #include "base/thread/background_task_executor.h"
 #include "foundation/arkui/ace_engine/adapter/ohos_keels/stage/ability/stage_asset_provider.h"
 #include "foundation/arkui/ace_engine/frameworks/base/utils/system_properties.h"
+
+extern std::thread::id g_mainThreadId;
+extern uv_loop_s* g_loop;
 
 namespace Keels {
 namespace Rosen {
@@ -84,7 +91,6 @@ private:
     double displayDensity_;
     static constexpr double defaultValue_ = 3.25;
 };
-
 
 void XComponentContainer::OnInit(OH_NativeXComponent* x) {
     xComponentList_.push_back(XComponentContainer(x));
@@ -169,11 +175,14 @@ static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
     KeelsGlue keels(env, glue);
     Keels::Ace::SystemProperties::SetResolution(keels.GetDisplayDensity());
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "displayDensity=%{public}f", Keels::Ace::SystemProperties::GetResolution());
-    
+
+    napi_get_uv_event_loop(env, &g_loop);
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "g_loop %{public}p", g_loop);
     return 0;
 }
 
 static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
+    g_mainThreadId = std::this_thread::get_id();
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld, threadId=%{public}ld",
@@ -196,6 +205,7 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
 }
 
 static void ohosOnSurfaceCreatedx(OH_NativeXComponent *component, void *window) {
+    g_mainThreadId = std::this_thread::get_id();
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreatedx, width=%{public}ld, height=%{public}ld, windows=%{public}ld, threadId=%{public}ld",
@@ -312,6 +322,11 @@ void KeelsSetDisplayDensity(double displayDensity)
 {
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "keels KeelsSetDisplayDensity: %{public}f", displayDensity);
     Keels::Ace::SystemProperties::SetResolution(displayDensity);
+}
+
+void KeelsSetUVLoop(uv_loop_t* loop) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "keels KeelsSetUVLoop: %{public}p", loop);
+    g_loop = loop;
 }
 }
 
