@@ -235,15 +235,11 @@ void PipelineBase::SetRootSize(double density, float width, float height)
         context->SetRootRect(width, height);
     };
 
-#ifdef OHOS_KEELS_PLATFORM
-    task();
-#else
     if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
         task();
     } else {
         taskExecutor_->PostTask(task, TaskExecutor::TaskType::UI, "ArkUISetRootSize");
     }
-#endif
 }
 
 void PipelineBase::SetFontScale(float fontScale)
@@ -898,9 +894,6 @@ void PipelineBase::RemoveJsFormVsyncCallback(int32_t subWindowId)
 
 bool PipelineBase::MaybeRelease()
 {
-#ifdef OHOS_KEELS_PLATFORM
-    return true;
-#else
     CHECK_NULL_RETURN(taskExecutor_, true);
     if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
         LOGI("Destroy Pipeline on UI thread.");
@@ -910,7 +903,6 @@ bool PipelineBase::MaybeRelease()
         LOGI("Post Destroy Pipeline Task to UI thread.");
         return !taskExecutor_->PostTask([this] { delete this; }, TaskExecutor::TaskType::UI, "ArkUIDestroyPipeline");
     }
-#endif
 }
 
 void PipelineBase::Destroy()
