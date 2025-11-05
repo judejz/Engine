@@ -157,7 +157,7 @@ class Main():
 
         if len(args_dict.get("gn_args").arg_value) == 0:
             args_dict["gn_args"].arg_value = gn_args
-
+            
         preloader = OHOSPreloader()
         loader = OHOSLoader()
         generate_ninja = Gn()

@@ -148,11 +148,15 @@ ${PYTHON3} ${SOURCE_ROOT_DIR}/build/patch/apply_patch.py
 
 flag=true
 build_android=false
+build_test=false
 args_list=$@
 for var in $@
 do
   OPTIONS=${var%%=*}
   PARAM=${var#*=}
+  if [[ "$OPTIONS" == "build_test" && "$PARAM" == "true" ]]; then
+        build_test="build_test=true"
+    fi
   if [[ "$OPTIONS" == "build_android" && "$PARAM" == "true" ]]; then
     build_android=true
   fi
