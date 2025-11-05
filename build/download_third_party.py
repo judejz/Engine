@@ -141,6 +141,12 @@ manifest_data = {
             "name": "third_party_libphonenumber",
             "remote": "openharmony",
             "revision": "OpenHarmony-5.0.0-Release"
+        },
+        {
+            "path": "third_party/googletest",
+            "name": "third_party_googletest",
+            "remote": "openharmony",
+            "revision": "OpenHarmony-5.0.0-Release"
         }
     ]
 }
