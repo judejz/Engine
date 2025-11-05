@@ -409,7 +409,7 @@ void UIContentImpl::InitOnceAceInfo()
         // AceApplicationInfo::GetInstance().SetUid(context->GetApplicationInfo()->uid);
         // AceApplicationInfo::GetInstance().SetPid(context->GetApplicationInfo()->pid);
 
-        // [TOOD] use context->GetCacheDir to get cache dir, it's failed right now because application context
+        // [TODO] use context->GetCacheDir to get cache dir, it's failed right now because application context
         // isn't initialized in 'HandleDispatchOnCreate' correctly.
         ImageFileCache::GetInstance().SetImageCacheFilePath("/data/storage/el2/base/haps/entry/cache");
 
