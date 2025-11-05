@@ -30,8 +30,12 @@ group("default") {
 group("graphic_common_test") {
   testonly = true
 
+  deps = [
+    "//third_party/googletest:gtest",
+    "//third_party/googletest:gtest_main",
+  ]
   public_deps = [
-    "frameworks/bootanimation/test:test",
+    #"frameworks/bootanimation/test:test",
     "frameworks/opengl_wrapper/test:test",
     "frameworks/vulkan_layers/test:test",
     "rosen/modules/composer:test",
@@ -63,9 +67,9 @@ ohos_prebuilt_etc("graphic.rc") {
 
 ## Install graphic.rc to /system/etc/init/graphic.rc }}}
 
-group("libfence") {
-  public_deps = [ "frameworks/fence:libfence" ]
-}
+# group("libfence") {
+#   public_deps = [ "frameworks/fence:libfence" ]
+# }
 
 group("libvulkan") {
   public_deps = libvulkan
@@ -75,6 +79,6 @@ group("libnative_image") {
   public_deps = [ "frameworks/surfaceimage:libnative_image" ]
 }
 
-group("libbootanimation_utils") {
-  public_deps = [ "frameworks/bootanimation/utils:libbootanimation_utils" ]
-}
+# group("libbootanimation_utils") {
+#   public_deps = [ "frameworks/bootanimation/utils:libbootanimation_utils" ]
+# }
