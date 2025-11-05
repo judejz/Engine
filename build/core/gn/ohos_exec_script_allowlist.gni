@@ -155,6 +155,7 @@ ohos_exec_script_config = {
     "//third_party/gn/examples/ios/build/BUILD.gn",
     "//third_party/gn/examples/ios/build/config/ios/sdk_info.gni",
     "//third_party/gn/examples/ios/build/toolchain/ios/BUILD.gn",
+    "//third_party/googletest/BUILD.gn",
     "//third_party/grpc/BUILD.gn",
     "//third_party/iptables/BUILD.gn",
     "//third_party/iptables/extensions/BUILD.gn",

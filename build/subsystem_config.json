@@ -35,6 +35,10 @@
     "path": "base/hiviewdfx",
     "name": "hiviewdfx"
   },
+  "hilog": {
+    "path": "base/hiviewdfx/hilog/frameworks/libhilog",
+    "name": "hilog"
+  },
   "utils": {
     "path": "utils/c_utils",
     "name": "c_utils"
