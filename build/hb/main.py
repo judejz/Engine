@@ -157,6 +157,20 @@ class Main():
 
         if len(args_dict.get("gn_args").arg_value) == 0:
             args_dict["gn_args"].arg_value = gn_args
+            
+        # 2. extract custom defined GN args(format key=value)
+        custom_gn_args = []
+        for arg in sys.argv[2:]:
+            if '=' in arg and not arg.startswith('--') and not arg.startswith('-'):
+                custom_gn_args.append(arg)
+
+        if len(args_dict.get("gn_args").arg_value) == 0:
+            args_dict["gn_args"].arg_value = gn_args
+        
+        if custom_gn_args:
+            args_dict["gn_args"].arg_value.extend(custom_gn_args)
+            
+        print(f"Final GN args list: {args_dict.get('gn_args').arg_value}")
 
         preloader = OHOSPreloader()
         loader = OHOSLoader()
