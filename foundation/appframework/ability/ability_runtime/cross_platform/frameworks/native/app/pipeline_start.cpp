@@ -24,7 +24,7 @@ namespace Rosen {
 void CreateOhosWindow(void* window, uint64_t width, uint64_t height);
 void StartRSRenderThread();
 void DestroyOhosWindow();
-void RestRsRenderThreadWaitingFlag();
+void ResetRsRenderThreadWaitingFlag();
 void WaitForRSRenderThreadInit();
 void StopRSRenderThread();
 bool ProcessOhosPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent);
@@ -127,7 +127,7 @@ void XComponentContainer::OnSurfaceDestroyed(OH_NativeXComponent* x, void* w) {
     if(!xComponentList_.empty()) {
         xComponentList_.back().created_ = true;
         Keels::Rosen::CreateOhosWindow(xComponentList_.back().window_, xComponentList_.back().width_, xComponentList_.back().height_);
-        Keels::Rosen::RestRsRenderThreadWaitingFlag();
+        Keels::Rosen::ResetRsRenderThreadWaitingFlag();
         Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
         Keels::Rosen::WaitForRSRenderThreadInit();
         xComponentList_.back().createNodes_();
@@ -137,8 +137,6 @@ void XComponentContainer::OnSurfaceDestroyed(OH_NativeXComponent* x, void* w) {
 }
 
 std::list<XComponentContainer> XComponentContainer::xComponentList_ = {};
-
-bool g_isSelfRenderingReady = false;
 
 
 OH_NativeXComponent* XComponentContainer::GetLatestNativeXComponent() {
@@ -181,29 +179,6 @@ static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
     return 0;
 }
 
-static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
-    g_mainThreadId = std::this_thread::get_id();
-    uint64_t width, height;
-    OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld, threadId=%{public}ld",
-                 width, height, reinterpret_cast<int64_t>(window), std::this_thread::get_id());
-    if(XComponentContainer::OnPrePipelineStarted(component,window, width, height,
-                                                 [](){Keels::Ace::NG::OhosInitializeRenderPipeline();
-                                                      g_isSelfRenderingReady = true;}) == false) {
-        OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "XComponentContainer::OnPrePipelineStarted return false");
-        return;
-    }
-    // [TODO] post task in 'DispatchOnCreate' and 'DispatchOnForeground' are failed right now, and it's not appropriate to
-    // call these two functions in this 'OnSurfaceCreated' callback. They belong to life cycle callbacks of Ability.
-    Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
-    Keels::Rosen::CreateOhosWindow(window, width, height);
-    Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnForeground("keels");
-    Keels::Rosen::RestRsRenderThreadWaitingFlag();
-    Keels::Rosen::WaitForRSRenderThreadInit();
-    Keels::Ace::NG::OhosInitializeRenderPipeline();
-    g_isSelfRenderingReady = true;
-}
-
 static void ohosOnSurfaceCreatedx(OH_NativeXComponent *component, void *window) {
     g_mainThreadId = std::this_thread::get_id();
     uint64_t width, height;
@@ -218,7 +193,7 @@ static void ohosOnSurfaceCreatedx(OH_NativeXComponent *component, void *window) 
     Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
     Keels::Rosen::CreateOhosWindow(window, width, height);
     Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnForeground("keels");
-    Keels::Rosen::RestRsRenderThreadWaitingFlag();
+    Keels::Rosen::ResetRsRenderThreadWaitingFlag();
     Keels::Rosen::WaitForRSRenderThreadInit();
     Keels::Ace::NG::OhosCreateFrameNodeTree();
 }
@@ -287,22 +262,6 @@ static napi_value Init(napi_env env, napi_value exports) {
     return exports;
 }
 
-void KeelsStartRenderPipeline(OH_NativeXComponent* component)
-{
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "Keels_StartRenderPipeline");
-    if (component == nullptr) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "Keels_StartRenderPipeline failed: component is null");
-        return;
-    }
-    XComponentContainer::OnInit(component);
-    ohos_cb.OnSurfaceCreated = ohosOnSurfaceCreated;
-    ohos_cb.OnSurfaceChanged = ohosOnSurfaceChanged;
-    ohos_cb.OnSurfaceDestroyed = ohosOnSurfaceDestroyed;
-    ohos_cb.DispatchTouchEvent = ohosDispatchTouchEvent;
-    auto ret = OH_NativeXComponent_RegisterCallback(component, &ohos_cb);
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "OH_NativeXComponent_RegisterCallback result code = %{public}d", ret);
-}
-
 void KeelsRequestFrame()
 {
     Keels::Ace::NG::OhosRequestFrame();
@@ -311,17 +270,6 @@ void KeelsRequestFrame()
 void KeelsMountTNRoot(void* tnRootFrameNode)
 {
     Keels::Ace::NG::OhosMountTNRoot(tnRootFrameNode);
-}
-
-bool KeelsIsPipelineReady()
-{
-    return g_isSelfRenderingReady;
-}
-
-void KeelsSetDisplayDensity(double displayDensity)
-{
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "keels KeelsSetDisplayDensity: %{public}f", displayDensity);
-    Keels::Ace::SystemProperties::SetResolution(displayDensity);
 }
 
 void KeelsSetUVLoop(uv_loop_t* loop) {
@@ -343,10 +291,15 @@ static napi_module ohosModule = {
 extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_module_register(&ohosModule); }
 
 namespace Keels::Ace::Platform {
-void KeelsPipelineInitialize::SetCacheDir(const std::string& cacheDir)
+void KeelsPipelineInitializer::SetCacheDir(const std::string& cacheDir)
 {
     AbilityRuntime::Platform::StageAssetProvider::GetInstance()->SetCacheDir(cacheDir);
 }
+
+void KeelsPipelineInitializer::SetDisplayDensity(double displayDensity)
+{
+    Keels::Ace::SystemProperties::SetResolution(displayDensity);
 }
+} // namespace Keels::Ace::Platform
 
 #endif
