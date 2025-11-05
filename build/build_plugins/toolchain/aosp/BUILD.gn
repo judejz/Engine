@@ -132,7 +132,7 @@ aosp_clang_toolchain("aosp_clang_arm_debug") {
 aosp_clang_toolchain("aosp_clang_arm64") {
   toolchain_root = aosp_toolchain_root
   sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
-  lib_dir = "usr/lib/aarch64-linux-androi/$ndk_api_level"
+  lib_dir = "usr/lib/aarch64-linux-android/$ndk_api_level"
   toolchain_args = {
     current_cpu = "arm64"
     target_platform = "phone"
