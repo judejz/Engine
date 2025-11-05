@@ -45,17 +45,6 @@ void KeelsRequestFrame();
  */
 void KeelsMountTNRoot(void* tnRootFrameNode);
 
-/**
- * @brief 自渲染管线是否准备完毕
- */
-bool KeelsIsPipelineReady();
-
-/**
- * @brief 设置设备的密度
- * @param displayDensity 从ArkTS侧传入的参数
- */
-void KeelsSetDisplayDensity(double displayDensity);
-
 void KeelsSetUVLoop(uv_loop_t* loop);
 #ifdef __cplusplus
 }
@@ -90,12 +79,16 @@ public:
 };
 
 namespace Keels::Ace::Platform {
-class ACE_EXPORT KeelsPipelineInitialize {
+class ACE_EXPORT KeelsPipelineInitializer {
 public:
     /**
     * @brief 设置Module级缓存路径
     */
     static void SetCacheDir(const std::string& cacheDir);
+    /**
+     * @brief 设置屏幕密度
+     */
+    static void SetDisplayDensity(double displayDensity);
 };
 } // Keels::Ace::Platform
 #endif // PIPELINE_START_H
