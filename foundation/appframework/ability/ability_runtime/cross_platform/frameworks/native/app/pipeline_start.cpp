@@ -24,7 +24,7 @@ namespace Rosen {
 void CreateOhosWindow(void* window, uint64_t width, uint64_t height);
 void StartRSRenderThread();
 void DestroyOhosWindow();
-void RestRsRenderThreadWaitingFlag();
+void ResetRsRenderThreadWaitingFlag();
 void WaitForRSRenderThreadInit();
 void StopRSRenderThread();
 bool ProcessOhosPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent);
@@ -127,7 +127,7 @@ void XComponentContainer::OnSurfaceDestroyed(OH_NativeXComponent* x, void* w) {
     if(!xComponentList_.empty()) {
         xComponentList_.back().created_ = true;
         Keels::Rosen::CreateOhosWindow(xComponentList_.back().window_, xComponentList_.back().width_, xComponentList_.back().height_);
-        Keels::Rosen::RestRsRenderThreadWaitingFlag();
+        Keels::Rosen::ResetRsRenderThreadWaitingFlag();
         Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
         Keels::Rosen::WaitForRSRenderThreadInit();
         xComponentList_.back().createNodes_();
@@ -198,7 +198,7 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
     Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
     Keels::Rosen::CreateOhosWindow(window, width, height);
     Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnForeground("keels");
-    Keels::Rosen::RestRsRenderThreadWaitingFlag();
+    Keels::Rosen::ResetRsRenderThreadWaitingFlag();
     Keels::Rosen::WaitForRSRenderThreadInit();
     Keels::Ace::NG::OhosInitializeRenderPipeline();
     g_isSelfRenderingReady = true;
@@ -218,7 +218,7 @@ static void ohosOnSurfaceCreatedx(OH_NativeXComponent *component, void *window) 
     Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
     Keels::Rosen::CreateOhosWindow(window, width, height);
     Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnForeground("keels");
-    Keels::Rosen::RestRsRenderThreadWaitingFlag();
+    Keels::Rosen::ResetRsRenderThreadWaitingFlag();
     Keels::Rosen::WaitForRSRenderThreadInit();
     Keels::Ace::NG::OhosCreateFrameNodeTree();
 }
@@ -343,10 +343,15 @@ static napi_module ohosModule = {
 extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_module_register(&ohosModule); }
 
 namespace Keels::Ace::Platform {
-void KeelsPipelineInitialize::SetCacheDir(const std::string& cacheDir)
+void KeelsPipelineInitializer::SetCacheDir(const std::string& cacheDir)
 {
     AbilityRuntime::Platform::StageAssetProvider::GetInstance()->SetCacheDir(cacheDir);
 }
+
+void KeelsPipelineInitializer::SetDisplayDensity(double displayDensity)
+{
+    Keels::Ace::SystemProperties::SetResolution(displayDensity);
 }
+} // namespace Keels::Ace::Platform
 
 #endif
