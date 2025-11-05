@@ -328,10 +328,15 @@ static napi_module ohosModule = {
 extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_module_register(&ohosModule); }
 
 namespace Keels::Ace::Platform {
-void KeelsPipelineInitialize::SetCacheDir(const std::string& cacheDir)
+void KeelsPipelineInitializer::SetCacheDir(const std::string& cacheDir)
 {
     AbilityRuntime::Platform::StageAssetProvider::GetInstance()->SetCacheDir(cacheDir);
 }
+
+void KeelsPipelineInitializer::SetDisplayDensity(double displayDensity)
+{
+    Keels::Ace::SystemProperties::SetResolution(displayDensity);
 }
+} // namespace Keels::Ace::Platform
 
 #endif
