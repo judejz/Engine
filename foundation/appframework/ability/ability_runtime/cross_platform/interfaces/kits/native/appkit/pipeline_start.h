@@ -28,12 +28,6 @@ extern "C" {
 #endif
 
 /**
- * @brief 启动 Keels 自渲染管线
- * @param component 从 ArkTS 层获取的 OH_NativeXComponent 实例
- */
-void KeelsStartRenderPipeline(OH_NativeXComponent* component);
-
-/**
  * @brief 请求一次帧渲染
  * @param None
  */
@@ -46,16 +40,9 @@ void KeelsRequestFrame();
 void KeelsMountTNRoot(void* tnRootFrameNode);
 
 /**
- * @brief 自渲染管线是否准备完毕
+ * @brief 向Native侧设置uv_loop，作为事件循环
+ * @param loop 从壳工程获取的uv_loop
  */
-bool KeelsIsPipelineReady();
-
-/**
- * @brief 设置设备的密度
- * @param displayDensity 从ArkTS侧传入的参数
- */
-void KeelsSetDisplayDensity(double displayDensity);
-
 void KeelsSetUVLoop(uv_loop_t* loop);
 #ifdef __cplusplus
 }
@@ -90,12 +77,16 @@ public:
 };
 
 namespace Keels::Ace::Platform {
-class ACE_EXPORT KeelsPipelineInitialize {
+class ACE_EXPORT KeelsPipelineInitializer {
 public:
     /**
     * @brief 设置Module级缓存路径
     */
     static void SetCacheDir(const std::string& cacheDir);
+    /**
+     * @brief 设置屏幕密度
+     */
+    static void SetDisplayDensity(double displayDensity);
 };
 } // Keels::Ace::Platform
 #endif // PIPELINE_START_H
