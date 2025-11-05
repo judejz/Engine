@@ -288,6 +288,7 @@ std::shared_ptr<Window> Window::Create(const std::string& windowName)
 {
     std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context = std::make_shared<Keels::AbilityRuntime::Platform::AbilityContextImpl>();
     auto window = std::shared_ptr<Window>(new Window(context), DummyWindowRelease);
+    window->SetWindowName(windowName);
     auto abilityContext = std::static_pointer_cast<Keels::AbilityRuntime::Platform::AbilityContext>(context);
     std::shared_ptr<Keels::AppExecFwk::AbilityInfo> info;
     CHECK_NULL_RETURN(abilityContext, nullptr);
