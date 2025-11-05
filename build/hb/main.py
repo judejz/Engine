@@ -157,6 +157,25 @@ class Main():
 
         if len(args_dict.get("gn_args").arg_value) == 0:
             args_dict["gn_args"].arg_value = gn_args
+            
+        # 2. 🌟 提取命令行中自定义的 GN 参数 (key=value 格式)
+        custom_gn_args = []
+        # 从 sys.argv[2:] 开始遍历所有参数，找到 key=value 形式的参数
+        # sys.argv[1] 是 'build'
+        for arg in sys.argv[2:]:
+            # 排除所有以 '-' 开头或包含其他已知选项的参数，只保留 key=value 格式
+            if '=' in arg and not arg.startswith('--') and not arg.startswith('-'):
+                custom_gn_args.append(arg)
+
+        # 3. 🌟 处理 args_dict["gn_args"] 的值
+        if len(args_dict.get("gn_args").arg_value) == 0:
+            # 如果没有显式指定 --gn-args，则使用固定的 skia 列表
+            args_dict["gn_args"].arg_value = gn_args
+        
+        # 4. 🌟 将自定义参数附加到 args_dict["gn_args"] 中
+        if custom_gn_args:
+            args_dict["gn_args"].arg_value.extend(custom_gn_args)
+            LogUtil.hb_info(f"Custom GN args added: {custom_gn_args}") # 打印日志确认
 
         preloader = OHOSPreloader()
         loader = OHOSLoader()
