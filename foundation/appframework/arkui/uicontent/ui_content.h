@@ -115,6 +115,9 @@ public:
     {
         return true;
     };
+
+    virtual void MountThirdPartyUIRoot(const void* uiRoot) {}
+
 #if defined(SUPPORT_TOUCH_TARGET_TEST)
     virtual bool ProcessPointerEventTargetHitTest(
         const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, const std::string& target) = 0;

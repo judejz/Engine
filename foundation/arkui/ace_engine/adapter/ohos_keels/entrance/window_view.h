@@ -29,7 +29,8 @@ class ACE_EXPORT WindowViewManager {
 public:
     static ArkUI_NativeNodeAPI_1* GetNodeApi();
     static OH_NativeXComponent_Callback* GetXComponentCallback();
-    static std::string CreateOrGetXComponentId(OH_NativeXComponent* component = nullptr);
+    static uint32_t GetNewWindowId();
+    static std::string GetXComponentId(OH_NativeXComponent* component);
     static std::shared_ptr<Rosen::Window> GetWindow(OH_NativeXComponent* component);
     static void RegisterWindowView(OH_NativeXComponent* component, WindowView* windowView);
     static void UnregisterWindowView(OH_NativeXComponent* component);
@@ -54,7 +55,7 @@ private:
     static bool BeforeSurfaceCreated(OH_NativeXComponent* component, void* window);
     static void AfterSurfaceDestroyed(OH_NativeXComponent* component, void* window);
 
-    bool isNativeAPIInitialized_ = false;
+    bool isInitialized_ = false;
     uint32_t windowCnt_ = 0;
     ArkUI_NativeNodeAPI_1* api_ = nullptr;
     OH_NativeXComponent_Callback callback_{};
@@ -69,6 +70,8 @@ public:
 
     ArkUI_NodeHandle GetNodeHandle() const;
     bool IsReady() const;
+    void UpdateLayout(float width, float height, float left, float top);
+    void MountThirdPartyUIRoot(const void* uiRoot);
 
 private:
     friend class WindowViewManager;
@@ -78,8 +81,8 @@ private:
     bool isReady_ = false;
     ArkUI_NodeHandle xComponent_ = nullptr;
     OH_NativeXComponent* component_ = nullptr;
+    std::weak_ptr<Rosen::Window> rsWindow_{};
 };
-
 } // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_KEELS_ENTRANCE_WINDOW_VIEW_H
