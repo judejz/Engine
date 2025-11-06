@@ -30,7 +30,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const char DISTRIBUTE_UI_ID[] = "$ID";
 const char DISTRIBUTE_UI_DEPTH[] = "$depth";
@@ -345,7 +345,7 @@ HWTEST_F(DistributedUiTestNg, DistributedUiTestNg007, TestSize.Level1)
     auto stageManager = AceType::MakeRefPtr<StageManager>(parentNode);
     MockPipelineContext::GetCurrent()->stageManager_ = stageManager;
 
-    auto nodeObject = std::make_unique<OHOS::Ace::NodeObject>();
+    auto nodeObject = std::make_unique<Keels::Ace::NodeObject>();
     /**
      * @tc.steps: step1. creat distributedUI and creat parentNode add childNode
      * @tc.expected: step1. call AttachToTree() return SerializeableObjectArray
@@ -375,7 +375,7 @@ HWTEST_F(DistributedUiTestNg, DistributedUiTestNg008, TestSize.Level1)
     auto stageManager = AceType::MakeRefPtr<StageManager>(parentNode);
     MockPipelineContext::GetCurrent()->stageManager_ = stageManager;
 
-    auto nodeObject = std::make_unique<OHOS::Ace::NodeObject>();
+    auto nodeObject = std::make_unique<Keels::Ace::NodeObject>();
     nodeObject->Put(DISTRIBUTE_UI_ID, childNodeId);
     /**
      * @tc.steps: step1. creat distributedUI and creat parentNode add childNode
@@ -409,11 +409,11 @@ HWTEST_F(DistributedUiTestNg, DistributedUiTestNg009, TestSize.Level1)
     auto stageManager = AceType::MakeRefPtr<StageManager>(parentNode);
     MockPipelineContext::GetCurrent()->stageManager_ = stageManager;
 
-    auto nodeObject = std::make_unique<OHOS::Ace::NodeObject>();
+    auto nodeObject = std::make_unique<Keels::Ace::NodeObject>();
     nodeObject->Put(DISTRIBUTE_UI_ID, childNodeId);
 
     auto attrValue = "{padding: 1px}";
-    nodeObject->Put(DISTRIBUTE_UI_ATTRS, OHOS::Ace::JsonUtil::ParseJsonString(attrValue));
+    nodeObject->Put(DISTRIBUTE_UI_ATTRS, Keels::Ace::JsonUtil::ParseJsonString(attrValue));
     /**
      * @tc.steps: step1. creat distributedUI and creat parentNode add childNode
      * @tc.expected: step1. call AttachToTree() return SerializeableObjectArray
@@ -478,4 +478,4 @@ HWTEST_F(DistributedUiTestNg, DistributedUiTestNg011, TestSize.Level1)
     distributedUI.ApplyOneUpdate();
     EXPECT_EQ(distributedUI.pendingUpdates_.size() == 0, true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/tabs/tab_content_layout_property.h"
 #include "core/components_ng/syntax/shallow_builder.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT TabContentPattern : public Pattern {
     DECLARE_ACE_TYPE(TabContentPattern, Pattern);
@@ -357,5 +357,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(TabContentPattern);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TAB_CONTENT_PATTERN_H

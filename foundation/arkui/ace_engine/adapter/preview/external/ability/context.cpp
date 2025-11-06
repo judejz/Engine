@@ -22,7 +22,7 @@
 #include "adapter/preview/external/ability/fa/fa_context.h"
 #include "adapter/preview/external/ability/stage/stage_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr char MODULE_JSON[] = "module.json";
 constexpr char CONFIG_JSON[] = "config.json";
@@ -57,4 +57,4 @@ RefPtr<Context> Context::CreateContext(bool isStage, const std::string& rootDir)
     context->Parse(contents);
     return context;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

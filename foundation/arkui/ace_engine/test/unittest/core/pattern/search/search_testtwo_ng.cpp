@@ -14,7 +14,7 @@
  */
 
 #include "search_base.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -461,7 +461,7 @@ HWTEST_F(SearchTestTwoNg, Pattern021, TestSize.Level1)
      * @tc.cases: case2.
      */
     eventHub->SetCustomerOnDragFunc(
-        DragFuncType::DRAG_ENTER, [](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&) {});
+        DragFuncType::DRAG_ENTER, [](const RefPtr<Keels::Ace::DragEvent>&, const std::string&) {});
     pattern->InitTextFieldDragEvent();
     ASSERT_NE(textFieldEventHub->customerOnDragEnter_, nullptr);
 
@@ -469,7 +469,7 @@ HWTEST_F(SearchTestTwoNg, Pattern021, TestSize.Level1)
      * @tc.cases: case3.
      */
     eventHub->SetCustomerOnDragFunc(
-        DragFuncType::DRAG_LEAVE, [](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&) {});
+        DragFuncType::DRAG_LEAVE, [](const RefPtr<Keels::Ace::DragEvent>&, const std::string&) {});
     pattern->InitTextFieldDragEvent();
     ASSERT_NE(textFieldEventHub->customerOnDragLeave_, nullptr);
 
@@ -477,7 +477,7 @@ HWTEST_F(SearchTestTwoNg, Pattern021, TestSize.Level1)
      * @tc.cases: case4.
      */
     eventHub->SetCustomerOnDragFunc(
-        DragFuncType::DRAG_MOVE, [](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&) {});
+        DragFuncType::DRAG_MOVE, [](const RefPtr<Keels::Ace::DragEvent>&, const std::string&) {});
     pattern->InitTextFieldDragEvent();
     ASSERT_NE(textFieldEventHub->customerOnDragMove_, nullptr);
 
@@ -485,14 +485,14 @@ HWTEST_F(SearchTestTwoNg, Pattern021, TestSize.Level1)
      * @tc.cases: case5.
      */
     eventHub->SetCustomerOnDragFunc(
-        DragFuncType::DRAG_DROP, [](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&) {});
+        DragFuncType::DRAG_DROP, [](const RefPtr<Keels::Ace::DragEvent>&, const std::string&) {});
     pattern->InitTextFieldDragEvent();
     ASSERT_NE(textFieldEventHub->customerOnDrop_, nullptr);
 
     /**
      * @tc.cases: case6.
      */
-    eventHub->SetCustomerOnDragFunc(DragFuncType::DRAG_END, [](const RefPtr<OHOS::Ace::DragEvent>&) {});
+    eventHub->SetCustomerOnDragFunc(DragFuncType::DRAG_END, [](const RefPtr<Keels::Ace::DragEvent>&) {});
     pattern->InitTextFieldDragEvent();
     ASSERT_NE(textFieldEventHub->customerOnDragEnd_, nullptr);
 }
@@ -1022,7 +1022,7 @@ HWTEST_F(SearchTestTwoNg, SetProperty003, TestSize.Level1)
 
     // test SetCopyOption
     searchModelInstance.SetCopyOption(frameNode, CopyOptions::Distributed);
-    EXPECT_EQ(textFieldLayoutProperty->GetCopyOptions(), OHOS::Ace::CopyOptions::Distributed);
+    EXPECT_EQ(textFieldLayoutProperty->GetCopyOptions(), Keels::Ace::CopyOptions::Distributed);
 
     // test SetTextFont
     Font font;
@@ -1423,4 +1423,4 @@ HWTEST_F(SearchTestTwoNg, PatternHandleFocusEvent001, TestSize.Level1)
     EXPECT_EQ(pattern->focusChoice_, SearchPattern::FocusChoice::SEARCH);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

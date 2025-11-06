@@ -59,6 +59,7 @@ template("window_manager") {
     deps = [ "${window_manager_interfaces_path}/kits:wm_interfaces" ]
 
     if (current_os == "android") {
+      defines += [ "ANDROID_PLATFORM" ]
       include_dirs +=
           [ "//foundation/arkui/ace_engine/adapter/android/entrance/java/jni" ]
       deps += [ "//foundation/arkui/ace_engine/adapter/android/entrance/java/jni:ace_common_jni_android" ]
@@ -68,6 +69,10 @@ template("window_manager") {
       deps += [
         "//foundation/arkui/ace_engine/adapter/ios/entrance:ace_ios_entrance",
       ]
+    } else if (current_os == "ohos_keels") {
+      defines += [ "OHOS_KEELS_PLATFORM" ]
+      include_dirs += [ "//foundation/arkui/ace_engine/adapter/ohos_keels/entrance" ]
+      deps += [ "//foundation/arkui/ace_engine/adapter/ohos_keels/entrance:ace_common_ohos_keels" ]
     }
 
     deps += [

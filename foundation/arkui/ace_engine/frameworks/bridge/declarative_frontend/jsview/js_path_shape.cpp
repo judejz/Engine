@@ -15,7 +15,7 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_path_shape.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSPathShape::ConstructorCallback(const JSCallbackInfo& info)
 {
@@ -67,4 +67,4 @@ void JSPathShape::JSBind(BindingTarget globalObj)
         globalObj, JSPathShape::ConstructorCallback, JSPathShape::DestructorCallback);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -29,7 +29,7 @@
 #include "window_option.h"
 #include "virtual_display_option.h"
 
-namespace OHOS {
+namespace Keels {
 class WindowManager : public RefBase {
 public:
     static sptr<WindowManager> GetInstance();
@@ -50,6 +50,6 @@ public:
     virtual GSError DestroyVirtualDisplay(uint32_t did) = 0;
     virtual GSError SetDisplayMode(WMSDisplayMode mode) = 0;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WMCLIENT_WINDOW_MANAGER_H

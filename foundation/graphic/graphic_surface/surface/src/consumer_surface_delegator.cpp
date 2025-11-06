@@ -19,7 +19,7 @@
 #include "buffer_log.h"
 #include "sync_fence.h"
 
-namespace OHOS {
+namespace Keels {
 sptr<ConsumerSurfaceDelegator> ConsumerSurfaceDelegator::Create()
 {
     return sptr<ConsumerSurfaceDelegator>(new ConsumerSurfaceDelegator());
@@ -62,4 +62,4 @@ int ConsumerSurfaceDelegator::OnRemoteRequest(
 {
     return ERR_NONE;
 }
-} // namespace OHOS
+} // namespace Keels

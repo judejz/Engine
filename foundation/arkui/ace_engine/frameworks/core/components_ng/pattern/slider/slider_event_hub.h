@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/event/event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using SliderOnChangeEvent = std::function<void(float, int32_t)>;
 using SliderOnValueChangeEvent = std::function<void(float)>;
@@ -79,6 +79,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(SliderEventHub);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SLIDER_SLIDER_EVENT_HUB_H

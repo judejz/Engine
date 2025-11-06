@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class GEAIBarShaderFilterTest : public testing::Test {
@@ -131,4 +131,4 @@ HWTEST_F(GEAIBarShaderFilterTest, GetDescription001, TestSize.Level1)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

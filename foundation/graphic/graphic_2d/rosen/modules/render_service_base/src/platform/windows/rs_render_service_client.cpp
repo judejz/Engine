@@ -19,7 +19,7 @@
 #include "rs_surface_windows.h"
 #include "rs_vsync_client_windows.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::shared_ptr<RSRenderServiceClient> RSRenderServiceClient::CreateRenderServiceClient()
 {
@@ -71,9 +71,9 @@ public:
 };
 
 std::shared_ptr<VSyncReceiver> RSRenderServiceClient::CreateVSyncReceiver(const std::string& name,
-    const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper, uint64_t id, NodeId windowNodeId)
+    const std::shared_ptr<Keels::AppExecFwk::EventHandler>& looper, uint64_t id, NodeId windowNodeId)
 {
     return std::make_shared<VSyncReceiverWindows>();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

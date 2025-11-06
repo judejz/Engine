@@ -30,7 +30,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const std::string ASTC_SUFFIX = ".astc";
 const std::string CACHE_FILE_PATH = "/data/test/resource/imagecache/images";
 const std::string SVG_FORMAT = "image/svg+xml";
@@ -263,4 +263,4 @@ HWTEST_F(ImageFileCacheTestNg, WriteCacheFileFunc004, TestSize.Level1)
         ASSERT_EQ(fileInfo.accessCount, accessCount);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

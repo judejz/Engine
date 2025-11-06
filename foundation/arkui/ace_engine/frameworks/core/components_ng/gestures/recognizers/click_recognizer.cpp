@@ -26,7 +26,7 @@
 #include "core/components_ng/gestures/recognizers/multi_fingers_recognizer.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 int32_t MULTI_FINGER_TIMEOUT = 300;
@@ -558,4 +558,4 @@ void ClickRecognizer::CleanRecognizerState()
         disposal_ = GestureDisposal::NONE;
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

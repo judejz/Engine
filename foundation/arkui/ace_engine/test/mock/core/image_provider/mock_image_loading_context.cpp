@@ -17,7 +17,7 @@
 
 #include "core/components_ng/image_provider/image_loading_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 ImageLoadingContext::ImageLoadingContext(const ImageSourceInfo& src, LoadNotifier&& loadNotifier, bool syncLoad)
     : src_(src), notifiers_(loadNotifier), syncLoad_(syncLoad)
 {}
@@ -177,4 +177,4 @@ void ImageLoadingContext::PerformDownload() {}
 void ImageLoadingContext::DownloadImageSuccess(const std::string& imageData) {}
 
 void ImageLoadingContext::DownloadImageFailed(const std::string& errorMessage) {}
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

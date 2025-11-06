@@ -15,9 +15,9 @@
 
 #include "core/components_ng/svg/svg_ulils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void SvgUtils::CalculateSvgConentSize(
     Size& svgContentSize, const Size& svgContainerSize, const Size& svgSize, const Rect& viewBox)
 {}
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

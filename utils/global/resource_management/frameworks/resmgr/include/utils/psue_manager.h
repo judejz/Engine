@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 using namespace std;
@@ -42,5 +42,5 @@ private:
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

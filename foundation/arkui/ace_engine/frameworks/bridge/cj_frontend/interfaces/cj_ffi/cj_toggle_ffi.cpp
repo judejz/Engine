@@ -16,21 +16,19 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_toggle_ffi.h"
 
 #include "cj_lambda.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_button_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
-#include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/components_ng/base/view_abstract_model_ng.h"
-#ifdef TOGGLE_SUPPORTED
-#include "core/components_ng/pattern/button/toggle_button_model_ng.h"
 #include "core/components_ng/pattern/toggle/toggle_model_ng.h"
-#endif
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::NG;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::NG;
+using namespace Keels::Ace::Framework;
 
 #ifdef TOGGLE_SUPPORTED
 namespace {
 const std::vector<ToggleType> TOGGOLE_TYPES = { ToggleType::CHECKBOX, ToggleType::SWITCH, ToggleType::BUTTON };
+int32_t toggleType_ = 1;
 } // namespace
 #endif
 
@@ -42,6 +40,7 @@ void FfiOHOSAceFrameworkToggleCreate(int type, bool isOn)
         LOGE("invalid value for toggle type");
         return;
     }
+    toggleType_ = type;
     ToggleModel::GetInstance()->Create(NG::ToggleType(type), isOn);
 #endif
 }
@@ -76,14 +75,16 @@ void FfiOHOSAceFrameworkTogglePadding(double left, int32_t leftUnit, double top,
     int32_t rightUnit, double bottom, int32_t bottomUnit)
 {
 #ifdef TOGGLE_SUPPORTED
-    FfiOHOSAceFrameworkViewAbstractSetPaddings(CJEdge { .top = top,
+    FfiOHOSAceFrameworkViewAbstractSetPaddings(CJEdge{
+        .top = top,
         .topUnit = topUnit,
         .right = right,
         .rightUnit = rightUnit,
         .bottom = bottom,
         .bottomUnit = bottomUnit,
         .left = left,
-        .leftUnit = leftUnit });
+        .leftUnit = leftUnit
+    });
 #endif
 }
 
@@ -105,7 +106,9 @@ void FfiOHOSAceFrameworkToggleOnChange(void (*callback)(bool isOn))
 {
 #ifdef TOGGLE_SUPPORTED
     auto lambda = CJLambda::Create(callback);
-    auto onChange = [lambda](bool isOn) { lambda(isOn); };
+    auto onChange = [lambda](bool isOn) { 
+        lambda(isOn); 
+    };
     ToggleModel::GetInstance()->OnChange(std::move(onChange));
 #endif
 }
@@ -133,5 +136,40 @@ void FfiToggleSetResponseRegionArray(VectorStringPtr vecContent)
     ParseVectorStringPtr(vecContent, result);
     ToggleModel::GetInstance()->SetResponseRegion(result);
 #endif
+}
+
+void FfiOHOSAceFrameworkToggleSwitchStyle(
+    double pointRadius,
+    uint32_t unselectedColor,
+    uint32_t pointColor,
+    double trackBorderRadius)
+{
+    Dimension pointRadiusValue = Dimension(pointRadius, DimensionUnit::VP);
+    ToggleModel::GetInstance()->SetPointRadius(pointRadiusValue);
+    ToggleModel::GetInstance()->SetUnselectedColor(Color(unselectedColor));
+    ToggleModel::GetInstance()->SetSwitchPointColor(Color(pointColor));
+    Dimension trackBorderRadiusValue = Dimension(trackBorderRadius, DimensionUnit::VP);
+    ToggleModel::GetInstance()->SetTrackBorderRadius(trackBorderRadiusValue);
+}
+
+void FfiOHOSAceFrameworkToggleBackgroundColor(uint32_t color)
+{
+    ToggleModel::GetInstance()->SetBackgroundColor(Color(color), true);
+}
+
+void FfiOHOSAceFrameworkToggleHoverEffect(int32_t value)
+{
+    ToggleModel::GetInstance()->SetHoverEffect(static_cast<HoverEffectType>(value));
+}
+
+void FfiOHOSAceFrameworkToggleRadius(double radius, int32_t unit)
+{
+    Dimension value(radius, static_cast<DimensionUnit>(unit));
+    // when toggle equels button should follow button model.
+    if (static_cast<NG::ToggleType>(toggleType_) == NG::ToggleType::BUTTON) {
+        FfiOHOSAceFrameworkButtonSetRadius(radius, unit);
+    } else {
+        ViewAbstractModel::GetInstance()->SetBorderRadius(value);
+    }
 }
 }

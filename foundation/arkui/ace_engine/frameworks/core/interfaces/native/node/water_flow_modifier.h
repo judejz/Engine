@@ -18,7 +18,7 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUIWaterFlowModifier* GetWaterFlowModifier();
 const CJUIWaterFlowModifier* GetCJUIWaterFlowModifier();
 
@@ -39,5 +39,5 @@ void ResetOnWaterFlowScrollStop(ArkUINodeHandle node);
 void ResetOnWaterFlowScrollFrameBegin(ArkUINodeHandle node);
 void ResetOnWaterFlowScrollIndex(ArkUINodeHandle node);
 void ResetOnWaterFlowReachStart(ArkUINodeHandle node);
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_WATER_FLOW_MODIFIER_H

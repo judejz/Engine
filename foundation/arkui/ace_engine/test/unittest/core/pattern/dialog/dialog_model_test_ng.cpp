@@ -38,7 +38,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const string PROPERTY_STR = "confirm";
@@ -1313,4 +1313,4 @@ HWTEST_F(DialogModelTestNg, DialogModelTestNg032, TestSize.Level1)
     EXPECT_EQ(maskRect.value().GetWidth(), Dimension(CHILD_SIZE, DimensionUnit::PX));
     EXPECT_EQ(maskRect.value().GetHeight(), Dimension(CHILD_SIZE, DimensionUnit::PX));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

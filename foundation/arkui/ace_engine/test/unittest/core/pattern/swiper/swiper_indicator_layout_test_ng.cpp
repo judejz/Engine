@@ -15,7 +15,7 @@
 
 #include "swiper_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -375,4 +375,4 @@ HWTEST_F(SwiperIndicatorLayoutTestNg, SwiperDigitIndicatorLayoutAlgorithmLayout0
     auto children = hostNode->GetChildren();
     EXPECT_FALSE(children.empty());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

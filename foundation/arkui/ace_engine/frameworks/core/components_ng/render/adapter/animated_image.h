@@ -34,7 +34,7 @@
 #include "core/components_ng/render/adapter/rosen/drawing_image.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class AnimatedImage : public virtual CanvasImage {
     DECLARE_ACE_TYPE(AnimatedImage, CanvasImage)
 public:
@@ -193,6 +193,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(AnimatedPixmap);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_ANIMATED_IMAGE_H

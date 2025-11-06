@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSAnimationFractionTest : public testing::Test {
 public:
@@ -170,4 +170,4 @@ HWTEST_F(RSAnimationFractionTest, AnimationScaleChangedCallback001, TestSize.Lev
     GTEST_LOG_(INFO) << "RSAnimationFractionTest AnimationScaleChangedCallback001 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

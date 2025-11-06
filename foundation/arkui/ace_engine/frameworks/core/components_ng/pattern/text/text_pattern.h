@@ -56,7 +56,7 @@
 #include "core/event/ace_events.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 enum class Status { DRAGGING, ON_DROP, NONE };
 using CalculateHandleFunc = std::function<void()>;
@@ -618,7 +618,7 @@ public:
         return childNodes_;
     }
 
-    // add for capi NODE_TEXT_CONTENT_WITH_STYLED_STRING
+    // add for capi KEELS_NODE_TEXT_CONTENT_WITH_STYLED_STRING
     void SetExternalParagraph(void* paragraph)
     {
         externalParagraph_ = paragraph;
@@ -897,6 +897,6 @@ private:
     WeakPtr<PipelineContext> pipeline_;
     ACE_DISALLOW_COPY_AND_MOVE(TextPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_TEXT_PATTERN_H

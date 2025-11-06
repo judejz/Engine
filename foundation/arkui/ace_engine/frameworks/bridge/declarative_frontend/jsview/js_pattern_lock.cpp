@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/patternlock/patternlock_model_ng.h"
 #include "core/components_v2/pattern_lock/pattern_lock_component.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<PatternLockModel> PatternLockModel::instance_ = nullptr;
 std::mutex PatternLockModel::mutex_;
@@ -48,9 +48,9 @@ PatternLockModel* PatternLockModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 JSRef<JSArray> JSPatternLock::ChoosePointToJSValue(std::vector<int> input)
 {
     JSRef<JSArray> arr = JSRef<JSArray>::New();
@@ -94,7 +94,7 @@ void JSPatternLock::JSBind(BindingTarget globalObj)
     JSClass<JSPatternLock>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
     JSClass<JSPatternLock>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-void JSPatternLock::SetDefaultTheme(OHOS::Ace::RefPtr<OHOS::Ace::V2::PatternLockComponent>& patternLock)
+void JSPatternLock::SetDefaultTheme(Keels::Ace::RefPtr<Keels::Ace::V2::PatternLockComponent>& patternLock)
 {
     auto lockTheme = GetTheme<V2::PatternLockTheme>();
     if (!lockTheme) {
@@ -337,4 +337,4 @@ void JSPatternLockController::Destructor(JSPatternLockController* controller)
         controller->DecRefCount();
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

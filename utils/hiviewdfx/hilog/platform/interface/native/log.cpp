@@ -16,8 +16,8 @@
 #include "base/log/log.h"
 #include "log.h"
 
-namespace OHOS::HiviewDFX::Hilog::Platform {
-void LogPrint(OHOS::Ace::LogLevel level, const char* fmt, ...)
+namespace Keels::HiviewDFX::Hilog::Platform {
+void LogPrint(Keels::Ace::LogLevel level, const char* fmt, ...)
 {
     va_list args;
     va_start(args, fmt);
@@ -25,9 +25,9 @@ void LogPrint(OHOS::Ace::LogLevel level, const char* fmt, ...)
     va_end(args);
 }
 
-void LogPrint(OHOS::Ace::LogLevel level, const char* fmt, va_list args)
+void LogPrint(Keels::Ace::LogLevel level, const char* fmt, va_list args)
 {
-    OHOS::Ace::LogWrapper::PrintLog(
-        OHOS::Ace::LogDomain::CJ_APP, level, OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, args);
+    Keels::Ace::LogWrapper::PrintLog(
+        Keels::Ace::LogDomain::CJ_APP, level, Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, args);
 }
-} // namespace OHOS::HiviewDFX::Hilog::Platform
+} // namespace Keels::HiviewDFX::Hilog::Platform

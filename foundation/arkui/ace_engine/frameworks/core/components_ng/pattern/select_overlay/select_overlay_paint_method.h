@@ -25,7 +25,7 @@
 #include "core/components_ng/render/circle_painter.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT SelectOverlayPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(SelectOverlayPaintMethod, NodePaintMethod)
@@ -96,6 +96,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(SelectOverlayPaintMethod);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CIRCLE_PAINT_METHOD_H

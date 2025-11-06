@@ -25,7 +25,7 @@
 #include "base/log/log.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ByteBufferReader final {
 public:
@@ -166,6 +166,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ByteBufferWriter);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CODEC_BYTE_BUFFER_OPERATOR_H

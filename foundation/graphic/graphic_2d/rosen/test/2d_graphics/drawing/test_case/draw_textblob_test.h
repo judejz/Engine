@@ -16,7 +16,7 @@
 #define DRAWING_DEMO_DRAW_TEXTBLOB_TEST_H
 #include "test_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class DrawTextBlobTest : public TestBase {
 public:
@@ -28,5 +28,5 @@ protected:
     void OnTestPerformance(Drawing::Canvas* canvas) override;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // DRAWING_DEMO_DRAW_TEXTBLOB_TEST_H

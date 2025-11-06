@@ -19,9 +19,8 @@
 #include <map>
 
 #include "base/memory/ace_type.h"
-#include "core/event/ace_event_helper.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using TabBarChangeListener = std::function<void(int32_t)>;
 
 class ACE_FORCE_EXPORT TabController : public AceType {
@@ -86,6 +85,6 @@ private:
     bool indexDefined_ = false;
     TabBarChangeListener tabBarChangeListener_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TAB_BAR_TAB_CONTROLLER_H

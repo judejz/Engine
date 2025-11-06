@@ -19,7 +19,7 @@
 
 #include "ge_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -359,4 +359,4 @@ void GEVisualEffectImpl::SetWaterRippleParams(const std::string& tag, float para
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

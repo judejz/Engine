@@ -21,7 +21,7 @@
 #include "frameworks/core/components_ng/base/frame_node.h"
 #include "test/unittest/core/pattern/test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using namespace testing;
 using namespace testing::ext;
 
@@ -37,5 +37,5 @@ private:
     RefPtr<FrameNode> scroll_;
     RefPtr<FrameNode> mockScroll_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_TEST_CORE_PATTERN_SCROLLABLE_SCROLLABLE_TEST_NG_H

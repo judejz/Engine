@@ -25,8 +25,8 @@
 #include "hilog.h"
 #include "runtime.h"
 
-using namespace OHOS::AppExecFwk;
-namespace OHOS {
+using namespace Keels::AppExecFwk;
+namespace Keels {
 namespace AbilityRuntime {
 class Runtime;
 
@@ -82,12 +82,12 @@ std::shared_ptr<Context> AbilityStage::GetContext() const
 
 void AbilityStage::LaunchAbility(const AAFwk::Want& want, const std::unique_ptr<Runtime>& runtime)
 {
-    HILOG_INFO("AbilityStage::LaunchAbility called.");
     Ace::AceScopedTrace trace("LaunchAbility");
     auto abilityName = want.GetAbilityName() + want.GetStringParam(Want::ABILITY_ID);
+    HILOG_INFO("AbilityStage::LaunchAbility, abilityName = %{public}s", abilityName.c_str());
     auto ability = FindAbility(abilityName);
     if (ability != nullptr) {
-        HILOG_ERROR("ability is already exist");
+        HILOG_ERROR("ability already exists");
         return;
     }
 
@@ -97,15 +97,18 @@ void AbilityStage::LaunchAbility(const AAFwk::Want& want, const std::unique_ptr<
     }
 
     auto abilityInfo = bundleContainer_->GetAbilityInfo(want.GetModuleName(), want.GetAbilityName());
-    if (abilityInfo == nullptr) {
-        HILOG_ERROR("abilityInfo is nullptr");
-        return;
+    if (!stageContext_ || !stageContext_->GetApplicationContext() ||
+        !stageContext_->GetApplicationContext()->GetUsingThirdPartyFrontend()) {
+        if (abilityInfo == nullptr) {
+            HILOG_ERROR("abilityInfo is nullptr");
+            return;
+        }
+        abilityInfo->hapPath = "keels/" + abilityInfo->moduleName + "/";
+        HILOG_DEBUG("LaunchAbility ability name: %{public}s, hapPath: %{public}s", abilityInfo->name.c_str(),
+            abilityInfo->hapPath.c_str());
+        abilityInfo->instanceId = std::stoi(want.GetStringParam(Want::ABILITY_ID));
+        HILOG_DEBUG("LaunchAbility ability instanceId: %{public}d", abilityInfo->instanceId);
     }
-    abilityInfo->hapPath = "keels/" + abilityInfo->moduleName + "/";
-    HILOG_INFO("LaunchAbility ability name: %{public}s, hapPath: %{public}s", abilityInfo->name.c_str(),
-        abilityInfo->hapPath.c_str());
-    abilityInfo->instanceId = std::stoi(want.GetStringParam(Want::ABILITY_ID));
-    HILOG_INFO("LaunchAbility ability instanceId: %{public}d", abilityInfo->instanceId);
 
     auto abilityContext = std::make_shared<AbilityContextImpl>();
     if (abilityContext == nullptr) {
@@ -187,7 +190,7 @@ void AbilityStage::DispatchOnDestroy(const AAFwk::Want& want)
         HILOG_ERROR("ability is nullptr");
         return;
     }
-    ability->OnDestory();
+    ability->OnDestroy();
     abilities_.erase(abilityName);
 }
 
@@ -220,4 +223,4 @@ void AbilityStage::DispatchOnAbilityResult(
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

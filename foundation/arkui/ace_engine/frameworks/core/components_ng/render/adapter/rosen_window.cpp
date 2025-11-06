@@ -44,15 +44,16 @@ constexpr float PREVIEW_REFRESH_RATE = 30.0f;
 #endif
 } // namespace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-RosenWindow::RosenWindow(const OHOS::sptr<OHOS::Rosen::Window>& window, RefPtr<TaskExecutor> taskExecutor, int32_t id)
+RosenWindow::RosenWindow(const Keels::sptr<Keels::Rosen::Window>& window, RefPtr<TaskExecutor> taskExecutor, int32_t id)
     : rsWindow_(window), taskExecutor_(taskExecutor), id_(id)
 {
-    vsyncCallback_ = std::make_shared<OHOS::Rosen::VsyncCallback>();
+    vsyncCallback_ = std::make_shared<Keels::Rosen::VsyncCallback>();
     vsyncCallback_->onCallback = [weakTask = taskExecutor_, id = id_](int64_t timeStampNanos, int64_t frameCount) {
         auto taskExecutor = weakTask.Upgrade();
         auto onVsync = [id, timeStampNanos, frameCount] {
+            LOGI("RosenWindow onVsync");
             int64_t ts = GetSysTimestamp();
             ArkUIPerfMonitor::GetInstance().StartPerf();
             if (FrameReport::GetInstance().GetEnable()) {
@@ -83,7 +84,7 @@ RosenWindow::RosenWindow(const OHOS::sptr<OHOS::Rosen::Window>& window, RefPtr<T
         }
         uiTaskRunner.PostTask([callback = std::move(onVsync)]() { callback(); }, "ArkUIRosenWindowVsync");
     };
-    rsUIDirector_ = OHOS::Rosen::RSUIDirector::Create();
+    rsUIDirector_ = Keels::Rosen::RSUIDirector::Create();
     if (window->GetSurfaceNode()) {
         rsUIDirector_->SetRSSurfaceNode(window->GetSurfaceNode());
     }
@@ -276,4 +277,4 @@ void RosenWindow::OnVsync(uint64_t nanoTimestamp, uint32_t frameCount)
     }
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -17,7 +17,7 @@
 #define FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_LOADER_H
 #include <EGL/egl.h>
 
-namespace OHOS {
+namespace Keels {
 struct EglWrapperDispatchTable;
 struct EglHookTable;
 struct GlHookTable;
@@ -42,5 +42,5 @@ private:
     void* dlGlHandle2_;
     void* dlGlHandle3_;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_LOADER_H

@@ -19,9 +19,9 @@
 #include "surface_buffer_impl.h"
 
 using namespace testing::ext;
-using namespace OHOS::HDI::Display::Graphic::Common::V1_0;
+using namespace Keels::HDI::Display::Graphic::Common::V1_0;
 
-namespace OHOS {
+namespace Keels {
 class MetadataManagerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -329,4 +329,4 @@ HWTEST_F(MetadataManagerTest, HDRStaticMetadataVecTest, Function | SmallTest | L
     ASSERT_EQ(MetadataHelper::SetHDRStaticMetadata(nullBuffer_, metadataSet), GSERROR_NO_BUFFER);
     ASSERT_EQ(MetadataHelper::GetHDRStaticMetadata(nullBuffer_, metadataGet), GSERROR_NO_BUFFER);
 }
-} // namespace OHOS
+} // namespace Keels

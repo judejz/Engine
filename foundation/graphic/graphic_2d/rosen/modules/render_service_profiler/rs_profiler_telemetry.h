@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 struct FrequencyLoadInfo final {
     float current = 0.0f;
@@ -55,6 +55,6 @@ public:
     static std::string GetCpuAffinityString();
 };
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // RS_PROFILER_TELEMETRY_H

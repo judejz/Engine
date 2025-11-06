@@ -18,7 +18,7 @@
 #include "base/log/event_report.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr int32_t MS_TO_S = 1000;
@@ -153,4 +153,4 @@ void DOMImageAnimator::PrepareSpecializedComponent()
     imageAnimator_->SetImageProperties(imagesAttr_);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

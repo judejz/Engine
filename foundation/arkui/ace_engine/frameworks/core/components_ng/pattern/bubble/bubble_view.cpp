@@ -43,7 +43,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double DOUBLENESS = 2.0;
 constexpr Dimension OUT_RANGE_SPACE = 40.0_vp;
@@ -866,4 +866,4 @@ RefPtr<FrameNode> BubbleView::CreateButton(
 
     return buttonNode;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

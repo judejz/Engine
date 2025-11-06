@@ -64,6 +64,27 @@
       "symlink_dest": "/lib/clang/current"
     },
     {
+      "src": "/prebuilts/clang/ohos/linux-x86_64/clang+llvm-14.0.6-x86_64-linux-gnu-rhel-8.4",
+      "dest": "/prebuilts/clang/ohos/linux-x86_64/llvm-14",
+      "rename": "true",
+      "symlink_src": "/lib/clang/14.0.6",
+      "symlink_dest": "/lib/clang/current"
+    },
+    {
+      "src": "/prebuilts/clang/ohos/darwin-x86_64/clang+llvm-14.0.6-x86_64-apple-darwin",
+      "dest": "/prebuilts/clang/ohos/darwin-x86_64/llvm-14",
+      "rename": "true",
+      "symlink_src": "/lib/clang/14.0.6",
+      "symlink_dest": "/lib/clang/current"
+    },
+    {
+      "src": "/prebuilts/clang/ohos/darwin-arm64/clang+llvm-14.0.6-arm64-apple-darwin22.3.0",
+      "dest": "/prebuilts/clang/ohos/darwin-arm64/llvm-14",
+      "rename": "true",
+      "symlink_src": "/lib/clang/14.0.6",
+      "symlink_dest": "/lib/clang/current"
+    },
+    {
       "src":"/prebuilts/build-tools/common/nodejs",
       "dest":"/prebuilts/build-tools/common/nodejs",
       "rename": "true",
@@ -140,6 +161,12 @@
           "sha256": "df297df804766f8fb18f10a188af78e55d82bb8881751408c2fa694ca19163a8"
         },
         {
+          "unzip_dir": "prebuilts/clang/ohos/linux-x86_64",
+          "file_path": "https://github.com/llvm/llvm-project/releases/download/llvmorg-14.0.6/clang+llvm-14.0.6-x86_64-linux-gnu-rhel-8.4.tar.xz",
+          "unzip_filename": "llvm-14",
+          "sha256": "7412026be8bb8f6b4c25ef58c7a1f78ed5ea039d94f0fa633a386de9c60a6942"
+        },
+        {
           "unzip_dir": "prebuilts/jdk/linux-x86_64",
           "file_path": "/openharmony/compiler/open-jdk/8u252/linux/jdk8u252+9-linux-amd64.tar.gz",
           "unzip_filename": "jdk8"
@@ -214,6 +241,12 @@
           "file_path": "https://github.com/llvm/llvm-project/releases/download/llvmorg-17.0.2/clang+llvm-17.0.2-arm64-apple-darwin22.0.tar.xz",
           "unzip_filename": "llvm",
           "sha256": "dfb3226b3e16f5b8d3882f3ff0e8ebf40b26dd1e97d879197430b930d773ea84"
+        },
+        {
+          "unzip_dir": "prebuilts/clang/ohos/darwin-arm64",
+          "file_path": "https://github.com/llvm/llvm-project/releases/download/llvmorg-14.0.6/clang+llvm-14.0.6-arm64-apple-darwin22.3.0.tar.xz",
+          "unzip_filename": "llvm-14",
+          "sha256": "82f4f7607a16c9aaf7314b945bde6a4639836ec9d2b474ebb3a31dee33e3c15a"
         },
         {
           "unzip_dir": "prebuilts/androidx",

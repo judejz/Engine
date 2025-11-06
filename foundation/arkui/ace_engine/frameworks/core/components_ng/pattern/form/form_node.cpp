@@ -19,11 +19,10 @@
 #include "base/utils/utils.h"
 #include "core/components/form/sub_container.h"
 #include "core/components_ng/pattern/form/form_pattern.h"
-#include "core/pipeline/pipeline_context.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "pointer_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::unordered_map<SourceType, int32_t> SOURCE_TYPE_MAP = {
     { SourceType::TOUCH, MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN },
@@ -52,7 +51,7 @@ std::shared_ptr<MMI::PointerEvent> ConvertPointerEvent(
         return nullptr;
     }
 
-    OHOS::MMI::PointerEvent::PointerItem item;
+    Keels::MMI::PointerEvent::PointerItem item;
     PointF transformPoint(point.x, point.y);
     NGGestureRecognizer::Transform(transformPoint, node);
     item.SetWindowX(static_cast<int32_t>(transformPoint.GetX()));
@@ -71,7 +70,7 @@ std::shared_ptr<MMI::PointerEvent> ConvertPointerEvent(
     }
     pointerEvent->SetSourceType(sourceType);
 
-    int32_t pointerAction = OHOS::MMI::PointerEvent::POINTER_ACTION_UNKNOWN;
+    int32_t pointerAction = Keels::MMI::PointerEvent::POINTER_ACTION_UNKNOWN;
     auto pointerActionIter = TOUCH_TYPE_MAP.find(point.type);
     if (pointerActionIter != TOUCH_TYPE_MAP.end()) {
         pointerAction = pointerActionIter->second;
@@ -197,7 +196,7 @@ HitTestResult FormNode::TouchTest(const PointF& globalPoint, const PointF& paren
         context->AddEtsCardTouchEventCallback(touchRestrict.touchEvent.id, callback);
         return testResult;
     }
-    auto subContext = DynamicCast<OHOS::Ace::PipelineBase>(subContainer->GetPipelineContext());
+    auto subContext = DynamicCast<Keels::Ace::PipelineBase>(subContainer->GetPipelineContext());
     CHECK_NULL_RETURN(subContext, testResult);
     subContext->SetPluginEventOffset(Offset(selfGlobalOffset.GetX(), selfGlobalOffset.GetY()));
     context->SetTouchPipeline(WeakPtr<PipelineBase>(subContext));
@@ -324,4 +323,4 @@ void FormNode::ClearAccessibilityChildTreeRegisterFlag()
     CHECK_NULL_VOID(accessibilityChildTreeCallback_);
     accessibilityChildTreeCallback_->OnClearRegisterFlag();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

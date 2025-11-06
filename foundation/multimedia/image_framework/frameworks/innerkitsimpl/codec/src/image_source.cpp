@@ -55,7 +55,7 @@
 #include "securec.h"
 #include "source_stream.h"
 #include "image_dfx.h"
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
 #include "include/jpeg_decoder.h"
 #else
 #include "surface_buffer.h"
@@ -86,12 +86,12 @@
 #undef LOG_TAG
 #define LOG_TAG "ImageSource"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 using namespace ImagePlugin;
 using namespace MultimediaPlugin;
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 using namespace HDI::Display::Graphic::Common::V1_0;
 
 static const map<PixelFormat, GraphicPixelFormat> SINGLE_HDR_CONVERT_FORMAT_MAP = {
@@ -631,7 +631,7 @@ static void FreeContextBuffer(const Media::CustomFreePixelMap& func, AllocatorTy
         return;
     }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocType == AllocatorType::SHARE_MEM_ALLOC) {
         int* fd = static_cast<int*>(buffer.context);
         if (buffer.buffer != nullptr) {
@@ -696,7 +696,7 @@ bool IsWidthAligned(const int32_t& width)
 
 bool IsSupportDma(const DecodeOptions& opts, const ImageInfo& info, bool hasDesiredSizeOptions)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem alloc");
     return false;
 #else
@@ -799,7 +799,7 @@ unique_ptr<PixelMap> ImageSource::CreatePixelMapExtended(uint32_t index, const D
     ParseHdrType();
 #ifdef IMAGE_QOS_ENABLE
     if (IsSupportSize(info.size) && getpid() != gettid()) {
-        OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
+        Keels::QOS::SetThreadQos(Keels::QOS::QosLevel::QOS_USER_INTERACTIVE);
     }
 #endif
     SetDecodeInfoOptions(index, opts, info, imageEvent);
@@ -963,13 +963,13 @@ void ImageSource::SetPixelMapColorSpace(ImagePlugin::DecodeContext& context, uni
     }
     // If the original image is a single-layer HDR, colorSpace needs to be obtained from the DecodeContext.
     if (context.hdrType > ImageHdrType::SDR || IsSingleHdrImage(sourceHdrType_)) {
-        pixelMap->InnerSetColorSpace(OHOS::ColorManager::ColorSpace(context.grColorSpaceName));
+        pixelMap->InnerSetColorSpace(Keels::ColorManager::ColorSpace(context.grColorSpaceName));
         IMAGE_LOGD("hdr set pixelmap colorspace is %{public}d-%{public}d", context.grColorSpaceName,
             pixelMap->InnerGetGrColorSpace().GetColorSpaceName());
         return;
     }
     if (isSupportICCProfile) {
-        OHOS::ColorManager::ColorSpace grColorSpace = decoder->getGrColorSpace();
+        Keels::ColorManager::ColorSpace grColorSpace = decoder->getGrColorSpace();
         pixelMap->InnerSetColorSpace(grColorSpace);
     }
 #endif
@@ -1189,7 +1189,7 @@ unique_ptr<PixelMap> ImageSource::CreatePixelMap(uint32_t index, const DecodeOpt
             context.allocatorType = AllocatorType::SHARE_MEM_ALLOC;
         }
     }
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     context.allocatorType = AllocatorType::HEAP_ALLOC;
 #endif
     errorCode = mainDecoder_->Decode(index, context);
@@ -1225,7 +1225,7 @@ unique_ptr<PixelMap> ImageSource::CreatePixelMap(uint32_t index, const DecodeOpt
     // add graphic colorspace object to pixelMap.
     bool isSupportICCProfile = mainDecoder_->IsSupportICCProfile();
     if (isSupportICCProfile) {
-        OHOS::ColorManager::ColorSpace grColorSpace = mainDecoder_->getGrColorSpace();
+        Keels::ColorManager::ColorSpace grColorSpace = mainDecoder_->getGrColorSpace();
         pixelMap->InnerSetColorSpace(grColorSpace);
     }
 #endif
@@ -1501,7 +1501,7 @@ uint32_t ImageSource::ModifyImageProperty(
 {
     ImageDataStatistics imageDataStatistics("[ImageSource]ModifyImageProperty by path.");
 
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (!std::filesystem::exists(path)) {
         return ERR_IMAGE_SOURCE_DATA;
     }
@@ -1844,7 +1844,7 @@ NATIVEEXPORT void ImageSource::SetExifMetadata(std::shared_ptr<ExifMetadata>& pt
 
 uint32_t ImageSource::RemoveImageProperties(uint32_t index, const std::set<std::string>& keys, const std::string& path)
 {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (!std::filesystem::exists(path)) {
         return ERR_IMAGE_SOURCE_DATA;
     }
@@ -3108,7 +3108,7 @@ static bool ReadFileAndResoveAstc(
 }
 
 unique_ptr<PixelMap> ImageSource::CreatePixelMapForASTC(uint32_t& errorCode, bool fastAstc)
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
 {
     errorCode = ERROR;
     return nullptr;
@@ -3404,7 +3404,7 @@ static uint32_t GetByteCount(const DecodeContext& context, uint32_t surfaceBuffe
     return byteCount;
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 static bool DecomposeImage(sptr<SurfaceBuffer>& hdr, sptr<SurfaceBuffer>& sdr)
 {
     ImageTrace imageTrace("ImageSource decomposeImage");
@@ -3450,7 +3450,7 @@ static void SetContext(DecodeContext& context, sptr<SurfaceBuffer>& sb, void* fd
 
 static uint32_t AllocSurfaceBuffer(DecodeContext& context, uint32_t format)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("UnSupport dma mem alloc");
     return ERR_IMAGE_DATA_UNSUPPORT;
 #else
@@ -3472,7 +3472,7 @@ static uint32_t AllocSurfaceBuffer(DecodeContext& context, uint32_t format)
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return ERR_DMA_DATA_ABNORMAL;
     }
@@ -3537,7 +3537,7 @@ static ColorManager::ColorSpaceName ConvertColorSpaceName(CM_ColorSpaceType colo
 
 void ImageSource::SetDmaContextYuvInfo(DecodeContext& context)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGD("UnSupport SetContextYuvInfo");
     return;
 #else
@@ -3557,7 +3557,7 @@ void ImageSource::SetDmaContextYuvInfo(DecodeContext& context)
     }
     OH_NativeBuffer_Planes* planes = nullptr;
     GSError retVal = surfaceBuffer->GetPlanesInfo(reinterpret_cast<void**>(&planes));
-    if (retVal != OHOS::GSERROR_OK || planes == nullptr) {
+    if (retVal != Keels::GSERROR_OK || planes == nullptr) {
         IMAGE_LOGE("SetDmaContextYuvInfo, GetPlanesInfo failed retVal:%{public}d", retVal);
         return;
     }
@@ -3576,7 +3576,7 @@ DecodeContext ImageSource::HandleSingleHdrImage(
     ImageHdrType decodedHdrType, DecodeContext& context, ImagePlugin::PlImageInfo& plInfo)
 {
     SetDmaContextYuvInfo(context);
-#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("UnSupport HandleSingleHdrImage");
     return context;
 #else
@@ -3790,7 +3790,7 @@ bool ImageSource::ApplyGainMap(ImageHdrType hdrType, DecodeContext& baseCtx, Dec
 }
 // LCOV_EXCL_STOP
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 static void SetVividMetaColor(
     HdrMetadata& metadata, CM_ColorSpaceType base, CM_ColorSpaceType gainmap, CM_ColorSpaceType hdr)
 {
@@ -3803,7 +3803,7 @@ static void SetVividMetaColor(
 // LCOV_EXCL_START
 static uint32_t AllocHdrSurfaceBuffer(DecodeContext& context, ImageHdrType hdrType, CM_ColorSpaceType color)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("UnSupport dma mem alloc");
     return ERR_IMAGE_DATA_UNSUPPORT;
 #else
@@ -3822,7 +3822,7 @@ static uint32_t AllocHdrSurfaceBuffer(DecodeContext& context, ImageHdrType hdrTy
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         return ERR_DMA_DATA_ABNORMAL;
     }
     SetContext(context, sb, nativeBuffer, GRAPHIC_PIXEL_FMT_RGBA_1010102);
@@ -3844,7 +3844,7 @@ static uint32_t AllocHdrSurfaceBuffer(DecodeContext& context, ImageHdrType hdrTy
 bool ImageSource::ComposeHdrImage(ImageHdrType hdrType, DecodeContext& baseCtx, DecodeContext& gainMapCtx,
     DecodeContext& hdrCtx, HdrMetadata metadata)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("unsupport hdr");
     return false;
 #else
@@ -3917,7 +3917,7 @@ uint32_t ImageSource::RemoveImageProperties(
 }
 // LCOV_EXCL_STOP
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 static bool CopyRGBAToSurfaceBuffer(const DecodeContext& context, sptr<SurfaceBuffer>& sb, PlImageInfo plInfo)
 {
     if (context.info.pixelFormat != PixelFormat::RGBA_8888 && context.info.pixelFormat != PixelFormat::BGRA_8888) {
@@ -3984,7 +3984,7 @@ static bool CopyYUVToSurfaceBuffer(const DecodeContext& context, sptr<SurfaceBuf
 static uint32_t CopyContextIntoSurfaceBuffer(
     Size dstSize, const DecodeContext& context, DecodeContext& dstCtx, ImagePlugin::PlImageInfo& plInfo)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("UnSupport dma mem alloc");
     return ERR_IMAGE_DATA_UNSUPPORT;
 #else
@@ -4019,7 +4019,7 @@ static uint32_t CopyContextIntoSurfaceBuffer(
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return ERR_DMA_DATA_ABNORMAL;
     }
@@ -4218,7 +4218,7 @@ static uint32_t DoImageAiProcess(
 uint32_t ImageSource::ImageAiProcess(
     Size imageSize, const DecodeOptions& opts, bool isHdr, DecodeContext& context, ImagePlugin::PlImageInfo& plInfo)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     return ERR_MEDIA_INVALID_OPERATION;
 #else
     bool needAisr = false;
@@ -4288,4 +4288,4 @@ DecodeContext ImageSource::DecodeImageDataToContextExtended(
     return context;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

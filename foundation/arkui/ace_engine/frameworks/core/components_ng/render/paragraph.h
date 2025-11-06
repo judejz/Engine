@@ -25,10 +25,11 @@
 #include "core/components_ng/render/drawing_forward.h"
 #include "core/components_ng/render/font_collection.h"
 #include "core/components_v2/inspector/utils.h"
+#include "core/common/ime/constant.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/components/common/properties/text_layout_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum RectHeightPolicy { COVER_TEXT, COVER_LINE };
 
@@ -261,6 +262,6 @@ public:
     virtual bool GetLineMetricsByCoordinate(const Offset& offset, LineMetrics& lineMetrics) = 0;
     virtual void UpdateColor(size_t from, size_t to, const Color& color) = 0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_PAPAGRAPH_H

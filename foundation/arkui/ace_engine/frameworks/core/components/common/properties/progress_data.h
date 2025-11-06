@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ProgressData : public AceType {
     DECLARE_ACE_TYPE(ProgressData, AceType);
@@ -100,6 +100,6 @@ private:
     double cachedValue_ { 0.0 };
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_PROGRESS_DATA_H

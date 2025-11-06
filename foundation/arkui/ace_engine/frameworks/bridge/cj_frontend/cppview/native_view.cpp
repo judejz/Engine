@@ -24,7 +24,7 @@
 #include "core/components_ng/base/view_stack_model_ng.h"
 #include "core/components_ng/pattern/custom/custom_measure_layout_node.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 ViewPartialUpdateModel* ViewPartialUpdateModel::GetInstance()
 {
@@ -40,9 +40,9 @@ ViewPartialUpdateModel* ViewPartialUpdateModel::GetInstance()
     }
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 std::string GetProcessViewId(int64_t id)
 {
@@ -369,4 +369,4 @@ void RemoteView::OnDisappear()
         CJRuntimeDelegate::GetInstance()->GetCJFuncs().atCOHOSAceFrameworkRemoteViewOnDisappear, "OnDisappear");
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 namespace {
 constexpr int32_t INVALID_HANDLE = 0;
@@ -124,7 +124,7 @@ void InnerNavigationController::PushInPIP(int32_t handle)
     }
 
     navigationStack->ReOrderCache(cacheNode->first, cacheNode->second);
-    auto context = PipelineContext::GetCurrentContext();
+    auto context = NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
 
     auto nodePairs = navigationStack->GetAllNavDestinationNodes();
@@ -169,4 +169,4 @@ void InnerNavigationController::DeletePIPMode(int32_t handle)
     context->AddBuildFinishCallBack(task);
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

@@ -20,11 +20,10 @@
 
 #include "base/geometry/dimension.h"
 #include "core/components/common/properties/color.h"
-#include "core/components/declaration/common/declaration.h"
 #include "core/components/navigation_bar/navigation_bar_theme.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 inline RefPtr<NavigationBarTheme> NavigationGetTheme()
 {
@@ -227,5 +226,5 @@ struct NavSafeArea {
     float bottom = 0.0f;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DECLARATION_NAVIGATION_NAVIGATION_DECLARATION_H

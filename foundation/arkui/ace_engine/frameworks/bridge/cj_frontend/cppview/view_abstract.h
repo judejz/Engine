@@ -38,15 +38,8 @@
 #include "core/components/common/properties/decoration.h"
 #include "core/components/common/properties/placement.h"
 #include "core/components_ng/pattern/text/text_menu_extension.h"
-#ifndef __OHOS_NG__
-#include "core/components/box/box_component.h"
-#include "core/components/display/display_component.h"
-#include "core/components/menu/menu_component.h"
-#include "core/components/theme/theme_manager.h"
-#include "core/components/transform/transform_component.h"
-#endif
-#include "core/gestures/tap_gesture.h"
 #include "core/pipeline/base/component.h"
+#include "core/pipeline_ng/pipeline_context.h"
 #include "ffi_remote_data.h"
 
 using VectorTextMenuItemHandle = void*;
@@ -69,7 +62,7 @@ struct FfiTextMenuItem {
 typedef VectorTextMenuItemHandle (*CjOnCreateMenu)(VectorTextMenuItemHandle);
 typedef bool (*CjOnMenuItemClick)(FfiTextMenuItem, int32_t, int32_t);
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class ResourceType : uint32_t {
     COLOR = 10001,
     FLOAT,
@@ -86,7 +79,7 @@ enum class ResourceType : uint32_t {
 };
 }
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 RefPtr<ResourceObject> GetResourceObjectByBundleAndModule(const NativeResourceObject& obj);
 RefPtr<ResourceWrapper> CreateResourceWrapper(const NativeResourceObject& obj, RefPtr<ResourceObject>& resourceObject);
 
@@ -107,8 +100,8 @@ enum class CJResponseType : int32_t {
     LONGPRESS,
 };
 
-class ACE_EXPORT ViewAbstract : public OHOS::FFI::FFIData {
-    DECL_TYPE(ViewAbstract, OHOS::FFI::FFIData)
+class ACE_EXPORT ViewAbstract : public Keels::FFI::FFIData {
+    DECL_TYPE(ViewAbstract, Keels::FFI::FFIData)
 public:
     ViewAbstract() : FFIData() {}
 
@@ -161,5 +154,5 @@ private:
     static void ParseOnMenuItemClick(
         CjOnMenuItemClick& cjOnMenuItemClick, NG::OnMenuItemClickCallback& onMenuItemClick);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_VIEW_ABSTRACT_H

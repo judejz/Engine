@@ -19,9 +19,7 @@
 #include <memory>
 #include <mutex>
 
-#include "core/components/shape/shape_component.h"
-
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT PolygonModel {
 public:
     static PolygonModel* GetInstance();
@@ -34,5 +32,5 @@ private:
     static std::unique_ptr<PolygonModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_POLYGON_POLYGON_MODEL_H

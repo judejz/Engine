@@ -19,7 +19,7 @@
 #include <optional>
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class PopupPlacement {
     LEFT,
     RIGHT,
@@ -79,5 +79,5 @@ struct CustomPopupUIExtensionConfig {
     std::optional<int32_t> maskColor;
     std::function<void(const std::string&)> onStateChange;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_POPUP_CONFIG_H

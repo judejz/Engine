@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/stack/stack_layout_property.h"
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT StackPattern : public Pattern {
     DECLARE_ACE_TYPE(StackPattern, Pattern);
@@ -59,6 +59,6 @@ public:
         return ScopeFocusAlgorithm(ScopeFocusDirection::UNIVERSAL, false, true, ScopeType::OTHERS);
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STACK_STACK_PATTERN_H

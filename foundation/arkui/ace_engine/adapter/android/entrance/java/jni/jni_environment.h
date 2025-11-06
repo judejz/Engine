@@ -25,7 +25,7 @@
 #include "base/utils/noncopyable.h"
 #include "base/utils/singleton.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 // Help to convert jlong to pointer.
 template<typename T>
@@ -162,6 +162,6 @@ private:
     jint version_ { JNI_VERSION_1_6 };
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_JNI_ENVIRONMENT_H

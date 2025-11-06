@@ -16,16 +16,15 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_IMAGE_OBJECT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_IMAGE_OBJECT_H
 
+#include "include/image/bitmap.h"
 #include "modules/svg/include/SkSVGDOM.h"
 
 #include "base/image/pixel_map.h"
 #include "core/image/animated_image_player.h"
 #include "core/image/image_source_info.h"
-#include "frameworks/core/components/svg/parse/svg_dom.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
-class RenderImage;
 class ImageObject : public virtual AceType {
     DECLARE_ACE_TYPE(ImageObject, AceType);
 
@@ -97,12 +96,6 @@ public:
     virtual void Resume() {}
     virtual void ClearData() {}
 
-    // this will be called on ui thread when renderImage do perform layout for different image objects.
-    virtual void PerformLayoutImageObject(RefPtr<RenderImage> image) {}
-
-    // this will be called on ui thread when renderImage do measure for different image objects.
-    virtual Size MeasureForImage(RefPtr<RenderImage> image);
-
     virtual bool CancelBackgroundTasks()
     {
         return false;
@@ -137,9 +130,6 @@ public:
         return skiaDom_;
     }
 
-    void PerformLayoutImageObject(RefPtr<RenderImage> image) override;
-    Size MeasureForImage(RefPtr<RenderImage> image) override;
-
     RefPtr<ImageObject> Clone() override
     {
         return MakeRefPtr<SvgSkiaImageObject>(imageSource_, Size(), frameCount_, skiaDom_);
@@ -153,27 +143,16 @@ class SvgImageObject : public ImageObject {
     DECLARE_ACE_TYPE(SvgImageObject, ImageObject);
 
 public:
-    SvgImageObject(ImageSourceInfo source, const Size& imageSize, int32_t frameCount, const RefPtr<SvgDom>& svgDom)
-        : ImageObject(source, imageSize, frameCount, true), svgDom_(svgDom)
+    SvgImageObject(ImageSourceInfo source, const Size& imageSize, int32_t frameCount)
+        : ImageObject(source, imageSize, frameCount, true)
     {}
 
     ~SvgImageObject() override = default;
 
-    const RefPtr<SvgDom>& GetSvgDom()
-    {
-        return svgDom_;
-    }
-
-    void PerformLayoutImageObject(RefPtr<RenderImage> image) override;
-    Size MeasureForImage(RefPtr<RenderImage> image) override;
-
     RefPtr<ImageObject> Clone() override
     {
-        return MakeRefPtr<SvgImageObject>(imageSource_, Size(), frameCount_, svgDom_);
+        return MakeRefPtr<SvgImageObject>(imageSource_, Size(), frameCount_);
     }
-
-private:
-    RefPtr<SvgDom> svgDom_;
 };
 
 class StaticImageObject : public ImageObject {
@@ -250,9 +229,6 @@ public:
         return pixmap_->GetRawPixelMapPtr();
     }
 
-    void PerformLayoutImageObject(RefPtr<RenderImage> image) override;
-    Size MeasureForImage(RefPtr<RenderImage> image) override;
-
     void ClearData() override
     {
         pixmap_ = nullptr;
@@ -271,8 +247,6 @@ public:
 private:
     RefPtr<PixelMap> pixmap_;
 };
-RefPtr<ImageObject> GetImageSvgDomObj(ImageSourceInfo source, const std::unique_ptr<SkMemoryStream>& svgStream,
-    const RefPtr<PipelineBase>& context, std::optional<Color>& color);
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_IMAGE_OBJECT_H

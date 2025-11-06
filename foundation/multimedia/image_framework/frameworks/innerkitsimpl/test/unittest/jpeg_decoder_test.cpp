@@ -22,8 +22,8 @@
 #include "mock_data_stream.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace ImagePlugin {
 static constexpr size_t STREAM_SIZE = 1000;
 const std::string BITS_PER_SAMPLE = "BitsPerSample";
@@ -1243,4 +1243,4 @@ HWTEST_F(JpegDecoderTest, JpegDecoderTest0058, TestSize.Level3)
     GTEST_LOG_(INFO) << "JpegDecoderTest: JpegDecoderTest0058 end";
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

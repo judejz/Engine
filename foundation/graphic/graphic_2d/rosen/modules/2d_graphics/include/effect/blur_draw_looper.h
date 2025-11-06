@@ -26,7 +26,7 @@
 #include "utils/data.h"
 #include "utils/point.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -86,5 +86,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

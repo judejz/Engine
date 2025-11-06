@@ -15,7 +15,7 @@
 
 #include "utils/object_mgr.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 std::shared_ptr<ObjectMgr> ObjectMgr::GetInstance() noexcept(true)
@@ -139,4 +139,4 @@ bool TypefaceMgr::Remove(void* key)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

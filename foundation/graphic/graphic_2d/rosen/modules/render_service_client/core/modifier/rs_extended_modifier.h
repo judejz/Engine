@@ -24,7 +24,7 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_canvas_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct RSDrawingContext {
     Drawing::Canvas* canvas;
@@ -236,6 +236,6 @@ private:
     std::weak_ptr<RSNode> target_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_MODIFIER_RS_EXTENDED_MODIFIER_H

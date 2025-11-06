@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/shape/polygon_model_ng.h"
 #include "base/geometry/shape.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void SetPoints(ArkUINodeHandle node, const ArkUI_Float32* pointX, const ArkUI_Float32* pointY, int32_t length)
 {
@@ -62,4 +62,4 @@ const CJUIPolylineModifier* GetCJUIPolylineModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

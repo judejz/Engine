@@ -37,7 +37,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSMarshallingTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -490,4 +490,4 @@ HWTEST_F(RSMarshallingTest, SkipSkImage001, Function | MediumTest | Level2)
     Parcel parcel;
     RSMarshallingHelper::SkipImage(parcel);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

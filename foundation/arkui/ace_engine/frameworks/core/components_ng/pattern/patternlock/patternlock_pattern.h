@@ -32,7 +32,7 @@
 #include "core/components_v2/pattern_lock/pattern_lock_controller.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PatternLockPattern : public Pattern {
     DECLARE_ACE_TYPE(PatternLockPattern, Pattern);
 
@@ -186,6 +186,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(PatternLockPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PATTERNLOCK_PATTERNLOCK_PATTERN_H

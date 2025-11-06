@@ -30,7 +30,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr char LIBFFRT_LIB64_PATH[] = "/system/lib64/ndk/libffrt.z.so";
 }
@@ -124,7 +124,7 @@ void UITaskScheduler::FlushLayoutTask(bool forceUseMainThread)
 {
     CHECK_RUN_ON(UI);
     ACE_FUNCTION_TRACE();
-    if (dirtyLayoutNodes_.empty()) {
+    if (dirtyLayoutNodes_.empty() && syncGeometryNodeTasks_.empty()) {
         return;
     }
 #ifdef FFRT_EXISTS
@@ -355,4 +355,4 @@ void UITaskScheduler::FlushAfterRenderTask()
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

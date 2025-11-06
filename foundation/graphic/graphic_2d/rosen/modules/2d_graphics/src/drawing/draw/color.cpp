@@ -16,7 +16,7 @@
 #include "draw/color.h"
 #include <algorithm>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Color::Color() noexcept : alpha_(RGB_MAX), red_(0), green_(0), blue_(0) {}
@@ -158,4 +158,4 @@ bool operator!=(const Color& c1, const Color& c2)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

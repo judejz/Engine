@@ -17,7 +17,7 @@
 #include "hardware/imagecodec/image_codec_list.h"
 #include "hardware/imagecodec/image_codec_log.h"
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 using namespace HdiCodecNamespace;
 
@@ -705,4 +705,4 @@ void ImageCodec::StoppingState::OnShutDown(const MsgInfo& info)
 }
 /**************************** StoppingState End ********************************/
 
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

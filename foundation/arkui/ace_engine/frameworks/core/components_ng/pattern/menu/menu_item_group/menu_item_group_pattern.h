@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/menu/menu_item_group/menu_item_group_view.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT MenuItemGroupPattern : public Pattern {
     DECLARE_ACE_TYPE(MenuItemGroupPattern, Pattern);
 
@@ -114,6 +114,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(MenuItemGroupPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_ITEM_GROUP_MENU_ITEM_GROUP_PATTERN_H

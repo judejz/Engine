@@ -19,7 +19,7 @@
 #include "include/utils/SkNWayCanvas.h"
 #include "include/core/SkCanvasVirtualEnforcer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaCanvasOp : public SkCanvasVirtualEnforcer<SkNWayCanvas> {
@@ -59,5 +59,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

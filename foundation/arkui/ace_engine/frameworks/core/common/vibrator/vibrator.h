@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "base/thread/task_executor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class Vibrator : public AceType {
     DECLARE_ACE_TYPE(Vibrator, AceType);
@@ -35,6 +35,6 @@ protected:
     RefPtr<TaskExecutor> taskExecutor_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_VIBRATOR_VIBRATOR_H

@@ -18,7 +18,7 @@
 #include "ge_log.h"
 #include "ge_visual_effect_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -76,4 +76,4 @@ void GEVisualEffect::SetParam(const std::string& tag, uint32_t param)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

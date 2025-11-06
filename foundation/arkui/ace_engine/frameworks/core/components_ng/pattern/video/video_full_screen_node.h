@@ -21,7 +21,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/video/video_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT VideoFullScreenNode : public VideoNode {
     DECLARE_ACE_TYPE(VideoFullScreenNode, VideoNode);
 
@@ -40,5 +40,5 @@ public:
 private:
     void InitVideoParam(const RefPtr<VideoNode>& video);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

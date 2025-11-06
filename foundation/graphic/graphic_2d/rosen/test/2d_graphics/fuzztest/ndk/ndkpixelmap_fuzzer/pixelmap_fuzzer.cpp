@@ -22,7 +22,7 @@
 #include "drawing_pixel_map.h"
 #include "drawing_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -38,21 +38,21 @@ void NativeDrawingPixelMapTest001(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_PixelMap* pixelMap = OH_Drawing_PixelMapGetFromNativePixelMap(nullptr);
-    OH_Drawing_PixelMap* pixelMap2 = OH_Drawing_PixelMapGetFromOhPixelMapNative(nullptr);
+    Keels_Drawing_PixelMap* pixelMap = Keels_Drawing_PixelMapGetFromNativePixelMap(nullptr);
+    Keels_Drawing_PixelMap* pixelMap2 = Keels_Drawing_PixelMapGetFromOhPixelMapNative(nullptr);
 
-    OH_Drawing_PixelMapDissolve(pixelMap);
-    OH_Drawing_PixelMapDissolve(pixelMap2);
+    Keels_Drawing_PixelMapDissolve(pixelMap);
+    Keels_Drawing_PixelMapDissolve(pixelMap2);
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingPixelMapTest001(data, size);
+    Keels::Rosen::Drawing::NativeDrawingPixelMapTest001(data, size);
 
     return 0;
 }

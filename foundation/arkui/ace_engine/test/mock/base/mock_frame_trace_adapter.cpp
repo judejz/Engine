@@ -15,10 +15,10 @@
 
 #include "mock_frame_trace_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 FrameTraceAdapter* FrameTraceAdapter::GetInstance()
 {
     static MockFrameTraceAdapter instance;
     return &instance;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

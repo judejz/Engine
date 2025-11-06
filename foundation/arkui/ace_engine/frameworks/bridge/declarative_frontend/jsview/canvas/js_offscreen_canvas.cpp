@@ -25,7 +25,7 @@
 #include "bridge/declarative_frontend/jsview/canvas/js_matrix2d.h"
 #include "bridge/declarative_frontend/jsview/canvas/js_render_image.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 constexpr int32_t ARGS_COUNT_ONE = 1;
 constexpr int32_t ARGS_COUNT_TWO = 2;
 
@@ -469,4 +469,4 @@ napi_value JSOffscreenCanvas::CreateContext2d(napi_env env, double width, double
     offscreenCanvasContext_->SetHeight(height_);
     return thisVal;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

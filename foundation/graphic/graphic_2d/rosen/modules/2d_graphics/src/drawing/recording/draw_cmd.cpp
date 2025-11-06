@@ -36,7 +36,7 @@
 #include "utils/system_properties.h"
 #include "sandbox_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 std::unordered_map<uint32_t, std::string> typeOpDes = {
@@ -1997,4 +1997,4 @@ void ClipAdaptiveRoundRectOpItem::Playback(Canvas* canvas, const Rect* rect)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

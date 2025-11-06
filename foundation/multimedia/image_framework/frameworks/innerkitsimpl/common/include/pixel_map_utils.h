@@ -16,7 +16,7 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_COMMON_INCLUDE_PIXEL_MAP_UTILS_H
 #define FRAMEWORKS_INNERKITSIMPL_COMMON_INCLUDE_PIXEL_MAP_UTILS_H
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "ashmem.h"
 #endif
 
@@ -24,7 +24,7 @@
 #include "log_tags.h"
 #include "pixel_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 // Define bytes per pixel
 constexpr int8_t ALPHA_8_BYTES = 1;
@@ -170,7 +170,7 @@ static ImageInfo MakeImageInfo(int width, int height, PixelFormat pf, AlphaType 
 
 static bool CheckAshmemSize(const int& fd, const int32_t& bufferSize, bool isAstc = false)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (fd < 0) {
         return false;
     }
@@ -181,6 +181,6 @@ static bool CheckAshmemSize(const int& fd, const int32_t& bufferSize, bool isAst
 #endif
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_COMMON_INCLUDE_PIXEL_MAP_UTILS_H

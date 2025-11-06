@@ -22,7 +22,7 @@
 
 #include "core/components_ng/render/canvas_image.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PixelMapImage : public CanvasImage {
     DECLARE_ACE_TYPE(PixelMapImage, CanvasImage)
 public:
@@ -44,5 +44,5 @@ public:
 private:
     const RefPtr<PixelMap> pixelMap_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_RENDERING_CONTEXT_H

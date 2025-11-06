@@ -14,7 +14,7 @@
  */
 #include "core/common/ai/data_detector_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void DataDetectorAdapter::InitTextDetect(int32_t startPos, std::string detectText) {}
 void DataDetectorAdapter::SetTextDetectTypes(const std::string& types) {}
 
@@ -38,4 +38,4 @@ bool DataDetectorAdapter::ShowAIEntityMenu(const AISpan& aiSpan, const NG::RectF
 void DataDetectorAdapter::ResponseBestMatchItem(const AISpan& aiSpan) {}
 
 void DataDetectorAdapter::GetAIEntityMenu() {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

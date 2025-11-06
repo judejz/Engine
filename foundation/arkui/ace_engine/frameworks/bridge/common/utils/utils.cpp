@@ -20,7 +20,7 @@
 #include "base/utils/string_utils.h"
 #include "interfaces/native/native_type.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 namespace {
 
@@ -145,22 +145,22 @@ RefPtr<Curve> CreateBuiltinCurve(const std::string& aniTimFunc)
 
 std::string CurveIntToString(int curve)
 {
-    static const LinearEnumMapNode<ArkUI_AnimationCurve, std::string> curveMap[] = {
-        { ArkUI_AnimationCurve::ARKUI_CURVE_EASE, DOM_ANIMATION_TIMING_FUNCTION_EASE },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_EASE_IN, DOM_ANIMATION_TIMING_FUNCTION_EASE_IN },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_EASE_IN_OUT, DOM_ANIMATION_TIMING_FUNCTION_EASE_IN_OUT },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_EASE_OUT, DOM_ANIMATION_TIMING_FUNCTION_EASE_OUT },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_EXTREME_DECELERATION, DOM_ANIMATION_TIMING_FUNCTION_EXTREME_DECELERATION },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_FAST_OUT_LINEAR_IN, DOM_ANIMATION_TIMING_FUNCTION_FAST_OUT_LINEAR_IN },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_FAST_OUT_SLOW_IN, DOM_ANIMATION_TIMING_FUNCTION_FAST_OUT_SLOW_IN },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_FRICTION, DOM_ANIMATION_TIMING_FUNCTION_FRICTION },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_LINEAR, DOM_ANIMATION_TIMING_FUNCTION_LINEAR },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_LINEAR_OUT_SLOW_IN, DOM_ANIMATION_TIMING_FUNCTION_LINEAR_OUT_SLOW_IN },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_RHYTHM, DOM_ANIMATION_TIMING_FUNCTION_RHYTHM },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_SHARP, DOM_ANIMATION_TIMING_FUNCTION_SHARP },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_SMOOTH, DOM_ANIMATION_TIMING_FUNCTION_SMOOTH },
+    static const LinearEnumMapNode<Keels_ArkUI_AnimationCurve, std::string> curveMap[] = {
+        { Keels_ArkUI_AnimationCurve::KEELS_ARKUI_CURVE_EASE, DOM_ANIMATION_TIMING_FUNCTION_EASE },
+        { Keels_ArkUI_AnimationCurve::KEELS_ARKUI_CURVE_EASE_IN, DOM_ANIMATION_TIMING_FUNCTION_EASE_IN },
+        { Keels_ArkUI_AnimationCurve::KEELS_ARKUI_CURVE_EASE_IN_OUT, DOM_ANIMATION_TIMING_FUNCTION_EASE_IN_OUT },
+        { Keels_ArkUI_AnimationCurve::KEELS_ARKUI_CURVE_EASE_OUT, DOM_ANIMATION_TIMING_FUNCTION_EASE_OUT },
+        { Keels_ArkUI_AnimationCurve::KEELS_ARKUI_CURVE_EXTREME_DECELERATION, DOM_ANIMATION_TIMING_FUNCTION_EXTREME_DECELERATION },
+        { Keels_ArkUI_AnimationCurve::KEELS_ARKUI_CURVE_FAST_OUT_LINEAR_IN, DOM_ANIMATION_TIMING_FUNCTION_FAST_OUT_LINEAR_IN },
+        { Keels_ArkUI_AnimationCurve::KEELS_ARKUI_CURVE_FAST_OUT_SLOW_IN, DOM_ANIMATION_TIMING_FUNCTION_FAST_OUT_SLOW_IN },
+        { Keels_ArkUI_AnimationCurve::KEELS_ARKUI_CURVE_FRICTION, DOM_ANIMATION_TIMING_FUNCTION_FRICTION },
+        { Keels_ArkUI_AnimationCurve::KEELS_ARKUI_CURVE_LINEAR, DOM_ANIMATION_TIMING_FUNCTION_LINEAR },
+        { Keels_ArkUI_AnimationCurve::KEELS_ARKUI_CURVE_LINEAR_OUT_SLOW_IN, DOM_ANIMATION_TIMING_FUNCTION_LINEAR_OUT_SLOW_IN },
+        { Keels_ArkUI_AnimationCurve::KEELS_ARKUI_CURVE_RHYTHM, DOM_ANIMATION_TIMING_FUNCTION_RHYTHM },
+        { Keels_ArkUI_AnimationCurve::KEELS_ARKUI_CURVE_SHARP, DOM_ANIMATION_TIMING_FUNCTION_SHARP },
+        { Keels_ArkUI_AnimationCurve::KEELS_ARKUI_CURVE_SMOOTH, DOM_ANIMATION_TIMING_FUNCTION_SMOOTH },
     };
-    auto index = BinarySearchFindIndex(curveMap, ArraySize(curveMap), static_cast<ArkUI_AnimationCurve>(curve));
+    auto index = BinarySearchFindIndex(curveMap, ArraySize(curveMap), static_cast<Keels_ArkUI_AnimationCurve>(curve));
     return index < 0 ? DOM_ANIMATION_TIMING_FUNCTION_LINEAR : curveMap[index].value;
 }
 
@@ -222,4 +222,4 @@ RefPtr<Curve> CreateCurve(const std::string& aniTimFunc, bool useDefault)
     return useDefault ? Curves::EASE_IN_OUT : nullptr;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

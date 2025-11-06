@@ -15,7 +15,7 @@
 
 #include "texgine_exception.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 TexgineException CustomException(const char* msg)
@@ -33,4 +33,4 @@ TexgineException APIFailedException(const char* msg)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

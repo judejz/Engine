@@ -31,10 +31,10 @@
 #include "bridge/cj_frontend/cppview/view_abstract.h"
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Matrix4;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Matrix4;
+using namespace Keels::Ace::Framework;
 
 namespace {
 using DoubleBindCallback = std::function<void(const std::string&)>;
@@ -48,6 +48,9 @@ constexpr int SHEET_HEIGHT_LARGE = 1;
 constexpr int SHEET_HEIGHT_FITCONTENT = 2;
 constexpr uint32_t COLOR_ALPHA_OFFSET = 24;
 constexpr uint32_t COLOR_ALPHA_VALUE = 0xFF000000;
+constexpr Dimension ARROW_ZERO_PERCENT_VALUE = 0.0_pct;
+constexpr Dimension ARROW_HALF_PERCENT_VALUE = 0.5_pct;
+constexpr Dimension ARROW_FULL_PERCENT_VALUE = 1.0_pct;
 
 uint32_t ColorAlphaAdapt(uint32_t origin)
 {
@@ -60,6 +63,7 @@ uint32_t ColorAlphaAdapt(uint32_t origin)
 const std::vector<BorderStyle> BORDER_STYLES = { BorderStyle::SOLID, BorderStyle::DASHED, BorderStyle::DOTTED };
 const std::vector<ImageRepeat> IMAGES_REPEATS = { ImageRepeat::NO_REPEAT, ImageRepeat::REPEAT_X, ImageRepeat::REPEAT_Y,
     ImageRepeat::REPEAT };
+const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
 const std::vector<BackgroundImageSizeType> IMAGE_SIZES = { BackgroundImageSizeType::CONTAIN,
     BackgroundImageSizeType::COVER, BackgroundImageSizeType::AUTO };
 const std::vector<TextDirection> TEXT_DIRECTIONS = { TextDirection::LTR, TextDirection::RTL, TextDirection::AUTO };
@@ -75,8 +79,8 @@ const std::vector<VisibleType> VISIBILITIES = {
     VisibleType::INVISIBLE,
     VisibleType::GONE,
 };
-const std::vector<OHOS::Ace::Framework::CJResponseType> RESPONSE_TYPES = {
-    OHOS::Ace::Framework::CJResponseType::RIGHT_CLICK, OHOS::Ace::Framework::CJResponseType::LONGPRESS
+const std::vector<Keels::Ace::Framework::CJResponseType> RESPONSE_TYPES = {
+    Keels::Ace::Framework::CJResponseType::RIGHT_CLICK, Keels::Ace::Framework::CJResponseType::LONGPRESS
 };
 
 const std::vector<Align> ALIGNS = { Align::TOP_LEFT, Align::TOP_CENTER, Align::TOP_RIGHT, Align::CENTER_LEFT,
@@ -145,6 +149,57 @@ void UpdateBackgroundImagePosition(const Align& align, BackgroundImagePosition& 
     }
 }
 
+void SetPopupParams(CJBindPopupParamsV2 bindPopupParams, const RefPtr<PopupParam>& popupParam)
+{
+    popupParam->SetMessage(bindPopupParams.message);
+    popupParam->SetPlacement(bindPopupParams.placementOnTop ? Placement::TOP : Placement::BOTTOM);
+    popupParam->SetPlacement(static_cast<Placement>(bindPopupParams.placement));
+    popupParam->SetShowInSubWindow(bindPopupParams.showInSubWindow);
+    popupParam->SetTextColor(Color(bindPopupParams.textColor));
+    popupParam->SetFontWeight(ConvertStrToFontWeight(bindPopupParams.fontWeight));
+    CalcDimension fontSizeDim(bindPopupParams.fontSize, static_cast<DimensionUnit>(bindPopupParams.fontSizeUnit));
+    popupParam->SetFontSize(fontSizeDim);
+    if (bindPopupParams.fontStyle < 0 || bindPopupParams.fontStyle > static_cast<int32_t>(FONT_STYLES.size())) {
+        return;
+    }
+    popupParam->SetFontStyle(FONT_STYLES[bindPopupParams.fontStyle]);
+    CalcDimension targetSpaceDim(
+        bindPopupParams.targetSpace, static_cast<DimensionUnit>(bindPopupParams.targetSpaceUnit));
+    CalcDimension arrowOffsetDim(
+        bindPopupParams.arrowOffset, static_cast<DimensionUnit>(bindPopupParams.arrowOffsetUnit));
+    CalcDimension widthDim(bindPopupParams.width, static_cast<DimensionUnit>(bindPopupParams.widthUnit));
+    CalcDimension arrowWidthDim(bindPopupParams.arrowWidth, static_cast<DimensionUnit>(bindPopupParams.arrowWidthUnit));
+    CalcDimension arrowHeightDim(
+        bindPopupParams.arrowHeight, static_cast<DimensionUnit>(bindPopupParams.arrowHeightUnit));
+    CalcDimension radiusDim(bindPopupParams.radius, static_cast<DimensionUnit>(bindPopupParams.radiusUnit));
+    Offset offset(bindPopupParams.offsetX, bindPopupParams.offsetY);
+    popupParam->SetArrowOffset(arrowOffsetDim);
+    popupParam->SetTargetSpace(targetSpaceDim);
+    popupParam->SetBackgroundColor(Color(bindPopupParams.popupColor));
+    popupParam->SetMaskColor(Color(bindPopupParams.mask));
+    popupParam->SetHasAction(!bindPopupParams.autoCancel);
+    if (bindPopupParams.width > 0) {
+        popupParam->SetChildWidth(widthDim);
+    }
+    if (bindPopupParams.radius > 0) {
+        popupParam->SetRadius(radiusDim);
+    }
+    popupParam->SetArrowWidth(arrowWidthDim);
+    popupParam->SetArrowHeight(arrowHeightDim);
+    popupParam->SetShadow(Shadow::CreateShadow(static_cast<ShadowStyle>(bindPopupParams.shadow)));
+    popupParam->SetTargetOffset(offset);
+    popupParam->SetFollowTransformOfTarget(bindPopupParams.followTransformOfTarget);
+    if (std::strcmp(bindPopupParams.arrowPointPosition, "Start") == 0) {
+        popupParam->SetArrowOffset(ARROW_ZERO_PERCENT_VALUE);
+    }
+    if (std::strcmp(bindPopupParams.arrowPointPosition, "Center") == 0) {
+        popupParam->SetArrowOffset(ARROW_HALF_PERCENT_VALUE);
+    }
+    if (std::strcmp(bindPopupParams.arrowPointPosition, "End") == 0) {
+        popupParam->SetArrowOffset(ARROW_FULL_PERCENT_VALUE);
+    }
+}
+
 void DealBindPopupParams(bool isShow, const CJBindPopupParams& bindPopupParams,
     const std::function<void(bool)>& onStateChangeFunc, const std::function<void()>& primaryActionFunc,
     const std::function<void()>& secondaryActionFunc)
@@ -170,6 +225,107 @@ void DealBindPopupParams(bool isShow, const CJBindPopupParams& bindPopupParams,
         popupParam->SetPrimaryButtonProperties(propertiesPrimary);
     }
 
+    std::string secondaryString = bindPopupParams.secondaryValue;
+    if (!secondaryString.empty()) {
+        ButtonProperties propertiesSecondary;
+        propertiesSecondary.value = secondaryString;
+        auto touchSecondaryCallback = [secondaryActionFunc](TouchEventInfo&) { secondaryActionFunc(); };
+        auto onNewClick = [secondaryActionFunc](const GestureEvent& info) -> void { secondaryActionFunc(); };
+        propertiesSecondary.touchFunc = touchSecondaryCallback;
+        propertiesSecondary.action = AceType::MakeRefPtr<NG::ClickEvent>(onNewClick);
+        propertiesSecondary.showButton = true;
+        popupParam->SetSecondaryButtonProperties(propertiesSecondary);
+    }
+    ViewAbstractModel::GetInstance()->BindPopup(popupParam, nullptr);
+}
+
+void SetCustomPopupParams(CJBindCustomPopupV2& value, const RefPtr<PopupParam>& popupParam)
+{
+    popupParam->SetPlacement(static_cast<Placement>(value.placement));
+    popupParam->SetMaskColor(Color(value.maskColor));
+    popupParam->SetBackgroundColor(Color(value.backgroundColor));
+    popupParam->SetEnableArrow(value.enableArrow);
+    popupParam->SetHasAction(!value.autoCancel);
+    popupParam->SetShowInSubWindow(value.showInSubWindow);
+    CalcDimension targetSpaceDim(value.targetSpace, static_cast<DimensionUnit>(value.targetSpaceUnit));
+    CalcDimension arrowOffsetDim(value.arrowOffset, static_cast<DimensionUnit>(value.arrowOffsetUnit));
+    CalcDimension widthDim(value.width, static_cast<DimensionUnit>(value.widthUnit));
+    CalcDimension arrowWidthDim(value.arrowWidth, static_cast<DimensionUnit>(value.arrowWidthUnit));
+    CalcDimension arrowHeightDim(value.arrowHeight, static_cast<DimensionUnit>(value.arrowHeightUnit));
+    CalcDimension radiusDim(value.radius, static_cast<DimensionUnit>(value.radiusUnit));
+    Offset offset(value.offsetX, value.offsetY);
+    popupParam->SetArrowOffset(arrowOffsetDim);
+    popupParam->SetTargetSpace(targetSpaceDim);
+    popupParam->SetBackgroundColor(Color(value.popupColor));
+    popupParam->SetMaskColor(Color(value.maskColor));
+    popupParam->SetMaskColor(Color(value.mask));
+    popupParam->SetArrowWidth(arrowWidthDim);
+    popupParam->SetArrowHeight(arrowHeightDim);
+    if (value.width > 0) {
+        popupParam->SetChildWidth(widthDim);
+    }
+    if (value.radius > 0) {
+        popupParam->SetRadius(radiusDim);
+    }
+    popupParam->SetShadow(Shadow::CreateShadow(static_cast<ShadowStyle>(value.shadow)));
+    popupParam->SetTargetOffset(offset);
+    popupParam->SetFocusable(value.focusable);
+    popupParam->SetFollowTransformOfTarget(value.followTransformOfTarget);
+    if (std::strcmp(value.arrowPointPosition, "Start") == 0) {
+        popupParam->SetArrowOffset(ARROW_ZERO_PERCENT_VALUE);
+    }
+    if (std::strcmp(value.arrowPointPosition, "Center") == 0) {
+        popupParam->SetArrowOffset(ARROW_HALF_PERCENT_VALUE);
+    }
+    if (std::strcmp(value.arrowPointPosition, "End") == 0) {
+        popupParam->SetArrowOffset(ARROW_FULL_PERCENT_VALUE);
+    }
+    if (value.backgroundBlurStyle >= static_cast<int32_t>(BlurStyle::NO_MATERIAL) &&
+        value.backgroundBlurStyle <= static_cast<int32_t>(BlurStyle::COMPONENT_ULTRA_THICK)) {
+        popupParam->SetBlurStyle(static_cast<BlurStyle>(value.backgroundBlurStyle));
+    }
+}
+
+void DealBindPopupParamsV2(bool isShow, const CJBindPopupParamsV2& bindPopupParams,
+    const std::function<void(bool)>& onStateChangeFunc, const std::function<void()>& primaryActionFunc,
+    const std::function<void()>& secondaryActionFunc)
+{
+    auto popupParam = AceType::MakeRefPtr<PopupParam>();
+    popupParam->SetIsShow(isShow);
+    SetPopupParams(bindPopupParams, popupParam);
+    auto onStateChangeCallback = [onStateChangeFunc](const std::string& param) {
+        auto paramData = JsonUtil::ParseJsonString(param);
+        onStateChangeFunc(paramData->GetBool("isVisible"));
+    };
+    popupParam->SetOnStateChange(onStateChangeCallback);
+    if (bindPopupParams.onWillDismiss.hasValue) {
+        std::function<void(const int32_t& info)> onWillDismissFunc =
+            [nativeFunc = CJLambda::Create(bindPopupParams.onWillDismiss.value)](
+                const int32_t& info) { nativeFunc(info); };
+        popupParam->SetOnWillDismiss(onWillDismissFunc);
+    }
+    if (bindPopupParams.transition.hasValue) {
+        auto nativeTransitionEffect = FFIData::GetData<NativeTransitionEffect>(bindPopupParams.transition.value);
+        if (nativeTransitionEffect) {
+            popupParam->SetHasTransition(true);
+            popupParam->SetTransitionEffects(nativeTransitionEffect->effect);
+        }
+    }
+    if (bindPopupParams.backgroundBlurStyle >= static_cast<int32_t>(BlurStyle::NO_MATERIAL) &&
+        bindPopupParams.backgroundBlurStyle <= static_cast<int32_t>(BlurStyle::COMPONENT_ULTRA_THICK)) {
+        popupParam->SetBlurStyle(static_cast<BlurStyle>(bindPopupParams.backgroundBlurStyle));
+    }
+    std::string primaryString = bindPopupParams.primaryValue;
+    if (!primaryString.empty()) {
+        ButtonProperties propertiesPrimary;
+        propertiesPrimary.value = primaryString;
+        auto touchPrimaryCallback = [primaryActionFunc](TouchEventInfo&) { primaryActionFunc(); };
+        auto onNewClick = [primaryActionFunc](const GestureEvent& info) -> void { primaryActionFunc(); };
+        propertiesPrimary.touchFunc = touchPrimaryCallback;
+        propertiesPrimary.action = AceType::MakeRefPtr<NG::ClickEvent>(onNewClick);
+        propertiesPrimary.showButton = true;
+        popupParam->SetPrimaryButtonProperties(propertiesPrimary);
+    }
     std::string secondaryString = bindPopupParams.secondaryValue;
     if (!secondaryString.empty()) {
         ButtonProperties propertiesSecondary;
@@ -218,6 +374,13 @@ void ReplaceHolder(std::string& originStr, const std::string& param)
 } // namespace
 
 extern "C" {
+void FfiOHOSAceFrameworkPopupDismiss()
+{
+#ifndef ARKUI_WEARABLE
+    ViewAbstractModel::GetInstance()->DismissDialog();
+#endif
+}
+
 void FfiOHOSAceFrameworkViewAbstractSetWidth(double width, int32_t unit)
 {
     Dimension value(width, static_cast<DimensionUnit>(unit));
@@ -1037,6 +1200,21 @@ void FfiOHOSAceFrameworkViewAbstractBindPopup(bool isShow, CJBindPopupParams bin
     DealBindPopupParams(isShow, bindPopupParams, onStateChangeFunc, primaryActionFunc, secondaryActionFunc);
 }
 
+void FfiOHOSAceFrameworkViewAbstractBindPopupV2(bool isShow, CJBindPopupParamsV2 bindPopupParams)
+{
+    std::function<void(bool)> onStateChangeFunc = (reinterpret_cast<int64_t>(bindPopupParams.onStateChange) == 0)
+                                                      ? ([](bool) -> void {})
+                                                      : CJLambda::Create(bindPopupParams.onStateChange);
+    std::function<void()> primaryActionFunc = (reinterpret_cast<int64_t>(bindPopupParams.primaryAction) == 0)
+                                                  ? ([]() -> void {})
+                                                  : CJLambda::Create(bindPopupParams.primaryAction);
+    std::function<void()> secondaryActionFunc = (reinterpret_cast<int64_t>(bindPopupParams.secondaryAction) == 0)
+                                                    ? ([]() -> void {})
+                                                    : CJLambda::Create(bindPopupParams.secondaryAction);
+
+    DealBindPopupParamsV2(isShow, bindPopupParams, onStateChangeFunc, primaryActionFunc, secondaryActionFunc);
+}
+
 void FfiOHOSAceFrameworkViewAbstractKeyShortcut(
     std::string& value, int32_t* keysArray, int64_t size, void (*callback)(void))
 {
@@ -1112,6 +1290,47 @@ void FfiOHOSAceFrameworkViewAbstractBindCustomPopup(CJBindCustomPopup value)
     }
 }
 
+void FfiOHOSAceFrameworkViewAbstractBindCustomPopupV2(CJBindCustomPopupV2 value)
+{
+    std::function<void(bool)> onStateChangeFunc = (reinterpret_cast<int64_t>(value.onStateChange) == 0)
+                                                      ? ([](bool) -> void {})
+                                                      : CJLambda::Create(value.onStateChange);
+    auto onStateChangeCallback = [onStateChangeFunc](const std::string& param) {
+        auto paramData = JsonUtil::ParseJsonString(param);
+        onStateChangeFunc(paramData->GetBool("isVisible"));
+    };
+    auto popupParam = AceType::MakeRefPtr<PopupParam>();
+    popupParam->SetIsShow(value.isShow);
+    popupParam->SetUseCustomComponent(true);
+    popupParam->SetOnStateChange(onStateChangeCallback);
+    SetCustomPopupParams(value, popupParam);
+    if (value.onWillDismiss.hasValue) {
+        std::function<void(const int32_t& info)> onWillDismissFunc =
+            [nativeFunc = CJLambda::Create(value.onWillDismiss.value)](const int32_t& info) { nativeFunc(info); };
+
+        popupParam->SetOnWillDismiss(onWillDismissFunc);
+    }
+    if (value.transition.hasValue) {
+        auto nativeTransitionEffect = FFIData::GetData<NativeTransitionEffect>(value.transition.value);
+        if (nativeTransitionEffect) {
+            popupParam->SetHasTransition(true);
+            popupParam->SetTransitionEffects(nativeTransitionEffect->effect);
+        }
+    }
+    if (popupParam->IsShow()) {
+        auto builderFunc = CJLambda::Create(value.builder);
+        RefPtr<AceType> customNode;
+        {
+            ViewStackModel::GetInstance()->NewScope();
+            builderFunc();
+            customNode = ViewStackModel::GetInstance()->Finish();
+        }
+        ViewAbstractModel::GetInstance()->BindPopup(popupParam, customNode);
+    } else {
+        ViewAbstractModel::GetInstance()->BindPopup(popupParam, nullptr);
+    }
+}
+
 void FfiOHOSAceFrameworkViewAbstractBindMenu(
     VectorMenuValuePtr vectorMenuValue, void (*menuActionCallback)(const char*))
 {
@@ -1146,7 +1365,7 @@ void FfiOHOSAceFrameworkViewAbstractBindContextMenu(void (*builder)(), int32_t r
     auto buildFunc = CJLambda::Create(builder);
     auto emptyFunc = std::function([] {});
     ViewAbstractModel::GetInstance()->BindContextMenu(
-        static_cast<OHOS::Ace::ResponseType>(responseType), buildFunc, options, emptyFunc);
+        static_cast<Keels::Ace::ResponseType>(responseType), buildFunc, options, emptyFunc);
 }
 
 static void NewGetCjGradientColorStops(NG::Gradient& gradient, CArrCColors cjColors)
@@ -1308,7 +1527,7 @@ void FfiOHOSAceFrameworkViewAbstractRadialGradient(RadialGradientParam radialGra
 
 void FfiOHOSAceFrameworkViewAbstractRenderFit(int32_t fitMode)
 {
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(fitMode, RENDERFITS.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(fitMode, RENDERFITS.size())) {
         LOGE("invalid value for fitMode");
         return;
     }
@@ -1571,7 +1790,7 @@ void FFIOHOSAceFrameworkFocusOnTouch(bool isFocusOnTouch)
 bool FFIOHOSAceFrameworkRequestFocus(const char* inspectorKey)
 {
     bool result = false;
-    auto pipelineContext = PipelineContext::GetCurrentContext();
+    auto pipelineContext = NG::PipelineContext::GetCurrentContext();
     if (!pipelineContext) {
         LOGE("pipeline context is non-valid");
         return result;
@@ -1705,9 +1924,14 @@ RetDimension FFIGetResourceDimension(NativeResourceObject obj)
     ret.unit = static_cast<int32_t>(result.Unit());
     return ret;
 }
+
+void FfiOHOSAceFrameworkViewAbstractHoverEffect(int32_t hoverEffectValue)
+{
+    ViewAbstractModel::GetInstance()->SetHoverEffect(static_cast<HoverEffectType>(hoverEffectValue));
+}
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 bool ParseCjDimension(int64_t id, Dimension& result)
 {
     auto themeConstants = ViewAbstract::GetThemeConstants();
@@ -1818,4 +2042,4 @@ void ParseVectorStringPtr(VectorStringPtr vecContent, std::vector<DimensionRect>
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

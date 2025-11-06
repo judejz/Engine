@@ -30,16 +30,16 @@
 #include "peer_listener.h"
 #include "pixel_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 constexpr float EPSILON = 1e-6;
 const int MAX_BUFFER_SIZE = 1024 * 1024 * 1024;
 
 class PluginServer;
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class AbsImageFormatAgent;
 class AbsImageDecoder;
@@ -48,9 +48,9 @@ struct PixelDecodeOptions;
 struct PlImageInfo;
 struct DecodeContext;
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class ImageEvent;
 struct SourceOptions {
@@ -370,6 +370,6 @@ private:
     friend void InitImageSourceformatAgentMap();
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_INCLUDE_IMAGE_SOURCE_H

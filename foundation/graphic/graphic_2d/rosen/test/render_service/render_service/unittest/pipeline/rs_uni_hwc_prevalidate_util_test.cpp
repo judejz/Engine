@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr uint64_t DEFAULT_FPS = 120;
 constexpr uint32_t DEFAULT_Z_ORDER = 0;
 class RSUniPrevalidateUtilTest : public testing::Test {
@@ -108,4 +108,4 @@ HWTEST_F(RSUniPrevalidateUtilTest, CreateRCDLayerInfo002, TestSize.Level1)
     ASSERT_EQ(info.fps, DEFAULT_FPS);
     ASSERT_EQ(ret, false);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

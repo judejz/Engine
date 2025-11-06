@@ -32,7 +32,7 @@
 #include "core/components/scroll/scroll_position_controller.h"
 #include "core/animation/curves.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t SNAP_START_INDEX = 0;
 constexpr int32_t DEFAULT_SNAP_ALIGN_VALUE = 0;
@@ -288,7 +288,7 @@ void SetScrollScrollBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_In
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    CalcDimension width = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    CalcDimension width = Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit));
     ScrollModelNG::SetScrollBarWidth(frameNode, width);
 }
 
@@ -364,8 +364,8 @@ void SetScrollTo(ArkUINodeHandle node, const ArkUI_Float32 (*values)[8])
 {
     RefPtr<ScrollControllerBase> scrollControllerBase = GetController(node);
     CHECK_NULL_VOID(scrollControllerBase);
-    Dimension xOffset((*values)[0], static_cast<OHOS::Ace::DimensionUnit>((*values)[1]));
-    Dimension yOffset((*values)[2], static_cast<OHOS::Ace::DimensionUnit>((*values)[3]));
+    Dimension xOffset((*values)[0], static_cast<Keels::Ace::DimensionUnit>((*values)[1]));
+    Dimension yOffset((*values)[2], static_cast<Keels::Ace::DimensionUnit>((*values)[3]));
     float duration = (*values)[4];
     RefPtr<Curve> curve = Curves::EASE;
     if (static_cast<int>((*values)[SCROLL_TO_INDEX_CURVE]) < static_cast<int>(CurvesVector.size())) {
@@ -454,8 +454,8 @@ void SetScrollInitialOffset(ArkUINodeHandle node, ArkUI_Float32 xOffsetValue, Ar
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    CalcDimension xOffset = CalcDimension(xOffsetValue, static_cast<OHOS::Ace::DimensionUnit>(xOffsetUnit));
-    CalcDimension yOffset = CalcDimension(yOffsetValue, static_cast<OHOS::Ace::DimensionUnit>(yOffsetUnit));
+    CalcDimension xOffset = CalcDimension(xOffsetValue, static_cast<Keels::Ace::DimensionUnit>(xOffsetUnit));
+    CalcDimension yOffset = CalcDimension(yOffsetValue, static_cast<Keels::Ace::DimensionUnit>(yOffsetUnit));
     ScrollModelNG::SetInitialOffset(frameNode, NG::OffsetT(xOffset, yOffset));
 }
 
@@ -484,7 +484,7 @@ void SetScrollPage(ArkUINodeHandle node, ArkUI_Int32 next, ArkUI_Int32 animation
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<OHOS::Ace::NG::ScrollablePattern>();
+    auto pattern = frameNode->GetPattern<Keels::Ace::NG::ScrollablePattern>();
     CHECK_NULL_VOID(pattern);
     pattern->ScrollPage(next, animation);
 }
@@ -493,7 +493,7 @@ void SetScrollBy(ArkUINodeHandle node, ArkUI_Float64 x, ArkUI_Float64 y)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<OHOS::Ace::NG::ScrollablePattern>();
+    auto pattern = frameNode->GetPattern<Keels::Ace::NG::ScrollablePattern>();
     CHECK_NULL_VOID(pattern);
     RefPtr<ScrollableController> controller = pattern->GetOrCreatePositionController();
     CHECK_NULL_VOID(controller);
@@ -673,7 +673,7 @@ void SetScrollOnWillScroll(ArkUINodeHandle node, void* extraParam)
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SCROLL_WILL_SCROLL;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<Keels_ArkUI_Node*>(extraParam));
         if (usePx) {
             event.componentAsyncEvent.data[0].f32 = static_cast<float>(xOffset.ConvertToPx());
             event.componentAsyncEvent.data[1].f32 = static_cast<float>(yOffset.ConvertToPx());
@@ -708,7 +708,7 @@ void SetScrollOnDidScroll(ArkUINodeHandle node, void* extraParam)
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SCROLL_DID_SCROLL;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<Keels_ArkUI_Node*>(extraParam));
         if (usePx) {
             event.componentAsyncEvent.data[0].f32 = static_cast<float>(xOffset.ConvertToPx());
             event.componentAsyncEvent.data[1].f32 = static_cast<float>(yOffset.ConvertToPx());
@@ -912,7 +912,7 @@ void SetScrollOnScroll(ArkUINodeHandle node, void* callback)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     if (callback) {
-        auto onScroll = reinterpret_cast<std::function<void(OHOS::Ace::Dimension, OHOS::Ace::Dimension)>*>(callback);
+        auto onScroll = reinterpret_cast<std::function<void(Keels::Ace::Dimension, Keels::Ace::Dimension)>*>(callback);
         ScrollModelNG::SetOnScroll(frameNode, std::move(*onScroll));
     } else {
         ScrollModelNG::SetOnScroll(frameNode, nullptr);
@@ -931,7 +931,7 @@ void SetScrollOnScrollEdge(ArkUINodeHandle node, void* callback)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     if (callback) {
-        auto onScrollEdge = reinterpret_cast<std::function<void(OHOS::Ace::NG::ScrollEdge)>*>(callback);
+        auto onScrollEdge = reinterpret_cast<std::function<void(Keels::Ace::NG::ScrollEdge)>*>(callback);
         ScrollModelNG::SetOnScrollEdge(frameNode, std::move(*onScrollEdge));
     } else {
         ScrollModelNG::SetOnScrollEdge(frameNode, nullptr);
@@ -994,4 +994,4 @@ void ResetOnScrollFrameBeginCallBack(ArkUINodeHandle node)
     ScrollModelNG::SetOnScrollFrameBegin(frameNode, nullptr);
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

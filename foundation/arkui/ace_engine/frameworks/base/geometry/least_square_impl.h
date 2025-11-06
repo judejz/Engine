@@ -21,7 +21,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 /**
  * @brief Least square method of four parametres.
  * the function template is a3 * x^3 + a2 * x^2 + a1 * x + a0 = y with four;
@@ -101,6 +101,6 @@ private:
     int32_t countNum_ = 4;
     bool isResolved_ = false;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_LEAST_SQUARE_IMPL_H

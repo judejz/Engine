@@ -15,7 +15,7 @@
 
 #include "adapter/ohos/entrance/ace_container.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 sptr<IRemoteObject> AceContainer::GetToken()
 {
     return token_;
@@ -32,7 +32,7 @@ std::shared_ptr<AbilityRuntime::Context> AceContainer::GetAbilityContextByModule
     return nullptr;
 }
 
-sptr<OHOS::Rosen::Window> AceContainer::GetUIWindow(int32_t instanceId)
+sptr<Keels::Rosen::Window> AceContainer::GetUIWindow(int32_t instanceId)
 {
     return nullptr;
 }
@@ -46,4 +46,4 @@ RefPtr<AceContainer> AceContainer::GetContainer(int32_t instanceId)
 {
     return nullptr;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

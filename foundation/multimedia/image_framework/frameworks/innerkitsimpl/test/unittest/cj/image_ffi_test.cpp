@@ -16,10 +16,10 @@
 #include <gtest/gtest.h>
 #include "image_ffi.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 static const std::string IMAGE_JPEG_PATH = "/data/local/tmp/image/test_exif.jpg";
 static const char* KEY = "key";
 static const char* VALUE = "value";
@@ -175,4 +175,4 @@ HWTEST_F(ImageFfiTest, ImageFfiTest005, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageFfiTest: ImageFfiTest005 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 #include "media_errors.h"
 #include "metadata_accessor.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class AbstractExifMetadataAccessor : public MetadataAccessor {
 public:
@@ -46,6 +46,6 @@ protected:
     long tiffOffset_ = 0;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_ABSTRACT_EXIF_METADATA_ACCESSOR_H

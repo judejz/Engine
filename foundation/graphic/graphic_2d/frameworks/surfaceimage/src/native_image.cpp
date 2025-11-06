@@ -19,19 +19,19 @@
 #include "window.h"
 #include "surface_utils.h"
 
-using namespace OHOS;
+using namespace Keels;
 
 struct OH_NativeImage {
-    OHOS::sptr<OHOS::SurfaceImage> consumer;
-    OHOS::sptr<OHOS::IBufferProducer> producer;
-    OHOS::sptr<OHOS::Surface> pSurface = nullptr;
+    Keels::sptr<Keels::SurfaceImage> consumer;
+    Keels::sptr<Keels::IBufferProducer> producer;
+    Keels::sptr<Keels::Surface> pSurface = nullptr;
     struct NativeWindow* nativeWindow = nullptr;
 };
 
 OH_NativeImage* OH_NativeImage_Create(uint32_t textureId, uint32_t textureTarget)
 {
-    OHOS::sptr<OHOS::SurfaceImage> surfaceImage = new SurfaceImage(textureId, textureTarget);
-    sptr<OHOS::IBufferProducer> producer = surfaceImage->GetProducer();
+    Keels::sptr<Keels::SurfaceImage> surfaceImage = new SurfaceImage(textureId, textureTarget);
+    sptr<Keels::IBufferProducer> producer = surfaceImage->GetProducer();
     OH_NativeImage* nativeImage = new OH_NativeImage();
     nativeImage->consumer = surfaceImage;
     nativeImage->producer = producer;
@@ -42,8 +42,8 @@ OH_NativeImage* OH_NativeImage_Create(uint32_t textureId, uint32_t textureTarget
 
 OH_NativeImage* OH_ConsumerSurface_Create()
 {
-    OHOS::sptr<OHOS::SurfaceImage> surfaceImage = new SurfaceImage();
-    sptr<OHOS::IBufferProducer> producer = surfaceImage->GetProducer();
+    Keels::sptr<Keels::SurfaceImage> surfaceImage = new SurfaceImage();
+    sptr<Keels::IBufferProducer> producer = surfaceImage->GetProducer();
     OH_NativeImage* nativeImage = new OH_NativeImage();
     nativeImage->consumer = surfaceImage;
     nativeImage->producer = producer;

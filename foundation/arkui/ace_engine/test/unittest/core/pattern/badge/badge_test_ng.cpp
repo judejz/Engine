@@ -44,7 +44,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string VALUE = "badge value";
 const int COUNT = 10;
@@ -866,4 +866,4 @@ HWTEST_F(BadgeTestNg, BadgeLayoutAlgorithmTestNg003, TestSize.Level1)
     EXPECT_EQ(layoutProperty_->GetBadgePositionValue(), BadgePosition::LEFT);
     EXPECT_EQ(layoutProperty_->GetLayoutDirection(), TextDirection::RTL);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

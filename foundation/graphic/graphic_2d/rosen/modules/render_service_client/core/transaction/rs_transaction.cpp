@@ -20,7 +20,7 @@
 #include "transaction/rs_interfaces.h"
 #include "transaction/rs_transaction_proxy.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 void RSTransaction::FlushImplicitTransaction()
@@ -166,4 +166,4 @@ bool RSTransaction::UnmarshallingParam(Parcel& parcel)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -24,7 +24,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/pattern/effect_component/effect_component_pattern.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class EffectComponentModel {
 public:
     static EffectComponentModel* GetInstance();
@@ -36,5 +36,5 @@ private:
     static std::unique_ptr<EffectComponentModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_EFFECT_COMPONENT_MODEL_H

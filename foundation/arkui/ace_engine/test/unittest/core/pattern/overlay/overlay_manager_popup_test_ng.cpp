@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t POPUP_NODE_2 = 2;
 const std::string MESSAGE = "hello world";
@@ -1853,4 +1853,4 @@ HWTEST_F(OverlayManagerPopupTestNg, ToastTest001, TestSize.Level1)
     overlayManager->ShowToast(toastInfo);
     EXPECT_FALSE(overlayManager->toastMap_.empty());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

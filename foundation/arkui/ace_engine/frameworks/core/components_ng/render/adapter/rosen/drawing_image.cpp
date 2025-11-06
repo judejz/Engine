@@ -25,13 +25,14 @@
 #include "base/image/pixel_map.h"
 #include "core/components_ng/property/calc_length.h"
 #include "core/components_ng/property/measure_utils.h"
+#include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/core/components_ng/render/adapter/image_painter_utils.h"
 #include "frameworks/core/image/sk_image_cache.h"
 #ifdef ENABLE_ROSEN_BACKEND
 #include "pipeline/rs_recording_canvas.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // The [GRAY_COLOR_MATRIX] is of dimension [4 x 5], which transforms a RGB source color (R, G, B, A) to the
 // destination color (R', G', B', A').
@@ -429,11 +430,11 @@ void DrawingImage::DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRec
 #else // !ENABLE_ROSEN_BACKEND
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void ImageCache::Purge()
 {
     SkGraphics::PurgeResourceCache();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

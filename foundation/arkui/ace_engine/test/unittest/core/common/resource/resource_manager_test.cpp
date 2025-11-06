@@ -28,7 +28,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 std::string MakeCacheKey(const std::string& bundleName, const std::string& moduleName)
 {
@@ -90,4 +90,4 @@ HWTEST_F(ResourceManagerTest, ResourceManagerTest001, TestSize.Level1)
     ResourceManager::GetInstance().Reset();
     EXPECT_FALSE(ResourceManager::GetInstance().resourceAdapters_.empty());
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

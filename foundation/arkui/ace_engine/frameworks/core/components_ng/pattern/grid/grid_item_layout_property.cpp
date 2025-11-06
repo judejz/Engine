@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/grid/grid_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void GridItemLayoutProperty::ResetGridLayoutInfoAndMeasure() const
 {
@@ -150,4 +150,4 @@ bool GridItemLayoutProperty::CheckWhetherCurrentItemAtExpectedPosition(Axis axis
     }
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

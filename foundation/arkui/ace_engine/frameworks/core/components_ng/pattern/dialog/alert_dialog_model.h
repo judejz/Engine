@@ -18,9 +18,10 @@
 
 #include <mutex>
 
+#include "core/components/dialog/dialog_properties.h"
 #include "core/components_ng/pattern/dialog/dialog_event_hub.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT AlertDialogModel {
 public:
     static AlertDialogModel* GetInstance();
@@ -36,6 +37,6 @@ private:
     static std::unique_ptr<AlertDialogModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DIALOG_DIALOG_MODEL_H

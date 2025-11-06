@@ -32,7 +32,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr float DEVICE_WIDTH = 480.f;
@@ -262,7 +262,7 @@ HWTEST_F(ImageAnimatorTestNg, ImageAnimatorTest002, TestSize.Level1)
     EXPECT_NE(frameNode, nullptr);
     EXPECT_EQ(frameNode->GetTag(), V2::IMAGE_ANIMATOR_ETS_TAG);
     RefPtr<ImageAnimatorPattern> imageAnimatorPattern =
-        AceType::DynamicCast<OHOS::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
+        AceType::DynamicCast<Keels::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
     EXPECT_NE(imageAnimatorPattern, nullptr);
 
     /**
@@ -319,7 +319,7 @@ HWTEST_F(ImageAnimatorTestNg, ImageAnimatorTest003, TestSize.Level1)
     EXPECT_NE(frameNode, nullptr);
     EXPECT_EQ(frameNode->GetTag(), V2::IMAGE_ANIMATOR_ETS_TAG);
     RefPtr<ImageAnimatorPattern> imageAnimatorPattern =
-        AceType::DynamicCast<OHOS::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
+        AceType::DynamicCast<Keels::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
     EXPECT_NE(imageAnimatorPattern, nullptr);
 
     /**
@@ -396,7 +396,7 @@ HWTEST_F(ImageAnimatorTestNg, ImageAnimatorTest004, TestSize.Level1)
      */
 
     RefPtr<ImageAnimatorPattern> imageAnimatorPattern =
-        AceType::DynamicCast<OHOS::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
+        AceType::DynamicCast<Keels::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
     imageAnimatorPattern->AttachToFrameNode(frameNode);
     imageAnimatorPattern->OnModifyDone();
     EXPECT_FALSE(startFlag);
@@ -490,7 +490,7 @@ HWTEST_F(ImageAnimatorTestNg, ImageAnimatorTest005, TestSize.Level1)
      */
 
     RefPtr<ImageAnimatorPattern> imageAnimatorPattern =
-        AceType::DynamicCast<OHOS::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
+        AceType::DynamicCast<Keels::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
     EXPECT_TRUE(imageAnimatorPattern != nullptr);
     imageAnimatorPattern->AttachToFrameNode(frameNode);
     imageAnimatorPattern->OnModifyDone();
@@ -551,7 +551,7 @@ HWTEST_F(ImageAnimatorTestNg, ImageAnimatorTest006, TestSize.Level1)
      */
 
     RefPtr<ImageAnimatorPattern> imageAnimatorPattern =
-        AceType::DynamicCast<OHOS::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
+        AceType::DynamicCast<Keels::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
     EXPECT_NE(imageAnimatorPattern, nullptr);
     imageAnimatorPattern->AttachToFrameNode(frameNode);
     imageAnimatorPattern->OnModifyDone();
@@ -631,7 +631,7 @@ HWTEST_F(ImageAnimatorTestNg, ImageAnimatorTest007, TestSize.Level1)
      */
 
     RefPtr<ImageAnimatorPattern> imageAnimatorPattern =
-        AceType::DynamicCast<OHOS::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
+        AceType::DynamicCast<Keels::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
     EXPECT_NE(imageAnimatorPattern, nullptr);
     imageAnimatorPattern->AttachToFrameNode(frameNode);
     imageAnimatorPattern->OnModifyDone();
@@ -744,7 +744,7 @@ HWTEST_F(ImageAnimatorTestNg, ImageAnimatorTest009, TestSize.Level1)
     auto eventHub = frameNode->GetEventHub<NG::ImageAnimatorEventHub>();
     EXPECT_NE(eventHub, nullptr);
     RefPtr<ImageAnimatorPattern> imageAnimatorPattern =
-        AceType::DynamicCast<OHOS::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
+        AceType::DynamicCast<Keels::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
     EXPECT_NE(imageAnimatorPattern, nullptr);
 
     /**
@@ -803,7 +803,7 @@ HWTEST_F(ImageAnimatorTestNg, ImageAnimatorTest010, TestSize.Level1)
     auto eventHub = frameNode->GetEventHub<NG::ImageAnimatorEventHub>();
     EXPECT_NE(eventHub, nullptr);
     RefPtr<ImageAnimatorPattern> imageAnimatorPattern =
-        AceType::DynamicCast<OHOS::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
+        AceType::DynamicCast<Keels::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
     EXPECT_NE(imageAnimatorPattern, nullptr);
     imageAnimatorPattern->AttachToFrameNode(frameNode);
     imageAnimatorPattern->OnModifyDone();
@@ -1173,7 +1173,7 @@ HWTEST_F(ImageAnimatorTestNg, ImageAnimatorTest019, TestSize.Level1)
     auto element = ViewStackProcessor::GetInstance()->Finish();
     auto frameNode = AceType::DynamicCast<FrameNode>(element);
     RefPtr<ImageAnimatorPattern> imageAnimatorPattern =
-        AceType::DynamicCast<OHOS::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
+        AceType::DynamicCast<Keels::Ace::NG::ImageAnimatorPattern>(frameNode->GetPattern());
     auto layoutWrapper = AceType::MakeRefPtr<LayoutWrapperNode>(nullptr, nullptr, nullptr);
     DirtySwapConfig config;
 
@@ -1362,4 +1362,4 @@ HWTEST_F(ImageAnimatorTestNg, ImageAnimatorTest022, TestSize.Level1)
     EXPECT_TRUE(iIndex >= static_cast<int32_t>(pattern_->images_.size()));
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -43,7 +43,7 @@
 
 #include "frameworks/simulator/common/include/context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using namespace Platform;
 
@@ -57,7 +57,7 @@ constexpr char DELIMITER[] = "/";
 constexpr char ASSET_PATH_SHARE_STAGE[] = "resources/base/profile";
 #endif
 
-NG::SafeAreaInsets ConvertAvoidArea(const OHOS::Rosen::AvoidArea& avoidArea)
+NG::SafeAreaInsets ConvertAvoidArea(const Keels::Rosen::AvoidArea& avoidArea)
 {
     return NG::SafeAreaInsets({ avoidArea.leftRect_.posX_, avoidArea.leftRect_.posX_ + avoidArea.leftRect_.width_ },
         { avoidArea.topRect_.posY_, avoidArea.topRect_.posY_ + avoidArea.topRect_.height_ },
@@ -116,11 +116,11 @@ private:
     ContentStartAbilityCallback onStartAbility_;
 };
 
-class DragWindowListener : public OHOS::Rosen::IWindowDragListener {
+class DragWindowListener : public Keels::Rosen::IWindowDragListener {
 public:
     explicit DragWindowListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~DragWindowListener() = default;
-    void OnDrag(int32_t x, int32_t y, OHOS::Rosen::DragEvent event)
+    void OnDrag(int32_t x, int32_t y, Keels::Rosen::DragEvent event)
     {
         LOGI("[Engine Log] The feature is not supported on the previewer, and instanceId_ = %{public}d", instanceId_);
     }
@@ -129,7 +129,7 @@ private:
     int32_t instanceId_ = -1;
 };
 
-class TouchOutsideListener : public OHOS::Rosen::ITouchOutsideListener {
+class TouchOutsideListener : public Keels::Rosen::ITouchOutsideListener {
 public:
     explicit TouchOutsideListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~TouchOutsideListener() = default;
@@ -143,7 +143,7 @@ private:
     int32_t instanceId_ = -1;
 };
 
-class IIgnoreViewSafeAreaListener : public OHOS::Rosen::IIgnoreViewSafeAreaListener {
+class IIgnoreViewSafeAreaListener : public Keels::Rosen::IIgnoreViewSafeAreaListener {
 public:
     explicit IIgnoreViewSafeAreaListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~IIgnoreViewSafeAreaListener() = default;
@@ -167,12 +167,12 @@ private:
     int32_t instanceId_ = -1;
 };
 
-class AvoidAreaChangedListener : public OHOS::Rosen::IAvoidAreaChangedListener {
+class AvoidAreaChangedListener : public Keels::Rosen::IAvoidAreaChangedListener {
 public:
     explicit AvoidAreaChangedListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~AvoidAreaChangedListener() = default;
 
-    void OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea avoidArea, OHOS::Rosen::AvoidAreaType type)
+    void OnAvoidAreaChanged(const Keels::Rosen::AvoidArea avoidArea, Keels::Rosen::AvoidAreaType type)
     {
         LOGD("Avoid area changed, type:%{public}d, topRect: avoidArea:x:%{public}d, y:%{public}d, "
              "width:%{public}d, height:%{public}d; bottomRect: avoidArea:x:%{public}d, y:%{public}d, "
@@ -221,20 +221,20 @@ private:
 
 extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_CreateUIContent(void* context, void* runtime)
 {
-    return new UIContentImpl(reinterpret_cast<OHOS::AbilityRuntime::Context*>(context), runtime);
+    return new UIContentImpl(reinterpret_cast<Keels::AbilityRuntime::Context*>(context), runtime);
 }
 
 extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_CreateFormContent(void* context, void* runtime, bool isCard)
 {
-    return new UIContentImpl(reinterpret_cast<OHOS::AbilityRuntime::Context*>(context), runtime, isCard);
+    return new UIContentImpl(reinterpret_cast<Keels::AbilityRuntime::Context*>(context), runtime, isCard);
 }
 
 extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_CreateSubWindowUIContent(void* ability)
 {
-    return new UIContentImpl(reinterpret_cast<OHOS::AppExecFwk::Ability*>(ability));
+    return new UIContentImpl(reinterpret_cast<Keels::AppExecFwk::Ability*>(ability));
 }
 
-UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Context* context, void* runtime)
+UIContentImpl::UIContentImpl(Keels::AbilityRuntime::Context* context, void* runtime)
     : instanceId_(ACE_INSTANCE_ID), runtime_(runtime)
 {
     // 基于Options的方式传递参数
@@ -275,7 +275,7 @@ UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Context* context, void* runti
         "", compatibleVersion_, targetVersion_, releaseType, !enablePartialUpdate);
 }
 
-UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Context* context, void* runtime, bool isCard)
+UIContentImpl::UIContentImpl(Keels::AbilityRuntime::Context* context, void* runtime, bool isCard)
     : instanceId_(ACE_INSTANCE_ID), runtime_(runtime), isFormRender_(isCard)
 {
     LOGI("The constructor is used to support ets card, isFormRender_ = %{public}d", isFormRender_);
@@ -286,7 +286,7 @@ UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Context* context, void* runti
     }
 }
 
-UIContentImpl::UIContentImpl(OHOS::AppExecFwk::Ability* ability) : instanceId_(ACE_INSTANCE_ID) {}
+UIContentImpl::UIContentImpl(Keels::AppExecFwk::Ability* ability) : instanceId_(ACE_INSTANCE_ID) {}
 
 void UIContentImpl::DestroyUIDirector()
 {
@@ -308,7 +308,7 @@ void UIContentImpl::DestroyCallback() const
     pipelineContext->SetNextFrameLayoutCallback(nullptr);
 }
 
-UIContentErrorCode UIContentImpl::Initialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage)
+UIContentErrorCode UIContentImpl::Initialize(Keels::Rosen::Window* window, const std::string& url, napi_value storage)
 {
     auto errorCode = UIContentErrorCode::NO_ERRORS;
     errorCode = CommonInitialize(window, url, storage);
@@ -323,7 +323,7 @@ std::string UIContentImpl::GetContentInfo() const
 }
 
 UIContentErrorCode UIContentImpl::CommonInitialize(
-    OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage)
+    Keels::Rosen::Window* window, const std::string& contentInfo, napi_value storage)
 {
     static std::once_flag onceFlag;
     std::call_once(onceFlag, []() {
@@ -374,7 +374,7 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
     std::vector<std::string> paths;
     paths.push_back(assetPath_);
     std::string appResourcesPath(appResourcesPath_);
-    if (!OHOS::Ace::Framework::EndWith(appResourcesPath, DELIMITER)) {
+    if (!Keels::Ace::Framework::EndWith(appResourcesPath, DELIMITER)) {
         appResourcesPath.append(DELIMITER);
     }
     paths.push_back(appResourcesPath);
@@ -388,10 +388,10 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
 
     auto view = AceViewPreview::CreateView(instanceId_, false, container->GetSettings().usePlatformAsUIThread);
     UIEnvCallback callback = [window = rsWindow_, id = instanceId_](
-                                 const OHOS::Ace::RefPtr<PipelineContext>& context) mutable {
+                                 const Keels::Ace::RefPtr<PipelineContext>& context) mutable {
         CHECK_NULL_VOID(context);
         CHECK_NULL_VOID(window);
-        auto director = OHOS::Rosen::RSUIDirector::Create();
+        auto director = Keels::Rosen::RSUIDirector::Create();
         CHECK_NULL_VOID(director);
         director->SetRSSurfaceNode(window->GetSurfaceNode());
         auto container = AceContainer::GetContainerInstance(id);
@@ -424,11 +424,11 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
     rsWindow_->RegisterAvoidAreaChangeListener(avoidAreaChangedListener_);
     ignoreViewSafeAreaListener_ = new IIgnoreViewSafeAreaListener(instanceId_);
     window->RegisterIgnoreViewSafeAreaListener(ignoreViewSafeAreaListener_);
-    OHOS::Rosen::AvoidArea avoidArea;
-    rsWindow_->GetAvoidAreaByType(OHOS::Rosen::AvoidAreaType::TYPE_SYSTEM, avoidArea);
-    avoidAreaChangedListener_->OnAvoidAreaChanged(avoidArea, OHOS::Rosen::AvoidAreaType::TYPE_SYSTEM);
-    rsWindow_->GetAvoidAreaByType(OHOS::Rosen::AvoidAreaType::TYPE_NAVIGATION_INDICATOR, avoidArea);
-    avoidAreaChangedListener_->OnAvoidAreaChanged(avoidArea, OHOS::Rosen::AvoidAreaType::TYPE_NAVIGATION_INDICATOR);
+    Keels::Rosen::AvoidArea avoidArea;
+    rsWindow_->GetAvoidAreaByType(Keels::Rosen::AvoidAreaType::TYPE_SYSTEM, avoidArea);
+    avoidAreaChangedListener_->OnAvoidAreaChanged(avoidArea, Keels::Rosen::AvoidAreaType::TYPE_SYSTEM);
+    rsWindow_->GetAvoidAreaByType(Keels::Rosen::AvoidAreaType::TYPE_NAVIGATION_INDICATOR, avoidArea);
+    avoidAreaChangedListener_->OnAvoidAreaChanged(avoidArea, Keels::Rosen::AvoidAreaType::TYPE_NAVIGATION_INDICATOR);
     return UIContentErrorCode::NO_ERRORS;
 }
 
@@ -481,13 +481,13 @@ bool UIContentImpl::ProcessBackPressed()
     return EventDispatcher::GetInstance().DispatchBackPressedEvent();
 }
 
-bool UIContentImpl::ProcessPointerEvent(const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent)
+bool UIContentImpl::ProcessPointerEvent(const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent)
 {
     return EventDispatcher::GetInstance().DispatchTouchEvent(pointerEvent);
 }
 
 bool UIContentImpl::ProcessPointerEventWithCallback(
-    const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback)
+    const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback)
 {
     auto result = EventDispatcher::GetInstance().DispatchTouchEvent(pointerEvent);
     if (callback) {
@@ -496,13 +496,13 @@ bool UIContentImpl::ProcessPointerEventWithCallback(
     return result;
 }
 
-bool UIContentImpl::ProcessKeyEvent(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme)
+bool UIContentImpl::ProcessKeyEvent(const std::shared_ptr<Keels::MMI::KeyEvent>& keyEvent, bool isPreIme)
 {
     // previewer never gets preIme-key event because there is no window
     return EventDispatcher::GetInstance().DispatchKeyEvent(keyEvent);
 }
 
-bool UIContentImpl::ProcessAxisEvent(const std::shared_ptr<OHOS::MMI::AxisEvent>& axisEvent)
+bool UIContentImpl::ProcessAxisEvent(const std::shared_ptr<Keels::MMI::AxisEvent>& axisEvent)
 {
     return false;
 }
@@ -512,11 +512,11 @@ bool UIContentImpl::ProcessVsyncEvent(uint64_t timeStampNanos)
     return false;
 }
 
-void UIContentImpl::UpdateConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config) {}
+void UIContentImpl::UpdateConfiguration(const std::shared_ptr<Keels::AppExecFwk::Configuration>& config) {}
 
-void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Rosen::WindowSizeChangeReason reason,
-    const std::shared_ptr<OHOS::Rosen::RSTransaction>& rsTransaction,
-    const std::map<OHOS::Rosen::AvoidAreaType, OHOS::Rosen::AvoidArea>& avoidAreas)
+void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, Keels::Rosen::WindowSizeChangeReason reason,
+    const std::shared_ptr<Keels::Rosen::RSTransaction>& rsTransaction,
+    const std::map<Keels::Rosen::AvoidAreaType, Keels::Rosen::AvoidArea>& avoidAreas)
 {
     LOGI("ViewportConfig: %{public}s", config.ToString().c_str());
     auto container = AceContainer::GetContainerInstance(instanceId_);
@@ -582,4 +582,4 @@ void UIContentImpl::SetStatusBarItemColor(uint32_t color)
     CHECK_NULL_VOID(appBar);
     appBar->SetStatusBarItemColor(IsDarkColor(color));
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

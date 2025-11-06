@@ -19,7 +19,7 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr auto CONFIG_PATH = "/etc/";
@@ -78,4 +78,4 @@ void RSUniRenderJudgement::InitUniRenderWithConfigFile()
     configFile.close();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

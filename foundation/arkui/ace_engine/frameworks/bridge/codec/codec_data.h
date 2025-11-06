@@ -24,7 +24,7 @@
 #include <variant>
 #include <vector>
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 enum class BufferDataType : uint8_t {
     TYPE_NULL = 0x10,
@@ -232,6 +232,6 @@ private:
     EncodedData data_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CODEC_CODEC_DATA_H

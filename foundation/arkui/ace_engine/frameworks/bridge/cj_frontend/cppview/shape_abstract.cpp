@@ -17,7 +17,7 @@
 
 #include <cinttypes>
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 NativeShapeAbstract::NativeShapeAbstract() : FFIData()
 {
@@ -113,13 +113,13 @@ NativeRect::~NativeRect()
     LOGI("NativeRect Destroyed: %{public}" PRId64, GetID());
 }
 
-void NativeRect::SetRadius(const OHOS::Ace::Dimension& value)
+void NativeRect::SetRadius(const Keels::Ace::Dimension& value)
 {
     SetRadiusWidth(value);
     SetRadiusHeight(value);
 }
 
-void NativeRect::SetRadiusWidth(const OHOS::Ace::Dimension& value)
+void NativeRect::SetRadiusWidth(const Keels::Ace::Dimension& value)
 {
     if (basicShape_) {
         auto rect = AceType::DynamicCast<ShapeRect>(basicShape_);
@@ -129,7 +129,7 @@ void NativeRect::SetRadiusWidth(const OHOS::Ace::Dimension& value)
     }
 }
 
-void NativeRect::SetRadiusHeight(const OHOS::Ace::Dimension& value)
+void NativeRect::SetRadiusHeight(const Keels::Ace::Dimension& value)
 {
     if (basicShape_) {
         auto rect = AceType::DynamicCast<ShapeRect>(basicShape_);
@@ -151,4 +151,4 @@ NativePath::~NativePath()
 {
     LOGI("NativePath Destroyed: %{public}" PRId64, GetID());
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

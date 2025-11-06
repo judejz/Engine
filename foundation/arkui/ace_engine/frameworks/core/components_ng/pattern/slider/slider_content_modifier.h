@@ -26,7 +26,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class SliderStatus : uint32_t {
     DEFAULT,
     CLICK,
@@ -49,6 +49,7 @@ public:
         PointF backEnd;
         PointF circleCenter;
         Color selectColor;
+        Gradient selectGradientColor;
         Gradient trackBackgroundColor;
         Color blockColor;
     };
@@ -92,10 +93,17 @@ public:
         trackBackgroundColor_->Set(GradientArithmetic(color));
     }
 
-    void SetSelectColor(Color color)
+    // void SetSelectColor(Color color)
+    // {
+    //     if (selectColor_) {
+    //         selectColor_->Set(LinearColor(color));
+    //     }
+    // }
+
+    void SetSelectColor(const Gradient& color)
     {
-        if (selectColor_) {
-            selectColor_->Set(LinearColor(color));
+        if (selectGradientColor_) {
+            selectGradientColor_->Set(GradientArithmetic(color));
         }
     }
 
@@ -276,7 +284,7 @@ private:
     RSRect GetTrackRect();
     std::vector<GradientColor> GetTrackBackgroundColor() const;
     Gradient SortGradientColorsByOffset(const Gradient& gradient) const;
-
+    void DrawSelectColor(RSBrush& brush, RSRect& rect);
     void DrawBlock(DrawingContext& context);
     void DrawBlockShape(DrawingContext& context);
     void DrawBlockShapeCircle(DrawingContext& context, RefPtr<Circle>& circle);
@@ -301,6 +309,7 @@ private:
     RefPtr<AnimatablePropertyFloat> blockCenterY_;
     RefPtr<AnimatablePropertyFloat> trackThickness_;
     RefPtr<AnimatablePropertyVectorColor> trackBackgroundColor_;
+    RefPtr<AnimatablePropertyVectorColor> selectGradientColor_;
     RefPtr<AnimatablePropertyColor> selectColor_;
     RefPtr<AnimatablePropertyColor> blockColor_;
     RefPtr<AnimatablePropertyColor> boardColor_;
@@ -356,5 +365,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(SliderContentModifier);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SLIDER_SLIDER_CONTENT_MODIFIER_H

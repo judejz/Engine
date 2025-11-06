@@ -20,8 +20,8 @@
 #include "core/components/common/properties/blur_parameter.h"
 #include "core/components/common/properties/decoration.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 MATERIAL_BLUR_STYLE GetRosenBlurStyleValue(const BlurStyleOption& option);
 std::optional<BlurParameter> GetBlurParameter(BlurStyle style, ThemeColorMode colorMode);
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ROSEN_ROSEN_CONVERT_HELPER_H

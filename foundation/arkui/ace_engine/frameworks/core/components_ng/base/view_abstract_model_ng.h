@@ -43,7 +43,7 @@
 #include "core/image/image_source_info.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT ViewAbstractModelNG : public ViewAbstractModel {
 public:
     ~ViewAbstractModelNG() override = default;
@@ -178,22 +178,22 @@ public:
         ViewAbstract::SetDisallowDropForcedly(isDisallowDropForcedly);
     }
 
-    void SetVisualEffect(const OHOS::Rosen::VisualEffect* visualEffect) override
+    void SetVisualEffect(const Keels::Rosen::VisualEffect* visualEffect) override
     {
         ViewAbstract::SetVisualEffect(visualEffect);
     }
 
-    void SetBackgroundFilter(const OHOS::Rosen::Filter* backgroundFilter) override
+    void SetBackgroundFilter(const Keels::Rosen::Filter* backgroundFilter) override
     {
         ViewAbstract::SetBackgroundFilter(backgroundFilter);
     }
 
-    void SetForegroundFilter(const OHOS::Rosen::Filter* foregroundFilter) override
+    void SetForegroundFilter(const Keels::Rosen::Filter* foregroundFilter) override
     {
         ViewAbstract::SetForegroundFilter(foregroundFilter);
     }
 
-    void SetCompositingFilter(const OHOS::Rosen::Filter* compositingFilter) override
+    void SetCompositingFilter(const Keels::Rosen::Filter* compositingFilter) override
     {
         ViewAbstract::SetCompositingFilter(compositingFilter);
     }
@@ -981,7 +981,7 @@ public:
 
     void SetOnDragStart(NG::OnDragStartFunc&& onDragStart) override
     {
-        auto dragStart = [dragStartFunc = std::move(onDragStart)](const RefPtr<OHOS::Ace::DragEvent>& event,
+        auto dragStart = [dragStartFunc = std::move(onDragStart)](const RefPtr<Keels::Ace::DragEvent>& event,
                              const std::string& extraParams) -> DragDropInfo {
             auto dragInfo = dragStartFunc(event, extraParams);
             DragDropInfo info;
@@ -995,7 +995,7 @@ public:
 
     static void SetOnDragStart(FrameNode* frameNode, NG::OnDragStartFunc&& onDragStart)
     {
-        auto dragStart = [dragStartFunc = std::move(onDragStart)](const RefPtr<OHOS::Ace::DragEvent>& event,
+        auto dragStart = [dragStartFunc = std::move(onDragStart)](const RefPtr<Keels::Ace::DragEvent>& event,
                              const std::string& extraParams) -> DragDropInfo {
             auto dragInfo = dragStartFunc(event, extraParams);
             DragDropInfo info;
@@ -1466,6 +1466,6 @@ private:
         ViewAbstract::SetOffsetLocalizedEdges(needLocalized);
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_VIEW_ABSTRACT_MODEL_NG_H

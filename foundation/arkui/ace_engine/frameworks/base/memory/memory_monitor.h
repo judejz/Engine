@@ -22,7 +22,7 @@
 #include "base/memory/type_info_base.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void PurgeMallocCache();
 
@@ -81,6 +81,6 @@ private:
     };
     static bool isEnable_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_MEMORY_MEMORY_MONITOR_H

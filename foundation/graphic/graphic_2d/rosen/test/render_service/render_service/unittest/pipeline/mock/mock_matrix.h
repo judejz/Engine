@@ -19,7 +19,7 @@
 #include "utils/matrix.h"
 #include <gmock/gmock.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Mock {
 class MatrixMock : public Drawing::Matrix {
@@ -32,5 +32,5 @@ public:
 };
 } // namespace Mock
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // GRAPHIC_RS_MATRIX_MOCK_H

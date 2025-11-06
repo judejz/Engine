@@ -29,7 +29,7 @@
 #include "core/components/common/properties/text_style_parser.h"
 #include "interfaces/native/node/node_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int NUM_0 = 0;
 constexpr int NUM_1 = 1;
@@ -158,7 +158,7 @@ void SetTextAreaPlaceholderFont(ArkUINodeHandle node, const struct ArkUIResource
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     Font font;
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(size->unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(size->unit);
     if (size->unit >= 0) {
         if (unitEnum == DimensionUnit::CALC) {
             font.fontSize = CalcDimension(size->string, DimensionUnit::CALC);
@@ -201,7 +201,7 @@ void SetTextAreaPlaceholderFontEnum(ArkUINodeHandle node, const struct ArkUIReso
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     Font font;
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(size->unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(size->unit);
     if (size->unit >= 0) {
         if (unitEnum == DimensionUnit::CALC) {
             font.fontSize = CalcDimension(size->string, DimensionUnit::CALC);
@@ -380,7 +380,7 @@ void ResetTextAreaFontStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    TextFieldModelNG::SetFontStyle(frameNode, OHOS::Ace::FontStyle::NORMAL);
+    TextFieldModelNG::SetFontStyle(frameNode, Keels::Ace::FontStyle::NORMAL);
 }
 
 void SetTextAreaFontWeightStr(ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
@@ -401,14 +401,14 @@ void ResetTextAreaFontWeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    TextFieldModelNG::SetFontWeight(frameNode, OHOS::Ace::FontWeight::NORMAL);
+    TextFieldModelNG::SetFontWeight(frameNode, Keels::Ace::FontWeight::NORMAL);
 }
 
 void SetTextAreaFontSize(ArkUINodeHandle node, const struct ArkUIResourceLength* size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(size->unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(size->unit);
     if (unitEnum == DimensionUnit::CALC) {
         TextFieldModelNG::SetFontSize(frameNode, CalcDimension(size->string, DimensionUnit::CALC));
     } else {
@@ -1194,7 +1194,7 @@ void SetOptionalBorder(std::optional<Dimension>& optionalDimension, const ArkUI_
     bool hasValue = static_cast<bool>(values[offset]);
     if (hasValue) {
         optionalDimension =
-            Dimension(values[offset + NUM_1], static_cast<OHOS::Ace::DimensionUnit>(values[offset + NUM_2]));
+            Dimension(values[offset + NUM_1], static_cast<Keels::Ace::DimensionUnit>(values[offset + NUM_2]));
     }
     offset = offset + NUM_3;
 }
@@ -1328,20 +1328,20 @@ void SetTextAreaBorderWidth(
     std::optional<CalcDimension> leftDimen;
 
     if (values[NUM_0] != -1 &&
-        static_cast<OHOS::Ace::DimensionUnit>(units[NUM_0]) != OHOS::Ace::DimensionUnit::INVALID) {
-        topDimen = Dimension(values[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_0]));
+        static_cast<Keels::Ace::DimensionUnit>(units[NUM_0]) != Keels::Ace::DimensionUnit::INVALID) {
+        topDimen = Dimension(values[NUM_0], static_cast<Keels::Ace::DimensionUnit>(units[NUM_0]));
     }
     if (values[NUM_1] != -1 &&
-        static_cast<OHOS::Ace::DimensionUnit>(units[NUM_1]) != OHOS::Ace::DimensionUnit::INVALID) {
-        rightDimen = Dimension(values[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_1]));
+        static_cast<Keels::Ace::DimensionUnit>(units[NUM_1]) != Keels::Ace::DimensionUnit::INVALID) {
+        rightDimen = Dimension(values[NUM_1], static_cast<Keels::Ace::DimensionUnit>(units[NUM_1]));
     }
     if (values[NUM_2] != -1 &&
-        static_cast<OHOS::Ace::DimensionUnit>(units[NUM_2]) != OHOS::Ace::DimensionUnit::INVALID) {
-        bottomDimen = Dimension(values[NUM_2], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_2]));
+        static_cast<Keels::Ace::DimensionUnit>(units[NUM_2]) != Keels::Ace::DimensionUnit::INVALID) {
+        bottomDimen = Dimension(values[NUM_2], static_cast<Keels::Ace::DimensionUnit>(units[NUM_2]));
     }
     if (values[NUM_3] != -1 &&
-        static_cast<OHOS::Ace::DimensionUnit>(units[NUM_3]) != OHOS::Ace::DimensionUnit::INVALID) {
-        leftDimen = Dimension(values[NUM_3], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_3]));
+        static_cast<Keels::Ace::DimensionUnit>(units[NUM_3]) != Keels::Ace::DimensionUnit::INVALID) {
+        leftDimen = Dimension(values[NUM_3], static_cast<Keels::Ace::DimensionUnit>(units[NUM_3]));
     }
 
     NG::BorderWidthProperty borderWidth;
@@ -1424,10 +1424,10 @@ void SetTextAreaBorderRadius(
         return;
     }
     NG::BorderRadiusProperty borderRadius;
-    borderRadius.radiusTopLeft = Dimension(values[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_0]));
-    borderRadius.radiusTopRight = Dimension(values[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_1]));
-    borderRadius.radiusBottomLeft = Dimension(values[NUM_2], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_2]));
-    borderRadius.radiusBottomRight = Dimension(values[NUM_3], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_3]));
+    borderRadius.radiusTopLeft = Dimension(values[NUM_0], static_cast<Keels::Ace::DimensionUnit>(units[NUM_0]));
+    borderRadius.radiusTopRight = Dimension(values[NUM_1], static_cast<Keels::Ace::DimensionUnit>(units[NUM_1]));
+    borderRadius.radiusBottomLeft = Dimension(values[NUM_2], static_cast<Keels::Ace::DimensionUnit>(units[NUM_2]));
+    borderRadius.radiusBottomRight = Dimension(values[NUM_3], static_cast<Keels::Ace::DimensionUnit>(units[NUM_3]));
     borderRadius.multiValued = true;
     TextFieldModelNG::SetBorderRadius(frameNode, borderRadius);
 }
@@ -1792,7 +1792,7 @@ void SetOnTextAreaContentSizeChange(ArkUINodeHandle node, void* extraParam)
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_TEXTAREA_CONTENT_SIZE_CHANGE;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<Keels_ArkUI_Node*>(extraParam));
         double density = usePx ? 1 : PipelineBase::GetCurrentDensity();
         // 0 width
         event.componentAsyncEvent.data[0].f32 = NearEqual(density, 0.0) ? 0.0f : width / density;
@@ -1962,4 +1962,4 @@ void SetTextAreaOnDidDeleteValue(ArkUINodeHandle node, void* extraParam)
     TextFieldModelNG::SetOnDidDeleteEvent(frameNode, std::move(onDidDelete));
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

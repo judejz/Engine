@@ -16,6 +16,7 @@
 #include "event_queue.h"
 
 #include <algorithm>
+#include <string>
 
 #include "epoll_io_waiter.h"
 #include "event_handler.h"
@@ -23,7 +24,7 @@
 #include "hilog.h"
 #include "none_io_waiter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace {
 // Help to insert events into the event queue sorted by handle time.
@@ -100,6 +101,7 @@ EventQueue::~EventQueue()
 
 void EventQueue::Insert(InnerEvent::Pointer& event, Priority priority)
 {
+    // HILOG_DEBUG("EventQueue Insert %{public}s", event->Dump().c_str());
     if (!event) {
         HILOG_ERROR("Insert: Could not insert an invalid event");
         return;
@@ -115,6 +117,7 @@ void EventQueue::Insert(InnerEvent::Pointer& event, Priority priority)
         case Priority::IMMEDIATE:
         case Priority::HIGH:
         case Priority::LOW: {
+            auto wakeupTime = std::chrono::duration_cast<std::chrono::milliseconds>(wakeUpTime_.time_since_epoch()).count();
             needNotify = (event->GetHandleTime() < wakeUpTime_);
             InsertEventsLocked(subEventQueues_[static_cast<uint32_t>(priority)].queue, event);
             break;
@@ -620,4 +623,4 @@ bool EventQueue::IsQueueEmpty()
     return idleEvents_.size() == 0;
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

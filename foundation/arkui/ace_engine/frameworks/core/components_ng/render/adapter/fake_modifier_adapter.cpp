@@ -15,8 +15,8 @@
 
 #include "core/components_ng/render/modifier_adapter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 #ifndef ENABLE_ROSEN_BACKEND
 void ModifierAdapter::RemoveModifier(int32_t modifierId) {}
 #endif
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

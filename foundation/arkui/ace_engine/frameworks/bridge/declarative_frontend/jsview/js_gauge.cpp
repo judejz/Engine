@@ -26,7 +26,7 @@
 #include "core/components_ng/base/view_stack_model.h"
 #include "core/components_ng/pattern/gauge/gauge_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<GaugeModel> GaugeModel::instance_ = nullptr;
 std::mutex GaugeModel::mutex_;
@@ -50,8 +50,8 @@ GaugeModel* GaugeModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 constexpr Color ERROR_COLOR = Color(0xFFE84026);
 constexpr float FIX_ANGLE = 720.0f;
 
@@ -411,4 +411,4 @@ void JSGauge::SetIndicator(const JSCallbackInfo& info)
     }
     GaugeModel::GetInstance()->SetIndicatorSpace(space);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

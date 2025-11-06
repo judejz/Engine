@@ -16,7 +16,7 @@
 
 #include "hap_manager.h"
 #include "hilog_wrapper.h"
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 ThemeConfig::ThemeConfig() : themeDirection_(DIRECTION_NOT_SET), themeColorMode_(COLOR_MODE_NOT_SET) {}
@@ -83,4 +83,4 @@ bool ThemeConfig::IsMoreMatchThan(const std::shared_ptr<ThemeConfig> &themeConfi
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

@@ -33,7 +33,7 @@
 #include "singleton.h"
 #include "thread_local_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace {
 // Invoke system call to set name of current thread.
@@ -446,10 +446,8 @@ std::shared_ptr<EventRunner> EventRunner::Current()
         if (innerRunner->Init()) {
             return sp;
         }
-
         HILOG_ERROR("Current: Failed to start platform event runner.");
     }
-
     HILOG_ERROR("return nullptr");
     return nullptr;
 }
@@ -578,4 +576,4 @@ std::shared_ptr<EventRunner> EventRunner::GetMainEventRunner()
     return mainRunner_;
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

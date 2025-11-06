@@ -26,7 +26,7 @@
 #include "modifier/rs_property.h"
 #include "modifier/rs_property_modifier.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -555,21 +555,21 @@ bool DoModifier010(const uint8_t* data, size_t size)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoModifier001(data, size);
-    OHOS::Rosen::DoModifier002(data, size);
-    OHOS::Rosen::DoModifier003(data, size);
-    OHOS::Rosen::DoModifier004(data, size);
-    OHOS::Rosen::DoModifier005(data, size);
-    OHOS::Rosen::DoModifier006(data, size);
-    OHOS::Rosen::DoModifier007(data, size);
-    OHOS::Rosen::DoModifier008(data, size);
-    OHOS::Rosen::DoModifier009(data, size);
-    OHOS::Rosen::DoModifier010(data, size);
+    Keels::Rosen::DoModifier001(data, size);
+    Keels::Rosen::DoModifier002(data, size);
+    Keels::Rosen::DoModifier003(data, size);
+    Keels::Rosen::DoModifier004(data, size);
+    Keels::Rosen::DoModifier005(data, size);
+    Keels::Rosen::DoModifier006(data, size);
+    Keels::Rosen::DoModifier007(data, size);
+    Keels::Rosen::DoModifier008(data, size);
+    Keels::Rosen::DoModifier009(data, size);
+    Keels::Rosen::DoModifier010(data, size);
     return 0;
 }

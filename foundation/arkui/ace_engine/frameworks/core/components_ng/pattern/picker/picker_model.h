@@ -18,11 +18,12 @@
 
 #include <mutex>
 
+#include "core/components/dialog/dialog_properties.h"
 #include "core/components/picker/picker_data.h"
 #include "core/components/picker/picker_theme.h"
 #include "core/components_ng/pattern/picker/picker_type_define.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using DateChangeEvent = std::function<void(const BaseEventInfo* info)>;
 struct PickerDialogInfo {
     bool isLunar;
@@ -92,5 +93,5 @@ private:
     static std::unique_ptr<DatePickerDialogModel> datePickerDialogInstance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PICKER_PICKER_MODEL_H

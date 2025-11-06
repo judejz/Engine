@@ -31,7 +31,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/grid/grid_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<GridModel> GridModel::instance_ = nullptr;
 std::mutex GridModel::mutex_;
@@ -55,9 +55,9 @@ GridModel* GridModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const std::vector<DisplayMode> DISPLAY_MODE = { DisplayMode::OFF, DisplayMode::AUTO, DisplayMode::ON };
 const std::vector<EdgeEffect> EDGE_EFFECT = { EdgeEffect::SPRING, EdgeEffect::FADE, EdgeEffect::NONE };
@@ -797,4 +797,4 @@ void JSGrid::JsOnReachEnd(const JSCallbackInfo& args)
     args.ReturnSelf();
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

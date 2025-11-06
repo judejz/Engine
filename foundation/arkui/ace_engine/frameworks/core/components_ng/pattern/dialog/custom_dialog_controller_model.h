@@ -20,7 +20,8 @@
 
 #include "core/common/ace_engine.h"
 #include "core/common/container.h"
-namespace OHOS::Ace {
+#include "core/components/dialog/dialog_properties.h"
+namespace Keels::Ace {
 enum class DialogOperation {
     DIALOG_OPEN = 0,
     DIALOG_CLOSE,
@@ -44,5 +45,5 @@ private:
     static std::unique_ptr<CustomDialogControllerModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DIALOG_CUSTOM_DIALOG_CONTROLLER_MODEL_NG_H

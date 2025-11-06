@@ -44,7 +44,7 @@
 #ifdef IOS_PLATFORM
 #include <sys/syscall.h>
 #endif
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #else
 #include "refbase.h"
@@ -56,7 +56,7 @@
 #undef LOG_TAG
 #define LOG_TAG "imageUtils"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 using namespace MultimediaPlugin;
@@ -184,7 +184,7 @@ uint32_t ImageUtils::RegisterPluginServer()
     vector<string> pluginPaths = { "" };
 #elif defined(_APPLE)
     vector<string> pluginPaths = { "./" };
-#elif defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#elif defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     vector<string> pluginPaths = {};
 #else
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/image" };
@@ -283,7 +283,7 @@ AlphaType ImageUtils::GetValidAlphaTypeByFormat(const AlphaType& dstType, const 
 
 AllocatorType ImageUtils::GetPixelMapAllocatorType(const Size& size, const PixelFormat& format, bool useDMA)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     return useDMA && format == PixelFormat::RGBA_8888 && size.width * size.height >= DMA_SIZE
                ? AllocatorType::DMA_ALLOC
                : AllocatorType::SHARE_MEM_ALLOC;
@@ -375,7 +375,7 @@ int32_t ImageUtils::SurfaceBuffer_Reference(void* buffer)
         IMAGE_LOGE("parameter error, please check input parameter");
         return ERR_SURFACEBUFFER_REFERENCE_FAILED;
     }
-    OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(buffer);
+    Keels::RefBase* ref = reinterpret_cast<Keels::RefBase*>(buffer);
     ref->IncStrongRef(ref);
     return SUCCESS;
 }
@@ -386,7 +386,7 @@ int32_t ImageUtils::SurfaceBuffer_Unreference(void* buffer)
         IMAGE_LOGE("parameter error, please check input parameter");
         return ERR_SURFACEBUFFER_UNREFERENCE_FAILED;
     }
-    OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(buffer);
+    Keels::RefBase* ref = reinterpret_cast<Keels::RefBase*>(buffer);
     ref->DecStrongRef(ref);
     return SUCCESS;
 }
@@ -398,7 +398,7 @@ void ImageUtils::DumpPixelMap(PixelMap* pixelMap, std::string customFileName, ui
                            GetPixelMapName(pixelMap) + ".dat";
     int32_t totalSize = pixelMap->GetRowStride() * pixelMap->GetHeight();
     if (pixelMap->GetPixelFormat() == PixelFormat::NV12 || pixelMap->GetPixelFormat() == PixelFormat::NV21) {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
         if (pixelMap->GetAllocatorType() == AllocatorType::DMA_ALLOC) {
             auto sbBuffer = reinterpret_cast<SurfaceBuffer*>(pixelMap->GetFd());
             totalSize = static_cast<int32_t>(sbBuffer->GetSize());
@@ -670,7 +670,7 @@ void ImageUtils::ArrayToBytes(const uint8_t* data, uint32_t length, vector<uint8
 
 void ImageUtils::FlushSurfaceBuffer(PixelMap* pixelMap)
 {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (!pixelMap || pixelMap->GetAllocatorType() != AllocatorType::DMA_ALLOC) {
         return;
     }
@@ -723,4 +723,4 @@ size_t ImageUtils::GetAstcBytesCount(const ImageInfo& imageInfo)
     return astcBytesCount;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

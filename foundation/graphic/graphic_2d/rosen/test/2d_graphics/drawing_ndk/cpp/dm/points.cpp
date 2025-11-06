@@ -38,7 +38,7 @@ Points::Points()
     fileName_ = "points";
 }
 
-void Points::fill_pts(OH_Drawing_Point2D pts[], size_t n, TestRend* rand)
+void Points::fill_pts(Keels_Drawing_Point2D pts[], size_t n, TestRend* rand)
 {
     for (size_t i = 0; i < n; i++) {
         // Compute these independently and store in variables, rather
@@ -51,46 +51,46 @@ void Points::fill_pts(OH_Drawing_Point2D pts[], size_t n, TestRend* rand)
     }
 }
 
-void Points::OnTestFunction(OH_Drawing_Canvas* canvas)
+void Points::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
-    OH_Drawing_CanvasTranslate(canvas, 1, 1); // 1,1 用于平移画布
+    Keels_Drawing_CanvasTranslate(canvas, 1, 1); // 1,1 用于平移画布
     TestRend rand;
     const size_t n = 99; // 99 要绘制的点的数量
-    OH_Drawing_Pen* pen0 = OH_Drawing_PenCreate();
-    OH_Drawing_Brush* brush1 = OH_Drawing_BrushCreate();
-    OH_Drawing_Pen* pen2 = OH_Drawing_PenCreate();
-    OH_Drawing_Brush* brush3 = OH_Drawing_BrushCreate();
+    Keels_Drawing_Pen* pen0 = Keels_Drawing_PenCreate();
+    Keels_Drawing_Brush* brush1 = Keels_Drawing_BrushCreate();
+    Keels_Drawing_Pen* pen2 = Keels_Drawing_PenCreate();
+    Keels_Drawing_Brush* brush3 = Keels_Drawing_BrushCreate();
 
-    OH_Drawing_PenSetColor(pen0, DRAW_COLORRED);
-    OH_Drawing_BrushSetColor(brush1, DRAW_COLORGREEN);
-    OH_Drawing_PenSetColor(pen2, DRAW_COLORBLUE);
-    OH_Drawing_BrushSetColor(brush3, DRAW_COLORWHITE);
+    Keels_Drawing_PenSetColor(pen0, DRAW_COLORRED);
+    Keels_Drawing_BrushSetColor(brush1, DRAW_COLORGREEN);
+    Keels_Drawing_PenSetColor(pen2, DRAW_COLORBLUE);
+    Keels_Drawing_BrushSetColor(brush3, DRAW_COLORWHITE);
 
-    OH_Drawing_PenSetWidth(pen0, 4); // 4 画笔pen0的宽度
-    OH_Drawing_PenSetCap(pen2, LINE_ROUND_CAP);
-    OH_Drawing_PenSetWidth(pen2, 6); // 6 画笔pen2的宽度
+    Keels_Drawing_PenSetWidth(pen0, 4); // 4 画笔pen0的宽度
+    Keels_Drawing_PenSetCap(pen2, KEELS_LINE_ROUND_CAP);
+    Keels_Drawing_PenSetWidth(pen2, 6); // 6 画笔pen2的宽度
 
-    OH_Drawing_Point2D pts[n];
+    Keels_Drawing_Point2D pts[n];
     fill_pts(pts, n, &rand);
 
-    OH_Drawing_CanvasAttachPen(canvas, pen0);
-    OH_Drawing_CanvasDrawPoints(canvas, POINT_MODE_POLYGON, n, pts);
-    OH_Drawing_CanvasDetachPen(canvas);
+    Keels_Drawing_CanvasAttachPen(canvas, pen0);
+    Keels_Drawing_CanvasDrawPoints(canvas, KEELS_POINT_MODE_POLYGON, n, pts);
+    Keels_Drawing_CanvasDetachPen(canvas);
 
-    OH_Drawing_CanvasAttachBrush(canvas, brush1);
-    OH_Drawing_CanvasDrawPoints(canvas, POINT_MODE_LINES, n, pts);
-    OH_Drawing_CanvasDetachBrush(canvas);
+    Keels_Drawing_CanvasAttachBrush(canvas, brush1);
+    Keels_Drawing_CanvasDrawPoints(canvas, KEELS_POINT_MODE_LINES, n, pts);
+    Keels_Drawing_CanvasDetachBrush(canvas);
 
-    OH_Drawing_CanvasAttachPen(canvas, pen2);
-    OH_Drawing_CanvasDrawPoints(canvas, POINT_MODE_POINTS, n, pts);
-    OH_Drawing_CanvasDetachPen(canvas);
+    Keels_Drawing_CanvasAttachPen(canvas, pen2);
+    Keels_Drawing_CanvasDrawPoints(canvas, KEELS_POINT_MODE_POINTS, n, pts);
+    Keels_Drawing_CanvasDetachPen(canvas);
 
-    OH_Drawing_CanvasAttachBrush(canvas, brush3);
-    OH_Drawing_CanvasDrawPoints(canvas, POINT_MODE_POINTS, n, pts);
-    OH_Drawing_CanvasDetachBrush(canvas);
+    Keels_Drawing_CanvasAttachBrush(canvas, brush3);
+    Keels_Drawing_CanvasDrawPoints(canvas, KEELS_POINT_MODE_POINTS, n, pts);
+    Keels_Drawing_CanvasDetachBrush(canvas);
 
-    OH_Drawing_PenDestroy(pen0);
-    OH_Drawing_PenDestroy(pen2);
-    OH_Drawing_BrushDestroy(brush1);
-    OH_Drawing_BrushDestroy(brush3);
+    Keels_Drawing_PenDestroy(pen0);
+    Keels_Drawing_PenDestroy(pen2);
+    Keels_Drawing_BrushDestroy(brush1);
+    Keels_Drawing_BrushDestroy(brush3);
 }

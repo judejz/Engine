@@ -24,7 +24,7 @@ const uint8_t BUFFER_INDEX_FIVE = 5;
 const uint8_t BUFFER_INDEX_SIX = 6;
 const uint8_t BUFFER_INDEX_SEVEN = 7;
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 HeifBufferInputStream::HeifBufferInputStream(const uint8_t* data, size_t size, bool needCopy)
     : length_(size), pos_(0), copied_(needCopy)
@@ -305,4 +305,4 @@ void HeifStreamWriter::Insert(size_t insertSize)
     }
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

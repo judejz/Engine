@@ -15,7 +15,7 @@
 
 #include "grid_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -2014,4 +2014,4 @@ HWTEST_F(GridScrollerTestNg, VerticalGridScrollToIndexWithLargeLineHeight002, Te
     FlushLayoutTask(frameNode_);
     EXPECT_EQ(pattern_->GetGridLayoutInfo().currentOffset_, -1350.0f);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

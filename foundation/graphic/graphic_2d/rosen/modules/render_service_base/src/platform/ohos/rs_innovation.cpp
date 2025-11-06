@@ -18,7 +18,7 @@
 #include <dlfcn.h>
 #include <parameters.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void RSInnovation::OpenInnovationSo()
 {
@@ -73,4 +73,4 @@ void RSInnovation::ResetParallelCompositionFunc()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

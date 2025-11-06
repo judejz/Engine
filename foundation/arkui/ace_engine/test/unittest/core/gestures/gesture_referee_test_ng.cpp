@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class GestureRefereeTestNg : public GesturesCommonTestNg {
 public:
     static void SetUpTestSuite();
@@ -1925,4 +1925,4 @@ HWTEST_F(GestureRefereeTestNg, GestureRefereeOnAcceptGestureTest035, TestSize.Le
     gesture->CleanRedundanceScope();
     SUCCEED();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

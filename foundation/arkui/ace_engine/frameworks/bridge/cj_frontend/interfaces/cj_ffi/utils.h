@@ -29,7 +29,7 @@ extern "C" struct ExternalString {
     void (*free)(const void*);
 };
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class CJ_EXPORT Utils {
 public:
@@ -63,5 +63,5 @@ public:
     }
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // OHOS_ACE_FRAMEWORK_UTILS_H

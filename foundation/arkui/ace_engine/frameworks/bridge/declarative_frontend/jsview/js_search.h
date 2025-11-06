@@ -21,7 +21,7 @@
 #include "frameworks/core/components/text_field/text_field_controller.h"
 #include "frameworks/core/components_ng/pattern/search/search_model_ng.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSSearch : public JSViewAbstract, public JSInteractableView {
 public:
@@ -99,6 +99,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(JSSearchController);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_SEARCH_H

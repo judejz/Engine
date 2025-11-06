@@ -27,7 +27,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MenuPreviewPattern : public LinearLayoutPattern {
     DECLARE_ACE_TYPE(MenuPreviewPattern, Pattern);
 
@@ -238,5 +238,5 @@ private:
     float customPreviewScaleTo_ = 1.0f;
     ACE_DISALLOW_COPY_AND_MOVE(MenuPreviewPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_PREVIEW_PATTERN_H

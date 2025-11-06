@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/navigation/navigation_declaration.h"
 #include "core/components_ng/pattern/navigation/tool_bar_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint32_t GRID_COUNTS_4 = 4;
 constexpr uint32_t GRID_COUNTS_6 = 6;
@@ -204,4 +204,4 @@ void ToolbarLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
         LinearLayoutAlgorithm::Measure(layoutWrapper);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

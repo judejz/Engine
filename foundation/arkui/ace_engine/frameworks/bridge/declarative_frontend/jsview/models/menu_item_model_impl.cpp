@@ -15,7 +15,7 @@
 
 #include "bridge/declarative_frontend/jsview/models/menu_item_model_impl.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void MenuItemModelImpl::Create(const RefPtr<NG::UINode>& customNode) {}
 
 void MenuItemModelImpl::Create(const MenuItemProperties& props) {}
@@ -51,4 +51,4 @@ void MenuItemModelImpl::SetLabelFontColor(const std::optional<Color>& color) {}
 void MenuItemModelImpl::SetLabelFontFamily(const std::vector<std::string>& families) {}
 
 void MenuItemModelImpl::SetSelectedChangeEvent(std::function<void(bool)>&& selectedChangeEvent) {}
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

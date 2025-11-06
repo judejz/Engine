@@ -18,7 +18,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class Quaternion {
 public:
@@ -121,6 +121,6 @@ inline Quaternion operator*(double s, const Quaternion& q)
     return Quaternion(q.GetX() * s, q.GetY() * s, q.GetZ() * s, q.GetW() * s);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_QUATERNION_H

@@ -26,7 +26,7 @@
 #include "base/log/log.h"
 #include "base/utils/system_properties.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void PurgeMallocCache()
 {
@@ -130,4 +130,4 @@ MemoryMonitor& MemoryMonitor::GetInstance()
     return instance;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

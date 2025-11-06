@@ -20,7 +20,7 @@
 #include "event_handler.h"
 #include "uv.h"
 
-class COV_EXPORT UVLoopHandler : public OHOS::AppExecFwk::FileDescriptorListener,
+class COV_EXPORT UVLoopHandler : public Keels::AppExecFwk::FileDescriptorListener,
                                  public std::enable_shared_from_this<UVLoopHandler> {
 public:
     explicit UVLoopHandler(uv_loop_t* uvLoop) : uvLoop_(uvLoop) {}

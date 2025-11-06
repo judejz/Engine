@@ -18,7 +18,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/grid/grid_item_model_ng.h"
 #include "core/components_ng/pattern/grid/grid_item_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 const InspectorFilter filter;
@@ -1099,4 +1099,4 @@ HWTEST_F(GridAttrTestNg, GridItemSetSelectableTest001, TestSize.Level1)
     gridItemPattern->SetSelectable(false);
     EXPECT_FALSE(gridItemPattern->selectable_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -25,7 +25,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using ChangeEvent = std::function<void(const BaseEventInfo*)>;
 using HeightChangeEvent = std::function<void(const float)>;
@@ -104,6 +104,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(SlidingPanelEventHub);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_PANEL_SLIDING_PANEL_EVENT_HUB_H

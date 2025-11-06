@@ -20,7 +20,7 @@
 #include "core/components_ng/base/symbol_modifier.h"
 #include "core/components_ng/pattern/select/select_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MenuItemConfiguration : public CommonConfiguration {
 public:
     MenuItemConfiguration(const std::string& value, const std::string& icon, RefPtr<SymbolModifier> symbolModifier,
@@ -35,7 +35,7 @@ public:
     bool selected_;
 };
 using SelectMakeCallback = std::function<RefPtr<FrameNode>(const MenuItemConfiguration menuItemConfiguration)>;
-class ACE_EXPORT SelectModelNG : public OHOS::Ace::SelectModel {
+class ACE_EXPORT SelectModelNG : public Keels::Ace::SelectModel {
 public:
     void Create(const std::vector<SelectParam>& params) override;
     void SetSelected(int32_t idx) override;
@@ -84,6 +84,7 @@ public:
     static void ResetBuilderFunc(FrameNode* frameNode);
     static void SetChangeValue(FrameNode* frameNode, int index, const std::string& value);
     ControlSize GetControlSize() override;
+    void BackgroundColor(const Color& color) override;
 
     static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
     static void InitSelect(FrameNode* frameNode, const std::vector<SelectParam>& params);
@@ -122,5 +123,5 @@ public:
     static void SetMenuBackgroundBlurStyle(FrameNode* frameNode, const BlurStyleOption& blurStyle);
     static void SetOnSelect(FrameNode* frameNode, NG::SelectEvent&& onSelect);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SELECT_SELECT_MODEL_NG_H

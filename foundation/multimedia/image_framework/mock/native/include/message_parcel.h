@@ -18,7 +18,7 @@
 #include <string>
 #include "parcel.h"
 
-namespace OHOS {
+namespace Keels {
 class IRemoteObject;
 class MessageParcel : public Parcel {
 public:
@@ -27,5 +27,5 @@ public:
     bool WriteFileDescriptor(int fd);
     int ReadFileDescriptor();
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // MOCK_NATIVE_INCLUDE_MESSAGE_PARCEL_H

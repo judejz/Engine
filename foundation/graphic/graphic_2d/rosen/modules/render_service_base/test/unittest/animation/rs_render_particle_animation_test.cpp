@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderParticleAnimationTest : public testing::Test {
 public:
@@ -452,4 +452,4 @@ HWTEST_F(RSRenderParticleAnimationTest, Unmarshalling001, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSRenderParticleAnimationTest Unmarshalling001 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

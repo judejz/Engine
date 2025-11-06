@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_MEMORY_STREAM_H
-#define C_INCLUDE_DRAWING_MEMORY_STREAM_H
+#ifndef KEELS_C_INCLUDE_DRAWING_MEMORY_STREAM_H
+#define KEELS_C_INCLUDE_DRAWING_MEMORY_STREAM_H
 
 /**
  * @addtogroup Drawing
@@ -44,27 +44,27 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates a <b>OH_Drawing_MemoryStream</b> object.
+ * @brief Creates a <b>Keels_Drawing_MemoryStream</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>OH_Drawing_MemoryStream</b> object created.
+ * @return Returns the pointer to the <b>Keels_Drawing_MemoryStream</b> object created.
  * @param data  file path.
  * @param length  Data length.
  * @param copyData  Copy data or not.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_MemoryStream* OH_Drawing_MemoryStreamCreate(const void* data, size_t length, bool copyData);
+Keels_Drawing_MemoryStream* Keels_Drawing_MemoryStreamCreate(const void* data, size_t length, bool copyData);
 
 /**
- * @brief Destroys an <b>OH_Drawing_MemoryStream</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>Keels_Drawing_MemoryStream</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_MemoryStream Indicates the pointer to an <b>OH_Drawing_MemoryStream</b> object.
+ * @param Keels_Drawing_MemoryStream Indicates the pointer to an <b>Keels_Drawing_MemoryStream</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MemoryStreamDestroy(OH_Drawing_MemoryStream*);
+void Keels_Drawing_MemoryStreamDestroy(Keels_Drawing_MemoryStream*);
 
 #ifdef __cplusplus
 }

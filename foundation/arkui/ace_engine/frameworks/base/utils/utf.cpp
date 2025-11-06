@@ -19,7 +19,7 @@
 #include <memory>
 #include <tuple>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 /*
  * MUtf-8
@@ -282,4 +282,4 @@ void ConvertIllegalStr(std::string& str)
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

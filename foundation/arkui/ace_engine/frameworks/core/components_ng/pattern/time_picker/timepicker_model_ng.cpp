@@ -18,6 +18,8 @@
 #include <cstdint>
 
 #include "base/utils/utils.h"
+#include "core/components/button/button_theme.h"
+#include "core/components/dialog/dialog_theme.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/button/button_pattern.h"
@@ -30,7 +32,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float PICKER_MAXFONTSCALE = 1.75f;
 constexpr int32_t BUFFER_NODE_NUMBER = 2;
@@ -727,4 +729,4 @@ const Dimension TimePickerModelNG::ConvertFontScaleValue(const Dimension& fontSi
     return fontSizeValue;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

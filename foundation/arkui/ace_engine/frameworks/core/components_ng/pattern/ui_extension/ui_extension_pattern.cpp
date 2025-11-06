@@ -46,10 +46,9 @@
 #include "core/event/ace_events.h"
 #include "core/event/mouse_event.h"
 #include "core/event/touch_event.h"
-#include "core/pipeline/pipeline_context.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr char ABILITY_KEY_ASYNC[] = "ability.want.params.KeyAsync";
 constexpr char ABILITY_KEY_IS_MODAL[] = "ability.want.params.IsModal";
@@ -208,7 +207,7 @@ RefPtr<AccessibilitySessionAdapter> UIExtensionPattern::GetAccessibilitySessionA
     return accessibilitySessionAdapter_;
 }
 
-void UIExtensionPattern::UpdateWant(const RefPtr<OHOS::Ace::WantWrap>& wantWrap)
+void UIExtensionPattern::UpdateWant(const RefPtr<Keels::Ace::WantWrap>& wantWrap)
 {
     if (!wantWrap) {
         UIEXT_LOGW("wantWrap is nullptr");
@@ -1162,12 +1161,12 @@ void UIExtensionPattern::DispatchOriginAvoidArea(const Rosen::AvoidArea& avoidAr
     sessionWrapper_->NotifyOriginAvoidArea(avoidArea, type);
 }
 
-void UIExtensionPattern::SetWantWrap(const RefPtr<OHOS::Ace::WantWrap>& wantWrap)
+void UIExtensionPattern::SetWantWrap(const RefPtr<Keels::Ace::WantWrap>& wantWrap)
 {
     curWant_ = wantWrap;
 }
 
-RefPtr<OHOS::Ace::WantWrap> UIExtensionPattern::GetWantWrap()
+RefPtr<Keels::Ace::WantWrap> UIExtensionPattern::GetWantWrap()
 {
     return curWant_;
 }
@@ -1191,4 +1190,4 @@ const char* UIExtensionPattern::ToString(AbilityState state)
             return "NONE";
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

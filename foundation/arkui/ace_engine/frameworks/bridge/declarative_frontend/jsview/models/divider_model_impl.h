@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/divider/divider_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT DividerModelImpl : public DividerModel {
 public:
@@ -29,6 +29,6 @@ public:
     void LineCap(const enum LineCap& value) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_DIVIDER_MODEL_IMPL_H

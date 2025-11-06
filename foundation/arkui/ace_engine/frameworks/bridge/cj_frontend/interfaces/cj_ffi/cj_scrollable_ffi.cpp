@@ -20,13 +20,12 @@
 #include "cj_lambda.h"
 #include "bridge/common/utils/utils.h"
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
-#include "core/components/scroll/scroll_component.h"
 #include "core/components_ng/pattern/scrollable/scrollable_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::NG;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::NG;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkScrollableBaseFlingSpeed(double speedLimit)

@@ -40,7 +40,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension CHAIN_INTERVAL_DEFAULT = 20.0_vp;
 constexpr double CHAIN_SPRING_MASS = 1.0;
@@ -2410,4 +2410,4 @@ void ListPattern::NotifyDataChange(int32_t index, int32_t count)
     }
     needReEstimateOffset_ = true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

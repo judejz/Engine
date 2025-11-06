@@ -21,7 +21,7 @@
 #include <unistd.h>
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 #undef LOG_DOMAIN
@@ -252,4 +252,4 @@ void FrameReport::NotifyFrameInfo(
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

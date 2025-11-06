@@ -18,7 +18,7 @@
 #include "frameworks/bridge/declarative_frontend/engine/bindings.h"
 #include "frameworks/core/common/container.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 thread_local std::unordered_map<int32_t, JSRef<JSObject>> JSLocalStorage::storages_;
 
@@ -79,4 +79,4 @@ void JSLocalStorage::GetShared(const JSCallbackInfo& info)
     info.SetReturnValue(it->second);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

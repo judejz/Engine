@@ -15,9 +15,9 @@
 
 #include "drawing_error_code.h"
 
-OH_Drawing_ErrorCode g_drawingErrorCode = OH_DRAWING_SUCCESS;
+Keels_Drawing_ErrorCode g_drawingErrorCode = KEELS_DRAWING_SUCCESS;
 
-OH_Drawing_ErrorCode OH_Drawing_ErrorCodeGet()
+Keels_Drawing_ErrorCode Keels_Drawing_ErrorCodeGet()
 {
     return g_drawingErrorCode;
 }

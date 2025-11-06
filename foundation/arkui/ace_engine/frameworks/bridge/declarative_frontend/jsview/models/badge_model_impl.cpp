@@ -20,10 +20,10 @@
 #include "core/pipeline/pipeline_base.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void BadgeModelImpl::Create(BadgeParameters& badgeParameters)
 {
-    auto badge = AceType::MakeRefPtr<OHOS::Ace::BadgeComponent>();
+    auto badge = AceType::MakeRefPtr<Keels::Ace::BadgeComponent>();
     auto pipeline = PipelineBase::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
     auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
@@ -73,7 +73,7 @@ void BadgeModelImpl::Create(BadgeParameters& badgeParameters)
 
 void BadgeModelImpl::SetPositionForBadge(BadgeParameters& badgeParameters)
 {
-    auto badge = AceType::MakeRefPtr<OHOS::Ace::BadgeComponent>();
+    auto badge = AceType::MakeRefPtr<Keels::Ace::BadgeComponent>();
     auto pipeline = PipelineBase::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
     auto badgeTheme = pipeline->GetTheme<BadgeTheme>();
@@ -102,4 +102,4 @@ void BadgeModelImpl::SetPositionForBadge(BadgeParameters& badgeParameters)
         badge->SetIsPositionXy(badgeTheme->GetIsPositionXy());
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

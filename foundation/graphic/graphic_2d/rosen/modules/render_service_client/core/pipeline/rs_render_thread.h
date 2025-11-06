@@ -18,8 +18,11 @@
 #include <atomic>
 #include <condition_variable>
 #include <functional>
+#include <future>
+#include <memory>
 #include <mutex>
 #include <thread>
+#include <type_traits>
 #include <unordered_map>
 #include <vector>
 #include <event_handler.h>
@@ -39,7 +42,7 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "vsync_receiver.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HighContrastObserver;
 class RSRenderThread final {
@@ -123,6 +126,25 @@ public:
         }
     }
 
+#ifdef ROSEN_OHOS_KEELS
+    void ResetWaiting()
+    {
+        waitInitPromise_ = std::make_shared<std::promise<bool>>();
+        waitInitFuture_ = std::make_shared<std::shared_future<bool>>(waitInitPromise_->get_future());
+    }
+
+    bool WaitForInit()
+    {
+        bool ret = waitInitFuture_->get();
+        return ret;
+    }
+
+    void OnInitFinished()
+    {
+        waitInitPromise_->set_value(true);
+    }
+#endif
+
 private:
     RSRenderThread();
     ~RSRenderThread();
@@ -190,8 +212,14 @@ private:
 #ifdef ROSEN_PREVIEW
     std::atomic_bool isRunning_ = false;
 #endif
+
+#ifdef ROSEN_OHOS_KEELS
+    std::shared_ptr<std::promise<bool>> waitInitPromise_;
+    std::shared_ptr<std::shared_future<bool>> waitInitFuture_;
+#endif
+
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_RENDER_THREAD_H

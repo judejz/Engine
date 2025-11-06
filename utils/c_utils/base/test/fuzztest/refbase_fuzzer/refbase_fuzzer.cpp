@@ -25,7 +25,7 @@
 
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 const int MAX_THREADS = 10;
 const int MAX_OPS = 200;
 const int SLEEP_NANO_SECONDS = 10;
@@ -371,12 +371,12 @@ void RefbaseTestFunc(const uint8_t* data, size_t size, FuzzedDataProvider* dataP
     FUZZ_LOGI("RefbaseTestFunc end");
 }
 
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     FuzzedDataProvider dataProvider(data, size);
-    OHOS::RefbaseTestFunc(data, size, &dataProvider);
+    Keels::RefbaseTestFunc(data, size, &dataProvider);
     return 0;
 }

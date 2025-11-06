@@ -23,7 +23,7 @@
 #include "test/unittest/core/syntax/mock_lazy_for_each_actuator.h"
 #include "test/unittest/core/syntax/mock_lazy_for_each_builder.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -648,4 +648,4 @@ HWTEST_F(SwiperControllerTestNg, PreloadItems002, TestSize.Level1)
     FlushLayoutTask(frameNode_);
     EXPECT_EQ(frameNode_->TotalChildCount(), 5);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

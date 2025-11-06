@@ -17,7 +17,7 @@
 
 #include <atomic>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 std::atomic<BaseId::IdType> g_currentId = { 0 };
@@ -26,4 +26,4 @@ std::atomic<BaseId::IdType> g_currentId = { 0 };
 
 BaseId::BaseId() : id_(++g_currentId) {}
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

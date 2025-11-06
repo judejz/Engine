@@ -35,7 +35,7 @@
 #endif
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 enum class PathDirection {
@@ -514,5 +514,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

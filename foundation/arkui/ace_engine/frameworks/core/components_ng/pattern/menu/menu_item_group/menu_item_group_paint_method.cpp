@@ -25,7 +25,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 CanvasDrawFunction MenuItemGroupPaintMethod::GetOverlayDrawFunction(PaintWrapper* paintWrapper)
 {
     return [weak = WeakClaim(this), paintWrapper](RSCanvas& canvas) {
@@ -104,4 +104,4 @@ void MenuItemGroupPaintMethod::PaintDivider(RSCanvas& canvas, PaintWrapper* pain
     canvas.DrawPath(path);
     canvas.DetachBrush();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

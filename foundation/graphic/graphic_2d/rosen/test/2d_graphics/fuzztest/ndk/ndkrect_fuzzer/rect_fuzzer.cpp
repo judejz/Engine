@@ -27,7 +27,7 @@
 #include "drawing_types.h"
 #include "draw/brush.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void RectFuzzTest000(const uint8_t* data, size_t size)
@@ -40,34 +40,34 @@ void RectFuzzTest000(const uint8_t* data, size_t size)
     float top = GetObject<float>();
     float right = GetObject<float>();
     float bottom = GetObject<float>();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(left, top, right, bottom);
 
-    OH_Drawing_RectSetTop(nullptr, top);
-    OH_Drawing_RectSetTop(rect, top);
-    OH_Drawing_RectGetTop(nullptr);
-    OH_Drawing_RectGetTop(rect);
+    Keels_Drawing_RectSetTop(nullptr, top);
+    Keels_Drawing_RectSetTop(rect, top);
+    Keels_Drawing_RectGetTop(nullptr);
+    Keels_Drawing_RectGetTop(rect);
 
-    OH_Drawing_RectSetBottom(nullptr, bottom);
-    OH_Drawing_RectSetBottom(rect, bottom);
-    OH_Drawing_RectGetBottom(nullptr);
-    OH_Drawing_RectGetBottom(rect);
+    Keels_Drawing_RectSetBottom(nullptr, bottom);
+    Keels_Drawing_RectSetBottom(rect, bottom);
+    Keels_Drawing_RectGetBottom(nullptr);
+    Keels_Drawing_RectGetBottom(rect);
 
-    OH_Drawing_RectSetLeft(nullptr, left);
-    OH_Drawing_RectSetLeft(rect, left);
-    OH_Drawing_RectGetLeft(nullptr);
-    OH_Drawing_RectGetLeft(rect);
+    Keels_Drawing_RectSetLeft(nullptr, left);
+    Keels_Drawing_RectSetLeft(rect, left);
+    Keels_Drawing_RectGetLeft(nullptr);
+    Keels_Drawing_RectGetLeft(rect);
 
-    OH_Drawing_RectSetRight(nullptr, right);
-    OH_Drawing_RectSetRight(rect, right);
-    OH_Drawing_RectGetRight(nullptr);
-    OH_Drawing_RectGetRight(rect);
+    Keels_Drawing_RectSetRight(nullptr, right);
+    Keels_Drawing_RectSetRight(rect, right);
+    Keels_Drawing_RectGetRight(nullptr);
+    Keels_Drawing_RectGetRight(rect);
 
-    OH_Drawing_RectGetHeight(nullptr);
-    OH_Drawing_RectGetHeight(rect);
-    OH_Drawing_RectGetWidth(nullptr);
-    OH_Drawing_RectGetWidth(rect);
+    Keels_Drawing_RectGetHeight(nullptr);
+    Keels_Drawing_RectGetHeight(rect);
+    Keels_Drawing_RectGetWidth(nullptr);
+    Keels_Drawing_RectGetWidth(rect);
 
-    OH_Drawing_RectDestroy(rect);
+    Keels_Drawing_RectDestroy(rect);
     return;
 }
 
@@ -81,34 +81,34 @@ void RectFuzzTest001(const uint8_t* data, size_t size)
     float top = GetObject<float>();
     float right = GetObject<float>();
     float bottom = GetObject<float>();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
-    OH_Drawing_Rect* rect1 = OH_Drawing_RectCreate(left, top, right, bottom);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(left, top, right, bottom);
+    Keels_Drawing_Rect* rect1 = Keels_Drawing_RectCreate(left, top, right, bottom);
 
-    OH_Drawing_RectCopy(nullptr, rect1);
-    OH_Drawing_RectCopy(rect, nullptr);
-    OH_Drawing_RectCopy(rect, rect1);
+    Keels_Drawing_RectCopy(nullptr, rect1);
+    Keels_Drawing_RectCopy(rect, nullptr);
+    Keels_Drawing_RectCopy(rect, rect1);
 
-    OH_Drawing_RectIntersect(nullptr, rect1);
-    OH_Drawing_RectIntersect(rect, nullptr);
-    OH_Drawing_RectIntersect(rect, rect1);
+    Keels_Drawing_RectIntersect(nullptr, rect1);
+    Keels_Drawing_RectIntersect(rect, nullptr);
+    Keels_Drawing_RectIntersect(rect, rect1);
 
-    OH_Drawing_RectJoin(nullptr, rect1);
-    OH_Drawing_RectJoin(rect, nullptr);
-    OH_Drawing_RectJoin(rect, rect1);
+    Keels_Drawing_RectJoin(nullptr, rect1);
+    Keels_Drawing_RectJoin(rect, nullptr);
+    Keels_Drawing_RectJoin(rect, rect1);
 
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_RectDestroy(rect1);
+    Keels_Drawing_RectDestroy(rect);
+    Keels_Drawing_RectDestroy(rect1);
     return;
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::RectFuzzTest000(data, size);
-    OHOS::Rosen::Drawing::RectFuzzTest001(data, size);
+    Keels::Rosen::Drawing::RectFuzzTest000(data, size);
+    Keels::Rosen::Drawing::RectFuzzTest001(data, size);
     return 0;
 }

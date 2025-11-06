@@ -28,7 +28,7 @@
 
 #include "pipeline/rs_uni_render_judgement.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -85,13 +85,13 @@ bool DoSafeGetLine(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoGetUniRenderEnabledType(data, size);
-    OHOS::Rosen::DoSafeGetLine(data, size);
+    Keels::Rosen::DoGetUniRenderEnabledType(data, size);
+    Keels::Rosen::DoSafeGetLine(data, size);
     return 0;
 }

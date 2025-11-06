@@ -24,7 +24,7 @@
 #include <ui/rs_surface_node.h>
 #endif
 #include "core/components_ng/render/adapter/rosen_render_surface.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void WebContentModifier::onDraw(DrawingContext& drawingContext)
 {
     ACE_SCOPED_TRACE("WebContentModifier::onDraw");
@@ -34,4 +34,4 @@ void WebContentModifier::onDraw(DrawingContext& drawingContext)
         return;
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

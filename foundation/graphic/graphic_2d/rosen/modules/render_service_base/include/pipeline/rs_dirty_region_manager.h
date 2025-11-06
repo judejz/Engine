@@ -22,7 +22,7 @@
 #include "common/rs_rect.h"
 #include "platform/common/rs_system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // classify dfx debug options
 enum DebugRegionType { CURRENT_SUB = 0, CURRENT_WHOLE, MULTI_HISTORY, EGL_DAMAGE, TYPE_MAX };
@@ -217,6 +217,6 @@ private:
     int offsetY_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_DIRTY_REGION_MANAGER_H

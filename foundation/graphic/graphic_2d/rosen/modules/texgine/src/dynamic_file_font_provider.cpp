@@ -19,7 +19,7 @@
 #include "texgine/utils/exlog.h"
 #include "typeface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define SUCCESSED 0
@@ -83,4 +83,4 @@ int DynamicFileFontProvider::LoadFont(const std::string& familyName, const std::
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

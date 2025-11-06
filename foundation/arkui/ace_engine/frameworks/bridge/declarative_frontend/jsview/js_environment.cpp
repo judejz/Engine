@@ -23,7 +23,7 @@
 #include "frameworks/bridge/declarative_frontend/engine/js_ref_ptr.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSEnvironment::JSBind(BindingTarget globalObj)
 {
@@ -135,4 +135,4 @@ void JSEnvironment::GetLanguageCode(const JSCallbackInfo& args)
     args.SetReturnValue(returnPtr);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

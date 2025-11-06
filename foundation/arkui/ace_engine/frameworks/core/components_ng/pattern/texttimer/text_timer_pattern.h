@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/texttimer/text_timer_model_ng.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using TextTimerMakeCallback = std::function<RefPtr<FrameNode>(const TextTimerConfiguration& textTimerConfiguration)>;
 class TextTimerPattern : public Pattern {
     DECLARE_ACE_TYPE(TextTimerPattern, Pattern);
@@ -134,5 +134,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(TextTimerPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_TIMER_PATTERN_H

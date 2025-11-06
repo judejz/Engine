@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSBaseRenderEngineUnitTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -244,4 +244,4 @@ HWTEST(RSBaseRenderEngineUnitTest, ConvertColorGamutToDrawingColorSpace, TestSiz
     ASSERT_EQ(colorSpace, nullptr);
 }
 #endif
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

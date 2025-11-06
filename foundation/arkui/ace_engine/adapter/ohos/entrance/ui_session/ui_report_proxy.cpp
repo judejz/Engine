@@ -20,7 +20,7 @@
 
 #include "adapter/ohos/entrance/ui_session/include/ui_service_hilog.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void UiReportProxy::ReportClickEvent(const std::string& data)
 {
     MessageParcel messageData;
@@ -167,4 +167,4 @@ void UiReportProxy::SendBaseInfo(const std::string& data)
         LOGW("SendBaseInfo send request failed");
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

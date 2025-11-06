@@ -19,9 +19,9 @@
 #include "file_packer_stream.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 class ImagePackerNdk2Test : public testing::Test {
 public:
@@ -129,7 +129,7 @@ HWTEST_F(ImagePackerNdk2Test, OH_ImagePackerNative_PackToDataFromPixelmap, TestS
     GTEST_LOG_(INFO) << "ImagePackerNdk2Test: OH_ImagePackerNative_PackToDataFromPixelmap start";
     OH_ImagePackerNative* imagePacker = nullptr;
     OH_PackingOptions* option = nullptr;
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     uint8_t* outData = nullptr;
     size_t* size = 0;
     Image_ErrorCode ret = OH_ImagePackerNative_PackToDataFromPixelmap(imagePacker, option, pixelMap, outData, size);
@@ -147,7 +147,7 @@ HWTEST_F(ImagePackerNdk2Test, OH_ImagePacker_PackToDataMultiFrames, TestSize.Lev
     GTEST_LOG_(INFO) << "ImagePackerNdk2Test: OH_ImagePacker_PackToDataMultiFrames start";
     OH_ImagePackerNative* imagePacker = nullptr;
     OH_PackingOptions* option = nullptr;
-    OH_PixelmapNative** pixelMaps = nullptr;
+    Keels_PixelmapNative** pixelMaps = nullptr;
     uint8_t* outData = nullptr;
     size_t* outDataSize = 0;
     Image_ErrorCode ret = OH_ImagePacker_PackToDataMultiFrames(imagePacker, option, pixelMaps, 0, outData, outDataSize);
@@ -182,7 +182,7 @@ HWTEST_F(ImagePackerNdk2Test, OH_ImagePackerNative_PackToFileFromPixelmap, TestS
     GTEST_LOG_(INFO) << "ImagePackerNdk2Test: OH_ImagePackerNative_PackToFileFromPixelmap start";
     OH_ImagePackerNative* imagePacker = nullptr;
     OH_PackingOptions* option = nullptr;
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     int32_t fd = 0;
     Image_ErrorCode ret = OH_ImagePackerNative_PackToFileFromPixelmap(imagePacker, option, pixelMap, fd);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
@@ -199,7 +199,7 @@ HWTEST_F(ImagePackerNdk2Test, OH_ImagePacker_PackToFileMultiFrames, TestSize.Lev
     GTEST_LOG_(INFO) << "ImagePackerNdk2Test: OH_ImagePacker_PackToFileMultiFrames start";
     OH_ImagePackerNative* imagePacker = nullptr;
     OH_PackingOptions* option = nullptr;
-    OH_PixelmapNative** pixelMaps = nullptr;
+    Keels_PixelmapNative** pixelMaps = nullptr;
     int32_t fd = 0;
     Image_ErrorCode ret = OH_ImagePacker_PackToFileMultiFrames(imagePacker, option, pixelMaps, 0, fd);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
@@ -221,4 +221,4 @@ HWTEST_F(ImagePackerNdk2Test, OH_ImagePackerNative_Release, TestSize.Level3)
 }
 
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

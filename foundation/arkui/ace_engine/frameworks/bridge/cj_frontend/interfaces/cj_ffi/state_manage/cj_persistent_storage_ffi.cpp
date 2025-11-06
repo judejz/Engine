@@ -20,9 +20,9 @@
 #include "core/common/storage/storage_proxy.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 bool GetValueFromStorage(std::string key, std::string& result)
 {

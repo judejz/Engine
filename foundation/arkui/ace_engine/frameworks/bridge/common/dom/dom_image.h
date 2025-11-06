@@ -21,7 +21,7 @@
 #include "core/components/image/image_theme.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class DOMImage final : public DOMNode {
     DECLARE_ACE_TYPE(DOMImage, DOMNode);
 
@@ -63,6 +63,6 @@ private:
     RefPtr<ImageTheme> theme_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_IMAGE_H

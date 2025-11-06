@@ -19,7 +19,7 @@
 #include "utils/round_rect.h"
 #include "utils/scalar.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 static double ComputeMinScale(double rad1, double rad2, double limit, double curMin)
@@ -119,4 +119,4 @@ bool RoundRect::ScaleRadii()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

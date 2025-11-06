@@ -19,7 +19,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSEventDetectorTest : public testing::Test {
 public:
@@ -112,4 +112,4 @@ HWTEST_F(RSEventDetectorTest, EventReportTest, TestSize.Level1)
     EXPECT_TRUE(rsTimeOutDetector->eventCallback_ != nullptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

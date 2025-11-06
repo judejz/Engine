@@ -23,7 +23,7 @@
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 static constexpr int INFINITE = -1;
@@ -264,4 +264,4 @@ bool RSAnimationFraction::GetCurrentIsReverseCycle() const
     return currentIsReverseCycle_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

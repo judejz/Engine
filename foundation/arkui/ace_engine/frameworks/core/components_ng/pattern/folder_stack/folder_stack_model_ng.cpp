@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/folder_stack/hover_stack_pattern.h"
 #include "core/components_ng/pattern/stack/stack_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void FolderStackModelNG::Create()
 {
     std::vector<std::string> itemId;
@@ -106,4 +106,4 @@ void FolderStackModelNG::SetOnHoverStatusChange(
     CHECK_NULL_VOID(eventHub);
     eventHub->SetOnHoverStatusChange(std::move(onChange));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -17,7 +17,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_text_editable_controller.h"
 #include "frameworks/core/components_ng/pattern/text_field/text_field_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSTextEditableController::JSBind(BindingTarget globalObj)
 {
@@ -179,4 +179,4 @@ void JSTextEditableController::StopEditing()
         TAG_LOGI(AceLogTag::ACE_TEXT_FIELD, "StopEditing: The JSTextEditableController is NULL");
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

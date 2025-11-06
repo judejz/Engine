@@ -21,7 +21,7 @@
 #include <unistd.h>
 #include <sys/timerfd.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 
 // Unit of measure conversion
@@ -108,4 +108,4 @@ void TimerEventHandler::TimeOut()
 }
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels

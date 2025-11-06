@@ -32,7 +32,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 thread_local int64_t currentAccessibilityId_ = 0;
 
@@ -122,16 +122,21 @@ void UINode::AddChild(
         return;
     }
 
-    auto it = std::find(children_.begin(), children_.end(), child);
-    if (it != children_.end()) {
+    if (HasChild(child)) {
         return;
     }
 
     // remove from disappearing children
     RemoveDisappearingChild(child);
-    it = children_.begin();
+    auto it = children_.begin();
     std::advance(it, slot);
     DoAddChild(it, child, silently, addDefaultTransition);
+}
+
+bool UINode::HasChild(const RefPtr<UINode>& child)
+{
+    auto it = std::find(children_.begin(), children_.end(), child);
+    return (it != children_.end());
 }
 
 void UINode::AddChildAfter(const RefPtr<UINode>& child, const RefPtr<UINode>& siblingNode)
@@ -161,11 +166,9 @@ void UINode::AddChildBefore(const RefPtr<UINode>& child, const RefPtr<UINode>& s
 {
     CHECK_NULL_VOID(child);
     CHECK_NULL_VOID(siblingNode);
-    auto it = std::find(children_.begin(), children_.end(), child);
-    if (it != children_.end()) {
-        LOGW("Child node already exists. Existing child nodeId %{public}d, add %{public}s child nodeId nodeId "
-             "%{public}d",
-            (*it)->GetId(), child->GetTag().c_str(), child->GetId());
+    if (HasChild(child)) {
+        LOGW("Child node already exists. Existing child nodeId %{public}d, add %{public}s", child->GetId(),
+            child->GetTag().c_str());
         return;
     }
     // remove from disappearing children
@@ -175,7 +178,7 @@ void UINode::AddChildBefore(const RefPtr<UINode>& child, const RefPtr<UINode>& s
         DoAddChild(siblingNodeIter, child, false);
         return;
     }
-    it = children_.begin();
+    auto it = children_.begin();
     std::advance(it, -1);
     DoAddChild(it, child, false);
 }
@@ -191,7 +194,7 @@ void UINode::TraversingCheck(RefPtr<UINode> node, bool withAbort)
             LOGF("Try to remove all the children of node [%{public}s][%{public}d] when its children is traversing",
                 GetTag().c_str(), GetId());
         }
-        OHOS::Ace::LogBacktrace();
+        Keels::Ace::LogBacktrace();
 
         if (withAbort) {
             abort();
@@ -225,7 +228,9 @@ std::list<RefPtr<UINode>>::iterator UINode::RemoveChild(const RefPtr<UINode>& ch
         return children_.end();
     }
     TraversingCheck(*iter);
+    auto tmp = *iter;
     auto result = children_.erase(iter);
+    RemoveChildCallBack(tmp);
     return result;
 }
 
@@ -237,7 +242,7 @@ int32_t UINode::RemoveChildAndReturnIndex(const RefPtr<UINode>& child)
 
 void UINode::RemoveChildAtIndex(int32_t index)
 {
-    auto children = GetChildren();
+    auto& children = GetChildren();
     if ((index < 0) || (index >= static_cast<int32_t>(children.size()))) {
         return;
     }
@@ -289,7 +294,7 @@ void UINode::Clean(bool cleanDirectly, bool allowTransition, int32_t branchId)
 {
     int32_t index = 0;
 
-    auto children = GetChildren();
+    auto& children = GetChildren();
     for (const auto& child : children) {
         // traverse down the child subtree to mark removing and find needs to hold subtree, if found add it to pending
         if (!cleanDirectly && child->MarkRemoving()) {
@@ -310,6 +315,7 @@ void UINode::Clean(bool cleanDirectly, bool allowTransition, int32_t branchId)
     }
     if (tag_ != V2::JS_IF_ELSE_ETS_TAG) {
         children_.clear();
+        RemoveChildCallBack();
     }
     MarkNeedSyncRenderTree(true);
 }
@@ -331,7 +337,7 @@ void UINode::UpdateConfigurationUpdate(const ConfigurationChange& configurationC
 {
     OnConfigurationUpdate(configurationChange);
     if (needCallChildrenUpdate_) {
-        auto children = GetChildren();
+        auto& children = GetChildren();
         for (const auto& child : children) {
             if (!child) {
                 continue;
@@ -433,6 +439,7 @@ void UINode::DoAddChild(
         return;
     }
     children_.insert(it, child);
+    AddChildCallBack(child);
 
     if (IsAccessibilityVirtualNode()) {
         auto parentVirtualNode = GetVirtualNodeParent().Upgrade();
@@ -486,7 +493,9 @@ void UINode::RemoveFromParentCleanly(const RefPtr<UINode>& child, const RefPtr<U
         auto iter = std::find(children.begin(), children.end(), child);
         if (iter != children.end()) {
             parent->TraversingCheck(*iter);
+            auto tmp = *iter;
             children.erase(iter);
+            parent->RemoveChildCallBack(tmp);
         }
     }
     auto frameChild = DynamicCast<FrameNode>(child);
@@ -559,7 +568,7 @@ RefPtr<FocusHub> UINode::GetFirstFocusHubChild() const
 
 void UINode::GetFocusChildren(std::list<RefPtr<FrameNode>>& children) const
 {
-    auto uiChildren = GetChildren();
+    auto& uiChildren = GetChildren();
     for (const auto& uiChild : uiChildren) {
         auto frameChild = AceType::DynamicCast<FrameNode>(uiChild);
         if (frameChild && frameChild->GetFocusType() != FocusType::DISABLE) {
@@ -659,7 +668,7 @@ void UINode::DetachFromMainTree(bool recursive)
     // if recursive = false, recursively call DetachFromMainTree(false), until we reach the first FrameNode.
     bool isRecursive = recursive || AceType::InstanceOf<FrameNode>(this);
     isTraversing_ = true;
-    std::list<RefPtr<UINode>> children = GetChildren();
+    auto& children = GetChildren();
     for (const auto& child : children) {
         child->DetachFromMainTree(isRecursive);
     }
@@ -690,7 +699,7 @@ void UINode::UpdateChildrenFreezeState(bool isFreeze)
 
 void UINode::FireCustomDisappear()
 {
-    std::list<RefPtr<UINode>> children = GetChildren();
+    auto& children = GetChildren();
     for (const auto& child : children) {
         child->FireCustomDisappear();
     }
@@ -716,30 +725,34 @@ void UINode::MovePosition(int32_t slot)
     CHECK_NULL_VOID(parentNode);
 
     auto self = AceType::Claim(this);
-    auto& children = parentNode->children_;
-    auto it = children.end();
-    if (slot >= 0 && static_cast<size_t>(slot) < children.size()) {
-        it = children.begin();
+    auto it = parentNode->children_.end();
+    if (slot >= 0 && static_cast<size_t>(slot) < parentNode->children_.size()) {
+        it = parentNode->children_.begin();
         std::advance(it, slot);
-        if ((it != children.end()) && (*it == this)) {
+        if ((it != parentNode->children_.end()) && (*it == this)) {
             // Already at the right place
             return;
         }
 
-        auto itSelf = std::find(it, children.end(), self);
-        if (itSelf != children.end()) {
+        auto itSelf = std::find(it, parentNode->children_.end(), self);
+        if (itSelf != parentNode->children_.end()) {
             parentNode->TraversingCheck(*itSelf);
-            children.erase(itSelf);
+            auto tmp = *itSelf;
+            parentNode->children_.erase(itSelf);
+            parentNode->RemoveChildCallBack(tmp);
         } else {
             parentNode->TraversingCheck(self);
-            children.remove(self);
+            parentNode->children_.remove(self);
+            parentNode->RemoveChildCallBack(self);
             ++it;
         }
     } else {
         parentNode->TraversingCheck(self);
-        children.remove(self);
+        parentNode->children_.remove(self);
+        parentNode->RemoveChildCallBack(self);
     }
-    children.insert(it, self);
+    parentNode->children_.insert(it, self);
+    parentNode->AddChildCallBack(self);
     parentNode->MarkNeedSyncRenderTree(true);
 }
 
@@ -796,7 +809,7 @@ void UINode::OnAttachToMainTree(bool)
 
 void UINode::UpdateGeometryTransition()
 {
-    auto children = GetChildren();
+    auto& children = GetChildren();
     for (const auto& child : children) {
         child->UpdateGeometryTransition();
     }
@@ -847,6 +860,25 @@ bool UINode::NeedRequestAutoSave()
         }
     }
     return false;
+}
+
+void UINode::LogTreeWithDepth(uint32_t depth) const {
+    LOGD("UINode depth %{public}d id %{public}d, tag %{public}s", depth, nodeId_, tag_.c_str());
+    for (const auto& item : GetChildren()) {
+        item->LogTreeWithDepth(depth + 1);
+    }
+    for (const auto& [item, index, branch] : disappearingChildren_) {
+        item->LogTreeWithDepth(depth + 1);
+    }
+    auto frameNode = AceType::DynamicCast<FrameNode>(this);
+    if (frameNode && frameNode->GetOverlayNode()) {
+        frameNode->GetOverlayNode()->LogTreeWithDepth(depth + 1);
+    }
+}
+
+void UINode::LogTree() const
+{
+    LogTreeWithDepth(0);
 }
 
 void UINode::DumpTree(int32_t depth)
@@ -1011,7 +1043,7 @@ HitTestResult UINode::TouchTest(const PointF& globalPoint, const PointF& parentL
     const PointF& parentRevertPoint, TouchRestrict& touchRestrict, TouchTestResult& result, int32_t touchId,
     ResponseLinkResult& responseLinkResult, bool isDispatch)
 {
-    auto children = GetChildren();
+    auto& children = GetChildren();
     HitTestResult hitTestResult = HitTestResult::OUT_OF_REGION;
     for (auto iter = children.rbegin(); iter != children.rend(); ++iter) {
         auto& child = *iter;
@@ -1030,7 +1062,7 @@ HitTestResult UINode::TouchTest(const PointF& globalPoint, const PointF& parentL
 HitTestResult UINode::MouseTest(const PointF& globalPoint, const PointF& parentLocalPoint,
     MouseTestResult& onMouseResult, MouseTestResult& onHoverResult, RefPtr<FrameNode>& hoverNode)
 {
-    auto children = GetChildren();
+    auto& children = GetChildren();
     HitTestResult hitTestResult = HitTestResult::OUT_OF_REGION;
     for (auto iter = children.rbegin(); iter != children.rend(); ++iter) {
         auto& child = *iter;
@@ -1047,7 +1079,7 @@ HitTestResult UINode::MouseTest(const PointF& globalPoint, const PointF& parentL
 
 HitTestResult UINode::AxisTest(const PointF& globalPoint, const PointF& parentLocalPoint, AxisTestResult& onAxisResult)
 {
-    auto children = GetChildren();
+    auto& children = GetChildren();
     HitTestResult hitTestResult = HitTestResult::OUT_OF_REGION;
     for (auto iter = children.rbegin(); iter != children.rend(); ++iter) {
         auto& child = *iter;
@@ -1088,7 +1120,7 @@ int32_t UINode::CurrentFrameCount() const
 int32_t UINode::GetChildIndexById(int32_t id)
 {
     int32_t pos = 0;
-    auto children = GetChildren();
+    auto& children = GetChildren();
     auto iter = children.begin();
     while (iter != children.end()) {
         if (id == (*iter)->GetId()) {
@@ -1250,7 +1282,7 @@ bool UINode::MarkRemoving()
 {
     bool pendingRemove = false;
     isRemoving_ = true;
-    const auto children = GetChildren();
+    auto& children = GetChildren();
     for (const auto& child : children) {
         pendingRemove = child->MarkRemoving() || pendingRemove;
     }
@@ -1259,7 +1291,7 @@ bool UINode::MarkRemoving()
 
 void UINode::SetChildrenInDestroying()
 {
-    auto children = GetChildren();
+    auto& children = GetChildren();
     if (children.empty()) {
         return;
     }
@@ -1317,7 +1349,7 @@ void UINode::OnGenerateOneDepthVisibleFrameWithOffset(std::list<RefPtr<FrameNode
 
 bool UINode::RemoveImmediately() const
 {
-    auto children = GetChildren();
+    auto& children = GetChildren();
     return std::all_of(
                children.begin(), children.end(), [](const auto& child) { return child->RemoveImmediately(); }) &&
            std::all_of(disappearingChildren_.begin(), disappearingChildren_.end(),
@@ -1327,13 +1359,13 @@ bool UINode::RemoveImmediately() const
 void UINode::GetPerformanceCheckData(PerformanceCheckNodeMap& nodeMap)
 {
     auto parent = GetParent();
-    auto children = GetChildren();
+    auto& children = GetChildren();
     if (parent && parent->GetTag() == V2::JS_FOR_EACH_ETS_TAG) {
         // At this point, all of the children_
         // belong to the child nodes of syntaxItem
         for (const auto& child : children) {
             if (child->GetTag() == V2::COMMON_VIEW_ETS_TAG) {
-                auto grandChildren = child->GetChildren();
+                auto& grandChildren = child->GetChildren();
                 if (!grandChildren.empty()) {
                     auto begin = grandChildren.begin();
                     (*begin)->SetForeachItem();
@@ -1493,7 +1525,7 @@ NodeStatus UINode::GetNodeStatus() const
 
 bool UINode::SetParentLayoutConstraint(const SizeF& size) const
 {
-    auto children = GetChildren();
+    auto& children = GetChildren();
     return std::any_of(children.begin(), children.end(),
         [size](const RefPtr<UINode>& child) { return child->SetParentLayoutConstraint(size); });
 }
@@ -1532,6 +1564,7 @@ void UINode::CollectRemovedChildren(
     }
     if (isEntry) {
         children_.clear();
+        RemoveChildCallBack();
     }
 }
 
@@ -1556,7 +1589,7 @@ void UINode::PaintDebugBoundaryTreeAll(bool flag)
 
 void UINode::GetPageNodeCountAndDepth(int32_t* count, int32_t* depth)
 {
-    auto children = GetChildren();
+    auto& children = GetChildren();
     if (*depth < depth_) {
         *depth = depth_;
     }
@@ -1643,4 +1676,4 @@ void UINode::NotifyChange(int32_t changeIdx, int32_t count, int64_t id, Notifica
         parent->NotifyChange(updateFrom, count, accessibilityId, notificationType);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

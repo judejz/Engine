@@ -27,7 +27,7 @@
 #include "base/geometry/ng/rect_t.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct FrameNodeSnapshot {
     void Dump(std::list<std::pair<int32_t, std::string>>& dumpList, int32_t depth) const;
 
@@ -83,5 +83,5 @@ struct EventTreeRecord {
 
     std::list<EventTree> eventTreeList;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

@@ -20,6 +20,16 @@ script_dir = os.path.dirname(script_path)
 
 nghttp2_repo_path = os.path.join(script_dir, '../../third_party/nghttp2')
 nghttp2_patch_file = os.path.join(script_dir, 'nghttp2.patch')
+skia_repo_path = os.path.join(script_dir, '../../third_party/skia')
+skia_patch_file = os.path.join(script_dir, 'skia.patch')
+flutter_repo_path = os.path.join(script_dir, '../../third_party/flutter')
+flutter_patch_file = os.path.join(script_dir, 'flutter.patch')
+curl_repo_path = os.path.join(script_dir, '../../third_party/curl')
+curl_patch_file = os.path.join(script_dir, 'curl.patch')
+openssl_repo_path = os.path.join(script_dir, '../../third_party/openssl')
+openssl_patch_file = os.path.join(script_dir, 'openssl.patch')
+ffmpeg_repo_path = os.path.join(script_dir, '../../third_party/ffmpeg')
+ffmpeg_patch_file = os.path.join(script_dir, 'ffmpeg.patch')
 
 def apply_patch(repo_path, patch_file):
     try:
@@ -30,6 +40,18 @@ def apply_patch(repo_path, patch_file):
             raise FileNotFoundError(f"The patch file does not exist: {patch_file}")
         
         os.chdir(repo_path)
+        result = subprocess.run(
+            ["git", "checkout", "."],
+            check=True,
+            capture_output=True,
+            text=True
+        )
+        result = subprocess.run(
+            ["git", "clean", "-fd"],
+            check=True,
+            capture_output=True,
+            text=True
+        )
         result = subprocess.run(
             ["git", "apply", patch_file],
             check=True,
@@ -50,3 +72,8 @@ def apply_patch(repo_path, patch_file):
 
 if __name__ == "__main__":
     apply_patch(nghttp2_repo_path, nghttp2_patch_file)
+    apply_patch(skia_repo_path, skia_patch_file)
+    apply_patch(flutter_repo_path, flutter_patch_file)
+    apply_patch(curl_repo_path, curl_patch_file)
+    apply_patch(openssl_repo_path, openssl_patch_file)
+    apply_patch(ffmpeg_repo_path, ffmpeg_patch_file)

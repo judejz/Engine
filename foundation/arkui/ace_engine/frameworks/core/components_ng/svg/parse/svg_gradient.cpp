@@ -17,8 +17,9 @@
 
 #include "base/utils/utils.h"
 #include "frameworks/core/components_ng/svg/parse/svg_stop.h"
+#include "bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const char DOM_SVG_SRC_GRADIENT_TRANSFORM[] = "gradientTransform";
 const char DOM_SVG_SRC_SPREAD_METHOD[] = "spreadMethod";
@@ -122,4 +123,4 @@ const Gradient& SvgGradient::GetGradient() const
     return gradientAttr_.gradient;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

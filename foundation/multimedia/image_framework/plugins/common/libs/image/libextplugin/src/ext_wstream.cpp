@@ -25,7 +25,7 @@
 namespace {
 constexpr static size_t SIZE_ZERO = 0;
 }
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 
 ExtWStream::ExtWStream(OutputDataStream* stream) : stream_(stream) {}
@@ -61,7 +61,7 @@ size_t ExtWStream::bytesWritten() const
 
 bool MetadataWStream::write(const void* buffer, size_t size)
 {
-    OHOS::Media::byte* bytePtr = reinterpret_cast<OHOS::Media::byte*>(const_cast<void*>(buffer));
+    Keels::Media::byte* bytePtr = reinterpret_cast<Keels::Media::byte*>(const_cast<void*>(buffer));
     if (stream_->Write(bytePtr, size) != 0) {
         return true;
     }
@@ -79,4 +79,4 @@ uint8_t* MetadataWStream::GetAddr()
 }
 
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

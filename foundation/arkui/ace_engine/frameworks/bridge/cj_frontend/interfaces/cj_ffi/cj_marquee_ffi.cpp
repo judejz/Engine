@@ -16,17 +16,13 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_marquee_ffi.h"
 
 #include "cj_lambda.h"
-#include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
-#include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/common/utils/utils.h"
-#include "core/components_ng/base/view_abstract_model_ng.h"
 #ifdef MARQUEE_SUPPORTED
-#include "core/components_ng/pattern/marquee/marquee_model.h"
 #include "core/components_ng/pattern/marquee/marquee_model_ng.h"
 #endif
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkMarqueeCreate(bool start, const char* src, double step, int32_t loop, bool fromStart)
@@ -81,6 +77,16 @@ void FfiOHOSAceFrameworkMarqueeSetFontFamily(const char* fontFamily)
     fontFamilies = ConvertStrToFontFamilies(fontFamily);
     MarqueeModel::GetInstance()->SetFontFamily(fontFamilies);
 #endif
+}
+
+void FfiOHOSAceFrameworkMarqueeSetMarqueeUpdateStrategy(int32_t value)
+{
+    if (value == 0) {
+        MarqueeModel::GetInstance()->SetMarqueeUpdateStrategy(MarqueeUpdateStrategy::DEFAULT);
+    }
+    if (value == 1) {
+        MarqueeModel::GetInstance()->SetMarqueeUpdateStrategy(MarqueeUpdateStrategy::PRESERVE_POSITION);
+    }
 }
 
 void FfiOHOSAceFrameworkMarqueeOnStart(void (*callback)())

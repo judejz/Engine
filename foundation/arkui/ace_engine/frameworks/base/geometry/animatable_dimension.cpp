@@ -16,9 +16,9 @@
 #include "base/geometry/animatable_dimension.h"
 
 #include "core/animation/animator.h"
-#include "core/event/ace_event_helper.h"
+#include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 AnimatableDimension& AnimatableDimension::operator=(const Dimension& newDimension)
 {
     ResetAnimatableDimension();
@@ -144,4 +144,4 @@ void AnimatableDimension::ResetAnimatableDimension()
     context_ = nullptr;
     animationCallback_ = nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

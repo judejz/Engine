@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSNodeCommandTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -308,4 +308,4 @@ HWTEST_F(RSNodeCommandTest, UnregisterGeometryTransitionPair001, TestSize.Level1
     RSNodeCommandHelper::UnregisterGeometryTransitionPair(context, inNodeId, outNodeId);
     EXPECT_EQ(0, inNodeId);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

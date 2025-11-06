@@ -25,11 +25,12 @@
 #include "core/components/common/properties/decoration.h"
 #include "core/components/common/properties/edge.h"
 #include "core/components/common/properties/placement.h"
+#include "core/components_ng/event/click_event.h"
 #include "core/components_ng/property/transition_property.h"
 #include "core/event/ace_event_handler.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct ButtonProperties {
     bool showButton = false;
@@ -159,16 +160,6 @@ public:
     void SetArrowOffset(const std::optional<Dimension>& arrowOffset)
     {
         arrowOffset_ = arrowOffset;
-    }
-
-    const ComposeId& GetTargetId() const
-    {
-        return targetId_;
-    }
-
-    void SetTargetId(const ComposeId& targetId)
-    {
-        targetId_ = targetId;
     }
 
     bool IsMaskColorSetted() const
@@ -480,6 +471,11 @@ public:
         return isCaretMode_;
     }
 
+    void SetFollowTransformOfTarget(bool followTransformOfTarget)
+    {
+        followTransformOfTarget_ = followTransformOfTarget;
+    }
+
 private:
     bool isShow_ = true;
     bool hasAction_ = false;
@@ -495,6 +491,7 @@ private:
     bool focusable_ = false;
     bool interactiveDismiss_ = true;
     bool isCaretMode_ = true;
+    bool followTransformOfTarget_ = false;
     Color maskColor_;
     Color backgroundColor_;
     Placement placement_ = Placement::BOTTOM;
@@ -505,7 +502,7 @@ private:
     Edge targetMargin_;
     Border border_;
     std::optional<Dimension> arrowOffset_;
-    ComposeId targetId_;
+    // ComposeId targetId_;
     std::optional<Dimension> targetSpace_;
     std::optional<Dimension> childwidth_;
     std::string message_;
@@ -529,6 +526,6 @@ private:
     RefPtr<NG::ChainedTransitionEffect> transitionEffects_ = nullptr;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_POPUP_PARAM_H

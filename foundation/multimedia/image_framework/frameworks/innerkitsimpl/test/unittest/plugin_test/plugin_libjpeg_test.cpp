@@ -26,9 +26,9 @@
 #include "media_errors.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImagePlugin;
-namespace OHOS {
+using namespace Keels::Media;
+using namespace Keels::ImagePlugin;
+namespace Keels {
 namespace Media {
 static const std::string IMAGE_INPUT_NULL_JPEG_PATH = "/data/local/tmp/image/test_null.jpg";
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test_exif.jpg";
@@ -1872,7 +1872,7 @@ HWTEST_F(PluginLibJpegTest, PluginExternalCreateTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginExportTest: PluginExternalCreateTest001 start";
     string className = "";
-    OHOS::MultimediaPlugin::PluginClassBase* result = PluginExternalCreate(className);
+    Keels::MultimediaPlugin::PluginClassBase* result = PluginExternalCreate(className);
     ASSERT_EQ(result, nullptr);
     className = "#ImplClassType";
     result = PluginExternalCreate(className);
@@ -1905,7 +1905,7 @@ HWTEST_F(PluginLibJpegTest, PackingICCProfileTest001, TestSize.Level3)
     j_compress_ptr cinfo = nullptr;
     const SkImageInfo info;
     uint32_t result = iccProfileInfo.PackingICCProfile(cinfo, info);
-    ASSERT_EQ(result, OHOS::Media::ERR_IMAGE_ENCODE_ICC_FAILED);
+    ASSERT_EQ(result, Keels::Media::ERR_IMAGE_ENCODE_ICC_FAILED);
     GTEST_LOG_(INFO) << "IccProfileInfoTest: PackingICCProfileTest001 end";
 }
 
@@ -2225,4 +2225,4 @@ HWTEST_F(PluginLibJpegTest, Jpeg_EncoderTest006, TestSize.Level3)
     GTEST_LOG_(INFO) << "PluginLibJpegTest: Jpeg_EncoderTest006 end";
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

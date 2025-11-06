@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderTransitionEffectTest : public testing::Test {
 public:
@@ -224,4 +224,4 @@ HWTEST_F(RSRenderTransitionEffectTest, RSTransitionCustomTest001, TestSize.Level
     GTEST_LOG_(INFO) << "RSRenderTransitionEffectTest RSTransitionCustomTest001 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

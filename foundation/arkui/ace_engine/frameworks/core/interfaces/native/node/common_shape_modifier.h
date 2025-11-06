@@ -17,9 +17,9 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUICommonShapeModifier* GetCommonShapeModifier();
 const CJUICommonShapeModifier* GetCJUICommonShapeModifier();
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_COMMON_SHAPE_MODIFIER_H

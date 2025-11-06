@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSPropertiesTest : public testing::Test {
 public:
@@ -3176,4 +3176,4 @@ HWTEST_F(RSPropertiesTest, SetNGetWaterRippleProgress001, TestSize.Level1)
     EXPECT_EQ(valueGet, 0.5f);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

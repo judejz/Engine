@@ -38,7 +38,7 @@
 #include "core/components_ng/property/accessibility_property.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class AccessibilityProperty;
 
 struct ExtraInfo {
@@ -81,6 +81,10 @@ public:
     // Tree operation start.
     virtual void AddChild(const RefPtr<UINode>& child, int32_t slot = DEFAULT_NODE_SLOT, bool silently = false,
         bool addDefaultTransition = false, bool addModalUiextension = false);
+    virtual bool HasChild(const RefPtr<UINode>& child);
+    virtual void AddChildCallBack(const RefPtr<UINode>& child) {}
+    virtual void SwapChildrenCallBack() {}
+    virtual void RemoveChildCallBack(const RefPtr<UINode>& child = nullptr) {}
     void AddChildAfter(const RefPtr<UINode>& child, const RefPtr<UINode>& siblingNode);
     void AddChildBefore(const RefPtr<UINode>& child, const RefPtr<UINode>& siblingNode);
 
@@ -191,6 +195,7 @@ public:
         RefPtr<ViewDataWrap> viewDataWrap, bool skipSubAutoFillContainer = false, bool needsRecordData = false);
     bool NeedRequestAutoSave();
     // DFX info.
+    void LogTree() const;
     void DumpTree(int32_t depth);
     virtual bool IsContextTransparent();
 
@@ -838,6 +843,7 @@ protected:
     int32_t CalcAbsPosition(int32_t changeIdx, int64_t id) const;
 
 private:
+    void LogTreeWithDepth(uint32_t depth) const;
     void DoAddChild(std::list<RefPtr<UINode>>::iterator& it, const RefPtr<UINode>& child, bool silently = false,
         bool addDefaultTransition = false);
 
@@ -896,6 +902,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(UINode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_UI_NODE_H

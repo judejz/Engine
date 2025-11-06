@@ -20,7 +20,7 @@
 #include "modifier/rs_property.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr float DEGREE_TO_RADIAN = M_PI / 180;
 
@@ -127,4 +127,4 @@ void RSCustomTransitionEffect::Identity()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

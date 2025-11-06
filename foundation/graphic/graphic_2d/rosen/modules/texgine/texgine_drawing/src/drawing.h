@@ -32,7 +32,7 @@
 #include "text/hm_symbol_config_ohos.h"
 #include "text/typeface.h"
 
-namespace RSDrawing = OHOS::Rosen::Drawing;
+namespace RSDrawing = Keels::Rosen::Drawing;
 using RSBlurType = RSDrawing::BlurType;
 using RSBrush = RSDrawing::Brush;
 using RSMemoryStream = RSDrawing::MemoryStream;

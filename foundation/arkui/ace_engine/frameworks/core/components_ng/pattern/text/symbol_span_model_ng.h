@@ -21,7 +21,7 @@
 
 #include "core/components_ng/pattern/text/symbol_span_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT SymbolSpanModelNG : public SymbolSpanModel {
 public:
     void Create(const uint32_t& unicode) override;
@@ -39,6 +39,6 @@ public:
     static void SetSymbolEffect(FrameNode* frameNode, const uint32_t effectStrategy);
     static void InitialSymbol(FrameNode* frameNode, const std::uint32_t& symbolId);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_SYMBOL_SPAN_MODEL_NG_H

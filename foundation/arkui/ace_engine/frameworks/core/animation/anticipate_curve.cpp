@@ -15,7 +15,7 @@
 
 #include "core/animation/anticipate_curve.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 AnticipateCurve::AnticipateCurve(const float tension) : tension_(tension) {}
 
@@ -25,4 +25,4 @@ float AnticipateCurve::MoveInternal(float time)
     return time * time * ((tension_ + 1.0f) * time - tension_);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

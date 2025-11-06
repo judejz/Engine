@@ -15,7 +15,7 @@
 
 #include "utils/system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 GpuApiType SystemProperties::GetSystemGraphicGpuType()
@@ -24,4 +24,4 @@ GpuApiType SystemProperties::GetSystemGraphicGpuType()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

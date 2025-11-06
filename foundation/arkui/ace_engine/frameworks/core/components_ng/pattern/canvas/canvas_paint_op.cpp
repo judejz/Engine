@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/canvas/canvas_paint_method.h"
 #include "core/components_ng/pattern/canvas/offscreen_canvas_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SaveOp::Draw(CanvasPaintMethod* method) const
 {
     method->Save();
@@ -395,4 +395,4 @@ inline void CanvasPaintOp::Map(const Fn fns[], Args... args) const
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -25,7 +25,7 @@
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/event/ace_event_handler.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void TextModelImpl::Create(const std::string& content)
 {
     auto textComponent = AceType::MakeRefPtr<TextComponentV2>(content);
@@ -350,4 +350,4 @@ void TextModelImpl::SetOnDrop(NG::OnDragDropFunc&& onDrop)
 }
 
 void TextModelImpl::SetHalfLeading(bool halfLeading) {}
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

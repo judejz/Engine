@@ -16,7 +16,7 @@
 #include <memory>
 #include "core/image/image_object.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<ImageObject> GetImageSvgDomObj(ImageSourceInfo source, const std::unique_ptr<SkMemoryStream>& svgStream,
     const RefPtr<PipelineBase>& context, std::optional<Color>& color)
 {
@@ -27,4 +27,4 @@ RefPtr<ImageObject> GetImageSvgDomObj(ImageSourceInfo source, const std::unique_
     return nullptr;
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

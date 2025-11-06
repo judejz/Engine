@@ -18,7 +18,7 @@
 
 #include "core/components_ng/event/event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using ReadyEvent = std::function<void()>;
 
 class CanvasEventHub : public EventHub {
@@ -44,5 +44,5 @@ public:
 private:
     ReadyEvent readyEvent_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CUSTOM_PAINT_CANVAS_EVENT_HUB_H

@@ -23,7 +23,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const int32_t ERROR_UINT_CODE = -1;
 namespace {
 constexpr uint32_t RESPONSE_REGION_STEP = 4;
@@ -242,8 +242,8 @@ void SetToggleHoverEffect(ArkUINodeHandle node, ArkUI_Int32 hoverEffectValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    OHOS::Ace::HoverEffectType hoverEffect = OHOS::Ace::HoverEffectType::AUTO;
-    hoverEffect = static_cast<OHOS::Ace::HoverEffectType>(hoverEffectValue);
+    Keels::Ace::HoverEffectType hoverEffect = Keels::Ace::HoverEffectType::AUTO;
+    hoverEffect = static_cast<Keels::Ace::HoverEffectType>(hoverEffectValue);
     ToggleModelNG::SetHoverEffect(frameNode, hoverEffect);
 }
 
@@ -251,7 +251,7 @@ void ResetToggleHoverEffect(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    ToggleModelNG::SetHoverEffect(frameNode, OHOS::Ace::HoverEffectType::AUTO);
+    ToggleModelNG::SetHoverEffect(frameNode, Keels::Ace::HoverEffectType::AUTO);
 }
 
 void SetTogglePointRadius(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
@@ -429,4 +429,4 @@ void ResetOnToggleChange(ArkUINodeHandle node)
     ToggleModelNG::OnChange(frameNode, nullptr);
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

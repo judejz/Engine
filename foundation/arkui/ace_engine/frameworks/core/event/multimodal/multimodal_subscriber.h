@@ -22,7 +22,7 @@
 #include "core/event/multimodal/ace_multimodal_event.h"
 #include "core/event/multimodal/voice_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using MultimodalEventCallback = std::function<void(const AceMultimodalEvent&)>;
 
@@ -37,6 +37,6 @@ public:
     virtual void UnSubscribeAllEvents() = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_MULTIMODAL_MULTIMODAL_SUBSCRIBER_H

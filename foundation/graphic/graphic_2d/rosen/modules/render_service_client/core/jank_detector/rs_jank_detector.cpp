@@ -37,21 +37,21 @@ struct FrameMsg {
 void DrawEventReport(const FrameMsg& frameMsg, const std::string& stringId)
 {
 #ifdef ROSEN_OHOS
-    int32_t pid = OHOS::GetRealPid();
+    int32_t pid = Keels::GetRealPid();
     uint32_t uid = getuid();
     std::string msg = "It took " + std::to_string(frameMsg.totalTime) + "ns to draw, " + "UI took " +
                       std::to_string(frameMsg.uiDrawTime) + "ns to draw, " + "RSRenderThread took " +
                       std::to_string(frameMsg.renderDrawTime) + "ns to draw, " + "RSRenderThread dropped " +
                       std::to_string(frameMsg.dropUiFrameNum) + " UI Frames";
 
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, stringId,
-        OHOS::HiviewDFX::HiSysEvent::EventType::FAULT, "PID", pid, "UID", uid, "ABILITY_NAME", frameMsg.abilityName,
+    HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::GRAPHIC, stringId,
+        Keels::HiviewDFX::HiSysEvent::EventType::FAULT, "PID", pid, "UID", uid, "ABILITY_NAME", frameMsg.abilityName,
         "MSG", msg);
 #endif
 }
 } // namespace
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 uint64_t RSJankDetector::GetSysTimeNs()
 {
@@ -116,4 +116,4 @@ void RSJankDetector::CalculateSkippedFrame(uint64_t renderStartTimeStamp, uint64
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

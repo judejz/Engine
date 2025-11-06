@@ -22,7 +22,7 @@
 #include "common/rs_macros.h"
 #include "pipeline/rs_base_render_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderNode;
 class RSSurfaceRenderNode;
@@ -107,6 +107,6 @@ private:
 #endif
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_PIPELINE_RS_RENDER_NODE_MAP_H

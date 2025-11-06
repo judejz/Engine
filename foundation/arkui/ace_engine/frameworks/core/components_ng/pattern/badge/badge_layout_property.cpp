@@ -20,7 +20,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 
@@ -69,4 +69,4 @@ void BadgeLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const In
     json->PutExtAttr("style", jsonValue->ToString().c_str(), filter);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -18,7 +18,7 @@
 
 #include "core/components_ng/layout/box_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_FORCE_EXPORT GridItemLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(GridItemLayoutAlgorithm, BoxLayoutAlgorithm)
 public:
@@ -29,6 +29,6 @@ public:
 
     LayoutConstraintF CreateChildConstraint(LayoutWrapper* layoutWrapper);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_GRID_GRID_ITEM_LAYOUT_ALGORITHM_H

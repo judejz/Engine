@@ -36,7 +36,7 @@
 #include "interfaces/native/event/ui_input_event_impl.h"
 #include "interfaces/native/ui_input_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t MAX_POINTS = 10;
 }
@@ -301,14 +301,14 @@ void GetUniqueGestureEvent(
     ArkUIAPIEventGestureAsyncEvent* ret, GestureTypeName typeName, const std::shared_ptr<BaseGestureEvent>& info)
 {
     switch (typeName) {
-        case OHOS::Ace::GestureTypeName::LONG_PRESS_GESTURE: {
+        case Keels::Ace::GestureTypeName::LONG_PRESS_GESTURE: {
             auto longPressGestureEvent = TypeInfoHelper::DynamicCast<LongPressGestureEvent>(info.get());
             if (longPressGestureEvent) {
                 ret->repeat = longPressGestureEvent->GetRepeat();
             }
             break;
         }
-        case OHOS::Ace::GestureTypeName::PAN_GESTURE: {
+        case Keels::Ace::GestureTypeName::PAN_GESTURE: {
             auto panGestureEvent = TypeInfoHelper::DynamicCast<PanGestureEvent>(info.get());
             if (panGestureEvent) {
                 ret->x = panGestureEvent->GetOffsetX();
@@ -319,7 +319,7 @@ void GetUniqueGestureEvent(
             }
             break;
         }
-        case OHOS::Ace::GestureTypeName::PINCH_GESTURE: {
+        case Keels::Ace::GestureTypeName::PINCH_GESTURE: {
             auto pinchGestureEvent = TypeInfoHelper::DynamicCast<PinchGestureEvent>(info.get());
             if (pinchGestureEvent) {
                 ret->scale = pinchGestureEvent->GetScale();
@@ -328,14 +328,14 @@ void GetUniqueGestureEvent(
             }
             break;
         }
-        case OHOS::Ace::GestureTypeName::ROTATION_GESTURE: {
+        case Keels::Ace::GestureTypeName::ROTATION_GESTURE: {
             auto rotationGestureEvent = TypeInfoHelper::DynamicCast<RotationGestureEvent>(info.get());
             if (rotationGestureEvent) {
                 ret->angle = rotationGestureEvent->GetAngle();
             }
             break;
         }
-        case OHOS::Ace::GestureTypeName::SWIPE_GESTURE: {
+        case Keels::Ace::GestureTypeName::SWIPE_GESTURE: {
             auto swipeGestureEvent = TypeInfoHelper::DynamicCast<SwipeGestureEvent>(info.get());
             if (swipeGestureEvent) {
                 ret->angle = swipeGestureEvent->GetAngle();
@@ -532,7 +532,7 @@ void setGestureInterrupterToNode(
         }
         interruptInfo.responseLinkRecognizer = othersRecognizer;
         interruptInfo.count = count;
-        ArkUI_UIInputEvent inputEvent { ARKUI_UIINPUTEVENT_TYPE_TOUCH, C_TOUCH_EVENT_ID, &rawInputEvent };
+        Keels_ArkUI_UIInputEvent inputEvent { KEELS_ARKUI_UIINPUTEVENT_TYPE_TOUCH, C_TOUCH_EVENT_ID, &rawInputEvent };
         ArkUIGestureEvent arkUIGestureEvent { gestureEvent, nullptr };
         interruptInfo.inputEvent = &inputEvent;
         interruptInfo.gestureEvent = &arkUIGestureEvent;
@@ -828,4 +828,4 @@ ArkUIGestureRecognizer* CreateGestureRecognizer(const RefPtr<NG::NGGestureRecogn
     return arkUIGestureRecognizer;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

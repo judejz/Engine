@@ -18,7 +18,7 @@
 
 #include "common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 /**
@@ -48,5 +48,5 @@ inline long CurrentTimeUsec()
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

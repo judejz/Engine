@@ -23,7 +23,7 @@
 #include "metadata_stream.h"
 #include "ext_wstream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static constexpr uint32_t E_NO_EXIF_TAG = 1;
 
@@ -42,6 +42,6 @@ public:
         const std::vector<std::string>& exifKeys, std::vector<std::pair<uint32_t, uint32_t>>& ranges) = 0;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_METADATA_ACCESSOR_H

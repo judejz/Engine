@@ -24,7 +24,7 @@
 #include "jni_environment.h"
 #include "want.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class AbilityContextAdapter {
@@ -33,8 +33,8 @@ public:
     ~AbilityContextAdapter();
 
     static std::shared_ptr<AbilityContextAdapter> GetInstance();
-    void AddStageActivity(const std::string& instanceName, jobject stageActivity);
-    void RemoveStageActivity(const std::string& instanceName);
+    void AddActivity(const std::string& instanceName, jobject stageActivity);
+    void RemoveActivity(const std::string& instanceName);
     int32_t StartAbility(const std::string& instanceName, const AAFwk::Want& want);
     int32_t DoAbilityForeground(const std::string& fullName);
     int32_t DoAbilityBackground(const std::string& fullName);
@@ -59,5 +59,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ABILITY_JAVA_JNI_ABILITY_CONTEXT_ADAPTER_H

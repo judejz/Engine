@@ -17,7 +17,7 @@
 
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void DividerPainter::DrawLine(RSCanvas& canvas, const OffsetF& offset) const
 {
     RSPen pen;
@@ -48,4 +48,4 @@ void DividerPainter::DrawLine(RSCanvas& canvas, const OffsetF& offset) const
     canvas.DrawLine(ToRSPoint(start), ToRSPoint(end));
     canvas.DetachPen();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -25,9 +25,9 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
 #include "core/components_ng/property/menu_property.h"
-#include "core/pipeline/base/component.h"
+// #include "core/pipeline/base/component.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class ToastWindowType {
     TOAST_IN_TYPE_APP_SUB_WINDOW = 0,
     TOAST_IN_TYPE_SYSTEM_SUB_WINDOW,
@@ -45,7 +45,7 @@ public:
     virtual void InitContainer() = 0;
     virtual void ResizeWindow() = 0;
     virtual NG::RectF GetRect() = 0;
-    virtual void ShowMenu(const RefPtr<Component>& newComponent) = 0;
+    // virtual void ShowMenu(const RefPtr<Component>& newComponent) = 0;
     virtual void ShowMenuNG(const RefPtr<NG::FrameNode> menuNode, const NG::MenuParam& menuParam,
         const RefPtr<NG::FrameNode>& targetNode, const NG::OffsetF& offset) = 0;
     virtual void ShowMenuNG(std::function<void()>&& buildFunc, std::function<void()>&& previewBuildFunc,
@@ -60,7 +60,7 @@ public:
     virtual bool GetMenuPreviewCenter(NG::OffsetF& offset) = 0;
     virtual void ContextMenuSwitchDragPreviewAnimationtNG(
         const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset = NG::OffsetF(0.0f, 0.0f)) = 0;
-    virtual void ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent = true) = 0;
+    // virtual void ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent = true) = 0;
     virtual void ShowPopupNG(int32_t targetId, const NG::PopupInfo& popupInfo,
         const std::function<void(int32_t)>&& onWillDismiss = nullptr, bool interactiveDismiss = true) = 0;
     virtual void HidePopupNG(int32_t targetId) = 0;
@@ -196,6 +196,6 @@ private:
     uint32_t mainWindowId_ = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_SUBWINDOW_SUBWINDOW_H

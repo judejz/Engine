@@ -45,7 +45,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct TestProperty {
     std::optional<std::string> xcId = std::nullopt;
     std::optional<XComponentType> xcType = std::nullopt;
@@ -706,7 +706,7 @@ HWTEST_F(XComponentTestNg, XComponentAxisEventTest012, TestSize.Level1)
      * @tc.steps: step3. register axis event for nativeXComponent instance
      */
     auto callback = [](OH_NativeXComponent* /* nativeXComponent */, ArkUI_UIInputEvent* event,
-                        ArkUI_UIInputEvent_Type type) { isAxis = true; };
+                        Keels_ArkUI_UIInputEvent_Type type) { isAxis = true; };
     nativeXComponent->RegisterUIAxisEventCallback(callback);
 
     /**
@@ -1358,4 +1358,4 @@ HWTEST_F(XComponentTestNg, XComponentImageAnalyzerTest, TestSize.Level1)
     pattern->imageAnalyzerManager_ = nullptr;
     EXPECT_FALSE(pattern->IsSupportImageAnalyzerFeature());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

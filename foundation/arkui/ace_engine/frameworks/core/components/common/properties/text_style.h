@@ -27,10 +27,9 @@
 #include "core/components/common/properties/shadow.h"
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/property/border_property.h"
-#include "core/pipeline/base/render_component.h"
 #include "frameworks/core/components_ng/pattern/symbol/symbol_effect_options.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 // The normal weight is W400, the larger the number after W, the thicker the font will be.
 // BOLD is equal to W700 and NORMAL is equal to W400, lighter is W100, BOLDER is W900.
 enum class FontWeight {
@@ -891,6 +890,6 @@ inline std::string ToString(const FontWeight& fontWeight)
 }
 
 } // namespace StringUtils
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_TEXT_STYLE_H

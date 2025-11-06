@@ -18,11 +18,11 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/shape/shape_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void LineModelImpl::Create()
 {
-    RefPtr<ShapeComponent> lineComponent = AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(ShapeType::LINE);
+    RefPtr<ShapeComponent> lineComponent = AceType::MakeRefPtr<Keels::Ace::ShapeComponent>(ShapeType::LINE);
     ViewStackProcessor::GetInstance()->ClaimElementId(lineComponent);
     lineComponent->SetStroke(Color::BLACK);
     ViewStackProcessor::GetInstance()->Push(lineComponent);
@@ -48,4 +48,4 @@ void LineModelImpl::EndPoint(const ShapePoint& value)
     line->SetEnd(value);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

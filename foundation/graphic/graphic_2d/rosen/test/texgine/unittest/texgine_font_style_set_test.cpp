@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class TexgineFontStyleSetTest : public testing::Test {};
@@ -115,4 +115,4 @@ HWTEST_F(TexgineFontStyleSetTest, MatchStyle, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

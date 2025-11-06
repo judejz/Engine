@@ -21,7 +21,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 void MakeNodeMapById(const std::list<RefPtr<UINode>>& nodes, const std::list<std::string>& ids,
     std::map<std::string, RefPtr<UINode>>& result)
@@ -62,6 +62,7 @@ void ForEachNode::CreateTempItems()
     std::swap(ids_, tempIds_);
     TraversingCheck();
     std::swap(ModifyChildren(), tempChildren_);
+    SwapChildrenCallBack();
 
     // RepeatNode only
     if (isThisRepeatNode_) {
@@ -112,6 +113,7 @@ void ForEachNode::CompareAndUpdateChildren()
 
     // swap new children to tempChildren, old children back to children
     std::swap(children, tempChildren_);
+    SwapChildrenCallBack();
 
     for (const auto& oldId : tempOldIdsSet_) {
         auto iter = oldNodeByIdMap_.find(oldId);
@@ -123,6 +125,7 @@ void ForEachNode::CompareAndUpdateChildren()
 
     std::swap(additionalChildComps, tempChildren_);
     std::swap(children, tempChildren_);
+    SwapChildrenCallBack();
 
     MappingChildWithId(oldIdsSet, additionalChildComps, oldNodeByIdMap_);
 
@@ -147,14 +150,14 @@ void ForEachNode::CompareAndUpdateChildren()
 void ForEachNode::MappingChildWithId(std::unordered_set<std::string>& oldIdsSet,
     std::list<RefPtr<UINode>>& additionalChildComps, std::map<std::string, RefPtr<UINode>>& oldNodeByIdMap)
 {
-    int32_t additionalChildIndex = 0;
+    auto cmpIter = additionalChildComps.begin();
     for (const auto& newId : ids_) {
         auto oldIdIt = oldIdsSet.find(newId);
         if (oldIdIt == oldIdsSet.end()) {
             // found a newly added ID
             // insert new child item.
-            auto newCompsIter = additionalChildComps.begin();
-            std::advance(newCompsIter, additionalChildIndex++);
+            auto newCompsIter = cmpIter;
+            cmpIter++;
             if (newCompsIter != additionalChildComps.end()) {
                 // Call AddChild to execute AttachToMainTree of new child.
                 // Allow adding default transition.
@@ -168,6 +171,30 @@ void ForEachNode::MappingChildWithId(std::unordered_set<std::string>& oldIdsSet,
                 AddChild(iter->second, DEFAULT_NODE_SLOT, true);
             }
         }
+    }
+}
+
+bool ForEachNode::HasChild(const RefPtr<UINode>& child)
+{
+    return childrenSet_.find(child.GetRawPtr()) != childrenSet_.end();
+}
+void ForEachNode::AddChildCallBack(const RefPtr<UINode>& child)
+{
+    childrenSet_.insert(child.GetRawPtr());
+}
+void ForEachNode::SwapChildrenCallBack()
+{
+    childrenSet_.clear();
+    for (auto& child : GetChildren()) {
+        childrenSet_.insert(child.GetRawPtr());
+    }
+}
+void ForEachNode::RemoveChildCallBack(const RefPtr<UINode>& child)
+{
+    if (child == nullptr) {
+        childrenSet_.clear();
+    } else {
+        childrenSet_.erase(child.GetRawPtr());
     }
 }
 
@@ -338,4 +365,4 @@ void ForEachNode::InitAllChildrenDragManager(bool init)
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

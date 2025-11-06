@@ -35,7 +35,7 @@
 
 constexpr int32_t DEFAULT_CLICK_DISTANCE = 15;
 constexpr uint32_t MAX_SEARCH_DEPTH = 5;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct SelectProperties {
     std::string value;
@@ -640,6 +640,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(InnerMenuPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_PATTERN_H

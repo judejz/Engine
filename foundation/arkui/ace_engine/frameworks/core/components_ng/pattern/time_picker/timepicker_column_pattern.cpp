@@ -27,7 +27,6 @@
 #include "core/common/font_manager.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
-#include "core/components/picker/picker_base_component.h"
 #include "core/components_ng/base/frame_scene_status.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/button/button_pattern.h"
@@ -35,7 +34,7 @@
 #include "core/components_ng/pattern/time_picker/timepicker_row_pattern.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // timepicker style modification
 constexpr Dimension PADDING_WEIGHT = 10.0_vp;
@@ -1473,4 +1472,4 @@ void TimePickerColumnPattern::AddHotZoneRectToText()
         childNode->AddHotZoneRect(hotZoneRegion);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

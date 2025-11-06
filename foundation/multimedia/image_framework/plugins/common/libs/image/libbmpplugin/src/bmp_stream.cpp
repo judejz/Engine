@@ -23,7 +23,7 @@
 #undef LOG_TAG
 #define LOG_TAG "BmpStream"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 BmpStream::BmpStream(InputDataStream* stream) : inputStream_(stream) {}
 
@@ -81,4 +81,4 @@ bool BmpStream::isAtEnd() const
     return (inputStream_->Tell() == size);
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

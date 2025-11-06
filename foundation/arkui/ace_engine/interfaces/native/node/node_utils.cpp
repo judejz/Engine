@@ -26,140 +26,140 @@
 extern "C" {
 #endif
 
-int32_t OH_ArkUI_NodeUtils_GetLayoutSize(ArkUI_NodeHandle node, ArkUI_IntSize* size)
+int32_t Keels_ArkUI_NodeUtils_GetLayoutSize(Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntSize* size)
 {
     if (node == nullptr) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     ArkUI_Int32* tempSize = new ArkUI_Int32[2];
     impl->getNodeModifiers()->getFrameNodeModifier()->getLayoutSize(node->uiNodeHandle, tempSize);
     size->width = tempSize[0];
     size->height = tempSize[1];
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeUtils_GetLayoutPosition(ArkUI_NodeHandle node, ArkUI_IntOffset* localOffset)
+int32_t Keels_ArkUI_NodeUtils_GetLayoutPosition(Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntOffset* localOffset)
 {
     if (node == nullptr) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     auto value = impl->getNodeModifiers()->getFrameNodeModifier()->getLayoutPositionWithoutMargin(node->uiNodeHandle);
     localOffset->x = static_cast<int32_t>(value[0]);
     localOffset->y = static_cast<int32_t>(value[1]);
 
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeUtils_GetLayoutPositionInWindow(ArkUI_NodeHandle node, ArkUI_IntOffset* globalOffset)
+int32_t Keels_ArkUI_NodeUtils_GetLayoutPositionInWindow(Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntOffset* globalOffset)
 {
     if (node == nullptr) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     ArkUI_Float32 tempOffset[2];
     impl->getNodeModifiers()->getFrameNodeModifier()->getPositionToWindow(node->uiNodeHandle, &tempOffset, false);
     globalOffset->x = tempOffset[0];
     globalOffset->y = tempOffset[1];
 
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeUtils_GetLayoutPositionInScreen(ArkUI_NodeHandle node, ArkUI_IntOffset* screenOffset)
+int32_t Keels_ArkUI_NodeUtils_GetLayoutPositionInScreen(Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntOffset* screenOffset)
 {
     if (node == nullptr) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     ArkUI_Float32 tempOffset[2];
     impl->getNodeModifiers()->getFrameNodeModifier()->getPositionToScreen(node->uiNodeHandle, &tempOffset, false);
     screenOffset->x = tempOffset[0];
     screenOffset->y = tempOffset[1];
 
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeUtils_GetPositionWithTranslateInWindow(ArkUI_NodeHandle node, ArkUI_IntOffset* translateOffset)
+int32_t Keels_ArkUI_NodeUtils_GetPositionWithTranslateInWindow(Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntOffset* translateOffset)
 {
     if (node == nullptr) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     ArkUI_Float32 tempOffset[2];
     impl->getNodeModifiers()->getFrameNodeModifier()->getPositionToWindowWithTransform(
         node->uiNodeHandle, &tempOffset, false);
     translateOffset->x = tempOffset[0];
     translateOffset->y = tempOffset[1];
 
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeUtils_GetPositionWithTranslateInScreen(ArkUI_NodeHandle node, ArkUI_IntOffset* translateOffset)
+int32_t Keels_ArkUI_NodeUtils_GetPositionWithTranslateInScreen(Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntOffset* translateOffset)
 {
     if (node == nullptr) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     ArkUI_Float32 tempOffset[2];
     impl->getNodeModifiers()->getFrameNodeModifier()->getPositionToScreenWithTransform(
         node->uiNodeHandle, &tempOffset, false);
     translateOffset->x = tempOffset[0];
     translateOffset->y = tempOffset[1];
 
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_RegisterSystemColorModeChangeEvent(
-    ArkUI_NodeHandle node, void* userData, void (*onColorModeChange)(ArkUI_SystemColorMode colorMode, void* userData))
+int32_t Keels_ArkUI_RegisterSystemColorModeChangeEvent(
+    Keels_ArkUI_NodeHandle node, void* userData, void (*onColorModeChange)(Keels_ArkUI_SystemColorMode colorMode, void* userData))
 {
     if (node == nullptr) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     impl->getNodeModifiers()->getFrameNodeModifier()->setSystemColorModeChangeEvent(
         node->uiNodeHandle, userData, reinterpret_cast<void*>(onColorModeChange));
 
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
-void OH_ArkUI_UnregisterSystemColorModeChangeEvent(ArkUI_NodeHandle node)
+void Keels_ArkUI_UnregisterSystemColorModeChangeEvent(Keels_ArkUI_NodeHandle node)
 {
     if (node == nullptr) {
         return;
     }
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     impl->getNodeModifiers()->getFrameNodeModifier()->resetSystemColorModeChangeEvent(node->uiNodeHandle);
 }
 
-int32_t OH_ArkUI_RegisterSystemFontStyleChangeEvent(
-    ArkUI_NodeHandle node, void* userData, void (*onFontStyleChange)(ArkUI_SystemFontStyleEvent* event, void* userData))
+int32_t Keels_ArkUI_RegisterSystemFontStyleChangeEvent(
+    Keels_ArkUI_NodeHandle node, void* userData, void (*onFontStyleChange)(Keels_ArkUI_SystemFontStyleEvent* event, void* userData))
 {
     if (node == nullptr) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     impl->getNodeModifiers()->getFrameNodeModifier()->setSystemFontStyleChangeEvent(
         node->uiNodeHandle, userData, reinterpret_cast<void*>(onFontStyleChange));
 
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
-void OH_ArkUI_UnregisterSystemFontStyleChangeEvent(ArkUI_NodeHandle node)
+void Keels_ArkUI_UnregisterSystemFontStyleChangeEvent(Keels_ArkUI_NodeHandle node)
 {
     if (node == nullptr) {
         return;
     }
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     impl->getNodeModifiers()->getFrameNodeModifier()->resetSystemFontStyleChangeEvent(node->uiNodeHandle);
 }
 
-float OH_ArkUI_SystemFontStyleEvent_GetFontSizeScale(const ArkUI_SystemFontStyleEvent* event)
+float Keels_ArkUI_SystemFontStyleEvent_GetFontSizeScale(const Keels_ArkUI_SystemFontStyleEvent* event)
 {
     return event->fontSize;
 }
 
-float OH_ArkUI_SystemFontStyleEvent_GetFontWeightScale(const ArkUI_SystemFontStyleEvent* event)
+float Keels_ArkUI_SystemFontStyleEvent_GetFontWeightScale(const Keels_ArkUI_SystemFontStyleEvent* event)
 {
     return event->fontWeight;
 }

@@ -25,7 +25,7 @@
 #include "convert.h"
 #include "text_line_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace skt = skia::textlayout;
 
@@ -268,7 +268,7 @@ double Typography::GetLineWidth(int lineNumber)
 }
 
 void Typography::SetAnimation(
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc)
+    std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc)
 {
     std::unique_lock<std::shared_mutex> writeLock(mutex_);
     if (animationFunc != nullptr && paragraph_ != nullptr) {
@@ -400,7 +400,7 @@ bool Typography::GetLineMetricsAt(int lineNumber, LineMetrics* lineMetrics)
     return true;
 }
 
-Drawing::FontMetrics Typography::GetFontMetrics(const OHOS::Rosen::TextStyle& textStyle)
+Drawing::FontMetrics Typography::GetFontMetrics(const Keels::Rosen::TextStyle& textStyle)
 {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
     auto spTextStyle = Convert(textStyle);
@@ -433,7 +433,7 @@ std::vector<std::unique_ptr<TextLineBase>> Typography::GetTextLines() const
     return lines;
 }
 
-std::unique_ptr<OHOS::Rosen::Typography> Typography::CloneSelf()
+std::unique_ptr<Keels::Rosen::Typography> Typography::CloneSelf()
 {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
     if (!paragraph_) {
@@ -452,4 +452,4 @@ void Typography::UpdateColor(size_t from, size_t to, const Drawing::Color& color
 }
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

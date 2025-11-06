@@ -26,6 +26,7 @@
 #include "core/components_ng/render/adapter/rosen/drawing_image.h"
 #include "core/components_ng/render/canvas_image.h"
 #include "core/components_ng/render/drawing.h"
+#include "core/pipeline_ng/pipeline_context.h"
 #ifdef USE_ROSEN_DRAWING
 #include "render_service_base/include/pipeline/rs_recording_canvas.h"
 #endif
@@ -35,7 +36,7 @@
 #include "render_service_client/core/ui/rs_ui_director.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // The [GRAY_COLOR_MATRIX] is of dimension [4 x 5], which transforms a RGB source color (R, G, B, A) to the
 // destination color (R', G', B', A').
@@ -336,7 +337,7 @@ void PixelMapImage::DrawRect(RSCanvas& canvas, const RSRect& dstRect)
     CHECK_NULL_VOID(rsCanvas);
     auto skCanvas = rsCanvas->ExportSkCanvas();
     CHECK_NULL_VOID(skCanvas);
-    auto recordingCanvas = static_cast<OHOS::Rosen::RSRecordingCanvas*>(skCanvas);
+    auto recordingCanvas = static_cast<Keels::Rosen::RSRecordingCanvas*>(skCanvas);
     CHECK_NULL_VOID(recordingCanvas);
     SkPaint paint;
     SkSamplingOptions option;
@@ -371,7 +372,7 @@ void PixelMapImage::DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRe
     auto skCanvas = rsCanvas->ExportSkCanvas();
     CHECK_NULL_VOID(skCanvas);
 
-    auto recordingCanvas = static_cast<OHOS::Rosen::RSRecordingCanvas*>(skCanvas);
+    auto recordingCanvas = static_cast<Keels::Rosen::RSRecordingCanvas*>(skCanvas);
     CHECK_NULL_VOID(recordingCanvas);
     SkPaint paint;
     SkSamplingOptions option;
@@ -415,4 +416,4 @@ RefPtr<CanvasImage> PixelMapImage::QueryFromCache(const std::string& key)
     CHECK_NULL_RETURN(data, nullptr);
     return MakeRefPtr<PixelMapImage>(data->GetPixmap());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

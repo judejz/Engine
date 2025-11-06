@@ -19,7 +19,7 @@
 #include "bundle_user_info.h"
 #include "json_util.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 struct InnerBundleUserInfo {
     BundleUserInfo bundleUserInfo;
@@ -50,5 +50,5 @@ struct InnerBundleUserInfo {
 void from_json(const nlohmann::json& jsonObject, InnerBundleUserInfo& bundleUserInfo);
 void to_json(nlohmann::json& jsonObject, const InnerBundleUserInfo& bundleUserInfo);
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_SERVICES_BUNDLEMGR_INCLUDE_INNER_BUNDLE_USER_INFO_H

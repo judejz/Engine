@@ -18,7 +18,7 @@
 
 #include "box/heif_box.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 // defined in ISO/IEC 14496-15
 struct HvccConfig {
@@ -76,6 +76,6 @@ private:
     std::vector<HvccNalArray> nalArrays_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_ITEM_PROPERTY_HVCC_BOX_H

@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/option/option_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string OptionAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -26,4 +26,4 @@ std::string OptionAccessibilityProperty::GetText() const
     CHECK_NULL_RETURN(optionPattern, "");
     return optionPattern->GetText();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

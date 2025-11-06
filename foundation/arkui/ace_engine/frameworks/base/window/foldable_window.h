@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT FoldableWindow : public AceType {
     DECLARE_ACE_TYPE(FoldableWindow, AceType)
 
@@ -40,6 +40,6 @@ public:
 private:
     int32_t foldableWindowId_ = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_SHEETWINDOW_SHEET_WINDOW_H

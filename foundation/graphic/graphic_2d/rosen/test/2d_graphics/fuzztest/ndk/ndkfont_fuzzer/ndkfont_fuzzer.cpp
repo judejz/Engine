@@ -25,7 +25,7 @@
 #include "drawing_font.h"
 #include "drawing_typeface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -47,25 +47,25 @@ void NativeDrawingFontTest001(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     uint32_t edging = GetObject<uint32_t>();
-    OH_Drawing_FontSetEdging(nullptr, static_cast<OH_Drawing_FontEdging>(edging % FONTENDING_SIZE));
-    OH_Drawing_FontSetEdging(font, static_cast<OH_Drawing_FontEdging>(edging % FONTENDING_SIZE));
-    OH_Drawing_FontGetEdging(nullptr);
-    OH_Drawing_FontGetEdging(font);
+    Keels_Drawing_FontSetEdging(nullptr, static_cast<Keels_Drawing_FontEdging>(edging % FONTENDING_SIZE));
+    Keels_Drawing_FontSetEdging(font, static_cast<Keels_Drawing_FontEdging>(edging % FONTENDING_SIZE));
+    Keels_Drawing_FontGetEdging(nullptr);
+    Keels_Drawing_FontGetEdging(font);
 
     uint32_t hinting = GetObject<uint32_t>();
-    OH_Drawing_FontSetHinting(nullptr, static_cast<OH_Drawing_FontHinting>(hinting % FONTHINTING_SIZE));
-    OH_Drawing_FontSetHinting(font, static_cast<OH_Drawing_FontHinting>(hinting % FONTHINTING_SIZE));
-    OH_Drawing_FontGetHinting(nullptr);
-    OH_Drawing_FontGetHinting(font);
+    Keels_Drawing_FontSetHinting(nullptr, static_cast<Keels_Drawing_FontHinting>(hinting % FONTHINTING_SIZE));
+    Keels_Drawing_FontSetHinting(font, static_cast<Keels_Drawing_FontHinting>(hinting % FONTHINTING_SIZE));
+    Keels_Drawing_FontGetHinting(nullptr);
+    Keels_Drawing_FontGetHinting(font);
 
     bool isAntiAlias = GetObject<bool>();
-    OH_Drawing_FontSetForceAutoHinting(nullptr, isAntiAlias);
-    OH_Drawing_FontSetForceAutoHinting(font, isAntiAlias);
-    OH_Drawing_FontIsForceAutoHinting(nullptr);
-    OH_Drawing_FontIsForceAutoHinting(font);
-    OH_Drawing_FontDestroy(font);
+    Keels_Drawing_FontSetForceAutoHinting(nullptr, isAntiAlias);
+    Keels_Drawing_FontSetForceAutoHinting(font, isAntiAlias);
+    Keels_Drawing_FontIsForceAutoHinting(nullptr);
+    Keels_Drawing_FontIsForceAutoHinting(font);
+    Keels_Drawing_FontDestroy(font);
 }
 
 void NativeDrawingFontTest002(const uint8_t* data, size_t size)
@@ -78,35 +78,35 @@ void NativeDrawingFontTest002(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     bool isBaselineSnap = GetObject<bool>();
-    OH_Drawing_FontSetBaselineSnap(nullptr, isBaselineSnap);
-    OH_Drawing_FontSetBaselineSnap(font, isBaselineSnap);
-    OH_Drawing_FontIsBaselineSnap(nullptr);
-    OH_Drawing_FontIsBaselineSnap(font);
+    Keels_Drawing_FontSetBaselineSnap(nullptr, isBaselineSnap);
+    Keels_Drawing_FontSetBaselineSnap(font, isBaselineSnap);
+    Keels_Drawing_FontIsBaselineSnap(nullptr);
+    Keels_Drawing_FontIsBaselineSnap(font);
 
     bool isSubpixel = GetObject<bool>();
-    OH_Drawing_FontSetSubpixel(nullptr, isSubpixel);
-    OH_Drawing_FontSetSubpixel(font, isSubpixel);
-    OH_Drawing_FontIsSubpixel(nullptr);
-    OH_Drawing_FontIsSubpixel(font);
+    Keels_Drawing_FontSetSubpixel(nullptr, isSubpixel);
+    Keels_Drawing_FontSetSubpixel(font, isSubpixel);
+    Keels_Drawing_FontIsSubpixel(nullptr);
+    Keels_Drawing_FontIsSubpixel(font);
 
-    OH_Drawing_Typeface* typeFace = OH_Drawing_TypefaceCreateDefault();
-    OH_Drawing_FontSetTypeface(nullptr, typeFace);
-    OH_Drawing_FontSetTypeface(font, typeFace);
-    OH_Drawing_Typeface* getTypeFace = OH_Drawing_FontGetTypeface(nullptr);
-    OH_Drawing_Typeface* getTypeFace1 = OH_Drawing_FontGetTypeface(font);
+    Keels_Drawing_Typeface* typeFace = Keels_Drawing_TypefaceCreateDefault();
+    Keels_Drawing_FontSetTypeface(nullptr, typeFace);
+    Keels_Drawing_FontSetTypeface(font, typeFace);
+    Keels_Drawing_Typeface* getTypeFace = Keels_Drawing_FontGetTypeface(nullptr);
+    Keels_Drawing_Typeface* getTypeFace1 = Keels_Drawing_FontGetTypeface(font);
 
     float textSize = GetObject<float>();
-    OH_Drawing_FontSetTextSize(nullptr, textSize);
-    OH_Drawing_FontSetTextSize(font, textSize);
-    OH_Drawing_FontGetTextSize(nullptr);
-    OH_Drawing_FontGetTextSize(font);
+    Keels_Drawing_FontSetTextSize(nullptr, textSize);
+    Keels_Drawing_FontSetTextSize(font, textSize);
+    Keels_Drawing_FontGetTextSize(nullptr);
+    Keels_Drawing_FontGetTextSize(font);
 
-    OH_Drawing_FontDestroy(font);
-    OH_Drawing_TypefaceDestroy(typeFace);
-    OH_Drawing_TypefaceDestroy(getTypeFace);
-    OH_Drawing_TypefaceDestroy(getTypeFace1);
+    Keels_Drawing_FontDestroy(font);
+    Keels_Drawing_TypefaceDestroy(typeFace);
+    Keels_Drawing_TypefaceDestroy(getTypeFace);
+    Keels_Drawing_TypefaceDestroy(getTypeFace1);
 }
 
 void NativeDrawingFontTest003(const uint8_t* data, size_t size)
@@ -118,21 +118,21 @@ void NativeDrawingFontTest003(const uint8_t* data, size_t size)
     g_data = data;
     g_size = size;
     g_pos = 0;
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     uint32_t str_size = GetObject<uint32_t>() % MAX_ARRAY_SIZE;
     char* str = new char[str_size];
     for (size_t i = 0; i < str_size; i++) {
         str[i] = GetObject<char>();
     }
     uint32_t encoding = GetObject<uint32_t>();
-    OH_Drawing_FontCountText(
-        nullptr, str, str_size, static_cast<OH_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
-    OH_Drawing_FontCountText(font, str, str_size, static_cast<OH_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
+    Keels_Drawing_FontCountText(
+        nullptr, str, str_size, static_cast<Keels_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
+    Keels_Drawing_FontCountText(font, str, str_size, static_cast<Keels_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
     if (str != nullptr) {
         delete[] str;
         str = nullptr;
     }
-    OH_Drawing_FontDestroy(font);
+    Keels_Drawing_FontDestroy(font);
 }
 void NativeDrawingFontTest004(const uint8_t* data, size_t size)
 {
@@ -144,39 +144,39 @@ void NativeDrawingFontTest004(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
 
     bool isLinearText = GetObject<bool>();
-    OH_Drawing_FontSetLinearText(nullptr, isLinearText);
-    OH_Drawing_FontSetLinearText(font, isLinearText);
-    OH_Drawing_FontIsLinearText(nullptr);
-    OH_Drawing_FontIsLinearText(font);
+    Keels_Drawing_FontSetLinearText(nullptr, isLinearText);
+    Keels_Drawing_FontSetLinearText(font, isLinearText);
+    Keels_Drawing_FontIsLinearText(nullptr);
+    Keels_Drawing_FontIsLinearText(font);
 
     float skewX = GetObject<float>();
-    OH_Drawing_FontSetTextSkewX(nullptr, skewX);
-    OH_Drawing_FontSetTextSkewX(font, skewX);
-    OH_Drawing_FontGetTextSkewX(nullptr);
-    OH_Drawing_FontGetTextSkewX(font);
+    Keels_Drawing_FontSetTextSkewX(nullptr, skewX);
+    Keels_Drawing_FontSetTextSkewX(font, skewX);
+    Keels_Drawing_FontGetTextSkewX(nullptr);
+    Keels_Drawing_FontGetTextSkewX(font);
 
     bool isFakeBoldText = GetObject<bool>();
-    OH_Drawing_FontSetFakeBoldText(nullptr, isFakeBoldText);
-    OH_Drawing_FontSetFakeBoldText(font, isFakeBoldText);
-    OH_Drawing_FontIsFakeBoldText(nullptr);
-    OH_Drawing_FontIsFakeBoldText(font);
+    Keels_Drawing_FontSetFakeBoldText(nullptr, isFakeBoldText);
+    Keels_Drawing_FontSetFakeBoldText(font, isFakeBoldText);
+    Keels_Drawing_FontIsFakeBoldText(nullptr);
+    Keels_Drawing_FontIsFakeBoldText(font);
 
     bool scaleX = GetObject<bool>();
-    OH_Drawing_FontSetScaleX(nullptr, scaleX);
-    OH_Drawing_FontSetScaleX(font, scaleX);
-    OH_Drawing_FontGetScaleX(nullptr);
-    OH_Drawing_FontGetScaleX(font);
+    Keels_Drawing_FontSetScaleX(nullptr, scaleX);
+    Keels_Drawing_FontSetScaleX(font, scaleX);
+    Keels_Drawing_FontGetScaleX(nullptr);
+    Keels_Drawing_FontGetScaleX(font);
 
     bool isEmbeddedBitmaps = GetObject<bool>();
-    OH_Drawing_FontSetEmbeddedBitmaps(nullptr, isEmbeddedBitmaps);
-    OH_Drawing_FontSetEmbeddedBitmaps(font, isEmbeddedBitmaps);
-    OH_Drawing_FontIsEmbeddedBitmaps(nullptr);
-    OH_Drawing_FontIsEmbeddedBitmaps(font);
+    Keels_Drawing_FontSetEmbeddedBitmaps(nullptr, isEmbeddedBitmaps);
+    Keels_Drawing_FontSetEmbeddedBitmaps(font, isEmbeddedBitmaps);
+    Keels_Drawing_FontIsEmbeddedBitmaps(nullptr);
+    Keels_Drawing_FontIsEmbeddedBitmaps(font);
 
-    OH_Drawing_FontDestroy(font);
+    Keels_Drawing_FontDestroy(font);
 }
 void NativeDrawingFontTest005(const uint8_t* data, size_t size)
 {
@@ -187,7 +187,7 @@ void NativeDrawingFontTest005(const uint8_t* data, size_t size)
     g_data = data;
     g_size = size;
     g_pos = 0;
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     uint32_t count = GetObject<uint32_t>() % MAX_ARRAY_SIZE + 1;
     char* str = new char[count];
     for (size_t i = 0; i < count; i++) {
@@ -195,13 +195,13 @@ void NativeDrawingFontTest005(const uint8_t* data, size_t size)
     }
     str[count - 1] = '\0';
     uint32_t encoding = GetObject<uint32_t>();
-    OH_Drawing_FontCountText(nullptr, str, count, static_cast<OH_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
-    OH_Drawing_FontCountText(font, str, count, static_cast<OH_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
+    Keels_Drawing_FontCountText(nullptr, str, count, static_cast<Keels_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
+    Keels_Drawing_FontCountText(font, str, count, static_cast<Keels_Drawing_TextEncoding>(encoding % TEXTENCODING_SIZE));
     if (str != nullptr) {
         delete[] str;
         str = nullptr;
     }
-    OH_Drawing_FontDestroy(font);
+    Keels_Drawing_FontDestroy(font);
 }
 
 void NativeDrawingFontTest006(const uint8_t* data, size_t size)
@@ -213,7 +213,7 @@ void NativeDrawingFontTest006(const uint8_t* data, size_t size)
     g_data = data;
     g_size = size;
     g_pos = 0;
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     uint32_t count = GetObject<uint32_t>() % MAX_ARRAY_SIZE + 1;
     float textWidth;
     char* str = new char[count];
@@ -223,34 +223,34 @@ void NativeDrawingFontTest006(const uint8_t* data, size_t size)
     str[count - 1] = '\0';
 
     uint16_t glyphs[count];
-    OH_Drawing_FontTextToGlyphs(font, str, strlen(str), TEXT_ENCODING_UTF8, glyphs, count);
-    OH_Drawing_FontTextToGlyphs(nullptr, str, strlen(str), TEXT_ENCODING_UTF8, glyphs, count);
-    OH_Drawing_Font_Metrics metrics;
-    OH_Drawing_FontGetMetrics(font, &metrics);
-    OH_Drawing_FontGetMetrics(nullptr, &metrics);
-    OH_Drawing_FontMeasureText(font, str, strlen(str), TEXT_ENCODING_UTF8, nullptr, &textWidth);
-    OH_Drawing_FontMeasureText(nullptr, str, strlen(str), TEXT_ENCODING_UTF8, nullptr, &textWidth);
+    Keels_Drawing_FontTextToGlyphs(font, str, strlen(str), KEELS_TEXT_ENCODING_UTF8, glyphs, count);
+    Keels_Drawing_FontTextToGlyphs(nullptr, str, strlen(str), KEELS_TEXT_ENCODING_UTF8, glyphs, count);
+    Keels_Drawing_Font_Metrics metrics;
+    Keels_Drawing_FontGetMetrics(font, &metrics);
+    Keels_Drawing_FontGetMetrics(nullptr, &metrics);
+    Keels_Drawing_FontMeasureText(font, str, strlen(str), KEELS_TEXT_ENCODING_UTF8, nullptr, &textWidth);
+    Keels_Drawing_FontMeasureText(nullptr, str, strlen(str), KEELS_TEXT_ENCODING_UTF8, nullptr, &textWidth);
 
     if (str != nullptr) {
         delete[] str;
         str = nullptr;
     }
-    OH_Drawing_FontDestroy(font);
+    Keels_Drawing_FontDestroy(font);
 }
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingFontTest001(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingFontTest002(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingFontTest003(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingFontTest004(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingFontTest005(data, size);
-    OHOS::Rosen::Drawing::NativeDrawingFontTest006(data, size);
+    Keels::Rosen::Drawing::NativeDrawingFontTest001(data, size);
+    Keels::Rosen::Drawing::NativeDrawingFontTest002(data, size);
+    Keels::Rosen::Drawing::NativeDrawingFontTest003(data, size);
+    Keels::Rosen::Drawing::NativeDrawingFontTest004(data, size);
+    Keels::Rosen::Drawing::NativeDrawingFontTest005(data, size);
+    Keels::Rosen::Drawing::NativeDrawingFontTest006(data, size);
     return 0;
 }

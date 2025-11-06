@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/select_overlay/select_overlay_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float BOX_EPSILON = 0.5f;
 }
@@ -530,4 +530,4 @@ OffsetF TextSelectOverlay::GetHotPaintOffset()
     CHECK_NULL_RETURN(renderContext, hostPaintOffset_);
     return renderContext->GetPaintRectWithTransform().GetOffset();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

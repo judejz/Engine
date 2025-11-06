@@ -39,7 +39,7 @@
 
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -605,4 +605,4 @@ bool SkiaCanvasAutoCache::onGetProps(SkSurfaceProps* props) const
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

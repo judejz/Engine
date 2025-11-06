@@ -22,7 +22,7 @@
 #include "media_errors.h"
 #include "securec.h"
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include <sys/mman.h>
 #include "ashmem.h"
 #include "surface_buffer.h"
@@ -35,7 +35,7 @@
 #undef LOG_TAG
 #define LOG_TAG "MemoryManager"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static const size_t SIZE_ZERO = 0;
 static const int LINUX_SUCCESS = 0;
@@ -58,7 +58,7 @@ uint32_t HeapMemory::Create()
         IMAGE_LOGE("HeapMemory::Create malloc buffer failed");
         return ERR_IMAGE_MALLOC_ABNORMAL;
     }
-#if defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     memset_s(data.data, data.size, 0, data.size);
 #endif
     return SUCCESS;
@@ -66,7 +66,7 @@ uint32_t HeapMemory::Create()
 
 uint32_t HeapMemory::Release()
 {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGD("HeapMemory::Release IN");
     if (data.data == nullptr) {
         IMAGE_LOGI("HeapMemory::Release nullptr data");
@@ -80,7 +80,7 @@ uint32_t HeapMemory::Release()
 
 static inline void ReleaseSharedMemory(int* fdPtr, uint8_t* ptr = nullptr, size_t size = SIZE_ZERO)
 {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (ptr != nullptr && ptr != MAP_FAILED) {
         ::munmap(ptr, size);
     }
@@ -145,7 +145,7 @@ uint32_t SharedMemory::Release()
 #endif
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 GraphicPixelFormat GetRequestBufferFormatWithPixelFormat(const PixelFormat format)
 {
     switch (format) {
@@ -169,7 +169,7 @@ GraphicPixelFormat GetRequestBufferFormatWithPixelFormat(const PixelFormat forma
 
 uint32_t DmaMemory::Create()
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem alloc");
     return ERR_IMAGE_DATA_UNSUPPORT;
 #else
@@ -190,7 +190,7 @@ uint32_t DmaMemory::Create()
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return ERR_DMA_DATA_ABNORMAL;
     }
@@ -203,7 +203,7 @@ uint32_t DmaMemory::Create()
 
 uint32_t DmaMemory::Release()
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem release");
     return ERR_IMAGE_DATA_UNSUPPORT;
 #else
@@ -211,7 +211,7 @@ uint32_t DmaMemory::Release()
     data.size = SIZE_ZERO;
     if (extend.data != nullptr) {
         int32_t err = ImageUtils::SurfaceBuffer_Unreference(static_cast<SurfaceBuffer*>(extend.data));
-        if (err != OHOS::GSERROR_OK) {
+        if (err != Keels::GSERROR_OK) {
             IMAGE_LOGE("NativeBufferReference failed");
             return ERR_DMA_DATA_ABNORMAL;
         }
@@ -282,4 +282,4 @@ std::unique_ptr<AbsMemory> MemoryManager::TransMemoryType(
     return res;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

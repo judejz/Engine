@@ -18,7 +18,7 @@
 
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 #if (defined(__aarch64__) || defined(__x86_64__))
 #define PUBI64 "%{public}ld"
 #define PUBU64 "%{public}lu"
@@ -35,5 +35,5 @@ namespace OHOS {
 #define HGM_LOGI(fmt, ...) HGM_CPRINTF(LOG_INFO, fmt, ##__VA_ARGS__)
 #define HGM_LOGW(fmt, ...) HGM_CPRINTF(LOG_WARN, fmt, ##__VA_ARGS__)
 #define HGM_LOGE(fmt, ...) HGM_CPRINTF(LOG_ERROR, fmt, ##__VA_ARGS__)
-} // namespace OHOS
+} // namespace Keels
 #endif // HGM_CONFIG_LOG_H

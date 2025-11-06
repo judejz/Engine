@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr int32_t nodeIdOffset = 32;
@@ -626,4 +626,4 @@ HWTEST_F(HgmMultiAppStrategyTest, CheckPackageInConfigList, Function | SmallTest
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

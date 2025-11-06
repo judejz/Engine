@@ -15,7 +15,7 @@
 
 #include "core/common/lru/count_limit_lru.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 template<typename T>
 void CountLimitLRU::CacheWithCountLimitLRU(const std::string& key, const T& cacheObj,
     std::list<CacheNode<T>>& cacheList,
@@ -60,4 +60,4 @@ void CountLimitLRU::RemoveCacheObjFromCountLimitLRU(const std::string& key, std:
         cache.erase(key);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

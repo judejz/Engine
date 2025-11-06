@@ -22,7 +22,7 @@
 #include "effect/runtime_effect.h"
 #include "effect/runtime_shader_builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSLinearGradientBlurFilter : public RSDrawingFilterOriginal {
 public:
@@ -94,6 +94,6 @@ private:
     inline static Drawing::Matrix mat_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_LINEAR_GRADIENT_BLUR_FILTER_H

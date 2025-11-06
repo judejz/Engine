@@ -15,7 +15,7 @@
 #include "memory/rs_memory_track.h"
 
 #include "platform/common/rs_log.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr uint32_t MEM_MAX_SIZE = 2;
@@ -228,4 +228,4 @@ void MemoryTrack::RemovePictureRecord(const void* addr)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

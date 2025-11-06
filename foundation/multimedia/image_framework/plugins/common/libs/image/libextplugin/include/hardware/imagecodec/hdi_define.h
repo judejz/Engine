@@ -21,8 +21,8 @@
 #include "v3_0/icodec_component.h"
 #include "v3_0/icodec_component_manager.h"
 
-namespace OHOS::ImagePlugin {
-namespace HdiCodecNamespace = OHOS::HDI::Codec::V3_0;
-} // namespace OHOS::ImagePlugin
+namespace Keels::ImagePlugin {
+namespace HdiCodecNamespace = Keels::HDI::Codec::V3_0;
+} // namespace Keels::ImagePlugin
 
 #endif // IMAGE_HDI_DEFINE_H

@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string INIT_STRING_1 = "初始属性字符串";
 const std::string INIT_STRING_2 = "Hellow World";
@@ -33,7 +33,7 @@ const BorderRadiusProperty TEST_BORDER_RADIUS = { 4.0_vp, 4.0_vp, 4.0_vp, 4.0_vp
 const LeadingMarginSize TEST_LEADING_MARGIN_SIZE = { Dimension(5.0), Dimension(10.0) };
 const LeadingMargin TEST_LEADING_MARGIN = { .size = TEST_LEADING_MARGIN_SIZE };
 const Font TEST_FONT = { FONT_WEIGHT_BOLD, FONT_SIZE_VALUE, ITALIC_FONT_STYLE_VALUE, FONT_FAMILY_VALUE,
-    OHOS::Ace::Color::RED, FONT_FAMILY_VALUE };
+    Keels::Ace::Color::RED, FONT_FAMILY_VALUE };
 const SpanParagraphStyle TEST_PARAGRAPH_STYLE = { TextAlign::END, TEST_MAX_LINE, WordBreak::BREAK_ALL,
     TextOverflow::ELLIPSIS, TEST_LEADING_MARGIN, TEST_TEXT_INDENT };
 StyledStringChangeValue onStyledStringWillChangeValue;
@@ -229,7 +229,7 @@ HWTEST_F(RichEditorStyledStringTestNg, StyledStringController001, TestSize.Level
     EXPECT_EQ(fontStyle->GetFontSize(), FONT_SIZE_VALUE);
     EXPECT_EQ(fontStyle->GetItalicFontStyle(), ITALIC_FONT_STYLE_VALUE);
     EXPECT_EQ(fontStyle->GetFontFamily(), FONT_FAMILY_VALUE);
-    EXPECT_EQ(fontStyle->GetTextColor(), OHOS::Ace::Color::RED);
+    EXPECT_EQ(fontStyle->GetTextColor(), Keels::Ace::Color::RED);
     EXPECT_EQ(fontStyle->GetTextDecoration(), TEXT_DECORATION_VALUE);
     EXPECT_EQ(fontStyle->GetTextDecorationColor(), TEXT_DECORATION_COLOR_VALUE);
     EXPECT_EQ(fontStyle->GetTextDecorationStyle(), TextDecorationStyle::WAVY);
@@ -972,4 +972,4 @@ HWTEST_F(RichEditorStyledStringTestNg, GetSelection001, TestSize.Level1)
     auto testRangeInfo = styledStringController->GetSelection();
     ASSERT_EQ(testRangeInfo.start_, 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

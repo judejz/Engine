@@ -30,7 +30,7 @@
 #include "producer_surface_delegator.h"
 
 struct NativeWindow;
-namespace OHOS {
+namespace Keels {
 class ProducerSurface : public Surface {
 public:
     ProducerSurface(sptr<IBufferProducer>& producer);
@@ -184,6 +184,6 @@ private:
     BufferRequestConfig windowConfig_ = { 0 };
     ProducerInitInfo initInfo_ = { 0 };
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_SURFACE_INCLUDE_PRODUCER_SURFACE_H

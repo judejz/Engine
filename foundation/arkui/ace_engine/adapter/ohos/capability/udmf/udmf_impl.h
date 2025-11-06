@@ -23,7 +23,7 @@
 #include "base/memory/ace_type.h"
 #include "core/common/udmf/udmf_client.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class UnifiedDataImpl;
 class UdmfClientImpl : public UdmfClient {
     DECLARE_ACE_TYPE(UdmfClientImpl, UdmfClient);
@@ -74,5 +74,5 @@ public:
 private:
     std::shared_ptr<UDMF::UnifiedData> unifiedData_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_UDMF_IMPL_H

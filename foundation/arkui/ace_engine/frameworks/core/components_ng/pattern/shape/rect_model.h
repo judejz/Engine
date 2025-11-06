@@ -20,9 +20,8 @@
 #include <mutex>
 
 #include "core/components/common/properties/clip_path.h"
-#include "core/components/shape/shape_component.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT RectModel {
 public:
     static RectModel* GetInstance();
@@ -42,5 +41,5 @@ private:
     static std::unique_ptr<RectModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RECT_RECT_MODEL_H

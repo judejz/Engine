@@ -17,22 +17,22 @@
 
 #include "effect/mask_filter.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 
-static MaskFilter* CastToMaskFilter(OH_Drawing_MaskFilter* cMaskFilter)
+static MaskFilter* CastToMaskFilter(Keels_Drawing_MaskFilter* cMaskFilter)
 {
     return reinterpret_cast<MaskFilter*>(cMaskFilter);
 }
 
-OH_Drawing_MaskFilter* OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType blurType, float sigma, bool respectCTM)
+Keels_Drawing_MaskFilter* Keels_Drawing_MaskFilterCreateBlur(Keels_Drawing_BlurType blurType, float sigma, bool respectCTM)
 {
-    return (OH_Drawing_MaskFilter*)new MaskFilter(
+    return (Keels_Drawing_MaskFilter*)new MaskFilter(
         MaskFilter::FilterType::BLUR, static_cast<BlurType>(blurType), sigma, respectCTM);
 }
 
-void OH_Drawing_MaskFilterDestroy(OH_Drawing_MaskFilter* cMaskFilter)
+void Keels_Drawing_MaskFilterDestroy(Keels_Drawing_MaskFilter* cMaskFilter)
 {
     if (!cMaskFilter) {
         return;

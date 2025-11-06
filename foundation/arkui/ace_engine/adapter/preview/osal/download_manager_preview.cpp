@@ -36,7 +36,7 @@
         }                                                      \
     } while (0)
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<DownloadManager> DownloadManager::instance_ = nullptr;
 std::mutex DownloadManager::mutex_;
@@ -181,4 +181,4 @@ DownloadManager* DownloadManager::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -24,7 +24,7 @@
 #include "common/rs_macros.h"
 #include "screen_manager/screen_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSScreenProps : public Parcelable {
 public:
@@ -48,5 +48,5 @@ private:
     uint64_t value_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RS_SCREEN_PROPS

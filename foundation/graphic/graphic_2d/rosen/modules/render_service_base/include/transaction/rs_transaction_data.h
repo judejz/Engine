@@ -27,7 +27,7 @@
 
 #include <parcel.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSTransactionData : public Parcelable {
 public:
@@ -173,6 +173,7 @@ public:
     bool IsCallingPidValid(
         pid_t callingPid, const RSRenderNodeMap& nodeMap, pid_t& conflictCommandPid, std::string& commandMapDesc) const;
 
+    void DumpLog() const;
 private:
     void AddCommand(std::unique_ptr<RSCommand>& command, NodeId nodeId, FollowType followType);
     void AddCommand(std::unique_ptr<RSCommand>&& command, NodeId nodeId, FollowType followType);
@@ -202,6 +203,6 @@ private:
 };
 using TransactionDataMap = std::unordered_map<pid_t, std::vector<std::unique_ptr<RSTransactionData>>>;
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_RS_TRANSACTION_DATA_H

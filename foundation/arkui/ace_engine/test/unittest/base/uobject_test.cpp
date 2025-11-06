@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {} // namespace
 
 class UObjectTest : public testing::Test {};
@@ -116,4 +116,4 @@ HWTEST_F(UObjectTest, UObjectTest003, TestSize.Level1)
     int32_t bufferLen = 100;
     uObject.Deserialize(buffer, bufferLen);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

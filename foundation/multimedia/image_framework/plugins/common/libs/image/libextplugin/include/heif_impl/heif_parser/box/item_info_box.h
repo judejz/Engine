@@ -18,7 +18,7 @@
 
 #include "box/heif_box.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifIinfBox : public HeifFullBox {
 public:
@@ -141,6 +141,6 @@ private:
     heif_item_id itemId_ = 0;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_ITEM_INFO_BOX_H

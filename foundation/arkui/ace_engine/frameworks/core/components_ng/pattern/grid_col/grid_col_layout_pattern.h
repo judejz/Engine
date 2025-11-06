@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/linear_layout/linear_layout_algorithm.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class GridColLayoutPattern : public Pattern {
     DECLARE_ACE_TYPE(GridColLayoutPattern, Pattern);
 
@@ -41,6 +41,6 @@ public:
         return MakeRefPtr<LinearLayoutAlgorithm>();
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

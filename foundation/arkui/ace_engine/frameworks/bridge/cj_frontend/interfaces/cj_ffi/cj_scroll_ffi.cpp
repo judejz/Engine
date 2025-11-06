@@ -19,12 +19,12 @@
 #include "cj_lambda.h"
 #include "bridge/common/utils/utils.h"
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
-#include "core/components/scroll/scroll_component.h"
+#include "core/components/scroll/scroll_bar_theme.h"
 #include "core/components_ng/pattern/scroll/scroll_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 namespace {
 constexpr int32_t SNAP_START_INDEX = 0;
@@ -55,7 +55,7 @@ bool CheckSnapPagination(const std::vector<Dimension>& snapPagination)
 }
 } // namespace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 NativeNGScroller::NativeNGScroller() : FFIData()
 {
@@ -235,7 +235,7 @@ Rect NativeNGScroller::GetItemRect(int32_t index)
 //     return controller_->GetItemIndex(deltaX, deltaY);
 // }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 void FfiOHOSAceFrameworkScrollCreate(int64_t scrollerID)
@@ -246,7 +246,7 @@ void FfiOHOSAceFrameworkScrollCreate(int64_t scrollerID)
         barColor.first = false;
         std::pair<bool, Dimension> barWidth;
         barWidth.first = false;
-        auto pipelineContext = PipelineContext::GetCurrentContext();
+        auto pipelineContext = NG::PipelineContext::GetCurrentContext();
         auto theme = pipelineContext->GetTheme<ScrollBarTheme>();
         ScrollModel::GetInstance()->InitScrollBar(theme, barColor, barWidth, EdgeEffect::NONE);
         return;
@@ -270,7 +270,7 @@ void FfiOHOSAceFrameworkScrollCreate(int64_t scrollerID)
     barColor.first = false;
     std::pair<bool, Dimension> barWidth;
     barWidth.first = false;
-    auto pipelineContext = PipelineContext::GetCurrentContext();
+    auto pipelineContext = NG::PipelineContext::GetCurrentContext();
     auto theme = pipelineContext->GetTheme<ScrollBarTheme>();
     ScrollModel::GetInstance()->InitScrollBar(theme, barColor, barWidth, EdgeEffect::NONE);
 }
@@ -375,8 +375,8 @@ void FfiOHOSAceFrameworkScrollScrollsnap(ScrollSnapOptionsParams params)
 
 void FfiOHOSAceFrameworkScrollInitialOffset(float xOffsetValue, int32_t xUnit, float yOffsetValue, int32_t yUnit)
 {
-    CalcDimension xOffset = CalcDimension(xOffsetValue, static_cast<OHOS::Ace::DimensionUnit>(xUnit));
-    CalcDimension yOffset = CalcDimension(yOffsetValue, static_cast<OHOS::Ace::DimensionUnit>(yUnit));
+    CalcDimension xOffset = CalcDimension(xOffsetValue, static_cast<Keels::Ace::DimensionUnit>(xUnit));
+    CalcDimension yOffset = CalcDimension(yOffsetValue, static_cast<Keels::Ace::DimensionUnit>(yUnit));
     ScrollModel::GetInstance()->SetInitialOffset(NG::OffsetT(xOffset, yOffset));
 }
 

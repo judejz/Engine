@@ -22,7 +22,7 @@
 #include "get_object.h"
 #include "text/hm_symbol_config_ohos.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t TYPE_SIZE = 9;
@@ -66,13 +66,13 @@ bool HmSymbolConfigOhosFuzzTest002(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::HmSymbolConfigOhosFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::HmSymbolConfigOhosFuzzTest002(data, size);
+    Keels::Rosen::Drawing::HmSymbolConfigOhosFuzzTest001(data, size);
+    Keels::Rosen::Drawing::HmSymbolConfigOhosFuzzTest002(data, size);
     return 0;
 }

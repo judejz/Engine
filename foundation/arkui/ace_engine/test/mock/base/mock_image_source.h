@@ -18,7 +18,7 @@
 #include "gmock/gmock.h"
 #include "base/image/image_source.h"
 #include "base/image/pixel_map.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockImageSource : public ImageSource {
     DECLARE_ACE_TYPE(MockImageSource, ImageSource)
 
@@ -36,6 +36,6 @@ public:
     static RefPtr<MockImageSource> mockImageSource_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_MOCK_BASE_IMAGE_ACE_IMAGE_SOURCE_H

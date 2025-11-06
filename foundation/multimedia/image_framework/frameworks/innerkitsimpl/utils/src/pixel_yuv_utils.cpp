@@ -22,7 +22,7 @@
 #include "image_system_properties.h"
 #include "media_errors.h"
 #include "securec.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #endif
 
@@ -32,7 +32,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PixelYuvUtils"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 static const uint8_t ODD = 1;
@@ -1031,4 +1031,4 @@ bool PixelYuvUtils::YuvTranslate(const uint8_t* srcPixels, YUVDataInfo& yuvInfo,
 }
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

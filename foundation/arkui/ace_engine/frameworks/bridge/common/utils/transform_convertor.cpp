@@ -20,7 +20,7 @@
 #include "base/utils/string_utils.h"
 #include "frameworks/bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr int32_t PARAM_SINGLE = 1;
@@ -348,4 +348,4 @@ const std::unordered_map<std::string, void (*)(const std::string&, const double&
             } },
     };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

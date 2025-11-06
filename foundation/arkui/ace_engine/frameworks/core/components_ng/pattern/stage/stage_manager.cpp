@@ -50,7 +50,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 void FirePageTransition(const RefPtr<FrameNode>& page, PageTransitionType transitionType)
@@ -628,4 +628,4 @@ bool StageManager::CheckPageFocus()
     CHECK_NULL_RETURN(pageNode, true);
     return pageNode->GetFocusHub() && pageNode->GetFocusHub()->IsCurrentFocus();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

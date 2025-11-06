@@ -17,10 +17,11 @@
 
 #include "base/utils/utils.h"
 #include "base/base64/base64_util.h"
-#include "frameworks/core/components/declaration/svg/svg_image_declaration.h"
 #include "frameworks/base/network/download_manager.h"
+#include "bridge/common/dom/dom_type.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 SvgImage::SvgImage() : SvgNode() {}
 
@@ -188,4 +189,4 @@ bool SvgImage::ParseAndSetSpecializedAttr(const std::string& name, const std::st
     return false;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

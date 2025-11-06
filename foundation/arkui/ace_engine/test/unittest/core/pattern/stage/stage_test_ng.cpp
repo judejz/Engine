@@ -42,7 +42,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string CHECK_STRING = "check";
 const std::string TEST_GROUP_NAME = "testGroup";
@@ -1521,4 +1521,4 @@ HWTEST_F(StageTestNg, PagePatternTest018, TestSize.Level1)
     auto nodeTest = testStageManager->GetPrevPageWithTransition();
     SUCCEED();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

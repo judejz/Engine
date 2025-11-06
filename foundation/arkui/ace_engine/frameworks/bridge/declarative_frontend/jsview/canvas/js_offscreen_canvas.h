@@ -21,7 +21,7 @@
 #include "core/components/common/properties/paint_state.h"
 #include "core/components_ng/pattern/canvas/offscreen_canvas_pattern.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSOffscreenCanvas : public AceType, public JSInteractableView, public JSViewAbstract {
     DECLARE_ACE_TYPE(JSOffscreenCanvas, AceType);
@@ -208,6 +208,6 @@ private:
     bool isDetached_ = false;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORK_JAVASCRIPT_BRIDGE_JS_VIEW_JS_OFFSCREEN_CANVAS_H

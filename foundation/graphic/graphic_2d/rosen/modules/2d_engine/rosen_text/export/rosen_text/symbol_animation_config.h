@@ -20,7 +20,7 @@
 #include "text/hm_symbol.h"
 #include "common/rs_vector4.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 
@@ -48,6 +48,6 @@ struct SymbolAnimationConfig {
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

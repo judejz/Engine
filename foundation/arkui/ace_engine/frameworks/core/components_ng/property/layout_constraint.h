@@ -24,7 +24,7 @@
 #include "core/components_ng/property/calc_length.h"
 #include "core/components_ng/property/measure_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 template<typename T>
 struct LayoutConstraintT {
     ScaleProperty scaleProperty = ScaleProperty::CreateScaleProperty();
@@ -212,7 +212,7 @@ struct LayoutConstraintT {
 };
 
 using LayoutConstraintF = LayoutConstraintT<float>;
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #include "layout_constraint.inl"
 

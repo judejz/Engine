@@ -20,7 +20,7 @@
 
 #include "impl_interface/mask_filter_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaMaskFilter : public MaskFilterImpl {
@@ -48,5 +48,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

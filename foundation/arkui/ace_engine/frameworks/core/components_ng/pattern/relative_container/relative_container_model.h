@@ -22,7 +22,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/view_abstract_model.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT RelativeContainerModel {
 public:
@@ -38,6 +38,6 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RELATIVE_CONTAINER_RELATIVE_CONTAINER_MODEL_H

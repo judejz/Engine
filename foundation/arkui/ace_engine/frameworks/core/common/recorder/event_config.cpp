@@ -18,7 +18,7 @@
 #include "base/json/json_util.h"
 #include "core/common/recorder/event_recorder.h"
 
-namespace OHOS::Ace::Recorder {
+namespace Keels::Ace::Recorder {
 EventConfig::EventConfig()
 {
     switches_ = std::make_shared<Switch>();
@@ -129,4 +129,4 @@ const std::shared_ptr<Config>& EventConfig::GetConfig() const
 {
     return config_;
 }
-} // namespace OHOS::Ace::Recorder
+} // namespace Keels::Ace::Recorder

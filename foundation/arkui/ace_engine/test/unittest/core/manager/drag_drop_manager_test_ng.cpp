@@ -18,7 +18,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void DragDropManagerTestNg::SetUpTestCase()
 {
     MockPipelineContext::SetUp();
@@ -574,7 +574,7 @@ HWTEST_F(DragDropManagerTestNg, DragDropManagerTest009, TestSize.Level1)
     dragDropManager->OnItemDragMove(GLOBAL_X, GLOBAL_Y, DRAGGED_INDEX, DRAG_TYPE_LIST);
     EXPECT_EQ(itemInfoMove, "");
     // to force call the FireOnItemDragEvent with DragType::LIST and DragEventType::MOVE
-    OHOS::Ace::ItemDragInfo itemDragInfo;
+    Keels::Ace::ItemDragInfo itemDragInfo;
     dragDropManager->FireOnItemDragEvent(frameNode, DragType::LIST, itemDragInfo, DragEventType::MOVE, DRAGGED_INDEX);
     EXPECT_EQ(itemInfoMove, ITEM_INFO_MOVE);
 
@@ -820,7 +820,7 @@ HWTEST_F(DragDropManagerTestNg, DragDropManagerTest013, TestSize.Level1)
     auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
     auto eventHub = frameNode->GetEventHub<EventHub>();
     std::string onDropInfo;
-    auto onDrop = [&onDropInfo](const RefPtr<OHOS::Ace::DragEvent>& /* dragEvent */, const std::string& /* info */) {
+    auto onDrop = [&onDropInfo](const RefPtr<Keels::Ace::DragEvent>& /* dragEvent */, const std::string& /* info */) {
         onDropInfo = EXTRA_INFO;
     };
     eventHub->SetOnDrop(std::move(onDrop));
@@ -968,10 +968,10 @@ HWTEST_F(DragDropManagerTestNg, DragDropManagerTest017, TestSize.Level1)
     ASSERT_NE(dragDropManager, nullptr);
 
     /**
-     * @tc.steps: step2. construct a OHOS::Ace::DragEvent.
+     * @tc.steps: step2. construct a Keels::Ace::DragEvent.
      * @tc.expected: event is not null.
      */
-    auto event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     ASSERT_NE(event, nullptr);
 
     /**
@@ -1348,7 +1348,7 @@ HWTEST_F(DragDropManagerTestNg, DragDropManagerTest030, TestSize.Level1)
      * @tc.steps: step3. call FireOnItemDragEvent with DragEventType::ENTER.
      * * @tc.expected: eventHub is TRUE.
      */
-    OHOS::Ace::ItemDragInfo itemDragInfo;
+    Keels::Ace::ItemDragInfo itemDragInfo;
     dragDropManager->FireOnItemDragEvent(gridFrameNode, DragType::GRID, itemDragInfo, DragEventType::ENTER, 0, 0);
     auto eventHub = gridFrameNode->GetEventHub<GridEventHub>();
     EXPECT_TRUE(eventHub);
@@ -1464,7 +1464,7 @@ HWTEST_F(DragDropManagerTestNg, DragDropManagerTest034, TestSize.Level1)
     auto dragDropManager = AceType::MakeRefPtr<DragDropManager>();
     ASSERT_NE(dragDropManager, nullptr);
 
-    OHOS::Ace::PointerEvent point;
+    Keels::Ace::PointerEvent point;
     RefPtr<FrameNode> dragFrameNode = nullptr;
     dragDropManager->OnDragStart({ GLOBAL_X, GLOBAL_Y }, dragFrameNode);
 
@@ -1498,7 +1498,7 @@ HWTEST_F(DragDropManagerTestNg, DragDropManagerTest035, TestSize.Level1)
     auto frameNode = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
     auto draggedNode = dragDropManager->draggedFrameNode_;
     auto preTargetNode = dragDropManager->preTargetFrameNode_;
-    OHOS::Ace::ItemDragInfo itemDragInfo;
+    Keels::Ace::ItemDragInfo itemDragInfo;
 
     /**
      * @tc.steps: step2. call OnDragStart with DragType::GRID and frameNode.
@@ -1849,4 +1849,4 @@ HWTEST_F(DragDropManagerTestNg, DragDropManagerTest041, TestSize.Level1)
     auto returnPoint = dragDropManager->GetDragDampStartPoint();
     EXPECT_EQ(returnPoint, point2);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

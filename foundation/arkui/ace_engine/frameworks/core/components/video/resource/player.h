@@ -21,9 +21,8 @@
 #include "core/animation/scheduler.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/video/resource/resource.h"
-#include "core/components/video/resource/texture.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr uint32_t FREAUENCY_GET_CURRENT_TIME = 250; // Millisecond
 
@@ -166,6 +165,6 @@ private:
     uint64_t timeStamp_ = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_VIDEO_RESOURCE_PLAYER_H

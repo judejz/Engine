@@ -19,7 +19,7 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/stack/stack_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class StackModelImpl : public StackModel {
 public:
@@ -32,5 +32,5 @@ public:
     void SetHasWidth() override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_STACK_MODEL_IMPL_H

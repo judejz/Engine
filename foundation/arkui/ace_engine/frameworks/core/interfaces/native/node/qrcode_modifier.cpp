@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/qrcode/qrcode_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr uint32_t DEFAULT_BG_COLOR = 0xffffffff;
 constexpr double DEFAULT_OPACITY = 1.0;
 
@@ -92,4 +92,4 @@ const CJUIQRCodeModifier* GetCJUIQRCodeModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

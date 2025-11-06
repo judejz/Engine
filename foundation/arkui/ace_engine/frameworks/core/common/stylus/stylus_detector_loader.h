@@ -21,7 +21,7 @@
 
 #include "interfaces/inner_api/ace/stylus/stylus_detector_interface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using StylusDetectorInstance = std::unique_ptr<StylusDetectorInterface, std::function<void(StylusDetectorInterface*)>>;
 
 class StylusDetectorLoader final : public std::enable_shared_from_this<StylusDetectorLoader> {
@@ -45,5 +45,5 @@ private:
     void (*destroyStylusDetectorInstance_)(StylusDetectorInterface*) = nullptr;
     bool stylusSoLoaded_ = false;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_STYLUS_STYLUS_DETECTOR_DEFAULT_H

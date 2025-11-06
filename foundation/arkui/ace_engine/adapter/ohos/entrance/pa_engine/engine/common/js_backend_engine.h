@@ -31,7 +31,7 @@
 
 #include "core/common/backend.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class JsBackendEngine : public AceType {
     DECLARE_ACE_TYPE(JsBackendEngine, AceType);
 
@@ -45,24 +45,24 @@ public:
 
     virtual void SetAssetManager(const RefPtr<AssetManager>& assetManager) = 0;
 
-    virtual void LoadJs(const std::string& url, const OHOS::AAFwk::Want& want) = 0;
+    virtual void LoadJs(const std::string& url, const Keels::AAFwk::Want& want) = 0;
 
     virtual void DestroyApplication(const std::string& packageName) = 0;
 
     virtual int32_t Insert(
-        const Uri& uri, const OHOS::NativeRdb::ValuesBucket& value, const CallingInfo& callingInfo) = 0;
+        const Uri& uri, const Keels::NativeRdb::ValuesBucket& value, const CallingInfo& callingInfo) = 0;
     virtual std::shared_ptr<AppExecFwk::PacMap> Call(const std::string& method, const std::string& arg,
         const AppExecFwk::PacMap& pacMap, const CallingInfo& callingInfo) = 0;
-    virtual std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> Query(const Uri& uri,
-        const std::vector<std::string>& columns, const OHOS::NativeRdb::DataAbilityPredicates& predicates,
+    virtual std::shared_ptr<Keels::NativeRdb::AbsSharedResultSet> Query(const Uri& uri,
+        const std::vector<std::string>& columns, const Keels::NativeRdb::DataAbilityPredicates& predicates,
         const CallingInfo& callingInfo) = 0;
-    virtual int32_t Update(const Uri& uri, const OHOS::NativeRdb::ValuesBucket& value,
-        const OHOS::NativeRdb::DataAbilityPredicates& predicates, const CallingInfo& callingInfo) = 0;
+    virtual int32_t Update(const Uri& uri, const Keels::NativeRdb::ValuesBucket& value,
+        const Keels::NativeRdb::DataAbilityPredicates& predicates, const CallingInfo& callingInfo) = 0;
     virtual int32_t Delete(
-        const Uri& uri, const OHOS::NativeRdb::DataAbilityPredicates& predicates, const CallingInfo& callingInfo) = 0;
+        const Uri& uri, const Keels::NativeRdb::DataAbilityPredicates& predicates, const CallingInfo& callingInfo) = 0;
 
     virtual int32_t BatchInsert(
-        const Uri& uri, const std::vector<OHOS::NativeRdb::ValuesBucket>& values, const CallingInfo& callingInfo) = 0;
+        const Uri& uri, const std::vector<Keels::NativeRdb::ValuesBucket>& values, const CallingInfo& callingInfo) = 0;
     virtual std::string GetType(const Uri& uri, const CallingInfo& callingInfo) = 0;
     virtual std::vector<std::string> GetFileTypes(
         const Uri& uri, const std::string& mimeTypeFilter, const CallingInfo& callingInfo) = 0;
@@ -70,17 +70,17 @@ public:
     virtual int32_t OpenRawFile(const Uri& uri, const std::string& mode, const CallingInfo& callingInfo) = 0;
     virtual Uri NormalizeUri(const Uri& uri, const CallingInfo& callingInfo) = 0;
     virtual Uri DenormalizeUri(const Uri& uri, const CallingInfo& callingInfo) = 0;
-    virtual sptr<IRemoteObject> OnConnectService(const OHOS::AAFwk::Want& want) = 0;
-    virtual void OnDisconnectService(const OHOS::AAFwk::Want& want) = 0;
-    virtual void OnCreate(const OHOS::AAFwk::Want& want) = 0;
+    virtual sptr<IRemoteObject> OnConnectService(const Keels::AAFwk::Want& want) = 0;
+    virtual void OnDisconnectService(const Keels::AAFwk::Want& want) = 0;
+    virtual void OnCreate(const Keels::AAFwk::Want& want) = 0;
     virtual void OnDelete(const int64_t formId) = 0;
     virtual void OnTriggerEvent(const int64_t formId, const std::string& message) = 0;
     virtual void OnUpdate(const int64_t formId) = 0;
     virtual void OnCastTemptoNormal(const int64_t formId) = 0;
     virtual void OnVisibilityChanged(const std::map<int64_t, int32_t>& formEventsMap) = 0;
-    virtual int32_t OnAcquireFormState(const OHOS::AAFwk::Want& want) = 0;
-    virtual void OnCommand(const OHOS::AAFwk::Want& want, int startId) = 0;
-    virtual bool OnShare(int64_t formId, OHOS::AAFwk::WantParams& wantParams) = 0;
+    virtual int32_t OnAcquireFormState(const Keels::AAFwk::Want& want) = 0;
+    virtual void OnCommand(const Keels::AAFwk::Want& want, int startId) = 0;
+    virtual bool OnShare(int64_t formId, Keels::AAFwk::WantParams& wantParams) = 0;
     virtual void PostTask(const std::function<void()>& task, const std::string& name, int64_t delayTime = 0) = 0;
     virtual void PostSyncTask(const std::function<void()>& task, const std::string& name) = 0;
     virtual void RemoveTask(const std::string& name) = 0;
@@ -157,6 +157,6 @@ private:
     std::shared_ptr<Platform::WorkerPath> workerPath_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_PA_ENGINE_ENGINE_COMMON_JS_BACKEND_ENGINE_H

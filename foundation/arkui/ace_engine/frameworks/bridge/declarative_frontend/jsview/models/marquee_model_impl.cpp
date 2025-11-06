@@ -23,7 +23,7 @@
 #include "core/components/common/properties/text_style.h"
 #include "core/components/text/text_theme.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr Dimension DEFAULT_STEP = 6.0_vp;
 }
@@ -155,4 +155,4 @@ RefPtr<MarqueeComponent> MarqueeModelImpl::GetComponent()
     auto component = AceType::DynamicCast<MarqueeComponent>(stack->GetMainComponent());
     return component;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

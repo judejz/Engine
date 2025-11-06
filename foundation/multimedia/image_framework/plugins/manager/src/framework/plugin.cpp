@@ -32,7 +32,7 @@ HMODULE hDll = NULL;
 #undef LOG_TAG
 #define LOG_TAG "Plugin"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 using nlohmann::json;
 using std::istream;
@@ -209,7 +209,7 @@ uint32_t Plugin::ResolveLibrary()
     }
 
     return SUCCESS;
-#elif defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#elif defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     startFunc_ = PluginExternalStart;
     stopFunc_ = PluginExternalStop;
     createFunc_ = PluginExternalCreate;
@@ -251,7 +251,7 @@ void Plugin::FreeLibrary()
     startFunc_ = NULL;
     stopFunc_ = NULL;
     createFunc_ = NULL;
-#elif defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#elif defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     startFunc_ = nullptr;
     stopFunc_ = nullptr;
     createFunc_ = nullptr;
@@ -450,4 +450,4 @@ uint32_t Plugin::GetUint16ValueFromDecimal(const string& source, uint16_t& resul
     return SUCCESS;
 }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

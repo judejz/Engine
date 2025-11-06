@@ -20,7 +20,7 @@
 
 #include "impl_interface/bitmap_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API SkiaBitmap : public BitmapImpl {
@@ -76,5 +76,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

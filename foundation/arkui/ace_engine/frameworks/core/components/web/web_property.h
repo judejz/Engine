@@ -22,14 +22,12 @@
 #include "base/geometry/size.h"
 #include "base/utils/utils.h"
 #include "core/components/declaration/web/web_client.h"
-#include "core/components/web/resource/web_javascript_value.h"
 #include "core/components/web/web_event.h"
 #include "core/components_ng/pattern/text/text_menu_extension.h"
-#include "core/components_v2/common/common_def.h"
 #include "core/event/key_event.h"
 #include "core/event/mouse_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class WebDelegate;
 using ScriptItems = std::map<std::string, std::vector<std::string>>;
@@ -655,21 +653,6 @@ public:
         removeJavascriptInterfaceImpl_ = std::move(removeJavascriptInterfaceImpl);
     }
 
-    using JavaScriptCallBackImpl = std::function<std::shared_ptr<WebJSValue>(const std::string& objectName,
-        const std::string& objectMethod, const std::vector<std::shared_ptr<WebJSValue>>& args)>;
-    using WebViewJavaScriptResultCallBackImpl = std::function<void(JavaScriptCallBackImpl&& javaScriptCallBackImpl)>;
-    void SetWebViewJavaScriptResultCallBackImpl(
-        WebViewJavaScriptResultCallBackImpl&& webViewJavaScriptResultCallBackImpl)
-    {
-        webViewJavaScriptResultCallBackImpl_ = webViewJavaScriptResultCallBackImpl;
-    }
-    void SetJavaScriptCallBackImpl(JavaScriptCallBackImpl&& javaScriptCallBackImpl)
-    {
-        if (webViewJavaScriptResultCallBackImpl_) {
-            webViewJavaScriptResultCallBackImpl_(std::move(javaScriptCallBackImpl));
-        }
-    }
-
     using RequestFocusImpl = std::function<void()>;
     void RequestFocus()
     {
@@ -778,7 +761,6 @@ private:
     DeleteEntirelyCookieImpl deleteEntirelyCookieImpl_;
     AddJavascriptInterfaceImpl addJavascriptInterfaceImpl_;
     RemoveJavascriptInterfaceImpl removeJavascriptInterfaceImpl_;
-    WebViewJavaScriptResultCallBackImpl webViewJavaScriptResultCallBackImpl_;
     RequestFocusImpl requestFocusImpl_;
     SearchAllAsyncImpl searchAllAsyncImpl_;
     ClearMatchesImpl clearMatchesImpl_;
@@ -786,6 +768,6 @@ private:
     GetUrlImpl getUrlImpl_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_WEB_WEB_PROPERTY_H

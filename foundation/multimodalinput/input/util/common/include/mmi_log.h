@@ -25,7 +25,7 @@
 #include "hilog/log.h"
 
 #include "util.h"
-#include "klog.h"
+// #include "klog.h"
 
 #ifdef MMI_LOG_DOMAIN
 #undef MMI_LOG_DOMAIN
@@ -102,7 +102,7 @@
         MMI_HILOGF(fmt, ##__VA_ARGS__); \
     } while (0)
 
-namespace OHOS {
+namespace Keels {
 namespace MMI {
 inline constexpr int32_t EVENT_TYPE_POINTER { 0X00020000 };
 inline constexpr int32_t TIMEOUT { 100000 };
@@ -136,20 +136,20 @@ private:
     const char* logfn_ { nullptr };
 };
 } // namespace MMI
-} // namespace OHOS
+} // namespace Keels
 
 #define CALL_DEBUG_ENTER                                        \
-    ::OHOS::MMI::InnerFunctionTracer __innerFuncTracer_Debug___ \
+    ::Keels::MMI::InnerFunctionTracer __innerFuncTracer_Debug___ \
     {                                                           \
         LOG_DEBUG, MMI_LOG_TAG, __FUNCTION__                    \
     }
 #define CALL_INFO_TRACE                                         \
-    ::OHOS::MMI::InnerFunctionTracer ___innerFuncTracer_Info___ \
+    ::Keels::MMI::InnerFunctionTracer ___innerFuncTracer_Info___ \
     {                                                           \
         LOG_INFO, MMI_LOG_TAG, __FUNCTION__                     \
     }
 #define CALL_TEST_DEBUG                                                                 \
-    ::OHOS::MMI::InnerFunctionTracer ___innerFuncTracer_Info___                         \
+    ::Keels::MMI::InnerFunctionTracer ___innerFuncTracer_Info___                         \
     {                                                                                   \
         LOG_DEBUG, MMI_LOG_TAG, test_info_ == nullptr ? "TestBody" : test_info_->name() \
     }

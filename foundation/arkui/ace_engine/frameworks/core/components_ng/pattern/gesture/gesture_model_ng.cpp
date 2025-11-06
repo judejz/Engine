@@ -25,7 +25,7 @@
 #include "core/components_ng/gestures/tap_gesture.h"
 #include "core/gestures/gesture_processor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 bool IsTapClick(const RefPtr<NG::Gesture>& gesture)
 {
@@ -221,4 +221,4 @@ void GestureModelNG::SetOnActionFunc(const GestureEventFunc& gestureEventFunc, c
             break;
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

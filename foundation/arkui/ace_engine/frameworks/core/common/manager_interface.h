@@ -18,10 +18,8 @@
 
 #include "base/geometry/offset.h"
 #include "base/memory/ace_type.h"
-#include "core/components/scroll/scroll_element.h"
-#include "core/components/stack/stack_element.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ManagerInterface : public AceType {
     DECLARE_ACE_TYPE(ManagerInterface, AceType);
@@ -33,9 +31,6 @@ public:
         static Offset empty;
         return empty;
     }
-    virtual void MovePage(int32_t pageId, const Offset& rootRect, double offsetHeight) {}
-    virtual void SetScrollElement(int32_t pageId, const WeakPtr<ScrollElement>& scrollElement) {}
-    virtual void RemovePageId(int32_t pageId) {}
     virtual bool GetImeShow() const
     {
         return false;
@@ -48,6 +43,6 @@ public:
     virtual void SetNeedToRequestKeyboard(bool val) {}
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_MANAGER_INTERFACE_H

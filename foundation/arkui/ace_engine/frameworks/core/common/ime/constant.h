@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_CONSTANT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_CONSTANT_H
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Invalid client id.
 constexpr int32_t IME_CLIENT_ID_NONE = 0;
@@ -32,6 +32,6 @@ enum class TextAffinity {
     DOWNSTREAM,
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_CONSTANT_H

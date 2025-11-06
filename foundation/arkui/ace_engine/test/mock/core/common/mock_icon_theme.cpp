@@ -15,7 +15,7 @@
 
 #include "core/components/theme/icon_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const std::string DEFAULT_PATH = "resource:///ohos_test_image.svg";
 } // namespace
@@ -35,4 +35,4 @@ std::string IconTheme::GetIconPath(const InternalResource::ResourceId& resourceI
     }
     return DEFAULT_PATH;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

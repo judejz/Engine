@@ -18,7 +18,7 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSSurfaceFrameOhosRaster::RSSurfaceFrameOhosRaster(int32_t width, int32_t height)
@@ -101,4 +101,4 @@ void RSSurfaceFrameOhosRaster::SetReleaseFence(const int32_t& fence)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

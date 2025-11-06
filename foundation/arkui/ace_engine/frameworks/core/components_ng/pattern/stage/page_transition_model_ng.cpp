@@ -20,7 +20,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<PageTransitionModel> PageTransitionModel::instance_ = nullptr;
 std::mutex PageTransitionModel::mutex_;
 
@@ -42,9 +42,9 @@ PageTransitionModel* PageTransitionModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 RefPtr<PagePattern> GetCurrentPage()
 {
@@ -120,4 +120,4 @@ void PageTransitionModelNG::Create()
 }
 
 void PageTransitionModelNG::Pop() {}
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

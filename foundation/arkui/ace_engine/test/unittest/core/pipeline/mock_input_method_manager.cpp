@@ -15,7 +15,7 @@
 
 #include "core/common/ime/input_method_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<InputMethodManager> InputMethodManager::instance_ = nullptr;
 std::mutex InputMethodManager::mtx_;
 
@@ -52,4 +52,4 @@ void InputMethodManager::CloseKeyboard(const RefPtr<NG::FrameNode>& focusNode) {
 void InputMethodManager::HideKeyboardAcrossProcesses() {}
 
 void InputMethodManager::ProcessModalPageScene() {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

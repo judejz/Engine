@@ -30,6 +30,8 @@ const jint RET_FAIL = -1;
 
 } // namespace
 
+extern void PreloadLibrary();
+
 // This is called by the VM when the shared library is first loaded.
 jint JNI_OnLoad(JavaVM* vm, void*)
 {
@@ -38,18 +40,19 @@ jint JNI_OnLoad(JavaVM* vm, void*)
         return RET_FAIL;
     }
 
-    OHOS::Ace::AceScopedTrace aceScopedTrace("JNI_OnLoad");
+    Keels::Ace::AceScopedTrace aceScopedTrace("JNI_OnLoad");
     std::shared_ptr<JavaVM> javaVm(vm, DummyRelease<JavaVM>);
-    if (!OHOS::Ace::Platform::JniEnvironment::GetInstance().Initialize(javaVm)) {
+    if (!Keels::Ace::Platform::JniEnvironment::GetInstance().Initialize(javaVm)) {
         LOGE("JNI Onload: failed to initialize JniEnvironment");
         return RET_FAIL;
     }
 
-    if (!OHOS::Ace::Platform::JniAppModeConfig::Register()) {
+    if (!Keels::Ace::Platform::JniAppModeConfig::Register()) {
         LOGE("JNI Onload: failed to register JniAppModeConfig");
         return RET_FAIL;
     }
 
+    PreloadLibrary();
     LOGI("JNI Onload: sharedlibrary has been loaded successsfully!");
-    return OHOS::Ace::Platform::JniEnvironment::GetInstance().Version();
+    return Keels::Ace::Platform::JniEnvironment::GetInstance().Version();
 }

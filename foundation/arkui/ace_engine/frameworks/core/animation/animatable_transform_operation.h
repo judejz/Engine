@@ -22,7 +22,7 @@
 #include "base/geometry/transform_util.h"
 #include "core/animation/animatable_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT AnimatableTransformOperation final : public AnimatableBase<TransformOperation> {
 public:
@@ -61,73 +61,6 @@ private:
         TransformOperation& self = *this;
         self = other;
     }
-};
-
-class AnimatableTransformOperations final {
-public:
-    AnimatableTransformOperations() = default;
-    AnimatableTransformOperations(const AnimatableTransformOperations& other) = default;
-    ~AnimatableTransformOperations() = default;
-
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-    {
-        context_ = context;
-        animationCallback_ = callback;
-    }
-
-    const std::vector<AnimatableTransformOperation>& GetOperations() const
-    {
-        return operations_;
-    }
-
-    void AddTransformOperation(
-        const TransformOperation& operation, const AnimationOption& animationOption = AnimationOption())
-    {
-        operations_.emplace_back(operation, animationOption);
-    }
-
-    void Clear()
-    {
-        operations_.clear();
-    }
-
-    AnimatableTransformOperations& operator=(const AnimatableTransformOperations& other)
-    {
-        if (isFirstAssign_) {
-            operations_ = other.operations_;
-            isFirstAssign_ = false;
-        } else {
-            auto pipelineContext = context_.Upgrade();
-            if (!pipelineContext) {
-                LOGE("AnimatableTransformOperations pipelineContext is null!");
-                operations_ = other.operations_;
-                return *this;
-            }
-            const auto& explicitOption = pipelineContext->GetExplicitAnimationOption();
-            if (other.operations_.size() == operations_.size()) {
-                for (std::size_t i = 0; i < operations_.size(); i++) {
-                    if (explicitOption.IsValid()) {
-                        operations_[i].SetAnimationOption(explicitOption);
-                    } else {
-                        operations_[i].SetAnimationOption(other.operations_[i].GetAnimationOption());
-                    }
-                    operations_[i].SetContextAndCallback(context_, animationCallback_);
-                    operations_[i].AnimateTo(operations_[i], other.operations_[i]);
-                }
-            } else {
-                LOGE("AddTransformOperation %{public}d != %{public}d", static_cast<int32_t>(operations_.size()),
-                    static_cast<int32_t>(other.operations_.size()));
-                operations_ = other.operations_;
-            }
-        }
-        return *this;
-    }
-
-private:
-    std::vector<AnimatableTransformOperation> operations_;
-    RenderNodeAnimationCallback animationCallback_;
-    WeakPtr<PipelineContext> context_;
-    bool isFirstAssign_ = true;
 };
 
 class TransformAnimation final : public AnimatableBase<TransformOperations> {
@@ -174,6 +107,6 @@ private:
     TransformOperations blended;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_ANIMATABLE_TRANSFORM_OPERATION_H

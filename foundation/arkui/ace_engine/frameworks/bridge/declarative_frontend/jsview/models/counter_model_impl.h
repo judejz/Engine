@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/counter/counter_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT CounterModelImpl : public CounterModel {
 public:
@@ -34,6 +34,6 @@ public:
     void SetEnableInc(bool enableInc) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_COUNTER_MODEL_IMPL_H

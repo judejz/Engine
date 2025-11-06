@@ -33,7 +33,33 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace {
+
+std::unique_ptr<ToggleModel> ToggleModel::instance_ = nullptr;
+std::mutex ToggleModel::mutex_;
+
+ToggleModel* ToggleModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::ToggleModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::ToggleModelNG());
+            } else {
+                instance_.reset(new Framework::ToggleModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
+
+namespace Keels::Ace::NG {
 
 constexpr uint32_t DEFAULT_COLOR = 0xffffffff;
 
@@ -632,4 +658,4 @@ Color ToggleModelNG::GetUnselectedColor(FrameNode* frameNode)
         SwitchPaintProperty, UnselectedColor, value, frameNode, Color(DEFAULT_COLOR));
     return value;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

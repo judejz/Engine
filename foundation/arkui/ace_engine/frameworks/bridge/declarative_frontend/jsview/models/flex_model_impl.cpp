@@ -21,12 +21,12 @@
 #include "core/components/wrap/wrap_component.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_common_def.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void FlexModelImpl::CreateFlexRow()
 {
     std::list<RefPtr<Component>> children;
-    RefPtr<FlexComponentV2> row = AceType::MakeRefPtr<OHOS::Ace::FlexComponentV2>(
+    RefPtr<FlexComponentV2> row = AceType::MakeRefPtr<Keels::Ace::FlexComponentV2>(
         FlexDirection::ROW, FlexAlign::FLEX_START, FlexAlign::STRETCH, children);
     row->SetInspectorTag("FlexComponentV2");
     ViewStackProcessor::GetInstance()->ClaimElementId(row);
@@ -209,4 +209,4 @@ void FlexModelImpl::SetHasWidth()
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

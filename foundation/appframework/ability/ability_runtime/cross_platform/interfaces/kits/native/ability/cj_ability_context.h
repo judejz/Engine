@@ -20,7 +20,7 @@
 #include "ability_context_impl.h"
 #include "ffi_remote_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class CJAbilityContext : public FFI::FFIData {
@@ -36,7 +36,7 @@ public:
     //     std::shared_ptr<AppExecFwk::AbilityInfo> GetAbilityInfo();
     //     std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo();
     //     std::shared_ptr<AppExecFwk::Configuration> GetConfiguration();
-    //     int32_t StartAbility(const AAFwk::Want& want);
+    int32_t StartAbility(const AAFwk::Want& want);
     //     int32_t StartAbility(const AAFwk::Want& want, const AAFwk::StartOptions& startOptions);
     //     int32_t StartAbilityWithAccount(const AAFwk::Want& want, int32_t accountId);
     //     int32_t StartAbilityWithAccount(
@@ -45,7 +45,7 @@ public:
     //     int32_t StartServiceExtensionAbilityWithAccount(const AAFwk::Want& want, int32_t accountId);
     //     int32_t StopServiceExtensionAbility(const AAFwk::Want& want);
     //     int32_t StopServiceExtensionAbilityWithAccount(const AAFwk::Want& want, int32_t accountId);
-    //     int32_t TerminateSelf();
+    int32_t TerminateSelf();
     //     int32_t TerminateSelfWithResult(const AAFwk::Want& want, int32_t resultCode);
     //     std::tuple<int32_t, bool> IsTerminating();
     //     bool ConnectAbility(const AAFwk::Want& want, int64_t connectionId);
@@ -67,7 +67,7 @@ public:
 
     // #ifdef SUPPORT_GRAPHICS
     //     int32_t SetMissionLabel(const std::string& label);
-    //     int32_t SetMissionIcon(const std::shared_ptr<OHOS::Media::PixelMap>& icon);
+    //     int32_t SetMissionIcon(const std::shared_ptr<Keels::Media::PixelMap>& icon);
     // #endif
 
 private:
@@ -75,6 +75,6 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_ABILITY_CJ_ABILITY_CONTEXT_H

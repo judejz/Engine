@@ -29,7 +29,7 @@
 #include "core/components_ng/pattern/toast/toast_layout_algorithm.h"
 #include "core/components_ng/pattern/toast/toast_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ToastPattern : public PopupBasePattern {
     DECLARE_ACE_TYPE(ToastPattern, PopupBasePattern);
 
@@ -119,5 +119,5 @@ private:
     double toastBottom_;
     Dimension defaultBottom_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TOAST_TOAST_PATTERN_H

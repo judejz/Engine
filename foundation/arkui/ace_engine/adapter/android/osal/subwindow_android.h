@@ -25,12 +25,12 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class Window;
 class WindowOption;
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class SubwindowAndroid : public Subwindow {
     DECLARE_ACE_TYPE(SubwindowAndroid, Subwindow)
 
@@ -43,8 +43,6 @@ public:
     void ResizeWindow() override;
 
     NG::RectF GetRect() override;
-
-    void ShowMenu(const RefPtr<Component>& newComponent) override {}
 
     void ShowMenuNG(const RefPtr<NG::FrameNode> menuNode, int32_t targetId, const NG::OffsetF& offset);
 
@@ -76,8 +74,6 @@ public:
     {
         return false;
     }
-
-    void ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent = true) override {}
 
     void ShowPopupNG(int32_t targetId, const NG::PopupInfo& popupInfo,
         const std::function<void(int32_t)>&& onWillDismiss = nullptr, bool interactiveDismiss = true) override;
@@ -214,12 +210,12 @@ private:
     bool haveDialog_ = false;
     bool isToastWindow_ = false;
     bool isMenuWindow_ = false;
-    std::shared_ptr<OHOS::Rosen::Window> window_ = nullptr;
-    sptr<OHOS::Rosen::Window> parentWindow_ = nullptr;
+    std::shared_ptr<Keels::Rosen::Window> window_ = nullptr;
+    sptr<Keels::Rosen::Window> parentWindow_ = nullptr;
     std::unordered_map<int32_t, std::vector<Rosen::Rect>> hotAreasMap_;
     std::unordered_map<int32_t, std::vector<Rosen::Rect>> popupHotAreasMap_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_SUBWINDOW_ANDROID_H

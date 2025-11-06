@@ -21,7 +21,7 @@
 #include "core/common/ace_view.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockContainer final : public Container {
     DECLARE_ACE_TYPE(MockContainer, Container);
 
@@ -107,5 +107,5 @@ private:
     bool isUIExtensionWindow_ = false;
     bool isScenceBoardWindow_ = false;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_TEST_MOCK_CORE_COMMON_MOCK_CONTAINER_H

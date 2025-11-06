@@ -19,7 +19,7 @@
 #include "bridge/declarative_frontend/jsview/js_container_base.h"
 #include "core/components/texttimer/texttimer_controller.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSTextTimer : public JSViewAbstract {
 public:
     static void JSBind(BindingTarget globalObj);
@@ -71,5 +71,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(JSTextTimerController);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_TEXTTIMER_H

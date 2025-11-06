@@ -23,7 +23,7 @@
 #include "base/utils/utils.h"
 #include "core/common/ace_application_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr char BACKEND_ENGINE_ENTRY[] = "OHOS_ACE_GetJsBackendEngineLoader";
@@ -76,4 +76,4 @@ JsBackendEngineLoader& JsBackendEngineLoader::Get(const char* sharedLibrary)
     return instance;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

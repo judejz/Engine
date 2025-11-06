@@ -22,7 +22,7 @@
 #include "frameworks/bridge/common/dom/dom_node.h"
 #include "frameworks/bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT DOMList final : public DOMNode {
     DECLARE_ACE_TYPE(DOMList, DOMNode);
@@ -221,6 +221,6 @@ private:
     RefPtr<IndexerListComponent> indexerComponent_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_LIST_H

@@ -42,7 +42,7 @@
 #include "core/components_ng/property/calc_length.h"
 #include "core/text/html_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr int ONE_PARAM = 1;
 constexpr int TWO_PARAM = 2;
 constexpr int THREE_PARAM = 3;
@@ -1148,4 +1148,4 @@ RefPtr<MutableSpanString> HtmlUtils::FromHtml(const std::string& html)
     auto styledString = hts.ToSpanString(html);
     return styledString;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -27,7 +27,7 @@
 #include "memory.h"
 #endif
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "ashmem.h"
 #include <sys/mman.h>
 #endif
@@ -62,7 +62,7 @@ constexpr uint32_t OFFSET_2 = 2;
 
 constexpr uint32_t NUM_256 = 256;
 } // namespace
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 void BasicTransformer::ResetParam()
@@ -140,7 +140,7 @@ bool BasicTransformer::CheckAllocateBuffer(
 
 void BasicTransformer::ReleaseBuffer(AllocatorType allocatorType, int fd, int dataSize, uint8_t* buffer)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocatorType == AllocatorType::SHARE_MEM_ALLOC) {
         if (buffer != nullptr) {
             ::munmap(buffer, dataSize);
@@ -459,4 +459,4 @@ uint32_t BasicTransformer::FilterProc(const uint32_t subx, const uint32_t suby, 
     return ((lo >> SHIFT_8_BIT) & mask) | (hi & ~mask);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

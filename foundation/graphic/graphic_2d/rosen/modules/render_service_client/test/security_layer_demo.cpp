@@ -23,8 +23,8 @@
 #include "ui/rs_surface_node.h"
 #include "transaction/rs_transaction.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 using namespace std;
 
 class RSDemoDisplayNode : public RSDisplayNode {

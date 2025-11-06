@@ -16,7 +16,6 @@
 #include "core/components_ng/pattern/progress/progress_model_ng.h"
 
 #include "base/geometry/dimension.h"
-#include "core/components/progress/progress_component.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/pattern.h"
@@ -26,7 +25,33 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace {
+
+std::unique_ptr<ProgressModel> ProgressModel::instance_ = nullptr;
+std::mutex ProgressModel::mutex_;
+
+ProgressModel* ProgressModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::ProgressModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::ProgressModelNG());
+            } else {
+                instance_.reset(new Framework::ProgressModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
+
+namespace Keels::Ace::NG {
 void ProgressModelNG::Create(double min, double value, double cachedValue, double max, NG::ProgressType type)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -625,4 +650,4 @@ void ProgressModelNG::ProgressInitialize(
         eventHub->SetHoverEffect(HoverEffectType::NONE);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

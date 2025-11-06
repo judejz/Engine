@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/texttimer/text_timer_pattern.h"
 #include "core/components_v2/inspector/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 inline constexpr double DEFAULT_COUNT = 60000.0;
 inline const std::string DEFAULT_FORMAT = "HH:mm:ss.SS";
@@ -89,4 +89,4 @@ void TextTimerLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, cons
     auto jsonShadow = (shadow.size() == 1) ? ConvertShadowToJson(shadow.front()) : ConvertShadowsToJson(shadow);
     json->PutExtAttr("textShadow", jsonShadow, filter);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

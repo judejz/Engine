@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/checkboxgroup/checkboxgroup_model.h"
 
-namespace OHOS::Ace::Framework {
-class ACE_EXPORT CheckBoxGroupModelImpl : public OHOS::Ace::CheckBoxGroupModel {
+namespace Keels::Ace::Framework {
+class ACE_EXPORT CheckBoxGroupModelImpl : public Keels::Ace::CheckBoxGroupModel {
 public:
     void Create(const std::optional<std::string>& groupName) override;
     void SetSelectAll(bool isSelected) override;
@@ -30,5 +30,5 @@ public:
     void SetPadding(const NG::PaddingPropertyF& args, const NG::PaddingProperty& newArgs, bool flag) override;
     void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) override {};
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_CHECKBOXGROUP_MODEL_IMPL_H

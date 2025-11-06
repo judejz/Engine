@@ -31,7 +31,7 @@
 #include "core/components_ng/render/render_surface.h"
 #include "core/components/video/video_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MovingPhotoPattern : public Pattern {
     DECLARE_ACE_TYPE(MovingPhotoPattern, Pattern);
 
@@ -170,6 +170,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(MovingPhotoPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MOVING_PHOTO_MOVING_PHOTO_PATTERN_H

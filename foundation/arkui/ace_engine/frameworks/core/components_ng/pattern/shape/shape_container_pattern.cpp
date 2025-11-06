@@ -20,7 +20,7 @@
 #include "base/geometry/ng/rect_t.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool ShapeContainerPattern::OnDirtyLayoutWrapperSwap(
     const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool skipLayout)
 {
@@ -104,4 +104,4 @@ void ShapeContainerPattern::OnAttachToFrameNode()
     host->GetLayoutProperty()->UpdateAlignment(Alignment::TOP_LEFT);
     host->GetRenderContext()->SetClipToFrame(true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

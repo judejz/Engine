@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/shape/path_paint_property.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class PathPainter {
 public:
@@ -30,6 +30,6 @@ public:
     static SizeF GetPathSize(const std::string& commands);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_PATH_PAINTER_H

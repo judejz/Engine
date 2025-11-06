@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class CacheDataTest : public testing::Test {
 public:
@@ -295,4 +295,4 @@ HWTEST_F(CacheDataTest, clean_data_test_002, TestSize.Level1)
 #endif
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

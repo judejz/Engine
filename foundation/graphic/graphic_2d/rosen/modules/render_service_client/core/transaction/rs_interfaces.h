@@ -23,7 +23,7 @@
 #include "ui/rs_display_node.h"
 #include "ui/rs_surface_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSC_EXPORT RSInterfaces {
@@ -86,10 +86,10 @@ public:
 #endif // !ROSEN_KEELS
 
     std::shared_ptr<VSyncReceiver> CreateVSyncReceiver(
-        const std::string& name, const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper = nullptr);
+        const std::string& name, const std::shared_ptr<Keels::AppExecFwk::EventHandler>& looper = nullptr);
 
     std::shared_ptr<VSyncReceiver> CreateVSyncReceiver(const std::string& name, uint64_t id,
-        const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper = nullptr, NodeId windowNodeId = 0);
+        const std::shared_ptr<Keels::AppExecFwk::EventHandler>& looper = nullptr, NodeId windowNodeId = 0);
 
 #ifdef TP_FEATURE_ENABLE
     void SetTpFeatureConfig(int32_t feature, const char* config);
@@ -105,6 +105,6 @@ private:
     std::unique_ptr<RSRenderServiceClient> renderServiceClient_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_TRANSACTION_RS_INTERFACES_H

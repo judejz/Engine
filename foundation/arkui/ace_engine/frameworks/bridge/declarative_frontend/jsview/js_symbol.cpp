@@ -22,7 +22,7 @@
 #include "frameworks/core/components_ng/pattern/symbol/symbol_model.h"
 #include "frameworks/core/components_ng/pattern/symbol/symbol_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<SymbolModel> SymbolModel::instance_ = nullptr;
 std::mutex SymbolModel::mutex_;
@@ -38,9 +38,9 @@ SymbolModel* SymbolModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 const std::map<std::string, Ace::SymbolEffectType> SYMBOL_EFFECT_TYPE_MAP = {
     { "ScaleSymbolEffect", SymbolEffectType::SCALE },
@@ -209,4 +209,4 @@ void JSSymbol::parseSymbolSwitch(const JSRef<JSVal> jsVal, NG::SymbolEffectOptio
         symbolEffectOptions.SetTriggerNum(triggerValue);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -15,7 +15,7 @@
 
 #include "core/common/vibrator/vibrator_proxy.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 VibratorProxy::VibratorProxy() = default;
 
@@ -34,4 +34,4 @@ RefPtr<Vibrator> VibratorProxy::GetVibrator(const RefPtr<TaskExecutor>& taskExec
     return delegate_->GetVibrator(taskExecutor);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

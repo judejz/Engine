@@ -29,23 +29,7 @@
 #include "core/components/box/box_component.h"
 #include "core/components/common/properties/shadow.h"
 #include "core/components/declaration/common/declaration_creator_manager.h"
-#include "core/components/display/display_component.h"
-#include "core/components/flex/flex_component.h"
-#include "core/components/flex/flex_item_component.h"
-#include "core/components/focusable/focusable_component.h"
-#include "core/components/gesture_listener/gesture_listener_component.h"
-#include "core/components/list/list_component.h"
-#include "core/components/mouse_listener/mouse_listener_component.h"
-#include "core/components/page_transition/page_transition_component.h"
-#include "core/components/positioned/positioned_component.h"
-#include "core/components/shared_transition/shared_transition_component.h"
-#include "core/components/stack/stack_component.h"
-#include "core/components/swiper/swiper_component.h"
 #include "core/components/theme/theme_utils.h"
-#include "core/components/touch_listener/touch_listener_component.h"
-#include "core/components/transform/transform_component.h"
-#include "core/components/transition/transition_component.h"
-#include "core/components/tween/tween_component.h"
 #include "core/pipeline/pipeline_context.h"
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/bridge/common/utils/transform_convertor.h"
@@ -55,7 +39,7 @@
 #include "core/components/multimodal/multimodal_component.h"
 #endif
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 // If no insertion location is specified, new child will be added to the end of children list by default.
 inline constexpr int32_t DEFAULT_ITEM_INDEX = -1;
@@ -83,28 +67,7 @@ public:
 
     virtual void SetShowAttr(const std::string& showValue);
 
-    virtual const RefPtr<ScrollComponent>& GetScrollComponent() const
-    {
-        return scrollComponent_;
-    }
-
     void MarkNeedUpdate();
-
-    void SetTweenComponent(const RefPtr<TweenComponent>& tweenComponent)
-    {
-        tweenComponent_ = tweenComponent;
-        if (!displayComponent_) {
-            displayComponent_ = AceType::MakeRefPtr<DisplayComponent>(rootComponent_->GetChild());
-        }
-        if (!transformComponent_) {
-            transformComponent_ = AceType::MakeRefPtr<TransformComponent>();
-        }
-    }
-
-    RefPtr<TweenComponent> GetTweenComponent() const
-    {
-        return tweenComponent_;
-    }
 
     const std::list<RefPtr<DOMNode>>& GetChildList() const
     {
@@ -126,36 +89,6 @@ public:
         return boxComponent_;
     }
 
-    const RefPtr<DisplayComponent>& GetDisplayComponent() const
-    {
-        return displayComponent_;
-    }
-
-    const RefPtr<TouchListenerComponent>& GetTouchListenerComponent() const
-    {
-        return touchEventComponent_;
-    }
-
-    const RefPtr<MouseListenerComponent>& GetMouseListenerComponent() const
-    {
-        return mouseEventComponent_;
-    }
-
-    const RefPtr<GestureListenerComponent>& GetGestureListenerComponent() const
-    {
-        return gestureEventComponent_;
-    }
-
-    const RefPtr<FocusableComponent>& GetFocusableComponent() const
-    {
-        return focusableEventComponent_;
-    }
-
-    const RefPtr<TransformComponent>& GetTransformComponent() const
-    {
-        return transformComponent_;
-    }
-
     void SetShareId(const std::string& shareId)
     {
         shareId_ = shareId;
@@ -167,62 +100,6 @@ public:
     const std::string& GetShareId() const
     {
         return shareId_;
-    }
-
-    const RefPtr<PageTransitionComponent>& BuildTransitionComponent();
-
-    // Ensure DOMPopup can response onClick event even without defining it.
-    void SetOnClick(const EventMarker& eventMarker)
-    {
-        ACE_DCHECK(gestureEventComponent_);
-        gestureEventComponent_->SetOnClickId(eventMarker);
-    }
-
-    void SetOnDoubleClick(const EventMarker& eventMarker)
-    {
-        ACE_DCHECK(gestureEventComponent_);
-        gestureEventComponent_->SetOnDoubleClickId(eventMarker);
-    }
-
-    void SetOnDragStart(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnFreeDragStartId(eventMarker);
-    }
-
-    void SetOnDrag(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnFreeDragUpdateId(eventMarker);
-    }
-
-    void SetOnDragEnd(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnFreeDragEndId(eventMarker);
-    }
-
-    void SetOnLongPress(const EventMarker& eventMarker)
-    {
-        ACE_DCHECK(gestureEventComponent_);
-        gestureEventComponent_->SetOnLongPressId(eventMarker);
-    }
-
-    void SetOnPinchStart(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnPinchStartId(eventMarker);
-    }
-
-    void SetOnPinchUpdate(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnPinchUpdateId(eventMarker);
-    }
-
-    void SetOnPinchEnd(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnPinchEndId(eventMarker);
-    }
-
-    void SetOnPinchCancel(const EventMarker& eventMarker)
-    {
-        gestureEventComponent_->SetOnPinchCancelId(eventMarker);
     }
 
     void SetIsRootNode(bool isRootNode)
@@ -830,9 +707,6 @@ protected:
 
     RefPtr<SingleChild> GetLastCommonParent()
     {
-        if (sharedTransitionComponent_) {
-            return sharedTransitionComponent_;
-        }
         return boxComponent_;
     }
 
@@ -887,16 +761,12 @@ protected:
     std::unordered_map<int32_t, std::unordered_map<std::string, std::string>> pseudoClassStyleMap_;
     RefPtr<ComposedComponent> rootComponent_;
     RefPtr<BoxComponent> boxComponent_;
-    RefPtr<ScrollComponent> scrollComponent_;
-    RefPtr<FlexItemComponent> flexItemComponent_;
-    RefPtr<TransformComponent> transformComponent_;
     WeakPtr<PipelineContext> pipelineContext_;
     RefPtr<Declaration> declaration_;
     bool isCustomComponent_ = false;
     bool boxWrap_ = false;
 
 private:
-    static void SetTransform(const std::string& value, DOMNode& node);
     static void AddKeyframe(
         double time, const std::string& typeValue, RefPtr<KeyframeAnimation<float>>& transformKeyframes);
     static void AddKeyframe(double time, double typeValue, RefPtr<KeyframeAnimation<float>>& transformKeyframes);
@@ -909,23 +779,6 @@ private:
     RefPtr<KeyframeAnimation<Color>> SetPropertyColorAnimationKeyframe(const Color& begin, const Color& end);
     void TransitionOptionSetKeyframes(TweenOption& tweenOption);
     void SetDisplayStyle();
-
-    void SetDisplayType();
-    void UpdateFlexItemComponent();
-    void UpdateUiComponents();
-    void UpdateBoxComponent();
-    void UpdateDisplayComponent();
-    void UpdateTweenComponent();
-    void UpdateTouchEventComponent();
-    void UpdateGestureEventComponent();
-    void UpdateMouseEventComponent();
-    void UpdateFocusableEventComponents();
-    void UpdatePositionComponent();
-    void UpdatePositionProps();
-    void UpdateTweenPosition(const RefPtr<TweenComponent> tweenComponent);
-#ifndef WEARABLE_PRODUCT
-    void UpdateMultimodalComponent();
-#endif
 
     void CachePseudoClassStyle(const std::pair<std::string, std::string>& pseudoClassStyle);
     void UpdatePseudoStyle(bool isBackendChange);
@@ -979,17 +832,6 @@ private:
     NodeId nodeId_ = -1;
     std::string tag_;
 
-    RefPtr<DisplayComponent> displayComponent_;
-    RefPtr<TouchListenerComponent> touchEventComponent_;
-    RefPtr<GestureListenerComponent> gestureEventComponent_;
-    RefPtr<FocusableComponent> focusableEventComponent_;
-    RefPtr<MouseListenerComponent> mouseEventComponent_;
-    RefPtr<PositionedComponent> positionComponent_;
-    RefPtr<SharedTransitionComponent> sharedTransitionComponent_;
-    RefPtr<TweenComponent> tweenComponent_;
-    RefPtr<TransitionComponent> propTransitionComponent_;
-    RefPtr<PageTransitionComponent> transitionComponent_;
-
     PropAnimationMap propAnimations_;
     AnimationUtil animationUtil_;
     RefPtr<KeyframeAnimation<float>> propertyWidthAnimation_;
@@ -1018,6 +860,6 @@ private:
 #endif
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_NODE_H

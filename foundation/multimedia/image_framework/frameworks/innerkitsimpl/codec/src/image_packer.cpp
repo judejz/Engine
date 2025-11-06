@@ -26,7 +26,7 @@
 #include "ostream_packer_stream.h"
 #include "plugin_server.h"
 #include "string_ex.h"
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
 #include "include/jpeg_encoder.h"
 #endif
 #ifdef HEIF_HW_ENCODE_ENABLE
@@ -40,7 +40,7 @@
 #undef LOG_TAG
 #define LOG_TAG "ImagePacker"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace ImagePlugin;
 using namespace MultimediaPlugin;
@@ -393,4 +393,4 @@ ImagePacker::ImagePacker() {}
 
 ImagePacker::~ImagePacker() {}
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

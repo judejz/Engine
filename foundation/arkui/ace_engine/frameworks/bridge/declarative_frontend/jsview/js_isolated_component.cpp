@@ -42,7 +42,7 @@
 
 using namespace Commonlibrary::Concurrent::WorkerModule;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 static Worker* ParseWorker(const JSRef<JSVal>& jsWorker)
 {
@@ -85,7 +85,7 @@ void JSIsolatedComponent::Create(const JSCallbackInfo& info)
         return;
     }
 
-    RefPtr<OHOS::Ace::WantWrap> want = CreateWantWrapFromNapiValue(wantObj);
+    RefPtr<Keels::Ace::WantWrap> want = CreateWantWrapFromNapiValue(wantObj);
     CHECK_NULL_VOID(want);
     Worker* worker = ParseWorker(obj->GetProperty("worker"));
     if (worker == nullptr) {
@@ -159,4 +159,4 @@ void JSIsolatedComponent::Height(const JSCallbackInfo& info)
     bool parseResult = ParseJsDimensionVpNG(info[0], value);
     UIExtensionModel::GetInstance()->SetAdaptiveHeight(!parseResult || value.Unit() == DimensionUnit::AUTO);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

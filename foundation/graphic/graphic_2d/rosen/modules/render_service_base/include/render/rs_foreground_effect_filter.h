@@ -21,7 +21,7 @@
 #include "effect/runtime_shader_builder.h"
 #include "render/rs_skia_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 struct ForegroundEffectParam {
     Drawing::Rect src;
@@ -74,6 +74,6 @@ private:
     friend class RSMarshallingHelper;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_FOREGROUND_EFFECT_FILTER_H

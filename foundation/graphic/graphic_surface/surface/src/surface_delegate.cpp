@@ -15,7 +15,7 @@
 
 #include "surface_delegate.h"
 
-namespace OHOS {
+namespace Keels {
 
 void SurfaceDelegate::AddSurfaceCallback(const sptr<ISurfaceCallback>& callback) {}
 
@@ -55,4 +55,4 @@ void* SurfaceDelegate::GetNativeWindow()
 {
     return nullptr;
 }
-} // namespace OHOS
+} // namespace Keels

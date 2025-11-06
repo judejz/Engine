@@ -18,9 +18,9 @@
 
 #include "core/components_ng/pattern/radio/radio_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT RadioModelImpl : public OHOS::Ace::RadioModel {
+class ACE_EXPORT RadioModelImpl : public Keels::Ace::RadioModel {
 public:
     void Create(const std::optional<std::string>& value, const std::optional<std::string>& group,
         const std::optional<int32_t>& indicator) override;
@@ -33,6 +33,6 @@ public:
     void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_RADIO_MODEL_IMPL_H

@@ -20,9 +20,8 @@
 #include "include/effects/SkGradientShader.h"
 
 #include "base/utils/utils.h"
-#include "core/components/declaration/svg/svg_declaration.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SvgGraphic::OnDraw(RSCanvas& canvas, const Size& layout, const std::optional<Color>& color)
 {
 #ifndef USE_ROSEN_DRAWING
@@ -329,4 +328,4 @@ void SvgGraphic::UpdateColorFilter(RSFilter& filter)
     }
     filter.SetColorFilter(*colorFilterSptrAddr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

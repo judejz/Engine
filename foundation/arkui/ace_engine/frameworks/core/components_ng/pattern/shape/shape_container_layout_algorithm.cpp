@@ -21,7 +21,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::optional<SizeF> ShapeContainerLayoutAlgorithm::MeasureContent(
     const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
 {
@@ -112,4 +112,4 @@ SizeF ShapeContainerLayoutAlgorithm::GetChildrenSize(LayoutWrapper* layoutWrappe
     childFrame.SetSizeT(SizeF { maxWidth, maxHeight });
     return childFrame;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

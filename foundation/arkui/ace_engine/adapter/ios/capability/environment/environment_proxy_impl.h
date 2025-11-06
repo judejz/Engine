@@ -19,7 +19,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/environment/environment_interface.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class EnvironmentProxyImpl final : public EnvironmentInterface {
 public:
@@ -31,6 +31,6 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(EnvironmentProxyImpl);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_IOS_CAPABILITY_ENVIRONMENT_PROXY_IMPL_H

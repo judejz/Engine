@@ -18,7 +18,7 @@
 
 #include "errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 // Module id of event handler is assigned in "appexecfwk_errors.h"
 const uint32_t APPEXECFWK_MODULE_EVENT_HANDLER = 0x10;
@@ -41,6 +41,6 @@ enum {
     EVENT_HANDLER_ERR_RUNNER_ALREADY,
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_HANDLER_ERRORS_H

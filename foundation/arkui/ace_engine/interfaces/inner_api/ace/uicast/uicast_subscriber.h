@@ -23,12 +23,12 @@
 #include "interfaces/inner_api/ace/ui_content.h"
 #include "singleton.h"
 
-namespace OHOS::Ace {
-using OHOS::EventFwk::CommonEventData;
-using OHOS::EventFwk::CommonEventManager;
-using OHOS::EventFwk::CommonEventSubscribeInfo;
-using OHOS::EventFwk::CommonEventSubscriber;
-using OHOS::EventFwk::MatchingSkills;
+namespace Keels::Ace {
+using Keels::EventFwk::CommonEventData;
+using Keels::EventFwk::CommonEventManager;
+using Keels::EventFwk::CommonEventSubscribeInfo;
+using Keels::EventFwk::CommonEventSubscriber;
+using Keels::EventFwk::MatchingSkills;
 
 class UICastEventSubscriber : public CommonEventSubscriber {
 public:
@@ -62,6 +62,6 @@ private:
     std::shared_ptr<CommonEventSubscriber> eventReceiver_;
     std::shared_ptr<UICastEventSubscriber> uicastEventReceiver_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_UICAST_UICAST_SUBSCRIBER_H

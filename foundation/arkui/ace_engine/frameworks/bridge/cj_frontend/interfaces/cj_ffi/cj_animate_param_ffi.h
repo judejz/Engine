@@ -41,7 +41,7 @@ struct NativeOptionAnimateParam {
     NativeAnimateParam value;
 };
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void ParseCjAnimation(NativeAnimateParam animationValue, AnimationOption& result);
 }
 }

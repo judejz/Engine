@@ -18,103 +18,10 @@
 
 #include <string>
 
-#include "base/utils/macros.h"
-#include "core/pipeline/base/sole_child_component.h"
-
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class NavigatorType { DEFAULT = 0, PUSH, REPLACE, BACK };
 
-class ACE_EXPORT NavigatorComponent : public SoleChildComponent {
-    DECLARE_ACE_TYPE(NavigatorComponent, SoleChildComponent);
-
-public:
-    explicit NavigatorComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
-    ~NavigatorComponent() override = default;
-
-    RefPtr<RenderNode> CreateRenderNode() override;
-    RefPtr<Element> CreateElement() override;
-
-    std::string GetUri() const
-    {
-        return uri_;
-    }
-
-    void SetUri(const std::string& uri)
-    {
-        uri_ = uri;
-    }
-
-    NavigatorType GetType() const
-    {
-        return type_;
-    }
-
-    void SetType(NavigatorType type)
-    {
-        type_ = type;
-    }
-
-    bool GetActive() const
-    {
-        return active_;
-    }
-
-    void SetParams(const std::string& params)
-    {
-        params_ = params;
-    }
-
-    const std::string& GetParams() const
-    {
-        return params_;
-    }
-
-    void SetActive(bool active)
-    {
-        active_ = active;
-    }
-
-    bool IsDefHeight() const
-    {
-        return isDefHeight_;
-    }
-
-    void SetIsDefHeight(bool isDefHeight)
-    {
-        isDefHeight_ = isDefHeight;
-    }
-
-    bool IsDefWidth() const
-    {
-        return isDefWidth_;
-    }
-
-    void SetIsDefWidth(bool isDefWidth)
-    {
-        isDefWidth_ = isDefWidth;
-    }
-
-    const EventMarker& GetClickedEventId() const
-    {
-        return clickEventId_;
-    }
-
-    void SetClickedEventId(const EventMarker& eventId)
-    {
-        clickEventId_ = eventId;
-    }
-
-private:
-    std::string uri_;
-    std::string params_;
-    NavigatorType type_ = NavigatorType::PUSH;
-    bool active_ = false;
-    bool isDefHeight_ = false;
-    bool isDefWidth_ = false;
-    EventMarker clickEventId_;
-};
-
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NAVIGATOR_NAVIGATOR_COMPONENT_H

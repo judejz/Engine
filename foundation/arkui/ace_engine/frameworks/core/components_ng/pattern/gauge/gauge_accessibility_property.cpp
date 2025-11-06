@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/gauge/gauge_paint_property.h"
 #include "core/components_ng/pattern/gauge/gauge_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 AccessibilityValue GaugeAccessibilityProperty::GetAccessibilityValue() const
 {
     AccessibilityValue accessibilityValue;
@@ -42,4 +42,4 @@ std::string GaugeAccessibilityProperty::GetText() const
     CHECK_NULL_RETURN(gaugePaintProperty, "");
     return std::to_string(gaugePaintProperty->GetValue().value_or(0));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

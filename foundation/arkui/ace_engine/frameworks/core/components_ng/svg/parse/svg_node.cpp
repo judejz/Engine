@@ -20,16 +20,17 @@
 #include "include/utils/SkParsePath.h"
 
 #include "base/utils/utils.h"
+#include "bridge/common/dom/dom_type.h"
 #include "core/common/ace_application_info.h"
 #include "core/components/common/painter/rosen_svg_painter.h"
-#include "core/components/common/properties/decoration.h"
+#include "core/components/svg/svg_transform.h"
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/svg/parse/svg_animation.h"
 #include "core/components_ng/svg/parse/svg_attributes_parser.h"
 #include "core/components_ng/svg/parse/svg_gradient.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 constexpr size_t SVG_ATTR_ID_FLAG_NUMS = 6;
@@ -676,4 +677,4 @@ void SvgNode::AnimateFromToTransform(const RefPtr<SvgAnimation>& animate, double
     animate->CreatePropertyAnimation(originalValue, std::move(callback));
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

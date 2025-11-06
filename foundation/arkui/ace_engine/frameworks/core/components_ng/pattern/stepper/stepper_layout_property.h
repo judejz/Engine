@@ -20,7 +20,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/layout/layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT StepperLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(StepperLayoutProperty, LayoutProperty);
@@ -66,6 +66,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(StepperLayoutProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_STEPPER_STEPPER_LAYOUT_PROPERTY_H

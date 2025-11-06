@@ -26,11 +26,11 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/base/ui_node.h"
 
-namespace OHOS::Accessibility {
+namespace Keels::Accessibility {
 class ExtraElementInfo;
 }
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using ActionNoParam = std::function<void()>;
 using ActionSetTextImpl = std::function<void(const std::string&)>;
 using ActionScrollForwardImpl = ActionNoParam;
@@ -359,8 +359,8 @@ public:
 
     bool ActActionCopy()
     {
-        if (ActionsDefined(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_COPY))) {
-            actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_COPY));
+        if (ActionsDefined(static_cast<uint32_t>(KEELS_ARKUI_ACCESSIBILITY_ACTION_COPY))) {
+            actionsImpl_(static_cast<uint32_t>(KEELS_ARKUI_ACCESSIBILITY_ACTION_COPY));
             return true;
         }
         if (actionCopyImpl_) {
@@ -377,8 +377,8 @@ public:
 
     bool ActActionCut()
     {
-        if (ActionsDefined(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_CUT))) {
-            actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_CUT));
+        if (ActionsDefined(static_cast<uint32_t>(KEELS_ARKUI_ACCESSIBILITY_ACTION_CUT))) {
+            actionsImpl_(static_cast<uint32_t>(KEELS_ARKUI_ACCESSIBILITY_ACTION_CUT));
             return true;
         }
         if (actionCutImpl_) {
@@ -395,8 +395,8 @@ public:
 
     bool ActActionPaste()
     {
-        if (ActionsDefined(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_PASTE))) {
-            actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_PASTE));
+        if (ActionsDefined(static_cast<uint32_t>(KEELS_ARKUI_ACCESSIBILITY_ACTION_PASTE))) {
+            actionsImpl_(static_cast<uint32_t>(KEELS_ARKUI_ACCESSIBILITY_ACTION_PASTE));
             return true;
         }
         if (actionPasteImpl_) {
@@ -413,8 +413,8 @@ public:
 
     bool ActActionLongClick()
     {
-        if (ActionsDefined(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_LONG_CLICK))) {
-            actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_LONG_CLICK));
+        if (ActionsDefined(static_cast<uint32_t>(KEELS_ARKUI_ACCESSIBILITY_ACTION_LONG_CLICK))) {
+            actionsImpl_(static_cast<uint32_t>(KEELS_ARKUI_ACCESSIBILITY_ACTION_LONG_CLICK));
             return true;
         }
         if (actionLongClickImpl_) {
@@ -431,8 +431,8 @@ public:
 
     bool ActActionClick()
     {
-        if (ActionsDefined(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_CLICK))) {
-            actionsImpl_(static_cast<uint32_t>(ARKUI_ACCESSIBILITY_ACTION_CLICK));
+        if (ActionsDefined(static_cast<uint32_t>(KEELS_ARKUI_ACCESSIBILITY_ACTION_CLICK))) {
+            actionsImpl_(static_cast<uint32_t>(KEELS_ARKUI_ACCESSIBILITY_ACTION_CLICK));
             return true;
         }
         if (actionClickImpl_) {
@@ -754,6 +754,6 @@ protected:
     std::optional<int32_t> currentValue_;
     std::optional<std::string> textValue_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

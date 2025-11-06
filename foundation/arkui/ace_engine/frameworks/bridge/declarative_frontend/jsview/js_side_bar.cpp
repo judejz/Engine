@@ -27,7 +27,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "frameworks/bridge/declarative_frontend/jsview/models/side_bar_container_model_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<SideBarContainerModel> SideBarContainerModel::instance_ = nullptr;
 std::mutex SideBarContainerModel::mutex_;
 
@@ -49,9 +49,9 @@ SideBarContainerModel* SideBarContainerModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr Dimension DEFAULT_CONTROL_BUTTON_WIDTH = 32.0_vp;
 constexpr Dimension DEFAULT_CONTROL_BUTTON_HEIGHT = 32.0_vp;
@@ -456,4 +456,4 @@ void JSSideBar::ParseControlButtonNG(JSRef<JSObject> value)
     SideBarContainerModel::GetInstance()->SetControlButtonTop(controlButtonTop);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -21,8 +21,8 @@
 #include "core/components/web/web_property.h"
 #include "core/components_ng/pattern/web/web_model.h"
 
-namespace OHOS::Ace::Framework {
-class WebModelImpl : public OHOS::Ace::WebModel {
+namespace Keels::Ace::Framework {
+class WebModelImpl : public Keels::Ace::WebModel {
 public:
     void Create(const std::string& src, const RefPtr<WebController>& webController,
         RenderMode renderMode = RenderMode::ASYNC_RENDER, bool incognitoMode = false,
@@ -89,10 +89,10 @@ public:
     void SetSearchResultReceiveEventId(std::function<void(const BaseEventInfo* info)>&& jsCallback) override;
 
     void SetOnDragStart(
-        std::function<NG::DragDropBaseInfo(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)>&&
+        std::function<NG::DragDropBaseInfo(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams)>&&
             onDragStart) override;
     void SetOnDragEnter(
-        std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragEnter) override;
+        std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragEnter) override;
     void SetOnDragMove(std::function<void(const RefPtr<DragEvent>&, const std::string&)>&& onDragMoveId) override;
     void SetOnDragLeave(std::function<void(const RefPtr<DragEvent>&, const std::string&)>&& onDragLeave) override;
     void SetOnDrop(std::function<void(const RefPtr<DragEvent>&, const std::string&)>&& onDropId) override;
@@ -119,5 +119,5 @@ public:
     void SetAdsBlockedEventId(std::function<void(const BaseEventInfo* info)>&& jsCallback) override;
     void SetUpdateInstanceIdCallback(std::function<void(int32_t)>&& callback) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_WEB_MODEL_IMPL_H

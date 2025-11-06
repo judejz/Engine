@@ -24,8 +24,8 @@
 #include "drawing_api.h"
 #include "drawing_playback.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 
 int32_t main(int32_t argc, char* argv[])
 {

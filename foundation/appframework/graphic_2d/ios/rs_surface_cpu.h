@@ -32,7 +32,7 @@
 #else
 typedef struct objc_object CALayer;
 #endif
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderContext;
 class RSSurfaceCPU : public RSSurface {
@@ -65,6 +65,6 @@ private:
     CALayer* layer_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_SRC_PLATFORM_DARWIN_RS_SURFACE_DARWIN_H

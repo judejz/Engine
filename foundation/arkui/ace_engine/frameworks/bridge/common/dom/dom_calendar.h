@@ -19,7 +19,7 @@
 #include "core/components/calendar/calendar_component.h"
 #include "frameworks/bridge/common/dom/dom_node.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DomCalendar : public DOMNode {
     DECLARE_ACE_TYPE(DomCalendar, DOMNode);
@@ -48,6 +48,6 @@ private:
     RefPtr<CalendarComponent> calendarComponent_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_CALENDAR_H

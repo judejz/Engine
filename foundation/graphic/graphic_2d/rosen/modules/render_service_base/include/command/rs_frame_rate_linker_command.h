@@ -20,7 +20,7 @@
 #include "command/rs_command_templates.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum RSFrameRateLinkerCommandType : uint16_t {
@@ -41,6 +41,6 @@ ADD_COMMAND(RSFrameRateLinkerUpdateRange,
     ARG(FRAME_RATE_LINKER, FRAME_RATE_LINKER_UPDATE_RANGE, RSFrameRateLinkerCommandHelper::UpdateRange,
         FrameRateLinkerId, FrameRateRange, int32_t))
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_FRAME_RATE_LINKER_COMMAND_H

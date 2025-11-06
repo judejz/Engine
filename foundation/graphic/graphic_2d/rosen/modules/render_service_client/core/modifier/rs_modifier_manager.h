@@ -25,7 +25,7 @@
 #include "common/rs_macros.h"
 #include "render_service_base/include/pipeline/rs_render_display_sync.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSModifier;
 class RSRenderAnimation;
@@ -74,6 +74,6 @@ private:
     friend class RSAnimatableProperty;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_MODIFIER_RS_MODIFIER_MANAGER_H

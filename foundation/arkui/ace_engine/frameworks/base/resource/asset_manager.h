@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct MediaFileInfo {
     std::string fileName;
     uint32_t offset = 0;
@@ -80,5 +80,5 @@ public:
 
     virtual bool GetFileInfo(const std::string& fileName, MediaFileInfo& fileInfo) const = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_RESOURCE_ASSET_MANAGER_H

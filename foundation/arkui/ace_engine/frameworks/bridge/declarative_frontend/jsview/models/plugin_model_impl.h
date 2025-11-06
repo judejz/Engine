@@ -20,8 +20,8 @@
 #include "bridge/declarative_frontend/jsview/js_interactable_view.h"
 #include "core/components_ng/pattern/plugin/plugin_model.h"
 
-namespace OHOS::Ace::Framework {
-class PluginModelImpl : public OHOS::Ace::PluginModel {
+namespace Keels::Ace::Framework {
+class PluginModelImpl : public Keels::Ace::PluginModel {
 public:
     void Create(const RequestPluginInfo& info) override;
     void SetOnComplete(std::function<void(const std::string&)>&& OnComplete) override;
@@ -31,5 +31,5 @@ public:
     void SetHeight(const Dimension& height) override;
     void SetWidth(const Dimension& width) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_PLUGIN_MODEL_IMPL_H

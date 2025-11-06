@@ -25,7 +25,7 @@
 using icu::Locale;
 using icu::LocaleBuilder;
 #endif
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 
@@ -802,4 +802,4 @@ bool ResConfigImpl::GetAppDarkRes() const
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

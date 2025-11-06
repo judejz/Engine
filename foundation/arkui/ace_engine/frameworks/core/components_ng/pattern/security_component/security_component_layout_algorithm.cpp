@@ -35,7 +35,7 @@ constexpr float TEXT_OUT_OF_WIDTH_PERCENT = 0.1f; // 10%
 constexpr float RANGE_RATIO = 1.414f;
 } // namespace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<LayoutWrapper> SecurityComponentLayoutAlgorithm::GetChildWrapper(
     LayoutWrapper* layoutWrapper, const std::string& tag)
 {
@@ -793,4 +793,4 @@ TextDirection SecurityComponentLayoutAlgorithm::GetTextDirection(LayoutWrapper* 
     }
     return TextDirection::LTR;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

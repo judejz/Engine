@@ -22,7 +22,7 @@
 
 #include "base/image/drawing_color_filter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class DrawingColorFilterPreview : public DrawingColorFilter {
 public:
     explicit DrawingColorFilterPreview(std::shared_ptr<Rosen::Drawing::ColorFilter> colorFilter)
@@ -35,6 +35,6 @@ private:
     std::shared_ptr<Rosen::Drawing::ColorFilter> colorFilter_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_DRAWING_COLOR_FILTER_PREVIEW_H

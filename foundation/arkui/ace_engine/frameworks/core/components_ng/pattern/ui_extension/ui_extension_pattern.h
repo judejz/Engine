@@ -50,26 +50,26 @@
     TAG_LOGF(AceLogTag::ACE_UIEXTENSIONCOMPONENT, "[@%{public}d][ID: %{public}d] " fmt, __LINE__, uiExtensionId_, \
         ##__VA_ARGS__)
 
-namespace OHOS::Accessibility {
+namespace Keels::Accessibility {
 class AccessibilityElementInfo;
 class AccessibilityEventInfo;
-} // namespace OHOS::Accessibility
+} // namespace Keels::Accessibility
 
-namespace OHOS::MMI {
+namespace Keels::MMI {
 class KeyEvent;
 class PointerEvent;
-} // namespace OHOS::MMI
+} // namespace Keels::MMI
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ModalUIExtensionProxy;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class AvoidArea;
 class RSTransaction;
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class UIExtensionProxy;
 class UIExtensionPattern : public Pattern {
     DECLARE_ACE_TYPE(UIExtensionPattern, Pattern);
@@ -87,7 +87,7 @@ public:
     {
         placeholderNode_ = placeholderNode;
     }
-    void UpdateWant(const RefPtr<OHOS::Ace::WantWrap>& wantWrap);
+    void UpdateWant(const RefPtr<Keels::Ace::WantWrap>& wantWrap);
     void UpdateWant(const AAFwk::Want& want);
 
     void OnWindowShow() override;
@@ -144,8 +144,8 @@ public:
     }
     int64_t WrapExtensionAbilityId(int64_t extensionOffset, int64_t abilityId) override;
     void DispatchOriginAvoidArea(const Rosen::AvoidArea& avoidArea, uint32_t type);
-    void SetWantWrap(const RefPtr<OHOS::Ace::WantWrap>& wantWrap);
-    RefPtr<OHOS::Ace::WantWrap> GetWantWrap();
+    void SetWantWrap(const RefPtr<Keels::Ace::WantWrap>& wantWrap);
+    RefPtr<Keels::Ace::WantWrap> GetWantWrap();
     bool IsShowPlaceholder()
     {
         return isShowPlaceholder_;
@@ -231,7 +231,7 @@ private:
     std::function<void()> bindModalCallback_;
     RefPtr<FrameNode> placeholderNode_ = nullptr;
 
-    RefPtr<OHOS::Ace::WantWrap> curWant_;
+    RefPtr<Keels::Ace::WantWrap> curWant_;
     RefPtr<FrameNode> contentNode_;
     RefPtr<SessionWrapper> sessionWrapper_;
     RefPtr<AccessibilitySessionAdapterUIExtension> accessibilitySessionAdapter_;
@@ -255,5 +255,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(UIExtensionPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_UI_EXTENSION_PATTERN_H

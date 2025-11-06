@@ -18,8 +18,8 @@
 
 #include "bridge/cj_frontend/cppview/native_view.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 bool LoadNativeViewNG(NativeView* view);
 bool LoadNativeViewClassic(NativeView* view);
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_PAGE_LOADER_H

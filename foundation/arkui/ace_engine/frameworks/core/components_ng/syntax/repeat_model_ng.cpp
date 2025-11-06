@@ -21,7 +21,7 @@
 #include "core/components_ng/syntax/repeat_node.h"
 #include "core/components_ng/syntax/syntax_item.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void RepeatModelNG::StartRender()
 {
@@ -79,4 +79,4 @@ void RepeatModelNG::OnMove(std::function<void(int32_t, int32_t)>&& onMove)
     CHECK_NULL_VOID(node);
     node->SetOnMove(std::move(onMove));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

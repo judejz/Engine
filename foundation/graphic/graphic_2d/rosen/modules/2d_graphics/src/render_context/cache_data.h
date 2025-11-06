@@ -24,7 +24,7 @@
 #include <unistd.h>
 #include <cstdint>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class CacheData {
 public:
@@ -174,5 +174,5 @@ private:
     std::string cacheDir_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_CACHE_DATA_H

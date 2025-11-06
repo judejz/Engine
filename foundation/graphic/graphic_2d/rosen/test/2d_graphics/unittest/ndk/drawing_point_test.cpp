@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class NativeDrawingPointTest : public testing::Test {
@@ -44,17 +44,17 @@ void NativeDrawingPointTest::TearDown() {}
  */
 HWTEST_F(NativeDrawingPointTest, NativeDrawingPointTest_PointGetAndSet001, TestSize.Level1)
 {
-    OH_Drawing_Point* centerPt = OH_Drawing_PointCreate(0, 0);
-    EXPECT_EQ(OH_Drawing_PointSet(nullptr, 150, 250), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    EXPECT_EQ(OH_Drawing_PointSet(centerPt, 150, 250), OH_DRAWING_SUCCESS); // 150: point's x, 250: point's y
+    Keels_Drawing_Point* centerPt = Keels_Drawing_PointCreate(0, 0);
+    EXPECT_EQ(Keels_Drawing_PointSet(nullptr, 150, 250), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    EXPECT_EQ(Keels_Drawing_PointSet(centerPt, 150, 250), KEELS_DRAWING_SUCCESS); // 150: point's x, 250: point's y
     float x, y;
-    EXPECT_EQ(OH_Drawing_PointGetX(centerPt, &x), OH_DRAWING_SUCCESS);
-    EXPECT_EQ(OH_Drawing_PointGetY(centerPt, &y), OH_DRAWING_SUCCESS);
+    EXPECT_EQ(Keels_Drawing_PointGetX(centerPt, &x), KEELS_DRAWING_SUCCESS);
+    EXPECT_EQ(Keels_Drawing_PointGetY(centerPt, &y), KEELS_DRAWING_SUCCESS);
 
     EXPECT_TRUE(IsScalarAlmostEqual(x, 150));
     EXPECT_TRUE(IsScalarAlmostEqual(y, 250));
-    OH_Drawing_PointDestroy(centerPt);
+    Keels_Drawing_PointDestroy(centerPt);
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 #include "testing_brush.h"
 #include "testing_path.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 enum class TestingPathDashStyle {
     TRANSLATE,
     ROTATE,
@@ -43,5 +43,5 @@ public:
         return std::make_shared<TestingPathEffect>();
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_PATH_EFFECT_H

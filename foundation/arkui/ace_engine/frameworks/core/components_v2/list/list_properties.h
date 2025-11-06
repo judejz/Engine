@@ -20,10 +20,12 @@
 
 #include "base/geometry/dimension.h"
 #include "base/utils/macros.h"
+#include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
-#include "core/components/scroll/scrollable.h"
+#include "core/gestures/drag_event.h"
+// #include "core/components/scroll/scrollable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace V2 {
 
@@ -125,6 +127,6 @@ using OnExitDeleteAreaEvent = std::function<void()>;
 using OnOffsetChangeFunc = std::function<void(int32_t)>;
 using OnStateChangedEvent = std::function<void(SwipeActionState)>;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_LIST_LIST_ITEM_GROUP_COMPONENT_H

@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class EglWrapperEntryTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -2335,4 +2335,4 @@ HWTEST_F(EglWrapperEntryTest, EglGetNativeClientBufferANDROIDImpl001, Level1)
     auto result = gWrapperHook.wrapper.eglGetNativeClientBufferANDROID(nullptr);
     ASSERT_EQ(EGL_FALSE, result);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

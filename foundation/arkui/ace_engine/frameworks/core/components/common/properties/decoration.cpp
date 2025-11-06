@@ -15,45 +15,7 @@
 
 #include "core/components/common/properties/decoration.h"
 
-namespace OHOS::Ace {
-
-void Decoration::SetContextAndCallback(
-    const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-{
-    backgroundColor_.SetContextAndCallback(context, callback);
-    border_.SetContextAndCallback(context, callback);
-    blurRadius_.SetContextAndCallback(context, callback);
-}
-
-void Decoration::AddShadow(const Shadow& shadow)
-{
-    shadows_.push_back(shadow);
-}
-
-void Decoration::ClearAllShadow()
-{
-    shadows_.clear();
-}
-
-Size Decoration::GetOccupiedSize(double dipScale) const
-{
-    return border_.GetLayoutSize(dipScale) + padding_.GetLayoutSizeInPx(dipScale);
-}
-
-Offset Decoration::GetOffset(double dipScale) const
-{
-    return border_.GetOffset(dipScale) + padding_.GetOffsetInPx(dipScale);
-}
-
-double Decoration::VerticalSpaceOccupied(double dipScale) const
-{
-    return border_.VerticalWidth(dipScale) + padding_.VerticalInPx(dipScale);
-}
-
-double Decoration::HorizontalSpaceOccupied(double dipScale) const
-{
-    return border_.HorizontalWidth(dipScale) + padding_.HorizontalInPx(dipScale);
-}
+namespace Keels::Ace {
 
 void Gradient::AddColor(const GradientColor& color)
 {
@@ -552,4 +514,4 @@ std::string CanvasPath2D::ToString() const
     return str;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

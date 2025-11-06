@@ -25,13 +25,13 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 /**
  * @class FormRendererDelegate
  * FormRendererDelegate interface is used to form renderer delegate.
  */
-class ACE_EXPORT IFormRendererDelegate : public OHOS::IRemoteBroker {
+class ACE_EXPORT IFormRendererDelegate : public Keels::IRemoteBroker {
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"ohos.ace.FormRendererDelegate")
 
@@ -44,7 +44,7 @@ public:
      * @param want The want.
      */
     virtual int32_t OnSurfaceCreate(const std::shared_ptr<Rosen::RSSurfaceNode>& surfaceNode,
-        const OHOS::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want) = 0;
+        const Keels::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want) = 0;
     /**
      * @brief OnSurfaceReuse.
      * @param surfaceId The surfaceNode ID.
@@ -52,7 +52,7 @@ public:
      * @param want The want.
      */
     virtual int32_t OnSurfaceReuse(
-        uint64_t surfaceId, const OHOS::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want)
+        uint64_t surfaceId, const Keels::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want)
     {
         return ERR_OK;
     }
@@ -111,5 +111,5 @@ public:
     };
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DELEGATE_INTERFACE_H

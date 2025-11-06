@@ -29,7 +29,7 @@
 #include "consumer_surface.h"
 #include "native_window.h"
 
-namespace OHOS {
+namespace Keels {
 struct ImageCacheSeq {
     ImageCacheSeq() : eglImage_(EGL_NO_IMAGE_KHR), eglSync_(EGL_NO_SYNC_KHR) {}
     EGLImageKHR eglImage_;
@@ -122,5 +122,5 @@ public:
 private:
     wptr<SurfaceImage> surfaceImage_;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_SURFACE_IMAGE_H

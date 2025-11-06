@@ -23,8 +23,8 @@
 #include "core/components_ng/pattern/checkbox/checkbox_model_ng.h"
 #endif
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 #ifdef CHECKBOX_SUPPORTED
 namespace {
@@ -149,7 +149,7 @@ void FfiCheckBoxCreateWithIndicator(const char* name, const char* group, void (*
     auto lambda = CJLambda::Create(indicatorBuilder);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     std::optional<std::function<void()>> customBuilderFunc = [func = std::move(lambda), node = targetNode]() {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         func();
     };
     CheckBoxModel::GetInstance()->Create(name, group, "Checkbox");

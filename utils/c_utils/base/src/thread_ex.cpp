@@ -19,7 +19,7 @@
 #include <iostream>
 #include "utils_log.h"
 
-namespace OHOS {
+namespace Keels {
 using ThreadFunc = int (*)(void*);
 using PThreadRoutine = void* (*) (void*);
 
@@ -207,4 +207,4 @@ int Thread::ThreadStart(void* args)
     return 0;
 }
 
-} // namespace OHOS
+} // namespace Keels

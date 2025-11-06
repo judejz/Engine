@@ -17,11 +17,8 @@
 
 #include "core/animation/animatable_data.h"
 #include "core/animation/property_animation.h"
-#include "core/components/box/render_box.h"
-#include "core/components/display/render_display.h"
-#include "core/components/positioned/render_positioned.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void AnimatableProperties::UpdatePropAnimation(const PropAnimationMap& propAnimations)
 {
@@ -804,4 +801,4 @@ Dimension AnimatableProperties::GetPositionBottom() const
     return renderNode->GetBottom();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

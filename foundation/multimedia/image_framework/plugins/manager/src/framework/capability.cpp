@@ -24,7 +24,7 @@
 #undef LOG_TAG
 #define LOG_TAG "Capability"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 using nlohmann::json;
 using std::map;
@@ -313,4 +313,4 @@ uint32_t Capability::AnalyzeStringSet(const json& capInfo, AttrData& attrData)
     return SUCCESS;
 }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

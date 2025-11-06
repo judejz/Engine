@@ -22,7 +22,7 @@
 #include "core/animation/curve.h"
 #include "core/components/common/properties/motion_path_option.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT NativeCurveHelper {
 public:
@@ -30,6 +30,6 @@ public:
     static Rosen::RSMotionPathOption ToNativeMotionPathOption(const MotionPathOption& option, bool pathNeedOrigin);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_NATIVE_CURVE_HELPER_H

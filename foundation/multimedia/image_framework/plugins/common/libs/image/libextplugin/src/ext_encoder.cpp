@@ -24,7 +24,7 @@
 #ifdef IMAGE_COLORSPACE_FLAG
 #include "color_space.h"
 #endif
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "astc_codec.h"
 #endif
 
@@ -43,7 +43,7 @@
 #include "metadata_accessor_factory.h"
 #include "pixel_convert_adapter.h"
 #include "string_ex.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #include "v1_0/buffer_handle_meta_key_type.h"
 #include "v1_0/cm_color_space.h"
@@ -69,10 +69,10 @@
 #undef LOG_TAG
 #define LOG_TAG "ExtEncoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 using namespace HDI::Display::Graphic::Common::V1_0;
 const std::map<PixelFormat, GraphicPixelFormat> SURFACE_FORMAT_MAP = {
     { PixelFormat::RGBA_8888, GRAPHIC_PIXEL_FMT_RGBA_8888 },
@@ -128,12 +128,12 @@ static const uint8_t NUM_3 = 3;
 static const uint8_t NUM_4 = 4;
 
 #ifdef HEIF_HW_ENCODE_ENABLE
-using namespace OHOS::HDI::Codec::Image::V2_0;
+using namespace Keels::HDI::Codec::Image::V2_0;
 static std::mutex g_codecMtx;
 static sptr<ICodecImage> g_codecMgr;
 class CodecHeifDeathRecipient : public IRemoteObject::DeathRecipient {
 public:
-    void OnRemoteDied(const wptr<OHOS::IRemoteObject>& object) override
+    void OnRemoteDied(const wptr<Keels::IRemoteObject>& object) override
     {
         IMAGE_LOGW("codec_image_service died");
         std::lock_guard<std::mutex> lk(g_codecMtx);
@@ -154,7 +154,7 @@ static sptr<ICodecImage> GetCodecManager()
         return nullptr;
     }
     bool isDeathRecipientAdded = false;
-    const sptr<OHOS::IRemoteObject>& remote = OHOS::HDI::hdi_objcast<ICodecImage>(g_codecMgr);
+    const sptr<Keels::IRemoteObject>& remote = Keels::HDI::hdi_objcast<ICodecImage>(g_codecMgr);
     if (remote) {
         sptr<CodecHeifDeathRecipient> deathCallBack(new CodecHeifDeathRecipient());
         isDeathRecipientAdded = remote->AddDeathRecipient(deathCallBack);
@@ -316,7 +316,7 @@ static uint32_t CreateAndWriteBlob(
 uint32_t ExtEncoder::PixelmapEncode(ExtWStream& wStream)
 {
     uint32_t error;
-#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGD("pixelmapEncode EncodeImageByPixelMap");
     error = EncodeImageByPixelMap(pixelmap_, opts_.needsPackProperties, wStream);
 #else
@@ -354,7 +354,7 @@ uint32_t ExtEncoder::FinalizeEncode()
     }
     ImageDataStatistics imageDataStatistics(
         "[ExtEncoder]FinalizeEncode imageFormat = %s, quality = %d", opts_.format.c_str(), opts_.quality);
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (IsAstc(opts_.format)) {
         AstcCodec astcEncoder;
         astcEncoder.SetAstcEncode(output_, opts_, pixelmap_);
@@ -512,7 +512,7 @@ uint32_t ExtEncoder::EncodeImageByPixelMap(PixelMap* pixelMap, bool needExif, Sk
             return ERR_IMAGE_ENCODE_FAILED;
         }
         rowStride = skInfo.minRowBytes64();
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
         if (pixelMap->GetAllocatorType() == AllocatorType::DMA_ALLOC) {
             SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*>(pixelMap->GetFd());
             rowStride = static_cast<uint64_t>(sbBuffer->GetStride());
@@ -537,7 +537,7 @@ uint32_t ExtEncoder::EncodeHeifByPixelmap(PixelMap* pixelmap, const PlEncodeOpti
         IMAGE_LOGE("EncodeHeifByPixelmap, invalid format:%{public}d", format);
         return ERR_IMAGE_INVALID_PARAMETER;
     }
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && \
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM) && \
     defined(HEIF_HW_ENCODE_ENABLE)
     sptr<SurfaceBuffer> surfaceBuffer;
     bool needConvertToSurfaceBuffer = pixelmap->GetAllocatorType() != AllocatorType::DMA_ALLOC;
@@ -588,7 +588,7 @@ void ExtEncoder::RecycleResources()
     tmpMemoryList_.clear();
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 static sptr<SurfaceBuffer> AllocSurfaceBuffer(
     int32_t width, int32_t height, uint32_t format = GRAPHIC_PIXEL_FMT_RGBA_8888)
 {
@@ -607,7 +607,7 @@ static sptr<SurfaceBuffer> AllocSurfaceBuffer(
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         return nullptr;
     }
     return sb;
@@ -1365,7 +1365,7 @@ std::shared_ptr<ImageItem> ExtEncoder::AssembleTmapImageItem(
     return item;
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 std::shared_ptr<ImageItem> ExtEncoder::AssemblePrimaryImageItem(
     sptr<SurfaceBuffer>& surfaceBuffer, const PlEncodeOptions& opts)
 {
@@ -1460,4 +1460,4 @@ bool ExtEncoder::AssembleExifMetaItem(std::vector<MetaItem>& metaItems)
 }
 #endif
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

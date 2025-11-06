@@ -20,7 +20,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT Vec3 {
 public:
@@ -42,13 +42,6 @@ public:
     }
 
     using RenderNodeAnimationCallback = std::function<void()>;
-
-    void SetContextAndCallbacks(const WeakPtr<PipelineBase>& context, RenderNodeAnimationCallback&& callback)
-    {
-        x_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
-        y_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
-        z_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
-    }
 
     float GetX() const
     {
@@ -113,6 +106,6 @@ private:
     AnimationOption animationOption_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_VEC3_H

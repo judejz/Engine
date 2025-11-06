@@ -20,7 +20,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class WebClient {
 public:
@@ -68,6 +68,6 @@ private:
     UpdateUrlCallback updateUrlCallback_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DECLARATION_WEB_WEB_CLIENT_H

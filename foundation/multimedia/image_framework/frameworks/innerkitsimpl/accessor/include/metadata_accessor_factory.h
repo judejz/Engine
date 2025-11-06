@@ -24,7 +24,7 @@
 #include "metadata_accessor.h"
 #include "metadata_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class MetadataAccessorFactory {
 public:
@@ -38,6 +38,6 @@ private:
     static EncodedFormat GetImageType(std::shared_ptr<MetadataStream>& stream);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_METADATA_ACCESSOR_FACTORY_H

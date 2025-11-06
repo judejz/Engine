@@ -19,7 +19,7 @@
 #include "frameworks/core/components_ng/pattern/recycle_view/recycle_view_model.h"
 #include "frameworks/core/components_ng/pattern/recycle_view/recycle_view_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<RecycleViewModel> RecycleViewModel::instance_ = nullptr;
 std::mutex RecycleViewModel::mutex_;
 
@@ -41,9 +41,9 @@ RecycleViewModel* RecycleViewModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSRecycleView::Create(const JSCallbackInfo& info)
 {
     if (Container::IsCurrentUseNewPipeline()) {
@@ -66,4 +66,4 @@ void JSRecycleView::JSBind(BindingTarget globalObj)
 
     JSClass<JSRecycleView>::InheritAndBind<JSContainerBase>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

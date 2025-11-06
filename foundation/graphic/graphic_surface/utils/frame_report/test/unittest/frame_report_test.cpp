@@ -33,7 +33,7 @@ static std::string FRT_SURFACE_NAME_EMPTY = "";
 static std::string FRT_SURFACE_NAME = "SurfaceTEST";
 } // namespace
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class FrameReportTest : public testing::Test {
 public:
     static void SetUpTestSuite(void);
@@ -261,4 +261,4 @@ HWTEST_F(FrameReportTest, NotifyFrameInfo001, Function | MediumTest | Level2)
     ASSERT_TRUE(Rosen::FrameReport::GetInstance().notifyFrameInfoFunc_ == nullptr);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

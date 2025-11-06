@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HdiOutputTest : public testing::Test {
 public:
@@ -314,4 +314,4 @@ HWTEST_F(HdiOutputTest, DumpFps001, Function | MediumTest | Level1)
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

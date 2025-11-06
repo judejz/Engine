@@ -21,7 +21,7 @@
 #include "event_runner.h"
 #include "thread_local_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class EventInnerRunner {
 public:
@@ -62,6 +62,6 @@ protected:
     std::thread::id threadId_;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EVENT_INNER_RUNNER_H

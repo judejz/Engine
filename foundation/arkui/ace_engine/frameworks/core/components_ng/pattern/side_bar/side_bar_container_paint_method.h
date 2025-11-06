@@ -21,7 +21,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SideBarContainerPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(SideBarContainerPaintMethod, NodePaintMethod)
 
@@ -41,6 +41,6 @@ private:
 
     bool needClipPadding_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SIDE_BAR_SIDE_BAR_CONTAINER_PAINT_METHOD_H

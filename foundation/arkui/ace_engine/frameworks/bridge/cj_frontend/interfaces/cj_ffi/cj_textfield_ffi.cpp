@@ -22,9 +22,9 @@
 #include "bridge/common/utils/utils.h"
 #include "core/components/text_field/textfield_theme.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 namespace {
 const std::vector<BorderStyle> BORDER_STYLES = { BorderStyle::SOLID, BorderStyle::DASHED, BorderStyle::DOTTED };
@@ -170,7 +170,7 @@ void FfiOHOSAceFrameworkTextFieldSetPlaceholderFont(
         sizeDime.SetValue(0.0);
     }
 
-    OHOS::Ace::Font font;
+    Keels::Ace::Font font;
 
     font.fontWeight = ConvertStrToFontWeight(weight);
     font.fontSize = sizeDime;
@@ -611,7 +611,7 @@ void FfiOHOSAceFrameworkTextFieldOnSubmit(void (*callback)(int32_t value))
 {
     WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto task = [func = CJLambda::Create(callback), node = targetNode](int32_t key, NG::TextFieldCommonEvent& event) {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         func(key);
     };
     TextFieldModel::GetInstance()->SetOnSubmit(task);
@@ -721,7 +721,7 @@ void FfiOHOSAceFrameworkTextFieldOnSubmitWithEvent(bool (*callback)(int32_t valu
 {
     WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto task = [func = CJLambda::Create(callback), node = targetNode](int32_t key, NG::TextFieldCommonEvent& event) {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         auto submitEvent = std::make_unique<CJSubmitEvent>();
         std::string text = event.GetText();
         size_t len = text.length() + 1;

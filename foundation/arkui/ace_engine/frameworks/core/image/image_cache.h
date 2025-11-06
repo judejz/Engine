@@ -29,7 +29,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/lru/count_limit_lru.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct CachedImage;
 class ImageObject;
@@ -100,7 +100,7 @@ private:
     std::list<CacheNode<RefPtr<NG::ImageData>>> dataCacheList_;
     std::unordered_map<std::string, std::list<CacheNode<RefPtr<NG::ImageData>>>::iterator> imageDataCache_;
 
-    std::atomic<size_t> dataSizeLimit_ = 0; // by default, image data before decoded cache is 0 MB.;
+    std::atomic<size_t> dataSizeLimit_ = 100 * 1024 * 1024; // by default, image data before decoded cache is 100 MB.;
     std::atomic<size_t> curDataSize_ = 0;
 
     std::mutex imgObjMutex_;
@@ -114,6 +114,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ImageCache);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_IMAGE_CACHE_H

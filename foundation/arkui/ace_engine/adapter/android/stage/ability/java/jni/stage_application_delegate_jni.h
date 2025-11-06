@@ -20,7 +20,7 @@
 
 #include "jni.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class StageApplicationDelegateJni {
@@ -32,7 +32,7 @@ public:
     static void SetNativeAssetManager(JNIEnv* env, jclass myclass, jobject assetManager);
     static void SetHapPath(JNIEnv* env, jclass myclass, jstring str);
     static void SetAssetsFileRelativePath(JNIEnv* env, jclass myclass, jstring str);
-    static void LaunchApplication(JNIEnv* env, jclass clazz, jboolean isCopyNativeLibs);
+    static void LaunchApplication(JNIEnv* env, jclass clazz, jboolean isCopyNativeLibs, jboolean usingThirdPartyFrontend);
     static void SetCacheDir(JNIEnv* env, jclass myclass, jstring str);
     static void SetFileDir(JNIEnv* env, jclass myclass, jstring str);
     static void SetAppLibDir(JNIEnv* env, jclass myclass, jstring str);
@@ -46,5 +46,5 @@ public:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ABILITY_JAVA_JNI_STAGE_APPLICATION_DELEGATE_JNI_H

@@ -21,7 +21,7 @@
 #include "command/rs_command_factory.h"
 #include "transaction/rs_marshalling_helper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSUIDirector;
 
@@ -119,6 +119,6 @@ private:
 #endif
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_COMMAND_TEMPLATES_H

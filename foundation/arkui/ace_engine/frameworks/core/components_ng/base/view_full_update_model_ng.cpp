@@ -19,7 +19,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/custom/custom_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<AceType> ViewFullUpdateModelNG::CreateNode(NodeInfo&& info)
 {
@@ -43,4 +43,4 @@ RefPtr<AceType> ViewFullUpdateModelNG::CreateNode(NodeInfo&& info)
     return composedNode;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

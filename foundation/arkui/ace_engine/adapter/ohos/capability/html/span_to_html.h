@@ -17,7 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_HTML_HTML_CONVERT_H
 
 #include "core/components_ng/pattern/text/span/span_string.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class SpanToHtml {
 public:
     static std::string ToHtml(const SpanString& spanString);
@@ -25,7 +25,7 @@ public:
 
 private:
     static std::string NormalStyleToHtml(
-        const NG::FontStyle& fontStyle, const OHOS::Ace::NG::TextLineStyle& textLineStyle);
+        const NG::FontStyle& fontStyle, const Keels::Ace::NG::TextLineStyle& textLineStyle);
     static std::string ImageToHtml(RefPtr<NG::SpanItem> item);
     static std::string FontStyleToHtml(const std::optional<Ace::FontStyle>& value);
     static std::string FontSizeToHtml(const std::optional<Dimension>& value);
@@ -39,15 +39,15 @@ private:
     static std::string ToHtml(const std::optional<std::vector<Shadow>>& shadows);
     static std::string ToHtml(const std::string& key, const std::optional<CalcDimension>& dimesion);
     static std::string ToHtml(const std::optional<ImageSpanSize>& size);
-    static std::string ToHtml(const std::optional<OHOS::Ace::TextAlign>& object);
-    static std::string ToHtml(const std::optional<OHOS::Ace::WordBreak>& object);
-    static std::string ToHtml(const std::optional<OHOS::Ace::TextOverflow>& object);
-    static std::string ToHtml(const std::optional<OHOS::Ace::NG::BorderRadiusProperty>& borderRadius);
-    static std::string ToHtml(const std::string& key, const std::optional<OHOS::Ace::NG::MarginProperty>& prop);
+    static std::string ToHtml(const std::optional<Keels::Ace::TextAlign>& object);
+    static std::string ToHtml(const std::optional<Keels::Ace::WordBreak>& object);
+    static std::string ToHtml(const std::optional<Keels::Ace::TextOverflow>& object);
+    static std::string ToHtml(const std::optional<Keels::Ace::NG::BorderRadiusProperty>& borderRadius);
+    static std::string ToHtml(const std::string& key, const std::optional<Keels::Ace::NG::MarginProperty>& prop);
     static std::string ToHtml(const std::optional<ImageFit>& objectFit);
     static std::string ToHtml(const std::optional<VerticalAlign>& verticalAlign);
-    static std::string ParagraphStyleToHtml(const OHOS::Ace::NG::TextLineStyle& textLineStyle);
-    static std::string LeadingMarginToHtml(const OHOS::Ace::NG::TextLineStyle& style);
+    static std::string ParagraphStyleToHtml(const Keels::Ace::NG::TextLineStyle& textLineStyle);
+    static std::string LeadingMarginToHtml(const Keels::Ace::NG::TextLineStyle& style);
     static int WriteLocalFile(RefPtr<PixelMap> pixelMap, std::string& filePath, std::string& fileUri);
     static std::string ToHtmlImgSizeAttribute(const std::string& key, const std::optional<CalcDimension>& dimesion);
 
@@ -66,5 +66,5 @@ private:
 
     static bool CreateDirectory(const std::string& path);
 };
-}; // namespace OHOS::Ace
+}; // namespace Keels::Ace
 #endif

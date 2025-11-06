@@ -18,10 +18,10 @@
 #include "mock_jpeg_hw_decode_flow.h"
 #include "image_system_properties.h"
 
-namespace OHOS::Media {
+namespace Keels::Media {
 using namespace testing::ext;
-using namespace OHOS::ImagePlugin;
-using namespace OHOS::HDI::Codec::Image::V2_0;
+using namespace Keels::ImagePlugin;
+using namespace Keels::HDI::Codec::Image::V2_0;
 
 class JpegHwDecoderTest : public testing::Test {
 public:
@@ -76,4 +76,4 @@ HWTEST_F(JpegHwDecoderTest, decode_ok, TestSize.Level1)
     }
     ASSERT_TRUE(ret);
 }
-} // namespace OHOS::Media
+} // namespace Keels::Media

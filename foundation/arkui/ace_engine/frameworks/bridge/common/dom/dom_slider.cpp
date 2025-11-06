@@ -23,7 +23,7 @@
 #include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMSlider::DOMSlider(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -187,4 +187,4 @@ void DOMSlider::PrepareSpecializedComponent()
     sliderChild_->InitStyle(GetTheme<SliderTheme>());
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -22,7 +22,7 @@
 #include "base/geometry/point.h"
 #include "base/geometry/size.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class Rect {
 public:
@@ -413,6 +413,6 @@ private:
     double height_ = 0.0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_RECT_H

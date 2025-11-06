@@ -18,7 +18,7 @@
 
 #include "base/geometry/ng/rect_t.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class GeometryProperty {
 public:
     GeometryProperty() = default;
@@ -60,6 +60,6 @@ private:
     friend class FrameProperty;
     friend class LayoutBox;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PROPERTIES_GEOMETRY_PROPERTY_H

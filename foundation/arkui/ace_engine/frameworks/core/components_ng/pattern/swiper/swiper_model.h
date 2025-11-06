@@ -24,12 +24,13 @@
 #include "base/utils/macros.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/declaration/swiper/swiper_declaration.h"
+#include "core/components/swiper/swiper_controller.h"
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 #include "core/components_ng/pattern/swiper/swiper_content_transition_proxy.h"
 #include "core/components_v2/inspector/inspector_composed_component.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct SwiperParameters {
     std::optional<Dimension> dimLeft;
@@ -149,6 +150,6 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SWIPER_SWIPER_MODEL_H

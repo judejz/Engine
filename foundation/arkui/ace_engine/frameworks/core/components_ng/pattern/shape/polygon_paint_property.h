@@ -19,14 +19,14 @@
 #include <array>
 #include <string>
 #include <vector>
-#include "core/components/shape/shape_component.h"
+#include "base/geometry/shape.h"
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/layout/layout_property.h"
 #include "core/components_ng/pattern/shape/shape_paint_property.h"
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT PolygonPaintProperty : public ShapePaintProperty {
     DECLARE_ACE_TYPE(PolygonPaintProperty, ShapePaintProperty);
@@ -83,6 +83,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(PolygonPaintProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_POLYGON_PAINT_PROPERTY_H

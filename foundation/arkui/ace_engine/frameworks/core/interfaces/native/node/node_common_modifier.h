@@ -18,7 +18,7 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUICommonModifier* GetCommonModifier();
 const CJUICommonModifier* GetCJUICommonModifier();
 
@@ -49,5 +49,5 @@ void ResetOnTouch(ArkUINodeHandle node);
 void ResetOnTouchIntercept(ArkUINodeHandle node);
 void ResetOnHover(ArkUINodeHandle node);
 void ResetOnMouse(ArkUINodeHandle node);
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 #endif // FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_COMMON_MODIFIER_H

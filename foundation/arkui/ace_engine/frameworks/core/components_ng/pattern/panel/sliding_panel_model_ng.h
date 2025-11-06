@@ -19,8 +19,8 @@
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/pattern/panel/sliding_panel_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT SlidingPanelModelNG : public OHOS::Ace::SlidingPanelModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT SlidingPanelModelNG : public Keels::Ace::SlidingPanelModel {
 public:
     void Create(bool isShow) override;
     void SetPanelType(PanelType type) override;
@@ -61,5 +61,5 @@ private:
         const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
     static RefPtr<LinearLayoutProperty> GetLinearLayoutProperty();
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_PANEL_SLIDING_PANEL_MODEL_NG_H

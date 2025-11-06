@@ -22,10 +22,10 @@
 #include "media_errors.h"
 #include "metadata_accessor.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 namespace {
 static const std::string IMAGE_GET_FILTER_AREA_HEIF_PATH = "/data/local/tmp/image/get_filter_area.heic";
@@ -438,4 +438,4 @@ HWTEST_F(ExifGetFilterAreaTest, GetFilterArea011, TestSize.Level3)
     }
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

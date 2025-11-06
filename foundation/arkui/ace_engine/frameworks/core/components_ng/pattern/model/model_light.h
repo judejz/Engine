@@ -20,10 +20,10 @@
 #include "base/geometry/quaternion.h"
 #include "base/geometry/vec3.h"
 #include "base/memory/ace_type.h"
-#include "core/pipeline/pipeline_context.h"
+#include "core/pipeline_ng/pipeline_context.h"
 #include "model_position.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum ModelLightType { INVALID_LIGHT = 0, DIRECTIONAL_LIGHT = 1, POINT_LIGHT = 2, SPOT_LIGHT = 3 };
 
 class ModelLight : public virtual AceType {
@@ -35,25 +35,17 @@ public:
           rotation_(rotation) {};
     ~ModelLight() override = default;
 
-    using RenderNodeAnimationCallback = std::function<void()>;
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, RenderNodeAnimationCallback&& callback)
-    {
-        intensity_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
-        color_.SetContextAndCallbacks(context, std::forward<RenderNodeAnimationCallback>(callback));
-        position_.SetContextAndCallbacks(context, std::forward<RenderNodeAnimationCallback>(callback));
-    }
-
     void SetLightType(ModelLightType type)
     {
         type_ = type;
     }
 
-    void SetColor(const OHOS::Ace::Vec3& color)
+    void SetColor(const Keels::Ace::Vec3& color)
     {
         color_ = color;
     }
 
-    void SetIntensity(const OHOS::Ace::AnimatableFloat& intensity)
+    void SetIntensity(const Keels::Ace::AnimatableFloat& intensity)
     {
         intensity_ = intensity;
     }
@@ -115,5 +107,5 @@ private:
     ModelPosition position_;
     Quaternion rotation_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_LIGHT_H

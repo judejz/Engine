@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/loading_progress/loading_progress_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 ArkUI_Uint32 GetLoadingProgressColor(ArkUINodeHandle node)
 {
@@ -104,4 +104,4 @@ const CJUILoadingProgressModifier* GetCJUILoadingProgressModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

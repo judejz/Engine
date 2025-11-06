@@ -20,11 +20,11 @@
 #include "core/components_ng/pattern/common_view/common_view_model.h"
 #include "frameworks/base/utils/macros.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT CommonViewModelNG : public OHOS::Ace::CommonViewModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT CommonViewModelNG : public Keels::Ace::CommonViewModel {
 public:
     void Create(bool isLayoutNode) override;
     static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_COMMON_VIEW_COMMON_VIEW_MODEL_NG_H

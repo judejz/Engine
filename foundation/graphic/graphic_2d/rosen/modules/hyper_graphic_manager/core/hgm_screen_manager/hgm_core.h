@@ -32,7 +32,7 @@
 #include "vsync_generator.h"
 #include "xml_parser.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class HgmFrameRateManager;
 using RefreshRateModeChangeCallback = std::function<void(int32_t)>;
 using RefreshRateUpdateCallback = std::function<void(int32_t)>;
@@ -270,5 +270,5 @@ private:
     bool doDirectComposition_ = false;
     bool enableDynamicMode_ = true;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // HGM_CORE_H

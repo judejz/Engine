@@ -92,7 +92,7 @@
 #include "adapter/ohos/entrance/ace_rosen_sync_task.h"
 #endif
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 constexpr uint32_t DIRECTION_KEY = 0b1000;
 constexpr uint32_t DENSITY_KEY = 0b0100;
@@ -125,8 +125,8 @@ const char* GetDeclarativeSharedLibrary()
 
 void InitResourceAndThemeManager(const RefPtr<PipelineBase>& pipelineContext, const RefPtr<AssetManager>& assetManager,
     const ColorScheme& colorScheme, const ResourceInfo& resourceInfo,
-    const std::shared_ptr<OHOS::AbilityRuntime::Context>& context,
-    const std::shared_ptr<OHOS::AppExecFwk::AbilityInfo>& abilityInfo, bool clearCache = false)
+    const std::shared_ptr<Keels::AbilityRuntime::Context>& context,
+    const std::shared_ptr<Keels::AppExecFwk::AbilityInfo>& abilityInfo, bool clearCache = false)
 {
     std::string bundleName = "";
     std::string moduleName = "";
@@ -192,7 +192,7 @@ void ReleaseStorageReference(void* sharedRuntime, NativeReference* storage)
 }
 } // namespace
 
-AceContainer::AceContainer(int32_t instanceId, FrontendType type, std::shared_ptr<OHOS::AppExecFwk::Ability> aceAbility,
+AceContainer::AceContainer(int32_t instanceId, FrontendType type, std::shared_ptr<Keels::AppExecFwk::Ability> aceAbility,
     std::unique_ptr<PlatformEventCallback> callback, bool useCurrentEventRunner, bool useNewPipeline)
     : instanceId_(instanceId), type_(type), aceAbility_(aceAbility), useCurrentEventRunner_(useCurrentEventRunner)
 {
@@ -213,8 +213,8 @@ AceContainer::AceContainer(int32_t instanceId, FrontendType type, std::shared_pt
 }
 
 AceContainer::AceContainer(int32_t instanceId, FrontendType type,
-    std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext,
-    std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
+    std::weak_ptr<Keels::AbilityRuntime::Context> runtimeContext,
+    std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
     bool useCurrentEventRunner, bool isSubAceContainer, bool useNewPipeline)
     : instanceId_(instanceId), type_(type), runtimeContext_(std::move(runtimeContext)),
       abilityInfo_(std::move(abilityInfo)), useCurrentEventRunner_(useCurrentEventRunner),
@@ -236,8 +236,8 @@ AceContainer::AceContainer(int32_t instanceId, FrontendType type,
 
 // for DynamicComponent
 AceContainer::AceContainer(int32_t instanceId, FrontendType type,
-    std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext,
-    std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
+    std::weak_ptr<Keels::AbilityRuntime::Context> runtimeContext,
+    std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
     std::shared_ptr<TaskWrapper> taskWrapper, bool useCurrentEventRunner, bool isSubAceContainer, bool useNewPipeline)
     : instanceId_(instanceId), type_(type), runtimeContext_(std::move(runtimeContext)),
       abilityInfo_(std::move(abilityInfo)), useCurrentEventRunner_(useCurrentEventRunner),
@@ -377,7 +377,7 @@ void AceContainer::InitializeFrontend()
             }
             frontend_ = AceType::Claim(reinterpret_cast<Frontend*>(cjFrontend));
         } else {
-            frontend_ = OHOS::Ace::Platform::AceContainer::GetContainer(parentId_)->GetFrontend();
+            frontend_ = Keels::Ace::Platform::AceContainer::GetContainer(parentId_)->GetFrontend();
             return;
         }
     } else {
@@ -732,7 +732,7 @@ void AceContainer::InitializeCallback()
     ACE_DCHECK(aceView_ && taskExecutor_ && pipelineContext_);
     auto&& touchEventCallback = [context = pipelineContext_, id = instanceId_](const TouchEvent& event,
                                     const std::function<void()>& markProcess,
-                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                    const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->CheckAndLogLastReceivedTouchEventInfo(event.touchEventId, event.type);
         auto touchTask = [context, event, markProcess, node]() {
@@ -762,7 +762,7 @@ void AceContainer::InitializeCallback()
 
     auto&& mouseEventCallback = [context = pipelineContext_, id = instanceId_](const MouseEvent& event,
                                     const std::function<void()>& markProcess,
-                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                    const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->CheckAndLogLastReceivedMouseEventInfo(event.touchEventId, event.action);
         auto mouseTask = [context, event, markProcess, node]() {
@@ -787,7 +787,7 @@ void AceContainer::InitializeCallback()
 
     auto&& axisEventCallback = [context = pipelineContext_, id = instanceId_](const AxisEvent& event,
                                    const std::function<void()>& markProcess,
-                                   const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                   const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->CheckAndLogLastReceivedAxisEventInfo(event.touchEventId, event.action);
         auto axisTask = [context, event, markProcess, node]() {
@@ -945,7 +945,7 @@ void AceContainer::InitializeCallback()
 }
 
 void AceContainer::CreateContainer(int32_t instanceId, FrontendType type, const std::string& instanceName,
-    std::shared_ptr<OHOS::AppExecFwk::Ability> aceAbility, std::unique_ptr<PlatformEventCallback> callback,
+    std::shared_ptr<Keels::AppExecFwk::Ability> aceAbility, std::unique_ptr<PlatformEventCallback> callback,
     bool useCurrentEventRunner, bool useNewPipeline)
 {
     auto aceContainer = AceType::MakeRefPtr<AceContainer>(
@@ -994,7 +994,7 @@ void AceContainer::DestroyContainer(int32_t instanceId, const std::function<void
 }
 
 void AceContainer::SetView(const RefPtr<AceView>& view, double density, int32_t width, int32_t height,
-    sptr<OHOS::Rosen::Window> rsWindow, UIEnvCallback callback)
+    sptr<Keels::Rosen::Window> rsWindow, UIEnvCallback callback)
 {
     CHECK_NULL_VOID(view);
     auto container = AceType::DynamicCast<AceContainer>(AceEngine::Get().GetContainer(view->GetInstanceId()));
@@ -1013,7 +1013,7 @@ void AceContainer::SetView(const RefPtr<AceView>& view, double density, int32_t 
 }
 
 UIContentErrorCode AceContainer::SetViewNew(
-    const RefPtr<AceView>& view, double density, float width, float height, sptr<OHOS::Rosen::Window> rsWindow)
+    const RefPtr<AceView>& view, double density, float width, float height, sptr<Keels::Rosen::Window> rsWindow)
 {
 #ifdef ENABLE_ROSEN_BACKEND
     CHECK_NULL_RETURN(view, UIContentErrorCode::NULL_POINTER);
@@ -1035,7 +1035,7 @@ UIContentErrorCode AceContainer::SetViewNew(
 #endif
 }
 
-void AceContainer::SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window> uiWindow)
+void AceContainer::SetUIWindow(int32_t instanceId, sptr<Keels::Rosen::Window> uiWindow)
 {
     CHECK_NULL_VOID(uiWindow);
     auto container = AceType::DynamicCast<AceContainer>(AceEngine::Get().GetContainer(instanceId));
@@ -1043,21 +1043,21 @@ void AceContainer::SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window> uiW
     container->SetUIWindowInner(uiWindow);
 }
 
-sptr<OHOS::Rosen::Window> AceContainer::GetUIWindow(int32_t instanceId)
+sptr<Keels::Rosen::Window> AceContainer::GetUIWindow(int32_t instanceId)
 {
     auto container = AceType::DynamicCast<AceContainer>(AceEngine::Get().GetContainer(instanceId));
     CHECK_NULL_RETURN(container, nullptr);
     return container->GetUIWindowInner();
 }
 
-OHOS::AppExecFwk::Ability* AceContainer::GetAbility(int32_t instanceId)
+Keels::AppExecFwk::Ability* AceContainer::GetAbility(int32_t instanceId)
 {
     auto container = AceType::DynamicCast<AceContainer>(AceEngine::Get().GetContainer(instanceId));
     CHECK_NULL_RETURN(container, nullptr);
     return container->GetAbilityInner().lock().get();
 }
 
-OHOS::AbilityRuntime::Context* AceContainer::GetRuntimeContext(int32_t instanceId)
+Keels::AbilityRuntime::Context* AceContainer::GetRuntimeContext(int32_t instanceId)
 {
     auto container = AceType::DynamicCast<AceContainer>(AceEngine::Get().GetContainer(instanceId));
     CHECK_NULL_RETURN(container, nullptr);
@@ -1900,7 +1900,7 @@ void AceContainer::AttachView(std::shared_ptr<Window> window, const RefPtr<AceVi
     auto initThemeManagerTask = [pipelineContext = pipelineContext_, assetManager = assetManager_,
                                     colorScheme = colorScheme_, resourceInfo = resourceInfo_,
                                     context = runtimeContext_.lock(), abilityInfo = abilityInfo_.lock()]() {
-        ACE_SCOPED_TRACE("OHOS::LoadThemes()");
+        ACE_SCOPED_TRACE("Keels::LoadThemes()");
 
         if (SystemProperties::GetResourceDecoupling()) {
             InitResourceAndThemeManager(pipelineContext, assetManager, colorScheme, resourceInfo, context, abilityInfo);
@@ -1960,22 +1960,22 @@ void AceContainer::AttachView(std::shared_ptr<Window> window, const RefPtr<AceVi
 #endif
 }
 
-void AceContainer::SetUIWindowInner(sptr<OHOS::Rosen::Window> uiWindow)
+void AceContainer::SetUIWindowInner(sptr<Keels::Rosen::Window> uiWindow)
 {
     uiWindow_ = uiWindow;
 }
 
-sptr<OHOS::Rosen::Window> AceContainer::GetUIWindowInner() const
+sptr<Keels::Rosen::Window> AceContainer::GetUIWindowInner() const
 {
     return uiWindow_;
 }
 
-std::weak_ptr<OHOS::AppExecFwk::Ability> AceContainer::GetAbilityInner() const
+std::weak_ptr<Keels::AppExecFwk::Ability> AceContainer::GetAbilityInner() const
 {
     return aceAbility_;
 }
 
-std::weak_ptr<OHOS::AbilityRuntime::Context> AceContainer::GetRuntimeContextInner() const
+std::weak_ptr<Keels::AbilityRuntime::Context> AceContainer::GetRuntimeContextInner() const
 {
     return runtimeContext_;
 }
@@ -2121,7 +2121,7 @@ void AceContainer::InitWindowCallback()
     });
 }
 
-NG::SafeAreaInsets AceContainer::GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType type)
+NG::SafeAreaInsets AceContainer::GetViewSafeAreaByType(Keels::Rosen::AvoidAreaType type)
 {
     CHECK_NULL_RETURN(uiWindow_, {});
     Rosen::AvoidArea avoidArea;
@@ -2157,7 +2157,7 @@ NG::SafeAreaInsets AceContainer::GetKeyboardSafeArea()
     return {};
 }
 
-std::shared_ptr<OHOS::AbilityRuntime::Context> AceContainer::GetAbilityContextByModule(
+std::shared_ptr<Keels::AbilityRuntime::Context> AceContainer::GetAbilityContextByModule(
     const std::string& bundle, const std::string& module)
 {
     auto context = runtimeContext_.lock();
@@ -2418,7 +2418,7 @@ void AceContainer::UpdateConfiguration(const ParsedConfig& parsedConfig, const s
         front->OnConfigurationUpdated(configuration);
     }
 #ifdef PLUGIN_COMPONENT_SUPPORTED
-    OHOS::Ace::PluginManager::GetInstance().UpdateConfigurationInPlugin(resConfig, taskExecutor_);
+    Keels::Ace::PluginManager::GetInstance().UpdateConfigurationInPlugin(resConfig, taskExecutor_);
 #endif
     NotifyConfigurationChange(!parsedConfig.deviceAccess.empty(), configurationChange);
     NotifyConfigToSubContainers(parsedConfig, configuration);
@@ -3132,4 +3132,4 @@ void AceContainer::UpdateResourceDensity(double density)
     }
     SetResourceConfiguration(resConfig);
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

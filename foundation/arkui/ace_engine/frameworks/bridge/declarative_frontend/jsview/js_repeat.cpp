@@ -20,15 +20,15 @@
 #include "bridge/declarative_frontend/jsview/js_repeat.h"
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RepeatModel* RepeatModel::GetInstance()
 {
     static NG::RepeatModelNG instance;
     return &instance;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSRepeat::StartRender()
 {
@@ -124,4 +124,4 @@ void JSRepeat::JSBind(BindingTarget globalObj)
     JSClass<JSRepeat>::Bind<>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

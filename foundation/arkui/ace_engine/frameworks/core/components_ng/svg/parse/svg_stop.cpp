@@ -15,9 +15,9 @@
 
 #include "frameworks/core/components_ng/svg/parse/svg_stop.h"
 
-#include "frameworks/core/components/declaration/svg/svg_stop_declaration.h"
+#include "bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 const char DOM_SVG_SRC_STOP_COLOR[] = "stop-color";
@@ -72,4 +72,4 @@ bool SvgStop::ParseAndSetSpecializedAttr(const std::string& name, const std::str
     return false;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

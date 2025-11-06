@@ -40,7 +40,7 @@
 #include "common/rs_macros.h"
 #include "impl_interface/core_canvas_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API SkiaCanvas : public CoreCanvasImpl {
@@ -182,5 +182,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

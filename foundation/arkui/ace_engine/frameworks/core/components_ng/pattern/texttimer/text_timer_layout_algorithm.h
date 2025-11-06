@@ -19,7 +19,7 @@
 #include "core/components/common/properties/alignment.h"
 #include "core/components_ng/layout/box_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT TextTimerLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(TextTimerLayoutAlgorithm, BoxLayoutAlgorithm);
 
@@ -31,5 +31,5 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(TextTimerLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_TIMER_TEXT_TIMER_LAYOUT_ALGORITHM_H

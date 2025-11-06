@@ -24,7 +24,7 @@
 #include "base/utils/utils.h"
 #include "core/common/ace_application_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 DumpLog::DumpLog() = default;
 DumpLog::~DumpLog() = default;
@@ -150,4 +150,4 @@ void DumpLog::OutPutDefault()
     result_.clear();
     ostream_->flush();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

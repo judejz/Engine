@@ -33,7 +33,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace {
 constexpr int32_t MAX_SIZE = 32;
 typedef struct VSyncTimeStamps {
@@ -438,4 +438,4 @@ HWTEST_F(VSyncLTPOTest, ChangeRefreshRateTest, Function | MediumTest | Level2)
         Process2();
     }
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

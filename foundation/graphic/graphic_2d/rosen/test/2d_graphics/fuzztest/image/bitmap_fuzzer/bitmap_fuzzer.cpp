@@ -23,7 +23,7 @@
 #include "image/bitmap.h"
 #include "draw/color.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -214,18 +214,18 @@ bool BitmapFuzzTest007(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::BitmapFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::BitmapFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::BitmapFuzzTest003(data, size);
-    OHOS::Rosen::Drawing::BitmapFuzzTest004(data, size);
-    OHOS::Rosen::Drawing::BitmapFuzzTest005(data, size);
-    OHOS::Rosen::Drawing::BitmapFuzzTest006(data, size);
-    OHOS::Rosen::Drawing::BitmapFuzzTest007(data, size);
+    Keels::Rosen::Drawing::BitmapFuzzTest001(data, size);
+    Keels::Rosen::Drawing::BitmapFuzzTest002(data, size);
+    Keels::Rosen::Drawing::BitmapFuzzTest003(data, size);
+    Keels::Rosen::Drawing::BitmapFuzzTest004(data, size);
+    Keels::Rosen::Drawing::BitmapFuzzTest005(data, size);
+    Keels::Rosen::Drawing::BitmapFuzzTest006(data, size);
+    Keels::Rosen::Drawing::BitmapFuzzTest007(data, size);
     return 0;
 }

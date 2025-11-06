@@ -19,7 +19,7 @@
 #include "bridge/declarative_frontend/jsview/models/calendar_controller_model_impl.h"
 #include "core/components_ng/pattern/calendar/calendar_controller_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<CalendarControllerModel> CalendarControllerModel::instance_ = nullptr;
 std::mutex CalendarControllerModel::mutex_;
 
@@ -41,9 +41,9 @@ CalendarControllerModel* CalendarControllerModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSCalendarController::JSBind(BindingTarget globalObj)
 {
     JSClass<JSCalendarController>::Declare("CalendarController");
@@ -89,4 +89,4 @@ void JSCalendarController::GoTo(const JSCallbackInfo& info)
     ConvertFromJSValue(obj->GetProperty("day"), day);
     CalendarControllerModel::GetInstance()->GoTo(year, month, day, controller_);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

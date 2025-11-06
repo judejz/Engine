@@ -34,10 +34,9 @@
 #include "core/event/ace_events.h"
 #include "core/event/mouse_event.h"
 #include "core/event/touch_event.h"
-#include "core/pipeline/pipeline_context.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 PlatformPattern::PlatformPattern(AceLogTag tag, int32_t platformId) : tag_(tag), platformId_(platformId)
 {
     PLATFORM_LOGI("The PlatformPattern is created");
@@ -307,4 +306,4 @@ int32_t PlatformPattern::GetInstanceId()
 {
     return instanceId_;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

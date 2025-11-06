@@ -30,7 +30,7 @@
 
 #include "draw/paint.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 const int MAX_PAINTS_NUMBER = 2;
@@ -56,5 +56,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -26,7 +26,7 @@
 #include "program.h"
 #include "ec_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class FILTER_TYPE { INPUT, ALGOFILTER, MEGERFILTER, OUTPUT };
 
@@ -64,5 +64,5 @@ protected:
     std::shared_ptr<Filter> next_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // FILTER_H

@@ -19,7 +19,7 @@
 #include "pipeline/rs_render_thread_visitor.h"
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRootRenderNodeTest : public testing::Test {
 public:
@@ -114,4 +114,4 @@ HWTEST_F(RSRootRenderNodeTest, QuickPrepare, TestSize.Level1)
     ASSERT_TRUE(true);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

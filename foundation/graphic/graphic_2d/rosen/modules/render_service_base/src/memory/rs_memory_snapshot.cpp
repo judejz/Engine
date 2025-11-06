@@ -14,7 +14,7 @@
  */
 #include "memory/rs_memory_snapshot.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 MemorySnapshot& MemorySnapshot::Instance()
@@ -106,4 +106,4 @@ void MemorySnapshot::InitMemoryLimit(
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -23,7 +23,7 @@
 #include "core/common/container.h"
 #include "frameworks/bridge/declarative_frontend/engine/functions/js_clipboard_function.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSClipboard::JSBind(BindingTarget globalObj)
 {
@@ -85,4 +85,4 @@ void JSClipboard::Clear()
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

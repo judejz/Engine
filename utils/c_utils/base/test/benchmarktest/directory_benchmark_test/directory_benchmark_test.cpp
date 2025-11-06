@@ -24,7 +24,7 @@
 #include "benchmark_assert.h"
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 class BenchmarkDirectoryTest : public benchmark::Fixture {
@@ -552,6 +552,6 @@ BENCHMARK_F(BenchmarkDirectoryTest, testTransformFileName001)(benchmark::State& 
 }
 #endif
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

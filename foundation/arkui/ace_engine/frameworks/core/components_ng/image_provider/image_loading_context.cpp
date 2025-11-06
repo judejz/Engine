@@ -34,7 +34,7 @@
 #include "core/components_ng/image_provider/adapter/rosen/drawing_image_data.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 RefPtr<ImageData> QueryDataFromCache(const ImageSourceInfo& src, bool& dataHit)
@@ -606,4 +606,4 @@ int32_t ImageLoadingContext::GetFrameCount() const
     return imageObj_ ? imageObj_->GetFrameCount() : 0;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

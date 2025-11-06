@@ -23,14 +23,15 @@
 #include "base/memory/referenced.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
-#include "core/components/scroll_bar/scroll_bar_proxy.h"
+#include "core/components/scroll/scroll_controller_base.h"
+#include "core/components/scroll_bar/scroll_proxy.h"
 #include "core/components_ng/pattern/grid/grid_layout_options.h"
 #include "core/components_ng/pattern/grid/grid_constants.h"
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
-#include "core/components_v2/grid/grid_position_controller.h"
 #include "core/event/ace_events.h"
+#include "core/gestures/drag_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT GridModel {
 public:
@@ -90,5 +91,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_MODEL_H

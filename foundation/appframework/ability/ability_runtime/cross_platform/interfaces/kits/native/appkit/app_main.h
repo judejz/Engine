@@ -26,7 +26,7 @@
 #include "event_handler.h"
 
 class NativeReference;
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 using Want = AAFwk::Want;
@@ -35,7 +35,7 @@ public:
     AppMain();
     ~AppMain();
     static std::shared_ptr<AppMain> GetInstance();
-    void LaunchApplication(bool isCopyNativeLibs = true);
+    void LaunchApplication(bool isCopyNativeLibs = true, bool usingThirdPartyFrontend = false);
     void DispatchOnCreate(const std::string& instanceName, const std::string& params);
     void DispatchOnNewWant(const std::string& instanceName);
     void DispatchOnForeground(const std::string& instanceName);
@@ -67,19 +67,19 @@ private:
         const std::string& testRunerName, const std::string& timeout);
     void HandleDispatchOnAbilityResult(
         const std::string& instanceName, int32_t requestCode, int32_t resultCode, const std::string& resultWant);
-    void WarmUp();
 
 private:
     std::shared_ptr<Application> application_ = nullptr;
     std::shared_ptr<AppExecFwk::BundleContainer> bundleContainer_ = nullptr;
     std::shared_ptr<AppExecFwk::EventHandler> eventHandler_ = nullptr;
-    std::shared_ptr<OHOS::AppExecFwk::EventRunner> runner_ = nullptr;
+    std::shared_ptr<Keels::AppExecFwk::EventRunner> runner_ = nullptr;
     int32_t pid_ { 0 };
     int32_t uid_ { 0 };
+    bool usingThirdPartyFrontend_ { false };
     static std::shared_ptr<AppMain> instance_;
     static std::mutex mutex_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_APP_MAIN_H

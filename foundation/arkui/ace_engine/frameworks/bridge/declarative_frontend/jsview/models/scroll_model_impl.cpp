@@ -24,7 +24,7 @@
 #include "core/components/scroll/scroll_component.h"
 #include "core/components_ng/pattern/scroll/scroll_event_hub.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const std::vector<DisplayMode> DISPLAY_MODE = { DisplayMode::OFF, DisplayMode::AUTO, DisplayMode::ON };
 } // namespace
@@ -32,7 +32,7 @@ const std::vector<DisplayMode> DISPLAY_MODE = { DisplayMode::OFF, DisplayMode::A
 void ScrollModelImpl::Create()
 {
     RefPtr<Component> child;
-    auto scrollComponent = AceType::MakeRefPtr<OHOS::Ace::ScrollComponent>(child);
+    auto scrollComponent = AceType::MakeRefPtr<Keels::Ace::ScrollComponent>(child);
     ViewStackProcessor::GetInstance()->ClaimElementId(scrollComponent);
     auto positionController = AceType::MakeRefPtr<ScrollPositionController>();
     scrollComponent->SetScrollPositionController(positionController);
@@ -164,4 +164,4 @@ void ScrollModelImpl::SetHasHeight(bool hasHeight)
     JSViewSetProperty(&ScrollComponent::SetHasHeight, hasHeight);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

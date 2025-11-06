@@ -19,7 +19,7 @@
 #include "base/geometry/dimension.h"
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/loading_progress/loading_progress_base.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t DEFAULT_INDEX = 3;
 constexpr uint32_t SIZE = 6;
@@ -144,5 +144,5 @@ private:
         return (maxOutput - minOutPut) * inputScale + minOutPut;
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LOADING_PROGRESS_LOADING_PROGRESS_UTILLL_H

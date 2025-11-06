@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/text_field/text_content_type.h"
 #include "core/components_ng/property/safe_area_insets.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct TextFieldInfo {
     int32_t nodeId = -1;
@@ -60,9 +60,6 @@ public:
     }
 
     void AvoidKeyboardInSheet(const RefPtr<FrameNode>& textField);
-
-    void MovePage(int32_t pageId, const Offset& rootRect, double offsetHeight) override {}
-    void RemovePageId(int32_t pageId) override {}
 
     WeakPtr<Pattern>& GetOnFocusTextField()
     {
@@ -276,6 +273,6 @@ private:
     double laterAvoidHeight_ = 0.0;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_TEXT_FIELD_MANAGER_H

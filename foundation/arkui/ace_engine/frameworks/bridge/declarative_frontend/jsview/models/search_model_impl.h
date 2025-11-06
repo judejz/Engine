@@ -22,9 +22,9 @@
 #include "core/components/text_field/text_field_component.h"
 #include "core/components_ng/pattern/search/search_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT SearchModelImpl : public OHOS::Ace::SearchModel {
+class ACE_EXPORT SearchModelImpl : public Keels::Ace::SearchModel {
 public:
     RefPtr<TextFieldControllerBase> Create(const std::optional<std::string>& value,
         const std::optional<std::string>& placeholder, const std::optional<std::string>& icon) override;
@@ -43,7 +43,7 @@ public:
     void SetCancelSymbolIcon(std::function<void(WeakPtr<NG::FrameNode>)> iconSymbol) override {}
     void SetCancelDefaultIcon() override {}
     void SetCancelImageIcon(NG::IconOptions& iconOptions) override {}
-    void SetCancelButtonStyle(OHOS::Ace::CancelButtonStyle cancelButtonStyle) override {}
+    void SetCancelButtonStyle(Keels::Ace::CancelButtonStyle cancelButtonStyle) override {}
     void SetCancelIconSize(const Dimension& value) override {}
     void SetCancelIconColor(const Color& color) override {}
     void SetSearchButtonFontSize(const Dimension& value) override {}
@@ -86,14 +86,14 @@ private:
         const RefPtr<TextFieldTheme>& theme);
     void UpdateDecorationStyle(const RefPtr<BoxComponent>& boxComponent, const RefPtr<TextFieldComponent>& component,
         const Border& boxBorder, bool hasBoxRadius);
-    void InitializeComponent(OHOS::Ace::RefPtr<OHOS::Ace::SearchComponent>& searchComponent,
-        OHOS::Ace::RefPtr<OHOS::Ace::TextFieldComponent>& textFieldComponent,
-        const OHOS::Ace::RefPtr<OHOS::Ace::SearchTheme>& searchTheme,
-        const OHOS::Ace::RefPtr<OHOS::Ace::TextFieldTheme>& textFieldTheme);
-    void PrepareSpecializedComponent(OHOS::Ace::RefPtr<OHOS::Ace::SearchComponent>& searchComponent,
-        OHOS::Ace::RefPtr<OHOS::Ace::TextFieldComponent>& textFieldComponent);
+    void InitializeComponent(Keels::Ace::RefPtr<Keels::Ace::SearchComponent>& searchComponent,
+        Keels::Ace::RefPtr<Keels::Ace::TextFieldComponent>& textFieldComponent,
+        const Keels::Ace::RefPtr<Keels::Ace::SearchTheme>& searchTheme,
+        const Keels::Ace::RefPtr<Keels::Ace::TextFieldTheme>& textFieldTheme);
+    void PrepareSpecializedComponent(Keels::Ace::RefPtr<Keels::Ace::SearchComponent>& searchComponent,
+        Keels::Ace::RefPtr<Keels::Ace::TextFieldComponent>& textFieldComponent);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_SEARCH_MODEL_IMPL_H

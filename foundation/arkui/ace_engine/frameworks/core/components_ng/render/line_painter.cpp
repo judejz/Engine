@@ -20,7 +20,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components_ng/render/shape_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void LinePainter::DrawLine(RSCanvas& canvas, const LinePaintProperty& linePaintProperty, OffsetF offset)
 {
     RSPen pen;
@@ -35,4 +35,4 @@ void LinePainter::DrawLine(RSCanvas& canvas, const LinePaintProperty& linePaintP
     canvas.DrawLine(ToRSPoint(startPoint_ + offset), ToRSPoint(endPoint_ + offset));
     canvas.DetachPen();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

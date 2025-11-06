@@ -19,9 +19,8 @@
 #include <functional>
 
 #include "base/memory/ace_type.h"
-#include "core/pipeline/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class RenderNode;
 
@@ -55,6 +54,6 @@ private:
     RequestRotationImpl requestRotationImpl_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_ROTATION_CONTROLLER_H

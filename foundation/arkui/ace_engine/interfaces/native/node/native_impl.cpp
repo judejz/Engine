@@ -31,115 +31,115 @@ constexpr int32_t CURRENT_NATIVE_NODE_API_VERSION = 1;
 
 ArkUI_NativeNodeAPI_Compatible nodeImpl_compatible = {
     CURRENT_NATIVE_NODE_API_VERSION,
-    OHOS::Ace::NodeModel::CreateNode,
-    OHOS::Ace::NodeModel::DisposeNode,
-    OHOS::Ace::NodeModel::AddChild,
-    OHOS::Ace::NodeModel::RemoveChild,
-    OHOS::Ace::NodeModel::InsertChildAfter,
-    OHOS::Ace::NodeModel::InsertChildBefore,
-    OHOS::Ace::NodeModel::InsertChildAt,
-    OHOS::Ace::NodeModel::SetAttribute,
-    OHOS::Ace::NodeModel::GetAttribute,
-    OHOS::Ace::NodeModel::ResetAttribute,
-    OHOS::Ace::NodeModel::RegisterNodeEvent,
-    OHOS::Ace::NodeModel::UnregisterNodeEvent,
-    OHOS::Ace::NodeModel::RegisterOnEvent,
-    OHOS::Ace::NodeModel::UnregisterOnEvent,
-    OHOS::Ace::NodeModel::MarkDirty,
+    Keels::Ace::NodeModel::CreateNode,
+    Keels::Ace::NodeModel::DisposeNode,
+    Keels::Ace::NodeModel::AddChild,
+    Keels::Ace::NodeModel::RemoveChild,
+    Keels::Ace::NodeModel::InsertChildAfter,
+    Keels::Ace::NodeModel::InsertChildBefore,
+    Keels::Ace::NodeModel::InsertChildAt,
+    Keels::Ace::NodeModel::SetAttribute,
+    Keels::Ace::NodeModel::GetAttribute,
+    Keels::Ace::NodeModel::ResetAttribute,
+    Keels::Ace::NodeModel::RegisterNodeEvent,
+    Keels::Ace::NodeModel::UnregisterNodeEvent,
+    Keels::Ace::NodeModel::RegisterOnEvent,
+    Keels::Ace::NodeModel::UnregisterOnEvent,
+    Keels::Ace::NodeModel::MarkDirty,
 };
 
-ArkUI_NativeNodeAPI_1 nodeImpl_1 = {
+Keels_ArkUI_NativeNodeAPI_1 nodeImpl_1 = {
     CURRENT_NATIVE_NODE_API_VERSION,
-    OHOS::Ace::NodeModel::CreateNode,
-    OHOS::Ace::NodeModel::DisposeNode,
-    OHOS::Ace::NodeModel::AddChild,
-    OHOS::Ace::NodeModel::RemoveChild,
-    OHOS::Ace::NodeModel::InsertChildAfter,
-    OHOS::Ace::NodeModel::InsertChildBefore,
-    OHOS::Ace::NodeModel::InsertChildAt,
-    OHOS::Ace::NodeModel::SetAttribute,
-    OHOS::Ace::NodeModel::GetAttribute,
-    OHOS::Ace::NodeModel::ResetAttribute,
-    OHOS::Ace::NodeModel::RegisterNodeEvent,
-    OHOS::Ace::NodeModel::UnregisterNodeEvent,
-    OHOS::Ace::NodeModel::RegisterOnEvent,
-    OHOS::Ace::NodeModel::UnregisterOnEvent,
-    OHOS::Ace::NodeModel::MarkDirty,
-    OHOS::Ace::NodeModel::GetTotalChildCount,
-    OHOS::Ace::NodeModel::GetChildAt,
-    OHOS::Ace::NodeModel::GetFirstChild,
-    OHOS::Ace::NodeModel::GetLastChild,
-    OHOS::Ace::NodeModel::GetPreviousSibling,
-    OHOS::Ace::NodeModel::GetNextSibling,
-    OHOS::Ace::NodeModel::RegisterNodeCustomEvent,
-    OHOS::Ace::NodeModel::UnregisterNodeCustomEvent,
-    OHOS::Ace::NodeModel::RegisterNodeCustomReceiver,
-    OHOS::Ace::NodeModel::UnregisterNodeCustomEventReceiver,
-    OHOS::Ace::NodeModel::SetMeasuredSize,
-    OHOS::Ace::NodeModel::SetLayoutPosition,
-    OHOS::Ace::NodeModel::GetMeasuredSize,
-    OHOS::Ace::NodeModel::GetLayoutPosition,
-    OHOS::Ace::NodeModel::MeasureNode,
-    OHOS::Ace::NodeModel::LayoutNode,
-    OHOS::Ace::NodeModel::AddNodeEventReceiver,
-    OHOS::Ace::NodeModel::RemoveNodeEventReceiver,
-    OHOS::Ace::NodeModel::AddNodeCustomEventReceiver,
-    OHOS::Ace::NodeModel::RemoveNodeCustomEventReceiver,
-    OHOS::Ace::NodeModel::SetUserData,
-    OHOS::Ace::NodeModel::GetUserData,
-    OHOS::Ace::NodeModel::SetLengthMetricUnit,
-    OHOS::Ace::NodeModel::GetParent,
-    OHOS::Ace::NodeModel::RemoveAllChildren,
+    Keels::Ace::NodeModel::CreateNode,
+    Keels::Ace::NodeModel::DisposeNode,
+    Keels::Ace::NodeModel::AddChild,
+    Keels::Ace::NodeModel::RemoveChild,
+    Keels::Ace::NodeModel::InsertChildAfter,
+    Keels::Ace::NodeModel::InsertChildBefore,
+    Keels::Ace::NodeModel::InsertChildAt,
+    Keels::Ace::NodeModel::SetAttribute,
+    Keels::Ace::NodeModel::GetAttribute,
+    Keels::Ace::NodeModel::ResetAttribute,
+    Keels::Ace::NodeModel::RegisterNodeEvent,
+    Keels::Ace::NodeModel::UnregisterNodeEvent,
+    Keels::Ace::NodeModel::RegisterOnEvent,
+    Keels::Ace::NodeModel::UnregisterOnEvent,
+    Keels::Ace::NodeModel::MarkDirty,
+    Keels::Ace::NodeModel::GetTotalChildCount,
+    Keels::Ace::NodeModel::GetChildAt,
+    Keels::Ace::NodeModel::GetFirstChild,
+    Keels::Ace::NodeModel::GetLastChild,
+    Keels::Ace::NodeModel::GetPreviousSibling,
+    Keels::Ace::NodeModel::GetNextSibling,
+    Keels::Ace::NodeModel::RegisterNodeCustomEvent,
+    Keels::Ace::NodeModel::UnregisterNodeCustomEvent,
+    Keels::Ace::NodeModel::RegisterNodeCustomReceiver,
+    Keels::Ace::NodeModel::UnregisterNodeCustomEventReceiver,
+    Keels::Ace::NodeModel::SetMeasuredSize,
+    Keels::Ace::NodeModel::SetLayoutPosition,
+    Keels::Ace::NodeModel::GetMeasuredSize,
+    Keels::Ace::NodeModel::GetLayoutPosition,
+    Keels::Ace::NodeModel::MeasureNode,
+    Keels::Ace::NodeModel::LayoutNode,
+    Keels::Ace::NodeModel::AddNodeEventReceiver,
+    Keels::Ace::NodeModel::RemoveNodeEventReceiver,
+    Keels::Ace::NodeModel::AddNodeCustomEventReceiver,
+    Keels::Ace::NodeModel::RemoveNodeCustomEventReceiver,
+    Keels::Ace::NodeModel::SetUserData,
+    Keels::Ace::NodeModel::GetUserData,
+    Keels::Ace::NodeModel::SetLengthMetricUnit,
+    Keels::Ace::NodeModel::GetParent,
+    Keels::Ace::NodeModel::RemoveAllChildren,
 };
 
-ArkUI_NativeDialogAPI_1 dialogImpl_1 = {
-    OHOS::Ace::DialogModel::Create,
-    OHOS::Ace::DialogModel::Dispose,
-    OHOS::Ace::DialogModel::SetContent,
-    OHOS::Ace::DialogModel::RemoveContent,
-    OHOS::Ace::DialogModel::SetContentAlignment,
-    OHOS::Ace::DialogModel::ResetContentAlignment,
-    OHOS::Ace::DialogModel::SetModalMode,
-    OHOS::Ace::DialogModel::SetAutoCancel,
-    OHOS::Ace::DialogModel::SetMask,
-    OHOS::Ace::DialogModel::SetBackgroundColor,
-    OHOS::Ace::DialogModel::SetCornerRadius,
-    OHOS::Ace::DialogModel::SetGridColumnCount,
-    OHOS::Ace::DialogModel::EnableCustomStyle,
-    OHOS::Ace::DialogModel::EnableCustomAnimation,
-    OHOS::Ace::DialogModel::RegisterOnWillDismiss,
-    OHOS::Ace::DialogModel::Show,
-    OHOS::Ace::DialogModel::Close,
-    OHOS::Ace::DialogModel::RegisterOnWillDismissWithUserData,
+Keels_ArkUI_NativeDialogAPI_1 dialogImpl_1 = {
+    Keels::Ace::DialogModel::Create,
+    Keels::Ace::DialogModel::Dispose,
+    Keels::Ace::DialogModel::SetContent,
+    Keels::Ace::DialogModel::RemoveContent,
+    Keels::Ace::DialogModel::SetContentAlignment,
+    Keels::Ace::DialogModel::ResetContentAlignment,
+    Keels::Ace::DialogModel::SetModalMode,
+    Keels::Ace::DialogModel::SetAutoCancel,
+    Keels::Ace::DialogModel::SetMask,
+    Keels::Ace::DialogModel::SetBackgroundColor,
+    Keels::Ace::DialogModel::SetCornerRadius,
+    Keels::Ace::DialogModel::SetGridColumnCount,
+    Keels::Ace::DialogModel::EnableCustomStyle,
+    Keels::Ace::DialogModel::EnableCustomAnimation,
+    Keels::Ace::DialogModel::RegisterOnWillDismiss,
+    Keels::Ace::DialogModel::Show,
+    Keels::Ace::DialogModel::Close,
+    Keels::Ace::DialogModel::RegisterOnWillDismissWithUserData,
 };
 
 constexpr int32_t CURRENT_NATIVE_GESTURE_API_VERSION = 1;
-ArkUI_NativeGestureAPI_1 gestureImpl_1 = {
+Keels_ArkUI_NativeGestureAPI_1 gestureImpl_1 = {
     CURRENT_NATIVE_GESTURE_API_VERSION,
-    OHOS::Ace::GestureModel::CreateTapGesture,
-    OHOS::Ace::GestureModel::CreateLongPressGesture,
-    OHOS::Ace::GestureModel::CreatePanGesture,
-    OHOS::Ace::GestureModel::CreatePinchGesture,
-    OHOS::Ace::GestureModel::CreateRotationGesture,
-    OHOS::Ace::GestureModel::CreateSwipeGesture,
-    OHOS::Ace::GestureModel::CreateGroupGesture,
-    OHOS::Ace::GestureModel::DisposeGesture,
-    OHOS::Ace::GestureModel::AddChildGesture,
-    OHOS::Ace::GestureModel::RemoveChildGesture,
-    OHOS::Ace::GestureModel::SetGestureEventTarget,
-    OHOS::Ace::GestureModel::AddGestureToNode,
-    OHOS::Ace::GestureModel::RemoveGestureFromNode,
-    OHOS::Ace::GestureModel::SetGestureInterrupterToNode,
-    OHOS::Ace::GestureModel::GetGestureType,
-    OHOS::Ace::GestureModel::SetInnerGestureParallelTo,
-    OHOS::Ace::GestureModel::CreateTapGestureWithDistanceThreshold,
+    Keels::Ace::GestureModel::CreateTapGesture,
+    Keels::Ace::GestureModel::CreateLongPressGesture,
+    Keels::Ace::GestureModel::CreatePanGesture,
+    Keels::Ace::GestureModel::CreatePinchGesture,
+    Keels::Ace::GestureModel::CreateRotationGesture,
+    Keels::Ace::GestureModel::CreateSwipeGesture,
+    Keels::Ace::GestureModel::CreateGroupGesture,
+    Keels::Ace::GestureModel::DisposeGesture,
+    Keels::Ace::GestureModel::AddChildGesture,
+    Keels::Ace::GestureModel::RemoveChildGesture,
+    Keels::Ace::GestureModel::SetGestureEventTarget,
+    Keels::Ace::GestureModel::AddGestureToNode,
+    Keels::Ace::GestureModel::RemoveGestureFromNode,
+    Keels::Ace::GestureModel::SetGestureInterrupterToNode,
+    Keels::Ace::GestureModel::GetGestureType,
+    Keels::Ace::GestureModel::SetInnerGestureParallelTo,
+    Keels::Ace::GestureModel::CreateTapGestureWithDistanceThreshold,
 };
 
-ArkUI_NativeAnimateAPI_1 animateImpl_1 = {
-    OHOS::Ace::AnimateModel::AnimateTo,
-    OHOS::Ace::AnimateModel::KeyframeAnimateTo,
-    OHOS::Ace::AnimateModel::CreateAnimator,
-    OHOS::Ace::AnimateModel::DisposeAnimator,
+Keels_ArkUI_NativeAnimateAPI_1 animateImpl_1 = {
+    Keels::Ace::AnimateModel::AnimateTo,
+    Keels::Ace::AnimateModel::KeyframeAnimateTo,
+    Keels::Ace::AnimateModel::CreateAnimator,
+    Keels::Ace::AnimateModel::DisposeAnimator,
 };
 
 } // namespace
@@ -148,46 +148,46 @@ ArkUI_NativeAnimateAPI_1 animateImpl_1 = {
 extern "C" {
 #endif
 
-void* OH_ArkUI_QueryModuleInterface(ArkUI_NativeAPIVariantKind type, int32_t version)
+void* OH_ArkUI_QueryModuleInterface(Keels_ArkUI_NativeAPIVariantKind type, int32_t version)
 {
-    if (!OHOS::Ace::NodeModel::InitialFullImpl()) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+    if (!Keels::Ace::NodeModel::InitialFullImpl()) {
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
             "fail to get %{public}d node api family of %{public}d version, impl library is not found", type, version);
         return nullptr;
     }
     switch (type) {
-        case ARKUI_NATIVE_NODE: {
+        case KEELS_ARKUI_NATIVE_NODE: {
             switch (version) {
                 case 0:
                 case 1:
                     return &nodeImpl_compatible;
                 default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                         "fail to get basic node api family, version is incorrect: %{public}d", version);
                     return nullptr;
                 }
             }
             break;
         }
-        case ARKUI_NATIVE_DIALOG: {
+        case KEELS_ARKUI_NATIVE_DIALOG: {
             switch (version) {
                 case 0:
                 case 1:
                     return &dialogImpl_1;
                 default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                         "fail to get dialog api family, version is incorrect: %{public}d", version);
                     return nullptr;
                 }
             }
         }
-        case ARKUI_NATIVE_GESTURE: {
+        case KEELS_ARKUI_NATIVE_GESTURE: {
             switch (version) {
                 case 0:
                 case 1:
                     return &gestureImpl_1;
                 default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                         "fail to get gesture api family, version is incorrect: %{public}d", version);
                     return nullptr;
                 }
@@ -195,43 +195,43 @@ void* OH_ArkUI_QueryModuleInterface(ArkUI_NativeAPIVariantKind type, int32_t ver
             break;
         }
         default: {
-            TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+            TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                 "fail to get %{public}d node api family, version is incorrect: %{public}d", type, version);
             return nullptr;
         }
     }
 }
 
-void* OH_ArkUI_GetNativeAPI(ArkUI_NativeAPIVariantKind type, int32_t version)
+void* OH_ArkUI_GetNativeAPI(Keels_ArkUI_NativeAPIVariantKind type, int32_t version)
 {
     return OH_ArkUI_QueryModuleInterface(type, version);
 }
 
-void* OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type, const char* structName)
+void* Keels_ArkUI_QueryModuleInterfaceByName(Keels_ArkUI_NativeAPIVariantKind type, const char* structName)
 {
-    if (!OHOS::Ace::NodeModel::InitialFullImpl()) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+    if (!Keels::Ace::NodeModel::InitialFullImpl()) {
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
             "fail to get %{public}d node api family, impl library is not found", type);
         return nullptr;
     }
     switch (type) {
-        case ARKUI_NATIVE_NODE:
-            if (strcmp(structName, "ArkUI_NativeNodeAPI_1") == 0) {
+        case KEELS_ARKUI_NATIVE_NODE:
+            if (strcmp(structName, "Keels_ArkUI_NativeNodeAPI_1") == 0) {
                 return &nodeImpl_1;
             }
             break;
-        case ARKUI_NATIVE_DIALOG:
-            if (strcmp(structName, "ArkUI_NativeDialogAPI_1") == 0) {
+        case KEELS_ARKUI_NATIVE_DIALOG:
+            if (strcmp(structName, "Keels_ArkUI_NativeDialogAPI_1") == 0) {
                 return &dialogImpl_1;
             }
             break;
-        case ARKUI_NATIVE_GESTURE:
-            if (strcmp(structName, "ArkUI_NativeGestureAPI_1") == 0) {
+        case KEELS_ARKUI_NATIVE_GESTURE:
+            if (strcmp(structName, "Keels_ArkUI_NativeGestureAPI_1") == 0) {
                 return &gestureImpl_1;
             }
             break;
-        case ARKUI_NATIVE_ANIMATE:
-            if (strcmp(structName, "ArkUI_NativeAnimateAPI_1") == 0) {
+        case KEELS_ARKUI_NATIVE_ANIMATE:
+            if (strcmp(structName, "Keels_ArkUI_NativeAnimateAPI_1") == 0) {
                 return &animateImpl_1;
             }
             break;

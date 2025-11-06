@@ -19,7 +19,7 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/stack/stack_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class FrameNode;
 
@@ -39,5 +39,5 @@ private:
     void Create() override;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STACK_STACK_MODEL_NG_H

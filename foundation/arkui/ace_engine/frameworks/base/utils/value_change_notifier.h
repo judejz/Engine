@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ValueChangeObserver : public virtual AceType {
     DECLARE_ACE_TYPE(ValueChangeObserver, AceType);
@@ -112,6 +112,6 @@ private:
     U preValue_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_VALUE_CHANGE_NOTIFIER_H

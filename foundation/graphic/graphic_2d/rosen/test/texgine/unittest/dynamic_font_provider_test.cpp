@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::unique_ptr<TexgineMemoryStream> memoryStream = nullptr;
@@ -166,4 +166,4 @@ HWTEST_F(DynamicFontProviderTest, MatchFamily3, TestSize.Level1)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

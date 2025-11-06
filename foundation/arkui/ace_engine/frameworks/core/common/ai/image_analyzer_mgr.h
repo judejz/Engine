@@ -20,7 +20,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT ImageAnalyzerMgr final : public ImageAnalyzerInterface {
 public:
@@ -42,5 +42,5 @@ private:
     ~ImageAnalyzerMgr() = default;
     ImageAnalyzerInstance engine_ = nullptr;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_IMAGE_ANALYZER_MGR_H

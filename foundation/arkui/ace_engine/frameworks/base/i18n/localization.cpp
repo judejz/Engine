@@ -18,6 +18,7 @@
 #include <cstddef>
 #include <cstring>
 #include <map>
+#include <mutex>
 #include <type_traits>
 #include <unordered_map>
 #include <utility>
@@ -53,7 +54,7 @@
 #include "base/utils/string_utils.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using namespace icu;
 
@@ -294,26 +295,87 @@ const std::string Localization::FormatDuration(uint32_t duration, bool needShowH
     return ret;
 }
 
+void Replace(std::string& str, const std::string& from, const std::string& to) {
+    if (from.empty()) {
+        return;
+    }
+    size_t start_pos = str.find(from, 0);
+    str.replace(start_pos, from.length(), to);
+}
+
+std::string ToTwoDigits(uint32_t value) {
+    if (value < 10) {
+        return "0" + std::to_string(value);
+    }
+    return std::to_string(value);
+}
+
 std::string Localization::FormatDuration(uint32_t duration, const std::string& format)
 {
-    WaitingForInit();
-    UErrorCode status = U_ZERO_ERROR;
+    bool hasHH = (format.find("HH") != std::string::npos);
+    bool hasmm = (format.find("mm") != std::string::npos);
+    bool hasss = (format.find("ss") != std::string::npos);
+    bool hasSS = (format.find("SS") != std::string::npos);
 
-    const char* engTimeFormat = format.c_str();
-    auto simpleDateFormat = std::make_unique<SimpleDateFormat>(UnicodeString(engTimeFormat), locale_->instance, status);
-    CHECK_RETURN(status, "");
-    TimeZone* timeZone = TimeZone::createTimeZone("GMT+0:00");
-    simpleDateFormat->setTimeZone(*timeZone);
+    uint32_t total_ms = duration;
+    uint32_t total_seconds = total_ms / 1000;
+    uint32_t centiseconds = (total_ms % 1000) / 10;
 
-    UnicodeString simpleStr;
-    simpleDateFormat->format(1.0 * duration, simpleStr, status);
-    CHECK_RETURN(status, "");
+    bool needHours = (total_seconds >= 3600) || hasHH;
+    bool needMinutes = (total_seconds >= 60) || hasmm || needHours;
+    bool needSeconds = (total_seconds >= 1) || hasss || needMinutes;
 
-    std::string ret;
-    UnicodeString2String(simpleStr, ret);
+    uint32_t hours = needHours ? (total_seconds / 3600) : 0;
+    uint32_t minutes = (needHours || needMinutes) ? (needHours ? (total_seconds % 3600) / 60 : total_seconds / 60) : 0;
+    uint32_t seconds = (needHours || needMinutes || needSeconds) ? (total_seconds % 60) : total_seconds;
 
-    delete (timeZone);
-    return ret;
+    std::string retFormat;
+
+    std::string hourStr = ToTwoDigits(hours);
+    std::string minStr = ToTwoDigits(minutes);
+    std::string secStr = ToTwoDigits(seconds);
+    std::string centiStr = ToTwoDigits(centiseconds);
+
+    if (needHours) {
+        retFormat = "HH:" + retFormat;
+        Replace(retFormat, "HH", hourStr);
+    }
+
+    if (needMinutes) {
+        retFormat = retFormat + "mm:";
+        Replace(retFormat, "mm", minStr);
+    }
+
+    if (needSeconds) {
+        retFormat = retFormat + "ss";
+        Replace(retFormat, "ss", secStr);
+    }
+
+    if (hasSS) {
+        retFormat = retFormat + ".SS";
+        Replace(retFormat, "SS", centiStr);
+    }
+    
+    return retFormat;
+    // [TODO]support SimpleDataFormat
+    // WaitingForInit();
+    // UErrorCode status = U_ZERO_ERROR;
+
+    // const char* engTimeFormat = format.c_str();
+    // auto simpleDateFormat = std::make_unique<SimpleDateFormat>(UnicodeString(engTimeFormat), locale_->instance, status);
+    // CHECK_RETURN(status, "");
+    // TimeZone* timeZone = TimeZone::createTimeZone("GMT+0:00");
+    // simpleDateFormat->setTimeZone(*timeZone);
+
+    // UnicodeString simpleStr;
+    // simpleDateFormat->format(1.0 * duration, simpleStr, status);
+    // CHECK_RETURN(status, "");
+
+    // std::string ret;
+    // UnicodeString2String(simpleStr, ret);
+
+    // delete (timeZone);
+    // return ret;
 }
 
 const std::string Localization::FormatDateTime(DateTime dateTime, const std::string& format)
@@ -956,6 +1018,12 @@ std::mutex Localization::mutex_;
 std::shared_ptr<Localization> Localization::instance_;
 bool Localization::firstInstance_ = true;
 
+void OhosSetLocal()
+{
+    static std::once_flag flag;
+    std::call_once(flag ,[&](){Localization::GetInstance()->SetLocale("zh", "CN", "Hans", "", "");});
+}
+
 std::shared_ptr<Localization> Localization::GetInstance()
 {
     std::lock_guard<std::mutex> lock(mutex_);
@@ -1019,4 +1087,4 @@ void Localization::ParseLocaleTag(
     region = locale.getCountry();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -23,11 +23,11 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // The "0xD001400" is the domain ID for graphic module that alloted by the OS.
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL_RS = { LOG_CORE, 0xD001400, "OHOS::RS" };
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL_ROSEN = { LOG_CORE, 0xD001400, "OHOS::ROSEN" };
+constexpr Keels::HiviewDFX::HiLogLabel LABEL_RS = { LOG_CORE, 0xD001400, "Keels::RS" };
+constexpr Keels::HiviewDFX::HiLogLabel LABEL_ROSEN = { LOG_CORE, 0xD001400, "Keels::ROSEN" };
 constexpr const char* DEBUG_GRAPHIC_LOG_FLAG = "debug.graphic.logflag";
 
 class RSB_EXPORT RSLog {
@@ -96,13 +96,13 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #undef LOG_DOMAIN
 #define LOG_DOMAIN 0xD001406
 
 #undef LOG_TAG
-#define LOG_TAG "OHOS::RS"
+#define LOG_TAG "Keels::RS"
 
 #define ROSEN_LOGI(format, ...) HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
 #define ROSEN_LOGD(format, ...) HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)

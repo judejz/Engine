@@ -18,12 +18,11 @@
 
 #include <stdint.h>
 
-#include "core/components/hyperlink/hyperlink_resources.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/pattern/scrollable/scrollable_event_hub.h"
-#include "core/components_v2/list/list_component.h"
+#include "core/components_v2/list/list_properties.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t INVALID_IDX = -1;
 class ListEventHub : public ScrollableEventHub {
     DECLARE_ACE_TYPE(ListEventHub, ScrollableEventHub)
@@ -211,6 +210,6 @@ private:
     int32_t draggedIndex_ = 0;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LIST_LIST_EVENT_HUB_H

@@ -20,7 +20,7 @@
 #include "core/components/image/image_event.h"
 #include "core/components_ng/event/event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using CompleteEvent = std::function<void(const LoadImageSuccessEvent& info)>;
 using ErrorEvent = std::function<void(const LoadImageFailEvent& info)>;
@@ -75,6 +75,6 @@ private:
     FinishEvent finishEvent_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_IMAGE_IMAGE_EVENT_HUB_H

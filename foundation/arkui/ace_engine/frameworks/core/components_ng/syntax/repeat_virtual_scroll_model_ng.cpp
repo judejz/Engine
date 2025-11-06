@@ -21,7 +21,7 @@
 #include "core/components_ng/syntax/repeat_virtual_scroll_node.h"
 #include "core/components_ng/syntax/syntax_item.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void RepeatVirtualScrollModelNG::Create(uint32_t totalCount,
     const std::map<std::string, std::pair<bool, uint32_t>>& templateCachedCountMap,
@@ -58,4 +58,4 @@ void RepeatVirtualScrollModelNG::OnMove(std::function<void(int32_t, int32_t)>&& 
     node->SetOnMove(std::move(onMove));
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

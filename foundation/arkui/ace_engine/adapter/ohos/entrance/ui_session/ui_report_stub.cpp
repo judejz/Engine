@@ -17,7 +17,7 @@
 
 #include "adapter/ohos/entrance/ui_session/include/ui_service_hilog.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 int32_t UiReportStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     if (data.ReadInterfaceToken() != GetDescriptor()) {
@@ -170,4 +170,4 @@ void UiReportStub::UnregisterComponentChangeEventCallback()
 {
     ComponentChangeEventCallback_ = nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

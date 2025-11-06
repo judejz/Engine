@@ -30,7 +30,7 @@ using VectorMenuValuePtr = void*;
 using VectorStringPtr = void*;
 using VectorNativeRectangleHandle = void*;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 static RefPtr<PipelineBase> GetPipelineContext()
 {
@@ -48,7 +48,7 @@ static RefPtr<T> GetTheme()
     CHECK_NULL_RETURN(themeManager, nullptr);
     return themeManager->GetTheme<T>();
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 struct NativeRectangle {
@@ -70,6 +70,93 @@ struct CJBindPopupParams {
     char* secondaryValue;
     void (*secondaryAction)();
     void (*onStateChange)(bool);
+};
+
+struct CJBindPopupParamsV2 {
+    char* message;
+    bool placementOnTop;
+    char* primaryValue;
+    void (*primaryAction)();
+    char* secondaryValue;
+    void (*secondaryAction)();
+    void (*onStateChange)(bool);
+    uint32_t textColor;
+    char* fontWeight;
+    double fontSize;
+    int32_t fontSizeUnit;
+    int32_t fontStyle;
+    double arrowOffset;
+    int32_t arrowOffsetUnit;
+    bool showInSubWindow;
+    uint32_t mask;
+    double targetSpace;
+    int32_t targetSpaceUnit;
+    int32_t placement;
+    double offsetX;
+    double offsetY;
+    bool enableArrow;
+    uint32_t popupColor;
+    bool autoCancel;
+    double width;
+    int32_t widthUnit;
+    char* arrowPointPosition;
+    double arrowWidth;
+    int32_t arrowWidthUnit;
+    double arrowHeight;
+    int32_t arrowHeightUnit;
+    double radius;
+    int32_t radiusUnit;
+    int32_t shadow;
+    int32_t backgroundBlurStyle;
+    NativeOptionInt64 transition;
+    NativeOptionCallback1Param onWillDismiss;
+    bool followTransformOfTarget;
+};
+
+struct CJBindCustomPopup {
+    bool isShow;
+    void (*builder)();
+    int32_t placement;
+    uint32_t maskColor;
+    uint32_t backgroundColor;
+    bool enableArrow;
+    bool autoCancel;
+    void (*onStateChange)(bool);
+};
+
+struct CJBindCustomPopupV2 {
+    bool isShow;
+    void (*builder)();
+    int32_t placement;
+    uint32_t maskColor;
+    uint32_t backgroundColor;
+    bool enableArrow;
+    bool autoCancel;
+    void (*onStateChange)(bool);
+    uint32_t popupColor;
+    double arrowOffset;
+    int32_t arrowOffsetUnit;
+    bool showInSubWindow;
+    uint32_t mask;
+    double targetSpace;
+    int32_t targetSpaceUnit;
+    double offsetX;
+    double offsetY;
+    double width;
+    int32_t widthUnit;
+    char* arrowPointPosition;
+    double arrowWidth;
+    int32_t arrowWidthUnit;
+    double arrowHeight;
+    int32_t arrowHeightUnit;
+    double radius;
+    int32_t radiusUnit;
+    int32_t shadow;
+    int32_t backgroundBlurStyle;
+    bool focusable;
+    NativeOptionInt64 transition;
+    NativeOptionCallback1Param onWillDismiss;
+    bool followTransformOfTarget;
 };
 
 struct NativeBorderRadiuses {
@@ -285,6 +372,7 @@ CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetScaleX(float scaleVal);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetScaleY(float scaleVal);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetOpacity(double opacity);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractbindSheetParam(bool isShow, void (*builder)(), CJSheetOptions option);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractHoverEffect(int32_t hoverEffectValue);
 
 struct CJSetRotate {
     float dx;
@@ -362,22 +450,13 @@ CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetMaskByShape(int64_t shapeId);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractPop();
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetOverlay(const char* title, int32_t align, double x, double y);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractBindPopup(bool isShow, CJBindPopupParams bindPopupParams);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractBindPopupV2(bool isShow, CJBindPopupParamsV2 bindPopupParams);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractKeyShortcutByFuncKey(
     int32_t value, int32_t* keysArray, int64_t size, void (*callback)(void));
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractKeyShortcutByChar(
     const char* value, int32_t* keysArray, int64_t size, void (*callback)(void));
-
-struct CJBindCustomPopup {
-    bool isShow;
-    void (*builder)();
-    int32_t placement;
-    uint32_t maskColor;
-    uint32_t backgroundColor;
-    bool enableArrow;
-    bool autoCancel;
-    void (*onStateChange)(bool);
-};
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractBindCustomPopup(CJBindCustomPopup value);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractBindCustomPopupV2(CJBindCustomPopupV2 value);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractBindMenu(
     VectorMenuValuePtr vectorMenuValue, void (*menuActionCallback)(const char*));
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractBindCustomMenu(void (*builder)());
@@ -484,9 +563,10 @@ CJ_EXPORT ExternalString FFIGetResourceString(NativeResourceObject obj);
 CJ_EXPORT ExternalString FFIGetResourceMedia(NativeResourceObject obj);
 CJ_EXPORT uint32_t FFIGetResourceColor(NativeResourceObject obj);
 CJ_EXPORT RetDimension FFIGetResourceDimension(NativeResourceObject obj);
+CJ_EXPORT void FfiOHOSAceFrameworkPopupDismiss();
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 bool ParseCjMedia(int64_t id, ResourceType type, const std::string& params, std::string& result);
 bool ParseCjString(int64_t id, ResourceType type, const std::string& params, std::string& result);
 bool ParseCjString(int64_t id, ResourceType type, int64_t count, const std::string& plural, std::string& result);
@@ -494,6 +574,6 @@ bool ParseCjDimension(int64_t id, Dimension& result);
 bool ParseColorById(int64_t id, Color& color);
 void ParseCJResponseRegion(CJResponseRegion value, std::vector<DimensionRect>& result);
 void ParseVectorStringPtr(VectorStringPtr value, std::vector<DimensionRect>& result);
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_VIEW_ABSTRACT_FFI_H

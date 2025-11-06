@@ -31,7 +31,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<NavBarNode> NavBarNode::GetOrCreateNavBarNode(
     const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
@@ -136,4 +136,4 @@ void NavBarNode::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFi
     json->PutExtAttr("toolBar", GetBarItemsString(false).c_str(), filter);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

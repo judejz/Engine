@@ -59,7 +59,7 @@
 #include "core/components/custom_paint/rosen_render_custom_paint.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr char BUTTON_COPY_ALL[] = "textoverlay.select_all";
 constexpr char BUTTON_CUT[] = "textoverlay.cut";
@@ -2147,4 +2147,4 @@ void SelectOverlayNode::SwitchToOverlayMode()
     CHECK_NULL_VOID(newOverlayManager);
     newOverlayManager->SwitchToHandleMode(HandleLevelMode::OVERLAY, false);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

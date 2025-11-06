@@ -27,7 +27,7 @@
 #include "core/components/custom_paint/rosen_render_custom_paint.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void IconLayoutElement::Init(RefPtr<SecurityComponentLayoutProperty>& property, RefPtr<LayoutWrapper>& iconWrap)
 {
     CHECK_NULL_VOID(property);
@@ -342,4 +342,4 @@ double TextLayoutElement::ShrinkHeight(double reduceSize)
     UpdateSize(false);
     return 0.0;
 }
-}; // namespace OHOS::Ace::NG
+}; // namespace Keels::Ace::NG

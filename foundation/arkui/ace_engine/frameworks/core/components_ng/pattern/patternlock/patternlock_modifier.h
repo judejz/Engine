@@ -31,7 +31,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/paint_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PatternLockCell {
 public:
     PatternLockCell(int32_t column, int32_t row);
@@ -172,6 +172,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(PatternLockModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PATTERNLOCK_PATTERNLOCK_MODIFIER_H

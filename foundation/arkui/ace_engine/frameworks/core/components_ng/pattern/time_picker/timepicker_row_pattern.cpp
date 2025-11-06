@@ -18,6 +18,8 @@
 
 #include "base/geometry/ng/size_t.h"
 #include "base/utils/utils.h"
+#include "core/components/picker/picker_base_component.h"
+#include "core/components/dialog/dialog_theme.h"
 #include "core/components/picker/picker_theme.h"
 #include "core/components_ng/pattern/button/button_pattern.h"
 #include "core/components_ng/pattern/stack/stack_pattern.h"
@@ -26,7 +28,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t CHILD_WITH_AMPM_SIZE = 3;
 constexpr int32_t CHILD_WITHOUT_AMPM_SIZE = 2;
@@ -1225,4 +1227,4 @@ void TimePickerRowPattern::OnColorConfigurationUpdate()
     }
     host->MarkModifyDone();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

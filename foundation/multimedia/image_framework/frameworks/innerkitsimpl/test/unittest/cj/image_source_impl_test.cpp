@@ -16,10 +16,10 @@
 #include <gtest/gtest.h>
 #include "image_source_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 static const std::string IMAGE_JPEG_PATH = "/data/local/tmp/image/test_exif.jpg";
 
 class ImageSourceImplTest : public testing::Test {
@@ -141,4 +141,4 @@ HWTEST_F(ImageSourceImplTest, ImageSourceImplTest003, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageSourceImplTest: ImageSourceImplTest003 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

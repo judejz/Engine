@@ -20,7 +20,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/grid/grid_layout_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /**
  * @brief The GridLayoutRangeSolver class is responsible for solving the layout range of a grid with irregular items.
  *
@@ -107,5 +107,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(GridLayoutRangeSolver);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_LAYOUT_RANGE_SOLVER_H

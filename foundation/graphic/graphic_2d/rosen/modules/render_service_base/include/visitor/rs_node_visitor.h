@@ -18,7 +18,7 @@
 
 #include <memory>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderNode;
 class RSCanvasRenderNode;
@@ -65,6 +65,6 @@ public:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_NODE_VISITOR_H

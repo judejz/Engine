@@ -16,10 +16,10 @@
 #include <gtest/gtest.h>
 #include "image_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
 class ImageImplTest : public testing::Test {
 public:
@@ -49,4 +49,4 @@ HWTEST_F(ImageImplTest, ImageImplTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageImplTest: ImageImplTest001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

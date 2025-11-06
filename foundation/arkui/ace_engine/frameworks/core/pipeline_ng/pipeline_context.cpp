@@ -47,6 +47,7 @@
 #include "base/thread/task_executor.h"
 #include "base/utils/time_util.h"
 #include "base/utils/utils.h"
+#include "core/animation/animation_util.h"
 #include "core/animation/scheduler.h"
 #include "core/common/ace_application_info.h"
 #include "core/common/ace_engine.h"
@@ -57,7 +58,6 @@
 #include "core/common/layout_inspector.h"
 #include "core/common/stylus/stylus_detector_default.h"
 #include "core/common/stylus/stylus_detector_mgr.h"
-#include "core/common/text_field_manager.h"
 #include "core/common/thread_checker.h"
 #include "core/common/window.h"
 #include "core/components/common/layout/screen_system_manager.h"
@@ -97,7 +97,7 @@
 #include "core/event/touch_event.h"
 #include "core/image/image_file_cache.h"
 #include "core/pipeline/base/element_register.h"
-#include "core/pipeline/pipeline_context.h"
+#include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
 namespace {
@@ -120,7 +120,7 @@ constexpr uint8_t SINGLECOLOR_UPDATE_ALPHA = 75;
 constexpr int8_t RENDERING_SINGLE_COLOR = 1;
 } // namespace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 PipelineContext::PipelineContext(std::shared_ptr<Window> window, RefPtr<TaskExecutor> taskExecutor,
     RefPtr<AssetManager> assetManager, RefPtr<PlatformResRegister> platformResRegister,
@@ -1021,6 +1021,10 @@ void PipelineContext::RegisterRootEvent()
 void PipelineContext::SetupRootElement()
 {
     CHECK_RUN_ON(UI);
+    if (rootNode_) {
+        LOGW("PipelineContext::SetupRootElement already initialized.");
+        return;
+    }
     rootNode_ = FrameNode::CreateFrameNodeWithTree(
         V2::ROOT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), MakeRefPtr<RootPattern>());
     rootNode_->SetHostRootId(GetInstanceId());
@@ -1035,7 +1039,11 @@ void PipelineContext::SetupRootElement()
     auto rootFocusHub = rootNode_->GetOrCreateFocusHub();
     rootFocusHub->SetFocusType(FocusType::SCOPE);
     rootFocusHub->SetFocusable(true);
-    window_->SetRootFrameNode(rootNode_);
+    if (window_) {
+        window_->SetRootFrameNode(rootNode_);
+    } else {
+        LOGE("PipelineContext::SetupRootElement has no window to bind.");
+    }
     rootNode_->AttachToMainTree(false, this);
     auto stagePattern = ViewAdvancedRegister::GetInstance()->GeneratePattern(V2::STAGE_ETS_TAG);
     if (!stagePattern) {
@@ -1081,7 +1089,9 @@ void PipelineContext::SetupRootElement()
         DynamicCast<FrameNode>(installationFree_ ? stageNode->GetParent()->GetParent() : stageNode->GetParent()));
     fullScreenManager_ = MakeRefPtr<FullScreenManager>(rootNode_);
     selectOverlayManager_ = MakeRefPtr<SelectOverlayManager>(rootNode_);
-    fontManager_->AddFontObserver(selectOverlayManager_);
+    if (fontManager_) {
+        fontManager_->AddFontObserver(selectOverlayManager_);
+    }
     if (!privacySensitiveManager_) {
         privacySensitiveManager_ = MakeRefPtr<PrivacySensitiveManager>();
     }
@@ -1151,7 +1161,9 @@ void PipelineContext::SetupSubRootElement()
     overlayManager_ = MakeRefPtr<OverlayManager>(rootNode_);
     fullScreenManager_ = MakeRefPtr<FullScreenManager>(rootNode_);
     selectOverlayManager_ = MakeRefPtr<SelectOverlayManager>(rootNode_);
-    fontManager_->AddFontObserver(selectOverlayManager_);
+    if (fontManager_) {
+        fontManager_->AddFontObserver(selectOverlayManager_);
+    }
     dragDropManager_ = MakeRefPtr<DragDropManager>();
     focusManager_ = GetOrCreateFocusManager();
     postEventManager_ = MakeRefPtr<PostEventManager>();
@@ -1174,6 +1186,7 @@ void PipelineContext::SendEventToAccessibilityWithNode(
 
 const RefPtr<StageManager>& PipelineContext::GetStageManager()
 {
+    LOGD("PipelineContext::GetStageManager, stageManager_ = %{public}p", stageManager_.GetRawPtr());
     return stageManager_;
 }
 
@@ -1481,7 +1494,7 @@ void PipelineContext::SetRootRect(double width, double height, double offset)
         rootNode_->MarkForceMeasure();
         isDensityChanged_ = false;
     }
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     // For cross-platform build, flush tasks when first resize, speed up for fisrt frame.
     if (window_ && rootNode_->GetRenderContext() && !NearZero(width) && !NearZero(height)) {
         rootNode_->GetRenderContext()->SetBounds(0.0, 0.0, width, height);
@@ -1759,7 +1772,7 @@ void PipelineContext::OriginalAvoidanceLogic(
         float offsetFix = (rootSize.Height() - positionYWithOffset) > 100.0f
                               ? keyboardHeight - (rootSize.Height() - positionYWithOffset) / 2.0f
                               : keyboardHeight;
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
         if (offsetFix > 0.0f && positionYWithOffset < offsetFix) {
             offsetFix = keyboardHeight - (rootSize.Height() - positionYWithOffset - height);
         }
@@ -2211,7 +2224,7 @@ void PipelineContext::OnTouchEvent(const TouchEvent& point, const RefPtr<FrameNo
             }
         }
         for (const auto& weakContext : touchPluginPipelineContext_) {
-            auto pipelineContext = DynamicCast<OHOS::Ace::PipelineBase>(weakContext.Upgrade());
+            auto pipelineContext = DynamicCast<Keels::Ace::PipelineBase>(weakContext.Upgrade());
             if (!pipelineContext) {
                 continue;
             }
@@ -3625,9 +3638,9 @@ void PipelineContext::OnIdle(int64_t deadline)
     ACE_SCOPED_TRACE("OnIdle, targettime:%" PRId64 "", deadline);
     taskScheduler_->FlushPredictTask(deadline - TIME_THRESHOLD, canUseLongPredictTask_);
     canUseLongPredictTask_ = false;
-    if (currentTime < deadline) {
-        ElementRegister::GetInstance()->CallJSCleanUpIdleTaskFunc();
-    }
+    // if (currentTime < deadline) {
+    //     ElementRegister::GetInstance()->CallJSCleanUpIdleTaskFunc();
+    // }
     TriggerIdleCallback(deadline);
 }
 
@@ -4386,10 +4399,10 @@ bool PipelineContext::CatchInteractiveAnimations(const std::function<void()>& an
 bool PipelineContext::CheckThreadSafe() const
 {
     CHECK_NULL_RETURN(taskExecutor_, true);
-    if (!isFormRender_ && !taskExecutor_->WillRunOnCurrentThread(OHOS::Ace::TaskExecutor::TaskType::UI)) {
-        OHOS::Ace::LogBacktrace();
+    if (!isFormRender_ && !taskExecutor_->WillRunOnCurrentThread(Keels::Ace::TaskExecutor::TaskType::UI)) {
+        Keels::Ace::LogBacktrace();
         return false;
     }
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

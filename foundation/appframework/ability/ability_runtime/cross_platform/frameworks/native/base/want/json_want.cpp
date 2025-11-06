@@ -17,7 +17,7 @@
 
 #include "hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 namespace {
 const std::string JSON_KEY_KEY = "key";
@@ -183,4 +183,4 @@ void from_json(const nlohmann::json& jsonObject, WantParamsJson& wantParams)
         jsonObject, jsonObjectEnd, JSON_KEY_TYPE, wantParams.type, JsonType::NUMBER, false, ArrayType::NOT_ARRAY);
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels

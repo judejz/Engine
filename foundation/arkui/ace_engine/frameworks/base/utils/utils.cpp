@@ -17,7 +17,7 @@
 #ifdef WINDOWS_PLATFORM
 #include <shlwapi.h>
 #endif
-namespace OHOS::Ace {
+namespace Keels::Ace {
 bool RealPath(const std::string& fileName, char* realPath)
 {
 #if defined(WINDOWS_PLATFORM)
@@ -26,4 +26,4 @@ bool RealPath(const std::string& fileName, char* realPath)
     return realpath(fileName.c_str(), realPath) != nullptr;
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

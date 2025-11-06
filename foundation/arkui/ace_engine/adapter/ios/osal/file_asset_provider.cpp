@@ -22,7 +22,7 @@
 #include "base/log/ace_trace.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 FileAssetProvider::~FileAssetProvider() {}
 
 bool FileAssetProvider::Initialize(const std::string& packagePath, const std::vector<std::string>& assetBasePaths)
@@ -141,4 +141,4 @@ void FileAssetProvider::GetAssetList(const std::string& path, std::vector<std::s
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

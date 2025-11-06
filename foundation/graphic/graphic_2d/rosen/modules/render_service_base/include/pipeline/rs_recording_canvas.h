@@ -21,7 +21,7 @@
 #include <queue>
 #include "pipeline/rs_draw_cmd.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class PixelMap;
 }
@@ -55,5 +55,5 @@ private:
     static inline std::queue<std::unique_ptr<ExtendRecordingCanvas>> canvasPool_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_RECORDING_CANVAS_H

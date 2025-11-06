@@ -40,7 +40,7 @@ char* CreateCStringFromString(const std::string& source)
     return res;
 }
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 char** VectorToCArrString(const std::vector<std::string>& vec)
@@ -123,7 +123,7 @@ CConfiguration CreateCConfiguration(const Configuration& configuration)
     CConfiguration cfg;
     // [TODO] unsupported yet
     // cfg.language = CreateCStringFromString(configuration.GetItem(
-    //     OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE));
+    //     Keels::AAFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE));
     cfg.language = CreateCStringFromString("zh-CN");
     cfg.colorMode = ConvertColorMode(configuration.GetItem(ConfigurationInner::SYSTEM_COLORMODE));
     std::string direction = configuration.GetItem(ConfigurationInner::APPLICATION_DIRECTION);
@@ -132,15 +132,15 @@ CConfiguration CreateCConfiguration(const Configuration& configuration)
     cfg.screenDensity = ConvertDensity(density);
     // [TODO] unsupported yet below:
     // cfg.displayId = ConvertDisplayId(configuration.GetItem(ConfigurationInner::APPLICATION_DISPLAYID));
-    // std::string hasPointerDevice = configuration.GetItem(OHOS::AAFwk::GlobalConfigurationKey::INPUT_POINTER_DEVICE);
+    // std::string hasPointerDevice = configuration.GetItem(Keels::AAFwk::GlobalConfigurationKey::INPUT_POINTER_DEVICE);
     // cfg.hasPointerDevice = hasPointerDevice == "true" ? true : false;
-    // std::string fontSizeScale = configuration.GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_SIZE_SCALE);
+    // std::string fontSizeScale = configuration.GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_SIZE_SCALE);
     // cfg.fontSizeScale = fontSizeScale == "" ? 1.0 : std::stod(fontSizeScale);
     // std::string fontWeightScale = configuration.GetItem(
-    //     OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_WEIGHT_SCALE);
+    //     Keels::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_WEIGHT_SCALE);
     // cfg.fontWeightScale = fontWeightScale == "" ? 1.0 : std::stod(fontWeightScale);
-    // cfg.mcc = CreateCStringFromString(configuration.GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_MCC));
-    // cfg.mnc = CreateCStringFromString(configuration.GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_MNC));
+    // cfg.mcc = CreateCStringFromString(configuration.GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_MCC));
+    // cfg.mnc = CreateCStringFromString(configuration.GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_MNC));
     cfg.displayId = 0;
     cfg.hasPointerDevice = true;
     cfg.fontSizeScale = 1.0;
@@ -161,4 +161,4 @@ CJ_EXPORT CConfiguration OHOS_ConvertConfiguration(void* param)
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

@@ -20,7 +20,7 @@
 
 #include <gmock/gmock.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Mock {
 class HdiDeviceMock : public HdiDevice {
@@ -101,5 +101,5 @@ public:
 };
 } // namespace Mock
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // GRAPHIC_2D_COMPOSER_HDIDEVICE_MOCK_H

@@ -26,7 +26,36 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace {
+namespace {
+constexpr int SLIDER_SHOW_TIPS_MAX_PARAMS = 2;
+} // namespace
+
+std::unique_ptr<SliderModel> SliderModel::instance_ = nullptr;
+std::mutex SliderModel::mutex_;
+
+SliderModel* SliderModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::SliderModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::SliderModelNG());
+            } else {
+                instance_.reset(new Framework::SliderModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
+
+namespace Keels::Ace::NG {
 const float DEFAULT_STEP = 1.0f;
 const float DEFAULT_MIN_VALUE = 0.0f;
 const float DEFAULT_MAX_VALUE = 100.0f;
@@ -85,6 +114,11 @@ void SliderModelNG::SetTrackBackgroundColor(const Gradient& value, bool isResour
 void SliderModelNG::SetSelectColor(const Color& value)
 {
     ACE_UPDATE_PAINT_PROPERTY(SliderPaintProperty, SelectColor, value);
+}
+void SliderModelNG::SetSelectColor(FrameNode* frameNode, const Gradient& value, bool isResourceColor)
+{
+    ACE_UPDATE_NODE_PAINT_PROPERTY(SliderPaintProperty, SelectGradientColor, value, frameNode);
+    ACE_UPDATE_NODE_PAINT_PROPERTY(SliderPaintProperty, SelectIsResourceColor, isResourceColor, frameNode);
 }
 void SliderModelNG::SetMinLabel(float value)
 {
@@ -400,9 +434,14 @@ void SliderModelNG::SetTrackBackgroundColor(FrameNode* frameNode, const Gradient
     ACE_UPDATE_NODE_PAINT_PROPERTY(SliderPaintProperty, TrackBackgroundColor, value, frameNode);
     ACE_UPDATE_NODE_PAINT_PROPERTY(SliderPaintProperty, TrackBackgroundIsResourceColor, isResourceColor, frameNode);
 }
-void SliderModelNG::SetSelectColor(FrameNode* frameNode, const Color& value)
+// void SliderModelNG::SetSelectColor(FrameNode* frameNode, const Color& value)
+// {
+//     ACE_UPDATE_NODE_PAINT_PROPERTY(SliderPaintProperty, SelectColor, value, frameNode);
+// }
+void SliderModelNG::SetSelectColor(const Gradient& value, bool isResourceColor)
 {
-    ACE_UPDATE_NODE_PAINT_PROPERTY(SliderPaintProperty, SelectColor, value, frameNode);
+    ACE_UPDATE_PAINT_PROPERTY(SliderPaintProperty, SelectGradientColor, value);
+    ACE_UPDATE_PAINT_PROPERTY(SliderPaintProperty, SelectIsResourceColor, isResourceColor);
 }
 void SliderModelNG::SetShowSteps(FrameNode* frameNode, bool value)
 {
@@ -602,11 +641,25 @@ Gradient SliderModelNG::GetTrackBackgroundColor(FrameNode* frameNode)
     return value;
 }
 
-Color SliderModelNG::GetSelectColor(FrameNode* frameNode)
+// Color SliderModelNG::GetSelectColor(FrameNode* frameNode)
+// {
+//     Color value;
+//     ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(
+//         SliderPaintProperty, SelectColor, value, frameNode, Color(SELECTED_COLOR));
+//     return value;
+// }
+
+Gradient SliderModelNG::GetSelectColor(FrameNode* frameNode)
 {
-    Color value;
+    Gradient value;
+    CHECK_NULL_RETURN(frameNode, value);
+    auto pipelineContext = frameNode->GetContext();
+    CHECK_NULL_RETURN(pipelineContext, value);
+    auto theme = pipelineContext->GetTheme<SliderTheme>();
+    CHECK_NULL_RETURN(theme, value);
     ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(
-        SliderPaintProperty, SelectColor, value, frameNode, Color(SELECTED_COLOR));
+        SliderPaintProperty, SelectGradientColor, value, frameNode,
+        SliderModelNG::CreateSolidGradient(Color(theme->GetTrackSelectedColor())));
     return value;
 }
 
@@ -652,11 +705,11 @@ SliderModel::SliderMode SliderModelNG::GetSliderMode(FrameNode* frameNode)
         SliderPaintProperty, SliderMode, value, frameNode, SliderModel::SliderMode::OUTSET);
     return value;
 }
-OHOS::Ace::Axis SliderModelNG::GetDirection(FrameNode* frameNode)
+Keels::Ace::Axis SliderModelNG::GetDirection(FrameNode* frameNode)
 {
-    OHOS::Ace::Axis value = OHOS::Ace::Axis::HORIZONTAL;
+    Keels::Ace::Axis value = Keels::Ace::Axis::HORIZONTAL;
     ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(
-        SliderPaintProperty, Direction, value, frameNode, OHOS::Ace::Axis::HORIZONTAL);
+        SliderPaintProperty, Direction, value, frameNode, Keels::Ace::Axis::HORIZONTAL);
     return value;
 }
 bool SliderModelNG::GetReverse(FrameNode* frameNode)
@@ -700,7 +753,7 @@ Gradient SliderModelNG::CreateSolidGradient(Color value)
     gradientColorBegin.SetLinearColor(LinearColor(value));
     gradientColorBegin.SetDimension(Dimension(0.0f));
     gradient.AddColor(gradientColorBegin);
-    OHOS::Ace::NG::GradientColor gradientColorEnd;
+    Keels::Ace::NG::GradientColor gradientColorEnd;
     gradientColorEnd.SetLinearColor(LinearColor(value));
     gradientColorEnd.SetDimension(Dimension(1.0f));
     gradient.AddColor(gradientColorEnd);
@@ -770,4 +823,4 @@ void SliderModelNG::ResetMinResponsiveDistance(FrameNode* frameNode)
     ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(
         SliderPaintProperty, MinResponsiveDistance, PROPERTY_UPDATE_RENDER, frameNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

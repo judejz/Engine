@@ -19,7 +19,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 
 const char PLUGIN_MANAGER_PLUGIN_CLASS_NAME[] = "ohos/ace/adapter/capability/plugin/PluginManager";
@@ -132,4 +132,4 @@ void PluginManagerJni::InitPlugin(const std::string& packageName)
     env->DeleteLocalRef(jParams);
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

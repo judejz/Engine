@@ -17,7 +17,7 @@
 
 #include "core/components_ng/base/inspector_filter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void BorderStyleProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, std::unique_ptr<JsonValue>& borderJson,
     const InspectorFilter& filter, bool isOutline) const
 {
@@ -252,4 +252,4 @@ bool BorderRadiusPropertyT<Dimension>::operator==(const BorderRadiusPropertyT<Di
     return (radiusTopLeft == value.radiusTopLeft) && (radiusTopRight == value.radiusTopRight) &&
            (radiusBottomLeft == value.radiusBottomLeft) && (radiusBottomRight == value.radiusBottomRight);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

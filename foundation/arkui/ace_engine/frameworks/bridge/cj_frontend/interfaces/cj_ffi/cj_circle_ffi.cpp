@@ -24,7 +24,7 @@
 extern "C" {
 void FfiOHOSAceFrameworkCircleCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
-    OHOS::Ace::CircleModel::GetInstance()->Create();
+    Keels::Ace::CircleModel::GetInstance()->Create();
     if (width > 0.0) {
         FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
     }
@@ -35,9 +35,12 @@ void FfiOHOSAceFrameworkCircleCreate(double width, int32_t widthUnit, double hei
 
 int64_t FfiOHOSAceFrameworkCircleInsCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
-    OHOS::Ace::Dimension dWidth(width, static_cast<OHOS::Ace::DimensionUnit>(widthUnit));
-    OHOS::Ace::Dimension dHeight(height, static_cast<OHOS::Ace::DimensionUnit>(heightUnit));
-    auto ret_ = OHOS::FFI::FFIData::Create<OHOS::Ace::Framework::NativeCircle>(dWidth, dHeight);
+    Keels::Ace::Dimension dWidth(width, static_cast<Keels::Ace::DimensionUnit>(widthUnit));
+    Keels::Ace::Dimension dHeight(height, static_cast<Keels::Ace::DimensionUnit>(heightUnit));
+    auto ret_ = Keels::FFI::FFIData::Create<Keels::Ace::Framework::NativeCircle>(dWidth, dHeight);
+    if (ret_ == nullptr) {
+        return FFI_ERROR_CODE;
+    }
     return ret_->GetID();
 }
 }

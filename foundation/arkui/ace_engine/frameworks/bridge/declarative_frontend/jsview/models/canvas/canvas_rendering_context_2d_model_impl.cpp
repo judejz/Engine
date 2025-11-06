@@ -28,7 +28,7 @@
 #include "pixel_map.h"
 #endif
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void CanvasRenderingContext2DModelImpl::SetPattern(RefPtr<AceType> pattern)
 {
     pattern_ = AceType::DynamicCast<CanvasTaskPool>(pattern);
@@ -473,14 +473,14 @@ RefPtr<Ace::PixelMap> CanvasRenderingContext2DModelImpl::GetPixelMap(const Image
     }
 
     // 2 Create pixelmap
-    OHOS::Media::InitializationOptions options;
-    options.alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
-    options.pixelFormat = OHOS::Media::PixelFormat::RGBA_8888;
-    options.scaleMode = OHOS::Media::ScaleMode::CENTER_CROP;
+    Keels::Media::InitializationOptions options;
+    options.alphaType = Keels::Media::AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
+    options.pixelFormat = Keels::Media::PixelFormat::RGBA_8888;
+    options.scaleMode = Keels::Media::ScaleMode::CENTER_CROP;
     options.size.width = static_cast<int32_t>(finalWidth);
     options.size.height = static_cast<int32_t>(finalHeight);
     options.editable = true;
-    auto pixelmap = Ace::PixelMap::Create(OHOS::Media::PixelMap::Create(data, length, options));
+    auto pixelmap = Ace::PixelMap::Create(Keels::Media::PixelMap::Create(data, length, options));
     delete[] data;
     return pixelmap;
 #else
@@ -533,4 +533,4 @@ void CanvasRenderingContext2DModelImpl::SetTransferFromImageBitmap(
     CHECK_NULL_VOID(offscreenCanvas);
     pool->TransferFromImageBitmap(offscreenCanvas);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

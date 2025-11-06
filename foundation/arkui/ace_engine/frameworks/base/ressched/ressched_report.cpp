@@ -19,7 +19,7 @@
 
 #define LIKELY(x) __builtin_expect(!!(x), 1)
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr uint32_t RES_TYPE_CLICK_RECOGNIZE = 9;
 constexpr uint32_t RES_TYPE_PUSH_PAGE = 10;
@@ -201,4 +201,4 @@ ResSchedReportScope::~ResSchedReportScope()
         ResSchedReport::GetInstance().ResSchedDataReport(RES_TYPE_PUSH_PAGE, PUSH_PAGE_COMPLETE_EVENT, payload_);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

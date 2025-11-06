@@ -23,7 +23,7 @@
 #include "dm_common.h"
 #include "wm_single_instance.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class DisplayManager {
     WM_DECLARE_SINGLE_INSTANCE_BASE(DisplayManager);
 
@@ -44,6 +44,6 @@ private:
     bool destroyed_ = false;
     sptr<Impl> pImpl_;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // FOUNDATION_DM_DISPLAY_MANAGER_H

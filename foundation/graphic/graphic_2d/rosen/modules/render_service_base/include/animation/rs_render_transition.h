@@ -21,7 +21,7 @@
 #include "animation/rs_render_transition_effect.h"
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSRenderTransition : public RSRenderAnimation {
 public:
@@ -52,6 +52,6 @@ private:
     bool isTransitionIn_ { false };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

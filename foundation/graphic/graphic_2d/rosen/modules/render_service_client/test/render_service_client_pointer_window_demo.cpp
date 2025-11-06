@@ -25,8 +25,8 @@
 #include "ui/rs_surface_node.h"
 #include "transaction/rs_interfaces.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 
 constexpr uint32_t SLEEP_TIME = 3;
 constexpr uint32_t POINTER_WIDTH = 100;

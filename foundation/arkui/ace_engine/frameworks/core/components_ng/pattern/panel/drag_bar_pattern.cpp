@@ -24,7 +24,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 constexpr Dimension MAX_DRAG_X = 10.0_vp;
@@ -354,4 +354,4 @@ void DragBarPattern::MarkDirtyNode(PropertyChangeFlag extraFlag)
     host->MarkDirtyNode(extraFlag);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

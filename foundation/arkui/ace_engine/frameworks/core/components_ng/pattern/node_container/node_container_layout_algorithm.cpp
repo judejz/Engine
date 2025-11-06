@@ -18,7 +18,7 @@
 
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void NodeContainerLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
     auto layoutConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
@@ -31,4 +31,4 @@ void NodeContainerLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     }
     PerformMeasureSelf(layoutWrapper);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

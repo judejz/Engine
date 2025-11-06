@@ -39,7 +39,7 @@
 #include "interaction/interaction_impl.h"
 #include "mmi_event_convertor.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 #define BOTTOM_SAFE_AREA_HEIGHT_VP 28.0
 const std::string DRAG_WINDOW_NAME = "dragWindow";
 Ace::KeyCode KeyCodeToAceKeyCode(int32_t keyCode)
@@ -277,7 +277,7 @@ Window::~Window()
 }
 
 std::shared_ptr<Window> Window::Create(
-    std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context, void* windowView)
+    std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context, void* windowView)
 {
     LOGI("Window::Create with %{public}p", windowView);
 
@@ -299,8 +299,8 @@ std::shared_ptr<Window> Window::Create(
 }
 
 std::shared_ptr<Window> Window::CreateSubWindow(
-    std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context,
-    std::shared_ptr<OHOS::Rosen::WindowOption> option)
+    std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context,
+    std::shared_ptr<Keels::Rosen::WindowOption> option)
 {
     if (CheckWindowNameExist(option->GetWindowName())) {
         HILOG_ERROR("Window::CreateSubWindow : windowName exist! windowName=%{public}s", option->GetWindowName().c_str());
@@ -308,7 +308,7 @@ std::shared_ptr<Window> Window::CreateSubWindow(
     }
 
     uint32_t windowId = [InstanceIdGenerator getAndIncrement];
-    if (option->GetWindowType() != OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW) {
+    if (option->GetWindowType() != Keels::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW) {
         LOGI("Window::CreateSubWindow failed, window type error![windowType=%{public}d]", static_cast<int32_t>(option->GetWindowType()));
         return nullptr;
     }
@@ -332,7 +332,7 @@ std::shared_ptr<Window> Window::CreateSubWindow(
 }
 
 std::shared_ptr<Window> Window::CreateDragWindow(
-    std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context)
+    std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context)
 {
     auto mainWindow = Window::GetTopWindow(context);
     if (!mainWindow) {
@@ -401,7 +401,7 @@ void Window::AddToSubWindowMap(std::shared_ptr<Window> window)
         HILOG_ERROR("window is null");
         return;
     }
-    if (window->GetType() != OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW ||
+    if (window->GetType() != Keels::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW ||
         window->GetParentId() == INVALID_WINDOW_ID) {
         HILOG_ERROR("window is not subwindow");
         return;
@@ -551,14 +551,14 @@ std::shared_ptr<Window> Window::FindWindow(const std::string& name)
     return iter->second.second;
 }
 
-std::shared_ptr<Window> Window::GetTopWindow(const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context>& context)
+std::shared_ptr<Window> Window::GetTopWindow(const std::shared_ptr<Keels::AbilityRuntime::Platform::Context>& context)
 {
     StageViewController *controller = [StageApplication getApplicationTopViewController];
     if (![controller isKindOfClass:[StageViewController class]]) {
         return nullptr;
     }
     NSString *instanceName = controller.instanceName;
-    WindowView *windowView = static_cast<WindowView*>(OHOS::AbilityRuntime::Platform
+    WindowView *windowView = static_cast<WindowView*>(Keels::AbilityRuntime::Platform
         ::WindowViewAdapter::GetInstance()->GetWindowView([instanceName UTF8String]));
     return [windowView getWindow]; 
 }
@@ -766,7 +766,7 @@ void Window::RequestVsync(const std::shared_ptr<VsyncCallback>& vsyncCallback)
         auto callback = [vsyncCallback](int64_t timestamp, void*) {
             vsyncCallback->onCallback(timestamp, 0);
         };
-        OHOS::Rosen::VSyncReceiver::FrameCallback fcb = {
+        Keels::Rosen::VSyncReceiver::FrameCallback fcb = {
             .userData_ = this,
             .callback_ = callback,
         };
@@ -804,9 +804,9 @@ void Window::RequestNextVsync(std::function<void(int64_t, void*)> callback)
 
 void Window::CreateSurfaceNode(void* layer)
 {
-    struct OHOS::Rosen::RSSurfaceNodeConfig rsSurfaceNodeConfig = { .SurfaceNodeName = "keels_surface",
+    struct Keels::Rosen::RSSurfaceNodeConfig rsSurfaceNodeConfig = { .SurfaceNodeName = "keels_surface",
         .additionalData = layer };
-    surfaceNode_ = OHOS::Rosen::RSSurfaceNode::Create(rsSurfaceNodeConfig);
+    surfaceNode_ = Keels::Rosen::RSSurfaceNode::Create(rsSurfaceNodeConfig);
 
     if (!uiContent_) {
         LOGW("Window Notify uiContent_ Surface Created, uiContent_ is nullptr, delay notify.");
@@ -909,7 +909,7 @@ bool Window::ProcessPointerEventTargetHitTest(const std::vector<uint8_t>& data, 
         LOGW("Window::ProcessPointerEventTargetHitTest failed, uicontent is nullptr");
         return false;
     }
-    std::shared_ptr<OHOS::MMI::PointerEvent> pointerEvent = OHOS::MMI::PointerEvent::Create();
+    std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent = Keels::MMI::PointerEvent::Create();
     Ace::Platform::ConvertMmiPointerEvent(pointerEvent, data);
     return uiContent_->ProcessPointerEventTargetHitTest(pointerEvent, target);
 }
@@ -963,7 +963,7 @@ WMError Window::SetUIContent(const std::string& contentInfo, bool isdistributed,
     AbilityRuntime::Platform::Ability* ability, bool loadContentByName)
 {
     LOGI("Window::SetUIContent : Start");
-    using namespace OHOS::Ace::Platform;
+    using namespace Keels::Ace::Platform;
     (void)ability;
     if (uiContent_) {
         uiContent_->Destroy();
@@ -1095,7 +1095,7 @@ void Window::ReleaseWindowView()
     [windowView_ release];
 }
 
-void Window::UpdateConfiguration(const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config)
+void Window::UpdateConfiguration(const std::shared_ptr<Keels::AbilityRuntime::Platform::Configuration>& config)
 {
     if (uiContent_ != nullptr) {
         LOGI("Window::UpdateConfiguration called.");
@@ -1448,4 +1448,9 @@ WMError Window::GetAvoidAreaByType(AvoidAreaType type, AvoidArea& avoidArea) {
     }
     return WMError::WM_OK;
 }
-} // namespace OHOS::Rosen
+
+void MountThirdPartyUIContent(const std::shared_ptr<Window>& window)
+{
+    LOGE("MountThirdPartyUIContent not implemented yet");
+}
+} // namespace Keels::Rosen

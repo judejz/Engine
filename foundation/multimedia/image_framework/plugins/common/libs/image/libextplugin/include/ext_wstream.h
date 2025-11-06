@@ -23,7 +23,7 @@
 #include "nocopyable.h"
 #include "buffer_metadata_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class ExtWStream : public SkWStream, NoCopyable {
 public:
@@ -62,6 +62,6 @@ private:
 };
 
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_EXT_WSTREAM_H

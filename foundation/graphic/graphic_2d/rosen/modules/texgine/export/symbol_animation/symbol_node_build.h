@@ -26,7 +26,7 @@
 #include "symbol_animation_config.h"
 #include "common/rs_vector4.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 
@@ -43,7 +43,7 @@ public:
     ~SymbolNodeBuild() {}
     bool DecomposeSymbolAndDraw();
     void ClearAnimation();
-    void SetAnimation(const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
+    void SetAnimation(const std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)>&
             animationFunc)
     {
         animationFunc_ = animationFunc;
@@ -61,12 +61,12 @@ private:
     double offsetX_;
     double offsetY_;
 
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
+    std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
         nullptr;
     uint64_t symblSpanId_ = 0;
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

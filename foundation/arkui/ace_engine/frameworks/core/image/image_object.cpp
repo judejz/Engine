@@ -23,7 +23,7 @@
 #include "base/utils/utils.h"
 #include "core/common/container.h"
 #include "core/common/container_scope.h"
-#include "core/components/image/render_image.h"
+#include "core/components_ng/render/drawing_forward.h"
 #include "core/components_ng/render/canvas_image.h"
 #include "core/image/sk_image_cache.h"
 #include "core/image/image_compressor.h"
@@ -33,7 +33,7 @@
 #include "core/image/apng/apng_image_object.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::string ImageObject::GenerateCacheKey(const ImageSourceInfo& srcInfo, Size targetImageSize)
 {
@@ -144,28 +144,6 @@ RefPtr<ImageObject> ImageObject::BuildImageObject(
         return CreateAnimatedImageObject(source, imageSize, totalFrames, rsData);
     }
 #endif
-}
-
-Size ImageObject::MeasureForImage(RefPtr<RenderImage> image)
-{
-    return image->MeasureForNormalImage();
-}
-
-void SvgImageObject::PerformLayoutImageObject(RefPtr<RenderImage> image)
-{
-    image->PerformLayoutSvgImage();
-}
-
-Size SvgImageObject::MeasureForImage(RefPtr<RenderImage> image)
-{
-    return image->MeasureForSvgImage();
-}
-
-void SvgSkiaImageObject::PerformLayoutImageObject(RefPtr<RenderImage> image) {}
-
-Size SvgSkiaImageObject::MeasureForImage(RefPtr<RenderImage> image)
-{
-    return image->MeasureForSvgImage();
 }
 
 void StaticImageObject::UploadToGpuForRender(const WeakPtr<PipelineBase>& context,
@@ -336,14 +314,4 @@ bool StaticImageObject::CancelBackgroundTasks()
     return uploadForPaintTask_ ? uploadForPaintTask_.Cancel(false) : false;
 }
 
-void PixelMapImageObject::PerformLayoutImageObject(RefPtr<RenderImage> image)
-{
-    image->PerformLayoutPixmap();
-}
-
-Size PixelMapImageObject::MeasureForImage(RefPtr<RenderImage> image)
-{
-    return image->MeasureForPixmap();
-}
-
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

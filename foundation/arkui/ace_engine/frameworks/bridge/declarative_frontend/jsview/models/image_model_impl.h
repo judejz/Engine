@@ -22,9 +22,9 @@
 #include "core/image/image_source_info.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_interactable_view.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ImageModelImpl : public OHOS::Ace::ImageModel {
+class ImageModelImpl : public Keels::Ace::ImageModel {
 public:
     void SetAlt(const ImageSourceInfo& src) override;
     void SetBorder(const Border& border) override;
@@ -57,7 +57,6 @@ public:
     void SetOnDragMove(NG::OnDragDropFunc&& onDragMove) override;
     void SetOnDrop(NG::OnDragDropFunc&& onDrop) override;
     void SetCopyOption(const CopyOptions& copyOption) override;
-    bool UpdateDragItemInfo(DragItemInfo& itemInfo) override;
     void SetSmoothEdge(float value) override {}
     void EnableAnalyzer(bool isEnableAnalyzer) override {}
     void SetImageAnalyzerConfig(const ImageAnalyzerConfig& config) override {}
@@ -70,5 +69,5 @@ public:
     bool GetIsAnimation() override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_IMAGE_MODEL_IMPL_H

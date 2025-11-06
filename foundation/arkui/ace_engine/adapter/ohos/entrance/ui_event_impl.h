@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_UI_EVENT_IMPL_H
 #define FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_UI_EVENT_IMPL_H
 
-namespace OHOS::Ace::Recorder {
+namespace Keels::Ace::Recorder {
 void Init();
 
 void DeInit();
-} // namespace OHOS::Ace::Recorder
+} // namespace Keels::Ace::Recorder
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_UI_EVENT_IMPL_H

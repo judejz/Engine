@@ -21,7 +21,7 @@
 // #include "accesstoken_kit.h"
 // #include "cj_ability_connect_callback_object.h"
 #include "cj_ability_context.h"
-// #include "cj_common_ffi.h"
+#include "cj_common_ffi.h"
 // #include "cj_lambda.h"
 // #include "cj_utils_ffi.h"
 #include "ffi_remote_data.h"
@@ -35,10 +35,13 @@
 // #include "pixel_map.h"
 // #include "process_options.h"
 // #include "uri.h"
+#include <thread>
+#include <future>
+#include "base/thread/background_task_executor.h"
 
-using namespace OHOS::FFI;
+using namespace Keels::FFI;
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 // [TODO] all comments below, uncomment them if necessary:
@@ -208,18 +211,31 @@ extern "C" {
 //     return NOT_SUPPORT;
 // }
 
-// int32_t FFIAbilityContextStartAbility(int64_t id, WantHandle want)
-// {
-//     auto context = FFIData::GetData<CJAbilityContext>(id);
-//     if (context == nullptr) {
-//         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
-//         return ERR_INVALID_INSTANCE_CODE;
-//     }
+int32_t FFIAbilityContextStartAbility(int64_t id, WantHandle want)
+{
+    HILOG_INFO("FFIAbilityContextStartAbility called.");
+    auto context = FFIData::GetData<CJAbilityContext>(id);
+    if (context == nullptr) {
+        // TAG_LOGE(AAFwkTag::CONTEXT, "null context");
+        HILOG_ERROR("null context");
+        return ERR_INVALID_INSTANCE_CODE;
+    }
 
-//     auto actualWant = reinterpret_cast<Want*>(want);
-//     context->InheritWindowMode(*actualWant);
-//     return context->StartAbility(*actualWant);
-// }
+    auto actualWant = reinterpret_cast<Want*>(want);
+    // context->InheritWindowMode(*actualWant); [TODO] Split-screen mode is not supported for the time being.
+    // [fixme] Waiting for cangjie to fix the bug
+    std::promise<int32_t> promise;
+    std::future<int32_t> future = promise.get_future();
+    
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([&]() {
+        int32_t result = context->StartAbility(*actualWant);
+        promise.set_value(result);
+    });
+    
+    int32_t result = future.get();
+    
+    return result;
+}
 
 // int32_t FFIAbilityContextStartAbilityWithOption(int64_t id, WantHandle want, CJStartOptions* startOption)
 // {
@@ -321,15 +337,27 @@ extern "C" {
 //     return context->StopServiceExtensionAbilityWithAccount(*actualWant, accountId);
 // }
 
-// int32_t FFIAbilityContextTerminateSelf(int64_t id)
-// {
-//     auto context = FFIData::GetData<CJAbilityContext>(id);
-//     if (context == nullptr) {
-//         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
-//         return ERR_INVALID_INSTANCE_CODE;
-//     }
-//     return context->TerminateSelf();
-// }
+int32_t FFIAbilityContextTerminateSelf(int64_t id)
+{
+    HILOG_INFO("FFIAbilityContextStartAbility called.");
+    auto context = FFIData::GetData<CJAbilityContext>(id);
+    if (context == nullptr) {
+        HILOG_ERROR("null context");
+        return ERR_INVALID_INSTANCE_CODE;
+    }
+
+    std::promise<int32_t> promise;
+    std::future<int32_t> future = promise.get_future();
+    
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([&]() {
+        int32_t result = context->TerminateSelf();
+        promise.set_value(result);
+    });
+    
+    int32_t result = future.get();
+    
+    return result;
+}
 
 // int32_t FFIAbilityContextTerminateSelfWithResult(int64_t id, WantHandle want, int32_t resultCode)
 // {
@@ -716,7 +744,7 @@ extern "C" {
 //         return ERR_INVALID_INSTANCE_CODE;
 //     }
 //     auto type = std::string(cType);
-//     auto wantParm = OHOS::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(cWantParams);
+//     auto wantParm = Keels::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(cWantParams);
 //     std::shared_ptr<CjUIExtensionCallback> callback = std::make_shared<CjUIExtensionCallback>();
 //     callback->SetCjCallbackOnResult(CJLambda::Create(onResult));
 //     callback->SetCjCallbackOnError(CJLambda::Create(onError));
@@ -765,7 +793,7 @@ extern "C" {
 //     AAFwk::StartOptions startOptions;
 //     if (cAtomicServiceOptions.hasValue) {
 //         AAFwk::WantParams wantParams =
-//             OHOS::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(cAtomicServiceOptions.parameters);
+//             Keels::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(cAtomicServiceOptions.parameters);
 //         want.SetParams(wantParams);
 //         if (cAtomicServiceOptions.flags != 0) {
 //             want.SetFlags(cAtomicServiceOptions.flags);
@@ -804,7 +832,7 @@ extern "C" {
 //     }
 //     if (cOpenLinkOptions.hasValue) {
 //         AAFwk::WantParams wantParams =
-//             OHOS::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(cOpenLinkOptions.parameters);
+//             Keels::AAFwk::WantParamWrapper::ParseWantParamsWithBrackets(cOpenLinkOptions.parameters);
 //         want.SetParams(wantParams);
 //         bool appLinkingOnly = cOpenLinkOptions.appLinkingOnly;
 //         openLinkOptions.SetAppLinkingOnly(appLinkingOnly);
@@ -854,36 +882,38 @@ extern "C" {
 // }
 
 #define EXPORT __attribute__((visibility("default")))
-// EXPORT AbilityContextBroker* FFIAbilityContextGetBroker()
-// {
-//     static AbilityContextBroker contextFuncs = { .isAbilityContextExisted = FFIAbilityContextIsAbilityContextExisted,
-//         .getSizeOfStartOptions = FFIAbilityContextGetSizeOfStartOptions,
-//         .getAbilityInfo = FFIAbilityContextGetAbilityInfo,
-//         .getHapModuleInfo = FFIAbilityContextGetHapModuleInfo,
-//         .getConfiguration = FFIAbilityContextGetConfiguration,
-//         .startAbility = FFIAbilityContextStartAbility,
-//         .startAbilityWithOption = FFIAbilityContextStartAbilityWithOption,
-//         .startAbilityWithAccount = FFIAbilityContextStartAbilityWithAccount,
-//         .startAbilityWithAccountAndOption = FFIAbilityContextStartAbilityWithAccountAndOption,
-//         .startServiceExtensionAbility = FFIAbilityContextStartServiceExtensionAbility,
-//         .startServiceExtensionAbilityWithAccount = FFIAbilityContextStartServiceExtensionAbilityWithAccount,
-//         .stopServiceExtensionAbility = FFIAbilityContextStopServiceExtensionAbility,
-//         .stopServiceExtensionAbilityWithAccount = FFIAbilityContextStopServiceExtensionAbilityWithAccount,
-//         .terminateSelf = FFIAbilityContextTerminateSelf,
-//         .terminateSelfWithResult = FFIAbilityContextTerminateSelfWithResult,
-//         .isTerminating = FFIAbilityContextIsTerminating,
-//         .connectAbility = FFIAbilityContextConnectAbility,
-//         .connectAbilityWithAccount = FFIAbilityContextConnectAbilityWithAccount,
-//         .disconnectAbility = FFIAbilityContextDisconnectAbility,
-//         .startAbilityForResult = FFIAbilityContextStartAbilityForResult,
-//         .startAbilityForResultWithOption = FFIAbilityContextStartAbilityForResultWithOption,
-//         .startAbilityForResultWithAccount = FFIAbilityContextStartAbilityForResultWithAccount,
-//         .startAbilityForResultWithAccountAndOption = FFIAbilityContextStartAbilityForResultWithAccountAndOption,
-//         .requestPermissionsFromUser = FFIAbilityContextRequestPermissionsFromUser,
-//         .setMissionLabel = FFIAbilityContextSetMissionLabel,
-//         .setMissionIcon = FFIAbilityContextSetMissionIcon };
-//     return &contextFuncs;
-// }
+EXPORT AbilityContextBroker* FFIAbilityContextGetBroker()
+{
+    static AbilityContextBroker contextFuncs = { 
+        // .isAbilityContextExisted = FFIAbilityContextIsAbilityContextExisted,
+        // .getSizeOfStartOptions = FFIAbilityContextGetSizeOfStartOptions,
+        // .getAbilityInfo = FFIAbilityContextGetAbilityInfo,
+        // .getHapModuleInfo = FFIAbilityContextGetHapModuleInfo,
+        // .getConfiguration = FFIAbilityContextGetConfiguration,
+        .startAbility = FFIAbilityContextStartAbility,
+        // .startAbilityWithOption = FFIAbilityContextStartAbilityWithOption,
+        // .startAbilityWithAccount = FFIAbilityContextStartAbilityWithAccount,
+        // .startAbilityWithAccountAndOption = FFIAbilityContextStartAbilityWithAccountAndOption,
+        // .startServiceExtensionAbility = FFIAbilityContextStartServiceExtensionAbility,
+        // .startServiceExtensionAbilityWithAccount = FFIAbilityContextStartServiceExtensionAbilityWithAccount,
+        // .stopServiceExtensionAbility = FFIAbilityContextStopServiceExtensionAbility,
+        // .stopServiceExtensionAbilityWithAccount = FFIAbilityContextStopServiceExtensionAbilityWithAccount,
+        .terminateSelf = FFIAbilityContextTerminateSelf
+        // .terminateSelfWithResult = FFIAbilityContextTerminateSelfWithResult,
+        // .isTerminating = FFIAbilityContextIsTerminating,
+        // .connectAbility = FFIAbilityContextConnectAbility,
+        // .connectAbilityWithAccount = FFIAbilityContextConnectAbilityWithAccount,
+        // .disconnectAbility = FFIAbilityContextDisconnectAbility,
+        // .startAbilityForResult = FFIAbilityContextStartAbilityForResult,
+        // .startAbilityForResultWithOption = FFIAbilityContextStartAbilityForResultWithOption,
+        // .startAbilityForResultWithAccount = FFIAbilityContextStartAbilityForResultWithAccount,
+        // .startAbilityForResultWithAccountAndOption = FFIAbilityContextStartAbilityForResultWithAccountAndOption,
+        // .requestPermissionsFromUser = FFIAbilityContextRequestPermissionsFromUser,
+        // .setMissionLabel = FFIAbilityContextSetMissionLabel,
+        // .setMissionIcon = FFIAbilityContextSetMissionIcon 
+    };
+    return &contextFuncs;
+}
 
 EXPORT void* FFIGetContext(int64_t id)
 {
@@ -1071,4 +1101,4 @@ EXPORT void* FFIGetContext(int64_t id)
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

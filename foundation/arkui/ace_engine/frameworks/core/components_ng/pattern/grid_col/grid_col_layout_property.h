@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/linear_layout/linear_layout_property.h"
 #include "core/components_v2/grid_layout/grid_container_util_class.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT GridColLayoutProperty : public LinearLayoutProperty {
@@ -77,5 +77,5 @@ public:
 private:
     static int32_t GetPropValue(const V2::GridContainerSize& prop, V2::GridSizeType sizeType);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

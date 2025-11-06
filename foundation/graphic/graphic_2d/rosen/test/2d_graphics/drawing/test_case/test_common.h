@@ -23,18 +23,18 @@
 #define RET_FAILED 1
 #define RET_PARAM_ERR 2
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class TestCommon {
 public:
     TestCommon() = default;
     ~TestCommon() = default;
-    static int PackingPixmap(std::shared_ptr<OHOS::Media::PixelMap> pixmap, std::string fileName);
-    static std::shared_ptr<Drawing::ColorSpace> ColorSpaceToDrawingColorSpace(OHOS::Media::ColorSpace colorSpace);
-    static Drawing::ColorType PixelFormatToDrawingColorType(OHOS::Media::PixelFormat pixelFormat);
-    static Drawing::AlphaType AlphaTypeToDrawingAlphaType(OHOS::Media::AlphaType alphaType);
+    static int PackingPixmap(std::shared_ptr<Keels::Media::PixelMap> pixmap, std::string fileName);
+    static std::shared_ptr<Drawing::ColorSpace> ColorSpaceToDrawingColorSpace(Keels::Media::ColorSpace colorSpace);
+    static Drawing::ColorType PixelFormatToDrawingColorType(Keels::Media::PixelFormat pixelFormat);
+    static Drawing::AlphaType AlphaTypeToDrawingAlphaType(Keels::Media::AlphaType alphaType);
     static void Log(std::string info);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // COMMON_H

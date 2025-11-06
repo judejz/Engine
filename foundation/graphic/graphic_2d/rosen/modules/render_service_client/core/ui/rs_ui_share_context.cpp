@@ -15,7 +15,7 @@
 #include "rs_ui_share_context.h"
 #include "pipeline/rs_render_thread.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSUIShareContext& RSUIShareContext::GetInstance()
 {
@@ -44,4 +44,4 @@ EGLContext RSUIShareContext::GetRsRenderContext() const
 #endif
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

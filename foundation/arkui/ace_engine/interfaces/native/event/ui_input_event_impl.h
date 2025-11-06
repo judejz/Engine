@@ -29,8 +29,8 @@ typedef enum {
     C_MOUSE_EVENT_ID = 3, // defined in ace_engine/frameworks/core/interfaces/arkoala/arkoala_api.h
 } ArkUIEventTypeId;
 
-struct ArkUI_UIInputEvent {
-    ArkUI_UIInputEvent_Type inputType;
+struct Keels_ArkUI_UIInputEvent {
+    Keels_ArkUI_UIInputEvent_Type inputType;
     ArkUIEventTypeId eventTypeId;
     void* inputEvent;
 };

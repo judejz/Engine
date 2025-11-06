@@ -21,10 +21,9 @@
 #include "core/components_ng/pattern/plugin/plugin_node.h"
 #include "core/components_ng/pattern/plugin/plugin_pattern.h"
 #include "core/pipeline/pipeline_base.h"
-#include "core/pipeline/pipeline_context.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT PluginSubContainer : public virtual AceType {
     DECLARE_ACE_TYPE(PluginSubContainer, AceType);
 
@@ -45,21 +44,6 @@ public:
         const std::string& moduleResPath, const std::string& data);
     void UpdatePlugin(const std::string& content);
     void Destroy();
-
-    void SetPluginElement(const WeakPtr<Element>& element)
-    {
-        pluginElement_ = element;
-    }
-
-    const WeakPtr<Element> GetPluginElement() const
-    {
-        return pluginElement_;
-    }
-
-    void SetPluginComponent(const RefPtr<Component>& mountPoint)
-    {
-        pluginComponent_ = mountPoint;
-    }
 
     RefPtr<TaskExecutor> GetTaskExecutor() const
     {
@@ -146,9 +130,6 @@ private:
 
     bool allowUpdate_ = true;
 
-    RefPtr<Component> pluginComponent_;
-    WeakPtr<Element> pluginElement_;
-
     double surfaceWidth_ = 1.0f;
     double surfaceHeight_ = 1.0f;
     Dimension rootWidth_ = 0.0_vp;
@@ -161,5 +142,5 @@ private:
     WeakPtr<NG::PluginPattern> pluginPattern_;
     WeakPtr<NG::FrameNode> pluginNode_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PLUGIN_SUB_CONTAINER_H

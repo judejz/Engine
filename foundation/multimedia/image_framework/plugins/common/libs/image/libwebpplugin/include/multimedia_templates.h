@@ -19,7 +19,7 @@
 #include <memory>
 #include <utility>
 
-namespace OHOS {
+namespace Keels {
 namespace MultiMedia {
 /* call a function when this goes out of scope. The template uses two
  * parameters, the object, and a function that is to be called in the destructor
@@ -49,5 +49,5 @@ public:
     ~TAutoCallProc() = default;
 };
 } // namespace MultiMedia
-} // namespace OHOS
+} // namespace Keels
 #endif // MULTIMEDIA_TEMPLATES_H

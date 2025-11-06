@@ -28,7 +28,7 @@
 #include "core/animation/animator.h"
 #include "core/components_ng/render/canvas_image.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using AttrMap = std::unordered_map<std::string, std::string>;
 using ClassStyleMap = std::unordered_map<std::string, AttrMap>;
 using FuncNormalizeToPx = std::function<double(const Dimension&)>;
@@ -145,6 +145,6 @@ private:
     SvgDumpInfo dumpInfo_;
     ACE_DISALLOW_COPY_AND_MOVE(SvgContext);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_CONTEXT_H

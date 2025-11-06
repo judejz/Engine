@@ -19,7 +19,7 @@
 #include "rs_window_animation_log.h"
 #include "rs_window_animation_target.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 static constexpr int MAX_FLOATING_WINDOW_NUMBER = 100;
@@ -276,4 +276,4 @@ int RSWindowAnimationStub::WallpaperUpdate(MessageParcel& data, MessageParcel& r
     return ERR_NONE;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

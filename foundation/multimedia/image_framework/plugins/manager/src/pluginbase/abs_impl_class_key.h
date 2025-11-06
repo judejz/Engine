@@ -16,7 +16,7 @@
 #ifndef ABS_IMPL_CLASS_KEY_H
 #define ABS_IMPL_CLASS_KEY_H
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 class AbsImplClassKey {
 public:
@@ -25,6 +25,6 @@ public:
     virtual void OnObjectDestroy() = 0;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ABS_IMPL_CLASS_KEY_H

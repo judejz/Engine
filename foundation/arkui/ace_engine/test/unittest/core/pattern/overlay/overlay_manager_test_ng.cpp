@@ -75,7 +75,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const NG::BorderWidthProperty BORDER_WIDTH_TEST = { 1.0_vp, 1.0_vp, 1.0_vp, 0.0_vp };
 const NG::BorderStyleProperty BORDER_STYLE_TEST = { BorderStyle::SOLID, BorderStyle::SOLID, BorderStyle::SOLID,
@@ -3051,4 +3051,4 @@ HWTEST_F(OverlayManagerTestNg, TestSheetPage005, TestSize.Level1)
     auto topOffsetY = topTitleNode->GetPositionToScreen().GetY();
     EXPECT_EQ(topOffsetY, offsetY);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

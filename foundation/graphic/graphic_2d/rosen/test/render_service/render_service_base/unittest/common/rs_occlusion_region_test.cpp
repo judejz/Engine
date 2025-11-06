@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen::Occlusion {
+namespace Keels::Rosen::Occlusion {
 class RSOcclusionRegionTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -510,4 +510,4 @@ HWTEST_F(RSOcclusionRegionTest, CheckAndCorrectValue001, Function | MediumTest |
     rect.CheckAndCorrectValue();
     EXPECT_EQ(rect, maxRect);
 }
-} // namespace OHOS::Rosen::Occlusion
+} // namespace Keels::Rosen::Occlusion

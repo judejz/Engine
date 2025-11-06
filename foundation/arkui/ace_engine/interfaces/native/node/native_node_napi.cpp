@@ -32,7 +32,7 @@
 
 extern "C" {
 
-int32_t OH_ArkUI_GetNodeHandleFromNapiValue(napi_env env, napi_value value, ArkUI_NodeHandle* handle)
+int32_t OH_ArkUI_GetNodeHandleFromNapiValue(napi_env env, napi_value value, Keels_ArkUI_NodeHandle* handle)
 {
     bool hasProperty = false;
     auto result = napi_has_named_property(env, value, "nodePtr_", &hasProperty);
@@ -41,19 +41,19 @@ int32_t OH_ArkUI_GetNodeHandleFromNapiValue(napi_env env, napi_value value, ArkU
         auto result = napi_get_named_property(env, value, "nodePtr_", &frameNodePtr);
         if (result != napi_ok) {
             LOGE("fail to get nodePtr");
-            return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+            return Keels::Ace::ERROR_CODE_PARAM_INVALID;
         }
         // BuilderNode case.
         void* nativePtr = nullptr;
         result = napi_get_value_external(env, frameNodePtr, &nativePtr);
         if (result != napi_ok || nativePtr == nullptr) {
             LOGE("fail to get nodePtr external value");
-            return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+            return Keels::Ace::ERROR_CODE_PARAM_INVALID;
         }
-        auto* uiNodePtr = reinterpret_cast<OHOS::Ace::NG::UINode*>(nativePtr);
+        auto* uiNodePtr = reinterpret_cast<Keels::Ace::NG::UINode*>(nativePtr);
         uiNodePtr->IncRefCount();
-        *handle = new ArkUI_Node({ .type = -1, .uiNodeHandle = reinterpret_cast<ArkUINodeHandle>(nativePtr) });
-        return OHOS::Ace::ERROR_CODE_NO_ERROR;
+        *handle = new Keels_ArkUI_Node({ .type = -1, .uiNodeHandle = reinterpret_cast<ArkUINodeHandle>(nativePtr) });
+        return Keels::Ace::ERROR_CODE_NO_ERROR;
     }
     result = napi_has_named_property(env, value, "builderNode_", &hasProperty);
     if (result == napi_ok && hasProperty) {
@@ -62,334 +62,334 @@ int32_t OH_ArkUI_GetNodeHandleFromNapiValue(napi_env env, napi_value value, ArkU
         auto result = napi_get_named_property(env, value, "builderNode_", &builderNode);
         if (result != napi_ok) {
             LOGE("fail to get builderNode");
-            return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+            return Keels::Ace::ERROR_CODE_PARAM_INVALID;
         }
         napi_value nodePtr = nullptr;
         result = napi_get_named_property(env, builderNode, "nodePtr_", &nodePtr);
         if (result != napi_ok) {
             LOGE("fail to get nodePtr in builderNode");
-            return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+            return Keels::Ace::ERROR_CODE_PARAM_INVALID;
         }
         void* nativePtr = nullptr;
         result = napi_get_value_external(env, nodePtr, &nativePtr);
         if (result != napi_ok) {
             LOGE("fail to get nodePtr external value in builderNode");
-            return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+            return Keels::Ace::ERROR_CODE_PARAM_INVALID;
         }
-        auto* uiNode = reinterpret_cast<OHOS::Ace::NG::UINode*>(nativePtr);
-        OHOS::Ace::NG::FrameNode* frameNode = OHOS::Ace::AceType::DynamicCast<OHOS::Ace::NG::FrameNode>(uiNode);
+        auto* uiNode = reinterpret_cast<Keels::Ace::NG::UINode*>(nativePtr);
+        Keels::Ace::NG::FrameNode* frameNode = Keels::Ace::AceType::DynamicCast<Keels::Ace::NG::FrameNode>(uiNode);
         if (frameNode == nullptr) {
             LOGE("fail to get frameNode value in builderNode");
-            return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+            return Keels::Ace::ERROR_CODE_PARAM_INVALID;
         }
         if (frameNode->GetTag() == "BuilderProxyNode") {
             // need to get the really frameNode.
-            auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+            auto* impl = Keels::Ace::NodeModel::GetFullImpl();
             if (!impl) {
-                return OHOS::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND;
+                return Keels::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND;
             }
             auto* child = impl->getNodeModifiers()->getFrameNodeModifier()->getChild(
                 reinterpret_cast<ArkUINodeHandle>(frameNode), 0, true);
             if (!child) {
                 LOGE("fail to get child in BuilderProxyNode");
-                return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+                return Keels::Ace::ERROR_CODE_PARAM_INVALID;
             }
-            frameNode = reinterpret_cast<OHOS::Ace::NG::FrameNode*>(child);
+            frameNode = reinterpret_cast<Keels::Ace::NG::FrameNode*>(child);
         }
         frameNode->IncRefCount();
-        *handle = new ArkUI_Node({ .type = -1, .uiNodeHandle = reinterpret_cast<ArkUINodeHandle>(frameNode) });
-        return OHOS::Ace::ERROR_CODE_NO_ERROR;
+        *handle = new Keels_ArkUI_Node({ .type = -1, .uiNodeHandle = reinterpret_cast<ArkUINodeHandle>(frameNode) });
+        return Keels::Ace::ERROR_CODE_NO_ERROR;
     }
-    return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+    return Keels::Ace::ERROR_CODE_PARAM_INVALID;
 }
 
-int32_t OH_ArkUI_GetContextFromNapiValue(napi_env env, napi_value value, ArkUI_ContextHandle* context)
+int32_t OH_ArkUI_GetContextFromNapiValue(napi_env env, napi_value value, Keels_ArkUI_ContextHandle* context)
 {
     bool hasProperty = false;
     auto result = napi_has_named_property(env, value, "instanceId_", &hasProperty);
     if (result != napi_ok || !hasProperty) {
         LOGE("fail to get Context value");
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
 
     napi_value contextPtr = nullptr;
     result = napi_get_named_property(env, value, "instanceId_", &contextPtr);
     if (result != napi_ok) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
 
     napi_valuetype valuetype;
     if (napi_typeof(env, contextPtr, &valuetype) != napi_ok) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
     if (valuetype != napi_number) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
     int32_t instanceId = -1;
     result = napi_get_value_int32(env, contextPtr, &instanceId);
     if (result != napi_ok) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    *context = new ArkUI_Context({ .id = instanceId });
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    *context = new Keels_ArkUI_Context({ .id = instanceId });
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_GetNodeContentFromNapiValue(napi_env env, napi_value value, ArkUI_NodeContentHandle* content)
+int32_t OH_ArkUI_GetNodeContentFromNapiValue(napi_env env, napi_value value, Keels_ArkUI_NodeContentHandle* content)
 {
     bool hasProperty = false;
     auto result = napi_has_named_property(env, value, "nativePtr_", &hasProperty);
     if (result != napi_ok || !hasProperty) {
         LOGE("fail to get native content value");
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
     napi_value nativeContent = nullptr;
     result = napi_get_named_property(env, value, "nativePtr_", &nativeContent);
     if (result != napi_ok) {
         LOGE("fail to get native content");
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
     void* nativePtr = nullptr;
     result = napi_get_value_external(env, nativeContent, &nativePtr);
     if (result != napi_ok) {
         LOGE("fail to get native content ptr");
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    *content = reinterpret_cast<ArkUI_NodeContentHandle>(nativePtr);
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    *content = reinterpret_cast<Keels_ArkUI_NodeContentHandle>(nativePtr);
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
 int32_t OH_ArkUI_GetDrawableDescriptorFromNapiValue(
-    napi_env env, napi_value value, ArkUI_DrawableDescriptor** drawableDescriptor)
+    napi_env env, napi_value value, Keels_ArkUI_DrawableDescriptor** drawableDescriptor)
 {
     void* objectNapi = nullptr;
     napi_unwrap(env, value, &objectNapi);
     if (!objectNapi) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    ArkUI_DrawableDescriptor* drawable =
-        new ArkUI_DrawableDescriptor { nullptr, nullptr, 0, nullptr, nullptr, nullptr, nullptr };
-    auto* descriptor = reinterpret_cast<OHOS::Ace::Napi::DrawableDescriptor*>(objectNapi);
+    Keels_ArkUI_DrawableDescriptor* drawable =
+        new Keels_ArkUI_DrawableDescriptor { nullptr, nullptr, 0, nullptr, nullptr, nullptr, nullptr };
+    auto* descriptor = reinterpret_cast<Keels::Ace::Napi::DrawableDescriptor*>(objectNapi);
     if (!descriptor) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
     auto drawableType = descriptor->GetDrawableType();
-    if (drawableType == OHOS::Ace::Napi::DrawableDescriptor::DrawableType::ANIMATED) {
-        auto* animatedDrawable = static_cast<OHOS::Ace::Napi::AnimatedDrawableDescriptor*>(descriptor);
+    if (drawableType == Keels::Ace::Napi::DrawableDescriptor::DrawableType::ANIMATED) {
+        auto* animatedDrawable = static_cast<Keels::Ace::Napi::AnimatedDrawableDescriptor*>(descriptor);
         if (!animatedDrawable) {
-            return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+            return Keels::Ace::ERROR_CODE_PARAM_INVALID;
         }
         int32_t duration = animatedDrawable->GetDuration();
         int32_t iteration = animatedDrawable->GetIterations();
-        drawable->animatedDrawableDescriptor = std::make_shared<OHOS::Ace::Napi::AnimatedDrawableDescriptor>(
+        drawable->animatedDrawableDescriptor = std::make_shared<Keels::Ace::Napi::AnimatedDrawableDescriptor>(
             animatedDrawable->GetPixelMapList(), duration, iteration);
         *drawableDescriptor = drawable;
-        return OHOS::Ace::ERROR_CODE_NO_ERROR;
+        return Keels::Ace::ERROR_CODE_NO_ERROR;
     }
-    drawable->drawableDescriptor = std::make_shared<OHOS::Ace::Napi::DrawableDescriptor>(descriptor->GetPixelMap());
+    drawable->drawableDescriptor = std::make_shared<Keels::Ace::Napi::DrawableDescriptor>(descriptor->GetPixelMap());
     *drawableDescriptor = drawable;
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
 int32_t OH_ArkUI_GetDrawableDescriptorFromResourceNapiValue(
-    napi_env env, napi_value value, ArkUI_DrawableDescriptor** drawableDescriptor)
+    napi_env env, napi_value value, Keels_ArkUI_DrawableDescriptor** drawableDescriptor)
 {
-    auto parseApi = reinterpret_cast<void (*)(void*, void*)>(OHOS::Ace::NodeModel::GetParseJsMedia());
+    auto parseApi = reinterpret_cast<void (*)(void*, void*)>(Keels::Ace::NodeModel::GetParseJsMedia());
     if (!parseApi) {
-        return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
+        return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
 
-    ArkUI_DrawableDescriptor* drawable =
-        new ArkUI_DrawableDescriptor { nullptr, nullptr, 0, nullptr, nullptr, nullptr, nullptr };
+    Keels_ArkUI_DrawableDescriptor* drawable =
+        new Keels_ArkUI_DrawableDescriptor { nullptr, nullptr, 0, nullptr, nullptr, nullptr, nullptr };
     drawable->resource = std::make_shared<ArkUI_Resource>();
     parseApi(value, drawable->resource.get());
     *drawableDescriptor = drawable;
-    return OHOS::Ace::ERROR_CODE_NO_ERROR;
+    return Keels::Ace::ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_ErrorCode OH_ArkUI_GetNavigationId(ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
+Keels_ArkUI_ErrorCode OH_ArkUI_GetNavigationId(Keels_ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
 {
-    CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(buffer, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(writeLength, ARKUI_ERROR_CODE_PARAM_INVALID);
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(node, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(buffer, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(writeLength, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(fullImpl, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
-    CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(navigationAPI, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto ret = navigationAPI->getNavigationId(node->uiNodeHandle, buffer, bufferSize, writeLength);
-    return static_cast<ArkUI_ErrorCode>(ret);
+    return static_cast<Keels_ArkUI_ErrorCode>(ret);
 }
 
-ArkUI_ErrorCode OH_ArkUI_GetNavDestinationName(
-    ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
+Keels_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationName(
+    Keels_ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
 {
-    CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(buffer, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(writeLength, ARKUI_ERROR_CODE_PARAM_INVALID);
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(node, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(buffer, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(writeLength, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(fullImpl, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
-    CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(navigationAPI, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto ret = navigationAPI->getNavDestinationName(node->uiNodeHandle, buffer, bufferSize, writeLength);
-    return static_cast<ArkUI_ErrorCode>(ret);
+    return static_cast<Keels_ArkUI_ErrorCode>(ret);
 }
 
-ArkUI_ErrorCode OH_ArkUI_GetNavStackLength(ArkUI_NodeHandle node, int32_t* length)
+Keels_ArkUI_ErrorCode OH_ArkUI_GetNavStackLength(Keels_ArkUI_NodeHandle node, int32_t* length)
 {
-    CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(length, ARKUI_ERROR_CODE_PARAM_INVALID);
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(node, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(length, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
     auto stacklength = fullImpl->getNavigation()->getStackLength(node->uiNodeHandle);
     if (stacklength < 0) {
-        return ARKUI_ERROR_CODE_GET_INFO_FAILED;
+        return KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED;
     }
     *length = stacklength;
-    return ARKUI_ERROR_CODE_NO_ERROR;
+    return KEELS_ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_ErrorCode OH_ArkUI_GetNavDestinationNameByIndex(
-    ArkUI_NodeHandle node, int32_t index, char* buffer, int32_t bufferSize, int32_t* writeLength)
+Keels_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationNameByIndex(
+    Keels_ArkUI_NodeHandle node, int32_t index, char* buffer, int32_t bufferSize, int32_t* writeLength)
 {
-    CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(buffer, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(writeLength, ARKUI_ERROR_CODE_PARAM_INVALID);
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(node, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(buffer, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(writeLength, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(fullImpl, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
-    CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(navigationAPI, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto ret = navigationAPI->getNavDesNameByIndex(node->uiNodeHandle, index, buffer, bufferSize, writeLength);
-    return static_cast<ArkUI_ErrorCode>(ret);
+    return static_cast<Keels_ArkUI_ErrorCode>(ret);
 }
 
-ArkUI_ErrorCode OH_ArkUI_GetNavDestinationId(
-    ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
+Keels_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationId(
+    Keels_ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
 {
-    CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(buffer, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(writeLength, ARKUI_ERROR_CODE_PARAM_INVALID);
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(node, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(buffer, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(writeLength, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(fullImpl, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
-    CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(navigationAPI, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto ret = navigationAPI->getNavDestinationId(node->uiNodeHandle, buffer, bufferSize, writeLength);
-    return static_cast<ArkUI_ErrorCode>(ret);
+    return static_cast<Keels_ArkUI_ErrorCode>(ret);
 }
 
-ArkUI_ErrorCode OH_ArkUI_GetNavDestinationState(ArkUI_NodeHandle node, ArkUI_NavDestinationState* state)
+Keels_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationState(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NavDestinationState* state)
 {
-    CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(state, ARKUI_ERROR_CODE_PARAM_INVALID);
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(node, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(state, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(fullImpl, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
-    CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(navigationAPI, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
 
     auto navDestinationState = navigationAPI->getNavDestinationState(node->uiNodeHandle);
     if (navDestinationState < 0) {
-        return ARKUI_ERROR_CODE_GET_INFO_FAILED;
+        return KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED;
     }
-    *state = static_cast<ArkUI_NavDestinationState>(navDestinationState);
-    return ARKUI_ERROR_CODE_NO_ERROR;
+    *state = static_cast<Keels_ArkUI_NavDestinationState>(navDestinationState);
+    return KEELS_ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_ErrorCode OH_ArkUI_GetNavDestinationIndex(ArkUI_NodeHandle node, int32_t* index)
+Keels_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationIndex(Keels_ArkUI_NodeHandle node, int32_t* index)
 {
-    CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(index, ARKUI_ERROR_CODE_PARAM_INVALID);
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(node, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(index, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(fullImpl, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
-    CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(navigationAPI, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
 
     auto retIndex = navigationAPI->getNavDestinationIndex(node->uiNodeHandle);
     if (retIndex < 0) {
-        return ARKUI_ERROR_CODE_GET_INFO_FAILED;
+        return KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED;
     }
     *index = retIndex;
-    return ARKUI_ERROR_CODE_NO_ERROR;
+    return KEELS_ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-napi_value OH_ArkUI_GetNavDestinationParam(ArkUI_NodeHandle node)
+napi_value OH_ArkUI_GetNavDestinationParam(Keels_ArkUI_NodeHandle node)
 {
     CHECK_NULL_RETURN(node, nullptr);
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
     CHECK_NULL_RETURN(fullImpl, nullptr);
     auto navigationAPI = fullImpl->getNavigation();
     CHECK_NULL_RETURN(navigationAPI, nullptr);
     return reinterpret_cast<napi_value>(navigationAPI->getNavDestinationParam(node->uiNodeHandle));
 }
 
-ArkUI_ErrorCode OH_ArkUI_GetRouterPageIndex(ArkUI_NodeHandle node, int32_t* index)
+Keels_ArkUI_ErrorCode OH_ArkUI_GetRouterPageIndex(Keels_ArkUI_NodeHandle node, int32_t* index)
 {
-    CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(index, ARKUI_ERROR_CODE_PARAM_INVALID);
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(node, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(index, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(fullImpl, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
-    CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(navigationAPI, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
 
     auto retIndex = navigationAPI->getRouterPageIndex(node->uiNodeHandle);
     if (retIndex < 0) {
-        return ARKUI_ERROR_CODE_GET_INFO_FAILED;
+        return KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED;
     }
     *index = retIndex;
-    return ARKUI_ERROR_CODE_NO_ERROR;
+    return KEELS_ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_ErrorCode OH_ArkUI_GetRouterPageName(
-    ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
+Keels_ArkUI_ErrorCode OH_ArkUI_GetRouterPageName(
+    Keels_ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
 {
-    CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(buffer, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(writeLength, ARKUI_ERROR_CODE_PARAM_INVALID);
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(node, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(buffer, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(writeLength, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(fullImpl, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
-    CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(navigationAPI, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto ret = navigationAPI->getRouterPageName(node->uiNodeHandle, buffer, bufferSize, writeLength);
-    return static_cast<ArkUI_ErrorCode>(ret);
+    return static_cast<Keels_ArkUI_ErrorCode>(ret);
 }
 
-ArkUI_ErrorCode OH_ArkUI_GetRouterPagePath(
-    ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
+Keels_ArkUI_ErrorCode OH_ArkUI_GetRouterPagePath(
+    Keels_ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
 {
-    CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(buffer, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(writeLength, ARKUI_ERROR_CODE_PARAM_INVALID);
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(node, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(buffer, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(writeLength, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(fullImpl, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
-    CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(navigationAPI, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto ret = navigationAPI->getRouterPagePath(node->uiNodeHandle, buffer, bufferSize, writeLength);
-    return static_cast<ArkUI_ErrorCode>(ret);
+    return static_cast<Keels_ArkUI_ErrorCode>(ret);
 }
 
-ArkUI_ErrorCode OH_ArkUI_GetRouterPageState(ArkUI_NodeHandle node, ArkUI_RouterPageState* state)
+Keels_ArkUI_ErrorCode OH_ArkUI_GetRouterPageState(Keels_ArkUI_NodeHandle node, Keels_ArkUI_RouterPageState* state)
 {
-    CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(state, ARKUI_ERROR_CODE_PARAM_INVALID);
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(node, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(state, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(fullImpl, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
-    CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(navigationAPI, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
 
     auto routerPageState = navigationAPI->getRouterPageState(node->uiNodeHandle);
     if (routerPageState < 0) {
-        return ARKUI_ERROR_CODE_GET_INFO_FAILED;
+        return KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED;
     }
-    *state = static_cast<ArkUI_RouterPageState>(routerPageState);
-    return ARKUI_ERROR_CODE_NO_ERROR;
+    *state = static_cast<Keels_ArkUI_RouterPageState>(routerPageState);
+    return KEELS_ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_ErrorCode OH_ArkUI_GetRouterPageId(ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
+Keels_ArkUI_ErrorCode OH_ArkUI_GetRouterPageId(Keels_ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength)
 {
-    CHECK_NULL_RETURN(node, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(buffer, ARKUI_ERROR_CODE_PARAM_INVALID);
-    CHECK_NULL_RETURN(writeLength, ARKUI_ERROR_CODE_PARAM_INVALID);
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
-    CHECK_NULL_RETURN(fullImpl, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(node, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(buffer, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(writeLength, KEELS_ARKUI_ERROR_CODE_PARAM_INVALID);
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
+    CHECK_NULL_RETURN(fullImpl, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto navigationAPI = fullImpl->getNavigation();
-    CHECK_NULL_RETURN(navigationAPI, ARKUI_ERROR_CODE_GET_INFO_FAILED);
+    CHECK_NULL_RETURN(navigationAPI, KEELS_ARKUI_ERROR_CODE_GET_INFO_FAILED);
     auto ret = navigationAPI->getRouterPageId(node->uiNodeHandle, buffer, bufferSize, writeLength);
-    return static_cast<ArkUI_ErrorCode>(ret);
+    return static_cast<Keels_ArkUI_ErrorCode>(ret);
 }
 }

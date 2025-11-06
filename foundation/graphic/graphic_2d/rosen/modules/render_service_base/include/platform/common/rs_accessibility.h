@@ -20,7 +20,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSAccessibility {
 public:
@@ -38,6 +38,6 @@ private:
     RSAccessibility& operator=(const RSAccessibility&) = delete;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_ACCESSIBILITY_H

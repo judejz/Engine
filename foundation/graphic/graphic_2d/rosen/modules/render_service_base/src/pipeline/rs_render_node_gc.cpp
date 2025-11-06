@@ -19,7 +19,7 @@
 #include "pipeline/rs_render_node.h"
 #include "rs_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSRenderNodeGC& RSRenderNodeGC::Instance()
 {
@@ -145,4 +145,4 @@ void RSRenderNodeGC::ReleaseDrawableMemory()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

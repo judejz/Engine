@@ -18,7 +18,7 @@
 
 #include "core/animation/motion.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr float DEFAULT_MULTIPLIER = 60.0f;
 
@@ -61,6 +61,6 @@ private:
     double initPosition_ { 0.0 };
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_FRICTION_MOTION_H

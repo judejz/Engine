@@ -24,7 +24,7 @@ static const uint8_t ARRAY_COMPLETENESS_SHIFT = 6;
 static const uint8_t BIT_DEPTH_DIFF = 8;
 static const uint8_t NAL_UNIT_LENGTH_SIZE_DIFF = 1;
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 heif_error HeifHvccBox::ParseNalUnitArray(HeifStreamReader& reader, std::vector<std::vector<uint8_t>>& nalUnits)
 {
@@ -152,4 +152,4 @@ heif_error HeifHvccBox::Write(HeifStreamWriter& writer) const
     return heif_error_ok;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

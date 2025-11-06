@@ -24,7 +24,7 @@
 #include "ext_pixel_convert.h"
 #include "image_log.h"
 #include "image_format_convert.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "ffrt.h"
 #include "hisysevent.h"
 #endif
@@ -34,7 +34,7 @@
 #include "native_buffer.h"
 #include "securec.h"
 #include "string_ex.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #include "hdr_helper.h"
 #endif
@@ -85,11 +85,11 @@ constexpr static int32_t SK_REPETITION_COUNT_INFINITE = -1;
 constexpr static int32_t SK_REPETITION_COUNT_ERROR_VALUE = -2;
 } // namespace
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-using namespace OHOS::HDI::Base;
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
+using namespace Keels::HDI::Base;
 #endif
 using namespace std;
 const static string DEFAULT_EXIF_VALUE = "default_exif_value";
@@ -120,8 +120,8 @@ const static std::string HW_MNOTE_TAG_SCENE_NIGHT_CONF = "HwMnoteSceneNightConf"
 const static std::string HW_MNOTE_TAG_SCENE_TEXT_CONF = "HwMnoteSceneTextConf";
 const static std::string HW_MNOTE_TAG_FACE_COUNT = "HwMnoteFaceCount";
 const static std::string HW_MNOTE_TAG_FOCUS_MODE = "HwMnoteFocusMode";
-// SUCCESS is existed in both OHOS::HiviewDFX and OHOS::Media
-#define SUCCESS OHOS::Media::SUCCESS
+// SUCCESS is existed in both Keels::HiviewDFX and Keels::Media
+#define SUCCESS Keels::Media::SUCCESS
 const static std::string DEFAULT_PACKAGE_NAME = "entry";
 const static std::string DEFAULT_VERSION_ID = "1";
 const static std::string UNKNOWN_IMAGE = "unknown";
@@ -188,7 +188,7 @@ static void SetDecodeContextBuffer(DecodeContext& context, AllocatorType type, u
 
 static uint32_t ShareMemAlloc(DecodeContext& context, uint64_t count)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("Unsupport share mem alloc");
     return ERR_IMAGE_DATA_UNSUPPORT;
 #else
@@ -217,7 +217,7 @@ static uint32_t ShareMemAlloc(DecodeContext& context, uint64_t count)
 
 uint32_t ExtDecoder::DmaMemAlloc(DecodeContext& context, uint64_t count, SkImageInfo& dstInfo)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem alloc");
     return ERR_IMAGE_DATA_UNSUPPORT;
 #else
@@ -251,7 +251,7 @@ uint32_t ExtDecoder::DmaMemAlloc(DecodeContext& context, uint64_t count, SkImage
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return ERR_DMA_DATA_ABNORMAL;
     }
@@ -284,7 +284,7 @@ static uint32_t HeapMemAlloc(DecodeContext& context, uint64_t count)
     return SUCCESS;
 }
 
-uint32_t ExtDecoder::HeifYUVMemAlloc(OHOS::ImagePlugin::DecodeContext& context)
+uint32_t ExtDecoder::HeifYUVMemAlloc(Keels::ImagePlugin::DecodeContext& context)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
     HeifHardwareDecoder decoder;
@@ -304,7 +304,7 @@ uint32_t ExtDecoder::HeifYUVMemAlloc(OHOS::ImagePlugin::DecodeContext& context)
 
     void* nativeBuffer = hwBuffer.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("HeifYUVMemAlloc Reference failed");
         return ERR_DMA_DATA_ABNORMAL;
     }
@@ -316,7 +316,7 @@ uint32_t ExtDecoder::HeifYUVMemAlloc(OHOS::ImagePlugin::DecodeContext& context)
         context, AllocatorType::DMA_ALLOC, static_cast<uint8_t*>(hwBuffer->GetVirAddr()), yuvBufferSize, nativeBuffer);
     OH_NativeBuffer_Planes* planes = nullptr;
     GSError retVal = hwBuffer->GetPlanesInfo(reinterpret_cast<void**>(&planes));
-    if (retVal != OHOS::GSERROR_OK || planes == nullptr || planes->planeCount < NUM_2) {
+    if (retVal != Keels::GSERROR_OK || planes == nullptr || planes->planeCount < NUM_2) {
         IMAGE_LOGE("heif yuv decode, Get planesInfo failed, retVal:%{public}d", retVal);
     } else {
         uint32_t uvPlaneOffset =
@@ -398,7 +398,7 @@ bool ExtDecoder::GetScaledSize(int& dWidth, int& dHeight, float& scale)
     return true;
 }
 
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 bool ExtDecoder::GetHardwareScaledSize(int& dWidth, int& dHeight, float& scale)
 {
     if (info_.isEmpty() && !DecodeHeader()) {
@@ -503,7 +503,7 @@ static inline bool IsLowDownScale(const Size& size, SkImageInfo& info)
 }
 
 // LCOV_EXCL_START
-static inline bool IsValidCrop(const OHOS::Media::Rect& crop, SkImageInfo& info, SkIRect& out)
+static inline bool IsValidCrop(const Keels::Media::Rect& crop, SkImageInfo& info, SkIRect& out)
 {
     out = SkIRect::MakeXYWH(crop.left, crop.top, crop.width, crop.height);
     if (out.fLeft < ZERO || out.fTop < ZERO) {
@@ -560,7 +560,7 @@ uint32_t ExtDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions& 
     }
     auto desireColor = ConvertToColorType(opts.desiredPixelFormat, info.pixelFormat);
     auto desireAlpha = ConvertToAlphaType(opts.desireAlphaType, info.alphaType);
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     outputColorFmt_ = (opts.desiredPixelFormat == PixelFormat::NV21 ? PIXEL_FMT_YCRCB_420_SP : PIXEL_FMT_RGBA_8888);
 #endif
 
@@ -579,7 +579,7 @@ uint32_t ExtDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions& 
     int dstWidth = opts.desiredSize.width;
     int dstHeight = opts.desiredSize.height;
     float scale = ZERO;
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (IsSupportHardwareDecode()) {
         // get dstInfo for hardware decode
         if (IsLowDownScale(opts.desiredSize, info_) && GetHardwareScaledSize(dstWidth, dstHeight, scale)) {
@@ -659,7 +659,7 @@ static void FreeContextBuffer(const Media::CustomFreePixelMap& func, AllocatorTy
         return;
     }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocType == AllocatorType::SHARE_MEM_ALLOC) {
         int* fd = static_cast<int*>(buffer.context);
         if (buffer.buffer != nullptr) {
@@ -834,7 +834,7 @@ uint32_t ExtDecoder::Decode(uint32_t index, DecodeContext& context)
     bool isOutputYuv420Format = IsYuv420Format(context.info.pixelFormat);
     uint32_t result = 0;
     if (isOutputYuv420Format && skEncodeFormat == SkEncodedImageFormat::kJPEG) {
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
         return 0;
 #else
         result = DecodeToYuv420(index, context);
@@ -868,7 +868,7 @@ uint32_t ExtDecoder::Decode(uint32_t index, DecodeContext& context)
     dstOptions_.fFrameIndex = static_cast<int>(index);
     DebugInfo(info_, dstInfo_, dstOptions_);
     uint64_t rowStride = dstInfo_.minRowBytes64();
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (context.allocatorType == Media::AllocatorType::DMA_ALLOC) {
         SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*>(context.pixelsBuffer.context);
         rowStride = static_cast<uint64_t>(sbBuffer->GetStride());
@@ -947,7 +947,7 @@ JpegYuvFmt ExtDecoder::GetJpegYuvOutFmt(PixelFormat desiredFormat)
 
 uint32_t ExtDecoder::DecodeToYuv420(uint32_t index, DecodeContext& context)
 {
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     return 0;
 #endif
     uint32_t res = PreDecodeCheckYuv(index, context.info.pixelFormat);
@@ -1039,7 +1039,7 @@ void ExtDecoder::ReportImageType(SkEncodedImageFormat skEncodeFormat)
 {
     IMAGE_LOGD("ExtDecoder::ReportImageType format %{public}d start", skEncodeFormat);
     static constexpr char IMAGE_FWK_UE[] = "IMAGE_FWK_UE";
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     int32_t ret = HiSysEventWrite(IMAGE_FWK_UE, "DECODED_IMAGE_TYPE_STATISTICS",
         HiviewDFX::HiSysEvent::EventType::STATISTIC, "PNAMEID", DEFAULT_PACKAGE_NAME, "PVERSIONID", DEFAULT_VERSION_ID,
         "IMAGE_TYPE", GetFormatStr(skEncodeFormat));
@@ -1052,7 +1052,7 @@ void ExtDecoder::ReportImageType(SkEncodedImageFormat skEncodeFormat)
 }
 #ifdef JPEG_HW_DECODE_ENABLE
 uint32_t ExtDecoder::AllocOutputBuffer(
-    DecodeContext& context, OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBuffer)
+    DecodeContext& context, Keels::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBuffer)
 {
     uint64_t byteCount = static_cast<uint64_t>(hwDstInfo_.height() * hwDstInfo_.width() * hwDstInfo_.bytesPerPixel());
     uint32_t ret = DmaMemAlloc(context, byteCount, hwDstInfo_);
@@ -1114,7 +1114,7 @@ uint32_t ExtDecoder::HardWareDecode(DecodeContext& context)
     }
 
     Media::AllocatorType tmpAllocatorType = context.allocatorType;
-    OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer outputBuffer;
+    Keels::HDI::Codec::Image::V2_0::CodecImageBuffer outputBuffer;
     uint32_t ret = AllocOutputBuffer(context, outputBuffer);
     if (ret != SUCCESS) {
         IMAGE_LOGE("Decode failed, Alloc OutputBuffer failed, ret=%{public}d", ret);
@@ -1133,7 +1133,7 @@ uint32_t ExtDecoder::HardWareDecode(DecodeContext& context)
     if (sbuffer) {
         OH_NativeBuffer_Planes* planes = nullptr;
         GSError retVal = sbuffer->GetPlanesInfo(reinterpret_cast<void**>(&planes));
-        if (retVal != OHOS::GSERROR_OK || planes == nullptr) {
+        if (retVal != Keels::GSERROR_OK || planes == nullptr) {
             IMAGE_LOGE("jpeg hardware decode, Get planesInfo failed, retVal:%{public}d", retVal);
         } else if (planes->planeCount >= PLANE_COUNT_TWO) {
             context.yuvInfo.yStride = planes->planes[0].columnStride;
@@ -1418,19 +1418,19 @@ struct ICCTag {
 
 struct ColorSpaceNameEnum {
     std::string desc;
-    OHOS::ColorManager::ColorSpaceName name;
+    Keels::ColorManager::ColorSpaceName name;
 };
 
 static std::vector<ColorSpaceNameEnum> sColorSpaceNamedMap = {
-    { "Display P3", OHOS::ColorManager::ColorSpaceName::DISPLAY_P3 },
-    { "sRGB EOTF with DCI-P3 Color Gamut", OHOS::ColorManager::ColorSpaceName::DISPLAY_P3 },
-    { "DCI-P3 D65 Gamut with sRGB Transfer", OHOS::ColorManager::ColorSpaceName::DISPLAY_P3 },
-    { "Adobe RGB (1998)", OHOS::ColorManager::ColorSpaceName::ADOBE_RGB },
-    { "DCI P3", OHOS::ColorManager::ColorSpaceName::DCI_P3 }, { "sRGB", OHOS::ColorManager::ColorSpaceName::SRGB }
-    /*{"BT.2020", OHOS::ColorManager::ColorSpaceName::BT2020}*/
+    { "Display P3", Keels::ColorManager::ColorSpaceName::DISPLAY_P3 },
+    { "sRGB EOTF with DCI-P3 Color Gamut", Keels::ColorManager::ColorSpaceName::DISPLAY_P3 },
+    { "DCI-P3 D65 Gamut with sRGB Transfer", Keels::ColorManager::ColorSpaceName::DISPLAY_P3 },
+    { "Adobe RGB (1998)", Keels::ColorManager::ColorSpaceName::ADOBE_RGB },
+    { "DCI P3", Keels::ColorManager::ColorSpaceName::DCI_P3 }, { "sRGB", Keels::ColorManager::ColorSpaceName::SRGB }
+    /*{"BT.2020", Keels::ColorManager::ColorSpaceName::BT2020}*/
 };
 
-static bool MatchColorSpaceName(const uint8_t* buf, uint32_t size, OHOS::ColorManager::ColorSpaceName& name)
+static bool MatchColorSpaceName(const uint8_t* buf, uint32_t size, Keels::ColorManager::ColorSpaceName& name)
 {
     if (buf == nullptr || size <= OFFSET_5) {
         return false;
@@ -1458,7 +1458,7 @@ static bool MatchColorSpaceName(const uint8_t* buf, uint32_t size, OHOS::ColorMa
     return false;
 }
 
-static bool GetColorSpaceName(const skcms_ICCProfile* profile, OHOS::ColorManager::ColorSpaceName& name)
+static bool GetColorSpaceName(const skcms_ICCProfile* profile, Keels::ColorManager::ColorSpaceName& name)
 {
     if (profile == nullptr || profile->buffer == nullptr) {
         IMAGE_LOGD("profile is nullptr");
@@ -1483,7 +1483,7 @@ static bool GetColorSpaceName(const skcms_ICCProfile* profile, OHOS::ColorManage
     return false;
 }
 
-static OHOS::ColorManager::ColorSpaceName GetHeifNclxColor(SkCodec* codec)
+static Keels::ColorManager::ColorSpaceName GetHeifNclxColor(SkCodec* codec)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
     auto decoder = reinterpret_cast<HeifDecoder*>(codec->getHeifContext());
@@ -1502,13 +1502,13 @@ static OHOS::ColorManager::ColorSpaceName GetHeifNclxColor(SkCodec* codec)
     return ColorManager::NONE;
 }
 
-OHOS::ColorManager::ColorSpace ExtDecoder::getGrColorSpace()
+Keels::ColorManager::ColorSpace ExtDecoder::getGrColorSpace()
 {
     if (dstColorSpace_ != nullptr) {
         return *dstColorSpace_;
     }
     auto skColorSpace = dstInfo_.isEmpty() ? info_.refColorSpace() : dstInfo_.refColorSpace();
-    OHOS::ColorManager::ColorSpaceName name = OHOS::ColorManager::ColorSpaceName::CUSTOM;
+    Keels::ColorManager::ColorSpaceName name = Keels::ColorManager::ColorSpaceName::CUSTOM;
     if (codec_ != nullptr) {
         auto profile = codec_->getICCProfile();
         if (profile != nullptr) {
@@ -1530,7 +1530,7 @@ OHOS::ColorManager::ColorSpace ExtDecoder::getGrColorSpace()
             }
         }
     }
-    return OHOS::ColorManager::ColorSpace(skColorSpace, name);
+    return Keels::ColorManager::ColorSpace(skColorSpace, name);
 }
 
 bool ExtDecoder::IsSupportICCProfile()
@@ -1834,7 +1834,7 @@ bool ExtDecoder::IsHeifToYuvDecode(const DecodeContext& context) const
     return codec_->getEncodedFormat() == SkEncodedImageFormat::kHEIF && IsYuv420Format(context.info.pixelFormat);
 }
 
-uint32_t ExtDecoder::DoHeifToYuvDecode(OHOS::ImagePlugin::DecodeContext& context)
+uint32_t ExtDecoder::DoHeifToYuvDecode(Keels::ImagePlugin::DecodeContext& context)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
     auto decoder = reinterpret_cast<HeifDecoder*>(codec_->getHeifContext());
@@ -1909,7 +1909,7 @@ uint32_t ExtDecoder::DoHeifToSingleHdrDecode(DecodeContext& context)
 
 ImageHdrType ExtDecoder::CheckHdrType()
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     return Media::ImageHdrType::SDR;
 #else
     if (!CheckCodec()) {
@@ -1928,7 +1928,7 @@ ImageHdrType ExtDecoder::CheckHdrType()
 
 uint32_t ExtDecoder::GetGainMapOffset()
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     return OFFSET_0;
 #else
     if (codec_ == nullptr || codec_->getEncodedFormat() != SkEncodedImageFormat::kJPEG) {
@@ -1943,7 +1943,7 @@ uint32_t ExtDecoder::GetGainMapOffset()
 
 HdrMetadata ExtDecoder::GetHdrMetadata(Media::ImageHdrType type)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     return {};
 #else
     HdrMetadata metadata = {};
@@ -2033,7 +2033,7 @@ uint32_t ExtDecoder::GetHeifParseErr()
     return heifParseErr_;
 }
 
-void ExtDecoder::SetHeifDecodeError(OHOS::ImagePlugin::DecodeContext& context)
+void ExtDecoder::SetHeifDecodeError(Keels::ImagePlugin::DecodeContext& context)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
     if (codec_ == nullptr || codec_->getEncodedFormat() != SkEncodedImageFormat::kHEIF) {
@@ -2095,4 +2095,4 @@ void ExtDecoder::SetHeifParseError()
     free(fileMem);
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

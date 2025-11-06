@@ -20,20 +20,20 @@
 
 #include "base/error/error_code.h"
 
-namespace OHOS::Ace::DialogModel {
-ArkUI_NativeDialogHandle Create()
+namespace Keels::Ace::DialogModel {
+Keels_ArkUI_NativeDialogHandle Create()
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl) {
         return nullptr;
     }
     auto dialog = impl->getDialogAPI()->create();
-    return new ArkUI_NativeDialog({ dialog });
+    return new Keels_ArkUI_NativeDialog({ dialog });
 }
 
-void Dispose(ArkUI_NativeDialogHandle handle)
+void Dispose(Keels_ArkUI_NativeDialogHandle handle)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return;
     }
@@ -42,63 +42,63 @@ void Dispose(ArkUI_NativeDialogHandle handle)
     handle = nullptr;
 }
 
-int32_t SetContent(ArkUI_NativeDialogHandle handle, ArkUI_NodeHandle content)
+int32_t SetContent(Keels_ArkUI_NativeDialogHandle handle, Keels_ArkUI_NodeHandle content)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle || !content) {
         return ERROR_CODE_PARAM_INVALID;
     }
     return impl->getDialogAPI()->setContent(handle->controller, content->uiNodeHandle);
 }
 
-int32_t RemoveContent(ArkUI_NativeDialogHandle handle)
+int32_t RemoveContent(Keels_ArkUI_NativeDialogHandle handle)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
     return impl->getDialogAPI()->removeContent(handle->controller);
 }
 
-int32_t SetContentAlignment(ArkUI_NativeDialogHandle handle, int32_t alignment, float offsetX, float offsetY)
+int32_t SetContentAlignment(Keels_ArkUI_NativeDialogHandle handle, int32_t alignment, float offsetX, float offsetY)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
     return impl->getDialogAPI()->setContentAlignment(handle->controller, alignment, offsetX, offsetY);
 }
 
-int32_t ResetContentAlignment(ArkUI_NativeDialogHandle handle)
+int32_t ResetContentAlignment(Keels_ArkUI_NativeDialogHandle handle)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
     return impl->getDialogAPI()->resetContentAlignment(handle->controller);
 }
 
-int32_t SetModalMode(ArkUI_NativeDialogHandle handle, bool isModal)
+int32_t SetModalMode(Keels_ArkUI_NativeDialogHandle handle, bool isModal)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
     return impl->getDialogAPI()->setModalMode(handle->controller, isModal);
 }
 
-int32_t SetAutoCancel(ArkUI_NativeDialogHandle handle, bool autoCancel)
+int32_t SetAutoCancel(Keels_ArkUI_NativeDialogHandle handle, bool autoCancel)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
     return impl->getDialogAPI()->setAutoCancel(handle->controller, autoCancel);
 }
 
-int32_t SetMask(ArkUI_NativeDialogHandle handle, uint32_t maskColor, const ArkUI_Rect* maskRect)
+int32_t SetMask(Keels_ArkUI_NativeDialogHandle handle, uint32_t maskColor, const Keels_ArkUI_Rect* maskRect)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
@@ -110,9 +110,9 @@ int32_t SetMask(ArkUI_NativeDialogHandle handle, uint32_t maskColor, const ArkUI
     }
 }
 
-int32_t SetBackgroundColor(ArkUI_NativeDialogHandle handle, uint32_t backgroundColor)
+int32_t SetBackgroundColor(Keels_ArkUI_NativeDialogHandle handle, uint32_t backgroundColor)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
@@ -120,63 +120,63 @@ int32_t SetBackgroundColor(ArkUI_NativeDialogHandle handle, uint32_t backgroundC
 }
 
 int32_t SetCornerRadius(
-    ArkUI_NativeDialogHandle handle, float topLeft, float topRight, float bottomLeft, float bottomRight)
+    Keels_ArkUI_NativeDialogHandle handle, float topLeft, float topRight, float bottomLeft, float bottomRight)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
     return impl->getDialogAPI()->setCornerRadius(handle->controller, topLeft, topRight, bottomLeft, bottomRight);
 }
 
-int32_t SetGridColumnCount(ArkUI_NativeDialogHandle handle, int32_t gridCount)
+int32_t SetGridColumnCount(Keels_ArkUI_NativeDialogHandle handle, int32_t gridCount)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
     return impl->getDialogAPI()->setGridColumnCount(handle->controller, gridCount);
 }
 
-int32_t EnableCustomStyle(ArkUI_NativeDialogHandle handle, bool enableCustomStyle)
+int32_t EnableCustomStyle(Keels_ArkUI_NativeDialogHandle handle, bool enableCustomStyle)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
     return impl->getDialogAPI()->enableCustomStyle(handle->controller, enableCustomStyle);
 }
 
-int32_t EnableCustomAnimation(ArkUI_NativeDialogHandle handle, bool enableCustomAnimation)
+int32_t EnableCustomAnimation(Keels_ArkUI_NativeDialogHandle handle, bool enableCustomAnimation)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
     return impl->getDialogAPI()->enableCustomAnimation(handle->controller, enableCustomAnimation);
 }
 
-int32_t Show(ArkUI_NativeDialogHandle handle, bool showInSubWindow)
+int32_t Show(Keels_ArkUI_NativeDialogHandle handle, bool showInSubWindow)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
     return impl->getDialogAPI()->show(handle->controller, showInSubWindow);
 }
 
-int32_t Close(ArkUI_NativeDialogHandle handle)
+int32_t Close(Keels_ArkUI_NativeDialogHandle handle)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
     return impl->getDialogAPI()->close(handle->controller);
 }
 
-int32_t RegisterOnWillDismiss(ArkUI_NativeDialogHandle handle, ArkUI_OnWillDismissEvent eventHandler)
+int32_t RegisterOnWillDismiss(Keels_ArkUI_NativeDialogHandle handle, Keels_ArkUI_OnWillDismissEvent eventHandler)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
@@ -184,9 +184,9 @@ int32_t RegisterOnWillDismiss(ArkUI_NativeDialogHandle handle, ArkUI_OnWillDismi
 }
 
 int32_t RegisterOnWillDismissWithUserData(
-    ArkUI_NativeDialogHandle handle, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event))
+    Keels_ArkUI_NativeDialogHandle handle, void* userData, void (*callback)(Keels_ArkUI_DialogDismissEvent* event))
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
         return ERROR_CODE_PARAM_INVALID;
     }
@@ -194,13 +194,13 @@ int32_t RegisterOnWillDismissWithUserData(
     return result;
 }
 
-} // namespace OHOS::Ace::DialogModel
+} // namespace Keels::Ace::DialogModel
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void OH_ArkUI_DialogDismissEvent_SetShouldBlockDismiss(ArkUI_DialogDismissEvent* event, bool shouldBlockDismiss)
+void Keels_ArkUI_DialogDismissEvent_SetShouldBlockDismiss(Keels_ArkUI_DialogDismissEvent* event, bool shouldBlockDismiss)
 {
     if (!event) {
         return;
@@ -208,7 +208,7 @@ void OH_ArkUI_DialogDismissEvent_SetShouldBlockDismiss(ArkUI_DialogDismissEvent*
     event->BlockDismiss = shouldBlockDismiss;
 }
 
-void* OH_ArkUI_DialogDismissEvent_GetUserData(ArkUI_DialogDismissEvent* event)
+void* Keels_ArkUI_DialogDismissEvent_GetUserData(Keels_ArkUI_DialogDismissEvent* event)
 {
     if (!event) {
         return nullptr;
@@ -216,7 +216,7 @@ void* OH_ArkUI_DialogDismissEvent_GetUserData(ArkUI_DialogDismissEvent* event)
     return event->userData;
 }
 
-int32_t OH_ArkUI_DialogDismissEvent_GetDismissReason(ArkUI_DialogDismissEvent* event)
+int32_t Keels_ArkUI_DialogDismissEvent_GetDismissReason(Keels_ArkUI_DialogDismissEvent* event)
 {
     if (!event) {
         return -1;

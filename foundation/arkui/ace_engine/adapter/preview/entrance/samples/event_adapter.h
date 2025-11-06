@@ -24,21 +24,21 @@
 #include "adapter/preview/external/multimodalinput/pointer_event.h"
 #include "frameworks/base/utils/singleton.h"
 
-using OHOS::MMI::KeyAction;
-using OHOS::MMI::KeyCode;
-using OHOS::MMI::KeyEvent;
-using OHOS::MMI::PointerEvent;
-using OHOS::MMI::SourceTool;
-using OHOS::MMI::SourceType;
-using OHOS::MMI::TouchPoint;
-using OHOS::MMI::TouchType;
-using OHOS::Rosen::GlfwRenderContext;
+using Keels::MMI::KeyAction;
+using Keels::MMI::KeyCode;
+using Keels::MMI::KeyEvent;
+using Keels::MMI::PointerEvent;
+using Keels::MMI::SourceTool;
+using Keels::MMI::SourceType;
+using Keels::MMI::TouchPoint;
+using Keels::MMI::TouchType;
+using Keels::Rosen::GlfwRenderContext;
 
 using MMIKeyEventCallback = std::function<void(const std::shared_ptr<KeyEvent>&)>;
 using MMIPointerEventCallback = std::function<void(const std::shared_ptr<PointerEvent>&)>;
 using InspectorCallback = std::function<void(void)>;
 
-namespace OHOS::Ace::Sample {
+namespace Keels::Ace::Sample {
 
 class EventAdapter : public Singleton<EventAdapter> {
     DECLARE_SINGLETON(EventAdapter);
@@ -68,6 +68,6 @@ private:
     double posY_ = 0;
 };
 
-} // namespace OHOS::Ace::Sample
+} // namespace Keels::Ace::Sample
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_ENTRANCE_SAMPLES_EVENT_ADAPTER_H

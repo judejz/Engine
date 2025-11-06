@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/action_sheet/action_sheet_model.h"
 
-namespace OHOS::Ace::Framework {
-class ActionSheetModelImpl : public OHOS::Ace::ActionSheetModel {
+namespace Keels::Ace::Framework {
+class ActionSheetModelImpl : public Keels::Ace::ActionSheetModel {
 public:
     void ShowActionSheet(const DialogProperties& arg) override;
     void SetAction(GestureEventFunc&& eventFunc, ActionSheetInfo& sheetInfo) override;
@@ -27,5 +27,5 @@ public:
     void SetConfirm(GestureEventFunc&& gestureEvent, std::function<void()>&& eventFunc, ButtonInfo& buttonInfo,
         DialogProperties& arg) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_ACTION_SHEET_MODEL_IMPL_H

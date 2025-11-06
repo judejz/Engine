@@ -21,7 +21,7 @@
 #include "font_parser.h"
 #include "texgine_font_style.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 
@@ -45,6 +45,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_EXPORT_TEXGINE_FONT_MANAGER_H

@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class GEGreyShaderFilterTest : public testing::Test {
@@ -113,4 +113,4 @@ HWTEST_F(GEGreyShaderFilterTest, ProcessImage004, TestSize.Level1)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

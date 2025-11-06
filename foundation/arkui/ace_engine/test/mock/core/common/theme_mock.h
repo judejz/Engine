@@ -18,7 +18,7 @@
 
 #include "core/components/theme/resource_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ResourceAdapterMock : public virtual ResourceAdapter {
     DECLARE_ACE_TYPE(ResourceAdapterMock, ResourceAdapter);
@@ -51,6 +51,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ResourceAdapterMock);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEST_UNITTEST_THEME_THEME_MOCK_H

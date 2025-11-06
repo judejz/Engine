@@ -68,7 +68,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/core/common/container.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t INVLID_VALUE = -1;
 
@@ -206,8 +206,10 @@ void SetCustomCallback(ArkUIVMContext context, ArkUINodeHandle node, ArkUI_Int32
 
 ArkUINodeHandle CreateNode(ArkUINodeType type, int peerId, ArkUI_Int32 flags)
 {
+    TAG_LOGI(AceLogTag::ACE_NATIVE_NODE, "ArkUINodeHandle CreateNode %d", type);
     ArkUINodeHandle node = nullptr;
     if (flags == ARKUI_NODE_FLAG_C) {
+        TAG_LOGI(AceLogTag::ACE_NATIVE_NODE, "ARKUI_NODE_FLAG_C");
         ContainerScope Scope(Container::CurrentIdSafelyWithCheck());
         node = reinterpret_cast<ArkUINodeHandle>(ViewModel::CreateNode(type, peerId));
     } else {
@@ -350,15 +352,15 @@ const ComponentAsyncEventHandler commonNodeAsyncEventHandlers[] = {
 };
 
 const ComponentAsyncEventHandler scrollNodeAsyncEventHandlers[] = {
-    NodeModifier::SetOnScroll,
-    NodeModifier::SetOnScrollFrameBegin,
-    NodeModifier::SetScrollOnWillScroll,
-    NodeModifier::SetScrollOnDidScroll,
-    NodeModifier::SetOnScrollStart,
-    NodeModifier::SetOnScrollStop,
-    NodeModifier::SetOnScrollEdge,
-    NodeModifier::SetOnScrollReachStart,
-    NodeModifier::SetOnScrollReachEnd,
+    nullptr, // NodeModifier::SetOnScroll,
+    nullptr, // NodeModifier::SetOnScrollFrameBegin,
+    nullptr, // NodeModifier::SetScrollOnWillScroll,
+    nullptr, // NodeModifier::SetScrollOnDidScroll,
+    nullptr, // NodeModifier::SetOnScrollStart,
+    nullptr, // NodeModifier::SetOnScrollStop,
+    nullptr, // NodeModifier::SetOnScrollEdge,
+    nullptr, // NodeModifier::SetOnScrollReachStart,
+    nullptr, // NodeModifier::SetOnScrollReachEnd,
 };
 
 const ComponentAsyncEventHandler TEXT_NODE_ASYNC_EVENT_HANDLERS[] = {
@@ -382,127 +384,127 @@ const ComponentAsyncEventHandler textInputNodeAsyncEventHandlers[] = {
 };
 
 const ComponentAsyncEventHandler textAreaNodeAsyncEventHandlers[] = {
-    NodeModifier::SetOnTextAreaEditChange,
+    nullptr, // NodeModifier::SetOnTextAreaEditChange,
     nullptr,
-    NodeModifier::SetOnTextAreaChange,
-    NodeModifier::SetOnTextAreaPaste,
-    NodeModifier::SetOnTextAreaSelectionChange,
-    NodeModifier::SetTextAreaOnSubmit,
-    NodeModifier::SetOnTextAreaContentSizeChange,
-    NodeModifier::SetOnTextAreaInputFilterError,
-    NodeModifier::SetTextAreaOnTextContentScroll,
-    NodeModifier::SetTextAreaOnWillInsertValue,
-    NodeModifier::SetTextAreaOnDidInsertValue,
-    NodeModifier::SetTextAreaOnWillDeleteValue,
-    NodeModifier::SetTextAreaOnDidDeleteValue,
+    nullptr, // NodeModifier::SetOnTextAreaChange,
+    nullptr, // NodeModifier::SetOnTextAreaPaste,
+    nullptr, // NodeModifier::SetOnTextAreaSelectionChange,
+    nullptr, // NodeModifier::SetTextAreaOnSubmit,
+    nullptr, // NodeModifier::SetOnTextAreaContentSizeChange,
+    nullptr, // NodeModifier::SetOnTextAreaInputFilterError,
+    nullptr, // NodeModifier::SetTextAreaOnTextContentScroll,
+    nullptr, // NodeModifier::SetTextAreaOnWillInsertValue,
+    nullptr, // NodeModifier::SetTextAreaOnDidInsertValue,
+    nullptr, // NodeModifier::SetTextAreaOnWillDeleteValue,
+    nullptr, // NodeModifier::SetTextAreaOnDidDeleteValue,
 };
 
 const ComponentAsyncEventHandler refreshNodeAsyncEventHandlers[] = {
-    NodeModifier::SetRefreshOnStateChange,
-    NodeModifier::SetOnRefreshing,
-    NodeModifier::SetRefreshOnOffsetChange,
-    NodeModifier::SetRefreshChangeEvent,
+    nullptr, // NodeModifier::SetRefreshOnStateChange,
+    nullptr, // NodeModifier::SetOnRefreshing,
+    nullptr, // NodeModifier::SetRefreshOnOffsetChange,
+    nullptr, // NodeModifier::SetRefreshChangeEvent,
 };
 
 const ComponentAsyncEventHandler TOGGLE_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetOnToggleChange,
+    nullptr, // NodeModifier::SetOnToggleChange,
 };
 
 const ComponentAsyncEventHandler imageNodeAsyncEventHandlers[] = {
-    NodeModifier::SetImageOnComplete,
-    NodeModifier::SetImageOnError,
-    NodeModifier::SetImageOnSvgPlayFinish,
-    NodeModifier::SetImageOnDownloadProgress,
+    nullptr, // NodeModifier::SetImageOnComplete,
+    nullptr, // NodeModifier::SetImageOnError,
+    nullptr, // NodeModifier::SetImageOnSvgPlayFinish,
+    nullptr, // NodeModifier::SetImageOnDownloadProgress,
 };
 
 const ComponentAsyncEventHandler DATE_PICKER_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetDatePickerOnDateChange,
+    nullptr, // NodeModifier::SetDatePickerOnDateChange,
 };
 
 const ComponentAsyncEventHandler TIME_PICKER_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetTimePickerOnChange,
+    nullptr, // NodeModifier::SetTimePickerOnChange,
 };
 
 const ComponentAsyncEventHandler TEXT_PICKER_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetTextPickerOnChange,
+    nullptr, // NodeModifier::SetTextPickerOnChange,
 };
 
 const ComponentAsyncEventHandler CALENDAR_PICKER_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetCalendarPickerOnChange,
+    nullptr, // NodeModifier::SetCalendarPickerOnChange,
 };
 
 const ComponentAsyncEventHandler CHECKBOX_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetCheckboxChange,
+    nullptr, // NodeModifier::SetCheckboxChange,
 };
 
 const ComponentAsyncEventHandler SLIDER_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetSliderChange,
+    nullptr, // NodeModifier::SetSliderChange,
 };
 
 const ComponentAsyncEventHandler SWIPER_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetSwiperChange,
-    NodeModifier::SetSwiperAnimationStart,
-    NodeModifier::SetSwiperAnimationEnd,
-    NodeModifier::SetSwiperGestureSwipe,
-    NodeModifier::SetSwiperOnContentDidScroll,
+    nullptr, // NodeModifier::SetSwiperChange,
+    nullptr, // NodeModifier::SetSwiperAnimationStart,
+    nullptr, // NodeModifier::SetSwiperAnimationEnd,
+    nullptr, // NodeModifier::SetSwiperGestureSwipe,
+    nullptr, // NodeModifier::SetSwiperOnContentDidScroll,
 };
 
 const ComponentAsyncEventHandler CANVAS_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetCanvasOnReady,
+    nullptr, // NodeModifier::SetCanvasOnReady,
 };
 
 const ComponentAsyncEventHandler listNodeAsyncEventHandlers[] = {
-    NodeModifier::SetOnListScroll,
-    NodeModifier::SetOnListScrollIndex,
-    NodeModifier::SetOnListScrollStart,
-    NodeModifier::SetOnListScrollStop,
-    NodeModifier::SetOnListScrollFrameBegin,
-    NodeModifier::SetOnListWillScroll,
-    NodeModifier::SetOnListDidScroll,
-    NodeModifier::SetOnListReachStart,
-    NodeModifier::SetOnListReachEnd,
+    nullptr, // NodeModifier::SetOnListScroll,
+    nullptr, // NodeModifier::SetOnListScrollIndex,
+    nullptr, // NodeModifier::SetOnListScrollStart,
+    nullptr, // NodeModifier::SetOnListScrollStop,
+    nullptr, // NodeModifier::SetOnListScrollFrameBegin,
+    nullptr, // NodeModifier::SetOnListWillScroll,
+    nullptr, // NodeModifier::SetOnListDidScroll,
+    nullptr, // NodeModifier::SetOnListReachStart,
+    nullptr, // NodeModifier::SetOnListReachEnd,
 };
 
 const ComponentAsyncEventHandler LIST_ITEM_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetListItemOnSelect,
+    nullptr, // NodeModifier::SetListItemOnSelect,
 };
 
 const ComponentAsyncEventHandler WATER_FLOW_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetOnWillScroll,
-    NodeModifier::SetOnWaterFlowReachEnd,
-    NodeModifier::SetOnDidScroll,
-    NodeModifier::SetOnWaterFlowScrollStart,
-    NodeModifier::SetOnWaterFlowScrollStop,
-    NodeModifier::SetOnWaterFlowScrollFrameBegin,
-    NodeModifier::SetOnWaterFlowScrollIndex,
-    NodeModifier::SetOnWaterFlowReachStart,
+    nullptr, // NodeModifier::SetOnWillScroll,
+    nullptr, // NodeModifier::SetOnWaterFlowReachEnd,
+    nullptr, // NodeModifier::SetOnDidScroll,
+    nullptr, // NodeModifier::SetOnWaterFlowScrollStart,
+    nullptr, // NodeModifier::SetOnWaterFlowScrollStop,
+    nullptr, // NodeModifier::SetOnWaterFlowScrollFrameBegin,
+    nullptr, // NodeModifier::SetOnWaterFlowScrollIndex,
+    nullptr, // NodeModifier::SetOnWaterFlowReachStart,
 };
 
 const ComponentAsyncEventHandler RADIO_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetOnRadioChange,
+    nullptr, // NodeModifier::SetOnRadioChange,
 };
 
 const ComponentAsyncEventHandler GRID_NODE_ASYNC_EVENT_HANDLERS[] = {
     nullptr,
     nullptr,
     nullptr,
-    NodeModifier::SetOnGridScrollIndex,
+    nullptr, // NodeModifier::SetOnGridScrollIndex,
 };
 
 const ComponentAsyncEventHandler IMAGE_ANIMATOR_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetImageAnimatorOnStart,
-    NodeModifier::SetImageAnimatorOnPause,
-    NodeModifier::SetImageAnimatorOnRepeat,
-    NodeModifier::SetImageAnimatorOnCancel,
-    NodeModifier::SetImageAnimatorOnFinish,
+    nullptr, // NodeModifier::SetImageAnimatorOnStart,
+    nullptr, // NodeModifier::SetImageAnimatorOnPause,
+    nullptr, // NodeModifier::SetImageAnimatorOnRepeat,
+    nullptr, // NodeModifier::SetImageAnimatorOnCancel,
+    nullptr, // NodeModifier::SetImageAnimatorOnFinish,
 };
 
 const ComponentAsyncEventHandler SEARCH_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetOnSearchSubmit,
-    NodeModifier::SetOnSearchChange,
-    NodeModifier::SetOnSearchCopy,
-    NodeModifier::SetOnSearchCut,
-    NodeModifier::SetOnSearchPaste,
+    nullptr, // NodeModifier::SetOnSearchSubmit,
+    nullptr, // NodeModifier::SetOnSearchChange,
+    nullptr, // NodeModifier::SetOnSearchCopy,
+    nullptr, // NodeModifier::SetOnSearchCut,
+    nullptr, // NodeModifier::SetOnSearchPaste,
 };
 
 const ComponentAsyncEventHandler ALPHABET_INDEXER_NODE_ASYNC_EVENT_HANDLERS[] = {
@@ -514,7 +516,7 @@ const ComponentAsyncEventHandler ALPHABET_INDEXER_NODE_ASYNC_EVENT_HANDLERS[] = 
 };
 
 const ComponentAsyncEventHandler SELECT_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetOnSelectSelect,
+    nullptr, // NodeModifier::SetOnSelectSelect,
 };
 
 const ResetComponentAsyncEventHandler COMMON_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
@@ -537,15 +539,15 @@ const ResetComponentAsyncEventHandler COMMON_NODE_RESET_ASYNC_EVENT_HANDLERS[] =
 };
 
 const ResetComponentAsyncEventHandler SCROLL_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::ResetOnScroll,
-    NodeModifier::ResetOnScrollFrameBegin,
-    NodeModifier::ResetScrollOnWillScroll,
-    NodeModifier::ResetScrollOnDidScroll,
-    NodeModifier::ResetOnScrollStart,
-    NodeModifier::ResetOnScrollStop,
-    NodeModifier::ResetOnScrollEdge,
-    NodeModifier::ResetOnScrollReachStart,
-    NodeModifier::ResetOnScrollReachEnd,
+    nullptr, // NodeModifier::ResetOnScroll,
+    nullptr, // NodeModifier::ResetOnScrollFrameBegin,
+    nullptr, // NodeModifier::ResetScrollOnWillScroll,
+    nullptr, // NodeModifier::ResetScrollOnDidScroll,
+    nullptr, // NodeModifier::ResetOnScrollStart,
+    nullptr, // NodeModifier::ResetOnScrollStop,
+    nullptr, // NodeModifier::ResetOnScrollEdge,
+    nullptr, // NodeModifier::ResetOnScrollReachStart,
+    nullptr, // NodeModifier::ResetOnScrollReachEnd,
 };
 
 const ResetComponentAsyncEventHandler TEXT_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
@@ -577,21 +579,21 @@ const ResetComponentAsyncEventHandler TEXT_AREA_NODE_RESET_ASYNC_EVENT_HANDLERS[
 };
 
 const ResetComponentAsyncEventHandler REFRESH_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::ResetRefreshOnStateChange,
-    NodeModifier::ResetOnRefreshing,
-    NodeModifier::ResetRefreshOnOffsetChange,
-    NodeModifier::ResetRefreshChangeEvent,
+    nullptr, // NodeModifier::ResetRefreshOnStateChange,
+    nullptr, // NodeModifier::ResetOnRefreshing,
+    nullptr, // NodeModifier::ResetRefreshOnOffsetChange,
+    nullptr, // NodeModifier::ResetRefreshChangeEvent,
 };
 
 const ResetComponentAsyncEventHandler TOGGLE_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::ResetOnToggleChange,
+    nullptr, // NodeModifier::ResetOnToggleChange,
 };
 
 const ResetComponentAsyncEventHandler IMAGE_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::ResetImageOnComplete,
-    NodeModifier::ResetImageOnError,
-    NodeModifier::ResetImageOnSvgPlayFinish,
-    NodeModifier::ResetImageOnDownloadProgress,
+    nullptr, // NodeModifier::ResetImageOnComplete,
+    nullptr, // NodeModifier::ResetImageOnError,
+    nullptr, // NodeModifier::ResetImageOnSvgPlayFinish,
+    nullptr, // NodeModifier::ResetImageOnDownloadProgress,
 };
 
 const ResetComponentAsyncEventHandler DATE_PICKER_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
@@ -631,37 +633,37 @@ const ResetComponentAsyncEventHandler CANVAS_NODE_RESET_ASYNC_EVENT_HANDLERS[] =
 };
 
 const ResetComponentAsyncEventHandler LIST_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::ResetOnListScroll,
-    NodeModifier::ResetOnListScrollIndex,
-    NodeModifier::ResetOnListScrollStart,
-    NodeModifier::ResetOnListScrollStop,
-    NodeModifier::ResetOnListScrollFrameBegin,
-    NodeModifier::ResetOnListWillScroll,
-    NodeModifier::ResetOnListDidScroll,
-    NodeModifier::ResetOnListReachStart,
-    NodeModifier::ResetOnListReachEnd,
+    nullptr, // NodeModifier::ResetOnListScroll,
+    nullptr, // NodeModifier::ResetOnListScrollIndex,
+    nullptr, // NodeModifier::ResetOnListScrollStart,
+    nullptr, // NodeModifier::ResetOnListScrollStop,
+    nullptr, // NodeModifier::ResetOnListScrollFrameBegin,
+    nullptr, // NodeModifier::ResetOnListWillScroll,
+    nullptr, // NodeModifier::ResetOnListDidScroll,
+    nullptr, // NodeModifier::ResetOnListReachStart,
+    nullptr, // NodeModifier::ResetOnListReachEnd,
 };
 
 const ResetComponentAsyncEventHandler LIST_ITEM_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::ResetListItemOnSelect,
+    nullptr, // NodeModifier::ResetListItemOnSelect,
 };
 
 const ResetComponentAsyncEventHandler WATERFLOW_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::ResetOnWillScroll,
-    NodeModifier::ResetOnWaterFlowReachEnd,
-    NodeModifier::ResetOnDidScroll,
-    NodeModifier::ResetOnWaterFlowScrollStart,
-    NodeModifier::ResetOnWaterFlowScrollStop,
-    NodeModifier::ResetOnWaterFlowScrollFrameBegin,
-    NodeModifier::ResetOnWaterFlowScrollIndex,
-    NodeModifier::ResetOnWaterFlowReachStart,
+    nullptr, // NodeModifier::ResetOnWillScroll,
+    nullptr, // NodeModifier::ResetOnWaterFlowReachEnd,
+    nullptr, // NodeModifier::ResetOnDidScroll,
+    nullptr, // NodeModifier::ResetOnWaterFlowScrollStart,
+    nullptr, // NodeModifier::ResetOnWaterFlowScrollStop,
+    nullptr, // NodeModifier::ResetOnWaterFlowScrollFrameBegin,
+    nullptr, // NodeModifier::ResetOnWaterFlowScrollIndex,
+    nullptr, // NodeModifier::ResetOnWaterFlowReachStart,
 };
 
 const ResetComponentAsyncEventHandler GRID_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
     nullptr,
     nullptr,
     nullptr,
-    NodeModifier::ResetOnGridScrollIndex,
+    nullptr, // NodeModifier::ResetOnGridScrollIndex,
 };
 
 const ResetComponentAsyncEventHandler ALPHABET_INDEXER_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
@@ -689,11 +691,11 @@ const ResetComponentAsyncEventHandler SELECT_NODE_RESET_ASYNC_EVENT_HANDLERS[] =
 };
 
 const ResetComponentAsyncEventHandler IMAGE_ANIMATOR_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::ResetImageAnimatorOnStart,
-    NodeModifier::ResetImageAnimatorOnPause,
-    NodeModifier::ResetImageAnimatorOnRepeat,
-    NodeModifier::ResetImageAnimatorOnCancel,
-    NodeModifier::ResetImageAnimatorOnFinish,
+    nullptr, // NodeModifier::ResetImageAnimatorOnStart,
+    nullptr, // NodeModifier::ResetImageAnimatorOnPause,
+    nullptr, // NodeModifier::ResetImageAnimatorOnRepeat,
+    nullptr, // NodeModifier::ResetImageAnimatorOnCancel,
+    nullptr, // NodeModifier::ResetImageAnimatorOnFinish,
 };
 
 /* clang-format on */
@@ -1768,18 +1770,33 @@ ArkUI_Int32 RegisterOnWillDialogDismiss(ArkUIDialogHandle handle, bool (*eventHa
 
 // Register closing event
 ArkUI_Int32 RegisterOnWillDismissWithUserData(
-    ArkUIDialogHandle handler, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event))
+    ArkUIDialogHandle handler, void* userData, void (*callback)(Keels_ArkUI_DialogDismissEvent* event))
 {
     return CustomDialog::RegisterOnWillDialogDismissWithUserData(handler, userData, callback);
 }
 
 const ArkUIDialogAPI* GetDialogAPI()
 {
-    static const ArkUIDialogAPI dialogImpl = { CreateDialog, DisposeDialog, SetDialogContent, RemoveDialogContent,
-        SetDialogContentAlignment, ResetDialogContentAlignment, SetDialogModalMode, SetDialogAutoCancel, SetDialogMask,
-        SetDialogBackgroundColor, SetDialogCornerRadius, SetDialogGridColumnCount, EnableDialogCustomStyle,
-        EnableDialogCustomAnimation, ShowDialog, CloseDialog, RegisterOnWillDialogDismiss,
-        RegisterOnWillDismissWithUserData };
+    static const ArkUIDialogAPI dialogImpl = {
+        nullptr, // CreateDialog,
+        nullptr, // DisposeDialog,
+        nullptr, // SetDialogContent,
+        nullptr, // RemoveDialogContent,
+        nullptr, // SetDialogContentAlignment,
+        nullptr, // ResetDialogContentAlignment,
+        nullptr, // SetDialogModalMode,
+        nullptr, // SetDialogAutoCancel,
+        nullptr, // SetDialogMask,
+        nullptr, // SetDialogBackgroundColor,
+        nullptr, // SetDialogCornerRadius,
+        nullptr, // SetDialogGridColumnCount,
+        nullptr, // EnableDialogCustomStyle,
+        nullptr, // EnableDialogCustomAnimation,
+        nullptr, // ShowDialog,
+        nullptr, // CloseDialog,
+        nullptr, // RegisterOnWillDialogDismiss,
+        nullptr, // RegisterOnWillDismissWithUserData
+    };
     return &dialogImpl;
 }
 
@@ -1793,13 +1810,13 @@ ArkUIExtendedNodeAPI impl_extended = {
     ARKUI_EXTENDED_API_VERSION,
 
     NodeModifier::GetUtilsModifier,
-    NodeModifier::GetCanvasRenderingContext2DModifier,
+    nullptr, // NodeModifier::GetCanvasRenderingContext2DModifier,
 
     SetCallbackMethod,
     SetCustomMethodFlag,
     GetCustomMethodFlag,
     RegisterCustomNodeAsyncEvent,
-    RegisterCustomSpanAsyncEvent,
+    nullptr, // RegisterCustomSpanAsyncEvent,
     UnregisterCustomNodeEvent,
     RegisterCustomNodeEventReceiver,
     SetCustomCallback, // setCustomCallback
@@ -1990,25 +2007,25 @@ const ArkUIAnimation* GetAnimationAPI()
         nullptr,
         nullptr,
         nullptr,
-        AnimateTo,
-        KeyframeAnimateTo,
-        CreateAnimator,
-        DisposeAnimator,
-        AnimatorReset,
-        AnimatorPlay,
-        AnimatorFinish,
-        AnimatorPause,
-        AnimatorCancel,
-        AnimatorReverse,
-        CreateCurve,
-        CreateStepsCurve,
-        CreateCubicBezierCurve,
-        CreateSpringCurve,
-        CreateSpringMotion,
-        CreateResponsiveSpringMotion,
-        CreateInterpolatingSpring,
-        CreateCustomCurve,
-        DisposeCurve,
+        nullptr, // AnimateTo,
+        nullptr, // KeyframeAnimateTo,
+        nullptr, // CreateAnimator,
+        nullptr, // DisposeAnimator,
+        nullptr, // AnimatorReset,
+        nullptr, // AnimatorPlay,
+        nullptr, // AnimatorFinish,
+        nullptr, // AnimatorPause,
+        nullptr, // AnimatorCancel,
+        nullptr, // AnimatorReverse,
+        nullptr, // CreateCurve,
+        nullptr, // CreateStepsCurve,
+        nullptr, // CreateCubicBezierCurve,
+        nullptr, // CreateSpringCurve,
+        nullptr, // CreateSpringMotion,
+        nullptr, // CreateResponsiveSpringMotion,
+        nullptr, // CreateInterpolatingSpring,
+        nullptr, // CreateCustomCurve,
+        nullptr, // DisposeCurve,
     };
     return &modifier;
 }
@@ -2021,16 +2038,16 @@ const ArkUINavigation* GetNavigationAPI()
         GetNavigationId,
         GetNavDestinationName,
         GetStackLength,
-        GetNavDesNameByIndex,
-        GetNavDestinationId,
-        GetNavDestinationState,
-        GetNavDestinationIndex,
-        GetNavDestinationParam,
-        GetRouterPageIndex,
-        GetRouterPageName,
-        GetRouterPagePath,
-        GetRouterPageState,
-        GetRouterPageId,
+        nullptr, // GetNavDesNameByIndex,
+        nullptr, // GetNavDestinationId,
+        nullptr, // GetNavDestinationState,
+        nullptr, // GetNavDestinationIndex,
+        nullptr, // GetNavDestinationParam,
+        nullptr, // GetRouterPageIndex,
+        nullptr, // GetRouterPageName,
+        nullptr, // GetRouterPagePath,
+        nullptr, // GetRouterPageState,
+        nullptr, // GetRouterPageId,
     };
     return &modifier;
 }
@@ -2117,23 +2134,23 @@ const CJUIGraphicsAPI* GetCJUIGraphicsAPI()
 const CJUIDialogAPI* GetCJUIDialogAPI()
 {
     static const CJUIDialogAPI dialogImpl = {
-        CreateDialog,
-        DisposeDialog,
-        SetDialogContent,
-        RemoveDialogContent,
-        SetDialogContentAlignment,
-        ResetDialogContentAlignment,
-        SetDialogModalMode,
-        SetDialogAutoCancel,
-        SetDialogMask,
-        SetDialogBackgroundColor,
-        SetDialogCornerRadius,
-        SetDialogGridColumnCount,
-        EnableDialogCustomStyle,
-        EnableDialogCustomAnimation,
-        ShowDialog,
-        CloseDialog,
-        RegisterOnWillDialogDismiss,
+        nullptr, // CreateDialog,
+        nullptr, // DisposeDialog,
+        nullptr, // SetDialogContent,
+        nullptr, // RemoveDialogContent,
+        nullptr, // SetDialogContentAlignment,
+        nullptr, // ResetDialogContentAlignment,
+        nullptr, // SetDialogModalMode,
+        nullptr, // SetDialogAutoCancel,
+        nullptr, // SetDialogMask,
+        nullptr, // SetDialogBackgroundColor,
+        nullptr, // SetDialogCornerRadius,
+        nullptr, // SetDialogGridColumnCount,
+        nullptr, // EnableDialogCustomStyle,
+        nullptr, // EnableDialogCustomAnimation,
+        nullptr, // ShowDialog,
+        nullptr, // CloseDialog,
+        nullptr, // RegisterOnWillDialogDismiss,
     };
     return &dialogImpl;
 }
@@ -2144,7 +2161,7 @@ const CJUIExtendedNodeAPI* GetCJUIExtendedAPI()
         ARKUI_EXTENDED_API_VERSION,
 
         NodeModifier::GetUtilsModifier,
-        NodeModifier::GetCanvasRenderingContext2DModifier,
+        nullptr, // NodeModifier::GetCanvasRenderingContext2DModifier,
 
         SetCallbackMethod,
         SetCustomMethodFlag,
@@ -2198,22 +2215,22 @@ CJUIFullNodeAPI fullCJUIApi {
 };
 } // namespace
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 extern "C" {
 
 ACE_FORCE_EXPORT CJUIFullNodeAPI* GetCJUIFullNodeAPI()
 {
-    return &OHOS::Ace::NG::fullCJUIApi;
+    return &Keels::Ace::NG::fullCJUIApi;
 }
 
 ACE_FORCE_EXPORT ArkUIAnyAPI* GetArkUIAnyFullNodeAPI(int version)
 {
     switch (version) {
         case ARKUI_NODE_API_VERSION:
-            return reinterpret_cast<ArkUIAnyAPI*>(&OHOS::Ace::NG::impl_full);
+            return reinterpret_cast<ArkUIAnyAPI*>(&Keels::Ace::NG::impl_full);
         default: {
-            TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+            TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                 "Requested version %{public}d is not supported, we're version %{public}d", version,
                 ARKUI_NODE_API_VERSION);
             return nullptr;
@@ -2223,17 +2240,17 @@ ACE_FORCE_EXPORT ArkUIAnyAPI* GetArkUIAnyFullNodeAPI(int version)
 
 const ArkUIFullNodeAPI* GetArkUIFullNodeAPI()
 {
-    return &OHOS::Ace::NG::impl_full;
+    return &Keels::Ace::NG::impl_full;
 }
 
 void SendArkUIAsyncEvent(ArkUINodeEvent* event)
 {
-    OHOS::Ace::NG::NodeEvent::SendArkUIAsyncEvent(event);
+    Keels::Ace::NG::NodeEvent::SendArkUIAsyncEvent(event);
 }
 
 void SendArkUIAsyncCustomEvent(ArkUICustomNodeEvent* event)
 {
-    OHOS::Ace::NG::CustomNodeEvent::SendArkUIAsyncEvent(event);
+    Keels::Ace::NG::CustomNodeEvent::SendArkUIAsyncEvent(event);
 }
 
 ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, ArkUI_Int32 version)
@@ -2242,9 +2259,9 @@ ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, ArkUI_
         case ArkUIAPIVariantKind::BASIC: {
             switch (version) {
                 case ARKUI_BASIC_API_VERSION:
-                    return reinterpret_cast<const ArkUIAnyAPI*>(OHOS::Ace::NG::GetBasicAPI());
+                    return reinterpret_cast<const ArkUIAnyAPI*>(Keels::Ace::NG::GetBasicAPI());
                 default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                         "Requested basic version %{public}d is not supported, we're version %{public}d\n", version,
                         ARKUI_BASIC_API_VERSION);
 
@@ -2255,9 +2272,9 @@ ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, ArkUI_
         case ArkUIAPIVariantKind::FULL: {
             switch (version) {
                 case ARKUI_FULL_API_VERSION:
-                    return reinterpret_cast<const ArkUIAnyAPI*>(&OHOS::Ace::NG::impl_full);
+                    return reinterpret_cast<const ArkUIAnyAPI*>(&Keels::Ace::NG::impl_full);
                 default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                         "Requested full version %{public}d is not supported, we're version %{public}d\n", version,
                         ARKUI_FULL_API_VERSION);
 
@@ -2268,9 +2285,9 @@ ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, ArkUI_
         case ArkUIAPIVariantKind::GRAPHICS: {
             switch (version) {
                 case ARKUI_NODE_GRAPHICS_API_VERSION:
-                    return reinterpret_cast<const ArkUIAnyAPI*>(OHOS::Ace::NG::GetGraphicsAPI());
+                    return reinterpret_cast<const ArkUIAnyAPI*>(Keels::Ace::NG::GetGraphicsAPI());
                 default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                         "Requested graphics version %{public}d is not supported, we're version %{public}d\n", version,
                         ARKUI_NODE_GRAPHICS_API_VERSION);
 
@@ -2281,9 +2298,9 @@ ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, ArkUI_
         case ArkUIAPIVariantKind::EXTENDED: {
             switch (version) {
                 case ARKUI_EXTENDED_API_VERSION:
-                    return reinterpret_cast<const ArkUIAnyAPI*>(&OHOS::Ace::NG::impl_extended);
+                    return reinterpret_cast<const ArkUIAnyAPI*>(&Keels::Ace::NG::impl_extended);
                 default: {
-                    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
+                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
                         "Requested extended version %{public}d is not supported, we're version %{public}d\n", version,
                         ARKUI_EXTENDED_API_VERSION);
 
@@ -2292,7 +2309,7 @@ ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, ArkUI_
             }
         }
         default: {
-            TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE, "API kind %{public}d is not supported\n",
+            TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE, "API kind %{public}d is not supported\n",
                 static_cast<int>(kind));
 
             return nullptr;

@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
 #include "application_context.h"
 #endif
 #include "drawable_descriptor.h"
@@ -42,7 +42,7 @@
 #endif
 #endif
 
-namespace OHOS::Ace::Napi {
+namespace Keels::Ace::Napi {
 namespace {
 #ifndef PREVIEW
 const char DRAWABLEDESCRIPTOR_JSON_KEY_BACKGROUND[] = "background";
@@ -703,7 +703,7 @@ DrawableDescriptor::DrawableType LayeredDrawableDescriptor::GetDrawableType()
 std::string LayeredDrawableDescriptor::GetStaticMaskClipPath()
 {
     std::string data;
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     std::shared_ptr<AbilityRuntime::Platform::ApplicationContext> applicationContext =
         AbilityRuntime::Platform::ApplicationContext::GetInstance();
     if (!applicationContext) {
@@ -805,4 +805,4 @@ void AnimatedDrawableDescriptor::SetIterations(int32_t iterations)
         iterations_ = iterations;
     }
 }
-} // namespace OHOS::Ace::Napi
+} // namespace Keels::Ace::Napi

@@ -27,7 +27,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t POSITION_WITH_AFFINITY = 2;
 } // namespace
@@ -258,4 +258,4 @@ HWTEST_F(ParagraphManagerTestNg, GetLineMetrics001, TestSize.Level1)
     result = pManager->GetLineMetrics(2).lineNumber;
     EXPECT_EQ(result, 2);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

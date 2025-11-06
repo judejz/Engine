@@ -23,7 +23,7 @@
 #include "system_ability_definition.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void VSyncSystemAbilityListener::OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId)
 {
@@ -40,7 +40,7 @@ void VSyncSystemAbilityListener::OnAddSystemAbility(int32_t systemAbilityId, con
         mapPayload["extType"] = threadName_ == "RSMainThread" ? "10003" : "10002";
         mapPayload["isSa"] = "1";
         mapPayload["cgroupPrio"] = "1";
-        OHOS::ResourceSchedule::ResSchedClient::GetInstance().ReportData(
+        Keels::ResourceSchedule::ResSchedClient::GetInstance().ReportData(
             ResourceSchedule::ResType::RES_TYPE_KEY_PERF_SCENE, userInteraction, mapPayload);
     }
 #endif
@@ -51,4 +51,4 @@ void VSyncSystemAbilityListener::OnRemoveSystemAbility(int32_t systemAbilityId, 
     VLOGD("%{public}s: remove system ability %{public}d.", __func__, systemAbilityId);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

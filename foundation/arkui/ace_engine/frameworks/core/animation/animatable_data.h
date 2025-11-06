@@ -22,7 +22,7 @@
 #include "core/components/common/properties/decoration.h"
 #include "core/components/common/properties/shadow.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 template<typename T>
 class AnimatableData : public Animatable {
@@ -73,6 +73,6 @@ Dimension AnimatableData<Dimension>::Blend(const Dimension& start, const Dimensi
 template<>
 Color AnimatableData<Color>::Blend(const Color& start, const Color& end, float process);
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_ANIMATABLE_DATA_H

@@ -15,7 +15,7 @@
 
 #include "text_input_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -291,4 +291,4 @@ HWTEST_F(TextInputPreviewText, OnObscuredChanged, TestSize.Level1)
     pattern_->textObscured_ = true;
     pattern_->OnObscuredChanged(false);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

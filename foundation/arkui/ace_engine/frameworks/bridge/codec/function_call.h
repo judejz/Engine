@@ -22,7 +22,7 @@
 #include "base/utils/noncopyable.h"
 #include "frameworks/bridge/codec/codec_data.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 constexpr int32_t MAX_PARAMETERS_COUNT = UINT8_MAX;
 
@@ -72,6 +72,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(FunctionCall);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CODEC_FUNCTION_CALL_H

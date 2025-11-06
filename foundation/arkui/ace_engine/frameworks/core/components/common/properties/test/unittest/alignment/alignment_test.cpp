@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr double EXTRA_SMALL_LENGTH = 100.0;
@@ -296,4 +296,4 @@ HWTEST_F(AlignmentTest, GetAlignPosition009, TestSize.Level1)
     ASSERT_TRUE(resultOffset == Offset(SMALL_LENGTH, SMALL_LENGTH));
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

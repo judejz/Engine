@@ -23,7 +23,7 @@
 #include "base/thread/cancelable_callback.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr uint32_t DELAY_TIME_FOR_IMAGE_DATA_CLEAN = 30000;
@@ -169,4 +169,4 @@ bool SharedImageManager::Remove(const std::string& name)
     int res = static_cast<int>(sharedImageMap_.erase(name));
     return (res != 0);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

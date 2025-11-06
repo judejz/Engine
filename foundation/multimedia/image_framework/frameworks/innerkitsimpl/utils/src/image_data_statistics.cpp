@@ -19,7 +19,7 @@
 #include "image_log.h"
 #include "image_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static constexpr int32_t FORMAT_BUF_SIZE = 254;
 static constexpr uint64_t MEMORY_THRESHOLD_BYTE = 314572800;
@@ -102,4 +102,4 @@ void ImageDataStatistics::AddTitle(const char* fmt, ...)
 #endif
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

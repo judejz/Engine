@@ -21,7 +21,7 @@
 #include "context.h"
 #include "running_process_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class ApplicationContext : public Context, public std::enable_shared_from_this<ApplicationContext> {
@@ -64,6 +64,9 @@ public:
     int32_t GetProcessRunningInformation(std::vector<RunningProcessInfo>& processInfos);
     void SetResourceManager(const std::shared_ptr<Global::Resource::ResourceManager>& resMgr);
 
+    bool GetUsingThirdPartyFrontend() const;
+    void SetUsingThirdPartyFrontend(bool usingThirdPartyFrontend);
+
 private:
     std::shared_ptr<AppExecFwk::ApplicationInfo> applicationInfo_ = nullptr;
     std::shared_ptr<Configuration> configuration_ = nullptr;
@@ -71,8 +74,9 @@ private:
     static std::vector<std::shared_ptr<AbilityLifecycleCallback>> callbacks_;
     std::mutex callbackLock_;
     std::shared_ptr<Global::Resource::ResourceManager> resourceMgr_;
+    bool usingThirdPartyFrontend_ = false;
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_APPLICATION_CONTEXT_H

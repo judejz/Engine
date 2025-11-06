@@ -16,7 +16,7 @@
 
 #include "EGL/egl_wrapper_entry.h"
 #include "wrapper_log.h"
-namespace OHOS {
+namespace Keels {
 constexpr int32_t PTHREAD_KEY_T_NOT_INITIALIZED = -1;
 pthread_key_t ThreadPrivateDataCtl::key_ = PTHREAD_KEY_T_NOT_INITIALIZED;
 pthread_once_t ThreadPrivateDataCtl::onceCtl_ = PTHREAD_ONCE_INIT;
@@ -60,7 +60,7 @@ void ThreadPrivateDataCtl::ClearPrivateData()
 #ifdef EGL_ERROR_ENABLE
 void ThreadPrivateDataCtl::ClearError()
 {
-    OHOS::EglGetErrorImpl();
+    Keels::EglGetErrorImpl();
 }
 #endif
 
@@ -130,4 +130,4 @@ GlHookTable* ThreadPrivateDataCtl::GetGlHookTable()
 
     return data->table;
 }
-} // namespace OHOS
+} // namespace Keels

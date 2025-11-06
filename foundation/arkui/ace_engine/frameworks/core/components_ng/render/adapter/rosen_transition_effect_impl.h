@@ -22,7 +22,7 @@
 #include "core/components_ng/render/adapter/rosen_transition_effect.h"
 #include "core/components_ng/render/animation_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // Identity transition effect, do nothing and execute immediately.
 class RosenIdentityTransitionEffect final : public RosenTransitionEffect {
 public:
@@ -323,5 +323,5 @@ private:
     DECLARE_ACE_TYPE(RosenSlideSwitchTransitionEffect, RosenCompositeTransitionEffect);
     ACE_DISALLOW_COPY_AND_MOVE(RosenSlideSwitchTransitionEffect);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_ADAPTER_ROSEN_TRANSITION_EFFECT_IMPL_H

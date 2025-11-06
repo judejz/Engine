@@ -18,7 +18,7 @@
 
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 namespace {
@@ -36,6 +36,6 @@ namespace {
 #define HLOGW(fmt, ...) C_HLOG(HILOG_WARN, fmt, ##__VA_ARGS__)
 #define HLOGE(fmt, ...) C_HLOG(HILOG_ERROR, fmt, ##__VA_ARGS__)
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HDI_BACKEND_HDI_LOG_H

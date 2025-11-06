@@ -25,7 +25,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double DISPLAY_WIDTH = 720;
 constexpr double DISPLAY_HEIGHT = 1280;
@@ -686,11 +686,11 @@ bool PipelineContext::HasOnAreaChangeNode(int32_t nodeId)
     return false;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 // pipeline_context ============================================================
 
 // pipeline_base ===============================================================
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ManagerInterface : public AceType {
     DECLARE_ACE_TYPE(ManagerInterface, AceType);
 };
@@ -883,5 +883,5 @@ void NG::PipelineContext::FlushUITaskWithSingleDirtyNode(const RefPtr<NG::FrameN
         node->Layout();
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 // pipeline_base ===============================================================

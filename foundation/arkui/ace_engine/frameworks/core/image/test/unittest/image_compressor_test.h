@@ -23,8 +23,8 @@
 #include "core/image/image_loader.h"
 #include "include/core/SkImage.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const std::string FILE_JPG = "file:///data/test/resource/imageprovider/images/unbroken.jpg";
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_TEST_UNITTEST_IMAGE_COMPRESSOR_TEST_H

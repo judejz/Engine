@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/waterflow/water_flow_layout_property.h"
 #include "core/components_ng/pattern/waterflow/water_flow_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool WaterFlowAccessibilityProperty::IsScrollable() const
 {
     auto frameNode = host_.Upgrade();
@@ -84,4 +84,4 @@ void WaterFlowAccessibilityProperty::SetSpecificSupportAction()
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

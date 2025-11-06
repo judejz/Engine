@@ -32,7 +32,7 @@
 #endif
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 const int32_t DEFAULT_SAVE_COUNT = 1;
 
@@ -252,7 +252,7 @@ public:
         state_.strokeState.SetFontSize(size);
     }
 
-    void SetFontStyle(OHOS::Ace::FontStyle style)
+    void SetFontStyle(Keels::Ace::FontStyle style)
     {
         state_.fillState.SetFontStyle(style);
         state_.strokeState.SetFontStyle(style);
@@ -418,6 +418,6 @@ protected:
     std::vector<std::shared_ptr<RSColorFilter>> saveColorFilter_;
     std::vector<std::shared_ptr<RSImageFilter>> saveBlurFilter_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CUSTOM_PAINT_CUSTOM_PAINT_PAINT_METHOD_H

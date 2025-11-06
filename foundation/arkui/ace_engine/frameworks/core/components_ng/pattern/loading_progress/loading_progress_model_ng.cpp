@@ -21,7 +21,32 @@
 #include "core/components_ng/pattern/loading_progress/loading_progress_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace {
+std::unique_ptr<LoadingProgressModel> LoadingProgressModel::instance_ = nullptr;
+std::mutex LoadingProgressModel::mutex_;
+
+LoadingProgressModel* LoadingProgressModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::LoadingProgressModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::LoadingProgressModelNG());
+            } else {
+                instance_.reset(new Framework::LoadingProgressModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
+
+namespace Keels::Ace::NG {
 void LoadingProgressModelNG::Create()
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -93,4 +118,4 @@ void LoadingProgressModelNG::SetBuilderFunc(FrameNode* frameNode, NG::LoadingPro
     CHECK_NULL_VOID(pattern);
     pattern->SetBuilderFunc(std::move(makeFunc));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

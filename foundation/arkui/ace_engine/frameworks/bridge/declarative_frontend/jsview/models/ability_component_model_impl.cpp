@@ -19,21 +19,21 @@
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 #include "frameworks/core/event/ace_event_handler.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void AbilityComponentModelImpl::Create(const std::string& bundleName, const std::string& abilityName)
 {
-    auto abilityComponent = AceType::MakeRefPtr<OHOS::Ace::V2::AbilityComponent>();
+    auto abilityComponent = AceType::MakeRefPtr<Keels::Ace::V2::AbilityComponent>();
     ViewStackProcessor::GetInstance()->ClaimElementId(abilityComponent);
     ViewStackProcessor::GetInstance()->Push(abilityComponent);
 }
 
-RefPtr<OHOS::Ace::V2::AbilityComponent> AbilityComponentModelImpl::GetComponent()
+RefPtr<Keels::Ace::V2::AbilityComponent> AbilityComponentModelImpl::GetComponent()
 {
     auto* stack = ViewStackProcessor::GetInstance();
     if (!stack) {
         return nullptr;
     }
-    auto component = AceType::DynamicCast<OHOS::Ace::V2::AbilityComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::V2::AbilityComponent>(stack->GetMainComponent());
     return component;
 }
 
@@ -75,4 +75,4 @@ void AbilityComponentModelImpl::SetOnDisConnect(std::function<void()>&& onDisCon
     component->SetOnDisconnected(std::move(onDisConnect));
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

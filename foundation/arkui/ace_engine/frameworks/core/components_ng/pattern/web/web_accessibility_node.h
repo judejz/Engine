@@ -21,7 +21,7 @@
 #include "core/components_ng/base/node_flag.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WebPattern;
 
 class ACE_EXPORT WebAccessibilityNode : public FrameNode {
@@ -31,7 +31,7 @@ public:
 
     ~WebAccessibilityNode() = default;
 
-    void SetAccessibilityNodeInfo(const std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo>& info)
+    void SetAccessibilityNodeInfo(const std::shared_ptr<Keels::NWeb::NWebAccessibilityNodeInfo>& info)
     {
         if (info) {
             info->SetPageId(pageId_);
@@ -421,8 +421,8 @@ public:
 
 private:
     int64_t pageId_ = -1;
-    std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo> accessibilityNodeInfo_ = nullptr;
+    std::shared_ptr<Keels::NWeb::NWebAccessibilityNodeInfo> accessibilityNodeInfo_ = nullptr;
     WeakPtr<WebPattern> webPattern_ = nullptr;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WEB_WEB_ACCESSIBILITY_NODE_H

@@ -245,7 +245,7 @@ index 0000000000..fa5324c13e
 +#include "bridge/declarative_frontend/jsview/js_effect_component.h"
 +#endif
 +
-+namespace OHOS::Ace::Framework {
++namespace Keels::Ace::Framework {
 +
 +void AddCustomTitleBarComponent(const panda::Local<panda::ObjectRef>& obj)
 +{
@@ -689,7 +689,7 @@ index 0000000000..fa5324c13e
 +    JSMock::JSBind(globalObj);
 +}
 +
-+} // namespace OHOS::Ace::Framework
++} // namespace Keels::Ace::Framework
 -- 
 2.25.1
 

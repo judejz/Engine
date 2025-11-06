@@ -25,7 +25,7 @@
 #include "base/utils/utils.h"
 #include "core/pipeline/base/constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Types of padding and margin. Contains four directions: left, top, right and bottom.
 class ACE_EXPORT Edge {
@@ -184,14 +184,6 @@ public:
         return (edge.left_ == left_) && (edge.top_ == top_) && (edge.right_ == right_) && (edge.bottom_ == bottom_);
     }
 
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, const RenderNodeAnimationCallback& callback)
-    {
-        left_.SetContextAndCallback(context, callback);
-        top_.SetContextAndCallback(context, callback);
-        right_.SetContextAndCallback(context, callback);
-        bottom_.SetContextAndCallback(context, callback);
-    }
-
 protected:
     AnimatableDimension left_;
     AnimatableDimension top_;
@@ -343,6 +335,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_EDGE_H

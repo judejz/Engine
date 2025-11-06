@@ -21,7 +21,7 @@
 #include "common/rs_thread_handler.h"
 #include "rs_thread_looper_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSThreadHandlerGeneric final : public RSThreadHandler {
 public:
@@ -41,6 +41,6 @@ private:
     ThreadLooperImpl* looper_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_ADAPTER_GENERIC_RS_THREAD_HANDLER_GENERIC_H

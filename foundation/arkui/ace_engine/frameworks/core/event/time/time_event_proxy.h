@@ -23,7 +23,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/event/time/time_change_listener.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 /**
  * @class TimeEventProxy
  * @brief The TimeEventProxy class is responsible for managing time event subscriptions and notifying subscribers.
@@ -56,5 +56,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(TimeEventProxy);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_TIME_EVENT_PROXY_H

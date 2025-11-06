@@ -35,7 +35,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUniRenderTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -211,4 +211,4 @@ HWTEST_F(RSUniRenderTest, RSUniRenderTest002, TestSize.Level2)
     system::SetParameter("rosen.dirtyregiondebug.enabled", "0");
     system::SetParameter("rosen.uni.partialrender.enabled", "4");
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

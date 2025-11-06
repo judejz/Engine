@@ -29,10 +29,10 @@
 #include "core/components_ng/pattern/canvas/canvas_model.h"
 #endif
 
-using namespace OHOS;
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 #ifdef CANVAS_COMPONENTS_SUPPORTED
 namespace {
@@ -158,7 +158,7 @@ void FfiOHOSAceFrameworkCanvasOnReady(void (*callback)())
 #ifdef CANVAS_COMPONENTS_SUPPORTED
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto readyEvent = [lambda = CJLambda::Create(callback), node = targetNode] {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         lambda();
     };
     CanvasModel::GetInstance()->SetOnReady(std::move(readyEvent));
@@ -243,7 +243,7 @@ void FfiOHOSAceFrameworkRenderingContextSetStrokeStyleByGradient(int64_t context
 void FfiOHOSAceFrameworkRenderingContextSetLineCap(int64_t contextId, int32_t lineCap)
 {
 #ifdef CANVAS_COMPONENTS_SUPPORTED
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(lineCap, LINE_CAP_STYLE_LIST.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(lineCap, LINE_CAP_STYLE_LIST.size())) {
         return;
     }
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
@@ -258,7 +258,7 @@ void FfiOHOSAceFrameworkRenderingContextSetLineCap(int64_t contextId, int32_t li
 void FfiOHOSAceFrameworkRenderingContextSetLineJoin(int64_t contextId, int32_t lineJoin)
 {
 #ifdef CANVAS_COMPONENTS_SUPPORTED
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(lineJoin, LINE_JOIN_STYLE_LIST.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(lineJoin, LINE_JOIN_STYLE_LIST.size())) {
         return;
     }
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
@@ -287,7 +287,7 @@ void FfiOHOSAceFrameworkRenderingContextSetFont(
     int64_t contextId, int32_t style, const char* weight, double size, int32_t sizeUnit, const char* family)
 {
 #ifdef CANVAS_COMPONENTS_SUPPORTED
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(style, FONT_STYLE_LIST.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(style, FONT_STYLE_LIST.size())) {
         return;
     }
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
@@ -302,7 +302,7 @@ void FfiOHOSAceFrameworkRenderingContextSetFont(
 void FfiOHOSAceFrameworkRenderingContextSetTextAlign(int64_t contextId, int32_t align)
 {
 #ifdef CANVAS_COMPONENTS_SUPPORTED
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(align, TEXT_ALIGN_LIST.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(align, TEXT_ALIGN_LIST.size())) {
         return;
     }
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
@@ -317,7 +317,7 @@ void FfiOHOSAceFrameworkRenderingContextSetTextAlign(int64_t contextId, int32_t 
 void FfiOHOSAceFrameworkRenderingContextSetTextBaseline(int64_t contextId, int32_t baseline)
 {
 #ifdef CANVAS_COMPONENTS_SUPPORTED
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(baseline, TEXT_BASELINE_LIST.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(baseline, TEXT_BASELINE_LIST.size())) {
         return;
     }
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
@@ -370,7 +370,7 @@ void FfiOHOSAceFrameworkRenderingContextSetLineDashOffset(int64_t contextId, dou
 void FfiOHOSAceFrameworkRenderingContextSetGlobalCompositeOperation(int64_t contextId, int32_t type)
 {
 #ifdef CANVAS_COMPONENTS_SUPPORTED
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(type, COMPOSITE_OPERATION_LIST.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(type, COMPOSITE_OPERATION_LIST.size())) {
         return;
     }
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
@@ -856,7 +856,7 @@ int64_t FfiOHOSAceFrameworkRenderingContextCreateRadialGradient(
 void FfiOHOSAceFrameworkRenderingContextDrawImage(int64_t contextId, const char* src, NativeImageInfo imageInfo)
 {
 #ifdef CANVAS_COMPONENTS_SUPPORTED
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(imageInfo.flag, CANVAS_IMAGE_TYPE_LIST.size())) {
+    if (!Keels::Ace::Framework::Utils::CheckParamsValid(imageInfo.flag, CANVAS_IMAGE_TYPE_LIST.size())) {
         return;
     }
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
@@ -881,7 +881,7 @@ void FfiOHOSAceFrameworkRenderingContextDrawImage(int64_t contextId, const char*
 // void FfiOHOSAceFrameworkRenderingContextDrawImageWithPixelMap(
 //     int64_t contextId, int64_t pixelMapId, NativeImageInfo imageInfo)
 // {
-//     if (!OHOS::Ace::Framework::Utils::CheckParamsValid(imageInfo.flag, CANVAS_IMAGE_TYPE_LIST.size())) {
+//     if (!Keels::Ace::Framework::Utils::CheckParamsValid(imageInfo.flag, CANVAS_IMAGE_TYPE_LIST.size())) {
 //         LOGE("canvas imageInfo type error, invalid value for ImageInfoType");
 //         return;
 //     }
@@ -890,7 +890,7 @@ void FfiOHOSAceFrameworkRenderingContextDrawImage(int64_t contextId, const char*
 //         LOGE("canvas drawImage error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
 //         return;
 //     }
-//     auto instance = FFIData::GetData<OHOS::Media::PixelMapImpl>(pixelMapId);
+//     auto instance = FFIData::GetData<Keels::Media::PixelMapImpl>(pixelMapId);
 //     if (instance == nullptr) {
 //         LOGE("canvas drawImage error, Cannot get PixelMapProxy by id: %{public}" PRId64, pixelMapId);
 //         return;

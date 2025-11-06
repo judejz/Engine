@@ -23,7 +23,7 @@
 #include "utils/log.h"
 #include "utils/performanceCaculate.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -565,4 +565,4 @@ size_t DrawCmdList::CountTextBlobNum()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

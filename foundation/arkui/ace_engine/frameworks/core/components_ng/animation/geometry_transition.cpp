@@ -24,7 +24,7 @@
 #include "core/components_ng/layout/layout_property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // Geometry transition is used for hero animation dealing with matched pair of inNode and outNode holding the
 // same key. During geometry transition inNode starts with the size and position of outNode(inNode active),
 // animates to the place where it should to be(inNode identity), meanwhile outNode starts with its own size
@@ -603,4 +603,4 @@ std::string GeometryTransition::ToString() const
     return std::string("in: ") + (inNode_.Upgrade() ? std::to_string(inNode_.Upgrade()->GetId()) : "null") +
            std::string(", out: ") + (outNode_.Upgrade() ? std::to_string(outNode_.Upgrade()->GetId()) : "null");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

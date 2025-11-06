@@ -41,11 +41,11 @@
 #include "foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit/context.h"
 #include "want.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class UIContent;
 }
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class AbilityDelegator : public std::enable_shared_from_this<AbilityDelegator> {
 public:
@@ -370,10 +370,10 @@ private:
     std::mutex mutexAbilityProperties_;
     std::mutex mutexStageMonitor_;
 
-    std::unordered_map<int32_t, OHOS::Ace::Platform::UIContent*> contentMap_;
+    std::unordered_map<int32_t, Keels::Ace::Platform::UIContent*> contentMap_;
     std::shared_mutex mutex_;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_H

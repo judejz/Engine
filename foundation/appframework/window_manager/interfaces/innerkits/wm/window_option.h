@@ -21,7 +21,7 @@
 
 #include "wm_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /**
  * @class WindowOption
@@ -132,5 +132,5 @@ private:
     std::string windowName_ { "" };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ROSEN_WINDOW_OPTION_H

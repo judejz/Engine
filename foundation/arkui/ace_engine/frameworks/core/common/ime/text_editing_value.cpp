@@ -20,7 +20,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/string_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 // Negotiated fields with Java
@@ -278,4 +278,4 @@ void TextEditingValue::Append(const std::string& newText)
     text = text + newText;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

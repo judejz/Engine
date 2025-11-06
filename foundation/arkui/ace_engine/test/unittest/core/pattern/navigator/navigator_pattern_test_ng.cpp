@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string PARAMS_VALUE = R"({"text":{"name":"news"}})";
 const std::string PARAMS_VALUE2 = R"({"text":{"A":"B", "osos": "ohhsh"}})";
@@ -301,4 +301,4 @@ HWTEST_F(NavigatorPatternTestNg, NavigatorModifyDone, TestSize.Level1)
     auto events = gestureHub->clickEventActuator_->clickEvents_;
     EXPECT_EQ(events.size(), 1);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

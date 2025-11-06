@@ -26,7 +26,7 @@
 #include "rs_render_surface.h"
 #include "rs_render_surface_frame.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderSurfaceOhos : public RSRenderSurface {
 public:
@@ -59,5 +59,5 @@ private:
     int32_t GetReleaseFence() const;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

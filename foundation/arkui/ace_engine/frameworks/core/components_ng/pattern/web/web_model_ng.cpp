@@ -22,7 +22,7 @@
 #include "core/components_ng/base/view_abstract_model_ng.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/web/web_event_hub.h"
-#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
+#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "core/components_ng/pattern/web/web_pattern.h"
 #else
 #include "core/components_ng/pattern/web/cross_platform/web_pattern.h"
@@ -30,7 +30,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void WebModelNG::Create(const std::string& src, const RefPtr<WebController>& webController, RenderMode renderMode,
     bool incognitoMode, const std::string& sharedRenderProcessToken)
 {
@@ -614,11 +614,11 @@ void WebModelNG::SetSearchResultReceiveEventId(std::function<void(const BaseEven
 }
 
 void WebModelNG::SetOnDragStart(
-    std::function<NG::DragDropBaseInfo(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)>&&
+    std::function<NG::DragDropBaseInfo(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams)>&&
         onDragStart)
 {
     auto dragStart = [dragStartFunc = std::move(onDragStart)](
-                         const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
+                         const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> DragDropInfo {
         auto dragInfo = dragStartFunc(event, extraParams);
         DragDropInfo info;
         info.extraInfo = dragInfo.extraInfo;
@@ -630,24 +630,24 @@ void WebModelNG::SetOnDragStart(
 }
 
 void WebModelNG::SetOnDragEnter(
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragEnter)
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragEnter)
 {
     ViewAbstract::SetOnDragEnter(std::move(onDragEnter));
 }
 
 void WebModelNG::SetOnDragMove(
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)>&& onDragMoveId)
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams)>&& onDragMoveId)
 {
     ViewAbstract::SetOnDragMove(std::move(onDragMoveId));
 }
 
 void WebModelNG::SetOnDragLeave(
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragLeave)
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragLeave)
 {
     ViewAbstract::SetOnDrop(std::move(onDragLeave));
 }
 
-void WebModelNG::SetOnDrop(std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDropId)
+void WebModelNG::SetOnDrop(std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDropId)
 {
     ViewAbstract::SetOnDrop(std::move(onDropId));
 }
@@ -942,9 +942,9 @@ void WebModelNG::SetOnControllerAttached(std::function<void()>&& callback)
 
 void WebModelNG::NotifyPopupWindowResult(int32_t webId, bool result)
 {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (webId != -1) {
-        std::shared_ptr<OHOS::NWeb::NWeb> nweb = OHOS::NWeb::NWebHelper::Instance().GetNWeb(webId);
+        std::shared_ptr<Keels::NWeb::NWeb> nweb = Keels::NWeb::NWebHelper::Instance().GetNWeb(webId);
         if (nweb) {
             nweb->NotifyPopupWindowResult(result);
         }
@@ -1168,4 +1168,4 @@ void WebModelNG::SetKeyboardAvoidMode(const WebKeyboardAvoidMode& mode)
     CHECK_NULL_VOID(webPattern);
     webPattern->UpdateKeyboardAvoidMode(mode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

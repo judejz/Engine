@@ -24,7 +24,7 @@
 #define ACE_SCORING_EVENT(event) AceScoringLog AceScoringLog(event)
 #define ACE_SCORING_COMPONENT(page, component, proc) AceScoringLog AceScoringLog(page, component, proc)
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT AceScoringLog final {
 public:
@@ -47,6 +47,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(AceScoringLog);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_LOG_ACE_SCORING_LOG_H

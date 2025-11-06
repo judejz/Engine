@@ -27,7 +27,7 @@
 // #include "foundation/multimedia/image_framework/frameworks/kits/cj/include/pixel_map_impl.h"
 // #endif
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 #ifdef SHAPE_SUPPORTED
 namespace {
@@ -63,12 +63,12 @@ void FfiOHOSAceFrameworkShapeCreateWithPixelMap(int64_t pixelMapId)
 //             LOGI("pixel map ID not valid");
 //             break;
 //         }
-//         auto instance = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(pixelMapId);
+//         auto instance = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(pixelMapId);
 //         if (instance == nullptr) {
 //             LOGE("create with pixel map error, Cannot get PixelMapProxy by id: %{public}" PRId64, pixelMapId);
 //             break;
 //         }
-//         std::shared_ptr<OHOS::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
+//         std::shared_ptr<Keels::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
 //         if (pixelMap == nullptr) {
 //             LOGE("create with pixel map error, Cannot get pixMap in PixelMapProxy");
 //             break;
@@ -246,7 +246,7 @@ void FfiOHOSAceFrameworkShapeSetSize(double width, int32_t widthUnit, double hei
 void FfiOHOSAceFrameworkShapeSetInsWidth(int64_t shapeId, double value, int32_t unit)
 {
 #ifdef SHAPE_SUPPORTED
-    auto context = OHOS::FFI::FFIData::GetData<OHOS::Ace::Framework::NativeShapeAbstract>(shapeId);
+    auto context = Keels::FFI::FFIData::GetData<Keels::Ace::Framework::NativeShapeAbstract>(shapeId);
     if (context != nullptr) {
         Dimension dValue(value, static_cast<DimensionUnit>(unit));
         if (LessNotEqual(dValue.Value(), 0.0)) {
@@ -262,7 +262,7 @@ void FfiOHOSAceFrameworkShapeSetInsWidth(int64_t shapeId, double value, int32_t 
 void FfiOHOSAceFrameworkShapeSetInsHeight(int64_t shapeId, double value, int32_t unit)
 {
 #ifdef SHAPE_SUPPORTED
-    auto context = OHOS::FFI::FFIData::GetData<OHOS::Ace::Framework::NativeShapeAbstract>(shapeId);
+    auto context = Keels::FFI::FFIData::GetData<Keels::Ace::Framework::NativeShapeAbstract>(shapeId);
     if (context != nullptr) {
         Dimension dValue(value, static_cast<DimensionUnit>(unit));
         if (LessNotEqual(dValue.Value(), 0.0)) {
@@ -279,7 +279,7 @@ void FfiOHOSAceFrameworkShapeSetInsSize(
     int64_t shapeId, double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
 #ifdef SHAPE_SUPPORTED
-    auto context = OHOS::FFI::FFIData::GetData<OHOS::Ace::Framework::NativeShapeAbstract>(shapeId);
+    auto context = Keels::FFI::FFIData::GetData<Keels::Ace::Framework::NativeShapeAbstract>(shapeId);
     if (context != nullptr) {
         Dimension dWidth(width, static_cast<DimensionUnit>(widthUnit));
         Dimension dHeight(height, static_cast<DimensionUnit>(heightUnit));
@@ -301,7 +301,7 @@ void FfiOHOSAceFrameworkShapeSetInsOffset(int64_t shapeId, double x, int32_t xUn
 #ifdef SHAPE_SUPPORTED
     Dimension offsetX(x, static_cast<DimensionUnit>(xUnit));
     Dimension offsetY(y, static_cast<DimensionUnit>(yUnit));
-    auto context = OHOS::FFI::FFIData::GetData<OHOS::Ace::Framework::NativeShapeAbstract>(shapeId);
+    auto context = Keels::FFI::FFIData::GetData<Keels::Ace::Framework::NativeShapeAbstract>(shapeId);
     if (context != nullptr) {
         context->SetOffset(offsetX, offsetY);
     } else {
@@ -313,7 +313,7 @@ void FfiOHOSAceFrameworkShapeSetInsOffset(int64_t shapeId, double x, int32_t xUn
 void FfiOHOSAceFrameworkShapeSetInsFill(int64_t shapeId, uint32_t color)
 {
 #ifdef SHAPE_SUPPORTED
-    auto context = OHOS::FFI::FFIData::GetData<OHOS::Ace::Framework::NativeShapeAbstract>(shapeId);
+    auto context = Keels::FFI::FFIData::GetData<Keels::Ace::Framework::NativeShapeAbstract>(shapeId);
     if (context != nullptr) {
         context->SetFill(Color(color));
     } else {

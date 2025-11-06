@@ -21,7 +21,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSScreenModeInfo : public Parcelable {
 public:
@@ -51,6 +51,6 @@ private:
     int32_t modeId_ = -1;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RS_SCREEN_MODE_INFO

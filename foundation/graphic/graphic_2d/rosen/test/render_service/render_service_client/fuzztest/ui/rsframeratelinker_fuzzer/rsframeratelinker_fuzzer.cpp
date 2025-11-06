@@ -21,7 +21,7 @@
 
 #include "ui/rs_frame_rate_linker.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -204,20 +204,20 @@ bool DoGenerateId(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoCreate(data, size);
-    OHOS::Rosen::DoGetId(data, size);
-    OHOS::Rosen::DoIsUniRenderEnabled(data, size);
-    OHOS::Rosen::DoUpdateFrameRateRange(data, size);
-    OHOS::Rosen::DoUpdateFrameRateRangeImme(data, size);
-    OHOS::Rosen::DoSetEnable(data, size);
-    OHOS::Rosen::DoIsEnable(data, size);
-    OHOS::Rosen::DoInitUniRenderEnabled(data, size);
-    OHOS::Rosen::DoGenerateId(data, size);
+    Keels::Rosen::DoCreate(data, size);
+    Keels::Rosen::DoGetId(data, size);
+    Keels::Rosen::DoIsUniRenderEnabled(data, size);
+    Keels::Rosen::DoUpdateFrameRateRange(data, size);
+    Keels::Rosen::DoUpdateFrameRateRangeImme(data, size);
+    Keels::Rosen::DoSetEnable(data, size);
+    Keels::Rosen::DoIsEnable(data, size);
+    Keels::Rosen::DoInitUniRenderEnabled(data, size);
+    Keels::Rosen::DoGenerateId(data, size);
     return 0;
 }

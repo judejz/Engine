@@ -20,14 +20,14 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/shape/circle_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_EXPORT CircleModelNG : public OHOS::Ace::CircleModel {
+class ACE_EXPORT CircleModelNG : public Keels::Ace::CircleModel {
 public:
     void Create() override;
     static RefPtr<FrameNode> CreateFrameNode(int32_t nodeId);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_CIRCLE_MODEL_NG_H

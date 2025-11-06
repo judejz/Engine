@@ -21,10 +21,10 @@
 #include "core/animation/animatable_data.h"
 #include "core/components/common/properties/shadow.h"
 #include "core/components/common/properties/tween_option.h"
-#include "core/components/declaration/common/declaration.h"
+#include "core/pipeline/pipeline_base.h"
 #include "frameworks/bridge/common/utils/transform_convertor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class AnimationUtil final {
 public:
@@ -54,8 +54,6 @@ public:
 
 private:
     void KeyframesAddKeyFrame(const std::string& keyStyle, const std::string& value, const std::string& timeStr);
-    template<class T>
-    void AddAnimatable(const T& value, double time, AnimatableType);
     RefPtr<ThemeConstants> GetThemeConstants() const;
     Color ParseColor(const std::string& value, uint32_t maskAlpha = COLOR_ALPHA_MASK) const;
     double ParseDouble(const std::string& value) const;
@@ -94,6 +92,6 @@ private:
     RefPtr<ThemeConstants> themeConstants_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_ANIMATION_UTIL_H

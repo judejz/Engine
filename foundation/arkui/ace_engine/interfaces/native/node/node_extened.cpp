@@ -28,7 +28,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
-namespace OHOS::Ace::NodeModel {
+namespace Keels::Ace::NodeModel {
 
 struct InnerCustomExtraParam {
     int32_t targetId;
@@ -39,7 +39,7 @@ struct ExtraCustomData {
     std::unordered_map<int64_t, InnerCustomExtraParam*> eventMap;
 };
 
-void NodeAddExtraData(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType, int32_t targetId, void* userData)
+void NodeAddExtraData(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeCustomEventType eventType, int32_t targetId, void* userData)
 {
     if (!node->extraCustomData) {
         node->extraCustomData = new ExtraCustomData();
@@ -58,7 +58,7 @@ void NodeAddExtraData(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType
 }
 
 int32_t RegisterNodeCustomEvent(
-    ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType, int32_t targetId, void* userData)
+    Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeCustomEventType eventType, int32_t targetId, void* userData)
 {
     if (!node) {
         return ERROR_CODE_PARAM_INVALID;
@@ -68,35 +68,35 @@ int32_t RegisterNodeCustomEvent(
         return ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED;
     }
 
-    if (eventType & ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE) {
-        if (node->type == ARKUI_NODE_CUSTOM || node->type == ARKUI_NODE_CUSTOM_SPAN) {
-            NodeAddExtraData(node, ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE, targetId, userData);
+    if (eventType & KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE) {
+        if (node->type == KEELS_ARKUI_NODE_CUSTOM || node->type == KEELS_ARKUI_NODE_CUSTOM_SPAN) {
+            NodeAddExtraData(node, KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE, targetId, userData);
         } else {
             return ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED;
         }
     }
 
-    if (eventType & ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT) {
-        if (node->type == ARKUI_NODE_CUSTOM) {
-            NodeAddExtraData(node, ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT, targetId, userData);
+    if (eventType & KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT) {
+        if (node->type == KEELS_ARKUI_NODE_CUSTOM) {
+            NodeAddExtraData(node, KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT, targetId, userData);
         } else {
             return ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED;
         }
     }
 
-    if (eventType & ARKUI_NODE_CUSTOM_EVENT_ON_DRAW) {
-        NodeAddExtraData(node, ARKUI_NODE_CUSTOM_EVENT_ON_DRAW, targetId, userData);
+    if (eventType & KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_DRAW) {
+        NodeAddExtraData(node, KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_DRAW, targetId, userData);
     }
 
-    if (eventType & ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW) {
-        NodeAddExtraData(node, ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW, targetId, userData);
+    if (eventType & KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW) {
+        NodeAddExtraData(node, KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW, targetId, userData);
     }
 
-    if (eventType & ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW) {
-        NodeAddExtraData(node, ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW, targetId, userData);
+    if (eventType & KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW) {
+        NodeAddExtraData(node, KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW, targetId, userData);
     }
     auto* impl = GetFullImpl();
-    if (node->type == ARKUI_NODE_CUSTOM_SPAN) {
+    if (node->type == KEELS_ARKUI_NODE_CUSTOM_SPAN) {
         impl->getExtendedAPI()->registerCustomSpanAsyncEvent(
             node->uiNodeHandle, eventType, reinterpret_cast<void*>(node));
     } else {
@@ -106,7 +106,7 @@ int32_t RegisterNodeCustomEvent(
     return ERROR_CODE_NO_ERROR;
 }
 
-void NodeRemoveExtraData(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType)
+void NodeRemoveExtraData(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeCustomEventType eventType)
 {
     auto* extraCustomData = reinterpret_cast<ExtraCustomData*>(node->extraCustomData);
     auto& eventMap = extraCustomData->eventMap;
@@ -122,7 +122,7 @@ void NodeRemoveExtraData(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventT
     }
 }
 
-void UnregisterNodeCustomEvent(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType)
+void UnregisterNodeCustomEvent(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeCustomEventType eventType)
 {
     if (node == nullptr || !node->extraCustomData) {
         return;
@@ -135,29 +135,29 @@ void UnregisterNodeCustomEvent(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType 
         return;
     }
 
-    if (eventType & ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE) {
-        NodeRemoveExtraData(node, ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE);
+    if (eventType & KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE) {
+        NodeRemoveExtraData(node, KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE);
     }
 
-    if (eventType & ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT) {
-        NodeRemoveExtraData(node, ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT);
+    if (eventType & KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT) {
+        NodeRemoveExtraData(node, KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT);
     }
 
-    if (eventType & ARKUI_NODE_CUSTOM_EVENT_ON_DRAW) {
-        NodeRemoveExtraData(node, ARKUI_NODE_CUSTOM_EVENT_ON_DRAW);
+    if (eventType & KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_DRAW) {
+        NodeRemoveExtraData(node, KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_DRAW);
     }
 
-    if (eventType & ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW) {
-        NodeRemoveExtraData(node, ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW);
+    if (eventType & KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW) {
+        NodeRemoveExtraData(node, KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW);
     }
 
-    if (eventType & ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW) {
-        NodeRemoveExtraData(node, ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW);
+    if (eventType & KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW) {
+        NodeRemoveExtraData(node, KEELS_ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW);
     }
 }
 
-void (*g_customEventReceiver)(ArkUI_NodeCustomEvent* event) = nullptr;
-void RegisterNodeCustomReceiver(void (*eventReceiver)(ArkUI_NodeCustomEvent* event))
+void (*g_customEventReceiver)(Keels_ArkUI_NodeCustomEvent* event) = nullptr;
+void RegisterNodeCustomReceiver(void (*eventReceiver)(Keels_ArkUI_NodeCustomEvent* event))
 {
     g_customEventReceiver = eventReceiver;
 }
@@ -172,19 +172,19 @@ void HandleInnerCustomEvent(ArkUICustomNodeEvent* origin)
     if (!origin) {
         return;
     }
-    auto* nodePtr = reinterpret_cast<ArkUI_NodeHandle>(origin->extraParam);
+    auto* nodePtr = reinterpret_cast<Keels_ArkUI_NodeHandle>(origin->extraParam);
     if (!IsValidArkUINode(nodePtr) || !nodePtr->extraCustomData) {
         return;
     }
 
     auto* extraCustomData = reinterpret_cast<ExtraCustomData*>(nodePtr->extraCustomData);
-    ArkUI_NodeCustomEventType eventType = static_cast<ArkUI_NodeCustomEventType>(origin->kind);
+    Keels_ArkUI_NodeCustomEventType eventType = static_cast<Keels_ArkUI_NodeCustomEventType>(origin->kind);
 
     auto innerEventExtraParam = extraCustomData->eventMap.find(eventType);
     if (innerEventExtraParam == extraCustomData->eventMap.end()) {
         return;
     }
-    ArkUI_NodeCustomEvent event;
+    Keels_ArkUI_NodeCustomEvent event;
     event.event = origin;
     event.node = nodePtr;
     event.targetId = innerEventExtraParam->second->targetId;
@@ -192,14 +192,14 @@ void HandleInnerCustomEvent(ArkUICustomNodeEvent* origin)
     HandleCustomEvent(&event);
 }
 
-void HandleCustomEvent(ArkUI_NodeCustomEvent* event)
+void HandleCustomEvent(Keels_ArkUI_NodeCustomEvent* event)
 {
     if (!event) {
         return;
     }
     if (event->node && event->node->customEventListeners) {
         auto eventListenersSet =
-            reinterpret_cast<std::set<void (*)(ArkUI_NodeCustomEvent*)>*>(event->node->customEventListeners);
+            reinterpret_cast<std::set<void (*)(Keels_ArkUI_NodeCustomEvent*)>*>(event->node->customEventListeners);
         if (eventListenersSet) {
             for (const auto& eventlistener : *eventListenersSet) {
                 (*eventlistener)(event);
@@ -211,16 +211,16 @@ void HandleCustomEvent(ArkUI_NodeCustomEvent* event)
     }
 }
 
-int32_t AddNodeCustomEventReceiver(ArkUI_NodeHandle nodePtr, void (*eventReceiver)(ArkUI_NodeCustomEvent* event))
+int32_t AddNodeCustomEventReceiver(Keels_ArkUI_NodeHandle nodePtr, void (*eventReceiver)(Keels_ArkUI_NodeCustomEvent* event))
 {
     if (!nodePtr || !eventReceiver) {
         return ERROR_CODE_PARAM_INVALID;
     }
     if (!nodePtr->customEventListeners) {
-        nodePtr->customEventListeners = new std::set<void (*)(ArkUI_NodeCustomEvent*)>();
+        nodePtr->customEventListeners = new std::set<void (*)(Keels_ArkUI_NodeCustomEvent*)>();
     }
     auto eventListenersSet =
-        reinterpret_cast<std::set<void (*)(ArkUI_NodeCustomEvent*)>*>(nodePtr->customEventListeners);
+        reinterpret_cast<std::set<void (*)(Keels_ArkUI_NodeCustomEvent*)>*>(nodePtr->customEventListeners);
     if (!eventListenersSet) {
         return ERROR_CODE_PARAM_INVALID;
     }
@@ -228,13 +228,13 @@ int32_t AddNodeCustomEventReceiver(ArkUI_NodeHandle nodePtr, void (*eventReceive
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t RemoveNodeCustomEventReceiver(ArkUI_NodeHandle nodePtr, void (*eventReceiver)(ArkUI_NodeCustomEvent* event))
+int32_t RemoveNodeCustomEventReceiver(Keels_ArkUI_NodeHandle nodePtr, void (*eventReceiver)(Keels_ArkUI_NodeCustomEvent* event))
 {
     if (!nodePtr || !eventReceiver || !nodePtr->customEventListeners) {
         return ERROR_CODE_PARAM_INVALID;
     }
     auto eventListenersSet =
-        reinterpret_cast<std::set<void (*)(ArkUI_NodeCustomEvent*)>*>(nodePtr->customEventListeners);
+        reinterpret_cast<std::set<void (*)(Keels_ArkUI_NodeCustomEvent*)>*>(nodePtr->customEventListeners);
     if (!eventListenersSet) {
         return ERROR_CODE_PARAM_INVALID;
     }
@@ -246,7 +246,7 @@ int32_t RemoveNodeCustomEventReceiver(ArkUI_NodeHandle nodePtr, void (*eventRece
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t SetMeasuredSize(ArkUI_NodeHandle node, int32_t width, int32_t height)
+int32_t SetMeasuredSize(Keels_ArkUI_NodeHandle node, int32_t width, int32_t height)
 {
     if (node == nullptr) {
         return ERROR_CODE_PARAM_INVALID;
@@ -257,7 +257,7 @@ int32_t SetMeasuredSize(ArkUI_NodeHandle node, int32_t width, int32_t height)
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t SetLayoutPosition(ArkUI_NodeHandle node, int32_t positionX, int32_t positionY)
+int32_t SetLayoutPosition(Keels_ArkUI_NodeHandle node, int32_t positionX, int32_t positionY)
 {
     if (node == nullptr) {
         return ERROR_CODE_PARAM_INVALID;
@@ -268,7 +268,7 @@ int32_t SetLayoutPosition(ArkUI_NodeHandle node, int32_t positionX, int32_t posi
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t GetLayoutConstraint(ArkUI_NodeHandle node, ArkUI_LayoutConstraint* layoutConstraint)
+int32_t GetLayoutConstraint(Keels_ArkUI_NodeHandle node, Keels_ArkUI_LayoutConstraint* layoutConstraint)
 {
     if (node == nullptr || layoutConstraint == nullptr) {
         return ERROR_CODE_PARAM_INVALID;
@@ -292,9 +292,9 @@ int32_t GetLayoutConstraint(ArkUI_NodeHandle node, ArkUI_LayoutConstraint* layou
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_IntSize GetMeasuredSize(ArkUI_NodeHandle node)
+Keels_ArkUI_IntSize GetMeasuredSize(Keels_ArkUI_NodeHandle node)
 {
-    ArkUI_IntSize size;
+    Keels_ArkUI_IntSize size;
     if (node == nullptr) {
         return size;
     }
@@ -304,9 +304,9 @@ ArkUI_IntSize GetMeasuredSize(ArkUI_NodeHandle node)
     return size;
 }
 
-ArkUI_IntOffset GetLayoutPosition(ArkUI_NodeHandle node)
+Keels_ArkUI_IntOffset GetLayoutPosition(Keels_ArkUI_NodeHandle node)
 {
-    ArkUI_IntOffset offset;
+    Keels_ArkUI_IntOffset offset;
     if (node == nullptr) {
         return offset;
     }
@@ -316,7 +316,7 @@ ArkUI_IntOffset GetLayoutPosition(ArkUI_NodeHandle node)
     return offset;
 }
 
-int32_t MeasureNode(ArkUI_NodeHandle node, ArkUI_LayoutConstraint* constraint)
+int32_t MeasureNode(Keels_ArkUI_NodeHandle node, Keels_ArkUI_LayoutConstraint* constraint)
 {
     if (node == nullptr || constraint == nullptr) {
         return ERROR_CODE_PARAM_INVALID;
@@ -340,7 +340,7 @@ int32_t MeasureNode(ArkUI_NodeHandle node, ArkUI_LayoutConstraint* constraint)
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t LayoutNode(ArkUI_NodeHandle node, int32_t positionX, int32_t positionY)
+int32_t LayoutNode(Keels_ArkUI_NodeHandle node, int32_t positionX, int32_t positionY)
 {
     if (node == nullptr) {
         return ERROR_CODE_PARAM_INVALID;
@@ -356,7 +356,7 @@ int32_t LayoutNode(ArkUI_NodeHandle node, int32_t positionX, int32_t positionY)
     return ERROR_CODE_NO_ERROR;
 }
 
-uint32_t GetTotalChildCount(ArkUI_NodeHandle node)
+uint32_t GetTotalChildCount(Keels_ArkUI_NodeHandle node)
 {
     if (node == nullptr) {
         return 0;
@@ -365,7 +365,7 @@ uint32_t GetTotalChildCount(ArkUI_NodeHandle node)
     return impl->getNodeModifiers()->getFrameNodeModifier()->getChildrenCount(node->uiNodeHandle, true);
 }
 
-ArkUI_NodeHandle GetChildAt(ArkUI_NodeHandle node, int32_t position)
+Keels_ArkUI_NodeHandle GetChildAt(Keels_ArkUI_NodeHandle node, int32_t position)
 {
     if (node == nullptr) {
         return nullptr;
@@ -374,12 +374,12 @@ ArkUI_NodeHandle GetChildAt(ArkUI_NodeHandle node, int32_t position)
     auto* value = impl->getNodeModifiers()->getFrameNodeModifier()->getChild(node->uiNodeHandle, position, true);
     void* attachNode = impl->getExtendedAPI()->getAttachNodePtr(value);
     if (attachNode) {
-        return reinterpret_cast<ArkUI_NodeHandle>(attachNode);
+        return reinterpret_cast<Keels_ArkUI_NodeHandle>(attachNode);
     }
     return nullptr;
 }
 
-ArkUI_NodeHandle GetFirstChild(ArkUI_NodeHandle node)
+Keels_ArkUI_NodeHandle GetFirstChild(Keels_ArkUI_NodeHandle node)
 {
     if (node == nullptr) {
         return nullptr;
@@ -388,12 +388,12 @@ ArkUI_NodeHandle GetFirstChild(ArkUI_NodeHandle node)
     auto* value = impl->getNodeModifiers()->getFrameNodeModifier()->getFirst(node->uiNodeHandle, true);
     void* attachNode = impl->getExtendedAPI()->getAttachNodePtr(value);
     if (attachNode) {
-        return reinterpret_cast<ArkUI_NodeHandle>(attachNode);
+        return reinterpret_cast<Keels_ArkUI_NodeHandle>(attachNode);
     }
     return nullptr;
 }
 
-ArkUI_NodeHandle GetLastChild(ArkUI_NodeHandle node)
+Keels_ArkUI_NodeHandle GetLastChild(Keels_ArkUI_NodeHandle node)
 {
     if (node == nullptr) {
         return nullptr;
@@ -402,12 +402,12 @@ ArkUI_NodeHandle GetLastChild(ArkUI_NodeHandle node)
     auto* value = impl->getNodeModifiers()->getFrameNodeModifier()->getLast(node->uiNodeHandle, true);
     void* attachNode = impl->getExtendedAPI()->getAttachNodePtr(value);
     if (attachNode) {
-        return reinterpret_cast<ArkUI_NodeHandle>(attachNode);
+        return reinterpret_cast<Keels_ArkUI_NodeHandle>(attachNode);
     }
     return nullptr;
 }
 
-ArkUI_NodeHandle GetPreviousSibling(ArkUI_NodeHandle node)
+Keels_ArkUI_NodeHandle GetPreviousSibling(Keels_ArkUI_NodeHandle node)
 {
     if (node == nullptr) {
         return nullptr;
@@ -416,12 +416,12 @@ ArkUI_NodeHandle GetPreviousSibling(ArkUI_NodeHandle node)
     auto* value = impl->getNodeModifiers()->getFrameNodeModifier()->getPreviousSibling(node->uiNodeHandle, true);
     void* attachNode = impl->getExtendedAPI()->getAttachNodePtr(value);
     if (attachNode) {
-        return reinterpret_cast<ArkUI_NodeHandle>(attachNode);
+        return reinterpret_cast<Keels_ArkUI_NodeHandle>(attachNode);
     }
     return nullptr;
 }
 
-ArkUI_NodeHandle GetNextSibling(ArkUI_NodeHandle node)
+Keels_ArkUI_NodeHandle GetNextSibling(Keels_ArkUI_NodeHandle node)
 {
     if (node == nullptr) {
         return nullptr;
@@ -430,12 +430,12 @@ ArkUI_NodeHandle GetNextSibling(ArkUI_NodeHandle node)
     auto* value = impl->getNodeModifiers()->getFrameNodeModifier()->getNextSibling(node->uiNodeHandle, true);
     void* attachNode = impl->getExtendedAPI()->getAttachNodePtr(value);
     if (attachNode) {
-        return reinterpret_cast<ArkUI_NodeHandle>(attachNode);
+        return reinterpret_cast<Keels_ArkUI_NodeHandle>(attachNode);
     }
     return nullptr;
 }
 
-ArkUI_NodeHandle GetParent(ArkUI_NodeHandle node)
+Keels_ArkUI_NodeHandle GetParent(Keels_ArkUI_NodeHandle node)
 {
     if (node == nullptr) {
         return nullptr;
@@ -444,16 +444,16 @@ ArkUI_NodeHandle GetParent(ArkUI_NodeHandle node)
     auto* value = impl->getNodeModifiers()->getFrameNodeModifier()->getParent(node->uiNodeHandle);
     void* attachNode = impl->getExtendedAPI()->getAttachNodePtr(value);
     if (attachNode) {
-        return reinterpret_cast<ArkUI_NodeHandle>(attachNode);
+        return reinterpret_cast<Keels_ArkUI_NodeHandle>(attachNode);
     }
     return nullptr;
 }
 
-int32_t RemoveAllChildren(ArkUI_NodeHandle parentNode)
+int32_t RemoveAllChildren(Keels_ArkUI_NodeHandle parentNode)
 {
     CHECK_NULL_RETURN(parentNode, ERROR_CODE_PARAM_INVALID);
     auto* impl = GetFullImpl();
     impl->getNodeModifiers()->getFrameNodeModifier()->clearChildren(parentNode->uiNodeHandle);
     return ERROR_CODE_NO_ERROR;
 }
-} // namespace OHOS::Ace::NodeModel
+} // namespace Keels::Ace::NodeModel

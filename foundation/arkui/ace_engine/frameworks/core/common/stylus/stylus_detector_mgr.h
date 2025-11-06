@@ -28,7 +28,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr int32_t HOT_AREA_EXPAND_TIME = 2;
 constexpr Dimension HOT_AREA_ADJUST_SIZE = 20.0_vp;
 struct Hash {
@@ -65,7 +65,7 @@ private:
     StylusDetectorMgr();
     ~StylusDetectorMgr() = default;
 
-    class StylusDetectorCallBack : public OHOS::Ace::IStylusDetectorCallback {
+    class StylusDetectorCallBack : public Keels::Ace::IStylusDetectorCallback {
     public:
         explicit StylusDetectorCallBack() = default;
         virtual ~StylusDetectorCallBack() = default;
@@ -87,5 +87,5 @@ private:
     bool isRegistered_ = false;
     int32_t nodeId_ = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_STYLUS_STYLUS_DETECTOR_MGR_H

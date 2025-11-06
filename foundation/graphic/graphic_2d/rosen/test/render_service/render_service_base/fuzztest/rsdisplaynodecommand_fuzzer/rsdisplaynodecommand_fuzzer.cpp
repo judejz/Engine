@@ -21,7 +21,7 @@
 
 #include "command/rs_display_node_command.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -156,15 +156,15 @@ bool DoSetScbNodePid(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoDisplayNode(data, size);
-    OHOS::Rosen::DoSetDisplayMode(data, size);
-    OHOS::Rosen::DoSetBootAnimation(data, size);
-    OHOS::Rosen::DoSetScbNodePid(data, size);
+    Keels::Rosen::DoDisplayNode(data, size);
+    Keels::Rosen::DoSetDisplayMode(data, size);
+    Keels::Rosen::DoSetBootAnimation(data, size);
+    Keels::Rosen::DoSetScbNodePid(data, size);
     return 0;
 }

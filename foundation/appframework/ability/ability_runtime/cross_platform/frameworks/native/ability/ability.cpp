@@ -21,29 +21,33 @@
 #include "window_view_adapter.h"
 #include "stage_application_info_adapter.h"
 
-using namespace OHOS::AppExecFwk;
-namespace OHOS {
+using namespace Keels::AppExecFwk;
+namespace Keels {
+namespace Rosen {
+    void MountThirdPartyUIContent(const std::shared_ptr<Window>& window);
+}
 namespace AbilityRuntime {
 namespace Platform {
 std::shared_ptr<Ability> Ability::Create(const std::unique_ptr<AbilityRuntime::Runtime>& runtime)
 {
-    HILOG_INFO("Ability create.");
     if (!runtime) {
+        HILOG_INFO("Ability created, runtime null");
         return std::make_shared<Ability>();
     }
 
     switch (runtime->GetLanguage()) {
         case AbilityRuntime::Runtime::Language::CJ:
+            HILOG_INFO("CJAbility created");
             return AbilityRuntime::Platform::CJAbility::Create(runtime);
 
         default:
+            HILOG_INFO("Ability created");
             return std::make_shared<Ability>();
     }
 }
 
 void Ability::Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo)
 {
-    HILOG_INFO("Init begin.");
     abilityInfo_ = abilityInfo;
 
     abilityLifecycleExecutor_ = std::make_shared<AbilityLifecycleExecutor>();
@@ -56,35 +60,78 @@ void Ability::Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo)
 
 void Ability::OnCreate(const Want& want)
 {
-    HILOG_INFO("OnCreate begin.");
+    HILOG_DEBUG("Ability::OnCreate, ability name:%{public}s", GetAbilityName().c_str());
     SetWant(want);
 
     if (abilityLifecycleExecutor_ == nullptr) {
-        HILOG_ERROR("Ability::OnStart error. abilityLifecycleExecutor_ == nullptr.");
+        HILOG_ERROR("Ability::OnCreate error. abilityLifecycleExecutor_ == nullptr.");
         return;
     }
-    if (!abilityInfo_->isStageBasedModel) {
-        abilityLifecycleExecutor_->DispatchLifecycleState(AbilityLifecycleExecutor::LifecycleState::INACTIVE);
-    } else {
+    if (abilityInfo_ != nullptr && abilityInfo_->isStageBasedModel) {
         abilityLifecycleExecutor_->DispatchLifecycleState(AbilityLifecycleExecutor::LifecycleState::STARTED_NEW);
+    } else {
+        abilityLifecycleExecutor_->DispatchLifecycleState(AbilityLifecycleExecutor::LifecycleState::INACTIVE);
+    }
+
+    if (windowStage_ == nullptr) {
+        windowStage_ = std::make_shared<Rosen::WindowStage>();
+        if (windowStage_ == nullptr) {
+            HILOG_ERROR("windowStage_ is nullptr");
+            return;
+        }
+#ifdef ANDROID_PLATFORM
+        windowStage_->Init(GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()),
+            WindowViewAdapter::GetInstance()->GetJniEnv().get());
+#else
+        windowStage_->Init(GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()));
+#endif
+        isDispatchOnWindowStageCreated_ = true;
     }
 }
 
 void Ability::OnNewWant(const Want& want)
 {
-    HILOG_INFO("OnNewWant begin.");
+    HILOG_DEBUG("Ability::OnNewWant, ability name:%{public}s", GetAbilityName().c_str());
 }
 
 void Ability::OnForeground(const Want& want)
 {
-    HILOG_INFO("OnForeground begin.");
+    HILOG_DEBUG("Ability::OnForeground, ability name:%{public}s", GetAbilityName().c_str());
+
+    if (!abilityContext_) {
+        HILOG_ERROR("Ability::OnForeground, abilityContext_ is nullptr");
+        return;
+    }
+    if (!abilityContext_->GetApplicationContext()) {
+        HILOG_ERROR("Ability::OnForeground, abilityContext_->GetApplicationContext() is nullptr");
+        return;
+    }
+    if (isDispatchOnWindowStageCreated_) {
+        if (abilityContext_->GetApplicationContext()->GetUsingThirdPartyFrontend())
+        {
+            if (windowStage_ == nullptr) {
+                HILOG_ERROR("windowStage_ is nullptr");
+                return;
+            }
+            auto window = windowStage_->GetMainWindow();
+            if (window == nullptr) {
+                HILOG_ERROR("window is nullptr");
+                return;
+            }
+            MountThirdPartyUIContent(window);
+        } else {
+            OnWindowStageCreated();
+        }
+        isDispatchOnWindowStageCreated_ = false;
+    }
+
     DispatchLifecycleOnForeground(want);
 }
 
 void Ability::DispatchLifecycleOnForeground(const Want& want)
 {
     if (abilityLifecycleExecutor_ == nullptr) {
-        HILOG_ERROR("Ability::OnForeground error. abilityLifecycleExecutor_ == nullptr.");
+        HILOG_ERROR("Ability::DispatchLifecycleOnForeground error. abilityLifecycleExecutor_ == nullptr.");
         return;
     }
     if (abilityInfo_ != nullptr && abilityInfo_->isStageBasedModel) {
@@ -96,26 +143,26 @@ void Ability::DispatchLifecycleOnForeground(const Want& want)
 
 void Ability::OnBackground()
 {
-    HILOG_INFO("OnBackground begin.");
-    if (abilityInfo_ == nullptr) {
-        HILOG_ERROR("abilityInfo_ is nullptr.");
-        return;
-    }
+    HILOG_DEBUG("Ability::OnBackground, ability name:%{public}s", GetAbilityName().c_str());
+
     if (abilityLifecycleExecutor_ == nullptr) {
         HILOG_ERROR("Ability::OnBackground error. abilityLifecycleExecutor_ == nullptr.");
         return;
     }
 
-    if (abilityInfo_->isStageBasedModel) {
+    if (abilityInfo_ != nullptr && abilityInfo_->isStageBasedModel) {
         abilityLifecycleExecutor_->DispatchLifecycleState(AbilityLifecycleExecutor::LifecycleState::BACKGROUND_NEW);
     } else {
         abilityLifecycleExecutor_->DispatchLifecycleState(AbilityLifecycleExecutor::LifecycleState::BACKGROUND);
     }
 }
 
-void Ability::OnDestory()
+void Ability::OnDestroy()
 {
-    HILOG_INFO("OnDestory begin.");
+    HILOG_DEBUG("Ability::OnDestroy, ability name:%{public}s", GetAbilityName().c_str());
+
+    OnWindowStageDestroy();
+
     if (abilityLifecycleExecutor_ == nullptr) {
         HILOG_ERROR("Ability::OnStop error. abilityLifecycleExecutor_ == nullptr.");
         return;
@@ -125,12 +172,12 @@ void Ability::OnDestory()
 
 void Ability::OnWindowStageCreated()
 {
-    HILOG_INFO("OnWindowStageCreated begin.");
+    HILOG_DEBUG("Ability::OnWindowStageCreated, ability name:%{public}s", GetAbilityName().c_str());
 }
 
 void Ability::OnWindowStageDestroy()
 {
-    HILOG_INFO("onWindowStageDestroy begin.");
+    HILOG_DEBUG("Ability::OnWindowStageDestroy, ability name:%{public}s", GetAbilityName().c_str());
     WindowViewAdapter::GetInstance()->RemoveWindowView(instanceName_);
 }
 
@@ -146,18 +193,21 @@ std::shared_ptr<AAFwk::Want> Ability::GetWant()
 
 std::string Ability::GetAbilityName()
 {
-    if (abilityInfo_ == nullptr) {
-        HILOG_ERROR("Ability::GetAbilityName abilityInfo_ is nullptr");
-        return "";
+    if (abilityInfo_ != nullptr) {
+        return abilityInfo_->name;
     }
 
-    return abilityInfo_->name;
+    // thirdy party frontend could have no abilityInfo_
+    HILOG_DEBUG("Ability::GetAbilityName abilityInfo_ is nullptr");
+
+    if (want_ != nullptr) {
+        return want_->GetAbilityName();
+    }
+    return "";
 }
 
 AbilityLifecycleExecutor::LifecycleState Ability::GetState()
 {
-    HILOG_DEBUG("Ability::GetState called");
-
     if (abilityLifecycleExecutor_ == nullptr) {
         HILOG_ERROR("Ability::GetState error. abilityLifecycleExecutor_ == nullptr.");
         return AbilityLifecycleExecutor::LifecycleState::UNINITIALIZED;
@@ -168,7 +218,7 @@ AbilityLifecycleExecutor::LifecycleState Ability::GetState()
 
 void Ability::OnConfigurationUpdate(const Configuration& configuration)
 {
-    HILOG_INFO("OnConfigurationUpdate begin.");
+    HILOG_DEBUG("Ability::OnConfigurationUpdate, ability name:%{public}s", GetAbilityName().c_str());
     if (abilityContext_ == nullptr) {
         HILOG_ERROR("abilityContext_ is nullptr");
         return;
@@ -210,8 +260,8 @@ const LaunchParam& Ability::GetLaunchParam() const
 
 void Ability::OnAbilityResult(int32_t requestCode, int32_t resultCode, const AAFwk::Want& resultWant)
 {
-    HILOG_INFO("OnAbilityResult begin.");
+    HILOG_DEBUG("Ability::OnAbilityResult, ability name:%{public}s", GetAbilityName().c_str());
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

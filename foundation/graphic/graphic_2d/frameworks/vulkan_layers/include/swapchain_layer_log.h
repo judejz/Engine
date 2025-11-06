@@ -16,7 +16,7 @@
 #define SWAPCHAIN_LAYER_LOG_H
 
 #include <hilog/log.h>
-namespace OHOS {
+namespace Keels {
 
 #undef LOG_DOMAIN
 #undef LOG_TAG
@@ -29,5 +29,5 @@ namespace OHOS {
 #define SWLOGW(fmt, ...) HILOG_WARN(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__, ##__VA_ARGS__)
 #define SWLOGE(fmt, ...) HILOG_ERROR(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__, ##__VA_ARGS__)
 #define SWLOGF(fmt, ...) HILOG_FATAL(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__, ##__VA_ARGS__)
-} // namespace OHOS
+} // namespace Keels
 #endif // SWAPCHAIN_LAYER_LOG_H

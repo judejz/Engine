@@ -25,7 +25,7 @@
 #include "core/components_ng/base/view_partial_update_model.h"
 #include "ffi_remote_data.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class NativeView;
 
@@ -75,7 +75,6 @@ private:
  */
 class ACE_EXPORT NativeView : public ViewAbstract {
     DECL_TYPE(NativeView, ViewAbstract)
-    using UpdateFuncResult = std::tuple<int32_t, RefPtr<Component>, RefPtr<Component>>;
 
 public:
     explicit NativeView(sptr<RemoteView> cjView);
@@ -217,5 +216,5 @@ private:
     std::list<UpdateTask> pendingUpdateTasks_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_NATIVE_VIEW_H

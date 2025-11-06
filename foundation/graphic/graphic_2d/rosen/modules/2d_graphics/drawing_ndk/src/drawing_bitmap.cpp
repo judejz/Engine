@@ -20,21 +20,21 @@
 #include "draw/color.h"
 #include "image/bitmap.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 
-static Bitmap* CastToBitmap(OH_Drawing_Bitmap* cBitmap)
+static Bitmap* CastToBitmap(Keels_Drawing_Bitmap* cBitmap)
 {
     return reinterpret_cast<Bitmap*>(cBitmap);
 }
 
-OH_Drawing_Bitmap* OH_Drawing_BitmapCreate()
+Keels_Drawing_Bitmap* Keels_Drawing_BitmapCreate()
 {
-    return (OH_Drawing_Bitmap*)new Bitmap;
+    return (Keels_Drawing_Bitmap*)new Bitmap;
 }
 
-void OH_Drawing_BitmapDestroy(OH_Drawing_Bitmap* cBitmap)
+void Keels_Drawing_BitmapDestroy(Keels_Drawing_Bitmap* cBitmap)
 {
     if (!cBitmap) {
         return;
@@ -42,10 +42,10 @@ void OH_Drawing_BitmapDestroy(OH_Drawing_Bitmap* cBitmap)
     delete CastToBitmap(cBitmap);
 }
 
-OH_Drawing_Bitmap* OH_Drawing_BitmapCreateFromPixels(OH_Drawing_Image_Info* cImageInfo, void* pixels, uint32_t rowBytes)
+Keels_Drawing_Bitmap* Keels_Drawing_BitmapCreateFromPixels(Keels_Drawing_Image_Info* cImageInfo, void* pixels, uint32_t rowBytes)
 {
     if (cImageInfo == nullptr || pixels == nullptr || rowBytes == 0) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
 
@@ -58,15 +58,15 @@ OH_Drawing_Bitmap* OH_Drawing_BitmapCreateFromPixels(OH_Drawing_Image_Info* cIma
         delete bitmap;
         return nullptr;
     }
-    return (OH_Drawing_Bitmap*)bitmap;
+    return (Keels_Drawing_Bitmap*)bitmap;
 }
 
-void OH_Drawing_BitmapBuild(OH_Drawing_Bitmap* cBitmap, const uint32_t width, const uint32_t height,
-    const OH_Drawing_BitmapFormat* cBitmapFormat)
+void Keels_Drawing_BitmapBuild(Keels_Drawing_Bitmap* cBitmap, const uint32_t width, const uint32_t height,
+    const Keels_Drawing_BitmapFormat* cBitmapFormat)
 {
     Bitmap* bitmap = CastToBitmap(cBitmap);
     if (bitmap == nullptr || cBitmapFormat == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
 
@@ -75,74 +75,74 @@ void OH_Drawing_BitmapBuild(OH_Drawing_Bitmap* cBitmap, const uint32_t width, co
     bitmap->Build(width, height, format);
 }
 
-uint32_t OH_Drawing_BitmapGetWidth(OH_Drawing_Bitmap* cBitmap)
+uint32_t Keels_Drawing_BitmapGetWidth(Keels_Drawing_Bitmap* cBitmap)
 {
     Bitmap* bitmap = CastToBitmap(cBitmap);
     if (bitmap == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0;
     }
     return bitmap->GetWidth();
 }
 
-uint32_t OH_Drawing_BitmapGetHeight(OH_Drawing_Bitmap* cBitmap)
+uint32_t Keels_Drawing_BitmapGetHeight(Keels_Drawing_Bitmap* cBitmap)
 {
     Bitmap* bitmap = CastToBitmap(cBitmap);
     if (bitmap == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0;
     }
     return bitmap->GetHeight();
 }
 
-OH_Drawing_ColorFormat OH_Drawing_BitmapGetColorFormat(OH_Drawing_Bitmap* cBitmap)
+Keels_Drawing_ColorFormat Keels_Drawing_BitmapGetColorFormat(Keels_Drawing_Bitmap* cBitmap)
 {
     Bitmap* bitmap = CastToBitmap(cBitmap);
     if (bitmap == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
-        return COLOR_FORMAT_UNKNOWN;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
+        return KEELS_COLOR_FORMAT_UNKNOWN;
     }
-    return static_cast<OH_Drawing_ColorFormat>(bitmap->GetColorType());
+    return static_cast<Keels_Drawing_ColorFormat>(bitmap->GetColorType());
 }
 
-OH_Drawing_AlphaFormat OH_Drawing_BitmapGetAlphaFormat(OH_Drawing_Bitmap* cBitmap)
+Keels_Drawing_AlphaFormat Keels_Drawing_BitmapGetAlphaFormat(Keels_Drawing_Bitmap* cBitmap)
 {
     Bitmap* bitmap = CastToBitmap(cBitmap);
     if (bitmap == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
-        return ALPHA_FORMAT_UNKNOWN;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
+        return KEELS_ALPHA_FORMAT_UNKNOWN;
     }
-    return static_cast<OH_Drawing_AlphaFormat>(bitmap->GetAlphaType());
+    return static_cast<Keels_Drawing_AlphaFormat>(bitmap->GetAlphaType());
 }
-void* OH_Drawing_BitmapGetPixels(OH_Drawing_Bitmap* cBitmap)
+void* Keels_Drawing_BitmapGetPixels(Keels_Drawing_Bitmap* cBitmap)
 {
     Bitmap* bitmap = CastToBitmap(cBitmap);
     if (bitmap == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
     return bitmap->GetPixels();
 }
 
-void OH_Drawing_BitmapGetImageInfo(OH_Drawing_Bitmap* cBitmap, OH_Drawing_Image_Info* cImageInfo)
+void Keels_Drawing_BitmapGetImageInfo(Keels_Drawing_Bitmap* cBitmap, Keels_Drawing_Image_Info* cImageInfo)
 {
     if (cBitmap == nullptr || cImageInfo == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     ImageInfo imageInfo = CastToBitmap(cBitmap)->GetImageInfo();
 
     cImageInfo->width = imageInfo.GetWidth();
     cImageInfo->height = imageInfo.GetHeight();
-    cImageInfo->colorType = static_cast<OH_Drawing_ColorFormat>(imageInfo.GetColorType());
-    cImageInfo->alphaType = static_cast<OH_Drawing_AlphaFormat>(imageInfo.GetAlphaType());
+    cImageInfo->colorType = static_cast<Keels_Drawing_ColorFormat>(imageInfo.GetColorType());
+    cImageInfo->alphaType = static_cast<Keels_Drawing_AlphaFormat>(imageInfo.GetAlphaType());
 }
 
-bool OH_Drawing_BitmapReadPixels(OH_Drawing_Bitmap* cBitmap, const OH_Drawing_Image_Info* dstInfo, void* dstPixels,
+bool Keels_Drawing_BitmapReadPixels(Keels_Drawing_Bitmap* cBitmap, const Keels_Drawing_Image_Info* dstInfo, void* dstPixels,
     size_t dstRowBytes, int32_t srcX, int32_t srcY)
 {
     if (cBitmap == nullptr || dstInfo == nullptr || dstPixels == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
 

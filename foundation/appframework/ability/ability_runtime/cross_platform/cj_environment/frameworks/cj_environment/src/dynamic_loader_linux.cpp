@@ -15,11 +15,23 @@
 
 #include "dynamic_loader.h"
 
+#include <cstring>
 #include <dlfcn.h>
+
+#define RTLIB_NAME "libcangjie-runtime.so"
+#define CJ_APP_LIBRARY "libohos_app_cangjie_entry.so"
+
+static void* g_preload[2] = { nullptr, nullptr };
 
 extern "C" {
 void* DynamicLoadLibrary(const char* dlPath, unsigned int mode)
 {
+    if (std::strcmp(dlPath, RTLIB_NAME) == 0 && g_preload[0] != nullptr) {
+        return g_preload[0];
+    }
+    if (std::strcmp(dlPath, CJ_APP_LIBRARY) == 0 && g_preload[1] != nullptr) {
+        return g_preload[1];
+    }
     return dlopen(dlPath, mode);
 }
 
@@ -37,4 +49,10 @@ const char* DynamicGetError()
 {
     return dlerror();
 }
+}
+
+void PreloadLibrary()
+{
+    g_preload[0] = dlopen(RTLIB_NAME, RTLD_LAZY);
+    g_preload[1] = dlopen(CJ_APP_LIBRARY, RTLD_LAZY);
 }

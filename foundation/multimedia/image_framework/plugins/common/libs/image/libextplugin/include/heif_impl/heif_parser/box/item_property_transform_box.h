@@ -18,7 +18,7 @@
 
 #include "box/heif_box.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifIrotBox : public HeifBox {
 public:
@@ -66,6 +66,6 @@ private:
     HeifTransformMirrorDirection direction_ = HeifTransformMirrorDirection::VERTICAL;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_ITEM_PROPERTY_TRANSFORM_BOX_H

@@ -21,7 +21,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/render/snapshot_param.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ComponentSnapshot {
 public:
@@ -50,5 +50,5 @@ private:
 
     WeakPtr<FrameNode> node_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_COMPONENT_SNAPSHOT_H

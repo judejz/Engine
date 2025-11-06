@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PROPERTIES_CONSTRAINT_FLAGS_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PROPERTIES_CONSTRAINT_FLAGS_H
 #include "core/components_ng/property/layout_constraint.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct ConstraintFlags {
     /**
      * @brief Compare previous layout constraint and current layout constraint to update flags.
@@ -36,5 +36,5 @@ struct ConstraintFlags {
     bool percentRef = false;
     bool scaleProperty = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PROPERTIES_CONSTRAINT_FLAGS_H

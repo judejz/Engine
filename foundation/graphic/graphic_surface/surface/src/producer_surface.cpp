@@ -25,8 +25,8 @@
 #include "surface_utils.h"
 #include "metadata_helper.h"
 
-using namespace OHOS::HDI::Display::Graphic::Common::V1_0;
-namespace OHOS {
+using namespace Keels::HDI::Display::Graphic::Common::V1_0;
+namespace Keels {
 
 sptr<Surface> Surface::CreateSurfaceAsProducer(sptr<IBufferProducer>& producer)
 {
@@ -1007,4 +1007,4 @@ GSError ProducerSurface::ReleaseLastFlushedBuffer(sptr<SurfaceBuffer> buffer)
     }
     return producer_->ReleaseLastFlushedBuffer(buffer->GetSeqNum());
 }
-} // namespace OHOS
+} // namespace Keels

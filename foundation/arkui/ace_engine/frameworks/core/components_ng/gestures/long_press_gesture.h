@@ -25,7 +25,7 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/gestures/gesture_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_FORCE_EXPORT LongPressGesture : public Gesture {
     DECLARE_ACE_TYPE(LongPressGesture, Gesture);
@@ -56,6 +56,6 @@ private:
     bool isDisableMouseLeft_ = false;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_LONG_PRESS_GESTURE_H

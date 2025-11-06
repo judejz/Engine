@@ -20,7 +20,7 @@
 
 #include "bundle_constants.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 struct BundleUserInfo {
     int32_t userId = Constants::INVALID_USERID;
@@ -36,5 +36,5 @@ struct BundleUserInfo {
     void Dump(const std::string& prefix, int fd);
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_INTERFACES_INNERKITS_APPEXECFWK_BASE_INCLUDE_BUNDLE_USER_INFO_H

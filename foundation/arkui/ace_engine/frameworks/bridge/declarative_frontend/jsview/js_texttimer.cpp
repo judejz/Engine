@@ -29,7 +29,7 @@
 #include "core/components_ng/pattern/texttimer/text_timer_model.h"
 #include "core/components_ng/pattern/texttimer/text_timer_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<TextTimerModel> TextTimerModel::instance_ = nullptr;
 std::mutex TextTimerModel::mutex_;
@@ -52,9 +52,9 @@ TextTimerModel* TextTimerModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
 const std::string DEFAULT_FORMAT = "HH:mm:ss.SS";
@@ -331,4 +331,4 @@ void JSTextTimerController::Reset(const JSCallbackInfo& info)
         controller_->Reset();
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

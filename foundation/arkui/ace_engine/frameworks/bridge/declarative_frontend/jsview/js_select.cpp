@@ -39,7 +39,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<SelectModel> SelectModel::instance_ = nullptr;
 std::mutex SelectModel::mutex_;
 
@@ -61,9 +61,9 @@ SelectModel* SelectModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSSelect::Create(const JSCallbackInfo& info)
 {
     if (info.Length() < 0) {
@@ -927,4 +927,4 @@ void JSSelect::SetDirection(const std::string& dir)
     }
     SelectModel::GetInstance()->SetLayoutDirection(direction);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

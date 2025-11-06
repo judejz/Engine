@@ -19,7 +19,7 @@
 #include "test/mock/core/rosen/testing_brush.h"
 #include "test/mock/core/rosen/testing_rect.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingSaveLayerOps {
 public:
     TestingSaveLayerOps() = default;
@@ -27,5 +27,5 @@ public:
 
     TestingSaveLayerOps(const TestingRect* bounds, const TestingBrush* brush, uint32_t saveLayerFlags = 0) {}
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_SAVE_LAYER_OPS_H

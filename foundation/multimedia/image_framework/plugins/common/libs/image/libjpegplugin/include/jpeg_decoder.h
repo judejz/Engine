@@ -30,7 +30,7 @@
 #include "plugin_server.h"
 #include "exif_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 
@@ -45,7 +45,7 @@ enum class JpegDecodingState : int32_t {
     IMAGE_DECODED = 7
 };
 
-class JpegDecoder : public AbsImageDecoder, public OHOS::MultimediaPlugin::PluginClassBase {
+class JpegDecoder : public AbsImageDecoder, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     JpegDecoder();
     ~JpegDecoder() override;
@@ -66,7 +66,7 @@ public:
     uint32_t GetFilterArea(const int& privacyType, std::vector<std::pair<uint32_t, uint32_t>>& ranges) override;
 
 #ifdef IMAGE_COLORSPACE_FLAG
-    OHOS::ColorManager::ColorSpace getGrColorSpace() override;
+    Keels::ColorManager::ColorSpace getGrColorSpace() override;
     bool IsSupportICCProfile() override;
 #endif
 
@@ -102,6 +102,6 @@ private:
     ICCProfileInfo iccProfileInfo_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // JPEG_DECODER_H

@@ -17,7 +17,7 @@
 #include "hwe_osdep.h"
 #include "hwe_source_record.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 static HWE_PthreadMutex g_mutex;
 
@@ -103,4 +103,4 @@ void DestroyResourceInfo()
     HWE_LOGI("Thread Info: init %d destroy %d", g_initThreadCount, g_destoryThreadCount);
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

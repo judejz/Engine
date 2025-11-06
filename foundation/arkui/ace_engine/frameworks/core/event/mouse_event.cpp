@@ -21,7 +21,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 bool HoverEventTarget::HandleHoverEvent(bool isHovered, const MouseEvent& event)
 {
     if (!onHoverEventCallback_) {
@@ -85,4 +85,4 @@ AccessibilityHoverAction HoverEventTarget::ConvertAccessibilityHoverAction(Touch
             return AccessibilityHoverAction::UNKNOWN;
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

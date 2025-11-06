@@ -16,7 +16,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/manager/full_screen/full_screen_manager.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 bool onBackPressedFlag = false;
 }
@@ -34,4 +34,4 @@ bool FullScreenManager::OnBackPressed()
 {
     return onBackPressedFlag;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

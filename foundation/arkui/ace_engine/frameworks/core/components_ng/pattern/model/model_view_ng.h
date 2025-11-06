@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/model/model_position.h"
 #include "core/components_ng/pattern/model/model_view.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT ModelViewNG : public ModelView {
 public:
@@ -47,5 +47,5 @@ private:
     std::vector<RefPtr<ModelLight>> lights_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_VIEW_NG_H

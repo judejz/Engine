@@ -21,7 +21,7 @@
 #include "core/animation/curve_animation.h"
 #include "core/components/common/properties/animation_option.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using RenderNodeAnimationCallback = std::function<void()>;
 
@@ -33,12 +33,6 @@ public:
     explicit AnimatableMatrix4(Matrix4 matrix4, const AnimationOption& option = AnimationOption())
         : Matrix4(matrix4), animationOption_(option)
     {}
-
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, const RenderNodeAnimationCallback& callback)
-    {
-        context_ = context;
-        animationCallback_ = callback;
-    }
 
     const AnimationOption& GetAnimationOption() const
     {
@@ -91,6 +85,6 @@ private:
     RefPtr<Evaluator<TransformOperation>> evaluator_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_ANIMATABLE_MATRIX4_H

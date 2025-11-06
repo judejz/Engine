@@ -18,7 +18,7 @@
 #include "adapter/android/osal/pixel_map_android.h"
 #include "core/image/image_file_cache.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 PixelFormat PixelMapAndroid::PixelFormatConverter(Media::PixelFormat pixelFormat)
 {
@@ -243,4 +243,4 @@ void PixelMapAndroid::Scale(float xAxis, float yAxis, const AceAntiAliasingOptio
 }
 
 void PixelMapAndroid::SavePixelMapToFile(const std::string& dst) const {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

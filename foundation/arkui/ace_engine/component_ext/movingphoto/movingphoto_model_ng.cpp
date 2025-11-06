@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void MovingPhotoModelNG::Create(const RefPtr<MovingPhotoController>& controller)
 {
@@ -138,4 +138,4 @@ void MovingPhotoModelNG::SetOnError(MovingPhotoEventFunc&& onError)
     CHECK_NULL_VOID(eventHub);
     eventHub->SetOnError(std::move(onError));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -22,7 +22,7 @@
 #include <map>
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #endif
 
@@ -112,7 +112,7 @@ enum BSError : int32_t {
     BS_ERROR_NO_CONSUMER = ROSEN_ERROR_NO_CONSUMER,
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // __cplusplus
 
 #endif // INTERFACES_INNERKITS_COMMON_GRAPHIC_COMMON_H

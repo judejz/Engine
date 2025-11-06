@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/select/select_properties.h"
 #include "core/components_ng/pattern/text/text_styles.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class ArrowPosition {
     END = 0,
     START,
@@ -101,11 +101,12 @@ public:
     virtual void SetControlSize(const std::optional<ControlSize>& controlSize);
     virtual void SetLayoutDirection(TextDirection value);
     virtual ControlSize GetControlSize();
+    virtual void BackgroundColor(const Color& color) = 0;
 
 private:
     static std::unique_ptr<SelectModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SELECT_SELECT_MODEL_H

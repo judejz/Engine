@@ -25,7 +25,7 @@
 #include "hap_module_info.h"
 #include "want.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 class Runtime;
 namespace Platform {
@@ -57,7 +57,6 @@ public:
     bool IsEmpty();
     void DispatchOnAbilityResult(
         const AAFwk::Want& want, int32_t requestCode, int32_t resultCode, const AAFwk::Want& resultWant);
-
 private:
     std::shared_ptr<Ability> FindAbility(const std::string& abilityName);
 
@@ -68,5 +67,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_ABILITY_STAGE_H

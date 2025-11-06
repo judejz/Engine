@@ -40,7 +40,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float CHECKBOXGROUP_COMPONENT_WIDTH = 200.0;
 constexpr Dimension DEFAULT_WIDTH = Dimension(CHECKBOXGROUP_COMPONENT_WIDTH);
@@ -366,4 +366,4 @@ HWTEST_F(CheckBoxGroupLayoutAlgorithmTestNG, CheckBoxGroupLayoutAlgorithmTest009
     EXPECT_EQ(layoutAlgorithm->verticalPadding_, theme->GetDefaultPaddingSize().ConvertToPx());
     AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -33,7 +33,7 @@
 #include "rs_adapt.h"
 #endif
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class RSB_EXPORT Archive {
 public:
@@ -210,6 +210,6 @@ private:
 using StringStreamReader = StringStreamArchive<true>;
 using StringStreamWriter = StringStreamArchive<false>;
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // RS_PROFILER_ARCHIVE_H

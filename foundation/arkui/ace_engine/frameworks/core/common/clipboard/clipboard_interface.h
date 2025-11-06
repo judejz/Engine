@@ -22,7 +22,7 @@
 #include "base/thread/task_executor.h"
 #include "core/common/clipboard/clipboard.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ClipboardInterface {
 public:
@@ -31,6 +31,6 @@ public:
     virtual RefPtr<Clipboard> GetClipboard(const RefPtr<TaskExecutor>& taskExecutor) const = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_CLIPBOARD_CLIPBOARD_INTERFACE_H

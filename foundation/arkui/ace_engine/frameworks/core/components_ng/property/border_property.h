@@ -23,7 +23,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 template<typename T>
@@ -354,6 +354,6 @@ using BorderRadiusProperty = BorderRadiusPropertyT<Dimension>;
 using BorderWidthPropertyF = BorderWidthPropertyT<float>;
 using BorderWidthProperty = BorderWidthPropertyT<Dimension>;
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMPONENTS_NG_PROPERTIES_BORDER_PROPERTY_H

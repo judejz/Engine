@@ -23,7 +23,7 @@
 #include "testing_mask_filter.h"
 #include "testing_image_filter.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingFilter {
 public:
     TestingFilter() = default;
@@ -44,5 +44,5 @@ public:
 
     virtual void SetColorFilter(std::shared_ptr<TestingColorFilter> colorFilter) {}
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_FILTER_H

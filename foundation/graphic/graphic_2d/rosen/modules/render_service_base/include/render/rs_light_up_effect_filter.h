@@ -20,7 +20,7 @@
 #include "include/effects/SkImageFilters.h"
 #include "render/rs_skia_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSLightUpEffectFilter : public RSDrawingFilterOriginal {
 public:
@@ -51,6 +51,6 @@ private:
     friend class RSMarshallingHelper;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_LIGHT_UP_EFFECT_FILTER_H

@@ -21,7 +21,7 @@
 #include "animation/rs_interpolator.h"
 #include "common/rs_common_def.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSCubicBezierInterpolator : public RSInterpolator {
 public:
@@ -52,6 +52,6 @@ private:
     float controlY2_ { 0.0 };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_CUBIC_BEZIER_INTERPOLATOR_H

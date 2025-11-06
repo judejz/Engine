@@ -21,7 +21,7 @@
 #include "transaction/rs_interfaces.h"
 #include "ui/rs_ui_director.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr float INCH_2_MM = 25.4f;
@@ -82,4 +82,4 @@ int32_t RSFrameRatePolicy::GetExpectedFrameRate(const RSPropertyUnit unit, float
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -24,7 +24,7 @@
 
 #include "drawing_color_space.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -42,22 +42,22 @@ void NativeDrawingColorSpaceTest(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_ColorSpace* colorSpaceOne = OH_Drawing_ColorSpaceCreateSrgb();
-    OH_Drawing_ColorSpace* colorSpaceTwo = OH_Drawing_ColorSpaceCreateSrgbLinear();
+    Keels_Drawing_ColorSpace* colorSpaceOne = Keels_Drawing_ColorSpaceCreateSrgb();
+    Keels_Drawing_ColorSpace* colorSpaceTwo = Keels_Drawing_ColorSpaceCreateSrgbLinear();
 
-    OH_Drawing_ColorSpaceDestroy(colorSpaceOne);
-    OH_Drawing_ColorSpaceDestroy(colorSpaceTwo);
-    OH_Drawing_ColorSpaceDestroy(nullptr);
+    Keels_Drawing_ColorSpaceDestroy(colorSpaceOne);
+    Keels_Drawing_ColorSpaceDestroy(colorSpaceTwo);
+    Keels_Drawing_ColorSpaceDestroy(nullptr);
 }
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingColorSpaceTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingColorSpaceTest(data, size);
     return 0;
 }

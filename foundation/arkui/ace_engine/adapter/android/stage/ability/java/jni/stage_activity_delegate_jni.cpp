@@ -22,7 +22,7 @@
 #include "adapter/android/entrance/java/jni/jni_environment.h"
 #include "base/utils/utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 bool StageActivityDelegateJni::Register(const std::shared_ptr<JNIEnv>& env)
@@ -30,9 +30,9 @@ bool StageActivityDelegateJni::Register(const std::shared_ptr<JNIEnv>& env)
     LOGI("StageActivityDelegateJni register start.");
     static const JNINativeMethod methods[] = {
         {
-            .name = "nativeAttachStageActivity",
-            .signature = "(Ljava/lang/String;Lohos/stage/ability/adapter/StageActivity;)V",
-            .fnPtr = reinterpret_cast<void*>(&AttachStageActivity),
+            .name = "nativeAttachActivity",
+            .signature = "(Ljava/lang/String;Landroid/app/Activity;)V",
+            .fnPtr = reinterpret_cast<void*>(&AttachActivity),
         },
         {
             .name = "nativeDispatchOnCreate",
@@ -90,7 +90,7 @@ bool StageActivityDelegateJni::Register(const std::shared_ptr<JNIEnv>& env)
     return ret;
 }
 
-void StageActivityDelegateJni::AttachStageActivity(JNIEnv* env, jclass myclass, jstring jinstanceName, jobject object)
+void StageActivityDelegateJni::AttachActivity(JNIEnv* env, jclass myclass, jstring jinstanceName, jobject object)
 {
     if (env == nullptr) {
         LOGE("JNI StageActivityDelegate: null java env");
@@ -102,7 +102,7 @@ void StageActivityDelegateJni::AttachStageActivity(JNIEnv* env, jclass myclass, 
         LOGE("instanceName is nullptr");
         return;
     }
-    AbilityContextAdapter::GetInstance()->AddStageActivity(instanceName, object);
+    AbilityContextAdapter::GetInstance()->AddActivity(instanceName, object);
     env->ReleaseStringUTFChars(jinstanceName, instanceName);
 }
 
@@ -135,7 +135,7 @@ void StageActivityDelegateJni::DispatchOnDestroy(JNIEnv* env, jclass myclass, js
         env->ReleaseStringUTFChars(str, instanceName);
     }
 
-    AbilityContextAdapter::GetInstance()->RemoveStageActivity(instanceName);
+    AbilityContextAdapter::GetInstance()->RemoveActivity(instanceName);
 }
 
 void StageActivityDelegateJni::DispatchOnForeground(JNIEnv* env, jclass myclass, jstring str)
@@ -236,4 +236,4 @@ void StageActivityDelegateJni::DispatchOnAbilityResult(
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

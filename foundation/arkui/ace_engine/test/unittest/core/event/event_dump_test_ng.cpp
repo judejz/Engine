@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr size_t MAX_EVENT_TREE_RECORD_CNT = 5;
 constexpr int32_t MAX_EVENT_TREE_TOUCH_DOWN_CNT = 10;
@@ -401,4 +401,4 @@ HWTEST_F(EventDumpTestNg, EventDumpTestNg010, TestSize.Level1)
     eventTreeRecord->Dump(dumpList, DEFAULT_DEPTH);
     EXPECT_FALSE(dumpList.empty());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

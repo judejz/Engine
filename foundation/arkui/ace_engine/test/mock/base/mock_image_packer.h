@@ -18,7 +18,7 @@
 #include "gmock/gmock.h"
 #include "base/image/image_packer.h"
 #include "base/image/pixel_map.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockImagePacker : public ImagePacker {
     DECLARE_ACE_TYPE(MockImagePacker, ImagePacker)
 public:
@@ -29,5 +29,5 @@ public:
 
     static RefPtr<MockImagePacker> mockImagePacker_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_TEST_MOCK_BASE_MOCK_IMAGE_PACKER_H

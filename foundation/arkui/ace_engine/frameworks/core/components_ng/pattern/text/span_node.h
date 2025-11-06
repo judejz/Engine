@@ -140,7 +140,7 @@ public:                                                                         
         spanItem_->textLineStyle->Update##name(value);                           \
     }
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double DEFAULT_FONT_SIZE_VALUE = 16.0;
 }
@@ -787,6 +787,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(ContainerSpanNode);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_FOR_EACH_NODE_H

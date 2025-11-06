@@ -43,7 +43,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string CREATE_VALUE = "Hello World";
 const Alignment ALIGNMENT = Alignment::BOTTOM_RIGHT;
@@ -647,4 +647,4 @@ HWTEST_F(QRCodeTestNg, UpdateContentModifier001, TestSize.Level1)
     qrCodePaintMethod->UpdateContentModifier(paintWrapper2);
     EXPECT_FALSE(renderContext2->HasForegroundColor());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

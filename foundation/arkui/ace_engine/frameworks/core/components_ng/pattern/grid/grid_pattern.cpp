@@ -37,7 +37,7 @@
 #include "core/components_ng/pattern/scroll_bar/proxy/scroll_bar_proxy.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 const Color ITEM_FILL_COLOR = Color::TRANSPARENT;
@@ -1996,4 +1996,4 @@ bool GridPattern::IsReverse() const
     CHECK_NULL_RETURN(gridLayoutProperty, false);
     return gridLayoutProperty->IsReverse();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

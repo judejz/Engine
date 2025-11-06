@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSModifierDrawableTest : public testing::Test {
 public:
@@ -102,4 +102,4 @@ HWTEST_F(RSAlphaDrawableTest, Generate001, TestSize.Level1)
     EXPECT_EQ(properties.GetAlpha(), 2.f);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

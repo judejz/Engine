@@ -16,7 +16,7 @@
 #ifndef HWE_LIST_H
 #define HWE_LIST_H
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 // generic node function pointer type for queue
 typedef int32_t* (*HWE_GenericFunc)(int32_t* funcArg);
@@ -96,5 +96,5 @@ void HWE_ListPopHead(HWE_JobNode*& head, HWE_JobNode*& tail, HWE_JobNode*& node)
     }
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // HWE_LIST_H

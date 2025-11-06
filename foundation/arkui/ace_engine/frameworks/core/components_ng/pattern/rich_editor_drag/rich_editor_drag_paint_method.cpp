@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/rich_editor_drag/rich_editor_drag_paint_method.h"
 #include "core/components_ng/pattern/text_drag/text_drag_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t CONSTANT_DOUBLE = 2;
 RichEditorDragPaintMethod::RichEditorDragPaintMethod(const WeakPtr<Pattern>& pattern,
     const RefPtr<TextDragOverlayModifier>& overlayMod, const RefPtr<RichEditorDragContentModifier>& contentMod,
@@ -65,4 +65,4 @@ void RichEditorDragPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper
     auto selectorColor = info_.selectedBackgroundColor.value_or(textTheme->GetSelectedColor());
     modifier->SetSelectedColor(selectorColor.GetValue());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

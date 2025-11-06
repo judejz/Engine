@@ -21,7 +21,7 @@
 #include "platform/drawing/rs_surface.h"
 #include "platform/ohos/rs_surface_ohos.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceOhosRaster : public RSSurfaceOhos {
 public:
@@ -48,6 +48,6 @@ public:
     void SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp) override;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_PLATFORM_RS_SURFACE_OHOS_H

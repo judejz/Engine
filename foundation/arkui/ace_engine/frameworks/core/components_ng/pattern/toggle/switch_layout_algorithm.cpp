@@ -23,7 +23,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/components_ng/pattern/toggle/switch_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::optional<SizeF> SwitchLayoutAlgorithm::MeasureContent(
     const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
 {
@@ -131,4 +131,4 @@ void SwitchLayoutAlgorithm::CalcHeightAndWidth(float& height, float& width, floa
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

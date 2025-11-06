@@ -44,7 +44,7 @@
 #include "surface_utils.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSSurfaceNode::SharedPtr RSSurfaceNode::Create(const RSSurfaceNodeConfig& surfaceNodeConfig, bool isWindow)
 {
@@ -116,7 +116,7 @@ RSSurfaceNode::SharedPtr RSSurfaceNode::Create(
         command = std::make_unique<RSSurfaceNodeSetCallbackForRenderThreadRefresh>(node->GetId(), true);
         transactionProxy->AddCommand(command, isWindow);
         node->SetFrameGravity(Gravity::RESIZE);
-#if defined(USE_SURFACE_TEXTURE) && defined(ROSEN_ANDROID)
+#if defined(USE_SURFACE_TEXTURE) && (defined(ROSEN_ANDROID) || defined(ROSEN_OHOS_KEELS))
         if (type == RSSurfaceNodeType::SURFACE_TEXTURE_NODE) {
             RSSurfaceExtConfig config = {
                 .type = RSSurfaceExtType::SURFACE_TEXTURE,
@@ -488,7 +488,7 @@ bool RSSurfaceNode::CreateNodeAndSurface(const RSSurfaceRenderNodeConfig& config
 }
 
 #ifndef ROSEN_CROSS_PLATFORM
-sptr<OHOS::Surface> RSSurfaceNode::GetSurface() const
+sptr<Keels::Surface> RSSurfaceNode::GetSurface() const
 {
     if (surface_ == nullptr) {
         ROSEN_LOGE("RSSurfaceNode::GetSurface, surface_ is nullptr");
@@ -759,4 +759,4 @@ bool RSSurfaceNode::GetSkipDraw() const
     return isSkipDraw_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

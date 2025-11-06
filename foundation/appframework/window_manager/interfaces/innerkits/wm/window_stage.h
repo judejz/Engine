@@ -16,13 +16,13 @@
 #ifndef INTERFACES_INNERKITS_WINDOW_STAGE_H
 #define INTERFACES_INNERKITS_WINDOW_STAGE_H
 
-#ifndef IOS_PLATFORM
+#ifdef ANDROID_PLATFORM
 #include "jni.h"
 #endif
 #include <memory>
 #include "ability_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime::Platform {
 class Configuration;
 }
@@ -41,16 +41,7 @@ public:
      */
     ~WindowStage();
 
-#ifdef IOS_PLATFORM
-    /**
-     * Init a WindowStage instance based on the parameters displayId, context, listener and option.
-     *
-     * @param context current ability context
-     * @param view the object of the WindowStageView
-     * @return void
-     */
-    void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, void* windowView);
-#else
+#ifdef ANDROID_PLATFORM
     /**
      * Init a WindowStage instance based on the parameters displayId, context, listener and option.
      *
@@ -60,6 +51,15 @@ public:
      * @return void
      */
     void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, jobject windowStageView, JNIEnv* env);
+#else
+    /**
+     * Init a WindowStage instance based on the parameters displayId, context, listener and option.
+     *
+     * @param context current ability context
+     * @param view the object of the WindowStageView
+     * @return void
+     */
+    void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, void* windowView);
 #endif
 
     /**
@@ -71,12 +71,12 @@ public:
     std::shared_ptr<Window> CreateSubWindow(const std::string& windowName);
     std::vector<std::shared_ptr<Window>> GetSubWindow();
 
-    void UpdateConfigurationForAll(const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config);
+    void UpdateConfigurationForAll(const std::shared_ptr<Keels::AbilityRuntime::Platform::Configuration>& config);
 
 private:
     std::shared_ptr<Window> mainWindow_;
     std::shared_ptr<AbilityRuntime::Platform::Context> context_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // INTERFACES_INNERKITS_WINDOW_STAGE_H

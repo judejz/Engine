@@ -22,7 +22,7 @@
 #include "testing_point.h"
 #include "testing_rect.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class MockCanvas : public TestingCanvas {
 public:
     MockCanvas() = default;
@@ -63,5 +63,5 @@ public:
     MOCK_METHOD1(SaveLayer, void(const TestingSaveLayerOps& saveLayerOps));
     MOCK_METHOD1(DrawOval, void(const TestingRect& oval));
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_ROSEN_MOCK_CANVAS_H

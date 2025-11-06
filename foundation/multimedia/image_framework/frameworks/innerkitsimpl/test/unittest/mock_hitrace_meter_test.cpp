@@ -18,7 +18,7 @@
 #include "hitrace_meter.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 class MockHitraceMeterTest : public testing::Test {
 public:
@@ -56,4 +56,4 @@ HWTEST_F(MockHitraceMeterTest, FinishTrace001, TestSize.Level3)
     GTEST_LOG_(INFO) << "MockHitraceMeterTest: FinishTrace001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

@@ -49,7 +49,7 @@
 #include "core/image/image_compressor.h"
 #include "core/image/image_loader.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 ImageDecoder::ImageDecoder(const RefPtr<ImageObject>& obj, const SizeF& size, bool forceResize)
     : obj_(obj), desiredSize_(size), forceResize_(forceResize)
 {
@@ -335,4 +335,4 @@ void ImageDecoder::TryCompress(const RefPtr<DrawingImage>& image)
     SkGraphics::PurgeResourceCache();
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

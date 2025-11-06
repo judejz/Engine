@@ -25,7 +25,7 @@
 #include "typeface.h"
 #include "variant_font_style_set.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define SUCCESS 0
@@ -86,4 +86,4 @@ std::shared_ptr<VariantFontStyleSet> ThemeFontProvider::MatchFamily(const std::s
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

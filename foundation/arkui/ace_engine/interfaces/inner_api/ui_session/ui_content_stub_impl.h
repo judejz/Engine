@@ -24,7 +24,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT UIContentServiceStubImpl : public UiContentStub {
 public:
     int32_t Connect(const EventCallback& eventCallback) override
@@ -44,5 +44,5 @@ public:
     int32_t UnregisterComponentChangeEventCallback() override;
     int32_t UnregisterWebUnfocusEventCallback() override;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_UI_CONTENT_STUB_IMPL_H

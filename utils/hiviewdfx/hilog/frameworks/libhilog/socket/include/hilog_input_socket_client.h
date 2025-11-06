@@ -19,7 +19,7 @@
 #include "dgram_socket_client.h"
 #include "hilog_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 class HilogInputSocketClient : DgramSocketClient {
 public:
@@ -28,7 +28,7 @@ public:
     ~HilogInputSocketClient() = default;
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 
 extern "C" int HilogWriteLogMessage(HilogMsg *header, const char *tag, uint16_t tagLen, const char *fmt,
     uint16_t fmtLen);

@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_AXIS_H
 #define FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_AXIS_H
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class Axis {
     VERTICAL = 0,
@@ -31,6 +31,6 @@ enum class RotateAxis {
     AXIS_Z,
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_AXIS_H

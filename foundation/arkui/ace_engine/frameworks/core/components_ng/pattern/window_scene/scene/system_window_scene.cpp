@@ -24,7 +24,7 @@
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint32_t DELAY_TIME = 3000;
 } // namespace
@@ -338,4 +338,4 @@ void SystemWindowScene::PostFaultInjectTask()
     CHECK_NULL_VOID(taskExecutor);
     taskExecutor->PostDelayedTask(std::move(task), TaskExecutor::TaskType::UI, DELAY_TIME, "ArkUIWindowFaultInject");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

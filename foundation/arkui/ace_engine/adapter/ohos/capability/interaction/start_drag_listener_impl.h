@@ -20,15 +20,15 @@
 
 #include "i_start_drag_listener.h"
 
-using DragEndingCallback = std::function<void(const OHOS::Msdp::DeviceStatus::DragNotifyMsg&)>;
+using DragEndingCallback = std::function<void(const Keels::Msdp::DeviceStatus::DragNotifyMsg&)>;
 
-namespace OHOS::Ace {
-class StartDragListenerImpl : public OHOS::Msdp::DeviceStatus::IStartDragListener {
+namespace Keels::Ace {
+class StartDragListenerImpl : public Keels::Msdp::DeviceStatus::IStartDragListener {
 public:
     StartDragListenerImpl() = default;
     explicit StartDragListenerImpl(DragEndingCallback callback) : callback_(callback) {}
 
-    void OnDragEndMessage(const OHOS::Msdp::DeviceStatus::DragNotifyMsg& msg) override
+    void OnDragEndMessage(const Keels::Msdp::DeviceStatus::DragNotifyMsg& msg) override
     {
         if (callback_ != nullptr) {
             callback_(msg);
@@ -39,5 +39,5 @@ public:
 private:
     DragEndingCallback callback_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_INTERACTION_START_DRAG_LISTENER_IMPL_H

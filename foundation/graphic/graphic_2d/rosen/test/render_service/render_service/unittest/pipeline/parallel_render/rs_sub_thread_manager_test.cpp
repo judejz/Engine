@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RsSubThreadManagerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -389,4 +389,4 @@ HWTEST_F(RsSubThreadManagerTest, ScheduleReleaseCacheSurfaceOnlyTest, TestSize.L
     rsSubThreadManager->ScheduleReleaseCacheSurfaceOnly(drawable);
     EXPECT_FALSE(drawable);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

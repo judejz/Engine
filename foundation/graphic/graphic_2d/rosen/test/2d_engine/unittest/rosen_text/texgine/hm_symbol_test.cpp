@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class OHHmSymbolTest : public testing::Test {};
 
@@ -102,4 +102,4 @@ HWTEST_F(OHHmSymbolTest, OHHmSymbolTest004, TestSize.Level1)
     symbol.HMSymbolTxt::~HMSymbolTxt();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

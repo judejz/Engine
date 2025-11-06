@@ -109,7 +109,7 @@
 #include "core/components_ng/base/view_stack_model.h"
 #include "core/components_ng/property/progress_mask_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const std::string RESOURCE_TOKEN_PATTERN = "(app|sys|\\[.+?\\])\\.(\\S+?)\\.(\\S+)";
 const std::string RESOURCE_NAME_PATTERN = "\\[(.+?)\\]";
@@ -141,9 +141,9 @@ ViewAbstractModel* ViewAbstractModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr uint32_t DEFAULT_DURATION = 1000; // ms
@@ -2351,7 +2351,7 @@ void JSViewAbstract::JsPosition(const JSCallbackInfo& info)
 {
     CalcDimension x;
     CalcDimension y;
-    OHOS::Ace::EdgesParam edges;
+    Keels::Ace::EdgesParam edges;
 
     auto jsArg = info[0];
     if (jsArg->IsObject()) {
@@ -2394,7 +2394,7 @@ void JSViewAbstract::JsOffset(const JSCallbackInfo& info)
 {
     CalcDimension x;
     CalcDimension y;
-    OHOS::Ace::EdgesParam edges;
+    Keels::Ace::EdgesParam edges;
     auto jsArg = info[0];
     if (jsArg->IsObject()) {
         JSRef<JSObject> jsObj = JSRef<JSObject>::Cast(jsArg);
@@ -6297,7 +6297,7 @@ void JSViewAbstract::JsOnDragEnter(const JSCallbackInfo& info)
     RefPtr<JsDragFunction> jsOnDragEnterFunc = AceType::MakeRefPtr<JsDragFunction>(JSRef<JSFunc>::Cast(jsVal));
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onDragEnter = [execCtx = info.GetExecutionContext(), func = std::move(jsOnDragEnterFunc), node = frameNode](
-                           const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
+                           const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         ACE_SCORING_EVENT("onDragEnter");
         PipelineContext::SetCallBackNode(node);
@@ -6317,7 +6317,7 @@ void JSViewAbstract::JsOnDragEnd(const JSCallbackInfo& info)
     RefPtr<JsDragFunction> jsOnDragEndFunc = AceType::MakeRefPtr<JsDragFunction>(JSRef<JSFunc>::Cast(jsVal));
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onDragEnd = [execCtx = info.GetExecutionContext(), func = std::move(jsOnDragEndFunc), node = frameNode](
-                         const RefPtr<OHOS::Ace::DragEvent>& info) {
+                         const RefPtr<Keels::Ace::DragEvent>& info) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         ACE_SCORING_EVENT("onDragEnd");
         auto extraParams = JsonUtil::Create(true);
@@ -6338,7 +6338,7 @@ void JSViewAbstract::JsOnDragMove(const JSCallbackInfo& info)
     RefPtr<JsDragFunction> jsOnDragMoveFunc = AceType::MakeRefPtr<JsDragFunction>(JSRef<JSFunc>::Cast(jsVal));
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onDragMove = [execCtx = info.GetExecutionContext(), func = std::move(jsOnDragMoveFunc), node = frameNode](
-                          const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
+                          const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         ACE_SCORING_EVENT("onDragMove");
         PipelineContext::SetCallBackNode(node);
@@ -6358,7 +6358,7 @@ void JSViewAbstract::JsOnDragLeave(const JSCallbackInfo& info)
     RefPtr<JsDragFunction> jsOnDragLeaveFunc = AceType::MakeRefPtr<JsDragFunction>(JSRef<JSFunc>::Cast(jsVal));
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onDragLeave = [execCtx = info.GetExecutionContext(), func = std::move(jsOnDragLeaveFunc), node = frameNode](
-                           const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
+                           const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         ACE_SCORING_EVENT("onDragLeave");
         PipelineContext::SetCallBackNode(node);
@@ -6378,7 +6378,7 @@ void JSViewAbstract::JsOnDrop(const JSCallbackInfo& info)
     RefPtr<JsDragFunction> jsOnDropFunc = AceType::MakeRefPtr<JsDragFunction>(JSRef<JSFunc>::Cast(jsVal));
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onDrop = [execCtx = info.GetExecutionContext(), func = std::move(jsOnDropFunc), node = frameNode](
-                      const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
+                      const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         ACE_SCORING_EVENT("onDrop");
         PipelineContext::SetCallBackNode(node);
@@ -10002,8 +10002,8 @@ std::function<void(NG::DrawingContext& context)> JSViewAbstract::GetDrawCallback
         napi_env env = reinterpret_cast<napi_env>(nativeEngine);
         ScopeRAII scope(env);
 
-        auto jsCanvas = OHOS::Rosen::Drawing::JsCanvas::CreateJsCanvas(env, &context.canvas);
-        OHOS::Rosen::Drawing::JsCanvas* unwrapCanvas = nullptr;
+        auto jsCanvas = Keels::Rosen::Drawing::JsCanvas::CreateJsCanvas(env, &context.canvas);
+        Keels::Rosen::Drawing::JsCanvas* unwrapCanvas = nullptr;
         napi_unwrap(env, jsCanvas, reinterpret_cast<void**>(&unwrapCanvas));
         if (unwrapCanvas) {
             unwrapCanvas->SaveCanvas();
@@ -10706,4 +10706,4 @@ void JSViewAbstract::SetSymbolOptionApply(const JSCallbackInfo& info,
         }
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

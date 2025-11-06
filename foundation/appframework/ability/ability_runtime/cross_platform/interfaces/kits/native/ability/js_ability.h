@@ -26,7 +26,7 @@
 
 class NativeReference;
 class NativeValue;
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 class JsRuntime;
 namespace Platform {
@@ -42,7 +42,7 @@ public:
 
     void Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo) override;
     void OnCreate(const Want& want) override;
-    void OnDestory() override;
+    void OnDestroy() override;
     void OnNewWant(const Want& want) override;
     void OnForeground(const Want& want) override;
     void OnBackground() override;
@@ -60,10 +60,9 @@ private:
     std::shared_ptr<NativeReference> jsAbilityObj_;
     std::shared_ptr<NativeReference> shellContextRef_;
     std::shared_ptr<NativeReference> jsWindowStageObj_;
-    bool isDispatchOnWindowStageCreated_ = false;
     std::string moduleName_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_ABILITY_JS_ABILITY_H

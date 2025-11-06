@@ -18,7 +18,7 @@
 
 #include "bridge/declarative_frontend/jsview/js_scrollable_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSWaterFlow : public JSScrollableBase {
 public:
     static void Create(const JSCallbackInfo& args);
@@ -51,5 +51,5 @@ protected:
     static void SetScrollBarColor(const JSCallbackInfo& info);
     static void SetScrollBarWidth(const JSCallbackInfo& scrollWidth);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_WATER_FLOW_H

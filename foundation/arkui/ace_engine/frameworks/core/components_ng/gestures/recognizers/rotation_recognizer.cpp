@@ -24,7 +24,7 @@
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 
@@ -428,4 +428,4 @@ bool RotationRecognizer::ReconcileFrom(const RefPtr<NGGestureRecognizer>& recogn
     return true;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

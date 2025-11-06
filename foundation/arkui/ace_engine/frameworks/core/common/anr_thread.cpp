@@ -18,7 +18,7 @@
 #include "core/common/task_runner_adapter.h"
 #include "core/common/task_runner_adapter_factory.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace {
 RefPtr<TaskRunnerAdapter> g_anrThread;
@@ -49,4 +49,4 @@ bool AnrThread::PostTaskToTaskRunner(Task&& task, uint32_t delayTime, const std:
     }
     return true;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

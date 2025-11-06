@@ -25,7 +25,7 @@
 #include "frameworks/core/components/plugin/resource/plugin_callback_client.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr char PLUGIN_EVENT_ON_PLUGIN_COMPLETE[] = "onPluginComplete";
 constexpr char PLUGIN_EVENT_ON_UPDATE_PLUGIN[] = "onUpdatePlugin";
@@ -203,4 +203,4 @@ void PluginManagerDelegate::OnPluginError(const std::string& param)
         onPluginErrorCallback_(result["code"], result["msg"]);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

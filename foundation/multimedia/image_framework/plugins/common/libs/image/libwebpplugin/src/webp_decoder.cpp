@@ -21,7 +21,7 @@
 #include "media_errors.h"
 #include "multimedia_templates.h"
 #include "securec.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #endif
 
@@ -31,7 +31,7 @@
 #undef LOG_TAG
 #define LOG_TAG "WebpDecoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 using namespace Media;
@@ -124,7 +124,7 @@ uint32_t WebpDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions&
 uint32_t WebpDecoder::Decode(uint32_t index, DecodeContext& context)
 {
     ImageTrace imageTrace("WebpDecoder::Decode, index:%u", index);
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     context.allocatorType = Media::AllocatorType::HEAP_ALLOC;
 #endif
     if (index >= WEBP_IMAGE_NUM) {
@@ -389,7 +389,7 @@ void WebpDecoder::Reset()
 
 static bool SharedMemoryCreate(DecodeContext& context, const uint32_t& byteCount)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem alloc");
     return false;
 #else
@@ -464,7 +464,7 @@ static bool HeapMemoryCreate(DecodeContext& context, const uint32_t& byteCount)
 
 static bool DmaMemoryCreate(DecodeContext& context, const uint32_t& byteCount, const Size& webpSize)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem alloc");
     return false;
 #else
@@ -486,7 +486,7 @@ static bool DmaMemoryCreate(DecodeContext& context, const uint32_t& byteCount, c
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return false;
     }
@@ -523,4 +523,4 @@ bool WebpDecoder::AllocOutputBuffer(DecodeContext& context, bool isIncremental)
     return true;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

@@ -33,7 +33,7 @@
 #include "log_buffer.h"
 #include "log_collector.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using CmdList = std::vector<IoctlCmd>;
 
@@ -116,5 +116,5 @@ void ServiceController::RequestHandler(const MsgHeader& hdr, std::function<void(
 
 int RestorePersistJobs(HilogBuffer& hilogBuffer, HilogBuffer& kmsgBuffer);
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif

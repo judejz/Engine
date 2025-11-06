@@ -30,7 +30,7 @@
 #include "core/components/common/properties/text_style_parser.h"
 #include "interfaces/native/node/node_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const uint32_t MAX_LINES = 3;
 constexpr uint32_t DEFAULT_CARET_COLOR = 0xFF007DFF;
@@ -1157,7 +1157,7 @@ void SetTextInputPlaceholderFontEnum(ArkUINodeHandle node, const struct ArkUIRes
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     Font font;
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(size->unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(size->unit);
     if (size->unit >= 0) {
         if (unitEnum == DimensionUnit::CALC) {
             font.fontSize = CalcDimension(size->string, DimensionUnit::CALC);
@@ -1296,7 +1296,7 @@ ArkUINodeHandle GetTextInputController(ArkUINodeHandle node)
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto controller = TextFieldModelNG::GetOrCreateController(frameNode);
     CHECK_NULL_RETURN(controller, nullptr);
-    auto nodecontroller = reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(controller));
+    auto nodecontroller = reinterpret_cast<ArkUINodeHandle>(Keels::Ace::AceType::RawPtr(controller));
     return nodecontroller;
 }
 
@@ -1563,7 +1563,7 @@ ArkUINodeHandle GetTextInputCustomKeyboard(ArkUINodeHandle node)
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto customKeyboard = TextFieldModelNG::GetCustomKeyboard(frameNode);
     CHECK_NULL_RETURN(customKeyboard, nullptr);
-    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(customKeyboard));
+    return reinterpret_cast<ArkUINodeHandle>(Keels::Ace::AceType::RawPtr(customKeyboard));
 }
 
 ArkUI_Int32 GetTextInputCustomKeyboardOption(ArkUINodeHandle node)
@@ -1990,7 +1990,7 @@ void SetOnTextInputContentSizeChange(ArkUINodeHandle node, void* extraParam)
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_TEXT_INPUT_CONTENT_SIZE_CHANGE;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<Keels_ArkUI_Node*>(extraParam));
         double density = usePx ? 1 : PipelineBase::GetCurrentDensity();
         // 0 width
         event.componentAsyncEvent.data[0].f32 = NearEqual(density, 0.0) ? 0.0f : width / density;
@@ -2149,4 +2149,4 @@ void SetTextInputOnDidDelete(ArkUINodeHandle node, void* extraParam)
     TextFieldModelNG::SetOnDidDeleteEvent(frameNode, std::move(onDidDelete));
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

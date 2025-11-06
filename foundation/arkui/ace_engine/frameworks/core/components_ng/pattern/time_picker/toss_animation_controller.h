@@ -16,12 +16,11 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TIME_PICKER_TOSS_ANIMATION_CONTROLLER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TIME_PICKER_TOSS_ANIMATION_CONTROLLER_H
 
-#include "core/components/picker/picker_animation.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/base/memory/ace_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TimePickerColumnPattern;
 
 class TimePickerTossAnimationController : public virtual AceType {
@@ -81,6 +80,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(TimePickerTossAnimationController);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TIME_PICKER_TOSS_ANIMATION_CONTROLLER_H

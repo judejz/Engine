@@ -21,7 +21,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RosenRenderSurface::~RosenRenderSurface() {}
 
 void RosenRenderSurface::InitSurface() {}
@@ -90,4 +90,4 @@ uint64_t RosenRenderSurface::GetUniqueIdNum() const
 
 void RosenRenderSurface::RegisterBufferCallback() {}
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

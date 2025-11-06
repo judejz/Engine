@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const std::string TYPE_TEST = "type";
 const std::string OBSCURE_TEXT_TEST = "obscureText";
@@ -861,4 +861,4 @@ HWTEST_F(ImeTest, FormatTest009, TestSize.Level1)
     EXPECT_EQ(newValue.text, "test@example");
     EXPECT_EQ(newValue.selection.baseOffset, -1);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -17,7 +17,7 @@
 
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSAbilityComponentController::JSBind(BindingTarget globalObj)
 {
@@ -69,4 +69,4 @@ void JSAbilityComponentController::GetStackCount(const JSCallbackInfo& args)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

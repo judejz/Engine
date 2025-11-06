@@ -24,7 +24,7 @@
 #include "core/pipeline/base/component.h"
 #include "frameworks/bridge/common/dom/dom_input.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMButtonUtil final {
 public:
@@ -50,6 +50,6 @@ private:
         const RefPtr<ButtonTheme>& theme);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_INPUT_DOM_BUTTON_UTIL_H

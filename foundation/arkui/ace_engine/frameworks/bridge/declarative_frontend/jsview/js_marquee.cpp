@@ -30,7 +30,7 @@
 #include "core/components_ng/pattern/marquee/marquee_model.h"
 #include "core/components_ng/pattern/marquee/marquee_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<MarqueeModel> MarqueeModel::instance_ = nullptr;
 std::mutex MarqueeModel::mutex_;
@@ -52,9 +52,9 @@ MarqueeModel* MarqueeModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 const std::vector<MarqueeUpdateStrategy> MARQUEE_UPDATE_STRATEGYS = { MarqueeUpdateStrategy::DEFAULT,
     MarqueeUpdateStrategy::PRESERVE_POSITION };
@@ -263,4 +263,4 @@ void JSMarquee::OnFinish(const JSCallbackInfo& info)
     MarqueeModel::GetInstance()->SetOnFinish(std::move(onChange));
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

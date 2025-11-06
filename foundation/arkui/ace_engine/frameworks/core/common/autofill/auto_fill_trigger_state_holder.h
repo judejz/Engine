@@ -18,7 +18,7 @@
 
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class AutoFillTriggerStateHolder : public virtual AceType {
     DECLARE_ACE_TYPE(AutoFillTriggerStateHolder, AceType);
 
@@ -50,5 +50,5 @@ private:
     bool autoFillPasswordTriggered_ = false;
     bool autoFillNewPasswordTriggered_ = false;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_AUTO_FILL_TRIGGER_STATE_HOLDER_H

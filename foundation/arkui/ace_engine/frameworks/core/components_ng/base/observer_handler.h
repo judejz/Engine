@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/navigation/navigation_declaration.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class NavDestinationState {
     NONE = -1,
     ON_SHOWN = 0,
@@ -198,6 +198,6 @@ private:
 
     napi_value GetUIContextValue();
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_OBSERVER_HANDLER_H

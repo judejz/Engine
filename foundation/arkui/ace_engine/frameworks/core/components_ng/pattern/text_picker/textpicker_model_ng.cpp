@@ -32,9 +32,42 @@
 #include "core/components_ng/pattern/text_picker/textpicker_layout_property.h"
 #include "core/components_ng/pattern/text_picker/textpicker_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace {
+namespace {
+const DimensionOffset TEXT_PICKER_OFFSET_DEFAULT_TOP = DimensionOffset(0.0_vp, 40.0_vp);
+const std::vector<DialogAlignment> DIALOG_ALIGNMENT = { DialogAlignment::TOP, DialogAlignment::CENTER,
+    DialogAlignment::BOTTOM, DialogAlignment::DEFAULT, DialogAlignment::TOP_START, DialogAlignment::TOP_END,
+    DialogAlignment::CENTER_START, DialogAlignment::CENTER_END, DialogAlignment::BOTTOM_START,
+    DialogAlignment::BOTTOM_END };
+const std::regex DIMENSION_REGEX(R"(^[-+]?\d+(?:\.\d+)?(?:px|vp|fp|lpx)?$)", std::regex::icase);
+} // namespace
+
+std::unique_ptr<TextPickerModel> TextPickerModel::textPickerInstance_ = nullptr;
+std::mutex TextPickerModel::mutex_;
+
+TextPickerModel* TextPickerModel::GetInstance()
+{
+    if (!textPickerInstance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!textPickerInstance_) {
+#ifdef NG_BUILD
+            textPickerInstance_.reset(new NG::TextPickerModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                textPickerInstance_.reset(new NG::TextPickerModelNG());
+            } else {
+                textPickerInstance_.reset(new Framework::TextPickerModelImpl());
+            }
+#endif
+        }
+    }
+    return textPickerInstance_.get();
+}
+
+} // namespace Keels::Ace
+
+namespace Keels::Ace::NG {
 namespace {
 constexpr float PICKER_MAXFONTSCALE = 1.0f;
 const int32_t BUFFER_NODE_NUMBER = 2;
@@ -1191,4 +1224,14 @@ const Dimension TextPickerModelNG::ConvertFontScaleValue(const Dimension& fontSi
     return fontSizeValue;
 }
 
-} // namespace OHOS::Ace::NG
+void TextPickerModelNG::HasUserDefinedOpacity()
+{
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    CHECK_NULL_VOID(frameNode);
+    auto textPickerPattern = frameNode->GetPattern<TextPickerPattern>();
+    CHECK_NULL_VOID(textPickerPattern);
+    auto renderContext = frameNode->GetRenderContext();
+    CHECK_NULL_VOID(renderContext);
+    textPickerPattern->SetUserDefinedOpacity(renderContext->GetOpacityValue(1.0));
+}
+} // namespace Keels::Ace::NG

@@ -29,10 +29,10 @@
 #include "system_ability.h"
 #include "ui_service_mgr_stub.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
-using EventRunner = OHOS::AppExecFwk::EventRunner;
-using EventHandler = OHOS::AppExecFwk::EventHandler;
+using EventRunner = Keels::AppExecFwk::EventRunner;
+using EventHandler = Keels::AppExecFwk::EventHandler;
 enum class UIServiceRunningState { STATE_NOT_START, STATE_RUNNING };
 
 class UIMgrService : public SystemAbility, public UIServiceMgrStub, public std::enable_shared_from_this<UIMgrService> {
@@ -69,5 +69,5 @@ private:
     std::recursive_mutex uiMutex_;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_AAFWK_UI_SERVICE_MANAGER_SERVICE_H

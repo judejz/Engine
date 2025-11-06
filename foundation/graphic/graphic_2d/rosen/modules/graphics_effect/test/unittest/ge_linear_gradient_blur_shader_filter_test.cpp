@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace GraphicsEffectEngine {
 
 using namespace Rosen;
@@ -554,4 +554,4 @@ HWTEST_F(GELinearGradientBlurShaderFilterTest, DrawMaskLinearGradientBlur001, Te
 }
 
 } // namespace GraphicsEffectEngine
-} // namespace OHOS
+} // namespace Keels

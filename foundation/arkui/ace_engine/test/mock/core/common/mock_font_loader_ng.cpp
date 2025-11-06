@@ -15,7 +15,7 @@
 
 #include "core/common/font_loader.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const std::string& FontLoader::GetFamilyName() const
 {
     static const std::string emptyString = "";
@@ -25,4 +25,4 @@ const std::string& FontLoader::GetFamilyName() const
 void FontLoader::SetOnLoadedNG(const WeakPtr<NG::UINode>& node, const std::function<void()>& callback) {}
 
 void FontLoader::RemoveCallbackNG(const WeakPtr<NG::UINode>& node) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

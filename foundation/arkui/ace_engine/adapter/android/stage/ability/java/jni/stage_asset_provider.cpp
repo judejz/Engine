@@ -19,6 +19,7 @@
 #include <dirent.h>
 #include <fstream>
 #include <iostream>
+#include <memory>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -27,46 +28,38 @@
 #include "base/log/log.h"
 #include "base/utils/string_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 namespace {
-const std::string MODULE_JSON_NAME = "module.json";
-const std::string ABC_EXTENSION_NAME = ".abc";
-const std::string ABILITY_STAGE_ABC_NAME = "AbilityStage.abc";
-const std::string MODULE_STAGE_ABC_NAME = "modules.abc";
-const std::string TEMP_DIR = "/temp";
-const std::string FILES_DIR = "/files";
-const std::string KEELS_ASSETS_DIR = "/keels";
-const std::string PREFERENCE_DIR = "/preference";
-const std::string DATABASE_DIR = "/database";
-const std::string ASSETS_DIR = "/assets";
-const std::string RESOURCES_INDEX_NAME = "resources.index";
-const std::string SYSTEM_RES_INDEX_NAME = "systemres";
-const std::string SEPARATOR = "/";
-const std::string RESOURCES_DIR_NAME = "resources";
-const std::string ARCH_ARM64 = "/arm64-v8a";
-const std::string ARCH_ARM = "/armeabi-v7a";
-const std::string ARCH_X86 = "/x86_64";
-const std::string SO_SUFFIX = ".so";
-const std::string EXTERN_LIBS_DIR = "/libs";
+constexpr const char* MODULE_JSON_NAME = "module.json";
+constexpr const char* ABC_EXTENSION_NAME = ".abc";
+constexpr const char* ABILITY_STAGE_ABC_NAME = "AbilityStage.abc";
+constexpr const char* MODULE_STAGE_ABC_NAME = "modules.abc";
+constexpr const char* TEMP_DIR = "/temp";
+constexpr const char* FILES_DIR = "/files";
+constexpr const char* KEELS_ASSETS_DIR = "/keels";
+constexpr const char* PREFERENCE_DIR = "/preference";
+constexpr const char* DATABASE_DIR = "/database";
+constexpr const char* ASSETS_DIR = "/assets";
+constexpr const char* RESOURCES_INDEX_NAME = "resources.index";
+constexpr const char* SYSTEM_RES_INDEX_NAME = "systemres";
+constexpr const char* SEPARATOR = "/";
+constexpr const char* RESOURCES_DIR_NAME = "resources";
+constexpr const char* ARCH_ARM64 = "/arm64-v8a";
+constexpr const char* ARCH_ARM = "/armeabi-v7a";
+constexpr const char* ARCH_X86 = "/x86_64";
+constexpr const char* SO_SUFFIX = ".so";
+constexpr const char* EXTERN_LIBS_DIR = "/libs";
 } // namespace
-std::shared_ptr<StageAssetProvider> StageAssetProvider::instance_ = nullptr;
-std::mutex StageAssetProvider::mutex_;
 StageAssetProvider::StageAssetProvider() : assetManager_(nullptr, nullptr), architecture_(ARCH_ARM64) {}
 
 StageAssetProvider::~StageAssetProvider() {}
 
 std::shared_ptr<StageAssetProvider> StageAssetProvider::GetInstance()
 {
-    if (instance_ == nullptr) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (instance_ == nullptr) {
-            instance_ = std::make_shared<StageAssetProvider>();
-        }
-    }
-
-    return instance_;
+    static std::shared_ptr<StageAssetProvider> instance = std::make_shared<StageAssetProvider>();
+    return instance;
 }
 
 void StageAssetProvider::SetAppPath(const std::string& appPath)
@@ -97,7 +90,7 @@ jobject StageAssetProvider::GetAssetManager()
 
 std::list<std::vector<uint8_t>> StageAssetProvider::GetModuleJsonBufferList()
 {
-    LOGI("Get module json buffer list");
+    LOGD("StageAssetProvider::GetModuleJsonBufferList");
     std::vector<std::string> modulePath;
     {
         std::lock_guard<std::mutex> lock(allFilePathMutex_);
@@ -115,7 +108,7 @@ std::list<std::vector<uint8_t>> StageAssetProvider::GetModuleJsonBufferList()
         std::string filePath = path.substr(0, lastPos);
 
         auto assetProvider = CreateAndFindAssetProvider(filePath);
-        LOGI("filename : %{public}s", fileName.c_str());
+        LOGD("StageAssetProvider::GetModuleJsonBufferList, filename : %{public}s", fileName.c_str());
         auto mapping = assetProvider->GetAsMapping(fileName);
         if (mapping == nullptr) {
             LOGE("mapping is nullptr");
@@ -662,7 +655,7 @@ void StageAssetProvider::CopyNativeLibToAppDataModuleDir(const std::string& bund
         buffer.assign(&moduleMap[0], &moduleMap[mapping->GetSize()]);
 
         auto beginPos = filePath.find(KEELS_ASSETS_DIR);
-        auto endPath = filePath.substr(beginPos + KEELS_ASSETS_DIR.length() + 1, filePath.size() - 1);
+        auto endPath = filePath.substr(beginPos + std::strlen(KEELS_ASSETS_DIR) + 1, filePath.size() - 1);
         auto endPos = endPath.find_first_of(SEPARATOR);
         auto moduleName = endPath.substr(0, endPos);
 
@@ -755,4 +748,4 @@ std::vector<uint8_t> StageAssetProvider::GetAotBuffer(const std::string& fileNam
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

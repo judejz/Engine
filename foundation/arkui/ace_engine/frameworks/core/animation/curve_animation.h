@@ -21,7 +21,7 @@
 #include "core/animation/curves.h"
 #include "core/animation/evaluator.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 template<typename T>
 class ACE_FORCE_EXPORT CurveAnimation : public Animation<T> {
@@ -129,6 +129,6 @@ private:
     RefPtr<Evaluator<T>> evaluator_ = AceType::MakeRefPtr<LinearEvaluator<T>>();
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_CURVE_ANIMATION_H

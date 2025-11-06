@@ -22,7 +22,7 @@
 #include "get_object.h"
 #include "draw/surface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t ACCESS_SIZE = 3;
@@ -162,14 +162,14 @@ bool SurfaceFuzzTest003(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::SurfaceFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::SurfaceFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::SurfaceFuzzTest003(data, size);
+    Keels::Rosen::Drawing::SurfaceFuzzTest001(data, size);
+    Keels::Rosen::Drawing::SurfaceFuzzTest002(data, size);
+    Keels::Rosen::Drawing::SurfaceFuzzTest003(data, size);
     return 0;
 }

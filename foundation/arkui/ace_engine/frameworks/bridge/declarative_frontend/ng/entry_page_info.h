@@ -25,7 +25,7 @@
 #include "bridge/common/utils/source_map.h"
 #include "core/components_ng/pattern/stage/page_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT EntryPageInfo : public PageInfo {
     DECLARE_ACE_TYPE(EntryPageInfo, PageInfo)
@@ -75,6 +75,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(EntryPageInfo);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_NG_ENTRY_PAGE_INFO_H

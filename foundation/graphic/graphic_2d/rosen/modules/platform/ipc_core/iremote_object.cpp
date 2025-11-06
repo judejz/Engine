@@ -16,7 +16,7 @@
 #include "iremote_object.h"
 #include "iremote_broker.h"
 
-namespace OHOS {
+namespace Keels {
 bool IRemoteObject::CheckObjectLegality() const
 {
     return false;
@@ -53,4 +53,4 @@ bool IRemoteObject::IsProxyObject() const
 }
 
 IRemoteObject::IRemoteObject(const std::u16string& descriptor) : descriptor_(descriptor) {}
-} // namespace OHOS
+} // namespace Keels

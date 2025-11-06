@@ -18,7 +18,7 @@
 #include "blender.h"
 #include "common/rs_vector3.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class BrightnessBlender : public Blender {
 public:
@@ -119,5 +119,5 @@ private:
     float fraction_ = 1.0f;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // UIEFFECT_EFFECT_BRIGHTNESS_BLENDER_H

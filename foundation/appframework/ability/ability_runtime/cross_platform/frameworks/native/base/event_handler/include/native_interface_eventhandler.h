@@ -41,7 +41,7 @@
 extern "C" {
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 struct EventRunnerNativeImplement;
 using EventRunnerNativeImplement = struct EventRunnerNativeImplement;
@@ -156,7 +156,7 @@ int EventRunnerAddFileDescriptorListener(const EventRunnerNativeImplement* nativ
  */
 void EventRunnerRemoveFileDescriptorListener(const EventRunnerNativeImplement* nativeObj, int fileDescriptor);
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #ifdef __cplusplus
 };

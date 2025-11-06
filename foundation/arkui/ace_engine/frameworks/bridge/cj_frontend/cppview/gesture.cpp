@@ -17,17 +17,7 @@
 
 #include <cinttypes>
 
-#include "bridge/declarative_frontend/view_stack_processor.h"
-#include "core/gestures/gesture_group.h"
-#include "core/gestures/long_press_gesture.h"
-#include "core/gestures/pan_gesture.h"
-#include "core/gestures/parallel_recognizer.h"
-#include "core/gestures/pinch_gesture.h"
-#include "core/gestures/rotation_gesture.h"
-#include "core/gestures/slide_gesture.h"
-#include "core/gestures/tap_gesture.h"
-
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 NativePanGestureOption::NativePanGestureOption(int32_t fingers, const PanDirection& panDirection, double distance)
     : FFIData()
@@ -72,4 +62,4 @@ void NativePanGestureOption::SetFingers(int32_t fingers)
     panGestureOption_->SetFingers(fingers);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

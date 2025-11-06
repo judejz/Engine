@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/indexer/indexer_theme.h"
 #include "core/components_v2/indexer/indexer_component.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
 const std::vector<V2::AlignStyle> ALIGN_STYLE = { V2::AlignStyle::LEFT, V2::AlignStyle::RIGHT, V2::AlignStyle::START,
@@ -78,6 +78,6 @@ private:
     static std::unique_ptr<IndexerModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_INDEXER_INDEXER_MODEL_H

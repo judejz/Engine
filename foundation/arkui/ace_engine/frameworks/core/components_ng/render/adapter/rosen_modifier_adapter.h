@@ -32,7 +32,7 @@
 #include "core/components_ng/base/modifier.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using RSModifier = Rosen::RSModifier;
 using RSNode = Rosen::RSNode;
@@ -132,6 +132,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(RSNodeModifierImpl);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_MODIFIER_ADAPTER_H

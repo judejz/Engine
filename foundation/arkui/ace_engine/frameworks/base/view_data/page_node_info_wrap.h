@@ -20,12 +20,12 @@
 #include "base/memory/ace_type.h"
 #include "base/view_data/ace_auto_fill_type.h"
 
-namespace OHOS::AbilityBase {
+namespace Keels::AbilityBase {
 struct Rect;
 struct PageNodeInfo;
-} // namespace OHOS::AbilityBase
+} // namespace Keels::AbilityBase
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PageNodeInfoWrap : public AceType {
     DECLARE_ACE_TYPE(PageNodeInfoWrap, AceType);
 
@@ -80,5 +80,5 @@ public:
     virtual void SetPageNodeRect(const NG::RectF& rect) {}
     virtual const NG::RectF& GetPageNodeRect() const = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_PAGE_NODE_INFO_WRAP_H

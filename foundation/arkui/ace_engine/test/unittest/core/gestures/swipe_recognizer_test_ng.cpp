@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SwipeRecognizerTestNg : public GesturesCommonTestNg {
 public:
     static void SetUpTestSuite();
@@ -1182,4 +1182,4 @@ HWTEST_F(SwipeRecognizerTestNg, SwipeRecognizerPtrHandleTouchUpEventTest001, Tes
     swipeRecognizerPtr->HandleTouchUpEvent(axisEvent);
     EXPECT_EQ(swipeRecognizerPtr->disposal_, GestureDisposal::REJECT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

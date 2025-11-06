@@ -20,7 +20,7 @@
 #include "bridge/declarative_frontend/engine/bindings_defines.h"
 #include "core/components_ng/syntax/node_content.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSContentSlot {
 public:
@@ -42,5 +42,5 @@ public:
     static void Destructor(NG::NodeContent* nodeContent);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JSVIEW_JS_CONTENT_SLOT_H

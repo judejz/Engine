@@ -20,7 +20,7 @@
 
 #include "rs_profiler_utils.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 // SystemParameter
 class RSB_EXPORT SystemParameter {
@@ -168,6 +168,6 @@ public:
     }
 };
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // RS_PROFILER_SETTINGS_H

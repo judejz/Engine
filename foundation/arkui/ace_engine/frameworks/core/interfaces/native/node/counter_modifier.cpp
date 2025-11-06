@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/counter/counter_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SetEnableInc(ArkUINodeHandle node, ArkUI_Bool enableInc)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -50,7 +50,7 @@ void SetCounterHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 uni
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension height = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension height = Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit));
     CounterModelNG::SetHeight(frameNode, height);
 }
 void ResetCounterHeight(ArkUINodeHandle node) {}
@@ -58,7 +58,7 @@ void SetCounterWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension width = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension width = Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit));
     CounterModelNG::SetWidth(frameNode, width);
 }
 
@@ -91,4 +91,4 @@ const CJUICounterModifier* GetCJUICounterModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

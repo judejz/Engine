@@ -18,7 +18,7 @@
 
 #include "algo_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class BrightnessFilter : public AlgoFilter {
 public:
@@ -36,5 +36,5 @@ private:
     GLint brightnessID_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // BRIGHTNESS_FILTER_H

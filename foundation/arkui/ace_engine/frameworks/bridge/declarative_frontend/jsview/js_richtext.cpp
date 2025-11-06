@@ -23,7 +23,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/web/richtext_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<RichTextModel> RichTextModel::instance_ = nullptr;
 std::mutex RichTextModel::mutex_;
 RichTextModel* RichTextModel::GetInstance()
@@ -44,9 +44,9 @@ RichTextModel* RichTextModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSRichText::Create(const JSCallbackInfo& info)
 {
     if (info.Length() < 1) {
@@ -107,4 +107,4 @@ void JSRichText::OnComplete(const JSCallbackInfo& info)
         RichTextModel::GetInstance()->SetOnPageFinish(onCompleteEvent);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

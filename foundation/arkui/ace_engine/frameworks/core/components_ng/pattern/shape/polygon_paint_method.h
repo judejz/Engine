@@ -25,7 +25,7 @@
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/render/polygon_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT PolygonPaintMethod : public ShapePaintMethod {
     DECLARE_ACE_TYPE(PolygonPaintMethod, ShapePaintMethod)
@@ -75,6 +75,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(PolygonPaintMethod);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_POLYGON_PAINT_METHOD_H

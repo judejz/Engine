@@ -20,7 +20,7 @@
 #include <mutex>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class StageAssetManager {
@@ -51,12 +51,8 @@ public:
     bool GetAppDataModuleAssetList(const std::string& path, std::vector<std::string>& fileFullPaths, bool onlyChild);
     std::vector<uint8_t> GetBufferByAppDataPath(const std::string& fileFullPath);
     std::vector<uint8_t> GetAotBuffer(const std::string& fileName);
-
-private:
-    static std::shared_ptr<StageAssetManager> instance_;
-    static std::mutex mutex_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_STAGE_ASSET_MANAGER_H

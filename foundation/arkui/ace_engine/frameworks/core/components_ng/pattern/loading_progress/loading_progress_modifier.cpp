@@ -29,7 +29,7 @@
 #include "core/components_ng/render/animation_utils.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float TOTAL_ANGLE = 360.0f;
 constexpr float ROTATEX = -116.0f;
@@ -539,4 +539,4 @@ float LoadingProgressModifier::CorrectNormalize(float originData)
     };
     return ratio;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

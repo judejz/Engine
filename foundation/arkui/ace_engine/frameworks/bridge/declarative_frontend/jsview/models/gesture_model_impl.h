@@ -19,8 +19,8 @@
 #include "core/components_ng/pattern/gesture/gesture_model.h"
 #include "core/components_ng/gestures/gesture_info.h"
 
-namespace OHOS::Ace::Framework {
-class GestureModelImpl : public OHOS::Ace::GestureModel {
+namespace Keels::Ace::Framework {
+class GestureModelImpl : public Keels::Ace::GestureModel {
 public:
     void Create(int32_t priorityNum, int32_t gestureMaskNum) override;
     void Finish() override;
@@ -30,45 +30,45 @@ public:
     void SetTag(const std::string& tag) override {}
 };
 
-class TapGestureModelImpl : public OHOS::Ace::TapGestureModel {
+class TapGestureModelImpl : public Keels::Ace::TapGestureModel {
 public:
     void Create(int32_t countNum, int32_t fingersNum, double distanceThreshold) override;
 };
 
-class LongPressGestureModelImpl : public OHOS::Ace::LongPressGestureModel {
+class LongPressGestureModelImpl : public Keels::Ace::LongPressGestureModel {
 public:
     void Create(int32_t fingersNum, bool repeatResult, int32_t durationNum) override;
 };
 
-class PanGestureModelImpl : public OHOS::Ace::PanGestureModel {
+class PanGestureModelImpl : public Keels::Ace::PanGestureModel {
 public:
     void Create(int32_t fingersNum, const PanDirection& panDirection, double distanceNum) override;
     void SetPanGestureOption(const RefPtr<PanGestureOption>& panGestureOption) override;
 };
 
-class SwipeGestureModelImpl : public OHOS::Ace::SwipeGestureModel {
+class SwipeGestureModelImpl : public Keels::Ace::SwipeGestureModel {
 public:
     void Create(int32_t fingersNum, const SwipeDirection& slideDirection, double speedNum) override;
 };
 
-class PinchGestureModelImpl : public OHOS::Ace::PinchGestureModel {
+class PinchGestureModelImpl : public Keels::Ace::PinchGestureModel {
 public:
     void Create(int32_t fingersNum, double distanceNum) override;
 };
 
-class RotationGestureModelImpl : public OHOS::Ace::RotationGestureModel {
+class RotationGestureModelImpl : public Keels::Ace::RotationGestureModel {
 public:
     void Create(int32_t fingersNum, double angleNum) override;
 };
 
-class GestureGroupModelImpl : public OHOS::Ace::GestureGroupModel {
+class GestureGroupModelImpl : public Keels::Ace::GestureGroupModel {
 public:
     void Create(int32_t gestureMode) override;
 };
 
-class ACE_EXPORT TimeoutGestureModelImpl : public OHOS::Ace::TimeoutGestureModel {
+class ACE_EXPORT TimeoutGestureModelImpl : public Keels::Ace::TimeoutGestureModel {
 public:
     RefPtr<GestureProcessor> GetGestureProcessor() override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_GESTURE_MODEL_IMPL_H

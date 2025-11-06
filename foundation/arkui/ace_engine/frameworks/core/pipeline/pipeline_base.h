@@ -27,6 +27,7 @@
 #include <utility>
 
 #include "base/geometry/dimension.h"
+#include "base/geometry/rrect.h"
 #include "base/resource/asset_manager.h"
 #include "base/resource/data_provider_manager.h"
 #include "base/resource/shared_image_manager.h"
@@ -58,12 +59,27 @@
 #include "core/components_ng/manager/display_sync/ui_display_sync_manager.h"
 #include "interfaces/inner_api/ace/serialized_gesture.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSTransaction;
 class AvoidArea;
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
+
+struct WindowBlurInfo {
+    float progress_;
+    WindowBlurStyle style_;
+    RRect innerRect_;
+    std::vector<RRect> coords_;
+};
+
+struct VisibleCallbackInfo {
+    VisibleRatioCallback callback;
+    double visibleRatio = 1.0;
+    bool isCurrentVisible = false;
+    uint32_t period = 0;
+};
+
 namespace NG {
 class FrameNode;
 } // namespace NG
@@ -846,10 +862,6 @@ public:
 
     void GetUIFontConfig(FontConfigJsonInfo& fontConfigJsonInfo);
 
-    void TryLoadImageInfo(const std::string& src, std::function<void(bool, int32_t, int32_t)>&& loadCallback);
-
-    RefPtr<OffscreenCanvas> CreateOffscreenCanvas(int32_t width, int32_t height);
-
     void PostAsyncEvent(
         TaskExecutor::Task&& task, const std::string& name, TaskExecutor::TaskType type = TaskExecutor::TaskType::UI);
 
@@ -1528,6 +1540,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(PipelineBase);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_PIPELINE_BASE_H

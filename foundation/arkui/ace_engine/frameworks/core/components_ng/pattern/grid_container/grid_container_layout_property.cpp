@@ -18,7 +18,7 @@
 #include "base/log/log.h"
 #include "core/components_ng/base/inspector_filter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void GridContainerLayoutProperty::RegistGridChild(const RefPtr<FrameNode>& child)
 {
@@ -68,4 +68,4 @@ void GridContainerLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, 
     json->PutExtAttr("constructor", constructor, filter);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

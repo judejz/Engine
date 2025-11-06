@@ -23,7 +23,33 @@
 #include "core/components_ng/pattern/shape/polygon_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace {
+
+std::unique_ptr<PolygonModel> PolygonModel::instance_ = nullptr;
+std::mutex PolygonModel::mutex_;
+
+PolygonModel* PolygonModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::PolygonModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::PolygonModelNG());
+            } else {
+                instance_.reset(new Framework::PolygonModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
+
+namespace Keels::Ace::NG {
 
 void PolygonModelNG::Create(bool isPolygon)
 {
@@ -45,5 +71,5 @@ void PolygonModelNG::SetPoints(FrameNode* frameNode, const ShapePoints& points)
     ACE_UPDATE_NODE_PAINT_PROPERTY(PolygonPaintProperty, Points, points, frameNode);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_POLYGON_MODEL_NG_CPP

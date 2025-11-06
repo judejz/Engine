@@ -26,14 +26,14 @@
 #undef LOG_TAG
 #define LOG_TAG "PluginFw"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 using std::map;
 using std::string;
 using std::vector;
-using OHOS::Utils::RWLock;
-using OHOS::Utils::UniqueReadGuard;
-using OHOS::Utils::UniqueWriteGuard;
+using Keels::Utils::RWLock;
+using Keels::Utils::UniqueReadGuard;
+using Keels::Utils::UniqueWriteGuard;
 
 uint32_t PluginFw::Register(const vector<string>& canonicalPaths)
 {
@@ -78,4 +78,4 @@ PluginFw::PluginFw()
 
 PluginFw::~PluginFw() {}
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

@@ -19,15 +19,15 @@
 #include <cstdint>
 #include "image_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 
 struct PlImageInfo {
-    OHOS::Media::Size size;
-    OHOS::Media::PixelFormat pixelFormat = OHOS::Media::PixelFormat::UNKNOWN;
-    OHOS::Media::ColorSpace colorSpace = OHOS::Media::ColorSpace::UNKNOWN;
-    OHOS::Media::AlphaType alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
-    OHOS::Media::YUVDataInfo yuvDataInfo;
+    Keels::Media::Size size;
+    Keels::Media::PixelFormat pixelFormat = Keels::Media::PixelFormat::UNKNOWN;
+    Keels::Media::ColorSpace colorSpace = Keels::Media::ColorSpace::UNKNOWN;
+    Keels::Media::AlphaType alphaType = Keels::Media::AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
+    Keels::Media::YUVDataInfo yuvDataInfo;
 };
 
 struct PlImageBuffer {
@@ -37,6 +37,6 @@ struct PlImageBuffer {
     void* context = nullptr;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // IMAGE_PLUGIN_TYPE_H

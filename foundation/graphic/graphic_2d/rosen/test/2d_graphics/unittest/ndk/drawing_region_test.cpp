@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class NativeDrawingRegionTest : public testing::Test {
@@ -47,9 +47,9 @@ void NativeDrawingRegionTest::TearDown() {}
  */
 HWTEST_F(NativeDrawingRegionTest, NativeDrawingRegionTest_region001, TestSize.Level1)
 {
-    OH_Drawing_Region* region = OH_Drawing_RegionCreate();
+    Keels_Drawing_Region* region = Keels_Drawing_RegionCreate();
     EXPECT_NE(region, nullptr);
-    OH_Drawing_RegionDestroy(region);
+    Keels_Drawing_RegionDestroy(region);
 }
 
 /*
@@ -60,15 +60,15 @@ HWTEST_F(NativeDrawingRegionTest, NativeDrawingRegionTest_region001, TestSize.Le
  */
 HWTEST_F(NativeDrawingRegionTest, NativeDrawingRegionSetRectTest_region002, TestSize.Level1)
 {
-    OH_Drawing_Region* region = OH_Drawing_RegionCreate();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0.0f, 0.0f, 256.0f, 256.0f);
-    EXPECT_TRUE(OH_Drawing_RegionSetRect(region, rect));
-    OH_Drawing_RegionSetRect(nullptr, rect);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_RegionSetRect(region, nullptr);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_RegionDestroy(region);
-    OH_Drawing_RectDestroy(rect);
+    Keels_Drawing_Region* region = Keels_Drawing_RegionCreate();
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(0.0f, 0.0f, 256.0f, 256.0f);
+    EXPECT_TRUE(Keels_Drawing_RegionSetRect(region, rect));
+    Keels_Drawing_RegionSetRect(nullptr, rect);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_RegionSetRect(region, nullptr);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_RegionDestroy(region);
+    Keels_Drawing_RectDestroy(rect);
 }
 
 /*
@@ -79,14 +79,14 @@ HWTEST_F(NativeDrawingRegionTest, NativeDrawingRegionSetRectTest_region002, Test
  */
 HWTEST_F(NativeDrawingRegionTest, NativeDrawingRegionContainsTest_region003, TestSize.Level1)
 {
-    OH_Drawing_Region* region = OH_Drawing_RegionCreate();
+    Keels_Drawing_Region* region = Keels_Drawing_RegionCreate();
     // rect left[100.0f], top[100.0f],right[256.0f], bottom[256.0f]
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(100.0f, 100.0f, 256.0f, 256.0f);
-    OH_Drawing_RegionSetRect(region, rect);
-    EXPECT_TRUE(OH_Drawing_RegionContains(region, 150, 180)); // 150: point's x, 180 point's y
-    EXPECT_FALSE(OH_Drawing_RegionContains(region, 10, 20));  // 10: point's x, 20 point's y
-    OH_Drawing_RegionDestroy(region);
-    OH_Drawing_RectDestroy(rect);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(100.0f, 100.0f, 256.0f, 256.0f);
+    Keels_Drawing_RegionSetRect(region, rect);
+    EXPECT_TRUE(Keels_Drawing_RegionContains(region, 150, 180)); // 150: point's x, 180 point's y
+    EXPECT_FALSE(Keels_Drawing_RegionContains(region, 10, 20));  // 10: point's x, 20 point's y
+    Keels_Drawing_RegionDestroy(region);
+    Keels_Drawing_RectDestroy(rect);
 }
 
 /*
@@ -97,26 +97,26 @@ HWTEST_F(NativeDrawingRegionTest, NativeDrawingRegionContainsTest_region003, Tes
  */
 HWTEST_F(NativeDrawingRegionTest, NativeDrawingRegionOpTest_region004, TestSize.Level1)
 {
-    OH_Drawing_Region* region = OH_Drawing_RegionCreate();
+    Keels_Drawing_Region* region = Keels_Drawing_RegionCreate();
     // rect left[100.0f], top[100.0f],right[256.0f], bottom[256.0f]
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(100.0f, 100.0f, 256.0f, 256.0f);
-    OH_Drawing_RegionSetRect(region, rect);
-    OH_Drawing_Region* region2 = OH_Drawing_RegionCreate();
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(100.0f, 100.0f, 256.0f, 256.0f);
+    Keels_Drawing_RegionSetRect(region, rect);
+    Keels_Drawing_Region* region2 = Keels_Drawing_RegionCreate();
     // rect left[150.0f], top[180.0f],right[200.0f], bottom[250.0f]
-    OH_Drawing_Rect* rect2 = OH_Drawing_RectCreate(150.0f, 180.0f, 200.0f, 250.0f);
-    OH_Drawing_RegionSetRect(region2, rect2);
-    EXPECT_TRUE(OH_Drawing_RegionOp(region, region2, OH_Drawing_RegionOpMode::REGION_OP_MODE_INTERSECT));
+    Keels_Drawing_Rect* rect2 = Keels_Drawing_RectCreate(150.0f, 180.0f, 200.0f, 250.0f);
+    Keels_Drawing_RegionSetRect(region2, rect2);
+    EXPECT_TRUE(Keels_Drawing_RegionOp(region, region2, Keels_Drawing_RegionOpMode::KEELS_REGION_OP_MODE_INTERSECT));
 
     // rect left[10.0f], top[10.0f],right[26.0f], bottom[26.0f]
-    OH_Drawing_Rect* rect3 = OH_Drawing_RectCreate(10.0f, 10.0f, 26.0f, 26.0f);
-    OH_Drawing_RegionSetRect(region2, rect3);
-    EXPECT_FALSE(OH_Drawing_RegionOp(region, region2, OH_Drawing_RegionOpMode::REGION_OP_MODE_INTERSECT));
+    Keels_Drawing_Rect* rect3 = Keels_Drawing_RectCreate(10.0f, 10.0f, 26.0f, 26.0f);
+    Keels_Drawing_RegionSetRect(region2, rect3);
+    EXPECT_FALSE(Keels_Drawing_RegionOp(region, region2, Keels_Drawing_RegionOpMode::KEELS_REGION_OP_MODE_INTERSECT));
 
-    OH_Drawing_RegionDestroy(region);
-    OH_Drawing_RegionDestroy(region2);
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_RectDestroy(rect2);
-    OH_Drawing_RectDestroy(rect3);
+    Keels_Drawing_RegionDestroy(region);
+    Keels_Drawing_RegionDestroy(region2);
+    Keels_Drawing_RectDestroy(rect);
+    Keels_Drawing_RectDestroy(rect2);
+    Keels_Drawing_RectDestroy(rect3);
 }
 
 /*
@@ -127,22 +127,22 @@ HWTEST_F(NativeDrawingRegionTest, NativeDrawingRegionOpTest_region004, TestSize.
  */
 HWTEST_F(NativeDrawingRegionTest, NativeDrawingSetPathTest_region005, TestSize.Level1)
 {
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_Region* region = OH_Drawing_RegionCreate();
-    OH_Drawing_Region* clip = OH_Drawing_RegionCreate();
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_Region* region = Keels_Drawing_RegionCreate();
+    Keels_Drawing_Region* clip = Keels_Drawing_RegionCreate();
     // rect left[150.0f], top[180.0f],right[200.0f], bottom[200.0f]
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(150.0f, 180.0f, 200.0f, 200.0f);
-    OH_Drawing_RegionSetRect(clip, rect);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(150.0f, 180.0f, 200.0f, 200.0f);
+    Keels_Drawing_RegionSetRect(clip, rect);
     // rect left[100.0f], top[100.0f],right[256.0f], bottom[256.0f]
-    OH_Drawing_PathAddRect(path, 100.0f, 100.0f, 256.0f, 256.0f, OH_Drawing_PathDirection::PATH_DIRECTION_CW);
-    EXPECT_FALSE(OH_Drawing_RegionSetPath(region, path, nullptr));
-    EXPECT_TRUE(OH_Drawing_RegionSetPath(region, path, clip));
+    Keels_Drawing_PathAddRect(path, 100.0f, 100.0f, 256.0f, 256.0f, Keels_Drawing_PathDirection::KEELS_PATH_DIRECTION_CW);
+    EXPECT_FALSE(Keels_Drawing_RegionSetPath(region, path, nullptr));
+    EXPECT_TRUE(Keels_Drawing_RegionSetPath(region, path, clip));
 
-    OH_Drawing_RegionDestroy(region);
-    OH_Drawing_RegionDestroy(clip);
-    OH_Drawing_PathDestroy(path);
-    OH_Drawing_RectDestroy(rect);
+    Keels_Drawing_RegionDestroy(region);
+    Keels_Drawing_RegionDestroy(clip);
+    Keels_Drawing_PathDestroy(path);
+    Keels_Drawing_RectDestroy(rect);
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

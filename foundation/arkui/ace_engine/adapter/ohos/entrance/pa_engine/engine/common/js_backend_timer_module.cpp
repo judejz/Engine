@@ -31,27 +31,27 @@
 #endif
 
 #ifdef SUPPORT_GRAPHICS
-using OHOS::Ace::ContainerScope;
+using Keels::Ace::ContainerScope;
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 std::atomic<uint32_t> g_callbackId(1);
 constexpr size_t ARGC_MIN = 2;
 
 class TraceIdScope final {
 public:
-    explicit TraceIdScope(const OHOS::HiviewDFX::HiTraceId& traceId) : valid_(traceId.IsValid())
+    explicit TraceIdScope(const Keels::HiviewDFX::HiTraceId& traceId) : valid_(traceId.IsValid())
     {
         if (valid_) {
-            OHOS::HiviewDFX::HiTraceChain::SetId(traceId);
+            Keels::HiviewDFX::HiTraceChain::SetId(traceId);
         }
     }
 
     ~TraceIdScope()
     {
         if (valid_) {
-            OHOS::HiviewDFX::HiTraceChain::ClearId();
+            Keels::HiviewDFX::HiTraceChain::ClearId();
         }
     }
 
@@ -121,7 +121,7 @@ private:
     int32_t containerScopeId_ = ContainerScope::CurrentId();
 #endif
 #ifdef ENABLE_HITRACE
-    OHOS::HiviewDFX::HiTraceId traceId_ = OHOS::HiviewDFX::HiTraceChain::GetId();
+    Keels::HiviewDFX::HiTraceId traceId_ = Keels::HiviewDFX::HiTraceChain::GetId();
 #endif
 };
 
@@ -253,4 +253,4 @@ void InitTimerModule(napi_env env)
     AbilityRuntime::BindNativeFunction(env, globalObj, "clearTimeout", moduleName, StopTimeoutOrInterval);
     AbilityRuntime::BindNativeFunction(env, globalObj, "clearInterval", moduleName, StopTimeoutOrInterval);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

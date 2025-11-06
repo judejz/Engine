@@ -17,13 +17,12 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_DRAW_DELEGATE_H
 
 #include "base/geometry/rect.h"
-#include "core/pipeline/layers/layer.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSNode;
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace NG {
 class RenderContext;
@@ -31,20 +30,12 @@ class RenderContext;
 
 class DrawDelegate {
 public:
-    using DoDrawFrame = std::function<void(RefPtr<Flutter::Layer>&, const Rect&)>;
     using DoDrawRSFrame = std::function<void(std::shared_ptr<Rosen::RSNode>&, const Rect&)>;
     using DoDrawRSFrameByRenderContext = std::function<void(RefPtr<NG::RenderContext>&)>;
     using DoDrawLastFrame = std::function<void(const Rect&)>;
 
     DrawDelegate() = default;
     ~DrawDelegate() = default;
-
-    void DrawFrame(RefPtr<Flutter::Layer>& rootLayer, const Rect& dirty)
-    {
-        if (doDrawFrameCallback_) {
-            doDrawFrameCallback_(rootLayer, dirty);
-        }
-    }
 
     void DrawRSFrame(std::shared_ptr<Rosen::RSNode>& node, const Rect& dirty)
     {
@@ -60,18 +51,6 @@ public:
         }
     }
 
-    void DrawLastFrame(const Rect& dirty)
-    {
-        if (doDrawLastFrameCallback_) {
-            doDrawLastFrameCallback_(dirty);
-        }
-    }
-
-    void SetDrawFrameCallback(DoDrawFrame&& doFrameCallback)
-    {
-        doDrawFrameCallback_ = doFrameCallback;
-    }
-
     void SetDrawRSFrameCallback(DoDrawRSFrame&& doRSFrameCallback)
     {
         doDrawRSFrameCallback_ = doRSFrameCallback;
@@ -82,18 +61,11 @@ public:
         doDrawRSFrameByRenderContextCallback_ = doRSFrameByRenderContextCallback;
     }
 
-    void SetDrawFrameRepeatCallback(DoDrawLastFrame&& doFrameCallback)
-    {
-        doDrawLastFrameCallback_ = doFrameCallback;
-    }
-
 private:
-    DoDrawFrame doDrawFrameCallback_;
     DoDrawRSFrame doDrawRSFrameCallback_;
     DoDrawRSFrameByRenderContext doDrawRSFrameByRenderContextCallback_;
-    DoDrawLastFrame doDrawLastFrameCallback_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_DRAW_DELEGATE_H

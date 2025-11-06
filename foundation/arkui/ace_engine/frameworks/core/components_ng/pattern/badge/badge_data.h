@@ -24,7 +24,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/badge/badge_layout_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct BadgeParameters {
     std::optional<std::string> badgeValue;
     std::optional<int> badgeCount;
@@ -42,6 +42,6 @@ struct BadgeParameters {
     std::optional<Dimension> badgeBorderWidth;
     std::optional<FontWeight> badgeFontWeight;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_BADGE_BADGE_DATA_H

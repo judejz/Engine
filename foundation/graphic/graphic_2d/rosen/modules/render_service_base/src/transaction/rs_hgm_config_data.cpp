@@ -20,7 +20,7 @@ namespace {
 static constexpr size_t PARCEL_MAX_CAPACITY = 2000 * 1024;
 }
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSHgmConfigData::~RSHgmConfigData() noexcept
 {
@@ -71,4 +71,4 @@ bool RSHgmConfigData::Marshalling(Parcel& parcel) const
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

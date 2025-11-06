@@ -21,7 +21,7 @@
 #include "base/utils/value_change_notifier.h"
 #include "core/common/ime/text_editing_value.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class TextEditController : public ValueChangeNotifier<TextEditingValue> {
 public:
@@ -66,6 +66,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_TEXT_EDIT_CONTROLLER_H

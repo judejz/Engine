@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/divider/divider_render_property.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class DividerPattern : public Pattern {
     DECLARE_ACE_TYPE(DividerPattern, Pattern);
 
@@ -69,6 +69,6 @@ private:
     RefPtr<DividerModifier> dividerModifier_;
     ACE_DISALLOW_COPY_AND_MOVE(DividerPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DIVIDER_DIVIDER_PATTERN_H

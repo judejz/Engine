@@ -26,7 +26,7 @@
 #include "frameworks/bridge/common/utils/engine_helper.h"
 #include "frameworks/bridge/declarative_frontend/engine/functions/js_function.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<AlertDialogModel> AlertDialogModel::instance_ = nullptr;
 std::mutex AlertDialogModel::mutex_;
 AlertDialogModel* AlertDialogModel::GetInstance()
@@ -48,8 +48,8 @@ AlertDialogModel* AlertDialogModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 namespace {
 const std::vector<DialogAlignment> DIALOG_ALIGNMENT = { DialogAlignment::TOP, DialogAlignment::CENTER,
     DialogAlignment::BOTTOM, DialogAlignment::DEFAULT, DialogAlignment::TOP_START, DialogAlignment::TOP_END,
@@ -485,4 +485,4 @@ void JSAlertDialog::JSBind(BindingTarget globalObj)
 
     JSClass<JSAlertDialog>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

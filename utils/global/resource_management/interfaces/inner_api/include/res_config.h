@@ -24,7 +24,7 @@
 #ifdef SUPPORT_GRAPHICS
 using icu::Locale;
 #endif
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 class ResConfig {
@@ -114,5 +114,5 @@ void FindAndSort(const std::string localeStr, std::vector<std::string> &candidat
     std::vector<std::string> &outValue);
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

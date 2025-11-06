@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/custom/custom_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT CustomTitleNode : public CustomNode {
     DECLARE_ACE_TYPE(CustomTitleNode, CustomNode);
 
@@ -82,5 +82,5 @@ private:
     std::function<void()> onWindowFocusedCallback_ = nullptr;
     std::function<void()> onWindowUnfocusedCallback_ = nullptr;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_CUSTOM_NODE_H

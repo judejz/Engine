@@ -26,7 +26,7 @@
 #include "screen_manager/rs_screen_props.h"
 #include "screen_manager/screen_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSScreenCapability : public Parcelable {
 public:
@@ -69,6 +69,6 @@ private:
     std::vector<RSScreenProps> props_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RS_SCREEN_CAPABILITY

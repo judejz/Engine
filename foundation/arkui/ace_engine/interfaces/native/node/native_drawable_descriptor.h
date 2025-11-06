@@ -16,16 +16,17 @@
 #ifndef FOUNDATION_ARKUI_ACE_ENGINE_INTERFACES_NATIVE_NODE_NATIVE_DRAWABLE_DESCRIPTOR_H
 #define FOUNDATION_ARKUI_ACE_ENGINE_INTERFACES_NATIVE_NODE_NATIVE_DRAWABLE_DESCRIPTOR_H
 
-typedef struct ArkUI_DrawableDescriptor ArkUI_DrawableDescriptor;
+typedef struct Keels_ArkUI_DrawableDescriptor Keels_ArkUI_DrawableDescriptor;
 
-namespace OHOS::Ace::Napi {
+namespace Keels::Ace::Napi {
 
 class DrawableDescriptor;
 
-} // namespace OHOS::Ace::Napi
+} // namespace Keels::Ace::Napi
 
 extern "C" {
-ArkUI_DrawableDescriptor* OH_ArkUI_CreateFromNapiDrawable(OHOS::Ace::Napi::DrawableDescriptor* napiDrawable);
+
+Keels_ArkUI_DrawableDescriptor* OH_ArkUI_CreateFromNapiDrawable(Keels::Ace::Napi::DrawableDescriptor* napiDrawable);
 }
 
 #endif

@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class NativeDrawingRoundRectTest : public testing::Test {
@@ -54,33 +54,33 @@ constexpr int32_t MINUS_ONE = -1;
  */
 HWTEST_F(NativeDrawingRoundRectTest, CCornerPosCastToCornerPos001, TestSize.Level1)
 {
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(100, 100, 200, 200);
-    OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(rect, 200, 200);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(100, 100, 200, 200);
+    Keels_Drawing_RoundRect* roundRect = Keels_Drawing_RoundRectCreate(rect, 200, 200);
     ASSERT_NE(nullptr, roundRect);
 
-    OH_Drawing_Corner_Radii radius = { 10, 10 };
+    Keels_Drawing_Corner_Radii radius = { 10, 10 };
 
-    OH_Drawing_RoundRectSetCorner(nullptr, OH_Drawing_CornerPos::CORNER_POS_TOP_LEFT, radius);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_RoundRectSetCorner(roundRect, static_cast<OH_Drawing_CornerPos>(FOUR), radius);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
-    OH_Drawing_RoundRectSetCorner(roundRect, static_cast<OH_Drawing_CornerPos>(MINUS_ONE), radius);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
-    OH_Drawing_RoundRectSetCorner(roundRect, OH_Drawing_CornerPos::CORNER_POS_TOP_LEFT, radius);
+    Keels_Drawing_RoundRectSetCorner(nullptr, Keels_Drawing_CornerPos::KEELS_CORNER_POS_TOP_LEFT, radius);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_RoundRectSetCorner(roundRect, static_cast<Keels_Drawing_CornerPos>(FOUR), radius);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
+    Keels_Drawing_RoundRectSetCorner(roundRect, static_cast<Keels_Drawing_CornerPos>(MINUS_ONE), radius);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
+    Keels_Drawing_RoundRectSetCorner(roundRect, Keels_Drawing_CornerPos::KEELS_CORNER_POS_TOP_LEFT, radius);
 
-    OH_Drawing_RoundRectGetCorner(nullptr, OH_Drawing_CornerPos::CORNER_POS_TOP_LEFT);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_RoundRectGetCorner(roundRect, static_cast<OH_Drawing_CornerPos>(FOUR));
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
-    OH_Drawing_RoundRectGetCorner(roundRect, static_cast<OH_Drawing_CornerPos>(MINUS_ONE));
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
-    OH_Drawing_Corner_Radii retrievedRadius;
-    retrievedRadius = OH_Drawing_RoundRectGetCorner(roundRect, OH_Drawing_CornerPos::CORNER_POS_TOP_LEFT);
+    Keels_Drawing_RoundRectGetCorner(nullptr, Keels_Drawing_CornerPos::KEELS_CORNER_POS_TOP_LEFT);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_RoundRectGetCorner(roundRect, static_cast<Keels_Drawing_CornerPos>(FOUR));
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
+    Keels_Drawing_RoundRectGetCorner(roundRect, static_cast<Keels_Drawing_CornerPos>(MINUS_ONE));
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
+    Keels_Drawing_Corner_Radii retrievedRadius;
+    retrievedRadius = Keels_Drawing_RoundRectGetCorner(roundRect, Keels_Drawing_CornerPos::KEELS_CORNER_POS_TOP_LEFT);
     ASSERT_FLOAT_EQ(retrievedRadius.x, radius.x);
     ASSERT_FLOAT_EQ(retrievedRadius.y, radius.y);
 
-    OH_Drawing_RoundRectDestroy(roundRect);
-    OH_Drawing_RectDestroy(rect);
+    Keels_Drawing_RoundRectDestroy(roundRect);
+    Keels_Drawing_RectDestroy(rect);
 }
 
 /*
@@ -91,22 +91,22 @@ HWTEST_F(NativeDrawingRoundRectTest, CCornerPosCastToCornerPos001, TestSize.Leve
  */
 HWTEST_F(NativeDrawingRoundRectTest, CCornerPosCastToCornerPos002, TestSize.Level1)
 {
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(100, 100, 200, 200);
-    OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(rect, 200, 200);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(100, 100, 200, 200);
+    Keels_Drawing_RoundRect* roundRect = Keels_Drawing_RoundRectCreate(rect, 200, 200);
     ASSERT_NE(nullptr, roundRect);
 
-    OH_Drawing_Corner_Radii radius = { 10, 10 };
+    Keels_Drawing_Corner_Radii radius = { 10, 10 };
 
-    OH_Drawing_RoundRectSetCorner(roundRect, OH_Drawing_CornerPos::CORNER_POS_TOP_RIGHT, radius);
+    Keels_Drawing_RoundRectSetCorner(roundRect, Keels_Drawing_CornerPos::KEELS_CORNER_POS_TOP_RIGHT, radius);
 
-    OH_Drawing_Corner_Radii retrievedRadius;
+    Keels_Drawing_Corner_Radii retrievedRadius;
 
-    retrievedRadius = OH_Drawing_RoundRectGetCorner(roundRect, OH_Drawing_CornerPos::CORNER_POS_TOP_RIGHT);
+    retrievedRadius = Keels_Drawing_RoundRectGetCorner(roundRect, Keels_Drawing_CornerPos::KEELS_CORNER_POS_TOP_RIGHT);
     ASSERT_FLOAT_EQ(retrievedRadius.x, radius.x);
     ASSERT_FLOAT_EQ(retrievedRadius.y, radius.y);
 
-    OH_Drawing_RoundRectDestroy(roundRect);
-    OH_Drawing_RectDestroy(rect);
+    Keels_Drawing_RoundRectDestroy(roundRect);
+    Keels_Drawing_RectDestroy(rect);
 }
 
 /*
@@ -117,22 +117,22 @@ HWTEST_F(NativeDrawingRoundRectTest, CCornerPosCastToCornerPos002, TestSize.Leve
  */
 HWTEST_F(NativeDrawingRoundRectTest, CCornerPosCastToCornerPos003, TestSize.Level1)
 {
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(100, 100, 200, 200);
-    OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(rect, 200, 200);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(100, 100, 200, 200);
+    Keels_Drawing_RoundRect* roundRect = Keels_Drawing_RoundRectCreate(rect, 200, 200);
     ASSERT_NE(nullptr, roundRect);
 
-    OH_Drawing_Corner_Radii radius = { 10, 10 };
+    Keels_Drawing_Corner_Radii radius = { 10, 10 };
 
-    OH_Drawing_RoundRectSetCorner(roundRect, OH_Drawing_CornerPos::CORNER_POS_BOTTOM_RIGHT, radius);
+    Keels_Drawing_RoundRectSetCorner(roundRect, Keels_Drawing_CornerPos::KEELS_CORNER_POS_BOTTOM_RIGHT, radius);
 
-    OH_Drawing_Corner_Radii retrievedRadius;
+    Keels_Drawing_Corner_Radii retrievedRadius;
 
-    retrievedRadius = OH_Drawing_RoundRectGetCorner(roundRect, OH_Drawing_CornerPos::CORNER_POS_BOTTOM_RIGHT);
+    retrievedRadius = Keels_Drawing_RoundRectGetCorner(roundRect, Keels_Drawing_CornerPos::KEELS_CORNER_POS_BOTTOM_RIGHT);
     ASSERT_FLOAT_EQ(retrievedRadius.x, radius.x);
     ASSERT_FLOAT_EQ(retrievedRadius.y, radius.y);
 
-    OH_Drawing_RoundRectDestroy(roundRect);
-    OH_Drawing_RectDestroy(rect);
+    Keels_Drawing_RoundRectDestroy(roundRect);
+    Keels_Drawing_RectDestroy(rect);
 }
 
 /*
@@ -143,36 +143,36 @@ HWTEST_F(NativeDrawingRoundRectTest, CCornerPosCastToCornerPos003, TestSize.Leve
  */
 HWTEST_F(NativeDrawingRoundRectTest, CCornerPosCastToCornerPos004, TestSize.Level1)
 {
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(100, 100, 200, 200);
-    OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(rect, 200, 200);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(100, 100, 200, 200);
+    Keels_Drawing_RoundRect* roundRect = Keels_Drawing_RoundRectCreate(rect, 200, 200);
     ASSERT_NE(nullptr, roundRect);
 
-    OH_Drawing_Corner_Radii radius = { 10, 10 };
+    Keels_Drawing_Corner_Radii radius = { 10, 10 };
 
-    OH_Drawing_RoundRectSetCorner(roundRect, OH_Drawing_CornerPos::CORNER_POS_BOTTOM_LEFT, radius);
+    Keels_Drawing_RoundRectSetCorner(roundRect, Keels_Drawing_CornerPos::KEELS_CORNER_POS_BOTTOM_LEFT, radius);
 
-    OH_Drawing_Corner_Radii retrievedRadius;
+    Keels_Drawing_Corner_Radii retrievedRadius;
 
-    retrievedRadius = OH_Drawing_RoundRectGetCorner(roundRect, OH_Drawing_CornerPos::CORNER_POS_BOTTOM_LEFT);
+    retrievedRadius = Keels_Drawing_RoundRectGetCorner(roundRect, Keels_Drawing_CornerPos::KEELS_CORNER_POS_BOTTOM_LEFT);
     ASSERT_FLOAT_EQ(retrievedRadius.x, radius.x);
     ASSERT_FLOAT_EQ(retrievedRadius.y, radius.y);
 
-    OH_Drawing_RoundRectDestroy(roundRect);
-    OH_Drawing_RectDestroy(rect);
+    Keels_Drawing_RoundRectDestroy(roundRect);
+    Keels_Drawing_RectDestroy(rect);
 }
 
 /*
- * @tc.name: NativeDrawingRectTest_OH_Drawing_RoundRectGetCorner005
- * @tc.desc: test OH_Drawing_RoundRectGetCorner
+ * @tc.name: NativeDrawingRectTest_Keels_Drawing_RoundRectGetCorner005
+ * @tc.desc: test Keels_Drawing_RoundRectGetCorner
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
  */
-HWTEST_F(NativeDrawingRoundRectTest, OH_Drawing_RoundRectGetCorner005, TestSize.Level1)
+HWTEST_F(NativeDrawingRoundRectTest, Keels_Drawing_RoundRectGetCorner005, TestSize.Level1)
 {
-    OH_Drawing_RoundRect* nullRoundRect = nullptr;
+    Keels_Drawing_RoundRect* nullRoundRect = nullptr;
 
-    OH_Drawing_Corner_Radii radii =
-        OH_Drawing_RoundRectGetCorner(nullRoundRect, OH_Drawing_CornerPos::CORNER_POS_TOP_LEFT);
+    Keels_Drawing_Corner_Radii radii =
+        Keels_Drawing_RoundRectGetCorner(nullRoundRect, Keels_Drawing_CornerPos::KEELS_CORNER_POS_TOP_LEFT);
 
     ASSERT_FLOAT_EQ(radii.x, 0);
     ASSERT_FLOAT_EQ(radii.y, 0);
@@ -186,16 +186,16 @@ HWTEST_F(NativeDrawingRoundRectTest, OH_Drawing_RoundRectGetCorner005, TestSize.
  */
 HWTEST_F(NativeDrawingRoundRectTest, NativeDrawingRoundRectTest_RoundRectOffset006, TestSize.Level1)
 {
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(10, 100, 200, 300);
-    OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(rect, 25, 25); // 25: xRad, 25: yRad
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(10, 100, 200, 300);
+    Keels_Drawing_RoundRect* roundRect = Keels_Drawing_RoundRectCreate(rect, 25, 25); // 25: xRad, 25: yRad
     float dx = 10.0f, dy = 10.0f; // 10.0f: X-axis offset, 10.0f: Y-axis offset
 
-    EXPECT_EQ(OH_Drawing_RoundRectOffset(nullptr, dx, dy), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    EXPECT_EQ(OH_Drawing_RoundRectOffset(roundRect, dx, dy), OH_DRAWING_SUCCESS);
+    EXPECT_EQ(Keels_Drawing_RoundRectOffset(nullptr, dx, dy), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    EXPECT_EQ(Keels_Drawing_RoundRectOffset(roundRect, dx, dy), KEELS_DRAWING_SUCCESS);
 
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_RoundRectDestroy(roundRect);
+    Keels_Drawing_RectDestroy(rect);
+    Keels_Drawing_RoundRectDestroy(roundRect);
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

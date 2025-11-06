@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /**
  * @tc.name: Render001
@@ -119,4 +119,4 @@ HWTEST_F(ImageChainUnittest, Render003, TestSize.Level1)
     EXPECT_TRUE(testResult2);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

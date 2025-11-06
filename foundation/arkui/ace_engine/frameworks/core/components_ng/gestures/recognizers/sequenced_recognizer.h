@@ -21,7 +21,7 @@
 #include "base/thread/cancelable_callback.h"
 #include "core/components_ng/gestures/recognizers/recognizer_group.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // SequencedRecognizer identifies only single click events.
 // For long press and double click, see: LongPressRecognizer and DoubleClickRecognizer.
@@ -71,6 +71,6 @@ private:
     CancelableCallback<void()> deadlineTimer_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_RECOGNIZERS_SEQUENCED_RECOGNIZER_H

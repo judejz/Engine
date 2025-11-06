@@ -17,7 +17,7 @@
 #include "test_case/draw_rect_test.h"
 #include "test_case/draw_textblob_test.h"
 
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 namespace {
 std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> FunctionalMap = {
     { "drawrect", []() -> std::shared_ptr<TestBase> { return std::make_shared<DrawRectTest>(); } },
@@ -31,7 +31,7 @@ std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> Perf
 };
 } // namespace
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> TestCaseFactory::GetFunctionCase()
 {
@@ -43,4 +43,4 @@ std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> Test
     return PerformanceMap;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

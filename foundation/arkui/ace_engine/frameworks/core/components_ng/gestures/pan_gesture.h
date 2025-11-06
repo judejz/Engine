@@ -25,7 +25,7 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/gestures/gesture_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_FORCE_EXPORT PanGesture : public Gesture {
     DECLARE_ACE_TYPE(PanGesture, Gesture);
@@ -73,6 +73,6 @@ private:
     Matrix4 matrix_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_PAN_GESTURE_H

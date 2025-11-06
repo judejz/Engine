@@ -32,7 +32,7 @@
 #include "core/components_ng/pattern/button/toggle_button_model_ng.h"
 #include "core/components_ng/pattern/toggle/toggle_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<ToggleModel> ToggleModel::instance_ = nullptr;
 std::mutex ToggleModel::mutex_;
@@ -56,9 +56,9 @@ ToggleModel* ToggleModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 int32_t JSToggle::toggleType_ = 1;
 void JSToggle::JSBind(BindingTarget globalObj)
 {
@@ -475,4 +475,4 @@ void JSToggle::SwitchStyle(const JSCallbackInfo& info)
         ToggleModel::GetInstance()->ResetTrackBorderRadius();
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -21,7 +21,7 @@
 #include <string>
 #include "filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class FilterFactory {
 public:
@@ -32,5 +32,5 @@ private:
         "Scale", "Saturation", "Contrast", "Brightness" };
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // FILTER_FACTORY_H

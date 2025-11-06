@@ -19,7 +19,7 @@
 #include "frameworks/base/memory/referenced.h"
 #include "frameworks/core/common/frontend.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class FrontendLoader {
 public:
@@ -29,6 +29,6 @@ public:
 
 ACE_FORCE_EXPORT RefPtr<Frontend> LoadAndCreateCJFrontend(bool useNewPipeline);
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_FRONTEND_LOADER_H

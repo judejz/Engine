@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/video/video_full_screen_node.h"
 #include "core/components_ng/pattern/video/video_full_screen_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string VideoAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -51,4 +51,4 @@ AccessibilityValue VideoAccessibilityProperty::GetAccessibilityValue() const
     result.current = pattern->GetCurrentPos();
     return result;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

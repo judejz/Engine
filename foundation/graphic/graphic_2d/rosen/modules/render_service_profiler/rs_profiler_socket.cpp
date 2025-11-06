@@ -26,7 +26,7 @@
 
 #include "rs_profiler_utils.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 static timeval GetTimeoutDesc(uint32_t milliseconds)
 {
@@ -272,4 +272,4 @@ void Socket::GetStatus(bool& readyToReceive, bool& readyToSend) const
     readyToSend = IsFdSet(client_, send);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class NativeImageTest : public testing::Test {
@@ -45,21 +45,21 @@ void NativeImageTest::TearDown() {}
  */
 HWTEST_F(NativeImageTest, NativeImageTest_BuildFromBitmap001, TestSize.Level1)
 {
-    OH_Drawing_Image* image = OH_Drawing_ImageCreate();
+    Keels_Drawing_Image* image = Keels_Drawing_ImageCreate();
     EXPECT_NE(image, nullptr);
-    OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
+    Keels_Drawing_Bitmap* bitmap = Keels_Drawing_BitmapCreate();
     EXPECT_NE(bitmap, nullptr);
-    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
+    Keels_Drawing_BitmapFormat cFormat { KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_OPAQUE };
     constexpr uint32_t width = 200;
     constexpr uint32_t height = 200;
-    OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
-    EXPECT_TRUE(OH_Drawing_ImageBuildFromBitmap(image, bitmap));
-    EXPECT_TRUE(!OH_Drawing_ImageBuildFromBitmap(image, nullptr));
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    EXPECT_TRUE(!OH_Drawing_ImageBuildFromBitmap(nullptr, nullptr));
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_BitmapDestroy(bitmap);
-    OH_Drawing_ImageDestroy(image);
+    Keels_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
+    EXPECT_TRUE(Keels_Drawing_ImageBuildFromBitmap(image, bitmap));
+    EXPECT_TRUE(!Keels_Drawing_ImageBuildFromBitmap(image, nullptr));
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    EXPECT_TRUE(!Keels_Drawing_ImageBuildFromBitmap(nullptr, nullptr));
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_BitmapDestroy(bitmap);
+    Keels_Drawing_ImageDestroy(image);
 }
 
 /*
@@ -70,20 +70,20 @@ HWTEST_F(NativeImageTest, NativeImageTest_BuildFromBitmap001, TestSize.Level1)
  */
 HWTEST_F(NativeImageTest, NativeImageTest_GetWidth001, TestSize.Level1)
 {
-    OH_Drawing_Image* image = OH_Drawing_ImageCreate();
+    Keels_Drawing_Image* image = Keels_Drawing_ImageCreate();
     EXPECT_NE(image, nullptr);
-    OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
+    Keels_Drawing_Bitmap* bitmap = Keels_Drawing_BitmapCreate();
     EXPECT_NE(bitmap, nullptr);
-    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
+    Keels_Drawing_BitmapFormat cFormat { KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_OPAQUE };
     constexpr uint32_t width = 200;
     constexpr uint32_t height = 200;
-    OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
-    OH_Drawing_ImageBuildFromBitmap(image, bitmap);
-    EXPECT_EQ(OH_Drawing_ImageGetWidth(image), width);
-    EXPECT_EQ(OH_Drawing_ImageGetWidth(nullptr), -1);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_BitmapDestroy(bitmap);
-    OH_Drawing_ImageDestroy(image);
+    Keels_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
+    Keels_Drawing_ImageBuildFromBitmap(image, bitmap);
+    EXPECT_EQ(Keels_Drawing_ImageGetWidth(image), width);
+    EXPECT_EQ(Keels_Drawing_ImageGetWidth(nullptr), -1);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_BitmapDestroy(bitmap);
+    Keels_Drawing_ImageDestroy(image);
 }
 
 /*
@@ -94,20 +94,20 @@ HWTEST_F(NativeImageTest, NativeImageTest_GetWidth001, TestSize.Level1)
  */
 HWTEST_F(NativeImageTest, NativeImageTest_GetHeight001, TestSize.Level1)
 {
-    OH_Drawing_Image* image = OH_Drawing_ImageCreate();
+    Keels_Drawing_Image* image = Keels_Drawing_ImageCreate();
     EXPECT_NE(image, nullptr);
-    OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
+    Keels_Drawing_Bitmap* bitmap = Keels_Drawing_BitmapCreate();
     EXPECT_NE(bitmap, nullptr);
-    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
+    Keels_Drawing_BitmapFormat cFormat { KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_OPAQUE };
     constexpr uint32_t width = 200;
     constexpr uint32_t height = 200;
-    OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
-    OH_Drawing_ImageBuildFromBitmap(image, bitmap);
-    EXPECT_EQ(OH_Drawing_ImageGetHeight(image), height);
-    EXPECT_EQ(OH_Drawing_ImageGetHeight(nullptr), -1);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_BitmapDestroy(bitmap);
-    OH_Drawing_ImageDestroy(image);
+    Keels_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
+    Keels_Drawing_ImageBuildFromBitmap(image, bitmap);
+    EXPECT_EQ(Keels_Drawing_ImageGetHeight(image), height);
+    EXPECT_EQ(Keels_Drawing_ImageGetHeight(nullptr), -1);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_BitmapDestroy(bitmap);
+    Keels_Drawing_ImageDestroy(image);
 }
 
 /*
@@ -118,26 +118,26 @@ HWTEST_F(NativeImageTest, NativeImageTest_GetHeight001, TestSize.Level1)
  */
 HWTEST_F(NativeImageTest, NativeImageTest_GetImageInfo001, TestSize.Level1)
 {
-    OH_Drawing_ImageGetImageInfo(nullptr, nullptr);
-    OH_Drawing_Image* image = OH_Drawing_ImageCreate();
+    Keels_Drawing_ImageGetImageInfo(nullptr, nullptr);
+    Keels_Drawing_Image* image = Keels_Drawing_ImageCreate();
     EXPECT_NE(image, nullptr);
-    OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
+    Keels_Drawing_Bitmap* bitmap = Keels_Drawing_BitmapCreate();
     EXPECT_NE(bitmap, nullptr);
-    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
+    Keels_Drawing_BitmapFormat cFormat { KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_OPAQUE };
     constexpr uint32_t width = 200;
     constexpr uint32_t height = 200;
-    OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
-    OH_Drawing_ImageBuildFromBitmap(image, bitmap);
-    OH_Drawing_ImageGetImageInfo(image, nullptr);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_ImageGetImageInfo(nullptr, nullptr);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_Image_Info imageInfo;
-    OH_Drawing_ImageGetImageInfo(image, &imageInfo);
+    Keels_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
+    Keels_Drawing_ImageBuildFromBitmap(image, bitmap);
+    Keels_Drawing_ImageGetImageInfo(image, nullptr);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_ImageGetImageInfo(nullptr, nullptr);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_Image_Info imageInfo;
+    Keels_Drawing_ImageGetImageInfo(image, &imageInfo);
     EXPECT_EQ(imageInfo.width, width);
-    OH_Drawing_BitmapDestroy(bitmap);
-    OH_Drawing_ImageDestroy(image);
+    Keels_Drawing_BitmapDestroy(bitmap);
+    Keels_Drawing_ImageDestroy(image);
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

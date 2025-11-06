@@ -24,7 +24,7 @@
 #include "core/animation/animator.h"
 #include "core/animation/curve_animation.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using ScrollOverFunc = std::function<void(double, double)>;
 
 enum class OverScrollState {
@@ -70,6 +70,6 @@ private:
     ScrollOverFunc callback_;
     CancelableCallback<void()> pullTask_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLL_EFFECT_SCROLL_FADE_CONTROLLER_H

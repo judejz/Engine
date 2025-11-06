@@ -21,7 +21,7 @@
 #include "application_context_adapter.h"
 #include "hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::vector<std::shared_ptr<AbilityLifecycleCallback>> ApplicationContext::callbacks_;
@@ -299,6 +299,16 @@ int32_t ApplicationContext::GetProcessRunningInformation(std::vector<RunningProc
     processInfos = ApplicationContextAdapter::GetInstance()->GetRunningProcessInformation();
     return 0;
 }
+
+bool ApplicationContext::GetUsingThirdPartyFrontend() const
+{
+    return usingThirdPartyFrontend_;
+}
+
+void ApplicationContext::SetUsingThirdPartyFrontend(bool usingThirdPartyFrontend)
+{
+    usingThirdPartyFrontend_ = usingThirdPartyFrontend;
+}
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

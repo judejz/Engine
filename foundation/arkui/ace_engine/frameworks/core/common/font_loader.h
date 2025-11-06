@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class FontLoader : public virtual AceType {
     DECLARE_ACE_TYPE(FontLoader, AceType);
@@ -39,8 +39,6 @@ public:
     static RefPtr<FontLoader> Create(const std::string& familyName, const std::string& familySrc);
 
     const std::string& GetFamilyName() const;
-    void SetOnLoaded(const WeakPtr<RenderNode>& node, const std::function<void()>& callback);
-    void RemoveCallback(const WeakPtr<RenderNode>& node);
     void SetVariationChanged(const std::function<void()>& variationChanged);
 
     void SetOnLoadedNG(const WeakPtr<NG::UINode>& node, const std::function<void()>& callback);
@@ -49,12 +47,11 @@ public:
 protected:
     std::string familyName_;
     std::string familySrc_;
-    std::map<WeakPtr<RenderNode>, std::function<void()>> callbacks_;
     std::map<WeakPtr<NG::UINode>, std::function<void()>> callbacksNG_;
     bool isLoaded_ = false;
     std::function<void()> variationChanged_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_FONT_LOADER_H

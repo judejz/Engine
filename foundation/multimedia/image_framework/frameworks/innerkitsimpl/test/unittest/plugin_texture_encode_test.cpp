@@ -28,9 +28,9 @@
 #include "media_errors.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImagePlugin;
-namespace OHOS {
+using namespace Keels::Media;
+using namespace Keels::ImagePlugin;
+namespace Keels {
 namespace Media {
 
 #ifdef ENABLE_ASTC_ENCODE_BASED_GPU
@@ -949,4 +949,4 @@ HWTEST_F(PluginTextureEncodeTest, SutEncoderBoundCheck_012, TestSize.Level3)
 }
 #endif
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

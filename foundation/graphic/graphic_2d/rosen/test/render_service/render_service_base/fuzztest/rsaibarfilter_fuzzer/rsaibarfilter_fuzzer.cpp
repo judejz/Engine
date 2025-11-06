@@ -29,7 +29,7 @@
 #include "draw/canvas.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "render/rs_aibar_filter.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace Drawing;
 auto rsAIBarFilter = std::make_shared<RSAIBarFilter>();
@@ -159,16 +159,16 @@ bool DoMakeBinarizationShader(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoCompose(data, size);
-    OHOS::Rosen::DoPreProcess(data, size);
-    OHOS::Rosen::DoPostProcess(data, size);
-    OHOS::Rosen::DoOtherFunc(data, size);
-    OHOS::Rosen::DoIsAiInvertCoefValid(data, size);
-    OHOS::Rosen::DoMakeBinarizationShader(data, size);
+    Keels::Rosen::DoCompose(data, size);
+    Keels::Rosen::DoPreProcess(data, size);
+    Keels::Rosen::DoPostProcess(data, size);
+    Keels::Rosen::DoOtherFunc(data, size);
+    Keels::Rosen::DoIsAiInvertCoefValid(data, size);
+    Keels::Rosen::DoMakeBinarizationShader(data, size);
     return 0;
 }

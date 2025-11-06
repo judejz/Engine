@@ -21,7 +21,7 @@
 #include "base/json/json_util.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_FORCE_EXPORT PluginBridge {
 public:
@@ -31,6 +31,6 @@ private:
     static void ProcessSystemParam(std::unique_ptr<JsonValue>& infoList);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_PLUGIN_ADAPTER_PLUGIN_BRIDGE_H

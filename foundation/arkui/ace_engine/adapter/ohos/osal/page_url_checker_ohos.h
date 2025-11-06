@@ -21,14 +21,14 @@
 #include "bundlemgr/bundle_mgr_interface.h"
 #include "interfaces/inner_api/ace/ui_content.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PageUrlCheckerOhos : public PageUrlChecker {
     DECLARE_ACE_TYPE(PageUrlCheckerOhos, PageUrlChecker)
 
 public:
-    explicit PageUrlCheckerOhos(const std::shared_ptr<OHOS::AbilityRuntime::Context>& context) : context_(context) {}
-    PageUrlCheckerOhos(const std::shared_ptr<OHOS::AbilityRuntime::Context>& context,
-        const std::shared_ptr<OHOS::AppExecFwk::AbilityInfo>& abilityInfo)
+    explicit PageUrlCheckerOhos(const std::shared_ptr<Keels::AbilityRuntime::Context>& context) : context_(context) {}
+    PageUrlCheckerOhos(const std::shared_ptr<Keels::AbilityRuntime::Context>& context,
+        const std::shared_ptr<Keels::AppExecFwk::AbilityInfo>& abilityInfo)
         : context_(context), abilityInfo_(abilityInfo)
     {}
     ~PageUrlCheckerOhos() = default;
@@ -42,12 +42,12 @@ public:
 
 private:
     sptr<AppExecFwk::IBundleMgr> GetBundleManager();
-    std::shared_ptr<OHOS::AbilityRuntime::Context> context_;
-    std::shared_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo_;
+    std::shared_ptr<Keels::AbilityRuntime::Context> context_;
+    std::shared_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo_;
     std::function<std::string(const std::string&)> moduleNameCallback_;
     void GetTargetPageInfo(
         const std::string& pageName, std::string& targetBundleName, std::string& targetModuleName) const;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_PAGE_URL_CHECKER_OHOS_H

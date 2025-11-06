@@ -28,7 +28,7 @@
 #include "hdi_screen.h"
 #include "layer_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DrawingSample {
@@ -66,7 +66,7 @@ private:
     // key is screenId
     std::unordered_map<uint32_t, std::unique_ptr<LayerContext>> drawLayersMap_;
     std::map<std::string, std::vector<TestFunc>> drawFuncMap_;
-    std::shared_ptr<OHOS::AppExecFwk::EventHandler> mainThreadHandler_;
+    std::shared_ptr<Keels::AppExecFwk::EventHandler> mainThreadHandler_;
 
     void InitLayers(uint32_t screenId);
     void RequestSync();
@@ -83,5 +83,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // DRAWING_SAMPLE_H

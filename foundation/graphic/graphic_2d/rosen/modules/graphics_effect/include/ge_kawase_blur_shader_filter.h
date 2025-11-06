@@ -28,7 +28,7 @@
 #include "utils/matrix.h"
 #include "utils/rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class GEKawaseBlurShaderFilter : public GEShaderFilter {
 public:
@@ -65,7 +65,7 @@ private:
         const Drawing::ImageInfo& scaledInfo, const int width, const int height);
     bool IsInputValid(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image, const Drawing::Rect& src,
         const Drawing::Rect& dst);
-    const OHOS::Rosen::Drawing::Matrix BuildMatrix(
+    const Keels::Rosen::Drawing::Matrix BuildMatrix(
         const Drawing::Rect& src, const Drawing::ImageInfo& scaledInfo, const std::shared_ptr<Drawing::Image>& input);
 
     int radius_;
@@ -74,6 +74,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // GRAPHICS_EFFECT_GE_KAWASE_BLUR_SHADER_FILTER_H

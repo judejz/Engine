@@ -59,11 +59,11 @@
 namespace {
 uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties)
 {
-    if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() != OHOS::Rosen::GpuApiType::VULKAN &&
-        OHOS::Rosen::RSSystemProperties::GetGpuApiType() != OHOS::Rosen::GpuApiType::DDGR) {
+    if (Keels::Rosen::RSSystemProperties::GetGpuApiType() != Keels::Rosen::GpuApiType::VULKAN &&
+        Keels::Rosen::RSSystemProperties::GetGpuApiType() != Keels::Rosen::GpuApiType::DDGR) {
         return UINT32_MAX;
     }
-    auto& vkContext = OHOS::Rosen::RsVulkanContext::GetSingleton().GetRsVulkanInterface();
+    auto& vkContext = Keels::Rosen::RsVulkanContext::GetSingleton().GetRsVulkanInterface();
     VkPhysicalDevice physicalDevice = vkContext.GetPhysicalDevice();
 
     VkPhysicalDeviceMemoryProperties memProperties;
@@ -79,7 +79,7 @@ uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties)
 }
 
 void SetVkImageInfo(
-    std::shared_ptr<OHOS::Rosen::Drawing::VKTextureInfo> vkImageInfo, const VkImageCreateInfo& imageInfo)
+    std::shared_ptr<Keels::Rosen::Drawing::VKTextureInfo> vkImageInfo, const VkImageCreateInfo& imageInfo)
 {
     vkImageInfo->imageTiling = imageInfo.tiling;
     vkImageInfo->imageLayout = imageInfo.initialLayout;
@@ -91,7 +91,7 @@ void SetVkImageInfo(
     vkImageInfo->sharingMode = imageInfo.sharingMode;
 }
 
-OHOS::Rosen::Drawing::BackendTexture MakeBackendTexture(
+Keels::Rosen::Drawing::BackendTexture MakeBackendTexture(
     uint32_t width, uint32_t height, VkFormat format = VK_FORMAT_R8G8B8A8_UNORM)
 {
     VkImageTiling tiling = VK_IMAGE_TILING_OPTIMAL;
@@ -111,12 +111,12 @@ OHOS::Rosen::Drawing::BackendTexture MakeBackendTexture(
         .sharingMode = VK_SHARING_MODE_EXCLUSIVE,
         .initialLayout = VK_IMAGE_LAYOUT_UNDEFINED };
 
-    auto& vkContext = OHOS::Rosen::RsVulkanContext::GetSingleton().GetRsVulkanInterface();
+    auto& vkContext = Keels::Rosen::RsVulkanContext::GetSingleton().GetRsVulkanInterface();
     VkDevice device = vkContext.GetDevice();
     VkImage image = VK_NULL_HANDLE;
     VkDeviceMemory memory = VK_NULL_HANDLE;
 
-    if (width * height > OHOS::Rosen::NativeBufferUtils::VKIMAGE_LIMIT_SIZE) {
+    if (width * height > Keels::Rosen::NativeBufferUtils::VKIMAGE_LIMIT_SIZE) {
         ROSEN_LOGE("NativeBufferUtils: vkCreateImag failed, image is too large, width:%{public}u, height::%{public}u",
             width, height);
         return {};
@@ -143,17 +143,17 @@ OHOS::Rosen::Drawing::BackendTexture MakeBackendTexture(
 
     vkContext.vkBindImageMemory(device, image, memory, 0);
 
-    OHOS::Rosen::RsVulkanMemStat& memStat = vkContext.GetRsVkMemStat();
+    Keels::Rosen::RsVulkanMemStat& memStat = vkContext.GetRsVkMemStat();
     auto time = std::chrono::time_point_cast<std::chrono::microseconds>(std::chrono::system_clock::now());
     std::string timeStamp = std::to_string(static_cast<uint64_t>(time.time_since_epoch().count()));
     memStat.InsertResource(timeStamp, static_cast<uint64_t>(memRequirements.size));
-    OHOS::Rosen::Drawing::BackendTexture backendTexture(true);
-    OHOS::Rosen::Drawing::TextureInfo textureInfo;
+    Keels::Rosen::Drawing::BackendTexture backendTexture(true);
+    Keels::Rosen::Drawing::TextureInfo textureInfo;
     textureInfo.SetWidth(width);
     textureInfo.SetHeight(height);
 
-    std::shared_ptr<OHOS::Rosen::Drawing::VKTextureInfo> vkImageInfo =
-        std::make_shared<OHOS::Rosen::Drawing::VKTextureInfo>();
+    std::shared_ptr<Keels::Rosen::Drawing::VKTextureInfo> vkImageInfo =
+        std::make_shared<Keels::Rosen::Drawing::VKTextureInfo>();
     vkImageInfo->vkImage = image;
     vkImageInfo->vkAlloc.memory = memory;
     vkImageInfo->vkAlloc.size = memRequirements.size;
@@ -167,7 +167,7 @@ OHOS::Rosen::Drawing::BackendTexture MakeBackendTexture(
 } // namespace
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void RSRenderNode::OnRegister(const std::weak_ptr<RSContext>& context)
 {
@@ -2289,8 +2289,8 @@ void RSRenderNode::InitCacheSurface(Drawing::GPUContext* gpuContext, ClearCacheS
         cacheSurface_ = nullptr;
     }
 #ifdef RS_ENABLE_VK
-    if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
-        OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
+    if (Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::VULKAN ||
+        Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::DDGR) {
         cacheCleanupHelper_ = nullptr;
     }
 #endif
@@ -2324,16 +2324,16 @@ void RSRenderNode::InitCacheSurface(Drawing::GPUContext* gpuContext, ClearCacheS
         return;
     }
 #ifdef RS_ENABLE_GL
-    if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() != OHOS::Rosen::GpuApiType::VULKAN &&
-        OHOS::Rosen::RSSystemProperties::GetGpuApiType() != OHOS::Rosen::GpuApiType::DDGR) {
+    if (Keels::Rosen::RSSystemProperties::GetGpuApiType() != Keels::Rosen::GpuApiType::VULKAN &&
+        Keels::Rosen::RSSystemProperties::GetGpuApiType() != Keels::Rosen::GpuApiType::DDGR) {
         Drawing::ImageInfo info = Drawing::ImageInfo::MakeN32Premul(width, height);
         std::scoped_lock<std::recursive_mutex> lock(surfaceMutex_);
         cacheSurface_ = Drawing::Surface::MakeRenderTarget(gpuContext, true, info);
     }
 #endif
 #ifdef RS_ENABLE_VK
-    if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
-        OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
+    if (Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::VULKAN ||
+        Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::DDGR) {
         auto initCacheBackendTexture = MakeBackendTexture(width, height);
         auto vkTextureInfo = initCacheBackendTexture.GetTextureInfo().GetVKTextureInfo();
         if (!initCacheBackendTexture.IsValid() || !vkTextureInfo) {
@@ -2448,8 +2448,8 @@ std::shared_ptr<Drawing::Image> RSRenderNode::GetCompletedImage(
             return nullptr;
         }
 #ifdef RS_ENABLE_VK
-        if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
-            OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
+        if (Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::VULKAN ||
+            Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::DDGR) {
             if (!cacheCompletedSurface_ || !cacheCompletedCleanupHelper_) {
                 return nullptr;
             }
@@ -2463,16 +2463,16 @@ std::shared_ptr<Drawing::Image> RSRenderNode::GetCompletedImage(
         Drawing::TextureOrigin origin = Drawing::TextureOrigin::BOTTOM_LEFT;
         Drawing::BitmapFormat info = Drawing::BitmapFormat { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
 #ifdef RS_ENABLE_GL
-        if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() != OHOS::Rosen::GpuApiType::VULKAN &&
-            OHOS::Rosen::RSSystemProperties::GetGpuApiType() != OHOS::Rosen::GpuApiType::DDGR) {
+        if (Keels::Rosen::RSSystemProperties::GetGpuApiType() != Keels::Rosen::GpuApiType::VULKAN &&
+            Keels::Rosen::RSSystemProperties::GetGpuApiType() != Keels::Rosen::GpuApiType::DDGR) {
             image->BuildFromTexture(
                 *canvas.GetGPUContext(), cacheCompletedBackendTexture_.GetTextureInfo(), origin, info, nullptr);
         }
 #endif
 
 #ifdef RS_ENABLE_VK
-        if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
-            OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
+        if (Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::VULKAN ||
+            Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::DDGR) {
             image->BuildFromTexture(*canvas.GetGPUContext(), cacheCompletedBackendTexture_.GetTextureInfo(), origin,
                 info, nullptr, NativeBufferUtils::DeleteVkImage, cacheCompletedCleanupHelper_->Ref());
         }
@@ -2536,8 +2536,8 @@ std::shared_ptr<Drawing::Surface> RSRenderNode::GetCompletedCacheSurface(
         std::scoped_lock<std::recursive_mutex> lock(surfaceMutex_);
         if (releaseAfterGet) {
 #ifdef RS_ENABLE_VK
-            if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
-                OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
+            if (Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::VULKAN ||
+                Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::DDGR) {
                 cacheCompletedCleanupHelper_ = nullptr;
             }
 #endif
@@ -2569,8 +2569,8 @@ std::shared_ptr<Drawing::Surface> RSRenderNode::GetCacheSurface(
         std::scoped_lock<std::recursive_mutex> lock(surfaceMutex_);
         if (releaseAfterGet) {
 #ifdef RS_ENABLE_VK
-            if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
-                OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
+            if (Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::VULKAN ||
+                Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::DDGR) {
                 cacheCleanupHelper_ = nullptr;
             }
 #endif
@@ -3159,8 +3159,8 @@ void RSRenderNode::UpdateCompletedCacheSurface()
 #if (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
     std::swap(cacheBackendTexture_, cacheCompletedBackendTexture_);
 #ifdef RS_ENABLE_VK
-    if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
-        OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
+    if (Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::VULKAN ||
+        Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::DDGR) {
         std::swap(cacheCleanupHelper_, cacheCompletedCleanupHelper_);
     }
 #endif
@@ -3179,16 +3179,16 @@ void RSRenderNode::ClearCacheSurface(bool isClearCompletedCacheSurface)
     std::scoped_lock<std::recursive_mutex> lock(surfaceMutex_);
     cacheSurface_ = nullptr;
 #ifdef RS_ENABLE_VK
-    if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
-        OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
+    if (Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::VULKAN ||
+        Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::DDGR) {
         cacheCleanupHelper_ = nullptr;
     }
 #endif
     if (isClearCompletedCacheSurface) {
         cacheCompletedSurface_ = nullptr;
 #ifdef RS_ENABLE_VK
-        if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
-            OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
+        if (Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::VULKAN ||
+            Keels::Rosen::RSSystemProperties::GetGpuApiType() == Keels::Rosen::GpuApiType::DDGR) {
             cacheCompletedCleanupHelper_ = nullptr;
         }
 #endif
@@ -3739,4 +3739,4 @@ void SharedTransitionParam::InternalUnregisterSelf()
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

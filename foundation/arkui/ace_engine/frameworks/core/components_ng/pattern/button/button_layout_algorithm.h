@@ -22,7 +22,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/button/button_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT ButtonLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(ButtonLayoutAlgorithm, BoxLayoutAlgorithm);
 
@@ -52,6 +52,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(ButtonLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_BUTTON_BUTTON_LAYOUT_ALGORITHM_H

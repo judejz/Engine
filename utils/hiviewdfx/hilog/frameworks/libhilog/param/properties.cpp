@@ -37,7 +37,7 @@
 
 #include "properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 
@@ -557,4 +557,4 @@ int SetBufferSize(uint16_t type, bool persist, size_t size)
     return PropertySet(GetBufferSizePropName(type, persist), to_string(size));
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

@@ -15,9 +15,9 @@
 
 #include "base/ressched/ressched_report.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 ReportDataFunc LoadReportDataFunc()
 {
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

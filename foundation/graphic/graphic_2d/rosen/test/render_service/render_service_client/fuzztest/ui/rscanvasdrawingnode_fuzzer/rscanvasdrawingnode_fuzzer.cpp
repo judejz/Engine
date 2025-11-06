@@ -30,7 +30,7 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "pipeline/rs_canvas_render_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -190,17 +190,17 @@ bool DoCreateTextureExportRenderNodeInRT(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoRSCanvasDrawingNode(data, size);
-    OHOS::Rosen::DoCreate(data, size);
-    OHOS::Rosen::DoGetBitmap(data, size);
-    OHOS::Rosen::DoGetPixelmap(data, size);
-    OHOS::Rosen::DoResetSurface(data, size);
-    OHOS::Rosen::DoCreateTextureExportRenderNodeInRT(data, size);
+    Keels::Rosen::DoRSCanvasDrawingNode(data, size);
+    Keels::Rosen::DoCreate(data, size);
+    Keels::Rosen::DoGetBitmap(data, size);
+    Keels::Rosen::DoGetPixelmap(data, size);
+    Keels::Rosen::DoResetSurface(data, size);
+    Keels::Rosen::DoCreateTextureExportRenderNodeInRT(data, size);
     return 0;
 }

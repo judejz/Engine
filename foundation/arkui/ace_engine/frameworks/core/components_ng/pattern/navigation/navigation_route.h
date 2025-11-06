@@ -21,7 +21,7 @@
 #include "base/memory/referenced.h"
 #include "core/event/package/package_change_listener.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using NavigationLoadPageCallback = std::function<int32_t(
     const std::string& bundleName, const std::string& moduleName, const std::string& pageName, bool isSingleton)>;
 // navigation map info
@@ -71,6 +71,6 @@ public:
 protected:
     NavigationLoadPageCallback callback_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_PAGE_URL_CHECKER_H

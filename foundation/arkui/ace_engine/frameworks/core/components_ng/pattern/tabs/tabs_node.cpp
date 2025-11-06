@@ -26,7 +26,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 constexpr int32_t ANIMATION_DURATION_DEFAULT = 200;
@@ -297,4 +297,4 @@ std::string TabsNode::GetEdgeEffect() const
     }
     return ret;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

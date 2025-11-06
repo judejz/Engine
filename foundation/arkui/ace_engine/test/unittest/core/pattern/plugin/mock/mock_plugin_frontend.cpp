@@ -15,7 +15,7 @@
 
 #include "frameworks/bridge/plugin_frontend/plugin_frontend.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 PluginFrontend::~PluginFrontend() = default;
 
 void PluginFrontend::Destroy() {}
@@ -169,4 +169,4 @@ void PluginEventHandler::HandleSyncEvent(const EventMarker& eventMarker, const s
 void PluginEventHandler::HandleSyncEvent(
     const EventMarker& eventMarker, const std::string& componentId, const int32_t nodeId, const bool isDestroy)
 {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

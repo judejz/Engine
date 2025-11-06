@@ -18,7 +18,7 @@
 #include "base/log/log.h"
 #include "core/common/task_runner_adapter_factory.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<ThreadModelImpl> ThreadModelImpl::CreateThreadModel(
     bool useCurrentEventRunner, bool hasUiThread, bool hasGpuThread)
 {
@@ -38,8 +38,8 @@ std::unique_ptr<ThreadModelImpl> ThreadModelImpl::CreateThreadModel(
     // Create Taskrunners
     RefPtr<TaskRunnerAdapter> gpuRunner;
     RefPtr<TaskRunnerAdapter> uiRunner;
-
     RefPtr<TaskRunnerAdapter> platformRunner = TaskRunnerAdapterFactory::Create(useCurrentEventRunner, "");
+
     if (hasUiThread) {
         uiRunner = threadContainer.uiThread;
     } else {
@@ -64,4 +64,4 @@ const TaskRunners& ThreadModelImpl::GetTaskRunners() const
 ThreadModelImpl::ThreadModelImpl(ThreadContainer threadContainer, TaskRunners taskRunners)
     : threadContainer_(std::move(threadContainer)), taskRunners_(std::move(taskRunners))
 {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

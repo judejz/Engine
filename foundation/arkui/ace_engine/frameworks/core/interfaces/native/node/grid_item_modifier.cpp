@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/grid/grid_item_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 constexpr int32_t DEFAULT_GRID_ITEM_VALUE = 0;
 
@@ -124,4 +124,4 @@ const CJUIGridItemModifier* GetCJUIGridItemModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

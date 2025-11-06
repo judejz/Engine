@@ -21,7 +21,7 @@
 
 #include "base/utils/system_properties.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class KeyType : int32_t {
     MCC = 0,
     MNC = 1,
@@ -46,6 +46,6 @@ enum class CompareResult : int32_t {
     EQUAL_RES = 2,
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_RESOURCE_ACE_RES_DATA_STRUCT_H

@@ -15,13 +15,13 @@
 
 #include "convert.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTxt {
-std::shared_ptr<OHOS::Rosen::AdapterTxt::FontCollection> Convert(
-    const std::shared_ptr<OHOS::Rosen::FontCollection>& fontCollection)
+std::shared_ptr<Keels::Rosen::AdapterTxt::FontCollection> Convert(
+    const std::shared_ptr<Keels::Rosen::FontCollection>& fontCollection)
 {
-    return std::static_pointer_cast<OHOS::Rosen::AdapterTxt::FontCollection>(fontCollection);
+    return std::static_pointer_cast<Keels::Rosen::AdapterTxt::FontCollection>(fontCollection);
 }
 
 IndexAndAffinity Convert(const txt::Paragraph::PositionWithAffinity& pos)
@@ -142,4 +142,4 @@ txt::TextStyle Convert(const TextStyle& style)
 }
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

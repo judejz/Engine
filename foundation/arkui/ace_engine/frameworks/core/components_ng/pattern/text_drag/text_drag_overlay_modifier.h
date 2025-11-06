@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t TEXT_ANIMATION_DURATION = 300;
 constexpr Dimension TEXT_DRAG_DEFAULT_OFFSET = 8.0_vp;
 
@@ -33,7 +33,7 @@ class TextDragOverlayModifier : public OverlayModifier {
     DECLARE_ACE_TYPE(TextDragOverlayModifier, OverlayModifier);
 
 public:
-    explicit TextDragOverlayModifier(const WeakPtr<OHOS::Ace::NG::Pattern>& pattern);
+    explicit TextDragOverlayModifier(const WeakPtr<Keels::Ace::NG::Pattern>& pattern);
     ~TextDragOverlayModifier() override = default;
 
     virtual void StartFloatingAnimate()
@@ -101,6 +101,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(TextDragOverlayModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_DRAG_TEXT_DRAG_OVERLAY_MODIFIER_H

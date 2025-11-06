@@ -19,7 +19,7 @@
 #include "rosen_text/hm_symbol_txt.h"
 #include "symbol_engine/hm_symbol_txt.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void HmSymbolTxtFuzzTestInner01(HMSymbolTxt& symbol)
 {
@@ -214,13 +214,13 @@ bool HmSymbolTxtFuzzTest02(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::HmSymbolTxtFuzzTest01(data, size);
-    OHOS::Rosen::HmSymbolTxtFuzzTest02(data, size);
+    Keels::Rosen::HmSymbolTxtFuzzTest01(data, size);
+    Keels::Rosen::HmSymbolTxtFuzzTest02(data, size);
     return 0;
 }

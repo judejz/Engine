@@ -19,7 +19,7 @@
 #include "base/error/error_code.h"
 #include "core/components_ng/pattern/dialog/custom_dialog_controller_model_ng.h"
 
-namespace OHOS::Ace::NG::CustomDialog {
+namespace Keels::Ace::NG::CustomDialog {
 namespace {
 constexpr int32_t DEFAULT_DIALOG_ALIGNMENT = -1;
 constexpr uint32_t DEFAULT_MASK_COLOR = 0x33000000;
@@ -165,7 +165,7 @@ void ParseDialogProperties(DialogProperties& dialogProperties, ArkUIDialogHandle
 
     if (controllerHandler->onWillDismissCallByNDK) {
         dialogProperties.onWillDismissCallByNDK = [controllerHandler](int32_t reason) {
-            ArkUI_DialogDismissEvent event = { controllerHandler->userData, reason, false };
+            Keels_ArkUI_DialogDismissEvent event = { controllerHandler->userData, reason, false };
             controllerHandler->onWillDismissCallByNDK(&event);
             return event.BlockDismiss;
         };
@@ -326,7 +326,7 @@ ArkUI_Int32 RegisterOnWillDialogDismiss(ArkUIDialogHandle controllerHandler, boo
 }
 
 ArkUI_Int32 RegisterOnWillDialogDismissWithUserData(
-    ArkUIDialogHandle controllerHandler, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event))
+    ArkUIDialogHandle controllerHandler, void* userData, void (*callback)(Keels_ArkUI_DialogDismissEvent* event))
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->onWillDismissCallByNDK = callback;
@@ -334,4 +334,4 @@ ArkUI_Int32 RegisterOnWillDialogDismissWithUserData(
     return ERROR_CODE_NO_ERROR;
 }
 
-} // namespace OHOS::Ace::NG::CustomDialog
+} // namespace Keels::Ace::NG::CustomDialog

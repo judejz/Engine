@@ -19,11 +19,10 @@
 
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_shape_ffi.h"
-#include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components_ng/pattern/shape/rect_model.h"
 #include "core/components_ng/pattern/shape/rect_model_ng.h"
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 extern "C" {
 void FfiOHOSAceFrameworkRectCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
@@ -39,9 +38,12 @@ void FfiOHOSAceFrameworkRectCreate(double width, int32_t widthUnit, double heigh
 
 int64_t FfiOHOSAceFrameworkRectInsCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
-    OHOS::Ace::Dimension dWidth(width, static_cast<OHOS::Ace::DimensionUnit>(widthUnit));
-    OHOS::Ace::Dimension dHeight(height, static_cast<OHOS::Ace::DimensionUnit>(heightUnit));
-    auto ret_ = OHOS::FFI::FFIData::Create<OHOS::Ace::Framework::NativeRect>(dWidth, dHeight);
+    Keels::Ace::Dimension dWidth(width, static_cast<Keels::Ace::DimensionUnit>(widthUnit));
+    Keels::Ace::Dimension dHeight(height, static_cast<Keels::Ace::DimensionUnit>(heightUnit));
+    auto ret_ = Keels::FFI::FFIData::Create<Keels::Ace::Framework::NativeRect>(dWidth, dHeight);
+    if (ret_ == nullptr) {
+        return FFI_ERROR_CODE;
+    }
     return ret_->GetID();
 }
 
@@ -119,7 +121,7 @@ void FfiOHOSAceFrameworkRectSetRadiusTupleArray(VectorDoubleHandle voidWidthValu
 
 void FfiOHOSAceFrameworkRectSetInsRadiusWidth(int64_t shapeId, double radiusWidth, int32_t radiusWidthUnit)
 {
-    auto context = OHOS::FFI::FFIData::GetData<OHOS::Ace::Framework::NativeRect>(shapeId);
+    auto context = Keels::FFI::FFIData::GetData<Keels::Ace::Framework::NativeRect>(shapeId);
     if (context != nullptr) {
         Dimension dValue(radiusWidth, static_cast<DimensionUnit>(radiusWidthUnit));
         context->SetRadiusWidth(dValue);
@@ -130,7 +132,7 @@ void FfiOHOSAceFrameworkRectSetInsRadiusWidth(int64_t shapeId, double radiusWidt
 
 void FfiOHOSAceFrameworkRectSetInsRadiusHeight(int64_t shapeId, double radiusHeight, int32_t radiusHeightUnit)
 {
-    auto context = OHOS::FFI::FFIData::GetData<OHOS::Ace::Framework::NativeRect>(shapeId);
+    auto context = Keels::FFI::FFIData::GetData<Keels::Ace::Framework::NativeRect>(shapeId);
     if (context != nullptr) {
         Dimension dValue(radiusHeight, static_cast<DimensionUnit>(radiusHeightUnit));
         context->SetRadiusHeight(dValue);
@@ -141,7 +143,7 @@ void FfiOHOSAceFrameworkRectSetInsRadiusHeight(int64_t shapeId, double radiusHei
 
 void FfiOHOSAceFrameworkRectSetInsRadius(int64_t shapeId, double radius, int32_t radiusUnit)
 {
-    auto context = OHOS::FFI::FFIData::GetData<OHOS::Ace::Framework::NativeRect>(shapeId);
+    auto context = Keels::FFI::FFIData::GetData<Keels::Ace::Framework::NativeRect>(shapeId);
     if (context != nullptr) {
         Dimension dValue(radius, static_cast<DimensionUnit>(radiusUnit));
         context->SetRadius(dValue);

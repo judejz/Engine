@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class EglBundleMgrHelperTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -46,4 +46,4 @@ HWTEST_F(EglBundleMgrHelperTest, GetBundleInfoForSelf001, Level1)
     ASSERT_TRUE(result != ERR_OK);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -26,7 +26,7 @@
 #include "core/components_ng/render/adapter/rosen_render_surface.h"
 #include "core/components_ng/render/media_player.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RosenMediaPlayer : public MediaPlayer {
     DECLARE_ACE_TYPE(RosenMediaPlayer, NG::MediaPlayer)
 public:
@@ -55,7 +55,7 @@ public:
     int32_t Play() override;
     int32_t Pause() override;
     int32_t Stop() override;
-    int32_t Seek(int32_t mSeconds, OHOS::Ace::SeekMode mode) override;
+    int32_t Seek(int32_t mSeconds, Keels::Ace::SeekMode mode) override;
 
 private:
     // Interim programme
@@ -65,12 +65,12 @@ private:
     bool RelativePathPlay(const std::string& filePath);
     bool GetResourceId(const std::string& path, uint32_t& resId);
 
-    std::shared_ptr<OHOS::Media::Player> mediaPlayer_ = nullptr;
+    std::shared_ptr<Keels::Media::Player> mediaPlayer_ = nullptr;
     std::shared_ptr<MediaPlayerCallback> mediaPlayerCallback_ = nullptr;
     WeakPtr<NG::RosenRenderSurface> renderSurface_ = nullptr;
 
     ACE_DISALLOW_COPY_AND_MOVE(RosenMediaPlayer);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_ADAPTER_ROSEN_MEDIA_PLAYER_H

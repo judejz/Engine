@@ -21,7 +21,7 @@
 #include "core/event/ace_events.h"
 #include "core/event/back_end_event_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class EventTrigger final {
 public:
@@ -64,6 +64,6 @@ private:
     WeakPtr<AceEventHandler> handler_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_EVENT_TRIGGER_H

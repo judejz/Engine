@@ -39,7 +39,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 RefPtr<DragWindow> MOCK_DRAG_WINDOW;
 } // namespace
@@ -646,4 +646,4 @@ HWTEST_F(DragDropFuncWrapperTestNgCoverage, DragDropFuncWrapperTestNgCoverage028
     EXPECT_TRUE(option.options.borderRadius.has_value());
     EXPECT_FALSE(option.options.blurbgEffect.backGroundEffect.radius.IsValid());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,7 +20,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/hyperlink/hyperlink_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void HyperlinkModelNG::Create(const std::string& address, const std::string& content)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -106,4 +106,4 @@ void HyperlinkModelNG::SetResponseRegion(bool isUserSetResponseRegion)
     CHECK_NULL_VOID(textPattern);
     textPattern->SetIsUserSetResponseRegion(isUserSetResponseRegion);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

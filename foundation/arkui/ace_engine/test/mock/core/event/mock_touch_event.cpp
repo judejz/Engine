@@ -14,7 +14,7 @@
  */
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 Offset GetTouchEventOriginOffset(const TouchEvent& event)
 {
     return Offset();
@@ -26,4 +26,4 @@ TimeStamp GetTouchEventOriginTimeStamp(const TouchEvent& event)
 }
 
 void UpdatePressedKeyCodes(std::vector<KeyCode>& pressedKeyCodes) {}
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

@@ -17,7 +17,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 FontLoader::FontLoader(const std::string& familyName, const std::string& familySrc)
     : familyName_(familyName), familySrc_(familySrc)
@@ -26,21 +26,6 @@ FontLoader::FontLoader(const std::string& familyName, const std::string& familyS
 const std::string& FontLoader::GetFamilyName() const
 {
     return familyName_;
-}
-
-void FontLoader::SetOnLoaded(const WeakPtr<RenderNode>& node, const std::function<void()>& callback)
-{
-    CHECK_NULL_VOID(callback);
-    if (isLoaded_) {
-        callback();
-    } else {
-        callbacks_.emplace(node, callback);
-    }
-}
-
-void FontLoader::RemoveCallback(const WeakPtr<RenderNode>& node)
-{
-    callbacks_.erase(node);
 }
 
 void FontLoader::SetVariationChanged(const std::function<void()>& variationChanged)
@@ -63,4 +48,4 @@ void FontLoader::SetOnLoadedNG(const WeakPtr<NG::UINode>& node, const std::funct
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

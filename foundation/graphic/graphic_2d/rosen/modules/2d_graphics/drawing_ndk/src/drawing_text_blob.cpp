@@ -23,57 +23,57 @@
 #include "text/text_blob_builder.h"
 #include "utils/log.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 
 static std::mutex g_textBlobLockMutex;
 static std::unordered_map<void*, std::shared_ptr<TextBlob>> g_textBlobMap;
 
-static TextBlobBuilder* CastToTextBlobBuilder(OH_Drawing_TextBlobBuilder* cTextBlobBuilder)
+static TextBlobBuilder* CastToTextBlobBuilder(Keels_Drawing_TextBlobBuilder* cTextBlobBuilder)
 {
     return reinterpret_cast<TextBlobBuilder*>(cTextBlobBuilder);
 }
 
-static const Font& CastToFont(const OH_Drawing_Font& cFont)
+static const Font& CastToFont(const Keels_Drawing_Font& cFont)
 {
     return reinterpret_cast<const Font&>(cFont);
 }
 
-static TextBlob* CastToTextBlob(OH_Drawing_TextBlob* cTextBlob)
+static TextBlob* CastToTextBlob(Keels_Drawing_TextBlob* cTextBlob)
 {
     return reinterpret_cast<TextBlob*>(cTextBlob);
 }
 
-static const TextBlob* CastToTextBlob(const OH_Drawing_TextBlob* cTextBlob)
+static const TextBlob* CastToTextBlob(const Keels_Drawing_TextBlob* cTextBlob)
 {
     return reinterpret_cast<const TextBlob*>(cTextBlob);
 }
 
-static const Rect* CastToRect(const OH_Drawing_Rect* cRect)
+static const Rect* CastToRect(const Keels_Drawing_Rect* cRect)
 {
     return reinterpret_cast<const Rect*>(cRect);
 }
 
-static const Point CastToPoint(const OH_Drawing_Point2D& cPoint)
+static const Point CastToPoint(const Keels_Drawing_Point2D& cPoint)
 {
     return { cPoint.x, cPoint.y };
 }
 
-OH_Drawing_TextBlobBuilder* OH_Drawing_TextBlobBuilderCreate()
+Keels_Drawing_TextBlobBuilder* Keels_Drawing_TextBlobBuilderCreate()
 {
-    return (OH_Drawing_TextBlobBuilder*)new TextBlobBuilder;
+    return (Keels_Drawing_TextBlobBuilder*)new TextBlobBuilder;
 }
 
-OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromText(
-    const void* text, size_t byteLength, const OH_Drawing_Font* cFont, OH_Drawing_TextEncoding cTextEncoding)
+Keels_Drawing_TextBlob* Keels_Drawing_TextBlobCreateFromText(
+    const void* text, size_t byteLength, const Keels_Drawing_Font* cFont, Keels_Drawing_TextEncoding cTextEncoding)
 {
     if (text == nullptr || cFont == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    if (cTextEncoding < TEXT_ENCODING_UTF8 || cTextEncoding > TEXT_ENCODING_GLYPH_ID) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (cTextEncoding < KEELS_TEXT_ENCODING_UTF8 || cTextEncoding > KEELS_TEXT_ENCODING_GLYPH_ID) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return nullptr;
     }
     const Font& font = CastToFont(*cFont);
@@ -84,18 +84,18 @@ OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromText(
     }
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
     g_textBlobMap.insert({ textBlob.get(), textBlob });
-    return (OH_Drawing_TextBlob*)textBlob.get();
+    return (Keels_Drawing_TextBlob*)textBlob.get();
 }
 
-OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromPosText(const void* text, size_t byteLength,
-    OH_Drawing_Point2D* cPoints, const OH_Drawing_Font* cFont, OH_Drawing_TextEncoding cTextEncoding)
+Keels_Drawing_TextBlob* Keels_Drawing_TextBlobCreateFromPosText(const void* text, size_t byteLength,
+    Keels_Drawing_Point2D* cPoints, const Keels_Drawing_Font* cFont, Keels_Drawing_TextEncoding cTextEncoding)
 {
     if (text == nullptr || cFont == nullptr || cPoints == nullptr || byteLength == 0) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    if (cTextEncoding < TEXT_ENCODING_UTF8 || cTextEncoding > TEXT_ENCODING_GLYPH_ID) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (cTextEncoding < KEELS_TEXT_ENCODING_UTF8 || cTextEncoding > KEELS_TEXT_ENCODING_GLYPH_ID) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return nullptr;
     }
     const Font& font = CastToFont(*cFont);
@@ -119,18 +119,18 @@ OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromPosText(const void* text, size
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
     g_textBlobMap.insert({ textBlob.get(), textBlob });
     delete[] pts;
-    return (OH_Drawing_TextBlob*)textBlob.get();
+    return (Keels_Drawing_TextBlob*)textBlob.get();
 }
 
-OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromString(
-    const char* str, const OH_Drawing_Font* cFont, OH_Drawing_TextEncoding cTextEncoding)
+Keels_Drawing_TextBlob* Keels_Drawing_TextBlobCreateFromString(
+    const char* str, const Keels_Drawing_Font* cFont, Keels_Drawing_TextEncoding cTextEncoding)
 {
     if (str == nullptr || cFont == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    if (cTextEncoding < TEXT_ENCODING_UTF8 || cTextEncoding > TEXT_ENCODING_GLYPH_ID) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (cTextEncoding < KEELS_TEXT_ENCODING_UTF8 || cTextEncoding > KEELS_TEXT_ENCODING_GLYPH_ID) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return nullptr;
     }
     const Font& font = CastToFont(*cFont);
@@ -140,59 +140,59 @@ OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromString(
     }
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
     g_textBlobMap.insert({ textBlob.get(), textBlob });
-    return (OH_Drawing_TextBlob*)textBlob.get();
+    return (Keels_Drawing_TextBlob*)textBlob.get();
 }
 
-void OH_Drawing_TextBlobGetBounds(OH_Drawing_TextBlob* cTextBlob, OH_Drawing_Rect* cRect)
+void Keels_Drawing_TextBlobGetBounds(Keels_Drawing_TextBlob* cTextBlob, Keels_Drawing_Rect* cRect)
 {
     Rect* outRect = const_cast<Rect*>(CastToRect(cRect));
     if (outRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     TextBlob* textblob = CastToTextBlob(cTextBlob);
     if (textblob == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     std::shared_ptr<Rect> rect = textblob->Bounds();
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     *outRect = Rect(rect->GetLeft(), rect->GetTop(), rect->GetRight(), rect->GetBottom());
 }
 
-uint32_t OH_Drawing_TextBlobUniqueID(const OH_Drawing_TextBlob* cTextBlob)
+uint32_t Keels_Drawing_TextBlobUniqueID(const Keels_Drawing_TextBlob* cTextBlob)
 {
     if (cTextBlob == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0;
     }
     const TextBlob* textblob = CastToTextBlob(cTextBlob);
     return textblob->UniqueID();
 }
 
-const OH_Drawing_RunBuffer* OH_Drawing_TextBlobBuilderAllocRunPos(OH_Drawing_TextBlobBuilder* cTextBlobBuilder,
-    const OH_Drawing_Font* cFont, int32_t count, const OH_Drawing_Rect* cRect)
+const Keels_Drawing_RunBuffer* Keels_Drawing_TextBlobBuilderAllocRunPos(Keels_Drawing_TextBlobBuilder* cTextBlobBuilder,
+    const Keels_Drawing_Font* cFont, int32_t count, const Keels_Drawing_Rect* cRect)
 {
     if (cFont == nullptr || count <= 0) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
     TextBlobBuilder* textBlobBuilder = CastToTextBlobBuilder(cTextBlobBuilder);
     if (textBlobBuilder == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    return (const OH_Drawing_RunBuffer*)&textBlobBuilder->AllocRunPos(CastToFont(*cFont), count, CastToRect(cRect));
+    return (const Keels_Drawing_RunBuffer*)&textBlobBuilder->AllocRunPos(CastToFont(*cFont), count, CastToRect(cRect));
 }
 
-OH_Drawing_TextBlob* OH_Drawing_TextBlobBuilderMake(OH_Drawing_TextBlobBuilder* cTextBlobBuilder)
+Keels_Drawing_TextBlob* Keels_Drawing_TextBlobBuilderMake(Keels_Drawing_TextBlobBuilder* cTextBlobBuilder)
 {
     TextBlobBuilder* textBlobBuilder = CastToTextBlobBuilder(cTextBlobBuilder);
     if (textBlobBuilder == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
     std::shared_ptr<TextBlob> textBlob = textBlobBuilder->Make();
@@ -201,10 +201,10 @@ OH_Drawing_TextBlob* OH_Drawing_TextBlobBuilderMake(OH_Drawing_TextBlobBuilder* 
     }
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
     g_textBlobMap.insert({ textBlob.get(), textBlob });
-    return (OH_Drawing_TextBlob*)textBlob.get();
+    return (Keels_Drawing_TextBlob*)textBlob.get();
 }
 
-void OH_Drawing_TextBlobDestroy(OH_Drawing_TextBlob* cTextBlob)
+void Keels_Drawing_TextBlobDestroy(Keels_Drawing_TextBlob* cTextBlob)
 {
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
     auto it = g_textBlobMap.find(cTextBlob);
@@ -214,7 +214,7 @@ void OH_Drawing_TextBlobDestroy(OH_Drawing_TextBlob* cTextBlob)
     g_textBlobMap.erase(it);
 }
 
-void OH_Drawing_TextBlobBuilderDestroy(OH_Drawing_TextBlobBuilder* cTextBlobBuilder)
+void Keels_Drawing_TextBlobBuilderDestroy(Keels_Drawing_TextBlobBuilder* cTextBlobBuilder)
 {
     if (!cTextBlobBuilder) {
         return;

@@ -22,7 +22,7 @@
 
 #include "drawing_shadow_layer.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -44,20 +44,20 @@ void NativeShadowLayerTest(const uint8_t* data, size_t size)
     float x = GetObject<float>();
     float y = GetObject<float>();
 
-    OH_Drawing_ShadowLayer* shadowLayer = OH_Drawing_ShadowLayerCreate(blurRadius, x, y, color);
-    OH_Drawing_ShadowLayer* shadowLayerTwo = OH_Drawing_ShadowLayerCreate(-blurRadius, x, y, color);
-    OH_Drawing_ShadowLayerDestroy(shadowLayer);
-    OH_Drawing_ShadowLayerDestroy(shadowLayerTwo);
+    Keels_Drawing_ShadowLayer* shadowLayer = Keels_Drawing_ShadowLayerCreate(blurRadius, x, y, color);
+    Keels_Drawing_ShadowLayer* shadowLayerTwo = Keels_Drawing_ShadowLayerCreate(-blurRadius, x, y, color);
+    Keels_Drawing_ShadowLayerDestroy(shadowLayer);
+    Keels_Drawing_ShadowLayerDestroy(shadowLayerTwo);
 }
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeShadowLayerTest(data, size);
+    Keels::Rosen::Drawing::NativeShadowLayerTest(data, size);
     return 0;
 }

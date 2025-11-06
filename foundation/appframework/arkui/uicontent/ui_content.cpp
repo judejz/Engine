@@ -17,7 +17,7 @@
 #include "base/log/log.h"
 #include "foundation/appframework/arkui/uicontent/ui_content.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 void UIContent::ShowDumpHelp(std::vector<std::string>& info)
 {
     info.emplace_back(" -element                       |show element tree");
@@ -45,4 +45,4 @@ void UIContent::RemoveUIContent(int32_t instanceId)
         LOGE("UIContent::RemoveUIContent Delegator is null, delegator is not initialized");
     }
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

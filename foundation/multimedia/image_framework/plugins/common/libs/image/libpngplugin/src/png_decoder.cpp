@@ -21,7 +21,7 @@
 #include "media_errors.h"
 #include "pngpriv.h"
 #include "pngstruct.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #endif
 
@@ -37,7 +37,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PngDecoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 using namespace Media;
@@ -211,7 +211,7 @@ uint32_t PngDecoder::Decode(uint32_t index, DecodeContext& context)
     return ret;
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 bool AllocBufferForShareType(DecodeContext& context, uint64_t byteCount)
 {
     if (byteCount == 0) {
@@ -271,7 +271,7 @@ bool AllocBufferForDmaType(DecodeContext& context, uint64_t byteCount, PngImageI
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return false;
     }
@@ -359,7 +359,7 @@ uint8_t* PngDecoder::AllocOutputBuffer(DecodeContext& context)
 {
     if (context.pixelsBuffer.buffer == nullptr) {
         uint64_t byteCount = static_cast<uint64_t>(pngImageInfo_.rowDataSize) * pngImageInfo_.height;
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
         if (context.allocatorType == Media::AllocatorType::SHARE_MEM_ALLOC) {
             if (!AllocBufferForShareType(context, byteCount)) {
                 IMAGE_LOGE("alloc output buffer for SHARE_MEM_ALLOC error.");
@@ -1133,4 +1133,4 @@ void PngDecoder::DealNinePatch(const PixelDecodeOptions& opts)
     }
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

@@ -20,7 +20,7 @@
 
 #include "testing_color_matrix.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingColorFilter {
 public:
     TestingColorFilter() = default;
@@ -51,5 +51,5 @@ public:
         return std::make_shared<TestingColorFilter>();
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_COLOR_FILTER_H

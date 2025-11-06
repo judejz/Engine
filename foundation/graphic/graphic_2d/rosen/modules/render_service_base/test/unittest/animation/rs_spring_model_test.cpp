@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSpringModelTest : public testing::Test {
 public:
@@ -387,4 +387,4 @@ HWTEST_F(RSSpringModelTest, RSSpringModelRRectTest001, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSSpringModelTest RSSpringModelRRectTest001 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

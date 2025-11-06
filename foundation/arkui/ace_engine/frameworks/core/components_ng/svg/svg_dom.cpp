@@ -21,6 +21,7 @@
 #include "core/components_ng/svg/parse/svg_fe_blend.h"
 #include "core/components_ng/svg/parse/svg_fe_flood.h"
 #include "core/components_ng/svg/svg_context.h"
+#include "bridge/common/dom/dom_type.h"
 #include "frameworks/core/components_ng/render/adapter/image_painter_utils.h"
 #include "frameworks/core/components_ng/render/drawing.h"
 #include "frameworks/core/components_ng/svg/parse/svg_animation.h"
@@ -48,7 +49,7 @@
 #include "frameworks/core/components_ng/svg/svg_fit_convertor.h"
 #include "frameworks/core/components_ng/svg/svg_ulils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 const char DOM_SVG_STYLE[] = "style";
@@ -371,4 +372,4 @@ void SvgDom::SetColorFilter(const std::optional<ImageColorFilter>& colorFilter)
 {
     colorFilter_ = colorFilter;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

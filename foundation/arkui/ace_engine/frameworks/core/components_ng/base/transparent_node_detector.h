@@ -19,7 +19,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TransparentNodeDetector {
 public:
     static constexpr uint8_t MAX_DETECT_COUNT = 2;
@@ -33,5 +33,5 @@ private:
     TransparentNodeDetector(const TransparentNodeDetector& instance) = delete;
     const TransparentNodeDetector& operator=(const TransparentNodeDetector& instance) = delete;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_TRANSPARENT_NODE_DETECTOR_H

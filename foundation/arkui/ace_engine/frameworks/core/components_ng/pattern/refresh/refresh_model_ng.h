@@ -24,7 +24,7 @@
 #include "frameworks/core/components_ng/pattern/refresh/refresh_model.h"
 #include "frameworks/core/components_ng/pattern/refresh/refresh_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT RefreshModelNG : public RefreshModel {
 public:
@@ -75,6 +75,6 @@ public:
     static bool GetPullToRefresh(FrameNode* frameNode);
     static void SetChangeEvent(FrameNode* frameNode, RefreshChangeEvent&& changeEvent);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_REFRESH_MODEL_NG_H

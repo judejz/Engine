@@ -21,7 +21,7 @@
 #include "core/animation/animation.h"
 #include "core/animation/curve.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 template<typename T>
 class PictureFrame : public AceType {
@@ -150,6 +150,6 @@ private:
     std::list<RefPtr<PictureFrame<T>>> pictures_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_PICTURE_ANIMATION_H

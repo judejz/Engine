@@ -30,7 +30,7 @@
 #include "core/common/recorder/node_data_cache.h"
 #include "core/components_ng/base/inspector.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 extern "C" ACE_FORCE_EXPORT void OHOS_ACE_RegisterUIEventObserver(
     const std::string& config, const std::shared_ptr<UIEventObserver>& observer)
 {
@@ -112,4 +112,4 @@ void DeInit()
     }
 }
 } // namespace Recorder
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

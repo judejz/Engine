@@ -16,7 +16,7 @@
 #include "ec_log.h"
 #include "program.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void Program::Compile(const std::string& vertexShader, const std::string& fragmentShader)
 {
@@ -75,4 +75,4 @@ void Program::CheckProgramLinkErrors(GLuint program)
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

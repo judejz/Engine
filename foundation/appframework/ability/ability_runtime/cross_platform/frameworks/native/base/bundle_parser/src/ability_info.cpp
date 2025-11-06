@@ -25,7 +25,7 @@
 #include "json_util.h"
 #include "nlohmann/json.hpp"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace {
 const std::string JSON_KEY_PACKAGE = "package";
@@ -350,4 +350,4 @@ void from_json(const nlohmann::json& jsonObject, AbilityInfo& abilityInfo)
     }
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

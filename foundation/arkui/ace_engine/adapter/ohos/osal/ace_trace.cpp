@@ -22,7 +22,7 @@
 #include "base/utils/system_properties.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 static constexpr uint64_t ACE_TRACE_COMMERCIAL = HITRACE_TAG_ACE | HITRACE_TAG_COMMERCIAL;
 static constexpr uint64_t ANIMATION_TRACE_COMMERCIAL = HITRACE_TAG_ANIMATION | HITRACE_TAG_COMMERCIAL;
@@ -100,4 +100,4 @@ void AceCountTrace(const char* key, int32_t count)
     std::string keyStr(key);
     CountTrace(HITRACE_TAG_ACE, keyStr, count);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

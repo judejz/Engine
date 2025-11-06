@@ -25,13 +25,12 @@
 #include "base/utils/measure_util.h"
 #include "core/common/frontend.h"
 #include "core/common/js_message_dispatcher.h"
-#include "core/components/dialog/dialog_component.h"
 #include "core/pipeline/pipeline_base.h"
 #include "frameworks/bridge/common/accessibility/accessibility_node_manager.h"
 #include "frameworks/bridge/common/manifest/manifest_parser.h"
 #include "frameworks/bridge/common/utils/pipeline_context_holder.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 enum class AlertState { USER_CANCEL = 0, USER_CONFIRM, RECOVERY };
 
@@ -157,6 +156,6 @@ private:
     IsPagePathInvalidCallback isPagePathInvalidCallback_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_JS_FRONTEND_FRONTEND_DELEGATE_IMPL_H

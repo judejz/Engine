@@ -27,7 +27,7 @@
 
 #include "common/rs_background_thread.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -161,22 +161,22 @@ bool DoCleanGrResource(const uint8_t* data, size_t size)
 }
 #endif
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoPostTask(data, size);     // PostTask
-    OHOS::Rosen::DoPostSyncTask(data, size); // PostSyncTask
+    Keels::Rosen::DoPostTask(data, size);     // PostTask
+    Keels::Rosen::DoPostSyncTask(data, size); // PostSyncTask
 #if defined(RS_ENABLE_UNI_RENDER) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
 #ifdef RS_ENABLE_GL
-    OHOS::Rosen::DoCreateShareEglContext(data, size); // CreateShareEglContext
+    Keels::Rosen::DoCreateShareEglContext(data, size); // CreateShareEglContext
 #endif
-    OHOS::Rosen::DoInitRenderContext(data, size);     // InitRenderContext
-    OHOS::Rosen::DoGetShareGPUContext(data, size);    // GetShareGPUContext
-    OHOS::Rosen::DoCreateShareGPUContext(data, size); // CreateShareGPUContext
-    OHOS::Rosen::DoCleanGrResource(data, size);       // CleanGrResource
+    Keels::Rosen::DoInitRenderContext(data, size);     // InitRenderContext
+    Keels::Rosen::DoGetShareGPUContext(data, size);    // GetShareGPUContext
+    Keels::Rosen::DoCreateShareGPUContext(data, size); // CreateShareGPUContext
+    Keels::Rosen::DoCleanGrResource(data, size);       // CleanGrResource
 #endif
     return 0;
 }

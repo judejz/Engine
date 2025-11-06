@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/linear_layout/linear_layout_property.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT DataPickerLayoutProperty : public LinearLayoutProperty {
     DECLARE_ACE_TYPE(DataPickerLayoutProperty, LinearLayoutProperty);
@@ -46,6 +46,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(DataPickerLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DATE_PICKER_DATE_PICKER_LAYOUT_PROPERTY_H

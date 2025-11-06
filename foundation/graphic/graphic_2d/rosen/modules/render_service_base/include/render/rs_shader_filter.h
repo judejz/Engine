@@ -22,7 +22,7 @@
 #include "ge_visual_effect_container.h"
 #include "render/rs_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSPaintFilterCanvas;
 class RSB_EXPORT RSShaderFilter {
@@ -68,6 +68,6 @@ protected:
     uint32_t hash_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_SHADER_FILTER_H

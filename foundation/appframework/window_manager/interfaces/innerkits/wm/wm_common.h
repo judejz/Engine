@@ -18,7 +18,7 @@
 #include <map>
 #include <parcel.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using DisplayId = uint64_t;
 /**
@@ -332,5 +332,5 @@ public:
     }
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ROSEN_WM_COMMON_H

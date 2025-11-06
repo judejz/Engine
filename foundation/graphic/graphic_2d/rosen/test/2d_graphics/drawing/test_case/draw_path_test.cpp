@@ -14,7 +14,7 @@
  */
 #include "draw_path_test.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void DrawPathTest::OnTestFunctionCpu(Drawing::Canvas* canvas)
 {
@@ -50,4 +50,4 @@ void DrawPathTest::OnTestPerformance(Drawing::Canvas* canvas)
     canvas->DetachPen();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

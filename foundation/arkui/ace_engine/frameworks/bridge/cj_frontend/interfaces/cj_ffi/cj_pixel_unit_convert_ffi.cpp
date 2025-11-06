@@ -17,10 +17,10 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/common/container.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 extern "C" {
 double FfiOHOSAceFrameworkVp2Px(double value)
 {
@@ -104,4 +104,4 @@ double FfiOHOSAceFrameworkPx2Lpx(double value)
     return value / designWidthScale;
 }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

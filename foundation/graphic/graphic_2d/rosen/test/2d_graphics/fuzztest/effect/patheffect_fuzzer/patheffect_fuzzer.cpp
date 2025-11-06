@@ -23,7 +23,7 @@
 #include "effect/path_effect.h"
 #include "utils/scalar.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 namespace {
@@ -80,12 +80,12 @@ bool PathEffectFuzzTest(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::PathEffectFuzzTest(data, size);
+    Keels::Rosen::Drawing::PathEffectFuzzTest(data, size);
     return 0;
 }

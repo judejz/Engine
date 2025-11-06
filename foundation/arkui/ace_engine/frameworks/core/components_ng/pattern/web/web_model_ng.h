@@ -19,7 +19,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/web/web_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using OnWebSyncFunc = std::function<bool(const std::shared_ptr<BaseEventInfo>& info)>;
 using OnWebAsyncFunc = std::function<void(const std::shared_ptr<BaseEventInfo>& info)>;
 using SetWebIdCallback = std::function<void(int32_t)>;
@@ -27,7 +27,7 @@ using SetHapPathCallback = std::function<void(const std::string&)>;
 using JsProxyCallback = std::function<void()>;
 using setPermissionClipboardCallback = std::function<void(const std::shared_ptr<BaseEventInfo>&)>;
 
-class ACE_EXPORT WebModelNG : public OHOS::Ace::WebModel {
+class ACE_EXPORT WebModelNG : public Keels::Ace::WebModel {
 public:
     void Create(const std::string& src, const RefPtr<WebController>& webController,
         RenderMode renderMode = RenderMode::ASYNC_RENDER, bool incognitoMode = false,
@@ -96,16 +96,16 @@ public:
     void SetWebDebuggingAccessEnabled(bool isWebDebuggingAccessEnabled) override;
 
     void SetOnDragStart(
-        std::function<NG::DragDropBaseInfo(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)>&&
+        std::function<NG::DragDropBaseInfo(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams)>&&
             onDragStart) override;
     void SetOnDragEnter(
-        std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragEnter) override;
+        std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragEnter) override;
     void SetOnDragMove(
-        std::function<void(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)>&& onDragMoveId)
+        std::function<void(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams)>&& onDragMoveId)
         override;
     void SetOnDragLeave(
-        std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragLeave) override;
-    void SetOnDrop(std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDropId) override;
+        std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDragLeave) override;
+    void SetOnDrop(std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>&& onDropId) override;
     void AddDragFrameNodeToManager();
     void SetPinchSmoothModeEnabled(bool isPinchSmoothModeEnabled) override;
     void SetWindowNewEvent(std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& jsCallback) override;
@@ -189,5 +189,5 @@ public:
     void SetEditMenuOptions(const NG::OnCreateMenuCallback&& onCreateMenuCallback,
         const NG::OnMenuItemClickCallback&& onMenuItemClick) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WEB_WEB_MODEL_NG_H

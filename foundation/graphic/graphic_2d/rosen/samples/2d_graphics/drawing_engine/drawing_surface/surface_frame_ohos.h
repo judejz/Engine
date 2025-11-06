@@ -19,7 +19,7 @@
 #include <surface.h>
 #include "surface_frame.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SurfaceFrameOhos : public SurfaceFrame {
 public:
@@ -54,5 +54,5 @@ protected:
     int32_t releaseFence_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

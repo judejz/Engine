@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class NativeDrawingColorTest : public testing::Test {
@@ -45,12 +45,12 @@ void NativeDrawingColorTest::TearDown() {}
  */
 HWTEST_F(NativeDrawingColorTest, NativeDrawingColorTest_color001, TestSize.Level1)
 {
-    OH_Drawing_Brush* brush1 = OH_Drawing_BrushCreate();
-    OH_Drawing_BrushSetAntiAlias(brush1, false);
-    EXPECT_EQ(OH_Drawing_BrushIsAntiAlias(brush1), false);
-    OH_Drawing_BrushSetColor(brush1, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
-    EXPECT_EQ(OH_Drawing_BrushGetColor(brush1), 0xFFFF0000);
+    Keels_Drawing_Brush* brush1 = Keels_Drawing_BrushCreate();
+    Keels_Drawing_BrushSetAntiAlias(brush1, false);
+    EXPECT_EQ(Keels_Drawing_BrushIsAntiAlias(brush1), false);
+    Keels_Drawing_BrushSetColor(brush1, Keels_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
+    EXPECT_EQ(Keels_Drawing_BrushGetColor(brush1), 0xFFFF0000);
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

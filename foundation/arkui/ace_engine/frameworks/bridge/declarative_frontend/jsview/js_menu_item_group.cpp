@@ -18,7 +18,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/menu/menu_item_group/menu_item_group_view.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSMenuItemGroup::Create(const JSCallbackInfo& info)
 {
     if (Container::IsCurrentUseNewPipeline()) {
@@ -86,4 +86,4 @@ void JSMenuItemGroup::JSBind(BindingTarget globalObj)
     JSClass<JSMenuItemGroup>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
     JSClass<JSMenuItemGroup>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

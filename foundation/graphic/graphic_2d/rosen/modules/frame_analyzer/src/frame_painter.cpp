@@ -21,7 +21,7 @@
 
 #include "frame_collector.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #undef LOG_DOMAIN
 #define LOG_DOMAIN 0xD001400
@@ -166,4 +166,4 @@ double FramePainter::SumTimesInMs(const struct FrameInfo& info)
     return sumMs;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

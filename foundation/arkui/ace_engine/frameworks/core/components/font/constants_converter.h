@@ -39,7 +39,7 @@ enum class TextDirection;
 enum class TextDecorationStyle;
 } // namespace txt
 #else
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 enum class FontWeight;
 enum class FontStyle;
 enum class TextAlign;
@@ -53,10 +53,10 @@ struct PlaceholderSpan;
 namespace Drawing {
 class RectF;
 } // namespace Drawing
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class FontWeight;
 enum class FontStyle;
@@ -98,37 +98,37 @@ txt::PlaceholderAlignment ConvertPlaceholderAlignment(PlaceholderAlignment textD
 void ConvertPlaceholderRun(const PlaceholderRun& span, txt::PlaceholderRun& txtSpan);
 
 #else
-OHOS::Rosen::FontWeight ConvertTxtFontWeight(FontWeight fontWeight);
+Keels::Rosen::FontWeight ConvertTxtFontWeight(FontWeight fontWeight);
 
-OHOS::Rosen::FontStyle ConvertTxtFontStyle(FontStyle fontStyle);
+Keels::Rosen::FontStyle ConvertTxtFontStyle(FontStyle fontStyle);
 
-OHOS::Rosen::TextBaseline ConvertTxtTextBaseline(TextBaseline textBaseline);
+Keels::Rosen::TextBaseline ConvertTxtTextBaseline(TextBaseline textBaseline);
 
-OHOS::Rosen::TextAlign ConvertTxtTextAlign(TextAlign textAlign);
+Keels::Rosen::TextAlign ConvertTxtTextAlign(TextAlign textAlign);
 
-OHOS::Rosen::TextDirection ConvertTxtTextDirection(TextDirection textDirection);
+Keels::Rosen::TextDirection ConvertTxtTextDirection(TextDirection textDirection);
 
-OHOS::Rosen::TextDecoration ConvertTxtTextDecoration(TextDecoration textDecoration);
+Keels::Rosen::TextDecoration ConvertTxtTextDecoration(TextDecoration textDecoration);
 
-OHOS::Rosen::TextDecorationStyle ConvertTxtTextDecorationStyle(TextDecorationStyle textDecorationStyle);
+Keels::Rosen::TextDecorationStyle ConvertTxtTextDecorationStyle(TextDecorationStyle textDecorationStyle);
 
 void ConvertTxtStyle(
-    const TextStyle& textStyle, const WeakPtr<PipelineBase>& context, OHOS::Rosen::TextStyle& txtStyle);
-void ConvertTxtStyle(const TextStyle& textStyle, OHOS::Rosen::TextStyle& txtStyle);
+    const TextStyle& textStyle, const WeakPtr<PipelineBase>& context, Keels::Rosen::TextStyle& txtStyle);
+void ConvertTxtStyle(const TextStyle& textStyle, Keels::Rosen::TextStyle& txtStyle);
 
-void ConvertSymbolTxtStyle(const TextStyle& textStyle, OHOS::Rosen::TextStyle& txtStyle);
+void ConvertSymbolTxtStyle(const TextStyle& textStyle, Keels::Rosen::TextStyle& txtStyle);
 
 Rect ConvertSkRect(const Rosen::Drawing::RectF& skRect);
 
-OHOS::Rosen::PlaceholderVerticalAlignment ConvertPlaceholderAlignment(PlaceholderAlignment textDecoration);
+Keels::Rosen::PlaceholderVerticalAlignment ConvertPlaceholderAlignment(PlaceholderAlignment textDecoration);
 
-void ConvertPlaceholderRun(const PlaceholderRun& span, OHOS::Rosen::PlaceholderSpan& txtSpan);
+void ConvertPlaceholderRun(const PlaceholderRun& span, Keels::Rosen::PlaceholderSpan& txtSpan);
 #endif
 
 SkColor ConvertSkColor(Color color);
 
 } // namespace Constants
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_FONT_CONSTANTS_CONVERTER_H

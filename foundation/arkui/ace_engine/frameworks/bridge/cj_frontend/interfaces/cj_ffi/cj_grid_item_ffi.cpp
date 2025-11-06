@@ -26,9 +26,9 @@
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 #include "frameworks/core/components_ng/base/view_stack_processor.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkGridItemCreate()
@@ -138,7 +138,7 @@ void FfiOHOSAceFrameworkGridItemOnSelect(void (*callback)(bool isSelected))
     auto lambda = CJLambda::Create(callback);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onSelectId = [node = targetNode, lambda](bool isSelected) {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         lambda(isSelected);
     };
     if (GridItemModel::GetInstance() == nullptr) {

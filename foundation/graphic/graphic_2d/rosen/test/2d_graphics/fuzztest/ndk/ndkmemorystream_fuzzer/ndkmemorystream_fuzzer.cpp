@@ -24,7 +24,7 @@
 
 #include "drawing_memory_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -50,26 +50,26 @@ void NativeDrawingMemoryStreamTest(const uint8_t* data, size_t size)
         str[i] = GetObject<char>();
     }
 
-    OH_Drawing_MemoryStream* memoryStream = OH_Drawing_MemoryStreamCreate(str, str_size, copyData);
-    OH_Drawing_MemoryStreamCreate(nullptr, 0, copyData);
+    Keels_Drawing_MemoryStream* memoryStream = Keels_Drawing_MemoryStreamCreate(str, str_size, copyData);
+    Keels_Drawing_MemoryStreamCreate(nullptr, 0, copyData);
 
     if (str != nullptr) {
         delete[] str;
         str = nullptr;
     }
 
-    OH_Drawing_MemoryStreamDestroy(memoryStream);
-    OH_Drawing_MemoryStreamDestroy(nullptr);
+    Keels_Drawing_MemoryStreamDestroy(memoryStream);
+    Keels_Drawing_MemoryStreamDestroy(nullptr);
 }
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingMemoryStreamTest(data, size);
+    Keels::Rosen::Drawing::NativeDrawingMemoryStreamTest(data, size);
     return 0;
 }

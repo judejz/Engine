@@ -24,7 +24,7 @@
 #undef LOG_TAG
 #define LOG_TAG "IncrementalPixelMap"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 static IncrementalDecodingState ConvertImageStateToIncrementalState(ImageDecodingState imageState)
@@ -129,4 +129,4 @@ void IncrementalPixelMap::DetachSource()
     imageSource_ = nullptr;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

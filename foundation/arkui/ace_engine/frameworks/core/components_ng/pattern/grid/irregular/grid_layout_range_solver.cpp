@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/grid/grid_layout_property.h"
 #include "core/components_ng/pattern/grid/irregular/grid_layout_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 GridLayoutRangeSolver::GridLayoutRangeSolver(GridLayoutInfo* info, LayoutWrapper* wrapper)
     : info_(info), wrapper_(wrapper)
 {
@@ -185,4 +185,4 @@ std::pair<int32_t, int32_t> GridLayoutRangeSolver::CheckMultiRow(const int32_t i
     }
     return { startLine, startItem };
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

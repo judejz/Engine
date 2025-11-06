@@ -35,7 +35,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const size_t ARRAY_SIZE = 1;
@@ -703,7 +703,7 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest027, TestSize.Lev
 HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest028, TestSize.Level1)
 {
     AccessibilityProperty accessibilityProperty;
-    uint32_t actions = static_cast<uint32_t>(ArkUI_AccessibilityActionType::ARKUI_ACCESSIBILITY_ACTION_COPY);
+    uint32_t actions = static_cast<uint32_t>(Keels_ArkUI_AccessibilityActionType::KEELS_ARKUI_ACCESSIBILITY_ACTION_COPY);
     accessibilityProperty.ResetAccessibilityActions();
     bool isDefined = accessibilityProperty.ActionsDefined(actions);
     EXPECT_FALSE(isDefined);
@@ -868,4 +868,4 @@ HWTEST_F(AccessibilityPropertyTestNg, AccessibilityPropertyTest032, TestSize.Lev
     auto result = accessibilityProperty.ProcessHoverTestRecursive(hoverPoint, root, path, debugInfo, recursiveParam);
     EXPECT_EQ(result, true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

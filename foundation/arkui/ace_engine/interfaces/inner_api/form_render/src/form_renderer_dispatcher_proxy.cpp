@@ -20,14 +20,14 @@
 
 #include "core/event/touch_event.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 FormRendererDispatcherProxy::FormRendererDispatcherProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IFormRendererDispatcher>(impl)
 {}
 
 void FormRendererDispatcherProxy::DispatchPointerEvent(
-    const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture)
+    const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture)
 {
     if (pointerEvent == nullptr) {
         HILOG_ERROR("%{public}s, pointerEvent is null", __func__);
@@ -251,4 +251,4 @@ void FormRendererDispatcherProxy::OnAccessibilityTransferHoverEvent(
     }
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

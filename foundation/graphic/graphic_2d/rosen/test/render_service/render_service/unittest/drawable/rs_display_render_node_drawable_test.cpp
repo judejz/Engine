@@ -31,9 +31,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr int32_t DEFAULT_CANVAS_SIZE = 100;
 constexpr NodeId DEFAULT_ID = 0xFFFF;
 
@@ -623,8 +623,8 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, SkipDisplayIfScreenOff002, TestSize.Le
     renderNode_->SetScreenId(screenId);
 
     auto screenManager = CreateOrGetScreenManager();
-    OHOS::Rosen::impl::RSScreenManager& screenManagerImpl =
-        static_cast<OHOS::Rosen::impl::RSScreenManager&>(*screenManager);
+    Keels::Rosen::impl::RSScreenManager& screenManagerImpl =
+        static_cast<Keels::Rosen::impl::RSScreenManager&>(*screenManager);
     screenManagerImpl.screenPowerStatus_[screenId] = ScreenPowerStatus::POWER_STATUS_ON;
     ASSERT_FALSE(displayDrawable_->SkipDisplayIfScreenOff());
     screenManagerImpl.screenPowerStatus_[screenId] = ScreenPowerStatus::POWER_STATUS_OFF;
@@ -649,8 +649,8 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, SkipDisplayIfScreenOff003, TestSize.Le
     renderNode_->SetScreenId(screenId);
 
     auto screenManager = CreateOrGetScreenManager();
-    OHOS::Rosen::impl::RSScreenManager& screenManagerImpl =
-        static_cast<OHOS::Rosen::impl::RSScreenManager&>(*screenManager);
+    Keels::Rosen::impl::RSScreenManager& screenManagerImpl =
+        static_cast<Keels::Rosen::impl::RSScreenManager&>(*screenManager);
     screenManager->MarkPowerOffNeedProcessOneFrame();
     screenManagerImpl.screenPowerStatus_[screenId] = ScreenPowerStatus::POWER_STATUS_OFF;
     ASSERT_FALSE(displayDrawable_->SkipDisplayIfScreenOff());
@@ -760,13 +760,13 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, ScaleAndRotateMirrorForWiredScreen, Te
     auto* screenManager = static_cast<impl::RSScreenManager*>(screenManagerPtr.GetRefPtr());
     VirtualScreenConfigs configs;
     ScreenId screenId = mirroredDrawable->renderParams_->GetScreenId();
-    auto screen = std::make_unique<OHOS::Rosen::impl::RSScreen>(configs);
+    auto screen = std::make_unique<Keels::Rosen::impl::RSScreen>(configs);
     screenManager->screens_.insert(std::make_pair(screenId, std::move(screen)));
     displayDrawable_->ScaleAndRotateMirrorForWiredScreen(*mirroredDrawable);
     ASSERT_FALSE(screenManager->screens_.empty());
 
     screenManager->screens_.clear();
-    auto screenPtr = std::make_unique<OHOS::Rosen::impl::RSScreen>(configs);
+    auto screenPtr = std::make_unique<Keels::Rosen::impl::RSScreen>(configs);
     screenPtr->screenRotation_ = ScreenRotation::ROTATION_90;
     screenManager->screens_.insert(std::make_pair(screenId, std::move(screenPtr)));
     auto mainScreenInfo = mirroredDrawable->renderParams_->GetScreenInfo();
@@ -775,7 +775,7 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, ScaleAndRotateMirrorForWiredScreen, Te
     ASSERT_FALSE(screenManager->screens_.empty());
 
     screenManager->screens_.clear();
-    auto managerPtr = std::make_unique<OHOS::Rosen::impl::RSScreen>(configs);
+    auto managerPtr = std::make_unique<Keels::Rosen::impl::RSScreen>(configs);
     managerPtr->screenRotation_ = ScreenRotation::ROTATION_270;
     screenManager->screens_.insert(std::make_pair(screenId, std::move(managerPtr)));
     mainScreenInfo.height = 1;
@@ -1146,4 +1146,4 @@ HWTEST_F(RSDisplayRenderNodeDrawableTest, SkipFrame, TestSize.Level1)
     res = displayDrawable_->SkipFrame(1, 2);
     ASSERT_FALSE(res);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

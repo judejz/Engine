@@ -21,14 +21,14 @@
 #include "base/image/drawing_lattice.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<DrawingLattice> DrawingLattice::CreateDrawingLattice(void* sptrAddr)
 {
 #ifndef USE_ROSEN_DRAWING
     return nullptr;
 #else
     CHECK_NULL_RETURN(sptrAddr, nullptr);
-    auto* jsLattice = reinterpret_cast<OHOS::Rosen::Drawing::JsLattice*>(sptrAddr);
+    auto* jsLattice = reinterpret_cast<Keels::Rosen::Drawing::JsLattice*>(sptrAddr);
     return AceType::MakeRefPtr<DrawingLatticePreview>(jsLattice->GetLattice());
 #endif
 }
@@ -39,7 +39,7 @@ RefPtr<DrawingLattice> DrawingLattice::CreateDrawingLatticeFromNative(void* sptr
     return nullptr;
 #else
     CHECK_NULL_RETURN(sptrAddr, nullptr);
-    auto* lattice = reinterpret_cast<std::shared_ptr<OHOS::Rosen::Drawing::Lattice>*>(sptrAddr);
+    auto* lattice = reinterpret_cast<std::shared_ptr<Keels::Rosen::Drawing::Lattice>*>(sptrAddr);
     return AceType::MakeRefPtr<DrawingLatticePreview>(*lattice);
 #endif
 }
@@ -52,4 +52,4 @@ void* DrawingLatticePreview::GetDrawingLatticeSptrAddr()
     return static_cast<void*>(&lattice_);
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

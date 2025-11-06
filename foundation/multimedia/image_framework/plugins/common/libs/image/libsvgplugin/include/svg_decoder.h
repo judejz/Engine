@@ -29,11 +29,11 @@
 #include "experimental/svg/model/SkSVGDOM.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 
-class SvgDecoder : public AbsImageDecoder, public OHOS::MultimediaPlugin::PluginClassBase {
+class SvgDecoder : public AbsImageDecoder, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     SvgDecoder();
     ~SvgDecoder();
@@ -77,5 +77,5 @@ private:
     PixelDecodeOptions opts_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // SVG_DECODER_H

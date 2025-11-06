@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const double NUM_D1 = 1.0;
 const double NUM_D2 = 0.2;
@@ -80,4 +80,4 @@ HWTEST_F(QuaternionTest, QuaternionTest001, TestSize.Level1)
     EXPECT_DOUBLE_EQ(quaternion7.GetZ(), NUM_D3);
     EXPECT_DOUBLE_EQ(quaternion7.GetW(), NUM_D3);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

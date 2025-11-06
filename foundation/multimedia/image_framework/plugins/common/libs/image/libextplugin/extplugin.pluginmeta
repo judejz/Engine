@@ -5,7 +5,7 @@
   "libraryPath":"libextplugin.z.so",
   "classes": [
     {
-      "className":"OHOS::ImagePlugin::ExtDecoder",
+      "className":"Keels::ImagePlugin::ExtDecoder",
       "services": [
         {
           "interfaceID":2,
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "className":"OHOS::ImagePlugin::ExtEncoder",
+      "className":"Keels::ImagePlugin::ExtEncoder",
       "services": [
         {
           "interfaceID":3,

@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/pattern/navigation/navigation_stack.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class NavigationStack;
 class NavPathInfo : public virtual AceType {
     DECLARE_ACE_TYPE(NavPathInfo, AceType)
@@ -146,6 +146,6 @@ protected:
     bool isEmpty_ = false;
     WeakPtr<NavigationStack> navigationStack_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVROUTER_NAVDESTINATION_CONTEXT_H

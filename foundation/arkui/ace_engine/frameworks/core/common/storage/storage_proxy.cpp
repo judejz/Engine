@@ -16,7 +16,7 @@
 #include "base/utils/utils.h"
 #include "core/common/storage/storage_proxy.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 StorageProxy* StorageProxy::inst_ = nullptr;
 
@@ -51,4 +51,4 @@ RefPtr<Storage> StorageProxy::GetStorage(const std::string& sessionId,
     return distributedDelegate_->GetStorage(sessionId, std::move(notifier), taskExecutor);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

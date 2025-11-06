@@ -49,7 +49,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string TEST_TAG = "Test";
 constexpr int32_t NODE_ID = 143;
@@ -4333,4 +4333,4 @@ HWTEST_F(SelectOverlayTestNg, CreatExtensionMenu001, TestSize.Level1)
     EXPECT_NE(selectOverlayNode->selectMenu_, nullptr);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

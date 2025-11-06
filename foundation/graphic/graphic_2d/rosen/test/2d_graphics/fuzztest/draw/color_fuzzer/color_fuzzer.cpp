@@ -21,7 +21,7 @@
 #include "get_object.h"
 #include "draw/brush.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 bool ColorFuzzTest001(const uint8_t* data, size_t size)
@@ -145,15 +145,15 @@ bool ColorFuzzTest004(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::ColorFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::ColorFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::ColorFuzzTest003(data, size);
-    OHOS::Rosen::Drawing::ColorFuzzTest004(data, size);
+    Keels::Rosen::Drawing::ColorFuzzTest001(data, size);
+    Keels::Rosen::Drawing::ColorFuzzTest002(data, size);
+    Keels::Rosen::Drawing::ColorFuzzTest003(data, size);
+    Keels::Rosen::Drawing::ColorFuzzTest004(data, size);
     return 0;
 }

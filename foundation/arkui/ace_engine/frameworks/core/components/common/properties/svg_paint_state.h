@@ -24,7 +24,7 @@
 #include "frameworks/core/components/common/properties/paint_state.h"
 #include "frameworks/core/components/common/properties/text_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const char ATTR_NAME_FILL[] = "fill";
 const char ATTR_NAME_STROKE[] = "stroke";
@@ -40,12 +40,6 @@ const char ATTR_NAME_FILL_RULE_EVENODD[] = "evenodd";
 
 class FillState {
 public:
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-    {
-        color_.SetContextAndCallback(context, callback);
-        opacity_.SetContextAndCallback(context, callback);
-    }
-
     const AnimatableColor& GetColor() const
     {
         return color_;
@@ -155,14 +149,6 @@ protected:
 
 class StrokeState {
 public:
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-    {
-        lineWidth_.SetContextAndCallback(context, callback);
-        color_.SetContextAndCallback(context, callback);
-        opacity_.SetContextAndCallback(context, callback);
-        strokeDashOffset_.SetContextAndCallback(context, callback);
-    }
-
     const AnimatableColor& GetColor() const
     {
         return color_;
@@ -555,6 +541,6 @@ private:
     bool hasHref_ = false;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_SVG_PAINT_STATE_H

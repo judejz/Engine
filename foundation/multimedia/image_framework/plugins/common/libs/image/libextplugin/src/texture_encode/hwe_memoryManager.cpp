@@ -15,7 +15,7 @@
 
 #include "hwe_memoryManager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 HWE_ReturnVal HWE_InitMemoryManager(
     HWE_HANDLE* memoryHandle, const int32_t* outHandle, HWE_MallocCallback mallocFunc, HWE_FreeCallback freeFunc)
@@ -157,4 +157,4 @@ void* HWE_ReturnIfMallocZero(int& ret, int32_t* handle, size_t size, const char*
     return pointer;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

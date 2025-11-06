@@ -24,7 +24,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 using RegisterCallback = bool (*)(void*);
 
@@ -46,6 +46,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(PluginManagerJni);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_PLUGIN_MANAGER_PLUGIN_MANAGER_JNI_H

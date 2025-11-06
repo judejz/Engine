@@ -22,7 +22,7 @@
 #include "draw/surface.h"
 #include "effect/runtime_shader_builder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSPaintFilterCanvas;
 class RSDrawingFilter;
@@ -157,6 +157,6 @@ private:
     inline static int g_blurCnt = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PROPERTY_RS_PROPERTIES_PAINTER_H

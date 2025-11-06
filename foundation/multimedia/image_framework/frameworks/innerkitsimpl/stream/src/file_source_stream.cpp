@@ -24,7 +24,7 @@
 #include "image_utils.h"
 #include "media_errors.h"
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include <sys/mman.h>
 #define SUPPORT_MMAP
 #endif
@@ -35,7 +35,7 @@
 #undef LOG_TAG
 #define LOG_TAG "FileSourceStream"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 using namespace ImagePlugin;
@@ -390,4 +390,4 @@ int FileSourceStream::GetMMapFd()
     return mmapFd_;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

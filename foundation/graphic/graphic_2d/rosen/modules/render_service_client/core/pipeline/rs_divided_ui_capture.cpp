@@ -36,7 +36,7 @@
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 const int FAKE_WIDTH = 10;  // When the width and height of the node are not set, use the fake width
@@ -306,4 +306,4 @@ void RSDividedUICapture::RSDividedUICaptureVisitor::PrepareEffectRenderNode(RSEf
     PrepareChildren(node);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

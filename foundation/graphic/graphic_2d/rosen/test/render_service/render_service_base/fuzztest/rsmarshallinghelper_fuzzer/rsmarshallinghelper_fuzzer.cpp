@@ -32,7 +32,7 @@
 #include "transaction/rs_marshalling_helper.h"
 #include "transaction/rs_transaction_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace Drawing;
 
@@ -546,25 +546,25 @@ bool DoMarshallingHelper013(const uint8_t* data, size_t size)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoUnmarshalling(data, size);
-    OHOS::Rosen::DoMarshallingHelper001(data, size);
-    OHOS::Rosen::DoMarshallingHelper002(data, size);
-    OHOS::Rosen::DoMarshallingHelper003(data, size);
-    OHOS::Rosen::DoMarshallingHelper004(data, size);
-    OHOS::Rosen::DoMarshallingHelper005(data, size);
-    OHOS::Rosen::DoMarshallingHelper006(data, size);
-    OHOS::Rosen::DoMarshallingHelper007(data, size);
-    OHOS::Rosen::DoMarshallingHelper008(data, size);
-    OHOS::Rosen::DoMarshallingHelper009(data, size);
-    OHOS::Rosen::DoMarshallingHelper010(data, size);
-    OHOS::Rosen::DoMarshallingHelper011(data, size);
-    OHOS::Rosen::DoMarshallingHelper012(data, size);
-    OHOS::Rosen::DoMarshallingHelper013(data, size);
+    Keels::Rosen::DoUnmarshalling(data, size);
+    Keels::Rosen::DoMarshallingHelper001(data, size);
+    Keels::Rosen::DoMarshallingHelper002(data, size);
+    Keels::Rosen::DoMarshallingHelper003(data, size);
+    Keels::Rosen::DoMarshallingHelper004(data, size);
+    Keels::Rosen::DoMarshallingHelper005(data, size);
+    Keels::Rosen::DoMarshallingHelper006(data, size);
+    Keels::Rosen::DoMarshallingHelper007(data, size);
+    Keels::Rosen::DoMarshallingHelper008(data, size);
+    Keels::Rosen::DoMarshallingHelper009(data, size);
+    Keels::Rosen::DoMarshallingHelper010(data, size);
+    Keels::Rosen::DoMarshallingHelper011(data, size);
+    Keels::Rosen::DoMarshallingHelper012(data, size);
+    Keels::Rosen::DoMarshallingHelper013(data, size);
     return 0;
 }

@@ -15,13 +15,17 @@
 
 #include "cj_measure_ffi.h"
 
+#ifdef IOS_PLATFORM
+#include <stdlib.h>
+#else
 #include <malloc.h>
+#endif
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/cj_frontend/frontend/cj_frontend_abstract.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 namespace {
 std::vector<FontStyle> FONTSTYLE_TYPES = { FontStyle::NORMAL, FontStyle::ITALIC };

@@ -26,7 +26,7 @@
 #include "core/components/toggle/toggle_component.h"
 #include "core/components/toggle/toggle_theme.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void ToggleModelImpl::Create(NG::ToggleType toggleType, bool isOn)
 {
@@ -36,7 +36,7 @@ void ToggleModelImpl::Create(NG::ToggleType toggleType, bool isOn)
         if (!checkBoxTheme) {
             return;
         }
-        RefPtr<CheckboxComponent> checkboxComponent = AceType::MakeRefPtr<OHOS::Ace::CheckboxComponent>(checkBoxTheme);
+        RefPtr<CheckboxComponent> checkboxComponent = AceType::MakeRefPtr<Keels::Ace::CheckboxComponent>(checkBoxTheme);
         checkboxComponent->SetValue(isOn);
         checkboxComponent->SetMouseAnimationType(HoverAnimationType::NONE);
         auto horizontalPadding = checkBoxTheme->GetHotZoneHorizontalPadding();
@@ -49,7 +49,7 @@ void ToggleModelImpl::Create(NG::ToggleType toggleType, bool isOn)
         if (!switchTheme) {
             return;
         }
-        RefPtr<SwitchComponent> switchComponent = AceType::MakeRefPtr<OHOS::Ace::SwitchComponent>(switchTheme);
+        RefPtr<SwitchComponent> switchComponent = AceType::MakeRefPtr<Keels::Ace::SwitchComponent>(switchTheme);
         switchComponent->SetValue(isOn);
         switchComponent->SetMouseAnimationType(HoverAnimationType::NONE);
         auto horizontalPadding = switchTheme->GetHotZoneHorizontalPadding();
@@ -206,4 +206,4 @@ void ToggleModelImpl::Pop()
 {
     ViewStackProcessor::GetInstance()->Pop();
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

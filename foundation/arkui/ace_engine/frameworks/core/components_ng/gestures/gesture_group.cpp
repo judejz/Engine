@@ -19,7 +19,7 @@
 #include "core/components_ng/gestures/recognizers/parallel_recognizer.h"
 #include "core/components_ng/gestures/recognizers/sequenced_recognizer.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<NGGestureRecognizer> GestureGroup::CreateRecognizer()
 {
@@ -165,4 +165,4 @@ void GestureGroup::RemoveGesture(RefPtr<Gesture> gesture)
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

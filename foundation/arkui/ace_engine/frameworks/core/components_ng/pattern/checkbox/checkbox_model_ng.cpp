@@ -22,7 +22,7 @@
 #include "core/components_ng/property/calc_length.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<CheckBoxModel> CheckBoxModel::instance_ = nullptr;
 std::mutex CheckBoxModel::mutex_;
 
@@ -44,9 +44,9 @@ CheckBoxModel* CheckBoxModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float CHECK_BOX_MARK_SIZE_INVALID_VALUE = -1.0f;
 
 void CheckBoxModelNG::Create(
@@ -329,4 +329,4 @@ void CheckBoxModelNG::SetOnChange(FrameNode* frameNode, ChangeEvent&& onChange)
     eventHub->SetOnChange(std::move(onChange));
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

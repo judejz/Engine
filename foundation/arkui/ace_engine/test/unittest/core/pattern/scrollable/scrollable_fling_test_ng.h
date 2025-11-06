@@ -20,7 +20,7 @@
 
 #include "frameworks/core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ScrollableFlingTestNg : public testing::Test {
 public:
     void SetUp() override;
@@ -34,5 +34,5 @@ private:
     RefPtr<FrameNode> scroll_;
     RefPtr<FrameNode> mockScroll_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_TEST_CORE_PATTERN_SCROLLABLE_SCROLLABLE_TEST_NG_H

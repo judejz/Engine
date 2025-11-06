@@ -19,8 +19,9 @@
 
 #include "base/utils/utils.h"
 #include "core/components/common/properties/blend_mode.h"
+#include "bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 bool ConvertStrToSvgFeInType(const std::string& val, SvgFeInType& type)
 {
@@ -150,4 +151,4 @@ bool SvgFeComposite::ParseAndSetSpecializedAttr(const std::string& name, const s
     return SvgFe::ParseAndSetSpecializedAttr(name, value);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -21,7 +21,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/pattern/button/button_request_data.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT ButtonModel {
 public:
     static ButtonModel* GetInstance();
@@ -35,8 +35,8 @@ public:
     virtual void SetType(const int value) = 0;
     virtual void SetStateEffect(const bool stateEffect) = 0;
     virtual void SetLabelStyle(ButtonParameters& buttonParameters) {}
-    virtual void CreateWithLabel(const CreateWithPara& para, std::list<RefPtr<Component>>& buttonChildren) = 0;
-    virtual void Create(const CreateWithPara& para, std::list<RefPtr<Component>>& buttonChildren) = 0;
+    virtual void CreateWithLabel(const CreateWithPara& para) = 0;
+    virtual void Create(const CreateWithPara& para) = 0;
     virtual void CreateWithChild(const CreateWithPara& para) = 0;
     virtual void Padding(const NG::PaddingProperty& paddingNew, const Edge& paddingOld) = 0;
     virtual void OnClick(GestureEventFunc&& tapEventFunc, ClickEventFunc&& clickEventFunc) = 0;
@@ -60,6 +60,6 @@ private:
     static std::unique_ptr<ButtonModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_BUTTON_BUTTON_MODEL_H

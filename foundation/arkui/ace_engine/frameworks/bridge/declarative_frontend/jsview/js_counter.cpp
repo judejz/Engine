@@ -25,7 +25,7 @@
 #include "frameworks/bridge/declarative_frontend/ark_theme/theme_apply/js_counter_theme.h"
 #include "frameworks/core/components/counter/counter_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<CounterModel> CounterModel::instance_ = nullptr;
 std::mutex CounterModel::mutex_;
@@ -49,9 +49,9 @@ CounterModel* CounterModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSCounter::JSBind(BindingTarget globalObj)
 {
@@ -222,4 +222,4 @@ void JSCounter::Create()
     JSCounterTheme::ApplyTheme();
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

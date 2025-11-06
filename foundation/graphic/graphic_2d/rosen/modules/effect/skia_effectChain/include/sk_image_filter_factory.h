@@ -18,7 +18,7 @@
 
 #include "include/core/SkImageFilter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum class TileMode : int32_t { CLAMP = 0, REPEAT, MIRROR, DECAL };
@@ -39,5 +39,5 @@ public:
     static sk_sp<SkImageFilter> ApplyColorMatrix(const PixelColorMatrix& matrix);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // SKIMAGE_FILTER_FACTORY_H

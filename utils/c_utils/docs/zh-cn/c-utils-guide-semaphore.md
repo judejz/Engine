@@ -8,13 +8,13 @@
 
 `#include <semaphore_ex.h>`
 
-Inherits from OHOS::NoCopyable
+Inherits from Keels::NoCopyable
 
 ## 涉及功能
 
 #### 接口说明
 
-### OHOS::NamedSemaphore
+### Keels::NamedSemaphore
 
 | 返回值 | 名称                                                         |
 | ------ | ------------------------------------------------------------ |
@@ -31,7 +31,7 @@ Inherits from OHOS::NoCopyable
 | bool   | **Post**()<br/>释放信号量(信号量 +1)                         |
 | int    | **GetValue**() const<br/>获取信号的值                        |
 
-### OHOS::Semaphore 
+### Keels::Semaphore 
 
 | 返回值 | 名称                                                     |
 | ------ | -------------------------------------------------------- |
@@ -49,7 +49,7 @@ Inherits from OHOS::NoCopyable
 #include <chrono>
 #include "../include/semaphore_ex.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace std;
 
 constexpr int COUNT_MAX = 3;

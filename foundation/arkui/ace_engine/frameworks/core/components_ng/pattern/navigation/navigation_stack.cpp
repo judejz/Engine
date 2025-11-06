@@ -19,9 +19,8 @@
 
 #include "core/components_ng/pattern/navrouter/navdestination_group_node.h"
 #include "core/components_ng/pattern/navrouter/navrouter_group_node.h"
-#include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t NOT_EXIST = -1;
 }
@@ -441,4 +440,4 @@ std::vector<std::string> NavigationStack::DumpStackInfo() const
     }
     return dumpInfos;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

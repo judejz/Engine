@@ -22,7 +22,7 @@
 
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 class BufferHandleTest : public testing::Test {
 public:
     static constexpr HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001400, "graphicutils" };
@@ -118,7 +118,7 @@ HWTEST_F(BufferHandleTest, FreeBufferHandle001, Function | SmallTest | Level2)
  * Type: Function
  * Rank: Important(2)
  * EnvConditions: N/A
- * CaseDescription: OHOS::WriteBufferHandle
+ * CaseDescription: Keels::WriteBufferHandle
  */
 HWTEST_F(BufferHandleTest, WriteBufferHandle, Function | SmallTest | Level2)
 {
@@ -137,7 +137,7 @@ HWTEST_F(BufferHandleTest, WriteBufferHandle, Function | SmallTest | Level2)
  * Type: Function
  * Rank: Important(2)
  * EnvConditions: N/A
- * CaseDescription: OHOS::ReadBufferHandle
+ * CaseDescription: Keels::ReadBufferHandle
  */
 HWTEST_F(BufferHandleTest, ReadBufferHandle, Function | SmallTest | Level2)
 {
@@ -145,4 +145,4 @@ HWTEST_F(BufferHandleTest, ReadBufferHandle, Function | SmallTest | Level2)
 
     EXPECT_EQ(nullptr, ReadBufferHandle(parcel));
 }
-} // namespace OHOS
+} // namespace Keels

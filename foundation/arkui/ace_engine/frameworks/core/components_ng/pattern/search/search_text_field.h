@@ -18,7 +18,7 @@
 
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SearchTextFieldPattern final : public TextFieldPattern {
     DECLARE_ACE_TYPE(SearchTextFieldPattern, TextFieldPattern);
 
@@ -34,6 +34,6 @@ public:
     bool IsTextEditableForStylus() const override;
     bool IsNeedProcessAutoFill() override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SEARCH_SEARCH_TEXT_FIELD_PATTERN_H

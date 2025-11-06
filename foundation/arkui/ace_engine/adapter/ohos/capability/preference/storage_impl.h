@@ -22,7 +22,7 @@
 #include "core/common/storage/storage_interface.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class StorageImpl : public Storage {
     DECLARE_ACE_TYPE(StorageImpl, Storage);
 
@@ -62,5 +62,5 @@ private:
 class StorageProxyImpl : public StorageInterface {
     RefPtr<Storage> GetStorage() const override;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_PERFERENCE_STORAGE_IMPL_H

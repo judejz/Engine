@@ -19,7 +19,7 @@
 #include <cmath>
 #include <limits>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 typedef float scalar;
@@ -52,5 +52,5 @@ inline scalar ConvertRadiansToDegrees(scalar radians)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

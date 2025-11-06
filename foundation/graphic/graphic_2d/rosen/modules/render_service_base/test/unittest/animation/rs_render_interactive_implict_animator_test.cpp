@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderInteractiveImplictAnimatorTest : public testing::Test {
 public:
@@ -309,4 +309,4 @@ HWTEST_F(RSRenderInteractiveImplictAnimatorTest, SetFractionAnimator002, TestSiz
     GTEST_LOG_(INFO) << "RSRenderInteractiveImplictAnimatorTest SetFractionAnimator002 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

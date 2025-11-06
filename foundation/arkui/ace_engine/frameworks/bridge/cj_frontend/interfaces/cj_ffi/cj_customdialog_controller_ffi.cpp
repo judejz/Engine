@@ -19,9 +19,9 @@
 
 #include "core/pipeline_ng/pipeline_context.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 #ifdef DIALOG_COMPONENTS_SUPPORTED
 namespace {
@@ -32,7 +32,7 @@ const std::vector<DialogAlignment> DIALOG_ALIGNMENT = { DialogAlignment::TOP, Di
 } // namespace
 #endif
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
 void ParseCjCustomDialogControllerOffset(DimensionOffset& offset, NativeCustomDialogControllerOptions options)
 {
@@ -107,7 +107,7 @@ NativeCustomDialogController::NativeCustomDialogController(NativeCustomDialogCon
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     cancelFunction_ = CJLambda::Create(options.cancel);
     auto onCancel = [cjCallback = cancelFunction_, node = frameNode]() {
-        auto pipelineContext = PipelineContext::GetCurrentContext();
+        auto pipelineContext = NG::PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(pipelineContext);
         pipelineContext->UpdateCurrentActiveNode(node);
         cjCallback();
@@ -158,7 +158,7 @@ NativeCustomDialogController::NativeCustomDialogController(NativeCustomDialogCon
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     cancelFunction_ = CJLambda::Create(options.cancel);
     auto onCancel = [cjCallback = cancelFunction_, node = frameNode]() {
-        auto pipelineContext = PipelineContext::GetCurrentContext();
+        auto pipelineContext = NG::PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(pipelineContext);
         pipelineContext->UpdateCurrentActiveNode(node);
         cjCallback();
@@ -285,7 +285,7 @@ void NativeCustomDialogController::OpenDialog()
     auto containerId = ownerView_->GetInstanceId();
     ContainerScope containerScope(containerId);
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto pipelineContext = PipelineContext::GetCurrentContext();
+    auto pipelineContext = NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipelineContext);
     auto buildFunc = [builder = builderFunction_, node = frameNode, context = pipelineContext]() {
         {
@@ -337,7 +337,7 @@ void NativeCustomDialogController::CloseDialog()
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto cancelTask = ([cancelCallback = cancelFunction_, node = frameNode]() {
         if (cancelCallback) {
-            auto pipelineContext = PipelineContext::GetCurrentContext();
+            auto pipelineContext = NG::PipelineContext::GetCurrentContext();
             CHECK_NULL_VOID(pipelineContext);
             pipelineContext->UpdateCurrentActiveNode(node);
             cancelCallback();
@@ -348,7 +348,7 @@ void NativeCustomDialogController::CloseDialog()
         dialogs_, pending_, isShown_, std::move(cancelTask), dialogComponent_, customDialog_, dialogOperation_);
 #endif
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 int64_t FfiOHOSAceFrameworkCustomDialogControllerCtor(NativeCustomDialogControllerOptions options)

@@ -20,7 +20,7 @@
 #include <string>
 #include "color_space.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 #ifdef _WIN32
 #define NATIVEEXPORT __declspec(dllexport)
@@ -280,7 +280,7 @@ struct DecodeOptions {
     static constexpr uint32_t DEFAULT_SAMPLE_SIZE = 1;
     uint32_t sampleSize = DEFAULT_SAMPLE_SIZE;
     PixelFormat desiredPixelFormat = PixelFormat::UNKNOWN;
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     AllocatorType allocatorType = AllocatorType::HEAP_ALLOC;
 #else
     AllocatorType allocatorType = AllocatorType::DEFAULT;
@@ -290,7 +290,7 @@ struct DecodeOptions {
     bool editable = false;
     MemoryUsagePreference preference = MemoryUsagePreference::DEFAULT;
     SVGDecodeOptions SVGOpts;
-    std::shared_ptr<OHOS::ColorManager::ColorSpace> desiredColorSpaceInfo = nullptr;
+    std::shared_ptr<Keels::ColorManager::ColorSpace> desiredColorSpaceInfo = nullptr;
     bool preferDma = false;
     bool fastAstc = false;
     uint16_t invokeType = 0;
@@ -320,6 +320,6 @@ enum class AntiAliasingOption : int32_t {
     SPLINE = 9,         // SWS_SPLINE
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_INCLUDE_IMAGE_TYPE_H_

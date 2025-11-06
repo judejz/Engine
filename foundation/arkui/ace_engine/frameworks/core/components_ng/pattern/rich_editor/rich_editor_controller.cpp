@@ -16,7 +16,7 @@
 #include "core/components_ng/pattern/rich_editor/rich_editor_controller.h"
 
 #include "core/components_ng/pattern/rich_editor/rich_editor_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 int32_t RichEditorController::AddImageSpan(const ImageSpanOptions& options)
 {
     auto richEditorPattern = pattern_.Upgrade();
@@ -136,4 +136,4 @@ SelectionInfo RichEditorController::FromStyledString(RefPtr<SpanStringBase> span
     return richEditorPattern->FromStyledString(spanString);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

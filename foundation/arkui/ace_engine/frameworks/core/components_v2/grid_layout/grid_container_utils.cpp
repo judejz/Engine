@@ -21,7 +21,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 namespace {
 RefPtr<GridSizeInfo> ParseBreakpoints(const BreakPoints& breakpoints)
 {
@@ -60,31 +60,6 @@ GridSizeType GridContainerUtils::ProcessGridSizeType(
     int index = 0;
     for (const auto& cur : threshold->sizeInfo) {
         if (cur.ConvertToPx() > windowWidth) {
-            break;
-        }
-        index++;
-    }
-    return static_cast<GridSizeType>(index);
-}
-
-GridSizeType GridContainerUtils::ProcessGridSizeType(
-    const RefPtr<BreakPoints>& breakpoints, const Size& size, const RefPtr<PipelineContext>& pipeline)
-{
-    auto threshold = ParseBreakpoints(breakpoints);
-    double windowWidth = 0.0;
-    if (breakpoints->reference == BreakPointsReference::WindowSize) {
-        windowWidth = GridSystemManager::GetInstance().GetScreenWidth();
-        auto windowManager = pipeline->GetWindowManager();
-        auto mode = windowManager->GetWindowMode();
-        if (mode == WindowMode::WINDOW_MODE_FLOATING) {
-            windowWidth -= 2 * (CONTAINER_BORDER_WIDTH + CONTENT_PADDING).ConvertToPx();
-        }
-    } else {
-        windowWidth = size.Width();
-    }
-    int index = 0;
-    for (const auto& cur : threshold->sizeInfo) {
-        if (pipeline->NormalizeToPx(cur) > windowWidth) {
             break;
         }
         index++;
@@ -151,4 +126,4 @@ double GridContainerUtils::ProcessColumnWidth(const std::pair<double, double>& g
     return 0.0;
 }
 
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2

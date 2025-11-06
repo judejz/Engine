@@ -22,10 +22,10 @@
 #include "metadata.h"
 #include "png_exif_metadata_accessor.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 namespace {
 static const std::string IMAGE_INPUT_HW_PNG_PATH = "/data/local/tmp/image/test_hwmnote.png";
@@ -1254,4 +1254,4 @@ HWTEST_F(PngExifMetadataAccessorTest, WriteBlob004, TestSize.Level3)
     ASSERT_EQ(outputBuf.Size(), inputBuf.Size());
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

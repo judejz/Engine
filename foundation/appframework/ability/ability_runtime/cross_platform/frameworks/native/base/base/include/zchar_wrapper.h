@@ -18,7 +18,7 @@
 #include "base_obj.h"
 #include "refbase.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 class Char final : public Object, public IChar {
 public:
@@ -82,6 +82,6 @@ private:
     zchar value_;
 };
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif

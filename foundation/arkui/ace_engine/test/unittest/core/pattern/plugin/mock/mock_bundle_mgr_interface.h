@@ -19,7 +19,7 @@
 #include "bundle_mgr_interface.h"
 #include "gmock/gmock.h"
 
-namespace OHOS::AppExecFwk {
+namespace Keels::AppExecFwk {
 class MOCKIBundleMgr : public IBundleMgr {
 public:
     MOCKIBundleMgr() = default;
@@ -34,5 +34,5 @@ public:
     MOCK_METHOD4(QueryAbilityInfo, bool(const Want& want, int32_t flags, int32_t userId, AbilityInfo& abilityInfo));
     MOCK_METHOD0(AsObject, sptr<IRemoteObject>());
 };
-} // namespace OHOS::AppExecFwk
+} // namespace Keels::AppExecFwk
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_PATTERN_PLUGIN_MOCK_MOCK_BUNDLEMGR_BUNDLE_MGR_INTERFACE_H

@@ -20,22 +20,22 @@
 #include "window_hilog.h"
 #include "window_option.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 WindowStage::~WindowStage() {}
 
-#ifdef IOS_PLATFORM
-void WindowStage::Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, void* windowView)
-{
-    mainWindow_ = Window::Create(context, windowView);
-    context_ = context;
-    return;
-}
-#else
+#ifdef ANDROID_PLATFORM
 void WindowStage::Init(
     const std::shared_ptr<AbilityRuntime::Platform::Context>& context, jobject windowStageView, JNIEnv* env)
 {
     mainWindow_ = Window::Create(context, env, windowStageView);
+    context_ = context;
+    return;
+}
+#else
+void WindowStage::Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, void* windowView)
+{
+    mainWindow_ = Window::Create(context, windowView);
     context_ = context;
     return;
 }
@@ -70,11 +70,11 @@ std::vector<std::shared_ptr<Window>> WindowStage::GetSubWindow()
 }
 
 void WindowStage::UpdateConfigurationForAll(
-    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config)
+    const std::shared_ptr<Keels::AbilityRuntime::Platform::Configuration>& config)
 {
     if (mainWindow_ != nullptr) {
         mainWindow_->UpdateConfiguration(config);
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

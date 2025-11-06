@@ -15,7 +15,7 @@
 
 #include "core/common/window.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 Window::Window(std::unique_ptr<PlatformWindow> platformWindow) : platformWindow_(std::move(platformWindow)) {}
 
 void Window::OnVsync(uint64_t nanoTimestamp, uint32_t frameCount) {}
@@ -27,4 +27,4 @@ void Window::SetRootRenderNode(const RefPtr<RenderNode>& root) {}
 void Window::SetVsyncCallback(AceVsyncCallback&& callback) {}
 
 void Window::SetUiDvsyncSwitch(bool dvsyncSwitch) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

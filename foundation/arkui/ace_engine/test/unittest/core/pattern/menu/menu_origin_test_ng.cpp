@@ -63,9 +63,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr int32_t TARGET_ID = 3;
@@ -1130,7 +1130,7 @@ HWTEST_F(MenuTestNg, MenuViewTestNgSetMenuPlacement001, TestSize.Level1)
     std::vector<OptionParam> optionParams;
     optionParams.emplace_back("MenuItem", "", nullptr);
     MenuParam menuParam;
-    menuParam.placement = OHOS::Ace::Placement::TOP;
+    menuParam.placement = Keels::Ace::Placement::TOP;
     auto menuWrapperNode = MenuView::Create(std::move(optionParams), TARGET_ID, "", TYPE, menuParam);
     ASSERT_NE(menuWrapperNode, nullptr);
     ASSERT_EQ(menuWrapperNode->GetChildren().size(), 1);
@@ -1139,7 +1139,7 @@ HWTEST_F(MenuTestNg, MenuViewTestNgSetMenuPlacement001, TestSize.Level1)
     auto property = menuNode->GetLayoutProperty<MenuLayoutProperty>();
     ASSERT_NE(property, nullptr);
     EXPECT_TRUE(property->GetMenuPlacement().has_value());
-    EXPECT_EQ(property->GetMenuPlacement().value(), OHOS::Ace::Placement::TOP);
+    EXPECT_EQ(property->GetMenuPlacement().value(), Keels::Ace::Placement::TOP);
 }
 
 /**
@@ -1158,7 +1158,7 @@ HWTEST_F(MenuTestNg, MenuViewTestNgSetMenuPlacement002, TestSize.Level1)
         V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
     ASSERT_NE(textNode, nullptr);
     MenuParam menuParam;
-    menuParam.placement = OHOS::Ace::Placement::BOTTOM;
+    menuParam.placement = Keels::Ace::Placement::BOTTOM;
     menuParam.type = TYPE;
     auto menuWrapperNode = MenuView::Create(textNode, TARGET_ID, "", menuParam);
     ASSERT_NE(menuWrapperNode, nullptr);
@@ -1168,7 +1168,7 @@ HWTEST_F(MenuTestNg, MenuViewTestNgSetMenuPlacement002, TestSize.Level1)
     auto property = menuNode->GetLayoutProperty<MenuLayoutProperty>();
     ASSERT_NE(property, nullptr);
     EXPECT_TRUE(property->GetMenuPlacement().has_value());
-    EXPECT_EQ(property->GetMenuPlacement().value(), OHOS::Ace::Placement::BOTTOM);
+    EXPECT_EQ(property->GetMenuPlacement().value(), Keels::Ace::Placement::BOTTOM);
 }
 
 /**
@@ -2573,4 +2573,4 @@ HWTEST_F(MenuTestNg, MenuViewTestNg006, TestSize.Level1)
     ASSERT_NE(menuWrapperNode4, nullptr);
     EXPECT_EQ(menuWrapperNode4->GetChildren().size(), 2);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

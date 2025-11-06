@@ -6,3 +6,4 @@ __pycache__/
 */package.json
 third_party
 download_report.json
+compile_commands.json

@@ -27,7 +27,7 @@
 #include "log_timestamp.h"
 #include "log_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 constexpr int FLOW_CTL_NORAML = 0;
 constexpr int FLOW_CTL_DROPPED = -1;
@@ -77,4 +77,4 @@ int FlowCtrlDomain(const HilogMsg& hilogMsg)
     return ret;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

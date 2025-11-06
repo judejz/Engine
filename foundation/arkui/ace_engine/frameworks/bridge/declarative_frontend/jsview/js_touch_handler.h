@@ -21,14 +21,14 @@
 #include "frameworks/bridge/declarative_frontend/engine/functions/js_touch_function.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSTouchHandler {
 private:
     enum TouchEvent { DOWN, UP, MOVE, CANCEL };
 
 private:
-    RefPtr<OHOS::Ace::Component> component_;
+    RefPtr<Keels::Ace::Component> component_;
     RefPtr<JsTouchFunction> jsOnDownFunc_;
     RefPtr<JsTouchFunction> jsOnUpFunc_;
     RefPtr<JsTouchFunction> jsOnMoveFunc_;
@@ -38,7 +38,7 @@ public:
     JSTouchHandler() = default;
     virtual ~JSTouchHandler() {}
 
-    virtual RefPtr<OHOS::Ace::SingleChild> CreateComponent(const JSCallbackInfo& args);
+    virtual RefPtr<Keels::Ace::SingleChild> CreateComponent(const JSCallbackInfo& args);
 
     static void JSBind(BindingTarget globalObj);
 
@@ -48,5 +48,5 @@ public:
     void JsHandlerOnMove(const JSCallbackInfo& args);
     void JsHandlerOnCancel(const JSCallbackInfo& args);
 }; // JSTouchHandler
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_TOUCH_HANDLER_H

@@ -19,7 +19,7 @@
 #include "core/components_ng/base/common_configuration.h"
 #include "core/components_ng/pattern/button/button_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ButtonConfiguration : public CommonConfiguration {
 public:
     ButtonConfiguration(const std::string& label, bool pressed, bool enabled)
@@ -29,7 +29,7 @@ public:
     bool pressed_;
 };
 using ButtonMakeCallback = std::function<RefPtr<FrameNode>(const ButtonConfiguration& buttonConfiguration)>;
-class ACE_EXPORT ButtonModelNG : public OHOS::Ace::ButtonModel {
+class ACE_EXPORT ButtonModelNG : public Keels::Ace::ButtonModel {
 public:
     void SetFontSize(const Dimension& fontSize) override;
     void SetFontWeight(const Ace::FontWeight& fontWeight) override;
@@ -39,8 +39,8 @@ public:
     void SetType(const int value) override;
     void SetStateEffect(const bool stateEffect) override;
     void SetLabelStyle(ButtonParameters& buttonParameters) override;
-    void CreateWithLabel(const CreateWithPara& para, std::list<RefPtr<Component>>& buttonChildren) override;
-    void Create(const CreateWithPara& para, std::list<RefPtr<Component>>& buttonChildren) override;
+    void CreateWithLabel(const CreateWithPara& para) override;
+    void Create(const CreateWithPara& para) override;
     void CreateWithChild(const CreateWithPara& para) override;
     void Padding(const PaddingProperty& paddingNew, const Edge& paddingOld) override;
     void OnClick(GestureEventFunc&& tapEventFunc, ClickEventFunc&& clickEventFunc) override;
@@ -91,5 +91,5 @@ private:
     static void SetTypeAndStateEffect(const std::optional<ButtonType>& type, const std::optional<bool>& stateEffect);
     static void SetTextDefaultStyle(const RefPtr<FrameNode>& textNode, const std::string& label);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_BUTTON_BUTTON_MODEL_NG_H

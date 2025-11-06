@@ -15,7 +15,7 @@
 
 #include "brightness_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 BrightnessFilter::BrightnessFilter()
 {
@@ -71,4 +71,4 @@ std::string BrightnessFilter::GetFragmentShader()
     )SHADER";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

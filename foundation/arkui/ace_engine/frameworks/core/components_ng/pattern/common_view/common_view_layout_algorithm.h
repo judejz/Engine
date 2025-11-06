@@ -19,7 +19,7 @@
 #include "core/components_ng/layout/layout_algorithm.h"
 #include "core/components_ng/pattern/custom/custom_measure_layout_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT CommonViewLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(CommonViewLayoutAlgorithm, BoxLayoutAlgorithm);
 
@@ -37,6 +37,6 @@ public:
         layoutWrapper->GetGeometryNode()->SetFrameSize(frameSize);
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_COMMON_VIEW_COMMON_LAYOUT_ALGORITHM_H

@@ -22,10 +22,10 @@
 #include "log_tags.h"
 #include "media_errors.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 namespace {
 static const std::string IMAGE_INPUT1_DNG_PATH = "/data/local/tmp/image/test_dng_readmetadata001.dng";
@@ -648,4 +648,4 @@ HWTEST_F(DngExifMetadataAccessorTest, Read014, TestSize.Level3)
                      "HwMnoteSceneNightConf:10,HwMnoteSceneTextConf:11");
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

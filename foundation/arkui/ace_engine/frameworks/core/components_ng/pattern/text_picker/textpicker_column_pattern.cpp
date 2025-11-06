@@ -36,7 +36,7 @@
 #include "core/components_ng/pattern/text_picker/toss_animation_controller.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Dimension FONT_SIZE = Dimension(2.0);
 const Dimension FOCUS_SIZE = Dimension(1.0);
@@ -1718,4 +1718,4 @@ void TextPickerColumnPattern::SetCanLoop(bool isLoop)
         overscroller_.SetLoopTossOffset(toss->GetTossOffset());
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

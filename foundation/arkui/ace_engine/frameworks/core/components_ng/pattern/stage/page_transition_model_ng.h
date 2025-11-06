@@ -18,7 +18,7 @@
 
 #include "frameworks/core/components_ng/pattern/stage/page_transition_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT PageTransitionModelNG : public PageTransitionModel {
 public:
     PageTransitionModelNG() = default;
@@ -34,6 +34,6 @@ public:
     void Create() override;
     void Pop() override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_STAGE_PAGE_TRANSITION_MODEL_NG_H

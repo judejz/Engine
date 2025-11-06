@@ -24,7 +24,7 @@
 #include "memory/rs_dfx_string.h"
 #include "memory/rs_memory_track.h"
 
-namespace OHOS {
+namespace Keels {
 
 namespace Rosen {
 using TypefaceTuple = std::tuple<std::shared_ptr<Drawing::Typeface>, uint32_t>;
@@ -75,5 +75,5 @@ private:
     std::unordered_map<uint32_t, std::vector<uint64_t>> typefaceHashQueue_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_TYPEFACE_CACHE_H

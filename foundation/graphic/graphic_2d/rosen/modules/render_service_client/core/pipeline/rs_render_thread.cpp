@@ -81,7 +81,7 @@ static void SystemCallSetThreadName(const std::string& name)
 #endif
 }
 
-namespace OHOS {
+namespace Keels {
 
 namespace Rosen {
 namespace {
@@ -169,6 +169,22 @@ void StartRSRenderThread()
     RSRenderThread::Instance().Start();
 }
 
+#ifdef ROSEN_OHOS_KEELS
+void WaitForRSRenderThreadInit()
+{
+    RSRenderThread::Instance().WaitForInit();
+}
+
+void ResetRsRenderThreadWaitingFlag(){
+    RSRenderThread::Instance().ResetWaiting();
+}
+#endif
+
+void StopRSRenderThread()
+{
+    RSRenderThread::Instance().Stop();
+}
+
 void RSRenderThread::Start()
 {
     if (running_.load()) {
@@ -213,6 +229,7 @@ void RSRenderThread::Stop()
 
 void RSRenderThread::RecvTransactionData(std::unique_ptr<RSTransactionData>& transactionData)
 {
+    transactionData->DumpLog();
     {
         std::unique_lock<std::mutex> cmdLock(cmdMutex_);
         std::string str = "RecvCommands ptr:" + std::to_string(reinterpret_cast<uintptr_t>(transactionData.get()));
@@ -318,10 +335,12 @@ void RSRenderThread::RenderLoop()
         return;
     }
     receiver_->Init();
+
     if (hasSkipVsync_) {
         hasSkipVsync_ = false;
         RSRenderThread::Instance().RequestNextVSync();
     }
+
 #ifdef ROSEN_PREVIEW
     static auto onSizeChange = [&](int width, int height) {
         if (isRunning_) {
@@ -340,10 +359,13 @@ void RSRenderThread::RenderLoop()
 #endif
 
 #ifdef RES_CLINET_SCHED_ENABLE
-    auto ret = OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
+    auto ret = Keels::QOS::SetThreadQos(Keels::QOS::QosLevel::QOS_USER_INTERACTIVE);
     RS_LOGI("RSRenderThread: SetThreadQos retcode = %{public}d", ret);
 #endif
 
+#ifdef ROSEN_OHOS_KEELS
+    OnInitFinished();
+#endif
     if (runner_) {
         runner_->Run();
     }
@@ -530,6 +552,10 @@ void RSRenderThread::Render()
         ROSEN_LOGE("RSRenderThread::Render, rootNode is nullptr");
         return;
     }
+    ROSEN_LOGD("RSRenderThread::Render() dump root RSRenderNode");
+    std::string str = "";
+    rootNode->DumpTree(0, str);
+    ROSEN_LOGD(str.c_str());
     if (visitor_ == nullptr) {
         visitor_ = std::make_shared<RSRenderThreadVisitor>();
     }
@@ -580,4 +606,4 @@ void RSRenderThread::PostPreTask()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

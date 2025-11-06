@@ -27,7 +27,7 @@ extern "C" {
 #endif
 
 struct OH_ImageReceiverNative {
-    std::shared_ptr<OHOS::Media::ImageReceiver> ptrImgRcv;
+    std::shared_ptr<Keels::Media::ImageReceiver> ptrImgRcv;
 };
 
 struct OH_ImageReceiverOptions {
@@ -41,7 +41,7 @@ struct OH_ImageReceiverOptions {
     int32_t capacity = 0;
 };
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class ImageReceiverListener : public SurfaceBufferAvaliableListener {
 public:
@@ -63,7 +63,7 @@ public:
     OH_ImageReceiver_OnCallback callback_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 MIDK_EXPORT
 Image_ErrorCode OH_ImageReceiverOptions_Create(OH_ImageReceiverOptions** options)
@@ -152,7 +152,7 @@ Image_ErrorCode OH_ImageReceiverNative_Create(OH_ImageReceiverOptions* options, 
         return IMAGE_ALLOC_FAILED;
     }
 
-    rst->ptrImgRcv = OHOS::Media::ImageReceiver::CreateImageReceiver(
+    rst->ptrImgRcv = Keels::Media::ImageReceiver::CreateImageReceiver(
         options->width, options->height, options->format, options->capacity);
     if (!(rst->ptrImgRcv)) {
         delete rst;
@@ -219,7 +219,7 @@ Image_ErrorCode OH_ImageReceiverNative_ReadLatestImage(OH_ImageReceiverNative* r
         return IMAGE_ALLOC_FAILED;
     }
 
-    rst->imgNative = new OHOS::Media::NativeImage(surfaceBuffer, bufferProcessor, timestamp);
+    rst->imgNative = new Keels::Media::NativeImage(surfaceBuffer, bufferProcessor, timestamp);
     if (!(rst->imgNative)) {
         delete rst;
         IMAGE_LOGE("OH_ImageNative data create failed.");
@@ -262,7 +262,7 @@ Image_ErrorCode OH_ImageReceiverNative_ReadNextImage(OH_ImageReceiverNative* rec
         return IMAGE_ALLOC_FAILED;
     }
 
-    rst->imgNative = new OHOS::Media::NativeImage(surfaceBuffer, bufferProcessor, timestamp);
+    rst->imgNative = new Keels::Media::NativeImage(surfaceBuffer, bufferProcessor, timestamp);
     if (!(rst->imgNative)) {
         delete rst;
         IMAGE_LOGE("OH_ImageNative data create failed.");
@@ -286,7 +286,7 @@ Image_ErrorCode OH_ImageReceiverNative_On(OH_ImageReceiverNative* receiver, OH_I
         return IMAGE_BAD_PARAMETER;
     }
 
-    auto listener = std::make_shared<OHOS::Media::ImageReceiverListener>(receiver);
+    auto listener = std::make_shared<Keels::Media::ImageReceiverListener>(receiver);
     listener->callback_ = callback;
     receiver->ptrImgRcv->RegisterBufferAvaliableListener(listener);
     return IMAGE_SUCCESS;

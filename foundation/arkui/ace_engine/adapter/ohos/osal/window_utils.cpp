@@ -17,7 +17,7 @@
 
 #include "dm/dm_common.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 DeviceOrientation WindowUtils::GetDeviceOrientation(int32_t windowOrientation)
 {
     DeviceOrientation newOrientation =
@@ -27,4 +27,4 @@ DeviceOrientation WindowUtils::GetDeviceOrientation(int32_t windowOrientation)
             : DeviceOrientation::PORTRAIT;
     return newOrientation;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

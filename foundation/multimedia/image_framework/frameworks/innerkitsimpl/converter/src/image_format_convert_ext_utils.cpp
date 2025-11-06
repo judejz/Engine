@@ -43,7 +43,7 @@ constexpr int32_t PIXEL_MAP_MAX_RAM_SIZE = 600 * 1024 * 1024;
 
 #undef LOG_TAG
 #define LOG_TAG "ImageFormatConvertExt"
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static bool RGB565ToNV12P010NoManual(
     const uint8_t* srcBuffer, const RGBDataInfo& imageSize, uint8_t** destBuffer, size_t& destBufferSize)
@@ -2273,7 +2273,7 @@ static bool I420ToRGB(I420Info& i420, DestConvertParam& destParam, [[maybe_unuse
             break;
         case PixelFormat::RGB_565:
             converter.I420ToRGB565Matrix(i420.I420Y, i420.yStride, i420.I420U, i420.uStride, i420.I420V, i420.vStride,
-                destParam.slice[0], destParam.stride[0], static_cast<OHOS::OpenSourceLibyuv::ColorSpace>(colorSpace),
+                destParam.slice[0], destParam.stride[0], static_cast<Keels::OpenSourceLibyuv::ColorSpace>(colorSpace),
                 destParam.width, destParam.height);
             break;
         default:
@@ -2461,4 +2461,4 @@ bool ImageFormatConvertExtUtils::NV12ToRGB565(const uint8_t* srcBuffer, const YU
     return YuvTo420ToRGB(srcBuffer, yDInfo, PixelFormat::NV12, destInfo, colorSpace);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

@@ -15,17 +15,16 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_refresh_ffi.h"
 
-#include <cstdint>
-#include "base/log/ace_scoring_log.h"
+#include <optional>
+
 #include "cj_lambda.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
-#include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/components/refresh/refresh_theme.h"
-#include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/refresh/refresh_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkRefreshCreate(bool refreshing, double offsetValue, int32_t offsetUnit, int32_t friction)
@@ -90,7 +89,7 @@ void FfiOHOSAceFrameworkRefreshCreateWithChangeEvent(
     WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto changeEvent = [lambda = CJLambda::Create(callback), node = targetNode](const std::string& value) -> void {
         LOGI("FfiOHOSAceFrameworkRefreshCreateWithChangeEvent refreshing is %{public}s", value.c_str());
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         bool newValue = value == "true";
         lambda(newValue);
     };
@@ -114,6 +113,10 @@ void FfiOHOSAceFrameworkRefreshCreateWithChangeEvent(
 
 void FfiOHOSAceFrameworkRefreshPop()
 {
+    if (RefreshModel::GetInstance() == nullptr) {
+        LOGE("FfiOHOSAceFrameworkRefreshPop, Refresh Instance is null");
+        return;
+    }
     RefreshModel::GetInstance()->Pop();
 }
 
@@ -122,9 +125,13 @@ void FfiOHOSAceFrameworkRefreshOnStateChange(void (*callback)(const int32_t valu
     WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onStateChange = [func = CJLambda::Create(callback), node = targetNode](const int32_t& key) {
         LOGI("Refresh.OnStateChange");
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         func(key);
     };
+    if (RefreshModel::GetInstance() == nullptr) {
+        LOGE("FfiOHOSAceFrameworkRefreshOnStateChange, Refresh Instance is null");
+        return;
+    }
     RefreshModel::GetInstance()->SetOnStateChange(std::move(onStateChange));
 }
 
@@ -133,9 +140,74 @@ void FfiOHOSAceFrameworkRefreshOnRefreshing(void (*callback)())
     WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onRefreshing = [func = CJLambda::Create(callback), node = targetNode]() {
         LOGI("Refresh.OnRefreshing");
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         func();
     };
+    if (RefreshModel::GetInstance() == nullptr) {
+        LOGE("FfiOHOSAceFrameworkRefreshOnRefreshing, Refresh Instance is null");
+        return;
+    }
     RefreshModel::GetInstance()->SetOnRefreshing(std::move(onRefreshing));
+}
+
+void FfiOHOSAceFrameworkRefreshOnOffsetChange(void (*callback)(const float value))
+{
+    WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    auto onOffsetChange = [func = CJLambda::Create(callback), node = targetNode](const float value) {
+        LOGI("Refresh.OnRefreshing");
+        NG::PipelineContext::SetCallBackNode(node);
+        func(value);
+    };
+    if (RefreshModel::GetInstance() == nullptr) {
+        LOGE("FfiOHOSAceFrameworkRefreshOnOffsetChange, Refresh Instance is null");
+        return;
+    }
+    RefreshModel::GetInstance()->SetOnOffsetChange(std::move(onOffsetChange));
+}
+
+void FfiOHOSAceFrameworkRefreshOffset(double offsetValue, int32_t offsetUnit)
+{
+    if (RefreshModel::GetInstance() == nullptr) {
+        LOGE("FfiOHOSAceFrameworkRefreshOffset, Refresh Instance is null");
+        return;
+    }
+    RefreshModel::GetInstance()->SetRefreshOffset(
+        Dimension(offsetValue, static_cast<Keels::Ace::DimensionUnit>(offsetUnit)));
+}
+
+void FfiOHOSAceFrameworkRefreshPullToRefresh(bool value)
+{
+    if (RefreshModel::GetInstance() == nullptr) {
+        LOGE("FfiOHOSAceFrameworkRefreshPullToRefresh, Refresh Instance is null");
+    } else {
+        RefreshModel::GetInstance()->SetPullToRefresh(value);
+    }
+}
+
+void FfiOHOSAceFrameworkRefreshPullDownRatio(double ratio)
+{
+    float value = 0.0;
+    if (LessNotEqual(ratio, 0.0)) {
+        value = 0.0;
+    } else if (GreatNotEqual(ratio, 1.0)) {
+        value = 1.0;
+    }
+    value = ratio;
+    std::optional<float> ratioValue = value;
+    if (RefreshModel::GetInstance() == nullptr) {
+        LOGE("FfiOHOSAceFrameworkRefreshPullDownRatio, Refresh Instance is null");
+        return;
+    }
+    RefreshModel::GetInstance()->SetPullDownRatio(ratioValue);
+}
+
+void FfiOHOSAceFrameworkRefreshResetPullDownRatio()
+{
+    std::optional<float> ratioValue = std::nullopt;
+    if (RefreshModel::GetInstance() == nullptr) {
+        LOGE("FfiOHOSAceFrameworkRefreshResetPullDownRatio, Refresh Instance is null");
+        return;
+    }
+    RefreshModel::GetInstance()->SetPullDownRatio(ratioValue);
 }
 }

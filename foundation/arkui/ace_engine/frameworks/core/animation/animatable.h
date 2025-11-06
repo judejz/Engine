@@ -22,7 +22,7 @@
 #include "core/animation/curve.h"
 #include "core/animation/curves.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class AnimatableType {
     PROPERTY_WIDTH,
@@ -96,6 +96,6 @@ protected:
     RefPtr<Curve> curve_ = Curves::LINEAR;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_ANIMATABLE_H

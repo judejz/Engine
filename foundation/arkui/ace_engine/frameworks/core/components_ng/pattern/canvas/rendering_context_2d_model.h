@@ -23,7 +23,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/pattern/canvas/canvas_renderer_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class RenderingContext2DModel : public AceType {
     DECLARE_ACE_TYPE(RenderingContext2DModel, AceType)
 
@@ -164,5 +164,5 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(OffscreenCanvasRenderingContext2DModel);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CANVAS_RENDERING_CONTEXT_2D_MODEL_H

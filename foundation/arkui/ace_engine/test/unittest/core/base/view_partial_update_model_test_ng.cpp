@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ViewPartialUpdateModelTestNg : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -297,4 +297,4 @@ HWTEST_F(ViewPartialUpdateModelTestNg, ViewPartialUpdateModelTestNg009, TestSize
     auto stack = NG::ViewStackProcessor::GetInstance()->elementsStack_;
     EXPECT_TRUE(stack.empty());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

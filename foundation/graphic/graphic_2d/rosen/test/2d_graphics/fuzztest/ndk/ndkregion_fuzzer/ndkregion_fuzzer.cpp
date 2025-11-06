@@ -26,7 +26,7 @@
 #include "drawing_rect.h"
 #include "drawing_region.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -45,44 +45,44 @@ void NativeDrawingRegionTest001(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_Region* region = OH_Drawing_RegionCreate();
+    Keels_Drawing_Region* region = Keels_Drawing_RegionCreate();
     int32_t x = GetObject<int32_t>();
     int32_t y = GetObject<int32_t>();
-    OH_Drawing_RegionContains(nullptr, x, y);
-    OH_Drawing_RegionContains(region, x, y);
+    Keels_Drawing_RegionContains(nullptr, x, y);
+    Keels_Drawing_RegionContains(region, x, y);
 
-    OH_Drawing_Region* dst = OH_Drawing_RegionCreate();
+    Keels_Drawing_Region* dst = Keels_Drawing_RegionCreate();
     uint32_t op = GetObject<uint32_t>();
-    OH_Drawing_RegionOp(nullptr, dst, static_cast<OH_Drawing_RegionOpMode>(op % OPMODE_SIZE));
-    OH_Drawing_RegionOp(region, dst, static_cast<OH_Drawing_RegionOpMode>(op % OPMODE_SIZE));
+    Keels_Drawing_RegionOp(nullptr, dst, static_cast<Keels_Drawing_RegionOpMode>(op % OPMODE_SIZE));
+    Keels_Drawing_RegionOp(region, dst, static_cast<Keels_Drawing_RegionOpMode>(op % OPMODE_SIZE));
 
     float left = GetObject<float>();
     float top = GetObject<float>();
     float right = GetObject<float>();
     float bottom = GetObject<float>();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
-    OH_Drawing_RegionSetRect(nullptr, rect);
-    OH_Drawing_RegionSetRect(region, rect);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(left, top, right, bottom);
+    Keels_Drawing_RegionSetRect(nullptr, rect);
+    Keels_Drawing_RegionSetRect(region, rect);
 
-    OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_RegionSetPath(nullptr, path, dst);
-    OH_Drawing_RegionSetPath(region, path, dst);
+    Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+    Keels_Drawing_RegionSetPath(nullptr, path, dst);
+    Keels_Drawing_RegionSetPath(region, path, dst);
 
-    OH_Drawing_RegionDestroy(region);
-    OH_Drawing_RegionDestroy(dst);
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_PathDestroy(path);
-    OH_Drawing_RegionDestroy(nullptr);
+    Keels_Drawing_RegionDestroy(region);
+    Keels_Drawing_RegionDestroy(dst);
+    Keels_Drawing_RectDestroy(rect);
+    Keels_Drawing_PathDestroy(path);
+    Keels_Drawing_RegionDestroy(nullptr);
 }
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeDrawingRegionTest001(data, size);
+    Keels::Rosen::Drawing::NativeDrawingRegionTest001(data, size);
     return 0;
 }

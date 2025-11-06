@@ -26,7 +26,7 @@
 #include <surface.h>
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSRootRenderNode::RSRootRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, bool isTextureExportNode)
     : RSCanvasRenderNode(id, context, isTextureExportNode), dirtyManager_(std::make_shared<RSDirtyRegionManager>())
@@ -110,4 +110,4 @@ void RSRootRenderNode::Process(const std::shared_ptr<RSNodeVisitor>& visitor)
     visitor->ProcessRootRenderNode(*this);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

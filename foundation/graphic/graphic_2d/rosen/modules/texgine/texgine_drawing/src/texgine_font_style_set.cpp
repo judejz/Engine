@@ -15,7 +15,7 @@
 
 #include "texgine_font_style_set.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 TexgineFontStyleSet::TexgineFontStyleSet(RSFontStyleSet* set)
@@ -67,4 +67,4 @@ std::shared_ptr<TexgineTypeface> TexgineFontStyleSet::MatchStyle(std::shared_ptr
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

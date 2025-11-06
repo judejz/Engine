@@ -48,7 +48,7 @@
 #include "core/components_ng/pattern/grid/grid_pattern.h"
 #include "frameworks/core/components_ng/pattern/text_drag/text_drag_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string NODE_TAG("node");
 const OffsetF COORDINATE_OFFSET(20.0f, 20.0f);
@@ -76,6 +76,6 @@ public:
     static void SetUpTestSuite();
     static void TearDownTestSuite();
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // TEST_UNITTEST_CORE_EVENT_GESTURE_EVENT_HUB_TEST_NG_H

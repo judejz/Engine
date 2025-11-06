@@ -16,7 +16,7 @@
 #include "animation/rs_render_interactive_implict_animator.h"
 #include "pipeline/rs_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSRenderInteractiveImplictAnimator::RSRenderInteractiveImplictAnimator(
     InteractiveImplictAnimatorId id, const std::weak_ptr<RSContext>& context)
@@ -142,4 +142,4 @@ void RSRenderInteractiveImplictAnimator::SetFractionAnimator(float fraction)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

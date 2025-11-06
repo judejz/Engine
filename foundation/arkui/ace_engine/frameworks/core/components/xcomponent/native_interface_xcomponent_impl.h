@@ -50,14 +50,14 @@ struct OH_NativeXComponent_KeyEvent {
     int64_t timestamp {};
 };
 
-using OnTouchIntercept_Callback = HitTestMode (*)(OH_NativeXComponent*, ArkUI_UIInputEvent*);
+using OnTouchIntercept_Callback = Keels_HitTestMode (*)(OH_NativeXComponent*, Keels_ArkUI_UIInputEvent*);
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class NativeXComponentImpl : public virtual AceType {
     DECLARE_ACE_TYPE(NativeXComponentImpl, AceType);
     using NativeXComponent_Callback = void (*)(OH_NativeXComponent*, void*);
     using NativeXComponent_UIEventCallback = void (*)(
-        OH_NativeXComponent*, ArkUI_UIInputEvent*, ArkUI_UIInputEvent_Type);
+        OH_NativeXComponent*, Keels_ArkUI_UIInputEvent*, Keels_ArkUI_UIInputEvent_Type);
     using SetExpectedRateRangeEvent_Callback = std::function<void()>;
     using SetOnFrameEvent_Callback = std::function<void()>;
     using SetUnregisterOnFrameEvent_Callback = std::function<void()>;
@@ -453,10 +453,10 @@ private:
     std::pair<int32_t, OH_NativeXComponent_EventSourceType> curSourceType_ { -1,
         OH_NativeXComponent_EventSourceType::OH_NATIVEXCOMPONENT_SOURCE_TYPE_UNKNOWN };
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 struct OH_NativeXComponent {
-    explicit OH_NativeXComponent(OHOS::Ace::NativeXComponentImpl* xComponentImpl) : xcomponentImpl_(xComponentImpl) {}
+    explicit OH_NativeXComponent(Keels::Ace::NativeXComponentImpl* xComponentImpl) : xcomponentImpl_(xComponentImpl) {}
     ~OH_NativeXComponent() {}
     int32_t GetXComponentId(char* id, uint64_t* size);
     int32_t GetNativeWindow(void** window);
@@ -487,14 +487,14 @@ struct OH_NativeXComponent {
     int32_t AttachNativeRootNode(void* root);
     int32_t DetachNativeRootNode(void* root);
     int32_t RegisterUIAxisEventCallback(
-        void (*callback)(OH_NativeXComponent* component, ArkUI_UIInputEvent* event, ArkUI_UIInputEvent_Type type));
+        void (*callback)(OH_NativeXComponent* component, Keels_ArkUI_UIInputEvent* event, Keels_ArkUI_UIInputEvent_Type type));
     int32_t SetNeedSoftKeyboard(bool needSoftKeyboard);
     int32_t RegisterOnTouchInterceptCallback(
-        HitTestMode (*callback)(OH_NativeXComponent* component, ArkUI_UIInputEvent* event));
+        Keels_HitTestMode (*callback)(OH_NativeXComponent* component, Keels_ArkUI_UIInputEvent* event));
     int32_t GetSourceType(int32_t pointId, OH_NativeXComponent_EventSourceType* sourceType);
 
 private:
-    OHOS::Ace::NativeXComponentImpl* xcomponentImpl_ = nullptr;
+    Keels::Ace::NativeXComponentImpl* xcomponentImpl_ = nullptr;
 };
 
 #endif // _NATIVE_INTERFACE_XCOMPONENT_IMPL_

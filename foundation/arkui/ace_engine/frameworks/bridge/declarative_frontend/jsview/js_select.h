@@ -18,7 +18,7 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 enum class SelectFontType {
     SELECT = 0,
     OPTION,
@@ -72,5 +72,5 @@ public:
     static void ResetFontStyle(SelectFontType type);
     static void ResetFont(SelectFontType type);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif

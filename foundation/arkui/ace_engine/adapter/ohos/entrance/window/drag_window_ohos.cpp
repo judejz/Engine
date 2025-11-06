@@ -42,10 +42,10 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 #ifdef USE_ROSEN_DRAWING
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 #ifdef ENABLE_ROSEN_BACKEND
 namespace {
 // Adapt text dragging background shadows to expand the width of dargwindow
@@ -229,28 +229,28 @@ RefPtr<DragWindow> DragWindow::CreateDragWindow(const DragWindowParams& params)
     int32_t halfWidth = static_cast<int32_t>(params.width) / 2;
     int32_t halfHeight = static_cast<int32_t>(params.height) / 2;
 
-    OHOS::sptr<OHOS::Rosen::WindowOption> option = new OHOS::Rosen::WindowOption();
+    Keels::sptr<Keels::Rosen::WindowOption> option = new Keels::Rosen::WindowOption();
     option->SetWindowRect({ params.x - halfWidth, params.y - halfHeight, params.width, params.height });
     option->SetHitOffset(halfWidth, halfHeight);
     if (params.parentWindowId == -1) {
-        option->SetWindowType(OHOS::Rosen::WindowType::WINDOW_TYPE_DRAGGING_EFFECT);
+        option->SetWindowType(Keels::Rosen::WindowType::WINDOW_TYPE_DRAGGING_EFFECT);
     } else {
         option->SetParentId(params.parentWindowId);
-        option->SetWindowType(OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW);
+        option->SetWindowType(Keels::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW);
     }
-    option->SetWindowMode(OHOS::Rosen::WindowMode::WINDOW_MODE_FLOATING);
+    option->SetWindowMode(Keels::Rosen::WindowMode::WINDOW_MODE_FLOATING);
     option->SetFocusable(false);
-    OHOS::sptr<OHOS::Rosen::Window> dragWindow = OHOS::Rosen::Window::Create(params.windowName, option);
+    Keels::sptr<Keels::Rosen::Window> dragWindow = Keels::Rosen::Window::Create(params.windowName, option);
     CHECK_NULL_RETURN(dragWindow, nullptr);
 
-    OHOS::Rosen::WMError ret = dragWindow->MoveTo(params.x - halfWidth, params.y - halfHeight, true);
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    Keels::Rosen::WMError ret = dragWindow->MoveTo(params.x - halfWidth, params.y - halfHeight, true);
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_DRAG, "DragWindow MoveTo, drag window move failed, ret: %d", ret);
         return nullptr;
     }
 
     ret = dragWindow->Show();
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_DRAG, "DragWindow CreateDragWindow, drag window Show() failed, ret: %d", ret);
         return nullptr;
     }
@@ -266,18 +266,18 @@ RefPtr<DragWindow> DragWindow::CreateTextDragWindow(
     int32_t halfWidth = static_cast<int32_t>(width + Window_EXTERN.ConvertToPx() * 2) / 2;
     int32_t halfHeight = static_cast<int32_t>(height + Window_EXTERN.ConvertToPx() * 2) / 2;
 
-    OHOS::sptr<OHOS::Rosen::WindowOption> option = new OHOS::Rosen::WindowOption();
+    Keels::sptr<Keels::Rosen::WindowOption> option = new Keels::Rosen::WindowOption();
     option->SetWindowRect({ x - Window_EXTERN.ConvertToPx(), y - Window_EXTERN.ConvertToPx(),
         width + Window_EXTERN.ConvertToPx() * 2, height + Window_EXTERN.ConvertToPx() * 2 });
     option->SetHitOffset(halfWidth, halfHeight);
-    option->SetWindowType(OHOS::Rosen::WindowType::WINDOW_TYPE_DRAGGING_EFFECT);
-    option->SetWindowMode(OHOS::Rosen::WindowMode::WINDOW_MODE_FLOATING);
+    option->SetWindowType(Keels::Rosen::WindowType::WINDOW_TYPE_DRAGGING_EFFECT);
+    option->SetWindowMode(Keels::Rosen::WindowMode::WINDOW_MODE_FLOATING);
     option->SetFocusable(false);
-    OHOS::sptr<OHOS::Rosen::Window> dragWindow = OHOS::Rosen::Window::Create(windowName, option);
+    Keels::sptr<Keels::Rosen::Window> dragWindow = Keels::Rosen::Window::Create(windowName, option);
     CHECK_NULL_RETURN(dragWindow, nullptr);
 
-    OHOS::Rosen::WMError ret = dragWindow->Show();
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    Keels::Rosen::WMError ret = dragWindow->Show();
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_DRAG, "DragWindow CreateTextDragWindow, drag window Show() failed, ret: %d", ret);
     }
 
@@ -290,14 +290,14 @@ void DragWindowOhos::MoveTo(int32_t x, int32_t y) const
 {
     CHECK_NULL_VOID(dragWindow_);
 
-    OHOS::Rosen::WMError ret = dragWindow_->MoveTo(x + offsetX_ - width_ / 2, y + offsetY_ - height_ / 2, true);
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    Keels::Rosen::WMError ret = dragWindow_->MoveTo(x + offsetX_ - width_ / 2, y + offsetY_ - height_ / 2, true);
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_DRAG, "DragWindow MoveTo, drag window move failed, ret: %d", ret);
         return;
     }
 
     ret = dragWindow_->Show();
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_DRAG, "DragWindow CreateDragWindow, drag window Show() failed, ret: %d", ret);
     }
 }
@@ -305,15 +305,15 @@ void DragWindowOhos::MoveTo(int32_t x, int32_t y) const
 void DragWindowOhos::TextDragWindowMove(double x, double y) const
 {
     CHECK_NULL_VOID(dragWindow_);
-    OHOS::Rosen::WMError ret =
+    Keels::Rosen::WMError ret =
         dragWindow_->MoveTo(x - Window_EXTERN.ConvertToPx() + offsetX_, y + offsetY_ - Window_EXTERN.ConvertToPx());
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_DRAG, "DragWindow TextDragWindowMove, drag window move failed, ret: %d", ret);
         return;
     }
 
     ret = dragWindow_->Show();
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_DRAG, "DragWindow TextDragWindowMove, drag window Show() failed, ret: %d", ret);
     }
 }
@@ -322,8 +322,8 @@ void DragWindowOhos::Destroy() const
 {
     CHECK_NULL_VOID(dragWindow_);
 
-    OHOS::Rosen::WMError ret = dragWindow_->Destroy();
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    Keels::Rosen::WMError ret = dragWindow_->Destroy();
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_DRAG, "DragWindow Destroy, drag window destroy failed, ret: %d", ret);
     }
 }
@@ -647,4 +647,4 @@ void DragWindowOhos::DrawTextNG(const RefPtr<NG::Paragraph>& paragraph, const Re
     context->RequestFrame();
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -24,7 +24,7 @@
 #include "core/common/thread_checker.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr float MAX_TIME = 1000000000.0f;
 
@@ -968,4 +968,4 @@ bool Animator::PrintVsyncInfoIfNeed() const
     return scheduler_->PrintVsyncInfoIfNeed();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

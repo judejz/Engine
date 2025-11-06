@@ -17,9 +17,9 @@
 #define LOG_DOMAINS_H
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 bool IsValidDomain(LogType type, uint32_t domain);
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif /* LOG_DOMAINS_H */

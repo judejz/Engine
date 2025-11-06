@@ -27,7 +27,7 @@
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "core/components_ng/syntax/lazy_for_each_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 using ItemKeyGenerator = std::function<std::string(const JSRef<JSVal>&, size_t)>;
 
@@ -184,6 +184,6 @@ protected:
     RefPtr<V2::DataChangeListener> defaultListener_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_LAZY_FOREACH_ACTUATOR_H

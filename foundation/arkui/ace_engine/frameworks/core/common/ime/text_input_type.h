@@ -18,7 +18,7 @@
 
 #include <cstdint>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class TextInputType {
     BEGIN = -1,
@@ -44,6 +44,6 @@ enum class TextInputType {
 
 TextInputType CastToTextInputType(int32_t value);
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_TEXT_INPUT_TYPE_H

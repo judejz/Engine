@@ -21,7 +21,7 @@
 #include "core/components_ng/syntax/for_each_node.h"
 #include "core/components_ng/syntax/syntax_item.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 ForEachModel* ForEachModel::GetInstance()
 {
 #ifdef NG_BUILD
@@ -37,9 +37,9 @@ ForEachModel* ForEachModel::GetInstance()
     }
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void ForEachModelNG::Pop()
 {
@@ -47,7 +47,7 @@ void ForEachModelNG::Pop()
     stack->PopContainer();
 }
 
-void ForEachModelNG::Create(const std::string& compilerGenId, const OHOS::Ace::ForEachFunc& ForEachFunc)
+void ForEachModelNG::Create(const std::string& compilerGenId, const Keels::Ace::ForEachFunc& ForEachFunc)
 {
     TAG_LOGW(AceLogTag::ACE_FOREACH, "Create (with 2 params) unsupported by ForEachModelNG");
 }
@@ -110,4 +110,4 @@ void ForEachModelNG::OnMove(std::function<void(int32_t, int32_t)>&& onMove)
     CHECK_NULL_VOID(node);
     node->SetOnMove(std::move(onMove));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

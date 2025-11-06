@@ -31,7 +31,7 @@
 #include "surface_buffer.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 #if defined(RS_ENABLE_VK)
@@ -65,7 +65,7 @@ static sptr<SurfaceBuffer> DmaMemAlloc(
     if (!nativeBuffer) {
         return nullptr;
     }
-    OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(nativeBuffer);
+    Keels::RefBase* ref = reinterpret_cast<Keels::RefBase*>(nativeBuffer);
     ref->IncStrongRef(ref);
     int32_t bufferSize = pixelMap->GetByteCount();
     pixelMap->SetPixelsAddr(
@@ -225,4 +225,4 @@ std::shared_ptr<Drawing::DrawCmdList> RSExtendedModifierHelper::FinishDrawing(RS
     return recording;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

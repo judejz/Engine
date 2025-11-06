@@ -26,7 +26,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<FlexModel> FlexModel::instance_ = nullptr;
 std::mutex FlexModel::mutex_;
@@ -50,9 +50,9 @@ FlexModel* FlexModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void FlexModelNG::CreateFlexRow()
 {
@@ -346,4 +346,4 @@ void FlexModelNG::SetCrossSpace(FrameNode* frameNode, const std::optional<Dimens
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(FlexLayoutProperty, CrossSpace, space.value(), frameNode);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

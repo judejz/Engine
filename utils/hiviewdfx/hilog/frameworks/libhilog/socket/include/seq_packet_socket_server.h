@@ -18,7 +18,7 @@
 
 #include "socket_server.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std::chrono;
 
@@ -36,5 +36,5 @@ private:
     int AcceptingLoop(AcceptingHandler func, milliseconds ms, TimtoutHandler timeOutFunc);
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif /* SEQ_PACKET_SOCKET_SERVER_H */

@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "base/geometry/animatable_float.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ModelPosition : public virtual AceType {
     DECLARE_ACE_TYPE(ModelPosition, AceType)
 public:
@@ -31,13 +31,6 @@ public:
         pos_ = Vec3(src.GetX(), src.GetY(), src.GetZ(), src.GetPosition().GetAnimationOption());
         distance_ = src.GetDistance();
         isAngular_ = src.GetIsAngular();
-    }
-
-    using RenderNodeAnimationCallback = std::function<void()>;
-    void SetContextAndCallbacks(const WeakPtr<PipelineBase>& context, RenderNodeAnimationCallback&& callback)
-    {
-        pos_.SetContextAndCallbacks(context, std::forward<RenderNodeAnimationCallback>(callback));
-        distance_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
     }
 
     void Set(const Vec3& pos, AnimatableFloat distance, bool isAngular)
@@ -97,5 +90,5 @@ private:
     AnimatableFloat distance_ { std::numeric_limits<float>::max() };
     bool isAngular_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_POSITION_H

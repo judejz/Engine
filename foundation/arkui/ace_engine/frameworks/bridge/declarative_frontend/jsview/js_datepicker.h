@@ -26,7 +26,7 @@
 #include "bridge/declarative_frontend/ark_theme/theme_apply/js_theme_utils.h"
 #include "core/components_ng/pattern/picker/picker_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSDatePicker : public JSViewAbstract {
 public:
     static void Create(const JSCallbackInfo& info);
@@ -124,5 +124,5 @@ private:
     static PickerTime ParseTime(const JSRef<JSVal>& timeVal);
     static PickerDate ParseDate(const JSRef<JSVal>& dateVal);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_DATEPICKER_H

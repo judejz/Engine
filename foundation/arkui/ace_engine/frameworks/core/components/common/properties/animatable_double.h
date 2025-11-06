@@ -19,9 +19,9 @@
 #include "core/animation/animator.h"
 #include "core/animation/curve_animation.h"
 #include "core/components/common/properties/animation_option.h"
-#include "core/event/ace_event_helper.h"
+#include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using RenderNodeAnimationCallback = std::function<void()>;
 
@@ -35,12 +35,6 @@ public:
         : value_(value), animationOption_(option)
     {}
     ~AnimatableDouble() = default;
-
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-    {
-        context_ = context;
-        animationCallback_ = callback;
-    }
 
     void SetAnimationStopCallback(const RenderNodeAnimationCallback& callback)
     {
@@ -189,11 +183,11 @@ private:
     bool isFirstAssign_ = true;
     AnimationOption animationOption_;
     RefPtr<Animator> animationController_;
-    WeakPtr<PipelineContext> context_;
+    WeakPtr<PipelineBase> context_;
     RenderNodeAnimationCallback animationCallback_;
     RenderNodeAnimationCallback stopCallback_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PROPERTIES_ANIMATABLE_DOUBLE_H

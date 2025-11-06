@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/slider/slider_event_hub.h"
 #include "core/components_ng/pattern/slider/slider_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SliderConfiguration : public CommonConfiguration {
 public:
     SliderConfiguration(double value, double min, double max, double step, bool enabled)
@@ -43,6 +43,7 @@ public:
     void SetTrackBackgroundColor(const Color& value) override {};
     void SetTrackBackgroundColor(const Gradient& value, bool isResourceColor = false) override;
     void SetSelectColor(const Color& value) override;
+    void SetSelectColor(const Gradient& value, bool isResourceColor = false) override;
     void SetMinLabel(float value) override;
     void SetMaxLabel(float value) override;
     void SetShowSteps(bool value) override;
@@ -91,7 +92,8 @@ public:
     static void SetBlockBorderWidth(FrameNode* frameNode, const Dimension& value);
     static void SetBlockColor(FrameNode* frameNode, const Color& value);
     static void SetTrackBackgroundColor(FrameNode* frameNode, const Gradient& value, bool isResourceColor = false);
-    static void SetSelectColor(FrameNode* frameNode, const Color& value);
+    static void SetSelectColor(FrameNode* frameNode, const Gradient& value, bool isResourceColor = false);
+    // static void SetSelectColor(FrameNode* frameNode, const Color& value);
     static void SetShowSteps(FrameNode* frameNode, bool value);
     static void SetSliderInteractionMode(FrameNode* frameNode, SliderInteraction mode);
     static void SetMinResponsiveDistance(FrameNode* frameNode, float value);
@@ -127,13 +129,13 @@ public:
 
     static Color GetBlockColor(FrameNode* frameNode);
     static Gradient GetTrackBackgroundColor(FrameNode* frameNode);
-    static Color GetSelectColor(FrameNode* frameNode);
+    static Gradient GetSelectColor(FrameNode* frameNode);
     static bool GetShowSteps(FrameNode* frameNode);
     static BlockStyleType GetBlockType(FrameNode* frameNode);
     static float GetSliderValue(FrameNode* frameNode);
     static float GetMinLabel(FrameNode* frameNode);
     static float GetMaxLabel(FrameNode* frameNode);
-    static OHOS::Ace::Axis GetDirection(FrameNode* frameNode);
+    static Keels::Ace::Axis GetDirection(FrameNode* frameNode);
     static float GetStep(FrameNode* frameNode);
     static bool GetReverse(FrameNode* frameNode);
     static SliderModel::SliderMode GetSliderMode(FrameNode* frameNode);
@@ -149,5 +151,5 @@ private:
     void SetSliderValue(float value);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SLIDER_SLIDER_MODEL_NG_H

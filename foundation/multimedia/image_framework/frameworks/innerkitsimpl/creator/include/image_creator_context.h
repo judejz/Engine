@@ -20,13 +20,13 @@
 #include <list>
 #include "iconsumer_surface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class ImageCreatorContext {
 public:
     ImageCreatorContext() {};
     ~ImageCreatorContext() {};
-    OHOS::sptr<OHOS::SurfaceBuffer> currentCreatorBuffer_;
+    Keels::sptr<Keels::SurfaceBuffer> currentCreatorBuffer_;
     static std::shared_ptr<ImageCreatorContext> CreateImageCreatorContext();
     void SetCreatorBufferConsumer(sptr<IConsumerSurface>& consumer)
     {
@@ -84,18 +84,18 @@ public:
     {
         return creatorKey_;
     }
-    OHOS::sptr<OHOS::SurfaceBuffer> GetCurrentCreatorBuffer() const
+    Keels::sptr<Keels::SurfaceBuffer> GetCurrentCreatorBuffer() const
     {
         return currentCreatorBuffer_;
     }
-    void SetCurrentBuffer(OHOS::sptr<OHOS::SurfaceBuffer> currentCreatorBuffer)
+    void SetCurrentBuffer(Keels::sptr<Keels::SurfaceBuffer> currentCreatorBuffer)
     {
         currentCreatorBuffer_ = currentCreatorBuffer;
     }
 
 private:
-    OHOS::sptr<IConsumerSurface> creatorConsumerSurface_;
-    OHOS::sptr<Surface> creatorProducerSurface_;
+    Keels::sptr<IConsumerSurface> creatorConsumerSurface_;
+    Keels::sptr<Surface> creatorProducerSurface_;
     int32_t width_;
     int32_t height_;
     int32_t format_;
@@ -103,5 +103,5 @@ private:
     std::string creatorKey_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // IMAGE_CREATOR_PRIVATE_H

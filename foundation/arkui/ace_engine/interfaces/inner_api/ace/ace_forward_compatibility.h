@@ -19,7 +19,7 @@
 #include <string>
 #include "macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 // only work in app start progress, not multi-threads safe
 class ACE_FORCE_EXPORT AceForwardCompatibility final {
@@ -42,6 +42,6 @@ private:
     static inline bool isInited_ = false;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_FORWARD_COMPATIBILITY_H

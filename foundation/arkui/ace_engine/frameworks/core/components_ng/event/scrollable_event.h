@@ -24,9 +24,10 @@
 #include "core/components_ng/event/target_component.h"
 #include "core/components_ng/pattern/scrollable/scrollable.h"
 #include "core/components_ng/event/gesture_event_actuator.h"
+#include "core/components_ng/gestures/recognizers/click_recognizer.h"
 #include "core/components_ng/pattern/scroll/scroll_edge_effect.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float HTMBLOCK_VELOCITY = 200;
 }
@@ -204,6 +205,6 @@ private:
     RefPtr<ClickRecognizer> clickRecognizer_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_SCROLLABLE_EVENT_HUB_H

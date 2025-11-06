@@ -25,7 +25,7 @@
 #include "frameworks/core/components_ng/svg/parse/svg_attributes_parser.h"
 #include "frameworks/core/components_ng/svg/parse/svg_quote.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgMask : public SvgQuote {
     DECLARE_ACE_TYPE(SvgMask, SvgQuote);
@@ -61,6 +61,6 @@ private:
     int canvasLayerCount_ = -1;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_MASK_H

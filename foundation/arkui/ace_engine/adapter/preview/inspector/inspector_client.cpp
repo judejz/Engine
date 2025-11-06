@@ -15,7 +15,7 @@
 
 #include "adapter/preview/inspector/inspector_client.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 InspectorClient& InspectorClient::GetInstance()
 {
@@ -70,4 +70,4 @@ bool InspectorClient::OperateComponent(const std::string& attrsJson)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

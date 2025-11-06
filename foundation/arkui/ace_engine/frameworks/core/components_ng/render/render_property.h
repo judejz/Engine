@@ -22,6 +22,7 @@
 #include "core/components/common/properties/clip_path.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/decoration.h"
+#include "core/components/common/properties/motion_path_option.h"
 #include "core/components/common/properties/shadow.h"
 #include "core/components/common/properties/blend_mode.h"
 #include "core/components_ng/base/inspector_filter.h"
@@ -32,11 +33,11 @@
 #include "core/components_ng/property/transition_property.h"
 #include "core/image/image_source_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class BlurStyle;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct BackgroundProperty {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(BackgroundImage, ImageSourceInfo);
@@ -250,6 +251,6 @@ struct MotionPathProperty {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(MotionPath, MotionPathOption);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_RENDER_PROPERTY_H

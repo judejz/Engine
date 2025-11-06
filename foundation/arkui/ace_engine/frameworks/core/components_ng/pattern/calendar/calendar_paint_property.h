@@ -26,7 +26,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct CurrentDayStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(DayColor, Color);
@@ -345,6 +345,6 @@ public:
 
     ACE_DISALLOW_COPY_AND_MOVE(CalendarPaintProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CALENDAR_CALENDAR_PAINT_PROPERTY_H

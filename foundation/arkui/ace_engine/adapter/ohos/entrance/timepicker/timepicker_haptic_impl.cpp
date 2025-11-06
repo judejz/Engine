@@ -21,7 +21,7 @@
 #include <mutex>
 #include <thread>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 TimepickerAudioHapticImpl::TimepickerAudioHapticImpl()
 {
@@ -56,4 +56,4 @@ void TimepickerAudioHapticImpl::HandleDelta(double dy)
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

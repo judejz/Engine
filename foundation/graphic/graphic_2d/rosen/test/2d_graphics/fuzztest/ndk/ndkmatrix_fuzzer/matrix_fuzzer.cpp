@@ -24,7 +24,7 @@
 #include "drawing_rect.h"
 #include "drawing_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -55,27 +55,27 @@ void NativeMatrixTest001(const uint8_t* data, size_t size)
     float bottom = GetObject<float>();
     uint32_t fitMode = GetObject<uint32_t>();
 
-    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_Matrix* matrixTwo = OH_Drawing_MatrixCreateRotation(degree, x, y);
+    Keels_Drawing_Matrix* matrix = Keels_Drawing_MatrixCreate();
+    Keels_Drawing_Matrix* matrixTwo = Keels_Drawing_MatrixCreateRotation(degree, x, y);
 
-    OH_Drawing_Matrix* matrixThree = OH_Drawing_MatrixCreateScale(x, y, px, py);
-    OH_Drawing_Matrix* matrixFour = OH_Drawing_MatrixCreateTranslation(x, y);
-    OH_Drawing_Rect* rectOne = OH_Drawing_RectCreate(left, top, right, bottom);
-    OH_Drawing_Rect* rectTwo = OH_Drawing_RectCreate(left, top, right, bottom);
-    OH_Drawing_MatrixSetRectToRect(
-        nullptr, rectOne, rectTwo, static_cast<OH_Drawing_ScaleToFit>(fitMode % FIT_MODE_ENUM_SIZE));
-    OH_Drawing_MatrixSetRectToRect(
-        matrix, rectOne, rectTwo, static_cast<OH_Drawing_ScaleToFit>(fitMode % FIT_MODE_ENUM_SIZE));
-    OH_Drawing_MatrixMapRect(nullptr, rectOne, rectTwo);
-    OH_Drawing_MatrixMapRect(matrix, nullptr, rectTwo);
-    OH_Drawing_MatrixMapRect(matrix, rectOne, rectTwo);
+    Keels_Drawing_Matrix* matrixThree = Keels_Drawing_MatrixCreateScale(x, y, px, py);
+    Keels_Drawing_Matrix* matrixFour = Keels_Drawing_MatrixCreateTranslation(x, y);
+    Keels_Drawing_Rect* rectOne = Keels_Drawing_RectCreate(left, top, right, bottom);
+    Keels_Drawing_Rect* rectTwo = Keels_Drawing_RectCreate(left, top, right, bottom);
+    Keels_Drawing_MatrixSetRectToRect(
+        nullptr, rectOne, rectTwo, static_cast<Keels_Drawing_ScaleToFit>(fitMode % FIT_MODE_ENUM_SIZE));
+    Keels_Drawing_MatrixSetRectToRect(
+        matrix, rectOne, rectTwo, static_cast<Keels_Drawing_ScaleToFit>(fitMode % FIT_MODE_ENUM_SIZE));
+    Keels_Drawing_MatrixMapRect(nullptr, rectOne, rectTwo);
+    Keels_Drawing_MatrixMapRect(matrix, nullptr, rectTwo);
+    Keels_Drawing_MatrixMapRect(matrix, rectOne, rectTwo);
 
-    OH_Drawing_MatrixDestroy(matrix);
-    OH_Drawing_MatrixDestroy(matrixTwo);
-    OH_Drawing_MatrixDestroy(matrixThree);
-    OH_Drawing_MatrixDestroy(matrixFour);
-    OH_Drawing_RectDestroy(rectOne);
-    OH_Drawing_RectDestroy(rectTwo);
+    Keels_Drawing_MatrixDestroy(matrix);
+    Keels_Drawing_MatrixDestroy(matrixTwo);
+    Keels_Drawing_MatrixDestroy(matrixThree);
+    Keels_Drawing_MatrixDestroy(matrixFour);
+    Keels_Drawing_RectDestroy(rectOne);
+    Keels_Drawing_RectDestroy(rectTwo);
 }
 
 void NativeMatrixTest002(const uint8_t* data, size_t size)
@@ -101,24 +101,24 @@ void NativeMatrixTest002(const uint8_t* data, size_t size)
     float persp0 = GetObject<float>();
     float persp1 = GetObject<float>();
     float persp2 = GetObject<float>();
-    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_MatrixSetMatrix(nullptr, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
-    OH_Drawing_MatrixSetMatrix(matrix, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
-    OH_Drawing_MatrixPreRotate(nullptr, degree, px, py);
-    OH_Drawing_MatrixPreRotate(matrix, degree, px, py);
-    OH_Drawing_MatrixPreScale(nullptr, transX, transY, px, py);
-    OH_Drawing_MatrixPreScale(matrix, transX, transY, px, py);
-    OH_Drawing_MatrixPreTranslate(nullptr, x, y);
-    OH_Drawing_MatrixPreTranslate(matrix, x, y);
-    OH_Drawing_MatrixPostRotate(nullptr, degree, px, py);
-    OH_Drawing_MatrixPostRotate(matrix, degree, px, py);
-    OH_Drawing_MatrixPostScale(nullptr, transX, transY, px, py);
-    OH_Drawing_MatrixPostScale(matrix, transX, transY, px, py);
-    OH_Drawing_MatrixPostTranslate(nullptr, x, y);
-    OH_Drawing_MatrixPostTranslate(matrix, x, y);
-    OH_Drawing_MatrixReset(nullptr);
-    OH_Drawing_MatrixReset(matrix);
-    OH_Drawing_MatrixDestroy(matrix);
+    Keels_Drawing_Matrix* matrix = Keels_Drawing_MatrixCreate();
+    Keels_Drawing_MatrixSetMatrix(nullptr, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
+    Keels_Drawing_MatrixSetMatrix(matrix, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
+    Keels_Drawing_MatrixPreRotate(nullptr, degree, px, py);
+    Keels_Drawing_MatrixPreRotate(matrix, degree, px, py);
+    Keels_Drawing_MatrixPreScale(nullptr, transX, transY, px, py);
+    Keels_Drawing_MatrixPreScale(matrix, transX, transY, px, py);
+    Keels_Drawing_MatrixPreTranslate(nullptr, x, y);
+    Keels_Drawing_MatrixPreTranslate(matrix, x, y);
+    Keels_Drawing_MatrixPostRotate(nullptr, degree, px, py);
+    Keels_Drawing_MatrixPostRotate(matrix, degree, px, py);
+    Keels_Drawing_MatrixPostScale(nullptr, transX, transY, px, py);
+    Keels_Drawing_MatrixPostScale(matrix, transX, transY, px, py);
+    Keels_Drawing_MatrixPostTranslate(nullptr, x, y);
+    Keels_Drawing_MatrixPostTranslate(matrix, x, y);
+    Keels_Drawing_MatrixReset(nullptr);
+    Keels_Drawing_MatrixReset(matrix);
+    Keels_Drawing_MatrixDestroy(matrix);
 }
 
 void NativeMatrixTest003(const uint8_t* data, size_t size)
@@ -138,35 +138,35 @@ void NativeMatrixTest003(const uint8_t* data, size_t size)
     float py = GetObject<float>();
     float index = GetObject<float>();
 
-    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_Matrix* matrixTwo = OH_Drawing_MatrixCreate();
-    OH_Drawing_Matrix* matrixThree = OH_Drawing_MatrixCreate();
-    OH_Drawing_MatrixConcat(nullptr, matrixTwo, matrixThree);
-    OH_Drawing_MatrixConcat(matrix, matrixTwo, matrixThree);
+    Keels_Drawing_Matrix* matrix = Keels_Drawing_MatrixCreate();
+    Keels_Drawing_Matrix* matrixTwo = Keels_Drawing_MatrixCreate();
+    Keels_Drawing_Matrix* matrixThree = Keels_Drawing_MatrixCreate();
+    Keels_Drawing_MatrixConcat(nullptr, matrixTwo, matrixThree);
+    Keels_Drawing_MatrixConcat(matrix, matrixTwo, matrixThree);
 
-    OH_Drawing_MatrixGetValue(nullptr, index);
-    OH_Drawing_MatrixGetValue(matrix, GetObject<int32_t>());
+    Keels_Drawing_MatrixGetValue(nullptr, index);
+    Keels_Drawing_MatrixGetValue(matrix, GetObject<int32_t>());
 
-    OH_Drawing_MatrixRotate(nullptr, degree, px, py);
-    OH_Drawing_MatrixRotate(matrix, degree, px, py);
+    Keels_Drawing_MatrixRotate(nullptr, degree, px, py);
+    Keels_Drawing_MatrixRotate(matrix, degree, px, py);
 
-    OH_Drawing_MatrixTranslate(nullptr, x, y);
-    OH_Drawing_MatrixTranslate(matrix, x, y);
+    Keels_Drawing_MatrixTranslate(nullptr, x, y);
+    Keels_Drawing_MatrixTranslate(matrix, x, y);
 
-    OH_Drawing_MatrixInvert(nullptr, matrixTwo);
-    OH_Drawing_MatrixInvert(matrix, nullptr);
-    OH_Drawing_MatrixInvert(matrix, matrixTwo);
+    Keels_Drawing_MatrixInvert(nullptr, matrixTwo);
+    Keels_Drawing_MatrixInvert(matrix, nullptr);
+    Keels_Drawing_MatrixInvert(matrix, matrixTwo);
 
-    OH_Drawing_MatrixIsEqual(nullptr, matrixThree);
-    OH_Drawing_MatrixIsEqual(matrixTwo, nullptr);
-    OH_Drawing_MatrixIsEqual(matrixTwo, matrixThree);
+    Keels_Drawing_MatrixIsEqual(nullptr, matrixThree);
+    Keels_Drawing_MatrixIsEqual(matrixTwo, nullptr);
+    Keels_Drawing_MatrixIsEqual(matrixTwo, matrixThree);
 
-    OH_Drawing_MatrixIsIdentity(nullptr);
-    OH_Drawing_MatrixIsIdentity(matrix);
+    Keels_Drawing_MatrixIsIdentity(nullptr);
+    Keels_Drawing_MatrixIsIdentity(matrix);
 
-    OH_Drawing_MatrixDestroy(matrix);
-    OH_Drawing_MatrixDestroy(matrixTwo);
-    OH_Drawing_MatrixDestroy(matrixThree);
+    Keels_Drawing_MatrixDestroy(matrix);
+    Keels_Drawing_MatrixDestroy(matrixTwo);
+    Keels_Drawing_MatrixDestroy(matrixThree);
 }
 
 void NativeMatrixTest004(const uint8_t* data, size_t size)
@@ -184,27 +184,27 @@ void NativeMatrixTest004(const uint8_t* data, size_t size)
     float transX = GetObject<float>();
     float transY = GetObject<float>();
 
-    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_MatrixScale(nullptr, transX, transY, px, py);
-    OH_Drawing_MatrixScale(matrix, transX, transY, px, py);
+    Keels_Drawing_Matrix* matrix = Keels_Drawing_MatrixCreate();
+    Keels_Drawing_MatrixScale(nullptr, transX, transY, px, py);
+    Keels_Drawing_MatrixScale(matrix, transX, transY, px, py);
 
     uint32_t arraySize = GetObject<uint32_t>() % MAX_ARRAY_SIZE;
-    OH_Drawing_Point2D* pointOne = new OH_Drawing_Point2D[arraySize];
+    Keels_Drawing_Point2D* pointOne = new Keels_Drawing_Point2D[arraySize];
     for (size_t i = 0; i < arraySize; i++) {
         pointOne[i] = { GetObject<float>(), GetObject<float>() };
     }
-    OH_Drawing_Point2D* pointTwo = new OH_Drawing_Point2D[arraySize];
+    Keels_Drawing_Point2D* pointTwo = new Keels_Drawing_Point2D[arraySize];
     for (size_t i = 0; i < arraySize; i++) {
         pointTwo[i] = { GetObject<float>(), GetObject<float>() };
     }
 
-    OH_Drawing_MatrixSetPolyToPoly(nullptr, pointOne, pointTwo, arraySize);
-    OH_Drawing_MatrixSetPolyToPoly(matrix, pointOne, pointTwo, arraySize);
-    OH_Drawing_MatrixSetPolyToPoly(matrix, pointOne, pointTwo, -arraySize);
+    Keels_Drawing_MatrixSetPolyToPoly(nullptr, pointOne, pointTwo, arraySize);
+    Keels_Drawing_MatrixSetPolyToPoly(matrix, pointOne, pointTwo, arraySize);
+    Keels_Drawing_MatrixSetPolyToPoly(matrix, pointOne, pointTwo, -arraySize);
 
-    OH_Drawing_MatrixMapPoints(matrix, pointOne, pointTwo, arraySize);
-    OH_Drawing_MatrixMapPoints(matrix, nullptr, nullptr, -arraySize);
-    OH_Drawing_MatrixMapPoints(nullptr, pointOne, pointTwo, arraySize);
+    Keels_Drawing_MatrixMapPoints(matrix, pointOne, pointTwo, arraySize);
+    Keels_Drawing_MatrixMapPoints(matrix, nullptr, nullptr, -arraySize);
+    Keels_Drawing_MatrixMapPoints(nullptr, pointOne, pointTwo, arraySize);
 
     if (pointOne != nullptr) {
         delete[] pointOne;
@@ -214,7 +214,7 @@ void NativeMatrixTest004(const uint8_t* data, size_t size)
         delete[] pointTwo;
         pointTwo = nullptr;
     }
-    OH_Drawing_MatrixDestroy(matrix);
+    Keels_Drawing_MatrixDestroy(matrix);
 }
 
 void NativeMatrixTest005(const uint8_t* data, size_t size)
@@ -237,26 +237,26 @@ void NativeMatrixTest005(const uint8_t* data, size_t size)
     float persp1 = GetObject<float>();
     float persp2 = GetObject<float>();
     float value[SIZE_OF_BUFFER];
-    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_MatrixSetMatrix(matrix, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
-    OH_Drawing_MatrixGetAll(matrix, value);
-    OH_Drawing_MatrixGetAll(nullptr, value);
+    Keels_Drawing_Matrix* matrix = Keels_Drawing_MatrixCreate();
+    Keels_Drawing_MatrixSetMatrix(matrix, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
+    Keels_Drawing_MatrixGetAll(matrix, value);
+    Keels_Drawing_MatrixGetAll(nullptr, value);
 
-    OH_Drawing_MatrixDestroy(matrix);
+    Keels_Drawing_MatrixDestroy(matrix);
 }
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeMatrixTest001(data, size);
-    OHOS::Rosen::Drawing::NativeMatrixTest002(data, size);
-    OHOS::Rosen::Drawing::NativeMatrixTest003(data, size);
-    OHOS::Rosen::Drawing::NativeMatrixTest004(data, size);
-    OHOS::Rosen::Drawing::NativeMatrixTest005(data, size);
+    Keels::Rosen::Drawing::NativeMatrixTest001(data, size);
+    Keels::Rosen::Drawing::NativeMatrixTest002(data, size);
+    Keels::Rosen::Drawing::NativeMatrixTest003(data, size);
+    Keels::Rosen::Drawing::NativeMatrixTest004(data, size);
+    Keels::Rosen::Drawing::NativeMatrixTest005(data, size);
     return 0;
 }

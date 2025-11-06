@@ -30,7 +30,7 @@
 #include "core/components_ng/pattern/scroll/scroll_model_ng.h"
 #include "bridge/declarative_frontend/ark_theme/theme_apply/js_scroll_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<ScrollModel> ScrollModel::instance_ = nullptr;
 std::mutex ScrollModel::mutex_;
@@ -54,9 +54,9 @@ ScrollModel* ScrollModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 const std::vector<Axis> AXIS = { Axis::VERTICAL, Axis::HORIZONTAL, Axis::FREE, Axis::NONE };
 
@@ -172,7 +172,7 @@ void JSScroll::OnScrollFrameBeginCallback(const JSCallbackInfo& args)
     if (args[0]->IsFunction()) {
         auto onScrollFrameBegin = [execCtx = args.GetExecutionContext(), func = JSRef<JSFunc>::Cast(args[0])](
                                       const Dimension& offset, ScrollState state) -> ScrollFrameResult {
-            OHOS::Ace::ScrollFrameResult scrollRes { .offset = offset };
+            Keels::Ace::ScrollFrameResult scrollRes { .offset = offset };
             JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx, scrollRes);
             auto params = ConvertToJSValues(offset, state);
             auto result = func->Call(JSRef<JSObject>(), params.size(), params.data());
@@ -546,4 +546,4 @@ void JSScroll::SetInitialOffset(const JSCallbackInfo& args)
     ParseJsDimensionVp(obj->GetProperty("yOffset"), yOffset);
     ScrollModel::GetInstance()->SetInitialOffset(NG::OffsetT(xOffset, yOffset));
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

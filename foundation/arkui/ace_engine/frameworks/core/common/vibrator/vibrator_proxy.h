@@ -20,7 +20,7 @@
 #include "core/common/vibrator/vibrator.h"
 #include "core/common/vibrator/vibrator_interface.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class VibratorProxy : public Singleton<VibratorProxy>, public VibratorInterface {
     DECLARE_SINGLETON(VibratorProxy);
@@ -33,6 +33,6 @@ private:
     std::unique_ptr<VibratorInterface> delegate_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_VIBRATOR_VIBRATOR_PROXY_H

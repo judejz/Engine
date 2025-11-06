@@ -40,7 +40,7 @@
         }                                                      \
     } while (0)
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int32_t MAXIMUM_WAITING_PERIOD = 2800;
 
@@ -112,7 +112,7 @@ public:
             ACE_CURL_EASY_SET_OPTION(handle.get(), CURLOPT_HTTPPROXYTUNNEL, 1L);
         }
 
-#if defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(PREVIEW)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM) || defined(PREVIEW)
         ACE_CURL_EASY_SET_OPTION(handle.get(), CURLOPT_SSL_VERIFYPEER, 0L);
         ACE_CURL_EASY_SET_OPTION(handle.get(), CURLOPT_SSL_VERIFYHOST, 0L);
 #endif
@@ -424,4 +424,4 @@ extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_CreateDownloadManager()
 {
     return new DownloadManagerImpl();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

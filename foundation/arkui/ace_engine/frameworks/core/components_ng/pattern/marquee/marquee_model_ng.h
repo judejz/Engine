@@ -17,9 +17,10 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MARQUEE_MODEL_NG_H
 
 #include "core/components_ng/pattern/marquee/marquee_model.h"
+#include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT MarqueeModelNG : public OHOS::Ace::MarqueeModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT MarqueeModelNG : public Keels::Ace::MarqueeModel {
 public:
     void Create() override;
     void SetValue(const std::optional<std::string>& value) override;
@@ -48,6 +49,6 @@ public:
     static void SetOnBounce(FrameNode* frameNode, std::function<void()>&& onChange);
     static void SetOnFinish(FrameNode* frameNode, std::function<void()>&& onChange);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MARQUEE_MODEL_NG_H

@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/grid_row/grid_row_model_ng.h"
 #include "core/components_v2/grid_layout/grid_container_util_class.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<GridRowModel> GridRowModel::instance_;
 std::mutex GridRowModel::mutex_;
@@ -49,9 +49,9 @@ GridRowModel* GridRowModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr size_t MAX_NUMBER_BREAKPOINT = 6;
@@ -334,4 +334,4 @@ void JSGridRow::JSBind(BindingTarget globalObj)
     JSClass<JSGridRow>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

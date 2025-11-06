@@ -17,7 +17,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 JavaEventCallback::JavaEventCallback(jobject object)
     : env_(JniEnvironment::GetInstance().GetJniEnv()),
@@ -115,4 +115,4 @@ void JavaEventCallback::OnStatusBarBgColorChanged(uint32_t color)
     }
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

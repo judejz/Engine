@@ -25,7 +25,7 @@
 #include "v1_0/cm_color_space.h"
 #include "v1_0/hdr_static_metadata.h"
 
-namespace OHOS {
+namespace Keels {
 class MetadataHelper {
 public:
     // GSERROR_OK for success, GSERROR_API_FAILED for fail
@@ -96,6 +96,6 @@ private:
     static constexpr uint32_t MATRIX_OFFSET = 16;
     static constexpr uint32_t RANGE_OFFSET = 21;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_SURFACE_INCLUDE_METADATA_MANAGER_H

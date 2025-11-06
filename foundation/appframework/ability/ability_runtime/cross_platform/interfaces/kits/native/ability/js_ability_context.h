@@ -25,7 +25,7 @@ class NativeObject;
 class NativeReference;
 class NativeValue;
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class JsAbilityContext final {
@@ -56,5 +56,5 @@ private:
 napi_value CreateJsAbilityContext(napi_env env, const std::shared_ptr<AbilityContext>& context);
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_ABILITY_JS_ABILITY_CONTEXT_H

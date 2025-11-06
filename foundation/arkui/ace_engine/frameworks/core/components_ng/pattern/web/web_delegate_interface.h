@@ -22,7 +22,7 @@
 #include "core/event/ace_events.h"
 #include "core/components/web/web_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace NG {
 class WebPattern;
 }; // namespace NG
@@ -114,5 +114,5 @@ public:
     virtual void SetBoundsOrResize(const Size& drawSize, const Offset& offset) = 0;
     virtual int GetWebId() = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

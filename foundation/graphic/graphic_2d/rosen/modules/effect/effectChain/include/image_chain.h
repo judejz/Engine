@@ -20,7 +20,7 @@
 #include "algo_filter.h"
 #include "input.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class ImageChain {
 public:
@@ -39,5 +39,5 @@ private:
     std::vector<std::shared_ptr<Input>> inputs_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // IMAGE_CHAIN_H

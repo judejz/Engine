@@ -21,7 +21,7 @@
 
 #include "core/components/theme/resource_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ResourceAdapterImpl : public ResourceAdapter {
     DECLARE_ACE_TYPE(ResourceAdapterImpl, ResourceAdapter);
@@ -57,6 +57,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ResourceAdapterImpl);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_OSAL_RESOURCE_ADAPTER_IMPL_H

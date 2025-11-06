@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/shape/path_paint_property.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Dimension DEFAULT_STROKE_WIDTH(1, DimensionUnit::PX);
 } // namespace
@@ -73,4 +73,4 @@ std::optional<SizeF> PathLayoutAlgorithm::MeasureContent(
     }
     return SizeF(right, bottom);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

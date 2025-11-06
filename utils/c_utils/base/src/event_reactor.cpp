@@ -23,7 +23,7 @@
 #include <unistd.h>
 #include <sys/syscall.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 
 EventReactor::EventReactor()
@@ -123,4 +123,4 @@ void EventReactor::CancelTimer(int timerFd)
 }
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels

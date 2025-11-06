@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/waterflow/layout/water_flow_layout_info_base.h"
 #include "core/components_ng/pattern/waterflow/water_flow_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 SizeF WaterFlowPattern::GetContentSize() const
 {
     auto host = GetHost();
@@ -756,4 +756,4 @@ void WaterFlowPattern::BeforeCreateLayoutWrapper()
     }
     sectionChangeStartPos_.clear();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

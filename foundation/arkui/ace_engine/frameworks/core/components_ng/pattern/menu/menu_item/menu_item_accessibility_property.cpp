@@ -18,7 +18,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/menu/menu_item/menu_item_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string MenuItemAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -41,4 +41,4 @@ void MenuItemAccessibilityProperty::SetSpecificSupportAction()
 {
     AddSupportAction(AceAction::ACTION_SELECT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -27,9 +27,9 @@
 #include "core/components/tab_bar/tab_theme.h"
 #include "core/components_ng/property/measure_property.h"
 #include "core/event/ace_events.h"
-#include "core/pipeline/pipeline_context.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class SelectedMode {
     INDICATOR,
     BOARD,
@@ -55,7 +55,7 @@ struct IndicatorStyle final {
     Dimension marginTop = 0.0_vp;
     IndicatorStyle()
     {
-        auto pipelineContext = PipelineContext::GetCurrentContext();
+        auto pipelineContext = NG::PipelineContext::GetCurrentContext();
         if (!pipelineContext) {
             return;
         }
@@ -78,7 +78,7 @@ struct BoardStyle final {
     Dimension borderRadius = 0.0_vp;
     BoardStyle()
     {
-        auto pipelineContext = PipelineContext::GetCurrentContext();
+        auto pipelineContext = NG::PipelineContext::GetCurrentContext();
         if (!pipelineContext) {
             return;
         }
@@ -150,5 +150,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TABS_TAB_CONTENT_MODEL_H

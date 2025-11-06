@@ -20,7 +20,7 @@
 #include <mutex>
 #include <memory>
 
-namespace OHOS {
+namespace Keels {
 #define DECLARE_DELAYED_SINGLETON(MyClass) \
     do {                                   \
     public:                                \
@@ -129,5 +129,5 @@ private:
 
 template<typename T>
 T Singleton<T>::instance_;
-} // namespace OHOS
+} // namespace Keels
 #endif // MOCK_NATIVE_INCLUDE_SINGLETON_H

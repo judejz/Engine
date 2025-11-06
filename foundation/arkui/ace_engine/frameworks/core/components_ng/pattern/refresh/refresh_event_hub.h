@@ -19,7 +19,7 @@
 #include "frameworks/base/memory/ace_type.h"
 #include "frameworks/core/components_ng/event/event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using StateChangeEvent = std::function<void(const int32_t)>;
 using RefreshChangeEvent = std::function<void(const std::string)>;
@@ -92,6 +92,6 @@ private:
     RefreshChangeEvent changeEvent_;
     ACE_DISALLOW_COPY_AND_MOVE(RefreshEventHub);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_REFRESH_EVENT_HUB_H

@@ -18,7 +18,7 @@
 #include "core/animation/cubic_curve.h"
 #include "core/animation/spring_curve.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 Rosen::RSAnimationTimingCurve NativeCurveHelper::ToNativeCurve(const RefPtr<Curve>& curve)
 {
@@ -67,4 +67,4 @@ Rosen::RSMotionPathOption NativeCurveHelper::ToNativeMotionPathOption(
     return motionOption;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -26,7 +26,7 @@
 
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 const std::string& DEFAULT_THREAD_NAME = "default";
 const int MAX_STACK_SIZE = 1024;
 const int MAX_PRIORITY = 10;
@@ -39,7 +39,7 @@ bool TestRun(int &data)
     return false;
 }
 
-class TestThread : public OHOS::Thread {
+class TestThread : public Keels::Thread {
 public:
     TestThread(const int data, const bool readyToWork, int priority, ThreadRunFunc runFunc)
         : data_(data), priority_(priority), name_(DEFAULT_THREAD_NAME), readyToWork_(readyToWork), runFunc_(runFunc)
@@ -99,12 +99,12 @@ void ThreadTestFunc(FuzzedDataProvider* dataProvider)
     t->NotifyExitSync();
 }
 
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     FuzzedDataProvider dataProvider(data, size);
-    OHOS::ThreadTestFunc(&dataProvider);
+    Keels::ThreadTestFunc(&dataProvider);
     return 0;
 }

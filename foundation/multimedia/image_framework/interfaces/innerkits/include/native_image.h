@@ -22,7 +22,7 @@
 #include "image_receiver_context.h"
 #include "image_format.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 struct NativeComponent {
     int32_t rowStride = 0;
@@ -81,6 +81,6 @@ private:
     std::string id_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_INCLUDE_NATIVE_IMAGE_H

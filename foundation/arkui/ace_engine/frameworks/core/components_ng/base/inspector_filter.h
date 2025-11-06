@@ -23,7 +23,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum FixedAttrBit : uint64_t {
     FIXED_ATTR_ID = 0,         /* "id"         */
@@ -57,6 +57,6 @@ private:
     std::vector<std::string> filterExt;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_INSPECTOR_INSPECTOR_FILTER_H

@@ -26,7 +26,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<CustomNode> CustomNode::CreateCustomNode(int32_t nodeId, const std::string& viewKey)
 {
     auto node = MakeRefPtr<CustomNode>(nodeId, viewKey);
@@ -207,4 +207,4 @@ std::unique_ptr<JsonValue> CustomNode::GetStateInspectorInfo()
     auto json = JsonUtil::ParseJsonString(res);
     return json;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

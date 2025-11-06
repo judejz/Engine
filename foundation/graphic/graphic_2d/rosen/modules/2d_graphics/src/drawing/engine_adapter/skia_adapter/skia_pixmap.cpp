@@ -19,7 +19,7 @@
 #include "image/pixmap.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaPixmap::SkiaPixmap() : skiaPixmap_() {}
@@ -97,4 +97,4 @@ bool SkiaPixmap::ScalePixels(const Pixmap& dst, const SamplingOptions& options) 
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

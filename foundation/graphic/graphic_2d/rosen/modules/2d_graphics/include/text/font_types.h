@@ -16,7 +16,7 @@
 #ifndef FONT_TYPES_H
 #define FONT_TYPES_H
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 enum class TextEncoding {
@@ -40,5 +40,5 @@ enum class FontEdging {
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

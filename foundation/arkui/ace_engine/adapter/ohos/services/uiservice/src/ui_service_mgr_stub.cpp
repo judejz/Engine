@@ -24,7 +24,7 @@
 #include "ui_service_proxy.h"
 #include "ui_service_stub.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr uint32_t UI_MGR_SERVICE_TIMEOUT = 5;
 
 UIServiceMgrStub::UIServiceMgrStub()
@@ -156,4 +156,4 @@ int32_t UIServiceMgrStub::ReturnRequestInner(MessageParcel& data, MessageParcel&
     reply.WriteInt32(result);
     return NO_ERROR;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -34,7 +34,7 @@
 #include "os_account_manager.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ConnectionCallback : public Rosen::IWindowExtensionCallback {
 public:
@@ -191,4 +191,4 @@ void WindowExtensionConnectionAdapterOhos::UpdateRect(const Rect& rect)
         windowExtension_->SetBounds(rosenRect);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

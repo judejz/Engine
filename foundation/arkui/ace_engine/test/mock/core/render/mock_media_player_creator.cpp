@@ -15,9 +15,9 @@
 
 #include "test/mock/core/render/mock_media_player.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<MediaPlayer> MediaPlayer::Create()
 {
     return MakeRefPtr<MockMediaPlayer>();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

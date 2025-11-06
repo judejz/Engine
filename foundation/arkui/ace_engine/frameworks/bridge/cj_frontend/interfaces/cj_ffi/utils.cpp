@@ -17,8 +17,8 @@
 
 #include "bridge/cj_frontend/frontend/cj_frontend_abstract.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 ExternalString Utils::MallocCString(const std::string& origin)
 {

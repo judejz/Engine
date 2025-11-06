@@ -20,7 +20,7 @@
 #include <mutex>
 #include "surface.h"
 
-namespace OHOS {
+namespace Keels {
 class SurfaceUtils {
 public:
     static SurfaceUtils* GetInstance();
@@ -56,6 +56,6 @@ private:
     std::mutex mutex_;
     std::unordered_map<uint64_t, void*> nativeWindowCache_;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_SURFACE_SURFACE_UTILS_H

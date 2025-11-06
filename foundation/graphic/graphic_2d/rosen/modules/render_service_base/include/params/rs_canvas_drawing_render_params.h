@@ -18,7 +18,7 @@
 
 #include "params/rs_render_params.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSCanvasDrawingRenderParams : public RSRenderParams {
 public:
     explicit RSCanvasDrawingRenderParams(NodeId id);
@@ -38,5 +38,5 @@ public:
 private:
     std::atomic<bool> isNeedProcess_ = false;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // RENDER_SERVICE_BASE_PARAMS_RS_CANVAS_DRAWING_RENDER_PARAMS_H

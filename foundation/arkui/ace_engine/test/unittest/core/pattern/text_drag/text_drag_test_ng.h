@@ -26,7 +26,7 @@
 
 #include "test/mock/core/render/mock_paragraph.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct TextProperty {
     std::optional<Dimension> fontSizeValue = std::nullopt;
     std::optional<Color> textColorValue = std::nullopt;
@@ -74,5 +74,5 @@ public:
     RefPtr<TextDragPattern> dragPattern_;
     RefPtr<RenderContext> dragContext_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

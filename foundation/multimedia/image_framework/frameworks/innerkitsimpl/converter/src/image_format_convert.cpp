@@ -27,7 +27,7 @@
 #include "log_tags.h"
 #include "media_errors.h"
 #include "pixel_yuv.h"
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "v1_0/buffer_handle_meta_key_type.h"
 #include "v1_0/cm_color_space.h"
 #include "v1_0/hdr_static_metadata.h"
@@ -58,9 +58,9 @@ constexpr uint32_t STRIDES_PER_PLANE = 8;
 #undef LOG_TAG
 #define LOG_TAG "ImageFormatConvert"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 using namespace HDI::Display::Graphic::Common::V1_0;
 #endif
 
@@ -427,7 +427,7 @@ bool ImageFormatConvert::IsSupport(PixelFormat format)
     }
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 static void GetYUVStrideInfo(int32_t pixelFmt, OH_NativeBuffer_Planes* planes, YUVStrideInfo& dstStrides)
 {
     if (pixelFmt == GRAPHIC_PIXEL_FMT_YCBCR_420_SP) {
@@ -479,7 +479,7 @@ std::unique_ptr<AbsMemory> ImageFormatConvert::CreateMemory(
         IMAGE_LOGE("CreateMemory failed");
         return m;
     }
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocatorType != AllocatorType::DMA_ALLOC) {
         return m;
     }
@@ -492,7 +492,7 @@ std::unique_ptr<AbsMemory> ImageFormatConvert::CreateMemory(
     GSError retVal = sb->GetPlanesInfo(reinterpret_cast<void**>(&planes));
     auto stride = sb->GetStride();
     strides = { stride, 0, 0, 0 };
-    if (retVal != OHOS::GSERROR_OK || planes == nullptr) {
+    if (retVal != Keels::GSERROR_OK || planes == nullptr) {
         IMAGE_LOGE("CreateMemory Get planesInfo failed, retVal:%{public}d", retVal);
     } else if (planes->planeCount >= NUM_2) {
         int32_t pixelFmt = sb->GetFormat();
@@ -524,7 +524,7 @@ uint32_t ImageFormatConvert::RGBConvertImageFormatOption(
         return ERR_IMAGE_INVALID_PARAMETER;
     }
     int32_t stride = srcPiexlMap->GetRowStride();
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocType == AllocatorType::DMA_ALLOC) {
         auto sb = reinterpret_cast<SurfaceBuffer*>(srcPiexlMap->GetFd());
         stride = sb->GetStride();
@@ -575,7 +575,7 @@ uint32_t ImageFormatConvert::RGBConvertImageFormatOptionUnique(
         return ERR_IMAGE_INVALID_PARAMETER;
     }
     int32_t stride = srcPiexlMap->GetRowStride();
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocType == AllocatorType::DMA_ALLOC) {
         auto sb = reinterpret_cast<SurfaceBuffer*>(srcPiexlMap->GetFd());
         stride = sb->GetStride();
@@ -641,7 +641,7 @@ uint32_t ImageFormatConvert::YUVConvertImageFormatOption(
     if (m == nullptr) {
         return ERR_IMAGE_INVALID_PARAMETER;
     }
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocType == AllocatorType::DMA_ALLOC) {
         sptr<SurfaceBuffer> sourceSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(srcPiexlMap->GetFd()));
         sptr<SurfaceBuffer> dstSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(m->extend.data));
@@ -712,7 +712,7 @@ uint32_t ImageFormatConvert::MakeDestPixelMap(
 #ifdef IMAGE_COLORSPACE_FLAG
     if (info.pixelFormat == PixelFormat::RGBA_1010102 || info.pixelFormat == PixelFormat::YCBCR_P010 ||
         info.pixelFormat == PixelFormat::YCRCB_P010) {
-        pixelMap->InnerSetColorSpace(OHOS::ColorManager::ColorSpace(ColorManager::ColorSpaceName::BT2020_HLG));
+        pixelMap->InnerSetColorSpace(Keels::ColorManager::ColorSpace(ColorManager::ColorSpaceName::BT2020_HLG));
     }
 #endif
     destPixelMap = std::move(pixelMap);
@@ -766,11 +766,11 @@ uint32_t ImageFormatConvert::MakeDestPixelMapUnique(
 #ifdef IMAGE_COLORSPACE_FLAG
     if (info.pixelFormat == PixelFormat::RGBA_1010102 || info.pixelFormat == PixelFormat::YCBCR_P010 ||
         info.pixelFormat == PixelFormat::YCRCB_P010) {
-        pixelMap->InnerSetColorSpace(OHOS::ColorManager::ColorSpace(ColorManager::ColorSpaceName::BT2020_HLG));
+        pixelMap->InnerSetColorSpace(Keels::ColorManager::ColorSpace(ColorManager::ColorSpaceName::BT2020_HLG));
     }
 #endif
     destPixelMap = std::move(pixelMap);
     return SUCCESS;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

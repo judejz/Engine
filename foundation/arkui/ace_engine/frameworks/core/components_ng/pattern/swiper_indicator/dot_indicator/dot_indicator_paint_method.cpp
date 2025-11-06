@@ -19,12 +19,11 @@
 
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
-#include "core/components/swiper/render_swiper.h"
 #include "core/components_ng/pattern/swiper/swiper_layout_property.h"
 #include "core/components_ng/pattern/swiper_indicator/indicator_common/swiper_indicator_utils.h"
 #include "core/components_ng/render/paint_property.h"
 #include "core/pipeline/pipeline_base.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 // for indicator
 constexpr Dimension INDICATOR_ITEM_SPACE = 8.0_vp;
@@ -692,4 +691,4 @@ std::pair<float, float> DotIndicatorPaintMethod::BackwardCalculation(
     }
     return CalculatePointCenterX(pointCenter, startVectorBlackPointCenterX, endVectorBlackPointCenterX);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

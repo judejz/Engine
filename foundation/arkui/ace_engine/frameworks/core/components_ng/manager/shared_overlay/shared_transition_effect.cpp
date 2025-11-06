@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/stage/page_pattern.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 SharedTransitionEffect::SharedTransitionEffect(
     const ShareId& shareId, const std::shared_ptr<SharedTransitionOption>& sharedOption)
     : shareId_(shareId), option_(sharedOption)
@@ -291,4 +291,4 @@ const WeakPtr<FrameNode>& SharedTransitionStatic::GetPassengerNode() const
     return src_.Invalid() ? dest_ : src_;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

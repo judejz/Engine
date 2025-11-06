@@ -41,7 +41,7 @@ using namespace testing;
 using namespace testing::ext;
 using CheckboxBuilderFunc = std::optional<std::function<void()>>;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::string NAME = "checkbox";
@@ -2648,4 +2648,4 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPatternTest0130, TestSize.Level1)
     ASSERT_NE(childNode->GetRenderContext(), nullptr);
     EXPECT_EQ(childNode->GetRenderContext()->GetOpacityValue(), 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

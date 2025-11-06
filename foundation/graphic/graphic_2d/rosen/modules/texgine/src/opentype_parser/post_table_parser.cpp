@@ -17,7 +17,7 @@
 
 #include "texgine/utils/exlog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 const struct PostTable* PostTableParser::Parse(const char* data, int32_t size)
@@ -33,4 +33,4 @@ void PostTableParser::Dump() const
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

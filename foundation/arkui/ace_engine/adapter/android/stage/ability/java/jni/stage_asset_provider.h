@@ -27,7 +27,7 @@
 #include "core/common/asset_manager_impl.h"
 #include "pack_asset_provider.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class ACE_EXPORT AssetProvider : public Ace::AssetProviderImpl {
@@ -117,6 +117,10 @@ public:
     std::string GetPreferencesDir() const;
     void GetResIndexPath(const std::string& moduleName, std::string& appResIndexPath, std::string& sysResIndexPath);
     void SetResourcesFilePrefixPath(const std::string& resourcesFilePrefixPath);
+    const std::string& GetResourcesFilePrefixPath() const
+    {
+        return resourcesFilePrefixPath_;
+    }
 
     std::string GetAppDataModuleDir() const;
     std::string GetAppDataLibDir() const;
@@ -152,10 +156,8 @@ private:
     std::string preferenceDir_;
     std::string resourcesFilePrefixPath_;
     std::string architecture_;
-    static std::shared_ptr<StageAssetProvider> instance_;
-    static std::mutex mutex_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ABILITY_JAVA_JNI_STAGE_ASSET_PROVIDER_H

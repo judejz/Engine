@@ -28,7 +28,7 @@
 #include "pipeline/rs_occlusion_config.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 namespace {
@@ -326,18 +326,18 @@ bool RSOcclusionConfigFuzzTes(const uint8_t* data, size_t size)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::RSBaseRenderNodeFuzzTest(data, size);
-    OHOS::Rosen::RSContextFuzzTest(data, size);
-    OHOS::Rosen::RSCanvasRenderNodeFuzzTest(data, size);
-    OHOS::Rosen::RSDirtyRegionManagerFuzzTest(data, size);
-    OHOS::Rosen::RSDisplayRenderNodeFuzzTest(data, size);
-    OHOS::Rosen::RSDrawCmdListFuzzTest(data, size);
-    OHOS::Rosen::RSOcclusionConfigFuzzTes(data, size);
+    Keels::Rosen::RSBaseRenderNodeFuzzTest(data, size);
+    Keels::Rosen::RSContextFuzzTest(data, size);
+    Keels::Rosen::RSCanvasRenderNodeFuzzTest(data, size);
+    Keels::Rosen::RSDirtyRegionManagerFuzzTest(data, size);
+    Keels::Rosen::RSDisplayRenderNodeFuzzTest(data, size);
+    Keels::Rosen::RSDrawCmdListFuzzTest(data, size);
+    Keels::Rosen::RSOcclusionConfigFuzzTes(data, size);
     return 0;
 }

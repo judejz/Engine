@@ -18,11 +18,11 @@
 
 #include <ibuffer_consumer_listener.h>
 
-namespace OHOS {
-class BufferConsumerListener : public ::OHOS::IBufferConsumerListener {
+namespace Keels {
+class BufferConsumerListener : public ::Keels::IBufferConsumerListener {
 public:
     void OnBufferAvailable() override {}
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_SURFACE_TEST_UNITTEST_BUFFER_CONSUMER_LISTENER_H

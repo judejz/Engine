@@ -27,7 +27,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t SIZE_1 = 1;
 } // namespace
@@ -595,4 +595,4 @@ HWTEST_F(FocusManagerTestNg, FocusManagerTest018, TestSize.Level1)
     focusManager->AddFocusScope("scop3", pageFocusHub);
     EXPECT_TRUE(focusManager->focusHubScopeMap_["scop3"].second.empty());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

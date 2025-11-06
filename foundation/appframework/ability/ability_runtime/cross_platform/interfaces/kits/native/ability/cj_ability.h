@@ -20,7 +20,7 @@
 #include "ability.h"
 #include "window_stage_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 class CJRuntime;
 namespace Platform {
@@ -43,14 +43,15 @@ public:
     void OnCreate(const Want& want) override;
     void OnForeground(const Want& want) override;
     void OnWindowStageCreated() override;
+    void OnWindowStageDestroy() override;
+    void OnDestroy() override;
 
 private:
     CJRuntime& cjRuntime_;
     std::shared_ptr<CJAbilityObject> cjAbilityObj_;
-    sptr<OHOS::Rosen::CJWindowStageImpl> cjWindowStage_;
-    bool isDispatchOnWindowStageCreated_ = false;
+    sptr<Keels::Rosen::CJWindowStageImpl> cjWindowStage_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_ABILITY_CJ_ABILITY_H

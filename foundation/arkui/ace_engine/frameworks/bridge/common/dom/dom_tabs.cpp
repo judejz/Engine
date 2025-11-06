@@ -19,7 +19,7 @@
 #include "frameworks/bridge/common/dom/dom_tab_content.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 // global variable to track the tabs' controllerId
 static uint32_t g_domNodeControllerId = 0;
@@ -117,4 +117,4 @@ void DOMTabs::OnChildNodeRemoved(const RefPtr<DOMNode>& child)
     flexChild_->RemoveChild(child->GetRootComponent());
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

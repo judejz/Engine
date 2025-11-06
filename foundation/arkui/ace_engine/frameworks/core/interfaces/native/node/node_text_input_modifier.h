@@ -18,7 +18,7 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUITextInputModifier* GetTextInputModifier();
 const CJUITextInputModifier* GetCJUITextInputModifier();
 void SetOnTextInputChange(ArkUINodeHandle node, void* extraParam);
@@ -45,5 +45,5 @@ void SetTextInputOnWillInsert(ArkUINodeHandle node, void* extraParam);
 void SetTextInputOnDidInsert(ArkUINodeHandle node, void* extraParam);
 void SetTextInputOnWillDelete(ArkUINodeHandle node, void* extraParam);
 void SetTextInputOnDidDelete(ArkUINodeHandle node, void* extraParam);
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 #endif // FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_TEXT_INPUT_MODIFIER_H

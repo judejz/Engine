@@ -28,7 +28,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class VibratorTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -68,4 +68,4 @@ HWTEST_F(VibratorTest, CastToDebugTest001, TestSize.Level1)
     RefPtr<Vibrator> vibrator1 = vibratorProxy.GetVibrator(taskExecutor);
     EXPECT_EQ(vibrator, nullptr);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

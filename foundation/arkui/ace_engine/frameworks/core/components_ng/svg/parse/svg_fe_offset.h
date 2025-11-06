@@ -19,7 +19,7 @@
 #include "frameworks/core/components_ng/svg/parse/svg_attributes_parser.h"
 #include "frameworks/core/components_ng/svg/parse/svg_fe.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgFeOffset : public SvgFe {
     DECLARE_ACE_TYPE(SvgFeOffset, SvgFe);
@@ -38,6 +38,6 @@ private:
     SvgFeOffsetAttribute feOffsetAttr_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_FE_OFFSET_H

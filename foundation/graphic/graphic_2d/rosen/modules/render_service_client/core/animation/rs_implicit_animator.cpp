@@ -27,7 +27,7 @@
 #include "ui/rs_node.h"
 #include "ui/rs_ui_director.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 int RSImplicitAnimator::OpenImplicitAnimation(const RSAnimationTimingProtocol& timingProtocol,
     const RSAnimationTimingCurve& timingCurve, std::shared_ptr<AnimationFinishCallback>&& finishCallback,
@@ -688,4 +688,4 @@ void RSImplicitAnimator::CreateImplicitAnimationWithInitialVelocity(const std::s
     implicitAnimations_.top().emplace_back(animation, target->GetId());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

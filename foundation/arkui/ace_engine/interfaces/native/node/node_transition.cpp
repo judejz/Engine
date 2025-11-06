@@ -19,7 +19,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::TransitionModel {
+namespace Keels::Ace::TransitionModel {
 
 ArkUITransitionEffectOption* CreateEffectOption()
 {
@@ -30,17 +30,17 @@ ArkUITransitionEffectOption* CreateEffectOption()
     return effectOption;
 }
 
-ArkUITransitionEffectOption* ConvertToEffectOption(ArkUI_TransitionEffect* effectOption)
+ArkUITransitionEffectOption* ConvertToEffectOption(Keels_ArkUI_TransitionEffect* effectOption)
 {
     CHECK_NULL_RETURN(effectOption, nullptr);
     auto* toEffectOption = CreateEffectOption();
     toEffectOption->type = effectOption->type;
     switch (effectOption->type) {
-        case ARKUI_TRANSITION_EFFECT_OPACITY: {
+        case KEELS_ARKUI_TRANSITION_EFFECT_OPACITY: {
             toEffectOption->opacity = effectOption->opacity;
             break;
         }
-        case ARKUI_TRANSITION_EFFECT_TRANSLATE: {
+        case KEELS_ARKUI_TRANSITION_EFFECT_TRANSLATE: {
             if (!effectOption->translate) {
                 delete toEffectOption;
                 toEffectOption = nullptr;
@@ -51,7 +51,7 @@ ArkUITransitionEffectOption* ConvertToEffectOption(ArkUI_TransitionEffect* effec
             toEffectOption->translate.z = effectOption->translate->z;
             break;
         }
-        case ARKUI_TRANSITION_EFFECT_SCALE: {
+        case KEELS_ARKUI_TRANSITION_EFFECT_SCALE: {
             if (!effectOption->scale) {
                 delete toEffectOption;
                 toEffectOption = nullptr;
@@ -64,7 +64,7 @@ ArkUITransitionEffectOption* ConvertToEffectOption(ArkUI_TransitionEffect* effec
             toEffectOption->scale.centerY = effectOption->scale->centerY;
             break;
         }
-        case ARKUI_TRANSITION_EFFECT_ROTATE: {
+        case KEELS_ARKUI_TRANSITION_EFFECT_ROTATE: {
             if (!effectOption->rotate) {
                 delete toEffectOption;
                 toEffectOption = nullptr;
@@ -80,11 +80,11 @@ ArkUITransitionEffectOption* ConvertToEffectOption(ArkUI_TransitionEffect* effec
             toEffectOption->rotate.perspective = effectOption->rotate->perspective;
             break;
         }
-        case ARKUI_TRANSITION_EFFECT_MOVE: {
+        case KEELS_ARKUI_TRANSITION_EFFECT_MOVE: {
             toEffectOption->move = effectOption->move;
             break;
         }
-        case ARKUI_TRANSITION_EFFECT_ASYMMETRIC: {
+        case KEELS_ARKUI_TRANSITION_EFFECT_ASYMMETRIC: {
             if (effectOption->appear) {
                 auto* appear = ConvertToEffectOption(effectOption->appear);
                 toEffectOption->appear = appear;
@@ -127,4 +127,4 @@ ArkUITransitionEffectOption* ConvertToEffectOption(ArkUI_TransitionEffect* effec
     effectOption->toEffectOption = toEffectOption;
     return toEffectOption;
 }
-} // namespace OHOS::Ace::TransitionModel
+} // namespace Keels::Ace::TransitionModel

@@ -27,7 +27,7 @@
 #include "core/pipeline/base/constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t PATTERN_LOCK_COL_COUNT = 3;
 constexpr int32_t RADIUS_TO_DIAMETER = 2;
@@ -857,4 +857,4 @@ OffsetF PatternLockPattern::GetTouchOffsetToNode()
     }
     return offset;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

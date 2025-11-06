@@ -24,9 +24,9 @@
 extern "C" {
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
-using OHOS::HiviewDFX::HiLog;
+using Keels::HiviewDFX::HiLog;
 
 ColorExtract::ColorExtract(std::shared_ptr<Media::PixelMap> pixmap)
 {
@@ -331,7 +331,7 @@ void ColorExtract::GetNFeatureColors(int colorNum)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #ifdef __cplusplus
 }

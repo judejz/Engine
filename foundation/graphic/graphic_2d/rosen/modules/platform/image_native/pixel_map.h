@@ -24,7 +24,7 @@
 #include "image_type.h"
 #include "parcel.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class RosenImageWrapper;
 using TransColorProc = bool (*)(const uint8_t* in, uint32_t inCount, uint32_t* out, uint32_t outCount);
@@ -159,9 +159,9 @@ public:
 
 #ifdef IMAGE_COLORSPACE_FLAG
     // -------[inner api for ImageSource/ImagePacker codec] it will get a colorspace object pointer----begin----
-    NATIVEEXPORT void InnerSetColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace);
-    NATIVEEXPORT OHOS::ColorManager::ColorSpace InnerGetGrColorSpace();
-    NATIVEEXPORT std::shared_ptr<OHOS::ColorManager::ColorSpace> InnerGetGrColorSpacePtr()
+    NATIVEEXPORT void InnerSetColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace);
+    NATIVEEXPORT Keels::ColorManager::ColorSpace InnerGetGrColorSpace();
+    NATIVEEXPORT std::shared_ptr<Keels::ColorManager::ColorSpace> InnerGetGrColorSpacePtr()
     {
         return grColorSpace_;
     }
@@ -293,12 +293,12 @@ private:
     friend class PixelMapRosenUtils;
 
 #ifdef IMAGE_COLORSPACE_FLAG
-    std::shared_ptr<OHOS::ColorManager::ColorSpace> grColorSpace_ = nullptr;
+    std::shared_ptr<Keels::ColorManager::ColorSpace> grColorSpace_ = nullptr;
 #else
     std::shared_ptr<uint8_t> grColorSpace_ = nullptr;
 #endif
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_INCLUDE_PIXEL_MAP_H_

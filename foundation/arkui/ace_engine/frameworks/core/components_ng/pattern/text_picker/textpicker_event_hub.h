@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/event/event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using TextChangeEvent = std::function<void(const std::vector<std::string>&, const std::vector<double>&)>;
 using TextValueChangeEvent = std::function<void(const std::vector<std::string>&)>;
@@ -97,6 +97,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(TextPickerEventHub);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_PICKER_TEXT_PICKER_EVENT_HUB_H

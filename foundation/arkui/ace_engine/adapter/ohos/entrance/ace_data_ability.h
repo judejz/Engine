@@ -24,14 +24,14 @@
 #include "iremote_object.h"
 #include "want.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
-class AceDataAbility final : public OHOS::AppExecFwk::Ability {
+class AceDataAbility final : public Keels::AppExecFwk::Ability {
 public:
     AceDataAbility();
     virtual ~AceDataAbility() = default;
 
-    void OnStart(const OHOS::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo = nullptr) override;
+    void OnStart(const Keels::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo = nullptr) override;
     void OnStop() override;
 
     int32_t Insert(const Uri& uri, const NativeRdb::ValuesBucket& value) override;
@@ -58,6 +58,6 @@ private:
     static const std::string URI;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CPP_ACE_DATA_ABILITY_H

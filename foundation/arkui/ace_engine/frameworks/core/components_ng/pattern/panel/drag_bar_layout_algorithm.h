@@ -23,7 +23,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/panel/drag_bar_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT DragBarLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(DragBarLayoutAlgorithm, BoxLayoutAlgorithm);
@@ -47,6 +47,6 @@ protected:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(DragBarLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PANEL_DRAG_BAR_LAYOUT_ALGORITHM_H

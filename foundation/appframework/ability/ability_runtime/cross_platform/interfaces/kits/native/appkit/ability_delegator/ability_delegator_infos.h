@@ -21,7 +21,7 @@
 
 class NativeReference;
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 struct ADelegatorAbilityProperty {
     // name of ability
@@ -44,6 +44,6 @@ struct DelegatorAbilityStageProperty {
     std::weak_ptr<NativeReference> object_;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_INFOS_H

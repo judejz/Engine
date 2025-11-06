@@ -19,7 +19,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/render/paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WebPaintProperty : public PaintProperty {
     DECLARE_ACE_TYPE(WebPaintProperty, PaintProperty)
 
@@ -60,6 +60,6 @@ public:
 private:
     std::optional<std::string> webPaintData_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WEB_WEB_PAINT_PROPERTY_H

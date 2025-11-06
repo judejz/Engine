@@ -18,7 +18,7 @@
 #include "image_log.h"
 #include "image_trace.h"
 #include "image_utils.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #endif
 
@@ -28,7 +28,7 @@
 #undef LOG_TAG
 #define LOG_TAG "GifDecoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 using namespace Media;
@@ -140,7 +140,7 @@ uint32_t GifDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions& 
 uint32_t GifDecoder::Decode(uint32_t index, DecodeContext& context)
 {
     ImageTrace imageTrace("GifDecoder::Decode, index:%u", index);
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     context.allocatorType = Media::AllocatorType::HEAP_ALLOC;
 #endif
     Size imageSize;
@@ -547,7 +547,7 @@ static uint32_t HeapMemoryRelease(PlImageBuffer& plBuffer)
 
 static uint32_t DmaMemoryCreate(PlImageBuffer& plBuffer, GifFileType* gifPtr)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem alloc");
     return ERR_IMAGE_DATA_UNSUPPORT;
 #else
@@ -569,7 +569,7 @@ static uint32_t DmaMemoryCreate(PlImageBuffer& plBuffer, GifFileType* gifPtr)
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return ERR_DMA_DATA_ABNORMAL;
     }
@@ -582,13 +582,13 @@ static uint32_t DmaMemoryCreate(PlImageBuffer& plBuffer, GifFileType* gifPtr)
 
 static uint32_t DmaMemoryRelease(PlImageBuffer& plBuffer)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem release");
     return ERR_IMAGE_DATA_UNSUPPORT;
 #else
     if (plBuffer.context != nullptr) {
         int32_t err = ImageUtils::SurfaceBuffer_Unreference(static_cast<SurfaceBuffer*>(plBuffer.context));
-        if (err != OHOS::GSERROR_OK) {
+        if (err != Keels::GSERROR_OK) {
             IMAGE_LOGE("NativeBufferUnReference failed");
             return ERR_DMA_DATA_ABNORMAL;
         }
@@ -599,7 +599,7 @@ static uint32_t DmaMemoryRelease(PlImageBuffer& plBuffer)
 #endif
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 static inline void ReleaseSharedMemory(int* fdPtr, uint8_t* ptr = nullptr, size_t size = SIZE_ZERO)
 {
     if (ptr != nullptr && ptr != MAP_FAILED) {
@@ -964,4 +964,4 @@ uint32_t GifDecoder::UpdateGifFileType(int32_t updateFrameIndex)
     return SUCCESS;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

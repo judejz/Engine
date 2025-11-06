@@ -21,7 +21,7 @@
 #include <vector>
 #include <cmath>
 #include <unistd.h>
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include <sys/mman.h>
 #include "ashmem.h"
 #endif
@@ -35,7 +35,7 @@
 #include "plugin_service.h"
 #include "hdr_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 const std::string ACTUAL_IMAGE_ENCODED_FORMAT = "actual_encoded_format";
 
@@ -59,9 +59,9 @@ struct DecodeContext {
     // but should decode as much as possible based on the existing data.
     bool ifSourceCompleted = true;
     // Out: output the PixelFormat.
-    OHOS::Media::PixelFormat pixelFormat = OHOS::Media::PixelFormat::RGBA_8888;
+    Keels::Media::PixelFormat pixelFormat = Keels::Media::PixelFormat::RGBA_8888;
     // Out: output the ColorSpace.
-    OHOS::Media::ColorSpace colorSpace = OHOS::Media::ColorSpace::UNKNOWN;
+    Keels::Media::ColorSpace colorSpace = Keels::Media::ColorSpace::UNKNOWN;
     // Out: output if a partial image output.
     bool ifPartialOutput = false;
     // Out: output allocator type.
@@ -71,7 +71,7 @@ struct DecodeContext {
     // Out: png nine patch context;
     NinePatchContext ninePatchContext;
     // Out: output YUV data info
-    OHOS::Media::YUVDataInfo yuvInfo;
+    Keels::Media::YUVDataInfo yuvInfo;
     // Out: output the final pixelMap Info, only size is used now.
     PlImageInfo outInfo;
     // Out: Whether to perform hard decoding 0 is no 1 is yes
@@ -103,20 +103,20 @@ struct ProgDecodeContext {
 };
 
 struct PixelDecodeOptions {
-    OHOS::Media::Rect CropRect;
-    OHOS::Media::Size desiredSize;
+    Keels::Media::Rect CropRect;
+    Keels::Media::Size desiredSize;
     float rotateDegrees = 0;
     static constexpr uint32_t DEFAULT_SAMPLE_SIZE = 1;
     uint32_t sampleSize = DEFAULT_SAMPLE_SIZE;
-    OHOS::Media::PixelFormat desiredPixelFormat = OHOS::Media::PixelFormat::RGBA_8888;
-    OHOS::Media::ColorSpace desiredColorSpace = OHOS::Media::ColorSpace::UNKNOWN;
-    OHOS::Media::AlphaType desireAlphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
+    Keels::Media::PixelFormat desiredPixelFormat = Keels::Media::PixelFormat::RGBA_8888;
+    Keels::Media::ColorSpace desiredColorSpace = Keels::Media::ColorSpace::UNKNOWN;
+    Keels::Media::AlphaType desireAlphaType = Keels::Media::AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
     bool allowPartialImage = true;
     bool editable = false;
-    OHOS::Media::FillColor plFillColor;
-    OHOS::Media::FillColor plStrokeColor;
-    OHOS::Media::SVGResize plSVGResize;
-    std::shared_ptr<OHOS::ColorManager::ColorSpace> plDesiredColorSpace = nullptr;
+    Keels::Media::FillColor plFillColor;
+    Keels::Media::FillColor plStrokeColor;
+    Keels::Media::SVGResize plSVGResize;
+    std::shared_ptr<Keels::ColorManager::ColorSpace> plDesiredColorSpace = nullptr;
 };
 
 class AbsImageDecoder {
@@ -159,7 +159,7 @@ public:
     }
 
     // get image size without decoding image data.
-    virtual uint32_t GetImageSize(uint32_t index, OHOS::Media::Size& size) = 0;
+    virtual uint32_t GetImageSize(uint32_t index, Keels::Media::Size& size) = 0;
 
     // get image property.
     virtual uint32_t GetImagePropertyInt(uint32_t index, const std::string& key, int32_t& value)
@@ -205,9 +205,9 @@ public:
     }
 
     // if current source support icc. get relevant color gamut information by this method.
-    virtual OHOS::ColorManager::ColorSpace getGrColorSpace()
+    virtual Keels::ColorManager::ColorSpace getGrColorSpace()
     {
-        return OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::NONE);
+        return Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::NONE);
     }
 #endif
 
@@ -245,8 +245,8 @@ public:
     static constexpr uint16_t SERVICE_DEFAULT = 0;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
-DECLARE_INTERFACE(OHOS::ImagePlugin::AbsImageDecoder, IMAGE_DECODER_IID)
+DECLARE_INTERFACE(Keels::ImagePlugin::AbsImageDecoder, IMAGE_DECODER_IID)
 
 #endif // ABS_IMAGE_DECODER_H

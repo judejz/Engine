@@ -38,7 +38,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const float CONTAINER_WIDTH = 300.0f;
 const float CONTAINER_HEIGHT = 300.0f;
@@ -161,7 +161,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerPatternTest001, TestSize.Leve
             }.width(200).height(200).backgroundColor(Color.Orange)
     */
     auto firstItem = FrameNode::GetOrCreateFrameNode(
-        V2::BUTTON_ETS_TAG, 1, []() { return AceType::MakeRefPtr<OHOS::Ace::NG::ButtonPattern>(); });
+        V2::BUTTON_ETS_TAG, 1, []() { return AceType::MakeRefPtr<Keels::Ace::NG::ButtonPattern>(); });
     const auto& firstItemFlexProperty = firstItem->GetLayoutProperty()->GetFlexItemProperty();
     std::map<AlignDirection, AlignRule> firstItemAlignRules;
     RelativeContainerTestUtilsNG::AddAlignRule(
@@ -179,7 +179,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerPatternTest001, TestSize.Leve
 HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest001, TestSize.Level1)
 {
     auto relativeContainerFrameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, 0,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(relativeContainerFrameNode == nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     EXPECT_FALSE(geometryNode == nullptr);
@@ -259,7 +259,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest001, TestSize.Level
 HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest002, TestSize.Level1)
 {
     auto relativeContainerFrameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, 0,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(relativeContainerFrameNode == nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     EXPECT_FALSE(geometryNode == nullptr);
@@ -377,7 +377,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest003, TestSize.Level
 {
     int32_t nodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto relativeContainerFrameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, nodeId,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(relativeContainerFrameNode == nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     geometryNode->SetFrameSize(CONTAINER_SIZE);
@@ -447,7 +447,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest003, TestSize.Level
     // Add firstItem-Box1 with size and 1alignRules.
     int32_t firstNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto firstItem = FrameNode::GetOrCreateFrameNode(
-        V2::BLANK_ETS_TAG, firstNodeId, []() { return AceType::MakeRefPtr<OHOS::Ace::NG::Pattern>(); });
+        V2::BLANK_ETS_TAG, firstNodeId, []() { return AceType::MakeRefPtr<Keels::Ace::NG::Pattern>(); });
     RefPtr<GeometryNode> firstItemGeometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> firstItemLayoutWrapper =
         AceType::MakeRefPtr<LayoutWrapperNode>(firstItem, firstItemGeometryNode, firstItem->GetLayoutProperty());
@@ -472,7 +472,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest003, TestSize.Level
     // Add secondItem-Box2 with 4alignRules(2 HorizontalAlign and 2 VerticalAlign).
     int32_t secondNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto secondItem = FrameNode::GetOrCreateFrameNode(
-        V2::BLANK_ETS_TAG, secondNodeId, []() { return AceType::MakeRefPtr<OHOS::Ace::NG::Pattern>(); });
+        V2::BLANK_ETS_TAG, secondNodeId, []() { return AceType::MakeRefPtr<Keels::Ace::NG::Pattern>(); });
     RefPtr<GeometryNode> secondItemGeometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> secondItemLayoutWrapper =
         AceType::MakeRefPtr<LayoutWrapperNode>(secondItem, secondItemGeometryNode, secondItem->GetLayoutProperty());
@@ -498,7 +498,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest003, TestSize.Level
     // Add thirdItem-Box3 with size and 4alignRules(2 HorizontalAlign and 2 VerticalAlign).
     int32_t thirdNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto thirdItem = FrameNode::GetOrCreateFrameNode(
-        V2::BLANK_ETS_TAG, thirdNodeId, []() { return AceType::MakeRefPtr<OHOS::Ace::NG::Pattern>(); });
+        V2::BLANK_ETS_TAG, thirdNodeId, []() { return AceType::MakeRefPtr<Keels::Ace::NG::Pattern>(); });
     RefPtr<GeometryNode> thirdItemGeometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> thirdItemLayoutWrapper =
         AceType::MakeRefPtr<LayoutWrapperNode>(thirdItem, thirdItemGeometryNode, thirdItem->GetLayoutProperty());
@@ -526,7 +526,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest003, TestSize.Level
     // Add fourthItem-Box4 with 4alignRules(3 HorizontalAlign and 1 VerticalAlign).
     int32_t fourthNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto fourthItem = FrameNode::GetOrCreateFrameNode(
-        V2::BLANK_ETS_TAG, fourthNodeId, []() { return AceType::MakeRefPtr<OHOS::Ace::NG::Pattern>(); });
+        V2::BLANK_ETS_TAG, fourthNodeId, []() { return AceType::MakeRefPtr<Keels::Ace::NG::Pattern>(); });
     RefPtr<GeometryNode> fourthItemGeometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> fourthItemLayoutWrapper =
         AceType::MakeRefPtr<LayoutWrapperNode>(fourthItem, fourthItemGeometryNode, fourthItem->GetLayoutProperty());
@@ -552,7 +552,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest003, TestSize.Level
     // Add fifthItem-Box5 with 4alignRules(1 HorizontalAlign and 3 VerticalAlign).
     int32_t fifthNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto fifthItem = FrameNode::GetOrCreateFrameNode(
-        V2::BLANK_ETS_TAG, fifthNodeId, []() { return AceType::MakeRefPtr<OHOS::Ace::NG::Pattern>(); });
+        V2::BLANK_ETS_TAG, fifthNodeId, []() { return AceType::MakeRefPtr<Keels::Ace::NG::Pattern>(); });
     RefPtr<GeometryNode> fifthItemGeometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> fifthItemLayoutWrapper =
         AceType::MakeRefPtr<LayoutWrapperNode>(fifthItem, fifthItemGeometryNode, fifthItem->GetLayoutProperty());
@@ -611,7 +611,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest003, TestSize.Level
 HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest004, TestSize.Level1)
 {
     auto frameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, 0,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(frameNode == nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     EXPECT_FALSE(geometryNode == nullptr);
@@ -651,7 +651,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest004, TestSize.Level
 HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest005, TestSize.Level1)
 {
     auto frameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, 0,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(frameNode == nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     EXPECT_FALSE(geometryNode == nullptr);
@@ -740,7 +740,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest005, TestSize.Level
 HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest006, TestSize.Level1)
 {
     auto frameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, 0,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(frameNode == nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     EXPECT_FALSE(geometryNode == nullptr);
@@ -818,7 +818,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest006, TestSize.Level
 HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest007, TestSize.Level1)
 {
     auto frameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, 0,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(frameNode == nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     EXPECT_FALSE(geometryNode == nullptr);
@@ -913,7 +913,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest007, TestSize.Level
 HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest008, TestSize.Level1)
 {
     auto frameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, 0,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(frameNode == nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     EXPECT_FALSE(geometryNode == nullptr);
@@ -1020,7 +1020,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest008, TestSize.Level
 HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest009, TestSize.Level1)
 {
     auto frameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, 0,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(frameNode == nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     EXPECT_FALSE(geometryNode == nullptr);
@@ -1116,7 +1116,7 @@ HWTEST_F(RelativeContainerTestNg, RelativeContainerLayoutTest009, TestSize.Level
 HWTEST_F(RelativeContainerTestNg, BiasRulesTest001, TestSize.Level1)
 {
     auto frameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, 0,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(frameNode == nullptr);
 
     /**
@@ -1201,7 +1201,7 @@ HWTEST_F(RelativeContainerTestNg, BiasRulesTest001, TestSize.Level1)
 HWTEST_F(RelativeContainerTestNg, BiasRulesTest002, TestSize.Level1)
 {
     auto relativeContainerFrameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, 0,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(relativeContainerFrameNode == nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     EXPECT_FALSE(geometryNode == nullptr);
@@ -1269,7 +1269,7 @@ HWTEST_F(RelativeContainerTestNg, BiasRulesTest002, TestSize.Level1)
 HWTEST_F(RelativeContainerTestNg, BiasRulesTest003, TestSize.Level1)
 {
     auto relativeContainerFrameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, 0,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(relativeContainerFrameNode == nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     EXPECT_FALSE(geometryNode == nullptr);
@@ -1380,7 +1380,7 @@ HWTEST_F(RelativeContainerTestNg, BiasRulesTest003, TestSize.Level1)
 HWTEST_F(RelativeContainerTestNg, BiasRulesTest004, TestSize.Level1)
 {
     auto relativeContainerFrameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, 0,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(relativeContainerFrameNode == nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     EXPECT_FALSE(geometryNode == nullptr);
@@ -1479,7 +1479,7 @@ HWTEST_F(RelativeContainerTestNg, BiasRulesTest004, TestSize.Level1)
 HWTEST_F(RelativeContainerTestNg, BiasRulesTest005, TestSize.Level1)
 {
     auto relativeContainerFrameNode = FrameNode::GetOrCreateFrameNode(V2::RELATIVE_CONTAINER_ETS_TAG, 0,
-        []() { return AceType::MakeRefPtr<OHOS::Ace::NG::RelativeContainerPattern>(); });
+        []() { return AceType::MakeRefPtr<Keels::Ace::NG::RelativeContainerPattern>(); });
     EXPECT_FALSE(relativeContainerFrameNode == nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     EXPECT_FALSE(geometryNode == nullptr);
@@ -1628,4 +1628,4 @@ HWTEST_F(RelativeContainerTestNg, ChainTest0017, TestSize.Level1)
     EXPECT_EQ(frameNode_->GetChildByIndex(1)->GetGeometryNode()->GetFrameOffset().GetX(), 115.0f);
     EXPECT_EQ(frameNode_->GetChildByIndex(2)->GetGeometryNode()->GetFrameOffset().GetX(), 220.0f);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

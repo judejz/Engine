@@ -19,7 +19,7 @@
 #include "skia_adapter/skia_blender.h"
 #include "static_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Blender::Blender() noexcept : impl_(ImplFactory::CreateBlenderImpl()) {}
@@ -35,4 +35,4 @@ std::shared_ptr<Blender> Blender::CreateWithBlendMode(BlendMode mode)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

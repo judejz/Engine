@@ -23,7 +23,7 @@
 #include "hilog.h"
 #include "singleton.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 constexpr static uint32_t DEFAULT_INDEX = 0u;
 namespace {
@@ -279,9 +279,11 @@ std::string InnerEvent::Dump()
     } else {
         content = "No handler";
     }
+    auto handleTime = std::chrono::duration_cast<std::chrono::milliseconds>(handleTime_.time_since_epoch()).count();
+    content.append(", handleTime = " + std::to_string(handleTime));
     content.append(" }" + LINE_SEPARATOR);
 
     return content;
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

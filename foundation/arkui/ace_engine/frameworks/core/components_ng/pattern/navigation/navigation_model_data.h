@@ -19,7 +19,7 @@
 #include "frameworks/base/utils/macros.h"
 #include "frameworks/core/event/ace_events.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT NavigationTitleModeChangeEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(NavigationTitleModeChangeEvent, BaseEventInfo);
 
@@ -37,5 +37,5 @@ public:
 private:
     bool isMiniBar_ = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_NAVIGATION_MODEL_DATA_H

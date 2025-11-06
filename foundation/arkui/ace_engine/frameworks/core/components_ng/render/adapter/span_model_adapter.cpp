@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/text/text_styles.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 #ifdef USE_GRAPHIC_TEXT_GINE
 
@@ -32,7 +32,7 @@ namespace OHOS::Ace::NG {
 
 #define UPDATE_SPAN_TEXT_LINE_STYLE_ITEM(item, name, value) (item)->textLineStyle->Update##name(value)
 
-RefPtr<SpanItem> SpanModelNG::CreateSpanItem(ArkUI_SpanItem* item)
+RefPtr<SpanItem> SpanModelNG::CreateSpanItem(Keels_ArkUI_SpanItem* item)
 {
     if (!item) {
         return nullptr;
@@ -105,7 +105,7 @@ RefPtr<SpanItem> SpanModelNG::CreateSpanItem(ArkUI_SpanItem* item)
     return spanItem;
 }
 
-ParagraphStyle SpanModelNG::CreateParagraphStyle(ArkUI_StyledString* styledString)
+ParagraphStyle SpanModelNG::CreateParagraphStyle(Keels_ArkUI_StyledString* styledString)
 {
     auto typoStyle = reinterpret_cast<Rosen::TypographyStyle*>(styledString->paragraphStyle);
     TextDirection textDirection;
@@ -157,4 +157,4 @@ ParagraphStyle SpanModelNG::CreateParagraphStyle(ArkUI_StyledString* styledStrin
 }
 #endif
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -16,10 +16,10 @@
 #include "frameworks/core/components_ng/svg/parse/svg_polygon.h"
 
 #include "base/utils/utils.h"
+#include "bridge/common/dom/dom_type.h"
 #include "frameworks/core/components/common/painter/rosen_svg_painter.h"
-#include "frameworks/core/components/declaration/svg/svg_polygon_declaration.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 SvgPolygon::SvgPolygon(bool isClose) : SvgGraphic(), isClose_(isClose) {}
 
@@ -81,4 +81,4 @@ bool SvgPolygon::ParseAndSetSpecializedAttr(const std::string& name, const std::
     return false;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

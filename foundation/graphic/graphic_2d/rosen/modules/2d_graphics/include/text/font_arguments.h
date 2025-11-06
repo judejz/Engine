@@ -18,7 +18,7 @@
 
 #include <cstdint>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 // Represents a set of actual arguments for a font.
@@ -104,5 +104,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // FONT_ARGUMENTS_H

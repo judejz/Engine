@@ -37,7 +37,7 @@
 
 #include "core/components_ng/pattern/web/cross_platform/web_delegate_cross.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 constexpr int32_t SINGLE_CLICK_NUM = 1;
 constexpr int32_t DOUBLE_CLICK_NUM = 2;
@@ -772,12 +772,12 @@ void WebPattern::OnModifyDone()
     auto renderContext = host->GetRenderContext();
     CHECK_NULL_VOID(renderContext);
 
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     RegistVirtualKeyBoardListener();
 #endif
     if (!delegate_) {
         // first create case,
-#if defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
         WeakPtr<PipelineContext> context = WeakPtr<PipelineContext>(PipelineContext::GetCurrentContext());
         delegate_ = AceType::MakeRefPtr<WebDelegateCross>(PipelineContext::GetCurrentContext(), nullptr, "web");
         delegate_->SetNGWebPattern(Claim(this));
@@ -1309,4 +1309,4 @@ void WebPattern::UpdateEditMenuOptions(
 {
     // cross platform is not support now;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

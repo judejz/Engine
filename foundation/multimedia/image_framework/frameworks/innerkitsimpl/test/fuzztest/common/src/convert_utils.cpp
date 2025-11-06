@@ -32,7 +32,7 @@
 
 static const int FOUR_BYTES_PER_PIXEL = 4;
 static const int NUM_TWO = 2;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
 int ConvertDataToFd(const uint8_t* data, size_t size, std::string encodeFormat)
 {

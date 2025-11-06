@@ -18,7 +18,7 @@
 #include "want_params.h"
 #include "unified_meta.h"
 #include "visibility.h"
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 class API_EXPORT UnifiedDataProperties {
 public:
@@ -28,5 +28,5 @@ public:
     std::int64_t timestamp;
 };
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels
 #endif // UDMF_UNIFIED_DATA_PROPERTIES_H

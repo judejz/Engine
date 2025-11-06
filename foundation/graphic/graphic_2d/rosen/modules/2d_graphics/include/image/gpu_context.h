@@ -25,7 +25,7 @@
 #include "utils/drawing_macros.h"
 
 typedef void* EGLContext;
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 enum class PathRenderers : uint32_t {
@@ -293,6 +293,6 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // !GPU_CONTEXT_H

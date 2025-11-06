@@ -21,15 +21,16 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "core/components/scroll/scroll_controller_base.h"
+#include "core/components/scroll_bar/scroll_proxy.h"
 #include "core/components_ng/pattern/scroll_bar/proxy/scroll_bar_proxy.h"
 
 using VectorInt32Ptr = void*;
 using VectorFloat32Ptr = void*;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT NativeNGScroller : public OHOS::FFI::FFIData {
-    DECL_TYPE(Scroller, OHOS::FFI::FFIData)
+class ACE_EXPORT NativeNGScroller : public Keels::FFI::FFIData {
+    DECL_TYPE(Scroller, Keels::FFI::FFIData)
 public:
     NativeNGScroller();
 
@@ -74,7 +75,7 @@ private:
     RefPtr<ScrollProxy> scrollBarProxy_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 struct ScrollSnapOptionsParams {

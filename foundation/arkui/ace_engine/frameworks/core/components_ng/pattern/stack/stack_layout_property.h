@@ -19,7 +19,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/layout/layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT StackLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(StackLayoutProperty, LayoutProperty);
 
@@ -63,5 +63,5 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(StackLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_STACK_STACK_LAYOUT_PROPERTY_H

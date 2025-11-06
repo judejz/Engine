@@ -23,7 +23,7 @@
 #include "frameworks/bridge/codec/codec_data.h"
 #include "frameworks/bridge/codec/function_call.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class FunctionCodec {
 public:
@@ -38,6 +38,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(FunctionCodec);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CODEC_FUNCTION_CODEC_H

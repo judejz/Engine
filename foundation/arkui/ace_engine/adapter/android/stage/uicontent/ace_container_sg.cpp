@@ -52,14 +52,13 @@
 #include "event_handler.h"
 #include "event_runner.h"
 
-#include "core/pipeline/base/element.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #ifdef NG_BUILD
 #else
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 #endif
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 namespace {
 const std::string ORI_MODE_KEY { "orientation" };
 const std::string ORI_MODE_PORTRAIT { "PORTRAIT" };
@@ -101,19 +100,21 @@ void ParseLocaleTag(const std::string& localeTag, std::string& language, std::st
 } // namespace
 
 AceContainerSG::AceContainerSG(int32_t instanceId, FrontendType type,
-    std::weak_ptr<OHOS::AbilityRuntime::Platform::Context> runtimeContext,
-    std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
+    std::weak_ptr<Keels::AbilityRuntime::Platform::Context> runtimeContext,
+    std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
     bool useCurrentEventRunner, bool isSubAceContainer)
     : messageBridge_(AceType::MakeRefPtr<PlatformBridge>()), type_(type), instanceId_(instanceId),
       runtimeContext_(std::move(runtimeContext)), abilityInfo_(std::move(abilityInfo)),
       useCurrentEventRunner_(useCurrentEventRunner), isSubContainer_(isSubAceContainer)
 {
+    LOGD("AceContainerSG constructor, instanceId_ = %{public}d", instanceId_);
     ACE_DCHECK(callback);
 
     SetUseNewPipeline();
 
     useStageModel_ = true;
     if (!isSubContainer_) {
+        LOGD("taskExecutorImpl");
         auto taskExecutorImpl = Referenced::MakeRefPtr<TaskExecutorImpl>();
         taskExecutorImpl->InitPlatformThread(useCurrentEventRunner_, useStageModel_);
         taskExecutorImpl->InitJsThread();
@@ -134,19 +135,19 @@ void AceContainerSG::Destroy()
         {
             std::lock_guard<std::mutex> lock(pipelineMutex_);
             context.Swap(pipelineContext_);
-            LOGI("AceContainerSG::Destroy pipelineContext_ start");
+            LOGD("AceContainerSG::Destroy pipelineContext_ start");
         }
         auto uiTask = [context]() { context->Destroy(); };
         if (GetSettings().usePlatformAsUIThread) {
             uiTask();
-            LOGI("AceContainerSG::Destroy pipelineContext_ end");
+            LOGD("AceContainerSG::Destroy pipelineContext_ end");
         } else {
             taskExecutor_->PostTask(uiTask, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyPipeline");
         }
 
         if (isSubContainer_) {
             // SubAceContainerSG just return.
-            LOGI("Is sub container, just return.");
+            LOGD("Is sub container, just return.");
             return;
         }
 
@@ -158,13 +159,13 @@ void AceContainerSG::Destroy()
         }
         auto jsTask = [frontend]() {
             auto lock = frontend->GetLock();
-            LOGI("AceContainerSG::Destroy frontend start");
+            LOGD("AceContainerSG::Destroy frontend start");
             frontend->Destroy();
         };
         frontend->UpdateState(Frontend::State::ON_DESTROY);
         if (GetSettings().usePlatformAsUIThread && GetSettings().useUIAsJSThread) {
             jsTask();
-            LOGI("AceContainerSG::Destroy frontend end");
+            LOGD("AceContainerSG::Destroy frontend end");
         } else {
             taskExecutor_->PostTask(jsTask, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyFrontend");
         }
@@ -174,13 +175,14 @@ void AceContainerSG::Destroy()
     resRegister_.Reset();
     assetManager_.Reset();
     pipelineContext_.Reset();
-    LOGI("AceContainerSG::Destroy end");
+    LOGD("AceContainerSG::Destroy end");
 }
 
 void AceContainerSG::InitializeFrontend()
 {
+    LOGI("InitializeFrontend");
     if (type_ == FrontendType::DECLARATIVE_CJ) {
-        LOGI("Initialize cj Frontend");
+        LOGD("Initialize cj Frontend");
         if (!isSubContainer_) {
             auto cjFrontend = CJUtils::LoadCjFrontend(useNewPipeline_, useStageModel_);
             if (cjFrontend == nullptr) {
@@ -193,6 +195,9 @@ void AceContainerSG::InitializeFrontend()
             frontend_ = container->GetFrontend();
             return;
         }
+    } else if (type_ == FrontendType::THIRD_PARTY) {
+        LOGI("THIRD_PARTY frontend, no need to initialize");
+        return;
     } else {
         LOGE("Frontend Type not supported");
         EventReport::SendAppStartException(AppStartExcepType::FRONTEND_TYPE_ERR);
@@ -201,11 +206,11 @@ void AceContainerSG::InitializeFrontend()
 
     ACE_DCHECK(frontend_);
     frontend_->Initialize(type_, taskExecutor_);
-    if (assetManager_) {
+    if (assetManager_ && frontend_) {
         frontend_->SetAssetManager(assetManager_);
     }
 
-    LOGI("InitializeFrontend finished.");
+    LOGD("InitializeFrontend finished.");
 }
 
 void AceContainerSG::InitPiplineContext(std::unique_ptr<Window> window, double density, int32_t width, int32_t height)
@@ -213,7 +218,7 @@ void AceContainerSG::InitPiplineContext(std::unique_ptr<Window> window, double d
     LOGI("init piplinecontext start.");
     ACE_DCHECK(aceView_ && window && taskExecutor_ && assetManager_ && resRegister_ && frontend_);
     auto instanceId = aceView_->GetInstanceId();
-    LOGI("New pipeline version creating...");
+    LOGD("New pipeline version creating...");
     pipelineContext_ = AceType::MakeRefPtr<NG::PipelineContext>(
         std::move(window), taskExecutor_, assetManager_, resRegister_, frontend_, instanceId);
 
@@ -224,6 +229,7 @@ void AceContainerSG::InitPiplineContext(std::unique_ptr<Window> window, double d
     pipelineContext_->SetWindowModal(windowModal_);
     pipelineContext_->SetDrawDelegate(aceView_->GetDrawDelegate());
     pipelineContext_->SetFontScale(resourceInfo_.GetResourceConfiguration().GetFontRatio());
+    LOGD("frontend type: %d", type_);
     pipelineContext_->SetIsJsCard(type_ == FrontendType::JS_CARD);
 
     if (uiWindow_) {
@@ -236,7 +242,7 @@ void AceContainerSG::InitPiplineContext(std::unique_ptr<Window> window, double d
         pipelineContext_->SetIsSubPipeline(true);
     }
 
-    LOGI("init piplinecontext end.");
+    LOGD("init piplinecontext end.");
 }
 
 void AceContainerSG::InitializeCallback()
@@ -246,7 +252,7 @@ void AceContainerSG::InitializeCallback()
     auto weak = AceType::WeakClaim(AceType::RawPtr(pipelineContext_));
     auto instanceId = aceView_->GetInstanceId();
     auto&& touchEventCallback = [weak, instanceId](const TouchEvent& event, const std::function<void()>& markProcess,
-                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                    const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         auto context = weak.Upgrade();
         CHECK_NULL_VOID(context);
 
@@ -281,7 +287,7 @@ void AceContainerSG::InitializeCallback()
     aceView_->RegisterKeyEventCallback(keyEventCallback);
 
     auto&& mouseEventCallback = [weak, instanceId](const MouseEvent& event, const std::function<void()>& markProcess,
-                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+                                    const RefPtr<Keels::Ace::NG::FrameNode>& node) {
         auto context = weak.Upgrade();
         CHECK_NULL_VOID(context);
 
@@ -545,16 +551,20 @@ bool AceContainerSG::Dump(const std::vector<std::string>& params, std::vector<st
 }
 
 void AceContainerSG::SetView(
-    AceView* view, double density, int32_t width, int32_t height, OHOS::Rosen::Window* rsWindow)
+    AceView* view, double density, int32_t width, int32_t height, Keels::Rosen::Window* rsWindow)
 {
     CHECK_NULL_VOID(view);
     auto container = AceType::DynamicCast<AceContainerSG>(AceEngine::Get().GetContainer(view->GetInstanceId()));
     CHECK_NULL_VOID(container);
 
 #ifdef ENABLE_ROSEN_BACKEND
+    if (!rsWindow) {
+        LOGE("AceContainerSG::SetView rsWindow not initialized.");
+        return;
+    }
     auto* aceView = static_cast<AceViewSG*>(view);
     CHECK_NULL_VOID(aceView);
-    auto eventHandler = std::make_shared<OHOS::AppExecFwk::EventHandler>(OHOS::AppExecFwk::EventRunner::Current());
+    auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(Keels::AppExecFwk::EventRunner::Current());
     rsWindow->CreateVSyncReceiver(eventHandler);
     auto window = std::make_unique<NG::RosenWindow>(rsWindow, container->GetTaskExecutor(), view->GetInstanceId());
     AceContainerSG::SetUIWindow(view->GetInstanceId(), rsWindow);
@@ -597,6 +607,7 @@ void AceContainerSG::AttachView(
     resRegister_ = aceView_->GetPlatformResRegister();
 
     InitPiplineContext(std::move(window), density, width, height);
+
     if (resRegister_) {
         resRegister_->SetPipelineContext(pipelineContext_);
     }
@@ -607,7 +618,7 @@ void AceContainerSG::AttachView(
     SetupRootElement();
 
     aceView_->Launch();
-    if (!isSubContainer_) {
+    if (!isSubContainer_ && frontend_) {
         frontend_->AttachPipelineContext(pipelineContext_);
     }
 }
@@ -654,7 +665,7 @@ void AceContainerSG::UpdateConfiguration(const std::string& colorMode, const std
     }
     if (!densityDpi.empty()) {
         double density = std::stoi(densityDpi) / DPI_BASE;
-        LOGI("resconfig density : %{public}f", density);
+        LOGD("resconfig density : %{public}f", density);
         configurationChange.dpiUpdate = true;
         resConfig.SetDensity(density);
     }
@@ -663,7 +674,7 @@ void AceContainerSG::UpdateConfiguration(const std::string& colorMode, const std
         std::string script;
         std::string region;
         ParseLocaleTag(languageTag, language, script, region);
-        LOGI("language:%{public}s, script:%{public}s, region:%{public}s", language.c_str(), script.c_str(),
+        LOGD("language:%{public}s, script:%{public}s, region:%{public}s", language.c_str(), script.c_str(),
             region.c_str());
         if (!language.empty() || !script.empty() || !region.empty()) {
             configurationChange.languageUpdate = true;
@@ -691,8 +702,8 @@ void AceContainerSG::UpdateConfiguration(const std::string& colorMode, const std
 
 void InitResourceAndThemeManager(const RefPtr<PipelineBase>& pipelineContext, const RefPtr<AssetManager>& assetManager,
     const ColorScheme& colorScheme, const ResourceInfo& resourceInfo, AceView* aceView,
-    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context>& context,
-    const std::shared_ptr<OHOS::AppExecFwk::AbilityInfo>& abilityInfo)
+    const std::shared_ptr<Keels::AbilityRuntime::Platform::Context>& context,
+    const std::shared_ptr<Keels::AppExecFwk::AbilityInfo>& abilityInfo)
 {
     auto resourceAdapter = ResourceAdapter::CreateV2();
     resourceAdapter->Init(resourceInfo);
@@ -729,7 +740,7 @@ void AceContainerSG::InitThemeManager()
     auto initThemeManagerTask = [pipelineContext = pipelineContext_, assetManager = assetManager_,
                                     colorScheme = colorScheme_, resourceInfo = resourceInfo_, aceView = aceView_,
                                     context = runtimeContext_.lock(), abilityInfo = abilityInfo_.lock()]() {
-        ACE_SCOPED_TRACE("OHOS::LoadThemes()");
+        ACE_SCOPED_TRACE("Keels::LoadThemes()");
         LOGI("UIContent load theme");
         if (SystemProperties::GetResourceDecoupling()) {
             InitResourceAndThemeManager(
@@ -741,7 +752,7 @@ void AceContainerSG::InitThemeManager()
             themeManager->InitResource(resourceInfo);
             themeManager->LoadSystemTheme(resourceInfo.GetThemeId());
             themeManager->SetColorScheme(colorScheme);
-            themeManager->LoadResourceThemes();
+            // themeManager->LoadResourceThemes();
             aceView->SetBackgroundColor(themeManager->GetBackgroundColor());
         }
         if (colorScheme == ColorScheme::SCHEME_DARK) {
@@ -762,16 +773,19 @@ void AceContainerSG::InitThemeManager()
 void AceContainerSG::SetupRootElement()
 {
     LOGI("Setup Root Element.");
+    if (!pipelineContext_) {
+        LOGE("AceContainerSG::SetupRootElement skipped: pipeline context is null.");
+        return;
+    }
     ContainerScope scope(instanceId_);
     auto weakContext = AceType::WeakClaim(AceType::RawPtr(pipelineContext_));
     auto setupRootElementTask = [weakContext, isSubContainer = isSubContainer_]() {
-        LOGI("execute SetupRootElement task start.");
+        LOGD("execute SetupRootElement task start. pipelineContext %{public}p", weakContext.GetRawPtr());
         auto context = weakContext.Upgrade();
-        CHECK_NULL_VOID(context);
         if (!isSubContainer) {
             context->SetupRootElement();
         }
-        LOGI("execute SetupRootElement task end.");
+        LOGD("execute SetupRootElement task end.");
     };
 
     if (GetSettings().usePlatformAsUIThread) {
@@ -831,7 +845,7 @@ bool AceContainerSG::OnBackPressed(int32_t instanceId)
 
     // When the container is for overlay, it need close the overlay first.
     if (container->IsSubContainer()) {
-        LOGI("Back press for remove overlay node");
+        LOGD("Back press for remove overlay node");
         ContainerScope scope(instanceId);
         auto subPipelineContext = DynamicCast<NG::PipelineContext>(container->GetPipelineContext());
         CHECK_NULL_RETURN(subPipelineContext, false);
@@ -1012,13 +1026,13 @@ void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<vo
     auto taskExecutor = container->GetTaskExecutor();
     if (taskExecutor) {
         taskExecutor->PostSyncTask(
-            [] { LOGI("Wait UI thread..."); }, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyContainerWaitUI");
+            [] { LOGD("Wait UI thread..."); }, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyContainerWaitUI");
     }
     taskExecutor->PostSyncTask(
-        [] { LOGI("Wait JS thread..."); }, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyContainerWaitJS");
+        [] { LOGD("Wait JS thread..."); }, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyContainerWaitJS");
     container->DestroyView(); // Stop all threads(ui,gpu,io) for current ability.
     auto removeContainerTask = [instanceId, destroyCallback] {
-        LOGI("Remove on Platform thread...");
+        LOGD("Remove on Platform thread...");
         JniRegistry::ReleaseInstance(instanceId);
         AceEngine::Get().RemoveContainer(instanceId);
         if (destroyCallback) {
@@ -1080,16 +1094,16 @@ bool AceContainerSG::MaybeRelease()
 {
     CHECK_NULL_RETURN(taskExecutor_, true);
     if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::PLATFORM)) {
-        LOGI("Destroy AceContainer on PLATFORM thread.");
+        LOGD("Destroy AceContainer on PLATFORM thread.");
         return true;
     } else {
-        LOGI("Post Destroy AceContainer Task to PLATFORM thread.");
+        LOGD("Post Destroy AceContainer Task to PLATFORM thread.");
         return !taskExecutor_->PostTask(
             [this] { delete this; }, TaskExecutor::TaskType::PLATFORM, "KeelsAceContainerSGMaybeRelease");
     }
 }
 
-void AceContainerSG::SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window> uiWindow)
+void AceContainerSG::SetUIWindow(int32_t instanceId, sptr<Keels::Rosen::Window> uiWindow)
 {
     CHECK_NULL_VOID(uiWindow);
     auto container = AceType::DynamicCast<AceContainerSG>(AceEngine::Get().GetContainer(instanceId));
@@ -1097,19 +1111,19 @@ void AceContainerSG::SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window> u
     container->SetUIWindowInner(uiWindow);
 }
 
-sptr<OHOS::Rosen::Window> AceContainerSG::GetUIWindow(int32_t instanceId)
+sptr<Keels::Rosen::Window> AceContainerSG::GetUIWindow(int32_t instanceId)
 {
     auto container = AceType::DynamicCast<AceContainerSG>(AceEngine::Get().GetContainer(instanceId));
     CHECK_NULL_RETURN(container, nullptr);
     return container->GetUIWindowInner();
 }
 
-void AceContainerSG::SetUIWindowInner(sptr<OHOS::Rosen::Window> uiWindow)
+void AceContainerSG::SetUIWindowInner(sptr<Keels::Rosen::Window> uiWindow)
 {
     uiWindow_ = uiWindow;
 }
 
-sptr<OHOS::Rosen::Window> AceContainerSG::GetUIWindowInner() const
+sptr<Keels::Rosen::Window> AceContainerSG::GetUIWindowInner() const
 {
     return uiWindow_;
 }
@@ -1125,4 +1139,4 @@ void AceContainerSG::InitializeSubContainer(int32_t parentContainerId)
     GetSettings().usePlatformAsUIThread = parentSettings.usePlatformAsUIThread;
     GetSettings().usingSharedRuntime = parentSettings.usingSharedRuntime;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

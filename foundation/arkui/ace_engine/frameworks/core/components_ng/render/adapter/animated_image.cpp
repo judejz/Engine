@@ -33,7 +33,7 @@
 #include "core/components_ng/image_provider/image_utils.h"
 #include "core/image/sk_image_cache.h"
 #include "core/pipeline_ng/pipeline_context.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t STANDARD_FRAME_DURATION = 100;
 constexpr int32_t FORM_REPEAT_COUNT = 1;
@@ -377,4 +377,4 @@ void AnimatedPixmap::UseCachedFrame(RefPtr<CanvasImage>&& image)
     std::scoped_lock<std::mutex> lock(frameMtx_);
     currentFrame_ = DynamicCast<PixelMapImage>(image)->GetPixelMap();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -21,7 +21,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components_ng/render/shape_painter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void PolygonPainter::DrawPolygon(RSCanvas& canvas, const PolygonPaintProperty& polygonPaintProperty, bool isClose)
 {
     if (!polygonPaintProperty.HasPoints()) {
@@ -52,4 +52,4 @@ void PolygonPainter::DrawPolygon(RSCanvas& canvas, const PolygonPaintProperty& p
     canvas.DetachBrush();
     canvas.DetachPen();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

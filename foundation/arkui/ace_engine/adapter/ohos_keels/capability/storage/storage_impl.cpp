@@ -1,0 +1,53 @@
+/*
+ * Copyright (c) 2022 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "adapter/ohos_keels/capability/storage/storage_impl.h"
+
+namespace Keels::Ace::Platform {
+
+StorageImpl::StorageImpl() : Storage() {}
+
+void StorageImpl::SetString(const std::string& key, const std::string& value)
+{
+}
+
+std::string StorageImpl::GetString(const std::string& key)
+{
+    std::string result;
+    return result;
+}
+
+void StorageImpl::SetDouble(const std::string& key, const double value) {}
+
+bool StorageImpl::GetDouble(const std::string& key, double& value)
+{
+    return false;
+}
+
+void StorageImpl::SetBoolean(const std::string& key, const bool value) {}
+
+bool StorageImpl::GetBoolean(const std::string& key, bool& value)
+{
+    return false;
+}
+
+void StorageImpl::Clear()
+{
+}
+
+void StorageImpl::Delete(const std::string& key)
+{
+}
+} // namespace Keels::Ace::Platform

@@ -25,7 +25,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int NUM_0 = 0;
 constexpr int NUM_1 = 1;
 constexpr int NUM_2 = 2;
@@ -49,7 +49,7 @@ void SetScrollableBarModeOptions(
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollableBarModeOptions option;
-    CalcDimension margin = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    CalcDimension margin = Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit));
     option.margin = margin;
     option.nonScrollableLayoutStyle = (static_cast<LayoutStyle>(layoutStyle));
     TabsModelNG::SetScrollableBarModeOptions(frameNode, option);
@@ -67,8 +67,8 @@ void SetBarGridAlign(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_In
     columnOption.sm = units[NUM_2];
     columnOption.md = units[NUM_3];
     columnOption.lg = units[NUM_4];
-    columnOption.gutter = Dimension(values[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_0]));
-    columnOption.margin = Dimension(values[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_1]));
+    columnOption.gutter = Dimension(values[NUM_0], static_cast<Keels::Ace::DimensionUnit>(units[NUM_0]));
+    columnOption.margin = Dimension(values[NUM_1], static_cast<Keels::Ace::DimensionUnit>(units[NUM_1]));
 
     TabsModelNG::SetBarGridAlign(frameNode, columnOption);
 }
@@ -82,9 +82,9 @@ void SetDivider(
         return;
     }
     TabsItemDivider divider;
-    divider.strokeWidth = Dimension(values[NUM_0], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_0]));
-    divider.startMargin = Dimension(values[NUM_1], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_1]));
-    divider.endMargin = Dimension(values[NUM_2], static_cast<OHOS::Ace::DimensionUnit>(units[NUM_2]));
+    divider.strokeWidth = Dimension(values[NUM_0], static_cast<Keels::Ace::DimensionUnit>(units[NUM_0]));
+    divider.startMargin = Dimension(values[NUM_1], static_cast<Keels::Ace::DimensionUnit>(units[NUM_1]));
+    divider.endMargin = Dimension(values[NUM_2], static_cast<Keels::Ace::DimensionUnit>(units[NUM_2]));
     divider.color = Color(color);
 
     TabsModelNG::SetDivider(frameNode, divider);
@@ -141,14 +141,14 @@ void SetTabBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    CalcDimension width = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    CalcDimension width = Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit));
     TabsModelNG::SetTabBarWidth(frameNode, width);
 }
 void SetTabBarHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    CalcDimension width = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    CalcDimension width = Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit));
     TabsModelNG::SetTabBarHeight(frameNode, width);
 }
 
@@ -441,4 +441,4 @@ const CJUITabsModifier* GetCJUITabsModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

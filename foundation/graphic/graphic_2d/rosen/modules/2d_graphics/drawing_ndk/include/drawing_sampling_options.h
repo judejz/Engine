@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_SAMPLING_OPTIONS_H
-#define C_INCLUDE_DRAWING_SAMPLING_OPTIONS_H
+#ifndef KEELS_C_INCLUDE_DRAWING_SAMPLING_OPTIONS_H
+#define KEELS_C_INCLUDE_DRAWING_SAMPLING_OPTIONS_H
 
 /**
  * @addtogroup Drawing
@@ -51,10 +51,10 @@ extern "C" {
  */
 typedef enum {
     /** single sample point (nearest neighbor) */
-    FILTER_MODE_NEAREST,
+    KEELS_FILTER_MODE_NEAREST,
     /** interporate between 2x2 sample points (bilinear interpolation) */
-    FILTER_MODE_LINEAR,
-} OH_Drawing_FilterMode;
+    KEELS_FILTER_MODE_LINEAR,
+} Keels_Drawing_FilterMode;
 
 /**
  * @brief Enumerates storage formats mipmap mode.
@@ -64,34 +64,34 @@ typedef enum {
  */
 typedef enum {
     /** ignore mipmap levels, sample from the "base" */
-    MIPMAP_MODE_NONE,
+    KEELS_MIPMAP_MODE_NONE,
     /** sample from the nearest level */
-    MIPMAP_MODE_NEAREST,
+    KEELS_MIPMAP_MODE_NEAREST,
     /** interpolate between the two nearest levels */
-    MIPMAP_MODE_LINEAR,
-} OH_Drawing_MipmapMode;
+    KEELS_MIPMAP_MODE_LINEAR,
+} Keels_Drawing_MipmapMode;
 
 /**
- * @brief Creates an <b>OH_Drawing_SamplingOptions</b> object.
+ * @brief Creates an <b>Keels_Drawing_SamplingOptions</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_FilterMode sampling filter mode.
- * @param OH_Drawing_MipmapMode sampling mipmap mode..
- * @return Returns the pointer to the <b>OH_Drawing_SamplingOptions</b> object created.
+ * @param Keels_Drawing_FilterMode sampling filter mode.
+ * @param Keels_Drawing_MipmapMode sampling mipmap mode..
+ * @return Returns the pointer to the <b>Keels_Drawing_SamplingOptions</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_SamplingOptions* OH_Drawing_SamplingOptionsCreate(OH_Drawing_FilterMode, OH_Drawing_MipmapMode);
+Keels_Drawing_SamplingOptions* Keels_Drawing_SamplingOptionsCreate(Keels_Drawing_FilterMode, Keels_Drawing_MipmapMode);
 
 /**
- * @brief Destroys an <b>OH_Drawing_SamplingOptions</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>Keels_Drawing_SamplingOptions</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_SamplingOptions Indicates the pointer to an <b>OH_Drawing_SamplingOptions</b> object.
+ * @param Keels_Drawing_SamplingOptions Indicates the pointer to an <b>Keels_Drawing_SamplingOptions</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_SamplingOptionsDestroy(OH_Drawing_SamplingOptions*);
+void Keels_Drawing_SamplingOptionsDestroy(Keels_Drawing_SamplingOptions*);
 
 #ifdef __cplusplus
 }

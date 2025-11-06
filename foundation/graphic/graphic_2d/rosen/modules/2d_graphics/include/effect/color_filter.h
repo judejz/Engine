@@ -23,7 +23,7 @@
 #include "drawing/engine_adapter/impl_interface/color_filter_impl.h"
 #include "utils/drawing_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class ColorFilterImpl;
@@ -101,5 +101,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

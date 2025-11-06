@@ -24,8 +24,8 @@
 #include "core/event/touch_event.h"
 #include "core/gestures/click_recognizer.h"
 
-using namespace OHOS::Ace::Framework;
-using namespace OHOS::Ace;
+using namespace Keels::Ace::Framework;
+using namespace Keels::Ace;
 
 #ifdef QRCODE_SUPPORTED
 namespace {

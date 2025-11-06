@@ -20,7 +20,7 @@
 #include "core/components_ng/syntax/node_content.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 ArkUI_Int32 AddChild(ArkUINodeContentHandle content, ArkUINodeHandle child)
@@ -103,4 +103,4 @@ const CJUINodeContentModifier* GetCJUINodeContentModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

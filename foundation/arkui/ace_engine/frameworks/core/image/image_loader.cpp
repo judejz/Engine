@@ -57,9 +57,9 @@
 #endif
 #include "core/image/image_cache.h"
 #include "core/image/image_file_cache.h"
-#include "core/pipeline/pipeline_context.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 #ifdef USE_ROSEN_DRAWING
 struct SkDataWrapper {
@@ -209,7 +209,7 @@ std::shared_ptr<RSData> ImageLoader::LoadDataFromCachedFile(const std::string& u
 std::shared_ptr<RSData> ImageLoader::QueryImageDataFromImageCache(const ImageSourceInfo& sourceInfo)
 {
     ACE_LAYOUT_SCOPED_TRACE("QueryImageDataFromImageCache[%s]", sourceInfo.ToString().c_str());
-    auto pipelineCtx = PipelineContext::GetCurrentContext();
+    auto pipelineCtx = NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(pipelineCtx, nullptr);
     auto imageCache = pipelineCtx->GetImageCache();
     CHECK_NULL_RETURN(imageCache, nullptr);
@@ -222,7 +222,7 @@ std::shared_ptr<RSData> ImageLoader::QueryImageDataFromImageCache(const ImageSou
 
 void ImageLoader::CacheImageData(const std::string& key, const RefPtr<NG::ImageData>& imageData)
 {
-    auto pipelineCtx = PipelineContext::GetCurrentContext();
+    auto pipelineCtx = NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipelineCtx);
     auto imageCache = pipelineCtx->GetImageCache();
     CHECK_NULL_VOID(imageCache);
@@ -709,7 +709,7 @@ std::shared_ptr<RSData> DecodedDataProviderImageLoader::LoadImageData(
 // return orientation of pixmap for cache key
 std::string DecodedDataProviderImageLoader::GetThumbnailOrientation(const ImageSourceInfo& src)
 {
-    auto pipeline = PipelineContext::GetCurrentContext();
+    auto pipeline = NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(pipeline, "");
     auto dataProvider = pipeline->GetDataProviderManager();
     CHECK_NULL_RETURN(dataProvider, "");
@@ -887,7 +887,7 @@ RefPtr<NG::ImageData> AstcImageLoader::LoadDecodedImageData(
 
 std::string AstcImageLoader::GetThumbnailOrientation(const ImageSourceInfo& src)
 {
-    auto pipeline = PipelineContext::GetCurrentContext();
+    auto pipeline = NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(pipeline, "");
     auto dataProvider = pipeline->GetDataProviderManager();
     CHECK_NULL_RETURN(dataProvider, "");
@@ -921,4 +921,4 @@ void ImageLoader::WriteCacheToFile(const std::string& uri, const std::string& im
         },
         BgTaskPriority::LOW);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

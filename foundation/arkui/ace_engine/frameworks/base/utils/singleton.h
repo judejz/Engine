@@ -18,7 +18,7 @@
 
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 #define DECLARE_SINGLETON(MyClass)               \
 private:                                         \
@@ -43,6 +43,6 @@ private:
 template<typename T>
 T Singleton<T>::instance_;
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_SINGLETON_H

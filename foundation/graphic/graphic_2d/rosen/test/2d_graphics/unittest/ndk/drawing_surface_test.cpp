@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class NativeDrawingSurfaceTest : public testing::Test {
@@ -40,9 +40,9 @@ protected:
     EGLConfig eglConfig_ = EGL_NO_CONFIG_KHR;
     EGLContext eglContext_ = EGL_NO_CONTEXT;
     EGLSurface eglSurface_ = EGL_NO_SURFACE;
-    OH_Drawing_GpuContext* gpuContext_ = nullptr;
-    OH_Drawing_Surface* surface_ = nullptr;
-    OH_Drawing_Canvas* canvas_ = nullptr;
+    Keels_Drawing_GpuContext* gpuContext_ = nullptr;
+    Keels_Drawing_Surface* surface_ = nullptr;
+    Keels_Drawing_Canvas* canvas_ = nullptr;
 };
 
 void NativeDrawingSurfaceTest::SetUpTestCase() {}
@@ -100,26 +100,26 @@ void NativeDrawingSurfaceTest::TearDown()
  */
 HWTEST_F(NativeDrawingSurfaceTest, NativeDrawingSurfaceTest_CreateFromGpuContext, TestSize.Level1)
 {
-    OH_Drawing_GpuContextOptions options { true };
-    gpuContext_ = OH_Drawing_GpuContextCreateFromGL(options);
+    Keels_Drawing_GpuContextOptions options { true };
+    gpuContext_ = Keels_Drawing_GpuContextCreateFromGL(options);
     EXPECT_NE(gpuContext_, nullptr);
 
     const int32_t width = 500;
     const int32_t height = 500;
-    OH_Drawing_Image_Info imageInfo = { width, height, COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
-    surface_ = OH_Drawing_SurfaceCreateFromGpuContext(gpuContext_, true, imageInfo);
+    Keels_Drawing_Image_Info imageInfo = { width, height, KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_OPAQUE };
+    surface_ = Keels_Drawing_SurfaceCreateFromGpuContext(gpuContext_, true, imageInfo);
     EXPECT_NE(surface_, nullptr);
-    OH_Drawing_SurfaceDestroy(surface_);
+    Keels_Drawing_SurfaceDestroy(surface_);
 
-    surface_ = OH_Drawing_SurfaceCreateFromGpuContext(gpuContext_, false, imageInfo);
+    surface_ = Keels_Drawing_SurfaceCreateFromGpuContext(gpuContext_, false, imageInfo);
     EXPECT_NE(surface_, nullptr);
-    OH_Drawing_SurfaceDestroy(surface_);
+    Keels_Drawing_SurfaceDestroy(surface_);
 
-    surface_ = OH_Drawing_SurfaceCreateFromGpuContext(nullptr, false, imageInfo);
+    surface_ = Keels_Drawing_SurfaceCreateFromGpuContext(nullptr, false, imageInfo);
     EXPECT_EQ(surface_, nullptr);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_SurfaceDestroy(surface_);
-    OH_Drawing_GpuContextDestroy(gpuContext_);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_SurfaceDestroy(surface_);
+    Keels_Drawing_GpuContextDestroy(gpuContext_);
 }
 
 /*
@@ -130,25 +130,25 @@ HWTEST_F(NativeDrawingSurfaceTest, NativeDrawingSurfaceTest_CreateFromGpuContext
  */
 HWTEST_F(NativeDrawingSurfaceTest, NativeDrawingSurfaceTest_GetCanvas, TestSize.Level1)
 {
-    OH_Drawing_GpuContextOptions options { true };
-    gpuContext_ = OH_Drawing_GpuContextCreateFromGL(options);
+    Keels_Drawing_GpuContextOptions options { true };
+    gpuContext_ = Keels_Drawing_GpuContextCreateFromGL(options);
     EXPECT_NE(gpuContext_, nullptr);
 
     const int32_t width = 500;
     const int32_t height = 500;
-    OH_Drawing_Image_Info imageInfo = { width, height, COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
-    surface_ = OH_Drawing_SurfaceCreateFromGpuContext(gpuContext_, true, imageInfo);
+    Keels_Drawing_Image_Info imageInfo = { width, height, KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_OPAQUE };
+    surface_ = Keels_Drawing_SurfaceCreateFromGpuContext(gpuContext_, true, imageInfo);
     EXPECT_NE(surface_, nullptr);
 
-    canvas_ = OH_Drawing_SurfaceGetCanvas(surface_);
+    canvas_ = Keels_Drawing_SurfaceGetCanvas(surface_);
     EXPECT_NE(canvas_, nullptr);
 
-    canvas_ = OH_Drawing_SurfaceGetCanvas(nullptr);
+    canvas_ = Keels_Drawing_SurfaceGetCanvas(nullptr);
     EXPECT_EQ(canvas_, nullptr);
-    EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_SurfaceDestroy(surface_);
-    OH_Drawing_GpuContextDestroy(gpuContext_);
+    EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    Keels_Drawing_SurfaceDestroy(surface_);
+    Keels_Drawing_GpuContextDestroy(gpuContext_);
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

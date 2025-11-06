@@ -16,7 +16,7 @@
 #include "rwlock.h"
 #include <cassert>
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 
 RWLock::RWLock(bool writeFirst)
@@ -88,4 +88,4 @@ void RWLock::UnLockWrite()
 }
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels

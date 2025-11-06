@@ -38,7 +38,7 @@
 #undef LOG_TAG
 #define LOG_TAG "ExifMetadatFormatter"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 const auto GPS_DEGREE_SIZE = 2;
@@ -1544,4 +1544,4 @@ bool ExifMetadatFormatter::IsSensitiveInfo(const std::string& keyName)
     return std::regex_search(keyName, pattern);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

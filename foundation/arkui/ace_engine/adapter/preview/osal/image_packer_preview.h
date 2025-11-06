@@ -18,7 +18,7 @@
 
 #include "base/image/image_packer.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ImagePackerPreview : public ImagePacker {
     DECLARE_ACE_TYPE(ImagePackerPreview, ImagePacker)
 public:
@@ -27,6 +27,6 @@ public:
     uint32_t AddImage(PixelMap& pixelMap) override;
     uint32_t FinalizePacking(int64_t& packedSize) override;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_IMAGE_PACKER_PREVIEW_H

@@ -27,7 +27,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT ImageSourceInfo {
 public:
     // add constructor method for decompressed hap
@@ -149,6 +149,6 @@ private:
     ColorMode localColorMode_ = ColorMode::COLOR_MODE_UNDEFINED;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_ACE_IMAGE_SOURCE_INFO_H

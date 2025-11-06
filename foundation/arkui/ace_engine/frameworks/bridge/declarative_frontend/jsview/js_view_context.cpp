@@ -41,7 +41,7 @@
 #include "bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<ViewContextModel> ViewContextModel::instance_ = nullptr;
 std::mutex ViewContextModel::mutex_;
@@ -65,9 +65,9 @@ ViewContextModel* ViewContextModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr uint32_t DEFAULT_DURATION = 1000; // ms
@@ -928,4 +928,4 @@ void JSViewContext::JSBind(BindingTarget globalObj)
     JSClass<JSViewContext>::Bind<>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

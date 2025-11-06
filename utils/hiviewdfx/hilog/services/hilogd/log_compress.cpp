@@ -21,7 +21,7 @@
 
 #include <securec.h>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 StringMap LogCompress::g_CompressTypes = StringMap({
         {COMPRESS_TYPE_NONE, "none"}, {COMPRESS_TYPE_ZLIB, "zlib"}, {COMPRESS_TYPE_ZSTD, "zstd"}
@@ -177,4 +177,4 @@ int ZstdCompress::Compress(const LogPersisterBuffer &inBuffer, LogPersisterBuffe
     return 0;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 #include "nocopyable.h"
 #include "display_info.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class Display : public RefBase {
     friend class DisplayManager;
@@ -58,6 +58,6 @@ private:
     class Impl;
     sptr<Impl> pImpl_;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // FOUNDATION_DM_DISPLAY_H

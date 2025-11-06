@@ -26,7 +26,7 @@
 #include "frameworks/bridge/common/manifest/manifest_widget.h"
 #include "frameworks/bridge/common/manifest/manifest_window.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_FORCE_EXPORT ManifestParser : public Referenced {
 public:
@@ -72,6 +72,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ManifestParser);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_MANIFEST_MANIFEST_PARSER_H

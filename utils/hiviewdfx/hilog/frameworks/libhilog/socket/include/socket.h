@@ -20,7 +20,7 @@
 #include <sys/socket.h>
 #include <sys/uio.h>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 class Socket {
 public:
@@ -46,5 +46,5 @@ protected:
     struct ucred socketCred = { 0 };
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif /* SOCKET_H */

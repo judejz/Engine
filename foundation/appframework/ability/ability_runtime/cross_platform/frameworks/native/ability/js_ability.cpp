@@ -23,7 +23,7 @@
 #include "napi_common_want.h"
 #include "window_view_adapter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 napi_value AttachJsAbilityContext(napi_env env, void* value, void*)
@@ -185,20 +185,6 @@ void JsAbility::OnCreate(const Want& want)
 {
     HILOG_INFO("OnCreate begin.");
     Ability::OnCreate(want);
-    if (windowStage_ == nullptr) {
-        windowStage_ = std::make_shared<Rosen::WindowStage>();
-        if (windowStage_ == nullptr) {
-            HILOG_ERROR("windowStage_ is nullptr");
-            return;
-        }
-#ifdef IOS_PLATFORM
-        windowStage_->Init(GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()));
-#else
-        windowStage_->Init(GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()),
-            WindowViewAdapter::GetInstance()->GetJniEnv().get());
-#endif
-        isDispatchOnWindowStageCreated_ = true;
-    }
     if (!jsAbilityObj_) {
         HILOG_WARN("Not found Ability.js");
         return;
@@ -234,11 +220,11 @@ void JsAbility::OnCreate(const Want& want)
     HILOG_DEBUG("OnCreate end, ability is %{public}s.", GetAbilityName().c_str());
 }
 
-void JsAbility::OnDestory()
+void JsAbility::OnDestroy()
 {
-    HILOG_INFO("OnDestory begin.");
+    HILOG_INFO("OnDestroy begin.");
     OnWindowStageDestroy();
-    Ability::OnDestory();
+    Ability::OnDestroy();
     CallObjectMethod("onDestroy");
 
     auto delegator = AppExecFwk::AbilityDelegatorRegistry::GetAbilityDelegator();
@@ -287,10 +273,6 @@ void JsAbility::OnNewWant(const Want& want)
 void JsAbility::OnForeground(const Want& want)
 {
     HILOG_INFO("OnForeground begin.");
-    if (isDispatchOnWindowStageCreated_) {
-        OnWindowStageCreated();
-        isDispatchOnWindowStageCreated_ = false;
-    }
 
     Ability::OnForeground(want);
     HandleScope handleScope(jsRuntime_);
@@ -482,4 +464,4 @@ void JsAbility::OnAbilityResult(int32_t requestCode, int32_t resultCode, const A
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

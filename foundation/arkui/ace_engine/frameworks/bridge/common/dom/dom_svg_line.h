@@ -19,7 +19,7 @@
 #include "frameworks/bridge/common/dom/dom_svg_base.h"
 #include "frameworks/core/components/svg/svg_line_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT DOMSvgLine final : public DOMSvgBase {
     DECLARE_ACE_TYPE(DOMSvgLine, DOMSvgBase);
@@ -38,6 +38,6 @@ private:
     RefPtr<SvgLineComponent> lineComponent_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_LINE_H

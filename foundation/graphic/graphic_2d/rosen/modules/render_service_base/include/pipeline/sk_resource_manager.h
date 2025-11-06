@@ -24,7 +24,7 @@
 #include "draw/surface.h"
 #include "common/rs_macros.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
 struct SharedTextureContext {
@@ -52,5 +52,5 @@ private:
     std::map<pid_t, std::shared_ptr<Drawing::ResourceHolder>> images_;
     std::map<pid_t, std::list<std::shared_ptr<Drawing::Surface>>> skSurfaces_;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // SK_RESOURCE_MANAGER_H

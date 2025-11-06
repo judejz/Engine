@@ -41,7 +41,7 @@ using namespace testing;
 using namespace testing::ext;
 using ::testing::_;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 using StartRegister = void (*)(const std::string& pkgName);
 using StopRegister = void (*)();
@@ -105,4 +105,4 @@ HWTEST_F(HdcRegisterTest, HdcRegisterTest002, TestSize.Level1)
     EXPECT_TRUE(AceApplicationInfo::GetInstance().IsDebugVersion());
     EXPECT_EQ(HdcRegister::Get().registerHandler_, nullptr);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

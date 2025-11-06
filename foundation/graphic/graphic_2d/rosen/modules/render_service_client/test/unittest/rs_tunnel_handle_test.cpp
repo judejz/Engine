@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 static const int nodeId1 = 1;
 
 class RSTunnelHandleTest : public testing::Test {
@@ -79,4 +79,4 @@ HWTEST_F(RSTunnelHandleTest, SetTunnelHandleChange, Function | SmallTest | Level
     // check TunnelHandleChange
     EXPECT_EQ(node1->GetTunnelHandleChange(), true);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

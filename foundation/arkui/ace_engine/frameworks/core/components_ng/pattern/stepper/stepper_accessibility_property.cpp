@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/stepper/stepper_node.h"
 #include "core/components_ng/pattern/swiper/swiper_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 int32_t StepperAccessibilityProperty::GetCurrentIndex() const
 {
     auto frameNode = DynamicCast<StepperNode>(host_.Upgrade());
@@ -110,4 +110,4 @@ void StepperAccessibilityProperty::SetSpecificSupportAction()
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

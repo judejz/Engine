@@ -23,7 +23,7 @@
 #include "core/components/common/properties/border_image_edge.h"
 #include "core/components/common/properties/radius.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Border of a box, contains four borderEdges: left, top, right, bottom.
 // And four radius: topLeftRadius, topRightRadius, bottomLeftRadius, bottomRightRadius.
@@ -266,19 +266,6 @@ public:
         bottom_.SetColor(color, option);
     }
 
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-    {
-        left_.SetContextAndCallback(context, callback);
-        top_.SetContextAndCallback(context, callback);
-        right_.SetContextAndCallback(context, callback);
-        bottom_.SetContextAndCallback(context, callback);
-
-        topLeftRadius_.SetContextAndCallback(context, callback);
-        topRightRadius_.SetContextAndCallback(context, callback);
-        bottomLeftRadius_.SetContextAndCallback(context, callback);
-        bottomRightRadius_.SetContextAndCallback(context, callback);
-    }
-
     void SetBorderImageWidth(const Dimension& width, BorderImageDirection direction)
     {
         if (direction == BorderImageDirection::TOP) {
@@ -358,6 +345,6 @@ private:
     Radius bottomRightRadius_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_BORDER_H

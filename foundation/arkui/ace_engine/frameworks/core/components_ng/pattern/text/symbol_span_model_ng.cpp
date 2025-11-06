@@ -39,7 +39,7 @@
         spanNode->AddPropertyInfo(flag);                                   \
     } while (false)
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SymbolSpanModelNG::Create(const uint32_t& unicode)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -122,4 +122,4 @@ void SymbolSpanModelNG::InitialSymbol(FrameNode* frameNode, const std::uint32_t&
     CHECK_NULL_VOID(frameNode);
     ACE_UPDATE_NODE_SYMBOL_SPAN_PROPERTY(Content, unicode, PropertyInfo::NONE, frameNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

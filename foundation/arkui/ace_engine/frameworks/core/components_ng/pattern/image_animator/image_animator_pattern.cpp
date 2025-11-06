@@ -27,7 +27,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 
@@ -631,4 +631,4 @@ void ImageAnimatorPattern::EnableFirstAnimatedImageAnimation()
         image->ControlAnimation(true);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

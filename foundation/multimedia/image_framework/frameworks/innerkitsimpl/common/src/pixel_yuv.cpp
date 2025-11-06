@@ -28,7 +28,7 @@
 #include "image_log.h"
 #include "image_mdk_common.h"
 #include "image_system_properties.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #endif
 
@@ -38,7 +38,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PixelYuv"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 
@@ -93,7 +93,7 @@ static sk_sp<SkColorSpace> ToSkColorSpace(PixelMap* pixelmap)
 #endif
 }
 
-static bool isSameColorSpace(const OHOS::ColorManager::ColorSpace& src, const OHOS::ColorManager::ColorSpace& dst)
+static bool isSameColorSpace(const Keels::ColorManager::ColorSpace& src, const Keels::ColorManager::ColorSpace& dst)
 {
     auto skSrc = src.ToSkColorSpace();
     auto skDst = dst.ToSkColorSpace();
@@ -207,7 +207,7 @@ bool PixelYuv::YuvRotateConvert(
     }
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 static void GetYUVStrideInfo(int32_t pixelFmt, OH_NativeBuffer_Planes* planes, YUVStrideInfo& dstStrides)
 {
     if (pixelFmt == GRAPHIC_PIXEL_FMT_YCBCR_420_SP || pixelFmt == GRAPHIC_PIXEL_FMT_YCBCR_P010) {
@@ -255,7 +255,7 @@ std::unique_ptr<AbsMemory> PixelYuv::CreateMemory(
         return m;
     }
     IMAGE_LOGE("CreateMemory allocatorType: %{public}d", allocatorType_);
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocatorType_ == AllocatorType::DMA_ALLOC) {
         if (m->extend.data == nullptr) {
             IMAGE_LOGE("CreateMemory get surfacebuffer failed");
@@ -264,7 +264,7 @@ std::unique_ptr<AbsMemory> PixelYuv::CreateMemory(
         auto sb = reinterpret_cast<SurfaceBuffer*>(m->extend.data);
         OH_NativeBuffer_Planes* planes = nullptr;
         GSError retVal = sb->GetPlanesInfo(reinterpret_cast<void**>(&planes));
-        if (retVal != OHOS::GSERROR_OK || planes == nullptr) {
+        if (retVal != Keels::GSERROR_OK || planes == nullptr) {
             IMAGE_LOGE("CreateMemory Get planesInfo failed, retVal:%{public}d", retVal);
         } else if (planes->planeCount >= NUM_2) {
             int32_t pixelFmt = sb->GetFormat();
@@ -849,7 +849,7 @@ uint32_t PixelYuv::GetImageSize(int32_t width, int32_t height, PixelFormat forma
 
 #ifdef IMAGE_COLORSPACE_FLAG
 uint32_t PixelYuv::SetColorSpace(
-    const OHOS::ColorManager::ColorSpace& grColorSpace, SkTransYuvInfo& src, PixelFormat& format, uint64_t rowStride)
+    const Keels::ColorManager::ColorSpace& grColorSpace, SkTransYuvInfo& src, PixelFormat& format, uint64_t rowStride)
 {
     int32_t width = static_cast<int32_t>(yuvDataInfo_.yStride);
     int32_t height = static_cast<int32_t>(yuvDataInfo_.yHeight);
@@ -890,7 +890,7 @@ static void ToImageInfo(ImageInfo& info, SkImageInfo& skInfo, bool sizeOnly = tr
     }
 }
 
-bool PixelYuv::CheckColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace)
+bool PixelYuv::CheckColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace)
 {
     auto grName = grColorSpace.GetColorSpaceName();
     if (grColorSpace_ != nullptr && isSameColorSpace(*grColorSpace_, grColorSpace)) {
@@ -904,7 +904,7 @@ bool PixelYuv::CheckColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpac
 }
 
 int32_t PixelYuv::ColorSpaceBGRAToYuv(uint8_t* bgraData, SkTransYuvInfo& dst, ImageInfo& imageInfo, PixelFormat& format,
-    const OHOS::ColorManager::ColorSpace& grColorSpace)
+    const Keels::ColorManager::ColorSpace& grColorSpace)
 {
     int32_t dstWidth = dst.info.width();
     int32_t dstHeight = dst.info.height();
@@ -929,13 +929,13 @@ int32_t PixelYuv::ColorSpaceBGRAToYuv(uint8_t* bgraData, SkTransYuvInfo& dst, Im
     dst.info = ToSkImageInfo(imageInfo, grColorSpace.ToSkColorSpace());
     ToImageInfo(imageInfo, dst.info);
     auto grName = grColorSpace.GetColorSpaceName();
-    grColorSpace_ = std::make_shared<OHOS::ColorManager::ColorSpace>(dst.info.refColorSpace(), grName);
+    grColorSpace_ = std::make_shared<Keels::ColorManager::ColorSpace>(dst.info.refColorSpace(), grName);
     SetPixelsAddr(reinterpret_cast<void*>(yuvMemory->data.data), yuvMemory->extend.data, pictureSize,
         yuvMemory->GetType(), nullptr);
     return SUCCESS;
 }
 
-uint32_t PixelYuv::ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace)
+uint32_t PixelYuv::ApplyColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace)
 {
     if (CheckColorSpace(grColorSpace)) {
         return SUCCESS;
@@ -946,7 +946,7 @@ uint32_t PixelYuv::ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColor
     src.info = ToSkImageInfo(imageInfo_, ToSkColorSpace(this));
     uint64_t rowStride = src.info.minRowBytes();
     uint8_t* srcData = data_;
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (GetAllocatorType() == AllocatorType::DMA_ALLOC && GetFd() != nullptr) {
         SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*>(GetFd());
         rowStride = static_cast<uint64_t>(sbBuffer->GetStride());
@@ -973,4 +973,4 @@ uint32_t PixelYuv::ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColor
 }
 #endif
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

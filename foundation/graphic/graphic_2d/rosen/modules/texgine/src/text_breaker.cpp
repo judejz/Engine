@@ -30,7 +30,7 @@
 #include "text_converter.h"
 #include "word_breaker.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define CN_LEFT_QUOTE 0x201C
@@ -373,4 +373,4 @@ void TextBreaker::GenerateSpan(
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

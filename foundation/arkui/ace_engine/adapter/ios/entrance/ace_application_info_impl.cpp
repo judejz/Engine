@@ -33,7 +33,7 @@
 
 using namespace icu;
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 AceApplicationInfoImpl::AceApplicationInfoImpl() {}
 
@@ -98,13 +98,13 @@ AceApplicationInfoImpl& AceApplicationInfoImpl::GetInstance()
     return instance;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 AceApplicationInfo& AceApplicationInfo::GetInstance()
 {
     return Platform::AceApplicationInfoImpl::GetInstance();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

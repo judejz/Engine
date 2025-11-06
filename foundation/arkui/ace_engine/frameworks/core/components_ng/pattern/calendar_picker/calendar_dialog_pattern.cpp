@@ -29,7 +29,7 @@
 #include "core/components_ng/pattern/button/button_layout_property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t TITLE_NODE_INDEX = 0;
 constexpr int32_t CALENDAR_NODE_INDEX = 1;
@@ -1389,4 +1389,4 @@ void CalendarDialogPattern::UpdateCaretInfoToController()
     dialogNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
     CalendarDialogView::SetPreviousOrientation();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -30,9 +30,9 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-using namespace OHOS::Ace::NG;
+using namespace Keels::Ace::NG;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 constexpr int PAGE_SIZE_TWO = 2;
 
 bool LoadNativeViewNG(NativeView* view)
@@ -78,7 +78,7 @@ bool LoadNativeViewNG(NativeView* view)
         LOGE("loadCJView fail, pageNode's pattern is null");
         return false;
     }
-    OHOS::wptr<NativeView> weak = view;
+    Keels::wptr<NativeView> weak = view;
     view->SetRenderDoneCallback([pagePattern] { pagePattern->MarkRenderDone(); });
     pagePattern->SetOnPageShow([weak]() {
         auto view = weak.promote();
@@ -889,4 +889,4 @@ void CJPageRouterNG::BackCheckAlertIndex(int32_t index, const std::string& param
 
     StartBackIndex(index, params);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

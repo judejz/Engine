@@ -20,7 +20,31 @@
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace {
+std::unique_ptr<ImageAnimatorModel> ImageAnimatorModel::instance_ = nullptr;
+std::mutex ImageAnimatorModel::mutex_;
+ImageAnimatorModel* ImageAnimatorModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::ImageAnimatorModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::ImageAnimatorModelNG());
+            } else {
+                instance_.reset(new Framework::ImageAnimatorModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
+
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t DEFAULT_DURATION = 1000;
 }
@@ -302,4 +326,4 @@ void ImageAnimatorModelNG::SetOnFinish(FrameNode* frameNode, std::function<void(
     eventHub->SetStopEvent(onFinish);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

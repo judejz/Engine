@@ -23,7 +23,7 @@
 #include "base/utils/macros.h"
 #include "core/components/common/layout/constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT ExportTextureInfo : public virtual AceType {
 public:
@@ -54,6 +54,6 @@ private:
     std::optional<std::string> surfaceId_;
     NodeRenderType curRenderType_ = NodeRenderType::RENDER_TYPE_DISPLAY;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EXPORT_TEXTURE_INFO_H

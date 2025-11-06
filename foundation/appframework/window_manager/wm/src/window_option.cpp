@@ -16,7 +16,7 @@
 #include "window_option.h"
 #include "wm_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 WindowOption::WindowOption() : windowTag_(WindowTag::SYSTEM_WINDOW) {}
 
@@ -80,4 +80,4 @@ WindowTag WindowOption::GetWindowTag() const
     return windowTag_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

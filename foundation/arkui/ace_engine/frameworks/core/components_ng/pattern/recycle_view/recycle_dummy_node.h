@@ -21,7 +21,7 @@
 #include "core/components_ng/base/ui_node.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RecycleDummyNode : public UINode {
     DECLARE_ACE_TYPE(RecycleDummyNode, UINode);
 
@@ -35,6 +35,6 @@ public:
         return true;
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RECYCLE_VIEW_RECYCLE_DUMMY_NODE_H

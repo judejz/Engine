@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class XcollieInterface : public AceType {
     DECLARE_ACE_TYPE(XcollieInterface, AceType);
 
@@ -31,5 +31,5 @@ public:
     }
     virtual void TriggerTimerCount(const std::string& name, bool bTrigger, const std::string& message) {};
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_XCOLLIEINTERFACE_H

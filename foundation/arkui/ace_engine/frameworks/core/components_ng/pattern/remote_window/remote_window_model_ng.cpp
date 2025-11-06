@@ -22,8 +22,8 @@
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
-void RemoteWindowModelNG::Create(const std::shared_ptr<OHOS::Rosen::RSNode>& rsNode)
+namespace Keels::Ace::NG {
+void RemoteWindowModelNG::Create(const std::shared_ptr<Keels::Rosen::RSNode>& rsNode)
 {
     auto* stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
@@ -37,4 +37,4 @@ void RemoteWindowModelNG::Create(const std::shared_ptr<OHOS::Rosen::RSNode>& rsN
     context->SetRSNode(rsNode);
 #endif
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

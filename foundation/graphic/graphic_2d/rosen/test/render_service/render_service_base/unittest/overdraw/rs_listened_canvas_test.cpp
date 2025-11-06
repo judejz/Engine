@@ -33,7 +33,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr float SET_XORY1 = 1.0f;
 constexpr float SET_XORY2 = 2.0f;
@@ -529,4 +529,4 @@ HWTEST_F(RSListenedCanvasTest, PenAndBrushFunctionsTest007, TestSize.Level1)
     listenedCanvas.DetachBrush();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

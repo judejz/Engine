@@ -22,7 +22,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/string_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr uint32_t COLOR_ALPHA_MASK = 0xff000000;
 
@@ -294,6 +294,6 @@ private:
     int16_t blue_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_COLOR_H

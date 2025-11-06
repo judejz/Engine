@@ -23,7 +23,7 @@
 #include "base/utils/singleton.h"
 #include "core/common/plugin_utils.h"
 #include "core/components/plugin/plugin_sub_container.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT PluginManager final : public Singleton<PluginManager> {
     DECLARE_SINGLETON(PluginManager);
@@ -65,5 +65,5 @@ private:
     void* aceAbility_ = nullptr;
     std::shared_ptr<PluginUtils> pluginUtils_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PLUGIN_MANAGER_H

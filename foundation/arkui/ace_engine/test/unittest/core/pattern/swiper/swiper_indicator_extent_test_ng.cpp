@@ -15,7 +15,7 @@
 
 #include "swiper_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SwiperIndicatorExtentTestNg : public SwiperTestNg {
 public:
@@ -1885,4 +1885,4 @@ HWTEST_F(SwiperIndicatorExtentTestNg, SwiperDigitIndicatorLayoutAlgorithmLayout0
     EXPECT_FALSE(IsEqual(firstLayoutWrapper->GetGeometryNode()->GetMarginFrameOffset(), OffsetF(8.00, 558.00)));
     EXPECT_FALSE(IsEqual(lastLayoutWrapper->GetGeometryNode()->GetMarginFrameOffset(), OffsetF(682.00, 553.00)));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

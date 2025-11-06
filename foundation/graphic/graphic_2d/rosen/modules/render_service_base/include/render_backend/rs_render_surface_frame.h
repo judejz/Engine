@@ -26,7 +26,7 @@
 #include <vulkan_window.h>
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum PlatformName {
     OHOS,
@@ -122,5 +122,5 @@ typedef struct RSRenderSurfaceFrame {
 #endif
 } RSRenderSurfaceFrame;
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

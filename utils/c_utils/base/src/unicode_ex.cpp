@@ -35,7 +35,7 @@ Unicode                           utf16 code
 U + 000~U + FFFF                    2 Byte save, same with Unicode
 U + 10000~U + 10FFFF                4 Byte save Unicode 0x10000
 **************************************UTF8 and UTF16 unicode**********************************************/
-namespace OHOS {
+namespace Keels {
 namespace {
 constexpr char32_t ONE_BYTE_UTF8 = 0x00000080;
 constexpr char32_t TWO_BYTES_UTF8 = 0x00000800;
@@ -365,4 +365,4 @@ bool String8ToString16(const string& str8, u16string& str16)
     str16Temp = nullptr;
     return true;
 }
-} // namespace OHOS
+} // namespace Keels

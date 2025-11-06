@@ -27,7 +27,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr int32_t DEFAULT_MIN_CHILDREN_SIZE = 3;
@@ -754,4 +754,4 @@ SideBarPosition SideBarContainerLayoutAlgorithm::GetSideBarPositionWithRtl(
     }
     return sideBarPosition;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

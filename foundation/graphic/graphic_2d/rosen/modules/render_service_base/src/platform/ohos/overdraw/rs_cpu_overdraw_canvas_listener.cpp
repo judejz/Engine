@@ -19,7 +19,7 @@
 
 #include "platform/ohos/overdraw/rs_overdraw_controller.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSCPUOverdrawCanvasListener::RSCPUOverdrawCanvasListener(Drawing::Canvas& canvas) : RSCanvasListener(canvas) {}
 
@@ -206,4 +206,4 @@ void RSCPUOverdrawCanvasListener::AppendRegion(Drawing::Path& path)
     regions_[1].Op(target, Drawing::RegionOp::UNION);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

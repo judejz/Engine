@@ -30,11 +30,11 @@ enum NativeObjectMagic {
     NATIVE_OBJECT_MAGIC_WINDOW_BUFFER = MKMAGIC('W', 'B', 'U', 'F'),
 };
 
-// pSurface type is OHOS::sptr<OHOS::Surface>*
+// pSurface type is Keels::sptr<Keels::Surface>*
 OHNativeWindow* CreateNativeWindowFromSurface(void* pSurface);
 void DestoryNativeWindow(OHNativeWindow* window);
 
-// pSurfaceBuffer type is OHOS::sptr<OHOS::SurfaceBuffer>*
+// pSurfaceBuffer type is Keels::sptr<Keels::SurfaceBuffer>*
 OHNativeWindowBuffer* CreateNativeWindowBufferFromSurfaceBuffer(void* pSurfaceBuffer);
 OHNativeWindowBuffer* CreateNativeWindowBufferFromNativeBuffer(OH_NativeBuffer* nativeBuffer);
 void DestroyNativeWindowBuffer(OHNativeWindowBuffer* buffer);

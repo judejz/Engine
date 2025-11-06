@@ -21,7 +21,7 @@
 
 #include "drawing.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 
@@ -75,5 +75,5 @@ private:
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

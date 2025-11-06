@@ -24,7 +24,7 @@ constexpr uint32_t RENDERINGSTRATEGY_MULTIPLE_COLOR = 1;
 constexpr uint32_t RENDERINGSTRATEGY_MULTIPLE_OPACITY = 2;
 }; // namespace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 #define UPDATE_TEXT_STYLE(group, name, func)             \
     do {                                                 \
         if ((group)->prop##name.has_value()) {           \
@@ -36,7 +36,7 @@ TextStyle CreateTextStyleUsingTheme(const std::unique_ptr<FontStyle>& fontStyle,
     const std::unique_ptr<TextLineStyle>& textLineStyle, const RefPtr<TextTheme>& textTheme)
 {
     TextStyle textStyle = textTheme ? textTheme->GetTextStyle() : TextStyle();
-#if defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     const std::vector<std::string> defaultFontFamily = { "sans-serif" };
     textStyle.SetFontFamilies(defaultFontFamily);
 #endif
@@ -221,4 +221,4 @@ void FontStyle::UpdateColorByResourceId()
         std::for_each(colors.begin(), colors.end(), [](Color& cl) { cl.UpdateColorByResourceId(); });
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

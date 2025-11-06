@@ -24,11 +24,11 @@
 
 #include "utils/c_utils/base/include/refbase.h"
 
-namespace OHOS {
+namespace Keels {
 class IRemoteObject;
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr int32_t UNSUPPORTED_CODE = 801;
 using FuncVariant = std::variant<std::function<std::string()>, std::function<void(sptr<IRemoteObject>, std::string)>,
     std::function<void(int32_t, std::string)>,
@@ -68,5 +68,5 @@ public:
 protected:
     virtual ~DataDetectorInterface() {}
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_DATA_DETECTOR_INTERFACE_H

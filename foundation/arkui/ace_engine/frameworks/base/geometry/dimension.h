@@ -24,7 +24,7 @@
 
 #define NEAR_ZERO(value) ((value > 0.0) ? ((value - 0.0) <= 0.000001f) : ((0.0 - value) <= 0.000001f))
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class DimensionUnit {
     /*
      * Unit is invalid.
@@ -295,6 +295,6 @@ inline constexpr Dimension operator""_pct(long double value)
     return Dimension(static_cast<double>(value), DimensionUnit::PERCENT);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_DIMENSION_H

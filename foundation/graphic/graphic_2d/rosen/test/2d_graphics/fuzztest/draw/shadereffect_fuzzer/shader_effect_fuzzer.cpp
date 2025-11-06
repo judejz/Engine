@@ -23,7 +23,7 @@
 #include "utils/matrix.h"
 #include "utils/scalar.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 namespace {
@@ -281,16 +281,16 @@ bool ShaderEffectFuzzTest005(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::ShaderEffectFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::ShaderEffectFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::ShaderEffectFuzzTest003(data, size);
-    OHOS::Rosen::Drawing::ShaderEffectFuzzTest004(data, size);
-    OHOS::Rosen::Drawing::ShaderEffectFuzzTest005(data, size);
+    Keels::Rosen::Drawing::ShaderEffectFuzzTest001(data, size);
+    Keels::Rosen::Drawing::ShaderEffectFuzzTest002(data, size);
+    Keels::Rosen::Drawing::ShaderEffectFuzzTest003(data, size);
+    Keels::Rosen::Drawing::ShaderEffectFuzzTest004(data, size);
+    Keels::Rosen::Drawing::ShaderEffectFuzzTest005(data, size);
     return 0;
 }

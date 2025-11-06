@@ -15,7 +15,7 @@
 
 #include "swiper_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr float DRAG_DELTA = 400.0f;
@@ -1229,4 +1229,4 @@ HWTEST_F(SwiperEventTestNg, UpdateSwiperPanEvent001, TestSize.Level1)
     frameNode_->MarkModifyDone();
     EXPECT_FALSE(pattern_->isTouchDown_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

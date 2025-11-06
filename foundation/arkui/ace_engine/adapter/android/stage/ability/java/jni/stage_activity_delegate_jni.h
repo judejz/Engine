@@ -20,7 +20,7 @@
 
 #include "jni.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class StageActivityDelegateJni {
@@ -29,7 +29,7 @@ public:
     ~StageActivityDelegateJni() = delete;
 
     static bool Register(const std::shared_ptr<JNIEnv>& env);
-    static void AttachStageActivity(JNIEnv* env, jclass myclass, jstring jinstanceName, jobject object);
+    static void AttachActivity(JNIEnv* env, jclass myclass, jstring jinstanceName, jobject object);
     static void DispatchOnCreate(JNIEnv* env, jclass myclass, jstring str, jstring params);
     static void DispatchOnDestroy(JNIEnv* env, jclass myclass, jstring str);
     static void DispatchOnForeground(JNIEnv* env, jclass myclass, jstring str);
@@ -43,5 +43,5 @@ public:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ABILITY_JAVA_JNI_STAGE_ACTIVITY_DELEGATE_JNI_H

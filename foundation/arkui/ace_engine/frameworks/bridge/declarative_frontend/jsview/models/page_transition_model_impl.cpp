@@ -18,7 +18,7 @@
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 #include "frameworks/core/components/page_transition/page_transition_info.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void PageTransitionModelImpl::SetSlideEffect(SlideEffect effect)
 {
     const auto& pageTransition = GetPageTransition();
@@ -106,4 +106,4 @@ void PageTransitionModelImpl::CreateTransition(PageTransitionType type, const Pa
         pageTransitionComponent->PushPageTransition(pageTransitionInfo);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

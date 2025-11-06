@@ -22,7 +22,7 @@
 
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 
 static bool g_flag = false;
 static void SendDataThread(LocalSocketPair* socketPair)
@@ -122,4 +122,4 @@ HWTEST_F(LocalSocketPairTest, Close0Fd, Function | SmallTest | Level2)
     int32_t ret = socketPair.CreateChannel(8, 8);
     ASSERT_EQ(ret, 0);
 }
-} // namespace OHOS
+} // namespace Keels

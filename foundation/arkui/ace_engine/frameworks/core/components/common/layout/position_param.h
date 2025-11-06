@@ -24,7 +24,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/pipeline/base/constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr int32_t HORIZONTAL_DIRECTION_RANGE = 3;
 constexpr int32_t VERTICAL_DIRECTION_RANGE = 6;
@@ -163,6 +163,6 @@ struct BarrierInfo {
                 (this->referencedId == right.referencedId));
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_LAYOUT_POSITION_PARAM_H

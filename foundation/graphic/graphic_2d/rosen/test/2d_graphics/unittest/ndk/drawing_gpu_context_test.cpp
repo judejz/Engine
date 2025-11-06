@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class NativeDrawingGpuContextTest : public testing::Test {
@@ -37,7 +37,7 @@ protected:
     EGLConfig eglConfig_ = EGL_NO_CONFIG_KHR;
     EGLContext eglContext_ = EGL_NO_CONTEXT;
     EGLSurface eglSurface_ = EGL_NO_SURFACE;
-    OH_Drawing_GpuContext* gpuContext_ = nullptr;
+    Keels_Drawing_GpuContext* gpuContext_ = nullptr;
 };
 
 void NativeDrawingGpuContextTest::SetUpTestCase() {}
@@ -95,16 +95,16 @@ void NativeDrawingGpuContextTest::TearDown()
  */
 HWTEST_F(NativeDrawingGpuContextTest, NativeDrawingGpuContextTest_CreateFromGL, TestSize.Level1)
 {
-    OH_Drawing_GpuContextOptions options;
+    Keels_Drawing_GpuContextOptions options;
     options.allowPathMaskCaching = true;
-    gpuContext_ = OH_Drawing_GpuContextCreateFromGL(options);
+    gpuContext_ = Keels_Drawing_GpuContextCreateFromGL(options);
     EXPECT_NE(gpuContext_, nullptr);
-    OH_Drawing_GpuContextDestroy(gpuContext_);
+    Keels_Drawing_GpuContextDestroy(gpuContext_);
 
     options.allowPathMaskCaching = false;
-    gpuContext_ = OH_Drawing_GpuContextCreateFromGL(options);
+    gpuContext_ = Keels_Drawing_GpuContextCreateFromGL(options);
     EXPECT_NE(gpuContext_, nullptr);
-    OH_Drawing_GpuContextDestroy(gpuContext_);
+    Keels_Drawing_GpuContextDestroy(gpuContext_);
 }
 
 /*
@@ -115,10 +115,10 @@ HWTEST_F(NativeDrawingGpuContextTest, NativeDrawingGpuContextTest_CreateFromGL, 
  */
 HWTEST_F(NativeDrawingGpuContextTest, NativeDrawingGpuContextTest_GpuContextDestroy, TestSize.Level1)
 {
-    OH_Drawing_GpuContext* gpuContext_ = nullptr;
-    OH_Drawing_GpuContextDestroy(gpuContext_);
+    Keels_Drawing_GpuContext* gpuContext_ = nullptr;
+    Keels_Drawing_GpuContextDestroy(gpuContext_);
     EXPECT_EQ(gpuContext_, nullptr);
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

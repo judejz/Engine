@@ -17,7 +17,7 @@
 
 #include <gtest/gtest.h>
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 class HilogToolTest : public testing::Test {
 public:
@@ -27,5 +27,5 @@ public:
     void TearDown() {}
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif // HILOGTOOL_TEST_H

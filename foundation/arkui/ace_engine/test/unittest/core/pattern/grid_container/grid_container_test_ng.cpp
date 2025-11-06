@@ -31,7 +31,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr float DEFAULT_WIDTH = 800.0f;
@@ -142,4 +142,4 @@ HWTEST_F(GridContainerTestNg, BuildContainer001, TestSize.Level1)
     EXPECT_EQ(rect.Width(), 0);
     EXPECT_EQ(rect.GetX(), DEFAULT_COLUMN_WIDTH);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

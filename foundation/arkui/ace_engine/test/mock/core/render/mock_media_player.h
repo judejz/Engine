@@ -22,7 +22,7 @@
 
 #include "core/components_ng/render/media_player.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t DEFAULT_WIDTH = 100;
 constexpr int32_t DEFAULT_HEIGHT = 100;
@@ -53,5 +53,5 @@ public:
     MOCK_METHOD0(Stop, int32_t());
     MOCK_METHOD2(Seek, int32_t(int32_t, SeekMode));
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_MEDIA_PLAYER_H

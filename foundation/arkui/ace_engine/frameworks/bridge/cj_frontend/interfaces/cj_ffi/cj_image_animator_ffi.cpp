@@ -16,14 +16,14 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_image_animator_ffi.h"
 
 #include "cj_lambda.h"
-#include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
-#include "core/common/container.h"
+// #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+// #include "core/common/container.h"
 #ifdef IMAGE_ANIMATOR_SUPPORTED
 #include "core/components_ng/pattern/image_animator/image_animator_model.h"
 #endif
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 #ifdef IMAGE_ANIMATOR_SUPPORTED
 namespace {

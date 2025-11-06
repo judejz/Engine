@@ -24,12 +24,12 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::HiviewDFX;
+using namespace Keels::Media;
+using namespace Keels::HiviewDFX;
 
-static constexpr OHOS::HiviewDFX::HiLogLabel LABEL_TEST = { LOG_CORE, LOG_DOMAIN, "ColorPickerTest" };
+static constexpr Keels::HiviewDFX::HiLogLabel LABEL_TEST = { LOG_CORE, LOG_DOMAIN, "ColorPickerTest" };
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /**
  * @tc.name: CreateColorPickerFromPixelmapTest001
@@ -534,4 +534,4 @@ HWTEST_F(ColorPickerUnittest, GetTopProportionColors, TestSize.Level1)
     ASSERT_EQ(colors2.size(), 0);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

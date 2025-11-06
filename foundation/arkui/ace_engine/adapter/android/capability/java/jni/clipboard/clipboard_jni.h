@@ -24,7 +24,7 @@
 #include "base/thread/task_executor.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class ClipboardJni final {
 public:
@@ -51,6 +51,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ClipboardJni);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_CLIPBOARD_CLIPBOARD_JNI_H

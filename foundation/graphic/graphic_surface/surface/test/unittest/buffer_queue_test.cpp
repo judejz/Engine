@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class BufferQueueTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -59,7 +59,7 @@ void BufferQueueTest::SetUpTestCase()
     bq = new BufferQueue("test");
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
     bq->RegisterConsumerListener(listener);
-    bedata = new OHOS::BufferExtraDataImpl;
+    bedata = new Keels::BufferExtraDataImpl;
     csurface1 = IConsumerSurface::Create();
 }
 
@@ -96,10 +96,10 @@ HWTEST_F(BufferQueueTest, QueueSize001, Function | MediumTest | Level2)
     ASSERT_EQ(bq->GetQueueSize(), (uint32_t)SURFACE_DEFAULT_QUEUE_SIZE);
 
     GSError ret = bq->SetQueueSize(2);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bq->SetQueueSize(SURFACE_MAX_QUEUE_SIZE + 1);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 
     ASSERT_EQ(bq->GetQueueSize(), 2u);
     BufferQueue* bqTmp = new BufferQueue("testTmp", true);
@@ -120,11 +120,11 @@ HWTEST_F(BufferQueueTest, QueueSize001, Function | MediumTest | Level2)
 HWTEST_F(BufferQueueTest, QueueSize002, Function | MediumTest | Level2)
 {
     GSError ret = bq->SetQueueSize(-1);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     ASSERT_EQ(bq->GetQueueSize(), 2u);
 
     ret = bq->SetQueueSize(0);
-    ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
+    ASSERT_EQ(ret, Keels::GSERROR_INVALID_ARGUMENTS);
     ASSERT_EQ(bq->GetQueueSize(), 2u);
 }
 
@@ -143,7 +143,7 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel001, Function | MediumTest | Level2)
 
     // first request
     GSError ret = bq->RequestBuffer(requestConfig, bedata, retval);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(retval.buffer, nullptr);
     ASSERT_GE(retval.sequence, 0);
 
@@ -157,10 +157,10 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel001, Function | MediumTest | Level2)
 
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     ret = bq->FlushBuffer(retval.sequence, bedata, acquireFence, flushConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bq->AcquireBuffer(retval.buffer, retval.fence, timestamp, damages);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(retval.buffer, nullptr);
 
     uint8_t* addr2 = reinterpret_cast<uint8_t*>(retval.buffer->GetVirAddr());
@@ -171,7 +171,7 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel001, Function | MediumTest | Level2)
 
     sptr<SyncFence> releaseFence = SyncFence::INVALID_FENCE;
     ret = bq->ReleaseBuffer(retval.buffer, releaseFence);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -189,12 +189,12 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel002, Function | MediumTest | Level2)
 
     // not first request
     GSError ret = bq->RequestBuffer(requestConfig, bedata, retval);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_GE(retval.sequence, 0);
     ASSERT_EQ(retval.buffer, nullptr);
 
     ret = bq->CancelBuffer(retval.sequence, bedata);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -212,15 +212,15 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel003, Function | MediumTest | Level2)
 
     // not first request
     GSError ret = bq->RequestBuffer(requestConfig, bedata, retval);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_GE(retval.sequence, 0);
     ASSERT_EQ(retval.buffer, nullptr);
 
     ret = bq->CancelBuffer(retval.sequence, bedata);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bq->CancelBuffer(retval.sequence, bedata);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -238,16 +238,16 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel004, Function | MediumTest | Level2)
 
     // not first request
     GSError ret = bq->RequestBuffer(requestConfig, bedata, retval);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_GE(retval.sequence, 0);
     ASSERT_EQ(retval.buffer, nullptr);
 
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     ret = bq->FlushBuffer(retval.sequence, bedata, acquireFence, flushConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bq->FlushBuffer(retval.sequence, bedata, acquireFence, flushConfig);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -265,14 +265,14 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel005, Function | MediumTest | Level2)
 
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     GSError ret = bq->AcquireBuffer(buffer, acquireFence, timestamp, damages);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     sptr<SyncFence> ReleaseFence = SyncFence::INVALID_FENCE;
     ret = bq->ReleaseBuffer(buffer, ReleaseFence);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bq->ReleaseBuffer(buffer, ReleaseFence);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -292,13 +292,13 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel006, Function | MediumTest | Level2)
 
     // not alloc
     ret = bq->RequestBuffer(requestConfig, bedata, retval1);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_GE(retval1.sequence, 0);
     ASSERT_EQ(retval1.buffer, nullptr);
 
     // alloc
     ret = bq->RequestBuffer(requestConfig, bedata, retval2);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_GE(retval2.sequence, 0);
     ASSERT_NE(retval2.buffer, nullptr);
 
@@ -306,17 +306,17 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel006, Function | MediumTest | Level2)
 
     // no buffer
     ret = bq->RequestBuffer(requestConfig, bedata, retval3);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
     ASSERT_EQ(retval3.buffer, nullptr);
 
     ret = bq->CancelBuffer(retval1.sequence, bedata);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bq->CancelBuffer(retval2.sequence, bedata);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     ret = bq->CancelBuffer(retval3.sequence, bedata);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -335,7 +335,7 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel007, Function | MediumTest | Level2)
 
     // not alloc
     GSError ret = bq->RequestBuffer(requestConfig, bedata, retval);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_GE(retval.sequence, 0);
     ASSERT_EQ(retval.buffer, nullptr);
 
@@ -343,11 +343,11 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel007, Function | MediumTest | Level2)
 
     sptr<SyncFence> releaseFence = SyncFence::INVALID_FENCE;
     ret = bq->ReleaseBuffer(retval.buffer, releaseFence);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     ret = bq->FlushBuffer(retval.sequence, bedata, acquireFence, flushConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -367,7 +367,7 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel008, Function | MediumTest | Level2)
 
     // acq from last test
     GSError ret = bq->AcquireBuffer(buffer, acquireFence, timestamp, damages);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
     uint32_t sequence;
     for (auto it = cache.begin(); it != cache.end(); it++) {
@@ -378,11 +378,11 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel008, Function | MediumTest | Level2)
     ASSERT_GE(sequence, 0);
 
     ret = bq->FlushBuffer(sequence, bedata, acquireFence, flushConfig);
-    ASSERT_NE(ret, OHOS::GSERROR_OK);
+    ASSERT_NE(ret, Keels::GSERROR_OK);
 
     sptr<SyncFence> releaseFence = SyncFence::INVALID_FENCE;
     ret = bq->ReleaseBuffer(buffer, releaseFence);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -401,13 +401,13 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel009, Function | MediumTest | Level2)
     deleteconfig.width = 1921;
 
     GSError ret = bq->RequestBuffer(deleteconfig, bedata, retval);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(retval.deletingBuffers.size(), 1u);
     ASSERT_GE(retval.sequence, 0);
     ASSERT_NE(retval.buffer, nullptr);
 
     ret = bq->CancelBuffer(retval.sequence, bedata);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -426,7 +426,7 @@ HWTEST_F(BufferQueueTest, RequestBuffer001, Function | MediumTest | Level2)
     config.width = -1;
 
     GSError ret = bq->RequestBuffer(config, bedata, retval);
-    ASSERT_EQ(ret, OHOS::SURFACE_ERROR_UNKOWN);
+    ASSERT_EQ(ret, Keels::SURFACE_ERROR_UNKOWN);
 }
 
 /*
@@ -445,7 +445,7 @@ HWTEST_F(BufferQueueTest, RequestBuffer002, Function | MediumTest | Level2)
     config.height = -1;
 
     GSError ret = bq->RequestBuffer(config, bedata, retval);
-    ASSERT_EQ(ret, OHOS::SURFACE_ERROR_UNKOWN);
+    ASSERT_EQ(ret, Keels::SURFACE_ERROR_UNKOWN);
 }
 
 /*
@@ -464,7 +464,7 @@ HWTEST_F(BufferQueueTest, RequestBuffer003, Function | MediumTest | Level2)
     config.strideAlignment = SURFACE_MIN_STRIDE_ALIGNMENT - 1;
 
     GSError ret = bq->RequestBuffer(config, bedata, retval);
-    ASSERT_EQ(ret, OHOS::SURFACE_ERROR_UNKOWN);
+    ASSERT_EQ(ret, Keels::SURFACE_ERROR_UNKOWN);
 }
 
 /*
@@ -483,7 +483,7 @@ HWTEST_F(BufferQueueTest, RequestBuffer004, Function | MediumTest | Level2)
     config.strideAlignment = SURFACE_MAX_STRIDE_ALIGNMENT + 1;
 
     GSError ret = bq->RequestBuffer(config, bedata, retval);
-    ASSERT_EQ(ret, OHOS::SURFACE_ERROR_UNKOWN);
+    ASSERT_EQ(ret, Keels::SURFACE_ERROR_UNKOWN);
 }
 
 /*
@@ -502,7 +502,7 @@ HWTEST_F(BufferQueueTest, RequestBuffer005, Function | MediumTest | Level2)
     config.strideAlignment = 3;
 
     GSError ret = bq->RequestBuffer(config, bedata, retval);
-    ASSERT_EQ(ret, OHOS::SURFACE_ERROR_UNKOWN);
+    ASSERT_EQ(ret, Keels::SURFACE_ERROR_UNKOWN);
 }
 
 /*
@@ -521,7 +521,7 @@ HWTEST_F(BufferQueueTest, RequestBuffer006, Function | MediumTest | Level2)
     config.format = -1;
 
     GSError ret = bq->RequestBuffer(config, bedata, retval);
-    ASSERT_EQ(ret, OHOS::SURFACE_ERROR_UNKOWN);
+    ASSERT_EQ(ret, Keels::SURFACE_ERROR_UNKOWN);
 }
 
 /*
@@ -537,10 +537,10 @@ HWTEST_F(BufferQueueTest, QueryIfBufferAvailable001, Function | MediumTest | Lev
     bool ret = bq->QueryIfBufferAvailable();
     ASSERT_EQ(ret, true);
 
-    GSError reqRet = OHOS::GSERROR_OK;
+    GSError reqRet = Keels::GSERROR_OK;
     IBufferProducer::RequestBufferReturnValue retval;
     BufferRequestConfig config = requestConfig;
-    while (reqRet != OHOS::GSERROR_NO_BUFFER) {
+    while (reqRet != Keels::GSERROR_NO_BUFFER) {
         reqRet = bq->RequestBuffer(config, bedata, retval);
     }
 
@@ -751,7 +751,7 @@ HWTEST_F(BufferQueueTest, SurfaceSourceType001, Function | MediumTest | Level2)
 {
     OHSurfaceSource sourceType = OHSurfaceSource::OH_SURFACE_SOURCE_VIDEO;
     GSError ret = bq->SetSurfaceSourceType(sourceType);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(sourceType, bq->GetSurfaceSourceType());
 }
 
@@ -766,15 +766,15 @@ HWTEST_F(BufferQueueTest, SetSurfaceAppFrameworkType001, Function | MediumTest |
 {
     std::string type = "";
     GSError ret = bq->SetSurfaceAppFrameworkType(type);
-    ASSERT_EQ(ret, OHOS::GSERROR_NO_ENTRY);
+    ASSERT_EQ(ret, Keels::GSERROR_NO_ENTRY);
 
     std::string type1 = "AAAAABBBBBCCCCCDDDDDEEEEEFFFFFGGGGGAAAAABBBBBCCCCCDDDDDEEEEEFFFFFGGGGG";
     ret = bq->SetSurfaceAppFrameworkType(type1);
-    ASSERT_EQ(ret, OHOS::GSERROR_OUT_OF_RANGE);
+    ASSERT_EQ(ret, Keels::GSERROR_OUT_OF_RANGE);
 
     std::string type2 = "test";
     ret = bq->SetSurfaceAppFrameworkType(type2);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 }
 
 /*
@@ -788,7 +788,7 @@ HWTEST_F(BufferQueueTest, GetSurfaceAppFrameworkType001, Function | MediumTest |
 {
     std::string type = "test";
     GSError ret = bq->SetSurfaceAppFrameworkType(type);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_EQ(bq->GetSurfaceAppFrameworkType(), "test");
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

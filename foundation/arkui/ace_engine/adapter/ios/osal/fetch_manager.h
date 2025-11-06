@@ -22,7 +22,7 @@
 #include "adapter/preview/osal/request_data.h"
 #include "adapter/preview/osal/response_data.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class FetchManager {
 public:
@@ -32,6 +32,6 @@ public:
     virtual bool Fetch(const RequestData requestData, const int32_t callbackId, ResponseData& responseData) = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // #ifndef FOUNDATION_ACE_ADAPTER_IOS_OSAL_FETCH_MANAGER_H

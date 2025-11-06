@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class GridRowLayoutPattern : public Pattern {
     DECLARE_ACE_TYPE(GridRowLayoutPattern, Pattern);
 
@@ -59,6 +59,6 @@ private:
 
     void MarkDirty();
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

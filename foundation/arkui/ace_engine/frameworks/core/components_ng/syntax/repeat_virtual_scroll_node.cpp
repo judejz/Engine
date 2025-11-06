@@ -25,7 +25,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // REPEAT
 RefPtr<RepeatVirtualScrollNode> RepeatVirtualScrollNode::GetOrCreateRepeatNode(int32_t nodeId, uint32_t totalCount,
@@ -476,4 +476,4 @@ void RepeatVirtualScrollNode::InitAllChildrenDragManager(bool init)
     // To do
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

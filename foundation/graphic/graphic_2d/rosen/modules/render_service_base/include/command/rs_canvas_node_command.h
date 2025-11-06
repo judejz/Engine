@@ -21,7 +21,7 @@
 #include "modifier/rs_modifier_type.h"
 #include "pipeline/rs_canvas_render_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum RSCanvasNodeCommandType : uint16_t {
@@ -54,6 +54,6 @@ ADD_COMMAND(RSCanvasNodeClearRecording,
     ARG(CANVAS_NODE, CANVAS_NODE_CLEAR_RECORDING, RSCanvasNodeCommandHelper::ClearRecording, NodeId))
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_CANVAS_NODE_COMMAND_H

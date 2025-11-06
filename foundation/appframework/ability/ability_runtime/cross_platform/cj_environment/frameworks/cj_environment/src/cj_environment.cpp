@@ -27,7 +27,7 @@
 #include "event_handler.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace {
 const char DEBUGGER_LIBNAME[] = "libcj_debugger.z.so";
 const char DEBUGGER_SYMBOL_NAME[] = "StartDebuggerServer";
@@ -414,7 +414,7 @@ void* CJEnvironment::LoadCJLibrary(const char* dlName)
     return handle;
 }
 
-void* CJEnvironment::LoadCJLibrary(OHOS::CJEnvironment::LibraryKind kind, const char* dlName)
+void* CJEnvironment::LoadCJLibrary(Keels::CJEnvironment::LibraryKind kind, const char* dlName)
 {
 #ifdef __OHOS__
     Dl_namespace ns;
@@ -503,4 +503,4 @@ CJEnvMethods* OHOS_GetCJEnvInstance()
     };
     return &gCJEnvMethods;
 }
-} // namespace OHOS
+} // namespace Keels

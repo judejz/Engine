@@ -22,9 +22,8 @@
 #include "core/components_v2/grid_layout/grid_container_util_class.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/base/geometry/size.h"
-#include "frameworks/core/pipeline/pipeline_context.h"
 
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 
 class GridContainerUtils : public AceType {
     DECLARE_ACE_TYPE(GridContainerUtils, AceType);
@@ -34,8 +33,6 @@ public:
 
     static GridSizeType ProcessGridSizeType(const V2::BreakPoints& breakpoints, const Size& size,
         const WindowMode& mode, const RefPtr<PipelineBase>& pipeline = nullptr);
-    static GridSizeType ProcessGridSizeType(
-        const RefPtr<BreakPoints>& breakpoints, const Size& size, const RefPtr<PipelineContext>& pipeline);
     static std::pair<Dimension, Dimension> ProcessGutter(GridSizeType sizeType, const RefPtr<Gutter>& gutter);
     static std::pair<Dimension, Dimension> ProcessGutter(GridSizeType sizeType, const Gutter& gutter);
 
@@ -43,5 +40,5 @@ public:
     static int32_t ProcessColumn(GridSizeType sizeType, const RefPtr<GridContainerSize>& columnNum);
     static double ProcessColumnWidth(const std::pair<double, double>& gutter, int32_t columnNum, double size);
 };
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_GRID_LAYOUT_GRID_COL_UTILS_H

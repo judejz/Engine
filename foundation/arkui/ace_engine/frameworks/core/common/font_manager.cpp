@@ -18,10 +18,8 @@
 #include "base/i18n/localization.h"
 #include "base/utils/system_properties.h"
 #include "base/utils/utils.h"
-#include "core/components/text/render_text.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/property/property.h"
-#include "core/pipeline/base/render_node.h"
 #ifdef ENABLE_ROSEN_BACKEND
 #ifdef TEXGINE_SUPPORT_FOR_OHOS
 #include "foundation/graphic/graphic_2d/rosen/modules/texgine/src/font_config.h"
@@ -32,7 +30,7 @@
 #include "core/common/font/font_platform_proxy.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::string FontManager::appCustomFont_ = "";
 float FontManager::fontWeightScale_ = 1.0f;
@@ -193,33 +191,9 @@ bool FontManager::GetSystemFont(const std::string& fontName, FontInfo& fontInfo)
     return isGetFont;
 }
 
-bool FontManager::RegisterCallback(
-    const WeakPtr<RenderNode>& node, const std::string& familyName, const std::function<void()>& callback)
-{
-    CHECK_NULL_RETURN(callback, false);
-    for (auto& fontLoader : fontLoaders_) {
-        if (fontLoader->GetFamilyName() == familyName) {
-            fontLoader->SetOnLoaded(node, callback);
-        }
-    }
-    return false;
-}
-
 const std::vector<std::string>& FontManager::GetFontNames() const
 {
     return fontNames_;
-}
-
-void FontManager::AddFontNode(const WeakPtr<RenderNode>& node)
-{
-    if (fontNodes_.find(node) == fontNodes_.end()) {
-        fontNodes_.emplace(node);
-    }
-}
-
-void FontManager::RemoveFontNode(const WeakPtr<RenderNode>& node)
-{
-    fontNodes_.erase(node);
 }
 
 void FontManager::RebuildFontNode()
@@ -249,13 +223,6 @@ void FontManager::RebuildFontNode()
         }
     }
 #endif
-}
-
-void FontManager::UnRegisterCallback(const WeakPtr<RenderNode>& node)
-{
-    for (auto& fontLoader : fontLoaders_) {
-        fontLoader->RemoveCallback(node);
-    }
 }
 
 void FontManager::RebuildFontNodeNG()
@@ -290,18 +257,6 @@ void FontManager::UpdateFontWeightScale()
         fontWeightScale_ = fontWeightScale;
         VaryFontCollectionWithFontWeightScale();
     }
-}
-
-void FontManager::AddVariationNode(const WeakPtr<RenderNode>& node)
-{
-    if (variationNodes_.find(node) == variationNodes_.end()) {
-        variationNodes_.emplace(node);
-    }
-}
-
-void FontManager::RemoveVariationNode(const WeakPtr<RenderNode>& node)
-{
-    variationNodes_.erase(node);
 }
 
 void FontManager::NotifyVariationNodes()
@@ -386,4 +341,4 @@ void FontManager::RemoveFontChangeObserver(WeakPtr<FontChangeObserver> node)
     observers_.erase(node);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

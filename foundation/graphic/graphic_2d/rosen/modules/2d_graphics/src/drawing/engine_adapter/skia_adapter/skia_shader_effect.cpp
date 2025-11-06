@@ -38,7 +38,7 @@
 #include "utils/data.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaShaderEffect::SkiaShaderEffect() noexcept : shader_(nullptr) {}
@@ -299,4 +299,4 @@ bool SkiaShaderEffect::Deserialize(std::shared_ptr<Data> data)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

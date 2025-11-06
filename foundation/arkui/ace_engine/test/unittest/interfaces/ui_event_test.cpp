@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class UiEventTest : public testing::Test {
 public:
     static void SetUpTestSuite()
@@ -119,4 +119,4 @@ HWTEST_F(UiEventTest, UiEventTest003, TestSize.Level1)
     bool result2 = UIEventFunc::Get().IsAvailable();
     EXPECT_FALSE(result2);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

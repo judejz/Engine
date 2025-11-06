@@ -26,21 +26,21 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 
 #if !defined(PREVIEW)
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSNode;
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class WantWrap;
 }
 #endif
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class VisualEffect;
 class Filter;
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class ScopeRAII {
 public:
     explicit ScopeRAII(napi_env env) : env_(env)
@@ -58,7 +58,7 @@ private:
 };
 #if !defined(PREVIEW)
 const std::shared_ptr<Rosen::RSNode> CreateRSNodeFromNapiValue(JSRef<JSVal> obj);
-RefPtr<OHOS::Ace::WantWrap> CreateWantWrapFromNapiValue(JSRef<JSVal> obj);
+RefPtr<Keels::Ace::WantWrap> CreateWantWrapFromNapiValue(JSRef<JSVal> obj);
 #endif
 
 #ifdef PIXEL_MAP_SUPPORTED
@@ -83,5 +83,5 @@ bool CheckRegexValid(const std::string& pattern);
 void ParseBackgroundOptions(const JSRef<JSVal>& obj, NG::NavigationBackgroundOptions& options);
 void ParseBarOptions(const JSRef<JSVal>& obj, NG::NavigationBarOptions& options);
 napi_env GetCurrentEnv();
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_UTILS_H

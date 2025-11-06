@@ -20,7 +20,7 @@
 #include "frameworks/bridge/common/dom/dom_node.h"
 #include "frameworks/core/components/common/properties/decoration.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DOMVideo final : public DOMNode {
     DECLARE_ACE_TYPE(DOMVideo, DOMNode);
@@ -66,6 +66,6 @@ private:
     bool isFullscreen_ = false;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_VIDEO_H

@@ -1,0 +1,9 @@
+{
+  global:
+    extern "C++" {
+      vtable?for?Keels::DataShare::DataSharePredicates;
+      Keels::DataShare::DataSharePredicates::*;
+    };
+  local:
+    *;
+};

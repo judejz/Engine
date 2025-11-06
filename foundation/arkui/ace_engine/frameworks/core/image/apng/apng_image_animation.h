@@ -18,7 +18,7 @@
 
 #include "core/animation/picture_animation.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class APngImageAnimation : public Animation<int32_t> {
     DECLARE_ACE_TYPE(APngImageAnimation, Animation);
@@ -82,6 +82,6 @@ private:
     double lastFrameTime_ = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_APNG_APNG_IMAGE_ANIMATION_H

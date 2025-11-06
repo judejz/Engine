@@ -15,7 +15,7 @@
 
 #include "tabs_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -502,4 +502,4 @@ HWTEST_F(TabsCommonTestNg, TabBarItemAccessibilityProperty002, TestSize.Level1)
     accessibilityProperty->ToJsonValue(json, filter);
     EXPECT_EQ(json->GetString("label"), textTest);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

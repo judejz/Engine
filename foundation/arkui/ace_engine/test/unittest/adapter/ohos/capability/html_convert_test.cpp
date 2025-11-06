@@ -44,7 +44,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class HtmlConvertTestNg : public testing::Test {
 public:
     static void SetUpTestSuite();
@@ -71,10 +71,10 @@ void HtmlConvertTestNg::SetUp() {}
 void HtmlConvertTestNg::TearDown() {}
 
 std::string test_str[] = { "hello", "world", "this", "find", "gank", "pink", "that", "when", "how", "cpp" };
-Font testFont1 { OHOS::Ace::FontWeight::BOLD, Dimension(29.0, DimensionUnit::PX), OHOS::Ace::FontStyle::ITALIC,
-    std::vector<std::string>(test_str, test_str + 10), OHOS::Ace::Color::BLUE };
-Font testFont2 { OHOS::Ace::FontWeight::LIGHTER, Dimension(19.0, DimensionUnit::PX), OHOS::Ace::FontStyle::ITALIC,
-    std::vector<std::string>(test_str, test_str + 10), OHOS::Ace::Color::GRAY };
+Font testFont1 { Keels::Ace::FontWeight::BOLD, Dimension(29.0, DimensionUnit::PX), Keels::Ace::FontStyle::ITALIC,
+    std::vector<std::string>(test_str, test_str + 10), Keels::Ace::Color::BLUE };
+Font testFont2 { Keels::Ace::FontWeight::LIGHTER, Dimension(19.0, DimensionUnit::PX), Keels::Ace::FontStyle::ITALIC,
+    std::vector<std::string>(test_str, test_str + 10), Keels::Ace::Color::GRAY };
 Font testEmptyFont {};
 ImageSpanOptions HtmlConvertTestNg::GetImageOption(const std::string& src)
 {
@@ -312,7 +312,7 @@ HWTEST_F(HtmlConvertTestNg, HtmlConvert006, TestSize.Level1)
     std::list<RefPtr<NG::SpanItem>> spans = dstSpan->GetSpanItems();
     EXPECT_EQ(spans.size(), 1);
     auto it = spans.begin();
-    EXPECT_EQ((*it)->fontStyle->GetTextColor().value(), OHOS::Ace::Color::RED);
+    EXPECT_EQ((*it)->fontStyle->GetTextColor().value(), Keels::Ace::Color::RED);
 }
 
 HWTEST_F(HtmlConvertTestNg, HtmlConvert007, TestSize.Level1)
@@ -413,7 +413,7 @@ HWTEST_F(HtmlConvertTestNg, HtmlConvert011, TestSize.Level1)
     std::list<RefPtr<NG::SpanItem>> spans = dstSpan->GetSpanItems();
     EXPECT_EQ(spans.size(), 4);
     auto it = spans.begin();
-    EXPECT_EQ((*it)->fontStyle->GetTextShadow().value()[0].GetColor(), OHOS::Ace::Color::RED);
-    EXPECT_EQ((*it)->fontStyle->GetTextShadow().value()[1].GetColor(), OHOS::Ace::Color::GREEN);
+    EXPECT_EQ((*it)->fontStyle->GetTextShadow().value()[0].GetColor(), Keels::Ace::Color::RED);
+    EXPECT_EQ((*it)->fontStyle->GetTextShadow().value()[1].GetColor(), Keels::Ace::Color::GREEN);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

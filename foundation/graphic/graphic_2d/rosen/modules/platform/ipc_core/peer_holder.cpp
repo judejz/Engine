@@ -15,11 +15,11 @@
 
 #include "peer_holder.h"
 
-namespace OHOS {
+namespace Keels {
 PeerHolder::PeerHolder(const sptr<IRemoteObject>& object) : remoteObject_(object) {}
 
 sptr<IRemoteObject> PeerHolder::Remote()
 {
     return nullptr;
 }
-} // namespace OHOS
+} // namespace Keels

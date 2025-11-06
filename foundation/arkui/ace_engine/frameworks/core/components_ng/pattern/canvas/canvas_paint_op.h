@@ -22,12 +22,12 @@
 #include "core/components/common/properties/paint_state.h"
 #include "core/components_ng/pattern/canvas/canvas_paint_mem.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct BezierCurveParam;
 class Rect;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class CanvasPaintMethod;
 class OffscreenCanvasPattern;
 class SvgDomBase;
@@ -439,8 +439,8 @@ struct SetFontSizeOp final : Op {
 
 struct SetFontStyleOp final : Op {
     static constexpr auto kType = Type::SetFontStyleOp;
-    explicit SetFontStyleOp(OHOS::Ace::FontStyle style) : style(std::move(style)) {}
-    OHOS::Ace::FontStyle style;
+    explicit SetFontStyleOp(Keels::Ace::FontStyle style) : style(std::move(style)) {}
+    Keels::Ace::FontStyle style;
     void Draw(CanvasPaintMethod* method) const;
 };
 
@@ -653,6 +653,6 @@ private:
     static constexpr uint16_t PAGESIZE = 4096;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CUSTOM_PAINT_CANVAS_PAINT_OP_H

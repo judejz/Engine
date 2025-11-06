@@ -18,8 +18,8 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/relative_container/relative_container_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT RelativeContainerModelNG : public OHOS::Ace::RelativeContainerModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT RelativeContainerModelNG : public Keels::Ace::RelativeContainerModel {
 public:
     void Create() override;
     void SetBarrier(const std::vector<BarrierInfo>& barrierInfo) override;
@@ -35,5 +35,5 @@ public:
     static void ResetBarrier(FrameNode* frameNode);
     static void ResetGuideline(FrameNode* frameNode);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RELATIVE_CONTAINER_RELATIVE_CONTAINER_MODEL_NG_H

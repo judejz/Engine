@@ -29,7 +29,7 @@ inline ArkUINodeHandle nodePtr(void* ptr)
 constexpr int32_t INVALID_FONT_STYLE = -1;
 constexpr int32_t INVALID_COLOR_VALUE = -1;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace NodeModifier {
 const ArkUIStateModifier* GetUIStateModifier();
@@ -37,14 +37,14 @@ const CJUIStateModifier* GetCJUIStateModifier();
 } // namespace NodeModifier
 
 template<typename T>
-OHOS::Ace::RefPtr<T> GetTheme()
+Keels::Ace::RefPtr<T> GetTheme()
 {
-    auto pipelineContext = OHOS::Ace::PipelineBase::GetCurrentContextSafely();
+    auto pipelineContext = Keels::Ace::PipelineBase::GetCurrentContextSafely();
     CHECK_NULL_RETURN(pipelineContext, nullptr);
     auto themeManager = pipelineContext->GetThemeManager();
     CHECK_NULL_RETURN(themeManager, nullptr);
     return themeManager->GetTheme<T>();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NODE_UTILS_H

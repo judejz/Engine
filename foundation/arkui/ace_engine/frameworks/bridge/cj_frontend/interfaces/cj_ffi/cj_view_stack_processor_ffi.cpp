@@ -18,8 +18,8 @@
 #include "bridge/cj_frontend/cppview/view_stack_processor.h"
 #include "core/components_ng/base/view_stack_processor.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 int32_t FfiOHOSAceFrameworkAllocateNewElmetIdForNextComponent()

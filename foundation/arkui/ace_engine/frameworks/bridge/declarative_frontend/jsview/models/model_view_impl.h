@@ -19,9 +19,9 @@
 #include "core/components/scene_viewer/scene_viewer_component.h"
 #include "core/components_ng/pattern/model/model_view.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ModelViewImpl : public OHOS::Ace::ModelView {
+class ModelViewImpl : public Keels::Ace::ModelView {
 public:
     void Create(const std::string& src) override;
     void SetBackground(const std::string& src) override;
@@ -33,10 +33,10 @@ public:
     void SetCameraFrustum(float zNear, float zFar, float fovDegrees) override;
     void SetCameraLookAt(Vec3 lookAtVec) override;
     void SetCameraUp(Vec3 upVec) override;
-    void AddLight(const RefPtr<OHOS::Render3D::SVLight>& light) override;
-    void AddGeometry(const RefPtr<OHOS::Render3D::SVGeometry>& shape) override;
-    void AddGLTFAnimation(const RefPtr<OHOS::Render3D::GLTFAnimation>& animation) override;
-    void AddCustomRender(const RefPtr<OHOS::Render3D::SVCustomRenderDescriptor>& customRender) override;
+    void AddLight(const RefPtr<Keels::Render3D::SVLight>& light) override;
+    void AddGeometry(const RefPtr<Keels::Render3D::SVGeometry>& shape) override;
+    void AddGLTFAnimation(const RefPtr<Keels::Render3D::GLTFAnimation>& animation) override;
+    void AddCustomRender(const RefPtr<Keels::Render3D::SVCustomRenderDescriptor>& customRender) override;
     void SetWidth(Dimension& width) override;
     void SetHeight(Dimension& height) override;
     void SetRenderWidth(Dimension& width) override;
@@ -44,8 +44,8 @@ public:
     void SetRenderFrameRate(float rate) override;
     void SetShader(const std::string& path) override;
     void AddShaderImageTexture(const std::string& path) override;
-    void AddShaderInputBuffer(const RefPtr<OHOS::Render3D::ShaderInputBuffer>& buffer) override;
+    void AddShaderInputBuffer(const RefPtr<Keels::Render3D::ShaderInputBuffer>& buffer) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_MODEL_VIEW_IMPL_H

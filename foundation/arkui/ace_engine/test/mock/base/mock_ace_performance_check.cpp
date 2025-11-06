@@ -18,7 +18,7 @@
 #include "base/log/ace_checker.h"
 #include "base/log/ace_performance_check.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 int32_t AceChecker::pageNodes_ = 0;
 int32_t AceChecker::pageDepth_ = 0;
 int32_t AceChecker::nodeChildren_ = 0;
@@ -44,4 +44,4 @@ bool AceChecker::IsPerformanceCheckEnabled()
 void AceChecker::NotifyCaution(const std::string& tag) {}
 
 void AceChecker::InitPerformanceParameters() {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

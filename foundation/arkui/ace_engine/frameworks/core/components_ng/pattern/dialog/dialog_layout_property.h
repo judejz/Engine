@@ -23,7 +23,7 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/layout/layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr Dimension PORTRAIT_BOTTOM_SECURITY = 96.0_vp;
 class ACE_EXPORT DialogLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(DialogLayoutProperty, LayoutProperty);
@@ -110,5 +110,5 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(DialogLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_DIALOG_DIALOG_LAYOUT_PROPERTY_H

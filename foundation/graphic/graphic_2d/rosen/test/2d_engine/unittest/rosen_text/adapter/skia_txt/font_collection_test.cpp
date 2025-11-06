@@ -19,18 +19,18 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
-class OH_Drawing_FontCollectionTest : public testing::Test {};
+class Keels_Drawing_FontCollectionTest : public testing::Test {};
 
 /*
- * @tc.name: OH_Drawing_FontCollectionTest001
+ * @tc.name: Keels_Drawing_FontCollectionTest001
  * @tc.desc: test for constuctor of FontCollection
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_FontCollectionTest, OH_Drawing_FontCollectionTest001, TestSize.Level1)
+HWTEST_F(Keels_Drawing_FontCollectionTest, Keels_Drawing_FontCollectionTest001, TestSize.Level1)
 {
-    std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
+    std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
     fontCollection->DisableFallback();
     fontCollection->DisableSystemFont();
     const uint8_t* data = nullptr;
@@ -43,35 +43,35 @@ HWTEST_F(OH_Drawing_FontCollectionTest, OH_Drawing_FontCollectionTest001, TestSi
 }
 
 /*
- * @tc.name: OH_Drawing_FontCollectionTest002
+ * @tc.name: Keels_Drawing_FontCollectionTest002
  * @tc.desc: test for RegisterTypeface
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_FontCollectionTest, OH_Drawing_FontCollectionTest002, TestSize.Level1)
+HWTEST_F(Keels_Drawing_FontCollectionTest, Keels_Drawing_FontCollectionTest002, TestSize.Level1)
 {
-    auto fontCollection = OHOS::Rosen::FontCollection::From(nullptr);
-    auto typeface = OHOS::Rosen::Drawing::Typeface::MakeDefault();
-    OHOS::Rosen::Drawing::Typeface::RegisterCallBackFunc(
-        [](std::shared_ptr<OHOS::Rosen::Drawing::Typeface> typeface) { return false; });
+    auto fontCollection = Keels::Rosen::FontCollection::From(nullptr);
+    auto typeface = Keels::Rosen::Drawing::Typeface::MakeDefault();
+    Keels::Rosen::Drawing::Typeface::RegisterCallBackFunc(
+        [](std::shared_ptr<Keels::Rosen::Drawing::Typeface> typeface) { return false; });
     EXPECT_EQ(fontCollection->RegisterTypeface(typeface), false);
-    OHOS::Rosen::Drawing::Typeface::RegisterCallBackFunc(
-        [](std::shared_ptr<OHOS::Rosen::Drawing::Typeface> typeface) { return typeface != nullptr; });
+    Keels::Rosen::Drawing::Typeface::RegisterCallBackFunc(
+        [](std::shared_ptr<Keels::Rosen::Drawing::Typeface> typeface) { return typeface != nullptr; });
     EXPECT_EQ(fontCollection->RegisterTypeface(nullptr), false);
     EXPECT_EQ(fontCollection->RegisterTypeface(typeface), true);
     EXPECT_EQ(fontCollection->RegisterTypeface(typeface), true);
 }
 
 /*
- * @tc.name: OH_Drawing_FontCollectionTest003
+ * @tc.name: Keels_Drawing_FontCollectionTest003
  * @tc.desc: test for ClearCaches
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_FontCollectionTest, OH_Drawing_FontCollectionTest003, TestSize.Level1)
+HWTEST_F(Keels_Drawing_FontCollectionTest, Keels_Drawing_FontCollectionTest003, TestSize.Level1)
 {
-    auto fontCollection = OHOS::Rosen::FontCollection::From(nullptr);
+    auto fontCollection = Keels::Rosen::FontCollection::From(nullptr);
     fontCollection->ClearCaches();
     std::shared_ptr<Drawing::FontMgr> fontMgr = fontCollection->GetFontMgr();
     EXPECT_EQ(fontMgr != nullptr, true);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

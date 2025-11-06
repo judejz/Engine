@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const std::string TEST_STRING = "Ace Unittest";
 const std::string TEST_KEY = "JsonObjectTypeTest";
@@ -1255,4 +1255,4 @@ HWTEST_F(JsonUtilTest, JsonUtilTest041, TestSize.Level1)
     bool ret3 = jsonValue.PutRef(std::move(value2));
     ASSERT_TRUE(ret3);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

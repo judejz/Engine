@@ -6,6 +6,7 @@
 # toolchain() rules themselves.
 
 import("//build/misc/overrides/build.gni")
+import("//build/build_plugins/config/aosp/ndk.gni")
 
 declare_args() {
   # If this is set to true, or if LLVM_FORCE_HEAD_REVISION is set to 1
@@ -25,6 +26,8 @@ declare_args() {
   # with the build. Used on Android to ship official builds (as they are built
   # with the version of clang shipped with Android SDK).
   use_android_clang = false
+
+  use_ohos_keels_clang = false
 
   # Used for binary size analysis.
   # Currently disabled on LLD because of a bug (fixed upstream).
@@ -51,10 +54,19 @@ hermetic_xcode_path =
 declare_args() {
   if (is_clang) {
     # Clang compiler version. Clang files are placed at version-dependent paths.
-    clang_version = "15.0.4"
+    if (target_os == "ohos_keels") {
+      clang_version = "15.0.4"
+    } else {
+      if (target_os == "android" && ndk_api_level < 27) {
+        clang_version = "14.0.6"
+      } else {
+        clang_version = "17.0.2"
+      }
+    }
   }
   use_custom_clang = true
 }
+print("using clang version: ${clang_version}")
 
 # Check target_os here instead of is_ios as this file is loaded for secondary
 # toolchain (host toolchain in particular) but the argument is the same for

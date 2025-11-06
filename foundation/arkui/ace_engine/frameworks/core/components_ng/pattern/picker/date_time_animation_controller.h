@@ -17,14 +17,9 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATE_PICKER_DATE_TIME_ANIMATION_CONTROLLER_H
 
 #include "core/animation/animator.h"
-#include "core/components/display/render_display.h"
-#include "core/components/picker/picker_animation.h"
-#include "core/components/picker/render_picker_column.h"
-#include "core/components/triangle/render_triangle.h"
 #include "core/components_ng/pattern/picker/datepicker_pattern.h"
-#include "core/pipeline/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class DateTimeAnimationController : public virtual AceType {
     DECLARE_ACE_TYPE(DateTimeAnimationController, AceType);
 
@@ -108,6 +103,6 @@ private:
     bool isOutAnimationPlaying_ = false;
     bool isDatePickerButtonHade_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATE_PICKER_DATE_TIME_ANIMATION_CONTROLLER_H

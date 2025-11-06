@@ -18,8 +18,8 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 const ArkUIImageSpanModifier* GetImageSpanModifier();
 const CJUIImageSpanModifier* GetCJUIImageSpanModifier();
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 #endif

@@ -35,7 +35,7 @@
 #include "surface_utils.h"
 #include "v1_1/buffer_handle_meta_key_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace {
 constexpr uint32_t UNIQUE_ID_OFFSET = 32;
 constexpr uint32_t BUFFER_MEMSIZE_RATE = 1024;
@@ -1812,4 +1812,4 @@ void BufferQueue::SetStatus(bool status)
     isValidStatus_ = status;
     waitReqCon_.notify_all();
 }
-}; // namespace OHOS
+}; // namespace Keels

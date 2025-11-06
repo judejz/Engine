@@ -24,7 +24,7 @@
 extern "C" {
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class PixelMap;
 }
@@ -66,7 +66,7 @@ private:
     uint32_t HSVtoRGB(HSV hsv) const;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #ifdef __cplusplus
 }

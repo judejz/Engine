@@ -25,7 +25,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SwiperArrowPattern::OnModifyDone()
 {
     Pattern::OnModifyDone();
@@ -466,4 +466,4 @@ void SwiperArrowPattern::DumpAdvanceInfo()
     hoverOnClickFlag_ ? DumpLog::GetInstance().AddDesc("hoverOnClickFlag:true")
                       : DumpLog::GetInstance().AddDesc("hoverOnClickFlag:false");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

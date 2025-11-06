@@ -23,7 +23,7 @@
 #include "message_parcel.h"
 #include "message_option.h"
 
-namespace OHOS {
+namespace Keels {
 class IRemoteBroker;
 inline std::u16string to_utf16(const std::string& str)
 {
@@ -83,5 +83,5 @@ protected:
     explicit IRemoteObject(const std::u16string& descriptor = nullptr);
     virtual ~IRemoteObject() = default;
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_IPC_IREMOTE_OBJECT_H

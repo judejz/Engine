@@ -20,9 +20,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::MockSys;
+using namespace Keels::Rosen::MockSys;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HdiOutputSysTest : public testing::Test {
 public:
@@ -304,4 +304,4 @@ HWTEST_F(HdiOutputSysTest, UpdateInfosAfterCommit002, Function | MediumTest | Le
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

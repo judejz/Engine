@@ -35,7 +35,7 @@
 
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 namespace HiLogTest {
 const HiLogLabel APP_LABEL = { LOG_APP, 0x002a, "HILOGTEST_CPP" };
@@ -357,7 +357,7 @@ HWTEST_F(HiLogNDKTest, IsLoggable_001, TestSize.Level1)
      * @tc.steps: step1. Call HiLogIsLoggable to check whether is loggable for each log level.
      * @tc.expected: step1. LOG_DEBUG and lower level should return false in release version, and others return true.
      */
-    if (OHOS::system::GetParameter("hilog.loggable.global", "D") == "D") {
+    if (Keels::system::GetParameter("hilog.loggable.global", "D") == "D") {
         EXPECT_TRUE(HiLogIsLoggable(0xD002D00, LOG_TAG, LOG_DEBUG));
     } else {
         EXPECT_FALSE(HiLogIsLoggable(0xD002D00, LOG_TAG, LOG_DEBUG));
@@ -440,4 +440,4 @@ HWTEST_F(HiLogNDKTest, domainFlowCtrlTest, TestSize.Level1)
 }
 } // namespace HiLogTest
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

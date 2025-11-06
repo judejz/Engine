@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/custom/custom_node_base.h"
 #include "core/components_ng/pattern/custom/custom_node_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // CustomMeasureLayoutNode is the frame node of @Component struct.
 class ACE_EXPORT CustomMeasureLayoutNode : public FrameNode, public CustomNodeBase {
@@ -91,6 +91,6 @@ private:
     std::string viewKey_;
     RefPtr<MeasureLayoutParam> measureLayoutParam_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_CUSTOM_NODE_H

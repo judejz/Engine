@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void CloseIconPattern::OnModifyDone()
 {
     Pattern::OnModifyDone();
@@ -98,4 +98,4 @@ void CloseIconPattern::ButtonClickEvent()
     }
     clickButtonCallback_();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -33,16 +33,15 @@
 #include "core/common/js_message_dispatcher.h"
 #include "core/common/platform_bridge.h"
 
-namespace OHOS::Ace::Platform {
-using UIEnvCallback = std::function<void(const OHOS::Ace::RefPtr<OHOS::Ace::PipelineContext>& context)>;
+namespace Keels::Ace::Platform {
 // AceContainerSG is the instance which has its own pipeline and thread models, it can contain multiple pages.
 class AceContainerSG : public Container, public JsMessageDispatcher {
     DECLARE_ACE_TYPE(AceContainerSG, Container, JsMessageDispatcher);
 
 public:
     AceContainerSG(int32_t instanceId, FrontendType type,
-        std::weak_ptr<OHOS::AbilityRuntime::Platform::Context> runtimeContext,
-        std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
+        std::weak_ptr<Keels::AbilityRuntime::Platform::Context> runtimeContext,
+        std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
         bool useCurrentEventRunner = false, bool isSubContainer = false);
 
     ~AceContainerSG() override = default;
@@ -282,10 +281,10 @@ public:
     static bool OnBackPressed(int32_t instanceId);
     static bool RunPage(int32_t instanceId, int32_t pageId, const std::string& content, const std::string& params,
         bool isNamedRouter = false);
-    static void SetView(AceView* view, double density, int32_t width, int32_t height, OHOS::Rosen::Window* rsWindow);
+    static void SetView(AceView* view, double density, int32_t width, int32_t height, Keels::Rosen::Window* rsWindow);
 
-    static void SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window> uiWindow);
-    static sptr<OHOS::Rosen::Window> GetUIWindow(int32_t instanceId);
+    static void SetUIWindow(int32_t instanceId, sptr<Keels::Rosen::Window> uiWindow);
+    static sptr<Keels::Rosen::Window> GetUIWindow(int32_t instanceId);
     void InitializeSubContainer(int32_t parentContainerId);
 
     int32_t GeneratePageId()
@@ -332,8 +331,8 @@ private:
     void InitThemeManager();
     void SetupRootElement();
 
-    void SetUIWindowInner(sptr<OHOS::Rosen::Window> uiWindow);
-    sptr<OHOS::Rosen::Window> GetUIWindowInner() const;
+    void SetUIWindowInner(sptr<Keels::Rosen::Window> uiWindow);
+    sptr<Keels::Rosen::Window> GetUIWindowInner() const;
 
     AceView* aceView_ { nullptr };
     RefPtr<TaskExecutor> taskExecutor_;
@@ -358,9 +357,9 @@ private:
     RefPtr<ThemeManager> themeManager_;
 
     // for stage mode
-    uint32_t windowId_ { OHOS::Rosen::INVALID_WINDOW_ID };
-    std::weak_ptr<OHOS::AbilityRuntime::Platform::Context> runtimeContext_;
-    std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo_;
+    uint32_t windowId_ { Keels::Rosen::INVALID_WINDOW_ID };
+    std::weak_ptr<Keels::AbilityRuntime::Platform::Context> runtimeContext_;
+    std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo_;
     void* sharedRuntime_ { nullptr };
     std::string pageProfile_;
     bool useCurrentEventRunner_ { false };
@@ -371,11 +370,11 @@ private:
     mutable std::mutex pipelineMutex_;
 
     int32_t parentId_ = 0;
-    sptr<OHOS::Rosen::Window> uiWindow_ = nullptr;
+    sptr<Keels::Rosen::Window> uiWindow_ = nullptr;
     std::string windowName_;
     bool isSubContainer_ = false;
 
     ACE_DISALLOW_COPY_AND_MOVE(AceContainerSG);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ACE_CONTAINER_SG_H

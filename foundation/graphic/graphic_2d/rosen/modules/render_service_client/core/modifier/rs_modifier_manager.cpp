@@ -24,7 +24,7 @@
 #include "platform/common/rs_log.h"
 #include "rs_trace.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void RSModifierManager::AddModifier(const std::shared_ptr<RSModifier>& modifier)
 {
@@ -211,4 +211,4 @@ bool RSModifierManager::IsDisplaySyncEnabled() const
     return isDisplaySyncEnabled_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

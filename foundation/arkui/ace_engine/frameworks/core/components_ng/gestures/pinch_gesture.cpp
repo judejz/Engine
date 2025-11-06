@@ -21,7 +21,7 @@
 #include "core/components_ng/gestures/recognizers/pinch_recognizer.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<NGGestureRecognizer> PinchGesture::CreateRecognizer()
 {
@@ -54,4 +54,4 @@ RefPtr<NGGestureRecognizer> PinchGesture::CreateRecognizer()
     return pinchRecognizer;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

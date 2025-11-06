@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/hyperlink/hyperlink_model.h"
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 extern "C" {
 void FfiOHOSAceFrameworkHyperlinkCreate(const char* address, const char* content)

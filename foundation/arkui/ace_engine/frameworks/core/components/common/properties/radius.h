@@ -19,7 +19,7 @@
 #include "base/geometry/animatable_dimension.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // A radius for shapes like rect and etc.
 class Radius final {
@@ -32,12 +32,6 @@ public:
     Radius(const Dimension& x, const Dimension& y) : x_(x), y_(y) {}
     Radius(const AnimatableDimension& x, const AnimatableDimension& y) : x_(x), y_(y) {}
     ~Radius() = default;
-
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, const RenderNodeAnimationCallback& callback)
-    {
-        x_.SetContextAndCallback(context, callback);
-        y_.SetContextAndCallback(context, callback);
-    }
 
     void ApplyScaleAndRound(double scale)
     {
@@ -115,6 +109,6 @@ private:
     AnimatableDimension y_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_COMMON_PROPERTIES_RADIUS_H

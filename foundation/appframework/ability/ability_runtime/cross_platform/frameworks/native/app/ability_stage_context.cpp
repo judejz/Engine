@@ -18,7 +18,7 @@
 #include "hilog.h"
 #include "stage_application_info_adapter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::string AbilityStageContext::GetBundleName() const
@@ -127,11 +127,7 @@ void AbilityStageContext::InitResourceManeger()
         HILOG_ERROR("resourceManager_ is nullptr");
         return;
     }
-    if (hapModuleInfo_ == nullptr) {
-        HILOG_ERROR("hapModuleInfo_ is nullptr");
-        return;
-    }
-    std::string moduleName = hapModuleInfo_->moduleName;
+    std::string moduleName = hapModuleInfo_ ? hapModuleInfo_->moduleName : "";
     StageAssetManager::GetInstance()->GetResIndexPath(moduleName, appResourcePath_, sysResourcePath_);
     auto appResRet = resourceManager_->AddResource(appResourcePath_.c_str());
     if (!appResRet) {
@@ -169,7 +165,7 @@ void AbilityStageContext::InitResourceManeger()
             resConfig->SetDirection(Global::Resource::Direction::DIRECTION_HORIZONTAL);
         }
         auto densityDpi =
-            configuration_->GetItem(OHOS::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DENSITYDPI);
+            configuration_->GetItem(Keels::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DENSITYDPI);
         if (!densityDpi.empty()) {
             double density = std::stoi(densityDpi) / 160.0f;
             resConfig->SetScreenDensity(density);
@@ -204,6 +200,9 @@ void AbilityStageContext::GetResourcePaths(std::vector<std::string>& appResource
         appResourcePaths.emplace_back(appResourcePath);
     }
 
+    if (!hapModuleInfo_) {
+        return;
+    }
     auto dependencies = hapModuleInfo_->dependencies;
     if (dependencies.empty()) {
         return;
@@ -221,4 +220,4 @@ void AbilityStageContext::GetResourcePaths(std::vector<std::string>& appResource
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

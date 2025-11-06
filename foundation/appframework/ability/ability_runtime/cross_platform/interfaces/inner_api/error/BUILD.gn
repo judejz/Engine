@@ -45,6 +45,8 @@ ohos_source_set("ability_runtime_error_util") {
     defines += [ "ANDROID_PLATFORM" ]
   } else if (target_os == "ios") {
     defines += [ "IOS_PLATFORM" ]
+  } else if (target_os == "ohos_keels") {
+    defines += [ "OHOS_KEELS_PLATFORM" ]
   }
 
   subsystem_name = "ability"

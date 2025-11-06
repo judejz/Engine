@@ -25,7 +25,7 @@
 #include "base/utils/time_util.h"
 #include "core/common/ace_application_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::string AceScoringLog::procName_;
 bool AceScoringLog::isDebuggingEnabled_ = false;
@@ -72,4 +72,4 @@ AceScoringLog::~AceScoringLog()
     endTime_ = static_cast<uint64_t>(GetSysTimestamp());
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

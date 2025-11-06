@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PAGE_PAGE_TARGET_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PAGE_PAGE_TARGET_H
 
-#include "core/components/stage/stage_element.h"
+// #include "core/components/stage/stage_element.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class RouterMode {
     STANDARD = 0,
@@ -27,23 +27,23 @@ enum class RouterMode {
 
 struct PageTarget {
     PageTarget() = delete;
-    PageTarget(const std::string& url, const WeakPtr<StageElement>& container) : url(url), container(container) {}
-    PageTarget(const std::string& url, const WeakPtr<StageElement>& container, bool useSubStage)
-        : url(url), container(container), useSubStage(useSubStage)
-    {}
+    // PageTarget(const std::string& url, const WeakPtr<StageElement>& container) : url(url), container(container) {}
+    // PageTarget(const std::string& url, const WeakPtr<StageElement>& container, bool useSubStage)
+    //     : url(url), container(container), useSubStage(useSubStage)
+    // {}
     PageTarget(const std::string& url, RouterMode routerMode) : url(url), routerMode(routerMode) {}
-    PageTarget(const PageTarget& pageTarget, const std::string& url)
-        : url(url), routerMode(pageTarget.routerMode), container(pageTarget.container)
+    PageTarget(const PageTarget& pageTarget, const std::string& url) : url(url), routerMode(pageTarget.routerMode)
+    // : url(url), routerMode(pageTarget.routerMode), container(pageTarget.container)
     {}
     explicit PageTarget(const std::string& url) : url(url) {}
     ~PageTarget() = default;
 
     std::string url;
     RouterMode routerMode = RouterMode::STANDARD;
-    WeakPtr<StageElement> container;
+    // WeakPtr<StageElement> container;
     bool useSubStage = false;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_PAGE_PAGE_TARGET_H

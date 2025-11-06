@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/rating/rating_property_group.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT RatingLayoutProperty : public LayoutProperty {
@@ -69,6 +69,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(RatingLayoutProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RATING_RATING_LAYOUT_PROPERTY_H

@@ -19,7 +19,7 @@
 #include "effect/runtime_shader_builder.h"
 #include "ge_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 GEGreyShaderFilter::GEGreyShaderFilter(const Drawing::GEGreyShaderFilterParams& params)
@@ -120,4 +120,4 @@ bool GEGreyShaderFilter::InitGreyAdjustmentEffect()
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -26,7 +26,7 @@
 
 struct BufferWrapper {};
 
-namespace OHOS {
+namespace Keels {
 class SurfaceBufferImpl : public SurfaceBuffer {
 public:
     SurfaceBufferImpl();
@@ -112,6 +112,6 @@ private:
     bool isConsumerAttachBufferFlag_ = false;
     std::map<uint32_t, std::vector<uint8_t>> metaDataCache_;
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_SURFACE_INCLUDE_SURFACE_BUFFER_IMPL_H

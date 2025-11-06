@@ -19,7 +19,7 @@
 #include "base/thread/task_executor.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void Scheduler::Start()
 {
@@ -175,4 +175,4 @@ bool Scheduler::PrintVsyncInfoIfNeed() const
     return false;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

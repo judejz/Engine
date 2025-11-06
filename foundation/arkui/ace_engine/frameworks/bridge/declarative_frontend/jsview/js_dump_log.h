@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "frameworks/bridge/declarative_frontend/engine/bindings.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSDumpLog {
 public:
     JSDumpLog() = default;
@@ -37,5 +37,5 @@ public:
     static void JSBind(BindingTarget globalObj);
     static void AddListener(const JSCallbackInfo& info);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_DUMP_LOG_H

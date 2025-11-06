@@ -18,10 +18,9 @@
 
 #include <mutex>
 
-#include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/web/web_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using ScriptItems = std::map<std::string, std::vector<std::string>>;
 class ACE_FORCE_EXPORT WebModel {
 public:
@@ -97,10 +96,10 @@ public:
     virtual void SetSearchResultReceiveEventId(std::function<void(const BaseEventInfo* info)>&& jsCallback) = 0;
 
     virtual void SetOnDragStart(
-        std::function<NG::DragDropBaseInfo(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)>&&
+        std::function<NG::DragDropBaseInfo(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams)>&&
             onDragStart) = 0;
     virtual void SetOnDragEnter(
-        std::function<void(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams)>&&
+        std::function<void(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams)>&&
             onDragEnter) = 0;
     virtual void SetOnDragMove(
         std::function<void(const RefPtr<DragEvent>& info, const std::string& extraParams)>&& onDragMoveId) = 0;
@@ -198,6 +197,6 @@ private:
     static std::unique_ptr<WebModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WEB_WEB_MODEL_H

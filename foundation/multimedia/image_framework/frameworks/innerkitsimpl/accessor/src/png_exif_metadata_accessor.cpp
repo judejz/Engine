@@ -30,7 +30,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PngExifMetadataAccessor"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 namespace {
 constexpr auto PNG_CHUNK_DATA_MAX = 0x7fffffff;
@@ -180,7 +180,7 @@ uint32_t PngExifMetadataAccessor::Read()
         return ERR_EXIF_DECODE_FAILED;
     }
 
-    exifMetadata_ = std::make_shared<OHOS::Media::ExifMetadata>(exifData);
+    exifMetadata_ = std::make_shared<Keels::Media::ExifMetadata>(exifData);
     return SUCCESS;
 }
 
@@ -402,4 +402,4 @@ uint32_t PngExifMetadataAccessor::GetFilterArea(
     return SUCCESS;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

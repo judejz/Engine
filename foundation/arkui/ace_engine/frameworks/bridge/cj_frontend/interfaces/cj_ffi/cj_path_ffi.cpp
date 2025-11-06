@@ -20,7 +20,7 @@
 #include "core/common/container.h"
 #include "core/components_ng/pattern/shape/path_model_ng.h"
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 extern "C" {
 void FfiOHOSAceFrameworkPathCreate(const char* commands)
@@ -44,16 +44,22 @@ void FfiOHOSAceFrameworkPathCreateWithSize(
 
 int64_t FfiOHOSAceFrameworkPathInsCreate(const char* commands)
 {
-    auto nativePath = OHOS::FFI::FFIData::Create<OHOS::Ace::Framework::NativePath>(commands);
+    auto nativePath = Keels::FFI::FFIData::Create<Keels::Ace::Framework::NativePath>(commands);
+    if (nativePath == nullptr) {
+        return FFI_ERROR_CODE;
+    }
     return nativePath->GetID();
 }
 
 int64_t FfiOHOSAceFrameworkPathInsCreateWithSize(
     double width, int32_t widthUnit, double height, int32_t heightUnit, const char* commands)
 {
-    OHOS::Ace::Dimension dWidth(width, static_cast<OHOS::Ace::DimensionUnit>(widthUnit));
-    OHOS::Ace::Dimension dHeight(height, static_cast<OHOS::Ace::DimensionUnit>(heightUnit));
-    auto nativePath = OHOS::FFI::FFIData::Create<OHOS::Ace::Framework::NativePath>(commands);
+    Keels::Ace::Dimension dWidth(width, static_cast<Keels::Ace::DimensionUnit>(widthUnit));
+    Keels::Ace::Dimension dHeight(height, static_cast<Keels::Ace::DimensionUnit>(heightUnit));
+    auto nativePath = Keels::FFI::FFIData::Create<Keels::Ace::Framework::NativePath>(commands);
+    if (nativePath == nullptr) {
+        return FFI_ERROR_CODE;
+    }
     nativePath->SetWidth(dWidth);
     nativePath->SetHeight(dHeight);
     return nativePath->GetID();

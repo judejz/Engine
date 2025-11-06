@@ -18,7 +18,7 @@
 
 #include "frameworks/core/components_ng/pattern/menu/menu_item/menu_item_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class MenuItemModelImpl : public MenuItemModel {
 public:
     void Create(const RefPtr<NG::UINode>& customNode) override;
@@ -40,5 +40,5 @@ public:
     void SetLabelFontFamily(const std::vector<std::string>& families) override;
     void SetSelectedChangeEvent(std::function<void(bool)>&& selectedChangeEvent) override;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_MENU_ITEM_MODEL_IMPL_H

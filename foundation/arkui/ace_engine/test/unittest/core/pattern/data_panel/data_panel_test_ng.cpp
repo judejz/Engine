@@ -34,7 +34,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::vector<double> VALUES = { 1.0, 2.0, 3.0, 4.0 };
 constexpr double MAX = 200.0;
@@ -1426,7 +1426,7 @@ HWTEST_F(DataPanelTestNg, DataPanelLineTypeBorderRadiusTest001, TestSize.Level1)
     Container::Current()->SetApiTargetVersion(settingApiVersion);
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto dataPanelTheme = AceType::MakeRefPtr<OHOS::Ace::DataPanelTheme>();
+    auto dataPanelTheme = AceType::MakeRefPtr<Keels::Ace::DataPanelTheme>();
     dataPanelTheme->defaultBorderRadius_ = Dimension(4.0, DimensionUnit::VP);
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(dataPanelTheme));
 
@@ -1477,7 +1477,7 @@ HWTEST_F(DataPanelTestNg, DataPanelLineTypeBorderRadiusTest002, TestSize.Level1)
     Container::Current()->SetApiTargetVersion(settingApiVersion);
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
-    auto dataPanelTheme = AceType::MakeRefPtr<OHOS::Ace::DataPanelTheme>();
+    auto dataPanelTheme = AceType::MakeRefPtr<Keels::Ace::DataPanelTheme>();
     dataPanelTheme->defaultBorderRadius_ = Dimension(4.0, DimensionUnit::VP);
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(dataPanelTheme));
 
@@ -2068,4 +2068,4 @@ HWTEST_F(DataPanelTestNg, DataPanelMeasureTest006, TestSize.Level1)
     dataPanelSize = dataPanelLayoutAlgorithm->MeasureContent(layoutConstraintWidthInfinite, &layoutWrapper).value();
     EXPECT_EQ(dataPanelSize, SizeF(MAX_HEIGHT, MAX_HEIGHT));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

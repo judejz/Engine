@@ -15,8 +15,8 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_image_ffi.h"
 
-using namespace OHOS::Ace::Framework;
-using namespace OHOS::Ace;
+using namespace Keels::Ace::Framework;
+using namespace Keels::Ace;
 
 extern "C" {
 void FfiOHOSAceFrameworkImageCreateWithUrl(const char* url) {}

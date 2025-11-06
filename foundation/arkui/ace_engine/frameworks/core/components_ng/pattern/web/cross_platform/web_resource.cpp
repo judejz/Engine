@@ -16,9 +16,9 @@
 #include "core/components_ng/pattern/web/cross_platform/web_resource.h"
 
 #include "base/log/log.h"
-#include "core/pipeline/pipeline_context.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const char WEB_PARAM_NONE[] = "";
 const char WEB_PARAM_AND[] = "#HWJS-&-#";
 const char WEB_PARAM_VALUE[] = "value";
@@ -171,4 +171,4 @@ std::string WebResource::GetStringParam(const std::string& param, const std::str
     }
     return result;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

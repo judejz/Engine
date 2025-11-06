@@ -20,7 +20,6 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
-#include "frameworks/core/components/grid_layout/grid_layout_component.h"
 #include "core/components_ng/pattern/grid/grid_model_ng.h"
 
 extern "C" {

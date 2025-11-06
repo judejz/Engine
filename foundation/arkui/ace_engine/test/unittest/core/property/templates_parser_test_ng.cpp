@@ -35,7 +35,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {}
 
 class TemplatesParserTestNg : public testing::Test {
@@ -398,4 +398,4 @@ HWTEST_F(TemplatesParserTestNg, TemplatesParserTestNg005, TestSize.Level1)
     retVal = ParseTemplateArgs(args, size, gap, childrenCount);
     EXPECT_EQ(gap, 100);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

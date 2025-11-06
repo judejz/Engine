@@ -28,7 +28,7 @@
 #include "refbase.h"
 #include "parcel.h"
 
-namespace OHOS {
+namespace Keels {
 /**
  * @brief Create ashmem in kernel with specified name and size.
  *
@@ -201,5 +201,5 @@ private:
     void* startAddr_;    // start address of ashmem region.
     bool CheckValid(int32_t size, int32_t offset, int cmd);
 };
-} // namespace OHOS
+} // namespace Keels
 #endif

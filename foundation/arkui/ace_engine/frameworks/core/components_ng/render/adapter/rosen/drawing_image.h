@@ -22,7 +22,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/drawing_forward.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class DrawingImage : public virtual CanvasImage {
     DECLARE_ACE_TYPE(DrawingImage, CanvasImage)
 public:
@@ -113,6 +113,6 @@ private:
     int32_t compressWidth_ = 0;
     int32_t compressHeight_ = 0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_ROSEN_DRAWING_IMAGE_H

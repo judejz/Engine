@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 static const char* g_fontFamily = "Roboto-Black";
 static const char* g_fontPath = "/data/Roboto-Black.ttf";
 
@@ -36,8 +36,8 @@ class NativeDrawingRegisterFontTest : public testing::Test {};
  */
 HWTEST_F(NativeDrawingRegisterFontTest, NativeDrawingRegisterFontTest001, TestSize.Level1)
 {
-    OH_Drawing_FontCollection* fontCollection = OH_Drawing_CreateFontCollection();
-    uint32_t errorCode = OH_Drawing_RegisterFont(fontCollection, g_fontFamily, g_fontPath);
+    Keels_Drawing_FontCollection* fontCollection = Keels_Drawing_CreateFontCollection();
+    uint32_t errorCode = Keels_Drawing_RegisterFont(fontCollection, g_fontFamily, g_fontPath);
     std::ifstream fileStream(g_fontPath);
     if (fileStream.is_open()) {
         EXPECT_EQ(errorCode, 0);
@@ -45,6 +45,6 @@ HWTEST_F(NativeDrawingRegisterFontTest, NativeDrawingRegisterFontTest001, TestSi
     } else {
         EXPECT_EQ(errorCode, 1);
     }
-    OH_Drawing_DestroyFontCollection(fontCollection);
+    Keels_Drawing_DestroyFontCollection(fontCollection);
 }
-} // namespace OHOS
+} // namespace Keels

@@ -37,7 +37,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr bool SLIDING_PANEL_SHOW = true;
 constexpr float ZERO = 0.0f;
@@ -287,4 +287,4 @@ HWTEST_F(CloseIconPatternTestNg, CloseIconPropertyTest001, TestSize.Level1)
     auto closeIconMarginRight = layoutproperty->GetCloseIconMarginRightValue();
     EXPECT_EQ(closeIconMarginRight, PANEL_CLOSE_ICON_MARGIN_RIGHT);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -24,7 +24,7 @@
 #define EXPORT_FUNC
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 // DIRECTION
@@ -164,5 +164,5 @@ enum Direction {
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_RES_COMMON_H

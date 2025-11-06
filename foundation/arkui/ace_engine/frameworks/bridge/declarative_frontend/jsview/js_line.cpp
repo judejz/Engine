@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/shape/line_model.h"
 #include "core/components_ng/pattern/shape/line_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<LineModel> LineModel::instance_ = nullptr;
 std::mutex LineModel::mutex_;
@@ -44,9 +44,9 @@ LineModel* LineModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSLine::JSBind(BindingTarget globalObj)
 {
@@ -125,4 +125,4 @@ void JSLine::SetPoint(const JSRef<JSArray>& array, ShapePoint& point)
     parseJsDimension(array->GetValueAt(1), point.second);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

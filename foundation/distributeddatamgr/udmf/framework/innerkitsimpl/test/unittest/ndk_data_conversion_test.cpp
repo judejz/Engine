@@ -28,11 +28,11 @@
 #include "uds.h"
 
 using namespace testing::ext;
-using namespace OHOS::Security::AccessToken;
-using namespace OHOS::UDMF;
-using namespace OHOS;
+using namespace Keels::Security::AccessToken;
+using namespace Keels::UDMF;
+using namespace Keels;
 
-namespace OHOS::Test {
+namespace Keels::Test {
 class NdkDataConversionTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
@@ -63,7 +63,7 @@ HWTEST_F(NdkDataConversionTest, GetNativeUnifiedData_001, TestSize.Level1)
     UnifiedRecord unifiedRecord;
     const std::string uid("typeId");
     unifiedRecord.SetUid(uid);
-    OH_UdmfData* ndkData = OH_UdmfData_Create();
+    KEELS_OH_UdmfData* ndkData = OH_UdmfData_Create();
     const std::shared_ptr<UnifiedRecord> recordPtr = std::make_shared<UnifiedRecord>(unifiedRecord);
     ndkData->unifiedData_->AddRecord(recordPtr);
     auto data = std::make_shared<UnifiedData>();
@@ -72,7 +72,7 @@ HWTEST_F(NdkDataConversionTest, GetNativeUnifiedData_001, TestSize.Level1)
     ASSERT_EQ(E_OK, status);
     EXPECT_EQ("typeId", data->GetRecordAt(0)->GetUid());
 
-    OH_UdmfData* ndkDataNull = nullptr;
+    KEELS_OH_UdmfData* ndkDataNull = nullptr;
     status = NdkDataConversion::GetNativeUnifiedData(ndkDataNull, data);
     ASSERT_EQ(E_INVALID_PARAMETERS, status);
 
@@ -92,7 +92,7 @@ HWTEST_F(NdkDataConversionTest, GetNativeUnifiedData_002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetNativeUnifiedData_002 begin.");
     auto plainText = OH_UdsPlainText_Create();
-    OH_UdmfData* fakeNdkData = reinterpret_cast<OH_UdmfData*>(plainText);
+    KEELS_OH_UdmfData* fakeNdkData = reinterpret_cast<KEELS_OH_UdmfData*>(plainText);
     auto data = std::make_shared<UnifiedData>();
     Status status = NdkDataConversion::GetNativeUnifiedData(fakeNdkData, data);
     OH_UdsPlainText_Destroy(plainText);
@@ -114,12 +114,12 @@ HWTEST_F(NdkDataConversionTest, GetNdkUnifiedData_001, TestSize.Level1)
     const std::shared_ptr<UnifiedRecord> recordPtr = std::make_shared<UnifiedRecord>(unifiedRecord);
     auto data = std::make_shared<UnifiedData>();
     data->AddRecord(recordPtr);
-    OH_UdmfData* ndkData = OH_UdmfData_Create();
+    KEELS_OH_UdmfData* ndkData = OH_UdmfData_Create();
     Status status = NdkDataConversion::GetNdkUnifiedData(data, ndkData);
     ASSERT_EQ(E_OK, status);
     EXPECT_EQ("typeId", ndkData->unifiedData_->GetRecordAt(0)->GetUid());
 
-    OH_UdmfData* ndkDataNull = nullptr;
+    KEELS_OH_UdmfData* ndkDataNull = nullptr;
     status = NdkDataConversion::GetNdkUnifiedData(data, ndkDataNull);
     ASSERT_EQ(E_INVALID_PARAMETERS, status);
 
@@ -139,11 +139,11 @@ HWTEST_F(NdkDataConversionTest, GetNdkUnifiedData_002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetNdkUnifiedData_002 begin.");
     auto plainText = OH_UdsPlainText_Create();
-    OH_UdmfData* fakeNdkData = reinterpret_cast<OH_UdmfData*>(plainText);
+    KEELS_OH_UdmfData* fakeNdkData = reinterpret_cast<KEELS_OH_UdmfData*>(plainText);
     auto data = std::make_shared<UnifiedData>();
     Status status = NdkDataConversion::GetNdkUnifiedData(data, fakeNdkData);
     OH_UdsPlainText_Destroy(plainText);
     ASSERT_EQ(E_INVALID_PARAMETERS, status);
     LOG_INFO(UDMF_TEST, "GetNdkUnifiedData_002 end.");
 }
-} // namespace OHOS::Test
+} // namespace Keels::Test

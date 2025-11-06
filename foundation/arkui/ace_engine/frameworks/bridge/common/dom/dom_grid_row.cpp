@@ -20,7 +20,7 @@
 #include "frameworks/bridge/common/dom/dom_reflect_map.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DomGridRow::DomGridRow(NodeId nodeId, const std::string& nodeName) : DOMDiv(nodeId, nodeName) {}
 
@@ -89,4 +89,4 @@ bool DomGridRow::SetSpecializedStyle(const std::pair<std::string, std::string>& 
     return DOMDiv::SetSpecializedStyle(style);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -28,7 +28,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string CHILD_NODE = "ChildNode";
 } // namespace
@@ -135,4 +135,4 @@ HWTEST_F(CustomFrameNodeTestNg, CustomFrameNodeRenderNodeInvalidate001, TestSize
     pattern->Invalidate();
     ASSERT_EQ(pattern->renderNodeModifier_->renderNodeFlag_->Get(), 1);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

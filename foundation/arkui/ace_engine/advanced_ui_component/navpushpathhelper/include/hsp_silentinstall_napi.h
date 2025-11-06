@@ -21,7 +21,7 @@
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 
-namespace OHOS::NavPushPathHelper {
+namespace Keels::NavPushPathHelper {
 class HspSilentInstallNapi {
 public:
     static napi_value SilentInstall(napi_env env, napi_callback_info info);
@@ -53,6 +53,6 @@ private:
     static napi_value CreateResultMessage(CallbackData* callbackData);
     static napi_value getModuleName(napi_env env, napi_value args, std::string& moduleName);
 };
-} // namespace OHOS::NavPushPathHelper
+} // namespace Keels::NavPushPathHelper
 
 #endif

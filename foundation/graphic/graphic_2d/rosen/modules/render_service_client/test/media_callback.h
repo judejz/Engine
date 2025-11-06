@@ -16,25 +16,25 @@
 #include "foundation/multimedia/player_framework/interfaces/inner_api/native/player.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 constexpr int32_t MILLISECONDS_TO_SECONDS = 1000;
 
 } // namespace
 
-const std::map<OHOS::Media::PlayerStates, std::string> STATE_MAP = {
-    { OHOS::Media::PlayerStates::PLAYER_STATE_ERROR, "Error" },
-    { OHOS::Media::PlayerStates::PLAYER_IDLE, "Idle" },
-    { OHOS::Media::PlayerStates::PLAYER_INITIALIZED, "Initialized" },
-    { OHOS::Media::PlayerStates::PLAYER_PREPARED, "Prepared" },
-    { OHOS::Media::PlayerStates::PLAYER_STARTED, "Started" },
-    { OHOS::Media::PlayerStates::PLAYER_PAUSED, "Paused" },
-    { OHOS::Media::PlayerStates::PLAYER_STOPPED, "Stopped" },
-    { OHOS::Media::PlayerStates::PLAYER_PLAYBACK_COMPLETE, "Complete" },
+const std::map<Keels::Media::PlayerStates, std::string> STATE_MAP = {
+    { Keels::Media::PlayerStates::PLAYER_STATE_ERROR, "Error" },
+    { Keels::Media::PlayerStates::PLAYER_IDLE, "Idle" },
+    { Keels::Media::PlayerStates::PLAYER_INITIALIZED, "Initialized" },
+    { Keels::Media::PlayerStates::PLAYER_PREPARED, "Prepared" },
+    { Keels::Media::PlayerStates::PLAYER_STARTED, "Started" },
+    { Keels::Media::PlayerStates::PLAYER_PAUSED, "Paused" },
+    { Keels::Media::PlayerStates::PLAYER_STOPPED, "Stopped" },
+    { Keels::Media::PlayerStates::PLAYER_PLAYBACK_COMPLETE, "Complete" },
 };
 
-struct MediaCallback : public OHOS::Media::PlayerCallback {
+struct MediaCallback : public Keels::Media::PlayerCallback {
 public:
     MediaCallback() = default;
     ~MediaCallback() = default;
@@ -44,23 +44,23 @@ public:
         std::cout << "OnError callback, errorCode: " << errorCode << "errorMsg: " << errorMsg.c_str() << std::endl;
     }
 
-    void OnInfo(OHOS::Media::PlayerOnInfoType type, int32_t extra, const OHOS::Media::Format& InfoBody = {}) override
+    void OnInfo(Keels::Media::PlayerOnInfoType type, int32_t extra, const Keels::Media::Format& InfoBody = {}) override
     {
         switch (type) {
-            case OHOS::Media::INFO_TYPE_SEEKDONE:
+            case Keels::Media::INFO_TYPE_SEEKDONE:
                 std::cout << "PlayerCallback: OnSeekDone currentPositon is " << extra << std::endl;
                 break;
-            case OHOS::Media::INFO_TYPE_EOS:
+            case Keels::Media::INFO_TYPE_EOS:
                 std::cout << "PlayerCallback: OnEndOfStream isLooping is " << extra << std::endl;
                 break;
-            case OHOS::Media::INFO_TYPE_STATE_CHANGE:
-                state_ = static_cast<OHOS::Media::PlayerStates>(extra);
+            case Keels::Media::INFO_TYPE_STATE_CHANGE:
+                state_ = static_cast<Keels::Media::PlayerStates>(extra);
                 PrintState(state_);
                 break;
-            case OHOS::Media::INFO_TYPE_POSITION_UPDATE:
+            case Keels::Media::INFO_TYPE_POSITION_UPDATE:
                 // std::cout << "OnPositionUpdated positon is " << extra << std::endl;
                 break;
-            case OHOS::Media::INFO_TYPE_MESSAGE:
+            case Keels::Media::INFO_TYPE_MESSAGE:
                 std::cout << "PlayerCallback: OnMessage is " << extra << std::endl;
                 break;
             default:
@@ -69,7 +69,7 @@ public:
     }
 
 private:
-    void PrintState(OHOS::Media::PlayerStates state) const
+    void PrintState(Keels::Media::PlayerStates state) const
     {
         if (STATE_MAP.count(state) != 0) {
             std::cout << "State:" << (STATE_MAP.at(state)).c_str() << std::endl;
@@ -80,4 +80,4 @@ private:
     Media::PlayerStates state_ = Media::PLAYER_STATE_ERROR;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

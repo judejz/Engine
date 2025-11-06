@@ -15,7 +15,7 @@
 
 #include "adapter/preview/osal/resource_convertor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 Global::Resource::DeviceType ConvertDeviceTypeToGlobal(DeviceType type)
 {
@@ -146,4 +146,4 @@ Global::Resource::ColorMode ConvertColorModeToGlobal(ColorMode colorMode)
             return Global::Resource::ColorMode::COLOR_MODE_NOT_SET;
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

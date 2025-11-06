@@ -19,8 +19,8 @@
 #include "common_utils.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Media {
 class PixelMapNdk2Test : public testing::Test {
 public:
@@ -233,7 +233,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_CreatePixelMap, TestSize.Level3)
     uint8_t* colors = nullptr;
     size_t colorLength = 0;
     OH_Pixelmap_InitializationOptions* opts = nullptr;
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     Image_ErrorCode ret = OH_PixelmapNative_CreatePixelmap(colors, colorLength, opts, &pixelMap);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_CreatePixelMap end";
@@ -248,7 +248,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_ConvertPixelmapNativeToNapi, TestSi
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_ConvertPixelmapNativeToNapi start";
     napi_env env = nullptr;
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     napi_value res = nullptr;
     Image_ErrorCode ret = OH_PixelmapNative_ConvertPixelmapNativeToNapi(env, pixelMap, &res);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
@@ -265,7 +265,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_ConvertPixelmapNativeFromNapi, Test
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_ConvertPixelmapNativeFromNapi start";
     napi_env env = nullptr;
     napi_value source = nullptr;
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     Image_ErrorCode ret = OH_PixelmapNative_ConvertPixelmapNativeFromNapi(env, source, &pixelMap);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_ConvertPixelmapNativeFromNapi end";
@@ -279,7 +279,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_ConvertPixelmapNativeFromNapi, Test
 HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_ReadPixels, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_ReadPixels start";
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     uint8_t* buffer = nullptr;
     size_t* bufferSize = nullptr;
     Image_ErrorCode ret = OH_PixelmapNative_ReadPixels(pixelMap, buffer, bufferSize);
@@ -295,7 +295,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_ReadPixels, TestSize.Level3)
 HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_WritePixels, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_WritePixels start";
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     uint8_t* source = nullptr;
     size_t bufferSize = 0;
     Image_ErrorCode ret = OH_PixelmapNative_WritePixels(pixelMap, source, bufferSize);
@@ -311,7 +311,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_WritePixels, TestSize.Level3)
 HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_GetImageInfo, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_GetImageInfo start";
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     OH_Pixelmap_ImageInfo* imageInfo = nullptr;
     Image_ErrorCode ret = OH_PixelmapNative_GetImageInfo(pixelMap, imageInfo);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
@@ -326,7 +326,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_GetImageInfo, TestSize.Level3)
 HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_Opacity, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_Opacity start";
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     float rate = 0;
     Image_ErrorCode ret = OH_PixelmapNative_Opacity(pixelMap, rate);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
@@ -341,7 +341,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_Opacity, TestSize.Level3)
 HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_Scale, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_Scale start";
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     float x = 0;
     float y = 0;
     Image_ErrorCode ret = OH_PixelmapNative_Scale(pixelMap, x, y);
@@ -357,7 +357,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_Scale, TestSize.Level3)
 HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_ScaleWithAntiAliasing, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_ScaleWithAntiAliasing start";
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     float x = 0;
     float y = 0;
     Image_ErrorCode ret = OH_PixelmapNative_ScaleWithAntiAliasing(
@@ -374,7 +374,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_ScaleWithAntiAliasing, TestSize.Lev
 HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_Translate, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_Translate start";
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     float x = 0;
     float y = 0;
     Image_ErrorCode ret = OH_PixelmapNative_Translate(pixelMap, x, y);
@@ -390,7 +390,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_Translate, TestSize.Level3)
 HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_Rotate, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_Rotate start";
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     float angle = 0;
     Image_ErrorCode ret = OH_PixelmapNative_Rotate(pixelMap, angle);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
@@ -405,7 +405,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_Rotate, TestSize.Level3)
 HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_Flip, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_Flip start";
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     bool horizontal = 0;
     bool vertical = 0;
     Image_ErrorCode ret = OH_PixelmapNative_Flip(pixelMap, horizontal, vertical);
@@ -421,7 +421,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_Flip, TestSize.Level3)
 HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_Crop, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_Crop start";
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     Image_Region* region = nullptr;
     Image_ErrorCode ret = OH_PixelmapNative_Crop(pixelMap, region);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
@@ -436,7 +436,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_Crop, TestSize.Level3)
 HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_Release, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_Release start";
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     Image_ErrorCode ret = OH_PixelmapNative_Release(pixelMap);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_Release end";
@@ -470,7 +470,7 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_CreateEmptyPixelmap, TestSize.Level
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_CreateEmptyPixelmap start";
     OH_Pixelmap_InitializationOptions* options = nullptr;
-    OH_PixelmapNative** pixelmap = nullptr;
+    Keels_PixelmapNative** pixelmap = nullptr;
     Image_ErrorCode ret = OH_PixelmapNative_CreateEmptyPixelmap(options, pixelmap);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_CreateEmptyPixelmap end";
@@ -484,12 +484,12 @@ HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_CreateEmptyPixelmap, TestSize.Level
 HWTEST_F(PixelMapNdk2Test, OH_PixelmapNative_ConvertAlphaFormat, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_ConvertAlphaFormat start";
-    OH_PixelmapNative* srcpixelmap = nullptr;
-    OH_PixelmapNative* dstpixelmap = nullptr;
+    Keels_PixelmapNative* srcpixelmap = nullptr;
+    Keels_PixelmapNative* dstpixelmap = nullptr;
     const bool isPremul = false;
     Image_ErrorCode ret = OH_PixelmapNative_ConvertAlphaFormat(srcpixelmap, dstpixelmap, isPremul);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "PixelMapNdk2Test: OH_PixelmapNative_ConvertAlphaFormat end";
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

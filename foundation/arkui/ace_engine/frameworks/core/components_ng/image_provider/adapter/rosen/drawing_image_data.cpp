@@ -23,11 +23,12 @@
 #include "base/image/image_source.h"
 #include "base/utils/system_properties.h"
 #include "core/components_ng/image_provider/adapter/skia_svg_dom.h"
+#include "core/pipeline_ng/pipeline_context.h"
 #ifdef SVG_DOM_SUPPORTED
 #include "core/components_ng/svg/svg_dom.h"
 #endif
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 struct RSDataWrapper {
     std::shared_ptr<RSData> data;
@@ -141,4 +142,4 @@ std::string DrawingImageData::ToString() const
 {
     return "DrawingImageData Size" + std::to_string(rsData_->GetSize()) + "(B)";
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

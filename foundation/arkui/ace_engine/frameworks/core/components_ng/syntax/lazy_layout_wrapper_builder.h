@@ -23,7 +23,7 @@
 #include "core/components_ng/layout/layout_wrapper_builder.h"
 #include "core/components_ng/syntax/lazy_for_each_builder.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class LazyForEachNode;
 
 class LazyLayoutWrapperBuilder : public LayoutWrapperBuilder {
@@ -92,6 +92,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(LazyLayoutWrapperBuilder);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_LAZY_LAYOUT_WRAPPER_BUILDER_H

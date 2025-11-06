@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSProfilerNetworkTest : public testing::Test {
 public:
     static void SetUpTestCase() {};
@@ -217,4 +217,4 @@ HWTEST_F(RSProfilerNetworkTest, RSProfilerNetworkSendSingleNodePerfTest, testing
     EXPECT_EQ(Network::outgoing_.back(), sendData);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -22,84 +22,84 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
-class OH_Drawing_TypographyTest : public testing::Test {};
+class Keels_Drawing_TypographyTest : public testing::Test {};
 
 /*
- * @tc.name: OH_Drawing_TypographyTest001
+ * @tc.name: Keels_Drawing_TypographyTest001
  * @tc.desc: test for get max width for Typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest001, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest001, TestSize.Level1)
 {
-    OHOS::Rosen::TypographyStyle typographyStyle;
-    std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
-        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
-    std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
+    Keels::Rosen::TypographyStyle typographyStyle;
+    std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
+    std::unique_ptr<Keels::Rosen::TypographyCreate> typographyCreate =
+        Keels::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
+    std::unique_ptr<Keels::Rosen::Typography> typography = typographyCreate->CreateTypography();
     EXPECT_EQ(typography->GetMaxWidth() == 0, true);
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyTest002
+ * @tc.name: Keels_Drawing_TypographyTest002
  * @tc.desc: test for get height for Typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest002, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest002, TestSize.Level1)
 {
-    OHOS::Rosen::TypographyStyle typographyStyle;
-    std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
-        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
-    std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
+    Keels::Rosen::TypographyStyle typographyStyle;
+    std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
+    std::unique_ptr<Keels::Rosen::TypographyCreate> typographyCreate =
+        Keels::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
+    std::unique_ptr<Keels::Rosen::Typography> typography = typographyCreate->CreateTypography();
     EXPECT_EQ(typography->GetHeight() == 0, true);
     EXPECT_EQ(typography->GetActualWidth() == 0, true);
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyTest003
+ * @tc.name: Keels_Drawing_TypographyTest003
  * @tc.desc: test for get actual width for Typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest003, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest003, TestSize.Level1)
 {
-    OHOS::Rosen::TypographyStyle typographyStyle;
-    std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
-        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
-    std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
+    Keels::Rosen::TypographyStyle typographyStyle;
+    std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
+    std::unique_ptr<Keels::Rosen::TypographyCreate> typographyCreate =
+        Keels::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
+    std::unique_ptr<Keels::Rosen::Typography> typography = typographyCreate->CreateTypography();
     EXPECT_EQ(typography->GetActualWidth() == 0, true);
     EXPECT_EQ(typography->GetMaxIntrinsicWidth() == 0, true);
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyTest004
+ * @tc.name: Keels_Drawing_TypographyTest004
  * @tc.desc: test for get min intrinsic width for typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest004, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest004, TestSize.Level1)
 {
-    OHOS::Rosen::TypographyStyle typographyStyle;
-    std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
-        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
-    std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
+    Keels::Rosen::TypographyStyle typographyStyle;
+    std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
+    std::unique_ptr<Keels::Rosen::TypographyCreate> typographyCreate =
+        Keels::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
+    std::unique_ptr<Keels::Rosen::Typography> typography = typographyCreate->CreateTypography();
     EXPECT_EQ(typography->GetMinIntrinsicWidth() == 0, true);
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyTest005
+ * @tc.name: Keels_Drawing_TypographyTest005
  * @tc.desc: test for get members for typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest005, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest005, TestSize.Level1)
 {
-    OHOS::Rosen::TypographyStyle typographyStyle;
-    std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
-        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
-    std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
+    Keels::Rosen::TypographyStyle typographyStyle;
+    std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
+    std::unique_ptr<Keels::Rosen::TypographyCreate> typographyCreate =
+        Keels::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
+    std::unique_ptr<Keels::Rosen::Typography> typography = typographyCreate->CreateTypography();
     EXPECT_EQ(typography->GetAlphabeticBaseline() == 0, true);
     EXPECT_EQ(typography->GetIdeographicBaseline() == 0, true);
     typography->GetGlyphsBoundsTop();
@@ -113,17 +113,17 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest005, TestSize.Level
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyTest006
+ * @tc.name: Keels_Drawing_TypographyTest006
  * @tc.desc: test for updatting font size for typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest006, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest006, TestSize.Level1)
 {
-    OHOS::Rosen::TypographyStyle typographyStyle;
-    std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
-        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
-    std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
+    Keels::Rosen::TypographyStyle typographyStyle;
+    std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
+    std::unique_ptr<Keels::Rosen::TypographyCreate> typographyCreate =
+        Keels::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
+    std::unique_ptr<Keels::Rosen::Typography> typography = typographyCreate->CreateTypography();
     // 1, 10, 20.0 for unit test
     typography->UpdateFontSize(1, 10, 20.0);
     // {1.2, 3.4} for unit test
@@ -136,7 +136,7 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest006, TestSize.Level
     SkCanvas* canvas = nullptr;
     // 10.0, 10.0 for unit test
     typography->Paint(canvas, 10.0, 10.0);
-    OHOS::Rosen::Drawing::Canvas* drawingCanvas = nullptr;
+    Keels::Rosen::Drawing::Canvas* drawingCanvas = nullptr;
     // 20.0, 20.0 for unit test
     typography->Paint(drawingCanvas, 20.0, 20.0);
     TextRectHeightStyle textRectHeightStyle = TextRectHeightStyle::TIGHT;
@@ -149,23 +149,23 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest006, TestSize.Level
 }
 
 /*
- * @tc.name: OH_Drawing_TypographyTest007
+ * @tc.name: Keels_Drawing_TypographyTest007
  * @tc.desc: test for getting word boundary by index for typography
  * @tc.type: FUNC
  */
-HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest007, TestSize.Level1)
+HWTEST_F(Keels_Drawing_TypographyTest, Keels_Drawing_TypographyTest007, TestSize.Level1)
 {
-    OHOS::Rosen::TypographyStyle typographyStyle;
-    std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
-        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
-    std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
+    Keels::Rosen::TypographyStyle typographyStyle;
+    std::shared_ptr<Keels::Rosen::FontCollection> fontCollection = Keels::Rosen::FontCollection::Create();
+    std::unique_ptr<Keels::Rosen::TypographyCreate> typographyCreate =
+        Keels::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
+    std::unique_ptr<Keels::Rosen::Typography> typography = typographyCreate->CreateTypography();
     // 0 for unit test
     typography->GetWordBoundaryByIndex(0);
     typography->GetActualTextRange(0, false);
     EXPECT_EQ(typography->GetLineHeight(0) == 0.0, true);
     EXPECT_EQ(typography->GetLineWidth(0) == 0.0, true);
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc;
+    std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc;
     typography->SetAnimation(animationFunc);
     typography->SetParagraghId(0);
     typography->MeasureText();
@@ -173,7 +173,7 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest007, TestSize.Level
     EXPECT_EQ(typography->GetLineInfo(0, true, true, lineMetrics) == false, true);
     typography->GetLineMetrics();
     EXPECT_EQ(typography->GetLineMetricsAt(0, lineMetrics) == false, true);
-    OHOS::Rosen::TextStyle txtStyle;
+    Keels::Rosen::TextStyle txtStyle;
     typography->GetFontMetrics(txtStyle);
     size_t charNum = 0;
     std::vector<Drawing::FontMetrics> vectorFontMetrics;
@@ -182,4 +182,4 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest007, TestSize.Level
     typography->CloneSelf();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

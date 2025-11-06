@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 class OHHmSymbolNodeBuildTest : public testing::Test {
@@ -264,7 +264,7 @@ HWTEST_F(OHHmSymbolNodeBuildTest, DecomposeSymbolAndDraw006, TestSize.Level1)
     EXPECT_EQ(result1, true);
 
     // test animationFunc is nullptr
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc = nullptr;
+    std::function<bool(const std::shared_ptr<Keels::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc = nullptr;
     symbolNode.SetAnimation(animationFunc);
     int result2 = symbolNode.DecomposeSymbolAndDraw();
     EXPECT_EQ(result2, false);
@@ -310,4 +310,4 @@ HWTEST_F(OHHmSymbolNodeBuildTest, ClearAnimation001, TestSize.Level1)
 }
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

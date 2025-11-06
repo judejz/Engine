@@ -21,7 +21,7 @@
 #include "include/core/SkTraceMemoryDump.h"
 #include "memory/rs_dfx_string.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 typedef std::pair<const char*, const char*> ResourcePair;
 
 class SkiaMemoryTracer : public SkTraceMemoryDump {
@@ -88,5 +88,5 @@ private:
     std::unordered_map<std::string, std::unordered_map<std::string, TraceValue>> results_;
 };
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif

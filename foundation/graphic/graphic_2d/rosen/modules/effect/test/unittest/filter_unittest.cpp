@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /**
  * @tc.name: SetValue001
@@ -518,4 +518,4 @@ HWTEST_F(FilterUnittest, GetMaxOutputNumber001, TestSize.Level1)
     EXPECT_EQ(testResult2, 1);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

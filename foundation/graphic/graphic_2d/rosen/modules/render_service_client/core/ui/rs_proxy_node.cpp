@@ -21,7 +21,7 @@
 #include "platform/common/rs_log.h"
 #include "transaction/rs_transaction_proxy.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSProxyNode::SharedPtr RSProxyNode::Create(NodeId targetNodeId, std::string name)
 {
@@ -99,4 +99,4 @@ void RSProxyNode::ClearChildren()
     // RSProxyNode::ClearChildren for proxyNode is not allowed
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

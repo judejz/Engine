@@ -23,7 +23,7 @@
 #include "core/components/common/properties/animation_option.h"
 #include "core/components_ng/property/transition_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RosenRenderContext;
 
 // Base class for transition effect, providing basic functions for transition effect.
@@ -76,5 +76,5 @@ private:
     DECLARE_ACE_TYPE(RosenTransitionEffect, AceType);
     ACE_DISALLOW_COPY_AND_MOVE(RosenTransitionEffect);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_ADAPTER_ROSEN_TRANSITION_EFFECT_H

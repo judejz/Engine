@@ -45,17 +45,17 @@
 
 #include "utils/log.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Media;
 using namespace Rosen;
 using namespace std;
 
-using TestFunc = std::function<void(OH_Drawing_Canvas*, uint32_t, uint32_t)>;
+using TestFunc = std::function<void(Keels_Drawing_Canvas*, uint32_t, uint32_t)>;
 static std::vector<TestFunc> testFuncVec;
 constexpr static int32_t WIDTH = 720;
 constexpr static int32_t HEIGHT = 1280;
 
-static void TestDrawPathPro(OH_Drawing_Canvas* cCanvas, uint32_t width, uint32_t height)
+static void TestDrawPathPro(Keels_Drawing_Canvas* cCanvas, uint32_t width, uint32_t height)
 {
     LOGI("+++++++ TestDrawPathPro");
     // 300 means length of pentagram border
@@ -81,27 +81,27 @@ static void TestDrawPathPro(OH_Drawing_Canvas* cCanvas, uint32_t width, uint32_t
     float eX = aX - (len / 2.0);
     float eY = bY;
 
-    OH_Drawing_Path* cPath = OH_Drawing_PathCreate();
-    OH_Drawing_PathMoveTo(cPath, aX, aY);
-    OH_Drawing_PathLineTo(cPath, bX, bY);
-    OH_Drawing_PathLineTo(cPath, cX, cY);
-    OH_Drawing_PathLineTo(cPath, dX, dY);
-    OH_Drawing_PathLineTo(cPath, eX, eY);
-    OH_Drawing_PathClose(cPath);
+    Keels_Drawing_Path* cPath = Keels_Drawing_PathCreate();
+    Keels_Drawing_PathMoveTo(cPath, aX, aY);
+    Keels_Drawing_PathLineTo(cPath, bX, bY);
+    Keels_Drawing_PathLineTo(cPath, cX, cY);
+    Keels_Drawing_PathLineTo(cPath, dX, dY);
+    Keels_Drawing_PathLineTo(cPath, eX, eY);
+    Keels_Drawing_PathClose(cPath);
 
-    OH_Drawing_Pen* cPen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetAntiAlias(cPen, true);
-    OH_Drawing_PenSetColor(cPen, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
+    Keels_Drawing_Pen* cPen = Keels_Drawing_PenCreate();
+    Keels_Drawing_PenSetAntiAlias(cPen, true);
+    Keels_Drawing_PenSetColor(cPen, Keels_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
     // 10.0 means pentagram border line width
-    OH_Drawing_PenSetWidth(cPen, 10.0);
-    OH_Drawing_PenSetJoin(cPen, LINE_ROUND_JOIN);
-    OH_Drawing_CanvasAttachPen(cCanvas, cPen);
+    Keels_Drawing_PenSetWidth(cPen, 10.0);
+    Keels_Drawing_PenSetJoin(cPen, KEELS_LINE_ROUND_JOIN);
+    Keels_Drawing_CanvasAttachPen(cCanvas, cPen);
 
-    OH_Drawing_Brush* cBrush = OH_Drawing_BrushCreate();
-    OH_Drawing_BrushSetColor(cBrush, OH_Drawing_ColorSetArgb(0xFF, 0x00, 0xFF, 0x00));
-    OH_Drawing_CanvasAttachBrush(cCanvas, cBrush);
+    Keels_Drawing_Brush* cBrush = Keels_Drawing_BrushCreate();
+    Keels_Drawing_BrushSetColor(cBrush, Keels_Drawing_ColorSetArgb(0xFF, 0x00, 0xFF, 0x00));
+    Keels_Drawing_CanvasAttachBrush(cCanvas, cBrush);
 
-    OH_Drawing_CanvasDrawPath(cCanvas, cPath);
+    Keels_Drawing_CanvasDrawPath(cCanvas, cPath);
 
     // (500, 500) means start position of line
     float lineStartX = 500;
@@ -112,38 +112,38 @@ static void TestDrawPathPro(OH_Drawing_Canvas* cCanvas, uint32_t width, uint32_t
     float lineEndY = 1000;
 
     // 20.0 means line width
-    OH_Drawing_PenSetWidth(cPen, 20.0);
-    OH_Drawing_PenSetCap(cPen, LINE_ROUND_CAP);
-    OH_Drawing_CanvasAttachPen(cCanvas, cPen);
-    OH_Drawing_CanvasDetachBrush(cCanvas);
-    OH_Drawing_CanvasDrawLine(cCanvas, lineStartX, lineStartY, lineEndX, lineEndY);
+    Keels_Drawing_PenSetWidth(cPen, 20.0);
+    Keels_Drawing_PenSetCap(cPen, KEELS_LINE_ROUND_CAP);
+    Keels_Drawing_CanvasAttachPen(cCanvas, cPen);
+    Keels_Drawing_CanvasDetachBrush(cCanvas);
+    Keels_Drawing_CanvasDrawLine(cCanvas, lineStartX, lineStartY, lineEndX, lineEndY);
 
-    OH_Drawing_BrushDestroy(cBrush);
-    OH_Drawing_PenDestroy(cPen);
-    OH_Drawing_PathDestroy(cPath);
+    Keels_Drawing_BrushDestroy(cBrush);
+    Keels_Drawing_PenDestroy(cPen);
+    Keels_Drawing_PathDestroy(cPath);
     LOGI("+++++++ TestDrawPathPro");
 }
 
 static void DoDraw(uint8_t* addr, uint32_t width, uint32_t height, size_t index)
 {
-    OH_Drawing_Bitmap* cBitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
-    OH_Drawing_BitmapBuild(cBitmap, width, height, &cFormat);
+    Keels_Drawing_Bitmap* cBitmap = Keels_Drawing_BitmapCreate();
+    Keels_Drawing_BitmapFormat cFormat { KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_OPAQUE };
+    Keels_Drawing_BitmapBuild(cBitmap, width, height, &cFormat);
 
-    OH_Drawing_Canvas* cCanvas = OH_Drawing_CanvasCreate();
-    OH_Drawing_CanvasBind(cCanvas, cBitmap);
+    Keels_Drawing_Canvas* cCanvas = Keels_Drawing_CanvasCreate();
+    Keels_Drawing_CanvasBind(cCanvas, cBitmap);
 
-    OH_Drawing_CanvasClear(cCanvas, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0xFF, 0xFF));
+    Keels_Drawing_CanvasClear(cCanvas, Keels_Drawing_ColorSetArgb(0xFF, 0xFF, 0xFF, 0xFF));
 
     testFuncVec[index](cCanvas, width, height);
 
     // 4 means stride
     constexpr uint32_t stride = 4;
     uint32_t addrSize = width * height * stride;
-    void* bitmapAddr = OH_Drawing_BitmapGetPixels(cBitmap);
+    void* bitmapAddr = Keels_Drawing_BitmapGetPixels(cBitmap);
     std::copy(addr, addr + addrSize, static_cast<uint8_t*>(bitmapAddr));
-    OH_Drawing_CanvasDestroy(cCanvas);
-    OH_Drawing_BitmapDestroy(cBitmap);
+    Keels_Drawing_CanvasDestroy(cCanvas);
+    Keels_Drawing_BitmapDestroy(cBitmap);
 }
 
 static void DrawSurface(std::shared_ptr<RSSurfaceNode> surfaceNode, int32_t width, int32_t height, size_t index)

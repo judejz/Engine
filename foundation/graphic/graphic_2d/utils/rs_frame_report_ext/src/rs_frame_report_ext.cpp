@@ -19,7 +19,7 @@
 #include <unistd.h>
 #include <hilog/log.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 
@@ -153,4 +153,4 @@ void RsFrameReportExt::ReceiveVSync()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -20,7 +20,7 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT WindowNode : public FrameNode {
     DECLARE_ACE_TYPE(WindowNode, FrameNode);
 
@@ -42,6 +42,6 @@ private:
 
     int32_t sessionId_ = 0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WINDOW_NODE_H

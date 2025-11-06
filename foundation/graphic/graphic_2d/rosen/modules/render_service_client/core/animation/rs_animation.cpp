@@ -27,7 +27,7 @@
 #include "ui/rs_node.h"
 #include "sandbox_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 AnimationId RSAnimation::GenerateId()
@@ -537,4 +537,4 @@ void RSAnimation::StartCustomAnimation(const std::shared_ptr<RSRenderAnimation>&
     modifierManager->AddAnimation(animation);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

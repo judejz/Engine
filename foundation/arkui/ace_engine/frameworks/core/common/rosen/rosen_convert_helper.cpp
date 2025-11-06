@@ -17,7 +17,7 @@
 
 #include "base/utils/system_properties.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 MATERIAL_BLUR_STYLE GetRosenBlurStyleValue(const BlurStyleOption& option)
 {
     ThemeColorMode colorMode = option.colorMode;
@@ -46,4 +46,4 @@ MATERIAL_BLUR_STYLE GetRosenBlurStyleValue(const BlurStyleOption& option)
     auto iter = mp.find({ option.blurStyle, colorMode });
     return iter != mp.end() ? iter->second : MATERIAL_BLUR_STYLE::NO_MATERIAL;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -42,7 +42,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::string BAR_ITEM_ETS_TAG = "BarItem";
@@ -98,7 +98,7 @@ void NavBarTestNg::CreateNavBar()
     std::string barTag = BAR_ITEM_ETS_TAG;
     auto navBarNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     navBarNode_ = NavBarNode::GetOrCreateNavBarNode(
-        barTag, navBarNodeId, []() { return AceType::MakeRefPtr<OHOS::Ace::NG::NavBarPattern>(); });
+        barTag, navBarNodeId, []() { return AceType::MakeRefPtr<Keels::Ace::NG::NavBarPattern>(); });
     ASSERT_NE(navBarNode_, nullptr);
     navBarpattern_ = navBarNode_->GetPattern<NavBarPattern>();
     ASSERT_NE(navBarpattern_, nullptr);
@@ -1050,7 +1050,7 @@ HWTEST_F(NavBarTestNg, NavBarPattern018, TestSize.Level1)
     std::string barTag = BAR_ITEM_ETS_TAG;
     auto navBarNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto navBarNode = NavBarNode::GetOrCreateNavBarNode(
-        barTag, navBarNodeId, []() { return AceType::MakeRefPtr<OHOS::Ace::NG::NavBarPattern>(); });
+        barTag, navBarNodeId, []() { return AceType::MakeRefPtr<Keels::Ace::NG::NavBarPattern>(); });
     ASSERT_NE(navBarNode, nullptr);
     auto navBarpattern = navBarNode->GetPattern<NavBarPattern>();
     ASSERT_NE(navBarpattern, nullptr);
@@ -1076,7 +1076,7 @@ HWTEST_F(NavBarTestNg, NavBarPattern019, TestSize.Level1)
     std::string barTag = BAR_ITEM_ETS_TAG;
     auto navBarNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto navBarNode = NavBarNode::GetOrCreateNavBarNode(
-        barTag, navBarNodeId, []() { return AceType::MakeRefPtr<OHOS::Ace::NG::NavBarPattern>(); });
+        barTag, navBarNodeId, []() { return AceType::MakeRefPtr<Keels::Ace::NG::NavBarPattern>(); });
     ASSERT_NE(navBarNode, nullptr);
     auto navBarpattern = navBarNode->GetPattern<NavBarPattern>();
     ASSERT_NE(navBarpattern, nullptr);
@@ -1101,7 +1101,7 @@ HWTEST_F(NavBarTestNg, NavBarPattern020, TestSize.Level1)
     std::string barTag = BAR_ITEM_ETS_TAG;
     auto navBarNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto navBarNode = NavBarNode::GetOrCreateNavBarNode(
-        barTag, navBarNodeId, []() { return AceType::MakeRefPtr<OHOS::Ace::NG::NavBarPattern>(); });
+        barTag, navBarNodeId, []() { return AceType::MakeRefPtr<Keels::Ace::NG::NavBarPattern>(); });
     ASSERT_NE(navBarNode, nullptr);
     auto navBarpattern = navBarNode->GetPattern<NavBarPattern>();
     ASSERT_NE(navBarpattern, nullptr);
@@ -1150,7 +1150,7 @@ HWTEST_F(NavBarTestNg, NavBarPattern022, TestSize.Level1)
     std::string barTag = BAR_ITEM_ETS_TAG;
     auto navBarNodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto navBarNode = NavBarNode::GetOrCreateNavBarNode(
-        barTag, navBarNodeId, []() { return AceType::MakeRefPtr<OHOS::Ace::NG::NavBarPattern>(); });
+        barTag, navBarNodeId, []() { return AceType::MakeRefPtr<Keels::Ace::NG::NavBarPattern>(); });
     ASSERT_NE(navBarNode, nullptr);
     auto navBarpattern = navBarNode->GetPattern<NavBarPattern>();
     ASSERT_NE(navBarpattern, nullptr);
@@ -1964,4 +1964,4 @@ HWTEST_F(NavBarTestNg, NavigationStack024, TestSize.Level1)
     auto siz = navigationStack->GetAllPathIndex().size();
     EXPECT_EQ(siz, 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

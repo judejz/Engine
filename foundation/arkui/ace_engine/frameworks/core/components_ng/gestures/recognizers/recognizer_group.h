@@ -25,7 +25,7 @@
 #include "core/components_ng/gestures/gesture_info.h"
 #include "core/components_ng/gestures/recognizers/multi_fingers_recognizer.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT RecognizerGroup : public MultiFingersRecognizer {
     DECLARE_ACE_TYPE(RecognizerGroup, MultiFingersRecognizer);
@@ -211,6 +211,6 @@ protected:
     bool remainChildOnResetStatus_ = false;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_RECOGNIZERS_RECOGNIZER_GROUP_H

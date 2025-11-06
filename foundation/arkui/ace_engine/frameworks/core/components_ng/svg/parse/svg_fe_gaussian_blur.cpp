@@ -18,9 +18,9 @@
 #include "include/effects/SkImageFilters.h"
 
 #include "base/utils/utils.h"
-#include "frameworks/core/components/declaration/svg/svg_fe_gaussianblur_declaration.h"
+#include "bridge/common/dom/dom_type.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<SvgNode> SvgFeGaussianBlur::Create()
 {
     return AceType::MakeRefPtr<SvgFeGaussianBlur>();
@@ -80,4 +80,4 @@ bool SvgFeGaussianBlur::ParseAndSetSpecializedAttr(const std::string& name, cons
     return SvgFe::ParseAndSetSpecializedAttr(name, value);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -34,7 +34,7 @@
 #include "core/components_ng/image_provider/adapter/rosen/drawing_image_data.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 ImageFileCache::ImageFileCache() = default;
 ImageFileCache::~ImageFileCache() = default;
 
@@ -423,4 +423,4 @@ void ImageFileCache::DumpCacheInfo()
     }
     DumpLog::GetInstance().Print("FileCache total size: " + std::to_string(totalCount) + "(B)");
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

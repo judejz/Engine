@@ -29,7 +29,7 @@
 #include "hgm_touch_manager.h"
 #include "pipeline/rs_render_frame_rate_linker.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr int32_t DEFAULT_APP_TYPE = -1;
 
@@ -113,5 +113,5 @@ private:
     std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // HGM_MULTI_APP_STRATEGY_H

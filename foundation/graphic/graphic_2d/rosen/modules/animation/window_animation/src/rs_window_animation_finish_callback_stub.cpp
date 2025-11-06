@@ -17,7 +17,7 @@
 
 #include "rs_window_animation_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 int RSWindowAnimationFinishedCallbackStub::OnRemoteRequest(
     uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
@@ -44,4 +44,4 @@ int RSWindowAnimationFinishedCallbackStub::OnRemoteRequest(
     return ret;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

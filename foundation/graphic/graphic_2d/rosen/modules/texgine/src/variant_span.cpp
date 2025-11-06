@@ -19,7 +19,7 @@
 #include "texgine/utils/exlog.h"
 #include "text_converter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 VariantSpan::VariantSpan(const std::shared_ptr<TextSpan>& ts) noexcept(true) : ts_(ts) {}
@@ -420,4 +420,4 @@ double VariantSpan::GetBottom() const noexcept(true)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

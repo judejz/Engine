@@ -22,9 +22,8 @@
 #include "base/utils/utils.h"
 #include "core/accessibility/accessibility_utils.h"
 #include "core/common/container.h"
-#include "core/event/ace_event_helper.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 const char ACCESSIBILITY_VALUE[] = "value";
@@ -476,4 +475,4 @@ void AccessibilityNode::OnFocusChange(bool isFocus)
     focusChangeEventId_(json->ToString());
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

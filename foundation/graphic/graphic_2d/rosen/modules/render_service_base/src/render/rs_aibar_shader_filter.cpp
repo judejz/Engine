@@ -21,7 +21,7 @@
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "src/core/SkOpts.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSAIBarShaderFilter::RSAIBarShaderFilter()
 {
@@ -64,4 +64,4 @@ bool RSAIBarShaderFilter::IsAiInvertCoefValid(const std::vector<float>& aiInvert
            ROSEN_GNE(aiInvertCoef[5], 0.0);                                    // aiInvertCoef[5] is filter_radius
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

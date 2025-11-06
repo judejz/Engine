@@ -41,7 +41,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const uint32_t GESTURE_INDEX1 = 1;
 void ConstructGestureStyle(GestureStyle& gestureInfo)
@@ -116,10 +116,10 @@ public:
     ~TestNode() override = default;
 };
 std::string test_str[] = { "hello", "world", "this", "find", "gank", "pink", "that", "when", "how", "cpp" };
-Font testFont1 { OHOS::Ace::FontWeight::BOLD, Dimension(29.0, DimensionUnit::PX), OHOS::Ace::FontStyle::ITALIC,
-    std::vector<std::string>(test_str, test_str + 10), OHOS::Ace::Color::RED };
-Font testFont2 { OHOS::Ace::FontWeight::LIGHTER, Dimension(19.0, DimensionUnit::PX), OHOS::Ace::FontStyle::ITALIC,
-    std::vector<std::string>(test_str, test_str + 10), OHOS::Ace::Color::WHITE };
+Font testFont1 { Keels::Ace::FontWeight::BOLD, Dimension(29.0, DimensionUnit::PX), Keels::Ace::FontStyle::ITALIC,
+    std::vector<std::string>(test_str, test_str + 10), Keels::Ace::Color::RED };
+Font testFont2 { Keels::Ace::FontWeight::LIGHTER, Dimension(19.0, DimensionUnit::PX), Keels::Ace::FontStyle::ITALIC,
+    std::vector<std::string>(test_str, test_str + 10), Keels::Ace::Color::WHITE };
 Font testEmptyFont {};
 /**
  * @tc.name: SpanStringTest001
@@ -203,7 +203,7 @@ HWTEST_F(SpanStringTestNg, SpanString003, TestSize.Level1)
     EXPECT_NE(secondFontSpan, nullptr);
     EXPECT_EQ(secondFontSpan->GetStartIndex(), 0);
     EXPECT_EQ(secondFontSpan->GetEndIndex(), 3);
-    EXPECT_EQ(secondFontSpan->GetFont().GetFontColor(), OHOS::Ace::Color::RED.ColorToString());
+    EXPECT_EQ(secondFontSpan->GetFont().GetFontColor(), Keels::Ace::Color::RED.ColorToString());
 
     auto thirdString3 = spanString3->GetSpans(3, 1);
     EXPECT_EQ(thirdString3.size(), 1);
@@ -211,7 +211,7 @@ HWTEST_F(SpanStringTestNg, SpanString003, TestSize.Level1)
     EXPECT_NE(thirdFontSpan, nullptr);
     EXPECT_EQ(thirdFontSpan->GetStartIndex(), 3);
     EXPECT_EQ(thirdFontSpan->GetEndIndex(), 4);
-    EXPECT_EQ(thirdFontSpan->GetFont().GetFontColor(), OHOS::Ace::Color::WHITE.ColorToString());
+    EXPECT_EQ(thirdFontSpan->GetFont().GetFontColor(), Keels::Ace::Color::WHITE.ColorToString());
 }
 /**
  * @tc.name: SpanStringTest004
@@ -236,13 +236,13 @@ HWTEST_F(SpanStringTestNg, SpanString004, TestSize.Level1)
     EXPECT_NE(secondFontSpan, nullptr);
     EXPECT_EQ(secondFontSpan->GetStartIndex(), 3);
     EXPECT_EQ(secondFontSpan->GetEndIndex(), 5);
-    EXPECT_EQ(secondFontSpan->GetFont().GetFontColor(), OHOS::Ace::Color::RED.ColorToString());
+    EXPECT_EQ(secondFontSpan->GetFont().GetFontColor(), Keels::Ace::Color::RED.ColorToString());
 
     auto thirdFontSpan = AceType::DynamicCast<FontSpan>(spans[2]);
     EXPECT_NE(thirdFontSpan, nullptr);
     EXPECT_EQ(thirdFontSpan->GetStartIndex(), 5);
     EXPECT_EQ(thirdFontSpan->GetEndIndex(), 8);
-    EXPECT_EQ(thirdFontSpan->GetFont().GetFontColor(), OHOS::Ace::Color::WHITE.ColorToString());
+    EXPECT_EQ(thirdFontSpan->GetFont().GetFontColor(), Keels::Ace::Color::WHITE.ColorToString());
 }
 
 /**
@@ -488,9 +488,9 @@ HWTEST_F(SpanStringTestNg, MutableSpanString003, TestSize.Level1)
 {
     auto mutableSpan = AceType::MakeRefPtr<MutableSpanString>("0123456789");
 
-    Font fontOne { .fontColor = OHOS::Ace::Color::RED };
-    Font fontTwo { .fontColor = OHOS::Ace::Color::WHITE };
-    Font fontThree { .fontColor = OHOS::Ace::Color::BLACK };
+    Font fontOne { .fontColor = Keels::Ace::Color::RED };
+    Font fontTwo { .fontColor = Keels::Ace::Color::WHITE };
+    Font fontThree { .fontColor = Keels::Ace::Color::BLACK };
 
     mutableSpan->AddSpan(AceType::MakeRefPtr<FontSpan>(fontOne, 0, 10));
     auto spansMap = mutableSpan->GetSpansMap();
@@ -528,9 +528,9 @@ HWTEST_F(SpanStringTestNg, MutableSpanString004, TestSize.Level1)
 {
     auto mutableSpan = AceType::MakeRefPtr<MutableSpanString>("0123456789");
 
-    Font fontOne { .fontColor = OHOS::Ace::Color::RED };
-    Font fontTwo { .fontColor = OHOS::Ace::Color::WHITE };
-    Font fontThree { .fontColor = OHOS::Ace::Color::BLACK };
+    Font fontOne { .fontColor = Keels::Ace::Color::RED };
+    Font fontTwo { .fontColor = Keels::Ace::Color::WHITE };
+    Font fontThree { .fontColor = Keels::Ace::Color::BLACK };
 
     mutableSpan->AddSpan(AceType::MakeRefPtr<FontSpan>(fontOne, 0, 10));
     mutableSpan->AddSpan(AceType::MakeRefPtr<FontSpan>(fontTwo, 3, 7));
@@ -566,9 +566,9 @@ HWTEST_F(SpanStringTestNg, MutableSpanString005, TestSize.Level1)
 {
     auto mutableSpan = AceType::MakeRefPtr<MutableSpanString>("0123456789");
 
-    Font fontOne { .fontColor = OHOS::Ace::Color::RED };
-    Font fontTwo { .fontColor = OHOS::Ace::Color::WHITE };
-    Font fontThree { .fontColor = OHOS::Ace::Color::BLACK };
+    Font fontOne { .fontColor = Keels::Ace::Color::RED };
+    Font fontTwo { .fontColor = Keels::Ace::Color::WHITE };
+    Font fontThree { .fontColor = Keels::Ace::Color::BLACK };
 
     mutableSpan->AddSpan(AceType::MakeRefPtr<FontSpan>(fontOne, -1, 10));
     mutableSpan->AddSpan(AceType::MakeRefPtr<FontSpan>(fontTwo, 3, 100));
@@ -598,8 +598,8 @@ HWTEST_F(SpanStringTestNg, MutableSpanString005, TestSize.Level1)
  */
 HWTEST_F(SpanStringTestNg, MutableSpanString006, TestSize.Level1)
 {
-    Font fontOne { .fontColor = OHOS::Ace::Color::RED };
-    Font fontTwo { .fontColor = OHOS::Ace::Color::WHITE };
+    Font fontOne { .fontColor = Keels::Ace::Color::RED };
+    Font fontTwo { .fontColor = Keels::Ace::Color::WHITE };
     auto spanString1 = AceType::MakeRefPtr<SpanString>("0123456789");
     spanString1->AddSpan(AceType::MakeRefPtr<FontSpan>(fontOne, 0, 3));
     auto mutableSpanString1 = AceType::MakeRefPtr<MutableSpanString>("0123456789");
@@ -624,7 +624,7 @@ HWTEST_F(SpanStringTestNg, MutableSpanString006, TestSize.Level1)
  */
 HWTEST_F(SpanStringTestNg, MutableSpanString007, TestSize.Level1)
 {
-    vector<OHOS::Ace::Color> colors = { Color::RED, Color::BLACK, Color::GREEN, Color::GRAY, Color::BLUE };
+    vector<Keels::Ace::Color> colors = { Color::RED, Color::BLACK, Color::GREEN, Color::GRAY, Color::BLUE };
     vector<Font> fonts;
     auto spanString1 = AceType::MakeRefPtr<MutableSpanString>("01234");
     for (int i = 0; i < colors.size(); i++) {
@@ -673,7 +673,7 @@ HWTEST_F(SpanStringTestNg, MutableSpanString007, TestSize.Level1)
  */
 HWTEST_F(SpanStringTestNg, MutableSpanString008, TestSize.Level1)
 {
-    vector<OHOS::Ace::Color> colors = { Color::RED, Color::BLACK, Color::GREEN, Color::GRAY, Color::BLUE };
+    vector<Keels::Ace::Color> colors = { Color::RED, Color::BLACK, Color::GREEN, Color::GRAY, Color::BLUE };
     vector<Font> fonts;
     auto spanString1 = AceType::MakeRefPtr<MutableSpanString>("0123");
     for (int i = 0; i < 5; i++) {
@@ -1197,10 +1197,10 @@ HWTEST_F(SpanStringTestNg, MutableSpanString017, TestSize.Level1)
 HWTEST_F(SpanStringTestNg, MutableSpanString018, TestSize.Level1)
 {
     std::vector<uint8_t> buff;
-    Font testFont { OHOS::Ace::FontWeight::BOLD, Dimension(29.0, DimensionUnit::PX), OHOS::Ace::FontStyle::ITALIC,
-        std::vector<std::string>(test_str, test_str + 10), OHOS::Ace::Color::RED };
-    Font testFont2 { OHOS::Ace::FontWeight::W300, Dimension(49.0, DimensionUnit::VP), OHOS::Ace::FontStyle::ITALIC,
-        std::vector<std::string>(test_str, test_str + 5), OHOS::Ace::Color::BLUE };
+    Font testFont { Keels::Ace::FontWeight::BOLD, Dimension(29.0, DimensionUnit::PX), Keels::Ace::FontStyle::ITALIC,
+        std::vector<std::string>(test_str, test_str + 10), Keels::Ace::Color::RED };
+    Font testFont2 { Keels::Ace::FontWeight::W300, Dimension(49.0, DimensionUnit::VP), Keels::Ace::FontStyle::ITALIC,
+        std::vector<std::string>(test_str, test_str + 5), Keels::Ace::Color::BLUE };
     auto spanStr = AceType::MakeRefPtr<SpanString>("dddd当地经的123456");
     spanStr->AddSpan(AceType::MakeRefPtr<LineHeightSpan>(Dimension(30), 0, 3));
     spanStr->AddSpan(AceType::MakeRefPtr<LineHeightSpan>(Dimension(10), 0, 2));
@@ -1233,9 +1233,9 @@ HWTEST_F(SpanStringTestNg, MutableSpanString018, TestSize.Level1)
     EXPECT_EQ((*it)->interval.first, 1);
     EXPECT_EQ((*it)->interval.second, 2);
     EXPECT_EQ((*it)->fontStyle->GetFontSize().value(), Dimension(29));
-    EXPECT_EQ((*it)->fontStyle->GetTextColor().value(), OHOS::Ace::Color::RED);
-    EXPECT_EQ((*it)->fontStyle->GetItalicFontStyle().value(), OHOS::Ace::FontStyle::ITALIC);
-    EXPECT_EQ((*it)->fontStyle->GetFontWeight().value(), OHOS::Ace::FontWeight::BOLD);
+    EXPECT_EQ((*it)->fontStyle->GetTextColor().value(), Keels::Ace::Color::RED);
+    EXPECT_EQ((*it)->fontStyle->GetItalicFontStyle().value(), Keels::Ace::FontStyle::ITALIC);
+    EXPECT_EQ((*it)->fontStyle->GetFontWeight().value(), Keels::Ace::FontWeight::BOLD);
     EXPECT_EQ((*it)->textLineStyle->GetLineHeight().value(), Dimension(10));
     ++it;
     EXPECT_EQ((*it)->content, "d");
@@ -1250,10 +1250,10 @@ HWTEST_F(SpanStringTestNg, MutableSpanString018, TestSize.Level1)
     EXPECT_EQ((*it)->content, "当");
     EXPECT_EQ((*it)->interval.first, 4);
     EXPECT_EQ((*it)->interval.second, 5);
-    EXPECT_EQ((*it)->fontStyle->GetFontSize().value(), Dimension(49, OHOS::Ace::DimensionUnit::VP));
-    EXPECT_EQ((*it)->fontStyle->GetTextColor().value(), OHOS::Ace::Color::BLUE);
-    EXPECT_EQ((*it)->fontStyle->GetItalicFontStyle().value(), OHOS::Ace::FontStyle::ITALIC);
-    EXPECT_EQ((*it)->fontStyle->GetFontWeight().value(), OHOS::Ace::FontWeight::W300);
+    EXPECT_EQ((*it)->fontStyle->GetFontSize().value(), Dimension(49, Keels::Ace::DimensionUnit::VP));
+    EXPECT_EQ((*it)->fontStyle->GetTextColor().value(), Keels::Ace::Color::BLUE);
+    EXPECT_EQ((*it)->fontStyle->GetItalicFontStyle().value(), Keels::Ace::FontStyle::ITALIC);
+    EXPECT_EQ((*it)->fontStyle->GetFontWeight().value(), Keels::Ace::FontWeight::W300);
     ++it;
     EXPECT_EQ((*it)->content, "地经的");
     EXPECT_EQ((*it)->interval.first, 5);
@@ -1717,4 +1717,4 @@ HWTEST_F(SpanStringTestNg, Tlv011, TestSize.Level1)
     readLeadingMargin = TLVUtil::ReadLeadingMargin(buffer, cursor);
     EXPECT_FALSE(writeLeadingMargin == readLeadingMargin);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -15,7 +15,7 @@
 
 #include "core/components_ng/render/adapter/svg_canvas_image.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const RefPtr<SvgDomBase>& SvgCanvasImage::GetSVGDom() const
 {
     return nullptr;
@@ -37,4 +37,4 @@ bool SvgCanvasImage::IsStatic()
 {
     return false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

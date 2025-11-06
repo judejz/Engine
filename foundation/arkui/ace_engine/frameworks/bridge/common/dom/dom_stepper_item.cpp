@@ -22,7 +22,7 @@
 #include "frameworks/bridge/common/dom/dom_reflect_map.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 
 constexpr double DEFAULT_OPACITY = 1.0;
@@ -211,4 +211,4 @@ void DOMStepperItem::ResetInitializedStyle()
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

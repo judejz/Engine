@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 std::string TEST;
 }; // namespace
@@ -132,4 +132,4 @@ HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest004, TestSize.Level
     EXPECT_NE(info.updateNodeFunc, nullptr);
     EXPECT_TRUE(resault);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

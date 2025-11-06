@@ -17,7 +17,7 @@
 #define RESOURCE_HOLDER_H
 #include "drawing/engine_adapter/impl_interface/resource_holder_impl.h"
 #include "utils/drawing_macros.h"
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API ResourceHolder final {
@@ -33,5 +33,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RESOURCE_HOLDER_H

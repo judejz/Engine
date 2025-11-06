@@ -23,8 +23,8 @@
 
 #include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkRegisterCJFuncs(AtCPackage cjFuncs)
@@ -49,16 +49,16 @@ int64_t FfiGeneralSizeOfPointer()
 
 CJ_EXPORT bool FfiOHOSAceFrameworkCanIUse(char* syscapString)
 {
-    return OHOS::Ace::SystemProperties::IsSyscapExist(syscapString);
+    return Keels::Ace::SystemProperties::IsSyscapExist(syscapString);
 }
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void TransformNativeTouchLocationInfo(
-    CJTouchInfo* sources, const std::list<OHOS::Ace::TouchLocationInfo>& touchLocationInfoList)
+    CJTouchInfo* sources, const std::list<Keels::Ace::TouchLocationInfo>& touchLocationInfoList)
 {
     int id = 0;
-    for (const OHOS::Ace::TouchLocationInfo& touchLocationInfo : touchLocationInfoList) {
+    for (const Keels::Ace::TouchLocationInfo& touchLocationInfo : touchLocationInfoList) {
         auto& ffiTouches = sources[id];
         ffiTouches.type = static_cast<uint8_t>(touchLocationInfo.GetTouchType());
         ffiTouches.fingerId = touchLocationInfo.GetFingerId();
@@ -72,10 +72,10 @@ void TransformNativeTouchLocationInfo(
     }
 }
 
-void TransformNativeCJFingerInfo(CJFingerInfo* sources, const std::list<OHOS::Ace::FingerInfo>& fingerInfoList)
+void TransformNativeCJFingerInfo(CJFingerInfo* sources, const std::list<Keels::Ace::FingerInfo>& fingerInfoList)
 {
     int id = 0;
-    for (const OHOS::Ace::FingerInfo& fingerInfo : fingerInfoList) {
+    for (const Keels::Ace::FingerInfo& fingerInfo : fingerInfoList) {
         auto& ffiFingers = sources[id];
         ffiFingers.id = fingerInfo.fingerId_;
         auto& globalLoc = fingerInfo.globalLocation_;
@@ -89,7 +89,7 @@ void TransformNativeCJFingerInfo(CJFingerInfo* sources, const std::list<OHOS::Ac
 }
 
 void AssambleCJEventTarget(
-    const OHOS::Ace::EventTarget& eventTarget, CJArea& area, CJPosition& position, CJPosition& globalPosition)
+    const Keels::Ace::EventTarget& eventTarget, CJArea& area, CJPosition& position, CJPosition& globalPosition)
 {
     area.width = eventTarget.area.GetWidth().ConvertToVp();
     area.height = eventTarget.area.GetHeight().ConvertToVp();
@@ -101,7 +101,7 @@ void AssambleCJEventTarget(
     globalPosition.y = origin.GetX().ConvertToVp() + localOffset.GetY().ConvertToVp();
 }
 
-void AssambleCJClickInfo(const OHOS::Ace::GestureEvent& event, CJClickInfo& clickInfo, CJEventTarget& eventTarget,
+void AssambleCJClickInfo(const Keels::Ace::GestureEvent& event, CJClickInfo& clickInfo, CJEventTarget& eventTarget,
     CJArea& area, CJPosition& position, CJPosition& globalPosition)
 {
     AssambleCJEventTarget(event.GetTarget(), area, position, globalPosition);
@@ -131,4 +131,4 @@ void ReleaseCJDragItemInfo(CJDragItemInfo& info)
         info.extraInfo = nullptr;
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

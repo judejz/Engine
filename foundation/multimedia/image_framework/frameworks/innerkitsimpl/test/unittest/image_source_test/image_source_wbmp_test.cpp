@@ -26,9 +26,9 @@
 #include "pixel_map.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_WBMP_PATH = "/data/local/tmp/image/test.wbmp";
 
@@ -220,7 +220,7 @@ HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode007, TestSize.Level3)
     ASSERT_EQ(ret, true);
     auto* buffer = reinterpret_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_WBMP_PATH, buffer, bufferSize);
+    ret = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_WBMP_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -327,7 +327,7 @@ HWTEST_F(ImageSourceWbmpTest, WbmpImageDecode010, TestSize.Level3)
     ASSERT_EQ(ret, true);
     auto* buffer = reinterpret_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_WBMP_PATH, buffer, bufferSize);
+    ret = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_WBMP_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
     buffer[bufferSize] = 43;
     uint32_t errorCode = 0;
@@ -363,7 +363,7 @@ HWTEST_F(ImageSourceWbmpTest, WbmpGetEncodedFormat001, TestSize.Level3)
     ASSERT_EQ(ret, true);
     auto* buffer = reinterpret_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
-    ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_WBMP_PATH, buffer, bufferSize);
+    ret = Keels::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_WBMP_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
     buffer[bufferSize] = 43;
     uint32_t errorCode = 0;
@@ -437,4 +437,4 @@ HWTEST_F(ImageSourceWbmpTest, WbmpGetEncodedFormat002, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageSourceWbmpTest: WbmpGetEncodedFormat002 imageinfo2: " << imageinfo2.encodedFormat;
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

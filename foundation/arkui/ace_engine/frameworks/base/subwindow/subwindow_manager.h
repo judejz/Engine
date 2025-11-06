@@ -29,7 +29,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using SubwindowMap = std::unordered_map<int32_t, RefPtr<Subwindow>>;
 
@@ -65,7 +65,6 @@ public:
 
     RefPtr<Subwindow> ShowPreviewNG(bool isStartDraggingFromSubWindow);
     void HidePreviewNG();
-    void ShowMenu(const RefPtr<Component>& newComponent);
     void ShowMenuNG(const RefPtr<NG::FrameNode>& menuNode, const NG::MenuParam& menuParam,
         const RefPtr<NG::FrameNode>& targetNode, const NG::OffsetF& offset);
     void ShowMenuNG(std::function<void()>&& buildFunc, std::function<void()>&& previewBuildFunc,
@@ -78,7 +77,6 @@ public:
     bool GetMenuPreviewCenter(NG::OffsetF& offset);
     void ContextMenuSwitchDragPreviewAnimation(
         const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset = NG::OffsetF(0.0f, 0.0f));
-    void ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent = true);
     void ShowPopupNG(const RefPtr<NG::FrameNode>& targetNode, const NG::PopupInfo& popupInfo,
         const std::function<void(int32_t)>&& onWillDismiss = nullptr, bool interactiveDismiss = true);
     void HidePopupNG(int32_t targetId, int32_t instanceId = -1);
@@ -181,6 +179,6 @@ private:
     RefPtr<Subwindow> systemToastWindow_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_SUBWINDOW_SUBWINDOW_MANAGER_H

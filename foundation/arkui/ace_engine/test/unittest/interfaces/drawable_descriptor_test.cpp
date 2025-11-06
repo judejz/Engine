@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int32_t ID = 1;
 const uint32_t DENSITY = 0;
@@ -50,7 +50,7 @@ HWTEST_F(DrawableDescriptorTest, DrawableDescTest001, TestSize.Level1)
     Napi::DrawableDescriptor drawableDescriptor;
     auto res = drawableDescriptor.GetPixelMap();
     EXPECT_EQ(res, nullptr);
-    ArkUI_DrawableDescriptor* drawDes = OH_ArkUI_CreateFromNapiDrawable(&drawableDescriptor);
+    Keels_ArkUI_DrawableDescriptor* drawDes = OH_ArkUI_CreateFromNapiDrawable(&drawableDescriptor);
     EXPECT_EQ(drawDes->size, 0);
     delete drawDes;
 }
@@ -566,4 +566,4 @@ HWTEST_F(DrawableDescriptorTest, DrawableDescTest0017, TestSize.Level1)
      */
     EXPECT_FALSE(ret);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

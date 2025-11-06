@@ -15,7 +15,13 @@
 
 #include "app_main.h"
 
+#include <cstddef>
+#include <memory>
 #include <string>
+
+#ifdef ANDROID_PLATFORM
+#include <EGL/egl.h>
+#endif
 
 #include "ability.h"
 #include "ability_delegator.h"
@@ -26,16 +32,36 @@
 #include "cj_runtime.h"
 #include "hilog.h"
 #include "runtime.h"
+#include "stage_asset_provider.h"
 
 #include "base/log/ace_trace.h"
 #include "base/utils/string_utils.h"
 #include "base/thread/background_task_executor.h"
 
-namespace OHOS {
+namespace Keels {
+
+namespace Rosen {
+void ClearRSImageCache();
+}
 
 namespace Ace {
 void RosenSvgPainterInitFontType();
+
+#ifdef ANDROID_PLATFORM
+void PreloadPatterMap(const std::string& prefix);
+#endif
+
+#ifdef IOS_PLATFORM
+void PreloadPatterMap(const std::string& appRes, const std::string& sysRes);
+#endif
+
+namespace NG {
+void TxtFontCollectionWarmup();
+void OhosCreateFrameNodeTree();
 }
+
+} // namespace Ace
+
 namespace Media {
 void InitImageSourceformatAgentMap();
 void InitExifMetadatFormatterValueFormatConvertConfig();
@@ -68,20 +94,55 @@ std::shared_ptr<AppMain> AppMain::GetInstance()
     return instance_;
 }
 
-void AppMain::LaunchApplication(bool isCopyNativeLibs)
+void AppMain::LaunchApplication(bool isCopyNativeLibs, bool usingThirdPartyFrontend)
 {
+    HILOG_INFO("AppMain::LaunchApplication");
     if (!eventHandler_) {
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
-    WarmUp();
-    auto task = [isCopyNativeLibs]() { AppMain::GetInstance()->ScheduleLaunchApplication(isCopyNativeLibs); };
+
+    usingThirdPartyFrontend_ = usingThirdPartyFrontend;
+
+    // Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { Keels::Ace::RosenSvgPainterInitFontType(); })
+
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
+        Keels::Media::InitImageSourceformatAgentMap();
+        Keels::Media::InitExifMetadatFormatterValueFormatConvertConfig();
+    });
+
+#ifdef ANDROID_PLATFORM
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
+        Keels::Ace::PreloadPatterMap(
+            AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResourcesFilePrefixPath());
+    });
+#endif
+
+#ifdef IOS_PLATFORM
+    std::string appRes;
+    std::string sysRes;
+    AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResIndexPath("entry", appRes, sysRes);
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask(
+        [appRes, sysRes]() { Keels::Ace::PreloadPatterMap(appRes, sysRes); });
+#endif
+
+#ifdef ANDROID_PLATFORM
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { eglGetDisplay((void*)0); });
+#endif
+
+    Keels::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { Keels::Ace::NG::TxtFontCollectionWarmup(); });
+
+    HILOG_DEBUG("PostTask: ScheduleLaunchApplication");
+    auto task = [isCopyNativeLibs]() {
+        HILOG_DEBUG("PostTask execute: ScheduleLaunchApplication");
+        AppMain::GetInstance()->ScheduleLaunchApplication(isCopyNativeLibs);
+    };
     eventHandler_->PostTask(task);
 }
 
 void AppMain::ScheduleLaunchApplication(bool isCopyNativeLibs)
 {
-    HILOG_INFO("AppMain schedule launch application.");
+    HILOG_DEBUG("AppMain::ScheduleLaunchApplication");
     Ace::AceScopedTrace trace("ScheduleLaunchApplication");
 
     bundleContainer_ = std::make_shared<AppExecFwk::BundleContainer>();
@@ -91,10 +152,7 @@ void AppMain::ScheduleLaunchApplication(bool isCopyNativeLibs)
     }
 
     auto moduleList = StageAssetManager::GetInstance()->GetModuleJsonBufferList();
-    HILOG_INFO("module list size: %{public}d", static_cast<int32_t>(moduleList.size()));
-    if (!moduleList.empty()) {
-        bundleContainer_->LoadBundleInfos(moduleList);
-    }
+    bundleContainer_->LoadBundleInfos(moduleList);
     bundleContainer_->SetAppCodePath(StageAssetManager::GetInstance()->GetBundleCodeDir());
     bundleContainer_->SetPidAndUid(pid_, uid_);
 #ifdef ANDROID_PLATFORM
@@ -116,15 +174,18 @@ void AppMain::ScheduleLaunchApplication(bool isCopyNativeLibs)
         return;
     }
     applicationContext->SetBundleContainer(bundleContainer_);
+    applicationContext->SetUsingThirdPartyFrontend(usingThirdPartyFrontend_);
     ParseBundleComplete();
 
-    HILOG_INFO("Launch application success.");
+    HILOG_DEBUG("Launch application success.");
 }
 
 void AppMain::PrepareAbilityDelegator(const std::string& bundleName, const std::string& moduleName,
     const std::string& testRunerName, const std::string& timeout)
 {
+    HILOG_DEBUG("PostTask: CreateAbilityDelegator");
     auto task = [bundleName, moduleName, testRunerName, timeout]() {
+        HILOG_DEBUG("PostTask execute: CreateAbilityDelegator");
         AppMain::GetInstance()->CreateAbilityDelegator(bundleName, moduleName, testRunerName, timeout);
     };
     eventHandler_->PostTask(task);
@@ -133,7 +194,7 @@ void AppMain::PrepareAbilityDelegator(const std::string& bundleName, const std::
 void AppMain::CreateAbilityDelegator(const std::string& bundleName, const std::string& moduleName,
     const std::string& testRunerName, const std::string& timeout)
 {
-    HILOG_INFO("PrepareAbilityDelegator for Stage model.");
+    HILOG_DEBUG("AppMain::CreateAbilityDelegator for Stage model.");
     Want want;
     want.SetBundleName(bundleName);
     want.SetModuleName(moduleName);
@@ -143,7 +204,7 @@ void AppMain::CreateAbilityDelegator(const std::string& bundleName, const std::s
     auto applicationContext = ApplicationContext::GetInstance();
     std::unique_ptr<AppExecFwk::TestRunner> testRunner =
         AppExecFwk::TestRunner::Create(application_->GetRuntime(), args, false, bundleContainer_->GetBundleInfo());
-    HILOG_INFO("PrepareAbilityDelegator create TestRunner.");
+    HILOG_DEBUG("AppMain::CreateAbilityDelegator create TestRunner.");
     if (testRunner == nullptr) {
         HILOG_WARN("AbilityDelegator: testRunner is null.");
         return;
@@ -161,7 +222,7 @@ bool AppMain::CreateRuntime(const std::string& bundleName, bool isBundle, bool i
 {
     HILOG_INFO("AppMain::CreateRuntime,bundleName:%{public}s,isBundle:%{public}d,isCJApp:%{public}d",
         bundleName.c_str(), isBundle, isCJApp);
-    OHOS::AbilityRuntime::Runtime::Options options;
+    Keels::AbilityRuntime::Runtime::Options options;
     options.lang = isCJApp ? AbilityRuntime::Runtime::Language::CJ : AbilityRuntime::Runtime::Language::JS;
     options.loadAce = true;
     options.eventRunner = runner_;
@@ -172,7 +233,7 @@ bool AppMain::CreateRuntime(const std::string& bundleName, bool isBundle, bool i
 #ifdef ANDROID_PLATFORM
     options.appDataLibPath = StageAssetManager::GetInstance()->GetAppDataLibDir();
 #endif
-    HILOG_INFO("AppMain::CreateRuntime options.lang: %{public}d", options.lang);
+    HILOG_DEBUG("AppMain::CreateRuntime options.lang: %{public}d", options.lang);
     auto runtime = AbilityRuntime::Runtime::Create(options);
     if (runtime == nullptr) {
         return false;
@@ -207,6 +268,11 @@ void AppMain::ParseBundleComplete()
         return;
     }
 
+    if (usingThirdPartyFrontend_) {
+        HILOG_INFO("using third party frontend, no language runtime is needed.");
+        return;
+    }
+
     if (!CreateRuntime(applicationInfo->bundleName,
             bundleInfo->hapModuleInfos.back().compileMode != AppExecFwk::CompileMode::ES_MODULE,
             AbilityRuntime::CJRuntime::IsCJAbility(bundleInfo->hapModuleInfos.back().srcEntrance))) {
@@ -217,18 +283,28 @@ void AppMain::ParseBundleComplete()
 
 void AppMain::DispatchOnCreate(const std::string& instanceName, const std::string& params)
 {
-    HILOG_INFO("DispatchOnCreate called");
+    HILOG_INFO("AppMain::DispatchOnCreate called");
     if (!eventHandler_) {
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
-    auto task = [instanceName, params]() { AppMain::GetInstance()->HandleDispatchOnCreate(instanceName, params); };
+
+    HILOG_DEBUG("PostTask: StartRSRenderThread");
+    eventHandler_->PostTask([]() {
+        HILOG_DEBUG("PostTask execute: StartRSRenderThread");
+        Keels::Rosen::StartRSRenderThread();
+    });
+    HILOG_DEBUG("PostTask: HandleDispatchOnCreate");
+    auto task = [instanceName, params]() {
+        HILOG_DEBUG("PostTask execute: HandleDispatchOnCreate");
+        AppMain::GetInstance()->HandleDispatchOnCreate(instanceName, params);
+    };
     eventHandler_->PostTask(task);
 }
 
 void AppMain::DispatchOnNewWant(const std::string& instanceName)
 {
-    HILOG_INFO("DispatchOnNewWant called.");
+    HILOG_INFO("AppMain::DispatchOnNewWant called.");
     if (!eventHandler_) {
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
@@ -239,62 +315,84 @@ void AppMain::DispatchOnNewWant(const std::string& instanceName)
 
 void AppMain::DispatchOnForeground(const std::string& instanceName)
 {
-    HILOG_INFO("DispatchOnForeground called.");
+    HILOG_INFO("AppMain::DispatchOnForeground called.");
     if (!eventHandler_) {
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
-    auto task = [instanceName]() { AppMain::GetInstance()->HandleDispatchOnForeground(instanceName); };
+    HILOG_DEBUG("PostTask: HandleDispatchOnForeground");
+    auto task = [instanceName]() {
+        HILOG_DEBUG("PostTask execute: HandleDispatchOnForeground");
+        AppMain::GetInstance()->HandleDispatchOnForeground(instanceName);
+    };
     eventHandler_->PostTask(task);
 }
 
 void AppMain::DispatchOnBackground(const std::string& instanceName)
 {
-    HILOG_INFO("DispatchOnBackground called.");
+    HILOG_INFO("AppMain::DispatchOnBackground called.");
     if (!eventHandler_) {
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
     auto task = [instanceName]() { AppMain::GetInstance()->HandleDispatchOnBackground(instanceName); };
     eventHandler_->PostSyncTask(task);
+    eventHandler_->PostSyncTask([]() { Keels::Rosen::ClearRSImageCache(); });
 }
 
 void AppMain::DispatchOnDestroy(const std::string& instanceName)
 {
-    HILOG_INFO("DispatchOnDestroy called.");
+    HILOG_INFO("AppMain::DispatchOnDestroy called.");
     if (!eventHandler_) {
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
-    auto task = [instanceName]() { AppMain::GetInstance()->HandleDispatchOnDestroy(instanceName); };
+    HILOG_DEBUG("PostTask: HandleDispatchOnDestroy");
+    auto task = [instanceName]() {
+        HILOG_DEBUG("PostTask execute: HandleDispatchOnDestroy");
+        AppMain::GetInstance()->HandleDispatchOnDestroy(instanceName);
+    };
     eventHandler_->PostSyncTask(task);
+    HILOG_DEBUG("PostTask: ClearRSImageCache");
+    eventHandler_->PostSyncTask([]() {
+        HILOG_DEBUG("PostTask execute: ClearRSImageCache");
+        Keels::Rosen::ClearRSImageCache();
+    });
 }
 
 void AppMain::OnConfigurationUpdate(const std::string& jsonConfiguration)
 {
-    HILOG_INFO("OnConfigurationUpdate called.");
+    HILOG_INFO("AppMain::OnConfigurationUpdate called.");
     if (!eventHandler_) {
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
-    auto task = [jsonConfiguration]() { AppMain::GetInstance()->HandleOnConfigurationUpdate(jsonConfiguration); };
+    HILOG_DEBUG("PostTask: HandleOnConfigurationUpdate");
+    auto task = [jsonConfiguration]() {
+        HILOG_DEBUG("PostTask execute: HandleOnConfigurationUpdate");
+        AppMain::GetInstance()->HandleOnConfigurationUpdate(jsonConfiguration);
+    };
     eventHandler_->PostTask(task);
 }
 
 void AppMain::InitConfiguration(const std::string& jsonConfiguration)
 {
-    HILOG_INFO("InitConfiguration called.");
+    HILOG_INFO("AppMain::InitConfiguration called.");
     if (!eventHandler_) {
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
-    auto task = [jsonConfiguration]() { AppMain::GetInstance()->HandleInitConfiguration(jsonConfiguration); };
+    HILOG_DEBUG("PostTask: HandleInitConfiguration");
+    auto task = [jsonConfiguration]() {
+        HILOG_DEBUG("PostTask execute: HandleInitConfiguration");
+        AppMain::GetInstance()->HandleInitConfiguration(jsonConfiguration);
+    };
     eventHandler_->PostTask(task);
 }
 
 void AppMain::HandleDispatchOnCreate(const std::string& instanceName, const std::string& params)
 {
-    HILOG_INFO("HandleDispatchOnCreate called, instanceName: %{public}s", instanceName.c_str());
+    HILOG_INFO("AppMain::HandleDispatchOnCreate called, instanceName: %{public}s", instanceName.c_str());
     if (application_ == nullptr) {
         HILOG_ERROR("application_ is nullptr");
         return;
@@ -308,7 +406,7 @@ void AppMain::HandleDispatchOnCreate(const std::string& instanceName, const std:
         auto dynamicModuleJson = StageAssetManager::GetInstance()->GetBufferByAppDataPath(jsonFile);
         if (dynamicModuleJson.size() > 0) {
             moduleList.emplace_back(dynamicModuleJson);
-            HILOG_INFO("stage dynamic module list size: %{public}d", static_cast<int32_t>(moduleList.size()));
+            HILOG_DEBUG("stage dynamic module list size: %{public}d", static_cast<int32_t>(moduleList.size()));
             bundleContainer_->LoadBundleInfos(moduleList);
             if (application_->GetRuntime() == nullptr) {
                 ParseBundleComplete();
@@ -335,7 +433,7 @@ void AppMain::HandleDispatchOnCreate(const std::string& instanceName, const std:
 
 void AppMain::HandleDispatchOnNewWant(const std::string& instanceName)
 {
-    HILOG_INFO("HandleDispatchOnNewWant called.");
+    HILOG_INFO("AppMain::HandleDispatchOnNewWant called.");
     if (application_ == nullptr) {
         HILOG_ERROR("application_ is nullptr");
         return;
@@ -346,7 +444,7 @@ void AppMain::HandleDispatchOnNewWant(const std::string& instanceName)
 
 void AppMain::HandleDispatchOnForeground(const std::string& instanceName)
 {
-    HILOG_INFO("DispatchOnForeground called.");
+    HILOG_INFO("AppMain::HandleDispatchOnForeground called.");
     if (application_ == nullptr) {
         HILOG_ERROR("application_ is nullptr");
         return;
@@ -357,7 +455,7 @@ void AppMain::HandleDispatchOnForeground(const std::string& instanceName)
 
 void AppMain::HandleDispatchOnBackground(const std::string& instanceName)
 {
-    HILOG_INFO("DispatchOnBackground called.");
+    HILOG_INFO("AppMain::DispatchOnBackground called.");
     if (application_ == nullptr) {
         HILOG_ERROR("application_ is nullptr");
         return;
@@ -368,7 +466,7 @@ void AppMain::HandleDispatchOnBackground(const std::string& instanceName)
 
 void AppMain::HandleDispatchOnDestroy(const std::string& instanceName)
 {
-    HILOG_INFO("DispatchOnDestroy called.");
+    HILOG_INFO("AppMain::DispatchOnDestroy called.");
     if (application_ == nullptr) {
         HILOG_ERROR("application_ is nullptr");
         return;
@@ -379,7 +477,7 @@ void AppMain::HandleDispatchOnDestroy(const std::string& instanceName)
 
 void AppMain::HandleOnConfigurationUpdate(const std::string& jsonConfiguration)
 {
-    HILOG_INFO("OnConfigurationUpdate called.");
+    HILOG_INFO("AppMain::HandleOnConfigurationUpdate called.");
     if (application_ == nullptr) {
         HILOG_ERROR("application_ is nullptr");
         return;
@@ -391,7 +489,7 @@ void AppMain::HandleOnConfigurationUpdate(const std::string& jsonConfiguration)
 
 void AppMain::HandleInitConfiguration(const std::string& jsonConfiguration)
 {
-    HILOG_INFO("InitConfiguration called.");
+    HILOG_INFO("AppMain::HandleInitConfiguration called.");
     if (application_ == nullptr) {
         HILOG_ERROR("application_ is nullptr");
         return;
@@ -406,8 +504,9 @@ Want AppMain::TransformToWant(const std::string& instanceName, const std::string
     std::vector<std::string> nameStrs;
     Ace::StringUtils::StringSplitter(instanceName, ':', nameStrs);
     for (auto str : nameStrs) {
-        HILOG_INFO("TransformToWant::str : %{public}s", str.c_str());
+        HILOG_DEBUG("TransformToWant instanceName: %{public}s", str.c_str());
     }
+    HILOG_DEBUG("TransformToWant params: %{public}s", params.c_str());
 
     Want want;
     if (nameStrs.size() == 4) {
@@ -445,7 +544,7 @@ bool AppMain::IsSingleton(const std::string& moduleName, const std::string& abil
 void AppMain::DispatchOnAbilityResult(
     const std::string& instanceName, int32_t requestCode, int32_t resultCode, const std::string& resultWant)
 {
-    HILOG_INFO("called");
+    HILOG_INFO("AppMain::DispatchOnAbilityResult called");
     if (!eventHandler_) {
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
@@ -459,7 +558,7 @@ void AppMain::DispatchOnAbilityResult(
 void AppMain::HandleDispatchOnAbilityResult(
     const std::string& instanceName, int32_t requestCode, int32_t resultCode, const std::string& resultWant)
 {
-    HILOG_INFO("called, instanceName: %{public}s, resultWant: %{public}s", instanceName.c_str(), resultWant.c_str());
+    HILOG_INFO("AppMain::HandleDispatchOnAbilityResult called, instanceName: %{public}s, resultWant: %{public}s", instanceName.c_str(), resultWant.c_str());
     if (application_ == nullptr) {
         HILOG_ERROR("application_ is nullptr");
         return;
@@ -490,18 +589,6 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
     bundleContainer_->LoadBundleInfos(moduleList);
 }
 
-void AppMain::WarmUp()
-{
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { OHOS::Ace::RosenSvgPainterInitFontType(); });
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
-        OHOS::Media::InitImageSourceformatAgentMap();
-        OHOS::Media::InitExifMetadatFormatterValueFormatConvertConfig();
-    });
-    //     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
-    //         OHOS::Rosen::StartRSRenderThread();
-    //     });
-}
-
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

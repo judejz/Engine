@@ -22,7 +22,7 @@
 #include "surface_buffer_impl.h"
 #include "metadata_helper.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace HDI::Display::Graphic::Common::V1_0;
 static std::unordered_map<OH_NativeBuffer_ColorSpace, CM_ColorSpaceType> NATIVE_COLORSPACE_TO_HDI_MAP = {
     { OH_COLORSPACE_NONE, CM_COLORSPACE_NONE }, { OH_COLORSPACE_BT601_EBU_FULL, CM_BT601_EBU_FULL },
@@ -85,7 +85,7 @@ OH_NativeBuffer* OH_NativeBuffer_Alloc(const OH_NativeBuffer_Config* config)
     bfConfig.transform = GraphicTransformType::GRAPHIC_ROTATE_NONE;
     sptr<SurfaceBuffer> bufferImpl = new SurfaceBufferImpl();
     GSError ret = bufferImpl->Alloc(bfConfig);
-    if (ret != OHOS::SURFACE_ERROR_OK) {
+    if (ret != Keels::SURFACE_ERROR_OK) {
         BLOGE("Surface Buffer Alloc failed, %{public}s, config info: width[%{public}d, height[%{public}d,"
               "format[%{public}d], usage[%{public}d]",
             GSErrorStr(ret).c_str(), config->width, config->height, config->format, config->usage);
@@ -94,7 +94,7 @@ OH_NativeBuffer* OH_NativeBuffer_Alloc(const OH_NativeBuffer_Config* config)
 
     OH_NativeBuffer* buffer = OH_NativeBufferFromSurfaceBuffer(bufferImpl);
     int32_t err = OH_NativeBuffer_Reference(buffer);
-    if (err != OHOS::SURFACE_ERROR_OK) {
+    if (err != Keels::SURFACE_ERROR_OK) {
         BLOGE("NativeBufferReference failed, buffer is nullptr.");
         return nullptr;
     }
@@ -104,21 +104,21 @@ OH_NativeBuffer* OH_NativeBuffer_Alloc(const OH_NativeBuffer_Config* config)
 int32_t OH_NativeBuffer_Reference(OH_NativeBuffer* buffer)
 {
     if (buffer == nullptr) {
-        return OHOS::GSERROR_INVALID_ARGUMENTS;
+        return Keels::GSERROR_INVALID_ARGUMENTS;
     }
-    OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(buffer);
+    Keels::RefBase* ref = reinterpret_cast<Keels::RefBase*>(buffer);
     ref->IncStrongRef(ref);
-    return OHOS::SURFACE_ERROR_OK;
+    return Keels::SURFACE_ERROR_OK;
 }
 
 int32_t OH_NativeBuffer_Unreference(OH_NativeBuffer* buffer)
 {
     if (buffer == nullptr) {
-        return OHOS::GSERROR_INVALID_ARGUMENTS;
+        return Keels::GSERROR_INVALID_ARGUMENTS;
     }
-    OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(buffer);
+    Keels::RefBase* ref = reinterpret_cast<Keels::RefBase*>(buffer);
     ref->DecStrongRef(ref);
-    return OHOS::SURFACE_ERROR_OK;
+    return Keels::SURFACE_ERROR_OK;
 }
 
 void OH_NativeBuffer_GetConfig(OH_NativeBuffer* buffer, OH_NativeBuffer_Config* config)
@@ -137,15 +137,15 @@ void OH_NativeBuffer_GetConfig(OH_NativeBuffer* buffer, OH_NativeBuffer_Config* 
 int32_t OH_NativeBuffer_Map(OH_NativeBuffer* buffer, void** virAddr)
 {
     if (buffer == nullptr || virAddr == nullptr) {
-        return OHOS::SURFACE_ERROR_INVALID_PARAM;
+        return Keels::SURFACE_ERROR_INVALID_PARAM;
     }
     SurfaceBuffer* sbuffer = OH_NativeBufferToSurfaceBuffer(buffer);
     int32_t ret = sbuffer->Map();
-    if (ret == OHOS::SURFACE_ERROR_OK) {
+    if (ret == Keels::SURFACE_ERROR_OK) {
         *virAddr = sbuffer->GetVirAddr();
     } else {
         BLOGE("buffer map failed, ret:%{public}d", ret);
-        ret = OHOS::SURFACE_ERROR_UNKOWN;
+        ret = Keels::SURFACE_ERROR_UNKOWN;
     }
     return ret;
 }
@@ -153,13 +153,13 @@ int32_t OH_NativeBuffer_Map(OH_NativeBuffer* buffer, void** virAddr)
 int32_t OH_NativeBuffer_Unmap(OH_NativeBuffer* buffer)
 {
     if (buffer == nullptr) {
-        return OHOS::SURFACE_ERROR_INVALID_PARAM;
+        return Keels::SURFACE_ERROR_INVALID_PARAM;
     }
     SurfaceBuffer* sbuffer = OH_NativeBufferToSurfaceBuffer(buffer);
     int32_t ret = sbuffer->Unmap();
-    if (ret != OHOS::SURFACE_ERROR_OK) {
+    if (ret != Keels::SURFACE_ERROR_OK) {
         BLOGE("buffer unmap failed, ret:%{public}d", ret);
-        ret = OHOS::SURFACE_ERROR_UNKOWN;
+        ret = Keels::SURFACE_ERROR_UNKOWN;
     }
     return ret;
 }
@@ -207,26 +207,26 @@ OH_NativeBuffer* OH_NativeBufferFromNativeWindowBuffer(OHNativeWindowBuffer* nat
 int32_t OH_NativeBuffer_SetColorSpace(OH_NativeBuffer* buffer, OH_NativeBuffer_ColorSpace colorSpace)
 {
     if (buffer == nullptr || NATIVE_COLORSPACE_TO_HDI_MAP.find(colorSpace) == NATIVE_COLORSPACE_TO_HDI_MAP.end()) {
-        return OHOS::SURFACE_ERROR_INVALID_PARAM;
+        return Keels::SURFACE_ERROR_INVALID_PARAM;
     }
     sptr<SurfaceBuffer> sbuffer = OH_NativeBufferToSurfaceBuffer(buffer);
     GSError ret = MetadataHelper::SetColorSpaceType(sbuffer, NATIVE_COLORSPACE_TO_HDI_MAP[colorSpace]);
-    if (ret == OHOS::GSERROR_API_FAILED) {
-        return OHOS::SURFACE_ERROR_NOT_SUPPORT;
-    } else if (ret != OHOS::SURFACE_ERROR_OK) {
-        return OHOS::SURFACE_ERROR_UNKOWN;
+    if (ret == Keels::GSERROR_API_FAILED) {
+        return Keels::SURFACE_ERROR_NOT_SUPPORT;
+    } else if (ret != Keels::SURFACE_ERROR_OK) {
+        return Keels::SURFACE_ERROR_UNKOWN;
     }
-    return OHOS::SURFACE_ERROR_OK;
+    return Keels::SURFACE_ERROR_OK;
 }
 
 int32_t OH_NativeBuffer_MapPlanes(OH_NativeBuffer* buffer, void** virAddr, OH_NativeBuffer_Planes* outPlanes)
 {
     if (buffer == nullptr || virAddr == nullptr || outPlanes == nullptr) {
-        return OHOS::SURFACE_ERROR_INVALID_PARAM;
+        return Keels::SURFACE_ERROR_INVALID_PARAM;
     }
     sptr<SurfaceBuffer> sbuffer = OH_NativeBufferToSurfaceBuffer(buffer);
     int32_t ret = sbuffer->Map();
-    if (ret == OHOS::SURFACE_ERROR_OK) {
+    if (ret == Keels::SURFACE_ERROR_OK) {
         *virAddr = sbuffer->GetVirAddr();
     } else {
         BLOGE("Surface Buffer Map failed, %{public}d", ret);
@@ -234,7 +234,7 @@ int32_t OH_NativeBuffer_MapPlanes(OH_NativeBuffer* buffer, void** virAddr, OH_Na
     }
     OH_NativeBuffer_Planes* planes = nullptr;
     GSError retVal = sbuffer->GetPlanesInfo(reinterpret_cast<void**>(&planes));
-    if (retVal != OHOS::SURFACE_ERROR_OK) {
+    if (retVal != Keels::SURFACE_ERROR_OK) {
         BLOGE("Get planesInfo failed, retVal:%d", retVal);
         return retVal;
     }
@@ -244,35 +244,35 @@ int32_t OH_NativeBuffer_MapPlanes(OH_NativeBuffer* buffer, void** virAddr, OH_Na
         outPlanes->planes[i].rowStride = planes->planes[i].rowStride;
         outPlanes->planes[i].columnStride = planes->planes[i].columnStride;
     }
-    return OHOS::SURFACE_ERROR_OK;
+    return Keels::SURFACE_ERROR_OK;
 }
 
 int32_t OH_NativeBuffer_FromNativeWindowBuffer(OHNativeWindowBuffer* nativeWindowBuffer, OH_NativeBuffer** buffer)
 {
     if (nativeWindowBuffer == nullptr || buffer == nullptr) {
-        return OHOS::SURFACE_ERROR_INVALID_PARAM;
+        return Keels::SURFACE_ERROR_INVALID_PARAM;
     }
     *buffer = OH_NativeBufferFromSurfaceBuffer(nativeWindowBuffer->sfbuffer);
     if (*buffer == nullptr) {
         BLOGE("get sfbuffer is nullptr");
-        return OHOS::GSERROR_INVALID_OPERATING;
+        return Keels::GSERROR_INVALID_OPERATING;
     }
-    return OHOS::SURFACE_ERROR_OK;
+    return Keels::SURFACE_ERROR_OK;
 }
 
 int32_t OH_NativeBuffer_GetColorSpace(OH_NativeBuffer* buffer, OH_NativeBuffer_ColorSpace* colorSpace)
 {
     if (buffer == nullptr || colorSpace == nullptr) {
-        return OHOS::SURFACE_ERROR_INVALID_PARAM;
+        return Keels::SURFACE_ERROR_INVALID_PARAM;
     }
     sptr<SurfaceBuffer> sbuffer = OH_NativeBufferToSurfaceBuffer(buffer);
-    OHOS::HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType colorSpaceType;
+    Keels::HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType colorSpaceType;
     GSError ret = MetadataHelper::GetColorSpaceType(sbuffer, colorSpaceType);
-    if (ret == OHOS::GSERROR_API_FAILED) {
-        return OHOS::SURFACE_ERROR_NOT_SUPPORT;
-    } else if (ret != OHOS::SURFACE_ERROR_OK) {
+    if (ret == Keels::GSERROR_API_FAILED) {
+        return Keels::SURFACE_ERROR_NOT_SUPPORT;
+    } else if (ret != Keels::SURFACE_ERROR_OK) {
         BLOGE("GetColorSpaceType failed!, retVal:%d", ret);
-        return OHOS::SURFACE_ERROR_UNKOWN;
+        return Keels::SURFACE_ERROR_UNKOWN;
     }
     auto it = std::find_if(NATIVE_COLORSPACE_TO_HDI_MAP.begin(), NATIVE_COLORSPACE_TO_HDI_MAP.end(),
         [colorSpaceType](const std::pair<OH_NativeBuffer_ColorSpace, CM_ColorSpaceType>& element) {
@@ -280,17 +280,17 @@ int32_t OH_NativeBuffer_GetColorSpace(OH_NativeBuffer* buffer, OH_NativeBuffer_C
         });
     if (it != NATIVE_COLORSPACE_TO_HDI_MAP.end()) {
         *colorSpace = it->first;
-        return OHOS::SURFACE_ERROR_OK;
+        return Keels::SURFACE_ERROR_OK;
     }
     BLOGE("the colorSpace does not support it.");
-    return OHOS::SURFACE_ERROR_UNKOWN;
+    return Keels::SURFACE_ERROR_UNKOWN;
 }
 
 int32_t OH_NativeBuffer_SetMetadataValue(
     OH_NativeBuffer* buffer, OH_NativeBuffer_MetadataKey metadataKey, int32_t size, uint8_t* metadata)
 {
     if (buffer == nullptr || metadata == nullptr || size <= 0) {
-        return OHOS::SURFACE_ERROR_INVALID_PARAM;
+        return Keels::SURFACE_ERROR_INVALID_PARAM;
     }
     sptr<SurfaceBuffer> sbuffer = OH_NativeBufferToSurfaceBuffer(buffer);
     GSError ret = GSERROR_OK;
@@ -304,26 +304,26 @@ int32_t OH_NativeBuffer_SetMetadataValue(
         ret = MetadataHelper::SetHDRMetadataType(sbuffer, NATIVE_METADATATYPE_TO_HDI_MAP[hdrMetadataType]);
     } else {
         BLOGE("the metadataKey does not support it.");
-        return OHOS::SURFACE_ERROR_UNKOWN;
+        return Keels::SURFACE_ERROR_UNKOWN;
     }
-    if (ret == OHOS::GSERROR_API_FAILED) {
-        return OHOS::SURFACE_ERROR_NOT_SUPPORT;
-    } else if (ret != OHOS::SURFACE_ERROR_OK) {
+    if (ret == Keels::GSERROR_API_FAILED) {
+        return Keels::SURFACE_ERROR_NOT_SUPPORT;
+    } else if (ret != Keels::SURFACE_ERROR_OK) {
         BLOGE("SetHDRMetadata failed!, retVal:%d", ret);
-        return OHOS::SURFACE_ERROR_UNKOWN;
+        return Keels::SURFACE_ERROR_UNKOWN;
     }
-    return OHOS::SURFACE_ERROR_OK;
+    return Keels::SURFACE_ERROR_OK;
 }
 
 static GSError OH_NativeBuffer_GetMatedataValueType(sptr<SurfaceBuffer> sbuffer, int32_t* size, uint8_t** metadata)
 {
     CM_HDR_Metadata_Type hdrMetadataType = CM_METADATA_NONE;
     GSError ret = MetadataHelper::GetHDRMetadataType(sbuffer, hdrMetadataType);
-    if (ret == OHOS::GSERROR_API_FAILED) {
-        return OHOS::SURFACE_ERROR_NOT_SUPPORT;
-    } else if (ret != OHOS::SURFACE_ERROR_OK) {
+    if (ret == Keels::GSERROR_API_FAILED) {
+        return Keels::SURFACE_ERROR_NOT_SUPPORT;
+    } else if (ret != Keels::SURFACE_ERROR_OK) {
         BLOGE("GetHDRMetadataType failed!, retVal:%d", ret);
-        return OHOS::SURFACE_ERROR_UNKOWN;
+        return Keels::SURFACE_ERROR_UNKOWN;
     }
     auto it = std::find_if(NATIVE_METADATATYPE_TO_HDI_MAP.begin(), NATIVE_METADATATYPE_TO_HDI_MAP.end(),
         [hdrMetadataType](const std::pair<OH_NativeBuffer_MetadataType, CM_HDR_Metadata_Type>& element) {
@@ -337,19 +337,19 @@ static GSError OH_NativeBuffer_GetMatedataValueType(sptr<SurfaceBuffer> sbuffer,
             delete[] * metadata;
             *metadata = nullptr;
             BLOGE("memcpy_s failed!, ret: %d", err);
-            return OHOS::SURFACE_ERROR_UNKOWN;
+            return Keels::SURFACE_ERROR_UNKOWN;
         }
-        return OHOS::SURFACE_ERROR_OK;
+        return Keels::SURFACE_ERROR_OK;
     }
     BLOGE("the hdrMetadataType does not support it.");
-    return OHOS::SURFACE_ERROR_NOT_SUPPORT;
+    return Keels::SURFACE_ERROR_NOT_SUPPORT;
 }
 
 int32_t OH_NativeBuffer_GetMetadataValue(
     OH_NativeBuffer* buffer, OH_NativeBuffer_MetadataKey metadataKey, int32_t* size, uint8_t** metadata)
 {
     if (buffer == nullptr || metadata == nullptr || size == nullptr) {
-        return OHOS::SURFACE_ERROR_INVALID_PARAM;
+        return Keels::SURFACE_ERROR_INVALID_PARAM;
     }
     sptr<SurfaceBuffer> sbuffer = OH_NativeBufferToSurfaceBuffer(buffer);
     GSError ret = GSERROR_OK;
@@ -363,13 +363,13 @@ int32_t OH_NativeBuffer_GetMetadataValue(
         return ret;
     } else {
         BLOGE("the metadataKey does not support it.");
-        return OHOS::SURFACE_ERROR_UNKOWN;
+        return Keels::SURFACE_ERROR_UNKOWN;
     }
-    if (ret == OHOS::GSERROR_API_FAILED) {
-        return OHOS::SURFACE_ERROR_NOT_SUPPORT;
-    } else if (ret != OHOS::SURFACE_ERROR_OK) {
+    if (ret == Keels::GSERROR_API_FAILED) {
+        return Keels::SURFACE_ERROR_NOT_SUPPORT;
+    } else if (ret != Keels::SURFACE_ERROR_OK) {
         BLOGE("SetHDRSMetadata failed! , retVal:%d", ret);
-        return OHOS::SURFACE_ERROR_UNKOWN;
+        return Keels::SURFACE_ERROR_UNKOWN;
     }
     *size = mD.size();
     *metadata = new uint8_t[mD.size()];
@@ -377,14 +377,14 @@ int32_t OH_NativeBuffer_GetMetadataValue(
         delete[] * metadata;
         *metadata = nullptr;
         BLOGE("new metadata failed! ");
-        return OHOS::SURFACE_ERROR_UNKOWN;
+        return Keels::SURFACE_ERROR_UNKOWN;
     }
     errno_t err = memcpy_s(*metadata, mD.size(), &mD[0], mD.size());
     if (err != 0) {
         delete[] * metadata;
         *metadata = nullptr;
         BLOGE("memcpy_s failed! , retVal:%d", err);
-        return OHOS::SURFACE_ERROR_UNKOWN;
+        return Keels::SURFACE_ERROR_UNKOWN;
     }
-    return OHOS::SURFACE_ERROR_OK;
+    return Keels::SURFACE_ERROR_OK;
 }

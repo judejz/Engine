@@ -23,7 +23,33 @@
 #include "core/components_ng/pattern/shape/path_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace {
+
+std::unique_ptr<PathModel> PathModel::instance_ = nullptr;
+std::mutex PathModel::mutex_;
+
+PathModel* PathModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::PathModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::PathModelNG());
+            } else {
+                instance_.reset(new Framework::PathModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
+
+namespace Keels::Ace::NG {
 
 void PathModelNG::Create()
 {
@@ -45,5 +71,5 @@ void PathModelNG::SetCommands(FrameNode* frameNode, const std::string& pathCmd)
     ACE_UPDATE_NODE_PAINT_PROPERTY(PathPaintProperty, Commands, pathCmd, frameNode);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_PATH_MODEL_NG_CPP

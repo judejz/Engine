@@ -44,7 +44,7 @@
 #endif
 
 #define SWAPCHAIN_SURFACE_NAME "VK_LAYER_OHOS_surface"
-using namespace OHOS;
+using namespace Keels;
 
 enum Extension {
     OHOS_SURFACE,
@@ -408,7 +408,7 @@ static bool IsFencePending(int fd)
         return false;
     }
     errno = 0;
-    sptr<OHOS::SyncFence> syncFence = new OHOS::SyncFence(fd);
+    sptr<Keels::SyncFence> syncFence = new Keels::SyncFence(fd);
     return syncFence->Wait(0) == -1 && errno == ETIME;
 }
 
@@ -437,7 +437,7 @@ void ReleaseSwapchainImage(
             SwapchainCloseFd(releaseFence);
         } else {
             if (releaseFence >= 0) {
-                sptr<OHOS::SyncFence> releaseSyncFence = new OHOS::SyncFence(releaseFence);
+                sptr<Keels::SyncFence> releaseSyncFence = new Keels::SyncFence(releaseFence);
                 releaseSyncFence->Wait(-1);
             }
         }
@@ -580,7 +580,7 @@ VKAPI_ATTR VkResult SetWindowPixelFormat(NativeWindow* window, GraphicPixelForma
         return VK_ERROR_SURFACE_LOST_KHR;
     }
     int err = NativeWindowHandleOpt(window, SET_FORMAT, pixelFormat);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         SWLOGE("NativeWindow Set Buffers Format(%{public}d) failed: (%{public}d)", pixelFormat, err);
         return VK_ERROR_SURFACE_LOST_KHR;
     }
@@ -604,7 +604,7 @@ VKAPI_ATTR VkResult SetWindowBufferGeometry(NativeWindow* window, int width, int
         return VK_ERROR_SURFACE_LOST_KHR;
     }
     int err = NativeWindowHandleOpt(window, SET_BUFFER_GEOMETRY, width, height);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         SWLOGE("NativeWindow Set Buffer Geometry width:%{public}d,height:%{public}d failed: %{public}d", width, height,
             err);
         return VK_ERROR_SURFACE_LOST_KHR;
@@ -622,14 +622,14 @@ VKAPI_ATTR VkResult SetWindowTransform(NativeWindow* window, const VkSwapchainCr
         return VK_ERROR_SURFACE_LOST_KHR;
     }
     int err = NativeWindowHandleOpt(window, SET_TRANSFORM, transformType);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         SWLOGE("NativeWindow Set Transform failed: %{public}d", err);
         return VK_ERROR_SURFACE_LOST_KHR;
     }
 
     OH_NativeBuffer_TransformType transformHint = NATIVEBUFFER_ROTATE_NONE;
     err = NativeWindowGetTransformHint(window, &transformHint);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         SWLOGE("NativeWindow get TransformHint failed, error num : %{public}d", err);
         return VK_ERROR_SURFACE_LOST_KHR;
     }
@@ -663,7 +663,7 @@ VKAPI_ATTR VkResult SetWindowBufferUsage(
     if (!userSetVkTransform) {
         OH_NativeBuffer_TransformType curWindowTransformType = NATIVEBUFFER_ROTATE_NONE;
         int err = NativeWindowGetTransformHint(window, &curWindowTransformType);
-        if (err != OHOS::GSERROR_OK) {
+        if (err != Keels::GSERROR_OK) {
             SWLOGE("NativeWindow Get TransformHint failed: %{public}d", err);
             return VK_ERROR_SURFACE_LOST_KHR;
         }
@@ -684,7 +684,7 @@ VKAPI_ATTR VkResult SetWindowBufferUsage(
         grallocUsage |= BUFFER_USAGE_PROTECTED;
     }
     int err = NativeWindowHandleOpt(window, SET_USAGE, grallocUsage);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         SWLOGE("NativeWindow Set Usage %{public}" PRIu64 " failed: %{public}d", grallocUsage, err);
         return VK_ERROR_SURFACE_LOST_KHR;
     }
@@ -698,7 +698,7 @@ VKAPI_ATTR VkResult SetWindowScalingMode(NativeWindow* window, OHScalingModeV2 s
     }
     SWLOGD("NativeWindow Set OHScalingMode is [%{public}d]", static_cast<int>(scalingMode));
     int err = OH_NativeWindow_NativeWindowSetScalingModeV2(window, scalingMode);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         SWLOGE(
             "NativeWindow Set ScalingMode[%{public}d] failed, error: %{public}d", static_cast<int>(scalingMode), err);
         return VK_ERROR_SURFACE_LOST_KHR;
@@ -824,7 +824,7 @@ VKAPI_ATTR VkResult CreateImages(uint32_t& numImages, Swapchain* swapchain, cons
         int fencefd = -1;
         // if NativeWindowRequestBuffer success, should close fencefd
         int err = NativeWindowRequestBuffer(window, &buffer, &fencefd);
-        if (err != OHOS::GSERROR_OK) {
+        if (err != Keels::GSERROR_OK) {
             SWLOGE("NativeWindow RequestBuffer[%{public}u] failed: (%{public}d)", i, err);
             result = VK_ERROR_SURFACE_LOST_KHR;
             break;
@@ -990,7 +990,7 @@ VKAPI_ATTR VkResult VKAPI_CALL AcquireNextImageKHR(VkDevice device, VkSwapchainK
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
     int fence = -1;
     int32_t ret = NativeWindowRequestBuffer(nativeWindow, &nativeWindowBuffer, &fence);
-    if (ret != OHOS::GSERROR_OK) {
+    if (ret != Keels::GSERROR_OK) {
         SWLOGE("NativeWindow RequestBuffer failed: (%{public}d)", ret);
         DebugMessageToUserCallback(
             VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT, ("RequestBuffer failed: " + std::to_string(ret)).c_str());
@@ -1008,7 +1008,7 @@ VKAPI_ATTR VkResult VKAPI_CALL AcquireNextImageKHR(VkDevice device, VkSwapchainK
 
     if (index == swapchain.numImages) {
         SWLOGD("NativeWindow RequestBuffer returned unrecognized buffer");
-        if (NativeWindowCancelBuffer(nativeWindow, nativeWindowBuffer) != OHOS::GSERROR_OK) {
+        if (NativeWindowCancelBuffer(nativeWindow, nativeWindowBuffer) != Keels::GSERROR_OK) {
             SWLOGE("NativeWindowCancelBuffer failed: (%{public}d)", ret);
         }
         SwapchainCloseFd(fence);
@@ -1019,7 +1019,7 @@ VKAPI_ATTR VkResult VKAPI_CALL AcquireNextImageKHR(VkDevice device, VkSwapchainK
         fenceDup = ::dup(fence);
         if (fenceDup == -1) {
             SWLOGE("dup NativeWindow requested fencefd failed, wait for signalled");
-            sptr<OHOS::SyncFence> syncFence = new OHOS::SyncFence(fence);
+            sptr<Keels::SyncFence> syncFence = new Keels::SyncFence(fence);
             syncFence->Wait(-1);
         }
     }
@@ -1027,7 +1027,7 @@ VKAPI_ATTR VkResult VKAPI_CALL AcquireNextImageKHR(VkDevice device, VkSwapchainK
     result = deviceLayerData->deviceDispatchTable->AcquireImageOHOS(
         device, swapchain.images[index].image, fenceDup, semaphore, vkFence);
     if (result != VK_SUCCESS) {
-        if (NativeWindowCancelBuffer(nativeWindow, nativeWindowBuffer) != OHOS::GSERROR_OK) {
+        if (NativeWindowCancelBuffer(nativeWindow, nativeWindowBuffer) != Keels::GSERROR_OK) {
             SWLOGE("NativeWindowCancelBuffer failed: (%{public}d)", ret);
         }
         swapchain.images[index].requested = false;
@@ -1059,7 +1059,7 @@ VkResult GetPhysicalDevicePresentRectanglesKHR(
     int32_t width = 0;
     int32_t height = 0;
     int err = NativeWindowHandleOpt(window, GET_BUFFER_GEOMETRY, &height, &width);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         SWLOGE("NativeWindow get buffer geometry failed: (%{public}d)", err);
     }
     pRects[0].offset.x = 0;
@@ -1139,7 +1139,7 @@ VkResult FlushBuffer(const VkPresentRegionKHR* region, struct Region::Rect* rect
     int32_t bufferWidth = 0;
     int32_t bufferHeight = 0;
     int err = NativeWindowHandleOpt(window, GET_BUFFER_GEOMETRY, &bufferHeight, &bufferWidth);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         SWLOGE("NativeWindow get buffer geometry failed, error num: %{public}d", err);
         return VK_ERROR_SURFACE_LOST_KHR;
     }
@@ -1163,7 +1163,7 @@ VkResult FlushBuffer(const VkPresentRegionKHR* region, struct Region::Rect* rect
     // the acquire fence will be close by BufferQueue module
     err = NativeWindowFlushBuffer(window, img.buffer, fence, localRegion);
     VkResult scResult = VK_SUCCESS;
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         SWLOGE("NativeWindow FlushBuffer failed: (%{public}d)", err);
         scResult = VK_ERROR_SURFACE_LOST_KHR;
     } else {
@@ -1175,7 +1175,7 @@ VkResult FlushBuffer(const VkPresentRegionKHR* region, struct Region::Rect* rect
         NativeWindowBuffer* buffer = nullptr;
         int fenceFd = -1;
         err = NativeWindowRequestBuffer(window, &buffer, &fenceFd);
-        if (err != OHOS::GSERROR_OK) {
+        if (err != Keels::GSERROR_OK) {
             scResult = VK_ERROR_SURFACE_LOST_KHR;
         } else if (img.buffer != buffer) {
             scResult = VK_ERROR_SURFACE_LOST_KHR;
@@ -1226,7 +1226,7 @@ VKAPI_ATTR VkResult VKAPI_CALL QueuePresentKHR(VkQueue queue, const VkPresentInf
         defaultAllocator->pfnFree(defaultAllocator->pUserData, rects);
     }
 #if USE_APS_IGAMESERVICE_FUNC
-    OHOS::GameService::VulkanSliceReport::GetInstance().ReportVulkanRender();
+    Keels::GameService::VulkanSliceReport::GetInstance().ReportVulkanRender();
 #endif
     return ret;
 }
@@ -1278,7 +1278,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateSurfaceOHOS(VkInstance instance, const VkSu
     NativeObjectReference(surface->window);
     surface->swapchainHandle = VK_NULL_HANDLE;
     int err = NativeWindowHandleOpt(pCreateInfo->window, GET_USAGE, &(surface->usage));
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         NativeObjectUnreference(surface->window);
         surface->~Surface();
         allocator->pfnFree(allocator->pUserData, surface);
@@ -1316,12 +1316,12 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceCapabilitiesKHR(
     if (surface != VK_NULL_HANDLE) {
         NativeWindow* window = SurfaceFromHandle(surface)->window;
         int err = NativeWindowHandleOpt(window, GET_BUFFER_GEOMETRY, &height, &width);
-        if (err != OHOS::GSERROR_OK) {
+        if (err != Keels::GSERROR_OK) {
             SWLOGE("NativeWindow get buffer geometry failed, error num : %{public}d", err);
             return VK_ERROR_SURFACE_LOST_KHR;
         }
         err = NativeWindowGetTransformHint(window, &transformHint);
-        if (err != OHOS::GSERROR_OK) {
+        if (err != Keels::GSERROR_OK) {
             SWLOGE("NativeWindow get TransformHint failed, error num : %{public}d", err);
             return VK_ERROR_SURFACE_LOST_KHR;
         }
@@ -1539,7 +1539,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateInstance(
         return result;
     }
 #if USE_APS_IGAMESERVICE_FUNC
-    OHOS::GameService::VulkanSliceReport::GetInstance().InitVulkanReport();
+    Keels::GameService::VulkanSliceReport::GetInstance().InitVulkanReport();
 #endif
 
     LayerData* instanceLayerData = GetLayerDataPtr(GetDispatchKey(*pInstance));

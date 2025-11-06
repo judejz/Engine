@@ -21,7 +21,7 @@
 
 #include "drawing_error_code.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -38,17 +38,17 @@ void NativeErrorCodeTest(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_ErrorCodeGet();
+    Keels_Drawing_ErrorCodeGet();
 }
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeErrorCodeTest(data, size);
+    Keels::Rosen::Drawing::NativeErrorCodeTest(data, size);
     return 0;
 }

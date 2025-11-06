@@ -24,7 +24,6 @@
 #include "base/geometry/ng/rect_t.h"
 #include "base/geometry/offset.h"
 #include "base/utils/utils.h"
-#include "core/components/menu/menu_component.h"
 #include "core/components/text_overlay/text_overlay_theme.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/pattern/menu/menu_layout_property.h"
@@ -35,7 +34,7 @@
 #include "core/pipeline/base/constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint32_t HIDDEN_HANDLE_TIMER_MS = 4000; // 4000ms
 } // namespace
@@ -781,4 +780,4 @@ void SelectOverlayPattern::OnDpiConfigurationUpdate()
     CHECK_NULL_VOID(host);
     host->UpdateToolBar(true, true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_ADAPTER_OHOS_VIBRATOR_VIBRATOR_IMPL_H
 #define FOUNDATION_ACE_ADAPTER_OHOS_VIBRATOR_VIBRATOR_IMPL_H
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class VibratorImpl {
 public:
     VibratorImpl() = delete;
@@ -28,6 +28,6 @@ private:
     static const char* GetFirstSupportedId();
     static const char* supportedEffectId;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_VIBRATOR_VIBRATOR_IMPL_H

@@ -23,7 +23,6 @@
 #include "base/image/drawing_lattice.h"
 #include "base/image/pixel_map.h"
 #include "base/memory/referenced.h"
-#include "core/components/box/drag_drop_event.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/border.h"
 #include "core/components/common/properties/color.h"
@@ -32,7 +31,7 @@
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "interfaces/inner_api/ace/ai/image_analyzer.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct ACE_FORCE_EXPORT ImageInfoConfig {
     std::shared_ptr<std::string> src;
     std::string bundleName;
@@ -92,7 +91,6 @@ public:
     virtual void SetOnDragMove(NG::OnDragDropFunc&& onDragMove) = 0;
     virtual void SetOnDrop(NG::OnDragDropFunc&& onDrop) = 0;
     virtual void SetCopyOption(const CopyOptions& copyOption) = 0;
-    virtual bool UpdateDragItemInfo(DragItemInfo& itemInfo) = 0;
     virtual void EnableAnalyzer(bool isEnableAnalyzer) = 0;
     virtual void SetImageAnalyzerConfig(const ImageAnalyzerConfig& config) = 0;
     virtual void SetImageAnalyzerConfig(void* config) = 0;
@@ -106,5 +104,5 @@ private:
     static std::unique_ptr<ImageModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_IMAGE_IMAGE_MODEL_H
