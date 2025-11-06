@@ -19,17 +19,18 @@
 #include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#include "core/components_ng/components_support.h"
 #ifdef RATING_SUPPORTED
 #include "core/components_ng/pattern/rating/rating_model_ng.h"
 #endif
 
-#ifdef RATING_SUPPORTED
-namespace {
-constexpr double RATING_SCORE_DEFAULT = 0;
-constexpr int32_t STARS_DEFAULT = 5;
-constexpr double STEPS_DEFAULT = 0.5;
-} // namespace
-#endif
+IF_RATING_SUPPORTED(
+    namespace {
+    constexpr double RATING_SCORE_DEFAULT = 0;
+    constexpr int32_t STARS_DEFAULT = 5;
+    constexpr double STEPS_DEFAULT = 0.5;
+    } // namespace
+)
 
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
@@ -37,47 +38,47 @@ using namespace Keels::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkRatingCreate(double rating, bool indicator)
 {
-#ifdef RATING_SUPPORTED
-    double ratnum = rating <= 0 ? RATING_SCORE_DEFAULT : rating;
-    RatingModel::GetInstance()->Create(ratnum, indicator);
-#endif
+    IF_RATING_SUPPORTED(
+        double ratnum = rating <= 0 ? RATING_SCORE_DEFAULT : rating;
+        RatingModel::GetInstance()->Create(ratnum, indicator);
+    )
 }
 
 void FfiOHOSAceFrameworkRatingSetStars(int32_t value)
 {
-#ifdef RATING_SUPPORTED
-    auto stars = value <= 0 ? STARS_DEFAULT : value;
-    RatingModel::GetInstance()->SetStars(stars);
-#endif
+    IF_RATING_SUPPORTED(
+        auto stars = value <= 0 ? STARS_DEFAULT : value;
+        RatingModel::GetInstance()->SetStars(stars);
+    )
 }
 
 void FfiOHOSAceFrameworkRatingSetStepSize(double value)
 {
-#ifdef RATING_SUPPORTED
-    static const double stepSizeMin = 0.1;
-    double stepSize = LessNotEqual(value, stepSizeMin) ? STEPS_DEFAULT : value;
-    RatingModel::GetInstance()->SetStepSize(stepSize);
-#endif
+    IF_RATING_SUPPORTED(
+        static const double stepSizeMin = 0.1;
+        double stepSize = LessNotEqual(value, stepSizeMin) ? STEPS_DEFAULT : value;
+        RatingModel::GetInstance()->SetStepSize(stepSize);
+    )
 }
 
 void FfiOHOSAceFrameworkRatingSetStarStyle(
     const char* backgroundUri, const char* foregroundUri, const char* secondaryUri)
 {
-#ifdef RATING_SUPPORTED
-    bool backgroundisempty = !(strlen(backgroundUri) != 0);
-    bool secondaryisempty = !(strlen(secondaryUri) != 0);
-    bool foregroundisempty = !(strlen(foregroundUri) != 0);
-    RatingModel::GetInstance()->SetForegroundSrc(foregroundUri, foregroundisempty);
-    RatingModel::GetInstance()->SetSecondarySrc(secondaryUri, secondaryisempty);
-    RatingModel::GetInstance()->SetBackgroundSrc(backgroundUri, backgroundisempty);
-#endif
+    IF_RATING_SUPPORTED(
+        bool backgroundisempty = !(strlen(backgroundUri) != 0);
+        bool secondaryisempty = !(strlen(secondaryUri) != 0);
+        bool foregroundisempty = !(strlen(foregroundUri) != 0);
+        RatingModel::GetInstance()->SetForegroundSrc(foregroundUri, foregroundisempty);
+        RatingModel::GetInstance()->SetSecondarySrc(secondaryUri, secondaryisempty);
+        RatingModel::GetInstance()->SetBackgroundSrc(backgroundUri, backgroundisempty);
+    )
 }
 
 void FfiOHOSAceFrameworkRatingSetOnChange(void (*callback)(double))
 {
-#ifdef RATING_SUPPORTED
-    auto onChange = [lambda = CJLambda::Create(callback)](const std::string& value) { lambda(std::stod(value)); };
-    RatingModel::GetInstance()->SetOnChange(onChange);
-#endif
+    IF_RATING_SUPPORTED(
+        auto onChange = [lambda = CJLambda::Create(callback)](const std::string& value) { lambda(std::stod(value)); };
+        RatingModel::GetInstance()->SetOnChange(onChange);
+    )
 }
 }

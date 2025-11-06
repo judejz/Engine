@@ -28,77 +28,77 @@ using namespace Keels::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkCounterCreate()
 {
-#ifdef COUNTER_SUPPORTED
-    CounterModel::GetInstance()->Create();
-#endif
+    IF_COUNTER_SUPPORTED(
+        CounterModel::GetInstance()->Create();
+    )
 }
 
 void FfiOHOSAceFrameworkCounterSetWidth(double value, int32_t unit)
 {
-#ifdef COUNTER_SUPPORTED
-    Dimension dValue(value, static_cast<DimensionUnit>(unit));
-    if (LessNotEqual(dValue.Value(), 0.0)) {
-        dValue.SetValue(0.0);
-    }
-    CounterModel::GetInstance()->SetWidth(dValue);
-#endif
+    IF_COUNTER_SUPPORTED(
+        Dimension dValue(value, static_cast<DimensionUnit>(unit));
+        if (LessNotEqual(dValue.Value(), 0.0)) {
+            dValue.SetValue(0.0);
+        }
+        CounterModel::GetInstance()->SetWidth(dValue);
+    )
 }
 
 void FfiOHOSAceFrameworkCounterSetHeight(double value, int32_t unit)
 {
-#ifdef COUNTER_SUPPORTED
-    Dimension dValue(value, static_cast<DimensionUnit>(unit));
-    if (LessNotEqual(dValue.Value(), 0.0)) {
-        dValue.SetValue(0.0);
-    }
-    CounterModel::GetInstance()->SetHeight(dValue);
-#endif
+    IF_COUNTER_SUPPORTED(
+        Dimension dValue(value, static_cast<DimensionUnit>(unit));
+        if (LessNotEqual(dValue.Value(), 0.0)) {
+            dValue.SetValue(0.0);
+        }
+        CounterModel::GetInstance()->SetHeight(dValue);
+    )
 }
 
 void FfiOHOSAceFrameworkCounterSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
-#ifdef COUNTER_SUPPORTED
-    FfiOHOSAceFrameworkCounterSetWidth(width, widthUnit);
-    FfiOHOSAceFrameworkCounterSetHeight(height, heightUnit);
-#endif
+    IF_COUNTER_SUPPORTED(
+        FfiOHOSAceFrameworkCounterSetWidth(width, widthUnit);
+        FfiOHOSAceFrameworkCounterSetHeight(height, heightUnit);
+    )
 }
 
 void FfiOHOSAceFrameworkCounterSetControlWidth(double value, int32_t unit)
 {
-#ifdef COUNTER_SUPPORTED
-    Dimension dValue(value, static_cast<DimensionUnit>(unit));
-    if (LessNotEqual(dValue.Value(), 0.0)) {
-        dValue.SetValue(0.0);
-    }
-    CounterModel::GetInstance()->SetControlWidth(dValue);
-#endif
+    IF_COUNTER_SUPPORTED(
+        Dimension dValue(value, static_cast<DimensionUnit>(unit));
+        if (LessNotEqual(dValue.Value(), 0.0)) {
+            dValue.SetValue(0.0);
+        }
+        CounterModel::GetInstance()->SetControlWidth(dValue);
+    )
 }
 
 void FfiOHOSAceFrameworkCounterSetStateChange(bool state)
 {
-#ifdef COUNTER_SUPPORTED
-    CounterModel::GetInstance()->SetStateChange(state);
-#endif
+    IF_COUNTER_SUPPORTED(
+        CounterModel::GetInstance()->SetStateChange(state);
+    )
 }
 
 void FfiOHOSAceFrameworkCounterSetBackgroundColor(uint32_t color)
 {
-#ifdef COUNTER_SUPPORTED
-    CounterModel::GetInstance()->SetBackgroundColor(Color(color));
-#endif
+    IF_COUNTER_SUPPORTED(
+        CounterModel::GetInstance()->SetBackgroundColor(Color(color));
+    )
 }
 
 void FfiOHOSAceFrameworkCounterSetOnInc(void (*callback)())
 {
-#ifdef COUNTER_SUPPORTED
-    CounterModel::GetInstance()->SetOnInc(CJLambda::Create(callback));
-#endif
+    IF_COUNTER_SUPPORTED(
+        CounterModel::GetInstance()->SetOnInc(CJLambda::Create(callback));
+    )
 }
 
 void FfiOHOSAceFrameworkCounterSetOnDec(void (*callback)())
 {
-#ifdef COUNTER_SUPPORTED
-    CounterModel::GetInstance()->SetOnDec(CJLambda::Create(callback));
-#endif
+    IF_COUNTER_SUPPORTED(
+        CounterModel::GetInstance()->SetOnDec(CJLambda::Create(callback));
+    )
 }
 }

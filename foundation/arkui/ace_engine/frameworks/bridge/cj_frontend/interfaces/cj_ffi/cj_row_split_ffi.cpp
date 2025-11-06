@@ -19,6 +19,7 @@
 #include "bridge/common/utils/utils.h"
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/common/container.h"
+#include "core/components_ng/components_support.h"
 #ifdef LINEAR_SPLIT_SUPPORTED
 #include "core/components_ng/pattern/linear_split/linear_split_model.h"
 #endif
@@ -31,34 +32,34 @@ using namespace Keels::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkRowSplitCreate()
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    LinearSplitModel::GetInstance()->Create(NG::SplitType::ROW_SPLIT);
-#endif
+    IF_LINEAR_SPLIT_SUPPORTED(
+        LinearSplitModel::GetInstance()->Create(NG::SplitType::ROW_SPLIT);
+    )
 }
 
 void FfiOHOSAceFrameworkRowSplitResizeable(bool resizeable)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::ROW_SPLIT, resizeable);
-#endif
+    IF_LINEAR_SPLIT_SUPPORTED(
+        LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::ROW_SPLIT, resizeable);
+    )
 }
 
 void FfiOHOSAceFrameworkRowSplitClip(bool isClip)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    ViewAbstractModel::GetInstance()->SetClipEdge(isClip);
-#endif
+    IF_LINEAR_SPLIT_SUPPORTED(
+        ViewAbstractModel::GetInstance()->SetClipEdge(isClip);
+    )
 }
 
 void FfiOHOSAceFrameworkRowSplitClipByShape(int64_t shapeId)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
-    if (context != nullptr) {
-        ViewAbstractModel::GetInstance()->SetClipShape(context->GetBasicShape());
-    } else {
-        LOGE("set clip error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
-    }
-#endif
+    IF_LINEAR_SPLIT_SUPPORTED(
+        auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
+        if (context != nullptr) {
+            ViewAbstractModel::GetInstance()->SetClipShape(context->GetBasicShape());
+        } else {
+            LOGE("set clip error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
+        }
+    )
 }
 }

@@ -20,6 +20,7 @@
 #include "base/utils/utils.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/event/touch_event.h"
 #include "core/components_ng/pattern/custom/custom_node_base.h"
 #include "core/components_ng/pattern/list/list_pattern.h"
@@ -157,18 +158,18 @@ void StateStyleManager::GetCustomNode(RefPtr<CustomNodeBase>& customNode, RefPtr
     }
     auto parent = node->GetParent();
     while (parent) {
-#ifdef NAVIGATION_SUPPORTED
-        if (AceType::InstanceOf<NavDestinationGroupNode>(parent)) {
-            auto navDestinationGroupNode = DynamicCast<NavDestinationGroupNode>(parent);
-            CHECK_NULL_VOID(navDestinationGroupNode);
-            customNode = navDestinationGroupNode->GetNavDestinationCustomNode();
-            if (customNode && customNode->FireHasNodeUpdateFunc(nodeId)) {
-                TAG_LOGI(AceLogTag::ACE_STATE_STYLE, "Find customNode from Navgation: %{public}s",
-                    customNode->GetJSViewName().c_str());
-                return;
+        IF_NAVIGATION_SUPPORTED(
+            if (AceType::InstanceOf<NavDestinationGroupNode>(parent)) {
+                auto navDestinationGroupNode = DynamicCast<NavDestinationGroupNode>(parent);
+                CHECK_NULL_VOID(navDestinationGroupNode);
+                customNode = navDestinationGroupNode->GetNavDestinationCustomNode();
+                if (customNode && customNode->FireHasNodeUpdateFunc(nodeId)) {
+                    TAG_LOGI(AceLogTag::ACE_STATE_STYLE, "Find customNode from Navgation: %{public}s",
+                        customNode->GetJSViewName().c_str());
+                    return;
+                }
             }
-        }
-#endif
+        )
 
         auto parentFrameNode = DynamicCast<FrameNode>(parent);
         auto parentPattern = parentFrameNode ? parentFrameNode->GetPattern<PopupBasePattern>() : nullptr;

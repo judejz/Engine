@@ -154,26 +154,26 @@ bool ScrollablePattern::OnScrollCallback(float offset, int32_t source)
 
 void ScrollablePattern::ProcessNavBarReactOnStart()
 {
-#ifdef NAVIGATION_SUPPORTED
-    CHECK_NULL_VOID(navBarPattern_);
-    navBarPattern_->OnCoordScrollStart();
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        CHECK_NULL_VOID(navBarPattern_);
+        navBarPattern_->OnCoordScrollStart();
+    )
 }
 
 float ScrollablePattern::ProcessNavBarReactOnUpdate(float offset)
 {
-#ifdef NAVIGATION_SUPPORTED
-    CHECK_NULL_RETURN(navBarPattern_, false);
-    return navBarPattern_->OnCoordScrollUpdate(offset);
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        CHECK_NULL_RETURN(navBarPattern_, false);
+        return navBarPattern_->OnCoordScrollUpdate(offset);
+    )
 }
 
 void ScrollablePattern::ProcessNavBarReactOnEnd()
 {
-#ifdef NAVIGATION_SUPPORTED
-    CHECK_NULL_VOID(navBarPattern_);
-    navBarPattern_->OnCoordScrollEnd();
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        CHECK_NULL_VOID(navBarPattern_);
+        navBarPattern_->OnCoordScrollEnd();
+    )
 }
 
 bool ScrollablePattern::OnScrollPosition(double& offset, int32_t source)
@@ -300,52 +300,52 @@ ModalSheetCoordinationMode ScrollablePattern::CoordinateWithSheet(double& offset
 
 bool ScrollablePattern::CoordinateWithNavigation(double& offset, int32_t source, bool isAtTop)
 {
-#ifdef NAVIGATION_SUPPORTED
-    if (source == SCROLL_FROM_START) {
-        GetParentNavigation();
-        CHECK_NULL_RETURN(navBarPattern_, false);
-        if (isAtTop && Positive(offset)) {
-            // Starting coordinating scroll at the beginning of scrolling.
+    IF_NAVIGATION_SUPPORTED(
+        if (source == SCROLL_FROM_START) {
+            GetParentNavigation();
+            CHECK_NULL_RETURN(navBarPattern_, false);
+            if (isAtTop && Positive(offset)) {
+                // Starting coordinating scroll at the beginning of scrolling.
+                isReactInParentMovement_ = true;
+                ProcessNavBarReactOnStart();
+            }
+            return false;
+        }
+        
+        CHECK_NULL_RETURN(navBarPattern_ && navBarPattern_->NeedCoordWithScroll(), false);
+        
+        auto overOffsets = GetOverScrollOffset(offset);
+        float offsetRemain = 0.0f;
+        float offsetCoordinate = offset;
+        
+        if (!isReactInParentMovement_ && NeedCoordinateScrollWithNavigation(offset, source, overOffsets)) {
+            // Starting coordinating scroll during sliding or flipping.
             isReactInParentMovement_ = true;
             ProcessNavBarReactOnStart();
         }
-        return false;
-    }
-
-    CHECK_NULL_RETURN(navBarPattern_ && navBarPattern_->NeedCoordWithScroll(), false);
-
-    auto overOffsets = GetOverScrollOffset(offset);
-    float offsetRemain = 0.0f;
-    float offsetCoordinate = offset;
-
-    if (!isReactInParentMovement_ && NeedCoordinateScrollWithNavigation(offset, source, overOffsets)) {
-        // Starting coordinating scroll during sliding or flipping.
-        isReactInParentMovement_ = true;
-        ProcessNavBarReactOnStart();
-    }
-
-    if (isReactInParentMovement_) {
-        if (Positive(offset)) {
-            offsetRemain = offset - overOffsets.start;
-            offsetCoordinate = overOffsets.start;
+        
+        if (isReactInParentMovement_) {
+            if (Positive(offset)) {
+                offsetRemain = offset - overOffsets.start;
+                offsetCoordinate = overOffsets.start;
+            }
+            float handledByNav = ProcessNavBarReactOnUpdate(offsetCoordinate);
+            if (NearEqual(handledByNav, offsetCoordinate) && !NearZero(offset)) {
+                // All offsets are handled by Navigation, list cannot scroll over.
+                SetCanOverScroll(false);
+                offset = offsetRemain;
+            } else {
+                offset = offsetRemain + (offsetCoordinate - handledByNav);
+            }
+        
+            if (Negative(offset) && (source == SCROLL_FROM_ANIMATION_SPRING || !isAtTop)) {
+                // When rebounding form scrolling over, trigger the ProcessNavBarReactOnEnd callback.
+                isReactInParentMovement_ = false;
+                ProcessNavBarReactOnEnd();
+            }
         }
-        float handledByNav = ProcessNavBarReactOnUpdate(offsetCoordinate);
-        if (NearEqual(handledByNav, offsetCoordinate) && !NearZero(offset)) {
-            // All offsets are handled by Navigation, list cannot scroll over.
-            SetCanOverScroll(false);
-            offset = offsetRemain;
-        } else {
-            offset = offsetRemain + (offsetCoordinate - handledByNav);
-        }
-
-        if (Negative(offset) && (source == SCROLL_FROM_ANIMATION_SPRING || !isAtTop)) {
-            // When rebounding form scrolling over, trigger the ProcessNavBarReactOnEnd callback.
-            isReactInParentMovement_ = false;
-            ProcessNavBarReactOnEnd();
-        }
-    }
-
-#endif
+        
+    )
     return false;
 }
 
@@ -973,34 +973,34 @@ void ScrollablePattern::SetMaxFlingVelocity(double max)
 
 void ScrollablePattern::GetParentNavigation()
 {
-#ifdef NAVIGATION_SUPPORTED
-    if (navBarPattern_) {
-        return;
-    }
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    if ((host->GetTag() != V2::LIST_ETS_TAG) && (host->GetTag() != V2::GRID_ETS_TAG) &&
-        (host->GetTag() != V2::SCROLL_ETS_TAG)) {
-        return;
-    }
-    for (auto parent = host->GetParent(); parent != nullptr; parent = parent->GetParent()) {
-        RefPtr<FrameNode> frameNode = AceType::DynamicCast<FrameNode>(parent);
-        if (!frameNode) {
-            continue;
+    IF_NAVIGATION_SUPPORTED(
+        if (navBarPattern_) {
+            return;
         }
-        if ((frameNode->GetTag() == V2::LIST_ETS_TAG) || (frameNode->GetTag() == V2::GRID_ETS_TAG) ||
-            (frameNode->GetTag() == V2::SCROLL_ETS_TAG)) {
-            break;
+        auto host = GetHost();
+        CHECK_NULL_VOID(host);
+        if ((host->GetTag() != V2::LIST_ETS_TAG) && (host->GetTag() != V2::GRID_ETS_TAG) &&
+            (host->GetTag() != V2::SCROLL_ETS_TAG)) {
+            return;
         }
-        navBarPattern_ = frameNode->GetPattern<NavBarPattern>();
-        if (!navBarPattern_) {
-            continue;
+        for (auto parent = host->GetParent(); parent != nullptr; parent = parent->GetParent()) {
+            RefPtr<FrameNode> frameNode = AceType::DynamicCast<FrameNode>(parent);
+            if (!frameNode) {
+                continue;
+            }
+            if ((frameNode->GetTag() == V2::LIST_ETS_TAG) || (frameNode->GetTag() == V2::GRID_ETS_TAG) ||
+                (frameNode->GetTag() == V2::SCROLL_ETS_TAG)) {
+                break;
+            }
+            navBarPattern_ = frameNode->GetPattern<NavBarPattern>();
+            if (!navBarPattern_) {
+                continue;
+            }
+            return;
         }
+        navBarPattern_ = nullptr;
         return;
-    }
-    navBarPattern_ = nullptr;
-    return;
-#endif
+    )
 }
 
 void ScrollablePattern::GetParentModalSheet()

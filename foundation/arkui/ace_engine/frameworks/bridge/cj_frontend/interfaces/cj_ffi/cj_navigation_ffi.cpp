@@ -26,145 +26,145 @@
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
 
-#ifdef NAVIGATION_SUPPORTED
-namespace Keels::Ace {
-
-void ParseBarItems(const std::vector<NavigationItem>& items, std::vector<NG::BarItem>& barItems)
-{
-    for (size_t i = 0; i < items.size(); i++) {
-        NG::BarItem toolBarItem;
-        toolBarItem.text = items[i].value;
-        toolBarItem.icon = items[i].icon;
-        auto builderFunc = items[i].builder;
-        auto onItemClick = [func = std::move(builderFunc)]() { func(); };
-        LOGD("ParseBarItems text: %{public}s, icon: %{public}s", toolBarItem.text->c_str(), toolBarItem.icon->c_str());
-        toolBarItem.action = onItemClick;
-        barItems.push_back(toolBarItem);
+IF_NAVIGATION_SUPPORTED(
+    namespace Keels::Ace {
+    
+    void ParseBarItems(const std::vector<NavigationItem>& items, std::vector<NG::BarItem>& barItems)
+    {
+        for (size_t i = 0; i < items.size(); i++) {
+            NG::BarItem toolBarItem;
+            toolBarItem.text = items[i].value;
+            toolBarItem.icon = items[i].icon;
+            auto builderFunc = items[i].builder;
+            auto onItemClick = [func = std::move(builderFunc)]() { func(); };
+            LOGD("ParseBarItems text: %{public}s, icon: %{public}s", toolBarItem.text->c_str(), toolBarItem.icon->c_str());
+            toolBarItem.action = onItemClick;
+            barItems.push_back(toolBarItem);
+        }
     }
-}
-
-} // namespace Keels::Ace
-#endif
+    
+    } // namespace Keels::Ace
+)
 
 extern "C" {
 void FfiOHOSAceFrameworkNavigationCreate()
 {
-#ifdef NAVIGATION_SUPPORTED
-    NavigationModel::GetInstance()->Create();
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        NavigationModel::GetInstance()->Create();
+    )
 }
 
 void FfiOHOSAceFrameworkNavigationSetTitle(const char* title)
 {
-#ifdef NAVIGATION_SUPPORTED
-    NavigationModel::GetInstance()->SetTitle(title);
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        NavigationModel::GetInstance()->SetTitle(title);
+    )
 }
 
 void FfiOHOSAceFrameworkNavigationSetTitleWithBuilder(void (*builder)())
 {
-#ifdef NAVIGATION_SUPPORTED
-    auto builderFunc = CJLambda::Create(builder);
-    RefPtr<NG::UINode> customNode;
-    {
-        NG::ScopedViewStackProcessor builderViewStackProcessor;
-        builderFunc();
-        customNode = NG::ViewStackProcessor::GetInstance()->Finish();
-    }
-    NavigationModel::GetInstance()->SetCustomTitle(customNode);
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        auto builderFunc = CJLambda::Create(builder);
+        RefPtr<NG::UINode> customNode;
+        {
+            NG::ScopedViewStackProcessor builderViewStackProcessor;
+            builderFunc();
+            customNode = NG::ViewStackProcessor::GetInstance()->Finish();
+        }
+        NavigationModel::GetInstance()->SetCustomTitle(customNode);
+    )
 }
 
 void FfiOHOSAceFrameworkNavigationSetSubTitle(const char* subTitle)
 {
-#ifdef NAVIGATION_SUPPORTED
-    NavigationModel::GetInstance()->SetSubtitle(subTitle);
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        NavigationModel::GetInstance()->SetSubtitle(subTitle);
+    )
 }
 
 void FfiOHOSAceFrameworkNavigationSetMenus(VectorNavigationItemHandle menus)
 {
-#ifdef NAVIGATION_SUPPORTED
-    const auto& menuVector = *reinterpret_cast<std::vector<NavigationItem>*>(menus);
-    std::vector<NG::BarItem> menuItems;
-    ParseBarItems(menuVector, menuItems);
-    NavigationModel::GetInstance()->SetMenuItems(std::move(menuItems));
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        const auto& menuVector = *reinterpret_cast<std::vector<NavigationItem>*>(menus);
+        std::vector<NG::BarItem> menuItems;
+        ParseBarItems(menuVector, menuItems);
+        NavigationModel::GetInstance()->SetMenuItems(std::move(menuItems));
+    )
 }
 
 void FfiOHOSAceFrameworkNavigationSetMenusWithBuilder(void (*builder)())
 {
-#ifdef NAVIGATION_SUPPORTED
-    auto builderFunc = CJLambda::Create(builder);
-    RefPtr<NG::UINode> customNode;
-    {
-        NG::ScopedViewStackProcessor builderViewStackProcessor;
-        builderFunc();
-        customNode = NG::ViewStackProcessor::GetInstance()->Finish();
-    }
-    NavigationModel::GetInstance()->SetCustomMenu(customNode);
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        auto builderFunc = CJLambda::Create(builder);
+        RefPtr<NG::UINode> customNode;
+        {
+            NG::ScopedViewStackProcessor builderViewStackProcessor;
+            builderFunc();
+            customNode = NG::ViewStackProcessor::GetInstance()->Finish();
+        }
+        NavigationModel::GetInstance()->SetCustomMenu(customNode);
+    )
 }
 
 void FfiOHOSAceFrameworkNavigationSetTitleMode(int32_t titleMode)
 {
-#ifdef NAVIGATION_SUPPORTED
-    NavigationModel::GetInstance()->SetTitleMode(static_cast<NG::NavigationTitleMode>(titleMode));
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        NavigationModel::GetInstance()->SetTitleMode(static_cast<NG::NavigationTitleMode>(titleMode));
+    )
 }
 
 void FfiOHOSAceFrameworkNavigationSetToolBar(VectorNavigationItemHandle toolBars)
 {
-#ifdef NAVIGATION_SUPPORTED
-    const auto& toolBarVector = *reinterpret_cast<std::vector<NavigationItem>*>(toolBars);
-    std::vector<NG::BarItem> toolBarItems;
-    ParseBarItems(toolBarVector, toolBarItems);
-    NavigationModel::GetInstance()->SetToolBarItems(std::move(toolBarItems));
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        const auto& toolBarVector = *reinterpret_cast<std::vector<NavigationItem>*>(toolBars);
+        std::vector<NG::BarItem> toolBarItems;
+        ParseBarItems(toolBarVector, toolBarItems);
+        NavigationModel::GetInstance()->SetToolBarItems(std::move(toolBarItems));
+    )
 }
 
 void FfiOHOSAceFrameworkNavigationSetToolBarWithBuilder(void (*builder)())
 {
-#ifdef NAVIGATION_SUPPORTED
-    auto builderFunc = CJLambda::Create(builder);
-    RefPtr<NG::UINode> customNode;
-    {
-        NG::ScopedViewStackProcessor builderViewStackProcessor;
-        builderFunc();
-        customNode = NG::ViewStackProcessor::GetInstance()->Finish();
-    }
-    NavigationModel::GetInstance()->SetCustomToolBar(customNode);
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        auto builderFunc = CJLambda::Create(builder);
+        RefPtr<NG::UINode> customNode;
+        {
+            NG::ScopedViewStackProcessor builderViewStackProcessor;
+            builderFunc();
+            customNode = NG::ViewStackProcessor::GetInstance()->Finish();
+        }
+        NavigationModel::GetInstance()->SetCustomToolBar(customNode);
+    )
 }
 
 void FfiOHOSAceFrameworkNavigationSetHideToolBar(bool isHide)
 {
-#ifdef NAVIGATION_SUPPORTED
-    NavigationModel::GetInstance()->SetHideToolBar(isHide);
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        NavigationModel::GetInstance()->SetHideToolBar(isHide);
+    )
 }
 
 void FfiOHOSAceFrameworkNavigationSetHideTitleBar(bool isHide)
 {
-#ifdef NAVIGATION_SUPPORTED
-    NavigationModel::GetInstance()->SetHideTitleBar(isHide);
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        NavigationModel::GetInstance()->SetHideTitleBar(isHide);
+    )
 }
 
 void FfiOHOSAceFrameworkNavigationSetHideBackButton(bool isHide)
 {
-#ifdef NAVIGATION_SUPPORTED
-    NavigationModel::GetInstance()->SetHideBackButton(isHide);
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        NavigationModel::GetInstance()->SetHideBackButton(isHide);
+    )
 }
 
 void FfiOHOSAceFrameworkNavigationSetOnTitleModeChanged(void (*callback)(int32_t))
 {
-#ifdef NAVIGATION_SUPPORTED
-    auto onChange = CJLambda::Create(callback);
-    auto onTitleModeChange = [func = std::move(onChange)](
-                                 NG::NavigationTitleMode mode) { func(static_cast<int32_t>(mode)); };
-    NavigationModel::GetInstance()->SetOnTitleModeChange(std::move(onTitleModeChange), [](auto) {});
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        auto onChange = CJLambda::Create(callback);
+        auto onTitleModeChange = [func = std::move(onChange)](
+                                     NG::NavigationTitleMode mode) { func(static_cast<int32_t>(mode)); };
+        NavigationModel::GetInstance()->SetOnTitleModeChange(std::move(onTitleModeChange), [](auto) {});
+    )
 }
 }

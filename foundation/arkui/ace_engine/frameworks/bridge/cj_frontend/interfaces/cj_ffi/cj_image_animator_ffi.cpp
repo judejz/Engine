@@ -25,169 +25,169 @@
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
 
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-namespace {
-
-const std::vector<Animator::Status> ANIMATOR_STATUS = { Animator::Status::IDLE, Animator::Status::RUNNING,
-    Animator::Status::PAUSED, Animator::Status::STOPPED };
-const std::vector<FillMode> FILL_MODES = { FillMode::NONE, FillMode::FORWARDS, FillMode::BACKWARDS, FillMode::BOTH };
-
-void ParseImages(const FfiImage& ffiImages, ImageProperties& imageProperties)
-{
-    imageProperties.src = ffiImages.src;
-    imageProperties.duration = ffiImages.duration;
-
-    Dimension widthDime(ffiImages.width, static_cast<DimensionUnit>(ffiImages.widthUnit));
-    Dimension heightDime(ffiImages.height, static_cast<DimensionUnit>(ffiImages.heightUnit));
-    Dimension topDime(ffiImages.top, static_cast<DimensionUnit>(ffiImages.topUnit));
-    Dimension leftDime(ffiImages.left, static_cast<DimensionUnit>(ffiImages.leftUnit));
-
-    imageProperties.width = widthDime;
-    imageProperties.height = heightDime;
-    imageProperties.top = topDime;
-    imageProperties.left = leftDime;
-}
-
-} // namespace
-#endif
+IF_IMAGE_ANIMATOR_SUPPORTED(
+    namespace {
+    
+    const std::vector<Animator::Status> ANIMATOR_STATUS = { Animator::Status::IDLE, Animator::Status::RUNNING,
+        Animator::Status::PAUSED, Animator::Status::STOPPED };
+    const std::vector<FillMode> FILL_MODES = { FillMode::NONE, FillMode::FORWARDS, FillMode::BACKWARDS, FillMode::BOTH };
+    
+    void ParseImages(const FfiImage& ffiImages, ImageProperties& imageProperties)
+    {
+        imageProperties.src = ffiImages.src;
+        imageProperties.duration = ffiImages.duration;
+    
+        Dimension widthDime(ffiImages.width, static_cast<DimensionUnit>(ffiImages.widthUnit));
+        Dimension heightDime(ffiImages.height, static_cast<DimensionUnit>(ffiImages.heightUnit));
+        Dimension topDime(ffiImages.top, static_cast<DimensionUnit>(ffiImages.topUnit));
+        Dimension leftDime(ffiImages.left, static_cast<DimensionUnit>(ffiImages.leftUnit));
+    
+        imageProperties.width = widthDime;
+        imageProperties.height = heightDime;
+        imageProperties.top = topDime;
+        imageProperties.left = leftDime;
+    }
+    
+    } // namespace
+)
 
 extern "C" {
 void FfiOHOSAceFrameworkImageAnimatorCreate()
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    ImageAnimatorModel::GetInstance()->Create();
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        ImageAnimatorModel::GetInstance()->Create();
+    )
 }
 
 void FfiOHOSAceFrameworkImageAnimatorSetImages(VectorFfiImageHandle vecContent)
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    auto imagesVec = *reinterpret_cast<std::vector<FfiImage>*>(vecContent);
-    std::vector<ImageProperties> images;
-    for (size_t i = 0; i < imagesVec.size(); ++i) {
-        ImageProperties imageProperties;
-        ParseImages(imagesVec[i], imageProperties);
-        images.push_back(imageProperties);
-    }
-    ImageAnimatorModel::GetInstance()->SetImages(std::move(images));
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        auto imagesVec = *reinterpret_cast<std::vector<FfiImage>*>(vecContent);
+        std::vector<ImageProperties> images;
+        for (size_t i = 0; i < imagesVec.size(); ++i) {
+            ImageProperties imageProperties;
+            ParseImages(imagesVec[i], imageProperties);
+            images.push_back(imageProperties);
+        }
+        ImageAnimatorModel::GetInstance()->SetImages(std::move(images));
+    )
 }
 
 void FfiOHOSAceFrameworkImageAnimatorSetState(int32_t state)
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    if (!Utils::CheckParamsValid(state, ANIMATOR_STATUS.size())) {
-        LOGE("invalid value for animator state");
-        return;
-    }
-    ImageAnimatorModel::GetInstance()->SetState(static_cast<int32_t>(ANIMATOR_STATUS[state]));
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        if (!Utils::CheckParamsValid(state, ANIMATOR_STATUS.size())) {
+            LOGE("invalid value for animator state");
+            return;
+        }
+        ImageAnimatorModel::GetInstance()->SetState(static_cast<int32_t>(ANIMATOR_STATUS[state]));
+    )
 }
 
 void FfiOHOSAceFrameworkImageAnimatorSetDuration(int32_t duration)
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    ImageAnimatorModel::GetInstance()->SetDuration(duration);
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        ImageAnimatorModel::GetInstance()->SetDuration(duration);
+    )
 }
 
 void FfiOHOSAceFrameworkImageAnimatorSetReverse(bool isReverse)
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    ImageAnimatorModel::GetInstance()->SetIsReverse(isReverse);
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        ImageAnimatorModel::GetInstance()->SetIsReverse(isReverse);
+    )
 }
 
 void FfiOHOSAceFrameworkImageAnimatorSetFixedSize(bool fixedSize)
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    ImageAnimatorModel::GetInstance()->SetFixedSize(fixedSize);
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        ImageAnimatorModel::GetInstance()->SetFixedSize(fixedSize);
+    )
 }
 
 void FfiOHOSAceFrameworkImageAnimatorSetPreDecode(int32_t preDecode)
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    ImageAnimatorModel::GetInstance()->SetPreDecode(preDecode);
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        ImageAnimatorModel::GetInstance()->SetPreDecode(preDecode);
+    )
 }
 
 void FfiOHOSAceFrameworkImageAnimatorSetFillMode(int32_t mode)
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    if (!Utils::CheckParamsValid(mode, FILL_MODES.size())) {
-        LOGE("invalid value for animator fillMode");
-        return;
-    }
-    ImageAnimatorModel::GetInstance()->SetFillMode(static_cast<int32_t>(FILL_MODES[mode]));
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        if (!Utils::CheckParamsValid(mode, FILL_MODES.size())) {
+            LOGE("invalid value for animator fillMode");
+            return;
+        }
+        ImageAnimatorModel::GetInstance()->SetFillMode(static_cast<int32_t>(FILL_MODES[mode]));
+    )
 }
 
 void FfiOHOSAceFrameworkImageAnimatorSetIterations(int32_t iteration)
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    ImageAnimatorModel::GetInstance()->SetIteration(iteration);
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        ImageAnimatorModel::GetInstance()->SetIteration(iteration);
+    )
 }
 
 void FfiOHOSAceFrameworkImageAnimatorOnStart(void (*callback)())
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    ImageAnimatorModel::GetInstance()->SetOnStart(CJLambda::Create(callback));
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        ImageAnimatorModel::GetInstance()->SetOnStart(CJLambda::Create(callback));
+    )
 }
 
 void FfiOHOSAceFrameworkImageAnimatorOnPause(void (*callback)())
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    ImageAnimatorModel::GetInstance()->SetOnPause(CJLambda::Create(callback));
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        ImageAnimatorModel::GetInstance()->SetOnPause(CJLambda::Create(callback));
+    )
 }
 
 void FfiOHOSAceFrameworkImageAnimatorOnRepeat(void (*callback)())
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    ImageAnimatorModel::GetInstance()->SetOnRepeat(CJLambda::Create(callback));
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        ImageAnimatorModel::GetInstance()->SetOnRepeat(CJLambda::Create(callback));
+    )
 }
 
 void FfiOHOSAceFrameworkImageAnimatorOnCancel(void (*callback)())
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    ImageAnimatorModel::GetInstance()->SetOnCancel(CJLambda::Create(callback));
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        ImageAnimatorModel::GetInstance()->SetOnCancel(CJLambda::Create(callback));
+    )
 }
 
 void FfiOHOSAceFrameworkImageAnimatorOnFinish(void (*callback)())
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    ImageAnimatorModel::GetInstance()->SetOnFinish(CJLambda::Create(callback));
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        ImageAnimatorModel::GetInstance()->SetOnFinish(CJLambda::Create(callback));
+    )
 }
 
 VectorFfiImageHandle FfiCJCreateVectorFfiImage(int64_t size)
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    LOGE("Create FfiImage Vector");
-    return new std::vector<FfiImage>(size);
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        LOGE("Create FfiImage Vector");
+        return new std::vector<FfiImage>(size);
+    )
 }
 
 void FfiCJVectorFfiImageSetElement(VectorFfiImageHandle vec, int64_t index, FfiImage image)
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    LOGI("FfiImage Vector Set Element");
-    auto actualVec = reinterpret_cast<std::vector<FfiImage>*>(vec);
-    (*actualVec)[index] = image;
-    LOGI("FfiImage Vector Set Element Success");
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        LOGI("FfiImage Vector Set Element");
+        auto actualVec = reinterpret_cast<std::vector<FfiImage>*>(vec);
+        (*actualVec)[index] = image;
+        LOGI("FfiImage Vector Set Element Success");
+    )
 }
 
 void FfiCJVectorFfiImageDelete(VectorFfiImageHandle vec)
 {
-#ifdef IMAGE_ANIMATOR_SUPPORTED
-    auto actualVec = reinterpret_cast<std::vector<FfiImage>*>(vec);
-    delete actualVec;
-#endif
+    IF_IMAGE_ANIMATOR_SUPPORTED(
+        auto actualVec = reinterpret_cast<std::vector<FfiImage>*>(vec);
+        delete actualVec;
+    )
 }
 }

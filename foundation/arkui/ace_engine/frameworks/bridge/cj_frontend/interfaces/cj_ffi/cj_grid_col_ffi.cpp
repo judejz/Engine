@@ -22,128 +22,128 @@
 
 using namespace Keels::Ace;
 
-#ifdef GRID_SUPPORTED
-namespace {
-constexpr size_t MAX_NUMBER_BREAKPOINT = 6;
-
-void InheritGridContainerSize(const RefPtr<V2::GridContainerSize>& gridContainerSize,
-    std::optional<int32_t> (&containerSizeArray)[MAX_NUMBER_BREAKPOINT], int32_t defaultVal)
-{
-    if (!containerSizeArray[0].has_value()) {
-        containerSizeArray[0] = defaultVal;
-    }
-    for (size_t i = 1; i < MAX_NUMBER_BREAKPOINT; i++) {
-        if (!containerSizeArray[i].has_value()) {
-            containerSizeArray[i] = containerSizeArray[i - 1].value();
+IF_GRID_SUPPORTED(
+    namespace {
+    constexpr size_t MAX_NUMBER_BREAKPOINT = 6;
+    
+    void InheritGridContainerSize(const RefPtr<V2::GridContainerSize>& gridContainerSize,
+        std::optional<int32_t> (&containerSizeArray)[MAX_NUMBER_BREAKPOINT], int32_t defaultVal)
+    {
+        if (!containerSizeArray[0].has_value()) {
+            containerSizeArray[0] = defaultVal;
         }
+        for (size_t i = 1; i < MAX_NUMBER_BREAKPOINT; i++) {
+            if (!containerSizeArray[i].has_value()) {
+                containerSizeArray[i] = containerSizeArray[i - 1].value();
+            }
+        }
+        int32_t index = 0;
+        gridContainerSize->xs = containerSizeArray[index++].value();
+        gridContainerSize->sm = containerSizeArray[index++].value();
+        gridContainerSize->md = containerSizeArray[index++].value();
+        gridContainerSize->lg = containerSizeArray[index++].value();
+        gridContainerSize->xl = containerSizeArray[index++].value();
+        gridContainerSize->xxl = containerSizeArray[index].value();
     }
-    int32_t index = 0;
-    gridContainerSize->xs = containerSizeArray[index++].value();
-    gridContainerSize->sm = containerSizeArray[index++].value();
-    gridContainerSize->md = containerSizeArray[index++].value();
-    gridContainerSize->lg = containerSizeArray[index++].value();
-    gridContainerSize->xl = containerSizeArray[index++].value();
-    gridContainerSize->xxl = containerSizeArray[index].value();
-}
-
-RefPtr<V2::GridContainerSize> ParserGridContainerSize(int32_t columnNumber, int32_t defaultVal)
-{
-    auto gridContainerSize = columnNumber >= 0 ? AceType::MakeRefPtr<V2::GridContainerSize>(columnNumber)
-                                               : AceType::MakeRefPtr<V2::GridContainerSize>(defaultVal);
-    return gridContainerSize;
-}
-
-RefPtr<V2::GridContainerSize> ParserGridContainerSize(GridRowColumnOption columnNumber, int32_t defaultVal)
-{
-    auto gridContainerSize = AceType::MakeRefPtr<V2::GridContainerSize>(defaultVal);
-    std::optional<int32_t> containerSizeArray[MAX_NUMBER_BREAKPOINT];
-    int32_t index = 0;
-    containerSizeArray[index++] = columnNumber.xs;
-    containerSizeArray[index++] = columnNumber.sm;
-    containerSizeArray[index++] = columnNumber.md;
-    containerSizeArray[index++] = columnNumber.lg;
-    containerSizeArray[index++] = columnNumber.xl;
-    containerSizeArray[index] = columnNumber.xxl;
-    InheritGridContainerSize(gridContainerSize, containerSizeArray, defaultVal);
-    return gridContainerSize;
-}
-} // namespace
-#endif
+    
+    RefPtr<V2::GridContainerSize> ParserGridContainerSize(int32_t columnNumber, int32_t defaultVal)
+    {
+        auto gridContainerSize = columnNumber >= 0 ? AceType::MakeRefPtr<V2::GridContainerSize>(columnNumber)
+                                                   : AceType::MakeRefPtr<V2::GridContainerSize>(defaultVal);
+        return gridContainerSize;
+    }
+    
+    RefPtr<V2::GridContainerSize> ParserGridContainerSize(GridRowColumnOption columnNumber, int32_t defaultVal)
+    {
+        auto gridContainerSize = AceType::MakeRefPtr<V2::GridContainerSize>(defaultVal);
+        std::optional<int32_t> containerSizeArray[MAX_NUMBER_BREAKPOINT];
+        int32_t index = 0;
+        containerSizeArray[index++] = columnNumber.xs;
+        containerSizeArray[index++] = columnNumber.sm;
+        containerSizeArray[index++] = columnNumber.md;
+        containerSizeArray[index++] = columnNumber.lg;
+        containerSizeArray[index++] = columnNumber.xl;
+        containerSizeArray[index] = columnNumber.xxl;
+        InheritGridContainerSize(gridContainerSize, containerSizeArray, defaultVal);
+        return gridContainerSize;
+    }
+    } // namespace
+)
 
 extern "C" {
 void FfiOHOSAceFrameworkGridColCreate()
 {
-#ifdef GRID_SUPPORTED
-    GridColModel::GetInstance()->Create();
-#endif
+    IF_GRID_SUPPORTED(
+        GridColModel::GetInstance()->Create();
+    )
 }
 
 void FfiOHOSAceFrameworkGridColCreateWithInt32(int32_t span, int32_t offset, int32_t order)
 {
-#ifdef GRID_SUPPORTED
-    auto spanSize = ParserGridContainerSize(span, 1);
-    auto offsetSize = ParserGridContainerSize(offset, 0);
-    auto orderSize = ParserGridContainerSize(order, 0);
-    GridColModel::GetInstance()->Create(spanSize, offsetSize, orderSize);
-#endif
+    IF_GRID_SUPPORTED(
+        auto spanSize = ParserGridContainerSize(span, 1);
+        auto offsetSize = ParserGridContainerSize(offset, 0);
+        auto orderSize = ParserGridContainerSize(order, 0);
+        GridColModel::GetInstance()->Create(spanSize, offsetSize, orderSize);
+    )
 }
 
 void FfiOHOSAceFrameworkGridColCreateWithOption(
     GridRowColumnOption span, GridRowColumnOption offset, GridRowColumnOption order)
 {
-#ifdef GRID_SUPPORTED
-    auto spanSize = ParserGridContainerSize(span, 1);
-    auto offsetSize = ParserGridContainerSize(offset, 0);
-    auto orderSize = ParserGridContainerSize(order, 0);
-    GridColModel::GetInstance()->Create(spanSize, offsetSize, orderSize);
-#endif
+    IF_GRID_SUPPORTED(
+        auto spanSize = ParserGridContainerSize(span, 1);
+        auto offsetSize = ParserGridContainerSize(offset, 0);
+        auto orderSize = ParserGridContainerSize(order, 0);
+        GridColModel::GetInstance()->Create(spanSize, offsetSize, orderSize);
+    )
 }
 
 void FfiOHOSAceFrameworkGridColSetSpan(int32_t span)
 {
-#ifdef GRID_SUPPORTED
-    auto spanSize = ParserGridContainerSize(span, 1);
-    GridColModel::GetInstance()->SetSpan(spanSize);
-#endif
+    IF_GRID_SUPPORTED(
+        auto spanSize = ParserGridContainerSize(span, 1);
+        GridColModel::GetInstance()->SetSpan(spanSize);
+    )
 }
 
 void FfiOHOSAceFrameworkGridColSetSpanWithOption(GridRowColumnOption span)
 {
-#ifdef GRID_SUPPORTED
-    auto spanSize = ParserGridContainerSize(span, 1);
-    GridColModel::GetInstance()->SetSpan(spanSize);
-#endif
+    IF_GRID_SUPPORTED(
+        auto spanSize = ParserGridContainerSize(span, 1);
+        GridColModel::GetInstance()->SetSpan(spanSize);
+    )
 }
 
 void FfiOHOSAceFrameworkGridColSetOffset(int32_t offset)
 {
-#ifdef GRID_SUPPORTED
-    auto offsetSize = ParserGridContainerSize(offset, 0);
-    GridColModel::GetInstance()->SetOffset(offsetSize);
-#endif
+    IF_GRID_SUPPORTED(
+        auto offsetSize = ParserGridContainerSize(offset, 0);
+        GridColModel::GetInstance()->SetOffset(offsetSize);
+    )
 }
 
 void FfiOHOSAceFrameworkGridColSetOffsetWithOption(GridRowColumnOption offset)
 {
-#ifdef GRID_SUPPORTED
-    auto offsetSize = ParserGridContainerSize(offset, 0);
-    GridColModel::GetInstance()->SetOffset(offsetSize);
-#endif
+    IF_GRID_SUPPORTED(
+        auto offsetSize = ParserGridContainerSize(offset, 0);
+        GridColModel::GetInstance()->SetOffset(offsetSize);
+    )
 }
 
 void FfiOHOSAceFrameworkGridColSetOrder(int32_t order)
 {
-#ifdef GRID_SUPPORTED
-    auto orderSize = ParserGridContainerSize(order, 0);
-    GridColModel::GetInstance()->SetOrder(orderSize);
-#endif
+    IF_GRID_SUPPORTED(
+        auto orderSize = ParserGridContainerSize(order, 0);
+        GridColModel::GetInstance()->SetOrder(orderSize);
+    )
 }
 
 void FfiOHOSAceFrameworkGridColSetOrderWithOption(GridRowColumnOption order)
 {
-#ifdef GRID_SUPPORTED
-    auto orderSize = ParserGridContainerSize(order, 0);
-    GridColModel::GetInstance()->SetOrder(orderSize);
-#endif
+    IF_GRID_SUPPORTED(
+        auto orderSize = ParserGridContainerSize(order, 0);
+        GridColModel::GetInstance()->SetOrder(orderSize);
+    )
 }
 }

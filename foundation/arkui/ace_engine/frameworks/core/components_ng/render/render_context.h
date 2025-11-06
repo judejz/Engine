@@ -32,6 +32,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/shared_transition_option.h"
 #include "core/components_ng/base/modifier.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/pattern/render_node/render_node_properties.h"
 #include "core/components_ng/property/border_property.h"
 #include "core/components_ng/property/overlay_property.h"
@@ -168,9 +169,9 @@ public:
     enum class PatternType : int8_t {
         DEFAULT,
         VIDEO,
-#ifdef PLATFORM_VIEW_SUPPORTED
-        PLATFORM_VIEW,
-#endif
+        IF_PLATFORM_VIEW_SUPPORTED(
+            PLATFORM_VIEW,
+        )
     };
     struct ContextParam {
         ContextType type;

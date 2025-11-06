@@ -32,662 +32,662 @@ using namespace Keels::Ace;
 using namespace Keels::FFI;
 using namespace Keels::Ace::Framework;
 
-#ifdef GRID_SUPPORTED
-namespace {
-const std::vector<FlexDirection> LAYOUT_DIRECTION = { FlexDirection::ROW, FlexDirection::COLUMN,
-    FlexDirection::ROW_REVERSE, FlexDirection::COLUMN_REVERSE };
-}
-#endif
+IF_GRID_SUPPORTED(
+    namespace {
+    const std::vector<FlexDirection> LAYOUT_DIRECTION = { FlexDirection::ROW, FlexDirection::COLUMN,
+        FlexDirection::ROW_REVERSE, FlexDirection::COLUMN_REVERSE };
+    }
+)
 
 extern "C" {
 void FfiOHOSAceFrameworkGridCreate()
 {
-#ifdef GRID_SUPPORTED
-    RefPtr<ScrollControllerBase> positionController;
-    RefPtr<ScrollProxy> scrollBarProxy;
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->Create(positionController, scrollBarProxy);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        RefPtr<ScrollControllerBase> positionController;
+        RefPtr<ScrollProxy> scrollBarProxy;
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->Create(positionController, scrollBarProxy);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridCreateScroller(int64_t scrollerID)
 {
-#ifdef GRID_SUPPORTED
-    auto scroller = FFIData::GetData<NativeNGScroller>(scrollerID);
-    if (scroller == nullptr) {
-        LOGE("invalid scrollerID");
-        return;
-    }
-    RefPtr<ScrollProxy> scrollBarProxy;
-    // Init scroll bar proxy.
-    scrollBarProxy = scroller->GetScrollBarProxy();
-    if (GridModel::GetInstance()) {
-        if (!scrollBarProxy) {
-            scrollBarProxy = GridModel::GetInstance()->CreateScrollBarProxy();
-            scroller->SetScrollBarProxy(scrollBarProxy);
+    IF_GRID_SUPPORTED(
+        auto scroller = FFIData::GetData<NativeNGScroller>(scrollerID);
+        if (scroller == nullptr) {
+            LOGE("invalid scrollerID");
+            return;
         }
-        RefPtr<ScrollControllerBase> positionController;
-        positionController = GridModel::GetInstance()->CreatePositionController();
-        scroller->SetController(positionController);
-        GridModel::GetInstance()->Create(positionController, scrollBarProxy);
-    }
-#endif
+        RefPtr<ScrollProxy> scrollBarProxy;
+        // Init scroll bar proxy.
+        scrollBarProxy = scroller->GetScrollBarProxy();
+        if (GridModel::GetInstance()) {
+            if (!scrollBarProxy) {
+                scrollBarProxy = GridModel::GetInstance()->CreateScrollBarProxy();
+                scroller->SetScrollBarProxy(scrollBarProxy);
+            }
+            RefPtr<ScrollControllerBase> positionController;
+            positionController = GridModel::GetInstance()->CreatePositionController();
+            scroller->SetController(positionController);
+            GridModel::GetInstance()->Create(positionController, scrollBarProxy);
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridSetCachedCount(int32_t cachedCount)
 {
-#ifdef GRID_SUPPORTED
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetCachedCount(cachedCount);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetCachedCount(cachedCount);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridColumnsTemplate(const char* value)
 {
-#ifdef GRID_SUPPORTED
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetColumnsTemplate(value);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetColumnsTemplate(value);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridRowsTemplate(const char* value)
 {
-#ifdef GRID_SUPPORTED
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetRowsTemplate(value);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetRowsTemplate(value);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridColumnsGapWithString(const char* value)
 {
-#ifdef GRID_SUPPORTED
-    Dimension valueFFI;
-    // use default 'DimensionUnit::VP', 'vp' -> the value varies with pixel density of device.
-    valueFFI = StringUtils::StringToDimensionWithUnit(value, DimensionUnit::VP);
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetColumnsGap(valueFFI);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        Dimension valueFFI;
+        // use default 'DimensionUnit::VP', 'vp' -> the value varies with pixel density of device.
+        valueFFI = StringUtils::StringToDimensionWithUnit(value, DimensionUnit::VP);
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetColumnsGap(valueFFI);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridColumnsGapWithNum(int32_t value)
 {
-#ifdef GRID_SUPPORTED
-    Dimension valueFFI = Dimension(value, DimensionUnit::VP);
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetColumnsGap(valueFFI);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        Dimension valueFFI = Dimension(value, DimensionUnit::VP);
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetColumnsGap(valueFFI);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridRowsGapWithString(const char* value)
 {
-#ifdef GRID_SUPPORTED
-    Dimension valueFFI;
-    // use default 'VP', 'vp' -> the value varies with pixel density of device.
-    valueFFI = StringUtils::StringToDimensionWithUnit(value, DimensionUnit::VP);
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetRowsGap(valueFFI);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        Dimension valueFFI;
+        // use default 'VP', 'vp' -> the value varies with pixel density of device.
+        valueFFI = StringUtils::StringToDimensionWithUnit(value, DimensionUnit::VP);
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetRowsGap(valueFFI);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridRowsGapWithNum(int32_t value)
 {
-#ifdef GRID_SUPPORTED
-    Dimension valueFFI = Dimension(value, DimensionUnit::VP);
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetRowsGap(valueFFI);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        Dimension valueFFI = Dimension(value, DimensionUnit::VP);
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetRowsGap(valueFFI);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridScrollBar(int32_t value)
 {
-#ifdef GRID_SUPPORTED
-    auto displayMode = static_cast<DisplayMode>(value);
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetScrollBarMode(displayMode);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto displayMode = static_cast<DisplayMode>(value);
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetScrollBarMode(displayMode);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridScrollBarColor(uint32_t color)
 {
-#ifdef GRID_SUPPORTED
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetScrollBarColor(Color(color).ColorToString());
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetScrollBarColor(Color(color).ColorToString());
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridScrollBarWidth(double value, int32_t valueUnit)
 {
-#ifdef GRID_SUPPORTED
-    Dimension dimWidth(value, static_cast<DimensionUnit>(valueUnit));
-    CalcDimension scrollBarWidth = CalcDimension(dimWidth);
-    if (scrollBarWidth.Unit() == DimensionUnit::PERCENT) {
-        return;
-    }
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetScrollBarWidth(scrollBarWidth.ToString());
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        Dimension dimWidth(value, static_cast<DimensionUnit>(valueUnit));
+        CalcDimension scrollBarWidth = CalcDimension(dimWidth);
+        if (scrollBarWidth.Unit() == DimensionUnit::PERCENT) {
+            return;
+        }
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetScrollBarWidth(scrollBarWidth.ToString());
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridCachedCount(int32_t cacheCount, bool show)
 {
-#ifdef GRID_SUPPORTED
-    if (cacheCount < 0) {
-        cacheCount = 1;
-    }
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetCachedCount(cacheCount, show);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (cacheCount < 0) {
+            cacheCount = 1;
+        }
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetCachedCount(cacheCount, show);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridEditMode(bool isEditMode)
 {
-#ifdef GRID_SUPPORTED
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetEditable(isEditMode);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetEditable(isEditMode);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridLayoutDirection(int32_t value)
 {
-#ifdef GRID_SUPPORTED
-    if (value < 0 || value >= static_cast<int32_t>(LAYOUT_DIRECTION.size())) {
-        return;
-    }
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetLayoutDirection(LAYOUT_DIRECTION[value]);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (value < 0 || value >= static_cast<int32_t>(LAYOUT_DIRECTION.size())) {
+            return;
+        }
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetLayoutDirection(LAYOUT_DIRECTION[value]);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridMaxCount(int32_t value)
 {
-#ifdef GRID_SUPPORTED
-    if (value < 1) {
-        value = Infinity<int32_t>();
-    }
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetMaxCount(value);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (value < 1) {
+            value = Infinity<int32_t>();
+        }
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetMaxCount(value);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridMinCount(int32_t value)
 {
-#ifdef GRID_SUPPORTED
-    if (value < 1) {
-        value = 1;
-    }
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetMinCount(value);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (value < 1) {
+            value = 1;
+        }
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetMinCount(value);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridCellLength(int32_t value)
 {
-#ifdef GRID_SUPPORTED
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetCellLength(value);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetCellLength(value);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridMultiSelectable(bool isSelectable)
 {
-#ifdef GRID_SUPPORTED
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetMultiSelectable(isSelectable);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetMultiSelectable(isSelectable);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridSupportAnimation(bool isSupportAnimation)
 {
-#ifdef GRID_SUPPORTED
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetSupportAnimation(isSupportAnimation);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetSupportAnimation(isSupportAnimation);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridEdgeEffect(int32_t value, bool isEnabled)
 {
-#ifdef GRID_SUPPORTED
-    auto edgeEffect = value;
-    if (edgeEffect < static_cast<int32_t>(EdgeEffect::SPRING) || edgeEffect > static_cast<int32_t>(EdgeEffect::NONE)) {
-        edgeEffect = static_cast<int32_t>(EdgeEffect::NONE);
-    }
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetEdgeEffect(static_cast<EdgeEffect>(edgeEffect), isEnabled);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto edgeEffect = value;
+        if (edgeEffect < static_cast<int32_t>(EdgeEffect::SPRING) || edgeEffect > static_cast<int32_t>(EdgeEffect::NONE)) {
+            edgeEffect = static_cast<int32_t>(EdgeEffect::NONE);
+        }
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetEdgeEffect(static_cast<EdgeEffect>(edgeEffect), isEnabled);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridEnableScrollInteraction(bool isEnable)
 {
-#ifdef GRID_SUPPORTED
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetScrollEnabled(isEnable);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetScrollEnabled(isEnable);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridNestedScroll(int32_t forward, int32_t backward)
 {
-#ifdef GRID_SUPPORTED
-    NestedScrollOptions nestedOpt = {
-        .forward = NestedScrollMode::SELF_ONLY,
-        .backward = NestedScrollMode::SELF_ONLY,
-    };
-    if (forward < static_cast<int32_t>(NestedScrollMode::SELF_ONLY) ||
-        forward > static_cast<int32_t>(NestedScrollMode::PARALLEL)) {
-        forward = 0;
-    }
-    if (backward < static_cast<int32_t>(NestedScrollMode::SELF_ONLY) ||
-        backward > static_cast<int32_t>(NestedScrollMode::PARALLEL)) {
-        backward = 0;
-    }
-    nestedOpt.forward = static_cast<NestedScrollMode>(forward);
-    nestedOpt.backward = static_cast<NestedScrollMode>(backward);
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetNestedScroll(nestedOpt);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        NestedScrollOptions nestedOpt = {
+            .forward = NestedScrollMode::SELF_ONLY,
+            .backward = NestedScrollMode::SELF_ONLY,
+        };
+        if (forward < static_cast<int32_t>(NestedScrollMode::SELF_ONLY) ||
+            forward > static_cast<int32_t>(NestedScrollMode::PARALLEL)) {
+            forward = 0;
+        }
+        if (backward < static_cast<int32_t>(NestedScrollMode::SELF_ONLY) ||
+            backward > static_cast<int32_t>(NestedScrollMode::PARALLEL)) {
+            backward = 0;
+        }
+        nestedOpt.forward = static_cast<NestedScrollMode>(forward);
+        nestedOpt.backward = static_cast<NestedScrollMode>(backward);
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetNestedScroll(nestedOpt);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridFriction(double value)
 {
-#ifdef GRID_SUPPORTED
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetFriction(value);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetFriction(value);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridAlignItems(int32_t value)
 {
-#ifdef GRID_SUPPORTED
-    auto itemAlign = static_cast<GridItemAlignment>(value);
-    if (itemAlign < GridItemAlignment::DEFAULT || itemAlign > GridItemAlignment::STRETCH) {
-        itemAlign = GridItemAlignment::DEFAULT;
-    }
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetAlignItems(itemAlign);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto itemAlign = static_cast<GridItemAlignment>(value);
+        if (itemAlign < GridItemAlignment::DEFAULT || itemAlign > GridItemAlignment::STRETCH) {
+            itemAlign = GridItemAlignment::DEFAULT;
+        }
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetAlignItems(itemAlign);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnScrollIndex(void (*callback)(uint32_t))
 {
-#ifdef GRID_SUPPORTED
-    auto eventIndex = CJLambda::Create(callback);
-    auto onScrollIndex = [eventIndex](const BaseEventInfo* event) {
-        const auto* eventInfo = TypeInfoHelper::DynamicCast<V2::GridEventInfo>(event);
-        if (!eventInfo) {
+    IF_GRID_SUPPORTED(
+        auto eventIndex = CJLambda::Create(callback);
+        auto onScrollIndex = [eventIndex](const BaseEventInfo* event) {
+            const auto* eventInfo = TypeInfoHelper::DynamicCast<V2::GridEventInfo>(event);
+            if (!eventInfo) {
+                return;
+            }
+            eventIndex(eventInfo->GetScrollIndex());
+        };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnScrollToIndex(onScrollIndex);
+        } else {
+            LOGE("Grid Instance is null");
             return;
         }
-        eventIndex(eventInfo->GetScrollIndex());
-    };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnScrollToIndex(onScrollIndex);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnScrollIndex2(void (*callback)(uint32_t first, uint32_t last))
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto onScrollIndex = [lambda](const int32_t first, const int32_t last) { lambda(first, last); };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnScrollIndex(onScrollIndex);
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto onScrollIndex = [lambda](const int32_t first, const int32_t last) { lambda(first, last); };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnScrollIndex(onScrollIndex);
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnItemDragStart(void (*callback)(CJItemDragInfo dragInfo, int32_t itemIndex))
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onItemDragStart = [node = targetNode, lambda](const ItemDragInfo& dragInfo, int32_t itemIndex) {
-        NG::PipelineContext::SetCallBackNode(node);
-        auto x = dragInfo.GetX();
-        auto y = dragInfo.GetY();
-        CJItemDragInfo itemDragInfo = { .x = x, .y = y };
-        lambda(itemDragInfo, itemIndex);
-    };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnItemDragStart(std::move(onItemDragStart));
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+        auto onItemDragStart = [node = targetNode, lambda](const ItemDragInfo& dragInfo, int32_t itemIndex) {
+            NG::PipelineContext::SetCallBackNode(node);
+            auto x = dragInfo.GetX();
+            auto y = dragInfo.GetY();
+            CJItemDragInfo itemDragInfo = { .x = x, .y = y };
+            lambda(itemDragInfo, itemIndex);
+        };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnItemDragStart(std::move(onItemDragStart));
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnItemDragStartWithBack(
     CJDragItemInfo (*callback)(CJItemDragInfo dragInfo, int32_t itemIndex))
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onItemDragStart = [node = targetNode, lambda](const ItemDragInfo& dragInfo, int32_t itemIndex) {
-        auto x = dragInfo.GetX();
-        auto y = dragInfo.GetY();
-        CJItemDragInfo itemDragInfo = { .x = x, .y = y };
-        LOGI("FfiOHOSAceFrameworkGridOnItemDragStartWithBack lambda start");
-        auto ret = lambda(itemDragInfo, itemIndex);
-        if (ret.builder == nullptr) {
-            LOGE("FfiOHOSAceFrameworkGridOnItemDragStartWithBack lambda ret is nullptr");
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+        auto onItemDragStart = [node = targetNode, lambda](const ItemDragInfo& dragInfo, int32_t itemIndex) {
+            auto x = dragInfo.GetX();
+            auto y = dragInfo.GetY();
+            CJItemDragInfo itemDragInfo = { .x = x, .y = y };
+            LOGI("FfiOHOSAceFrameworkGridOnItemDragStartWithBack lambda start");
+            auto ret = lambda(itemDragInfo, itemIndex);
+            if (ret.builder == nullptr) {
+                LOGE("FfiOHOSAceFrameworkGridOnItemDragStartWithBack lambda ret is nullptr");
+                return;
+            }
+        
+            std::function<void(void)> builderFunc = CJLambda::Create(ret.builder);
+            // use another VSP instance while executing the builder function
+            NG::PipelineContext::SetCallBackNode(node);
+            builderFunc();
+        };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnItemDragStart(std::move(onItemDragStart));
+        } else {
+            LOGE("Grid Instance is null");
             return;
         }
-
-        std::function<void(void)> builderFunc = CJLambda::Create(ret.builder);
-        // use another VSP instance while executing the builder function
-        NG::PipelineContext::SetCallBackNode(node);
-        builderFunc();
-    };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnItemDragStart(std::move(onItemDragStart));
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnItemDragEnter(void (*callback)(CJItemDragInfo dragInfo))
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onItemDragEnter = [node = targetNode, lambda](const ItemDragInfo& dragInfo) {
-        NG::PipelineContext::SetCallBackNode(node);
-        auto x = dragInfo.GetX();
-        auto y = dragInfo.GetY();
-        CJItemDragInfo itemDragInfo = { .x = x, .y = y };
-        lambda(itemDragInfo);
-    };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnItemDragEnter(std::move(onItemDragEnter));
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+        auto onItemDragEnter = [node = targetNode, lambda](const ItemDragInfo& dragInfo) {
+            NG::PipelineContext::SetCallBackNode(node);
+            auto x = dragInfo.GetX();
+            auto y = dragInfo.GetY();
+            CJItemDragInfo itemDragInfo = { .x = x, .y = y };
+            lambda(itemDragInfo);
+        };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnItemDragEnter(std::move(onItemDragEnter));
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnItemDragMove(
     void (*callback)(CJItemDragInfo dragInfo, int32_t itemIndex, int32_t insertIndex))
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onItemDragMove = [node = targetNode, lambda](
-                              const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex) {
-        NG::PipelineContext::SetCallBackNode(node);
-        auto x = dragInfo.GetX();
-        auto y = dragInfo.GetY();
-        CJItemDragInfo itemDragInfo = { .x = x, .y = y };
-        lambda(itemDragInfo, itemIndex, insertIndex);
-    };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnItemDragMove(std::move(onItemDragMove));
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+        auto onItemDragMove = [node = targetNode, lambda](
+                                  const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex) {
+            NG::PipelineContext::SetCallBackNode(node);
+            auto x = dragInfo.GetX();
+            auto y = dragInfo.GetY();
+            CJItemDragInfo itemDragInfo = { .x = x, .y = y };
+            lambda(itemDragInfo, itemIndex, insertIndex);
+        };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnItemDragMove(std::move(onItemDragMove));
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnItemDragLeave(void (*callback)(CJItemDragInfo dragInfo, int32_t itemIndex))
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onItemDragLeave = [node = targetNode, lambda](const ItemDragInfo& dragInfo, int32_t itemIndex) {
-        NG::PipelineContext::SetCallBackNode(node);
-        auto x = dragInfo.GetX();
-        auto y = dragInfo.GetY();
-        CJItemDragInfo itemDragInfo = { .x = x, .y = y };
-        lambda(itemDragInfo, itemIndex);
-    };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnItemDragLeave(std::move(onItemDragLeave));
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+        auto onItemDragLeave = [node = targetNode, lambda](const ItemDragInfo& dragInfo, int32_t itemIndex) {
+            NG::PipelineContext::SetCallBackNode(node);
+            auto x = dragInfo.GetX();
+            auto y = dragInfo.GetY();
+            CJItemDragInfo itemDragInfo = { .x = x, .y = y };
+            lambda(itemDragInfo, itemIndex);
+        };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnItemDragLeave(std::move(onItemDragLeave));
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnItemDrop(
     void (*callback)(CJItemDragInfo dragInfo, int32_t itemIndex, int32_t insertIndex, bool isSuccess))
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onItemDrop = [node = targetNode, lambda](
-                          const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex, bool isSuccess) {
-        NG::PipelineContext::SetCallBackNode(node);
-        auto x = dragInfo.GetX();
-        auto y = dragInfo.GetY();
-        CJItemDragInfo itemDragInfo = { .x = x, .y = y };
-        lambda(itemDragInfo, itemIndex, insertIndex, isSuccess);
-    };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnItemDrop(std::move(onItemDrop));
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+        auto onItemDrop = [node = targetNode, lambda](
+                              const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex, bool isSuccess) {
+            NG::PipelineContext::SetCallBackNode(node);
+            auto x = dragInfo.GetX();
+            auto y = dragInfo.GetY();
+            CJItemDragInfo itemDragInfo = { .x = x, .y = y };
+            lambda(itemDragInfo, itemIndex, insertIndex, isSuccess);
+        };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnItemDrop(std::move(onItemDrop));
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnScrollBarUpdate(CJComputedBarAttribute (*callback)(int32_t index, double offset))
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onScrollBarUpdate = [node = targetNode, lambda](int32_t index, const Dimension& offset) {
-        NG::PipelineContext::SetCallBackNode(node);
-        CJComputedBarAttribute result = lambda(index, offset.Value());
-        Dimension totalOffset_ = Dimension { result.totalOffset, DimensionUnit::VP };
-        Dimension totalLength_ = Dimension { result.totalLength, DimensionUnit::VP };
-        return std::pair<float, float>(totalOffset_.ConvertToPx(), totalLength_.ConvertToPx());
-    };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnScrollBarUpdate(std::move(onScrollBarUpdate));
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+        auto onScrollBarUpdate = [node = targetNode, lambda](int32_t index, const Dimension& offset) {
+            NG::PipelineContext::SetCallBackNode(node);
+            CJComputedBarAttribute result = lambda(index, offset.Value());
+            Dimension totalOffset_ = Dimension { result.totalOffset, DimensionUnit::VP };
+            Dimension totalLength_ = Dimension { result.totalLength, DimensionUnit::VP };
+            return std::pair<float, float>(totalOffset_.ConvertToPx(), totalLength_.ConvertToPx());
+        };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnScrollBarUpdate(std::move(onScrollBarUpdate));
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnReachStart(void (*callback)())
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onReachStart = [node = targetNode, lambda]() {
-        NG::PipelineContext::SetCallBackNode(node);
-        lambda();
-    };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnReachStart(std::move(onReachStart));
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+        auto onReachStart = [node = targetNode, lambda]() {
+            NG::PipelineContext::SetCallBackNode(node);
+            lambda();
+        };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnReachStart(std::move(onReachStart));
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnReachEnd(void (*callback)())
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onReachEnd = [node = targetNode, lambda]() {
-        NG::PipelineContext::SetCallBackNode(node);
-        lambda();
-    };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnReachEnd(std::move(onReachEnd));
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+        auto onReachEnd = [node = targetNode, lambda]() {
+            NG::PipelineContext::SetCallBackNode(node);
+            lambda();
+        };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnReachEnd(std::move(onReachEnd));
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnScrollFrameBegin(CJOffsetRemain (*callback)(double offset, int32_t state))
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onScrollBegin = [node = targetNode, lambda](
-                             const Dimension& offset, const ScrollState& state) -> ScrollFrameResult {
-        NG::PipelineContext::SetCallBackNode(node);
-        auto result = lambda(offset.Value(), static_cast<int32_t>(state));
-        ScrollFrameResult scrollRes { .offset = offset };
-        scrollRes.offset = Dimension(result.offsetRemain, DimensionUnit::VP);
-        return scrollRes;
-    };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnScrollFrameBegin(std::move(onScrollBegin));
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+        auto onScrollBegin = [node = targetNode, lambda](
+                                 const Dimension& offset, const ScrollState& state) -> ScrollFrameResult {
+            NG::PipelineContext::SetCallBackNode(node);
+            auto result = lambda(offset.Value(), static_cast<int32_t>(state));
+            ScrollFrameResult scrollRes { .offset = offset };
+            scrollRes.offset = Dimension(result.offsetRemain, DimensionUnit::VP);
+            return scrollRes;
+        };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnScrollFrameBegin(std::move(onScrollBegin));
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnScrollStart(void (*callback)())
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onScrollStart = [node = targetNode, lambda]() {
-        NG::PipelineContext::SetCallBackNode(node);
-        lambda();
-    };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnScrollStart(std::move(onScrollStart));
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+        auto onScrollStart = [node = targetNode, lambda]() {
+            NG::PipelineContext::SetCallBackNode(node);
+            lambda();
+        };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnScrollStart(std::move(onScrollStart));
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 
 void FfiOHOSAceFrameworkGridOnScrollStop(void (*callback)())
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onScrollStop = [node = targetNode, lambda]() {
-        NG::PipelineContext::SetCallBackNode(node);
-        lambda();
-    };
-    if (GridModel::GetInstance()) {
-        GridModel::GetInstance()->SetOnScrollStop(std::move(onScrollStop));
-    } else {
-        LOGE("Grid Instance is null");
-        return;
-    }
-#endif
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+        auto onScrollStop = [node = targetNode, lambda]() {
+            NG::PipelineContext::SetCallBackNode(node);
+            lambda();
+        };
+        if (GridModel::GetInstance()) {
+            GridModel::GetInstance()->SetOnScrollStop(std::move(onScrollStop));
+        } else {
+            LOGE("Grid Instance is null");
+            return;
+        }
+    )
 }
 }

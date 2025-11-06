@@ -33,119 +33,119 @@ using namespace Keels::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkGridItemCreate()
 {
-#ifdef GRID_SUPPORTED
-    NG::GridItemStyle style {};
-    if (GridItemModel::GetInstance() == nullptr) {
-        LOGE("GridItem Instance is null");
-        return;
-    }
-    GridItemModel::GetInstance()->Create(style);
-#endif
+    IF_GRID_SUPPORTED(
+        NG::GridItemStyle style {};
+        if (GridItemModel::GetInstance() == nullptr) {
+            LOGE("GridItem Instance is null");
+            return;
+        }
+        GridItemModel::GetInstance()->Create(style);
+    )
 }
 
 void FfiOHOSAceFrameworkGridItemCreateWithOptions(int32_t value)
 {
-#ifdef GRID_SUPPORTED
-    auto style = static_cast<NG::GridItemStyle>(value);
-    if (GridItemModel::GetInstance() == nullptr) {
-        LOGE("GridItem Instance is null");
-        return;
-    }
-    GridItemModel::GetInstance()->Create(style);
-#endif
+    IF_GRID_SUPPORTED(
+        auto style = static_cast<NG::GridItemStyle>(value);
+        if (GridItemModel::GetInstance() == nullptr) {
+            LOGE("GridItem Instance is null");
+            return;
+        }
+        GridItemModel::GetInstance()->Create(style);
+    )
 }
 
 void FfiOHOSAceFrameworkGridItemSetColumnStart(int32_t columnStart)
 {
-#ifdef GRID_SUPPORTED
-    if (GridItemModel::GetInstance() == nullptr) {
-        LOGE("GridItem Instance is null");
-        return;
-    }
-    GridItemModel::GetInstance()->SetColumnStart(columnStart);
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridItemModel::GetInstance() == nullptr) {
+            LOGE("GridItem Instance is null");
+            return;
+        }
+        GridItemModel::GetInstance()->SetColumnStart(columnStart);
+    )
 }
 
 void FfiOHOSAceFrameworkGridItemSetColumnEnd(int32_t columnEnd)
 {
-#ifdef GRID_SUPPORTED
-    if (GridItemModel::GetInstance() == nullptr) {
-        LOGE("GridItem Instance is null");
-        return;
-    }
-    GridItemModel::GetInstance()->SetColumnEnd(columnEnd);
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridItemModel::GetInstance() == nullptr) {
+            LOGE("GridItem Instance is null");
+            return;
+        }
+        GridItemModel::GetInstance()->SetColumnEnd(columnEnd);
+    )
 }
 
 void FfiOHOSAceFrameworkGridItemSetRowStart(int32_t rowStart)
 {
-#ifdef GRID_SUPPORTED
-    if (GridItemModel::GetInstance() == nullptr) {
-        LOGE("GridItem Instance is null");
-        return;
-    }
-    GridItemModel::GetInstance()->SetRowStart(rowStart);
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridItemModel::GetInstance() == nullptr) {
+            LOGE("GridItem Instance is null");
+            return;
+        }
+        GridItemModel::GetInstance()->SetRowStart(rowStart);
+    )
 }
 
 void FfiOHOSAceFrameworkGridItemSetRowEnd(int32_t rowEnd)
 {
-#ifdef GRID_SUPPORTED
-    if (GridItemModel::GetInstance() == nullptr) {
-        LOGE("GridItem Instance is null");
-        return;
-    }
-    GridItemModel::GetInstance()->SetRowEnd(rowEnd);
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridItemModel::GetInstance() == nullptr) {
+            LOGE("GridItem Instance is null");
+            return;
+        }
+        GridItemModel::GetInstance()->SetRowEnd(rowEnd);
+    )
 }
 
 void FfiOHOSAceFrameworkGridItemForceRebuild(bool forceRebuild)
 {
-#ifdef GRID_SUPPORTED
-    if (GridItemModel::GetInstance() == nullptr) {
-        LOGE("GridItem Instance is null");
-        return;
-    }
-    GridItemModel::GetInstance()->SetForceRebuild(forceRebuild);
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridItemModel::GetInstance() == nullptr) {
+            LOGE("GridItem Instance is null");
+            return;
+        }
+        GridItemModel::GetInstance()->SetForceRebuild(forceRebuild);
+    )
 }
 
 void FfiOHOSAceFrameworkGridItemSelectable(bool value)
 {
-#ifdef GRID_SUPPORTED
-    if (GridItemModel::GetInstance() == nullptr) {
-        LOGE("GridItem Instance is null");
-        return;
-    }
-    GridItemModel::GetInstance()->SetSelectable(value);
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridItemModel::GetInstance() == nullptr) {
+            LOGE("GridItem Instance is null");
+            return;
+        }
+        GridItemModel::GetInstance()->SetSelectable(value);
+    )
 }
 
 void FfiOHOSAceFrameworkGridItemSelected(bool value)
 {
-#ifdef GRID_SUPPORTED
-    if (GridItemModel::GetInstance() == nullptr) {
-        LOGE("GridItem Instance is null");
-        return;
-    }
-    GridItemModel::GetInstance()->SetSelected(value);
-#endif
+    IF_GRID_SUPPORTED(
+        if (GridItemModel::GetInstance() == nullptr) {
+            LOGE("GridItem Instance is null");
+            return;
+        }
+        GridItemModel::GetInstance()->SetSelected(value);
+    )
 }
 
 void FfiOHOSAceFrameworkGridItemOnSelect(void (*callback)(bool isSelected))
 {
-#ifdef GRID_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onSelectId = [node = targetNode, lambda](bool isSelected) {
-        NG::PipelineContext::SetCallBackNode(node);
-        lambda(isSelected);
-    };
-    if (GridItemModel::GetInstance() == nullptr) {
-        LOGE("GridItem Instance is null");
-        return;
-    }
-    GridItemModel::GetInstance()->SetOnSelect(std::move(onSelectId));
-#endif
+    IF_GRID_SUPPORTED(
+        auto lambda = CJLambda::Create(callback);
+        auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+        auto onSelectId = [node = targetNode, lambda](bool isSelected) {
+            NG::PipelineContext::SetCallBackNode(node);
+            lambda(isSelected);
+        };
+        if (GridItemModel::GetInstance() == nullptr) {
+            LOGE("GridItem Instance is null");
+            return;
+        }
+        GridItemModel::GetInstance()->SetOnSelect(std::move(onSelectId));
+    )
 }
 }

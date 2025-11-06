@@ -31,48 +31,48 @@ using namespace Keels::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkColumnSplitCreate()
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    LinearSplitModel::GetInstance()->Create(NG::SplitType::COLUMN_SPLIT);
-#endif
+    IF_LINEAR_SPLIT_SUPPORTED(
+        LinearSplitModel::GetInstance()->Create(NG::SplitType::COLUMN_SPLIT);
+    )
 }
 
 void FfiOHOSAceFrameworkColumnSplitResizeable(bool resizeable)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::COLUMN_SPLIT, resizeable);
-#endif
+    IF_LINEAR_SPLIT_SUPPORTED(
+        LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::COLUMN_SPLIT, resizeable);
+    )
 }
 
 void FfiOHOSAceFrameworkColumnSplitDivider(DividerParam params)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    Dimension startMarginDime(params.startMargin, static_cast<DimensionUnit>(params.startMarginUnit));
-    Dimension endMarginDime(params.endMargin, static_cast<DimensionUnit>(params.endMarginUnit));
-
-    NG::ItemDivider divider;
-    divider.startMargin = startMarginDime;
-    divider.endMargin = endMarginDime;
-
-    LinearSplitModel::GetInstance()->SetDivider(NG::SplitType::COLUMN_SPLIT, divider);
-#endif
+    IF_LINEAR_SPLIT_SUPPORTED(
+        Dimension startMarginDime(params.startMargin, static_cast<DimensionUnit>(params.startMarginUnit));
+        Dimension endMarginDime(params.endMargin, static_cast<DimensionUnit>(params.endMarginUnit));
+        
+        NG::ItemDivider divider;
+        divider.startMargin = startMarginDime;
+        divider.endMargin = endMarginDime;
+        
+        LinearSplitModel::GetInstance()->SetDivider(NG::SplitType::COLUMN_SPLIT, divider);
+    )
 }
 
 void FfiOHOSAceFrameworkColumnSplitClip(bool isClip)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    ViewAbstractModel::GetInstance()->SetClipEdge(isClip);
-#endif
+    IF_LINEAR_SPLIT_SUPPORTED(
+        ViewAbstractModel::GetInstance()->SetClipEdge(isClip);
+    )
 }
 
 void FfiOHOSAceFrameworkColumnSplitClipByShape(int64_t shapeId)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
-    if (context != nullptr) {
-        ViewAbstractModel::GetInstance()->SetClipShape(context->GetBasicShape());
-    } else {
-        LOGE("set clip error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
-    }
-#endif
+    IF_LINEAR_SPLIT_SUPPORTED(
+        auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
+        if (context != nullptr) {
+            ViewAbstractModel::GetInstance()->SetClipShape(context->GetBasicShape());
+        } else {
+            LOGE("set clip error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
+        }
+    )
 }
 }

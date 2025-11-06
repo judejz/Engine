@@ -28,6 +28,7 @@
 #include "base/utils/noncopyable.h"
 #include "base/utils/utils.h"
 #include "core/components/common/layout/constants.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/event/focus_hub.h"
 #include "core/components_ng/property/border_property.h"
 #include "core/components_ng/property/calc_length.h"
@@ -412,9 +413,9 @@ private:
     MagicItemProperty magicItemProperty_;
     std::unique_ptr<PositionProperty> positionProperty_;
     std::unique_ptr<FlexItemProperty> flexItemProperty_;
-#ifdef GRID_SUPPORTED
-    std::unique_ptr<GridProperty> gridProperty_;
-#endif
+    IF_GRID_SUPPORTED(
+        std::unique_ptr<GridProperty> gridProperty_;
+    )
     std::optional<MeasureType> measureType_;
     std::optional<TextDirection> layoutDirection_;
     std::optional<RectF> layoutRect_;

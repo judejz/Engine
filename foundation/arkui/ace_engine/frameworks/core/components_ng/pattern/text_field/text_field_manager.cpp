@@ -19,6 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/utils.h"
 #include "core/common/ime/text_input_type.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/event/focus_hub.h"
 #ifdef NAVIGATION_SUPPORTED
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
@@ -239,74 +240,74 @@ void TextFieldManagerNG::AvoidKeyboardInSheet(const RefPtr<FrameNode>& textField
 
 RefPtr<FrameNode> TextFieldManagerNG::FindNavNode(const RefPtr<FrameNode>& textField)
 {
-#ifdef NAVIGATION_SUPPORTED
-    CHECK_NULL_RETURN(textField, nullptr);
-    auto parent = textField->GetAncestorNodeOfFrame();
-    RefPtr<FrameNode> ret = nullptr;
-    while (parent) {
-        // when the sheet showed in navdestination, sheet replaced navdestination to do avoid keyboard.
-        if (parent->GetHostTag() == V2::SHEET_WRAPPER_TAG) {
-            auto sheetNode = parent->GetChildAtIndex(0);
-            CHECK_NULL_RETURN(sheetNode, nullptr);
-            return AceType::DynamicCast<FrameNode>(sheetNode);
+    IF_NAVIGATION_SUPPORTED(
+        CHECK_NULL_RETURN(textField, nullptr);
+        auto parent = textField->GetAncestorNodeOfFrame();
+        RefPtr<FrameNode> ret = nullptr;
+        while (parent) {
+            // when the sheet showed in navdestination, sheet replaced navdestination to do avoid keyboard.
+            if (parent->GetHostTag() == V2::SHEET_WRAPPER_TAG) {
+                auto sheetNode = parent->GetChildAtIndex(0);
+                CHECK_NULL_RETURN(sheetNode, nullptr);
+                return AceType::DynamicCast<FrameNode>(sheetNode);
+            }
+            if (parent->GetHostTag() == V2::NAVDESTINATION_VIEW_ETS_TAG || parent->GetHostTag() == V2::NAVBAR_ETS_TAG) {
+                ret = parent;
+                break;
+            }
+            parent = parent->GetAncestorNodeOfFrame();
         }
-        if (parent->GetHostTag() == V2::NAVDESTINATION_VIEW_ETS_TAG || parent->GetHostTag() == V2::NAVBAR_ETS_TAG) {
-            ret = parent;
-            break;
+        CHECK_NULL_RETURN(ret, nullptr);
+        
+        // return navdestination or navBar if the closest ancestor navigation can expandKeyboard
+        // if can't, recursively find the ancestor navigation can expandKeyboard.
+        auto navigationNode = ret->GetAncestorNodeOfFrame();
+        while (navigationNode) {
+            if (navigationNode->GetHostTag() == V2::NAVIGATION_VIEW_ETS_TAG) {
+                break;
+            }
+            navigationNode = navigationNode->GetAncestorNodeOfFrame();
         }
-        parent = parent->GetAncestorNodeOfFrame();
-    }
-    CHECK_NULL_RETURN(ret, nullptr);
-
-    // return navdestination or navBar if the closest ancestor navigation can expandKeyboard
-    // if can't, recursively find the ancestor navigation can expandKeyboard.
-    auto navigationNode = ret->GetAncestorNodeOfFrame();
-    while (navigationNode) {
-        if (navigationNode->GetHostTag() == V2::NAVIGATION_VIEW_ETS_TAG) {
-            break;
+        CHECK_NULL_RETURN(navigationNode, nullptr);
+        auto layoutProperty = navigationNode->GetLayoutProperty<NavigationLayoutProperty>();
+        CHECK_NULL_RETURN(layoutProperty, nullptr);
+        auto& opts = layoutProperty->GetSafeAreaExpandOpts();
+        
+        // if the extended keyboard area is set for the navigation, top navdestination or navbar need to avoid keyboard,
+        // otherwise don't aovid, following parent navigation.
+        bool isExpandKeyboard = opts && (opts->type & SAFE_AREA_TYPE_KEYBOARD) && (opts->edges & SAFE_AREA_EDGE_BOTTOM);
+        if (isExpandKeyboard) {
+            return ret;
         }
-        navigationNode = navigationNode->GetAncestorNodeOfFrame();
-    }
-    CHECK_NULL_RETURN(navigationNode, nullptr);
-    auto layoutProperty = navigationNode->GetLayoutProperty<NavigationLayoutProperty>();
-    CHECK_NULL_RETURN(layoutProperty, nullptr);
-    auto& opts = layoutProperty->GetSafeAreaExpandOpts();
-
-    // if the extended keyboard area is set for the navigation, top navdestination or navbar need to avoid keyboard,
-    // otherwise don't aovid, following parent navigation.
-    bool isExpandKeyboard = opts && (opts->type & SAFE_AREA_TYPE_KEYBOARD) && (opts->edges & SAFE_AREA_EDGE_BOTTOM);
-    if (isExpandKeyboard) {
-        return ret;
-    }
-    auto mayAvoidNavContentNode = FindNavNode(navigationNode);
-    if (mayAvoidNavContentNode) {
-        return mayAvoidNavContentNode;
-    }
-    SetNavContentAvoidKeyboardOffset(ret, 0.0f);
-#endif
+        auto mayAvoidNavContentNode = FindNavNode(navigationNode);
+        if (mayAvoidNavContentNode) {
+            return mayAvoidNavContentNode;
+        }
+        SetNavContentAvoidKeyboardOffset(ret, 0.0f);
+    )
     return nullptr;
 }
 
 void TextFieldManagerNG::SetNavContentAvoidKeyboardOffset(RefPtr<FrameNode> navNode, float avoidKeyboardOffset)
 {
-#ifdef NAVIGATION_SUPPORTED
-    auto navDestinationNode = AceType::DynamicCast<NavDestinationGroupNode>(navNode);
-    if (navDestinationNode) {
-        auto pattern = navDestinationNode->GetPattern<NavDestinationPattern>();
-        if (pattern) {
-            avoidKeyboardOffset = pattern->NeedIgnoreKeyboard() ? 0.0f : avoidKeyboardOffset;
-            pattern->SetAvoidKeyboardOffset(avoidKeyboardOffset);
+    IF_NAVIGATION_SUPPORTED(
+        auto navDestinationNode = AceType::DynamicCast<NavDestinationGroupNode>(navNode);
+        if (navDestinationNode) {
+            auto pattern = navDestinationNode->GetPattern<NavDestinationPattern>();
+            if (pattern) {
+                avoidKeyboardOffset = pattern->NeedIgnoreKeyboard() ? 0.0f : avoidKeyboardOffset;
+                pattern->SetAvoidKeyboardOffset(avoidKeyboardOffset);
+            }
         }
-    }
-    auto navBarNode = AceType::DynamicCast<NavBarNode>(navNode);
-    if (navBarNode) {
-        auto pattern = navBarNode->GetPattern<NavBarPattern>();
-        if (pattern) {
-            pattern->SetAvoidKeyboardOffset(avoidKeyboardOffset);
+        auto navBarNode = AceType::DynamicCast<NavBarNode>(navNode);
+        if (navBarNode) {
+            auto pattern = navBarNode->GetPattern<NavBarPattern>();
+            if (pattern) {
+                pattern->SetAvoidKeyboardOffset(avoidKeyboardOffset);
+            }
         }
-    }
-    navNode->MarkDirtyNode(PROPERTY_UPDATE_LAYOUT);
-#endif
+        navNode->MarkDirtyNode(PROPERTY_UPDATE_LAYOUT);
+    )
 }
 
 void TextFieldManagerNG::AddTextFieldInfo(const TextFieldInfo& textFieldInfo)
