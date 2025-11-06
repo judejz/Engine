@@ -81,6 +81,9 @@ static void SystemCallSetThreadName(const std::string& name)
 #endif
 }
 
+extern char buffer[1024];
+void LTF_print(const char*);
+
 namespace Keels {
 
 namespace Rosen {
@@ -556,6 +559,7 @@ void RSRenderThread::Render()
     std::string str = "";
     rootNode->DumpTree(0, str);
     ROSEN_LOGD(str.c_str());
+    LTF_print(str.c_str());
     if (visitor_ == nullptr) {
         visitor_ = std::make_shared<RSRenderThreadVisitor>();
     }

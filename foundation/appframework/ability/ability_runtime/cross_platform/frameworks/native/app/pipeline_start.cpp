@@ -1,6 +1,7 @@
 // ohos platform
 #ifdef OHOS_KEELS_PLATFORM
 #include "pipeline_start.h"
+#include "pipeline_start_api.h"
 
 #include <napi/native_api.h>
 #include <hilog/log.h>
@@ -15,6 +16,11 @@
 #include "base/thread/background_task_executor.h"
 #include "foundation/arkui/ace_engine/adapter/ohos_keels/stage/ability/stage_asset_provider.h"
 #include "foundation/arkui/ace_engine/frameworks/base/utils/system_properties.h"
+
+char buffer[1024];
+void LTF_print(const char* buffer) {
+   OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[TN&CJMP]", buffer); 
+}
 
 extern std::thread::id g_mainThreadId;
 extern uv_loop_s* g_loop;
@@ -33,9 +39,6 @@ namespace Ace {
 namespace NG {
 class FrameNode;
 void OhosCreateFrameNodeTree();
-void OhosInitializeRenderPipeline();
-void OhosRequestFrame();
-void OhosMountTNRoot(void* tnRootFrameNode);
 void OhosResetNodeId();
 } // NG
 } // Ace
@@ -261,21 +264,6 @@ static napi_value Init(napi_env env, napi_value exports) {
 
     return exports;
 }
-
-void KeelsRequestFrame()
-{
-    Keels::Ace::NG::OhosRequestFrame();
-}
-
-void KeelsMountTNRoot(void* tnRootFrameNode)
-{
-    Keels::Ace::NG::OhosMountTNRoot(tnRootFrameNode);
-}
-
-void KeelsSetUVLoop(uv_loop_t* loop) {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "keels KeelsSetUVLoop: %{public}p", loop);
-    g_loop = loop;
-}
 }
 
 static napi_module ohosModule = {
@@ -299,6 +287,23 @@ void KeelsPipelineInitializer::SetCacheDir(const std::string& cacheDir)
 void KeelsPipelineInitializer::SetDisplayDensity(double displayDensity)
 {
     Keels::Ace::SystemProperties::SetResolution(displayDensity);
+}
+
+void KeelsPipelineInitializer::StartRSRenderThread()
+{
+    Keels::Rosen::ResetRsRenderThreadWaitingFlag();
+    Keels::Rosen::StartRSRenderThread();
+}
+
+void KeelsPipelineInitializer::StopRSRenderThread()
+{
+    Keels::Rosen::StopRSRenderThread();
+}
+
+void KeelsPipelineInitializer::SetUVLoop(uv_loop_t* loop)
+{
+    LOGD("[KeelsPipelineInitializer::SetUVLoop][uv_loop:%{public}p]", loop);
+    g_loop = loop;
 }
 } // namespace Keels::Ace::Platform
 

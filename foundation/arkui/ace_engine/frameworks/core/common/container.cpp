@@ -22,6 +22,9 @@
 #include "core/common/plugin_manager.h"
 #endif
 
+extern char buffer[1024];
+void LTF_print(const char*);
+
 namespace Keels::Ace {
 
 int32_t Container::CurrentId()
@@ -60,6 +63,8 @@ int32_t Container::CurrentIdSafely()
 
 RefPtr<Container> Container::Current()
 {
+    sprintf(buffer, "[Container::Current][ContainerScope::CurrentId:%d]", ContainerScope::CurrentId());
+    LTF_print(buffer);
     return AceEngine::Get().GetContainer(ContainerScope::CurrentId());
 }
 

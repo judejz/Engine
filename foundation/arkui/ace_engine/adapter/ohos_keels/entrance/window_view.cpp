@@ -1,5 +1,7 @@
 #include "window_view.h"
 
+#include "base/log/log.h"
+
 extern std::thread::id g_mainThreadId;
 
 namespace Keels {
@@ -18,12 +20,13 @@ namespace {
 const constexpr char KEELS_XCOMPONENT_PREFIX[] = "Keels_XComponent_";
 const constexpr char KEELS_OHOS_WINDOW_SUFFIX[] = "_Keels_OHOS_Window";
 const constexpr uint32_t KEELS_XCOMPONENT_BACKGROUND_COLOR = 0xFFFFFFFF;
+const constexpr uint32_t KEEES_WINDOW_ID_INITIAL_VALUE = 0x000F0000;
 } // namespace
 
 namespace Keels::Ace::Platform {
 WindowViewManager::WindowViewManager()
 {
-    if (isNativeAPIInitialized_) {
+    if (isInitialized_) {
         return;
     }
     OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, api_);
@@ -31,7 +34,8 @@ WindowViewManager::WindowViewManager()
     callback_.OnSurfaceChanged = OnSurfaceChanged;
     callback_.OnSurfaceDestroyed = OnSurfaceDestroyed;
     callback_.DispatchTouchEvent = DispatchTouchEvent;
-    isNativeAPIInitialized_ = true;
+    windowCnt_ = KEEES_WINDOW_ID_INITIAL_VALUE;
+    isInitialized_ = true;
 }
 
 WindowViewManager& WindowViewManager::GetInstance()
@@ -50,27 +54,36 @@ OH_NativeXComponent_Callback* WindowViewManager::GetXComponentCallback()
     return &GetInstance().callback_;
 }
 
-std::string WindowViewManager::CreateOrGetXComponentId(OH_NativeXComponent* component)
+uint32_t WindowViewManager::GetNewWindowId()
+{
+    auto id = GetInstance().windowCnt_++;
+    if (id == UINT32_MAX) {
+        LOGE("[WindowViewManager::GetNewWindowId][ID overflow]");
+    }
+    return id;
+}
+
+std::string WindowViewManager::GetXComponentId(OH_NativeXComponent* component)
 {
     if (component == nullptr) {
-        std::string xCompnentId = KEELS_XCOMPONENT_PREFIX + std::to_string(GetInstance().windowCnt_++);
-        // [TODO] log debug, print xCompnentId
-        return xCompnentId;
+        LOGE("[WindowViewManager::GetXComponentId][component is nullptr]");
+        return "";
     }
     char id[OH_XCOMPONENT_ID_LEN_MAX + 1]{};
     size_t size = OH_XCOMPONENT_ID_LEN_MAX + 1;
     auto errCode = OH_NativeXComponent_GetXComponentId(component, id, &size);
     if (errCode != 0) {
-        // [TODO] log error
+        LOGE("[WindowViewManager::GetXComponentId][Get id from native XComponent failed][component:%p]",
+             component);
         return "";
     }
-    // [TODO] log debug, print id
+    LOGD("[WindowViewManager::GetXComponentId][component:%p][id:%s]", component, id);
     return std::string{id, size};
 }
 
 std::shared_ptr<Rosen::Window> WindowViewManager::GetWindow(OH_NativeXComponent* component)
 {
-    auto xComponentId = CreateOrGetXComponentId(component);
+    auto xComponentId = GetXComponentId(component);
     return Rosen::Window::FindWindow(xComponentId + KEELS_OHOS_WINDOW_SUFFIX);
 }
 
@@ -89,27 +102,29 @@ void WindowViewManager::UnregisterWindowView(OH_NativeXComponent* component)
 
 void WindowViewManager::OnSurfaceCreated(OH_NativeXComponent* component, void* window)
 {
+    LOGD("[WindowViewManager::OnSurfaceCreated][called][component:%p][window:%p]", component, window);
     g_mainThreadId = std::this_thread::get_id();
     if (BeforeSurfaceCreated(component, window)) {
-        // [TODO] log debug
+        LOGD("[WindowViewManager::OnSurfaceCreated][skiped][component:%p][window:%p]", component, window);
         return;
     }
     auto rsWindow = GetWindow(component);
     if (rsWindow == nullptr) {
-        // [TODO] log error
+        LOGE("[WindowViewManager::OnSurfaceCreated][Get rsWindow failed][component:%p][window:%p]",
+             component, window);
         return;
     }
-    Keels::Rosen::ResetRsRenderThreadWaitingFlag();
     rsWindow->SetUIContent("EntryView", false, nullptr, false);
     rsWindow->CreateSurfaceNode(window);
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
     rsWindow->NotifySurfaceChanged(width, height, Keels::Ace::SystemProperties::GetResolution());
-    Keels::Rosen::WaitForRSRenderThreadInit();
     Keels::Ace::NG::OhosInitializeRenderPipeline();
+    Keels::Rosen::WaitForRSRenderThreadInit();
     auto it = GetInstance().componentToWindowViewMap_.find(component);
     if (it == GetInstance().componentToWindowViewMap_.end() || it->second == nullptr) {
-        // [TODO] log error
+        LOGE("[WindowViewManager::OnSurfaceCreated][Get windowView failed][component:%p][window:%p]",
+             component, window);
         return;
     }
     it->second->isReady_ = true;
@@ -117,9 +132,11 @@ void WindowViewManager::OnSurfaceCreated(OH_NativeXComponent* component, void* w
 
 void WindowViewManager::OnSurfaceChanged(OH_NativeXComponent* component, void* window)
 {
+    LOGD("[WindowViewManager::OnSurfaceChanged][called][component:%p][window:%p]", component, window);
     auto rsWindow = GetWindow(component);
     if (rsWindow == nullptr) {
-        // [TODO] log error
+        LOGE("[WindowViewManager::OnSurfaceChanged][Get rsWindow failed][component:%p][window:%p]",
+             component, window);
         return;
     }
     uint64_t width, height;
@@ -129,12 +146,13 @@ void WindowViewManager::OnSurfaceChanged(OH_NativeXComponent* component, void* w
 
 void WindowViewManager::OnSurfaceDestroyed(OH_NativeXComponent* component, void* window)
 {
+    LOGD("[WindowViewManager::OnSurfaceDestroyed][called][component:%p][window:%p]", component, window);
     auto rsWindow = GetWindow(component);
     if (rsWindow == nullptr) {
-        // [TODO] log error
+        LOGE("[WindowViewManager::OnSurfaceDestroyed][Get rsWindow failed][component:%p][window:%p]",
+             component, window);
         return;
     }
-    Keels::Rosen::StopRSRenderThread();
     rsWindow->NotifySurfaceDestroyed();
     rsWindow->Destroy();
     Keels::Ace::NG::OhosResetNodeId();
@@ -143,42 +161,47 @@ void WindowViewManager::OnSurfaceDestroyed(OH_NativeXComponent* component, void*
 
 void WindowViewManager::DispatchTouchEvent(OH_NativeXComponent* component, void* window)
 {
+    LOGD("[WindowViewManager::DispatchTouchEvent][called][component:%p][window:%p]", component, window);
     auto rsWindow = GetWindow(component);
     if (rsWindow == nullptr) {
-        // [TODO] log error
+        LOGE("[WindowViewManager::DispatchTouchEvent][Get rsWindow failed][component:%p][window:%p]",
+             component, window);
         return;
     }
     OH_NativeXComponent_TouchEvent touchEvent{};
     int32_t ret = OH_NativeXComponent_GetTouchEvent(component, window, &touchEvent);
     if (ret != 0) {
-        // [TODO] log error
+        LOGE("[WindowViewManager::DispatchTouchEvent][Get TouchEvent failed][component:%p][window:%p]",
+             component, window);
         return;
     }
-    if (rsWindow->ProcessPointerEvent(component, touchEvent)) {
-        // [TODO] log error
+    if (!rsWindow->ProcessPointerEvent(component, touchEvent)) {
+        LOGE("[WindowViewManager::DispatchTouchEvent][ProcessPointerEvent failed][component:%p][window:%p]",
+             component, window);
     }
 }
 
 bool WindowViewManager::BeforeSurfaceCreated(OH_NativeXComponent* component, void* window)
 {
-    auto& xcInfoList = GetInstance().xComponentList_;
-    xcInfoList.remove_if([component, window](const XcInfo& xcInfo) { 
-        return component == xcInfo.component && window == xcInfo.window;
-    });
-    xcInfoList.emplace_back(component, window);
-    // if there's any other component and window not been destroyed, return true to skip OnSurfaceCreated this time
-    return xcInfoList.size() != 1;
+    // auto& xcInfoList = GetInstance().xComponentList_;
+    // xcInfoList.remove_if([component, window](const XcInfo& xcInfo) {
+    //     return component == xcInfo.component && window == xcInfo.window;
+    // });
+    // xcInfoList.emplace_back(component, window);
+    // // if there's any other component and window not been destroyed, return true to skip OnSurfaceCreated this time
+    // return xcInfoList.size() != 1;
+    return false;
 }
 
 void WindowViewManager::AfterSurfaceDestroyed(OH_NativeXComponent* component, void* window)
 {
-    auto& xcInfoList = GetInstance().xComponentList_;
-    xcInfoList.remove_if([component, window](const XcInfo& xcInfo) { 
-        return component == xcInfo.component && window == xcInfo.window;
-    });
-    if (!xcInfoList.empty()) {
-        OnSurfaceCreated(xcInfoList.back().component, xcInfoList.back().window);
-    }
+    // auto& xcInfoList = GetInstance().xComponentList_;
+    // xcInfoList.remove_if([component, window](const XcInfo& xcInfo) { 
+    //     return component == xcInfo.component && window == xcInfo.window;
+    // });
+    // if (!xcInfoList.empty()) {
+    //     OnSurfaceCreated(xcInfoList.back().component, xcInfoList.back().window);
+    // }
 }
 
 WindowView::WindowView()
@@ -196,24 +219,66 @@ ArkUI_NodeHandle WindowView::GetNodeHandle() const
     return xComponent_;
 }
 
-bool WindowView::IsReady() const {
+bool WindowView::IsReady() const
+{
     return isReady_;
+}
+
+void WindowView::UpdateLayout(float width, float height, float left, float top)
+{
+    auto api = WindowViewManager::GetNodeApi();
+    if (api == nullptr) {
+        LOGE("[WindowView::UpdateSize][GetNodeApi failed]");
+        return;
+    }
+    if (xComponent_ == nullptr) {
+        LOGE("[WindowView::UpdateSize][xComponent_ is null]");
+        return;
+    }
+
+    ArkUI_NumberValue widthValue[] = {{.f32 = width}};
+    ArkUI_AttributeItem widthItem = {widthValue, sizeof(widthValue) / sizeof(ArkUI_NumberValue)};
+    api->setAttribute(xComponent_, NODE_WIDTH, &widthItem);
+
+    ArkUI_NumberValue heightValue[] = {{.f32 = height}};
+    ArkUI_AttributeItem heightItem = {heightValue, sizeof(heightValue) / sizeof(ArkUI_NumberValue)};
+    api->setAttribute(xComponent_, NODE_HEIGHT, &heightItem);
+
+    ArkUI_NumberValue positionValue[] = {{.f32 = left}, {.f32 = top}};
+    ArkUI_AttributeItem positionItem = {positionValue, sizeof(positionValue) / sizeof(ArkUI_NumberValue)};
+    api->setAttribute(xComponent_, NODE_POSITION, &positionItem);
+}
+
+void WindowView::MountThirdPartyUIRoot(const void* uiRoot)
+{
+    if (uiRoot == nullptr) {
+        LOGE("[WindowView::MountThirdPartyUIRoot] third-party UI root node is null");
+        return;
+    }
+    auto rsWindow = rsWindow_.lock();
+    if (rsWindow == nullptr) {
+        LOGE("[WindowView::MountThirdPartyUIRoot] rsWindow_ is null");
+        return;
+    }
+    rsWindow->MountThirdPartyUIRoot(uiRoot);
 }
 
 void WindowView::Initialize()
 {
     auto api = WindowViewManager::GetNodeApi();
     if (api == nullptr) {
-        // [TODO] log error
+        LOGE("[WindowView::Initialize][GetNodeApi failed]");
         return;
     }
 
-    auto xComponentId = WindowViewManager::CreateOrGetXComponentId();
-    Rosen::Window::Create(xComponentId + KEELS_OHOS_WINDOW_SUFFIX);
+    auto id = WindowViewManager::GetNewWindowId();
+    auto xComponentId = KEELS_XCOMPONENT_PREFIX + std::to_string(id);
+    std::string name = xComponentId + KEELS_OHOS_WINDOW_SUFFIX;
+    rsWindow_ = Rosen::Window::Create(name, id);
 
     xComponent_ = api->createNode(ARKUI_NODE_XCOMPONENT);
     if (xComponent_ == nullptr) {
-        // [TODO] log error
+        LOGE("[WindowView::Initialize][Create XComponent failed]");
         return;
     }
 
@@ -234,12 +299,12 @@ void WindowView::Initialize()
 
     component_ = OH_NativeXComponent_GetNativeXComponent(xComponent_);
     if (component_ == nullptr) {
-        // [TODO] log error
+        LOGE("[WindowView::Initialize][Get native XComponent failed]");
         return;
     }
     auto err = OH_NativeXComponent_RegisterCallback(component_, WindowViewManager::GetXComponentCallback());
     if (err != 0) {
-        // [TODO] log error
+        LOGE("[WindowView::Initialize][Register native XComponent callbacks failed][err:%{public}d]", err);
     }
     WindowViewManager::RegisterWindowView(component_, this);
 }

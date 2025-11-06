@@ -77,6 +77,9 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/text/text_model_ng.h"
 
+extern char buffer[1024];
+void LTF_print(const char*);
+
 namespace Keels::Ace {
     void OhosSetLocal();
 }
@@ -524,25 +527,29 @@ void OhosInitializeRenderPipeline()
 void OhosRequestFrame()
 {
     auto pipeline = PipelineContext::GetCurrentContext();
+    sprintf(buffer, "[OhosRequestFrame][pipeline:%p]", pipeline.GetRawPtr());
+    LTF_print(buffer);
     if (pipeline) {
         // 刷新渲染
         pipeline->FlushVsync(0, 0);
     }
 }
 
-void OhosMountTNRoot(void* tnRootFrameNode)
+void OhosMountTNRoot(void* tnRootFrameNode, void* rootFrameNode)
 {
     if (tnRootFrameNode == nullptr) {
-        TAG_LOGW(AceLogTag::ACE_UIEVENT, "OhosMountTNRoot: TN TML root is null. Make sure it's created");
+        TAG_LOGE(AceLogTag::ACE_UIEVENT, "OhosMountTNRoot: TN TML root is null. Make sure it's created");
         return;
     }
-    auto ohosStage = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(1);
-    if (ohosStage == nullptr) {
+    auto stageNode = rootFrameNode == nullptr
+        ? Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(1)
+        : reinterpret_cast<FrameNode*>(rootFrameNode)->GetChildren().front();
+    if (stageNode == nullptr) {
         TAG_LOGE(AceLogTag::ACE_UIEVENT, "OhosMountTNRoot: Stage node is null");
         return;
     }
     auto tnRoot = Referenced::Claim(static_cast<UINode*>(reinterpret_cast<FrameNode*>(tnRootFrameNode)));
-    ohosStage->AddChild(tnRoot);
+    stageNode->AddChild(tnRoot);
 }
 
 FrameNode::FrameNode(

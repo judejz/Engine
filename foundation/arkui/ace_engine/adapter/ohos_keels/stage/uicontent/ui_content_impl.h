@@ -81,6 +81,8 @@ public:
     // Receive memory level notification
     void NotifyMemoryLevel(int32_t level) override;
 
+    void MountThirdPartyUIRoot(const void* uiRoot) override;
+
 private:
     void InitializeInner(Keels::Rosen::Window* window, const std::string& url, bool isNamedRouter);
     void CommonInitialize(Keels::Rosen::Window* window, const std::string& url);

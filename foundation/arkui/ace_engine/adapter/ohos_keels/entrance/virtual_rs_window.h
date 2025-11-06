@@ -100,7 +100,7 @@ public:
 class Window : public RefBase {
 public:
     static bool Register();
-    static std::shared_ptr<Window> Create(const std::string& windowName);
+    static std::shared_ptr<Window> Create(const std::string& windowName, uint32_t windowId);
     static std::shared_ptr<Window> Create(
         std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context, void* windowView);
     static std::shared_ptr<Window> CreateSubWindow(std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context,
@@ -302,6 +302,8 @@ public:
     WMError SetTouchHotAreas(const std::vector<Rect>& rects);
     WMError SetFullScreen(bool status);
     WMError SetOnTop(bool status);
+
+    void MountThirdPartyUIRoot(const void* uiRoot);
 
 private:
     void ReleaseWindowView();

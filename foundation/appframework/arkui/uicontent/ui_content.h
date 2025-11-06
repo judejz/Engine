@@ -54,6 +54,10 @@ class AxisEvent;
 namespace AppExecFwk {
 struct AbilityInfo;
 }
+
+namespace Ace::NG {
+class FrameNode;
+} // namespace Ace::NG
 } // namespace Keels
 
 namespace Keels::Ace::Platform {
@@ -115,6 +119,9 @@ public:
     {
         return true;
     };
+
+    virtual void MountThirdPartyUIRoot(const void* uiRoot) {}
+
 #if defined(SUPPORT_TOUCH_TARGET_TEST)
     virtual bool ProcessPointerEventTargetHitTest(
         const std::shared_ptr<Keels::MMI::PointerEvent>& pointerEvent, const std::string& target) = 0;
