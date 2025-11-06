@@ -179,6 +179,7 @@ void AceContainerSG::Destroy()
 void AceContainerSG::InitializeFrontend()
 {
     if (type_ == FrontendType::DECLARATIVE_CJ) {
+#ifndef THIRD_PARTY_BUILD
         LOGI("Initialize cj Frontend");
         if (!isSubContainer_) {
             auto cjFrontend = CJUtils::LoadCjFrontend(useNewPipeline_, useStageModel_);
@@ -192,6 +193,7 @@ void AceContainerSG::InitializeFrontend()
             frontend_ = container->GetFrontend();
             return;
         }
+#endif
     } else {
         LOGE("Frontend Type not supported");
         EventReport::SendAppStartException(AppStartExcepType::FRONTEND_TYPE_ERR);
@@ -254,13 +256,13 @@ void AceContainerSG::InitializeCallback()
         AceEngine::Get().BuriedBomb(instanceId, bombId);
         AceEngine::Get().DefusingBomb(instanceId);
         context->GetTaskExecutor()->PostTask(
-           [weak, event]() {
+            [weak, event]() {
                 auto context = weak.Upgrade();
                 CHECK_NULL_VOID(context);
                 context->OnTouchEvent(event);
                 context->NotifyDispatchTouchEventDismiss(event);
-           },
-           TaskExecutor::TaskType::UI, "KeelsAceContainerSGTouchEventCallback");
+            },
+            TaskExecutor::TaskType::UI, "KeelsAceContainerSGTouchEventCallback");
     };
     aceView_->RegisterTouchEventCallback(touchEventCallback);
 
@@ -556,7 +558,7 @@ void AceContainerSG::SetView(
     auto eventHandler = std::make_shared<Keels::AppExecFwk::EventHandler>(Keels::AppExecFwk::EventRunner::Current());
     rsWindow->CreateVSyncReceiver(eventHandler);
     auto window = std::make_unique<NG::RosenWindow>(rsWindow, container->GetTaskExecutor(), view->GetInstanceId());
-    AceContainerSG::SetUIWindow(1/*view->GetInstanceId()*/, rsWindow);
+    AceContainerSG::SetUIWindow(1 /*view->GetInstanceId()*/, rsWindow);
     container->AttachView(std::move(window), view, density, width, height);
 #endif
 }
@@ -565,7 +567,7 @@ void AceContainerSG::AttachView(
     std::unique_ptr<Window> window, AceView* view, double density, int32_t width, int32_t height)
 {
     aceView_ = view;
-    auto instanceId = 1;//aceView_->GetInstanceId();
+    auto instanceId = 1; // aceView_->GetInstanceId();
 #ifdef ENABLE_ROSEN_BACKEND
     auto taskExecutorImpl = AceType::DynamicCast<TaskExecutorImpl>(taskExecutor_);
     CHECK_NULL_VOID(taskExecutorImpl);
@@ -607,7 +609,7 @@ void AceContainerSG::AttachView(
 
     aceView_->Launch();
     if (!isSubContainer_) {
-        //frontend_->AttachPipelineContext(pipelineContext_);
+        // frontend_->AttachPipelineContext(pipelineContext_);
     }
 }
 

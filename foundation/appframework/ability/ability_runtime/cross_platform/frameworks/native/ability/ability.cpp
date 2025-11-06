@@ -24,7 +24,7 @@
 using namespace Keels::AppExecFwk;
 namespace Keels {
 namespace Rosen {
-    void MountThirdPartyUIContent(const std::shared_ptr<Window>& window);
+void MountThirdPartyUIContent(const std::shared_ptr<Window>& window);
 }
 namespace AbilityRuntime {
 namespace Platform {
@@ -35,6 +35,7 @@ std::shared_ptr<Ability> Ability::Create(const std::unique_ptr<AbilityRuntime::R
         return std::make_shared<Ability>();
     }
 
+#ifndef THIRD_PARTY_BUILD
     switch (runtime->GetLanguage()) {
         case AbilityRuntime::Runtime::Language::CJ:
             HILOG_INFO("CJAbility created");
@@ -44,6 +45,9 @@ std::shared_ptr<Ability> Ability::Create(const std::unique_ptr<AbilityRuntime::R
             HILOG_INFO("Ability created");
             return std::make_shared<Ability>();
     }
+#else
+    return std::make_shared<Ability>();
+#endif
 }
 
 void Ability::Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo)
@@ -107,8 +111,7 @@ void Ability::OnForeground(const Want& want)
         return;
     }
     if (isDispatchOnWindowStageCreated_) {
-        if (abilityContext_->GetApplicationContext()->GetUsingThirdPartyFrontend())
-        {
+        if (abilityContext_->GetApplicationContext()->GetUsingThirdPartyFrontend()) {
             if (windowStage_ == nullptr) {
                 HILOG_ERROR("windowStage_ is nullptr");
                 return;
