@@ -22,7 +22,7 @@ import("config.gni")
 ohos_shared_library("libkeels_android") {
   deps = [
     "$ace_root/build:libace_static_android",
-    "$ace_root/frameworks/bridge/cj_frontend:cj_frontend_source_set_android",
+    # "$ace_root/frameworks/bridge/cj_frontend:cj_frontend_source_set_android",
     "$ace_root/interfaces/native:ace_static_ndk",
     "//foundation/appframework/icu_data:static_icudata",
     "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk:drawing_static_ndk",
@@ -31,7 +31,15 @@ ohos_shared_library("libkeels_android") {
   ldflags = [
     "-Wl,--undefined=OH_Drawing_TypographyPaint",
   ]
-  version_script = "libkeels_android.map"
+
+  if (!third_party_build) {
+    deps += [
+      "$ace_root/frameworks/bridge/cj_frontend:cj_frontend_source_set_android",
+    ]
+    version_script = "libkeels_android.map"
+  } else {
+    version_script = "libthird_party_build_android.map"
+  }
   part_name = "keels"
   subsystem_name = "arkui"
 }

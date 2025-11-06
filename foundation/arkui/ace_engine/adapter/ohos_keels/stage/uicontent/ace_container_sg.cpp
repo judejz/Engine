@@ -179,6 +179,7 @@ void AceContainerSG::Destroy()
 void AceContainerSG::InitializeFrontend()
 {
     if (type_ == FrontendType::DECLARATIVE_CJ) {
+#ifndef THIRD_PARTY_BUILD
         LOGI("Initialize cj Frontend");
         if (!isSubContainer_) {
             auto cjFrontend = CJUtils::LoadCjFrontend(useNewPipeline_, useStageModel_);
@@ -192,6 +193,7 @@ void AceContainerSG::InitializeFrontend()
             frontend_ = container->GetFrontend();
             return;
         }
+#endif
     } else {
         LOGE("Frontend Type not supported");
         EventReport::SendAppStartException(AppStartExcepType::FRONTEND_TYPE_ERR);

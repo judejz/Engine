@@ -31,6 +31,12 @@ template("ace_uicontent_ios_source_set") {
       "$ace_root/adapter/ios/stage/uicontent/ui_content_impl.cpp",
     ]
 
+    if(!third_party_build) {
+      sources += [
+        "$ace_root/adapter/ios/stage/uicontent/cj_utils/cj_utils.cpp",
+      ]
+    }
+
     include_dirs = [
       "//third_party/zlib",
       "//arkcompiler/ets_runtime",

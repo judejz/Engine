@@ -277,6 +277,10 @@ declare_args() {
   scene_board_enabled = false
 }
 
+declare_args() {
+  third_party_build = false
+}
+
 # Compile and generate output directory
 innersdk_build_out_dir = "innerkits/${target_type}"
 

@@ -300,7 +300,11 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
     }
 
     AceTraceBegin("CreateAndInitConatienr");
+#ifndef THIRD_PARTY_BUILD
     bool isCJFrontend = CJUtils::IsCJFrontendContext(context.get());
+#else
+    bool isCJFrontend = false;
+#endif
     auto frontendType = isCJFrontend ? FrontendType::DECLARATIVE_CJ : FrontendType::DECLARATIVE_JS;
     auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, frontendType, context_, info,
         std::make_unique<ContentEventCallback>(
@@ -767,8 +771,12 @@ void UIContentImpl::InitializeSubWindow()
     std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo;
     std::weak_ptr<Keels::AbilityRuntime::Platform::Context> runtimeContext;
 
+#ifndef THIRD_PARTY_BUILD
     auto frontendType = CJUtils::IsCJFrontendContext(context_.lock().get()) ? FrontendType::DECLARATIVE_CJ
                                                                             : FrontendType::DECLARATIVE_JS;
+#else
+    auto frontendType = FrontendType::DECLARATIVE_JS;
+#endif
     auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, frontendType, runtimeContext,
         abilityInfo, std::make_unique<ContentEventCallback>([] {
             // Sub-window ,just return.
