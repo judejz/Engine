@@ -50,7 +50,6 @@ ohos_shared_library("keels_ios") {
 
   deps = [
     "$ace_root/build:libace_static_ios",
-    "$ace_root/frameworks/bridge/cj_frontend:cj_frontend_source_set_ios",
     "$ace_root/interfaces/native:ace_static_ndk",
     # "//foundation/appframework:appframework_napis",
     "//foundation/appframework/icu_data:static_icudata",
@@ -58,6 +57,15 @@ ohos_shared_library("keels_ios") {
 
   deps +=
       [ "//foundation/appframework/arkui/uicontent:ace_uicontent_interface" ]
+
+  if (!third_party_build) {
+    deps += [
+      "$ace_root/frameworks/bridge/cj_frontend:cj_frontend_source_set_ios",
+    ]
+    version_script = "libkeels_ios.map"
+  } else {
+    version_script = "libthird_party_build_ios.map"
+  }
 
   cflags_cc += [
     "-Wall",

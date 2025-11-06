@@ -35,6 +35,7 @@ std::shared_ptr<Ability> Ability::Create(const std::unique_ptr<AbilityRuntime::R
         return std::make_shared<Ability>();
     }
 
+#ifndef THIRD_PARTY_BUILD
     switch (runtime->GetLanguage()) {
         case AbilityRuntime::Runtime::Language::CJ:
             HILOG_INFO("CJAbility created");
@@ -44,6 +45,9 @@ std::shared_ptr<Ability> Ability::Create(const std::unique_ptr<AbilityRuntime::R
             HILOG_INFO("Ability created");
             return std::make_shared<Ability>();
     }
+#else
+    return std::make_shared<Ability>();
+#endif
 }
 
 void Ability::Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo)

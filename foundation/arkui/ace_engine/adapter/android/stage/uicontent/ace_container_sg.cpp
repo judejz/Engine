@@ -182,6 +182,7 @@ void AceContainerSG::InitializeFrontend()
 {
     LOGI("InitializeFrontend");
     if (type_ == FrontendType::DECLARATIVE_CJ) {
+#ifndef THIRD_PARTY_BUILD
         LOGD("Initialize cj Frontend");
         if (!isSubContainer_) {
             auto cjFrontend = CJUtils::LoadCjFrontend(useNewPipeline_, useStageModel_);
@@ -195,6 +196,7 @@ void AceContainerSG::InitializeFrontend()
             frontend_ = container->GetFrontend();
             return;
         }
+#endif
     } else if (type_ == FrontendType::THIRD_PARTY) {
         LOGI("THIRD_PARTY frontend, no need to initialize");
         return;
