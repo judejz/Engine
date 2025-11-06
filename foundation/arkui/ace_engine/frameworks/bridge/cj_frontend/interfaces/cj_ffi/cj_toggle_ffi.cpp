@@ -19,130 +19,97 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_button_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "core/components_ng/base/view_abstract_model_ng.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/pattern/toggle/toggle_model_ng.h"
 
 using namespace Keels::Ace;
 using namespace Keels::Ace::NG;
 using namespace Keels::Ace::Framework;
 
-#ifdef TOGGLE_SUPPORTED
-namespace {
-const std::vector<ToggleType> TOGGOLE_TYPES = { ToggleType::CHECKBOX, ToggleType::SWITCH, ToggleType::BUTTON };
-int32_t toggleType_ = 1;
+IF_TOGGLE_SUPPORTED(namespace {
+    const std::vector<ToggleType> TOGGOLE_TYPES = { ToggleType::CHECKBOX, ToggleType::SWITCH, ToggleType::BUTTON };
+    int32_t toggleType_ = 1;
 } // namespace
-#endif
+)
 
 extern "C" {
 void FfiOHOSAceFrameworkToggleCreate(int type, bool isOn)
 {
-#ifdef TOGGLE_SUPPORTED
-    if (!Utils::CheckParamsValid(type, TOGGOLE_TYPES.size())) {
+    IF_TOGGLE_SUPPORTED(if (!Utils::CheckParamsValid(type, TOGGOLE_TYPES.size())) {
         LOGE("invalid value for toggle type");
         return;
-    }
-    toggleType_ = type;
-    ToggleModel::GetInstance()->Create(NG::ToggleType(type), isOn);
-#endif
+    } toggleType_ = type;
+                        ToggleModel::GetInstance()->Create(NG::ToggleType(type), isOn);)
 }
 
 void FfiOHOSAceFrameworkToggleWidth(double width, int32_t unit)
 {
-#ifdef TOGGLE_SUPPORTED
-    Dimension value(width, static_cast<DimensionUnit>(unit));
-    ViewAbstractModel::GetInstance()->SetWidth(value);
-#endif
+    IF_TOGGLE_SUPPORTED(Dimension value(width, static_cast<DimensionUnit>(unit));
+                        ViewAbstractModel::GetInstance()->SetWidth(value);)
 }
 
 void FfiOHOSAceFrameworkToggleHeight(double height, int32_t unit)
 {
-#ifdef TOGGLE_SUPPORTED
-    Dimension value(height, static_cast<DimensionUnit>(unit));
-    ViewAbstractModel::GetInstance()->SetHeight(value);
-#endif
+    IF_TOGGLE_SUPPORTED(Dimension value(height, static_cast<DimensionUnit>(unit));
+                        ViewAbstractModel::GetInstance()->SetHeight(value);)
 }
 
 void FfiOHOSAceFrameworkToggleSize(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
-#ifdef TOGGLE_SUPPORTED
-    Dimension widthDime(width, static_cast<DimensionUnit>(widthUnit));
-    Dimension heightDime(height, static_cast<DimensionUnit>(heightUnit));
-    ViewAbstractModel::GetInstance()->SetWidth(widthDime);
-    ViewAbstractModel::GetInstance()->SetHeight(heightDime);
-#endif
+    IF_TOGGLE_SUPPORTED(Dimension widthDime(width, static_cast<DimensionUnit>(widthUnit));
+                        Dimension heightDime(height, static_cast<DimensionUnit>(heightUnit));
+                        ViewAbstractModel::GetInstance()->SetWidth(widthDime);
+                        ViewAbstractModel::GetInstance()->SetHeight(heightDime);)
 }
 
 void FfiOHOSAceFrameworkTogglePadding(double left, int32_t leftUnit, double top, int32_t topUnit, double right,
     int32_t rightUnit, double bottom, int32_t bottomUnit)
 {
-#ifdef TOGGLE_SUPPORTED
-    FfiOHOSAceFrameworkViewAbstractSetPaddings(CJEdge{
-        .top = top,
+    IF_TOGGLE_SUPPORTED(FfiOHOSAceFrameworkViewAbstractSetPaddings(CJEdge { .top = top,
         .topUnit = topUnit,
         .right = right,
         .rightUnit = rightUnit,
         .bottom = bottom,
         .bottomUnit = bottomUnit,
         .left = left,
-        .leftUnit = leftUnit
-    });
-#endif
+        .leftUnit = leftUnit });)
 }
 
 void FfiOHOSAceFrameworkToggleSelectedColor(uint32_t color)
 {
-#ifdef TOGGLE_SUPPORTED
-    ToggleModel::GetInstance()->SetSelectedColor(Color(color));
-#endif
+    IF_TOGGLE_SUPPORTED(ToggleModel::GetInstance()->SetSelectedColor(Color(color));)
 }
 
 void FfiOHOSAceFrameworkToggleSwitchPointColor(uint32_t color)
 {
-#ifdef TOGGLE_SUPPORTED
-    ToggleModel::GetInstance()->SetSwitchPointColor(Color(color));
-#endif
+    IF_TOGGLE_SUPPORTED(ToggleModel::GetInstance()->SetSwitchPointColor(Color(color));)
 }
 
 void FfiOHOSAceFrameworkToggleOnChange(void (*callback)(bool isOn))
 {
-#ifdef TOGGLE_SUPPORTED
-    auto lambda = CJLambda::Create(callback);
-    auto onChange = [lambda](bool isOn) { 
-        lambda(isOn); 
-    };
-    ToggleModel::GetInstance()->OnChange(std::move(onChange));
-#endif
+    IF_TOGGLE_SUPPORTED(auto lambda = CJLambda::Create(callback); auto onChange = [lambda](bool isOn) { lambda(isOn); };
+                        ToggleModel::GetInstance()->OnChange(std::move(onChange));)
 }
 
 void FfiOHOSAceFrameworkTogglePop()
 {
-#ifdef TOGGLE_SUPPORTED
-    ToggleModel::GetInstance()->Pop();
-#endif
+    IF_TOGGLE_SUPPORTED(ToggleModel::GetInstance()->Pop();)
 }
 
 void FfiToggleSetResponseRegion(CJResponseRegion value)
 {
-#ifdef TOGGLE_SUPPORTED
-    std::vector<DimensionRect> result;
-    ParseCJResponseRegion(value, result);
-    ToggleModel::GetInstance()->SetResponseRegion(result);
-#endif
+    IF_TOGGLE_SUPPORTED(std::vector<DimensionRect> result; ParseCJResponseRegion(value, result);
+                        ToggleModel::GetInstance()->SetResponseRegion(result);)
 }
 
 void FfiToggleSetResponseRegionArray(VectorStringPtr vecContent)
 {
-#ifdef TOGGLE_SUPPORTED
-    std::vector<DimensionRect> result;
-    ParseVectorStringPtr(vecContent, result);
-    ToggleModel::GetInstance()->SetResponseRegion(result);
-#endif
+    IF_TOGGLE_SUPPORTED(std::vector<DimensionRect> result; ParseVectorStringPtr(vecContent, result);
+                        ToggleModel::GetInstance()->SetResponseRegion(result);)
 }
 
 void FfiOHOSAceFrameworkToggleSwitchStyle(
-    double pointRadius,
-    uint32_t unselectedColor,
-    uint32_t pointColor,
-    double trackBorderRadius)
+    double pointRadius, uint32_t unselectedColor, uint32_t pointColor, double trackBorderRadius)
 {
     Dimension pointRadiusValue = Dimension(pointRadius, DimensionUnit::VP);
     ToggleModel::GetInstance()->SetPointRadius(pointRadiusValue);

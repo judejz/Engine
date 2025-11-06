@@ -140,14 +140,11 @@ public:
         const RefPtr<PipelineBase>& context, const int64_t uiExtensionOffset = 0) override;
     bool ExecuteExtensionActionNG(int64_t elementId, const std::map<std::string, std::string>& actionArguments,
         int32_t action, const RefPtr<PipelineBase>& context, int64_t uiExtensionOffset) override;
-#ifdef WEB_SUPPORTED
-    bool ExecuteWebActionNG(int64_t elementId, Accessibility::ActionType action, const RefPtr<NG::FrameNode>& frameNode,
-        const RefPtr<NG::PipelineContext>& ngPipeline);
-    void SetWebAccessibilityState(bool state);
-    void UpdateAccessibilityFocusId(
-        const RefPtr<PipelineBase>& context, int64_t accessibilityId, bool isFocus) override;
-    int64_t GetAccessibilityFocusId() const override;
-#endif
+    IF_WEB_SUPPORTED(bool ExecuteWebActionNG(int64_t elementId, Accessibility::ActionType action,
+        const RefPtr<NG::FrameNode>& frameNode, const RefPtr<NG::PipelineContext>& ngPipeline);
+                     void SetWebAccessibilityState(bool state); void UpdateAccessibilityFocusId(
+                         const RefPtr<PipelineBase>& context, int64_t accessibilityId, bool isFocus) override;
+                     int64_t GetAccessibilityFocusId() const override;)
     void GetResultOfFocusMoveSearchNG(
         int64_t elementId, int32_t direction, Accessibility::AccessibilityElementInfo& info);
 

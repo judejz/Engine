@@ -19,6 +19,7 @@
 
 #include "base/i18n/localization.h"
 #include "core/components/calendar/calendar_theme.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/pattern/calendar_picker/calendar_dialog_view.h"
 #ifdef CONTAINER_MODAL_SUPPORTED
 #include "core/components_ng/pattern/container_modal/container_modal_pattern.h"
@@ -1045,8 +1046,7 @@ OffsetF CalendarPickerPattern::CalculateDialogOffset()
     CHECK_NULL_RETURN(theme, OffsetF());
 
     float dialogHeight = pipelineContext->GetRootHeight();
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (IsContainerModal()) {
+    IF_CONTAINER_MODAL_SUPPORTED(if (IsContainerModal()) {
         auto rootNode = pipelineContext->GetRootElement();
         CHECK_NULL_RETURN(rootNode, OffsetF());
         auto containerNode = AceType::DynamicCast<FrameNode>(rootNode->GetChildren().front());
@@ -1056,8 +1056,7 @@ OffsetF CalendarPickerPattern::CalculateDialogOffset()
         auto titleHeight = containerPattern->GetContainerModalTitleHeight();
         dialogHeight -= titleHeight;
         hostOffset -= OffsetF(0, titleHeight);
-    }
-#endif
+    })
 
     auto hostRect = RectF(hostOffset, hostSize);
     if (hostRect.Bottom() + (DIALOG_HEIGHT).ConvertToPx() > dialogHeight) {

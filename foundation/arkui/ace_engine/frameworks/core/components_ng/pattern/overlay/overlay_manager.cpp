@@ -741,274 +741,207 @@ void OverlayManager::ContextMenuSwitchDragPreviewAnimation(
 
 void OverlayManager::PostDialogFinishEvent(const WeakPtr<FrameNode>& nodeWk)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "post dialog finish event enter");
-    auto context = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(context);
-    auto taskExecutor = context->GetTaskExecutor();
-    CHECK_NULL_VOID(taskExecutor);
-    // animation finish event should be posted to UI thread.
-    taskExecutor->PostTask(
-        [weak = WeakClaim(this), nodeWk, id = Container::CurrentId()]() {
-            ContainerScope scope(id);
-            auto overlayManager = weak.Upgrade();
-            auto node = nodeWk.Upgrade();
-            CHECK_NULL_VOID(overlayManager && node);
-            SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_NONE };
-            node->GetLayoutProperty()->UpdateSafeAreaExpandOpts(opts);
-            overlayManager->OnDialogCloseEvent(node);
-        },
-        TaskExecutor::TaskType::UI, "ArkUIOverlayDialogCloseEvent");
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(TAG_LOGD(AceLogTag::ACE_OVERLAY, "post dialog finish event enter");
+                                   auto context = PipelineContext::GetCurrentContext(); CHECK_NULL_VOID(context);
+                                   auto taskExecutor = context->GetTaskExecutor(); CHECK_NULL_VOID(taskExecutor);
+                                   // animation finish event should be posted to UI thread.
+                                   taskExecutor->PostTask(
+                                       [weak = WeakClaim(this), nodeWk, id = Container::CurrentId()]() {
+                                           ContainerScope scope(id);
+                                           auto overlayManager = weak.Upgrade();
+                                           auto node = nodeWk.Upgrade();
+                                           CHECK_NULL_VOID(overlayManager && node);
+                                           SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_NONE };
+                                           node->GetLayoutProperty()->UpdateSafeAreaExpandOpts(opts);
+                                           overlayManager->OnDialogCloseEvent(node);
+                                       },
+                                       TaskExecutor::TaskType::UI, "ArkUIOverlayDialogCloseEvent");)
 }
 
 void OverlayManager::FireDialogAutoSave(const RefPtr<FrameNode>& ContainerNode)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "fire dialog auto save enter");
-    CHECK_NULL_VOID(ContainerNode);
-    if (!ContainerNode->NeedRequestAutoSave()) {
-        return;
-    }
-    auto container = Container::Current();
-    auto currentId = Container::CurrentId();
-    CHECK_NULL_VOID(container);
-    if (container->IsSubContainer()) {
-        currentId = SubwindowManager::GetInstance()->GetParentContainerId(Container::CurrentId());
-    }
-    container->RequestAutoSave(ContainerNode, nullptr, nullptr, currentId);
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "fire dialog auto save enter"); CHECK_NULL_VOID(ContainerNode);
+        if (!ContainerNode->NeedRequestAutoSave()) { return; } auto container = Container::Current();
+        auto currentId = Container::CurrentId(); CHECK_NULL_VOID(container); if (container->IsSubContainer()) {
+            currentId = SubwindowManager::GetInstance()->GetParentContainerId(Container::CurrentId());
+        } container->RequestAutoSave(ContainerNode, nullptr, nullptr, currentId);)
 }
 
 void OverlayManager::OnDialogCloseEvent(const RefPtr<FrameNode>& node)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "on dialog close event enter");
-    CHECK_NULL_VOID(node);
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "on dialog close event enter"); CHECK_NULL_VOID(node);
 
-    BlurOverlayNode(node);
-    FireDialogAutoSave(node);
+        BlurOverlayNode(node); FireDialogAutoSave(node);
 
-    auto dialogPattern = node->GetPattern<DialogPattern>();
-    CHECK_NULL_VOID(dialogPattern);
-    auto option = dialogPattern->GetCloseAnimation().value_or(AnimationOption());
-    auto onFinish = option.GetOnFinishEvent();
+        auto dialogPattern = node->GetPattern<DialogPattern>(); CHECK_NULL_VOID(dialogPattern);
+        auto option = dialogPattern->GetCloseAnimation().value_or(AnimationOption());
+        auto onFinish = option.GetOnFinishEvent();
 
-    auto dialogLayoutProp = dialogPattern->GetLayoutProperty<DialogLayoutProperty>();
-    bool isShowInSubWindow = false;
-    if (dialogLayoutProp) {
-        isShowInSubWindow = dialogLayoutProp->GetShowInSubWindowValue(false);
-    }
-    if (onFinish != nullptr) {
-        onFinish();
-    }
+        auto dialogLayoutProp = dialogPattern->GetLayoutProperty<DialogLayoutProperty>();
+        bool isShowInSubWindow = false; if (dialogLayoutProp) {
+            isShowInSubWindow = dialogLayoutProp->GetShowInSubWindowValue(false);
+        } if (onFinish != nullptr) { onFinish(); }
 
-    auto container = Container::Current();
-    auto currentId = Container::CurrentId();
-    CHECK_NULL_VOID(container);
-    if (isShowInSubWindow && !container->IsSubContainer()) {
-        currentId = SubwindowManager::GetInstance()->GetSubContainerId(currentId);
-    }
+                                        auto container = Container::Current();
+        auto currentId = Container::CurrentId(); CHECK_NULL_VOID(container);
+        if (isShowInSubWindow && !container->IsSubContainer()) {
+            currentId = SubwindowManager::GetInstance()->GetSubContainerId(currentId);
+        }
 
-    ContainerScope scope(currentId);
-    auto root = node->GetParent();
-    CHECK_NULL_VOID(root);
-    node->OnAccessibilityEvent(AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
-    DeleteDialogHotAreas(node);
-    root->RemoveChild(node, node->GetIsUseTransitionAnimator());
-    root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+        ContainerScope scope(currentId);
+        auto root = node->GetParent(); CHECK_NULL_VOID(root); node->OnAccessibilityEvent(
+            AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
+        DeleteDialogHotAreas(node); root->RemoveChild(node, node->GetIsUseTransitionAnimator());
+        root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
 
-    if (container->IsDialogContainer() || isShowInSubWindow) {
-        SubwindowManager::GetInstance()->HideDialogSubWindow(currentId);
-    }
-#endif
+        if (container->IsDialogContainer() || isShowInSubWindow) {
+            SubwindowManager::GetInstance()->HideDialogSubWindow(currentId);
+        })
 }
 
 void OverlayManager::OpenDialogAnimation(const RefPtr<FrameNode>& node)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "open dialog animation");
-    CHECK_NULL_VOID(node);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<DialogTheme>();
-    CHECK_NULL_VOID(theme);
-    auto root = rootNodeWeak_.Upgrade();
-    auto dialogPattern = node->GetPattern<DialogPattern>();
-    dialogPattern->CallDialogWillAppearCallback();
-    auto container = Container::Current();
-    if (container && container->IsScenceBoardWindow()) {
-        root = dialogPattern->GetDialogProperties().windowScene.Upgrade();
-    }
-    CHECK_NULL_VOID(root);
-    MountToParentWithService(root, node);
-    root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-    BlurLowerNode(node);
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "open dialog animation"); CHECK_NULL_VOID(node);
+        auto pipeline = PipelineContext::GetCurrentContext(); CHECK_NULL_VOID(pipeline);
+        auto theme = pipeline->GetTheme<DialogTheme>(); CHECK_NULL_VOID(theme); auto root = rootNodeWeak_.Upgrade();
+        auto dialogPattern = node->GetPattern<DialogPattern>(); dialogPattern->CallDialogWillAppearCallback();
+        auto container = Container::Current(); if (container && container->IsScenceBoardWindow()) {
+            root = dialogPattern->GetDialogProperties().windowScene.Upgrade();
+        } CHECK_NULL_VOID(root);
+        MountToParentWithService(root, node); root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF); BlurLowerNode(node);
 
-    AnimationOption option;
-    // default opacity animation params
-    option.SetCurve(Curves::SHARP);
-    option.SetDuration(theme->GetOpacityAnimationDurIn());
-    option.SetFillMode(FillMode::FORWARDS);
-    option = dialogPattern->GetOpenAnimation().value_or(option);
-    option.SetIteration(1);
-    option.SetAnimationDirection(AnimationDirection::NORMAL);
-    auto onFinish = option.GetOnFinishEvent();
-    option.SetOnFinishEvent([weak = WeakClaim(this), nodeWK = WeakPtr<FrameNode>(node), onFinish] {
-        if (onFinish) {
-            onFinish();
-        }
-        auto overlayManager = weak.Upgrade();
-        auto node = nodeWK.Upgrade();
-        CHECK_NULL_VOID(overlayManager && node);
-        overlayManager->FocusOverlayNode(node);
-        auto dialogPattern = node->GetPattern<DialogPattern>();
-        dialogPattern->CallDialogDidAppearCallback();
-    });
-    auto ctx = node->GetRenderContext();
-    option.SetFinishCallbackType(dialogPattern->GetOpenAnimation().has_value()
-                                     ? dialogPattern->GetOpenAnimation().value().GetFinishCallbackType()
-                                     : FinishCallbackType::REMOVED);
-    CHECK_NULL_VOID(ctx);
-    ctx->OpacityAnimation(option, theme->GetOpacityStart(), theme->GetOpacityEnd());
-    // scale animation on dialog content
-    auto contentNode = DynamicCast<FrameNode>(node->GetFirstChild());
-    CHECK_NULL_VOID(contentNode);
-    ctx = contentNode->GetRenderContext();
-    CHECK_NULL_VOID(ctx);
-    option.SetOnFinishEvent(nullptr);
-    option.SetCurve(SHOW_SCALE_ANIMATION_CURVE);
-    option.SetDuration(dialogPattern->GetOpenAnimation().has_value()
-                           ? dialogPattern->GetOpenAnimation().value().GetDuration()
-                           : theme->GetAnimationDurationIn());
-    ctx->ScaleAnimation(option, theme->GetScaleStart(), theme->GetScaleEnd());
-    node->OnAccessibilityEvent(AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
-#endif
+        AnimationOption option;
+        // default opacity animation params
+        option.SetCurve(Curves::SHARP); option.SetDuration(theme->GetOpacityAnimationDurIn());
+        option.SetFillMode(FillMode::FORWARDS); option = dialogPattern->GetOpenAnimation().value_or(option);
+        option.SetIteration(1); option.SetAnimationDirection(AnimationDirection::NORMAL);
+        auto onFinish = option.GetOnFinishEvent();
+        option.SetOnFinishEvent([weak = WeakClaim(this), nodeWK = WeakPtr<FrameNode>(node), onFinish] {
+            if (onFinish) {
+                onFinish();
+            }
+            auto overlayManager = weak.Upgrade();
+            auto node = nodeWK.Upgrade();
+            CHECK_NULL_VOID(overlayManager && node);
+            overlayManager->FocusOverlayNode(node);
+            auto dialogPattern = node->GetPattern<DialogPattern>();
+            dialogPattern->CallDialogDidAppearCallback();
+        });
+        auto ctx = node->GetRenderContext();
+        option.SetFinishCallbackType(dialogPattern->GetOpenAnimation().has_value()
+                                         ? dialogPattern->GetOpenAnimation().value().GetFinishCallbackType()
+                                         : FinishCallbackType::REMOVED);
+        CHECK_NULL_VOID(ctx); ctx->OpacityAnimation(option, theme->GetOpacityStart(), theme->GetOpacityEnd());
+        // scale animation on dialog content
+        auto contentNode = DynamicCast<FrameNode>(node->GetFirstChild());
+        CHECK_NULL_VOID(contentNode); ctx = contentNode->GetRenderContext(); CHECK_NULL_VOID(ctx);
+        option.SetOnFinishEvent(nullptr); option.SetCurve(SHOW_SCALE_ANIMATION_CURVE); option.SetDuration(
+            dialogPattern->GetOpenAnimation().has_value() ? dialogPattern->GetOpenAnimation().value().GetDuration()
+                                                          : theme->GetAnimationDurationIn());
+        ctx->ScaleAnimation(option, theme->GetScaleStart(), theme->GetScaleEnd()); node->OnAccessibilityEvent(
+            AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);)
 }
 
 void OverlayManager::CloseDialogAnimation(const RefPtr<FrameNode>& node)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "close dialog animation");
-    CHECK_NULL_VOID(node);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<DialogTheme>();
-    CHECK_NULL_VOID(theme);
-    SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_KEYBOARD };
-    node->GetLayoutProperty()->UpdateSafeAreaExpandOpts(opts);
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "close dialog animation"); CHECK_NULL_VOID(node);
+        auto pipeline = PipelineContext::GetCurrentContext(); CHECK_NULL_VOID(pipeline);
+        auto theme = pipeline->GetTheme<DialogTheme>(); CHECK_NULL_VOID(theme);
+        SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_KEYBOARD };
+        node->GetLayoutProperty()->UpdateSafeAreaExpandOpts(opts);
 
-    // default opacity animation params
-    AnimationOption option;
-    option.SetFillMode(FillMode::FORWARDS);
-    option.SetCurve(Curves::SHARP);
-    option.SetDuration(theme->GetAnimationDurationOut());
-    // get customized animation params
-    auto dialogPattern = node->GetPattern<DialogPattern>();
-    dialogPattern->CallDialogWillDisappearCallback();
-    option = dialogPattern->GetCloseAnimation().value_or(option);
-    option.SetIteration(1);
-    option.SetAnimationDirection(AnimationDirection::NORMAL);
-    option.SetOnFinishEvent(
-        [weak = WeakClaim(this), nodeWk = WeakPtr<FrameNode>(node), dialogPattern, id = Container::CurrentId()] {
-            ContainerScope scope(id);
-            auto overlayManager = weak.Upgrade();
-            CHECK_NULL_VOID(overlayManager);
-            overlayManager->PostDialogFinishEvent(nodeWk);
-            dialogPattern->CallDialogDidDisappearCallback();
-        });
-    auto ctx = node->GetRenderContext();
-    CHECK_NULL_VOID(ctx);
-    option.SetFinishCallbackType(dialogPattern->GetOpenAnimation().has_value()
-                                     ? dialogPattern->GetOpenAnimation().value().GetFinishCallbackType()
-                                     : FinishCallbackType::REMOVED);
-    ctx->OpacityAnimation(option, theme->GetOpacityEnd(), theme->GetOpacityStart());
-
-    // scale animation
-    auto contentNode = DynamicCast<FrameNode>(node->GetFirstChild());
-    CHECK_NULL_VOID(contentNode);
-    ctx = contentNode->GetRenderContext();
-    CHECK_NULL_VOID(ctx);
-    option.SetOnFinishEvent(nullptr);
-    option.SetCurve(Curves::FRICTION);
-    ctx->ScaleAnimation(option, theme->GetScaleEnd(), theme->GetScaleStart());
-    // start animation immediately
-    pipeline->RequestFrame();
-#endif
-}
-
-void OverlayManager::SetDialogTransitionEffect(const RefPtr<FrameNode>& node)
-{
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "set dialog transition");
-    CHECK_NULL_VOID(node);
-    auto root = rootNodeWeak_.Upgrade();
-    auto dialogPattern = node->GetPattern<DialogPattern>();
-    dialogPattern->CallDialogWillAppearCallback();
-
-    auto layoutProperty = node->GetLayoutProperty();
-    layoutProperty->UpdateVisibility(VisibleType::VISIBLE, true);
-
-    auto ctx = node->GetRenderContext();
-    CHECK_NULL_VOID(ctx);
-    ctx->SetTransitionInCallback([weak = WeakClaim(this), nodeWK = WeakPtr<FrameNode>(node)] {
-        auto overlayManager = weak.Upgrade();
-        auto node = nodeWK.Upgrade();
-        CHECK_NULL_VOID(overlayManager && node);
-        overlayManager->FocusOverlayNode(node);
+        // default opacity animation params
+        AnimationOption option; option.SetFillMode(FillMode::FORWARDS); option.SetCurve(Curves::SHARP);
+        option.SetDuration(theme->GetAnimationDurationOut());
+        // get customized animation params
         auto dialogPattern = node->GetPattern<DialogPattern>();
-        dialogPattern->CallDialogDidAppearCallback();
-    });
-
-    auto container = Container::Current();
-    if (container && container->IsScenceBoardWindow()) {
-        root = dialogPattern->GetDialogProperties().windowScene.Upgrade();
-    }
-
-    CHECK_NULL_VOID(root);
-    MountToParentWithService(root, node);
-    root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-    BlurLowerNode(node);
-    node->OnAccessibilityEvent(AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
-#endif
-}
-
-void OverlayManager::CloseDialogMatchTransition(const RefPtr<FrameNode>& node)
-{
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "close dialog match transition");
-    CHECK_NULL_VOID(node);
-    SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_KEYBOARD };
-    node->GetLayoutProperty()->UpdateSafeAreaExpandOpts(opts);
-    auto dialogPattern = node->GetPattern<DialogPattern>();
-    dialogPattern->CallDialogWillDisappearCallback();
-
-    auto ctx = node->GetRenderContext();
-    CHECK_NULL_VOID(ctx);
-    auto layoutProperty = node->GetLayoutProperty();
-    layoutProperty->UpdateVisibility(VisibleType::INVISIBLE, true);
-    if (ctx->HasDisappearTransition()) {
-        ctx->SetTransitionOutCallback(
-            [weak = WeakClaim(this), nodeWk = WeakPtr<FrameNode>(node), id = Container::CurrentId()] {
+        dialogPattern->CallDialogWillDisappearCallback(); option = dialogPattern->GetCloseAnimation().value_or(option);
+        option.SetIteration(1); option.SetAnimationDirection(AnimationDirection::NORMAL); option.SetOnFinishEvent(
+            [weak = WeakClaim(this), nodeWk = WeakPtr<FrameNode>(node), dialogPattern, id = Container::CurrentId()] {
                 ContainerScope scope(id);
                 auto overlayManager = weak.Upgrade();
                 CHECK_NULL_VOID(overlayManager);
                 overlayManager->PostDialogFinishEvent(nodeWk);
-                auto node = nodeWk.Upgrade();
-                CHECK_NULL_VOID(node);
-                auto dialogPattern = node->GetPattern<DialogPattern>();
                 dialogPattern->CallDialogDidDisappearCallback();
             });
-    } else {
-        auto id = Container::CurrentId();
-        ContainerScope scope(id);
-        auto overlayManager = WeakClaim(this).Upgrade();
-        CHECK_NULL_VOID(overlayManager);
-        auto nodeWk = WeakPtr<FrameNode>(node);
-        overlayManager->PostDialogFinishEvent(nodeWk);
-        dialogPattern->CallDialogDidDisappearCallback();
-    }
-#endif
+        auto ctx = node->GetRenderContext(); CHECK_NULL_VOID(ctx);
+        option.SetFinishCallbackType(dialogPattern->GetOpenAnimation().has_value()
+                                         ? dialogPattern->GetOpenAnimation().value().GetFinishCallbackType()
+                                         : FinishCallbackType::REMOVED);
+        ctx->OpacityAnimation(option, theme->GetOpacityEnd(), theme->GetOpacityStart());
+
+        // scale animation
+        auto contentNode = DynamicCast<FrameNode>(node->GetFirstChild());
+        CHECK_NULL_VOID(contentNode); ctx = contentNode->GetRenderContext(); CHECK_NULL_VOID(ctx);
+        option.SetOnFinishEvent(nullptr); option.SetCurve(Curves::FRICTION);
+        ctx->ScaleAnimation(option, theme->GetScaleEnd(), theme->GetScaleStart());
+        // start animation immediately
+        pipeline->RequestFrame();)
+}
+
+void OverlayManager::SetDialogTransitionEffect(const RefPtr<FrameNode>& node)
+{
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "set dialog transition"); CHECK_NULL_VOID(node);
+        auto root = rootNodeWeak_.Upgrade(); auto dialogPattern = node->GetPattern<DialogPattern>();
+        dialogPattern->CallDialogWillAppearCallback();
+
+        auto layoutProperty = node->GetLayoutProperty(); layoutProperty->UpdateVisibility(VisibleType::VISIBLE, true);
+
+        auto ctx = node->GetRenderContext(); CHECK_NULL_VOID(ctx);
+        ctx->SetTransitionInCallback([weak = WeakClaim(this), nodeWK = WeakPtr<FrameNode>(node)] {
+            auto overlayManager = weak.Upgrade();
+            auto node = nodeWK.Upgrade();
+            CHECK_NULL_VOID(overlayManager && node);
+            overlayManager->FocusOverlayNode(node);
+            auto dialogPattern = node->GetPattern<DialogPattern>();
+            dialogPattern->CallDialogDidAppearCallback();
+        });
+
+        auto container = Container::Current(); if (container && container->IsScenceBoardWindow()) {
+            root = dialogPattern->GetDialogProperties().windowScene.Upgrade();
+        }
+
+        CHECK_NULL_VOID(root);
+        MountToParentWithService(root, node); root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF); BlurLowerNode(node);
+        node->OnAccessibilityEvent(
+            AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);)
+}
+
+void OverlayManager::CloseDialogMatchTransition(const RefPtr<FrameNode>& node)
+{
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "close dialog match transition"); CHECK_NULL_VOID(node);
+        SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_KEYBOARD };
+        node->GetLayoutProperty()->UpdateSafeAreaExpandOpts(opts);
+        auto dialogPattern = node->GetPattern<DialogPattern>(); dialogPattern->CallDialogWillDisappearCallback();
+
+        auto ctx = node->GetRenderContext(); CHECK_NULL_VOID(ctx); auto layoutProperty = node->GetLayoutProperty();
+        layoutProperty->UpdateVisibility(VisibleType::INVISIBLE, true); if (ctx->HasDisappearTransition()) {
+            ctx->SetTransitionOutCallback(
+                [weak = WeakClaim(this), nodeWk = WeakPtr<FrameNode>(node), id = Container::CurrentId()] {
+                    ContainerScope scope(id);
+                    auto overlayManager = weak.Upgrade();
+                    CHECK_NULL_VOID(overlayManager);
+                    overlayManager->PostDialogFinishEvent(nodeWk);
+                    auto node = nodeWk.Upgrade();
+                    CHECK_NULL_VOID(node);
+                    auto dialogPattern = node->GetPattern<DialogPattern>();
+                    dialogPattern->CallDialogDidDisappearCallback();
+                });
+        } else {
+            auto id = Container::CurrentId();
+            ContainerScope scope(id);
+            auto overlayManager = WeakClaim(this).Upgrade();
+            CHECK_NULL_VOID(overlayManager);
+            auto nodeWk = WeakPtr<FrameNode>(node);
+            overlayManager->PostDialogFinishEvent(nodeWk);
+            dialogPattern->CallDialogDidDisappearCallback();
+        })
 }
 
 void OverlayManager::SetContainerButtonEnable(bool isEnabled)
@@ -1486,93 +1419,84 @@ void OverlayManager::ClearToast()
     }
 }
 
-#ifdef BUBBLE_POPUP_SUPPORTED
-void OverlayManager::ShowPopupAnimation(const RefPtr<FrameNode>& popupNode)
-{
-    auto popupPattern = popupNode->GetPattern<BubblePattern>();
-    CHECK_NULL_VOID(popupPattern);
-    popupPattern->ResetFocusState();
-    BlurLowerNode(popupNode);
-    auto onFinish = [popupNodeWk = WeakPtr<FrameNode>(popupNode), weak = WeakClaim(this)]() {
-        auto overlayManager = weak.Upgrade();
-        auto popupNode = popupNodeWk.Upgrade();
-        CHECK_NULL_VOID(overlayManager && popupNode);
-        overlayManager->FocusOverlayNode(popupNode);
-    };
-    if (popupPattern->GetHasTransition()) {
-        popupPattern->StartEnteringTransitionEffects(popupNode, onFinish);
-    } else {
-        popupPattern->StartEnteringAnimation(onFinish);
+IF_BUBBLE_POPUP_SUPPORTED(
+    void OverlayManager::ShowPopupAnimation(const RefPtr<FrameNode>& popupNode) {
+        auto popupPattern = popupNode->GetPattern<BubblePattern>();
+        CHECK_NULL_VOID(popupPattern);
+        popupPattern->ResetFocusState();
+        BlurLowerNode(popupNode);
+        auto onFinish = [popupNodeWk = WeakPtr<FrameNode>(popupNode), weak = WeakClaim(this)]() {
+            auto overlayManager = weak.Upgrade();
+            auto popupNode = popupNodeWk.Upgrade();
+            CHECK_NULL_VOID(overlayManager && popupNode);
+            overlayManager->FocusOverlayNode(popupNode);
+        };
+        if (popupPattern->GetHasTransition()) {
+            popupPattern->StartEnteringTransitionEffects(popupNode, onFinish);
+        } else {
+            popupPattern->StartEnteringAnimation(onFinish);
+        }
     }
-}
 
-void OverlayManager::ShowPopupAnimationNG(const RefPtr<FrameNode>& popupNode)
-{
-    auto popupPattern = popupNode->GetPattern<BubblePattern>();
-    CHECK_NULL_VOID(popupPattern);
-    if (popupPattern->GetHasTransition()) {
-        popupPattern->StartEnteringTransitionEffects(popupNode, nullptr);
-    } else {
-        popupPattern->StartEnteringAnimation(nullptr);
+    void OverlayManager::ShowPopupAnimationNG(const RefPtr<FrameNode>& popupNode) {
+        auto popupPattern = popupNode->GetPattern<BubblePattern>();
+        CHECK_NULL_VOID(popupPattern);
+        if (popupPattern->GetHasTransition()) {
+            popupPattern->StartEnteringTransitionEffects(popupNode, nullptr);
+        } else {
+            popupPattern->StartEnteringAnimation(nullptr);
+        }
     }
-}
 
-void OverlayManager::HidePopupAnimation(const RefPtr<FrameNode>& popupNode, const std::function<void()>& finish)
-{
-    auto rootNode = rootNodeWeak_.Upgrade();
-    auto popupPattern = popupNode->GetPattern<BubblePattern>();
-    if (popupPattern->GetHasTransition()) {
-        if (!popupNode->GetRenderContext()->HasDisappearTransition()) {
-            popupPattern->SetTransitionStatus(TransitionStatus::INVISIABLE);
-            popupNode->GetEventHub<BubbleEventHub>()->FireChangeEvent(false);
-            RemoveChildWithService(rootNode, popupNode);
-            rootNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-            auto layoutProp = popupNode->GetLayoutProperty<BubbleLayoutProperty>();
-            CHECK_NULL_VOID(layoutProp);
-            auto isShowInSubWindow = layoutProp->GetShowInSubWindow().value_or(false);
-            if (isShowInSubWindow) {
-                auto subwindowMgr = SubwindowManager::GetInstance();
-                subwindowMgr->DeleteHotAreas(Container::CurrentId(), popupNode->GetId());
+    void OverlayManager::HidePopupAnimation(const RefPtr<FrameNode>& popupNode, const std::function<void()>& finish) {
+        auto rootNode = rootNodeWeak_.Upgrade();
+        auto popupPattern = popupNode->GetPattern<BubblePattern>();
+        if (popupPattern->GetHasTransition()) {
+            if (!popupNode->GetRenderContext()->HasDisappearTransition()) {
+                popupPattern->SetTransitionStatus(TransitionStatus::INVISIABLE);
+                popupNode->GetEventHub<BubbleEventHub>()->FireChangeEvent(false);
+                RemoveChildWithService(rootNode, popupNode);
+                rootNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+                auto layoutProp = popupNode->GetLayoutProperty<BubbleLayoutProperty>();
+                CHECK_NULL_VOID(layoutProp);
+                auto isShowInSubWindow = layoutProp->GetShowInSubWindow().value_or(false);
+                if (isShowInSubWindow) {
+                    auto subwindowMgr = SubwindowManager::GetInstance();
+                    subwindowMgr->DeleteHotAreas(Container::CurrentId(), popupNode->GetId());
+                }
+            } else {
+                popupPattern->StartExitingTransitionEffects(popupNode, finish);
             }
         } else {
-            popupPattern->StartExitingTransitionEffects(popupNode, finish);
+            popupPattern->StartExitingAnimation(finish);
         }
-    } else {
-        popupPattern->StartExitingAnimation(finish);
-    }
-}
-#endif
+    })
 
 void OverlayManager::ShowPopup(int32_t targetId, const PopupInfo& popupInfo,
     const std::function<void(int32_t)>&& onWillDismiss, bool interactiveDismiss)
 {
-#ifdef BUBBLE_POPUP_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "show popup enter");
-    popupMap_[targetId] = popupInfo;
-    if (!popupInfo.markNeedUpdate) {
-        TAG_LOGW(AceLogTag::ACE_OVERLAY, "mark need update failed");
-        return;
-    }
-    popupMap_[targetId].markNeedUpdate = false;
-    auto rootNode = rootNodeWeak_.Upgrade();
-    CHECK_NULL_VOID(rootNode);
-    auto frameNode = AceType::DynamicCast<FrameNode>(rootNode);
-    if (frameNode && !frameNode->IsLayoutComplete()) {
-        auto context = PipelineContext::GetCurrentContext();
-        CHECK_NULL_VOID(context);
-        auto taskExecutor = context->GetTaskExecutor();
-        CHECK_NULL_VOID(taskExecutor);
-        taskExecutor->PostTask(
-            [targetId, popupInfo, weak = WeakClaim(this), callback = std::move(onWillDismiss), interactiveDismiss]() {
-                auto overlayManager = weak.Upgrade();
-                CHECK_NULL_VOID(overlayManager);
-                overlayManager->MountPopup(targetId, popupInfo, std::move(callback), interactiveDismiss);
-            },
-            TaskExecutor::TaskType::UI, "ArkUIOverlayShowPopup");
-    } else {
-        MountPopup(targetId, popupInfo, std::move(onWillDismiss), interactiveDismiss);
-    }
-#endif
+    IF_BUBBLE_POPUP_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "show popup enter"); popupMap_[targetId] = popupInfo;
+        if (!popupInfo.markNeedUpdate) {
+            TAG_LOGW(AceLogTag::ACE_OVERLAY, "mark need update failed");
+            return;
+        } popupMap_[targetId]
+            .markNeedUpdate = false;
+        auto rootNode = rootNodeWeak_.Upgrade(); CHECK_NULL_VOID(rootNode);
+        auto frameNode = AceType::DynamicCast<FrameNode>(rootNode); if (frameNode && !frameNode->IsLayoutComplete()) {
+            auto context = PipelineContext::GetCurrentContext();
+            CHECK_NULL_VOID(context);
+            auto taskExecutor = context->GetTaskExecutor();
+            CHECK_NULL_VOID(taskExecutor);
+            taskExecutor->PostTask(
+                [targetId, popupInfo, weak = WeakClaim(this), callback = std::move(onWillDismiss),
+                    interactiveDismiss]() {
+                    auto overlayManager = weak.Upgrade();
+                    CHECK_NULL_VOID(overlayManager);
+                    overlayManager->MountPopup(targetId, popupInfo, std::move(callback), interactiveDismiss);
+                },
+                TaskExecutor::TaskType::UI, "ArkUIOverlayShowPopup");
+        } else { MountPopup(targetId, popupInfo, std::move(onWillDismiss), interactiveDismiss); })
 }
 
 bool OverlayManager::UpdatePopupMap(int32_t targetId, const PopupInfo& popupInfo)
@@ -1586,210 +1510,177 @@ bool OverlayManager::UpdatePopupMap(int32_t targetId, const PopupInfo& popupInfo
     return true;
 }
 
-#ifdef BUBBLE_POPUP_SUPPORTED
-void OverlayManager::MountPopup(int32_t targetId, const PopupInfo& popupInfo,
-    const std::function<void(int32_t)>&& onWillDismiss, bool interactiveDismiss)
-{
-    // TargetNode may be destroyed when MontPopup is thrown thread.
-    auto targetNode = popupInfo.target.Upgrade();
-    CHECK_NULL_VOID(targetNode);
-    if (!UpdatePopupMap(targetId, popupInfo)) {
-        TAG_LOGE(AceLogTag::ACE_OVERLAY, "failed to update popup map, tag:%{public}s",
-            popupInfo.target.Upgrade()->GetTag().c_str());
-        return;
-    }
-    auto popupNode = popupInfo.popupNode;
-    CHECK_NULL_VOID(popupNode);
-    auto layoutProp = popupNode->GetLayoutProperty<BubbleLayoutProperty>();
-    CHECK_NULL_VOID(layoutProp);
-    auto isShowInSubWindow = layoutProp->GetShowInSubWindow().value_or(false);
-    auto paintProperty = popupNode->GetPaintProperty<BubbleRenderProperty>();
-    CHECK_NULL_VOID(paintProperty);
-    auto isTypeWithOption = paintProperty->GetPrimaryButtonShow().value_or(false);
-    auto isUseCustom = paintProperty->GetUseCustom().value_or(false);
-
-    auto rootNode = rootNodeWeak_.Upgrade();
-    auto container = Container::Current();
-    if (container && container->IsScenceBoardWindow()) {
-        rootNode = FindWindowScene(popupInfo.target.Upgrade());
-    }
-    CHECK_NULL_VOID(rootNode);
-    CHECK_NULL_VOID(popupInfo.markNeedUpdate);
-    CHECK_NULL_VOID(popupInfo.popupNode);
-
-    const auto& rootChildren = rootNode->GetChildren();
-    auto iter = std::find(rootChildren.rbegin(), rootChildren.rend(), popupNode);
-    if (iter == rootChildren.rend()) {
-        MountToParentWithService(rootNode, popupNode);
-    }
-
-    // attach popupNode before entering animation
-    popupNode->GetEventHub<BubbleEventHub>()->FireChangeEvent(true);
-    rootNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-    popupMap_[targetId].isCurrentOnShow = true;
-
-    auto popupPattern = popupNode->GetPattern<BubblePattern>();
-    CHECK_NULL_VOID(popupPattern);
-    popupPattern->AddPipelineCallBack();
-    popupPattern->SetInteractiveDismiss(interactiveDismiss);
-    popupPattern->UpdateOnWillDismiss(move(onWillDismiss));
-    if ((isTypeWithOption && !isShowInSubWindow) ||
-        (!Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN) && isUseCustom && popupInfo.focusable)) {
-        ShowPopupAnimation(popupNode);
-    } else {
-        ShowPopupAnimationNG(popupNode);
-    }
-    SetPopupHotAreas(popupNode);
-}
-
-void OverlayManager::SetPopupHotAreas(RefPtr<FrameNode> popupNode)
-{
-    CHECK_NULL_VOID(popupNode);
-    auto popupId = popupNode->GetId();
-    auto popupPattern = popupNode->GetPattern<BubblePattern>();
-    CHECK_NULL_VOID(popupPattern);
-    auto layoutProp = popupNode->GetLayoutProperty<BubbleLayoutProperty>();
-    CHECK_NULL_VOID(layoutProp);
-    auto isBlock = layoutProp->GetBlockEventValue(true);
-    auto isShowInSubWindow = layoutProp->GetShowInSubWindow().value_or(false);
-    if (isShowInSubWindow && popupPattern->IsOnShow()) {
-        std::vector<Rect> rects;
-        if (!isBlock) {
-            auto rect = Rect(popupPattern->GetChildOffset().GetX(), popupPattern->GetChildOffset().GetY(),
-                popupPattern->GetChildSize().Width(), popupPattern->GetChildSize().Height());
-            rects.emplace_back(rect);
-        } else {
-            auto parentWindowRect = SubwindowManager::GetInstance()->GetParentWindowRect();
-            auto rect = Rect(popupPattern->GetChildOffset().GetX(), popupPattern->GetChildOffset().GetY(),
-                popupPattern->GetChildSize().Width(), popupPattern->GetChildSize().Height());
-            rects.emplace_back(parentWindowRect);
-            rects.emplace_back(rect);
+IF_BUBBLE_POPUP_SUPPORTED(
+    void OverlayManager::MountPopup(int32_t targetId, const PopupInfo& popupInfo,
+        const std::function<void(int32_t)>&& onWillDismiss, bool interactiveDismiss) {
+        // TargetNode may be destroyed when MontPopup is thrown thread.
+        auto targetNode = popupInfo.target.Upgrade();
+        CHECK_NULL_VOID(targetNode);
+        if (!UpdatePopupMap(targetId, popupInfo)) {
+            TAG_LOGE(AceLogTag::ACE_OVERLAY, "failed to update popup map, tag:%{public}s",
+                popupInfo.target.Upgrade()->GetTag().c_str());
+            return;
         }
-        auto subWindowMgr = SubwindowManager::GetInstance();
-        subWindowMgr->SetHotAreas(rects, popupId, popupPattern->GetContainerId());
+        auto popupNode = popupInfo.popupNode;
+        CHECK_NULL_VOID(popupNode);
+        auto layoutProp = popupNode->GetLayoutProperty<BubbleLayoutProperty>();
+        CHECK_NULL_VOID(layoutProp);
+        auto isShowInSubWindow = layoutProp->GetShowInSubWindow().value_or(false);
+        auto paintProperty = popupNode->GetPaintProperty<BubbleRenderProperty>();
+        CHECK_NULL_VOID(paintProperty);
+        auto isTypeWithOption = paintProperty->GetPrimaryButtonShow().value_or(false);
+        auto isUseCustom = paintProperty->GetUseCustom().value_or(false);
+
+        auto rootNode = rootNodeWeak_.Upgrade();
+        auto container = Container::Current();
+        if (container && container->IsScenceBoardWindow()) {
+            rootNode = FindWindowScene(popupInfo.target.Upgrade());
+        }
+        CHECK_NULL_VOID(rootNode);
+        CHECK_NULL_VOID(popupInfo.markNeedUpdate);
+        CHECK_NULL_VOID(popupInfo.popupNode);
+
+        const auto& rootChildren = rootNode->GetChildren();
+        auto iter = std::find(rootChildren.rbegin(), rootChildren.rend(), popupNode);
+        if (iter == rootChildren.rend()) {
+            MountToParentWithService(rootNode, popupNode);
+        }
+
+        // attach popupNode before entering animation
+        popupNode->GetEventHub<BubbleEventHub>()->FireChangeEvent(true);
+        rootNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+        popupMap_[targetId].isCurrentOnShow = true;
+
+        auto popupPattern = popupNode->GetPattern<BubblePattern>();
+        CHECK_NULL_VOID(popupPattern);
+        popupPattern->AddPipelineCallBack();
+        popupPattern->SetInteractiveDismiss(interactiveDismiss);
+        popupPattern->UpdateOnWillDismiss(move(onWillDismiss));
+        if ((isTypeWithOption && !isShowInSubWindow) ||
+            (!Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN) && isUseCustom && popupInfo.focusable)) {
+            ShowPopupAnimation(popupNode);
+        } else {
+            ShowPopupAnimationNG(popupNode);
+        }
+        SetPopupHotAreas(popupNode);
     }
-}
-#endif
+
+    void OverlayManager::SetPopupHotAreas(RefPtr<FrameNode> popupNode) {
+        CHECK_NULL_VOID(popupNode);
+        auto popupId = popupNode->GetId();
+        auto popupPattern = popupNode->GetPattern<BubblePattern>();
+        CHECK_NULL_VOID(popupPattern);
+        auto layoutProp = popupNode->GetLayoutProperty<BubbleLayoutProperty>();
+        CHECK_NULL_VOID(layoutProp);
+        auto isBlock = layoutProp->GetBlockEventValue(true);
+        auto isShowInSubWindow = layoutProp->GetShowInSubWindow().value_or(false);
+        if (isShowInSubWindow && popupPattern->IsOnShow()) {
+            std::vector<Rect> rects;
+            if (!isBlock) {
+                auto rect = Rect(popupPattern->GetChildOffset().GetX(), popupPattern->GetChildOffset().GetY(),
+                    popupPattern->GetChildSize().Width(), popupPattern->GetChildSize().Height());
+                rects.emplace_back(rect);
+            } else {
+                auto parentWindowRect = SubwindowManager::GetInstance()->GetParentWindowRect();
+                auto rect = Rect(popupPattern->GetChildOffset().GetX(), popupPattern->GetChildOffset().GetY(),
+                    popupPattern->GetChildSize().Width(), popupPattern->GetChildSize().Height());
+                rects.emplace_back(parentWindowRect);
+                rects.emplace_back(rect);
+            }
+            auto subWindowMgr = SubwindowManager::GetInstance();
+            subWindowMgr->SetHotAreas(rects, popupId, popupPattern->GetContainerId());
+        }
+    })
 
 void OverlayManager::HidePopup(int32_t targetId, const PopupInfo& popupInfo)
 {
-#ifdef BUBBLE_POPUP_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide popup enter");
-    popupMap_[targetId] = popupInfo;
-    if (!popupInfo.markNeedUpdate) {
-        TAG_LOGW(AceLogTag::ACE_OVERLAY, "mark need update failed");
-        return;
-    }
-    popupMap_[targetId].markNeedUpdate = false;
-    auto focusable = popupInfo.focusable;
-    auto popupNode = popupInfo.popupNode;
-    CHECK_NULL_VOID(popupNode);
-    auto layoutProp = popupNode->GetLayoutProperty<BubbleLayoutProperty>();
-    CHECK_NULL_VOID(layoutProp);
-    auto isShowInSubWindow = layoutProp->GetShowInSubWindow().value_or(false);
-    auto paintProperty = popupNode->GetPaintProperty<BubbleRenderProperty>();
-    CHECK_NULL_VOID(paintProperty);
-    auto isTypeWithOption = paintProperty->GetPrimaryButtonShow().value_or(false);
-    auto isUseCustom = paintProperty->GetUseCustom().value_or(false);
-
-    auto rootNode = rootNodeWeak_.Upgrade();
-    auto container = Container::Current();
-    if (container && container->IsScenceBoardWindow()) {
-        rootNode = FindWindowScene(popupInfo.target.Upgrade());
-    }
-    CHECK_NULL_VOID(rootNode);
-
-    auto pipeline = rootNode->GetContextRefPtr();
-    CHECK_NULL_VOID(pipeline);
-    const auto& rootChildren = rootNode->GetChildren();
-    auto iter = std::find(rootChildren.rbegin(), rootChildren.rend(), popupNode);
-    // There is no overlay under the root node or it is not in atomicservice
-    if (iter == rootChildren.rend() && !pipeline->GetInstallationFree()) {
-        return;
-    }
-
-    auto popupPattern = popupNode->GetPattern<BubblePattern>();
-    CHECK_NULL_VOID(popupPattern);
-    if (popupPattern->GetTransitionStatus() == TransitionStatus::EXITING) {
-        return;
-    }
-    popupPattern->SetTransitionStatus(TransitionStatus::EXITING);
-    if ((isTypeWithOption && !isShowInSubWindow) ||
-        (!Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN) && isUseCustom && focusable)) {
-        ResetLowerNodeFocusable(popupNode);
-    }
-    CheckReturnFocus(popupNode);
-    // detach popupNode after exiting animation
-    popupMap_[targetId].isCurrentOnShow = false;
-    auto onFinish = [isShowInSubWindow, isTypeWithOption, isUseCustom, focusable, targetId,
-                        popupNodeWk = WeakPtr<FrameNode>(popupNode), rootNodeWk = WeakPtr<UINode>(rootNode),
-                        weak = WeakClaim(this)]() {
-        auto rootNode = rootNodeWk.Upgrade();
-        auto popupNode = popupNodeWk.Upgrade();
-        auto overlayManager = weak.Upgrade();
-        CHECK_NULL_VOID(rootNode && popupNode && overlayManager);
-        if (overlayManager->popupMap_[targetId].isCurrentOnShow) {
+    IF_BUBBLE_POPUP_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide popup enter"); popupMap_[targetId] = popupInfo;
+        if (!popupInfo.markNeedUpdate) {
+            TAG_LOGW(AceLogTag::ACE_OVERLAY, "mark need update failed");
             return;
-        }
+        } popupMap_[targetId]
+            .markNeedUpdate = false;
+        auto focusable = popupInfo.focusable; auto popupNode = popupInfo.popupNode; CHECK_NULL_VOID(popupNode);
+        auto layoutProp = popupNode->GetLayoutProperty<BubbleLayoutProperty>(); CHECK_NULL_VOID(layoutProp);
+        auto isShowInSubWindow = layoutProp->GetShowInSubWindow().value_or(false);
+        auto paintProperty = popupNode->GetPaintProperty<BubbleRenderProperty>(); CHECK_NULL_VOID(paintProperty);
+        auto isTypeWithOption = paintProperty->GetPrimaryButtonShow().value_or(false);
+        auto isUseCustom = paintProperty->GetUseCustom().value_or(false);
+
+        auto rootNode = rootNodeWeak_.Upgrade(); auto container = Container::Current();
+        if (container && container->IsScenceBoardWindow()) {
+            rootNode = FindWindowScene(popupInfo.target.Upgrade());
+        } CHECK_NULL_VOID(rootNode);
+
+        auto pipeline = rootNode->GetContextRefPtr(); CHECK_NULL_VOID(pipeline);
+        const auto& rootChildren = rootNode->GetChildren();
+        auto iter = std::find(rootChildren.rbegin(), rootChildren.rend(), popupNode);
+        // There is no overlay under the root node or it is not in atomicservice
+        if (iter == rootChildren.rend() && !pipeline->GetInstallationFree()) { return; }
+
         auto popupPattern = popupNode->GetPattern<BubblePattern>();
-        CHECK_NULL_VOID(popupPattern);
-        popupPattern->SetTransitionStatus(TransitionStatus::INVISIABLE);
-        popupNode->GetEventHub<BubbleEventHub>()->FireChangeEvent(false);
-        popupNode->GetRenderContext()->UpdateChainedTransition(nullptr);
-        overlayManager->RemoveChildWithService(rootNode, popupNode);
-        rootNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-        overlayManager->ErasePopupInfo(targetId);
+        CHECK_NULL_VOID(popupPattern); if (popupPattern->GetTransitionStatus() == TransitionStatus::EXITING) {
+            return;
+        } popupPattern->SetTransitionStatus(TransitionStatus::EXITING);
         if ((isTypeWithOption && !isShowInSubWindow) ||
             (!Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN) && isUseCustom && focusable)) {
-            overlayManager->BlurOverlayNode(popupNode);
-        }
-        if (isShowInSubWindow) {
-            auto subwindow = SubwindowManager::GetInstance();
-            subwindow->DeleteHotAreas(Container::CurrentId(), popupNode->GetId());
-            subwindow->HideSubWindowNG();
-        }
-    };
-    HidePopupAnimation(popupNode, onFinish);
-    popupNode->OnAccessibilityEvent(
-        AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
-    RemoveEventColumn();
-    RemovePixelMapAnimation(false, 0, 0);
-    RemoveGatherNodeWithAnimation();
-    RemoveFilter();
-#endif
+            ResetLowerNodeFocusable(popupNode);
+        } CheckReturnFocus(popupNode);
+        // detach popupNode after exiting animation
+        popupMap_[targetId].isCurrentOnShow = false;
+        auto onFinish =
+            [isShowInSubWindow, isTypeWithOption, isUseCustom, focusable, targetId,
+                popupNodeWk = WeakPtr<FrameNode>(popupNode), rootNodeWk = WeakPtr<UINode>(rootNode),
+                weak = WeakClaim(this)]() {
+                auto rootNode = rootNodeWk.Upgrade();
+                auto popupNode = popupNodeWk.Upgrade();
+                auto overlayManager = weak.Upgrade();
+                CHECK_NULL_VOID(rootNode && popupNode && overlayManager);
+                if (overlayManager->popupMap_[targetId].isCurrentOnShow) {
+                    return;
+                }
+                auto popupPattern = popupNode->GetPattern<BubblePattern>();
+                CHECK_NULL_VOID(popupPattern);
+                popupPattern->SetTransitionStatus(TransitionStatus::INVISIABLE);
+                popupNode->GetEventHub<BubbleEventHub>()->FireChangeEvent(false);
+                popupNode->GetRenderContext()->UpdateChainedTransition(nullptr);
+                overlayManager->RemoveChildWithService(rootNode, popupNode);
+                rootNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+                overlayManager->ErasePopupInfo(targetId);
+                if ((isTypeWithOption && !isShowInSubWindow) ||
+                    (!Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN) && isUseCustom && focusable)) {
+                    overlayManager->BlurOverlayNode(popupNode);
+                }
+                if (isShowInSubWindow) {
+                    auto subwindow = SubwindowManager::GetInstance();
+                    subwindow->DeleteHotAreas(Container::CurrentId(), popupNode->GetId());
+                    subwindow->HideSubWindowNG();
+                }
+            };
+        HidePopupAnimation(popupNode, onFinish); popupNode->OnAccessibilityEvent(
+            AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
+        RemoveEventColumn(); RemovePixelMapAnimation(false, 0, 0); RemoveGatherNodeWithAnimation(); RemoveFilter();)
 }
 
 RefPtr<FrameNode> OverlayManager::HidePopupWithoutAnimation(int32_t targetId, const PopupInfo& popupInfo)
 {
-#ifdef BUBBLE_POPUP_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide popup without animation enter");
-    popupMap_[targetId] = popupInfo;
-    CHECK_NULL_RETURN(popupInfo.markNeedUpdate, nullptr);
-    if (!popupInfo.markNeedUpdate) {
-        TAG_LOGW(AceLogTag::ACE_OVERLAY, "mark need update failed");
-        return nullptr;
-    }
-    CHECK_NULL_RETURN(popupInfo.popupNode, nullptr);
-    auto bubbleRenderProp = popupInfo.popupNode->GetPaintProperty<BubbleRenderProperty>();
-    CHECK_NULL_RETURN(bubbleRenderProp, nullptr);
-    auto autoCancel = bubbleRenderProp->GetAutoCancel().value_or(true);
-    if (!autoCancel) {
-        return nullptr;
-    }
-    popupInfo.popupNode->GetEventHub<BubbleEventHub>()->FireChangeEvent(false);
-    CHECK_NULL_RETURN(popupInfo.isCurrentOnShow, nullptr);
-    popupMap_[targetId].isCurrentOnShow = false;
-    auto pattern = popupInfo.popupNode->GetPattern<BubblePattern>();
-    CHECK_NULL_RETURN(pattern, nullptr);
-    pattern->SetTransitionStatus(TransitionStatus::INVISIABLE);
-    auto rootNode = rootNodeWeak_.Upgrade();
-    CHECK_NULL_RETURN(rootNode, nullptr);
-    auto rootChildren = rootNode->GetChildren();
-    auto iter = std::find(rootChildren.begin(), rootChildren.end(), popupInfo.popupNode);
-    if (iter != rootChildren.end()) {
-        return popupMap_[targetId].popupNode;
-    }
-#endif
+    IF_BUBBLE_POPUP_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide popup without animation enter"); popupMap_[targetId] = popupInfo;
+        CHECK_NULL_RETURN(popupInfo.markNeedUpdate, nullptr); if (!popupInfo.markNeedUpdate) {
+            TAG_LOGW(AceLogTag::ACE_OVERLAY, "mark need update failed");
+            return nullptr;
+        } CHECK_NULL_RETURN(popupInfo.popupNode, nullptr);
+        auto bubbleRenderProp = popupInfo.popupNode->GetPaintProperty<BubbleRenderProperty>();
+        CHECK_NULL_RETURN(bubbleRenderProp, nullptr);
+        auto autoCancel = bubbleRenderProp->GetAutoCancel().value_or(true);
+        if (!autoCancel) { return nullptr; } popupInfo.popupNode->GetEventHub<BubbleEventHub>()->FireChangeEvent(false);
+        CHECK_NULL_RETURN(popupInfo.isCurrentOnShow, nullptr); popupMap_[targetId].isCurrentOnShow = false;
+        auto pattern = popupInfo.popupNode->GetPattern<BubblePattern>(); CHECK_NULL_RETURN(pattern, nullptr);
+        pattern->SetTransitionStatus(TransitionStatus::INVISIABLE); auto rootNode = rootNodeWeak_.Upgrade();
+        CHECK_NULL_RETURN(rootNode, nullptr); auto rootChildren = rootNode->GetChildren();
+        auto iter = std::find(rootChildren.begin(), rootChildren.end(), popupInfo.popupNode);
+        if (iter != rootChildren.end()) { return popupMap_[targetId].popupNode; })
     return nullptr;
 }
 
@@ -1841,42 +1732,37 @@ void OverlayManager::RemoveIndexerPopup()
 
 void OverlayManager::HideCustomPopups()
 {
-#ifdef BUBBLE_POPUP_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide custom popup enter");
-    if (popupMap_.empty()) {
-        return;
-    }
-    for (const auto& popup : popupMap_) {
-        auto popupInfo = popup.second;
-        if (popupInfo.isCurrentOnShow && popupInfo.target.Upgrade()) {
-            auto targetNodeId = popupInfo.target.Upgrade()->GetId();
-            auto popupNode = popupInfo.popupNode;
-            CHECK_NULL_VOID(popupNode);
-            auto layoutProp = popupNode->GetLayoutProperty<BubbleLayoutProperty>();
-            CHECK_NULL_VOID(layoutProp);
-            auto paintProperty = popupNode->GetPaintProperty<BubbleRenderProperty>();
-            CHECK_NULL_VOID(paintProperty);
-            auto isTypeWithOption = paintProperty->GetPrimaryButtonShow().value_or(false);
-            popupNode->GetEventHub<BubbleEventHub>()->FireChangeEvent(false);
-            // if use popup with option, skip
-            if (isTypeWithOption) {
-                continue;
+    IF_BUBBLE_POPUP_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide custom popup enter");
+        if (popupMap_.empty()) { return; } for (const auto& popup
+                                                : popupMap_) {
+            auto popupInfo = popup.second;
+            if (popupInfo.isCurrentOnShow && popupInfo.target.Upgrade()) {
+                auto targetNodeId = popupInfo.target.Upgrade()->GetId();
+                auto popupNode = popupInfo.popupNode;
+                CHECK_NULL_VOID(popupNode);
+                auto layoutProp = popupNode->GetLayoutProperty<BubbleLayoutProperty>();
+                CHECK_NULL_VOID(layoutProp);
+                auto paintProperty = popupNode->GetPaintProperty<BubbleRenderProperty>();
+                CHECK_NULL_VOID(paintProperty);
+                auto isTypeWithOption = paintProperty->GetPrimaryButtonShow().value_or(false);
+                popupNode->GetEventHub<BubbleEventHub>()->FireChangeEvent(false);
+                // if use popup with option, skip
+                if (isTypeWithOption) {
+                    continue;
+                }
+                popupInfo.markNeedUpdate = true;
+                auto showInSubWindow = layoutProp->GetShowInSubWindow().value_or(false);
+                if (showInSubWindow) {
+                    SubwindowManager::GetInstance()->HidePopupNG(targetNodeId);
+                } else {
+                    HidePopup(targetNodeId, popupInfo);
+                }
             }
-            popupInfo.markNeedUpdate = true;
-            auto showInSubWindow = layoutProp->GetShowInSubWindow().value_or(false);
-            if (showInSubWindow) {
-                SubwindowManager::GetInstance()->HidePopupNG(targetNodeId);
-            } else {
-                HidePopup(targetNodeId, popupInfo);
-            }
-        }
-    }
-#endif
+        })
 }
 
-#ifdef BUBBLE_POPUP_SUPPORTED
-void OverlayManager::HideAllPopups()
-{
+IF_BUBBLE_POPUP_SUPPORTED(void OverlayManager::HideAllPopups() {
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide all popup enter");
     if (popupMap_.empty()) {
         return;
@@ -1898,31 +1784,27 @@ void OverlayManager::HideAllPopups()
             }
         }
     }
-}
-#endif
+})
 
 void OverlayManager::ErasePopup(int32_t targetId)
 {
-#ifdef BUBBLE_POPUP_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "erase popup enter");
-    auto it = popupMap_.find(targetId);
-    if (it != popupMap_.end()) {
-        auto rootNode = rootNodeWeak_.Upgrade();
-        CHECK_NULL_VOID(rootNode);
-        auto popupNode = it->second.popupNode;
-        CHECK_NULL_VOID(popupNode);
-        auto layoutProp = popupNode->GetLayoutProperty<BubbleLayoutProperty>();
-        CHECK_NULL_VOID(layoutProp);
-        auto isShowInSubWindow = layoutProp->GetShowInSubWindow().value_or(false);
-        if (isShowInSubWindow) {
-            auto subwindowMgr = SubwindowManager::GetInstance();
-            subwindowMgr->DeleteHotAreas(Container::CurrentId(), popupNode->GetId());
-        }
-        RemoveChildWithService(rootNode, popupNode);
-        rootNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-        popupMap_.erase(targetId);
-    }
-#endif
+    IF_BUBBLE_POPUP_SUPPORTED(TAG_LOGD(AceLogTag::ACE_OVERLAY, "erase popup enter"); auto it = popupMap_.find(targetId);
+                              if (it != popupMap_.end()) {
+                                  auto rootNode = rootNodeWeak_.Upgrade();
+                                  CHECK_NULL_VOID(rootNode);
+                                  auto popupNode = it->second.popupNode;
+                                  CHECK_NULL_VOID(popupNode);
+                                  auto layoutProp = popupNode->GetLayoutProperty<BubbleLayoutProperty>();
+                                  CHECK_NULL_VOID(layoutProp);
+                                  auto isShowInSubWindow = layoutProp->GetShowInSubWindow().value_or(false);
+                                  if (isShowInSubWindow) {
+                                      auto subwindowMgr = SubwindowManager::GetInstance();
+                                      subwindowMgr->DeleteHotAreas(Container::CurrentId(), popupNode->GetId());
+                                  }
+                                  RemoveChildWithService(rootNode, popupNode);
+                                  rootNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+                                  popupMap_.erase(targetId);
+                              })
 }
 
 void OverlayManager::DismissPopup()
@@ -2297,95 +2179,68 @@ void OverlayManager::CleanPopupInSubWindow()
 
 void OverlayManager::BeforeShowDialog(const RefPtr<FrameNode>& node)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "before show dialog");
-    CHECK_NULL_VOID(node);
-    if (dialogMap_.find(node->GetId()) != dialogMap_.end()) {
-        return;
-    }
-    dialogMap_[node->GetId()] = node;
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "before show dialog"); CHECK_NULL_VOID(node);
+        if (dialogMap_.find(node->GetId()) != dialogMap_.end()) { return; } dialogMap_[node->GetId()] = node;)
 }
 
 RefPtr<FrameNode> OverlayManager::SetDialogMask(const DialogProperties& dialogProps)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    DialogProperties Maskarg;
-    Maskarg.isMask = true;
-    Maskarg.autoCancel = dialogProps.autoCancel;
-    Maskarg.onWillDismiss = dialogProps.onWillDismiss;
-    Maskarg.maskColor = dialogProps.maskColor;
-    return ShowDialog(Maskarg, nullptr, false);
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        DialogProperties Maskarg; Maskarg.isMask = true; Maskarg.autoCancel = dialogProps.autoCancel;
+        Maskarg.onWillDismiss = dialogProps.onWillDismiss; Maskarg.maskColor = dialogProps.maskColor;
+        return ShowDialog(Maskarg, nullptr, false);)
 }
 
 RefPtr<FrameNode> OverlayManager::ShowDialog(
     const DialogProperties& dialogProps, std::function<void()>&& buildFunc, bool isRightToLeft)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "show dialog enter");
-    RefPtr<UINode> customNode;
-    // create custom builder content
-    if (buildFunc) {
-        NG::ScopedViewStackProcessor builderViewStackProcessor;
-        buildFunc();
-        customNode = NG::ViewStackProcessor::GetInstance()->Finish();
-        CHECK_NULL_RETURN(customNode, nullptr);
-    }
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "show dialog enter"); RefPtr<UINode> customNode;
+        // create custom builder content
+        if (buildFunc) {
+            NG::ScopedViewStackProcessor builderViewStackProcessor;
+            buildFunc();
+            customNode = NG::ViewStackProcessor::GetInstance()->Finish();
+            CHECK_NULL_RETURN(customNode, nullptr);
+        }
 
-    auto dialog = DialogView::CreateDialogNode(dialogProps, customNode);
-    CHECK_NULL_RETURN(dialog, nullptr);
-    BeforeShowDialog(dialog);
-    if (dialogProps.transitionEffect != nullptr) {
-        SetDialogTransitionEffect(dialog);
-    } else {
-        OpenDialogAnimation(dialog);
-    }
-    dialogCount_++;
-    // set close button disable
-    SetContainerButtonEnable(false);
-    if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
-        Recorder::EventParamsBuilder builder;
-        builder.SetType("Dialog")
-            .SetEventType(Recorder::EventType::DIALOG_SHOW)
-            .SetExtra(Recorder::KEY_TITLE, dialogProps.title)
-            .SetExtra(Recorder::KEY_SUB_TITLE, dialogProps.subtitle);
-        Recorder::EventRecorder::Get().OnEvent(std::move(builder));
-    }
-    return dialog;
-#endif
+        auto dialog = DialogView::CreateDialogNode(dialogProps, customNode);
+        CHECK_NULL_RETURN(dialog, nullptr); BeforeShowDialog(dialog); if (dialogProps.transitionEffect != nullptr) {
+            SetDialogTransitionEffect(dialog);
+        } else { OpenDialogAnimation(dialog); } dialogCount_++;
+        // set close button disable
+        SetContainerButtonEnable(false); if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
+            Recorder::EventParamsBuilder builder;
+            builder.SetType("Dialog")
+                .SetEventType(Recorder::EventType::DIALOG_SHOW)
+                .SetExtra(Recorder::KEY_TITLE, dialogProps.title)
+                .SetExtra(Recorder::KEY_SUB_TITLE, dialogProps.subtitle);
+            Recorder::EventRecorder::Get().OnEvent(std::move(builder));
+        } return dialog;)
 }
 
 RefPtr<FrameNode> OverlayManager::ShowDialogWithNode(
     const DialogProperties& dialogProps, const RefPtr<UINode>& customNode, bool isRightToLeft)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "show dialog enter");
-    CHECK_NULL_RETURN(customNode, nullptr);
-    auto dialog = DialogView::CreateDialogNode(dialogProps, customNode);
-    CHECK_NULL_RETURN(dialog, nullptr);
-    BeforeShowDialog(dialog);
-    OpenDialogAnimation(dialog);
-    dialogCount_++;
-    // set close button disable
-    SetContainerButtonEnable(false);
-    if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
-        Recorder::EventParamsBuilder builder;
-        builder.SetType("Dialog")
-            .SetEventType(Recorder::EventType::DIALOG_SHOW)
-            .SetExtra(Recorder::KEY_TITLE, dialogProps.title)
-            .SetExtra(Recorder::KEY_SUB_TITLE, dialogProps.subtitle);
-        Recorder::EventRecorder::Get().OnEvent(std::move(builder));
-    }
-    return dialog;
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "show dialog enter"); CHECK_NULL_RETURN(customNode, nullptr);
+        auto dialog = DialogView::CreateDialogNode(dialogProps, customNode); CHECK_NULL_RETURN(dialog, nullptr);
+        BeforeShowDialog(dialog); OpenDialogAnimation(dialog); dialogCount_++;
+        // set close button disable
+        SetContainerButtonEnable(false); if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
+            Recorder::EventParamsBuilder builder;
+            builder.SetType("Dialog")
+                .SetEventType(Recorder::EventType::DIALOG_SHOW)
+                .SetExtra(Recorder::KEY_TITLE, dialogProps.title)
+                .SetExtra(Recorder::KEY_SUB_TITLE, dialogProps.subtitle);
+            Recorder::EventRecorder::Get().OnEvent(std::move(builder));
+        } return dialog;)
 }
 
 RefPtr<FrameNode> OverlayManager::GetDialogNodeWithExistContent(const RefPtr<UINode>& node)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    auto iter = dialogMap_.begin();
-    while (iter != dialogMap_.end()) {
+    IF_DIALOG_COMPONENTS_SUPPORTED(auto iter = dialogMap_.begin(); while (iter != dialogMap_.end()) {
         auto dialogNode = (*iter).second;
         CHECK_NULL_RETURN(dialogNode, nullptr);
         auto dialogPattern = dialogNode->GetPattern<DialogPattern>();
@@ -2394,40 +2249,34 @@ RefPtr<FrameNode> OverlayManager::GetDialogNodeWithExistContent(const RefPtr<UIN
             return dialogNode;
         }
         iter++;
-    }
-#endif
+    })
     return nullptr;
 }
 
 void OverlayManager::RegisterDialogLifeCycleCallback(
     const RefPtr<FrameNode>& dialog, const DialogProperties& dialogProps)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    auto dialogPattern = dialog->GetPattern<DialogPattern>();
-    CHECK_NULL_VOID(dialogPattern);
-    auto onDidAppearEvent = dialogProps.onDidAppear;
-    dialogPattern->RegisterDialogDidAppearCallback(std::move(onDidAppearEvent));
-    auto onDidDisappearEvent = dialogProps.onDidDisappear;
-    dialogPattern->RegisterDialogDidDisappearCallback(std::move(onDidDisappearEvent));
-    auto onWillAppearEvent = dialogProps.onWillAppear;
-    dialogPattern->RegisterDialogWillAppearCallback(std::move(onWillAppearEvent));
-    auto onWillDisappearEvent = dialogProps.onWillDisappear;
-    dialogPattern->RegisterDialogWillDisappearCallback(std::move(onWillDisappearEvent));
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(auto dialogPattern = dialog->GetPattern<DialogPattern>();
+                                   CHECK_NULL_VOID(dialogPattern); auto onDidAppearEvent = dialogProps.onDidAppear;
+                                   dialogPattern->RegisterDialogDidAppearCallback(std::move(onDidAppearEvent));
+                                   auto onDidDisappearEvent = dialogProps.onDidDisappear;
+                                   dialogPattern->RegisterDialogDidDisappearCallback(std::move(onDidDisappearEvent));
+                                   auto onWillAppearEvent = dialogProps.onWillAppear;
+                                   dialogPattern->RegisterDialogWillAppearCallback(std::move(onWillAppearEvent));
+                                   auto onWillDisappearEvent = dialogProps.onWillDisappear;
+                                   dialogPattern->RegisterDialogWillDisappearCallback(std::move(onWillDisappearEvent));)
 }
 
 void OverlayManager::CustomDialogRecordEvent(const DialogProperties& dialogProps)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
+    IF_DIALOG_COMPONENTS_SUPPORTED(if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
         Recorder::EventParamsBuilder builder;
         builder.SetType("Dialog")
             .SetEventType(Recorder::EventType::DIALOG_SHOW)
             .SetExtra(Recorder::KEY_TITLE, dialogProps.title)
             .SetExtra(Recorder::KEY_SUB_TITLE, dialogProps.subtitle);
         Recorder::EventRecorder::Get().OnEvent(std::move(builder));
-    }
-#endif
+    })
 }
 
 RefPtr<UINode> OverlayManager::RebuildCustomBuilder(RefPtr<UINode>& contentNode)
@@ -2460,229 +2309,191 @@ RefPtr<UINode> OverlayManager::RebuildCustomBuilder(RefPtr<UINode>& contentNode)
 
 void OverlayManager::ReloadBuilderNodeConfig()
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    if (dialogMap_.empty()) {
-        return;
-    }
-    auto iter = dialogMap_.begin();
-    while (iter != dialogMap_.end()) {
-        auto dialogNode = (*iter).second;
-        if (dialogNode) {
-            auto dialogPattern = dialogNode->GetPattern<DialogPattern>();
-            CHECK_NULL_VOID(dialogPattern);
-            auto customNode = dialogPattern->GetCustomNode();
-            if (customNode && customNode->GetUpdateNodeConfig()) {
-                customNode->GetUpdateNodeConfig()();
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        if (dialogMap_.empty()) { return; } auto iter = dialogMap_.begin(); while (iter != dialogMap_.end()) {
+            auto dialogNode = (*iter).second;
+            if (dialogNode) {
+                auto dialogPattern = dialogNode->GetPattern<DialogPattern>();
+                CHECK_NULL_VOID(dialogPattern);
+                auto customNode = dialogPattern->GetCustomNode();
+                if (customNode && customNode->GetUpdateNodeConfig()) {
+                    customNode->GetUpdateNodeConfig()();
+                }
             }
-        }
-        iter++;
-    }
-#endif
+            iter++;
+        })
 }
 
 void OverlayManager::OpenCustomDialog(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    RefPtr<UINode> customNode;
-    bool showComponentContent = false;
-    if (!callback) {
-        TAG_LOGE(AceLogTag::ACE_OVERLAY, "Parameters of OpenCustomDialog are incomplete because of no callback.");
-        return;
-    }
-    if (dialogProps.customBuilder) {
-        TAG_LOGD(AceLogTag::ACE_OVERLAY, "open custom dialog with custom builder.");
-        NG::ScopedViewStackProcessor builderViewStackProcessor(Container::CurrentId());
-        dialogProps.customBuilder();
-        customNode = NG::ViewStackProcessor::GetInstance()->Finish();
-        if (!customNode) {
-            callback(-1);
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        RefPtr<UINode> customNode; bool showComponentContent = false; if (!callback) {
+            TAG_LOGE(AceLogTag::ACE_OVERLAY, "Parameters of OpenCustomDialog are incomplete because of no callback.");
             return;
-        }
-    } else {
-        auto contentNode = dialogProps.contentNode.Upgrade();
-        if (!contentNode) {
-            callback(ERROR_CODE_DIALOG_CONTENT_ERROR);
+        } if (dialogProps.customBuilder) {
+            TAG_LOGD(AceLogTag::ACE_OVERLAY, "open custom dialog with custom builder.");
+            NG::ScopedViewStackProcessor builderViewStackProcessor(Container::CurrentId());
+            dialogProps.customBuilder();
+            customNode = NG::ViewStackProcessor::GetInstance()->Finish();
+            if (!customNode) {
+                callback(-1);
+                return;
+            }
+        } else {
+            auto contentNode = dialogProps.contentNode.Upgrade();
+            if (!contentNode) {
+                callback(ERROR_CODE_DIALOG_CONTENT_ERROR);
+                return;
+            }
+            if (GetDialogNodeWithExistContent(contentNode)) {
+                callback(ERROR_CODE_DIALOG_CONTENT_ALREADY_EXIST);
+                return;
+            }
+            TAG_LOGD(AceLogTag::ACE_OVERLAY, "OpenCustomDialog ComponentContent id: %{public}d", contentNode->GetId());
+            customNode = RebuildCustomBuilder(contentNode);
+            showComponentContent = true;
+        } auto dialog = DialogView::CreateDialogNode(dialogProps, customNode);
+        if (!dialog) {
+            callback(showComponentContent ? ERROR_CODE_DIALOG_CONTENT_ERROR : -1);
             return;
+        } RegisterDialogLifeCycleCallback(dialog, dialogProps);
+        BeforeShowDialog(dialog);
+
+        callback(showComponentContent ? ERROR_CODE_NO_ERROR : dialog->GetId());
+
+        if (dialogProps.transitionEffect != nullptr) { SetDialogTransitionEffect(dialog); } else {
+            OpenDialogAnimation(dialog);
         }
-        if (GetDialogNodeWithExistContent(contentNode)) {
-            callback(ERROR_CODE_DIALOG_CONTENT_ALREADY_EXIST);
-            return;
-        }
-        TAG_LOGD(AceLogTag::ACE_OVERLAY, "OpenCustomDialog ComponentContent id: %{public}d", contentNode->GetId());
-        customNode = RebuildCustomBuilder(contentNode);
-        showComponentContent = true;
-    }
-    auto dialog = DialogView::CreateDialogNode(dialogProps, customNode);
-    if (!dialog) {
-        callback(showComponentContent ? ERROR_CODE_DIALOG_CONTENT_ERROR : -1);
-        return;
-    }
-    RegisterDialogLifeCycleCallback(dialog, dialogProps);
-    BeforeShowDialog(dialog);
 
-    callback(showComponentContent ? ERROR_CODE_NO_ERROR : dialog->GetId());
-
-    if (dialogProps.transitionEffect != nullptr) {
-        SetDialogTransitionEffect(dialog);
-    } else {
-        OpenDialogAnimation(dialog);
-    }
-
-    dialogCount_++;
-    CustomDialogRecordEvent(dialogProps);
-    return;
-#endif
+        dialogCount_++;
+        CustomDialogRecordEvent(dialogProps); return;)
 }
 
 void OverlayManager::CloseCustomDialog(const int32_t dialogId)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    auto iter = dialogMap_.end();
-    if (dialogId == -1) {
-        int32_t tmpNodeId = -1;
-        RefPtr<FrameNode> tmpNode;
-        iter = dialogMap_.begin();
-        while (iter != dialogMap_.end()) {
-            auto dialogNode = (*iter).second;
-            if (dialogNode && dialogNode->GetId() > tmpNodeId) {
-                tmpNodeId = dialogNode->GetId();
-                tmpNode = dialogNode;
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        auto iter = dialogMap_.end(); if (dialogId == -1) {
+            int32_t tmpNodeId = -1;
+            RefPtr<FrameNode> tmpNode;
+            iter = dialogMap_.begin();
+            while (iter != dialogMap_.end()) {
+                auto dialogNode = (*iter).second;
+                if (dialogNode && dialogNode->GetId() > tmpNodeId) {
+                    tmpNodeId = dialogNode->GetId();
+                    tmpNode = dialogNode;
+                }
+                iter++;
             }
-            iter++;
-        }
-        if (tmpNode) {
-            DeleteDialogHotAreas(tmpNode);
-            CloseDialogInner(tmpNode);
+            if (tmpNode) {
+                DeleteDialogHotAreas(tmpNode);
+                CloseDialogInner(tmpNode);
+            } else {
+                LOGE("not find dialog when no dialog id");
+            }
         } else {
-            LOGE("not find dialog when no dialog id");
-        }
-    } else {
-        iter = dialogMap_.find(dialogId);
-        if (iter == dialogMap_.end()) {
-            LOGE("not find dialog by id %{public}d", dialogId);
-            return;
-        }
-        RefPtr<FrameNode> tmpDialog = (*iter).second;
-        DeleteDialogHotAreas(tmpDialog);
-        CloseDialogInner(tmpDialog);
-    }
-    return;
-#endif
+            iter = dialogMap_.find(dialogId);
+            if (iter == dialogMap_.end()) {
+                LOGE("not find dialog by id %{public}d", dialogId);
+                return;
+            }
+            RefPtr<FrameNode> tmpDialog = (*iter).second;
+            DeleteDialogHotAreas(tmpDialog);
+            CloseDialogInner(tmpDialog);
+        } return;)
 }
 
 void OverlayManager::CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    if (!callback) {
-        TAG_LOGE(AceLogTag::ACE_OVERLAY, "Parameters of CloseCustomDialog are incomplete because of no callback.");
-        return;
-    }
-    auto contentNode = node.Upgrade();
-    if (!contentNode) {
-        callback(ERROR_CODE_DIALOG_CONTENT_ERROR);
-        return;
-    }
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "CloseCustomDialog ComponentContent id: %{public}d", contentNode->GetId());
-    auto dialogNode = GetDialogNodeWithExistContent(contentNode);
-    if (!dialogNode) {
-        dialogNode = SubwindowManager::GetInstance()->GetSubwindowDialogNodeWithExistContent(contentNode);
-    }
-    if (dialogNode) {
-        DeleteDialogHotAreas(dialogNode);
-        CloseDialogInner(dialogNode);
-        callback(ERROR_CODE_NO_ERROR);
-        return;
-    }
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        if (!callback) {
+            TAG_LOGE(AceLogTag::ACE_OVERLAY, "Parameters of CloseCustomDialog are incomplete because of no callback.");
+            return;
+        } auto contentNode = node.Upgrade();
+        if (!contentNode) {
+            callback(ERROR_CODE_DIALOG_CONTENT_ERROR);
+            return;
+        } TAG_LOGD(AceLogTag::ACE_OVERLAY, "CloseCustomDialog ComponentContent id: %{public}d", contentNode->GetId());
+        auto dialogNode = GetDialogNodeWithExistContent(contentNode); if (!dialogNode) {
+            dialogNode = SubwindowManager::GetInstance()->GetSubwindowDialogNodeWithExistContent(contentNode);
+        } if (dialogNode) {
+            DeleteDialogHotAreas(dialogNode);
+            CloseDialogInner(dialogNode);
+            callback(ERROR_CODE_NO_ERROR);
+            return;
+        }
 
-    callback(ERROR_CODE_DIALOG_CONTENT_NOT_FOUND);
-#endif
+        callback(ERROR_CODE_DIALOG_CONTENT_NOT_FOUND);)
 }
 
 void OverlayManager::UpdateCustomDialog(
     const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    if (!callback) {
-        TAG_LOGE(AceLogTag::ACE_OVERLAY, "Parameters of UpdateCustomDialog are incomplete because of no callback.");
-        return;
-    }
-    auto contentNode = node.Upgrade();
-    if (!contentNode) {
-        callback(ERROR_CODE_DIALOG_CONTENT_ERROR);
-        return;
-    }
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "UpdateCustomDialog ComponentContent id: %{public}d", contentNode->GetId());
-    auto dialogNode = GetDialogNodeWithExistContent(contentNode);
-    if (!dialogNode) {
-        dialogNode = SubwindowManager::GetInstance()->GetSubwindowDialogNodeWithExistContent(contentNode);
-    }
-    if (dialogNode) {
-        auto dialogLayoutProp = AceType::DynamicCast<DialogLayoutProperty>(dialogNode->GetLayoutProperty());
-        CHECK_NULL_VOID(dialogLayoutProp);
-        dialogLayoutProp->UpdateDialogAlignment(dialogProps.alignment);
-        dialogLayoutProp->UpdateDialogOffset(dialogProps.offset);
-        dialogLayoutProp->UpdateAutoCancel(dialogProps.autoCancel);
-        auto dialogContext = dialogNode->GetRenderContext();
-        CHECK_NULL_VOID(dialogContext);
-        auto pipelineContext = dialogNode->GetContext();
-        CHECK_NULL_VOID(pipelineContext);
-        auto dialogTheme = pipelineContext->GetTheme<DialogTheme>();
-        CHECK_NULL_VOID(dialogTheme);
-        dialogContext->UpdateBackgroundColor(dialogProps.maskColor.value_or(dialogTheme->GetMaskColorEnd()));
-        dialogNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        if (!callback) {
+            TAG_LOGE(AceLogTag::ACE_OVERLAY, "Parameters of UpdateCustomDialog are incomplete because of no callback.");
+            return;
+        } auto contentNode = node.Upgrade();
+        if (!contentNode) {
+            callback(ERROR_CODE_DIALOG_CONTENT_ERROR);
+            return;
+        } TAG_LOGD(AceLogTag::ACE_OVERLAY, "UpdateCustomDialog ComponentContent id: %{public}d", contentNode->GetId());
+        auto dialogNode = GetDialogNodeWithExistContent(contentNode); if (!dialogNode) {
+            dialogNode = SubwindowManager::GetInstance()->GetSubwindowDialogNodeWithExistContent(contentNode);
+        } if (dialogNode) {
+            auto dialogLayoutProp = AceType::DynamicCast<DialogLayoutProperty>(dialogNode->GetLayoutProperty());
+            CHECK_NULL_VOID(dialogLayoutProp);
+            dialogLayoutProp->UpdateDialogAlignment(dialogProps.alignment);
+            dialogLayoutProp->UpdateDialogOffset(dialogProps.offset);
+            dialogLayoutProp->UpdateAutoCancel(dialogProps.autoCancel);
+            auto dialogContext = dialogNode->GetRenderContext();
+            CHECK_NULL_VOID(dialogContext);
+            auto pipelineContext = dialogNode->GetContext();
+            CHECK_NULL_VOID(pipelineContext);
+            auto dialogTheme = pipelineContext->GetTheme<DialogTheme>();
+            CHECK_NULL_VOID(dialogTheme);
+            dialogContext->UpdateBackgroundColor(dialogProps.maskColor.value_or(dialogTheme->GetMaskColorEnd()));
+            dialogNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
 
-        callback(ERROR_CODE_NO_ERROR);
-        return;
-    }
+            callback(ERROR_CODE_NO_ERROR);
+            return;
+        }
 
-    callback(ERROR_CODE_DIALOG_CONTENT_NOT_FOUND);
-#endif
+        callback(ERROR_CODE_DIALOG_CONTENT_NOT_FOUND);)
 }
 
 void OverlayManager::ShowCustomDialog(const RefPtr<FrameNode>& customNode)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "show custom dialog enter");
-    BeforeShowDialog(customNode);
-    OpenDialogAnimation(customNode);
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(TAG_LOGD(AceLogTag::ACE_OVERLAY, "show custom dialog enter");
+                                   BeforeShowDialog(customNode); OpenDialogAnimation(customNode);)
 }
 
 void RegisterDialogCallback(
     const RefPtr<FrameNode>& node, std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    CHECK_NULL_VOID(node);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<DialogTheme>();
-    CHECK_NULL_VOID(theme);
-    auto dialogPattern = node->GetPattern<DialogPattern>();
-    if (!dialogLifeCycleEvent.empty()) {
-        auto didAppearEvent = dialogLifeCycleEvent["didAppearId"];
-        auto didDisappearEvent = dialogLifeCycleEvent["didDisappearId"];
-        auto willAppearEvent = dialogLifeCycleEvent["willAppearId"];
-        auto willDisappearEvent = dialogLifeCycleEvent["willDisappearId"];
-        dialogPattern->RegisterDialogDidAppearCallback(std::move(didAppearEvent));
-        dialogPattern->RegisterDialogDidDisappearCallback(std::move(didDisappearEvent));
-        dialogPattern->RegisterDialogWillAppearCallback(std::move(willAppearEvent));
-        dialogPattern->RegisterDialogWillDisappearCallback(std::move(willDisappearEvent));
-    }
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        CHECK_NULL_VOID(node); auto pipeline = PipelineContext::GetCurrentContext(); CHECK_NULL_VOID(pipeline);
+        auto theme = pipeline->GetTheme<DialogTheme>(); CHECK_NULL_VOID(theme);
+        auto dialogPattern = node->GetPattern<DialogPattern>(); if (!dialogLifeCycleEvent.empty()) {
+            auto didAppearEvent = dialogLifeCycleEvent["didAppearId"];
+            auto didDisappearEvent = dialogLifeCycleEvent["didDisappearId"];
+            auto willAppearEvent = dialogLifeCycleEvent["willAppearId"];
+            auto willDisappearEvent = dialogLifeCycleEvent["willDisappearId"];
+            dialogPattern->RegisterDialogDidAppearCallback(std::move(didAppearEvent));
+            dialogPattern->RegisterDialogDidDisappearCallback(std::move(didDisappearEvent));
+            dialogPattern->RegisterDialogWillAppearCallback(std::move(willAppearEvent));
+            dialogPattern->RegisterDialogWillDisappearCallback(std::move(willDisappearEvent));
+        })
 }
 
 void OverlayManager::ShowDateDialog(const DialogProperties& dialogProps, const DatePickerSettingData& settingData,
     std::map<std::string, NG::DialogEvent> dialogEvent, std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
     std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent, const std::vector<ButtonInfo>& buttonInfos)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "show date dialog enter");
-    auto dialogNode = DatePickerDialogView::Show(
-        dialogProps, std::move(settingData), buttonInfos, std::move(dialogEvent), std::move(dialogCancelEvent));
-    RegisterDialogCallback(dialogNode, std::move(dialogLifeCycleEvent));
-    BeforeShowDialog(dialogNode);
-    OpenDialogAnimation(dialogNode);
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(TAG_LOGD(AceLogTag::ACE_OVERLAY, "show date dialog enter");
+                                   auto dialogNode = DatePickerDialogView::Show(dialogProps, std::move(settingData),
+                                       buttonInfos, std::move(dialogEvent), std::move(dialogCancelEvent));
+                                   RegisterDialogCallback(dialogNode, std::move(dialogLifeCycleEvent));
+                                   BeforeShowDialog(dialogNode); OpenDialogAnimation(dialogNode);)
 }
 
 void OverlayManager::ShowTimeDialog(const DialogProperties& dialogProps, const TimePickerSettingData& settingData,
@@ -2690,14 +2501,12 @@ void OverlayManager::ShowTimeDialog(const DialogProperties& dialogProps, const T
     std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
     std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent, const std::vector<ButtonInfo>& buttonInfos)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "show time dialog enter");
-    auto dialogNode = TimePickerDialogView::Show(dialogProps, settingData, buttonInfos, std::move(timePickerProperty),
-        std::move(dialogEvent), std::move(dialogCancelEvent));
-    RegisterDialogCallback(dialogNode, std::move(dialogLifeCycleEvent));
-    BeforeShowDialog(dialogNode);
-    OpenDialogAnimation(dialogNode);
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "show time dialog enter");
+        auto dialogNode = TimePickerDialogView::Show(dialogProps, settingData, buttonInfos,
+            std::move(timePickerProperty), std::move(dialogEvent), std::move(dialogCancelEvent));
+        RegisterDialogCallback(dialogNode, std::move(dialogLifeCycleEvent)); BeforeShowDialog(dialogNode);
+        OpenDialogAnimation(dialogNode);)
 }
 
 void OverlayManager::ShowTextDialog(const DialogProperties& dialogProps, const TextPickerSettingData& settingData,
@@ -2705,75 +2514,59 @@ void OverlayManager::ShowTextDialog(const DialogProperties& dialogProps, const T
     std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
     std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent, const std::vector<ButtonInfo>& buttonInfos)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "show text dialog enter");
-    auto dialogNode = TextPickerDialogView::Show(
-        dialogProps, settingData, buttonInfos, std::move(dialogEvent), std::move(dialogCancelEvent));
-    RegisterDialogCallback(dialogNode, std::move(dialogLifeCycleEvent));
-    BeforeShowDialog(dialogNode);
-    OpenDialogAnimation(dialogNode);
-    if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
-        Recorder::EventParamsBuilder builder;
-        builder.SetType("TextPickerDialog").SetEventType(Recorder::EventType::DIALOG_SHOW);
-        Recorder::EventRecorder::Get().OnEvent(std::move(builder));
-    }
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "show text dialog enter");
+        auto dialogNode = TextPickerDialogView::Show(
+            dialogProps, settingData, buttonInfos, std::move(dialogEvent), std::move(dialogCancelEvent));
+        RegisterDialogCallback(dialogNode, std::move(dialogLifeCycleEvent)); BeforeShowDialog(dialogNode);
+        OpenDialogAnimation(dialogNode); if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
+            Recorder::EventParamsBuilder builder;
+            builder.SetType("TextPickerDialog").SetEventType(Recorder::EventType::DIALOG_SHOW);
+            Recorder::EventRecorder::Get().OnEvent(std::move(builder));
+        })
 }
 
 void OverlayManager::ShowCalendarDialog(const DialogProperties& dialogProps, const CalendarSettingData& settingData,
     std::map<std::string, NG::DialogEvent> dialogEvent, std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
     std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent, const std::vector<ButtonInfo>& buttonInfos)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "show calendar dialog enter");
-    auto dialogNode = CalendarDialogView::Show(
-        dialogProps, settingData, buttonInfos, std::move(dialogEvent), std::move(dialogCancelEvent));
-    RegisterDialogCallback(dialogNode, std::move(dialogLifeCycleEvent));
-    BeforeShowDialog(dialogNode);
-    OpenDialogAnimation(dialogNode);
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(TAG_LOGD(AceLogTag::ACE_OVERLAY, "show calendar dialog enter");
+                                   auto dialogNode = CalendarDialogView::Show(dialogProps, settingData, buttonInfos,
+                                       std::move(dialogEvent), std::move(dialogCancelEvent));
+                                   RegisterDialogCallback(dialogNode, std::move(dialogLifeCycleEvent));
+                                   BeforeShowDialog(dialogNode); OpenDialogAnimation(dialogNode);)
 }
 
 void OverlayManager::PopModalDialog(int32_t maskId)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "pop modal dialog enter");
-    int32_t dialogId = -1;
-    for (auto it = maskNodeIdMap_.begin(); it != maskNodeIdMap_.end(); it++) {
-        if (maskId == it->second) {
-            dialogId = it->first;
-            break;
-        }
-    }
-    auto subWindow = SubwindowManager::GetInstance()->GetSubwindow(subWindowId_);
-    CHECK_NULL_VOID(subWindow);
-    auto subOverlayManager = subWindow->GetOverlayManager();
-    CHECK_NULL_VOID(subOverlayManager);
-    std::map<int32_t, RefPtr<FrameNode>> DialogMap(
-        subOverlayManager->GetDialogMap().begin(), subOverlayManager->GetDialogMap().end());
-    for (auto it = DialogMap.begin(); it != DialogMap.end(); it++) {
-        auto dialogProp = DynamicCast<DialogLayoutProperty>(it->second->GetLayoutProperty());
-        if (dialogId == it->first) {
-            auto hub = it->second->GetEventHub<DialogEventHub>();
-            if (hub) {
-                hub->FireCancelEvent();
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "pop modal dialog enter"); int32_t dialogId = -1;
+        for (auto it = maskNodeIdMap_.begin(); it != maskNodeIdMap_.end(); it++) {
+            if (maskId == it->second) {
+                dialogId = it->first;
+                break;
             }
-            subOverlayManager->CloseDialog(it->second);
-        }
-    }
-#endif
+        } auto subWindow = SubwindowManager::GetInstance()->GetSubwindow(subWindowId_);
+        CHECK_NULL_VOID(subWindow); auto subOverlayManager = subWindow->GetOverlayManager();
+        CHECK_NULL_VOID(subOverlayManager); std::map<int32_t, RefPtr<FrameNode>> DialogMap(
+            subOverlayManager->GetDialogMap().begin(), subOverlayManager->GetDialogMap().end());
+        for (auto it = DialogMap.begin(); it != DialogMap.end(); it++) {
+            auto dialogProp = DynamicCast<DialogLayoutProperty>(it->second->GetLayoutProperty());
+            if (dialogId == it->first) {
+                auto hub = it->second->GetEventHub<DialogEventHub>();
+                if (hub) {
+                    hub->FireCancelEvent();
+                }
+                subOverlayManager->CloseDialog(it->second);
+            }
+        })
 }
 
 void OverlayManager::RemoveDialogFromMap(const RefPtr<FrameNode>& node)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "remove dialog from map enter");
-    CHECK_NULL_VOID(node);
-    if (dialogMap_.find(node->GetId()) == dialogMap_.end()) {
-        return;
-    }
-    dialogMap_.erase(node->GetId());
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "remove dialog from map enter"); CHECK_NULL_VOID(node);
+        if (dialogMap_.find(node->GetId()) == dialogMap_.end()) { return; } dialogMap_.erase(node->GetId());)
 }
 
 void OverlayManager::RemoveMaskFromMap(const RefPtr<FrameNode>& dialogNode)
@@ -2788,21 +2581,15 @@ void OverlayManager::RemoveMaskFromMap(const RefPtr<FrameNode>& dialogNode)
 
 bool OverlayManager::DialogInMapHoldingFocus()
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "dialog in map holding focus enter");
-    if (dialogMap_.empty()) {
-        return false;
-    }
-    auto iter = dialogMap_.begin();
-    while (iter != dialogMap_.end()) {
-        auto dialogNode = (*iter).second;
-        if (dialogNode && dialogNode->GetFocusHub() && dialogNode->GetFocusHub()->IsCurrentFocus()) {
-            return true;
-        }
-        iter++;
-    }
-    return false;
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "dialog in map holding focus enter");
+        if (dialogMap_.empty()) { return false; } auto iter = dialogMap_.begin(); while (iter != dialogMap_.end()) {
+            auto dialogNode = (*iter).second;
+            if (dialogNode && dialogNode->GetFocusHub() && dialogNode->GetFocusHub()->IsCurrentFocus()) {
+                return true;
+            }
+            iter++;
+        } return false;)
 }
 
 bool OverlayManager::HasModalPage()
@@ -2820,185 +2607,145 @@ bool OverlayManager::HasModalPage()
 
 RefPtr<FrameNode> OverlayManager::GetDialog(int32_t dialogId)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "get dialog enter");
-    for (auto it = dialogMap_.begin(); it != dialogMap_.end(); it++) {
-        if (dialogId == it->second->GetId()) {
-            return it->second;
-        }
-    }
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(TAG_LOGD(AceLogTag::ACE_OVERLAY, "get dialog enter");
+                                   for (auto it = dialogMap_.begin(); it != dialogMap_.end(); it++) {
+                                       if (dialogId == it->second->GetId()) {
+                                           return it->second;
+                                       }
+                                   })
     return nullptr;
 }
 
 void OverlayManager::CloseDialog(const RefPtr<FrameNode>& dialogNode)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "close dialog enter");
-    DeleteDialogHotAreas(dialogNode);
-    auto dialogLayoutProp = AceType::DynamicCast<DialogLayoutProperty>(dialogNode->GetLayoutProperty());
-    CHECK_NULL_VOID(dialogLayoutProp);
-    if (dialogLayoutProp && dialogLayoutProp->GetShowInSubWindowValue(false) &&
-        dialogLayoutProp->GetIsModal().value_or(true)) {
-        RefPtr<OverlayManager> parentOverlayManager = nullptr;
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "close dialog enter"); DeleteDialogHotAreas(dialogNode);
+        auto dialogLayoutProp = AceType::DynamicCast<DialogLayoutProperty>(dialogNode->GetLayoutProperty());
+        CHECK_NULL_VOID(dialogLayoutProp); if (dialogLayoutProp && dialogLayoutProp->GetShowInSubWindowValue(false) &&
+                                               dialogLayoutProp->GetIsModal().value_or(true)) {
+            RefPtr<OverlayManager> parentOverlayManager = nullptr;
 #if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
-        auto container = Container::Current();
-        auto currentId = Container::CurrentId();
-        CHECK_NULL_VOID(container);
-        if (container->IsSubContainer()) {
-            currentId = SubwindowManager::GetInstance()->GetParentContainerId(Container::CurrentId());
-            container = AceEngine::Get().GetContainer(currentId);
+            auto container = Container::Current();
+            auto currentId = Container::CurrentId();
             CHECK_NULL_VOID(container);
-        }
-        ContainerScope scope(currentId);
-        auto pipelineContext = container->GetPipelineContext();
-        CHECK_NULL_VOID(pipelineContext);
-        auto context = AceType::DynamicCast<NG::PipelineContext>(pipelineContext);
-        CHECK_NULL_VOID(context);
-        parentOverlayManager = context->GetOverlayManager();
+            if (container->IsSubContainer()) {
+                currentId = SubwindowManager::GetInstance()->GetParentContainerId(Container::CurrentId());
+                container = AceEngine::Get().GetContainer(currentId);
+                CHECK_NULL_VOID(container);
+            }
+            ContainerScope scope(currentId);
+            auto pipelineContext = container->GetPipelineContext();
+            CHECK_NULL_VOID(pipelineContext);
+            auto context = AceType::DynamicCast<NG::PipelineContext>(pipelineContext);
+            CHECK_NULL_VOID(context);
+            parentOverlayManager = context->GetOverlayManager();
 #else
-        auto parentPipelineContext = PipelineContext::GetMainPipelineContext();
-        CHECK_NULL_VOID(parentPipelineContext);
-        parentOverlayManager = parentPipelineContext->GetOverlayManager();
+            auto parentPipelineContext = PipelineContext::GetMainPipelineContext();
+            CHECK_NULL_VOID(parentPipelineContext);
+            parentOverlayManager = parentPipelineContext->GetOverlayManager();
 #endif
-        CHECK_NULL_VOID(parentOverlayManager);
-        RefPtr<FrameNode> maskNode =
-            parentOverlayManager->GetDialog(parentOverlayManager->GetMaskNodeIdWithDialogId(dialogNode->GetId()));
-        if (maskNode) {
-            parentOverlayManager->CloseDialog(maskNode);
-        }
-    }
-    CloseDialogInner(dialogNode);
-#endif
+            CHECK_NULL_VOID(parentOverlayManager);
+            RefPtr<FrameNode> maskNode =
+                parentOverlayManager->GetDialog(parentOverlayManager->GetMaskNodeIdWithDialogId(dialogNode->GetId()));
+            if (maskNode) {
+                parentOverlayManager->CloseDialog(maskNode);
+            }
+        } CloseDialogInner(dialogNode);)
 }
 
 void OverlayManager::DeleteDialogHotAreas(const RefPtr<FrameNode>& dialogNode)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    auto dialogLayoutProp = AceType::DynamicCast<DialogLayoutProperty>(dialogNode->GetLayoutProperty());
-    CHECK_NULL_VOID(dialogLayoutProp);
-    if (dialogLayoutProp->GetShowInSubWindowValue(false)) {
-        auto container = Container::Current();
-        CHECK_NULL_VOID(container);
-        auto currentId = Container::CurrentId();
-        if (!container->IsSubContainer()) {
-            currentId = SubwindowManager::GetInstance()->GetSubContainerId(currentId);
-        }
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        auto dialogLayoutProp = AceType::DynamicCast<DialogLayoutProperty>(dialogNode->GetLayoutProperty());
+        CHECK_NULL_VOID(dialogLayoutProp); if (dialogLayoutProp->GetShowInSubWindowValue(false)) {
+            auto container = Container::Current();
+            CHECK_NULL_VOID(container);
+            auto currentId = Container::CurrentId();
+            if (!container->IsSubContainer()) {
+                currentId = SubwindowManager::GetInstance()->GetSubContainerId(currentId);
+            }
 
-        SubwindowManager::GetInstance()->DeleteHotAreas(currentId, dialogNode->GetId());
-        SubwindowManager::GetInstance()->HideDialogSubWindow(currentId);
-    }
-#endif
+            SubwindowManager::GetInstance()->DeleteHotAreas(currentId, dialogNode->GetId());
+            SubwindowManager::GetInstance()->HideDialogSubWindow(currentId);
+        })
 }
 
 void OverlayManager::CloseDialogInner(const RefPtr<FrameNode>& dialogNode)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    RemoveDialogFromMap(dialogNode);
-    if (dialogNode->IsRemoving()) {
-        // already in close animation
-        return;
-    }
-    dialogNode->MarkRemoving();
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        RemoveDialogFromMap(dialogNode); if (dialogNode->IsRemoving()) {
+            // already in close animation
+            return;
+        } dialogNode->MarkRemoving();
 
-    auto container = Container::Current();
-    auto currentId = Container::CurrentId();
-    CHECK_NULL_VOID(container);
-    if (container->IsSubContainer()) {
-        currentId = SubwindowManager::GetInstance()->GetParentContainerId(Container::CurrentId());
-        container = AceEngine::Get().GetContainer(currentId);
-        CHECK_NULL_VOID(container);
-    }
-    ContainerScope scope(currentId);
-    auto pipelineContext = container->GetPipelineContext();
-    CHECK_NULL_VOID(pipelineContext);
-    auto context = AceType::DynamicCast<NG::PipelineContext>(pipelineContext);
-    CHECK_NULL_VOID(context);
-    auto overlayManager = context->GetOverlayManager();
-    CHECK_NULL_VOID(overlayManager);
-    overlayManager->ResetLowerNodeFocusable(dialogNode);
-    auto dialogPattern = dialogNode->GetPattern<DialogPattern>();
-    CHECK_NULL_VOID(dialogPattern);
-    auto transitionEffect = dialogPattern->GetDialogProperties().transitionEffect;
-    if (transitionEffect != nullptr) {
-        CloseDialogMatchTransition(dialogNode);
-    } else {
-        CloseDialogAnimation(dialogNode);
-    }
-    dialogCount_--;
-    overlayManager->RemoveMaskFromMap(dialogNode);
-    // set close button enable
-    if (dialogCount_ == 0) {
-        SetContainerButtonEnable(true);
-    }
-    CallOnHideDialogCallback();
-#endif
+        auto container = Container::Current(); auto currentId = Container::CurrentId(); CHECK_NULL_VOID(container);
+        if (container->IsSubContainer()) {
+            currentId = SubwindowManager::GetInstance()->GetParentContainerId(Container::CurrentId());
+            container = AceEngine::Get().GetContainer(currentId);
+            CHECK_NULL_VOID(container);
+        } ContainerScope scope(currentId);
+        auto pipelineContext = container->GetPipelineContext(); CHECK_NULL_VOID(pipelineContext);
+        auto context = AceType::DynamicCast<NG::PipelineContext>(pipelineContext); CHECK_NULL_VOID(context);
+        auto overlayManager = context->GetOverlayManager(); CHECK_NULL_VOID(overlayManager);
+        overlayManager->ResetLowerNodeFocusable(dialogNode);
+        auto dialogPattern = dialogNode->GetPattern<DialogPattern>(); CHECK_NULL_VOID(dialogPattern);
+        auto transitionEffect = dialogPattern->GetDialogProperties().transitionEffect;
+        if (transitionEffect != nullptr) { CloseDialogMatchTransition(dialogNode); } else {
+            CloseDialogAnimation(dialogNode);
+        } dialogCount_--;
+        overlayManager->RemoveMaskFromMap(dialogNode);
+        // set close button enable
+        if (dialogCount_ == 0) { SetContainerButtonEnable(true); } CallOnHideDialogCallback();)
 }
 
 bool OverlayManager::RemoveDialog(const RefPtr<FrameNode>& overlay, bool isBackPressed, bool isPageRouter)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "remove dialog enter");
-    if (overlay->IsRemoving()) {
-        return false;
-    }
-    if (FireBackPressEvent()) {
-        return true;
-    }
-    auto hub = overlay->GetEventHub<DialogEventHub>();
-    if (!isPageRouter && hub) {
-        hub->FireCancelEvent();
-    }
-    CloseDialog(overlay);
-    if (isBackPressed) {
-        SetBackPressEvent(nullptr);
-    }
-    return true;
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "remove dialog enter"); if (overlay->IsRemoving()) {
+            return false;
+        } if (FireBackPressEvent()) { return true; } auto hub = overlay->GetEventHub<DialogEventHub>();
+        if (!isPageRouter && hub) { hub->FireCancelEvent(); } CloseDialog(overlay);
+        if (isBackPressed) { SetBackPressEvent(nullptr); } return true;)
 }
 
-#ifdef BUBBLE_POPUP_SUPPORTED
-bool OverlayManager::PopupInteractiveDismiss(const RefPtr<FrameNode>& overlay)
-{
-    auto bubblePattern = overlay->GetPattern<BubblePattern>();
-    CHECK_NULL_RETURN(bubblePattern, false);
-    return !bubblePattern->GetInteractiveDismiss();
-}
+IF_BUBBLE_POPUP_SUPPORTED(
+    bool OverlayManager::PopupInteractiveDismiss(const RefPtr<FrameNode>& overlay) {
+        auto bubblePattern = overlay->GetPattern<BubblePattern>();
+        CHECK_NULL_RETURN(bubblePattern, false);
+        return !bubblePattern->GetInteractiveDismiss();
+    }
 
-bool OverlayManager::PopupCallBackOnWillDismiss(const RefPtr<FrameNode>& overlay)
-{
-    auto bubblePattern = overlay->GetPattern<BubblePattern>();
-    CHECK_NULL_RETURN(bubblePattern, false);
-    if (bubblePattern->HasOnWillDismiss()) {
-        int32_t dismissPopupId = GetPopupIdByNode(overlay);
-        SetDismissPopupId(dismissPopupId);
-        bubblePattern->CallOnWillDismiss(static_cast<int32_t>(DismissReason::BACK_PRESSED));
-        return true;
-    }
-    return false;
-}
-
-bool OverlayManager::RemoveBubble(const RefPtr<FrameNode>& overlay)
-{
-    TAG_LOGD(AceLogTag::ACE_OVERLAY, "remove bubble enter");
-    if (PopupInteractiveDismiss(overlay)) {
-        return true;
-    }
-    if (PopupCallBackOnWillDismiss(overlay)) {
-        return true;
-    }
-    for (const auto& popup : popupMap_) {
-        auto targetId = popup.first;
-        auto popupInfo = popup.second;
-        if (overlay == popupInfo.popupNode) {
-            popupInfo.markNeedUpdate = true;
-            HidePopup(targetId, popupInfo);
+    bool OverlayManager::PopupCallBackOnWillDismiss(const RefPtr<FrameNode>& overlay) {
+        auto bubblePattern = overlay->GetPattern<BubblePattern>();
+        CHECK_NULL_RETURN(bubblePattern, false);
+        if (bubblePattern->HasOnWillDismiss()) {
+            int32_t dismissPopupId = GetPopupIdByNode(overlay);
+            SetDismissPopupId(dismissPopupId);
+            bubblePattern->CallOnWillDismiss(static_cast<int32_t>(DismissReason::BACK_PRESSED));
             return true;
         }
+        return false;
     }
-    return false;
-}
-#endif
+
+    bool OverlayManager::RemoveBubble(const RefPtr<FrameNode>& overlay) {
+        TAG_LOGD(AceLogTag::ACE_OVERLAY, "remove bubble enter");
+        if (PopupInteractiveDismiss(overlay)) {
+            return true;
+        }
+        if (PopupCallBackOnWillDismiss(overlay)) {
+            return true;
+        }
+        for (const auto& popup : popupMap_) {
+            auto targetId = popup.first;
+            auto popupInfo = popup.second;
+            if (overlay == popupInfo.popupNode) {
+                popupInfo.markNeedUpdate = true;
+                HidePopup(targetId, popupInfo);
+                return true;
+            }
+        }
+        return false;
+    })
 
 bool OverlayManager::RemoveMenu(const RefPtr<FrameNode>& overlay)
 {
@@ -3043,8 +2790,7 @@ int32_t OverlayManager::RemoveOverlayCommon(const RefPtr<NG::UINode>& rootNode, 
     CHECK_EQUAL_RETURN(overlay->GetTag(), V2::OVERLAY_ETS_TAG, OVERLAY_EXISTS);
     CHECK_EQUAL_RETURN(overlay->GetTag(), V2::ATOMIC_SERVICE_ETS_TAG, OVERLAY_EXISTS);
     // close dialog with animation
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    if (InstanceOf<DialogPattern>(pattern)) {
+    IF_DIALOG_COMPONENTS_SUPPORTED(if (InstanceOf<DialogPattern>(pattern)) {
         if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) && isPageRouter) {
             return OVERLAY_EXISTS;
         }
@@ -3059,13 +2805,9 @@ int32_t OverlayManager::RemoveOverlayCommon(const RefPtr<NG::UINode>& rootNode, 
             return OVERLAY_REMOVE;
         }
         return RemoveDialog(overlay, isBackPressed, isPageRouter) ? OVERLAY_REMOVE : OVERLAY_EXISTS;
-    }
-#endif
-#ifdef BUBBLE_POPUP_SUPPORTED
-    if (InstanceOf<BubblePattern>(pattern)) {
-        return RemoveBubble(overlay) ? OVERLAY_REMOVE : OVERLAY_EXISTS;
-    }
-#endif
+    })
+    IF_BUBBLE_POPUP_SUPPORTED(
+        if (InstanceOf<BubblePattern>(pattern)) { return RemoveBubble(overlay) ? OVERLAY_REMOVE : OVERLAY_EXISTS; })
     if (InstanceOf<MenuWrapperPattern>(pattern)) {
         return RemoveMenu(overlay) ? OVERLAY_REMOVE : OVERLAY_EXISTS;
     }
@@ -3097,16 +2839,15 @@ bool OverlayManager::RemoveOverlay(bool isBackPressed, bool isPageRouter)
         } else if (ret == OVERLAY_EXISTS) {
             return false;
         }
-#ifdef NAVIGATION_SUPPORTED
-        // remove navDestination in navigation first
-        do {
-            CHECK_NULL_BREAK(rootNode->GetTag() != V2::NAVDESTINATION_VIEW_ETS_TAG);
-            auto navigationGroupNode =
-                AceType::DynamicCast<NavigationGroupNode>(pipeline->FindNavigationNodeToHandleBack(overlay));
-            CHECK_NULL_BREAK(navigationGroupNode);
-            return true;
-        } while (0);
-#endif
+        IF_NAVIGATION_SUPPORTED(
+            // remove navDestination in navigation first
+            do {
+                CHECK_NULL_BREAK(rootNode->GetTag() != V2::NAVDESTINATION_VIEW_ETS_TAG);
+                auto navigationGroupNode =
+                    AceType::DynamicCast<NavigationGroupNode>(pipeline->FindNavigationNodeToHandleBack(overlay));
+                CHECK_NULL_BREAK(navigationGroupNode);
+                return true;
+            } while (0);)
         if (!modalStack_.empty()) {
             if (isPageRouter) {
                 return RemoveAllModalInOverlay();
@@ -3155,13 +2896,11 @@ int32_t OverlayManager::ExceptComponent(
     const RefPtr<NG::UINode>& rootNode, RefPtr<NG::FrameNode>& overlay, bool isBackPressed, bool isPageRouter)
 {
     auto pattern = overlay->GetPattern();
-#ifdef VIDEO_SUPPORTED
-    if (InstanceOf<VideoFullScreenPattern>(pattern)) {
+    IF_VIDEO_SUPPORTED(if (InstanceOf<VideoFullScreenPattern>(pattern)) {
         auto videoPattern = DynamicCast<VideoFullScreenPattern>(pattern);
         CHECK_NULL_RETURN(videoPattern, OVERLAY_EXISTS);
         return videoPattern->ExitFullScreen() ? OVERLAY_REMOVE : OVERLAY_EXISTS;
-    }
-#endif
+    })
     // OVERLAY_REMOVE if popup was removed, OVERLAY_NOTHING if not handle it
     if (overlay->GetTag() == V2::SHEET_WRAPPER_TAG) {
         return WebBackward(overlay);
@@ -3171,17 +2910,14 @@ int32_t OverlayManager::ExceptComponent(
 
 int32_t OverlayManager::WebBackward(RefPtr<NG::FrameNode>& overlay)
 {
-#ifdef WEB_SUPPORTED
-    RefPtr<NG::FrameNode> webNode;
-    FindWebNode(overlay, webNode);
-    if (webNode && InstanceOf<WebPattern>(webNode->GetPattern())) {
-        auto webPattern = DynamicCast<WebPattern>(webNode->GetPattern());
-        CHECK_NULL_RETURN(webPattern, OVERLAY_EXISTS);
-        if (webPattern->Backward()) {
-            return OVERLAY_REMOVE;
-        }
-    }
-#endif
+    IF_WEB_SUPPORTED(RefPtr<NG::FrameNode> webNode; FindWebNode(overlay, webNode);
+                     if (webNode && InstanceOf<WebPattern>(webNode->GetPattern())) {
+                         auto webPattern = DynamicCast<WebPattern>(webNode->GetPattern());
+                         CHECK_NULL_RETURN(webPattern, OVERLAY_EXISTS);
+                         if (webPattern->Backward()) {
+                             return OVERLAY_REMOVE;
+                         }
+                     })
     return OVERLAY_NOTHING;
 }
 
@@ -3536,10 +3272,8 @@ bool OverlayManager::SheetPageExitProcess(const RefPtr<FrameNode>& topModalNode)
     return true;
 }
 
-#ifdef BUBBLE_POPUP_SUPPORTED
-bool OverlayManager::RemovePopupInSubwindow(
-    const RefPtr<Pattern>& pattern, const RefPtr<FrameNode>& overlay, const RefPtr<UINode>& rootNode)
-{
+IF_BUBBLE_POPUP_SUPPORTED(bool OverlayManager::RemovePopupInSubwindow(
+    const RefPtr<Pattern>& pattern, const RefPtr<FrameNode>& overlay, const RefPtr<UINode>& rootNode) {
     if (PopupInteractiveDismiss(overlay)) {
         return true;
     }
@@ -3573,8 +3307,7 @@ bool OverlayManager::RemovePopupInSubwindow(
         }
     }
     return false;
-}
-#endif
+})
 
 bool OverlayManager::RemoveOverlayInSubwindow()
 {
@@ -3645,34 +3378,29 @@ void OverlayManager::SaveLastModalNode()
 
 void OverlayManager::FireNavigationStateChange(bool show, const RefPtr<UINode>& node)
 {
-#ifdef NAVIGATION_SUPPORTED
-    if (!show && node) {
-        // Only check node When it is appointed
-        NavigationPattern::FireNavigationStateChange(node, show);
-        return;
-    }
+    IF_NAVIGATION_SUPPORTED(
+        if (!show && node) {
+            // Only check node When it is appointed
+            NavigationPattern::FireNavigationStateChange(node, show);
+            return;
+        }
 
-    // Fire show event with non-empty stack. Only Check top modal node.
-    RefPtr<FrameNode> topModalNode;
-    if (!modalStack_.empty()) {
-        topModalNode = GetModalNodeInStack(modalStack_);
-    }
-    if (show && topModalNode) {
-        // Modal always displays on top of stage. If it existed, only need to check the top of modal stack.
-        NavigationPattern::FireNavigationStateChange(topModalNode, show);
-        return;
-    }
+        // Fire show event with non-empty stack. Only Check top modal node.
+        RefPtr<FrameNode>
+            topModalNode;
+        if (!modalStack_.empty()) { topModalNode = GetModalNodeInStack(modalStack_); } if (show && topModalNode) {
+            // Modal always displays on top of stage. If it existed, only need to check the top of modal stack.
+            NavigationPattern::FireNavigationStateChange(topModalNode, show);
+            return;
+        }
 
-    auto lastPage = GetLastPage();
-    CHECK_NULL_VOID(lastPage);
-    auto pagePattern = lastPage->GetPattern<PagePattern>();
-    bool notTriggerNavigationStateChange = show && pagePattern && !pagePattern->IsOnShow();
-    if (notTriggerNavigationStateChange) {
-        // navdestination will not fire onShow When parent page is hide.
-        return;
-    }
-    NavigationPattern::FireNavigationStateChange(lastPage, show);
-#endif
+        auto lastPage = GetLastPage();
+        CHECK_NULL_VOID(lastPage); auto pagePattern = lastPage->GetPattern<PagePattern>();
+        bool notTriggerNavigationStateChange = show && pagePattern && !pagePattern->IsOnShow();
+        if (notTriggerNavigationStateChange) {
+            // navdestination will not fire onShow When parent page is hide.
+            return;
+        } NavigationPattern::FireNavigationStateChange(lastPage, show);)
 }
 
 RefPtr<FrameNode> OverlayManager::GetModalNodeInStack(std::stack<WeakPtr<FrameNode>>& stack)
@@ -6240,10 +5968,8 @@ bool OverlayManager::isMaskNode(int32_t maskId)
 
 int32_t OverlayManager::GetMaskNodeIdWithDialogId(int32_t dialogId)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    auto iter = maskNodeIdMap_.find(dialogId);
-    return (iter == maskNodeIdMap_.end()) ? -1 : iter->second;
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(auto iter = maskNodeIdMap_.find(dialogId);
+                                   return (iter == maskNodeIdMap_.end()) ? -1 : iter->second;)
 }
 
 void OverlayManager::MountGatherNodeToRootNode(
@@ -6507,10 +6233,8 @@ void OverlayManager::DumpOverlayInfo() const
     DumpLog::GetInstance().Print("----------MenuMapInfo----------");
     DumpMapInfo(menuMap_, "MenuMap");
 
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    DumpLog::GetInstance().Print("----------DialogMapInfo----------");
-    DumpMapInfo(dialogMap_, "DialogMap", false);
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(DumpLog::GetInstance().Print("----------DialogMapInfo----------");
+                                   DumpMapInfo(dialogMap_, "DialogMap", false);)
 
     DumpLog::GetInstance().Print("----------CustomPopupMapInfo----------");
     DumpMapInfo(customPopupMap_, "CustomPopupMap");
@@ -6667,16 +6391,14 @@ std::string OverlayManager::GetMapNodeLog(const RefPtr<FrameNode>& node, bool ha
 
 void OverlayManager::OnUIExtensionWindowSizeChange()
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    for (auto iter = dialogMap_.begin(); iter != dialogMap_.end(); iter++) {
+    IF_DIALOG_COMPONENTS_SUPPORTED(for (auto iter = dialogMap_.begin(); iter != dialogMap_.end(); iter++) {
         auto dialogNode = (*iter).second;
         CHECK_NULL_VOID(dialogNode);
         auto dialogPattern = dialogNode->GetPattern<DialogPattern>();
         CHECK_NULL_VOID(dialogPattern);
         dialogPattern->InitHostWindowRect();
         dialogNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-    }
-#endif
+    })
 }
 
 void OverlayManager::MountToParentWithService(const RefPtr<UINode>& rootNode, const RefPtr<FrameNode>& node)

@@ -21,6 +21,7 @@
 #include "base/log/ace_trace.h"
 #include "base/memory/referenced.h"
 #include "base/subwindow/subwindow_manager.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/image_provider/adapter/image_decoder.h"
 #ifndef USE_ROSEN_DRAWING
 #include "core/components_ng/image_provider/adapter/skia_image_data.h"
@@ -282,12 +283,10 @@ RefPtr<ImageObject> ImageProvider::BuildImageObject(const ImageSourceInfo& src, 
             src.ToString().c_str());
         return nullptr;
     }
-#ifdef SVG_DOM_SUPPORTED
-    if (src.IsSvg()) {
+    IF_SVG_DOM_SUPPORTED(if (src.IsSvg()) {
         // SVG object needs to make SVG dom during creation
         return SvgImageObject::Create(src, data);
-    }
-#endif
+    })
     if (src.IsPixmap()) {
         return PixelMapImageObject::Create(src, data);
     }

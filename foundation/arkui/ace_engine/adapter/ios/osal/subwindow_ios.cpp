@@ -534,99 +534,71 @@ void SubwindowIos::UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float menuS
 
 RefPtr<NG::FrameNode> SubwindowIos::ShowDialogNG(const DialogProperties& dialogProps, std::function<void()>&& buildFunc)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Show dialog ng enter.");
-    CHECK_NULL_RETURN(window_, nullptr);
-    auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
-    CHECK_NULL_RETURN(aceContainer, nullptr);
-    auto context = DynamicCast<NG::PipelineContext>(aceContainer->GetPipelineContext());
-    CHECK_NULL_RETURN(context, nullptr);
-    auto overlay = context->GetOverlayManager();
-    CHECK_NULL_RETURN(overlay, nullptr);
-    std::map<int32_t, RefPtr<NG::FrameNode>> DialogMap(overlay->GetDialogMap().begin(), overlay->GetDialogMap().end());
-    if (static_cast<int>(DialogMap.size()) == 0) {
-        auto parentAceContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
-        CHECK_NULL_RETURN(parentAceContainer, nullptr);
-        auto parentcontext = DynamicCast<NG::PipelineContext>(parentAceContainer->GetPipelineContext());
-        CHECK_NULL_RETURN(parentcontext, nullptr);
-        auto parentOverlay = parentcontext->GetOverlayManager();
-        CHECK_NULL_RETURN(parentOverlay, nullptr);
-        parentOverlay->SetSubWindowId(SubwindowManager::GetInstance()->GetDialogSubwindowInstanceId(GetSubwindowId()));
-    }
-    window_->SetFullScreen(true);
-    ShowWindow();
-    window_->SetTouchable(true);
-    ResizeWindow();
-    ContainerScope scope(childContainerId_);
-    auto dialog = overlay->ShowDialog(dialogProps, std::move(buildFunc));
-    CHECK_NULL_RETURN(dialog, nullptr);
-    context->FlushPipelineImmediately();
-    haveDialog_ = true;
-    return dialog;
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Show dialog ng enter."); CHECK_NULL_RETURN(window_, nullptr);
+        auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
+        CHECK_NULL_RETURN(aceContainer, nullptr);
+        auto context = DynamicCast<NG::PipelineContext>(aceContainer->GetPipelineContext());
+        CHECK_NULL_RETURN(context, nullptr); auto overlay = context->GetOverlayManager();
+        CHECK_NULL_RETURN(overlay, nullptr); std::map<int32_t, RefPtr<NG::FrameNode>> DialogMap(
+            overlay->GetDialogMap().begin(), overlay->GetDialogMap().end());
+        if (static_cast<int>(DialogMap.size()) == 0) {
+            auto parentAceContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
+            CHECK_NULL_RETURN(parentAceContainer, nullptr);
+            auto parentcontext = DynamicCast<NG::PipelineContext>(parentAceContainer->GetPipelineContext());
+            CHECK_NULL_RETURN(parentcontext, nullptr);
+            auto parentOverlay = parentcontext->GetOverlayManager();
+            CHECK_NULL_RETURN(parentOverlay, nullptr);
+            parentOverlay->SetSubWindowId(
+                SubwindowManager::GetInstance()->GetDialogSubwindowInstanceId(GetSubwindowId()));
+        } window_->SetFullScreen(true);
+        ShowWindow(); window_->SetTouchable(true); ResizeWindow(); ContainerScope scope(childContainerId_);
+        auto dialog = overlay->ShowDialog(dialogProps, std::move(buildFunc)); CHECK_NULL_RETURN(dialog, nullptr);
+        context->FlushPipelineImmediately(); haveDialog_ = true; return dialog;)
 }
 
 void SubwindowIos::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Close dialog ng enter");
-    auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
-    CHECK_NULL_VOID(aceContainer);
-    auto context = DynamicCast<NG::PipelineContext>(aceContainer->GetPipelineContext());
-    CHECK_NULL_VOID(context);
-    auto overlay = context->GetOverlayManager();
-    CHECK_NULL_VOID(overlay);
-    ContainerScope scope(childContainerId_);
-    overlay->CloseDialog(dialogNode);
-    context->FlushPipelineImmediately();
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Close dialog ng enter");
+        auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_); CHECK_NULL_VOID(aceContainer);
+        auto context = DynamicCast<NG::PipelineContext>(aceContainer->GetPipelineContext()); CHECK_NULL_VOID(context);
+        auto overlay = context->GetOverlayManager(); CHECK_NULL_VOID(overlay); ContainerScope scope(childContainerId_);
+        overlay->CloseDialog(dialogNode); context->FlushPipelineImmediately();)
 }
 
 void SubwindowIos::OpenCustomDialogNG(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Open customDialog ng subwindow enter.");
-    auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
-    CHECK_NULL_VOID(aceContainer);
-    auto context = DynamicCast<NG::PipelineContext>(aceContainer->GetPipelineContext());
-    CHECK_NULL_VOID(context);
-    auto overlay = context->GetOverlayManager();
-    CHECK_NULL_VOID(overlay);
-    std::map<int32_t, RefPtr<NG::FrameNode>> DialogMap(overlay->GetDialogMap().begin(), overlay->GetDialogMap().end());
-    if (static_cast<int>(DialogMap.size()) == 0) {
-        auto parentAceContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
-        CHECK_NULL_VOID(parentAceContainer);
-        auto parentcontext = DynamicCast<NG::PipelineContext>(parentAceContainer->GetPipelineContext());
-        CHECK_NULL_VOID(parentcontext);
-        auto parentOverlay = parentcontext->GetOverlayManager();
-        CHECK_NULL_VOID(parentOverlay);
-        parentOverlay->SetSubWindowId(SubwindowManager::GetInstance()->GetDialogSubwindowInstanceId(GetSubwindowId()));
-    }
-    window_->SetFullScreen(true);
-    ShowWindow();
-    window_->SetTouchable(true);
-    ResizeWindow();
-    ContainerScope scope(childContainerId_);
-    overlay->OpenCustomDialog(dialogProps, std::move(callback));
-    context->FlushPipelineImmediately();
-    haveDialog_ = true;
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Open customDialog ng subwindow enter.");
+        auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_); CHECK_NULL_VOID(aceContainer);
+        auto context = DynamicCast<NG::PipelineContext>(aceContainer->GetPipelineContext()); CHECK_NULL_VOID(context);
+        auto overlay = context->GetOverlayManager(); CHECK_NULL_VOID(overlay);
+        std::map<int32_t, RefPtr<NG::FrameNode>> DialogMap(
+            overlay->GetDialogMap().begin(), overlay->GetDialogMap().end());
+        if (static_cast<int>(DialogMap.size()) == 0) {
+            auto parentAceContainer = Platform::AceContainerSG::GetContainer(parentContainerId_);
+            CHECK_NULL_VOID(parentAceContainer);
+            auto parentcontext = DynamicCast<NG::PipelineContext>(parentAceContainer->GetPipelineContext());
+            CHECK_NULL_VOID(parentcontext);
+            auto parentOverlay = parentcontext->GetOverlayManager();
+            CHECK_NULL_VOID(parentOverlay);
+            parentOverlay->SetSubWindowId(
+                SubwindowManager::GetInstance()->GetDialogSubwindowInstanceId(GetSubwindowId()));
+        } window_->SetFullScreen(true);
+        ShowWindow(); window_->SetTouchable(true); ResizeWindow(); ContainerScope scope(childContainerId_);
+        overlay->OpenCustomDialog(dialogProps, std::move(callback)); context->FlushPipelineImmediately();
+        haveDialog_ = true;)
 }
 
 void SubwindowIos::CloseCustomDialogNG(int32_t dialogId)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Close customDialog ng subwindow enter.");
-    auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
-    CHECK_NULL_VOID(aceContainer);
-    auto context = DynamicCast<NG::PipelineContext>(aceContainer->GetPipelineContext());
-    CHECK_NULL_VOID(context);
-    auto overlay = context->GetOverlayManager();
-    CHECK_NULL_VOID(overlay);
-    ContainerScope scope(childContainerId_);
-    overlay->CloseCustomDialog(dialogId);
-    context->FlushPipelineImmediately();
-#endif
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Close customDialog ng subwindow enter.");
+        auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_); CHECK_NULL_VOID(aceContainer);
+        auto context = DynamicCast<NG::PipelineContext>(aceContainer->GetPipelineContext()); CHECK_NULL_VOID(context);
+        auto overlay = context->GetOverlayManager(); CHECK_NULL_VOID(overlay); ContainerScope scope(childContainerId_);
+        overlay->CloseCustomDialog(dialogId); context->FlushPipelineImmediately();)
 }
 
 void SubwindowIos::ShowToast(const NG::ToastInfo& toastInfo)

@@ -30,68 +30,67 @@
 #include "core/components_ng/pattern/tabs/tab_content_transition_proxy.h"
 #include "core/components_ng/pattern/tabs/tabs_controller.h"
 #endif
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/property/transition_property.h"
 
-#ifdef TABS_SUPPORTED
-namespace Keels::Ace::Framework {
+IF_TABS_SUPPORTED(namespace Keels::Ace::Framework {
+    class ACE_EXPORT TabsController : public Keels::FFI::FFIData {
+        DECL_TYPE(TabsController, Keels::FFI::FFIData)
+    public:
+        TabsController();
+        virtual ~TabsController();
+        void ChangeIndex(int32_t index);
+        void PreloadItems(std::set<int32_t> indexSet);
+        void SetTabBarTranslate(NG::TranslateOptions options);
+        void SetTabBarOpacity(double opacity);
+        const RefPtr<TabController>& GetController() const
+        {
+            return controller_;
+        }
 
-class ACE_EXPORT TabsController : public Keels::FFI::FFIData {
-    DECL_TYPE(TabsController, Keels::FFI::FFIData)
-public:
-    TabsController();
-    virtual ~TabsController();
-    void ChangeIndex(int32_t index);
-    void PreloadItems(std::set<int32_t> indexSet);
-    void SetTabBarTranslate(NG::TranslateOptions options);
-    void SetTabBarOpacity(double opacity);
-    const RefPtr<TabController>& GetController() const
-    {
-        return controller_;
-    }
+        void SetSwiperController(const RefPtr<NG::TabsControllerNG>& swiperController)
+        {
+            swiperController_ = swiperController;
+        }
 
-    void SetSwiperController(const RefPtr<NG::TabsControllerNG>& swiperController)
-    {
-        swiperController_ = swiperController;
-    }
+        const RefPtr<NG::TabsControllerNG>& GetSwiperController() const
+        {
+            return swiperController_;
+        }
 
-    const RefPtr<NG::TabsControllerNG>& GetSwiperController() const
-    {
-        return swiperController_;
-    }
+    private:
+        RefPtr<TabController> controller_;
+        RefPtr<NG::TabsControllerNG> swiperController_; // used by ng structure
+    };
 
-private:
-    RefPtr<TabController> controller_;
-    RefPtr<NG::TabsControllerNG> swiperController_; // used by ng structure
-};
+    class ACE_EXPORT CJTabContentTransitionProxy : public Keels::FFI::FFIData {
+        DECL_TYPE(CJTabContentTransitionProxy, Keels::FFI::FFIData)
+    public:
+        explicit CJTabContentTransitionProxy(const RefPtr<TabContentTransitionProxy>& proxy)
+        {
+            proxy_ = proxy;
+        }
 
-class ACE_EXPORT CJTabContentTransitionProxy : public Keels::FFI::FFIData {
-    DECL_TYPE(CJTabContentTransitionProxy, Keels::FFI::FFIData)
-public:
-    explicit CJTabContentTransitionProxy(const RefPtr<TabContentTransitionProxy>& proxy)
-    {
-        proxy_ = proxy;
-    }
+        int32_t getFromIndex()
+        {
+            return proxy_->GetFromIndex();
+        }
 
-    int32_t getFromIndex()
-    {
-        return proxy_->GetFromIndex();
-    }
+        int32_t getToIndex()
+        {
+            return proxy_->GetToIndex();
+        }
 
-    int32_t getToIndex()
-    {
-        return proxy_->GetToIndex();
-    }
+        void finishTransition()
+        {
+            proxy_->FinishTransition();
+        }
 
-    void finishTransition()
-    {
-        proxy_->FinishTransition();
-    }
-
-private:
-    RefPtr<TabContentTransitionProxy> proxy_;
-};
+    private:
+        RefPtr<TabContentTransitionProxy> proxy_;
+    };
 } // namespace Keels::Ace::Framework
-#endif
+)
 
 using VectorInt32Ptr = void*;
 using VectorFloat32Ptr = void*;

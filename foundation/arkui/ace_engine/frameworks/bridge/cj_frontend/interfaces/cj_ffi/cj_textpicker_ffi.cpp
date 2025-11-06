@@ -21,6 +21,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "core/components_ng/pattern/text_picker/textpicker_model_ng.h"
 #include "core/components_ng/base/view_abstract_model_ng.h"
+#include "core/components_ng/components_support.h"
 
 using namespace Keels::Ace;
 using namespace Keels::FFI;
@@ -31,62 +32,61 @@ std::map<std::string, NG::DialogTextEvent> TextPickerDialogEvent(
     std::function<void(CJTextPickerResult)> accept, std::function<void(CJTextPickerResult)> change)
 {
     std::map<std::string, NG::DialogTextEvent> dialogEvent;
-#ifdef TEXTPICKER_SUPPORTED
-    auto acceptId = [accept](const std::string& info) {
-        std::unique_ptr<JsonValue> argsPtr = JsonUtil::ParseJsonString(info);
-        if (!argsPtr) {
-            LOGW("Parse param failed!");
-            return;
-        }
-        const auto value = argsPtr->GetValue("value");
-        const auto index = argsPtr->GetValue("index");
-        CJTextPickerResult ffiClickInfo {};
-        if (value->IsString()) {
-            ffiClickInfo.value = value->GetString().c_str();
-        } else {
-            LOGW("context value not existed");
-        }
-        if (index->IsNumber()) {
-            ffiClickInfo.index = index->GetUInt();
-        } else {
-            LOGW("context index not existed");
-        }
-        accept(ffiClickInfo);
-    };
-    dialogEvent["acceptId"] = acceptId;
-    auto changeId = [change](const std::string& info) {
-        std::unique_ptr<JsonValue> argsPtr = JsonUtil::ParseJsonString(info);
-        if (!argsPtr) {
-            LOGW("Parse param failed!");
-            return;
-        }
-        const auto value = argsPtr->GetValue("value");
-        const auto index = argsPtr->GetValue("index");
-        CJTextPickerResult ffiClickInfo {};
-        if (value->IsString()) {
-            ffiClickInfo.value = value->GetString().c_str();
-        } else {
-            LOGW("context value not existed");
-        }
-        if (index->IsNumber()) {
-            ffiClickInfo.index = index->GetUInt();
-        } else {
-            LOGW("context index not existed");
-        }
-        change(ffiClickInfo);
-    };
-    dialogEvent["changeId"] = changeId;
-#endif
+    IF_TEXTPICKER_SUPPORTED(
+        auto acceptId =
+            [accept](const std::string& info) {
+                std::unique_ptr<JsonValue> argsPtr = JsonUtil::ParseJsonString(info);
+                if (!argsPtr) {
+                    LOGW("Parse param failed!");
+                    return;
+                }
+                const auto value = argsPtr->GetValue("value");
+                const auto index = argsPtr->GetValue("index");
+                CJTextPickerResult ffiClickInfo {};
+                if (value->IsString()) {
+                    ffiClickInfo.value = value->GetString().c_str();
+                } else {
+                    LOGW("context value not existed");
+                }
+                if (index->IsNumber()) {
+                    ffiClickInfo.index = index->GetUInt();
+                } else {
+                    LOGW("context index not existed");
+                }
+                accept(ffiClickInfo);
+            };
+        dialogEvent["acceptId"] = acceptId; auto changeId =
+                                                [change](const std::string& info) {
+                                                    std::unique_ptr<JsonValue> argsPtr =
+                                                        JsonUtil::ParseJsonString(info);
+                                                    if (!argsPtr) {
+                                                        LOGW("Parse param failed!");
+                                                        return;
+                                                    }
+                                                    const auto value = argsPtr->GetValue("value");
+                                                    const auto index = argsPtr->GetValue("index");
+                                                    CJTextPickerResult ffiClickInfo {};
+                                                    if (value->IsString()) {
+                                                        ffiClickInfo.value = value->GetString().c_str();
+                                                    } else {
+                                                        LOGW("context value not existed");
+                                                    }
+                                                    if (index->IsNumber()) {
+                                                        ffiClickInfo.index = index->GetUInt();
+                                                    } else {
+                                                        LOGW("context index not existed");
+                                                    }
+                                                    change(ffiClickInfo);
+                                                };
+        dialogEvent["changeId"] = changeId;)
     return dialogEvent;
 }
 
 std::map<std::string, NG::DialogGestureEvent> TextPickerCancelEvent(std::function<void()> result)
 {
     std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent;
-#ifdef TEXTPICKER_SUPPORTED
-    auto cancelId = [result](const GestureEvent&) { result(); };
-    dialogCancelEvent["cancelId"] = cancelId;
-#endif
+    IF_TEXTPICKER_SUPPORTED(auto cancelId = [result](const GestureEvent&) { result(); };
+                            dialogCancelEvent["cancelId"] = cancelId;)
     return dialogCancelEvent;
 }
 
@@ -94,123 +94,100 @@ void TextPickerDialogShow(std::vector<std::string> range, uint32_t selected, con
     const std::map<std::string, NG::DialogTextEvent>& dialogEvent,
     const std::map<std::string, NG::DialogGestureEvent>& cancelEvent)
 {
-#ifdef TEXTPICKER_SUPPORTED
-    auto currentObj = Container::Current();
-    if (!currentObj) {
-        LOGE("container is non-valid");
-        return;
-    }
-    auto pipelineContext = AccessibilityManager::DynamicCast<NG::PipelineContext>(currentObj->GetPipelineContext());
-    if (!pipelineContext) {
-        LOGE("pipeline context is non-valid");
-        return;
-    }
-    auto executor = pipelineContext->GetTaskExecutor();
-    if (!executor) {
-        LOGE("task executor is non-valid");
-        return;
-    }
-    auto theme = GetTheme<DialogTheme>();
-    DialogProperties properties;
-    NG::TextPickerSettingData settingData;
+    IF_TEXTPICKER_SUPPORTED(
+        auto currentObj = Container::Current();
+        if (!currentObj) {
+            LOGE("container is non-valid");
+            return;
+        } auto pipelineContext =
+            AccessibilityManager::DynamicCast<NG::PipelineContext>(currentObj->GetPipelineContext());
+        if (!pipelineContext) {
+            LOGE("pipeline context is non-valid");
+            return;
+        } auto executor = pipelineContext->GetTaskExecutor();
+        if (!executor) {
+            LOGE("task executor is non-valid");
+            return;
+        } auto theme = GetTheme<DialogTheme>();
+        DialogProperties properties; NG::TextPickerSettingData settingData;
 
-    settingData.selected = selected;
-    settingData.height = height;
-    settingData.values = range;
+        settingData.selected = selected; settingData.height = height; settingData.values = range;
 
-    if (SystemProperties::GetDeviceType() == DeviceType::PHONE) {
-        properties.alignment = DialogAlignment::BOTTOM;
-    } else {
-        properties.alignment = DialogAlignment::CENTER;
-    }
-    properties.customStyle = false;
-    properties.offset = DimensionOffset(Offset(0, -theme->GetMarginBottom().ConvertToPx()));
+        if (SystemProperties::GetDeviceType() == DeviceType::PHONE) {
+            properties.alignment = DialogAlignment::BOTTOM;
+        } else { properties.alignment = DialogAlignment::CENTER; } properties.customStyle = false;
+        properties.offset = DimensionOffset(Offset(0, -theme->GetMarginBottom().ConvertToPx()));
 
-    auto context = AccessibilityManager::DynamicCast<NG::PipelineContext>(pipelineContext);
-    auto overlayManager = context ? context->GetOverlayManager() : nullptr;
-    executor->PostTask(
-        [properties, settingData, dialogEvent, cancelEvent, weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
-            auto overlayManager = weak.Upgrade();
-            overlayManager->ShowTextDialog(properties, settingData, dialogEvent, cancelEvent);
-        },
-        TaskExecutor::TaskType::UI, "CJTextPickerDialogShow");
-#endif
+        auto context = AccessibilityManager::DynamicCast<NG::PipelineContext>(pipelineContext);
+        auto overlayManager = context ? context->GetOverlayManager() : nullptr; executor->PostTask(
+            [properties, settingData, dialogEvent, cancelEvent, weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
+                auto overlayManager = weak.Upgrade();
+                overlayManager->ShowTextDialog(properties, settingData, dialogEvent, cancelEvent);
+            },
+            TaskExecutor::TaskType::UI, "CJTextPickerDialogShow");)
 }
 } // namespace Keels::Ace
 
 extern "C" {
 void FfiOHOSAceFrameworkTextPickerCreate(VectorStringPtr vecContent, uint32_t selected, const char* value)
 {
-#ifdef TEXTPICKER_SUPPORTED
-    auto actualVec = reinterpret_cast<std::vector<std::string>*>(vecContent);
-    auto theme = GetTheme<PickerTheme>();
-    CHECK_NULL_VOID(theme);
+    IF_TEXTPICKER_SUPPORTED(
+        auto actualVec = reinterpret_cast<std::vector<std::string>*>(vecContent); auto theme = GetTheme<PickerTheme>();
+        CHECK_NULL_VOID(theme);
 
-    uint32_t kind = NG::TEXT;
-    TextPickerModel::GetInstance()->SetSingleRange(true);
+        uint32_t kind = NG::TEXT; TextPickerModel::GetInstance()->SetSingleRange(true);
 
-    std::vector<NG::RangeContent> result;
+        std::vector<NG::RangeContent> result;
 
-    for (const auto& text : *actualVec) {
-        NG::RangeContent content;
-        content.icon_ = "";
-        content.text_ = text;
-        result.emplace_back(content);
-    }
+        for (const auto& text
+             : *actualVec) {
+            NG::RangeContent content;
+            content.icon_ = "";
+            content.text_ = text;
+            result.emplace_back(content);
+        }
 
-    TextPickerModel::GetInstance()->Create(theme, kind);
-    TextPickerModel::GetInstance()->SetRange(result);
-    TextPickerModel::GetInstance()->SetSelected(selected);
-    TextPickerModel::GetInstance()->SetValue(value);
-    TextPickerModel::GetInstance()->SetDefaultAttributes(theme);
+        TextPickerModel::GetInstance()
+            ->Create(theme, kind);
+        TextPickerModel::GetInstance()->SetRange(result); TextPickerModel::GetInstance()->SetSelected(selected);
+        TextPickerModel::GetInstance()->SetValue(value); TextPickerModel::GetInstance()->SetDefaultAttributes(theme);
 
-    return;
-#endif
+        return;)
 }
 
 void FfiOHOSAceFrameworkTextPickerSetDefaultPickerItemHeight(double height, int32_t unit)
 {
-#ifdef TEXTPICKER_SUPPORTED
-    Dimension heightDime(height, static_cast<DimensionUnit>(unit));
-    TextPickerModel::GetInstance()->SetDefaultPickerItemHeight(heightDime);
-    return;
-#endif
+    IF_TEXTPICKER_SUPPORTED(Dimension heightDime(height, static_cast<DimensionUnit>(unit));
+                            TextPickerModel::GetInstance()->SetDefaultPickerItemHeight(heightDime); return;)
 }
 
 void FfiOHOSAceFrameworkTextPickerSetCanLoop(bool value)
 {
-#ifdef TEXTPICKER_SUPPORTED
-    TextPickerModel::GetInstance()->SetCanLoop(value);
-#endif
+    IF_TEXTPICKER_SUPPORTED(TextPickerModel::GetInstance()->SetCanLoop(value);)
 }
 
 void FfiOHOSAceFrameworkTextPickerOnChange(void (*callback)(CJTextPickerResult pickerResult))
 {
-#ifdef TEXTPICKER_SUPPORTED
-    auto onChange = [lambda = CJLambda::Create(callback)](
-                        const std::vector<std::string>& value, const std::vector<double>& index) -> void {
+    IF_TEXTPICKER_SUPPORTED(auto onChange = [lambda = CJLambda::Create(callback)](const std::vector<std::string>& value,
+                                                const std::vector<double>& index) -> void {
         CJTextPickerResult ffiClickInfo {};
         ffiClickInfo.value = value[0].c_str();
         ffiClickInfo.index = index[0];
         lambda(ffiClickInfo);
     };
 
-    TextPickerModel::GetInstance()->SetOnCascadeChange(std::move(onChange));
-    return;
-#endif
+                            TextPickerModel::GetInstance()->SetOnCascadeChange(std::move(onChange)); return;)
 }
 
 void FfiOHOSAceFrameworkTextPickerDialogShow(VectorStringPtr vecContent, CJDialogShow value)
 {
-#ifdef TEXTPICKER_SUPPORTED
-    auto actualVec = reinterpret_cast<std::vector<std::string>*>(vecContent);
-    Dimension itemHeight(value.height, static_cast<DimensionUnit>(value.heightUnit));
+    IF_TEXTPICKER_SUPPORTED(
+        auto actualVec = reinterpret_cast<std::vector<std::string>*>(vecContent);
+        Dimension itemHeight(value.height, static_cast<DimensionUnit>(value.heightUnit));
 
-    auto dialogEvent = TextPickerDialogEvent(CJLambda::Create(value.accept), CJLambda::Create(value.change));
-    auto cancelEvent = TextPickerCancelEvent(CJLambda::Create(value.cancel));
-    TextPickerDialogShow(*actualVec, value.selected, itemHeight, dialogEvent, cancelEvent);
-    return;
-#endif
+        auto dialogEvent = TextPickerDialogEvent(CJLambda::Create(value.accept), CJLambda::Create(value.change));
+        auto cancelEvent = TextPickerCancelEvent(CJLambda::Create(value.cancel));
+        TextPickerDialogShow(*actualVec, value.selected, itemHeight, dialogEvent, cancelEvent); return;)
 }
 
 void FfiOHOSAceFrameworkTextPickerSetTextStyle(

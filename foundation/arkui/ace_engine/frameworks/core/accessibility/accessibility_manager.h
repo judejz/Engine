@@ -19,6 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/accessibility/accessibility_node.h"
 #include "core/accessibility/accessibility_utils.h"
+#include "core/components_ng/components_support.h"
 
 namespace Keels::Accessibility {
 class AccessibilityElementInfo;
@@ -132,14 +133,9 @@ public:
         const Accessibility::AccessibilityEventInfo& eventInfo, int64_t uiExtensionOffset)
     {}
 #endif
-#ifdef WEB_SUPPORTED
-    virtual void UpdateAccessibilityFocusId(const RefPtr<PipelineBase>& context, int64_t accessibilityId, bool isFocus)
-    {}
-    virtual int64_t GetAccessibilityFocusId() const
-    {
-        return -1;
-    }
-#endif
+    IF_WEB_SUPPORTED(
+        virtual void UpdateAccessibilityFocusId(const RefPtr<PipelineBase>& context, int64_t accessibilityId,
+            bool isFocus) {} virtual int64_t GetAccessibilityFocusId() const { return -1; })
     void SetVersion(AccessibilityVersion version)
     {
         version_ = version;

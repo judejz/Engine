@@ -23,39 +23,29 @@ using namespace Keels::Ace;
 extern "C" {
 void FfiOHOSAceFrameworkLoadingProgressCreate()
 {
-#ifdef LOADING_PROGRESS_SUPPORTED
-    LoadingProgressModel::GetInstance()->Create();
-#endif
+    IF_LOADING_PROGRESS_SUPPORTED(LoadingProgressModel::GetInstance()->Create();)
 }
 
 void FfiOHOSAceFrameworkLoadingProgressSetColor(uint32_t progressColor)
 {
-#ifdef LOADING_PROGRESS_SUPPORTED
-    LoadingProgressModel::GetInstance()->SetColor(Color(progressColor));
-#endif
+    IF_LOADING_PROGRESS_SUPPORTED(LoadingProgressModel::GetInstance()->SetColor(Color(progressColor));)
 }
 
 void FfiOHOSAceFrameworkLoadingProgressSetEnableLoading(bool enable)
 {
-#ifdef LOADING_PROGRESS_SUPPORTED
-    LoadingProgressModel::GetInstance()->SetEnableLoading(enable);
-#endif
+    IF_LOADING_PROGRESS_SUPPORTED(LoadingProgressModel::GetInstance()->SetEnableLoading(enable);)
 }
 
 void FfiOHOSAceFrameworkLoadingProgressForegroundColor(uint32_t color)
 {
-#ifdef LOADING_PROGRESS_SUPPORTED
-    LoadingProgressModel::GetInstance()->SetColor(Color(color));
-#endif
+    IF_LOADING_PROGRESS_SUPPORTED(LoadingProgressModel::GetInstance()->SetColor(Color(color));)
 }
 
 void FfiOHOSAceFrameworkLoadingProgressForegroundColorStrategy(char* strategy)
 {
-#ifdef LOADING_PROGRESS_SUPPORTED
-    if (strcmp(strategy, "invert") == 0) {
+    IF_LOADING_PROGRESS_SUPPORTED(if (strcmp(strategy, "invert") == 0) {
         ForegroundColorStrategy cStrategy = ForegroundColorStrategy::INVERT;
         ViewAbstractModel::GetInstance()->SetForegroundColorStrategy(cStrategy);
-    }
-#endif
+    })
 }
 }

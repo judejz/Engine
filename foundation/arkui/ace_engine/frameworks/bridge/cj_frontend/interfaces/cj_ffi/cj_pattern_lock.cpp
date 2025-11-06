@@ -26,11 +26,11 @@ using namespace Keels::Ace;
 using namespace Keels::FFI;
 using namespace Keels::Ace::Framework;
 
-#ifdef PATTERNLOCK_SUPPORTED
-namespace Keels::Ace::Framework {
-NativePatternLockController::NativePatternLockController() : FFIData()
-{
-    LOGI("Native NativePatternLockController constructed: %{public}" PRId64, GetID());
+IF_PATTERNLOCK_SUPPORTED(
+    namespace Keels::Ace::Framework {
+    NativePatternLockController::NativePatternLockController() : FFIData()
+    {
+        LOGI("Native NativePatternLockController constructed: %{public}" PRId64, GetID());
 }
 
 void NativePatternLockController::Reset()
@@ -40,99 +40,76 @@ void NativePatternLockController::Reset()
     }
 }
 } // namespace Keels::Ace::Framework
-#endif
+)
 
-extern "C" {
-void FfiOHOSAceFrameworkPatternLockCreate(int64_t controllerId)
+extern "C"
 {
-#ifdef PATTERNLOCK_SUPPORTED
-    auto patternLock = PatternLockModel::GetInstance()->Create();
-    auto controller = FFIData::GetData<NativePatternLockController>(controllerId);
-    if (controller) {
-        controller->SetController(patternLock);
-    } else {
-        LOGE("patternLockControllerId is invalid");
+    void FfiOHOSAceFrameworkPatternLockCreate(int64_t controllerId)
+    {
+        IF_PATTERNLOCK_SUPPORTED(
+            auto patternLock = PatternLockModel::GetInstance()->Create();
+            auto controller = FFIData::GetData<NativePatternLockController>(controllerId); if (controller) {
+                controller->SetController(patternLock);
+            } else { LOGE("patternLockControllerId is invalid"); })
     }
-#endif
-}
-void FfiOHOSAceFrameworkPatternLockOnPatternComplete(void (*callback)(VectorInt32Handle array))
-{
-#ifdef PATTERNLOCK_SUPPORTED
-    auto onPatternComplete = [ffiCallback = CJLambda::Create(callback)](const BaseEventInfo* event) {
-        const auto* eventInfo = TypeInfoHelper::DynamicCast<V2::PatternCompleteEvent>(event);
-        if (!eventInfo) {
-            return;
-        }
-        auto vectorC = eventInfo->GetInput();
-        ffiCallback(&vectorC);
-    };
-    PatternLockModel::GetInstance()->SetPatternComplete(std::move(onPatternComplete));
-#endif
-}
-void FfiOHOSAceFrameworkPatternLockSelectedColor(uint32_t color)
-{
-#ifdef PATTERNLOCK_SUPPORTED
-    PatternLockModel::GetInstance()->SetSelectedColor(Color(color));
-#endif
-}
-void FfiOHOSAceFrameworkPatternLockAutoReset(bool value)
-{
-#ifdef PATTERNLOCK_SUPPORTED
-    PatternLockModel::GetInstance()->SetAutoReset(value);
-#endif
-}
-void FfiOHOSAceFrameworkPatternLockPathColor(uint32_t color)
-{
-#ifdef PATTERNLOCK_SUPPORTED
-    PatternLockModel::GetInstance()->SetPathColor(Color(color));
-#endif
-}
-void FfiOHOSAceFrameworkPatternLockActiveColor(uint32_t color)
-{
-#ifdef PATTERNLOCK_SUPPORTED
-    PatternLockModel::GetInstance()->SetActiveColor(Color(color));
-#endif
-}
-void FfiOHOSAceFrameworkPatternLockRegularColor(uint32_t color)
-{
-#ifdef PATTERNLOCK_SUPPORTED
-    PatternLockModel::GetInstance()->SetRegularColor(Color(color));
-#endif
-}
-void FfiOHOSAceFrameworkPatternLockCircleRadius(double value, int32_t unit)
-{
-#ifdef PATTERNLOCK_SUPPORTED
-    PatternLockModel::GetInstance()->SetCircleRadius(Dimension(value, static_cast<DimensionUnit>(unit)));
-#endif
-}
-void FfiOHOSAceFrameworkPatternLockSideLength(double value, int32_t unit)
-{
-#ifdef PATTERNLOCK_SUPPORTED
-    PatternLockModel::GetInstance()->SetSideLength(Dimension(value, static_cast<DimensionUnit>(unit)));
-#endif
-}
-void FfiOHOSAceFrameworkPatternLockStrokeWidth(double value, int32_t unit)
-{
-#ifdef PATTERNLOCK_SUPPORTED
-    PatternLockModel::GetInstance()->SetStrokeWidth(Dimension(value, static_cast<DimensionUnit>(unit)));
-#endif
-}
-int64_t FfiOHOSAceFrameworkPatternLockControllerCreate()
-{
-#ifdef PATTERNLOCK_SUPPORTED
-    auto controller = FFIData::Create<NativePatternLockController>();
-    return controller->GetID();
-#endif
-}
-void FfiOHOSAceFrameworkPatternLockControllerReset(int64_t selfID)
-{
-#ifdef PATTERNLOCK_SUPPORTED
-    auto self = FFIData::GetData<NativePatternLockController>(selfID);
-    if (self) {
-        self->Reset();
-    } else {
-        LOGE("invalid pattern lock controller id");
+    void FfiOHOSAceFrameworkPatternLockOnPatternComplete(void (*callback)(VectorInt32Handle array))
+    {
+        IF_PATTERNLOCK_SUPPORTED(auto onPatternComplete =
+                                     [ffiCallback = CJLambda::Create(callback)](const BaseEventInfo* event) {
+                                         const auto* eventInfo =
+                                             TypeInfoHelper::DynamicCast<V2::PatternCompleteEvent>(event);
+                                         if (!eventInfo) {
+                                             return;
+                                         }
+                                         auto vectorC = eventInfo->GetInput();
+                                         ffiCallback(&vectorC);
+                                     };
+                                 PatternLockModel::GetInstance()->SetPatternComplete(std::move(onPatternComplete));)
     }
-#endif
-}
+    void FfiOHOSAceFrameworkPatternLockSelectedColor(uint32_t color)
+    {
+        IF_PATTERNLOCK_SUPPORTED(PatternLockModel::GetInstance()->SetSelectedColor(Color(color));)
+    }
+    void FfiOHOSAceFrameworkPatternLockAutoReset(bool value)
+    {
+        IF_PATTERNLOCK_SUPPORTED(PatternLockModel::GetInstance()->SetAutoReset(value);)
+    }
+    void FfiOHOSAceFrameworkPatternLockPathColor(uint32_t color)
+    {
+        IF_PATTERNLOCK_SUPPORTED(PatternLockModel::GetInstance()->SetPathColor(Color(color));)
+    }
+    void FfiOHOSAceFrameworkPatternLockActiveColor(uint32_t color)
+    {
+        IF_PATTERNLOCK_SUPPORTED(PatternLockModel::GetInstance()->SetActiveColor(Color(color));)
+    }
+    void FfiOHOSAceFrameworkPatternLockRegularColor(uint32_t color)
+    {
+        IF_PATTERNLOCK_SUPPORTED(PatternLockModel::GetInstance()->SetRegularColor(Color(color));)
+    }
+    void FfiOHOSAceFrameworkPatternLockCircleRadius(double value, int32_t unit)
+    {
+        IF_PATTERNLOCK_SUPPORTED(
+            PatternLockModel::GetInstance()->SetCircleRadius(Dimension(value, static_cast<DimensionUnit>(unit)));)
+    }
+    void FfiOHOSAceFrameworkPatternLockSideLength(double value, int32_t unit)
+    {
+        IF_PATTERNLOCK_SUPPORTED(
+            PatternLockModel::GetInstance()->SetSideLength(Dimension(value, static_cast<DimensionUnit>(unit)));)
+    }
+    void FfiOHOSAceFrameworkPatternLockStrokeWidth(double value, int32_t unit)
+    {
+        IF_PATTERNLOCK_SUPPORTED(
+            PatternLockModel::GetInstance()->SetStrokeWidth(Dimension(value, static_cast<DimensionUnit>(unit)));)
+    }
+    int64_t FfiOHOSAceFrameworkPatternLockControllerCreate()
+    {
+        IF_PATTERNLOCK_SUPPORTED(auto controller = FFIData::Create<NativePatternLockController>();
+                                 return controller->GetID();)
+    }
+    void FfiOHOSAceFrameworkPatternLockControllerReset(int64_t selfID)
+    {
+        IF_PATTERNLOCK_SUPPORTED(
+            auto self = FFIData::GetData<NativePatternLockController>(selfID);
+            if (self) { self->Reset(); } else { LOGE("invalid pattern lock controller id"); })
+    }
 }

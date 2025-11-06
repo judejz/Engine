@@ -39,6 +39,7 @@
 #include "core/components/theme/shadow_theme.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/layout/layout_property.h"
 #include "core/components_ng/pattern/bubble/bubble_pattern.h"
 #include "core/components_ng/pattern/bubble/bubble_view.h"
@@ -1730,126 +1731,109 @@ void ViewAbstract::SetTransformMatrix(const Matrix4& matrix)
 void ViewAbstract::BindPopup(
     const RefPtr<PopupParam>& param, const RefPtr<FrameNode>& targetNode, const RefPtr<UINode>& customNode)
 {
-#ifdef BUBBLE_POPUP_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_DIALOG, "bind popup enter");
-    CHECK_NULL_VOID(targetNode);
-    auto targetId = targetNode->GetId();
-    auto targetTag = targetNode->GetTag();
-    auto context = targetNode->GetContext();
-    CHECK_NULL_VOID(context);
-    auto instanceId = context->GetInstanceId();
+    IF_BUBBLE_POPUP_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_DIALOG, "bind popup enter"); CHECK_NULL_VOID(targetNode);
+        auto targetId = targetNode->GetId(); auto targetTag = targetNode->GetTag();
+        auto context = targetNode->GetContext(); CHECK_NULL_VOID(context); auto instanceId = context->GetInstanceId();
 
-    auto overlayManager = context->GetOverlayManager();
-    CHECK_NULL_VOID(overlayManager);
-    auto popupInfo = overlayManager->GetPopupInfo(targetId);
-    auto isShow = param->IsShow();
-    auto isUseCustom = param->IsUseCustom();
-    auto showInSubWindow = param->IsShowInSubWindow();
-    // subwindow model needs to use subContainer to get popupInfo
-    if (showInSubWindow) {
-        auto subwindow = SubwindowManager::GetInstance()->GetSubwindow(instanceId);
-        if (subwindow) {
-            subwindow->GetPopupInfoNG(targetId, popupInfo);
+        auto overlayManager = context->GetOverlayManager(); CHECK_NULL_VOID(overlayManager);
+        auto popupInfo = overlayManager->GetPopupInfo(targetId); auto isShow = param->IsShow();
+        auto isUseCustom = param->IsUseCustom(); auto showInSubWindow = param->IsShowInSubWindow();
+        // subwindow model needs to use subContainer to get popupInfo
+        if (showInSubWindow) {
+            auto subwindow = SubwindowManager::GetInstance()->GetSubwindow(instanceId);
+            if (subwindow) {
+                subwindow->GetPopupInfoNG(targetId, popupInfo);
+            }
         }
-    }
 
-    auto popupId = popupInfo.popupId;
-    auto popupNode = popupInfo.popupNode;
-    RefPtr<BubblePattern> popupPattern;
-    if (popupNode) {
-        popupPattern = popupNode->GetPattern<BubblePattern>();
-    }
+        auto popupId = popupInfo.popupId;
+        auto popupNode = popupInfo.popupNode; RefPtr<BubblePattern> popupPattern;
+        if (popupNode) { popupPattern = popupNode->GetPattern<BubblePattern>(); }
 
-    if (popupInfo.isCurrentOnShow) {
-        // Entering / Normal / Exiting
-        bool popupShowing = popupPattern ? popupPattern->IsOnShow() : false;
-        popupInfo.markNeedUpdate = popupShowing || !isShow;
-    } else {
-        // Invisable
-        if (!isShow) {
-            TAG_LOGW(AceLogTag::ACE_DIALOG, "Popup is already hidden");
+        if (popupInfo.isCurrentOnShow) {
+            // Entering / Normal / Exiting
+            bool popupShowing = popupPattern ? popupPattern->IsOnShow() : false;
+            popupInfo.markNeedUpdate = popupShowing || !isShow;
+        } else {
+            // Invisable
+            if (!isShow) {
+                TAG_LOGW(AceLogTag::ACE_DIALOG, "Popup is already hidden");
+                return;
+            }
+            popupInfo.markNeedUpdate = true;
+        }
+
+        // Create new popup.
+        if (popupInfo.popupId == -1 || !popupNode) {
+            if (!isUseCustom) {
+                popupNode = BubbleView::CreateBubbleNode(targetTag, targetId, param);
+            } else {
+                CHECK_NULL_VOID(customNode);
+                popupNode = BubbleView::CreateCustomBubbleNode(targetTag, targetId, customNode, param);
+            }
+            if (popupNode) {
+                popupId = popupNode->GetId();
+            }
+            if (!showInSubWindow) {
+                // erase popup when target node destroy
+                auto destructor = [id = targetNode->GetId()]() {
+                    auto pipeline = NG::PipelineContext::GetCurrentContext();
+                    CHECK_NULL_VOID(pipeline);
+                    auto overlayManager = pipeline->GetOverlayManager();
+                    CHECK_NULL_VOID(overlayManager);
+                    overlayManager->ErasePopup(id);
+                    SubwindowManager::GetInstance()->HideSubWindowNG();
+                };
+                targetNode->PushDestroyCallback(destructor);
+            } else {
+                // erase popup in subwindow when target node destroy
+                auto destructor = [id = targetNode->GetId(), containerId = instanceId]() {
+                    auto subwindow = SubwindowManager::GetInstance()->GetSubwindow(containerId);
+                    CHECK_NULL_VOID(subwindow);
+                    auto overlayManager = subwindow->GetOverlayManager();
+                    CHECK_NULL_VOID(overlayManager);
+                    overlayManager->ErasePopup(id);
+                    SubwindowManager::GetInstance()->HideSubWindowNG();
+                };
+                targetNode->PushDestroyCallback(destructor);
+            }
+        } else {
+            // use param to update PopupParm
+            if (!isUseCustom) {
+                BubbleView::UpdatePopupParam(popupId, param, targetNode);
+                popupNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+            } else {
+                BubbleView::UpdateCustomPopupParam(popupId, param);
+                popupNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+            }
+        }
+        // update PopupInfo props
+        popupInfo.popupId = popupId;
+        popupInfo.popupNode = popupNode; popupInfo.isBlockEvent = param->IsBlockEvent(); if (popupNode) {
+            popupNode->MarkModifyDone();
+            popupPattern = popupNode->GetPattern<BubblePattern>();
+        } popupInfo.focusable = param->GetFocusable();
+        popupInfo.target = AceType::WeakClaim(AceType::RawPtr(targetNode));
+        popupInfo.targetSize = SizeF(param->GetTargetSize().Width(), param->GetTargetSize().Height());
+        popupInfo.targetOffset = OffsetF(param->GetTargetOffset().GetX(), param->GetTargetOffset().GetY());
+        if (showInSubWindow) {
+            if (isShow) {
+                SubwindowManager::GetInstance()->ShowPopupNG(
+                    targetNode, popupInfo, param->GetOnWillDismiss(), param->GetInteractiveDismiss());
+            } else {
+                SubwindowManager::GetInstance()->HidePopupNG(targetId);
+            }
             return;
-        }
-        popupInfo.markNeedUpdate = true;
-    }
-
-    // Create new popup.
-    if (popupInfo.popupId == -1 || !popupNode) {
-        if (!isUseCustom) {
-            popupNode = BubbleView::CreateBubbleNode(targetTag, targetId, param);
-        } else {
-            CHECK_NULL_VOID(customNode);
-            popupNode = BubbleView::CreateCustomBubbleNode(targetTag, targetId, customNode, param);
-        }
-        if (popupNode) {
-            popupId = popupNode->GetId();
-        }
-        if (!showInSubWindow) {
-            // erase popup when target node destroy
-            auto destructor = [id = targetNode->GetId()]() {
-                auto pipeline = NG::PipelineContext::GetCurrentContext();
-                CHECK_NULL_VOID(pipeline);
-                auto overlayManager = pipeline->GetOverlayManager();
-                CHECK_NULL_VOID(overlayManager);
-                overlayManager->ErasePopup(id);
-                SubwindowManager::GetInstance()->HideSubWindowNG();
-            };
-            targetNode->PushDestroyCallback(destructor);
-        } else {
-            // erase popup in subwindow when target node destroy
-            auto destructor = [id = targetNode->GetId(), containerId = instanceId]() {
-                auto subwindow = SubwindowManager::GetInstance()->GetSubwindow(containerId);
-                CHECK_NULL_VOID(subwindow);
-                auto overlayManager = subwindow->GetOverlayManager();
-                CHECK_NULL_VOID(overlayManager);
-                overlayManager->ErasePopup(id);
-                SubwindowManager::GetInstance()->HideSubWindowNG();
-            };
-            targetNode->PushDestroyCallback(destructor);
-        }
-    } else {
-        // use param to update PopupParm
-        if (!isUseCustom) {
-            BubbleView::UpdatePopupParam(popupId, param, targetNode);
-            popupNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-        } else {
-            BubbleView::UpdateCustomPopupParam(popupId, param);
-            popupNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-        }
-    }
-    // update PopupInfo props
-    popupInfo.popupId = popupId;
-    popupInfo.popupNode = popupNode;
-    popupInfo.isBlockEvent = param->IsBlockEvent();
-    if (popupNode) {
-        popupNode->MarkModifyDone();
-        popupPattern = popupNode->GetPattern<BubblePattern>();
-    }
-    popupInfo.focusable = param->GetFocusable();
-    popupInfo.target = AceType::WeakClaim(AceType::RawPtr(targetNode));
-    popupInfo.targetSize = SizeF(param->GetTargetSize().Width(), param->GetTargetSize().Height());
-    popupInfo.targetOffset = OffsetF(param->GetTargetOffset().GetX(), param->GetTargetOffset().GetY());
-    if (showInSubWindow) {
-        if (isShow) {
-            SubwindowManager::GetInstance()->ShowPopupNG(
-                targetNode, popupInfo, param->GetOnWillDismiss(), param->GetInteractiveDismiss());
-        } else {
-            SubwindowManager::GetInstance()->HidePopupNG(targetId);
-        }
-        return;
-    }
-    if (!popupInfo.isCurrentOnShow) {
-        targetNode->OnAccessibilityEvent(
-            AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
-    }
-    if (isShow) {
-        if (popupInfo.isCurrentOnShow != isShow) {
-            overlayManager->ShowPopup(targetId, popupInfo, param->GetOnWillDismiss(), param->GetInteractiveDismiss());
-        }
-    } else {
-        overlayManager->HidePopup(targetId, popupInfo);
-    }
-#endif
+        } if (!popupInfo.isCurrentOnShow) {
+            targetNode->OnAccessibilityEvent(
+                AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
+        } if (isShow) {
+            if (popupInfo.isCurrentOnShow != isShow) {
+                overlayManager->ShowPopup(
+                    targetId, popupInfo, param->GetOnWillDismiss(), param->GetInteractiveDismiss());
+            }
+        } else { overlayManager->HidePopup(targetId, popupInfo); })
 }
 
 void ViewAbstract::DismissPopup()
@@ -1863,33 +1847,23 @@ void ViewAbstract::DismissPopup()
 
 void ViewAbstract::DismissDialog()
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    auto context = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(context);
-    auto overlayManager = context->GetOverlayManager();
-    CHECK_NULL_VOID(overlayManager);
-    auto rootNode = overlayManager->GetRootNode().Upgrade();
-    CHECK_NULL_VOID(rootNode);
-    RefPtr<FrameNode> overlay;
-    if (overlayManager->GetDismissDialogId()) {
-        overlay = overlayManager->GetDialog(overlayManager->GetDismissDialogId());
-    } else {
-        overlay = AceType::DynamicCast<FrameNode>(rootNode->GetLastChild());
-    }
-    CHECK_NULL_VOID(overlay);
-    auto pattern = overlay->GetPattern();
-    CHECK_NULL_VOID(pattern);
-    auto dialogPattern = AceType::DynamicCast<DialogPattern>(pattern);
-    if (dialogPattern) {
-        overlayManager->RemoveDialog(overlay, false);
-        if (overlayManager->isMaskNode(dialogPattern->GetHost()->GetId())) {
-            overlayManager->PopModalDialog(dialogPattern->GetHost()->GetId());
-        }
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        auto context = PipelineContext::GetCurrentContext(); CHECK_NULL_VOID(context);
+        auto overlayManager = context->GetOverlayManager(); CHECK_NULL_VOID(overlayManager);
+        auto rootNode = overlayManager->GetRootNode().Upgrade(); CHECK_NULL_VOID(rootNode); RefPtr<FrameNode> overlay;
+        if (overlayManager->GetDismissDialogId()) {
+            overlay = overlayManager->GetDialog(overlayManager->GetDismissDialogId());
+        } else { overlay = AceType::DynamicCast<FrameNode>(rootNode->GetLastChild()); } CHECK_NULL_VOID(overlay);
+        auto pattern = overlay->GetPattern(); CHECK_NULL_VOID(pattern);
+        auto dialogPattern = AceType::DynamicCast<DialogPattern>(pattern); if (dialogPattern) {
+            overlayManager->RemoveDialog(overlay, false);
+            if (overlayManager->isMaskNode(dialogPattern->GetHost()->GetId())) {
+                overlayManager->PopModalDialog(dialogPattern->GetHost()->GetId());
+            }
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
-        UiSessionManager::GetInstance().ReportComponentChangeEvent("onVisibleChange", "destroy");
+            UiSessionManager::GetInstance().ReportComponentChangeEvent("onVisibleChange", "destroy");
 #endif
-    }
-#endif
+        })
 }
 
 void ViewAbstract::BindMenuWithItems(std::vector<OptionParam>&& params, const RefPtr<FrameNode>& targetNode,

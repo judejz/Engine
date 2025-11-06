@@ -1058,11 +1058,9 @@ void PipelineContext::SetupRootElement()
         container->SetAppBar(appBar);
     }
     if (windowModal_ == WindowModal::CONTAINER_MODAL) {
-#ifdef CONTAINER_MODAL_SUPPORTED
-        MaximizeMode maximizeMode = GetWindowManager()->GetWindowMaximizeMode();
-        rootNode_->AddChild(
-            ContainerModalViewFactory::GetView(atomicService ? atomicService : stageNode, maximizeMode));
-#endif
+        IF_CONTAINER_MODAL_SUPPORTED(
+            MaximizeMode maximizeMode = GetWindowManager()->GetWindowMaximizeMode(); rootNode_->AddChild(
+                ContainerModalViewFactory::GetView(atomicService ? atomicService : stageNode, maximizeMode));)
     } else {
         rootNode_->AddChild(atomicService ? atomicService : stageNode);
     }
@@ -1970,8 +1968,7 @@ bool PipelineContext::OnBackPressed()
     }
 
     auto result = false;
-#ifdef NAVIGATION_SUPPORTED
-    taskExecutor_->PostSyncTask(
+    IF_NAVIGATION_SUPPORTED(taskExecutor_->PostSyncTask(
         [weakFrontend = weakFrontend_, weakPipelineContext = WeakClaim(this), stageManager = stageManager_, &result]() {
             auto frontend = weakFrontend.Upgrade();
             if (!frontend) {
@@ -1994,12 +1991,11 @@ bool PipelineContext::OnBackPressed()
         },
         TaskExecutor::TaskType::UI, "ArkUIBackPressedFindNavigationGroup");
 
-    if (result) {
-        // user accept
-        LOGI("Navigation consumed backpressed event");
-        return true;
-    }
-#endif
+                            if (result) {
+                                // user accept
+                                LOGI("Navigation consumed backpressed event");
+                                return true;
+                            })
 
     taskExecutor_->PostSyncTask(
         [weakFrontend = weakFrontend_, weakPipelineContext = WeakClaim(this), &result]() {
@@ -2022,51 +2018,50 @@ bool PipelineContext::OnBackPressed()
 
 RefPtr<FrameNode> PipelineContext::FindNavigationNodeToHandleBack(const RefPtr<UINode>& node)
 {
-#ifdef NAVIGATION_SUPPORTED
-    CHECK_NULL_RETURN(node, nullptr);
-    const auto& children = node->GetChildren();
-    for (auto iter = children.rbegin(); iter != children.rend(); ++iter) {
-        auto& child = *iter;
-        auto childNode = AceType::DynamicCast<FrameNode>(child);
-        if (childNode && childNode->GetLayoutProperty()) {
-            auto property = childNode->GetLayoutProperty();
-            if (property->GetVisibilityValue(VisibleType::VISIBLE) != VisibleType::VISIBLE || !childNode->IsActive()) {
-                continue;
+    IF_NAVIGATION_SUPPORTED(
+        CHECK_NULL_RETURN(node, nullptr); const auto& children = node->GetChildren();
+        for (auto iter = children.rbegin(); iter != children.rend(); ++iter) {
+            auto& child = *iter;
+            auto childNode = AceType::DynamicCast<FrameNode>(child);
+            if (childNode && childNode->GetLayoutProperty()) {
+                auto property = childNode->GetLayoutProperty();
+                if (property->GetVisibilityValue(VisibleType::VISIBLE) != VisibleType::VISIBLE ||
+                    !childNode->IsActive()) {
+                    continue;
+                }
             }
-        }
-        if (childNode && childNode->GetTag() == V2::NAVIGATION_VIEW_ETS_TAG) {
-            auto navigationGroupNode = AceType::DynamicCast<NavigationGroupNode>(childNode);
-            auto topChild = navigationGroupNode->GetTopDestination();
-            // find navigation from top destination
-            auto targetNodeFromDestination = FindNavigationNodeToHandleBack(topChild);
-            if (targetNodeFromDestination) {
-                return targetNodeFromDestination;
-            }
-            targetNodeFromDestination = childNode;
-            auto targetNavigation = AceType::DynamicCast<NavigationGroupNode>(targetNodeFromDestination);
-            // check if the destination responds
-            if (targetNavigation && targetNavigation->CheckCanHandleBack()) {
-                return targetNavigation;
-            }
-            // if the destination does not responds, find navigation from navbar
-            auto navBarNode = AceType::DynamicCast<NavBarNode>(navigationGroupNode->GetNavBarNode());
-            auto navigationLayoutProperty = navigationGroupNode->GetLayoutProperty<NavigationLayoutProperty>();
-            CHECK_NULL_RETURN(navigationLayoutProperty, nullptr);
-            if (navigationLayoutProperty->GetHideNavBarValue(false)) {
+            if (childNode && childNode->GetTag() == V2::NAVIGATION_VIEW_ETS_TAG) {
+                auto navigationGroupNode = AceType::DynamicCast<NavigationGroupNode>(childNode);
+                auto topChild = navigationGroupNode->GetTopDestination();
+                // find navigation from top destination
+                auto targetNodeFromDestination = FindNavigationNodeToHandleBack(topChild);
+                if (targetNodeFromDestination) {
+                    return targetNodeFromDestination;
+                }
+                targetNodeFromDestination = childNode;
+                auto targetNavigation = AceType::DynamicCast<NavigationGroupNode>(targetNodeFromDestination);
+                // check if the destination responds
+                if (targetNavigation && targetNavigation->CheckCanHandleBack()) {
+                    return targetNavigation;
+                }
+                // if the destination does not responds, find navigation from navbar
+                auto navBarNode = AceType::DynamicCast<NavBarNode>(navigationGroupNode->GetNavBarNode());
+                auto navigationLayoutProperty = navigationGroupNode->GetLayoutProperty<NavigationLayoutProperty>();
+                CHECK_NULL_RETURN(navigationLayoutProperty, nullptr);
+                if (navigationLayoutProperty->GetHideNavBarValue(false)) {
+                    return nullptr;
+                }
+                auto targetNodeFromNavbar = FindNavigationNodeToHandleBack(navBarNode);
+                if (targetNodeFromNavbar) {
+                    return targetNodeFromNavbar;
+                }
                 return nullptr;
             }
-            auto targetNodeFromNavbar = FindNavigationNodeToHandleBack(navBarNode);
-            if (targetNodeFromNavbar) {
-                return targetNodeFromNavbar;
+            auto target = FindNavigationNodeToHandleBack(child);
+            if (target) {
+                return target;
             }
-            return nullptr;
-        }
-        auto target = FindNavigationNodeToHandleBack(child);
-        if (target) {
-            return target;
-        }
-    }
-#endif
+        })
     return nullptr;
 }
 
@@ -2480,12 +2475,8 @@ bool PipelineContext::OnDumpInfo(const std::vector<std::string>& params) const
             DumpLog::GetInstance().OutPutBySize();
         }
     } else if (params[0] == "-navigation") {
-#ifdef NAVIGATION_SUPPORTED
-        auto navigationDumpMgr = GetNavigationManager();
-        if (navigationDumpMgr) {
-            navigationDumpMgr->OnDumpInfo();
-        }
-#endif
+        IF_NAVIGATION_SUPPORTED(auto navigationDumpMgr = GetNavigationManager();
+                                if (navigationDumpMgr) { navigationDumpMgr->OnDumpInfo(); })
     } else if (params[0] == "-focus") {
         if (rootNode_->GetFocusHub()) {
             rootNode_->GetFocusHub()->DumpFocusTree(0);
@@ -3152,48 +3143,31 @@ void PipelineContext::WindowFocus(bool isFocus)
 
 void PipelineContext::ContainerModalUnFocus()
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (windowModal_ != WindowModal::CONTAINER_MODAL) {
-        return;
-    }
-    CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
-    CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->OnWindowForceUnfocused();
-#endif
+    IF_CONTAINER_MODAL_SUPPORTED(
+        if (windowModal_ != WindowModal::CONTAINER_MODAL) { return; } CHECK_NULL_VOID(rootNode_);
+        auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+        CHECK_NULL_VOID(containerNode); auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
+        CHECK_NULL_VOID(containerPattern); containerPattern->OnWindowForceUnfocused();)
 }
 
 void PipelineContext::ShowContainerTitle(bool isShow, bool hasDeco, bool needUpdate)
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (windowModal_ != WindowModal::CONTAINER_MODAL) {
-        return;
-    }
-    CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
-    CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->ShowTitle(isShow, hasDeco, needUpdate);
-    isShowTitle_ = isShow && hasDeco;
-#endif
+    IF_CONTAINER_MODAL_SUPPORTED(
+        if (windowModal_ != WindowModal::CONTAINER_MODAL) { return; } CHECK_NULL_VOID(rootNode_);
+        auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+        CHECK_NULL_VOID(containerNode); auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
+        CHECK_NULL_VOID(containerPattern); containerPattern->ShowTitle(isShow, hasDeco, needUpdate);
+        isShowTitle_ = isShow && hasDeco;)
 }
 
 void PipelineContext::UpdateTitleInTargetPos(bool isShow, int32_t height)
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (windowModal_ != WindowModal::CONTAINER_MODAL) {
-        return;
-    }
-    CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
-    CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPatternEnhance>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->UpdateTitleInTargetPos(isShow, height);
-#endif
+    IF_CONTAINER_MODAL_SUPPORTED(
+        if (windowModal_ != WindowModal::CONTAINER_MODAL) { return; } CHECK_NULL_VOID(rootNode_);
+        auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+        CHECK_NULL_VOID(containerNode);
+        auto containerPattern = containerNode->GetPattern<ContainerModalPatternEnhance>();
+        CHECK_NULL_VOID(containerPattern); containerPattern->UpdateTitleInTargetPos(isShow, height);)
 }
 
 void PipelineContext::SetContainerWindow(bool isShow)
@@ -3236,32 +3210,20 @@ void PipelineContext::SetAppBgColor(const Color& color)
 
 void PipelineContext::SetAppTitle(const std::string& title)
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (windowModal_ != WindowModal::CONTAINER_MODAL) {
-        return;
-    }
-    CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
-    CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SetAppTitle(title);
-#endif
+    IF_CONTAINER_MODAL_SUPPORTED(
+        if (windowModal_ != WindowModal::CONTAINER_MODAL) { return; } CHECK_NULL_VOID(rootNode_);
+        auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+        CHECK_NULL_VOID(containerNode); auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
+        CHECK_NULL_VOID(containerPattern); containerPattern->SetAppTitle(title);)
 }
 
 void PipelineContext::SetAppIcon(const RefPtr<PixelMap>& icon)
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (windowModal_ != WindowModal::CONTAINER_MODAL) {
-        return;
-    }
-    CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
-    CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SetAppIcon(icon);
-#endif
+    IF_CONTAINER_MODAL_SUPPORTED(
+        if (windowModal_ != WindowModal::CONTAINER_MODAL) { return; } CHECK_NULL_VOID(rootNode_);
+        auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+        CHECK_NULL_VOID(containerNode); auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
+        CHECK_NULL_VOID(containerPattern); containerPattern->SetAppIcon(icon);)
 }
 
 void PipelineContext::FlushReload(const ConfigurationChange& configurationChange, bool fullUpdate)
@@ -3418,42 +3380,31 @@ void PipelineContext::RemoveWindowSizeChangeCallback(int32_t nodeId)
 
 void PipelineContext::AddNavigationNode(int32_t pageId, WeakPtr<UINode> navigationNode)
 {
-#ifdef NAVIGATION_SUPPORTED
-    CHECK_RUN_ON(UI);
-    pageToNavigationNodes_[pageId].push_back(navigationNode);
-#endif
+    IF_NAVIGATION_SUPPORTED(CHECK_RUN_ON(UI); pageToNavigationNodes_[pageId].push_back(navigationNode);)
 }
 
 void PipelineContext::RemoveNavigationNode(int32_t pageId, int32_t nodeId)
 {
-#ifdef NAVIGATION_SUPPORTED
-    CHECK_RUN_ON(UI);
-    auto it = pageToNavigationNodes_.find(pageId);
-    if (it != pageToNavigationNodes_.end() && !it->second.empty()) {
-        for (auto iter = it->second.begin(); iter != it->second.end();) {
-            auto navigationNode = AceType::DynamicCast<NavigationGroupNode>((*iter).Upgrade());
-            if (navigationNode && navigationNode->GetId() == nodeId) {
-                iter = it->second.erase(iter);
-            } else {
-                iter++;
-            }
-        }
-    }
-#endif
+    IF_NAVIGATION_SUPPORTED(CHECK_RUN_ON(UI); auto it = pageToNavigationNodes_.find(pageId);
+                            if (it != pageToNavigationNodes_.end() && !it->second.empty()) {
+                                for (auto iter = it->second.begin(); iter != it->second.end();) {
+                                    auto navigationNode = AceType::DynamicCast<NavigationGroupNode>((*iter).Upgrade());
+                                    if (navigationNode && navigationNode->GetId() == nodeId) {
+                                        iter = it->second.erase(iter);
+                                    } else {
+                                        iter++;
+                                    }
+                                }
+                            })
 }
 
 void PipelineContext::FirePageChanged(int32_t pageId, bool isOnShow)
 {
-#ifdef NAVIGATION_SUPPORTED
-    CHECK_RUN_ON(UI);
-    auto iter = pageToNavigationNodes_.find(pageId);
-    if (iter == pageToNavigationNodes_.end()) {
-        return;
-    }
-    for (auto navigationNode : iter->second) {
-        NavigationPattern::FireNavigationChange(navigationNode.Upgrade(), isOnShow, true);
-    }
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        CHECK_RUN_ON(UI); auto iter = pageToNavigationNodes_.find(pageId); if (iter == pageToNavigationNodes_.end()) {
+            return;
+        } for (auto navigationNode
+               : iter->second) { NavigationPattern::FireNavigationChange(navigationNode.Upgrade(), isOnShow, true); })
 }
 
 void PipelineContext::FlushWindowSizeChangeCallback(int32_t width, int32_t height, WindowSizeChangeReason type)
@@ -3721,18 +3672,15 @@ bool PipelineContext::GetRestoreInfo(int32_t restoreId, std::string& restoreInfo
 
 void PipelineContext::SetContainerButtonHide(bool hideSplit, bool hideMaximize, bool hideMinimize)
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (windowModal_ != WindowModal::CONTAINER_MODAL) {
+    IF_CONTAINER_MODAL_SUPPORTED(if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         LOGW("Set app icon failed, Window modal is not container.");
         return;
-    }
-    CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
-    CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SetContainerButtonHide(hideSplit, hideMaximize, hideMinimize);
-#endif
+    } CHECK_NULL_VOID(rootNode_);
+                                 auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+                                 CHECK_NULL_VOID(containerNode);
+                                 auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
+                                 CHECK_NULL_VOID(containerPattern);
+                                 containerPattern->SetContainerButtonHide(hideSplit, hideMaximize, hideMinimize);)
 }
 
 void PipelineContext::AddFontNodeNG(const WeakPtr<UINode>& node)
@@ -3761,17 +3709,11 @@ bool PipelineContext::IsWindowSceneConsumed()
 
 void PipelineContext::SetCloseButtonStatus(bool isEnabled)
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (windowModal_ != WindowModal::CONTAINER_MODAL) {
-        return;
-    }
-    CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
-    CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SetCloseButtonStatus(isEnabled);
-#endif
+    IF_CONTAINER_MODAL_SUPPORTED(
+        if (windowModal_ != WindowModal::CONTAINER_MODAL) { return; } CHECK_NULL_VOID(rootNode_);
+        auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+        CHECK_NULL_VOID(containerNode); auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
+        CHECK_NULL_VOID(containerPattern); containerPattern->SetCloseButtonStatus(isEnabled);)
 }
 
 void PipelineContext::AnimateOnSafeAreaUpdate()
@@ -3813,51 +3755,38 @@ void PipelineContext::RemoveIsFocusActiveUpdateEvent(const RefPtr<FrameNode>& no
     }
 }
 
-#ifdef NAVIGATION_SUPPORTED
-std::shared_ptr<NavigationController> PipelineContext::GetNavigationController(const std::string& id)
-{
-    std::lock_guard lock(navigationMutex_);
-    auto iter = navigationNodes_.find(id);
-    if (iter == navigationNodes_.end()) {
-        return nullptr;
-    }
+IF_NAVIGATION_SUPPORTED(
+    std::shared_ptr<NavigationController> PipelineContext::GetNavigationController(const std::string& id) {
+        std::lock_guard lock(navigationMutex_);
+        auto iter = navigationNodes_.find(id);
+        if (iter == navigationNodes_.end()) {
+            return nullptr;
+        }
 
-    auto navigationGroupNode = iter->second.Upgrade();
-    CHECK_NULL_RETURN(navigationGroupNode, nullptr);
+        auto navigationGroupNode = iter->second.Upgrade();
+        CHECK_NULL_RETURN(navigationGroupNode, nullptr);
 
-    auto navigationPattern = navigationGroupNode->GetPattern<NavigationPattern>();
-    CHECK_NULL_RETURN(navigationPattern, nullptr);
-    return navigationPattern->GetNavigationController();
-}
-#endif
+        auto navigationPattern = navigationGroupNode->GetPattern<NavigationPattern>();
+        CHECK_NULL_RETURN(navigationPattern, nullptr);
+        return navigationPattern->GetNavigationController();
+    })
 
 void PipelineContext::AddOrReplaceNavigationNode(const std::string& id, const WeakPtr<FrameNode>& node)
 {
-#ifdef NAVIGATION_SUPPORTED
-    std::lock_guard lock(navigationMutex_);
-    auto frameNode = node.Upgrade();
-    CHECK_NULL_VOID(frameNode);
-    auto navigationGroupNode = AceType::DynamicCast<NavigationGroupNode>(frameNode);
-    CHECK_NULL_VOID(navigationGroupNode);
-    auto oldId = navigationGroupNode->GetCurId();
-    if (!oldId.empty() && navigationNodes_.find(oldId) != navigationNodes_.end()) {
-        navigationNodes_.erase(oldId);
-    }
+    IF_NAVIGATION_SUPPORTED(
+        std::lock_guard lock(navigationMutex_); auto frameNode = node.Upgrade(); CHECK_NULL_VOID(frameNode);
+        auto navigationGroupNode = AceType::DynamicCast<NavigationGroupNode>(frameNode);
+        CHECK_NULL_VOID(navigationGroupNode); auto oldId = navigationGroupNode->GetCurId();
+        if (!oldId.empty() && navigationNodes_.find(oldId) != navigationNodes_.end()) { navigationNodes_.erase(oldId); }
 
-    if (!id.empty()) {
-        navigationNodes_[id] = node;
-    }
-#endif
+        if (!id.empty()) { navigationNodes_[id] = node; })
 }
 
 void PipelineContext::DeleteNavigationNode(const std::string& id)
 {
-#ifdef NAVIGATION_SUPPORTED
-    std::lock_guard lock(navigationMutex_);
-    if (!id.empty() && navigationNodes_.find(id) != navigationNodes_.end()) {
-        navigationNodes_.erase(id);
-    }
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        std::lock_guard lock(navigationMutex_);
+        if (!id.empty() && navigationNodes_.find(id) != navigationNodes_.end()) { navigationNodes_.erase(id); })
 }
 
 void PipelineContext::SetCursor(int32_t cursorValue)
@@ -3933,48 +3862,32 @@ void PipelineContext::CloseFrontendAnimation()
 
 void PipelineContext::SetContainerModalTitleVisible(bool customTitleSettedShow, bool floatingTitleSettedShow)
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (windowModal_ != WindowModal::CONTAINER_MODAL) {
-        return;
-    }
-    CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
-    CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SetContainerModalTitleVisible(customTitleSettedShow, floatingTitleSettedShow);
-    customTitleSettedShow_ = customTitleSettedShow;
-#endif
+    IF_CONTAINER_MODAL_SUPPORTED(
+        if (windowModal_ != WindowModal::CONTAINER_MODAL) { return; } CHECK_NULL_VOID(rootNode_);
+        auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
+        CHECK_NULL_VOID(containerNode); auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
+        CHECK_NULL_VOID(containerPattern);
+        containerPattern->SetContainerModalTitleVisible(customTitleSettedShow, floatingTitleSettedShow);
+        customTitleSettedShow_ = customTitleSettedShow;)
 }
 
 void PipelineContext::SetContainerModalTitleHeight(int32_t height)
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (windowModal_ != WindowModal::CONTAINER_MODAL) {
-        return;
-    }
-    CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
-    CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SetContainerModalTitleHeight(height);
-#endif
+    IF_CONTAINER_MODAL_SUPPORTED(
+        if (windowModal_ != WindowModal::CONTAINER_MODAL) { return; } CHECK_NULL_VOID(rootNode_);
+        auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
+        CHECK_NULL_VOID(containerNode); auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
+        CHECK_NULL_VOID(containerPattern); containerPattern->SetContainerModalTitleHeight(height);)
 }
 
 int32_t PipelineContext::GetContainerModalTitleHeight()
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (windowModal_ != WindowModal::CONTAINER_MODAL) {
-        return -1;
-    }
-    CHECK_NULL_RETURN(rootNode_, -1);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
-    CHECK_NULL_RETURN(containerNode, -1);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_RETURN(containerPattern, -1);
-    return containerPattern->GetContainerModalTitleHeight();
-#endif
+    IF_CONTAINER_MODAL_SUPPORTED(
+        if (windowModal_ != WindowModal::CONTAINER_MODAL) { return -1; } CHECK_NULL_RETURN(rootNode_, -1);
+        auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
+        CHECK_NULL_RETURN(containerNode, -1);
+        auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
+        CHECK_NULL_RETURN(containerPattern, -1); return containerPattern->GetContainerModalTitleHeight();)
 }
 
 RefPtr<FrameNode> PipelineContext::GetContainerModalNode()
@@ -4003,11 +3916,9 @@ void PipelineContext::DoKeyboardAvoidAnimate(
 
 Dimension PipelineContext::GetCustomTitleHeight()
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    auto containerModal = GetContainerModalNode();
-    CHECK_NULL_RETURN(containerModal, Dimension());
-    return containerModal->GetPattern<ContainerModalPattern>()->GetCustomTitleHeight();
-#endif
+    IF_CONTAINER_MODAL_SUPPORTED(auto containerModal = GetContainerModalNode();
+                                 CHECK_NULL_RETURN(containerModal, Dimension());
+                                 return containerModal->GetPattern<ContainerModalPattern>()->GetCustomTitleHeight();)
 }
 
 bool PipelineContext::GetContainerModalButtonsRect(RectF& containerModal, RectF& buttons)
@@ -4030,32 +3941,21 @@ bool PipelineContext::GetContainerModalButtonsRect(RectF& containerModal, RectF&
 void PipelineContext::SubscribeContainerModalButtonsRectChange(
     std::function<void(RectF& containerModal, RectF& buttons)>&& callback)
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (windowModal_ != WindowModal::CONTAINER_MODAL) {
-        return;
-    }
-    CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
-    CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SubscribeContainerModalButtonsRectChange(std::move(callback));
-#endif
+    IF_CONTAINER_MODAL_SUPPORTED(
+        if (windowModal_ != WindowModal::CONTAINER_MODAL) { return; } CHECK_NULL_VOID(rootNode_);
+        auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
+        CHECK_NULL_VOID(containerNode); auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
+        CHECK_NULL_VOID(containerPattern);
+        containerPattern->SubscribeContainerModalButtonsRectChange(std::move(callback));)
 }
 
 void PipelineContext::GetWindowPaintRectWithoutMeasureAndLayout(RectInt& rect)
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (windowModal_ != WindowModal::CONTAINER_MODAL) {
-        return;
-    }
-    CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
-    CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->GetWindowPaintRectWithoutMeasureAndLayout(rect);
-#endif
+    IF_CONTAINER_MODAL_SUPPORTED(
+        if (windowModal_ != WindowModal::CONTAINER_MODAL) { return; } CHECK_NULL_VOID(rootNode_);
+        auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
+        CHECK_NULL_VOID(containerNode); auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
+        CHECK_NULL_VOID(containerPattern); containerPattern->GetWindowPaintRectWithoutMeasureAndLayout(rect);)
 }
 
 bool PipelineContext::IsDragging() const
@@ -4387,12 +4287,9 @@ bool PipelineContext::OnTouchTargetHitTest(const TouchEvent& point, bool isSubPi
 
 bool PipelineContext::CatchInteractiveAnimations(const std::function<void()>& animationCallback)
 {
-#ifdef NAVIGATION_SUPPORTED
-    CHECK_NULL_RETURN(navigationMgr_, false);
-    if (navigationMgr_->IsInteractive()) {
+    IF_NAVIGATION_SUPPORTED(CHECK_NULL_RETURN(navigationMgr_, false); if (navigationMgr_->IsInteractive()) {
         return navigationMgr_->AddInteractiveAnimation(animationCallback);
-    }
-#endif
+    })
     return false;
 }
 

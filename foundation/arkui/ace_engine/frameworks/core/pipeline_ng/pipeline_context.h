@@ -591,9 +591,8 @@ public:
     void NotifyFillRequestFailed(
         RefPtr<FrameNode> node, int32_t errCode, const std::string& fillContent = "", bool isPopup = false);
 
-#ifdef NAVIGATION_SUPPORTED
-    std::shared_ptr<NavigationController> GetNavigationController(const std::string& id) override;
-#endif
+    IF_NAVIGATION_SUPPORTED(
+        std::shared_ptr<NavigationController> GetNavigationController(const std::string& id) override;)
     void AddOrReplaceNavigationNode(const std::string& id, const WeakPtr<FrameNode>& node);
     void DeleteNavigationNode(const std::string& id);
 

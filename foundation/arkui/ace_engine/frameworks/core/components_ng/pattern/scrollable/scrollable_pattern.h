@@ -25,6 +25,7 @@
 #include "core/animation/bezier_variable_velocity_motion.h"
 #include "core/animation/velocity_motion.h"
 #include "core/components_ng/base/frame_scene_status.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/event/drag_event.h"
 #ifdef NAVIGATION_SUPPORTED
 #include "core/components_ng/pattern/navigation/nav_bar_pattern.h"
@@ -860,9 +861,7 @@ private:
     RefPtr<SelectMotion> selectMotion_;
     RefPtr<PanEvent> boxSelectPanEvent_;
 
-#ifdef NAVIGATION_SUPPORTED
-    RefPtr<NavBarPattern> navBarPattern_;
-#endif
+    IF_NAVIGATION_SUPPORTED(RefPtr<NavBarPattern> navBarPattern_;)
     RefPtr<SheetPresentationPattern> sheetPattern_;
     std::vector<RefPtr<ScrollingListener>> scrollingListener_;
 
