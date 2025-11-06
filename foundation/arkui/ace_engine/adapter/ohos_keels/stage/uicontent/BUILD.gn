@@ -28,8 +28,13 @@ template("ace_uicontent_source_set") {
       "$ace_root/adapter/ohos_keels/stage/uicontent/ace_container_sg.cpp",
       "$ace_root/adapter/ohos_keels/stage/uicontent/ace_view_sg.cpp",
       "$ace_root/adapter/ohos_keels/stage/uicontent/ui_content_impl.cpp",
-      "$ace_root/adapter/ohos_keels/stage/uicontent/cj_utils/cj_utils.cpp",
     ]
+
+    if(!third_party_build) {
+      sources += [
+        "$ace_root/adapter/ohos_keels/stage/uicontent/cj_utils/cj_utils.cpp",
+      ]
+    }
 
     include_dirs = [
       "//utils/global/resource_management/interfaces/inner_api/include",

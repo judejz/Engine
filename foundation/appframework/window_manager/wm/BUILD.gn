@@ -13,6 +13,7 @@
 
 import("//build/ohos.gni")
 import("//foundation/appframework/window_manager/window_manager.gni")
+import("//foundation/arkui/ace_engine/ace_config.gni")
 
 config("window_manager_config") {
   include_dirs = [
@@ -32,9 +33,13 @@ template("window_manager") {
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/ability:abilitykit_native_config",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit:appkit_native_config",
-      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/cjruntime:cjruntime_config",
       "$ace_root:ace_config",
     ]
+    if (!third_party_build) {
+      configs += [
+        "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/cjruntime:cjruntime_config",
+      ]
+    }
     defines = []
     if (target_cpu == "arm64") {
       defines += [ "_ARM64_" ]
@@ -56,7 +61,10 @@ template("window_manager") {
       "${app_framework_window_manager_path}/wm/src/window_stage.cpp",
     ]
 
-    deps = [ "${window_manager_interfaces_path}/kits:wm_interfaces" ]
+    deps = []
+    if (!third_party_build) {
+      deps += [ "${window_manager_interfaces_path}/kits:wm_interfaces" ]
+    }
 
     if (current_os == "android") {
       defines += [ "ANDROID_PLATFORM" ]
