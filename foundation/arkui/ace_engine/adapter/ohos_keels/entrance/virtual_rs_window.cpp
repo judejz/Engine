@@ -191,7 +191,7 @@ std::shared_ptr<Window> ohosWindow;
 
 void CreateOhosWindow(void* window, uint64_t width, uint64_t height)
 {
-    ohosWindow = Window::Create("dev.cjmp.example");
+    ohosWindow = Window::Create("dev.cjmp.example", 0x000F0000);
     // [TODO] SetUIContent is a sub process of HandleDispatchOnForeground, maybe remove it later
     ohosWindow->SetUIContent("EntryView", false, nullptr, false);
     ohosWindow->CreateSurfaceNode(window);
@@ -204,7 +204,7 @@ void DestroyOhosWindow(){
 }
 
 Window::Window(std::shared_ptr<AbilityRuntime::Platform::Context> context, uint32_t windowId)
-    : context_(context), windowId_(windowId), brightness_(0.0f)
+    : windowId_(windowId), context_(context), brightness_(0.0f)
 {}
 
 Window::Window(std::shared_ptr<AbilityRuntime::Platform::Context> context)
@@ -284,19 +284,20 @@ void Window::DeleteFromSubWindowMap(std::shared_ptr<Window> window)
     }
 }
 
-std::shared_ptr<Window> Window::Create(const std::string& windowName)
+std::shared_ptr<Window> Window::Create(const std::string& windowName, uint32_t windowId)
 {
     std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context = std::make_shared<Keels::AbilityRuntime::Platform::AbilityContextImpl>();
-    auto window = std::shared_ptr<Window>(new Window(context), DummyWindowRelease);
+    auto window = std::shared_ptr<Window>(new Window(context, windowId), DummyWindowRelease);
     window->SetWindowName(windowName);
-    auto abilityContext = std::static_pointer_cast<Keels::AbilityRuntime::Platform::AbilityContext>(context);
-    std::shared_ptr<Keels::AppExecFwk::AbilityInfo> info;
-    CHECK_NULL_RETURN(abilityContext, nullptr);
-    info = abilityContext->GetAbilityInfo();
-    if (info) {
-        LOGI("info->name = %s, info->instanceId = %d", info->name.c_str(), info->instanceId);
-        window->SetWindowId(info->instanceId);
-    }
+    // [TODO] support ability info or remove
+    // auto abilityContext = std::static_pointer_cast<Keels::AbilityRuntime::Platform::AbilityContext>(context);
+    // std::shared_ptr<Keels::AppExecFwk::AbilityInfo> info;
+    // CHECK_NULL_RETURN(abilityContext, nullptr);
+    // info = abilityContext->GetAbilityInfo();
+    // if (info) {
+    //     LOGI("info->name = %s, info->instanceId = %d", info->name.c_str(), info->instanceId);
+    //     window->SetWindowId(info->instanceId);
+    // }
     window->IncStrongRef(window.get());
     AddToWindowMap(window);
     return window;
@@ -1485,5 +1486,10 @@ WMError Window::SetOnTop(bool status)
 void MountThirdPartyUIContent(const std::shared_ptr<Window>& window)
 {
     LOGE("MountThirdPartyUIContent not implemented yet");
+}
+
+void Window::MountThirdPartyUIRoot(const void* uiRoot)
+{
+    uiContent_->MountThirdPartyUIRoot(uiRoot);
 }
 } // namespace Keels::Rosen
