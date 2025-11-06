@@ -20,6 +20,10 @@
 #include <arkui/native_node.h>
 
 namespace Keels::Ace::Platform {
+namespace Rosen {
+class Window;
+} // namespace Rosen
+
 class WindowView {
 public:
     WindowView();
@@ -32,11 +36,21 @@ public:
     * @brief Native侧是否准备完毕
     */
     bool IsReady() const;
+    /**
+    * @brief 更新尺寸和位置
+    */
+    void UpdateLayout(float width, float height, float left, float top);
+    /**
+    * @brief 挂载第三方前端（TN TML）子树
+    * @param uiRoot 第三方前端子树的根节点
+    */
+    void MountThirdPartyUIRoot(const void* uiRoot);
 
 private:
     bool isReady_ = false;
     ArkUI_NodeHandle xComponent_ = nullptr;
     OH_NativeXComponent* component_ = nullptr;
+    std::weak_ptr<Rosen::Window> rsWindow_{};
 };
 } // namespace Keels::Ace::Platform
 
