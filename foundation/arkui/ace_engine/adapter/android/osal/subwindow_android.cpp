@@ -742,4 +742,3 @@ void SubwindowAndroid::HideEventColumn()
     manager->RemoveEventColumn();
 }
 } // namespace Keels::Ace
-

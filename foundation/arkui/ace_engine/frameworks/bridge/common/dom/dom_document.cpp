@@ -259,7 +259,7 @@ RefPtr<DOMNode> DOMDocument::CreateNodeWithId(const std::string& tag, NodeId nod
         IF_WEB_SUPPORTED(
             { DOM_NODE_TAG_WEB, &DOMNodeCreator<DOMWeb> },
         )
-        // clang-format on
+    // clang-format on
 #endif
         // clang-format off
         IF_XCOMPONENT_SUPPORTED(
@@ -492,4 +492,3 @@ void DOMDocument::SetUpRootComponent(const RefPtr<DOMNode>& node)
 }
 
 } // namespace Keels::Ace::Framework
-

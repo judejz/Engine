@@ -42,12 +42,10 @@ IF_PATTERNLOCK_SUPPORTED(
     }
     } // namespace Keels::Ace::Framework
 )
-// clang-format on
 
 extern "C" {
 void FfiOHOSAceFrameworkPatternLockCreate(int64_t controllerId)
 {
-    // clang-format off
     IF_PATTERNLOCK_SUPPORTED(
         auto patternLock = PatternLockModel::GetInstance()->Create();
         auto controller = FFIData::GetData<NativePatternLockController>(controllerId);
@@ -57,11 +55,9 @@ void FfiOHOSAceFrameworkPatternLockCreate(int64_t controllerId)
             LOGE("patternLockControllerId is invalid");
         }
     )
-    // clang-format on
 }
 void FfiOHOSAceFrameworkPatternLockOnPatternComplete(void (*callback)(VectorInt32Handle array))
 {
-    // clang-format off
     IF_PATTERNLOCK_SUPPORTED(
         auto onPatternComplete = [ffiCallback = CJLambda::Create(callback)](const BaseEventInfo* event) {
             const auto* eventInfo = TypeInfoHelper::DynamicCast<V2::PatternCompleteEvent>(event);
@@ -73,84 +69,64 @@ void FfiOHOSAceFrameworkPatternLockOnPatternComplete(void (*callback)(VectorInt3
         };
         PatternLockModel::GetInstance()->SetPatternComplete(std::move(onPatternComplete));
     )
-    // clang-format on
 }
 void FfiOHOSAceFrameworkPatternLockSelectedColor(uint32_t color)
 {
-    // clang-format off
     IF_PATTERNLOCK_SUPPORTED(
         PatternLockModel::GetInstance()->SetSelectedColor(Color(color));
     )
-    // clang-format on
 }
 void FfiOHOSAceFrameworkPatternLockAutoReset(bool value)
 {
-    // clang-format off
     IF_PATTERNLOCK_SUPPORTED(
         PatternLockModel::GetInstance()->SetAutoReset(value);
     )
-    // clang-format on
 }
 void FfiOHOSAceFrameworkPatternLockPathColor(uint32_t color)
 {
-    // clang-format off
     IF_PATTERNLOCK_SUPPORTED(
         PatternLockModel::GetInstance()->SetPathColor(Color(color));
     )
-    // clang-format on
 }
 void FfiOHOSAceFrameworkPatternLockActiveColor(uint32_t color)
 {
-    // clang-format off
     IF_PATTERNLOCK_SUPPORTED(
         PatternLockModel::GetInstance()->SetActiveColor(Color(color));
     )
-    // clang-format on
 }
 void FfiOHOSAceFrameworkPatternLockRegularColor(uint32_t color)
 {
-    // clang-format off
     IF_PATTERNLOCK_SUPPORTED(
         PatternLockModel::GetInstance()->SetRegularColor(Color(color));
     )
-    // clang-format on
 }
 void FfiOHOSAceFrameworkPatternLockCircleRadius(double value, int32_t unit)
 {
-    // clang-format off
     IF_PATTERNLOCK_SUPPORTED(
         PatternLockModel::GetInstance()->SetCircleRadius(Dimension(value, static_cast<DimensionUnit>(unit)));
     )
-    // clang-format on
 }
 void FfiOHOSAceFrameworkPatternLockSideLength(double value, int32_t unit)
 {
-    // clang-format off
     IF_PATTERNLOCK_SUPPORTED(
         PatternLockModel::GetInstance()->SetSideLength(Dimension(value, static_cast<DimensionUnit>(unit)));
     )
-    // clang-format on
 }
 void FfiOHOSAceFrameworkPatternLockStrokeWidth(double value, int32_t unit)
 {
-    // clang-format off
     IF_PATTERNLOCK_SUPPORTED(
         PatternLockModel::GetInstance()->SetStrokeWidth(Dimension(value, static_cast<DimensionUnit>(unit)));
     )
-    // clang-format on
 }
 int64_t FfiOHOSAceFrameworkPatternLockControllerCreate()
 {
-    // clang-format off
     IF_PATTERNLOCK_SUPPORTED(
         auto controller = FFIData::Create<NativePatternLockController>();
         return controller->GetID();
     )
-    // clang-format on
 }
 void FfiOHOSAceFrameworkPatternLockControllerReset(int64_t selfID)
 {
-    // clang-format off
     IF_PATTERNLOCK_SUPPORTED(
         auto self = FFIData::GetData<NativePatternLockController>(selfID);
         if (self) {
@@ -159,6 +135,6 @@ void FfiOHOSAceFrameworkPatternLockControllerReset(int64_t selfID)
             LOGE("invalid pattern lock controller id");
         }
     )
-    // clang-format on
 }
 }
+// clang-format on

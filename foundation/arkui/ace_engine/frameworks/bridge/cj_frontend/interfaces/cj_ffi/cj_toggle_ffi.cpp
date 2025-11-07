@@ -164,10 +164,7 @@ void FfiToggleSetResponseRegionArray(VectorStringPtr vecContent)
 }
 
 void FfiOHOSAceFrameworkToggleSwitchStyle(
-    double pointRadius,
-    uint32_t unselectedColor,
-    uint32_t pointColor,
-    double trackBorderRadius)
+    double pointRadius, uint32_t unselectedColor, uint32_t pointColor, double trackBorderRadius)
 {
     Dimension pointRadiusValue = Dimension(pointRadius, DimensionUnit::VP);
     ToggleModel::GetInstance()->SetPointRadius(pointRadiusValue);

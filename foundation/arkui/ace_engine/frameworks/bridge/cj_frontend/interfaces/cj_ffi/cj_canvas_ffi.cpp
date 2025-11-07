@@ -1267,4 +1267,3 @@ void FfiOHOSAceFrameworkCanvasPathClosePath(int64_t selfId)
     // clang-format on
 }
 }
-

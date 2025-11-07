@@ -5315,4 +5315,3 @@ void JsAccessibilityManager::FindTextByTextHint(const RefPtr<NG::UINode>& node,
 }
 
 } // namespace Keels::Ace::Framework
-

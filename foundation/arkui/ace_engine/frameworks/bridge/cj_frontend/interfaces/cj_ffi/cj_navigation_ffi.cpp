@@ -46,30 +46,24 @@ IF_NAVIGATION_SUPPORTED(
 
     } // namespace Keels::Ace
 )
-// clang-format on
 
 extern "C" {
 void FfiOHOSAceFrameworkNavigationCreate()
 {
-    // clang-format off
     IF_NAVIGATION_SUPPORTED(
         NavigationModel::GetInstance()->Create();
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigationSetTitle(const char* title)
 {
-    // clang-format off
     IF_NAVIGATION_SUPPORTED(
         NavigationModel::GetInstance()->SetTitle(title);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigationSetTitleWithBuilder(void (*builder)())
 {
-    // clang-format off
     IF_NAVIGATION_SUPPORTED(
         auto builderFunc = CJLambda::Create(builder);
         RefPtr<NG::UINode> customNode;
@@ -80,33 +74,27 @@ void FfiOHOSAceFrameworkNavigationSetTitleWithBuilder(void (*builder)())
         }
         NavigationModel::GetInstance()->SetCustomTitle(customNode);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigationSetSubTitle(const char* subTitle)
 {
-    // clang-format off
     IF_NAVIGATION_SUPPORTED(
         NavigationModel::GetInstance()->SetSubtitle(subTitle);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigationSetMenus(VectorNavigationItemHandle menus)
 {
-    // clang-format off
     IF_NAVIGATION_SUPPORTED(
         const auto& menuVector = *reinterpret_cast<std::vector<NavigationItem>*>(menus);
         std::vector<NG::BarItem> menuItems;
         ParseBarItems(menuVector, menuItems);
         NavigationModel::GetInstance()->SetMenuItems(std::move(menuItems));
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigationSetMenusWithBuilder(void (*builder)())
 {
-    // clang-format off
     IF_NAVIGATION_SUPPORTED(
         auto builderFunc = CJLambda::Create(builder);
         RefPtr<NG::UINode> customNode;
@@ -117,33 +105,27 @@ void FfiOHOSAceFrameworkNavigationSetMenusWithBuilder(void (*builder)())
         }
         NavigationModel::GetInstance()->SetCustomMenu(customNode);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigationSetTitleMode(int32_t titleMode)
 {
-    // clang-format off
     IF_NAVIGATION_SUPPORTED(
         NavigationModel::GetInstance()->SetTitleMode(static_cast<NG::NavigationTitleMode>(titleMode));
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigationSetToolBar(VectorNavigationItemHandle toolBars)
 {
-    // clang-format off
     IF_NAVIGATION_SUPPORTED(
         const auto& toolBarVector = *reinterpret_cast<std::vector<NavigationItem>*>(toolBars);
         std::vector<NG::BarItem> toolBarItems;
         ParseBarItems(toolBarVector, toolBarItems);
         NavigationModel::GetInstance()->SetToolBarItems(std::move(toolBarItems));
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigationSetToolBarWithBuilder(void (*builder)())
 {
-    // clang-format off
     IF_NAVIGATION_SUPPORTED(
         auto builderFunc = CJLambda::Create(builder);
         RefPtr<NG::UINode> customNode;
@@ -154,45 +136,37 @@ void FfiOHOSAceFrameworkNavigationSetToolBarWithBuilder(void (*builder)())
         }
         NavigationModel::GetInstance()->SetCustomToolBar(customNode);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigationSetHideToolBar(bool isHide)
 {
-    // clang-format off
     IF_NAVIGATION_SUPPORTED(
         NavigationModel::GetInstance()->SetHideToolBar(isHide);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigationSetHideTitleBar(bool isHide)
 {
-    // clang-format off
     IF_NAVIGATION_SUPPORTED(
         NavigationModel::GetInstance()->SetHideTitleBar(isHide);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigationSetHideBackButton(bool isHide)
 {
-    // clang-format off
     IF_NAVIGATION_SUPPORTED(
         NavigationModel::GetInstance()->SetHideBackButton(isHide);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigationSetOnTitleModeChanged(void (*callback)(int32_t))
 {
-    // clang-format off
     IF_NAVIGATION_SUPPORTED(
         auto onChange = CJLambda::Create(callback);
         auto onTitleModeChange = [func = std::move(onChange)](
                                      NG::NavigationTitleMode mode) { func(static_cast<int32_t>(mode)); };
         NavigationModel::GetInstance()->SetOnTitleModeChange(std::move(onTitleModeChange), [](auto) {});
     )
-    // clang-format on
 }
 }
+// clang-format on

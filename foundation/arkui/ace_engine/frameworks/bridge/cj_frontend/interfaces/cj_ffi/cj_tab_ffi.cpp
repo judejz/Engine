@@ -108,12 +108,10 @@ IF_TABS_SUPPORTED(
 
     } // namespace Keels::Ace::Framework
 )
-// clang-format on
 
 extern "C" {
 void FfiOHOSAceFrameworkTabsCreate(int32_t barPosition, int64_t controllerId, int32_t index)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         if (!Utils::CheckParamsValid(barPosition, BAR_POSITIONS.size())) {
             LOGE("invalid value for bar position");
@@ -131,41 +129,33 @@ void FfiOHOSAceFrameworkTabsCreate(int32_t barPosition, int64_t controllerId, in
         tabController->SetInitialIndex(index);
         TabsModel::GetInstance()->Create(BAR_POSITIONS[barPosition], index, tabController, swiperController);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsPop()
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabsModel::GetInstance()->Pop();
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetBarWidth(double width, int32_t unit)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         Dimension value(width, static_cast<DimensionUnit>(unit));
         TabsModel::GetInstance()->SetTabBarWidth(value);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetBarHeight(double height, int32_t unit)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         Dimension value(height, static_cast<DimensionUnit>(unit));
         TabsModel::GetInstance()->SetTabBarHeight(value);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetBarMode(int32_t barMode)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         if (!Utils::CheckParamsValid(barMode, TAB_BAR_MODES.size())) {
             LOGE("invalid value for tab bar mode");
@@ -173,12 +163,10 @@ void FfiOHOSAceFrameworkTabsSetBarMode(int32_t barMode)
         }
         TabsModel::GetInstance()->SetTabBarMode(TAB_BAR_MODES[barMode]);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetBarModeWithOptions(int32_t barMode, CJTabsScrollableBarModeOptions options)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         if (!Utils::CheckParamsValid(barMode, TAB_BAR_MODES.size())) {
             LOGE("invalid value for tab bar mode");
@@ -204,48 +192,38 @@ void FfiOHOSAceFrameworkTabsSetBarModeWithOptions(int32_t barMode, CJTabsScrolla
         }
         TabsModel::GetInstance()->SetTabBarMode(barModeEnum);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetIndex(int32_t index)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabsModel::GetInstance()->SetIndex(index);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetVertical(bool isVertical)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabsModel::GetInstance()->SetIsVertical(isVertical);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetScrollable(bool isScrollable)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabsModel::GetInstance()->SetScrollable(isScrollable);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetAnimationDuration(float duration)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabsModel::GetInstance()->SetAnimationDuration(duration);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetAnimateMode(int32_t animateMode)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         if (!Utils::CheckParamsValid(animateMode, TAB_ANIMATE_MODES.size())) {
             LOGE("invalid value for tab animate mode");
@@ -253,12 +231,10 @@ void FfiOHOSAceFrameworkTabsSetAnimateMode(int32_t animateMode)
         }
         TabsModel::GetInstance()->SetAnimateMode(TAB_ANIMATE_MODES[animateMode]);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetBarPosition(int32_t barPosition)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         if (!Utils::CheckParamsValid(barPosition, BAR_POSITIONS.size())) {
             LOGE("invalid value for bar position");
@@ -266,12 +242,10 @@ void FfiOHOSAceFrameworkTabsSetBarPosition(int32_t barPosition)
         }
         TabsModel::GetInstance()->SetTabBarPosition(BAR_POSITIONS[barPosition]);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetDivider(CJTabsDividerStyle dividerStyle)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabsItemDivider divider;
         Dimension strokeWidth(dividerStyle.strokeWidth, static_cast<DimensionUnit>(dividerStyle.strokeWidthUnit));
@@ -299,39 +273,31 @@ void FfiOHOSAceFrameworkTabsSetDivider(CJTabsDividerStyle dividerStyle)
 
         TabsModel::GetInstance()->SetDivider(divider);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetFadingEdge(bool fadingEdge)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabsModel::GetInstance()->SetFadingEdge(fadingEdge);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetBarOverlap(bool barOverlap)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabsModel::GetInstance()->SetBarOverlap(barOverlap);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetBarBackgroundColor(uint32_t backgroundColor)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabsModel::GetInstance()->SetBarBackgroundColor(Color(backgroundColor));
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetBarBackgroundBlurStyle(int32_t blurStyle)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         BlurStyleOption styleOption;
         if (blurStyle >= static_cast<int>(BlurStyle::NO_MATERIAL) &&
@@ -340,13 +306,11 @@ void FfiOHOSAceFrameworkTabsSetBarBackgroundBlurStyle(int32_t blurStyle)
         }
         TabsModel::GetInstance()->SetBarBackgroundBlurStyle(styleOption);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetBarBackgroundBlurStyleWithOptions(
     int32_t blurStyle, CJTabsBarBackgroundBlurStyleOptions options)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         BlurStyleOption styleOption;
         if (blurStyle >= static_cast<int>(BlurStyle::NO_MATERIAL) &&
@@ -388,12 +352,10 @@ void FfiOHOSAceFrameworkTabsSetBarBackgroundBlurStyleWithOptions(
         styleOption.blurOption = blurOption;
         TabsModel::GetInstance()->SetBarBackgroundBlurStyle(styleOption);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetBarGridAlign(CJTabsBarGridColumnOptions options)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         BarGridColumnOptions columnOption;
         if (options.sm >= 0 && options.sm <= SM_COLUMN_NUM && options.sm % EVEN_MOD == 0) {
@@ -416,12 +378,10 @@ void FfiOHOSAceFrameworkTabsSetBarGridAlign(CJTabsBarGridColumnOptions options)
         }
         TabsModel::GetInstance()->SetBarGridAlign(columnOption);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetEdgeEffect(int32_t edgeEffect)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto edgeEffectData = EdgeEffect::SPRING;
         if (edgeEffect >= static_cast<int32_t>(EdgeEffect::SPRING) &&
@@ -430,12 +390,10 @@ void FfiOHOSAceFrameworkTabsSetEdgeEffect(int32_t edgeEffect)
         }
         TabsModel::GetInstance()->SetEdgeEffect(edgeEffectData);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsSetBarBackgroundEffect(CJTabsBackgroundEffectOptions options)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         EffectOption effectOption;
         CalcDimension radius(options.radius, static_cast<DimensionUnit>(DimensionUnit::VP));
@@ -476,12 +434,10 @@ void FfiOHOSAceFrameworkTabsSetBarBackgroundEffect(CJTabsBackgroundEffectOptions
 
         TabsModel::GetInstance()->SetBarBackgroundEffect(effectOption);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsOnChange(void (*callback)(int32_t index))
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto onChange = [lambda = CJLambda::Create(callback)](const BaseEventInfo* info) {
             const auto* tabsInfo = TypeInfoHelper::DynamicCast<TabContentChangeEvent>(info);
@@ -493,12 +449,10 @@ void FfiOHOSAceFrameworkTabsOnChange(void (*callback)(int32_t index))
         };
         TabsModel::GetInstance()->SetOnChange(std::move(onChange));
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsOnTabBarClick(void (*callback)(int32_t index))
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto onTabBarClick = [lambda = CJLambda::Create(callback)](const BaseEventInfo* info) {
             const auto* tabsInfo = TypeInfoHelper::DynamicCast<TabContentChangeEvent>(info);
@@ -510,13 +464,11 @@ void FfiOHOSAceFrameworkTabsOnTabBarClick(void (*callback)(int32_t index))
         };
         TabsModel::GetInstance()->SetOnTabBarClick(std::move(onTabBarClick));
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsOnAnimationStart(
     void (*callback)(int32_t index, int32_t targetIndex, CJTabsAnimationEvent event))
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto onAnimationStart = [lambda = CJLambda::Create(callback)](
                                     int32_t ngIndex, int32_t ngTargetIndex, const AnimationCallbackInfo& info) {
@@ -534,12 +486,10 @@ void FfiOHOSAceFrameworkTabsOnAnimationStart(
         };
         TabsModel::GetInstance()->SetOnAnimationStart(std::move(onAnimationStart));
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsOnAnimationEnd(void (*callback)(int32_t index, CJTabsAnimationEvent event))
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto onAnimationEnd = [lambda = CJLambda::Create(callback)](int32_t ngIndex, const AnimationCallbackInfo& info) {
             CJTabsAnimationEvent tabsAnimationEvent = {};
@@ -556,12 +506,10 @@ void FfiOHOSAceFrameworkTabsOnAnimationEnd(void (*callback)(int32_t index, CJTab
         };
         TabsModel::GetInstance()->SetOnAnimationEnd(std::move(onAnimationEnd));
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsOnGestureSwipe(void (*callback)(int32_t index, CJTabsAnimationEvent event))
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto onGestureSwipe = [lambda = CJLambda::Create(callback)](int32_t ngIndex, const AnimationCallbackInfo& info) {
             CJTabsAnimationEvent tabsAnimationEvent = {};
@@ -578,13 +526,11 @@ void FfiOHOSAceFrameworkTabsOnGestureSwipe(void (*callback)(int32_t index, CJTab
         };
         TabsModel::GetInstance()->SetOnGestureSwipe(std::move(onGestureSwipe));
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsCustomContentTransition(
     CJTabContentAnimatedTransition (*callback)(int32_t from, int32_t to))
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto onCustomAnimation = [lambda = CJLambda::Create(callback)](
                                      int32_t from, int32_t to) -> TabContentAnimatedTransition {
@@ -612,33 +558,27 @@ void FfiOHOSAceFrameworkTabsCustomContentTransition(
         TabsModel::GetInstance()->SetIsCustomAnimation(true);
         TabsModel::GetInstance()->SetOnCustomAnimation(std::move(onCustomAnimation));
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsCustomAnimationFinishTransition(int64_t id)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto cjTabContentTransitionProxy = FFIData::GetData<CJTabContentTransitionProxy>(id);
         cjTabContentTransitionProxy->finishTransition();
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsOnContentWillChange(bool (*callback)(int32_t currentIndex, int32_t comingIndex))
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto onContentWillChange = [lambda = CJLambda::Create(callback)](int32_t ngCurrentIndex,
                                        int32_t ngComingIndex) -> bool { return lambda(ngCurrentIndex, ngComingIndex); };
         TabsModel::GetInstance()->SetOnContentWillChange(std::move(onContentWillChange));
     )
-    // clang-format on
 }
 
 int64_t FfiOHOSAceFrameworkTabsControllerCtor()
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto ret_ = FFIData::Create<TabsController>();
         return ret_->GetID();
@@ -646,24 +586,20 @@ int64_t FfiOHOSAceFrameworkTabsControllerCtor()
     ELSE_TABS_SUPPORTED(
         return 0;
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsControllerChangeIndex(int64_t selfId, int32_t index)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto self_ = FFIData::GetData<TabsController>(selfId);
         if (self_ != nullptr) {
             self_->ChangeIndex(index);
         }
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsControllerPreloadItems(int64_t selfId, VectorInt32Ptr indices)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto self_ = FFIData::GetData<TabsController>(selfId);
         const auto& indicesArray = *reinterpret_cast<std::vector<int32_t>*>(indices);
@@ -675,13 +611,11 @@ void FfiOHOSAceFrameworkTabsControllerPreloadItems(int64_t selfId, VectorInt32Pt
             self_->PreloadItems(indexSet);
         }
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsControllerSetTabBarTranslate(
     int64_t selfId, Keels::Ace::Framework::CTranslateOptions translate)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto self_ = FFIData::GetData<TabsController>(selfId);
         if (self_ != nullptr) {
@@ -692,12 +626,10 @@ void FfiOHOSAceFrameworkTabsControllerSetTabBarTranslate(
             self_->SetTabBarTranslate(options);
         }
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabsControllerSetTabBarOpacity(int64_t selfId, double opacity)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto self_ = FFIData::GetData<TabsController>(selfId);
         if (self_ != nullptr) {
@@ -705,62 +637,50 @@ void FfiOHOSAceFrameworkTabsControllerSetTabBarOpacity(int64_t selfId, double op
             self_->SetTabBarOpacity(cOpacity);
         }
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabContentCreate()
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabContentModel::GetInstance()->Create();
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabContentPop()
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabContentModel::GetInstance()->Pop();
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabContentSetTabBar(const char* content)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabContentModel::GetInstance()->SetTabBarStyle(TabBarStyle::NOSTYLE);
         TabContentModel::GetInstance()->SetTabBar(content, std::nullopt, std::nullopt, nullptr, true);
         TabContentModel::GetInstance()->SetTabBarWithContent(nullptr);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabContentSetTabBarWithIcon(const char* icon, const char* text)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabContentModel::GetInstance()->SetTabBarStyle(TabBarStyle::NOSTYLE);
         TabContentModel::GetInstance()->SetTabBar(text, icon, std::nullopt, nullptr, false);
         TabContentModel::GetInstance()->SetTabBarWithContent(nullptr);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabContentSetTabBarWithComponent(void (*callback)())
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         TabContentModel::GetInstance()->SetTabBarStyle(TabBarStyle::NOSTYLE);
         TabContentModel::GetInstance()->SetTabBar(
             std::nullopt, std::nullopt, std::nullopt, CJLambda::Create(callback), false);
         TabContentModel::GetInstance()->SetTabBarWithContent(nullptr);
     )
-    // clang-format on
 }
 
-// clang-format off
 IF_TABS_SUPPORTED(
     void SetPadding(CJPadding cjPadding, bool isSubTabStyle)
     {
@@ -1013,11 +933,9 @@ IF_TABS_SUPPORTED(
         TabContentModel::GetInstance()->SetBoard(board);
     }
 )
-// clang-format on
 
 void FfiOHOSAceFrameworkTabContentSetTabBarWithSubTabBarStyle(CJSubTabBarStyle subTabBarStyle)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         std::optional<std::string> contentOpt = subTabBarStyle.content;
 
@@ -1037,12 +955,10 @@ void FfiOHOSAceFrameworkTabContentSetTabBarWithSubTabBarStyle(CJSubTabBarStyle s
         TabContentModel::GetInstance()->SetTabBar(contentOpt, std::nullopt, std::nullopt, nullptr, false);
         TabContentModel::GetInstance()->SetTabBarWithContent(nullptr);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabContentSetTabBarWithBottomTabBarStyle(CJBottomTabBarStyle bottomTabBarStyle)
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         std::optional<std::string> textOpt = std::nullopt;
         if (bottomTabBarStyle.text != nullptr) {
@@ -1075,37 +991,30 @@ void FfiOHOSAceFrameworkTabContentSetTabBarWithBottomTabBarStyle(CJBottomTabBarS
         TabContentModel::GetInstance()->SetTabBar(textOpt, iconOpt, tabBarSymbol, nullptr, false);
         TabContentModel::GetInstance()->SetTabBarWithContent(nullptr);
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabContentOnWillShow(void (*callback)())
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto onWillShow = [lambda = CJLambda::Create(callback)]() { lambda(); };
         TabContentModel::GetInstance()->SetOnWillShow(std::move(onWillShow));
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabContentOnWillHide(void (*callback)())
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto onWillHide = [lambda = CJLambda::Create(callback)]() { lambda(); };
         TabContentModel::GetInstance()->SetOnWillHide(std::move(onWillHide));
     )
-    // clang-format on
 }
 
 void FfiOHOSAceFrameworkTabContentPUCreate(void (*callback)())
 {
-    // clang-format off
     IF_TABS_SUPPORTED(
         auto childBuild = CJLambda::Create(callback);
         TabContentModel::GetInstance()->Create(std::move(childBuild));
     )
-    // clang-format on
 }
 }
-
+// clang-format on

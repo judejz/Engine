@@ -299,4 +299,3 @@ void FfiOHOSAceFrameworkAlphabetIndexerEnableHapticFeedback(bool state)
     // clang-format on
 }
 }
-

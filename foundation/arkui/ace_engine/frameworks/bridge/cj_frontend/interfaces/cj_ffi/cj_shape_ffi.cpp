@@ -57,7 +57,7 @@ void FfiOHOSAceFrameworkShapeCreate()
 
 void FfiOHOSAceFrameworkShapeCreateWithPixelMap(int64_t pixelMapId)
 {
-// clang-format off
+    // clang-format off
 IF_SHAPE_SUPPORTED(
     // [TODO] support pixelMap
     // #ifndef _NON_OHOS_
@@ -88,7 +88,7 @@ IF_SHAPE_SUPPORTED(
     //     ShapeModel::GetInstance()->InitBox(pixMapOhos);
     // #endif
 )
-// clang-format on
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkShapeSetViewPort(FFIAtCViewPort viewPort)
