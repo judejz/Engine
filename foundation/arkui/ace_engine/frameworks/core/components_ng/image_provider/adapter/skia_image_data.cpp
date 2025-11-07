@@ -20,6 +20,7 @@
 
 #include "base/image/image_source.h"
 #include "base/utils/system_properties.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/image_provider/adapter/skia_svg_dom.h"
 #ifdef SVG_DOM_SUPPORTED
 #include "core/components_ng/svg/svg_dom.h"
@@ -71,21 +72,24 @@ RefPtr<SvgDomBase> SkiaImageData::MakeSvgDom(const std::optional<Color>& svgFill
     if (SystemProperties::GetSvgMode() <= 0) {
         return SkiaSvgDom::CreateSkiaSvgDom(*svgStream, svgFillColor);
     }
-#ifdef SVG_DOM_SUPPORTED
-    auto svgDom_ = SvgDom::CreateSvgDom(*svgStream, svgFillColor);
-    if (!svgDom_) {
+    // clang-format off
+    IF_SVG_DOM_SUPPORTED(
+        auto svgDom_ = SvgDom::CreateSvgDom(*svgStream, svgFillColor);
+        if (!svgDom_) {
+            return nullptr;
+        }
+        svgDom_->SetFuncNormalizeToPx(
+            [pipeline = WeakPtr(PipelineContext::GetCurrentContext())](const Dimension& value) -> double {
+                auto context = pipeline.Upgrade();
+                CHECK_NULL_RETURN(context, 0.0);
+                return context->NormalizeToPx(value);
+            });
+        return svgDom_;
+    )
+    ELSE_SVG_DOM_SUPPORTED(
         return nullptr;
-    }
-    svgDom_->SetFuncNormalizeToPx(
-        [pipeline = WeakPtr(PipelineContext::GetCurrentContext())](const Dimension& value) -> double {
-            auto context = pipeline.Upgrade();
-            CHECK_NULL_RETURN(context, 0.0);
-            return context->NormalizeToPx(value);
-        });
-    return svgDom_;
-#else
-    return nullptr;
-#endif
+    )
+    // clang-format on
 }
 
 std::pair<SizeF, int32_t> SkiaImageData::Parse() const

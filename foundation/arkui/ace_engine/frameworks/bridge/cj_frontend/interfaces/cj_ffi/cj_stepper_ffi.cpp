@@ -18,6 +18,7 @@
 #include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#include "core/components_ng/components_support.h"
 #ifdef STEPPER_SUPPORTED
 #include "core/components_ng/pattern/stepper/stepper_model_ng.h"
 #endif
@@ -28,43 +29,55 @@ using namespace Keels::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkStepperCreate(uint32_t value)
 {
-#ifdef STEPPER_SUPPORTED
-    StepperModel::GetInstance()->Create(value);
-#endif
+    // clang-format off
+    IF_STEPPER_SUPPORTED(
+        StepperModel::GetInstance()->Create(value);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkStepperOnFinish(void (*callback)())
 {
-#ifdef STEPPER_SUPPORTED
-    StepperModel::GetInstance()->SetOnFinish(CJLambda::Create(callback));
-#endif
+    // clang-format off
+    IF_STEPPER_SUPPORTED(
+        StepperModel::GetInstance()->SetOnFinish(CJLambda::Create(callback));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkStepperOnSkip(void (*callback)())
 {
-#ifdef STEPPER_SUPPORTED
-    StepperModel::GetInstance()->SetOnSkip(CJLambda::Create(callback));
-#endif
+    // clang-format off
+    IF_STEPPER_SUPPORTED(
+        StepperModel::GetInstance()->SetOnSkip(CJLambda::Create(callback));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkStepperOnChange(void (*callback)(int32_t prevIndex, int32_t index))
 {
-#ifdef STEPPER_SUPPORTED
-    StepperModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
-#endif
+    // clang-format off
+    IF_STEPPER_SUPPORTED(
+        StepperModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkStepperOnNext(void (*callback)(int32_t index, int32_t pendingIndex))
 {
-#ifdef STEPPER_SUPPORTED
-    StepperModel::GetInstance()->SetOnNext(CJLambda::Create(callback));
-#endif
+    // clang-format off
+    IF_STEPPER_SUPPORTED(
+        StepperModel::GetInstance()->SetOnNext(CJLambda::Create(callback));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkStepperOnPrevious(void (*callback)(int32_t index, int32_t pendingIndex))
 {
-#ifdef STEPPER_SUPPORTED
-    StepperModel::GetInstance()->SetOnPrevious(CJLambda::Create(callback));
-#endif
+    // clang-format off
+    IF_STEPPER_SUPPORTED(
+        StepperModel::GetInstance()->SetOnPrevious(CJLambda::Create(callback));
+    )
+    // clang-format on
 }
 }

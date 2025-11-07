@@ -32,6 +32,7 @@
 #include "core/components/common/layout/grid_system_manager.h"
 #include "core/components/container_modal/container_modal_constants.h"
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/event/click_event.h"
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/gestures/recognizers/click_recognizer.h"
@@ -777,16 +778,18 @@ void GestureEventHub::HandleOnDragStart(const GestureEvent& info)
         auto rectCenter = frameNode->GetPaintRectCenter();
         frameNodeOffset_ = OffsetF(
             rectCenter.GetX() - frameNodeSize_.Width() / 2.0f, rectCenter.GetY() - frameNodeSize_.Height() / 2.0f);
-#ifdef WEB_SUPPORTED
-        if (frameTag == V2::WEB_ETS_TAG) {
-            auto webPattern = frameNode->GetPattern<WebPattern>();
-            if (webPattern) {
-                frameNodeOffset_.SetX(frameNodeOffset_.GetX() + webPattern->GetDragOffset().GetX());
-                frameNodeOffset_.SetY(frameNodeOffset_.GetY() + webPattern->GetDragOffset().GetY());
-                frameNodeSize_ = webPattern->GetDragPixelMapSize();
+        // clang-format off
+        IF_WEB_SUPPORTED(
+            if (frameTag == V2::WEB_ETS_TAG) {
+                auto webPattern = frameNode->GetPattern<WebPattern>();
+                if (webPattern) {
+                    frameNodeOffset_.SetX(frameNodeOffset_.GetX() + webPattern->GetDragOffset().GetX());
+                    frameNodeOffset_.SetY(frameNodeOffset_.GetY() + webPattern->GetDragOffset().GetY());
+                    frameNodeSize_ = webPattern->GetDragPixelMapSize();
+                }
             }
-        }
-#endif
+        )
+        // clang-format on
     }
     /*
      * Users may remove frameNode in the js callback function "onDragStart "triggered below,

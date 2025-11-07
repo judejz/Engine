@@ -28,6 +28,7 @@
 #include "core/components/theme/shadow_theme.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/inspector.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/components_ng/event/gesture_info.h"
 #include "core/components_ng/gestures/recognizers/long_press_recognizer.h"
@@ -827,13 +828,15 @@ void DragEventActuator::SetFilter(const RefPtr<DragEventActuator>& actuator)
     CHECK_NULL_VOID(manager);
     if (!manager->GetHasFilter() && !manager->GetIsOnAnimation()) {
         if (frameNode->GetTag() == V2::WEB_ETS_TAG) {
-#ifdef WEB_SUPPORTED
-            auto webPattern = frameNode->GetPattern<WebPattern>();
-            CHECK_NULL_VOID(webPattern);
-            bool isWebmageDrag = webPattern->IsImageDrag();
-            WebInfoType type = webPattern->GetWebInfoType();
-            CHECK_NULL_VOID(isWebmageDrag && type == WebInfoType::TYPE_MOBILE);
-#endif
+            // clang-format off
+            IF_WEB_SUPPORTED(
+                auto webPattern = frameNode->GetPattern<WebPattern>();
+                CHECK_NULL_VOID(webPattern);
+                bool isWebmageDrag = webPattern->IsImageDrag();
+                WebInfoType type = webPattern->GetWebInfoType();
+                CHECK_NULL_VOID(isWebmageDrag && type == WebInfoType::TYPE_MOBILE);
+            )
+            // clang-format on
         } else {
             bool isBindOverlayValue = frameNode->GetLayoutProperty()->GetIsBindOverlayValue(false);
             CHECK_NULL_VOID(isBindOverlayValue && SystemProperties::GetDeviceType() == DeviceType::PHONE);
@@ -888,16 +891,18 @@ OffsetF DragEventActuator::GetFloatImageOffset(const RefPtr<FrameNode>& frameNod
     }
     auto offsetX = centerPosition.GetX() - width / 2.0f;
     auto offsetY = centerPosition.GetY() - height / 2.0f;
-#ifdef WEB_SUPPORTED
-    if (frameNode->GetTag() == V2::WEB_ETS_TAG) {
-        auto webPattern = frameNode->GetPattern<WebPattern>();
-        if (webPattern) {
-            auto offsetToWindow = frameNode->GetPaintRectOffset();
-            offsetX = offsetToWindow.GetX() + webPattern->GetDragOffset().GetX();
-            offsetY = offsetToWindow.GetY() + webPattern->GetDragOffset().GetY();
+    // clang-format off
+    IF_WEB_SUPPORTED(
+        if (frameNode->GetTag() == V2::WEB_ETS_TAG) {
+            auto webPattern = frameNode->GetPattern<WebPattern>();
+            if (webPattern) {
+                auto offsetToWindow = frameNode->GetPaintRectOffset();
+                offsetX = offsetToWindow.GetX() + webPattern->GetDragOffset().GetX();
+                offsetY = offsetToWindow.GetY() + webPattern->GetDragOffset().GetY();
+            }
         }
-    }
-#endif
+    )
+    // clang-format on
     // Check web tag.
     auto pipelineContext = PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(pipelineContext, OffsetF());
@@ -2008,15 +2013,17 @@ bool DragEventActuator::IsSelectedItemNode(const RefPtr<UINode>& uiNode)
     if (!isAllowedDrag) {
         return false;
     }
-#ifdef GRID_SUPPORTED
-    if (frameNode->GetTag() == V2::GRID_ITEM_ETS_TAG) {
-        auto itemPattern = frameNode->GetPattern<GridItemPattern>();
-        CHECK_NULL_RETURN(itemPattern, false);
-        if (itemPattern->IsSelected()) {
-            return true;
+    // clang-format off
+    IF_GRID_SUPPORTED(
+        if (frameNode->GetTag() == V2::GRID_ITEM_ETS_TAG) {
+            auto itemPattern = frameNode->GetPattern<GridItemPattern>();
+            CHECK_NULL_RETURN(itemPattern, false);
+            if (itemPattern->IsSelected()) {
+                return true;
+            }
         }
-    }
-#endif
+    )
+    // clang-format on
     if (frameNode->GetTag() == V2::LIST_ITEM_ETS_TAG) {
         auto itemPattern = frameNode->GetPattern<ListItemPattern>();
         CHECK_NULL_RETURN(itemPattern, false);

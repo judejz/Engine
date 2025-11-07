@@ -17,6 +17,7 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#include "core/components_ng/components_support.h"
 #ifdef STEPPER_SUPPORTED
 #include "core/components_ng/pattern/stepper/stepper_item_model_ng.h"
 #endif
@@ -24,38 +25,48 @@
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
 
-#ifdef STEPPER_SUPPORTED
-namespace {
-const std::vector<std::string> ITEM_STATUS = { "normal", "disabled", "waiting", "skip" };
-}
-#endif
+// clang-format off
+IF_STEPPER_SUPPORTED(
+    namespace {
+    const std::vector<std::string> ITEM_STATUS = { "normal", "disabled", "waiting", "skip" };
+    }
+)
+// clang-format on
 
 extern "C" {
 void FfiOHOSAceFrameworkStepperItemCreate()
 {
-#ifdef STEPPER_SUPPORTED
-    StepperItemModel::GetInstance()->Create();
-#endif
+    // clang-format off
+    IF_STEPPER_SUPPORTED(
+        StepperItemModel::GetInstance()->Create();
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkStepperItemSetPrevLabel(const char* value)
 {
-#ifdef STEPPER_SUPPORTED
-    StepperItemModel::GetInstance()->SetPrevLabel(value);
-#endif
+    // clang-format off
+    IF_STEPPER_SUPPORTED(
+        StepperItemModel::GetInstance()->SetPrevLabel(value);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkStepperItemSetNextLabel(const char* value)
 {
-#ifdef STEPPER_SUPPORTED
-    StepperItemModel::GetInstance()->SetNextLabel(value);
-#endif
+    // clang-format off
+    IF_STEPPER_SUPPORTED(
+        StepperItemModel::GetInstance()->SetNextLabel(value);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkStepperItemSetStatus(uint32_t value)
 {
-#ifdef STEPPER_SUPPORTED
-    StepperItemModel::GetInstance()->SetStatus(ITEM_STATUS[value]);
-#endif
+    // clang-format off
+    IF_STEPPER_SUPPORTED(
+        StepperItemModel::GetInstance()->SetStatus(ITEM_STATUS[value]);
+    )
+    // clang-format on
 }
 }

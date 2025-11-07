@@ -24,24 +24,26 @@
 #include "core/components_v2/pattern_lock/pattern_lock_theme.h"
 #include "ffi_remote_data.h"
 
-#ifdef PATTERNLOCK_SUPPORTED
-namespace Keels::Ace::Framework {
-class ACE_EXPORT NativePatternLockController : public Keels::FFI::FFIData {
-    DECL_TYPE(NativePatternLockController, Keels::FFI::FFIData)
-public:
-    NativePatternLockController();
+// clang-format off
+IF_PATTERNLOCK_SUPPORTED(
+    namespace Keels::Ace::Framework {
+    class ACE_EXPORT NativePatternLockController : public Keels::FFI::FFIData {
+        DECL_TYPE(NativePatternLockController, Keels::FFI::FFIData)
+    public:
+        NativePatternLockController();
 
-    void Reset();
-    void SetController(const RefPtr<V2::PatternLockController>& controller)
-    {
-        controller_ = controller;
-    }
+        void Reset();
+        void SetController(const RefPtr<V2::PatternLockController>& controller)
+        {
+            controller_ = controller;
+        }
 
-private:
-    RefPtr<V2::PatternLockController> controller_;
-};
-} // namespace Keels::Ace::Framework
-#endif
+    private:
+        RefPtr<V2::PatternLockController> controller_;
+    };
+    } // namespace Keels::Ace::Framework
+)
+// clang-format on
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkPatternLockCreate(int64_t controller);

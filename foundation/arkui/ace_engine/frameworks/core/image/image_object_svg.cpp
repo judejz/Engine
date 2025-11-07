@@ -14,17 +14,21 @@
  */
 
 #include <memory>
+#include "core/components_ng/components_support.h"
 #include "core/image/image_object.h"
 
 namespace Keels::Ace {
 RefPtr<ImageObject> GetImageSvgDomObj(ImageSourceInfo source, const std::unique_ptr<SkMemoryStream>& svgStream,
     const RefPtr<PipelineBase>& context, std::optional<Color>& color)
 {
-#ifdef SVG_DOM_SUPPORTED
-    auto svgDom = SvgDom::CreateSvgDom(*svgStream, AceType::DynamicCast<PipelineContext>(context), color);
-    return svgDom ? AceType::MakeRefPtr<SvgImageObject>(source, Size(), 1, svgDom) : nullptr;
-#else
-    return nullptr;
-#endif
+    // clang-format off
+    IF_SVG_DOM_SUPPORTED(
+        auto svgDom = SvgDom::CreateSvgDom(*svgStream, AceType::DynamicCast<PipelineContext>(context), color);
+        return svgDom ? AceType::MakeRefPtr<SvgImageObject>(source, Size(), 1, svgDom) : nullptr;
+    )
+    ELSE_SVG_DOM_SUPPORTED(
+        return nullptr;
+    )
+    // clang-format on
 }
 } // namespace Keels::Ace

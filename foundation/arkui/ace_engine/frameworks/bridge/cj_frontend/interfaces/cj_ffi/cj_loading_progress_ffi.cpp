@@ -23,39 +23,49 @@ using namespace Keels::Ace;
 extern "C" {
 void FfiOHOSAceFrameworkLoadingProgressCreate()
 {
-#ifdef LOADING_PROGRESS_SUPPORTED
-    LoadingProgressModel::GetInstance()->Create();
-#endif
+    // clang-format off
+    IF_LOADING_PROGRESS_SUPPORTED(
+        LoadingProgressModel::GetInstance()->Create();
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkLoadingProgressSetColor(uint32_t progressColor)
 {
-#ifdef LOADING_PROGRESS_SUPPORTED
-    LoadingProgressModel::GetInstance()->SetColor(Color(progressColor));
-#endif
+    // clang-format off
+    IF_LOADING_PROGRESS_SUPPORTED(
+        LoadingProgressModel::GetInstance()->SetColor(Color(progressColor));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkLoadingProgressSetEnableLoading(bool enable)
 {
-#ifdef LOADING_PROGRESS_SUPPORTED
-    LoadingProgressModel::GetInstance()->SetEnableLoading(enable);
-#endif
+    // clang-format off
+    IF_LOADING_PROGRESS_SUPPORTED(
+        LoadingProgressModel::GetInstance()->SetEnableLoading(enable);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkLoadingProgressForegroundColor(uint32_t color)
 {
-#ifdef LOADING_PROGRESS_SUPPORTED
-    LoadingProgressModel::GetInstance()->SetColor(Color(color));
-#endif
+    // clang-format off
+    IF_LOADING_PROGRESS_SUPPORTED(
+        LoadingProgressModel::GetInstance()->SetColor(Color(color));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkLoadingProgressForegroundColorStrategy(char* strategy)
 {
-#ifdef LOADING_PROGRESS_SUPPORTED
-    if (strcmp(strategy, "invert") == 0) {
-        ForegroundColorStrategy cStrategy = ForegroundColorStrategy::INVERT;
-        ViewAbstractModel::GetInstance()->SetForegroundColorStrategy(cStrategy);
-    }
-#endif
+    // clang-format off
+    IF_LOADING_PROGRESS_SUPPORTED(
+        if (strcmp(strategy, "invert") == 0) {
+            ForegroundColorStrategy cStrategy = ForegroundColorStrategy::INVERT;
+            ViewAbstractModel::GetInstance()->SetForegroundColorStrategy(cStrategy);
+        }
+    )
+    // clang-format on
 }
 }

@@ -23,61 +23,71 @@ using namespace Keels::Ace;
 using namespace Keels::Ace::NG;
 using namespace Keels::Ace::Framework;
 
-#ifdef PROGRESS_COMPONENTS_SUPPORTED
-namespace {
-const std::vector<ProgressType> PROGRESS_TYPES = { ProgressType::LINEAR, ProgressType::RING, ProgressType::MOON,
-    ProgressType::SCALE, ProgressType::CAPSULE };
+// clang-format off
+IF_PROGRESS_COMPONENTS_SUPPORTED(
+    namespace {
+    const std::vector<ProgressType> PROGRESS_TYPES = { ProgressType::LINEAR, ProgressType::RING, ProgressType::MOON,
+        ProgressType::SCALE, ProgressType::CAPSULE };
 
-const std::vector<NG::ProgressType> PROGRESS_TYPES_NG = { NG::ProgressType::LINEAR, NG::ProgressType::RING,
-    NG::ProgressType::MOON, NG::ProgressType::SCALE, NG::ProgressType::CAPSULE };
+    const std::vector<NG::ProgressType> PROGRESS_TYPES_NG = { NG::ProgressType::LINEAR, NG::ProgressType::RING,
+        NG::ProgressType::MOON, NG::ProgressType::SCALE, NG::ProgressType::CAPSULE };
 
-} // namespace
-#endif
+    } // namespace
+)
+// clang-format on
 
 extern "C" {
 void FfiOHOSAceFrameworkProgressCreate(double value, double total, int32_t type)
 {
-#ifdef PROGRESS_COMPONENTS_SUPPORTED
-    if (!Utils::CheckParamsValid(type, PROGRESS_TYPES.size())) {
-        LOGE("invalid value for progress type");
-        return;
-    }
+    // clang-format off
+    IF_PROGRESS_COMPONENTS_SUPPORTED(
+        if (!Utils::CheckParamsValid(type, PROGRESS_TYPES.size())) {
+            LOGE("invalid value for progress type");
+            return;
+        }
 
-    double realValue = value;
-    if (value > total) {
-        realValue = total;
-    } else if (value < 0) {
-        realValue = 0;
-    }
+        double realValue = value;
+        if (value > total) {
+            realValue = total;
+        } else if (value < 0) {
+            realValue = 0;
+        }
 
-    ProgressModel::GetInstance()->Create(0.0, realValue, 0.0, total, PROGRESS_TYPES_NG[type]);
-#endif
+        ProgressModel::GetInstance()->Create(0.0, realValue, 0.0, total, PROGRESS_TYPES_NG[type]);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkProgressSetValue(double value)
 {
-#ifdef PROGRESS_COMPONENTS_SUPPORTED
-    double realValue = value;
-    if (value < 0) {
-        realValue = 0;
-    }
+    // clang-format off
+    IF_PROGRESS_COMPONENTS_SUPPORTED(
+        double realValue = value;
+        if (value < 0) {
+            realValue = 0;
+        }
 
-    ProgressModel::GetInstance()->SetValue(realValue);
-#endif
+        ProgressModel::GetInstance()->SetValue(realValue);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkProgressSetColor(uint32_t color)
 {
-#ifdef PROGRESS_COMPONENTS_SUPPORTED
-    ProgressModel::GetInstance()->SetColor(Color(color));
-#endif
+    // clang-format off
+    IF_PROGRESS_COMPONENTS_SUPPORTED(
+        ProgressModel::GetInstance()->SetColor(Color(color));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkProgressSetBackgroundColor(uint32_t color)
 {
-#ifdef PROGRESS_COMPONENTS_SUPPORTED
-    ProgressModel::GetInstance()->SetBackgroundColor(Color(color));
-#endif
+    // clang-format off
+    IF_PROGRESS_COMPONENTS_SUPPORTED(
+        ProgressModel::GetInstance()->SetBackgroundColor(Color(color));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkProgressSetGradientColor(
@@ -109,14 +119,16 @@ void FfiOHOSAceFrameworkProgressSetGradientColor(
 void FfiOHOSAceFrameworkProgressSetStyle(
     double strokeWidth, int32_t strokeWidthUnit, int32_t scaleCount, double scaleWidth, int32_t scaleWidthUnit)
 {
-#ifdef PROGRESS_COMPONENTS_SUPPORTED
-    Dimension strokeWidthValue(strokeWidth, static_cast<DimensionUnit>(strokeWidthUnit));
-    Dimension scaleWidthValue(scaleWidth, static_cast<DimensionUnit>(scaleWidthUnit));
+    // clang-format off
+    IF_PROGRESS_COMPONENTS_SUPPORTED(
+        Dimension strokeWidthValue(strokeWidth, static_cast<DimensionUnit>(strokeWidthUnit));
+        Dimension scaleWidthValue(scaleWidth, static_cast<DimensionUnit>(scaleWidthUnit));
 
-    ProgressModel::GetInstance()->SetStrokeWidth(strokeWidthValue);
-    ProgressModel::GetInstance()->SetScaleCount(scaleCount);
-    ProgressModel::GetInstance()->SetScaleWidth(scaleWidthValue);
-#endif
+        ProgressModel::GetInstance()->SetStrokeWidth(strokeWidthValue);
+        ProgressModel::GetInstance()->SetScaleCount(scaleCount);
+        ProgressModel::GetInstance()->SetScaleWidth(scaleWidthValue);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkProgressSetLinearStyle(LinearStyle linearStyle)

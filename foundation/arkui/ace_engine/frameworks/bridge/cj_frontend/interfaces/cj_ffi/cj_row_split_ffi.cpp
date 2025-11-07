@@ -19,6 +19,7 @@
 #include "bridge/common/utils/utils.h"
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/common/container.h"
+#include "core/components_ng/components_support.h"
 #ifdef LINEAR_SPLIT_SUPPORTED
 #include "core/components_ng/pattern/linear_split/linear_split_model.h"
 #endif
@@ -31,34 +32,42 @@ using namespace Keels::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkRowSplitCreate()
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    LinearSplitModel::GetInstance()->Create(NG::SplitType::ROW_SPLIT);
-#endif
+    // clang-format off
+    IF_LINEAR_SPLIT_SUPPORTED(
+        LinearSplitModel::GetInstance()->Create(NG::SplitType::ROW_SPLIT);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkRowSplitResizeable(bool resizeable)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::ROW_SPLIT, resizeable);
-#endif
+    // clang-format off
+    IF_LINEAR_SPLIT_SUPPORTED(
+        LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::ROW_SPLIT, resizeable);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkRowSplitClip(bool isClip)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    ViewAbstractModel::GetInstance()->SetClipEdge(isClip);
-#endif
+    // clang-format off
+    IF_LINEAR_SPLIT_SUPPORTED(
+        ViewAbstractModel::GetInstance()->SetClipEdge(isClip);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkRowSplitClipByShape(int64_t shapeId)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
-    if (context != nullptr) {
-        ViewAbstractModel::GetInstance()->SetClipShape(context->GetBasicShape());
-    } else {
-        LOGE("set clip error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
-    }
-#endif
+    // clang-format off
+    IF_LINEAR_SPLIT_SUPPORTED(
+        auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
+        if (context != nullptr) {
+            ViewAbstractModel::GetInstance()->SetClipShape(context->GetBasicShape());
+        } else {
+            LOGE("set clip error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
+        }
+    )
+    // clang-format on
 }
 }

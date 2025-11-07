@@ -21,6 +21,7 @@
 #include "core/components/common/layout/grid_system_manager.h"
 #include "core/components/select/select_theme.h"
 #include "core/components_ng/base/ui_node.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_ng/pattern/menu/menu_pattern.h"
 #include "core/components_ng/pattern/option/option_paint_property.h"
@@ -522,32 +523,35 @@ void OptionPattern::SetAccessibilityAction()
 
 float OptionPattern::GetSelectOptionWidth()
 {
-#ifdef GRID_SUPPORTED
-    RefPtr<GridColumnInfo> columnInfo = GridSystemManager::GetInstance().GetInfoByType(GridColumnType::MENU);
-    auto parent = columnInfo->GetParent();
-    CHECK_NULL_RETURN(parent, MIN_OPTION_WIDTH.ConvertToPx());
-    parent->BuildColumnWidth();
-    auto defaultWidth = static_cast<float>(columnInfo->GetWidth(COLUMN_NUM)) - OPTION_MARGIN.ConvertToPx();
-    auto optionNode = GetHost();
-    CHECK_NULL_RETURN(optionNode, MIN_OPTION_WIDTH.ConvertToPx());
-    float finalWidth = MIN_OPTION_WIDTH.ConvertToPx();
+    // clang-format off
+    IF_GRID_SUPPORTED(
+        RefPtr<GridColumnInfo> columnInfo = GridSystemManager::GetInstance().GetInfoByType(GridColumnType::MENU);
+        auto parent = columnInfo->GetParent();
+        CHECK_NULL_RETURN(parent, MIN_OPTION_WIDTH.ConvertToPx());
+        parent->BuildColumnWidth();
+        auto defaultWidth = static_cast<float>(columnInfo->GetWidth(COLUMN_NUM)) - OPTION_MARGIN.ConvertToPx();
+        auto optionNode = GetHost();
+        CHECK_NULL_RETURN(optionNode, MIN_OPTION_WIDTH.ConvertToPx());
+        float finalWidth = MIN_OPTION_WIDTH.ConvertToPx();
 
-    if (IsWidthModifiedBySelect()) {
-        auto optionPatintProperty = optionNode->GetPaintProperty<OptionPaintProperty>();
-        CHECK_NULL_RETURN(optionPatintProperty, MIN_OPTION_WIDTH.ConvertToPx());
-        auto selectmodifiedwidth = optionPatintProperty->GetSelectModifiedWidth();
-        finalWidth = selectmodifiedwidth.value();
-    } else {
-        finalWidth = defaultWidth;
-    }
+        if (IsWidthModifiedBySelect()) {
+            auto optionPatintProperty = optionNode->GetPaintProperty<OptionPaintProperty>();
+            CHECK_NULL_RETURN(optionPatintProperty, MIN_OPTION_WIDTH.ConvertToPx());
+            auto selectmodifiedwidth = optionPatintProperty->GetSelectModifiedWidth();
+            finalWidth = selectmodifiedwidth.value();
+        } else {
+            finalWidth = defaultWidth;
+        }
 
-    if (finalWidth < MIN_OPTION_WIDTH.ConvertToPx()) {
-        finalWidth = defaultWidth;
-    }
+        if (finalWidth < MIN_OPTION_WIDTH.ConvertToPx()) {
+            finalWidth = defaultWidth;
+        }
 
-    return finalWidth;
-#else
-    return MIN_OPTION_WIDTH.ConvertToPx();
-#endif
+        return finalWidth;
+    )
+    ELSE_GRID_SUPPORTED(
+        return MIN_OPTION_WIDTH.ConvertToPx();
+    )
+    // clang-format on
 }
 } // namespace Keels::Ace::NG

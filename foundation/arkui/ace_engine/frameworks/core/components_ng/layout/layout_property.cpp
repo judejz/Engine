@@ -23,6 +23,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/base/ui_node.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/property/calc_length.h"
 #include "core/components_ng/property/layout_constraint.h"
 #include "core/components_ng/property/measure_utils.h"
@@ -116,9 +117,11 @@ void LayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspect
     ACE_PROPERTY_TO_JSON_VALUE(positionProperty_, PositionProperty);
     magicItemProperty_.ToJsonValue(json, filter);
     ACE_PROPERTY_TO_JSON_VALUE(flexItemProperty_, FlexItemProperty);
-#ifdef GRID_SUPPORTED
-    ACE_PROPERTY_TO_JSON_VALUE(gridProperty_, GridProperty);
-#endif
+    // clang-format off
+    IF_GRID_SUPPORTED(
+        ACE_PROPERTY_TO_JSON_VALUE(gridProperty_, GridProperty);
+    )
+    // clang-format on
     /* no fixed attr below, just return */
     if (filter.IsFastFilter()) {
         return;
@@ -244,11 +247,13 @@ void LayoutProperty::UpdateLayoutProperty(const LayoutProperty* layoutProperty)
 {
     CHECK_NULL_VOID(layoutProperty);
     layoutConstraint_ = layoutProperty->layoutConstraint_;
-#ifdef GRID_SUPPORTED
-    if (layoutProperty->gridProperty_) {
-        gridProperty_ = std::make_unique<GridProperty>(*layoutProperty->gridProperty_);
-    }
-#endif
+    // clang-format off
+    IF_GRID_SUPPORTED(
+        if (layoutProperty->gridProperty_) {
+            gridProperty_ = std::make_unique<GridProperty>(*layoutProperty->gridProperty_);
+        }
+    )
+    // clang-format on
     if (layoutProperty->calcLayoutConstraint_) {
         calcLayoutConstraint_ = std::make_unique<MeasureProperty>(*layoutProperty->calcLayoutConstraint_);
     }
@@ -421,68 +426,75 @@ void LayoutProperty::CheckAspectRatio()
 
 void LayoutProperty::BuildGridProperty(const RefPtr<FrameNode>& host)
 {
-#ifdef GRID_SUPPORTED
-    CHECK_NULL_VOID(gridProperty_);
-    auto parent = host->GetAncestorNodeOfFrame();
-    while (parent) {
-        if (parent->GetTag() == V2::GRIDCONTAINER_ETS_TAG) {
-            auto containerLayout = parent->GetLayoutProperty();
-            gridProperty_->UpdateContainer(containerLayout, host);
-            UpdateUserDefinedIdealSize(CalcSize(CalcLength(gridProperty_->GetWidth()), std::nullopt));
-            break;
+    // clang-format off
+    IF_GRID_SUPPORTED(
+        CHECK_NULL_VOID(gridProperty_);
+        auto parent = host->GetAncestorNodeOfFrame();
+        while (parent) {
+            if (parent->GetTag() == V2::GRIDCONTAINER_ETS_TAG) {
+                auto containerLayout = parent->GetLayoutProperty();
+                gridProperty_->UpdateContainer(containerLayout, host);
+                UpdateUserDefinedIdealSize(CalcSize(CalcLength(gridProperty_->GetWidth()), std::nullopt));
+                break;
+            }
+            parent = parent->GetAncestorNodeOfFrame();
         }
-        parent = parent->GetAncestorNodeOfFrame();
-    }
-#endif
+    )
+    // clang-format on
 }
 
 void LayoutProperty::UpdateGridProperty(std::optional<int32_t> span, std::optional<int32_t> offset, GridSizeType type)
 {
-#ifdef GRID_SUPPORTED
-    if (!gridProperty_) {
-        gridProperty_ = std::make_unique<GridProperty>();
-    }
+    // clang-format off
+    IF_GRID_SUPPORTED(
+        if (!gridProperty_) {
+            gridProperty_ = std::make_unique<GridProperty>();
+        }
 
-    bool isSpanUpdated = (span.has_value() && gridProperty_->UpdateSpan(span.value(), type));
-    bool isOffsetUpdated = (offset.has_value() && gridProperty_->UpdateOffset(offset.value(), type));
-    if (isSpanUpdated || isOffsetUpdated) {
-        propertyChangeFlag_ = propertyChangeFlag_ | PROPERTY_UPDATE_MEASURE;
-    }
-#endif
+        bool isSpanUpdated = (span.has_value() && gridProperty_->UpdateSpan(span.value(), type));
+        bool isOffsetUpdated = (offset.has_value() && gridProperty_->UpdateOffset(offset.value(), type));
+        if (isSpanUpdated || isOffsetUpdated) {
+            propertyChangeFlag_ = propertyChangeFlag_ | PROPERTY_UPDATE_MEASURE;
+        }
+    )
+    // clang-format on
 }
 
 bool LayoutProperty::UpdateGridOffset(const RefPtr<FrameNode>& host)
 {
-#ifdef GRID_SUPPORTED
-    CHECK_NULL_RETURN(gridProperty_, false);
-    auto optOffset = gridProperty_->GetOffset();
-    if (optOffset == UNDEFINED_DIMENSION) {
-        return false;
-    }
+    // clang-format off
+    IF_GRID_SUPPORTED(
+        CHECK_NULL_RETURN(gridProperty_, false);
+        auto optOffset = gridProperty_->GetOffset();
+        if (optOffset == UNDEFINED_DIMENSION) {
+            return false;
+        }
 
-    RefPtr<FrameNode> parent = host->GetAncestorNodeOfFrame();
-    if (!parent) {
-        return false;
-    }
-    auto parentOffset = parent->GetOffsetRelativeToWindow();
-    auto globalOffset = gridProperty_->GetContainerPosition();
+        RefPtr<FrameNode> parent = host->GetAncestorNodeOfFrame();
+        if (!parent) {
+            return false;
+        }
+        auto parentOffset = parent->GetOffsetRelativeToWindow();
+        auto globalOffset = gridProperty_->GetContainerPosition();
 
-    OffsetF offset(optOffset.ConvertToPx(), 0);
-    offset = offset + globalOffset - parentOffset;
-    const auto& geometryNode = host->GetGeometryNode();
-    if (offset.GetX() == geometryNode->GetFrameOffset().GetX()) {
+        OffsetF offset(optOffset.ConvertToPx(), 0);
+        offset = offset + globalOffset - parentOffset;
+        const auto& geometryNode = host->GetGeometryNode();
+        if (offset.GetX() == geometryNode->GetFrameOffset().GetX()) {
+            return false;
+        }
+        offset.SetY(geometryNode->GetFrameOffset().GetY());
+        geometryNode->SetFrameOffset(offset);
+        auto renderContext = host->GetRenderContext();
+        if (renderContext) {
+            renderContext->SavePaintRect();
+        }
+        return true;
+    )
+    ELSE_GRID_SUPPORTED(
         return false;
-    }
-    offset.SetY(geometryNode->GetFrameOffset().GetY());
-    geometryNode->SetFrameOffset(offset);
-    auto renderContext = host->GetRenderContext();
-    if (renderContext) {
-        renderContext->SavePaintRect();
-    }
-    return true;
-#else
-    return false;
-#endif
+    )
+    // clang-format on
 }
 
 void LayoutProperty::CheckSelfIdealSize(const LayoutConstraintF& parentConstraint, const SizeF& originMax)
@@ -1166,10 +1178,12 @@ void LayoutProperty::UpdateLayoutConstraint(const RefPtr<LayoutProperty>& layout
 {
     layoutConstraint_ = layoutProperty->layoutConstraint_;
     contentConstraint_ = layoutProperty->contentConstraint_;
-#ifdef GRID_SUPPORTED
-    gridProperty_ =
-        (layoutProperty->gridProperty_) ? std::make_unique<GridProperty>(*layoutProperty->gridProperty_) : nullptr;
-#endif
+    // clang-format off
+    IF_GRID_SUPPORTED(
+        gridProperty_ =
+            (layoutProperty->gridProperty_) ? std::make_unique<GridProperty>(*layoutProperty->gridProperty_) : nullptr;
+    )
+    // clang-format on
 }
 
 void LayoutProperty::UpdateVisibility(const VisibleType& value, bool allowTransition)

@@ -28,6 +28,7 @@
 #include "core/common/container.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/components/select/select_theme.h"
+#include "core/components_ng/components_support.h"
 
 namespace Keels::Ace {
 
@@ -453,182 +454,207 @@ void SubwindowManager::SetHotAreas(const std::vector<Rect>& rects, int32_t nodeI
 RefPtr<NG::FrameNode> SubwindowManager::ShowDialogNG(
     const DialogProperties& dialogProps, std::function<void()>&& buildFunc)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show dialog ng enter");
-    auto containerId = Container::CurrentId();
-    auto subwindow = GetSubwindow(containerId);
-    if (!IsSubwindowExist(subwindow)) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        CHECK_NULL_RETURN(subwindow, nullptr);
-        CHECK_NULL_RETURN(subwindow->CheckHostWindowStatus(), nullptr);
-        subwindow->InitContainer();
-        CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), nullptr);
-        AddSubwindow(containerId, subwindow);
-    }
-    return subwindow->ShowDialogNG(dialogProps, std::move(buildFunc));
-#else
-    return nullptr;
-#endif
+    // clang-format off
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show dialog ng enter");
+        auto containerId = Container::CurrentId();
+        auto subwindow = GetSubwindow(containerId);
+        if (!IsSubwindowExist(subwindow)) {
+            subwindow = Subwindow::CreateSubwindow(containerId);
+            CHECK_NULL_RETURN(subwindow, nullptr);
+            CHECK_NULL_RETURN(subwindow->CheckHostWindowStatus(), nullptr);
+            subwindow->InitContainer();
+            CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), nullptr);
+            AddSubwindow(containerId, subwindow);
+        }
+        return subwindow->ShowDialogNG(dialogProps, std::move(buildFunc));
+    )
+    ELSE_DIALOG_COMPONENTS_SUPPORTED(
+        return nullptr;
+    )
+    // clang-format on
 }
 RefPtr<NG::FrameNode> SubwindowManager::ShowDialogNGWithNode(
     const DialogProperties& dialogProps, const RefPtr<NG::UINode>& customNode)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show dialog ng enter");
-    auto containerId = Container::CurrentId();
-    auto subwindow = GetSubwindow(containerId);
-    if (!IsSubwindowExist(subwindow)) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        CHECK_NULL_RETURN(subwindow, nullptr);
-        CHECK_NULL_RETURN(subwindow->CheckHostWindowStatus(), nullptr);
-        subwindow->InitContainer();
-        CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), nullptr);
-        AddSubwindow(containerId, subwindow);
-    }
-    return subwindow->ShowDialogNGWithNode(dialogProps, customNode);
-#else
-    return nullptr;
-#endif
+    // clang-format off
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show dialog ng enter");
+        auto containerId = Container::CurrentId();
+        auto subwindow = GetSubwindow(containerId);
+        if (!IsSubwindowExist(subwindow)) {
+            subwindow = Subwindow::CreateSubwindow(containerId);
+            CHECK_NULL_RETURN(subwindow, nullptr);
+            CHECK_NULL_RETURN(subwindow->CheckHostWindowStatus(), nullptr);
+            subwindow->InitContainer();
+            CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), nullptr);
+            AddSubwindow(containerId, subwindow);
+        }
+        return subwindow->ShowDialogNGWithNode(dialogProps, customNode);
+    )
+    ELSE_DIALOG_COMPONENTS_SUPPORTED(
+        return nullptr;
+    )
+    // clang-format on
 }
 void SubwindowManager::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "close dialog ng enter");
-    auto containerId = Container::CurrentId();
-    auto subwindow = GetSubwindow(containerId);
-    if (!subwindow) {
-        TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "get subwindow failed.");
-        return;
-    }
-    return subwindow->CloseDialogNG(dialogNode);
-#endif
+    // clang-format off
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "close dialog ng enter");
+        auto containerId = Container::CurrentId();
+        auto subwindow = GetSubwindow(containerId);
+        if (!subwindow) {
+            TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "get subwindow failed.");
+            return;
+        }
+        return subwindow->CloseDialogNG(dialogNode);
+    )
+    // clang-format on
 }
 
 void SubwindowManager::OpenCustomDialogNG(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show customDialog ng enter");
-    auto containerId = Container::CurrentId();
-    auto subwindow = GetSubwindow(containerId);
-    if (!IsSubwindowExist(subwindow)) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        CHECK_NULL_VOID(subwindow);
-        CHECK_NULL_VOID(subwindow->CheckHostWindowStatus());
-        subwindow->InitContainer();
-        CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
-        AddSubwindow(containerId, subwindow);
-    }
-    return subwindow->OpenCustomDialogNG(dialogProps, std::move(callback));
-#endif
+    // clang-format off
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show customDialog ng enter");
+        auto containerId = Container::CurrentId();
+        auto subwindow = GetSubwindow(containerId);
+        if (!IsSubwindowExist(subwindow)) {
+            subwindow = Subwindow::CreateSubwindow(containerId);
+            CHECK_NULL_VOID(subwindow);
+            CHECK_NULL_VOID(subwindow->CheckHostWindowStatus());
+            subwindow->InitContainer();
+            CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
+            AddSubwindow(containerId, subwindow);
+        }
+        return subwindow->OpenCustomDialogNG(dialogProps, std::move(callback));
+    )
+    // clang-format on
 }
 
 void SubwindowManager::CloseCustomDialogNG(int32_t dialogId)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "close customDialog ng enter");
-    auto iter = subwindowMap_.begin();
-    while (iter != subwindowMap_.end()) {
-        auto overlay = iter->second->GetOverlayManager();
-        CHECK_NULL_VOID(overlay);
-        if (overlay->GetDialogMap().find(dialogId) != overlay->GetDialogMap().end()) {
-            return overlay->CloseCustomDialog(dialogId);
+    // clang-format off
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "close customDialog ng enter");
+        auto iter = subwindowMap_.begin();
+        while (iter != subwindowMap_.end()) {
+            auto overlay = iter->second->GetOverlayManager();
+            CHECK_NULL_VOID(overlay);
+            if (overlay->GetDialogMap().find(dialogId) != overlay->GetDialogMap().end()) {
+                return overlay->CloseCustomDialog(dialogId);
+            }
+            iter++;
         }
-        iter++;
-    }
-#endif
+    )
+    // clang-format on
 }
 
 void SubwindowManager::CloseCustomDialogNG(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "close customDialog ng enter");
-    auto iter = subwindowMap_.begin();
-    while (iter != subwindowMap_.end()) {
-        auto overlay = iter->second->GetOverlayManager();
-        CHECK_NULL_VOID(overlay);
-        overlay->CloseCustomDialog(node, std::move(callback));
-        iter++;
-    }
-#endif
+    // clang-format off
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "close customDialog ng enter");
+        auto iter = subwindowMap_.begin();
+        while (iter != subwindowMap_.end()) {
+            auto overlay = iter->second->GetOverlayManager();
+            CHECK_NULL_VOID(overlay);
+            overlay->CloseCustomDialog(node, std::move(callback));
+            iter++;
+        }
+    )
+    // clang-format on
 }
 
 void SubwindowManager::UpdateCustomDialogNG(
     const WeakPtr<NG::UINode>& node, const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "update customDialog ng enter");
-    DialogProperties dialogProperties = {
-        .autoCancel = dialogAttr.autoCancel, .maskColor = dialogAttr.maskColor, .isSysBlurStyle = false
-    };
-    if (dialogAttr.alignment.has_value()) {
-        dialogProperties.alignment = dialogAttr.alignment.value();
-    }
-    if (dialogAttr.offset.has_value()) {
-        dialogProperties.offset = dialogAttr.offset.value();
-    }
-    auto iter = subwindowMap_.begin();
-    while (iter != subwindowMap_.end()) {
-        auto overlay = iter->second->GetOverlayManager();
-        overlay->UpdateCustomDialog(node, dialogProperties, std::move(callback));
-        iter++;
-    }
-#endif
+    // clang-format off
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "update customDialog ng enter");
+        DialogProperties dialogProperties = {
+            .autoCancel = dialogAttr.autoCancel, .maskColor = dialogAttr.maskColor, .isSysBlurStyle = false
+        };
+        if (dialogAttr.alignment.has_value()) {
+            dialogProperties.alignment = dialogAttr.alignment.value();
+        }
+        if (dialogAttr.offset.has_value()) {
+            dialogProperties.offset = dialogAttr.offset.value();
+        }
+        auto iter = subwindowMap_.begin();
+        while (iter != subwindowMap_.end()) {
+            auto overlay = iter->second->GetOverlayManager();
+            overlay->UpdateCustomDialog(node, dialogProperties, std::move(callback));
+            iter++;
+        }
+    )
+    // clang-format on
 }
 
 void SubwindowManager::HideDialogSubWindow(int32_t instanceId)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "hide dialog subwindow enter");
-    auto subwindow = GetSubwindow(instanceId >= MIN_SUBCONTAINER_ID ? GetParentContainerId(instanceId) : instanceId);
-    CHECK_NULL_VOID(subwindow);
-    auto overlay = subwindow->GetOverlayManager();
-    CHECK_NULL_VOID(overlay);
-    if (overlay->GetDialogMap().size() == 0) {
-        subwindow->HideSubWindowNG();
-    } else {
-        TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "fail to hide dialog subwindow, instanceId is %{public}d.", instanceId);
-    }
-#endif
+    // clang-format off
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "hide dialog subwindow enter");
+        auto subwindow = GetSubwindow(instanceId >= MIN_SUBCONTAINER_ID ? GetParentContainerId(instanceId) : instanceId);
+        CHECK_NULL_VOID(subwindow);
+        auto overlay = subwindow->GetOverlayManager();
+        CHECK_NULL_VOID(overlay);
+        if (overlay->GetDialogMap().size() == 0) {
+            subwindow->HideSubWindowNG();
+        } else {
+            TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "fail to hide dialog subwindow, instanceId is %{public}d.", instanceId);
+        }
+    )
+    // clang-format on
 }
 
 void SubwindowManager::AddDialogSubwindow(int32_t instanceId, const RefPtr<Subwindow>& subwindow)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    if (!subwindow) {
-        TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "Add dialog subwindow failed, the subwindow is null.");
-        return;
-    }
-    std::lock_guard<std::mutex> lock(dialogSubwindowMutex_);
-    auto result = dialogSubwindowMap_.try_emplace(instanceId, subwindow);
-    if (!result.second) {
-        TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "Add dialog failed of this instance %{public}d", instanceId);
-        return;
-    }
-#endif
+    // clang-format off
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        if (!subwindow) {
+            TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "Add dialog subwindow failed, the subwindow is null.");
+            return;
+        }
+        std::lock_guard<std::mutex> lock(dialogSubwindowMutex_);
+        auto result = dialogSubwindowMap_.try_emplace(instanceId, subwindow);
+        if (!result.second) {
+            TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "Add dialog failed of this instance %{public}d", instanceId);
+            return;
+        }
+    )
+    // clang-format on
 }
 
 const RefPtr<Subwindow> SubwindowManager::GetDialogSubwindow(int32_t instanceId)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    std::lock_guard<std::mutex> lock(dialogSubwindowMutex_);
-    auto result = dialogSubwindowMap_.find(instanceId);
-    if (result != dialogSubwindowMap_.end()) {
-        return result->second;
-    } else {
+    // clang-format off
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        std::lock_guard<std::mutex> lock(dialogSubwindowMutex_);
+        auto result = dialogSubwindowMap_.find(instanceId);
+        if (result != dialogSubwindowMap_.end()) {
+            return result->second;
+        } else {
+            return nullptr;
+        }
+    )
+    ELSE_DIALOG_COMPONENTS_SUPPORTED(
         return nullptr;
-    }
-#else
-    return nullptr;
-#endif
+    )
+    // clang-format on
 }
 
 void SubwindowManager::SetCurrentDialogSubwindow(const RefPtr<Subwindow>& subwindow)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "set current dialog subwindow enter");
-    std::lock_guard<std::mutex> lock(currentDialogSubwindowMutex_);
-    currentDialogSubwindow_ = subwindow;
-#endif
+    // clang-format off
+    IF_DIALOG_COMPONENTS_SUPPORTED(
+        TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "set current dialog subwindow enter");
+        std::lock_guard<std::mutex> lock(currentDialogSubwindowMutex_);
+        currentDialogSubwindow_ = subwindow;
+    )
+    // clang-format on
 }
 
 const RefPtr<Subwindow>& SubwindowManager::GetCurrentDialogWindow()

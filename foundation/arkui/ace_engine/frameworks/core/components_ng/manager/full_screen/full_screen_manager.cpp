@@ -17,6 +17,7 @@
 
 #include "base/utils/utils.h"
 #include "core/components_ng/base/geometry_node.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/pattern/video/video_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
@@ -116,15 +117,17 @@ bool FullScreenManager::OnBackPressed()
         CHECK_NULL_RETURN(videoPattern, false);
         return videoPattern->OnBackPressed();
     }
-#ifdef WEB_SUPPORTED
-    if (frameNode->GetTag() == V2::WEB_ETS_TAG) {
-        auto pattern = frameNode->GetPattern();
-        CHECK_NULL_RETURN(pattern, false);
-        auto webPattern = AceType::DynamicCast<WebPattern>(pattern);
-        CHECK_NULL_RETURN(webPattern, false);
-        return webPattern->OnBackPressedForFullScreen();
-    }
-#endif
+    // clang-format off
+    IF_WEB_SUPPORTED(
+        if (frameNode->GetTag() == V2::WEB_ETS_TAG) {
+            auto pattern = frameNode->GetPattern();
+            CHECK_NULL_RETURN(pattern, false);
+            auto webPattern = AceType::DynamicCast<WebPattern>(pattern);
+            CHECK_NULL_RETURN(webPattern, false);
+            return webPattern->OnBackPressedForFullScreen();
+        }
+    )
+    // clang-format on
     return false;
 }
 

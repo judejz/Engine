@@ -31,48 +31,58 @@ using namespace Keels::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkColumnSplitCreate()
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    LinearSplitModel::GetInstance()->Create(NG::SplitType::COLUMN_SPLIT);
-#endif
+    // clang-format off
+    IF_LINEAR_SPLIT_SUPPORTED(
+        LinearSplitModel::GetInstance()->Create(NG::SplitType::COLUMN_SPLIT);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkColumnSplitResizeable(bool resizeable)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::COLUMN_SPLIT, resizeable);
-#endif
+    // clang-format off
+    IF_LINEAR_SPLIT_SUPPORTED(
+        LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::COLUMN_SPLIT, resizeable);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkColumnSplitDivider(DividerParam params)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    Dimension startMarginDime(params.startMargin, static_cast<DimensionUnit>(params.startMarginUnit));
-    Dimension endMarginDime(params.endMargin, static_cast<DimensionUnit>(params.endMarginUnit));
+    // clang-format off
+    IF_LINEAR_SPLIT_SUPPORTED(
+        Dimension startMarginDime(params.startMargin, static_cast<DimensionUnit>(params.startMarginUnit));
+        Dimension endMarginDime(params.endMargin, static_cast<DimensionUnit>(params.endMarginUnit));
 
-    NG::ItemDivider divider;
-    divider.startMargin = startMarginDime;
-    divider.endMargin = endMarginDime;
+        NG::ItemDivider divider;
+        divider.startMargin = startMarginDime;
+        divider.endMargin = endMarginDime;
 
-    LinearSplitModel::GetInstance()->SetDivider(NG::SplitType::COLUMN_SPLIT, divider);
-#endif
+        LinearSplitModel::GetInstance()->SetDivider(NG::SplitType::COLUMN_SPLIT, divider);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkColumnSplitClip(bool isClip)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    ViewAbstractModel::GetInstance()->SetClipEdge(isClip);
-#endif
+    // clang-format off
+    IF_LINEAR_SPLIT_SUPPORTED(
+        ViewAbstractModel::GetInstance()->SetClipEdge(isClip);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkColumnSplitClipByShape(int64_t shapeId)
 {
-#ifdef LINEAR_SPLIT_SUPPORTED
-    auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
-    if (context != nullptr) {
-        ViewAbstractModel::GetInstance()->SetClipShape(context->GetBasicShape());
-    } else {
-        LOGE("set clip error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
-    }
-#endif
+    // clang-format off
+    IF_LINEAR_SPLIT_SUPPORTED(
+        auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
+        if (context != nullptr) {
+            ViewAbstractModel::GetInstance()->SetClipShape(context->GetBasicShape());
+        } else {
+            LOGE("set clip error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
+        }
+    )
+    // clang-format on
 }
 }

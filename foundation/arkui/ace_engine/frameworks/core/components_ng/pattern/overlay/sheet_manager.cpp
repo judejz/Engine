@@ -18,6 +18,7 @@
 #include "base/error/error_code.h"
 #include "core/common/container.h"
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
 #ifdef WINDOW_SCENE_SUPPORTED
@@ -214,18 +215,20 @@ RefPtr<OverlayManager> SheetManager::FindPageNodeOverlay(
             break;
         }
         if (parent->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG && !isNav) {
-#ifdef NAVIGATION_SUPPORTED
-            auto node = AceType::DynamicCast<FrameNode>(parent);
-            CHECK_NULL_RETURN(node, nullptr);
-            auto pattern = node->GetPattern<NavDestinationPattern>();
-            CHECK_NULL_RETURN(pattern, nullptr);
-            pattern->CreateOverlayManager(isShow);
-            overlay = pattern->GetOverlayManager();
-            CHECK_NULL_RETURN(overlay, nullptr);
-            targetNode->SetRootNodeId(node->GetId());
-            targetNode->SetRootNodeType(RootNodeType::NAVDESTINATION_VIEW_ETS_TAG);
-            isNav = true;
-#endif
+            // clang-format off
+            IF_NAVIGATION_SUPPORTED(
+                auto node = AceType::DynamicCast<FrameNode>(parent);
+                CHECK_NULL_RETURN(node, nullptr);
+                auto pattern = node->GetPattern<NavDestinationPattern>();
+                CHECK_NULL_RETURN(pattern, nullptr);
+                pattern->CreateOverlayManager(isShow);
+                overlay = pattern->GetOverlayManager();
+                CHECK_NULL_RETURN(overlay, nullptr);
+                targetNode->SetRootNodeId(node->GetId());
+                targetNode->SetRootNodeType(RootNodeType::NAVDESTINATION_VIEW_ETS_TAG);
+                isNav = true;
+            )
+            // clang-format on
         }
 #ifdef WINDOW_SCENE_SUPPORTED
         if (parent->GetTag() == V2::WINDOW_SCENE_ETS_TAG) {
@@ -253,13 +256,15 @@ RefPtr<OverlayManager> SheetManager::GetOverlayFromPage(int32_t rootNodeId, Root
         return pattern->GetOverlayManager();
     }
     if (tag == V2::NAVDESTINATION_VIEW_ETS_TAG) {
-#ifdef NAVIGATION_SUPPORTED
-        auto node = AceType::DynamicCast<FrameNode>(frameNode);
-        CHECK_NULL_RETURN(node, nullptr);
-        auto pattern = node->GetPattern<NavDestinationPattern>();
-        CHECK_NULL_RETURN(pattern, nullptr);
-        return pattern->GetOverlayManager();
-#endif
+        // clang-format off
+        IF_NAVIGATION_SUPPORTED(
+            auto node = AceType::DynamicCast<FrameNode>(frameNode);
+            CHECK_NULL_RETURN(node, nullptr);
+            auto pattern = node->GetPattern<NavDestinationPattern>();
+            CHECK_NULL_RETURN(pattern, nullptr);
+            return pattern->GetOverlayManager();
+        )
+        // clang-format on
     }
 #ifdef WINDOW_SCENE_SUPPORTED
     if (tag == V2::WINDOW_SCENE_ETS_TAG) {

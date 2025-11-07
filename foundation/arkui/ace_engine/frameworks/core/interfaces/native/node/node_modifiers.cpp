@@ -14,6 +14,7 @@
  */
 #include "core/interfaces/native/node/node_api.h"
 
+#include "core/components_ng/components_support.h"
 #include "core/interfaces/native/node/alphabet_indexer_modifier.h"
 #include "core/interfaces/native/node/blank_modifier.h"
 #include "core/interfaces/native/node/button_modifier.h"
@@ -205,11 +206,14 @@ const ArkUINodeModifiers impl = {
     nullptr,
 #endif
 
-#ifdef XCOMPONENT_SUPPORTED
-    nullptr, // NodeModifier::GetXComponentModifier,
-#else
-    nullptr,
-#endif
+    // clang-format off
+    IF_XCOMPONENT_SUPPORTED(
+        nullptr, // NodeModifier::GetXComponentModifier,
+    )
+    ELSE_XCOMPONENT_SUPPORTED(
+        nullptr,
+    )
+    // clang-format on
 
     NodeModifier::GetUIStateModifier,
 
@@ -346,11 +350,14 @@ const CJUINodeModifiers* GetCJUINodeModifiers()
         nullptr,
 #endif
 
-#ifdef XCOMPONENT_SUPPORTED
-        Keels::Ace::NG::NodeModifier::GetCJUIXComponentModifier,
-#else
-        nullptr,
-#endif
+        // clang-format off
+        IF_XCOMPONENT_SUPPORTED(
+            Keels::Ace::NG::NodeModifier::GetCJUIXComponentModifier,
+        )
+        ELSE_XCOMPONENT_SUPPORTED(
+            nullptr,
+        )
+        // clang-format on
 
         Keels::Ace::NG::NodeModifier::GetCJUIStateModifier,
 

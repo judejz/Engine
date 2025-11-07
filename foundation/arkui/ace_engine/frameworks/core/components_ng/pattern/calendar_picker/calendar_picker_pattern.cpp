@@ -19,6 +19,7 @@
 
 #include "base/i18n/localization.h"
 #include "core/components/calendar/calendar_theme.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/pattern/calendar_picker/calendar_dialog_view.h"
 #ifdef CONTAINER_MODAL_SUPPORTED
 #include "core/components_ng/pattern/container_modal/container_modal_pattern.h"
@@ -1045,19 +1046,21 @@ OffsetF CalendarPickerPattern::CalculateDialogOffset()
     CHECK_NULL_RETURN(theme, OffsetF());
 
     float dialogHeight = pipelineContext->GetRootHeight();
-#ifdef CONTAINER_MODAL_SUPPORTED
-    if (IsContainerModal()) {
-        auto rootNode = pipelineContext->GetRootElement();
-        CHECK_NULL_RETURN(rootNode, OffsetF());
-        auto containerNode = AceType::DynamicCast<FrameNode>(rootNode->GetChildren().front());
-        CHECK_NULL_RETURN(containerNode, OffsetF());
-        auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-        CHECK_NULL_RETURN(containerPattern, OffsetF());
-        auto titleHeight = containerPattern->GetContainerModalTitleHeight();
-        dialogHeight -= titleHeight;
-        hostOffset -= OffsetF(0, titleHeight);
-    }
-#endif
+    // clang-format off
+    IF_CONTAINER_MODAL_SUPPORTED(
+        if (IsContainerModal()) {
+            auto rootNode = pipelineContext->GetRootElement();
+            CHECK_NULL_RETURN(rootNode, OffsetF());
+            auto containerNode = AceType::DynamicCast<FrameNode>(rootNode->GetChildren().front());
+            CHECK_NULL_RETURN(containerNode, OffsetF());
+            auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
+            CHECK_NULL_RETURN(containerPattern, OffsetF());
+            auto titleHeight = containerPattern->GetContainerModalTitleHeight();
+            dialogHeight -= titleHeight;
+            hostOffset -= OffsetF(0, titleHeight);
+        }
+    )
+    // clang-format on
 
     auto hostRect = RectF(hostOffset, hostSize);
     if (hostRect.Bottom() + (DIALOG_HEIGHT).ConvertToPx() > dialogHeight) {
@@ -1237,14 +1240,17 @@ void CalendarPickerPattern::SetSelectedType(CalendarPickerSelectedType type)
 
 bool CalendarPickerPattern::IsContainerModal()
 {
-#ifdef CONTAINER_MODAL_SUPPORTED
-    auto pipelineContext = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipelineContext, false);
-    auto windowManager = pipelineContext->GetWindowManager();
-    return pipelineContext->GetWindowModal() == WindowModal::CONTAINER_MODAL && windowManager &&
-           windowManager->GetWindowMode() == WindowMode::WINDOW_MODE_FLOATING;
-#else
-    return false;
-#endif
+    // clang-format off
+    IF_CONTAINER_MODAL_SUPPORTED(
+        auto pipelineContext = PipelineContext::GetCurrentContext();
+        CHECK_NULL_RETURN(pipelineContext, false);
+        auto windowManager = pipelineContext->GetWindowManager();
+        return pipelineContext->GetWindowModal() == WindowModal::CONTAINER_MODAL && windowManager &&
+               windowManager->GetWindowMode() == WindowMode::WINDOW_MODE_FLOATING;
+    )
+    ELSE_CONTAINER_MODAL_SUPPORTED(
+        return false;
+    )
+    // clang-format on
 }
 } // namespace Keels::Ace::NG

@@ -36,6 +36,7 @@
 #include "core/common/container_scope.h"
 #include "core/common/recorder/node_data_cache.h"
 #include "core/components/common/layout/constants.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
@@ -5805,15 +5806,17 @@ void SwiperPattern::SetOnHiddenChangeForParent()
         pagePattern->AddOnHiddenChange(host->GetId(), std::move(onHiddenChange));
     }
 
-#ifdef NAVIGATION_SUPPORTED
-    if (parent->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG) {
-        auto navDestinationePattern = parent->GetPattern<NavDestinationPattern>();
-        CHECK_NULL_VOID(navDestinationePattern);
-        auto navDestinationEventHub = navDestinationePattern->GetEventHub<NavDestinationEventHub>();
-        CHECK_NULL_VOID(navDestinationEventHub);
-        navDestinationEventHub->AddOnHiddenChange(host->GetId(), std::move(onHiddenChange));
-    }
-#endif
+    // clang-format off
+    IF_NAVIGATION_SUPPORTED(
+        if (parent->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG) {
+            auto navDestinationePattern = parent->GetPattern<NavDestinationPattern>();
+            CHECK_NULL_VOID(navDestinationePattern);
+            auto navDestinationEventHub = navDestinationePattern->GetEventHub<NavDestinationEventHub>();
+            CHECK_NULL_VOID(navDestinationEventHub);
+            navDestinationEventHub->AddOnHiddenChange(host->GetId(), std::move(onHiddenChange));
+        }
+    )
+    // clang-format on
 }
 
 void SwiperPattern::RemoveOnHiddenChange()
@@ -5834,15 +5837,17 @@ void SwiperPattern::RemoveOnHiddenChange()
         CHECK_NULL_VOID(pagePattern);
         pagePattern->RemoveOnHiddenChange(host->GetId());
     }
-#ifdef NAVIGATION_SUPPORTED
-    if (parent->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG) {
-        auto navDestinationePattern = parent->GetPattern<NavDestinationPattern>();
-        CHECK_NULL_VOID(navDestinationePattern);
-        auto navDestinationEventHub = navDestinationePattern->GetEventHub<NavDestinationEventHub>();
-        CHECK_NULL_VOID(navDestinationEventHub);
-        navDestinationEventHub->RemoveOnHiddenChange(host->GetId());
-    }
-#endif
+    // clang-format off
+    IF_NAVIGATION_SUPPORTED(
+        if (parent->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG) {
+            auto navDestinationePattern = parent->GetPattern<NavDestinationPattern>();
+            CHECK_NULL_VOID(navDestinationePattern);
+            auto navDestinationEventHub = navDestinationePattern->GetEventHub<NavDestinationEventHub>();
+            CHECK_NULL_VOID(navDestinationEventHub);
+            navDestinationEventHub->RemoveOnHiddenChange(host->GetId());
+        }
+    )
+    // clang-format on
 }
 
 std::optional<RefPtr<UINode>> SwiperPattern::FindLazyForEachNode(RefPtr<UINode> baseNode, bool isSelfNode) const

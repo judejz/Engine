@@ -16,6 +16,7 @@
 #include "core/components_ng/base/observer_handler.h"
 
 #include "base/utils/utils.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
 #include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
 
@@ -133,38 +134,41 @@ UIObserverHandler::NavDestinationSwitchHandleFunc UIObserverHandler::GetHandleNa
 
 std::shared_ptr<NavDestinationInfo> UIObserverHandler::GetNavigationState(const RefPtr<AceType>& node)
 {
-#ifdef NAVIGATION_SUPPORTED
-    CHECK_NULL_RETURN(node, nullptr);
-    auto current = AceType::DynamicCast<UINode>(node);
-    while (current) {
-        if (current->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG) {
-            break;
+    // clang-format off
+    IF_NAVIGATION_SUPPORTED(
+        CHECK_NULL_RETURN(node, nullptr);
+        auto current = AceType::DynamicCast<UINode>(node);
+        while (current) {
+            if (current->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG) {
+                break;
+            }
+            current = current->GetParent();
         }
-        current = current->GetParent();
-    }
-    CHECK_NULL_RETURN(current, nullptr);
-    auto nav = AceType::DynamicCast<FrameNode>(current);
-    CHECK_NULL_RETURN(nav, nullptr);
-    auto pattern = nav->GetPattern<NavDestinationPattern>();
-    CHECK_NULL_RETURN(pattern, nullptr);
-    auto host = AceType::DynamicCast<NavDestinationGroupNode>(pattern->GetHost());
-    CHECK_NULL_RETURN(host, nullptr);
-    auto pathInfo = pattern->GetNavPathInfo();
-    CHECK_NULL_RETURN(pathInfo, nullptr);
-    NavDestinationState state = NavDestinationState::NONE;
-    if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-        state = pattern->GetNavDestinationState();
-        if (state == NavDestinationState::NONE) {
-            return nullptr;
+        CHECK_NULL_RETURN(current, nullptr);
+        auto nav = AceType::DynamicCast<FrameNode>(current);
+        CHECK_NULL_RETURN(nav, nullptr);
+        auto pattern = nav->GetPattern<NavDestinationPattern>();
+        CHECK_NULL_RETURN(pattern, nullptr);
+        auto host = AceType::DynamicCast<NavDestinationGroupNode>(pattern->GetHost());
+        CHECK_NULL_RETURN(host, nullptr);
+        auto pathInfo = pattern->GetNavPathInfo();
+        CHECK_NULL_RETURN(pathInfo, nullptr);
+        NavDestinationState state = NavDestinationState::NONE;
+        if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
+            state = pattern->GetNavDestinationState();
+            if (state == NavDestinationState::NONE) {
+                return nullptr;
+            }
+        } else {
+            state = pattern->GetIsOnShow() ? NavDestinationState::ON_SHOWN : NavDestinationState::ON_HIDDEN;
         }
-    } else {
-        state = pattern->GetIsOnShow() ? NavDestinationState::ON_SHOWN : NavDestinationState::ON_HIDDEN;
-    }
-    return std::make_shared<NavDestinationInfo>(GetNavigationId(pattern), pattern->GetName(), state, host->GetIndex(),
-        pathInfo->GetParamObj(), std::to_string(pattern->GetNavDestinationId()));
-#else
-    return nullptr;
-#endif
+        return std::make_shared<NavDestinationInfo>(GetNavigationId(pattern), pattern->GetName(), state, host->GetIndex(),
+            pathInfo->GetParamObj(), std::to_string(pattern->GetNavDestinationId()));
+    )
+    ELSE_NAVIGATION_SUPPORTED(
+        return nullptr;
+    )
+    // clang-format on
 }
 
 std::shared_ptr<ScrollEventInfo> UIObserverHandler::GetScrollEventState(const RefPtr<AceType>& node)

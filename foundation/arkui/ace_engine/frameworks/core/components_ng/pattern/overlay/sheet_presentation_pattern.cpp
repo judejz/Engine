@@ -27,6 +27,7 @@
 #include "core/common/container.h"
 #include "core/components/drag_bar/drag_bar_theme.h"
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/components_ng/event/touch_event.h"
@@ -1964,11 +1965,13 @@ RefPtr<OverlayManager> SheetPresentationPattern::GetOverlayManager()
         CHECK_NULL_RETURN(pattern, nullptr);
         overlay = pattern->GetOverlayManager();
     } else if (node->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG) {
-#ifdef NAVIGATION_SUPPORTED
-        auto pattern = node->GetPattern<NavDestinationPattern>();
-        CHECK_NULL_RETURN(pattern, nullptr);
-        overlay = pattern->GetOverlayManager();
-#endif
+        // clang-format off
+        IF_NAVIGATION_SUPPORTED(
+            auto pattern = node->GetPattern<NavDestinationPattern>();
+            CHECK_NULL_RETURN(pattern, nullptr);
+            overlay = pattern->GetOverlayManager();
+        )
+        // clang-format on
     }
     if (!overlay) {
         auto overlayManager = overlayManager_.Upgrade();
@@ -1994,11 +1997,13 @@ void SheetPresentationPattern::DeleteOverlay()
         CHECK_NULL_VOID(pattern);
         pattern->DeleteOverlayManager();
     } else if (node->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG) {
-#ifdef NAVIGATION_SUPPORTED
-        auto pattern = node->GetPattern<NavDestinationPattern>();
-        CHECK_NULL_VOID(pattern);
-        pattern->DeleteOverlayManager();
-#endif
+        // clang-format off
+        IF_NAVIGATION_SUPPORTED(
+            auto pattern = node->GetPattern<NavDestinationPattern>();
+            CHECK_NULL_VOID(pattern);
+            pattern->DeleteOverlayManager();
+        )
+        // clang-format on
     }
 #ifdef WINDOW_SCENE_SUPPORTED
     else if (node->GetTag() == V2::WINDOW_SCENE_ETS_TAG) {

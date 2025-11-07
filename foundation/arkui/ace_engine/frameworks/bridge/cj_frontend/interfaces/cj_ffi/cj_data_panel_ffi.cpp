@@ -26,153 +26,173 @@
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
 
-#ifdef DATAPANEL_SUPPORTED
-namespace {
-const std::vector<ChartType> DataPanel_TYPE = { ChartType::LINE, ChartType::RAINBOW };
-constexpr unsigned int MAX_VALUES_LENGTH = 9;
-constexpr double DEFAULT_STROKE_WIDTH = 24.0;
-} // namespace
-#endif
+// clang-format off
+IF_DATAPANEL_SUPPORTED(
+    namespace {
+    const std::vector<ChartType> DataPanel_TYPE = { ChartType::LINE, ChartType::RAINBOW };
+    constexpr unsigned int MAX_VALUES_LENGTH = 9;
+    constexpr double DEFAULT_STROKE_WIDTH = 24.0;
+    } // namespace
+)
+// clang-format on
 
 extern "C" {
 VectorNativeLinearGradientHandle FFICJCreateVectorNativeLinearGradient(int64_t size)
 {
-#ifdef DATAPANEL_SUPPORTED
-    LOGI("Create NativeLinearGradient Vector");
-    return new std::vector<NativeLinearGradient>(size);
-#endif
+    // clang-format off
+    IF_DATAPANEL_SUPPORTED(
+        LOGI("Create NativeLinearGradient Vector");
+        return new std::vector<NativeLinearGradient>(size);
+    )
+    // clang-format on
 }
 
 void FFICJVectorNativeLinearGradientSetElement(
     VectorNativeLinearGradientHandle vec, int64_t index, NativeLinearGradient linearGradient)
 {
-#ifdef DATAPANEL_SUPPORTED
-    LOGI("NativeLinearGradient Vector Set Element");
-    auto actualVec = reinterpret_cast<std::vector<NativeLinearGradient>*>(vec);
-    (*actualVec)[index] = linearGradient;
-    LOGI("NativeLinearGradient Vector Set Element Success");
-#endif
+    // clang-format off
+    IF_DATAPANEL_SUPPORTED(
+        LOGI("NativeLinearGradient Vector Set Element");
+        auto actualVec = reinterpret_cast<std::vector<NativeLinearGradient>*>(vec);
+        (*actualVec)[index] = linearGradient;
+        LOGI("NativeLinearGradient Vector Set Element Success");
+    )
+    // clang-format on
 }
 
 void FFICJVectorNativeLinearGradientDelete(VectorNativeLinearGradientHandle vec)
 {
-#ifdef DATAPANEL_SUPPORTED
-    auto actualVec = reinterpret_cast<std::vector<NativeLinearGradient>*>(vec);
-    delete actualVec;
-#endif
+    // clang-format off
+    IF_DATAPANEL_SUPPORTED(
+        auto actualVec = reinterpret_cast<std::vector<NativeLinearGradient>*>(vec);
+        delete actualVec;
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkDataPanelCreate(VectorDoubleHandle values, double max, int32_t panelType)
 {
-#ifdef DATAPANEL_SUPPORTED
-    if (!Utils::CheckParamsValid(panelType, DataPanel_TYPE.size())) {
-        LOGE("invalid value for data_panel type");
-        return;
-    }
-    std::vector<double>* pValues = (std::vector<double>*)values;
-    std::vector<double> dateValues;
-    unsigned int length = pValues->size() > MAX_VALUES_LENGTH ? MAX_VALUES_LENGTH : pValues->size();
-    double dataSum = 0.0;
-    double maxValue = max;
-    for (unsigned int i = 0; i < length; ++i) {
-        auto value = pValues->at(i);
-        if (value <= 0.0) {
-            value = 0.0;
+    // clang-format off
+    IF_DATAPANEL_SUPPORTED(
+        if (!Utils::CheckParamsValid(panelType, DataPanel_TYPE.size())) {
+            LOGE("invalid value for data_panel type");
+            return;
         }
-        dataSum += value;
-        if ((dataSum >= maxValue) && maxValue > 0) {
-            value = maxValue - (dataSum - value);
+        std::vector<double>* pValues = (std::vector<double>*)values;
+        std::vector<double> dateValues;
+        unsigned int length = pValues->size() > MAX_VALUES_LENGTH ? MAX_VALUES_LENGTH : pValues->size();
+        double dataSum = 0.0;
+        double maxValue = max;
+        for (unsigned int i = 0; i < length; ++i) {
+            auto value = pValues->at(i);
             if (value <= 0.0) {
-                break;
+                value = 0.0;
             }
+            dataSum += value;
+            if ((dataSum >= maxValue) && maxValue > 0) {
+                value = maxValue - (dataSum - value);
+                if (value <= 0.0) {
+                    break;
+                }
+            }
+            dateValues.push_back(value);
         }
-        dateValues.push_back(value);
-    }
-    if (maxValue <= 0.0) {
-        maxValue = dataSum;
-    }
+        if (maxValue <= 0.0) {
+            maxValue = dataSum;
+        }
 
-    DataPanelModel::GetInstance()->Create(dateValues, maxValue, panelType);
-#endif
+        DataPanelModel::GetInstance()->Create(dateValues, maxValue, panelType);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkDataPanelSetCloseEffect(bool isCloseEffect)
 {
-#ifdef DATAPANEL_SUPPORTED
-    DataPanelModel::GetInstance()->SetEffect(isCloseEffect);
-#endif
+    // clang-format off
+    IF_DATAPANEL_SUPPORTED(
+        DataPanelModel::GetInstance()->SetEffect(isCloseEffect);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkDataPanelSetValueColors(VectorStringPtr vecContent)
 {
-#ifdef DATAPANEL_SUPPORTED
-    auto nativeLinearGradientVec = *reinterpret_cast<std::vector<NativeLinearGradient>*>(vecContent);
+    // clang-format off
+    IF_DATAPANEL_SUPPORTED(
+        auto nativeLinearGradientVec = *reinterpret_cast<std::vector<NativeLinearGradient>*>(vecContent);
 
-    std::vector<Keels::Ace::NG::Gradient> valueColors;
+        std::vector<Keels::Ace::NG::Gradient> valueColors;
 
-    for (size_t i = 0; i < nativeLinearGradientVec.size(); i++) {
-        Keels::Ace::NG::Gradient gradient;
-        Keels::Ace::NG::GradientColor gradientColorStart;
+        for (size_t i = 0; i < nativeLinearGradientVec.size(); i++) {
+            Keels::Ace::NG::Gradient gradient;
+            Keels::Ace::NG::GradientColor gradientColorStart;
 
-        gradientColorStart.SetLinearColor(LinearColor(nativeLinearGradientVec[i].firstColor));
-        gradientColorStart.SetDimension(Dimension(0.0));
-        gradient.AddColor(gradientColorStart);
-        Keels::Ace::NG::GradientColor gradientColorEnd;
+            gradientColorStart.SetLinearColor(LinearColor(nativeLinearGradientVec[i].firstColor));
+            gradientColorStart.SetDimension(Dimension(0.0));
+            gradient.AddColor(gradientColorStart);
+            Keels::Ace::NG::GradientColor gradientColorEnd;
 
-        gradientColorEnd.SetLinearColor(LinearColor(nativeLinearGradientVec[i].secondColor));
-        gradientColorEnd.SetDimension(Dimension(1.0));
-        gradient.AddColor(gradientColorEnd);
-        valueColors.emplace_back(gradient);
-    }
+            gradientColorEnd.SetLinearColor(LinearColor(nativeLinearGradientVec[i].secondColor));
+            gradientColorEnd.SetDimension(Dimension(1.0));
+            gradient.AddColor(gradientColorEnd);
+            valueColors.emplace_back(gradient);
+        }
 
-    DataPanelModel::GetInstance()->SetValueColors(valueColors);
-#endif
+        DataPanelModel::GetInstance()->SetValueColors(valueColors);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkDataPanelSetTrackBackgroundColor(uint32_t color)
 {
-#ifdef DATAPANEL_SUPPORTED
-    DataPanelModel::GetInstance()->SetTrackBackground(Color(color));
-#endif
+    // clang-format off
+    IF_DATAPANEL_SUPPORTED(
+        DataPanelModel::GetInstance()->SetTrackBackground(Color(color));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkDataPanelSetStrokeWidth(double strokeWidth, int32_t widthUnit)
 {
-#ifdef DATAPANEL_SUPPORTED
-    if (strokeWidth < 0.0) {
-        strokeWidth = DEFAULT_STROKE_WIDTH;
-    }
-    Dimension dimStrokeWidth(strokeWidth, static_cast<DimensionUnit>(widthUnit));
-    DataPanelModel::GetInstance()->SetStrokeWidth(dimStrokeWidth);
-#endif
+    // clang-format off
+    IF_DATAPANEL_SUPPORTED(
+        if (strokeWidth < 0.0) {
+            strokeWidth = DEFAULT_STROKE_WIDTH;
+        }
+        Dimension dimStrokeWidth(strokeWidth, static_cast<DimensionUnit>(widthUnit));
+        DataPanelModel::GetInstance()->SetStrokeWidth(dimStrokeWidth);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkDataPanelSetTrackShadow(NativeDataPanelShadow nativeDataPanelShadow)
 {
-#ifdef DATAPANEL_SUPPORTED
-    auto nativeLinearGradientVec = *reinterpret_cast<std::vector<NativeLinearGradient>*>(nativeDataPanelShadow.colors);
+    // clang-format off
+    IF_DATAPANEL_SUPPORTED(
+        auto nativeLinearGradientVec = *reinterpret_cast<std::vector<NativeLinearGradient>*>(nativeDataPanelShadow.colors);
 
-    std::vector<Keels::Ace::NG::Gradient> valueColors;
-    for (size_t i = 0; i < nativeLinearGradientVec.size(); i++) {
-        Keels::Ace::NG::Gradient gradient;
-        Keels::Ace::NG::GradientColor gradientColorStart;
+        std::vector<Keels::Ace::NG::Gradient> valueColors;
+        for (size_t i = 0; i < nativeLinearGradientVec.size(); i++) {
+            Keels::Ace::NG::Gradient gradient;
+            Keels::Ace::NG::GradientColor gradientColorStart;
 
-        gradientColorStart.SetLinearColor(LinearColor(nativeLinearGradientVec[i].firstColor));
-        gradientColorStart.SetDimension(Dimension(0.0));
-        gradient.AddColor(gradientColorStart);
-        Keels::Ace::NG::GradientColor gradientColorEnd;
+            gradientColorStart.SetLinearColor(LinearColor(nativeLinearGradientVec[i].firstColor));
+            gradientColorStart.SetDimension(Dimension(0.0));
+            gradient.AddColor(gradientColorStart);
+            Keels::Ace::NG::GradientColor gradientColorEnd;
 
-        gradientColorEnd.SetLinearColor(LinearColor(nativeLinearGradientVec[i].secondColor));
-        gradientColorEnd.SetDimension(Dimension(1.0));
-        gradient.AddColor(gradientColorEnd);
-        valueColors.emplace_back(gradient);
-    }
-    Keels::Ace::NG::DataPanelShadow shadow;
-    shadow.radius = nativeDataPanelShadow.radius;
-    shadow.offsetX = nativeDataPanelShadow.offsetX;
-    shadow.offsetY = nativeDataPanelShadow.offsetY;
-    shadow.colors = valueColors;
-    DataPanelModel::GetInstance()->SetShadowOption(shadow);
-#endif
+            gradientColorEnd.SetLinearColor(LinearColor(nativeLinearGradientVec[i].secondColor));
+            gradientColorEnd.SetDimension(Dimension(1.0));
+            gradient.AddColor(gradientColorEnd);
+            valueColors.emplace_back(gradient);
+        }
+        Keels::Ace::NG::DataPanelShadow shadow;
+        shadow.radius = nativeDataPanelShadow.radius;
+        shadow.offsetX = nativeDataPanelShadow.offsetX;
+        shadow.offsetY = nativeDataPanelShadow.offsetY;
+        shadow.colors = valueColors;
+        DataPanelModel::GetInstance()->SetShadowOption(shadow);
+    )
+    // clang-format on
 }
 }

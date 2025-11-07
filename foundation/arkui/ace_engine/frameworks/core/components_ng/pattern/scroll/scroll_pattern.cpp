@@ -20,6 +20,7 @@
 #include "base/log/dump_log.h"
 #include "base/utils/utils.h"
 #include "core/components_ng/base/inspector_filter.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/pattern/scrollable/scrollable.h"
 #include "core/components_ng/pattern/scroll/scroll_edge_effect.h"
 #include "core/components_ng/pattern/scroll/scroll_event_hub.h"
@@ -1011,33 +1012,36 @@ Rect ScrollPattern::GetItemRect(int32_t index) const
 
 float ScrollPattern::GetSelectScrollWidth()
 {
-#ifdef GRID_SUPPORTED
-    RefPtr<GridColumnInfo> columnInfo = GridSystemManager::GetInstance().GetInfoByType(GridColumnType::MENU);
-    auto parent = columnInfo->GetParent();
-    CHECK_NULL_RETURN(parent, SELECT_SCROLL_MIN_WIDTH.ConvertToPx());
-    parent->BuildColumnWidth();
-    auto defaultWidth = static_cast<float>(columnInfo->GetWidth(COLUMN_NUM));
-    auto scrollNode = GetHost();
-    CHECK_NULL_RETURN(scrollNode, SELECT_SCROLL_MIN_WIDTH.ConvertToPx());
-    float finalWidth = SELECT_SCROLL_MIN_WIDTH.ConvertToPx();
+    // clang-format off
+    IF_GRID_SUPPORTED(
+        RefPtr<GridColumnInfo> columnInfo = GridSystemManager::GetInstance().GetInfoByType(GridColumnType::MENU);
+        auto parent = columnInfo->GetParent();
+        CHECK_NULL_RETURN(parent, SELECT_SCROLL_MIN_WIDTH.ConvertToPx());
+        parent->BuildColumnWidth();
+        auto defaultWidth = static_cast<float>(columnInfo->GetWidth(COLUMN_NUM));
+        auto scrollNode = GetHost();
+        CHECK_NULL_RETURN(scrollNode, SELECT_SCROLL_MIN_WIDTH.ConvertToPx());
+        float finalWidth = SELECT_SCROLL_MIN_WIDTH.ConvertToPx();
 
-    if (IsWidthModifiedBySelect()) {
-        auto scrollLayoutProperty = scrollNode->GetLayoutProperty<ScrollLayoutProperty>();
-        CHECK_NULL_RETURN(scrollLayoutProperty, SELECT_SCROLL_MIN_WIDTH.ConvertToPx());
-        auto selectModifiedWidth = scrollLayoutProperty->GetScrollWidth();
-        finalWidth = selectModifiedWidth.value();
-    } else {
-        finalWidth = defaultWidth;
-    }
+        if (IsWidthModifiedBySelect()) {
+            auto scrollLayoutProperty = scrollNode->GetLayoutProperty<ScrollLayoutProperty>();
+            CHECK_NULL_RETURN(scrollLayoutProperty, SELECT_SCROLL_MIN_WIDTH.ConvertToPx());
+            auto selectModifiedWidth = scrollLayoutProperty->GetScrollWidth();
+            finalWidth = selectModifiedWidth.value();
+        } else {
+            finalWidth = defaultWidth;
+        }
 
-    if (finalWidth < SELECT_SCROLL_MIN_WIDTH.ConvertToPx()) {
-        finalWidth = defaultWidth;
-    }
+        if (finalWidth < SELECT_SCROLL_MIN_WIDTH.ConvertToPx()) {
+            finalWidth = defaultWidth;
+        }
 
-    return finalWidth;
-#else
-    return SELECT_SCROLL_MIN_WIDTH.ConvertToPx();
-#endif
+        return finalWidth;
+    )
+    ELSE_GRID_SUPPORTED(
+        return SELECT_SCROLL_MIN_WIDTH.ConvertToPx();
+    )
+    // clang-format on
 }
 
 float ScrollPattern::GetPagingOffset(float delta, float dragDistance, float velocity) const

@@ -24,53 +24,65 @@ using namespace Keels::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkNavigatorCreate(const char* target, int32_t type)
 {
-#ifdef NAVIGATOR_SUPPORTED
-    NavigatorModel::GetInstance()->Create();
-    NavigatorModel::GetInstance()->SetUri(target);
-    NavigatorType navigatorType = NavigatorType(type);
-    if (navigatorType == NavigatorType::DEFAULT) {
-        NavigatorModel::GetInstance()->SetType(NavigatorType::PUSH);
-    } else {
-        NavigatorModel::GetInstance()->SetType(navigatorType);
-    }
-#endif
+    // clang-format off
+    IF_NAVIGATOR_SUPPORTED(
+        NavigatorModel::GetInstance()->Create();
+        NavigatorModel::GetInstance()->SetUri(target);
+        NavigatorType navigatorType = NavigatorType(type);
+        if (navigatorType == NavigatorType::DEFAULT) {
+            NavigatorModel::GetInstance()->SetType(NavigatorType::PUSH);
+        } else {
+            NavigatorModel::GetInstance()->SetType(navigatorType);
+        }
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigatorSetParams(const char* args)
 {
-#ifdef NAVIGATOR_SUPPORTED
-    NavigatorModel::GetInstance()->SetParams(args);
-#endif
+    // clang-format off
+    IF_NAVIGATOR_SUPPORTED(
+        NavigatorModel::GetInstance()->SetParams(args);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigatorSetActive(bool active)
 {
-#ifdef NAVIGATOR_SUPPORTED
-    NavigatorModel::GetInstance()->SetActive(active);
-#endif
+    // clang-format off
+    IF_NAVIGATOR_SUPPORTED(
+        NavigatorModel::GetInstance()->SetActive(active);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigatorSetWidth(double width, int32_t unit)
 {
-#ifdef NAVIGATOR_SUPPORTED
-    NavigatorModel::GetInstance()->SetIsDefWidth(true);
-    FfiOHOSAceFrameworkViewAbstractSetWidth(width, unit);
-#endif
+    // clang-format off
+    IF_NAVIGATOR_SUPPORTED(
+        NavigatorModel::GetInstance()->SetIsDefWidth(true);
+        FfiOHOSAceFrameworkViewAbstractSetWidth(width, unit);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigatorSetHeight(double height, int32_t unit)
 {
-#ifdef NAVIGATOR_SUPPORTED
-    NavigatorModel::GetInstance()->SetIsDefHeight(true);
-    FfiOHOSAceFrameworkViewAbstractSetHeight(height, unit);
-#endif
+    // clang-format off
+    IF_NAVIGATOR_SUPPORTED(
+        NavigatorModel::GetInstance()->SetIsDefHeight(true);
+        FfiOHOSAceFrameworkViewAbstractSetHeight(height, unit);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkNavigatorSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
-#ifdef NAVIGATOR_SUPPORTED
-    FfiOHOSAceFrameworkNavigatorSetWidth(width, widthUnit);
-    FfiOHOSAceFrameworkNavigatorSetHeight(height, heightUnit);
-#endif
+    // clang-format off
+    IF_NAVIGATOR_SUPPORTED(
+        FfiOHOSAceFrameworkNavigatorSetWidth(width, widthUnit);
+        FfiOHOSAceFrameworkNavigatorSetHeight(height, heightUnit);
+    )
+    // clang-format on
 }
 }

@@ -19,6 +19,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/common/utils/utils.h"
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
+#include "core/components_ng/components_support.h"
 #ifdef SLIDER_SUPPORTED
 #include "core/components_ng/pattern/slider/slider_model.h"
 #include "core/components_ng/pattern/slider/slider_model_ng.h"
@@ -27,91 +28,105 @@
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
 
-#ifdef SLIDER_SUPPORTED
-namespace {
-const std::vector<Axis> AXIS = { Axis::VERTICAL, Axis::HORIZONTAL };
-/*
- * SliderMode is defined in core/component.
- * SliderModel::SliderMode is defined in core/component_ng.
- * The two enum have the same content, but are defined in different namespaces.
- */
-const std::vector<SliderModel::SliderMode> SLIDER_MODES_NG = { SliderModel::SliderMode::OUTSET,
-    SliderModel::SliderMode::INSET };
+// clang-format off
+IF_SLIDER_SUPPORTED(
+    namespace {
+    const std::vector<Axis> AXIS = { Axis::VERTICAL, Axis::HORIZONTAL };
+    /*
+     * SliderMode is defined in core/component.
+     * SliderModel::SliderMode is defined in core/component_ng.
+     * The two enum have the same content, but are defined in different namespaces.
+     */
+    const std::vector<SliderModel::SliderMode> SLIDER_MODES_NG = { SliderModel::SliderMode::OUTSET,
+        SliderModel::SliderMode::INSET };
 
-    void CreateSolidGradient(uint32_t& color, NG::Gradient& gradient)
-{
-    NG::GradientColor gradientColorBegin;
-    gradientColorBegin.SetLinearColor(LinearColor(Color(color)));
-    gradientColorBegin.SetDimension(Dimension(0.0f));
-    gradient.AddColor(gradientColorBegin);
-    Keels::Ace::NG::GradientColor gradientColorEnd;
-    gradientColorEnd.SetLinearColor(LinearColor(Color(color)));
-    gradientColorEnd.SetDimension(Dimension(1.0f));
-    gradient.AddColor(gradientColorEnd);
-}
-} // namespace
-#endif
+        void CreateSolidGradient(uint32_t& color, NG::Gradient& gradient)
+    {
+        NG::GradientColor gradientColorBegin;
+        gradientColorBegin.SetLinearColor(LinearColor(Color(color)));
+        gradientColorBegin.SetDimension(Dimension(0.0f));
+        gradient.AddColor(gradientColorBegin);
+        Keels::Ace::NG::GradientColor gradientColorEnd;
+        gradientColorEnd.SetLinearColor(LinearColor(Color(color)));
+        gradientColorEnd.SetDimension(Dimension(1.0f));
+        gradient.AddColor(gradientColorEnd);
+    }
+    } // namespace
+)
+// clang-format on
 
 extern "C" {
 void FfiOHOSAceFrameworkSliderCreate(CJSliderCreate value)
 {
-#ifdef SLIDER_SUPPORTED
-    if (!Utils::CheckParamsValid(value.style, SLIDER_MODES_NG.size())) {
-        LOGE("invalid value for slider style");
-        return;
-    }
-    if (!Utils::CheckParamsValid(value.direction, AXIS.size())) {
-        LOGE("invalid value for slider direction");
-        return;
-    }
+    // clang-format off
+    IF_SLIDER_SUPPORTED(
+        if (!Utils::CheckParamsValid(value.style, SLIDER_MODES_NG.size())) {
+            LOGE("invalid value for slider style");
+            return;
+        }
+        if (!Utils::CheckParamsValid(value.direction, AXIS.size())) {
+            LOGE("invalid value for slider direction");
+            return;
+        }
 
-    SliderModel::GetInstance()->Create(value.value, value.step, value.min, value.max);
-    SliderModel::GetInstance()->SetSliderMode(SLIDER_MODES_NG[value.style]);
-    SliderModel::GetInstance()->SetDirection(AXIS[value.direction]);
-    SliderModel::GetInstance()->SetReverse(value.reverse);
-#endif
+        SliderModel::GetInstance()->Create(value.value, value.step, value.min, value.max);
+        SliderModel::GetInstance()->SetSliderMode(SLIDER_MODES_NG[value.style]);
+        SliderModel::GetInstance()->SetDirection(AXIS[value.direction]);
+        SliderModel::GetInstance()->SetReverse(value.reverse);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkSliderBlockColor(uint32_t color)
 {
-#ifdef SLIDER_SUPPORTED
-    SliderModel::GetInstance()->SetBlockColor(Color(color));
-#endif
+    // clang-format off
+    IF_SLIDER_SUPPORTED(
+        SliderModel::GetInstance()->SetBlockColor(Color(color));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkSliderTrackColor(uint32_t color)
 {
-#ifdef SLIDER_SUPPORTED
-    NG::Gradient gradient;
-    CreateSolidGradient(color, gradient);
-    SliderModel::GetInstance()->SetTrackBackgroundColor(Color(color));
-    SliderModel::GetInstance()->SetTrackBackgroundColor(gradient, true);
-#endif
+    // clang-format off
+    IF_SLIDER_SUPPORTED(
+        NG::Gradient gradient;
+        CreateSolidGradient(color, gradient);
+        SliderModel::GetInstance()->SetTrackBackgroundColor(Color(color));
+        SliderModel::GetInstance()->SetTrackBackgroundColor(gradient, true);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkSliderSelectedColor(uint32_t color)
 {
-#ifdef SLIDER_SUPPORTED
-    NG::Gradient gradient;
-    CreateSolidGradient(color, gradient);
-    SliderModel::GetInstance()->SetSelectColor(Color(color));
-    SliderModel::GetInstance()->SetSelectColor(gradient, true);
-#endif
+    // clang-format off
+    IF_SLIDER_SUPPORTED(
+        NG::Gradient gradient;
+        CreateSolidGradient(color, gradient);
+        SliderModel::GetInstance()->SetSelectColor(Color(color));
+        SliderModel::GetInstance()->SetSelectColor(gradient, true);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkSliderShowSteps(bool isShow)
 {
-#ifdef SLIDER_SUPPORTED
-    SliderModel::GetInstance()->SetShowSteps(isShow);
-#endif
+    // clang-format off
+    IF_SLIDER_SUPPORTED(
+        SliderModel::GetInstance()->SetShowSteps(isShow);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkSliderShowTips(bool isShow)
 {
-#ifdef SLIDER_SUPPORTED
-    std::optional<std::string> none;
-    SliderModel::GetInstance()->SetShowTips(isShow, none);
-#endif
+    // clang-format off
+    IF_SLIDER_SUPPORTED(
+        std::optional<std::string> none;
+        SliderModel::GetInstance()->SetShowTips(isShow, none);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkSliderShowTipsNew(bool isShow, const char* content, bool contentExist)
@@ -127,34 +142,42 @@ void FfiOHOSAceFrameworkSliderShowTipsNew(bool isShow, const char* content, bool
 
 void FfiOHOSAceFrameworkSliderTrackThickness(double value, int32_t unit)
 {
-#ifdef SLIDER_SUPPORTED
-    Dimension width(value, static_cast<DimensionUnit>(unit));
-    if (LessNotEqual(value, 0.0)) {
-        return;
-    }
-    SliderModel::GetInstance()->SetThickness(width);
-#endif
+    // clang-format off
+    IF_SLIDER_SUPPORTED(
+        Dimension width(value, static_cast<DimensionUnit>(unit));
+        if (LessNotEqual(value, 0.0)) {
+            return;
+        }
+        SliderModel::GetInstance()->SetThickness(width);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkSliderMaxLabel(double value)
 {
-#ifdef SLIDER_SUPPORTED
-    SliderModel::GetInstance()->SetMaxLabel(value);
-#endif
+    // clang-format off
+    IF_SLIDER_SUPPORTED(
+        SliderModel::GetInstance()->SetMaxLabel(value);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkSliderMinLabel(double value)
 {
-#ifdef SLIDER_SUPPORTED
-    SliderModel::GetInstance()->SetMinLabel(value);
-#endif
+    // clang-format off
+    IF_SLIDER_SUPPORTED(
+        SliderModel::GetInstance()->SetMinLabel(value);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkSliderOnChange(void (*callback)(double value, int32_t mode))
 {
-#ifdef SLIDER_SUPPORTED
-    SliderModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
-#endif
+    // clang-format off
+    IF_SLIDER_SUPPORTED(
+        SliderModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkSliderBlockBorderColor(uint32_t color)

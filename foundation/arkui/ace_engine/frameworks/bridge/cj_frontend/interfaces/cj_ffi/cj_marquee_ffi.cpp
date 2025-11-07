@@ -27,56 +27,68 @@ using namespace Keels::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkMarqueeCreate(bool start, const char* src, double step, int32_t loop, bool fromStart)
 {
-#ifdef MARQUEE_SUPPORTED
-    MarqueeModel::GetInstance()->Create();
-    MarqueeModel::GetInstance()->SetValue(src);
-    MarqueeModel::GetInstance()->SetPlayerStatus(start);
-    MarqueeModel::GetInstance()->SetScrollAmount(step);
-    MarqueeModel::GetInstance()->SetLoop(loop);
-    if (fromStart) {
-        MarqueeModel::GetInstance()->SetDirection(MarqueeDirection::LEFT);
-    } else {
-        MarqueeModel::GetInstance()->SetDirection(MarqueeDirection::RIGHT);
-    }
-#endif
+    // clang-format off
+    IF_MARQUEE_SUPPORTED(
+        MarqueeModel::GetInstance()->Create();
+        MarqueeModel::GetInstance()->SetValue(src);
+        MarqueeModel::GetInstance()->SetPlayerStatus(start);
+        MarqueeModel::GetInstance()->SetScrollAmount(step);
+        MarqueeModel::GetInstance()->SetLoop(loop);
+        if (fromStart) {
+            MarqueeModel::GetInstance()->SetDirection(MarqueeDirection::LEFT);
+        } else {
+            MarqueeModel::GetInstance()->SetDirection(MarqueeDirection::RIGHT);
+        }
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkMarqueeSetAllowScale(bool value)
 {
-#ifdef MARQUEE_SUPPORTED
-    MarqueeModel::GetInstance()->SetAllowScale(value);
-#endif
+    // clang-format off
+    IF_MARQUEE_SUPPORTED(
+        MarqueeModel::GetInstance()->SetAllowScale(value);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkMarqueeSetFontColor(uint32_t color)
 {
-#ifdef MARQUEE_SUPPORTED
-    MarqueeModel::GetInstance()->SetTextColor(Color(color));
-#endif
+    // clang-format off
+    IF_MARQUEE_SUPPORTED(
+        MarqueeModel::GetInstance()->SetTextColor(Color(color));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkMarqueeSetFontSize(double value, int32_t unit)
 {
-#ifdef MARQUEE_SUPPORTED
-    Dimension fontSize(value, static_cast<DimensionUnit>(unit));
-    MarqueeModel::GetInstance()->SetFontSize(fontSize);
-#endif
+    // clang-format off
+    IF_MARQUEE_SUPPORTED(
+        Dimension fontSize(value, static_cast<DimensionUnit>(unit));
+        MarqueeModel::GetInstance()->SetFontSize(fontSize);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkMarqueeSetFontWeight(const char* fontWeight)
 {
-#ifdef MARQUEE_SUPPORTED
-    MarqueeModel::GetInstance()->SetFontWeight(ConvertStrToFontWeight(fontWeight));
-#endif
+    // clang-format off
+    IF_MARQUEE_SUPPORTED(
+        MarqueeModel::GetInstance()->SetFontWeight(ConvertStrToFontWeight(fontWeight));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkMarqueeSetFontFamily(const char* fontFamily)
 {
-#ifdef MARQUEE_SUPPORTED
-    std::vector<std::string> fontFamilies;
-    fontFamilies = ConvertStrToFontFamilies(fontFamily);
-    MarqueeModel::GetInstance()->SetFontFamily(fontFamilies);
-#endif
+    // clang-format off
+    IF_MARQUEE_SUPPORTED(
+        std::vector<std::string> fontFamilies;
+        fontFamilies = ConvertStrToFontFamilies(fontFamily);
+        MarqueeModel::GetInstance()->SetFontFamily(fontFamilies);
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkMarqueeSetMarqueeUpdateStrategy(int32_t value)
@@ -91,25 +103,31 @@ void FfiOHOSAceFrameworkMarqueeSetMarqueeUpdateStrategy(int32_t value)
 
 void FfiOHOSAceFrameworkMarqueeOnStart(void (*callback)())
 {
-#ifdef MARQUEE_SUPPORTED
-    auto onStart = [lambda = CJLambda::Create(callback)]() { lambda(); };
-    MarqueeModel::GetInstance()->SetOnStart(std::move(onStart));
-#endif
+    // clang-format off
+    IF_MARQUEE_SUPPORTED(
+        auto onStart = [lambda = CJLambda::Create(callback)]() { lambda(); };
+        MarqueeModel::GetInstance()->SetOnStart(std::move(onStart));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkMarqueeOnBounce(void (*callback)())
 {
-#ifdef MARQUEE_SUPPORTED
-    auto onBounce = [lambda = CJLambda::Create(callback)]() { lambda(); };
-    MarqueeModel::GetInstance()->SetOnBounce(std::move(onBounce));
-#endif
+    // clang-format off
+    IF_MARQUEE_SUPPORTED(
+        auto onBounce = [lambda = CJLambda::Create(callback)]() { lambda(); };
+        MarqueeModel::GetInstance()->SetOnBounce(std::move(onBounce));
+    )
+    // clang-format on
 }
 
 void FfiOHOSAceFrameworkMarqueeOnFinish(void (*callback)())
 {
-#ifdef MARQUEE_SUPPORTED
-    auto onFinish = [lambda = CJLambda::Create(callback)]() { lambda(); };
-    MarqueeModel::GetInstance()->SetOnFinish(std::move(onFinish));
-#endif
+    // clang-format off
+    IF_MARQUEE_SUPPORTED(
+        auto onFinish = [lambda = CJLambda::Create(callback)]() { lambda(); };
+        MarqueeModel::GetInstance()->SetOnFinish(std::move(onFinish));
+    )
+    // clang-format on
 }
 }

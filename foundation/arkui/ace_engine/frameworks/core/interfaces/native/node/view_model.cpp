@@ -23,6 +23,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/group_node.h"
 #include "core/components_ng/base/ui_node.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/pattern/calendar_picker/calendar_picker_model_ng.h"
 #include "core/components_ng/pattern/common_view/common_view_model_ng.h"
 #include "core/components_ng/pattern/canvas/canvas_model_ng.h"
@@ -115,15 +116,17 @@ void* createImageNode(ArkUI_Int32 nodeId)
     frameNode->IncRefCount();
     return AceType::RawPtr(frameNode);
 }
-#ifdef TOGGLE_SUPPORTED
-void* createToggleNode(ArkUI_Int32 nodeId)
-{
-    auto frameNode = ToggleModelNG::CreateFrameNode(nodeId, NG::ToggleType::SWITCH, false);
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    frameNode->IncRefCount();
-    return AceType::RawPtr(frameNode);
-}
-#endif
+// clang-format off
+IF_TOGGLE_SUPPORTED(
+    void* createToggleNode(ArkUI_Int32 nodeId)
+    {
+        auto frameNode = ToggleModelNG::CreateFrameNode(nodeId, NG::ToggleType::SWITCH, false);
+        CHECK_NULL_RETURN(frameNode, nullptr);
+        frameNode->IncRefCount();
+        return AceType::RawPtr(frameNode);
+    }
+)
+// clang-format on
 void* createLoadingProgress(ArkUI_Int32 nodeId)
 {
     auto frameNode = LoadingProgressModelNG::CreateFrameNode(nodeId);
@@ -270,23 +273,25 @@ void* createComponentRootNode(ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-#ifdef XCOMPONENT_SUPPORTED
-void* createXComponentNode(ArkUI_Int32 nodeId)
-{
-    auto frameNode = XComponentModelNG::CreateFrameNode(nodeId, "", XComponentType::SURFACE, "");
-    frameNode->IncRefCount();
-    return AceType::RawPtr(frameNode);
-}
+// clang-format off
+IF_XCOMPONENT_SUPPORTED(
+    void* createXComponentNode(ArkUI_Int32 nodeId)
+    {
+        auto frameNode = XComponentModelNG::CreateFrameNode(nodeId, "", XComponentType::SURFACE, "");
+        frameNode->IncRefCount();
+        return AceType::RawPtr(frameNode);
+    }
 
-void* createXComponentNodeWithParams(ArkUI_Int32 nodeId, const ArkUI_Params& params)
-{
-    KeelsComponent_Params* xcParams = (KeelsComponent_Params*)(&params);
-    CHECK_NULL_RETURN(xcParams, nullptr);
-    auto frameNode = XComponentModelNG::CreateTypeNode(nodeId, xcParams);
-    frameNode->IncRefCount();
-    return AceType::RawPtr(frameNode);
-}
-#endif
+    void* createXComponentNodeWithParams(ArkUI_Int32 nodeId, const ArkUI_Params& params)
+    {
+        KeelsComponent_Params* xcParams = (KeelsComponent_Params*)(&params);
+        CHECK_NULL_RETURN(xcParams, nullptr);
+        auto frameNode = XComponentModelNG::CreateTypeNode(nodeId, xcParams);
+        frameNode->IncRefCount();
+        return AceType::RawPtr(frameNode);
+    }
+)
+// clang-format on
 
 void* createListItemGroupNode(ArkUI_Int32 nodeId)
 {
@@ -506,11 +511,14 @@ static createArkUIFrameNode* createArkUIFrameNodes[] = {
     nullptr, // createSpanNode,
     nullptr, // createImageSpanNode,
     createImageNode, // createImageNode,
-#ifdef TOGGLE_SUPPORTED
-    createToggleNode,
-#else
-    nullptr,
-#endif
+    // clang-format off
+    IF_TOGGLE_SUPPORTED(
+        createToggleNode,
+    )
+    ELSE_TOGGLE_SUPPORTED(
+        nullptr,
+    )
+    // clang-format on
     nullptr, // createLoadingProgress,
     nullptr, // createTextInputNode,
     createStackNode,
@@ -532,11 +540,14 @@ static createArkUIFrameNode* createArkUIFrameNodes[] = {
     nullptr, // createCanvasNode,
     nullptr, // createRadioNode, // Radio
     nullptr, // createGridNode,
-#ifdef XCOMPONENT_SUPPORTED
-    createXComponentNode,
-#else
-    nullptr,
-#endif
+    // clang-format off
+    IF_XCOMPONENT_SUPPORTED(
+        createXComponentNode,
+    )
+    ELSE_XCOMPONENT_SUPPORTED(
+        nullptr,
+    )
+    // clang-format on
     nullptr,
     nullptr, // createRefreshNode,
     nullptr, // createRootNode,
@@ -588,11 +599,13 @@ void* CreateNodeWithParams(ArkUINodeType tag, ArkUI_Int32 nodeId, const ArkUI_Pa
     if (nodeId == ARKUI_AUTO_GENERATE_NODE_ID) {
         nodeId = ElementRegister::GetInstance()->MakeUniqueId();
     }
-#ifdef XCOMPONENT_SUPPORTED
-    if (tag == ArkUINodeType::KEELSCOMPONENT) {
-        return createXComponentNodeWithParams(nodeId, params);
-    }
-#endif
+    // clang-format off
+    IF_XCOMPONENT_SUPPORTED(
+        if (tag == ArkUINodeType::KEELSCOMPONENT) {
+            return createXComponentNodeWithParams(nodeId, params);
+        }
+    )
+    // clang-format on
     return createArkUIFrameNodes[tag](nodeId);
 }
 

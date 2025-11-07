@@ -46,6 +46,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/animation_option.h"
 #include "core/components/theme/theme_manager.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/property/safe_area_insets.h"
 #include "core/event/axis_event.h"
 #include "core/event/key_event.h"
@@ -392,12 +393,14 @@ public:
 
     virtual RefPtr<AccessibilityManager> GetAccessibilityManager() const;
 
-#ifdef NAVIGATION_SUPPORTED
-    virtual std::shared_ptr<NavigationController> GetNavigationController(const std::string& id)
-    {
-        return nullptr;
-    }
-#endif
+    // clang-format off
+    IF_NAVIGATION_SUPPORTED(
+        virtual std::shared_ptr<NavigationController> GetNavigationController(const std::string& id)
+        {
+            return nullptr;
+        }
+    )
+    // clang-format on
 
     void SetRootSize(double density, float width, float height);
 

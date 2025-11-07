@@ -590,34 +590,36 @@ void FindFocusedExtensionElementInfoNG(const SearchParameter& searchParam, const
     }
 }
 
-#ifdef WEB_SUPPORTED
-RefPtr<NG::FrameNode> FindWebAccessibilityFocus(const RefPtr<NG::FrameNode>& frameNode)
-{
-    if (frameNode->GetTag() == V2::WEB_ETS_TAG) {
-        if (!frameNode->GetRenderContext()->GetAccessibilityFocus().value_or(false)) {
-            return nullptr;
+// clang-format off
+IF_WEB_SUPPORTED(
+    RefPtr<NG::FrameNode> FindWebAccessibilityFocus(const RefPtr<NG::FrameNode>& frameNode)
+    {
+        if (frameNode->GetTag() == V2::WEB_ETS_TAG) {
+            if (!frameNode->GetRenderContext()->GetAccessibilityFocus().value_or(false)) {
+                return nullptr;
+            }
+            auto webPattern = frameNode->GetPattern<NG::WebPattern>();
+            CHECK_NULL_RETURN(webPattern, nullptr);
+            auto result = webPattern->GetFocusedAccessibilityNode(-1, true);
+            if (result) {
+                return result;
+            }
+        } else if (frameNode->GetTag() == V2::WEB_CORE_TAG) {
+            auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(frameNode);
+            CHECK_NULL_RETURN(webAccessibilityNode, nullptr);
+            auto webNode = webAccessibilityNode->GetWebNode();
+            CHECK_NULL_RETURN(webNode, nullptr);
+            auto webPattern = webNode->GetPattern<NG::WebPattern>();
+            CHECK_NULL_RETURN(webPattern, nullptr);
+            auto result = webPattern->GetFocusedAccessibilityNode(webAccessibilityNode->GetAccessibilityId(), true);
+            if (result) {
+                return result;
+            }
         }
-        auto webPattern = frameNode->GetPattern<NG::WebPattern>();
-        CHECK_NULL_RETURN(webPattern, nullptr);
-        auto result = webPattern->GetFocusedAccessibilityNode(-1, true);
-        if (result) {
-            return result;
-        }
-    } else if (frameNode->GetTag() == V2::WEB_CORE_TAG) {
-        auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(frameNode);
-        CHECK_NULL_RETURN(webAccessibilityNode, nullptr);
-        auto webNode = webAccessibilityNode->GetWebNode();
-        CHECK_NULL_RETURN(webNode, nullptr);
-        auto webPattern = webNode->GetPattern<NG::WebPattern>();
-        CHECK_NULL_RETURN(webPattern, nullptr);
-        auto result = webPattern->GetFocusedAccessibilityNode(webAccessibilityNode->GetAccessibilityId(), true);
-        if (result) {
-            return result;
-        }
+        return nullptr;
     }
-    return nullptr;
-}
-#endif
+)
+// clang-format on
 
 void SetUiExtensionAbilityParentIdForFocus(const RefPtr<NG::UINode>& uiExtensionNode, const int64_t uiExtensionOffset,
     Accessibility::AccessibilityElementInfo& info)
@@ -642,12 +644,14 @@ RefPtr<NG::FrameNode> FindAccessibilityFocus(const RefPtr<NG::UINode>& node, int
     CHECK_NULL_RETURN(node, nullptr);
     auto frameNode = AceType::DynamicCast<NG::FrameNode>(node);
     if (frameNode) {
-#ifdef WEB_SUPPORTED
-        auto result = FindWebAccessibilityFocus(frameNode);
-        if (result) {
-            return result;
-        }
-#endif
+        // clang-format off
+        IF_WEB_SUPPORTED(
+            auto result = FindWebAccessibilityFocus(frameNode);
+            if (result) {
+                return result;
+            }
+        )
+        // clang-format on
         if (frameNode->GetRenderContext()->GetAccessibilityFocus().value_or(false)) {
             auto node = GetFramenodeByAccessibilityId(frameNode, currentFocusNodeId);
             return frameNode;
@@ -698,46 +702,50 @@ bool FindInputFocus(const RefPtr<AccessibilityNode>& node, RefPtr<AccessibilityN
     return node->GetFocusedState();
 }
 
-#ifdef WEB_SUPPORTED
-RefPtr<NG::FrameNode> FindWebInputFocus(const RefPtr<NG::FrameNode>& frameNode)
-{
-    if (frameNode->GetTag() == V2::WEB_ETS_TAG) {
-        if (!(frameNode->GetFocusHub() ? frameNode->GetFocusHub()->IsCurrentFocus() : false)) {
-            return nullptr;
+// clang-format off
+IF_WEB_SUPPORTED(
+    RefPtr<NG::FrameNode> FindWebInputFocus(const RefPtr<NG::FrameNode>& frameNode)
+    {
+        if (frameNode->GetTag() == V2::WEB_ETS_TAG) {
+            if (!(frameNode->GetFocusHub() ? frameNode->GetFocusHub()->IsCurrentFocus() : false)) {
+                return nullptr;
+            }
+            auto webPattern = frameNode->GetPattern<NG::WebPattern>();
+            CHECK_NULL_RETURN(webPattern, nullptr);
+            auto result = webPattern->GetFocusedAccessibilityNode(-1, false);
+            if (result) {
+                return result;
+            }
+        } else if (frameNode->GetTag() == V2::WEB_CORE_TAG) {
+            auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(frameNode);
+            CHECK_NULL_RETURN(webAccessibilityNode, nullptr);
+            auto webNode = webAccessibilityNode->GetWebNode();
+            CHECK_NULL_RETURN(webNode, nullptr);
+            auto webPattern = webNode->GetPattern<NG::WebPattern>();
+            CHECK_NULL_RETURN(webPattern, nullptr);
+            auto result = webPattern->GetFocusedAccessibilityNode(webAccessibilityNode->GetAccessibilityId(), false);
+            if (result) {
+                return result;
+            }
         }
-        auto webPattern = frameNode->GetPattern<NG::WebPattern>();
-        CHECK_NULL_RETURN(webPattern, nullptr);
-        auto result = webPattern->GetFocusedAccessibilityNode(-1, false);
-        if (result) {
-            return result;
-        }
-    } else if (frameNode->GetTag() == V2::WEB_CORE_TAG) {
-        auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(frameNode);
-        CHECK_NULL_RETURN(webAccessibilityNode, nullptr);
-        auto webNode = webAccessibilityNode->GetWebNode();
-        CHECK_NULL_RETURN(webNode, nullptr);
-        auto webPattern = webNode->GetPattern<NG::WebPattern>();
-        CHECK_NULL_RETURN(webPattern, nullptr);
-        auto result = webPattern->GetFocusedAccessibilityNode(webAccessibilityNode->GetAccessibilityId(), false);
-        if (result) {
-            return result;
-        }
+        return nullptr;
     }
-    return nullptr;
-}
-#endif
+)
+// clang-format on
 
 RefPtr<NG::FrameNode> FindInputFocus(const RefPtr<NG::UINode>& node, int32_t focusType,
     Accessibility::AccessibilityElementInfo& info, const int64_t uiExtensionOffset, const RefPtr<PipelineBase>& context)
 {
     auto frameNode = AceType::DynamicCast<NG::FrameNode>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
-#ifdef WEB_SUPPORTED
-    auto result = FindWebInputFocus(frameNode);
-    if (result) {
-        return result;
-    }
-#endif
+    // clang-format off
+    IF_WEB_SUPPORTED(
+        auto result = FindWebInputFocus(frameNode);
+        if (result) {
+            return result;
+        }
+    )
+    // clang-format on
     if (!(frameNode->GetFocusHub() ? frameNode->GetFocusHub()->IsCurrentFocus() : false)) {
         return nullptr;
     }
@@ -805,55 +813,57 @@ void FindText(const RefPtr<NG::UINode>& node, const std::string& text, std::list
     }
 }
 
-#ifdef WEB_SUPPORTED
-std::vector<RefPtr<NG::FrameNode>> GetWebs(const RefPtr<NG::FrameNode>& root)
-{
-    std::vector<RefPtr<NG::FrameNode>> results;
-    CHECK_NULL_RETURN(root, results);
-    std::queue<RefPtr<NG::UINode>> nodes;
-    nodes.push(root);
-    RefPtr<NG::FrameNode> frameNode;
-    while (!nodes.empty()) {
-        auto current = nodes.front();
-        nodes.pop();
-        frameNode = AceType::DynamicCast<NG::FrameNode>(current);
-        if (frameNode != nullptr && frameNode->GetTag() == V2::WEB_ETS_TAG) {
-            results.emplace_back(frameNode);
-        }
-        if (current != nullptr) {
-            const auto& children = current->GetChildren(true);
-            for (const auto& child : children) {
-                nodes.push(child);
+// clang-format off
+IF_WEB_SUPPORTED(
+    std::vector<RefPtr<NG::FrameNode>> GetWebs(const RefPtr<NG::FrameNode>& root)
+    {
+        std::vector<RefPtr<NG::FrameNode>> results;
+        CHECK_NULL_RETURN(root, results);
+        std::queue<RefPtr<NG::UINode>> nodes;
+        nodes.push(root);
+        RefPtr<NG::FrameNode> frameNode;
+        while (!nodes.empty()) {
+            auto current = nodes.front();
+            nodes.pop();
+            frameNode = AceType::DynamicCast<NG::FrameNode>(current);
+            if (frameNode != nullptr && frameNode->GetTag() == V2::WEB_ETS_TAG) {
+                results.emplace_back(frameNode);
+            }
+            if (current != nullptr) {
+                const auto& children = current->GetChildren(true);
+                for (const auto& child : children) {
+                    nodes.push(child);
+                }
             }
         }
+        return results;
     }
-    return results;
-}
 
-RefPtr<NG::FrameNode> GetWebCoreNodeById(const NG::FrameNode* frameNode, int64_t id)
-{
-    if (frameNode->IsNodeHasFlag(NG::NodeFlag::WEB_TAG)) {
-        auto webPattern = frameNode->GetPattern<NG::WebPattern>();
-        CHECK_NULL_RETURN(webPattern, nullptr);
-        auto webAccessibilityNode = AceType::DynamicCast<NG::FrameNode>(webPattern->GetAccessibilityNodeById(id));
-        if (webAccessibilityNode != nullptr) {
-            return webAccessibilityNode;
+    RefPtr<NG::FrameNode> GetWebCoreNodeById(const NG::FrameNode* frameNode, int64_t id)
+    {
+        if (frameNode->IsNodeHasFlag(NG::NodeFlag::WEB_TAG)) {
+            auto webPattern = frameNode->GetPattern<NG::WebPattern>();
+            CHECK_NULL_RETURN(webPattern, nullptr);
+            auto webAccessibilityNode = AceType::DynamicCast<NG::FrameNode>(webPattern->GetAccessibilityNodeById(id));
+            if (webAccessibilityNode != nullptr) {
+                return webAccessibilityNode;
+            }
+        } else if (frameNode->IsNodeHasFlag(NG::NodeFlag::WEB_CORE_TAG)) {
+            auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(frameNode);
+            CHECK_NULL_RETURN(webAccessibilityNode, nullptr);
+            auto webNode = webAccessibilityNode->GetWebNode();
+            CHECK_NULL_RETURN(webNode, nullptr);
+            auto webPattern = webNode->GetPattern<NG::WebPattern>();
+            CHECK_NULL_RETURN(webPattern, nullptr);
+            auto retWebAccessibilityNode = AceType::DynamicCast<NG::FrameNode>(webPattern->GetAccessibilityNodeById(id));
+            if (retWebAccessibilityNode != nullptr) {
+                return retWebAccessibilityNode;
+            }
         }
-    } else if (frameNode->IsNodeHasFlag(NG::NodeFlag::WEB_CORE_TAG)) {
-        auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(frameNode);
-        CHECK_NULL_RETURN(webAccessibilityNode, nullptr);
-        auto webNode = webAccessibilityNode->GetWebNode();
-        CHECK_NULL_RETURN(webNode, nullptr);
-        auto webPattern = webNode->GetPattern<NG::WebPattern>();
-        CHECK_NULL_RETURN(webPattern, nullptr);
-        auto retWebAccessibilityNode = AceType::DynamicCast<NG::FrameNode>(webPattern->GetAccessibilityNodeById(id));
-        if (retWebAccessibilityNode != nullptr) {
-            return retWebAccessibilityNode;
-        }
+        return nullptr;
     }
-    return nullptr;
-}
-#endif
+)
+// clang-format on
 
 bool FindFrameNodeByAccessibilityId(int64_t id, const std::list<RefPtr<NG::UINode>>& children,
     std::queue<NG::UINode*>& nodes, RefPtr<NG::FrameNode>& result)
@@ -866,12 +876,14 @@ bool FindFrameNodeByAccessibilityId(int64_t id, const std::list<RefPtr<NG::UINod
                 result = AceType::DynamicCast<NG::FrameNode>(child);
                 return true;
             }
-#ifdef WEB_SUPPORTED
-            result = GetWebCoreNodeById(frameNode, id);
-            if (result) {
-                return true;
-            }
-#endif
+            // clang-format off
+            IF_WEB_SUPPORTED(
+                result = GetWebCoreNodeById(frameNode, id);
+                if (result) {
+                    return true;
+                }
+            )
+            // clang-format on
         }
         nodes.push(Referenced::RawPtr(child));
     }
@@ -884,12 +896,14 @@ RefPtr<NG::FrameNode> GetFramenodeByAccessibilityId(const RefPtr<NG::FrameNode>&
     if (root->GetAccessibilityId() == id) {
         return root;
     }
-#ifdef WEB_SUPPORTED
-    auto result = GetWebCoreNodeById(Referenced::RawPtr(root), id);
-    if (result) {
-        return result;
-    }
-#endif
+    // clang-format off
+    IF_WEB_SUPPORTED(
+        auto result = GetWebCoreNodeById(Referenced::RawPtr(root), id);
+        if (result) {
+            return result;
+        }
+    )
+    // clang-format on
     std::queue<NG::UINode*> nodes;
     nodes.push(Referenced::RawPtr(root));
     RefPtr<NG::FrameNode> frameNodeResult = nullptr;
@@ -1272,93 +1286,95 @@ void JsAccessibilityManager::UpdateAccessibilityElementInfo(
 }
 
 namespace {
-#ifdef WEB_SUPPORTED
-static void UpdateWebAccessibilityElementInfo(RefPtr<NG::WebAccessibilityNode> node, AccessibilityElementInfo& nodeInfo)
-{
-    nodeInfo.SetContent(node->GetContent());
-    nodeInfo.SetAccessibilityText(node->GetContent());
-    RangeInfo rangeInfo(static_cast<int32_t>(node->GetRangeInfoMin()), static_cast<int32_t>(node->GetRangeInfoMax()),
-        static_cast<int32_t>(node->GetRangeInfoCurrent()));
-    nodeInfo.SetRange(rangeInfo);
-    nodeInfo.SetHint(node->GetHint());
-    nodeInfo.SetHinting(node->GetIsHinting());
-    nodeInfo.SetDescriptionInfo(node->GetDescriptionInfo());
-    nodeInfo.SetChecked(node->GetIsChecked());
-    nodeInfo.SetSelected(node->GetIsSelected());
-    nodeInfo.SetPassword(node->GetIsPassword());
-    nodeInfo.SetPluraLineSupported(node->GetIsPluralLineSupported());
-    nodeInfo.SetLiveRegion(node->GetLiveRegion());
-    nodeInfo.SetContentInvalid(node->GetIsContentInvalid());
-    nodeInfo.SetError(node->GetError());
-    nodeInfo.SetSelectedBegin(node->GetSelectionStart());
-    nodeInfo.SetSelectedEnd(node->GetSelectionEnd());
-    nodeInfo.SetInputType(node->GetInputType());
-    nodeInfo.SetItemCounts(node->GetItemCounts());
+// clang-format off
+IF_WEB_SUPPORTED(
+    static void UpdateWebAccessibilityElementInfo(RefPtr<NG::WebAccessibilityNode> node, AccessibilityElementInfo& nodeInfo)
+    {
+        nodeInfo.SetContent(node->GetContent());
+        nodeInfo.SetAccessibilityText(node->GetContent());
+        RangeInfo rangeInfo(static_cast<int32_t>(node->GetRangeInfoMin()), static_cast<int32_t>(node->GetRangeInfoMax()),
+            static_cast<int32_t>(node->GetRangeInfoCurrent()));
+        nodeInfo.SetRange(rangeInfo);
+        nodeInfo.SetHint(node->GetHint());
+        nodeInfo.SetHinting(node->GetIsHinting());
+        nodeInfo.SetDescriptionInfo(node->GetDescriptionInfo());
+        nodeInfo.SetChecked(node->GetIsChecked());
+        nodeInfo.SetSelected(node->GetIsSelected());
+        nodeInfo.SetPassword(node->GetIsPassword());
+        nodeInfo.SetPluraLineSupported(node->GetIsPluralLineSupported());
+        nodeInfo.SetLiveRegion(node->GetLiveRegion());
+        nodeInfo.SetContentInvalid(node->GetIsContentInvalid());
+        nodeInfo.SetError(node->GetError());
+        nodeInfo.SetSelectedBegin(node->GetSelectionStart());
+        nodeInfo.SetSelectedEnd(node->GetSelectionEnd());
+        nodeInfo.SetInputType(node->GetInputType());
+        nodeInfo.SetItemCounts(node->GetItemCounts());
 
-    GridInfo gridInfo(node->GetGridRows(), node->GetGridColumns(), node->GetGridSelectedMode());
-    nodeInfo.SetGrid(gridInfo);
+        GridInfo gridInfo(node->GetGridRows(), node->GetGridColumns(), node->GetGridSelectedMode());
+        nodeInfo.SetGrid(gridInfo);
 
-    int32_t row = node->GetGridItemRow();
-    int32_t column = node->GetGridItemColumn();
-    int32_t rowSpan = node->GetGridItemRowSpan();
-    int32_t columnSpan = node->GetGridItemColumnSpan();
-    bool heading = node->GetIsHeading();
-    GridItemInfo gridItemInfo(row, rowSpan, column, columnSpan, heading, nodeInfo.IsSelected());
-    nodeInfo.SetGridItem(gridItemInfo);
+        int32_t row = node->GetGridItemRow();
+        int32_t column = node->GetGridItemColumn();
+        int32_t rowSpan = node->GetGridItemRowSpan();
+        int32_t columnSpan = node->GetGridItemColumnSpan();
+        bool heading = node->GetIsHeading();
+        GridItemInfo gridItemInfo(row, rowSpan, column, columnSpan, heading, nodeInfo.IsSelected());
+        nodeInfo.SetGridItem(gridItemInfo);
 
-    SetAccessibilityFocusAction(nodeInfo, "web");
-    if (nodeInfo.IsEnabled()) {
-        nodeInfo.SetCheckable(node->GetIsCheckable());
-        nodeInfo.SetScrollable(node->GetIsScrollable());
-        nodeInfo.SetEditable(node->GetIsEditable());
-        nodeInfo.SetDeletable(node->GetIsDeletable());
-        nodeInfo.SetClickable(node->GetIsClickable());
-        auto supportAceActions = node->GetActions();
-        for (auto it = supportAceActions.begin(); it != supportAceActions.end(); ++it) {
-            AccessibleAction action(ConvertAceAction(static_cast<AceAction>(*it)), "web");
-            nodeInfo.AddAction(action);
+        SetAccessibilityFocusAction(nodeInfo, "web");
+        if (nodeInfo.IsEnabled()) {
+            nodeInfo.SetCheckable(node->GetIsCheckable());
+            nodeInfo.SetScrollable(node->GetIsScrollable());
+            nodeInfo.SetEditable(node->GetIsEditable());
+            nodeInfo.SetDeletable(node->GetIsDeletable());
+            nodeInfo.SetClickable(node->GetIsClickable());
+            auto supportAceActions = node->GetActions();
+            for (auto it = supportAceActions.begin(); it != supportAceActions.end(); ++it) {
+                AccessibleAction action(ConvertAceAction(static_cast<AceAction>(*it)), "web");
+                nodeInfo.AddAction(action);
+            }
         }
-    }
-    nodeInfo.SetAccessibilityGroup(false);
-}
-
-void UpdateWebAccessibilityElementInfo(
-    RefPtr<NG::WebAccessibilityNode> node, const CommonProperty& commonProperty, AccessibilityElementInfo& nodeInfo)
-{
-    nodeInfo.SetParent(node->GetParentId());
-    for (const auto& child : node->GetChildIds()) {
-        nodeInfo.AddChild(child);
+        nodeInfo.SetAccessibilityGroup(false);
     }
 
-    nodeInfo.SetAccessibilityId(node->GetAccessibilityId());
-    nodeInfo.SetComponentType(node->GetComponentType());
-    nodeInfo.SetEnabled(node->GetIsEnabled());
-    nodeInfo.SetFocused(node->GetIsFocused());
-    nodeInfo.SetAccessibilityFocus(node->GetIsAccessibilityFocus());
-    nodeInfo.SetVisible(node->GetIsVisible());
-    const RefPtr<NG::FrameNode>& webNode = node->GetWebNode();
-    if (node->GetIsVisible() && webNode) {
-        auto webRect = webNode->GetTransformRectRelativeToWindow();
-        auto left = webRect.Left() + node->GetRectX() + commonProperty.windowLeft;
-        auto top = webRect.Top() + node->GetRectY() + commonProperty.windowTop;
-        auto right = webRect.Left() + node->GetRectX() + node->GetRectWidth() + commonProperty.windowLeft;
-        auto bottom = webRect.Top() + node->GetRectY() + node->GetRectHeight() + commonProperty.windowTop;
-        Accessibility::Rect bounds { left, top, right, bottom };
-        nodeInfo.SetRectInScreen(bounds);
-    }
+    void UpdateWebAccessibilityElementInfo(
+        RefPtr<NG::WebAccessibilityNode> node, const CommonProperty& commonProperty, AccessibilityElementInfo& nodeInfo)
+    {
+        nodeInfo.SetParent(node->GetParentId());
+        for (const auto& child : node->GetChildIds()) {
+            nodeInfo.AddChild(child);
+        }
 
-    nodeInfo.SetWindowId(commonProperty.windowId);
-    nodeInfo.SetPageId(node->GetPageId());
-    nodeInfo.SetPagePath(commonProperty.pagePath);
-    nodeInfo.SetBundleName(AceApplicationInfo::GetInstance().GetPackageName());
+        nodeInfo.SetAccessibilityId(node->GetAccessibilityId());
+        nodeInfo.SetComponentType(node->GetComponentType());
+        nodeInfo.SetEnabled(node->GetIsEnabled());
+        nodeInfo.SetFocused(node->GetIsFocused());
+        nodeInfo.SetAccessibilityFocus(node->GetIsAccessibilityFocus());
+        nodeInfo.SetVisible(node->GetIsVisible());
+        const RefPtr<NG::FrameNode>& webNode = node->GetWebNode();
+        if (node->GetIsVisible() && webNode) {
+            auto webRect = webNode->GetTransformRectRelativeToWindow();
+            auto left = webRect.Left() + node->GetRectX() + commonProperty.windowLeft;
+            auto top = webRect.Top() + node->GetRectY() + commonProperty.windowTop;
+            auto right = webRect.Left() + node->GetRectX() + node->GetRectWidth() + commonProperty.windowLeft;
+            auto bottom = webRect.Top() + node->GetRectY() + node->GetRectHeight() + commonProperty.windowTop;
+            Accessibility::Rect bounds { left, top, right, bottom };
+            nodeInfo.SetRectInScreen(bounds);
+        }
 
-    if (nodeInfo.IsEnabled()) {
-        nodeInfo.SetFocusable(node->GetIsFocusable());
-        nodeInfo.SetPopupSupported(node->GetIsPopupSupported());
+        nodeInfo.SetWindowId(commonProperty.windowId);
+        nodeInfo.SetPageId(node->GetPageId());
+        nodeInfo.SetPagePath(commonProperty.pagePath);
+        nodeInfo.SetBundleName(AceApplicationInfo::GetInstance().GetPackageName());
+
+        if (nodeInfo.IsEnabled()) {
+            nodeInfo.SetFocusable(node->GetIsFocusable());
+            nodeInfo.SetPopupSupported(node->GetIsPopupSupported());
+        }
+        UpdateWebAccessibilityElementInfo(node, nodeInfo);
     }
-    UpdateWebAccessibilityElementInfo(node, nodeInfo);
-}
-#endif
+)
+// clang-format on
 
 void UpdateChildrenOfAccessibilityElementInfo(
     const RefPtr<NG::FrameNode>& node, const CommonProperty& commonProperty, AccessibilityElementInfo& nodeInfo)
@@ -1383,17 +1399,19 @@ void UpdateChildrenOfAccessibilityElementInfo(
                 GetFrameNodeChildren(virtualNode, children, commonProperty.pageId);
             }
         }
-#ifdef WEB_SUPPORTED
-        if (node->GetTag() == V2::WEB_ETS_TAG && AceApplicationInfo::GetInstance().IsAccessibilityEnabled()) {
-            auto webPattern = node->GetPattern<NG::WebPattern>();
-            CHECK_NULL_VOID(webPattern);
-            auto webAccessibilityNode = webPattern->GetAccessibilityNodeById(-1);
-            CHECK_NULL_VOID(webAccessibilityNode);
-            for (auto& childId : webAccessibilityNode->GetChildIds()) {
-                children.emplace_back(childId);
+        // clang-format off
+        IF_WEB_SUPPORTED(
+            if (node->GetTag() == V2::WEB_ETS_TAG && AceApplicationInfo::GetInstance().IsAccessibilityEnabled()) {
+                auto webPattern = node->GetPattern<NG::WebPattern>();
+                CHECK_NULL_VOID(webPattern);
+                auto webAccessibilityNode = webPattern->GetAccessibilityNodeById(-1);
+                CHECK_NULL_VOID(webAccessibilityNode);
+                for (auto& childId : webAccessibilityNode->GetChildIds()) {
+                    children.emplace_back(childId);
+                }
             }
-        }
-#endif
+        )
+        // clang-format on
         for (const auto& child : children) {
             nodeInfo.AddChild(child);
         }
@@ -1406,14 +1424,16 @@ void JsAccessibilityManager::UpdateVirtualNodeChildAccessibilityElementInfo(cons
     const RefPtr<NG::PipelineContext>& ngPipeline)
 {
     CHECK_NULL_VOID(node);
-#ifdef WEB_SUPPORTED
-    if (node->GetTag() == V2::WEB_CORE_TAG) {
-        auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(node);
-        CHECK_NULL_VOID(webAccessibilityNode);
-        UpdateWebAccessibilityElementInfo(webAccessibilityNode, commonProperty, nodeInfo);
-        return;
-    }
-#endif
+    // clang-format off
+    IF_WEB_SUPPORTED(
+        if (node->GetTag() == V2::WEB_CORE_TAG) {
+            auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(node);
+            CHECK_NULL_VOID(webAccessibilityNode);
+            UpdateWebAccessibilityElementInfo(webAccessibilityNode, commonProperty, nodeInfo);
+            return;
+        }
+    )
+    // clang-format on
     nodeInfo.SetParent(GetParentId(node));
     UpdateChildrenOfAccessibilityElementInfo(node, commonProperty, nodeInfo);
 
@@ -1453,14 +1473,16 @@ void JsAccessibilityManager::UpdateVirtualNodeAccessibilityElementInfo(const Ref
 {
     CHECK_NULL_VOID(parent);
     CHECK_NULL_VOID(node);
-#ifdef WEB_SUPPORTED
-    if (node->GetTag() == V2::WEB_CORE_TAG) {
-        auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(node);
-        CHECK_NULL_VOID(webAccessibilityNode);
-        UpdateWebAccessibilityElementInfo(webAccessibilityNode, commonProperty, nodeInfo);
-        return;
-    }
-#endif
+    // clang-format off
+    IF_WEB_SUPPORTED(
+        if (node->GetTag() == V2::WEB_CORE_TAG) {
+            auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(node);
+            CHECK_NULL_VOID(webAccessibilityNode);
+            UpdateWebAccessibilityElementInfo(webAccessibilityNode, commonProperty, nodeInfo);
+            return;
+        }
+    )
+    // clang-format on
     nodeInfo.SetParent(GetParentId(node));
     UpdateChildrenOfAccessibilityElementInfo(node, commonProperty, nodeInfo);
 
@@ -1506,14 +1528,16 @@ void JsAccessibilityManager::UpdateAccessibilityElementInfo(const RefPtr<NG::Fra
     const RefPtr<NG::PipelineContext>& ngPipeline)
 {
     CHECK_NULL_VOID(node);
-#ifdef WEB_SUPPORTED
-    if (node->GetTag() == V2::WEB_CORE_TAG) {
-        auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(node);
-        CHECK_NULL_VOID(webAccessibilityNode);
-        UpdateWebAccessibilityElementInfo(webAccessibilityNode, commonProperty, nodeInfo);
-        return;
-    }
-#endif
+    // clang-format off
+    IF_WEB_SUPPORTED(
+        if (node->GetTag() == V2::WEB_CORE_TAG) {
+            auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(node);
+            CHECK_NULL_VOID(webAccessibilityNode);
+            UpdateWebAccessibilityElementInfo(webAccessibilityNode, commonProperty, nodeInfo);
+            return;
+        }
+    )
+    // clang-format on
     nodeInfo.SetParent(GetParentId(node));
     UpdateChildrenOfAccessibilityElementInfo(node, commonProperty, nodeInfo);
 
@@ -1579,33 +1603,35 @@ void UpdateUiExtensionParentIdForFocus(const RefPtr<NG::FrameNode>& rootNode, co
 void GetChildrenFromWebNode(const RefPtr<NG::FrameNode>& node,
     std::list<std::variant<RefPtr<NG::FrameNode>, int64_t>>& children, const RefPtr<NG::PipelineContext>& ngPipeline)
 {
-#ifdef WEB_SUPPORTED
-    std::list<int64_t> webNodeChildren;
-    if (AceApplicationInfo::GetInstance().IsAccessibilityEnabled()) {
-        if (node->GetTag() == V2::WEB_ETS_TAG) {
-            if (!ngPipeline->GetOnFoucs()) {
-                return;
-            }
-            auto webPattern = node->GetPattern<NG::WebPattern>();
-            CHECK_NULL_VOID(webPattern);
-            auto webAccessibilityNode = webPattern->GetAccessibilityNodeById(-1);
-            CHECK_NULL_VOID(webAccessibilityNode);
-            for (auto& childId : webAccessibilityNode->GetChildIds()) {
-                webNodeChildren.emplace_back(childId);
-            }
-        } else if (node->GetTag() == V2::WEB_CORE_TAG) {
-            auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(node);
-            CHECK_NULL_VOID(webAccessibilityNode);
-            for (auto& childId : webAccessibilityNode->GetChildIds()) {
-                webNodeChildren.emplace_back(childId);
+    // clang-format off
+    IF_WEB_SUPPORTED(
+        std::list<int64_t> webNodeChildren;
+        if (AceApplicationInfo::GetInstance().IsAccessibilityEnabled()) {
+            if (node->GetTag() == V2::WEB_ETS_TAG) {
+                if (!ngPipeline->GetOnFoucs()) {
+                    return;
+                }
+                auto webPattern = node->GetPattern<NG::WebPattern>();
+                CHECK_NULL_VOID(webPattern);
+                auto webAccessibilityNode = webPattern->GetAccessibilityNodeById(-1);
+                CHECK_NULL_VOID(webAccessibilityNode);
+                for (auto& childId : webAccessibilityNode->GetChildIds()) {
+                    webNodeChildren.emplace_back(childId);
+                }
+            } else if (node->GetTag() == V2::WEB_CORE_TAG) {
+                auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(node);
+                CHECK_NULL_VOID(webAccessibilityNode);
+                for (auto& childId : webAccessibilityNode->GetChildIds()) {
+                    webNodeChildren.emplace_back(childId);
+                }
             }
         }
-    }
-    while (!webNodeChildren.empty()) {
-        children.emplace_back(webNodeChildren.front());
-        webNodeChildren.pop_front();
-    }
-#endif
+        while (!webNodeChildren.empty()) {
+            children.emplace_back(webNodeChildren.front());
+            webNodeChildren.pop_front();
+        }
+    )
+    // clang-format on
 }
 
 void GetChildrenFromFrameNode(const RefPtr<NG::FrameNode>& node,
@@ -4041,38 +4067,40 @@ bool JsAccessibilityManager::ExecuteExtensionActionNG(int64_t elementId,
     return ExecuteActionNG(elementId, actionArguments, static_cast<ActionType>(action), context, uiExtensionOffset);
 }
 
-#ifdef WEB_SUPPORTED
-bool JsAccessibilityManager::ExecuteWebActionNG(int64_t elementId, ActionType action,
-    const RefPtr<NG::FrameNode>& frameNode, const RefPtr<NG::PipelineContext>& ngPipeline)
-{
-    auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(frameNode);
-    CHECK_NULL_RETURN(webAccessibilityNode, false);
-    auto webNode = webAccessibilityNode->GetWebNode();
-    CHECK_NULL_RETURN(webNode, false);
-    auto webPattern = webNode->GetPattern<NG::WebPattern>();
-    CHECK_NULL_RETURN(webPattern, false);
-    webPattern->ExecuteAction(elementId, ConvertAccessibilityAction(action));
-    return true;
-}
-
-int64_t JsAccessibilityManager::GetAccessibilityFocusId() const
-{
-    return currentFocusNodeId_;
-}
-
-void JsAccessibilityManager::UpdateAccessibilityFocusId(
-    const RefPtr<PipelineBase>& context, int64_t accessibilityId, bool isFocus)
-{
-    auto ngPipeline = AceType::DynamicCast<NG::PipelineContext>(context);
-    CHECK_NULL_VOID(ngPipeline);
-    if (isFocus) {
-        Framework::ClearAccessibilityFocus(ngPipeline->GetRootElement(), currentFocusNodeId_);
-        currentFocusNodeId_ = accessibilityId;
-    } else {
-        currentFocusNodeId_ = -1;
+// clang-format off
+IF_WEB_SUPPORTED(
+    bool JsAccessibilityManager::ExecuteWebActionNG(int64_t elementId, ActionType action,
+        const RefPtr<NG::FrameNode>& frameNode, const RefPtr<NG::PipelineContext>& ngPipeline)
+    {
+        auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(frameNode);
+        CHECK_NULL_RETURN(webAccessibilityNode, false);
+        auto webNode = webAccessibilityNode->GetWebNode();
+        CHECK_NULL_RETURN(webNode, false);
+        auto webPattern = webNode->GetPattern<NG::WebPattern>();
+        CHECK_NULL_RETURN(webPattern, false);
+        webPattern->ExecuteAction(elementId, ConvertAccessibilityAction(action));
+        return true;
     }
-}
-#endif
+
+    int64_t JsAccessibilityManager::GetAccessibilityFocusId() const
+    {
+        return currentFocusNodeId_;
+    }
+
+    void JsAccessibilityManager::UpdateAccessibilityFocusId(
+        const RefPtr<PipelineBase>& context, int64_t accessibilityId, bool isFocus)
+    {
+        auto ngPipeline = AceType::DynamicCast<NG::PipelineContext>(context);
+        CHECK_NULL_VOID(ngPipeline);
+        if (isFocus) {
+            Framework::ClearAccessibilityFocus(ngPipeline->GetRootElement(), currentFocusNodeId_);
+            currentFocusNodeId_ = accessibilityId;
+        } else {
+            currentFocusNodeId_ = -1;
+        }
+    }
+)
+// clang-format on
 
 bool JsAccessibilityManager::ExecuteActionNG(int64_t elementId,
     const std::map<std::string, std::string>& actionArguments, ActionType action, const RefPtr<PipelineBase>& context,
@@ -4103,11 +4131,13 @@ bool JsAccessibilityManager::ExecuteActionNG(int64_t elementId,
     }
     CHECK_NULL_RETURN(frameNode, result);
 
-#ifdef WEB_SUPPORTED
-    if (frameNode->GetTag() == V2::WEB_CORE_TAG) {
-        return ExecuteWebActionNG(elementId, action, frameNode, ngPipeline);
-    }
-#endif
+    // clang-format off
+    IF_WEB_SUPPORTED(
+        if (frameNode->GetTag() == V2::WEB_CORE_TAG) {
+            return ExecuteWebActionNG(elementId, action, frameNode, ngPipeline);
+        }
+    )
+    // clang-format on
     auto enabled = frameNode->GetFocusHub() ? frameNode->GetFocusHub()->IsEnabled() : true;
     if (!enabled && action != ActionType::ACCESSIBILITY_ACTION_ACCESSIBILITY_FOCUS &&
         action != ActionType::ACCESSIBILITY_ACTION_CLEAR_ACCESSIBILITY_FOCUS) {
@@ -4596,23 +4626,25 @@ void JsAccessibilityManager::SetPipelineContext(const RefPtr<PipelineBase>& cont
     }
 }
 
-#ifdef WEB_SUPPORTED
-void JsAccessibilityManager::SetWebAccessibilityState(bool state)
-{
-    auto context = context_.Upgrade();
-    CHECK_NULL_VOID(context);
-    auto ngPipeline = AceType::DynamicCast<NG::PipelineContext>(context);
-    CHECK_NULL_VOID(ngPipeline);
-    auto rootNode = ngPipeline->GetRootElement();
-    auto webs = GetWebs(rootNode);
-    for (auto& web : webs) {
-        CHECK_NULL_VOID(web);
-        auto webPattern = web->GetPattern<NG::WebPattern>();
-        CHECK_NULL_VOID(webPattern);
-        webPattern->SetAccessibilityState(state);
+// clang-format off
+IF_WEB_SUPPORTED(
+    void JsAccessibilityManager::SetWebAccessibilityState(bool state)
+    {
+        auto context = context_.Upgrade();
+        CHECK_NULL_VOID(context);
+        auto ngPipeline = AceType::DynamicCast<NG::PipelineContext>(context);
+        CHECK_NULL_VOID(ngPipeline);
+        auto rootNode = ngPipeline->GetRootElement();
+        auto webs = GetWebs(rootNode);
+        for (auto& web : webs) {
+            CHECK_NULL_VOID(web);
+            auto webPattern = web->GetPattern<NG::WebPattern>();
+            CHECK_NULL_VOID(webPattern);
+            webPattern->SetAccessibilityState(state);
+        }
     }
-}
-#endif
+)
+// clang-format on
 
 void JsAccessibilityManager::JsAccessibilityStateObserver::OnStateChanged(const bool state)
 {
@@ -4630,9 +4662,11 @@ void JsAccessibilityManager::JsAccessibilityStateObserver::OnStateChanged(const 
                 jsAccessibilityManager->DeregisterInteractionOperation();
             }
             AceApplicationInfo::GetInstance().SetAccessibilityEnabled(state);
-#ifdef WEB_SUPPORTED
-            jsAccessibilityManager->SetWebAccessibilityState(state);
-#endif
+            // clang-format off
+            IF_WEB_SUPPORTED(
+                jsAccessibilityManager->SetWebAccessibilityState(state);
+            )
+            // clang-format on
         },
         TaskExecutor::TaskType::UI, "ArkUIAccessibilityStateChanged");
 }
@@ -4888,15 +4922,17 @@ RefPtr<NG::FrameNode> GetResultOfFocusMoveSearchNGForWeb(
 {
     RefPtr<NG::FrameNode> resultNode = nullptr;
     if (node->GetTag() == V2::WEB_CORE_TAG) {
-#ifdef WEB_SUPPORTED
-        auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(node);
-        CHECK_NULL_RETURN(webAccessibilityNode, nullptr);
-        auto webNode = webAccessibilityNode->GetWebNode();
-        CHECK_NULL_RETURN(webNode, nullptr);
-        auto webPattern = webNode->GetPattern<NG::WebPattern>();
-        CHECK_NULL_RETURN(webPattern, nullptr);
-        resultNode = webPattern->GetAccessibilityNodeByFocusMove(elementId, direction);
-#endif
+        // clang-format off
+        IF_WEB_SUPPORTED(
+            auto webAccessibilityNode = AceType::DynamicCast<NG::WebAccessibilityNode>(node);
+            CHECK_NULL_RETURN(webAccessibilityNode, nullptr);
+            auto webNode = webAccessibilityNode->GetWebNode();
+            CHECK_NULL_RETURN(webNode, nullptr);
+            auto webPattern = webNode->GetPattern<NG::WebPattern>();
+            CHECK_NULL_RETURN(webPattern, nullptr);
+            resultNode = webPattern->GetAccessibilityNodeByFocusMove(elementId, direction);
+        )
+        // clang-format on
     }
     return resultNode;
 }
@@ -5279,3 +5315,4 @@ void JsAccessibilityManager::FindTextByTextHint(const RefPtr<NG::UINode>& node,
 }
 
 } // namespace Keels::Ace::Framework
+

@@ -30,6 +30,7 @@
 #include "core/components/common/properties/placement.h"
 #include "core/components/dialog/dialog_theme.h"
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/layout/layout_algorithm.h"
 #include "core/components_ng/pattern/dialog/dialog_layout_property.h"
 #include "core/components_ng/pattern/dialog/dialog_pattern.h"
@@ -409,16 +410,19 @@ void DialogLayoutAlgorithm::ComputeInnerLayoutParam(
 double DialogLayoutAlgorithm::GetMaxWidthBasedOnGridType(
     const RefPtr<GridColumnInfo>& info, GridSizeType type, DeviceType deviceType)
 {
-#ifdef GRID_SUPPORTED
-    auto parentColumns = info->GetParent()->GetColumns();
-    if (gridCount_ >= 0) {
-        return info->GetWidth(std::min(gridCount_, parentColumns));
-    }
+    // clang-format off
+    IF_GRID_SUPPORTED(
+        auto parentColumns = info->GetParent()->GetColumns();
+        if (gridCount_ >= 0) {
+            return info->GetWidth(std::min(gridCount_, parentColumns));
+        }
 
-    return info->GetWidth(std::min(GetDeviceColumns(type, deviceType), parentColumns));
-#else
-    return 0.0;
-#endif
+        return info->GetWidth(std::min(GetDeviceColumns(type, deviceType), parentColumns));
+    )
+    ELSE_GRID_SUPPORTED(
+        return 0.0;
+    )
+    // clang-format on
 }
 
 int32_t DialogLayoutAlgorithm::GetDeviceColumns(GridSizeType type, DeviceType deviceType)

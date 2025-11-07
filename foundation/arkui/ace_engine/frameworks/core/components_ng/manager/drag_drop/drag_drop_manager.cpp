@@ -25,6 +25,7 @@
 #include "core/common/interaction/interaction_interface.h"
 #include "core/components/common/layout/grid_system_manager.h"
 #include "core/components/common/layout/grid_column_info.h"
+#include "core/components_ng/components_support.h"
 #ifdef GRID_SUPPORTED
 #include "core/components_ng/pattern/grid/grid_event_hub.h"
 #endif
@@ -1232,11 +1233,13 @@ void DragDropManager::OnItemDragEnd(float globalX, float globalY, int32_t dragge
         // drag on one grid and drop on other area
         if (draggedGridFrameNode_) {
             if (dragType == DragType::GRID) {
-#ifdef GRID_SUPPORTED
-                auto eventHub = draggedGridFrameNode_->GetEventHub<GridEventHub>();
-                CHECK_NULL_VOID(eventHub);
-                eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, -1, false);
-#endif
+                // clang-format off
+                IF_GRID_SUPPORTED(
+                    auto eventHub = draggedGridFrameNode_->GetEventHub<GridEventHub>();
+                    CHECK_NULL_VOID(eventHub);
+                    eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, -1, false);
+                )
+                // clang-format on
             } else {
                 auto eventHub = draggedGridFrameNode_->GetEventHub<ListEventHub>();
                 CHECK_NULL_VOID(eventHub);
@@ -1272,23 +1275,25 @@ void DragDropManager::FireOnItemDragEvent(const RefPtr<FrameNode>& frameNode, Dr
     const Keels::Ace::ItemDragInfo& itemDragInfo, DragEventType type, int32_t draggedIndex, int32_t insertIndex)
 {
     if (dragType == DragType::GRID) {
-#ifdef GRID_SUPPORTED
-        auto eventHub = frameNode->GetEventHub<GridEventHub>();
-        CHECK_NULL_VOID(eventHub);
-        switch (type) {
-            case DragEventType::ENTER:
-                eventHub->FireOnItemDragEnter(itemDragInfo);
-                break;
-            case DragEventType::MOVE:
-                eventHub->FireOnItemDragMove(itemDragInfo, draggedIndex, insertIndex);
-                break;
-            case DragEventType::LEAVE:
-                eventHub->FireOnItemDragLeave(itemDragInfo, draggedIndex);
-                break;
-            default:
-                break;
-        }
-#endif
+        // clang-format off
+        IF_GRID_SUPPORTED(
+            auto eventHub = frameNode->GetEventHub<GridEventHub>();
+            CHECK_NULL_VOID(eventHub);
+            switch (type) {
+                case DragEventType::ENTER:
+                    eventHub->FireOnItemDragEnter(itemDragInfo);
+                    break;
+                case DragEventType::MOVE:
+                    eventHub->FireOnItemDragMove(itemDragInfo, draggedIndex, insertIndex);
+                    break;
+                case DragEventType::LEAVE:
+                    eventHub->FireOnItemDragLeave(itemDragInfo, draggedIndex);
+                    break;
+                default:
+                    break;
+            }
+        )
+        // clang-format on
     } else if (dragType == DragType::LIST) {
         auto eventHub = frameNode->GetEventHub<ListEventHub>();
         CHECK_NULL_VOID(eventHub);
@@ -1312,11 +1317,13 @@ bool DragDropManager::FireOnItemDropEvent(const RefPtr<FrameNode>& frameNode, Dr
     const Keels::Ace::ItemDragInfo& itemDragInfo, int32_t draggedIndex, int32_t insertIndex, bool isSuccess)
 {
     if (dragType == DragType::GRID) {
-#ifdef GRID_SUPPORTED
-        auto eventHub = frameNode->GetEventHub<GridEventHub>();
-        CHECK_NULL_RETURN(eventHub, false);
-        return eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, insertIndex, isSuccess);
-#endif
+        // clang-format off
+        IF_GRID_SUPPORTED(
+            auto eventHub = frameNode->GetEventHub<GridEventHub>();
+            CHECK_NULL_RETURN(eventHub, false);
+            return eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, insertIndex, isSuccess);
+        )
+        // clang-format on
     } else if (dragType == DragType::LIST) {
         auto eventHub = frameNode->GetEventHub<ListEventHub>();
         CHECK_NULL_RETURN(eventHub, false);
@@ -1330,21 +1337,23 @@ int32_t DragDropManager::GetItemIndex(
 {
     CHECK_NULL_RETURN(frameNode, -1);
     if (dragType == DragType::GRID) {
-#ifdef GRID_SUPPORTED
-        auto eventHub = frameNode->GetEventHub<GridEventHub>();
-        CHECK_NULL_RETURN(eventHub, -1);
-        if (frameNode != draggedGridFrameNode_) {
-            return eventHub->GetInsertPosition(globalX, globalY);
-        }
-        auto itemFrameNode = frameNode->FindChildByPosition(globalX, globalY);
-        if (!itemFrameNode) {
-            if (eventHub->CheckPostionInGrid(globalX, globalY)) {
-                return eventHub->GetFrameNodeChildSize();
+        // clang-format off
+        IF_GRID_SUPPORTED(
+            auto eventHub = frameNode->GetEventHub<GridEventHub>();
+            CHECK_NULL_RETURN(eventHub, -1);
+            if (frameNode != draggedGridFrameNode_) {
+                return eventHub->GetInsertPosition(globalX, globalY);
             }
-        } else {
-            return eventHub->GetGridItemIndex(itemFrameNode);
-        }
-#endif
+            auto itemFrameNode = frameNode->FindChildByPosition(globalX, globalY);
+            if (!itemFrameNode) {
+                if (eventHub->CheckPostionInGrid(globalX, globalY)) {
+                    return eventHub->GetFrameNodeChildSize();
+                }
+            } else {
+                return eventHub->GetGridItemIndex(itemFrameNode);
+            }
+        )
+        // clang-format on
     } else if (dragType == DragType::LIST) {
         auto eventHub = frameNode->GetEventHub<ListEventHub>();
         CHECK_NULL_RETURN(eventHub, -1);
@@ -1464,13 +1473,15 @@ void DragDropManager::CancelItemDrag()
             listEventHub->HandleOnItemDragCancel();
             return;
         }
-#ifdef GRID_SUPPORTED
-        auto gridEventHub = draggedGridFrameNode_->GetEventHub<GridEventHub>();
-        if (gridEventHub) {
-            gridEventHub->HandleOnItemDragCancel();
-            return;
-        }
-#endif
+        // clang-format off
+        IF_GRID_SUPPORTED(
+            auto gridEventHub = draggedGridFrameNode_->GetEventHub<GridEventHub>();
+            if (gridEventHub) {
+                gridEventHub->HandleOnItemDragCancel();
+                return;
+            }
+        )
+        // clang-format on
     }
 }
 
@@ -2118,35 +2129,38 @@ RectF DragDropManager::GetMenuPreviewRect()
 
 double DragDropManager::GetMaxWidthBaseOnGridSystem(const RefPtr<PipelineBase>& pipeline)
 {
-#ifdef GRID_SUPPORTED
-    auto context = DynamicCast<NG::PipelineContext>(pipeline);
-    CHECK_NULL_RETURN(context, -1.0f);
-    auto dragDropMgr = context->GetDragDropManager();
-    CHECK_NULL_RETURN(dragDropMgr, -1.0f);
-    auto& columnInfo = dragDropMgr->columnInfo_;
-    if (!columnInfo) {
-        columnInfo = GridSystemManager::GetInstance().GetInfoByType(GridColumnType::DRAG_PANEL);
-        auto gridContainer = columnInfo->GetParent();
-        if (gridContainer) {
-            // cannot handle multi-screen
-            gridContainer->BuildColumnWidth(context->GetRootWidth());
+    // clang-format off
+    IF_GRID_SUPPORTED(
+        auto context = DynamicCast<NG::PipelineContext>(pipeline);
+        CHECK_NULL_RETURN(context, -1.0f);
+        auto dragDropMgr = context->GetDragDropManager();
+        CHECK_NULL_RETURN(dragDropMgr, -1.0f);
+        auto& columnInfo = dragDropMgr->columnInfo_;
+        if (!columnInfo) {
+            columnInfo = GridSystemManager::GetInstance().GetInfoByType(GridColumnType::DRAG_PANEL);
+            auto gridContainer = columnInfo->GetParent();
+            if (gridContainer) {
+                // cannot handle multi-screen
+                gridContainer->BuildColumnWidth(context->GetRootWidth());
+            }
+            dragDropMgr->columnInfo_ = columnInfo;
         }
-        dragDropMgr->columnInfo_ = columnInfo;
-    }
 
-    auto gridSizeType = GridSystemManager::GetInstance().GetCurrentSize();
-    if (gridSizeType > GridSizeType::LG) {
-        gridSizeType = GridSizeType::LG;
-    }
-    if (gridSizeType < GridSizeType::SM) {
-        gridSizeType = GridSizeType::SM;
-    }
-    auto columns = columnInfo->GetColumns(gridSizeType);
-    double maxWidth = columnInfo->GetWidth(columns);
-    return maxWidth;
-#else
-    return 0.0;
-#endif
+        auto gridSizeType = GridSystemManager::GetInstance().GetCurrentSize();
+        if (gridSizeType > GridSizeType::LG) {
+            gridSizeType = GridSizeType::LG;
+        }
+        if (gridSizeType < GridSizeType::SM) {
+            gridSizeType = GridSizeType::SM;
+        }
+        auto columns = columnInfo->GetColumns(gridSizeType);
+        double maxWidth = columnInfo->GetWidth(columns);
+        return maxWidth;
+    )
+    ELSE_GRID_SUPPORTED(
+        return 0.0;
+    )
+    // clang-format on
 }
 
 const RefPtr<NG::OverlayManager> DragDropManager::GetDragAnimationOverlayManager(int32_t containerId)

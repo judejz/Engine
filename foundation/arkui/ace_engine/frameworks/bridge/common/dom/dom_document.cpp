@@ -20,6 +20,7 @@
 #include "base/utils/utils.h"
 #include "core/common/thread_checker.h"
 #include "core/components/flex/flex_item_component.h"
+#include "core/components_ng/components_support.h"
 #include "frameworks/bridge/common/dom/dom_button.h"
 #include "frameworks/bridge/common/dom/dom_calendar.h"
 #include "frameworks/bridge/common/dom/dom_canvas.h"
@@ -215,9 +216,11 @@ RefPtr<DOMNode> DOMDocument::CreateNodeWithId(const std::string& tag, NodeId nod
 #endif
         { DOM_NODE_TAG_RECT, &DOMNodeCreator<DOMSvgRect> },
         { DOM_NODE_TAG_REFRESH, &DOMNodeCreator<DOMRefresh> },
-#ifdef WEB_SUPPORTED
-        { DOM_NODE_TAG_RICH_TEXT, &DOMNodeCreator<DOMRichText> },
-#endif
+        // clang-format off
+        IF_WEB_SUPPORTED(
+            { DOM_NODE_TAG_RICH_TEXT, &DOMNodeCreator<DOMRichText> },
+        )
+        // clang-format on
         { DOM_NODE_TAG_SEARCH, &DOMNodeCreator<DOMSearch> },
 #ifndef WEARABLE_PRODUCT
         { DOM_NODE_TAG_SELECT, &DOMNodeCreator<DOMSelect> },
@@ -252,13 +255,17 @@ RefPtr<DOMNode> DOMDocument::CreateNodeWithId(const std::string& tag, NodeId nod
 #if defined(PLAYER_FRAMEWORK_EXISTS)
         { DOM_NODE_TAG_VIDEO, &DOMNodeCreator<DOMVideo> },
 #endif
-#ifdef WEB_SUPPORTED
-        { DOM_NODE_TAG_WEB, &DOMNodeCreator<DOMWeb> },
+        // clang-format off
+        IF_WEB_SUPPORTED(
+            { DOM_NODE_TAG_WEB, &DOMNodeCreator<DOMWeb> },
+        )
+        // clang-format on
 #endif
-#endif
-#ifdef XCOMPONENT_SUPPORTED
-        { DOM_NODE_TAG_XCOMPONENT, &DOMNodeCreator<DOMXComponent> },
-#endif
+        // clang-format off
+        IF_XCOMPONENT_SUPPORTED(
+            { DOM_NODE_TAG_XCOMPONENT, &DOMNodeCreator<DOMXComponent> },
+        )
+        // clang-format on
     };
 #ifndef WEARABLE_PRODUCT
     static const LinearMapNode<RefPtr<DOMNode> (*)(NodeId, const std::string&, int32_t)> phoneNodeCreators[] = {
@@ -485,3 +492,4 @@ void DOMDocument::SetUpRootComponent(const RefPtr<DOMNode>& node)
 }
 
 } // namespace Keels::Ace::Framework
+

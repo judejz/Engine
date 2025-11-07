@@ -22,6 +22,7 @@
 
 #include "base/image/image_source.h"
 #include "base/utils/system_properties.h"
+#include "core/components_ng/components_support.h"
 #include "core/components_ng/image_provider/adapter/skia_svg_dom.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #ifdef SVG_DOM_SUPPORTED
@@ -89,24 +90,27 @@ RefPtr<SvgDomBase> DrawingImageData::MakeSvgDom(const ImageSourceInfo& src)
     if (SystemProperties::GetSvgMode() <= 0) {
         return SkiaSvgDom::CreateSkiaSvgDom(*svgStream, src.GetFillColor());
     }
-#ifdef SVG_DOM_SUPPORTED
-    auto svgDom_ = SvgDom::CreateSvgDom(*svgStream, src);
-    if (!svgDom_) {
+    // clang-format off
+    IF_SVG_DOM_SUPPORTED(
+        auto svgDom_ = SvgDom::CreateSvgDom(*svgStream, src);
+        if (!svgDom_) {
+            return nullptr;
+        }
+        svgDom_->SetFuncNormalizeToPx(
+            [pipeline = WeakPtr(PipelineContext::GetCurrentContext())](const Dimension& value) -> double {
+                auto context = pipeline.Upgrade();
+                if (!context) {
+                    TAG_LOGW(AceLogTag::ACE_IMAGE, "Svg Get Value Failed.(Reason: pipline is null).");
+                    return 0.0;
+                }
+                return context->NormalizeToPx(value);
+            });
+        return svgDom_;
+    )
+    ELSE_SVG_DOM_SUPPORTED(
         return nullptr;
-    }
-    svgDom_->SetFuncNormalizeToPx(
-        [pipeline = WeakPtr(PipelineContext::GetCurrentContext())](const Dimension& value) -> double {
-            auto context = pipeline.Upgrade();
-            if (!context) {
-                TAG_LOGW(AceLogTag::ACE_IMAGE, "Svg Get Value Failed.(Reason: pipline is null).");
-                return 0.0;
-            }
-            return context->NormalizeToPx(value);
-        });
-    return svgDom_;
-#else
-    return nullptr;
-#endif
+    )
+    // clang-format on
 }
 
 std::pair<SizeF, int32_t> DrawingImageData::Parse() const
