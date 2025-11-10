@@ -1,0 +1,18 @@
+{
+  global:
+    extern "C++" {
+      Keels_ArkUI_*;
+      Keels_Drawing_*;
+      Keels_Drawing_DestroyTypographyHandler;
+      KeelsStartRenderPipeline;
+      KeelsRequestFrame;
+      KeelsMountTNRoot;
+      KeelsIsPipelineReady;
+      KeelsSetDisplayDensity;
+      KeelsSetUVLoop;
+      Keels::Ace::Platform::KeelsPipelineInitializer::*;
+      Keels::Ace::Platform::WindowView::*;
+    };
+  local:
+    *;
+};

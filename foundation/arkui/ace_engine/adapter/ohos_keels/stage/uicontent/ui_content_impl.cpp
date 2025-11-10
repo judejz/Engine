@@ -174,11 +174,11 @@ UIContentImpl::UIContentImpl(Keels::AbilityRuntime::Platform::Context* context)
 {
     CHECK_NULL_VOID(context);
     context_ = context->weak_from_this();
-    //if (CJUtils::IsCJFrontendContext(context)) {
-    //    LOGD("UIContentImpl cj");
-    //    context_ = context->weak_from_this();
-    //    return;
-    //}
+    // if (CJUtils::IsCJFrontendContext(context)) {
+    //     LOGD("UIContentImpl cj");
+    //     context_ = context->weak_from_this();
+    //     return;
+    // }
 }
 
 void UIContentImpl::DestroyCallback() const
@@ -300,7 +300,11 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
     }
 
     AceTraceBegin("CreateAndInitConatienr");
+#ifndef THIRD_PARTY_BUILD
     bool isCJFrontend = CJUtils::IsCJFrontendContext(context.get());
+#else
+    bool isCJFrontend = false;
+#endif
     auto frontendType = isCJFrontend ? FrontendType::DECLARATIVE_CJ : FrontendType::DECLARATIVE_JS;
     auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, frontendType, context_, info,
         std::make_unique<ContentEventCallback>(
@@ -309,9 +313,8 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
                 if (!sharedContext) {
                     return;
                 }
-                auto abilityContext =
-                    Keels::AbilityRuntime::Platform::Context::ConvertTo<Keels::AbilityRuntime::Platform::AbilityContext>(
-                        sharedContext);
+                auto abilityContext = Keels::AbilityRuntime::Platform::Context::ConvertTo<
+                    Keels::AbilityRuntime::Platform::AbilityContext>(sharedContext);
                 if (abilityContext) {
                     LOGI("callback abilitycontext to terminate self.");
                     abilityContext->TerminateSelf();
@@ -639,7 +642,8 @@ void UIContentImpl::UpdateConfiguration(const std::shared_ptr<Keels::AbilityRunt
             auto container = weakContainer.Upgrade();
             CHECK_NULL_VOID(container);
             auto colorMode = config->GetItem(Keels::AbilityRuntime::Platform::ConfigurationInner::SYSTEM_COLORMODE);
-            auto direction = config->GetItem(Keels::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DIRECTION);
+            auto direction =
+                config->GetItem(Keels::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DIRECTION);
             auto densityDpi =
                 config->GetItem(Keels::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_DENSITYDPI);
             auto language = config->GetItem(Keels::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_LANGUAGE);
@@ -767,8 +771,12 @@ void UIContentImpl::InitializeSubWindow()
     std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo;
     std::weak_ptr<Keels::AbilityRuntime::Platform::Context> runtimeContext;
 
+#ifndef THIRD_PARTY_BUILD
     auto frontendType = CJUtils::IsCJFrontendContext(context_.lock().get()) ? FrontendType::DECLARATIVE_CJ
                                                                             : FrontendType::DECLARATIVE_JS;
+#else
+    auto frontendType = FrontendType::DECLARATIVE_JS;
+#endif
     auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, frontendType, runtimeContext,
         abilityInfo, std::make_unique<ContentEventCallback>([] {
             // Sub-window ,just return.
