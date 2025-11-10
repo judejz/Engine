@@ -19,30 +19,6 @@
 #include <string>
 #include <uv.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-/**
- * @brief 请求一次帧渲染
- * @param None
- */
-void KeelsRequestFrame();
-
-/**
- * @brief 挂载TN TML组件树
- * @param tnRootFrameNode TML组件树根节点
- */
-void KeelsMountTNRoot(void* tnRootFrameNode);
-
-/**
- * @brief 向Native侧设置uv_loop，作为事件循环
- * @param loop 从壳工程获取的uv_loop
- */
-void KeelsSetUVLoop(uv_loop_t* loop);
-#ifdef __cplusplus
-}
-#endif
-
 namespace Keels::Ace::Platform {
 class KeelsPipelineInitializer {
 public:
@@ -54,6 +30,15 @@ public:
      * @brief 设置屏幕密度
      */
     static void SetDisplayDensity(double displayDensity);
+    /**
+     * @brief 启动和停止RS render thread
+     */
+    static void StartRSRenderThread();
+    static void StopRSRenderThread();
+    /**
+     * @brief 向自渲染管线设置来自鸿蒙系统的事件循环，uv_loop
+     */
+    static void SetUVLoop(uv_loop_t* loop);
 };
 } // Keels::Ace::Platform
 #endif // PIPELINE_START_API_H
