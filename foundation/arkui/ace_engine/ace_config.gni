@@ -297,3 +297,7 @@ if ((defined(use_origin_scope) && use_origin_scope) ||
 if (ace_engine_feature_enable_split_mode) {
   ace_common_defines += [ "ENABLE_SPLIT_MODE" ]
 }
+
+if (third_party_build) {
+  ace_common_defines += [ "THIRD_PARTY_BUILD" ]
+}
