@@ -521,30 +521,6 @@ void OhosInitializeRenderPipeline()
     Keels::Ace::OhosSetLocal();
 }
 
-void OhosRequestFrame()
-{
-    auto pipeline = PipelineContext::GetCurrentContext();
-    if (pipeline) {
-        // 刷新渲染
-        pipeline->FlushVsync(0, 0);
-    }
-}
-
-void OhosMountTNRoot(void* tnRootFrameNode)
-{
-    if (tnRootFrameNode == nullptr) {
-        TAG_LOGW(AceLogTag::ACE_UIEVENT, "OhosMountTNRoot: TN TML root is null. Make sure it's created");
-        return;
-    }
-    auto ohosStage = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(1);
-    if (ohosStage == nullptr) {
-        TAG_LOGE(AceLogTag::ACE_UIEVENT, "OhosMountTNRoot: Stage node is null");
-        return;
-    }
-    auto tnRoot = Referenced::Claim(static_cast<UINode*>(reinterpret_cast<FrameNode*>(tnRootFrameNode)));
-    ohosStage->AddChild(tnRoot);
-}
-
 FrameNode::FrameNode(
     const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot, bool isLayoutNode)
     : UINode(tag, nodeId, isRoot), LayoutWrapper(WeakClaim(this)), pattern_(pattern)
