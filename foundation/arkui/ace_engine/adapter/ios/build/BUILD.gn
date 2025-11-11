@@ -50,7 +50,6 @@ ohos_shared_library("keels_ios") {
 
   deps = [
     "$ace_root/build:libace_static_ios",
-    "$ace_root/interfaces/native:ace_static_ndk",
     # "//foundation/appframework:appframework_napis",
     "//foundation/appframework/icu_data:static_icudata",
   ]
@@ -64,6 +63,9 @@ ohos_shared_library("keels_ios") {
     ]
     exported_symbols_list = "libkeels_ios.txt"
   } else {
+    deps += [
+      "$ace_root/interfaces/native:ace_static_ndk",
+    ]
     exported_symbols_list = "libthird_party_build_ios.txt"
   }
 
