@@ -507,6 +507,7 @@ const ComponentAsyncEventHandler SEARCH_NODE_ASYNC_EVENT_HANDLERS[] = {
     nullptr, // NodeModifier::SetOnSearchPaste,
 };
 
+#ifdef INDEXER_SUPPORTED
 const ComponentAsyncEventHandler ALPHABET_INDEXER_NODE_ASYNC_EVENT_HANDLERS[] = {
     NodeModifier::SetOnIndexerSelected,
     NodeModifier::SetOnIndexerRequestPopupData,
@@ -514,6 +515,7 @@ const ComponentAsyncEventHandler ALPHABET_INDEXER_NODE_ASYNC_EVENT_HANDLERS[] = 
     NodeModifier::SetIndexerChangeEvent,
     NodeModifier::SetIndexerCreatChangeEvent,
 };
+#endif
 
 const ComponentAsyncEventHandler SELECT_NODE_ASYNC_EVENT_HANDLERS[] = {
     nullptr, // NodeModifier::SetOnSelectSelect,
@@ -910,12 +912,14 @@ void NotifyComponentAsyncEvent(ArkUINodeHandle node, ArkUIEventSubKind kind, Ark
             break;
         }
         case ARKUI_ALPHABET_INDEXER: {
+#ifdef INDEXER_SUPPORTED
             // alphabet indexer event type.
             if (subKind >= sizeof(ALPHABET_INDEXER_NODE_ASYNC_EVENT_HANDLERS) / sizeof(ComponentAsyncEventHandler)) {
                 TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "NotifyComponentAsyncEvent kind:%{public}d NOT IMPLEMENT", kind);
                 return;
             }
             eventHandle = ALPHABET_INDEXER_NODE_ASYNC_EVENT_HANDLERS[subKind];
+#endif
             break;
         }
         case ARKUI_SELECT: {
