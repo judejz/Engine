@@ -161,11 +161,22 @@ const ArkUINodeModifiers impl = {
     nullptr, // NodeModifier::GetNavRouterModifier,
     nullptr, // NodeModifier::GetNodeContainerModifier,
     nullptr, // NodeModifier::GetPatternLockModifier,
+#ifdef LINEAR_SPLIT_SUPPORTED
     NodeModifier::GetColumnSplitModifier,
+#else
+    nullptr, // NodeModifier::GetColumnSplitModifier,
+#endif
+#ifdef SHAPE_SUPPORTED
     NodeModifier::GetLineModifier,
     NodeModifier::GetPathModifier,
     nullptr, // NodeModifier::GetPolygonModifier,
     nullptr, // NodeModifier::GetPolylineModifier,
+#else
+    nullptr, // NodeModifier::GetLineModifier,
+    nullptr, // NodeModifier::GetPathModifier,
+    nullptr, // NodeModifier::GetPolygonModifier,
+    nullptr, // NodeModifier::GetPolylineModifier,
+#endif
     nullptr, // NodeModifier::GetSpanModifier,
     nullptr, // NodeModifier::GetImageAnimatorModifier,
     nullptr, // NodeModifier::GetSideBarContainerModifier,
@@ -186,8 +197,13 @@ const ArkUINodeModifiers impl = {
     nullptr, // NodeModifier::GetGridItemModifier,
     nullptr, // NodeModifier::GetProgressModifier,
     nullptr, // NodeModifier::GetCommonShapeModifier,
+#ifdef SHAPE_SUPPORTED
     nullptr, // NodeModifier::GetShapeModifier,
     nullptr, // NodeModifier::GetRectModifier,
+#else
+    nullptr, // NodeModifier::GetShapeModifier,
+    nullptr, // NodeModifier::GetRectModifier,
+#endif
     nullptr, // NodeModifier::GetSwiperModifier,
     nullptr, // NodeModifier::GetListItemModifier,
     nullptr, // NodeModifier::GetListModifier,

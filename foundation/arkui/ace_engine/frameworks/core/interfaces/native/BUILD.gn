@@ -31,12 +31,11 @@ template("ace_core_interfaces_native_node") {
 
     # add common source file needed by all product platform here
     sources = [
-      "node/alphabet_indexer_modifier.cpp",
       "node/blank_modifier.cpp",
       "node/button_modifier.cpp",
       # "node/canvas_rendering_context_2d_modifier.cpp",
       "node/column_modifier.cpp",
-      "node/column_split_modifier.cpp",
+      # "node/column_split_modifier.cpp",
       "node/common_shape_modifier.cpp",
       "node/divider_modifier.cpp",
       "node/drag_adapter_impl.cpp",
@@ -45,7 +44,7 @@ template("ace_core_interfaces_native_node") {
       "node/flex_modifier.cpp",
       "node/frame_node_modifier.cpp",
       "node/hyperlink_modifier.cpp",
-      "node/line_modifier.cpp",
+      # "node/line_modifier.cpp",
       "node/menu_item_modifier.cpp",
       "node/menu_modifier.cpp",
       # "node/nav_destination_modifier.cpp",
@@ -73,13 +72,10 @@ template("ace_core_interfaces_native_node") {
       "node/node_text_area_modifier.cpp",
       "node/node_text_input_modifier.cpp",
       "node/node_text_modifier.cpp",
-      "node/path_modifier.cpp",
       # "node/pattern_lock_modifier.cpp",
-      # "node/polygon_modifier.cpp",
       # "node/polyline_modifier.cpp",
       # "node/progress_modifier.cpp",
       # "node/qrcode_modifier.cpp",
-      # "node/rect_modifier.cpp",
       "node/render_node_modifier.cpp",
       # "node/rich_editor_modifier.cpp",
       # "node/row_modifier.cpp",
@@ -93,6 +89,11 @@ template("ace_core_interfaces_native_node") {
       # "node/water_flow_modifier.cpp",
     ]
     
+    if (defined(indexer_components_support) && indexer_components_support) {
+      sources += [
+        "node/alphabet_indexer_modifier.cpp",
+      ]
+    }
     if (defined(calendar_components_support) && calendar_components_support) {
       sources += [
         # "node/calendar_picker_modifier.cpp",
@@ -140,6 +141,11 @@ template("ace_core_interfaces_native_node") {
     if (defined(image_animator_components_support) && image_animator_components_support) {
       sources += [
         # "node/image_animator_modifier.cpp",
+      ]
+    }
+    if (defined(linear_split_components_supports) && linear_split_components_supports) {
+      sources += [
+        "node/column_split_modifier.cpp",
       ]
     }
     if (defined(loading_process_components_support) && loading_process_components_support) {
@@ -203,6 +209,10 @@ template("ace_core_interfaces_native_node") {
     ]
     if (defined(shape_components_support) && shape_components_support) {
       sources += [
+        "node/line_modifier.cpp",
+        "node/path_modifier.cpp",
+        # "node/polygon_modifier.cpp",
+        # "node/rect_modifier.cpp",
         # "node/shape_modifier.cpp",
       ]
     }
