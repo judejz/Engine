@@ -22,9 +22,33 @@
 #endif
 #include <mutex>
 
+#include "securec.h"
 #ifdef ACE_INSTANCE_LOG
 #include "core/common/container.h"
 #endif
+
+static LogLevel ConvertLogLevel(Keels::Ace::LogLevel level)
+{
+    LogLevel ndkLevel = LogLevel::LOG_INFO;
+    switch (level) {
+        case Keels::Ace::LogLevel::DEBUG:
+            ndkLevel = LogLevel::LOG_DEBUG;
+            break;
+        case Keels::Ace::LogLevel::INFO:
+            ndkLevel = LogLevel::LOG_INFO;
+            break;
+        case Keels::Ace::LogLevel::WARN:
+            ndkLevel = LogLevel::LOG_WARN;
+            break;
+        case Keels::Ace::LogLevel::ERROR:
+            ndkLevel = LogLevel::LOG_ERROR;
+            break;
+        case Keels::Ace::LogLevel::FATAL:
+            ndkLevel = LogLevel::LOG_FATAL;
+            break;
+    }
+    return ndkLevel;
+}
 
 namespace Keels::Ace {
 namespace {
@@ -50,6 +74,96 @@ constexpr const char* INSTANCE_ID_GEN_REASONS[] = {
 
 } // namespace
 
+const std::unordered_map<AceLogTag, const char*> g_DOMAIN_CONTENTS_MAP = {
+    { AceLogTag::ACE_DEFAULT_DOMAIN, "Ace" },
+    { AceLogTag::ACE_ALPHABET_INDEXER, "AceAlphabetIndexer" },
+    { AceLogTag::ACE_COUNTER, "AceCounter" },
+    { AceLogTag::ACE_SUB_WINDOW, "AceSubWindow" },
+    { AceLogTag::ACE_FORM, "AceForm" },
+    { AceLogTag::ACE_DRAG, "AceDrag" },
+    { AceLogTag::ACE_VIDEO, "AceVideo" },
+    { AceLogTag::ACE_COMPONENT_SNAPSHOT, "AceComponentSnapshot" },
+    { AceLogTag::ACE_CANVAS, "AceCanvas" },
+    { AceLogTag::ACE_REFRESH, "AceRefresh" },
+    { AceLogTag::ACE_SCROLL, "AceScroll" },
+    { AceLogTag::ACE_SCROLLABLE, "AceScrollable" },
+    { AceLogTag::ACE_FONT, "AceFont" },
+    { AceLogTag::ACE_OVERLAY, "AceOverlay" },
+    { AceLogTag::ACE_DIALOG_TIMEPICKER, "AceDialogTimePicker" },
+    { AceLogTag::ACE_DIALOG, "AceDialog" },
+    { AceLogTag::ACE_PANEL, "AcePanel" },
+    { AceLogTag::ACE_MENU, "AceMenu" },
+    { AceLogTag::ACE_TEXTINPUT, "AceTextInput" },
+    { AceLogTag::ACE_TEXT, "AceText" },
+    { AceLogTag::ACE_TEXT_FIELD, "AceTextField" },
+    { AceLogTag::ACE_SWIPER, "AceSwiper" },
+    { AceLogTag::ACE_TABS, "AceTabs" },
+    { AceLogTag::ACE_BLANK, "AceBlank" },
+    { AceLogTag::ACE_GRIDROW, "AceGridRow" },
+    { AceLogTag::ACE_INPUTTRACKING, "AceInputTracking" },
+    { AceLogTag::ACE_RICH_TEXT, "AceRichText" },
+    { AceLogTag::ACE_WEB, "AceWeb" },
+    { AceLogTag::ACE_FOCUS, "AceFocus" },
+    { AceLogTag::ACE_MOUSE, "AceMouse" },
+    { AceLogTag::ACE_GESTURE, "AceGesture" },
+    { AceLogTag::ACE_IMAGE, "AceImage" },
+    { AceLogTag::ACE_RATING, "AceRating" },
+    { AceLogTag::ACE_LIST, "AceList" },
+    { AceLogTag::ACE_NAVIGATION, "AceNavigation" },
+    { AceLogTag::ACE_WATERFLOW, "AceWaterFlow" },
+    { AceLogTag::ACE_ACCESSIBILITY, "AceAccessibility" },
+    { AceLogTag::ACE_ROUTER, "AceRouter" },
+    { AceLogTag::ACE_THEME, "AceTheme" },
+    { AceLogTag::ACE_BORDER_IMAGE, "AceBorderImage" },
+    { AceLogTag::ACE_GRID, "AceGrid" },
+    { AceLogTag::ACE_PLUGIN_COMPONENT, "AcePluginComponent" },
+    { AceLogTag::ACE_UIEXTENSIONCOMPONENT, "AceUiExtensionComponent" },
+    { AceLogTag::ACE_IF, "AceIf" },
+    { AceLogTag::ACE_FOREACH, "AceForEach" },
+    { AceLogTag::ACE_LAZY_FOREACH, "AceLazyForEach" },
+    { AceLogTag::ACE_GAUGE, "AceGauge" },
+    { AceLogTag::ACE_HYPERLINK, "AceHyperLink" },
+    { AceLogTag::ACE_ANIMATION, "AceAnimation" },
+    { AceLogTag::ACE_XCOMPONENT, "AceXcomponent" },
+    { AceLogTag::ACE_AUTO_FILL, "AceAutoFill" },
+    { AceLogTag::ACE_KEYBOARD, "AceKeyboard" },
+    { AceLogTag::ACE_UIEVENT, "AceUIEvent" },
+    { AceLogTag::ACE_UI_SERVICE, "AceUIService" },
+    { AceLogTag::ACE_DISPLAY_SYNC, "AceDisplaySync" },
+    { AceLogTag::ACE_RESOURCE, "AceResource" },
+    { AceLogTag::ACE_SIDEBAR, "AceSideBarContainer" },
+    { AceLogTag::ACE_GEOMETRY_TRANSITION, "AceGeometryTransition" },
+    { AceLogTag::ACE_DOWNLOAD_MANAGER, "DownloadManager" },
+    { AceLogTag::ACE_WINDOW_SCENE, "AceWindowScene" },
+    { AceLogTag::ACE_NODE_CONTAINER, "AceNodeContainer" },
+    { AceLogTag::ACE_NATIVE_NODE, "AceNativeNode" },
+    { AceLogTag::ACE_ISOLATED_COMPONENT, "AceIsolatedComponent" },
+    { AceLogTag::ACE_SECURITYUIEXTENSION, "AceSecurityUiExtensionComponent" },
+    { AceLogTag::ACE_MARQUEE, "AceMarquee" },
+    { AceLogTag::ACE_OBSERVER, "AceObserver" },
+    { AceLogTag::ACE_EMBEDDED_COMPONENT, "AceEmbeddedComponent" },
+    { AceLogTag::ACE_TEXT_CLOCK, "AceTextClock" },
+    { AceLogTag::ACE_FOLDER_STACK, "AceFolderStack" },
+    { AceLogTag::ACE_SELECT_COMPONENT, "AceSelectComponent" },
+    { AceLogTag::ACE_STATE_STYLE, "AceStateStyle" },
+    { AceLogTag::ACE_SEARCH, "AceSearch" },
+    { AceLogTag::ACE_STATE_MGMT, "AceStateMgmt" },
+    { AceLogTag::ACE_REPEAT, "AceRepeat" },
+    { AceLogTag::ACE_SHEET, "AceSheet" },
+    { AceLogTag::ACE_CANVAS_COMPONENT, "AceCanvasComponent" },
+    { AceLogTag::ACE_SCROLL_BAR, "AceScrollBar" },
+    { AceLogTag::ACE_MOVING_PHOTO, "AceMovingPhoto" },
+    { AceLogTag::ACE_ARK_COMPONENT, "AceArkComponent" },
+    { AceLogTag::ACE_WINDOW, "AceWindow" },
+    { AceLogTag::ACE_INPUTKEYFLOW, "InputKeyFlow" },
+    { AceLogTag::ACE_APPBAR, "AceAppBar" },
+    { AceLogTag::ACE_SELECT_OVERLAY, "AceSelectOverlay" },
+    { AceLogTag::ACE_SECURITY_COMPONENT, "AceSecurityComponent" },
+    { AceLogTag::ACE_LAYOUT_INSPECTOR, "AceLayoutInspector" },
+    { AceLogTag::ACE_MEDIA_QUERY, "AceMediaQuery" },
+    { AceLogTag::ACE_LAYOUT, "AceLayout" },
+};
+
 // Initialize the static member object
 LogLevel LogWrapper::level_ = LogLevel::DEBUG;
 
@@ -60,6 +174,16 @@ char LogWrapper::GetSeparatorCharacter()
 
 void LogWrapper::PrintLog(LogDomain domain, LogLevel level, AceLogTag tag, const char* fmt, va_list args)
 {
+    constexpr uint32_t MAX_BUFFER_SIZE = 4000; // MAX_BUFFER_SIZE same with hilog
+    char buf[MAX_BUFFER_SIZE];
+    if (vsnprintf_s(buf, sizeof(buf), sizeof(buf) - 1, fmt, args) < 0) {
+        return;
+    }
+
+    //os_log_type_t logType = LOG_TYPE[static_cast<int>(level)];
+    //os_log_t log = os_log_create(LOG_TAGS[static_cast<uint32_t>(domain)], GetNameForLogLevel(level));
+    //os_log(log, "[%{public}s] %{public}s", GetNameForLogLevel(level), buf);
+    OH_LOG_Print(LOG_APP, ConvertLogLevel(level), (unsigned int)domain, g_DOMAIN_CONTENTS_MAP.at(tag), buf);
 }
 
 #ifdef ACE_INSTANCE_LOG

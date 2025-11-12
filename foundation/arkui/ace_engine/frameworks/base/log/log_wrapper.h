@@ -165,7 +165,7 @@ enum AceLogTag : uint8_t {
     ACE_AUTO_FILL,            // C03932
     ACE_KEYBOARD,             // C03933
     ACE_UIEVENT,              // C03934
-    ACE_UI_SERVICE,           // C03935 ace_engine/adapter/ohos/services/uiservice/src/ui_service_hilog.h
+    ACE_UI_SERVICE,           // C03935
     ACE_DISPLAY_SYNC,         // C03936
     ACE_RESOURCE,             // C03937
     ACE_SIDEBAR,              // C03938

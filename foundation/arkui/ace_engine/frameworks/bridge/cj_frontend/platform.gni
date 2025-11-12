@@ -40,7 +40,6 @@ if (current_os != "ohos") {
   }
 } else {
   cfg = {
-    import("//foundation/arkui/ace_engine/adapter/ohos/build/config.gni")
   }
   platform_config.common_deps += [ "$ace_root/build:libace_compatible" ]
   platform_config.common_defines += cfg.defines

@@ -20,8 +20,6 @@
 
 #include "include/core/SkFontMgr.h"
 
-#include "adapter/ohos/entrance/ace_new_pipe_judgement.h"
-#include "adapter/ohos/entrance/platform_event_callback.h"
 #include "adapter/preview/entrance/ace_application_info.h"
 #include "adapter/preview/entrance/ace_container.h"
 #include "adapter/preview/entrance/clipboard/clipboard_impl.h"
