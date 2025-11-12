@@ -57,17 +57,17 @@ public:
         napi_valuetype valType;
         auto ret = napi_typeof(env_, val, &valType);
         if(ret != napi_ok){
-            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get displayDensity's value type");
+            HILOG_DEBUG("failed to get displayDensity's value type");
             return defaultValue_;
         }
         if(valType != napi_number) {
-            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "displayDensity should be type of number");
+            HILOG_DEBUG("displayDensity should be type of number");
             return defaultValue_;
         }
         double dbVal;
         ret = napi_get_value_double(env_, val, &dbVal);
         if(ret != napi_ok){
-            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get displayDensity's value");
+            HILOG_DEBUG("failed to get displayDensity's value");
             return defaultValue_;
         }
         displayDensity_ = dbVal;
@@ -78,7 +78,7 @@ private:
         napi_value val;
         auto ret = napi_get_named_property(env_, glue_, name, &val);
         if(ret != napi_ok){
-            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get property from KeelsGlue, name = %{public}s errocde=%{public}d", name, ret);
+            HILOG_DEBUG("failed to get property from KeelsGlue, name = %{public}s errocde=%{public}d", name, ret);
             return nullptr;
         }
         return val;
@@ -114,9 +114,9 @@ bool XComponentContainer::OnPrePipelineStarted(OH_NativeXComponent* x, void* w, 
 void XComponentContainer::OnSurfaceDestroyed(OH_NativeXComponent* x, void* w) {
     auto it = xComponentList_.begin();
     while(it != xComponentList_.end()) {
-        if(it->nativeXComponent_==x && it->window_==w && it->created_) {
-            OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "XComponentContainer::OnSurfaceDestroyed erase component=%{public}ld window=%{public}ld",
-                         reinterpret_cast<int64_t>(it->nativeXComponent_), reinterpret_cast<int64_t>(it->window_));
+        if (it->nativeXComponent_==x && it->window_==w && it->created_) {
+            HILOG_DEBUG("XComponentContainer::OnSurfaceDestroyed erase component=%{public}ld window=%{public}ld",
+                        reinterpret_cast<int64_t>(it->nativeXComponent_), reinterpret_cast<int64_t>(it->window_));
             it = xComponentList_.erase(it);
         } else{
             it++;
@@ -129,8 +129,8 @@ void XComponentContainer::OnSurfaceDestroyed(OH_NativeXComponent* x, void* w) {
         Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
         Keels::Rosen::WaitForRSRenderThreadInit();
         xComponentList_.back().createNodes_();
-        OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "XComponentContainer::OnSurfaceDestroyed create frame node component=%{public}ld window=%{public}ld",
-                     reinterpret_cast<int64_t>(xComponentList_.back().nativeXComponent_), reinterpret_cast<int64_t>(xComponentList_.back().window_));
+        HILOG_DEBUG("XComponentContainer::OnSurfaceDestroyed create frame node component=%{public}ld window=%{public}ld",
+                    reinterpret_cast<int64_t>(xComponentList_.back().nativeXComponent_), reinterpret_cast<int64_t>(xComponentList_.back().window_));
     }
 }
 
@@ -145,35 +145,34 @@ OH_NativeXComponent* XComponentContainer::GetLatestNativeXComponent() {
 }
 
 static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnCreate");
     size_t argc = 1;
     napi_value glue = nullptr;
     
     napi_get_cb_info(env, info, &argc, &glue, nullptr, nullptr);
     if(argc != 1) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "napi_get_cb_info failed");
+        HILOG_DEBUG("napi_get_cb_info failed");
         return 0;
     }
     if(glue==nullptr){
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get argument glue");
+        HILOG_DEBUG("failed to get argument glue");
         return 0;
     }
     napi_valuetype glueType;
     auto ret = napi_typeof(env, glue, &glueType);
     if(ret != napi_ok){
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get glue type, error code=%{public}d", ret);
+        HILOG_DEBUG("failed to get glue type, error code=%{public}d", ret);
         return 0;
     }
     if(glueType != napi_object) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "glue type should be object");
+        HILOG_DEBUG("glue type should be object");
         return 0;
     }
     KeelsGlue keels(env, glue);
     Keels::Ace::SystemProperties::SetResolution(keels.GetDisplayDensity());
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "displayDensity=%{public}f", Keels::Ace::SystemProperties::GetResolution());
+    HILOG_DEBUG("displayDensity=%{public}f", Keels::Ace::SystemProperties::GetResolution());
 
     napi_get_uv_event_loop(env, &g_loop);
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "g_loop %{public}p", g_loop);
+    HILOG_DEBUG("g_loop %{public}p", g_loop);
     return 0;
 }
 
@@ -181,11 +180,11 @@ static void ohosOnSurfaceCreatedx(OH_NativeXComponent *component, void *window) 
     g_mainThreadId = std::this_thread::get_id();
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreatedx, width=%{public}ld, height=%{public}ld, windows=%{public}ld, threadId=%{public}ld",
+    HILOG_DEBUG("ohosOnSurfaceCreatedx, width=%{public}ld, height=%{public}ld, windows=%{public}ld, threadId=%{public}ld",
                  width, height, reinterpret_cast<int64_t>(window), std::this_thread::get_id());
     if(XComponentContainer::OnPrePipelineStarted(component,window, width, height,
                                                  [](){Keels::Ace::NG::OhosCreateFrameNodeTree();}) == false) {
-        OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "XComponentContainer::OnPrePipelineStarted return false");
+        HILOG_DEBUG("XComponentContainer::OnPrePipelineStarted return false");
         return;
     }
     Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
@@ -197,11 +196,11 @@ static void ohosOnSurfaceCreatedx(OH_NativeXComponent *component, void *window) 
 }
 
 static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceChanged");
+    HILOG_DEBUG("ohosOnSurfaceChanged");
 }
 
 static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window) {
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceDestroyed threadId=%{public}ld", std::this_thread::get_id());
+    HILOG_DEBUG("ohosOnSurfaceDestroyed threadId=%{public}ld", std::this_thread::get_id());
     Keels::Rosen::StopRSRenderThread();
     Keels::Rosen::DestroyOhosWindow();
     Keels::Ace::NG::OhosResetNodeId();
@@ -213,18 +212,18 @@ static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window)
 // Wrapper WindowView object pointer into XComponent by napi_wrap and napi_define_properties
 // In event callback WindowView object can be retrieved
 static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window) {
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosDispatchTouchEvent");
+    HILOG_DEBUG("ohosDispatchTouchEvent");
 
     OH_NativeXComponent_TouchEvent touchEvent{};
     int32_t ret = OH_NativeXComponent_GetTouchEvent(component, window, &touchEvent);
     if (ret != 0) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]",
+        HILOG_DEBUG(
             "OH_NativeXComponent_GetTouchEvent failed ret=%{public}d", ret);
         return;
     }
 
     if (!Keels::Rosen::ProcessOhosPointerEvent(component, touchEvent)) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "ProcessPointerEvent failed");
+        HILOG_DEBUG("ProcessPointerEvent failed");
     }
 }
 
@@ -255,7 +254,7 @@ static napi_value Init(napi_env env, napi_value exports) {
     ohosx_cb.DispatchTouchEvent = ohosDispatchTouchEvent;
 
     auto ret = OH_NativeXComponent_RegisterCallback(xComponent, &ohosx_cb);
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "OH_NativeXComponent_RegisterCallback error code = %{public}d", ret);
+    HILOG_DEBUG("OH_NativeXComponent_RegisterCallback error code = %{public}d", ret);
 
     return exports;
 }

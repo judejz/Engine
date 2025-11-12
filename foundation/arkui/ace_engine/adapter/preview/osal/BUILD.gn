@@ -51,7 +51,6 @@ ohos_source_set("preview_osal_source") {
     }
 
     sources = [
-      "${ace_root}/adapter/ohos/osal/log_wrapper.cpp",
       "ace_checker.cpp",
       "ace_engine_ext.cpp",
       "ace_trace.cpp",
@@ -122,7 +121,6 @@ ohos_source_set("preview_osal_source") {
 
     if (is_ohos_standard_system) {
       sources += [
-        "${ace_root}/adapter/ohos/osal/resource_theme_style.cpp",
         "frame_trace_adapter_impl.cpp",
         "resource_adapter_impl_standard.cpp",
         "resource_convertor.cpp",
