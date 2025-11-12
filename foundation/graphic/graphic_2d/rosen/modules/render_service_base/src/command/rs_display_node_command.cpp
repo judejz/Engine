@@ -25,7 +25,7 @@ namespace Rosen {
 void DisplayNodeCommandHelper::Create(RSContext& context, NodeId id, const RSDisplayNodeConfig& config)
 {
     auto node = std::shared_ptr<RSDisplayRenderNode>(
-        new RSDisplayRenderNode(id, config, context.weak_from_this()), RSRenderNodeGC::NodeDestructor);
+        new RSDisplayRenderNode(id, config, context.weak_from_this()));
     auto& nodeMap = context.GetMutableNodeMap();
     nodeMap.RegisterDisplayRenderNode(node);
     context.GetGlobalRootRenderNode()->AddChild(node);

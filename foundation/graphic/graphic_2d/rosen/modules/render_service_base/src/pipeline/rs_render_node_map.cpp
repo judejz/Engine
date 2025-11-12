@@ -366,5 +366,24 @@ const std::string RSRenderNodeMap::GetSelfDrawSurfaceNameByPid(pid_t nodePid) co
     return "";
 }
 
+void RSRenderNodeMap::Reset()
+{
+    for(auto &[k,v] : renderNodeMap_) {
+        v->Clear();
+    }
+    renderNodeMap_.clear();
+    surfaceNodeMap_.clear();
+    residentSurfaceNodeMap_.clear();
+    displayNodeMap_.clear();
+    canvasDrawingNodeMap_.clear();
+    abilityComponentNumsInProcess_.clear();
+    NodeId entryViewNodeId_ = 0;
+    NodeId negativeScreenNodeId_ = 0;
+    NodeId wallpaperViewNodeId_ = 0;
+    NodeId screenLockWindowNodeId_ = 0;
+    context_.reset();
+    uiExtensionSurfaceNodes_.clear();
+}
+
 } // namespace Rosen
 } // namespace Keels

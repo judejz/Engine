@@ -69,6 +69,8 @@ public:
     void ObtainLauncherNodeId(const std::shared_ptr<RSSurfaceRenderNode> surfaceNode);
 
     uint32_t GetVisibleLeashWindowCount() const;
+    
+    void Reset();
 
 private:
     explicit RSRenderNodeMap();

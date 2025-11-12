@@ -27,7 +27,7 @@ void ProxyNodeCommandHelper::Create(RSContext& context, NodeId id, NodeId target
     // PLANNING: if we run in RS and target not found, we should display a warning
     auto targetNode = context.GetNodeMap().GetRenderNode<RSSurfaceRenderNode>(targetId);
     auto node = std::shared_ptr<RSProxyRenderNode>(
-        new RSProxyRenderNode(id, targetNode, targetId, context.weak_from_this()), RSRenderNodeGC::NodeDestructor);
+        new RSProxyRenderNode(id, targetNode, targetId, context.weak_from_this()));
     context.GetMutableNodeMap().RegisterRenderNode(node);
 }
 

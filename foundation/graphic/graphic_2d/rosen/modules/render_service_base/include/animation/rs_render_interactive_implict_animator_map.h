@@ -28,7 +28,10 @@ public:
     bool RegisterInteractiveImplictAnimator(const std::shared_ptr<RSRenderInteractiveImplictAnimator>& animatorPtr);
     void UnregisterInteractiveImplictAnimator(InteractiveImplictAnimatorId id);
     std::shared_ptr<RSRenderInteractiveImplictAnimator> GetInteractiveImplictAnimator(InteractiveImplictAnimatorId id);
-
+    void Reset()
+    {
+        interactiveImplictAnimatorMap_.clear();
+    }
 private:
     explicit RSRenderInteractiveImplictAnimatorMap();
     ~RSRenderInteractiveImplictAnimatorMap() = default;
