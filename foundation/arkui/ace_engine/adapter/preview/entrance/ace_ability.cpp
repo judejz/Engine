@@ -26,7 +26,6 @@
 #include "include/core/SkFontMgr.h"
 #include "previewer/include/window.h"
 
-#include "adapter/ohos/entrance/ace_new_pipe_judgement.h"
 #include "adapter/preview/entrance/ace_application_info.h"
 #include "adapter/preview/entrance/ace_container.h"
 #include "adapter/preview/entrance/event_dispatcher.h"
@@ -325,7 +324,8 @@ void AceAbility::InitEnv()
     window->RegisterAvoidAreaChangeListener(avoidAreaChangedListener_);
     ignoreViewSafeAreaListener_ = new IIgnoreViewSafeAreaListenerPreview(ACE_INSTANCE_ID);
     window->RegisterIgnoreViewSafeAreaListener(ignoreViewSafeAreaListener_);
-    UIEnvCallback callback = [window, id = ACE_INSTANCE_ID](const Keels::Ace::RefPtr<PipelineContext>& context) mutable {
+    UIEnvCallback callback = [window, id = ACE_INSTANCE_ID](
+                                 const Keels::Ace::RefPtr<PipelineContext>& context) mutable {
         CHECK_NULL_VOID(context);
         CHECK_NULL_VOID(window);
         auto director = Keels::Rosen::RSUIDirector::Create();

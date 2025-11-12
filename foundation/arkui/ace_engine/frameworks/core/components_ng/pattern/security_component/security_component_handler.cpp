@@ -17,7 +17,6 @@
 
 #include <securec.h>
 
-#include "adapter/ohos/entrance/ace_container.h"
 #include "base/log/ace_scoring_log.h"
 #include "base/utils/system_properties.h"
 #include "base/utils/utils.h"

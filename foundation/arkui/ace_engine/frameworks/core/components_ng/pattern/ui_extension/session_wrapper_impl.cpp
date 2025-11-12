@@ -27,8 +27,6 @@
 #include "want_params.h"
 #include "wm/wm_common.h"
 
-#include "adapter/ohos/entrance/ace_container.h"
-#include "adapter/ohos/osal/want_wrap_ohos.h"
 #include "base/error/error_code.h"
 #include "base/utils/utils.h"
 #include "core/common/container.h"

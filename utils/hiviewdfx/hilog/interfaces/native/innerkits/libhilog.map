@@ -4,8 +4,6 @@
         HiLogPrintArgs;
         HiLogPrint;
         HiLogIsLoggable;
-        IsPrivateSwitchOn;
-        IsDebugOn;
         HiLogRegisterGetIdFun;
         HiLogUnregisterGetIdFun;
         HilogWriteLogMessage;
