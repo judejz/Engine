@@ -70,6 +70,8 @@ public:
 
     uint32_t GetVisibleLeashWindowCount() const;
 
+    void Reset();
+
 private:
     explicit RSRenderNodeMap();
     void EraseAbilityComponentNumsInProcess(NodeId id);

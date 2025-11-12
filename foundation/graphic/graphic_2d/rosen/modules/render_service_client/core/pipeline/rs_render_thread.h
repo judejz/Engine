@@ -143,6 +143,14 @@ public:
     {
         waitInitPromise_->set_value(true);
     }
+
+    void ResetContext()
+    {
+        if (context_) {
+            context_->Reset();
+        }
+    }
+
 #endif
 
 private:
@@ -217,7 +225,6 @@ private:
     std::shared_ptr<std::promise<bool>> waitInitPromise_;
     std::shared_ptr<std::shared_future<bool>> waitInitFuture_;
 #endif
-
 };
 } // namespace Rosen
 } // namespace Keels

@@ -22,6 +22,7 @@
 
 #include "base/utils/macros.h"
 #include "virtual_rs_window.h"
+#include <atomic>
 
 namespace Keels::Ace::Platform {
 class WindowView;
@@ -40,7 +41,7 @@ private:
         OH_NativeXComponent* component = nullptr;
         void* window = nullptr;
 
-        XcInfo(OH_NativeXComponent* xc, void* w): component(xc), window(w) {}
+        XcInfo(OH_NativeXComponent* xc, void* w) : component(xc), window(w) {}
     };
 
     WindowViewManager();
@@ -58,9 +59,10 @@ private:
     bool isInitialized_ = false;
     uint32_t windowCnt_ = 0;
     ArkUI_NativeNodeAPI_1* api_ = nullptr;
-    OH_NativeXComponent_Callback callback_{};
-    std::list<XcInfo> xComponentList_{};
-    std::unordered_map<OH_NativeXComponent*, WindowView*> componentToWindowViewMap_{};
+    OH_NativeXComponent_Callback callback_ {};
+    std::list<XcInfo> xComponentList_ {};
+    std::unordered_map<OH_NativeXComponent*, WindowView*> componentToWindowViewMap_ {};
+    std::atomic_int xComponentUseCount_ = 0;
 };
 
 class ACE_EXPORT WindowView {
@@ -81,7 +83,7 @@ private:
     bool isReady_ = false;
     ArkUI_NodeHandle xComponent_ = nullptr;
     OH_NativeXComponent* component_ = nullptr;
-    std::weak_ptr<Rosen::Window> rsWindow_{};
+    std::weak_ptr<Rosen::Window> rsWindow_ {};
 };
 } // namespace Keels::Ace::Platform
 
