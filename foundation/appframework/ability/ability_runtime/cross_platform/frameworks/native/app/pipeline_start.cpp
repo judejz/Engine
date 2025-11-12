@@ -175,7 +175,8 @@ static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "displayDensity=%{public}f", Keels::Ace::SystemProperties::GetResolution());
 
     napi_get_uv_event_loop(env, &g_loop);
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "g_loop %{public}p", g_loop);
+    LOGD("g_loop %{public}p", g_loop);
+    LOGD("g_loop %p", g_loop);
     return 0;
 }
 
