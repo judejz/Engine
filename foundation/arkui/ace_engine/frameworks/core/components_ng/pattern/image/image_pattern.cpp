@@ -403,6 +403,12 @@ void ImagePattern::OnImageLoadSuccess()
             AceLogTag::ACE_IMAGE, "imageLoadSuccess src=%{private}s", loadingCtx_->GetSourceInfo().ToString().c_str());
     }
     host->MarkNeedRenderOnly();
+    // [TODO] call of 'MarkNeedRenderOnly' would to request next frame after dirty nodes added, but it failed.
+    // Manually call the 'FlushVsync' here temporarily
+    auto pipeline = PipelineContext::GetCurrentContext();
+    if (pipeline) {
+        pipeline->FlushVsync(0, 0);
+    }
 }
 
 bool ImagePattern::CheckIfNeedLayout()
