@@ -20,8 +20,6 @@
 #include "base/log/log.h"
 
 #ifndef ENABLE_ROSEN_BACKEND
-#include "flutter/lib/ui/ui_dart_state.h"
-#include "adapter/ohos/entrance/file_asset_provider_impl.h"
 #include "core/common/asset_manager_impl.h"
 #else // ENABLE_ROSEN_BACKEND == true
 #include "adapter/preview/entrance/rs_dir_asset_provider.h"

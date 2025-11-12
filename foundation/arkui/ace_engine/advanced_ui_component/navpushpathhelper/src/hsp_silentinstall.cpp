@@ -19,7 +19,6 @@
 #include "system_ability_definition.h"
 #include "ability_runtime/context/context.h"
 #include "want.h"
-#include "adapter/ohos/entrance/ace_container.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "base/log/log.h"
 #include "base/utils/utils.h"

@@ -22,7 +22,6 @@
 #include "pointer_event.h"
 #include "transaction/rs_interfaces.h"
 
-#include "adapter/ohos/osal/resource_adapter_impl_v2.h"
 #include "base/geometry/dimension.h"
 #include "base/i18n/localization.h"
 #include "base/log/log_wrapper.h"

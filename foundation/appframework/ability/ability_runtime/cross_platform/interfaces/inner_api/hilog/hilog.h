@@ -16,46 +16,47 @@
 #ifndef ABILITY_RUNTIME_HILOG_WRAPPER_H
 #define ABILITY_RUNTIME_HILOG_WRAPPER_H
 
-#define CONFIG_HILOG
-#ifdef CONFIG_HILOG
+//#define CONFIG_HILOG
+//#ifdef CONFIG_HILOG
 #include "base/log/log.h"
 
-#ifdef HILOG_FATAL
-#undef HILOG_FATAL
-#endif
-
-#ifdef HILOG_ERROR
-#undef HILOG_ERROR
-#endif
-
-#ifdef HILOG_WARN
-#undef HILOG_WARN
-#endif
-
-#ifdef HILOG_INFO
-#undef HILOG_INFO
-#endif
-
-#ifdef HILOG_DEBUG
-#undef HILOG_DEBUG
-#endif
-
-#ifdef LOG_LABEL
-#undef LOG_LABEL
-#endif
+//#ifdef HILOG_FATAL
+//#undef HILOG_FATAL
+//#endif
+//
+//#ifdef HILOG_ERROR
+//#undef HILOG_ERROR
+//#endif
+//
+//#ifdef HILOG_WARN
+//#undef HILOG_WARN
+//#endif
+//
+//#ifdef HILOG_INFO
+//#undef HILOG_INFO
+//#endif
+//
+//#ifdef HILOG_DEBUG
+//#undef HILOG_DEBUG
+//#endif
+//
+//#ifdef LOG_LABEL
+//#undef LOG_LABEL
+//#endif
 
 #define HILOG_FATAL(fmt, ...) PRINT_LOG(FATAL, Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
 #define HILOG_ERROR(fmt, ...) PRINT_LOG(ERROR, Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
 #define HILOG_WARN(fmt, ...) PRINT_LOG(WARN, Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
 #define HILOG_INFO(fmt, ...) PRINT_LOG(INFO, Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
 #define HILOG_DEBUG(fmt, ...) PRINT_LOG(DEBUG, Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
-#else
-
-#define HILOG_FATAL(...)
-#define HILOG_ERROR(...)
-#define HILOG_WARN(...)
-#define HILOG_INFO(...)
-#define HILOG_DEBUG(...)
-#endif // CONFIG_HILOG
+#define HILOG_DEBUG1(fmt, ...) PRINT_LOG1(DEBUG, Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
+//#else
+//
+//#define HILOG_FATAL(...)
+//#define HILOG_ERROR(...)
+//#define HILOG_WARN(...)
+//#define HILOG_INFO(...)
+//#define HILOG_DEBUG(...)
+//#endif // CONFIG_HILOG
 
 #endif // ABILITY_RUNTIME_HILOG_WRAPPER_H

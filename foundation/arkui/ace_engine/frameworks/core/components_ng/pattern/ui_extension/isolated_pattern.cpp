@@ -18,7 +18,6 @@
 #include <sys/stat.h>
 #include <sys/statfs.h>
 
-#include "adapter/ohos/osal/want_wrap_ohos.h"
 #include "core/common/dynamic_component_renderer.h"
 #include "base/log/dump_log.h"
 #include "core/event/key_event.h"

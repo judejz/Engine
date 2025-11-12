@@ -26,7 +26,6 @@
 #include "include/core/SkFontMgr.h"
 #include "previewer/include/window.h"
 
-#include "adapter/ohos/entrance/ace_new_pipe_judgement.h"
 #include "adapter/preview/entrance/ace_application_info.h"
 #include "adapter/preview/entrance/ace_container.h"
 #include "adapter/preview/entrance/event_dispatcher.h"

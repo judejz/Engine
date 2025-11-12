@@ -23,10 +23,6 @@
 #include "session/host/include/session.h"
 #include "ui/rs_surface_node.h"
 
-#include "adapter/ohos/entrance/ace_container.h"
-#include "adapter/ohos/entrance/ace_extra_input_data.h"
-#include "adapter/ohos/entrance/mmi_event_convertor.h"
-#include "adapter/ohos/osal/want_wrap_ohos.h"
 #include "base/error/error_code.h"
 #include "base/geometry/offset.h"
 #include "base/utils/utils.h"
