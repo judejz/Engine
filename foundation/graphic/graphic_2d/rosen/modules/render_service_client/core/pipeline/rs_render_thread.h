@@ -143,14 +143,6 @@ public:
     {
         waitInitPromise_->set_value(true);
     }
-
-    void ResetContext()
-    {
-        if (context_) {
-            context_->Reset();
-        }
-    }
-
 #endif
 
 private:

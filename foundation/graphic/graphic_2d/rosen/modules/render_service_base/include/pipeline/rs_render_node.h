@@ -747,12 +747,6 @@ public:
     // DFX
     void DumpDrawableTree(int32_t depth, std::string& out) const;
 
-    void Clear()
-    {
-        children_.clear();
-        fullChildrenList_ = EmptyChildrenList;
-    }
-
 protected:
     virtual void OnApplyModifiers() {}
     void SetOldDirtyInSurface(RectI oldDirtyInSurface);
