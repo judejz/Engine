@@ -9,7 +9,6 @@ namespace Rosen {
 void ResetRsRenderThreadWaitingFlag();
 void WaitForRSRenderThreadInit();
 void StopRSRenderThread();
-void ResetRsRenderThreadContext();
 } // namespace Rosen
 namespace Ace::NG {
 void OhosInitializeRenderPipeline();
@@ -136,7 +135,6 @@ void WindowViewManager::OnSurfaceChanged(OH_NativeXComponent* component, void* w
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
     rsWindow->NotifySurfaceChanged(width, height, Keels::Ace::SystemProperties::GetResolution());
-    GetInstance().xComponentUseCount_++;
 }
 
 void WindowViewManager::OnSurfaceDestroyed(OH_NativeXComponent* component, void* window)
@@ -151,10 +149,6 @@ void WindowViewManager::OnSurfaceDestroyed(OH_NativeXComponent* component, void*
     rsWindow->NotifySurfaceDestroyed();
     rsWindow->Destroy();
     Keels::Ace::NG::OhosResetNodeId();
-    GetInstance().xComponentUseCount_--;
-    if (GetInstance().xComponentUseCount_ == 0) {
-        Keels::Rosen::ResetRsRenderThreadContext();
-    }
 }
 
 void WindowViewManager::DispatchTouchEvent(OH_NativeXComponent* component, void* window)

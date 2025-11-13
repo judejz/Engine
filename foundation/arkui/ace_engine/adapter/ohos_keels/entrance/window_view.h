@@ -22,7 +22,6 @@
 
 #include "base/utils/macros.h"
 #include "virtual_rs_window.h"
-#include <atomic>
 
 namespace Keels::Ace::Platform {
 class WindowView;
@@ -62,7 +61,6 @@ private:
     OH_NativeXComponent_Callback callback_ {};
     std::list<XcInfo> xComponentList_ {};
     std::unordered_map<OH_NativeXComponent*, WindowView*> componentToWindowViewMap_ {};
-    std::atomic_int xComponentUseCount_ = 0;
 };
 
 class ACE_EXPORT WindowView {
