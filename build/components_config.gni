@@ -11,8 +11,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import("//build/ohos_var.gni")
+
 defines = []
-components_config = read_file("//build/components_config.json", "json")
+if (!third_party_build) {
+  components_config = read_file("//build/components_config.json", "json")
+} else {
+  components_config = read_file("//build/components_third_party_config.json", "json")
+}
 print("--------------components_config--------------")
 print(components_config)
 
