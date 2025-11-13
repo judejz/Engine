@@ -9,7 +9,7 @@ import argparse
 import errno
 import os
 import subprocess
-import sys 
+import sys
 import errno
 
 sys.path.insert(1, '../../build/build_plugins/scripts')
@@ -53,11 +53,13 @@ def main(argv):
   if args.xcode:
     sdk_output = int(sdk_output.split()[1].split('.')[0])
     print('%d' % sdk_output)
+  elif args.sdk == 'iphoneos':
+    print("/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.5.sdk")
   else:
-    print(sdk_output)
+    print("/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator17.5.sdk")
   return 0
 
 if __name__ == '__main__':
   if sys.platform != 'darwin':
-    raise Exception('This script only runs on Mac') 
-  sys.exit(main(sys.argv)) 
+    raise Exception('This script only runs on Mac')
+  sys.exit(main(sys.argv))

@@ -118,6 +118,15 @@
             ]
         },
         {
+            "install_dir": "keels/engine/lib/arkui/arch_type",
+            "module_label": "//foundation/appframework/debugger:libdebugger",
+            "target_os": [
+                "linux",
+                "windows",
+                "darwin"
+            ]
+        },
+        {
             "install_dir": "keels/engine/lib/arkui",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:ace_android_adapter_java",
             "target_os": [
@@ -289,6 +298,13 @@
              ]
         },
         {
+            "install_dir": "keels/engine/framework/arkui/arch_type",
+            "module_label": "//foundation/appframework/debugger:libdebugger",
+            "target_os": [
+                "darwin"
+            ]
+        },
+        {
             "install_dir": "keels",
             "module_label": "//interface/sdk:license",
             "target_os": [
@@ -427,6 +443,15 @@
 	    {
             "install_dir": "keels/engine/lib/arkui/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/ohos_keels/build:libkeels_ohos",
+            "target_os": [
+                "linux",
+                "windows",
+                "darwin"
+            ]
+        },
+        {
+            "install_dir": "keels/engine/lib/arkui/arch_type",
+            "module_label": "//foundation/appframework/debugger:libdebugger",
             "target_os": [
                 "linux",
                 "windows",
