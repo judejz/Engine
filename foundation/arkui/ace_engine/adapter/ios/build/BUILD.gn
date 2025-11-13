@@ -81,7 +81,9 @@ ohos_shared_library("keels_ios") {
 
 # Install packages
 group("ace_packages") {
-  deps = [ ":libkeels_ios" ]
+  deps = [
+    ":libkeels_ios",
+  ]
 
   if (defined(use_components_lib) && use_components_lib) {
     deps += component_plugin_modules

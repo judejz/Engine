@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package debugger;
+
+message Empty {}
+
+service ConnectionService {
+  rpc CheckConnection(Empty) returns (Empty);
+}
+
