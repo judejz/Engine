@@ -87,23 +87,4 @@ void RSContext::AddSyncFinishAnimationList(NodeId nodeId, AnimationId animationI
 {
     needSyncFinishAnimationList_.push_back({ nodeId, animationId });
 }
-
-void RSContext::Reset()
-{
-    nodeMap.Reset();
-    frameRateLinkerMap.Reset();
-    interactiveImplictAnimatorMap_.Reset();
-    globalRootRenderNode_ = std::make_shared<RSRenderNode>(0, true);
-    animatingNodeList_.clear();
-    curFrameAnimatingNodeList_.clear();
-    needSyncFinishAnimationList_.clear();
-    purgeType_ = PurgeType::NONE;
-    clearMoment_ = ClearMemoryMoment::NO_CLEAR;
-    activeNodesInRoot_.clear();
-    pendingSyncNodes_.clear();
-
-    Initialize();
-    globalRootRenderNode_->OnRegister(weak_from_this());
-}
-
 } // namespace Keels::Rosen

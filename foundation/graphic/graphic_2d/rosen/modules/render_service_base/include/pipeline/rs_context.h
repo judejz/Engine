@@ -156,7 +156,6 @@ public:
 
     // save some need sync finish to client animations in list
     void AddSyncFinishAnimationList(NodeId nodeId, AnimationId animationId);
-    void Reset();
 
 private:
     // This function is used for initialization, should be called once after constructor.

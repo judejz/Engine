@@ -36,11 +36,6 @@ public:
         return frameRateLinkerMap_;
     }
 
-    void Reset()
-    {
-        frameRateLinkerMap_.clear();
-    }
-
 private:
     explicit RSRenderFrameRateLinkerMap();
     ~RSRenderFrameRateLinkerMap() = default;
