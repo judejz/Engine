@@ -4,6 +4,9 @@
 
 extern std::thread::id g_mainThreadId;
 
+extern char buffer[1024];
+void LTF_print(const char*);
+
 namespace Keels {
 namespace Rosen {
 void ResetRsRenderThreadWaitingFlag();
@@ -101,6 +104,8 @@ void WindowViewManager::UnregisterWindowView(OH_NativeXComponent* component)
 
 void WindowViewManager::OnSurfaceCreated(OH_NativeXComponent* component, void* window)
 {
+    sprintf(buffer, "[WindowViewManager::OnSurfaceCreated][called][component:%p][window:%p]", component, window);
+    LTF_print(buffer);
     LOGD("[WindowViewManager::OnSurfaceCreated][called][component:%p][window:%p]", component, window);
     g_mainThreadId = std::this_thread::get_id();
     auto rsWindow = GetWindow(component);
@@ -110,11 +115,17 @@ void WindowViewManager::OnSurfaceCreated(OH_NativeXComponent* component, void* w
     }
     rsWindow->SetUIContent("EntryView", false, nullptr, false);
     rsWindow->CreateSurfaceNode(window);
-    uint64_t width, height;
-    OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
-    rsWindow->NotifySurfaceChanged(width, height, Keels::Ace::SystemProperties::GetResolution());
+    sprintf(buffer, "[WindowViewManager::OnSurfaceCreated][CreateSurfaceNode finished][component:%p][window:%p]", component, window);
+    LTF_print(buffer);
+    // uint64_t width, height;
+    // OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
+    // rsWindow->NotifySurfaceChanged(width, height, Keels::Ace::SystemProperties::GetResolution());
+    // sprintf(buffer, "[WindowViewManager::OnSurfaceCreated][Get size finished][width:%lu][height:%lu]", width, height);
+    // LTF_print(buffer);
     Keels::Ace::NG::OhosInitializeRenderPipeline();
     Keels::Rosen::WaitForRSRenderThreadInit();
+    sprintf(buffer, "[WindowViewManager::OnSurfaceCreated][WaitForRSRenderThreadInit finished][component:%p][window:%p]", component, window);
+    LTF_print(buffer);
     auto it = GetInstance().componentToWindowViewMap_.find(component);
     if (it == GetInstance().componentToWindowViewMap_.end() || it->second == nullptr) {
         LOGE(
@@ -122,10 +133,15 @@ void WindowViewManager::OnSurfaceCreated(OH_NativeXComponent* component, void* w
         return;
     }
     it->second->isReady_ = true;
+    
+    sprintf(buffer, "[WindowViewManager::OnSurfaceCreated][isReady_ set][windowView:%p][component:%p][window:%p]", it->second,component, window);
+    LTF_print(buffer);
 }
 
 void WindowViewManager::OnSurfaceChanged(OH_NativeXComponent* component, void* window)
 {
+    sprintf(buffer, "[WindowViewManager::OnSurfaceChanged][called][component:%p][window:%p]", component, window);
+    LTF_print(buffer);
     LOGD("[WindowViewManager::OnSurfaceChanged][called][component:%p][window:%p]", component, window);
     auto rsWindow = GetWindow(component);
     if (rsWindow == nullptr) {
@@ -135,10 +151,14 @@ void WindowViewManager::OnSurfaceChanged(OH_NativeXComponent* component, void* w
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
     rsWindow->NotifySurfaceChanged(width, height, Keels::Ace::SystemProperties::GetResolution());
+    sprintf(buffer, "[WindowViewManager::OnSurfaceChanged][Get size finished][width:%lu][height:%lu]", width, height);
+    LTF_print(buffer);
 }
 
 void WindowViewManager::OnSurfaceDestroyed(OH_NativeXComponent* component, void* window)
 {
+    sprintf(buffer, "[WindowViewManager::OnSurfaceDestroyed][called][component:%p][window:%p]", component, window);
+    LTF_print(buffer);
     LOGD("[WindowViewManager::OnSurfaceDestroyed][called][component:%p][window:%p]", component, window);
     auto rsWindow = GetWindow(component);
     if (rsWindow == nullptr) {
@@ -153,6 +173,8 @@ void WindowViewManager::OnSurfaceDestroyed(OH_NativeXComponent* component, void*
 
 void WindowViewManager::DispatchTouchEvent(OH_NativeXComponent* component, void* window)
 {
+    sprintf(buffer, "[WindowViewManager::DispatchTouchEvent][called][component:%p][window:%p]", component, window);
+    LTF_print(buffer);
     LOGD("[WindowViewManager::DispatchTouchEvent][called][component:%p][window:%p]", component, window);
     auto rsWindow = GetWindow(component);
     if (rsWindow == nullptr) {
@@ -258,13 +280,9 @@ void WindowView::Initialize()
     ArkUI_AttributeItem idItem = { .string = xComponentId.c_str() };
     api->setAttribute(xComponent_, NODE_XCOMPONENT_ID, &idItem);
 
-    ArkUI_NumberValue focusableValue[] = { { .i32 = 1 } };
-    ArkUI_AttributeItem focusableItem = { focusableValue, sizeof(focusableValue) / sizeof(ArkUI_NumberValue) };
-    api->setAttribute(xComponent_, NODE_FOCUSABLE, &focusableItem);
-
-    ArkUI_NumberValue hitTestValue[] = { { .i32 = ARKUI_HAT_TEST_MODE_BLOCK } };
-    ArkUI_AttributeItem hitTestItem = { hitTestValue, sizeof(hitTestValue) / sizeof(ArkUI_NumberValue) };
-    api->setAttribute(xComponent_, NODE_HIT_TEST_BEHAVIOR, &hitTestItem);
+    // ArkUI_NumberValue focusableValue[] = { { .i32 = 1 } };
+    // ArkUI_AttributeItem focusableItem = { focusableValue, sizeof(focusableValue) / sizeof(ArkUI_NumberValue) };
+    // api->setAttribute(xComponent_, NODE_FOCUSABLE, &focusableItem);
 
     ArkUI_NumberValue bgColorValue[] = { { .u32 = KEELS_XCOMPONENT_BACKGROUND_COLOR } };
     ArkUI_AttributeItem bgColorItem = { bgColorValue, sizeof(bgColorValue) / sizeof(ArkUI_NumberValue) };

@@ -20,6 +20,12 @@
 extern std::thread::id g_mainThreadId;
 extern uv_loop_s* g_loop;
 
+char buffer[1024];
+void LTF_print(const char* content)
+{
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[TN&CJMP]", content);
+}
+
 namespace Keels {
 namespace Rosen {
 void CreateOhosWindow(void* window, uint64_t width, uint64_t height);
