@@ -6,9 +6,7 @@ extern std::thread::id g_mainThreadId;
 
 namespace Keels {
 namespace Rosen {
-void ResetRsRenderThreadWaitingFlag();
 void WaitForRSRenderThreadInit();
-void StopRSRenderThread();
 } // namespace Rosen
 namespace Ace::NG {
 void OhosInitializeRenderPipeline();
@@ -110,9 +108,6 @@ void WindowViewManager::OnSurfaceCreated(OH_NativeXComponent* component, void* w
     }
     rsWindow->SetUIContent("EntryView", false, nullptr, false);
     rsWindow->CreateSurfaceNode(window);
-    uint64_t width, height;
-    OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
-    rsWindow->NotifySurfaceChanged(width, height, Keels::Ace::SystemProperties::GetResolution());
     Keels::Ace::NG::OhosInitializeRenderPipeline();
     Keels::Rosen::WaitForRSRenderThreadInit();
     auto it = GetInstance().componentToWindowViewMap_.find(component);
@@ -257,14 +252,6 @@ void WindowView::Initialize()
 
     ArkUI_AttributeItem idItem = { .string = xComponentId.c_str() };
     api->setAttribute(xComponent_, NODE_XCOMPONENT_ID, &idItem);
-
-    ArkUI_NumberValue focusableValue[] = { { .i32 = 1 } };
-    ArkUI_AttributeItem focusableItem = { focusableValue, sizeof(focusableValue) / sizeof(ArkUI_NumberValue) };
-    api->setAttribute(xComponent_, NODE_FOCUSABLE, &focusableItem);
-
-    ArkUI_NumberValue hitTestValue[] = { { .i32 = ARKUI_HAT_TEST_MODE_BLOCK } };
-    ArkUI_AttributeItem hitTestItem = { hitTestValue, sizeof(hitTestValue) / sizeof(ArkUI_NumberValue) };
-    api->setAttribute(xComponent_, NODE_HIT_TEST_BEHAVIOR, &hitTestItem);
 
     ArkUI_NumberValue bgColorValue[] = { { .u32 = KEELS_XCOMPONENT_BACKGROUND_COLOR } };
     ArkUI_AttributeItem bgColorItem = { bgColorValue, sizeof(bgColorValue) / sizeof(ArkUI_NumberValue) };
