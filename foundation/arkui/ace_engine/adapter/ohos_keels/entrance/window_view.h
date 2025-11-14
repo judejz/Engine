@@ -74,6 +74,8 @@ public:
     void MountThirdPartyUIRoot(const void* uiRoot);
 
 private:
+    static void NodeEventReceiver(ArkUI_NodeEvent*);
+
     friend class WindowViewManager;
     void Initialize();
     void Release();
