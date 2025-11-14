@@ -262,6 +262,10 @@ void WindowView::Initialize()
     ArkUI_AttributeItem focusableItem = { focusableValue, sizeof(focusableValue) / sizeof(ArkUI_NumberValue) };
     api->setAttribute(xComponent_, NODE_FOCUSABLE, &focusableItem);
 
+    ArkUI_NumberValue hitTestValue[] = { { .i32 = ARKUI_HAT_TEST_MODE_BLOCK } };
+    ArkUI_AttributeItem hitTestItem = { hitTestValue, sizeof(hitTestValue) / sizeof(ArkUI_NumberValue) };
+    api->setAttribute(xComponent_, NODE_HIT_TEST_BEHAVIOR, &hitTestItem);
+
     ArkUI_NumberValue bgColorValue[] = { { .u32 = KEELS_XCOMPONENT_BACKGROUND_COLOR } };
     ArkUI_AttributeItem bgColorItem = { bgColorValue, sizeof(bgColorValue) / sizeof(ArkUI_NumberValue) };
     api->setAttribute(xComponent_, NODE_BACKGROUND_COLOR, &bgColorItem);
