@@ -232,6 +232,11 @@ void WindowView::MountThirdPartyUIRoot(const void* uiRoot)
     rsWindow->MountThirdPartyUIRoot(uiRoot);
 }
 
+void WindowView::NodeEventReceiver(ArkUI_NodeEvent*)
+{
+    LOGD("WindowView::NodeEventReceiver");
+}
+
 void WindowView::Initialize()
 {
     auto api = WindowViewManager::GetNodeApi();
@@ -265,6 +270,9 @@ void WindowView::Initialize()
     ArkUI_NumberValue bgColorValue[] = { { .u32 = KEELS_XCOMPONENT_BACKGROUND_COLOR } };
     ArkUI_AttributeItem bgColorItem = { bgColorValue, sizeof(bgColorValue) / sizeof(ArkUI_NumberValue) };
     api->setAttribute(xComponent_, NODE_BACKGROUND_COLOR, &bgColorItem);
+
+    api->addNodeEventReceiver(xComponent_, WindowView::NodeEventReceiver);
+    api->registerNodeEvent(xComponent_, NODE_ON_CLICK, 0, nullptr);
 
     component_ = OH_NativeXComponent_GetNativeXComponent(xComponent_);
     if (component_ == nullptr) {
