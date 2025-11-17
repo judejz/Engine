@@ -59,6 +59,9 @@
 #include "core/image/image_file_cache.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
+extern char buffer[1024];
+void LTF_print(const char* content);
+
 namespace Keels::Ace {
 namespace {
 #ifdef USE_ROSEN_DRAWING
@@ -174,13 +177,19 @@ sk_sp<SkData> ImageLoader::LoadDataFromCachedFile(const std::string& uri)
 std::shared_ptr<RSData> ImageLoader::LoadDataFromCachedFile(const std::string& uri)
 #endif
 {
+    sprintf(buffer, "ImageLoader::LoadDataFromCachedFile uri:%s", uri.c_str());
+    LTF_print(buffer);
     std::string cacheFilePath = ImageFileCache::GetInstance().GetImageCacheFilePath(uri);
+    sprintf(buffer, "ImageLoader::LoadDataFromCachedFile cacheFilePath:%s", cacheFilePath.c_str());
+    LTF_print(buffer);
     if (cacheFilePath.length() > PATH_MAX) {
         TAG_LOGW(
             AceLogTag::ACE_IMAGE, "cache file path is too long, cacheFilePath: %{private}s", cacheFilePath.c_str());
         return nullptr;
     }
     cacheFilePath = ImageFileCache::GetInstance().GetCacheFilePath(uri);
+    sprintf(buffer, "ImageLoader::LoadDataFromCachedFile cacheFilePath:%s", cacheFilePath.c_str());
+    LTF_print(buffer);
     if (cacheFilePath == "") {
         return nullptr;
     }
@@ -188,8 +197,13 @@ std::shared_ptr<RSData> ImageLoader::LoadDataFromCachedFile(const std::string& u
     if (realpath(cacheFilePath.c_str(), realPath) == nullptr) {
         TAG_LOGW(AceLogTag::ACE_IMAGE, "realpath fail! cacheFilePath: %{private}s, fail reason: %{public}s",
             cacheFilePath.c_str(), strerror(errno));
+        sprintf(buffer, "realpath fail! cacheFilePath: %{public}s, fail reason: %{public}s",
+            cacheFilePath.c_str(), strerror(errno));
+        LTF_print(buffer);
         return nullptr;
     }
+    sprintf(buffer, "ImageLoader::LoadDataFromCachedFile realPath:%s", realPath);
+    LTF_print(buffer);
     std::unique_ptr<FILE, decltype(&fclose)> file(fopen(realPath, "rb"), fclose);
     if (file) {
 #ifndef USE_ROSEN_DRAWING

@@ -34,6 +34,9 @@
 #include "core/components_ng/image_provider/adapter/rosen/drawing_image_data.h"
 #endif
 
+extern char buffer[1024];
+void LTF_print(const char* content);
+
 namespace Keels::Ace {
 ImageFileCache::ImageFileCache() = default;
 ImageFileCache::~ImageFileCache() = default;
@@ -237,6 +240,9 @@ void ImageFileCache::WriteCacheFile(const std::string& url, const void* data, si
     }
     auto fileCacheKey = std::to_string(std::hash<std::string> {}(url));
     auto writeFilePath = ConstructCacheFilePath(fileCacheKey + suffix);
+    sprintf(buffer, "ImageFileCache::WriteCacheFile fileCacheKey:%s,writeFilePath:%s",
+        fileCacheKey.c_str(), writeFilePath.c_str());
+    LTF_print(buffer);
     {
         std::scoped_lock<std::mutex> lock(cacheFileInfoMutex_);
         // 1. first check if file has been cached.
@@ -257,6 +263,8 @@ void ImageFileCache::WriteCacheFile(const std::string& url, const void* data, si
         return;
     }
 #endif
+    sprintf(buffer, "ImageFileCache::WriteCacheFile WriteFile success", fileCacheKey.c_str(), writeFilePath.c_str());
+    LTF_print(buffer);
 
     std::vector<std::string> removeVector;
     {
@@ -346,6 +354,9 @@ std::string ImageFileCache::GetCacheFilePathInner(const std::string& url, const 
 {
     auto fileCacheKey = std::to_string(std::hash<std::string> {}(url));
     auto iter = fileNameToFileInfoPos_.find(fileCacheKey);
+    sprintf(buffer, "ImageFileCache::GetCacheFilePathInner url:%s,suffix:%s,fileCacheKey:%s,found:%d",
+        url.c_str(), suffix.c_str(), fileCacheKey.c_str(), iter==fileNameToFileInfoPos_.end());
+    LTF_print(buffer);
     // either suffix not specified, or fileName ends with the suffix
     if (iter != fileNameToFileInfoPos_.end() && (suffix == "" || EndsWith(iter->second->fileName, suffix))) {
         auto infoIter = iter->second;
@@ -361,7 +372,8 @@ std::string ImageFileCache::GetCacheFilePathInner(const std::string& url, const 
         }
         return filePath;
     }
-    return "";
+    return ConstructCacheFilePath(fileCacheKey + suffix);
+    // return "";
 }
 
 void ImageFileCache::SetCacheFileInfo()

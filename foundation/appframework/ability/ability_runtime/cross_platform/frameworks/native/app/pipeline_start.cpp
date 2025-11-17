@@ -17,6 +17,11 @@
 #include "foundation/arkui/ace_engine/adapter/ohos_keels/stage/ability/stage_asset_provider.h"
 #include "foundation/arkui/ace_engine/frameworks/base/utils/system_properties.h"
 
+char buffer[1024];
+void LTF_print(const char* content) {
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[TN&CJMP]", content);
+}
+
 extern std::thread::id g_mainThreadId;
 extern uv_loop_s* g_loop;
 
