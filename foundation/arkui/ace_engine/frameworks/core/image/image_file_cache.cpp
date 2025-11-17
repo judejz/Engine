@@ -34,6 +34,9 @@
 #include "core/components_ng/image_provider/adapter/rosen/drawing_image_data.h"
 #endif
 
+extern char buffer[1024];
+void LTF_print(const char* content);
+
 namespace Keels::Ace {
 ImageFileCache::ImageFileCache() = default;
 ImageFileCache::~ImageFileCache() = default;
@@ -361,7 +364,8 @@ std::string ImageFileCache::GetCacheFilePathInner(const std::string& url, const 
         }
         return filePath;
     }
-    return "";
+    return ConstructCacheFilePath(fileCacheKey + suffix);
+    // return "";
 }
 
 void ImageFileCache::SetCacheFileInfo()
