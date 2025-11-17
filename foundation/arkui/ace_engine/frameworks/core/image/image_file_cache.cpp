@@ -361,7 +361,8 @@ std::string ImageFileCache::GetCacheFilePathInner(const std::string& url, const 
         }
         return filePath;
     }
-    return "";
+    // always return a file path based on hash value of url
+    return ConstructCacheFilePath(fileCacheKey + suffix);
 }
 
 void ImageFileCache::SetCacheFileInfo()
