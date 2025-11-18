@@ -4397,7 +4397,12 @@ bool WebPattern::ShowDateTimeDialog(std::shared_ptr<Keels::NWeb::NWebDateTimeCho
         [properties, settingData, dialogEvent, dialogCancelEvent, weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
             auto overlayManager = weak.Upgrade();
             CHECK_NULL_VOID(overlayManager);
-            overlayManager->ShowDateDialog(properties, settingData, dialogEvent, dialogCancelEvent);
+            const std::vector<ButtonInfo> buttonInfos;
+            std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent;
+            auto dialogNode = DatePickerDialogView::Show(
+                properties, settingData, buttonInfos, dialogEvent, dialogCancelEvent);
+            overlayManager->ShowCalendarDialog(dialogNode);
+            overlayManager->ShowDateDialog(dialogNode);
         },
         TaskExecutor::TaskType::UI, "ArkUIWebShowDateDialog");
     return true;

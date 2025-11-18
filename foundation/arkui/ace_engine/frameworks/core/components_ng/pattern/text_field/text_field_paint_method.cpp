@@ -90,18 +90,21 @@ void TextFieldPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
     if (textFieldContentModifier_->GetTextRectX() != currentTextRectOffsetX ||
         (textFieldPattern->IsTextArea() ? textFieldContentModifier_->GetTextRectY()
                                         : textFieldContentModifier_->GetContentOffsetY()) != currentTextRectOffsetY) {
-        auto searchField = DynamicCast<SearchTextFieldPattern>(textFieldPattern);
-        if (searchField) {
-            auto parentFrameNode = AceType::DynamicCast<FrameNode>(frameNode->GetParent());
-            CHECK_NULL_VOID(parentFrameNode);
-            auto searchPattern = parentFrameNode->GetPattern<SearchPattern>();
-            CHECK_NULL_VOID(searchPattern);
-            auto textFieldOffset = searchPattern->GetTextFieldOffset();
-            currentTextRectOffsetX += textFieldOffset.GetX();
-            currentTextRectOffsetY += textFieldOffset.GetY();
+        if (!textFieldPattern->OnScrollChangeEvent(frameNode, currentTextRectOffsetX, currentTextRectOffsetY)) {
+            return;
         }
-        auto eventHub = frameNode->GetEventHub<TextFieldEventHub>();
-        eventHub->FireOnScrollChangeEvent(currentTextRectOffsetX, currentTextRectOffsetY);
+        // auto searchField = DynamicCast<SearchTextFieldPattern>(textFieldPattern);
+        // if (searchField) {
+        //     auto parentFrameNode = AceType::DynamicCast<FrameNode>(frameNode->GetParent());
+        //     CHECK_NULL_VOID(parentFrameNode);
+        //     auto searchPattern = parentFrameNode->GetPattern<SearchPattern>();
+        //     CHECK_NULL_VOID(searchPattern);
+        //     auto textFieldOffset = searchPattern->GetTextFieldOffset();
+        //     currentTextRectOffsetX += textFieldOffset.GetX();
+        //     currentTextRectOffsetY += textFieldOffset.GetY();
+        // }
+        // auto eventHub = frameNode->GetEventHub<TextFieldEventHub>();
+        // eventHub->FireOnScrollChangeEvent(currentTextRectOffsetX, currentTextRectOffsetY);
     }
     textFieldContentModifier_->SetContentOffset(contentOffset);
     textFieldContentModifier_->SetContentSize(contentSize);

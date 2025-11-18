@@ -630,6 +630,16 @@ public:
         return false;
     }
 
+    virtual void showMenu(RefPtr<FrameNode> menu) {}
+
+    virtual bool IsSelectedPattern() const { return false; }
+
+    virtual bool OnScrollChangeEvent(
+        const RefPtr<FrameNode> frameNode, float currentTextRectOffsetX, float currentTextRectOffsetY) {
+        return true;
+    }
+    virtual void ShowSelectMenu() {}
+
 protected:
     virtual void OnAttachToFrameNode() {}
     virtual void OnDetachFromFrameNode(FrameNode* frameNode) {}
