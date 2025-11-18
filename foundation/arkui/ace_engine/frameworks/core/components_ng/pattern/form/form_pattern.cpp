@@ -22,7 +22,6 @@
 #include "pointer_event.h"
 #include "transaction/rs_interfaces.h"
 
-#include "adapter/ohos/osal/resource_adapter_impl_v2.h"
 #include "base/geometry/dimension.h"
 #include "base/i18n/localization.h"
 #include "base/log/log_wrapper.h"
@@ -987,8 +986,8 @@ bool FormPattern::ShouldLoadFormSkeleton(bool isTransparencyEnabled, const Reque
 
 int32_t FormPattern::GetFormDimensionHeight(int32_t dimension)
 {
-    auto iter =
-        Keels::AppExecFwk::Constants::DIMENSION_MAP.find(static_cast<Keels::AppExecFwk::Constants::Dimension>(dimension));
+    auto iter = Keels::AppExecFwk::Constants::DIMENSION_MAP.find(
+        static_cast<Keels::AppExecFwk::Constants::Dimension>(dimension));
     if (iter == Keels::AppExecFwk::Constants::DIMENSION_MAP.end()) {
         TAG_LOGE(AceLogTag::ACE_FORM, "GetFormDimensionHeight failed, invalid dimension: %{public}d", dimension);
         return 0;

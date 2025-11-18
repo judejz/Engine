@@ -38,27 +38,27 @@
 constexpr uint32_t ACE_DOMAIN = 0xD003900;
 constexpr uint32_t APP_DOMAIN = 0xC0D0;
 #ifdef IS_RELEASE_VERSION
-#define PRINT_LOG(level, tag, fmt, ...)                                                               \
+#define PRINT_LOG(level, tag, fmt, ...)                                                                \
     HILOG_IMPL(LOG_CORE, LOG_##level, (tag + ACE_DOMAIN), (Keels::Ace::g_DOMAIN_CONTENTS_MAP.at(tag)), \
         "[(%{public}s)] " fmt, Keels::Ace::LogWrapper::GetIdWithReason().c_str(), ##__VA_ARGS__)
 #else
-#define PRINT_LOG(level, tag, fmt, ...)                                                                         \
+#define PRINT_LOG(level, tag, fmt, ...)                                                                          \
     HILOG_IMPL(LOG_CORE, LOG_##level, (tag + ACE_DOMAIN), (Keels::Ace::g_DOMAIN_CONTENTS_MAP.at(tag)),           \
         ACE_FMT_PREFIX fmt, Keels::Ace::LogWrapper::GetBriefFileName(__FILE__), __LINE__ ACE_LOG_ID_WITH_REASON, \
         ##__VA_ARGS__)
 #endif
 #define PRINT_APP_LOG(level, fmt, ...) HILOG_IMPL(LOG_APP, LOG_##level, APP_DOMAIN, "JSAPP", fmt, ##__VA_ARGS__)
 #else
-#define PRINT_LOG(level, tag, fmt, ...)                                                                       \
-    do {                                                                                                      \
-        if (Keels::Ace::LogWrapper::JudgeLevel(Keels::Ace::LogLevel::level)) {                                  \
+#define PRINT_LOG(level, tag, fmt, ...)                                                                          \
+    do {                                                                                                         \
+        if (Keels::Ace::LogWrapper::JudgeLevel(Keels::Ace::LogLevel::level)) {                                   \
             Keels::Ace::LogWrapper::PrintLog(Keels::Ace::LogDomain::FRAMEWORK, Keels::Ace::LogLevel::level, tag, \
-                ACE_FMT_PREFIX fmt, Keels::Ace::LogWrapper::GetBriefFileName(__FILE__),                        \
-                __LINE__ ACE_LOG_ID_WITH_REASON, ##__VA_ARGS__);                                              \
-        }                                                                                                     \
+                ACE_FMT_PREFIX fmt, Keels::Ace::LogWrapper::GetBriefFileName(__FILE__),                          \
+                __LINE__ ACE_LOG_ID_WITH_REASON, ##__VA_ARGS__);                                                 \
+        }                                                                                                        \
     } while (0)
 
-#define PRINT_APP_LOG(level, fmt, ...)                                                        \
+#define PRINT_APP_LOG(level, fmt, ...)                                                           \
     Keels::Ace::LogWrapper::PrintLog(Keels::Ace::LogDomain::JS_APP, Keels::Ace::LogLevel::level, \
         Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, ##__VA_ARGS__)
 #endif
@@ -165,7 +165,7 @@ enum AceLogTag : uint8_t {
     ACE_AUTO_FILL,            // C03932
     ACE_KEYBOARD,             // C03933
     ACE_UIEVENT,              // C03934
-    ACE_UI_SERVICE,           // C03935 ace_engine/adapter/ohos/services/uiservice/src/ui_service_hilog.h
+    ACE_UI_SERVICE,           // C03935
     ACE_DISPLAY_SYNC,         // C03936
     ACE_RESOURCE,             // C03937
     ACE_SIDEBAR,              // C03938
