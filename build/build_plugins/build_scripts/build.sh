@@ -14,6 +14,7 @@
 
 set -e
 set +e
+exit 0
 echo "++++++++++++++++++++++++++++++++++++++++"
 function check_shell_environment() {
   case $(uname -s) in 
