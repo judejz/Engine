@@ -110,6 +110,8 @@
       "Keels::AppExecFwk::AbilityDelegatorRegistry::GetAbilityDelegator()";
       "Keels::AppExecFwk::AbilityDelegator::GetCurrentTopAbility()";
       "Keels::AppExecFwk::AbilityDelegator::GetUIContent(int)";
+      "Keels::CJEnvironment::GetInstance()";
+      "Keels::CJEnvironment::CJ_MRT_DumpHeapSnapshot(int)";
 
       Json::Value::*;
       Json::CharReaderBuilder::*;
@@ -188,7 +190,7 @@
       Keels::Ace::NG::FocusHub::*;
       Keels::Ace::NG::InputEventHub::*;
       Keels::Ace::NG::InputEventActuator::*;
-      
+
       Keels::AppExecFwk::EventHandler::*;
       Keels::AppExecFwk::EventRunner::*;
       Keels::AppExecFwk::InnerEvent::*;
