@@ -61,7 +61,6 @@
 #include "frameworks/base/utils/system_properties.h"
 #include "frameworks/core/components_ng/base/ui_node.h"
 
-#include "adapter/ohos/capability/html/span_to_html.h"
 #include "base/geometry/rect.h"
 #include "core/common/ace_engine_ext.h"
 #include "core/common/udmf/udmf_client.h"

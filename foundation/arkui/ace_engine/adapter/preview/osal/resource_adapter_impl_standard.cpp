@@ -15,7 +15,6 @@
 
 #include "adapter/preview/osal/resource_adapter_impl_standard.h"
 
-#include "adapter/ohos/osal/resource_theme_style.h"
 #include "adapter/preview/entrance/ace_application_info.h"
 #include "adapter/preview/osal/resource_convertor.h"
 #include "base/log/log.h"
