@@ -34,7 +34,6 @@ template("libhilog_platform_source") {
     sources = [
       "hilog.cpp",
       "hilog_printf.cpp",
-      "hilog_utils.cpp",
       "interface/native/log.cpp",
     ]
 

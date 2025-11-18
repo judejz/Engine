@@ -1,5 +1,5 @@
 diff --git a/BUILD.gn b/BUILD.gn
-index 3e8bef3..1fff680 100644
+index 3e8bef3..dd5349c 100644
 --- a/BUILD.gn
 +++ b/BUILD.gn
 @@ -185,7 +185,7 @@ curl_source = [
@@ -11,3 +11,14 @@ index 3e8bef3..1fff680 100644
  print("Build curl is_cares_on: $is_cares_on")
  
  if (defined(ohos_lite)) {
+@@ -411,7 +411,9 @@ if (defined(ohos_lite)) {
+     }
+ 
+     cflags += [ "-DOHOS_CURL_CONFIG_H=\"curl_config_standard.h\"" ]
+-
++    if (current_os == "ohos_keels") {
++      cflags += [ "-DHAVE_POLL_FINE" ]
++    }
+     if (is_arkui_x) {
+       deps = [
+         "//third_party/nghttp2/lib:libnghttp2_shared",

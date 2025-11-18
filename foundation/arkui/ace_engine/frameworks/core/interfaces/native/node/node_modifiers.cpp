@@ -122,6 +122,7 @@
 
 namespace Keels::Ace::NG {
 namespace {
+// clang-format off
 const ArkUINodeModifiers impl = {
     ARKUI_NODE_MODIFIERS_API_VERSION,
     NodeModifier::GetCommonModifier,
@@ -161,11 +162,22 @@ const ArkUINodeModifiers impl = {
     nullptr, // NodeModifier::GetNavRouterModifier,
     nullptr, // NodeModifier::GetNodeContainerModifier,
     nullptr, // NodeModifier::GetPatternLockModifier,
+#ifdef LINEAR_SPLIT_SUPPORTED
     NodeModifier::GetColumnSplitModifier,
+#else
+    nullptr, // NodeModifier::GetColumnSplitModifier,
+#endif
+#ifdef SHAPE_SUPPORTED
     NodeModifier::GetLineModifier,
     NodeModifier::GetPathModifier,
     nullptr, // NodeModifier::GetPolygonModifier,
     nullptr, // NodeModifier::GetPolylineModifier,
+#else
+    nullptr, // NodeModifier::GetLineModifier,
+    nullptr, // NodeModifier::GetPathModifier,
+    nullptr, // NodeModifier::GetPolygonModifier,
+    nullptr, // NodeModifier::GetPolylineModifier,
+#endif
     nullptr, // NodeModifier::GetSpanModifier,
     nullptr, // NodeModifier::GetImageAnimatorModifier,
     nullptr, // NodeModifier::GetSideBarContainerModifier,
@@ -186,8 +198,13 @@ const ArkUINodeModifiers impl = {
     nullptr, // NodeModifier::GetGridItemModifier,
     nullptr, // NodeModifier::GetProgressModifier,
     nullptr, // NodeModifier::GetCommonShapeModifier,
+#ifdef SHAPE_SUPPORTED
     nullptr, // NodeModifier::GetShapeModifier,
     nullptr, // NodeModifier::GetRectModifier,
+#else
+    nullptr, // NodeModifier::GetShapeModifier,
+    nullptr, // NodeModifier::GetRectModifier,
+#endif
     nullptr, // NodeModifier::GetSwiperModifier,
     nullptr, // NodeModifier::GetListItemModifier,
     nullptr, // NodeModifier::GetListModifier,
@@ -250,6 +267,7 @@ const ArkUINodeModifiers impl = {
 
     nullptr, // NodeModifier::GetContainerSpanModifier,
 };
+// clang-format on
 } // namespace
 
 } // namespace Keels::Ace::NG
@@ -360,23 +378,23 @@ const CJUINodeModifiers* GetCJUINodeModifiers()
         nullptr,
 #endif
         Keels::Ace::NG::NodeModifier::GetCJUIFlexModifier, // FlexModifier
-        nullptr,                                          // ScrollBarModifier
+        nullptr,                                           // ScrollBarModifier
         Keels::Ace::NG::NodeModifier::GetCJUIScrollerModifier,
         Keels::Ace::NG::NodeModifier::GetCJUITabContentModifier,
         nullptr, // TabsControllerModifier
         Keels::Ace::NG::NodeModifier::GetCJUISwiperControllerModifier,
         Keels::Ace::NG::NodeModifier::GetCJUIGestureModifier,           // GestureModifier
-        nullptr,                                                       // BadgeModifier
-        nullptr,                                                       // WebModifier
+        nullptr,                                                        // BadgeModifier
+        nullptr,                                                        // WebModifier
         Keels::Ace::NG::NodeModifier::GetCJUIRefreshModifier,           // RefreshModifier
-        nullptr,                                                       // MenuItemGroupModifier
-        nullptr,                                                       // SearchControllerModifier
-        nullptr,                                                       // SideBarModifier
-        nullptr,                                                       // PatternLockControllerModifier
-        nullptr,                                                       // TextTimerControllerModifier
-        nullptr,                                                       // TextClockControllerModifier
-        nullptr,                                                       // RichEditorControllerModifier
-        nullptr,                                                       // TextAreaControllerModifier
+        nullptr,                                                        // MenuItemGroupModifier
+        nullptr,                                                        // SearchControllerModifier
+        nullptr,                                                        // SideBarModifier
+        nullptr,                                                        // PatternLockControllerModifier
+        nullptr,                                                        // TextTimerControllerModifier
+        nullptr,                                                        // TextClockControllerModifier
+        nullptr,                                                        // RichEditorControllerModifier
+        nullptr,                                                        // TextAreaControllerModifier
         Keels::Ace::NG::NodeModifier::GetCJUIRelativeContainerModifier, // RelativeContainerModifier
         Keels::Ace::NG::NodeModifier::GetCJUINodeContentModifier,
         Keels::Ace::NG::NodeModifier::GetCJUIParticleModifier,

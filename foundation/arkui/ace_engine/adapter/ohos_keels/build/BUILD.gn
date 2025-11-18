@@ -19,14 +19,22 @@ import("config.gni")
 ohos_shared_library("libkeels_ohos") {
   deps = [
     "$ace_root/build:libace_static_ohos_keels",
-    "$ace_root/frameworks/bridge/cj_frontend:cj_frontend_source_set_ohos_keels",
-    "$ace_root/interfaces/native:ace_static_ndk",
     "//foundation/appframework/icu_data:static_icudata",
-    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk:drawing_static_ndk",
   ]
   public_configs = [ "//foundation/arkui/interfaces:ace_interfaces_config" ]
 
-  version_script = "libkeels_ohos.map"
+  if (!third_party_build) {
+    deps += [
+      "$ace_root/frameworks/bridge/cj_frontend:cj_frontend_source_set_ohos_keels",
+    ]
+    version_script = "libkeels_ohos.map"
+  } else {
+    deps += [
+      "$ace_root/interfaces/native:ace_static_ndk",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk:drawing_static_ndk",
+    ]
+    version_script = "libthird_party_build_ohos.map"
+  }
   part_name = "keels"
   subsystem_name = "arkui"
 }

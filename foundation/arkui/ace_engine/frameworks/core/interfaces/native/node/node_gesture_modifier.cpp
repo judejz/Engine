@@ -28,7 +28,9 @@
 #include "core/components_ng/gestures/swipe_gesture.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
+#ifdef SWIPER_SUPPORTED
 #include "core/components_ng/pattern/swiper/swiper_pattern.h"
+#endif
 #include "core/interfaces/native/node/touch_event_convertor.h"
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_abstract_model_ng.h"
@@ -631,11 +633,13 @@ ArkUI_Int32 gestureEventTargetInfoIsScrollBegin(ArkUIGestureEventTargetInfo* inf
         *ret = scrollablePattern->IsAtTop();
         return ERROR_CODE_NO_ERROR;
     }
+#ifdef SWIPER_SUPPORTED
     auto swiperPattern = frameNode->GetPattern<NG::SwiperPattern>();
     if (swiperPattern) {
         *ret = swiperPattern->IsAtStart();
         return ERROR_CODE_NO_ERROR;
     }
+#endif
     return ERROR_CODE_NON_SCROLLABLE_CONTAINER;
 }
 
@@ -648,11 +652,13 @@ ArkUI_Int32 gestureEventTargetInfoIsScrollEnd(ArkUIGestureEventTargetInfo* info,
         *ret = scrollablePattern->IsAtBottom();
         return ERROR_CODE_NO_ERROR;
     }
+#ifdef SWIPER_SUPPORTED
     auto swiperPattern = frameNode->GetPattern<NG::SwiperPattern>();
     if (swiperPattern) {
         *ret = swiperPattern->IsAtEnd();
         return ERROR_CODE_NO_ERROR;
     }
+#endif
     return ERROR_CODE_NON_SCROLLABLE_CONTAINER;
 }
 

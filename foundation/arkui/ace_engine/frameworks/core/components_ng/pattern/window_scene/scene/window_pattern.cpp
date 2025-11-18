@@ -18,7 +18,6 @@
 #include "session_manager/include/scene_session_manager.h"
 #include "ui/rs_surface_node.h"
 
-#include "adapter/ohos/entrance/mmi_event_convertor.h"
 #include "base/utils/system_properties.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/pattern/text/text_styles.h"

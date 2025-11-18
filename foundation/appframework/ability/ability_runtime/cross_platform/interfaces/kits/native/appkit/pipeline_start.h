@@ -23,31 +23,6 @@
 
 #include "base/utils/macros.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-/**
- * @brief 请求一次帧渲染
- * @param None
- */
-void KeelsRequestFrame();
-
-/**
- * @brief 挂载TN TML组件树
- * @param tnRootFrameNode TML组件树根节点
- */
-void KeelsMountTNRoot(void* tnRootFrameNode);
-
-/**
- * @brief 向Native侧设置uv_loop，作为事件循环
- * @param loop 从壳工程获取的uv_loop
- */
-void KeelsSetUVLoop(uv_loop_t* loop);
-#ifdef __cplusplus
-}
-#endif
-
 class XComponentContainer {
 public:
     XComponentContainer(OH_NativeXComponent* n, void* w=nullptr) : nativeXComponent_(n), window_(w), width_(0), height_(0), created_(false), createNodes_(nullptr) {}
@@ -75,18 +50,4 @@ public:
     static bool OnPrePipelineStarted(OH_NativeXComponent* x, void* w, uint64_t width, uint64_t height, const std::function<void()> &fun);
     static void OnSurfaceDestroyed(OH_NativeXComponent* x, void* w);
 };
-
-namespace Keels::Ace::Platform {
-class ACE_EXPORT KeelsPipelineInitializer {
-public:
-    /**
-    * @brief 设置Module级缓存路径
-    */
-    static void SetCacheDir(const std::string& cacheDir);
-    /**
-     * @brief 设置屏幕密度
-     */
-    static void SetDisplayDensity(double displayDensity);
-};
-} // Keels::Ace::Platform
 #endif // PIPELINE_START_H

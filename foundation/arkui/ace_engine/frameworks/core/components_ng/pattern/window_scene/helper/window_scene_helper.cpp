@@ -19,7 +19,6 @@
 #include "key_event.h"
 #include "pointer_event.h"
 
-#include "adapter/ohos/entrance/ace_view_ohos.h"
 #include "base/memory/referenced.h"
 #include "base/utils/utils.h"
 #include "core/common/container.h"
@@ -32,7 +31,6 @@
 
 #include "key_event.h"
 #include "pointer_event.h"
-#include "adapter/ohos/entrance/ace_view_ohos.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
 #if not defined(ACE_UNITTEST)

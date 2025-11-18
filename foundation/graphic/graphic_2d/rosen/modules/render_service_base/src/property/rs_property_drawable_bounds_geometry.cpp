@@ -55,8 +55,13 @@ void RSClipBoundsDrawable::Draw(const RSRenderContent& content, RSPaintFilterCan
         canvas.ClipRoundRect(
             RSPropertiesPainter::RRect2DrawingRRect(properties.GetClipRRect()), Drawing::ClipOp::INTERSECT, false);
     } else if (!properties.GetCornerRadius().IsZero()) {
+#ifdef ROSEN_OHOS_KEELS
+        canvas.ClipRoundRect(
+            RSPropertiesPainter::RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::INTERSECT, false);
+#else
         canvas.ClipRoundRect(
             RSPropertiesPainter::RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::INTERSECT, true);
+#endif
     } else {
         canvas.ClipRect(
             RSPropertiesPainter::Rect2DrawingRect(properties.GetBoundsRect()), Drawing::ClipOp::INTERSECT, true);
