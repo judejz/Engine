@@ -18,13 +18,17 @@
 #include "bridge/common/utils/utils.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/edge.h"
+#ifdef PLATFORM_VIEW_SUPPORTED
 #include "core/components_ng/pattern/platformview/platformview_model_ng.h"
+#endif
 
 using namespace Keels::Ace;
 
 extern "C" {
 void FfiOHOSAceFrameworkPlatformViewCreate(const char* id)
 {
+#ifdef PLATFORM_VIEW_SUPPORTED
     NG::PlatformViewModelNG::GetInstance()->Create(id);
+#endif
 }
 }

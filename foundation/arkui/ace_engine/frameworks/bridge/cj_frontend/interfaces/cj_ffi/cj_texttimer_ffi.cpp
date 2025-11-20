@@ -171,6 +171,7 @@ void FfiOHOSAceFrameworkTextTimerSetFontFamily(const char* fontFamily)
 
 void FfiOHOSAceFrameworkTextTimerSetTextShadow(VectorStringPtr vecContent)
 {
+#ifdef TEXTTIMER_SUPPORTED
     auto nativeTextShadowVec = *reinterpret_cast<std::vector<NativeTextTimerShadow>*>(vecContent);
     
     std::vector<Shadow> shadows(nativeTextShadowVec.size());
@@ -187,6 +188,7 @@ void FfiOHOSAceFrameworkTextTimerSetTextShadow(VectorStringPtr vecContent)
     }
     
     TextTimerModel::GetInstance()->SetTextShadow(shadows);
+#endif
 }
 
 void FfiOHOSAceFrameworkTextTimerSetOnTimer(void (*callback)(int64_t utc, int64_t elapsedTime))

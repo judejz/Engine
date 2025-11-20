@@ -17,8 +17,10 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_shape_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
+#ifdef SHAPE_SUPPORTED
 #include "core/components_ng/pattern/shape/polygon_model.h"
 #include "core/components_ng/pattern/shape/polygon_model_ng.h"
+#endif
 
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
@@ -30,6 +32,7 @@ const int SIZE_CHECK = 2;
 extern "C" {
 void FfiOHOSAceFrameworkPolylineCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
+#ifdef SHAPE_SUPPORTED
     PolygonModel::GetInstance()->Create(false);
     if (width > 0.0) {
         FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
@@ -37,10 +40,12 @@ void FfiOHOSAceFrameworkPolylineCreate(double width, int32_t widthUnit, double h
     if (height > 0.0) {
         FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkPolylineSetPoints(VectorFloat64Ptr xPointVec, VectorFloat64Ptr yPointVec)
 {
+#ifdef SHAPE_SUPPORTED
     ShapePoint point;
     ShapePoints points;
     const auto& xPointVector = *reinterpret_cast<std::vector<double>*>(xPointVec);
@@ -55,5 +60,6 @@ void FfiOHOSAceFrameworkPolylineSetPoints(VectorFloat64Ptr xPointVec, VectorFloa
         points.push_back(point);
     }
     PolygonModel::GetInstance()->SetPoints(points);
+#endif
 }
 }

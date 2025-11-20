@@ -144,26 +144,33 @@ void FfiOHOSAceFrameworkToggleSwitchStyle(
     uint32_t pointColor,
     double trackBorderRadius)
 {
+#ifdef TOGGLE_SUPPORTED
     Dimension pointRadiusValue = Dimension(pointRadius, DimensionUnit::VP);
     ToggleModel::GetInstance()->SetPointRadius(pointRadiusValue);
     ToggleModel::GetInstance()->SetUnselectedColor(Color(unselectedColor));
     ToggleModel::GetInstance()->SetSwitchPointColor(Color(pointColor));
     Dimension trackBorderRadiusValue = Dimension(trackBorderRadius, DimensionUnit::VP);
     ToggleModel::GetInstance()->SetTrackBorderRadius(trackBorderRadiusValue);
+#endif
 }
 
 void FfiOHOSAceFrameworkToggleBackgroundColor(uint32_t color)
 {
+#ifdef TOGGLE_SUPPORTED
     ToggleModel::GetInstance()->SetBackgroundColor(Color(color), true);
+#endif
 }
 
 void FfiOHOSAceFrameworkToggleHoverEffect(int32_t value)
 {
+#ifdef TOGGLE_SUPPORTED
     ToggleModel::GetInstance()->SetHoverEffect(static_cast<HoverEffectType>(value));
+#endif
 }
 
 void FfiOHOSAceFrameworkToggleRadius(double radius, int32_t unit)
 {
+#ifdef TOGGLE_SUPPORTED
     Dimension value(radius, static_cast<DimensionUnit>(unit));
     // when toggle equels button should follow button model.
     if (static_cast<NG::ToggleType>(toggleType_) == NG::ToggleType::BUTTON) {
@@ -171,5 +178,6 @@ void FfiOHOSAceFrameworkToggleRadius(double radius, int32_t unit)
     } else {
         ViewAbstractModel::GetInstance()->SetBorderRadius(value);
     }
+#endif
 }
 }
