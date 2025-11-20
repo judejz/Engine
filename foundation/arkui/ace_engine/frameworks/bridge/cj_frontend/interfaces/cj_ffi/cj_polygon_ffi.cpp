@@ -17,13 +17,16 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_polyline_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_shape_ffi.h"
+#ifdef SHAPE_SUPPORTED
 #include "core/components_ng/pattern/shape/polygon_model_ng.h"
+#endif
 
 using namespace Keels::Ace;
 
 extern "C" {
 void FfiOHOSAceFrameworkPolygonCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
+#ifdef SHAPE_SUPPORTED
     PolygonModel::GetInstance()->Create(true);
     if (width > 0.0) {
         FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
@@ -31,6 +34,7 @@ void FfiOHOSAceFrameworkPolygonCreate(double width, int32_t widthUnit, double he
     if (height > 0.0) {
         FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkPolygonSetPoints(VectorFloat64Ptr xPointVec, VectorFloat64Ptr yPointVec)

@@ -81,12 +81,14 @@ void FfiOHOSAceFrameworkMarqueeSetFontFamily(const char* fontFamily)
 
 void FfiOHOSAceFrameworkMarqueeSetMarqueeUpdateStrategy(int32_t value)
 {
+#ifdef MARQUEE_SUPPORTED
     if (value == 0) {
         MarqueeModel::GetInstance()->SetMarqueeUpdateStrategy(MarqueeUpdateStrategy::DEFAULT);
     }
     if (value == 1) {
         MarqueeModel::GetInstance()->SetMarqueeUpdateStrategy(MarqueeUpdateStrategy::PRESERVE_POSITION);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkMarqueeOnStart(void (*callback)())

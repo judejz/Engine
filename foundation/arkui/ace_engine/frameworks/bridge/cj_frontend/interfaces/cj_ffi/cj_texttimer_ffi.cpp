@@ -171,8 +171,9 @@ void FfiOHOSAceFrameworkTextTimerSetFontFamily(const char* fontFamily)
 
 void FfiOHOSAceFrameworkTextTimerSetTextShadow(VectorStringPtr vecContent)
 {
+#ifdef TEXTTIMER_SUPPORTED
     auto nativeTextShadowVec = *reinterpret_cast<std::vector<NativeTextTimerShadow>*>(vecContent);
-    
+
     std::vector<Shadow> shadows(nativeTextShadowVec.size());
     for (size_t i = 0; i < nativeTextShadowVec.size(); i++) {
         Dimension dOffsetX(nativeTextShadowVec[i].offsetX, DimensionUnit::VP);
@@ -185,8 +186,9 @@ void FfiOHOSAceFrameworkTextTimerSetTextShadow(VectorStringPtr vecContent)
         shadows[i].SetIsFilled(nativeTextShadowVec[i].isFilled);
         shadows[i].SetShadowType(nativeTextShadowVec[i].type == 0 ? ShadowType::COLOR : ShadowType::BLUR);
     }
-    
+
     TextTimerModel::GetInstance()->SetTextShadow(shadows);
+#endif
 }
 
 void FfiOHOSAceFrameworkTextTimerSetOnTimer(void (*callback)(int64_t utc, int64_t elapsedTime))
@@ -202,7 +204,7 @@ int64_t FfiOHOSAceFrameworkTextTimerControllerCtor()
 {
 #ifdef TEXTTIMER_SUPPORTED
     auto controller = FFIData::Create<NativeTextTimerController>();
-    if(controller == nullptr){
+    if (controller == nullptr) {
         return FFI_ERROR_CODE;
     }
     return controller->GetID();
