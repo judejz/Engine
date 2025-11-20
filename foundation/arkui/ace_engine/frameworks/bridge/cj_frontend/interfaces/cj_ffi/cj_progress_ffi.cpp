@@ -83,6 +83,7 @@ void FfiOHOSAceFrameworkProgressSetBackgroundColor(uint32_t color)
 void FfiOHOSAceFrameworkProgressSetGradientColor(
     std::vector<uint32_t> color, std::vector<double> number, std::vector<int32_t> unitType)
 {
+#ifdef PROGRESS_COMPONENTS_SUPPORTED
     size_t size = color.size();
     NG::Gradient gradient;
     if (size == 1) {
@@ -104,6 +105,7 @@ void FfiOHOSAceFrameworkProgressSetGradientColor(
         gradient.AddColor(gradientColor);
     }
     ProgressModel::GetInstance()->SetGradientColor(gradient);
+#endif
 }
 
 void FfiOHOSAceFrameworkProgressSetStyle(
@@ -121,6 +123,7 @@ void FfiOHOSAceFrameworkProgressSetStyle(
 
 void FfiOHOSAceFrameworkProgressSetLinearStyle(LinearStyle linearStyle)
 {
+#ifdef PROGRESS_COMPONENTS_SUPPORTED
     CalcDimension strokeWidthDimension(linearStyle.widthValue, static_cast<DimensionUnit>(linearStyle.widthUnitType));
     ProgressModel::GetInstance()->SetStrokeWidth(strokeWidthDimension);
     ProgressModel::GetInstance()->SetLinearSweepingEffect(linearStyle.enableScanEffect);
@@ -131,10 +134,12 @@ void FfiOHOSAceFrameworkProgressSetLinearStyle(LinearStyle linearStyle)
         return;
     }
     ProgressModel::GetInstance()->SetStrokeRadius(strokeRadiusDimension);
+#endif
 }
 
 void FfiOHOSAceFrameworkProgressSetCapsuleStyle(CapsuleStyle capsuleStyle, const char* family)
 {
+#ifdef PROGRESS_COMPONENTS_SUPPORTED
     CalcDimension borderWidth(capsuleStyle.borderWidthValue, static_cast<DimensionUnit>(capsuleStyle.borderWidthUnit));
     ProgressModel::GetInstance()->SetBorderWidth(borderWidth);
     ProgressModel::GetInstance()->SetBorderColor(static_cast<const Keels::Ace::Color>(capsuleStyle.borderColor));
@@ -149,10 +154,12 @@ void FfiOHOSAceFrameworkProgressSetCapsuleStyle(CapsuleStyle capsuleStyle, const
     ProgressModel::GetInstance()->SetFontFamily(ConvertStrToFontFamilies(family));
     ProgressModel::GetInstance()->SetItalicFontStyle(static_cast<Keels::Ace::FontStyle>(capsuleStyle.fontStyle));
     ProgressModel::GetInstance()->SetSmoothEffect(capsuleStyle.enableSmoothEffect);
+#endif
 }
 
 void FfiOHOSAceFrameworkProgressSetScaleRingStyle(ScaleRingStyle scaleRingStyle)
 {
+#ifdef PROGRESS_COMPONENTS_SUPPORTED
     CalcDimension strokeWidthDimension(
         scaleRingStyle.strokeWidthValue, static_cast<DimensionUnit>(scaleRingStyle.strokeWidthUnit));
     ProgressModel::GetInstance()->SetStrokeWidth(strokeWidthDimension);
@@ -162,10 +169,12 @@ void FfiOHOSAceFrameworkProgressSetScaleRingStyle(ScaleRingStyle scaleRingStyle)
     CalcDimension scaleWidthDimension(
         scaleRingStyle.scaleWidthValue, static_cast<DimensionUnit>(scaleRingStyle.scaleWidthUnit));
     ProgressModel::GetInstance()->SetScaleWidth(scaleWidthDimension);
+#endif
 }
 
 void FfiOHOSAceFrameworkProgressSetRingStyle(RingStyle ringStyle)
 {
+#ifdef PROGRESS_COMPONENTS_SUPPORTED
     CalcDimension strokeWidthDimension(ringStyle.value, static_cast<DimensionUnit>(ringStyle.unitType));
     ProgressModel::GetInstance()->SetStrokeWidth(strokeWidthDimension);
     ProgressModel::GetInstance()->SetPaintShadow(ringStyle.shadow);
@@ -173,10 +182,13 @@ void FfiOHOSAceFrameworkProgressSetRingStyle(RingStyle ringStyle)
     ProgressModel::GetInstance()->SetProgressStatus(static_cast<ProgressStatus>(ringStyle.status));
     ProgressModel::GetInstance()->SetRingSweepingEffect(ringStyle.enableScanEffect);
     ProgressModel::GetInstance()->SetSmoothEffect(ringStyle.enableSmoothEffect);
+#endif
 }
 
 void FfiOHOSAceFrameworkProgressSetEclipseStyle(bool enableSmoothEffect)
 {
+#ifdef PROGRESS_COMPONENTS_SUPPORTED
     ProgressModel::GetInstance()->SetSmoothEffect(enableSmoothEffect);
+#endif
 }
 }

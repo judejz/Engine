@@ -19,14 +19,17 @@
 
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_shape_ffi.h"
+#ifdef SHAPE_SUPPORTED
 #include "core/components_ng/pattern/shape/rect_model.h"
 #include "core/components_ng/pattern/shape/rect_model_ng.h"
+#endif
 
 using namespace Keels::Ace;
 
 extern "C" {
 void FfiOHOSAceFrameworkRectCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
+#ifdef SHAPE_SUPPORTED
     RectModel::GetInstance()->Create();
     if (width > 0.0) {
         FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
@@ -34,6 +37,7 @@ void FfiOHOSAceFrameworkRectCreate(double width, int32_t widthUnit, double heigh
     if (height > 0.0) {
         FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
     }
+#endif
 }
 
 int64_t FfiOHOSAceFrameworkRectInsCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
@@ -49,25 +53,32 @@ int64_t FfiOHOSAceFrameworkRectInsCreate(double width, int32_t widthUnit, double
 
 void FfiOHOSAceFrameworkRectSetRadiusWidth(double radiusWidth, int32_t radiusWidthUnit)
 {
+#ifdef SHAPE_SUPPORTED
     Dimension value(radiusWidth, static_cast<DimensionUnit>(radiusWidthUnit));
     RectModel::GetInstance()->SetRadiusWidth(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkRectSetRadiusHeight(double radiusHeight, int32_t radiusHeightUnit)
 {
+#ifdef SHAPE_SUPPORTED
     Dimension value(radiusHeight, static_cast<DimensionUnit>(radiusHeightUnit));
     RectModel::GetInstance()->SetRadiusHeight(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkRectSetRadius(double radius, int32_t radiusUnit)
 {
+#ifdef SHAPE_SUPPORTED
     Dimension value(radius, static_cast<DimensionUnit>(radiusUnit));
     RectModel::GetInstance()->SetRadiusWidth(value);
     RectModel::GetInstance()->SetRadiusHeight(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkRectSetRadiusArray(VectorDoubleHandle voidValue, VectorInt32Handle voidUnit)
 {
+#ifdef SHAPE_SUPPORTED
     std::vector<double>* vecValue = (std::vector<double>*)voidValue;
     std::vector<int32_t>* vecUnit = (std::vector<int32_t>*)voidUnit;
 
@@ -85,11 +96,13 @@ void FfiOHOSAceFrameworkRectSetRadiusArray(VectorDoubleHandle voidValue, VectorI
         Dimension value(vecValue->at(i), static_cast<DimensionUnit>(unit));
         RectModel::GetInstance()->SetRadiusValue(value, value, i);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRectSetRadiusTupleArray(VectorDoubleHandle voidWidthValue, VectorInt32Handle voidWidthUnit,
     VectorDoubleHandle voidHeightValue, VectorInt32Handle voidHeightUnit)
 {
+#ifdef SHAPE_SUPPORTED
     std::vector<double>* vecWidthValue = (std::vector<double>*)voidWidthValue;
     std::vector<int32_t>* vecWidthUnit = (std::vector<int32_t>*)voidWidthUnit;
     std::vector<double>* vecHeightValue = (std::vector<double>*)voidHeightValue;
@@ -117,10 +130,12 @@ void FfiOHOSAceFrameworkRectSetRadiusTupleArray(VectorDoubleHandle voidWidthValu
 
         RectModel::GetInstance()->SetRadiusValue(width, height, i);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRectSetInsRadiusWidth(int64_t shapeId, double radiusWidth, int32_t radiusWidthUnit)
 {
+#ifdef SHAPE_SUPPORTED
     auto context = Keels::FFI::FFIData::GetData<Keels::Ace::Framework::NativeRect>(shapeId);
     if (context != nullptr) {
         Dimension dValue(radiusWidth, static_cast<DimensionUnit>(radiusWidthUnit));
@@ -128,10 +143,12 @@ void FfiOHOSAceFrameworkRectSetInsRadiusWidth(int64_t shapeId, double radiusWidt
     } else {
         LOGI("set shape radiusWidth error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRectSetInsRadiusHeight(int64_t shapeId, double radiusHeight, int32_t radiusHeightUnit)
 {
+#ifdef SHAPE_SUPPORTED
     auto context = Keels::FFI::FFIData::GetData<Keels::Ace::Framework::NativeRect>(shapeId);
     if (context != nullptr) {
         Dimension dValue(radiusHeight, static_cast<DimensionUnit>(radiusHeightUnit));
@@ -139,10 +156,12 @@ void FfiOHOSAceFrameworkRectSetInsRadiusHeight(int64_t shapeId, double radiusHei
     } else {
         LOGI("set shape radiusHeight error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRectSetInsRadius(int64_t shapeId, double radius, int32_t radiusUnit)
 {
+#ifdef SHAPE_SUPPORTED
     auto context = Keels::FFI::FFIData::GetData<Keels::Ace::Framework::NativeRect>(shapeId);
     if (context != nullptr) {
         Dimension dValue(radius, static_cast<DimensionUnit>(radiusUnit));
@@ -150,5 +169,6 @@ void FfiOHOSAceFrameworkRectSetInsRadius(int64_t shapeId, double radius, int32_t
     } else {
         LOGI("set shape radius error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
     }
+#endif
 }
 }
