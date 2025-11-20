@@ -17,8 +17,10 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_shape_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
+#ifdef SHAPE_SUPPORTED
 #include "core/components_ng/pattern/shape/line_model.h"
 #include "core/components_ng/pattern/shape/line_model_ng.h"
+#endif
 
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
@@ -26,6 +28,7 @@ using namespace Keels::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkLineCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
+#ifdef SHAPE_SUPPORTED
     LineModel::GetInstance()->Create();
     if (width > 0.0) {
         FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
@@ -33,21 +36,26 @@ void FfiOHOSAceFrameworkLineCreate(double width, int32_t widthUnit, double heigh
     if (height > 0.0) {
         FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkLineSetStart(double x, double y)
 {
+#ifdef SHAPE_SUPPORTED
     ShapePoint startPoint;
     startPoint.first = Dimension(x, DimensionUnit::VP);
     startPoint.second = Dimension(y, DimensionUnit::VP);
     LineModel::GetInstance()->StartPoint(startPoint);
+#endif
 }
 
 void FfiOHOSAceFrameworkLineSetEnd(double x, double y)
 {
+#ifdef SHAPE_SUPPORTED
     ShapePoint endPoint;
     endPoint.first = Dimension(x, DimensionUnit::VP);
     endPoint.second = Dimension(y, DimensionUnit::VP);
     LineModel::GetInstance()->EndPoint(endPoint);
+#endif
 }
 }
