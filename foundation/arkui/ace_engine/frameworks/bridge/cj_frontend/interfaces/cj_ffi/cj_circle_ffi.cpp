@@ -18,12 +18,15 @@
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_shape_ffi.h"
 #include "core/common/container.h"
+#ifdef SHAPE_SUPPORTED
 #include "core/components_ng/pattern/shape/circle_model.h"
 #include "core/components_ng/pattern/shape/circle_model_ng.h"
+#endif
 
 extern "C" {
 void FfiOHOSAceFrameworkCircleCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
+#ifdef SHAPE_SUPPORTED
     Keels::Ace::CircleModel::GetInstance()->Create();
     if (width > 0.0) {
         FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
@@ -31,6 +34,7 @@ void FfiOHOSAceFrameworkCircleCreate(double width, int32_t widthUnit, double hei
     if (height > 0.0) {
         FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
     }
+#endif
 }
 
 int64_t FfiOHOSAceFrameworkCircleInsCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)

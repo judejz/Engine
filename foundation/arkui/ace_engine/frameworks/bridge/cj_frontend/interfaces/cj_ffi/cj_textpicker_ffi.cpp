@@ -19,7 +19,9 @@
 #include "bridge/common/utils/utils.h"
 #include "core/components/dialog/dialog_theme.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
+#ifdef TEXTPICKER_SUPPORTED
 #include "core/components_ng/pattern/text_picker/textpicker_model_ng.h"
+#endif
 #include "core/components_ng/base/view_abstract_model_ng.h"
 
 using namespace Keels::Ace;
@@ -216,6 +218,7 @@ void FfiOHOSAceFrameworkTextPickerDialogShow(VectorStringPtr vecContent, CJDialo
 void FfiOHOSAceFrameworkTextPickerSetTextStyle(
     uint32_t color, double size, int32_t unit, const char* weight, const char* family, uint32_t style)
 {
+#ifdef TEXTPICKER_SUPPORTED
     auto theme = GetTheme<PickerTheme>();
     CHECK_NULL_VOID(theme);
     NG::PickerTextStyle textStyle;
@@ -232,11 +235,13 @@ void FfiOHOSAceFrameworkTextPickerSetTextStyle(
     textStyle.fontStyle = static_cast<FontStyle>(style);
 
     TextPickerModel::GetInstance()->SetNormalTextStyle(theme, textStyle);
+#endif
 }
 
 void FfiOHOSAceFrameworkTextPickerSetSelectedTextStyle(
     uint32_t color, double size, int32_t unit, const char* weight, const char* family, uint32_t style)
 {
+#ifdef TEXTPICKER_SUPPORTED
     auto theme = GetTheme<PickerTheme>();
     CHECK_NULL_VOID(theme);
     NG::PickerTextStyle textStyle;
@@ -253,16 +258,20 @@ void FfiOHOSAceFrameworkTextPickerSetSelectedTextStyle(
     textStyle.fontStyle = static_cast<FontStyle>(style);
 
     TextPickerModel::GetInstance()->SetSelectedTextStyle(theme, textStyle);
+#endif
 }
 
 void FfiOHOSAceFrameworkTextPickerSetGradientHeight(double length, int32_t unit)
 {
+#ifdef TEXTPICKER_SUPPORTED
     Dimension gradientDime(length, static_cast<DimensionUnit>(unit));
     TextPickerModel::GetInstance()->SetGradientHeight(gradientDime);
+#endif
 }
 
 void FfiOHOSAceFrameworkTextPickerSetDivider(DividerParams params)
 {
+#ifdef TEXTPICKER_SUPPORTED
     Dimension widthDime(params.width, static_cast<DimensionUnit>(params.widthUnit));
     Dimension startMarginDime(params.startMargin, static_cast<DimensionUnit>(params.startMarginUnit));
     Dimension endMarginDime(params.endMargin, static_cast<DimensionUnit>(params.endMarginUnit));
@@ -274,22 +283,29 @@ void FfiOHOSAceFrameworkTextPickerSetDivider(DividerParams params)
     divider.endMargin = endMarginDime;
 
     TextPickerModel::GetInstance()->SetDivider(divider);
+#endif
 }
 
 void FfiOHOSAceFrameworkTextPickerSetSelectedIndexSingle(uint32_t value)
 {
+#ifdef TEXTPICKER_SUPPORTED
     TextPickerModel::GetInstance()->SetSelected(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkTextPickerSetSelectedIndexMulti(VectorUInt32Handle values)
 {
+#ifdef TEXTPICKER_SUPPORTED
     const auto& indexarray = *reinterpret_cast<std::vector<uint32_t>*>(values);
     TextPickerModel::GetInstance()->SetSelecteds(indexarray);
+#endif
 }
 
 void FfiOHOSAceFrameworkTextPickerSetOpacity(double opacity)
 {
+#ifdef TEXTPICKER_SUPPORTED
     ViewAbstractModel::GetInstance()->SetOpacity(opacity);
     TextPickerModel::GetInstance()->HasUserDefinedOpacity();
+#endif
 }
 }
