@@ -69,18 +69,21 @@ public:
     ~WindowView();
 
     ArkUI_NodeHandle GetNodeHandle() const;
+    void DisposeNodeHandle();
     bool IsReady() const;
+    bool IsDestroyed() const;
     void UpdateLayout(float width, float height, float left, float top);
     void MountThirdPartyUIRoot(const void* uiRoot);
+    void UnmountThirdPartyUIRoot();
 
 private:
     static void NodeEventReceiver(ArkUI_NodeEvent*);
 
     friend class WindowViewManager;
     void Initialize();
-    void Release();
 
     bool isReady_ = false;
+    bool isDestroyed_ = false;
     ArkUI_NodeHandle xComponent_ = nullptr;
     OH_NativeXComponent* component_ = nullptr;
     std::weak_ptr<Rosen::Window> rsWindow_ {};
