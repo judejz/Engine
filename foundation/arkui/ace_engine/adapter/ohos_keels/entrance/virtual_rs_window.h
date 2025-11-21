@@ -304,6 +304,7 @@ public:
     WMError SetOnTop(bool status);
 
     void MountThirdPartyUIRoot(const void* uiRoot);
+    void UnmountThirdPartyUIRoot();
 
 private:
     void ReleaseWindowView();

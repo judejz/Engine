@@ -77,6 +77,9 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/text/text_model_ng.h"
 
+void LTF_print(const char*);
+extern char buffer[1024];
+
 namespace Keels::Ace {
     void OhosSetLocal();
 }
@@ -1803,6 +1806,10 @@ void FrameNode::CreateLayoutTask(bool forceUseMainThread)
             ACE_SCOPED_TRACE("CreateTaskMeasure[%s][self:%d][parent:%d][layoutConstraint:%s]", GetTag().c_str(),
                 GetId(), GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0,
                 layoutConstraint.ToString().c_str());
+            sprintf(buffer, "CreateTaskMeasure[%s][self:%d][parent:%d][layoutConstraint:%s]", GetTag().c_str(),
+                GetId(), GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0,
+                layoutConstraint.ToString().c_str());
+            LTF_print(buffer);
             Measure(layoutConstraint);
         }
         {

@@ -825,4 +825,33 @@ void UIContentImpl::MountThirdPartyUIRoot(const void* uiRoot)
         static_cast<Ace::NG::UINode*>(reinterpret_cast<Ace::NG::FrameNode*>(const_cast<void*>(uiRoot))));
     stageNode->AddChild(uiRootNode);
 }
+
+void UIContentImpl::UnmountThirdPartyUIRoot()
+{
+    auto container = AceEngine::Get().GetContainer(instanceId_);
+    if (container == nullptr) {
+        LOGE("[UIContentImpl::MountThirdPartyUIRoot][GetContainer failed][instanceId_:%{public}d][window:%{public}s]",
+             instanceId_, window_->GetWindowName().c_str());
+        return;
+    }
+    auto pipeline = AceType::DynamicCast<NG::PipelineContext>(container->GetPipelineContext());
+    if (pipeline == nullptr) {
+        LOGE("[UIContentImpl::MountThirdPartyUIRoot][GetPipelineContext failed][instanceId_:%{public}#x][window:%{public}s]",
+             instanceId_, window_->GetWindowName().c_str());
+        return;
+    }
+    auto stageManager = pipeline->GetStageManager();
+    if (stageManager == nullptr) {
+        LOGE("[UIContentImpl::MountThirdPartyUIRoot][Get stageManager failed][instanceId_:%{public}#x][window:%{public}s]",
+             instanceId_, window_->GetWindowName().c_str());
+        return;
+    }
+    auto stageNode = stageManager->GetStageNode();
+    if (stageNode == nullptr) {
+        LOGE("[UIContentImpl::MountThirdPartyUIRoot][Stage node is null][instanceId_:%{public}#x][window:%{public}s]",
+             instanceId_, window_->GetWindowName().c_str());
+        return;
+    }
+    stageNode->Clean();
+}
 } // namespace Keels::Ace::Platform

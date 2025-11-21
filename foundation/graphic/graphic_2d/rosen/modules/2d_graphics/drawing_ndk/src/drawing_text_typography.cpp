@@ -54,6 +54,9 @@ __attribute__((constructor)) void init()
 } // namespace
 #endif
 
+void LTF_print(const char* content);
+extern char buffer[1024];
+
 static std::shared_ptr<Keels::Rosen::Drawing::ObjectMgr> objectMgr = Keels::Rosen::Drawing::ObjectMgr::GetInstance();
 static std::map<void*, size_t> arrSizeMgr;
 static std::shared_mutex arrSizeMgrMutex;
@@ -514,6 +517,8 @@ Keels_Drawing_Typography* Keels_Drawing_CreateTypography(Keels_Drawing_Typograph
 
 void Keels_Drawing_DestroyTypography(Keels_Drawing_Typography* typography)
 {
+    sprintf(buffer, "Keels_Drawing_DestroyTypography %p", typography);
+    LTF_print(buffer);
     delete ConvertToOriginalText<Typography>(typography);
 }
 
