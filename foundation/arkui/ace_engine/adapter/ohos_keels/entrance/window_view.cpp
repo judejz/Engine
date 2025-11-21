@@ -17,7 +17,7 @@ void OhosResetNodeId();
 namespace {
 const constexpr char KEELS_XCOMPONENT_PREFIX[] = "Keels_XComponent_";
 const constexpr char KEELS_OHOS_WINDOW_SUFFIX[] = "_Keels_OHOS_Window";
-const constexpr uint32_t KEELS_XCOMPONENT_BACKGROUND_COLOR = 0xFFFFFFFF;
+const constexpr uint32_t KEELS_XCOMPONENT_BACKGROUND_COLOR = 0xFFF2F3F5;
 const constexpr uint32_t KEEES_WINDOW_ID_INITIAL_VALUE = 0x000F0000;
 } // namespace
 
@@ -144,6 +144,13 @@ void WindowViewManager::OnSurfaceDestroyed(OH_NativeXComponent* component, void*
     rsWindow->NotifySurfaceDestroyed();
     rsWindow->Destroy();
     Keels::Ace::NG::OhosResetNodeId();
+    auto it = GetInstance().componentToWindowViewMap_.find(component);
+    if (it == GetInstance().componentToWindowViewMap_.end() || it->second == nullptr) {
+        LOGE(
+            "[WindowViewManager::OnSurfaceDestroyed][Get windowView failed][component:%p][window:%p]", component, window);
+        return;
+    }
+    it->second->isDestroyed_ = true;
 }
 
 void WindowViewManager::DispatchTouchEvent(OH_NativeXComponent* component, void* window)
@@ -175,7 +182,11 @@ WindowView::WindowView()
 
 WindowView::~WindowView()
 {
-    Release();
+    if (component_ != nullptr) {
+        WindowViewManager::UnregisterWindowView(component_);
+        component_ = nullptr;
+    }
+    DisposeNodeHandle();
 }
 
 ArkUI_NodeHandle WindowView::GetNodeHandle() const
@@ -183,9 +194,22 @@ ArkUI_NodeHandle WindowView::GetNodeHandle() const
     return xComponent_;
 }
 
+void WindowView::DisposeNodeHandle()
+{
+    if (xComponent_ != nullptr) {
+        WindowViewManager::GetNodeApi()->disposeNode(xComponent_);
+        xComponent_ = nullptr;
+    }
+}
+
 bool WindowView::IsReady() const
 {
     return isReady_;
+}
+
+bool WindowView::IsDestroyed() const
+{
+    return isDestroyed_;
 }
 
 void WindowView::UpdateLayout(float width, float height, float left, float top)
@@ -225,6 +249,16 @@ void WindowView::MountThirdPartyUIRoot(const void* uiRoot)
         return;
     }
     rsWindow->MountThirdPartyUIRoot(uiRoot);
+}
+
+void WindowView::UnmountThirdPartyUIRoot()
+{
+    auto rsWindow = rsWindow_.lock();
+    if (rsWindow == nullptr) {
+        LOGE("[WindowView::UnmountThirdPartyUIRoot] rsWindow_ is null");
+        return;
+    }
+    rsWindow->UnmountThirdPartyUIRoot();
 }
 
 void WindowView::NodeEventReceiver(ArkUI_NodeEvent*)
@@ -275,16 +309,5 @@ void WindowView::Initialize()
         LOGE("[WindowView::Initialize][Register native XComponent callbacks failed][err:%{public}d]", err);
     }
     WindowViewManager::RegisterWindowView(component_, this);
-}
-
-void WindowView::Release()
-{
-    WindowViewManager::UnregisterWindowView(component_);
-    if (xComponent_ != nullptr) {
-        WindowViewManager::GetNodeApi()->disposeNode(xComponent_);
-    }
-    xComponent_ = nullptr;
-    component_ = nullptr;
-    isReady_ = false;
 }
 } // namespace Keels::Ace::Platform

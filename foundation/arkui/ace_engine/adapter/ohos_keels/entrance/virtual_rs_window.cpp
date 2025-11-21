@@ -1492,4 +1492,9 @@ void Window::MountThirdPartyUIRoot(const void* uiRoot)
 {
     uiContent_->MountThirdPartyUIRoot(uiRoot);
 }
+
+void Window::UnmountThirdPartyUIRoot()
+{
+    uiContent_->UnmountThirdPartyUIRoot();
+}
 } // namespace Keels::Rosen
