@@ -18,20 +18,25 @@
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_shape_ffi.h"
 #include "core/common/container.h"
+#ifdef SHAPE_SUPPORTED
 #include "core/components_ng/pattern/shape/path_model_ng.h"
+#endif
 
 using namespace Keels::Ace;
 
 extern "C" {
 void FfiOHOSAceFrameworkPathCreate(const char* commands)
 {
+#ifdef SHAPE_SUPPORTED
     PathModel::GetInstance()->Create();
     PathModel::GetInstance()->SetCommands(commands);
+#endif
 }
 
 void FfiOHOSAceFrameworkPathCreateWithSize(
     double width, int32_t widthUnit, double height, int32_t heightUnit, const char* commands)
 {
+#ifdef SHAPE_SUPPORTED
     PathModel::GetInstance()->Create();
     if (width > 0.0) {
         FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
@@ -40,6 +45,7 @@ void FfiOHOSAceFrameworkPathCreateWithSize(
         FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
     }
     PathModel::GetInstance()->SetCommands(commands);
+#endif
 }
 
 int64_t FfiOHOSAceFrameworkPathInsCreate(const char* commands)
@@ -67,6 +73,8 @@ int64_t FfiOHOSAceFrameworkPathInsCreateWithSize(
 
 void FfiOHOSAceFrameworkPathSetCommands(const char* commands)
 {
+#ifdef SHAPE_SUPPORTED
     PathModel::GetInstance()->SetCommands(commands);
+#endif
 }
 }
