@@ -30,18 +30,18 @@
 #include "log_utils.h"
 
 namespace {
-    constexpr uint32_t ONE_KB = (1UL << 10);
-    constexpr uint32_t ONE_MB = (1UL << 20);
-    constexpr uint32_t ONE_GB = (1UL << 30);
-    constexpr uint64_t ONE_TB = (1ULL << 40);
-    constexpr uint32_t DOMAIN_MIN = DOMAIN_APP_MIN;
-    constexpr uint32_t DOMAIN_MAX = DOMAIN_OS_MAX;
-    constexpr int CMDLINE_PATH_LEN = 32;
-    constexpr int CMDLINE_LEN = 128;
-    constexpr int STATUS_PATH_LEN = 32;
-    constexpr int STATUS_LEN = 1024;
-    const std::string SH_NAMES[] = { "sh", "/bin/sh", "/system/bin/sh", "/xbin/sh", "/system/xbin/sh"};
-}
+constexpr uint32_t ONE_KB = (1UL << 10);
+constexpr uint32_t ONE_MB = (1UL << 20);
+constexpr uint32_t ONE_GB = (1UL << 30);
+constexpr uint64_t ONE_TB = (1ULL << 40);
+constexpr uint32_t DOMAIN_MIN = DOMAIN_APP_MIN;
+constexpr uint32_t DOMAIN_MAX = DOMAIN_OS_MAX;
+constexpr int CMDLINE_PATH_LEN = 32;
+constexpr int CMDLINE_LEN = 128;
+constexpr int STATUS_PATH_LEN = 32;
+constexpr int STATUS_LEN = 1024;
+const std::string SH_NAMES[] = { "sh", "/bin/sh", "/system/bin/sh", "/xbin/sh", "/system/xbin/sh" };
+} // namespace
 
 namespace Keels {
 namespace HiviewDFX {
@@ -49,26 +49,34 @@ using namespace std;
 using namespace std::chrono;
 
 // Buffer Size&Char Map
-static const KVMap<char, uint64_t> g_SizeMap({
-    {'B', 1}, {'K', ONE_KB}, {'M', ONE_MB},
-    {'G', ONE_GB}, {'T', ONE_TB}
-}, ' ', 0);
+static const KVMap<char, uint64_t> g_SizeMap(
+    { { 'B', 1 }, { 'K', ONE_KB }, { 'M', ONE_MB }, { 'G', ONE_GB }, { 'T', ONE_TB } }, ' ', 0);
 
 string Size2Str(uint64_t size)
 {
     string str;
     uint64_t unit = 1;
     switch (size) {
-        case 0 ... ONE_KB - 1: unit = 1; break;
-        case ONE_KB ... ONE_MB - 1: unit = ONE_KB; break;
-        case ONE_MB ... ONE_GB - 1: unit = ONE_MB; break;
-        case ONE_GB ... ONE_TB - 1: unit = ONE_GB; break;
-        default: unit = ONE_TB; break;
+        case 0 ... ONE_KB - 1:
+            unit = 1;
+            break;
+        case ONE_KB ... ONE_MB - 1:
+            unit = ONE_KB;
+            break;
+        case ONE_MB ... ONE_GB - 1:
+            unit = ONE_MB;
+            break;
+        case ONE_GB ... ONE_TB - 1:
+            unit = ONE_GB;
+            break;
+        default:
+            unit = ONE_TB;
+            break;
     }
     float i = (static_cast<float>(size)) / unit;
     constexpr int len = 16;
     char buf[len] = { 0 };
-    int ret = snprintf_s(buf, len,  len - 1, "%.1f", i);
+    int ret = snprintf_s(buf, len, len - 1, "%.1f", i);
     if (ret <= 0) {
         str = to_string(size);
     } else {
@@ -86,62 +94,67 @@ uint64_t Str2Size(const string& str)
     uint64_t index = str.size() - 1;
     uint64_t unit = g_SizeMap.GetValue(str[index]);
 
-    uint64_t value = stoull(str.substr(0, unit !=0 ? index : index + 1));
+    uint64_t value = stoull(str.substr(0, unit != 0 ? index : index + 1));
     return value * (unit != 0 ? unit : 1);
 }
 
 // Error Codes&Strings Map
-static const KVMap<int16_t, string> g_ErrorMsgs({
-    {RET_SUCCESS, "Success"},
-    {RET_FAIL, "Unknown failure reason"},
-    {ERR_LOG_LEVEL_INVALID, "Invalid log level, the valid log levels include D/I/W/E/F"
-    " or DEBUG/INFO/WARN/ERROR/FATAL"},
-    {ERR_LOG_TYPE_INVALID, "Invalid log type, the valid log types include app/core/init/kmsg/only_prerelease"},
-    {ERR_INVALID_RQST_CMD, "Invalid request cmd, please check sourcecode"},
-    {ERR_QUERY_TYPE_INVALID, "Can't query kmsg type logs combined with other types logs."},
-    {ERR_INVALID_DOMAIN_STR, "Invalid domain string"},
-    {ERR_LOG_PERSIST_FILE_SIZE_INVALID, "Invalid log persist file size, file size should be in range ["
-    + Size2Str(MIN_LOG_FILE_SIZE) + ", " + Size2Str(MAX_LOG_FILE_SIZE) + "]"},
-    {ERR_LOG_PERSIST_FILE_NAME_INVALID, "Invalid log persist file name, file name should not contain [\\/:*?\"<>|]"},
-    {ERR_LOG_PERSIST_COMPRESS_BUFFER_EXP, "Invalid Log persist compression buffer"},
-    {ERR_LOG_PERSIST_FILE_PATH_INVALID, "Invalid persister file path or persister directory does not exist"},
-    {ERR_LOG_PERSIST_COMPRESS_INIT_FAIL, "Log persist compression initialization failed"},
-    {ERR_LOG_PERSIST_FILE_OPEN_FAIL, "Log persist open file failed"},
-    {ERR_LOG_PERSIST_JOBID_FAIL, "Log persist jobid not exist"},
-    {ERR_LOG_PERSIST_TASK_EXISTED, "Log persist task is existed"},
-    {ERR_DOMAIN_INVALID, ("Invalid domain, domain should be in range (" + Uint2HexStr(DOMAIN_MIN)
-    + ", " +Uint2HexStr(DOMAIN_MAX) +"]")},
-    {ERR_MSG_LEN_INVALID, "Invalid message length"},
-    {ERR_LOG_PERSIST_JOBID_INVALID, "Invalid jobid, jobid should be in range [" + to_string(JOB_ID_MIN)
-    + ", " + to_string(JOB_ID_MAX) + ")"},
-    {ERR_BUFF_SIZE_INVALID, ("Invalid buffer size, buffer size should be in range [" + Size2Str(MIN_BUFFER_SIZE)
-    + ", " + Size2Str(MAX_BUFFER_SIZE) + "]")},
-    {ERR_COMMAND_INVALID, "Mutlti commands can't be used in combination"},
-    {ERR_LOG_FILE_NUM_INVALID, "Invalid number of files"},
-    {ERR_NOT_NUMBER_STR, "Not a numeric string"},
-    {ERR_TOO_MANY_ARGUMENTS, "Too many arguments"},
-    {ERR_DUPLICATE_OPTION, "Too many duplicate options"},
-    {ERR_INVALID_ARGUMENT, "Invalid argument"},
-    {ERR_TOO_MANY_DOMAINS, "Max domain count is " + to_string(MAX_DOMAINS)},
-    {ERR_INVALID_SIZE_STR, "Invalid size string"},
-    {ERR_TOO_MANY_PIDS, "Max pid count is " + to_string(MAX_PIDS)},
-    {ERR_TOO_MANY_TAGS, "Max tag count is " + to_string(MAX_TAGS)},
-    {ERR_TAG_STR_TOO_LONG, ("Tag string too long, max length is " + to_string(MAX_TAG_LEN - 1))},
-    {ERR_REGEX_STR_TOO_LONG, ("Regular expression too long, max length is " + to_string(MAX_REGEX_STR_LEN - 1))},
-    {ERR_FILE_NAME_TOO_LONG, ("File name too long, max length is " + to_string(MAX_FILE_NAME_LEN))},
-    {ERR_SOCKET_CLIENT_INIT_FAIL, "Socket client init failed"},
-    {ERR_SOCKET_WRITE_MSG_HEADER_FAIL, "Socket rite message header failed"},
-    {ERR_SOCKET_WRITE_CMD_FAIL, "Socket write command failed"},
-    {ERR_SOCKET_RECEIVE_RSP, "Unable to receive message from socket"},
-    {ERR_PERSIST_TASK_EMPTY, "No running persist task, please check"},
-    {ERR_JOBID_NOT_EXSIST, "Persist task of this job id doesn't exist, please check"},
-    {ERR_TOO_MANY_JOBS, ("Too many jobs are running, max job count is:" + to_string(MAX_JOBS))},
-    {ERR_STATS_NOT_ENABLE, "Statistic feature is not enable, "
-     "please set param persist.sys.hilog.stats true to enable it, "
-     "further more, you can set persist.sys.hilog.stats.tag true to enable counting log by tags"},
-    {ERR_NO_RUNNING_TASK, "No running persistent task"},
-    {ERR_NO_PID_PERMISSION, "Permission denied, only shell and root can filter logs by pid"},
-}, RET_FAIL, "Unknown error code");
+static const KVMap<int16_t, string> g_ErrorMsgs(
+    {
+        { RET_SUCCESS, "Success" },
+        { RET_FAIL, "Unknown failure reason" },
+        { ERR_LOG_LEVEL_INVALID, "Invalid log level, the valid log levels include D/I/W/E/F"
+                                 " or DEBUG/INFO/WARN/ERROR/FATAL" },
+        { ERR_LOG_TYPE_INVALID, "Invalid log type, the valid log types include app/core/init/kmsg/only_prerelease" },
+        { ERR_INVALID_RQST_CMD, "Invalid request cmd, please check sourcecode" },
+        { ERR_QUERY_TYPE_INVALID, "Can't query kmsg type logs combined with other types logs." },
+        { ERR_INVALID_DOMAIN_STR, "Invalid domain string" },
+        { ERR_LOG_PERSIST_FILE_SIZE_INVALID, "Invalid log persist file size, file size should be in range [" +
+                                                 Size2Str(MIN_LOG_FILE_SIZE) + ", " + Size2Str(MAX_LOG_FILE_SIZE) +
+                                                 "]" },
+        { ERR_LOG_PERSIST_FILE_NAME_INVALID,
+            "Invalid log persist file name, file name should not contain [\\/:*?\"<>|]" },
+        { ERR_LOG_PERSIST_COMPRESS_BUFFER_EXP, "Invalid Log persist compression buffer" },
+        { ERR_LOG_PERSIST_FILE_PATH_INVALID, "Invalid persister file path or persister directory does not exist" },
+        { ERR_LOG_PERSIST_COMPRESS_INIT_FAIL, "Log persist compression initialization failed" },
+        { ERR_LOG_PERSIST_FILE_OPEN_FAIL, "Log persist open file failed" },
+        { ERR_LOG_PERSIST_JOBID_FAIL, "Log persist jobid not exist" },
+        { ERR_LOG_PERSIST_TASK_EXISTED, "Log persist task is existed" },
+        { ERR_DOMAIN_INVALID, ("Invalid domain, domain should be in range (" + Uint2HexStr(DOMAIN_MIN) + ", " +
+                                  Uint2HexStr(DOMAIN_MAX) + "]") },
+        { ERR_MSG_LEN_INVALID, "Invalid message length" },
+        { ERR_LOG_PERSIST_JOBID_INVALID,
+            "Invalid jobid, jobid should be in range [" + to_string(JOB_ID_MIN) + ", " + to_string(JOB_ID_MAX) + ")" },
+        { ERR_BUFF_SIZE_INVALID, ("Invalid buffer size, buffer size should be in range [" + Size2Str(MIN_BUFFER_SIZE) +
+                                     ", " + Size2Str(MAX_BUFFER_SIZE) + "]") },
+        { ERR_COMMAND_INVALID, "Mutlti commands can't be used in combination" },
+        { ERR_LOG_FILE_NUM_INVALID, "Invalid number of files" },
+        { ERR_NOT_NUMBER_STR, "Not a numeric string" },
+        { ERR_TOO_MANY_ARGUMENTS, "Too many arguments" },
+        { ERR_DUPLICATE_OPTION, "Too many duplicate options" },
+        { ERR_INVALID_ARGUMENT, "Invalid argument" },
+        { ERR_TOO_MANY_DOMAINS, "Max domain count is " + to_string(MAX_DOMAINS) },
+        { ERR_INVALID_SIZE_STR, "Invalid size string" },
+        { ERR_TOO_MANY_PIDS, "Max pid count is " + to_string(MAX_PIDS) },
+        { ERR_TOO_MANY_TAGS, "Max tag count is " + to_string(MAX_TAGS) },
+        { ERR_TAG_STR_TOO_LONG, ("Tag string too long, max length is " + to_string(MAX_TAG_LEN - 1)) },
+        { ERR_REGEX_STR_TOO_LONG, ("Regular expression too long, max length is " + to_string(MAX_REGEX_STR_LEN - 1)) },
+        { ERR_FILE_NAME_TOO_LONG, ("File name too long, max length is " + to_string(MAX_FILE_NAME_LEN)) },
+        { ERR_SOCKET_CLIENT_INIT_FAIL, "Socket client init failed" },
+        { ERR_SOCKET_WRITE_MSG_HEADER_FAIL, "Socket rite message header failed" },
+        { ERR_SOCKET_WRITE_CMD_FAIL, "Socket write command failed" },
+        { ERR_SOCKET_RECEIVE_RSP, "Unable to receive message from socket" },
+        { ERR_PERSIST_TASK_EMPTY, "No running persist task, please check" },
+        { ERR_JOBID_NOT_EXSIST, "Persist task of this job id doesn't exist, please check" },
+        { ERR_TOO_MANY_JOBS, ("Too many jobs are running, max job count is:" + to_string(MAX_JOBS)) },
+        { ERR_STATS_NOT_ENABLE,
+            "Statistic feature is not enable, "
+            "please set param persist.sys.hilog.stats true to enable it, "
+            "further more, you can set persist.sys.hilog.stats.tag true to enable counting log by tags" },
+        { ERR_NO_RUNNING_TASK, "No running persistent task" },
+        { ERR_NO_PID_PERMISSION, "Permission denied, only shell and root can filter logs by pid" },
+    },
+    RET_FAIL, "Unknown error code");
 
 string ErrorCode2Str(int16_t errorCode)
 {
@@ -149,10 +162,9 @@ string ErrorCode2Str(int16_t errorCode)
 }
 
 // Log Types&Strings Map
-static const StringMap g_LogTypes({
-        {LOG_INIT, "init"}, {LOG_CORE, "core"}, {LOG_APP, "app"}, {LOG_KMSG, "kmsg"},
-        {LOG_ONLY_PRERELEASE, "only_prerelease"}
-}, LOG_TYPE_MAX, "invalid");
+static const StringMap g_LogTypes({ { LOG_INIT, "init" }, { LOG_CORE, "core" }, { LOG_APP, "app" },
+                                      { LOG_KMSG, "kmsg" }, { LOG_ONLY_PRERELEASE, "only_prerelease" } },
+    LOG_TYPE_MAX, "invalid");
 
 string LogType2Str(uint16_t logType)
 {
@@ -174,7 +186,7 @@ string ComboLogType2Str(uint16_t shiftType)
         typeAll |= (1 << t);
     }
     shiftType &= typeAll;
-    for (uint16_t t: types) {
+    for (uint16_t t : types) {
         if ((1 << t) & shiftType) {
             shiftType &= (~(1 << t));
             str += (LogType2Str(t) + (shiftType != 0 ? "," : ""));
@@ -214,18 +226,16 @@ vector<uint16_t> GetAllLogTypes()
 }
 
 // Log Levels&Strings Map
-static const StringMap g_LogLevels({
-    {LOG_DEBUG, "DEBUG"}, {LOG_INFO, "INFO"}, {LOG_WARN, "WARN"},
-    {LOG_ERROR, "ERROR"}, {LOG_FATAL, "FATAL"}, {LOG_LEVEL_MAX, "X"}
-}, LOG_LEVEL_MIN, "INVALID", [](const string& l1, const string& l2) {
-    if (l1.length() == l2.length()) {
-        return std::equal(l1.begin(), l1.end(), l2.begin(), [](char a, char b) {
-            return std::tolower(a) == std::tolower(b);
-        });
-    } else {
-        return false;
-    }
-});
+static const StringMap g_LogLevels({ { LOG_DEBUG, "DEBUG" }, { LOG_INFO, "INFO" }, { LOG_WARN, "WARN" },
+                                       { LOG_ERROR, "ERROR" }, { LOG_FATAL, "FATAL" }, { LOG_LEVEL_MAX, "X" } },
+    LOG_LEVEL_MIN, "INVALID", [](const string& l1, const string& l2) {
+        if (l1.length() == l2.length()) {
+            return std::equal(
+                l1.begin(), l1.end(), l2.begin(), [](char a, char b) { return std::tolower(a) == std::tolower(b); });
+        } else {
+            return false;
+        }
+    });
 
 string LogLevel2Str(uint16_t logLevel)
 {
@@ -238,12 +248,11 @@ uint16_t Str2LogLevel(const string& str)
 }
 
 // Log Levels&Short Strings Map
-static const StringMap g_ShortLogLevels({
-    {LOG_DEBUG, "D"}, {LOG_INFO, "I"}, {LOG_WARN, "W"},
-    {LOG_ERROR, "E"}, {LOG_FATAL, "F"}, {LOG_LEVEL_MAX, "X"}
-}, LOG_LEVEL_MIN, "V", [](const string& l1, const string& l2) {
-    return (l1.length() == 1 && std::tolower(l1[0]) == std::tolower(l2[0]));
-});
+static const StringMap g_ShortLogLevels({ { LOG_DEBUG, "D" }, { LOG_INFO, "I" }, { LOG_WARN, "W" }, { LOG_ERROR, "E" },
+                                            { LOG_FATAL, "F" }, { LOG_LEVEL_MAX, "X" } },
+    LOG_LEVEL_MIN, "V", [](const string& l1, const string& l2) {
+        return (l1.length() == 1 && std::tolower(l1[0]) == std::tolower(l2[0]));
+    });
 
 string LogLevel2ShortStr(uint16_t logLevel)
 {
@@ -274,7 +283,7 @@ string ComboLogLevel2Str(uint16_t shiftLevel)
         levelAll |= (1 << l);
     }
     shiftLevel &= levelAll;
-    for (uint16_t l: levels) {
+    for (uint16_t l : levels) {
         if ((1 << l) & shiftLevel) {
             shiftLevel &= (~(1 << l));
             str += (LogLevel2Str(l) + (shiftLevel != 0 ? "," : ""));
@@ -337,21 +346,22 @@ uint32_t GetBitsCount(uint64_t n)
     uint32_t count = 0;
     while (n != 0) {
         ++count;
-        n = n & (n-1);
+        n = n & (n - 1);
     }
     return count;
 }
 
 uint16_t GetBitPos(uint64_t n)
 {
-    if (!(n && (!(n & (n-1))))) { // only accpet the number which is power of 2
+    if (!(n && (!(n & (n - 1))))) { // only accpet the number which is power of 2
         return 0;
     }
 
     uint16_t i = 0;
-    while (n >> (i++)) {}
+    while (n >> (i++)) {
+    }
     i--;
-    return i-1;
+    return i - 1;
 }
 
 enum class Radix {
@@ -373,7 +383,7 @@ static string Num2Str(T num, Radix radix)
 template<typename T>
 static void Str2Num(const string& str, T& num, Radix radix)
 {
-    T  i = 0;
+    T i = 0;
     std::stringstream ss;
     auto r = std::dec;
     if (radix == Radix::RADIX_HEX) {
@@ -428,7 +438,7 @@ string GetNameByPid(uint32_t pid)
     }
     char cmdline[CMDLINE_LEN] = { 0 };
     int i = 0;
-    FILE *fp = fopen(path, "r");
+    FILE* fp = fopen(path, "r");
     if (fp == nullptr) {
         return "";
     }
@@ -453,7 +463,7 @@ uint32_t GetPPidByPid(uint32_t pid)
     if (snprintf_s(path, STATUS_PATH_LEN, STATUS_PATH_LEN - 1, "/proc/%u/status", pid) <= 0) {
         return ppid;
     }
-    FILE *fp = fopen(path, "r");
+    FILE* fp = fopen(path, "r");
     if (fp == nullptr) {
         return ppid;
     }
@@ -465,7 +475,7 @@ uint32_t GetPPidByPid(uint32_t pid)
     } else {
         buf[ret++] = '\0';
     }
-    char *ppidLoc = strstr(buf, "PPid:");
+    char* ppidLoc = strstr(buf, "PPid:");
     if ((ppidLoc == nullptr) || (sscanf_s(ppidLoc, "PPid:%d", &ppid) == -1)) {
         return ppid;
     }
@@ -477,11 +487,11 @@ uint32_t GetPPidByPid(uint32_t pid)
     return ppid;
 }
 
-uint64_t GenerateHash(const char *p, size_t size)
+uint64_t GenerateHash(const char* p, size_t size)
 {
     static const uint64_t PRIME = 0x100000001B3ULL;
     static const uint64_t BASIS = 0xCBF29CE484222325ULL;
-    uint64_t ret {BASIS};
+    uint64_t ret { BASIS };
     unsigned long i = 0;
     while (i < size) {
         ret ^= *(p + i);
@@ -503,7 +513,7 @@ void PrintErrorno(int err)
     std::cerr << "Errno: " << err << ", " << buf << std::endl;
 }
 
-int WaitingToDo(int max, const string& path, function<int(const string &path)> func)
+int WaitingToDo(int max, const string& path, function<int(const string& path)> func)
 {
     chrono::steady_clock::time_point start = chrono::steady_clock::now();
     chrono::milliseconds wait(max);

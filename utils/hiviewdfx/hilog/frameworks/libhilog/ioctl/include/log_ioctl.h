@@ -35,7 +35,7 @@ public:
     ~LogIoctl() = default;
 
     template<typename T1, typename T2>
-    int Request(const T1& rqst,  std::function<int(const T2& rsp)> handle);
+    int Request(const T1& rqst, std::function<int(const T2& rsp)> handle);
     int RequestOutput(const OutputRqst& rqst, std::function<int(const OutputRsp& rsp)> handle);
     int RequestStatsQuery(const StatsQueryRqst& rqst, std::function<int(const StatsQueryRsp& rsp)> handle);
 
@@ -54,13 +54,13 @@ private:
 
     int ReceiveAndProcessOutputRsp(std::function<int(const OutputRsp& rsp)> handle);
     int ReceiveAndProcessStatsQueryRsp(std::function<int(const StatsQueryRsp& rsp)> handle);
-    int ReceiveProcTagStats(StatsQueryRsp &rsp);
-    int ReceiveProcLogTypeStats(StatsQueryRsp &rsp);
-    int ReceiveProcStats(StatsQueryRsp &rsp);
-    int ReceiveDomainTagStats(StatsQueryRsp &rsp);
-    int ReceiveDomainStats(StatsQueryRsp &rsp);
-    int ReceiveLogTypeDomainStats(StatsQueryRsp &rsp);
-    void DeleteLogStatsInfo(StatsQueryRsp &rsp);
+    int ReceiveProcTagStats(StatsQueryRsp& rsp);
+    int ReceiveProcLogTypeStats(StatsQueryRsp& rsp);
+    int ReceiveProcStats(StatsQueryRsp& rsp);
+    int ReceiveDomainTagStats(StatsQueryRsp& rsp);
+    int ReceiveDomainStats(StatsQueryRsp& rsp);
+    int ReceiveLogTypeDomainStats(StatsQueryRsp& rsp);
+    void DeleteLogStatsInfo(StatsQueryRsp& rsp);
 };
 
 template<typename T1, typename T2>

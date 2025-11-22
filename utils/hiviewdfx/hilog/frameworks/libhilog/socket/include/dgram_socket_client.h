@@ -36,6 +36,7 @@ public:
     }
     ~DgramSocketClient() = default;
     int CheckSocket();
+
 private:
     std::atomic_int fdHandler;
     uint32_t allowOption = SOCK_NONBLOCK | SOCK_CLOEXEC;

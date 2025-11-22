@@ -37,7 +37,8 @@ ImageAnalyzerManager::ImageAnalyzerManager(const RefPtr<NG::FrameNode>& frameNod
     imageAnalyzerAdapter_ = std::shared_ptr<ImageAnalyzerAdapter>(CreateImageAnalyzerAdapter());
 }
 
-void ImageAnalyzerManager::CreateAnalyzerOverlay(const RefPtr<Keels::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
+void ImageAnalyzerManager::CreateAnalyzerOverlay(
+    const RefPtr<Keels::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
 {
     CHECK_NULL_VOID(imageAnalyzerAdapter_);
     void* pixelmapNapiVal = nullptr;
@@ -88,7 +89,8 @@ void ImageAnalyzerManager::CreateAnalyzerOverlay(const RefPtr<Keels::Ace::PixelM
     analyzerUIConfig_.onAnalyzed = std::nullopt;
 }
 
-void ImageAnalyzerManager::UpdateAnalyzerOverlay(const RefPtr<Keels::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
+void ImageAnalyzerManager::UpdateAnalyzerOverlay(
+    const RefPtr<Keels::Ace::PixelMap>& pixelMap, const NG::OffsetF& offset)
 {
     if (!isAnalyzerOverlayBuild_) {
         return;

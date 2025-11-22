@@ -199,7 +199,8 @@ void CreateOhosWindow(void* window, uint64_t width, uint64_t height)
     ohosWindow->NotifySurfaceChanged(width, height, Keels::Ace::SystemProperties::GetResolution());
 }
 
-void DestroyOhosWindow(){
+void DestroyOhosWindow()
+{
     ohosWindow->Destroy();
 }
 
@@ -207,9 +208,7 @@ Window::Window(std::shared_ptr<AbilityRuntime::Platform::Context> context, uint3
     : windowId_(windowId), context_(context), brightness_(0.0f)
 {}
 
-Window::Window(std::shared_ptr<AbilityRuntime::Platform::Context> context)
-    : context_(context), brightness_(0.0f)
-{}
+Window::Window(std::shared_ptr<AbilityRuntime::Platform::Context> context) : context_(context), brightness_(0.0f) {}
 
 Window::~Window()
 {
@@ -286,7 +285,8 @@ void Window::DeleteFromSubWindowMap(std::shared_ptr<Window> window)
 
 std::shared_ptr<Window> Window::Create(const std::string& windowName, uint32_t windowId)
 {
-    std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context = std::make_shared<Keels::AbilityRuntime::Platform::AbilityContextImpl>();
+    std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context =
+        std::make_shared<Keels::AbilityRuntime::Platform::AbilityContextImpl>();
     auto window = std::shared_ptr<Window>(new Window(context, windowId), DummyWindowRelease);
     window->SetWindowName(windowName);
     // [TODO] support ability info or remove
@@ -354,8 +354,8 @@ std::shared_ptr<Window> Window::CreateDragWindow(std::shared_ptr<Keels::AbilityR
     return window;
 }
 
-std::shared_ptr<Window> Window::CreateSubWindow(
-    std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context, std::shared_ptr<Keels::Rosen::WindowOption> option)
+std::shared_ptr<Window> Window::CreateSubWindow(std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context,
+    std::shared_ptr<Keels::Rosen::WindowOption> option)
 {
     return nullptr;
 }
@@ -1083,7 +1083,8 @@ int32_t QueryPointerSourceType(OH_NativeXComponent* component, int32_t pointerId
 
 } // namespace
 
-bool ProcessOhosPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent) {
+bool ProcessOhosPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent)
+{
     if (!ohosWindow) {
         LOGE("ohosWindow is nullptr");
         return false;
@@ -1161,7 +1162,8 @@ bool Window::ProcessPointerEvent(OH_NativeXComponent* component, const OH_Native
             pressed = true;
         }
         if ((pointerAction == MMI::PointerEvent::POINTER_ACTION_UP ||
-            pointerAction == MMI::PointerEvent::POINTER_ACTION_CANCEL) && point.id == touchEvent.id) {
+                pointerAction == MMI::PointerEvent::POINTER_ACTION_CANCEL) &&
+            point.id == touchEvent.id) {
             pressed = false;
             g_pointerDownTimes.erase(point.id);
         }
@@ -1285,9 +1287,7 @@ void Window::UpdateConfiguration(const std::shared_ptr<Keels::AbilityRuntime::Pl
     }
 }
 
-void Window::SetUpThreadInfo()
-{
-}
+void Window::SetUpThreadInfo() {}
 
 WMError Window::SetLayoutFullScreen(bool status)
 {

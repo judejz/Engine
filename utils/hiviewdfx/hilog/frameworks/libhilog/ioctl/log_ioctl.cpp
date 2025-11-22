@@ -40,7 +40,7 @@ LogIoctl::LogIoctl(IoctlCmd rqst, IoctlCmd rsp) : socket(GetSocketName(rqst), 0)
 
 int LogIoctl::SendMsgHeader(IoctlCmd cmd, size_t len)
 {
-    MsgHeader header = {MSG_VER, static_cast<uint8_t>(cmd), 0, static_cast<uint16_t>(len)};
+    MsgHeader header = { MSG_VER, static_cast<uint8_t>(cmd), 0, static_cast<uint16_t>(len) };
     if (socketInit != SeqPacketSocketResult::CREATE_AND_CONNECTED) {
         return ERR_SOCKET_CLIENT_INIT_FAIL;
     }
@@ -54,7 +54,7 @@ int LogIoctl::SendMsgHeader(IoctlCmd cmd, size_t len)
 
 int LogIoctl::ReceiveMsgHeaer(MsgHeader& hdr)
 {
-    int ret = socket.RecvMsg(reinterpret_cast<char *>(&hdr), sizeof(hdr));
+    int ret = socket.RecvMsg(reinterpret_cast<char*>(&hdr), sizeof(hdr));
     if (ret <= 0) {
         return ERR_SOCKET_RECEIVE_RSP;
     }
@@ -70,11 +70,11 @@ int LogIoctl::GetRsp(char* rsp, int len)
     return RET_SUCCESS;
 }
 
-int LogIoctl::ReceiveProcTagStats(StatsQueryRsp &rsp)
+int LogIoctl::ReceiveProcTagStats(StatsQueryRsp& rsp)
 {
     int i = 0;
     for (i = 0; i < rsp.procNum; i++) {
-        ProcStatsRsp &pStats = rsp.pStats[i];
+        ProcStatsRsp& pStats = rsp.pStats[i];
         int msgSize = pStats.tagNum * sizeof(TagStatsRsp);
         if (msgSize == 0) {
             pStats.tStats = nullptr;
@@ -86,13 +86,13 @@ int LogIoctl::ReceiveProcTagStats(StatsQueryRsp &rsp)
             return RET_FAIL;
         }
         if (memset_s(tmp, msgSize, 0, msgSize) != 0) {
-            delete []tmp;
+            delete[] tmp;
             tmp = nullptr;
             return RET_FAIL;
         }
         if (GetRsp(tmp, msgSize) != RET_SUCCESS) {
             pStats.tStats = nullptr;
-            delete []tmp;
+            delete[] tmp;
             tmp = nullptr;
             return RET_FAIL;
         }
@@ -101,11 +101,11 @@ int LogIoctl::ReceiveProcTagStats(StatsQueryRsp &rsp)
     return RET_SUCCESS;
 }
 
-int LogIoctl::ReceiveProcLogTypeStats(StatsQueryRsp &rsp)
+int LogIoctl::ReceiveProcLogTypeStats(StatsQueryRsp& rsp)
 {
     int i = 0;
     for (i = 0; i < rsp.procNum; i++) {
-        ProcStatsRsp &pStats = rsp.pStats[i];
+        ProcStatsRsp& pStats = rsp.pStats[i];
         int msgSize = pStats.typeNum * sizeof(LogTypeStatsRsp);
         if (msgSize == 0) {
             continue;
@@ -116,13 +116,13 @@ int LogIoctl::ReceiveProcLogTypeStats(StatsQueryRsp &rsp)
             return RET_FAIL;
         }
         if (memset_s(tmp, msgSize, 0, msgSize) != 0) {
-            delete []tmp;
+            delete[] tmp;
             tmp = nullptr;
             return RET_FAIL;
         }
         if (GetRsp(tmp, msgSize) != RET_SUCCESS) {
             pStats.lStats = nullptr;
-            delete []tmp;
+            delete[] tmp;
             tmp = nullptr;
             return RET_FAIL;
         }
@@ -131,7 +131,7 @@ int LogIoctl::ReceiveProcLogTypeStats(StatsQueryRsp &rsp)
     return RET_SUCCESS;
 }
 
-int LogIoctl::ReceiveProcStats(StatsQueryRsp &rsp)
+int LogIoctl::ReceiveProcStats(StatsQueryRsp& rsp)
 {
     if (rsp.procNum == 0) {
         return RET_FAIL;
@@ -146,13 +146,13 @@ int LogIoctl::ReceiveProcStats(StatsQueryRsp &rsp)
         return RET_FAIL;
     }
     if (memset_s(tmp, msgSize, 0, msgSize) != 0) {
-        delete []tmp;
+        delete[] tmp;
         tmp = nullptr;
         return RET_FAIL;
     }
     if (GetRsp(tmp, msgSize) != RET_SUCCESS) {
         rsp.pStats = nullptr;
-        delete []tmp;
+        delete[] tmp;
         tmp = nullptr;
         return RET_FAIL;
     }
@@ -160,14 +160,14 @@ int LogIoctl::ReceiveProcStats(StatsQueryRsp &rsp)
     return RET_SUCCESS;
 }
 
-int LogIoctl::ReceiveDomainTagStats(StatsQueryRsp &rsp)
+int LogIoctl::ReceiveDomainTagStats(StatsQueryRsp& rsp)
 {
     int i = 0;
     for (i = 0; i < rsp.typeNum; i++) {
-        LogTypeDomainStatsRsp &ldStats = rsp.ldStats[i];
+        LogTypeDomainStatsRsp& ldStats = rsp.ldStats[i];
         int j = 0;
         for (j = 0; j < ldStats.domainNum; j++) {
-            DomainStatsRsp &dStats = ldStats.dStats[j];
+            DomainStatsRsp& dStats = ldStats.dStats[j];
             int msgSize = dStats.tagNum * sizeof(TagStatsRsp);
             if (msgSize == 0) {
                 dStats.tStats = nullptr;
@@ -179,13 +179,13 @@ int LogIoctl::ReceiveDomainTagStats(StatsQueryRsp &rsp)
                 return RET_FAIL;
             }
             if (memset_s(tmp, msgSize, 0, msgSize) != 0) {
-                delete []tmp;
+                delete[] tmp;
                 tmp = nullptr;
                 return RET_FAIL;
             }
             if (GetRsp(tmp, msgSize) != RET_SUCCESS) {
                 dStats.tStats = nullptr;
-                delete []tmp;
+                delete[] tmp;
                 tmp = nullptr;
                 return RET_FAIL;
             }
@@ -195,11 +195,11 @@ int LogIoctl::ReceiveDomainTagStats(StatsQueryRsp &rsp)
     return RET_SUCCESS;
 }
 
-int LogIoctl::ReceiveDomainStats(StatsQueryRsp &rsp)
+int LogIoctl::ReceiveDomainStats(StatsQueryRsp& rsp)
 {
     int i = 0;
     for (i = 0; i < rsp.typeNum; i++) {
-        LogTypeDomainStatsRsp &ldStats = rsp.ldStats[i];
+        LogTypeDomainStatsRsp& ldStats = rsp.ldStats[i];
         int msgSize = ldStats.domainNum * sizeof(DomainStatsRsp);
         if (msgSize == 0) {
             continue;
@@ -210,13 +210,13 @@ int LogIoctl::ReceiveDomainStats(StatsQueryRsp &rsp)
             return RET_FAIL;
         }
         if (memset_s(tmp, msgSize, 0, msgSize) != 0) {
-            delete []tmp;
+            delete[] tmp;
             tmp = nullptr;
             return RET_FAIL;
         }
         if (GetRsp(tmp, msgSize) != RET_SUCCESS) {
             ldStats.dStats = nullptr;
-            delete []tmp;
+            delete[] tmp;
             tmp = nullptr;
             return RET_FAIL;
         }
@@ -225,7 +225,7 @@ int LogIoctl::ReceiveDomainStats(StatsQueryRsp &rsp)
     return RET_SUCCESS;
 }
 
-int LogIoctl::ReceiveLogTypeDomainStats(StatsQueryRsp &rsp)
+int LogIoctl::ReceiveLogTypeDomainStats(StatsQueryRsp& rsp)
 {
     if (rsp.typeNum == 0) {
         return RET_FAIL;
@@ -240,13 +240,13 @@ int LogIoctl::ReceiveLogTypeDomainStats(StatsQueryRsp &rsp)
         return RET_FAIL;
     }
     if (memset_s(tmp, msgSize, 0, msgSize) != 0) {
-        delete []tmp;
+        delete[] tmp;
         tmp = nullptr;
         return RET_FAIL;
     }
     if (GetRsp(tmp, msgSize) != RET_SUCCESS) {
         rsp.ldStats = nullptr;
-        delete []tmp;
+        delete[] tmp;
         tmp = nullptr;
         return RET_FAIL;
     }
@@ -254,46 +254,46 @@ int LogIoctl::ReceiveLogTypeDomainStats(StatsQueryRsp &rsp)
     return RET_SUCCESS;
 }
 
-void LogIoctl::DeleteLogStatsInfo(StatsQueryRsp &rsp)
+void LogIoctl::DeleteLogStatsInfo(StatsQueryRsp& rsp)
 {
     if (rsp.ldStats == nullptr) {
         return;
     }
     int i = 0;
     for (i = 0; i < rsp.typeNum; i++) {
-        LogTypeDomainStatsRsp &ldStats = rsp.ldStats[i];
+        LogTypeDomainStatsRsp& ldStats = rsp.ldStats[i];
         if (ldStats.dStats == nullptr) {
             break;
         }
         int j = 0;
         for (j = 0; j < ldStats.domainNum; j++) {
-            DomainStatsRsp &dStats = ldStats.dStats[j];
+            DomainStatsRsp& dStats = ldStats.dStats[j];
             if (dStats.tStats == nullptr) {
                 break;
             }
-            delete []dStats.tStats;
+            delete[] dStats.tStats;
             dStats.tStats = nullptr;
         }
-        delete []ldStats.dStats;
+        delete[] ldStats.dStats;
         ldStats.dStats = nullptr;
     }
-    delete []rsp.ldStats;
+    delete[] rsp.ldStats;
     rsp.ldStats = nullptr;
 
     if (rsp.pStats == nullptr) {
         return;
     }
     for (i = 0; i < rsp.procNum; i++) {
-        ProcStatsRsp &pStats = rsp.pStats[i];
+        ProcStatsRsp& pStats = rsp.pStats[i];
         if (pStats.lStats == nullptr) {
             return;
         }
-        delete []pStats.lStats;
+        delete[] pStats.lStats;
         pStats.lStats = nullptr;
         if (pStats.tStats == nullptr) {
             return;
         }
-        delete []pStats.tStats;
+        delete[] pStats.tStats;
         pStats.tStats = nullptr;
     }
 }
@@ -312,7 +312,7 @@ int LogIoctl::RequestOutput(const OutputRqst& rqst, std::function<int(const Outp
 int LogIoctl::ReceiveAndProcessOutputRsp(std::function<int(const OutputRsp& rsp)> handle)
 {
     vector<char> buffer(DEFAULT_RECV_BUF_LEN, 0);
-    OutputRsp *rsp = reinterpret_cast<OutputRsp *>(buffer.data());
+    OutputRsp* rsp = reinterpret_cast<OutputRsp*>(buffer.data());
     while (true) {
         int ret = GetRsp(reinterpret_cast<char*>(rsp), DEFAULT_RECV_BUF_LEN);
         if (ret != RET_SUCCESS) {
@@ -373,7 +373,7 @@ int LogIoctl::ReceiveAndProcessStatsQueryRsp(std::function<int(const StatsQueryR
             break;
         }
     } while (0);
-    if (ret ==  RET_SUCCESS) {
+    if (ret == RET_SUCCESS) {
         ret = handle(rsp);
     }
     DeleteLogStatsInfo(rsp);

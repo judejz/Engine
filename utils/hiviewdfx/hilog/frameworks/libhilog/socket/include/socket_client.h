@@ -29,6 +29,7 @@ public:
     SocketClient(std::string serverPath, uint32_t socketType);
     ~SocketClient() = default;
     int Connect();
+
 private:
     sockaddr_un serverAddr;
 };

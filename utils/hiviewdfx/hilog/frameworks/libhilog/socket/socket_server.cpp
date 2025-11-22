@@ -67,15 +67,15 @@ int SocketServer::Init()
         return ret;
     }
 
-    return TEMP_FAILURE_RETRY(bind(socketHandler, (struct sockaddr *)&serverAddr, sizeof(sockaddr_un)));
+    return TEMP_FAILURE_RETRY(bind(socketHandler, (struct sockaddr*)&serverAddr, sizeof(sockaddr_un)));
 }
 
-int SocketServer::Recv(void *buffer, unsigned int bufferLen, int flags)
+int SocketServer::Recv(void* buffer, unsigned int bufferLen, int flags)
 {
     return TEMP_FAILURE_RETRY(recv(socketHandler, buffer, bufferLen, flags));
 }
 
-int SocketServer::RecvMsg(struct msghdr *hdr, int flags)
+int SocketServer::RecvMsg(struct msghdr* hdr, int flags)
 {
     return TEMP_FAILURE_RETRY(recvmsg(socketHandler, hdr, flags));
 }
@@ -87,7 +87,7 @@ int SocketServer::Listen(unsigned int backlog)
 
 int SocketServer::Poll(short inEvent, short& outEvent, const std::chrono::milliseconds& timeout)
 {
-    pollfd info {socketHandler, inEvent, outEvent};
+    pollfd info { socketHandler, inEvent, outEvent };
     int result = TEMP_FAILURE_RETRY(poll(&info, 1, timeout.count()));
     outEvent = info.revents;
     return result;

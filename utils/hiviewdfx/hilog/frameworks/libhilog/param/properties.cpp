@@ -86,22 +86,22 @@ using PropRes = struct {
 };
 static PropRes g_propResources[static_cast<int>(PropType::PROP_MAX)] = {
     // Cached:
-    {"hilog.private.on", &g_privateLock}, // PROP_PRIVATE
-    {"hilog.debug.on", &g_onceDebugLock}, // PROP_ONCE_DEBUG
-    {"persist.sys.hilog.debug.on", &g_persistDebugLock}, // PROP_PERSIST_DEBUG
-    {"hilog.loggable.global", &g_globalLevelLock}, // PROP_GLOBAL_LOG_LEVEL
-    {"hilog.loggable.domain.", &g_domainLevelLock}, // PROP_DOMAIN_LOG_LEVEL
-    {"hilog.loggable.tag.", &g_tagLevelLock}, // PROP_TAG_LOG_LEVEL
-    {"hilog.flowctrl.domain.on", &g_domainFlowLock}, // PROP_DOMAIN_FLOWCTRL
-    {"hilog.flowctrl.proc.on", &g_processFlowLock}, // PROP_PROCESS_FLOWCTRL
+    { "hilog.private.on", &g_privateLock },                // PROP_PRIVATE
+    { "hilog.debug.on", &g_onceDebugLock },                // PROP_ONCE_DEBUG
+    { "persist.sys.hilog.debug.on", &g_persistDebugLock }, // PROP_PERSIST_DEBUG
+    { "hilog.loggable.global", &g_globalLevelLock },       // PROP_GLOBAL_LOG_LEVEL
+    { "hilog.loggable.domain.", &g_domainLevelLock },      // PROP_DOMAIN_LOG_LEVEL
+    { "hilog.loggable.tag.", &g_tagLevelLock },            // PROP_TAG_LOG_LEVEL
+    { "hilog.flowctrl.domain.on", &g_domainFlowLock },     // PROP_DOMAIN_FLOWCTRL
+    { "hilog.flowctrl.proc.on", &g_processFlowLock },      // PROP_PROCESS_FLOWCTRL
 
     // Non cached:
-    {"persist.sys.hilog.kmsg.on", nullptr}, // PROP_KMSG,
-    {"hilog.buffersize.", nullptr}, // PROP_BUFFER_SIZE,
-    {"hilog.quota.proc.", nullptr}, // PROP_PROC_QUOTA
-    {"persist.sys.hilog.stats", nullptr}, // PROP_STATS_ENABLE,
-    {"persist.sys.hilog.stats.tag", nullptr}, // PROP_STATS_TAG_ENABLE,
-    {"hilog.quota.domain.", nullptr}, // DOMAIN_QUOTA
+    { "persist.sys.hilog.kmsg.on", nullptr },   // PROP_KMSG,
+    { "hilog.buffersize.", nullptr },           // PROP_BUFFER_SIZE,
+    { "hilog.quota.proc.", nullptr },           // PROP_PROC_QUOTA
+    { "persist.sys.hilog.stats", nullptr },     // PROP_STATS_ENABLE,
+    { "persist.sys.hilog.stats.tag", nullptr }, // PROP_STATS_TAG_ENABLE,
+    { "hilog.quota.domain.", nullptr },         // DOMAIN_QUOTA
 };
 
 static string GetPropertyName(PropType propType)
@@ -126,7 +126,7 @@ static void UnlockByProp(PropType propType)
     return;
 }
 
-static int PropertyGet(const string &key, char *value, int len)
+static int PropertyGet(const string& key, char* value, int len)
 {
     int handle = static_cast<int>(FindParameter(key.c_str()));
     if (handle == -1) {
@@ -142,15 +142,15 @@ static int PropertyGet(const string &key, char *value, int len)
     return RET_SUCCESS;
 }
 
-static int PropertySet(const string &key, const string &value)
+static int PropertySet(const string& key, const string& value)
 {
     auto result = SetParameter(key.c_str(), value.c_str());
     if (result < 0) {
         if (result == EC_INVALID) {
             std::cerr << "PropertySet(): Invalid arguments.\n";
         } else {
-            std::cerr << "PropertySet(): key: " << key.c_str() << ", value: " << value <<
-            ",  error: " << result << "\n";
+            std::cerr << "PropertySet(): key: " << key.c_str() << ", value: " << value << ",  error: " << result
+                      << "\n";
         }
         return RET_FAIL;
     }
@@ -222,7 +222,7 @@ public:
     }
 
 private:
-    bool getRawValue(char *value, unsigned int len)
+    bool getRawValue(char* value, unsigned int len)
     {
         auto res = GetParameterValue(m_handle, value, len);
         if (res < 0) {
@@ -245,7 +245,7 @@ private:
 
     void updateValue()
     {
-        RawPropertyData rawData = {0};
+        RawPropertyData rawData = { 0 };
         if (!getRawValue(rawData.data(), rawData.size())) {
             m_value = m_defaultValue;
             return;
@@ -287,7 +287,7 @@ static uint16_t TextToLogLevel(const RawPropertyData& data, uint16_t defaultVal)
 
 bool IsPrivateSwitchOn()
 {
-    static auto *switchCache = new SwitchCache(TextToBool, true, PropType::PROP_PRIVATE);
+    static auto* switchCache = new SwitchCache(TextToBool, true, PropType::PROP_PRIVATE);
     if (switchCache == nullptr) {
         return false;
     }
@@ -296,7 +296,7 @@ bool IsPrivateSwitchOn()
 
 bool IsOnceDebugOn()
 {
-    static auto *switchCache = new SwitchCache(TextToBool, false, PropType::PROP_ONCE_DEBUG);
+    static auto* switchCache = new SwitchCache(TextToBool, false, PropType::PROP_ONCE_DEBUG);
     if (switchCache == nullptr) {
         return false;
     }
@@ -305,7 +305,7 @@ bool IsOnceDebugOn()
 
 bool IsPersistDebugOn()
 {
-    static auto *switchCache = new SwitchCache(TextToBool, false, PropType::PROP_PERSIST_DEBUG);
+    static auto* switchCache = new SwitchCache(TextToBool, false, PropType::PROP_PERSIST_DEBUG);
     if (switchCache == nullptr) {
         return false;
     }
@@ -319,7 +319,7 @@ bool IsDebugOn()
 
 bool IsDebuggableHap()
 {
-    const char *path = getenv(HAP_DEBUGGABLE);
+    const char* path = getenv(HAP_DEBUGGABLE);
     if ((path == nullptr) || (strcmp(path, "true") != 0)) {
         return false;
     }
@@ -328,13 +328,13 @@ bool IsDebuggableHap()
 
 uint16_t GetGlobalLevel()
 {
-    static auto *logLevelCache = new LogLevelCache(TextToLogLevel, LOG_LEVEL_MIN, PropType::PROP_GLOBAL_LOG_LEVEL);
+    static auto* logLevelCache = new LogLevelCache(TextToLogLevel, LOG_LEVEL_MIN, PropType::PROP_GLOBAL_LOG_LEVEL);
     return logLevelCache->getValue();
 }
 
 uint16_t GetDomainLevel(uint32_t domain)
 {
-    static auto *domainMap = new std::unordered_map<uint32_t, LogLevelCache*>();
+    static auto* domainMap = new std::unordered_map<uint32_t, LogLevelCache*>();
     static shared_timed_mutex* mtx = new shared_timed_mutex;
     std::decay<decltype(*domainMap)>::type::iterator it;
     {
@@ -348,8 +348,8 @@ uint16_t GetDomainLevel(uint32_t domain)
     InsertLock lock(*mtx);
     it = domainMap->find(domain); // secured for two thread went across above condition
     if (it == domainMap->end()) {
-        LogLevelCache* levelCache = new LogLevelCache(TextToLogLevel, LOG_LEVEL_MIN,
-        PropType::PROP_DOMAIN_LOG_LEVEL, Uint2HexStr(domain));
+        LogLevelCache* levelCache =
+            new LogLevelCache(TextToLogLevel, LOG_LEVEL_MIN, PropType::PROP_DOMAIN_LOG_LEVEL, Uint2HexStr(domain));
         auto result = domainMap->insert({ domain, levelCache });
         if (!result.second) {
             delete levelCache;
@@ -363,7 +363,7 @@ uint16_t GetDomainLevel(uint32_t domain)
 
 uint16_t GetTagLevel(const string& tag)
 {
-    static auto *tagMap = new std::unordered_map<std::string, LogLevelCache*>();
+    static auto* tagMap = new std::unordered_map<std::string, LogLevelCache*>();
     static shared_timed_mutex* mtx = new shared_timed_mutex;
     std::decay<decltype(*tagMap)>::type::iterator it;
     {
@@ -377,8 +377,7 @@ uint16_t GetTagLevel(const string& tag)
     InsertLock lock(*mtx);
     it = tagMap->find(tag); // secured for two thread went across above condition
     if (it == tagMap->end()) {
-        LogLevelCache* levelCache = new LogLevelCache(TextToLogLevel, LOG_LEVEL_MIN,
-        PropType::PROP_TAG_LOG_LEVEL, tag);
+        LogLevelCache* levelCache = new LogLevelCache(TextToLogLevel, LOG_LEVEL_MIN, PropType::PROP_TAG_LOG_LEVEL, tag);
         auto result = tagMap->insert({ tag, levelCache });
         if (!result.second) {
             delete levelCache;
@@ -392,7 +391,7 @@ uint16_t GetTagLevel(const string& tag)
 
 bool IsProcessSwitchOn()
 {
-    static auto *switchCache = new SwitchCache(TextToBool, false, PropType::PROP_PROCESS_FLOWCTRL);
+    static auto* switchCache = new SwitchCache(TextToBool, false, PropType::PROP_PROCESS_FLOWCTRL);
     if (switchCache == nullptr) {
         return false;
     }
@@ -401,7 +400,7 @@ bool IsProcessSwitchOn()
 
 bool IsDomainSwitchOn()
 {
-    static auto *switchCache = new SwitchCache(TextToBool, false, PropType::PROP_DOMAIN_FLOWCTRL);
+    static auto* switchCache = new SwitchCache(TextToBool, false, PropType::PROP_DOMAIN_FLOWCTRL);
     if (switchCache == nullptr) {
         return false;
     }
@@ -434,7 +433,7 @@ static string GetBufferSizePropName(uint16_t type, bool persist)
 
 size_t GetBufferSize(uint16_t type, bool persist)
 {
-    char value[HILOG_PROP_VALUE_MAX] = {0};
+    char value[HILOG_PROP_VALUE_MAX] = { 0 };
 
     if (type > LOG_TYPE_MAX || type < LOG_TYPE_MIN) {
         return 0;
@@ -470,7 +469,7 @@ bool IsTagStatsEnable()
 
 int GetProcessQuota(const string& proc)
 {
-    char value[HILOG_PROP_VALUE_MAX] = {0};
+    char value[HILOG_PROP_VALUE_MAX] = { 0 };
     string prop = GetPropertyName(PropType::PROP_PROC_QUOTA) + proc;
 
     int ret = PropertyGet(prop, value, HILOG_PROP_VALUE_MAX);
@@ -482,7 +481,7 @@ int GetProcessQuota(const string& proc)
 
 int GetDomainQuota(uint32_t domain)
 {
-    char value[HILOG_PROP_VALUE_MAX] = {0};
+    char value[HILOG_PROP_VALUE_MAX] = { 0 };
     string prop = GetPropertyName(PropType::PROP_DOMAIN_QUOTA) + Uint2HexStr(domain);
 
     int ret = PropertyGet(prop, value, HILOG_PROP_VALUE_MAX);

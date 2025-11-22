@@ -47,27 +47,27 @@ constexpr uint32_t JOB_ID_MIN = 10;
 constexpr uint32_t JOB_ID_MAX = UINT_MAX;
 constexpr uint32_t WAITING_DATA_MS = 5000;
 
-template <typename T>
+template<typename T>
 using OptRef = std::optional<std::reference_wrapper<T>>;
 
-template <typename T>
+template<typename T>
 using OptCRef = std::optional<std::reference_wrapper<const T>>;
 
 #define CONTENT_LEN(pMsg) ((pMsg)->len - sizeof(HilogMsg) - (pMsg)->tagLen) /* include '\0' */
 #define CONTENT_PTR(pMsg) ((pMsg)->tag + (pMsg)->tagLen)
 
-#define likely(x)      __builtin_expect(!!(x), 1)
-#define unlikely(x)    __builtin_expect(!!(x), 0)
+#define likely(x) __builtin_expect(!!(x), 1)
+#define unlikely(x) __builtin_expect(!!(x), 0)
 
 /*
  * ********************************************
  *  Error codes list
  *  Error codes _values_ are pinned down.
  * ********************************************
-*/
+ */
 typedef enum {
     SUCCESS_CONTINUE = 1,
-    ERR_LOG_LEVEL_INVALID  = -2,
+    ERR_LOG_LEVEL_INVALID = -2,
     ERR_LOG_TYPE_INVALID = -3,
     ERR_INVALID_RQST_CMD = -4,
     ERR_INVALID_DOMAIN_STR = -5,

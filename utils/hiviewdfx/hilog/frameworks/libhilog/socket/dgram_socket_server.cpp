@@ -19,7 +19,7 @@
 
 namespace Keels {
 namespace HiviewDFX {
-int DgramSocketServer::RecvPacket(std::vector<char>& buffer, struct ucred *cred)
+int DgramSocketServer::RecvPacket(std::vector<char>& buffer, struct ucred* cred)
 {
     uint16_t packetLen = 0;
     if (auto status = Recv(&packetLen, sizeof(packetLen)); status < 0) {
@@ -30,9 +30,9 @@ int DgramSocketServer::RecvPacket(std::vector<char>& buffer, struct ucred *cred)
         return 0;
     }
 
-    std::array<char, CMSG_SPACE(sizeof(struct ucred))> control = {0};
+    std::array<char, CMSG_SPACE(sizeof(struct ucred))> control = { 0 };
 
-    struct msghdr msgh = {0};
+    struct msghdr msgh = { 0 };
     int ret = 0;
     if (cred != nullptr) {
         struct iovec iov;
@@ -56,8 +56,8 @@ int DgramSocketServer::RecvPacket(std::vector<char>& buffer, struct ucred *cred)
     if (ret <= 0) {
         return ret;
     } else if (cred != nullptr) {
-        struct cmsghdr *cmsg = CMSG_FIRSTHDR(&msgh);
-        struct ucred *receivedUcred = (struct ucred*)CMSG_DATA(cmsg);
+        struct cmsghdr* cmsg = CMSG_FIRSTHDR(&msgh);
+        struct ucred* receivedUcred = (struct ucred*)CMSG_DATA(cmsg);
         if (receivedUcred == nullptr) {
             return 0;
         }

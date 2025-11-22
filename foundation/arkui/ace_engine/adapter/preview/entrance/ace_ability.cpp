@@ -325,7 +325,8 @@ void AceAbility::InitEnv()
     window->RegisterAvoidAreaChangeListener(avoidAreaChangedListener_);
     ignoreViewSafeAreaListener_ = new IIgnoreViewSafeAreaListenerPreview(ACE_INSTANCE_ID);
     window->RegisterIgnoreViewSafeAreaListener(ignoreViewSafeAreaListener_);
-    UIEnvCallback callback = [window, id = ACE_INSTANCE_ID](const Keels::Ace::RefPtr<PipelineContext>& context) mutable {
+    UIEnvCallback callback = [window, id = ACE_INSTANCE_ID](
+                                 const Keels::Ace::RefPtr<PipelineContext>& context) mutable {
         CHECK_NULL_VOID(context);
         CHECK_NULL_VOID(window);
         auto director = Keels::Rosen::RSUIDirector::Create();
