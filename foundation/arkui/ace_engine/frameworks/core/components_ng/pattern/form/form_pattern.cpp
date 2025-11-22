@@ -987,8 +987,8 @@ bool FormPattern::ShouldLoadFormSkeleton(bool isTransparencyEnabled, const Reque
 
 int32_t FormPattern::GetFormDimensionHeight(int32_t dimension)
 {
-    auto iter =
-        Keels::AppExecFwk::Constants::DIMENSION_MAP.find(static_cast<Keels::AppExecFwk::Constants::Dimension>(dimension));
+    auto iter = Keels::AppExecFwk::Constants::DIMENSION_MAP.find(
+        static_cast<Keels::AppExecFwk::Constants::Dimension>(dimension));
     if (iter == Keels::AppExecFwk::Constants::DIMENSION_MAP.end()) {
         TAG_LOGE(AceLogTag::ACE_FORM, "GetFormDimensionHeight failed, invalid dimension: %{public}d", dimension);
         return 0;

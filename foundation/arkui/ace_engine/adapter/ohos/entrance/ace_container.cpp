@@ -192,8 +192,9 @@ void ReleaseStorageReference(void* sharedRuntime, NativeReference* storage)
 }
 } // namespace
 
-AceContainer::AceContainer(int32_t instanceId, FrontendType type, std::shared_ptr<Keels::AppExecFwk::Ability> aceAbility,
-    std::unique_ptr<PlatformEventCallback> callback, bool useCurrentEventRunner, bool useNewPipeline)
+AceContainer::AceContainer(int32_t instanceId, FrontendType type,
+    std::shared_ptr<Keels::AppExecFwk::Ability> aceAbility, std::unique_ptr<PlatformEventCallback> callback,
+    bool useCurrentEventRunner, bool useNewPipeline)
     : instanceId_(instanceId), type_(type), aceAbility_(aceAbility), useCurrentEventRunner_(useCurrentEventRunner)
 {
     ACE_DCHECK(callback);

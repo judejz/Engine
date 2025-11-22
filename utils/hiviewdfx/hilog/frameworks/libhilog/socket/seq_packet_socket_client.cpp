@@ -39,7 +39,7 @@ SeqPacketSocketResult SeqPacketSocketClient::Init()
     return SeqPacketSocketResult::CREATE_AND_CONNECTED;
 }
 
-int SeqPacketSocketClient::RecvMsg(char *buffer, unsigned int len)
+int SeqPacketSocketClient::RecvMsg(char* buffer, unsigned int len)
 {
     return Recv(buffer, len, 0);
 }

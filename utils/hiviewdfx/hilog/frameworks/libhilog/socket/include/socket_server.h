@@ -33,11 +33,12 @@ public:
     SocketServer(const std::string& _socketName, uint32_t _socketType);
     virtual ~SocketServer();
     int Init();
-    int Recv(void *buffer, unsigned int bufferLen, int flags = MSG_PEEK);
-    int RecvMsg(struct msghdr *hdr, int flags = 0);
+    int Recv(void* buffer, unsigned int bufferLen, int flags = MSG_PEEK);
+    int RecvMsg(struct msghdr* hdr, int flags = 0);
     int Listen(unsigned int backlog);
     int Poll(short inEvent, short& outEvent, const std::chrono::milliseconds& timeout);
     int Accept();
+
 private:
     int socketHandler;
     uint32_t socketType;

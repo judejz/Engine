@@ -153,7 +153,7 @@ struct PersistQueryRsp {
 struct PersistRefreshRqst {
     uint32_t jobId;
 } __attribute__((__packed__));
- 
+
 struct PersistRefreshRsp {
     uint8_t jobNum;
     uint32_t jobId[MAX_JOBS];
@@ -162,7 +162,7 @@ struct PersistRefreshRsp {
 struct PersistClearRqst {
     char placeholder; // Clear tasks needn't any parameter, this is just a placeholder
 } __attribute__((__packed__));
- 
+
 struct PersistClearRsp {
     char placeholder;
 } __attribute__((__packed__));
@@ -211,13 +211,13 @@ struct DomainStatsRsp {
     uint32_t domain;
     StatsRsp stats;
     uint16_t tagNum;
-    TagStatsRsp *tStats;
+    TagStatsRsp* tStats;
 } __attribute__((__packed__));
 
 struct LogTypeDomainStatsRsp {
     uint16_t type;
     uint16_t domainNum;
-    DomainStatsRsp *dStats;
+    DomainStatsRsp* dStats;
 } __attribute__((__packed__));
 
 struct LogTypeStatsRsp {
@@ -231,8 +231,8 @@ struct ProcStatsRsp {
     StatsRsp stats;
     uint16_t typeNum;
     uint16_t tagNum;
-    LogTypeStatsRsp *lStats;
-    TagStatsRsp *tStats;
+    LogTypeStatsRsp* lStats;
+    TagStatsRsp* tStats;
 } __attribute__((__packed__));
 
 struct StatsQueryRsp {
@@ -244,8 +244,8 @@ struct StatsQueryRsp {
     uint64_t totalLens[LevelNum];
     uint16_t typeNum;
     uint16_t procNum;
-    LogTypeDomainStatsRsp *ldStats;
-    ProcStatsRsp *pStats;
+    LogTypeDomainStatsRsp* ldStats;
+    ProcStatsRsp* pStats;
 } __attribute__((__packed__));
 
 struct StatsClearRqst {

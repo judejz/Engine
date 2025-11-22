@@ -601,8 +601,10 @@ void AceAbility::OnConfigurationUpdated(const Configuration& configuration)
             parsedConfig.colorMode = configuration.GetItem(Keels::AppExecFwk::GlobalConfigurationKey::SYSTEM_COLORMODE);
             parsedConfig.deviceAccess =
                 configuration.GetItem(Keels::AppExecFwk::GlobalConfigurationKey::INPUT_POINTER_DEVICE);
-            parsedConfig.languageTag = configuration.GetItem(Keels::AppExecFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE);
-            parsedConfig.direction = configuration.GetItem(Keels::AppExecFwk::ConfigurationInner::APPLICATION_DIRECTION);
+            parsedConfig.languageTag =
+                configuration.GetItem(Keels::AppExecFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE);
+            parsedConfig.direction =
+                configuration.GetItem(Keels::AppExecFwk::ConfigurationInner::APPLICATION_DIRECTION);
             parsedConfig.densitydpi =
                 configuration.GetItem(Keels::AppExecFwk::ConfigurationInner::APPLICATION_DENSITYDPI);
             container->UpdateConfiguration(parsedConfig, configuration.GetName());

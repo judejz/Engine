@@ -2310,7 +2310,8 @@ void UIContentImpl::UpdateConfiguration(const std::shared_ptr<Keels::AppExecFwk:
             CHECK_NULL_VOID(container);
             Platform::ParsedConfig parsedConfig;
             parsedConfig.colorMode = config->GetItem(Keels::AppExecFwk::GlobalConfigurationKey::SYSTEM_COLORMODE);
-            parsedConfig.deviceAccess = config->GetItem(Keels::AppExecFwk::GlobalConfigurationKey::INPUT_POINTER_DEVICE);
+            parsedConfig.deviceAccess =
+                config->GetItem(Keels::AppExecFwk::GlobalConfigurationKey::INPUT_POINTER_DEVICE);
             parsedConfig.languageTag = config->GetItem(Keels::AppExecFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE);
             parsedConfig.direction = config->GetItem(Keels::AppExecFwk::ConfigurationInner::APPLICATION_DIRECTION);
             parsedConfig.densitydpi = config->GetItem(Keels::AppExecFwk::ConfigurationInner::APPLICATION_DENSITYDPI);
@@ -2320,7 +2321,8 @@ void UIContentImpl::UpdateConfiguration(const std::shared_ptr<Keels::AppExecFwk:
                 config->GetItem(Keels::AAFwk::GlobalConfigurationKey::COLORMODE_IS_SET_BY_APP);
             parsedConfig.mcc = config->GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_MCC);
             parsedConfig.mnc = config->GetItem(Keels::AAFwk::GlobalConfigurationKey::SYSTEM_MNC);
-            parsedConfig.preferredLanguage = config->GetItem(Keels::AppExecFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE);
+            parsedConfig.preferredLanguage =
+                config->GetItem(Keels::AppExecFwk::GlobalConfigurationKey::SYSTEM_LANGUAGE);
             // EtsCard Font followSytem disable
             if (formFontUseDefault) {
                 parsedConfig.fontScale = "1.0";
@@ -2786,7 +2788,8 @@ void UIContentImpl::UpdateFormData(const std::string& data)
     }
 }
 
-void UIContentImpl::UpdateFormSharedImage(const std::map<std::string, sptr<Keels::AppExecFwk::FormAshmem>>& imageDataMap)
+void UIContentImpl::UpdateFormSharedImage(
+    const std::map<std::string, sptr<Keels::AppExecFwk::FormAshmem>>& imageDataMap)
 {
     if (isFormRenderInit_) {
         auto container = Platform::AceContainer::GetContainer(instanceId_);

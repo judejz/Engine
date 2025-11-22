@@ -45,7 +45,7 @@
 #include "vsnprintf_s_p.h"
 #include "log_utils.h"
 
-#if not (defined( __WINDOWS__ ) || defined( __MAC__ ) || defined( __LINUX__ ))
+#if not(defined(__WINDOWS__) || defined(__MAC__) || defined(__LINUX__))
 #include "properties.h"
 #include "hilog_input_socket_client.h"
 #else
@@ -98,7 +98,7 @@ static uint16_t GetFinalLevel(unsigned int domain, const std::string& tag)
 {
     // Priority: TagLevel > DomainLevel > GlobalLevel
     // LOG_LEVEL_MIN is default Level
-#if not (defined( __WINDOWS__ ) || defined( __MAC__ ) || defined( __LINUX__ ))
+#if not(defined(__WINDOWS__) || defined(__MAC__) || defined(__LINUX__))
     uint16_t tagLevel = GetTagLevel(tag);
     if (tagLevel != LOG_LEVEL_MIN) {
         return tagLevel;
@@ -121,8 +121,8 @@ static uint16_t GetFinalLevel(unsigned int domain, const std::string& tag)
 #endif
 }
 
-#if not (defined( __WINDOWS__ ) || defined( __MAC__ ) || defined( __LINUX__ ))
-static int HiLogFlowCtrlProcess(int len, const struct timespec &ts)
+#if not(defined(__WINDOWS__) || defined(__MAC__) || defined(__LINUX__))
+static int HiLogFlowCtrlProcess(int len, const struct timespec& ts)
 {
     static uint32_t processQuota = 0;
     static atomic_int gSumLen = 0;
@@ -159,7 +159,7 @@ static bool IsNeedProcFlowCtr(const LogType type)
     if (type != LOG_APP) {
         return false;
     }
-    //debuggable hap don't perform process flow control
+    // debuggable hap don't perform process flow control
     static bool isDebuggableHap = IsDebuggableHap();
     if (IsProcessSwitchOn() && !isDebuggableHap) {
         return true;
@@ -167,7 +167,7 @@ static bool IsNeedProcFlowCtr(const LogType type)
     return false;
 }
 #else
-static int PrintLog(HilogMsg& header, const char *tag, uint16_t tagLen, const char *fmt, uint16_t fmtLen)
+static int PrintLog(HilogMsg& header, const char* tag, uint16_t tagLen, const char* fmt, uint16_t fmtLen)
 {
     LogContent content = {
         .level = header.level,
@@ -193,16 +193,16 @@ static int PrintLog(HilogMsg& header, const char *tag, uint16_t tagLen, const ch
 }
 #endif
 
-static int LogToKmsg(const LogLevel level, const char *tag, const char* info)
+static int LogToKmsg(const LogLevel level, const char* tag, const char* info)
 {
     static int fd = open("/dev/kmsg", O_WRONLY, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP);
     if (fd < 0) {
         printf("open /dev/kmsg failed, fd=%d. \n", fd);
         return -1;
     }
-    char logInfo[MAX_LOG_LEN] = {0};
+    char logInfo[MAX_LOG_LEN] = { 0 };
     if (snprintf_s(logInfo, sizeof(logInfo), sizeof(logInfo) - 1, "<%d>%s: %s\n", level, tag, info) == -1) {
-        logInfo[sizeof(logInfo) - 2] = '\n';  // 2 add \n to tail
+        logInfo[sizeof(logInfo) - 2] = '\n'; // 2 add \n to tail
         logInfo[sizeof(logInfo) - 1] = '\0';
     }
 #ifdef __LINUX__
@@ -212,8 +212,8 @@ static int LogToKmsg(const LogLevel level, const char *tag, const char* info)
 #endif
 }
 
-int HiLogPrintArgs(const LogType type, const LogLevel level, const unsigned int domain, const char *tag,
-    const char *fmt, va_list ap)
+int HiLogPrintArgs(
+    const LogType type, const LogLevel level, const unsigned int domain, const char* tag, const char* fmt, va_list ap)
 {
     if ((type != LOG_APP) && ((domain < DOMAIN_OS_MIN) || (domain > DOMAIN_OS_MAX))) {
         return -1;
@@ -222,26 +222,26 @@ int HiLogPrintArgs(const LogType type, const LogLevel level, const unsigned int 
         return -1;
     }
     if (type == LOG_KMSG) {
-        char tmpFmt[MAX_LOG_LEN] = {0};
+        char tmpFmt[MAX_LOG_LEN] = { 0 };
         // format va_list info to char*
         if (vsnprintfp_s(tmpFmt, sizeof(tmpFmt), sizeof(tmpFmt) - 1, true, fmt, ap) == -1) {
-            tmpFmt[sizeof(tmpFmt) - 2] = '\n';  // 2 add \n to tail
+            tmpFmt[sizeof(tmpFmt) - 2] = '\n'; // 2 add \n to tail
             tmpFmt[sizeof(tmpFmt) - 1] = '\0';
         }
         return LogToKmsg(level, tag, tmpFmt);
     }
 
-    HilogMsg header = {0};
-    struct timespec ts = {0};
+    HilogMsg header = { 0 };
+    struct timespec ts = { 0 };
     (void)clock_gettime(CLOCK_REALTIME, &ts);
-    struct timespec ts_mono = {0};
+    struct timespec ts_mono = { 0 };
     (void)clock_gettime(CLOCK_MONOTONIC, &ts_mono);
     header.tv_sec = static_cast<uint32_t>(ts.tv_sec);
     header.tv_nsec = static_cast<uint32_t>(ts.tv_nsec);
     header.mono_sec = static_cast<uint32_t>(ts_mono.tv_sec);
 
-    char buf[MAX_LOG_LEN] = {0};
-    char *logBuf = buf;
+    char buf[MAX_LOG_LEN] = { 0 };
+    char* logBuf = buf;
     int traceBufLen = 0;
     int ret;
     /* print traceid */
@@ -250,19 +250,18 @@ int HiLogPrintArgs(const LogType type, const LogLevel level, const unsigned int 
         uint32_t flag = 0;
         uint64_t spanId = 0;
         uint64_t parentSpanId = 0;
-        ret = -1;  /* default value -1: invalid trace id */
+        ret = -1; /* default value -1: invalid trace id */
         atomic_fetch_add_explicit(&g_hiLogGetIdCallCount, 1, memory_order_relaxed);
         RegisterFunc func = g_registerFunc;
         if (g_registerFunc != nullptr) {
             ret = func(&chainId, &flag, &spanId, &parentSpanId);
         }
         atomic_fetch_sub_explicit(&g_hiLogGetIdCallCount, 1, memory_order_relaxed);
-        if (ret == 0) {  /* 0: trace id with span id */
+        if (ret == 0) { /* 0: trace id with span id */
             traceBufLen = snprintf_s(logBuf, MAX_LOG_LEN, MAX_LOG_LEN - 1, "[%llx, %llx, %llx] ",
                 (unsigned long long)chainId, (unsigned long long)spanId, (unsigned long long)parentSpanId);
-        } else if (ret != -1) {  /* trace id without span id, -1: invalid trace id */
-            traceBufLen = snprintf_s(logBuf, MAX_LOG_LEN, MAX_LOG_LEN - 1, "[%llx] ",
-                (unsigned long long)chainId);
+        } else if (ret != -1) { /* trace id without span id, -1: invalid trace id */
+            traceBufLen = snprintf_s(logBuf, MAX_LOG_LEN, MAX_LOG_LEN - 1, "[%llx] ", (unsigned long long)chainId);
         }
         if (traceBufLen > 0) {
             logBuf += traceBufLen;
@@ -272,7 +271,7 @@ int HiLogPrintArgs(const LogType type, const LogLevel level, const unsigned int 
     }
 
     /* format log string */
-#if not (defined( __WINDOWS__ ) || defined( __MAC__ ) || defined( __LINUX__ ))
+#if not(defined(__WINDOWS__) || defined(__MAC__) || defined(__LINUX__))
     bool debug = IsDebugOn();
     bool priv = (!debug) && IsPrivateSwitchOn();
 #else
@@ -331,7 +330,7 @@ int HiLogPrintArgs(const LogType type, const LogLevel level, const unsigned int 
         (void)memcpy_s(g_hiLogLastFatalMessage, sizeof(g_hiLogLastFatalMessage), buf, sizeof(buf));
     }
 
-#if not (defined( __WINDOWS__ ) || defined( __MAC__ ) || defined( __LINUX__ ))
+#if not(defined(__WINDOWS__) || defined(__MAC__) || defined(__LINUX__))
     /* flow control */
     if (!debug && IsNeedProcFlowCtr(type)) {
         ret = HiLogFlowCtrlProcess(tagLen + logLen - traceBufLen, ts_mono);
@@ -341,9 +340,8 @@ int HiLogPrintArgs(const LogType type, const LogLevel level, const unsigned int 
             static const char P_LIMIT_TAG[] = "LOGLIMIT";
             uint16_t level = header.level;
             header.level = LOG_WARN;
-            char dropLogBuf[MAX_LOG_LEN] = {0};
-            if (snprintf_s(dropLogBuf, MAX_LOG_LEN, MAX_LOG_LEN - 1,
-                "==LOGS OVER PROC QUOTA, %d DROPPED==", ret) > 0) {
+            char dropLogBuf[MAX_LOG_LEN] = { 0 };
+            if (snprintf_s(dropLogBuf, MAX_LOG_LEN, MAX_LOG_LEN - 1, "==LOGS OVER PROC QUOTA, %d DROPPED==", ret) > 0) {
                 HilogWriteLogMessage(&header, P_LIMIT_TAG, strlen(P_LIMIT_TAG) + 1, dropLogBuf,
                     strnlen(dropLogBuf, MAX_LOG_LEN - 1) + 1);
             }
@@ -356,7 +354,7 @@ int HiLogPrintArgs(const LogType type, const LogLevel level, const unsigned int 
 #endif
 }
 
-int HiLogPrint(LogType type, LogLevel level, unsigned int domain, const char *tag, const char *fmt, ...)
+int HiLogPrint(LogType type, LogLevel level, unsigned int domain, const char* tag, const char* fmt, ...)
 {
     int ret;
     va_list ap;
@@ -366,7 +364,7 @@ int HiLogPrint(LogType type, LogLevel level, unsigned int domain, const char *ta
     return ret;
 }
 
-bool HiLogIsLoggable(unsigned int domain, const char *tag, LogLevel level)
+bool HiLogIsLoggable(unsigned int domain, const char* tag, LogLevel level)
 {
     if ((level <= LOG_LEVEL_MIN) || (level >= LOG_LEVEL_MAX) || (tag == nullptr) || (domain >= DOMAIN_OS_MAX)) {
         return false;

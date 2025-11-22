@@ -40,7 +40,8 @@ public:
     }
     ~SeqPacketSocketClient() = default;
     SeqPacketSocketResult Init();
-    int RecvMsg(char *buffer, unsigned int len);
+    int RecvMsg(char* buffer, unsigned int len);
+
 private:
     int allowOption = SOCK_NONBLOCK | SOCK_CLOEXEC;
 };

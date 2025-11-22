@@ -172,7 +172,8 @@ public:
         const std::vector<std::string>& columns, const Keels::NativeRdb::DataAbilityPredicates& predicates);
     static int32_t Update(int32_t instanceId, const Uri& uri, const Keels::NativeRdb::ValuesBucket& value,
         const Keels::NativeRdb::DataAbilityPredicates& predicates);
-    static int32_t Delete(int32_t instanceId, const Uri& uri, const Keels::NativeRdb::DataAbilityPredicates& predicates);
+    static int32_t Delete(
+        int32_t instanceId, const Uri& uri, const Keels::NativeRdb::DataAbilityPredicates& predicates);
 
     static int32_t BatchInsert(
         int32_t instanceId, const Uri& uri, const std::vector<Keels::NativeRdb::ValuesBucket>& values);

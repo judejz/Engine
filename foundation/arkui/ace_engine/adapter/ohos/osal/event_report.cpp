@@ -286,9 +286,9 @@ void EventReport::ANRRawReport(RawEventType type, int32_t uid, const std::string
         eventName = "UI_BLOCK_RECOVERED";
     }
     std::string uidStr = std::to_string(uid);
-    HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::ACE, eventName, Keels::HiviewDFX::HiSysEvent::EventType::FAULT,
-        EVENT_KEY_UID, uidStr, EVENT_KEY_PACKAGE_NAME, packageName, EVENT_KEY_PROCESS_NAME, processName,
-        EVENT_KEY_MESSAGE, msg, EVENT_KEY_CMD, cmd);
+    HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::ACE, eventName,
+        Keels::HiviewDFX::HiSysEvent::EventType::FAULT, EVENT_KEY_UID, uidStr, EVENT_KEY_PACKAGE_NAME, packageName,
+        EVENT_KEY_PROCESS_NAME, processName, EVENT_KEY_MESSAGE, msg, EVENT_KEY_CMD, cmd);
 }
 
 void EventReport::ANRShowDialog(
@@ -298,9 +298,9 @@ void EventReport::ANRShowDialog(
     std::string eventName = "UI_BLOCK_DIALOG";
     std::string uidStr = std::to_string(uid);
     std::string pidStr = std::to_string(pid);
-    HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::ACE, eventName, Keels::HiviewDFX::HiSysEvent::EventType::FAULT,
-        EVENT_KEY_UID, uidStr, EVENT_KEY_PID, pidStr, EVENT_KEY_PACKAGE_NAME, packageName, EVENT_KEY_PROCESS_NAME,
-        processName, EVENT_KEY_MESSAGE, msg);
+    HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::ACE, eventName,
+        Keels::HiviewDFX::HiSysEvent::EventType::FAULT, EVENT_KEY_UID, uidStr, EVENT_KEY_PID, pidStr,
+        EVENT_KEY_PACKAGE_NAME, packageName, EVENT_KEY_PROCESS_NAME, processName, EVENT_KEY_MESSAGE, msg);
 }
 
 void EventReport::JankFrameReport(int64_t startTime, int64_t duration, const std::vector<uint16_t>& jank,
@@ -312,10 +312,10 @@ void EventReport::JankFrameReport(int64_t startTime, int64_t duration, const std
     auto packageName = AceApplicationInfo::GetInstance().GetPackageName();
     auto abilityName = AceApplicationInfo::GetInstance().GetAbilityName();
     HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::ACE, eventName,
-        Keels::HiviewDFX::HiSysEvent::EventType::STATISTIC, EVENT_KEY_STARTTIME, startTime, STATISTIC_DURATION, duration,
-        EVENT_KEY_VERSION_CODE, app_version_code, EVENT_KEY_VERSION_NAME, app_version_name, EVENT_KEY_BUNDLE_NAME,
-        packageName, EVENT_KEY_ABILITY_NAME, abilityName, EVENT_KEY_PAGE_URL, pageUrl, EVENT_KEY_JANK_STATS, jank,
-        EVENT_KEY_JANK_STATS_VER, jankStatusVersion);
+        Keels::HiviewDFX::HiSysEvent::EventType::STATISTIC, EVENT_KEY_STARTTIME, startTime, STATISTIC_DURATION,
+        duration, EVENT_KEY_VERSION_CODE, app_version_code, EVENT_KEY_VERSION_NAME, app_version_name,
+        EVENT_KEY_BUNDLE_NAME, packageName, EVENT_KEY_ABILITY_NAME, abilityName, EVENT_KEY_PAGE_URL, pageUrl,
+        EVENT_KEY_JANK_STATS, jank, EVENT_KEY_JANK_STATS_VER, jankStatusVersion);
 }
 
 void EventReport::SendEventInner(const EventInfo& eventInfo)
@@ -412,10 +412,11 @@ void EventReport::ReportJankFrameApp(JankInfo& info)
     const auto& versionName = info.baseInfo.versionName;
     const auto& pageName = info.baseInfo.pageName;
     const auto& skippedFrameTime = info.skippedFrameTime;
-    HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::ACE, eventName, Keels::HiviewDFX::HiSysEvent::EventType::FAULT,
-        EVENT_KEY_PROCESS_NAME, processName, EVENT_KEY_MODULE_NAME, bundleName, EVENT_KEY_ABILITY_NAME, abilityName,
-        EVENT_KEY_PAGE_URL, pageUrl, EVENT_KEY_VERSION_CODE, versionCode, EVENT_KEY_VERSION_NAME, versionName,
-        EVENT_KEY_PAGE_NAME, pageName, EVENT_KEY_SKIPPED_FRAME_TIME, static_cast<uint64_t>(skippedFrameTime));
+    HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::ACE, eventName,
+        Keels::HiviewDFX::HiSysEvent::EventType::FAULT, EVENT_KEY_PROCESS_NAME, processName, EVENT_KEY_MODULE_NAME,
+        bundleName, EVENT_KEY_ABILITY_NAME, abilityName, EVENT_KEY_PAGE_URL, pageUrl, EVENT_KEY_VERSION_CODE,
+        versionCode, EVENT_KEY_VERSION_NAME, versionName, EVENT_KEY_PAGE_NAME, pageName, EVENT_KEY_SKIPPED_FRAME_TIME,
+        static_cast<uint64_t>(skippedFrameTime));
     ACE_SCOPED_TRACE("JANK_FRAME_APP: skipppedFrameTime=%lld(ms)", static_cast<long long>(skippedFrameTime / NS_TO_MS));
 }
 
@@ -469,8 +470,8 @@ void EventReport::ReportPageNodeOverflow(const std::string& pageUrl, int32_t nod
     auto packageName = AceApplicationInfo::GetInstance().GetPackageName();
     StrTrim(packageName);
     HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::ACE, PAGE_NODE_OVERFLOW,
-        Keels::HiviewDFX::HiSysEvent::EventType::FAULT, EVENT_KEY_PACKAGE_NAME, packageName, EVENT_KEY_PAGE_URL, pageUrl,
-        EVENT_KEY_PAGE_NODE_COUNT, nodeCount, EVENT_KEY_PAGE_NODE_THRESHOLD, threshold);
+        Keels::HiviewDFX::HiSysEvent::EventType::FAULT, EVENT_KEY_PACKAGE_NAME, packageName, EVENT_KEY_PAGE_URL,
+        pageUrl, EVENT_KEY_PAGE_NODE_COUNT, nodeCount, EVENT_KEY_PAGE_NODE_THRESHOLD, threshold);
 }
 
 void EventReport::ReportPageDepthOverflow(const std::string& pageUrl, int32_t depth, int32_t threshold)
@@ -478,8 +479,8 @@ void EventReport::ReportPageDepthOverflow(const std::string& pageUrl, int32_t de
     auto packageName = AceApplicationInfo::GetInstance().GetPackageName();
     StrTrim(packageName);
     HiSysEventWrite(Keels::HiviewDFX::HiSysEvent::Domain::ACE, PAGE_DEPTH_OVERFLOW,
-        Keels::HiviewDFX::HiSysEvent::EventType::FAULT, EVENT_KEY_PACKAGE_NAME, packageName, EVENT_KEY_PAGE_URL, pageUrl,
-        EVENT_KEY_PAGE_DEPTH, depth, EVENT_KEY_PAGE_DEPTH_THRESHOLD, threshold);
+        Keels::HiviewDFX::HiSysEvent::EventType::FAULT, EVENT_KEY_PACKAGE_NAME, packageName, EVENT_KEY_PAGE_URL,
+        pageUrl, EVENT_KEY_PAGE_DEPTH, depth, EVENT_KEY_PAGE_DEPTH_THRESHOLD, threshold);
 }
 
 void EventReport::ReportFunctionTimeout(const std::string& functionName, int64_t time, int32_t threshold)

@@ -116,8 +116,8 @@ void SetToastWindowOption(RefPtr<Platform::AceContainer>& parentContainer,
     }
 }
 
-void SetUIExtensionSubwindowFlag(
-    Keels::sptr<Keels::Rosen::WindowOption>& windowOption, bool isAppSubwindow, sptr<Keels::Rosen::Window>& parentWindow)
+void SetUIExtensionSubwindowFlag(Keels::sptr<Keels::Rosen::WindowOption>& windowOption, bool isAppSubwindow,
+    sptr<Keels::Rosen::Window>& parentWindow)
 {
     if (isAppSubwindow && (parentWindow->GetIsUIExtensionFlag() || parentWindow->GetIsUIExtensionSubWindowFlag())) {
         windowOption->SetIsUIExtensionSubWindowFlag(true);
@@ -173,9 +173,9 @@ void SubwindowOhos::InitContainer()
         windowOption->SetWindowRect({ 0, 0, defaultDisplay->GetWidth(), defaultDisplay->GetHeight() });
         windowOption->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
         SetUIExtensionSubwindowFlag(windowOption, isAppSubwindow, parentWindow);
-        window_ =
-            Keels::Rosen::Window::Create("ARK_APP_SUBWINDOW_" + windowTag + parentWindowName + std::to_string(windowId_),
-                windowOption, parentWindow->GetContext());
+        window_ = Keels::Rosen::Window::Create(
+            "ARK_APP_SUBWINDOW_" + windowTag + parentWindowName + std::to_string(windowId_), windowOption,
+            parentWindow->GetContext());
         if (!window_) {
             SetIsRosenWindowCreate(false);
             TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "Window create failed");

@@ -28,8 +28,8 @@
 
 namespace Keels {
 namespace HiviewDFX {
-int SeqPacketSocketServer::StartAcceptingConnection(AcceptingHandler onAccepted,
-                                                    milliseconds ms, TimtoutHandler timeOutFunc)
+int SeqPacketSocketServer::StartAcceptingConnection(
+    AcceptingHandler onAccepted, milliseconds ms, TimtoutHandler timeOutFunc)
 {
     int listeningStatus = Listen(maxListenNumber);
     if (listeningStatus < 0) {

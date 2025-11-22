@@ -49,30 +49,42 @@ static constexpr int PREFIX_LEN = 42;
 static inline int GetColor(uint16_t level)
 {
     switch (LogLevel(level)) {
-        case LOG_DEBUG: return COLOR_BLUE;
-        case LOG_INFO: return COLOR_GREEN;
-        case LOG_WARN: return COLOR_ORANGE;
-        case LOG_ERROR: return COLOR_RED;
-        case LOG_FATAL: return COLOR_YELLOW;
-        default: return COLOR_DEFAULT;
+        case LOG_DEBUG:
+            return COLOR_BLUE;
+        case LOG_INFO:
+            return COLOR_GREEN;
+        case LOG_WARN:
+            return COLOR_ORANGE;
+        case LOG_ERROR:
+            return COLOR_RED;
+        case LOG_FATAL:
+            return COLOR_YELLOW;
+        default:
+            return COLOR_DEFAULT;
     }
 }
 
 static inline const char* GetLogTypePrefix(uint16_t type)
 {
     switch (LogType(type)) {
-        case LOG_APP: return "A";
-        case LOG_INIT: return "I";
-        case LOG_CORE: return "C";
-        case LOG_KMSG: return "K";
-        case LOG_ONLY_PRERELEASE: return "P";
-        default: return " ";
+        case LOG_APP:
+            return "A";
+        case LOG_INIT:
+            return "I";
+        case LOG_CORE:
+            return "C";
+        case LOG_KMSG:
+            return "K";
+        case LOG_ONLY_PRERELEASE:
+            return "P";
+        default:
+            return " ";
     }
 }
 
 static inline uint32_t ShortDomain(uint32_t d)
 {
-    return (d) & DOMAIN_SHORT_MASK;
+    return (d)&DOMAIN_SHORT_MASK;
 }
 
 static void PrintLogPrefix(const LogContent& content, const LogFormat& format, std::ostream& out)
@@ -81,7 +93,7 @@ static void PrintLogPrefix(const LogContent& content, const LogFormat& format, s
     if (format.timeFormat == FormatTime::TIME) {
         struct tm tl;
         time_t time = content.tv_sec;
-#if (defined( __WINDOWS__ ))
+#if (defined(__WINDOWS__))
         if (localtime_s(&tl, &time) != 0) {
             return;
         }
@@ -160,8 +172,8 @@ void LogPrintWithFormat(const LogContent& content, const LogFormat& format, std:
         out << "\x1B[38;5;" << GetColor(content.level) << "m";
     }
 
-    const char *pHead = content.log;
-    const char *pScan = content.log;
+    const char* pHead = content.log;
+    const char* pScan = content.log;
     // not print prefix if log is empty string or start with \n
     if (*pScan != '\0' && *pScan != '\n') {
         PrintLogPrefix(content, format, out);
@@ -175,7 +187,7 @@ void LogPrintWithFormat(const LogContent& content, const LogFormat& format, std:
             if (ret != EOK) {
                 break;
             }
-            tmp[(MAX_LOG_LEN - 1) > len ? len : (MAX_LOG_LEN -1)] = '\0';
+            tmp[(MAX_LOG_LEN - 1) > len ? len : (MAX_LOG_LEN - 1)] = '\0';
             if (tmp[0] != '\0') {
                 out << tmp << endl;
             }

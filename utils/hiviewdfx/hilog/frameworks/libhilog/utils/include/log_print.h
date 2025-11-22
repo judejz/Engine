@@ -29,8 +29,8 @@ struct LogContent {
     uint32_t tv_sec;
     uint32_t tv_nsec;
     uint32_t mono_sec;
-    const char *tag;
-    const char *log;
+    const char* tag;
+    const char* log;
 };
 
 struct LogFormat {

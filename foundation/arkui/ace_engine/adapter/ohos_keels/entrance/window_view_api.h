@@ -48,7 +48,7 @@ public:
      * @brief 更新尺寸和位置
      */
     void UpdateLayout(float width, float height, float left, float top);
-    /** 
+    /**
      * @brief 挂载第三方前端（TN TML）子树
      * @param uiRoot 第三方前端子树的根节点
      */
@@ -63,7 +63,7 @@ private:
     bool isDestroyed_ = false;
     ArkUI_NodeHandle xComponent_ = nullptr;
     OH_NativeXComponent* component_ = nullptr;
-    std::weak_ptr<Rosen::Window> rsWindow_{};
+    std::weak_ptr<Rosen::Window> rsWindow_ {};
 };
 } // namespace Keels::Ace::Platform
 

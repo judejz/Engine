@@ -36,9 +36,7 @@ HilogInputSocketServer::ServerThreadState HilogInputSocketServer::RunServingThre
         return ServerThreadState::ALREADY_STARTED;
     }
     m_stopServer.store(false);
-    m_serverThread = std::thread([this]() {
-        ServingThread();
-    });
+    m_serverThread = std::thread([this]() { ServingThread(); });
     if (m_serverThread.get_id() != std::thread().get_id()) {
         return ServerThreadState::JUST_STARTED;
     }

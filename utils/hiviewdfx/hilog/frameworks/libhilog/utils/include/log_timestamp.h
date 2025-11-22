@@ -35,44 +35,41 @@ public:
     }
 #endif
     explicit LogTimeStamp(const timespec& time)
-        : tv_sec(static_cast<uint32_t>(time.tv_sec)),
-        tv_nsec(static_cast<uint32_t>(time.tv_nsec)) {}
+        : tv_sec(static_cast<uint32_t>(time.tv_sec)), tv_nsec(static_cast<uint32_t>(time.tv_nsec))
+    {}
 
-    explicit LogTimeStamp(uint32_t sec, uint32_t nsec = 0)
-        : tv_sec(sec), tv_nsec(nsec) {}
+    explicit LogTimeStamp(uint32_t sec, uint32_t nsec = 0) : tv_sec(sec), tv_nsec(nsec) {}
 
-    bool operator == (const LogTimeStamp& time) const
+    bool operator==(const LogTimeStamp& time) const
     {
         return (tv_sec == time.tv_sec) && (tv_nsec == time.tv_nsec);
     }
 
-    bool operator != (const LogTimeStamp& time) const
+    bool operator!=(const LogTimeStamp& time) const
     {
         return !(*this == time);
     }
 
-    bool operator < (const LogTimeStamp& time) const
+    bool operator<(const LogTimeStamp& time) const
     {
-        return (tv_sec < time.tv_sec) ||
-        ((tv_sec == time.tv_sec) && (tv_nsec < time.tv_nsec));
+        return (tv_sec < time.tv_sec) || ((tv_sec == time.tv_sec) && (tv_nsec < time.tv_nsec));
     }
 
-    bool operator >= (const LogTimeStamp& time) const
+    bool operator>=(const LogTimeStamp& time) const
     {
         return !(*this < time);
     }
 
-    bool operator > (const LogTimeStamp& time) const
+    bool operator>(const LogTimeStamp& time) const
     {
-        return (tv_sec > time.tv_sec) ||
-        ((tv_sec == time.tv_sec) && (tv_nsec > time.tv_nsec));
+        return (tv_sec > time.tv_sec) || ((tv_sec == time.tv_sec) && (tv_nsec > time.tv_nsec));
     }
-    bool operator <= (const LogTimeStamp& time) const
+    bool operator<=(const LogTimeStamp& time) const
     {
         return !(*this > time);
     }
 
-    LogTimeStamp operator -= (const LogTimeStamp& time)
+    LogTimeStamp operator-=(const LogTimeStamp& time)
     {
         if (*this <= time) {
             tv_sec = tv_nsec = 0;
@@ -88,7 +85,7 @@ public:
         return *this;
     }
 
-    LogTimeStamp operator += (const LogTimeStamp& time)
+    LogTimeStamp operator+=(const LogTimeStamp& time)
     {
         this->tv_nsec += time.tv_nsec;
         if (this->tv_nsec >= NS_PER_SEC) {

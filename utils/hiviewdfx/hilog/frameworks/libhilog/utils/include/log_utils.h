@@ -23,13 +23,14 @@ namespace Keels {
 namespace HiviewDFX {
 template<typename K, typename V>
 class KVMap {
-using ValueCmp = std::function<bool(const V& v1, const V& v2)>;
+    using ValueCmp = std::function<bool(const V& v1, const V& v2)>;
+
 public:
-    KVMap(std::unordered_map<K, V> map, K def_k, V def_v,
+    KVMap(
+        std::unordered_map<K, V> map, K def_k, V def_v,
         ValueCmp cmp = [](const V& v1, const V& v2) { return v1 == v2; })
         : str_map(map), def_key(def_k), def_value(def_v), compare(cmp)
-    {
-    }
+    {}
 
     const V& GetValue(K key) const
     {
@@ -87,8 +88,8 @@ std::string Size2Str(uint64_t size);
 uint64_t Str2Size(const std::string& str);
 
 constexpr char DEFAULT_SPLIT_DELIMIT[] = ",";
-void Split(const std::string& src, std::vector<std::string>& dest,
-           const std::string& separator = DEFAULT_SPLIT_DELIMIT);
+void Split(
+    const std::string& src, std::vector<std::string>& dest, const std::string& separator = DEFAULT_SPLIT_DELIMIT);
 uint32_t GetBitsCount(uint64_t n);
 uint16_t GetBitPos(uint64_t n);
 
@@ -102,9 +103,9 @@ std::string GetProgName();
 #endif
 std::string GetNameByPid(uint32_t pid);
 uint32_t GetPPidByPid(uint32_t pid);
-uint64_t GenerateHash(const char *p, size_t size);
+uint64_t GenerateHash(const char* p, size_t size);
 void PrintErrorno(int err);
-int WaitingToDo(int max, const std::string& path, std::function<int(const std::string &path)> func);
+int WaitingToDo(int max, const std::string& path, std::function<int(const std::string& path)> func);
 std::wstring StringToWstring(const std::string& input);
 } // namespace HiviewDFX
 } // namespace Keels
