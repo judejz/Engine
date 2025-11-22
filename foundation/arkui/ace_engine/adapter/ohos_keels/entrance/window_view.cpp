@@ -146,8 +146,8 @@ void WindowViewManager::OnSurfaceDestroyed(OH_NativeXComponent* component, void*
     Keels::Ace::NG::OhosResetNodeId();
     auto it = GetInstance().componentToWindowViewMap_.find(component);
     if (it == GetInstance().componentToWindowViewMap_.end() || it->second == nullptr) {
-        LOGE(
-            "[WindowViewManager::OnSurfaceDestroyed][Get windowView failed][component:%p][window:%p]", component, window);
+        LOGE("[WindowViewManager::OnSurfaceDestroyed][Get windowView failed][component:%p][window:%p]", component,
+            window);
         return;
     }
     it->second->isDestroyed_ = true;
