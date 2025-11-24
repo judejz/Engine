@@ -35,11 +35,12 @@ public:
     int GenerateFD();
     int Create();
     int Poll();
-    int Write(const char *data, unsigned int len);
-    int WriteAll(const char *data, unsigned int len);
-    int WriteV(const iovec *vec, unsigned int len);
-    int Read(char *buffer, unsigned int len);
-    int Recv(void *buffer, unsigned int bufferLen, int flags = MSG_PEEK);
+    int Write(const char* data, unsigned int len);
+    int WriteAll(const char* data, unsigned int len);
+    int WriteV(const iovec* vec, unsigned int len);
+    int Read(char* buffer, unsigned int len);
+    int Recv(void* buffer, unsigned int bufferLen, int flags = MSG_PEEK);
+
 protected:
     int socketHandler = 0;
     uint32_t socketType;

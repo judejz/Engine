@@ -65,7 +65,7 @@ int Socket::Create()
     int fd = TEMP_FAILURE_RETRY(socket(AF_UNIX, socketType, 0));
     if (fd < 0) {
 #ifdef DEBUG
-        std::cout << "Create socket failed: " <<  fd << std::endl;
+        std::cout << "Create socket failed: " << fd << std::endl;
 #endif
         return fd;
     }
@@ -79,7 +79,7 @@ int Socket::Poll()
     return -1;
 }
 
-int Socket::Write(const char *data, unsigned int len)
+int Socket::Write(const char* data, unsigned int len)
 {
     if (data == nullptr) {
         return -1;
@@ -88,9 +88,9 @@ int Socket::Write(const char *data, unsigned int len)
     return TEMP_FAILURE_RETRY(write(socketHandler, data, len));
 }
 
-int Socket::WriteAll(const char *data, unsigned int len)
+int Socket::WriteAll(const char* data, unsigned int len)
 {
-    const char *ptr = data;
+    const char* ptr = data;
     int sizeLeft = static_cast<int>(len);
     int midRes = 0;
 
@@ -110,18 +110,17 @@ int Socket::WriteAll(const char *data, unsigned int len)
     return (midRes < 0) ? midRes : static_cast<int>(len);
 }
 
-
-int Socket::WriteV(const iovec *vec, unsigned int len)
+int Socket::WriteV(const iovec* vec, unsigned int len)
 {
     return TEMP_FAILURE_RETRY(writev(socketHandler, vec, len));
 }
 
-int Socket::Read(char *buffer, unsigned int len)
+int Socket::Read(char* buffer, unsigned int len)
 {
     return TEMP_FAILURE_RETRY(read(socketHandler, buffer, len));
 }
 
-int Socket::Recv(void *buffer, unsigned int bufferLen, int flags)
+int Socket::Recv(void* buffer, unsigned int bufferLen, int flags)
 {
     return TEMP_FAILURE_RETRY(recv(socketHandler, buffer, bufferLen, flags));
 }

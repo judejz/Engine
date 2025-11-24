@@ -28,8 +28,10 @@ namespace HiviewDFX {
 class DgramSocketServer : public SocketServer {
 public:
     DgramSocketServer(const std::string& socketName, uint16_t maxLength)
-        : SocketServer(socketName, SOCK_DGRAM), maxPacketLength(maxLength) {}
-    int RecvPacket(std::vector<char>& buffer, struct ucred *cred = nullptr);
+        : SocketServer(socketName, SOCK_DGRAM), maxPacketLength(maxLength)
+    {}
+    int RecvPacket(std::vector<char>& buffer, struct ucred* cred = nullptr);
+
 protected:
     uint16_t maxPacketLength;
 };

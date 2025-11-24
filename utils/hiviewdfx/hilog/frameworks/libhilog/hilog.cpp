@@ -21,43 +21,43 @@
 
 namespace Keels {
 namespace HiviewDFX {
-#define HILOG_VA_ARGS_PROCESS(ret, level) \
-    do { \
-        va_list args; \
-        va_start(args, fmt); \
+#define HILOG_VA_ARGS_PROCESS(ret, level)                                                  \
+    do {                                                                                   \
+        va_list args;                                                                      \
+        va_start(args, fmt);                                                               \
         (ret) = ::HiLogPrintArgs(label.type, (level), label.domain, label.tag, fmt, args); \
-        va_end(args); \
+        va_end(args);                                                                      \
     } while (0)
 
-int HiLog::Debug(const HiLogLabel &label, const char *fmt, ...)
+int HiLog::Debug(const HiLogLabel& label, const char* fmt, ...)
 {
     int ret;
     HILOG_VA_ARGS_PROCESS(ret, LOG_DEBUG);
     return ret;
 }
 
-int HiLog::Info(const HiLogLabel &label, const char *fmt, ...)
+int HiLog::Info(const HiLogLabel& label, const char* fmt, ...)
 {
     int ret;
     HILOG_VA_ARGS_PROCESS(ret, LOG_INFO);
     return ret;
 }
 
-int HiLog::Warn(const HiLogLabel &label, const char *fmt, ...)
+int HiLog::Warn(const HiLogLabel& label, const char* fmt, ...)
 {
     int ret;
     HILOG_VA_ARGS_PROCESS(ret, LOG_WARN);
     return ret;
 }
 
-int HiLog::Error(const HiLogLabel &label, const char *fmt, ...)
+int HiLog::Error(const HiLogLabel& label, const char* fmt, ...)
 {
     int ret;
     HILOG_VA_ARGS_PROCESS(ret, LOG_ERROR);
     return ret;
 }
 
-int HiLog::Fatal(const HiLogLabel &label, const char *fmt, ...)
+int HiLog::Fatal(const HiLogLabel& label, const char* fmt, ...)
 {
     int ret;
     HILOG_VA_ARGS_PROCESS(ret, LOG_FATAL);

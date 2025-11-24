@@ -21,25 +21,25 @@
 #include <stddef.h>
 #include <stdarg.h>
 /**
-* @Description: The vsnprintfp_s function is equivalent to the vsnprintf function except for the parameter destMax/count
-*               and the explicit runtime-constraints violation
-* @param strDest -  produce output according to a format ,write to the character string strDest
-* @param destMax - The maximum length of destination buffer(including the terminating null  byte ('\0'))
-* @param count - do not write more than count bytes to strDest(not including the terminating null  byte ('\0'))
-* @param priv_on - if true, any not %{public} prefix formatter arguments will be printed as "<private>"
-* @param format - format string
-* @param arglist - instead of  a variable  number of arguments
-* @return:return the number of characters printed(not including the terminating null byte ('\0')),
-*         If an error occurred return -1.Pay special attention to returning -1 when truncation occurs
-*/
+ * @Description: The vsnprintfp_s function is equivalent to the vsnprintf function except for the parameter
+ * destMax/count and the explicit runtime-constraints violation
+ * @param strDest -  produce output according to a format ,write to the character string strDest
+ * @param destMax - The maximum length of destination buffer(including the terminating null  byte ('\0'))
+ * @param count - do not write more than count bytes to strDest(not including the terminating null  byte ('\0'))
+ * @param priv_on - if true, any not %{public} prefix formatter arguments will be printed as "<private>"
+ * @param format - format string
+ * @param arglist - instead of  a variable  number of arguments
+ * @return:return the number of characters printed(not including the terminating null byte ('\0')),
+ *         If an error occurred return -1.Pay special attention to returning -1 when truncation occurs
+ */
 #ifdef __cplusplus
 extern "C" {
 #endif
 HILOG_LOCAL_API
-int vsnprintfp_s(char *strDest, size_t destMax, size_t count, int priv,  const char *format, va_list arglist);
+int vsnprintfp_s(char* strDest, size_t destMax, size_t count, int priv, const char* format, va_list arglist);
 
 HILOG_LOCAL_API
-int snprintfp_s(char *strDest, size_t destMax, size_t count, int priv,  const char *format, ...);
+int snprintfp_s(char* strDest, size_t destMax, size_t count, int priv, const char* format, ...);
 #ifdef __cplusplus
 }
 #endif

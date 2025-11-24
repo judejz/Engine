@@ -17,12 +17,12 @@
 #include "foundation/arkui/ace_engine/frameworks/base/utils/system_properties.h"
 
 char buffer[1024];
-void LTF_print(const char* buffer) {
-   OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[TN&CJMP]", buffer); 
+void LTF_print(const char* buffer)
+{
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[TN&CJMP]", buffer);
 }
 
 extern uv_loop_s* g_loop;
-
 
 namespace Keels::Ace::Platform {
 void PipelineInitializer::SetCacheDir(const std::string& cacheDir)

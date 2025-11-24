@@ -27,22 +27,17 @@ namespace HiviewDFX {
 
 class HilogInputSocketServer : public DgramSocketServer {
 public:
-
 #ifndef __RECV_MSG_WITH_UCRED_
     using HandlingFunc = std::function<void(std::vector<char>& data, int dataLen)>;
 #else
     using HandlingFunc = std::function<void(const ucred& credential, std::vector<char>& data, int dataLen)>;
 #endif
-    enum class ServerThreadState {
-        JUST_STARTED,
-        ALREADY_STARTED,
-        CAN_NOT_START
-    };
+    enum class ServerThreadState { JUST_STARTED, ALREADY_STARTED, CAN_NOT_START };
 
     explicit HilogInputSocketServer(HandlingFunc _packetHandler)
-        : DgramSocketServer(INPUT_SOCKET_NAME, MAX_SOCKET_PACKET_LEN),
-        m_packetHandler(_packetHandler), m_stopServer(false)
-        {}
+        : DgramSocketServer(INPUT_SOCKET_NAME, MAX_SOCKET_PACKET_LEN), m_packetHandler(_packetHandler),
+          m_stopServer(false)
+    {}
 
     ~HilogInputSocketServer();
 

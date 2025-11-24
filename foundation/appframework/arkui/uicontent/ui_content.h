@@ -117,6 +117,7 @@ public:
     };
 
     virtual void MountThirdPartyUIRoot(const void* uiRoot) {}
+    virtual void UnmountThirdPartyUIRoot() {}
 
 #if defined(SUPPORT_TOUCH_TARGET_TEST)
     virtual bool ProcessPointerEventTargetHitTest(
