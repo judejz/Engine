@@ -92,6 +92,10 @@ declare_args() {
   rustc_codecheck = false
 }
 
+declare_args() {
+  build_test = false
+}
+
 product_build_config =
     read_file("${preloader_output_dir}/build_config.json", "json")
 
