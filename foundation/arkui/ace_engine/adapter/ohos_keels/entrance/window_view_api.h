@@ -29,28 +29,41 @@ public:
     WindowView();
     ~WindowView();
     /**
-    * @brief 获取Native侧XComponent节点，用于挂载到ContentSlot上
-    */
+     * @brief 获取XComponent节点，用于挂载到ContentSlot上
+     */
     ArkUI_NodeHandle GetNodeHandle() const;
     /**
-    * @brief Native侧是否准备完毕
-    */
+     * @brief 销毁XComponent节点，触发NativeWindow的销毁
+     */
+    void DisposeNodeHandle();
+    /**
+     * @brief Native侧是否准备完毕
+     */
     bool IsReady() const;
     /**
-    * @brief 更新尺寸和位置
-    */
+     * @brief Native侧是否销毁完毕
+     */
+    bool IsDestroyed() const;
+    /**
+     * @brief 更新尺寸和位置
+     */
     void UpdateLayout(float width, float height, float left, float top);
     /**
-    * @brief 挂载第三方前端（TN TML）子树
-    * @param uiRoot 第三方前端子树的根节点
-    */
+     * @brief 挂载第三方前端（TN TML）子树
+     * @param uiRoot 第三方前端子树的根节点
+     */
     void MountThirdPartyUIRoot(const void* uiRoot);
+    /**
+     * @brief 卸载第三方前端（TN TML）子树
+     */
+    void UnmountThirdPartyUIRoot();
 
 private:
     bool isReady_ = false;
+    bool isDestroyed_ = false;
     ArkUI_NodeHandle xComponent_ = nullptr;
     OH_NativeXComponent* component_ = nullptr;
-    std::weak_ptr<Rosen::Window> rsWindow_{};
+    std::weak_ptr<Rosen::Window> rsWindow_ {};
 };
 } // namespace Keels::Ace::Platform
 
