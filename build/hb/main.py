@@ -157,6 +157,17 @@ class Main():
 
         if len(args_dict.get("gn_args").arg_value) == 0:
             args_dict["gn_args"].arg_value = gn_args
+            
+        custom_gn_args = []
+        for arg in sys.argv[2:]:
+            if '=' in arg and not arg.startswith('--') and not arg.startswith('-'):
+                custom_gn_args.append(arg)
+        if len(args_dict.get("gn_args").arg_value) == 0:
+            args_dict["gn_args"].arg_value = gn_args
+        
+        if custom_gn_args:
+            args_dict["gn_args"].arg_value.extend(custom_gn_args)
+            LogUtil.hb_info(f"Custom GN args added: {custom_gn_args}")
 
         preloader = OHOSPreloader()
         loader = OHOSLoader()
