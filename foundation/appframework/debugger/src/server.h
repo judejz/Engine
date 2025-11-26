@@ -6,24 +6,19 @@
 #include <thread>
 
 namespace debugger {
-using GRPCServer = grpc::Server;
-using GRPCServerBuilder = grpc::ServerBuilder;
-using GRPCServerContext = grpc::ServerContext;
-using GRPCStatus = grpc::Status;
+using GRPCServer = ::grpc::Server;
+using GRPCServerBuilder = ::grpc::ServerBuilder;
+using GRPCServerContext = ::grpc::ServerContext;
+using GRPCStatus = ::grpc::Status;
+template<class T>
+using GRPCServerWriter = ::grpc::ServerWriter<T>;
 
 class IService {
 public:
-    IService(const std::string& name) : name_(name) {}
+    IService() = default;
     virtual ~IService() = default;
-
     virtual void RegisterService(GRPCServerBuilder& builder) = 0;
-
-    const std::string& GetName() const
-    {
-        return name_;
-    }
-private:
-    std::string name_;
+    virtual const char *GetServiceName() const = 0;
 };
 
 class ServiceRegistry final {
@@ -37,12 +32,13 @@ public:
         return instance;
     }
 
-    void RegisterService(std::unique_ptr<IService> &&service) {
-        services.erase(service->GetName());
-        services.emplace(service->GetName(), std::move(service));
+    void RegisterService(std::unique_ptr<IService> &&service)
+    {
+        services.insert_or_assign(service->GetServiceName(), std::move(service));
     }
 
-    void RegisterServices(GRPCServerBuilder &builder) {
+    void RegisterServices(GRPCServerBuilder &builder)
+    {
         for (auto &[_, service] : services) {
             service->RegisterService(builder);
         }
@@ -57,13 +53,18 @@ private:
 template <class GRPCService>
 class GRPCServiceImpl : public IService, public GRPCService::Service {
 public:
-    GRPCServiceImpl(const std::string &name) : IService(name) {}
+    GRPCServiceImpl() = default;
     virtual ~GRPCServiceImpl() = default;
 
     void RegisterService(GRPCServerBuilder &builder) override
     {
         builder.RegisterService(this);
-        HILOG_INFO("Registered %{public}s", GetName().c_str());
+        HILOG_INFO("Registered %{public}s", GetServiceName());
+    }
+
+    const char *GetServiceName() const override
+    {
+        return GRPCService::service_full_name();
     }
 };
 
