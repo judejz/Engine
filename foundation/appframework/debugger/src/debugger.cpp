@@ -11,16 +11,19 @@ extern "C" EXPORT void DestroyDebuggerServer();
 
 
 namespace debugger {
-static Server &GetServerInstance() {
+static Server &GetServerInstance()
+{
     static Server server;
     return server;
 }
 };
 
-bool InitDebuggerServer() {
+bool InitDebuggerServer()
+{
     return debugger::GetServerInstance().Start();
 }
 
-void DestroyDebuggerServer() {
+void DestroyDebuggerServer()
+{
     debugger::GetServerInstance().Stop();
 }
