@@ -15,7 +15,8 @@ bool Server::Start(const std::string &port)
     return true;
 }
 
-void Server::Stop() {
+void Server::Stop()
+{
     if (!isRunning_)
         return;
 
@@ -30,7 +31,8 @@ void Server::Stop() {
     HILOG_INFO("Server stopped completely");
 }
 
-void Server::RunServer(const std::string &address) {
+void Server::RunServer(const std::string &address)
+{
     GRPCServerBuilder builder;
     builder.AddListeningPort(address, grpc::InsecureServerCredentials());
     ServiceRegistry::GetInstance().RegisterServices(builder);
