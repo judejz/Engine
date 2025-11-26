@@ -151,6 +151,8 @@ cmake_static_project("libgrpc_static") {
       "-DCMAKE_OSX_ARCHITECTURES=arm64",
       "-DCMAKE_OSX_DEPLOYMENT_TARGET=$ios_deployment_target",
     ]
+  } else {
+    assert(false, "Unsupported target_os: $target_os")
   }
   cmake_args += [ "-DCMAKE_CXX_FLAGS=$compiler_flags" ]
 }
@@ -164,12 +166,12 @@ grpc_proto_generate("grpc_proto_source_set") {
 
 ohos_source_set("debugger_source_set") {
   deps = [
-    "${ace_root}/adapter/${target_os}/build:libkeels_${target_os}",
-    ":grpc_proto_source_set",
     ":libgrpc_static",
+    ":grpc_proto_source_set",
+    "${ace_root}/adapter/${target_os}/build:libkeels_${target_os}",
   ]
-
   configs = [
+    "//foundation/appframework/ability/ability_runtime/cross_platform/cj_environment/frameworks/cj_environment:cj_rt_public_config",
     "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/ability:abilitykit_native_config",
     "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
     "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit:appkit_native_config",
@@ -179,7 +181,7 @@ ohos_source_set("debugger_source_set") {
   sources = [
     "src/debugger.cpp",
     "src/server.cpp",
-    "src/service.cpp"
+    "src/service.cpp",
   ]
 }
 

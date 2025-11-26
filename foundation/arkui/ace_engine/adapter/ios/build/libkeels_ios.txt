@@ -40,3 +40,6 @@ _FFI*
 _Ffi*
 _RegisterCJAbilityStageFuncs
 _RegisterCJAbilityFuncs
+
+__ZN5Keels3Ace10LogWrapper*
+__ZN5Keels13CJEnvironment*
