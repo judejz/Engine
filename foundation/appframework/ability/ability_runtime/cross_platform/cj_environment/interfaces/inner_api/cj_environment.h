@@ -52,6 +52,7 @@ public:
     bool StartRuntime();
     void StopRuntime();
     void RegisterCJUncaughtExceptionHandler(const CJUncaughtExceptionInfo& handle);
+    void CJ_MRT_DumpHeapSnapshot(int fd);
     bool IsUISchedulerStarted()
     {
         return isUISchedulerStarted_;
