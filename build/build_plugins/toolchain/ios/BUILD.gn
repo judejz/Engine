@@ -285,7 +285,7 @@ template("ios_toolchain") {
       # overrides it (in which case {{output_extension}} will be what the target
       # specifies).
       default_output_dir = "{{root_out_dir}}"
-      default_output_extension = ".so"
+      default_output_extension = ".dylib"
 
       outputs = [ sofile ]
 
