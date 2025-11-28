@@ -44,6 +44,10 @@
       HiLogPrint;
 
       RegisterThirdPartyUIContentHook;
+
+      Keels::Ace::LogWrapper::*;
+      Keels::CJEnvironment::GetInstance*;
+      Keels::CJEnvironment::CJ_MRT_*;
     };
   local:
     *;
