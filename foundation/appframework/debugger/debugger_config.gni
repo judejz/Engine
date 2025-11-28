@@ -1,0 +1,125 @@
+# Copyright (c) 2025 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/ohos.gni")
+import("//foundation/arkui/ace_engine/ace_config.gni")
+
+template("cmake_static_project") {
+  source_set_name = target_name
+  source_dir = invoker.source_dir
+  output_lib = invoker.output_lib
+  cmake_build_tools = "Ninja"
+  if (defined(invoker.cmake_build_tools)) {
+    cmake_build_tools = invoker.cmake_build_tools
+  }
+
+  cmake_args = []
+  if (defined(invoker.cmake_args)) {
+    cmake_args += invoker.cmake_args
+  }
+  cmake_build_type = "MinSizeRel"
+  if (defined(invoker.cmake_build_type)) {
+    cmake_build_type = invoker.cmake_build_type
+  }
+
+  build_dir = "$target_out_dir/cmake_build"
+  install_dir = "$target_out_dir/cmake_install"
+
+  action("cmake_build_${target_name}") {
+    script = "//foundation/appframework/debugger/scripts/cmake_wrapper.py"
+
+    args = [
+      "--source-dir=" + rebase_path(source_dir, root_build_dir),
+      "--build-dir=" + rebase_path(build_dir, root_build_dir),
+      "--install-dir=" + rebase_path(install_dir, root_build_dir),
+      "--build-type=" + cmake_build_type,
+      "--build-tools=" + cmake_build_tools,
+      "-DENABLE_SHARED_LIBS=OFF",
+    ]
+
+    args += cmake_args
+
+    outputs = []
+    foreach(lib, output_lib) {
+      outputs += [ install_dir + "/lib/${lib}.a" ]
+    }
+  }
+
+  ohos_source_set(source_set_name) {
+    public_configs = [ ":${source_set_name}_config" ]
+    deps = [ ":cmake_build_${target_name}" ]
+  }
+
+  config("${source_set_name}_config") {
+    libs = []
+    foreach(lib, output_lib) {
+      libs += [ "$install_dir/lib/${lib}.a" ]
+    }
+    include_dirs = [ "$install_dir/include" ]
+  }
+}
+
+template("grpc_proto_generate") {
+  source_set_name = target_name
+  proto_files = invoker.proto_files
+  gen_dir = "$target_gen_dir/proto/" + invoker.gen_dir
+
+  proto_lite = true
+  if (defined(invoker.proto_lite)) {
+    proto_lite = invoker.proto_lite
+  }
+
+  generated_sources = []
+
+  foreach(proto_file, proto_files) {
+    proto_base = get_path_info(proto_file, "name")
+
+    current_generated_sources = [
+      "$gen_dir/${proto_base}.grpc.pb.cc",
+      "$gen_dir/${proto_base}.grpc.pb.h",
+      "$gen_dir/${proto_base}.pb.cc",
+      "$gen_dir/${proto_base}.pb.h",
+    ]
+    generated_sources += current_generated_sources
+
+    action("generate_grpc_proto_${proto_base}") {
+      script = "//foundation/appframework/debugger/scripts/protoc_wrapper.py"
+      args = [
+        "--output-dir=" + rebase_path(gen_dir, root_build_dir),
+        "--proto-file=" + rebase_path(proto_file, root_build_dir),
+      ]
+      if (proto_lite) {
+        args += [ "--lite" ]
+      }
+      inputs = [ proto_file ]
+      outputs = current_generated_sources
+    }
+  }
+
+  ohos_source_set(source_set_name) {
+    sources = generated_sources
+    public_configs = [ ":${source_set_name}_config" ]
+    deps = []
+    if (defined(invoker.deps)) {
+      deps += invoker.deps
+    }
+    foreach(proto_file, proto_files) {
+      proto_base = get_path_info(proto_file, "name")
+      deps += [ ":generate_grpc_proto_${proto_base}" ]
+    }
+  }
+
+  config("${source_set_name}_config") {
+    include_dirs = [ gen_dir ]
+  }
+}
