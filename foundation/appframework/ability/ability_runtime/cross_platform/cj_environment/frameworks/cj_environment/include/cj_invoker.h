@@ -36,6 +36,7 @@ struct CJRuntimeAPI {
     int (*InitCJLibrary)(const char*);
     void (*RegisterEventHandlerCallbacks)(PostTaskType, HasHigherPriorityType);
     void (*RegisterCJUncaughtExceptionHandler)(const CJUncaughtExceptionInfo& handle);
+    void (*CJ_MRT_DumpHeapSnapshot)(int);
 };
 } // namespace Keels
 
