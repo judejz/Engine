@@ -19,19 +19,13 @@ config("ffi_color_manager_native_config") {
   cflags_cc = [ "-std=c++17" ]
 }
 
-ohos_shared_library("cj_color_manager_ffi") {
+ohos_source_set("cj_color_manager_ffi") {
   public_configs = [ ":ffi_color_manager_native_config" ]
-
-  sanitize = {
-    cfi = true
-    cfi_cross_dso = true
-    cfi_vcall_icall_only = true
-    debug = false
-  }
 
   include_dirs = [
     "$graphic_2d_root/interfaces/inner_api/color_manager",
     "$graphic_2d_root/utils/color_manager/export",
+    "//foundation/arkui/interfaces/inner_api/cjffi/cj_ffi",
   ]
 
   if (!defined(defines)) {
@@ -39,12 +33,10 @@ ohos_shared_library("cj_color_manager_ffi") {
   }
 
   if (product_name != "ohos-sdk") {
-    deps = [ "$graphic_2d_root/utils/color_manager:color_manager" ]
-    external_deps = [
-      "hilog:libhilog",
-      "napi:ace_napi",
-      "napi:cj_bind_ffi",
-      "napi:cj_bind_native",
+    deps = [ "$graphic_2d_root/utils/color_manager:color_manager",
+       "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${target_os}",
+       "//foundation/arkui/interfaces:cj_bind_native",
+       "//foundation/arkui/interfaces:cj_bind_ffi_source",
     ]
     sources = [
       "cj_color_manager.cpp",
@@ -65,7 +57,7 @@ ohos_shared_library("cj_color_manager_ffi") {
     defines += [ "WINDOWS_PLATFORM" ]
   }
 
-  innerapi_tags = [ "platformsdk" ]
+  # innerapi_tags = [ "platformsdk" ]
   subsystem_name = "graphic"
   part_name = "graphic_2d"
 }
