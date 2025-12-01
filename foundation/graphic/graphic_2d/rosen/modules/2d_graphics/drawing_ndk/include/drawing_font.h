@@ -52,7 +52,7 @@ extern "C" {
  * @since 11
  * @version 1.0
  */
-Keels_Drawing_Font* Keels_Drawing_FontCreate(void);
+KEELS_EXPORT Keels_Drawing_Font* Keels_Drawing_FontCreate(void);
 
 /**
  * @brief Enumerates font hinting pattern.
@@ -183,7 +183,7 @@ Keels_Drawing_Typeface* Keels_Drawing_FontGetTypeface(Keels_Drawing_Font*);
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_FontSetTextSize(Keels_Drawing_Font*, float textSize);
+KEELS_EXPORT void Keels_Drawing_FontSetTextSize(Keels_Drawing_Font*, float textSize);
 
 /**
  * @brief Gets text size for an <b>Keels_Drawing_Font</b> object.
@@ -207,7 +207,8 @@ float Keels_Drawing_FontGetTextSize(const Keels_Drawing_Font*);
  * @since 12
  * @version 1.0
  */
-int Keels_Drawing_FontCountText(Keels_Drawing_Font*, const void* text, size_t byteLength, Keels_Drawing_TextEncoding encoding);
+int Keels_Drawing_FontCountText(
+    Keels_Drawing_Font*, const void* text, size_t byteLength, Keels_Drawing_TextEncoding encoding);
 
 /**
  * @brief Converts text into glyph indices.
@@ -273,8 +274,8 @@ Keels_Drawing_ErrorCode Keels_Drawing_FontMeasureSingleCharacter(
  * @since 12
  * @version 1.0
  */
-Keels_Drawing_ErrorCode Keels_Drawing_FontMeasureText(const Keels_Drawing_Font* font, const void* text, size_t byteLength,
-    Keels_Drawing_TextEncoding encoding, Keels_Drawing_Rect* bounds, float* textWidth);
+KEELS_EXPORT Keels_Drawing_ErrorCode Keels_Drawing_FontMeasureText(const Keels_Drawing_Font* font, const void* text,
+    size_t byteLength, Keels_Drawing_TextEncoding encoding, Keels_Drawing_Rect* bounds, float* textWidth);
 
 /**
  * @brief Enables or disables linearly scalable font for an <b>Keels_Drawing_Font</b> object.
@@ -321,7 +322,8 @@ void Keels_Drawing_FontSetTextSkewX(Keels_Drawing_Font*, float skewX);
 float Keels_Drawing_FontGetTextSkewX(const Keels_Drawing_Font*);
 
 /**
- * @brief Enables or disables to increase stroke width to approximate bold fonts for an <b>Keels_Drawing_Font</b> object.
+ * @brief Enables or disables to increase stroke width to approximate bold fonts for an <b>Keels_Drawing_Font</b>
+ * object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
@@ -329,7 +331,7 @@ float Keels_Drawing_FontGetTextSkewX(const Keels_Drawing_Font*);
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_FontSetFakeBoldText(Keels_Drawing_Font*, bool isFakeBoldText);
+KEELS_EXPORT void Keels_Drawing_FontSetFakeBoldText(Keels_Drawing_Font*, bool isFakeBoldText);
 
 /**
  * @brief Gets whether to increase the stroke width to approximate bold fonts.
@@ -438,7 +440,7 @@ Keels_Drawing_FontEdging Keels_Drawing_FontGetEdging(const Keels_Drawing_Font*);
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_FontDestroy(Keels_Drawing_Font*);
+KEELS_EXPORT void Keels_Drawing_FontDestroy(Keels_Drawing_Font*);
 
 /**
  * @brief Defines a run, supplies storage for the metrics of an <b>Keels_Drawing_Font</b>.

@@ -43,6 +43,7 @@ template("ace_ios_standard_source_set") {
       "//foundation/appframework/window_manager/utils/include",
       "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
       "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
+      "//prebuilts/build-tools/common/nodejs/node-v14.21.1-darwin-x64/include/node",
     ]
 
     sources = [
