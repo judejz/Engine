@@ -55,7 +55,7 @@ extern "C" {
  * @since 11
  * @version 1.0
  */
-Keels_Drawing_Rect* Keels_Drawing_RectCreate(float left, float top, float right, float bottom);
+KEELS_EXPORT Keels_Drawing_Rect* Keels_Drawing_RectCreate(float left, float top, float right, float bottom);
 
 /**
  * @brief If rect intersects other, sets rect to intersection.
@@ -145,7 +145,7 @@ float Keels_Drawing_RectGetLeft(Keels_Drawing_Rect*);
  * @since 12
  * @version 1.0
  */
-float Keels_Drawing_RectGetTop(Keels_Drawing_Rect*);
+KEELS_EXPORT float Keels_Drawing_RectGetTop(Keels_Drawing_Rect*);
 
 /**
  * @brief Get the right position of the rect.
@@ -177,7 +177,7 @@ float Keels_Drawing_RectGetBottom(Keels_Drawing_Rect*);
  * @since 12
  * @version 1.0
  */
-float Keels_Drawing_RectGetHeight(Keels_Drawing_Rect*);
+KEELS_EXPORT float Keels_Drawing_RectGetHeight(Keels_Drawing_Rect*);
 
 /* @brief Get the width position of the rect.
  *
@@ -208,7 +208,7 @@ void Keels_Drawing_RectCopy(Keels_Drawing_Rect* src, Keels_Drawing_Rect* dst);
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_RectDestroy(Keels_Drawing_Rect*);
+KEELS_EXPORT void Keels_Drawing_RectDestroy(Keels_Drawing_Rect*);
 
 #ifdef __cplusplus
 }
