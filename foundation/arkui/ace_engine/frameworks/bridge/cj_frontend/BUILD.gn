@@ -33,6 +33,17 @@ template("cj_frontend_source_set") {
       "//foundation/arkui/interfaces:ace_interfaces",
       "//foundation/arkui/interfaces:cj_bind_ffi_source",
     ]
+
+    include_dirs += [
+      "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+      "//foundation/arkui/interfaces/inner_api/cjffi",
+    ]
+    deps += [
+      "//foundation/multimedia/image_framework/frameworks/kits/cj:cj_image_ffi",
+      "//foundation/graphic/graphic_2d/utils/color_manager:color_manager",
+      "//utils/c_utils/base:utilsbase"
+    ]
+
     # external_deps = [
     #   # "ets_runtime:libark_jsruntime",
     #   "napi:ace_napi",
@@ -101,7 +112,7 @@ template("cj_frontend_source_set") {
       "interfaces/cj_ffi/cj_data_ffi.cpp",
       # "interfaces/cj_ffi/cj_data_panel_ffi.cpp",
       # "interfaces/cj_ffi/cj_datepicker_ffi.cpp",
-      # "interfaces/cj_ffi/cj_divider_ffi.cpp",
+      "interfaces/cj_ffi/cj_divider_ffi.cpp",
       # "interfaces/cj_ffi/cj_ellipse_ffi.cpp",
       "interfaces/cj_ffi/cj_flex_ffi.cpp",
       "interfaces/cj_ffi/cj_foreach_ffi.cpp",

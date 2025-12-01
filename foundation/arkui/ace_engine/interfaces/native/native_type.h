@@ -40,6 +40,8 @@
 
 #include "drawable_descriptor.h"
 
+#define KEELS_ARKUI_EXPORT __attribute__((visibility("default")))
+
 #ifdef __cplusplus
 extern "C" {
 #endif

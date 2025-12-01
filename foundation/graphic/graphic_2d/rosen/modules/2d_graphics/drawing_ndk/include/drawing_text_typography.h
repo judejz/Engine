@@ -897,7 +897,7 @@ Keels_Drawing_TypographyCreate* Keels_Drawing_CreateTypographyHandler(
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_DestroyTypographyHandler(Keels_Drawing_TypographyCreate*);
+KEELS_DRAWING_EXPORT void Keels_Drawing_DestroyTypographyHandler(Keels_Drawing_TypographyCreate*);
 
 /**
  * @brief Sets the text style.

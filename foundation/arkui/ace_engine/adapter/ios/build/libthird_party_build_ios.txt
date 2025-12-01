@@ -1,12 +1,2 @@
-{
-  global:
-    extern "C++" {
-      Keels_ArkUI_*;
-      Keels_Drawing_*;
-      Keels_Drawing_DestroyTypographyHandler;
-      Keels::Ace::Platform::KeelsPipelineInitializer::*;
-      Keels::Ace::Platform::WindowView::*;
-    };
-  local:
-    *;
-};
+_Keels_ArkUI_*
+_Keels_Drawing_*
