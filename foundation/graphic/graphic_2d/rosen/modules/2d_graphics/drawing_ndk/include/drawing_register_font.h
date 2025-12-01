@@ -54,7 +54,8 @@ extern "C" {
  * @since 11
  * @version 1.0
  */
-uint32_t Keels_Drawing_RegisterFont(Keels_Drawing_FontCollection*, const char* fontFamily, const char* familySrc);
+KEELS_DRAWING_EXPORT uint32_t Keels_Drawing_RegisterFont(
+    Keels_Drawing_FontCollection*, const char* fontFamily, const char* familySrc);
 
 /**
  * @brief Defines an <b>Keels_Drawing_RegisterFontBuffer</b>, which is used to register a customized font in the

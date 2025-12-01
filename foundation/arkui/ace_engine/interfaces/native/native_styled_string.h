@@ -38,6 +38,8 @@
 // should be careful this path is not same in SDK.
 #include "drawing_text_typography.h"
 
+#define KEELS_ARKUI_EXPORT __attribute__((visibility("default")))
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -57,7 +59,7 @@ typedef struct Keels_ArkUI_StyledString Keels_ArkUI_StyledString;
  * @return 创建指向ArkUI_StyledString对象的指针，异常返回空指针。
  * @since 12
  */
-Keels_ArkUI_StyledString* Keels_ArkUI_StyledString_Create(
+KEELS_ARKUI_EXPORT Keels_ArkUI_StyledString* Keels_ArkUI_StyledString_Create(
     Keels_Drawing_TypographyStyle* style, Keels_Drawing_FontCollection* collection);
 
 /**
@@ -66,7 +68,7 @@ Keels_ArkUI_StyledString* Keels_ArkUI_StyledString_Create(
  * @param handle 指向ArkUI_StyledString对象的指针。
  * @since 12
  */
-void Keels_ArkUI_StyledString_Destroy(Keels_ArkUI_StyledString* handle);
+KEELS_ARKUI_EXPORT void Keels_ArkUI_StyledString_Destroy(Keels_ArkUI_StyledString* handle);
 
 /**
  * @brief 将新的排版风格设置到当前格式化字符串样式栈顶。
@@ -75,7 +77,8 @@ void Keels_ArkUI_StyledString_Destroy(Keels_ArkUI_StyledString* handle);
  * @param style 指向Keels_Drawing_TextStyle对象的指针。
  * @since 12
  */
-void Keels_ArkUI_StyledString_PushTextStyle(Keels_ArkUI_StyledString* handle, Keels_Drawing_TextStyle* style);
+KEELS_ARKUI_EXPORT void Keels_ArkUI_StyledString_PushTextStyle(
+    Keels_ArkUI_StyledString* handle, Keels_Drawing_TextStyle* style);
 
 /**
  * @brief 基于当前格式化字符串样式设置对应的文本内容。
@@ -84,7 +87,7 @@ void Keels_ArkUI_StyledString_PushTextStyle(Keels_ArkUI_StyledString* handle, Ke
  * @param content 指向文本内容的指针。
  * @since 12
  */
-void Keels_ArkUI_StyledString_AddText(Keels_ArkUI_StyledString* handle, const char* content);
+KEELS_ARKUI_EXPORT void Keels_ArkUI_StyledString_AddText(Keels_ArkUI_StyledString* handle, const char* content);
 
 /**
  * @brief 将当前格式化字符串对象中栈顶样式出栈。
@@ -92,7 +95,7 @@ void Keels_ArkUI_StyledString_AddText(Keels_ArkUI_StyledString* handle, const ch
  * @param handle 指向ArkUI_StyledString对象的指针。
  * @since 12
  */
-void Keels_ArkUI_StyledString_PopTextStyle(Keels_ArkUI_StyledString* handle);
+KEELS_ARKUI_EXPORT void Keels_ArkUI_StyledString_PopTextStyle(Keels_ArkUI_StyledString* handle);
 
 /**
  * @brief 基于格式字符串对象创建指向Keels_Drawing_Typography对象的指针，用于提前进行文本测算排版。
@@ -101,7 +104,8 @@ void Keels_ArkUI_StyledString_PopTextStyle(Keels_ArkUI_StyledString* handle);
  * @return 指向Keels_Drawing_Typography对象的指针。
  * @since 12
  */
-Keels_Drawing_Typography* Keels_ArkUI_StyledString_CreateTypography(Keels_ArkUI_StyledString* handle);
+KEELS_ARKUI_EXPORT Keels_Drawing_Typography* Keels_ArkUI_StyledString_CreateTypography(
+    Keels_ArkUI_StyledString* handle);
 
 /**
  * @brief 设置占位符。
@@ -110,7 +114,8 @@ Keels_Drawing_Typography* Keels_ArkUI_StyledString_CreateTypography(Keels_ArkUI_
  * @param placeholder 指向OH_Drawing_PlaceholderSpan对象的指针。
  * @since 12
  */
-void Keels_ArkUI_StyledString_AddPlaceholder(Keels_ArkUI_StyledString* handle, Keels_Drawing_PlaceholderSpan* placeholder);
+void Keels_ArkUI_StyledString_AddPlaceholder(
+    Keels_ArkUI_StyledString* handle, Keels_Drawing_PlaceholderSpan* placeholder);
 
 #ifdef __cplusplus
 };
