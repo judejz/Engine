@@ -19,7 +19,7 @@
 
 #include "cj_lambda.h"
 #include "ffi_remote_data.h"
-// #include "pixel_map_impl.h"  // [TODO] support pixelMap
+// #include "pixel_map_impl.h"
 
 #include "bridge/cj_frontend/cppview/canvas_path.h"
 #include "bridge/cj_frontend/cppview/canvas_renderer.h"
@@ -877,7 +877,6 @@ void FfiOHOSAceFrameworkRenderingContextDrawImage(int64_t contextId, const char*
 #endif
 }
 
-// [TODO] support pixelMap
 // void FfiOHOSAceFrameworkRenderingContextDrawImageWithPixelMap(
 //     int64_t contextId, int64_t pixelMapId, NativeImageInfo imageInfo)
 // {
