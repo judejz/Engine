@@ -36,6 +36,13 @@
       cJSON_GetObjectItem;
       cJSON_ParseWithLength;
 
+      Keels_Drawing*;
+      CJ_ColorMgrGetColorSpaceName;
+      CJ_ColorMgrGetWhitePoint;
+      CJ_ColorMgrGetGamma;
+      CJ_GetResourceManagerStageMode;
+      CJ_GetRawFileContent;
+
       FFI*;
       Ffi*;
       RegisterCJAbilityStageFuncs;

@@ -51,21 +51,21 @@ int64_t FFIAbilityGetAbilityContext(AbilityHandle abilityHandle)
     return cjContext->GetID();
 }
 
-// void FFIAbilityContextGetFilesDir(int64_t id, void(*accept)(const char*))
-// {
-//     auto cjContext = FFI::FFIData::GetData<CJAbilityContext>(id);
-//     if (cjContext == nullptr) {
-//         TAG_LOGE(AAFwkTag::CONTEXT, "null cjContext");
-//         return;
-//     }
-//     auto context = cjContext->GetAbilityContext();
-//     if (context == nullptr) {
-//         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
-//         return;
-//     }
-//     auto filesDir = context->GetFilesDir();
-//     accept(filesDir.c_str());
-// }
+void FFIAbilityContextGetFilesDir(int64_t id, void (*accept)(const char*))
+{
+    auto cjContext = FFI::FFIData::GetData<CJAbilityContext>(id);
+    if (cjContext == nullptr) {
+        HILOG_ERROR("null cjContext");
+        return;
+    }
+    auto context = cjContext->GetAbilityContext();
+    if (context == nullptr) {
+        HILOG_ERROR("null context");
+        return;
+    }
+    auto filesDir = context->GetFilesDir();
+    accept(filesDir.c_str());
+}
 }
 } // namespace Platform
 } // namespace AbilityRuntime
