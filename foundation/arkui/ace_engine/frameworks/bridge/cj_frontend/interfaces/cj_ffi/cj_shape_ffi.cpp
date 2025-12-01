@@ -22,10 +22,7 @@
 #ifdef SHAPE_SUPPORTED
 #include "core/components_ng/pattern/shape/shape_model_ng.h"
 #endif
-// [TODO] support pixelMap
-// #ifndef _NON_OHOS_
 // #include "foundation/multimedia/image_framework/frameworks/kits/cj/include/pixel_map_impl.h"
-// #endif
 
 using namespace Keels::Ace;
 
@@ -53,8 +50,6 @@ void FfiOHOSAceFrameworkShapeCreate()
 void FfiOHOSAceFrameworkShapeCreateWithPixelMap(int64_t pixelMapId)
 {
 #ifdef SHAPE_SUPPORTED
-// [TODO] support pixelMap
-// #ifndef _NON_OHOS_
 //     ShapeModel::GetInstance()->Create();
 //     ViewAbstractModel::GetInstance()->SetFocusable(true);
 //     RefPtr<PixelMap> pixMapOhos = nullptr;
@@ -80,7 +75,6 @@ void FfiOHOSAceFrameworkShapeCreateWithPixelMap(int64_t pixelMapId)
 //         }
 //     } while (false);
 //     ShapeModel::GetInstance()->InitBox(pixMapOhos);
-// #endif
 #endif
 }
 

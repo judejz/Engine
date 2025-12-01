@@ -14,11 +14,10 @@
  */
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_image_ffi.h"
-// [TODO] support pixelMap
-// #ifndef __NON_OHOS__
-// #include "pixel_map_impl.h"
-// #endif
+
 #include "cj_lambda.h"
+#include "pixel_map_impl.h"
+
 #include "core/components_ng/pattern/image/image_model_ng.h"
 
 using namespace Keels::Ace::Framework;
@@ -52,25 +51,22 @@ void FfiOHOSAceFrameworkImageCreateWithUrl(const char* url)
 
 void FfiOHOSAceFrameworkImageCreateWithPixelMap(int64_t id)
 {
-    // [TODO] support pixelMap
-    // #ifndef __NON_OHOS__
-    //     std::string bundleName;
-    //     std::string moduleName;
-    //     auto instance = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(id);
-    //     if (!instance) {
-    //         LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
-    //         return;
-    //     }
-    //     std::shared_ptr<Keels::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
-    //     RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
-    //     ImageInfoConfig imageInfoConfig;
-    //     imageInfoConfig.src = nullptr;
-    //     imageInfoConfig.bundleName = "";
-    //     imageInfoConfig.moduleName = "";
-    //     imageInfoConfig.isUriPureNumber = false;
-    //     imageInfoConfig.isImageSpan = false;
-    //     ImageModel::GetInstance()->Create(imageInfoConfig, pixelMapRef);
-    // #endif
+    std::string bundleName;
+    std::string moduleName;
+    auto instance = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(id);
+    if (!instance) {
+        LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
+        return;
+    }
+    std::shared_ptr<Keels::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
+    RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
+    ImageInfoConfig imageInfoConfig;
+    imageInfoConfig.src = nullptr;
+    imageInfoConfig.bundleName = "";
+    imageInfoConfig.moduleName = "";
+    imageInfoConfig.isUriPureNumber = false;
+    imageInfoConfig.isImageSpan = false;
+    ImageModel::GetInstance()->Create(imageInfoConfig, pixelMapRef);
 }
 
 void FfiOHOSAceFrameworkImageCreateWithContent(int32_t imageContent)
@@ -92,8 +88,6 @@ void FfiOHOSAceFrameworkImageSetAlt(const char* url)
 
 void FfiOHOSAceFrameworkImageSetAltWithPixelMap(int64_t pixelMapId)
 {
-    // [TODO] support pixelMap
-    // #ifndef __NON_OHOS__
     //     auto instance = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(pixelMapId);
     //     if (!instance) {
     //         LOGE("[PixelMap] instance not exist %{public}" PRId64, pixelMapId);
@@ -103,7 +97,6 @@ void FfiOHOSAceFrameworkImageSetAltWithPixelMap(int64_t pixelMapId)
     //     RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
     //     auto srcInfo = ImageSourceInfo(pixelMapRef);
     //     ImageModel::GetInstance()->SetAlt(srcInfo);
-    // #endif
 }
 
 CJ_EXPORT void FfiOHOSAceFrameworkImageSetBorderRadius()
