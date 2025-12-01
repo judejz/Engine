@@ -80,7 +80,7 @@ typedef enum {
  * @since 11
  * @version 1.0
  */
-Keels_Drawing_RoundRect* Keels_Drawing_RoundRectCreate(const Keels_Drawing_Rect*, float xRad, float yRad);
+KEELS_DRAWING_EXPORT Keels_Drawing_RoundRect* Keels_Drawing_RoundRectCreate(const Keels_Drawing_Rect*, float xRad, float yRad);
 
 /**
  * @brief Sets the radiusX and radiusY for a specific corner position.
@@ -114,7 +114,7 @@ Keels_Drawing_Corner_Radii Keels_Drawing_RoundRectGetCorner(Keels_Drawing_RoundR
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_RoundRectDestroy(Keels_Drawing_RoundRect*);
+KEELS_DRAWING_EXPORT void Keels_Drawing_RoundRectDestroy(Keels_Drawing_RoundRect*);
 
 /**
  * @brief Translates round rect by (dx, dy).
