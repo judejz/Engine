@@ -29,12 +29,12 @@ ohos_shared_library("libkeels_android") {
   if (!third_party_build) {
     deps += [
       "$ace_root/frameworks/bridge/cj_frontend:cj_frontend_source_set_android",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk:drawing_ndk_source_android",
     ]
     version_script = "libkeels_android.map"
   } else {
     deps += [
       "$ace_root/interfaces/native:ace_static_ndk",
-      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk:drawing_static_ndk",
     ]
     ldflags = [
       "-Wl,--undefined=OH_Drawing_TypographyPaint",
