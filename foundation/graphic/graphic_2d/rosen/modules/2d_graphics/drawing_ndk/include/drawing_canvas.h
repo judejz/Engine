@@ -69,7 +69,7 @@ typedef enum {
  * @since 8
  * @version 1.0
  */
-Keels_Drawing_Canvas* Keels_Drawing_CanvasCreate(void);
+KEELS_DRAWING_EXPORT Keels_Drawing_Canvas* Keels_Drawing_CanvasCreate(void);
 
 /**
  * @brief Destroys an <b>Keels_Drawing_Canvas</b> object and reclaims the memory occupied by the object.
@@ -79,7 +79,7 @@ Keels_Drawing_Canvas* Keels_Drawing_CanvasCreate(void);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasDestroy(Keels_Drawing_Canvas*);
+KEELS_DRAWING_EXPORT void Keels_Drawing_CanvasDestroy(Keels_Drawing_Canvas*);
 
 /**
  * @brief Binds a bitmap to a canvas so that the content drawn on the canvas
@@ -91,7 +91,7 @@ void Keels_Drawing_CanvasDestroy(Keels_Drawing_Canvas*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasBind(Keels_Drawing_Canvas*, Keels_Drawing_Bitmap*);
+KEELS_DRAWING_EXPORT void Keels_Drawing_CanvasBind(Keels_Drawing_Canvas*, Keels_Drawing_Bitmap*);
 
 /**
  * @brief Attaches a pen to a canvas so that the canvas will use the style and color of the pen to outline a shape.
@@ -124,7 +124,7 @@ void Keels_Drawing_CanvasDetachPen(Keels_Drawing_Canvas*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasAttachBrush(Keels_Drawing_Canvas*, const Keels_Drawing_Brush*);
+KEELS_DRAWING_EXPORT void Keels_Drawing_CanvasAttachBrush(Keels_Drawing_Canvas*, const Keels_Drawing_Brush*);
 
 /**
  * @brief Detaches the brush from a canvas so that the canvas will not use the style
@@ -341,7 +341,7 @@ void Keels_Drawing_CanvasDrawBitmapRect(Keels_Drawing_Canvas*, const Keels_Drawi
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_CanvasDrawRect(Keels_Drawing_Canvas*, const Keels_Drawing_Rect*);
+KEELS_DRAWING_EXPORT void Keels_Drawing_CanvasDrawRect(Keels_Drawing_Canvas*, const Keels_Drawing_Rect*);
 
 /**
  * @brief Draws a circle.
@@ -404,7 +404,7 @@ void Keels_Drawing_CanvasDrawArc(Keels_Drawing_Canvas*, const Keels_Drawing_Rect
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_CanvasDrawRoundRect(Keels_Drawing_Canvas*, const Keels_Drawing_RoundRect*);
+KEELS_DRAWING_EXPORT void Keels_Drawing_CanvasDrawRoundRect(Keels_Drawing_Canvas*, const Keels_Drawing_RoundRect*);
 
 /**
  * @brief Draws a single character.
@@ -436,7 +436,7 @@ Keels_Drawing_ErrorCode Keels_Drawing_CanvasDrawSingleCharacter(
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_CanvasDrawTextBlob(Keels_Drawing_Canvas*, const Keels_Drawing_TextBlob*, float x, float y);
+KEELS_DRAWING_EXPORT void Keels_Drawing_CanvasDrawTextBlob(Keels_Drawing_Canvas*, const Keels_Drawing_TextBlob*, float x, float y);
 
 /**
  * @brief Enumerates clip op.
@@ -670,7 +670,7 @@ void Keels_Drawing_CanvasDrawShadow(Keels_Drawing_Canvas*, Keels_Drawing_Path*, 
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasClear(Keels_Drawing_Canvas*, uint32_t color);
+KEELS_DRAWING_EXPORT void Keels_Drawing_CanvasClear(Keels_Drawing_Canvas*, uint32_t color);
 
 /**
  * @brief Sets matrix of canvas.

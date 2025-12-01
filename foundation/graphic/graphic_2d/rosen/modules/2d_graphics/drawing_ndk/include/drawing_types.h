@@ -40,6 +40,8 @@
 #include <stdint.h>
 #include <stddef.h>
 
+#define KEELS_DRAWING_EXPORT __attribute__((visibility("default")))
+
 #ifdef __cplusplus
 extern "C" {
 #endif
