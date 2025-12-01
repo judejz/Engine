@@ -100,10 +100,8 @@ struct RectParams {
 CJ_EXPORT void FfiOHOSAceFrameworkCanvasCreate(int64_t contextId);
 CJ_EXPORT void FfiOHOSAceFrameworkCanvasOnReady(void (*callback)());
 
-// Rendering Context Create
 CJ_EXPORT int64_t FfiOHOSAceFrameworkRenderingContextCtor(bool antialias);
 
-// Rendering Context Attribute
 CJ_EXPORT void FfiOHOSAceFrameworkRenderingContextSetFillStyle(int64_t selfId, uint32_t colorValue);
 CJ_EXPORT void FfiOHOSAceFrameworkRenderingContextSetFillStyleByGradient(int64_t selfId, int64_t gradientId);
 CJ_EXPORT void FfiOHOSAceFrameworkRenderingContextSetLineWidth(int64_t selfId, double lineWidth);
@@ -171,7 +169,6 @@ CJ_EXPORT int64_t FfiOHOSAceFrameworkRenderingContextCreateRadialGradient(
     int64_t selfId, double x0, double y0, double r0, double x1, double y1, double r1);
 CJ_EXPORT void FfiOHOSAceFrameworkRenderingContextDrawImage(
     int64_t contextId, const char* src, NativeImageInfo imageInfo);
-// [TODO] support pixelMap
 // CJ_EXPORT void FfiOHOSAceFrameworkRenderingContextDrawImageWithPixelMap(
 //     int64_t contextId, int64_t pixelMapId, NativeImageInfo imageInfo);
 // CJ_EXPORT int64_t FfiOHOSAceFrameworkRenderingContextGetPixelMap(
@@ -179,10 +176,8 @@ CJ_EXPORT void FfiOHOSAceFrameworkRenderingContextDrawImage(
 CJ_EXPORT int64_t FfiOHOSAceFrameworkRenderingContextTransferToImageBitmap(int64_t selfId);
 CJ_EXPORT void FfiOHOSAceFrameworkRenderingContextTransferFromImageBitmap(int64_t selfId, int64_t id);
 
-// canvas_gradient
 CJ_EXPORT void FfiOHOSAceFrameworkCanvasGradientAddColorStop(int64_t selfId, double offset, uint32_t color);
 
-// Canvas Path2d
 CJ_EXPORT int64_t FfiOHOSAceFrameworkCanvasPathCtor();
 CJ_EXPORT int64_t FfiOHOSAceFrameworkCanvasPathCtorWithPath(const char* path);
 CJ_EXPORT void FfiOHOSAceFrameworkCanvasPathAddPath(int64_t selfId, int64_t pathId);

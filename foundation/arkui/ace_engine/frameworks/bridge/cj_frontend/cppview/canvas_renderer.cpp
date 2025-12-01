@@ -384,7 +384,6 @@ void NativeCanvasRenderer::DrawImage(const CanvasImage& image)
     renderingContext2DModel_->DrawImage(imageInfo);
 }
 
-// [TODO] support pixelMap
 // void NativeCanvasRenderer::DrawImage(const RefPtr<Keels::Ace::PixelMap>& pixelMap, const CanvasImage& image)
 // {
 //     ImageInfo imageInfo;
@@ -407,7 +406,6 @@ std::unique_ptr<ImageData> NativeCanvasRenderer::GetImageData(
     return canvasData;
 }
 
-// [TODO] support pixelMap
 // int64_t NativeCanvasRenderer::GetPixelMap(double left, double top, double width, double height)
 // {
 //     auto finalHeight = static_cast<uint32_t>(std::abs(height));

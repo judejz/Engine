@@ -40,6 +40,8 @@
 
 #include "drawable_descriptor.h"
 
+#define KEELS_EXPORT __attribute__((visibility("default")))
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -2205,8 +2207,8 @@ void Keels_ArkUI_LayoutConstraint_SetPercentReferenceWidth(Keels_ArkUI_LayoutCon
 void Keels_ArkUI_LayoutConstraint_SetPercentReferenceHeight(Keels_ArkUI_LayoutConstraint* Constraint, int32_t value);
 
 /**
- * @brief Obtains the pointer to a canvas for drawing, which can be converted into the <b>Keels_Drawing_Canvas</b> pointer
- * in the <b>Drawing</b> module.
+ * @brief Obtains the pointer to a canvas for drawing, which can be converted into the <b>Keels_Drawing_Canvas</b>
+ * pointer in the <b>Drawing</b> module.
  *
  * @param context Indicates the pointer to the drawing context.
  * @return Returns the pointer to the canvas for drawing.
@@ -2308,7 +2310,8 @@ int32_t Keels_ArkUI_WaterFlowSectionOption_GetCrossCount(Keels_ArkUI_WaterFlowSe
  * @param columnGap Indicates the gap between columns to set.
  * @since 12
  */
-void Keels_ArkUI_WaterFlowSectionOption_SetColumnGap(Keels_ArkUI_WaterFlowSectionOption* option, int32_t index, float columnGap);
+void Keels_ArkUI_WaterFlowSectionOption_SetColumnGap(
+    Keels_ArkUI_WaterFlowSectionOption* option, int32_t index, float columnGap);
 
 /**
  * @brief Obtains the gap between columns in the water flow section that matches the specified index.
@@ -2328,7 +2331,8 @@ float Keels_ArkUI_WaterFlowSectionOption_GetColumnGap(Keels_ArkUI_WaterFlowSecti
  * @param rowGap Indicates the gap between rows to set.
  * @since 12
  */
-void Keels_ArkUI_WaterFlowSectionOption_SetRowGap(Keels_ArkUI_WaterFlowSectionOption* option, int32_t index, float rowGap);
+void Keels_ArkUI_WaterFlowSectionOption_SetRowGap(
+    Keels_ArkUI_WaterFlowSectionOption* option, int32_t index, float rowGap);
 
 /**
  * @brief Obtains the gap between rows in the water flow section that matches the specified index.
@@ -2351,8 +2355,8 @@ float Keels_ArkUI_WaterFlowSectionOption_GetRowGap(Keels_ArkUI_WaterFlowSectionO
  * @param marginLeft Indicates the left margin of the water flow section.
  * @since 12
  */
-void Keels_ArkUI_WaterFlowSectionOption_SetMargin(Keels_ArkUI_WaterFlowSectionOption* option, int32_t index, float marginTop,
-    float marginRight, float marginBottom, float marginLeft);
+void Keels_ArkUI_WaterFlowSectionOption_SetMargin(Keels_ArkUI_WaterFlowSectionOption* option, int32_t index,
+    float marginTop, float marginRight, float marginBottom, float marginLeft);
 
 /**
  * @brief Obtains the margins of the water flow section that matches the specified index.
@@ -2362,7 +2366,8 @@ void Keels_ArkUI_WaterFlowSectionOption_SetMargin(Keels_ArkUI_WaterFlowSectionOp
  * @return Returns the margins.
  * @since 12
  */
-Keels_ArkUI_Margin Keels_ArkUI_WaterFlowSectionOption_GetMargin(Keels_ArkUI_WaterFlowSectionOption* option, int32_t index);
+Keels_ArkUI_Margin Keels_ArkUI_WaterFlowSectionOption_GetMargin(
+    Keels_ArkUI_WaterFlowSectionOption* option, int32_t index);
 
 /**
  * @brief 通过FlowItem分组配置信息根据flowItemIndex获取指定Item的主轴大小。
@@ -2423,7 +2428,8 @@ void Keels_ArkUI_GuidelineOption_SetId(Keels_ArkUI_GuidelineOption* guideline, c
  * @param index auxiliary line index value.
  * @since 12
  */
-void Keels_ArkUI_GuidelineOption_SetDirection(Keels_ArkUI_GuidelineOption* guideline, Keels_ArkUI_Axis value, int32_t index);
+void Keels_ArkUI_GuidelineOption_SetDirection(
+    Keels_ArkUI_GuidelineOption* guideline, Keels_ArkUI_Axis value, int32_t index);
 
 /**
  * @brief Set the distance from the left or top of the container.
@@ -2531,7 +2537,8 @@ void Keels_ArkUI_BarrierOption_SetDirection(
  * @param index Barrier index value.
  * @since 12
  */
-void Keels_ArkUI_BarrierOption_SetReferencedId(Keels_ArkUI_BarrierOption* barrierStyle, const char* value, int32_t index);
+void Keels_ArkUI_BarrierOption_SetReferencedId(
+    Keels_ArkUI_BarrierOption* barrierStyle, const char* value, int32_t index);
 
 /**
  * @brief Get the Id of the barrier.
@@ -2551,7 +2558,8 @@ const char* Keels_ArkUI_BarrierOption_GetId(Keels_ArkUI_BarrierOption* barrierSt
  * @return The direction of the barrier.
  * @since 12
  */
-Keels_ArkUI_BarrierDirection Keels_ArkUI_BarrierOption_GetDirection(Keels_ArkUI_BarrierOption* barrierStyle, int32_t index);
+Keels_ArkUI_BarrierDirection Keels_ArkUI_BarrierOption_GetDirection(
+    Keels_ArkUI_BarrierOption* barrierStyle, int32_t index);
 
 /**
  * @brief Get the dependent components of the barrier.
@@ -2691,7 +2699,8 @@ const char* Keels_ArkUI_AlignmentRuleOption_GetStartId(Keels_ArkUI_AlignmentRule
  * @return The alignment of the parameters.
  * @since 12
  */
-Keels_ArkUI_HorizontalAlignment Keels_ArkUI_AlignmentRuleOption_GetStartAlignment(Keels_ArkUI_AlignmentRuleOption* option);
+Keels_ArkUI_HorizontalAlignment Keels_ArkUI_AlignmentRuleOption_GetStartAlignment(
+    Keels_ArkUI_AlignmentRuleOption* option);
 
 /**
  * @brief Get the end alignment parameter.
@@ -2709,7 +2718,8 @@ const char* Keels_ArkUI_AlignmentRuleOption_GetEndId(Keels_ArkUI_AlignmentRuleOp
  * @return The alignment of the end-aligned parameter.
  * @since 12
  */
-Keels_ArkUI_HorizontalAlignment Keels_ArkUI_AlignmentRuleOption_GetEndAlignment(Keels_ArkUI_AlignmentRuleOption* option);
+Keels_ArkUI_HorizontalAlignment Keels_ArkUI_AlignmentRuleOption_GetEndAlignment(
+    Keels_ArkUI_AlignmentRuleOption* option);
 
 /**
  * @brief Gets the parameters of horizontal center alignment.
@@ -2727,7 +2737,8 @@ const char* Keels_ArkUI_AlignmentRuleOption_GetCenterIdHorizontal(Keels_ArkUI_Al
  * @return The alignment of the horizontally centered alignment parameter.
  * @since 12
  */
-Keels_ArkUI_HorizontalAlignment Keels_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizontal(Keels_ArkUI_AlignmentRuleOption* option);
+Keels_ArkUI_HorizontalAlignment Keels_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizontal(
+    Keels_ArkUI_AlignmentRuleOption* option);
 
 /**
  * @brief Get the top-aligned parameters.
@@ -2763,7 +2774,8 @@ const char* Keels_ArkUI_AlignmentRuleOption_GetBottomId(Keels_ArkUI_AlignmentRul
  * @return The alignment of the bottom-aligned parameter.
  * @since 12
  */
-Keels_ArkUI_VerticalAlignment Keels_ArkUI_AlignmentRuleOption_GetBottomAlignment(Keels_ArkUI_AlignmentRuleOption* option);
+Keels_ArkUI_VerticalAlignment Keels_ArkUI_AlignmentRuleOption_GetBottomAlignment(
+    Keels_ArkUI_AlignmentRuleOption* option);
 
 /**
  * @brief Gets the parameters of vertical center alignment.
@@ -2781,7 +2793,8 @@ const char* Keels_ArkUI_AlignmentRuleOption_GetCenterIdVertical(Keels_ArkUI_Alig
  * @return The alignment of the vertical center alignment parameter.
  * @since 12
  */
-Keels_ArkUI_VerticalAlignment Keels_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(Keels_ArkUI_AlignmentRuleOption* option);
+Keels_ArkUI_VerticalAlignment Keels_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(
+    Keels_ArkUI_AlignmentRuleOption* option);
 
 /**
  * @brief Get the bias value in the horizontal direction.
@@ -3060,7 +3073,8 @@ void Keels_ArkUI_ListItemSwipeActionItem_Dispose(Keels_ArkUI_ListItemSwipeAction
  * @param node Layout information.
  * @since 12
  */
-void Keels_ArkUI_ListItemSwipeActionItem_SetContent(Keels_ArkUI_ListItemSwipeActionItem* item, Keels_ArkUI_NodeHandle node);
+void Keels_ArkUI_ListItemSwipeActionItem_SetContent(
+    Keels_ArkUI_ListItemSwipeActionItem* item, Keels_ArkUI_NodeHandle node);
 
 /**
  * @brief Set the threshold for long-distance sliding deletion distance of components.
@@ -3069,7 +3083,8 @@ void Keels_ArkUI_ListItemSwipeActionItem_SetContent(Keels_ArkUI_ListItemSwipeAct
  * @param distance Component long-distance sliding deletion distance threshold.
  * @since 12
  */
-void Keels_ArkUI_ListItemSwipeActionItem_SetActionAreaDistance(Keels_ArkUI_ListItemSwipeActionItem* item, float distance);
+void Keels_ArkUI_ListItemSwipeActionItem_SetActionAreaDistance(
+    Keels_ArkUI_ListItemSwipeActionItem* item, float distance);
 
 /**
  * @brief Obtain the threshold for long-distance sliding deletion distance of components.
@@ -3087,7 +3102,8 @@ float Keels_ArkUI_ListItemSwipeActionItem_GetActionAreaDistance(Keels_ArkUI_List
  * @param callback Callback Events.
  * @since 12
  */
-void Keels_ArkUI_ListItemSwipeActionItem_SetOnEnterActionArea(Keels_ArkUI_ListItemSwipeActionItem* item, void (*callback)());
+void Keels_ArkUI_ListItemSwipeActionItem_SetOnEnterActionArea(
+    Keels_ArkUI_ListItemSwipeActionItem* item, void (*callback)());
 
 /**
  * @brief Set the event triggered when a sliding entry enters the deletion area.
@@ -3127,7 +3143,8 @@ void Keels_ArkUI_ListItemSwipeActionItem_SetOnActionWithUserData(
  * @param callback Callback Events.
  * @since 12
  */
-void Keels_ArkUI_ListItemSwipeActionItem_SetOnExitActionArea(Keels_ArkUI_ListItemSwipeActionItem* item, void (*callback)());
+void Keels_ArkUI_ListItemSwipeActionItem_SetOnExitActionArea(
+    Keels_ArkUI_ListItemSwipeActionItem* item, void (*callback)());
 
 /**
  * @brief Set the event triggered when a sliding entry exits the deletion area.
@@ -3160,8 +3177,8 @@ void Keels_ArkUI_ListItemSwipeActionItem_SetOnStateChange(
  *        swipeActionState The changed state.
  * @since 12
  */
-void Keels_ArkUI_ListItemSwipeActionItem_SetOnStateChangeWithUserData(Keels_ArkUI_ListItemSwipeActionItem* item, void* userData,
-    void (*callback)(Keels_ArkUI_ListItemSwipeActionState swipeActionState, void* userData));
+void Keels_ArkUI_ListItemSwipeActionItem_SetOnStateChangeWithUserData(Keels_ArkUI_ListItemSwipeActionItem* item,
+    void* userData, void (*callback)(Keels_ArkUI_ListItemSwipeActionState swipeActionState, void* userData));
 
 /**
  * @brief Create a configuration item for the ListitemSwipeActionOption interface settings.

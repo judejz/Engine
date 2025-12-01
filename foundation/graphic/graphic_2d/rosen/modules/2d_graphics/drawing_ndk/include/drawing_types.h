@@ -37,8 +37,10 @@
  * @version 1.0
  */
 
-#include <stdint.h>
 #include <stddef.h>
+#include <stdint.h>
+
+#define KEELS_EXPORT __attribute__((visibility("default")))
 
 #ifdef __cplusplus
 extern "C" {
