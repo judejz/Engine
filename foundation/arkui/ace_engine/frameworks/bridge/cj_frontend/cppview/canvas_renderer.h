@@ -17,7 +17,7 @@
 #define FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_CAVANS_RENDERER_H
 
 #include "ffi_remote_data.h"
-// #include "pixel_map_impl.h"  // [TODO] support pixelMap
+// #include "pixel_map_impl.h" 
 
 #include "base/memory/referenced.h"
 #include "bridge/cj_frontend/cppview/canvas_gradient.h"
@@ -97,10 +97,10 @@ public:
     int64_t CreateLinearGradient(double x0, double y0, double x1, double y1);
     int64_t CreateRadialGradient(double x0, double y0, double r0, double x1, double y1, double r1);
     void DrawImage(const CanvasImage& image);
-    // void DrawImage(const RefPtr<Keels::Ace::PixelMap>& pixelMap, const CanvasImage& image);   // [TODO] support
+    // void DrawImage(const RefPtr<Keels::Ace::PixelMap>& pixelMap, const CanvasImage& image);
     // pixelMap
     std::unique_ptr<ImageData> GetImageData(double fLeft, double fTop, double fWidth, double fHeight);
-    // int64_t GetPixelMap(double left, double top, double width, double height);   // [TODO] support pixelMap
+    // int64_t GetPixelMap(double left, double top, double width, double height);
 
 private:
     bool antialias_ = false;

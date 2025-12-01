@@ -14,8 +14,8 @@
  */
 
 #include "resource_manager_ffi.h"
-#include <vector>
 #include "utils.h"
+#include <vector>
 
 using namespace Keels::FFI;
 using namespace Keels::Global::Resource;
@@ -30,9 +30,9 @@ void ClearCharPointer(char** ptr, int count)
     }
 }
 
-CArrString VectorToCArrString(std::vector<std::string>& vec, int32_t &code)
+CArrString VectorToCArrString(std::vector<std::string>& vec, int32_t& code)
 {
-    CArrString ret = { .head = nullptr, .size = 0};
+    CArrString ret = { .head = nullptr, .size = 0 };
     if (vec.size() == 0) {
         return ret;
     }
@@ -55,7 +55,7 @@ CArrString VectorToCArrString(std::vector<std::string>& vec, int32_t &code)
     return ret;
 }
 
-int64_t CJ_GetResourceManagerStageMode(Keels::AbilityRuntime::Context* context)
+int64_t CJ_GetResourceManagerStageMode(Keels::AbilityRuntime::Platform::Context* context)
 {
     if (context == nullptr) {
         return ERR_INVALID_INSTANCE_CODE;
@@ -76,7 +76,7 @@ int32_t CJ_CloseRawFd(int64_t id, const char* path)
     return instance->CloseRawFd(path);
 }
 
-int32_t CJ_GetRawFd(int64_t id, const char* rawFileName, ResourceManager::RawFileDescriptor &descriptor)
+int32_t CJ_GetRawFd(int64_t id, const char* rawFileName, ResourceManager::RawFileDescriptor& descriptor)
 {
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
     if (!instance) {
@@ -85,7 +85,7 @@ int32_t CJ_GetRawFd(int64_t id, const char* rawFileName, ResourceManager::RawFil
     return instance->GetRawFd(rawFileName, descriptor);
 }
 
-void CopyUI8Arr(RetDataCArrUI8 &ret, std::unique_ptr<uint8_t[]> &data, size_t len)
+void CopyUI8Arr(RetDataCArrUI8& ret, std::unique_ptr<uint8_t[]>& data, size_t len)
 {
     if (len <= 0) {
         LOGE("Wrong data size!")
@@ -106,7 +106,7 @@ void CopyUI8Arr(RetDataCArrUI8 &ret, std::unique_ptr<uint8_t[]> &data, size_t le
 RetDataCArrUI8 CJ_GetRawFileContent(int64_t id, const char* path)
 {
     LOGI("CJ_GetRawFileContent start");
-    RetDataCArrUI8 ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = { .head = nullptr, .size = 0} };
+    RetDataCArrUI8 ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = { .head = nullptr, .size = 0 } };
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
     if (!instance) {
         LOGE("ResourceManager instance not exist %{public}" PRId64, id);
@@ -138,7 +138,7 @@ RetDataCArrString CJ_GetRawFileList(int64_t id, const char* path)
     return ret;
 }
 
-int32_t CJ_AddResource(int64_t id, const char *path)
+int32_t CJ_AddResource(int64_t id, const char* path)
 {
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
     if (!instance) {
@@ -147,7 +147,7 @@ int32_t CJ_AddResource(int64_t id, const char *path)
     return instance->AddResource(path);
 }
 
-int32_t CJ_RemoveResource(int64_t id, const char *path)
+int32_t CJ_RemoveResource(int64_t id, const char* path)
 {
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
     if (!instance) {
@@ -182,18 +182,22 @@ RetDataCString CJ_GetPluralStringValueByResource(int64_t id, CResource resource,
         return ret;
     }
     Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
-        .moduleName = std::string(resource.moduleName), .id = resource.id };
+        .moduleName = std::string(resource.moduleName),
+        .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
     if (!instance->GetHapResourceManager(res, resMgr, resId)) {
-        LOGE("ResourceManager CJ_GetPluralStringValueByResource failed at GetHapResourceManager");
+        LOGE("ResourceManager CJ_GetPluralStringValueByResource failed at "
+             "GetHapResourceManager");
         ret.code = RState::ERROR_CODE_RES_NOT_FOUND_BY_ID;
         return ret;
     }
     std::string value;
     ret.code = resMgr->GetPluralStringByIdFormat(value, resId, num, num);
     if (ret.code != RState::SUCCESS) {
-        LOGE("ResourceManagerImpl::GetPluralStringByIdFormat failed %{public}" PRIu32, ret.code);
+        LOGE("ResourceManagerImpl::GetPluralStringByIdFormat failed "
+             "%{public}" PRIu32,
+            ret.code);
         return ret;
     }
     LOGI("ResourceManagerImpl::GetPluralStringByIdFormat success");
@@ -201,7 +205,7 @@ RetDataCString CJ_GetPluralStringValueByResource(int64_t id, CResource resource,
     return ret;
 }
 
-RetDataCString CJ_GetPluralStringByName(int64_t id, const char *name, int64_t quantity)
+RetDataCString CJ_GetPluralStringByName(int64_t id, const char* name, int64_t quantity)
 {
     LOGI("CJ_GetPluralStringValue start");
     RetDataCString ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = nullptr };
@@ -244,11 +248,13 @@ RetDataCArrString CJ_GetStringArrayValueByResource(int64_t id, CResource resourc
         return ret;
     }
     Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
-        .moduleName = std::string(resource.moduleName), .id = resource.id };
+        .moduleName = std::string(resource.moduleName),
+        .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
     if (!instance->GetHapResourceManager(res, resMgr, resId)) {
-        LOGE("ResourceManager CJ_GetStringArrayValueByResource failed at GetHapResourceManager");
+        LOGE("ResourceManager CJ_GetStringArrayValueByResource failed at "
+             "GetHapResourceManager");
         ret.code = RState::ERROR_CODE_RES_NOT_FOUND_BY_ID;
         return ret;
     }
@@ -262,7 +268,7 @@ RetDataCArrString CJ_GetStringArrayValueByResource(int64_t id, CResource resourc
     return ret;
 }
 
-RetDataCArrString CJ_GetStringArrayByName(int64_t id, const char *name)
+RetDataCArrString CJ_GetStringArrayByName(int64_t id, const char* name)
 {
     LOGI("CJ_GetStringArrayByName start");
     RetDataCArrString ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = { .head = nullptr, .size = 0 } };
@@ -307,11 +313,13 @@ RetDataCString CJ_GetStringByResource(int64_t id, CResource resource)
         return ret;
     }
     Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
-        .moduleName = std::string(resource.moduleName), .id = resource.id };
+        .moduleName = std::string(resource.moduleName),
+        .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
     if (!instance->GetHapResourceManager(res, resMgr, resId)) {
-        LOGE("ResourceManager CJ_GetStringByResource failed at GetHapResourceManager");
+        LOGE("ResourceManager CJ_GetStringByResource failed at "
+             "GetHapResourceManager");
         ret.code = RState::ERROR_CODE_RES_NOT_FOUND_BY_ID;
         return ret;
     }
@@ -343,7 +351,7 @@ RetDataCString CJ_GetStringByName(int64_t id, const char* name)
     return ret;
 }
 
-int32_t CJ_GetColorByName(int64_t id, const char* name, uint32_t &data)
+int32_t CJ_GetColorByName(int64_t id, const char* name, uint32_t& data)
 {
     LOGI("CJ_GetColorByName start");
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
@@ -354,7 +362,7 @@ int32_t CJ_GetColorByName(int64_t id, const char* name, uint32_t &data)
     return instance->GetColorByName(name, data);
 }
 
-int32_t CJ_GetColor(int64_t id, uint32_t resId, uint32_t &data)
+int32_t CJ_GetColor(int64_t id, uint32_t resId, uint32_t& data)
 {
     LOGI("CJ_GetColor start");
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
@@ -365,7 +373,7 @@ int32_t CJ_GetColor(int64_t id, uint32_t resId, uint32_t &data)
     return instance->GetColorById(resId, data);
 }
 
-int32_t CJ_GetColorByResource(int64_t id, CResource resource, uint32_t &data)
+int32_t CJ_GetColorByResource(int64_t id, CResource resource, uint32_t& data)
 {
     LOGI("CJ_GetColorByResource start");
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
@@ -374,17 +382,19 @@ int32_t CJ_GetColorByResource(int64_t id, CResource resource, uint32_t &data)
         return ERR_INVALID_INSTANCE_CODE;
     }
     Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
-        .moduleName = std::string(resource.moduleName), .id = resource.id };
+        .moduleName = std::string(resource.moduleName),
+        .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
     if (!instance->GetHapResourceManager(res, resMgr, resId)) {
-        LOGE("ResourceManager CJ_GetColorByResource failed at GetHapResourceManager");
+        LOGE("ResourceManager CJ_GetColorByResource failed at "
+             "GetHapResourceManager");
         return RState::ERROR_CODE_RES_NOT_FOUND_BY_ID;
     }
     return resMgr->GetColorById(resId, data);
 }
 
-int32_t CJ_GetBoolean(int64_t id, uint32_t resId, bool &data)
+int32_t CJ_GetBoolean(int64_t id, uint32_t resId, bool& data)
 {
     LOGI("CJ_GetBoolean start");
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
@@ -395,7 +405,7 @@ int32_t CJ_GetBoolean(int64_t id, uint32_t resId, bool &data)
     return instance->GetBooleanById(resId, data);
 }
 
-int32_t CJ_GetBooleanByResource(int64_t id, CResource resource, bool &data)
+int32_t CJ_GetBooleanByResource(int64_t id, CResource resource, bool& data)
 {
     LOGI("CJ_GetBoolean start");
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
@@ -404,17 +414,19 @@ int32_t CJ_GetBooleanByResource(int64_t id, CResource resource, bool &data)
         return ERR_INVALID_INSTANCE_CODE;
     }
     Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
-        .moduleName = std::string(resource.moduleName), .id = resource.id };
+        .moduleName = std::string(resource.moduleName),
+        .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
     if (!instance->GetHapResourceManager(res, resMgr, resId)) {
-        LOGE("ResourceManager CJ_GetBooleanByResource failed at GetHapResourceManager");
+        LOGE("ResourceManager CJ_GetBooleanByResource failed at "
+             "GetHapResourceManager");
         return RState::ERROR_CODE_RES_NOT_FOUND_BY_ID;
     }
     return resMgr->GetBooleanById(resId, data);
 }
 
-int32_t CJ_GetBooleanByName(int64_t id, const char* name, bool &data)
+int32_t CJ_GetBooleanByName(int64_t id, const char* name, bool& data)
 {
     LOGI("CJ_GetBooleanByName start");
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
@@ -425,7 +437,7 @@ int32_t CJ_GetBooleanByName(int64_t id, const char* name, bool &data)
     return instance->GetBooleanByName(name, data);
 }
 
-int32_t CJ_GetNumber(int64_t id, uint32_t resId, RetGetNumber &data)
+int32_t CJ_GetNumber(int64_t id, uint32_t resId, RetGetNumber& data)
 {
     LOGI("CJ_GetNumber start");
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
@@ -442,7 +454,7 @@ int32_t CJ_GetNumber(int64_t id, uint32_t resId, RetGetNumber &data)
     return state;
 }
 
-int32_t CJ_GetNumberByResource(int64_t id, CResource resource, RetGetNumber &data)
+int32_t CJ_GetNumberByResource(int64_t id, CResource resource, RetGetNumber& data)
 {
     LOGI("CJ_GetNumber start");
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
@@ -451,11 +463,13 @@ int32_t CJ_GetNumberByResource(int64_t id, CResource resource, RetGetNumber &dat
         return ERR_INVALID_INSTANCE_CODE;
     }
     Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
-        .moduleName = std::string(resource.moduleName), .id = resource.id };
+        .moduleName = std::string(resource.moduleName),
+        .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
     if (!instance->GetHapResourceManager(res, resMgr, resId)) {
-        LOGE("ResourceManager CJ_GetNumberByResource failed at GetHapResourceManager");
+        LOGE("ResourceManager CJ_GetNumberByResource failed at "
+             "GetHapResourceManager");
         return RState::ERROR_CODE_RES_NOT_FOUND_BY_ID;
     }
     data.isInt = true;
@@ -467,7 +481,7 @@ int32_t CJ_GetNumberByResource(int64_t id, CResource resource, RetGetNumber &dat
     return state;
 }
 
-int32_t CJ_GetNumberByName(int64_t id, const char* name, RetGetNumber &data)
+int32_t CJ_GetNumberByName(int64_t id, const char* name, RetGetNumber& data)
 {
     LOGI("CJ_GetNumberByName start");
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
@@ -484,7 +498,7 @@ int32_t CJ_GetNumberByName(int64_t id, const char* name, RetGetNumber &data)
     return state;
 }
 
-int32_t CJ_GetConfiguration(int64_t id, Keels::Resource::Configuration &cfg)
+int32_t CJ_GetConfiguration(int64_t id, Keels::Resource::Configuration& cfg)
 {
     LOGI("CJ_GetConfiguration start");
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
@@ -496,7 +510,7 @@ int32_t CJ_GetConfiguration(int64_t id, Keels::Resource::Configuration &cfg)
     return SUCCESS_CODE;
 }
 
-int32_t CJ_GetDeviceCapability(int64_t id, Keels::Resource::DeviceCapability &deviceCapability)
+int32_t CJ_GetDeviceCapability(int64_t id, Keels::Resource::DeviceCapability& deviceCapability)
 {
     LOGI("CJ_GetDeviceCapability start");
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
@@ -511,7 +525,7 @@ int32_t CJ_GetDeviceCapability(int64_t id, Keels::Resource::DeviceCapability &de
 RetDataCArrUI8 CJ_GetMediaByName(int64_t id, const char* resName, uint32_t density)
 {
     LOGI("CJ_GetMediaByName start");
-    RetDataCArrUI8 ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = { .head = nullptr, .size = 0} };
+    RetDataCArrUI8 ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = { .head = nullptr, .size = 0 } };
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
     if (!instance) {
         LOGE("ResourceManager instance not exist %{public}" PRId64, id);
@@ -530,7 +544,7 @@ RetDataCArrUI8 CJ_GetMediaByName(int64_t id, const char* resName, uint32_t densi
 RetDataCArrUI8 CJ_GetMediaContent(int64_t id, uint32_t resId, uint32_t density)
 {
     LOGI("CJ_GetMediaContent start");
-    RetDataCArrUI8 ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = { .head = nullptr, .size = 0} };
+    RetDataCArrUI8 ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = { .head = nullptr, .size = 0 } };
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
     if (!instance) {
         LOGE("ResourceManager instance not exist %{public}" PRId64, id);
@@ -549,18 +563,20 @@ RetDataCArrUI8 CJ_GetMediaContent(int64_t id, uint32_t resId, uint32_t density)
 RetDataCArrUI8 CJ_GetMediaContentByResource(int64_t id, CResource resource, uint32_t density)
 {
     LOGI("CJ_GetMediaContent start");
-    RetDataCArrUI8 ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = { .head = nullptr, .size = 0} };
+    RetDataCArrUI8 ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = { .head = nullptr, .size = 0 } };
     auto instance = FFIData::GetData<ResourceManagerImpl>(id);
     if (!instance) {
         LOGE("ResourceManager instance not exist %{public}" PRId64, id);
         return ret;
     }
     Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
-        .moduleName = std::string(resource.moduleName), .id = resource.id };
+        .moduleName = std::string(resource.moduleName),
+        .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
     if (!instance->GetHapResourceManager(res, resMgr, resId)) {
-        LOGE("ResourceManager CJ_GetMediaContentByResource failed at GetHapResourceManager");
+        LOGE("ResourceManager CJ_GetMediaContentByResource failed at "
+             "GetHapResourceManager");
         ret.code = RState::ERROR_CODE_RES_NOT_FOUND_BY_ID;
         return ret;
     }
@@ -602,11 +618,13 @@ RetDataCString CJ_GetMediaContentBase64ByResource(int64_t id, CResource resource
         return ret;
     }
     Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
-        .moduleName = std::string(resource.moduleName), .id = resource.id };
+        .moduleName = std::string(resource.moduleName),
+        .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
     if (!instance->GetHapResourceManager(res, resMgr, resId)) {
-        LOGE("ResourceManager CJ_GetMediaContentBase64ByResource failed at GetHapResourceManager");
+        LOGE("ResourceManager CJ_GetMediaContentBase64ByResource failed at "
+             "GetHapResourceManager");
         ret.code = RState::ERROR_CODE_RES_NOT_FOUND_BY_ID;
         return ret;
     }
@@ -663,11 +681,13 @@ RetDataI64 CJ_GetDrawableDescriptorByResource(int64_t id, CResource resource, ui
         return ret;
     }
     Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
-        .moduleName = std::string(resource.moduleName), .id = resource.id };
+        .moduleName = std::string(resource.moduleName),
+        .id = resource.id };
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
     if (!instance->GetHapResourceManager(res, resMgr, resId)) {
-        LOGE("ResourceManager CJ_GetDrawableDescriptorByResource failed at GetHapResourceManager");
+        LOGE("ResourceManager CJ_GetDrawableDescriptorByResource failed at "
+             "GetHapResourceManager");
         ret.code = RState::ERROR_CODE_RES_NOT_FOUND_BY_ID;
         return ret;
     }
@@ -719,5 +739,5 @@ RetDataCArrString CJ_GetLocales(int64_t id, bool includeSystem)
     return ret;
 }
 }
-}
-}
+} // namespace Resource
+} // namespace Keels
