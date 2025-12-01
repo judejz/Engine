@@ -43,7 +43,6 @@
 #include "drawing_font.h"
 #include "drawing_text_declaration.h"
 #include "drawing_types.h"
-
 #include "stdint.h"
 
 #ifdef __cplusplus
@@ -611,7 +610,7 @@ enum Keels_Drawing_TextStyleType {
  * @since 8
  * @version 1.0
  */
-Keels_Drawing_TypographyStyle* Keels_Drawing_CreateTypographyStyle(void);
+KEELS_EXPORT Keels_Drawing_TypographyStyle* Keels_Drawing_CreateTypographyStyle(void);
 
 /**
  * @brief Releases the memory occupied by an <b>Keels_Drawing_TypographyStyle</b> object.
@@ -621,7 +620,7 @@ Keels_Drawing_TypographyStyle* Keels_Drawing_CreateTypographyStyle(void);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_DestroyTypographyStyle(Keels_Drawing_TypographyStyle*);
+KEELS_EXPORT void Keels_Drawing_DestroyTypographyStyle(Keels_Drawing_TypographyStyle*);
 
 /**
  * @brief Sets the text direction.
@@ -664,7 +663,7 @@ void Keels_Drawing_SetTypographyTextMaxLines(Keels_Drawing_TypographyStyle*, int
  * @since 8
  * @version 1.0
  */
-Keels_Drawing_TextStyle* Keels_Drawing_CreateTextStyle(void);
+KEELS_EXPORT Keels_Drawing_TextStyle* Keels_Drawing_CreateTextStyle(void);
 
 /**
  * @brief Releases the memory occupied by an <b>Keels_Drawing_TextStyle</b> object.
@@ -674,7 +673,7 @@ Keels_Drawing_TextStyle* Keels_Drawing_CreateTextStyle(void);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_DestroyTextStyle(Keels_Drawing_TextStyle*);
+KEELS_EXPORT void Keels_Drawing_DestroyTextStyle(Keels_Drawing_TextStyle*);
 
 /**
  * @brief Sets the text color.
@@ -696,7 +695,7 @@ void Keels_Drawing_SetTextStyleColor(Keels_Drawing_TextStyle*, uint32_t /* color
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_SetTextStyleFontSize(Keels_Drawing_TextStyle*, double /* fontSize */);
+KEELS_EXPORT void Keels_Drawing_SetTextStyleFontSize(Keels_Drawing_TextStyle*, double /* fontSize */);
 
 /**
  * @brief Sets the font weight.
@@ -707,7 +706,7 @@ void Keels_Drawing_SetTextStyleFontSize(Keels_Drawing_TextStyle*, double /* font
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_SetTextStyleFontWeight(Keels_Drawing_TextStyle*, int /* Keels_Drawing_FontWeight */);
+KEELS_EXPORT void Keels_Drawing_SetTextStyleFontWeight(Keels_Drawing_TextStyle*, int /* Keels_Drawing_FontWeight */);
 
 /**
  * @brief Sets the text baseline.
@@ -763,7 +762,7 @@ void Keels_Drawing_SetTextStyleFontHeight(Keels_Drawing_TextStyle*, double /* fo
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_SetTextStyleFontFamilies(
+KEELS_EXPORT void Keels_Drawing_SetTextStyleFontFamilies(
     Keels_Drawing_TextStyle*, int /* fontFamiliesNumber */, const char* fontFamilies[]);
 
 /**
@@ -886,7 +885,7 @@ void Keels_Drawing_TextStyleGetBackgroundPen(Keels_Drawing_TextStyle*, Keels_Dra
  * @since 8
  * @version 1.0
  */
-Keels_Drawing_TypographyCreate* Keels_Drawing_CreateTypographyHandler(
+KEELS_EXPORT Keels_Drawing_TypographyCreate* Keels_Drawing_CreateTypographyHandler(
     Keels_Drawing_TypographyStyle*, Keels_Drawing_FontCollection*);
 
 /**
@@ -897,7 +896,7 @@ Keels_Drawing_TypographyCreate* Keels_Drawing_CreateTypographyHandler(
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_DestroyTypographyHandler(Keels_Drawing_TypographyCreate*);
+KEELS_EXPORT void Keels_Drawing_DestroyTypographyHandler(Keels_Drawing_TypographyCreate*);
 
 /**
  * @brief Sets the text style.
@@ -908,7 +907,7 @@ void Keels_Drawing_DestroyTypographyHandler(Keels_Drawing_TypographyCreate*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_TypographyHandlerPushTextStyle(Keels_Drawing_TypographyCreate*, Keels_Drawing_TextStyle*);
+KEELS_EXPORT void Keels_Drawing_TypographyHandlerPushTextStyle(Keels_Drawing_TypographyCreate*, Keels_Drawing_TextStyle*);
 
 /**
  * @brief Sets the text content.
@@ -919,7 +918,7 @@ void Keels_Drawing_TypographyHandlerPushTextStyle(Keels_Drawing_TypographyCreate
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_TypographyHandlerAddText(Keels_Drawing_TypographyCreate*, const char*);
+KEELS_EXPORT void Keels_Drawing_TypographyHandlerAddText(Keels_Drawing_TypographyCreate*, const char*);
 
 /**
  * @brief Removes the topmost style in the stack, leaving the remaining styles in effect.
@@ -929,7 +928,7 @@ void Keels_Drawing_TypographyHandlerAddText(Keels_Drawing_TypographyCreate*, con
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_TypographyHandlerPopTextStyle(Keels_Drawing_TypographyCreate*);
+KEELS_EXPORT void Keels_Drawing_TypographyHandlerPopTextStyle(Keels_Drawing_TypographyCreate*);
 
 /**
  * @brief Creates an <b>Keels_Drawing_Typography</b> object.
@@ -940,7 +939,7 @@ void Keels_Drawing_TypographyHandlerPopTextStyle(Keels_Drawing_TypographyCreate*
  * @since 8
  * @version 1.0
  */
-Keels_Drawing_Typography* Keels_Drawing_CreateTypography(Keels_Drawing_TypographyCreate*);
+KEELS_EXPORT Keels_Drawing_Typography* Keels_Drawing_CreateTypography(Keels_Drawing_TypographyCreate*);
 
 /**
  * @brief Releases the memory occupied by an <b>Keels_Drawing_Typography</b> object.
@@ -961,7 +960,7 @@ void Keels_Drawing_DestroyTypography(Keels_Drawing_Typography*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_TypographyLayout(Keels_Drawing_Typography*, double /* maxWidth */);
+KEELS_EXPORT void Keels_Drawing_TypographyLayout(Keels_Drawing_Typography*, double /* maxWidth */);
 
 /**
  * @brief Paints text on the canvas.
@@ -974,7 +973,7 @@ void Keels_Drawing_TypographyLayout(Keels_Drawing_Typography*, double /* maxWidt
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_TypographyPaint(
+KEELS_EXPORT void Keels_Drawing_TypographyPaint(
     Keels_Drawing_Typography*, Keels_Drawing_Canvas*, double /* potisionX */, double /* potisionY */);
 
 /**
@@ -1092,7 +1091,7 @@ double Keels_Drawing_TypographyGetIdeographicBaseline(Keels_Drawing_Typography*)
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_TypographyHandlerAddPlaceholder(Keels_Drawing_TypographyCreate*, Keels_Drawing_PlaceholderSpan*);
+KEELS_EXPORT void Keels_Drawing_TypographyHandlerAddPlaceholder(Keels_Drawing_TypographyCreate*, Keels_Drawing_PlaceholderSpan*);
 
 /**
  * @brief Gets the exceed maxLines.
@@ -1120,7 +1119,7 @@ bool Keels_Drawing_TypographyDidExceedMaxLines(Keels_Drawing_Typography*);
  * @since 11
  * @version 1.0
  */
-Keels_Drawing_TextBox* Keels_Drawing_TypographyGetRectsForRange(
+KEELS_EXPORT Keels_Drawing_TextBox* Keels_Drawing_TypographyGetRectsForRange(
     Keels_Drawing_Typography*, size_t, size_t, Keels_Drawing_RectHeightStyle, Keels_Drawing_RectWidthStyle);
 
 /**
@@ -1156,7 +1155,7 @@ float Keels_Drawing_GetLeftFromTextBox(Keels_Drawing_TextBox*, int);
  * @since 11
  * @version 1.0
  */
-float Keels_Drawing_GetRightFromTextBox(Keels_Drawing_TextBox*, int);
+KEELS_EXPORT float Keels_Drawing_GetRightFromTextBox(Keels_Drawing_TextBox*, int);
 
 /**
  * @brief Gets top from textbox.
@@ -1180,7 +1179,7 @@ float Keels_Drawing_GetTopFromTextBox(Keels_Drawing_TextBox*, int);
  * @since 11
  * @version 1.0
  */
-float Keels_Drawing_GetBottomFromTextBox(Keels_Drawing_TextBox*, int);
+KEELS_EXPORT float Keels_Drawing_GetBottomFromTextBox(Keels_Drawing_TextBox*, int);
 
 /**
  * @brief Gets direction from textbox.
@@ -1354,7 +1353,7 @@ void Keels_Drawing_SetTextStyleWordSpacing(Keels_Drawing_TextStyle*, double);
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_SetTextStyleHalfLeading(Keels_Drawing_TextStyle*, bool);
+KEELS_EXPORT void Keels_Drawing_SetTextStyleHalfLeading(Keels_Drawing_TextStyle*, bool);
 
 /**
  * @brief Sets the ellipsis.
@@ -1708,7 +1707,8 @@ void Keels_Drawing_SetTypographyTextFontWeight(Keels_Drawing_TypographyStyle*, i
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param Keels_Drawing_TypographyStyle Indicates the pointer to an <b>Keels_Drawing_TypographyStyle</b> object.
- * @param int Indicates the font style of text typography to set. For details, see the enum <b>Keels_Drawing_FontStyle</b>.
+ * @param int Indicates the font style of text typography to set. For details, see the enum
+ * <b>Keels_Drawing_FontStyle</b>.
  * @since 12
  * @version 1.0
  */
@@ -1872,7 +1872,8 @@ void Keels_Drawing_SetTypographyTextLineStyleOnly(Keels_Drawing_TypographyStyle*
  * @since 12
  * @version 1.0
  */
-bool Keels_Drawing_TextStyleGetFontMetrics(Keels_Drawing_Typography*, Keels_Drawing_TextStyle*, Keels_Drawing_Font_Metrics*);
+bool Keels_Drawing_TextStyleGetFontMetrics(
+    Keels_Drawing_Typography*, Keels_Drawing_TextStyle*, Keels_Drawing_Font_Metrics*);
 
 /**
  * @brief get line fontmetrics.
@@ -1969,7 +1970,8 @@ bool Keels_Drawing_TypographyIsEllipsized(Keels_Drawing_TypographyStyle*);
  * @since 12
  * @version 1.0
  */
-void Keels_Drawing_TextStyleSetBackgroundRect(Keels_Drawing_TextStyle*, const Keels_Drawing_RectStyle_Info*, int styleId);
+void Keels_Drawing_TextStyleSetBackgroundRect(
+    Keels_Drawing_TextStyle*, const Keels_Drawing_RectStyle_Info*, int styleId);
 
 /**
  * @brief Add symbols in creating typography.
@@ -2226,7 +2228,8 @@ const char* Keels_Drawing_TextStyleGetLocale(Keels_Drawing_TextStyle*);
  * @since 12
  * @version 1.0
  */
-void Keels_Drawing_TypographyTextSetHeightBehavior(Keels_Drawing_TypographyStyle*, Keels_Drawing_TextHeightBehavior heightMode);
+void Keels_Drawing_TypographyTextSetHeightBehavior(
+    Keels_Drawing_TypographyStyle*, Keels_Drawing_TextHeightBehavior heightMode);
 
 /**
  * @brief Get mode of applying the leading over and under text.
@@ -2623,7 +2626,8 @@ void Keels_Drawing_SetTypographyStyleFontStyleStruct(
  * @since 12
  * @version 1.0
  */
-Keels_Drawing_FontStyleStruct Keels_Drawing_TypographyStyleGetFontStyleStruct(Keels_Drawing_TypographyStyle* drawingStyle);
+Keels_Drawing_FontStyleStruct Keels_Drawing_TypographyStyleGetFontStyleStruct(
+    Keels_Drawing_TypographyStyle* drawingStyle);
 
 /**
  * @brief Gets whether the two TextStyle objects are equal.
@@ -2647,7 +2651,8 @@ bool Keels_Drawing_TextStyleIsEqual(const Keels_Drawing_TextStyle* style, const 
  * @since 12
  * @version 1.0
  */
-bool Keels_Drawing_TextStyleIsEqualByFont(const Keels_Drawing_TextStyle* style, const Keels_Drawing_TextStyle* comparedStyle);
+bool Keels_Drawing_TextStyleIsEqualByFont(
+    const Keels_Drawing_TextStyle* style, const Keels_Drawing_TextStyle* comparedStyle);
 
 /**
  * @brief Gets whether two TextStyle objects match attributes

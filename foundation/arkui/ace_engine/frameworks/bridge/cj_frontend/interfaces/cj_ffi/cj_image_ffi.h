@@ -25,7 +25,6 @@ CJ_EXPORT void FfiOHOSAceFrameworkImageCreateWithUrl(const char* url);
 CJ_EXPORT void FfiOHOSAceFrameworkImageCreateWithPixelMap(int64_t pixelMapId);
 CJ_EXPORT void FfiOHOSAceFrameworkImageCreateWithContent(int32_t imageContent);
 CJ_EXPORT void FfiOHOSAceFrameworkImageSetAlt(const char* url);
-CJ_EXPORT void FfiOHOSAceFrameworkImageSetAltWithPixelMap(int64_t pixelMapId);
 CJ_EXPORT void FfiOHOSAceFrameworkImageSetObjectFit(int32_t objectFit);
 CJ_EXPORT void FfiOHOSAceFrameworkImageSetObjectRepeat(int32_t objectRepeat);
 CJ_EXPORT void FfiOHOSAceFrameworkImageSetInterpolation(int32_t interpolation);

@@ -6211,7 +6211,7 @@ typedef struct Keels_ArkUI_NodeEvent Keels_ArkUI_NodeEvent;
  * @return Returns the type of the component event.
  * @since 12
  */
-Keels_ArkUI_NodeEventType Keels_ArkUI_NodeEvent_GetEventType(Keels_ArkUI_NodeEvent* event);
+KEELS_EXPORT Keels_ArkUI_NodeEventType Keels_ArkUI_NodeEvent_GetEventType(Keels_ArkUI_NodeEvent* event);
 
 /**
  * @brief Obtains the custom ID of a component event.
@@ -6223,7 +6223,7 @@ Keels_ArkUI_NodeEventType Keels_ArkUI_NodeEvent_GetEventType(Keels_ArkUI_NodeEve
  * @return Returns the custom ID of the component event.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeEvent_GetTargetId(Keels_ArkUI_NodeEvent* event);
+KEELS_EXPORT int32_t Keels_ArkUI_NodeEvent_GetTargetId(Keels_ArkUI_NodeEvent* event);
 
 /**
  * @brief Obtains the component object that triggers a component event.
@@ -6232,7 +6232,7 @@ int32_t Keels_ArkUI_NodeEvent_GetTargetId(Keels_ArkUI_NodeEvent* event);
  * @return Returns the component object that triggers the component event.
  * @since 12
  */
-Keels_ArkUI_NodeHandle Keels_ArkUI_NodeEvent_GetNodeHandle(Keels_ArkUI_NodeEvent* event);
+KEELS_EXPORT Keels_ArkUI_NodeHandle Keels_ArkUI_NodeEvent_GetNodeHandle(Keels_ArkUI_NodeEvent* event);
 
 /**
  * @brief Obtains input event (for example, touch event) data for a component event.
@@ -6250,7 +6250,7 @@ Keels_ArkUI_UIInputEvent* Keels_ArkUI_NodeEvent_GetInputEvent(Keels_ArkUI_NodeEv
  * @return Returns the pointer to the numerical data.
  * @since 12
  */
-Keels_ArkUI_NodeComponentEvent* Keels_ArkUI_NodeEvent_GetNodeComponentEvent(Keels_ArkUI_NodeEvent* event);
+KEELS_EXPORT Keels_ArkUI_NodeComponentEvent* Keels_ArkUI_NodeEvent_GetNodeComponentEvent(Keels_ArkUI_NodeEvent* event);
 
 /**
  * @brief Obtains the string data in a component event.
@@ -6396,7 +6396,7 @@ typedef enum {
  *
  * @since 12
  */
-Keels_ArkUI_NodeAdapterHandle Keels_ArkUI_NodeAdapter_Create(void);
+KEELS_EXPORT Keels_ArkUI_NodeAdapterHandle Keels_ArkUI_NodeAdapter_Create(void);
 
 /**
  * @brief Destroys a component adapter.
@@ -6404,7 +6404,7 @@ Keels_ArkUI_NodeAdapterHandle Keels_ArkUI_NodeAdapter_Create(void);
  * @param handle Indicates the target component adapter.
  * @since 12
  */
-void Keels_ArkUI_NodeAdapter_Dispose(Keels_ArkUI_NodeAdapterHandle handle);
+KEELS_EXPORT void Keels_ArkUI_NodeAdapter_Dispose(Keels_ArkUI_NodeAdapterHandle handle);
 
 /**
  * @brief Sets the total number of elements in the specified adapter.
@@ -6416,7 +6416,7 @@ void Keels_ArkUI_NodeAdapter_Dispose(Keels_ArkUI_NodeAdapterHandle handle);
  *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeAdapter_SetTotalNodeCount(Keels_ArkUI_NodeAdapterHandle handle, uint32_t size);
+KEELS_EXPORT int32_t Keels_ArkUI_NodeAdapter_SetTotalNodeCount(Keels_ArkUI_NodeAdapterHandle handle, uint32_t size);
 
 /**
  * @brief Obtains the total number of elements in the specified adapter.
@@ -6438,7 +6438,7 @@ uint32_t Keels_ArkUI_NodeAdapter_GetTotalNodeCount(Keels_ArkUI_NodeAdapterHandle
  *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeAdapter_RegisterEventReceiver(
+KEELS_EXPORT int32_t Keels_ArkUI_NodeAdapter_RegisterEventReceiver(
     Keels_ArkUI_NodeAdapterHandle handle, void* userData, void (*receiver)(Keels_ArkUI_NodeAdapterEvent* event));
 
 /**
@@ -6447,7 +6447,7 @@ int32_t Keels_ArkUI_NodeAdapter_RegisterEventReceiver(
  * @param handle Indicates the target component adapter.
  * @since 12
  */
-void Keels_ArkUI_NodeAdapter_UnregisterEventReceiver(Keels_ArkUI_NodeAdapterHandle handle);
+KEELS_EXPORT void Keels_ArkUI_NodeAdapter_UnregisterEventReceiver(Keels_ArkUI_NodeAdapterHandle handle);
 
 /**
  * @brief Instructs the specified adapter to reload all elements.
@@ -6534,7 +6534,7 @@ int32_t Keels_ArkUI_NodeAdapter_GetAllItems(Keels_ArkUI_NodeAdapterHandle handle
  * @param event Indicates the target adapter event.
  * @since 12
  */
-void* Keels_ArkUI_NodeAdapterEvent_GetUserData(Keels_ArkUI_NodeAdapterEvent* event);
+KEELS_EXPORT void* Keels_ArkUI_NodeAdapterEvent_GetUserData(Keels_ArkUI_NodeAdapterEvent* event);
 
 /**
  * @brief Obtains the event type.
@@ -6543,7 +6543,7 @@ void* Keels_ArkUI_NodeAdapterEvent_GetUserData(Keels_ArkUI_NodeAdapterEvent* eve
  * @return Returns the event type.
  * @since 12
  */
-Keels_ArkUI_NodeAdapterEventType Keels_ArkUI_NodeAdapterEvent_GetType(Keels_ArkUI_NodeAdapterEvent* event);
+KEELS_EXPORT Keels_ArkUI_NodeAdapterEventType Keels_ArkUI_NodeAdapterEvent_GetType(Keels_ArkUI_NodeAdapterEvent* event);
 
 /**
  * @brief Obtains the element to be removed for the event to be destroyed.
@@ -6561,7 +6561,7 @@ Keels_ArkUI_NodeHandle Keels_ArkUI_NodeAdapterEvent_GetRemovedNode(Keels_ArkUI_N
  * @return Returns the index of the element.
  * @since 12
  */
-uint32_t Keels_ArkUI_NodeAdapterEvent_GetItemIndex(Keels_ArkUI_NodeAdapterEvent* event);
+KEELS_EXPORT uint32_t Keels_ArkUI_NodeAdapterEvent_GetItemIndex(Keels_ArkUI_NodeAdapterEvent* event);
 
 /**
  * @brief Obtains the scrollable container node that uses the specified adapter.
@@ -6584,7 +6584,7 @@ Keels_ArkUI_NodeHandle Keels_ArkUI_NodeAdapterEvent_GetHostNode(Keels_ArkUI_Node
  *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeAdapterEvent_SetItem(Keels_ArkUI_NodeAdapterEvent* event, Keels_ArkUI_NodeHandle node);
+KEELS_EXPORT int32_t Keels_ArkUI_NodeAdapterEvent_SetItem(Keels_ArkUI_NodeAdapterEvent* event, Keels_ArkUI_NodeHandle node);
 
 /**
  * @brief Sets the component ID to be generated.
@@ -6596,7 +6596,7 @@ int32_t Keels_ArkUI_NodeAdapterEvent_SetItem(Keels_ArkUI_NodeAdapterEvent* event
  *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeAdapterEvent_SetNodeId(Keels_ArkUI_NodeAdapterEvent* event, int32_t id);
+KEELS_EXPORT int32_t Keels_ArkUI_NodeAdapterEvent_SetNodeId(Keels_ArkUI_NodeAdapterEvent* event, int32_t id);
 
 /**
  * @brief Declares a collection of native node APIs provided by ArkUI.
