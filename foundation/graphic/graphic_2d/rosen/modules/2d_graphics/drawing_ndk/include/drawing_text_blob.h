@@ -95,7 +95,7 @@ Keels_Drawing_TextBlob* Keels_Drawing_TextBlobCreateFromPosText(
  * @since 12
  * @version 1.0
  */
-Keels_Drawing_TextBlob* Keels_Drawing_TextBlobCreateFromString(
+KEELS_EXPORT Keels_Drawing_TextBlob* Keels_Drawing_TextBlobCreateFromString(
     const char* str, const Keels_Drawing_Font*, Keels_Drawing_TextEncoding);
 
 /**
@@ -171,7 +171,7 @@ Keels_Drawing_TextBlob* Keels_Drawing_TextBlobBuilderMake(Keels_Drawing_TextBlob
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_TextBlobDestroy(Keels_Drawing_TextBlob*);
+KEELS_EXPORT void Keels_Drawing_TextBlobDestroy(Keels_Drawing_TextBlob*);
 
 /**
  * @brief Destroys an <b>Keels_Drawing_TextBlobBuilder</b> object and reclaims the memory occupied by the object.

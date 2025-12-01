@@ -43,7 +43,6 @@ RefPtr<AceType> ParseDragNode(void (*builder)())
         return nullptr;
     }
     std::function<void(void)> builderFunc = CJLambda::Create(builder);
-    // use another VSP instance while executing the builder function
     ViewStackModel::GetInstance()->NewScope();
     {
         builderFunc();
@@ -51,7 +50,6 @@ RefPtr<AceType> ParseDragNode(void (*builder)())
     return ViewStackModel::GetInstance()->Finish();
 }
 
-// [TODO] support pixelMap
 // RefPtr<PixelMap> ParseDragPixelMap(int64_t pixelMapId)
 // {
 // #ifndef _NON_OHOS_
@@ -418,7 +416,6 @@ void FfiOHOSAceFrameworkInteractableViewOnDragStart(CJDragItemInfo (*callback)(C
         LOGD("piexlMapId: %{public}" PRId64 ", extraInfo: %{public}s", ret.pixelMapId, ret.extraInfo);
         auto node = ParseDragNode(ret.builder);
 #if defined(PIXEL_MAP_SUPPORTED)
-        // [TODO] support pixelMap
         // itemInfo.pixelMap = ParseDragPixelMap(ret.pixelMapId);
 #endif
         itemInfo.extraInfo = ret.extraInfo;
@@ -515,7 +512,6 @@ void FfiInteractableViewOnDragStart(CJDragItemInfo (*callback)(CJDragEvent event
         auto ret = func(cjEvent, extraParams.c_str());
         auto retNode = ParseDragNode(ret.builder);
 #if defined(PIXEL_MAP_SUPPORTED)
-        // [TODO] support pixelMap
         // dragDropInfo.pixelMap = ParseDragPixelMap(ret.pixelMapId);
 #endif
         dragDropInfo.extraInfo = ret.extraInfo;

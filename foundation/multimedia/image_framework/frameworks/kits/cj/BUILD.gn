@@ -19,12 +19,18 @@ config("ffi_image_native_config") {
   cflags_cc = [ "-std=c++17" ]
 }
 
-ohos_shared_library("cj_image_ffi") {
+ohos_source_set("cj_image_ffi") {
   public_configs = [ ":ffi_image_native_config" ]
 
   include_dirs = [
     "$image_subsystem/interfaces/innerkits/include",
     "$image_subsystem/image_framework/frameworks/innerkitsimpl/utils/include",
+    "//foundation/arkui/ace_engine/frameworks",
+    "//foundation/arkui/ace_engine",
+    "//foundation/arkui/interfaces/inner_api/cjffi",
+    "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/utils/include",
+    "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
+    "//foundation/graphic/graphic_2d/interfaces/kits/cj/color_manager",
   ]
 
   if (!use_clang_android && !use_clang_ios && !use_clang_ohos_keels && !use_clang_ohos_keels) {
@@ -49,32 +55,34 @@ ohos_shared_library("cj_image_ffi") {
       product_name != "qemu-arm-linux-min" &&
       product_name != "rk3568_mini_system") {
     deps = [
-      "$image_subsystem/frameworks/innerkitsimpl/pixelconverter:pixelconvertadapter",
-      "$image_subsystem/frameworks/innerkitsimpl/utils:image_utils",
-      "$image_subsystem/interfaces/innerkits:image_native",
-    ]
-    external_deps = [
-      "c_utils:utils",
-      "graphic_2d:cj_color_manager_ffi",
-      "hilog:libhilog",
-      "hitrace:hitrace_meter",
-      "ipc:ipc_napi",
-      "napi:ace_napi",
-      "napi:cj_bind_ffi",
-      "napi:cj_bind_native",
+       "//foundation/arkui/interfaces:cj_bind_ffi_source",
+       "//foundation/graphic/graphic_2d/utils/color_manager:color_manager",
+       "//utils/c_utils/base:utilsbase",
+       "//foundation/multimedia/image_framework/interfaces/innerkits:image_native",
+       "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${target_os}",
+       "//foundation/graphic/graphic_2d/interfaces/kits/cj/color_manager:cj_color_manager_ffi",
+       "//utils/global/resource_management/interfaces/cj:cj_resource_manager_ffi_source"
     ]
     sources = [
-      "src/image_creator_impl.cpp",
+      # "src/image_creator_impl.cpp",
       "src/image_ffi.cpp",
-      "src/image_impl.cpp",
-      "src/image_packer_impl.cpp",
-      "src/image_receiver_impl.cpp",
+      # "src/image_impl.cpp",
+      # "src/image_packer_impl.cpp",
+      # "src/image_receiver_impl.cpp",
       "src/image_source_impl.cpp",
       "src/pixel_map_impl.cpp",
     ]
   } else {
     defines += [ "PREVIEWER" ]
     sources = [ "src/cj_image_mock.cpp" ]
+  }
+  
+  if (is_ios) {
+    defines += [ "IOS_PLATFORM" ]
+  }
+
+  if (is_android) {
+    defines += [ "ANDROID_PLATFORM" ]
   }
 
   if (is_ohos) {
@@ -85,7 +93,7 @@ ohos_shared_library("cj_image_ffi") {
     defines += [ "WINDOWS_PLATFORM" ]
   }
 
-  innerapi_tags = [ "platformsdk" ]
+  # innerapi_tags = [ "platformsdk" ]
 
   subsystem_name = "multimedia"
   part_name = "image_framework"
