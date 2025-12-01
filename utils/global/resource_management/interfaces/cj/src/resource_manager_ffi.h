@@ -41,7 +41,7 @@ extern "C" {
         int32_t id;
     };
 
-    FFI_EXPORT int64_t CJ_GetResourceManagerStageMode(Keels::AbilityRuntime::Context* context);
+    FFI_EXPORT int64_t CJ_GetResourceManagerStageMode(Keels::AbilityRuntime::Platform::Context* context);
     FFI_EXPORT int32_t CJ_CloseRawFd(int64_t id, const char* path);
     FFI_EXPORT int32_t CJ_GetRawFd(int64_t id, const char* rawFileName,
         Keels::Global::Resource::ResourceManager::RawFileDescriptor &descriptor);

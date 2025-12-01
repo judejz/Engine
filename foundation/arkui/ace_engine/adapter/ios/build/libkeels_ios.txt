@@ -36,6 +36,8 @@ _uiter_setUTF8_72
 _HiLogIsLoggable
 _HiLogPrint
 
+_Keels_Drawing_*
+_CJ_*
 _FFI*
 _Ffi*
 _RegisterCJAbilityStageFuncs

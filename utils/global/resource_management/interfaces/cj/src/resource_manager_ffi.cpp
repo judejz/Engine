@@ -55,7 +55,7 @@ CArrString VectorToCArrString(std::vector<std::string>& vec, int32_t &code)
     return ret;
 }
 
-int64_t CJ_GetResourceManagerStageMode(Keels::AbilityRuntime::Context* context)
+int64_t CJ_GetResourceManagerStageMode(Keels::AbilityRuntime::Platform::Context* context)
 {
     if (context == nullptr) {
         return ERR_INVALID_INSTANCE_CODE;

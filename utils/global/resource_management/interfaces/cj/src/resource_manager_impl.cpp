@@ -14,7 +14,7 @@
  */
 
 #include "resource_manager_impl.h"
-#include "hitrace_meter.h"
+// #include "hitrace_meter.h"
 #include "resource_manager.h"
 #include "resource_manager_log.h"
 #include "securec.h"
@@ -29,7 +29,7 @@ namespace Keels::Resource {
 std::map<std::string, std::shared_ptr<Global::Resource::ResourceManager>> g_resourceMgr;
 std::mutex g_resMapLock;
 
-ResourceManagerImpl::ResourceManagerImpl(Keels::AbilityRuntime::Context* context)
+ResourceManagerImpl::ResourceManagerImpl(Keels::AbilityRuntime::Platform::Context* context)
 {
     LOGI("ResourceManagerImpl::ResourceManagerImpl start");
     if (context == nullptr) {
@@ -37,7 +37,7 @@ ResourceManagerImpl::ResourceManagerImpl(Keels::AbilityRuntime::Context* context
         return;
     }
     resMgr_ = context->GetResourceManager();
-    context_ = std::shared_ptr<Keels::AbilityRuntime::Context>(context);
+    context_ = std::shared_ptr<Keels::AbilityRuntime::Platform::Context>(context);
     bundleName_ = context->GetBundleName();
     isSystem_ = false;
     LOGI("ResourceManagerImpl::ResourceManagerImpl success");
@@ -387,7 +387,8 @@ bool ResourceManagerImpl::GetHapResourceManager(Global::Resource::ResourceManage
         return true;
     }
 
-    auto moduleContext = context_->CreateModuleContext(resource.bundleName, resource.moduleName);
+    // auto moduleContext = context_->CreateModuleContext(resource.bundleName, resource.moduleName);
+    auto moduleContext = context_->CreateModuleContext(resource.moduleName);
     if (moduleContext == nullptr) {
         return false;
     }

@@ -37,7 +37,7 @@
 #ifndef INTERFACES_KITS_NATIVE_INCLUDE_IMAGE_PIXEL_MAP_MDK_H
 #define INTERFACES_KITS_NATIVE_INCLUDE_IMAGE_PIXEL_MAP_MDK_H
 #include <stdint.h>
-#include "napi/native_api.h"
+// #include "napi/native_api.h"
 #include "image_mdk_common.h"
 
 #ifdef __cplusplus
@@ -204,7 +204,7 @@ struct OhosPixelMapCreateOps {
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_CreatePixelMap(napi_env env, OhosPixelMapCreateOps info, void* buf, size_t len, napi_value* res);
+// int32_t OH_PixelMap_CreatePixelMap(napi_env env, OhosPixelMapCreateOps info, void* buf, size_t len, napi_value* res);
 
 /**
  * @brief Creates a <b>PixelMap</b> object with stride, whose memory is default as DMA.
@@ -228,8 +228,8 @@ int32_t OH_PixelMap_CreatePixelMap(napi_env env, OhosPixelMapCreateOps info, voi
  * @since 12
  * @version 1.0
  */
-int32_t OH_PixelMap_CreatePixelMapWithStride(
-    napi_env env, OhosPixelMapCreateOps info, void* buf, size_t len, int32_t rowStride, napi_value* res);
+// int32_t OH_PixelMap_CreatePixelMapWithStride(
+//     napi_env env, OhosPixelMapCreateOps info, void* buf, size_t len, int32_t rowStride, napi_value* res);
 
 /**
  * @brief Creates a <b>PixelMap</b> object that contains only alpha channel information.
@@ -270,7 +270,7 @@ int32_t OH_PixelMap_CreatePixelMapWithStride(
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_CreateAlphaPixelMap(napi_env env, napi_value source, napi_value* alpha);
+// int32_t OH_PixelMap_CreateAlphaPixelMap(napi_env env, napi_value source, napi_value* alpha);
 
 /**
  * @brief Initializes a <b>PixelMap</b> object.
@@ -283,7 +283,7 @@ int32_t OH_PixelMap_CreateAlphaPixelMap(napi_env env, napi_value source, napi_va
  * @since 10
  * @version 1.0
  */
-NativePixelMap* OH_PixelMap_InitNativePixelMap(napi_env env, napi_value source);
+// NativePixelMap* OH_PixelMap_InitNativePixelMap(napi_env env, napi_value source);
 
 /**
  * @brief Obtains the number of bytes per row of a <b>PixelMap</b> object.

@@ -16,7 +16,7 @@
 #ifndef RESOURCE_MANAGER_IMPL_H
 #define RESOURCE_MANAGER_IMPL_H
 
-#include "foundation/ability/ability_runtime/interfaces/kits/native/appkit/ability_runtime/context/context.h"
+#include "foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit/context.h"
 #include "resource_manager.h"
 #include "ffi_remote_data.h"
 #include "resource_manager_interface.h"
@@ -33,7 +33,7 @@ public:
     {
         return GetClassType();
     }
-    explicit ResourceManagerImpl(Keels::AbilityRuntime::Context* context);
+    explicit ResourceManagerImpl(Keels::AbilityRuntime::Platform::Context* context);
 
     int32_t CloseRawFd(const std::string &name) override;
 
@@ -110,7 +110,7 @@ private:
     std::shared_ptr<Global::Resource::ResourceManager> resMgr_;
     bool isSystem_ = false;
     std::string bundleName_;
-    std::shared_ptr<AbilityRuntime::Context> context_;
+    std::shared_ptr<AbilityRuntime::Platform::Context> context_;
     std::string GetLocale(std::unique_ptr<Global::Resource::ResConfig> &cfg);
 };
 

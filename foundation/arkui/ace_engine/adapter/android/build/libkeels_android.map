@@ -36,6 +36,8 @@
       cJSON_GetObjectItem;
       cJSON_ParseWithLength;
 
+      Keels_Drawing_*;
+      CJ_*;
       FFI*;
       Ffi*;
       RegisterCJAbilityStageFuncs;

@@ -19,9 +19,9 @@
 
 #include "drawing_canvas_utils.h"
 #include "image_pixel_map_mdk.h"
-#include "native_pixel_map.h"
+// #include "native_pixel_map.h"
 #include "native_pixel_map_manager.h"
-#include "pixelmap_native_impl.h"
+// #include "pixelmap_native_impl.h"
 #include "recording/recording_canvas.h"
 #include "utils/log.h"
 
@@ -301,7 +301,7 @@ void Keels_Drawing_CanvasDrawVertices(Keels_Drawing_Canvas* cCanvas, Keels_Drawi
         return;
     }
 
-    if (vertexMode < VERTEX_MODE_TRIANGLES || vertexMode > VERTEX_MODE_TRIANGLE_FAN) {
+    if (vertexMode < KEELS_VERTEX_MODE_TRIANGLES || vertexMode > KEELS_VERTEX_MODE_TRIANGLE_FAN) {
         g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
@@ -553,7 +553,7 @@ void Keels_Drawing_CanvasClipRect(
         return;
     }
 
-    if (cClipOp < DIFFERENCE || cClipOp > INTERSECT) {
+    if (cClipOp < KEELS_DIFFERENCE || cClipOp > KEELS_INTERSECT) {
         g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
@@ -573,7 +573,7 @@ void Keels_Drawing_CanvasClipRoundRect(Keels_Drawing_Canvas* cCanvas, const Keel
         return;
     }
 
-    if (cClipOp < DIFFERENCE || cClipOp > INTERSECT) {
+    if (cClipOp < KEELS_DIFFERENCE || cClipOp > KEELS_INTERSECT) {
         g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
@@ -593,7 +593,7 @@ void Keels_Drawing_CanvasClipPath(
         return;
     }
 
-    if (cClipOp < DIFFERENCE || cClipOp > INTERSECT) {
+    if (cClipOp < KEELS_DIFFERENCE || cClipOp > KEELS_INTERSECT) {
         g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
@@ -717,7 +717,7 @@ void Keels_Drawing_CanvasDrawShadow(Keels_Drawing_Canvas* cCanvas, Keels_Drawing
         g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
-    if (flag < SHADOW_FLAGS_NONE || flag > SHADOW_FLAGS_ALL) {
+    if (flag < KEELS_SHADOW_FLAGS_NONE || flag > KEELS_SHADOW_FLAGS_ALL) {
         g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
@@ -833,7 +833,7 @@ Keels_Drawing_ErrorCode Keels_Drawing_CanvasClipRegion(
         return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
     }
 
-    if (op < DIFFERENCE || op > INTERSECT) {
+    if (op < KEELS_DIFFERENCE || op > KEELS_INTERSECT) {
         return KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
     }
     canvas->ClipRegion(CastToRegion(*cRegion), static_cast<ClipOp>(op));
