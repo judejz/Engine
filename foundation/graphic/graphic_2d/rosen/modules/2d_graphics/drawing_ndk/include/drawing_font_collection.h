@@ -39,6 +39,7 @@
  */
 
 #include "drawing_text_declaration.h"
+#include "drawing_types.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -62,7 +63,7 @@ Keels_Drawing_FontCollection* Keels_Drawing_CreateFontCollection(void);
  * @since 12
  * @version 1.0
  */
-Keels_Drawing_FontCollection* Keels_Drawing_CreateSharedFontCollection(void);
+KEELS_DRAWING_EXPORT Keels_Drawing_FontCollection* Keels_Drawing_CreateSharedFontCollection(void);
 
 /**
  * @brief Releases the memory occupied by an <b>Keels_Drawing_FontCollection</b> object.
@@ -72,7 +73,7 @@ Keels_Drawing_FontCollection* Keels_Drawing_CreateSharedFontCollection(void);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_DestroyFontCollection(Keels_Drawing_FontCollection*);
+KEELS_DRAWING_EXPORT void Keels_Drawing_DestroyFontCollection(Keels_Drawing_FontCollection*);
 
 /**
  * @brief Disable the font collection fallback.

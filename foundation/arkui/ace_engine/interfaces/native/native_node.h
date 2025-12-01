@@ -622,10 +622,10 @@ typedef enum {
      * strategy, and <b>0</b> (default value) means the opposite.\n
      * .value[2]?.f32: offset of the shadow along the x-axis, in px.\n
      * .value[3]?.f32: offset of the shadow along the y-axis, in px.\n
-     * .value[4]?.i32: shadow type {@link Keels_ArkUI_ShadowType}. The default value is <b>KEELS_ARKUI_SHADOW_TYPE_COLOR</b>.\n
-     * .value[5]?.u32: shadow color, in 0xARGB format. For example, 0xFFFF0000 indicates red.\n
-     * .value[6]?.u32: whether to fill the shadow. The value <b>1</b> means to fill the shadow, and <b>0</b>
-     * means the opposite.\n
+     * .value[4]?.i32: shadow type {@link Keels_ArkUI_ShadowType}. The default value is
+     * <b>KEELS_ARKUI_SHADOW_TYPE_COLOR</b>.\n .value[5]?.u32: shadow color, in 0xARGB format. For example, 0xFFFF0000
+     * indicates red.\n .value[6]?.u32: whether to fill the shadow. The value <b>1</b> means to fill the shadow, and
+     * <b>0</b> means the opposite.\n
      *
      * \n
      * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
@@ -633,10 +633,10 @@ typedef enum {
      * .value[1].i32: whether to enable the coloring strategy. \n
      * .value[2].f32: offset of the shadow along the x-axis, in px.\n
      * .value[3].f32: offset of the shadow along the y-axis, in px.\n
-     * .value[4].i32: shadow type {@link Keels_ArkUI_ShadowType}. The default value is <b>KEELS_ARKUI_SHADOW_TYPE_COLOR</b>.\n
-     * .value[5].u32: shadow color, in 0xARGB format. For example, 0xFFFF0000 indicates red.\n
-     * .value[6].u32: whether to fill the shadow. The value <b>1</b> means to fill the shadow, and <b>0</b>
-     * means the opposite.\n
+     * .value[4].i32: shadow type {@link Keels_ArkUI_ShadowType}. The default value is
+     * <b>KEELS_ARKUI_SHADOW_TYPE_COLOR</b>.\n .value[5].u32: shadow color, in 0xARGB format. For example, 0xFFFF0000
+     * indicates red.\n .value[6].u32: whether to fill the shadow. The value <b>1</b> means to fill the shadow, and
+     * <b>0</b> means the opposite.\n
      *
      */
     KEELS_NODE_CUSTOM_SHADOW,
@@ -899,10 +899,10 @@ typedef enum {
      * .value[1]?.f32: offset of the overlay relative to the upper left corner of itself on the x-axis, in vp. Optional.
      * \n .value[2]?.f32: offset of the overlay relative to the upper left corner of itself on the y-axis, in vp.
      * Optional. \n Format of the return value {@link Keels_ArkUI_AttributeItem}:\n .string: mask text.\n .value[0].i32:
-     * position of the overlay relative to the component. The parameter type is {@link Keels_ArkUI_Alignment}. The default
-     * value is <b>KEELS_ARKUI_ALIGNMENT_TOP_START.</b> \n .value[1].f32: offset of the overlay relative to the upper left
-     * corner of itself on the x-axis, in vp. \n .value[2].f32: offset of the overlay relative to the upper left corner
-     * of itself on the y-axis, in vp.
+     * position of the overlay relative to the component. The parameter type is {@link Keels_ArkUI_Alignment}. The
+     * default value is <b>KEELS_ARKUI_ALIGNMENT_TOP_START.</b> \n .value[1].f32: offset of the overlay relative to the
+     * upper left corner of itself on the x-axis, in vp. \n .value[2].f32: offset of the overlay relative to the upper
+     * left corner of itself on the y-axis, in vp.
      *
      *
      */
@@ -1066,14 +1066,12 @@ typedef enum {
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
      * .value[0].i32: blend mode. The parameter type is {@link Keels_ArkUI_BlendMode}. The default value is
      * <b>ARKUI_BLEND_MODE_NONE</b>. \n
-     * .value[1].?i32: how the specified blend mode is applied. The parameter type is {@link Keels_ArkUI_BlendApplyType}.
-     * The default value is <b>ARKUI_BLEND_APPLY_TYPE_FAST</b>. \n
-     * \n
-     * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
-     * .value[0].i32: blend mode. The parameter type is {@link Keels_ArkUI_BlendMode}. The default value is
-     * <b>ARKUI_BLEND_MODE_NONE</b>. \n
-     * .value[1].i32: how the specified blend mode is applied. The parameter type is {@link Keels_ArkUI_BlendApplyType}.
-     * The default value is <b>ARKUI_BLEND_APPLY_TYPE_FAST</b>. \n
+     * .value[1].?i32: how the specified blend mode is applied. The parameter type is {@link
+     * Keels_ArkUI_BlendApplyType}. The default value is <b>ARKUI_BLEND_APPLY_TYPE_FAST</b>. \n \n Format of the return
+     * value {@link Keels_ArkUI_AttributeItem}:\n .value[0].i32: blend mode. The parameter type is {@link
+     * Keels_ArkUI_BlendMode}. The default value is <b>ARKUI_BLEND_MODE_NONE</b>. \n .value[1].i32: how the specified
+     * blend mode is applied. The parameter type is {@link Keels_ArkUI_BlendApplyType}. The default value is
+     * <b>ARKUI_BLEND_APPLY_TYPE_FAST</b>. \n
      *
      */
     KEELS_NODE_BLEND_MODE,
@@ -1273,11 +1271,10 @@ typedef enum {
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
      * .value[0].i32: alignment mode of the child components along the cross axis of the parent container.\n
-     * The parameter type is {@link Keels_ArkUI_ItemAlignment}. The default value is <b>ARKUI_ITEM_ALIGNMENT_AUTO</b>. \n
-     * \n
-     * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
-     * .value[0].i32: alignment mode of the child components along the cross axis of the parent container.\n
-     * The parameter type is {@link Keels_ArkUI_ItemAlignment}. The default value is <b>ARKUI_ITEM_ALIGNMENT_AUTO</b>. \n
+     * The parameter type is {@link Keels_ArkUI_ItemAlignment}. The default value is <b>ARKUI_ITEM_ALIGNMENT_AUTO</b>.
+     * \n \n Format of the return value {@link Keels_ArkUI_AttributeItem}:\n .value[0].i32: alignment mode of the child
+     * components along the cross axis of the parent container.\n The parameter type is {@link
+     * Keels_ArkUI_ItemAlignment}. The default value is <b>ARKUI_ITEM_ALIGNMENT_AUTO</b>. \n
      *
      */
     KEELS_NODE_ALIGN_SELF,
@@ -1554,10 +1551,9 @@ typedef enum {
      * @brief Define accessible actions, which can be set, reset, and obtained as required through APIs.
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .value[0].u32：accessible action types，and uses the {@link Keels_ArkUI_AccessibilityActionType} enumeration value.\n
-     * \n
-     * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
-     * .value[0].u32：accessible action types，and uses the {@link Keels_ArkUI_AccessibilityActionType} enumeration value.\n
+     * .value[0].u32：accessible action types，and uses the {@link Keels_ArkUI_AccessibilityActionType} enumeration
+     * value.\n \n Format of the return value {@link Keels_ArkUI_AttributeItem}:\n .value[0].u32：accessible action
+     * types，and uses the {@link Keels_ArkUI_AccessibilityActionType} enumeration value.\n
      *
      */
     KEELS_NODE_ACCESSIBILITY_ACTIONS = 88,
@@ -1709,9 +1705,8 @@ typedef enum {
      * @brief Defines the font weight attribute, which can be set, reset, and obtained as required through APIs.
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .value[0].i32: font weight {@link ArkUI_FontWeight}. The default value is <b>KEELS_ARKUI_FONT_WEIGHT_NORMAL</b>.\n
-     * \n
-     * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
+     * .value[0].i32: font weight {@link ArkUI_FontWeight}. The default value is
+     * <b>KEELS_ARKUI_FONT_WEIGHT_NORMAL</b>.\n \n Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
      * .value[0].i32: font weight {@link ArkUI_FontWeight}.\n
      *
      */
@@ -1816,9 +1811,8 @@ typedef enum {
      * @brief Defines the copy option attribute, which can be set, reset, and obtained as required through APIs.
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .value[0].i32: copy option {@link Keels_ArkUI_CopyOptions}. The default value is <b>KEELS_ARKUI_COPY_OPTIONS_NONE</b>.\n
-     * \n
-     * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
+     * .value[0].i32: copy option {@link Keels_ArkUI_CopyOptions}. The default value is
+     * <b>KEELS_ARKUI_COPY_OPTIONS_NONE</b>.\n \n Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
      * .value[0].i32: copy option {@link Keels_ArkUI_CopyOptions. \n
      *
      */
@@ -1840,12 +1834,10 @@ typedef enum {
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
      * .value[0].f32: blur radius of the shadow, in vp.\n
-     * .value[1].i32: shadow type {@link Keels_ArkUI_ShadowType}. The default value is <b>KEELS_ARKUI_SHADOW_TYPE_COLOR</b>.\n
-     * .value[2].u32: shadow color, in 0xARGB format. For example, 0xFFFF0000 indicates red.\n
-     * .value[3].f32: offset of the shadow along the x-axis, in vp.\n
-     * .value[4].f32: offset of the shadow along the y-axis, in vp.\n
-     * \n
-     * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
+     * .value[1].i32: shadow type {@link Keels_ArkUI_ShadowType}. The default value is
+     * <b>KEELS_ARKUI_SHADOW_TYPE_COLOR</b>.\n .value[2].u32: shadow color, in 0xARGB format. For example, 0xFFFF0000
+     * indicates red.\n .value[3].f32: offset of the shadow along the x-axis, in vp.\n .value[4].f32: offset of the
+     * shadow along the y-axis, in vp.\n \n Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
      * .value[0].f32: blur radius of the shadow, in vp.\n
      * .value[1].i32: shadow type {@link Keels_ArkUI_ShadowType}.\n
      * .value[2].u32: shadow color, in 0xARGB format.\n
@@ -2015,10 +2007,10 @@ typedef enum {
      * and supports property setting, property reset, and property acquisition interfaces.
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .object indicates Keels_ArkUI_StyledString formatted string data. The parameter type is {@link Keels_ArkUI_StyledString}. \n
+     * .object indicates Keels_ArkUI_StyledString formatted string data. The parameter type is {@link
+     * Keels_ArkUI_StyledString}. \n \n Format of the return value {@link Keels_ArkUI_AttributeItem}:\n .object
+     * indicates Keels_ArkUI_StyledString formatted string data. The parameter type is {@link Keels_ArkUI_StyledString}.
      * \n
-     * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
-     * .object indicates Keels_ArkUI_StyledString formatted string data. The parameter type is {@link Keels_ArkUI_StyledString}. \n
      */
     KEELS_NODE_TEXT_CONTENT_WITH_STYLED_STRING,
 
@@ -2112,10 +2104,9 @@ typedef enum {
      * This attribute can be set, reset, and obtained as required through APIs.
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .value[0].i32: how the image is resized to fit its container. The value is an enum of {@link Keels_ArkUI_ObjectFit}. \n
-     * \n
-     * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
-     * .value[0].i32: how the image is resized to fit its container. The value is an enum of {@link Keels_ArkUI_ObjectFit}. \n
+     * .value[0].i32: how the image is resized to fit its container. The value is an enum of {@link
+     * Keels_ArkUI_ObjectFit}. \n \n Format of the return value {@link Keels_ArkUI_AttributeItem}:\n .value[0].i32: how
+     * the image is resized to fit its container. The value is an enum of {@link Keels_ArkUI_ObjectFit}. \n
      *
      */
     KEELS_NODE_IMAGE_OBJECT_FIT,
@@ -2124,10 +2115,9 @@ typedef enum {
      * This attribute can be set, reset, and obtained as required through APIs.
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .value[0].i32: interpolation effect of the image. The value is an enum of {@link Keels_ArkUI_ImageInterpolation}. \n
-     * \n
-     * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
-     * .value[0].i32: interpolation effect of the image. The value is an enum of {@link Keels_ArkUI_ImageInterpolation}. \n
+     * .value[0].i32: interpolation effect of the image. The value is an enum of {@link Keels_ArkUI_ImageInterpolation}.
+     * \n \n Format of the return value {@link Keels_ArkUI_AttributeItem}:\n .value[0].i32: interpolation effect of the
+     * image. The value is an enum of {@link Keels_ArkUI_ImageInterpolation}. \n
      *
      */
     KEELS_NODE_IMAGE_INTERPOLATION,
@@ -3439,9 +3429,8 @@ typedef enum {
      * semicolons (;), and strings within each pair are separated by commas (,). \n
      * ?.object: Object input, whose format varies by picker type.\n
      * 1: single-column picker with image support. The input structure is {@link Keels_ARKUI_TextPickerRangeContent}.\n
-     * 2: multi-column interconnected picker. The input structure is {@link Keels_ARKUI_TextPickerCascadeRangeContent}.\n
-     * \n
-     * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
+     * 2: multi-column interconnected picker. The input structure is {@link
+     * Keels_ARKUI_TextPickerCascadeRangeContent}.\n \n Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
      * .value[0].i32: type of the text picker {@link Keels_ArkUI_TextPickerRangeType}.\n
      * ?.string: string output, whose format varies by picker type.\n
      * 1: single-column picker. The output format is a group of strings separated by semicolons (;).\n
@@ -3449,7 +3438,8 @@ typedef enum {
      * semicolons (;), and strings within each pair are separated by commas (,). \n
      * ?.string: Object output, whose format varies by picker type.\n
      * 1: single-column picker with image support. The output structure is {@link Keels_ARKUI_TextPickerRangeContent}.\n
-     * 2: multi-column interconnected picker. The output structure is {@link Keels_ARKUI_TextPickerCascadeRangeContent}.\n
+     * 2: multi-column interconnected picker. The output structure is {@link
+     * Keels_ARKUI_TextPickerCascadeRangeContent}.\n
      *
      */
     KEELS_NODE_TEXT_PICKER_OPTION_RANGE = KEELS_MAX_NODE_SCOPE_NUM * KEELS_ARKUI_NODE_TEXT_PICKER,
@@ -3685,8 +3675,8 @@ typedef enum {
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
      * .value[0].u32: color of the selected part of the slider track, in 0xARGB format, for example, <b>0xFF1122FF</b>.
-     * \n \n Format of the return value {@link Keels_ArkUI_AttributeItem}:\n .value[0].u32: color of the selected part of the
-     * slider track, in 0xARGB format, for example, <b>0xFF1122FF</b>.
+     * \n \n Format of the return value {@link Keels_ArkUI_AttributeItem}:\n .value[0].u32: color of the selected part
+     * of the slider track, in 0xARGB format, for example, <b>0xFF1122FF</b>.
      *
      */
     KEELS_NODE_SLIDER_SELECTED_COLOR,
@@ -3870,12 +3860,10 @@ typedef enum {
      * This attribute can be set, reset, and obtained as required through APIs.
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .value[0].f32: track thickness of the slider, in vp. The default value is 4.0 vp when <b>KEELS_NODE_SLIDER_STYLE</b>
-     * is set to <b>KEELS_ARKUI_SLIDER_STYLE_OUT_SET</b> and 20.0 vp when <b>KEELS_NODE_SLIDER_STYLE</b> is set to
-     * <b>KEELS_ARKUI_SLIDER_STYLE_IN_SET</b>. \n
-     * \n
-     * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
-     * .value[0].f32: track thickness of the slider, in vp. \n
+     * .value[0].f32: track thickness of the slider, in vp. The default value is 4.0 vp when
+     * <b>KEELS_NODE_SLIDER_STYLE</b> is set to <b>KEELS_ARKUI_SLIDER_STYLE_OUT_SET</b> and 20.0 vp when
+     * <b>KEELS_NODE_SLIDER_STYLE</b> is set to <b>KEELS_ARKUI_SLIDER_STYLE_IN_SET</b>. \n \n Format of the return value
+     * {@link Keels_ArkUI_AttributeItem}:\n .value[0].f32: track thickness of the slider, in vp. \n
      *
      */
     KEELS_NODE_SLIDER_TRACK_THICKNESS,
@@ -3955,11 +3943,10 @@ typedef enum {
      * @brief Defines the scrollbar status. This attribute can be set, reset, and obtained as required through APIs.
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .value[0].i32: scrollbar status. The parameter type is {@link Keels_ArkUI_ScrollBarDisplayMode}. The default value is
-     * <b>KEELS_ARKUI_SCROLL_BAR_DISPLAY_MODE_AUTO</b>. \n
-     * \n
-     * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
-     * .value[0].i32: scrollbar status. The parameter type is {@link Keels_ArkUI_ScrollBarDisplayMode}. \n
+     * .value[0].i32: scrollbar status. The parameter type is {@link Keels_ArkUI_ScrollBarDisplayMode}. The default
+     * value is <b>KEELS_ARKUI_SCROLL_BAR_DISPLAY_MODE_AUTO</b>. \n \n Format of the return value {@link
+     * Keels_ArkUI_AttributeItem}:\n .value[0].i32: scrollbar status. The parameter type is {@link
+     * Keels_ArkUI_ScrollBarDisplayMode}. \n
      *
      */
     KEELS_NODE_SCROLL_BAR_DISPLAY_MODE = KEELS_MAX_NODE_SCOPE_NUM * KEELS_ARKUI_NODE_SCROLL,
@@ -4047,28 +4034,26 @@ typedef enum {
      * @brief Defines the scroll snapping mode. This attribute can be set, reset, and obtained as required through APIs.
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .value[0].i32: alignment mode for the scroll snap position. The parameter type is {@link Keels_ArkUI_ScrollSnapAlign}.
-     * The default value is <b>KEELS_ARKUI_SCROLL_SNAP_ALIGN_NONE</b>.\n
-     * .value[1].i32: whether to enable the snap to start feature. When scroll snapping is defined for the
-     * <b><Scroll></b> component, setting this attribute to <b>false</b> enables the component to scroll between the
-     * start edge and the first snap point. The default value is <b>true</b>. It is valid only when there are multiple
-     * snap points.\n
-     * .value[2].i32: Whether to enable the snap to end feature. When scroll snapping is defined for the
-     * <b><Scroll></b> component, setting this attribute to <b>false</b> enables the component to scroll between the
-     * end edge and the last snap point. The default value is <b>true</b>. It is valid only when there are multiple
-     * snap points.\n
+     * .value[0].i32: alignment mode for the scroll snap position. The parameter type is {@link
+     * Keels_ArkUI_ScrollSnapAlign}. The default value is <b>KEELS_ARKUI_SCROLL_SNAP_ALIGN_NONE</b>.\n .value[1].i32:
+     * whether to enable the snap to start feature. When scroll snapping is defined for the <b><Scroll></b> component,
+     * setting this attribute to <b>false</b> enables the component to scroll between the start edge and the first snap
+     * point. The default value is <b>true</b>. It is valid only when there are multiple snap points.\n .value[2].i32:
+     * Whether to enable the snap to end feature. When scroll snapping is defined for the <b><Scroll></b> component,
+     * setting this attribute to <b>false</b> enables the component to scroll between the end edge and the last snap
+     * point. The default value is <b>true</b>. It is valid only when there are multiple snap points.\n
      * .value[3...].f32: snap points for the <b><Scroll></b> component. Each snap point defines the offset from an
      * edge to which the <b><Scroll></b> component can scroll.  \n
      * \n
      * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
      * .value[0].i32: alignment mode for the scroll snap position. The parameter type is {@link
-     * Keels_ArkUI_ScrollSnapAlign}.\n .value[1].i32: whether to enable the snap to start feature. When scroll snapping is
-     * defined for the <b><Scroll></b> component, setting this attribute to <b>false</b> enables the component to scroll
-     * between the start edge and the first snap point.\n .value[2].i32: Whether to enable the snap to end feature. When
-     * scroll snapping is defined for the <b><Scroll></b> component, setting this attribute to <b>false</b> enables the
-     * component to scroll between the end edge and the last snap point.\n .value[3...].f32: snap points for the
-     * <b><Scroll></b> component. Each snap point defines the offset from an edge to which the <b><Scroll></b> component
-     * can scroll. \n
+     * Keels_ArkUI_ScrollSnapAlign}.\n .value[1].i32: whether to enable the snap to start feature. When scroll snapping
+     * is defined for the <b><Scroll></b> component, setting this attribute to <b>false</b> enables the component to
+     * scroll between the start edge and the first snap point.\n .value[2].i32: Whether to enable the snap to end
+     * feature. When scroll snapping is defined for the <b><Scroll></b> component, setting this attribute to
+     * <b>false</b> enables the component to scroll between the end edge and the last snap point.\n .value[3...].f32:
+     * snap points for the <b><Scroll></b> component. Each snap point defines the offset from an edge to which the
+     * <b><Scroll></b> component can scroll. \n
      *
      */
     KEELS_NODE_SCROLL_SNAP,
@@ -4119,7 +4104,8 @@ typedef enum {
      * \n
      * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
      * .value[0].i32: whether the container at the edge position. The value <b>-1</b> means that the container is not
-     * at the edge position. If the container is at the edge position, the parameter type is {@link Keels_ArkUI_ScrollEdge}.
+     * at the edge position. If the container is at the edge position, the parameter type is {@link
+     * Keels_ArkUI_ScrollEdge}.
      *
      */
     KEELS_NODE_SCROLL_EDGE,
@@ -4667,11 +4653,10 @@ typedef enum {
      * This attribute can be set, reset, and obtained as required through APIs.
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .value[0].i32: vertical alignment mode of child components. The parameter type is {@link Keels_ArkUI_FlexAlignment}.\n
-     * Default value: <b>ARKUI_FLEX_ALIGNMENT_START</b>. \n
-     * \n
-     * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
-     * .value[0].i32: vertical alignment mode of child components. The parameter type is {@link Keels_ArkUI_FlexAlignment}. \n
+     * .value[0].i32: vertical alignment mode of child components. The parameter type is {@link
+     * Keels_ArkUI_FlexAlignment}.\n Default value: <b>ARKUI_FLEX_ALIGNMENT_START</b>. \n \n Format of the return value
+     * {@link Keels_ArkUI_AttributeItem}:\n .value[0].i32: vertical alignment mode of child components. The parameter
+     * type is {@link Keels_ArkUI_FlexAlignment}. \n
      *
      */
     KEELS_NODE_COLUMN_JUSTIFY_CONTENT,
@@ -4711,15 +4696,14 @@ typedef enum {
      * @brief Defines the flex attribute. This attribute can be set, reset, and obtained as required through APIs.
      *
      * Format of the {@link Keels_ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .value[0]?.i32: direction in which flex items are arranged. The parameter type is {@link Keels_ArkUI_FlexDirection}.
-     * The default value is <b>ARKUI_FLEX_DIRECTION_ROW</b>.\n
-     * .value[1]?.i32: how the flex items are wrapped. The parameter type is {@link Keels_ArkUI_FlexWrap}.
-     * The default value is <b>ARKUI_FLEX_WRAP_NO_WRAP</b>.\n
-     * .value[2]?.i32: alignment mode along the main axis. The parameter type is {@link Keels_ArkUI_FlexAlignment}.
-     * The default value is <b>ARKUI_FLEX_ALIGNMENT_START</b>.\n
-     * .value[3]?.i32: alignment mode along the cross axis. The parameter type is {@link Keels_ArkUI_ItemAlignment}.
-     * The default value is <b>ARKUI_ITEM_ALIGNMENT_START</b>.\n
-     * .value[4]?.i32: alignment mode along the cross axis for multi-line content. The parameter type is
+     * .value[0]?.i32: direction in which flex items are arranged. The parameter type is {@link
+     * Keels_ArkUI_FlexDirection}. The default value is <b>ARKUI_FLEX_DIRECTION_ROW</b>.\n .value[1]?.i32: how the flex
+     * items are wrapped. The parameter type is {@link Keels_ArkUI_FlexWrap}. The default value is
+     * <b>ARKUI_FLEX_WRAP_NO_WRAP</b>.\n .value[2]?.i32: alignment mode along the main axis. The parameter type is
+     * {@link Keels_ArkUI_FlexAlignment}. The default value is <b>ARKUI_FLEX_ALIGNMENT_START</b>.\n .value[3]?.i32:
+     * alignment mode along the cross axis. The parameter type is {@link Keels_ArkUI_ItemAlignment}. The default value
+     * is <b>ARKUI_ITEM_ALIGNMENT_START</b>.\n .value[4]?.i32: alignment mode along the cross axis for multi-line
+     * content. The parameter type is
      * {@link Keels_ArkUI_FlexAlignment}. The default value is <b>ARKUI_FLEX_ALIGNMENT_START</b>.\n
      * \n
      * Format of the return value {@link Keels_ArkUI_AttributeItem}:\n
@@ -5198,24 +5182,23 @@ typedef enum {
      * The value is a number. \n
      * <b>Keels_ArkUI_NodeComponentEvent.data[1].f32</b>: original height of the target element, in vp.
      * The value is a number. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[2].f32</b>: original X coordinate of the target element's upper left corner
+     * <b>Keels_ArkUI_NodeComponentEvent.data[2].f32</b>: original X coordinate of the target element's upper left
+     * corner relative to the parent element's, in vp. The value is a number. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[3].f32</b>: original Y coordinate of the target element's upper left
+     * corner relative to the parent element's, in vp. The value is a number. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[4].f32</b>: original X coordinate of the target element's upper left
+     * corner relative to the page's, in vp. The value is a number. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[5].f32</b>: original Y coordinate of the target element's upper left
+     * corner relative to the page's, in vp. The value is a number. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[6].f32</b>: new width of the target element, in vp. The value is a number.
+     * \n <b>Keels_ArkUI_NodeComponentEvent.data[7].f32</b>: new height of the target element, in vp. The value is a
+     * number. \n <b>Keels_ArkUI_NodeComponentEvent.data[8].f32</b>: new X coordinate of the target element's upper left
+     * corner relative to the parent element's, in vp. The value is a number. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[9].f32</b>: new Y coordinate of the target element's upper left corner
      * relative to the parent element's, in vp. The value is a number. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[3].f32</b>: original Y coordinate of the target element's upper left corner
-     * relative to the parent element's, in vp. The value is a number. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[4].f32</b>: original X coordinate of the target element's upper left corner
-     * relative to the page's, in vp. The value is a number. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[5].f32</b>: original Y coordinate of the target element's upper left corner
-     * relative to the page's, in vp. The value is a number. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[6].f32</b>: new width of the target element, in vp. The value is a number. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[7].f32</b>: new height of the target element, in vp. The value is a number. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[8].f32</b>: new X coordinate of the target element's upper left corner relative
-     * to the parent element's, in vp. The value is a number. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[9].f32</b>: new Y coordinate of the target element's upper left corner relative
-     * to the parent element's, in vp. The value is a number. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[10].f32</b>: new X coordinate of the target element's upper left corner relative
-     * to the page's, in vp. The value is a number. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[11].f32</b>: new Y coordinate of the target element's upper left corner relative
-     * to the page's, in vp. The value is a number. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[10].f32</b>: new X coordinate of the target element's upper left corner
+     * relative to the page's, in vp. The value is a number. \n <b>Keels_ArkUI_NodeComponentEvent.data[11].f32</b>: new
+     * Y coordinate of the target element's upper left corner relative to the page's, in vp. The value is a number. \n
      */
     KEELS_NODE_EVENT_ON_AREA_CHANGE,
     /**
@@ -5243,22 +5226,19 @@ typedef enum {
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
      * {@link Keels_ArkUI_NodeComponentEvent}. \n
      * {@link Keels_ArkUI_NodeComponentEvent} contains 12 parameters:\n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>: X coordinate of the click relative to the upper left corner of the
-     * clicked component's original area, in vp. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[1].f32</b>: Y coordinate of the click relative to the upper left corner of the
-     * clicked component's original area, in vp. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[2].f32</b>: event timestamp. It is the interval between the time when the event
-     * is triggered and the time when the system starts, in microseconds. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>: X coordinate of the click relative to the upper left corner of
+     * the clicked component's original area, in vp. \n <b>Keels_ArkUI_NodeComponentEvent.data[1].f32</b>: Y coordinate
+     * of the click relative to the upper left corner of the clicked component's original area, in vp. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[2].f32</b>: event timestamp. It is the interval between the time when the
+     * event is triggered and the time when the system starts, in microseconds. \n
      * <b>Keels_ArkUI_NodeComponentEvent.data[3].i32</b>: event input device. The value <b>1</b> indicates the mouse,
      * <b>2</b> indicates the touchscreen, and <b>4</b> indicates the key. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[4].f32</b>: X coordinate of the click relative to the upper left corner of the
-     * application window, in vp. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[5].f32</b>: Y coordinate of the click relative to the upper left corner of the
-     * application window, in vp. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[6].f32</b>: X coordinate of the click relative to the upper left corner of the
-     * application screen, in vp. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[7].f32</b>: Y coordinate of the click relative to the upper left corner of the
-     * application screen, in vp. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[4].f32</b>: X coordinate of the click relative to the upper left corner of
+     * the application window, in vp. \n <b>Keels_ArkUI_NodeComponentEvent.data[5].f32</b>: Y coordinate of the click
+     * relative to the upper left corner of the application window, in vp. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[6].f32</b>: X coordinate of the click relative to the upper left corner of
+     * the application screen, in vp. \n <b>Keels_ArkUI_NodeComponentEvent.data[7].f32</b>: Y coordinate of the click
+     * relative to the upper left corner of the application screen, in vp. \n
      */
     KEELS_NODE_ON_CLICK,
     /**
@@ -5278,11 +5258,11 @@ typedef enum {
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
      * {@link Keels_ArkUI_NodeComponentEvent}. \n
      * {@link Keels_ArkUI_NodeComponentEvent} contains two parameters:\n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[0].i32</b>: how the ratio of the component's visible area to its total area
-     * changes compared to the previous one. The value <b>1</b> indicates an increase, and <b>0</b> indicates a
+     * <b>Keels_ArkUI_NodeComponentEvent.data[0].i32</b>: how the ratio of the component's visible area to its total
+     * area changes compared to the previous one. The value <b>1</b> indicates an increase, and <b>0</b> indicates a
      * decrease. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[1].f32</b>: ratio of the component's visible area to its total area when this
-     * callback is invoked. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[1].f32</b>: ratio of the component's visible area to its total area when
+     * this callback is invoked. \n
      */
     KEELS_NODE_EVENT_ON_VISIBLE_AREA_CHANGE,
     /**
@@ -5328,9 +5308,11 @@ typedef enum {
      * @brief 无障碍支持操作事件触发。
      *
      * 触发该事件的条件：已设置无障碍操作类型，并进行相应操作。\n
-     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link Keels_ArkUI_NodeComponentEvent}。\n
+     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link
+     * Keels_ArkUI_NodeComponentEvent}。\n
      * {@link Keels_ArkUI_NodeComponentEvent}中包含1个参数: \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[0].u32</b>: 触发回调的操作类型，参数类型{@link Keels_ArkUI_AccessibilityActionType} \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[0].u32</b>: 触发回调的操作类型，参数类型{@link
+     * Keels_ArkUI_AccessibilityActionType} \n
      *
      */
     KEELS_NODE_ON_ACCESSIBILITY_ACTIONS,
@@ -5418,12 +5400,11 @@ typedef enum {
      * <b>Keels_ArkUI_NodeComponentEvent.data[2].f32</b>: height of the image, in px. \n
      * <b>Keels_ArkUI_NodeComponentEvent.data[3].f32</b>: width of the component, in px. \n
      * <b>Keels_ArkUI_NodeComponentEvent.data[4].f32</b>: height of the component, in px. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[5].f32</b>: offset of the rendered content relative to the component on the
-     * x-axis, in px. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[6].f32</b>: offset of the rendered content relative to the component on the
-     * y-axis, in px. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[7].f32</b>: actual rendered width of the image, in px. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[8].f32</b>: actual rendered height of the image, in px. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[5].f32</b>: offset of the rendered content relative to the component on
+     * the x-axis, in px. \n <b>Keels_ArkUI_NodeComponentEvent.data[6].f32</b>: offset of the rendered content relative
+     * to the component on the y-axis, in px. \n <b>Keels_ArkUI_NodeComponentEvent.data[7].f32</b>: actual rendered
+     * width of the image, in px. \n <b>Keels_ArkUI_NodeComponentEvent.data[8].f32</b>: actual rendered height of the
+     * image, in px. \n
      */
     KEELS_NODE_IMAGE_ON_COMPLETE = KEELS_MAX_NODE_SCOPE_NUM * KEELS_ARKUI_NODE_IMAGE,
     /**
@@ -5532,7 +5513,8 @@ typedef enum {
      * @brief 输入状态变化时，触发该回调。
      *
      * 触发该事件的条件：输入状态变化时。\n
-     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link Keels_ArkUI_NodeComponentEvent}。\n
+     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link
+     * Keels_ArkUI_NodeComponentEvent}。\n
      * {@link Keels_ArkUI_NodeComponentEvent}中包含1个参数：\n
      * <b>Keels_ArkUI_NodeComponentEvent.data[0].i32</b>：表示true表示正在输入。\n
      *
@@ -5543,7 +5525,8 @@ typedef enum {
      * @brief textInput输入内容发生变化时触发该事件。
      *
      * 触发该事件的条件：输入内容发生变化时。\n
-     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link Keels_ArkUI_NodeComponentEvent}。\n
+     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link
+     * Keels_ArkUI_NodeComponentEvent}。\n
      * {@link Keels_ArkUI_NodeComponentEvent}中包含2个参数：\n
      * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>：表示文本的宽度。\n
      * <b>Keels_ArkUI_NodeComponentEvent.data[1].f32</b>：表示文本的高度。\n
@@ -5567,7 +5550,8 @@ typedef enum {
      * @brief 文本内容滚动时，触发该回调。
      *
      * 触发该事件的条件：文本内容滚动时。\n
-     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link Keels_ArkUI_NodeComponentEvent}。\n
+     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link
+     * Keels_ArkUI_NodeComponentEvent}。\n
      * {@link Keels_ArkUI_NodeComponentEvent}中包含2个参数：\n
      * <b>Keels_ArkUI_NodeComponentEvent.data[0].i32</b>：表示文本在内容区的横坐标偏移。\n
      * <b>Keels_ArkUI_NodeComponentEvent.data[1].i32</b>：表示文本在内容区的纵坐标偏移。\n
@@ -5661,7 +5645,8 @@ typedef enum {
      * @brief 文本内容滚动时，触发该回调。
      *
      * 触发该事件的条件：文本内容滚动时。\n
-     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link Keels_ArkUI_NodeComponentEvent}。\n
+     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link
+     * Keels_ArkUI_NodeComponentEvent}。\n
      * {@link Keels_ArkUI_NodeComponentEvent}中包含2个参数：\n
      * <b>Keels_ArkUI_NodeComponentEvent.data[0].i32</b>：表示文本在内容区的横坐标偏移。\n
      * <b>Keels_ArkUI_NodeComponentEvent.data[1].i32</b>：表示文本在内容区的纵坐标偏移。\n
@@ -5673,7 +5658,8 @@ typedef enum {
      * @brief 输入状态变化时，触发该回调。
      *
      * 触发该事件的条件：输入状态变化时。\n
-     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link Keels_ArkUI_NodeComponentEvent}。\n
+     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link
+     * Keels_ArkUI_NodeComponentEvent}。\n
      * {@link Keels_ArkUI_NodeComponentEvent}中包含1个参数：\n
      * <b>Keels_ArkUI_NodeComponentEvent.data[0].i32</b>：表示true表示正在输入。\n
      *
@@ -5684,7 +5670,8 @@ typedef enum {
      * @brief textArea按下输入法回车键触发该事件。
      *
      * 触发该事件的条件：按下输入法回车键。keyType为ARKUI_ENTER_KEY_TYPE_NEW_LINE时不触发\n
-     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link Keels_ArkUI_NodeComponentEvent}。\n
+     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link
+     * Keels_ArkUI_NodeComponentEvent}。\n
      * {@link Keels_ArkUI_NodeComponentEvent}中包含1个参数：\n
      * <b>Keels_ArkUI_NodeComponentEvent.data[0].i32</b>：输入法回车键类型。
      *
@@ -5695,7 +5682,8 @@ typedef enum {
      * @brief textArea输入内容发生变化时触发该事件。
      *
      * 触发该事件的条件：输入内容发生变化时。\n
-     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link Keels_ArkUI_NodeComponentEvent}。\n
+     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link
+     * Keels_ArkUI_NodeComponentEvent}。\n
      * {@link Keels_ArkUI_NodeComponentEvent}中包含2个参数：\n
      * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>：表示文本的宽度。\n
      * <b>Keels_ArkUI_NodeComponentEvent.data[1].f32</b>：表示文本的高度。\n
@@ -5741,7 +5729,8 @@ typedef enum {
      */
     KEELS_NODE_TEXT_AREA_ON_DID_DELETE = 8011,
     /**
-     * @brief Defines the event triggered when the selected status of the <b>KEELS_ARKUI_NODE_CHECKBOX</b> component changes.
+     * @brief Defines the event triggered when the selected status of the <b>KEELS_ARKUI_NODE_CHECKBOX</b> component
+     * changes.
      *
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
      * {@link Keels_ArkUI_NodeComponentEvent}. \n
@@ -5829,7 +5818,8 @@ typedef enum {
     KEELS_NODE_SWIPER_EVENT_ON_CHANGE = KEELS_MAX_NODE_SCOPE_NUM * KEELS_ARKUI_NODE_SWIPER,
 
     /**
-     * @brief Defines the event triggered when the switching animation of this <b>KEELS_ARKUI_NODE_SWIPER</b> instance starts.
+     * @brief Defines the event triggered when the switching animation of this <b>KEELS_ARKUI_NODE_SWIPER</b> instance
+     * starts.
      *
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
      * {@link Keels_ArkUI_NodeComponentEvent}. \n
@@ -5845,7 +5835,8 @@ typedef enum {
     KEELS_NODE_SWIPER_EVENT_ON_ANIMATION_START,
 
     /**
-     * @brief Defines the event triggered when the switching animation of this <b>KEELS_ARKUI_NODE_SWIPER</b> instance ends.
+     * @brief Defines the event triggered when the switching animation of this <b>KEELS_ARKUI_NODE_SWIPER</b> instance
+     * ends.
      *
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
      * {@link Keels_ArkUI_NodeComponentEvent}. \n
@@ -5885,11 +5876,10 @@ typedef enum {
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
      * {@link Keels_ArkUI_NodeComponentEvent}. \n
      * {@link Keels_ArkUI_NodeComponentEvent} contains four parameters: \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[0].i32</b>: index of the swiper component, which is the same as the index in the
-     * <b>onChange</b> event. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[1].i32</b>: index of a page in the viewport. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[2].f32</b>: position of the page relative to the start position of the swiper
-     * main axis (start position of the page corresponding to <b>selectedIndex</b>). \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[0].i32</b>: index of the swiper component, which is the same as the index
+     * in the <b>onChange</b> event. \n <b>Keels_ArkUI_NodeComponentEvent.data[1].i32</b>: index of a page in the
+     * viewport. \n <b>Keels_ArkUI_NodeComponentEvent.data[2].f32</b>: position of the page relative to the start
+     * position of the swiper main axis (start position of the page corresponding to <b>selectedIndex</b>). \n
      * <b>Keels_ArkUI_NodeComponentEvent.data[3].f32</b>: length of the page in the main axis direction. \n
      */
     KEELS_NODE_SWIPER_EVENT_ON_CONTENT_DID_SCROLL,
@@ -5898,8 +5888,8 @@ typedef enum {
      * @brief Defines the event triggered when the <b>KEELS_ARKUI_NODE_SCROLL</b> component scrolls.
      *
      * Notes for triggering the event:\n
-     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other input
-     * settings, such as keyboard and mouse operations. \n
+     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other
+     * input settings, such as keyboard and mouse operations. \n
      * 2. Scrolling can be initiated by calling the controller API. \n
      * 3. The out-of-bounds bounce effect is supported. \n
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
@@ -5910,11 +5900,12 @@ typedef enum {
      */
     KEELS_NODE_SCROLL_EVENT_ON_SCROLL = KEELS_MAX_NODE_SCOPE_NUM * KEELS_ARKUI_NODE_SCROLL,
     /**
-     * @brief Defines the event triggered when each frame scrolling starts in the <b>KEELS_ARKUI_NODE_SCROLL</b> component.
+     * @brief Defines the event triggered when each frame scrolling starts in the <b>KEELS_ARKUI_NODE_SCROLL</b>
+     * component.
      *
      * Notes for triggering the event:\n
-     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other input
-     * settings, such as keyboard and mouse operations. \n
+     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other
+     * input settings, such as keyboard and mouse operations. \n
      * 2. This event is not triggered when the controller API is called. \n
      * 3. This event does not support the out-of-bounds bounce effect. \n
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
@@ -5923,25 +5914,25 @@ typedef enum {
      * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>: amount to scroll by. \n
      * <b>Keels_ArkUI_NodeComponentEvent.data[1].i32</b>: current scrolling state. \n
      * <b>::Keels_ArkUI_NodeComponentEvent</b> contains one return value:\n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>: The event handler can work out the amount by which the component
-     * needs to scroll based on the real-world situation and return the result in this parameter. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>: The event handler can work out the amount by which the
+     * component needs to scroll based on the real-world situation and return the result in this parameter. \n
      */
     KEELS_NODE_SCROLL_EVENT_ON_SCROLL_FRAME_BEGIN,
     /**
      * @brief Defines the event triggered when the container is about to scroll.
      *
      * Notes for triggering the event:\n
-     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other input
-     * settings, such as keyboard and mouse operations. \n
+     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other
+     * input settings, such as keyboard and mouse operations. \n
      * 2. Scrolling can be initiated by calling the controller API. \n
      * 3. The out-of-bounds bounce effect is supported. \n
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
      * {@link Keels_ArkUI_NodeComponentEvent}. \n
      * {@link Keels_ArkUI_NodeComponentEvent} contains three parameters: \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>: scroll offset of each frame, in vp. The offset is positive when
-     * the content is scrolled left and negative when the content is scrolled right. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[1].f32</b>: scroll offset of each frame, in vp. The offset is positive when
-     * the content is scrolled up and negative when the content is scrolled down. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>: scroll offset of each frame, in vp. The offset is positive
+     * when the content is scrolled left and negative when the content is scrolled right. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[1].f32</b>: scroll offset of each frame, in vp. The offset is positive
+     * when the content is scrolled up and negative when the content is scrolled down. \n
      * <b>Keels_ArkUI_NodeComponentEvent.data[2].i32</b>: current scroll state.
      * The parameter type is {@link Keels_ArkUI_ScrollState}. \n
      */
@@ -5950,17 +5941,17 @@ typedef enum {
      * @brief Defines the event triggered when the container scrolls.
      *
      * Notes for triggering the event:\n
-     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other input
-     * settings, such as keyboard and mouse operations. \n
+     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other
+     * input settings, such as keyboard and mouse operations. \n
      * 2. Scrolling can be initiated by calling the controller API. \n
      * 3. The out-of-bounds bounce effect is supported. \n
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
      * {@link Keels_ArkUI_NodeComponentEvent}. \n
      * {@link Keels_ArkUI_NodeComponentEvent} contains three parameters: \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>: scroll offset of each frame, in vp. The offset is positive when the
-     * content is scrolled left and negative when the content is scrolled right. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[1].f32</b>: scroll offset of each frame, in vp. The offset is positive when the
-     * content is scrolled up and negative when the content is scrolled down. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>: scroll offset of each frame, in vp. The offset is positive
+     * when the content is scrolled left and negative when the content is scrolled right. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[1].f32</b>: scroll offset of each frame, in vp. The offset is positive
+     * when the content is scrolled up and negative when the content is scrolled down. \n
      * <b>Keels_ArkUI_NodeComponentEvent.data[2].i32</b>: current scroll state. The parameter type is
      * {@link Keels_ArkUI_ScrollState}. \n
      */
@@ -5981,8 +5972,8 @@ typedef enum {
      * @brief Defines the event triggered when scrolling of the <b>KEELS_ARKUI_NODE_SCROLL</b> component stops.
      *
      * Notes for triggering the event:\n
-     * 1. This event is triggered when scrolling is stopped by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other input
-     * settings, such as keyboard and mouse operations. \n
+     * 1. This event is triggered when scrolling is stopped by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other
+     * input settings, such as keyboard and mouse operations. \n
      * 2. This event is triggered when the controller API is called, accompanied by a transition animation. \n
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
      * {@link Keels_ArkUI_NodeComponentEvent}. \n
@@ -5994,14 +5985,15 @@ typedef enum {
      * one of the edges.
      *
      * Notes for triggering the event:\n
-     * 1. This event is triggered when scrolling reaches the edge after being started by the <b>KEELS_ARKUI_NODE_SCROLL</b>
-     * component or other input settings, such as keyboard and mouse operations. \n
+     * 1. This event is triggered when scrolling reaches the edge after being started by the
+     * <b>KEELS_ARKUI_NODE_SCROLL</b> component or other input settings, such as keyboard and mouse operations. \n
      * 2. Scrolling can be initiated by calling the controller API. \n
      * 3. The out-of-bounds bounce effect is supported. \n
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
      * {@link Keels_ArkUI_NodeComponentEvent}. \n
      * {@link Keels_ArkUI_NodeComponentEvent} contains one parameter. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[0].i32</b>: edge (top, bottom, left, or right) that the scrolling reaches. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[0].i32</b>: edge (top, bottom, left, or right) that the scrolling reaches.
+     * \n
      */
     KEELS_NODE_SCROLL_EVENT_ON_SCROLL_EDGE,
     /**
@@ -6033,24 +6025,25 @@ typedef enum {
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
      * {@link Keels_ArkUI_NodeComponentEvent}. \n
      * {@link Keels_ArkUI_NodeComponentEvent} contains three parameters: \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[0].i32</b>: index of the first child component in the list display area. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[1].i32</b>: index of the last child component in the list display area. \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[2].i32</b>: index of the center child component in the list display area. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[0].i32</b>: index of the first child component in the list display area.
+     * \n <b>Keels_ArkUI_NodeComponentEvent.data[1].i32</b>: index of the last child component in the list display area.
+     * \n <b>Keels_ArkUI_NodeComponentEvent.data[2].i32</b>: index of the center child component in the list display
+     * area. \n
      */
     KEELS_NODE_LIST_ON_SCROLL_INDEX = KEELS_MAX_NODE_SCOPE_NUM * KEELS_ARKUI_NODE_LIST,
     /**
      * @brief Defines the event triggered when the list is about to scroll.
      *
      * Notes for triggering the event:\n
-     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other input
-     * settings, such as keyboard and mouse operations. \n
+     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other
+     * input settings, such as keyboard and mouse operations. \n
      * 2. Scrolling can be initiated by calling the controller API. \n
      * 3. The out-of-bounds bounce effect is supported. \n
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
      * {@link Keels_ArkUI_NodeComponentEvent}. \n
      * {@link Keels_ArkUI_NodeComponentEvent} contains two parameters: \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>: scroll offset of each frame. The offset is positive when the list
-     * is scrolled up and negative when the list is scrolled down. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>: scroll offset of each frame. The offset is positive when the
+     * list is scrolled up and negative when the list is scrolled down. \n
      * <b>Keels_ArkUI_NodeComponentEvent.data[1].i32</b>: current scroll state. \n
      */
     KEELS_NODE_LIST_ON_WILL_SCROLL,
@@ -6058,15 +6051,15 @@ typedef enum {
      * @brief Defines the event triggered when the list scrolls.
      *
      * Notes for triggering the event:\n
-     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other input
-     * settings, such as keyboard and mouse operations. \n
+     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other
+     * input settings, such as keyboard and mouse operations. \n
      * 2. Scrolling can be initiated by calling the controller API. \n
      * 3. The out-of-bounds bounce effect is supported. \n
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is {@link
      * Keels_ArkUI_NodeComponentEvent}. \n
      * {@link Keels_ArkUI_NodeComponentEvent} contains two parameters: \n
-     * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>: scroll offset of each frame. The offset is positive when the list
-     * is scrolled up and negative when the list is scrolled down. \n
+     * <b>Keels_ArkUI_NodeComponentEvent.data[0].f32</b>: scroll offset of each frame. The offset is positive when the
+     * list is scrolled up and negative when the list is scrolled down. \n
      * <b>Keels_ArkUI_NodeComponentEvent.data[1].i32</b>: current scroll state. \n
      */
     KEELS_NODE_LIST_ON_DID_SCROLL,
@@ -6117,8 +6110,8 @@ typedef enum {
      * @brief Defines the event triggered when the water flow container scrolls.
      *
      * Notes for triggering the event:\n
-     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other input
-     * settings, such as keyboard and mouse operations. \n
+     * 1. This event is triggered when scrolling is started by the <b>KEELS_ARKUI_NODE_SCROLL</b> component or other
+     * input settings, such as keyboard and mouse operations. \n
      * 2. Scrolling can be initiated by calling the controller API. \n
      * 3. The out-of-bounds bounce effect is supported. \n
      * When the event callback occurs, the union type in the {@link Keels_ArkUI_NodeEvent} object is
@@ -6150,7 +6143,8 @@ typedef enum {
      *
      * 触发该事件的条件：\n
      * 1、帧动画开始播放时。\n
-     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link Keels_ArkUI_NodeComponentEvent}。\n
+     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link
+     * Keels_ArkUI_NodeComponentEvent}。\n
      * {@link Keels_ArkUI_NodeComponentEvent}中不包含参数。\n
      *
      */
@@ -6160,7 +6154,8 @@ typedef enum {
      *
      * 触发该事件的条件：\n
      * 1、帧动画暂停播放时。\n
-     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link Keels_ArkUI_NodeComponentEvent}。\n
+     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link
+     * Keels_ArkUI_NodeComponentEvent}。\n
      * {@link Keels_ArkUI_NodeComponentEvent}中不包含参数。\n
      *
      */
@@ -6170,7 +6165,8 @@ typedef enum {
      *
      * 触发该事件的条件：\n
      * 1、帧动画重复播放时。\n
-     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link Keels_ArkUI_NodeComponentEvent}。\n
+     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link
+     * Keels_ArkUI_NodeComponentEvent}。\n
      * {@link Keels_ArkUI_NodeComponentEvent}中不包含参数。\n
      *
      */
@@ -6180,7 +6176,8 @@ typedef enum {
      *
      * 触发该事件的条件：\n
      * 1、帧动画返回最初状态时。\n
-     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link Keels_ArkUI_NodeComponentEvent}。\n
+     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link
+     * Keels_ArkUI_NodeComponentEvent}。\n
      * {@link Keels_ArkUI_NodeComponentEvent}中不包含参数。\n
      *
      */
@@ -6190,7 +6187,8 @@ typedef enum {
      *
      * 触发该事件的条件：\n
      * 1、帧动画播放完成时或停止播放时。\n
-     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link Keels_ArkUI_NodeComponentEvent}。\n
+     * 事件回调发生时，事件参数{@link Keels_ArkUI_NodeEvent}对象中的联合体类型为{@link
+     * Keels_ArkUI_NodeComponentEvent}。\n
      * {@link Keels_ArkUI_NodeComponentEvent}中不包含参数。\n
      *
      */
@@ -6211,7 +6209,7 @@ typedef struct Keels_ArkUI_NodeEvent Keels_ArkUI_NodeEvent;
  * @return Returns the type of the component event.
  * @since 12
  */
-Keels_ArkUI_NodeEventType Keels_ArkUI_NodeEvent_GetEventType(Keels_ArkUI_NodeEvent* event);
+KEELS_ARKUI_EXPORT Keels_ArkUI_NodeEventType Keels_ArkUI_NodeEvent_GetEventType(Keels_ArkUI_NodeEvent* event);
 
 /**
  * @brief Obtains the custom ID of a component event.
@@ -6223,7 +6221,7 @@ Keels_ArkUI_NodeEventType Keels_ArkUI_NodeEvent_GetEventType(Keels_ArkUI_NodeEve
  * @return Returns the custom ID of the component event.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeEvent_GetTargetId(Keels_ArkUI_NodeEvent* event);
+KEELS_ARKUI_EXPORT int32_t Keels_ArkUI_NodeEvent_GetTargetId(Keels_ArkUI_NodeEvent* event);
 
 /**
  * @brief Obtains the component object that triggers a component event.
@@ -6232,7 +6230,7 @@ int32_t Keels_ArkUI_NodeEvent_GetTargetId(Keels_ArkUI_NodeEvent* event);
  * @return Returns the component object that triggers the component event.
  * @since 12
  */
-Keels_ArkUI_NodeHandle Keels_ArkUI_NodeEvent_GetNodeHandle(Keels_ArkUI_NodeEvent* event);
+KEELS_ARKUI_EXPORT Keels_ArkUI_NodeHandle Keels_ArkUI_NodeEvent_GetNodeHandle(Keels_ArkUI_NodeEvent* event);
 
 /**
  * @brief Obtains input event (for example, touch event) data for a component event.
@@ -6250,7 +6248,8 @@ Keels_ArkUI_UIInputEvent* Keels_ArkUI_NodeEvent_GetInputEvent(Keels_ArkUI_NodeEv
  * @return Returns the pointer to the numerical data.
  * @since 12
  */
-Keels_ArkUI_NodeComponentEvent* Keels_ArkUI_NodeEvent_GetNodeComponentEvent(Keels_ArkUI_NodeEvent* event);
+KEELS_ARKUI_EXPORT Keels_ArkUI_NodeComponentEvent* Keels_ArkUI_NodeEvent_GetNodeComponentEvent(
+    Keels_ArkUI_NodeEvent* event);
 
 /**
  * @brief Obtains the string data in a component event.
@@ -6285,7 +6284,8 @@ void* Keels_ArkUI_NodeEvent_GetUserData(Keels_ArkUI_NodeEvent* event);
  *         {@link KEELS_ARKUI_ERROR_CODE_NODE_EVENT_NO_RETURN} 组件事件不支持返回值。
  * @since 12
  */
-int32_t Keels_ArkUI_NodeEvent_GetNumberValue(Keels_ArkUI_NodeEvent* event, int32_t index, Keels_ArkUI_NumberValue* value);
+int32_t Keels_ArkUI_NodeEvent_GetNumberValue(
+    Keels_ArkUI_NodeEvent* event, int32_t index, Keels_ArkUI_NumberValue* value);
 
 /**
  * @brief 获取组件回调事件的字符串类型参数，字符串数据仅在事件回调过程中有效，需要在事件回调外使用建议进行额外拷贝处理。
@@ -6300,7 +6300,8 @@ int32_t Keels_ArkUI_NodeEvent_GetNumberValue(Keels_ArkUI_NodeEvent* event, int32
  *         {@link KEELS_ARKUI_ERROR_CODE_NODE_EVENT_PARAM_INVALID} 组件事件中不存在该数据。
  * @since 12
  */
-int32_t Keels_ArkUI_NodeEvent_GetStringValue(Keels_ArkUI_NodeEvent* event, int32_t index, char** string, int32_t* stringSize);
+int32_t Keels_ArkUI_NodeEvent_GetStringValue(
+    Keels_ArkUI_NodeEvent* event, int32_t index, char** string, int32_t* stringSize);
 
 /**
  * @brief 设置组件回调事件的返回值。
@@ -6313,7 +6314,8 @@ int32_t Keels_ArkUI_NodeEvent_GetStringValue(Keels_ArkUI_NodeEvent* event, int32
  *         {@link KEELS_ARKUI_ERROR_CODE_NODE_EVENT_NO_RETURN} 组件事件不支持返回值。
  * @since 12
  */
-int32_t Keels_ArkUI_NodeEvent_SetReturnNumberValue(Keels_ArkUI_NodeEvent* event, Keels_ArkUI_NumberValue* value, int32_t size);
+int32_t Keels_ArkUI_NodeEvent_SetReturnNumberValue(
+    Keels_ArkUI_NodeEvent* event, Keels_ArkUI_NumberValue* value, int32_t size);
 
 /**
  * @brief Defines the dirty area flag passed in the <b>::markDirty</b> API.
@@ -6396,7 +6398,7 @@ typedef enum {
  *
  * @since 12
  */
-Keels_ArkUI_NodeAdapterHandle Keels_ArkUI_NodeAdapter_Create(void);
+KEELS_ARKUI_EXPORT Keels_ArkUI_NodeAdapterHandle Keels_ArkUI_NodeAdapter_Create(void);
 
 /**
  * @brief Destroys a component adapter.
@@ -6404,7 +6406,7 @@ Keels_ArkUI_NodeAdapterHandle Keels_ArkUI_NodeAdapter_Create(void);
  * @param handle Indicates the target component adapter.
  * @since 12
  */
-void Keels_ArkUI_NodeAdapter_Dispose(Keels_ArkUI_NodeAdapterHandle handle);
+KEELS_ARKUI_EXPORT void Keels_ArkUI_NodeAdapter_Dispose(Keels_ArkUI_NodeAdapterHandle handle);
 
 /**
  * @brief Sets the total number of elements in the specified adapter.
@@ -6416,7 +6418,8 @@ void Keels_ArkUI_NodeAdapter_Dispose(Keels_ArkUI_NodeAdapterHandle handle);
  *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeAdapter_SetTotalNodeCount(Keels_ArkUI_NodeAdapterHandle handle, uint32_t size);
+KEELS_ARKUI_EXPORT int32_t Keels_ArkUI_NodeAdapter_SetTotalNodeCount(
+    Keels_ArkUI_NodeAdapterHandle handle, uint32_t size);
 
 /**
  * @brief Obtains the total number of elements in the specified adapter.
@@ -6438,7 +6441,7 @@ uint32_t Keels_ArkUI_NodeAdapter_GetTotalNodeCount(Keels_ArkUI_NodeAdapterHandle
  *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeAdapter_RegisterEventReceiver(
+KEELS_ARKUI_EXPORT int32_t Keels_ArkUI_NodeAdapter_RegisterEventReceiver(
     Keels_ArkUI_NodeAdapterHandle handle, void* userData, void (*receiver)(Keels_ArkUI_NodeAdapterEvent* event));
 
 /**
@@ -6447,7 +6450,7 @@ int32_t Keels_ArkUI_NodeAdapter_RegisterEventReceiver(
  * @param handle Indicates the target component adapter.
  * @since 12
  */
-void Keels_ArkUI_NodeAdapter_UnregisterEventReceiver(Keels_ArkUI_NodeAdapterHandle handle);
+KEELS_ARKUI_EXPORT void Keels_ArkUI_NodeAdapter_UnregisterEventReceiver(Keels_ArkUI_NodeAdapterHandle handle);
 
 /**
  * @brief Instructs the specified adapter to reload all elements.
@@ -6471,7 +6474,8 @@ int32_t Keels_ArkUI_NodeAdapter_ReloadAllItems(Keels_ArkUI_NodeAdapterHandle han
  *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeAdapter_ReloadItem(Keels_ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount);
+int32_t Keels_ArkUI_NodeAdapter_ReloadItem(
+    Keels_ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount);
 
 /**
  * @brief Instructs the specified adapter to remove certain elements.
@@ -6484,7 +6488,8 @@ int32_t Keels_ArkUI_NodeAdapter_ReloadItem(Keels_ArkUI_NodeAdapterHandle handle,
  *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeAdapter_RemoveItem(Keels_ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount);
+int32_t Keels_ArkUI_NodeAdapter_RemoveItem(
+    Keels_ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount);
 
 /**
  * @brief Instructs the specified adapter to insert certain elements.
@@ -6497,7 +6502,8 @@ int32_t Keels_ArkUI_NodeAdapter_RemoveItem(Keels_ArkUI_NodeAdapterHandle handle,
  *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeAdapter_InsertItem(Keels_ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount);
+int32_t Keels_ArkUI_NodeAdapter_InsertItem(
+    Keels_ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount);
 
 /**
  * @brief Instructs the specified adapter to move certain elements.
@@ -6526,7 +6532,8 @@ int32_t Keels_ArkUI_NodeAdapter_MoveItem(Keels_ArkUI_NodeAdapterHandle handle, u
  *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeAdapter_GetAllItems(Keels_ArkUI_NodeAdapterHandle handle, Keels_ArkUI_NodeHandle** items, uint32_t* size);
+int32_t Keels_ArkUI_NodeAdapter_GetAllItems(
+    Keels_ArkUI_NodeAdapterHandle handle, Keels_ArkUI_NodeHandle** items, uint32_t* size);
 
 /**
  * @brief Obtains the custom data passed in during registration of the specified event.
@@ -6534,7 +6541,7 @@ int32_t Keels_ArkUI_NodeAdapter_GetAllItems(Keels_ArkUI_NodeAdapterHandle handle
  * @param event Indicates the target adapter event.
  * @since 12
  */
-void* Keels_ArkUI_NodeAdapterEvent_GetUserData(Keels_ArkUI_NodeAdapterEvent* event);
+KEELS_ARKUI_EXPORT void* Keels_ArkUI_NodeAdapterEvent_GetUserData(Keels_ArkUI_NodeAdapterEvent* event);
 
 /**
  * @brief Obtains the event type.
@@ -6543,7 +6550,8 @@ void* Keels_ArkUI_NodeAdapterEvent_GetUserData(Keels_ArkUI_NodeAdapterEvent* eve
  * @return Returns the event type.
  * @since 12
  */
-Keels_ArkUI_NodeAdapterEventType Keels_ArkUI_NodeAdapterEvent_GetType(Keels_ArkUI_NodeAdapterEvent* event);
+KEELS_ARKUI_EXPORT Keels_ArkUI_NodeAdapterEventType Keels_ArkUI_NodeAdapterEvent_GetType(
+    Keels_ArkUI_NodeAdapterEvent* event);
 
 /**
  * @brief Obtains the element to be removed for the event to be destroyed.
@@ -6561,7 +6569,7 @@ Keels_ArkUI_NodeHandle Keels_ArkUI_NodeAdapterEvent_GetRemovedNode(Keels_ArkUI_N
  * @return Returns the index of the element.
  * @since 12
  */
-uint32_t Keels_ArkUI_NodeAdapterEvent_GetItemIndex(Keels_ArkUI_NodeAdapterEvent* event);
+KEELS_ARKUI_EXPORT uint32_t Keels_ArkUI_NodeAdapterEvent_GetItemIndex(Keels_ArkUI_NodeAdapterEvent* event);
 
 /**
  * @brief Obtains the scrollable container node that uses the specified adapter.
@@ -6584,7 +6592,8 @@ Keels_ArkUI_NodeHandle Keels_ArkUI_NodeAdapterEvent_GetHostNode(Keels_ArkUI_Node
  *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeAdapterEvent_SetItem(Keels_ArkUI_NodeAdapterEvent* event, Keels_ArkUI_NodeHandle node);
+KEELS_ARKUI_EXPORT int32_t Keels_ArkUI_NodeAdapterEvent_SetItem(
+    Keels_ArkUI_NodeAdapterEvent* event, Keels_ArkUI_NodeHandle node);
 
 /**
  * @brief Sets the component ID to be generated.
@@ -6596,7 +6605,7 @@ int32_t Keels_ArkUI_NodeAdapterEvent_SetItem(Keels_ArkUI_NodeAdapterEvent* event
  *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeAdapterEvent_SetNodeId(Keels_ArkUI_NodeAdapterEvent* event, int32_t id);
+KEELS_ARKUI_EXPORT int32_t Keels_ArkUI_NodeAdapterEvent_SetNodeId(Keels_ArkUI_NodeAdapterEvent* event, int32_t id);
 
 /**
  * @brief Declares a collection of native node APIs provided by ArkUI.
@@ -6611,7 +6620,8 @@ typedef struct {
     int32_t version;
 
     /**
-     * @brief Creates a component based on {@link Keels_ArkUI_NodeType} and returns the pointer to the created component.
+     * @brief Creates a component based on {@link Keels_ArkUI_NodeType} and returns the pointer to the created
+     * component.
      *
      * @param type Indicates the type of component to create.
      * @return Returns the pointer to the created component. If the component fails to be created, NULL is returned.
@@ -6633,9 +6643,9 @@ typedef struct {
      * @return Returns the error code.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-     *         Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if the following operations are not allowed
-     * on BuilderNode generated nodes:
-     *         setting or resetting attributes, setting events, or adding or editing subnodes.
+     *         Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if the following operations are not
+     * allowed on BuilderNode generated nodes: setting or resetting attributes, setting events, or adding or editing
+     * subnodes.
      */
     int32_t (*addChild)(Keels_ArkUI_NodeHandle parent, Keels_ArkUI_NodeHandle child);
 
@@ -6647,9 +6657,9 @@ typedef struct {
      * @return Returns the error code.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-     *         Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if the following operations are not allowed
-     * on BuilderNode generated nodes:
-     *         setting or resetting attributes, setting events, or adding or editing subnodes.
+     *         Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if the following operations are not
+     * allowed on BuilderNode generated nodes: setting or resetting attributes, setting events, or adding or editing
+     * subnodes.
      */
     int32_t (*removeChild)(Keels_ArkUI_NodeHandle parent, Keels_ArkUI_NodeHandle child);
 
@@ -6663,11 +6673,12 @@ typedef struct {
      * @return Returns the error code.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-     *         Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if the following operations are not allowed
-     * on BuilderNode generated nodes:
-     *         setting or resetting attributes, setting events, or adding or editing subnodes.
+     *         Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if the following operations are not
+     * allowed on BuilderNode generated nodes: setting or resetting attributes, setting events, or adding or editing
+     * subnodes.
      */
-    int32_t (*insertChildAfter)(Keels_ArkUI_NodeHandle parent, Keels_ArkUI_NodeHandle child, Keels_ArkUI_NodeHandle sibling);
+    int32_t (*insertChildAfter)(
+        Keels_ArkUI_NodeHandle parent, Keels_ArkUI_NodeHandle child, Keels_ArkUI_NodeHandle sibling);
 
     /**
      * @brief Inserts a component to a parent node before the specified <b>sibling</b> node.
@@ -6679,11 +6690,12 @@ typedef struct {
      * @return Returns the error code.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-     *         Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if the following operations are not allowed
-     * on BuilderNode generated nodes:
-     *         setting or resetting attributes, setting events, or adding or editing subnodes.
+     *         Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if the following operations are not
+     * allowed on BuilderNode generated nodes: setting or resetting attributes, setting events, or adding or editing
+     * subnodes.
      */
-    int32_t (*insertChildBefore)(Keels_ArkUI_NodeHandle parent, Keels_ArkUI_NodeHandle child, Keels_ArkUI_NodeHandle sibling);
+    int32_t (*insertChildBefore)(
+        Keels_ArkUI_NodeHandle parent, Keels_ArkUI_NodeHandle child, Keels_ArkUI_NodeHandle sibling);
 
     /**
      * @brief Inserts a component to the specified position in a parent node.
@@ -6695,9 +6707,9 @@ typedef struct {
      * @return Returns the error code.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-     *         Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if the following operations are not allowed
-     * on BuilderNode generated nodes:
-     *         setting or resetting attributes, setting events, or adding or editing subnodes.
+     *         Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if the following operations are not
+     * allowed on BuilderNode generated nodes: setting or resetting attributes, setting events, or adding or editing
+     * subnodes.
      */
     int32_t (*insertChildAt)(Keels_ArkUI_NodeHandle parent, Keels_ArkUI_NodeHandle child, int32_t position);
 
@@ -6710,13 +6722,13 @@ typedef struct {
      * @return Returns the error code.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-     *         Returns {@link KEELS_ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED} if the dynamic implementation library
-     *         of the native API was not found.
-     *         Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if the following operations are not allowed
-     *         on BuilderNode generated nodes:
-     *         setting or resetting attributes, setting events, or adding or editing subnodes.
+     *         Returns {@link KEELS_ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED} if the dynamic implementation
+     * library of the native API was not found. Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if
+     * the following operations are not allowed on BuilderNode generated nodes: setting or resetting attributes, setting
+     * events, or adding or editing subnodes.
      */
-    int32_t (*setAttribute)(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute, const Keels_ArkUI_AttributeItem* item);
+    int32_t (*setAttribute)(
+        Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute, const Keels_ArkUI_AttributeItem* item);
 
     /**
      * @brief Obtains an attribute.
@@ -6729,7 +6741,8 @@ typedef struct {
      * @param attribute Indicates the type of attribute to obtain.
      * @return Returns the attribute value. If the operation fails, a null pointer is returned.
      */
-    const Keels_ArkUI_AttributeItem* (*getAttribute)(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute);
+    const Keels_ArkUI_AttributeItem* (*getAttribute)(
+        Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute);
 
     /**
      * @brief Resets an attribute.
@@ -6739,11 +6752,10 @@ typedef struct {
      * @return Returns the error code.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-     *         Returns {@link KEELS_ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED} if the dynamic implementation library
-     *         of the native API was not found.
-     *         Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if the following operations are not allowed
-     *         on BuilderNode generated nodes:
-     *         setting or resetting attributes, setting events, or adding or editing subnodes.
+     *         Returns {@link KEELS_ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED} if the dynamic implementation
+     * library of the native API was not found. Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if
+     * the following operations are not allowed on BuilderNode generated nodes: setting or resetting attributes, setting
+     * events, or adding or editing subnodes.
      */
     int32_t (*resetAttribute)(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute);
 
@@ -6754,16 +6766,15 @@ typedef struct {
      * @param eventType Indicates the type of event to register.
      * @param targetId Indicates the custom event ID, which is passed in the callback of {@link Keels_ArkUI_NodeEvent}
      * when the event is triggered.
-     * @param userData Indicates the custom event parameter, which is passed in the callback of {@link Keels_ArkUI_NodeEvent}
-     * when the event is triggered.
+     * @param userData Indicates the custom event parameter, which is passed in the callback of {@link
+     * Keels_ArkUI_NodeEvent} when the event is triggered.
      * @return Returns the error code.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-     *         Returns {@link KEELS_ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED} if the dynamic implementation library
-     *         of the native API was not found.
-     *         Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if the following operations are not allowed
-     *         on BuilderNode generated nodes:
-     *         setting or resetting attributes, setting events, or adding or editing subnodes.
+     *         Returns {@link KEELS_ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED} if the dynamic implementation
+     * library of the native API was not found. Returns {@link KEELS_ARKUI_ERROR_CODE_NOT_SUPPROTED_FOR_ARKTS_NODE} if
+     * the following operations are not allowed on BuilderNode generated nodes: setting or resetting attributes, setting
+     * events, or adding or editing subnodes.
      */
     int32_t (*registerNodeEvent)(
         Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeEventType eventType, int32_t targetId, void* userData);
@@ -6782,9 +6793,9 @@ typedef struct {
      * The ArkUI framework collects component events generated during the process and calls back the events through
      * the registered event receiver. \n
      * A new call to this API will overwrite the previously registered event receiver. \n
-     * Do not directly save the <b>Keels_ArkUI_NodeEvent</b> object pointer. The data will be destroyed after the callback
-     * is complete. \n
-     * To bind with a component instance, you can use the <b>addNodeEventReceiver</b> function. \n
+     * Do not directly save the <b>Keels_ArkUI_NodeEvent</b> object pointer. The data will be destroyed after the
+     * callback is complete. \n To bind with a component instance, you can use the <b>addNodeEventReceiver</b> function.
+     * \n
      *
      * @param eventReceiver Indicates the event receiver to register.
      */
@@ -6866,15 +6877,15 @@ typedef struct {
      *
      * @param node Indicates the target node.
      * @param eventType Indicates the type of event to register.
-     * @param targetId Indicates the custom event ID, which is passed in the callback of {@link Keels_ArkUI_NodeCustomEvent}
-     * when the event is triggered.
+     * @param targetId Indicates the custom event ID, which is passed in the callback of {@link
+     * Keels_ArkUI_NodeCustomEvent} when the event is triggered.
      * @param userData Indicates the custom event parameter, which is passed in the callback of
      * {@link Keels_ArkUI_NodeCustomEvent} when the event is triggered.
      * @return Returns the error code.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
-     *         Returns {@link KEELS_ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED} if the dynamic implementation library
-     *         of the native API was not found.
+     *         Returns {@link KEELS_ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED} if the dynamic implementation
+     * library of the native API was not found.
      */
     int32_t (*registerNodeCustomEvent)(
         Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeCustomEventType eventType, int32_t targetId, void* userData);
@@ -6998,7 +7009,8 @@ typedef struct {
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
      */
-    int32_t (*removeNodeEventReceiver)(Keels_ArkUI_NodeHandle node, void (*eventReceiver)(Keels_ArkUI_NodeEvent* event));
+    int32_t (*removeNodeEventReceiver)(
+        Keels_ArkUI_NodeHandle node, void (*eventReceiver)(Keels_ArkUI_NodeEvent* event));
 
     /**
      * @brief Adds a custom event callback function to a component to receive custom events
@@ -7017,7 +7029,8 @@ typedef struct {
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
      *         Returns {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
      */
-    int32_t (*addNodeCustomEventReceiver)(Keels_ArkUI_NodeHandle node, void (*eventReceiver)(Keels_ArkUI_NodeCustomEvent* event));
+    int32_t (*addNodeCustomEventReceiver)(
+        Keels_ArkUI_NodeHandle node, void (*eventReceiver)(Keels_ArkUI_NodeCustomEvent* event));
 
     /**
      * @brief Removes a registered custom event callback function from a component.
@@ -7086,7 +7099,8 @@ typedef struct {
  * @return Returns the pointer to the size constraint.
  * @since 12
  */
-Keels_ArkUI_LayoutConstraint* Keels_ArkUI_NodeCustomEvent_GetLayoutConstraintInMeasure(Keels_ArkUI_NodeCustomEvent* event);
+Keels_ArkUI_LayoutConstraint* Keels_ArkUI_NodeCustomEvent_GetLayoutConstraintInMeasure(
+    Keels_ArkUI_NodeCustomEvent* event);
 
 /**
  * @brief Obtains the expected position of a component relative to its parent component in the layout phase through a
@@ -7166,7 +7180,8 @@ int32_t Keels_ArkUI_NodeCustomEvent_GetCustomSpanMeasureInfo(
  *         {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
  * @since 12
  */
-int32_t Keels_ArkUI_NodeCustomEvent_SetCustomSpanMetrics(Keels_ArkUI_NodeCustomEvent* event, Keels_ArkUI_CustomSpanMetrics* metrics);
+int32_t Keels_ArkUI_NodeCustomEvent_SetCustomSpanMetrics(
+    Keels_ArkUI_NodeCustomEvent* event, Keels_ArkUI_CustomSpanMetrics* metrics);
 
 /**
  * @brief 通过自定义组件事件获取自定义段落组件的绘制信息。
@@ -7178,7 +7193,8 @@ int32_t Keels_ArkUI_NodeCustomEvent_SetCustomSpanMetrics(Keels_ArkUI_NodeCustomE
  *         {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
  * @since 12
  */
-int32_t Keels_ArkUI_NodeCustomEvent_GetCustomSpanDrawInfo(Keels_ArkUI_NodeCustomEvent* event, Keels_ArkUI_CustomSpanDrawInfo* info);
+int32_t Keels_ArkUI_NodeCustomEvent_GetCustomSpanDrawInfo(
+    Keels_ArkUI_NodeCustomEvent* event, Keels_ArkUI_CustomSpanDrawInfo* info);
 
 /**
  * @brief Adds a component to a node content.
@@ -7200,7 +7216,8 @@ int32_t Keels_ArkUI_NodeContent_AddNode(Keels_ArkUI_NodeContentHandle content, K
  *         Returns 401 if a parameter exception occurs.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeContent_InsertNode(Keels_ArkUI_NodeContentHandle content, Keels_ArkUI_NodeHandle node, int32_t position);
+int32_t Keels_ArkUI_NodeContent_InsertNode(
+    Keels_ArkUI_NodeContentHandle content, Keels_ArkUI_NodeHandle node, int32_t position);
 
 /**
  * @brief Removes a component from a node content.
@@ -7247,7 +7264,8 @@ typedef void (*Keels_ArkUI_NodeContentCallback)(Keels_ArkUI_NodeContentEvent* ev
  * @return Returns the status code
  * @since 12
  */
-int32_t Keels_ArkUI_NodeContent_RegisterCallback(Keels_ArkUI_NodeContentHandle content, Keels_ArkUI_NodeContentCallback callback);
+int32_t Keels_ArkUI_NodeContent_RegisterCallback(
+    Keels_ArkUI_NodeContentHandle content, Keels_ArkUI_NodeContentCallback callback);
 
 /**
  * @brief Obtains the type of a node content.
@@ -7325,7 +7343,8 @@ int32_t Keels_ArkUI_NodeUtils_GetLayoutPosition(Keels_ArkUI_NodeHandle node, Kee
  *         {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} Function parameter exception.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeUtils_GetLayoutPositionInWindow(Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntOffset* globalOffset);
+int32_t Keels_ArkUI_NodeUtils_GetLayoutPositionInWindow(
+    Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntOffset* globalOffset);
 
 /**
  * @brief Obtain the position of the component layout area relative to the screen.
@@ -7338,7 +7357,8 @@ int32_t Keels_ArkUI_NodeUtils_GetLayoutPositionInWindow(Keels_ArkUI_NodeHandle n
  *         {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} Function parameter exception.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeUtils_GetLayoutPositionInScreen(Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntOffset* screenOffset);
+int32_t Keels_ArkUI_NodeUtils_GetLayoutPositionInScreen(
+    Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntOffset* screenOffset);
 
 /**
  * @brief Obtain the position of the component in the window, including the properties of graphic translation changes.
@@ -7351,7 +7371,8 @@ int32_t Keels_ArkUI_NodeUtils_GetLayoutPositionInScreen(Keels_ArkUI_NodeHandle n
  *         {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} Function parameter exception.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeUtils_GetPositionWithTranslateInWindow(Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntOffset* translateOffset);
+int32_t Keels_ArkUI_NodeUtils_GetPositionWithTranslateInWindow(
+    Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntOffset* translateOffset);
 
 /**
  * @brief Obtain the position of the component on the screen, including the attributes of graphic translation changes.
@@ -7364,7 +7385,8 @@ int32_t Keels_ArkUI_NodeUtils_GetPositionWithTranslateInWindow(Keels_ArkUI_NodeH
  *         {@link KEELS_ARKUI_ERROR_CODE_PARAM_INVALID} Function parameter exception.
  * @since 12
  */
-int32_t Keels_ArkUI_NodeUtils_GetPositionWithTranslateInScreen(Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntOffset* translateOffset);
+int32_t Keels_ArkUI_NodeUtils_GetPositionWithTranslateInScreen(
+    Keels_ArkUI_NodeHandle node, Keels_ArkUI_IntOffset* translateOffset);
 
 /**
  * @brief The event called when the sliding operation offset changes.
@@ -7379,7 +7401,8 @@ int32_t Keels_ArkUI_NodeUtils_GetPositionWithTranslateInScreen(Keels_ArkUI_NodeH
  *         {@link KEELS_ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED} The component does not support this event.
  * @since 12
  */
-int32_t Keels_ArkUI_List_CloseAllSwipeActions(Keels_ArkUI_NodeHandle node, void* userData, void (*onFinish)(void* userData));
+int32_t Keels_ArkUI_List_CloseAllSwipeActions(
+    Keels_ArkUI_NodeHandle node, void* userData, void (*onFinish)(void* userData));
 
 /**
  * @brief Obtain the UIContext pointer to the page where the node is located.
@@ -7404,8 +7427,8 @@ Keels_ArkUI_ContextHandle Keels_ArkUI_GetContextByNode(Keels_ArkUI_NodeHandle no
  *         {@link KEELS_ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED} The component does not support this event.
  * @since 12
  */
-int32_t Keels_ArkUI_RegisterSystemColorModeChangeEvent(
-    Keels_ArkUI_NodeHandle node, void* userData, void (*onColorModeChange)(Keels_ArkUI_SystemColorMode colorMode, void* userData));
+int32_t Keels_ArkUI_RegisterSystemColorModeChangeEvent(Keels_ArkUI_NodeHandle node, void* userData,
+    void (*onColorModeChange)(Keels_ArkUI_SystemColorMode colorMode, void* userData));
 
 /**
  * @brief Unregister the event callback when the system color mode changes.

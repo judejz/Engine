@@ -38,6 +38,8 @@
 
 #include <stdint.h>
 
+#define KEELS_ARKUI_EXPORT __attribute__((visibility("default")))
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -83,7 +85,8 @@ typedef enum {
  *
  * @since 12
  */
-void* Keels_ArkUI_QueryModuleInterfaceByName(Keels_ArkUI_NativeAPIVariantKind type, const char* structName);
+KEELS_ARKUI_EXPORT void* Keels_ArkUI_QueryModuleInterfaceByName(
+    Keels_ArkUI_NativeAPIVariantKind type, const char* structName);
 
 /**
  * @brief Obtains the macro function corresponding to a struct pointer based on the struct type.
@@ -99,11 +102,11 @@ void* Keels_ArkUI_QueryModuleInterfaceByName(Keels_ArkUI_NativeAPIVariantKind ty
  * @since 12
  */
 #define Keels_ArkUI_GetModuleInterface(nativeAPIVariantKind, structType, structPtr)                     \
-    do {                                                                                             \
+    do {                                                                                                \
         void* anyNativeAPI = Keels_ArkUI_QueryModuleInterfaceByName(nativeAPIVariantKind, #structType); \
-        if (anyNativeAPI) {                                                                          \
-            structPtr = (structType*)(anyNativeAPI);                                                 \
-        }                                                                                            \
+        if (anyNativeAPI) {                                                                             \
+            structPtr = (structType*)(anyNativeAPI);                                                    \
+        }                                                                                               \
     } while (0)
 
 #ifdef __cplusplus

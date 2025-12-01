@@ -64,7 +64,7 @@ typedef struct {
  * @since 8
  * @version 1.0
  */
-Keels_Drawing_Bitmap* Keels_Drawing_BitmapCreate(void);
+KEELS_DRAWING_EXPORT Keels_Drawing_Bitmap* Keels_Drawing_BitmapCreate(void);
 
 /**
  * @brief Destroys an <b>Keels_Drawing_Bitmap</b> object and reclaims the memory occupied by the object.
@@ -74,7 +74,7 @@ Keels_Drawing_Bitmap* Keels_Drawing_BitmapCreate(void);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_BitmapDestroy(Keels_Drawing_Bitmap*);
+KEELS_DRAWING_EXPORT void Keels_Drawing_BitmapDestroy(Keels_Drawing_Bitmap*);
 
 /**
  * @brief Creates an <b>Keels_Drawing_Bitmap</b> object with <b>Keels_Drawing_Image_Info</b> object
@@ -103,7 +103,7 @@ Keels_Drawing_Bitmap* Keels_Drawing_BitmapCreateFromPixels(Keels_Drawing_Image_I
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_BitmapBuild(
+KEELS_DRAWING_EXPORT void Keels_Drawing_BitmapBuild(
     Keels_Drawing_Bitmap*, const uint32_t width, const uint32_t height, const Keels_Drawing_BitmapFormat*);
 
 /**
@@ -115,7 +115,7 @@ void Keels_Drawing_BitmapBuild(
  * @since 8
  * @version 1.0
  */
-uint32_t Keels_Drawing_BitmapGetWidth(Keels_Drawing_Bitmap*);
+KEELS_DRAWING_EXPORT uint32_t Keels_Drawing_BitmapGetWidth(Keels_Drawing_Bitmap*);
 
 /**
  * @brief Obtains the height of a bitmap.
@@ -126,7 +126,7 @@ uint32_t Keels_Drawing_BitmapGetWidth(Keels_Drawing_Bitmap*);
  * @since 8
  * @version 1.0
  */
-uint32_t Keels_Drawing_BitmapGetHeight(Keels_Drawing_Bitmap*);
+KEELS_DRAWING_EXPORT uint32_t Keels_Drawing_BitmapGetHeight(Keels_Drawing_Bitmap*);
 
 /**
  * @brief Obtains the color format of a bitmap.
@@ -159,7 +159,7 @@ Keels_Drawing_AlphaFormat Keels_Drawing_BitmapGetAlphaFormat(Keels_Drawing_Bitma
  * @since 8
  * @version 1.0
  */
-void* Keels_Drawing_BitmapGetPixels(Keels_Drawing_Bitmap*);
+KEELS_DRAWING_EXPORT void* Keels_Drawing_BitmapGetPixels(Keels_Drawing_Bitmap*);
 
 /**
  * @brief Gets the image info.
