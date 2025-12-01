@@ -37,7 +37,6 @@
 #ifndef INTERFACES_KITS_NATIVE_INCLUDE_IMAGE_PIXEL_MAP_MDK_H
 #define INTERFACES_KITS_NATIVE_INCLUDE_IMAGE_PIXEL_MAP_MDK_H
 #include <stdint.h>
-#include "napi/native_api.h"
 #include "image_mdk_common.h"
 
 #ifdef __cplusplus
@@ -170,107 +169,129 @@ struct OhosPixelMapCreateOps {
  * @param info Indicates the options for setting the <b>PixelMap</b> object.
  * @param buf Indicates the pointer to the buffer of the image.
  * @param len Indicates the image size.
- * @param res Indicates the pointer to the <b>PixelMap</b> object at the application layer.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
+ * @param res Indicates the pointer to the <b>PixelMap</b> object at the
+ * application layer.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_FAILED - if decode fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_HEAD_ABNORMAL - if image decode head error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CREATE_DECODER_FAILED - if create decoder failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CREATE_ENCODER_FAILED - if create encoder failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check format failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR - if skia error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data abnormal.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_ABNORMAL - if image decode error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if image malloc error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT - if image init error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INIT_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if crop error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ENCODE_FAILED - if image add pixel map fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_HW_DECODE_UNSUPPORT - if image hardware decode unsupported.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_HW_DECODE_FAILED - if hard decode failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_IPC - if ipc error.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_HEAD_ABNORMAL - if image
+ * decode head error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_CREATE_DECODER_FAILED - if create decoder failed. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_CREATE_ENCODER_FAILED - if create encoder failed.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check
+ * format failed. returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR
+ * - if skia error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if
+ * image input data error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data
+ * abnormal. returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_ABNORMAL - if
+ * image decode error. returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL
+ * - if image malloc error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_DATA_UNSUPPORT - if image init error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_INIT_ABNORMAL - if image input data error. returns
+ * {@link IRNdkErrCode} IMAGE_RESULT_CROP - if crop error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format. returns
+ * {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin
+ * fail. returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if
+ * create plugin fail. returns {@link IRNdkErrCode} IMAGE_RESULT_ENCODE_FAILED -
+ * if image add pixel map fail. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_HW_DECODE_UNSUPPORT - if image hardware decode unsupported.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_HW_DECODE_FAILED - if hard decode
+ * failed. returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_IPC - if ipc error.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if hard decode failed.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode
+ * failed. returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if
+ * hard decode failed.
  * @see CreatePixelMap
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_CreatePixelMap(napi_env env, OhosPixelMapCreateOps info, void* buf, size_t len, napi_value* res);
+// int32_t OH_PixelMap_CreatePixelMap(napi_env env, OhosPixelMapCreateOps info,
+// void* buf, size_t len, napi_value* res);
 
 /**
- * @brief Creates a <b>PixelMap</b> object with stride, whose memory is default as DMA.
+ * @brief Creates a <b>PixelMap</b> object with stride, whose memory is default
+ * as DMA.
  *
  * @param env Indicates the NAPI environment pointer.
  * @param info Indicates the options for setting the <b>PixelMap</b> object.
  * @param buf Indicates the pointer to the buffer of the image.
  * @param len Indicates the image size.
  * @param rowStride Indicates the stride of the image buffer.
- * @param res Indicates the pointer to the <b>PixelMap</b> object at the application layer.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if info, len and rowStride do not match.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check format failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data abnormal.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT - if image init error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format.
+ * @param res Indicates the pointer to the <b>PixelMap</b> object at the
+ * application layer.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * info, len and rowStride do not match. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check
+ * format failed. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if
+ * image input data error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data abnormal. returns
+ * {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT - if image init error.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown
+ * format.
  * @see OH_PixelMap_CreatePixelMapWithStride
  * @since 12
  * @version 1.0
  */
-int32_t OH_PixelMap_CreatePixelMapWithStride(
-    napi_env env, OhosPixelMapCreateOps info, void* buf, size_t len, int32_t rowStride, napi_value* res);
+// int32_t OH_PixelMap_CreatePixelMapWithStride(
+//     napi_env env, OhosPixelMapCreateOps info, void* buf, size_t len, int32_t
+//     rowStride, napi_value* res);
 
 /**
- * @brief Creates a <b>PixelMap</b> object that contains only alpha channel information.
+ * @brief Creates a <b>PixelMap</b> object that contains only alpha channel
+ * information.
  *
  * @param env Indicates the NAPI environment pointer.
  * @param source Indicates the options for setting the <b>PixelMap</b> object.
  * @param alpha Indicates the pointer to the alpha channel.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_FAILED - if decode fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_HEAD_ABNORMAL - if image decode head error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CREATE_DECODER_FAILED - if create decoder failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CREATE_ENCODER_FAILED - if create encoder failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check format failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR - if skia error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data abnormal.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_ABNORMAL - if image decode error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if image malloc error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT - if image init error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INIT_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if crop error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ENCODE_FAILED - if image add pixel map fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_HW_DECODE_UNSUPPORT - if image hardware decode unsupported.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_HW_DECODE_FAILED - if hard decode failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_IPC - if ipc error.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_HEAD_ABNORMAL - if image
+ * decode head error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_CREATE_DECODER_FAILED - if create decoder failed. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_CREATE_ENCODER_FAILED - if create encoder failed.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check
+ * format failed. returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR
+ * - if skia error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if
+ * image input data error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data
+ * abnormal. returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_ABNORMAL - if
+ * image decode error. returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL
+ * - if image malloc error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_DATA_UNSUPPORT - if image init error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_INIT_ABNORMAL - if image input data error. returns
+ * {@link IRNdkErrCode} IMAGE_RESULT_CROP - if crop error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format. returns
+ * {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin
+ * fail. returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if
+ * create plugin fail. returns {@link IRNdkErrCode} IMAGE_RESULT_ENCODE_FAILED -
+ * if image add pixel map fail. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_HW_DECODE_UNSUPPORT - if image hardware decode unsupported.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_HW_DECODE_FAILED - if hard decode
+ * failed. returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_IPC - if ipc error.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if hard decode failed.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode
+ * failed. returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if
+ * hard decode failed.
  * @see CreateAlphaPixelMap
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_CreateAlphaPixelMap(napi_env env, napi_value source, napi_value* alpha);
+// int32_t OH_PixelMap_CreateAlphaPixelMap(napi_env env, napi_value source,
+// napi_value* alpha);
 
 /**
  * @brief Initializes a <b>PixelMap</b> object.
@@ -283,19 +304,22 @@ int32_t OH_PixelMap_CreateAlphaPixelMap(napi_env env, napi_value source, napi_va
  * @since 10
  * @version 1.0
  */
-NativePixelMap* OH_PixelMap_InitNativePixelMap(napi_env env, napi_value source);
+// NativePixelMap* OH_PixelMap_InitNativePixelMap(napi_env env, napi_value
+// source);
 
 /**
  * @brief Obtains the number of bytes per row of a <b>PixelMap</b> object.
  *
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
- * @param num Indicates the pointer to the number of bytes per row of the <b>PixelMap</b> object.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
+ * @param num Indicates the pointer to the number of bytes per row of the
+ * <b>PixelMap</b> object.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error. returns
+ * {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
  * @see GetBytesNumberPerRow
  * @since 10
  * @version 1.0
@@ -306,13 +330,15 @@ int32_t OH_PixelMap_GetBytesNumberPerRow(const NativePixelMap* native, int32_t* 
  * @brief Checks whether a <b>PixelMap</b> object is editable.
  *
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
- * @param editable Indicates the pointer to the editing type of the <b>PixelMap</b> object.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
+ * @param editable Indicates the pointer to the editing type of the
+ * <b>PixelMap</b> object.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error. returns
+ * {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
  * @see GetIsEditable
  * @since 10
  * @version 1.0
@@ -324,12 +350,13 @@ int32_t OH_PixelMap_GetIsEditable(const NativePixelMap* native, int32_t* editabl
  *
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
  * @param alpha Indicates the pointer to the support for alpha channels.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error. returns
+ * {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
  * @see IsSupportAlpha
  * @since 10
  * @version 1.0
@@ -341,12 +368,13 @@ int32_t OH_PixelMap_IsSupportAlpha(const NativePixelMap* native, int32_t* alpha)
  *
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
  * @param alpha Indicates the alpha channel to set.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error. returns
+ * {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
  * @see SetAlphaAble
  * @since 10
  * @version 1.0
@@ -358,12 +386,13 @@ int32_t OH_PixelMap_SetAlphaAble(const NativePixelMap* native, int32_t alpha);
  *
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
  * @param density Indicates the pointer to the pixel density.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error. returns
+ * {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
  * @see GetDensity
  * @since 10
  * @version 1.0
@@ -375,12 +404,13 @@ int32_t OH_PixelMap_GetDensity(const NativePixelMap* native, int32_t* density);
  *
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
  * @param density Indicates the pixel density to set.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error. returns
+ * {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
  * @see GetDensity
  * @since 10
  * @version 1.0
@@ -392,12 +422,13 @@ int32_t OH_PixelMap_SetDensity(const NativePixelMap* native, int32_t density);
  *
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
  * @param opacity Indicates the opacity to set.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error. returns
+ * {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
  * @see SetOpacity
  * @since 10
  * @version 1.0
@@ -410,26 +441,30 @@ int32_t OH_PixelMap_SetOpacity(const NativePixelMap* native, float opacity);
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
  * @param x Indicates the scaling ratio of the width.
  * @param y Indicates the scaling ratio of the height.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_FAILED - if decode fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check format failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR - if skia error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data abnormal.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if image malloc error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT - if image init error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if crop error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check
+ * format failed. returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR
+ * - if skia error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if
+ * image input data error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data
+ * abnormal. returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if
+ * image malloc error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT
+ * - if image init error. returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if
+ * crop error. returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if
+ * image unknown format. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if hard decode failed.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode
+ * failed. returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if
+ * hard decode failed.
  * @see Scale
  * @since 10
  * @version 1.0
@@ -443,15 +478,18 @@ int32_t OH_PixelMap_Scale(const NativePixelMap* native, float x, float y);
  * @param x Indicates the scaling ratio of the width.
  * @param y Indicates the scaling ratio of the height.
  * @param level Indicates the anti-aliasing algorithm to be used.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter, x and y are incorrect.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check format failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR - if skia error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data abnormal.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if image malloc error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter, x and y are incorrect.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get
+ * data error. returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if
+ * check format failed. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_THIRDPART_SKIA_ERROR - if skia error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data
+ * abnormal. returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if
+ * image malloc error. returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT
+ * - if image unknown format.
  * @see Scale
  * @since 12
  * @version 1.0
@@ -465,26 +503,30 @@ int32_t OH_PixelMap_ScaleWithAntiAliasing(
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
  * @param x Indicates the horizontal distance to translate.
  * @param y Indicates the vertical distance to translate.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_FAILED - if decode fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check format failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR - if skia error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data abnormal.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if image malloc error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT - if image init error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if crop error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check
+ * format failed. returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR
+ * - if skia error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if
+ * image input data error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data
+ * abnormal. returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if
+ * image malloc error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT
+ * - if image init error. returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if
+ * crop error. returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if
+ * image unknown format. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if hard decode failed.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode
+ * failed. returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if
+ * hard decode failed.
  * @see Translate
  * @since 10
  * @version 1.0
@@ -496,26 +538,30 @@ int32_t OH_PixelMap_Translate(const NativePixelMap* native, float x, float y);
  *
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
  * @param angle Indicates the angle to rotate.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_FAILED - if decode fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check format failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR - if skia error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data abnormal.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if image malloc error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT - if image init error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if crop error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check
+ * format failed. returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR
+ * - if skia error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if
+ * image input data error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data
+ * abnormal. returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if
+ * image malloc error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT
+ * - if image init error. returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if
+ * crop error. returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if
+ * image unknown format. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if hard decode failed.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode
+ * failed. returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if
+ * hard decode failed.
  * @see Rotate
  * @since 10
  * @version 1.0
@@ -528,26 +574,30 @@ int32_t OH_PixelMap_Rotate(const NativePixelMap* native, float angle);
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
  * @param x Specifies whether to flip around the x axis.
  * @param y Specifies whether to flip around the y axis.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_FAILED - if decode fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check format failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR - if skia error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data abnormal.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if image malloc error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT - if image init error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if crop error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check
+ * format failed. returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR
+ * - if skia error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if
+ * image input data error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data
+ * abnormal. returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if
+ * image malloc error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT
+ * - if image init error. returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if
+ * crop error. returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if
+ * image unknown format. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if hard decode failed.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode
+ * failed. returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if
+ * hard decode failed.
  * @see Flip
  * @since 10
  * @version 1.0
@@ -558,30 +608,36 @@ int32_t OH_PixelMap_Flip(const NativePixelMap* native, int32_t x, int32_t y);
  * @brief Crops a <b>PixelMap</b> object.
  *
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
- * @param x Indicates the x-coordinate of the upper left corner of the target image.
- * @param y Indicates the y-coordinate of the upper left corner of the target image.
+ * @param x Indicates the x-coordinate of the upper left corner of the target
+ * image.
+ * @param y Indicates the y-coordinate of the upper left corner of the target
+ * image.
  * @param width Indicates the width of the cropped region.
  * @param height Indicates the height of the cropped region.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_FAILED - if decode fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check format failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR - if skia error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data abnormal.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if image malloc error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT - if image init error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if crop error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check
+ * format failed. returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR
+ * - if skia error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if
+ * image input data error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data
+ * abnormal. returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if
+ * image malloc error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT
+ * - if image init error. returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if
+ * crop error. returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if
+ * image unknown format. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if hard decode failed.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode
+ * failed. returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if
+ * hard decode failed.
  * @see Crop
  * @since 10
  * @version 1.0
@@ -593,26 +649,30 @@ int32_t OH_PixelMap_Crop(const NativePixelMap* native, int32_t x, int32_t y, int
  *
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
  * @param info Indicates the pointer to the image information.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_FAILED - if decode fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check format failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR - if skia error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data abnormal.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if image malloc error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT - if image init error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if crop error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check
+ * format failed. returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR
+ * - if skia error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if
+ * image input data error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data
+ * abnormal. returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if
+ * image malloc error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT
+ * - if image init error. returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if
+ * crop error. returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if
+ * image unknown format. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if hard decode failed.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode
+ * failed. returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if
+ * hard decode failed.
  * @see OhosPixelMapInfos
  * @since 10
  * @version 2.0
@@ -620,31 +680,36 @@ int32_t OH_PixelMap_Crop(const NativePixelMap* native, int32_t x, int32_t y, int
 int32_t OH_PixelMap_GetImageInfo(const NativePixelMap* native, OhosPixelMapInfos* info);
 
 /**
- * @brief Obtains the memory address of a <b>NativePixelMap</b> object and locks the memory.
+ * @brief Obtains the memory address of a <b>NativePixelMap</b> object and locks
+ * the memory.
  *
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
  * @param addr Indicates the double pointer to the memory address.
  * @see UnAccessPixels
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_FAILED - if decode fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check format failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR - if skia error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data abnormal.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if image malloc error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT - if image init error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if crop error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check
+ * format failed. returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR
+ * - if skia error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if
+ * image input data error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data
+ * abnormal. returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if
+ * image malloc error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT
+ * - if image init error. returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if
+ * crop error. returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if
+ * image unknown format. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if hard decode failed. * @since 10
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode
+ * failed. returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if
+ * hard decode failed. * @since 10
  * @version 2.0
  */
 int32_t OH_PixelMap_AccessPixels(const NativePixelMap* native, void** addr);
@@ -654,26 +719,30 @@ int32_t OH_PixelMap_AccessPixels(const NativePixelMap* native, void** addr);
  * This function is used with {@link OH_PixelMap_AccessPixels} in pairs.
  *
  * @param native Indicates the pointer to a <b>NativePixelMap</b> object.
- * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if bad parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL - if Abnormal JNI environment.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
+ * @return Returns {@link IRNdkErrCode} IMAGE_RESULT_SUCCESS - if the operation
+ * is successful. returns {@link IRNdkErrCode} IMAGE_RESULT_BAD_PARAMETER - if
+ * bad parameter. returns {@link IRNdkErrCode} IMAGE_RESULT_JNI_ENV_ABNORMAL -
+ * if Abnormal JNI environment. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_INVALID_PARAMETER - if invalid parameter. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_GET_DATA_ABNORMAL - if image get data error.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_DECODE_FAILED - if decode fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check format failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR - if skia error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if image input data error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data abnormal.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if image malloc error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT - if image init error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if crop error.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if image unknown format.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_CHECK_FORMAT_ERROR - if check
+ * format failed. returns {@link IRNdkErrCode} IMAGE_RESULT_THIRDPART_SKIA_ERROR
+ * - if skia error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_ABNORMAL - if
+ * image input data error. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST - if sharememory error. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL - if sharememory data
+ * abnormal. returns {@link IRNdkErrCode} IMAGE_RESULT_MALLOC_ABNORMAL - if
+ * image malloc error. returns {@link IRNdkErrCode} IMAGE_RESULT_DATA_UNSUPPORT
+ * - if image init error. returns {@link IRNdkErrCode} IMAGE_RESULT_CROP - if
+ * crop error. returns {@link IRNdkErrCode} IMAGE_RESULT_UNKNOWN_FORMAT - if
+ * image unknown format. returns {@link IRNdkErrCode}
+ * IMAGE_RESULT_PLUGIN_REGISTER_FAILED - if register plugin fail. returns {@link
+ * IRNdkErrCode} IMAGE_RESULT_PLUGIN_CREATE_FAILED - if create plugin fail.
  * returns {@link IRNdkErrCode} IMAGE_RESULT_INDEX_INVALID - if invalid index.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode failed.
- * returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if hard decode failed. * @see AccessPixels
+ * returns {@link IRNdkErrCode} IMAGE_RESULT_ALPHA_TYPE_ERROR - if hard decode
+ * failed. returns {@link IRNdkErrCode} IMAGE_RESULT_ALLOCATER_TYPE_ERROR - if
+ * hard decode failed. * @see AccessPixels
  * @since 10
  * @version 2.0
  */

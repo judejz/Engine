@@ -43,7 +43,6 @@
 #include "drawing_font.h"
 #include "drawing_text_declaration.h"
 #include "drawing_types.h"
-
 #include "stdint.h"
 
 #ifdef __cplusplus
@@ -897,7 +896,7 @@ Keels_Drawing_TypographyCreate* Keels_Drawing_CreateTypographyHandler(
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_DestroyTypographyHandler(Keels_Drawing_TypographyCreate*);
+KEELS_EXPORT void Keels_Drawing_DestroyTypographyHandler(Keels_Drawing_TypographyCreate*);
 
 /**
  * @brief Sets the text style.
@@ -1708,7 +1707,8 @@ void Keels_Drawing_SetTypographyTextFontWeight(Keels_Drawing_TypographyStyle*, i
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param Keels_Drawing_TypographyStyle Indicates the pointer to an <b>Keels_Drawing_TypographyStyle</b> object.
- * @param int Indicates the font style of text typography to set. For details, see the enum <b>Keels_Drawing_FontStyle</b>.
+ * @param int Indicates the font style of text typography to set. For details, see the enum
+ * <b>Keels_Drawing_FontStyle</b>.
  * @since 12
  * @version 1.0
  */
@@ -1872,7 +1872,8 @@ void Keels_Drawing_SetTypographyTextLineStyleOnly(Keels_Drawing_TypographyStyle*
  * @since 12
  * @version 1.0
  */
-bool Keels_Drawing_TextStyleGetFontMetrics(Keels_Drawing_Typography*, Keels_Drawing_TextStyle*, Keels_Drawing_Font_Metrics*);
+bool Keels_Drawing_TextStyleGetFontMetrics(
+    Keels_Drawing_Typography*, Keels_Drawing_TextStyle*, Keels_Drawing_Font_Metrics*);
 
 /**
  * @brief get line fontmetrics.
@@ -1969,7 +1970,8 @@ bool Keels_Drawing_TypographyIsEllipsized(Keels_Drawing_TypographyStyle*);
  * @since 12
  * @version 1.0
  */
-void Keels_Drawing_TextStyleSetBackgroundRect(Keels_Drawing_TextStyle*, const Keels_Drawing_RectStyle_Info*, int styleId);
+void Keels_Drawing_TextStyleSetBackgroundRect(
+    Keels_Drawing_TextStyle*, const Keels_Drawing_RectStyle_Info*, int styleId);
 
 /**
  * @brief Add symbols in creating typography.
@@ -2226,7 +2228,8 @@ const char* Keels_Drawing_TextStyleGetLocale(Keels_Drawing_TextStyle*);
  * @since 12
  * @version 1.0
  */
-void Keels_Drawing_TypographyTextSetHeightBehavior(Keels_Drawing_TypographyStyle*, Keels_Drawing_TextHeightBehavior heightMode);
+void Keels_Drawing_TypographyTextSetHeightBehavior(
+    Keels_Drawing_TypographyStyle*, Keels_Drawing_TextHeightBehavior heightMode);
 
 /**
  * @brief Get mode of applying the leading over and under text.
@@ -2623,7 +2626,8 @@ void Keels_Drawing_SetTypographyStyleFontStyleStruct(
  * @since 12
  * @version 1.0
  */
-Keels_Drawing_FontStyleStruct Keels_Drawing_TypographyStyleGetFontStyleStruct(Keels_Drawing_TypographyStyle* drawingStyle);
+Keels_Drawing_FontStyleStruct Keels_Drawing_TypographyStyleGetFontStyleStruct(
+    Keels_Drawing_TypographyStyle* drawingStyle);
 
 /**
  * @brief Gets whether the two TextStyle objects are equal.
@@ -2647,7 +2651,8 @@ bool Keels_Drawing_TextStyleIsEqual(const Keels_Drawing_TextStyle* style, const 
  * @since 12
  * @version 1.0
  */
-bool Keels_Drawing_TextStyleIsEqualByFont(const Keels_Drawing_TextStyle* style, const Keels_Drawing_TextStyle* comparedStyle);
+bool Keels_Drawing_TextStyleIsEqualByFont(
+    const Keels_Drawing_TextStyle* style, const Keels_Drawing_TextStyle* comparedStyle);
 
 /**
  * @brief Gets whether two TextStyle objects match attributes
