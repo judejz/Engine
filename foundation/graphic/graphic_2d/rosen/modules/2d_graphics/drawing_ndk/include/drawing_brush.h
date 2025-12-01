@@ -51,7 +51,7 @@ extern "C" {
  * @since 8
  * @version 1.0
  */
-Keels_Drawing_Brush* Keels_Drawing_BrushCreate(void);
+KEELS_EXPORT Keels_Drawing_Brush* Keels_Drawing_BrushCreate(void);
 
 /**
  * @brief Creates an <b>Keels_Drawing_Brush</b> copy object.
@@ -72,7 +72,7 @@ Keels_Drawing_Brush* Keels_Drawing_BrushCopy(Keels_Drawing_Brush*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_BrushDestroy(Keels_Drawing_Brush*);
+KEELS_EXPORT void Keels_Drawing_BrushDestroy(Keels_Drawing_Brush*);
 
 /**
  * @brief Checks whether anti-aliasing is enabled for a brush. If anti-aliasing is enabled,
@@ -97,7 +97,7 @@ bool Keels_Drawing_BrushIsAntiAlias(const Keels_Drawing_Brush*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_BrushSetAntiAlias(Keels_Drawing_Brush*, bool);
+KEELS_EXPORT void Keels_Drawing_BrushSetAntiAlias(Keels_Drawing_Brush*, bool);
 
 /**
  * @brief Obtains the color of a brush. The color is used by the brush to fill in a shape.
@@ -119,7 +119,7 @@ uint32_t Keels_Drawing_BrushGetColor(const Keels_Drawing_Brush*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_BrushSetColor(Keels_Drawing_Brush*, uint32_t color);
+KEELS_EXPORT void Keels_Drawing_BrushSetColor(Keels_Drawing_Brush*, uint32_t color);
 
 /**
  * @brief Obtains the alpha of a brush. The alpha is used by the brush to fill in a shape.

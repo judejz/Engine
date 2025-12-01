@@ -13,40 +13,40 @@
 
 import("//build/ohos.gni")
 import("../../resmgr.gni")
-ohos_shared_library("cj_resource_manager_ffi") {
+ohos_source_set("cj_resource_manager_ffi_source") {
   include_dirs = [
     "../../dfx/hisysevent_adapter",
     "../../frameworks/resmgr/include",
     "../inner_api/include",
+    "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/bundle",
+    "//foundation/arkui/interfaces/inner_api/cjffi/cj_ffi",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/configuration",
+    "//foundation/arkui/ace_engine/interfaces/inner_api",
+    "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+    "//foundation/graphic/graphic_2d/interfaces/kits/cj/color_manager",
+    "//foundation/graphic/graphic_2d/utils/color_manager/export",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/utils",
   ]
 
   if (!build_ohos_sdk) {
-    deps = [ "../../frameworks/resmgr:global_resmgr" ]
-
-    external_deps = [
-      "ability_base:configuration",
-      "ace_engine:drawable_descriptor",
-      "bounds_checking_function:libsec_shared",
-      "bundle_framework:appexecfwk_base",
-      "c_utils:utils",
-      "hilog:libhilog",
-      "hisysevent:libhisysevent",
-      "hitrace:hitrace_meter",
-      "napi:ace_napi",
-      "napi:cj_bind_ffi",
-      "napi:cj_bind_native",
+    deps = [
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${target_os}",
+      "//foundation/arkui/interfaces:cj_bind_ffi_source",
+      "//foundation/arkui/interfaces:cj_bind_native",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit:cross_platform_appkit_native",
+      "//foundation/arkui/ace_engine/interfaces/inner_api/drawable_descriptor:native_drawabledescriptor_static",
+      "//foundation/graphic/graphic_2d/interfaces/kits/cj/color_manager:cj_color_manager_ffi",
     ]
 
     sources = [
       "src/resource_manager_ffi.cpp",
       "src/resource_manager_impl.cpp",
-      "src/utils.cpp",
     ]
   } else {
     sources = [ "src/resource_manager_mock.cpp" ]
   }
 
-  innerapi_tags = [ "platformsdk" ]
   subsystem_name = "global"
   part_name = "resource_management"
 }
