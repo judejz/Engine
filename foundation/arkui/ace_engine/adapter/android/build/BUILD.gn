@@ -26,6 +26,7 @@ ohos_shared_library("libkeels_android") {
   deps = [
     "$ace_root/build:libace_static_android",
     "//foundation/appframework/icu_data:static_icudata",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk:drawing_static_ndk",
   ]
   public_configs = [ "//foundation/arkui/interfaces:ace_interfaces_config" ]
 
@@ -37,7 +38,6 @@ ohos_shared_library("libkeels_android") {
   } else {
     deps += [
       "$ace_root/interfaces/native:ace_static_ndk",
-      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk:drawing_static_ndk",
     ]
     ldflags += [
       "-Wl,--undefined=OH_Drawing_TypographyPaint",

@@ -36,6 +36,13 @@ _uiter_setUTF8_72
 _HiLogIsLoggable
 _HiLogPrint
 
+_CJ_ColorMgrGetColorSpaceName
+_CJ_ColorMgrGetWhitePoint
+_CJ_ColorMgrGetGamma
+_CJ_GetResourceManagerStageMode
+_CJ_GetRawFileContent
+
+_Keels_Drawing_*
 _FFI*
 _Ffi*
 _RegisterCJAbilityStageFuncs

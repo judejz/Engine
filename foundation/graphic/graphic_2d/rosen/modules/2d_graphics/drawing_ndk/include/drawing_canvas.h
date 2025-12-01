@@ -69,7 +69,7 @@ typedef enum {
  * @since 8
  * @version 1.0
  */
-Keels_Drawing_Canvas* Keels_Drawing_CanvasCreate(void);
+KEELS_EXPORT Keels_Drawing_Canvas* Keels_Drawing_CanvasCreate(void);
 
 /**
  * @brief Destroys an <b>Keels_Drawing_Canvas</b> object and reclaims the memory occupied by the object.
@@ -79,7 +79,7 @@ Keels_Drawing_Canvas* Keels_Drawing_CanvasCreate(void);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasDestroy(Keels_Drawing_Canvas*);
+KEELS_EXPORT void Keels_Drawing_CanvasDestroy(Keels_Drawing_Canvas*);
 
 /**
  * @brief Binds a bitmap to a canvas so that the content drawn on the canvas
@@ -91,7 +91,7 @@ void Keels_Drawing_CanvasDestroy(Keels_Drawing_Canvas*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasBind(Keels_Drawing_Canvas*, Keels_Drawing_Bitmap*);
+KEELS_EXPORT void Keels_Drawing_CanvasBind(Keels_Drawing_Canvas*, Keels_Drawing_Bitmap*);
 
 /**
  * @brief Attaches a pen to a canvas so that the canvas will use the style and color of the pen to outline a shape.
@@ -102,7 +102,7 @@ void Keels_Drawing_CanvasBind(Keels_Drawing_Canvas*, Keels_Drawing_Bitmap*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasAttachPen(Keels_Drawing_Canvas*, const Keels_Drawing_Pen*);
+KEELS_EXPORT void Keels_Drawing_CanvasAttachPen(Keels_Drawing_Canvas*, const Keels_Drawing_Pen*);
 
 /**
  * @brief Detaches the pen from a canvas so that the canvas will not use the style
@@ -113,7 +113,7 @@ void Keels_Drawing_CanvasAttachPen(Keels_Drawing_Canvas*, const Keels_Drawing_Pe
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasDetachPen(Keels_Drawing_Canvas*);
+KEELS_EXPORT void Keels_Drawing_CanvasDetachPen(Keels_Drawing_Canvas*);
 
 /**
  * @brief Attaches a brush to a canvas so that the canvas will use the style and color of the brush to fill in a shape.
@@ -124,7 +124,7 @@ void Keels_Drawing_CanvasDetachPen(Keels_Drawing_Canvas*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasAttachBrush(Keels_Drawing_Canvas*, const Keels_Drawing_Brush*);
+KEELS_EXPORT void Keels_Drawing_CanvasAttachBrush(Keels_Drawing_Canvas*, const Keels_Drawing_Brush*);
 
 /**
  * @brief Detaches the brush from a canvas so that the canvas will not use the style
@@ -135,7 +135,7 @@ void Keels_Drawing_CanvasAttachBrush(Keels_Drawing_Canvas*, const Keels_Drawing_
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasDetachBrush(Keels_Drawing_Canvas*);
+KEELS_EXPORT void Keels_Drawing_CanvasDetachBrush(Keels_Drawing_Canvas*);
 
 /**
  * @brief Saves the current canvas status (canvas matrix) to the top of the stack.
@@ -204,7 +204,7 @@ void Keels_Drawing_CanvasRestoreToCount(Keels_Drawing_Canvas*, uint32_t saveCoun
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasDrawLine(Keels_Drawing_Canvas*, float x1, float y1, float x2, float y2);
+KEELS_EXPORT void Keels_Drawing_CanvasDrawLine(Keels_Drawing_Canvas*, float x1, float y1, float x2, float y2);
 
 /**
  * @brief Draws a path.
@@ -329,8 +329,8 @@ void Keels_Drawing_CanvasDrawBitmap(Keels_Drawing_Canvas*, const Keels_Drawing_B
  * @since 12
  * @version 1.0
  */
-void Keels_Drawing_CanvasDrawBitmapRect(Keels_Drawing_Canvas*, const Keels_Drawing_Bitmap*, const Keels_Drawing_Rect* src,
-    const Keels_Drawing_Rect* dst, const Keels_Drawing_SamplingOptions*);
+void Keels_Drawing_CanvasDrawBitmapRect(Keels_Drawing_Canvas*, const Keels_Drawing_Bitmap*,
+    const Keels_Drawing_Rect* src, const Keels_Drawing_Rect* dst, const Keels_Drawing_SamplingOptions*);
 
 /**
  * @brief Draws a rect.
@@ -341,7 +341,7 @@ void Keels_Drawing_CanvasDrawBitmapRect(Keels_Drawing_Canvas*, const Keels_Drawi
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_CanvasDrawRect(Keels_Drawing_Canvas*, const Keels_Drawing_Rect*);
+KEELS_EXPORT void Keels_Drawing_CanvasDrawRect(Keels_Drawing_Canvas*, const Keels_Drawing_Rect*);
 
 /**
  * @brief Draws a circle.
@@ -404,7 +404,7 @@ void Keels_Drawing_CanvasDrawArc(Keels_Drawing_Canvas*, const Keels_Drawing_Rect
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_CanvasDrawRoundRect(Keels_Drawing_Canvas*, const Keels_Drawing_RoundRect*);
+KEELS_EXPORT void Keels_Drawing_CanvasDrawRoundRect(Keels_Drawing_Canvas*, const Keels_Drawing_RoundRect*);
 
 /**
  * @brief Draws a single character.
@@ -436,7 +436,8 @@ Keels_Drawing_ErrorCode Keels_Drawing_CanvasDrawSingleCharacter(
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_CanvasDrawTextBlob(Keels_Drawing_Canvas*, const Keels_Drawing_TextBlob*, float x, float y);
+KEELS_EXPORT void Keels_Drawing_CanvasDrawTextBlob(
+    Keels_Drawing_Canvas*, const Keels_Drawing_TextBlob*, float x, float y);
 
 /**
  * @brief Enumerates clip op.
@@ -524,7 +525,7 @@ Keels_Drawing_ErrorCode Keels_Drawing_CanvasClipRegion(
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_CanvasRotate(Keels_Drawing_Canvas*, float degrees, float px, float py);
+KEELS_EXPORT void Keels_Drawing_CanvasRotate(Keels_Drawing_Canvas*, float degrees, float px, float py);
 
 /**
  * @brief Translates by dx along the x-axis and dy along the y-axis.
@@ -536,7 +537,7 @@ void Keels_Drawing_CanvasRotate(Keels_Drawing_Canvas*, float degrees, float px, 
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_CanvasTranslate(Keels_Drawing_Canvas*, float dx, float dy);
+KEELS_EXPORT void Keels_Drawing_CanvasTranslate(Keels_Drawing_Canvas*, float dx, float dy);
 
 /**
  * @brief Scales by sx on the x-axis and sy on the y-axis.
@@ -548,7 +549,7 @@ void Keels_Drawing_CanvasTranslate(Keels_Drawing_Canvas*, float dx, float dy);
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_CanvasScale(Keels_Drawing_Canvas*, float sx, float sy);
+KEELS_EXPORT void Keels_Drawing_CanvasScale(Keels_Drawing_Canvas*, float sx, float sy);
 
 /**
  * @brief Skew by sx on the x-axis and sy on the y-axis.
@@ -670,7 +671,7 @@ void Keels_Drawing_CanvasDrawShadow(Keels_Drawing_Canvas*, Keels_Drawing_Path*, 
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasClear(Keels_Drawing_Canvas*, uint32_t color);
+KEELS_EXPORT void Keels_Drawing_CanvasClear(Keels_Drawing_Canvas*, uint32_t color);
 
 /**
  * @brief Sets matrix of canvas.
@@ -707,8 +708,9 @@ void Keels_Drawing_CanvasResetMatrix(Keels_Drawing_Canvas*);
  * @since 12
  * @version 1.0
  */
-void Keels_Drawing_CanvasDrawImageRectWithSrc(Keels_Drawing_Canvas*, const Keels_Drawing_Image*, const Keels_Drawing_Rect* src,
-    const Keels_Drawing_Rect* dst, const Keels_Drawing_SamplingOptions*, Keels_Drawing_SrcRectConstraint);
+void Keels_Drawing_CanvasDrawImageRectWithSrc(Keels_Drawing_Canvas*, const Keels_Drawing_Image*,
+    const Keels_Drawing_Rect* src, const Keels_Drawing_Rect* dst, const Keels_Drawing_SamplingOptions*,
+    Keels_Drawing_SrcRectConstraint);
 
 /**
  * @brief Draws the specified source rectangle of the image onto the canvas,
@@ -762,8 +764,8 @@ typedef enum {
  * @version 1.0
  */
 void Keels_Drawing_CanvasDrawVertices(Keels_Drawing_Canvas*, Keels_Drawing_VertexMode vertexMmode, int32_t vertexCount,
-    const Keels_Drawing_Point2D* positions, const Keels_Drawing_Point2D* texs, const uint32_t* colors, int32_t indexCount,
-    const uint16_t* indices, Keels_Drawing_BlendMode mode);
+    const Keels_Drawing_Point2D* positions, const Keels_Drawing_Point2D* texs, const uint32_t* colors,
+    int32_t indexCount, const uint16_t* indices, Keels_Drawing_BlendMode mode);
 
 /**
  * @brief Read pixels data from canvas.
@@ -779,8 +781,8 @@ void Keels_Drawing_CanvasDrawVertices(Keels_Drawing_Canvas*, Keels_Drawing_Verte
  * @since 12
  * @version 1.0
  */
-bool Keels_Drawing_CanvasReadPixels(
-    Keels_Drawing_Canvas*, Keels_Drawing_Image_Info*, void* dstPixels, uint32_t dstRowBytes, int32_t srcX, int32_t srcY);
+bool Keels_Drawing_CanvasReadPixels(Keels_Drawing_Canvas*, Keels_Drawing_Image_Info*, void* dstPixels,
+    uint32_t dstRowBytes, int32_t srcX, int32_t srcY);
 
 /**
  * @brief Read pixels data to a bitmap from canvas.
@@ -822,7 +824,8 @@ Keels_Drawing_ErrorCode Keels_Drawing_CanvasIsClipEmpty(Keels_Drawing_Canvas* ca
  * @since 12
  * @version 1.0
  */
-Keels_Drawing_ErrorCode Keels_Drawing_CanvasGetImageInfo(Keels_Drawing_Canvas* canvas, Keels_Drawing_Image_Info* imageInfo);
+Keels_Drawing_ErrorCode Keels_Drawing_CanvasGetImageInfo(
+    Keels_Drawing_Canvas* canvas, Keels_Drawing_Image_Info* imageInfo);
 
 #ifdef __cplusplus
 }
