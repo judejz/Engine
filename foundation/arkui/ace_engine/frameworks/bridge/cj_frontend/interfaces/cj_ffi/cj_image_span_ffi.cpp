@@ -20,10 +20,7 @@
 #include "core/components_ng/pattern/image/image_model.h"
 #include "core/components_ng/pattern/image/image_model_ng.h"
 #include "core/components_ng/pattern/text/image_span_view.h"
-// [TODO] support pixelMap
-// #ifndef __NON_OHOS__
-// #include "pixel_map_impl.h"
-// #endif
+#include "pixel_map_impl.h"
 using namespace Keels::Ace::Framework;
 using namespace Keels::Ace;
 
@@ -117,18 +114,15 @@ void FfiOHOSAceFrameworkImageSpanTextBackgroundStyleBorder(uint32_t color, CBord
 
 void FfiOHOSAceFrameworkImageSpanAlt(int64_t pixelMapId)
 {
-    // [TODO] support pixelMap
-    // #ifndef __NON_OHOS__
-    //     auto instance = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(pixelMapId);
-    //     if (!instance) {
-    //         LOGE("[PixelMap] instance not exist %{public}" PRId64, pixelMapId);
-    //         return;
-    //     }
-    //     std::shared_ptr<Keels::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
-    //     RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
-    //     auto srcInfo = ImageSourceInfo(pixelMapRef);
-    //     ImageModel::GetInstance()->SetAlt(srcInfo);
-    // #endif
+    auto instance = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(pixelMapId);
+    if (!instance) {
+        LOGE("[PixelMap] instance not exist %{public}" PRId64, pixelMapId);
+        return;
+    }
+    std::shared_ptr<Keels::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
+    RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
+    auto srcInfo = ImageSourceInfo(pixelMapRef);
+    ImageModel::GetInstance()->SetAlt(srcInfo);
 }
 
 void FfiOHOSAceFrameworkImageSpanSetColorFilter(void* vectorHandle)
