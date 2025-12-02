@@ -14,17 +14,22 @@
  */
 
 #include "core/components_ng/pattern/radio/radio_pattern.h"
+#include <cstdint>
 
+#include "base/memory/referenced.h"
 #include "base/utils/utils.h"
 #include "core/common/recorder/node_data_cache.h"
 #include "core/components/checkable/checkable_theme.h"
 #include "core/components/theme/icon_theme.h"
+#include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
+#include "core/components_ng/pattern/overlay/group_manager.h"
 #include "core/components_ng/pattern/radio/radio_paint_property.h"
 #include "core/components_ng/pattern/stage/page_event_hub.h"
 #include "core/components_ng/property/property.h"
 #include "core/event/touch_event.h"
+#include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace Keels::Ace::NG {
@@ -679,6 +684,26 @@ CalcSize RadioPattern::GetChildContentSize()
     return CalcSize(NG::CalcLength(width), NG::CalcLength(height));
 }
 
+void RadioPattern::UpdateRadioGroupValue(
+    const RefPtr<GroupManager>& groupManager, const std::string& group, int32_t radioId)
+{
+    const auto& list = groupManager->GetRadioGroupNotifyList(group);
+    for (auto&& item : list) {
+        if (item == radioId) {
+            continue;
+        }
+        auto node = DynamicCast<FrameNode>(ElementRegister::GetInstance()->GetNodeById(item));
+        if (!node) {
+            continue;
+        }
+        auto pattern = node->GetPattern<RadioPattern>();
+        if (!pattern) {
+            continue;
+        }
+        pattern->UpdateUncheckStatus(node);
+    }
+}
+
 void RadioPattern::UpdateGroupCheckStatus(
     const RefPtr<FrameNode>& frameNode, const RefPtr<GroupManager>& groupManager, bool check)
 {
@@ -692,7 +717,7 @@ void RadioPattern::UpdateGroupCheckStatus(
     auto radioEventHub = GetEventHub<RadioEventHub>();
     CHECK_NULL_VOID(radioEventHub);
     if (check) {
-        groupManager->UpdateRadioGroupValue(radioEventHub->GetGroup(), frameNode->GetId());
+        UpdateRadioGroupValue(groupManager, radioEventHub->GetGroup(), frameNode->GetId());
     } else {
         auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
         CHECK_NULL_VOID(radioPaintProperty);
