@@ -96,6 +96,7 @@ void MainWindowOverlay(std::function<void(RefPtr<NG::OverlayManager>)>&& task, c
         TaskExecutor::TaskType::UI, name);
 }
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 void ShowDialogInner(DialogProperties& dialogProperties, std::function<void(int32_t, int32_t)>&& callback,
     const std::set<std::string>& callbacks)
 {
@@ -172,6 +173,7 @@ void ShowActionMenuInner(DialogProperties& dialogProperties, const std::vector<B
         },
         TaskExecutor::TaskType::UI, "CJFrontendShowActionMenuInner");
 }
+#endif
 
 void SetBorder(DialogProperties& dialogProperties, const NativeCustomDialogOptions& options)
 {
@@ -376,6 +378,7 @@ void FfiPromptShowToast(const char* message, int32_t duration, const char* botto
 void FfiPromptShowDialog(
     const char* title, const char* message, int32_t size, CButtonInfo* buttonsInfo, ShowDialogCallBack callbackRef)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto frontend = CheckFrontendLegality(size, buttonsInfo);
     if (!frontend) {
         return;
@@ -388,11 +391,13 @@ void FfiPromptShowDialog(
     auto callback = [ffiOnClick = CJLambda::Create(callbackRef)](
                         int32_t callbackType, int32_t successType) { ffiOnClick(callbackType, successType); };
     frontend->ShowDialog(title, message, buttons, std::move(callback), callbacks);
+#endif
 }
 
 void FfiPromptShowActionMenu(
     const char* title, int32_t size, CButtonInfo* buttonsInfo, ShowActionMenuCallBack callbackRef)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto frontend = CheckFrontendLegality(size, buttonsInfo);
     if (!frontend) {
         return;
@@ -401,10 +406,12 @@ void FfiPromptShowActionMenu(
     auto callback = [ffiOnClick = CJLambda::Create(callbackRef)](
                         int callbackType, int successType) { ffiOnClick(callbackType, successType); };
     frontend->ShowActionMenu(title, buttons, std::move(callback));
+#endif
 }
 
 void FfiPromptOpenCustomDialog(void (*builder)(), NativeBaseOption options, void (*callback)(int32_t))
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto frontend = AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
     if (!frontend) {
         LOGE("Can not get frontend.");
@@ -449,10 +456,12 @@ void FfiPromptOpenCustomDialog(void (*builder)(), NativeBaseOption options, void
     };
 
     frontend->OpenCustomDialog(promptDialogAttr, std::move(callbackFunc));
+#endif
 }
 
 void FfiPromptCloseCustomDialog(int32_t id)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto frontend = AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
     if (!frontend) {
         LOGE("Can not get frontend.");
@@ -466,11 +475,12 @@ void FfiPromptCloseCustomDialog(int32_t id)
         SubwindowManager::GetInstance()->CloseCustomDialogNG(id);
     };
     MainWindowOverlay(std::move(task), "ArkUICloseCustomDialog");
-    return;
+#endif
 }
 
 void FfiPromptOpenCustomDialogWithOption(NativeCustomDialogOptions options, void (*callback)(int32_t))
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto callbackFunc = [func = CJLambda::Create(callback)](int32_t customId) { func(customId); };
     DialogProperties dialogProperties = GetDialogProperties(options);
 #if defined(PREVIEW)
@@ -503,7 +513,7 @@ void FfiPromptOpenCustomDialogWithOption(NativeCustomDialogOptions options, void
         }
     };
     MainWindowOverlay(std::move(task), "ArkUIOpenCustomDialog");
-    return;
+#endif
 }
 
 void FfiPromptShowToastWithOption(NativeShowToastOptions options)
@@ -561,6 +571,7 @@ void FfiPromptShowToastWithOption(NativeShowToastOptions options)
 
 void FfiPromptShowDialogWithOption(NativeShowDialogOptions options, ShowDialogCallBack callbackRef)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     std::vector<ButtonInfo> buttons =
         CreateButtonInfoVector(options.buttons, options.buttonsSize, SHOW_DIALOG_BUTTON_NUM_MAX);
     std::set<std::string> callbacks;
@@ -590,10 +601,12 @@ void FfiPromptShowDialogWithOption(NativeShowDialogOptions options, ShowDialogCa
 #endif
 
     ShowDialogInner(dialogProperties, std::move(callback), callbacks);
+#endif
 }
 
 void FfiPromptShowActionMenuWithOption(NativeActionMenuOptions options, ShowActionMenuCallBack callbackRef)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     std::vector<ButtonInfo> buttons =
         CreateButtonInfoVector(options.buttons, options.buttonsSize, SHOW_ACTION_MENU_BUTTON_NUM_MAX);
     auto callback = [ffiOnClick = CJLambda::Create(callbackRef)](
@@ -607,5 +620,6 @@ void FfiPromptShowActionMenuWithOption(NativeActionMenuOptions options, ShowActi
         .isModal = options.isModal,
     };
     ShowActionMenuInner(dialogProperties, buttons, std::move(callback));
+#endif
 }
 }

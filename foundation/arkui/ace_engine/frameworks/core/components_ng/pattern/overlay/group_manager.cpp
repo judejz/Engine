@@ -14,6 +14,7 @@
  */
 
 #include "core/components_ng/pattern/overlay/group_manager.h"
+#include <cstdint>
 
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/stage/page_event_hub.h"
@@ -45,41 +46,19 @@ bool GroupManager::HasRadioId(const std::string& group, int32_t radioId)
     return it != list.end();
 }
 
-void GroupManager::UpdateRadioGroupValue(const std::string& group, int32_t radioId)
-{
-    const auto& list = radioGroupNotify_[group];
-    for (auto&& item : list) {
-        if (item == radioId) {
-            continue;
-        }
-        auto node = DynamicCast<FrameNode>(ElementRegister::GetInstance()->GetNodeById(item));
-        if (!node) {
-            continue;
-        }
-        auto pattern = node->GetPattern<RadioPattern>();
-        if (!pattern) {
-            continue;
-        }
-        pattern->UpdateUncheckStatus(node);
-    }
-}
-
 void GroupManager::AddCheckBoxToGroup(const std::string& group, const WeakPtr<FrameNode>& checkBoxNode)
 {
     checkBoxListMap_[group].push_back(checkBoxNode);
     checkboxChangedMap_[group] = true;
 }
 
-void GroupManager::AddCheckBoxGroup(const std::string& group, const WeakPtr<FrameNode>& checkBoxGroupNode)
+bool GroupManager::AddCheckBoxGroup(
+    const std::string& group, const WeakPtr<FrameNode>& checkBoxGroupNode, bool& addToMap)
 {
     auto frameNode = checkBoxGroupNode.Upgrade();
-    CHECK_NULL_VOID(frameNode);
-    auto pattern = frameNode->GetPattern<CheckBoxGroupPattern>();
-    CHECK_NULL_VOID(pattern);
-    if (checkBoxGroupMap_[group].Upgrade()) {
-        pattern->SetIsAddToMap(false);
-    } else {
-        pattern->SetIsAddToMap(true);
+    CHECK_NULL_RETURN(frameNode, false);
+    addToMap = !(checkBoxGroupMap_[group].Upgrade());
+    if (addToMap) {
         checkBoxGroupMap_[group] = frameNode;
     }
 }
@@ -103,6 +82,11 @@ void GroupManager::RemoveCheckBoxGroup(const std::string& group, int32_t checkBo
     if (frameNode && frameNode->GetId() == checkBoxGroupId) {
         checkBoxGroupMap_.erase(group);
     }
+}
+
+const std::list<int32_t>& GroupManager::GetRadioGroupNotifyList(const std::string& group)
+{
+    return radioGroupNotify_[group];
 }
 
 std::list<RefPtr<FrameNode>> GroupManager::GetCheckboxList(const std::string& group)

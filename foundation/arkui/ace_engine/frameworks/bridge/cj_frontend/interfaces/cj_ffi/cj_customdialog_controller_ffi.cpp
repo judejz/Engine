@@ -30,10 +30,8 @@ const std::vector<DialogAlignment> DIALOG_ALIGNMENT = { DialogAlignment::TOP, Di
     DialogAlignment::CENTER_START, DialogAlignment::CENTER_END, DialogAlignment::BOTTOM_START,
     DialogAlignment::BOTTOM_END };
 } // namespace
-#endif
 
 namespace Keels::Ace::Framework {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
 void ParseCjCustomDialogControllerOffset(DimensionOffset& offset, NativeCustomDialogControllerOptions options)
 {
     CalcDimension dx(options.offset.dx.value, static_cast<DimensionUnit>(options.offset.dx.unitType));
@@ -99,11 +97,8 @@ void ParseCjCustomDialogControllerBorderRadius(
     radius.radiusBottomRight = radiusCalc;
     radius.multiValued = true;
 }
-#endif
-
 NativeCustomDialogController::NativeCustomDialogController(NativeCustomDialogControllerOptions options) : FFIData()
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     cancelFunction_ = CJLambda::Create(options.cancel);
     auto onCancel = [cjCallback = cancelFunction_, node = frameNode]() {
@@ -149,12 +144,10 @@ NativeCustomDialogController::NativeCustomDialogController(NativeCustomDialogCon
     dialogProperties_.isShowInSubWindow = options.showInSubWindow;
 #endif
     refself_ = this;
-#endif
 }
 
 NativeCustomDialogController::NativeCustomDialogController(NativeCustomDialogControllerOptionsV2 options) : FFIData()
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     cancelFunction_ = CJLambda::Create(options.cancel);
     auto onCancel = [cjCallback = cancelFunction_, node = frameNode]() {
@@ -269,12 +262,10 @@ NativeCustomDialogController::NativeCustomDialogController(NativeCustomDialogCon
     dialogProperties_.isShowInSubWindow = options.showInSubWindow;
 #endif
     refself_ = this;
-#endif
 }
 
 void NativeCustomDialogController::OpenDialog()
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     if (!builderFunction_) {
         return;
     }
@@ -322,12 +313,10 @@ void NativeCustomDialogController::OpenDialog()
         dialogs_, pending_, isShown_, std::move(cancelTask), std::move(buildFunc), dialogComponent_, customDialog_,
         dialogOperation_);
     return;
-#endif
 }
 
 void NativeCustomDialogController::CloseDialog()
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     if (ownerView_ == nullptr) {
         return;
     }
@@ -346,9 +335,9 @@ void NativeCustomDialogController::CloseDialog()
 
     CustomDialogControllerModel::GetInstance()->SetCloseDialog(dialogProperties_, AccessibilityManager::WeakClaim(this),
         dialogs_, pending_, isShown_, std::move(cancelTask), dialogComponent_, customDialog_, dialogOperation_);
-#endif
 }
 } // namespace Keels::Ace::Framework
+#endif
 
 extern "C" {
 int64_t FfiOHOSAceFrameworkCustomDialogControllerCtor(NativeCustomDialogControllerOptions options)

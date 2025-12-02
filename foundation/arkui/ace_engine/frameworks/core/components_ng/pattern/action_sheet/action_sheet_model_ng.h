@@ -22,7 +22,9 @@
 namespace Keels::Ace::NG {
 class ACE_EXPORT ActionSheetModelNG : public Keels::Ace::ActionSheetModel {
 public:
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     void ShowActionSheet(const DialogProperties& arg) override;
+#endif
     void SetAction(GestureEventFunc&& eventFunc, ActionSheetInfo& sheetInfo) override;
     void SetCancel(std::function<void()>&& eventFunc, DialogProperties& arg) override;
     void SetConfirm(GestureEventFunc&& gestureEvent, std::function<void()>&& eventFunc, ButtonInfo& buttonInfo,

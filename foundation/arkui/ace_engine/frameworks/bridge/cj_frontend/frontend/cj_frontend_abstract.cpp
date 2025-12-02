@@ -249,6 +249,7 @@ void CJFrontendAbstract::ShowToast(
     MainWindowOverlay(std::move(task), "ArkUIOverlayShowToast");
 }
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 void CJFrontendAbstract::ShowDialog(const std::string& title, const std::string& message,
     const std::vector<ButtonInfo>& buttons, std::function<void(int32_t, int32_t)>&& callback,
     const std::set<std::string>& callbacks)
@@ -379,7 +380,6 @@ void CJFrontendAbstract::OpenCustomDialog(const PromptDialogAttr& dialogAttr, st
         }
     };
     MainWindowOverlay(std::move(task), "ArkUIOpenCustomDialog");
-    return;
 }
 
 void CJFrontendAbstract::CloseCustomDialog(int32_t id)
@@ -391,8 +391,8 @@ void CJFrontendAbstract::CloseCustomDialog(int32_t id)
         SubwindowManager::GetInstance()->CloseCustomDialogNG(id);
     };
     MainWindowOverlay(std::move(task), "ArkUICloseCustomDialog");
-    return;
 }
+#endif
 
 void CJFrontendAbstract::RegisterFont(const std::string& familyName, const std::string& familySrc,
     const std::string& bundleName, const std::string& moduleName)

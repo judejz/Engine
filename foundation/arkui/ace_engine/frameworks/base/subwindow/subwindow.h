@@ -70,6 +70,7 @@ public:
     virtual void ClearMenu() {};
     virtual void ClearMenuNG(int32_t targetId = -1, bool inWindow = true, bool showAnimation = false) = 0;
     virtual void ClearPopupNG() = 0;
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     virtual RefPtr<NG::FrameNode> ShowDialogNG(
         const DialogProperties& dialogProps, std::function<void()>&& buildFunc) = 0;
     virtual RefPtr<NG::FrameNode> ShowDialogNGWithNode(
@@ -80,6 +81,7 @@ public:
     virtual void CloseCustomDialogNG(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback) = 0;
     virtual void UpdateCustomDialogNG(const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps,
         std::function<void(int32_t)>&& callback) = 0;
+#endif
     virtual void HideSubWindowNG() = 0;
     virtual int32_t GetChildContainerId() const = 0;
     virtual bool GetShown() = 0;
@@ -167,17 +169,19 @@ public:
 
     virtual void ClearToast() = 0;
     virtual void ShowToast(const NG::ToastInfo& toastInfo) = 0;
+    virtual void ShowActionMenu(const std::string& title, const std::vector<ButtonInfo>& button,
+        std::function<void(int32_t, int32_t)>&& callback) = 0;
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     virtual void ShowDialog(const std::string& title, const std::string& message,
         const std::vector<ButtonInfo>& buttons, bool autoCancel, std::function<void(int32_t, int32_t)>&& callback,
         const std::set<std::string>& callbacks) = 0;
     virtual void ShowDialog(const PromptDialogAttr& dialogAttr, const std::vector<ButtonInfo>& buttons,
         std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks) = 0;
-    virtual void ShowActionMenu(const std::string& title, const std::vector<ButtonInfo>& button,
-        std::function<void(int32_t, int32_t)>&& callback) = 0;
     virtual void CloseDialog(int32_t instanceId) = 0;
     virtual void OpenCustomDialog(const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback) = 0;
     virtual void CloseCustomDialog(const int32_t dialogId) = 0;
     virtual void CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback) = 0;
+#endif
     virtual const RefPtr<NG::OverlayManager> GetOverlayManager() = 0;
     virtual bool IsFocused() = 0;
     virtual void RequestFocus() = 0;

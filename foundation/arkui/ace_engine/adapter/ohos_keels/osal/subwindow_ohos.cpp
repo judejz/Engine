@@ -510,10 +510,10 @@ void SubwindowOhos::UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float menu
     overlay->UpdateContextMenuDisappearPosition(offset);
 }
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 RefPtr<NG::FrameNode> SubwindowOhos::ShowDialogNG(
     const DialogProperties& dialogProps, std::function<void()>&& buildFunc)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     LOGI("Show dialog ng enter");
     CHECK_NULL_RETURN(window_, nullptr);
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
@@ -541,14 +541,10 @@ RefPtr<NG::FrameNode> SubwindowOhos::ShowDialogNG(
     CHECK_NULL_RETURN(dialog, nullptr);
     haveDialog_ = true;
     return dialog;
-#else
-    return nullptr;
-#endif
 }
 
 void SubwindowOhos::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     LOGI("Close dialog ng enter");
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
     CHECK_NULL_VOID(aceContainer);
@@ -558,12 +554,10 @@ void SubwindowOhos::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
     CHECK_NULL_VOID(overlay);
     ContainerScope scope(childContainerId_);
     overlay->CloseDialog(dialogNode);
-#endif
 }
 
 void SubwindowOhos::OpenCustomDialogNG(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     LOGI("Open customDialog ng subwindow enter.");
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
     CHECK_NULL_VOID(aceContainer);
@@ -588,12 +582,10 @@ void SubwindowOhos::OpenCustomDialogNG(const DialogProperties& dialogProps, std:
     ContainerScope scope(childContainerId_);
     overlay->OpenCustomDialog(dialogProps, std::move(callback));
     haveDialog_ = true;
-#endif
 }
 
 void SubwindowOhos::CloseCustomDialogNG(int32_t dialogId)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     LOGI("Close customDialog ng subwindow enter.");
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
     CHECK_NULL_VOID(aceContainer);
@@ -603,8 +595,8 @@ void SubwindowOhos::CloseCustomDialogNG(int32_t dialogId)
     CHECK_NULL_VOID(overlay);
     ContainerScope scope(childContainerId_);
     return overlay->CloseCustomDialog(dialogId);
-#endif
 }
+#endif
 
 void SubwindowOhos::ShowToast(const NG::ToastInfo& toastInfo)
 {
