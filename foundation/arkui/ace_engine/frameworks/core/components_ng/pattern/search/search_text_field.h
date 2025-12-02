@@ -33,6 +33,8 @@ public:
     void ApplyNormalTheme() override;
     bool IsTextEditableForStylus() const override;
     bool IsNeedProcessAutoFill() override;
+    bool OnScrollChangeEvent(
+        const RefPtr<FrameNode> frameNode, float currentTextRectOffsetX, float currentTextRectOffsetY) override;
 };
 } // namespace Keels::Ace::NG
 

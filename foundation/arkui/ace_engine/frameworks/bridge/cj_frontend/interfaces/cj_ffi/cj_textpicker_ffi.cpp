@@ -19,10 +19,12 @@
 #include "bridge/common/utils/utils.h"
 #include "core/components/dialog/dialog_theme.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
+#include "core/components_ng/base/view_abstract_model_ng.h"
+#include "core/components_ng/pattern/dialog/dialog_pattern.h"
 #ifdef TEXTPICKER_SUPPORTED
 #include "core/components_ng/pattern/text_picker/textpicker_model_ng.h"
+#include "core/components_ng/pattern/text_picker/textpicker_dialog_view.h"
 #endif
-#include "core/components_ng/base/view_abstract_model_ng.h"
 
 using namespace Keels::Ace;
 using namespace Keels::FFI;
@@ -133,7 +135,12 @@ void TextPickerDialogShow(std::vector<std::string> range, uint32_t selected, con
     executor->PostTask(
         [properties, settingData, dialogEvent, cancelEvent, weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
             auto overlayManager = weak.Upgrade();
-            overlayManager->ShowTextDialog(properties, settingData, dialogEvent, cancelEvent);
+            const std::vector<ButtonInfo> buttonInfos;
+            std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent;
+            auto dialogNode = NG::TextPickerDialogView::Show(
+                properties, settingData, buttonInfos, dialogEvent, cancelEvent);
+            NG::DialogPattern::RegisterDialogCallback(dialogNode, dialogLifeCycleEvent);
+            overlayManager->ShowTextDialog(dialogNode);
         },
         TaskExecutor::TaskType::UI, "CJTextPickerDialogShow");
 #endif

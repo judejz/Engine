@@ -16,6 +16,7 @@
 #include "core/components_ng/pattern/search/search_text_field.h"
 
 #include "core/components_ng/pattern/search/search_event_hub.h"
+#include "core/components_ng/pattern/search/search_pattern.h"
 
 namespace Keels::Ace::NG {
 RefPtr<FocusHub> SearchTextFieldPattern::GetFocusHub() const
@@ -90,5 +91,20 @@ bool SearchTextFieldPattern::IsTextEditableForStylus() const
 bool SearchTextFieldPattern::IsNeedProcessAutoFill()
 {
     return false;
+}
+
+bool SearchTextFieldPattern::OnScrollChangeEvent(
+    const RefPtr<FrameNode> frameNode, float currentTextRectOffsetX, float currentTextRectOffsetY) {
+
+    auto parentFrameNode = AceType::DynamicCast<FrameNode>(frameNode->GetParent());
+    CHECK_NULL_RETURN(parentFrameNode, false);
+    auto searchPattern = parentFrameNode->GetPattern<SearchPattern>();
+    CHECK_NULL_RETURN(searchPattern, false);
+    auto textFieldOffset = searchPattern->GetTextFieldOffset();
+    currentTextRectOffsetX += textFieldOffset.GetX();
+    currentTextRectOffsetY += textFieldOffset.GetY();
+    auto eventHub = frameNode->GetEventHub<TextFieldEventHub>();
+    eventHub->FireOnScrollChangeEvent(currentTextRectOffsetX, currentTextRectOffsetY);
+    return true;
 }
 } // namespace Keels::Ace::NG
