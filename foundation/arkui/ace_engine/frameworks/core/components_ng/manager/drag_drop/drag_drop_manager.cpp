@@ -1231,17 +1231,9 @@ void DragDropManager::OnItemDragEnd(float globalX, float globalY, int32_t dragge
     if (!dragFrameNode) {
         // drag on one grid and drop on other area
         if (draggedGridFrameNode_) {
-            if (dragType == DragType::GRID) {
-#ifdef GRID_SUPPORTED
-                auto eventHub = draggedGridFrameNode_->GetEventHub<GridEventHub>();
-                CHECK_NULL_VOID(eventHub);
-                eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, -1, false);
-#endif
-            } else {
-                auto eventHub = draggedGridFrameNode_->GetEventHub<ListEventHub>();
-                CHECK_NULL_VOID(eventHub);
-                eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, -1, false);
-            }
+            auto eventHub = draggedGridFrameNode_->GetEventHub<EventHub>();
+            CHECK_NULL_VOID(eventHub);
+            eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, -1, false);
         }
     } else {
         int32_t insertIndex = GetItemIndex(dragFrameNode, dragType, globalX, globalY);
@@ -1271,26 +1263,8 @@ void DragDropManager::onItemDragCancel()
 void DragDropManager::FireOnItemDragEvent(const RefPtr<FrameNode>& frameNode, DragType dragType,
     const Keels::Ace::ItemDragInfo& itemDragInfo, DragEventType type, int32_t draggedIndex, int32_t insertIndex)
 {
-    if (dragType == DragType::GRID) {
-#ifdef GRID_SUPPORTED
-        auto eventHub = frameNode->GetEventHub<GridEventHub>();
-        CHECK_NULL_VOID(eventHub);
-        switch (type) {
-            case DragEventType::ENTER:
-                eventHub->FireOnItemDragEnter(itemDragInfo);
-                break;
-            case DragEventType::MOVE:
-                eventHub->FireOnItemDragMove(itemDragInfo, draggedIndex, insertIndex);
-                break;
-            case DragEventType::LEAVE:
-                eventHub->FireOnItemDragLeave(itemDragInfo, draggedIndex);
-                break;
-            default:
-                break;
-        }
-#endif
-    } else if (dragType == DragType::LIST) {
-        auto eventHub = frameNode->GetEventHub<ListEventHub>();
+    if (dragType == DragType::GRID || dragType == DragType::LIST) {
+        auto eventHub = frameNode->GetEventHub<EventHub>();
         CHECK_NULL_VOID(eventHub);
         switch (type) {
             case DragEventType::ENTER:
@@ -1311,14 +1285,8 @@ void DragDropManager::FireOnItemDragEvent(const RefPtr<FrameNode>& frameNode, Dr
 bool DragDropManager::FireOnItemDropEvent(const RefPtr<FrameNode>& frameNode, DragType dragType,
     const Keels::Ace::ItemDragInfo& itemDragInfo, int32_t draggedIndex, int32_t insertIndex, bool isSuccess)
 {
-    if (dragType == DragType::GRID) {
-#ifdef GRID_SUPPORTED
-        auto eventHub = frameNode->GetEventHub<GridEventHub>();
-        CHECK_NULL_RETURN(eventHub, false);
-        return eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, insertIndex, isSuccess);
-#endif
-    } else if (dragType == DragType::LIST) {
-        auto eventHub = frameNode->GetEventHub<ListEventHub>();
+    if (dragType == DragType::GRID || dragType == DragType::LIST) {
+        auto eventHub = frameNode->GetEventHub<EventHub>();
         CHECK_NULL_RETURN(eventHub, false);
         return eventHub->FireOnItemDrop(itemDragInfo, draggedIndex, insertIndex, isSuccess);
     }
@@ -1331,24 +1299,17 @@ int32_t DragDropManager::GetItemIndex(
     CHECK_NULL_RETURN(frameNode, -1);
     if (dragType == DragType::GRID) {
 #ifdef GRID_SUPPORTED
-        auto eventHub = frameNode->GetEventHub<GridEventHub>();
+        auto eventHub = frameNode->GetEventHub<EventHub>();
         CHECK_NULL_RETURN(eventHub, -1);
         if (frameNode != draggedGridFrameNode_) {
             return eventHub->GetInsertPosition(globalX, globalY);
         }
-        auto itemFrameNode = frameNode->FindChildByPosition(globalX, globalY);
-        if (!itemFrameNode) {
-            if (eventHub->CheckPostionInGrid(globalX, globalY)) {
-                return eventHub->GetFrameNodeChildSize();
-            }
-        } else {
-            return eventHub->GetGridItemIndex(itemFrameNode);
-        }
+        return eventHub->GetItemIndex(frameNode, globalX, globalY);
 #endif
     } else if (dragType == DragType::LIST) {
-        auto eventHub = frameNode->GetEventHub<ListEventHub>();
+        auto eventHub = frameNode->GetEventHub<EventHub>();
         CHECK_NULL_RETURN(eventHub, -1);
-        return eventHub->GetListItemIndexByPosition(globalX, globalY);
+        return eventHub->GetItemIndex(frameNode, globalX, globalY);
     }
     return -1;
 }
@@ -1498,7 +1459,8 @@ void DragDropManager::UpdateNotifyDragEvent(
     }
 }
 
-void DragDropManager::UpdateDragEvent(RefPtr<Keels::Ace::DragEvent>& event, const Keels::Ace::PointerEvent& pointerEvent)
+void DragDropManager::UpdateDragEvent(
+    RefPtr<Keels::Ace::DragEvent>& event, const Keels::Ace::PointerEvent& pointerEvent)
 {
     auto point = pointerEvent.GetPoint();
     event->SetX(point.GetX());

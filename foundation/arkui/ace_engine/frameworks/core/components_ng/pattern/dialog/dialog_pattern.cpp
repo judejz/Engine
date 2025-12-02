@@ -1621,4 +1621,24 @@ void DialogPattern::InitHostWindowRect()
         hostWindowRect_ = RectF(rect.Left(), rect.Top(), rect.Width(), rect.Height());
     }
 }
+void DialogPattern::RegisterDialogCallback(
+    const RefPtr<FrameNode>& node, std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent)
+{
+    CHECK_NULL_VOID(node);
+    auto pipeline = PipelineContext::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto theme = pipeline->GetTheme<DialogTheme>();
+    CHECK_NULL_VOID(theme);
+    auto dialogPattern = node->GetPattern<DialogPattern>();
+    if (!dialogLifeCycleEvent.empty()) {
+        auto didAppearEvent = dialogLifeCycleEvent["didAppearId"];
+        auto didDisappearEvent = dialogLifeCycleEvent["didDisappearId"];
+        auto willAppearEvent = dialogLifeCycleEvent["willAppearId"];
+        auto willDisappearEvent = dialogLifeCycleEvent["willDisappearId"];
+        dialogPattern->RegisterDialogDidAppearCallback(std::move(didAppearEvent));
+        dialogPattern->RegisterDialogDidDisappearCallback(std::move(didDisappearEvent));
+        dialogPattern->RegisterDialogWillAppearCallback(std::move(willAppearEvent));
+        dialogPattern->RegisterDialogWillDisappearCallback(std::move(willDisappearEvent));
+    }
+}
 } // namespace Keels::Ace::NG

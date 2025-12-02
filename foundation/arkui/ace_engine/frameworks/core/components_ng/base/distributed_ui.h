@@ -67,7 +67,6 @@ public:
     void ProcessSerializeableInputEvent(const SerializeableObjectArray& array);
 
     // for distribute UI sink
-    void RestoreUITree(const SerializeableObjectArray& array);
     void UpdateUITree(const SerializeableObjectArray& array);
     void SubscribeInputEventProcess(const std::function<void(SerializeableObjectArray&)>& onEvent);
     void UnSubscribeInputEventProcess();
@@ -85,7 +84,6 @@ public:
     // internal APIs for distribute UI sink
     void BypassEvent(const TouchEvent& point, bool isSubPipe);
     bool IsSinkMode();
-    void ApplyOneUpdate();
 
 private:
     void DumpDirtyRenderNodes(SerializeableObjectArray& objectArray);
@@ -104,13 +102,9 @@ private:
     bool IsRecordHash(int32_t nodeId, std::size_t hashValue);
     void DumpNode(const RefPtr<NG::UINode>& node, int depth, OperationType op, std::unique_ptr<NodeObject>& nodeObject);
     void DumpTreeInner(const RefPtr<NG::UINode>& node, SerializeableObjectArray& objectArray, int depth);
-    RefPtr<UINode> RestoreNode(const std::unique_ptr<NodeObject>& nodeObject);
     void AttachToTree(RefPtr<UINode> root, RefPtr<UINode> uiNode, const std::unique_ptr<NodeObject>& nodeObject);
-    void AddNode(const std::unique_ptr<NodeObject>& nodeObject, RefPtr<FrameNode> pageRootNode);
     void ModNode(const std::unique_ptr<NodeObject>& nodeObject);
     void DelNode(const std::unique_ptr<NodeObject>& nodeObject);
-    void UpdateUITreeInner(SerializeableObjectArray& nodeArray);
-    void RestoreUITreeInner(const SerializeableObjectArray& nodeArray);
     bool IsInCurrentPage(RefPtr<NG::UINode> node, int32_t pageId);
 
     std::set<int32_t, std::greater<int32_t>> deletedNodes_;
