@@ -298,6 +298,8 @@ public:
     {
         return true;
     }
+    static void RegisterDialogCallback(
+        const RefPtr<FrameNode>& node, std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent);
 
 private:
     bool AvoidKeyboard() const override

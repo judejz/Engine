@@ -293,7 +293,10 @@ void CheckBoxGroupPattern::UpdateState()
     auto group = GetGroupNameWithNavId();
     if (preGroup.value() != group) {
         groupManager->RemoveCheckBoxGroup(preGroup.value(), host->GetId());
-        groupManager->AddCheckBoxGroup(group, host);
+        bool addToMap = false;
+        if (groupManager->AddCheckBoxGroup(group, host, addToMap)) {
+            SetIsAddToMap(addToMap);
+        }
         SetPreGroup(group);
         return;
     }
@@ -328,7 +331,10 @@ void CheckBoxGroupPattern::InitPreGroup()
     auto groupManager = GetGroupManager();
     CHECK_NULL_VOID(groupManager);
     auto group = GetGroupNameWithNavId();
-    groupManager->AddCheckBoxGroup(group, host);
+    bool addToMap = false;
+    if (groupManager->AddCheckBoxGroup(group, host, addToMap)) {
+        SetIsAddToMap(addToMap);
+    }
     auto paintProperty = host->GetPaintProperty<CheckBoxGroupPaintProperty>();
     CHECK_NULL_VOID(paintProperty);
     if (paintProperty->GetCheckBoxGroupSelect().value_or(false)) {

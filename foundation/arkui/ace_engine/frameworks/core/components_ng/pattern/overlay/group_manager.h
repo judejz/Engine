@@ -34,11 +34,11 @@ public:
     void AddRadioToGroup(const std::string& group, int32_t radioId);
     void RemoveRadioFromGroup(const std::string& group, int32_t radioId);
     bool HasRadioId(const std::string& group, int32_t radioId);
-    void UpdateRadioGroupValue(const std::string& group, int32_t radioId);
+    const std::list<int32_t>& GetRadioGroupNotifyList(const std::string& group);
 
     void AddCheckBoxToGroup(const std::string& group, const WeakPtr<FrameNode>& checkBoxNode);
     void RemoveCheckBoxFromGroup(const std::string& group, int32_t checkBoxId);
-    void AddCheckBoxGroup(const std::string& group, const WeakPtr<FrameNode>& checkBoxGroupNode);
+    bool AddCheckBoxGroup(const std::string& group, const WeakPtr<FrameNode>& checkBoxGroupNode, bool& addToMap);
     void RemoveCheckBoxGroup(const std::string& group, int32_t checkBoxGroupId);
     std::list<RefPtr<FrameNode>> GetCheckboxList(const std::string& group);
     RefPtr<FrameNode> GetCheckboxGroup(const std::string& group);
