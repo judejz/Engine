@@ -610,6 +610,24 @@ public:
     void ClearOnDetach();
     void FireOnDetach();
 
+    virtual bool FireOnItemDrop(
+        const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex, bool isSuccess) const
+    {
+        return true;
+    }
+    virtual void FireOnItemDragEnter(const ItemDragInfo& dragInfo) const {}
+    virtual void FireOnItemDragMove(const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex) const {}
+    virtual void FireOnItemDragLeave(const ItemDragInfo& dragInfo, int32_t itemIndex) const {}
+    virtual int32_t GetItemIndex(const RefPtr<FrameNode>& frameNode, float globalX, float globalY)
+    {
+        return -1;
+    }
+    virtual int32_t GetInsertPosition(float x, float y)
+    {
+        return -1;
+    }
+    virtual void HandleOnItemDragCancel() {}
+
 protected:
     virtual void OnModifyDone() {}
     std::function<void()> onAppear_;

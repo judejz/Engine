@@ -500,7 +500,7 @@ void SubwindowManager::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
         TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "get subwindow failed.");
         return;
     }
-    return subwindow->CloseDialogNG(dialogNode);
+    subwindow->CloseDialogNG(dialogNode);
 #endif
 }
 
@@ -518,7 +518,7 @@ void SubwindowManager::OpenCustomDialogNG(const DialogProperties& dialogProps, s
         CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
         AddSubwindow(containerId, subwindow);
     }
-    return subwindow->OpenCustomDialogNG(dialogProps, std::move(callback));
+    subwindow->OpenCustomDialogNG(dialogProps, std::move(callback));
 #endif
 }
 

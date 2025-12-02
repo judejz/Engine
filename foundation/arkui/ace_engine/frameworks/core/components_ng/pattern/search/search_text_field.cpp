@@ -16,6 +16,7 @@
 #include "core/components_ng/pattern/search/search_text_field.h"
 
 #include "core/components_ng/pattern/search/search_event_hub.h"
+#include "core/components_ng/pattern/search/search_pattern.h"
 
 namespace Keels::Ace::NG {
 RefPtr<FocusHub> SearchTextFieldPattern::GetFocusHub() const

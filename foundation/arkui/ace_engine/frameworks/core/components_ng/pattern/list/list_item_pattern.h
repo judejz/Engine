@@ -141,7 +141,7 @@ public:
 
     void MarkIsSelected(bool isSelected);
 
-    bool IsSelected() const
+    bool IsSelectedPattern() const override
     {
         return isSelected_;
     }

@@ -95,7 +95,7 @@ struct CustomKeyboardOffsetInfo {
 };
 
 // StageManager is the base class for root render node to perform page switch.
-class ACE_FORCE_EXPORT OverlayManager : public virtual AceType {
+class OverlayManager : public virtual AceType {
     DECLARE_ACE_TYPE(OverlayManager, AceType);
 
 public:
@@ -183,26 +183,8 @@ public:
     RefPtr<FrameNode> ShowDialogWithNode(
         const DialogProperties& dialogProps, const RefPtr<NG::UINode>& customNode, bool isRightToLeft = false);
     void ShowCustomDialog(const RefPtr<FrameNode>& customNode);
-    void ShowDateDialog(const DialogProperties& dialogProps, const DatePickerSettingData& settingData,
-        std::map<std::string, NG::DialogEvent> dialogEvent,
-        std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
-        std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent = {},
-        const std::vector<ButtonInfo>& buttonInfos = std::vector<ButtonInfo>({}));
-    void ShowTimeDialog(const DialogProperties& dialogProps, const TimePickerSettingData& settingData,
-        std::map<std::string, PickerTime> timePickerProperty, std::map<std::string, NG::DialogEvent> dialogEvent,
-        std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
-        std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent = {},
-        const std::vector<ButtonInfo>& buttonInfos = std::vector<ButtonInfo>({}));
-    void ShowTextDialog(const DialogProperties& dialogProps, const TextPickerSettingData& settingData,
-        std::map<std::string, NG::DialogTextEvent> dialogEvent,
-        std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
-        std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent = {},
-        const std::vector<ButtonInfo>& buttonInfos = std::vector<ButtonInfo>({}));
-    void ShowCalendarDialog(const DialogProperties& dialogProps, const CalendarSettingData& settingData,
-        std::map<std::string, NG::DialogEvent> dialogEvent,
-        std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
-        std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent = {},
-        const std::vector<ButtonInfo>& buttonInfos = std::vector<ButtonInfo>({}));
+    void ShowOverlayDialog(const RefPtr<FrameNode> dialogNode);
+    void ShowTextDialog(const RefPtr<FrameNode> dialogNode);
     void PopModalDialog(int32_t maskId);
 
     void CloseDialog(const RefPtr<FrameNode>& dialogNode);
