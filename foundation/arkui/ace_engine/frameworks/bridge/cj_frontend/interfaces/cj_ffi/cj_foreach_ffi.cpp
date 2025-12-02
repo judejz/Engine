@@ -21,7 +21,6 @@
 
 #include "cj_lambda.h"
 
-#include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
 #include "core/components_ng/syntax/for_each_model.h"
 
 using namespace Keels::Ace;
