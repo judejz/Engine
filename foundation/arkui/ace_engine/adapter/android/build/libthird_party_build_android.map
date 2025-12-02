@@ -2,7 +2,7 @@
   global:
     extern "C++" {
       Keels_ArkUI_*;
-      Keels_Drawing_DestroyTypographyHandler;
+      #Keels_Drawing_DestroyTypographyHandler;
       Keels::Ace::Platform::KeelsPipelineInitializer::*;
       Keels::Ace::Platform::WindowView::*;
     };

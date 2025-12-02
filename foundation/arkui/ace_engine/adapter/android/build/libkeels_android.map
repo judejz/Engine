@@ -36,7 +36,7 @@
       cJSON_GetObjectItem;
       cJSON_ParseWithLength;
 
-      Keels_Drawing_*;
+      Keels_Drawing*;
       CJ_*;
       FFI*;
       Ffi*;
