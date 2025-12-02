@@ -170,6 +170,8 @@ public:
         return customNode_ != nullptr;
     }
 
+    void UpdateRadioGroupValue(const RefPtr<GroupManager>& groupManager, const std::string& group, int32_t radioId);
+
     void SetRadioChecked(bool check);
     RefPtr<GroupManager> GetGroupManager();
 

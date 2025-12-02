@@ -274,14 +274,14 @@ void GridEventHub::HandleOnItemDragCancel()
     pattern->ClearDragState();
 }
 
-void GridEventHub::FireOnItemDragEnter(const ItemDragInfo& dragInfo)
+void GridEventHub::FireOnItemDragEnter(const ItemDragInfo& dragInfo) const
 {
     if (onItemDragEnter_) {
         onItemDragEnter_(dragInfo);
     }
 }
 
-void GridEventHub::FireOnItemDragLeave(const ItemDragInfo& dragInfo, int32_t itemIndex)
+void GridEventHub::FireOnItemDragLeave(const ItemDragInfo& dragInfo, int32_t itemIndex) const
 {
     if (itemIndex == -1) {
         auto host = GetFrameNode();
@@ -297,7 +297,7 @@ void GridEventHub::FireOnItemDragLeave(const ItemDragInfo& dragInfo, int32_t ite
     }
 }
 
-bool GridEventHub::FireOnItemDrop(const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex, bool isSuccess)
+bool GridEventHub::FireOnItemDrop(const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex, bool isSuccess) const
 {
     TAG_LOGI(AceLogTag::ACE_GRID, "itemIndex:%{public}d, insertIndex:%{public}d", itemIndex, insertIndex);
     auto host = GetFrameNode();
@@ -355,5 +355,17 @@ void GridEventHub::MoveItems(int32_t itemIndex, int32_t insertIndex) const
     option.SetCurve(curve);
     AnimationUtils::Animate(
         option, [pattern, itemIndex, insertIndex]() { pattern->MoveItems(itemIndex, insertIndex); }, nullptr);
+}
+
+int32_t GridEventHub::GetItemIndex(const RefPtr<FrameNode>& frameNode, float globalX, float globalY) {
+    auto itemFrameNode = frameNode->FindChildByPosition(globalX, globalY);
+    if (!itemFrameNode) {
+        if (CheckPostionInGrid(globalX, globalY)) {
+            return GetFrameNodeChildSize();
+        }
+    } else {
+        return GetGridItemIndex(itemFrameNode);
+    }
+    return -1;
 }
 } // namespace Keels::Ace::NG

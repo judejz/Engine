@@ -4392,14 +4392,20 @@ bool WebPattern::ShowDateTimeDialog(std::shared_ptr<Keels::NWeb::NWebDateTimeCho
     };
     dialogCancelEvent["cancelId"] = [callback](
                                         const GestureEvent&) { callback->Continue(false, Keels::NWeb::DateTime()); };
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     overlayManager->RegisterOnHideDialog([callback] { callback->Continue(false, Keels::NWeb::DateTime()); });
     executor->PostTask(
         [properties, settingData, dialogEvent, dialogCancelEvent, weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
             auto overlayManager = weak.Upgrade();
             CHECK_NULL_VOID(overlayManager);
-            overlayManager->ShowDateDialog(properties, settingData, dialogEvent, dialogCancelEvent);
+            const std::vector<ButtonInfo> buttonInfos;
+            std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent;
+            auto dialogNode = DatePickerDialogView::Show(
+                properties, settingData, buttonInfos, dialogEvent, dialogCancelEvent);
+            overlayManager->ShowOverlayDialog(dialogNode);
         },
         TaskExecutor::TaskType::UI, "ArkUIWebShowDateDialog");
+#endif
     return true;
 }
 
@@ -4440,14 +4446,21 @@ bool WebPattern::ShowTimeDialog(std::shared_ptr<Keels::NWeb::NWebDateTimeChooser
     dialogCancelEvent["cancelId"] = [callback](
                                         const GestureEvent&) { callback->Continue(false, Keels::NWeb::DateTime()); };
     overlayManager->RegisterOnHideDialog([callback] { callback->Continue(false, Keels::NWeb::DateTime()); });
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     executor->PostTask(
         [properties, settingData, timePickerProperty, dialogEvent, dialogCancelEvent,
             weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
             auto overlayManager = weak.Upgrade();
             CHECK_NULL_VOID(overlayManager);
-            overlayManager->ShowTimeDialog(properties, settingData, timePickerProperty, dialogEvent, dialogCancelEvent);
+            const std::vector<ButtonInfo> buttonInfos;
+            std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent;
+            auto dialogNode = TimePickerDialogView::Show(properties, settingData, buttonInfos, timePickerProperty,
+                dialogEvent, dialogCancelEvent);
+            RegisterDialogCallback(dialogNode, dialogLifeCycleEvent);
+            overlayManager->ShowOverlayDialog(dialogNode);
         },
         TaskExecutor::TaskType::UI, "ArkUIWebShowTimeDialog");
+#endif
     return true;
 }
 
@@ -4496,7 +4509,12 @@ bool WebPattern::ShowDateTimeSuggestionDialog(std::shared_ptr<Keels::NWeb::NWebD
         [properties, settingData, dialogEvent, dialogCancelEvent, weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
             auto overlayManager = weak.Upgrade();
             CHECK_NULL_VOID(overlayManager);
-            overlayManager->ShowTextDialog(properties, settingData, dialogEvent, dialogCancelEvent);
+            const std::vector<ButtonInfo> buttonInfos;
+            std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent;
+            auto dialogNode = NG::TextPickerDialogView::Show(
+                properties, settingData, buttonInfos, std::move(dialogEvent), std::move(dialogCancelEvent));
+            NG::DialogPattern::RegisterDialogCallback(dialogNode, dialogLifeCycleEvent);
+            overlayManager->ShowTextDialog(dialogNode);
         },
         TaskExecutor::TaskType::UI, "ArkUIWebShowTextDialog");
     return true;

@@ -129,28 +129,28 @@ public:
         return nullptr;
     }
 
-    void FireOnItemDragEnter(const ItemDragInfo& dragInfo) const
+    void FireOnItemDragEnter(const ItemDragInfo& dragInfo) const override
     {
         if (onItemDragEnterEvent_) {
             onItemDragEnterEvent_(dragInfo);
         }
     }
 
-    void FireOnItemDragMove(const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex) const
+    void FireOnItemDragMove(const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex) const override
     {
         if (onItemDragMoveEvent_) {
             onItemDragMoveEvent_(dragInfo, itemIndex, insertIndex);
         }
     }
 
-    void FireOnItemDragLeave(const ItemDragInfo& dragInfo, int32_t itemIndex) const
+    void FireOnItemDragLeave(const ItemDragInfo& dragInfo, int32_t itemIndex) const override
     {
         if (onItemDragLeaveEvent_) {
             onItemDragLeaveEvent_(dragInfo, itemIndex);
         }
     }
 
-    bool FireOnItemDrop(const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex, bool isSuccess) const
+    bool FireOnItemDrop(const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex, bool isSuccess) const override
     {
         if (onItemDropEvent_) {
             if (onItemMoveEvent_ && itemIndex >= 0 && insertIndex >= 0) {
@@ -160,6 +160,10 @@ public:
             return true;
         }
         return false;
+    }
+
+    int32_t GetItemIndex(const RefPtr<FrameNode>& , float globalX, float globalY) override {
+        return GetListItemIndexByPosition(globalX, globalY);
     }
 
     std::string GetDragExtraParams(const std::string& extraInfo, const Point& point, DragEventType drag) override
@@ -190,7 +194,7 @@ public:
     void OnItemDragStart(const GestureEvent& info, const DragDropInfo& dragDropInfo);
     void HandleOnItemDragUpdate(const GestureEvent& info);
     void HandleOnItemDragEnd(const GestureEvent& info);
-    void HandleOnItemDragCancel();
+    void HandleOnItemDragCancel() override;
     int32_t GetListItemIndexByPosition(float x, float y, bool strict = false);
 
 private:

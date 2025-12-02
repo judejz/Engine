@@ -439,7 +439,14 @@ void CalendarPickerPattern::ShowDialog()
     calendarData_.entryNode = AceType::DynamicCast<FrameNode>(host);
     DialogProperties properties;
     InitDialogProperties(properties);
-    overlayManager->ShowCalendarDialog(properties, calendarData_, dialogEvent, dialogCancelEvent);
+#ifdef DIALOG_COMPONENTS_SUPPORTED
+    const std::vector<ButtonInfo> buttonInfos;
+    std::map<std::string, DialogCancelEvent> dialogLifeCycleEvent;
+    auto dialogNode = CalendarDialogView::Show(
+        properties, calendarData_, buttonInfos, dialogEvent, dialogCancelEvent);
+    NG::DialogPattern::RegisterDialogCallback(dialogNode, dialogLifeCycleEvent);
+    overlayManager->ShowOverlayDialog(dialogNode);
+#endif
     SetDialogShow(true);
 }
 
