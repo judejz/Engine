@@ -95,7 +95,7 @@ struct CustomKeyboardOffsetInfo {
 };
 
 // StageManager is the base class for root render node to perform page switch.
-class ACE_FORCE_EXPORT OverlayManager : public virtual AceType {
+class OverlayManager : public virtual AceType {
     DECLARE_ACE_TYPE(OverlayManager, AceType);
 
 public:
@@ -174,7 +174,6 @@ public:
     {
         return dialogMap_;
     };
-#endif
     RefPtr<FrameNode> GetDialog(int32_t dialogId);
     RefPtr<FrameNode> SetDialogMask(const DialogProperties& dialogProps);
     // customNode only used by customDialog, pass in nullptr if not customDialog
@@ -183,26 +182,8 @@ public:
     RefPtr<FrameNode> ShowDialogWithNode(
         const DialogProperties& dialogProps, const RefPtr<NG::UINode>& customNode, bool isRightToLeft = false);
     void ShowCustomDialog(const RefPtr<FrameNode>& customNode);
-    void ShowDateDialog(const DialogProperties& dialogProps, const DatePickerSettingData& settingData,
-        std::map<std::string, NG::DialogEvent> dialogEvent,
-        std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
-        std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent = {},
-        const std::vector<ButtonInfo>& buttonInfos = std::vector<ButtonInfo>({}));
-    void ShowTimeDialog(const DialogProperties& dialogProps, const TimePickerSettingData& settingData,
-        std::map<std::string, PickerTime> timePickerProperty, std::map<std::string, NG::DialogEvent> dialogEvent,
-        std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
-        std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent = {},
-        const std::vector<ButtonInfo>& buttonInfos = std::vector<ButtonInfo>({}));
-    void ShowTextDialog(const DialogProperties& dialogProps, const TextPickerSettingData& settingData,
-        std::map<std::string, NG::DialogTextEvent> dialogEvent,
-        std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
-        std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent = {},
-        const std::vector<ButtonInfo>& buttonInfos = std::vector<ButtonInfo>({}));
-    void ShowCalendarDialog(const DialogProperties& dialogProps, const CalendarSettingData& settingData,
-        std::map<std::string, NG::DialogEvent> dialogEvent,
-        std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
-        std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent = {},
-        const std::vector<ButtonInfo>& buttonInfos = std::vector<ButtonInfo>({}));
+    void ShowOverlayDialog(const RefPtr<FrameNode> dialogNode);
+    void ShowTextDialog(const RefPtr<FrameNode> dialogNode);
     void PopModalDialog(int32_t maskId);
 
     void CloseDialog(const RefPtr<FrameNode>& dialogNode);
@@ -213,6 +194,7 @@ public:
     void CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback);
     void UpdateCustomDialog(
         const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback);
+#endif
 
     void SetSubWindowId(int32_t subWindowId)
     {
@@ -234,7 +216,9 @@ public:
      *   @return    true if popup was removed, false if no overlay exists
      */
     bool RemoveOverlay(bool isBackPressed, bool isPageRouter = false);
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     bool RemoveDialog(const RefPtr<FrameNode>& overlay, bool isBackPressed, bool isPageRouter = false);
+#endif
 #ifdef BUBBLE_POPUP_SUPPORTED
     bool RemoveBubble(const RefPtr<FrameNode>& overlay);
 #endif
@@ -604,7 +588,9 @@ public:
     void ResetRootNode(int32_t sessionId);
     void OnUIExtensionWindowSizeChange();
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     RefPtr<FrameNode> GetDialogNodeWithExistContent(const RefPtr<UINode>& node);
+#endif
     OffsetF CalculateMenuPosition(const RefPtr<FrameNode>& menuWrapperNode, const OffsetF& offset);
 
 private:
@@ -670,10 +656,12 @@ private:
     void BlurOverlayNode(const RefPtr<FrameNode>& currentOverlay, bool isInSubWindow = false);
     void BlurLowerNode(const RefPtr<FrameNode>& currentOverlay);
     void ResetLowerNodeFocusable(const RefPtr<FrameNode>& currentOverlay);
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     void PostDialogFinishEvent(const WeakPtr<FrameNode>& nodeWk);
     void OnDialogCloseEvent(const RefPtr<FrameNode>& node);
 
     void CloseDialogInner(const RefPtr<FrameNode>& dialogNode);
+#endif
 
     void ShowMenuAnimation(const RefPtr<FrameNode>& menu);
     void SetPatternFirstShow(const RefPtr<FrameNode>& menu);
@@ -682,10 +670,12 @@ private:
     void ShowMenuClearAnimation(
         const RefPtr<FrameNode>& menuWrapper, AnimationOption& option, bool showPreviewAnimation, bool startDrag);
     bool IsContextMenuBindedOnOrigNode();
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     void OpenDialogAnimation(const RefPtr<FrameNode>& node);
     void CloseDialogAnimation(const RefPtr<FrameNode>& node);
     void SetDialogTransitionEffect(const RefPtr<FrameNode>& node);
     void CloseDialogMatchTransition(const RefPtr<FrameNode>& node);
+#endif
     void SetContainerButtonEnable(bool isEnabled);
 
     void SaveLastModalNode();
@@ -705,10 +695,12 @@ private:
     bool ModalPageExitProcess(const RefPtr<FrameNode>& topModalNode);
     bool SheetPageExitProcess(const RefPtr<FrameNode>& topModalNode);
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     void BeforeShowDialog(const RefPtr<FrameNode>& dialogNode);
     void RemoveDialogFromMap(const RefPtr<FrameNode>& node);
     void RemoveMaskFromMap(const RefPtr<FrameNode>& dialogNode);
     bool DialogInMapHoldingFocus();
+#endif
     void PlayKeyboardTransition(const RefPtr<FrameNode>& customKeyboard, bool isTransitionIn);
     void FireNavigationStateChange(bool show, const RefPtr<UINode>& node = nullptr);
     RefPtr<FrameNode> GetModalNodeInStack(std::stack<WeakPtr<FrameNode>>& stack);
@@ -756,8 +748,10 @@ private:
     int32_t WebBackward(RefPtr<NG::FrameNode>& overlay);
     void FindWebNode(const RefPtr<NG::UINode>& node, RefPtr<NG::FrameNode>& webNode);
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     void RegisterDialogLifeCycleCallback(const RefPtr<FrameNode>& dialog, const DialogProperties& dialogProps);
     void CustomDialogRecordEvent(const DialogProperties& dialogProps);
+#endif
     RefPtr<UINode> RebuildCustomBuilder(RefPtr<UINode>& contentNode);
 
     void DumpPopupMapInfo() const;
@@ -777,7 +771,9 @@ private:
     void RemoveChildWithService(const RefPtr<UINode>& rootNode, const RefPtr<FrameNode>& node);
     CustomKeyboardOffsetInfo CalcCustomKeyboardOffset(const RefPtr<FrameNode>& customKeyboard);
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     void FireDialogAutoSave(const RefPtr<FrameNode>& ContainerNode);
+#endif
 
     RefPtr<FrameNode> overlayNode_;
     // Key: frameNode Id, Value: index

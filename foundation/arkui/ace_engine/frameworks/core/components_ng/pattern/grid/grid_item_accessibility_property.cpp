@@ -29,7 +29,7 @@ bool GridItemAccessibilityProperty::IsSelected() const
     CHECK_NULL_RETURN(frameNode, false);
     auto gridItemPattern = frameNode->GetPattern<GridItemPattern>();
     CHECK_NULL_RETURN(gridItemPattern, false);
-    return gridItemPattern->IsSelected();
+    return gridItemPattern->IsSelectedPattern();
 }
 
 AceCollectionItemInfo GridItemAccessibilityProperty::GetCollectionItemInfo() const

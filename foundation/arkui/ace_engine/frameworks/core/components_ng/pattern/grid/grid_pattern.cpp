@@ -250,7 +250,7 @@ bool GridPattern::IsItemSelected(const GestureEvent& info)
     CHECK_NULL_RETURN(node, false);
     auto itemPattern = node->GetPattern<GridItemPattern>();
     CHECK_NULL_RETURN(itemPattern, false);
-    return itemPattern->IsSelected();
+    return itemPattern->IsSelectedPattern();
 }
 
 void GridPattern::FireOnScrollStart()
@@ -1957,7 +1957,7 @@ std::vector<RefPtr<FrameNode>> GridPattern::GetVisibleSelectedItems()
         if (!itemPattern) {
             continue;
         }
-        if (!itemPattern->IsSelected()) {
+        if (!itemPattern->IsSelectedPattern()) {
             continue;
         }
         children.emplace_back(itemFrameNode);
