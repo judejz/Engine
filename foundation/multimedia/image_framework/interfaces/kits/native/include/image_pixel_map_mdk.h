@@ -65,14 +65,14 @@ typedef struct Keels_NativePixelMap_ NativePixelMap;
  * @version 1.0
  */
 typedef struct OhosPixelMapInfos {
-  /** Image width, in pixels. */
-  uint32_t width;
-  /** Image height, in pixels. */
-  uint32_t height;
-  /** Number of bytes per row. */
-  uint32_t rowSize;
-  /** Pixel format. */
-  int32_t pixelFormat;
+    /** Image width, in pixels. */
+    uint32_t width;
+    /** Image height, in pixels. */
+    uint32_t height;
+    /** Number of bytes per row. */
+    uint32_t rowSize;
+    /** Pixel format. */
+    int32_t pixelFormat;
 } OhosPixelMapInfos;
 
 /**
@@ -82,22 +82,22 @@ typedef struct OhosPixelMapInfos {
  * @version 1.0
  */
 enum {
-  /**
-   * Unknown format.
-   */
-  OHOS_PIXEL_MAP_ALPHA_TYPE_UNKNOWN = 0,
-  /**
-   * Opaque format.
-   */
-  OHOS_PIXEL_MAP_ALPHA_TYPE_OPAQUE = 1,
-  /**
-   * Premultiplied format.
-   */
-  OHOS_PIXEL_MAP_ALPHA_TYPE_PREMUL = 2,
-  /**
-   * Unpremultiplied format.
-   */
-  OHOS_PIXEL_MAP_ALPHA_TYPE_UNPREMUL = 3
+    /**
+     * Unknown format.
+     */
+    OHOS_PIXEL_MAP_ALPHA_TYPE_UNKNOWN = 0,
+    /**
+     * Opaque format.
+     */
+    OHOS_PIXEL_MAP_ALPHA_TYPE_OPAQUE = 1,
+    /**
+     * Premultiplied format.
+     */
+    OHOS_PIXEL_MAP_ALPHA_TYPE_PREMUL = 2,
+    /**
+     * Unpremultiplied format.
+     */
+    OHOS_PIXEL_MAP_ALPHA_TYPE_UNPREMUL = 3
 };
 
 /**
@@ -107,14 +107,14 @@ enum {
  * @version 1.0
  */
 enum {
-  /**
-   * Read-only.
-   */
-  OHOS_PIXEL_MAP_READ_ONLY = 0,
-  /**
-   * Editable.
-   */
-  OHOS_PIXEL_MAP_EDITABLE = 1,
+    /**
+     * Read-only.
+     */
+    OHOS_PIXEL_MAP_READ_ONLY = 0,
+    /**
+     * Editable.
+     */
+    OHOS_PIXEL_MAP_EDITABLE = 1,
 };
 
 /**
@@ -124,22 +124,22 @@ enum {
  * @version 1.0
  */
 typedef enum {
-  /**
-   * Nearest-neighbor interpolation.
-   */
-  OH_PixelMap_AntiAliasing_NONE = 0,
-  /**
-   * Bilinear interpolation, without mipmap linear filtering.
-   */
-  OH_PixelMap_AntiAliasing_LOW = 1,
-  /**
-   * Bilinear interpolation, with mipmap linear filtering.
-   */
-  OH_PixelMap_AntiAliasing_MEDIUM = 2,
-  /**
-   * Cubic interpolation.
-   */
-  OH_PixelMap_AntiAliasing_HIGH = 3,
+    /**
+     * Nearest-neighbor interpolation.
+     */
+    OH_PixelMap_AntiAliasing_NONE = 0,
+    /**
+     * Bilinear interpolation, without mipmap linear filtering.
+     */
+    OH_PixelMap_AntiAliasing_LOW = 1,
+    /**
+     * Bilinear interpolation, with mipmap linear filtering.
+     */
+    OH_PixelMap_AntiAliasing_MEDIUM = 2,
+    /**
+     * Cubic interpolation.
+     */
+    OH_PixelMap_AntiAliasing_HIGH = 3,
 } OH_PixelMap_AntiAliasingLevel;
 
 /**
@@ -149,18 +149,18 @@ typedef enum {
  * @version 1.0
  */
 struct OhosPixelMapCreateOps {
-  /** Image width, in pixels. */
-  uint32_t width;
-  /** Image height, in pixels. */
-  uint32_t height;
-  /** Image format. */
-  int32_t pixelFormat;
-  /** Editing type of the image. */
-  uint32_t editable;
-  /** Alpha type of the image. */
-  uint32_t alphaType;
-  /** Scale mode of the image. */
-  uint32_t scaleMode;
+    /** Image width, in pixels. */
+    uint32_t width;
+    /** Image height, in pixels. */
+    uint32_t height;
+    /** Image format. */
+    int32_t pixelFormat;
+    /** Editing type of the image. */
+    uint32_t editable;
+    /** Alpha type of the image. */
+    uint32_t alphaType;
+    /** Scale mode of the image. */
+    uint32_t scaleMode;
 };
 
 /**
@@ -325,8 +325,7 @@ struct OhosPixelMapCreateOps {
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_GetBytesNumberPerRow(const NativePixelMap *native,
-                                         int32_t *num);
+int32_t OH_PixelMap_GetBytesNumberPerRow(const NativePixelMap* native, int32_t* num);
 
 /**
  * @brief Checks whether a <b>PixelMap</b> object is editable.
@@ -345,8 +344,7 @@ int32_t OH_PixelMap_GetBytesNumberPerRow(const NativePixelMap *native,
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_GetIsEditable(const NativePixelMap *native,
-                                  int32_t *editable);
+int32_t OH_PixelMap_GetIsEditable(const NativePixelMap* native, int32_t* editable);
 
 /**
  * @brief Checks whether a <b>PixelMap</b> object supports alpha channels.
@@ -364,8 +362,7 @@ int32_t OH_PixelMap_GetIsEditable(const NativePixelMap *native,
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_IsSupportAlpha(const NativePixelMap *native,
-                                   int32_t *alpha);
+int32_t OH_PixelMap_IsSupportAlpha(const NativePixelMap* native, int32_t* alpha);
 
 /**
  * @brief Sets an alpha channel for a <b>PixelMap</b> object.
@@ -383,7 +380,7 @@ int32_t OH_PixelMap_IsSupportAlpha(const NativePixelMap *native,
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_SetAlphaAble(const NativePixelMap *native, int32_t alpha);
+int32_t OH_PixelMap_SetAlphaAble(const NativePixelMap* native, int32_t alpha);
 
 /**
  * @brief Obtains the pixel density of a <b>PixelMap</b> object.
@@ -401,7 +398,7 @@ int32_t OH_PixelMap_SetAlphaAble(const NativePixelMap *native, int32_t alpha);
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_GetDensity(const NativePixelMap *native, int32_t *density);
+int32_t OH_PixelMap_GetDensity(const NativePixelMap* native, int32_t* density);
 
 /**
  * @brief Sets the pixel density for a <b>PixelMap</b> object.
@@ -419,7 +416,7 @@ int32_t OH_PixelMap_GetDensity(const NativePixelMap *native, int32_t *density);
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_SetDensity(const NativePixelMap *native, int32_t density);
+int32_t OH_PixelMap_SetDensity(const NativePixelMap* native, int32_t density);
 
 /**
  * @brief Sets the opacity for a <b>PixelMap</b> object.
@@ -437,7 +434,7 @@ int32_t OH_PixelMap_SetDensity(const NativePixelMap *native, int32_t density);
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_SetOpacity(const NativePixelMap *native, float opacity);
+int32_t OH_PixelMap_SetOpacity(const NativePixelMap* native, float opacity);
 
 /**
  * @brief Scales a <b>PixelMap</b> object.
@@ -473,7 +470,7 @@ int32_t OH_PixelMap_SetOpacity(const NativePixelMap *native, float opacity);
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_Scale(const NativePixelMap *native, float x, float y);
+int32_t OH_PixelMap_Scale(const NativePixelMap* native, float x, float y);
 
 /**
  * @brief Scales a <b>PixelMap</b> object with anti-aliasing.
@@ -498,9 +495,8 @@ int32_t OH_PixelMap_Scale(const NativePixelMap *native, float x, float y);
  * @since 12
  * @version 1.0
  */
-int32_t OH_PixelMap_ScaleWithAntiAliasing(const NativePixelMap *native, float x,
-                                          float y,
-                                          OH_PixelMap_AntiAliasingLevel level);
+int32_t OH_PixelMap_ScaleWithAntiAliasing(
+    const NativePixelMap* native, float x, float y, OH_PixelMap_AntiAliasingLevel level);
 
 /**
  * @brief Translates a <b>PixelMap</b> object.
@@ -536,7 +532,7 @@ int32_t OH_PixelMap_ScaleWithAntiAliasing(const NativePixelMap *native, float x,
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_Translate(const NativePixelMap *native, float x, float y);
+int32_t OH_PixelMap_Translate(const NativePixelMap* native, float x, float y);
 
 /**
  * @brief Rotates a <b>PixelMap</b> object.
@@ -571,7 +567,7 @@ int32_t OH_PixelMap_Translate(const NativePixelMap *native, float x, float y);
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_Rotate(const NativePixelMap *native, float angle);
+int32_t OH_PixelMap_Rotate(const NativePixelMap* native, float angle);
 
 /**
  * @brief Flips a <b>PixelMap</b> object.
@@ -607,7 +603,7 @@ int32_t OH_PixelMap_Rotate(const NativePixelMap *native, float angle);
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_Flip(const NativePixelMap *native, int32_t x, int32_t y);
+int32_t OH_PixelMap_Flip(const NativePixelMap* native, int32_t x, int32_t y);
 
 /**
  * @brief Crops a <b>PixelMap</b> object.
@@ -647,8 +643,7 @@ int32_t OH_PixelMap_Flip(const NativePixelMap *native, int32_t x, int32_t y);
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_Crop(const NativePixelMap *native, int32_t x, int32_t y,
-                         int32_t width, int32_t height);
+int32_t OH_PixelMap_Crop(const NativePixelMap* native, int32_t x, int32_t y, int32_t width, int32_t height);
 
 /**
  * @brief Obtains the image information of a <b>PixelMap</b> object.
@@ -683,8 +678,7 @@ int32_t OH_PixelMap_Crop(const NativePixelMap *native, int32_t x, int32_t y,
  * @since 10
  * @version 2.0
  */
-int32_t OH_PixelMap_GetImageInfo(const NativePixelMap *native,
-                                 OhosPixelMapInfos *info);
+int32_t OH_PixelMap_GetImageInfo(const NativePixelMap* native, OhosPixelMapInfos* info);
 
 /**
  * @brief Obtains the memory address of a <b>NativePixelMap</b> object and locks
@@ -719,7 +713,7 @@ int32_t OH_PixelMap_GetImageInfo(const NativePixelMap *native,
  * hard decode failed. * @since 10
  * @version 2.0
  */
-int32_t OH_PixelMap_AccessPixels(const NativePixelMap *native, void **addr);
+int32_t OH_PixelMap_AccessPixels(const NativePixelMap* native, void** addr);
 
 /**
  * @brief Unlocks the memory of the <b>NativePixelMap</b> object data.
@@ -753,7 +747,7 @@ int32_t OH_PixelMap_AccessPixels(const NativePixelMap *native, void **addr);
  * @since 10
  * @version 2.0
  */
-int32_t OH_PixelMap_UnAccessPixels(const NativePixelMap *native);
+int32_t OH_PixelMap_UnAccessPixels(const NativePixelMap* native);
 
 #ifdef __cplusplus
 };

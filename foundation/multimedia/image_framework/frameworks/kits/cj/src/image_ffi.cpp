@@ -151,24 +151,23 @@ extern "C" {
 //     success"); return nativeImage->GetID();
 // }
 
-int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t *data, uint32_t size,
-                                         uint32_t *errCode) {
-  IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByBuffer start");
-  std::unique_ptr<ImageSource> ptr_ =
-      ImageSourceImpl::CreateImageSource(data, size, errCode);
-  if (*errCode != SUCCESS_CODE) {
-    IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByBuffer failed");
-    return INIT_FAILED;
-  }
-  auto nativeImage = FFIData::Create<ImageSourceImpl>(std::move(ptr_));
-  if (!nativeImage) {
-    IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByPath failed");
-    *errCode = ERR_IMAGE_INIT_ABNORMAL;
-    return INIT_FAILED;
-  }
-  nativeImage->SetBuffer(data, size);
-  IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByBuffer success");
-  return nativeImage->GetID();
+int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t* data, uint32_t size, uint32_t* errCode)
+{
+    IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByBuffer start");
+    std::unique_ptr<ImageSource> ptr_ = ImageSourceImpl::CreateImageSource(data, size, errCode);
+    if (*errCode != SUCCESS_CODE) {
+        IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByBuffer failed");
+        return INIT_FAILED;
+    }
+    auto nativeImage = FFIData::Create<ImageSourceImpl>(std::move(ptr_));
+    if (!nativeImage) {
+        IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByPath failed");
+        *errCode = ERR_IMAGE_INIT_ABNORMAL;
+        return INIT_FAILED;
+    }
+    nativeImage->SetBuffer(data, size);
+    IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByBuffer success");
+    return nativeImage->GetID();
 }
 
 // int64_t FfiOHOSCreateImageSourceByBufferWithOption(uint8_t* data, uint32_t
@@ -390,16 +389,17 @@ int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t *data, uint32_t size,
 //     return ret;
 // }
 
-uint32_t FfiOHOSRelease(int64_t id) {
-  IMAGE_LOGD("[ImageSource] FfiOHOSRelease start");
-  auto instance = FFIData::GetData<ImageSourceImpl>(id);
-  if (!instance) {
-    IMAGE_LOGE("[ImageSource] instance not exist %{public}" PRId64, id);
-    return ERR_IMAGE_INIT_ABNORMAL;
-  }
-  instance->Release();
-  IMAGE_LOGD("[ImageSource] FfiOHOSRelease success");
-  return SUCCESS_CODE;
+uint32_t FfiOHOSRelease(int64_t id)
+{
+    IMAGE_LOGD("[ImageSource] FfiOHOSRelease start");
+    auto instance = FFIData::GetData<ImageSourceImpl>(id);
+    if (!instance) {
+        IMAGE_LOGE("[ImageSource] instance not exist %{public}" PRId64, id);
+        return ERR_IMAGE_INIT_ABNORMAL;
+    }
+    instance->Release();
+    IMAGE_LOGD("[ImageSource] FfiOHOSRelease success");
+    return SUCCESS_CODE;
 }
 
 // static DecodeOptions ParseCDecodingOptions(CDecodingOptions& opts)
@@ -435,36 +435,34 @@ uint32_t FfiOHOSRelease(int64_t id) {
 //     return decodeOpts;
 // }
 
-static DecodeOptions ParseCDecodingOptionsV2(CDecodingOptionsV2 &opts) {
-  DecodeOptions decodeOpts = {};
-  decodeOpts.fitDensity = opts.fitDensity;
-  decodeOpts.desiredSize.height = opts.desiredSize.height;
-  decodeOpts.desiredSize.width = opts.desiredSize.width;
-  IMAGE_LOGD(
-      "[ImageSource] desiredSize height is %{public}d, width is %{public}d",
-      decodeOpts.desiredSize.height, decodeOpts.desiredSize.width);
-  decodeOpts.desiredRegion.height = opts.desiredRegion.size.height;
-  decodeOpts.desiredRegion.width = opts.desiredRegion.size.width;
-  decodeOpts.desiredRegion.left = opts.desiredRegion.x;
-  decodeOpts.desiredRegion.top = opts.desiredRegion.y;
-  IMAGE_LOGD(
-      "[ImageSource] desiredRegion height is %{public}d, width is %{public}d,"
-      "left is %{public}d, top is %{public}d",
-      decodeOpts.desiredRegion.height, decodeOpts.desiredRegion.width,
-      decodeOpts.desiredRegion.left, decodeOpts.desiredRegion.top);
-  decodeOpts.rotateDegrees = opts.rotateDegrees;
-  decodeOpts.sampleSize = opts.sampleSize;
-  decodeOpts.desiredPixelFormat = PixelFormat(opts.desiredPixelFormat);
-  decodeOpts.editable = opts.editable;
-  if (opts.desiredColorSpace != 0) {
-    auto colorSpace =
-        FFIData::GetData<ColorManager::CjColorManager>(opts.desiredColorSpace);
-    if (colorSpace != nullptr) {
-      decodeOpts.desiredColorSpaceInfo = colorSpace->GetColorSpaceToken();
+static DecodeOptions ParseCDecodingOptionsV2(CDecodingOptionsV2& opts)
+{
+    DecodeOptions decodeOpts = {};
+    decodeOpts.fitDensity = opts.fitDensity;
+    decodeOpts.desiredSize.height = opts.desiredSize.height;
+    decodeOpts.desiredSize.width = opts.desiredSize.width;
+    IMAGE_LOGD("[ImageSource] desiredSize height is %{public}d, width is %{public}d", decodeOpts.desiredSize.height,
+        decodeOpts.desiredSize.width);
+    decodeOpts.desiredRegion.height = opts.desiredRegion.size.height;
+    decodeOpts.desiredRegion.width = opts.desiredRegion.size.width;
+    decodeOpts.desiredRegion.left = opts.desiredRegion.x;
+    decodeOpts.desiredRegion.top = opts.desiredRegion.y;
+    IMAGE_LOGD("[ImageSource] desiredRegion height is %{public}d, width is %{public}d,"
+               "left is %{public}d, top is %{public}d",
+        decodeOpts.desiredRegion.height, decodeOpts.desiredRegion.width, decodeOpts.desiredRegion.left,
+        decodeOpts.desiredRegion.top);
+    decodeOpts.rotateDegrees = opts.rotateDegrees;
+    decodeOpts.sampleSize = opts.sampleSize;
+    decodeOpts.desiredPixelFormat = PixelFormat(opts.desiredPixelFormat);
+    decodeOpts.editable = opts.editable;
+    if (opts.desiredColorSpace != 0) {
+        auto colorSpace = FFIData::GetData<ColorManager::CjColorManager>(opts.desiredColorSpace);
+        if (colorSpace != nullptr) {
+            decodeOpts.desiredColorSpaceInfo = colorSpace->GetColorSpaceToken();
+        }
     }
-  }
-  decodeOpts.desiredDynamicRange = DecodeDynamicRange(opts.desiredDynamicRange);
-  return decodeOpts;
+    decodeOpts.desiredDynamicRange = DecodeDynamicRange(opts.desiredDynamicRange);
+    return decodeOpts;
 }
 
 // CArrI64 FfiOHOSImageSourceCreatePixelMapList(int64_t id, uint32_t index,
@@ -554,19 +552,19 @@ static DecodeOptions ParseCDecodingOptionsV2(CDecodingOptionsV2 &opts) {
 //     return ret;
 // }
 
-RetDataI64U32 FfiOHOSImageSourceCreatePixelMapV2(int64_t id, uint32_t index,
-                                                 CDecodingOptionsV2 opts) {
-  IMAGE_LOGD("[ImageSource] FfiOHOSImageSourceCreatePixelMapV2 start");
-  RetDataI64U32 ret = {.code = ERR_IMAGE_INIT_ABNORMAL, .data = 0};
-  auto instance = FFIData::GetData<ImageSourceImpl>(id);
-  if (!instance) {
-    IMAGE_LOGE("[ImageSource] instance not exist %{public}" PRId64, id);
+RetDataI64U32 FfiOHOSImageSourceCreatePixelMapV2(int64_t id, uint32_t index, CDecodingOptionsV2 opts)
+{
+    IMAGE_LOGD("[ImageSource] FfiOHOSImageSourceCreatePixelMapV2 start");
+    RetDataI64U32 ret = { .code = ERR_IMAGE_INIT_ABNORMAL, .data = 0 };
+    auto instance = FFIData::GetData<ImageSourceImpl>(id);
+    if (!instance) {
+        IMAGE_LOGE("[ImageSource] instance not exist %{public}" PRId64, id);
+        return ret;
+    }
+    DecodeOptions decodeOpts = ParseCDecodingOptionsV2(opts);
+    ret.data = instance->CreatePixelMap(index, decodeOpts, ret.code);
+    IMAGE_LOGD("[ImageSource] FfiOHOSImageSourceCreatePixelMapV2 success");
     return ret;
-  }
-  DecodeOptions decodeOpts = ParseCDecodingOptionsV2(opts);
-  ret.data = instance->CreatePixelMap(index, decodeOpts, ret.code);
-  IMAGE_LOGD("[ImageSource] FfiOHOSImageSourceCreatePixelMapV2 success");
-  return ret;
 }
 
 // //--------------------- PixelMap
@@ -598,17 +596,18 @@ RetDataI64U32 FfiOHOSImageSourceCreatePixelMapV2(int64_t id, uint32_t index,
 //     return native->GetID();
 // }
 
-uint32_t FfiOHOSPixelMapRelease(int64_t id) {
-  IMAGE_LOGD("[PixelMap] FfiOHOSRelease start");
-  auto instance = FFIData::GetData<PixelMapImpl>(id);
-  if (!instance) {
-    IMAGE_LOGE("[PixelMap] instance not exists %{public}" PRId64, id);
-    return ERR_IMAGE_INIT_ABNORMAL;
-  }
-  std::shared_ptr<PixelMap> ptr_ = instance->GetRealPixelMap();
-  ptr_.reset();
-  IMAGE_LOGD("[PixelMap] FfiOHOSRelease success");
-  return SUCCESS_CODE;
+uint32_t FfiOHOSPixelMapRelease(int64_t id)
+{
+    IMAGE_LOGD("[PixelMap] FfiOHOSRelease start");
+    auto instance = FFIData::GetData<PixelMapImpl>(id);
+    if (!instance) {
+        IMAGE_LOGE("[PixelMap] instance not exists %{public}" PRId64, id);
+        return ERR_IMAGE_INIT_ABNORMAL;
+    }
+    std::shared_ptr<PixelMap> ptr_ = instance->GetRealPixelMap();
+    ptr_.reset();
+    IMAGE_LOGD("[PixelMap] FfiOHOSRelease success");
+    return SUCCESS_CODE;
 }
 
 // int64_t FfiOHOSCreateAlphaPixelMap(int64_t id, uint32_t* errCode)
@@ -769,45 +768,48 @@ uint32_t FfiOHOSPixelMapRelease(int64_t id) {
 //     return ret;
 // }
 
-static CImageInfoV2 ParsePixelMapImageInfo(ImageInfo info, PixelMap *pixelMap) {
-  CImageInfoV2 ret = {};
-  ret.height = info.size.height;
-  ret.width = info.size.width;
-  ret.density = info.baseDensity;
-  ret.pixelFormat = static_cast<int32_t>(info.pixelFormat);
-  ret.alphaType = static_cast<int32_t>(info.alphaType);
-  ret.stride = static_cast<int32_t>(pixelMap->GetRowStride());
-  ret.mimeType = Utils::MallocCString(info.encodedFormat);
-  ret.isHdr = pixelMap->IsHdr();
-  return ret;
-}
-
-CImageInfoV2 FfiOHOSGetImageInfoV2(int64_t id, uint32_t *errCode) {
-  IMAGE_LOGD("[PixelMap] FfiOHOSGetImageInfoV2 start");
-  CImageInfoV2 ret = {};
-  auto instance = FFIData::GetData<PixelMapImpl>(id);
-  if (!instance || !instance->GetRealPixelMap()) {
-    IMAGE_LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
-    *errCode = ERR_IMAGE_INIT_ABNORMAL;
+static CImageInfoV2 ParsePixelMapImageInfo(ImageInfo info, PixelMap* pixelMap)
+{
+    CImageInfoV2 ret = {};
+    ret.height = info.size.height;
+    ret.width = info.size.width;
+    ret.density = info.baseDensity;
+    ret.pixelFormat = static_cast<int32_t>(info.pixelFormat);
+    ret.alphaType = static_cast<int32_t>(info.alphaType);
+    ret.stride = static_cast<int32_t>(pixelMap->GetRowStride());
+    ret.mimeType = Utils::MallocCString(info.encodedFormat);
+    ret.isHdr = pixelMap->IsHdr();
     return ret;
-  }
-  ImageInfo info;
-  instance->GetImageInfo(info);
-  ret = ParsePixelMapImageInfo(info, instance->GetRealPixelMap().get());
-  IMAGE_LOGD("[PixelMap] FfiOHOSGetImageInfoV2 success");
-  return ret;
 }
 
-uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis) {
-  IMAGE_LOGD("[PixelMap] FfiOHOSScale start");
-  auto instance = FFIData::GetData<PixelMapImpl>(id);
-  if (!instance || !instance->GetRealPixelMap()) {
-    IMAGE_LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
-    return ERR_IMAGE_INIT_ABNORMAL;
-  }
-  instance->Scale(xAxis, yAxis);
-  IMAGE_LOGD("[PixelMap] FfiOHOSScale success");
-  return SUCCESS_CODE;
+CImageInfoV2 FfiOHOSGetImageInfoV2(int64_t id, uint32_t* errCode)
+{
+    IMAGE_LOGD("[PixelMap] FfiOHOSGetImageInfoV2 start");
+    CImageInfoV2 ret = {};
+    auto instance = FFIData::GetData<PixelMapImpl>(id);
+    if (!instance || !instance->GetRealPixelMap()) {
+        IMAGE_LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
+        *errCode = ERR_IMAGE_INIT_ABNORMAL;
+        return ret;
+    }
+    ImageInfo info;
+    instance->GetImageInfo(info);
+    ret = ParsePixelMapImageInfo(info, instance->GetRealPixelMap().get());
+    IMAGE_LOGD("[PixelMap] FfiOHOSGetImageInfoV2 success");
+    return ret;
+}
+
+uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
+{
+    IMAGE_LOGD("[PixelMap] FfiOHOSScale start");
+    auto instance = FFIData::GetData<PixelMapImpl>(id);
+    if (!instance || !instance->GetRealPixelMap()) {
+        IMAGE_LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
+        return ERR_IMAGE_INIT_ABNORMAL;
+    }
+    instance->Scale(xAxis, yAxis);
+    IMAGE_LOGD("[PixelMap] FfiOHOSScale success");
+    return SUCCESS_CODE;
 }
 
 // uint32_t FfiOHOSFlip(int64_t id, bool xAxis, bool yAxis)

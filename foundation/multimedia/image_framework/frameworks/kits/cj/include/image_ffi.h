@@ -28,14 +28,14 @@ extern "C" {
 // };
 
 struct CImageInfoV2 {
-  int32_t height;
-  int32_t width;
-  int32_t density;
-  int32_t stride;
-  int32_t pixelFormat;
-  int32_t alphaType;
-  char *mimeType;
-  bool isHdr;
+    int32_t height;
+    int32_t width;
+    int32_t density;
+    int32_t stride;
+    int32_t pixelFormat;
+    int32_t alphaType;
+    char* mimeType;
+    bool isHdr;
 };
 
 // struct CSourceOptions {
@@ -66,15 +66,15 @@ struct CImageInfoV2 {
 // };
 
 struct CDecodingOptionsV2 {
-  int32_t fitDensity;
-  CSize desiredSize;
-  CRegion desiredRegion;
-  float rotateDegrees;
-  uint32_t sampleSize;
-  int32_t desiredPixelFormat;
-  bool editable;
-  int64_t desiredColorSpace;
-  int32_t desiredDynamicRange;
+    int32_t fitDensity;
+    CSize desiredSize;
+    CRegion desiredRegion;
+    float rotateDegrees;
+    uint32_t sampleSize;
+    int32_t desiredPixelFormat;
+    bool editable;
+    int64_t desiredColorSpace;
+    int32_t desiredDynamicRange;
 };
 
 // struct CPackingOption {
@@ -90,9 +90,7 @@ struct CDecodingOptionsV2 {
 // FfiOHOSCreateImageSourceByFd(int fd, uint32_t* errCode); FFI_EXPORT int64_t
 // FfiOHOSCreateImageSourceByFdWithOption(int fd, CSourceOptions opts, uint32_t*
 // errCode);
-FFI_EXPORT int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t *data,
-                                                    uint32_t size,
-                                                    uint32_t *errCode);
+FFI_EXPORT int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t* data, uint32_t size, uint32_t* errCode);
 // FFI_EXPORT int64_t FfiOHOSCreateImageSourceByRawFile(
 //     int fd, int32_t offset, int32_t length, CSourceOptions opts, uint32_t*
 //     errCode);
@@ -112,8 +110,7 @@ FFI_EXPORT int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t *data,
 FFI_EXPORT uint32_t FfiOHOSRelease(int64_t id);
 // FFI_EXPORT RetDataI64U32 FfiOHOSImageSourceCreatePixelMap(int64_t id,
 // uint32_t index, CDecodingOptions& opts);
-FFI_EXPORT RetDataI64U32 FfiOHOSImageSourceCreatePixelMapV2(
-    int64_t id, uint32_t index, CDecodingOptionsV2 opts);
+FFI_EXPORT RetDataI64U32 FfiOHOSImageSourceCreatePixelMapV2(int64_t id, uint32_t index, CDecodingOptionsV2 opts);
 // FFI_EXPORT CArrI64 FfiOHOSImageSourceCreatePixelMapList(
 //     int64_t id, uint32_t index, CDecodingOptions opts, uint32_t* errorCode);
 // FFI_EXPORT CArrI32 FfiOHOSImageSourceGetDelayTime(int64_t id, uint32_t*
@@ -133,7 +130,7 @@ FFI_EXPORT RetDataI64U32 FfiOHOSImageSourceCreatePixelMapV2(
 // errCode); FFI_EXPORT uint32_t FfiOHOSGetBytesNumberPerRow(int64_t id,
 // uint32_t* errCode); FFI_EXPORT CImageInfo FfiOHOSGetImageInfo(int64_t id,
 // uint32_t* errCode);
-FFI_EXPORT CImageInfoV2 FfiOHOSGetImageInfoV2(int64_t id, uint32_t *errCode);
+FFI_EXPORT CImageInfoV2 FfiOHOSGetImageInfoV2(int64_t id, uint32_t* errCode);
 FFI_EXPORT uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis);
 // FFI_EXPORT uint32_t FfiOHOSFlip(int64_t id, bool xAxis, bool yAxis);
 // FFI_EXPORT uint32_t FfiOHOSRotate(int64_t id, float degrees);

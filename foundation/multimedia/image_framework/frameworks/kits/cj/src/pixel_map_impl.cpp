@@ -18,7 +18,10 @@
 
 namespace Keels {
 namespace Media {
-std::shared_ptr<PixelMap> PixelMapImpl::GetRealPixelMap() { return real_; }
+std::shared_ptr<PixelMap> PixelMapImpl::GetRealPixelMap()
+{
+    return real_;
+}
 
 // std::unique_ptr<PixelMap> PixelMapImpl::CreatePixelMap(const
 // InitializationOptions& opts)
@@ -60,7 +63,10 @@ std::shared_ptr<PixelMap> PixelMapImpl::GetRealPixelMap() { return real_; }
 //     return ptr_;
 // }
 
-PixelMapImpl::PixelMapImpl(std::shared_ptr<PixelMap> ptr_) { real_ = ptr_; }
+PixelMapImpl::PixelMapImpl(std::shared_ptr<PixelMap> ptr_)
+{
+    real_ = ptr_;
+}
 
 // uint32_t PixelMapImpl::ReadPixelsToBuffer(uint64_t& bufferSize, uint8_t* dst)
 // {
@@ -98,12 +104,13 @@ PixelMapImpl::PixelMapImpl(std::shared_ptr<PixelMap> ptr_) { real_ = ptr_; }
 //     return real_->WritePixels(source, bufferSize, offset, stride, region);
 // }
 
-void PixelMapImpl::GetImageInfo(ImageInfo &imageInfo) {
-  if (real_ == nullptr) {
-    IMAGE_LOGE("[PixelMapImpl] get instance!");
-    return;
-  }
-  real_->GetImageInfo(imageInfo);
+void PixelMapImpl::GetImageInfo(ImageInfo& imageInfo)
+{
+    if (real_ == nullptr) {
+        IMAGE_LOGE("[PixelMapImpl] get instance!");
+        return;
+    }
+    real_->GetImageInfo(imageInfo);
 }
 
 // int32_t PixelMapImpl::GetDensity()
@@ -123,12 +130,13 @@ void PixelMapImpl::GetImageInfo(ImageInfo &imageInfo) {
 //     return real_->SetAlpha(percent);
 // }
 
-void PixelMapImpl::Scale(float xAxis, float yAxis) {
-  if (real_ == nullptr) {
-    IMAGE_LOGE("[PixelMapImpl] get instance!");
-    return;
-  }
-  real_->scale(xAxis, yAxis);
+void PixelMapImpl::Scale(float xAxis, float yAxis)
+{
+    if (real_ == nullptr) {
+        IMAGE_LOGE("[PixelMapImpl] get instance!");
+        return;
+    }
+    real_->scale(xAxis, yAxis);
 }
 
 // uint32_t PixelMapImpl::Crop(Rect& rect)

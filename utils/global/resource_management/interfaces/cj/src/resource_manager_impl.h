@@ -27,133 +27,116 @@
 
 namespace Keels::Resource {
 
-class ResourceManagerImpl : public virtual IResourceManager,
-                            public Keels::FFI::FFIData {
+class ResourceManagerImpl : public virtual IResourceManager, public Keels::FFI::FFIData {
 public:
-  Keels::FFI::RuntimeType *GetRuntimeType() override { return GetClassType(); }
-  explicit ResourceManagerImpl(
-      Keels::AbilityRuntime::Platform::Context *context);
+    Keels::FFI::RuntimeType* GetRuntimeType() override
+    {
+        return GetClassType();
+    }
+    explicit ResourceManagerImpl(Keels::AbilityRuntime::Platform::Context* context);
 
-  int32_t CloseRawFd(const std::string &name) override;
+    int32_t CloseRawFd(const std::string& name) override;
 
-  int32_t GetRawFd(const std::string &rawFileName,
-                   Global::Resource::ResourceManager::RawFileDescriptor
-                       &descriptor) override;
+    int32_t GetRawFd(
+        const std::string& rawFileName, Global::Resource::ResourceManager::RawFileDescriptor& descriptor) override;
 
-  int32_t GetRawFileContent(const std::string &name, size_t &len,
-                            std::unique_ptr<uint8_t[]> &outValue) override;
+    int32_t GetRawFileContent(const std::string& name, size_t& len, std::unique_ptr<uint8_t[]>& outValue) override;
 
-  int32_t GetRawFileList(const std::string &rawDirPath,
-                         std::vector<std::string> &rawfileList) override;
+    int32_t GetRawFileList(const std::string& rawDirPath, std::vector<std::string>& rawfileList) override;
 
-  int32_t GetPluralStringValue(uint32_t resId, int64_t num,
-                               std::string &outValue) override;
+    int32_t GetPluralStringValue(uint32_t resId, int64_t num, std::string& outValue) override;
 
-  int32_t GetPluralStringValue(const char *name, int64_t num,
-                               std::string &outValue) override;
+    int32_t GetPluralStringValue(const char* name, int64_t num, std::string& outValue) override;
 
-  int32_t GetStringArrayValue(uint32_t resId,
-                              std::vector<std::string> &outValue) override;
+    int32_t GetStringArrayValue(uint32_t resId, std::vector<std::string>& outValue) override;
 
-  int32_t GetStringArrayByName(const char *name,
-                               std::vector<std::string> &outValue) override;
+    int32_t GetStringArrayByName(const char* name, std::vector<std::string>& outValue) override;
 
-  int32_t GetString(uint32_t resId, std::string &outValue) override;
+    int32_t GetString(uint32_t resId, std::string& outValue) override;
 
-  int32_t GetStringByName(const char *name, std::string &outValue) override;
+    int32_t GetStringByName(const char* name, std::string& outValue) override;
 
-  int32_t AddResource(const char *path) override;
+    int32_t AddResource(const char* path) override;
 
-  int32_t RemoveResource(const char *path) override;
+    int32_t RemoveResource(const char* path) override;
 
-  int32_t GetColorByName(const char *name, uint32_t &outValue) override;
+    int32_t GetColorByName(const char* name, uint32_t& outValue) override;
 
-  int32_t GetColorById(uint32_t id, uint32_t &outValue) override;
+    int32_t GetColorById(uint32_t id, uint32_t& outValue) override;
 
-  int32_t GetBooleanById(uint32_t id, bool &outValue) override;
+    int32_t GetBooleanById(uint32_t id, bool& outValue) override;
 
-  int32_t GetBooleanByName(const char *name, bool &outValue) override;
+    int32_t GetBooleanByName(const char* name, bool& outValue) override;
 
-  int32_t GetIntegerById(uint32_t id, int &outValue) override;
+    int32_t GetIntegerById(uint32_t id, int& outValue) override;
 
-  int32_t GetIntegerByName(const char *name, int &outValue) override;
+    int32_t GetIntegerByName(const char* name, int& outValue) override;
 
-  int32_t GetFloatById(uint32_t id, float &outValue) override;
+    int32_t GetFloatById(uint32_t id, float& outValue) override;
 
-  int32_t GetFloatByName(const char *name, float &outValue) override;
+    int32_t GetFloatByName(const char* name, float& outValue) override;
 
-  void GetConfiguration(Configuration &configuration) override;
+    void GetConfiguration(Configuration& configuration) override;
 
-  void GetDeviceCapability(DeviceCapability &deviceCapability) override;
+    void GetDeviceCapability(DeviceCapability& deviceCapability) override;
 
-  int32_t GetMediaDataByName(const char *name, size_t &len,
-                             std::unique_ptr<uint8_t[]> &outValue,
-                             uint32_t density) override;
+    int32_t GetMediaDataByName(
+        const char* name, size_t& len, std::unique_ptr<uint8_t[]>& outValue, uint32_t density) override;
 
-  int32_t GetMediaDataById(uint32_t id, size_t &len,
-                           std::unique_ptr<uint8_t[]> &outValue,
-                           uint32_t density) override;
+    int32_t GetMediaDataById(uint32_t id, size_t& len, std::unique_ptr<uint8_t[]>& outValue, uint32_t density) override;
 
-  int32_t GetMediaContentBase64ById(uint32_t id, std::string &outValue,
-                                    uint32_t density) override;
+    int32_t GetMediaContentBase64ById(uint32_t id, std::string& outValue, uint32_t density) override;
 
-  int32_t GetMediaContentBase64ByName(const char *name, std::string &outValue,
-                                      uint32_t density) override;
+    int32_t GetMediaContentBase64ByName(const char* name, std::string& outValue, uint32_t density) override;
 
-  int32_t GetDrawableDescriptor(uint32_t id, int64_t &outValue,
-                                uint32_t density) override;
+    int32_t GetDrawableDescriptor(uint32_t id, int64_t& outValue, uint32_t density) override;
 
-  int32_t GetDrawableDescriptorByName(const char *name, int64_t &outValue,
-                                      uint32_t density) override;
+    int32_t GetDrawableDescriptorByName(const char* name, int64_t& outValue, uint32_t density) override;
 
-  void GetLocales(bool includeSystem,
-                  std::vector<std::string> &outValue) override;
+    void GetLocales(bool includeSystem, std::vector<std::string>& outValue) override;
 
-  bool GetHapResourceManager(
-      Global::Resource::ResourceManager::Resource resource,
-      std::shared_ptr<Global::Resource::ResourceManager> &resMgr,
-      int32_t &resId);
+    bool GetHapResourceManager(Global::Resource::ResourceManager::Resource resource,
+        std::shared_ptr<Global::Resource::ResourceManager>& resMgr, int32_t& resId);
 
 private:
-  friend class Keels::FFI::RuntimeType;
-  friend class Keels::FFI::TypeBase;
-  static Keels::FFI::RuntimeType *GetClassType() {
-    static Keels::FFI::RuntimeType runtimeType =
-        Keels::FFI::RuntimeType::Create<Keels::FFI::FFIData>(
-            "ResourceManagerImpl");
-    return &runtimeType;
-  }
-  std::shared_ptr<Global::Resource::ResourceManager> resMgr_;
-  bool isSystem_ = false;
-  std::string bundleName_;
-  std::shared_ptr<AbilityRuntime::Platform::Context> context_;
-  std::string GetLocale(std::unique_ptr<Global::Resource::ResConfig> &cfg);
+    friend class Keels::FFI::RuntimeType;
+    friend class Keels::FFI::TypeBase;
+    static Keels::FFI::RuntimeType* GetClassType()
+    {
+        static Keels::FFI::RuntimeType runtimeType =
+            Keels::FFI::RuntimeType::Create<Keels::FFI::FFIData>("ResourceManagerImpl");
+        return &runtimeType;
+    }
+    std::shared_ptr<Global::Resource::ResourceManager> resMgr_;
+    bool isSystem_ = false;
+    std::string bundleName_;
+    std::shared_ptr<AbilityRuntime::Platform::Context> context_;
+    std::string GetLocale(std::unique_ptr<Global::Resource::ResConfig>& cfg);
 };
 
 class DrawableDescriptorImpl : public Keels::FFI::FFIData {
 public:
-  Keels::FFI::RuntimeType *GetRuntimeType() override { return GetClassType(); }
-  explicit DrawableDescriptorImpl(
-      Keels::Ace::Napi::DrawableDescriptor *drawableDescriptor)
-      : drawableDescriptor_(
-            std::shared_ptr<Keels::Ace::Napi::DrawableDescriptor>(
-                drawableDescriptor)) {};
+    Keels::FFI::RuntimeType* GetRuntimeType() override
+    {
+        return GetClassType();
+    }
+    explicit DrawableDescriptorImpl(Keels::Ace::Napi::DrawableDescriptor* drawableDescriptor)
+        : drawableDescriptor_(std::shared_ptr<Keels::Ace::Napi::DrawableDescriptor>(drawableDescriptor)) {};
 
 private:
-  friend class Keels::FFI::RuntimeType;
-  friend class Keels::FFI::TypeBase;
-  static Keels::FFI::RuntimeType *GetClassType() {
-    static Keels::FFI::RuntimeType runtimeType =
-        Keels::FFI::RuntimeType::Create<Keels::FFI::FFIData>(
-            "DrawableDescriptorImpl");
-    return &runtimeType;
-  }
-  std::shared_ptr<Keels::Ace::Napi::DrawableDescriptor> drawableDescriptor_;
+    friend class Keels::FFI::RuntimeType;
+    friend class Keels::FFI::TypeBase;
+    static Keels::FFI::RuntimeType* GetClassType()
+    {
+        static Keels::FFI::RuntimeType runtimeType =
+            Keels::FFI::RuntimeType::Create<Keels::FFI::FFIData>("DrawableDescriptorImpl");
+        return &runtimeType;
+    }
+    std::shared_ptr<Keels::Ace::Napi::DrawableDescriptor> drawableDescriptor_;
 };
 
-Keels::Ace::Napi::DrawableDescriptor *GetDrawableDescriptorPtr(
-    uint32_t id, std::shared_ptr<Global::Resource::ResourceManager> resMgr,
-    uint32_t density, Global::Resource::RState &state);
+Keels::Ace::Napi::DrawableDescriptor* GetDrawableDescriptorPtr(uint32_t id,
+    std::shared_ptr<Global::Resource::ResourceManager> resMgr, uint32_t density, Global::Resource::RState& state);
 } // namespace Keels::Resource
 
 #endif // RESOURCE_MANAGER_IMPL_H
