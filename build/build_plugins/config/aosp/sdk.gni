@@ -17,3 +17,115 @@ default_aosp_sdk_release = "q"
 
 # SDK releases against which public builds are supported.
 public_sdk_releases = [ "q" ]
+
+# We are using a separate declare_args block for only this argument so that
+# we can decide if we have to pull in definitions from the internal config
+# early.
+declare_args() {
+  # AOSP API level
+  ndk_api_level = 31
+  # ndk_api_level = 26
+}
+
+# set Android Env used to build Android Library.
+ANDROID_HOME = getenv("ANDROID_HOME")
+
+declare_args() {
+  # AOSP SDK release. Currently, only "o_mr1" is publicly supported.
+  aosp_sdk_release = default_aosp_sdk_release
+}
+
+
+if (!defined(default_aosp_ndk_root)) {
+  default_aosp_ndk_root = "${ANDROID_HOME}/ndk/26.3.11579264"
+  default_aosp_ndk_version = "r26d"
+  default_aosp_ndk_major_version = 26
+} else {
+  assert(defined(default_aosp_ndk_version))
+  assert(defined(default_aosp_ndk_major_version))
+}
+
+if (aosp_sdk_release == "o_mr1") {
+  default_aosp_sdk_root = "${ANDROID_HOME}"
+  default_aosp_sdk_version = 27
+  default_aosp_sdk_build_tools_version = "27.0.3"
+  default_aosp_sdk_tools_version_suffix = "-26.0.0-dev"
+  public_aosp_sdk = true
+}
+
+if (aosp_sdk_release == "p") {
+  default_aosp_sdk_root = "${ANDROID_HOME}"
+  default_aosp_sdk_version = 28
+  default_aosp_sdk_build_tools_version = "27.0.3"
+  default_aosp_sdk_tools_version_suffix = "-26.0.0-dev"
+  public_aosp_sdk = true
+}
+
+if (aosp_sdk_release == "q") {
+  default_aosp_sdk_root = "${ANDROID_HOME}"
+  default_aosp_sdk_version = 26
+  default_aosp_sdk_build_tools_version = "28.0.3"
+  default_aosp_sdk_tools_version_suffix = "-26.0.0-dev"
+  public_aosp_sdk = true
+}
+
+
+declare_args() {
+  aosp_ndk_root = default_aosp_ndk_root
+  aosp_ndk_version = default_aosp_ndk_version
+  aosp_ndk_major_version = default_aosp_ndk_major_version
+
+  aosp_sdk_root = default_aosp_sdk_root
+  aosp_sdk_version = default_aosp_sdk_version
+  aosp_sdk_build_tools_version = default_aosp_sdk_build_tools_version
+  aosp_sdk_tools_version_suffix = default_aosp_sdk_tools_version_suffix
+}
+
+# We need a second declare_args block to make sure we are using the overridden
+# value of the arguments set above.
+declare_args() {
+  if (defined(default_aosp_sdk_platform_version)) {
+    aosp_sdk_platform_version = default_aosp_sdk_platform_version
+  } else {
+    aosp_sdk_platform_version = aosp_sdk_version
+  }
+}
+
+# Defines the name the AOSP build gives to the current host CPU
+# architecture, which is different than the names GN uses.
+if (host_cpu == "x64" || host_cpu == "arm64") {
+  aosp_host_arch = "x86_64"
+} else if (host_cpu == "x86") {
+  aosp_host_arch = "x86"
+} else {
+  assert(false, "Need AOSP toolchain support for your build CPU arch.")
+}
+
+# Defines the name the aosp build gives to the current host CPU
+# architecture, which is different than the names GN uses.
+if (host_os == "linux") {
+  aosp_host_os = "linux"
+} else if (host_os == "mac") {
+  aosp_host_os = "darwin"
+} else {
+  assert(false, "Need AOSP toolchain support for your build OS.")
+}
+
+# Directories and files ------------------------------------------------------
+#
+# We define may of the dirs strings here for each output architecture (rather
+# than just the current one) since these are needed by the AOSP toolchain
+# file to define toolchains for all possible targets in one pass.
+
+aosp_sdk = "${ANDROID_HOME}/platforms/android-${aosp_sdk_platform_version}"
+aosp_sdk_tools = "${ANDROID_HOME}/tools"
+aosp_sdk_build_tools =
+    "${ANDROID_HOME}/build-tools/$aosp_sdk_build_tools_version"
+
+# Subdirectories inside aosp_ndk_root that contain the sysroot for the
+# associated platform.
+aosp_sysroot_subdir = "toolchains/llvm/prebuilt/${aosp_host_os}-${aosp_host_arch}/sysroot"
+
+# Toolchain root directory for each build. The actual binaries are inside
+# a "bin" directory inside of these.
+aosp_toolchain_root = "$aosp_ndk_root/toolchains/llvm/prebuilt/${aosp_host_os}-${aosp_host_arch}"
