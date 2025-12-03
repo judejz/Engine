@@ -51,7 +51,7 @@ int64_t FFIAbilityGetAbilityContext(AbilityHandle abilityHandle)
     return cjContext->GetID();
 }
 
-void FFIAbilityContextGetFilesDir(int64_t id, void(*accept)(const char*))
+void FFIAbilityContextGetFilesDir(int64_t id, void (*accept)(const char*))
 {
     auto cjContext = FFI::FFIData::GetData<CJAbilityContext>(id);
     if (cjContext == nullptr) {

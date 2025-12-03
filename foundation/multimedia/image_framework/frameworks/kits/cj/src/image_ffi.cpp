@@ -16,9 +16,9 @@
 // TODO need to fix ： ios IMAGE_LOGE
 #include "image_log.h"
 #include "image_source_impl.h"
-#include <cstdint>
 #include "media_errors.h"
 #include "pixel_map_impl.h"
+#include <cstdint>
 // #include "image_receiver_impl.h"
 // #include "image_creator_impl.h"
 // #include "image_packer_impl.h"
@@ -41,11 +41,13 @@ extern "C" {
 //     return rt;
 // }
 
-// //--------------------- ImageSource ------------------------------------------------------------------------
+// //--------------------- ImageSource
+// ------------------------------------------------------------------------
 // static const std::string FILE_URL_PREFIX = "file://";
 // static std::string FileUrlToRawPath(const std::string& path)
 // {
-//     if (path.size() > FILE_URL_PREFIX.size() && (path.compare(0, FILE_URL_PREFIX.size(), FILE_URL_PREFIX) == 0)) {
+//     if (path.size() > FILE_URL_PREFIX.size() && (path.compare(0,
+//     FILE_URL_PREFIX.size(), FILE_URL_PREFIX) == 0)) {
 //         return path.substr(FILE_URL_PREFIX.size());
 //     }
 //     return path;
@@ -55,8 +57,9 @@ extern "C" {
 // {
 //     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByPath start");
 //     std::string path = FileUrlToRawPath(uri);
-//     std::unique_ptr<ImageSource> ptr_ = ImageSourceImpl::CreateImageSource(path, errCode);
-//     if (*errCode != SUCCESS_CODE) {
+//     std::unique_ptr<ImageSource> ptr_ =
+//     ImageSourceImpl::CreateImageSource(path, errCode); if (*errCode !=
+//     SUCCESS_CODE) {
 //         IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByPath failed");
 //         return INIT_FAILED;
 //     }
@@ -78,20 +81,22 @@ extern "C" {
 //     options.pixelFormat = PixelFormat(opts.pixelFormat);
 //     options.size.height = opts.height;
 //     options.size.width = opts.width;
-//     IMAGE_LOGD("[ImageSource] SourceOptions height is %{public}d, width is %{public}d", options.size.height,
+//     IMAGE_LOGD("[ImageSource] SourceOptions height is %{public}d, width is
+//     %{public}d", options.size.height,
 //         options.size.width);
 //     return options;
 // }
 
-// int64_t FfiOHOSCreateImageSourceByPathWithOption(char* uri, CSourceOptions opts, uint32_t* errCode)
+// int64_t FfiOHOSCreateImageSourceByPathWithOption(char* uri, CSourceOptions
+// opts, uint32_t* errCode)
 // {
-//     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByPathWithOption start");
-//     std::string path = FileUrlToRawPath(uri);
-//     SourceOptions options = ParseCSourceOptions(opts);
-//     std::unique_ptr<ImageSource> ptr_ = ImageSourceImpl::CreateImageSourceWithOption(path, options, errCode);
-//     if (*errCode != SUCCESS_CODE) {
-//         IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByPathWithOption failed");
-//         return INIT_FAILED;
+//     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByPathWithOption
+//     start"); std::string path = FileUrlToRawPath(uri); SourceOptions options
+//     = ParseCSourceOptions(opts); std::unique_ptr<ImageSource> ptr_ =
+//     ImageSourceImpl::CreateImageSourceWithOption(path, options, errCode); if
+//     (*errCode != SUCCESS_CODE) {
+//         IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByPathWithOption
+//         failed"); return INIT_FAILED;
 //     }
 //     auto nativeImage = FFIData::Create<ImageSourceImpl>(move(ptr_));
 //     if (!nativeImage) {
@@ -100,15 +105,16 @@ extern "C" {
 //         return INIT_FAILED;
 //     }
 //     nativeImage->SetPathName(path);
-//     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByPathWithOption success");
-//     return nativeImage->GetID();
+//     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByPathWithOption
+//     success"); return nativeImage->GetID();
 // }
 
 // int64_t FfiOHOSCreateImageSourceByFd(int fd, uint32_t* errCode)
 // {
 //     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByFd start");
-//     std::unique_ptr<ImageSource> ptr_ = ImageSourceImpl::CreateImageSource(fd, errCode);
-//     if (*errCode != SUCCESS_CODE) {
+//     std::unique_ptr<ImageSource> ptr_ =
+//     ImageSourceImpl::CreateImageSource(fd, errCode); if (*errCode !=
+//     SUCCESS_CODE) {
 //         IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByFd failed");
 //         return INIT_FAILED;
 //     }
@@ -123,14 +129,16 @@ extern "C" {
 //     return nativeImage->GetID();
 // }
 
-// int64_t FfiOHOSCreateImageSourceByFdWithOption(int fd, CSourceOptions opts, uint32_t* errCode)
+// int64_t FfiOHOSCreateImageSourceByFdWithOption(int fd, CSourceOptions opts,
+// uint32_t* errCode)
 // {
 //     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByFdWithOption start");
 //     SourceOptions options = ParseCSourceOptions(opts);
-//     std::unique_ptr<ImageSource> ptr_ = ImageSourceImpl::CreateImageSourceWithOption(fd, options, errCode);
-//     if (*errCode != SUCCESS_CODE) {
-//         IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByFdWithOption failed");
-//         return INIT_FAILED;
+//     std::unique_ptr<ImageSource> ptr_ =
+//     ImageSourceImpl::CreateImageSourceWithOption(fd, options, errCode); if
+//     (*errCode != SUCCESS_CODE) {
+//         IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByFdWithOption
+//         failed"); return INIT_FAILED;
 //     }
 //     auto nativeImage = FFIData::Create<ImageSourceImpl>(move(ptr_));
 //     if (!nativeImage) {
@@ -139,38 +147,40 @@ extern "C" {
 //         return INIT_FAILED;
 //     }
 //     nativeImage->SetFd(fd);
-//     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByFdWithOption success");
-//     return nativeImage->GetID();
+//     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByFdWithOption
+//     success"); return nativeImage->GetID();
 // }
 
-int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t* data, uint32_t size, uint32_t* errCode)
-{
-    IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByBuffer start");
-    std::unique_ptr<ImageSource> ptr_ = ImageSourceImpl::CreateImageSource(data, size, errCode);
-    if (*errCode != SUCCESS_CODE) {
-        IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByBuffer failed");
-        return INIT_FAILED;
-    }
-    auto nativeImage = FFIData::Create<ImageSourceImpl>(std::move(ptr_));
-    if (!nativeImage) {
-        IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByPath failed");
-        *errCode = ERR_IMAGE_INIT_ABNORMAL;
-        return INIT_FAILED;
-    }
-    nativeImage->SetBuffer(data, size);
-    IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByBuffer success");
-    return nativeImage->GetID();
+int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t *data, uint32_t size,
+                                         uint32_t *errCode) {
+  IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByBuffer start");
+  std::unique_ptr<ImageSource> ptr_ =
+      ImageSourceImpl::CreateImageSource(data, size, errCode);
+  if (*errCode != SUCCESS_CODE) {
+    IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByBuffer failed");
+    return INIT_FAILED;
+  }
+  auto nativeImage = FFIData::Create<ImageSourceImpl>(std::move(ptr_));
+  if (!nativeImage) {
+    IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByPath failed");
+    *errCode = ERR_IMAGE_INIT_ABNORMAL;
+    return INIT_FAILED;
+  }
+  nativeImage->SetBuffer(data, size);
+  IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByBuffer success");
+  return nativeImage->GetID();
 }
 
-
-// int64_t FfiOHOSCreateImageSourceByBufferWithOption(uint8_t* data, uint32_t size, CSourceOptions opts, uint32_t* errCode)
+// int64_t FfiOHOSCreateImageSourceByBufferWithOption(uint8_t* data, uint32_t
+// size, CSourceOptions opts, uint32_t* errCode)
 // {
-//     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByBufferWithOption start");
-//     SourceOptions options = ParseCSourceOptions(opts);
-//     std::unique_ptr<ImageSource> ptr_ = ImageSourceImpl::CreateImageSourceWithOption(data, size, options, errCode);
-//     if (*errCode != SUCCESS_CODE) {
-//         IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByBufferWithOption failed");
-//         return INIT_FAILED;
+//     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByBufferWithOption
+//     start"); SourceOptions options = ParseCSourceOptions(opts);
+//     std::unique_ptr<ImageSource> ptr_ =
+//     ImageSourceImpl::CreateImageSourceWithOption(data, size, options,
+//     errCode); if (*errCode != SUCCESS_CODE) {
+//         IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByBufferWithOption
+//         failed"); return INIT_FAILED;
 //     }
 //     auto nativeImage = FFIData::Create<ImageSourceImpl>(move(ptr_));
 //     if (!nativeImage) {
@@ -179,17 +189,19 @@ int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t* data, uint32_t size, uint32_t*
 //         return INIT_FAILED;
 //     }
 //     nativeImage->SetBuffer(data, size);
-//     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByBufferWithOption success");
-//     return nativeImage->GetID();
+//     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByBufferWithOption
+//     success"); return nativeImage->GetID();
 // }
 
 // int64_t FfiOHOSCreateImageSourceByRawFile(
-//     int fd, int32_t offset, int32_t length, CSourceOptions opts, uint32_t* errCode)
+//     int fd, int32_t offset, int32_t length, CSourceOptions opts, uint32_t*
+//     errCode)
 // {
 //     IMAGE_LOGD("[ImageSource] FfiOHOSCreateImageSourceByRawFile start");
 //     SourceOptions options = ParseCSourceOptions(opts);
-//     std::unique_ptr<ImageSource> ptr_ = ImageSourceImpl::CreateImageSource(fd, offset, length, options, *errCode);
-//     if (*errCode != SUCCESS_CODE) {
+//     std::unique_ptr<ImageSource> ptr_ =
+//     ImageSourceImpl::CreateImageSource(fd, offset, length, options,
+//     *errCode); if (*errCode != SUCCESS_CODE) {
 //         IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByRawFile failed");
 //         return INIT_FAILED;
 //     }
@@ -203,16 +215,18 @@ int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t* data, uint32_t size, uint32_t*
 //     return nativeImage->GetID();
 // }
 
-// int64_t FfiOHOSCreateIncrementalSource(const uint8_t* data, uint32_t size, CSourceOptions opts, uint32_t* errCode)
+// int64_t FfiOHOSCreateIncrementalSource(const uint8_t* data, uint32_t size,
+// CSourceOptions opts, uint32_t* errCode)
 // {
 //     IMAGE_LOGD("[ImageSource] FfiOHOSCreateIncrementalSource start");
 //     SourceOptions options = ParseCSourceOptions(opts);
-//     auto ptr = ImageSourceImpl::CreateIncrementalSource(data, size, options, *errCode);
-//     if (*errCode != SUCCESS_CODE) {
+//     auto ptr = ImageSourceImpl::CreateIncrementalSource(data, size, options,
+//     *errCode); if (*errCode != SUCCESS_CODE) {
 //         return INIT_FAILED;
 //     }
-//     auto nativeImage = FFIData::Create<ImageSourceImpl>(move(std::get<0>(ptr)), move(std::get<1>(ptr)));
-//     if (!nativeImage) {
+//     auto nativeImage =
+//     FFIData::Create<ImageSourceImpl>(move(std::get<0>(ptr)),
+//     move(std::get<1>(ptr))); if (!nativeImage) {
 //         IMAGE_LOGE("[ImageSource] FfiOHOSCreateImageSourceByPath failed");
 //         *errCode = ERR_IMAGE_INIT_ABNORMAL;
 //         return INIT_FAILED;
@@ -222,7 +236,8 @@ int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t* data, uint32_t size, uint32_t*
 //     return nativeImage->GetID();
 // }
 
-// CImageInfo FfiOHOSImageSourceGetImageInfo(int64_t id, uint32_t index, uint32_t* errCode)
+// CImageInfo FfiOHOSImageSourceGetImageInfo(int64_t id, uint32_t index,
+// uint32_t* errCode)
 // {
 //     IMAGE_LOGD("[ImageSource] FfiOHOSImageSourceGetImageInfo start");
 //     *errCode = ERR_IMAGE_INIT_ABNORMAL;
@@ -266,27 +281,24 @@ int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t* data, uint32_t size, uint32_t*
 //     if (*errCode == SUCCESS_CODE) {
 //         size_t size = formats.size();
 //         if (size == 0) {
-//             IMAGE_LOGE("[ImageSource] FfiOHOSGetSupportedFormats size cannot be equal to 0.");
-//             *errCode = ERR_IMAGE_MALLOC_ABNORMAL;
-//             return ret;
+//             IMAGE_LOGE("[ImageSource] FfiOHOSGetSupportedFormats size cannot
+//             be equal to 0."); *errCode = ERR_IMAGE_MALLOC_ABNORMAL; return
+//             ret;
 //         }
 
 //         auto arr = static_cast<char**>(malloc(sizeof(char*) * size));
 //         if (!arr) {
-//             IMAGE_LOGE("[ImageSource] FfiOHOSGetSupportedFormats failed to malloc arr.");
-//             *errCode = ERR_IMAGE_MALLOC_ABNORMAL;
-//             return ret;
+//             IMAGE_LOGE("[ImageSource] FfiOHOSGetSupportedFormats failed to
+//             malloc arr."); *errCode = ERR_IMAGE_MALLOC_ABNORMAL; return ret;
 //         }
 
 //         int32_t i = 0;
 //         for (const std::string& str : formats) {
 //             auto temp = Utils::MallocCString(str);
 //             if (!temp) {
-//                 IMAGE_LOGE("[ImageSource] FfiOHOSGetSupportedFormats failed to copy string.");
-//                 FreeArrayPtr(arr, i);
-//                 free(arr);
-//                 *errCode = ERR_IMAGE_MALLOC_ABNORMAL;
-//                 return ret;
+//                 IMAGE_LOGE("[ImageSource] FfiOHOSGetSupportedFormats failed
+//                 to copy string."); FreeArrayPtr(arr, i); free(arr); *errCode
+//                 = ERR_IMAGE_MALLOC_ABNORMAL; return ret;
 //             }
 //             arr[i] = temp;
 //             i++;
@@ -298,7 +310,8 @@ int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t* data, uint32_t size, uint32_t*
 //     return ret;
 // }
 
-// char* FfiOHOSGetImageProperty(int64_t id, char* key, uint32_t index, char* defaultValue, uint32_t* errCode)
+// char* FfiOHOSGetImageProperty(int64_t id, char* key, uint32_t index, char*
+// defaultValue, uint32_t* errCode)
 // {
 //     IMAGE_LOGD("[ImageSource] FfiOHOSGetImageProperty start");
 //     char* ret = nullptr;
@@ -363,7 +376,8 @@ int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t* data, uint32_t size, uint32_t*
 //         if (incPixelMap != nullptr) {
 //             uint8_t decodeProgress = 0;
 //             uint32_t err = incPixelMap->PromoteDecoding(decodeProgress);
-//             if (!(err == SUCCESS_CODE || (err == ERR_IMAGE_SOURCE_DATA_INCOMPLETE && !info.isCompleted))) {
+//             if (!(err == SUCCESS_CODE || (err ==
+//             ERR_IMAGE_SOURCE_DATA_INCOMPLETE && !info.isCompleted))) {
 //                 IMAGE_LOGE("UpdateData PromoteDecoding error");
 //             }
 //             if (info.isCompleted) {
@@ -376,17 +390,16 @@ int64_t FfiOHOSCreateImageSourceByBuffer(uint8_t* data, uint32_t size, uint32_t*
 //     return ret;
 // }
 
-uint32_t FfiOHOSRelease(int64_t id)
-{
-    IMAGE_LOGD("[ImageSource] FfiOHOSRelease start");
-    auto instance = FFIData::GetData<ImageSourceImpl>(id);
-    if (!instance) {
-        IMAGE_LOGE("[ImageSource] instance not exist %{public}" PRId64, id);
-        return ERR_IMAGE_INIT_ABNORMAL;
-    }
-    instance->Release();
-    IMAGE_LOGD("[ImageSource] FfiOHOSRelease success");
-    return SUCCESS_CODE;
+uint32_t FfiOHOSRelease(int64_t id) {
+  IMAGE_LOGD("[ImageSource] FfiOHOSRelease start");
+  auto instance = FFIData::GetData<ImageSourceImpl>(id);
+  if (!instance) {
+    IMAGE_LOGE("[ImageSource] instance not exist %{public}" PRId64, id);
+    return ERR_IMAGE_INIT_ABNORMAL;
+  }
+  instance->Release();
+  IMAGE_LOGD("[ImageSource] FfiOHOSRelease success");
+  return SUCCESS_CODE;
 }
 
 // static DecodeOptions ParseCDecodingOptions(CDecodingOptions& opts)
@@ -395,60 +408,67 @@ uint32_t FfiOHOSRelease(int64_t id)
 //     decodeOpts.fitDensity = opts.fitDensity;
 //     decodeOpts.desiredSize.height = opts.desiredSize.height;
 //     decodeOpts.desiredSize.width = opts.desiredSize.width;
-//     IMAGE_LOGD("[ImageSource] desiredSize height is %{public}d, width is %{public}d", decodeOpts.desiredSize.height,
+//     IMAGE_LOGD("[ImageSource] desiredSize height is %{public}d, width is
+//     %{public}d", decodeOpts.desiredSize.height,
 //         decodeOpts.desiredSize.width);
 //     decodeOpts.desiredRegion.height = opts.desiredRegion.size.height;
 //     decodeOpts.desiredRegion.width = opts.desiredRegion.size.width;
 //     decodeOpts.desiredRegion.left = opts.desiredRegion.x;
 //     decodeOpts.desiredRegion.top = opts.desiredRegion.y;
-//     IMAGE_LOGD("[ImageSource] desiredRegion height is %{public}d, width is %{public}d,"
+//     IMAGE_LOGD("[ImageSource] desiredRegion height is %{public}d, width is
+//     %{public}d,"
 //                "left is %{public}d, top is %{public}d",
-//         decodeOpts.desiredRegion.height, decodeOpts.desiredRegion.width, decodeOpts.desiredRegion.left,
-//         decodeOpts.desiredRegion.top);
+//         decodeOpts.desiredRegion.height, decodeOpts.desiredRegion.width,
+//         decodeOpts.desiredRegion.left, decodeOpts.desiredRegion.top);
 //     decodeOpts.rotateDegrees = opts.rotateDegrees;
 //     decodeOpts.sampleSize = opts.sampleSize;
 //     decodeOpts.desiredPixelFormat = PixelFormat(opts.desiredPixelFormat);
 //     decodeOpts.editable = opts.editable;
 //     if (opts.desiredColorSpace != 0) {
-//         auto colorSpace = FFIData::GetData<ColorManager::CjColorManager>(opts.desiredColorSpace);
+//         auto colorSpace =
+//         FFIData::GetData<ColorManager::CjColorManager>(opts.desiredColorSpace);
 //         if (colorSpace != nullptr) {
-//             decodeOpts.desiredColorSpaceInfo = colorSpace->GetColorSpaceToken();
+//             decodeOpts.desiredColorSpaceInfo =
+//             colorSpace->GetColorSpaceToken();
 //         }
 //     }
 //     return decodeOpts;
 // }
 
-static DecodeOptions ParseCDecodingOptionsV2(CDecodingOptionsV2& opts)
-{
-    DecodeOptions decodeOpts = {};
-    decodeOpts.fitDensity = opts.fitDensity;
-    decodeOpts.desiredSize.height = opts.desiredSize.height;
-    decodeOpts.desiredSize.width = opts.desiredSize.width;
-    IMAGE_LOGD("[ImageSource] desiredSize height is %{public}d, width is %{public}d", decodeOpts.desiredSize.height,
-        decodeOpts.desiredSize.width);
-    decodeOpts.desiredRegion.height = opts.desiredRegion.size.height;
-    decodeOpts.desiredRegion.width = opts.desiredRegion.size.width;
-    decodeOpts.desiredRegion.left = opts.desiredRegion.x;
-    decodeOpts.desiredRegion.top = opts.desiredRegion.y;
-    IMAGE_LOGD("[ImageSource] desiredRegion height is %{public}d, width is %{public}d,"
-               "left is %{public}d, top is %{public}d",
-        decodeOpts.desiredRegion.height, decodeOpts.desiredRegion.width, decodeOpts.desiredRegion.left,
-        decodeOpts.desiredRegion.top);
-    decodeOpts.rotateDegrees = opts.rotateDegrees;
-    decodeOpts.sampleSize = opts.sampleSize;
-    decodeOpts.desiredPixelFormat = PixelFormat(opts.desiredPixelFormat);
-    decodeOpts.editable = opts.editable;
-    if (opts.desiredColorSpace != 0) {
-        auto colorSpace = FFIData::GetData<ColorManager::CjColorManager>(opts.desiredColorSpace);
-        if (colorSpace != nullptr) {
-            decodeOpts.desiredColorSpaceInfo = colorSpace->GetColorSpaceToken();
-        }
+static DecodeOptions ParseCDecodingOptionsV2(CDecodingOptionsV2 &opts) {
+  DecodeOptions decodeOpts = {};
+  decodeOpts.fitDensity = opts.fitDensity;
+  decodeOpts.desiredSize.height = opts.desiredSize.height;
+  decodeOpts.desiredSize.width = opts.desiredSize.width;
+  IMAGE_LOGD(
+      "[ImageSource] desiredSize height is %{public}d, width is %{public}d",
+      decodeOpts.desiredSize.height, decodeOpts.desiredSize.width);
+  decodeOpts.desiredRegion.height = opts.desiredRegion.size.height;
+  decodeOpts.desiredRegion.width = opts.desiredRegion.size.width;
+  decodeOpts.desiredRegion.left = opts.desiredRegion.x;
+  decodeOpts.desiredRegion.top = opts.desiredRegion.y;
+  IMAGE_LOGD(
+      "[ImageSource] desiredRegion height is %{public}d, width is %{public}d,"
+      "left is %{public}d, top is %{public}d",
+      decodeOpts.desiredRegion.height, decodeOpts.desiredRegion.width,
+      decodeOpts.desiredRegion.left, decodeOpts.desiredRegion.top);
+  decodeOpts.rotateDegrees = opts.rotateDegrees;
+  decodeOpts.sampleSize = opts.sampleSize;
+  decodeOpts.desiredPixelFormat = PixelFormat(opts.desiredPixelFormat);
+  decodeOpts.editable = opts.editable;
+  if (opts.desiredColorSpace != 0) {
+    auto colorSpace =
+        FFIData::GetData<ColorManager::CjColorManager>(opts.desiredColorSpace);
+    if (colorSpace != nullptr) {
+      decodeOpts.desiredColorSpaceInfo = colorSpace->GetColorSpaceToken();
     }
-    decodeOpts.desiredDynamicRange = DecodeDynamicRange(opts.desiredDynamicRange);
-    return decodeOpts;
+  }
+  decodeOpts.desiredDynamicRange = DecodeDynamicRange(opts.desiredDynamicRange);
+  return decodeOpts;
 }
 
-// CArrI64 FfiOHOSImageSourceCreatePixelMapList(int64_t id, uint32_t index, CDecodingOptions opts, uint32_t* errorCode)
+// CArrI64 FfiOHOSImageSourceCreatePixelMapList(int64_t id, uint32_t index,
+// CDecodingOptions opts, uint32_t* errorCode)
 // {
 //     IMAGE_LOGD("[ImageSource] CreatePixelMapList start");
 //     CArrI64 ret = { .head = nullptr, .size = 0 };
@@ -459,8 +479,8 @@ static DecodeOptions ParseCDecodingOptionsV2(CDecodingOptionsV2& opts)
 //         return ret;
 //     }
 //     DecodeOptions decodeOpts = ParseCDecodingOptions(opts);
-//     std::vector<int64_t> data = instance->CreatePixelMapList(index, decodeOpts, errorCode);
-//     if (*errorCode == SUCCESS_CODE) {
+//     std::vector<int64_t> data = instance->CreatePixelMapList(index,
+//     decodeOpts, errorCode); if (*errorCode == SUCCESS_CODE) {
 //         auto size = data.size();
 //         if (size == 0) {
 //             *errorCode = ERR_IMAGE_MALLOC_ABNORMAL;
@@ -470,8 +490,8 @@ static DecodeOptions ParseCDecodingOptionsV2(CDecodingOptionsV2& opts)
 
 //         auto arr = static_cast<int64_t*>(malloc(sizeof(int64_t) * size));
 //         if (!arr) {
-//             IMAGE_LOGE("[ImageSource] FfiOHOSImageSourceCreatePixelMapList failed to malloc arr.");
-//             *errorCode = ERR_IMAGE_MALLOC_ABNORMAL;
+//             IMAGE_LOGE("[ImageSource] FfiOHOSImageSourceCreatePixelMapList
+//             failed to malloc arr."); *errorCode = ERR_IMAGE_MALLOC_ABNORMAL;
 //             return ret;
 //         }
 //         for (int i = 0; i < static_cast<int>(size); ++i) {
@@ -498,15 +518,15 @@ static DecodeOptions ParseCDecodingOptionsV2(CDecodingOptionsV2& opts)
 //     if (*errorCode == SUCCESS_CODE) {
 //         auto size = data->size();
 //         if (size <= 0) {
-//             IMAGE_LOGE("[ImageSource] FfiOHOSImageSourceGetDelayTime size cannot be less than or equal to 0.");
-//             *errorCode = ERR_IMAGE_MALLOC_ABNORMAL;
-//             return ret;
+//             IMAGE_LOGE("[ImageSource] FfiOHOSImageSourceGetDelayTime size
+//             cannot be less than or equal to 0."); *errorCode =
+//             ERR_IMAGE_MALLOC_ABNORMAL; return ret;
 //         }
 //         auto arr = static_cast<int32_t*>(malloc(sizeof(int32_t) * size));
 //         if (!arr) {
-//             IMAGE_LOGE("[ImageSource] FfiOHOSImageSourceGetDelayTime failed to malloc arr.");
-//             *errorCode = ERR_IMAGE_MALLOC_ABNORMAL;
-//             return ret;
+//             IMAGE_LOGE("[ImageSource] FfiOHOSImageSourceGetDelayTime failed
+//             to malloc arr."); *errorCode = ERR_IMAGE_MALLOC_ABNORMAL; return
+//             ret;
 //         }
 //         for (int i = 0; i < static_cast<int>(size); ++i) {
 //             arr[i] = data->operator[](i);
@@ -518,7 +538,8 @@ static DecodeOptions ParseCDecodingOptionsV2(CDecodingOptionsV2& opts)
 //     return ret;
 // }
 
-// RetDataI64U32 FfiOHOSImageSourceCreatePixelMap(int64_t id, uint32_t index, CDecodingOptions& opts)
+// RetDataI64U32 FfiOHOSImageSourceCreatePixelMap(int64_t id, uint32_t index,
+// CDecodingOptions& opts)
 // {
 //     IMAGE_LOGD("[ImageSource] FfiOHOSImageSourceCreatePixelMap start");
 //     RetDataI64U32 ret = { .code = ERR_IMAGE_INIT_ABNORMAL, .data = 0 };
@@ -533,24 +554,26 @@ static DecodeOptions ParseCDecodingOptionsV2(CDecodingOptionsV2& opts)
 //     return ret;
 // }
 
-RetDataI64U32 FfiOHOSImageSourceCreatePixelMapV2(int64_t id, uint32_t index, CDecodingOptionsV2 opts)
-{
-    IMAGE_LOGD("[ImageSource] FfiOHOSImageSourceCreatePixelMapV2 start");
-    RetDataI64U32 ret = { .code = ERR_IMAGE_INIT_ABNORMAL, .data = 0 };
-    auto instance = FFIData::GetData<ImageSourceImpl>(id);
-    if (!instance) {
-        IMAGE_LOGE("[ImageSource] instance not exist %{public}" PRId64, id);
-        return ret;
-    }
-    DecodeOptions decodeOpts = ParseCDecodingOptionsV2(opts);
-    ret.data = instance->CreatePixelMap(index, decodeOpts, ret.code);
-    IMAGE_LOGD("[ImageSource] FfiOHOSImageSourceCreatePixelMapV2 success");
+RetDataI64U32 FfiOHOSImageSourceCreatePixelMapV2(int64_t id, uint32_t index,
+                                                 CDecodingOptionsV2 opts) {
+  IMAGE_LOGD("[ImageSource] FfiOHOSImageSourceCreatePixelMapV2 start");
+  RetDataI64U32 ret = {.code = ERR_IMAGE_INIT_ABNORMAL, .data = 0};
+  auto instance = FFIData::GetData<ImageSourceImpl>(id);
+  if (!instance) {
+    IMAGE_LOGE("[ImageSource] instance not exist %{public}" PRId64, id);
     return ret;
+  }
+  DecodeOptions decodeOpts = ParseCDecodingOptionsV2(opts);
+  ret.data = instance->CreatePixelMap(index, decodeOpts, ret.code);
+  IMAGE_LOGD("[ImageSource] FfiOHOSImageSourceCreatePixelMapV2 success");
+  return ret;
 }
 
-// //--------------------- PixelMap ---------------------------------------------------------------------------
+// //--------------------- PixelMap
+// ---------------------------------------------------------------------------
 
-// int64_t FfiOHOSCreatePixelMap(uint8_t* colors, uint32_t colorLength, CInitializationOptions opts)
+// int64_t FfiOHOSCreatePixelMap(uint8_t* colors, uint32_t colorLength,
+// CInitializationOptions opts)
 // {
 //     IMAGE_LOGD("[PixelMap] FfiOHOSCreatePixelMap start");
 //     InitializationOptions option;
@@ -561,7 +584,8 @@ RetDataI64U32 FfiOHOSImageSourceCreatePixelMapV2(int64_t id, uint32_t index, CDe
 //     option.size.height = opts.height;
 //     option.size.width = opts.width;
 //     std::unique_ptr<PixelMap> ptr_ =
-//         PixelMapImpl::CreatePixelMap(reinterpret_cast<uint32_t*>(colors), colorLength, option);
+//         PixelMapImpl::CreatePixelMap(reinterpret_cast<uint32_t*>(colors),
+//         colorLength, option);
 //     if (!ptr_) {
 //         return INIT_FAILED;
 //     }
@@ -574,18 +598,17 @@ RetDataI64U32 FfiOHOSImageSourceCreatePixelMapV2(int64_t id, uint32_t index, CDe
 //     return native->GetID();
 // }
 
-uint32_t FfiOHOSPixelMapRelease(int64_t id)
-{
-    IMAGE_LOGD("[PixelMap] FfiOHOSRelease start");
-    auto instance = FFIData::GetData<PixelMapImpl>(id);
-    if (!instance) {
-        IMAGE_LOGE("[PixelMap] instance not exists %{public}" PRId64, id);
-        return ERR_IMAGE_INIT_ABNORMAL;
-    }
-    std::shared_ptr<PixelMap> ptr_ = instance->GetRealPixelMap();
-    ptr_.reset();
-    IMAGE_LOGD("[PixelMap] FfiOHOSRelease success");
-    return SUCCESS_CODE;
+uint32_t FfiOHOSPixelMapRelease(int64_t id) {
+  IMAGE_LOGD("[PixelMap] FfiOHOSRelease start");
+  auto instance = FFIData::GetData<PixelMapImpl>(id);
+  if (!instance) {
+    IMAGE_LOGE("[PixelMap] instance not exists %{public}" PRId64, id);
+    return ERR_IMAGE_INIT_ABNORMAL;
+  }
+  std::shared_ptr<PixelMap> ptr_ = instance->GetRealPixelMap();
+  ptr_.reset();
+  IMAGE_LOGD("[PixelMap] FfiOHOSRelease success");
+  return SUCCESS_CODE;
 }
 
 // int64_t FfiOHOSCreateAlphaPixelMap(int64_t id, uint32_t* errCode)
@@ -622,7 +645,8 @@ uint32_t FfiOHOSPixelMapRelease(int64_t id)
 //     return native->GetID();
 // }
 
-// uint32_t FfiOHOSReadPixelsToBuffer(int64_t id, uint64_t bufferSize, uint8_t* dst)
+// uint32_t FfiOHOSReadPixelsToBuffer(int64_t id, uint64_t bufferSize, uint8_t*
+// dst)
 // {
 //     IMAGE_LOGD("[PixelMap] FfiOHOSReadPixelsToBuffer start");
 //     auto instance = FFIData::GetData<PixelMapImpl>(id);
@@ -635,7 +659,8 @@ uint32_t FfiOHOSPixelMapRelease(int64_t id)
 //     return ret;
 // }
 
-// uint32_t FfiOHOSWriteBufferToPixels(int64_t id, uint8_t* source, uint64_t bufferSize)
+// uint32_t FfiOHOSWriteBufferToPixels(int64_t id, uint8_t* source, uint64_t
+// bufferSize)
 // {
 //     IMAGE_LOGD("[PixelMap] FfiOHOSWriteBufferToPixels start");
 //     auto instance = FFIData::GetData<PixelMapImpl>(id);
@@ -744,48 +769,45 @@ uint32_t FfiOHOSPixelMapRelease(int64_t id)
 //     return ret;
 // }
 
-static CImageInfoV2 ParsePixelMapImageInfo(ImageInfo info, PixelMap* pixelMap)
-{
-    CImageInfoV2 ret = {};
-    ret.height = info.size.height;
-    ret.width = info.size.width;
-    ret.density = info.baseDensity;
-    ret.pixelFormat = static_cast<int32_t>(info.pixelFormat);
-    ret.alphaType = static_cast<int32_t>(info.alphaType);
-    ret.stride = static_cast<int32_t>(pixelMap->GetRowStride());
-    ret.mimeType = Utils::MallocCString(info.encodedFormat);
-    ret.isHdr = pixelMap->IsHdr();
-    return ret;
+static CImageInfoV2 ParsePixelMapImageInfo(ImageInfo info, PixelMap *pixelMap) {
+  CImageInfoV2 ret = {};
+  ret.height = info.size.height;
+  ret.width = info.size.width;
+  ret.density = info.baseDensity;
+  ret.pixelFormat = static_cast<int32_t>(info.pixelFormat);
+  ret.alphaType = static_cast<int32_t>(info.alphaType);
+  ret.stride = static_cast<int32_t>(pixelMap->GetRowStride());
+  ret.mimeType = Utils::MallocCString(info.encodedFormat);
+  ret.isHdr = pixelMap->IsHdr();
+  return ret;
 }
 
-CImageInfoV2 FfiOHOSGetImageInfoV2(int64_t id, uint32_t* errCode)
-{
-    IMAGE_LOGD("[PixelMap] FfiOHOSGetImageInfoV2 start");
-    CImageInfoV2 ret = {};
-    auto instance = FFIData::GetData<PixelMapImpl>(id);
-    if (!instance || !instance->GetRealPixelMap()) {
-        IMAGE_LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
-        *errCode = ERR_IMAGE_INIT_ABNORMAL;
-        return ret;
-    }
-    ImageInfo info;
-    instance->GetImageInfo(info);
-    ret = ParsePixelMapImageInfo(info, instance->GetRealPixelMap().get());
-    IMAGE_LOGD("[PixelMap] FfiOHOSGetImageInfoV2 success");
+CImageInfoV2 FfiOHOSGetImageInfoV2(int64_t id, uint32_t *errCode) {
+  IMAGE_LOGD("[PixelMap] FfiOHOSGetImageInfoV2 start");
+  CImageInfoV2 ret = {};
+  auto instance = FFIData::GetData<PixelMapImpl>(id);
+  if (!instance || !instance->GetRealPixelMap()) {
+    IMAGE_LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
+    *errCode = ERR_IMAGE_INIT_ABNORMAL;
     return ret;
+  }
+  ImageInfo info;
+  instance->GetImageInfo(info);
+  ret = ParsePixelMapImageInfo(info, instance->GetRealPixelMap().get());
+  IMAGE_LOGD("[PixelMap] FfiOHOSGetImageInfoV2 success");
+  return ret;
 }
 
-uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
-{
-    IMAGE_LOGD("[PixelMap] FfiOHOSScale start");
-    auto instance = FFIData::GetData<PixelMapImpl>(id);
-    if (!instance || !instance->GetRealPixelMap()) {
-        IMAGE_LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
-        return ERR_IMAGE_INIT_ABNORMAL;
-    }
-    instance->Scale(xAxis, yAxis);
-    IMAGE_LOGD("[PixelMap] FfiOHOSScale success");
-    return SUCCESS_CODE;
+uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis) {
+  IMAGE_LOGD("[PixelMap] FfiOHOSScale start");
+  auto instance = FFIData::GetData<PixelMapImpl>(id);
+  if (!instance || !instance->GetRealPixelMap()) {
+    IMAGE_LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
+    return ERR_IMAGE_INIT_ABNORMAL;
+  }
+  instance->Scale(xAxis, yAxis);
+  IMAGE_LOGD("[PixelMap] FfiOHOSScale success");
+  return SUCCESS_CODE;
 }
 
 // uint32_t FfiOHOSFlip(int64_t id, bool xAxis, bool yAxis)
@@ -836,9 +858,9 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //         return ERR_IMAGE_INIT_ABNORMAL;
 //     }
 //     Rect rt = ParseCRegion(area.region);
-//     uint32_t ret = instance->ReadPixels(area.bufferSize, area.offset, area.stride, rt, area.dst);
-//     IMAGE_LOGD("[PixelMap] FfiOHOSReadPixels success");
-//     return ret;
+//     uint32_t ret = instance->ReadPixels(area.bufferSize, area.offset,
+//     area.stride, rt, area.dst); IMAGE_LOGD("[PixelMap] FfiOHOSReadPixels
+//     success"); return ret;
 // }
 
 // uint32_t FfiOHOSWritePixels(int64_t id, CPositionArea area)
@@ -850,9 +872,9 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //         return ERR_IMAGE_INIT_ABNORMAL;
 //     }
 //     Rect rt = ParseCRegion(area.region);
-//     uint32_t ret = instance->WritePixels(area.dst, area.bufferSize, area.offset, area.stride, rt);
-//     IMAGE_LOGD("[PixelMap] FfiOHOSWritePixels success");
-//     return ret;
+//     uint32_t ret = instance->WritePixels(area.dst, area.bufferSize,
+//     area.offset, area.stride, rt); IMAGE_LOGD("[PixelMap] FfiOHOSWritePixels
+//     success"); return ret;
 // }
 
 // bool FfiOHOSGetIsEditable(int64_t id, uint32_t* errCode)
@@ -892,13 +914,14 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //     IMAGE_LOGD("[PixelMap] FfiOHOSPixelMapSetColorSpace start");
 //     auto instance = FFIData::GetData<PixelMapImpl>(id);
 //     if (!instance || !instance->GetRealPixelMap()) {
-//         IMAGE_LOGE("[PixelMap] PixelMapImpl instance not exist %{public}" PRId64, id);
-//         return ERR_IMAGE_INIT_ABNORMAL;
+//         IMAGE_LOGE("[PixelMap] PixelMapImpl instance not exist %{public}"
+//         PRId64, id); return ERR_IMAGE_INIT_ABNORMAL;
 //     }
-//     auto colorSpace = FFIData::GetData<ColorManager::CjColorManager>(colorSpaceId);
-//     if (!colorSpace) {
-//         IMAGE_LOGE("[PixelMap] CjColorManager instance not exist %{public}" PRId64, colorSpaceId);
-//         return ERR_IMAGE_INVALID_PARAMETER;
+//     auto colorSpace =
+//     FFIData::GetData<ColorManager::CjColorManager>(colorSpaceId); if
+//     (!colorSpace) {
+//         IMAGE_LOGE("[PixelMap] CjColorManager instance not exist %{public}"
+//         PRId64, colorSpaceId); return ERR_IMAGE_INVALID_PARAMETER;
 //     }
 //     uint32_t ret = instance->SetColorSpace(colorSpace->GetColorSpaceToken());
 //     IMAGE_LOGD("[PixelMap] FFfiOHOSPixelMapSetColorSpace success");
@@ -938,17 +961,20 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //         IMAGE_LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
 //         return ERR_IMAGE_INIT_ABNORMAL;
 //     }
-//     auto colorSpace = FFIData::GetData<ColorManager::CjColorManager>(colorSpaceId);
-//     if (!colorSpace) {
-//         IMAGE_LOGE("[PixelMap] CjColorManager instance not exist %{public}" PRId64, colorSpaceId);
-//         return ERR_IMAGE_INIT_ABNORMAL;
+//     auto colorSpace =
+//     FFIData::GetData<ColorManager::CjColorManager>(colorSpaceId); if
+//     (!colorSpace) {
+//         IMAGE_LOGE("[PixelMap] CjColorManager instance not exist %{public}"
+//         PRId64, colorSpaceId); return ERR_IMAGE_INIT_ABNORMAL;
 //     }
-//     uint32_t ret = instance->ApplyColorSpace(colorSpace->GetColorSpaceToken());
+//     uint32_t ret =
+//     instance->ApplyColorSpace(colorSpace->GetColorSpaceToken());
 //     IMAGE_LOGD("[PixelMap] FfiOHOSPixelMapApplyColorSpace success");
 //     return ret;
 // }
 
-// //--------------------- ImageReceiver ------------------------------------------------------------------------
+// //--------------------- ImageReceiver
+// ------------------------------------------------------------------------
 
 // uint32_t FfiOHOSReceiverGetSize(int64_t id, CSize* retVal)
 // {
@@ -986,12 +1012,12 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //     return retCode;
 // }
 
-// int64_t FfiOHOSCreateImageReceiver(int32_t width, int32_t height, int32_t format, int32_t capacity)
+// int64_t FfiOHOSCreateImageReceiver(int32_t width, int32_t height, int32_t
+// format, int32_t capacity)
 // {
 //     IMAGE_LOGD("FfiOHOSCreateImageReceiver start");
-//     auto id = ImageReceiverImpl::CreateImageReceiver(width, height, format, capacity);
-//     IMAGE_LOGD("FfiOHOSCreateImageReceiver success");
-//     return id;
+//     auto id = ImageReceiverImpl::CreateImageReceiver(width, height, format,
+//     capacity); IMAGE_LOGD("FfiOHOSCreateImageReceiver success"); return id;
 // }
 
 // char* FfiOHOSGetReceivingSurfaceId(int64_t id)
@@ -1090,7 +1116,8 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //     return retCode;
 // }
 
-// uint32_t FfiOHOSGetComponent(int64_t id, int32_t componentType, CRetComponent* ptr)
+// uint32_t FfiOHOSGetComponent(int64_t id, int32_t componentType,
+// CRetComponent* ptr)
 // {
 //     IMAGE_LOGD("FfiOHOSGetComponent start");
 //     auto instance = FFIData::GetData<ImageImpl>(id);
@@ -1115,7 +1142,8 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //     IMAGE_LOGD("FfiOHOSImageRelease success");
 // }
 
-// //--------------------- ImagePacker ---------------------------------------------------------------------------
+// //--------------------- ImagePacker
+// ---------------------------------------------------------------------------
 // int64_t FFiOHOSImagePackerConstructor()
 // {
 //     auto ret = FFIData::Create<ImagePackerImpl>();
@@ -1125,7 +1153,8 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //     return ret->GetID();
 // }
 
-// RetDataCArrUI8 FfiOHOSImagePackerPackingPixelMap(int64_t id, int64_t source, CPackingOption option)
+// RetDataCArrUI8 FfiOHOSImagePackerPackingPixelMap(int64_t id, int64_t source,
+// CPackingOption option)
 // {
 //     CArrUI8 data = { .head = nullptr, .size = 0 };
 //     RetDataCArrUI8 ret = { .code = ERR_IMAGE_INIT_ABNORMAL, .data = data };
@@ -1141,8 +1170,9 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //         if (!pixelMap) {
 //             return ret;
 //         }
-//         PackOption packOption = { .format = option.format, .quality = option.quality };
-//         auto [code, head, size] = imagePackerImpl->Packing(*pixelMap, packOption, option.bufferSize);
+//         PackOption packOption = { .format = option.format, .quality =
+//         option.quality }; auto [code, head, size] =
+//         imagePackerImpl->Packing(*pixelMap, packOption, option.bufferSize);
 //         if (code != SUCCESS_CODE) {
 //             IMAGE_LOGE("Packing failed, error code is %{public}d", code);
 //         }
@@ -1157,7 +1187,8 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //     return ret;
 // }
 
-// RetDataCArrUI8 FfiOHOSImagePackerPackingImageSource(int64_t id, int64_t source, CPackingOption option)
+// RetDataCArrUI8 FfiOHOSImagePackerPackingImageSource(int64_t id, int64_t
+// source, CPackingOption option)
 // {
 //     CArrUI8 data = { .head = nullptr, .size = 0 };
 //     RetDataCArrUI8 ret = { .code = ERR_IMAGE_INIT_ABNORMAL, .data = data };
@@ -1169,13 +1200,13 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 
 //     auto imageSourceImpl = FFIData::GetData<ImageSourceImpl>(source);
 //     if (imageSourceImpl != nullptr) {
-//         PackOption packOption = { .format = option.format, .quality = option.quality };
-//         auto imageSource = imageSourceImpl->nativeImgSrc;
+//         PackOption packOption = { .format = option.format, .quality =
+//         option.quality }; auto imageSource = imageSourceImpl->nativeImgSrc;
 //         if (!imageSource) {
 //             return ret;
 //         }
-//         auto [code, head, size] = imagePackerImpl->Packing(*imageSource, packOption, option.bufferSize);
-//         if (code != SUCCESS_CODE) {
+//         auto [code, head, size] = imagePackerImpl->Packing(*imageSource,
+//         packOption, option.bufferSize); if (code != SUCCESS_CODE) {
 //             IMAGE_LOGE("Packing failed, error code is %{public}d", code);
 //         }
 //         data.head = head;
@@ -1191,9 +1222,9 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 
 // RetDataCArrString FfiOHOSImagePackerGetSupportedFormats(int64_t id)
 // {
-//     RetDataCArrString ret = { .code = ERR_IMAGE_INIT_ABNORMAL, .data = { .head = nullptr, .size = 0 } };
-//     auto imagePackerImpl = FFIData::GetData<ImagePackerImpl>(id);
-//     if (!imagePackerImpl) {
+//     RetDataCArrString ret = { .code = ERR_IMAGE_INIT_ABNORMAL, .data = {
+//     .head = nullptr, .size = 0 } }; auto imagePackerImpl =
+//     FFIData::GetData<ImagePackerImpl>(id); if (!imagePackerImpl) {
 //         IMAGE_LOGE("Packing failed, invalid id of ImagePackerImpl");
 //         return ret;
 //     }
@@ -1214,15 +1245,13 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //     CArrString arrInfo { .head = nullptr, .size = 0 };
 //     auto size = formats.size();
 //     if (size == 0) {
-//         IMAGE_LOGE("[ImageSource] FfiOHOSImagePackerGetSupportedFormats size cannot be equal to 0.");
-//         ret.code = ERR_SHAMEM_NOT_EXIST;
-//         return ret;
+//         IMAGE_LOGE("[ImageSource] FfiOHOSImagePackerGetSupportedFormats size
+//         cannot be equal to 0."); ret.code = ERR_SHAMEM_NOT_EXIST; return ret;
 //     }
 //     auto arr = static_cast<char**>(malloc(sizeof(char*) * size));
 //     if (!arr) {
-//         IMAGE_LOGE("[ImageSource] FfiOHOSImagePackerGetSupportedFormats failed to malloc arr.");
-//         ret.code = ERR_SHAMEM_NOT_EXIST;
-//         return ret;
+//         IMAGE_LOGE("[ImageSource] FfiOHOSImagePackerGetSupportedFormats
+//         failed to malloc arr."); ret.code = ERR_SHAMEM_NOT_EXIST; return ret;
 //     }
 
 //     uint32_t i = 0;
@@ -1245,7 +1274,8 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //     return ret;
 // }
 
-// uint32_t FfiOHOSImagePackerPackPixelMapToFile(int64_t id, int64_t source, int fd, CPackingOption option)
+// uint32_t FfiOHOSImagePackerPackPixelMapToFile(int64_t id, int64_t source, int
+// fd, CPackingOption option)
 // {
 //     auto imagePackerImpl = FFIData::GetData<ImagePackerImpl>(id);
 //     if (!imagePackerImpl) {
@@ -1260,14 +1290,15 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //             return ERR_IMAGE_INIT_ABNORMAL;
 //         }
 
-//         PackOption packOption = { .format = option.format, .quality = option.quality };
-//         uint32_t ret = imagePackerImpl->PackToFile(*pixelMap, fd, packOption);
-//         return ret;
+//         PackOption packOption = { .format = option.format, .quality =
+//         option.quality }; uint32_t ret =
+//         imagePackerImpl->PackToFile(*pixelMap, fd, packOption); return ret;
 //     }
 //     return ERR_IMAGE_INIT_ABNORMAL;
 // }
 
-// uint32_t FfiOHOSImagePackerImageSourcePackToFile(int64_t id, int64_t source, int fd, CPackingOption option)
+// uint32_t FfiOHOSImagePackerImageSourcePackToFile(int64_t id, int64_t source,
+// int fd, CPackingOption option)
 // {
 //     auto imagePackerImpl = FFIData::GetData<ImagePackerImpl>(id);
 //     if (!imagePackerImpl) {
@@ -1277,14 +1308,14 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 
 //     auto imageSourceImpl = FFIData::GetData<ImageSourceImpl>(source);
 //     if (imageSourceImpl != nullptr) {
-//         PackOption packOption = { .format = option.format, .quality = option.quality };
-//         auto imageSource = imageSourceImpl->nativeImgSrc;
+//         PackOption packOption = { .format = option.format, .quality =
+//         option.quality }; auto imageSource = imageSourceImpl->nativeImgSrc;
 //         if (!imageSource) {
 //             return ERR_IMAGE_INIT_ABNORMAL;
 //         }
 
-//         uint32_t ret = imagePackerImpl->PackToFile(*imageSource, fd, packOption);
-//         return ret;
+//         uint32_t ret = imagePackerImpl->PackToFile(*imageSource, fd,
+//         packOption); return ret;
 //     }
 //     return ERR_IMAGE_INIT_ABNORMAL;
 // }
@@ -1305,11 +1336,13 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //     IMAGE_LOGD("FFiOHOSImagePackerRelease success");
 // }
 
-// //--------------------- ImageCreator ---------------------------------------------------------------------------
-// int64_t FFiOHOSImageCreatorConstructor(int32_t width, int32_t height, int32_t format, int32_t capacity)
+// //--------------------- ImageCreator
+// ---------------------------------------------------------------------------
+// int64_t FFiOHOSImageCreatorConstructor(int32_t width, int32_t height, int32_t
+// format, int32_t capacity)
 // {
-//     auto ret = FFIData::Create<ImageCreatorImpl>(width, height, format, capacity);
-//     if (!ret) {
+//     auto ret = FFIData::Create<ImageCreatorImpl>(width, height, format,
+//     capacity); if (!ret) {
 //         return INIT_FAILED;
 //     }
 //     return ret->GetID();
@@ -1321,14 +1354,14 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //     RetDataI32 ret = { .code = ERR_IMAGE_INIT_ABNORMAL, .data = 0 };
 //     auto instance = FFIData::GetData<ImageCreatorImpl>(id);
 //     if (!instance) {
-//         IMAGE_LOGE("FFiOHOSImageCreatorGetCapacity instance not exist %{public}" PRId64, id);
-//         return ret;
+//         IMAGE_LOGE("FFiOHOSImageCreatorGetCapacity instance not exist
+//         %{public}" PRId64, id); return ret;
 //     }
 
 //     std::shared_ptr<ImageCreator> imageCreator = instance->GetImageCreator();
 //     if (!imageCreator) {
-//         IMAGE_LOGE("FFiOHOSImageCreatorGetCapacity imageCreator is nullptr.");
-//         return ret;
+//         IMAGE_LOGE("FFiOHOSImageCreatorGetCapacity imageCreator is
+//         nullptr."); return ret;
 //     }
 
 //     std::shared_ptr<ImageCreatorContext> context = imageCreator->iraContext_;
@@ -1349,8 +1382,8 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //     RetDataI32 ret = { .code = ERR_IMAGE_INIT_ABNORMAL, .data = 0 };
 //     auto instance = FFIData::GetData<ImageCreatorImpl>(id);
 //     if (!instance) {
-//         IMAGE_LOGE("FFiOHOSImageCreatorGetformat instance not exist %{public}" PRId64, id);
-//         return ret;
+//         IMAGE_LOGE("FFiOHOSImageCreatorGetformat instance not exist
+//         %{public}" PRId64, id); return ret;
 //     }
 
 //     std::shared_ptr<ImageCreator> imageCreator = instance->GetImageCreator();
@@ -1385,8 +1418,8 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //         *errCode = ERR_IMAGE_INIT_ABNORMAL;
 //         return INIT_FAILED;
 //     }
-//     std::shared_ptr<NativeImage> nativeImageRes = imageCreator->DequeueNativeImage();
-//     if (!nativeImageRes) {
+//     std::shared_ptr<NativeImage> nativeImageRes =
+//     imageCreator->DequeueNativeImage(); if (!nativeImageRes) {
 //         *errCode = ERR_IMAGE_INIT_ABNORMAL;
 //         return INIT_FAILED;
 //     }
@@ -1409,8 +1442,8 @@ uint32_t FfiOHOSScale(int64_t id, float xAxis, float yAxis)
 //     }
 //     auto imageInstance = FFIData::GetData<ImageImpl>(imageId);
 //     if (!imageInstance) {
-//         IMAGE_LOGE("[ImageCreator] imageInstance not exist %{public}" PRId64, imageId);
-//         return;
+//         IMAGE_LOGE("[ImageCreator] imageInstance not exist %{public}" PRId64,
+//         imageId); return;
 //     }
 //     std::shared_ptr<ImageCreator> imageCreator = instance->GetImageCreator();
 //     if (!imageCreator) {

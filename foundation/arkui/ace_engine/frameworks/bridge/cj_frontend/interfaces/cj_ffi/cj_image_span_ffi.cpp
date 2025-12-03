@@ -116,17 +116,17 @@ void FfiOHOSAceFrameworkImageSpanTextBackgroundStyleBorder(uint32_t color, CBord
 
 void FfiOHOSAceFrameworkImageSpanAlt(int64_t pixelMapId)
 {
-    #ifndef __NON_OHOS__
-        auto instance = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(pixelMapId);
-        if (!instance) {
-            LOGE("[PixelMap] instance not exist %{public}" PRId64, pixelMapId);
-            return;
-        }
-        std::shared_ptr<Keels::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
-        RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
-        auto srcInfo = ImageSourceInfo(pixelMapRef);
-        ImageModel::GetInstance()->SetAlt(srcInfo);
-    #endif
+#ifndef __NON_OHOS__
+    auto instance = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(pixelMapId);
+    if (!instance) {
+        LOGE("[PixelMap] instance not exist %{public}" PRId64, pixelMapId);
+        return;
+    }
+    std::shared_ptr<Keels::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
+    RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
+    auto srcInfo = ImageSourceInfo(pixelMapRef);
+    ImageModel::GetInstance()->SetAlt(srcInfo);
+#endif
 }
 
 void FfiOHOSAceFrameworkImageSpanSetColorFilter(void* vectorHandle)

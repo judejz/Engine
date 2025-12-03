@@ -28,7 +28,7 @@ using AbilityHandle = void*;
 
 extern "C" {
 CJ_EXPORT int64_t FFIAbilityGetAbilityContext(AbilityHandle abilityHandle);
-CJ_EXPORT void FFIAbilityContextGetFilesDir(int64_t id, void(*accept)(const char*));
+CJ_EXPORT void FFIAbilityContextGetFilesDir(int64_t id, void (*accept)(const char*));
 }
 
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_ABILITY_CJ_ABILITY_FFI_H

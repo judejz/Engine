@@ -18,14 +18,13 @@
 
 namespace Keels {
 namespace Media {
-std::shared_ptr<PixelMap> PixelMapImpl::GetRealPixelMap()
-{
-    return real_;
-}
+std::shared_ptr<PixelMap> PixelMapImpl::GetRealPixelMap() { return real_; }
 
-// std::unique_ptr<PixelMap> PixelMapImpl::CreatePixelMap(const InitializationOptions& opts)
+// std::unique_ptr<PixelMap> PixelMapImpl::CreatePixelMap(const
+// InitializationOptions& opts)
 // {
-//     if (opts.pixelFormat == PixelFormat::RGBA_1010102 || opts.pixelFormat == PixelFormat::YCBCR_P010 ||
+//     if (opts.pixelFormat == PixelFormat::RGBA_1010102 || opts.pixelFormat ==
+//     PixelFormat::YCBCR_P010 ||
 //         opts.pixelFormat == PixelFormat::YCRCB_P010) {
 //         return nullptr;
 //     }
@@ -39,18 +38,20 @@ std::shared_ptr<PixelMap> PixelMapImpl::GetRealPixelMap()
 // std::unique_ptr<PixelMap> PixelMapImpl::CreatePixelMap(
 //     uint32_t* colors, uint32_t colorLength, InitializationOptions& opts)
 // {
-//     if (opts.pixelFormat == PixelFormat::RGBA_1010102 || opts.pixelFormat == PixelFormat::YCBCR_P010 ||
+//     if (opts.pixelFormat == PixelFormat::RGBA_1010102 || opts.pixelFormat ==
+//     PixelFormat::YCBCR_P010 ||
 //         opts.pixelFormat == PixelFormat::YCRCB_P010) {
 //         return nullptr;
 //     }
-//     std::unique_ptr<PixelMap> ptr_ = PixelMap::Create(colors, colorLength, opts);
-//     if (ptr_ == nullptr) {
+//     std::unique_ptr<PixelMap> ptr_ = PixelMap::Create(colors, colorLength,
+//     opts); if (ptr_ == nullptr) {
 //         IMAGE_LOGE("[PixelMapImpl] instance init failed!");
 //     }
 //     return ptr_;
 // }
 
-// std::unique_ptr<PixelMap> PixelMapImpl::CreateAlphaPixelMap(PixelMap& source, InitializationOptions& opts)
+// std::unique_ptr<PixelMap> PixelMapImpl::CreateAlphaPixelMap(PixelMap& source,
+// InitializationOptions& opts)
 // {
 //     std::unique_ptr<PixelMap> ptr_ = PixelMap::Create(source, opts);
 //     if (ptr_ == nullptr) {
@@ -59,10 +60,7 @@ std::shared_ptr<PixelMap> PixelMapImpl::GetRealPixelMap()
 //     return ptr_;
 // }
 
-PixelMapImpl::PixelMapImpl(std::shared_ptr<PixelMap> ptr_)
-{
-    real_ = ptr_;
-}
+PixelMapImpl::PixelMapImpl(std::shared_ptr<PixelMap> ptr_) { real_ = ptr_; }
 
 // uint32_t PixelMapImpl::ReadPixelsToBuffer(uint64_t& bufferSize, uint8_t* dst)
 // {
@@ -72,7 +70,8 @@ PixelMapImpl::PixelMapImpl(std::shared_ptr<PixelMap> ptr_)
 //     return real_->ReadPixels(bufferSize, dst);
 // }
 
-// uint32_t PixelMapImpl::ReadPixels(uint64_t& bufferSize, uint32_t& offset, uint32_t& stride, Rect& region, uint8_t* dst)
+// uint32_t PixelMapImpl::ReadPixels(uint64_t& bufferSize, uint32_t& offset,
+// uint32_t& stride, Rect& region, uint8_t* dst)
 // {
 //     if (real_ == nullptr) {
 //         return ERR_IMAGE_READ_PIXELMAP_FAILED;
@@ -80,7 +79,8 @@ PixelMapImpl::PixelMapImpl(std::shared_ptr<PixelMap> ptr_)
 //     return real_->ReadPixels(bufferSize, offset, stride, region, dst);
 // }
 
-// uint32_t PixelMapImpl::WriteBufferToPixels(uint8_t* source, uint64_t& bufferSize)
+// uint32_t PixelMapImpl::WriteBufferToPixels(uint8_t* source, uint64_t&
+// bufferSize)
 // {
 //     if (real_ == nullptr) {
 //         return ERR_IMAGE_READ_PIXELMAP_FAILED;
@@ -89,7 +89,8 @@ PixelMapImpl::PixelMapImpl(std::shared_ptr<PixelMap> ptr_)
 // }
 
 // uint32_t PixelMapImpl::WritePixels(
-//     uint8_t* source, uint64_t& bufferSize, uint32_t& offset, uint32_t& stride, Rect& region)
+//     uint8_t* source, uint64_t& bufferSize, uint32_t& offset, uint32_t&
+//     stride, Rect& region)
 // {
 //     if (real_ == nullptr) {
 //         return ERR_IMAGE_READ_PIXELMAP_FAILED;
@@ -97,13 +98,12 @@ PixelMapImpl::PixelMapImpl(std::shared_ptr<PixelMap> ptr_)
 //     return real_->WritePixels(source, bufferSize, offset, stride, region);
 // }
 
-void PixelMapImpl::GetImageInfo(ImageInfo& imageInfo)
-{
-    if (real_ == nullptr) {
-        IMAGE_LOGE("[PixelMapImpl] get instance!");
-        return;
-    }
-    real_->GetImageInfo(imageInfo);
+void PixelMapImpl::GetImageInfo(ImageInfo &imageInfo) {
+  if (real_ == nullptr) {
+    IMAGE_LOGE("[PixelMapImpl] get instance!");
+    return;
+  }
+  real_->GetImageInfo(imageInfo);
 }
 
 // int32_t PixelMapImpl::GetDensity()
@@ -123,13 +123,12 @@ void PixelMapImpl::GetImageInfo(ImageInfo& imageInfo)
 //     return real_->SetAlpha(percent);
 // }
 
-void PixelMapImpl::Scale(float xAxis, float yAxis)
-{
-    if (real_ == nullptr) {
-        IMAGE_LOGE("[PixelMapImpl] get instance!");
-        return;
-    }
-    real_->scale(xAxis, yAxis);
+void PixelMapImpl::Scale(float xAxis, float yAxis) {
+  if (real_ == nullptr) {
+    IMAGE_LOGE("[PixelMapImpl] get instance!");
+    return;
+  }
+  real_->scale(xAxis, yAxis);
 }
 
 // uint32_t PixelMapImpl::Crop(Rect& rect)
@@ -204,7 +203,9 @@ void PixelMapImpl::Scale(float xAxis, float yAxis)
 //     return isDMA;
 // }
 
-// uint32_t PixelMapImpl::SetColorSpace(std::shared_ptr<OHOS::ColorManager::ColorSpace> colorSpace)
+// uint32_t
+// PixelMapImpl::SetColorSpace(std::shared_ptr<OHOS::ColorManager::ColorSpace>
+// colorSpace)
 // {
 // #ifdef IMAGE_COLORSPACE_FLAG
 //     if (real_ == nullptr) {
@@ -231,7 +232,9 @@ void PixelMapImpl::Scale(float xAxis, float yAxis)
 // #endif
 // }
 
-// uint32_t PixelMapImpl::ApplyColorSpace(std::shared_ptr<OHOS::ColorManager::ColorSpace> colorSpace)
+// uint32_t
+// PixelMapImpl::ApplyColorSpace(std::shared_ptr<OHOS::ColorManager::ColorSpace>
+// colorSpace)
 // {
 //     if (real_ == nullptr) {
 //         return ERR_IMAGE_READ_PIXELMAP_FAILED;

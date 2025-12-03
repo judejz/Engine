@@ -18,8 +18,8 @@
 #include "image_source.h"
 #include "media_errors.h"
 // #include "string_ex.h"
-#include "pixel_map_impl.h"
 #include "image_ffi.h"
+#include "pixel_map_impl.h"
 
 namespace Keels {
 namespace Media {
@@ -28,80 +28,91 @@ const uint32_t NUM_3 = 3;
 const long int NUM_8 = 8;
 const int DECIMAL_BASE = 10;
 
-// std::unique_ptr<ImageSource> ImageSourceImpl::CreateImageSource(std::string uri, uint32_t* errCode)
+// std::unique_ptr<ImageSource> ImageSourceImpl::CreateImageSource(std::string
+// uri, uint32_t* errCode)
 // {
 //     SourceOptions opts;
-//     std::unique_ptr<ImageSource> ptr_ = ImageSource::CreateImageSource(uri, opts, *errCode);
-//     return ptr_;
+//     std::unique_ptr<ImageSource> ptr_ = ImageSource::CreateImageSource(uri,
+//     opts, *errCode); return ptr_;
 // }
 
 // std::unique_ptr<ImageSource> ImageSourceImpl::CreateImageSourceWithOption(
 //     std::string uri, SourceOptions& opts, uint32_t* errCode)
 // {
-//     std::unique_ptr<ImageSource> ptr_ = ImageSource::CreateImageSource(uri, opts, *errCode);
-//     return ptr_;
+//     std::unique_ptr<ImageSource> ptr_ = ImageSource::CreateImageSource(uri,
+//     opts, *errCode); return ptr_;
 // }
 
-// std::unique_ptr<ImageSource> ImageSourceImpl::CreateImageSource(int fd, uint32_t* errCode)
+// std::unique_ptr<ImageSource> ImageSourceImpl::CreateImageSource(int fd,
+// uint32_t* errCode)
 // {
 //     SourceOptions opts;
-//     std::unique_ptr<ImageSource> ptr_ = ImageSource::CreateImageSource(fd, opts, *errCode);
-//     return ptr_;
+//     std::unique_ptr<ImageSource> ptr_ = ImageSource::CreateImageSource(fd,
+//     opts, *errCode); return ptr_;
 // }
 
 // std::unique_ptr<ImageSource> ImageSourceImpl::CreateImageSourceWithOption(
 //     int fd, SourceOptions& opts, uint32_t* errCode)
 // {
-//     std::unique_ptr<ImageSource> ptr_ = ImageSource::CreateImageSource(fd, opts, *errCode);
-//     return ptr_;
+//     std::unique_ptr<ImageSource> ptr_ = ImageSource::CreateImageSource(fd,
+//     opts, *errCode); return ptr_;
 // }
 
-std::unique_ptr<ImageSource> ImageSourceImpl::CreateImageSource(uint8_t* data, uint32_t size, uint32_t* errCode)
-{
-    SourceOptions opts;
-    std::unique_ptr<ImageSource> ptr_ = ImageSource::CreateImageSource(data, size, opts, *errCode);
-    return ptr_;
+std::unique_ptr<ImageSource>
+ImageSourceImpl::CreateImageSource(uint8_t *data, uint32_t size,
+                                   uint32_t *errCode) {
+  SourceOptions opts;
+  std::unique_ptr<ImageSource> ptr_ =
+      ImageSource::CreateImageSource(data, size, opts, *errCode);
+  return ptr_;
 }
 
 // std::unique_ptr<ImageSource> ImageSourceImpl::CreateImageSourceWithOption(
 //     uint8_t* data, uint32_t size, SourceOptions& opts, uint32_t* errCode)
 // {
-//     std::unique_ptr<ImageSource> ptr_ = ImageSource::CreateImageSource(data, size, opts, *errCode);
-//     return ptr_;
+//     std::unique_ptr<ImageSource> ptr_ = ImageSource::CreateImageSource(data,
+//     size, opts, *errCode); return ptr_;
 // }
 
 // std::unique_ptr<ImageSource> ImageSourceImpl::CreateImageSource(
-//     const int fd, int32_t offset, int32_t length, const SourceOptions& opts, uint32_t& errorCode)
+//     const int fd, int32_t offset, int32_t length, const SourceOptions& opts,
+//     uint32_t& errorCode)
 // {
 //     int32_t fileSize = offset + length;
-//     std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(fd, offset, fileSize, opts, errorCode);
+//     std::unique_ptr<ImageSource> imageSource =
+//     ImageSource::CreateImageSource(fd, offset, fileSize, opts, errorCode);
 //     return imageSource;
 // }
 
-// std::tuple<std::unique_ptr<ImageSource>, std::unique_ptr<IncrementalPixelMap>> ImageSourceImpl::CreateIncrementalSource(
-//     const uint8_t* data, uint32_t size, SourceOptions& opts, uint32_t& errorCode)
+// std::tuple<std::unique_ptr<ImageSource>,
+// std::unique_ptr<IncrementalPixelMap>>
+// ImageSourceImpl::CreateIncrementalSource(
+//     const uint8_t* data, uint32_t size, SourceOptions& opts, uint32_t&
+//     errorCode)
 // {
 //     IncrementalSourceOptions incOpts;
 //     incOpts.sourceOptions = opts;
 //     incOpts.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
-//     std::unique_ptr<ImageSource> imageSource = ImageSource::CreateIncrementalImageSource(incOpts, errorCode);
+//     std::unique_ptr<ImageSource> imageSource =
+//     ImageSource::CreateIncrementalImageSource(incOpts, errorCode);
 
 //     DecodeOptions decodeOpts;
-//     std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
-//     if (errorCode != SUCCESS) {
+//     std::unique_ptr<IncrementalPixelMap> incPixelMap =
+//     imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode); if
+//     (errorCode != SUCCESS) {
 //         IMAGE_LOGE("CreateIncrementalImageSource error.");
 //         return std::make_tuple(nullptr, nullptr);
 //     }
 //     return std::make_tuple(move(imageSource), move(incPixelMap));
 // }
 
-ImageSourceImpl::ImageSourceImpl(std::unique_ptr<ImageSource> imageSource)
-{
-    nativeImgSrc = std::move(imageSource);
+ImageSourceImpl::ImageSourceImpl(std::unique_ptr<ImageSource> imageSource) {
+  nativeImgSrc = std::move(imageSource);
 }
 
 // ImageSourceImpl::ImageSourceImpl(
-//     std::unique_ptr<ImageSource> imageSource, std::unique_ptr<IncrementalPixelMap> pixelMap)
+//     std::unique_ptr<ImageSource> imageSource,
+//     std::unique_ptr<IncrementalPixelMap> pixelMap)
 // {
 //     nativeImgSrc = move(imageSource);
 //     navIncPixelMap_ = move(pixelMap);
@@ -125,7 +136,8 @@ ImageSourceImpl::ImageSourceImpl(std::unique_ptr<ImageSource> imageSource)
 //     return nativeImgSrc->GetSupportedFormats(formats);
 // }
 
-// uint32_t ImageSourceImpl::GetImageProperty(std::string key, uint32_t index, std::string& defaultValue)
+// uint32_t ImageSourceImpl::GetImageProperty(std::string key, uint32_t index,
+// std::string& defaultValue)
 // {
 //     if (nativeImgSrc == nullptr) {
 //         return ERR_IMAGE_INIT_ABNORMAL;
@@ -180,17 +192,20 @@ ImageSourceImpl::ImageSourceImpl(std::unique_ptr<ImageSource> imageSource)
 //     return true;
 // }
 
-// static bool CheckExifDataValue(const std::string& key, const std::string& value)
+// static bool CheckExifDataValue(const std::string& key, const std::string&
+// value)
 // {
 //     if (IsSameTextStr(key, "BitsPerSample")) {
 //         return CheckExifDataValue(value);
 //     } else if (IsSameTextStr(key, "Orientation")) {
 //         return CheckOrientation(value);
-//     } else if (IsSameTextStr(key, "ImageLength") || IsSameTextStr(key, "ImageWidth")) {
+//     } else if (IsSameTextStr(key, "ImageLength") || IsSameTextStr(key,
+//     "ImageWidth")) {
 //         if (!IsNumericStr(value)) {
 //             return false;
 //         }
-//     } else if (IsSameTextStr(key, "GPSLatitude") || IsSameTextStr(key, "GPSLongitude")) {
+//     } else if (IsSameTextStr(key, "GPSLatitude") || IsSameTextStr(key,
+//     "GPSLongitude")) {
 //         return CheckGPS(value);
 //     } else if (IsSameTextStr(key, "GPSLatitudeRef")) {
 //         if (!IsSameTextStr(value, "N") && !IsSameTextStr(value, "S")) {
@@ -204,7 +219,8 @@ ImageSourceImpl::ImageSourceImpl(std::unique_ptr<ImageSource> imageSource)
 //     return true;
 // }
 
-// uint32_t ImageSourceImpl::ModifyImageProperty(std::string key, std::string value)
+// uint32_t ImageSourceImpl::ModifyImageProperty(std::string key, std::string
+// value)
 // {
 //     if (nativeImgSrc == nullptr) {
 //         return ERR_IMAGE_INIT_ABNORMAL;
@@ -217,11 +233,13 @@ ImageSourceImpl::ImageSourceImpl(std::unique_ptr<ImageSource> imageSource)
 //         return ret;
 //     }
 //     if (!IsSameTextStr(pathName_, "")) {
-//         ret = nativeImgSrc->ModifyImageProperty(index_, key, value, pathName_);
+//         ret = nativeImgSrc->ModifyImageProperty(index_, key, value,
+//         pathName_);
 //     } else if (fd_ != -1) {
 //         ret = nativeImgSrc->ModifyImageProperty(index_, key, value, fd_);
 //     } else if (buffer_ != nullptr) {
-//         ret = nativeImgSrc->ModifyImageProperty(index_, key, value, buffer_, bufferSize_);
+//         ret = nativeImgSrc->ModifyImageProperty(index_, key, value, buffer_,
+//         bufferSize_);
 //     } else {
 //         IMAGE_LOGE("[ImageSourceImpl] There is no image source!");
 //     }
@@ -238,7 +256,8 @@ ImageSourceImpl::ImageSourceImpl(std::unique_ptr<ImageSource> imageSource)
 //     return nativeImgSrc->GetFrameCount(errorCode);
 // }
 
-// uint32_t ImageSourceImpl::UpdateData(uint8_t* data, uint32_t size, bool isCompleted)
+// uint32_t ImageSourceImpl::UpdateData(uint8_t* data, uint32_t size, bool
+// isCompleted)
 // {
 //     if (nativeImgSrc == nullptr) {
 //         return ERR_IMAGE_INIT_ABNORMAL;
@@ -247,32 +266,33 @@ ImageSourceImpl::ImageSourceImpl(std::unique_ptr<ImageSource> imageSource)
 //     return nativeImgSrc->UpdateData(data, size, isCompleted);
 // }
 
-int64_t ImageSourceImpl::CreatePixelMap(uint32_t index, DecodeOptions& opts, uint32_t& errorCode)
-{
-    if (nativeImgSrc == nullptr) {
-        errorCode = ERR_IMAGE_INIT_ABNORMAL;
-        return 0;
+int64_t ImageSourceImpl::CreatePixelMap(uint32_t index, DecodeOptions &opts,
+                                        uint32_t &errorCode) {
+  if (nativeImgSrc == nullptr) {
+    errorCode = ERR_IMAGE_INIT_ABNORMAL;
+    return 0;
+  }
+  IMAGE_LOGD("[ImageSourceImpl] CreatePixelMap start.");
+  std::shared_ptr<PixelMap> incPixelMap;
+  incPixelMap = GetIncrementalPixelMap();
+  if (incPixelMap != nullptr) {
+    errorCode = 0;
+    IMAGE_LOGD("Get Incremental PixelMap!!!");
+  } else {
+    IMAGE_LOGD("Create PixelMap!!!");
+    incPixelMap = nativeImgSrc->CreatePixelMapEx(index, opts, errorCode);
+    if (incPixelMap == nullptr) {
+      IMAGE_LOGE("[ImageSourceImpl] Create PixelMap error.");
     }
-    IMAGE_LOGD("[ImageSourceImpl] CreatePixelMap start.");
-    std::shared_ptr<PixelMap> incPixelMap;
-    incPixelMap = GetIncrementalPixelMap();
-    if (incPixelMap != nullptr) {
-        errorCode = 0;
-        IMAGE_LOGD("Get Incremental PixelMap!!!");
-    } else {
-        IMAGE_LOGD("Create PixelMap!!!");
-        incPixelMap = nativeImgSrc->CreatePixelMapEx(index, opts, errorCode);
-        if (incPixelMap == nullptr) {
-            IMAGE_LOGE("[ImageSourceImpl] Create PixelMap error.");
-        }
-    }
+  }
 
-    auto nativeImage = FFIData::Create<PixelMapImpl>(move(incPixelMap));
-    IMAGE_LOGD("[ImageSourceImpl] CreatePixelMap success.");
-    return nativeImage->GetID();
+  auto nativeImage = FFIData::Create<PixelMapImpl>(move(incPixelMap));
+  IMAGE_LOGD("[ImageSourceImpl] CreatePixelMap success.");
+  return nativeImage->GetID();
 }
 
-// std::vector<int64_t> ImageSourceImpl::CreatePixelMapList(uint32_t index, DecodeOptions opts, uint32_t* errorCode)
+// std::vector<int64_t> ImageSourceImpl::CreatePixelMapList(uint32_t index,
+// DecodeOptions opts, uint32_t* errorCode)
 // {
 //     std::vector<int64_t> ret;
 //     if (nativeImgSrc == nullptr) {
@@ -295,7 +315,8 @@ int64_t ImageSourceImpl::CreatePixelMap(uint32_t index, DecodeOptions& opts, uin
 //     return ret;
 // }
 
-// std::unique_ptr<std::vector<int32_t>> ImageSourceImpl::GetDelayTime(uint32_t* errorCode)
+// std::unique_ptr<std::vector<int32_t>> ImageSourceImpl::GetDelayTime(uint32_t*
+// errorCode)
 // {
 //     std::unique_ptr<std::vector<int32_t>> delayTimes;
 //     if (nativeImgSrc == nullptr) {
@@ -318,10 +339,9 @@ int64_t ImageSourceImpl::CreatePixelMap(uint32_t index, DecodeOptions& opts, uin
 //     fd_ = fd;
 // }
 
-void ImageSourceImpl::SetBuffer(uint8_t* data, uint32_t size)
-{
-    buffer_ = data;
-    bufferSize_ = size;
+void ImageSourceImpl::SetBuffer(uint8_t *data, uint32_t size) {
+  buffer_ = data;
+  bufferSize_ = size;
 }
 } // namespace Media
 } // namespace Keels

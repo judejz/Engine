@@ -15,14 +15,14 @@
 
 #include "drawing_canvas.h"
 
-#include "src/utils/SkUTF.h"
-
 #include "drawing_canvas_utils.h"
 #include "image_pixel_map_mdk.h"
+#include "src/utils/SkUTF.h"
 // #include "native_pixel_map.h"
 #include "native_pixel_map_manager.h"
 // #include "pixelmap_native_impl.h"
 #include "recording/recording_canvas.h"
+
 #include "utils/log.h"
 
 using namespace Keels;
@@ -285,9 +285,9 @@ void Keels_Drawing_CanvasDrawPoints(
     canvas->DrawPoints(static_cast<PointMode>(mode), count, points);
 }
 
-void Keels_Drawing_CanvasDrawVertices(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_VertexMode vertexMode, int32_t vertexCount,
-    const Keels_Drawing_Point2D* positions, const Keels_Drawing_Point2D* texs, const uint32_t* colors, int32_t indexCount,
-    const uint16_t* indices, Keels_Drawing_BlendMode mode)
+void Keels_Drawing_CanvasDrawVertices(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_VertexMode vertexMode,
+    int32_t vertexCount, const Keels_Drawing_Point2D* positions, const Keels_Drawing_Point2D* texs,
+    const uint32_t* colors, int32_t indexCount, const uint16_t* indices, Keels_Drawing_BlendMode mode)
 {
     // 3 means the minimum number of vertices required for a triangle
     if (positions == nullptr || vertexCount < 3 || (indexCount < 3 && indexCount != 0)) {
@@ -372,7 +372,8 @@ void Keels_Drawing_CanvasDrawRegion(Keels_Drawing_Canvas* cCanvas, const Keels_D
     canvas->DrawRegion(CastToRegion(*cRegion));
 }
 
-void Keels_Drawing_CanvasDrawBitmap(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Bitmap* cBitmap, float left, float top)
+void Keels_Drawing_CanvasDrawBitmap(
+    Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Bitmap* cBitmap, float left, float top)
 {
     if (cBitmap == nullptr) {
         g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
@@ -526,7 +527,8 @@ Keels_Drawing_ErrorCode Keels_Drawing_CanvasDrawSingleCharacter(
     return KEELS_DRAWING_SUCCESS;
 }
 
-void Keels_Drawing_CanvasDrawTextBlob(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_TextBlob* cTextBlob, float x, float y)
+void Keels_Drawing_CanvasDrawTextBlob(
+    Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_TextBlob* cTextBlob, float x, float y)
 {
     if (cTextBlob == nullptr) {
         g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
@@ -540,8 +542,8 @@ void Keels_Drawing_CanvasDrawTextBlob(Keels_Drawing_Canvas* cCanvas, const Keels
     canvas->DrawTextBlob(CastToTextBlob(cTextBlob), x, y);
 }
 
-void Keels_Drawing_CanvasClipRect(
-    Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Rect* cRect, Keels_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
+void Keels_Drawing_CanvasClipRect(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Rect* cRect,
+    Keels_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
 {
     if (cRect == nullptr) {
         g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
@@ -580,8 +582,8 @@ void Keels_Drawing_CanvasClipRoundRect(Keels_Drawing_Canvas* cCanvas, const Keel
     canvas->ClipRoundRect(CastToRoundRect(*cRoundRect), static_cast<ClipOp>(cClipOp), doAntiAlias);
 }
 
-void Keels_Drawing_CanvasClipPath(
-    Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Path* cPath, Keels_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
+void Keels_Drawing_CanvasClipPath(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Path* cPath,
+    Keels_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
 {
     if (cPath == nullptr) {
         g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
@@ -708,9 +710,9 @@ void Keels_Drawing_CanvasConcatMatrix(Keels_Drawing_Canvas* cCanvas, Keels_Drawi
     canvas->ConcatMatrix(*reinterpret_cast<Matrix*>(cMatrix));
 }
 
-void Keels_Drawing_CanvasDrawShadow(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Path* cPath, Keels_Drawing_Point3D cPlaneParams,
-    Keels_Drawing_Point3D cDevLightPos, float lightRadius, uint32_t ambientColor, uint32_t spotColor,
-    Keels_Drawing_CanvasShadowFlags flag)
+void Keels_Drawing_CanvasDrawShadow(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Path* cPath,
+    Keels_Drawing_Point3D cPlaneParams, Keels_Drawing_Point3D cDevLightPos, float lightRadius, uint32_t ambientColor,
+    uint32_t spotColor, Keels_Drawing_CanvasShadowFlags flag)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cPath == nullptr) {
@@ -759,8 +761,8 @@ void Keels_Drawing_CanvasDrawImageRectWithSrc(Keels_Drawing_Canvas* cCanvas, con
         static_cast<SrcRectConstraint>(constraint));
 }
 
-void Keels_Drawing_CanvasDrawImageRect(
-    Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Image* cImage, Keels_Drawing_Rect* dst, Keels_Drawing_SamplingOptions* cSampling)
+void Keels_Drawing_CanvasDrawImageRect(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Image* cImage,
+    Keels_Drawing_Rect* dst, Keels_Drawing_SamplingOptions* cSampling)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cImage == nullptr || dst == nullptr) {
@@ -771,8 +773,8 @@ void Keels_Drawing_CanvasDrawImageRect(
         cSampling ? CastToSamplingOptions(*cSampling) : Drawing::SamplingOptions());
 }
 
-bool Keels_Drawing_CanvasReadPixels(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Image_Info* cImageInfo, void* dstPixels,
-    uint32_t dstRowBytes, int32_t srcX, int32_t srcY)
+bool Keels_Drawing_CanvasReadPixels(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Image_Info* cImageInfo,
+    void* dstPixels, uint32_t dstRowBytes, int32_t srcX, int32_t srcY)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cImageInfo == nullptr || dstPixels == nullptr) {
@@ -808,7 +810,8 @@ Keels_Drawing_ErrorCode Keels_Drawing_CanvasIsClipEmpty(Keels_Drawing_Canvas* cC
     return KEELS_DRAWING_SUCCESS;
 }
 
-Keels_Drawing_ErrorCode Keels_Drawing_CanvasGetImageInfo(Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Image_Info* cImageInfo)
+Keels_Drawing_ErrorCode Keels_Drawing_CanvasGetImageInfo(
+    Keels_Drawing_Canvas* cCanvas, Keels_Drawing_Image_Info* cImageInfo)
 {
     if (cCanvas == nullptr || cImageInfo == nullptr) {
         return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
@@ -840,7 +843,8 @@ Keels_Drawing_ErrorCode Keels_Drawing_CanvasClipRegion(
     return KEELS_DRAWING_SUCCESS;
 }
 
-Keels_Drawing_ErrorCode Keels_Drawing_CanvasDrawPoint(Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Point2D* cPoint)
+Keels_Drawing_ErrorCode Keels_Drawing_CanvasDrawPoint(
+    Keels_Drawing_Canvas* cCanvas, const Keels_Drawing_Point2D* cPoint)
 {
     if (cPoint == nullptr) {
         return KEELS_DRAWING_ERROR_INVALID_PARAMETER;
