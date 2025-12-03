@@ -6,7 +6,7 @@
 # toolchain() rules themselves.
 
 import("//build/misc/overrides/build.gni")
-import("//build/build_plugins/config/aosp/ndk.gni")
+import("//build/build_plugins/config/aosp/sdk.gni")
 
 declare_args() {
   # If this is set to true, or if LLVM_FORCE_HEAD_REVISION is set to 1

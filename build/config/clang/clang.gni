@@ -3,7 +3,7 @@
 # found in the LICENSE file.
 
 import("//build/toolchain/toolchain.gni")
-import("//build/build_plugins/config/aosp/ndk.gni")
+import("//build/build_plugins/config/aosp/sdk.gni")
 
 declare_args() {
   toolchains_dir = "//prebuilts/clang/ohos"
@@ -13,7 +13,8 @@ if (!is_llvm_build) {
     default_clang_base_path = "${toolchains_dir}/${host_platform_dir}/llvm-ohos"
   } else {
     if (target_os == "android" && ndk_api_level < 27) {
-      default_clang_base_path = "${toolchains_dir}/${host_platform_dir}/llvm-14"
+      # default_clang_base_path = "${toolchains_dir}/${host_platform_dir}/llvm-14"
+      default_clang_base_path = "$aosp_ndk_root/toolchains/llvm/prebuilt/${aosp_host_os}-${aosp_host_arch}"
     } else {
       default_clang_base_path = "${toolchains_dir}/${host_platform_dir}/llvm"
     }
