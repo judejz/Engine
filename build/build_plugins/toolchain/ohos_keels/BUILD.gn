@@ -54,10 +54,6 @@ template("ohos_keels_clang_toolchain") {
       clang_base_path = toolchain_args.clang_base_path
     }
 
-    if (defined(use_ohos_keels_clang) && use_ohos_keels_clang) {
-      clang_base_path = "$ohos_toolchain_root"
-    }
-
     _prefix = rebase_path("$clang_base_path/bin", root_build_dir)
     cc = "$_prefix/clang"
     cxx = "$_prefix/clang++"

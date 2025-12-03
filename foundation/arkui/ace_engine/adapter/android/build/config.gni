@@ -32,7 +32,7 @@ pixel_map_support = true
 use_curl_download = false
 use_components_lib = false
 render_extract_support = true
-platform_view_support = true
+# platform_view_support = true
 use_platform_font = true
 enable_drag_framework = false
 

@@ -119,6 +119,11 @@ RSRenderThread::RSRenderThread()
         ProcessCommands();
         ROSEN_LOGD("RSRenderThread DrawFrame(%{public}" PRIu64 ") in %{public}s", prevTimestamp_,
             renderContext_ ? "GPU" : "CPU");
+        const auto& rootNode = context_->GetGlobalRootRenderNode();
+        if (rootNode == nullptr) {
+            ROSEN_LOGE("RSRenderThread::Render, rootNode is nullptr");
+            return;
+        }
         Animate(prevTimestamp_);
         Render();
         SendCommands();

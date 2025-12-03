@@ -536,25 +536,32 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
 #endif
 
     if (isOpDropped_) {
+        ROSEN_LOGI("canvas cliprect is op dropped.");
         canvas_->ClipRect(Drawing::Rect(curDirtyRegion_.GetLeft(), curDirtyRegion_.GetTop(), curDirtyRegion_.GetRight(),
                               curDirtyRegion_.GetBottom()),
             Drawing::ClipOp::INTERSECT, false);
     } else {
+        ROSEN_LOGI("canvas cliprect.");
         canvas_->ClipRect(Drawing::Rect(0, 0, bufferWidth, bufferHeight), Drawing::ClipOp::INTERSECT, false);
     }
+    ROSEN_LOGI("canvas clear.");
     canvas_->Clear(Drawing::Color::COLOR_TRANSPARENT);
     isIdle_ = false;
 
+    ROSEN_LOGI("canvas surface node ids clear.");
     // clear current children before traversal, we will re-add them again during traversal
     childSurfaceNodeIds_.clear();
 
+    ROSEN_LOGI("canvas ConcatMatrix.");
     canvas_->ConcatMatrix(gravityMatrix);
     parentSurfaceNodeMatrix_ = gravityMatrix;
 
     RS_TRACE_BEGIN("ProcessRenderNodes");
+    ROSEN_LOGI("ProcessRenderNodes.");
     ProcessCanvasRenderNode(node);
 
     if (childSurfaceNodeIds_ != node.childSurfaceNodeIds_) {
+        ROSEN_LOGI("handle RSSurfaceNode.");
         auto thisSurfaceNodeId = node.GetRSSurfaceNodeId();
         node.childSurfaceNodeIds_ = std::move(childSurfaceNodeIds_);
     }
@@ -564,6 +571,7 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         partialRenderStatus_ != PartialRenderType::DISABLED) {
         ROSEN_LOGD("ProcessRootRenderNode %{public}s [%{public}" PRIu64 "] draw dirtyRect", ptr->GetName().c_str(),
             node.GetId());
+        ROSEN_LOGI("DrawDirtyRegion.");
         DrawDirtyRegion();
     }
 
@@ -611,6 +619,7 @@ void RSRenderThreadVisitor::ProcessCanvasRenderNode(RSCanvasRenderNode& node)
         return;
     }
 #ifdef RS_ENABLE_EGLQUERYSURFACE
+    ROSEN_LOGI("UpdateRenderStatus.");
     node.UpdateRenderStatus(curDirtyRegion_, isOpDropped_);
     if (node.IsRenderUpdateIgnored()) {
         return;
@@ -618,6 +627,7 @@ void RSRenderThreadVisitor::ProcessCanvasRenderNode(RSCanvasRenderNode& node)
 #endif
     const auto& property = node.GetRenderProperties();
     if (property.IsSpherizeValid()) {
+        ROSEN_LOGI("spherize valid.");
         if (node.GetCacheType() != CacheType::ANIMATE_PROPERTY) {
             node.SetCacheType(CacheType::ANIMATE_PROPERTY);
             node.ClearCacheSurface();
@@ -632,12 +642,17 @@ void RSRenderThreadVisitor::ProcessCanvasRenderNode(RSCanvasRenderNode& node)
     }
 
     if (node.GetCompletedCacheSurface()) {
+        ROSEN_LOGI("handle completed cache surface.");
         node.SetCacheType(CacheType::NONE);
         node.ClearCacheSurface();
     }
+    ROSEN_LOGI("ProcessRenderBeforeChildren.");
     node.ProcessRenderBeforeChildren(*canvas_);
+    ROSEN_LOGI("ProcessRenderContents.");
     node.ProcessRenderContents(*canvas_);
+    ROSEN_LOGI("ProcessChildren.");
     ProcessChildren(node);
+    ROSEN_LOGI("ProcessRenderAfterChildren.");
     node.ProcessRenderAfterChildren(*canvas_);
 }
 
