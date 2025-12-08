@@ -38,7 +38,6 @@ template("ace_uicontent_android_source_set") {
     include_dirs = [
       "//utils/global/resource_management/interfaces/inner_api/include",
       "//foundation/arkui/interfaces",
-      "//third_party/flutter/engine",
       "//foundation/appframework/arkui/uicontent",
       "//third_party/zlib",
     ]
@@ -70,15 +69,6 @@ template("ace_uicontent_android_source_set") {
       "$ability_runtime_cross_platform_path/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
       "$ability_runtime_cross_platform_path/interfaces/inner_api/cjruntime:cjruntime_config",
     ]
-
-    if (ace_use_new_skia) {
-      deps += [ "$ace_flutter_engine_root:flutter_for_ng" ]
-    } else {
-      deps += [
-        "$ace_flutter_engine_root:third_party_flutter_engine_$platform",
-        "$ace_flutter_engine_root/skia:ace_skia_$platform",
-      ]
-    }
 
     defines += [ "ANDROID_PLATFORM" ]
   }

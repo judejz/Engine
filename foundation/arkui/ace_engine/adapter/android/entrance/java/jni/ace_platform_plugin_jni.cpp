@@ -15,7 +15,7 @@
 
 #include "adapter/android/entrance/java/jni/ace_platform_plugin_jni.h"
 
-#include "flutter/fml/platform/android/jni_weak_ref.h"
+#include "jni_weak_ref.h"
 #include "adapter/android/entrance/java/jni/jni_environment.h"
 #include "adapter/android/entrance/java/jni/native_window_surface.h"
 #include "base/log/event_report.h"

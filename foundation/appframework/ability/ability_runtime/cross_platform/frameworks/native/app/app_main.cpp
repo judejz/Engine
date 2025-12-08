@@ -18,6 +18,7 @@
 #include <cstddef>
 #include <memory>
 #include <string>
+#include "foundation/graphic/graphic_2d/rosen/modules/render_service_client/core/pipeline/rs_render_thread.h"
 
 #ifdef ANDROID_PLATFORM
 #include <EGL/egl.h>
@@ -66,9 +67,6 @@ namespace Media {
 void InitImageSourceformatAgentMap();
 void InitExifMetadatFormatterValueFormatConvertConfig();
 } // namespace Media
-namespace Rosen {
-void StartRSRenderThread();
-};
 
 namespace AbilityRuntime {
 namespace Platform {
@@ -289,12 +287,11 @@ void AppMain::DispatchOnCreate(const std::string& instanceName, const std::strin
         return;
     }
 
-    HILOG_DEBUG("PostTask: StartRSRenderThread");
     eventHandler_->PostTask([]() {
         HILOG_DEBUG("PostTask execute: StartRSRenderThread");
-        Keels::Rosen::StartRSRenderThread();
+        Rosen::RSRenderThread::Instance().Start();
     });
-    HILOG_DEBUG("PostTask: HandleDispatchOnCreate");
+
     auto task = [instanceName, params]() {
         HILOG_DEBUG("PostTask execute: HandleDispatchOnCreate");
         AppMain::GetInstance()->HandleDispatchOnCreate(instanceName, params);
