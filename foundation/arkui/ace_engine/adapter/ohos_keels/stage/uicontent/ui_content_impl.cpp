@@ -174,11 +174,6 @@ UIContentImpl::UIContentImpl(Keels::AbilityRuntime::Platform::Context* context)
 {
     CHECK_NULL_VOID(context);
     context_ = context->weak_from_this();
-    // if (CJUtils::IsCJFrontendContext(context)) {
-    //     LOGD("UIContentImpl cj");
-    //     context_ = context->weak_from_this();
-    //     return;
-    // }
 }
 
 void UIContentImpl::DestroyCallback() const

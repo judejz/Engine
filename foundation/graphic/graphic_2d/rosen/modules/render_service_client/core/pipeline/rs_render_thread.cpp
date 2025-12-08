@@ -164,28 +164,6 @@ RSRenderThread::~RSRenderThread()
 #endif
 }
 
-void StartRSRenderThread()
-{
-    RSRenderThread::Instance().Start();
-}
-
-#ifdef ROSEN_OHOS_KEELS
-void WaitForRSRenderThreadInit()
-{
-    RSRenderThread::Instance().WaitForInit();
-}
-
-void ResetRsRenderThreadWaitingFlag()
-{
-    RSRenderThread::Instance().ResetWaiting();
-}
-#endif
-
-void StopRSRenderThread()
-{
-    RSRenderThread::Instance().Stop();
-}
-
 void RSRenderThread::Start()
 {
     if (running_.load()) {
