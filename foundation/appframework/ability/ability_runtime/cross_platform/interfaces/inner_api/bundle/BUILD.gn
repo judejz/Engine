@@ -19,7 +19,7 @@ config("bundle_parser_config") {
     "//third_party/json/include",
     "${ability_runtime_cross_platform_path}/frameworks/native/base/bundle_parser/include",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/bundle",
-    "${ability_runtime_cross_platform_path}/interfaces/inner_api/error",
+    "//utils/c_utils/base/include"
   ]
 }
 
