@@ -23,7 +23,6 @@
 
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
-
 #include "frameworks/core/components_ng/pattern/web/web_pattern.h"
 #endif
 #include "base/geometry/dimension.h"
@@ -72,10 +71,6 @@
 #include "core/gestures/gesture_info.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
-#include "transaction/rs_transaction_proxy.h"
-#include "core/components_ng/pattern/text/text_layout_property.h"
-#include "core/components_ng/pattern/text/text_pattern.h"
-#include "foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/text/text_model_ng.h"
 
 namespace Keels::Ace {
     void OhosSetLocal();
@@ -473,47 +468,6 @@ RefPtr<FrameNode> ohosRoot;
 
 void OhosResetNodeId() {
     ElementRegister::GetInstance()->ResetUniqueId();
-}
-
-void OhosCreateFrameNodeTree() {
-    Keels::Ace::OhosSetLocal();
-    auto tp = AceType::MakeRefPtr<TextPattern>();
-    auto ohosRoot = ElementRegister::GetInstance()->GetUINodeById(0);
-    auto ohosStage = ElementRegister::GetInstance()->GetUINodeById(1);
-
-    auto text = FrameNode::CreateFrameNode("Text", 2, tp, false);
-    auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
-    textLayout->UpdateContent("Hello world");
-    TextModelNG::SetFontSize(text.GetRawPtr(), Dimension(100.0));
-    auto textPattern = text->GetPattern<TextPattern>();
-    textPattern->SetTextController(AceType::MakeRefPtr<TextController>());
-    textPattern->GetTextController()->SetPattern(WeakPtr(textPattern));
-    textPattern->ClearSelectionMenu();
-
-    auto pipeline = PipelineContext::GetCurrentContextSafely();
-    auto draggable = pipeline->GetDraggable<TextTheme>();
-    text->SetDraggable(draggable);
-    auto gestureHub = text->GetOrCreateGestureEventHub();
-    gestureHub->SetTextDraggable(true);
-
-    text->SetActive(true, true);
-    ohosStage->AddChild(text);
-
-    LayoutConstraintF textConstraint;
-    textConstraint.maxSize.SetWidth(1260);
-    textConstraint.maxSize.SetHeight(2506);
-    textConstraint.percentReference.SetWidth(1260);
-    textConstraint.percentReference.SetHeight(2506);
-    textConstraint.parentIdealSize.SetWidth(1260);
-    textConstraint.parentIdealSize.SetHeight(2506);
-    text->Measure(textConstraint);
-    text->Layout();
-    text->MarkNeedRender(true);
-
-    text->RebuildRenderContextTree();
-    ohosStage->RebuildRenderContextTree();
-    ohosRoot->RebuildRenderContextTree();
-    pipeline->FlushVsync(0,0);
 }
 
 void OhosInitializeRenderPipeline()

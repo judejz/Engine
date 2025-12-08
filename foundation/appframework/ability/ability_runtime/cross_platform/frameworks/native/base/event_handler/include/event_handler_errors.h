@@ -16,7 +16,7 @@
 #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_HANDLER_ERRORS_H
 #define BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_HANDLER_ERRORS_H
 
-#include "errors.h"
+#include "utils/c_utils/base/include/errors.h"
 
 namespace Keels {
 namespace AppExecFwk {
