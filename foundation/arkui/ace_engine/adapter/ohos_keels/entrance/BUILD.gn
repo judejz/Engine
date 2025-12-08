@@ -82,17 +82,7 @@ template("ace_common_source_set") {
     ]
 
     if (target_os == "ohos_keels") {
-      # deps += ["//third_party/curl:curl"]       # source codes integration
       deps += ["//third_party/curl:curl_shared"]  # dynamic library integration
-    }
-
-    if (ace_use_new_skia) {
-      deps += [ "$ace_flutter_engine_root:flutter_for_ng" ]
-    } else {
-      deps += [
-        "$ace_flutter_engine_root:third_party_flutter_engine_$platform",
-        "$ace_flutter_engine_root/skia:ace_skia_$platform",
-      ]
     }
 
     if (defined(config.enable_rosen_backend) && config.enable_rosen_backend) {
