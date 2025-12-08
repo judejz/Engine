@@ -1,6 +1,6 @@
 #include "window_view.h"
 
-#include "base/log/log.h"
+#include "render_service_client/core/pipeline/rs_render_thread.h"
 
 extern std::thread::id g_mainThreadId;
 
@@ -109,7 +109,7 @@ void WindowViewManager::OnSurfaceCreated(OH_NativeXComponent* component, void* w
     rsWindow->SetUIContent("EntryView", false, nullptr, false);
     rsWindow->CreateSurfaceNode(window);
     Keels::Ace::NG::OhosInitializeRenderPipeline();
-    Keels::Rosen::WaitForRSRenderThreadInit();
+    Rosen::RSRenderThread::Instance().WaitForInit();
     auto it = GetInstance().componentToWindowViewMap_.find(component);
     if (it == GetInstance().componentToWindowViewMap_.end() || it->second == nullptr) {
         LOGE(
