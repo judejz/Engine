@@ -19,7 +19,7 @@
 #include <map>
 #include <memory>
 #include <optional>
-#include <parcel.h>
+#include <utils/c_utils/base/include/parcel.h>
 #include <thread>
 
 #include "common/rs_common_def.h"

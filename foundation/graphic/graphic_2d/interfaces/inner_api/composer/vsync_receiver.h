@@ -16,17 +16,16 @@
 #ifndef VSYNC_VSYNC_RECEIVER_H
 #define VSYNC_VSYNC_RECEIVER_H
 
-#include <refbase.h>
-#include "ivsync_connection.h"
-#include "file_descriptor_listener.h"
-
 #include <atomic>
 #include <functional>
 #include <memory>
 #include <mutex>
+#include <refbase.h>
 #include <stdint.h>
 #include <string>
 #include <vector>
+
+#include "file_descriptor_listener.h"
 
 #undef __OHOS__
 

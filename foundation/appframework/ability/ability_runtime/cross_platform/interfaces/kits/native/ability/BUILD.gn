@@ -32,6 +32,7 @@ config("abilitykit_native_config") {
     "${ability_runtime_cross_platform_path}/interfaces/kits/native/appkit",
     "${ability_runtime_cross_platform_path}/interfaces/kits/native/appkit/ability_delegator",
     "${ability_runtime_cross_platform_path}/frameworks/native/base/bundle_parser/include",
+    #"//foundation/graphic/graphic_surface/interfaces/inner_api/surface"
   ]
 
   if (target_os == "android") {
