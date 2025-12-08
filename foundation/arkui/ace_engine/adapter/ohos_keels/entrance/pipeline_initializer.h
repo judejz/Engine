@@ -13,14 +13,14 @@
  * limitations under the License.
  */
 
-#ifndef FOUNDATION_ACE_ADAPTER_OHOS_KEELS_ENTRANCE_PIPELINE_INITIALIZER_H
-#define FOUNDATION_ACE_ADAPTER_OHOS_KEELS_ENTRANCE_PIPELINE_INITIALIZER_H
+#ifndef PIPELINE_INITIALIZER_H
+#define PIPELINE_INITIALIZER_H
 
 #include <string>
 #include <uv.h>
 
 namespace Keels::Ace::Platform {
-class PipelineInitializer {
+class KeelsPipelineInitializer {
 public:
     /**
     * @brief 设置Module级缓存路径
@@ -41,4 +41,4 @@ public:
     static void SetUVLoop(uv_loop_t* loop);
 };
 } // Keels::Ace::Platform
-#endif // FOUNDATION_ACE_ADAPTER_OHOS_KEELS_ENTRANCE_PIPELINE_INITIALIZER_H
+#endif // PIPELINE_START_API_H

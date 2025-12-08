@@ -17,10 +17,11 @@
 #define UDMF_ERROR_CODE_H
 
 #include <cstdint>
-#include <errors.h>
 #include <map>
 #include <string>
 #include <unordered_map>
+
+#include "errors.h"
 
 namespace Keels {
 namespace UDMF {
