@@ -19,10 +19,11 @@ config("appkit_native_config") {
   include_dirs = [
     "//utils/global/resource_management/interfaces/inner_api/include",
     "//utils/global/resource_management/frameworks/resmgr/include",
-    "//third_party/flutter/engine",
+    "//utils/c_utils/base/include",
     "//third_party/json/include",
     "//foundation/arkui/interfaces/inner_api/cjffi/cj_ffi",
     "//foundation/arkui/interfaces/inner_api/cjffi/native",
+    "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
     "${ability_runtime_cross_platform_path}/frameworks/cj/ffi/application_context/include",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/app_manager",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/bundle",
@@ -66,6 +67,8 @@ template("ability_runtime_appkit_native") {
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/cjruntime:cjruntime_config",
       "${ability_runtime_cross_platform_path}/interfaces/kits/native/ability:abilitykit_native_config",
+      "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:render_service_client_config",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics:2d_graphics_config"
     ]
 
     defines = []
@@ -77,7 +80,6 @@ template("ability_runtime_appkit_native") {
       "${ability_runtime_cross_platform_path}/frameworks/native/app/ability_stage.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/ability_stage_context.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/app_main.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/app/pipeline_start.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/application.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/application_context.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/stage_asset_manager.cpp",

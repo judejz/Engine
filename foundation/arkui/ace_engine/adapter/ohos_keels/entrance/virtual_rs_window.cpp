@@ -187,28 +187,11 @@ bool g_IsFullScreen = false;
 bool g_IsStatusBarHide = false;
 bool g_IsNavigationIndicatorShow = false;
 
-std::shared_ptr<Window> ohosWindow;
-
-void CreateOhosWindow(void* window, uint64_t width, uint64_t height)
-{
-    ohosWindow = Window::Create("dev.cjmp.example", 0x000F0000);
-    // [TODO] SetUIContent is a sub process of HandleDispatchOnForeground, maybe remove it later
-    ohosWindow->SetUIContent("EntryView", false, nullptr, false);
-    ohosWindow->CreateSurfaceNode(window);
-    // [TODO] call the function below in 'ohosOnSurfaceChanged'
-    ohosWindow->NotifySurfaceChanged(width, height, Keels::Ace::SystemProperties::GetResolution());
-}
-
-void DestroyOhosWindow()
-{
-    ohosWindow->Destroy();
-}
-
 Window::Window(std::shared_ptr<AbilityRuntime::Platform::Context> context, uint32_t windowId)
-    : windowId_(windowId), context_(context), brightness_(0.0f)
+    : windowId_(windowId), brightness_(0.0f), context_(context)
 {}
 
-Window::Window(std::shared_ptr<AbilityRuntime::Platform::Context> context) : context_(context), brightness_(0.0f) {}
+Window::Window(std::shared_ptr<AbilityRuntime::Platform::Context> context) :brightness_(0.0f), context_(context) {}
 
 Window::~Window()
 {
@@ -1082,15 +1065,6 @@ int32_t QueryPointerSourceType(OH_NativeXComponent* component, int32_t pointerId
 }
 
 } // namespace
-
-bool ProcessOhosPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent)
-{
-    if (!ohosWindow) {
-        LOGE("ohosWindow is nullptr");
-        return false;
-    }
-    return ohosWindow->ProcessPointerEvent(component, touchEvent);
-}
 
 bool Window::ProcessPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent)
 {

@@ -30,7 +30,6 @@
 #include "common/rs_thread_handler.h"
 #include "common/rs_thread_looper.h"
 #include "jank_detector/rs_jank_detector.h"
-#include "pipeline/rs_canvas_render_node.h"
 #include "pipeline/rs_render_thread_visitor.h"
 #include "platform/drawing/rs_vsync_client.h"
 #ifdef NEW_RENDER_CONTEXT
@@ -68,6 +67,7 @@ public:
     {
         return renderContext_;
     }
+
     std::shared_ptr<DrawingContext> GetDrawingContext() const
     {
         return drawingContext_;
@@ -78,26 +78,32 @@ public:
         return renderContext_;
     }
 #endif
+
     RSContext& GetContext()
     {
         return *context_;
     }
+
     const RSContext& GetContext() const
     {
         return *context_;
     }
+
     uint64_t GetUITimestamp() const
     {
         return uiTimestamp_;
     }
+
     void SetHighContrast(bool enabled)
     {
         isHighContrastEnabled_ = enabled;
     }
+
     bool isHighContrastEnabled() const
     {
         return isHighContrastEnabled_;
     }
+
     void SetCacheDir(const std::string& filePath)
     {
         cacheDir_ = filePath;
@@ -126,7 +132,6 @@ public:
         }
     }
 
-#ifdef ROSEN_OHOS_KEELS
     void ResetWaiting()
     {
         waitInitPromise_ = std::make_shared<std::promise<bool>>();
@@ -143,7 +148,6 @@ public:
     {
         waitInitPromise_->set_value(true);
     }
-#endif
 
 private:
     RSRenderThread();
@@ -214,11 +218,8 @@ private:
 #ifdef ROSEN_PREVIEW
     std::atomic_bool isRunning_ = false;
 #endif
-
-#ifdef ROSEN_OHOS_KEELS
     std::shared_ptr<std::promise<bool>> waitInitPromise_;
     std::shared_ptr<std::shared_future<bool>> waitInitFuture_;
-#endif
 };
 } // namespace Rosen
 } // namespace Keels
