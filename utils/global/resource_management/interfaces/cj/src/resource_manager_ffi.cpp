@@ -14,8 +14,8 @@
  */
 
 #include "resource_manager_ffi.h"
-#include "utils.h"
 #include <vector>
+#include "utils.h"
 
 using namespace Keels::FFI;
 using namespace Keels::Global::Resource;
@@ -76,21 +76,8 @@ int32_t CJ_CloseRawFd(int64_t id, const char* path)
     return instance->CloseRawFd(path);
 }
 
-int32_t CJ_GetRawFd(int64_t id, const char* rawFileName, ResourceManager::RawFileDescriptor& descriptor)
-{
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    return instance->GetRawFd(rawFileName, descriptor);
-}
-
 void CopyUI8Arr(RetDataCArrUI8& ret, std::unique_ptr<uint8_t[]>& data, size_t len)
 {
-    if (len <= 0) {
-        LOGE("Wrong data size!")
-        return;
-    }
     uint8_t* outValue = static_cast<uint8_t*>(malloc(sizeof(uint8_t) * len));
     if (outValue == nullptr) {
         ret.code = RState::ERROR;
@@ -136,24 +123,6 @@ RetDataCArrString CJ_GetRawFileList(int64_t id, const char* path)
     }
     ret.data = VectorToCArrString(value, ret.code);
     return ret;
-}
-
-int32_t CJ_AddResource(int64_t id, const char* path)
-{
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    return instance->AddResource(path);
-}
-
-int32_t CJ_RemoveResource(int64_t id, const char* path)
-{
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    return instance->RemoveResource(path);
 }
 
 RetDataCString CJ_GetPluralStringValue(int64_t id, uint32_t resId, int64_t num)
@@ -205,24 +174,6 @@ RetDataCString CJ_GetPluralStringValueByResource(int64_t id, CResource resource,
     return ret;
 }
 
-RetDataCString CJ_GetPluralStringByName(int64_t id, const char* name, int64_t quantity)
-{
-    LOGI("CJ_GetPluralStringValue start");
-    RetDataCString ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = nullptr };
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        LOGE("ResourceManager instance not exist %{public}" PRId64, id);
-        return ret;
-    }
-    std::string value;
-    ret.code = instance->GetPluralStringValue(name, quantity, value);
-    if (ret.code != RState::SUCCESS) {
-        return ret;
-    }
-    ret.data = ::Utils::MallocCString(value);
-    return ret;
-}
-
 RetDataCArrString CJ_GetStringArrayValue(int64_t id, uint32_t resId)
 {
     RetDataCArrString ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = { .head = nullptr, .size = 0 } };
@@ -262,24 +213,6 @@ RetDataCArrString CJ_GetStringArrayValueByResource(int64_t id, CResource resourc
     ret.code = resMgr->GetStringArrayById(resId, value);
     if (ret.code != RState::SUCCESS) {
         LOGE("ResourceManagerImpl::GetStringArrayById failed %{public}" PRIu32, ret.code);
-        return ret;
-    }
-    ret.data = VectorToCArrString(value, ret.code);
-    return ret;
-}
-
-RetDataCArrString CJ_GetStringArrayByName(int64_t id, const char* name)
-{
-    LOGI("CJ_GetStringArrayByName start");
-    RetDataCArrString ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = { .head = nullptr, .size = 0 } };
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        LOGE("ResourceManager instance not exist %{public}" PRId64, id);
-        return ret;
-    }
-    std::vector<std::string> value;
-    ret.code = instance->GetStringArrayByName(name, value);
-    if (ret.code != RState::SUCCESS) {
         return ret;
     }
     ret.data = VectorToCArrString(value, ret.code);
@@ -349,177 +282,6 @@ RetDataCString CJ_GetStringByName(int64_t id, const char* name)
     }
     ret.data = ::Utils::MallocCString(value);
     return ret;
-}
-
-int32_t CJ_GetColorByName(int64_t id, const char* name, uint32_t& data)
-{
-    LOGI("CJ_GetColorByName start");
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        LOGE("ResourceManager instance not exist %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    return instance->GetColorByName(name, data);
-}
-
-int32_t CJ_GetColor(int64_t id, uint32_t resId, uint32_t& data)
-{
-    LOGI("CJ_GetColor start");
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        LOGE("ResourceManager instance not exist %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    return instance->GetColorById(resId, data);
-}
-
-int32_t CJ_GetColorByResource(int64_t id, CResource resource, uint32_t& data)
-{
-    LOGI("CJ_GetColorByResource start");
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        LOGE("ResourceManager instance not exist %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
-        .moduleName = std::string(resource.moduleName),
-        .id = resource.id };
-    std::shared_ptr<ResourceManager> resMgr = nullptr;
-    int32_t resId = 0;
-    if (!instance->GetHapResourceManager(res, resMgr, resId)) {
-        LOGE("ResourceManager CJ_GetColorByResource failed at "
-             "GetHapResourceManager");
-        return RState::ERROR_CODE_RES_NOT_FOUND_BY_ID;
-    }
-    return resMgr->GetColorById(resId, data);
-}
-
-int32_t CJ_GetBoolean(int64_t id, uint32_t resId, bool& data)
-{
-    LOGI("CJ_GetBoolean start");
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        LOGE("ResourceManager instance not exist %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    return instance->GetBooleanById(resId, data);
-}
-
-int32_t CJ_GetBooleanByResource(int64_t id, CResource resource, bool& data)
-{
-    LOGI("CJ_GetBoolean start");
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        LOGE("ResourceManager instance not exist %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
-        .moduleName = std::string(resource.moduleName),
-        .id = resource.id };
-    std::shared_ptr<ResourceManager> resMgr = nullptr;
-    int32_t resId = 0;
-    if (!instance->GetHapResourceManager(res, resMgr, resId)) {
-        LOGE("ResourceManager CJ_GetBooleanByResource failed at "
-             "GetHapResourceManager");
-        return RState::ERROR_CODE_RES_NOT_FOUND_BY_ID;
-    }
-    return resMgr->GetBooleanById(resId, data);
-}
-
-int32_t CJ_GetBooleanByName(int64_t id, const char* name, bool& data)
-{
-    LOGI("CJ_GetBooleanByName start");
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        LOGE("ResourceManager instance not exist %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    return instance->GetBooleanByName(name, data);
-}
-
-int32_t CJ_GetNumber(int64_t id, uint32_t resId, RetGetNumber& data)
-{
-    LOGI("CJ_GetNumber start");
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        LOGE("ResourceManager instance not exist %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    data.isInt = true;
-    auto state = instance->GetIntegerById(resId, data.intValue);
-    if (state != SUCCESS_CODE) {
-        state = instance->GetFloatById(resId, data.floatValue);
-        data.isInt = false;
-    }
-    return state;
-}
-
-int32_t CJ_GetNumberByResource(int64_t id, CResource resource, RetGetNumber& data)
-{
-    LOGI("CJ_GetNumber start");
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        LOGE("ResourceManager instance not exist %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    Keels::Global::Resource::ResourceManager::Resource res = { .bundleName = std::string(resource.bundleName),
-        .moduleName = std::string(resource.moduleName),
-        .id = resource.id };
-    std::shared_ptr<ResourceManager> resMgr = nullptr;
-    int32_t resId = 0;
-    if (!instance->GetHapResourceManager(res, resMgr, resId)) {
-        LOGE("ResourceManager CJ_GetNumberByResource failed at "
-             "GetHapResourceManager");
-        return RState::ERROR_CODE_RES_NOT_FOUND_BY_ID;
-    }
-    data.isInt = true;
-    auto state = instance->GetIntegerById(resId, data.intValue);
-    if (state != SUCCESS_CODE) {
-        state = instance->GetFloatById(resId, data.floatValue);
-        data.isInt = false;
-    }
-    return state;
-}
-
-int32_t CJ_GetNumberByName(int64_t id, const char* name, RetGetNumber& data)
-{
-    LOGI("CJ_GetNumberByName start");
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        LOGE("ResourceManager instance not exist %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    data.isInt = true;
-    auto state = instance->GetIntegerByName(name, data.intValue);
-    if (state != SUCCESS_CODE) {
-        state = instance->GetFloatByName(name, data.floatValue);
-        data.isInt = false;
-    }
-    return state;
-}
-
-int32_t CJ_GetConfiguration(int64_t id, Keels::Resource::Configuration& cfg)
-{
-    LOGI("CJ_GetConfiguration start");
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        LOGE("ResourceManager instance not exist %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    instance->GetConfiguration(cfg);
-    return SUCCESS_CODE;
-}
-
-int32_t CJ_GetDeviceCapability(int64_t id, Keels::Resource::DeviceCapability& deviceCapability)
-{
-    LOGI("CJ_GetDeviceCapability start");
-    auto instance = FFIData::GetData<ResourceManagerImpl>(id);
-    if (!instance) {
-        LOGE("ResourceManager instance not exist %{public}" PRId64, id);
-        return ERR_INVALID_INSTANCE_CODE;
-    }
-    instance->GetDeviceCapability(deviceCapability);
-    return SUCCESS_CODE;
 }
 
 RetDataCArrUI8 CJ_GetMediaByName(int64_t id, const char* resName, uint32_t density)

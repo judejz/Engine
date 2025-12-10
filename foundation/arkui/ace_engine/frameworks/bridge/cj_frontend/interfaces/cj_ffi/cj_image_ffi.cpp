@@ -51,8 +51,6 @@ void FfiOHOSAceFrameworkImageCreateWithUrl(const char* url)
 
 void FfiOHOSAceFrameworkImageCreateWithPixelMap(int64_t id)
 {
-    std::string bundleName;
-    std::string moduleName;
     auto instance = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(id);
     if (!instance) {
         LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
@@ -84,19 +82,6 @@ void FfiOHOSAceFrameworkImageSetAlt(const char* url)
     std::string bundleName;
     std::string moduleName;
     ImageModel::GetInstance()->SetAlt(ImageSourceInfo { url, bundleName, moduleName });
-}
-
-void FfiOHOSAceFrameworkImageSetAltWithPixelMap(int64_t pixelMapId)
-{
-    //     auto instance = Keels::FFI::FFIData::GetData<Keels::Media::PixelMapImpl>(pixelMapId);
-    //     if (!instance) {
-    //         LOGE("[PixelMap] instance not exist %{public}" PRId64, pixelMapId);
-    //         return;
-    //     }
-    //     std::shared_ptr<Keels::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
-    //     RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
-    //     auto srcInfo = ImageSourceInfo(pixelMapRef);
-    //     ImageModel::GetInstance()->SetAlt(srcInfo);
 }
 
 CJ_EXPORT void FfiOHOSAceFrameworkImageSetBorderRadius()
