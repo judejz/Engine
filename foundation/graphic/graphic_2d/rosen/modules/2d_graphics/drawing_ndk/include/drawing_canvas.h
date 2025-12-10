@@ -102,7 +102,7 @@ KEELS_EXPORT void Keels_Drawing_CanvasBind(Keels_Drawing_Canvas*, Keels_Drawing_
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasAttachPen(Keels_Drawing_Canvas*, const Keels_Drawing_Pen*);
+KEELS_EXPORT void Keels_Drawing_CanvasAttachPen(Keels_Drawing_Canvas*, const Keels_Drawing_Pen*);
 
 /**
  * @brief Detaches the pen from a canvas so that the canvas will not use the style
@@ -113,7 +113,7 @@ void Keels_Drawing_CanvasAttachPen(Keels_Drawing_Canvas*, const Keels_Drawing_Pe
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasDetachPen(Keels_Drawing_Canvas*);
+KEELS_EXPORT void Keels_Drawing_CanvasDetachPen(Keels_Drawing_Canvas*);
 
 /**
  * @brief Attaches a brush to a canvas so that the canvas will use the style and color of the brush to fill in a shape.
@@ -135,7 +135,7 @@ KEELS_EXPORT void Keels_Drawing_CanvasAttachBrush(Keels_Drawing_Canvas*, const K
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasDetachBrush(Keels_Drawing_Canvas*);
+KEELS_EXPORT void Keels_Drawing_CanvasDetachBrush(Keels_Drawing_Canvas*);
 
 /**
  * @brief Saves the current canvas status (canvas matrix) to the top of the stack.
@@ -204,7 +204,7 @@ void Keels_Drawing_CanvasRestoreToCount(Keels_Drawing_Canvas*, uint32_t saveCoun
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_CanvasDrawLine(Keels_Drawing_Canvas*, float x1, float y1, float x2, float y2);
+KEELS_EXPORT void Keels_Drawing_CanvasDrawLine(Keels_Drawing_Canvas*, float x1, float y1, float x2, float y2);
 
 /**
  * @brief Draws a path.
@@ -525,7 +525,7 @@ Keels_Drawing_ErrorCode Keels_Drawing_CanvasClipRegion(
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_CanvasRotate(Keels_Drawing_Canvas*, float degrees, float px, float py);
+KEELS_EXPORT void Keels_Drawing_CanvasRotate(Keels_Drawing_Canvas*, float degrees, float px, float py);
 
 /**
  * @brief Translates by dx along the x-axis and dy along the y-axis.
@@ -537,7 +537,7 @@ void Keels_Drawing_CanvasRotate(Keels_Drawing_Canvas*, float degrees, float px, 
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_CanvasTranslate(Keels_Drawing_Canvas*, float dx, float dy);
+KEELS_EXPORT void Keels_Drawing_CanvasTranslate(Keels_Drawing_Canvas*, float dx, float dy);
 
 /**
  * @brief Scales by sx on the x-axis and sy on the y-axis.
@@ -549,7 +549,7 @@ void Keels_Drawing_CanvasTranslate(Keels_Drawing_Canvas*, float dx, float dy);
  * @since 11
  * @version 1.0
  */
-void Keels_Drawing_CanvasScale(Keels_Drawing_Canvas*, float sx, float sy);
+KEELS_EXPORT void Keels_Drawing_CanvasScale(Keels_Drawing_Canvas*, float sx, float sy);
 
 /**
  * @brief Skew by sx on the x-axis and sy on the y-axis.
