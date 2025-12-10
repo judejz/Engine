@@ -201,7 +201,7 @@ KEELS_EXPORT void Keels_Drawing_SetTextStyleFontSize(Keels_Drawing_TextStyle* st
 #endif
 }
 
-void Keels_Drawing_SetTextStyleFontWeight(Keels_Drawing_TextStyle* style, int fontWeight)
+KEELS_EXPORT void Keels_Drawing_SetTextStyleFontWeight(Keels_Drawing_TextStyle* style, int fontWeight)
 {
     FontWeight rosenFontWeight;
     switch (fontWeight) {
@@ -252,7 +252,7 @@ void Keels_Drawing_SetTextStyleFontWeight(Keels_Drawing_TextStyle* style, int fo
 #endif
 }
 
-void Keels_Drawing_SetTextStyleBaseLine(Keels_Drawing_TextStyle* style, int baseline)
+KEELS_EXPORT void Keels_Drawing_SetTextStyleBaseLine(Keels_Drawing_TextStyle* style, int baseline)
 {
     TextBaseline rosenBaseLine;
     switch (baseline) {
@@ -348,7 +348,7 @@ KEELS_EXPORT void Keels_Drawing_SetTextStyleFontFamilies(
 #endif
 }
 
-void Keels_Drawing_SetTextStyleFontStyle(Keels_Drawing_TextStyle* style, int fontStyle)
+KEELS_EXPORT void Keels_Drawing_SetTextStyleFontStyle(Keels_Drawing_TextStyle* style, int fontStyle)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     rosen::FontStyle rosenFontStyle;
@@ -386,7 +386,7 @@ void Keels_Drawing_SetTextStyleFontStyle(Keels_Drawing_TextStyle* style, int fon
 #endif
 }
 
-void Keels_Drawing_SetTextStyleLocale(Keels_Drawing_TextStyle* style, const char* locale)
+KEELS_EXPORT void Keels_Drawing_SetTextStyleLocale(Keels_Drawing_TextStyle* style, const char* locale)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     ConvertToOriginalText<TextStyle>(style)->locale_ = locale;
@@ -606,7 +606,7 @@ bool Keels_Drawing_TypographyDidExceedMaxLines(Keels_Drawing_Typography* typogra
     return ConvertToOriginalText<Typography>(typography)->DidExceedMaxLines();
 }
 
-Keels_Drawing_TextBox* Keels_Drawing_TypographyGetRectsForRange(Keels_Drawing_Typography* typography, size_t start,
+KEELS_EXPORT Keels_Drawing_TextBox* Keels_Drawing_TypographyGetRectsForRange(Keels_Drawing_Typography* typography, size_t start,
     size_t end, Keels_Drawing_RectHeightStyle heightStyle, Keels_Drawing_RectWidthStyle widthStyle)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
@@ -657,7 +657,7 @@ float Keels_Drawing_GetLeftFromTextBox(Keels_Drawing_TextBox* textbox, int index
 #endif
 }
 
-float Keels_Drawing_GetRightFromTextBox(Keels_Drawing_TextBox* textbox, int index)
+KEELS_EXPORT float Keels_Drawing_GetRightFromTextBox(Keels_Drawing_TextBox* textbox, int index)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     std::vector<TypographyProperties::TextBox>* textboxVector =
@@ -697,7 +697,7 @@ float Keels_Drawing_GetTopFromTextBox(Keels_Drawing_TextBox* textbox, int index)
 #endif
 }
 
-float Keels_Drawing_GetBottomFromTextBox(Keels_Drawing_TextBox* textbox, int index)
+KEELS_EXPORT float Keels_Drawing_GetBottomFromTextBox(Keels_Drawing_TextBox* textbox, int index)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     std::vector<TypographyProperties::TextBox>* textboxVector =

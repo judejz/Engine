@@ -51,7 +51,7 @@ extern "C" {
  * @since 8
  * @version 1.0
  */
-Keels_Drawing_Pen* Keels_Drawing_PenCreate(void);
+KEELS_EXPORT Keels_Drawing_Pen* Keels_Drawing_PenCreate(void);
 
 /**
  * @brief Creates an <b>Keels_Drawing_Pen</b> copy object.
@@ -72,7 +72,7 @@ Keels_Drawing_Pen* Keels_Drawing_PenCopy(Keels_Drawing_Pen*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_PenDestroy(Keels_Drawing_Pen*);
+KEELS_EXPORT void Keels_Drawing_PenDestroy(Keels_Drawing_Pen*);
 
 /**
  * @brief Checks whether anti-aliasing is enabled for a pen. If anti-aliasing is enabled,
@@ -97,7 +97,7 @@ bool Keels_Drawing_PenIsAntiAlias(const Keels_Drawing_Pen*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_PenSetAntiAlias(Keels_Drawing_Pen*, bool);
+KEELS_EXPORT void Keels_Drawing_PenSetAntiAlias(Keels_Drawing_Pen*, bool);
 
 /**
  * @brief Obtains the color of a pen. The color is used by the pen to outline a shape.
@@ -119,7 +119,7 @@ uint32_t Keels_Drawing_PenGetColor(const Keels_Drawing_Pen*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_PenSetColor(Keels_Drawing_Pen*, uint32_t color);
+KEELS_EXPORT void Keels_Drawing_PenSetColor(Keels_Drawing_Pen*, uint32_t color);
 
 /**
  * @brief Obtains the alpha of a pen. The alpha is used by the pen to outline a shape.
@@ -163,7 +163,7 @@ float Keels_Drawing_PenGetWidth(const Keels_Drawing_Pen*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_PenSetWidth(Keels_Drawing_Pen*, float width);
+KEELS_EXPORT void Keels_Drawing_PenSetWidth(Keels_Drawing_Pen*, float width);
 
 /**
  * @brief Obtains the stroke miter limit of a polyline drawn by a pen.
@@ -191,7 +191,7 @@ float Keels_Drawing_PenGetMiterLimit(const Keels_Drawing_Pen*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_PenSetMiterLimit(Keels_Drawing_Pen*, float miter);
+KEELS_EXPORT void Keels_Drawing_PenSetMiterLimit(Keels_Drawing_Pen*, float miter);
 
 /**
  * @brief Enumerates line cap styles of a pen. The line cap style defines
@@ -237,7 +237,7 @@ Keels_Drawing_PenLineCapStyle Keels_Drawing_PenGetCap(const Keels_Drawing_Pen*);
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_PenSetCap(Keels_Drawing_Pen*, Keels_Drawing_PenLineCapStyle);
+KEELS_EXPORT void Keels_Drawing_PenSetCap(Keels_Drawing_Pen*, Keels_Drawing_PenLineCapStyle);
 
 /**
  * @brief Enumerates pen line join styles. The line join style defines
@@ -278,7 +278,7 @@ Keels_Drawing_PenLineJoinStyle Keels_Drawing_PenGetJoin(const Keels_Drawing_Pen*
  * @since 8
  * @version 1.0
  */
-void Keels_Drawing_PenSetJoin(Keels_Drawing_Pen*, Keels_Drawing_PenLineJoinStyle);
+KEELS_EXPORT void Keels_Drawing_PenSetJoin(Keels_Drawing_Pen*, Keels_Drawing_PenLineJoinStyle);
 
 /**
  * @brief Sets the shaderEffect for a pen.

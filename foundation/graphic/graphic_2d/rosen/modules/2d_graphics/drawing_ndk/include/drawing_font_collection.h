@@ -53,7 +53,7 @@ extern "C" {
  * @since 8
  * @version 1.0
  */
-Keels_Drawing_FontCollection* Keels_Drawing_CreateFontCollection(void);
+KEELS_EXPORT Keels_Drawing_FontCollection* Keels_Drawing_CreateFontCollection(void);
 
 /**
  * @brief Creates an <b>Keels_Drawing_FontCollection</b> object with shared usage between
