@@ -14,8 +14,8 @@
  */
 
 #include "resource_manager_ffi.h"
-#include "utils.h"
 #include <vector>
+#include "utils.h"
 
 using namespace Keels::FFI;
 using namespace Keels::Global::Resource;

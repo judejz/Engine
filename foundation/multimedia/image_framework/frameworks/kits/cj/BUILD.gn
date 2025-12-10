@@ -76,6 +76,14 @@ ohos_source_set("cj_image_ffi") {
     defines += [ "PREVIEWER" ]
     sources = [ "src/cj_image_mock.cpp" ]
   }
+  
+  if (is_ios) {
+    defines += [ "IOS_PLATFORM" ]
+  }
+
+  if (is_android) {
+    defines += [ "ANDROID_PLATFORM" ]
+  }
 
   if (is_ohos) {
     defines += [ "OHOS_PLATFORM" ]
