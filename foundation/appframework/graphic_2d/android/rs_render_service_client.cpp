@@ -37,7 +37,11 @@ std::shared_ptr<RSSurface> RSRenderServiceClient::CreateNodeAndSurface(const RSS
 class VSyncReceiverAndroid : public VSyncReceiver {
 public:
     VSyncReceiverAndroid(const std::shared_ptr<Keels::AppExecFwk::EventHandler> handler) : handler_(handler) {}
-    ~VSyncReceiverAndroid() = default;
+    ~VSyncReceiverAndroid()
+    {
+        client_ = nullptr;
+        handler_ = nullptr;
+    }
     VsyncError Init() override
     {
         client_ = RSVsyncClient::Create();
