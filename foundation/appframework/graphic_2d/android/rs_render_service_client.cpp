@@ -58,14 +58,19 @@ public:
             return GSERROR_NOT_INIT;
         }
 
-        auto func = [callback, this](int64_t time, int64_t frameCount) {
-            handler_->PostTask([callback, time, frameCount]() {
-                if (callback.callbackWithId_) {
-                    callback.callbackWithId_(time, frameCount, callback.userData_);
-                } else {
-                    callback.callback_(time, callback.userData_);
-                }
-            });
+        auto func = [callback, weakHandler = std::weak_ptr<AppExecFwk::EventHandler>(handler_)](int64_t time, int64_t frameCount) {
+            if (auto handler = weakHandler.lock()) {
+                handler->PostTask([callback, time, frameCount]() {
+                    if (callback.callbackWithId_) {
+                        callback.callbackWithId_(time, frameCount, callback.userData_);
+                    } else {
+                        callback.callback_(time, callback.userData_);
+                    }
+                });
+            }
+            else {
+                ROSEN_LOGW("[FIX_TRY] RequestNextVSync: handler 已销毁");
+            }
         };
         client_->SetVsyncCallback(func);
         client_->RequestNextVsync();
