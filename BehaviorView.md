@@ -59,25 +59,113 @@ The threading model is designed to sit *on top* of the host system rather than f
 ## Key Logical Flows (Sequence)
 
 ### Flow 1: Startup & Initialization
-1.  **OS** launches App -> `Ability::OnCreate`.
-2.  `Ability` creates `Window`.
-3.  `Ability` creates `UIContent` and binds it to `Window`.
-4.  `UIContent` initializes `AceContainer`.
-5.  `AceContainer` spins up `TaskExecutor` threads and creates `PipelineContext`.
-6.  `PipelineContext` loads the `Frontend` (e.g., loads the JS Bundle).
+
+This flow establishes the connection between the OS Window and the Engine's Rendering Pipeline.
+
+**Key Functions:**
+*   **Event Loop**: `PlatformEventRunner` distributes events from the OS (e.g., Android Looper).
+*   **Lifecycle**: `AppMain` -> `Application` -> `AbilityStage` -> `CJAbility::OnForeground`.
+*   `Window::SetUIContent`: The orchestration layer that connects the OS window to the ArkUI engine.
+*   `UIContentImpl::Initialize`: Initializes the engine instance and binds it to the window.
+*   `AceContainerSG::AttachView`: Binds the OS Window to the Engine. (SG = Scene Graph)
+*   `PipelineContext::SetupRootElement`: Creates the Root Node of the Component Tree.
+*   `CJFrontend::RunPage`: Loads the application logic.
+
+```mermaid
+sequenceDiagram
+    participant OS as OS Event Loop (Android Looper)
+    participant Runner as PlatformEventRunner
+    participant App as AppMain/Application
+    participant Ability as CJAbility
+    participant Window as Window (Rosen)
+    participant UIContent as UIContentImpl
+    participant Container as AceContainerSG
+    participant Pipeline as PipelineContext (NG)
+    participant Frontend as Frontend (CJ)
+
+    OS->>Runner: pollInner() -> Run()
+    Runner->>App: DistributeEvent() -> DispatchOnForeground()
+    App->>Ability: OnForeground()
+    Ability->>Window: SetUIContent(window)
+    Window->>UIContent: UIContentImpl::Initialize(window, url)
+    UIContent->>Container: AceContainerSG::CreateContainer()
+    UIContent->>Container: AceContainerSG::SetView(window)
+    Container->>Container: AceContainerSG::AttachView()
+    Container->>Pipeline: new PipelineContext()
+    Container->>Pipeline: PipelineContext::SetupRootElement()
+    Pipeline->>Pipeline: Create RootNode & AttachToMainTree()
+    Container->>Frontend: CJFrontend::AttachPipelineContext()
+    UIContent->>Container: AceContainerSG::RunPage(url)
+    Container->>Frontend: CJFrontend::RunPage(url)
+    Frontend->>Pipeline: Build Component Tree
+```
 
 ### Flow 2: The "Frame" Loop (Rendering)
-1.  **VSync** signal arrives from OS -> `Window`.
-2.  `Window` notifies `PipelineContext`.
-3.  `PipelineContext` triggers **Flush**:
-    *   **FlushBuild**: Run JS/Native code to update the Element Tree.
-    *   **FlushLayout**: Recalculate positions for dirty nodes in the Render Tree.
-    *   **FlushRender**: Record drawing commands.
-4.  Commands are sent to the `GPU Thread` for rasterization.
+
+Driven by VSync, this loop updates the state, calculates layout, and produces drawing commands.
+
+**Key Functions:**
+*   `PipelineContext::FlushVsync`: Main loop driver.
+*   `PipelineContext::FlushBuild`: Re-builds dirty parts of the Component Tree.
+*   `UITaskScheduler::FlushLayoutTask`: Executes `Measure` and `Layout` on dirty nodes.
+*   `UITaskScheduler::FlushRenderTask`: Records drawing commands (`PaintWrapper`).
+*   `PipelineContext::FlushMessages`: Submits commands to the Render Service.
+
+```mermaid
+sequenceDiagram
+    participant VSync as VSync Signal
+    participant Pipeline as PipelineContext
+    participant Scheduler as UITaskScheduler
+    participant Components as Component Tree
+    participant Render as RenderService
+
+    VSync->>Pipeline: PipelineContext::OnVsyncEvent()
+    Pipeline->>Pipeline: PipelineContext::FlushVsync()
+    Pipeline->>Pipeline: PipelineContext::FlushAnimation() & FlushTouchEvents()
+    Pipeline->>Pipeline: PipelineContext::FlushBuild()
+    Pipeline->>Components: Update Dirty Nodes (Re-build)
+    Pipeline->>Scheduler: UITaskScheduler::FlushTask()
+    Scheduler->>Components: FrameNode::Measure() & Layout()
+    Scheduler->>Components: FrameNode::Render() (Record Draw Cmds)
+    Pipeline->>Pipeline: PipelineContext::FlushMessages()
+    Pipeline->>Render: Submit Commands
+```
 
 ### Flow 3: Input Handling
-1.  **Touch** event -> `Window` -> `AceContainer`.
-2.  `AceContainer` converts OS event to `ACE` standard event.
-3.  `PipelineContext` performs **Hit Test** on the Render Tree.
-4.  Event dispatched to the target node (bubbling/capturing).
-5.  Node updates state -> marks itself "Dirty" -> triggers **Flow 2**.
+
+Converts raw OS events into semantic actions within the UI.
+
+**Key Functions:**
+*   `AceView::HandleTouchEvent`: Platform adapter receives event.
+*   `PipelineContext::OnTouchEvent`: Engine entry point.
+*   `EventManager::TouchTest`: Performs **Hit Testing** to find target nodes.
+*   `EventManager::DispatchTouchEvent`: Delivers events to targets.
+
+```mermaid
+sequenceDiagram
+    participant Touch as Touch Event
+    participant View as AceView
+    participant Pipeline as PipelineContext
+    participant EventMgr as EventManager
+    participant Root as RootNode
+    participant Target as Target Node
+
+    Touch->>View: AceView::HandleTouchEvent()
+    View->>Pipeline: PipelineContext::OnTouchEvent()
+    
+    alt Touch DOWN
+        Pipeline->>EventMgr: EventManager::TouchTest()
+        EventMgr->>Root: FrameNode::TouchTest() (Hit Test Traversal)
+        Root->>Target: Collect TouchTargets
+        Target-->>EventMgr: Add to TouchTestResults
+    else Touch MOVE
+        Pipeline->>Pipeline: Buffer Event (for VSync)
+        Pipeline->>Pipeline: PipelineContext::RequestFrame()
+    else Touch UP
+        Pipeline->>EventMgr: EventManager::DispatchTouchEvent()
+        EventMgr->>Target: Dispatch Event
+        Target->>Target: Handle Event
+        Target->>Pipeline: FrameNode::MarkDirty()
+        Pipeline->>Pipeline: PipelineContext::RequestFrame()
+    end
+```

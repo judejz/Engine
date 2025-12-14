@@ -6,7 +6,7 @@ This project, now known as the **CJ Multiplatform UI Framework (CJMP)**, origina
 *   **Origin**: It inherits the high-performance C++ core (`AceEngine`) and the cross-platform adapter layer from ArkUI-X.
 *   **Evolution**: The project is pivoting from a JavaScript/ArkTS-centric runtime to **CangJie (CJ)** runtime and C++.
 *   **Architectural Goal**:
-    *   **Remove Legacy JS/ArkTS**: The existing JS runtimes, JS bridges, and NAPI layers are considered technical debt and will be deprecated or removed.
+    *   **Remove Legacy JS/ArkTS**: The existing JS runtimes, JS bridges, and NAPI layers are considered technical debt. Their removal is currently **in progress**, with legacy components temporarily coexisting during the transition.
     *   **Native Performance**: Focus on direct C++/CJ interop without the overhead of a JS VM context switch.
     *   **Lightweight**: Strip down the heavy JS-related machinery to produce a leaner engine for native applications.
 
@@ -50,40 +50,84 @@ This section describes the "Object Model"—the primary classes that exist at ru
 ### B. The "Engine" Side (The Brain)
 *   **`AceContainer`**: The platform-specific instance of the engine.
     *   *Role*: Initialization glue. It creates the `PipelineContext` and `TaskExecutor`.
-*   **`PipelineContext` (The God Object)**:
+*   **`PipelineContext` (NG / Next Generation)**:
     *   *Role*: The **Main Controller** of the rendering pipeline. It orchestrates the "Build -> Layout -> Paint" cycle.
+    *   *Implementation*: Built on the **NG** (Next Generation) architecture (`pipeline_ng`), replacing the legacy pipeline to support the modern "FrameNode" tree.
     *   *Responsibilities*:
         *   Receives VSync signals.
         *   Dispatches Input Events to the Element Tree.
         *   Manages the dirty checking and re-rendering loop.
     *   *Relationship*: Owns the `RootElement` (UI Tree root) and holds a reference to the `TaskExecutor`.
+*   **`RenderContext` (Graphics Bridge)**:
+    *   *Role*: The bridge between the UI Engine and the Graphics Subsystem.
+    *   *Layers*:
+        *   **`RosenRenderContext` (Engine Side)**: Converts UI properties (Alpha, Transform) into `RSNode` commands. It syncs the `FrameNode` tree with the `RSRenderNode` tree.
+        *   **`RenderContext` (Platform Side)**: Manages the low-level EGL/GL context and the native window surface (e.g., Android `NativeWindow`, iOS `CAEAGLLayer`).
+*   **`RenderSurface`**:
+    *   *Role*: Abstracts the physical drawing surface. It manages the swap chain and buffer exchange with the OS window manager.
+*   **`Scheduler`**:
+    *   *Role*: The **Heartbeat**.
+    *   *Logic*: Binds to the VSync signal source (via `DisplaySync` / `RSVsyncClient`) and drives the animation loop. It tells the `PipelineContext` when to generate a new frame based on time and active animations.
 *   **`TaskExecutor`**:
     *   *Role*: The **Concurrency Manager**. It abstracts the threading model.
     *   *Logic*: Instead of raw threads, the engine posts tasks to logical threads: `UI`, `GPU`, `IO`, `BACKGROUND`.
-*   **`Frontend`**:
+*   **`Frontend` (CJ)**:
     *   *Role*: The **Language Binding**.
-    *   *Logic*: Bridges the developer's code (JS/ETS/CJ) to the C++ Engine. It tells the engine *what* to create (e.g., "Create a Text Node").
+    *   *Implementation*: **`CJFrontend`** serves as the bridge between the CJ runtime and the C++ engine.
+    *   *Components*:
+        *   **`CJPageRouter`**: Manages the page stack and navigation.
+        *   **`CJEventHandler`**: Handles events between CJ and C++.
+    *   *Logic*: Tells the engine *what* to create (e.g., "Create a Text Node").
 
 ## 4. Logical Structure of the UI Tree (The Data Model)
 
-The engine uses a dual-tree (or triple-tree) strategy to manage UI state, similar to Flutter or React.
+The engine uses a "Triple-Tree" strategy to manage UI state, separating Logic, Geometry, and Rendering.
 
 1.  **The Element Tree (Logical Tree)**
-    *   **Class**: `Element` / `Component`
-    *   *Purpose*: Represents the structure defined by the code. It holds the configuration (colors, strings).
-    *   *Lifecycle*: Volatile. Rebuilt frequently when state changes.
+    *   **Class**: Component classes defined in CJ, implements the state mangement. They forms a logical(Virtual) tree.
+    *   *Purpose*: Stores States, and implements the unidirectional data flow model.
+    *   *Note*: Based on the CJ components, the corresponding FrameNodes are built/modified when initial rendering and partial rendering triggered by state change.
 
-2.  **The Render Tree (Physical Tree)**
-    *   **Class**: `RenderNode` (Legacy) / `FrameNode` (NG Architecture)
-    *   *Purpose*: Represents the actual geometry and layout results. It holds the `RenderContext`.
-    *   *Lifecycle*: Persistent. Mutated rather than destroyed to save performance.
-    *   *Logic*:
+2.  **The FrameNode Tree (Geometry Tree)**
+    *   **Class**: `FrameNode` (Inherits `UINode`)
+    *   **Purpose**: The "Heavy Weight" node. It represents the actual geometry (Layout) and acts as the anchor for Property Modifiers (`LayoutProperty`, `PaintProperty`, `EventHub`).
+    *   **Composition**:
+        *   **`Pattern`**: The **Behavior Logic**. Every `FrameNode` owns a `Pattern` object (e.g., `ButtonPattern`, `ListPattern`) that defines the specific behavior, interaction logic, and layout algorithms for that component.
+    *   **Lifecycle**: Persistent. Mutated rather than destroyed.
+    *   **Logic**:
         *   `Layout()`: Calculates `(x, y, width, height)`.
         *   `Paint()`: Generates drawing commands.
 
-## Appendix
+3.  **The RSRender Tree (Painting Tree)**
+    *   **Class**: `RSRenderNode` (Rosen Backend)
+        *   **`RSCanvasRenderNode`**: This specific subclass is the key to Skia command recording. It uses an **`ExtendRecordingCanvas`** (which inherits from `SkCanvas` or equivalent) to capture drawing operations into a **`DrawCmdList`**. This list is later replayed during the render pass.
+    *   *Purpose*: The low-level scene graph sent to the Render Service (RS) or GPU Thread. It holds the "Display List" and is traversed by the compositor.
+    *   *Lifecycle*: Owned by the Render Service. Synced from `FrameNode`.
+    *   **Variants**:
+        *   `RSSurfaceRenderNode`: Represents a surface (window) that can be composited.
+        *   `RSCanvasRenderNode`: A node that contains recording draw commands (the most common node for UI elements).
+        *   `RSRootRenderNode`: The root of the tree.
+        *   `RSEffectRenderNode`: Applies visual effects (filter, mask) to its subtree.
+        *   `RSProxyRenderNode`: A proxy to a node in another tree (IPC/Cross-process).
+    *   *Logic*:
+        *   **`RSRenderParams`**: Holds the snapshot of render properties (Alpha, Matrix, ClipRect) for the current frame.
+        *   **`RSRenderNodeDrawable`**: The actual "Draw Command" executor. It records the skia drawing operations.
+        *   **`RSNode` (Client Wrapper)**: Acts as a convenience layer that provides an Object-Oriented API and maintains client-side state (e.g., children list) for querying.
+            *   **Variants**:
+                    *   `RSCanvasNode`: Basic node for drawing content.
+                    *   `RSSurfaceNode`: Represents a standalone window/surface.
+                    *   `RSRootNode`: The root of a tree, often attached to a Surface.
+                    *   `RSProxyNode`: A proxy to a remote node (IPC).
+                    *   `RSDisplayNode`: Represents a physical screen.
+            *   *Note*: In the cross-platform framework, `RSRenderThread` runs in the same process (not a separate Render Service process). Therefore, `RSNode` is **not strictly necessary** for IPC transport. It exists primarily for:
+                *   **API Convenience**: Provides methods like `SetBounds()`, `AddChild()` instead of manually constructing `RSCommand` objects.
+                *   **State Management**: Maintains a local `children_` vector for querying without accessing the render thread.
+                *   **Transaction Batching**: Groups multiple property changes into a single transaction.
+            *   *Architectural Debt*: This design is inherited from HarmonyOS where Render Service runs in a separate process requiring IPC. For cross-platform use, a simpler direct API to `RSRenderNode` could be considered.
+        *   **`RSCommand` (Transport)**: The serialized instruction (e.g., `RSCanvasNodeCreate`). In the cross-platform case, it's used for thread-safe message passing to `RSRenderThread` rather than true IPC.
+        *   **Synchronization**: `RosenRenderContext` (in `FrameNode`) creates the `RSNode`. Updates to `FrameNode` call `RSNode` methods, which generate `RSCommand`s. `PipelineContext` commits the transaction to flush these commands to `RSRenderThread`.
 
-### Architectural Rationale: Multi-Container Design
+## 5. Architectural Rationale: Multi-Container Design
 
 Why does the system support multiple `AceContainer` instances per process?
 

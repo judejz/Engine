@@ -38,4 +38,5 @@
 *   **Inversion of Control**: The Engine should not *be* the App; it should be *used by* the App.
 *   **View-Based Entry Point**: The primary API surface should shift from `Ability` (Application) to `UIContent` (View/Widget).
 *   **Lightweight Context**: Reducing the startup cost of `AceContainer` is critical if multiple instances are used for small widgets.
+*   **Multiple instance cost**: Each instance creates its own `Surface` and `PipelineContext`. High memory/GPU overhead if every card (e.g., 50 cards in a list) is a separate Instance.
 

@@ -19,6 +19,7 @@ __pycache__/
 
 .repo/
 .git/
+.trae/
 
 # Large dependencies and prebuilts
 # These directories contain massive amounts of third-party code and binaries

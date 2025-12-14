@@ -11,3 +11,5 @@ This project, the **CJ Multiplatform UI Framework (CJMP)**, originated from **Ar
     *   **CJ/C++ Design Review**: Since JS is mostly single threaded, CJ is multi-threaded, and this framework use CJ as the UI programming language, and C++ as the engine, the original design of JS/C++ is highly probably not suitable. Make sure to **point out the design issues that require refactoring and suggest solution**
 
 Always assume I am building a library that must survive for 10 years. Prioritize **clean boundaries** and **predictable behavior** over clever code.
+
+Don't jump into conclusion quickly, think about other clues, info and possible answers and ensure the conclusion is correct, accurate, comprehensive.
