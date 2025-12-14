@@ -111,6 +111,8 @@ public class StageApplicationDelegate {
 
     private static boolean isInitialized = false;
 
+    private static boolean isEventInitialized = false;
+
     private static final int DEFAULT_VERSION_CODE = -1;
 
     private AcePlatformCapability platformCapability = null;
@@ -162,12 +164,14 @@ public class StageApplicationDelegate {
         isInitialized = true;
         stageApplication = application;
 
-        ALog.setLogger(new LoggerAosp());
-        if (!AceEnv.getInstance().isLibraryLoaded()) {
-            loadLibraryFromAppData();
+        if (!isEventInitialized) {
+            ALog.setLogger(new LoggerAosp());
+            if (!AceEnv.getInstance().isLibraryLoaded()) {
+                loadLibraryFromAppData();
+            }
+            Trace.beginSection("initApplication");
+            AppModeConfig.InitAppMode();
         }
-        Trace.beginSection("initApplication");
-        AppModeConfig.InitAppMode();
 
         attachStageApplication();
 
@@ -643,6 +647,19 @@ public class StageApplicationDelegate {
         nativeSetAssetsFileRelativePath(path);
     }
 
+    public void eventInit() {
+        Log.i(LOG_TAG, "eventInit");
+        isEventInitialized = true;
+        ALog.setLogger(new LoggerAosp());
+        if (!AceEnv.getInstance().isLibraryLoaded()) {
+            loadLibraryFromAppData();
+        }
+        Trace.beginSection("initApplication");
+        AppModeConfig.InitAppMode();
+        Log.i(LOG_TAG, "native eventInit called");
+        nativeEventInit();
+    }
+
     /**
      * Launch application.
      */
@@ -837,6 +854,8 @@ public class StageApplicationDelegate {
     private native void nativeSetHapPath(String hapPath);
 
     private native void nativeSetPackageName(String hapPath);
+
+    private native void nativeEventInit();
 
     private native void nativeLaunchApplication(boolean isCopyNativeLibs, boolean usingThirdPartyFrontend);
 

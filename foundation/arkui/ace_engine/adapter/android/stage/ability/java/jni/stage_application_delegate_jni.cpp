@@ -32,12 +32,13 @@ namespace Platform {
 bool StageApplicationDelegateJni::Register(const std::shared_ptr<JNIEnv>& env)
 {
     LOGI("StageApplicationDelegateJni register start.");
-    static const JNINativeMethod methods[] = { {
-                                                   .name = "nativeAttachStageApplicationDelegate",
-                                                   .signature =
-                                                       "(Lohos/stage/ability/adapter/StageApplicationDelegate;)V",
-                                                   .fnPtr = reinterpret_cast<void*>(&AttachStageApplicationDelegate),
-                                               },
+    static const JNINativeMethod methods[] = {
+        {
+            .name = "nativeAttachStageApplicationDelegate",
+            .signature =
+                "(Lohos/stage/ability/adapter/StageApplicationDelegate;)V",
+            .fnPtr = reinterpret_cast<void*>(&AttachStageApplicationDelegate),
+        },
         {
             .name = "nativeSetAssetManager",
             .signature = "(Ljava/lang/Object;)V",
@@ -52,6 +53,11 @@ bool StageApplicationDelegateJni::Register(const std::shared_ptr<JNIEnv>& env)
             .name = "nativeSetPackageName",
             .signature = "(Ljava/lang/String;)V",
             .fnPtr = reinterpret_cast<void*>(&SetPackageName),
+        },
+        {
+            .name = "nativeEventInit",
+            .signature = "()V",
+            .fnPtr = reinterpret_cast<void*>(&EventInit),
         },
         {
             .name = "nativeLaunchApplication",
@@ -169,6 +175,16 @@ void StageApplicationDelegateJni::SetAssetsFileRelativePath(JNIEnv* env, jclass 
         StageAssetProvider::GetInstance()->SetAssetsFileRelativePaths(path);
         env->ReleaseStringUTFChars(str, path);
     }
+}
+
+void StageApplicationDelegateJni::EventInit(JNIEnv* env, jclass myclass)
+{
+    if (env == nullptr) {
+        LOGE("JNI EventInit: null java env");
+        return;
+    }
+
+    AppMain::GetInstance();
 }
 
 void StageApplicationDelegateJni::LaunchApplication(JNIEnv* env, jclass clazz, jboolean isCopyNativeLibs, jboolean usingThirdPartyFrontend)
