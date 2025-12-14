@@ -113,7 +113,7 @@ AceContainerSG::AceContainerSG(int32_t instanceId, FrontendType type,
     if (!isSubContainer_) {
         auto taskExecutorImpl = Referenced::MakeRefPtr<TaskExecutorImpl>();
         taskExecutorImpl->InitPlatformThread(useCurrentEventRunner_, useStageModel_);
-        taskExecutorImpl->InitJsThread();
+        GetSettings().useUIAsJSThread = true;
         taskExecutor_ = taskExecutorImpl;
     }
     platformEventCallback_ = std::move(callback);
@@ -1016,9 +1016,9 @@ void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<vo
     if (taskExecutor) {
         taskExecutor->PostSyncTask(
             [] { LOGI("Wait UI thread..."); }, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyContainerWaitUI");
+        taskExecutor->PostSyncTask(
+            [] { LOGI("Wait JS thread..."); }, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyContainerWaitJS");
     }
-    taskExecutor->PostSyncTask(
-        [] { LOGI("Wait JS thread..."); }, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyContainerWaitJS");
 
     container->DestroyView(); // Stop all threads(ui,gpu,io) for current ability.
     auto removeContainerTask = [instanceId, destroyCallback] {
