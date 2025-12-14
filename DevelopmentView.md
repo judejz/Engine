@@ -1,0 +1,120 @@
+# 目录概览（仓根一级目录）
+
+- `build/`：GN/ohos 构建配置、脚本、工具链与补丁
+- `foundation/`：核心功能与子系统实现（ArkUI、图形、多媒体、输入等）
+  - `appframework/`：应用运行与窗口体系
+    - `ability/ability_runtime`：跨平台 ability 生命周期/任务/事件调度
+      - `cross_platform/frameworks/native`：核心事件/任务/handler/ability delegator 实现
+      - `interfaces/kits/native`：对外原生接口（appkit/ability_delegator 等）
+      - `interfaces/inner_api`：内部能力与 Want/Configuration 等定义
+    - `arkui/uicontent`：UIContent 抽象与入口预加载；通过 AbilityDelegator 注册 UIContent，承接 window/输入/配置生命周期事件并转发给 ArkUI 引擎适配层（各平台具体实现位于 ace_engine/adapter）
+    - `graphic_2d/{android,ios,ohos_keels}`：各平台 RS 客户端/Surface/VSync/trace 适配层
+    - `window_manager`：窗口/显示管理接口与实现（DM/WM/utils）
+      - `wm/`、`dm/`：核心窗口/显示管理逻辑
+      - `interfaces/{kits,innerkits}`：对外/内部窗口接口
+      - `utils/`：窗口工具与公共类型
+    - `resource_management`：资源访问接口与构建描述
+    - `icu_data`：ICU 数据与打包脚本
+  - `arkui/`：ArkUI 引擎主体（ace_engine 核心与适配层、组件、测试）及 interfaces（CJ FFI 等）
+    - `ace_engine/adapter/{android,ios,ohos_keels,preview}`：多端渲染/窗口/输入适配
+    - `ace_engine/frameworks/{base,bridge,core}`：渲染管线、布局、前端桥接、基础设施
+    - `ace_engine/advanced_ui_component`：扩展/高级组件
+    - `ace_engine/test`：单测、mock、工具与资源
+    - `interfaces/{inner_api,native}`：CJ/原生接口与对接层
+  - `distributeddatamgr/`：分布式数据管理 UDMF
+    - `framework`：数据模型与存储框架
+    - `interfaces/{innerkits,ndk}`：对内与 NDK 接口
+    - `adapter`：平台桥接
+  - `graphic/`：图形子系统
+    - `graphic_2d/rosen`：核心渲染服务/管线/文本/效果
+    - `graphic_2d/adapter/{android,ios}`：平台适配
+    - `graphic_surface`：Surface/缓冲/同步接口
+    - `utils`、`graphic_config.gni`：图形配置与工具
+  - `multimedia/`：图像/多媒体框架 image_framework
+    - `frameworks`：图像处理内核与实现
+    - `plugins`：编解码/格式插件
+    - `interfaces`：对外接口定义
+    - `test`：样例与测试资源
+  - `multimodalinput/`：多模输入 input
+    - `interfaces`：输入接口
+    - `frameworks`：输入框架实现
+    - `util`：工具与辅助配置
+- `out/`：本地构建产物与生成配置输出
+- `prebuilts/`：预编译的工具链、SDK、JDK 及第三方依赖
+- `test/`：示例与测试用例（如 keels_demo）
+- `third_party/`：外部依赖源码与适配
+  - 运行期/引擎使用
+    - `bounds_checking_function/`：核心接口与渲染/多媒体使用（arkui、rosen、image_framework）
+    - `cJSON/`：图形 texgine、drawable_descriptor、资源管理
+    - `curl/`：arkui 入口（ohos_keels）及关联补丁/SDK 集成
+    - `ffmpeg/`：多媒体 innerkits 与像素转换
+    - `flutter/`：多端 stage/uicontent 适配与渲染
+    - `giflib/`：跨端 image_native 插件
+    - `icu/`：rosen i18n、arkui 基础 i18n、icu_data 脚本
+    - `jsframework/`：JS 运行时/框架构建（预编译配置）
+    - `json/`：rosen texgine 与 drawing_ndk，preview SDK 配置，skia 补丁
+    - `jsoncpp/`：同上（rosen texgine/drawing_ndk，preview SDK，skia 补丁）
+    - `libexif/`：跨端 image_native 与 libjpeg 插件
+    - `libphonenumber/`：arkui image 组件
+    - `libpng/`：image_framework png 插件、innerkitsimpl 测试、graphic 配置
+    - `libuv/`：arkui/interfaces，appkit/UDMF innerkits，NDK 目标
+    - `nghttp2/`：arkui/want/UDMF 接口，NDK 目标
+    - `openssl/`：rosen render_service_base，preview SDK 配置，脚本白名单
+    - `qrcodegen/`：arkui qrcode 组件
+    - `skia/`：rosen 平台/文本/RS 测试，iOS render_context，skia 补丁
+    - `zlib/`：arkui osal/uicontent，image_native 插件，apng，ace_config
+  - 构建工具/仅构建使用
+    - `abseil-cpp/`：构建 GN/工具引用
+    - `jinja2/`：SDK 生成脚本
+    - `markupsafe/`：SDK 生成脚本
+    - `libwebsockets/`：构建脚本白名单
+    - `libxml2/`：SDK 描述与补丁脚本
+    - `node/`：预编译配置
+    - `parse5/`：ace_gen_sa_dialog、SDK 描述、app_internal
+    - `protobuf/`：deps_guard/manifest 校验
+    - `sqlite/`：SDK 描述与预编译配置
+    - `typescript/`：同上（ace_gen_sa_dialog/SDK 描述/app_internal/预编译配置）
+    - `weex-loader/`：预编译配置
+  - 详细引用位置（按库）
+    - `abseil-cpp/`：`build/core/gn`；`utils/tools/fotff/pkg/gitee_common/testdata`
+    - `bounds_checking_function/`：`foundation/arkui/ace_engine/interfaces/native`、`foundation/multimedia/image_framework/plugins`、`foundation/graphic/graphic_2d/rosen/modules/{texgine,2d_graphics/drawing_ndk,2d_engine/rosen_text}`；`build/download_third_party.py`
+    - `cJSON/`：`foundation/graphic/graphic_2d/rosen/modules/texgine`；`foundation/arkui/ace_engine/interfaces/inner_api/drawable_descriptor`；`foundation/appframework/resource_management`；`build/download_third_party.py`
+    - `curl/`：`foundation/arkui/ace_engine/adapter/ohos_keels/entrance`；`build/core/gn/ohos_exec_script_allowlist.gni`；`build/patch/*`；`build/build_plugins/sdk/*`
+    - `ffmpeg/`：`foundation/multimedia/image_framework/interfaces/innerkits`、`frameworks/innerkitsimpl/{utils,pixelconverter}`；`build/patch/ffmpeg.patch`
+    - `flutter/`：`foundation/arkui/ace_engine/adapter/{android,ios,ohos_keels}/stage/uicontent`；`foundation/arkui/ace_engine/ace_config.gni`；`foundation/graphic/graphic_2d/rosen/modules/glfw_render_context`
+    - `giflib/`：`foundation/multimedia/image_framework/plugins/cross/image_native_{ohos_keels,ios,android}.gni`
+    - `icu/`：`foundation/graphic/graphic_2d/rosen/build/icu`；`foundation/arkui/ace_engine/frameworks/base/i18n`、`test/unittest`；`foundation/appframework/icu_data/scripts`
+    - `jinja2/`：`build/ohos/sdk/*`、`build/build_plugins/sdk/*`
+    - `markupsafe/`：`build/ohos/sdk/*`、`build/build_plugins/sdk/*`
+    - `jsframework/`：`build/build_plugins/prebuilts_download_config.json`
+    - `json/`：`foundation/graphic/graphic_2d/rosen/modules/{texgine,2d_graphics/drawing_ndk}`；`foundation/arkui/ace_engine/adapter/preview/sdk/sharedlib_config.gni`；`build/patch/skia.patch`
+    - `jsoncpp/`：`foundation/graphic/graphic_2d/rosen/modules/{texgine,2d_graphics/drawing_ndk}`；`foundation/arkui/ace_engine/adapter/preview/sdk/sharedlib_config.gni`；`build/patch/skia.patch`
+    - `libexif/`：`foundation/multimedia/image_framework/plugins/cross/image_native_*`；`plugins/common/libs/image/libjpegplugin`
+    - `libphonenumber/`：`foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/image`
+    - `libpng/`：`foundation/multimedia/image_framework/plugins/common/libs/image/libpngplugin`；`frameworks/innerkitsimpl/test`；`foundation/graphic/graphic_2d/bundle.json`
+    - `libuv/`：`foundation/arkui/interfaces`；`foundation/appframework/ability_runtime/.../appkit`；`foundation/distributeddatamgr/udmf/interfaces/innerkits`；`build/ohos/ndk/ndk_targets.gni`
+    - `libwebsockets/`：`build/core/gn/ohos_exec_script_allowlist.gni`
+    - `libxml2/`：`build/build_plugins/sdk/arkui_cross_sdk_description_std.json`；`build/patch/apply_patch.py`
+    - `nghttp2/`：`foundation/arkui/interfaces`；`foundation/appframework/ability_runtime/.../want`；`foundation/distributeddatamgr/udmf/interfaces/innerkits`；`build/ohos/ndk/ndk_targets.gni`
+    - `node/`：`build/build_plugins/prebuilts_download_config.json`
+    - `openssl/`：`foundation/graphic/graphic_2d/rosen/modules/render_service_base`；`foundation/arkui/ace_engine/adapter/preview/sdk/sharedlib_config.gni`；`build/core/gn/ohos_exec_script_allowlist.gni`
+    - `parse5/`：`foundation/arkui/ace_engine/build/ace_gen_sa_dialog_js.gni`；`build/ohos/sdk/ohos_sdk_description_std.json`；`build/ohos/app/app_internal.gni`
+    - `protobuf/`：`utils/tools/deps_guard/rules/ChipsetSDK/*.json`；`utils/tools/fotff/pkg/gitee_common/testdata/manifest_tag.xml`
+    - `qrcodegen/`：`foundation/arkui/ace_engine/frameworks/core/components/qrcode/BUILD.gn`
+    - `skia/`：`foundation/graphic/graphic_2d/rosen/modules/platform`、`.../rosen_text/skia_txt`、`.../render_service_base`；`foundation/appframework/graphic_2d/ios/render_context.mm`；`build/patch/skia.patch`
+    - `sqlite/`：`build/ohos/sdk/ohos_sdk_description_std.json`；`build/ohos/app/app_internal.gni`；`build/build_plugins/prebuilts_download_config.json`
+    - `typescript/`：同上（`ace_gen_sa_dialog_js.gni`、`ohos_sdk_description_std.json`、`app_internal.gni`、`prebuilts_download_config.json`）
+    - `weex-loader/`：`build/build_plugins/prebuilts_download_config.json`
+    - `zlib/`：`foundation/arkui/ace_engine/adapter/{ohos_keels,android}/osal`、`stage/uicontent`；`foundation/multimedia/image_framework/plugins/cross/image_native_*`；`foundation/arkui/ace_engine/frameworks/core/image/apng`；`foundation/arkui/ace_engine/ace_config.gni`
+  - 冗余初步分析
+    - 疑似冗余：`abseil-cpp/`、`libwebsockets/`、`protobuf/`、`jsframework`、`flutter`
+    - 仅构建链路的 `weex-loader/`、`node/`、`parse5/`、`typescript/`、`jinja2/`、`markupsafe/`
+    - 功能重叠需评估：同时引入 `json/`（nlohmann）、`jsoncpp/`、`cJSON/` 三套 JSON 库，当前均在 rosen/arkui 侧有引用
+- `utils/`：通用工具与基础库（c_utils、资源管理、诊断工具等）
+  - `c_utils/`：跨语言基础设施（内存/文件/事件循环、线程池、定时器等），在 window_manager、rosen、arkui、image_framework 多处 GN/源码中被直接依赖（实际在用）
+  - `global/resource_management/`：resmgr 资源管理库，adapter/preview、ability_runtime 等 GN 引用（实际在用）
+  - `global/system_resources/`：系统资源包/字体/SVG 资源，systemres.gni/bundle.json 被 build/preview/graphic 侧引用（实际在用）
+  - `hiviewdfx/hilog/`：日志子系统，hilog GN/接口被 arkui/rosen 等引用（实际在用）
+  - `tools/deps_guard/`：依赖校验工具，构建脚本有调用（实际在用）
+  - `tools/fotff/`：Go 版清单/版本处理工具，目前仓内仅见测试数据引用，需确认 CI/发布是否仍调用（待确认，可能可选）
+  - `tools/startup_guard/`：启动规则校验工具，未见主干引用，可能独立工具链，需确认是否仍在流水线使用（待确认，可能可选）
