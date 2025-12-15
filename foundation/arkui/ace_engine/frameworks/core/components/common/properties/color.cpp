@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "core/components/common/properties/color.h"
+#include "color.h"
 
 #include <cmath>
 #include <regex>

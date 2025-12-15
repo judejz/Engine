@@ -22,9 +22,11 @@ ace_unittest("accessibility_test_ng") {
   ]
 }
 
-group("core_accessibility_unittest") {
+ohos_executable("core_accessibility_unittest") {
   testonly = true
   deps = [
     ":accessibility_test_ng",
+    "//third_party/googletest:gtest",
+    "//third_party/googletest:gtest_main",
   ]
 }

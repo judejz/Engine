@@ -38,6 +38,7 @@ if (product_name == "ohos-sdk") {
       deps = [
         "//foundation/arkui/ace_engine/test/unittest/adapter/geometry:geometry_test",
         "//foundation/arkui/ace_engine/test/unittest/base/timeFormat:time_format_test",
+        "//foundation/arkui/ace_engine/test/unittest/core/common/asset:asset_test",
       ]
     }
   }

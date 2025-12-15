@@ -14,24 +14,38 @@
 import("//build/test.gni")
 import("//foundation/arkui/ace_engine/test/unittest/ace_unittest.gni")
 
-ohos_unittest("asset_test") {
-  module_out_path = "$basic_test_output_path/common"
-
+ohos_executable("asset_test") {
+  #module_out_path = "$basic_test_output_path/common"
+  testonly = true
   sources = [
-    "$ace_root/adapter/ohos/entrance/file_asset_provider_impl.cpp",
+    #"$ace_root/adapter/ohos/entrance/file_asset_provider_impl.cpp", # 文件不存在
+    "$ace_root/adapter/android/osal/log_wrapper.cpp",
+    "$ace_root/frameworks/base/memory/memory_monitor.cpp",
     "$ace_root/frameworks/core/common/asset_manager_impl.cpp",
     "$ace_root/frameworks/core/common/container_scope.cpp",
     "$ace_root/frameworks/core/components/common/properties/color.cpp",
     "$ace_root/test/mock/core/common/mock_container.cpp",
+    "$ace_root/frameworks/base/log/dump_log.cpp",
+    "$ace_root/adapter/android/osal/system_properties.cpp",
     "asset_test.cpp",
   ]
+  ldflags = [
+    "-L/out/keels/aosp_clang_arm64_release/arkui/keels/libkeels_android.so",
+    "-llog",
+  ]
 
-  configs = [ "$ace_root/test/unittest:ace_unittest_config" ]
+  include_dirs = [
+    "//foundation/arkui/ace_engine/frameworks",
+    "//foundation/arkui/ace_engine",
+  ]
+
+  #configs = [ "$ace_root/test/unittest:ace_unittest_config" ]
 
   deps = [
-    "$ace_root/adapter/ohos/osal:ace_osal_ohos_ohos",
-    "$ace_root/frameworks/base:ace_base_ohos",
+    #"$ace_root/adapter/ohos/osal:ace_osal_ohos_ohos",
+    #"$ace_root/frameworks/base:ace_base_ohos",
     "//third_party/googletest:gmock_main",
+    "//third_party/googletest:gtest",
   ]
   external_deps = [
     "c_utils:utils",
