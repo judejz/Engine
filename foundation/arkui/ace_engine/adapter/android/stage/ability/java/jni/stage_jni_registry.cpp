@@ -43,10 +43,10 @@ bool StageJniRegistry::Register()
         return false;
     }
 
-    if (!StageFragmentDelegateJni::Register(jniEnv)) {
-        LOGE("JNI Initialize: failed to register StageFragmentDelegateJni.");
-        return false;
-    }
+    // if (!StageFragmentDelegateJni::Register(jniEnv)) {
+    //     LOGE("JNI Initialize: failed to register StageFragmentDelegateJni.");
+    //     return false;
+    // }
     return true;
 }
 } // namespace Platform
