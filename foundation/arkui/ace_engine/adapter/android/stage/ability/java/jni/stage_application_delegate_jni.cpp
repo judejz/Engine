@@ -139,7 +139,7 @@ void StageApplicationDelegateJni::SetHapPath(JNIEnv* env, jclass myclass, jstrin
     }
     auto hapPath = env->GetStringUTFChars(str, nullptr);
     if (hapPath != nullptr) {
-        StageAssetProvider::GetInstance()->SetAppPath(hapPath);
+        StageAssetProvider::GetInstance()->SetAppPath(SafeConvertJstring(env, str));
         env->ReleaseStringUTFChars(str, hapPath);
     }
 }
@@ -153,7 +153,7 @@ void StageApplicationDelegateJni::SetPackageName(JNIEnv* env, jclass myclass, js
     }
     auto platformBundleName = env->GetStringUTFChars(packageName, nullptr);
     if (platformBundleName != nullptr) {
-        AbilityContextAdapter::GetInstance()->SetPlatformBundleName(platformBundleName);
+        AbilityContextAdapter::GetInstance()->SetPlatformBundleName(SafeConvertJstring(env, packageName));
         env->ReleaseStringUTFChars(packageName, platformBundleName);
     }
 }
@@ -166,7 +166,7 @@ void StageApplicationDelegateJni::SetAssetsFileRelativePath(JNIEnv* env, jclass 
     }
     auto path = env->GetStringUTFChars(str, nullptr);
     if (path != nullptr) {
-        StageAssetProvider::GetInstance()->SetAssetsFileRelativePaths(path);
+        StageAssetProvider::GetInstance()->SetAssetsFileRelativePaths(SafeConvertJstring(env, str));
         env->ReleaseStringUTFChars(str, path);
     }
 }
@@ -185,7 +185,7 @@ void StageApplicationDelegateJni::SetCacheDir(JNIEnv* env, jclass myclass, jstri
     }
     auto cacheDir = env->GetStringUTFChars(str, nullptr);
     if (cacheDir != nullptr) {
-        StageAssetProvider::GetInstance()->SetCacheDir(cacheDir);
+        StageAssetProvider::GetInstance()->SetCacheDir(SafeConvertJstring(env, str));
         env->ReleaseStringUTFChars(str, cacheDir);
     }
 }
@@ -198,7 +198,7 @@ void StageApplicationDelegateJni::SetFileDir(JNIEnv* env, jclass myclass, jstrin
     }
     auto filesDir = env->GetStringUTFChars(str, nullptr);
     if (filesDir != nullptr) {
-        StageAssetProvider::GetInstance()->SetFileDir(filesDir);
+        StageAssetProvider::GetInstance()->SetFileDir(SafeConvertJstring(env, str));
         env->ReleaseStringUTFChars(str, filesDir);
     }
 }
@@ -211,7 +211,7 @@ void StageApplicationDelegateJni::SetAppLibDir(JNIEnv* env, jclass myclass, jstr
     }
     auto filesDir = env->GetStringUTFChars(str, nullptr);
     if (filesDir != nullptr) {
-        StageAssetProvider::GetInstance()->SetAppLibDir(filesDir);
+        StageAssetProvider::GetInstance()->SetAppLibDir(SafeConvertJstring(env, str));
         env->ReleaseStringUTFChars(str, filesDir);
     }
 }
@@ -224,7 +224,7 @@ void StageApplicationDelegateJni::SetResourcesFilePrefixPath(JNIEnv* env, jclass
     }
     auto path = env->GetStringUTFChars(str, nullptr);
     if (path != nullptr) {
-        StageAssetProvider::GetInstance()->SetResourcesFilePrefixPath(path);
+        StageAssetProvider::GetInstance()->SetResourcesFilePrefixPath(SafeConvertJstring(env, str));
         env->ReleaseStringUTFChars(str, path);
     }
 }
@@ -242,7 +242,7 @@ void StageApplicationDelegateJni::InitConfiguration(JNIEnv* env, jclass myclass,
     }
     auto jsonConfiguration = env->GetStringUTFChars(data, nullptr);
     if (jsonConfiguration != nullptr) {
-        AppMain::GetInstance()->InitConfiguration(jsonConfiguration);
+        AppMain::GetInstance()->InitConfiguration(SafeConvertJstring(env, data));
         env->ReleaseStringUTFChars(data, jsonConfiguration);
     }
 }
@@ -259,7 +259,7 @@ void StageApplicationDelegateJni::OnConfigurationChanged(JNIEnv* env, jclass myc
         LOGE("OnConfigurationChanged jsonConfiguration is nullptr");
         return;
     }
-    AppMain::GetInstance()->OnConfigurationUpdate(jsonConfiguration);
+    AppMain::GetInstance()->OnConfigurationUpdate(SafeConvertJstring(env, data));
     env->ReleaseStringUTFChars(data, jsonConfiguration);
 }
 
@@ -289,7 +289,8 @@ void StageApplicationDelegateJni::SetLocale(
         return;
     }
 
-    StageApplicationInfoAdapter::GetInstance()->SetLocale(language, country, script);
+    StageApplicationInfoAdapter::GetInstance()->SetLocale(SafeConvertJstring(env, jlanguage), 
+        SafeConvertJstring(env, jcountry), SafeConvertJstring(env, jscript));
 }
 
 void StageApplicationDelegateJni::AttachStageApplicationDelegate(JNIEnv* env, jclass myclass, jobject object)
@@ -300,6 +301,32 @@ void StageApplicationDelegateJni::AttachStageApplicationDelegate(JNIEnv* env, jc
         return;
     }
     ApplicationContextAdapter::GetInstance()->SetStageApplicationDelegate(object);
+}
+
+std::string StageApplicationDelegateJni::SafeConvertJstring(JNIEnv* env, jstring jstr) {
+    jsize utfLen = 0;
+    jsize charLen = 0;
+    
+    utfLen = env->GetStringUTFLength(jstr);
+    charLen = env->GetStringLength(jstr);
+    
+    LOGI("String conversion: utfLen=%d, charLen=%d", utfLen, charLen);
+    
+    if (utfLen <= 0 || charLen <= 0) {
+        return "";
+    }
+    
+    std::string result;
+    result.resize(utfLen);
+    
+    jsize copyLen = std::min(charLen, utfLen);
+    env->GetStringUTFRegion(jstr, 0, copyLen, &result[0]);
+    
+    if (result.size() > 0 && result[result.size() - 1] != '\0') {
+        result.push_back('\0');
+    }
+    
+    return result;
 }
 } // namespace Platform
 } // namespace AbilityRuntime
