@@ -17,7 +17,7 @@ package ohos.ace.adapter;
 
 import android.content.Context;
 
-import ohos.ace.adapter.capability.clipboard.ClipboardAosp;
+// import ohos.ace.adapter.capability.clipboard.ClipboardAosp;
 import ohos.ace.adapter.capability.environment.EnvironmentAosp;
 import ohos.ace.adapter.capability.font.SystemFontManager;
 import ohos.ace.adapter.capability.plugin.PluginManager;
@@ -28,7 +28,7 @@ import ohos.ace.adapter.DisplayInfo;
 public class AcePlatformCapability {
     private static final String LOG_TAG = "AceAppPlatformPlugin";
 
-    private ClipboardAosp clipboardAosp;
+    // private ClipboardAosp clipboardAosp;
 
     private EnvironmentAosp environmentAosp;
 
@@ -48,7 +48,7 @@ public class AcePlatformCapability {
     public AcePlatformCapability(Context context) {
         ALog.i(LOG_TAG, "AceAppPlatformPlugin created");
 
-        clipboardAosp = new ClipboardAosp(context);
+        // clipboardAosp = new ClipboardAosp(context);
 
         environmentAosp = new EnvironmentAosp(context);
 

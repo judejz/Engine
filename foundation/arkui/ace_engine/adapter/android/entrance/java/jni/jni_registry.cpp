@@ -60,10 +60,10 @@ bool JniRegistry::Register()
     }
 
     // register capability plugins
-    if (!ClipboardJni::Register(jniEnv)) {
-        LOGE("JNI Initialize: failed to register ClipboardJni");
-        return false;
-    }
+    // if (!ClipboardJni::Register(jniEnv)) {
+    //     LOGE("JNI Initialize: failed to register ClipboardJni");
+    //     return false;
+    // }
 
     if (!TextInputJni::Register(jniEnv)) {
         LOGE("JNI Initialize: failed to register TextInputJni");
