@@ -173,7 +173,9 @@ private:
     std::unique_ptr<std::thread> thread_ = nullptr;
     std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
     std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
-    std::shared_ptr<VSyncReceiver> receiver_ = nullptr;
+
+    static std::shared_ptr<VSyncReceiver> receiver_;
+
     RSTaskMessage::RSTask preTask_ = nullptr;
     RSTaskMessage::RSTask mainFunc_;
 

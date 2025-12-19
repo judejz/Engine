@@ -352,7 +352,7 @@ private:
     std::shared_ptr<AbilityRuntime::Platform::Context> context_;
     std::unique_ptr<Keels::Ace::Platform::UIContent> uiContent_;
 
-    std::shared_ptr<VSyncReceiver> receiver_ = nullptr;
+    static std::shared_ptr<VSyncReceiver> receiver_;
 
     bool delayNotifySurfaceCreated_ = false;
     bool delayNotifySurfaceChanged_ = false;
