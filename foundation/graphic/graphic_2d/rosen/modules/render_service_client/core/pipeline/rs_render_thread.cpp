@@ -95,6 +95,9 @@ void SendFrameEvent(bool start)
 #endif
 }
 
+// [FIXME] make receiver static to avoid fd leak caused by Android ALooper 
+std::shared_ptr<VSyncReceiver> RSRenderThread::receiver_ = nullptr;
+
 RSRenderThread& RSRenderThread::Instance()
 {
     static RSRenderThread renderThread;
@@ -215,7 +218,8 @@ void RSRenderThread::Stop()
         handler_->RemoveAllEvents();
         handler_ = nullptr;
     }
-    receiver_ = nullptr;
+    // [FIXME] reveiver should not be static
+    // receiver_ = nullptr;
     if (runner_) {
         runner_->Stop();
     }
@@ -330,12 +334,21 @@ void RSRenderThread::RenderLoop()
     runner_ = AppExecFwk::EventRunner::Create(false);
     handler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
     auto rsClient = RSRenderServiceClient::CreateRenderServiceClient();
-    receiver_ = rsClient->CreateVSyncReceiver(name, handler_);
     if (receiver_ == nullptr) {
-        ROSEN_LOGE("RSRenderThread CreateVSyncReceiver Error");
-        return;
+        receiver_ = rsClient->CreateVSyncReceiver(name, handler_);
+        receiver_->Init();
+        if (receiver_ == nullptr) {
+            ROSEN_LOGE("RSRenderThread CreateVSyncReceiver Error");
+            return;
+        }
     }
-    receiver_->Init();
+    // [FIXME] reveiver should not be static
+    // receiver_ = rsClient->CreateVSyncReceiver(name, handler_);
+    // if (receiver_ == nullptr) {
+    //     ROSEN_LOGE("RSRenderThread CreateVSyncReceiver Error");
+    //     return;
+    // }
+    // receiver_->Init();
 
     if (hasSkipVsync_) {
         hasSkipVsync_ = false;
