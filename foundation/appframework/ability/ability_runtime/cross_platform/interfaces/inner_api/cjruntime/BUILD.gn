@@ -30,6 +30,7 @@ config("cjruntime_config") {
     "${ability_runtime_cross_platform_path}/interfaces/kits/native/appkit",
     "${ability_runtime_cross_platform_path}/frameworks/native/base/event_handler/include",
     "${ability_runtime_cross_platform_path}/frameworks/native/cjruntime/include",
+    "${ability_runtime_cross_platform_path}/cj_environment/interfaces/inner_api",
   ]
   include_dirs += [
     "//arkcompiler/runtime_core",
