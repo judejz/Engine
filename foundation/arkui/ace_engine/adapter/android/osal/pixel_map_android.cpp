@@ -242,5 +242,21 @@ void PixelMapAndroid::Scale(float xAxis, float yAxis, const AceAntiAliasingOptio
     }
 }
 
-void PixelMapAndroid::SavePixelMapToFile(const std::string& dst) const {}
+void PixelMapAndroid::SavePixelMapToFile(const std::string& dst) const {
+    int32_t w = pixmap_->GetWidth();
+    int32_t h = pixmap_->GetHeight();
+    int32_t totalSize = static_cast<int32_t>(pixmap_->GetCapacity());
+    auto rowStride = pixmap_->GetRowStride();
+    uint64_t nowTime = static_cast<uint64_t>(
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count());
+    std::string filename = std::to_string(nowTime) + "_w" + std::to_string(w) + "_h" + std::to_string(h) +
+                           "_rowStride" + std::to_string(rowStride) + "_byteCount" + std::to_string(totalSize) + dst +
+                           ".dat";
+    auto path = "/data/data/com.example.demo/files/" + filename;
+    std::ofstream outFile(path, std::fstream::out);
+    if (!outFile.is_open()) {
+    }
+    outFile.write(reinterpret_cast<const char*>(pixmap_->GetPixels()), totalSize);
+}
 } // namespace Keels::Ace
