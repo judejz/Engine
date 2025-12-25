@@ -79,6 +79,8 @@ public:
     // Control filtering
     bool GetAllComponents(NodeId nodeID, Keels::Ace::Platform::ComponentInfo& components) override;
 
+    RefPtr<Ace::PixelMap> GetPixelMapByComponentInfo(const Keels::Ace::Platform::ComponentInfo& componentInfo) override;
+
     void DumpInfo(const std::vector<std::string>& params, std::vector<std::string>& info) override;
 
     // Set UIContent callback for custom window animation

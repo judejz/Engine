@@ -20,6 +20,7 @@
 #include <string>
 #include <vector>
 
+#include "base/image/pixel_map.h"
 #include "interfaces/inner_api/ace/viewport_config.h"
 #include "core/accessibility/accessibility_node.h"
 #include "foundation/appframework/arkui/uicontent/component_info.h"
@@ -106,6 +107,9 @@ public:
 
     // Set UIContent callback for custom window animation
     virtual void SetNextFrameLayoutCallback(std::function<void()>&& callback) = 0;
+
+    virtual RefPtr<Keels::Ace::PixelMap> GetPixelMapByComponentInfo(
+        const Keels::Ace::Platform::ComponentInfo& componentInfo) = 0;
 
     // Receive memory level notification
     virtual void NotifyMemoryLevel(int32_t level) = 0;

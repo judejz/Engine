@@ -14,13 +14,14 @@
  */
 #include "cj_ability.h"
 
+#include <cstdlib>
 #include <dlfcn.h>
 #include <regex>
-#include <cstdlib>
 
-#include "hilog.h"
-#include "cj_runtime.h"
+#include "ability_delegator_registry.h"
 #include "cj_ability_object.h"
+#include "cj_runtime.h"
+#include "hilog.h"
 #include "window_view_adapter.h"
 
 namespace Keels {
@@ -39,8 +40,35 @@ std::shared_ptr<Ability> CJAbility::Create(const std::unique_ptr<Runtime>& runti
     return std::make_shared<CJAbility>(static_cast<CJRuntime&>(*runtime));
 }
 
-CJAbility::CJAbility(CJRuntime& cjRuntime) : cjRuntime_(cjRuntime)
+CJAbility::CJAbility(CJRuntime& cjRuntime) : cjRuntime_(cjRuntime) {}
+
+std::shared_ptr<AppExecFwk::ADelegatorAbilityProperty> CJAbility::CreateADelegatorAbilityProperty()
 {
+    HILOG_ERROR("CreateADelegatorAbilityProperty: start.");
+    auto property = std::make_shared<AppExecFwk::ADelegatorAbilityProperty>();
+    if (property == nullptr) {
+        HILOG_ERROR("property is nullptr.");
+        return nullptr;
+    }
+    if (GetAbilityContext() == nullptr) {
+        HILOG_ERROR("getAbility context is nullptr.");
+        return nullptr;
+    }
+    property->name_ = GetAbilityName();
+    if (GetAbilityContext()->GetApplicationInfo() == nullptr ||
+        GetAbilityContext()->GetApplicationInfo()->bundleName.empty()) {
+        property->fullName_ = GetAbilityName();
+    } else {
+        std::string::size_type pos = GetAbilityName().find(GetAbilityContext()->GetApplicationInfo()->bundleName);
+        if (pos == std::string::npos || pos != 0) {
+            property->fullName_ = GetInstanceName();
+        } else {
+            property->fullName_ = GetAbilityName();
+        }
+    }
+    property->lifecycleState_ = GetState();
+    property->object_ = cjAbilityObj_;
+    return property;
 }
 
 void CJAbility::Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo)
@@ -69,6 +97,14 @@ void CJAbility::OnCreate(const Want& want)
         return;
     }
     cjAbilityObj_->OnCreate(want, GetLaunchParam());
+
+    auto delegator = AppExecFwk::AbilityDelegatorRegistry::GetAbilityDelegator();
+    if (delegator) {
+        HILOG_DEBUG("Call AbilityDelegator::PostPerformStart");
+        delegator->PostPerformStart(CreateADelegatorAbilityProperty());
+    } else {
+        HILOG_DEBUG("Call AbilityDelegator AbilityDelegator is null.");
+    }
 }
 
 void CJAbility::OnForeground(const Want& want)
@@ -98,12 +134,14 @@ void CJAbility::OnWindowStageCreated()
     cjAbilityObj_->OnWindowStageCreated(cjWindowStage_.GetRefPtr());
 }
 
-void CJAbility::OnWindowStageDestroy() {
+void CJAbility::OnWindowStageDestroy()
+{
     HILOG_DEBUG("CJAbility::OnWindowStageDestroy, ability name:%{public}s", GetAbilityName().c_str());
     Ability::OnWindowStageDestroy();
 }
 
-void CJAbility::OnDestroy() {
+void CJAbility::OnDestroy()
+{
     HILOG_DEBUG("CJAbility::OnDestroy, ability name:%{public}s", GetAbilityName().c_str());
     Ability::OnDestroy();
 }
