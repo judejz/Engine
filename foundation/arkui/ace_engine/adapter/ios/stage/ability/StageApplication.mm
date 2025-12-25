@@ -52,19 +52,19 @@ using AppMain = Keels::AbilityRuntime::Platform::AppMain;
                 NSString *timeout = [NSString new];
                 for (int i = 1; i < arguments.count; i++) {
                     if ([arguments[i] isEqualToString:@"bundleName"]) {
-                        if (arguments.count >= i+1) {
+                        if (i + 1 < arguments.count) {
                             bundleName = arguments[i+1];
                         }
                     } else if ([arguments[i] isEqualToString:@"moduleName"]) {
-                        if (arguments.count >= i+1) {
+                        if (i + 1 < arguments.count) {
                             moduleName = arguments[i+1];
                         }
                     } else if ([arguments[i] isEqualToString:@"unittest"]) {
-                        if (arguments.count >= i+1) {
+                        if (i + 1 < arguments.count) {
                             unittest = arguments[i+1];
                         }
                     } else if ([arguments[i] isEqualToString:@"timeout"]) {
-                        if (arguments.count >= i+1) {
+                        if (i + 1 < arguments.count) {
                             timeout = arguments[i+1];
                         }
                     }
@@ -81,7 +81,7 @@ using AppMain = Keels::AbilityRuntime::Platform::AppMain;
     } @catch (NSException *exception) {
         NSLog(@"NSException %@",exception);
     } @finally {
-        NSLog(@"%s, failed . arguments is %@", __FUNCTION__, arguments);
+        NSLog(@"%s finished. arguments is %@", __FUNCTION__, arguments);
     }
 }
 
