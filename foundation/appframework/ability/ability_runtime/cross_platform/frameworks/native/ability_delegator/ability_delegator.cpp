@@ -625,7 +625,7 @@ std::shared_ptr<ADelegatorAbilityProperty> AbilityDelegator::FindPropertyByName(
         HILOG_WARN("Invalid input parameter");
         return {};
     }
-
+    
     for (const auto& it : abilityProperties_) {
         if (!it) {
             HILOG_WARN("Invalid ability property");
