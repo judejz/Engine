@@ -764,6 +764,25 @@ bool UIContentImpl::GetAllComponents(NodeId nodeID, Keels::Ace::Platform::Compon
     return false;
 }
 
+RefPtr<Ace::PixelMap> UIContentImpl::GetPixelMapByComponentInfo(const Keels::Ace::Platform::ComponentInfo& componentInfo)
+{
+    LOGD("UIContentImpl::GetPixelMapByComponentId enter.");
+    auto container = Platform::AceContainerSG::GetContainer(instanceId_);
+    CHECK_NULL_RETURN(container, nullptr);
+    if (container->GetPipelineContext()) {
+        auto accessibilityManager = container->GetPipelineContext()->GetAccessibilityManager();
+        if (accessibilityManager) {
+            auto accessibilityNodeManager =
+                AceType::DynamicCast<Keels::Ace::Framework::AccessibilityNodeManager>(accessibilityManager);
+            auto accessibilityManagerImpl =
+                AceType::DynamicCast<Keels::Ace::Framework::AccessibilityManagerImpl>(accessibilityNodeManager);
+            return accessibilityManagerImpl->GetPixelMapByComponentInfo(componentInfo);
+        }
+    }
+    LOGD("UIContentImpl::GetPixelMapByComponentId exit.");
+    return nullptr;
+}
+
 void UIContentImpl::DumpInfo(const std::vector<std::string>& params, std::vector<std::string>& info)
 {
     auto container = Platform::AceContainerSG::GetContainer(instanceId_);

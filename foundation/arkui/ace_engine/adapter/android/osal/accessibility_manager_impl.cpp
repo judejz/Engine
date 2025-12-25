@@ -57,6 +57,31 @@ RefPtr<NG::FrameNode> GetInspectorById(const RefPtr<NG::FrameNode>& root, int32_
     return nullptr;
 }
 
+RefPtr<NG::FrameNode> GetInspectorByComponentInfo(const RefPtr<NG::FrameNode>& root, const Keels::Ace::Platform::ComponentInfo& componentInfo)
+{
+    CHECK_NULL_RETURN(root, nullptr);
+    std::queue<RefPtr<NG::UINode>> nodes;
+    nodes.push(root);
+    RefPtr<NG::FrameNode> frameNode;
+    while (!nodes.empty()) {
+        auto current = nodes.front();
+        nodes.pop();
+        frameNode = AceType::DynamicCast<NG::FrameNode>(current);
+        if (frameNode != nullptr) {
+            // Avoid direct deep comparison due to high performance cost.
+            // Use compid-based comparison as a faster and more scalable alternative.
+            if (componentInfo.compid == frameNode->GetInspectorId().value_or("")) {
+                return frameNode;
+            }
+        }
+        const auto& children = current->GetChildren();
+        for (const auto& child : children) {
+            nodes.push(child);
+        }
+    }
+    return nullptr;
+}
+
 void GetFrameNodeChildren(const RefPtr<NG::UINode>& uiNode, std::vector<int32_t>& children, int32_t pageId)
 {
     if (AceType::InstanceOf<NG::FrameNode>(uiNode)) {
@@ -422,6 +447,17 @@ bool AccessibilityManagerImpl::GetAllComponents(NodeId nodeID, Keels::Ace::Platf
     auto pageId = page->GetPageId();
     GetComponents(rootComponent, rootNode, nodeID, pageId);
     return true;
+}
+
+RefPtr<PixelMap> AccessibilityManagerImpl::GetPixelMapByComponentInfo(const Keels::Ace::Platform::ComponentInfo& componentInfo)
+{
+    auto pipeline = context_.Upgrade();
+    CHECK_NULL_RETURN(pipeline, nullptr);
+    auto ngPipeline = AceType::DynamicCast<NG::PipelineContext>(pipeline);
+    auto rootNode = ngPipeline->GetRootElement();
+    CHECK_NULL_RETURN(rootNode, nullptr);
+    auto node = GetInspectorByComponentInfo(rootNode, componentInfo);
+    return node->GetPixelMap();
 }
 
 void AccessibilityManagerImpl::DumpProperty(const std::vector<std::string>& params)
