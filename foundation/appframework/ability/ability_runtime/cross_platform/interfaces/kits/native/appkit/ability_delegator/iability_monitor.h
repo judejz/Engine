@@ -81,49 +81,49 @@ public:
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnAbilityStart(const std::weak_ptr<NativeReference>& abilityObj);
+    virtual void OnAbilityStart(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj);
 
     /**
      * Called when ability is in foreground.
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnAbilityForeground(const std::weak_ptr<NativeReference>& abilityObj);
+    virtual void OnAbilityForeground(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj);
 
     /**
      * Called when ability is in background.
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnAbilityBackground(const std::weak_ptr<NativeReference>& abilityObj);
+    virtual void OnAbilityBackground(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj);
 
     /**
      * Called when ability is stopped.
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnAbilityStop(const std::weak_ptr<NativeReference>& abilityObj);
+    virtual void OnAbilityStop(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj);
 
     /**
      * Called when window stage is created.
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnWindowStageCreate(const std::weak_ptr<NativeReference>& abilityObj);
+    virtual void OnWindowStageCreate(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj);
 
     /**
      * Called when window stage is restored.
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnWindowStageRestore(const std::weak_ptr<NativeReference>& abilityObj);
+    virtual void OnWindowStageRestore(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj);
 
     /**
      * Called when window stage is destroyed.
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnWindowStageDestroy(const std::weak_ptr<NativeReference>& abilityObj);
+    virtual void OnWindowStageDestroy(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj);
 
 private:
     std::string abilityName_;
