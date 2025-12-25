@@ -82,18 +82,18 @@ std::shared_ptr<ADelegatorAbilityProperty> IAbilityMonitor::WaitForAbility(const
     return matchedAbility_;
 }
 
-void IAbilityMonitor::OnAbilityStart(const std::weak_ptr<NativeReference>& abilityObj) {}
+void IAbilityMonitor::OnAbilityStart(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj) {}
 
-void IAbilityMonitor::OnAbilityForeground(const std::weak_ptr<NativeReference>& abilityObj) {}
+void IAbilityMonitor::OnAbilityForeground(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj) {}
 
-void IAbilityMonitor::OnAbilityBackground(const std::weak_ptr<NativeReference>& abilityObj) {}
+void IAbilityMonitor::OnAbilityBackground(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj) {}
 
-void IAbilityMonitor::OnAbilityStop(const std::weak_ptr<NativeReference>& abilityObj) {}
+void IAbilityMonitor::OnAbilityStop(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj) {}
 
-void IAbilityMonitor::OnWindowStageCreate(const std::weak_ptr<NativeReference>& abilityObj) {}
+void IAbilityMonitor::OnWindowStageCreate(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj) {}
 
-void IAbilityMonitor::OnWindowStageRestore(const std::weak_ptr<NativeReference>& abilityObj) {}
+void IAbilityMonitor::OnWindowStageRestore(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj) {}
 
-void IAbilityMonitor::OnWindowStageDestroy(const std::weak_ptr<NativeReference>& abilityObj) {}
+void IAbilityMonitor::OnWindowStageDestroy(const std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject>& abilityObj) {}
 } // namespace AppExecFwk
 } // namespace Keels

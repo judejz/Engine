@@ -35,6 +35,7 @@ config("appkit_native_config") {
     "${ability_runtime_cross_platform_path}/frameworks/native/base/bundle_parser/include",
     "${ability_runtime_cross_platform_path}/frameworks/native/base/event_handler/include",
     "${ability_runtime_cross_platform_path}/interfaces/kits/native/appkit/ability_delegator",
+    "${ability_runtime_cross_platform_path}/cj_environment/interfaces/inner_api",
   ]
 
   if (target_os == "android") {
@@ -99,7 +100,6 @@ template("ability_runtime_appkit_native") {
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/configuration:cross_platform_configuration",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/error:ability_runtime_error_util",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/want:cross_platform_want",
-      "${ability_runtime_cross_platform_path}/interfaces/kits/native/ability:cross_platform_abilitykit_native",
       "${ability_runtime_cross_platform_path}/interfaces/kits/native/ability:cross_platform_abilitykit_native",
     ]
 
