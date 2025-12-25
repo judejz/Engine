@@ -19,6 +19,7 @@
 #include <memory>
 #include "ability.h"
 #include "window_stage_impl.h"
+#include "ability_delegator_infos.h"
 
 namespace Keels {
 namespace AbilityRuntime {
@@ -49,6 +50,7 @@ public:
 private:
     CJRuntime& cjRuntime_;
     std::shared_ptr<CJAbilityObject> cjAbilityObj_;
+    std::shared_ptr<AppExecFwk::ADelegatorAbilityProperty> CreateADelegatorAbilityProperty();
     sptr<Keels::Rosen::CJWindowStageImpl> cjWindowStage_;
 };
 } // namespace Platform
