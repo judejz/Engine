@@ -34,6 +34,7 @@ public:
     AccessibilityManagerImpl() = default;
     ~AccessibilityManagerImpl() override = default;
     bool GetAllComponents(NodeId nodeID, Keels::Ace::Platform::ComponentInfo& rootComponent);
+    RefPtr<PixelMap> GetPixelMapByComponentInfo(const Keels::Ace::Platform::ComponentInfo& componentInfo);
 
 protected:
     void DumpHandleEvent(const std::vector<std::string>& params) override;
