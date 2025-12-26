@@ -1,0 +1,56 @@
+name: Enhancement（新需求/改进）
+description: New feature or request
+title: "[enhancement] "
+labels: ["enhancement"]
+assignees: "chenjiafen"
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 负责人 / 里程碑
+        - 负责人：已默认指派（如需调整请在右侧修改 Assignee）
+        - 里程碑：如需添加，请在右侧选择 Milestone（模板无法自动设置）
+
+  - type: input
+    id: milestone_name
+    attributes:
+      label: 里程碑（可选）
+      description: 若右侧选择了 Milestone，可在此填写名称便于检索
+      placeholder: "例如：v1.3 / Sprint-2025W52"
+    validations:
+      required: false
+
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景（必填）
+      placeholder: 为什么需要做这件事？现在有什么问题？
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目标（必填）
+      placeholder: 希望最终达到什么效果？
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准（必填）
+      placeholder: |
+        - [ ] 条件1
+        - [ ] 条件2
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 初步方案（可选）
+      placeholder: 不强制，写方向/备选方案/风险点即可
+    validations:
+      required: false
