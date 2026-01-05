@@ -119,7 +119,7 @@
         },
         {
             "install_dir": "keels/engine/lib/arkui/arch_type",
-            "module_label": "//foundation/appframework/debugger:libdebugger",
+            "module_label": "//foundation/appframework/debugger:libkeels_debugger",
             "target_os": [
                 "linux",
                 "windows",
@@ -299,7 +299,7 @@
         },
         {
             "install_dir": "keels/engine/framework/arkui/arch_type",
-            "module_label": "//foundation/appframework/debugger:libdebugger",
+            "module_label": "//foundation/appframework/debugger:libkeels_debugger",
             "target_os": [
                 "darwin"
             ]

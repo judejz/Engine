@@ -188,7 +188,7 @@
       Keels::Ace::NG::FocusHub::*;
       Keels::Ace::NG::InputEventHub::*;
       Keels::Ace::NG::InputEventActuator::*;
-      
+
       Keels::AppExecFwk::EventHandler::*;
       Keels::AppExecFwk::EventRunner::*;
       Keels::AppExecFwk::InnerEvent::*;
@@ -249,6 +249,9 @@
       Ffi*;
       RegisterCJAbilityStageFuncs;
       RegisterCJAbilityFuncs;
+
+      Keels::Ace::LogWrapper::*;
+      Keels::CJEnvironment::DumpCjHeap*;
     };
   local:
     *;
