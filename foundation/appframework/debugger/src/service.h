@@ -17,9 +17,8 @@
 #define __DEBUGGER_SERVICE_H__
 
 #include "debugger.grpc.pb.h"
-#include "pipe_wrapper.h"
+#include "heapdumper.h"
 #include "server.h"
-#include "hilog.h"
 
 namespace debugger {
 class ConnectionServiceImpl final : public GRPCServiceImpl<ConnectionService> {
@@ -46,7 +45,7 @@ class HeapDumpAsyncServiceImpl final : public GRPCServiceImpl<HeapDumpService, G
     class HeapDumpWriteReactor final : public GRPCHeapDumpWriteReactor {
     public:
         HeapDumpWriteReactor();
-        ~HeapDumpWriteReactor() override;
+        ~HeapDumpWriteReactor() override = default;
 
         void OnWriteDone(bool ok) override
         {
@@ -62,12 +61,9 @@ class HeapDumpAsyncServiceImpl final : public GRPCServiceImpl<HeapDumpService, G
             delete this;
         }
     private:
-        std::thread dumpThread_;
         HeapDumpMessage message_;
-        PipeWrapper pipe_;
+        HeapDumper heapDumper_;
 
-        void CloseReader();
-        void CloseWriter();
         void Next();
     };
 public:

@@ -29,14 +29,14 @@ using HasHigherPriorityType = bool (*)();
 struct CJUncaughtExceptionInfo;
 
 struct CJRuntimeAPI {
-    int (*InitCJRuntime)(const struct RuntimeParam*);
-    void* (*InitUIScheduler)();
-    int (*RunUIScheduler)(unsigned long long);
-    int (*FiniCJRuntime)();
-    int (*InitCJLibrary)(const char*);
-    void (*RegisterEventHandlerCallbacks)(PostTaskType, HasHigherPriorityType);
-    void (*RegisterCJUncaughtExceptionHandler)(const CJUncaughtExceptionInfo& handle);
-    void (*CJ_MRT_DumpHeapSnapshot)(int);
+    int (*InitCJRuntime)(const struct RuntimeParam*) = nullptr;
+    void* (*InitUIScheduler)() = nullptr;
+    int (*RunUIScheduler)(unsigned long long) = nullptr;
+    int (*FiniCJRuntime)() = nullptr;
+    int (*InitCJLibrary)(const char*) = nullptr;
+    void (*RegisterEventHandlerCallbacks)(PostTaskType, HasHigherPriorityType) = nullptr;
+    void (*RegisterCJUncaughtExceptionHandler)(const CJUncaughtExceptionInfo& handle) = nullptr;
+    void (*DumpHeapSnapshot)(int fd) = nullptr;
 };
 } // namespace Keels
 

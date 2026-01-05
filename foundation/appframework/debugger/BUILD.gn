@@ -13,150 +13,14 @@
 
 import("debugger_config.gni")
 
-cmake_static_project("libgrpc_static") {
-  source_dir = "//third_party/grpc"
-  output_lib = [
-    "libabsl_base",
-    "libabsl_city",
-    "libabsl_civil_time",
-    "libabsl_cord",
-    "libabsl_cord_internal",
-    "libabsl_cordz_functions",
-    "libabsl_cordz_handle",
-    "libabsl_cordz_info",
-    "libabsl_cordz_sample_token",
-    "libabsl_crc32c",
-    "libabsl_crc_cord_state",
-    "libabsl_crc_cpu_detect",
-    "libabsl_crc_internal",
-    "libabsl_debugging_internal",
-    "libabsl_decode_rust_punycode",
-    "libabsl_demangle_internal",
-    "libabsl_demangle_rust",
-    "libabsl_die_if_null",
-    "libabsl_examine_stack",
-    "libabsl_exponential_biased",
-    "libabsl_failure_signal_handler",
-    "libabsl_flags_commandlineflag",
-    "libabsl_flags_commandlineflag_internal",
-    "libabsl_flags_config",
-    "libabsl_flags_internal",
-    "libabsl_flags_marshalling",
-    "libabsl_flags_parse",
-    "libabsl_flags_private_handle_accessor",
-    "libabsl_flags_program_name",
-    "libabsl_flags_reflection",
-    "libabsl_flags_usage",
-    "libabsl_flags_usage_internal",
-    "libabsl_graphcycles_internal",
-    "libabsl_hash",
-    "libabsl_hashtablez_sampler",
-    "libabsl_int128",
-    "libabsl_kernel_timeout_internal",
-    "libabsl_leak_check",
-    "libabsl_log_flags",
-    "libabsl_log_globals",
-    "libabsl_log_initialize",
-    "libabsl_log_internal_check_op",
-    "libabsl_log_internal_conditions",
-    "libabsl_log_internal_fnmatch",
-    "libabsl_log_internal_format",
-    "libabsl_log_internal_globals",
-    "libabsl_log_internal_log_sink_set",
-    "libabsl_log_internal_message",
-    "libabsl_log_internal_nullguard",
-    "libabsl_log_internal_proto",
-    "libabsl_log_internal_structured_proto",
-    "libabsl_log_severity",
-    "libabsl_log_sink",
-    "libabsl_low_level_hash",
-    "libabsl_malloc_internal",
-    "libabsl_periodic_sampler",
-    "libabsl_poison",
-    "libabsl_random_distributions",
-    "libabsl_random_internal_distribution_test_util",
-    "libabsl_random_internal_entropy_pool",
-    "libabsl_random_internal_platform",
-    "libabsl_random_internal_randen",
-    "libabsl_random_internal_randen_hwaes",
-    "libabsl_random_internal_randen_hwaes_impl",
-    "libabsl_random_internal_randen_slow",
-    "libabsl_random_internal_seed_material",
-    "libabsl_random_seed_gen_exception",
-    "libabsl_random_seed_sequences",
-    "libabsl_raw_hash_set",
-    "libabsl_raw_logging_internal",
-    "libabsl_scoped_set_env",
-    "libabsl_spinlock_wait",
-    "libabsl_stacktrace",
-    "libabsl_status",
-    "libabsl_statusor",
-    "libabsl_str_format_internal",
-    "libabsl_strerror",
-    "libabsl_string_view",
-    "libabsl_strings",
-    "libabsl_strings_internal",
-    "libabsl_symbolize",
-    "libabsl_synchronization",
-    "libabsl_throw_delegate",
-    "libabsl_time",
-    "libabsl_time_zone",
-    "libabsl_tracing_internal",
-    "libabsl_utf8_for_code_point",
-    "libabsl_vlog_config_internal",
-    "libaddress_sorting",
-    "libcares",
-    "libcrypto",
-    "libgpr",
-    "libgrpc++",
-    "libgrpc++_alts",
-    "libgrpc++_error_details",
-    "libgrpc++_unsecure",
-    "libgrpc",
-    "libgrpc_authorization_provider",
-    "libgrpc_plugin_support",
-    "libgrpc_unsecure",
-    "libre2",
-    "libssl",
-    "libupb_base_lib",
-    "libupb_hash_lib",
-    "libupb_json_lib",
-    "libupb_lex_lib",
-    "libupb_mem_lib",
-    "libupb_message_lib",
-    "libupb_mini_descriptor_lib",
-    "libupb_mini_table_lib",
-    "libupb_reflection_lib",
-    "libupb_textformat_lib",
-    "libupb_wire_lib",
-    "libutf8_range",
-    "libutf8_range_lib",
-    "libutf8_validity",
-    "libz",
-  ]
+cmake_project_build("cmake_debugger_static_library") {
+  source_dir = "."
+  cmake_args = [ "-DGRPC_SOURCE_DIR=" + rebase_path("//third_party/grpc", "") ]
+  output_lib = [ "libgrpc_merge_static.a" ]
   if (runtime_mode != "release") {
     cmake_build_type = "Debug"
-    output_lib += [
-      "libprotobuf-lited",
-      "libupbd",
-    ]
-  } else {
-    output_lib += [
-      "libprotobuf-lite",
-      "libupb",
-    ]
   }
   compiler_flags = "-std=c++17 -fno-exceptions -fno-rtti -flto=thin"
-  cmake_args = [
-    "-DgRPC_BUILD_TESTS=OFF",
-    "-DgRPC_INSTALL=ON",
-    "-DgRPC_USE_PROTO_LITE=ON",
-    "-Dprotobuf_BUILD_PROTOC_BINARIES=OFF",
-    "-DgRPC_BUILD_CODEGEN=OFF",
-    "-DRUN_HAVE_POSIX_REGEX=OFF",
-    "-DRUN_HAVE_STD_REGEX=OFF",
-    "-DRUN_HAVE_STEADY_CLOCK=OFF",
-  ]
   if (target_os == "android") {
     cmake_args += [
       "-DCMAKE_TOOLCHAIN_FILE=$aosp_ndk_root/build/cmake/android.toolchain.cmake",
@@ -167,37 +31,50 @@ cmake_static_project("libgrpc_static") {
   } else if (target_os == "ios") {
     compiler_flags = "$compiler_flags -DGRPC_DO_NOT_INSTANTIATE_POSIX_POLLER=1"
     cmake_args += [
-      "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
       "-DCMAKE_SYSTEM_NAME=iOS",
       "-DCMAKE_OSX_SYSROOT=$ios_sdk_path",
       "-DCMAKE_OSX_ARCHITECTURES=arm64",
       "-DCMAKE_OSX_DEPLOYMENT_TARGET=$ios_deployment_target",
     ]
   } else if (target_os == "ohos_keels") {
+    compiler_flags = "$compiler_flags -fsplit-lto-unit"
     cmake_args += [
       "-DCMAKE_TOOLCHAIN_FILE=$ohos_ndk_root/native/build/cmake/ohos.toolchain.cmake",
       "-DOHOS_STL=c++_static",
       "-DOHOS_ARCH=arm64-v8a",
       "-DOHOS_PLATFORM=OHOS",
     ]
-    cmake_path = "$ohos_ndk_root/native/build/cmake/ohos.toolchain.cmake"
+    cmake_path = "$ohos_ndk_root/native/build-tools/cmake/bin/"
   } else {
     assert(false, "Unsupported target_os: $target_os")
   }
   cmake_args += [ "-DCMAKE_CXX_FLAGS=$compiler_flags" ]
 }
 
+cmake_project_build("cmake_host_grpc_build") {
+  build_dir = "cmake_grpc_host_build"
+  install_dir = "cmake_grpc_host_install"
+  source_dir = "."
+  cmake_args = [
+    "-DGRPC_SOURCE_DIR=" + rebase_path("//third_party/grpc", ""),
+    "-DGRPC_HOST_BUILD=ON",
+  ]
+  output_exe = [ "protoc" ]
+}
+
 grpc_proto_generate("grpc_proto_source_set") {
-  deps = [ ":libgrpc_static" ]
+  host_deps =  [ ":cmake_host_grpc_build" ]
+  deps = [ ":cmake_debugger_static_library" ]
+  grpc_build_outputs = get_target_outputs(":cmake_host_grpc_build")
+  protoc_path = rebase_path(get_path_info(grpc_build_outputs[0], "dir"), "")
   proto_files = [ "proto/debugger.proto" ]
   gen_dir = "gen"
-  proto_lite = true
 }
 
 ohos_source_set("debugger_source_set") {
   deps = [
+    ":cmake_debugger_static_library",
     ":grpc_proto_source_set",
-    ":libgrpc_static",
   ]
   configs = [
     "//foundation/appframework/ability/ability_runtime/cross_platform/cj_environment/frameworks/cj_environment:cj_rt_public_config",
@@ -214,7 +91,7 @@ ohos_source_set("debugger_source_set") {
   ]
 }
 
-ohos_shared_library("libdebugger") {
+ohos_shared_library("libkeels_debugger") {
   deps = [ ":debugger_source_set" ]
   ldflags = []
   if (target_os == "android") {
@@ -225,7 +102,7 @@ ohos_shared_library("libdebugger") {
     ldflags += [
       "-Wl",
       "-install_name",
-      "@rpath/libdebugger.dylib",
+      "@rpath/libkeels_debugger.dylib",
     ]
     deps += [ "${ace_root}/adapter/ios/build:libkeels_ios" ]
   } else if (target_os == "ohos_keels") {
