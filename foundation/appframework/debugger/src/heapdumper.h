@@ -13,31 +13,57 @@
  * limitations under the License.
  */
 
-#ifndef __DEBUGGER_PIPE_WRAPPER_H__
-#define __DEBUGGER_PIPE_WRAPPER_H__
+#ifndef __DEBUGGER_HEAP_DUMPER_H__
+#define __DEBUGGER_HEAP_DUMPER_H__
 
+#include "cj_environment.h"
+#include "hilog.h"
 #include <unistd.h>
+#include <thread>
 
 namespace debugger {
-class PipeWrapper final {
+class HeapDumper final {
 public:
-    PipeWrapper() = default;
-    ~PipeWrapper()
+    HeapDumper() = default;
+    ~HeapDumper()
     {
+        if (dumpThread_.joinable()) {
+            dumpThread_.join();
+        }
         CloseWriter();
         CloseReader();
     }
 
-    bool CreatePipe()
+    HeapDumper(const HeapDumper&) = delete;
+    HeapDumper& operator=(const HeapDumper&) = delete;
+    HeapDumper(HeapDumper&&) = delete;
+    HeapDumper& operator=(HeapDumper&&) = delete;
+
+    int GetReader() const
+    {
+        return reader_;
+    }
+
+    bool StartDumpThread()
     {
         int pipeFd[2] = { -1, -1 };
         if (pipe(pipeFd) == -1) {
+            HILOG_ERROR("Failed to create pipe");
             return false;
         }
         reader_ = pipeFd[0];
         writer_ = pipeFd[1];
+        dumpThread_ = std::thread([this]() {
+            Keels::CJEnvironment::DumpCjHeap(writer_);
+            CloseWriter();
+            HILOG_INFO("Requset CJ MRT Dump HeapSnapshot finished");
+        });
         return true;
     }
+private:
+    std::thread dumpThread_;
+    int reader_ = -1;
+    int writer_ = -1;
 
     void CloseReader()
     {
@@ -54,19 +80,6 @@ public:
             writer_ = -1;
         }
     }
-
-    int GetReader() const
-    {
-        return reader_;
-    }
-
-    int GetWriter() const
-    {
-        return writer_;
-    }
-private:
-    int reader_ = -1;
-    int writer_ = -1;
 };
 }   // namespace debugger
-#endif
+#endif // __DEBUGGER_HEAP_DUMPER_H__
