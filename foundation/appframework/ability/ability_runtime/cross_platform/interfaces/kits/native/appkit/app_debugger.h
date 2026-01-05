@@ -31,11 +31,11 @@ public:
 private:
     constexpr static const char *DEBUGGER_NS_NAME = "debugger";
 #if defined(__WINDOWS__)
-    constexpr static const char *DEBUGGER_LIB = "libdebugger.dll";
+    constexpr static const char *DEBUGGER_LIB = "libkeels_debugger.dll";
 #elif defined(__IOS__)
-    constexpr static const char *DEBUGGER_LIB = "libdebugger.dylib";
+    constexpr static const char *DEBUGGER_LIB = "libkeels_debugger.dylib";
 #else
-    constexpr static const char *DEBUGGER_LIB = "libdebugger.so";
+    constexpr static const char *DEBUGGER_LIB = "libkeels_debugger.so";
 #endif
     constexpr static const char *DEBUGGER_INIT_FUNC = "InitDebuggerServer";
     constexpr static const char *DEBUGGER_DESTROY_FUNC = "DestroyDebuggerServer";

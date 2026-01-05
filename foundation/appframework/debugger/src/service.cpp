@@ -26,7 +26,7 @@ GRPCStatus HeapDumpSyncServiceImpl::DumpHeap(GRPCServerContext *context, const H
         return GRPCStatus(GRPCStatusCode::ABORTED, "Failed to create pipe");
     }
     std::thread dumpThread([&wrapper]() {
-        Keels::CJEnvironment::GetInstance()->CJ_MRT_DumpHeapSnapshot(wrapper.GetWriter());
+        Keels::CJEnvironment::DumpCjHeap(wrapper.GetWriter());
         wrapper.CloseWriter();
         HILOG_INFO("Requset CJ MRT Dump HeapSnapshot finished");
     });
@@ -63,7 +63,7 @@ HeapDumpAsyncServiceImpl::HeapDumpWriteReactor::HeapDumpWriteReactor()
     }
 
     dumpThread_ = std::thread([this]() {
-        Keels::CJEnvironment::GetInstance()->CJ_MRT_DumpHeapSnapshot(pipe_.GetWriter());
+        Keels::CJEnvironment::DumpCjHeap(pipe_.GetWriter());
         pipe_.CloseWriter();
         HILOG_INFO("Requset CJ MRT Dump HeapSnapshot finished");
     });
