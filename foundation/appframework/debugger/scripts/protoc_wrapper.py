@@ -20,26 +20,28 @@ import subprocess
 import sys
 
 
-def get_executable_path(executable) -> str:
-    path = shutil.which(executable)
+def get_executable_path(executable, path) -> str:
+    path = shutil.which(executable, path=path)
     if not path:
         raise Exception("Can not find executable: " + executable)
     return path
 
 
-def run_command(command: list[str], cwd=None):
+def run_command(command: list, cwd=None):
+    command = [str(item) for item in command]
     print("run command: " + " ".join(command))
     try:
         subprocess.run(command, check=True, cwd=cwd)
-
     except Exception as e:
-        print("run command failed: " + " ".join(command))
-        print(e)
+        print(f"Execute command failed: {e}")
         sys.exit(1)
 
 
 def run_protoc():
     parser = argparse.ArgumentParser(description="Protoc wrapper")
+    parser.add_argument(
+        "--protoc-binary-path", type=str, default=None, help="The path of protoc binary"
+    )
     parser.add_argument(
         "--output-dir", type=str, required=True, help="The path of output directory"
     )
@@ -48,8 +50,9 @@ def run_protoc():
     )
     parser.add_argument("--lite", action="store_true", help="Use proto lite")
     args = parser.parse_args()
-    protoc = get_executable_path("protoc")
-    grpc_plugin = get_executable_path("grpc_cpp_plugin")
+    protoc_binary_path = args.protoc_binary_path if args.protoc_binary_path else None
+    protoc = get_executable_path("protoc", protoc_binary_path)
+    grpc_plugin = get_executable_path("grpc_cpp_plugin", protoc_binary_path)
     cmd = [
         protoc,
         f"--grpc_out={args.output_dir}",
