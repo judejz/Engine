@@ -390,7 +390,7 @@ if (defined(video_components_support) && video_components_support) {
 }
 if (xcomponent_components_support) {
   defines += [ "XCOMPONENT_SUPPORTED" ]
-  if (defined(platform_view_support) && platform_view_support) {
+  if (defined(platformview_components_support) && platformview_components_support) {
     defines += [ "PLATFORM_VIEW_SUPPORTED" ]
   }
 }
