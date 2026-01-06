@@ -1015,7 +1015,9 @@ config("chromium_code") {
       # disabled, so only do that for Release build.
       #
       # Need to support fortify ability first in musl libc, so disable the option temporarily
-      # defines += [ "_FORTIFY_SOURCE=2" ]
+      if (is_android || is_ohos) {
+        defines += [ "_FORTIFY_SOURCE=2" ]
+      }
     }
 
     if (is_mac) {
