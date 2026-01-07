@@ -54,6 +54,11 @@ bool StageApplicationDelegateJni::Register(const std::shared_ptr<JNIEnv>& env)
             .fnPtr = reinterpret_cast<void*>(&SetPackageName),
         },
         {
+            .name = "nativeEventInit",
+            .signature = "()V",
+            .fnPtr = reinterpret_cast<void*>(&EventInit),
+        },
+        {
             .name = "nativeLaunchApplication",
             .signature = "(ZZ)V",
             .fnPtr = reinterpret_cast<void*>(&LaunchApplication),
@@ -171,7 +176,18 @@ void StageApplicationDelegateJni::SetAssetsFileRelativePath(JNIEnv* env, jclass 
     }
 }
 
-void StageApplicationDelegateJni::LaunchApplication(JNIEnv* env, jclass clazz, jboolean isCopyNativeLibs, jboolean usingThirdPartyFrontend)
+void StageApplicationDelegateJni::EventInit(JNIEnv* env, jclass myclass)
+{
+    if (env == nullptr) {
+        LOGE("JNI EventInit: null java env");
+        return;
+    }
+
+    AppMain::GetInstance();
+}
+
+void StageApplicationDelegateJni::LaunchApplication(
+    JNIEnv* env, jclass clazz, jboolean isCopyNativeLibs, jboolean usingThirdPartyFrontend)
 {
     LOGI("Launch application");
     AppMain::GetInstance()->LaunchApplication(isCopyNativeLibs, usingThirdPartyFrontend);
