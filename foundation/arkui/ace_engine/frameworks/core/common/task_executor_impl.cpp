@@ -111,25 +111,6 @@ void TaskExecutorImpl::SetThreadPriority(int32_t priority) const
 #endif
 }
 
-TaskExecutorImpl::TaskExecutorImpl(const RefPtr<TaskExecutorImpl>& taskExecutor)
-{
-    jsRunner_ = TaskRunnerAdapterFactory::Create(false, GenJsThreadName());
-    platformRunner_ = taskExecutor->platformRunner_;
-    uiRunner_ = taskExecutor->uiRunner_;
-    ioRunner_ = taskExecutor->ioRunner_;
-    gpuRunner_ = taskExecutor->gpuRunner_;
-}
-
-TaskExecutorImpl::TaskExecutorImpl(const Keels::Ace::TaskRunners& taskRunners)
-{
-    jsRunner_ = TaskRunnerAdapterFactory::Create(false, GenJsThreadName());
-
-    platformRunner_ = taskRunners.GetPlatformTaskRunner();
-    uiRunner_ = taskRunners.GetUITaskRunner();
-    ioRunner_ = taskRunners.GetIOTaskRunner();
-    gpuRunner_ = taskRunners.GetGPUTaskRunner();
-}
-
 void TaskExecutorImpl::InitPlatformThread(bool useCurrentEventRunner, bool isStageModel)
 {
     platformRunner_ = TaskRunnerAdapterFactory::Create(useCurrentEventRunner, "");
@@ -139,11 +120,10 @@ void TaskExecutorImpl::InitPlatformThread(bool useCurrentEventRunner, bool isSta
 void TaskExecutorImpl::InitJsThread(bool newThread)
 {
     if (newThread) {
-        jsRunner_ = TaskRunnerAdapterFactory::Create(false, GenJsThreadName());
-    } else {
-        jsRunner_ = uiRunner_;
+        return;
     }
 
+    jsRunner_ = uiRunner_;
     PostTaskToTaskRunner(
         jsRunner_, [weak = AceType::WeakClaim(this)] { FillTaskTypeTable(weak, TaskType::JS); }, 0,
         "ArkUIFillTaskTypeTable");
