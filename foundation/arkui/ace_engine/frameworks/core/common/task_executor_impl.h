@@ -32,8 +32,6 @@ class ACE_EXPORT TaskExecutorImpl final : public TaskExecutor {
     DECLARE_ACE_TYPE(TaskExecutorImpl, TaskExecutor);
 
 public:
-    explicit TaskExecutorImpl(const RefPtr<TaskExecutorImpl>& taskExecutors);
-    explicit TaskExecutorImpl(const TaskRunners& taskRunners);
     explicit TaskExecutorImpl(std::shared_ptr<TaskWrapper> taskWrapper) : taskWrapper_(taskWrapper) {}
     TaskExecutorImpl() = default;
     ~TaskExecutorImpl() override {};

@@ -32,6 +32,7 @@ public:
     static void SetNativeAssetManager(JNIEnv* env, jclass myclass, jobject assetManager);
     static void SetHapPath(JNIEnv* env, jclass myclass, jstring str);
     static void SetAssetsFileRelativePath(JNIEnv* env, jclass myclass, jstring str);
+    static void EventInit(JNIEnv* env, jclass myclass);
     static void LaunchApplication(JNIEnv* env, jclass clazz, jboolean isCopyNativeLibs, jboolean usingThirdPartyFrontend);
     static void SetCacheDir(JNIEnv* env, jclass myclass, jstring str);
     static void SetFileDir(JNIEnv* env, jclass myclass, jstring str);
