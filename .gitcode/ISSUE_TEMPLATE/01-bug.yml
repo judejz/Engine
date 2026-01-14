@@ -1,0 +1,66 @@
+name: Bug（问题反馈）
+description: Something isn't working
+title: "[bug] "
+labels: ["bug"]
+assignees: "chenjiafen"
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 负责人 / 里程碑
+        - 负责人：已默认指派（如需调整请在右侧修改 Assignee）
+        - 里程碑：如需添加里程碑，请在右侧选择 Milestone（模板无法自动设置）
+
+  - type: input
+    id: milestone_name
+    attributes:
+      label: 里程碑（可选）
+      description: 若右侧选择了 Milestone，可在此填写名称便于检索
+      placeholder: "例如：v1.3 / Sprint-2025W52"
+    validations:
+      required: false
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述（必填）
+      placeholder: 简述问题是什么、影响什么场景
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤（必填）
+      placeholder: |
+        示例：
+        1. 进入「A页面」-> 点击「跳转到B页面」
+        2. 在B页面快速返回/再次进入 5 次
+        3. 触发某按钮（例如「加载更多」）
+        4. 观察：崩溃/白屏/布局错乱（附日志关键字）
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果（必填）
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果/日志（可选）
+      placeholder: 粘贴关键日志、截图链接等
+    validations:
+      required: false
+
+  - type: input
+    id: env
+    attributes:
+      label: 环境信息（可选）
+      placeholder: 设备/系统/版本/分支/commit 等
+    validations:
+      required: false
