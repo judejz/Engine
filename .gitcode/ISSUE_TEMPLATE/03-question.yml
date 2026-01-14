@@ -1,0 +1,22 @@
+name: Question（问题咨询）
+description: Further information is requested
+title: "[question] "
+labels: ["question"]
+assignees: "chenjiafen"
+
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: 你的问题
+      placeholder: 你想问什么？希望得到什么答案？
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 上下文/相关信息（可选）
+      placeholder: 相关代码位置、日志、截图、链接等
+    validations:
+      required: false
