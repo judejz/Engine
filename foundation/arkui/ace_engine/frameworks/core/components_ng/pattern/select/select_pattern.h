@@ -178,6 +178,7 @@ public:
     }
 
     void SetItemSelected(int index, const std::string& value);
+    void ResetFontColor();
     void PlayBgColorAnimation(bool isHoverChange = true);
     void SetSpace(const Dimension& value);
     void SetArrowPosition(const ArrowPosition value);

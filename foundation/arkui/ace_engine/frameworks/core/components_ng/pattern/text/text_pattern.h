@@ -158,6 +158,7 @@ public:
     void DumpInfo() override;
     void DumpScaleInfo();
     void DumpTextEngineInfo();
+    void ResetCustomFontColor();
 
     TextSelector GetTextSelector() const
     {

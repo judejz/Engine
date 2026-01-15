@@ -34,6 +34,9 @@ public:
     virtual void SetCheckMarkColor(const Color& color) {}
     virtual void SetCheckMarkSize(const Dimension& size) {}
     virtual void SetCheckMarkWidth(const Dimension& width) {}
+    virtual void ResetSelectedColor() {}
+    virtual void ResetUnSelectedColor() {}
+    virtual void ResetCheckMarkColor() {}
     virtual void SetOnChange(NG::GroupChangeEvent&& onChange);
     virtual void SetWidth(const Dimension& width);
     virtual void SetHeight(const Dimension& height);
