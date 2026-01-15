@@ -120,6 +120,9 @@ public:
     virtual void ResetSliderInteractionMode() = 0;
     virtual void ResetMinResponsiveDistance() = 0;
     virtual void ResetValidSlideRange() = 0;
+    virtual void ResetBlockColor() {};
+    virtual void ResetTrackColor() {};
+    virtual void ResetSelectColor() {};
 
 private:
     static std::unique_ptr<SliderModel> instance_;

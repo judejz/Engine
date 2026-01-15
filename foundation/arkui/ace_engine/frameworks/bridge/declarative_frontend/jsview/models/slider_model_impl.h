@@ -61,6 +61,9 @@ public:
     void ResetSliderInteractionMode() override {};
     void ResetMinResponsiveDistance() override {};
     void ResetValidSlideRange() override {};
+    void ResetBlockColor() override {};
+    void ResetTrackColor() override {};
+    void ResetSelectColor() override {};
 };
 
 } // namespace Keels::Ace::Framework

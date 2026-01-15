@@ -19,6 +19,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/common/utils/utils.h"
+#include "core/components/text/text_theme.h"
 
 using namespace Keels::Ace;
 using namespace Keels::FFI;
@@ -146,6 +147,18 @@ void FfiOHOSAceFrameworkTextTimerSetFontColor(uint32_t textColor)
 {
 #ifdef TEXTTIMER_SUPPORTED
     TextTimerModel::GetInstance()->SetTextColor(Color(textColor));
+#endif
+}
+
+void FfiOHOSAceFrameworkTextTimerResetFontColor()
+{
+#ifdef TEXTTIMER_SUPPORTED
+    auto pipelineContext = Keels::Ace::NG::PipelineContext::GetCurrentContext();
+    CHECK_NULL_VOID(pipelineContext);
+    auto theme = pipelineContext->GetTheme<TextTheme>();
+    CHECK_NULL_VOID(theme);
+    Color textColor = theme->GetTextStyle().GetTextColor();
+    TextTimerModel::GetInstance()->SetTextColor(textColor);
 #endif
 }
 
