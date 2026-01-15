@@ -1676,4 +1676,9 @@ void UINode::NotifyChange(int32_t changeIdx, int32_t count, int64_t id, Notifica
         parent->NotifyChange(updateFrom, count, accessibilityId, notificationType);
     }
 }
+
+int32_t UINode::GetThemeScopeId() const
+{
+    return themeScopeId_;
+}
 } // namespace Keels::Ace::NG

@@ -17,6 +17,7 @@
 #include "bridge/common/utils/utils.h"
 #ifdef PROGRESS_COMPONENTS_SUPPORTED
 #include "core/components_ng/pattern/progress/progress_model_ng.h"
+#include "core/components/progress/progress_theme.h"
 #endif
 
 using namespace Keels::Ace;
@@ -73,10 +74,62 @@ void FfiOHOSAceFrameworkProgressSetColor(uint32_t color)
 #endif
 }
 
+// added from cjui6.0
+void FfiOHOSAceFrameworkProgressResetColor(int32_t type)
+{
+#ifdef PROGRESS_COMPONENTS_SUPPORTED
+    if (!Utils::CheckParamsValid(type, PROGRESS_TYPES.size())) {
+        LOGE("invalid value for progress type");
+        return;
+    }
+    Color colorVal;
+    NG::Gradient gradient;
+    bool gradientColorByUser = true;
+    RefPtr<ProgressTheme> theme = GetTheme<ProgressTheme>();
+    CHECK_NULL_VOID(theme);
+    Color endColor;
+    Color beginColor;
+    colorVal = (PROGRESS_TYPES[type] == ProgressType::CAPSULE) ? theme->GetCapsuleSelectColor()
+                                                               : theme->GetTrackSelectedColor();
+
+    endColor = theme->GetRingProgressEndSideColor();
+    beginColor = theme->GetRingProgressBeginSideColor();
+    gradientColorByUser = false;
+    NG::GradientColor endSideColor;
+    NG::GradientColor beginSideColor;
+    endSideColor.SetLinearColor(LinearColor(endColor));
+    endSideColor.SetDimension(Dimension(0.0f));
+    beginSideColor.SetLinearColor(LinearColor(beginColor));
+    beginSideColor.SetDimension(Dimension(1.0f));
+    gradient.AddColor(endSideColor);
+    gradient.AddColor(beginSideColor);
+    ProgressModel::GetInstance()->SetGradientColor(gradient);
+    ProgressModel::GetInstance()->SetColor(colorVal);
+#endif
+}
+
 void FfiOHOSAceFrameworkProgressSetBackgroundColor(uint32_t color)
 {
 #ifdef PROGRESS_COMPONENTS_SUPPORTED
     ProgressModel::GetInstance()->SetBackgroundColor(Color(color));
+#endif
+}
+
+// added from cjui6.0
+void FfiOHOSAceFrameworkProgressResetBackgroundColor(int32_t type)
+{
+#ifdef PROGRESS_COMPONENTS_SUPPORTED
+    if (!Utils::CheckParamsValid(type, PROGRESS_TYPES.size())) {
+        LOGE("invalid value for progress type");
+        return;
+    }
+    Color colorVal;
+    RefPtr<ProgressTheme> theme = GetTheme<ProgressTheme>();
+    CHECK_NULL_VOID(theme);
+    colorVal = (PROGRESS_TYPES[type] == ProgressType::CAPSULE) ? theme->GetCapsuleBgColor()
+               : (PROGRESS_TYPES[type] == ProgressType::RING)  ? theme->GetRingProgressBgColor()
+                                                               : theme->GetTrackBgColor();
+    ProgressModel::GetInstance()->SetBackgroundColor(colorVal);
 #endif
 }
 

@@ -20,6 +20,9 @@
 #include "core/components/theme/theme_manager.h"
 
 namespace Keels::Ace {
+
+using TokenThemeScopeId = int32_t;
+
 class ACE_EXPORT ThemeManagerImpl : public ThemeManager {
     DECLARE_ACE_TYPE(ThemeManagerImpl, ThemeManager);
 

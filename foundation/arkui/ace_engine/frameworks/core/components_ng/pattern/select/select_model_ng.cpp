@@ -802,6 +802,14 @@ void SelectModelNG::SetLayoutDirection(TextDirection value)
     pattern->SetLayoutDirection(value);
 }
 
+void SelectModelNG::ResetFontColor()
+{
+    auto pattern = ViewStackProcessor::GetInstance()->GetMainFrameNodePattern<SelectPattern>();
+    CHECK_NULL_VOID(pattern);
+    pattern->ResetFontColor();
+    ACE_UPDATE_PAINT_PROPERTY(SelectPaintProperty, FontColorSetByUser, false);
+}
+
 void SelectModelNG::BackgroundColor(const Color& color)
 {
     ACE_UPDATE_PAINT_PROPERTY(SelectPaintProperty, BackgroundColor, color);

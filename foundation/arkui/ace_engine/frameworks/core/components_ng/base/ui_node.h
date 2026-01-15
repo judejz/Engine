@@ -760,6 +760,7 @@ public:
      */
     virtual void NotifyChange(int32_t changeIdx, int32_t count, int64_t id, NotificationType notificationType);
 
+    int32_t GetThemeScopeId() const;
     // Used to mark freeze and block dirty mark.
     virtual void SetFreeze(bool isFreeze);
     bool IsFreeze() const
@@ -860,6 +861,7 @@ private:
     int64_t accessibilityId_ = -1;
     int32_t layoutPriority_ = 0;
     int32_t rootNodeId_ = 0; // host is Page or NavDestination
+    int32_t themeScopeId_ = 0;
     bool isRoot_ = false;
     bool onMainTree_ = false;
     bool removeSilently_ = true;

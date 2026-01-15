@@ -21,6 +21,7 @@
 #include "bridge/common/utils/utils.h"
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/pattern/select/select_model_ng.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
@@ -107,6 +108,53 @@ void FfiOHOSAceFrameworkSelectSetFontColor(uint32_t color)
 void FfiOHOSAceFrameworkSelectSetSelectedOptionBgColor(uint32_t color)
 {
     SelectModel::GetInstance()->SetSelectedOptionBgColor(Color(color));
+}
+
+// added from cjui6.0
+void FfiOHOSAceFrameworkSelectResetFontColor()
+{
+    SelectModel::GetInstance()->ResetFontColor();
+}
+
+// reset select SelectedOptionBgColor from SelectTheme, added from cjui6.0
+void FfiOHOSAceFrameworkSelectResetSelectedOptionBgColor()
+{
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto theme = pipeline->GetTheme<SelectTheme>();
+    CHECK_NULL_VOID(theme);
+    Color bgColor = theme->GetSelectedColor();
+    SelectModel::GetInstance()->SetSelectedOptionBgColor(bgColor);
+}
+
+// added from cjui6.0
+void FfiOHOSAceFrameworkSelectResetSelectedOptionFontColor()
+{
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto theme = pipeline->GetTheme<SelectTheme>();
+    CHECK_NULL_VOID(theme);
+    Color textColor = theme->GetSelectedColorText();
+    SelectModel::GetInstance()->SetSelectedOptionFontColor(textColor);
+}
+
+// added from cjui6.0
+void FfiOHOSAceFrameworkSelectResetOptionFontColor()
+{
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_VOID(pipeline);
+    auto theme = pipeline->GetTheme<SelectTheme>();
+    CHECK_NULL_VOID(theme);
+    Color textColor = theme->GetMenuFontColor();
+    SelectModel::GetInstance()->SetOptionFontColor(textColor);
+}
+
+// added from cjui6.0
+void FfiOHOSAceFrameworkSelectResetOptionWidth()
+{
+    CalcDimension value;
+    SelectModel::GetInstance()->SetHasOptionWidth(false);
+    SelectModel::GetInstance()->SetOptionWidth(value);
 }
 
 void FfiOHOSAceFrameworkSelectSetSelectedOptionFont(
