@@ -79,6 +79,12 @@ void FfiOHOSAceFrameworkCheckBoxGroupSetSelectedColor(uint32_t color)
 #endif
 }
 
+// added from cjui6.0
+void FfiOHOSAceFrameworkCheckBoxGroupResetSelectedColor()
+{
+    CheckBoxGroupModel::GetInstance()->ResetSelectedColor();
+}
+
 void FfiOHOSAceFrameworkCheckBoxGroupSetWidth(double width, uint32_t unit)
 {
 #ifdef CHECKBOX_SUPPORTED

@@ -80,6 +80,7 @@ public:
     static void SetDivider(FrameNode* frameNode, const NG::SelectDivider& divider);
     void SetControlSize(const std::optional<ControlSize>& controlSize) override;
     void SetLayoutDirection(TextDirection value) override;
+    void ResetFontColor() override;
     static void SetBuilderFunc(FrameNode* frameNode, NG::SelectMakeCallback&& makeFunc);
     static void ResetBuilderFunc(FrameNode* frameNode);
     static void SetChangeValue(FrameNode* frameNode, int index, const std::string& value);
