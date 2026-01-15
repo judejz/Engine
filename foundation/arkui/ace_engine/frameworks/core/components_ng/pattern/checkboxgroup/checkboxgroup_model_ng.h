@@ -35,6 +35,9 @@ public:
     void SetChangeEvent(GroupChangeEvent&& changeEvent) override;
     void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) override;
     void SetCheckboxGroupStyle(CheckBoxStyle checkboxGroupStyle) override;
+    void ResetSelectedColor() override;
+    void ResetUnSelectedColor() override;
+    void ResetCheckMarkColor() override;
     static void SetSelectAll(FrameNode* frameNode, bool isSelected);
     static void SetSelectedColor(FrameNode* frameNode, const Color& color);
     static void SetUnSelectedColor(FrameNode* frameNode, const Color& color);
