@@ -79,6 +79,9 @@ public:
     void ResetSliderInteractionMode() override;
     void ResetMinResponsiveDistance() override;
     void ResetValidSlideRange() override;
+    void ResetBlockColor() override;
+    void ResetTrackColor() override;
+    void ResetSelectColor() override;
 
     static void SetShowTips(FrameNode* frameNode, bool value, const std::optional<std::string>& content);
     static void SetThickness(FrameNode* frameNode, const Dimension& value);
