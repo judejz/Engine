@@ -156,9 +156,6 @@ public class StageApplicationDelegate {
      * @param application the stage application.
      */
     public void initApplication(Application application) {
-        initApplication(application, false);
-    }
-    public void initApplication(Application application, boolean usingThirdPartyFrontend) {
         Log.i(LOG_TAG, "init application.");
         if (isInitialized) {
             Log.i(LOG_TAG, "The application is initialized.");
@@ -202,7 +199,7 @@ public class StageApplicationDelegate {
         setLocaleInfo();
         Trace.endSection();
 
-        launchApplication(usingThirdPartyFrontend);
+        launchApplication();
         initConfiguration();
         setPackageName();
         File file = stageApplication.getExternalFilesDir((String) null);
@@ -672,12 +669,12 @@ public class StageApplicationDelegate {
     /**
      * Launch application.
      */
-    public void launchApplication(boolean usingThirdPartyFrontend) {
+    public void launchApplication() {
         // third party frontend has its own android Application instance, not using StageApplication, like TaroNative
         // use this to identify if we are using third party frontend
         Log.i(LOG_TAG, "StageApplicationDelegate.launchApplication: isCopyNativeLibs "
-            + isCopyNativeLibs + " usingThirdPartyFrontend " + usingThirdPartyFrontend);
-        nativeLaunchApplication(isCopyNativeLibs, usingThirdPartyFrontend);
+            + isCopyNativeLibs + " usingThirdPartyFrontend " + ThirdPartyConfig.usingThirdPartyFrontend);
+        nativeLaunchApplication(isCopyNativeLibs, ThirdPartyConfig.usingThirdPartyFrontend);
     }
 
     /**
