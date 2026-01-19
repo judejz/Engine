@@ -16,6 +16,16 @@ import("//foundation/arkui/ace_engine/ace_config.gni")
 
 # build android jar
 java_library("stage_platform_android_java") {
+  if (third_party_build) {
+    third_party_build_constant_file = "//out/ThirdPartyConfig.java"
+    write_file(third_party_build_constant_file,[
+      "package ohos.stage.ability.adapter;",
+      "",
+      "public final class ThirdPartyConfig {"
+      "  public static final boolean usingThirdPartyFrontend = ${third_party_build};"
+      "}"
+    ])
+  }
   java_files = [
     "$ace_root/adapter/android/stage/ability/java/src/InstanceIdGenerator.java",
     "$ace_root/adapter/android/stage/ability/java/src/RunningProcessInfo.java",
@@ -28,6 +38,7 @@ java_library("stage_platform_android_java") {
     "$ace_root/adapter/android/stage/ability/java/src/StageConfiguration.java",
     "$ace_root/adapter/android/stage/ability/java/src/SubWindow.java",
     "$ace_root/adapter/android/stage/ability/java/src/SubWindowManager.java",
+    "${third_party_build_constant_file}",
   ]
 
   deps = [
