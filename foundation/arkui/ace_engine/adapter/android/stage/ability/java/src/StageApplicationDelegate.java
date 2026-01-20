@@ -672,10 +672,9 @@ public class StageApplicationDelegate {
     public void launchApplication() {
         // third party frontend has its own android Application instance, not using StageApplication, like TaroNative
         // use this to identify if we are using third party frontend
-        boolean usingThirdPartyFrontend = !(stageApplication instanceof StageApplication);
         Log.i(LOG_TAG, "StageApplicationDelegate.launchApplication: isCopyNativeLibs "
-            + isCopyNativeLibs + " usingThirdPartyFrontend " + usingThirdPartyFrontend);
-        nativeLaunchApplication(isCopyNativeLibs, usingThirdPartyFrontend);
+            + isCopyNativeLibs + " usingThirdPartyFrontend " + ThirdPartyConfig.usingThirdPartyFrontend);
+        nativeLaunchApplication(isCopyNativeLibs, ThirdPartyConfig.usingThirdPartyFrontend);
     }
 
     /**
