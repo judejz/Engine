@@ -16,6 +16,7 @@
 #include "pipeline/rs_render_thread.h"
 
 #include <cstdint>
+#include <mutex>
 
 #include "rs_trace.h"
 #include "sandbox_utils.h"
@@ -94,6 +95,8 @@ void SendFrameEvent(bool start)
     FrameCollector::GetInstance().MarkFrameEvent(start ? FrameEventType::WaitVsyncStart : FrameEventType::WaitVsyncEnd);
 #endif
 }
+
+std::shared_ptr<VSyncReceiver> RSRenderThread::receiver_ = nullptr;
 
 RSRenderThread& RSRenderThread::Instance()
 {
@@ -215,7 +218,6 @@ void RSRenderThread::Stop()
         handler_->RemoveAllEvents();
         handler_ = nullptr;
     }
-    receiver_ = nullptr;
     if (runner_) {
         runner_->Stop();
     }
@@ -326,16 +328,21 @@ void RSRenderThread::RenderLoop()
     tid_ = gettid();
 #endif
     CreateAndInitRenderContextIfNeed();
-    std::string name = "RSRenderThread_" + std::to_string(GetRealPid());
     runner_ = AppExecFwk::EventRunner::Create(false);
     handler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
-    auto rsClient = RSRenderServiceClient::CreateRenderServiceClient();
-    receiver_ = rsClient->CreateVSyncReceiver(name, handler_);
-    if (receiver_ == nullptr) {
-        ROSEN_LOGE("RSRenderThread CreateVSyncReceiver Error");
-        return;
-    }
-    receiver_->Init();
+    std::once_flag flag;
+    std::call_once(flag, [this]() {
+        if (receiver_ == nullptr) {
+            std::string name = "RSRenderThread_" + std::to_string(GetRealPid());
+            auto rsClient = RSRenderServiceClient::CreateRenderServiceClient();
+            receiver_ = rsClient->CreateVSyncReceiver(name, handler_);
+            receiver_->Init();
+            if (receiver_ == nullptr) {
+                ROSEN_LOGE("RSRenderThread CreateVSyncReceiver Error");
+                return;
+            }
+        }
+    });
 
     if (hasSkipVsync_) {
         hasSkipVsync_ = false;
