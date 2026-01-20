@@ -188,6 +188,8 @@ bool g_IsFullScreen = false;
 bool g_IsStatusBarHide = false;
 bool g_IsNavigationIndicatorShow = false;
 
+std::shared_ptr<VSyncReceiver> Window::receiver_ = nullptr;
+
 Window::Window(std::shared_ptr<AbilityRuntime::Platform::Context> context, uint32_t windowId)
     : context_(context), windowId_(windowId), brightness_(SubWindowManagerJni::GetAppScreenBrightness())
 {}
