@@ -330,7 +330,7 @@ void SelectPattern::RegisterOnPress()
         const auto& renderContext = host->GetRenderContext();
         CHECK_NULL_VOID(renderContext);
         // update press status, repaint background color
-        TAG_LOGD(AceLogTag::ACE_SELECT_COMPONENT, "select touch type %{public}zu", touchType);
+        TAG_LOGD(AceLogTag::ACE_SELECT_COMPONENT, "select touch type %{public}zu", (size_t)touchType);
         if (touchType == TouchType::DOWN) {
             pattern->SetBgBlendColor(theme->GetClickedColor());
             pattern->PlayBgColorAnimation(false);
@@ -1456,5 +1456,27 @@ void SelectPattern::SetDivider(const SelectDivider& divider)
         CHECK_NULL_VOID(props);
         props->UpdateDivider(divider);
     }
+}
+
+void SelectPattern::ResetFontColor()
+{
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    // [TODO 6.0] fix this
+    // if (fontColor_.has_value()) {
+    //     fontColor_.reset();
+    // }
+    auto pipeline = host->GetContextWithCheck();
+    CHECK_NULL_VOID(pipeline);
+    auto selectTheme = pipeline->GetTheme<SelectTheme>(host->GetThemeScopeId());
+    CHECK_NULL_VOID(selectTheme);
+    auto props = text_->GetLayoutProperty<TextLayoutProperty>();
+    CHECK_NULL_VOID(props);
+    props->UpdateTextColor(selectTheme->GetFontColor());
+    auto context = text_->GetRenderContext();
+    CHECK_NULL_VOID(context);
+    context->UpdateForegroundColor(selectTheme->GetFontColor());
+    context->UpdateForegroundColorFlag(false);
+    context->ResetForegroundColorStrategy();
 }
 } // namespace Keels::Ace::NG

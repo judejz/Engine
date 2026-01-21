@@ -514,9 +514,31 @@ void SliderModelNG::ResetBlockBorderWidth(FrameNode* frameNode)
     ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(SliderPaintProperty, BlockBorderWidth, PROPERTY_UPDATE_RENDER, frameNode);
 }
 
+void SliderModelNG::ResetBlockColor()
+{
+    ACE_RESET_PAINT_PROPERTY_WITH_FLAG(SliderPaintProperty, BlockColor, PROPERTY_UPDATE_RENDER);
+    // [TODO 6.0] comment this right now, this is added in SetBlockColor on CJUI 6.0, while 5.1 doesn't have this.
+    // ACE_RESET_PAINT_PROPERTY_WITH_FLAG(SliderPaintProperty, BlockGradientColor, PROPERTY_UPDATE_RENDER);
+}
+
 void SliderModelNG::ResetBlockColor(FrameNode* frameNode)
 {
     ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(SliderPaintProperty, BlockColor, PROPERTY_UPDATE_RENDER, frameNode);
+}
+
+void SliderModelNG::ResetSelectColor()
+{
+    ACE_RESET_PAINT_PROPERTY_WITH_FLAG(SliderPaintProperty, SelectColor, PROPERTY_UPDATE_RENDER);
+    ACE_RESET_PAINT_PROPERTY_WITH_FLAG(SliderPaintProperty, SelectIsResourceColor, PROPERTY_UPDATE_RENDER);
+    ACE_RESET_PAINT_PROPERTY_WITH_FLAG(SliderPaintProperty, SelectGradientColor, PROPERTY_UPDATE_RENDER);
+}
+
+void SliderModelNG::ResetTrackColor()
+{
+    ACE_RESET_PAINT_PROPERTY_WITH_FLAG(SliderPaintProperty, TrackBackgroundColor, PROPERTY_UPDATE_RENDER);
+    ACE_RESET_PAINT_PROPERTY_WITH_FLAG(SliderPaintProperty, TrackBackgroundIsResourceColor, PROPERTY_UPDATE_RENDER);
+    // comment this right now, this is seems to be a bugfix from d931ae2, needs confirmation.
+    // ACE_RESET_PAINT_PROPERTY_WITH_FLAG(SliderPaintProperty, TrackBackgroundColorSetByUser, PROPERTY_UPDATE_RENDER);
 }
 
 void SliderModelNG::ResetBlockImage(FrameNode* frameNode)

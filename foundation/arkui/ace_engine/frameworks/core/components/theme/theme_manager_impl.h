@@ -20,6 +20,9 @@
 #include "core/components/theme/theme_manager.h"
 
 namespace Keels::Ace {
+
+using TokenThemeScopeId = int32_t;
+
 class ACE_EXPORT ThemeManagerImpl : public ThemeManager {
     DECLARE_ACE_TYPE(ThemeManagerImpl, ThemeManager);
 
@@ -91,6 +94,18 @@ public:
     RefPtr<T> GetTheme()
     {
         return AceType::DynamicCast<T>(GetTheme(T::TypeId()));
+    }
+
+    /*
+     * Get the theme and update it according to the TokenTheme, that given in param.
+     * @return Target component theme.
+     */
+    RefPtr<Theme> GetTheme(ThemeType type, int32_t themeScopeId) override;
+
+    template<typename T>
+    RefPtr<T> GetTheme(int32_t themeScopeId)
+    {
+        return AceType::DynamicCast<T>(GetTheme(T::TypeId()), themeScopeId);
     }
 
     void LoadResourceThemes() override;
