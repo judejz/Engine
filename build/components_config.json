@@ -26,7 +26,7 @@
   "progress_components_support" : true,
   "qrcode_components_support" : false,
   "radio_components_support" : true,
-  "rating_components_support" : false,
+  "rating_components_support" : true,
   "relative_container_components_support" : true,
   "repeat_components_support" : false,
   "rich_components_support" : true,
