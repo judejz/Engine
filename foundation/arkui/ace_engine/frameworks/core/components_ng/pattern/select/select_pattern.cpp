@@ -1462,7 +1462,7 @@ void SelectPattern::ResetFontColor()
 {
     auto host = GetHost();
     CHECK_NULL_VOID(host);
-    // [TODO 6.0] fix this
+    // [TODO 6.0] added in select组件适配withTheme: 86dedff9afeb48ded4dac1dc99be737b9c52e11a
     // if (fontColor_.has_value()) {
     //     fontColor_.reset();
     // }

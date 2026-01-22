@@ -131,6 +131,7 @@ void FfiOHOSAceFrameworkTextSetFontSize(double fontSize, int32_t unit)
     TextModel::GetInstance()->SetFontSize(value);
 }
 
+// added from cjui6.0
 void FfiOHOSAceFrameworkTextResetFontSize()
 {
     auto pipelineContext = Keels::Ace::NG::PipelineContext::GetCurrentContextSafelyWithCheck();
@@ -151,6 +152,7 @@ void FfiOHOSAceFrameworkTextSetFontColor(uint32_t textColor)
     TextModel::GetInstance()->SetTextColor(Color(textColor));
 }
 
+// added from cjui6.0
 void FfiOHOSAceFrameworkTextResetFontColor()
 {
     TextModel::GetInstance()->ResetTextColor();
@@ -241,10 +243,32 @@ void FfiOHOSAceFrameworkTextSetMinFontSize(double fontSize, int32_t unit)
     TextModel::GetInstance()->SetAdaptMinFontSize(dimValue);
 }
 
+// added from cjui6.0
+void FfiOHOSAceFrameworkTextResetMinFontSize() // [TODO dingxiao]
+{
+    auto pipelineContext = Keels::Ace::NG::PipelineContext::GetCurrentContextSafelyWithCheck();
+    CHECK_NULL_VOID(pipelineContext);
+    auto theme = pipelineContext->GetTheme<TextTheme>();
+    CHECK_NULL_VOID(theme);
+    CalcDimension minFontSize = theme->GetTextStyle().GetAdaptMinFontSize();
+    TextModel::GetInstance()->SetAdaptMinFontSize(minFontSize);
+}
+
 void FfiOHOSAceFrameworkTextSetMaxFontSize(double fontSize, int32_t unit)
 {
     Dimension dimValue(fontSize, static_cast<DimensionUnit>(unit));
     TextModel::GetInstance()->SetAdaptMaxFontSize(dimValue);
+}
+
+// added from cjui6.0
+void FfiOHOSAceFrameworkTextResetMaxFontSize() // [TODO dingxiao]
+{
+    auto pipelineContext = Keels::Ace::NG::PipelineContext::GetCurrentContextSafelyWithCheck();
+    CHECK_NULL_VOID(pipelineContext);
+    auto theme = pipelineContext->GetTheme<TextTheme>();
+    CHECK_NULL_VOID(theme);
+    CalcDimension maxFontSize = theme->GetTextStyle().GetAdaptMaxFontSize();
+    TextModel::GetInstance()->SetAdaptMaxFontSize(maxFontSize);
 }
 
 void FfiOHOSAceFrameworkTextSetTextCase(int32_t textCase)
