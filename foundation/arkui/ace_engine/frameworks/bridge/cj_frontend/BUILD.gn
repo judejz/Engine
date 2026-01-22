@@ -141,7 +141,7 @@ template("cj_frontend_source_set") {
       "interfaces/cj_ffi/cj_progress_ffi.cpp",
       # "interfaces/cj_ffi/cj_qrcode_ffi.cpp",
       "interfaces/cj_ffi/cj_radio_ffi.cpp",
-      # "interfaces/cj_ffi/cj_rating_ffi.cpp",
+      "interfaces/cj_ffi/cj_rating_ffi.cpp",
       "interfaces/cj_ffi/cj_rect_ffi.cpp",
       "interfaces/cj_ffi/cj_recycle_ffi.cpp",
       "interfaces/cj_ffi/cj_refresh_ffi.cpp",
