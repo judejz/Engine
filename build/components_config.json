@@ -3,7 +3,7 @@
   "calendar_components_support" : false,
   "canvas_components_support" : false,
   "checkbox_components_support" : true,
-  "counter_components_support" : false,
+  "counter_components_support" : true,
   "container_modal_components_support" : false,
   "datapanel_components_support" : false,
   "dialog_components_support" : true,
