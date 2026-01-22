@@ -81,11 +81,7 @@ AceContainerSG::AceContainerSG(int32_t instanceId, FrontendType type,
     if (!isSubContainer_) {
         auto taskExecutorImpl = Referenced::MakeRefPtr<TaskExecutorImpl>();
         taskExecutorImpl->InitPlatformThread(useCurrentEventRunner_, useStageModel_);
-        if (type_ == FrontendType::DECLARATIVE_JS) {
-            GetSettings().useUIAsJSThread = true;
-        } else {
-            taskExecutorImpl->InitJsThread();
-        }
+        GetSettings().useUIAsJSThread = true;
         taskExecutor_ = taskExecutorImpl;
     }
 

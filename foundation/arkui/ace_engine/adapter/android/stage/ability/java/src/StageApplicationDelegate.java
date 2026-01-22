@@ -111,6 +111,8 @@ public class StageApplicationDelegate {
 
     private static boolean isInitialized = false;
 
+    private static boolean isEventInitialized = false;
+
     private static final int DEFAULT_VERSION_CODE = -1;
 
     private AcePlatformCapability platformCapability = null;
@@ -162,12 +164,14 @@ public class StageApplicationDelegate {
         isInitialized = true;
         stageApplication = application;
 
-        ALog.setLogger(new LoggerAosp());
-        if (!AceEnv.getInstance().isLibraryLoaded()) {
-            loadLibraryFromAppData();
+        if (!isEventInitialized) {
+            ALog.setLogger(new LoggerAosp());
+            if (!AceEnv.getInstance().isLibraryLoaded()) {
+                loadLibraryFromAppData();
+            }
+            Trace.beginSection("initApplication");
+            AppModeConfig.InitAppMode();
         }
-        Trace.beginSection("initApplication");
-        AppModeConfig.InitAppMode();
 
         attachStageApplication();
 
@@ -643,16 +647,34 @@ public class StageApplicationDelegate {
         nativeSetAssetsFileRelativePath(path);
     }
 
+
+    /**
+     * First step for loading library, can be used on App starup
+     * must be called on Android UI thread
+     * The rest of launchApplication can be called Asynchronous
+     */
+    public void eventInit() {
+        Log.i(LOG_TAG, "eventInit");
+        isEventInitialized = true;
+        ALog.setLogger(new LoggerAosp());
+        if (!AceEnv.getInstance().isLibraryLoaded()) {
+            loadLibraryFromAppData();
+        }
+        Trace.beginSection("initApplication");
+        AppModeConfig.InitAppMode();
+        Log.i(LOG_TAG, "native eventInit called");
+        nativeEventInit();
+    }
+
     /**
      * Launch application.
      */
     public void launchApplication() {
         // third party frontend has its own android Application instance, not using StageApplication, like TaroNative
         // use this to identify if we are using third party frontend
-        boolean usingThirdPartyFrontend = !(stageApplication instanceof StageApplication);
         Log.i(LOG_TAG, "StageApplicationDelegate.launchApplication: isCopyNativeLibs "
-            + isCopyNativeLibs + " usingThirdPartyFrontend " + usingThirdPartyFrontend);
-        nativeLaunchApplication(isCopyNativeLibs, usingThirdPartyFrontend);
+            + isCopyNativeLibs + " usingThirdPartyFrontend " + ThirdPartyConfig.usingThirdPartyFrontend);
+        nativeLaunchApplication(isCopyNativeLibs, ThirdPartyConfig.usingThirdPartyFrontend);
     }
 
     /**
@@ -836,6 +858,8 @@ public class StageApplicationDelegate {
     private native void nativeSetHapPath(String hapPath);
 
     private native void nativeSetPackageName(String hapPath);
+
+    private native void nativeEventInit();
 
     private native void nativeLaunchApplication(boolean isCopyNativeLibs, boolean usingThirdPartyFrontend);
 
