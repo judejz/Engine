@@ -21,6 +21,32 @@
 #include "core/components_ng/pattern/rating/rating_render_property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
+namespace Keels::Ace {
+
+std::unique_ptr<RatingModel> RatingModel::instance_ = nullptr;
+std::mutex RatingModel::mutex_;
+
+RatingModel* RatingModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::RatingModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::RatingModelNG());
+            } else {
+                instance_.reset(new Framework::RatingModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
+
 namespace Keels::Ace::NG {
 void RatingModelNG::Create(double rating, bool indicator)
 {
