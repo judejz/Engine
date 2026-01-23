@@ -178,13 +178,6 @@ RefPtr<Theme> ThemeManagerImpl::GetTheme(ThemeType type)
     return theme;
 }
 
-// [TODO 6.0] do we need this? Currently just return the theme directly.
-// added in 4ca0358b306d329cbfcd995834f04bc5dea45d11
-RefPtr<Theme> ThemeManagerImpl::GetTheme(ThemeType type, TokenThemeScopeId themeScopeId)
-{
-    return GetTheme(type);
-}
-
 Color ThemeManagerImpl::GetBackgroundColor() const
 {
     auto findIter = themes_.find(AppTheme::TypeId());

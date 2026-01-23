@@ -517,8 +517,6 @@ void SliderModelNG::ResetBlockBorderWidth(FrameNode* frameNode)
 void SliderModelNG::ResetBlockColor()
 {
     ACE_RESET_PAINT_PROPERTY_WITH_FLAG(SliderPaintProperty, BlockColor, PROPERTY_UPDATE_RENDER);
-    // [TODO 6.0] comment this right now, this is added in SetBlockColor on CJUI 6.0, while 5.1 doesn't have this.
-    // ACE_RESET_PAINT_PROPERTY_WITH_FLAG(SliderPaintProperty, BlockGradientColor, PROPERTY_UPDATE_RENDER);
 }
 
 void SliderModelNG::ResetBlockColor(FrameNode* frameNode)

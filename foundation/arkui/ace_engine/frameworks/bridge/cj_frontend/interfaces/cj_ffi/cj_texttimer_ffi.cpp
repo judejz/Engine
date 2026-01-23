@@ -156,7 +156,6 @@ void FfiOHOSAceFrameworkTextTimerResetFontColor()
 #ifdef TEXTTIMER_SUPPORTED
     auto pipelineContext = Keels::Ace::NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipelineContext);
-    // [TODO 6.0] themeScopeId_ needs check in ui_node.cpp
     auto theme = pipelineContext->GetTheme<TextTheme>();
     CHECK_NULL_VOID(theme);
     Color textColor = theme->GetTextStyle().GetTextColor();

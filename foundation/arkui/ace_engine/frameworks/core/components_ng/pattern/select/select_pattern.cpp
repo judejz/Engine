@@ -1462,13 +1462,10 @@ void SelectPattern::ResetFontColor()
 {
     auto host = GetHost();
     CHECK_NULL_VOID(host);
-    // [TODO 6.0] added in select组件适配withTheme: 86dedff9afeb48ded4dac1dc99be737b9c52e11a
-    // if (fontColor_.has_value()) {
-    //     fontColor_.reset();
-    // }
     auto pipeline = host->GetContextWithCheck();
     CHECK_NULL_VOID(pipeline);
-    auto selectTheme = pipeline->GetTheme<SelectTheme>(host->GetThemeScopeId());
+    auto selectTheme = pipeline->GetTheme<SelectTheme>();
+    // auto selectTheme = pipeline->GetTheme<SelectTheme>(host->GetThemeScopeId());
     CHECK_NULL_VOID(selectTheme);
     auto props = text_->GetLayoutProperty<TextLayoutProperty>();
     CHECK_NULL_VOID(props);

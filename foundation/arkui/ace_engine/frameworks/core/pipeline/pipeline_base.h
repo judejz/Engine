@@ -664,17 +664,6 @@ public:
         return {};
     }
 
-    // added from CJUI6.0
-    template<typename T>
-    RefPtr<T> GetTheme(int32_t themeScopeId) const
-    {
-        std::shared_lock<std::shared_mutex> lock(themeMtx_);
-        if (themeManager_) {
-            return themeManager_->GetTheme<T>(themeScopeId);
-        }
-        return {};
-    }
-
     template<typename T>
     bool GetDraggable()
     {

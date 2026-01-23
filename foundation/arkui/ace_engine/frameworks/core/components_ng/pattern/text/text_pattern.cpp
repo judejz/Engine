@@ -2657,7 +2657,7 @@ void TextPattern::ResetCustomFontColor()
     CHECK_NULL_VOID(host);
     auto pipeline = host->GetContext();
     CHECK_NULL_VOID(pipeline);
-    auto textTheme = pipeline->GetTheme<TextTheme>(host->GetThemeScopeId());
+    auto textTheme = pipeline->GetTheme<TextTheme>();
     CHECK_NULL_VOID(textTheme);
     auto color = textTheme->GetTextStyle().GetTextColor();
     UpdateFontColor(color);

@@ -96,18 +96,6 @@ public:
         return AceType::DynamicCast<T>(GetTheme(T::TypeId()));
     }
 
-    /*
-     * Get the theme and update it according to the TokenTheme, that given in param.
-     * @return Target component theme.
-     */
-    RefPtr<Theme> GetTheme(ThemeType type, int32_t themeScopeId) override;
-
-    template<typename T>
-    RefPtr<T> GetTheme(int32_t themeScopeId)
-    {
-        return AceType::DynamicCast<T>(GetTheme(T::TypeId()), themeScopeId);
-    }
-
     void LoadResourceThemes() override;
 
     uint32_t GetResourceLimitKeys() const override
