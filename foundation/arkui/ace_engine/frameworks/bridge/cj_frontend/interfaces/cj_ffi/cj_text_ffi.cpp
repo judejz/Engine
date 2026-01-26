@@ -241,7 +241,7 @@ void FfiOHOSAceFrameworkTextSetMinFontSize(double fontSize, int32_t unit)
     TextModel::GetInstance()->SetAdaptMinFontSize(dimValue);
 }
 
-void FfiOHOSAceFrameworkTextResetMinFontSize() // [TODO dingxiao]
+void FfiOHOSAceFrameworkTextResetMinFontSize()
 {
     auto pipelineContext = Keels::Ace::NG::PipelineContext::GetCurrentContextSafelyWithCheck();
     CHECK_NULL_VOID(pipelineContext);
@@ -257,7 +257,7 @@ void FfiOHOSAceFrameworkTextSetMaxFontSize(double fontSize, int32_t unit)
     TextModel::GetInstance()->SetAdaptMaxFontSize(dimValue);
 }
 
-void FfiOHOSAceFrameworkTextResetMaxFontSize() // [TODO dingxiao]
+void FfiOHOSAceFrameworkTextResetMaxFontSize()
 {
     auto pipelineContext = Keels::Ace::NG::PipelineContext::GetCurrentContextSafelyWithCheck();
     CHECK_NULL_VOID(pipelineContext);
