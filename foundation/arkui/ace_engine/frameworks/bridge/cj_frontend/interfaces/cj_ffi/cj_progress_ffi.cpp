@@ -74,7 +74,6 @@ void FfiOHOSAceFrameworkProgressSetColor(uint32_t color)
 #endif
 }
 
-// added from cjui6.0
 void FfiOHOSAceFrameworkProgressResetColor(int32_t type)
 {
 #ifdef PROGRESS_COMPONENTS_SUPPORTED
@@ -115,7 +114,6 @@ void FfiOHOSAceFrameworkProgressSetBackgroundColor(uint32_t color)
 #endif
 }
 
-// added from cjui6.0
 void FfiOHOSAceFrameworkProgressResetBackgroundColor(int32_t type)
 {
 #ifdef PROGRESS_COMPONENTS_SUPPORTED

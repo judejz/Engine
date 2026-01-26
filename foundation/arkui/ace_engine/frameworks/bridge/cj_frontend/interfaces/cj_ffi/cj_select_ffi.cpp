@@ -110,7 +110,6 @@ void FfiOHOSAceFrameworkSelectSetSelectedOptionBgColor(uint32_t color)
     SelectModel::GetInstance()->SetSelectedOptionBgColor(Color(color));
 }
 
-// added from cjui6.0
 void FfiOHOSAceFrameworkSelectResetFontColor()
 {
     SelectModel::GetInstance()->ResetFontColor();
@@ -127,7 +126,6 @@ void FfiOHOSAceFrameworkSelectResetSelectedOptionBgColor()
     SelectModel::GetInstance()->SetSelectedOptionBgColor(bgColor);
 }
 
-// added from cjui6.0
 void FfiOHOSAceFrameworkSelectResetSelectedOptionFontColor()
 {
     auto pipeline = PipelineBase::GetCurrentContext();
@@ -138,7 +136,6 @@ void FfiOHOSAceFrameworkSelectResetSelectedOptionFontColor()
     SelectModel::GetInstance()->SetSelectedOptionFontColor(textColor);
 }
 
-// added from cjui6.0
 void FfiOHOSAceFrameworkSelectResetOptionFontColor()
 {
     auto pipeline = PipelineBase::GetCurrentContext();
@@ -149,7 +146,6 @@ void FfiOHOSAceFrameworkSelectResetOptionFontColor()
     SelectModel::GetInstance()->SetOptionFontColor(textColor);
 }
 
-// added from cjui6.0
 void FfiOHOSAceFrameworkSelectResetOptionWidth()
 {
     CalcDimension value;

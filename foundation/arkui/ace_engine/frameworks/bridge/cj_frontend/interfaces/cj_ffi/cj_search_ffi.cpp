@@ -182,7 +182,6 @@ void FfiOHOSAceFrameworkSearchSetPlaceholderColor(uint32_t color)
     SearchModel::GetInstance()->SetPlaceholderColor(Color(color));
 }
 
-// added from cjui6.0
 void FfiOHOSAceFrameworkSearchResetPlaceholderColor()
 {
     auto theme = GetTheme<SearchTheme>();

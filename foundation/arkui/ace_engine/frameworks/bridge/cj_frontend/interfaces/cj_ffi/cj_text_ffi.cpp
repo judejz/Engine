@@ -13,18 +13,18 @@
  * limitations under the License.
  */
 
-#include "cj_text_ffi.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_text_ffi.h"
 
-#include "../../../../interfaces/inner_api/cjffi/native/cj_lambda.h"
+#include "cj_lambda.h"
 
-#include "../../../../base/utils/utf_helper.h"
-#include "../../../../bridge/common/utils/utils.h"
-#include "../../../../core/components/common/properties/text_style.h"
-#include "../../../../core/components/common/properties/text_style_parser.h"
-#include "../../../../core/components_ng/pattern/text/text_controller.h"
-#include "../../../../core/components_ng/pattern/text/text_model_ng.h"
-#include "../../../../core/components_ng/pattern/text/text_pattern.h"
-#include "../../../../core/pipeline_ng/pipeline_context.h"
+#include "base/utils/utf_helper.h"
+#include "bridge/common/utils/utils.h"
+#include "core/components/common/properties/text_style.h"
+#include "core/components/common/properties/text_style_parser.h"
+#include "core/components_ng/pattern/text/text_controller.h"
+#include "core/components_ng/pattern/text/text_model_ng.h"
+#include "core/components_ng/pattern/text/text_pattern.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
@@ -131,7 +131,6 @@ void FfiOHOSAceFrameworkTextSetFontSize(double fontSize, int32_t unit)
     TextModel::GetInstance()->SetFontSize(value);
 }
 
-// added from cjui6.0
 void FfiOHOSAceFrameworkTextResetFontSize()
 {
     auto pipelineContext = Keels::Ace::NG::PipelineContext::GetCurrentContextSafelyWithCheck();
@@ -152,7 +151,6 @@ void FfiOHOSAceFrameworkTextSetFontColor(uint32_t textColor)
     TextModel::GetInstance()->SetTextColor(Color(textColor));
 }
 
-// added from cjui6.0
 void FfiOHOSAceFrameworkTextResetFontColor()
 {
     TextModel::GetInstance()->ResetTextColor();
@@ -243,7 +241,6 @@ void FfiOHOSAceFrameworkTextSetMinFontSize(double fontSize, int32_t unit)
     TextModel::GetInstance()->SetAdaptMinFontSize(dimValue);
 }
 
-// added from cjui6.0
 void FfiOHOSAceFrameworkTextResetMinFontSize() // [TODO dingxiao]
 {
     auto pipelineContext = Keels::Ace::NG::PipelineContext::GetCurrentContextSafelyWithCheck();
@@ -260,7 +257,6 @@ void FfiOHOSAceFrameworkTextSetMaxFontSize(double fontSize, int32_t unit)
     TextModel::GetInstance()->SetAdaptMaxFontSize(dimValue);
 }
 
-// added from cjui6.0
 void FfiOHOSAceFrameworkTextResetMaxFontSize() // [TODO dingxiao]
 {
     auto pipelineContext = Keels::Ace::NG::PipelineContext::GetCurrentContextSafelyWithCheck();

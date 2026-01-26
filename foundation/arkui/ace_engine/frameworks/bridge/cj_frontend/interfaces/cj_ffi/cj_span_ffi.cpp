@@ -116,7 +116,6 @@ void FfiOHOSAceFrameworkSpanSetFontSize(double fontSize, int32_t unit)
     SpanModel::GetInstance()->SetFontSize(value);
 }
 
-// added from CJUI6.0
 void FfiOHOSAceFrameworkSpanResetFontSize()
 {
     auto pipelineContext = PipelineBase::GetCurrentContext();
@@ -165,7 +164,6 @@ void FfiOHOSAceFrameworkSpanSetFontColor(uint32_t textColor)
     SpanModel::GetInstance()->SetTextColor(Color(textColor));
 }
 
-// added from CJUI6.0
 void FfiOHOSAceFrameworkSpanResetFontColor()
 {
     auto pipelineContext = PipelineBase::GetCurrentContext();

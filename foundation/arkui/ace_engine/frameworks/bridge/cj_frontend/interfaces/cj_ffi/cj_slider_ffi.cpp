@@ -79,7 +79,6 @@ void FfiOHOSAceFrameworkSliderBlockColor(uint32_t color)
 #endif
 }
 
-// added from CJUI6.0
 void FfiOHOSAceFrameworkSliderResetBlockColor()
 {
 #ifdef SLIDER_SUPPORTED
@@ -97,7 +96,6 @@ void FfiOHOSAceFrameworkSliderTrackColor(uint32_t color)
 #endif
 }
 
-// added from CJUI6.0
 void FfiOHOSAceFrameworkSliderResetTrackColor()
 {
 #ifdef SLIDER_SUPPORTED
@@ -115,7 +113,6 @@ void FfiOHOSAceFrameworkSliderSelectedColor(uint32_t color)
 #endif
 }
 
-// added from CJUI6.0
 void FfiOHOSAceFrameworkSliderResetSelectedColor()
 {
 #ifdef SLIDER_SUPPORTED

@@ -170,7 +170,6 @@ void FfiOHOSAceFrameworkImageSetImageFill(uint32_t color)
     ImageModel::GetInstance()->SetImageFill(Color(color));
 }
 
-// added from cjui6.0
 void FfiOHOSAceFrameworkImageResetImageFill()
 {
     if (ImageModel::GetInstance()->GetIsAnimation()) {

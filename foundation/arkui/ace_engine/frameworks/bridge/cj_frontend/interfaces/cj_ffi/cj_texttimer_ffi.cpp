@@ -150,7 +150,6 @@ void FfiOHOSAceFrameworkTextTimerSetFontColor(uint32_t textColor)
 #endif
 }
 
-// added from CJUI6.0
 void FfiOHOSAceFrameworkTextTimerResetFontColor()
 {
 #ifdef TEXTTIMER_SUPPORTED
