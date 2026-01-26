@@ -27,8 +27,6 @@ CJ_EXPORT void FfiOHOSAceFrameworkCounterCreate();
 CJ_EXPORT void FfiOHOSAceFrameworkCounterSetWidth(double value, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkCounterSetHeight(double value, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkCounterSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit);
-CJ_EXPORT void FfiOHOSAceFrameworkCounterSetControlWidth(double value, int32_t unit);
-CJ_EXPORT void FfiOHOSAceFrameworkCounterSetStateChange(bool state);
 CJ_EXPORT void FfiOHOSAceFrameworkCounterSetBackgroundColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkCounterEnableDec(bool enable);
 CJ_EXPORT void FfiOHOSAceFrameworkCounterEnableInc(bool enable);
