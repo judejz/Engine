@@ -37,7 +37,7 @@ void FfiOHOSAceFrameworkCounterCreate()
 #endif
 }
 
-void FfiOHOSAceFrameworkCounterSetWidth(double value, int32_t unit)
+void FfiOHOSAceFrameworkCounterSetControlWidth(double value, int32_t unit)
 {
 #ifdef COUNTER_SUPPORTED
     Dimension dValue(value, static_cast<DimensionUnit>(unit));
@@ -45,41 +45,18 @@ void FfiOHOSAceFrameworkCounterSetWidth(double value, int32_t unit)
         dValue.SetValue(0.0);
     }
     if (CounterModel::GetInstance() != nullptr) {
-        CounterModel::GetInstance()->SetWidth(dValue);
+        CounterModel::GetInstance()->SetControlWidth(dValue);
     } else {
         LOGE( "Counter Instance is null");
     }
 #endif
 }
 
-void FfiOHOSAceFrameworkCounterSetHeight(double value, int32_t unit)
-{
-#ifdef COUNTER_SUPPORTED
-    Dimension dValue(value, static_cast<DimensionUnit>(unit));
-    if (LessNotEqual(dValue.Value(), 0.0)) {
-        dValue.SetValue(0.0);
-    }
-    if (CounterModel::GetInstance() != nullptr) {
-        CounterModel::GetInstance()->SetHeight(dValue);
-    } else {
-        LOGE( "Counter Instance is null");
-    }
-#endif
-}
-
-void FfiOHOSAceFrameworkCounterSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit)
-{
-#ifdef COUNTER_SUPPORTED
-    FfiOHOSAceFrameworkCounterSetWidth(width, widthUnit);
-    FfiOHOSAceFrameworkCounterSetHeight(height, heightUnit);
-#endif
-}
-
-void FfiOHOSAceFrameworkCounterSetBackgroundColor(uint32_t color)
+void FfiOHOSAceFrameworkCounterSetStateChange(bool state)
 {
 #ifdef COUNTER_SUPPORTED
     if (CounterModel::GetInstance() != nullptr) {
-        CounterModel::GetInstance()->SetBackgroundColor(Color(color));
+        CounterModel::GetInstance()->SetStateChange(state);
     } else {
         LOGE( "Counter Instance is null");
     }
