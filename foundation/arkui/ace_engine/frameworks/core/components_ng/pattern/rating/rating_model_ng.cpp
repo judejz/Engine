@@ -158,14 +158,11 @@ void RatingModelNG::SetChangeValue(FrameNode* frameNode, double value)
     CHECK_NULL_VOID(pattern);
     pattern->SetRatingScore(value);
 }
-
 } // namespace Keels::Ace::NG
 namespace Keels::Ace {
-    // RatingModel 是定义在 OHOS::Ace 下的抽象基类
-    // 我们在这里实现它的静态工厂方法
     RatingModel* RatingModel::GetInstance()
     {
-        static NG::RatingModelNG instance; // 注意这里要加上 NG:: 前缀
+        static NG::RatingModelNG instance;
         return &instance;
     }
 } // namespace Keels::Ace
