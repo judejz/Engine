@@ -22,23 +22,6 @@
 #include "core/components_ng/pattern/button/button_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "core/components_ng/pattern/counter/counter_model.h"
-
-namespace Keels::Ace {
-std::unique_ptr<CounterModel> CounterModel::instance_ = nullptr;
-std::mutex CounterModel::mutex_;
-
-CounterModel* CounterModel::GetInstance()
-{
-    if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
-            instance_.reset(new NG::CounterModelNG());
-        }
-    }
-    return instance_.get();
-}
-} // namespace Keels::Ace
 
 namespace Keels::Ace::NG {
 namespace {
