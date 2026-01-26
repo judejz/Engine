@@ -317,13 +317,6 @@ public:
         return true;
     }
 
-    int32_t GetThemeScopeId() const
-    {
-        auto host = GetHost();
-        CHECK_NULL_RETURN(host, 0);
-        return host->GetThemeScopeId();
-    }
-
     std::optional<SizeF> GetHostFrameSize() const
     {
         auto frameNode = frameNode_.Upgrade();
