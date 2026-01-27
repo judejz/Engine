@@ -26,7 +26,7 @@ bubble_popup_support = false
 calendar_components_support = false
 canvas_components_support = false
 checkbox_components_support = false
-counter_componenets_support = false
+counter_components_support = false
 container_modal_components_support = false
 datapanel_components_support = false
 dialog_components_support = false
@@ -50,7 +50,7 @@ platformview_components_support = false
 progress_components_support = false
 qrcode_components_support = false
 radio_components_support = false
-rating_components_support = true
+rating_components_support = false
 relative_container_components_support = false
 repeat_components_support = false
 rich_components_support = false
@@ -89,9 +89,9 @@ if (defined(components_config.checkbox_components_support) &&
   components_config.checkbox_components_support == true) {
     checkbox_components_support = true
 }
-if (defined(components_config.counter_componenets_support) &&
-  components_config.counter_componenets_support == true) {
-    counter_componenets_support = true
+if (defined(components_config.counter_components_support) &&
+  components_config.counter_components_support == true) {
+    counter_components_support = true
 }
 if (defined(components_config.container_modal_components_support) &&
   components_config.container_modal_components_support == true) {
@@ -289,7 +289,7 @@ if (defined(canvas_components_support) && canvas_components_support == true) {
 if (defined(checkbox_components_support) && checkbox_components_support == true) {
   defines += [ "CHECKBOX_SUPPORTED" ]
 }
-if (defined(counter_componenets_support) && counter_componenets_support == true) {
+if (defined(counter_components_support) && counter_components_support == true) {
   defines += [ "COUNTER_SUPPORTED" ]
 }
 if (defined(container_modal_components_support) && container_modal_components_support == true) {
