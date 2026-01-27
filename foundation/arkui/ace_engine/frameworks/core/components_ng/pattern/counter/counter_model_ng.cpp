@@ -31,19 +31,20 @@ std::mutex CounterModel::mutex_;
 
 CounterModel* CounterModel::GetInstance()
 {
+    if (instance_) {
+        return instance_.get();
+    }
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
 #ifdef NG_BUILD
-            instance_.reset(new NG::CounterModelNG());
+        instance_.reset(new NG::CounterModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::CounterModelNG());
-            } else {
-                instance_.reset(new Framework::CounterModelImpl());
-            }
-#endif
+        if (Container::IsCurrentUseNewPipeline()) {
+            instance_.reset(new NG::CounterModelNG());
+        } else {
+            instance_.reset(new Framework::CounterModelImpl());
         }
+#endif
     }
     return instance_.get();
 }

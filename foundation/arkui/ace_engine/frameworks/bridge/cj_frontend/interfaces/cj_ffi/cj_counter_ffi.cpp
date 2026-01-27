@@ -29,11 +29,7 @@ extern "C" {
 void FfiOHOSAceFrameworkCounterCreate()
 {
 #ifdef COUNTER_SUPPORTED
-    if (CounterModel::GetInstance() != nullptr) {
-        CounterModel::GetInstance()->Create();
-    } else {
-        LOGE( "Counter Instance is null");
-    }
+    CounterModel::GetInstance()->Create();
 #endif
 }
 
@@ -44,11 +40,7 @@ void FfiOHOSAceFrameworkCounterSetWidth(double value, int32_t unit)
     if (LessNotEqual(dValue.Value(), 0.0)) {
         dValue.SetValue(0.0);
     }
-    if (CounterModel::GetInstance() != nullptr) {
-        CounterModel::GetInstance()->SetWidth(dValue);
-    } else {
-        LOGE( "Counter Instance is null");
-    }
+    CounterModel::GetInstance()->SetWidth(dValue);
 #endif
 }
 
@@ -59,11 +51,7 @@ void FfiOHOSAceFrameworkCounterSetHeight(double value, int32_t unit)
     if (LessNotEqual(dValue.Value(), 0.0)) {
         dValue.SetValue(0.0);
     }
-    if (CounterModel::GetInstance() != nullptr) {
-        CounterModel::GetInstance()->SetHeight(dValue);
-    } else {
-        LOGE( "Counter Instance is null");
-    }
+    CounterModel::GetInstance()->SetHeight(dValue);
 #endif
 }
 
@@ -82,77 +70,49 @@ void FfiOHOSAceFrameworkCounterSetControlWidth(double value, int32_t unit)
     if (LessNotEqual(dValue.Value(), 0.0)) {
         dValue.SetValue(0.0);
     }
-    if (CounterModel::GetInstance() != nullptr) {
-        CounterModel::GetInstance()->SetControlWidth(dValue);
-    } else {
-        LOGE( "Counter Instance is null");
-    }
+    CounterModel::GetInstance()->SetControlWidth(dValue);
 #endif
 }
 
 void FfiOHOSAceFrameworkCounterSetStateChange(bool state)
 {
 #ifdef COUNTER_SUPPORTED
-    if (CounterModel::GetInstance() != nullptr) {
-        CounterModel::GetInstance()->SetStateChange(state);
-    } else {
-        LOGE( "Counter Instance is null");
-    }
+    CounterModel::GetInstance()->SetStateChange(state);
 #endif
 }
 
 void FfiOHOSAceFrameworkCounterSetBackgroundColor(uint32_t color)
 {
 #ifdef COUNTER_SUPPORTED
-    if (CounterModel::GetInstance() != nullptr) {
-        CounterModel::GetInstance()->SetBackgroundColor(Color(color));
-    } else {
-        LOGE( "Counter Instance is null");
-    }
+    CounterModel::GetInstance()->SetBackgroundColor(Color(color));
 #endif
 }
 
 void FfiOHOSAceFrameworkCounterEnableDec(bool enable)
 {
 #ifdef COUNTER_SUPPORTED
-    if (CounterModel::GetInstance() != nullptr) {
-        CounterModel::GetInstance()->SetEnableDec(enable);
-    } else {
-        LOGE( "Counter Instance is null");
-    }
+    CounterModel::GetInstance()->SetEnableDec(enable);
 #endif
 }
 
 void FfiOHOSAceFrameworkCounterEnableInc(bool enable)
 {
 #ifdef COUNTER_SUPPORTED
-    if (CounterModel::GetInstance() != nullptr) {
-        CounterModel::GetInstance()->SetEnableInc(enable);
-    } else {
-        LOGE( "Counter Instance is null");
-    }
+    CounterModel::GetInstance()->SetEnableInc(enable);
 #endif
 }
 
 void FfiOHOSAceFrameworkCounterSetOnInc(void (*callback)())
 {
 #ifdef COUNTER_SUPPORTED
-    if (CounterModel::GetInstance() != nullptr) {
-        CounterModel::GetInstance()->SetOnInc(CJLambda::Create(callback));
-    } else {
-        LOGE( "Counter Instance is null");
-    }
+    CounterModel::GetInstance()->SetOnInc(CJLambda::Create(callback));
 #endif
 }
 
 void FfiOHOSAceFrameworkCounterSetOnDec(void (*callback)())
 {
 #ifdef COUNTER_SUPPORTED
-    if (CounterModel::GetInstance() != nullptr) {
-        CounterModel::GetInstance()->SetOnDec(CJLambda::Create(callback));
-    } else {
-        LOGE( "Counter Instance is null");
-    }
+    CounterModel::GetInstance()->SetOnDec(CJLambda::Create(callback));
 #endif
 }
 }
