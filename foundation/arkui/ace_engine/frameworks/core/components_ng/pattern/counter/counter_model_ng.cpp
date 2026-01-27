@@ -18,10 +18,37 @@
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 #endif
 
+
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/button/button_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
+
+namespace Keels::Ace {
+
+std::unique_ptr<CounterModel> CounterModel::instance_ = nullptr;
+std::mutex CounterModel::mutex_;
+
+CounterModel* CounterModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::CounterModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::CounterModelNG());
+            } else {
+                instance_.reset(new Framework::CounterModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
 
 namespace Keels::Ace::NG {
 namespace {
