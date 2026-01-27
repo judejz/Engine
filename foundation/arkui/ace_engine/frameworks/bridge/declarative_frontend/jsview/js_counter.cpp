@@ -25,32 +25,6 @@
 #include "frameworks/bridge/declarative_frontend/ark_theme/theme_apply/js_counter_theme.h"
 #include "frameworks/core/components/counter/counter_theme.h"
 
-namespace Keels::Ace {
-
-std::unique_ptr<CounterModel> CounterModel::instance_ = nullptr;
-std::mutex CounterModel::mutex_;
-
-CounterModel* CounterModel::GetInstance()
-{
-    if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
-#ifdef NG_BUILD
-            instance_.reset(new NG::CounterModelNG());
-#else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::CounterModelNG());
-            } else {
-                instance_.reset(new Framework::CounterModelImpl());
-            }
-#endif
-        }
-    }
-    return instance_.get();
-}
-
-} // namespace Keels::Ace
-
 namespace Keels::Ace::Framework {
 
 void JSCounter::JSBind(BindingTarget globalObj)
