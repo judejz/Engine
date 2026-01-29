@@ -75,36 +75,69 @@ def add_target(item, target, sdk_systems):
 
 
 def write_sdk_build_gni(sdk_targets, build_only_targets, gni):
-    template = Template(
-        """#Generated code, DONOT modify it.
-            arkui_cross_sdk_modules = {
-                {% for item in sdk_targets %}
+    isTest = "test" in gni
+    if isTest:
+        template = Template(
+            """#Generated code, DONOT modify it.
+                arkui_cross_sdk_test_modules = {
+                    {% for item in sdk_targets %}
 
-                    {% set sdk_type = item.get('type') %}
-                    {% set targets = item.get('targets') %}
-                    {% set systems = targets.keys() %}
-                    {% set _sdk_type = sdk_type.replace('-', '_') %}
+                        {% set sdk_type = item.get('type') %}
+                        {% set targets = item.get('targets') %}
+                        {% set systems = targets.keys() %}
+                        {% set _sdk_type = sdk_type.replace('-', '_') %}
 
-                        {{ _sdk_type }} = {
-                            {% for os in systems %}
-                                {{ os }} = [
-                                    {% for t in targets.get(os).get_targets() %}
-                                        {{ t }}
-                                    {% endfor %}
-                                ]
-                            {% endfor %}
-                        }
-                {% endfor %}
+                            {{ _sdk_type }} = {
+                                {% for os in systems %}
+                                    {{ os }} = [
+                                        {% for t in targets.get(os).get_targets() %}
+                                            {{ t }}
+                                        {% endfor %}
+                                    ]
+                                {% endfor %}
+                            }
+                    {% endfor %}
 
-                extras = [
-                {% for t in build_only_targets%}
-                    "{{ t }}",
-                {% endfor %}
-                ]
-            }
-        """,  # noqa E501
-        trim_blocks=True,
-        lstrip_blocks=True)
+                    extras = [
+                    {% for t in build_only_targets%}
+                        "{{ t }}",
+                    {% endfor %}
+                    ]
+                }
+            """,  # noqa E501
+            trim_blocks=True,
+            lstrip_blocks=True)
+    else:
+        template = Template(
+            """#Generated code, DONOT modify it.
+                arkui_cross_sdk_modules = {
+                    {% for item in sdk_targets %}
+
+                        {% set sdk_type = item.get('type') %}
+                        {% set targets = item.get('targets') %}
+                        {% set systems = targets.keys() %}
+                        {% set _sdk_type = sdk_type.replace('-', '_') %}
+
+                            {{ _sdk_type }} = {
+                                {% for os in systems %}
+                                    {{ os }} = [
+                                        {% for t in targets.get(os).get_targets() %}
+                                            {{ t }}
+                                        {% endfor %}
+                                    ]
+                                {% endfor %}
+                            }
+                    {% endfor %}
+
+                    extras = [
+                    {% for t in build_only_targets%}
+                        "{{ t }}",
+                    {% endfor %}
+                    ]
+                }
+            """,  # noqa E501
+            trim_blocks=True,
+            lstrip_blocks=True)
 
     contents = template.render(
         sdk_targets=sdk_targets, build_only_targets=build_only_targets)
@@ -160,10 +193,17 @@ def filter(arch_list, runtime_mode, gen_full_sdk, target_cpu):
         for arch in arch_list:
             res.append(arch.replace('-debug', ''))
     else:
-        res.extend(['arm64-simulator', 'x86_64-simulator', 'x86_64'])
+        if target_cpu == 'x86_64' or target_cpu == 'arm64-simulator' or target_cpu == 'x86_64-simulator':
+            res.append(target_cpu)
+            return res
+        anti_target_cpu = ''
+        if target_cpu == 'arm':
+            anti_target_cpu = 'arm64'
         for arch in arch_list:
-            if runtime_mode in arch:
-                res.append(arch.replace('-debug', ''))
+            if runtime_mode in arch and target_cpu in arch:
+                containAntiTarget = bool(anti_target_cpu) and anti_target_cpu in arch
+                if not containAntiTarget:
+                    res.append(arch.replace('-debug', ''))
     return res
 
 
