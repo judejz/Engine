@@ -83,7 +83,6 @@ void FfiOHOSAceFrameworkProgressResetColor(int32_t type)
     }
     Color colorVal;
     NG::Gradient gradient;
-    bool gradientColorByUser = true;
     RefPtr<ProgressTheme> theme = GetTheme<ProgressTheme>();
     CHECK_NULL_VOID(theme);
     Color endColor;
@@ -93,7 +92,6 @@ void FfiOHOSAceFrameworkProgressResetColor(int32_t type)
 
     endColor = theme->GetRingProgressEndSideColor();
     beginColor = theme->GetRingProgressBeginSideColor();
-    gradientColorByUser = false;
     NG::GradientColor endSideColor;
     NG::GradientColor beginSideColor;
     endSideColor.SetLinearColor(LinearColor(endColor));
