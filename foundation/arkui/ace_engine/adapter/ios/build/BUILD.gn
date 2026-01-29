@@ -69,6 +69,12 @@ ohos_shared_library("keels_ios") {
     exported_symbols_list = "libthird_party_build_ios.txt"
   }
 
+  # if (build_test){
+  #   deps += [
+  #     "//build/core/gn:test",
+  #   ]
+  # }
+
   cflags_cc += [
     "-Wall",
     "-frtti",
