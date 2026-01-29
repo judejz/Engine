@@ -88,6 +88,20 @@ void FfiOHOSAceFrameworkCounterSetBackgroundColor(uint32_t color)
 #endif
 }
 
+void FfiOHOSAceFrameworkCounterEnableDec(bool enable)
+{
+#ifdef COUNTER_SUPPORTED
+    CounterModel::GetInstance()->SetEnableDec(enable);
+#endif
+}
+
+void FfiOHOSAceFrameworkCounterEnableInc(bool enable)
+{
+#ifdef COUNTER_SUPPORTED
+    CounterModel::GetInstance()->SetEnableInc(enable);
+#endif
+}
+
 void FfiOHOSAceFrameworkCounterSetOnInc(void (*callback)())
 {
 #ifdef COUNTER_SUPPORTED
