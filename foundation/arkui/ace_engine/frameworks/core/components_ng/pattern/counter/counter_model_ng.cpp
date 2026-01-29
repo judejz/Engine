@@ -26,12 +26,11 @@
 namespace Keels::Ace {
 
 std::unique_ptr<CounterModel> CounterModel::instance_ = nullptr;
-std::mutex CounterModel::mutex_;
 
 CounterModel* CounterModel::GetInstance()
 {
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (!instance_) {
+    static std::once_flag flag;
+    std::call_once(flag, []() {
 #ifdef NG_BUILD
         instance_.reset(new NG::CounterModelNG());
 #else
@@ -41,7 +40,7 @@ CounterModel* CounterModel::GetInstance()
             instance_.reset(new Framework::CounterModelImpl());
         }
 #endif
-    }
+    });
     return instance_.get();
 }
 
