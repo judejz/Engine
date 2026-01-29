@@ -93,7 +93,7 @@ declare_args() {
 }
 
 declare_args() {
-  build_test = false
+  build_test = true
 }
 
 product_build_config =
@@ -212,6 +212,10 @@ if (current_cpu == "") {
 }
 if (current_os == "") {
   current_os = target_os
+}
+
+declare_args() {
+  build_target_cpu = "arm64"
 }
 
 declare_args() {
