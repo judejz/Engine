@@ -26,6 +26,8 @@ sdk_base_build_gn = "//build/ohos/sdk/BUILD.gn"
 generated_files_dir = get_path_info(sdk_base_build_gn, "gen_dir")
 generated_sdk_module_install_paths =
     "${generated_files_dir}/arkui_cross_sdk_install_paths.json"
+generated_sdk_test_module_install_paths =
+    "${generated_files_dir}/arkui_cross_sdk_test_install_paths.json"
 
 sdk_system_windows = "windows"
 sdk_system_linux = "linux"
@@ -68,6 +70,11 @@ template("copy_and_archive") {
     _sdk_output_archive =
         "$arkui_cross_sdk_out_dir/${invoker.sdk_system}/${invoker.zipfile_name}"
     _notice_output_archive = "${sdk_notice_archive_dir}/${invoker.sdk_system}-${invoker.sdk_type}.zip"
+    _generated_sdk_module_install_paths = generated_sdk_module_install_paths 
+    if (defined(invoker.testonly) && invoker.testonly) {
+      _notice_output_archive = "${sdk_notice_archive_dir}/${invoker.sdk_system}-${invoker.sdk_type}_test.zip"
+      _generated_sdk_module_install_paths = generated_sdk_test_module_install_paths 
+    }
     outputs = [
       _sdk_output_archive,
       _notice_output_archive,
@@ -77,7 +84,7 @@ template("copy_and_archive") {
       "--sdk-modules-desc-file",
       rebase_path(invoker.sdk_modules_desc_file, root_build_dir),
       "--sdk-archive-paths-file",
-      rebase_path(generated_sdk_module_install_paths, root_build_dir),
+      rebase_path(_generated_sdk_module_install_paths, root_build_dir),
       "--dest-dir",
       rebase_path(invoker.dest_dir, root_build_dir),
       "--sdk-output-archive",
