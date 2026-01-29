@@ -45,7 +45,6 @@ public:
 
 private:
     static std::unique_ptr<CounterModel> instance_;
-    static std::mutex mutex_;
 };
 
 } // namespace Keels::Ace
