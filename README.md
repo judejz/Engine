@@ -133,6 +133,10 @@ class MyView <: CustomView {
 
 若中途报错，根据提示安装缺失的依赖，重新执行编译命令。
 
+默认编译目标平台为arm64，可以使用`--gn-args build_target_cpu=<target>`指定编译目标平台，target支持情况如下：
+android: arm64, arm, x86_64
+ios: arm64, arm64-simulator
+
 3.  编译产物
 ```
 engine/out/keels/aosp_clang_arm64_release/arkui/keels/libkeels_android.so
