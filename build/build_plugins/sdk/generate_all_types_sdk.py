@@ -36,9 +36,11 @@ def main():
 
     parser.add_argument('--sdk-systems', action='append')
     parser.add_argument('--sdk-modules')
+    parser.add_argument('--sdk-test-modules')
     parser.add_argument('--sdk-types', action='append')
     parser.add_argument('--current-dir')
     parser.add_argument('--generated-sdk-modules-gni')
+    parser.add_argument('--generated-sdk-test-modules-gni')
     parser.add_argument('--type2displayname')
     parser.add_argument('--api-version')
     parser.add_argument('--release-type')
@@ -53,18 +55,18 @@ import("//build/ohos/build_var.gni")
 import("//build/build_plugins/sdk/sdk.gni")
 import("${build_configs_path}/platforms_list.gni")
 import("{{ generated_sdk_modules_gni }}")
+import("{{ generated_sdk_test_modules_gni }}")
 
 {% for sdk_type in sdk_types %}
   {% set _sdk_type = sdk_type.replace('-', '_') %}
   if (defined({{ arkui_cross_sdk_modules }}.{{ _sdk_type }})) {
-    {{ _sdk_type }}s = {{ arkui_cross_sdk_modules }}. {{ _sdk_type }}
+    {{ _sdk_type }}s = {{ arkui_cross_sdk_modules }}.{{ _sdk_type }}
     group("{{ _sdk_type }}") {
       public_deps = []
         {% for os in sdk_systems %}
         public_deps += [":{{ _sdk_type }}_{{ os }}"]
         {% endfor %}
     }
-
     {% for os in sdk_systems %}
     make_{{ os }}_sdk_modules("{{ _sdk_type }}_{{ os }}") {
       sdk_type = "{{ sdk_type }}"
@@ -79,6 +81,33 @@ import("{{ generated_sdk_modules_gni }}")
     }
     {% endfor %}
   }
+
+  {% if arkui_cross_sdk_test_modules != "" %}
+    if (defined({{ arkui_cross_sdk_test_modules }}.{{ _sdk_type }})) {
+      {{ _sdk_type }}s_test = {{ arkui_cross_sdk_test_modules }}.{{ _sdk_type }}
+      group("{{ _sdk_type }}_test") {
+        testonly = true
+        public_deps = []
+          {% for os in sdk_systems %}
+            public_deps += [":{{ _sdk_type }}_{{ os }}_test"]
+          {% endfor %}
+      }
+      {% for os in sdk_systems %}
+      make_{{ os }}_sdk_modules("{{ _sdk_type }}_{{ os }}_test") {
+        sdk_type = "{{ sdk_type }}"
+        sdk_modules = {{ _sdk_type }}s_test.{{ os }}
+        testonly = true
+        {% if release_type != "" %}
+        zipfile_name =
+            "${sdk_type}-${{ "{" }}sdk_system_{{ os }}{{ "}" }}-${arch}-${keels_current_sdk_version}-${keels_release_type}-test.zip"
+        {% else %}
+        zipfile_name =
+            "${sdk_type}-${{ "{" }}sdk_system_{{ os }}{{ "}" }}-${arch}-${keels_current_sdk_version}-test.zip"
+        {% endif %}
+      }
+      {% endfor %}
+    }
+  {% endif %}
 {% endfor %}
 
 foreach(os, sdk_systems) {
@@ -120,12 +149,27 @@ group("generated_arkui_cross_sdk") {
     }
   {% endfor %}
   public_deps += {{ arkui_cross_sdk_modules }}.extras
+}
+
+group("generated_arkui_cross_sdk_test") {
+  testonly = true
+  public_deps = []
+  {% if arkui_cross_sdk_test_modules != "" %}
+    {% for sdk_type in sdk_types %}
+      {% set _sdk_type = sdk_type.replace('-', '_') %}
+      if (defined({{ arkui_cross_sdk_test_modules }}.{{ _sdk_type }})) {
+        public_deps += [ ":{{ _sdk_type }}_test" ]
+      }
+    {% endfor %}
+    public_deps += {{ arkui_cross_sdk_test_modules }}.extras
+  {% endif %}
 }""",  # noqa E501
                         trim_blocks=True,
                         lstrip_blocks=True)
 
     contents = template.render(
         arkui_cross_sdk_modules=options.sdk_modules,
+        arkui_cross_sdk_test_modules=options.sdk_test_modules,
         sdk_types=options.sdk_types,
         current_dir=options.current_dir,
         sdk_systems=options.sdk_systems,
@@ -133,7 +177,8 @@ group("generated_arkui_cross_sdk") {
         api_version=options.api_version,
         release_type=options.release_type,
         meta_version=options.meta_version,
-        generated_sdk_modules_gni=options.generated_sdk_modules_gni)
+        generated_sdk_modules_gni=options.generated_sdk_modules_gni,
+        generated_sdk_test_modules_gni=options.generated_sdk_test_modules_gni)
     write_file(options.output, contents)
 
 
