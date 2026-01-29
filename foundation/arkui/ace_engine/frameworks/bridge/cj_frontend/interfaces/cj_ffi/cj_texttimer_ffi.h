@@ -67,6 +67,7 @@ CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetOnTimer(void (*callback)(int64_t, 
 CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetFontSize(double fontSize, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetFontWeight(const char* fontWeight);
 CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetFontColor(uint32_t textColor);
+CJ_EXPORT void FfiOHOSAceFrameworkTextTimerResetFontColor();
 CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetFontStyle(int32_t fontStyle);
 CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetFontFamily(const char* fontFamily);
 CJ_EXPORT void FfiOHOSAceFrameworkTextTimerSetTextShadow(VectorStringPtr vecContent);

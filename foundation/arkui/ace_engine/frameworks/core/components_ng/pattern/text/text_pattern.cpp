@@ -2651,6 +2651,18 @@ void TextPattern::DumpTextEngineInfo()
     dumpLog.AddDesc(std::string("spans size :").append(std::to_string(spans_.size())));
 }
 
+void TextPattern::ResetCustomFontColor()
+{
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    auto pipeline = host->GetContext();
+    CHECK_NULL_VOID(pipeline);
+    auto textTheme = pipeline->GetTheme<TextTheme>();
+    CHECK_NULL_VOID(textTheme);
+    auto color = textTheme->GetTextStyle().GetTextColor();
+    UpdateFontColor(color);
+}
+
 void TextPattern::UpdateChildProperty(const RefPtr<SpanNode>& child) const
 {
     CHECK_NULL_VOID(child);

@@ -519,6 +519,12 @@ void FfiOHOSAceFrameworkViewAbstractSetBorderWidthWithCJEdge(CJEdge params)
     ViewAbstractModel::GetInstance()->SetBorderWidth(leftDimen, rightDimen, topDimen, bottomDimen);
 }
 
+void FfiOHOSAceFrameworkViewAbstractResetBorderWidth()
+{
+    CalcDimension value = {};
+    ViewAbstractModel::GetInstance()->SetBorderWidth(value);
+}
+
 void FfiOHOSAceFrameworkViewAbstractSetBorderColor(uint32_t color)
 {
     ViewAbstractModel::GetInstance()->SetBorderColor(Color(color));

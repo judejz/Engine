@@ -102,6 +102,9 @@ public:
     virtual void SetLayoutDirection(TextDirection value);
     virtual ControlSize GetControlSize();
     virtual void BackgroundColor(const Color& color) = 0;
+    virtual void ResetFontColor() {};
+    virtual void SetSelectedOptionBgColorByUser(bool isValidValue = true) {};
+    
 
 private:
     static std::unique_ptr<SelectModel> instance_;

@@ -79,6 +79,13 @@ void FfiOHOSAceFrameworkSliderBlockColor(uint32_t color)
 #endif
 }
 
+void FfiOHOSAceFrameworkSliderResetBlockColor()
+{
+#ifdef SLIDER_SUPPORTED
+    SliderModel::GetInstance()->ResetBlockColor();
+#endif
+}
+
 void FfiOHOSAceFrameworkSliderTrackColor(uint32_t color)
 {
 #ifdef SLIDER_SUPPORTED
@@ -89,6 +96,13 @@ void FfiOHOSAceFrameworkSliderTrackColor(uint32_t color)
 #endif
 }
 
+void FfiOHOSAceFrameworkSliderResetTrackColor()
+{
+#ifdef SLIDER_SUPPORTED
+    SliderModel::GetInstance()->ResetTrackColor();
+#endif
+}
+
 void FfiOHOSAceFrameworkSliderSelectedColor(uint32_t color)
 {
 #ifdef SLIDER_SUPPORTED
@@ -96,6 +110,13 @@ void FfiOHOSAceFrameworkSliderSelectedColor(uint32_t color)
     CreateSolidGradient(color, gradient);
     SliderModel::GetInstance()->SetSelectColor(Color(color));
     SliderModel::GetInstance()->SetSelectColor(gradient, true);
+#endif
+}
+
+void FfiOHOSAceFrameworkSliderResetSelectedColor()
+{
+#ifdef SLIDER_SUPPORTED
+    SliderModel::GetInstance()->ResetSelectColor();
 #endif
 }
 
