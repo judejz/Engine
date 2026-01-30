@@ -12,11 +12,11 @@
 # limitations under the License.
 
 import("//build/ohos.gni")
-ohos_executable("geometry_test") {
+ohos_executable("i18n_test") {
     testonly =true 
 
     sources =[
-        "geometry_test.cpp"
+        "time_format_test.cpp"
     ]
     deps =[
         "//third_party/googletest:gtest",
