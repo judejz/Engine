@@ -29,7 +29,7 @@ class TestCommon {
 public:
     TestCommon() = default;
     ~TestCommon() = default;
-    static int PackingPixmap(std::shared_ptr<Keels::Media::PixelMap> pixmap, std::string fileName);
+    static int PackingPixmap(std::shared_ptr<Keels::Media::PixelMap> pixmap, const std::string& fileName);
     static std::shared_ptr<Drawing::ColorSpace> ColorSpaceToDrawingColorSpace(Keels::Media::ColorSpace colorSpace);
     static Drawing::ColorType PixelFormatToDrawingColorType(Keels::Media::PixelFormat pixelFormat);
     static Drawing::AlphaType AlphaTypeToDrawingAlphaType(Keels::Media::AlphaType alphaType);

@@ -2217,12 +2217,10 @@ void TextPattern::InitSpanItem(std::stack<SpanNodeInfo> nodes)
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     std::string textCache;
-    std::string textForAICache;
     int32_t oldPlaceholderCount = placeholderCount_;
     placeholderCount_ = 0;
     if (!nodes.empty()) {
         textCache = textForDisplay_;
-        textForAICache = dataDetectorAdapter_->textForAI_;
         textForDisplay_.clear();
         dataDetectorAdapter_->textForAI_.clear();
     }

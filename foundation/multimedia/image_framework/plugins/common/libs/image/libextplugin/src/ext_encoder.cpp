@@ -307,7 +307,6 @@ static uint32_t CreateAndWriteBlob(
         }
     }
     if (!outStream.write(tStream.GetAddr(), tStream.bytesWritten())) {
-        ReportEncodeFault(imageInfo.size.width, imageInfo.size.height, opts.format, "Failed to encode image");
         return ERR_IMAGE_ENCODE_FAILED;
     }
     return SUCCESS;
@@ -367,7 +366,6 @@ uint32_t ExtEncoder::FinalizeEncode()
         });
     if (iter == FORMAT_NAME.end()) {
         IMAGE_LOGE("ExtEncoder::FinalizeEncode unsupported format %{public}s", opts_.format.c_str());
-        ReportEncodeFault(0, 0, opts_.format, "Unsupported format:" + opts_.format);
         return ERR_IMAGE_INVALID_PARAMETER;
     }
 
@@ -412,7 +410,6 @@ uint32_t ExtEncoder::DoHardWareEncode(SkWStream* skStream)
         IMAGE_LOGE("hardware encode failed, retCode is %{public}d", retCode);
         ImageInfo imageInfo;
         pixelmap_->GetImageInfo(imageInfo);
-        ReportEncodeFault(imageInfo.size.width, imageInfo.size.height, opts_.format, "hardware encode failed");
     } else {
         IMAGE_LOGE("hardware encode failed because of load native so failed");
     }
@@ -426,7 +423,6 @@ uint32_t ExtEncoder::DoEncode(SkWStream* skStream, const SkBitmap& src, const Sk
     pixelmap_->GetImageInfo(imageInfo);
     if (!SkEncodeImage(skStream, src, skFormat, opts_.quality)) {
         IMAGE_LOGE("Failed to encode image without exif data");
-        ReportEncodeFault(imageInfo.size.width, imageInfo.size.height, opts_.format, "Failed to encode image");
         return ERR_IMAGE_ENCODE_FAILED;
     }
     return SUCCESS;

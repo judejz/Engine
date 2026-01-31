@@ -374,14 +374,12 @@ unique_ptr<ImageSource> ImageSource::DoImageSourceCreate(std::function<unique_pt
     auto streamPtr = stream();
     if (streamPtr == nullptr) {
         IMAGE_LOGD("[ImageSource]failed to create source stream.");
-        ReportCreateImageSourceFault(opts.size.width, opts.size.height, traceName, "stream failed");
         return nullptr;
     }
 
     auto sourcePtr = new (std::nothrow) ImageSource(std::move(streamPtr), opts);
     if (sourcePtr == nullptr) {
         IMAGE_LOGE("[ImageSource]failed to create ImageSource.");
-        ReportCreateImageSourceFault(opts.size.width, opts.size.height, traceName, "failed to create ImageSource");
         return nullptr;
     }
     sourcePtr->SetSource(traceName);

@@ -231,8 +231,7 @@ static bool P010ToRGBA10101012SoftDecode(
         IMAGE_LOGE("Invalid destination buffer size is 0!");
         return false;
     }
-    uint8_t* midBuffer = nullptr;
-    midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
+    uint8_t* midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
     if (midBuffer == nullptr) {
         IMAGE_LOGE("Apply space for dest buffer failed!");
         return false;
@@ -309,8 +308,7 @@ static bool YuvP010ToRGB10(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, 
             IMAGE_LOGE("Invalid destination buffer size is 0!");
             return false;
         }
-        uint8_t* midBuffer = nullptr;
-        midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
+        uint8_t* midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
         if (midBuffer == nullptr) {
             IMAGE_LOGE("Apply space for dest buffer failed!");
             return false;
@@ -370,8 +368,7 @@ static bool SwapNV21P010(DestConvertInfo& destInfo)
         IMAGE_LOGE("Invalid destination buffer size calculation!");
         return false;
     }
-    uint8_t* midBuffer = nullptr;
-    midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
+    uint8_t* midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
     if (midBuffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
@@ -446,8 +443,7 @@ static bool RGB10ToYuv(const uint8_t* srcBuffer, const RGBDataInfo& rgbInfo, Pix
         IMAGE_LOGE("Invalid destination buffer size is 0!");
         return false;
     }
-    uint8_t* midBuffer = nullptr;
-    midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
+    uint8_t* midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
     if (midBuffer == nullptr) {
         IMAGE_LOGE("Apply space for dest buffer failed!");
         return false;
@@ -484,8 +480,7 @@ static bool RGBA1010102ToP010SoftDecode(
         IMAGE_LOGE("Invalid destination buffer size is 0!");
         return false;
     }
-    uint8_t* midBuffer = nullptr;
-    midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
+    uint8_t* midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
     if (midBuffer == nullptr) {
         IMAGE_LOGE("Apply space for dest buffer failed!");
         return false;
@@ -551,8 +546,7 @@ static bool YUVToRGBA1010102SoftDecode(
         IMAGE_LOGE("Invalid destination buffer size is 0!");
         return false;
     }
-    uint8_t* midBuffer = nullptr;
-    midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
+    uint8_t* midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
     if (midBuffer == nullptr) {
         IMAGE_LOGE("Apply space for dest buffer failed!");
         return false;
@@ -718,8 +712,7 @@ static bool YuvP010ToYuv(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, Pi
             IMAGE_LOGE("Invalid destination buffer size is 0!");
             return false;
         }
-        uint8_t* midBuffer = nullptr;
-        midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
+        uint8_t* midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
         if (midBuffer == nullptr) {
             IMAGE_LOGE("Apply space for dest buffer failed!");
             return false;
@@ -794,8 +787,7 @@ bool ImageFormatConvertUtils::NV12P010ToNV21P010(const uint8_t* srcBuffer, const
         return false;
     }
 
-    bool result = false;
-    result = NV12P010ToNV21P010SoftDecode(srcParam.slice[0], yDInfo, destParam.slice[0]);
+    bool result = NV12P010ToNV21P010SoftDecode(srcParam.slice[0], yDInfo, destParam.slice[0]);
     if (!result) {
         IMAGE_LOGE("NV12P010ToNV21P010 failed!");
         return result;
@@ -826,8 +818,7 @@ static bool YuvP010ToRGB(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, Pi
             IMAGE_LOGE("Invalid destination buffer size is 0!");
             return false;
         }
-        uint8_t* midBuffer = nullptr;
-        midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
+        uint8_t* midBuffer = new (std::nothrow) uint8_t[midBufferSize]();
         if (midBuffer == nullptr) {
             IMAGE_LOGE("Apply space for dest buffer failed!");
             return false;
@@ -916,8 +907,7 @@ bool ImageFormatConvertUtils::NV21P010ToNV12P010(const uint8_t* srcBuffer, const
         return false;
     }
 
-    bool result = false;
-    result = NV12P010ToNV21P010SoftDecode(srcParam.slice[0], yDInfo, destParam.slice[0]);
+    bool result = NV12P010ToNV21P010SoftDecode(srcParam.slice[0], yDInfo, destParam.slice[0]);
     if (!result) {
         IMAGE_LOGE("NV12P010ToNV21P010 failed!");
         return result;
