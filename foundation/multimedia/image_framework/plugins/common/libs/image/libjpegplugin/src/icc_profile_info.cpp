@@ -59,9 +59,8 @@ sk_sp<SkData> ICCProfileInfo::GetICCData(j_decompress_ptr cinfo)
     IMAGE_LOGI("%{public}s begin", __func__);
     unsigned char* icc_profile = NULL;
     unsigned int icc_data_len = 0;
-    bool isReadIccProfile = false;
     sk_sp<SkData> data;
-    isReadIccProfile = jpeg_read_icc_profile(cinfo, &icc_profile, &icc_data_len);
+    bool isReadIccProfile = jpeg_read_icc_profile(cinfo, &icc_profile, &icc_data_len);
     if (isReadIccProfile) {
         // copy ICC profile data
         data = SkData::MakeWithCopy(icc_profile, icc_data_len);

@@ -78,7 +78,6 @@ static std::vector<RSRenderNode::SharedPtr> g_childOfDisplayNodes;
 
 #pragma pack(push, 1)
 struct AlignedMessageParcel {
-    uint8_t pad = 0u;
     MessageParcel parcel;
 };
 #pragma pack(pop)
