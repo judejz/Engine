@@ -28,7 +28,7 @@ void TestCommon::Log(std::string info)
     std::cout << info.c_str() << std::endl;
 }
 
-int TestCommon::PackingPixmap(std::shared_ptr<Keels::Media::PixelMap> pixmap, std::string fileName)
+int TestCommon::PackingPixmap(std::shared_ptr<Keels::Media::PixelMap> pixmap, const std::string& fileName)
 {
     if (pixmap == nullptr || fileName == "") {
         Log("invalied param");

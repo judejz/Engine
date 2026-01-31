@@ -18,9 +18,6 @@
 
 #include <memory>
 
-typedef struct napi_value__* napi_value;
-typedef struct napi_env__* napi_env;
-
 namespace Keels::Ace {
 #ifndef ACE_EXPORT
 #define ACE_EXPORT __attribute__((visibility("default")))
@@ -46,20 +43,6 @@ enum class SurfaceCallbackMode : char {
  */
 class ACE_EXPORT XComponentController {
 public:
-    /**
-     * @brief Get xcomponentController from napiValue converted by jsXComponentController
-     *
-     */
-    static std::shared_ptr<XComponentController> GetXComponentControllerFromNapiValue(
-        napi_env env, napi_value napiValue);
-
-    /**
-     * @brief set typedNode.XComponent's SurfaceCallbackMode
-     *
-     */
-    static XComponentControllerErrorCode SetSurfaceCallbackMode(
-        napi_env env, napi_value node, SurfaceCallbackMode mode);
-
     XComponentController() = default;
     virtual ~XComponentController() = default;
 

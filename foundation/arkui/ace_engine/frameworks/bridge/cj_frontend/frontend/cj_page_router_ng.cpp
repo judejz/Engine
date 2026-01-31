@@ -404,7 +404,6 @@ void CJPageRouterNG::StartReplace(const RouterPageInfo& target, const std::strin
 void CJPageRouterNG::StartBack(const RouterPageInfo& target, const std::string& params)
 {
     if (target.url.empty()) {
-        std::string pagePath;
         size_t pageRouteSize = pageRouterStack_.size();
         if (pageRouteSize < PAGE_SIZE_TWO) {
             LOGI("router stack is only one, back to desktop");
@@ -793,7 +792,6 @@ std::vector<CJPageRouterAbstract::RouterState> CJPageRouterNG::GetStateByUrl(con
 }
 void CJPageRouterNG::StartBackIndex(int32_t& index, const std::string& params)
 {
-    std::string pagePath;
     int32_t pageRouterSize = static_cast<int32_t>(pageRouterStack_.size());
     if (pageRouterSize < index) {
         return;
