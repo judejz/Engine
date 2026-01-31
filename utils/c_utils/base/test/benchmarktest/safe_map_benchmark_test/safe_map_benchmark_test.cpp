@@ -278,7 +278,7 @@ BENCHMARK_F(BenchmarkSafeMap, testUtilsNormalFeatureEraseAndClear001)(benchmark:
  * @tc.name: testUtilsNormalFeatureIterate001
  * @tc.desc: Using Iterate to change the second parameter of SafeMap
  */
-void callback(const std::string str, int& value)
+void callback(const std::string& str, int& value)
 {
     value++;
 }

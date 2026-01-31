@@ -44,7 +44,7 @@ public:
     DISALLOW_COPY_AND_MOVE(CJFFIFnInvoker);
     static CJFFIFnInvoker* GetInstance();
 
-    void RegisterCJFuncs(FFIAtCPackage funcs)
+    void RegisterCJFuncs(const FFIAtCPackage& funcs)
     {
         cjFFIFn_ = funcs;
         fnLoaded_ = true;

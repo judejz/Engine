@@ -443,18 +443,18 @@ void RSLinearGradientBlurFilter::DrawMaskLinearGradientBlur(const std::shared_pt
 std::shared_ptr<Drawing::ShaderEffect> RSLinearGradientBlurFilter::MakeMaskLinearGradientBlurShader(
     std::shared_ptr<Drawing::ShaderEffect> srcImageShader, std::shared_ptr<Drawing::ShaderEffect> gradientShader)
 {
-    static const char* prog = R"(
-        uniform shader srcImageShader;
-        uniform shader gradientShader;
-        
-        half4 main(float2 coord)
-        {
-            float gradient = 1.0 - gradientShader.eval(coord).a;
-            return half4(srcImageShader.eval(coord).rgb * gradient, gradient);
-        }
-    )";
-
     if (maskBlurShaderEffect_ == nullptr) {
+        static const char* prog = R"(
+            uniform shader srcImageShader;
+            uniform shader gradientShader;
+            
+            half4 main(float2 coord)
+            {
+                float gradient = 1.0 - gradientShader.eval(coord).a;
+                return half4(srcImageShader.eval(coord).rgb * gradient, gradient);
+            }
+        )";
+
         maskBlurShaderEffect_ = Drawing::RuntimeEffect::CreateForShader(prog);
         if (maskBlurShaderEffect_ == nullptr) {
             return nullptr;

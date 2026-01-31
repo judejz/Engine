@@ -299,9 +299,6 @@ static void ScaleUVPlane(const uint8_t* src, uint8_t* dst, OpenSourceLibyuv::Fil
     } else if (yuvInfo.yuvFormat == PixelFormat::NV21) {
         converter.MergeUVPlane(tempVData, dstUWidth, tempUData, dstUWidth, dstUV, dstUVStride, dstUWidth, dstUHeight);
     }
-
-    uData = vData = nullptr;
-    tempUData = tempVData = nullptr;
 }
 
 static void ScaleP010(YuvPixels yuvPixels, OpenSourceLibyuv::ImageYuvConverter& converter,

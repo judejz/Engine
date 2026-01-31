@@ -62,7 +62,7 @@ private:
     DisplayId id_ { DISPLAY_ID_INVALID };
     int32_t width_ { 0 };
     int32_t height_ { 0 };
-    float refreshRate_;
+    float refreshRate_ {0.0};
     Orientation orientation_ { Orientation::UNSPECIFIED };
     DisplayOrientation displayOrientation_ { DisplayOrientation::UNKNOWN };
     float displayDensity_ { 0.0 };

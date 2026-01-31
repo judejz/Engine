@@ -61,8 +61,8 @@ void GetShadowInfoArray(
 {
     auto minScaleWidth = NG::DragDropFuncWrapper::GetScaleWidth(dragAction->instanceId);
     for (auto& pixelMap : dragAction->pixelMapList) {
-        double scale = 1.0;
         if (pixelMap.GetRawPtr()) {
+            double scale = 1.0;
             if (pixelMap->GetWidth() > minScaleWidth && dragAction->previewOption.isScaleEnabled) {
                 scale = minScaleWidth / pixelMap->GetWidth();
             }
