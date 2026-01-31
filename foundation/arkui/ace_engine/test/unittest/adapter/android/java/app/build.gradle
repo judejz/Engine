@@ -1,0 +1,152 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:8.7.1"
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+apply plugin: "com.android.library"
+apply plugin: "jacoco"
+
+android {
+    namespace 'ohos.ace.adapter.test'
+
+    compileSdkVersion 31
+    
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion 31
+        
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        testBuildType "debug"
+    }
+    
+    // enable unittest
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            returnDefaultValues = true
+            all {
+                testLogging {
+                    events "passed", "skipped", "failed", "standardOut", "standardError"
+                    showStandardStreams = true
+                }
+                jacoco {
+                    includeNoLocationClasses = true
+                    excludes = ['jdk.internal.*']
+                }
+            }
+        }
+    }
+    
+    sourceSets {
+        main {
+            java.srcDirs = [
+                '../../../../../../adapter/android/stage/ability/java/src/',
+                '../../../../../../adapter/android/capability/java/src/ohos/ace/adapter/capability/',
+                '../../../../../../adapter/android/entrance/java/src/ohos/ace/adapter/',
+                'src/main/java',
+            ]
+
+            manifest.srcFile "src/main/AndroidManifest.xml"
+        }
+
+        test {
+            java.srcDirs = ['./src/test']
+            resources.srcDirs = []
+        }
+    }
+
+    configurations {
+        capabilityTestImplementation.extendsFrom testImplementation
+        capabilityTestRuntimeOnly.extendsFrom testRuntimeOnly
+    }
+}
+
+jacoco {
+    toolVersion = "0.8.11"
+}
+
+dependencies {
+    // src dependencies
+    implementation 'androidx.annotation:annotation:1.7.1'
+    implementation 'androidx.fragment:fragment:1.5.7'
+    
+    // unittest dependencies
+    // testImplementation "androidx.fragment:fragment-testing:1.6.2"
+    testImplementation "org.robolectric:robolectric:4.14.1"
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "androidx.test:core:1.5.0"
+    testImplementation "androidx.test.ext:junit:1.1.5"
+    testImplementation 'androidx.test:runner:1.5.2'
+    testImplementation 'androidx.test:rules:1.5.0'
+
+    def mockitoVersion = "4.8.0"
+    testImplementation "org.mockito:mockito-core:$mockitoVersion"
+    testImplementation "org.mockito:mockito-inline:$mockitoVersion"
+    testImplementation "org.mockito:mockito-android:$mockitoVersion"  
+}
+
+// add JVM params 
+tasks.withType(Test).configureEach {
+    jvmArgs '-Xmx1024m'
+}
+
+// jacoco report mission
+// execute the test: ./gradlew :app:jacocoTestReport
+tasks.register('jacocoTestReport', JacocoReport) {
+    dependsOn 'testDebugUnitTest'
+
+    reports {
+        xml.required = true
+        html.required = true
+        csv.required = false
+    }
+
+    def fileFilter = [
+        '**/R.class',
+        '**/R$*.class',
+        '**/BuildConfig.*',
+        '**/Manifest*.*',
+        '**/*Test*.*',
+        'android/**/*.*',
+        'androidx/**/*.*',
+        '**/jni/**',
+        '**/native/**',
+        '**/*Aidl*.*'
+    ]
+
+    def javaClasses = fileTree(
+        dir: "$buildDir/intermediates/javac/debug/compileDebugJavaWithJavac/classes/ohos/",
+        excludes: fileFilter
+    )
+
+    def kotlinClasses = fileTree(
+        dir: "$buildDir/tmp/kotlin-classes/debug",
+        excludes: fileFilter
+    )
+
+    classDirectories.setFrom(files(javaClasses, kotlinClasses))
+
+    sourceDirectories.setFrom(files(
+        "src/main/java",
+        "src/main/kotlin"
+    ))
+
+    executionData.setFrom(fileTree(
+        dir: buildDir,
+        includes: [
+            "jacoco/testDebugUnitTest.exec",
+            "outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec"
+        ]
+    ))
+}
