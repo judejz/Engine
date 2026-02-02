@@ -215,6 +215,10 @@ if (current_os == "") {
 }
 
 declare_args() {
+  build_target_cpu = "arm64"
+}
+
+declare_args() {
   is_mini_system = false
   is_small_system = false
   is_standard_system = false
