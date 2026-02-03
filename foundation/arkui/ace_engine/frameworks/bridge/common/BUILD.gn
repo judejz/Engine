@@ -27,14 +27,6 @@ template("bridge_common_ng") {
     sources = [
       # manifest
       "dom/dom_type.cpp",
-      "manifest/manifest_appinfo.cpp",
-      "manifest/manifest_parser.cpp",
-      "manifest/manifest_router.cpp",
-      "manifest/manifest_widget.cpp",
-      "manifest/manifest_window.cpp",
-
-      # plugin adapter
-      "plugin_adapter/plugin_bridge.cpp",
 
       # utils
       "utils/source_map.cpp",

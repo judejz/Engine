@@ -31,14 +31,9 @@ template("framework_bridge") {
     configs = [ "$ace_root:ace_config" ]
 
     deps = [
-      # "declarative_frontend:declarative_frontend_$platform",
-
       # bridge source
-      # "card_frontend:card_frontend_$platform",
-      "codec:data_codec",
       "common:bridge_common_$platform",
       "common/accessibility:bridge_accessibility_$platform",
-      "plugin_frontend:plugin_frontend_$platform",
     ]
 
     if (defined(config.js_pa_support) && config.js_pa_support) {
@@ -67,15 +62,10 @@ template("framework_bridge_ng") {
     configs = [ "$ace_root:ace_config" ]
 
     deps = [
-      "codec:data_codec",
       "common:bridge_common_ng_$platform",
       "common/accessibility:bridge_accessibility_$platform",
-      # "declarative_frontend:declarative_frontend_$platform",
     ]
 
-    if (defined(config.js_pa_support) && config.js_pa_support) {
-      deps += [ "$ace_root/${config.pa_engine_path}:pa_backend_$platform" ]
-    }
     if (use_hilog) {
       external_deps = [ "hilog:libhilog" ]
     }

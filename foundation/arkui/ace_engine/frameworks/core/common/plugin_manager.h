@@ -22,7 +22,6 @@
 #include "base/utils/macros.h"
 #include "base/utils/singleton.h"
 #include "core/common/plugin_utils.h"
-#include "core/components/plugin/plugin_sub_container.h"
 namespace Keels::Ace {
 
 class ACE_EXPORT PluginManager final : public Singleton<PluginManager> {

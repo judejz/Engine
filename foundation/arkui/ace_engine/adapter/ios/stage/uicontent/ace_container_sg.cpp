@@ -68,9 +68,9 @@ AceContainerSG::AceContainerSG(int32_t instanceId, FrontendType type,
     std::weak_ptr<Keels::AbilityRuntime::Platform::Context> runtimeContext,
     std::weak_ptr<Keels::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
     bool useCurrentEventRunner, bool isSubAceContainer)
-    : messageBridge_(AceType::MakeRefPtr<PlatformBridge>()), type_(type), instanceId_(instanceId),
-      runtimeContext_(std::move(runtimeContext)), abilityInfo_(std::move(abilityInfo)),
-      useCurrentEventRunner_(useCurrentEventRunner), isSubContainer_(isSubAceContainer)
+    : type_(type), instanceId_(instanceId), runtimeContext_(std::move(runtimeContext)),
+      abilityInfo_(std::move(abilityInfo)), useCurrentEventRunner_(useCurrentEventRunner),
+      isSubContainer_(isSubAceContainer)
 {
     ACE_DCHECK(callback);
 
@@ -146,7 +146,6 @@ void AceContainerSG::Destroy()
     }
 
     // Clear the data of this container
-    messageBridge_.Reset();
     resRegister_.Reset();
     assetManager_.Reset();
     pipelineContext_.Reset();
@@ -199,7 +198,6 @@ void AceContainerSG::InitPiplineContext(std::unique_ptr<Window> window, double d
     pipelineContext_->SetRootSize(density, width, height);
     pipelineContext_->SetTextFieldManager(AceType::MakeRefPtr<NG::TextFieldManagerNG>());
     pipelineContext_->SetIsRightToLeft(AceApplicationInfo::GetInstance().IsRightToLeft());
-    pipelineContext_->SetMessageBridge(messageBridge_);
     pipelineContext_->SetWindowModal(windowModal_);
     pipelineContext_->SetDrawDelegate(aceView_->GetDrawDelegate());
     pipelineContext_->SetFontScale(resourceInfo_.GetResourceConfiguration().GetFontRatio());

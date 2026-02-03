@@ -23,7 +23,6 @@ void CJFrontendNG::InternalInitialize()
     LOGD("CJFrontendNG InternalInitialize begin.");
     ngRouter_ = MakeRefPtr<CJPageRouterNG>(WeakClaim(this));
     pageRouterManager_ = ngRouter_;
-    pageRouterManager_->SetManifestParser(manifestParser_);
 }
 
 } // namespace Keels::Ace::Framework
