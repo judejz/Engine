@@ -85,7 +85,6 @@ bool CJFrontendAbstract::Initialize(FrontendType type, const RefPtr<Keels::Ace::
     }
     LOGD("CJFrontendAbstract initialize begin.");
     taskExecutor_ = taskExecutor;
-    manifestParser_ = AceType::MakeRefPtr<Framework::ManifestParser>();
     accessibilityManager_ = Framework::AccessibilityNodeManager::Create();
 
     type_ = type;

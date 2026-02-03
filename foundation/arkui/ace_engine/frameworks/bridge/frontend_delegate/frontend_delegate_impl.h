@@ -27,7 +27,6 @@
 #include "core/common/js_message_dispatcher.h"
 #include "core/pipeline/pipeline_base.h"
 #include "frameworks/bridge/common/accessibility/accessibility_node_manager.h"
-#include "frameworks/bridge/common/manifest/manifest_parser.h"
 #include "frameworks/bridge/common/utils/pipeline_context_holder.h"
 
 namespace Keels::Ace::Framework {

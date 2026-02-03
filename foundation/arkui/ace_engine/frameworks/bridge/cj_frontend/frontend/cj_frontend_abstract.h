@@ -20,7 +20,6 @@
 
 #include "base/memory/ace_type.h"
 #include "base/utils/measure_util.h"
-#include "bridge/common/manifest/manifest_parser.h"
 #include "bridge/common/utils/pipeline_context_holder.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_collection_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
@@ -72,7 +71,7 @@ public:
     }
     WindowConfig& GetWindowConfig() override
     {
-        return manifestParser_->GetWindowConfig();
+       return windowConfig_;
     }
     bool IsForeground() override
     {
@@ -173,7 +172,7 @@ protected:
     Framework::PipelineContextHolder pipelineContextHolder_;
     RefPtr<CJPageRouterAbstract> pageRouterManager_;
     RefPtr<AssetManager> assetManager_;
-    RefPtr<Framework::ManifestParser> manifestParser_;
+    WindowConfig windowConfig_ = { .designWidth = DEFAULT_DESIGN_WIDTH, .autoDesignWidth = false };
     std::weak_ptr<void> runtimeContext_;
     std::weak_ptr<void> aceAbility_;
 

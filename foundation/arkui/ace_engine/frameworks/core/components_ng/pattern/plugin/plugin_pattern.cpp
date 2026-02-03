@@ -25,7 +25,6 @@
 #include "base/utils/utils.h"
 #include "core/common/plugin_manager.h"
 #include "core/components/plugin/plugin_component_manager.h"
-#include "core/components/plugin/plugin_sub_container.h"
 #include "core/components/plugin/render_plugin.h"
 #include "core/components/plugin/resource/plugin_manager_delegate.h"
 #include "core/components_ng/pattern/plugin/plugin_event_hub.h"

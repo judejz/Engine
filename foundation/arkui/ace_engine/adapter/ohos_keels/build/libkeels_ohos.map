@@ -80,7 +80,6 @@
       vtable?for?Keels::Ace::BaseId;
       vtable?for?Keels::Ace::Container;
       vtable?for?Keels::Ace::Framework::RevSourceMap;
-      vtable?for?Keels::Ace::Framework::StandardFunctionCodec;
       vtable?for?Keels::Ace::Localization;
       vtable?for?Keels::Ace::Platform::AceApplicationInfoImpl;
       vtable?for?Keels::Ace::Scheduler;
