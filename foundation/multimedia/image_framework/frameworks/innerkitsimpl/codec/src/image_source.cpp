@@ -91,7 +91,8 @@ namespace Media {
 using namespace std;
 using namespace ImagePlugin;
 using namespace MultimediaPlugin;
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && \
+    !defined(OHOS_KEELS_PLATFORM)
 using namespace HDI::Display::Graphic::Common::V1_0;
 
 static const map<PixelFormat, GraphicPixelFormat> SINGLE_HDR_CONVERT_FORMAT_MAP = {
@@ -374,14 +375,12 @@ unique_ptr<ImageSource> ImageSource::DoImageSourceCreate(std::function<unique_pt
     auto streamPtr = stream();
     if (streamPtr == nullptr) {
         IMAGE_LOGD("[ImageSource]failed to create source stream.");
-        ReportCreateImageSourceFault(opts.size.width, opts.size.height, traceName, "stream failed");
         return nullptr;
     }
 
     auto sourcePtr = new (std::nothrow) ImageSource(std::move(streamPtr), opts);
     if (sourcePtr == nullptr) {
         IMAGE_LOGE("[ImageSource]failed to create ImageSource.");
-        ReportCreateImageSourceFault(opts.size.width, opts.size.height, traceName, "failed to create ImageSource");
         return nullptr;
     }
     sourcePtr->SetSource(traceName);
@@ -631,7 +630,8 @@ static void FreeContextBuffer(const Media::CustomFreePixelMap& func, AllocatorTy
         return;
     }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && \
+    !defined(OHOS_KEELS_PLATFORM)
     if (allocType == AllocatorType::SHARE_MEM_ALLOC) {
         int* fd = static_cast<int*>(buffer.context);
         if (buffer.buffer != nullptr) {
@@ -696,7 +696,8 @@ bool IsWidthAligned(const int32_t& width)
 
 bool IsSupportDma(const DecodeOptions& opts, const ImageInfo& info, bool hasDesiredSizeOptions)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || \
+    defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem alloc");
     return false;
 #else
@@ -3404,7 +3405,8 @@ static uint32_t GetByteCount(const DecodeContext& context, uint32_t surfaceBuffe
     return byteCount;
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && \
+    !defined(OHOS_KEELS_PLATFORM)
 static bool DecomposeImage(sptr<SurfaceBuffer>& hdr, sptr<SurfaceBuffer>& sdr)
 {
     ImageTrace imageTrace("ImageSource decomposeImage");
@@ -3450,7 +3452,8 @@ static void SetContext(DecodeContext& context, sptr<SurfaceBuffer>& sb, void* fd
 
 static uint32_t AllocSurfaceBuffer(DecodeContext& context, uint32_t format)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || \
+    defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("UnSupport dma mem alloc");
     return ERR_IMAGE_DATA_UNSUPPORT;
 #else
@@ -3537,7 +3540,8 @@ static ColorManager::ColorSpaceName ConvertColorSpaceName(CM_ColorSpaceType colo
 
 void ImageSource::SetDmaContextYuvInfo(DecodeContext& context)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || \
+    defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGD("UnSupport SetContextYuvInfo");
     return;
 #else
@@ -3576,7 +3580,8 @@ DecodeContext ImageSource::HandleSingleHdrImage(
     ImageHdrType decodedHdrType, DecodeContext& context, ImagePlugin::PlImageInfo& plInfo)
 {
     SetDmaContextYuvInfo(context);
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || \
+    defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("UnSupport HandleSingleHdrImage");
     return context;
 #else
@@ -3790,7 +3795,8 @@ bool ImageSource::ApplyGainMap(ImageHdrType hdrType, DecodeContext& baseCtx, Dec
 }
 // LCOV_EXCL_STOP
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && \
+    !defined(OHOS_KEELS_PLATFORM)
 static void SetVividMetaColor(
     HdrMetadata& metadata, CM_ColorSpaceType base, CM_ColorSpaceType gainmap, CM_ColorSpaceType hdr)
 {
@@ -3803,7 +3809,8 @@ static void SetVividMetaColor(
 // LCOV_EXCL_START
 static uint32_t AllocHdrSurfaceBuffer(DecodeContext& context, ImageHdrType hdrType, CM_ColorSpaceType color)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || \
+    defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("UnSupport dma mem alloc");
     return ERR_IMAGE_DATA_UNSUPPORT;
 #else
@@ -3844,7 +3851,8 @@ static uint32_t AllocHdrSurfaceBuffer(DecodeContext& context, ImageHdrType hdrTy
 bool ImageSource::ComposeHdrImage(ImageHdrType hdrType, DecodeContext& baseCtx, DecodeContext& gainMapCtx,
     DecodeContext& hdrCtx, HdrMetadata metadata)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || \
+    defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("unsupport hdr");
     return false;
 #else
@@ -3917,7 +3925,8 @@ uint32_t ImageSource::RemoveImageProperties(
 }
 // LCOV_EXCL_STOP
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && \
+    !defined(OHOS_KEELS_PLATFORM)
 static bool CopyRGBAToSurfaceBuffer(const DecodeContext& context, sptr<SurfaceBuffer>& sb, PlImageInfo plInfo)
 {
     if (context.info.pixelFormat != PixelFormat::RGBA_8888 && context.info.pixelFormat != PixelFormat::BGRA_8888) {
@@ -3984,7 +3993,8 @@ static bool CopyYUVToSurfaceBuffer(const DecodeContext& context, sptr<SurfaceBuf
 static uint32_t CopyContextIntoSurfaceBuffer(
     Size dstSize, const DecodeContext& context, DecodeContext& dstCtx, ImagePlugin::PlImageInfo& plInfo)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || \
+    defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGE("UnSupport dma mem alloc");
     return ERR_IMAGE_DATA_UNSUPPORT;
 #else
@@ -4218,7 +4228,8 @@ static uint32_t DoImageAiProcess(
 uint32_t ImageSource::ImageAiProcess(
     Size imageSize, const DecodeOptions& opts, bool isHdr, DecodeContext& context, ImagePlugin::PlImageInfo& plInfo)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || \
+    defined(OHOS_KEELS_PLATFORM)
     return ERR_MEDIA_INVALID_OPERATION;
 #else
     bool needAisr = false;

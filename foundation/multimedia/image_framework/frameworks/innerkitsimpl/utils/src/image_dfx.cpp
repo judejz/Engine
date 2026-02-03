@@ -62,6 +62,7 @@ void ImageEvent::SetDecodeErrorMsg(std::string msg)
 
 void ImageEvent::ReportDecodeFault()
 {
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     std::string temp;
     switch (options_.invokeType) {
         case (JS_INTERFACE):
@@ -73,7 +74,6 @@ void ImageEvent::ReportDecodeFault()
         default:
             temp = "inner_interface";
     }
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     DecodeInfoOptions options = options_;
     ffrt::submit(
         [options, temp] {
@@ -95,6 +95,7 @@ void ImageEvent::ReportDecodeFault()
 #endif
 }
 
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 std::string GetInvokeTypeStr(uint16_t invokeType)
 {
     switch (invokeType) {
@@ -106,12 +107,13 @@ std::string GetInvokeTypeStr(uint16_t invokeType)
             return "inner_interface";
     }
 }
+#endif
 
 void ImageEvent::ReportDecodeInfo()
 {
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     uint64_t costTime = ImageUtils::GetNowTimeMilliSeconds() - startTime_;
     std::string temp = GetInvokeTypeStr(options_.invokeType);
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     DecodeInfoOptions options = options_;
     ffrt::submit(
         [options, temp, costTime] {

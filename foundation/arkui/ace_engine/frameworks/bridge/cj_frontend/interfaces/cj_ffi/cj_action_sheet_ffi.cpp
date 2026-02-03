@@ -21,7 +21,6 @@
 #include "cj_lambda.h"
 
 #include "bridge/common/utils/utils.h"
-#include "bridge/declarative_frontend/jsview/models/action_sheet_model_impl.h"
 #include "core/common/container.h"
 #include "core/components/theme/shadow_theme.h"
 #include "core/components_ng/base/view_abstract_model.h"

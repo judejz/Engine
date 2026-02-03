@@ -15,7 +15,6 @@
 
 #include "cj_menu_ffi.h"
 
-#include "bridge/declarative_frontend/jsview/models/menu_model_impl.h"
 #include "bridge/common/utils/utils.h"
 
 using namespace Keels::Ace;

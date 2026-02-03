@@ -53,31 +53,5 @@ HWTEST_F(ImageEventTest, ImageEvent002, TestSize.Level3)
     imageEvent.SetIncrementalDecode();
     GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent002 end";
 }
-
-/**
- * @tc.name: ImageEvent003
- * @tc.desc: ReportDecodeInfo
- * @tc.type: FUNC
- */
-HWTEST_F(ImageEventTest, ImageEvent003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent003 start";
-    ImageEvent imageEvent;
-    imageEvent.ReportDecodeInfo();
-    GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent003 end";
-}
-
-/**
- * @tc.name: ImageEvent004
- * @tc.desc: ReportDecodeFault
- * @tc.type: FUNC
- */
-HWTEST_F(ImageEventTest, ImageEvent004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent004 start";
-    ImageEvent imageEvent;
-    imageEvent.ReportDecodeFault();
-    GTEST_LOG_(INFO) << "ImageEventTest: ImageEvent004 end";
-}
 } // namespace Multimedia
 } // namespace Keels

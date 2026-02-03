@@ -663,10 +663,6 @@ void ImagePattern::LoadImageDataIfNeed()
     CHECK_NULL_VOID(imageRenderProperty);
     auto src = imageLayoutProperty->GetImageSourceInfo().value_or(ImageSourceInfo(""));
     UpdateInternalResource(src);
-    std::optional<Color> svgFillColorOpt = std::nullopt;
-    if (src.IsSvg()) {
-        svgFillColorOpt = src.GetFillColor();
-    }
 
     if (!loadingCtx_ || loadingCtx_->GetSourceInfo() != src || isImageQualityChange_) {
         LoadImage(src, imageLayoutProperty->GetPropertyChangeFlag(),

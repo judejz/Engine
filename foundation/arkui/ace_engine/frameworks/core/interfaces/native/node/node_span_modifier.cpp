@@ -182,9 +182,6 @@ void ResetSpanFontSize(ArkUINodeHandle node)
 void SetSpanFontFamily(ArkUINodeHandle node, const char** fontFamilies, uint32_t length)
 {
     CHECK_NULL_VOID(fontFamilies);
-    if (length <= 0) {
-        return;
-    }
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     std::vector<std::string> families;
@@ -400,7 +397,6 @@ void GetTextShadow(ArkUINodeHandle node, ArkUITextShadowStruct* shadow, uint32_t
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    std::vector<ArkUITextShadowStruct> shadowArray;
     auto textShadowVector = SpanModelNG::GetTextShadow(frameNode);
     for (uint32_t i = 0; i < size; i++) {
         if (i < textShadowVector.size()) {
