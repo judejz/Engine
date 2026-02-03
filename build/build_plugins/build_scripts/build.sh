@@ -148,7 +148,6 @@ ${PYTHON3} ${SOURCE_ROOT_DIR}/build/patch/apply_patch.py
 
 flag=true
 build_android=false
-build_test=false
 args_list=$@
 for var in $@
 do
@@ -158,8 +157,7 @@ do
     build_android=true
   fi
   if [[ "$OPTIONS" == "build_test" && "$PARAM" == "true" ]]; then
-     build_test=true
-     echo "-> Build Tests Enabled in Shell"
+    echo "-> Build Tests Enabled in Shell"
   fi
   if [[ "$OPTIONS" == "using_hb_new" && "$PARAM" == "false" ]]; then
     flag=false
