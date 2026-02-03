@@ -61,8 +61,8 @@ void GetShadowInfoArray(
 {
     auto minScaleWidth = NG::DragDropFuncWrapper::GetScaleWidth(dragAction->instanceId);
     for (auto& pixelMap : dragAction->pixelMapList) {
-        double scale = 1.0;
         if (pixelMap.GetRawPtr()) {
+            double scale = 1.0;
             if (pixelMap->GetWidth() > minScaleWidth && dragAction->previewOption.isScaleEnabled) {
                 scale = minScaleWidth / pixelMap->GetWidth();
             }
@@ -82,7 +82,8 @@ void GetShadowInfoArray(
     }
 }
 
-void PostStopDrag(std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction> dragAction, const RefPtr<Container>& container)
+void PostStopDrag(
+    std::shared_ptr<Keels::Ace::NG::ArkUIInteralDragAction> dragAction, const RefPtr<Container>& container)
 {
     CHECK_NULL_VOID(container);
     auto taskExecutor = container->GetTaskExecutor();

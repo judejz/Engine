@@ -30,13 +30,9 @@ namespace {
 
 class BenchmarkSafeMap : public benchmark::Fixture {
 public:
-    void SetUp(const ::benchmark::State& state) override
-    {
-    }
+    void SetUp(const ::benchmark::State& state) override {}
 
-    void TearDown(const ::benchmark::State& state) override
-    {
-    }
+    void TearDown(const ::benchmark::State& state) override {}
 
     BenchmarkSafeMap()
     {
@@ -278,7 +274,7 @@ BENCHMARK_F(BenchmarkSafeMap, testUtilsNormalFeatureEraseAndClear001)(benchmark:
  * @tc.name: testUtilsNormalFeatureIterate001
  * @tc.desc: Using Iterate to change the second parameter of SafeMap
  */
-void callback(const std::string str, int& value)
+void callback(const std::string& str, int& value)
 {
     value++;
 }
@@ -421,10 +417,8 @@ BENCHMARK_F(BenchmarkSafeMap, testUtilsConcurrentIterate001)(benchmark::State& s
         std::thread threads[THREAD_NUM];
 
         auto lamfuncIterate = [](SafeMap<string, int>& data, const int& cnt,
-            std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
-            auto callback_it = [cnt](const string data, int& value) {
-                value = cnt;
-            };
+                                  std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
+            auto callback_it = [cnt](const string data, int& value) { value = cnt; };
             std::this_thread::sleep_until(absTime);
             data.Iterate(callback_it);
         };
@@ -449,7 +443,9 @@ BENCHMARK_F(BenchmarkSafeMap, testUtilsConcurrentIterate001)(benchmark::State& s
             AssertTrue(foundCurrent && foundNext, "Not all keys were found as expected.", state);
             AssertEqual(valueCurrent, valueNext,
                 ("Values for keys \"A" + std::to_string(i) + "\" and \"A" + std::to_string(i + 1) +
-                "\" did not match as expected.").c_str(), state);
+                    "\" did not match as expected.")
+                    .c_str(),
+                state);
         }
     }
     BENCHMARK_LOGD("SafeMap testUtilsConcurrentIterate001 end.");
@@ -466,14 +462,14 @@ BENCHMARK_F(BenchmarkSafeMap, testUtilsConcurrentWriteAndRead001)(benchmark::Sta
     std::thread threads[THREAD_NUM];
     std::thread checkThread[THREAD_NUM];
     while (state.KeepRunning()) {
-        auto lamfuncInsert = [](SafeMap<string, int>& data, const string& key,
-            const int& value, std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
+        auto lamfuncInsert = [](SafeMap<string, int>& data, const string& key, const int& value,
+                                 std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
             std::this_thread::sleep_until(absTime);
             data.EnsureInsert(key, value);
         };
 
         auto lamfuncCheck = [](SafeMap<string, int>& data, const string& key,
-            std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
+                                std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
             std::this_thread::sleep_until(absTime);
             thread_local int i = -1;
             data.Find(key, i);
@@ -519,12 +515,12 @@ BENCHMARK_F(BenchmarkSafeMap, testUtilsConcurrentWriteAndFind001)(benchmark::Sta
     std::vector<std::future<int>> vcfi;
     while (state.KeepRunning()) {
         auto lamfuncInsert = [](SafeMap<string, int>& data, const string& key, const int& value,
-            std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
+                                 std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
             std::this_thread::sleep_until(absTime);
             data.EnsureInsert(key, value);
         };
         auto lamfuncCheckLoop = [](SafeMap<string, int>& data, const string& key,
-            std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
+                                    std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
             std::this_thread::sleep_until(absTime);
             thread_local int i = -1;
             while (!data.Find(key, i)) {
@@ -537,8 +533,8 @@ BENCHMARK_F(BenchmarkSafeMap, testUtilsConcurrentWriteAndFind001)(benchmark::Sta
         string key("A");
         for (int i = 0; i < THREAD_NUM; ++i) {
             threads[i] = std::thread(lamfuncInsert, std::ref(demoData), key + std::to_string(i), i, timeT);
-            vcfi.push_back(std::async(std::launch::async, lamfuncCheckLoop,
-                std::ref(demoData), key + std::to_string(i), timeT));
+            vcfi.push_back(
+                std::async(std::launch::async, lamfuncCheckLoop, std::ref(demoData), key + std::to_string(i), timeT));
         }
         for (auto& t : threads) {
             t.join();
@@ -567,13 +563,13 @@ BENCHMARK_F(BenchmarkSafeMap, testUtilsConcurrentWriteAndFindAndSet001)(benchmar
     std::thread threads[THREAD_NUM];
     std::vector<std::future<int>> vcfi;
     while (state.KeepRunning()) {
-        auto lamfuncInsert = [](SafeMap<string, int>& data, const string& key,
-            const int& value, std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
+        auto lamfuncInsert = [](SafeMap<string, int>& data, const string& key, const int& value,
+                                 std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
             std::this_thread::sleep_until(absTime);
             data.EnsureInsert(key, value);
         };
-        auto lamfuncCheckLoop = [](SafeMap<string, int>& data, const string& key,
-            const int& newvalue, std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
+        auto lamfuncCheckLoop = [](SafeMap<string, int>& data, const string& key, const int& newvalue,
+                                    std::chrono::time_point<std::chrono::high_resolution_clock> absTime) {
             std::this_thread::sleep_until(absTime);
             thread_local int i = -1;
             while (!data.FindOldAndSetNew(key, i, newvalue)) {
@@ -585,10 +581,9 @@ BENCHMARK_F(BenchmarkSafeMap, testUtilsConcurrentWriteAndFindAndSet001)(benchmar
         timeT += std::chrono::milliseconds(SLEEP_FOR_FIFTY_MILLISECOND);
         string key("A");
         for (int i = 0; i < THREAD_NUM; ++i) {
-            threads[i] = std::thread(lamfuncInsert, std::ref(demoData),
-                key + std::to_string(i), i, timeT);
-            vcfi.push_back(std::async(std::launch::async, lamfuncCheckLoop,
-                std::ref(demoData), key + std::to_string(i), i + 1, timeT));
+            threads[i] = std::thread(lamfuncInsert, std::ref(demoData), key + std::to_string(i), i, timeT);
+            vcfi.push_back(std::async(
+                std::launch::async, lamfuncCheckLoop, std::ref(demoData), key + std::to_string(i), i + 1, timeT));
         }
         for (auto& t : threads)
             t.join();
@@ -612,7 +607,7 @@ BENCHMARK_F(BenchmarkSafeMap, testUtilsConcurrentWriteAndFindAndSet001)(benchmar
         ClearAllContainer(demoData, vcfi, result);
     }
 }
-}  // namespace
-}  // namespace Keels
+} // namespace
+} // namespace Keels
 // Run the benchmark
 BENCHMARK_MAIN();

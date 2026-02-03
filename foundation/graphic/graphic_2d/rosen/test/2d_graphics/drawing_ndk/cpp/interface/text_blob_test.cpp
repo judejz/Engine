@@ -44,11 +44,11 @@ void TextBlobBuilderCreate::OnTestPerformance(Keels_Drawing_Canvas* canvas)
                     // 这些数字定义了每个字符在文本块中的位置
     float posY[9] = { 0, 0, 0, 0, 0, 0, 0, 0, 0 }; //  0, 0, 0, 0, 0, 0, 0, 0, 0 这些数字定义了每个字符在文本块中的位置
     TestRend rand;
-    float l;
-    float t;
-    float r;
-    float b;
     for (int i = 0; i < testCount_; i++) {
+        float l;
+        float t;
+        float r;
+        float b;
         l = rand.nextULessThan(bitmapWidth_);
         t = rand.nextULessThan(bitmapHeight_);
         r = l + rand.nextULessThan(bitmapWidth_);
@@ -78,7 +78,8 @@ void TextBlobCreateFromText::OnTestPerformance(Keels_Drawing_Canvas* canvas)
     Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     TestRend rand;
     for (int i = 0; i < testCount_; i++) {
-        Keels_Drawing_TextBlob* blob = Keels_Drawing_TextBlobCreateFromText(text.c_str(), len, font, KEELS_TEXT_ENCODING_UTF8);
+        Keels_Drawing_TextBlob* blob =
+            Keels_Drawing_TextBlobCreateFromText(text.c_str(), len, font, KEELS_TEXT_ENCODING_UTF8);
         Keels_Drawing_CanvasDrawTextBlob(
             canvas, blob, rand.nextULessThan(bitmapWidth_), rand.nextULessThan(bitmapHeight_));
         Keels_Drawing_TextBlobDestroy(blob);
@@ -108,11 +109,11 @@ void TextBlobCreateFromPosText::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 void TextBlobCreateFromString::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
     std::string text = "TextBlobCreateFromString";
-    int len = text.length();
     Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     TestRend rand;
     for (int i = 0; i < testCount_; i++) {
-        Keels_Drawing_TextBlob* blob = Keels_Drawing_TextBlobCreateFromString(text.c_str(), font, KEELS_TEXT_ENCODING_UTF8);
+        Keels_Drawing_TextBlob* blob =
+            Keels_Drawing_TextBlobCreateFromString(text.c_str(), font, KEELS_TEXT_ENCODING_UTF8);
         Keels_Drawing_CanvasDrawTextBlob(
             canvas, blob, rand.nextULessThan(bitmapWidth_), rand.nextULessThan(bitmapHeight_));
         Keels_Drawing_TextBlobDestroy(blob);
@@ -123,7 +124,6 @@ void TextBlobCreateFromString::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 void TextBlobGetBounds::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
     std::string text = "TextBlobGetBounds";
-    int len = text.length();
     Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     TestRend rand;
     Keels_Drawing_TextBlob* blob = Keels_Drawing_TextBlobCreateFromString(text.c_str(), font, KEELS_TEXT_ENCODING_UTF8);

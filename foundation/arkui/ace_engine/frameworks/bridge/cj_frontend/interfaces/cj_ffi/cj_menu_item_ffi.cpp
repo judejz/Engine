@@ -18,7 +18,6 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "cj_lambda.h"
 #include "bridge/common/utils/utils.h"
-#include "bridge/declarative_frontend/jsview/models/menu_item_model_impl.h"
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
 
