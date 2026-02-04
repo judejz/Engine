@@ -814,7 +814,7 @@ void OverlayManager::OnDialogCloseEvent(const RefPtr<FrameNode>& node)
     root->RemoveChild(node, node->GetIsUseTransitionAnimator());
     root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
 
-    if (container->IsDialogContainer() || isShowInSubWindow) {
+    if (isShowInSubWindow) {
         SubwindowManager::GetInstance()->HideDialogSubWindow(currentId);
     }
 }
@@ -1409,7 +1409,7 @@ void OverlayManager::PopToast(int32_t toastId)
 
         auto container = Container::Current();
         CHECK_NULL_VOID(container);
-        if (container->IsDialogContainer() || (container->IsSubContainer() && rootNode->GetChildren().empty())) {
+        if (container->IsSubContainer() && rootNode->GetChildren().empty()) {
             auto pattern = toastUnderPop->GetPattern<ToastPattern>();
             CHECK_NULL_VOID(pattern);
             auto toastInfo = pattern->GetToastInfo();

@@ -601,20 +601,6 @@ const RefPtr<Subwindow> SubwindowManager::GetDialogSubwindow(int32_t instanceId)
 }
 #endif
 
-void SubwindowManager::SetCurrentDialogSubwindow(const RefPtr<Subwindow>& subwindow)
-{
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "set current dialog subwindow enter");
-    std::lock_guard<std::mutex> lock(currentDialogSubwindowMutex_);
-    currentDialogSubwindow_ = subwindow;
-}
-
-const RefPtr<Subwindow>& SubwindowManager::GetCurrentDialogWindow()
-{
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "get current dialog window enter");
-    std::lock_guard<std::mutex> lock(currentDialogSubwindowMutex_);
-    return currentDialogSubwindow_;
-}
-
 RefPtr<Subwindow> SubwindowManager::GetOrCreateSubWindow(bool isDialog)
 {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
@@ -986,11 +972,8 @@ void SubwindowManager::HideSubWindowNG()
     RefPtr<Subwindow> subwindow;
     auto container = Container::Current();
     CHECK_NULL_VOID(container);
-    if (container->IsDialogContainer()) {
-        subwindow = GetCurrentDialogWindow();
-    } else {
-        subwindow = GetCurrentWindow();
-    }
+    subwindow = GetCurrentWindow();
+   
     if (subwindow) {
         subwindow->HideSubWindowNG();
     }
@@ -1003,9 +986,7 @@ void SubwindowManager::HideToastSubWindowNG()
     auto container = Container::Current();
     auto containerId = Container::CurrentId();
     CHECK_NULL_VOID(container);
-    if (container->IsDialogContainer()) {
-        subwindow = GetCurrentDialogWindow();
-    } else if (containerId != -1) {
+    if (containerId != -1) {
         auto parentContainerId = containerId >= MIN_SUBCONTAINER_ID ? GetParentContainerId(containerId) : containerId;
         subwindow = GetToastSubwindow(parentContainerId);
     }

@@ -100,14 +100,12 @@ public:
     // Get the dialog subwindow of instance, return the window or nullptr.
     int32_t GetDialogSubwindowInstanceId(int32_t SubwindowId);
     const RefPtr<Subwindow> GetDialogSubwindow(int32_t instanceId);
-    void SetCurrentDialogSubwindow(const RefPtr<Subwindow>& subwindow);
 
     RefPtr<NG::FrameNode> GetSubwindowDialogNodeWithExistContent(const RefPtr<NG::UINode>& node);
 #endif
     void SetHotAreas(const std::vector<Rect>& rects, int32_t nodeId = -1, int32_t instanceId = -1);
     void DeleteHotAreas(int32_t subwindowId, int32_t nodeId);
     void HideSubWindowNG();
-    const RefPtr<Subwindow>& GetCurrentDialogWindow();
 
     void ClearToastInSubwindow();
     void ShowToast(const NG::ToastInfo& toastInfo);
@@ -175,8 +173,6 @@ private:
     // Used to save the relationship between container and dialog subwindow, it is 1:1
     std::mutex dialogSubwindowMutex_;
     SubwindowMap dialogSubwindowMap_;
-    std::mutex currentDialogSubwindowMutex_;
-    RefPtr<Subwindow> currentDialogSubwindow_;
     Rect uiExtensionWindowRect_;
     RefPtr<Subwindow> systemToastWindow_;
 };
