@@ -249,20 +249,18 @@ void CJFrontendAbstract::ShowToast(
     MainWindowOverlay(std::move(task), "ArkUIOverlayShowToast");
 }
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 void CJFrontendAbstract::ShowDialog(const std::string& title, const std::string& message,
     const std::vector<ButtonInfo>& buttons, std::function<void(int32_t, int32_t)>&& callback,
     const std::set<std::string>& callbacks)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     DialogProperties dialogProperties = { .title = title, .content = message, .buttons = buttons };
     ShowDialogInner(dialogProperties, std::move(callback), callbacks);
-#endif
 }
 
 void CJFrontendAbstract::ShowDialogInner(DialogProperties& dialogProperties,
     std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto pipelineContext = pipelineContextHolder_.Get();
     LOGI("Dialog IsCurrentUseNewPipeline.");
     dialogProperties.onCancel = [callback, taskExecutor = taskExecutor_] {
@@ -292,13 +290,11 @@ void CJFrontendAbstract::ShowDialogInner(DialogProperties& dialogProperties,
         }
     };
     MainWindowOverlay(std::move(task), "ArkUIShowDialogInner");
-#endif
 }
 
 void CJFrontendAbstract::ShowActionMenu(
     const std::string& title, const std::vector<ButtonInfo>& button, std::function<void(int32_t, int32_t)>&& callback)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     DialogProperties dialogProperties = {
         .title = title,
         .autoCancel = true,
@@ -306,13 +302,11 @@ void CJFrontendAbstract::ShowActionMenu(
         .buttons = button,
     };
     ShowActionMenuInner(dialogProperties, button, std::move(callback));
-#endif
 }
 
 void CJFrontendAbstract::ShowActionMenuInner(DialogProperties& dialogProperties, const std::vector<ButtonInfo>& button,
     std::function<void(int32_t, int32_t)>&& callback)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     ButtonInfo buttonInfo = { .text = Localization::GetInstance()->GetEntryLetters("common.cancel"), .textColor = "" };
     dialogProperties.buttons.emplace_back(buttonInfo);
     dialogProperties.onCancel = [callback, taskExecutor = taskExecutor_] {
@@ -345,12 +339,10 @@ void CJFrontendAbstract::ShowActionMenuInner(DialogProperties& dialogProperties,
             }
         },
         TaskExecutor::TaskType::UI, "CJFroentendShowActionMenuInner");
-#endif
 }
 
 void CJFrontendAbstract::OpenCustomDialog(const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     DialogProperties dialogProperties = { .onWillDismiss = dialogAttr.customOnWillDismiss,
         .isShowInSubWindow = dialogAttr.showInSubWindow,
         .isModal = dialogAttr.isModal,
@@ -388,12 +380,10 @@ void CJFrontendAbstract::OpenCustomDialog(const PromptDialogAttr& dialogAttr, st
         }
     };
     MainWindowOverlay(std::move(task), "ArkUIOpenCustomDialog");
-#endif
 }
 
 void CJFrontendAbstract::CloseCustomDialog(int32_t id)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto task = [id](const RefPtr<NG::OverlayManager>& overlayManager) {
         CHECK_NULL_VOID(overlayManager);
         LOGI("begin to close custom dialog.");
@@ -401,8 +391,8 @@ void CJFrontendAbstract::CloseCustomDialog(int32_t id)
         SubwindowManager::GetInstance()->CloseCustomDialogNG(id);
     };
     MainWindowOverlay(std::move(task), "ArkUICloseCustomDialog");
-#endif
 }
+#endif
 
 void CJFrontendAbstract::RegisterFont(const std::string& familyName, const std::string& familySrc,
     const std::string& bundleName, const std::string& moduleName)

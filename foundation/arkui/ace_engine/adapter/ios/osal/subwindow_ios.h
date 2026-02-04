@@ -94,9 +94,11 @@ public:
 
     void ClearPopupNG() override;
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     RefPtr<NG::FrameNode> ShowDialogNG(const DialogProperties& dialogProps, std::function<void()>&& buildFunc) override;
 
     void CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode) override;
+#endif
 
     void HideSubWindowNG() override;
 
@@ -130,6 +132,7 @@ public:
         std::function<void(int32_t, int32_t)>&& callback) override
     {}
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     void CloseDialog(int32_t instanceId) override {}
 
     void OpenCustomDialog(const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback) override {}
@@ -147,6 +150,7 @@ public:
     void UpdateCustomDialogNG(const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps,
         std::function<void(int32_t)>&& callback) override
     {}
+#endif
 
     const RefPtr<NG::OverlayManager> GetOverlayManager() override;
 

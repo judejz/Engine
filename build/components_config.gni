@@ -237,8 +237,9 @@ if (defined(components_config.svg_dom_components_support) &&
 }
 if (defined(components_config.tabs_components_support) &&
   components_config.tabs_components_support == true) {
-    swiper_components_support = true
     tabs_components_support = true
+    dialog_components_support = true
+    swiper_components_support = true
 }
 if (defined(components_config.textclock_components_support) &&
   components_config.textclock_components_support == true) {

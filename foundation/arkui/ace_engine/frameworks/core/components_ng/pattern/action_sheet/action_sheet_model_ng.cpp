@@ -46,9 +46,9 @@ ActionSheetModel* ActionSheetModel::GetInstance()
 } // namespace Keels::Ace
 
 namespace Keels::Ace::NG {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 void ActionSheetModelNG::ShowActionSheet(const DialogProperties& arg)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto container = Container::Current();
     CHECK_NULL_VOID(container);
     auto pipelineContext = container->GetPipelineContext();
@@ -78,8 +78,8 @@ void ActionSheetModelNG::ShowActionSheet(const DialogProperties& arg)
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
     UiSessionManager::GetInstance().ReportComponentChangeEvent("onVisibleChange", "show");
 #endif
-#endif
 }
+#endif
 
 void ActionSheetModelNG::SetAction(GestureEventFunc&& eventFunc, ActionSheetInfo& sheetInfo)
 {
