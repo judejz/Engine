@@ -532,9 +532,9 @@ void SubwindowIos::UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float menuS
     overlay->UpdateContextMenuDisappearPosition(offset);
 }
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 RefPtr<NG::FrameNode> SubwindowIos::ShowDialogNG(const DialogProperties& dialogProps, std::function<void()>&& buildFunc)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Show dialog ng enter.");
     CHECK_NULL_RETURN(window_, nullptr);
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
@@ -563,12 +563,10 @@ RefPtr<NG::FrameNode> SubwindowIos::ShowDialogNG(const DialogProperties& dialogP
     context->FlushPipelineImmediately();
     haveDialog_ = true;
     return dialog;
-#endif
 }
 
 void SubwindowIos::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Close dialog ng enter");
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
     CHECK_NULL_VOID(aceContainer);
@@ -579,12 +577,10 @@ void SubwindowIos::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
     ContainerScope scope(childContainerId_);
     overlay->CloseDialog(dialogNode);
     context->FlushPipelineImmediately();
-#endif
 }
 
 void SubwindowIos::OpenCustomDialogNG(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Open customDialog ng subwindow enter.");
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
     CHECK_NULL_VOID(aceContainer);
@@ -610,12 +606,10 @@ void SubwindowIos::OpenCustomDialogNG(const DialogProperties& dialogProps, std::
     overlay->OpenCustomDialog(dialogProps, std::move(callback));
     context->FlushPipelineImmediately();
     haveDialog_ = true;
-#endif
 }
 
 void SubwindowIos::CloseCustomDialogNG(int32_t dialogId)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Close customDialog ng subwindow enter.");
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
     CHECK_NULL_VOID(aceContainer);
@@ -626,8 +620,8 @@ void SubwindowIos::CloseCustomDialogNG(int32_t dialogId)
     ContainerScope scope(childContainerId_);
     overlay->CloseCustomDialog(dialogId);
     context->FlushPipelineImmediately();
-#endif
 }
+#endif
 
 void SubwindowIos::ShowToast(const NG::ToastInfo& toastInfo)
 {

@@ -378,6 +378,7 @@ void FfiPromptShowToast(const char* message, int32_t duration, const char* botto
 void FfiPromptShowDialog(
     const char* title, const char* message, int32_t size, CButtonInfo* buttonsInfo, ShowDialogCallBack callbackRef)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto frontend = CheckFrontendLegality(size, buttonsInfo);
     if (!frontend) {
         return;
@@ -390,11 +391,13 @@ void FfiPromptShowDialog(
     auto callback = [ffiOnClick = CJLambda::Create(callbackRef)](
                         int32_t callbackType, int32_t successType) { ffiOnClick(callbackType, successType); };
     frontend->ShowDialog(title, message, buttons, std::move(callback), callbacks);
+#endif
 }
 
 void FfiPromptShowActionMenu(
     const char* title, int32_t size, CButtonInfo* buttonsInfo, ShowActionMenuCallBack callbackRef)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto frontend = CheckFrontendLegality(size, buttonsInfo);
     if (!frontend) {
         return;
@@ -403,10 +406,12 @@ void FfiPromptShowActionMenu(
     auto callback = [ffiOnClick = CJLambda::Create(callbackRef)](
                         int callbackType, int successType) { ffiOnClick(callbackType, successType); };
     frontend->ShowActionMenu(title, buttons, std::move(callback));
+#endif
 }
 
 void FfiPromptOpenCustomDialog(void (*builder)(), NativeBaseOption options, void (*callback)(int32_t))
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto frontend = AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
     if (!frontend) {
         LOGE("Can not get frontend.");
@@ -451,10 +456,12 @@ void FfiPromptOpenCustomDialog(void (*builder)(), NativeBaseOption options, void
     };
 
     frontend->OpenCustomDialog(promptDialogAttr, std::move(callbackFunc));
+#endif
 }
 
 void FfiPromptCloseCustomDialog(int32_t id)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto frontend = AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
     if (!frontend) {
         LOGE("Can not get frontend.");
@@ -468,11 +475,12 @@ void FfiPromptCloseCustomDialog(int32_t id)
         SubwindowManager::GetInstance()->CloseCustomDialogNG(id);
     };
     MainWindowOverlay(std::move(task), "ArkUICloseCustomDialog");
-    return;
+#endif
 }
 
 void FfiPromptOpenCustomDialogWithOption(NativeCustomDialogOptions options, void (*callback)(int32_t))
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto callbackFunc = [func = CJLambda::Create(callback)](int32_t customId) { func(customId); };
     DialogProperties dialogProperties = GetDialogProperties(options);
 #if defined(PREVIEW)
@@ -505,7 +513,7 @@ void FfiPromptOpenCustomDialogWithOption(NativeCustomDialogOptions options, void
         }
     };
     MainWindowOverlay(std::move(task), "ArkUIOpenCustomDialog");
-    return;
+#endif
 }
 
 void FfiPromptShowToastWithOption(NativeShowToastOptions options)
