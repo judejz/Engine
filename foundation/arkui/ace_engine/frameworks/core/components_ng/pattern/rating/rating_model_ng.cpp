@@ -23,19 +23,19 @@
 
 namespace Keels::Ace {
 
-std::unique_ptr<CounterModel> CounterModel::instance_ = nullptr;
+std::unique_ptr<RatingModel> RatingModel::instance_ = nullptr;
 
-CounterModel* CounterModel::GetInstance()
+RatingModel* RatingModel::GetInstance()
 {
     static std::once_flag flag;
     std::call_once(flag, []() {
 #ifdef NG_BUILD
-        instance_.reset(new NG::CounterModelNG());
+        instance_.reset(new NG::RatingModelNG());
 #else
         if (Container::IsCurrentUseNewPipeline()) {
-            instance_.reset(new NG::CounterModelNG());
+            instance_.reset(new NG::RatingModelNG());
         } else {
-            instance_.reset(new Framework::CounterModelImpl());
+            instance_.reset(new Framework::RatingModelImpl());
         }
 #endif
     });
