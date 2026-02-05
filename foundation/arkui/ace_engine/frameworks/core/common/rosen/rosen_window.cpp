@@ -20,15 +20,6 @@
 
 namespace Keels::Ace {
 
-std::unique_ptr<PlatformWindow> PlatformWindow::Create(AceView* view)
-{
-    if (view != nullptr) {
-        return std::make_unique<Platform::RSWindow>();
-    } else {
-        return nullptr;
-    }
-}
-
 namespace Platform {
 
 void RSWindow::Destroy()
