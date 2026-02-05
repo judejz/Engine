@@ -31,7 +31,6 @@
 #include "core/common/ace_view.h"
 #include "core/common/container.h"
 #include "core/common/js_message_dispatcher.h"
-#include "core/common/platform_bridge.h"
 
 namespace Keels::Ace::Platform {
 // AceContainerSG is the instance which has its own pipeline and thread models, it can contain multiple pages.
@@ -340,7 +339,6 @@ private:
     RefPtr<PlatformResRegister> resRegister_;
     RefPtr<PipelineBase> pipelineContext_;
     RefPtr<Frontend> frontend_;
-    RefPtr<PlatformBridge> messageBridge_;
     FrontendType type_ { FrontendType::JSON };
 
     std::unique_ptr<PlatformEventCallback> platformEventCallback_;

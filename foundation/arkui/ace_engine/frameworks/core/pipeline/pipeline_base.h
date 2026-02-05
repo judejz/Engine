@@ -38,7 +38,6 @@
 #include "core/common/display_info.h"
 #include "core/common/draw_delegate.h"
 #include "core/common/event_manager.h"
-#include "core/common/platform_bridge.h"
 #include "core/common/platform_res_register.h"
 #include "core/common/resource/resource_configuration.h"
 #include "core/common/thread_checker.h"
@@ -693,15 +692,6 @@ public:
     void SetDataProviderManager(const RefPtr<DataProviderManagerInterface>& dataProviderManager)
     {
         dataProviderManager_ = dataProviderManager;
-    }
-
-    const RefPtr<PlatformBridge>& GetMessageBridge() const
-    {
-        return messageBridge_;
-    }
-    void SetMessageBridge(const RefPtr<PlatformBridge>& messageBridge)
-    {
-        messageBridge_ = messageBridge;
     }
 
     void SetIsJsCard(bool isJsCard)
@@ -1455,7 +1445,6 @@ protected:
     RefPtr<DataProviderManagerInterface> dataProviderManager_;
     RefPtr<FontManager> fontManager_;
     RefPtr<ManagerInterface> textFieldManager_;
-    RefPtr<PlatformBridge> messageBridge_;
     RefPtr<WindowManager> windowManager_;
     OnPageShowCallBack onPageShowCallBack_;
     AnimationCallback animationCallback_;

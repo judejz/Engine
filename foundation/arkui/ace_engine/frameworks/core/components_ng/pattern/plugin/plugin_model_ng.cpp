@@ -17,7 +17,6 @@
 
 #include "base/memory/ace_type.h"
 #include "base/utils/utils.h"
-#include "core/components/plugin/plugin_sub_container.h"
 #include "core/components/plugin/resource/plugin_manager_delegate.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"

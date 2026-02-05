@@ -16,8 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_PAGE_ROUTER_ABSTRACT_H
 #define FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_PAGE_ROUTER_ABSTRACT_H
 
+#include <list>
 #include "base/memory/ace_type.h"
-#include "bridge/common/manifest/manifest_parser.h"
+#include "core/components_ng/base/frame_node.h"
 
 namespace Keels::Ace {
 
@@ -113,10 +114,6 @@ public:
     void BackWithTarget(const RouterPageInfo& target, const std::string& params);
     void Clear();
     virtual void FlushReload() = 0;
-    void SetManifestParser(const RefPtr<Framework::ManifestParser>& manifestParser)
-    {
-        manifestParser_ = manifestParser;
-    }
 
     std::list<int64_t> GetNativeViews()
     {
@@ -167,7 +164,6 @@ protected:
     int32_t GenerateNextPageId();
 
     WeakPtr<CJFrontendAbstract> frontend_;
-    RefPtr<Framework::ManifestParser> manifestParser_;
     bool inRouterOpt_ = false;
     RouterPageInfo ngBackUri_ = { "" };
     std::string backParam_;

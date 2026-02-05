@@ -34,8 +34,6 @@ public:
     PlatformWindow() = default;
     virtual ~PlatformWindow() = default;
 
-    static std::unique_ptr<PlatformWindow> Create(AceView* aceView);
-
     virtual void Destroy() {}
 
     // Request next vsync.

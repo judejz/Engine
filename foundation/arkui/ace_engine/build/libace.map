@@ -186,7 +186,6 @@
       Keels::Ace::Base64Util::Decode*;
       Keels::Ace::Frontend::*;
       Keels::Ace::Component::*;
-      Keels::Ace::Framework::ManifestParser::*;
       Keels::Ace::NG::PipelineContext::*;
       Keels::Ace::NG::OverlayManager::*;
       Keels::Ace::PipelineBase::PostAsyncEvent*;
@@ -264,7 +263,6 @@
       vtable?for?Keels::Ace::Container;
       vtable?for?Keels::Ace::Framework::MediaQueryInfo;
       vtable?for?Keels::Ace::Framework::RevSourceMap;
-      vtable?for?Keels::Ace::Framework::StandardFunctionCodec;
       vtable?for?Keels::Ace::Localization;
       vtable?for?Keels::Ace::Platform::AceApplicationInfoImpl;
       vtable?for?Keels::Ace::Platform::AceContainer;
