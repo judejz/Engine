@@ -23,29 +23,27 @@
 
 namespace Keels::Ace {
 
-std::unique_ptr<RatingModel> RatingModel::instance_ = nullptr;
-std::mutex RatingModel::mutex_;
+std::unique_ptr<CounterModel> CounterModel::instance_ = nullptr;
 
-RatingModel* RatingModel::GetInstance()
+CounterModel* CounterModel::GetInstance()
 {
-    if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
+    static std::once_flag flag;
+    std::call_once(flag, []() {
 #ifdef NG_BUILD
-            instance_.reset(new NG::RatingModelNG());
+        instance_.reset(new NG::CounterModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::RatingModelNG());
-            } else {
-                instance_.reset(new Framework::RatingModelImpl());
-            }
-#endif
+        if (Container::IsCurrentUseNewPipeline()) {
+            instance_.reset(new NG::CounterModelNG());
+        } else {
+            instance_.reset(new Framework::CounterModelImpl());
         }
-    }
+#endif
+    });
     return instance_.get();
 }
 
 } // namespace Keels::Ace
+
 
 namespace Keels::Ace::NG {
 void RatingModelNG::Create(double rating, bool indicator)
