@@ -111,7 +111,7 @@ public class SubWindowManager {
      *
      */
     public void ReleaseActivity() {
-        Log.d(TAG, "setActivity called.");
+        Log.d(TAG, "ReleaseActivity called.");
         mRootActivity = null;
     }
 
