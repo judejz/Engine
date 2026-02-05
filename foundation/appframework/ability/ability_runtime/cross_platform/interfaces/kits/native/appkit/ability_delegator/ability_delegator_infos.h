@@ -18,6 +18,7 @@
 
 #include <string>
 #include "ability_lifecycle_executor.h"
+#include "cj_ability_object.h"
 
 class NativeReference;
 
@@ -33,7 +34,7 @@ struct ADelegatorAbilityProperty {
         AbilityLifecycleExecutor::LifecycleState::UNINITIALIZED
     };
     // ability object in jsruntime
-    std::weak_ptr<NativeReference> object_;
+    std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject> object_;
     // id of ability
     int32_t instanceId_;
 };
@@ -41,7 +42,7 @@ struct ADelegatorAbilityProperty {
 struct DelegatorAbilityStageProperty {
     std::string moduleName_;
     std::string srcEntrance_;
-    std::weak_ptr<NativeReference> object_;
+    std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject> object_;
 };
 } // namespace AppExecFwk
 } // namespace Keels
