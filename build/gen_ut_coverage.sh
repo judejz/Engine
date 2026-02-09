@@ -7,7 +7,7 @@ set -e
 ############################################
 
 if [ $# -ne 2 ]; then
-    echo "Usage: $0 <target_os> <unittest_executable_name>"
+    echo "Usage: ./build/$0 <target_os> <unittest_executable_name>"
     exit 1
 fi
 
