@@ -27,9 +27,9 @@ ohos_source_set("geometry_test_src") {
         "//foundation/arkui/ace_engine/frameworks"
     ]
 
-    if (enable_coverage) {
-        cflags = coverage_cflags
-    }
+    configs = [
+        "//build/config/coverage:ut_coverage_config_cflag",
+    ]
 }
 
 ohos_executable("framework_base_geometry_unittest") {
@@ -44,8 +44,7 @@ ohos_executable("framework_base_geometry_unittest") {
         "//foundation/arkui/ace_engine/frameworks",
     ]
 
-    if (enable_coverage) {
-        cflags = coverage_cflags
-        ldflags = coverage_ldflags
-    }
+    configs = [
+      "//build/config/coverage:ut_coverage_config",
+    ]
 }

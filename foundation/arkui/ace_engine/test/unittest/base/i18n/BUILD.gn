@@ -18,18 +18,22 @@ ohos_source_set("i18n_test_src") {
     testonly =true 
 
     sources =[
+        "localization_test.cpp",
+        "date_time_sequence_test.cpp",
         "time_format_test.cpp"
     ]
     deps =[
+        "//foundation/arkui/ace_engine/frameworks/base/i18n:ace_base_i18n_${target_os}",
+        "//foundation/appframework/icu_data:static_icudata",
         "//third_party/googletest:gtest",
     ]
     include_dirs=[
         "//foundation/arkui/ace_engine/frameworks"
     ]
 
-    if (enable_coverage) {
-        cflags = coverage_cflags
-    }
+    configs = [
+        "//build/config/coverage:ut_coverage_config_cflag",
+    ]
 }
 
 ohos_executable("framework_base_i18n_unittest") {
@@ -44,8 +48,7 @@ ohos_executable("framework_base_i18n_unittest") {
         "//foundation/arkui/ace_engine/frameworks",
     ]
 
-    if (enable_coverage) {
-        cflags = coverage_cflags
-        ldflags = coverage_ldflags
-    }
+    configs = [
+      "//build/config/coverage:ut_coverage_config",
+    ]
 }

@@ -16,17 +16,3 @@ assert(!use_clang_coverage || is_clang,
 declare_args() {
   enable_coverage = false
 }
-
-coverage_cflags = []
-coverage_ldflags = []
-
-if (enable_coverage) {
-  coverage_cflags = [
-    "-fprofile-instr-generate",
-    "-fcoverage-mapping",
-  ]
-
-  coverage_ldflags = [
-    "-fprofile-instr-generate",
-  ]
-}

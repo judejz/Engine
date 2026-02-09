@@ -224,4 +224,9 @@ void DateTimeSequence::ProcessNormal(char ch, int* order, size_t orderSize, int*
     }
 }
 
+void DateTimeSequenceTestAccessor::ProcessNormal(char ch, int *order, size_t orderSize, int *lengths, size_t lengsSize)
+{
+    DateTimeSequence::ProcessNormal(ch, order, orderSize, lengths, lengsSize);
+}
+
 } // namespace Keels::Ace

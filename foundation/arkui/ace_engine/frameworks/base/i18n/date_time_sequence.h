@@ -50,8 +50,15 @@ public:
     static OrderResult GetAmPmTimeOrder(const std::string& locale);
 
 private:
+    friend class DateTimeSequenceTestAccessor;
     static std::string ModifyOrder(std::string& pattern);
     static void ProcessNormal(char ch, int* order, size_t orderSize, int* lengths, size_t lengsSize);
 };
+
+class DateTimeSequenceTestAccessor {
+public:
+    static void ProcessNormal(char ch, int* order, size_t orderSize, int* lengths, size_t lengsSize);
+};
+
 } // namespace Keels::Ace
 #endif
