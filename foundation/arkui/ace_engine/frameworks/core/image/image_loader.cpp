@@ -309,27 +309,14 @@ std::shared_ptr<RSData> FileImageLoader::LoadImageData(
             filePath.c_str(), src.c_str(), realPath, strerror(errno));
     }
 #ifndef USE_ROSEN_DRAWING
-#ifdef PREVIEW
-    // on Windows previewer, SkData::MakeFromFile keeps the file open during SkData's lifetime
-    // return a copy to release the file handle
-    CHECK_NULL_RETURN(result, nullptr);
-    return SkData::MakeWithCopy(result->data(), result->size());
-#else
     return result;
-#endif
 #else
     CHECK_NULL_RETURN(result, nullptr);
     auto rsData = std::make_shared<RSData>();
-#ifdef PREVIEW
-    // on Windows previewer, SkData::MakeFromFile keeps the file open during Drawing::Data's lifetime
-    // return a copy to release the file handle
-    return rsData->BuildWithCopy(result->data(), result->size()) ? rsData : nullptr;
-#else
     SkDataWrapper* wrapper = new SkDataWrapper { std::move(result) };
     return rsData->BuildWithProc(wrapper->data->data(), wrapper->data->size(), SkDataWrapperReleaseProc, wrapper)
                ? rsData
                : nullptr;
-#endif
 #endif
 }
 

@@ -47,10 +47,6 @@ public:
             }
             theme->bufferSize_ = Size(themeConstants->GetDimension(THEME_CAMERA_BUFFER_WIDTH).Value(),
                 themeConstants->GetDimension(THEME_CAMERA_BUFFER_HEIGHT).Value());
-#if defined(PREVIEW)
-            theme->errorTextStyle_.SetFontSize(themeConstants->GetDimension(THEME_VIDEO_TEXT_FONTSIZE));
-            theme->errorTextStyle_.SetTextColor(themeConstants->GetColor(THEME_VIDEO_ERROR_TEXT_COLOR));
-#endif
             return theme;
         }
     };
@@ -62,22 +58,11 @@ public:
         return bufferSize_;
     }
 
-#if defined(PREVIEW)
-    const TextStyle& GetErrorTextStyle() const
-    {
-        return errorTextStyle_;
-    }
-#endif
-
 protected:
     CameraTheme() = default;
 
 private:
     Size bufferSize_;
-
-#if defined(PREVIEW)
-    TextStyle errorTextStyle_;
-#endif
 };
 
 } // namespace Keels::Ace

@@ -57,11 +57,6 @@ extern "C" {
 NativeOptionCString FfiOHOSAceFrameworkPersistentGetString(const char* key)
 {
     NativeOptionCString result { .hasValue = false, .value = Utils::MallocCString("").value };
-#if defined(PREVIEW)
-    LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-         "emulator or a real device instead.");
-    return result;
-#endif
     std::string tmp;
     if (GetValueFromStorage(key, tmp)) {
         result.hasValue = true;
@@ -72,11 +67,6 @@ NativeOptionCString FfiOHOSAceFrameworkPersistentGetString(const char* key)
 
 void FfiOHOSAceFrameworkPersistentSetString(const char* key, const char* value, NotifyCallbackString callback)
 {
-#if defined(PREVIEW)
-    LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-         "emulator or a real device instead.");
-    return;
-#endif
     SetValueToStorage(key, value);
     auto cjCallback = [func = CJLambda::Create(callback), key, value]() { func(key, value); };
     cjCallback();
@@ -85,11 +75,6 @@ void FfiOHOSAceFrameworkPersistentSetString(const char* key, const char* value, 
 NativeOptionInt64 FfiOHOSAceFrameworkPersistentGetInt64(const char* key)
 {
     NativeOptionInt64 result { .hasValue = false, .value = 0 };
-#if defined(PREVIEW)
-    LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-         "emulator or a real device instead.");
-    return result;
-#endif
     std::string tmp;
     if (GetValueFromStorage(key, tmp)) {
         result.hasValue = true;
@@ -100,11 +85,6 @@ NativeOptionInt64 FfiOHOSAceFrameworkPersistentGetInt64(const char* key)
 
 void FfiOHOSAceFrameworkPersistentSetInt64(const char* key, int64_t value, NotifyCallbackInt64 callback)
 {
-#if defined(PREVIEW)
-    LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-         "emulator or a real device instead.");
-    return;
-#endif
     std::string tmp = std::to_string(value);
     SetValueToStorage(key, tmp);
     auto cjCallback = [func = CJLambda::Create(callback), key, value]() { func(key, value); };
@@ -114,11 +94,6 @@ void FfiOHOSAceFrameworkPersistentSetInt64(const char* key, int64_t value, Notif
 NativeOptionFloat64 FfiOHOSAceFrameworkPersistentGetFloat64(const char* key)
 {
     NativeOptionFloat64 result { .hasValue = false, .value = 0.0 };
-#if defined(PREVIEW)
-    LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-         "emulator or a real device instead.");
-    return result;
-#endif
     std::string tmp;
     if (GetValueFromStorage(key, tmp)) {
         result.hasValue = true;
@@ -129,11 +104,6 @@ NativeOptionFloat64 FfiOHOSAceFrameworkPersistentGetFloat64(const char* key)
 
 void FfiOHOSAceFrameworkPersistentSetFloat64(const char* key, double value, NotifyCallbackFloat64 callback)
 {
-#if defined(PREVIEW)
-    LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-         "emulator or a real device instead.");
-    return;
-#endif
     std::string tmp = std::to_string(value);
     SetValueToStorage(key, tmp);
     auto cjCallback = [func = CJLambda::Create(callback), key, value]() { func(key, value); };
@@ -143,11 +113,6 @@ void FfiOHOSAceFrameworkPersistentSetFloat64(const char* key, double value, Noti
 NativeOptionBool FfiOHOSAceFrameworkPersistentGetBool(const char* key)
 {
     NativeOptionBool result { .hasValue = false, .value = false };
-#if defined(PREVIEW)
-    LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-         "emulator or a real device instead.");
-    return result;
-#endif
     std::string tmp;
     if (GetValueFromStorage(key, tmp)) {
         result.hasValue = true;
@@ -158,11 +123,6 @@ NativeOptionBool FfiOHOSAceFrameworkPersistentGetBool(const char* key)
 
 void FfiOHOSAceFrameworkPersistentSetBool(const char* key, bool value, NotifyCallbackBool callback)
 {
-#if defined(PREVIEW)
-    LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-         "emulator or a real device instead.");
-    return;
-#endif
     std::string tmp = value ? "true" : "false";
     SetValueToStorage(key, tmp);
     auto cjCallback = [func = CJLambda::Create(callback), key, value]() { func(key, value); };
@@ -171,11 +131,6 @@ void FfiOHOSAceFrameworkPersistentSetBool(const char* key, bool value, NotifyCal
 
 void FfiOHOSAceFrameworkPersistentDelete(const char* key)
 {
-#if defined(PREVIEW)
-    LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-         "emulator or a real device instead.");
-    return;
-#endif
     auto container = Container::Current();
     if (!container) {
         return;
@@ -185,11 +140,6 @@ void FfiOHOSAceFrameworkPersistentDelete(const char* key)
 }
 void FfiOHOSAceFrameworkPersistentClear()
 {
-#if defined(PREVIEW)
-    LOGW("[Engine Log] Unable to use the PersistentStorage in the Previewer. Perform this operation on the "
-         "emulator or a real device instead.");
-    return;
-#endif
     auto container = Container::Current();
     if (!container) {
         return;

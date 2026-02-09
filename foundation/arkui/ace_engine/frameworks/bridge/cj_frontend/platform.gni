@@ -29,12 +29,10 @@ if (current_os != "ohos") {
         [ "$ace_root/adapter/preview/build:libace_engine_windows" ]
     platform_config.common_defines += [
       "WINDOWS_PLATFORM",
-      "PREVIEW",
     ]
   } else if (current_os == "linux") {
     platform_config.common_deps +=
         [ "$ace_root/adapter/preview/build:libace_engine_linux" ]
-    platform_config.common_defines += [ "PREVIEW" ]
   } else if (current_os != "android" && current_os != "ios" && current_os != "ohos_keels") {
     assert(false && "platform not supported: ${current_os}")
   }

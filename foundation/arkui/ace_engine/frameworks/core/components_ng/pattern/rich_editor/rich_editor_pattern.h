@@ -614,7 +614,7 @@ public:
         }
         if (!customKeyboardBuilder_ && keyboardBuilder) {
             // close system keyboard and request custom keyboard
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
             if (imeShown_) {
                 CloseKeyboard(true);
                 customKeyboardBuilder_ = keyboardBuilder; // refresh current keyboard
@@ -1174,7 +1174,7 @@ private:
     bool leftMousePress_ = false;
     bool isLongPress_ = false;
     bool isDragging_ = false;
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     bool imeAttached_ = false;
     bool imeShown_ = false;
 #endif

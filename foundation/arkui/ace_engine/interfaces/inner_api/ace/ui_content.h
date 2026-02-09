@@ -313,7 +313,6 @@ public:
         return false;
     }
 
-#ifndef PREVIEW
     virtual void SearchElementInfoByAccessibilityId(int64_t elementId, int32_t mode, int64_t baseParent,
         std::list<Accessibility::AccessibilityElementInfo>& output) {};
 
@@ -335,7 +334,6 @@ public:
     virtual void HandleAccessibilityHoverEvent(
         float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs)
     {}
-#endif
 
     /**
      * @description: Set UIContent callback after layout finish.

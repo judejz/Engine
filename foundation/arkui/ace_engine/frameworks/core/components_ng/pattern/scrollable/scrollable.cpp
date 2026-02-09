@@ -801,9 +801,7 @@ void Scrollable::OnAnimateStop()
     if (scrollEnd_) {
         scrollEnd_();
     }
-#if !defined(PREVIEW)
     LayoutInspector::SupportInspector();
-#endif
 }
 
 void Scrollable::StartSpringMotion(
@@ -947,9 +945,7 @@ void Scrollable::ProcessScrollMotionStop(bool stopFriction)
             scrollEnd_();
         }
         currentVelocity_ = 0.0;
-#if !defined(PREVIEW)
         LayoutInspector::SupportInspector();
-#endif
     }
 }
 

@@ -28,7 +28,7 @@
 #include "render_service_client/core/transaction/rs_transaction.h"
 #include "render_service_client/core/ui/rs_ui_director.h"
 #endif
-#if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
+#if !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 
 #include "frameworks/core/components_ng/base/inspector.h"
@@ -613,9 +613,7 @@ void PipelineContext::FlushVsync(uint64_t nanoTimestamp, uint32_t frameCount)
         drawDelegate_ = nullptr;
     }
     if (!taskScheduler_->isEmpty()) {
-#if !defined(PREVIEW)
         LayoutInspector::SupportInspector();
-#endif
     }
 
     taskScheduler_->StartRecordFrameInfo(GetCurrentFrameInfo(recvTime_, nanoTimestamp));
@@ -4354,7 +4352,7 @@ void PipelineContext::CleanNodeChangeFlag()
 
 void PipelineContext::GetInspectorTree()
 {
-#if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
+#if !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
     bool needThrow = false;
     NG::InspectorFilter filter;
     filter.AddFilterAttr("content");

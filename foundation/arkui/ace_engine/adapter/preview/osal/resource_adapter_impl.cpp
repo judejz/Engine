@@ -470,11 +470,7 @@ std::string ResourceAdapterImpl::GetRawfile(const std::string& fileName)
         return "";
     }
     auto moduleName = container->GetModuleName();
-#if defined(PREVIEW)
-    return "resource://RAWFILE/" + moduleName + "/resources/rawfile/" + fileName;
-#else
     return "resource://RAWFILE/assets/" + moduleName + "/resources/rawfile/" + fileName;
-#endif
 }
 
 uint32_t ResourceAdapterImpl::GetSymbolById(uint32_t resId) const

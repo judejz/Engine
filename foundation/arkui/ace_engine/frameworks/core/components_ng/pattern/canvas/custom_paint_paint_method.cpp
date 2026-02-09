@@ -317,7 +317,6 @@ std::shared_ptr<RSImage> CustomPaintPaintMethod::GetImage(const std::string& src
 void CustomPaintPaintMethod::UpdatePaintShader(const Ace::Pattern& pattern, RSPen* pen, RSBrush* brush)
 {
 #ifndef ACE_UNITTEST
-#if !defined(PREVIEW)
     auto pixelMap = pattern.GetPixelMap();
     CHECK_NULL_VOID(pixelMap);
     auto rsBitmapFormat = Ace::ImageProvider::MakeRSBitmapFormatFromPixelMap(pixelMap);
@@ -326,10 +325,6 @@ void CustomPaintPaintMethod::UpdatePaintShader(const Ace::Pattern& pattern, RSPe
     rsBitmap->SetPixels(const_cast<void*>(reinterpret_cast<const void*>(pixelMap->GetPixels())));
     auto image = std::make_shared<RSImage>();
     CHECK_NULL_VOID(image->BuildFromBitmap(*rsBitmap));
-#else
-    auto image = GetImage(pattern.GetImgSrc());
-    CHECK_NULL_VOID(image);
-#endif
     RSMatrix matrix;
     if (pattern.IsTransformable()) {
         matrix = GetMatrixFromPattern(pattern);

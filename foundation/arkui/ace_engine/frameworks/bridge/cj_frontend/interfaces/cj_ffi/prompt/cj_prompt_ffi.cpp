@@ -473,13 +473,6 @@ void FfiPromptOpenCustomDialogWithOption(NativeCustomDialogOptions options, void
 {
     auto callbackFunc = [func = CJLambda::Create(callback)](int32_t customId) { func(customId); };
     DialogProperties dialogProperties = GetDialogProperties(options);
-#if defined(PREVIEW)
-    if (dialogProperties.isShowInSubWindow) {
-        LOGW("[Engine Log] Unable to use the SubWindow in the Previewer. Perform this operation on the "
-             "emulator or a real device instead.");
-        dialogProperties.isShowInSubWindow = false;
-    }
-#endif
     if (Container::LessThanAPIVersion(PlatformVersion::VERSION_TWELVE)) {
         dialogProperties.isSysBlurStyle = false;
     } else {
@@ -581,14 +574,6 @@ void FfiPromptShowDialogWithOption(NativeShowDialogOptions options, ShowDialogCa
         .backgroundBlurStyle = options.backgroundBlurStyle,
         .hoverModeArea = HoverModeAreaType(options.hoverModeArea) };
     SetShowDialog(dialogProperties, options);
-#if defined(PREVIEW)
-    if (dialogProperties.isShowInSubWindow) {
-        LOGW("[Engine Log] Unable to use the SubWindow in the Previewer. Perform this operation on the "
-             "emulator or a real device instead.");
-        dialogProperties.isShowInSubWindow = false;
-    }
-#endif
-
     ShowDialogInner(dialogProperties, std::move(callback), callbacks);
 }
 

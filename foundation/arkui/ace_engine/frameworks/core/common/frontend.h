@@ -303,9 +303,6 @@ public:
     {
         return nullptr;
     }
-#ifdef PREVIEW
-    virtual void RunNativeEngineLoop() {}
-#endif
 
     // Disallow pop last page
     void DisallowPopLastPage()

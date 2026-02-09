@@ -22,12 +22,8 @@
 #include "image/bitmap.h"
 #endif
 #include "include/core/SkSamplingOptions.h"
-#ifndef PREVIEW
 #include "pixel_map.h"
 #include "image_source.h"
-#else
-#include "image_source_preview.h"
-#endif
 
 namespace Keels::Ace::Napi {
 class ImageConverter {

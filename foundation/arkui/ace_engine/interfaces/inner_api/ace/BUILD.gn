@@ -41,17 +41,14 @@ config("preview_config") {
   visibility = [ ":*" ]
   if (use_mingw_win) {
     defines = [
-      "PREVIEW",
       "WINDOWS_PLATFORM",
     ]
   } else if (use_mac) {
     defines = [
-      "PREVIEW",
       "MAC_PLATFORM",
     ]
   } else if (use_linux) {
     defines = [
-      "PREVIEW",
       "LINUX_PLATFORM",
     ]
   }

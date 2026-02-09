@@ -49,13 +49,6 @@ void PluginFrontend::TransferComponentResponseData(int callbackId, int32_t code,
 
 void PluginFrontend::TransferJsResponseData(int callbackId, int32_t code, std::vector<uint8_t>&& data) const {}
 
-#if defined(PREVIEW)
-void PluginFrontend::TransferJsResponseDataPreview(int callbackId, int32_t code, ResponseData responseData) const
-{
-    delegate_->TransferJsResponseDataPreview(callbackId, code, responseData);
-}
-#endif
-
 void PluginFrontend::TransferJsPluginGetError(int callbackId, int32_t errorCode, std::string&& errorMessage) const {}
 
 void PluginFrontend::TransferJsEventData(int32_t callbackId, int32_t code, std::vector<uint8_t>&& data) const {}

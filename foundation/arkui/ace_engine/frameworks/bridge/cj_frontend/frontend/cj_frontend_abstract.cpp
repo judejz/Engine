@@ -66,12 +66,6 @@ void FrontendLoader::SetCJBinPath(const std::string& src)
 }
 } // namespace Framework
 
-#if defined(PREVIEW)
-void CJFrontendAbstract::TransferJsResponseDataPreview(
-    int32_t callbackId, int32_t code, ResponseData responseData) const
-{}
-#endif
-
 CJFrontendAbstract::~CJFrontendAbstract()
 {
     LOGD("CJFrontendAbstract destroyed.");
@@ -347,13 +341,6 @@ void CJFrontendAbstract::OpenCustomDialog(const PromptDialogAttr& dialogAttr, st
         .isSysBlurStyle = false,
         .customBuilder = dialogAttr.customBuilder,
         .maskRect = dialogAttr.maskRect };
-#if defined(PREVIEW)
-    if (dialogProperties.isShowInSubWindow) {
-        LOGW("[Engine Log] Unable to use the SubWindow in the Previewer. Perform this operation on the "
-             "emulator or a real device instead.");
-        dialogProperties.isShowInSubWindow = false;
-    }
-#endif
     if (dialogAttr.alignment.has_value()) {
         dialogProperties.alignment = dialogAttr.alignment.value();
     }
