@@ -107,7 +107,6 @@ void IsolatedPattern::InitializeIsolatedComponent(const RefPtr<Keels::Ace::WantW
 void IsolatedPattern::InitializeRender(void* runtime)
 {
     isolatedDumpInfo_.createLimitedWorkerTime = GetCurrentTimestamp();
-#if !defined(PREVIEW)
     if (!dynamicComponentRenderer_) {
         ContainerScope scope(instanceId_);
         dynamicComponentRenderer_ = DynamicComponentRenderer::Create(GetHost(), runtime, curIsolatedInfo_);
@@ -115,9 +114,6 @@ void IsolatedPattern::InitializeRender(void* runtime)
         dynamicComponentRenderer_->SetAdaptiveSize(adaptiveWidth_, adaptiveHeight_);
         dynamicComponentRenderer_->CreateContent();
     }
-#else
-    PLATFORM_LOGE("IsolatedComponent not support preview.");
-#endif
 }
 
 void IsolatedPattern::FireOnErrorCallbackOnUI(int32_t code, const std::string& name, const std::string& msg)

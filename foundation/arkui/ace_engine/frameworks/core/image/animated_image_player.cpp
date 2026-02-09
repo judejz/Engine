@@ -79,17 +79,11 @@ void AnimatedImagePlayer::RenderFrame(const int32_t& index)
             }
             auto canvasImage = NG::CanvasImage::Create(&dImage);
 #endif
-#ifdef PREVIEW
-            player->successCallback_(player->imageSource_, canvasImage);
-        },
-        TaskExecutor::TaskType::UI, "ArkUIImagePlayerRenderAnimatedFrame");
-#else
             taskExecutor->PostTask([callback = player->successCallback_, canvasImage,
                                        source = player->imageSource_] { callback(source, canvasImage); },
                 TaskExecutor::TaskType::UI, "ArkUIImageRenderAnimatedFrameSuccess");
         },
         TaskExecutor::TaskType::IO, "ArkUIImagePlayerRenderAnimatedFrame");
-#endif
 }
 
 #ifndef USE_ROSEN_DRAWING

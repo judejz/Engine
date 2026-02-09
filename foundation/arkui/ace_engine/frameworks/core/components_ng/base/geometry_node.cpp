@@ -55,16 +55,6 @@ RefPtr<GeometryNode> GeometryNode::Clone() const
 
 void GeometryNode::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
 {
-#if defined(PREVIEW)
-    auto frameSize = frame_.rect_.GetSize();
-    json->Put("width", std::to_string(frameSize.Width()).c_str());
-    json->Put("height", std::to_string(frameSize.Height()).c_str());
-
-    auto jsonSize = JsonUtil::Create(true);
-    jsonSize->Put("width", std::to_string(frameSize.Width()).c_str());
-    jsonSize->Put("height", std::to_string(frameSize.Height()).c_str());
-    json->Put("size", jsonSize);
-#endif
 }
 
 RectF GeometryNode::GetParentAdjust() const

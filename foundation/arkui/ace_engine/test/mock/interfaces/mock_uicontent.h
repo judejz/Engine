@@ -109,7 +109,6 @@ public:
     MOCK_METHOD0(IsUIExtensionAbilityHost, bool());
     MOCK_METHOD2(SetForceSplitEnable, void(bool isForceSplit, const std::string& homePage));
 
-#ifndef PREVIEW
     MOCK_METHOD4(SearchElementInfoByAccessibilityId, void(int64_t elementId, int32_t mode, int64_t baseParent,
                                                          std::list<Accessibility::AccessibilityElementInfo>& output));
     MOCK_METHOD4(SearchElementInfosByText, void(int64_t elementId, const std::string& text, int64_t baseParent,
@@ -118,7 +117,6 @@ public:
                                              Accessibility::AccessibilityElementInfo& output));
     MOCK_METHOD4(FocusMoveSearch, void(int64_t elementId, int32_t direction, int64_t baseParent,
                                       Accessibility::AccessibilityElementInfo& output));
-#endif
     MOCK_METHOD1(GetAppPaintSize, void(Keels::Rosen::Rect&));
     MOCK_METHOD1(GetWindowPaintSize, void(Keels::Rosen::Rect&));
     MOCK_METHOD3(

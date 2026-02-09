@@ -23,7 +23,7 @@
 #include <string>
 #include <utility>
 
-#if !defined(PREVIEW) && defined(OHOS_PLATFORM)
+#if defined(OHOS_PLATFORM)
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 #endif
 #include "base/geometry/dimension.h"
@@ -2638,7 +2638,7 @@ bool RichEditorPattern::CloseKeyboard(bool forceClose)
         }
         TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "Request close soft keyboard.");
 #if defined(ENABLE_STANDARD_INPUT)
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
         if (!imeAttached_) {
             return false;
         }
@@ -2647,7 +2647,7 @@ bool RichEditorPattern::CloseKeyboard(bool forceClose)
         CHECK_NULL_RETURN(inputMethod, false);
         inputMethod->HideTextInput();
         inputMethod->Close();
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
         imeAttached_ = false;
 #endif
 #else
@@ -3799,7 +3799,7 @@ bool RichEditorPattern::EnableStandardInput(bool needShowSoftKeyboard)
     if (context) {
         inputMethod->SetCallingWindow(context->GetWindowId());
     }
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     imeAttached_ = true;
 #endif
     return true;
@@ -3967,7 +3967,7 @@ void RichEditorPattern::UpdateCaretInfoToController()
 
 bool RichEditorPattern::HasConnection() const
 {
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     return imeAttached_;
 #else
     return connection_ != nullptr;
@@ -4637,7 +4637,7 @@ void RichEditorPattern::DoDeleteActions(int32_t currentPosition, int32_t length,
         }
         eventHub->FireOnDeleteComplete();
     }
-#if !defined(PREVIEW) && defined(OHOS_PLATFORM)
+#if defined(OHOS_PLATFORM)
     UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "RichEditor.OnDeleteComplete");
 #endif
 }
@@ -4668,17 +4668,9 @@ std::pair<bool, bool> RichEditorPattern::IsEmojiOnCaretPosition(int32_t& emojiLe
 void RichEditorPattern::HandleOnDelete(bool backward)
 {
     if (backward) {
-#if defined(PREVIEW)
-        DeleteForward(1);
-#else
         DeleteBackward(1);
-#endif
     } else {
-#if defined(PREVIEW)
-        DeleteBackward(1);
-#else
         DeleteForward(1);
-#endif
     }
 }
 
@@ -4840,7 +4832,7 @@ bool RichEditorPattern::OnBackPressed()
         StartTwinkling();
         return true;
     }
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     if (!imeShown_ && !isCustomKeyboardAttached_) {
 #else
     if (!isCustomKeyboardAttached_) {
@@ -4859,7 +4851,7 @@ bool RichEditorPattern::OnBackPressed()
 
 void RichEditorPattern::SetInputMethodStatus(bool keyboardShown)
 {
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     imeShown_ = keyboardShown;
 #endif
 }
@@ -5836,7 +5828,7 @@ void RichEditorPattern::HandleTouchUp()
     if (magnifierController_) {
         magnifierController_->RemoveMagnifierFrameNode();
     }
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     if (isLongPress_) {
         isLongPress_ = false;
     }
@@ -7782,7 +7774,7 @@ void RichEditorPattern::HandleOnCameraInput()
         return;
     }
     StartTwinkling();
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     if (imeShown_) {
         inputMethod->StartInputType(MiscServices::InputType::CAMERA_INPUT);
     } else {
@@ -8321,7 +8313,7 @@ void RichEditorPattern::ResetKeyboardIfNeed()
         needToResetKeyboard = action_ != currentAction;
     }
     action_ = currentAction;
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     if (needToResetKeyboard) {
         // if keyboard attached or keyboard is shown, pull up keyboard again
         if (imeShown_ || isCustomKeyboardAttached_) {

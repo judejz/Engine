@@ -207,28 +207,6 @@ public:
         return packagePath_;
     }
 
-#if defined(PREVIEW)
-    void SetSystemPackagePath(const std::string& systemPackagePath)
-    {
-        systemPackagePath_ = systemPackagePath;
-    }
-
-    std::string GetSystemPackagePath() const
-    {
-        return systemPackagePath_;
-    }
-
-    void SetHmsPackagePath(const std::string& hmsPackagePath)
-    {
-        hmsPackagePath_ = hmsPackagePath;
-    }
-
-    const std::string& GetHmsPackagePath() const
-    {
-        return hmsPackagePath_;
-    }
-#endif
-
     void SetThemeId(uint32_t themeId)
     {
         themeId_ = static_cast<int32_t>(themeId);
@@ -244,10 +222,6 @@ private:
     std::vector<int64_t> resourcehandlers_;
     std::string hapPath_;
     std::string packagePath_;
-#if defined(PREVIEW)
-    std::string systemPackagePath_;
-    std::string hmsPackagePath_;
-#endif
     int32_t themeId_ = -1;
 };
 

@@ -29,9 +29,6 @@ extern "C" {
 NativeOptionBool FfiOHOSAceFrameworkEnvironmentGetAccessibilityEnabled()
 {
     NativeOptionBool result { .hasValue = false, .value = false };
-#if defined(PREVIEW)
-    return result;
-#else
     auto container = Container::Current();
     if (!container) {
         LOGW("container is null");

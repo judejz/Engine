@@ -408,7 +408,7 @@ public:
         return cursorVisible_;
     }
 
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     bool GetImeAttached() const
     {
         return imeAttached_;
@@ -620,7 +620,7 @@ public:
     void CloseSelectOverlay(bool animation);
     void SetInputMethodStatus(bool keyboardShown) override
     {
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
         imeShown_ = keyboardShown;
 #endif
     }
@@ -646,7 +646,7 @@ public:
 
     bool HasConnection() const
     {
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
         return imeShown_;
 #else
         return connection_;
@@ -1073,7 +1073,7 @@ public:
         }
         if (!customKeyboardBuilder_ && keyboardBuilder) {
             // close system keyboard and request custom keyboard
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
             if (imeShown_) {
                 CloseKeyboard(true);
                 customKeyboardBuilder_ = keyboardBuilder; // refresh current keyboard
@@ -1098,7 +1098,7 @@ public:
         }
         if (!customKeyboard_ && keyboardBuilder) {
             // close system keyboard and request custom keyboard
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
             if (imeShown_) {
                 CloseKeyboard(true);
                 customKeyboard_ = keyboardBuilder; // refresh current keyboard
@@ -1771,7 +1771,7 @@ private:
 #else
     RefPtr<TextInputConnection> connection_;
 #endif
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     bool imeAttached_ = false;
     bool imeShown_ = false;
 #endif
