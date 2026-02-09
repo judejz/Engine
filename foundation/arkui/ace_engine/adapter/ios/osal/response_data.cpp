@@ -13,8 +13,6 @@
  * limitations under the License.
  */
 
-#include "adapter/preview/osal/response_data.h"
-
 namespace Keels::Ace {
 
 std::unique_ptr<JsonValue> ResponseData::GetResultString() const
