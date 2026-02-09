@@ -115,13 +115,16 @@ public:
         return nullptr;
     }
 
-    void FireOnItemDragEnter(const ItemDragInfo& dragInfo);
+    void FireOnItemDragEnter(const ItemDragInfo& dragInfo) const override;
 
-    void FireOnItemDragMove(const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex) const;
+    void FireOnItemDragMove(const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex) const override;
 
-    void FireOnItemDragLeave(const ItemDragInfo& dragInfo, int32_t itemIndex);
+    void FireOnItemDragLeave(const ItemDragInfo& dragInfo, int32_t itemIndex) const override;
 
-    bool FireOnItemDrop(const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex, bool isSuccess);
+    bool FireOnItemDrop(
+        const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex, bool isSuccess) const override;
+
+    int32_t GetItemIndex(const RefPtr<FrameNode>& frameNode, float globalX, float globalY) override;
 
     bool HasOnItemDragMove() override
     {
@@ -137,10 +140,10 @@ public:
     void HandleOnItemDragStart(const GestureEvent& info);
     void HandleOnItemDragUpdate(const GestureEvent& info);
     void HandleOnItemDragEnd(const GestureEvent& info);
-    void HandleOnItemDragCancel();
+    void HandleOnItemDragCancel() override;
     int32_t GetGridItemIndex(const RefPtr<FrameNode>& frameNode);
     bool CheckPostionInGrid(float x, float y);
-    int32_t GetInsertPosition(float x, float y);
+    int32_t GetInsertPosition(float x, float y) override;
     int GetFrameNodeChildSize();
 
 private:

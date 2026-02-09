@@ -2067,7 +2067,7 @@ bool ListPattern::IsItemSelected(const GestureEvent& info)
     CHECK_NULL_RETURN(node, false);
     auto itemPattern = node->GetPattern<ListItemPattern>();
     if (itemPattern) {
-        return itemPattern->IsSelected();
+        return itemPattern->IsSelectedPattern();
     }
     auto itemGroupPattern = node->GetPattern<ListItemGroupPattern>();
     if (itemGroupPattern) {
@@ -2075,7 +2075,7 @@ bool ListPattern::IsItemSelected(const GestureEvent& info)
         CHECK_NULL_RETURN(itemNode, false);
         itemPattern = itemNode->GetPattern<ListItemPattern>();
         CHECK_NULL_RETURN(itemPattern, false);
-        return itemPattern->IsSelected();
+        return itemPattern->IsSelectedPattern();
     }
     return false;
 }
@@ -2332,7 +2332,7 @@ std::vector<RefPtr<FrameNode>> ListPattern::GetVisibleSelectedItems()
         if (!itemPattern) {
             continue;
         }
-        if (!itemPattern->IsSelected()) {
+        if (!itemPattern->IsSelectedPattern()) {
             continue;
         }
         children.emplace_back(itemFrameNode);

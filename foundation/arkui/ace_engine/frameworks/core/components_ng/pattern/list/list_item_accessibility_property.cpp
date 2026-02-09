@@ -30,7 +30,7 @@ bool ListItemAccessibilityProperty::IsSelected() const
     CHECK_NULL_RETURN(frameNode, false);
     auto listItemPattern = frameNode->GetPattern<ListItemPattern>();
     CHECK_NULL_RETURN(listItemPattern, false);
-    return listItemPattern->IsSelected();
+    return listItemPattern->IsSelectedPattern();
 }
 
 void ListItemAccessibilityProperty::SetSpecificSupportAction()

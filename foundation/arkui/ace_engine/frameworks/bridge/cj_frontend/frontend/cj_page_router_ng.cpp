@@ -177,6 +177,7 @@ bool CJPageRouterNG::PopWithExitCheck()
 
 bool CJPageRouterNG::AllowPopLastPage()
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto currentPage = pageRouterStack_.back().Upgrade();
     CHECK_NULL_RETURN(currentPage, true);
     auto pagePattern = currentPage->GetPattern<PagePattern>();
@@ -191,6 +192,7 @@ bool CJPageRouterNG::AllowPopLastPage()
             pageInfo->GetDialogProperties(), nullptr, AceApplicationInfo::GetInstance().IsRightToLeft());
         return false;
     }
+#endif
 
     return true;
 }
@@ -438,6 +440,7 @@ void CJPageRouterNG::BackCheckAlert(const RouterPageInfo& target, const std::str
         return;
     }
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto pageInfo = DynamicCast<EntryPageInfo>(pagePattern->GetPageInfo());
     CHECK_NULL_VOID(pageInfo);
     if (pageInfo->GetAlertCallback()) {
@@ -451,6 +454,7 @@ void CJPageRouterNG::BackCheckAlert(const RouterPageInfo& target, const std::str
             pageInfo->GetDialogProperties(), nullptr, AceApplicationInfo::GetInstance().IsRightToLeft());
         return;
     }
+#endif
 
     StartBack(target, params);
 }
@@ -871,6 +875,7 @@ void CJPageRouterNG::BackCheckAlertIndex(int32_t index, const std::string& param
         return;
     }
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto pageInfo = DynamicCast<EntryPageInfo>(pagePattern->GetPageInfo());
     CHECK_NULL_VOID(pageInfo);
     if (pageInfo->GetAlertCallback()) {
@@ -884,6 +889,7 @@ void CJPageRouterNG::BackCheckAlertIndex(int32_t index, const std::string& param
             pageInfo->GetDialogProperties(), nullptr, AceApplicationInfo::GetInstance().IsRightToLeft());
         return;
     }
+#endif
 
     StartBackIndex(index, params);
 }
