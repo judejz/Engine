@@ -259,6 +259,7 @@ void ParseBackgroundProp(DialogProperties& properties, NativeActionSheetOptions&
 
 void ParseActionSheetOptions(DialogProperties& properties, NativeActionSheetOptions& options)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 #ifndef ARKUI_WEARABLE
     ParseTitleAndMessage(properties, options);
     ParseConfirmButton(properties, options.confirm);
@@ -299,6 +300,7 @@ void ParseActionSheetOptions(DialogProperties& properties, NativeActionSheetOpti
         }
     }
     ActionSheetModel::GetInstance()->ShowActionSheet(properties);
+#endif
 #endif
 }
 } // namespace

@@ -2906,7 +2906,7 @@ bool PipelineContext::OnKeyEvent(const KeyEvent& event)
     if (event.code == KeyCode::KEY_ESCAPE && event.action == KeyAction::DOWN) {
         CHECK_NULL_RETURN(overlayManager_, false);
         auto currentContainer = Container::Current();
-        if (currentContainer->IsSubContainer() || currentContainer->IsDialogContainer()) {
+        if (currentContainer->IsSubContainer()) {
             return overlayManager_->RemoveOverlayInSubwindow();
         } else {
             return overlayManager_->RemoveOverlay(false);

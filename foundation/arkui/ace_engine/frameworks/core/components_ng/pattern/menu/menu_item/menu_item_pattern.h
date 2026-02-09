@@ -85,7 +85,7 @@ public:
         GetHost()->MarkModifyDone();
     }
 
-    bool IsSelected() const
+    bool IsSelectedPattern() const override
     {
         return isSelected_;
     }

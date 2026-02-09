@@ -7319,7 +7319,7 @@ void TextFieldPattern::UnitResponseKeyEvent()
     auto frameNode = unitArea->GetFrameNode();
     CHECK_NULL_VOID(frameNode);
     if (frameNode->GetTag() == V2::SELECT_ETS_TAG) {
-        auto selectPattern = frameNode->GetPattern<SelectPattern>();
+        auto selectPattern = frameNode->GetPattern();
         CHECK_NULL_VOID(selectPattern);
         selectPattern->ShowSelectMenu();
     }

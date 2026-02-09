@@ -480,11 +480,6 @@ public:
         return navigationRoute_;
     }
 
-    virtual bool IsDialogContainer() const
-    {
-        return false;
-    }
-
     virtual void SetWindowScale(float windowScale) {}
 
     virtual float GetWindowScale() const
