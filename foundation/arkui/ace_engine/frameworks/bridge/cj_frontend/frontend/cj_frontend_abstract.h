@@ -122,6 +122,7 @@ public:
     void ShowToast(const std::string& message, int32_t duration, const std::string& bottom,
         const NG::ToastShowMode& showMode = NG::ToastShowMode::DEFAULT);
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     void OpenCustomDialog(const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback);
 
     void CloseCustomDialog(int32_t id);
@@ -136,6 +137,7 @@ public:
         std::function<void(int32_t, int32_t)>&& callback);
     void ShowActionMenuInner(DialogProperties& dialogProperties, const std::vector<ButtonInfo>& button,
         std::function<void(int32_t, int32_t)>&& callback);
+#endif
 
     // ----------------
     // Font

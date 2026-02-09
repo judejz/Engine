@@ -46,6 +46,7 @@ ActionSheetModel* ActionSheetModel::GetInstance()
 } // namespace Keels::Ace
 
 namespace Keels::Ace::NG {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 void ActionSheetModelNG::ShowActionSheet(const DialogProperties& arg)
 {
     auto container = Container::Current();
@@ -78,6 +79,7 @@ void ActionSheetModelNG::ShowActionSheet(const DialogProperties& arg)
     UiSessionManager::GetInstance().ReportComponentChangeEvent("onVisibleChange", "show");
 #endif
 }
+#endif
 
 void ActionSheetModelNG::SetAction(GestureEventFunc&& eventFunc, ActionSheetInfo& sheetInfo)
 {

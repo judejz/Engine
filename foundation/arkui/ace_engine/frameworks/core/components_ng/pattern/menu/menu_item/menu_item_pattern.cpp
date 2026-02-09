@@ -649,10 +649,10 @@ void MenuItemPattern::OnClick()
     auto selectedChangeEvent = hub->GetSelectedChangeEvent();
     SetChange();
     if (selectedChangeEvent) {
-        selectedChangeEvent(IsSelected());
+        selectedChangeEvent(IsSelectedPattern());
     }
     if (onChange) {
-        onChange(IsSelected());
+        onChange(IsSelectedPattern());
         RecordChangeEvent();
     }
     host->OnAccessibilityEvent(AccessibilityEventType::SELECTED);
@@ -770,11 +770,11 @@ void CustomMenuItemPattern::HandleOnChange()
     SetChange();
     if (selectedChangeEvent) {
         TAG_LOGI(AceLogTag::ACE_MENU, "trigger selectedChangeEvent");
-        selectedChangeEvent(IsSelected());
+        selectedChangeEvent(IsSelectedPattern());
     }
     if (onChange) {
         TAG_LOGI(AceLogTag::ACE_MENU, "trigger onChange");
-        onChange(IsSelected());
+        onChange(IsSelectedPattern());
     }
 }
 
@@ -1465,16 +1465,16 @@ void MenuItemPattern::SetAccessibilityAction()
         auto selectedChangeEvent = hub->GetSelectedChangeEvent();
         pattern->SetChange();
         if (selectedChangeEvent) {
-            selectedChangeEvent(pattern->IsSelected());
+            selectedChangeEvent(pattern->IsSelectedPattern());
         }
         if (onChange) {
-            onChange(pattern->IsSelected());
+            onChange(pattern->IsSelectedPattern());
             pattern->RecordChangeEvent();
         }
         auto context = host->GetRenderContext();
         CHECK_NULL_VOID(context);
-        pattern->MarkIsSelected(pattern->IsSelected());
-        context->OnMouseSelectUpdate(pattern->IsSelected(), ITEM_FILL_COLOR, ITEM_FILL_COLOR);
+        pattern->MarkIsSelected(pattern->IsSelectedPattern());
+        context->OnMouseSelectUpdate(pattern->IsSelectedPattern(), ITEM_FILL_COLOR, ITEM_FILL_COLOR);
         if (pattern->GetSubBuilder() != nullptr) {
             pattern->ShowSubMenu();
             return;
