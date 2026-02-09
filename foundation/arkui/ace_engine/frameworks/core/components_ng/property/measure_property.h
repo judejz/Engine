@@ -283,7 +283,6 @@ struct MeasureProperty {
         // this may affect XTS, check later.
         auto context = PipelineBase::GetCurrentContext();
         if (context && context->GetMinPlatformVersion() < static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN)) {
-#if !defined(PREVIEW)
             /* no fixed attr below */
             if (!filter.IsFastFilter()) {
                 std::string width =
@@ -304,9 +303,6 @@ struct MeasureProperty {
                 jsonSize->Put("height", height.c_str());
                 json->PutExtAttr("size", jsonSize, filter);
             }
-#else
-            ToJsonValue_GetJsonSize(json, filter);
-#endif
         } else {
             ToJsonValue_GetJsonSize(json, filter);
         }

@@ -186,13 +186,6 @@ void AccessibilityNodeManager::ClearNodeRectInfo(RefPtr<AccessibilityNode>& node
     for (auto it = children.begin(); it != children.end(); it++) {
         ClearNodeRectInfo(*it, isPopDialog);
     }
-#if defined(PREVIEW)
-    if (isPopDialog) {
-        node->SetClearRectInfoFlag(true);
-    } else {
-        node->SetClearRectInfoFlag(false);
-    }
-#endif
 }
 
 void AccessibilityNodeManager::SendAccessibilityAsyncEvent(const AccessibilityEvent& accessibilityEvent) {}
@@ -206,9 +199,6 @@ int64_t AccessibilityNodeManager::GenerateNextAccessibilityId()
 RefPtr<AccessibilityNode> AccessibilityNodeManager::CreateSpecializedNode(
     const std::string& tag, int32_t nodeId, int32_t parentNodeId)
 {
-#if defined(PREVIEW)
-    return nullptr;
-#endif
     if (nodeId < ROOT_STACK_BASE) {
         return nullptr;
     }

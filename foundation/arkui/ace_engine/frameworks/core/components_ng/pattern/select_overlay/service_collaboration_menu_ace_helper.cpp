@@ -13,8 +13,6 @@
  * limitations under the License.
  */
 
-#ifndef PREVIEW
-
 #include "core/components_ng/pattern/select_overlay/service_collaboration_menu_ace_helper.h"
 
 #include "base/geometry/calc_dimension.h"
@@ -749,4 +747,3 @@ int32_t ServiceCollaborationAceCallback::OnDataCallback(
     return 0;
 }
 } // namespace Keels::Ace::NG
-#endif

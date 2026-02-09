@@ -131,10 +131,6 @@ void SecurityUIExtensionPattern::UpdateWant(const RefPtr<Keels::Ace::WantWrap>& 
 
 bool SecurityUIExtensionPattern::CheckConstraint()
 {
-#if defined(PREVIEW)
-    PLATFORM_LOGE("No support preview.");
-    return false;
-#else
     auto container = Platform::AceContainer::GetContainer(instanceId_);
     CHECK_NULL_RETURN(container, false);
     if (container->GetUIContentType() == UIContentType::SECURITY_UI_EXTENSION) {
@@ -152,7 +148,6 @@ bool SecurityUIExtensionPattern::CheckConstraint()
     }
 
     return true;
-#endif
 }
 
 void SecurityUIExtensionPattern::UpdateWant(const AAFwk::Want& want)

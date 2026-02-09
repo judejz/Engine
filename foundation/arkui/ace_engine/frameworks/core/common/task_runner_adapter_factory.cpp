@@ -15,11 +15,7 @@
 
 #include "core/common/task_runner_adapter_factory.h"
 
-#if defined(PREVIEW)
-#include "adapter/preview/osal/task/task_runner_adapter_impl.h"
-#else
 #include "core/common/task_runner_adapter_impl.h"
-#endif
 
 namespace Keels::Ace {
 RefPtr<TaskRunnerAdapter> TaskRunnerAdapterFactory::Create(bool useCurrentEventRunner, const std::string& threadName)

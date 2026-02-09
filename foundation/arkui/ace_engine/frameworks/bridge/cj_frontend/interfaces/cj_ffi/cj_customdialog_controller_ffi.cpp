@@ -142,12 +142,7 @@ NativeCustomDialogController::NativeCustomDialogController(NativeCustomDialogCon
         ParseCjAnimation(options.closeAnimation.value, closeAnimation);
         dialogProperties_.closeAnimation = closeAnimation;
     }
-#if defined(PREVIEW)
-    LOGW("[Engine Log] Unable to use the SubWindow in the Previewer. Perform this operation on the "
-         "emulator or a real device instead.");
-#else
     dialogProperties_.isShowInSubWindow = options.showInSubWindow;
-#endif
     refself_ = this;
 #endif
 }
@@ -262,12 +257,7 @@ NativeCustomDialogController::NativeCustomDialogController(NativeCustomDialogCon
         shadow.SetOffsetY(shadowOptions.offsetY);
         dialogProperties_.shadow = shadow;
     }
-#if defined(PREVIEW)
-    LOGW("[Engine Log] Unable to use the SubWindow in the Previewer. Perform this operation on the "
-         "emulator or a real device instead.");
-#else
     dialogProperties_.isShowInSubWindow = options.showInSubWindow;
-#endif
     refself_ = this;
 #endif
 }

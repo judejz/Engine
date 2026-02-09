@@ -19,12 +19,7 @@
 
 namespace Keels::Ace {
 namespace {
-// preview not support multi-instance, always using default instance id 0.
-#if defined(PREVIEW)
-constexpr int32_t DEFAULT_ID = 0;
-#else
 constexpr int32_t DEFAULT_ID = INSTANCE_ID_UNDEFINED;
-#endif
 
 std::shared_mutex mutex_;
 std::set<int32_t> containerSet_;

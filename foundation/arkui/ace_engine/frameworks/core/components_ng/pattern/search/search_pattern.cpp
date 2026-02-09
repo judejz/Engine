@@ -17,7 +17,7 @@
 
 #include <cstdint>
 #include "core/components_ng/pattern/divider/divider_layout_property.h"
-#if !defined(PREVIEW) && defined(OHOS_PLATFORM)
+#if defined(OHOS_PLATFORM)
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 #endif
 #include "base/geometry/rect.h"
@@ -694,7 +694,7 @@ void SearchPattern::OnClickButtonAndImage()
     searchEventHub->UpdateSubmitEvent(text);
     // close keyboard and select background color
     textFieldPattern->StopEditing();
-#if !defined(PREVIEW) && defined(OHOS_PLATFORM)
+#if defined(OHOS_PLATFORM)
     UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "Search.onSubmit");
 #endif
 }
@@ -1249,16 +1249,6 @@ void SearchPattern::HandleClickEvent(GestureEvent& info)
     auto textFieldPattern = textFieldFrameNode->GetPattern<TextFieldPattern>();
     CHECK_NULL_VOID(textFieldPattern);
     textFieldPattern->HandleClickEvent(info);
-}
-
-bool SearchPattern::HandleInputChildOnFocus() const
-{
-#if !defined(PREVIEW)
-    return false;
-#endif
-    auto focusHub = GetHost()->GetOrCreateFocusHub();
-    focusHub->RequestFocusImmediately();
-    return true;
 }
 
 void SearchPattern::ToJsonValueForTextField(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const

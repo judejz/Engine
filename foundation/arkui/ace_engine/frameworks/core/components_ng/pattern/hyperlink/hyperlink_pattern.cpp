@@ -119,9 +119,6 @@ void HyperlinkPattern::OnModifyDone()
 
 void HyperlinkPattern::LinkToAddress()
 {
-#if defined(PREVIEW)
-    return;
-#else
     isLinked_ = true;
     auto host = GetHost();
     CHECK_NULL_VOID(host);
@@ -144,7 +141,6 @@ void HyperlinkPattern::LinkToAddress()
     host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
     auto address = hyperlinkLayoutProperty->GetAddress().value_or("");
     pipeline->HyperlinkStartAbility(address);
-#endif
 }
 
 void HyperlinkPattern::InitInputEvent(const RefPtr<InputEventHub>& inputHub)

@@ -23,7 +23,7 @@
 #include <regex>
 #include <string>
 #include <utility>
-#if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
+#if !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 #endif
 #include "base/geometry/dimension.h"
@@ -1524,7 +1524,7 @@ void TextFieldPattern::HandleOnCameraInput()
         LOGE("HandleOnCameraInput input method is null.");
         return;
     }
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     if (imeShown_) {
         inputMethod->StartInputType(MiscServices::InputType::CAMERA_INPUT);
     } else {
@@ -1569,9 +1569,7 @@ void TextFieldPattern::StripNextLine(std::wstring& data)
 
 void TextFieldPattern::HandleOnCut()
 {
-#if !defined(PREVIEW)
     CHECK_NULL_VOID(clipboard_);
-#endif
     auto layoutProperty = GetLayoutProperty<TextFieldLayoutProperty>();
     CHECK_NULL_VOID(layoutProperty);
 
@@ -1850,7 +1848,7 @@ std::function<DragDropInfo(const RefPtr<Keels::Ace::DragEvent>&, const std::stri
             static_cast<int32_t>(pattern->dragRecipientStatus_));
         auto layoutProperty = host->GetLayoutProperty<TextFieldLayoutProperty>();
         CHECK_NULL_RETURN(layoutProperty, itemInfo);
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
         pattern->CloseHandleAndSelect();
         pattern->CloseKeyboard(true);
 #endif
@@ -2603,7 +2601,7 @@ void TextFieldPattern::CheckIfNeedToResetKeyboard()
     action_ = GetTextInputActionValue(GetDefaultTextInputAction());
     TAG_LOGI(
         AceLogTag::ACE_TEXT_FIELD, "textfield %{public}d Keyboard action is %{public}d", tmpHost->GetId(), action_);
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     if (needToResetKeyboard && HasFocus()) {
         if (isCustomKeyboardAttached_) {
             RequestKeyboardNotByFocusSwitch(RequestKeyboardReason::RESET_KEYBOARD);
@@ -4658,7 +4656,7 @@ void TextFieldPattern::PerformAction(TextInputAction action, bool forceCloseKeyb
         CloseKeyboard(forceCloseKeyboard, false);
         FocusHub::LostFocusToViewRoot();
     }
-#if !defined(PREVIEW) && defined(OHOS_PLATFORM)
+#if defined(OHOS_PLATFORM)
     UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "Textfield.onSubmit");
 #endif
 }
@@ -4881,17 +4879,9 @@ void TextFieldPattern::InitSurfacePositionChangedCallback()
 void TextFieldPattern::HandleOnDelete(bool backward)
 {
     if (backward) {
-#if defined(PREVIEW)
-        DeleteForward(1);
-#else
         DeleteBackward(1);
-#endif
     } else {
-#if defined(PREVIEW)
-        DeleteBackward(1);
-#else
         DeleteForward(1);
-#endif
     }
 }
 
@@ -5335,7 +5325,7 @@ bool TextFieldPattern::OnBackPressed()
             return true;
         }
     }
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     if (!imeShown_ && !isCustomKeyboardAttached_) {
 #else
     if (!isCustomKeyboardAttached_) {
@@ -7347,7 +7337,7 @@ void TextFieldPattern::CheckTextAlignByDirection(TextAlign& textAlign, TextDirec
 
 void TextFieldPattern::RequestKeyboardAfterLongPress()
 {
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     if (isLongPress_ && HasFocus() && RequestKeyboardNotByFocusSwitch(RequestKeyboardReason::LONG_PRESS)) {
         NotifyOnEditChanged(true);
     }
@@ -7855,7 +7845,7 @@ void TextFieldPattern::OnTextGenstureSelectionEnd()
 
 void TextFieldPattern::ReportEvent()
 {
-#if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
+#if !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
     if (UiSessionManager::GetInstance().GetSearchEventRegistered()) {
         auto host = GetHost();
         CHECK_NULL_VOID(host);

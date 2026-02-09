@@ -15,8 +15,6 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_richtext_ffi.h"
 
-#ifndef PREVIEW
-
 #include "cj_lambda.h"
 #include "core/components_ng/pattern/web/richtext_model_ng.h"
 
@@ -43,10 +41,3 @@ void FfiOHOSAceFrameworkRichTextOnComplete(void (*callback)())
     RichTextModel::GetInstance()->SetOnPageFinish(lambda);
 }
 }
-#else
-extern "C" {
-void FfiOHOSAceFrameworkRichTextCreate(const char* content) {}
-void FfiOHOSAceFrameworkRichTextOnStart(void (*callback)()) {}
-void FfiOHOSAceFrameworkRichTextOnComplete(void (*callback)()) {}
-}
-#endif

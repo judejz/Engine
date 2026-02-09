@@ -88,7 +88,6 @@ RefPtr<DragDropProxy> DragDropManager::CreateAndShowDragWindow(
     CHECK_NULL_RETURN(pixelMap, nullptr);
     SetIsDragged(true);
     isDragCancel_ = false;
-#if !defined(PREVIEW)
     if (GetWindowId() == -1) {
         const float windowScale = GetWindowScale();
         pixelMap->Scale(windowScale, windowScale, AceAntiAliasingOption::HIGH);
@@ -96,7 +95,6 @@ RefPtr<DragDropProxy> DragDropManager::CreateAndShowDragWindow(
     CreateDragWindow(info, pixelMap->GetWidth(), pixelMap->GetHeight());
     CHECK_NULL_RETURN(dragWindow_, nullptr);
     dragWindow_->DrawPixelMap(pixelMap);
-#endif
     currentId_ = ++g_proxyId;
     return MakeRefPtr<DragDropProxy>(currentId_);
 }
@@ -108,7 +106,6 @@ RefPtr<DragDropProxy> DragDropManager::CreateAndShowDragWindow(
     CHECK_NULL_RETURN(dragWindowRootNode_, nullptr);
     SetIsDragged(true);
     isDragCancel_ = false;
-#if !defined(PREVIEW)
     if (dragWindow_) {
         return nullptr;
     }
@@ -120,7 +117,6 @@ RefPtr<DragDropProxy> DragDropManager::CreateAndShowDragWindow(
     CreateDragWindow(info, static_cast<uint32_t>(frameRect.Width()), static_cast<uint32_t>(frameRect.Height()));
     CHECK_NULL_RETURN(dragWindow_, nullptr);
     dragWindow_->DrawFrameNode(dragWindowRootNode_);
-#endif
     currentId_ = ++g_proxyId;
     return MakeRefPtr<DragDropProxy>(currentId_);
 }
@@ -135,7 +131,6 @@ RefPtr<DragDropProxy> DragDropManager::CreateTextDragDropProxy()
 
 void DragDropManager::CreateDragWindow(const GestureEvent& info, uint32_t width, uint32_t height)
 {
-#if !defined(PREVIEW)
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
     const int32_t windowId = GetWindowId();
@@ -150,7 +145,6 @@ void DragDropManager::CreateDragWindow(const GestureEvent& info, uint32_t width,
     } else {
         TAG_LOGW(AceLogTag::ACE_DRAG, "Create drag window failed!");
     }
-#endif
 }
 
 int32_t DragDropManager::GetWindowId()
@@ -200,10 +194,8 @@ RefPtr<FrameNode> DragDropManager::CreateDragRootNode(const RefPtr<UINode>& cust
 
 void DragDropManager::UpdateDragWindowPosition(int32_t globalX, int32_t globalY)
 {
-#if !defined(PREVIEW)
     CHECK_NULL_VOID(dragWindow_);
     dragWindow_->MoveTo(globalX, globalY);
-#endif
 }
 
 void DragDropManager::HideDragPreviewOverlay()
