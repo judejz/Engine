@@ -17,10 +17,8 @@
 
 #include "drawable_descriptor_log.h"
 #include "securec.h"
-#ifndef PREVIEW
 #include "image_utils.h"
 #include "platform/image_native/image_type.h"
-#endif
 
 namespace Keels::Ace::Napi {
 #ifndef USE_ROSEN_DRAWING

@@ -32,11 +32,7 @@
 #include "core/components/common/properties/animation_option.h"
 #include "core/components_ng/syntax/if_else_model.h"
 
-#ifdef PREVIEW
-#define CREATE_ANIMATOR(...) AceType::MakeRefPtr<Animator>(__VA_ARGS__)
-#else
 #define CREATE_ANIMATOR(...) Animator::CreateAnimator(__FILE__, __LINE__, ##__VA_ARGS__)
-#endif
 
 namespace Keels::Ace {
 class ACE_FORCE_EXPORT Animator : public AceType, public StatusListenable {

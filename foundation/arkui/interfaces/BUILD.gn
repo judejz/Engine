@@ -22,9 +22,6 @@ config("ace_interfaces_config") {
   ]
   defines = []
   cflags_cc = []
-  if (is_mingw || is_mac || is_linux) {
-    defines += [ "PREVIEW" ]
-  }
   include_dirs += [
     "//third_party/node/src",
     "//third_party/libuv/include",

@@ -48,13 +48,9 @@ const char INSPECTOR_HEIGHT[] = "height";
 const char INSPECTOR_RESOLUTION[] = "$resolution";
 const char INSPECTOR_CHILDREN[] = "$children";
 const char INSPECTOR_DEBUGLINE[] = "$debugLine";
-#ifdef PREVIEW
-const char INSPECTOR_VIEW_ID[] = "$viewID";
-#else
 const char INSPECTOR_CUSTOM_VIEW_TAG[] = "viewTag";
 const char INSPECTOR_COMPONENT_TYPE[] = "type";
 const char INSPECTOR_STATE_VAR[] = "state";
-#endif
 const char INSPECTOR_ATTR_ID[] = "id";
 const char INSPECTOR_LABEL[] = "label";
 const char INSPECTOR_CONTENT[] = "content";
@@ -108,136 +104,7 @@ TouchEvent GetUpPoint(const TouchEvent& downPoint)
         .SetTime(std::chrono::high_resolution_clock::now())
         .SetSourceType(SourceType::TOUCH);
 }
-#ifdef PREVIEW
-void GetFrameNodeChildren(const RefPtr<NG::UINode>& uiNode, std::vector<RefPtr<NG::UINode>>& children, int32_t pageId,
-    bool isLayoutInspector = false)
-{
-    // Set ViewId for the fast preview.
-    auto parent = uiNode->GetParent();
-    if (parent && parent->GetTag() == "JsView") {
-        uiNode->SetViewId(std::to_string(parent->GetId()));
-    } else {
-        uiNode->SetViewId(parent->GetViewId());
-    }
-    if (uiNode->GetTag() == "stage") {
-    } else if (uiNode->GetTag() == "page") {
-        if (uiNode->GetPageId() != pageId) {
-            return;
-        }
-    } else {
-        if (!uiNode->GetDebugLine().empty()) {
-            children.emplace_back(uiNode);
-            return;
-        }
-    }
 
-    for (const auto& frameChild : uiNode->GetChildren()) {
-        GetFrameNodeChildren(frameChild, children, pageId);
-    }
-}
-
-void GetSpanInspector(
-    const RefPtr<NG::UINode>& parent, std::unique_ptr<Keels::Ace::JsonValue>& jsonNodeArray, int pageId)
-{
-    // span rect follows parent text size
-    auto spanParentNode = parent->GetParent();
-    while (spanParentNode != nullptr) {
-        if (AceType::InstanceOf<NG::FrameNode>(spanParentNode)) {
-            break;
-        }
-        spanParentNode = spanParentNode->GetParent();
-    }
-    CHECK_NULL_VOID(spanParentNode);
-    auto node = AceType::DynamicCast<FrameNode>(spanParentNode);
-    auto jsonNode = JsonUtil::Create(true);
-    auto jsonObject = JsonUtil::Create(true);
-
-    InspectorFilter filter;
-    parent->ToJsonValue(jsonObject, filter);
-    jsonNode->PutRef(INSPECTOR_ATTRS, std::move(jsonObject));
-    jsonNode->Put(INSPECTOR_TYPE, parent->GetTag().c_str());
-    jsonNode->Put(INSPECTOR_ID, parent->GetId());
-    RectF rect = node->GetTransformRectRelativeToWindow();
-    rect = rect.Constrain(deviceRect);
-    if (rect.IsEmpty()) {
-        rect.SetRect(0, 0, 0, 0);
-    }
-    auto strRec = std::to_string(rect.Left())
-                      .append(",")
-                      .append(std::to_string(rect.Top()))
-                      .append(",")
-                      .append(std::to_string(rect.Width()))
-                      .append(",")
-                      .append(std::to_string(rect.Height()));
-    jsonNode->Put(INSPECTOR_RECT, strRec.c_str());
-    jsonNode->Put(INSPECTOR_DEBUGLINE, parent->GetDebugLine().c_str());
-    jsonNode->Put(INSPECTOR_VIEW_ID, parent->GetViewId().c_str());
-    jsonNodeArray->PutRef(std::move(jsonNode));
-}
-
-void GetInspectorChildren(const RefPtr<NG::UINode>& parent, std::unique_ptr<Keels::Ace::JsonValue>& jsonNodeArray,
-    int pageId, bool isActive, const InspectorFilter& filter = InspectorFilter(), uint32_t depth = UINT32_MAX,
-    bool isLayoutInspector = false)
-{
-    // Span is a special case in Inspector since span inherits from UINode
-    if (AceType::InstanceOf<SpanNode>(parent)) {
-        GetSpanInspector(parent, jsonNodeArray, pageId);
-        return;
-    }
-    auto jsonNode = JsonUtil::Create(true);
-    jsonNode->Put(INSPECTOR_TYPE, parent->GetTag().c_str());
-    jsonNode->Put(INSPECTOR_ID, parent->GetId());
-    auto node = AceType::DynamicCast<FrameNode>(parent);
-    if (node) {
-        RectF rect;
-        isActive = isActive && node->IsActive();
-        if (isActive) {
-            rect = node->GetTransformRectRelativeToWindow();
-        }
-        rect = rect.Constrain(deviceRect);
-        if (rect.IsEmpty()) {
-            rect.SetRect(0, 0, 0, 0);
-        }
-        auto strRec = std::to_string(rect.Left())
-                          .append(",")
-                          .append(std::to_string(rect.Top()))
-                          .append(",")
-                          .append(std::to_string(rect.Width()))
-                          .append(",")
-                          .append(std::to_string(rect.Height()));
-        jsonNode->Put(INSPECTOR_RECT, strRec.c_str());
-        jsonNode->Put(INSPECTOR_DEBUGLINE, node->GetDebugLine().c_str());
-        jsonNode->Put(INSPECTOR_VIEW_ID, node->GetViewId().c_str());
-        auto jsonObject = JsonUtil::Create(true);
-
-        InspectorFilter filter;
-        parent->ToJsonValue(jsonObject, filter);
-        jsonNode->PutRef(INSPECTOR_ATTRS, std::move(jsonObject));
-    }
-
-    std::vector<RefPtr<NG::UINode>> children;
-    for (const auto& item : parent->GetChildren()) {
-        GetFrameNodeChildren(item, children, pageId);
-    }
-    if (node != nullptr) {
-        auto overlayNode = node->GetOverlayNode();
-        if (overlayNode != nullptr) {
-            GetFrameNodeChildren(overlayNode, children, pageId);
-        }
-    }
-    if (depth) {
-        auto jsonChildrenArray = JsonUtil::CreateArray(true);
-        for (auto uiNode : children) {
-            GetInspectorChildren(uiNode, jsonChildrenArray, pageId, isActive, filter, depth - 1);
-        }
-        if (jsonChildrenArray->GetArraySize()) {
-            jsonNode->PutRef(INSPECTOR_CHILDREN, std::move(jsonChildrenArray));
-        }
-    }
-    jsonNodeArray->PutRef(std::move(jsonNode));
-}
-
-#else
 void GetFrameNodeChildren(const RefPtr<NG::UINode>& uiNode, std::vector<RefPtr<NG::UINode>>& children, int32_t pageId,
     bool isLayoutInspector = false)
 {
@@ -369,7 +236,6 @@ void GetInspectorChildren(const RefPtr<NG::UINode>& parent, std::unique_ptr<Keel
     }
     jsonNodeArray->PutRef(std::move(jsonNodeNew));
 }
-#endif
 
 RefPtr<NG::UINode> GetOverlayNode(const RefPtr<NG::UINode>& pageNode)
 {

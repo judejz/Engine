@@ -17,12 +17,10 @@
 
 #include <cerrno>
 #include <functional>
-#if !defined(PREVIEW)
 #ifdef OHOS_STANDARD_SYSTEM
 #include <sys/prctl.h>
 #endif
 #include <sys/resource.h>
-#endif
 #include <sys/time.h>
 #include <unistd.h>
 
@@ -104,7 +102,7 @@ bool TaskExecutorImpl::PostTaskToTaskRunner(const RefPtr<TaskRunnerAdapter>& tas
 
 void TaskExecutorImpl::SetThreadPriority(int32_t priority) const
 {
-#if !defined(PREVIEW) and !defined(IOS_PLATFORM)
+#if !defined(IOS_PLATFORM)
     if (setpriority(PRIO_PROCESS, gettid(), priority) < 0) {
         LOGW("Failed to set thread priority, errno = %{private}d", errno);
     }
@@ -322,7 +320,7 @@ void TaskExecutorImpl::FillTaskTypeTable(TaskType type)
     constexpr size_t MAX_THREAD_NAME_SIZE = 32;
     char threadNameBuf[MAX_THREAD_NAME_SIZE] = { 0 };
     const char* threadName = threadNameBuf;
-#if !defined(PREVIEW) and !defined(IOS_PLATFORM)
+#if !defined(IOS_PLATFORM)
 #ifdef OHOS_STANDARD_SYSTEM
     if (prctl(PR_GET_NAME, threadNameBuf) < 0) {
         threadName = "unknown";
@@ -337,7 +335,7 @@ void TaskExecutorImpl::FillTaskTypeTable(TaskType type)
     localTaskType = type;
     ThreadInfo info = {
         .threadId = std::this_thread::get_id(),
-#if !defined(PREVIEW) and !defined(IOS_PLATFORM)
+#if !defined(IOS_PLATFORM)
         .tid = gettid(),
 #endif
         .threadName = threadName,

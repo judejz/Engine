@@ -29,9 +29,6 @@ extern "C" {
 NativeOptionBool FfiOHOSAceFrameworkEnvironmentGetAccessibilityEnabled()
 {
     NativeOptionBool result { .hasValue = false, .value = false };
-#if defined(PREVIEW)
-    return result;
-#else
     auto container = Container::Current();
     if (!container) {
         LOGW("container is null");
@@ -41,7 +38,6 @@ NativeOptionBool FfiOHOSAceFrameworkEnvironmentGetAccessibilityEnabled()
 
     result.hasValue = true;
     std::string val = EnvironmentProxy::GetInstance()->GetEnvironment(executor)->GetAccessibilityEnabled();
-#endif
     result.value = val.c_str();
     return result;
 }
