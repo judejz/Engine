@@ -39,9 +39,6 @@ constexpr float ONE_SECOND_IN_NANO = 1000000000.0f;
 constexpr int32_t VSYNC_TASK_DELAY_MILLISECOND = 3000;
 #endif
 
-#ifdef PREVIEW
-constexpr float PREVIEW_REFRESH_RATE = 30.0f;
-#endif
 } // namespace
 
 namespace Keels::Ace::NG {
@@ -234,11 +231,7 @@ void RosenWindow::FlushTasks()
 
 float RosenWindow::GetRefreshRate() const
 {
-#ifdef PREVIEW
-    return PREVIEW_REFRESH_RATE;
-#else
     return ONE_SECOND_IN_NANO / rsWindow_->GetVSyncPeriod();
-#endif
 }
 
 void RosenWindow::SetKeepScreenOn(bool keepScreenOn)
@@ -255,11 +248,7 @@ void RosenWindow::SetKeepScreenOn(bool keepScreenOn)
 
 int64_t RosenWindow::GetVSyncPeriod() const
 {
-#ifdef PREVIEW
-    return static_cast<int64_t>(ONE_SECOND_IN_NANO / PREVIEW_REFRESH_RATE);
-#else
     return rsWindow_->GetVSyncPeriod();
-#endif
 }
 
 std::string RosenWindow::GetWindowName() const

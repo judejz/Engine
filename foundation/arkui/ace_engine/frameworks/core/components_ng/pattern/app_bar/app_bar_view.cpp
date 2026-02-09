@@ -53,7 +53,6 @@ RefPtr<AppBarTheme> GetAppBarTheme()
     return pipeline->GetTheme<AppBarTheme>();
 }
 
-#ifndef PREVIEW
 void AssembleUiExtensionParams(
     bool firstTry, std::string& appGalleryBundleName, std::map<std::string, std::string>& params)
 {
@@ -73,7 +72,6 @@ void AssembleUiExtensionParams(
         appGalleryBundleName = Keels::Ace::AppBarHelper::QueryAppGalleryBundleName();
     }
 }
-#endif
 } // namespace
 
 RefPtr<FrameNode> AppBarView::Create(const RefPtr<FrameNode>& stage)
@@ -240,10 +238,6 @@ RefPtr<FrameNode> AppBarView::BuildDivider()
 void AppBarView::BindMenuCallback(const RefPtr<FrameNode>& menuButton)
 {
     auto clickCallback = [wp = WeakClaim(this)](GestureEvent& info) {
-#ifdef PREVIEW
-        LOGW("[Engine Log] Unable to show the SharePanel in the Previewer. "
-             "Perform this operation on the emulator or a real device instead.");
-#else
         auto appbarView = wp.Upgrade();
         CHECK_NULL_VOID(appbarView);
         auto node = appbarView->atomicService_.Upgrade();
@@ -258,7 +252,6 @@ void AppBarView::BindMenuCallback(const RefPtr<FrameNode>& menuButton)
         } else {
             appbarView->CreateServicePanel(true);
         }
-#endif
     };
     auto eventHub = menuButton->GetOrCreateGestureEventHub();
     if (eventHub) {
@@ -301,7 +294,6 @@ void AppBarView::DestroyServicePanel()
 
 void AppBarView::CreateServicePanel(bool firstTry)
 {
-#ifndef PREVIEW
     if (Keels::Ace::SystemProperties::GetAtomicServiceBundleName().empty() &&
         Keels::Ace::AppBarHelper::QueryAppGalleryBundleName().empty()) {
         LOGE("UIExtension BundleName is empty.");
@@ -342,7 +334,6 @@ void AppBarView::CreateServicePanel(bool firstTry)
         params["module"].c_str());
     ModalUIExtensionConfig config;
     sessionId_ = overlayManager->CreateModalUIExtension(wantWrap, callbacks, config);
-#endif
 }
 
 void AppBarView::InitUIExtensionNode(const RefPtr<FrameNode>& uiExtNode)

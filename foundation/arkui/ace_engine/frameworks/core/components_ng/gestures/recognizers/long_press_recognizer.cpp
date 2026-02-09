@@ -140,7 +140,7 @@ void LongPressRecognizer::HandleTouchDownEvent(const TouchEvent& event)
         return;
     }
     int32_t curDuration = duration_;
-#if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
+#if defined(OHOS_STANDARD_SYSTEM)
     if (!IsPostEventResult()) {
         int64_t currentTimeStamp = GetSysTimestamp();
         int64_t eventTimeStamp = static_cast<int64_t>(event.time.time_since_epoch().count());

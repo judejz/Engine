@@ -91,10 +91,7 @@ std::string ImageFileCache::GetImageCacheFilePath(const std::string& url)
 std::string ImageFileCache::ConstructCacheFilePath(const std::string& fileName)
 {
     std::shared_lock<std::shared_mutex> lock(cacheFilePathMutex_);
-#if !defined(PREVIEW)
-    return cacheFilePath_ + SLASH + fileName;
-#elif defined(MAC_PLATFORM) || defined(LINUX_PLATFORM)
-
+#if defined(MAC_PLATFORM) || defined(LINUX_PLATFORM)
     return "/tmp/" + fileName;
 #elif defined(WINDOWS_PLATFORM)
     char* pathvar = getenv("TEMP");

@@ -27,10 +27,6 @@
 #include "cj_page_router_abstract.h"
 #include "core/common/frontend.h"
 
-#if defined(PREVIEW)
-#include "adapter/preview/osal/response_data.h"
-#endif
-
 namespace Keels::Ace {
 
 class ACE_EXPORT CJFrontendAbstract : public Frontend {
@@ -157,10 +153,6 @@ public:
         std::function<void(int32_t)>&& callback);
     void ReplacePageWithCallback(const std::string& url, const std::string& params,
         CJPageRouterAbstract::RouterMode& mode, std::function<void(int32_t)>&& callback);
-
-#if defined(PREVIEW)
-    void TransferJsResponseDataPreview(int32_t callbackId, int32_t code, ResponseData responseData) const;
-#endif
 
 protected:
     friend class CJPageRouterAbstract;

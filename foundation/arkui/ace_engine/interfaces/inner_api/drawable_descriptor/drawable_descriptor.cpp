@@ -25,29 +25,14 @@
 #include "include/core/SkSamplingOptions.h"
 #include "third_party/cJSON/cJSON.h"
 
-#ifndef PREVIEW
 #include "image_source.h"
-#endif
 #include "include/core/SkImage.h"
 #include "include/core/SkRect.h"
 
-#ifdef PREVIEW
-#ifdef WINDOWS_PLATFORM
-#include <direct.h>
-#include <windows.h>
-#elif defined(MAC_PLATFORM)
-#include <mach-o/dyld.h>
-#else
-#include <unistd.h>
-#endif
-#endif
-
 namespace Keels::Ace::Napi {
 namespace {
-#ifndef PREVIEW
 const char DRAWABLEDESCRIPTOR_JSON_KEY_BACKGROUND[] = "background";
 const char DRAWABLEDESCRIPTOR_JSON_KEY_FOREGROUND[] = "foreground";
-#endif
 #ifdef USE_ROSEN_DRAWING
 constexpr float SIDE = 192.0f;
 constexpr float BADGED_SIDE_X = 21.0f;
@@ -72,17 +57,6 @@ const std::string DEFAULT_MASK = "ohos_icon_mask";
 
 // define for get resource path in preview scenes
 const static char PREVIEW_LOAD_RESOURCE_ID[] = "ohos_drawable_descriptor_path";
-#ifdef PREVIEW
-#ifdef WINDOWS_PLATFORM
-constexpr static char PREVIEW_LOAD_RESOURCE_PATH[] = "\\resources\\resources.index";
-#else
-constexpr static char PREVIEW_LOAD_RESOURCE_PATH[] = "/resources/resources.index";
-#endif
-
-#ifdef LINUX_PLATFORM
-const static size_t MAX_PATH_LEN = 255;
-#endif
-#endif
 inline bool IsNumber(const std::string& value)
 {
     if (value.empty()) {
@@ -113,7 +87,6 @@ DrawableItem LayeredDrawableDescriptor::PreGetDrawableItem(
 bool LayeredDrawableDescriptor::PreGetPixelMapFromJsonBuf(
     const std::shared_ptr<Global::Resource::ResourceManager>& resourceMgr, bool isBackground)
 {
-#ifndef PREVIEW
     cJSON* roots = cJSON_ParseWithLength(reinterpret_cast<const char*>(jsonBuf_.get()), len_);
 
     if (roots == nullptr) {
@@ -140,9 +113,6 @@ bool LayeredDrawableDescriptor::PreGetPixelMapFromJsonBuf(
     }
     cJSON_Delete(roots);
     return true;
-#else
-    return false;
-#endif
 }
 
 void LayeredDrawableDescriptor::InitialResource(const std::shared_ptr<Global::Resource::ResourceManager>& resourceMgr)
@@ -221,7 +191,6 @@ std::unique_ptr<Media::ImageSource> LayeredDrawableDescriptor::CreateImageSource
 
 bool LayeredDrawableDescriptor::GetPixelMapFromJsonBuf(bool isBackground)
 {
-#ifndef PREVIEW
     if ((isBackground && background_.has_value()) || (!isBackground && foreground_.has_value())) {
         return true;
     }
@@ -259,9 +228,6 @@ bool LayeredDrawableDescriptor::GetPixelMapFromJsonBuf(bool isBackground)
         foregroundItem_.data_.reset();
     }
     return true;
-#else
-    return false;
-#endif
 }
 
 bool LayeredDrawableDescriptor::GetDefaultMask()
@@ -719,36 +685,6 @@ std::string LayeredDrawableDescriptor::GetStaticMaskClipPath()
     }
 #else
     std::shared_ptr<Global::Resource::ResourceManager> resMgr(Global::Resource::CreateResourceManager());
-#endif
-#ifdef PREVIEW
-    std::string pathTmp = "";
-#ifdef WINDOWS_PLATFORM
-    char pathBuf[MAX_PATH];
-    _getcwd(pathBuf, MAX_PATH);
-    pathTmp = pathBuf;
-#elif defined(MAC_PLATFORM)
-    uint32_t size = 0;
-    _NSGetExecutablePath(nullptr, &size);
-
-    char pathBuf[size + 1];
-    if (_NSGetExecutablePath(pathBuf, &size) != 0) {
-        pathBuf[0] = '\0';
-        HILOGE("Failed, buffer too small!");
-    }
-    pathBuf[size] = '\0';
-
-    std::string previewFullPath = pathBuf;
-    size_t lastPathIdx = previewFullPath.find_last_of("\\/");
-    pathTmp = (lastPathIdx != std::string::npos) ? previewFullPath.substr(0, lastPathIdx) : "";
-#else
-    char pathBuf[MAX_PATH_LEN];
-    readlink("/proc/self/exe", pathBuf, MAX_PATH_LEN);
-    pathTmp = pathBuf;
-#endif
-    size_t lastPathSepLoc = pathTmp.find_last_of("\\/");
-    std::string path = (lastPathSepLoc != std::string::npos) ? pathTmp.substr(0, lastPathSepLoc) : "";
-    path += PREVIEW_LOAD_RESOURCE_PATH;
-    resMgr->AddResource(path.c_str());
 #endif
     resMgr->GetStringByName(PREVIEW_LOAD_RESOURCE_ID, data);
     return data;
