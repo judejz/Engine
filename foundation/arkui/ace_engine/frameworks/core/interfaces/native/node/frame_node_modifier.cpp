@@ -92,9 +92,8 @@ ArkUI_Bool InsertChildAfterInFrameNode(ArkUINodeHandle node, ArkUINodeHandle chi
     if (childNode->GetParent() != nullptr && childNode->GetParent() != currentNode) {
         return false;
     }
-    auto index = -1;
     auto* siblingNode = reinterpret_cast<UINode*>(sibling);
-    index = currentNode->GetChildIndex(Referenced::Claim<UINode>(siblingNode));
+    auto index = currentNode->GetChildIndex(Referenced::Claim<UINode>(siblingNode));
     currentNode->AddChild(Referenced::Claim<UINode>(childNode), index + 1);
     currentNode->MarkNeedFrameFlushDirty(NG::PROPERTY_UPDATE_MEASURE);
     return true;

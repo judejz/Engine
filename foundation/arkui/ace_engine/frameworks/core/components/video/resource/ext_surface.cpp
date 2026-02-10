@@ -170,7 +170,6 @@ void ExtSurface::OnSurfaceDestroyed()
 void* ExtSurface::AttachNativeWindow()
 {
     LOGI("AttachNativeWindow called.");
-    std::stringstream paramStream;
 
     void* nativeWindow = nullptr;
     CallSyncResRegisterMethod(
