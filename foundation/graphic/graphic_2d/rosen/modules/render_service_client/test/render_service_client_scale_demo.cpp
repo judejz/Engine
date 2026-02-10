@@ -52,7 +52,6 @@ public:
     RsSurfaceNodeScaleTestDemo()
     {
 #ifdef ACE_ENABLE_GPU
-        renderContext_ = std::make_unique<RenderContext>();
         renderContext_->InitializeEglContext();
 #endif // ACE_ENABLE_GPU
 
@@ -108,12 +107,10 @@ public:
             // default pivot: center
             float pivotX = 0.5f; // centerX: 0.5
             float pivotY = 0.5f; // centerY: 0.5
-            std::string pivotInfo;
             // make pivot to start point if (i % 2 == 0)
             if (i % 2 == 0) {
                 pivotX = 0.0f;
                 pivotY = 0.0f;
-                pivotInfo = "Pivot: start(0, 0)";
             }
             surfaceNode_->SetPivot(pivotX, pivotY);
             RSTransaction::FlushImplicitTransaction();
@@ -139,11 +136,11 @@ public:
 
 private:
 #ifdef ACE_ENABLE_GPU
-    std::unique_ptr<RenderContext> renderContext_;
+    std::unique_ptr<RenderContext> renderContext_ = std::make_unique<RenderContext>();
 #endif // ACE_ENABLE_GPU
 
-    sptr<Window> window_;
-    std::shared_ptr<RSSurfaceNode> surfaceNode_;
+    sptr<Window> window_ = nullptr;
+    std::shared_ptr<RSSurfaceNode> surfaceNode_ = nullptr;
 };
 } // namespace Test
 } // namespace Rosen

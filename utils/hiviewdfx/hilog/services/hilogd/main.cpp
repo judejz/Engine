@@ -79,9 +79,8 @@ static bool WriteStringToFile(int fd, const std::string& content)
 static bool WriteStringToFile(const std::string& content, const std::string& filePath)
 {
     int ret = WaitingToDo(WAITING_DATA_MS, filePath, [](const string &path) {
-        int fd;
         if (!access(path.c_str(), W_OK)) {
-            fd = open(path.c_str(), O_WRONLY | O_CLOEXEC);
+            int fd = open(path.c_str(), O_WRONLY | O_CLOEXEC);
             if (fd >= 0) {
                 close(fd);
                 return RET_SUCCESS;

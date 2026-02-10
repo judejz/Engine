@@ -1831,7 +1831,7 @@ void ListPattern::SetChainAnimation()
     if (Negative(space)) {
         space = CHAIN_INTERVAL_DEFAULT.ConvertToPx();
     }
-    if (!chainAnimation_ || (chainAnimation_ && space != chainAnimation_->GetSpace())) {
+    if (!chainAnimation_ || space != chainAnimation_->GetSpace()) {
         springProperty_ =
             AceType::MakeRefPtr<SpringProperty>(CHAIN_SPRING_MASS, CHAIN_SPRING_STIFFNESS, CHAIN_SPRING_DAMPING);
         if (chainAnimationOptions_.has_value()) {
