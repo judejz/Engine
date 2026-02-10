@@ -45,7 +45,7 @@
 
 const int SECOND_TO_NANO = 1000000000;
 
-void TestBase::SetFileName(std::string fileName)
+void TestBase::SetFileName(const std::string& fileName)
 {
     fileName_ = fileName;
 }

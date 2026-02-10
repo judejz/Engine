@@ -130,10 +130,10 @@ static std::shared_ptr<Drawing::DrawCmdList> MakePiexlMapDrawCmdList(
     std::shared_ptr<Drawing::DrawCmdList>& recording, RSDrawingContext& ctx)
 {
     static constexpr size_t LONGTEXT_WATER_LINE = 20;
-    static constexpr float OFFSET_COORDANATE = 0.5f;
     std::shared_ptr<Drawing::DrawCmdList> pixelMapDrawCmdList = nullptr;
     if (recording->GetOpItemSize() > LONGTEXT_WATER_LINE && recording->CountTextBlobNum() > LONGTEXT_WATER_LINE) {
         RS_TRACE_NAME("enter long text GPU render.");
+        static constexpr float OFFSET_COORDANATE = 0.5f;
         int32_t width = static_cast<int32_t>(ctx.width + OFFSET_COORDANATE);
         int32_t height = static_cast<int32_t>(ctx.height + OFFSET_COORDANATE);
         Media::InitializationOptions options;

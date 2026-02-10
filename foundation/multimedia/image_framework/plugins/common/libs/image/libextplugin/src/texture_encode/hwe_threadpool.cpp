@@ -23,7 +23,6 @@ static void HWE_Free(HWE_ThreadPool* p)
     if (p != nullptr) {
         RecordFreeMemCount();
         free(p);
-        p = nullptr;
     }
 }
 
@@ -71,9 +70,8 @@ static int32_t* HWE_ThreadPoolWorkerFunc(int32_t* pool)
         HWE_PthreadMutexUnLock(&jobQ->lock);
 
         (void)jobNode->func(jobNode->funcArg); // doing job
-        if (jobNode) {
-            free(jobNode) jobNode = nullptr;
-        }
+        free(jobNode);
+        jobNode = nullptr;
 
         HWE_PthreadMutexLock(&jobQ->lock);
         threadPool->busyThreadCount--; // job done, go to idle, busy thread count decrease

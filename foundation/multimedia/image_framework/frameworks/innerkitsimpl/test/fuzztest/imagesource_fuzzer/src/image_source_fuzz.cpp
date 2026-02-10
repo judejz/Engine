@@ -157,8 +157,8 @@ void CreateIncrementalPixelMapFuzz(const uint8_t* data, size_t size)
     uint32_t errorCode;
     auto imagesource = Media::ImageSource::CreateImageSource(pathName, opts, errorCode);
     Media ::DecodeOptions dopts;
-    uint32_t index = 1;
     if (imagesource != nullptr) {
+        uint32_t index = 1;
         imagesource->CreateIncrementalPixelMap(index, dopts, errorCode);
     }
     close(fd);

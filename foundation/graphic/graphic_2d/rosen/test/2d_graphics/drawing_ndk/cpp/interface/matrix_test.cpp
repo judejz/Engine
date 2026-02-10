@@ -115,8 +115,7 @@ void MatrixPreRotate::OnTestPerformance(Keels_Drawing_Canvas* canvas)
         Keels_Drawing_MatrixPreRotate(pMatrix, 90, 1, 0);                  // 90, 1矩阵角度和坐标
     };
     // 观察pMatrix转换后与matrix是否一样.来判断Keels_Drawing_MatrixPreRotate接口是否调用成功
-    bool result = false;
-    result = Keels_Drawing_MatrixIsEqual(pMatrix, matrix);
+    bool result = Keels_Drawing_MatrixIsEqual(pMatrix, matrix);
     if (result == true) {
         DRAWING_LOGI("The Keels_Drawing_MatrixPreRotate interface returns a value of true,result=%{public}s",
             result ? "true" : "false");
@@ -144,8 +143,7 @@ void MatrixPostScale::OnTestPerformance(Keels_Drawing_Canvas* canvas)
         Keels_Drawing_MatrixPostScale(pMatrix, 4, 6, 5, 7);                // 4, 6, 5, 7缩放比例因子和坐标
     };
     // 观察pMatrix转换后与matrix是否一样.来判断Keels_Drawing_MatrixPostScale接口是否调用成功
-    bool result = false;
-    result = Keels_Drawing_MatrixIsEqual(pMatrix, matrix);
+    bool result = Keels_Drawing_MatrixIsEqual(pMatrix, matrix);
     if (result == true) {
         DRAWING_LOGI("The Keels_Drawing_MatrixPostScale interface returns a value of true,result=%{public}s",
             result ? "true" : "false");
@@ -173,8 +171,7 @@ void MatrixPostTranslate::OnTestPerformance(Keels_Drawing_Canvas* canvas)
         Keels_Drawing_MatrixPostTranslate(pMatrix, 2, 4);                  // 2, 4平移距离
     }
     // 观察pMatrix转换后与matrix是否一样.来判断Keels_Drawing_MatrixPostTranslate接口是否调用成功
-    bool result = false;
-    result = Keels_Drawing_MatrixIsEqual(pMatrix, matrix);
+    bool result = Keels_Drawing_MatrixIsEqual(pMatrix, matrix);
     if (result == true) {
         DRAWING_LOGI("The Keels_Drawing_MatrixPostTranslate interface returns a value of true,result=%{public}s",
             result ? "true" : "false");
