@@ -416,7 +416,6 @@ std::string TextClockPattern::ParseDateTime(const std::string& dateTimeValue, in
 void TextClockPattern::ParseInputFormat()
 {
     std::string inputFormat = GetFormat();
-    std::vector<std::string> formatSplitter;
     auto i = 0;
     auto j = 0;
     auto len = static_cast<int32_t>(inputFormat.length());
@@ -513,7 +512,6 @@ void TextClockPattern::GetDateTimeIndex(const char& element, TextClockFormatElem
 
 std::string TextClockPattern::GetAmPm(int32_t hour)
 {
-    std::string language = Localization::GetInstance()->GetLanguage();
     std::string curAmPm = "";
     std::vector<std::string> amPmStrings = Localization::GetInstance()->GetAmPmStrings();
     if (amPmStrings.size() < SIZE_OF_AM_PM_STRING) {

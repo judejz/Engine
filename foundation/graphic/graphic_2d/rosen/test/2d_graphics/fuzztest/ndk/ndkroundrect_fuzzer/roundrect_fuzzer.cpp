@@ -51,8 +51,7 @@ void NativeDrawingRoundRectTest001(const uint8_t* data, size_t size)
     uint32_t cornerPos = GetObject<uint32_t>();
     Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(left, top, right, bottom);
 
-    Keels_Drawing_RoundRect* roundRect = Keels_Drawing_RoundRectCreate(nullptr, xRad, yRad);
-    roundRect = Keels_Drawing_RoundRectCreate(rect, xRad, yRad);
+    Keels_Drawing_RoundRect* roundRect = Keels_Drawing_RoundRectCreate(rect, xRad, yRad);
 
     Keels_Drawing_Corner_Radii radiusXY = { GetObject<float>(), GetObject<float>() };
     Keels_Drawing_RoundRectSetCorner(

@@ -73,9 +73,9 @@ std::string FormatString(const char *fmt, va_list args)
         va_copy(tmpArgs, args);
         int nLength = vsnprintf(nullptr, 0, fmt, tmpArgs); // compute buffer size
         va_end(tmpArgs);
-        std::vector<char> vBuffer(nLength + 1, '\0');
-        int nWritten = vsnprintf_s(&vBuffer[0], nLength + 1, nLength, fmt, args);
-        if (nWritten > 0) {
+            std::vector<char> vBuffer(nLength + 1, '\0');
+            int nWritten = vsnprintf_s(&vBuffer[0], nLength + 1, nLength, fmt, args);
+            if (nWritten > 0) {
             strResult = &vBuffer[0];
         }
     }
@@ -140,12 +140,11 @@ bool parseArgs(const std::string &inputOutputValue, va_list args,
     std::string::const_iterator end = inputOutputValue.end();
     std::smatch matches;
     size_t matchCount = 0;
-    int prefixLength = 0;
     int offset = 2;
     std::vector<std::pair<int, std::string>> paramsWithOutNum;
     std::vector<std::pair<int, std::string>> paramsWithNum;
     while (std::regex_search(start, end, matches, PLACEHOLDER_MATCHING_RULES)) {
-        prefixLength = matches[MATCHE_INDEX_WHOLE_STRING].first - inputOutputValue.begin();
+        int prefixLength = matches[MATCHE_INDEX_WHOLE_STRING].first - inputOutputValue.begin();
         if (matches[1].length() != 0) {
             start = inputOutputValue.begin() + prefixLength + offset;
             continue;
@@ -300,10 +299,9 @@ bool ReplacePlaceholderWithParams(std::string &inputOutputValue, const ResConfig
     std::string::const_iterator end = inputOutputValue.end();
     std::smatch matches;
     size_t matchCount = 0;
-    int prefixLength = 0;
     
     while (std::regex_search(start, end, matches, PLACEHOLDER_MATCHING_RULES)) {
-        prefixLength = matches[MATCHE_INDEX_WHOLE_STRING].first - inputOutputValue.begin();
+        int prefixLength = matches[MATCHE_INDEX_WHOLE_STRING].first - inputOutputValue.begin();
         // Matched to %%, replace it with %
         if (matches[MATCHE_INDEX_DOUBLE_PERCENT].length() != 0) {
             inputOutputValue.erase(matches[MATCHE_INDEX_DOUBLE_PERCENT].first);

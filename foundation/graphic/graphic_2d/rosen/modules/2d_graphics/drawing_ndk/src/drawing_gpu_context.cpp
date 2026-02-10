@@ -46,5 +46,4 @@ void Keels_Drawing_GpuContextDestroy(Keels_Drawing_GpuContext* cGpuContext)
         return;
     }
     delete CastToGPUContext(cGpuContext);
-    cGpuContext = nullptr;
 }

@@ -914,22 +914,16 @@ OffsetF PatternLockModifier::GetPointEndByCellCenter() const
 
 void PatternLockModifier::SetCircleClip(RSCanvas& canvas)
 {
-    int32_t x = 0;
-    int32_t y = 0;
-    int32_t index = 0;
     OffsetF center;
-    float backgroundCircleRadius = 0.0f;
-    float activeCircleRadius = 0.0f;
-    float clipRadius = 0.0f;
     RSPath path;
     for (const auto& point : choosePoint_) {
-        x = point.GetColumn();
-        y = point.GetRow();
+        int32_t x = point.GetColumn();
+        int32_t y = point.GetRow();
         center = GetCircleCenterByXY(offset_->Get(), x, y);
-        index = (x - 1) * PATTERN_LOCK_COL_COUNT + y - 1;
-        backgroundCircleRadius = GetBackgroundCircleRadius(index);
-        activeCircleRadius = GetActiveCircleRadius(index);
-        clipRadius = backgroundCircleRadius > activeCircleRadius ? backgroundCircleRadius : activeCircleRadius;
+        int32_t index = (x - 1) * PATTERN_LOCK_COL_COUNT + y - 1;
+        float backgroundCircleRadius = GetBackgroundCircleRadius(index);
+        float activeCircleRadius = GetActiveCircleRadius(index);
+        float clipRadius = backgroundCircleRadius > activeCircleRadius ? backgroundCircleRadius : activeCircleRadius;
         path.AddCircle(center.GetX(), center.GetY(), clipRadius);
     }
     canvas.ClipPath(path, RSClipOp::DIFFERENCE, true);
