@@ -46,5 +46,3 @@ void PipelineInitializer::SetUVLoop(uv_loop_t* loop)
     g_loop = loop;
 }
 } // namespace Keels::Ace::Platform
-
-#endif
