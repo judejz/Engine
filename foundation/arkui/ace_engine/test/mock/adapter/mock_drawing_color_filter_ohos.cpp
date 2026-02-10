@@ -35,7 +35,7 @@ RefPtr<DrawingColorFilter> DrawingColorFilter::CreateDrawingColorFilterFromNativ
 
 void* DrawingColorFilterOhos::GetDrawingColorFilterSptrAddr()
 {
-    auto colorFilter = std::make_shared<RSColorFilter>();
-    return static_cast<void*>(&colorFilter);
+    auto* colorFilter = new std::shared_ptr<RSColorFilter>(std::make_shared<RSColorFilter>());
+    return static_cast<void*>(colorFilter);
 }
 } // namespace Keels::Ace

@@ -437,8 +437,6 @@ void ScrollBar::CalcReservedHeight()
     float endRadius = 0.0;
     float barMargin = 0.0;
     float padding = 0.0;
-    float startRadiusHeight = 0.0;
-    float endRadiusHeight = 0.0;
     switch (positionMode_) {
         case PositionMode::LEFT:
             startRadius = hostBorderRadius_.radiusTopLeft.value_or(Dimension()).ConvertToPx();
@@ -468,14 +466,14 @@ void ScrollBar::CalcReservedHeight()
     if (LessOrEqual(startRadius, barMargin)) {
         startReservedHeight_ = Dimension(0.0, DimensionUnit::PX);
     } else {
-        startRadiusHeight = startRadius - std::sqrt(2 * padding * startRadius - padding * padding);
+        float startRadiusHeight = startRadius - std::sqrt(2 * padding * startRadius - padding * padding);
         startReservedHeight_ = Dimension(startRadiusHeight + (startRadius / barMargin), DimensionUnit::PX);
     }
 
     if (LessOrEqual(endRadius, barMargin)) {
         endReservedHeight_ = Dimension(0.0, DimensionUnit::PX);
     } else {
-        endRadiusHeight = endRadius - std::sqrt(2 * padding * endRadius - padding * padding);
+        float endRadiusHeight = endRadius - std::sqrt(2 * padding * endRadius - padding * padding);
         endReservedHeight_ = Dimension(endRadiusHeight + (endRadius / barMargin), DimensionUnit::PX);
     }
     FlushBarWidth();

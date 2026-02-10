@@ -58,10 +58,6 @@ constexpr int32_t SLEEP_TIME = 100;
 struct ImageSize {
     int32_t width = 0;
     int32_t height = 0;
-    float dstWidth = 0;
-    float dstHeight = 0;
-    const uint32_t color = 0;
-    uint32_t dst = 0;
 };
 
 static const std::string IMAGE_INPUT_JPG_PATH1 = "/data/local/tmp/800-500.jpg";
@@ -138,14 +134,17 @@ bool ReadFile(void* chOrg, std::string path, int32_t totalsize, int32_t srcNum)
     if (srcNum == 0) {
         size_t bytesOrg = fread(chOrg, sizeof(uint8_t), static_cast<size_t>(totalsize), fileOrg);
         if (bytesOrg < static_cast<size_t>(totalsize)) {
+            fclose(fileOrg);
             return false;
         }
     } else {
         size_t bytesOrg = fread(chOrg, sizeof(uint16_t), static_cast<size_t>(totalsize), fileOrg);
         if (bytesOrg < static_cast<size_t>(totalsize)) {
+            fclose(fileOrg);
             return false;
         }
     }
+    fclose(fileOrg);
     return true;
 }
 
