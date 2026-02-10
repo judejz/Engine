@@ -50,10 +50,9 @@ void ListItemGroupPaintMethod::UpdateDividerList(
     int32_t laneIdx = 0;
     bool isFirstItem = (itemPosition_.begin()->first == 0);
     std::list<int32_t> lastLineIndex;
-    bool nextIsPressed = false;
     for (const auto& child : itemPosition_) {
         auto nextId = child.first - dgInfo.lanes;
-        nextIsPressed = nextId < 0 ? child.second.isPressed : itemPosition_[nextId].isPressed;
+        bool nextIsPressed = nextId < 0 ? child.second.isPressed : itemPosition_[nextId].isPressed;
         if (!isFirstItem && !(child.second.isPressed || nextIsPressed)) {
             float mainPos = child.second.startPos - dgInfo.halfSpaceWidth;
             float crossPos =

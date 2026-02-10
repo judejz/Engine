@@ -694,7 +694,6 @@ void SwiperLayoutAlgorithm::LayoutForward(LayoutWrapper* layoutWrapper, const La
     Axis axis, int32_t startIndex, float startPos)
 {
     float currentEndPos = startPos;
-    float currentStartPos = 0.0f;
     float endMainPos = overScrollFeature_ ? std::max(startPos + contentMainSize_, endMainPos_) : endMainPos_;
     if (targetIndex_) {
         endMainPos = Infinity<float>();
@@ -708,7 +707,7 @@ void SwiperLayoutAlgorithm::LayoutForward(LayoutWrapper* layoutWrapper, const La
         marginValue += prevMargin_;
     }
     do {
-        currentStartPos = currentEndPos;
+        float currentStartPos = currentEndPos;
         auto result =
             LayoutForwardItem(layoutWrapper, layoutConstraint, axis, currentIndex, currentStartPos, currentEndPos);
         if (!result) {
@@ -827,7 +826,6 @@ void SwiperLayoutAlgorithm::LayoutBackward(
     LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, Axis axis, int32_t endIndex, float endPos)
 {
     float currentStartPos = endPos;
-    float currentEndPos = 0.0f;
     float startMainPos = overScrollFeature_ ? std::min(endPos - contentMainSize_, startMainPos_) : startMainPos_;
     if (targetIndex_) {
         startMainPos = -Infinity<float>();
@@ -838,7 +836,7 @@ void SwiperLayoutAlgorithm::LayoutBackward(
     CHECK_NULL_VOID(swiperLayoutProperty);
     float adjustStartMainPos = 0.0f;
     do {
-        currentEndPos = currentStartPos;
+        float currentEndPos = currentStartPos;
         auto result =
             LayoutBackwardItem(layoutWrapper, layoutConstraint, axis, currentIndex, currentEndPos, currentStartPos);
         if (!result) {
