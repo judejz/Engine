@@ -490,8 +490,7 @@ void CalendarPaintMethod::PaintDay(
     Rect boxRect { offset.GetX(), offset.GetY(), dayWidth_, gregorianDayHeight_ };
     Rect textRect;
 
-    auto dayStr = std::to_string(day.day);
-    dayStr = Localization::GetInstance()->NumberFormat(day.day);
+    auto dayStr = Localization::GetInstance()->NumberFormat(day.day);
     DrawCalendarText(&canvas, dayStr, textStyle, boxRect, textRect);
 
     // Paint off and work mark value.
