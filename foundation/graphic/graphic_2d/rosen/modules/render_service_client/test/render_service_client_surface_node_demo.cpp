@@ -132,8 +132,7 @@ void Init(std::shared_ptr<RSUIDirector> rsUiDirector, int width, int height)
     }
     RegisterTable(player);
     std::shared_ptr<Keels::Ace::MediaCallback> cb = std::make_shared<Keels::Ace::MediaCallback>();
-    int32_t media_ret = -1;
-    media_ret = player->SetPlayerCallback(cb);
+    int32_t media_ret = player->SetPlayerCallback(cb);
     if (media_ret != 0) {
         cout << "SetPlayerCallback fail" << endl;
     }

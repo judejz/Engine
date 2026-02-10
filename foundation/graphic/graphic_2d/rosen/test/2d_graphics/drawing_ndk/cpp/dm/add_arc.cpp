@@ -92,6 +92,7 @@ void AddArcMeas::OnTestFunction(Keels_Drawing_Canvas* canvas)
 }
 
 AddArc::AddArc()
+    : fRotate(0.0f)
 {
     bitmapWidth_ = 1040;  // 1040宽度
     bitmapHeight_ = 1040; // 1040高度

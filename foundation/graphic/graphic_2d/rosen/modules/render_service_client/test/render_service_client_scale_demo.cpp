@@ -50,9 +50,11 @@ float GetRandomScale()
 class RsSurfaceNodeScaleTestDemo {
 public:
     RsSurfaceNodeScaleTestDemo()
+#ifdef ACE_ENABLE_GPU
+        : renderContext_(std::make_unique<RenderContext>())
+#endif
     {
 #ifdef ACE_ENABLE_GPU
-        renderContext_ = std::make_unique<RenderContext>();
         renderContext_->InitializeEglContext();
 #endif // ACE_ENABLE_GPU
 
@@ -108,12 +110,10 @@ public:
             // default pivot: center
             float pivotX = 0.5f; // centerX: 0.5
             float pivotY = 0.5f; // centerY: 0.5
-            std::string pivotInfo;
             // make pivot to start point if (i % 2 == 0)
             if (i % 2 == 0) {
                 pivotX = 0.0f;
                 pivotY = 0.0f;
-                pivotInfo = "Pivot: start(0, 0)";
             }
             surfaceNode_->SetPivot(pivotX, pivotY);
             RSTransaction::FlushImplicitTransaction();

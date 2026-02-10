@@ -170,12 +170,14 @@ int32_t OH_ArkUI_GetDrawableDescriptorFromNapiValue(
         new Keels_ArkUI_DrawableDescriptor { nullptr, nullptr, 0, nullptr, nullptr, nullptr, nullptr };
     auto* descriptor = reinterpret_cast<Keels::Ace::Napi::DrawableDescriptor*>(objectNapi);
     if (!descriptor) {
+        delete drawable;
         return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
     auto drawableType = descriptor->GetDrawableType();
     if (drawableType == Keels::Ace::Napi::DrawableDescriptor::DrawableType::ANIMATED) {
         auto* animatedDrawable = static_cast<Keels::Ace::Napi::AnimatedDrawableDescriptor*>(descriptor);
         if (!animatedDrawable) {
+            delete drawable;
             return Keels::Ace::ERROR_CODE_PARAM_INVALID;
         }
         int32_t duration = animatedDrawable->GetDuration();

@@ -556,9 +556,7 @@ void PointerEvent::SetButtonPressed(int32_t buttonId)
 
 void PointerEvent::DeleteReleaseButton(int32_t buttonId)
 {
-    if (pressedButtons_.find(buttonId) != pressedButtons_.end()) {
-        pressedButtons_.erase(buttonId);
-    }
+    pressedButtons_.erase(buttonId);
 }
 
 void PointerEvent::ClearButtonPressed()
