@@ -183,15 +183,13 @@ int FontParser::ParseCmapTable(std::shared_ptr<Drawing::Typeface> typeface, Font
         LOGSO_FUNC_LINE(ERROR) << "haven't cmap";
         return FAILED;
     }
-    std::unique_ptr<char[]> tableData = nullptr;
-    tableData = std::make_unique<char[]>(size);
+    std::unique_ptr<char[]> tableData = std::make_unique<char[]>(size);
     auto retTableData = typeface->GetTableData(tag, 0, size, tableData.get());
     if (size != retTableData) {
         LOGSO_FUNC_LINE(ERROR) << "get table data failed size: " << size << ", ret: " << retTableData;
         return FAILED;
     }
-    hb_blob_t* hblob = nullptr;
-    hblob = hb_blob_create(
+    hb_blob_t* hblob = hb_blob_create(
         reinterpret_cast<const char*>(tableData.get()), size, HB_MEMORY_MODE_WRITABLE, tableData.get(), nullptr);
     if (hblob == nullptr) {
         LOGSO_FUNC_LINE(ERROR) << "hblob is nullptr";
@@ -214,15 +212,13 @@ int FontParser::ParseNameTable(std::shared_ptr<Drawing::Typeface> typeface, Font
         LOGSO_FUNC_LINE(ERROR) << "haven't name";
         return FAILED;
     }
-    std::unique_ptr<char[]> tableData = nullptr;
-    tableData = std::make_unique<char[]>(size);
+    std::unique_ptr<char[]> tableData = std::make_unique<char[]>(size);
     auto retTableData = typeface->GetTableData(tag, 0, size, tableData.get());
     if (size != retTableData) {
         LOGSO_FUNC_LINE(ERROR) << "get table data failed size: " << size << ", ret: " << retTableData;
         return FAILED;
     }
-    hb_blob_t* hblob = nullptr;
-    hblob = hb_blob_create(
+    hb_blob_t* hblob = hb_blob_create(
         reinterpret_cast<const char*>(tableData.get()), size, HB_MEMORY_MODE_WRITABLE, tableData.get(), nullptr);
     if (hblob == nullptr) {
         LOGSO_FUNC_LINE(ERROR) << "hblob is nullptr";
@@ -249,15 +245,13 @@ int FontParser::ParsePostTable(std::shared_ptr<Drawing::Typeface> typeface, Font
         LOGSO_FUNC_LINE(ERROR) << "haven't post";
         return FAILED;
     }
-    std::unique_ptr<char[]> tableData = nullptr;
-    tableData = std::make_unique<char[]>(size);
+    std::unique_ptr<char[]> tableData = std::make_unique<char[]>(size);
     auto retTableData = typeface->GetTableData(tag, 0, size, tableData.get());
     if (size != retTableData) {
         LOGSO_FUNC_LINE(ERROR) << "get table data failed size: " << size << ", ret: " << retTableData;
         return FAILED;
     }
-    hb_blob_t* hblob = nullptr;
-    hblob = hb_blob_create(
+    hb_blob_t* hblob = hb_blob_create(
         reinterpret_cast<const char*>(tableData.get()), size, HB_MEMORY_MODE_WRITABLE, tableData.get(), nullptr);
     if (hblob == nullptr) {
         LOGSO_FUNC_LINE(ERROR) << "hblob is nullptr";
@@ -437,7 +431,7 @@ std::unique_ptr<FontParser::FontDescriptor> FontParser::ParseFontDescriptor(
 }
 
 std::unique_ptr<FontParser::FontDescriptor> FontParser::GetVisibilityFontByName(
-    const std::string& fontName, const std::string locale)
+    const std::string& fontName, const std::string& locale)
 {
     return ParseFontDescriptor(fontName, GetLanguageId(locale));
 }

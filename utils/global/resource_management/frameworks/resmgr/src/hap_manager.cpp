@@ -551,7 +551,7 @@ std::vector<std::string> HapManager::GetResourcePaths()
     return result;
 }
 
-std::string GetImageType(const std::string fileName)
+std::string GetImageType(const std::string& fileName)
 {
     auto pos = fileName.find_last_of('.');
     std::string imgType;
