@@ -88,14 +88,6 @@ public:
         bottom_ = borderEdge;
     }
 
-    void SetBorderImageEdge(const BorderImageEdge& borderImageEdge)
-    {
-        borderImageLeft_ = borderImageEdge;
-        borderImageTop_ = borderImageEdge;
-        borderImageRight_ = borderImageEdge;
-        borderImageBottom_ = borderImageEdge;
-    }
-
     void SetTopLeftRadius(const Radius& topLeftRadius)
     {
         topLeftRadius_ = topLeftRadius;

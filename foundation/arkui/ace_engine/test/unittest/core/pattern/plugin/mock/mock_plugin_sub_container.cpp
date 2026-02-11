@@ -20,11 +20,6 @@ namespace {
 constexpr char DECLARATIVE_ARK_ENGINE_SHARED_LIB[] = "libace_engine_declarative_ark.z.so";
 } // namespace
 
-const char* GetDeclarativeSharedLibrary()
-{
-    return DECLARATIVE_ARK_ENGINE_SHARED_LIB;
-}
-
 void PluginSubContainer::Initialize() {}
 
 void PluginSubContainer::Destroy() {}
