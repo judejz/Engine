@@ -352,8 +352,7 @@ void DataPanelModifier::PaintLinearProgress(DrawingContext& context, OffsetF off
         ++segmentSize;
     }
 
-    float scaleMaxValue = 0.0f;
-    scaleMaxValue = (totalWidth - segmentSize * spaceWidth) / max_->Get();
+    float scaleMaxValue = (totalWidth - segmentSize * spaceWidth) / max_->Get();
 
     auto widthSegment = offset.GetX();
     auto firstSegmentWidth = values_[0]->Get() * scaleMaxValue;

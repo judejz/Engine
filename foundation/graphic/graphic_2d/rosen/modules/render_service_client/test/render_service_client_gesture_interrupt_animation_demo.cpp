@@ -83,17 +83,6 @@ public:
         return currentTranslateValue_;
     }
 
-    bool SetTranslateCallBack()
-    {
-        if (!translate_) {
-            return false;
-        }
-
-        // add callback for each frame
-        translate_->SetUpdateCallback([&](Vector2f vec) { currentTranslateValue_ = vec; });
-        return true;
-    }
-
     Vector2f currentTranslateValue_ = Vector2f(0.0f, 0.0f);
 
 private:
