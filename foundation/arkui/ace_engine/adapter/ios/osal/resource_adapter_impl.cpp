@@ -217,8 +217,6 @@ RefPtr<ThemeStyle> ResourceAdapterImpl::GetTheme(int32_t themeId)
     if (!ret) {
         ret = resourceManager_->GetThemeById(OHOS_THEME_ID, theme->rawAttrs_);
     }
-    std::string OHFlag = "ohos_"; // fit with resource/base/theme.json and pattern.json
-
     auto patter = GetPatternMap(resourceManager_.get());
     theme->patternAttrs_ = std::move(*patter);
     patter->clear();

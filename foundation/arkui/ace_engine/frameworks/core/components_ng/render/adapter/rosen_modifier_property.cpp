@@ -51,29 +51,6 @@ void AddOrChangeSkewModifier(std::shared_ptr<Rosen::RSNode>& rsNode, std::shared
     }
 }
 
-void AddOrChangePivotModifier(std::shared_ptr<Rosen::RSNode>& rsNode, std::shared_ptr<Rosen::RSPivotModifier>& modifier,
-    std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value)
-{
-    bool isCreate = CreateOrSetModifierValue(property, value);
-    if (isCreate) {
-        CHECK_NULL_VOID(rsNode);
-        modifier = std::make_shared<Rosen::RSPivotModifier>(property);
-        rsNode->AddModifier(modifier);
-    }
-}
-
-void AddOrChangeTranslateZModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSTranslateZModifier>& modifier,
-    std::shared_ptr<Rosen::RSAnimatableProperty<float>>& property, const float value)
-{
-    bool isCreate = CreateOrSetModifierValue(property, value);
-    if (isCreate) {
-        CHECK_NULL_VOID(rsNode);
-        modifier = std::make_shared<Rosen::RSTranslateZModifier>(property);
-        rsNode->AddModifier(modifier);
-    }
-}
-
 void AddOrChangePerspectiveModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
     std::shared_ptr<Rosen::RSPerspModifier>& modifier,
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value)
