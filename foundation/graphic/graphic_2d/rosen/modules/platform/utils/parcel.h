@@ -729,15 +729,6 @@ public:
 
 protected:
     /**
-     * @brief Record position of the written object, which are represented by
-     * offset from the beginning of the data region.
-     *
-     * @param offset Specific position.
-     * @return Return True on success, or false if any error occur.
-     */
-    bool WriteObjectOffset(binder_size_t offset);
-
-    /**
      * @brief Ensure number of the written objects is lower than the capacity of
      * objects.
      *
@@ -745,8 +736,6 @@ protected:
      *
      * @return Return True on success, or false if any error occur.
      */
-    bool EnsureObjectsCapacity();
-
 private:
     DISALLOW_COPY_AND_MOVE(Parcel);
     template<typename T>
@@ -767,13 +756,9 @@ private:
         return (((size + SIZE_OFFSET) & (~SIZE_OFFSET)) - size);
     }
 
-    size_t CalcNewCapacity(size_t minCapacity);
-
     bool WriteDataBytes(const void* data, size_t size);
 
     void WritePadBytes(size_t padded);
-
-    bool EnsureWritableCapacity(size_t desireCapacity);
 
     bool WriteParcelableOffset(size_t offset);
 
