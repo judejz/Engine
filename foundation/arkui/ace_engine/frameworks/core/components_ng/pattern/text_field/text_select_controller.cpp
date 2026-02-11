@@ -283,7 +283,6 @@ std::pair<int32_t, int32_t> TextSelectController::GetSelectRangeByOffset(const O
 
 std::pair<int32_t, int32_t> TextSelectController::GetSelectParagraphByOffset(const Offset& localOffset)
 {
-    std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> converter;
     std::pair<int32_t, int32_t> err(-1, -1);
     CHECK_NULL_RETURN(paragraph_ && !contentController_->IsEmpty(), err);
     int32_t start = 0;
@@ -298,9 +297,8 @@ std::pair<int32_t, int32_t> TextSelectController::GetSelectParagraphByOffset(con
     CHECK_NULL_RETURN(pattern, err);
     auto textFiled = DynamicCast<TextFieldPattern>(pattern);
     CHECK_NULL_RETURN(textFiled, err);
-    bool smartSelect = false;
     if (!textFiled->IsUsingMouse()) {
-        smartSelect = AdjustWordSelection(pos, start, end, localOffset);
+        AdjustWordSelection(pos, start, end, localOffset);
     }
 
     GetSubParagraphByOffset(pos, start, end);
