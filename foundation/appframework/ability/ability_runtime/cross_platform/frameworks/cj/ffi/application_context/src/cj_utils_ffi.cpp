@@ -58,7 +58,7 @@ char** VectorToCArrString(const std::vector<std::string>& vec)
     return result;
 }
 
-int32_t ConvertColorMode(std::string colormode)
+int32_t ConvertColorMode(const std::string& colormode)
 {
     auto resolution = -1;
     static const std::vector<std::pair<std::string, int32_t>> resolutions = {
@@ -74,7 +74,7 @@ int32_t ConvertColorMode(std::string colormode)
     return resolution;
 }
 
-int32_t ConvertDirection(std::string direction)
+int32_t ConvertDirection(const std::string& direction)
 {
     auto resolution = -1;
     static const std::vector<std::pair<std::string, int32_t>> resolutions = {
@@ -90,7 +90,7 @@ int32_t ConvertDirection(std::string direction)
     return resolution;
 }
 
-int32_t ConvertDensity(std::string density)
+int32_t ConvertDensity(const std::string& density)
 {
     auto resolution = 0;
     static const std::vector<std::pair<std::string, int32_t>> resolutions = {
@@ -110,7 +110,7 @@ int32_t ConvertDensity(std::string density)
     return resolution;
 }
 
-int32_t ConvertDisplayId(std::string displayId)
+int32_t ConvertDisplayId(const std::string& displayId)
 {
     if (displayId == ConfigurationInner::EMPTY_STRING) {
         return -1;

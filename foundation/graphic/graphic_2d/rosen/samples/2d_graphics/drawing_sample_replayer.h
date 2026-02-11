@@ -62,7 +62,7 @@ public:
     void SetCaptureMode(CaptureMode mode);
 
 private:
-    bool ReadCmds(const std::string path);
+    bool ReadCmds(const std::string& path);
     bool PrepareFrame(Drawing::Canvas* canvas);
 
     bool InitCapturingSKP(Drawing::Canvas* canvas);

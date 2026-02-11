@@ -58,13 +58,6 @@ public:
     void UpdateRootElementSize();
     void UpdateSurfaceSize();
 
-    void AddPluginAcquireCallback(const OnPluginAcquiredCallback& callback)
-    {
-        if (callback) {
-            onPluginAcquiredCallback_ = callback;
-        }
-    }
-
     void SetAllowUpdate(bool update)
     {
         allowUpdate_ = update;
