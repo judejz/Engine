@@ -905,8 +905,7 @@ void DatePickerColumnPattern::ScrollOption(double delta, bool isJump)
     auto shiftDistance = (dir == DatePickerScrollDirection::UP) ? optionProperties_[midIndex].prevDistance
                                                                 : optionProperties_[midIndex].nextDistance;
     distancePercent_ = delta / shiftDistance;
-    auto textLinearPercent = 0.0;
-    textLinearPercent = (std::abs(delta)) / (optionProperties_[midIndex].height);
+    double textLinearPercent = (std::abs(delta)) / (optionProperties_[midIndex].height);
     UpdateTextPropertiesLinear(LessNotEqual(delta, 0.0), textLinearPercent);
     CalcAlgorithmOffset(dir, distancePercent_);
     auto host = GetHost();

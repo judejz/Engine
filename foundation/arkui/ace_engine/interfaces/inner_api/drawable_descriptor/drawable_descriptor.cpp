@@ -328,29 +328,6 @@ bool LayeredDrawableDescriptor::GetMaskByPath()
     return true;
 }
 
-bool LayeredDrawableDescriptor::GetMaskByName(
-    std::shared_ptr<Global::Resource::ResourceManager>& resourceMgr, const std::string& name)
-{
-    size_t len = 0;
-    std::unique_ptr<uint8_t[]> data;
-    resourceMgr->GetMediaDataByName(name.c_str(), len, data);
-    Media::SourceOptions opts;
-    uint32_t errorCode = 0;
-    std::unique_ptr<Media::ImageSource> imageSource =
-        Media::ImageSource::CreateImageSource(data.get(), len, opts, errorCode);
-    Media::DecodeOptions decodeOpts;
-    decodeOpts.desiredPixelFormat = Media::PixelFormat::BGRA_8888;
-    if (imageSource) {
-        auto pixelMapPtr = imageSource->CreatePixelMap(decodeOpts, errorCode);
-        mask_ = std::shared_ptr<Media::PixelMap>(pixelMapPtr.release());
-    }
-    if (errorCode != 0 || !mask_) {
-        HILOGE("Get mask failed");
-        return false;
-    }
-    return true;
-}
-
 std::unique_ptr<DrawableDescriptor> LayeredDrawableDescriptor::GetForeground()
 {
     if (foreground_.has_value()) {

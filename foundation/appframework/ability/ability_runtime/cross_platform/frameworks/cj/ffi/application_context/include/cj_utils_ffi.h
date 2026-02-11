@@ -65,6 +65,5 @@ CConfiguration OHOS_ConvertConfiguration(void* param);
 
 // The return variable needs free in CJ.
 char* CreateCStringFromString(const std::string& source);
-char** VectorToCArrString(const std::vector<std::string>& vec);
 
 #endif // OHOS_ABILITY_RUNTIME_CJ_UTILS_FFI_H

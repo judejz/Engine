@@ -421,18 +421,13 @@ Locale *BuildFromParts(const char *language, const char *script, const char *reg
     return retLocal;
 }
 
-const Locale *GetSysDefault()
-{
-    return ResLocale::GetDefault();
-}
-
 void UpdateSysDefault(const Locale &localeInfo, bool needNotify)
 {
     ResLocale::UpdateDefault(localeInfo, needNotify);
 }
 #endif
 
-void FindAndSort(const std::string localeStr, std::vector<std::string> &candidateLocale,
+void FindAndSort(const std::string& localeStr, std::vector<std::string> &candidateLocale,
     std::vector<std::string> &outValue)
 {
     if (candidateLocale.size() == 0) {
