@@ -434,19 +434,4 @@ void Network::ProcessIncoming(Socket& socket)
     }
 }
 
-void Network::ReportStats()
-{
-    constexpr uint32_t bytesToBits = 8u;
-    const std::string interface("wlan0");
-    const std::vector<NetworkStats> stats = Network::GetStats(interface);
-
-    std::string out = "Interface: " + interface;
-    for (const NetworkStats& stat : stats) {
-        out += "Transmitted: " + std::to_string(stat.transmittedBytes * bytesToBits);
-        out += "Received: " + std::to_string(stat.transmittedBytes * bytesToBits);
-    }
-
-    SendMessage(out);
-}
-
 } // namespace Keels::Rosen
