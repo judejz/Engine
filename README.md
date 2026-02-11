@@ -144,12 +144,6 @@ engine/out/keels/aosp_clang_arm64_release/arkui/keels/libkeels_android.so
 engine/out/keels/aosp_clang_arm64_release/keels_android_adapter.jar
 ```
 
-默认Engine仓编译产物使用`api level 31`，不支持Android 8，原因是Android 8与更高版本的tls实现差距较大。
-提供特殊编译命令，可以编译支持Android 8版本的engine，其副作用为产物codesize较大，在部分tls相关等场景下性能降低。
-```shell
-./build.sh --product-name keels --target-os android --runtime-mode=[release|debug|profile] --gn-args ndk_api_level=26
-```
-
 仓库说明：
 
 `fork from https://gitcode.com/arkui-x`
