@@ -166,7 +166,6 @@ private:
         const std::shared_ptr<Global::Resource::ResourceManager>& resourceMgr, const char* item);
     std::unique_ptr<Media::ImageSource> CreateImageSource(DrawableItem& drawableItem, uint32_t& errorCode);
     bool GetPixelMapFromJsonBuf(bool isBackground);
-    bool GetMaskByName(std::shared_ptr<Global::Resource::ResourceManager>& resourceMgr, const std::string& name);
     bool CreatePixelMap();
     bool GetMaskByPath();
 #ifndef USE_ROSEN_DRAWING

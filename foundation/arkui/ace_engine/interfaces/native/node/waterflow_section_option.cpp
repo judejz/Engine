@@ -41,7 +41,6 @@ void Keels_ArkUI_WaterFlowSectionOption_Dispose(Keels_ArkUI_WaterFlowSectionOpti
 {
     if (option != nullptr) {
         delete option;
-        option = nullptr;
     }
 }
 
