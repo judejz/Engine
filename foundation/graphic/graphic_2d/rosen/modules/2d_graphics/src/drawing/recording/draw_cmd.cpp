@@ -1135,22 +1135,6 @@ void DrawPictureOpItem::Playback(Canvas* canvas, const Rect* rect)
 /* DrawTextBlobOpItem */
 REGISTER_UNMARSHALLING_FUNC(DrawTextBlob, DrawOpItem::TEXT_BLOB_OPITEM, DrawTextBlobOpItem::Unmarshalling);
 
-void SimplifyPaint(ColorQuad colorQuad, Paint& paint)
-{
-    Color color { colorQuad };
-    paint.SetColor(color);
-    paint.SetShaderEffect(nullptr);
-    if (paint.HasFilter()) {
-        Filter filter = paint.GetFilter();
-        if (filter.GetColorFilter() != nullptr) {
-            filter.SetColorFilter(nullptr);
-            paint.SetFilter(filter);
-        }
-    }
-    paint.SetWidth(1.04); // 1.04 is empirical value
-    paint.SetJoinStyle(Pen::JoinStyle::ROUND_JOIN);
-}
-
 DrawTextBlobOpItem::DrawTextBlobOpItem(const DrawCmdList& cmdList, DrawTextBlobOpItem::ConstructorHandle* handle)
     : DrawWithPaintOpItem(cmdList, handle->paintHandle, TEXT_BLOB_OPITEM), x_(handle->x), y_(handle->y)
 {
