@@ -348,13 +348,11 @@ void RefbaseTestFunc(const uint8_t* data, size_t size, FuzzedDataProvider* dataP
     FUZZ_LOGI("RefbaseTestFunc start");
     g_ref = new TestRefBase(&g_refDeleted, g_deletedLock);
     g_refModified = false;
-    uint8_t threadNum = 1;
+    uint8_t threadNum = dataProvider->ConsumeIntegralInRange<uint8_t>(1, MAX_THREADS);
     vector<thread> threads = vector<thread>();
-    threadNum = dataProvider->ConsumeIntegralInRange<uint8_t>(1, MAX_THREADS);
 
     for (uint8_t i = 0; i < threadNum; i++) {
-        uint8_t opsSize = 1;
-        opsSize = dataProvider->ConsumeIntegralInRange<uint8_t>(1, MAX_OPS);
+        uint8_t opsSize = dataProvider->ConsumeIntegralInRange<uint8_t>(1, MAX_OPS);
         vector<uint8_t> ops = dataProvider->ConsumeBytes<uint8_t>(opsSize);
         thread threadTmp = thread(TestLoop, ops);
         threads.push_back(move(threadTmp));

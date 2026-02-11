@@ -526,15 +526,6 @@ std::string ImageUtils::GetPixelMapName(PixelMap* pixelMap)
         std::to_string(pixelMap->GetRowStride() * pixelMap->GetHeight()) + "_pid" + std::to_string(getpid()) + "_tid" +
         std::to_string(syscall(SYS_thread_selfid)) + "_uniqueId" + std::to_string(pixelMap->GetUniqueId());
 #else
-    std::string yuvInfoStr = "";
-    if (pixelMap->GetPixelFormat() == PixelFormat::NV12 || pixelMap->GetPixelFormat() == PixelFormat::NV21) {
-        YUVDataInfo yuvInfo;
-        pixelMap->GetImageYUVInfo(yuvInfo);
-        yuvInfoStr += "_yWidth" + std::to_string(yuvInfo.yWidth) + "_yHeight" + std::to_string(yuvInfo.yHeight) +
-                      "_yStride" + std::to_string(yuvInfo.yStride) + "_yOffset" + std::to_string(yuvInfo.yOffset) +
-                      "_uvWidth" + std::to_string(yuvInfo.uvWidth) + "_uvHeight" + std::to_string(yuvInfo.uvHeight) +
-                      "_uvStride" + std::to_string(yuvInfo.uvStride) + "_uvOffset" + std::to_string(yuvInfo.uvOffset);
-    }
     std::string pixelMapStr =
         "_pixelMap_w" + std::to_string(pixelMap->GetWidth()) + "_h" + std::to_string(pixelMap->GetHeight()) +
         "_rowStride" + std::to_string(pixelMap->GetRowStride()) + "_pixelFormat" +
