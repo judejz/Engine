@@ -133,6 +133,34 @@ function init_ohpm() {
   ohpm config set strict_ssl false
   cd ${SOURCE_ROOT_DIR}
 }
+
+function copy_libclang_rt_profile() {
+  OS=$(uname -s)
+  ARCH=$(uname -m)
+  android_ndk_root="${ANDROID_HOME}/ndk/26.3.11579264"
+  ndk_os_dir=""
+  prebuilt_ndk_os_dir=""
+  if [[ "$OS" == "Linux" ]]; then
+    ndk_os_dir="linux-x86_64"
+    prebuilt_ndk_os_dir="linux-x86_64"
+  elif [[ "$OS" == "Darwin" && "$ARCH" == "arm64" ]]; then
+    ndk_os_dir="darwin-x86_64"
+    prebuilt_ndk_os_dir="darwin-arm64"
+  elif [[ "$OS" == "Darwin" && "$ARCH" == "x86_64" ]]; then
+    ndk_os_dir="darwin-x86_64"
+    prebuilt_ndk_os_dir="darwin-x86_64"
+  else
+    echo "Invalid host_os_arch: ${OS}-${ARCH}"
+    exit 1
+  fi
+  src_path=${android_ndk_root}/toolchains/llvm/prebuilt/${ndk_os_dir}/lib/clang/17/lib/linux/libclang_rt.profile-aarch64-android.a
+  dest_dir=${SOURCE_ROOT_DIR}/prebuilts/clang/ohos/${prebuilt_ndk_os_dir}/llvm/lib/clang/17/lib/linux
+  if [ ! -f "${dest_dir}/libclang_rt.profile-aarch64-android.a" ]; then
+    mkdir -p $dest_dir
+    cp ${src_path} ${dest_dir}
+  fi
+}
+
 if [[ ! -f "${SOURCE_ROOT_DIR}/prebuilts/build-tools/common/oh-command-line-tools/ohpm/bin/ohpm" ]]; then
   echo "start set ohpm"
   init_ohpm
@@ -148,18 +176,23 @@ ${PYTHON3} ${SOURCE_ROOT_DIR}/build/patch/apply_patch.py
 
 flag=true
 build_android=false
-build_test=false
 args_list=$@
+prev_var=""
 for var in $@
 do
+  if [[ "$var" == "android" && "$prev_var" == "--target-os" ]]; then
+    echo "-> Build target_os = android."
+    copy_libclang_rt_profile
+    echo "-> copy_libclang_rt_profile finished."
+  fi
+  prev_var=${var}
   OPTIONS=${var%%=*}
   PARAM=${var#*=}
   if [[ "$OPTIONS" == "build_android" && "$PARAM" == "true" ]]; then
     build_android=true
   fi
   if [[ "$OPTIONS" == "build_test" && "$PARAM" == "true" ]]; then
-     build_test=true
-     echo "-> Build Tests Enabled in Shell"
+    echo "-> Build Tests Enabled in Shell"
   fi
   if [[ "$OPTIONS" == "using_hb_new" && "$PARAM" == "false" ]]; then
     flag=false
