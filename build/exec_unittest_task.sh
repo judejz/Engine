@@ -64,22 +64,36 @@ fi
 # Path config
 ############################################
 
-BOOTED_UDID=""  # only for ios-simulator
+SIMULATOR_ID=""
 IOS_SIMULATOR_PATH=""
+COVERAGE_DIR="coverage_output"
 
 if [[ "$TARGET_OS" == "ios" ]]; then
     DEVICE_TMP="tmp/unittest"
-    BOOTED_UDID=$(xcrun simctl list devices | \
+    SIMULATOR_ID=$(xcrun simctl list devices | \
     grep "(Booted)" | \
     head -n 1 | \
     sed -E 's/.*\(([-A-F0-9]+)\).*/\1/')
-    IOS_SIMULATOR_PATH="$HOME/Library/Developer/CoreSimulator/Devices/${BOOTED_UDID}"
-else
+    IOS_SIMULATOR_PATH="$HOME/Library/Developer/CoreSimulator/Devices/${SIMULATOR_ID}"
+elif [[ "$TARGET_OS" == "android" ]]; then
     DEVICE_TMP="/data/local/tmp"
+    SIMULATOR_ID=$(adb devices | grep emulator | awk '{print $1}' | head -n 1)
+    if [ -z "$SIMULATOR_ID" ]; then
+        echo "NO Android emulator found"
+        exit 1
+    fi
+elif [[ "$TARGET_OS" == "ohos_keels" ]]; then
+    DEVICE_TMP="/data/local/tmp"
+    SIMULATOR_ID=$(hdc list targets | head -n 1)
+    if [ -z "$SIMULATOR_ID" ]; then
+        echo "NO OHOS emulator found"
+        exit 1
+    fi
 fi
-COVERAGE_DIR="coverage_output"
 
-if [[ "$TASK_NAME" == "unittest"]]; then
+echo "SIMULATOR_ID = ${SIMULATOR_ID}"
+
+if [[ "$TASK_NAME" == "unittest" ]]; then
     if [[ "$TARGET_OS" == "android" ]]; then
         UNSTRIPPED_EXEC="out/keels/aosp_clang_${ARCH_NAME}_${BUILD_MODE}/build/build_framework/${TEST_NAME}"
     elif [[ "$TARGET_OS" == "ohos_keels" ]]; then
@@ -87,7 +101,7 @@ if [[ "$TASK_NAME" == "unittest"]]; then
     elif [[ "$TARGET_OS" == "ios" ]]; then
         UNSTRIPPED_EXEC="out/keels/keels/darwin/keels/engine/framework/arkui/ios-${ARCH_NAME}-simulator/${TEST_NAME}"
     fi
-elif [[ "$TASK_NAME" == "coverage"]]; then
+elif [[ "$TASK_NAME" == "coverage" ]]; then
     if [[ "$TARGET_OS" == "android" ]]; then
         UNSTRIPPED_EXEC="out/keels/aosp_clang_${ARCH_NAME}_${BUILD_MODE}/exe.unstripped/aosp_clang_${ARCH_NAME}_${BUILD_MODE}/build/build_framework/${TEST_NAME}"
     elif [[ "$TARGET_OS" == "ohos_keels" ]]; then
@@ -131,26 +145,20 @@ if [ ! -f "$UNSTRIPPED_EXEC" ]; then
 fi
 
 ############################################
-# Create coverage output dir
-############################################
-
-mkdir -p "$COVERAGE_DIR"
-
-############################################
 # platform functions
 ############################################
 
 push_executable() {
     if [[ "$TARGET_OS" == "android" ]]; then
-        adb shell "mkdir -p $DEVICE_TMP && \
+        adb -s "$SIMULATOR_ID" shell "mkdir -p $DEVICE_TMP && \
             cd $DEVICE_TMP && \
             rm -f *"
-        adb push "$UNSTRIPPED_EXEC" "$DEVICE_TMP/$TEST_NAME"
+        adb -s "$SIMULATOR_ID" push "$UNSTRIPPED_EXEC" "$DEVICE_TMP/$TEST_NAME"
     elif [[ "$TARGET_OS" == "ohos_keels" ]]; then
-        hdc shell "mkdir -p $DEVICE_TMP && \
+        hdc -t "$SIMULATOR_ID" shell "mkdir -p $DEVICE_TMP && \
             cd $DEVICE_TMP && \
             rm -f *"
-        hdc file send "$UNSTRIPPED_EXEC" "$DEVICE_TMP/$TEST_NAME"
+        hdc -t "$SIMULATOR_ID" file send "$UNSTRIPPED_EXEC" "$DEVICE_TMP/$TEST_NAME"
     elif [[ "$TARGET_OS" == "ios" ]]; then
         xcrun simctl spawn booted /bin/rm -rf "$DEVICE_TMP"
         xcrun simctl spawn booted /bin/mkdir -p "$DEVICE_TMP"        
@@ -160,12 +168,12 @@ push_executable() {
 
 run_executable() {
     if [[ "$TARGET_OS" == "android" ]]; then
-        adb shell "cd $DEVICE_TMP && \
+        adb -s "$SIMULATOR_ID" shell "cd $DEVICE_TMP && \
             export LLVM_PROFILE_FILE=$DEVICE_TMP/${TEST_NAME}_%p.profraw && \
             chmod +x ./$TEST_NAME && \
             ./$TEST_NAME"
     elif [[ "$TARGET_OS" == "ohos_keels" ]]; then
-        hdc shell "cd $DEVICE_TMP && \
+        hdc -t "$SIMULATOR_ID" shell "cd $DEVICE_TMP && \
             export LLVM_PROFILE_FILE=$DEVICE_TMP/${TEST_NAME}_%p.profraw && \
             chmod +x ./$TEST_NAME && \
             ./$TEST_NAME"
@@ -193,15 +201,21 @@ echo ">>> Run unittest on device"
 run_executable
 
 # unittest task will stop here.
-if [[ "$TASK_NAME" == "unittest"]]; then
+if [[ "$TASK_NAME" == "unittest" ]]; then
     exit 0
 fi
 
+############################################
+# Create coverage output dir
+############################################
+
+mkdir -p "$COVERAGE_DIR"
+
 pull_files() {
     if [[ "$TARGET_OS" == "android" ]]; then
-        adb pull "$DEVICE_TMP"/. "$COVERAGE_DIR" || true
+        adb -s "$SIMULATOR_ID" pull "$DEVICE_TMP"/. "$COVERAGE_DIR" || true
     elif [[ "$TARGET_OS" == "ohos_keels" ]]; then
-        hdc file recv "$DEVICE_TMP"/. "$COVERAGE_DIR" || true
+        hdc -t "$SIMULATOR_ID" file recv "$DEVICE_TMP"/. "$COVERAGE_DIR" || true
     elif [[ "$TARGET_OS" == "ios" ]]; then
         cp $IOS_SIMULATOR_PATH/data/$DEVICE_TMP/* $COVERAGE_DIR/
     fi

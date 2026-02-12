@@ -1,4 +1,3 @@
-# TODO：根据脚本的修改更改本文档
 # Engine 单元测试及覆盖率
 当前Engine仓为基础设施(foundation)提供了单元测试框架，用户可自行编写平台无关代码的单元测试。框架中包含覆盖率报告选项，用户可以选择生成各个单元测试模块的覆盖率报告。
 
@@ -62,7 +61,7 @@ out/keels/keels/darwin/keels/engine/framework/arkui/ios-arm64-simulator/framewor
 结果将显示在命令行中。
 
 ## 3. 生成单元测试覆盖率报告
-
+在运行命令前，请确保目标平台的模拟器已经打开。
 生成覆盖率报告前，请确保完成构建，且构建时添加了 ```enable_coverage=true``` 参数。
 
 运行以下命令：
