@@ -24,11 +24,7 @@ void RecordInitMutexCount(void);
 void RecordDestoryMutexCount(void);
 void RecordInitCondCount(void);
 void RecordDestoryCondCount(void);
-void RecordInitThreadCount(void);
 void RecordDestoryThreadCount(void);
-
-void InitResourceInfo(void);
-void DestroyResourceInfo(void);
 } // namespace ImagePlugin
 } // namespace Keels
 #endif

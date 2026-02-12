@@ -72,7 +72,6 @@ public:
     void DisposeNodeHandle();
     bool IsReady() const;
     bool IsDestroyed() const;
-    void UpdateLayout(float width, float height, float left, float top);
     void MountThirdPartyUIRoot(const void* uiRoot);
     void UnmountThirdPartyUIRoot();
 
