@@ -23,14 +23,6 @@ int column = 1, row = 1;
 class HUAWEI_TEST : public testing::Test {
 protected:
     Keels::Ace::NG::ImageMesh* _p_a;
-    virtual void SetUp() override
-    {
-        this->_p_a = new Keels::Ace::NG::ImageMesh(mesh, 1, 1);
-    }
-    virtual void TearDown() override
-    {
-        delete this->_p_a;
-    }
 };
 
 // auto invoke Setup() & TearDown() of this fixture

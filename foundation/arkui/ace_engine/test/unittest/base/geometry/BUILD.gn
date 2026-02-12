@@ -12,7 +12,9 @@
 # limitations under the License.
 
 import("//build/ohos.gni")
-ohos_executable("geometry_test") {
+import("//build/config/coverage/coverage.gni")
+
+ohos_source_set("geometry_test_src") {
     testonly =true 
 
     sources =[
@@ -20,9 +22,12 @@ ohos_executable("geometry_test") {
     ]
     deps =[
         "//third_party/googletest:gtest",
-        "//third_party/googletest:gtest_main",
     ]
     include_dirs=[
         "//foundation/arkui/ace_engine/frameworks"
+    ]
+
+    configs = [
+        "//build/config/coverage:ut_coverage_config",
     ]
 }

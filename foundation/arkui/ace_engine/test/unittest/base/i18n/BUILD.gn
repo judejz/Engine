@@ -12,17 +12,26 @@
 # limitations under the License.
 
 import("//build/ohos.gni")
-ohos_executable("time_format_test") {
+import("//build/config/coverage/coverage.gni")
+
+ohos_source_set("i18n_test_src") {
     testonly =true 
 
     sources =[
+        "localization_test.cpp",
+        "date_time_sequence_test.cpp",
         "time_format_test.cpp"
     ]
     deps =[
+        "//foundation/arkui/ace_engine/frameworks/base/i18n:ace_base_i18n_${target_os}",
+        "//foundation/appframework/icu_data:static_icudata",
         "//third_party/googletest:gtest",
-        "//third_party/googletest:gtest_main",
     ]
     include_dirs=[
         "//foundation/arkui/ace_engine/frameworks"
+    ]
+
+    configs = [
+        "//build/config/coverage:ut_coverage_config",
     ]
 }
