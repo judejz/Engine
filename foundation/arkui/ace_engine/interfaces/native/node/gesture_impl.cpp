@@ -473,7 +473,6 @@ void DisposeGesture(Keels_ArkUI_GestureRecognizer* recognizer)
     delete reinterpret_cast<GestureInnerData*>(recognizer->extraData);
     recognizer->extraData = nullptr;
     delete recognizer;
-    recognizer = nullptr;
 }
 
 int32_t SetGestureEventTarget(Keels_ArkUI_GestureRecognizer* recognizer, Keels_ArkUI_GestureEventActionTypeMask mask,
