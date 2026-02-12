@@ -116,6 +116,21 @@ class BuildArgsResolver(ArgsResolverInterface):
             if len(build_module.args_dict['build_target'].arg_value) == 0:
                 build_module.args_dict['build_target'].arg_value = [
                     'arkui_targets']
+            engine_unittest_add = False
+            for gn_args in build_module.args_dict['gn_args'].arg_value:
+                if engine_unittest_add:
+                    break
+                gn_args_list = gn_args.split()
+                for gn_arg in gn_args_list:
+                    variable, value = gn_arg.split('=')
+                    if variable == "build_test":
+                        if str(value).lower() == 'true':
+                            build_module.args_dict['build_target'].arg_value += [
+                                'engine_unittests']
+                            engine_unittest_add = True
+                        break
+                    else:
+                        continue
 
     @staticmethod
     def resolve_target_cpu(target_arg: Arg, build_module: BuildModuleInterface):

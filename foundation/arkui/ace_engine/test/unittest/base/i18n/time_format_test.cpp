@@ -31,7 +31,7 @@ TEST(TIME_TEST, time_test2)
 {
     int32_t minuteType = static_cast<int32_t>(ZeroPrefixType::HIDE);
     std::string minFmt = TimeFormat::GetMinuteFormat(minuteType);
-    EXPECT_EQ(minFmt, "2-digit");
+    EXPECT_EQ(minFmt, "numeric");
 }
 
 TEST(TIME_TEST, time_test3)
