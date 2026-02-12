@@ -11,3 +11,8 @@ declare_args() {
 
 assert(!use_clang_coverage || is_clang,
        "Clang Source-based Code Coverage requires clang.")
+
+
+declare_args() {
+  enable_coverage = false
+}
