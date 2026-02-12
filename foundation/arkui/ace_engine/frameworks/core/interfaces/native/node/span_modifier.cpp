@@ -109,7 +109,7 @@ void ResetSpanFontSize(NodeHandle node)
 void SetSpanFontFamily(NodeHandle node, const char** fontFamilies, uint32_t length)
 {
     CHECK_NULL_VOID(fontFamilies);
-    if (length <= 0) {
+    if (length == 0) {
         return;
     }
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -224,14 +224,4 @@ void ResetSpanFont(NodeHandle node)
     SpanModelNG::SetFont(frameNode, font);
 }
 
-ArkUISpanModifierAPI GetSpanModifier()
-{
-    static const ArkUISpanModifierAPI modifier = { SetSpanTextCase, ResetSpanTextCase, SetSpanFontWeight,
-        ResetSpanFontWeight, SetSpanLineHeight, ReSetSpanLineHeight, SetSpanFontStyle, ReSetSpanFontStyle,
-        SetSpanFontSize, ResetSpanFontSize, SetSpanFontFamily, ResetSpanFontFamily, SetSpanDecoration,
-        ResetSpanDecoration, SetSpanFontColor, ResetSpanFontColor, SetSpanLetterSpacing, SetSpanLetterSpacing,
-        SetSpanFont, ResetSpanFont };
-
-    return modifier;
-}
 } // namespace Keels::Ace::NG

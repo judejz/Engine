@@ -4374,9 +4374,8 @@ std::optional<CalcSize> ViewAbstract::GetConfigSize(FrameNode* frameNode)
 
 std::string ViewAbstract::GetKey(FrameNode* frameNode)
 {
-    std::string value;
-    CHECK_NULL_RETURN(frameNode, value);
-    return value = frameNode->GetInspectorIdValue();
+    CHECK_NULL_RETURN(frameNode, "");
+    return frameNode->GetInspectorIdValue();
 }
 
 bool ViewAbstract::GetEnabled(FrameNode* frameNode)
