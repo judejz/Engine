@@ -105,7 +105,6 @@ std::optional<SizeF> SliderLayoutAlgorithm::MeasureContent(
     // trackThickness and blockDiameter will get from theme when they are greater than slider component height or width
     if (JudgeTrackness(direction, blockDiameter, trackThickness_, width, height)) {
         trackThickness_ = static_cast<float>(themeTrackThickness.ConvertToPx());
-        scaleValue = 1.0;
         blockDiameter = static_cast<float>(themeBlockSize.ConvertToPx());
     }
     blockSize_ = sliderLayoutProperty->GetBlockSizeValue(SizeF(blockDiameter, blockDiameter));

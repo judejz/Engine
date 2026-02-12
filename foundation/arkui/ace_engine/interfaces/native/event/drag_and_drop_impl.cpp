@@ -151,7 +151,6 @@ void Keels_ArkUI_DragAction_Dispose(Keels_ArkUI_DragAction* dragAction)
         return;
     }
     delete reinterpret_cast<ArkUIDragAction*>(dragAction);
-    dragAction = nullptr;
 }
 
 int32_t Keels_ArkUI_DragAction_SetPointerId(Keels_ArkUI_DragAction* dragAction, int32_t pointer)
@@ -354,7 +353,6 @@ Keels_ArkUI_DragPreviewOption* Keels_ArkUI_CreateDragPreviewOption(void)
 void Keels_ArkUI_DragPreviewOption_Dispose(Keels_ArkUI_DragPreviewOption* option)
 {
     delete reinterpret_cast<ArkUIDragPreViewAndInteractionOptions*>(option);
-    option = nullptr;
 }
 
 int32_t Keels_ArkUI_DragPreviewOption_SetScaleMode(Keels_ArkUI_DragPreviewOption* option, Keels_ArkUI_DragPreviewScaleMode scaleMode)
