@@ -150,20 +150,6 @@ std::string EventParamsBuilder::ToString() const
     return ss.str();
 }
 
-std::string MapToString(const std::shared_ptr<std::unordered_map<std::string, std::string>>& input)
-{
-    if (!input) {
-        return "";
-    }
-    std::stringstream ss;
-    ss << "{";
-    for (auto it = input->begin(); it != input->end(); it++) {
-        ss << it->first << ":" << it->second << ", ";
-    }
-    ss << "}";
-    return ss.str();
-}
-
 EventRecorder& EventRecorder::Get()
 {
     static EventRecorder eventRecorder;
