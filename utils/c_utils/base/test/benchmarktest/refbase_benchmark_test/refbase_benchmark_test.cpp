@@ -197,21 +197,6 @@ public:
         RefBaseTestTracker::freeCount_++;
     }
 
-    void PrintTrackResults()
-    {
-        BENCHMARK_LOGD("RefbaseTest void PrintTrackResults() is called.");
-        std::lock_guard<std::mutex> lockGuard(objectMutex_);
-        if (!trackObjects_.empty()) {
-            for (auto o : trackObjects_) {
-                BENCHMARK_LOGD("object: %{public}p, strong: %{public}d, weak: %{public}d",
-                    static_cast<void*>(o), o->GetSptrRefCount(), o->GetWptrRefCount());
-            }
-        }
-        BENCHMARK_LOGD("firstRefCount_: %{public}d", RefBaseTestTracker::firstRefCount_);
-        BENCHMARK_LOGD("lastRefCount_: %{public}d", RefBaseTestTracker::lastRefCount_);
-        BENCHMARK_LOGD("freeCount_: %{public}d", RefBaseTestTracker::freeCount_);
-    }
-
 public:
     int checkCount_ = 0;
     int freeCount_ = 0;
@@ -234,9 +219,8 @@ public:
         return 0;
     }
     string descriptor_;
-    explicit IPCObjectProxy(const string &descriptor)
+    explicit IPCObjectProxy(const string &descriptor) : descriptor_(descriptor)
     {
-        descriptor_ = descriptor;
         RefBaseTestTracker *tracker = RefBaseTestTracker::GetInstance();
         tracker->TrackObject(this);
         tracker->TrackNewObject(this);

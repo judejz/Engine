@@ -42,7 +42,7 @@ void ShaderCache::InitShaderCache(const char* identity, const size_t size, bool 
 {
     std::lock_guard<std::mutex> lock(mutex_);
 
-    if (filePath_.length() <= 0) {
+    if (filePath_.length() == 0) {
         LOGD("abandon, illegal cacheDir length");
         return;
     }
@@ -117,7 +117,7 @@ std::shared_ptr<Drawing::Data> ShaderCache::Load(const Drawing::Data& key)
     if (errorCode == CacheData::ErrorCode::VALUE_SIZE_TOO_SAMLL) {
         free(valueBuffer);
         valueBuffer = nullptr;
-        if (valueSize <= 0) {
+        if (valueSize == 0) {
             LOGD("valueSize size error");
             return nullptr;
         }

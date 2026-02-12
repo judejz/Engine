@@ -312,11 +312,11 @@ void InteractionImpl::RegisterDragWindow()
 
 void InteractionImpl::SetSVGFilePath()
 {
+#ifdef ENABLE_DRAG_FRAMEWORK
     auto containerId = Container::CurrentId();
     auto container = Platform::AceContainerSG::GetContainer(containerId);
     std::string packagePath = container->GetPackagePathStr();
     std::string filePath = packagePath + "/systemres" + "/resources";
-#ifdef ENABLE_DRAG_FRAMEWORK
     InteractionManager::GetInstance()->SetSVGFilePath(filePath);
 #endif
 }

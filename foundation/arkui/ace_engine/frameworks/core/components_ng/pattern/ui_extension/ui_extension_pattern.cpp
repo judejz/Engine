@@ -661,10 +661,9 @@ void UIExtensionPattern::HandleTouchEvent(const TouchEventInfo& info)
     AceExtraInputData::InsertInterpolatePoints(info);
     auto focusHub = host->GetFocusHub();
     CHECK_NULL_VOID(focusHub);
-    bool ret = true;
     if (pipeline->IsWindowFocused() && !focusHub->IsCurrentFocus()) {
         canFocusSendToUIExtension_ = false;
-        ret = focusHub->RequestFocusImmediately();
+        bool ret = focusHub->RequestFocusImmediately();
         if (!ret) {
             canFocusSendToUIExtension_ = true;
             UIEXT_LOGW("RequestFocusImmediately failed when HandleTouchEvent.");
