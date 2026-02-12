@@ -165,25 +165,5 @@ void ImageEvent::ReportDecodeInfo()
         {}, {});
 #endif
 }
-
-void ReportCreateImageSourceFault(uint32_t width, uint32_t height, std::string type, std::string message)
-{
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
-    std::string packageName = ImageUtils::GetCurrentProcessName();
-    HiSysEventWrite(IMAGE_FWK_UE, "CREATE_IMAGESOURCE_FAULT", Keels::HiviewDFX::HiSysEvent::EventType::BEHAVIOR,
-        "PNAMEID", packageName, "PVERSIONID", DEFAULT_VERSION_ID, "WIDTH", width, "HEIGHT", height, "TYPE", type,
-        "ERROR_MSG", message);
-#endif
-}
-
-void ReportEncodeFault(uint32_t width, uint32_t height, std::string mimeType, std::string message)
-{
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
-    std::string packageName = ImageUtils::GetCurrentProcessName();
-    HiSysEventWrite(IMAGE_FWK_UE, "ENCODE_FAULT", Keels::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "PNAMEID",
-        packageName, "PVERSIONID", DEFAULT_VERSION_ID, "WIDTH", width, "HEIGHT", height, "MIME_TYPE", mimeType,
-        "ERROR_MSG", message);
-#endif
-}
 } // namespace Media
 } // namespace Keels

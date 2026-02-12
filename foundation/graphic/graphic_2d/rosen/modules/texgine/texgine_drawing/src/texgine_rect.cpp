@@ -26,24 +26,10 @@ TexgineRect::TexgineRect() : rect_(std::make_shared<RSRect>())
     fRight_ = &rect_->right_;
 }
 
-TexgineRect TexgineRect::MakeLTRB(float left, float top, float right, float bottom)
-{
-    auto rect = std::make_shared<TexgineRect>();
-    rect->SetRect(RSRect { left, top, right, bottom });
-    return *rect;
-}
-
 TexgineRect TexgineRect::MakeXYWH(float x, float y, float w, float h)
 {
     auto rect = std::make_shared<TexgineRect>();
     rect->SetRect(RSRect { x, y, x + w, y + h });
-    return *rect;
-}
-
-TexgineRect TexgineRect::MakeWH(float w, float h)
-{
-    auto rect = std::make_shared<TexgineRect>();
-    rect->SetRect(RSRect { 0, 0, w, h });
     return *rect;
 }
 
