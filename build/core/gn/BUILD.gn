@@ -33,7 +33,7 @@ if (product_name == "ohos-sdk") {
     deps = [ "//build/build_plugins/sdk:arkui_cross_sdk" ]
   }
   if (build_test){
-    group("tests") {
+    group("engine_unittests") {
       testonly = true
       deps = [ "//build/build_plugins/sdk:arkui_cross_sdk_test" ]
     }
