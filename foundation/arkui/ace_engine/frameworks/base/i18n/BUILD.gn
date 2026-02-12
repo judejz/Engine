@@ -12,6 +12,7 @@
 # limitations under the License.
 
 import("//build/ohos.gni")
+import("//build/config/coverage/coverage.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 
 config("ace_base_i18n_config") {
@@ -33,6 +34,7 @@ template("ace_base_i18n") {
     configs = [
       ":ace_base_i18n_config",
       "$ace_root:ace_config",
+      "//build/config/coverage:ut_coverage_config",
     ]
     deps = [ "$ace_root/frameworks/base/resource:ace_resource" ]
     external_deps = []

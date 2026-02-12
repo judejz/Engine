@@ -74,16 +74,7 @@
     "android": [
         {
             "install_dir": "keels/engine/lib/arkui/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/test/unittest/adapter/geometry:geometry_test",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/engine/lib/arkui/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/test/unittest/base/timeFormat:time_format_test",
+            "module_label": "//foundation/arkui/ace_engine/test/unittest/base:framework_base_unittest",
             "target_os": [
                 "linux",
                 "windows",
@@ -94,14 +85,7 @@
     "ios": [
         {
             "install_dir": "keels/engine/framework/arkui/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/test/unittest/adapter/geometry:geometry_test",
-            "target_os": [
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/engine/framework/arkui/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/test/unittest/base/timeFormat:time_format_test",
+            "module_label": "//foundation/arkui/ace_engine/test/unittest/base:framework_base_unittest",
             "target_os": [
                 "darwin"
             ]
@@ -110,16 +94,7 @@
     "ohos_keels": [
         {
             "install_dir": "keels/engine/lib/arkui/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/test/unittest/adapter/geometry:geometry_test",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/engine/lib/arkui/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/test/unittest/base/timeFormat:time_format_test",
+            "module_label": "//foundation/arkui/ace_engine/test/unittest/base:framework_base_unittest",
             "target_os": [
                 "linux",
                 "windows",
