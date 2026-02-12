@@ -33,7 +33,7 @@ CacheData::~CacheData() {}
 
 void CacheData::ReadFromFile()
 {
-    if (cacheDir_.length() <= 0) {
+    if (cacheDir_.empty()) {
         LOGD("abandon, because of empty filename.");
         return;
     }
@@ -79,7 +79,7 @@ void CacheData::ReadFromFile()
 
 void CacheData::WriteToFile()
 {
-    if (cacheDir_.length() <= 0) {
+    if (cacheDir_.empty()) {
         LOGD("abandon, because of empty filename.");
         return;
     }
@@ -98,7 +98,7 @@ void CacheData::WriteToFile()
         }
     }
     size_t cacheSize = SerializedSize();
-    if (cacheSize <= 0) {
+    if (cacheSize == 0) {
         LOGD("abandon, illegal serialized size");
         close(fd);
         return;
@@ -132,7 +132,7 @@ void CacheData::WriteToFile()
 void CacheData::Rewrite(const void* key, const size_t keySize, const void* value, const size_t valueSize)
 {
     if (maxKeySize_ < keySize || maxValueSize_ < valueSize || maxTotalSize_ < keySize + valueSize || keySize == 0 ||
-        valueSize <= 0) {
+        valueSize == 0) {
         LOGD("abandon, because of illegal content size");
         return;
     }

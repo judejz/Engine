@@ -223,7 +223,7 @@ void GaugeModifier::PaintCircularAndIndicator(RSCanvas& canvas)
         data.thickness = std::min(
             static_cast<float>(paintProperty->GetStrokeWidth()->ConvertToPx()), contentSize.Width() * PERCENT_HALF);
     }
-    PaintDraw(canvas, paintProperty, startDegree, endAngle, data);
+    PaintDraw(canvas, paintProperty, startDegree, sweepDegree, data);
 }
 
 void GaugeModifier::PaintDraw(RSCanvas& canvas, RefPtr<GaugePaintProperty>& paintProperty, float startDegree,
