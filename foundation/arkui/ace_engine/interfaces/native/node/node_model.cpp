@@ -477,7 +477,7 @@ void HandleInnerNodeEvent(ArkUINodeEvent* innerEvent)
     event.eventId = innerEventExtraParam->second->targetId;
     event.userData = innerEventExtraParam->second->userData;
     if (!g_eventReceiver && !g_compatibleEventReceiver &&
-        (!(event.node) || (event.node && !(event.node->eventListeners)))) {
+        (!event.node || !event.node->eventListeners)) {
         TAG_LOGE(AceLogTag::ACE_UIEVENT, "event receiver is not register");
         return;
     }
@@ -701,8 +701,8 @@ void* GetParseJsMedia()
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "fail to get module");
         return nullptr;
     }
-    void (*parseJsMedia)(void* value, void* resource) = nullptr;
-    parseJsMedia = reinterpret_cast<void (*)(void*, void*)>(FindFunction(module, "OHOS_ACE_ParseJsMedia"));
+    void (*parseJsMedia)(void* value, void* resource) =
+        reinterpret_cast<void (*)(void*, void*)>(FindFunction(module, "OHOS_ACE_ParseJsMedia"));
     if (!parseJsMedia) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "Cannot find OHOS_ACE_ParseJsMedia");
         return nullptr;

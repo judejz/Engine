@@ -557,8 +557,7 @@ static bool RGBA1010102ToNV12NoManual(const uint8_t* srcBuffer, const RGBDataInf
         delete[] i420Buffer;
         return false;
     }
-    uint8_t* RGBABuffer = nullptr;
-    RGBABuffer = new (std::nothrow) uint8_t[RGBABufferSize]();
+    uint8_t* RGBABuffer = new (std::nothrow) uint8_t[RGBABufferSize]();
     if (RGBABuffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for destination buffer failed!");
         delete[] i420Buffer;
@@ -845,8 +844,7 @@ static bool NV12ToNV12P010NoManual(
     auto& converter = ConverterHandle::GetInstance().GetHandle();
     const uint8_t* nv12Y = srcBuffer;
     const uint8_t* nv12UV = srcBuffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t* I420Buffer = nullptr;
-    I420Buffer = new (std::nothrow)
+    uint8_t* I420Buffer = new (std::nothrow)
         uint8_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
@@ -917,8 +915,7 @@ static bool NV12ToNV21P010NoManual(
     auto& converter = ConverterHandle::GetInstance().GetHandle();
     const uint8_t* nv12Y = srcBuffer;
     const uint8_t* nv12UV = srcBuffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t* I420Buffer = nullptr;
-    I420Buffer = new (std::nothrow)
+    uint8_t* I420Buffer = new (std::nothrow)
         uint8_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
@@ -2017,19 +2014,6 @@ bool ImageFormatConvertExtUtils::NV21P010ToRGBA1010102(const uint8_t* data, cons
         IMAGE_LOGE("NV21P010ToRGBA1010102 failed!");
         delete[](*destBuffer);
         *destBuffer = nullptr;
-        return false;
-    }
-    return true;
-}
-
-static bool NV12ToRGBNoManual(
-    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
-{
-    auto& converter = ConverterHandle::GetInstance().GetHandle();
-    int32_t ret = converter.NV12ToRAW(srcBuffer + yDInfo.yOffset, yDInfo.yStride, srcBuffer + yDInfo.uvOffset,
-        yDInfo.uvStride, *destBuffer, yDInfo.yStride * BYTES_PER_PIXEL_RGB, yDInfo.yWidth, yDInfo.yHeight);
-    if (ret != 0) {
-        IMAGE_LOGE("NV12ToRGB24Matrix failed, ret = %{public}d!", ret);
         return false;
     }
     return true;

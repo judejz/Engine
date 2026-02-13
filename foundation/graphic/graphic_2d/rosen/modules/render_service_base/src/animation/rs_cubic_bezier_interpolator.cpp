@@ -85,12 +85,10 @@ int RSCubicBezierInterpolator::BinarySearch(float key) const
 {
     int low = 0;
     int high = MAX_RESOLUTION;
-    int middle = 0;
-    float approximation = 0.0;
     constexpr float epsilon = 1e-6f;
     while (low <= high) {
-        middle = (static_cast<unsigned int>(low + high)) >> 1;
-        approximation = GetCubicBezierValue(SEARCH_STEP * middle, controlX1_, controlX2_);
+        int middle = (static_cast<unsigned int>(low + high)) >> 1;
+        float approximation = GetCubicBezierValue(SEARCH_STEP * middle, controlX1_, controlX2_);
         if (ROSEN_EQ(approximation, key, epsilon)) {
             // Early exit if the key is found within an acceptable error range
             return middle;

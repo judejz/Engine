@@ -16,5 +16,4 @@
 #include "mock_web_pattern.h"
 
 namespace Keels::Ace::NG {
-void WebPattern::Backward() {}
 } // namespace Keels::Ace::NG
