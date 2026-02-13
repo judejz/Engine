@@ -62,8 +62,6 @@ void RSTransactionProxy::AddCommand(
 
     std::unique_lock<std::mutex> cmdLock(mutex_);
 
-    uint16_t commandType = command->GetType();
-
     if (!isRenderServiceCommand) {
         AddCommonCommand(command);
         return;

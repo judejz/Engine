@@ -505,7 +505,7 @@ bool IsLeapYear(uint32_t year)
 
 bool IsValidDate(uint32_t year, uint32_t month, uint32_t day)
 {
-    if (year <= 0) {
+    if (year == 0) {
         return false;
     }
     if (month < NUM_1 || month > NUM_12) {
@@ -8780,7 +8780,11 @@ int32_t SetAreaChangeRatio(Keels_ArkUI_NodeHandle node, const Keels_ArkUI_Attrib
     if (node->areaChangeRadio) {
         ResetAreaChangeRatio(node);
     }
-    node->areaChangeRadio = new Keels_ArkUI_AttributeItem { .value = radioList, .size = radioLength };
+    node->areaChangeRadio = new (std::nothrow) Keels_ArkUI_AttributeItem { .value = radioList, .size = radioLength };
+    if (!node->areaChangeRadio) {
+        delete[] radioList;
+        return ERROR_CODE_PARAM_INVALID;
+    }
     return ERROR_CODE_NO_ERROR;
 }
 

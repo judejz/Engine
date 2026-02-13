@@ -228,7 +228,6 @@ RectF AdjustPaintRect(float positionX, float positionY, float width, float heigh
         roundToPixelErrorX += 1.0f;
     }
     if (nodeWidthI < nodeWidthTemp) {
-        roundToPixelErrorX += nodeWidthTemp - nodeWidthI;
         nodeWidthI = nodeWidthTemp;
     }
 
@@ -244,7 +243,6 @@ RectF AdjustPaintRect(float positionX, float positionY, float width, float heigh
         roundToPixelErrorY += 1.0f;
     }
     if (nodeHeightI < nodeHeightTemp) {
-        roundToPixelErrorY += nodeHeightTemp - nodeHeightI;
         nodeHeightI = nodeHeightTemp;
     }
 

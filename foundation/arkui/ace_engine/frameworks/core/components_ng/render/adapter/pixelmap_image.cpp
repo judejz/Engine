@@ -285,9 +285,9 @@ void PixelMapImage::DrawToRSCanvas(
 {
     auto pixmap = GetPixelMap();
     CHECK_NULL_VOID(pixmap);
-    const auto& config = GetPaintConfig();
 
 #ifdef ENABLE_ROSEN_BACKEND
+    const auto& config = GetPaintConfig();
     if (config.frameCount_ == 1 && config.resizableLattice_ && DrawImageLattice(canvas, srcRect, dstRect, radiusXY)) {
         return;
     }
