@@ -398,5 +398,6 @@ void ResetImageAnimatorOnFinish(ArkUINodeHandle node)
     CHECK_NULL_VOID(frameNode);
     ImageAnimatorModelNG::SetOnFinish(frameNode, nullptr);
 }
+
 } // namespace NodeModifier
 } // namespace Keels::Ace::NG

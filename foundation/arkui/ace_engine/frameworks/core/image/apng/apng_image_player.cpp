@@ -275,7 +275,7 @@ sk_sp<SkImage> APngImagePlayer::GetImage(const int32_t& index, bool extendToCanv
     }
 
     uint8_t* frameData = apngDecoder_->GetFrameData(index, &size);
-    if (!frameData || size <= 0) {
+    if (!frameData || size == 0) {
         return nullptr;
     }
 
@@ -684,7 +684,6 @@ APngAnimatedFrameInfo* APngImagePlayer::DecodeFrameImage(const int32_t& index)
     RSBitmap bitmap;
 #endif
     APngAnimatedFrameInfo* frameInfo = &frameInfos_[index];
-    bool extendToCanvas = true;
 
     if (frameInfo->image) {
         return frameInfo;
@@ -795,14 +794,12 @@ APngAnimatedFrameInfo* APngImagePlayer::DecodeFrameImage(const int32_t& index)
     // if draw frame image in canvas then need modify offset / width / height
     frameInfo->image = image;
 
-    if (extendToCanvas) {
-        frameInfo->width = width_;
-        frameInfo->height = height_;
-        frameInfo->offsetX = 0;
-        frameInfo->offsetY = 0;
-        frameInfo->dispose = ImageDisposeNone;
-        frameInfo->blend = ImageBlendNone;
-    }
+    frameInfo->width = width_;
+    frameInfo->height = height_;
+    frameInfo->offsetX = 0;
+    frameInfo->offsetY = 0;
+    frameInfo->dispose = ImageDisposeNone;
+    frameInfo->blend = ImageBlendNone;
 
     return frameInfo;
 }

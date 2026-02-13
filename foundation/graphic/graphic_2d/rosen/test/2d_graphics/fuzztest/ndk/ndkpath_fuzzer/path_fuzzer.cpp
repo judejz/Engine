@@ -61,10 +61,10 @@ void NativeDrawingPathTest001(const uint8_t* data, size_t size)
     Keels_Drawing_PathClose(nullptr);
     Keels_Drawing_PathClose(path);
 
-    Keels_Drawing_Path* pathCopy = Keels_Drawing_PathCreate();
-    pathCopy = Keels_Drawing_PathCopy(nullptr);
-    pathCopy = Keels_Drawing_PathCopy(path);
+    Keels_Drawing_Path* pathCopyNull = Keels_Drawing_PathCopy(nullptr);
+    Keels_Drawing_Path* pathCopy = Keels_Drawing_PathCopy(path);
 
+    Keels_Drawing_PathDestroy(pathCopyNull);
     Keels_Drawing_PathDestroy(pathCopy);
     Keels_Drawing_PathDestroy(path);
 }

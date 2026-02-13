@@ -501,5 +501,6 @@ void ResetOnGridScrollIndex(ArkUINodeHandle node)
     CHECK_NULL_VOID(frameNode);
     GridModelNG::SetOnScrollIndex(frameNode, nullptr);
 }
+
 } // namespace NodeModifier
 } // namespace Keels::Ace::NG

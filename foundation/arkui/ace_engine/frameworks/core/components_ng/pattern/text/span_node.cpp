@@ -982,13 +982,13 @@ RefPtr<SpanItem> ImageSpanItem::GetSameStyleSpanItem() const
 
 ResultObject ImageSpanItem::GetSpanResultObject(int32_t start, int32_t end)
 {
-    int32_t itemLength = 1;
     ResultObject resultObject;
 
     int32_t endPosition = interval.second;
     int32_t startPosition = interval.first;
     resultObject.type = SelectSpanType::TYPEIMAGE;
     if ((start <= startPosition) && (end >= endPosition)) {
+        int32_t itemLength = 1;
         resultObject.spanPosition.spanRange[RichEditorSpanRange::RANGESTART] = startPosition;
         resultObject.spanPosition.spanRange[RichEditorSpanRange::RANGEEND] = endPosition;
         resultObject.offsetInSpan[RichEditorSpanRange::RANGESTART] = 0;
@@ -1006,13 +1006,13 @@ ResultObject ImageSpanItem::GetSpanResultObject(int32_t start, int32_t end)
 
 ResultObject CustomSpanItem::GetSpanResultObject(int32_t start, int32_t end)
 {
-    int32_t itemLength = 1;
     ResultObject resultObject;
 
     int32_t endPosition = interval.second;
     int32_t startPosition = interval.first;
     resultObject.type = SelectSpanType::TYPEBUILDERSPAN;
     if ((start <= startPosition) && (end >= endPosition)) {
+        int32_t itemLength = 1;
         resultObject.spanPosition.spanRange[RichEditorSpanRange::RANGESTART] = startPosition;
         resultObject.spanPosition.spanRange[RichEditorSpanRange::RANGEEND] = endPosition;
         resultObject.offsetInSpan[RichEditorSpanRange::RANGESTART] = 0;
