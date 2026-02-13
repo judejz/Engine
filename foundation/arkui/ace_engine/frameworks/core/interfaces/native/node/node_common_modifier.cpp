@@ -918,7 +918,6 @@ void SetPositionEdges(ArkUINodeHandle node, const int32_t useEdges, const ArkUIS
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    bool vaild = false;
 
     if (useEdges) {
         Keels::Ace::EdgesParam edges;
@@ -928,6 +927,7 @@ void SetPositionEdges(ArkUINodeHandle node, const int32_t useEdges, const ArkUIS
             ViewAbstract::ResetPosition(frameNode);
         }
     } else {
+        bool vaild = false;
         OffsetT<Dimension> offset;
         std::optional<CalcDimension> x;
         std::optional<CalcDimension> y;
@@ -6542,7 +6542,7 @@ void SetOnTouch(ArkUINodeHandle node, void* extraParam)
         event.touchEvent.target.origin = { static_cast<ArkUI_Int32>(target.origin.GetX().Value()),
             static_cast<ArkUI_Int32>(target.origin.GetY().Value()) };
         const std::list<TouchLocationInfo>& changeTouch = eventInfo.GetChangedTouches();
-        if (changeTouch.size() > 0) {
+        if (!changeTouch.empty()) {
             TouchLocationInfo front = changeTouch.front();
             event.touchEvent.action = static_cast<int32_t>(front.GetTouchType());
             ConvertTouchLocationInfoToPoint(front, event.touchEvent.actionTouchPoint, usePx);
@@ -6632,7 +6632,7 @@ void SetOnTouchIntercept(ArkUINodeHandle node, void* extraParam)
         touchEvent.nodeId = nodeId;
         bool usePx = NodeModel::UsePXUnit(reinterpret_cast<Keels_ArkUI_Node*>(extraParam));
         const std::list<TouchLocationInfo>& changeTouch = eventInfo.GetChangedTouches();
-        if (changeTouch.size() > 0) {
+        if (!changeTouch.empty()) {
             TouchLocationInfo front = changeTouch.front();
             touchEvent.touchEvent.action = static_cast<int32_t>(front.GetTouchType());
             ConvertTouchLocationInfoToPoint(front, touchEvent.touchEvent.actionTouchPoint, usePx);

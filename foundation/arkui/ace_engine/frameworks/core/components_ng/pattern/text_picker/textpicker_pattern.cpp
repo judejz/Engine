@@ -880,8 +880,7 @@ bool TextPickerPattern::HandleDirectionKey(KeyCode code)
 std::string TextPickerPattern::GetSelectedObjectMulti(
     const std::vector<std::string>& values, const std::vector<uint32_t>& indexs, int32_t status) const
 {
-    std::string result = "";
-    result = std::string("{\"value\":") + "[";
+    std::string result = std::string("{\"value\":") + "[";
     for (uint32_t i = 0; i < values.size(); i++) {
         result += "\"" + values[i];
         if (values.size() > 0 && i != values.size() - 1) {

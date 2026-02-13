@@ -25,10 +25,6 @@ public:
     // Judge whether SceneBoard is enabled.
     static bool IsSceneBoardEnabled();
 
-private:
-    // Dealing with Windows type end of line "\r\n".
-    static std::ifstream& SafeGetLine(std::ifstream& configFile, std::string& line);
-    static void InitWithConfigFile(const char* filePath, bool& enabled);
 };
 } // namespace Rosen
 } // namespace Keels

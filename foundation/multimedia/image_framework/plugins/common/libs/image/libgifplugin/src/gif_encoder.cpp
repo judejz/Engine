@@ -158,8 +158,7 @@ uint32_t GifEncoder::FinalizeEncode()
         return ERR_IMAGE_INVALID_PARAMETER;
     }
 
-    uint32_t errorCode = ERROR;
-    errorCode = DoEncode();
+    uint32_t errorCode = DoEncode();
     if (errorCode != SUCCESS) {
         IMAGE_LOGE("FinalizeEncode, encode failed=%{public}u.", errorCode);
     }
@@ -313,6 +312,15 @@ uint32_t GifEncoder::colorQuantize(
     if ((redBuffer = (uint8_t*)malloc(frameSize)) == NULL || (greenBuffer = (uint8_t*)malloc(frameSize)) == NULL ||
         (blueBuffer = (uint8_t*)malloc(frameSize)) == NULL) {
         IMAGE_LOGE("Failed to allocate memory.");
+        if (redBuffer != NULL) {
+            free(redBuffer);
+        }
+        if (greenBuffer != NULL) {
+            free(greenBuffer);
+        }
+        if (blueBuffer != NULL) {
+            free(blueBuffer);
+        }
         return ERR_IMAGE_ENCODE_FAILED;
     }
 
@@ -540,11 +548,10 @@ void SubdivColorByPartition(
 
 uint32_t GifEncoder::BuildColorSubdivMap(ColorSubdivMap* colorSubdivMap, uint32_t* colorSubdivMapSize)
 {
-    int index = 0;
     ColorCoordinate** sortArray;
 
     while (*colorSubdivMapSize < COLOR_MAP_SIZE) {
-        index = PrepareSort(colorSubdivMap, *colorSubdivMapSize);
+        int index = PrepareSort(colorSubdivMap, *colorSubdivMapSize);
         if (index < 0) {
             return SUCCESS;
         }

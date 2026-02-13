@@ -606,9 +606,7 @@ void ConvertTxtStyle(const TextStyle& textStyle, Rosen::TextStyle& txtStyle)
         txtStyle.heightScale = textStyle.GetLineHeight().Value();
     } else {
         double fontSize = txtStyle.fontSize;
-        double lineHeight = textStyle.GetLineHeight().Value();
-
-        lineHeight = NormalizeToPx(textStyle.GetLineHeight());
+        double lineHeight = NormalizeToPx(textStyle.GetLineHeight());
 
         txtStyle.heightOnly = textStyle.HasHeightOverride();
         if (!NearEqual(lineHeight, fontSize) && (lineHeight > 0.0) && (!NearZero(fontSize))) {
