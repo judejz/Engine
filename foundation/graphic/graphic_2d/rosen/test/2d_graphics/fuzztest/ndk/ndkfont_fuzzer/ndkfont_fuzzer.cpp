@@ -231,10 +231,7 @@ void NativeDrawingFontTest006(const uint8_t* data, size_t size)
     Keels_Drawing_FontMeasureText(font, str, strlen(str), KEELS_TEXT_ENCODING_UTF8, nullptr, &textWidth);
     Keels_Drawing_FontMeasureText(nullptr, str, strlen(str), KEELS_TEXT_ENCODING_UTF8, nullptr, &textWidth);
 
-    if (str != nullptr) {
-        delete[] str;
-        str = nullptr;
-    }
+    delete[] str;
     Keels_Drawing_FontDestroy(font);
 }
 

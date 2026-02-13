@@ -99,7 +99,7 @@ template("cj_frontend_source_set") {
       "interfaces/cj_ffi/cj_customdialog_controller_ffi.cpp",
       "interfaces/cj_ffi/cj_data_change_listener_ffi.cpp",
       "interfaces/cj_ffi/cj_data_ffi.cpp",
-      # "interfaces/cj_ffi/cj_data_panel_ffi.cpp",
+      "interfaces/cj_ffi/cj_data_panel_ffi.cpp",
       # "interfaces/cj_ffi/cj_datepicker_ffi.cpp",
       # "interfaces/cj_ffi/cj_divider_ffi.cpp",
       # "interfaces/cj_ffi/cj_ellipse_ffi.cpp",

@@ -228,7 +228,7 @@ class FileSelectorParam : public WebFileSelectorParam {
 
 public:
     FileSelectorParam(
-        std::string title, int mode, std::string defaultFileName, std::vector<std::string> acceptType, bool isCapture)
+        const std::string& title, int mode, const std::string& defaultFileName, const std::vector<std::string>& acceptType, bool isCapture)
         : title_(title), mode_(mode), defaultFileName_(defaultFileName), acceptType_(acceptType), isCapture_(isCapture)
     {}
     ~FileSelectorParam() = default;
