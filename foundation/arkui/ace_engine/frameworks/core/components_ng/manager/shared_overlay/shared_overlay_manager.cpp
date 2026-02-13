@@ -153,7 +153,7 @@ void SharedOverlayManager::PrepareSharedTransition(const RefPtr<FrameNode>& page
         effect->SetSharedNode(sourceWeak, nullptr);
         anchorEffects.emplace_back(effect);
     }
-    if (effects.size()) {
+    if (!effects.empty()) {
         TAG_LOGD(AceLogTag::ACE_ANIMATION,
             "prepare sharedTransition, effectSize:%{public}zu, anchorEffectSize:%{public}zu, srcMap "
             "size:%{public}zu, destMap size:%{public}zu",
