@@ -21,11 +21,11 @@ namespace Rosen {
 class BenchMarkResult {
 public:
     BenchMarkResult()
-        : testCaseName(nullptr), size(0), minRunTime(0.0), maxRunTime(0.0), avgRunTime(0.0), avgFramePerSecond(0.0)
+        : testCaseName(""), size(0), minRunTime(0.0), maxRunTime(0.0), avgRunTime(0.0), avgFramePerSecond(0.0)
     {}
     virtual ~BenchMarkResult()
     {
-        testCaseName = nullptr;
+        testCaseName.clear();
         size = 0;
         minRunTime = 0.0;
         maxRunTime = 0.0;

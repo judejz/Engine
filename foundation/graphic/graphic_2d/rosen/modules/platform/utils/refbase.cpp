@@ -398,8 +398,12 @@ void RefBase::RefPtrCallback()
  * RISK: If there is a reference count on the left of the equal sign,
  * it may cause a reference count exception
  */
-RefBase& RefBase::operator=(const RefBase&)
+RefBase& RefBase::operator=(const RefBase& other)
 {
+    if (this == &other) {
+        return *this;
+    }
+
     if (refs_ != nullptr) {
         refs_->RemoveCallback();
         refs_->DecRefCount();

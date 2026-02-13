@@ -226,7 +226,6 @@ RectF AdjustPaintRect(float positionX, float positionY, float width, float heigh
         roundToPixelErrorX += 1.0f;
     }
     if (nodeWidthI < nodeWidthTemp) {
-        roundToPixelErrorX += nodeWidthTemp - nodeWidthI;
         nodeWidthI = nodeWidthTemp;
     }
 
@@ -242,7 +241,6 @@ RectF AdjustPaintRect(float positionX, float positionY, float width, float heigh
         roundToPixelErrorY += 1.0f;
     }
     if (nodeHeightI < nodeHeightTemp) {
-        roundToPixelErrorY += nodeHeightTemp - nodeHeightI;
         nodeHeightI = nodeHeightTemp;
     }
 
@@ -604,7 +602,7 @@ void VideoPattern::OnError(const std::string& errorId)
 {
     std::string errorcode = Localization::GetInstance()->GetErrorDescription(errorId);
     auto json = JsonUtil::Create(true);
-    json->Put("error", "");
+    json->Put("error", errorcode);
     auto param = json->ToString();
     auto eventHub = GetEventHub<VideoEventHub>();
     CHECK_NULL_VOID(eventHub);
