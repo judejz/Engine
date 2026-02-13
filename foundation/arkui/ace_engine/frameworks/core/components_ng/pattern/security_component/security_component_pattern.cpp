@@ -75,15 +75,16 @@ bool SecurityComponentPattern::OnKeyEvent(const KeyEvent& event)
         (event.code == KeyCode::KEY_NUMPAD_ENTER)) {
         auto frameNode = GetHost();
         CHECK_NULL_RETURN(frameNode, false);
-        int32_t res = 1;
 #ifdef SECURITY_COMPONENT_ENABLE
-        res = ReportSecurityComponentClickEvent(event);
+        int32_t res = ReportSecurityComponentClickEvent(event);
         if (res == Security::SecurityComponent::SC_SERVICE_ERROR_WAIT_FOR_DIALOG_CLOSE) {
             res = static_cast<int32_t>(SecurityComponentHandleResult::DROP_CLICK);
         } else if (res != 0) {
             LOGE("ReportSecurityComponentClickEvent failed, errno %{public}d", res);
             res = 1;
         }
+#else
+        int32_t res = 1;
 #endif
         auto jsonNode = JsonUtil::Create(true);
         jsonNode->Put("handleRes", res);

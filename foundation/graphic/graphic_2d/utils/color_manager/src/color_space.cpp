@@ -16,6 +16,8 @@
 
 #include "color_space.h"
 
+#include <cmath>
+
 namespace Keels {
 namespace ColorManager {
 const ColorSpacePrimaries CSP_ADOBE_RGB = { 0.640f, 0.330f, 0.210f, 0.710f, 0.150f, 0.060f, 0.3127f, 0.3290f };
@@ -256,7 +258,7 @@ Matrix3x3 DXToD50(const Matrix3x3& toXYZ, const std::array<float, DIMES_2>& wp)
 
 static bool IsFinite(float x)
 {
-    return x * 0 == 0;
+    return std::isfinite(x);
 }
 
 // inverse src Matrix to dst Matrix

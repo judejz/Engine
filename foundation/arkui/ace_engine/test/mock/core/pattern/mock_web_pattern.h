@@ -18,7 +18,6 @@
 
 namespace Keels::Ace::NG {
 class WebPattern {
-    void Backward();
 };
 } // namespace Keels::Ace::NG
 #endif

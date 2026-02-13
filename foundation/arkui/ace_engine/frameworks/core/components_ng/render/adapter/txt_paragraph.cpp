@@ -525,12 +525,11 @@ bool TxtParagraph::ComputeOffsetForCaretUpstream(int32_t extent, CaretMetricsF& 
     prevChar = text_[std::max(0, extent - 1)];
     if (prevChar == NEWLINE_CODE && !text_[static_cast<size_t>(extent)] && !preIsPlaceholder) {
         // Return the start of next line.
-        float y = 0.0f;
-#ifndef USE_GRAPHIC_TEXT_GINE
-        y = textBox.rect.fBottom;
+ #ifndef USE_GRAPHIC_TEXT_GINE
+        float y = textBox.rect.fBottom;
         result.height = textBox.rect.fBottom - textBox.rect.fTop;
 #else
-        y = textBox.rect.GetBottom();
+        float y = textBox.rect.GetBottom();
         result.height = textBox.rect.GetBottom() - textBox.rect.GetTop();
 #endif
         if (LessNotEqual(y, paragrah->GetHeight())) {

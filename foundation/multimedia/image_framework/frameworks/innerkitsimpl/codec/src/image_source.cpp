@@ -281,6 +281,7 @@ const static string IMAGE_GIFLOOPCOUNT_TYPE = "GIFLoopCount";
 const static int32_t ZERO = 0;
 
 ImageSource::FormatAgentMap ImageSource::formatAgentMap_;
+
 void InitImageSourceformatAgentMap()
 {
     ImageSource::formatAgentMap_ = ImageSource::InitClass();
@@ -2980,11 +2981,15 @@ enum class AstcExtendInfoType : uint8_t { COLOR_SPACE = 0 };
 
 static bool GetExtInfoForPixelAstc(AstcExtendInfo& extInfo, unique_ptr<PixelAstc>& pixelAstc)
 {
+#ifdef IMAGE_COLORSPACE_FLAG
     uint8_t colorSpace = 0;
+#endif
     for (uint8_t idx = 0; idx < extInfo.extendNums; idx++) {
         switch (static_cast<AstcExtendInfoType>(extInfo.extendInfoType[idx])) {
             case AstcExtendInfoType::COLOR_SPACE:
+#ifdef IMAGE_COLORSPACE_FLAG
                 colorSpace = *extInfo.extendInfoValue[idx];
+#endif
                 break;
             default:
                 return false;
