@@ -735,7 +735,6 @@ void ReleaseExifDataBuffer(unsigned char* exifDataBuf)
 {
     if (exifDataBuf != nullptr) {
         free(exifDataBuf);
-        exifDataBuf = nullptr;
     }
 }
 

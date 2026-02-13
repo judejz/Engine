@@ -1722,10 +1722,8 @@ RectF XComponentPattern::AdjustPaintRect(float positionX, float positionY, float
     }
     if (roundToPixelErrorX < -0.5f) {
         nodeWidthI += 1.0f;
-        roundToPixelErrorX += 1.0f;
     }
     if (nodeWidthI < nodeWidthTemp) {
-        roundToPixelErrorX += nodeWidthTemp - nodeWidthI;
         nodeWidthI = nodeWidthTemp;
     }
 
@@ -1738,10 +1736,8 @@ RectF XComponentPattern::AdjustPaintRect(float positionX, float positionY, float
     }
     if (roundToPixelErrorY < -0.5f) {
         nodeHeightI += 1.0f;
-        roundToPixelErrorY += 1.0f;
     }
     if (nodeHeightI < nodeHeightTemp) {
-        roundToPixelErrorY += nodeHeightTemp - nodeHeightI;
         nodeHeightI = nodeHeightTemp;
     }
 

@@ -869,15 +869,13 @@ void GridScrollLayoutAlgorithm::AdjustRowColSpan(
 {
     auto itemLayoutProperty = DynamicCast<GridItemLayoutProperty>(itemLayoutWrapper->GetLayoutProperty());
     CHECK_NULL_VOID(itemLayoutProperty);
-    bool needAdjust = false;
     currentItemRowSpan_ = 1;
     currentItemColSpan_ = 1;
     currentItemRowStart_ = -1;
     currentItemColStart_ = -1;
     currentItemColEnd_ = -1;
     currentItemRowEnd_ = -1;
-    needAdjust = NeedAdjust(itemLayoutProperty);
-    if (!needAdjust) {
+    if (!NeedAdjust(itemLayoutProperty)) {
         currentItemRowSpan_ = std::max(currentItemRowEnd_ - currentItemRowStart_ + 1, 1);
         currentItemColSpan_ = std::max(currentItemColEnd_ - currentItemColStart_ + 1, 1);
     } else {
@@ -1573,12 +1571,10 @@ float GridScrollLayoutAlgorithm::FillNewLineBackward(
 void GridScrollLayoutAlgorithm::LargeItemNextLineHeight(int32_t currentLineIndex, LayoutWrapper* layoutWrapper)
 {
     auto gridMatrixIter = gridLayoutInfo_.gridMatrix_.find(currentLineIndex);
-    bool hasNormalItem = false;
-    auto currentIndex = 0;
     if (gridMatrixIter != gridLayoutInfo_.gridMatrix_.end()) {
+        bool hasNormalItem = false;
         for (auto itemIter = gridMatrixIter->second.rbegin(); itemIter != gridMatrixIter->second.rend(); ++itemIter) {
-            currentIndex = itemIter->second;
-            auto itemWrapper = layoutWrapper->GetOrCreateChildByIndex(currentIndex);
+            auto itemWrapper = layoutWrapper->GetOrCreateChildByIndex(itemIter->second);
             if (!itemWrapper) {
                 break;
             }
