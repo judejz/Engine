@@ -211,9 +211,8 @@ void CheckBoxGroupPattern::OnClick()
     CHECK_NULL_VOID(host);
     auto paintProperty = host->GetPaintProperty<CheckBoxGroupPaintProperty>();
     CHECK_NULL_VOID(paintProperty);
-    bool isSelected = false;
     auto status = paintProperty->GetSelectStatus();
-    isSelected = status == CheckBoxGroupPaintProperty::SelectStatus::NONE;
+    bool isSelected = status == CheckBoxGroupPaintProperty::SelectStatus::NONE;
     paintProperty->UpdateCheckBoxGroupSelect(isSelected);
     updateFlag_ = true;
     UpdateState();

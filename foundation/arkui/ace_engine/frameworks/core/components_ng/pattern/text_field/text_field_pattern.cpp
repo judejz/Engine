@@ -3328,15 +3328,15 @@ void TextFieldPattern::ChangeMouseState(
                              (cleanNodeResponseArea_ ? cleanNodeResponseArea_->GetAreaRect().Width() : 0.0f);
     auto x = location.GetX();
     auto y = location.GetY();
-    int32_t windowId = 0;
-#ifdef WINDOW_SCENE_SUPPORTED
-    windowId = static_cast<int32_t>(GetSCBSystemWindowId());
-#endif
     if (GreatNotEqual(x, 0) && LessNotEqual(x, frameRect_.Width()) && GreatNotEqual(y, 0) &&
         LessNotEqual(y, frameRect_.Height())) {
         if (GreatNotEqual(location.GetX(), frameRect_.Width() - responseAreaWidth)) {
             RestoreDefaultMouseState();
         } else {
+            int32_t windowId = 0;
+#ifdef WINDOW_SCENE_SUPPORTED
+            windowId = static_cast<int32_t>(GetSCBSystemWindowId());
+#endif
             pipeline->SetMouseStyleHoldNode(frameId);
             pipeline->ChangeMouseStyle(frameId, MouseFormat::TEXT_CURSOR, windowId, isByPass);
         }
@@ -3356,11 +3356,11 @@ void TextFieldPattern::HandleMouseEvent(MouseInfo& info)
     info.SetStopPropagation(true);
     selectOverlay_->SetLastSourceType(info.GetSourceDevice());
     auto scrollBar = GetScrollBar();
-    int32_t windowId = 0;
-#ifdef WINDOW_SCENE_SUPPORTED
-    windowId = static_cast<int32_t>(GetSCBSystemWindowId());
-#endif
     if (scrollBar && (scrollBar->IsPressed() || scrollBar->IsHover())) {
+        int32_t windowId = 0;
+#ifdef WINDOW_SCENE_SUPPORTED
+        windowId = static_cast<int32_t>(GetSCBSystemWindowId());
+#endif
         pipeline->SetMouseStyleHoldNode(frameId);
         pipeline->ChangeMouseStyle(frameId, MouseFormat::DEFAULT, windowId);
         return;
@@ -3675,10 +3675,9 @@ std::optional<MiscServices::TextConfig> TextFieldPattern::GetMiscTextConfig() co
     CHECK_NULL_RETURN(theme, {});
     auto windowRect = pipeline->GetCurrentWindowRect();
     double positionY = (tmpHost->GetPaintRectOffset() - pipeline->GetRootRect().GetOffset()).GetY() + windowRect.Top();
-    double height = frameRect_.Height();
     auto offset = AVOID_OFFSET.ConvertToPx();
     auto textPaintOffset = GetPaintRectGlobalOffset();
-    height =
+    double height =
         selectController_->GetCaretRect().Bottom() + windowRect.Top() + textPaintOffset.GetY() + offset - positionY;
 
     GetInlinePositionYAndHeight(positionY, height);
@@ -6663,7 +6662,7 @@ void TextFieldPattern::NotifyFillRequestFailed(int32_t errCode, const std::strin
             ParseFillContentJsonValue(jsonObject, fillContentMap_);
         }
     }
-    if (!isPopup || (isPopup && errCode == AUTO_FILL_CANCEL)) {
+    if (!isPopup || errCode == AUTO_FILL_CANCEL) {
         if (RequestKeyboardNotByFocusSwitch(RequestKeyboardReason::AUTO_FILL_REQUEST_FILL)) {
             NotifyOnEditChanged(true);
         }
@@ -7555,9 +7554,8 @@ void TextFieldPattern::SetPreviewTextOperation(PreviewTextInfo info)
         end = (rangeEnd == PREVIEW_TEXT_RANGE_DEFAULT) ? end : rangeEnd;
     }
 
-    bool hasInsertValue = false;
     auto originLength = static_cast<int32_t>(contentController_->GetWideText().length()) - (end - start);
-    hasInsertValue = contentController_->ReplaceSelectedValue(start, end, info.text);
+    contentController_->ReplaceSelectedValue(start, end, info.text);
     int32_t caretMoveLength = abs(static_cast<int32_t>(contentController_->GetWideText().length()) - originLength);
 
     int32_t delta = static_cast<int32_t>(contentController_->GetWideText().length()) - originLength - (end - start);

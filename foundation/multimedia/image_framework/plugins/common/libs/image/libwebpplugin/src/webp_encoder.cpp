@@ -102,14 +102,12 @@ uint32_t WebpEncoder::FinalizeEncode()
     IMAGE_LOGD(
         "FinalizeEncode, quality=%{public}u, numberHint=%{public}u", encodeOpts_.quality, encodeOpts_.numberHint);
 
-    uint32_t errorCode = ERROR;
-
     Media::PixelMap& pixelMap = *(pixelMaps_[0]);
     WebPConfig webpConfig;
     WebPPicture webpPicture;
     WebPPictureInit(&webpPicture);
 
-    errorCode = SetEncodeConfig(pixelMap, webpConfig, webpPicture);
+    uint32_t errorCode = SetEncodeConfig(pixelMap, webpConfig, webpPicture);
     IMAGE_LOGD("FinalizeEncode, config, %{public}u.", errorCode);
 
     if (errorCode != SUCCESS) {

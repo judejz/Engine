@@ -134,8 +134,7 @@ std::optional<SizeF> RichEditorLayoutAlgorithm::MeasureContent(
     }
     pManager_->SetParagraphs(GetParagraphs());
     SizeF res;
-    float textHeight = 0.0f;
-    textHeight = pManager_->GetHeight();
+    float textHeight = pManager_->GetHeight();
     res.SetWidth(pManager_->GetMaxWidth());
     res.SetHeight(textHeight);
     res.AddHeight(shadowOffset_);
