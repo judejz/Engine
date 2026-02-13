@@ -150,7 +150,7 @@ public:
         }
 
         if (!CopyImageData(image, base, size)) {
-            delete base;
+            free(base);
             base = nullptr;
             return false;
         }
@@ -404,6 +404,7 @@ PixelMap* ImageSource::Unmarshal(Parcel& parcel)
         }
     }
 #else
+    (void)id;
     if (!UnmarshalFromData(context)) {
         return nullptr;
     }
