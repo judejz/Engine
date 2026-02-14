@@ -220,7 +220,6 @@ void ResetSelectIconSymbol(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    std::string iconPathStr;
     MenuItemModelNG::SetSelectIconSymbol(frameNode, nullptr);
 }
 
