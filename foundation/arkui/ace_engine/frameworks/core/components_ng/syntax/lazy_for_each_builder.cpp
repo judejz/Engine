@@ -687,8 +687,7 @@ bool LazyForEachBuilder::PreBuild(
 
     ProcessCachedIndex(cache, idleIndexes);
 
-    bool result = true;
-    result = ProcessPreBuildingIndex(cache, deadline, itemConstraint, canRunLongPredictTask, idleIndexes);
+    bool result = ProcessPreBuildingIndex(cache, deadline, itemConstraint, canRunLongPredictTask, idleIndexes);
     if (!result) {
         expiringItem_.swap(cache);
         return result;
