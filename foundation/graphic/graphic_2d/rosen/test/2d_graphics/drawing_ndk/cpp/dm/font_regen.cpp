@@ -31,7 +31,6 @@ enum { WIDTH = 512, HEIGHT = 512, N = 10 };
 Keels_Drawing_TextBlob* make_blob(const std::string& text, Keels_Drawing_Font* font)
 {
     size_t len = text.length();
-    std::array<float, N> pos;
     Keels_Drawing_TextBlobBuilder* builder = Keels_Drawing_TextBlobBuilderCreate();
     Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(0, 0, WIDTH, HEIGHT); // 0, 0 矩阵对象创建参数
 

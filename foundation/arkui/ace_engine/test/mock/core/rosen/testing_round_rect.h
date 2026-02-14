@@ -35,23 +35,18 @@ public:
     TestingRoundRect() : radiusXY_(POS_MAX, TestingPoint(0, 0)) {};
     virtual ~TestingRoundRect() = default;
 
-    TestingRoundRect(const TestingRoundRect& testingRoundRect) : TestingRoundRect()
-    {
-        rect_ = testingRoundRect.rect_;
-    }
+    TestingRoundRect(const TestingRoundRect& testingRoundRect) : TestingRoundRect(), rect_(testingRoundRect.rect_) {}
 
-    TestingRoundRect(const TestingRect& rect, float xRad, float yRad) : TestingRoundRect()
+    TestingRoundRect(const TestingRect& rect, float xRad, float yRad) : TestingRoundRect(), rect_(rect)
     {
-        rect_ = rect;
         for (size_t i = 0; i < radiusXY_.size(); ++i) {
             radiusXY_[i].SetX(xRad);
             radiusXY_[i].SetY(yRad);
         }
     }
 
-    TestingRoundRect(const TestingRect& rect, std::vector<TestingPoint>& radiusXY) : TestingRoundRect()
+    TestingRoundRect(const TestingRect& rect, std::vector<TestingPoint>& radiusXY) : TestingRoundRect(), rect_(rect)
     {
-        rect_ = rect;
         for (size_t i = 0; i < radiusXY_.size(); ++i) {
             radiusXY_[i] = radiusXY[i];
         }

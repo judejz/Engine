@@ -382,14 +382,13 @@ SwiperDigitalParameters GetDigitIndicatorInfo(const std::vector<std::string>& di
     CHECK_NULL_RETURN(pipelineContext, SwiperDigitalParameters());
     auto swiperIndicatorTheme = pipelineContext->GetTheme<SwiperIndicatorTheme>();
     CHECK_NULL_RETURN(swiperIndicatorTheme, SwiperDigitalParameters());
-    bool parseOk = false;
     SwiperDigitalParameters digitalParameters;
     digitalParameters.dimLeft = ParseIndicatorDimension(dotLeftValue);
     digitalParameters.dimTop = ParseIndicatorDimension(dotTopValue);
     digitalParameters.dimRight = ParseIndicatorDimension(dotRightValue);
     digitalParameters.dimBottom = ParseIndicatorDimension(dotBottomValue);
     Color fontColor;
-    parseOk = Color::ParseColorString(fontColorValue, fontColor);
+    bool parseOk = Color::ParseColorString(fontColorValue, fontColor);
     digitalParameters.fontColor =
         parseOk ? fontColor : swiperIndicatorTheme->GetDigitalIndicatorTextStyle().GetTextColor();
     parseOk = Color::ParseColorString(selectedFontColorValue, fontColor);
