@@ -17,7 +17,7 @@ set +e
 echo "++++++++++++++++++++++++++++++++++++++++"
 function check_shell_environment() {
   case $(uname -s) in 
-    Linux)
+    Linux|Darwin)
           shell_result=$(/bin/sh -c 'echo ${BASH_VERSION}')
           if [ -n "${shell_result}" ]; then
             echo "The system shell is bash ${shell_result}"
@@ -25,9 +25,6 @@ function check_shell_environment() {
             echo -e "\033[33m Your system shell isn't bash, we recommend you to use bash, because some commands may not be supported in other shells, such as pushd and shopt are not supported in dash. \n You can follow these tips to modify the system shell to bash on Ubuntu: \033[0m"
             echo -e "\033[33m [1]:Open the Terminal tool and execute the following command: sudo dpkg-reconfigure dash \n [2]:Enter the password and select <no>  \033[0m"
           fi
-          ;;
-    Darwin)
-          echo "Darwin system is not supported yet"
           ;;
     *)
           echo "Unsupported this system: $(uname -s)"
@@ -39,7 +36,7 @@ check_shell_environment
 
 echo "++++++++++++++++++++++++++++++++++++++++"
 date +%F' '%H:%M:%S
-echo $@
+echo "Input arguments: $@"
 
 export SOURCE_ROOT_DIR=$(cd $(dirname $0);pwd)
 
@@ -54,6 +51,8 @@ done
 if [[ "${SOURCE_ROOT_DIR}x" == "x" ]]; then
   echo "Error: SOURCE_ROOT_DIR cannot be empty."
   exit 1
+else
+  echo "SOURCE_ROOT_DIR is set to: ${SOURCE_ROOT_DIR}"
 fi
 
 host_cpu_prefix=""
@@ -62,7 +61,7 @@ case $(uname -m) in
     *x86_64)
         host_cpu_prefix="x86"
         ;;
-    *arm*)
+    *arm64)
         host_cpu_prefix="arm64"
         ;;
     *)
@@ -186,28 +185,33 @@ do
     echo "-> copy_libclang_rt_profile finished."
   fi
   prev_var=${var}
-  OPTIONS=${var%%=*}
-  PARAM=${var#*=}
+  OPTIONS=${var%%=*} # get option name, e.g. build_android=true, OPTIONS = build_android
+  PARAM=${var#*=} # get param value, e.g. build_android=true, PARAM = true
   if [[ "$OPTIONS" == "build_android" && "$PARAM" == "true" ]]; then
     build_android=true
   fi
   if [[ "$OPTIONS" == "build_test" && "$PARAM" == "true" ]]; then
     echo "-> Build Tests Enabled in Shell"
+    # option ignored now
   fi
   if [[ "$OPTIONS" == "using_hb_new" && "$PARAM" == "false" ]]; then
     flag=false
+    echo "-> using_hb_new=false, switch to entry.py"
     ${PYTHON3} ${SOURCE_ROOT_DIR}/build/scripts/entry.py --source-root-dir ${SOURCE_ROOT_DIR} $args_list
     break
   fi
 done
 
 if [[ ${flag} == "true" && ${build_android} == "true" ]]; then
+  # for convenience, when switching building target from iOS to android, only change one arg
   android_args_list=${args_list/ios/android}
+  echo "-> hb/main.py start for angdroid: $android_args_list"
   ${PYTHON3} ${SOURCE_ROOT_DIR}/build/hb/main.py build $android_args_list
   android_build_result=$?
 fi
 
 if [[ ${flag} == "true" ]]; then
+  echo "-> hb/main.py start: $args_list"
   ${PYTHON3} ${SOURCE_ROOT_DIR}/build/hb/main.py build $args_list
   build_result=$?
 fi

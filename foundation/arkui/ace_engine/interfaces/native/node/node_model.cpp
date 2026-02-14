@@ -306,11 +306,6 @@ int32_t InsertChildAt(Keels_ArkUI_NodeHandle parentNode, Keels_ArkUI_NodeHandle 
     return ERROR_CODE_NO_ERROR;
 }
 
-void SetAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute, const char* value)
-{
-    SetNodeAttribute(node, attribute, value);
-}
-
 int32_t SetAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute, const Keels_ArkUI_AttributeItem* value)
 {
     if (node == nullptr) {

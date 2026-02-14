@@ -124,6 +124,22 @@ OHOS 构建系统基于 **GN (Generate Ninja)** 和 **Ninja** 构建。为了简
 }
 ```
 
+### `build/components_config.gni` / `build/components_config*.json`
+用于在 **GN 解析期** 控制 ArkUI/Ace Engine 的“组件能力开关”（裁剪/使能部分 UI 组件），并把开关映射为可被 `BUILD.gn` 使用的变量与编译宏。
+
+*   **输入来源（JSON）**:
+    *   默认读取 `build/components_config.json`
+    *   当 GN args `third_party_build=true` 时读取 `build/components_third_party_config.json`（`third_party_build` 在 `build/ohos_var.gni` 中声明为 `declare_args`）
+*   **输出形态（GN 变量）**:
+    *   一组 `*_components_support` / `*_support` 的布尔变量（例如 `grid_components_support`、`tabs_components_support`），供各模块条件编译时控制 `sources`/`deps` 的增删。
+    *   一个 `defines` 数组：把启用的组件转换为 C/C++ 宏（例如 `GRID_SUPPORTED`、`TABS_SUPPORTED`、`DIALOG_COMPONENTS_SUPPORTED`），通常会被平台配置汇总进最终编译参数。
+*   **典型用法**:
+    *   在需要按组件裁剪的 `BUILD.gn` 中 `import("//build/components_config.gni")`，然后使用 `if (grid_components_support) { ... }` 等条件块控制 `sources`/`deps`。
+    *   在平台 `config.gni` 中同样 `import` 后可继续向 `defines` 追加平台宏；`components_config.gni` 生成的组件宏会随 `defines` 一并进入编译。
+*   **自定义/排查**:
+    *   可以通过 `hb` 命令行注入自定义 GN 参数（例如 `third_party_build=true`），其最终会合并进 `gn gen --args="..."`，并记录在 `out/{product_name}/build.log` 中。
+    *   JSON key 必须与 `components_config.gni` 中读取的字段名一致，否则对应开关不会生效（例如 key 拼写差异会导致 `defined(components_config.xxx)` 为 false）。
+
 ### `build/build_plugins/sdk/parse_sdk_description.py`
 SDK 构建时用于解析 SDK 描述文件。
 *   **关键点**: 在 Debug 模式下，需要确保架构名称（如 `arm64-debug`）不被错误过滤，否则会导致找不到对应的 SDK 目标。

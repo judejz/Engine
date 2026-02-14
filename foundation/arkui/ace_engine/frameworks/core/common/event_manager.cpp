@@ -796,28 +796,6 @@ bool EventManager::DispatchTouchEvent(const AxisEvent& event)
     return true;
 }
 
-bool EventManager::DispatchTabIndexEvent(
-    const KeyEvent& event, const RefPtr<FocusNode>& focusNode, const RefPtr<FocusGroup>& mainNode)
-{
-    CHECK_NULL_RETURN(focusNode, false);
-    CHECK_NULL_RETURN(mainNode, false);
-    if (focusNode->HandleFocusByTabIndex(event, mainNode)) {
-        LOGI("Tab index focus system handled this event");
-        return true;
-    }
-    return false;
-}
-
-bool EventManager::DispatchKeyEvent(const KeyEvent& event, const RefPtr<FocusNode>& focusNode)
-{
-    CHECK_NULL_RETURN(focusNode, false);
-    if (focusNode->HandleKeyEvent(event)) {
-        LOGI("Default focus system handled this event");
-        return true;
-    }
-    return false;
-}
-
 bool EventManager::DispatchTabIndexEventNG(const KeyEvent& event, const RefPtr<NG::FrameNode>& mainView)
 {
     CHECK_NULL_RETURN(mainView, false);

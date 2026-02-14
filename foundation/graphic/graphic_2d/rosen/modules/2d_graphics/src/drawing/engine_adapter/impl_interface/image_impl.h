@@ -56,13 +56,13 @@ typedef void (*RasterReleaseProc)(const void* pixels, ReleaseContext);
 class ImageImpl : public BaseImpl {
 public:
     ImageImpl() noexcept {}
-    ~ImageImpl() override {}
+    ~ImageImpl() override = default;
 
     virtual bool BuildFromBitmap(const Bitmap& bitmap) = 0;
 #ifdef ACE_ENABLE_GPU
     virtual bool BuildFromBitmap(GPUContext& gpuContext, const Bitmap& bitmap) = 0;
     virtual bool MakeFromEncoded(const std::shared_ptr<Data>& data) = 0;
-    virtual bool BuildSubset(const std::shared_ptr<Image> image, const RectI& rect, GPUContext& gpuContext);
+    virtual bool BuildSubset(const std::shared_ptr<Image> image, const RectI& rect, GPUContext& gpuContext) = 0;
     virtual bool BuildFromCompressed(GPUContext& gpuContext, const std::shared_ptr<Data>& data, int width, int height,
         CompressedType type, const std::shared_ptr<ColorSpace>& colorSpace = nullptr) = 0;
     virtual bool BuildFromTexture(GPUContext& gpuContext, const TextureInfo& info, TextureOrigin origin,

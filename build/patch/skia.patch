@@ -354,6 +354,26 @@ index ab741818..bfe300e3 100644
  using RSBlurType = RSDrawing::BlurType;
  using RSBrush = RSDrawing::Brush;
  using RSCanvas = RSDrawing::Canvas;
+diff --git a/modules/skparagraph/src/OneLineShaper.cpp b/modules/skparagraph/src/OneLineShaper.cpp
+index 15596216..c90355af 100644
+--- a/modules/skparagraph/src/OneLineShaper.cpp
++++ b/modules/skparagraph/src/OneLineShaper.cpp
+@@ -68,9 +68,15 @@ void OneLineShaper::printState() {
+             continue;
+         }
+         SkString name("???");
++#ifndef USE_SKIA_TXT
+         if (resolved.fRun->fFont.getTypeface() != nullptr) {
+             resolved.fRun->fFont.getTypeface()->getFamilyName(&name);
+         }
++#else
++        if (resolved.fRun->fFont.GetTypeface() != nullptr) {
++            name = resolved.fRun->fFont.GetTypeface()->GetFamilyName().c_str();
++        }
++#endif
+         SkDebugf("[%zu:%zu) ", resolved.fGlyphs.start, resolved.fGlyphs.end);
+         SkDebugf("[%zu:%zu) with %s\n",
+                 resolved.fText.start, resolved.fText.end,
 diff --git a/modules/skparagraph/src/Run.cpp b/modules/skparagraph/src/Run.cpp
 index 27f85378..10bba632 100644
 --- a/modules/skparagraph/src/Run.cpp
@@ -512,7 +532,7 @@ index 0b7bbac0..6c42a331 100644
      #ifdef NOT_BUILD_FOR_OHOS_SDK
      static int softLimit = 
 -        std::atof(OHOS::system::GetParameter("persist.sys.graphic.mem.soft_limit", 
-+        std::atof(Keels::system::GetParameter("persist.sys.graphic.mem.soft_limit", 
++        std::atof(Keels::system::GetParameter("persist.sys.graphic.mem.soft_limit",
          softLimitPercentage).c_str()) * fMaxBytes;
      #else
      static int softLimit = 0.9 * fMaxBytes;
@@ -621,3 +641,38 @@ index 1d0991ee..cb62cc99 100644
          enhanced_opt) {
        configs = [ ":libjpeg-turbo-inline" ]
      }
+
+diff --git a/modules/skshaper/src/SkShaper_primitive.cpp b/modules/skshaper/src/SkShaper_primitive.cpp
+index 290bb66950..bb5d382bcd 100644
+--- a/modules/skshaper/src/SkShaper_primitive.cpp
++++ b/modules/skshaper/src/SkShaper_primitive.cpp
+@@ -166,7 +166,11 @@ void SkShaperPrimitive::shape(const char* utf8, size_t utf8Bytes,
+         skfont.setTypeface(sk_ref_sp(skfont.getTypefaceOrDefault()));
+ #endif
+     }
++#ifdef USE_SKIA_TXT
++    SkASSERT(skfont.GetTypeface());
++#else
+     SkASSERT(skfont.getTypeface());
++#endif
+     bool skbidi = 0;
+     if (!bidi.atEnd()) {
+         bidi.consume();
+@@ -184,9 +188,15 @@ void SkShaperPrimitive::shape(const char* utf8, size_t utf8Bytes,
+                               SkScalar width,
+                               RunHandler* handler) const {
+     font.consume();
+-    SkASSERT(font.currentFont().getTypeface());
++#ifdef USE_SKIA_TXT
++    const RSFont& currentFont = font.currentFont();
++    SkASSERT(currentFont.GetTypeface());
++#else
++    const SkFont& currentFont = font.currentFont();
++    SkASSERT(currentFont.getTypeface());
++#endif
+     bidi.consume();
+-    return this->shape(utf8, utf8Bytes, font.currentFont(), (bidi.currentLevel() % 2) == 0,
++    return this->shape(utf8, utf8Bytes, currentFont, (bidi.currentLevel() % 2) == 0,
+                        width, handler);
+ }
+ 

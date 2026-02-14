@@ -23,11 +23,6 @@ class ACE_EXPORT AnimatorModelNG : public AnimatorModel {
 public:
     AnimatorModelNG() = default;
     ~AnimatorModelNG() override = default;
-
-    void Create(const std::string& animatorId) override;
-    RefPtr<AnimatorInfo> GetAnimatorInfo(const std::string& animatorId) override;
-    void AddEventListener(
-        std::function<void()>&& callback, EventOperation operation, const std::string& animatorId) override;
 };
 } // namespace Keels::Ace::Framework
 

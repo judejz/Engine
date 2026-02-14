@@ -26,8 +26,8 @@ public:
     static PathModel* GetInstance();
     virtual ~PathModel() = default;
 
-    virtual void Create();
-    virtual void SetCommands(const std::string& pathCmd);
+    virtual void Create() = 0;
+    virtual void SetCommands(const std::string& pathCmd) = 0;
 
 private:
     static std::unique_ptr<PathModel> instance_;

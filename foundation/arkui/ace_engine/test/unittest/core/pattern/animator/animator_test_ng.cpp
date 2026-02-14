@@ -24,47 +24,6 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace Keels::Ace::Framework {
-void AnimatorModelNG::Create(const std::string& animatorId) {}
-
-RefPtr<AnimatorInfo> AnimatorModelNG::GetAnimatorInfo(const std::string& animatorId)
-{
-    auto animatorInfo = AceType::MakeRefPtr<AnimatorInfo>();
-    auto animator = AceType::MakeRefPtr<Animator>();
-    animatorInfo->SetAnimator(animator);
-    return animatorInfo;
-}
-} // namespace Keels::Ace::Framework
-
 namespace Keels::Ace::NG {
 class AnimatorTestNg : public testing::Test {};
-
-/**
- * @tc.name: Test001
- * @tc.desc: Test
- * @tc.type: FUNC
- */
-HWTEST_F(AnimatorTestNg, Test001, TestSize.Level1)
-{
-    Framework::AnimatorModelNG aimatorModel;
-    aimatorModel.AddEventListener(nullptr, Framework::EventOperation::START, "-1");
-    aimatorModel.AddEventListener(nullptr, Framework::EventOperation::PAUSE, "-1");
-    aimatorModel.AddEventListener(nullptr, Framework::EventOperation::REPEAT, "-1");
-    aimatorModel.AddEventListener(nullptr, Framework::EventOperation::CANCEL, "-1");
-    aimatorModel.AddEventListener(nullptr, Framework::EventOperation::FINISH, "-1");
-    aimatorModel.AddEventListener(nullptr, Framework::EventOperation::NONE, "-1");
-    auto eventOperation = static_cast<Framework::EventOperation>(7); // 7 is not a valid EventOperation.
-    aimatorModel.AddEventListener(nullptr, eventOperation, "-1");
-
-    auto event = []() {};
-    aimatorModel.AddEventListener(event, Framework::EventOperation::START, "-1");
-    aimatorModel.AddEventListener(event, Framework::EventOperation::PAUSE, "-1");
-    aimatorModel.AddEventListener(event, Framework::EventOperation::REPEAT, "-1");
-    aimatorModel.AddEventListener(event, Framework::EventOperation::CANCEL, "-1");
-    aimatorModel.AddEventListener(event, Framework::EventOperation::FINISH, "-1");
-    aimatorModel.AddEventListener(event, Framework::EventOperation::NONE, "-1");
-    aimatorModel.AddEventListener(event, eventOperation, "-1");
-
-    EXPECT_TRUE(true);
-}
 } // namespace Keels::Ace::NG

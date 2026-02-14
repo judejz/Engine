@@ -1288,7 +1288,10 @@ config("no_optimize") {
   } else if ((is_ohos || is_android) && !ohos_full_debug) {
     # On ohos we kind of optimize some things that don't affect debugging
     # much even when optimization is disabled to get the binary size down.
-    if (is_clang) {
+    if (is_debug) {
+      cflags = [ "-Og" ] + common_optimize_on_cflags
+      ldflags = common_optimize_on_ldflags
+    } else if (is_clang) {
       cflags = [ "-Oz" ] + common_optimize_on_cflags
       ldflags = common_optimize_on_ldflags
     } else {
