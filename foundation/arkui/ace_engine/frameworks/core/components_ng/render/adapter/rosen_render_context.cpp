@@ -1139,7 +1139,6 @@ void RosenRenderContext::UpdateCompositingFilter(const Keels::Rosen::Filter* com
 bool RosenRenderContext::NeedPreloadImage(const std::list<ParticleOption>& optionList, RectF& rect)
 {
     bool flag = false;
-    std::vector<Keels::Rosen::ParticleParams> particleParams;
     for (auto& item : optionList) {
         auto emitterOption = item.GetEmitterOption();
         auto particle = emitterOption.GetParticle();
@@ -1373,9 +1372,7 @@ void RosenRenderContext::LoadParticleImage(const std::string& src, Dimension& wi
 void RosenRenderContext::OnParticleImageLoaded(const std::string& src, RefPtr<CanvasImage> canvasImage)
 {
     particleImageMap_.try_emplace(src, canvasImage);
-    if (particleImageContextMap_.find(src) != particleImageContextMap_.end()) {
-        particleImageContextMap_.erase(src);
-    }
+    particleImageContextMap_.erase(src);
     if (particleImageContextMap_.empty() && propParticleOptionArray_.has_value()) {
         OnParticleOptionArrayUpdate(propParticleOptionArray_.value());
     }
@@ -3211,10 +3208,8 @@ void RosenRenderContext::OnePixelRounding()
     }
     if (roundToPixelErrorX < -0.5f) {
         nodeWidthI += 1.0f;
-        roundToPixelErrorX += 1.0f;
     }
     if (nodeWidthI < nodeWidthTemp) {
-        roundToPixelErrorX += nodeWidthTemp - nodeWidthI;
         nodeWidthI = nodeWidthTemp;
     }
 
@@ -3227,10 +3222,8 @@ void RosenRenderContext::OnePixelRounding()
     }
     if (roundToPixelErrorY < -0.5f) {
         nodeHeightI += 1.0f;
-        roundToPixelErrorY += 1.0f;
     }
     if (nodeHeightI < nodeHeightTemp) {
-        roundToPixelErrorY += nodeHeightTemp - nodeHeightI;
         nodeHeightI = nodeHeightTemp;
     }
     geometryNode->SetPixelGridRoundSize(SizeF(nodeWidthI, nodeHeightI));

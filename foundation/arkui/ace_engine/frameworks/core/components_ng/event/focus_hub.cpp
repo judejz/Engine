@@ -701,7 +701,6 @@ bool FocusHub::OnKeyEventNode(const KeyEvent& keyEvent)
 bool FocusHub::OnKeyEventScope(const KeyEvent& keyEvent)
 {
     ACE_DCHECK(IsCurrentFocus());
-    std::list<RefPtr<FocusHub>> focusNodes;
     auto lastFocusNode = lastWeakFocusNode_.Upgrade();
     if (lastFocusNode && lastFocusNode->HandleKeyEvent(keyEvent)) {
         TAG_LOGD(AceLogTag::ACE_FOCUS,
@@ -881,7 +880,7 @@ bool FocusHub::FocusToHeadOrTailChild(bool isHead)
     if (GetIsFocusGroup() && !IsNestingFocusGroup()) {
         return RequestFocusImmediately();
     }
-    if (focusType_ != FocusType::SCOPE || (focusType_ == FocusType::SCOPE && focusDepend_ == FocusDependence::SELF)) {
+    if (focusType_ != FocusType::SCOPE || focusDepend_ == FocusDependence::SELF) {
         return RequestFocusImmediately();
     }
 
