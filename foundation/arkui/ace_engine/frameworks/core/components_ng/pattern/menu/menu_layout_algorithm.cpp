@@ -725,8 +725,8 @@ void MenuLayoutAlgorithm::GetPreviewNodeTotalSize(const RefPtr<LayoutWrapper>& c
     auto maxWidth = static_cast<float>(columnInfo->GetWidth(GRID_COUNTS_4)) / previewScale_;
     auto frameSize = geometryNode->GetMarginFrameSize();
     static SizeF previewSize;
-    static int32_t hostId = -1;
     if (hostNode->GetTag() == V2::MENU_PREVIEW_ETS_TAG) {
+        static int32_t hostId = -1;
         if (previewSize == SizeF(0.0f, 0.0f) || hostId != hostNode->GetId()) {
             previewSize = frameSize;
             hostId = hostNode->GetId();

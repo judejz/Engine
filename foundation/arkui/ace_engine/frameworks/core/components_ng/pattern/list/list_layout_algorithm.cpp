@@ -990,7 +990,6 @@ int32_t ListLayoutAlgorithm::LayoutALineBackward(
 void ListLayoutAlgorithm::LayoutForward(LayoutWrapper* layoutWrapper, int32_t startIndex, float startPos)
 {
     float currentEndPos = startPos;
-    float currentStartPos = 0.0f;
     float endMainPos =
         overScrollFeature_ ? std::max(startPos + contentMainSize_ - contentStartOffset_, endMainPos_) : endMainPos_;
     layoutEndMainPos_ = endMainPos;
@@ -1001,7 +1000,7 @@ void ListLayoutAlgorithm::LayoutForward(LayoutWrapper* layoutWrapper, int32_t st
     auto currentIndex = startIndex - 1;
     auto chainOffset = 0.0f;
     do {
-        currentStartPos = currentEndPos;
+        float currentStartPos = currentEndPos;
         int32_t count = LayoutALineForward(layoutWrapper, currentIndex, currentStartPos, currentEndPos);
         if (count == 0) {
             break;
@@ -1079,7 +1078,6 @@ void ListLayoutAlgorithm::LayoutForward(LayoutWrapper* layoutWrapper, int32_t st
 void ListLayoutAlgorithm::LayoutBackward(LayoutWrapper* layoutWrapper, int32_t endIndex, float endPos)
 {
     float currentStartPos = endPos;
-    float currentEndPos = 0.0f;
     float startMainPos =
         overScrollFeature_ ? std::min(endPos - contentMainSize_ + contentEndOffset_, startMainPos_) : startMainPos_;
     layoutStartMainPos_ = startMainPos;
@@ -1089,7 +1087,7 @@ void ListLayoutAlgorithm::LayoutBackward(LayoutWrapper* layoutWrapper, int32_t e
     auto currentIndex = endIndex + 1;
     auto chainOffset = 0.0f;
     do {
-        currentEndPos = currentStartPos;
+        float currentEndPos = currentStartPos;
         int32_t count = LayoutALineBackward(layoutWrapper, currentIndex, currentEndPos, currentStartPos);
         if (count == 0) {
             break;
@@ -2180,9 +2178,8 @@ bool ListLayoutAlgorithm::IsUniformHeightProbably()
 {
     bool isUniformHeightProbably = true;
     float itemHeight = 0.0f;
-    float currentItemHeight = 0.0f;
     for (const auto& positionInfo : itemPosition_) {
-        currentItemHeight = positionInfo.second.endPos - positionInfo.second.startPos;
+        float currentItemHeight = positionInfo.second.endPos - positionInfo.second.startPos;
         if (NearZero(itemHeight)) {
             itemHeight = currentItemHeight;
         } else if (!NearEqual(currentItemHeight, itemHeight)) {
