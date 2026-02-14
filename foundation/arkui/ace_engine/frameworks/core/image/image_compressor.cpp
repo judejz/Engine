@@ -446,11 +446,11 @@ static uint8_t SelectPartition(int32_t seed, int32_t x, int32_t y, int32_t z, in
 
     int32_t sh1, sh2;
     if (seed & 1) {
-        sh1 = (seed & 2 ? 4 : 5);
+        sh1 = ((seed & 2) ? 4 : 5);
         sh2 = (partitionCount == 3 ? 6 : 5);
     } else {
         sh1 = (partitionCount == 3 ? 6 : 5);
-        sh2 = (seed & 2 ? 4 : 5);
+        sh2 = ((seed & 2) ? 4 : 5);
     }
 
     int32_t sh3 = (seed & 0x10) ? sh1 : sh2;

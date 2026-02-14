@@ -182,7 +182,6 @@ void CJEventHandler::HandleAsyncEvent(const Keels::Ace::EventMarker& eventMarker
     LOGI("HandleAsyncEvent pageId: %{private}d, eventId: %{private}s, eventType: %{private}s",
         eventMarker.GetData().pageId, eventMarker.GetData().eventId.c_str(), eventMarker.GetData().eventType.c_str());
 
-    std::string param = eventMarker.GetData().GetEventParam();
     frontend->GetTaskExecutor()->PostTask(
         [eventMarker] { eventMarker.CallUiFunction(); }, TaskExecutor::TaskType::UI, "CJHandleAsyncEvent");
 
@@ -284,20 +283,6 @@ void CJEventHandler::HandleSyncEvent(const EventMarker& eventMarker, const KeyEv
         eventMarker.GetData().eventId.c_str(), eventMarker.GetData().eventType.c_str());
     auto frontend = frontend_.Upgrade();
     CHECK_NULL_VOID(frontend);
-
-    std::string param = std::string("\"")
-                            .append(eventMarker.GetData().eventType)
-                            .append("\",{\"code\":")
-                            .append(std::to_string(static_cast<int32_t>(info.code)))
-                            .append(",\"action\":")
-                            .append(std::to_string(static_cast<int32_t>(info.action)))
-                            .append(",\"repeatCount\":")
-                            .append(std::to_string(static_cast<int32_t>(info.repeatTime)))
-                            .append(",\"timestamp\":")
-                            .append(std::to_string(info.timeStamp.time_since_epoch().count()))
-                            .append(",\"key\":\"")
-                            .append(info.key)
-                            .append("\"},");
 
     result = false;
 
