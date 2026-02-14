@@ -300,7 +300,7 @@ void RenderContext::RenderFrame()
 bool RenderContext::SetUpGpuContext(std::shared_ptr<Drawing::GPUContext> drawingContext)
 {
     if (drGPUContext_ != nullptr) {
-        ROSEN_LOGE("Drawing GPUContext has already created");
+        ROSEN_LOGI("Drawing GPUContext has already created");
         return true;
     }
     Drawing::GPUContextOptions options;
