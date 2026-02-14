@@ -18,8 +18,6 @@
 #include <memory>
 #include <unordered_set>
 
-#include "memory/rs_memory_track.h"
-
 #include "modifier/rs_modifier_type.h"
 #include "pipeline/rs_render_node.h"
 
