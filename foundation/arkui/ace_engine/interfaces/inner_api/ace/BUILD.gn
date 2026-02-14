@@ -28,8 +28,7 @@ config("uicontent_public_config") {
 config("uicontent_config") {
   visibility = [ ":*" ]
   if (use_mingw_win || use_mac || use_linux) {
-    include_dirs =
-        [ "//foundation/graphic/graphic_2d/rosen/modules/platform/utils" ]
+    include_dirs = [ "//utils/c_utils/base/include" ]
   }
 
   if (!use_mingw_win && !use_mac && !use_linux) {
