@@ -105,8 +105,6 @@ void RSSurfaceAndroid::SetRenderContext(RenderContext* context)
     renderContext_ = context;
 }
 
-void RSSurfaceAndroid::YInvert(void* addr, int32_t width, int32_t height) {}
-
 bool RSSurfaceAndroid::SetupGrContext()
 {
     if (renderContext_) {

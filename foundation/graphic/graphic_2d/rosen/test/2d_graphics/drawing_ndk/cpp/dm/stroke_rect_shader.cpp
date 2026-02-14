@@ -87,7 +87,6 @@ void StrokeRectShader::OnTestFunction(Keels_Drawing_Canvas* canvas)
     float fHalf = 0.5f;
 
     Keels_Drawing_CanvasTranslate(canvas, fHalf * (Rect.left + Rect.right), fHalf * (Rect.top + Rect.bottom));
-    float kPad = 20;
     for (auto aa : { false, true }) {
         drawRect(canvas, pen, aa);
     }

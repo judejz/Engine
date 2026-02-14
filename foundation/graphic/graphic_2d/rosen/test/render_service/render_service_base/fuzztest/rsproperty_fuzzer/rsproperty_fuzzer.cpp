@@ -51,27 +51,6 @@ T GetData()
     return object;
 }
 
-/*
- * get a string from g_data
- */
-std::string GetStringFromData(int strlen)
-{
-    if (strlen <= 0) {
-        return "fuzz";
-    }
-    char cstr[strlen];
-    cstr[strlen - 1] = '\0';
-    for (int i = 0; i < strlen - 1; i++) {
-        char tmp = GetData<char>();
-        if (tmp == '\0') {
-            tmp = '1';
-        }
-        cstr[i] = tmp;
-    }
-    std::string str(cstr);
-    return str;
-}
-
 void RSPropertiesFuzzTestInner01(RSProperties& properties)
 {
     float x1 = GetData<float>();
