@@ -48,8 +48,7 @@ void BrushFuzzTest000(const uint8_t* data, size_t size)
     uint8_t alpha = GetObject<uint8_t>();
 
     Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
-    Keels_Drawing_Brush* brush1 = Keels_Drawing_BrushCopy(nullptr);
-    brush1 = Keels_Drawing_BrushCopy(brush);
+    Keels_Drawing_Brush* brush1 =Keels_Drawing_BrushCopy(brush);
 
     Keels_Drawing_BrushSetAntiAlias(nullptr, static_cast<bool>(aa % PATH_TWO));
     Keels_Drawing_BrushSetAntiAlias(brush, static_cast<bool>(aa % PATH_TWO));

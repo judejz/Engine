@@ -1038,8 +1038,8 @@ static std::string GetFormatStr(SkEncodedImageFormat format)
 void ExtDecoder::ReportImageType(SkEncodedImageFormat skEncodeFormat)
 {
     IMAGE_LOGD("ExtDecoder::ReportImageType format %{public}d start", skEncodeFormat);
-    static constexpr char IMAGE_FWK_UE[] = "IMAGE_FWK_UE";
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
+    static constexpr char IMAGE_FWK_UE[] = "IMAGE_FWK_UE";
     int32_t ret = HiSysEventWrite(IMAGE_FWK_UE, "DECODED_IMAGE_TYPE_STATISTICS",
         HiviewDFX::HiSysEvent::EventType::STATISTIC, "PNAMEID", DEFAULT_PACKAGE_NAME, "PVERSIONID", DEFAULT_VERSION_ID,
         "IMAGE_TYPE", GetFormatStr(skEncodeFormat));
@@ -2071,7 +2071,7 @@ void ExtDecoder::SetHeifParseError()
     }
 
     size_t fileLength = stream_->GetStreamSize();
-    if (fileLength <= 0) {
+    if (fileLength == 0) {
         return;
     }
     uint8_t* fileMem = reinterpret_cast<uint8_t*>(malloc(fileLength));

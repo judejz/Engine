@@ -225,7 +225,6 @@ heif_error HeifBox::Write(HeifStreamWriter& writer) const
 
 heif_error HeifBox::ReadChildren(HeifStreamReader& reader)
 {
-    int count = 0;
     while (!reader.IsAtEnd() && !reader.HasError()) {
         std::shared_ptr<HeifBox> box;
         heif_error error = HeifBox::MakeFromReader(reader, &box);
@@ -233,7 +232,6 @@ heif_error HeifBox::ReadChildren(HeifStreamReader& reader)
             return error;
         }
         children_.push_back(std::move(box));
-        count++;
     }
     return reader.GetError();
 }
