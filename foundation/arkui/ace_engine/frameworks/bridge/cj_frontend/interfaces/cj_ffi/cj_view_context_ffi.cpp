@@ -149,7 +149,7 @@ void FfiOHOSAceFrameworkViewContextAnimationTo(NativeAnimateParam animateParam, 
 {
     ACE_FUNCTION_TRACE();
     AnimationOption animateOpt;
-    ParseCjAnimation(animateParam, animateOpt);
+    ParseCjAnimation(std::move(animateParam), animateOpt);
     auto container = Container::CurrentSafely();
     CHECK_NULL_VOID(container);
     auto pipelineContextBase = container->GetPipelineContext();

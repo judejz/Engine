@@ -356,7 +356,6 @@ void ReplaceHolder(std::string& originStr, const std::string& param)
     bool firstMatch = true;
     while (std::regex_search(start, end, matchs, RESOURCE_APP_STRING_PLACEHOLDER)) {
         std::string pos = matchs[2];
-        std::string type = matchs[4];
         if (firstMatch) {
             firstMatch = false;
             shortHolderType = pos.length() == 0;
@@ -1385,8 +1384,7 @@ static void NewGetCjGradientColorStops(NG::Gradient& gradient, CArrCColors cjCol
         gradientColor.SetColor(color);
         gradientColor.SetHasValue(false);
         // stop value
-        double value = 0.0;
-        value = cjColors.header[i].location;
+        double value = cjColors.header[i].location;
         value = std::clamp(value, 0.0, 1.0);
         gradientColor.SetHasValue(true);
         gradientColor.SetDimension(CalcDimension(value * HUNDRED, DimensionUnit::PERCENT));

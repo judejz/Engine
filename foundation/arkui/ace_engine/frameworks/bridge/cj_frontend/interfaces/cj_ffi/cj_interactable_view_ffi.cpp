@@ -223,7 +223,7 @@ VectorTouchTestInfoHandle FFICJCreateVectorTouchTestInfo(int64_t size)
 void FFICJVectorTouchTestInfoSetElement(VectorTouchTestInfoHandle vec, int64_t index, CJTouchTestInfo touchTestInfo)
 {
     auto actualVec = reinterpret_cast<std::vector<CJTouchTestInfo>*>(vec);
-    (*actualVec)[index] = touchTestInfo;
+    (*actualVec)[index] = std::move(touchTestInfo);
 }
 
 CJTouchTestInfo FFICJVectorTouchTestInfoGetElement(VectorTouchTestInfoHandle vec, int64_t index)

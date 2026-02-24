@@ -88,21 +88,22 @@ void FfiOHOSAceFrameworkSideBarShowSideBar(bool isShow)
 void FfiOHOSAceFrameworkSideBarControlButton(CJSideBarButtonStyle style)
 {
 #ifdef SIDEBAR_SUPPORTED
-    auto controlButtonWidth = Dimension(style.width, DimensionUnit::VP);
+    auto localStyle = std::move(style);
+    auto controlButtonWidth = Dimension(localStyle.width, DimensionUnit::VP);
     if (LessNotEqual(controlButtonWidth.Value(), 0.0)) {
         controlButtonWidth = DEFAULT_CONTROL_BUTTON_WIDTH;
     }
     SideBarContainerModel::GetInstance()->SetControlButtonWidth(controlButtonWidth);
 
-    auto controlButtonHeight = Dimension(style.height, DimensionUnit::VP);
+    auto controlButtonHeight = Dimension(localStyle.height, DimensionUnit::VP);
     if (LessNotEqual(controlButtonHeight.Value(), 0.0)) {
         controlButtonHeight = DEFAULT_CONTROL_BUTTON_HEIGHT;
     }
     SideBarContainerModel::GetInstance()->SetControlButtonHeight(controlButtonHeight);
-    SideBarContainerModel::GetInstance()->SetControlButtonLeft(Dimension(style.left, DimensionUnit::VP));
-    SideBarContainerModel::GetInstance()->SetControlButtonTop(Dimension(style.top, DimensionUnit::VP));
+    SideBarContainerModel::GetInstance()->SetControlButtonLeft(Dimension(localStyle.left, DimensionUnit::VP));
+    SideBarContainerModel::GetInstance()->SetControlButtonTop(Dimension(localStyle.top, DimensionUnit::VP));
 
-    auto iconsInfo = style.icons;
+    auto iconsInfo = localStyle.icons;
     if (iconsInfo.shown) {
         SideBarContainerModel::GetInstance()->SetControlButtonShowIconInfo(iconsInfo.shown, false, nullptr);
     }

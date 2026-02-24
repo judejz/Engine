@@ -616,9 +616,10 @@ void FfiOHOSAceFrameworkTabsControllerSetTabBarTranslate(
 #ifdef TABS_SUPPORTED
     auto self_ = FFIData::GetData<TabsController>(selfId);
     if (self_ != nullptr) {
-        CalcDimension x(translate.x, static_cast<DimensionUnit>(translate.xType));
-        CalcDimension y(translate.y, static_cast<DimensionUnit>(translate.yType));
-        CalcDimension z(translate.z, static_cast<DimensionUnit>(translate.zType));
+        auto localTranslate = std::move(translate);
+        CalcDimension x(localTranslate.x, static_cast<DimensionUnit>(localTranslate.xType));
+        CalcDimension y(localTranslate.y, static_cast<DimensionUnit>(localTranslate.yType));
+        CalcDimension z(localTranslate.z, static_cast<DimensionUnit>(localTranslate.zType));
         auto options = NG::TranslateOptions(x, y, z);
         self_->SetTabBarTranslate(options);
     }

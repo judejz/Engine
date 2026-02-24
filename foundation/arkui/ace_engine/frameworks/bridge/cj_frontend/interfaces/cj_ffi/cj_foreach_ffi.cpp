@@ -27,6 +27,27 @@ using namespace Keels::Ace;
 using namespace Keels::FFI;
 using namespace Keels::Ace::Framework;
 
+namespace {
+VectorToCFFIArray HandleFFIArray(const std::vector<size_t>& vec)
+{
+    VectorToCFFIArray ffiArray {
+        .size = vec.size(), .buffer = nullptr, .free = reinterpret_cast<void (*)(int64_t*)>(free)
+    };
+    if (vec.empty()) {
+        return ffiArray;
+    }
+    ffiArray.buffer = static_cast<int64_t*>(malloc(sizeof(int64_t) * vec.size()));
+    if (!ffiArray.buffer) {
+        ffiArray.size = 0;
+        return ffiArray;
+    }
+    for (size_t i = 0; i < vec.size(); ++i) {
+        ffiArray.buffer[i] = static_cast<int64_t>(vec[i]);
+    }
+    return ffiArray;
+}
+} // namespace
+
 extern "C" {
 void FfiOHOSAceFrameworkForEachCreateFU(
     char* viewId, int64_t parentViewID, int64_t dataSize, ViewCallBack callbackView, IdCallBack callbackKey)
@@ -117,37 +138,7 @@ VectorToCFFIArray FfiOHOSAceFrameworkViewSetIdArray(int64_t elmtId, VectorCJStri
     }
 
     ForEachModel::GetInstance()->SetNewIds(std::move(newIdArr));
-
-    int64_t* temp = nullptr;
-    temp = (int64_t*)malloc(sizeof(int64_t) * diffIndexArray.size());
-    if (!temp) {
-        VectorToCFFIArray faultData {
-            .size = 0, .buffer = nullptr, .free = reinterpret_cast<void (*)(int64_t*)>(free)
-        };
-        return faultData;
-    }
-
-    VectorToCFFIArray res {
-        .size = diffIndexArray.size(), .buffer = temp, .free = reinterpret_cast<void (*)(int64_t*)>(free)
-    };
-
-    for (size_t i = 0; i < diffIndexArray.size(); i++) {
-        res.buffer[i] = static_cast<int64_t>(diffIndexArray[i]);
-    }
-
-    return res;
-}
-
-VectorToCFFIArray HandleFFIArray(const std::vector<size_t>& vec)
-{
-    VectorToCFFIArray ffiArray;
-    ffiArray.size = vec.size();
-    ffiArray.buffer = new int64_t[ffiArray.size];
-    for (size_t i = 0; i < vec.size(); ++i) {
-        ffiArray.buffer[i] = static_cast<int64_t>(vec[i]);
-    }
-    ffiArray.free = reinterpret_cast<void (*)(int64_t*)>(free);
-    return ffiArray;
+    return HandleFFIArray(diffIndexArray);
 }
 
 SetIdResultFFI AssambleSetIdResult(
@@ -201,7 +192,7 @@ SetIdResultFFI FfiOHOSAceFrameworkViewSetIdArrayReturnStruct(int64_t elmtId, Vec
     ForEachModel::GetInstance()->SetNewIds(std::move(newIdArr));
     std::list<int32_t> removedElmtIds;
     ForEachModel::GetInstance()->SetRemovedElmtIds(removedElmtIds);
-    if (removedElmtIds.size()) {
+    if (!removedElmtIds.empty()) {
         for (const auto& rmElmtId : removedElmtIds) {
             remIds.emplace_back(rmElmtId);
         }
