@@ -14,53 +14,10 @@
  */
 #include "adapter/ios/capability/font/system_font_manager.h"
 
-#include <algorithm>
-#include <cstdint>
-#include <cmath>
-
 #import <Foundation/foundation.h>
 #import <UIKit/UIKit.h>
 
 namespace Keels::Ace::Platform {
-namespace {
-constexpr uint32_t DEFAULT_FONT_WEIGHT = 400;
-constexpr uint32_t MIN_FONT_WEIGHT = 1;
-constexpr uint32_t MAX_FONT_WEIGHT = 1000;
-constexpr CGFloat MIN_UI_FONT_WEIGHT = -1.0;
-constexpr CGFloat MAX_UI_FONT_WEIGHT = 1.0;
-
-uint32_t ConvertUIFontWeightToFontWeight(CGFloat uiWeight)
-{
-    auto clampedWeight = std::clamp(uiWeight, MIN_UI_FONT_WEIGHT, MAX_UI_FONT_WEIGHT);
-    double platformWeight = DEFAULT_FONT_WEIGHT;
-    if (clampedWeight <= 0.0) {
-        platformWeight = DEFAULT_FONT_WEIGHT + clampedWeight * (DEFAULT_FONT_WEIGHT - MIN_FONT_WEIGHT);
-    } else {
-        platformWeight = DEFAULT_FONT_WEIGHT + clampedWeight * (MAX_FONT_WEIGHT - DEFAULT_FONT_WEIGHT);
-    }
-    auto roundedWeight = static_cast<int32_t>(std::lround(platformWeight));
-    roundedWeight = std::clamp(
-        roundedWeight, static_cast<int32_t>(MIN_FONT_WEIGHT), static_cast<int32_t>(MAX_FONT_WEIGHT));
-    return static_cast<uint32_t>(roundedWeight);
-}
-
-void UpdateFontWeight(const UIFont* font, FontInfo& fontInfo)
-{
-    if (!font) {
-        fontInfo.weight = DEFAULT_FONT_WEIGHT;
-        return;
-    }
-    NSDictionary* traits = [font.fontDescriptor objectForKey:UIFontDescriptorTraitsAttribute];
-    if ([traits isKindOfClass:[NSDictionary class]]) {
-        id weightValue = [traits objectForKey:UIFontWeightTrait];
-        if ([weightValue isKindOfClass:[NSNumber class]]) {
-            fontInfo.weight = ConvertUIFontWeightToFontWeight([(NSNumber*)weightValue doubleValue]);
-            return;
-        }
-    }
-    fontInfo.weight = DEFAULT_FONT_WEIGHT;
-}
-} // namespace
 
 std::unique_ptr<FontNameFamilyMap> SystemFontManager::fontNameFamilyMap_ = nullptr;
 
@@ -83,17 +40,12 @@ bool SystemFontManager::GetSystemFont(const std::string& fontName, FontInfo& fon
         fontInfo.fullName = findIter->first;
         fontInfo.family = findIter->second.family;
         fontInfo.postScriptName = findIter->second.postScriptName;
-        fontInfo.weight = findIter->second.weight;
         fontInfo.italic = findIter->second.italic;
         fontInfo.monoSpace = findIter->second.monoSpace;
         fontInfo.symbolic = findIter->second.symbolic;
         return true;
     }
-    if (!GetSystemFontDetailByName(fontName, fontInfo)) {
-        return false;
-    }
-    fontInfoCache[fontName] = fontInfo;
-    return true;
+    return GetSystemFontDetailByName(fontName, fontInfo);
 }
 
 bool SystemFontManager::GetSystemFontDetailByName(const std::string& fontName, FontInfo& fontInfo)
@@ -115,7 +67,6 @@ bool SystemFontManager::GetSystemFontDetailByName(const std::string& fontName, F
         return false;
     }
     fontInfo.postScriptName = std::string([font.fontDescriptor.postscriptName UTF8String]);
-    UpdateFontWeight(font, fontInfo);
     if (font.fontDescriptor.symbolicTraits & UIFontDescriptorTraitItalic) {
         fontInfo.italic = true;
     }
