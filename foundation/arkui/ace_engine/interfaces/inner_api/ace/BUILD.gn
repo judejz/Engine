@@ -85,7 +85,10 @@ ohos_shared_library("ace_uicontent") {
     "${ace_root}/interfaces/inner_api/ace/ui_event.cpp",
     "${ace_root}/interfaces/inner_api/ace/ui_event_func.cpp",
   ]
-  external_deps = [ "hilog:libhilog" ]
+  external_deps = []
+  if (use_hilog) {
+    external_deps += [ "hilog:libhilog" ]
+  }
   if (!use_mingw_win && !use_mac && !use_linux &&
       defined(uicast_configs.uicast_enable) && uicast_configs.uicast_enable) {
     sources +=
@@ -117,7 +120,10 @@ ohos_shared_library("ace_forward_compatibility") {
     "$ace_root:ace_coverage_config",
   ]
 
-  external_deps = [ "hilog:libhilog" ]
+  external_deps = []
+  if (use_hilog) {
+    external_deps += [ "hilog:libhilog" ]
+  }
 
   if (current_os == "ohos") {
     defines = [ "OHOS_PLATFORM" ]
