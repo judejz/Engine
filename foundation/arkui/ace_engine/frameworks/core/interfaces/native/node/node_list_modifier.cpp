@@ -720,7 +720,7 @@ void SetOnListScrollFrameBegin(ArkUINodeHandle node, void* extraParam)
     int32_t nodeId = frameNode->GetId();
     auto onScrollFrameBegin = [nodeId, node, extraParam](
                                   const Dimension& offset, const ScrollState& state) -> ScrollFrameResult {
-        ScrollFrameResult scrollRes { .offset = offset };
+        ScrollFrameResult scrollRes {};
         ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
@@ -771,7 +771,7 @@ void SetOnListWillScroll(ArkUINodeHandle node, void* extraParam)
     int32_t nodeId = frameNode->GetId();
     auto onWillScroll = [nodeId, node, extraParam](const Dimension& offset, const ScrollState& state,
                             ScrollSource source) -> ScrollFrameResult {
-        ScrollFrameResult scrollRes { .offset = offset };
+        ScrollFrameResult scrollRes{};   
         ArkUINodeEvent event;
         bool usePx = NodeModel::UsePXUnit(reinterpret_cast<Keels_ArkUI_Node*>(extraParam));
         event.kind = COMPONENT_ASYNC_EVENT;

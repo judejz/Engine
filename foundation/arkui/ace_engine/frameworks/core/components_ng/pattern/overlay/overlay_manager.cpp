@@ -6421,7 +6421,6 @@ void OverlayManager::DumpPopupMapInfo() const
     DumpLog::GetInstance().Print(DUMP_LOG_DEPTH_1, "Entries: [");
 
     for (const auto& entry : popupMap_) {
-        std::string entryLog = "";
         auto targetId = entry.first;
         auto targetNode = ElementRegister::GetInstance()->GetSpecificItemById<FrameNode>(targetId);
         auto popupInfo = entry.second;

@@ -59,9 +59,8 @@ void CheckBoxPattern::UpdateIndicator()
         LoadBuilder();
         auto paintProperty = host->GetPaintProperty<CheckBoxPaintProperty>();
         CHECK_NULL_VOID(paintProperty);
-        bool isSelected = false;
         if (paintProperty->HasCheckBoxSelect()) {
-            isSelected = paintProperty->GetCheckBoxSelectValue();
+            bool isSelected = paintProperty->GetCheckBoxSelectValue();
             if (!isSelected) {
                 SetBuilderNodeHidden();
             }
@@ -592,7 +591,6 @@ void CheckBoxPattern::CheckBoxGroupIsTrue()
     auto group = GetGroupNameWithNavId();
     RefPtr<FrameNode> checkBoxGroupNode = groupManager->GetCheckboxGroup(group);
     CHECK_NULL_VOID(checkBoxGroupNode);
-    std::vector<std::string> vec;
     bool allSelectIsNull = true;
     const auto& list = groupManager->GetCheckboxList(group);
     for (auto node : list) {

@@ -63,7 +63,7 @@ std::string ApplicationContextAdapter::GetTopAbility()
     return "";
 }
 
-void ApplicationContextAdapter::Print(std::string msg)
+void ApplicationContextAdapter::Print(const std::string& msg)
 {
 
 }

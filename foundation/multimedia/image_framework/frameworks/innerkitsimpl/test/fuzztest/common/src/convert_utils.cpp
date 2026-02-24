@@ -34,7 +34,7 @@ static const int FOUR_BYTES_PER_PIXEL = 4;
 static const int NUM_TWO = 2;
 using namespace Keels::Media;
 
-int ConvertDataToFd(const uint8_t* data, size_t size, std::string encodeFormat)
+int ConvertDataToFd(const uint8_t* data, size_t size,const std::string& encodeFormat)
 {
     if (size < FOUR_BYTES_PER_PIXEL) {
         return -1;

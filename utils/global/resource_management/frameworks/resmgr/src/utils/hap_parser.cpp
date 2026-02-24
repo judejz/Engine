@@ -160,9 +160,8 @@ bool HapParser::IsStageMode(unzFile &uf)
 std::string ParseModuleNameFromHap(unzFile &uf)
 {
     std::unique_ptr<uint8_t[]> tmpBuf;
-    int32_t ret = UNZ_OK;
     size_t tmpLen;
-    ret = HapParser::ReadFileFromZip(uf, "config.json", tmpBuf, tmpLen);
+    int32_t ret = HapParser::ReadFileFromZip(uf, "config.json", tmpBuf, tmpLen);
     if (ret != OK) {
         RESMGR_HILOGE(RESMGR_TAG, "read config.json error");
         return std::string();
