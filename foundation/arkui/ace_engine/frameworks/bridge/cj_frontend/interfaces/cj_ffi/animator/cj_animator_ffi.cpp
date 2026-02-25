@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include <malloc.h>
+
 
 #include "bridge/common/utils/utils.h"
 #include "cj_animator.h"
@@ -197,6 +197,25 @@ int32_t FfiAnimatorReverse(int64_t id)
     return ANIMATOR_OK;
 }
 
+int32_t FfiAnimatorSetExpectedFrameRateRange(int64_t id, int32_t minVal, int32_t maxVal, int32_t exceptedVal)
+{
+    auto nativeAnimatorResult = FFIData::GetData<AnimatorResultImpl>(id);
+    if (!nativeAnimatorResult) {
+        return INIT_ERROR;
+    }
+    auto animator = nativeAnimatorResult->GetAnimator();
+    if (!animator) {
+        TAG_LOGW(AceLogTag::ACE_ANIMATION, "Animator: no animator is created when call play");
+        return INIT_ERROR;
+    }
+    FrameRateRange frameRateRange;
+    frameRateRange.Set(minVal,maxVal,exceptedVal);
+    animator->SetExpectedFrameRateRange(frameRateRange);
+    if(!frameRateRange.IsValid()){
+        return INIT_ERROR;
+    }
+    return ANIMATOR_OK;
+}
 int32_t FfiAnimatorOnframe(int64_t id, int64_t funcId)
 {
     auto nativeAnimatorResult = FFIData::GetData<AnimatorResultImpl>(id);
