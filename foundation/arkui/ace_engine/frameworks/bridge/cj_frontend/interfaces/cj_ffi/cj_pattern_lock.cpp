@@ -39,6 +39,16 @@ void NativePatternLockController::Reset()
         controller_->Reset();
     }
 }
+
+void NativePatternLockController::SetChallengeResult(int64_t challengeResult)
+{
+    if (controller_) {
+        V2::PatternLockChallengeResult result = (challengeResult == 0)
+            ? V2::PatternLockChallengeResult::CORRECT
+            : V2::PatternLockChallengeResult::WRONG;
+        controller_->SetChallengeResult(result);
+    }
+}
 } // namespace Keels::Ace::Framework
 #endif
 
@@ -135,4 +145,35 @@ void FfiOHOSAceFrameworkPatternLockControllerReset(int64_t selfID)
     }
 #endif
 }
+void FfiOHOSAceFrameworkPatternLockonDotConnect(void (*callback)(int32_t idx))
+{
+#ifdef PATTERNLOCK_SUPPORTED
+    auto onDotConnect = [ffiCallback = CJLambda::Create(callback)](int32_t idx) {
+        ffiCallback(idx);
+    };
+    PatternLockModel::GetInstance()->SetDotConnect(std::move(onDotConnect));
+#endif
 }
+
+void FfiOHOSAceFrameworkPatternLockActivateCircleStyle(CJCircleStyleOptions options)
+{
+#ifdef PATTERNLOCK_SUPPORTED
+    PatternLockModel::GetInstance()->SetActiveCircleColor(Color(options.color));
+    PatternLockModel::GetInstance()->SetActiveCircleRadius(
+        Dimension(options.radius, static_cast<DimensionUnit>(options.radiusUnit)));
+    PatternLockModel::GetInstance()->SetEnableWaveEffect(options.enableWaveEffect);
+#endif
+}
+
+void FfiOHOSAceFrameworkPatternLockControllerSetChallengeResult(int64_t selfID, int64_t challengeResult)
+{
+#ifdef PATTERNLOCK_SUPPORTED
+    auto self = FFIData::GetData<NativePatternLockController>(selfID);
+    if (self) {
+        self->SetChallengeResult(challengeResult);
+    } else {
+        LOGE("invalid pattern lock controller id");
+    }
+#endif
+}
+} // extern "C"
