@@ -28,6 +28,8 @@ using namespace Keels::Ace::Framework;
 
 #ifdef PATTERNLOCK_SUPPORTED
 namespace Keels::Ace::Framework {
+const std::vector<V2::PatternLockChallengeResult> CHALLENGE_RESULT = { V2::PatternLockChallengeResult::CORRECT,
+    V2::PatternLockChallengeResult::WRONG };
 NativePatternLockController::NativePatternLockController() : FFIData()
 {
     LOGI("Native NativePatternLockController constructed: %{public}" PRId64, GetID());
@@ -37,6 +39,13 @@ void NativePatternLockController::Reset()
 {
     if (controller_) {
         controller_->Reset();
+    }
+}
+
+void NativePatternLockController::SetChallengeResult(int64_t challengeResult)
+{
+    if (controller_) {
+        controller_->SetChallengeResult(CHALLENGE_RESULT[challengeResult]);
     }
 }
 } // namespace Keels::Ace::Framework
@@ -135,4 +144,35 @@ void FfiOHOSAceFrameworkPatternLockControllerReset(int64_t selfID)
     }
 #endif
 }
+void FfiOHOSAceFrameworkPatternLockonDotConnect(void (*callback)(int32_t idx))
+{
+#ifdef PATTERNLOCK_SUPPORTED
+    auto onDotConnect = [ffiCallback = CJLambda::Create(callback)](int64_t idx) {
+        ffiCallback(idx);
+    };
+    PatternLockModel::GetInstance()->SetDotConnect(std::move(onDotConnect));
+#endif
 }
+
+void FfiOHOSAceFrameworkPatternLockActivateCircleStyle(CJCircleStyleOptions options)
+{
+#ifdef PATTERNLOCK_SUPPORTED
+    PatternLockModel::GetInstance()->SetActiveCircleColor(Color(options.color));
+    PatternLockModel::GetInstance()->SetActiveCircleRadius(
+        Dimension(options.radius, static_cast<DimensionUnit>(options.radiusUnit)));
+    PatternLockModel::GetInstance()->SetEnableWaveEffect(options.enableWaveEffect);
+#endif
+}
+
+void FfiOHOSAceFrameworkPatternLockControllerSetChallengeResult(int64_t selfID, int64_t challengeResult)
+{
+#ifdef PATTERNLOCK_SUPPORTED
+    auto self = FFIData::GetData<NativePatternLockController>(selfID);
+    if (self) {
+        self->SetChallengeResult(challengeResult);
+    } else {
+        LOGE("invalid pattern lock controller id");
+    }
+#endif
+}
+} // extern "C"
