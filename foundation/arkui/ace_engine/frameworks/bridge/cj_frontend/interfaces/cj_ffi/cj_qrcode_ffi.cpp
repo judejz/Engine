@@ -22,7 +22,7 @@
 #endif
 #include "core/event/key_event.h"
 #include "core/event/touch_event.h"
-#include "core/gestures/click_recognizer.h"
+#include "core/components_ng/gestures/recognizers/click_recognizer.h"
 
 using namespace Keels::Ace::Framework;
 using namespace Keels::Ace;
