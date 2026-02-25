@@ -14,6 +14,9 @@
  */
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_progress_ffi.h"
+
+#include <utility>
+
 #include "bridge/common/utils/utils.h"
 #ifdef PROGRESS_COMPONENTS_SUPPORTED
 #include "core/components_ng/pattern/progress/progress_model_ng.h"
@@ -133,12 +136,15 @@ void FfiOHOSAceFrameworkProgressSetGradientColor(
     std::vector<uint32_t> color, std::vector<double> number, std::vector<int32_t> unitType)
 {
 #ifdef PROGRESS_COMPONENTS_SUPPORTED
-    size_t size = color.size();
+    auto colors = std::move(color);
+    auto numbers = std::move(number);
+    auto unitTypes = std::move(unitType);
+    size_t size = colors.size();
     NG::Gradient gradient;
     if (size == 1) {
         NG::GradientColor gradientColor;
-        gradientColor.SetLinearColor(LinearColor(color[0]));
-        CalcDimension colorDimension(number[0], static_cast<DimensionUnit>(unitType[0]));
+        gradientColor.SetLinearColor(LinearColor(colors[0]));
+        CalcDimension colorDimension(numbers[0], static_cast<DimensionUnit>(unitTypes[0]));
         gradientColor.SetDimension(colorDimension);
         gradient.AddColor(gradientColor);
         gradient.AddColor(gradientColor);
@@ -148,8 +154,8 @@ void FfiOHOSAceFrameworkProgressSetGradientColor(
 
     for (size_t colorIndex = 0; colorIndex < size; colorIndex++) {
         NG::GradientColor gradientColor;
-        gradientColor.SetLinearColor(LinearColor(color[colorIndex]));
-        CalcDimension colorDimension(number[colorIndex], static_cast<DimensionUnit>(unitType[colorIndex]));
+        gradientColor.SetLinearColor(LinearColor(colors[colorIndex]));
+        CalcDimension colorDimension(numbers[colorIndex], static_cast<DimensionUnit>(unitTypes[colorIndex]));
         gradientColor.SetDimension(colorDimension);
         gradient.AddColor(gradientColor);
     }

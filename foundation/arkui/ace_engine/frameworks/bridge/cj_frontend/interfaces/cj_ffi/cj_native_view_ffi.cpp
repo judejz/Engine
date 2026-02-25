@@ -193,13 +193,18 @@ VectorToCFFIArray FfiOHOSAceFrameworkViewGetDeletedElemtIds(int64_t nativeViewId
 
     std::vector<int64_t> result;
     view->GetDeletedElemtIds(result);
-
-    auto temp = (int64_t*)malloc(sizeof(int64_t) * result.size());
-    if (temp == NULL) {
-        LOGE("FfiOHOSAceFrameworkViewGetDeletedElemtIds fail, malloc fail");
-        return VectorToCFFIArray();
+    VectorToCFFIArray res {
+        .size = result.size(), .buffer = nullptr, .free = reinterpret_cast<void (*)(int64_t*)>(free)
+    };
+    if (result.empty()) {
+        return res;
     }
-    VectorToCFFIArray res { .size = result.size(), .buffer = temp, .free = reinterpret_cast<void (*)(int64_t*)>(free) };
+    res.buffer = static_cast<int64_t*>(malloc(sizeof(int64_t) * result.size()));
+    if (res.buffer == nullptr) {
+        LOGE("FfiOHOSAceFrameworkViewGetDeletedElemtIds fail, malloc fail");
+        res.size = 0;
+        return res;
+    }
 
     for (size_t i = 0; i < result.size(); i++) {
         res.buffer[i] = result[i];
