@@ -15,6 +15,29 @@
 
 #include "core/components_ng/pattern/animator/animator_model_ng.h"
 
+namespace Keels::Ace {
+
+    std::unique_ptr<AnimatorModel> AnimatorModel::instance_ = nullptr;
+    
+    AnimatorModel* AnimatorModel::GetInstance()
+    {
+        static std::once_flag flag;
+        std::call_once(flag, []() {
+    #ifdef NG_BUILD
+            instance_.reset(new Framework::AnimatorModelNG());
+    #else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new Framework::AnimatorModelNG());
+            } else {
+                instance_.reset(new Framework::AnimatorModelImpl());
+            }
+    #endif
+        });
+        return instance_.get();
+    }
+    
+    } // namespace Keels::Ace
+
 namespace Keels::Ace::Framework {
 void AnimatorModelNG::AddEventListener(
     std::function<void()>&& callback, EventOperation operation, const std::string& animatorId)
