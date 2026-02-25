@@ -27,6 +27,8 @@ using namespace Keels::Ace;
 using namespace Keels::FFI;
 using namespace Keels::Ace::Framework;
 
+VectorToCFFIArray HandleFFIArray(const std::vector<size_t>& vec);
+
 extern "C" {
 void FfiOHOSAceFrameworkForEachCreateFU(
     char* viewId, int64_t parentViewID, int64_t dataSize, ViewCallBack callbackView, IdCallBack callbackKey)
