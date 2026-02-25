@@ -139,11 +139,6 @@ void FfiOHOSAceFrameworkProgressSetGradientColor(
     auto colors = std::move(color);
     auto numbers = std::move(number);
     auto unitTypes = std::move(unitType);
-    if (colors.size() != numbers.size() || colors.size() != unitTypes.size()) {
-        LOGE("invalid gradient color params");
-        return;
-    }
-
     size_t size = colors.size();
     NG::Gradient gradient;
     if (size == 1) {

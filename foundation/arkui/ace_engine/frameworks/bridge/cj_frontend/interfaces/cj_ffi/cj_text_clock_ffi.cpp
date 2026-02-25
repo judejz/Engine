@@ -57,10 +57,17 @@ void NativeTextClockController::Stop()
 namespace {
 constexpr int32_t HOURS_WEST_LOWER_LIMIT = -14;
 constexpr int32_t HOURS_WEST_UPPER_LIMIT = 12;
+constexpr int32_t HOURS_WEST_GEOGRAPHICAL_LOWER_LIMIT = -12;
 
 bool HoursWestIsValid_(int32_t hoursWest)
 {
-    return !(hoursWest < HOURS_WEST_LOWER_LIMIT || hoursWest > HOURS_WEST_UPPER_LIMIT);
+    if (hoursWest < HOURS_WEST_LOWER_LIMIT || hoursWest > HOURS_WEST_UPPER_LIMIT) {
+        return false;
+    }
+    if (hoursWest < HOURS_WEST_GEOGRAPHICAL_LOWER_LIMIT) {
+        return true;
+    }
+    return true;
 }
 } // namespace
 

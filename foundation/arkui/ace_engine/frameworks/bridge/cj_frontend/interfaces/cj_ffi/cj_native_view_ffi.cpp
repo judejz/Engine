@@ -16,7 +16,6 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_native_view_ffi.h"
 
 #include <cinttypes>
-#include <cstdlib>
 
 #include "bridge/cj_frontend/cppview/native_view.h"
 #include "ffi_remote_data.h"
@@ -29,25 +28,6 @@
 
 using namespace Keels::Ace::Framework;
 using namespace Keels::FFI;
-
-namespace {
-VectorToCFFIArray HandleInt64Array(const std::vector<int64_t>& result)
-{
-    VectorToCFFIArray res { .size = result.size(), .buffer = nullptr, .free = reinterpret_cast<void (*)(int64_t*)>(free) };
-    if (result.empty()) {
-        return res;
-    }
-    res.buffer = static_cast<int64_t*>(malloc(sizeof(int64_t) * result.size()));
-    if (!res.buffer) {
-        res.size = 0;
-        return res;
-    }
-    for (size_t i = 0; i < result.size(); i++) {
-        res.buffer[i] = result[i];
-    }
-    return res;
-}
-} // namespace
 
 extern "C" {
 void FfiOHOSAceFrameworkThrowNativeError(const char* msg)
@@ -213,9 +193,22 @@ VectorToCFFIArray FfiOHOSAceFrameworkViewGetDeletedElemtIds(int64_t nativeViewId
 
     std::vector<int64_t> result;
     view->GetDeletedElemtIds(result);
-    VectorToCFFIArray res = HandleInt64Array(result);
-    if (!result.empty() && !res.buffer) {
+    VectorToCFFIArray res {
+        .size = result.size(), .buffer = nullptr, .free = reinterpret_cast<void (*)(int64_t*)>(free)
+    };
+    if (result.empty()) {
+        return res;
+    }
+
+    res.buffer = static_cast<int64_t*>(malloc(sizeof(int64_t) * result.size()));
+    if (res.buffer == nullptr) {
         LOGE("FfiOHOSAceFrameworkViewGetDeletedElemtIds fail, malloc fail");
+        res.size = 0;
+        return res;
+    }
+
+    for (size_t i = 0; i < result.size(); i++) {
+        res.buffer[i] = result[i];
     }
     return res;
 }
