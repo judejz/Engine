@@ -24,7 +24,7 @@
   "picker_components_support" : false,
   "platformview_components_support" : true,
   "progress_components_support" : true,
-  "qrcode_components_support" : false,
+  "qrcode_components_support" : true,
   "radio_components_support" : true,
   "rating_components_support" : true,
   "relative_container_components_support" : true,
