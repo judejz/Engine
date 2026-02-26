@@ -80,7 +80,6 @@ keels_public_source = [
 
 ohos_source_set("keels_udmf_data") {
   sources = [
-    "${udmf_framework_path}/common/udmf_utils.cpp",
   ]
 
   sources += keels_public_source
