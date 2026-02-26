@@ -38,18 +38,10 @@ public:
     sptr<IRemoteObject> ReadRemoteObject();
     bool WriteFileDescriptor(int fd);
     int ReadFileDescriptor();
-    bool ContainFileDescriptors() const;
     bool WriteInterfaceToken(const std::u16string& name);
     std::u16string ReadInterfaceToken();
     bool WriteRawData(const void* data, size_t size);
     const void* ReadRawData(size_t size);
-    bool RestoreRawData(std::shared_ptr<char> rawData, size_t size);
-    const void* GetRawData() const;
-    size_t GetRawDataSize() const;
-    size_t GetRawDataCapacity() const;
-    void WriteNoException();
-    int32_t ReadException();
-    void ClearFileDescriptor();
     void SetClearFdFlag()
     {
         needCloseFd_ = true;
@@ -62,9 +54,6 @@ public:
 #endif
 
 private:
-#ifndef CONFIG_IPC_SINGLE
-    bool WriteDBinderProxy(const sptr<IRemoteObject>& object, uint32_t handle, uint64_t stubIndex);
-#endif
     static constexpr size_t MAX_RAWDATA_SIZE = 128 * 1024 * 1024; // 128M
     static constexpr size_t MIN_RAWDATA_SIZE = 32 * 1024;         // 32k
     bool needCloseFd_ = false;
