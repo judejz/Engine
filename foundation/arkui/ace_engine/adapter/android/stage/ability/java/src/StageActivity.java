@@ -28,6 +28,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Trace;
 import android.util.Log;
+import android.view.WindowManager;
 
 import ohos.ace.adapter.AceEnv;
 import ohos.ace.adapter.AcePlatformPlugin;
@@ -63,6 +64,7 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
     private static final String WANT_PARAMS = "params";
 
     private static final String TEST_PARAMS = "test";
+    private static final String KEYBOARD_ADJUST_NOTHING_EXTRA = "arkui_keyboard_adjust_nothing";
 
     private static boolean isFrist = false;
 
@@ -119,6 +121,7 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
                 params = "";
             }
         }
+        applyWindowSoftInputMode(intent);
 
         activityDelegate = new StageActivityDelegate();
         activityDelegate.attachActivity(getInstanceName(), this);
@@ -546,5 +549,16 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
             return;
         }
         platformViewPluginAosp.registerPlatformViewFactory(platformViewFactory);
+    }
+
+    private void applyWindowSoftInputMode(Intent intent) {
+        // Default to ADJUST_NOTHING to avoid system resize + ArkUI double avoidance.
+        boolean forceAdjustNothing = true;
+        if (intent != null && intent.hasExtra(KEYBOARD_ADJUST_NOTHING_EXTRA)) {
+            forceAdjustNothing = intent.getBooleanExtra(KEYBOARD_ADJUST_NOTHING_EXTRA, true);
+        }
+        int softInputMode = forceAdjustNothing ? WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
+                                               : WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE;
+        getWindow().setSoftInputMode(softInputMode);
     }
 }
