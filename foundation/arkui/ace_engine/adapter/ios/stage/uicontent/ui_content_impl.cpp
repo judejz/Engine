@@ -711,9 +711,8 @@ bool IsNeedAvoidWindowMode(Keels::Rosen::Window* rsWindow)
 void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, Keels::Rosen::WindowSizeChangeReason reason)
 {
     LOGI("UIContentImpl: UpdateViewportConfig %{public}s", config.ToString().c_str());
-    SystemProperties::SetResolution(config.Density());
-    SystemProperties::SetDeviceOrientation(
-        config.Height() >= config.Width() ? ORIENTATION_PORTRAIT : ORIENTATION_LANDSCAPE);
+    auto orientation = config.Height() >= config.Width() ? ORIENTATION_PORTRAIT : ORIENTATION_LANDSCAPE;
+    SystemProperties::InitDeviceInfo(config.Width(), config.Height(), orientation, config.Density(), false);
     auto container = Platform::AceContainerSG::GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
     auto taskExecutor = container->GetTaskExecutor();
