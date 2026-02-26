@@ -122,7 +122,8 @@ bool FrictionMotion::GetTimeByPosition(double position, double& time) const
         return false;
     }
     // Deduced by formula of Func(GetPosition)
-    time = std::log(position * friction_ / initVelocity_ + 1.0) / friction_;
+    double scaledPosition = position * friction_ / initVelocity_;
+    time = std::log1p(scaledPosition) / friction_;
     return true;
 }
 

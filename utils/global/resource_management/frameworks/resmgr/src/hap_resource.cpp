@@ -449,7 +449,7 @@ uint32_t HapResource::GetResourceLimitKeys() const
             continue;
         }
         const std::vector<std::shared_ptr<ValueUnderQualifierDir>> &limitPaths = iter->second->GetLimitPathsConst();
-        if (limitPaths.size() <= 0) {
+        if (limitPaths.size() == 0) {
             continue;
         }
         limitKeyValue |= GetLimitPathsKeys(limitPaths, keyTypes);
