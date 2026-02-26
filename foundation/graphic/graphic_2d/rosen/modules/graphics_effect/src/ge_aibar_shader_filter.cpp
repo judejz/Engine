@@ -64,28 +64,28 @@ std::shared_ptr<Drawing::RuntimeShaderBuilder> GEAIBarShaderFilter::MakeBinariza
 
     // coefficient of saturation borrowed from
     // the saturate filter in RSProperties::GenerateColorFilter()
-    static constexpr char prog[] = R"(
-        uniform half low;
-        uniform half high;
-        uniform half threshold;
-        uniform half opacity;
-        uniform half saturation;
-        uniform shader imageShader;
-
-        const vec3 toLuminance = vec3(0.3086, 0.6094, 0.0820);
-
-        half4 main(float2 coord) {
-            half3 c = imageShader.eval(coord).rgb;
-            float gray = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
-            float bin = mix(high, low, step(threshold, gray));
-            float luminance = dot(c, toLuminance);
-            half3 satAdjust = mix(vec3(luminance), c, saturation);
-            half3 res = satAdjust - (opacity + 1.0) * gray + bin;
-            return half4(mix(c, res, 0.42857), 1.0);
-        }
-    )";
 
     if (binarizationShaderEffect_ == nullptr) {
+        static constexpr char prog[] = R"(
+            uniform half low;
+            uniform half high;
+            uniform half threshold;
+            uniform half opacity;
+            uniform half saturation;
+            uniform shader imageShader;
+
+            const vec3 toLuminance = vec3(0.3086, 0.6094, 0.0820);
+
+            half4 main(float2 coord) {
+                half3 c = imageShader.eval(coord).rgb;
+                float gray = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
+                float bin = mix(high, low, step(threshold, gray));
+                float luminance = dot(c, toLuminance);
+                half3 satAdjust = mix(vec3(luminance), c, saturation);
+                half3 res = satAdjust - (opacity + 1.0) * gray + bin;
+                return half4(mix(c, res, 0.42857), 1.0);
+            }
+        )";
         binarizationShaderEffect_ = Drawing::RuntimeEffect::CreateForShader(prog);
         if (binarizationShaderEffect_ == nullptr) {
             LOGE("MakeBinarizationShader::RuntimeShader effect error\n");

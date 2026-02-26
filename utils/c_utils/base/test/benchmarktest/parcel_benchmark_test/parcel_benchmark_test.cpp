@@ -126,8 +126,7 @@ struct TestData {
 void WriteTestData(Parcel &parcel, const struct TestData &data, benchmark::State& state)
 {
     BENCHMARK_LOGD("ParcelTest void WriteTestData is called.");
-    bool result = false;
-    result = parcel.WriteBool(data.booltest);
+    bool result = parcel.WriteBool(data.booltest);
     AssertEqual(result, true, "result did not equal true as expected.", state);
 
     result = parcel.WriteInt8(data.int8test);
@@ -152,8 +151,7 @@ void WriteTestData(Parcel &parcel, const struct TestData &data, benchmark::State
 void WriteUnalignedTestData(Parcel &parcel, const struct TestData &data, benchmark::State& state)
 {
     BENCHMARK_LOGD("ParcelTest void WriteUnalignedTestData is called.");
-    bool result = false;
-    result = parcel.WriteBoolUnaligned(data.booltest);
+    bool result = parcel.WriteBoolUnaligned(data.booltest);
     AssertEqual(result, true, "result did not equal true as expected.", state);
 
     result = parcel.WriteInt8Unaligned(data.int8test);
@@ -224,9 +222,8 @@ void ReadUnalignedTestData(Parcel &parcel, const struct TestData &data, benchmar
 void ReadTestDataWithTarget(Parcel &parcel, const struct TestData &data, benchmark::State& state)
 {
     BENCHMARK_LOGD("ParcelTest void ReadTestDataWithTarget is called.");
-    bool result = false;
     bool boolVal = true;
-    result = parcel.ReadBool(boolVal);
+    bool result = parcel.ReadBool(boolVal);
     AssertEqual(result, true, "result did not equal true as expected.", state);
     AssertEqual(boolVal, data.booltest, "boolVal did not equal data.booltest as expected.", state);
 

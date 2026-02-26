@@ -35,7 +35,7 @@ public:
     std::vector<RunningProcessInfo> GetRunningProcessInformation();
     std::string GetTopAbility();
     int32_t StartAbility(const AAFwk::Want& want);
-    void Print(std::string msg);
+    void Print(const std::string& msg);
     int32_t FinishUserTest();
 
 private:

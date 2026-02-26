@@ -63,9 +63,8 @@ void SpringCurve::InitEstimateDuration()
     float velocity = 0.0f;
     float time = 1.0f / DEFAULT_ESTIMATE_STEPS;
     if (Container::LessThanAPIVersion(PlatformVersion::VERSION_TEN)) {
-        float position = 0.0f;
         for (int32_t i = 1; i < DEFAULT_ESTIMATE_STEPS; ++i) {
-            position = endPosition_ - solution_->Position(time * i);
+            float position = endPosition_ - solution_->Position(time * i);
             velocity = solution_->Velocity(time * i);
             if (NearEqual(position, endPosition_, valueThreshold_) && NearZero(velocity, velocityThreshold_)) {
                 estimateDuration_ = time * i;
@@ -77,10 +76,9 @@ void SpringCurve::InitEstimateDuration()
     // Binary search to estimate duration
     float minDuration = 0.0f;
     float maxDuration = MAX_ESTIMATE_DURATION;
-    float positionChange = 0.0f;
     while (maxDuration - minDuration >= time) {
         auto duration = (minDuration + maxDuration) * HALF;
-        positionChange = solution_->Position(duration);
+        float positionChange = solution_->Position(duration);
         velocity = solution_->Velocity(duration);
         if (NearZero(positionChange, valueThreshold_) && NearZero(velocity, velocityThreshold_)) {
             maxDuration = duration;

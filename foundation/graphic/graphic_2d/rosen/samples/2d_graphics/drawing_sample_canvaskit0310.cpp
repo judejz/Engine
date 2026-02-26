@@ -275,8 +275,6 @@ SurfaceError HelloDrawing::ProduceBuffer(
 
 void HelloDrawing::Draw()
 {
-    static int32_t count = 0;
-
     do {
         std::vector<LayerInfoPtr> layerVec;
         layerVec.resize(BASE_LAYER_NUM);
@@ -310,7 +308,6 @@ void HelloDrawing::Draw()
             tempFence->Wait(100); // 100 ms
         }
 
-        count++;
 #ifdef DEBUG_DUMP
         std::string result;
         output->Dump(result);

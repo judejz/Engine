@@ -129,7 +129,7 @@ void MultipleParagraphLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
             ++index;
             continue;
         }
-        if (index >= placeholderIndex.size() || index < 0) {
+        if (index >= placeholderIndex.size()) {
             child->SetActive(false);
             continue;
         }
