@@ -69,21 +69,21 @@ IOS_SIMULATOR_PATH=""
 COVERAGE_DIR="coverage_output"
 
 if [[ "$TARGET_OS" == "ios" ]]; then
-    DEVICE_TMP="tmp/unittest"
+    DEVICE_TMP="tmp/unittest/$TEST_NAME"
     SIMULATOR_ID=$(xcrun simctl list devices | \
     grep "(Booted)" | \
     head -n 1 | \
     sed -E 's/.*\(([-A-F0-9]+)\).*/\1/')
     IOS_SIMULATOR_PATH="$HOME/Library/Developer/CoreSimulator/Devices/${SIMULATOR_ID}"
 elif [[ "$TARGET_OS" == "android" ]]; then
-    DEVICE_TMP="/data/local/tmp"
+    DEVICE_TMP="/data/local/tmp/unittest/$TEST_NAME"
     SIMULATOR_ID=$(adb devices | grep emulator | awk '{print $1}' | head -n 1)
     if [ -z "$SIMULATOR_ID" ]; then
         echo "NO Android emulator found"
         exit 1
     fi
 elif [[ "$TARGET_OS" == "ohos_keels" ]]; then
-    DEVICE_TMP="/data/local/tmp"
+    DEVICE_TMP="/data/local/tmp/unittest/$TEST_NAME"
     SIMULATOR_ID=$(hdc list targets | head -n 1)
     if [ -z "$SIMULATOR_ID" ]; then
         echo "NO OHOS emulator found"
@@ -152,12 +152,12 @@ push_executable() {
     if [[ "$TARGET_OS" == "android" ]]; then
         adb -s "$SIMULATOR_ID" shell "mkdir -p $DEVICE_TMP && \
             cd $DEVICE_TMP && \
-            rm -f *"
+            rm -rf *"
         adb -s "$SIMULATOR_ID" push "$UNSTRIPPED_EXEC" "$DEVICE_TMP/$TEST_NAME"
     elif [[ "$TARGET_OS" == "ohos_keels" ]]; then
         hdc -t "$SIMULATOR_ID" shell "mkdir -p $DEVICE_TMP && \
             cd $DEVICE_TMP && \
-            rm -f *"
+            rm -rf *"
         hdc -t "$SIMULATOR_ID" file send "$UNSTRIPPED_EXEC" "$DEVICE_TMP/$TEST_NAME"
     elif [[ "$TARGET_OS" == "ios" ]]; then
         xcrun simctl spawn booted /bin/rm -rf "$DEVICE_TMP"
