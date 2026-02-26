@@ -22,6 +22,29 @@
 #include "core/components_ng/pattern/qrcode/qrcode_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
+namespace Keels::Ace {
+
+    std::unique_ptr<QRCodeModel> QRCodeModel::instance_ = nullptr;
+    
+    QRCodeModel* QRCodeModel::GetInstance()
+    {
+        static std::once_flag flag;
+        std::call_once(flag, []() {
+    #ifdef NG_BUILD
+            instance_.reset(new NG::QRCodeModelNG());
+    #else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::QRCodeModelNG());
+            } else {
+                instance_.reset(new Framework::QRCodeModelImpl());
+            }
+    #endif
+        });
+        return instance_.get();
+    }
+    
+    } // namespace Keels::Ace
+
 namespace Keels::Ace::NG {
 namespace {
 constexpr double DEFAULT_OPACITY = 1.0f;
