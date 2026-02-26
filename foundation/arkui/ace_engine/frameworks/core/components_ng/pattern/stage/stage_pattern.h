@@ -54,8 +54,6 @@ public:
         onRebuildFrameCallback_ = std::move(callback);
     }
 
-    virtual void SetPrimaryPage(const RefPtr<FrameNode>& primaryPage) {}
-
     void SetCurrentPageIndex(int32_t index)
     {
         currentPageIndex_ = index;
