@@ -448,12 +448,14 @@ void MutableSpanString::UpdateSpanAndSpanMapAfterInsertSpanString(int32_t start,
 void MutableSpanString::ApplyInsertSpanStringToSpans(int32_t start, const RefPtr<SpanString>& spanString)
 {
     auto offset = spanString->GetLength();
-    for (auto it = spans_.begin(); it != spans_.end(); ++it) {
+    for (auto it = spans_.begin(); it != spans_.end();) {
         auto spanItemStart = (*it)->interval.first;
         auto spanItemEnd = (*it)->interval.second;
         if (spanItemEnd < start || spanItemStart > start) {
+            ++it;
             continue;
         }
+        auto insertPos = std::next(it);
         if (spanItemEnd != start) {
             auto newSpanItem = (*it)->GetSameStyleSpanItem();
             newSpanItem->interval.first = start + offset;
@@ -462,18 +464,15 @@ void MutableSpanString::ApplyInsertSpanStringToSpans(int32_t start, const RefPtr
             newSpanItem->content = StringUtils::ToString(GetWideStringSubstr(wStr, start - spanItemStart));
             (*it)->interval.second = start;
             (*it)->content = StringUtils::ToString(GetWideStringSubstr(wStr, 0, start - spanItemStart));
-            ++it;
-            it = spans_.insert(it, newSpanItem);
-        } else {
-            ++it;
-        }
+            insertPos = spans_.insert(insertPos, newSpanItem);
+        } 
         auto otherSpans = spanString->GetSpanItems();
         for (auto rit = otherSpans.rbegin(); rit != otherSpans.rend(); ++rit) {
             auto newSpanItem = (*rit)->GetSameStyleSpanItem();
             newSpanItem->interval.first = (*rit)->interval.first + start;
             newSpanItem->interval.second = (*rit)->interval.second + start;
             newSpanItem->content = (*rit)->content;
-            it = spans_.insert(it, newSpanItem);
+            insertPos = spans_.insert(insertPos, newSpanItem);
         }
         break;
     }
@@ -494,8 +493,7 @@ void MutableSpanString::ApplyInsertSpanStringToSpanBase(int32_t start, const Ref
             } else if (spanItemStart < start && start < spanItemEnd) {
                 auto newSpanItem = (*it)->GetSubSpan(start + offset, spanItemEnd + offset);
                 (*it)->UpdateEndIndex(start);
-                ++it;
-                it = spans.insert(it, newSpanItem);
+                it = spans.insert(std::next(it), newSpanItem);
             }
         }
         spansMap_[iter.first] = spans;
