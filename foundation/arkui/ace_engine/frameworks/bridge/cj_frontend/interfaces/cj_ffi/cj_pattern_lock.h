@@ -36,12 +36,24 @@ public:
     {
         controller_ = controller;
     }
-
+    void SetChallengeResult(V2::PatternLockChallengeResult result)
+    {
+        if (controller_) {
+            controller_->SetChallengeResult(result);
+        }
+    }
 private:
     RefPtr<V2::PatternLockController> controller_;
 };
 } // namespace Keels::Ace::Framework
 #endif
+
+struct CJCircleStyleOptions {
+    uint32_t color;
+    double radius;
+    int32_t radiusUnit;
+    bool enableWaveEffect;
+};
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkPatternLockCreate(int64_t controller);
@@ -56,6 +68,9 @@ CJ_EXPORT void FfiOHOSAceFrameworkPatternLockSideLength(double value, int32_t un
 CJ_EXPORT void FfiOHOSAceFrameworkPatternLockStrokeWidth(double value, int32_t unit);
 CJ_EXPORT int64_t FfiOHOSAceFrameworkPatternLockControllerCreate();
 CJ_EXPORT void FfiOHOSAceFrameworkPatternLockControllerReset(int64_t selfID);
+CJ_EXPORT void FfiOHOSAceFrameworkPatternLockonDotConnect(int64_t callbackId);
+CJ_EXPORT void FfiOHOSAceFrameworkPatternLockActivateCircleStyle(CJCircleStyleOptions options);
+CJ_EXPORT void FfiOHOSAceFrameworkPatternLockControllerSetChallengeResult(int64_t selfID, int64_t challengeResult);
 };
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_PATTERN_LOCK_H

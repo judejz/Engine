@@ -16,6 +16,7 @@
 
 #include <cinttypes>
 
+#include "cj_fn_invoker.h"
 #include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
@@ -130,6 +131,48 @@ void FfiOHOSAceFrameworkPatternLockControllerReset(int64_t selfID)
     auto self = FFIData::GetData<NativePatternLockController>(selfID);
     if (self) {
         self->Reset();
+    } else {
+        LOGE("invalid pattern lock controller id");
+    }
+#endif
+}
+void FfiOHOSAceFrameworkPatternLockonDotConnect(int64_t callbackId)
+{
+#ifdef PATTERNLOCK_SUPPORTED
+    auto* invoker = CJFFIFnInvoker::GetInstance();
+    if (!invoker->CJFuncsLoaded() || !invoker->GetCJFuncs().atCOHOSFFICallbackInvoker) {
+        auto onDotConnect = [](int32_t /* dotIndex */) {};
+        PatternLockModel::GetInstance()->SetDotConnect(std::move(onDotConnect));
+        return;
+    }
+    auto onDotConnect = [callbackId, invoker](int32_t dotIndex) {
+        int32_t arg = dotIndex;
+        void* argv[1] = { &arg };
+        invoker->InvokeLambda(callbackId, 1, argv, nullptr);
+    };
+    PatternLockModel::GetInstance()->SetDotConnect(std::move(onDotConnect));
+#endif
+}
+
+void FfiOHOSAceFrameworkPatternLockActivateCircleStyle(CJCircleStyleOptions options)
+{
+#ifdef PATTERNLOCK_SUPPORTED
+    PatternLockModel::GetInstance()->SetActiveCircleColor(Color(options.color));
+    PatternLockModel::GetInstance()->SetActiveCircleRadius(
+        Dimension(options.radius, static_cast<DimensionUnit>(options.radiusUnit)));
+    PatternLockModel::GetInstance()->SetEnableWaveEffect(options.enableWaveEffect);
+#endif
+}
+
+void FfiOHOSAceFrameworkPatternLockControllerSetChallengeResult(int64_t selfID, int64_t challengeResult)
+{
+#ifdef PATTERNLOCK_SUPPORTED
+    auto self = FFIData::GetData<NativePatternLockController>(selfID);
+    if (self) {
+        V2::PatternLockChallengeResult result = (challengeResult == 0)
+            ? V2::PatternLockChallengeResult::CORRECT
+            : V2::PatternLockChallengeResult::WRONG;
+        self->SetChallengeResult(result);
     } else {
         LOGE("invalid pattern lock controller id");
     }
