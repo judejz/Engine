@@ -20,7 +20,7 @@
   "node_container_components_support" : false,
   "panel_components_support" : true,
   "partical_components_support" : false,
-  "patternlock_components_support" : false,
+  "patternlock_components_support" : true,
   "picker_components_support" : false,
   "platformview_components_support" : true,
   "progress_components_support" : true,
