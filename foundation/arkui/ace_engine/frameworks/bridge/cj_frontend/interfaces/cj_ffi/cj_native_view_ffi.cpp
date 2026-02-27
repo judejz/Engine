@@ -188,18 +188,20 @@ VectorToCFFIArray FfiOHOSAceFrameworkViewGetDeletedElemtIds(int64_t nativeViewId
     auto view = FFIData::GetData<NativeView>(nativeViewId);
     if (!view) {
         LOGE("FfiOHOSAceFrameworkViewGetDeletedElemtIds fail, no NativeView of %{public}" PRId64, nativeViewId);
-        return VectorToCFFIArray();
+        return { .size = 0, .buffer = nullptr, .free = reinterpret_cast<void (*)(int64_t*)>(free) };
     }
 
     std::vector<int64_t> result;
     view->GetDeletedElemtIds(result);
 
-    auto temp = (int64_t*)malloc(sizeof(int64_t) * result.size());
-    if (temp == NULL) {
-        LOGE("FfiOHOSAceFrameworkViewGetDeletedElemtIds fail, malloc fail");
-        return VectorToCFFIArray();
+    VectorToCFFIArray res { .size = result.size(), .buffer = nullptr, .free = reinterpret_cast<void (*)(int64_t*)>(free) };
+    if (res.size > 0) {
+        res.buffer = static_cast<int64_t*>(malloc(sizeof(int64_t) * res.size));
+        if (!res.buffer) {
+            LOGE("FfiOHOSAceFrameworkViewGetDeletedElemtIds fail, malloc fail");
+            return { .size = 0, .buffer = nullptr, .free = reinterpret_cast<void (*)(int64_t*)>(free) };
+        }
     }
-    VectorToCFFIArray res { .size = result.size(), .buffer = temp, .free = reinterpret_cast<void (*)(int64_t*)>(free) };
 
     for (size_t i = 0; i < result.size(); i++) {
         res.buffer[i] = result[i];
