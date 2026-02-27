@@ -118,18 +118,14 @@ VectorToCFFIArray FfiOHOSAceFrameworkViewSetIdArray(int64_t elmtId, VectorCJStri
 
     ForEachModel::GetInstance()->SetNewIds(std::move(newIdArr));
 
-    int64_t* temp = nullptr;
-    temp = (int64_t*)malloc(sizeof(int64_t) * diffIndexArray.size());
-    if (!temp) {
-        VectorToCFFIArray faultData {
-            .size = 0, .buffer = nullptr, .free = reinterpret_cast<void (*)(int64_t*)>(free)
-        };
-        return faultData;
+    VectorToCFFIArray res;
+    res.size = diffIndexArray.size();
+    if (res.size > 0) {
+        res.buffer = static_cast<int64_t*>(malloc(sizeof(int64_t) * res.size));
+        if (!res.buffer) {
+            return {};
+        }
     }
-
-    VectorToCFFIArray res {
-        .size = diffIndexArray.size(), .buffer = temp, .free = reinterpret_cast<void (*)(int64_t*)>(free)
-    };
 
     for (size_t i = 0; i < diffIndexArray.size(); i++) {
         res.buffer[i] = static_cast<int64_t>(diffIndexArray[i]);
@@ -201,7 +197,7 @@ SetIdResultFFI FfiOHOSAceFrameworkViewSetIdArrayReturnStruct(int64_t elmtId, Vec
     ForEachModel::GetInstance()->SetNewIds(std::move(newIdArr));
     std::list<int32_t> removedElmtIds;
     ForEachModel::GetInstance()->SetRemovedElmtIds(removedElmtIds);
-    if (removedElmtIds.size()) {
+    if (!removedElmtIds.empty()) {
         for (const auto& rmElmtId : removedElmtIds) {
             remIds.emplace_back(rmElmtId);
         }
