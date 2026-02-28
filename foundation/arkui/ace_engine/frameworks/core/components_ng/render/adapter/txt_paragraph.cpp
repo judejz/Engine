@@ -27,6 +27,22 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components/common/properties/text_layout_info.h"
 
+#include <memory>
+#include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_color.h>
+#include <native_drawing/drawing_path.h>
+#include <native_drawing/drawing_pen.h>
+#include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_brush.h>
+#include <native_drawing/drawing_pen.h>
+#include <native_drawing/drawing_color.h>
+#include <native_drawing/drawing_font_collection.h>
+#include <native_drawing/drawing_register_font.h>
+#include <native_drawing/drawing_text_declaration.h>
+#include <native_drawing/drawing_text_typography.h>
+#include <native_drawing/drawing_record_cmd.h>
+#include "recording/recording_canvas.h"
+
 namespace Keels::Ace::NG {
 namespace {
 const std::u16string ELLIPSIS = u"\u2026";
@@ -94,16 +110,17 @@ void TxtParagraph::CreateBuilder()
 #else
     builder_ = Rosen::TypographyCreate::Create(style, fontCollection_);
 #endif
+#ifdef OHOS_FUSION_MODE
+    ohFontCollection_ = OH_Drawing_CreateSharedFontCollection();
+    ohParagraphStyle_ = OH_Drawing_CreateTypographyStyle();
+    ohBuilder_ = OH_Drawing_CreateTypographyHandler(ohParagraphStyle_, ohFontCollection_);
+#endif
 }
 
 void TxtParagraph::PushStyle(const TextStyle& style)
 {
     ACE_TEXT_SCOPED_TRACE("TxtParagraph::PushStyle");
     CHECK_NULL_VOID(!hasExternalParagraph_);
-    if (!builder_) {
-        CreateBuilder();
-    }
-
 #ifndef USE_GRAPHIC_TEXT_GINE
     txt::TextStyle txtStyle;
 #else
@@ -111,7 +128,21 @@ void TxtParagraph::PushStyle(const TextStyle& style)
 #endif
     textAlign_ = style.GetTextAlign();
     Constants::ConvertTxtStyle(style, PipelineContext::GetCurrentContext(), txtStyle);
+    if (!builder_) {
+        CreateBuilder();
+    }
     builder_->PushStyle(txtStyle);
+#ifdef OHOS_FUSION_MODE
+    if (!ohBuilder_) {
+        CreateBuilder();
+    }
+    OH_Drawing_TextStyle* textStyle = OH_Drawing_CreateTextStyle();
+    OH_Drawing_SetTextStyleFontSize(textStyle, txtStyle.fontSize);
+    OH_Drawing_SetTextStyleColor(textStyle, txtStyle.color.CastToColorQuad());
+    // Set other text style properties to textStyle here if needed
+    OH_Drawing_TypographyHandlerPushTextStyle(ohBuilder_, textStyle);
+    ohTextStyles_.emplace_back(textStyle);
+#endif
 }
 
 void TxtParagraph::PopStyle()
@@ -123,20 +154,32 @@ void TxtParagraph::PopStyle()
 #else
     builder_->PopStyle();
 #endif
+#ifdef OHOS_FUSION_MODE
+    if (ohBuilder_) {
+        OH_Drawing_TypographyHandlerPopTextStyle(ohBuilder_);
+    }
+#endif
 }
 
 void TxtParagraph::AddText(const std::u16string& text)
 {
     ACE_TEXT_SCOPED_TRACE("TxtParagraph::AddText");
+    CHECK_NULL_VOID(!hasExternalParagraph_);
     if (!builder_) {
         CreateBuilder();
     }
     text_ += text;
-    CHECK_NULL_VOID(!hasExternalParagraph_);
 #ifndef USE_GRAPHIC_TEXT_GINE
     builder_->AddText(text);
 #else
     builder_->AppendText(text);
+#endif
+#ifdef OHOS_FUSION_MODE
+    if (!ohBuilder_) {
+        CreateBuilder();
+    }
+    OH_Drawing_TypographyHandlerAddEncodedText(
+        ohBuilder_, text.data(), text.size() * sizeof(char16_t), TEXT_ENCODING_UTF16);
 #endif
 }
 
@@ -149,6 +192,12 @@ void TxtParagraph::AddSymbol(const std::uint32_t& symbolId)
     }
     text_ += SYMBOL_TRANS;
     builder_->AppendSymbol(symbolId);
+#ifdef OHOS_FUSION_MODE
+    if (!ohBuilder_) {
+        CreateBuilder();
+    }
+    OH_Drawing_TypographyHandlerAddSymbol(ohBuilder_, symbolId);
+#endif
 }
 
 int32_t TxtParagraph::AddPlaceholder(const PlaceholderRun& span)
@@ -169,6 +218,18 @@ int32_t TxtParagraph::AddPlaceholder(const PlaceholderRun& span)
 #else
     builder_->AppendPlaceholder(txtSpan);
 #endif
+#ifdef OHOS_FUSION_MODE
+    if (!ohBuilder_) {
+        CreateBuilder();
+    }
+    OH_Drawing_PlaceholderSpan placeholder {};
+    placeholder.width = span.width;
+    placeholder.height = span.height;
+    placeholder.alignment = static_cast<OH_Drawing_PlaceholderVerticalAlignment>(span.alignment);
+    placeholder.baseline = static_cast<OH_Drawing_TextBaseline>(span.baseline);
+    placeholder.baselineOffset = span.baseline_offset;
+    OH_Drawing_TypographyHandlerAddPlaceholder(ohBuilder_, &placeholder);
+#endif
     auto position = static_cast<size_t>(placeholderCnt_) + text_.length();
     placeholderPosition_.emplace_back(position);
     return placeholderCnt_++;
@@ -184,6 +245,15 @@ void TxtParagraph::Build()
 #else
     paragraph_ = builder_->CreateTypography();
 #endif
+#ifdef OHOS_FUSION_MODE
+    if (ohParagraph_) {
+        OH_Drawing_DestroyTypography(ohParagraph_);
+        ohParagraph_ = nullptr;
+    }
+    if (ohBuilder_) {
+        ohParagraph_ = OH_Drawing_CreateTypography(ohBuilder_);
+    }
+#endif
 }
 
 uint32_t TxtParagraph::destructCount = 0;
@@ -196,6 +266,19 @@ TxtParagraph::~TxtParagraph()
             placeholderCnt_, static_cast<int>(textAlign_), destructCount);
     }
     destructCount++;
+#ifdef OHOS_FUSION_MODE
+    if (ohParagraph_) {
+        OH_Drawing_DestroyTypography(ohParagraph_);
+        ohParagraph_ = nullptr;
+    }
+    for (auto* textStyle : ohTextStyles_) {
+        OH_Drawing_DestroyTextStyle(textStyle);
+    }
+    ohTextStyles_.clear();
+ 	OH_Drawing_DestroyTypographyHandler(ohBuilder_);
+ 	OH_Drawing_DestroyTypographyStyle(ohParagraphStyle_);
+ 	OH_Drawing_DestroyFontCollection(ohFontCollection_);
+#endif
 }
 
 void TxtParagraph::Reset()
@@ -203,6 +286,12 @@ void TxtParagraph::Reset()
     paragraph_.reset();
     builder_.reset();
     fontCollection_.reset();
+#ifdef OHOS_FUSION_MODE
+    if (ohParagraph_) {
+        OH_Drawing_DestroyTypography(ohParagraph_);
+        ohParagraph_ = nullptr;
+    }
+#endif
 }
 
 void TxtParagraph::Layout(float width)
@@ -211,13 +300,23 @@ void TxtParagraph::Layout(float width)
     ACE_TEXT_SCOPED_TRACE("TxtParagraph::Layout");
     CHECK_NULL_VOID(!hasExternalParagraph_ && paragraph_);
     paragraph_->Layout(width);
+#ifdef OHOS_FUSION_MODE
+    if (ohParagraph_) {
+        OH_Drawing_TypographyLayout(ohParagraph_, width);
+    }
+#endif
 }
 
 float TxtParagraph::GetHeight()
 {
+#ifdef OHOS_FUSION_MODE
+    CHECK_NULL_RETURN(ohParagraph_, 0.0f);
+    return static_cast<float>(OH_Drawing_TypographyGetHeight(ohParagraph_));
+#else
     auto paragrah = GetParagraph();
     CHECK_NULL_RETURN(paragrah, 0.0f);
     return static_cast<float>(paragrah->GetHeight());
+#endif
 }
 
 float TxtParagraph::GetTextWidth()
@@ -330,7 +429,13 @@ void TxtParagraph::Paint(RSCanvas& canvas, float x, float y)
     CHECK_NULL_VOID(skCanvas);
     paragrah->Paint(skCanvas, x, y);
 #else
+#ifdef OHOS_FUSION_MODE
+    //auto ohParagraph = reinterpret_cast<OH_Drawing_Typography*>(paragrah);
+    auto recordingCanvas = reinterpret_cast<Rosen::Drawing::RecordingCanvas*>(&canvas); 
+    OH_Drawing_TypographyPaint(ohParagraph_, recordingCanvas->ohRecordCanvas, x, y);
+#else
     paragrah->Paint(&canvas, x, y);
+#endif
 #endif
     if (paraStyle_.leadingMargin && paraStyle_.leadingMargin->pixmap) {
         auto size = paraStyle_.leadingMargin->size;

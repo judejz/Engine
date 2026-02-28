@@ -72,6 +72,7 @@ config("runtime_library") {
     "hilog_ndk.z",
     "native_window",
     "native_vsync",
+    "native_drawing",
     "uv",
     "rawfile.z",
     "hitrace_ndk.z",
