@@ -72,6 +72,9 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
+#include "foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/text/text_pattern.h"
+#include "foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/text/text_model_ng.h"
+
 namespace Keels::Ace {
     void OhosSetLocal();
 }
@@ -473,6 +476,26 @@ void OhosResetNodeId() {
 void OhosInitializeRenderPipeline()
 {
     Keels::Ace::OhosSetLocal();
+}
+
+void OhosCreateFrameNodeTree()
+{
+    OhosResetNodeId();
+    Keels::Ace::OhosSetLocal();
+    auto tp = AceType::MakeRefPtr<TextPattern>();
+    auto ohosRoot = ElementRegister::GetInstance()->GetUINodeById(0);
+    auto ohosStage = ElementRegister::GetInstance()->GetUINodeById(1);
+
+    auto text = FrameNode::CreateFrameNode("Text", 2, tp, false);
+    auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
+    textLayout->UpdateContent("Hello world 2026");
+    TextModelNG::SetFontSize(text.GetRawPtr(), Dimension(60.0));
+
+    auto pipeline = PipelineContext::GetCurrentContextSafely();
+
+    ohosStage->AddChild(text);
+
+    pipeline->FlushVsync(0,0);
 }
 
 FrameNode::FrameNode(
@@ -1079,6 +1102,21 @@ void FrameNode::OnAttachToMainTree(bool recursive)
     UINode::OnAttachToMainTree(recursive);
     auto context = GetContext();
     CHECK_NULL_VOID(context);
+#ifdef OHOS_FUSION_MODE
+    auto parent = GetAncestorNodeOfFrame();
+    if (parent && isActive_) {
+        parent->MarkNeedSyncRenderTree();
+        auto task = [weak = AceType::WeakClaim(AceType::RawPtr(parent))]() {
+            auto parent = weak.Upgrade();
+            CHECK_NULL_VOID(parent);
+            parent->RebuildRenderContextTree();
+        };
+        context->AddAfterLayoutTask(task);
+    }
+    if (!geometryNode_->GetParentLayoutConstraint().has_value() && !UseOffscreenProcess() && !isLayoutDirtyMarked_) {
+        MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    }
+#endif
     auto predictLayoutNode = std::move(predictLayoutNode_);
     for (auto& node : predictLayoutNode) {
         auto frameNode = node.Upgrade();

@@ -5,9 +5,6 @@
 extern std::thread::id g_mainThreadId;
 
 namespace Keels {
-namespace Rosen {
-void WaitForRSRenderThreadInit();
-} // namespace Rosen
 namespace Ace::NG {
 void OhosInitializeRenderPipeline();
 void OhosResetNodeId();
