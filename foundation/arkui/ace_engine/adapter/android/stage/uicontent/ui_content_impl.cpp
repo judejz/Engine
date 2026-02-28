@@ -27,6 +27,7 @@
 #include "adapter/android/entrance/java/jni/ace_application_info_impl.h"
 #include "adapter/android/entrance/java/jni/apk_asset_provider.h"
 #include "adapter/android/entrance/java/jni/pack_asset_provider.h"
+#include "adapter/android/entrance/java/jni/display_info_jni.h"
 #include "adapter/android/osal/accessibility_manager_impl.h"
 #include "adapter/android/osal/file_asset_provider.h"
 #include "adapter/android/osal/page_url_checker_android.h"
@@ -37,6 +38,7 @@
 #include "base/log/event_report.h"
 #include "base/log/log.h"
 #include "base/log/dump_log.h"
+#include "base/log/log_wrapper.h"
 #include "base/perfmonitor/perf_monitor.h"
 #include "base/subwindow/subwindow_manager.h"
 #include "cj_utils/cj_utils.h"
@@ -455,7 +457,9 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
         Platform::AceViewSG::SurfaceCreated(aceView, window_);
     }
     // set view
-    Platform::AceContainerSG::SetView(aceView, density, 0, 0, window_);
+    int32_t deviceWidth = DisplayInfoJni::getDisplayWidth();
+    int32_t deviceHeight = DisplayInfoJni::getDisplayHeight();
+    Platform::AceContainerSG::SetView(aceView, density, deviceWidth, deviceHeight, window_);
     AceTraceEnd();
     if (window_) {
         occupiedAreaChangeListener_ = new OccupiedAreaChangeListener(instanceId_);

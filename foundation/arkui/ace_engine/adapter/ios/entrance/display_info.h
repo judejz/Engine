@@ -24,7 +24,6 @@
 #include "base/utils/macros.h"
 #include "dm_common.h"
 #include "wm_common.h"
-#include "wm_single_instance.h"
 #include "nocopyable.h"
 
 namespace Keels::Rosen {

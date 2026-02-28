@@ -77,19 +77,12 @@ double GetdesignWidthScale()
     if (!container) {
         return NAN;
     }
-    auto window = container->GetWindow();
-    if (!window) {
+    auto pipelineContext = container->GetPipelineContext();
+    if (!pipelineContext) {
         return NAN;
     }
-    auto width = window->GetCurrentWindowRect().Width();
-    auto frontend = container->GetFrontend();
-    if (!frontend) {
-        return NAN;
-    }
-    auto windowConfig = frontend->GetWindowConfig();
-
-    windowConfig.UpdateDesignWidthScale(width);
-    return windowConfig.GetDesignWidthScale(width);
+    auto designLogicScale = pipelineContext->GetLogicScale();
+    return designLogicScale;
 }
 
 double FfiOHOSAceFrameworkLpx2Px(double value)
