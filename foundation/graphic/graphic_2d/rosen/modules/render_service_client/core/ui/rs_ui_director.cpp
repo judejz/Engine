@@ -87,7 +87,7 @@ void RSUIDirector::Init(bool shouldCreateRenderThread)
         if (!cacheDir_.empty()) {
             RSRenderThread::Instance().SetCacheDir(cacheDir_);
         }
-        RSRenderThread::Instance().Start();
+        //RSRenderThread::Instance().Start();
     } else {
         // force fallback animaiions send to RS if no render thread
         RSNodeMap::Instance().GetAnimationFallbackNode()->isRenderServiceNode_ = true;

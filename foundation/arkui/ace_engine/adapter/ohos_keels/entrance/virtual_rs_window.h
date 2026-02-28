@@ -19,7 +19,7 @@
 #include <map>
 #include <memory>
 
-#include <ace/xcomponent/native_interface_xcomponent.h>
+//#include <ace/xcomponent/native_interface_xcomponent.h>
 
 #include "foundation/appframework/window_manager/interfaces/innerkits/wm/window_interface.h"
 #include "foundation/appframework/window_manager/interfaces/innerkits/wm/window_option.h"
@@ -152,7 +152,7 @@ public:
     // event process
     bool ProcessBackPressed();
     bool ProcessBasicEvent(const std::vector<Ace::TouchEvent>& touchEvents);
-    bool ProcessPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent);
+    //bool ProcessPointerEvent(OH_NativeXComponent* component, const OH_NativeXComponent_TouchEvent& touchEvent);
     bool ProcessMouseEvent(const std::vector<uint8_t>& data);
     bool ProcessKeyEvent(int32_t keyCode, int32_t keyAction, int32_t repeatTime, int64_t timeStamp = 0,
         int64_t timeStampStart = 0, int32_t source = 0, int32_t deviceId = 0, int32_t metaKey = 0);

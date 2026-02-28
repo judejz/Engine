@@ -169,10 +169,10 @@ void WindowViewManager::DispatchTouchEvent(OH_NativeXComponent* component, void*
             window);
         return;
     }
-    if (!rsWindow->ProcessPointerEvent(component, touchEvent)) {
-        LOGE("[WindowViewManager::DispatchTouchEvent][ProcessPointerEvent failed][component:%p][window:%p]", component,
-            window);
-    }
+    //if (!rsWindow->ProcessPointerEvent(component, touchEvent)) {
+    //    LOGE("[WindowViewManager::DispatchTouchEvent][ProcessPointerEvent failed][component:%p][window:%p]", component,
+    //        window);
+    //}
 }
 
 WindowView::WindowView()

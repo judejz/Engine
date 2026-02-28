@@ -235,11 +235,11 @@ void PipelineBase::SetRootSize(double density, float width, float height)
         context->SetRootRect(width, height);
     };
 
-    if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
+    //if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
         task();
-    } else {
-        taskExecutor_->PostTask(task, TaskExecutor::TaskType::UI, "ArkUISetRootSize");
-    }
+    //} else {
+    //    taskExecutor_->PostTask(task, TaskExecutor::TaskType::UI, "ArkUISetRootSize");
+    //}
 }
 
 void PipelineBase::SetFontScale(float fontScale)

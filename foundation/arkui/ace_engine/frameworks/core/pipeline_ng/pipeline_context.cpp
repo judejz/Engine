@@ -4392,11 +4392,11 @@ bool PipelineContext::CatchInteractiveAnimations(const std::function<void()>& an
 
 bool PipelineContext::CheckThreadSafe() const
 {
-    CHECK_NULL_RETURN(taskExecutor_, true);
-    if (!isFormRender_ && !taskExecutor_->WillRunOnCurrentThread(Keels::Ace::TaskExecutor::TaskType::UI)) {
-        Keels::Ace::LogBacktrace();
-        return false;
-    }
+    //CHECK_NULL_RETURN(taskExecutor_, true);
+    //if (!isFormRender_ && !taskExecutor_->WillRunOnCurrentThread(Keels::Ace::TaskExecutor::TaskType::UI)) {
+    //    Keels::Ace::LogBacktrace();
+    //    return false;
+    //}
     return true;
 }
 } // namespace Keels::Ace::NG

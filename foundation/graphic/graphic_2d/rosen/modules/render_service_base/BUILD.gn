@@ -456,7 +456,15 @@ ohos_source_set("render_service_base_src") {
 }
 
 config("render_service_base_all_deps_config") {
-  include_dirs = [ "include" ]
+  #include_dirs = [ "include" ]
+  include_dirs = [
+    "include",
+    "//foundation/arkui/ace_engine/adapter/ohos_keels/entrance",
+    "//foundation/graphic/graphic_2d/rosen/modules",
+    "//foundation/graphic/graphic_2d/rosen/modules/render_service_client/core",
+    "//foundation/graphic/graphic_2d/rosen/modules/render_service_client/core/ui",
+    "//foundation/appframework/window_manager/interfaces/innerkits/wm",
+  ]
 }
 
 config("render_service_base_link_config") {

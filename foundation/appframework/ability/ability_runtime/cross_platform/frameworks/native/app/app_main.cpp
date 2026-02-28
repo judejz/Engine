@@ -286,10 +286,10 @@ void AppMain::DispatchOnCreate(const std::string& instanceName, const std::strin
         return;
     }
 
-    eventHandler_->PostTask([]() {
-        HILOG_DEBUG("PostTask execute: StartRSRenderThread");
-        Rosen::RSRenderThread::Instance().Start();
-    });
+    //eventHandler_->PostTask([]() {
+    //    HILOG_DEBUG("PostTask execute: StartRSRenderThread");
+    //    Rosen::RSRenderThread::Instance().Start();
+    //});
 
     auto task = [instanceName, params]() {
         HILOG_DEBUG("PostTask execute: HandleDispatchOnCreate");
