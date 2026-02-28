@@ -118,6 +118,7 @@ RSRenderThread::RSRenderThread()
 #ifdef ROSEN_OHOS
         FRAME_TRACE::RenderFrameTrace::GetInstance().RenderStartFrameTrace(RT_INTERVAL_NAME);
 #endif
+#ifndef OHOS_FUSION_MODE
         prevTimestamp_ = timestamp_;
         ProcessCommands();
         ROSEN_LOGD("RSRenderThread DrawFrame(%{public}" PRIu64 ") in %{public}s", prevTimestamp_,
@@ -129,6 +130,7 @@ RSRenderThread::RSRenderThread()
             std::lock_guard<std::mutex> lock(context_->activeNodesInRootMutex_);
             context_->activeNodesInRoot_.clear();
         }
+#endif
         RSRenderNodeGC::Instance().ReleaseNodeMemory();
         ReleasePixelMapInBackgroundThread();
         context_->pendingSyncNodes_.clear();
@@ -216,7 +218,13 @@ void RSRenderThread::RecvTransactionData(std::unique_ptr<RSTransactionData>& tra
         std::string str = "RecvCommands ptr:" + std::to_string(reinterpret_cast<uintptr_t>(transactionData.get()));
         commandTimestamp_ = transactionData->GetTimestamp();
         ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP, str.c_str());
+#ifndef OHOS_FUSION_MODE
         cmds_.emplace_back(std::move(transactionData));
+#else
+        auto cmdData = std::move(transactionData);
+        context_->transactionTimestamp_ = RSSystemProperties::GetUniRenderEnabled() ? cmdData->GetTimestamp() : 0;
+        cmdData->Process(*context_);
+#endif
         ROSEN_TRACE_END(HITRACE_TAG_GRAPHIC_AGP);
     }
     // [PLANNING]: process in next vsync (temporarily)
@@ -267,7 +275,9 @@ void RSRenderThread::CreateAndInitRenderContextIfNeed()
 #if (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)) && !defined(ROSEN_PREVIEW)
     if (renderContext_ == nullptr) {
         renderContext_ = new RenderContext();
+#ifndef OHOS_FUSION_MODE
         renderContext_->InitializeEglContext();
+#endif
         ROSEN_LOGD("Create RenderContext");
 #ifdef ROSEN_OHOS
 #ifdef RS_ENABLE_GL
