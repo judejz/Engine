@@ -17,6 +17,7 @@
 
 #include "pipeline/rs_canvas_render_node.h"
 #include "pipeline/rs_render_node_gc.h"
+#include "foundation/arkui/ace_engine/adapter/ohos_keels/entrance/ohrender/napi_ohrender.h"
 
 namespace Keels {
 namespace Rosen {
@@ -63,6 +64,10 @@ void RSCanvasNodeCommandHelper::UpdateRecording(
             return;
         }
         drawCmds->UpdateNodeIdToPicture(id);
+#ifdef ROSEN_OHOS_KEELS
+        // DrawCmdList updated — invalidate the ArkTS node to trigger redraw
+        Ace::Platform::KeelsNapiOhRender::GetInstance().InvalidateRenderNode(node->arkTsRenderNodeRef);
+#endif
     }
 }
 

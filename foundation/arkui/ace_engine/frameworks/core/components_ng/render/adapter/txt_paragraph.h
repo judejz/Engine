@@ -16,6 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_TXT_PARAGRAPH_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_TXT_PARAGRAPH_H
 
+#include <memory>
+#include <vector>
 #ifndef USE_GRAPHIC_TEXT_GINE
 #include "txt/font_collection.h"
 #include "txt/paragraph_builder.h"
@@ -28,6 +30,12 @@
 #include "base/utils/noncopyable.h"
 #include "core/components/common/properties/text_layout_info.h"
 #include "core/components_ng/render/paragraph.h"
+
+struct OH_Drawing_Typography;
+struct OH_Drawing_TypographyCreate;
+struct OH_Drawing_FontCollection;
+struct OH_Drawing_TypographyStyle;
+struct OH_Drawing_TextStyle;
 
 namespace Keels::Ace::NG {
 
@@ -171,6 +179,13 @@ private:
     RSParagraph* externalParagraph_ = nullptr;
     std::unique_ptr<RSParagraphBuilder> builder_;
     std::shared_ptr<RSFontCollection> fontCollection_;
+#ifdef OHOS_FUSION_MODE
+    OH_Drawing_FontCollection* ohFontCollection_ = nullptr;
+    OH_Drawing_TypographyCreate* ohBuilder_ = nullptr;
+    OH_Drawing_TypographyStyle* ohParagraphStyle_ = nullptr;
+    OH_Drawing_Typography* ohParagraph_ = nullptr;
+    std::vector<OH_Drawing_TextStyle*> ohTextStyles_;
+#endif
 #endif
     std::u16string text_;
     int32_t placeholderCnt_ = 0;

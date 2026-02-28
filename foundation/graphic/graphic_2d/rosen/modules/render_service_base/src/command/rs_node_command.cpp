@@ -23,6 +23,9 @@ void RSNodeCommandHelper::AddModifier(
     auto& nodeMap = context.GetNodeMap();
     auto node = nodeMap.GetRenderNode<RSRenderNode>(nodeId);
     if (node) {
+ #ifdef ROSEN_OHOS_KEELS
+        Ace::Platform::KeelsNapiOhRender::GetInstance().SyncModifierToOHNode(node->arkTsRenderNodeRef, modifier);
+ #endif
         node->AddModifier(modifier);
     }
 }

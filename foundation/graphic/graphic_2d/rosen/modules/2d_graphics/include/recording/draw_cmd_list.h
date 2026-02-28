@@ -19,6 +19,8 @@
 #include "draw/canvas.h"
 #include "recording/cmd_list.h"
 
+#include <native_drawing/drawing_record_cmd.h>
+
 namespace Keels {
 namespace Rosen {
 namespace Drawing {
@@ -186,6 +188,10 @@ public:
     size_t CountTextBlobNum();
 
     void Dump(std::string& out);
+
+#ifdef OHOS_FUSION_MODE
+    OH_Drawing_RecordCmd* ohCmds = nullptr;
+#endif
 
 private:
     void ClearCache();
