@@ -24,6 +24,9 @@ void RSNodeCommandHelper::AddModifier(
     auto node = nodeMap.GetRenderNode<RSRenderNode>(nodeId);
     if (node) {
         node->AddModifier(modifier);
+#ifdef OHOS_FUSION_MODE
+        Ace::Platform::KeelsNapiOhRender::GetInstance().SyncModifierToOHNode(node->arkTsRenderNodeRef, modifier);
+#endif
     }
 }
 

@@ -281,6 +281,10 @@ declare_args() {
   third_party_build = false
 }
 
+declare_args() {
+  ohos_fusion_mode = false
+}
+
 # Compile and generate output directory
 innersdk_build_out_dir = "innerkits/${target_type}"
 
