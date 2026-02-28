@@ -44,6 +44,8 @@
 #include "property/rs_properties.h"
 #include "drawable/rs_render_node_drawable_adapter.h"
 
+#include <napi/native_api.h>
+
 namespace Keels {
 namespace Rosen {
 namespace DrawableV2 {
@@ -65,6 +67,11 @@ public:
     using SharedPtr = std::shared_ptr<RSRenderNode>;
     static inline constexpr RSRenderNodeType Type = RSRenderNodeType::RS_NODE;
     std::atomic<int32_t> cacheCnt_ = -1;
+
+#ifdef OHOS_FUSION_MODE
+ 	napi_ref arkTsRenderNodeRef = nullptr;
+#endif
+
     virtual RSRenderNodeType GetType() const
     {
         return Type;
