@@ -27,6 +27,8 @@
 #include "surface_buffer.h"
 #endif
 
+#include <native_drawing/drawing_record_cmd.h>
+
 namespace Keels {
 namespace Rosen {
 namespace Drawing {
@@ -132,6 +134,9 @@ public:
     bool IsCustomTypeface() const;
 
     using DrawFunc = std::function<void(Drawing::Canvas* canvas, const Drawing::Rect* rect)>;
+
+    OH_Drawing_RecordCmdUtils* ohCmdUtils = nullptr;
+ 	OH_Drawing_Canvas* ohRecordCanvas = nullptr;
 
 protected:
     bool addDrawOpImmediate_ = true;

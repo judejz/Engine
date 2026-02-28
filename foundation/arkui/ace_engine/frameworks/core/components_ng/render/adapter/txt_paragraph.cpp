@@ -27,6 +27,22 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components/common/properties/text_layout_info.h"
 
+#include <memory>
+#include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_color.h>
+#include <native_drawing/drawing_path.h>
+#include <native_drawing/drawing_pen.h>
+#include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_brush.h>
+#include <native_drawing/drawing_pen.h>
+#include <native_drawing/drawing_color.h>
+#include <native_drawing/drawing_font_collection.h>
+#include <native_drawing/drawing_register_font.h>
+#include <native_drawing/drawing_text_declaration.h>
+#include <native_drawing/drawing_text_typography.h>
+#include <native_drawing/drawing_record_cmd.h>
+#include "recording/recording_canvas.h"
+
 namespace Keels::Ace::NG {
 namespace {
 const std::u16string ELLIPSIS = u"\u2026";
@@ -127,6 +143,24 @@ void TxtParagraph::PopStyle()
 
 void TxtParagraph::AddText(const std::u16string& text)
 {
+    OH_Drawing_FontCollection* fontCollection = OH_Drawing_CreateSharedFontCollection();
+ 	OH_Drawing_TypographyStyle* paragraphStyle = OH_Drawing_CreateTypographyStyle();
+ 	OH_Drawing_TypographyCreate* builder = OH_Drawing_CreateTypographyHandler(paragraphStyle, fontCollection);
+ 	OH_Drawing_TextStyle* textStyle = OH_Drawing_CreateTextStyle();
+ 	OH_Drawing_SetTextStyleFontSize(textStyle, 50.0);
+ 	OH_Drawing_SetTextStyleColor(textStyle, 0xFF000000);
+ 	OH_Drawing_TypographyHandlerPushTextStyle(builder, textStyle);
+ 	OH_Drawing_TypographyHandlerAddText(builder, "Hello");
+ 	OH_Drawing_TypographyHandlerPopTextStyle(builder);
+
+ 	ohParagraph = OH_Drawing_CreateTypography(builder);
+ 	OH_Drawing_TypographyLayout(ohParagraph, 1000.0);
+
+ 	// 7. 释放资源
+ 	OH_Drawing_DestroyTextStyle(textStyle);
+ 	OH_Drawing_DestroyTypographyHandler(builder);
+ 	OH_Drawing_DestroyTypographyStyle(paragraphStyle);
+ 	OH_Drawing_DestroyFontCollection(fontCollection);
     ACE_TEXT_SCOPED_TRACE("TxtParagraph::AddText");
     if (!builder_) {
         CreateBuilder();
@@ -331,6 +365,8 @@ void TxtParagraph::Paint(RSCanvas& canvas, float x, float y)
     paragrah->Paint(skCanvas, x, y);
 #else
     paragrah->Paint(&canvas, x, y);
+    auto recordCanvas = reinterpret_cast<Rosen::Drawing::RecordingCanvas*>(&canvas);
+ 	OH_Drawing_TypographyPaint(ohParagraph, recordCanvas->ohRecordCanvas, x, y);
 #endif
     if (paraStyle_.leadingMargin && paraStyle_.leadingMargin->pixmap) {
         auto size = paraStyle_.leadingMargin->size;

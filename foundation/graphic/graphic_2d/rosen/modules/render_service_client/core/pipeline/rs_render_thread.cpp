@@ -212,16 +212,28 @@ void RSRenderThread::RecvTransactionData(std::unique_ptr<RSTransactionData>& tra
 {
     transactionData->DumpLog();
     {
-        std::unique_lock<std::mutex> cmdLock(cmdMutex_);
-        std::string str = "RecvCommands ptr:" + std::to_string(reinterpret_cast<uintptr_t>(transactionData.get()));
-        commandTimestamp_ = transactionData->GetTimestamp();
-        ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP, str.c_str());
-        cmds_.emplace_back(std::move(transactionData));
-        ROSEN_TRACE_END(HITRACE_TAG_GRAPHIC_AGP);
+        //std::unique_lock<std::mutex> cmdLock(cmdMutex_);
+        //std::string str = "RecvCommands ptr:" + std::to_string(reinterpret_cast<uintptr_t>(transactionData.get()));
+        //commandTimestamp_ = transactionData->GetTimestamp();
+        //ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP, str.c_str());
+        //cmds_.emplace_back(std::move(transactionData));
+        //ROSEN_TRACE_END(HITRACE_TAG_GRAPHIC_AGP);
+        ProcessCommand(std::move(transactionData));
     }
     // [PLANNING]: process in next vsync (temporarily)
     RSRenderThread::Instance().RequestNextVSync();
 }
+
+ void RSRenderThread::ProcessCommand(std::unique_ptr<RSTransactionData>&& transactionData)
+ 	 {
+ 	     //OH_HiTrace_StartTrace("RSRenderThread::ProcessCommand");
+ 	     //auto _ = std::shared_ptr<void>(nullptr, [](void*){OH_HiTrace_FinishTrace();});
+ 	     auto cmdData = std::move(transactionData);
+ 	     uint64_t uiEndTimeStamp = jankDetector_->GetSysTimeNs();
+ 	     context_->transactionTimestamp_ = RSSystemProperties::GetUniRenderEnabled() ? cmdData->GetTimestamp() : 0;
+ 	     cmdData->Process(*context_);
+ 	     jankDetector_->UpdateUiDrawFrameMsg(cmdData->GetTimestamp(), uiEndTimeStamp, cmdData->GetAbilityName());
+ 	 }
 
 void RSRenderThread::RequestNextVSync()
 {

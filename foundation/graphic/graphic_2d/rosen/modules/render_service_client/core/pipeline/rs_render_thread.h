@@ -54,6 +54,7 @@ public:
     void Detach(NodeId id);
     void RecvTransactionData(std::unique_ptr<RSTransactionData>& transactionData);
     void RequestNextVSync();
+    void ProcessCommand(std::unique_ptr<RSTransactionData>&& transactionData);
     void PostTask(RSTaskMessage::RSTask task);
     void PostSyncTask(RSTaskMessage::RSTask task);
     void PostPreTask();

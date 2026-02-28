@@ -49,6 +49,10 @@ template("ace_common_source_set") {
       "$ace_root/adapter/ohos_keels/entrance/xcollie/xcollieInterface_impl.cpp",
     ]
 
+    sources += [
+      "$ace_root/adapter/ohos_keels/entrance/ohrender/napi_ohrender.cpp",
+    ]
+
     include_dirs = [
       "//utils/global/resource_management/interfaces/inner_api/include",
       "//foundation/appframework/window_manager/interfaces/innerkits/wm",

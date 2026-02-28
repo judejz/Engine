@@ -29,6 +29,8 @@
 #include "core/components/common/properties/text_layout_info.h"
 #include "core/components_ng/render/paragraph.h"
 
+struct OH_Drawing_Typography;
+
 namespace Keels::Ace::NG {
 
 // Paragraph is interface for drawing text and text paragraph.
@@ -141,6 +143,8 @@ public:
     void SetRunMetrics(RunMetrics& runMetrics, const Keels::Rosen::RunMetrics& runMetricsRes);
     bool GetLineMetricsByCoordinate(const Offset& offset, LineMetrics& lineMetrics) override;
     void UpdateColor(size_t from, size_t to, const Color& color) override;
+
+    OH_Drawing_Typography *ohParagraph = nullptr;
 
 private:
     void CreateBuilder();
