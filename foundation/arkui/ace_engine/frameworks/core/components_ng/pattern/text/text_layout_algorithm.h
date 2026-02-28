@@ -92,6 +92,8 @@ private:
     OffsetF GetContentOffset(LayoutWrapper* layoutWrapper) override;
     bool UpdateSingleParagraph(LayoutWrapper* layoutWrapper, ParagraphStyle paraStyle, const TextStyle& textStyle,
         const std::string& content, double maxWidth);
+    bool UpdateParagraphByLineBreaks(LayoutWrapper* layoutWrapper, ParagraphStyle paraStyle, const TextStyle& textStyle,
+        const std::string& content, double maxWidth);
     bool UpdateSymbolTextStyle(const TextStyle& textStyle, const ParagraphStyle& paraStyle,
         LayoutWrapper* layoutWrapper, RefPtr<FrameNode>& frameNode);
     void CreateParagraphDrag(
