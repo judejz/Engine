@@ -114,9 +114,9 @@ int64_t FfiOHOSAceFrameworkTextAreaControllerCtor()
 
 void FfiOHOSAceFrameworkTextAreaControllerCaretPosition(int64_t selfID, int32_t value)
 {
-    int32_t position = value < 0 ? 0 : value;
     auto self = FFIData::GetData<NGNativeTextAreaController>(selfID);
     if (self != nullptr) {
+        int32_t position = value < 0 ? 0 : value;
         self->CaretPosition(position);
     } else {
         LOGE("FfiTextArea: invalid textAreaControllerId");
