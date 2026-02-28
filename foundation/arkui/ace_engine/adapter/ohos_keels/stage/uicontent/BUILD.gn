@@ -45,6 +45,7 @@ template("ace_uicontent_source_set") {
 
     include_dirs += [
       "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+      "//foundation/appframework/window_manager/interfaces/innerkits/dm",
     ]
 
     deps = [
