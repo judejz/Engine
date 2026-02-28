@@ -1,0 +1,158 @@
+/*
+ * Copyright (c) 2026 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_TXT_PARAGRAPH_H
+#define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_TXT_PARAGRAPH_H
+
+#include <memory>
+#include <vector>
+
+#include "core/components_ng/render/adapter/rosen_render_context.h"
+#include "core/components_ng/render/drawing.h"
+#include "base/utils/noncopyable.h"
+#include "core/components/common/properties/text_layout_info.h"
+#include "core/components_ng/render/paragraph.h"
+
+struct OH_Drawing_Typography;
+struct OH_Drawing_TypographyCreate;
+struct OH_Drawing_FontCollection;
+struct OH_Drawing_TypographyStyle;
+struct OH_Drawing_TextStyle;
+
+namespace Keels::Ace::NG {
+
+// Paragraph is interface for drawing text and text paragraph.
+class TxtParagraphOhos : public Paragraph {
+    DECLARE_ACE_TYPE(NG::TxtParagraphOhos, NG::Paragraph)
+
+public:
+    TxtParagraphOhos(const ParagraphStyle& paraStyle)
+        : paraStyle_(paraStyle)
+    {}
+
+    TxtParagraphOhos(void* paragraph)
+    {
+        (void)paragraph;
+    }
+
+    void SetParagraphSymbolAnimation(const RefPtr<FrameNode>& frameNode) override
+    {
+        auto context = AceType::DynamicCast<NG::RosenRenderContext>(frameNode->GetRenderContext());
+        auto rsNode = context->GetRSNode();
+        rsSymbolAnimation_ = RSSymbolAnimation();
+        rsSymbolAnimation_.SetNode(rsNode);
+
+        std::function<bool(const std::shared_ptr<RSSymbolAnimationConfig>& symbolAnimationConfig)> scaleCallback =
+            std::bind(&RSSymbolAnimation::SetSymbolAnimation, rsSymbolAnimation_, std::placeholders::_1);
+
+        SetAnimation(scaleCallback);
+    }
+
+    void SetAnimation(
+        std::function<bool(const std::shared_ptr<Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc)
+    {
+        if (animationFunc == nullptr) {
+            TAG_LOGE(AceLogTag::ACE_TEXT_FIELD, "HmSymbol txt_paragraph::SetAnimation failed ");
+        } else {
+            animationFunc_ = animationFunc;
+            TAG_LOGD(AceLogTag::ACE_TEXT_FIELD, "HmSymbol txt_paragraph::SetAnimation success ");
+        }
+    }
+
+    ~TxtParagraphOhos() override;
+
+    bool IsValid() override;
+    void PushStyle(const TextStyle& style) override;
+    void PopStyle() override;
+    void AddText(const std::u16string& text) override;
+    void AddSymbol(const uint32_t& symbolId) override;
+    int32_t AddPlaceholder(const PlaceholderRun& span) override;
+    void Build() override;
+    void Reset() override;
+    void Layout(float width) override;
+    float GetHeight() override;
+    float GetTextWidth() override;
+    size_t GetLineCount() override;
+    float GetMaxIntrinsicWidth() override;
+    bool DidExceedMaxLines() override;
+    float GetLongestLine() override;
+    float GetLongestLineWithIndent() override;
+    float GetMaxWidth() override;
+    float GetAlphabeticBaseline() override;
+    float GetCharacterWidth(int32_t index) override;
+    void Paint(RSCanvas& canvas, float x, float y) override;
+    int32_t GetGlyphIndexByCoordinate(const Offset& offset, bool isSelectionPos = false) override;
+    PositionWithAffinity GetGlyphPositionAtCoordinate(const Offset& offset) override;
+    void AdjustIndexForward(const Offset& offset, bool compareOffset, int32_t& index);
+    void GetRectsForRange(int32_t start, int32_t end, std::vector<RectF>& selectedRects) override;
+    void GetTightRectsForRange(int32_t start, int32_t end, std::vector<RectF>& selectedRects) override;
+    void GetRectsForPlaceholders(std::vector<RectF>& selectedRects) override;
+    bool ComputeOffsetForCaretDownstream(int32_t extent, CaretMetricsF& result, bool needLineHighest = true) override;
+    bool ComputeOffsetForCaretUpstream(int32_t extent, CaretMetricsF& result, bool needLineHighest = true) override;
+    bool CalcCaretMetricsByPosition(int32_t extent, CaretMetricsF& caretCaretMetric, TextAffinity textAffinity,
+        bool needLineHighest = true) override;
+    bool CalcCaretMetricsByPosition(int32_t extent, CaretMetricsF& caretCaretMetric, const OffsetF& lastTouchOffset,
+        TextAffinity& textAffinity) override;
+    void SetIndents(const std::vector<float>& indents) override;
+    bool GetWordBoundary(int32_t offset, int32_t& start, int32_t& end) override;
+    std::u16string GetParagraphText() override;
+    const ParagraphStyle& GetParagraphStyle() const override;
+    bool empty() const
+    {
+        return GetParagraphLength() == 0;
+    }
+    LineMetrics GetLineMetricsByRectF(RectF& rect) override;
+    TextLineMetrics GetLineMetrics(size_t lineNumber) override;
+    void SetRunMetrics(RunMetrics& runMetrics, const Keels::Rosen::RunMetrics& runMetricsRes);
+    bool GetLineMetricsByCoordinate(const Offset& offset, LineMetrics& lineMetrics) override;
+    void UpdateColor(size_t from, size_t to, const Color& color) override;
+
+private:
+    void CreateBuilder();
+    bool CalCulateAndCheckPreIsPlaceholder(int32_t index, int32_t& extent);
+    inline size_t GetParagraphLength() const
+    {
+        return text_.length() + placeholderCnt_;
+    }
+    float MakeEmptyOffsetX();
+    bool HandleCaretWhenEmpty(CaretMetricsF& result);
+    void HandleTextAlign(CaretMetricsF& result, TextAlign align);
+    void HandleLeadingMargin(CaretMetricsF& result, LeadingMargin leadingMargin);
+    void GetRectsForRangeInner(int32_t start, int32_t end, std::vector<RectF>& selectedRects,
+        RectHeightPolicy rectHeightPolicy = RectHeightPolicy::COVER_LINE);
+    int32_t AdjustIndexForEmoji(int32_t index);
+    bool IsIndexInEmoji(int32_t index, int32_t& emojiStart, int32_t& emojiEnd);
+
+    ParagraphStyle paraStyle_;
+    OH_Drawing_Typography* GetParagraph();
+    Rosen::RSSymbolAnimation rsSymbolAnimation_;
+    OH_Drawing_FontCollection* ohFontCollection_ = nullptr;
+    OH_Drawing_TypographyCreate* ohBuilder_ = nullptr;
+    OH_Drawing_TypographyStyle* ohParagraphStyle_ = nullptr;
+    OH_Drawing_Typography* ohParagraph_ = nullptr;
+    std::vector<OH_Drawing_TextStyle*> ohTextStyles_;
+    std::function<bool(const std::shared_ptr<Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ = nullptr;
+
+    std::u16string text_;
+    int32_t placeholderCnt_ = 0;
+    TextAlign textAlign_ = TextAlign::START;
+    static uint32_t destructCount;
+    std::list<size_t> placeholderPosition_;
+
+    ACE_DISALLOW_COPY_AND_MOVE(TxtParagraphOhos);
+};
+} // namespace Keels::Ace::NG
+
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_TXT_PARAGRAPH_H

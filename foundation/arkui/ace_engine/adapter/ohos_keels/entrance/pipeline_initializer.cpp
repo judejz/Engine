@@ -36,7 +36,9 @@ void KeelsPipelineInitializer::SetDisplayDensity(double displayDensity)
 
 void KeelsPipelineInitializer::StartRSRenderThread()
 {
+#ifndef OHOS_FUSION_MODE
     Rosen::RSRenderThread::Instance().ResetWaiting();
+#endif
     Rosen::RSRenderThread::Instance().Start();
 }
 
