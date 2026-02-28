@@ -60,9 +60,9 @@ std::unique_ptr<RSSurfaceFrame> RSSurfaceOhos::RequestFrame(
         ROSEN_LOGE("RSSurfaceOhos::RequestFrame, renderContext is nullptr");
         return nullptr;
     }
-    if (!SetupGrContext()) {
-        return nullptr;
-    }
+    //if (!SetupGrContext()) {
+    //    return nullptr;
+    //}
     //ANativeWindow_setBuffersGeometry(nativeWindow_, width, height, WINDOW_FORMAT_RGBA_8888);
     if (eglSurface_ == nullptr) {
         eglSurface_ = renderContext_->CreateEGLSurface(static_cast<EGLNativeWindowType>(nativeWindow_));

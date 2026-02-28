@@ -38,10 +38,16 @@ RecordingCanvas::RecordingCanvas(int32_t width, int32_t height, bool addDrawOpIm
     DrawCmdList::UnmarshalMode mode =
         addDrawOpImmediate ? DrawCmdList::UnmarshalMode::IMMEDIATE : DrawCmdList::UnmarshalMode::DEFERRED;
     cmdList_ = std::make_shared<DrawCmdList>(width, height, mode);
+
+    ohCmdUtils = OH_Drawing_RecordCmdUtilsCreate();
+ 	OH_Drawing_RecordCmdUtilsBeginRecording(ohCmdUtils, width, height, &ohRecordCanvas);
 }
 
 std::shared_ptr<DrawCmdList> RecordingCanvas::GetDrawCmdList() const
 {
+    if (cmdList_->ohCmds == nullptr) {
+ 	    OH_Drawing_RecordCmdUtilsFinishRecording(ohCmdUtils, &(cmdList_->ohCmds));
+ 	}
     return cmdList_;
 }
 
