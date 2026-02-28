@@ -5,13 +5,12 @@
 extern std::thread::id g_mainThreadId;
 
 namespace Keels {
-namespace Rosen {
-void WaitForRSRenderThreadInit();
-} // namespace Rosen
-namespace Ace::NG {
-void OhosInitializeRenderPipeline();
+namespace Ace {
+namespace NG {
 void OhosResetNodeId();
 } // namespace Ace::NG
+void OhosSetLocal();
+} // namespace Ace
 } // namespace Keels
 
 namespace {
@@ -108,7 +107,7 @@ void WindowViewManager::OnSurfaceCreated(OH_NativeXComponent* component, void* w
     }
     rsWindow->SetUIContent("EntryView", false, nullptr, false);
     rsWindow->CreateSurfaceNode(window);
-    Keels::Ace::NG::OhosInitializeRenderPipeline();
+    Keels::Ace::OhosSetLocal();
     Rosen::RSRenderThread::Instance().WaitForInit();
     auto it = GetInstance().componentToWindowViewMap_.find(component);
     if (it == GetInstance().componentToWindowViewMap_.end() || it->second == nullptr) {
