@@ -94,7 +94,7 @@ std::map<std::string, NG::DialogGestureEvent> TextPickerCancelEvent(std::functio
     return dialogCancelEvent;
 }
 
-void TextPickerDialogShow(std::vector<std::string> range, uint32_t selected, const Dimension& height,
+void TextPickerDialogShow(const std::vector<std::string>& range, uint32_t selected, const Dimension& height,
     const std::map<std::string, NG::DialogTextEvent>& dialogEvent,
     const std::map<std::string, NG::DialogGestureEvent>& cancelEvent)
 {

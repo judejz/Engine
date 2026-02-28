@@ -395,7 +395,7 @@ NativeRichEditorSpanResultList NativeRichEditorController::GetSpans(int32_t star
 
         SelectionInfo selectionInfo = richEditorController->GetSpansInfo(start, end);
         const std::list<ResultObject>& spanObjectList = selectionInfo.GetSelection().resultObjects;
-        if (spanObjectList.size() == 0) {
+        if (spanObjectList.empty()) {
             return result;
         }
         auto spans = new NativeRichEditorSpanResult[spanObjectList.size()];
