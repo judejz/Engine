@@ -21,6 +21,7 @@
 #include <mutex>
 #include <set>
 #include <utility>
+#include <string>
 
 #include "benchmarks/file_utils.h"
 #include "rs_trace.h"
@@ -48,6 +49,11 @@
 #include "render/rs_foreground_effect_filter.h"
 #include "transaction/rs_transaction_proxy.h"
 #include "visitor/rs_node_visitor.h"
+
+#ifdef OHOS_FUSION_MODE
+#include <napi/native_api.h>
+#include "foundation/arkui/ace_engine/adapter/ohos_keels/entrance/ohrender/napi_ohrender.h"
+#endif
 
 #ifdef RS_ENABLE_VK
 #include "include/gpu/GrBackendSurface.h"
@@ -212,12 +218,28 @@ const std::set<RSModifierType> BASIC_GEOTRANSFORM_ANIMATION_TYPE = {
 
 RSRenderNode::RSRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, bool isTextureExportNode)
     : id_(id), context_(context), isTextureExportNode_(isTextureExportNode)
-{}
+{
+#ifdef OHOS_FUSION_MODE
+    if (id == 0) {
+        arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
+    } else {
+        arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
+    }
+#endif
+}
 
 RSRenderNode::RSRenderNode(
     NodeId id, bool isOnTheTree, const std::weak_ptr<RSContext>& context, bool isTextureExportNode)
     : isOnTheTree_(isOnTheTree), id_(id), context_(context), isTextureExportNode_(isTextureExportNode)
-{}
+{
+ #ifdef OHOS_FUSION_MODE
+    if (id == 0) {
+        arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().GetRootRenderNodeRef();
+    } else {
+        arkTsRenderNodeRef = Ace::Platform::KeelsNapiOhRender::GetInstance().CreateCanvasRenderNode(this);
+    }
+#endif
+}
 
 void RSRenderNode::AddChild(SharedPtr child, int index)
 {
@@ -225,6 +247,9 @@ void RSRenderNode::AddChild(SharedPtr child, int index)
     if (child == nullptr || child->GetId() == GetId()) {
         return;
     }
+ #ifdef ROSEN_OHOS_KEELS
+    Ace::Platform::KeelsNapiOhRender::GetInstance().AddRenderNodeChild(arkTsRenderNodeRef, child->arkTsRenderNodeRef);
+ #endif
     // if child already has a parent, remove it from its previous parent
     if (auto prevParent = child->GetParent().lock()) {
         prevParent->RemoveChild(child, true);
@@ -283,6 +308,9 @@ void RSRenderNode::RemoveChild(SharedPtr child, bool skipTransition)
     if (child == nullptr) {
         return;
     }
+#ifdef OHOS_FUSION_MODE
+    Ace::Platform::KeelsNapiOhRender::GetInstance().RemoveRenderNodeChild(arkTsRenderNodeRef, child->arkTsRenderNodeRef);
+ #endif
     // break parent-child relationship
     auto it = std::find_if(
         children_.begin(), children_.end(), [&](WeakPtr& ptr) -> bool { return ROSEN_EQ<RSRenderNode>(ptr, child); });
@@ -1059,6 +1087,10 @@ void RSRenderNode::InternalRemoveSelfFromDisappearingChildren()
 
 RSRenderNode::~RSRenderNode()
 {
+#ifdef OHOS_FUSION_MODE
+    Ace::Platform::KeelsNapiOhRender::GetInstance().ReleaseRenderNodeRef(arkTsRenderNodeRef);
+    arkTsRenderNodeRef = nullptr;
+#endif
     if (appPid_ != 0) {
         RSSingleFrameComposer::AddOrRemoveAppPidToMap(false, appPid_);
     }
