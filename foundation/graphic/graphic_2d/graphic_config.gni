@@ -12,6 +12,7 @@
 # limitations under the License.
 
 import("//build/config/components/multimodalinput/cursor_config.gni")
+import("//build/ohos.gni")
 declare_args() {
   graphic_2d_feature_product = "default"
   graphic_2d_feature_enable_pgo = false
@@ -72,6 +73,9 @@ if (graphic_2d_feature_product == "phone" ||
 
 gpu_defines = []
 accessibility_defines = []
+if (ohos_fusion_mode) {
+  gpu_defines += [ "OHOS_FUSION_MODE" ]
+}
 if (enable_text_gine) {
   gpu_defines += [ "USE_GRAPHIC_TEXT_GINE" ]
 }
