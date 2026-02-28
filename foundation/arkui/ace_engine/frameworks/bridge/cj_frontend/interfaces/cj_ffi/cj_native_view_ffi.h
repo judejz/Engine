@@ -18,6 +18,7 @@
 
 #include <cstdio>
 #include <cstdint>
+#include <cstdlib>
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
@@ -25,9 +26,9 @@
 using VectorCJInt64Handle = void*;
 extern "C" {
 struct VectorToCFFIArray {
-    size_t size;
-    int64_t* buffer;
-    void (*free)(int64_t*);
+    size_t size = 0;
+    int64_t* buffer = nullptr;
+    void (*free)(int64_t*) = +[](int64_t* buffer) { std::free(buffer); };
 };
 
 CJ_EXPORT void FfiOHOSAceFrameworkThrowNativeError(const char* msg);
