@@ -23,12 +23,21 @@ int column = 1, row = 1;
 class HUAWEI_TEST : public testing::Test {
 protected:
     Keels::Ace::NG::ImageMesh* _p_a;
+
+    void SetUp() override
+    {
+        _p_a = new Keels::Ace::NG::ImageMesh(mesh, column, row);
+    }
+
+    void TearDown() override
+    {
+        delete _p_a;
+    }
 };
 
 // auto invoke Setup() & TearDown() of this fixture
 TEST_F(HUAWEI_TEST, geometry_class1)
 {
-    std::cout << _p_a->GetColumn() << ' ' << _p_a->GetRow() << ' ' << std::endl;
     Keels::Ace::NG::ImageMesh x(mesh, column, row);
     EXPECT_EQ(x, *_p_a);
 }
