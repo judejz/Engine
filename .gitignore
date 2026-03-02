@@ -10,4 +10,4 @@ third_party
 download_report.json
 compile_commands.json
 coverage_output/
-.trae/
+.trae/documents/

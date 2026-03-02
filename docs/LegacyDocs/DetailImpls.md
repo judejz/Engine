@@ -1,3 +1,18 @@
+> **⚠️ 本文件已归档**：内容已重构至 [LogicalView2/ 目录](LogicalView2/README.md)，按主题组织为算法文档（伪代码 + Mermaid 图）。
+>
+> | 原章节 | 新位置 |
+> |-------|--------|
+> | §1 布局算法 | [LogicalView2/layout-algorithms.md](LogicalView2/layout-algorithms.md) |
+> | §2 渲染优化 + §10 性能优化 + §12 特效模块 | [LogicalView2/rendering-optimization.md](LogicalView2/rendering-optimization.md) |
+> | §3 动画系统 | [LogicalView2/animation-interpolation.md](LogicalView2/animation-interpolation.md) |
+> | §4 手势识别 | [LogicalView2/gesture-arbitration.md](LogicalView2/gesture-arbitration.md) |
+> | §5,§7,§8,§9,§11,§13,§14 | 架构内容已在 [LogicalView1/](LogicalView1/README.md) 覆盖，不再单独维护 |
+> | §6 六阶段管线 | 精简版并入 [rendering-optimization.md](LogicalView2/rendering-optimization.md) §1 |
+>
+> 以下内容保留供历史参考，不再更新。
+
+---
+
 ## 深度技术实现 (Deep Technical Implementation)
 
 本章节包含CJMP Engine核心模块的详细实现代码，供深入理解引擎内部机制参考。
