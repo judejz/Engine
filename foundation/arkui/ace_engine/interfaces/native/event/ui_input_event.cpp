@@ -30,7 +30,7 @@ bool isCurrentCTouchEventParamValid(const ArkUITouchEvent* touchEvent, uint32_t 
     if (!touchEvent) {
         return false;
     }
-    if ((pointerIndex < 0 || pointerIndex >= touchEvent->touchPointSize) || !(touchEvent->touchPointes)) {
+    if (pointerIndex >= touchEvent->touchPointSize || !(touchEvent->touchPointes)) {
         return false;
     }
     return true;
@@ -41,10 +41,10 @@ bool isHistoryCTouchEventParamValid(const ArkUITouchEvent* touchEvent, uint32_t 
     if (!touchEvent) {
         return false;
     }
-    if ((historyIndex < 0 || historyIndex >= touchEvent->historySize) || !touchEvent->historyEvents) {
+    if (historyIndex >= touchEvent->historySize || !touchEvent->historyEvents) {
         return false;
     }
-    if ((pointerIndex < 0 || pointerIndex >= touchEvent->historyEvents[historyIndex].touchPointSize) ||
+    if (pointerIndex >= touchEvent->historyEvents[historyIndex].touchPointSize ||
         !(touchEvent->historyEvents[historyIndex].touchPointes)) {
         return false;
     }
@@ -789,8 +789,7 @@ int64_t Keels_ArkUI_PointerEvent_GetHistoryEventTime(const Keels_ArkUI_UIInputEv
     switch (event->eventTypeId) {
         case C_TOUCH_EVENT_ID: {
             const auto* touchEvent = reinterpret_cast<ArkUITouchEvent*>(event->inputEvent);
-            if (!touchEvent || !touchEvent->historyEvents || touchEvent->historySize <= historyIndex ||
-                historyIndex < 0) {
+            if (!touchEvent || !touchEvent->historyEvents || touchEvent->historySize <= historyIndex) {
                 return 0;
             }
             return touchEvent->historyEvents[historyIndex].timeStamp;
@@ -809,8 +808,7 @@ uint32_t Keels_ArkUI_PointerEvent_GetHistoryPointerCount(const Keels_ArkUI_UIInp
     switch (event->eventTypeId) {
         case C_TOUCH_EVENT_ID: {
             const auto* touchEvent = reinterpret_cast<ArkUITouchEvent*>(event->inputEvent);
-            if (!touchEvent || !touchEvent->historyEvents || touchEvent->historySize <= historyIndex ||
-                historyIndex < 0) {
+            if (!touchEvent || !touchEvent->historyEvents || touchEvent->historySize <= historyIndex) {
                 return 0;
             }
             return touchEvent->historyEvents[historyIndex].touchPointSize;

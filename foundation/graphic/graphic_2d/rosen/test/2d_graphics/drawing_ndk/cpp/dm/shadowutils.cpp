@@ -128,7 +128,6 @@ void make_path_rect(std::vector<Keels_Drawing_Path*>& paths, std::vector<DrawRec
 void make_path_star(std::vector<Keels_Drawing_Path*>& paths, std::vector<DrawRect>& pathsBounds)
 {
     Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
-    path = Keels_Drawing_PathCreate();
     Keels_Drawing_PathMoveTo(path, 0.0, -33.3333);       // 0.0, -33.3333 gm 要求的图形坐标
     Keels_Drawing_PathLineTo(path, 9.62, -16.6667);      // 9.62, -16.6667 gm 要求的图形坐标
     Keels_Drawing_PathLineTo(path, 28.867f, -16.6667f);  // 28.867f, -16.6667f gm 要求的图形坐标

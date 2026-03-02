@@ -302,12 +302,10 @@ void RatingPattern::RecalculatedRatingScoreBasedOnEventPoint(double eventPointX,
 
     const int32_t starNum = ratingLayoutProperty->GetStarsValue(themeStarNum_);
     // step1: calculate the number of star which the touch point falls on.
-    double wholeStarNum = 0.0;
-    wholeStarNum = floor(touchLocationX / singleStarWidth_);
+    double wholeStarNum = floor(touchLocationX / singleStarWidth_);
 
     // step2: calculate relative position where the touch point falls on the wholeStarNum star.
-    double posInSingle = 0.0;
-    posInSingle = (touchLocationX - wholeStarNum * singleStarWidth_) / singleStarWidth_;
+    double posInSingle = (touchLocationX - wholeStarNum * singleStarWidth_) / singleStarWidth_;
     // step3: calculate the new ratingScore according to the touch point.
     double ratingScore = wholeStarNum + posInSingle;
     const double stepSize = ratingRenderProperty->GetStepSizeValue(themeStepSize_);
