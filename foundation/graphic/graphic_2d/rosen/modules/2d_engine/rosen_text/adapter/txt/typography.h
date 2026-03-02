@@ -18,9 +18,7 @@
 
 #include "rosen_text/typography.h"
 
-#ifndef USE_GRAPHIC_TEXT_GINE
-#include "third_party/flutter/txt/src/txt/paragraph.h"
-#else
+#ifdef USE_GRAPHIC_TEXT_GINE
 #include "txt/paragraph.h"
 #endif
 
