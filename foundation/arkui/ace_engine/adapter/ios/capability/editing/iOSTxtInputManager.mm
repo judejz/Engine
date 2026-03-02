@@ -8,10 +8,33 @@
 #include <Foundation/Foundation.h>
 #include <UIKit/UIKit.h>
 
-#include "flutter/fml/platform/darwin/string_range_sanitization.h"
-
 static const char _kTextAffinityDownstream[] = "TextAffinity.downstream";
 static const char _kTextAffinityUpstream[] = "TextAffinity.upstream";
+
+namespace {
+
+NSRange RangeForCharacterAtIndex(NSString* text, NSUInteger index)
+{
+    if (text == nil || index >= text.length) {
+        return NSMakeRange(NSNotFound, 0);
+    }
+    if (index < text.length) {
+        return [text rangeOfComposedCharacterSequenceAtIndex:index];
+    }
+    return NSMakeRange(index, 0);
+}
+
+NSRange RangeForCharactersInRange(NSString* text, NSRange range)
+{
+    if (text == nil || range.location + range.length > text.length) {
+        return NSMakeRange(NSNotFound, 0);
+    }
+    NSRange sanitizedRange = [text rangeOfComposedCharacterSequencesForRange:range];
+    // Keep the original selection length; only sanitize the starting boundary.
+    return NSMakeRange(sanitizedRange.location, range.length);
+}
+
+} // namespace
 
 #pragma mark - iOSTextPosition
 @implementation iOSTextPosition
@@ -204,7 +227,7 @@ static const char _kTextAffinityUpstream[] = "TextAffinity.upstream";
         if (self.hasText) {
             iOSTextRange* iosTextRange = (iOSTextRange*)selectedTextRange;
             _selectedTextRange = [[iOSTextRange
-                                   rangeWithNSRange:fml::RangeForCharactersInRange(self.text, iosTextRange.range)] copy];
+                                   rangeWithNSRange:RangeForCharactersInRange(self.text, iosTextRange.range)] copy];
         } else {
             _selectedTextRange = [selectedTextRange copy];
         }
@@ -388,11 +411,11 @@ static const char _kTextAffinityUpstream[] = "TextAffinity.upstream";
 }
 
 - (NSUInteger)decrementOffsetPosition:(NSUInteger)position {
-    return fml::RangeForCharacterAtIndex(self.text, MAX(0, position - 1)).location;
+    return RangeForCharacterAtIndex(self.text, MAX(0, position - 1)).location;
 }
 
 - (NSUInteger)incrementOffsetPosition:(NSUInteger)position {
-    NSRange charRange = fml::RangeForCharacterAtIndex(self.text, position);
+    NSRange charRange = RangeForCharacterAtIndex(self.text, position);
     return MIN(position + charRange.length, self.text.length);
 }
 
@@ -527,7 +550,7 @@ static const char _kTextAffinityUpstream[] = "TextAffinity.upstream";
 
 - (UITextRange*)characterRangeAtPoint:(CGPoint)point {
     NSUInteger currentIndex = ((iOSTextPosition*)_selectedTextRange.start).index;
-    return [iOSTextRange rangeWithNSRange:fml::RangeForCharacterAtIndex(self.text, currentIndex)];
+    return [iOSTextRange rangeWithNSRange:RangeForCharacterAtIndex(self.text, currentIndex)];
 }
 
 - (void)beginFloatingCursorAtPoint:(CGPoint)point {}
@@ -832,4 +855,3 @@ static const char _kTextAffinityUpstream[] = "TextAffinity.upstream";
 }
 
 @end
-
