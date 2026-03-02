@@ -15,7 +15,8 @@
 
 #include "adapter/android/entrance/java/jni/ace_platform_plugin_jni.h"
 
-#include "flutter/fml/platform/android/jni_weak_ref.h"
+#include <utility>
+
 #include "adapter/android/entrance/java/jni/jni_environment.h"
 #include "adapter/android/entrance/java/jni/native_window_surface.h"
 #include "base/log/event_report.h"
@@ -25,7 +26,7 @@
 
 namespace Keels::Ace::Platform {
 using NativeWindowMap = std::unordered_map<int64_t, void*>;
-using NativeTextureMap = std::unordered_map<int64_t, fml::jni::JavaObjectWeakGlobalRef>;
+using NativeTextureMap = std::unordered_map<int64_t, JniEnvironment::JavaWeakRef>;
 std::unordered_map<int, RefPtr<AceResourceRegister>> g_resRegisters;
 std::unordered_map<int, NativeWindowMap> g_nativeWindowMaps;
 std::unordered_map<int, NativeTextureMap> g_surfaceTextureMaps;
@@ -155,14 +156,15 @@ void AcePlatformPluginJni::RegisterTexture(
         return;
     }
 
-    auto nativeTexture = fml::jni::JavaObjectWeakGlobalRef(env, surfaceTexture);
+    auto nativeTexture = JniEnvironment::MakeJavaWeakRef(JniEnvironment::GetInstance().GetJniEnv(env, false),
+        surfaceTexture);
     auto iter = g_surfaceTextureMaps.find(static_cast<int32_t>(instanceId));
     if (iter != g_surfaceTextureMaps.end()) {
-        iter->second.emplace(static_cast<int64_t>(textureId), nativeTexture);
+        iter->second.emplace(static_cast<int64_t>(textureId), std::move(nativeTexture));
     } else {
         NativeTextureMap nativeTextureMap;
-        nativeTextureMap.emplace(static_cast<int64_t>(textureId), nativeTexture);
-        g_surfaceTextureMaps.emplace(static_cast<int32_t>(instanceId), nativeTextureMap);
+        nativeTextureMap.emplace(static_cast<int64_t>(textureId), std::move(nativeTexture));
+        g_surfaceTextureMaps.emplace(static_cast<int32_t>(instanceId), std::move(nativeTextureMap));
     }
 }
 

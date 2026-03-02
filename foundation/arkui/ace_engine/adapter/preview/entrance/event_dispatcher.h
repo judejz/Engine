@@ -23,9 +23,6 @@
 #include "base/utils/macros.h"
 #include "base/utils/singleton.h"
 #include "core/common/clipboard/clipboard_proxy.h"
-#ifndef ENABLE_ROSEN_BACKEND
-#include "flutter/shell/platform/glfw/public/flutter_glfw.h"
-#endif
 
 namespace Keels::Ace::Platform {
 
@@ -39,19 +36,10 @@ public:
     bool DispatchBackPressedEvent();
     bool DispatchInputMethodEvent(unsigned int codePoint);
     bool DispatchKeyEvent(const std::shared_ptr<MMI::KeyEvent>& keyEvent);
-#ifndef ENABLE_ROSEN_BACKEND
-    void SetGlfwWindowController(const FlutterDesktopWindowControllerRef& controller)
-    {
-        controller_ = controller;
-    }
-#endif
 
 private:
     // Process all printable characters. If the input method is used, this function is invalid.
     bool HandleTextKeyEvent(const std::shared_ptr<MMI::KeyEvent>& keyEvent);
-#ifndef ENABLE_ROSEN_BACKEND
-    FlutterDesktopWindowControllerRef controller_ = nullptr;
-#endif
 };
 
 } // namespace Keels::Ace::Platform
