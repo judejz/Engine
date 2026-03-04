@@ -17,6 +17,7 @@
 
 #include "adapter/ios/stage/uicontent/ace_container_sg.h"
 #include "base/log/log.h"
+#include "base/utils/utils.h"
 #include "core/common/container.h"
 #include "core/common/interaction/interaction_data.h"
 #include "core/gestures/gesture_info.h"
@@ -80,6 +81,7 @@ int32_t InteractionImpl::StartDrag(
 {
 #if defined(ENABLE_DRAG_FRAMEWORK)
     callback_ = callback;
+    windowCreated_ = false;
     auto containerId = Container::CurrentId();
     auto container = Platform::AceContainerSG::GetContainer(containerId);
     std::string packagePath = container->GetPackagePathStr();
@@ -88,9 +90,10 @@ int32_t InteractionImpl::StartDrag(
     std::shared_ptr<Keels::Rosen::Window> window = GetDragWindow();
     surfaceNodeListener_ = new SurfaceNodeListener(window, dragData);
     window->RegisterSurfaceNodeListener(surfaceNodeListener_);
-    window->ShowWindow();
+    return 0;
 #endif
-    return -1;
+    // iOS cross-platform build may not enable drag framework. Return 0 so core-side drag preview/move can proceed.
+    return 0;
 }
 
 int32_t InteractionImpl::UpdateDragStyle(Keels::Ace::DragCursorStyleCore style, const int32_t eventId)

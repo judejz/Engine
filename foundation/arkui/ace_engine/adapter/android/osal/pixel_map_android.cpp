@@ -68,7 +68,16 @@ AlphaType PixelMapAndroid::AlphaTypeConverter(Media::AlphaType alphaType)
 
 RefPtr<PixelMap> PixelMap::CopyPixelMap(const RefPtr<PixelMap>& pixelMap)
 {
-    return nullptr;
+    CHECK_NULL_RETURN(pixelMap, nullptr);
+    auto srcPixelMap = pixelMap->GetPixelMapSharedPtr();
+    CHECK_NULL_RETURN(srcPixelMap, nullptr);
+    Media::InitializationOptions opts;
+    auto newPixelMap = Media::PixelMap::Create(*srcPixelMap, opts);
+    if (!newPixelMap) {
+        LOGW("CopyPixelMap failed.");
+        return nullptr;
+    }
+    return PixelMap::Create(std::move(newPixelMap));
 }
 
 int32_t PixelMapAndroid::GetWidth() const

@@ -579,7 +579,10 @@ void DragDropManager::TransDragWindowToDragFwk(int32_t windowContainerId)
         return;
     }
     TAG_LOGI(AceLogTag::ACE_DRAG, "TransDragWindowToDragFwk is %{public}d", isDragFwkShow_);
-    InteractionInterface::GetInstance()->SetDragWindowVisible(true);
+    auto ret = InteractionInterface::GetInstance()->SetDragWindowVisible(true);
+    if (ret != 0) {
+        return;
+    }
     isDragFwkShow_ = true;
     menuWrapperNode_ = nullptr;
     auto overlayManager = GetDragAnimationOverlayManager(windowContainerId);
@@ -805,6 +808,7 @@ void DragDropManager::OnDragEnd(
             "pointerEventId is %{public}d.",
             container->GetWindowId(), pointerEvent.pointerEventId);
         DragDropRet dragDropRet { DragRet::DRAG_CANCEL, false, container->GetWindowId(), DragBehavior::UNKNOWN };
+        HideDragPreviewOverlay();
         ResetDragDropStatus(point, dragDropRet, container->GetWindowId());
         ClearVelocityInfo();
         return;
@@ -1005,9 +1009,10 @@ void DragDropManager::RequireSummary()
     ret = InteractionInterface::GetInstance()->GetDragExtraInfo(extraInfo);
     if (ret != 0) {
         TAG_LOGI(AceLogTag::ACE_DRAG, "GetExtraInfo: Interaction GetExtraInfo failed: %{public}d", ret);
+    } else if (!extraInfo.empty()) {
+        extraInfo_ = extraInfo;
     }
     previewRect_ = Rect(-1, -1, -1, -1);
-    extraInfo_ = extraInfo;
     summaryMap_ = summary;
 }
 
@@ -1588,7 +1593,15 @@ bool DragDropManager::GetDragPreviewInfo(const RefPtr<OverlayManager>& overlayMa
 
 bool DragDropManager::IsNeedDoDragMoveAnimate(const PointerEvent& pointerEvent)
 {
-    if (!(IsNeedDisplayInSubwindow() || isDragWithContextMenu_) || isDragFwkShow_) {
+    if (isDragFwkShow_) {
+        return false;
+    }
+    bool needDoDragMoveAnimate = IsNeedDisplayInSubwindow() || isDragWithContextMenu_;
+    if (!needDoDragMoveAnimate) {
+        auto overlayManager = GetDragAnimationOverlayManager(Container::CurrentId());
+        needDoDragMoveAnimate = overlayManager && overlayManager->GetHasPixelMap();
+    }
+    if (!needDoDragMoveAnimate) {
         return false;
     }
     auto x = pointerEvent.GetPoint().GetX();
@@ -1683,10 +1696,12 @@ void DragDropManager::DoDragMoveAnimate(const PointerEvent& pointerEvent)
         return;
     }
     isPullMoveReceivedForCurrentDrag_ = true;
-    CHECK_NULL_VOID(info_.imageNode);
     auto containerId = Container::CurrentId();
     auto overlayManager = GetDragAnimationOverlayManager(containerId);
     CHECK_NULL_VOID(overlayManager);
+    if (!info_.imageNode && !GetDragPreviewInfo(overlayManager, info_)) {
+        return;
+    }
     auto point = pointerEvent.GetPoint();
     Offset newOffset = CalcDragMoveOffset(PRESERVE_HEIGHT, point.GetX(), point.GetY(), info_);
     bool isMenuShow = overlayManager->IsMenuShow();
@@ -1761,11 +1776,14 @@ void DragDropManager::DoDragStartAnimation(
         isDragFwkShow_ = false;
         TAG_LOGI(AceLogTag::ACE_DRAG, "Do not need animation.");
         TransDragWindowToDragFwk(containerId);
-        return;
+        if (isDragFwkShow_) {
+            return;
+        }
     }
     CHECK_NULL_VOID(overlayManager);
-    if (!(GetDragPreviewInfo(overlayManager, info_)) ||
-        (!IsNeedDisplayInSubwindow() && !isSubwindowOverlay && !isDragWithContextMenu_)) {
+    bool needDisplayAnimation = IsNeedDisplayInSubwindow() || isSubwindowOverlay || isDragWithContextMenu_;
+    needDisplayAnimation = needDisplayAnimation || overlayManager->GetHasPixelMap();
+    if (!(GetDragPreviewInfo(overlayManager, info_)) || !needDisplayAnimation) {
         if (isDragWithContextMenu_) {
             UpdateDragPreviewScale();
             isDragFwkShow_ = false;
@@ -1784,7 +1802,9 @@ void DragDropManager::DoDragStartAnimation(
     if ((distance < MAX_DISTANCE || !IsNeedScaleDragPreview()) &&
         (maxDistance < MAX_DISTANCE || (!isMouseDragged_ && !isTouchGatherAnimationPlaying_)) && !isSubwindowOverlay) {
         TransDragWindowToDragFwk(containerId);
-        return;
+        if (isDragFwkShow_) {
+            return;
+        }
     }
     Point point = { static_cast<int32_t>(event.GetGlobalLocation().GetX()),
         static_cast<int32_t>(event.GetGlobalLocation().GetY()) };
@@ -2113,10 +2133,37 @@ double DragDropManager::GetMaxWidthBaseOnGridSystem(const RefPtr<PipelineBase>& 
 
 const RefPtr<NG::OverlayManager> DragDropManager::GetDragAnimationOverlayManager(int32_t containerId)
 {
+    const auto hasDragPreview = [](const RefPtr<NG::OverlayManager>& manager) -> bool {
+        if (!manager) {
+            return false;
+        }
+        if (manager->GetHasPixelMap()) {
+            return true;
+        }
+        return manager->GetGatherNode() != nullptr;
+    };
+
     auto subwindow = SubwindowManager::GetInstance()->GetSubwindow(
         containerId >= MIN_SUBCONTAINER_ID ? SubwindowManager::GetInstance()->GetParentContainerId(containerId)
                                            : containerId);
-    CHECK_NULL_RETURN(subwindow, nullptr);
-    return subwindow->GetOverlayManager();
+    RefPtr<NG::OverlayManager> subwindowOverlayManager;
+    if (subwindow) {
+        subwindowOverlayManager = subwindow->GetOverlayManager();
+    }
+
+    auto pipeline = PipelineContext::GetContextByContainerId(containerId);
+    if (!pipeline) {
+        pipeline = PipelineContext::GetCurrentContext();
+    }
+    CHECK_NULL_RETURN(pipeline, nullptr);
+    auto pipelineOverlayManager = pipeline->GetOverlayManager();
+
+    if (hasDragPreview(pipelineOverlayManager) && !hasDragPreview(subwindowOverlayManager)) {
+        return pipelineOverlayManager;
+    }
+    if (hasDragPreview(subwindowOverlayManager) && !hasDragPreview(pipelineOverlayManager)) {
+        return subwindowOverlayManager;
+    }
+    return subwindowOverlayManager ? subwindowOverlayManager : pipelineOverlayManager;
 }
 } // namespace Keels::Ace::NG
