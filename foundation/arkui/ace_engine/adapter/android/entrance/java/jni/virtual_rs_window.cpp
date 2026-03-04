@@ -332,30 +332,39 @@ std::shared_ptr<Window> Window::CreateSubWindow(
         return nullptr;
     }
     LOGI("Window::CreateSubWindow called. windowName=%s", option->GetWindowName().c_str());
+    auto iter = windowMap_.find(option->GetWindowName());
+    if (iter != windowMap_.end() && iter->second.second) {
+        return iter->second.second;
+    }
     JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
     bool result = SubWindowManagerJni::CreateSubWindow(option);
-    if (result) {
-        jobject view = SubWindowManagerJni::GetContentView(option->GetWindowName());
-        uint32_t windowId = SubWindowManagerJni::GetWindowId(option->GetWindowName());
-
-        auto window = std::shared_ptr<Window>(new Window(context), DummyWindowRelease);
-        window->SetWindowId(windowId);
-        window->SetWindowName(option->GetWindowName());
-        window->SetWindowType(option->GetWindowType());
-        window->SetParentId(option->GetParentId());
-        window->SetWindowMode(option->GetWindowMode());
-        window->SetRect(option);
-        window->IncStrongRef(window.get());
-        AddToSubWindowMap(window);
-        AddToWindowMap(window);
-
-        window->SetSubWindowView(env, view);
-
-        return window;
+    if (!result) {
+        iter = windowMap_.find(option->GetWindowName());
+        if (iter != windowMap_.end() && iter->second.second) {
+            return iter->second.second;
+        }
     }
 
-    LOGI("Window::CreateSubWindow: failed");
-    return nullptr;
+    jobject view = SubWindowManagerJni::GetContentView(option->GetWindowName());
+    uint32_t windowId = SubWindowManagerJni::GetWindowId(option->GetWindowName());
+    CHECK_NULL_RETURN(view, nullptr);
+    if (windowId == INVALID_WINDOW_ID) {
+        return nullptr;
+    }
+    auto window = std::shared_ptr<Window>(new Window(context), DummyWindowRelease);
+    window->SetWindowId(windowId);
+    window->SetWindowName(option->GetWindowName());
+    window->SetWindowType(option->GetWindowType());
+    window->SetParentId(option->GetParentId());
+    window->SetWindowMode(option->GetWindowMode());
+    window->SetRect(option);
+    window->IncStrongRef(window.get());
+    AddToSubWindowMap(window);
+    AddToWindowMap(window);
+
+    window->SetSubWindowView(env, view);
+
+    return window;
 }
 
 WMError Window::Destroy()

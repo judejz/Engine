@@ -314,8 +314,8 @@ private:
     std::shared_ptr<jobject> viewController_ = nullptr;
     uint32_t windowId_ = 0;
     uint32_t parentId_ = 0;
-    WindowMode windowMode_;
-    WindowType windowType_;
+    WindowMode windowMode_ { WindowMode::WINDOW_MODE_FULLSCREEN };
+    WindowType windowType_ { WindowType::WINDOW_TYPE_APP_MAIN_WINDOW };
     Rect rect_ = { 0, 0, 0, 0 };
     bool isForground_ = false;
     bool isFocused_ = false;

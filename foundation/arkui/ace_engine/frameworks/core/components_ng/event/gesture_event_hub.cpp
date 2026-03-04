@@ -484,7 +484,9 @@ bool GestureEventHub::IsAllowedDrag(RefPtr<EventHub> eventHub)
             return false;
         }
     } else {
-        if (frameNode->IsUserSet()) {
+        // When the customer explicitly sets `draggable(false)`, dragging must be blocked.
+        // Otherwise, `onDragStart` should be able to enable drag even if the default draggable is false.
+        if (frameNode->IsCustomerSet()) {
             return false;
         }
         if (!eventHub->HasOnDragStart() && !pattern->DefaultSupportDrag()) {
@@ -1031,12 +1033,20 @@ void GestureEventHub::OnDragStart(const GestureEvent& info, const RefPtr<Pipelin
         }
     }
     CHECK_NULL_VOID(overlayManager);
+    bool useOverlayDragPreview = !isSwitchToSubWindow && !isMenuShow;
+#ifdef ENABLE_DRAG_FRAMEWORK
+    useOverlayDragPreview = false;
+#endif
     if (!overlayManager->GetIsOnAnimation()) {
         if (dragEventActuator_ != nullptr) {
-            dragEventActuator_->SetIsNotInPreviewState(true);
+            dragEventActuator_->SetIsNotInPreviewState(!useOverlayDragPreview);
         }
     }
     RefPtr<PixelMap> pixelMapDuplicated = GetPreScaledPixelMapIfExist(scale, pixelMap);
+    CHECK_NULL_VOID(dragEventActuator_);
+    dragEventActuator_->ResetPreScaledPixelMapForDragThroughTouch();
+    dragPreviewPixelMap_ = nullptr;
+    CHECK_NULL_VOID(pixelMapDuplicated);
     auto width = pixelMapDuplicated->GetWidth();
     auto height = pixelMapDuplicated->GetHeight();
     auto pixelMapOffset = OffsetF();
@@ -1084,6 +1094,51 @@ void GestureEventHub::OnDragStart(const GestureEvent& info, const RefPtr<Pipelin
         }
         TAG_LOGW(AceLogTag::ACE_DRAG, "Start drag failed, return value is %{public}d", ret);
         return;
+    }
+    if (useOverlayDragPreview) {
+        auto pixelMapNode = overlayManager->GetPixelMapNode();
+        if (!overlayManager->GetHasPixelMap()) {
+            DragEventActuator::CreatePreviewNode(frameNode, imageNode);
+            DragEventActuator::MountPixelMap(overlayManager, eventHub->GetGestureEventHub(), imageNode, nullptr);
+            pixelMapNode = overlayManager->GetPixelMapNode();
+            if (pixelMapNode) {
+                pixelMapNode->SetHitTestMode(HitTestMode::HTMTRANSPARENT);
+            }
+        } else {
+            if (pixelMapNode) {
+                pixelMapNode->SetHitTestMode(HitTestMode::HTMTRANSPARENT);
+            }
+            imageNode = overlayManager->GetPixelMapContentNode();
+            // When drag is started from the long-press preview floating stage, overlay already has a pixelMap
+            // (usually from thumbnail). Refresh it with the final drag pixelMap (e.g. snapshot from onDragStart builder)
+            // to keep preview consistent with the quick-drag behavior.
+            if (imageNode && pixelMapDuplicated) {
+                imageNode->SetDragPreviewOptions(frameNode->GetDragPreviewOption());
+                auto props = imageNode->GetLayoutProperty<ImageLayoutProperty>();
+                if (props) {
+                    props->UpdateAutoResize(false);
+                    props->UpdateImageSourceInfo(ImageSourceInfo(pixelMapDuplicated));
+                    auto targetSize = CalcSize(NG::CalcLength(width), NG::CalcLength(height));
+                    props->UpdateUserDefinedIdealSize(targetSize);
+                }
+                auto imageContext = imageNode->GetRenderContext();
+                if (imageContext) {
+                    auto offset = DragEventActuator::GetFloatImageOffset(frameNode, pixelMapDuplicated);
+                    imageContext->UpdatePosition(
+                        OffsetT<Dimension>(Dimension(offset.GetX()), Dimension(offset.GetY())));
+                }
+                imageNode->MarkDirtyNode(NG::PROPERTY_UPDATE_MEASURE);
+                imageNode->MarkModifyDone();
+                imageNode->SetLayoutDirtyMarked(true);
+                imageNode->SetActive(true);
+                auto context = imageNode->GetContext();
+                if (context) {
+                    context->FlushUITaskWithSingleDirtyNode(imageNode);
+                }
+            }
+        }
+        pipeline->FlushSyncGeometryNodeTasks();
+        dragDropManager->DoDragStartAnimation(overlayManager, info, false);
     }
     if (isSwitchToSubWindow && subWindowOverlayManager) {
         std::vector<GatherNodeChildInfo> gatherNodeChildrenInfo;
@@ -1138,7 +1193,7 @@ void GestureEventHub::OnDragStart(const GestureEvent& info, const RefPtr<Pipelin
             pipeline->AddAfterRenderTask([]() { InteractionInterface::GetInstance()->SetDragWindowVisible(true); });
         }
     } else if (info.GetInputEventType() == InputEventType::MOUSE_BUTTON) {
-        if (!dragDropManager->IsNeedDisplayInSubwindow() && !isMenuShow) {
+        if (!useOverlayDragPreview && !dragDropManager->IsNeedDisplayInSubwindow() && !isMenuShow) {
             pipeline->AddDragWindowVisibleTask(
                 []() { InteractionInterface::GetInstance()->SetDragWindowVisible(true); });
         }
@@ -1197,10 +1252,6 @@ void GestureEventHub::HandleOnDragUpdate(const GestureEvent& info)
     auto dragDropManager = pipeline->GetDragDropManager();
     if (dragDropManager->IsDragged()) {
         dragDropProxy_->OnDragMove(info);
-    }
-    if (IsNeedSwitchToSubWindow()) {
-        PointerEvent pointerEvent = PointerEvent(info.GetGlobalLocation().GetX(), info.GetGlobalLocation().GetY());
-        dragDropManager->DoDragMoveAnimate(pointerEvent);
     }
 }
 
