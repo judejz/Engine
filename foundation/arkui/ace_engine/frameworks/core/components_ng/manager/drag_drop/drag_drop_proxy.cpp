@@ -58,9 +58,10 @@ void DragDropProxy::OnDragMove(const GestureEvent& info)
     CHECK_NULL_VOID(manager->CheckDragDropProxy(id_));
 
     std::string extraInfo = manager->GetExtraInfo();
-    manager->OnDragMove(PointerEvent(info.GetGlobalPoint().GetX(), info.GetGlobalPoint().GetY(),
-                            info.GetScreenLocation().GetX(), info.GetScreenLocation().GetY()),
-        extraInfo);
+    auto pointerEvent = PointerEvent(info.GetGlobalPoint().GetX(), info.GetGlobalPoint().GetY(),
+        info.GetScreenLocation().GetX(), info.GetScreenLocation().GetY());
+    manager->DoDragMoveAnimate(pointerEvent);
+    manager->OnDragMove(pointerEvent, extraInfo);
 }
 
 void DragDropProxy::OnDragEnd(const GestureEvent& info, bool isTextDragEnd)
