@@ -15,7 +15,6 @@
 
 #include "rosen_text/properties/font_collection_txt.h"
 
-#include "flutter/fml/icu_util.h"
 #include "third_party/skia/include/core/SkFontMgr.h"
 #include "third_party/skia/include/core/SkGraphics.h"
 #include "third_party/skia/include/core/SkStream.h"
