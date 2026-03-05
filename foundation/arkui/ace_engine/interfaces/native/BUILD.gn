@@ -107,7 +107,6 @@ ohos_source_set("ace_static_ndk") {
     "node/native_drawable_descriptor.cpp", # 没有用到
     "node/native_impl.cpp",
     "node/native_node_extented.cpp",
-    # "node/native_node_napi.cpp", # 只用到两个接口，暂不编译
     "node/node_adapter_impl.cpp",
     "node/node_animate.cpp", # 没有用到，暂不编译
     "node/node_extened.cpp",

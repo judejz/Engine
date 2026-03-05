@@ -148,65 +148,6 @@ Keels_ArkUI_NativeAnimateAPI_1 animateImpl_1 = {
 extern "C" {
 #endif
 
-void* OH_ArkUI_QueryModuleInterface(Keels_ArkUI_NativeAPIVariantKind type, int32_t version)
-{
-    if (!Keels::Ace::NodeModel::InitialFullImpl()) {
-        TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
-            "fail to get %{public}d node api family of %{public}d version, impl library is not found", type, version);
-        return nullptr;
-    }
-    switch (type) {
-        case KEELS_ARKUI_NATIVE_NODE: {
-            switch (version) {
-                case 0:
-                case 1:
-                    return &nodeImpl_compatible;
-                default: {
-                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
-                        "fail to get basic node api family, version is incorrect: %{public}d", version);
-                    return nullptr;
-                }
-            }
-            break;
-        }
-        case KEELS_ARKUI_NATIVE_DIALOG: {
-            switch (version) {
-                case 0:
-                case 1:
-                    return &dialogImpl_1;
-                default: {
-                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
-                        "fail to get dialog api family, version is incorrect: %{public}d", version);
-                    return nullptr;
-                }
-            }
-        }
-        case KEELS_ARKUI_NATIVE_GESTURE: {
-            switch (version) {
-                case 0:
-                case 1:
-                    return &gestureImpl_1;
-                default: {
-                    TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
-                        "fail to get gesture api family, version is incorrect: %{public}d", version);
-                    return nullptr;
-                }
-            }
-            break;
-        }
-        default: {
-            TAG_LOGE(Keels::Ace::AceLogTag::ACE_NATIVE_NODE,
-                "fail to get %{public}d node api family, version is incorrect: %{public}d", type, version);
-            return nullptr;
-        }
-    }
-}
-
-void* OH_ArkUI_GetNativeAPI(Keels_ArkUI_NativeAPIVariantKind type, int32_t version)
-{
-    return OH_ArkUI_QueryModuleInterface(type, version);
-}
-
 void* Keels_ArkUI_QueryModuleInterfaceByName(Keels_ArkUI_NativeAPIVariantKind type, const char* structName)
 {
     if (!Keels::Ace::NodeModel::InitialFullImpl()) {
