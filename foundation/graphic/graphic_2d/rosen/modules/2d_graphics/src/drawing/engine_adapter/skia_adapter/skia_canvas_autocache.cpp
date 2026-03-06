@@ -311,7 +311,7 @@ void SkiaCanvasAutoCache::onDrawBehind(const SkPaint& paint)
 
 void SkiaCanvasAutoCache::onDrawPoints(PointMode mode, size_t count, const SkPoint pts[], const SkPaint& paint)
 {
-    if (count <= 0 || paint.nothingToDraw()) {
+    if (count == 0 || paint.nothingToDraw()) {
         return;
     }
 

@@ -178,8 +178,7 @@ void PenFuzzTest003(const uint8_t* data, size_t size)
     float phase = GetObject<float>();
 
     Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
-    Keels_Drawing_Pen* pen1 = Keels_Drawing_PenCopy(nullptr);
-    pen1 = Keels_Drawing_PenCopy(pen);
+    Keels_Drawing_Pen* pen1 = Keels_Drawing_PenCopy(pen);
 
     uint32_t size_temp = GetObject<uint32_t>() % MAX_ARRAY_SIZE;
     uint32_t size_path = size_temp - (size_temp % PATH_CONST) + PATH_CONST;
