@@ -132,13 +132,14 @@ RefPtr<Asset> RosenFontLoader::GetAssetFromFile(const std::string& fileName) con
         return nullptr;
     }
 
-    size_t size = std::ftell(fp);
-    if (size < 0) {
+    long fileSize = std::ftell(fp);
+    if (fileSize < 0) {
         LOGE("[%{private}s] tell file error %{public}s", fileName.c_str(), strerror(errno));
         std::fclose(fp);
         return nullptr;
     }
 
+    size_t size = static_cast<size_t>(fileSize);
     auto data = std::make_unique<char[]>(size);
     if (data == nullptr) {
         LOGE("[%{private}s] new uint8_t array failed", fileName.c_str());
@@ -153,7 +154,7 @@ RefPtr<Asset> RosenFontLoader::GetAssetFromFile(const std::string& fileName) con
     }
 
     auto rsize = std::fread(data.get(), 1, size, fp);
-    if (rsize <= 0) {
+    if (rsize != size) {
         LOGE("[%{private}s] read file failed, %{public}s", fileName.c_str(), strerror(errno));
         std::fclose(fp);
         return nullptr;

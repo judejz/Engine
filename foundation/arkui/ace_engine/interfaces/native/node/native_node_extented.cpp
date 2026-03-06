@@ -158,7 +158,6 @@ void Keels_ArkUI_CustomSpanMeasureInfo_Dispose(Keels_ArkUI_CustomSpanMeasureInfo
         return;
     }
     delete info;
-    info = nullptr;
 }
 
 float Keels_ArkUI_CustomSpanMeasureInfo_GetFontSize(Keels_ArkUI_CustomSpanMeasureInfo* info)
@@ -181,7 +180,6 @@ void Keels_ArkUI_CustomSpanMetrics_Dispose(Keels_ArkUI_CustomSpanMetrics* metric
         return;
     }
     delete metrics;
-    metrics = nullptr;
 }
 
 int32_t Keels_ArkUI_CustomSpanMetrics_SetWidth(Keels_ArkUI_CustomSpanMetrics* metrics, float width)
@@ -214,7 +212,6 @@ void Keels_ArkUI_CustomSpanDrawInfo_Dispose(Keels_ArkUI_CustomSpanDrawInfo* info
         return;
     }
     delete info;
-    info = nullptr;
 }
 
 float Keels_ArkUI_CustomSpanDrawInfo_GetXOffset(Keels_ArkUI_CustomSpanDrawInfo* info)
@@ -348,6 +345,7 @@ Keels_ArkUI_SwiperIndicator* Keels_ArkUI_SwiperIndicator_Create(Keels_ArkUI_Swip
         indicator->selectedColorValue = ArkUI_OptionalUint { 0, 0xFF000000 };
         indicator->maxDisplayCount = ArkUI_OptionalInt { 0, 0 };
     } else {
+        delete indicator;
         return nullptr;
     }
     return indicator;

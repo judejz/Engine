@@ -562,7 +562,6 @@ void GetTextShadow(ArkUINodeHandle node, ArkUITextShadowStruct* shadow, uint32_t
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    std::vector<ArkUITextShadowStruct> shadowArray;
     auto textShadowVector = TextModelNG::GetTextShadow(frameNode);
     for (uint32_t i = 0; i < size; i++) {
         if (i < textShadowVector.size()) {
