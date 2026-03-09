@@ -1,0 +1,13 @@
+read following files:
+foundation/arkui/ace_engine/adapter/android/entrance/java/jni/ace_platform_plugin_jni.cpp
+foundation/arkui/ace_engine/adapter/android/entrance/java/jni/jni_registry.cpp
+foundation/graphic/graphic_2d/rosen/modules/2d_engine/rosen_text/adapter/txt/typography.h
+/home/ryf/code/CJMP/engine/foundation/graphic/graphic_2d/rosen/modules/2d_engine/rosen_text/properties/font_collection_txt.cpp
+
+1. find out what is dependent on code in third_party/flutter, move those code in a new folder:
+foundation/arkui/ace_engine/frameworks/base/flutter_dependent
+2. change head file include to make it independent with third_parth/flutter
+3. change moved code to make it different from flutter, make sure functionality is the same
+
+for each step, create a plan before any change
+
