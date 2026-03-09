@@ -263,35 +263,6 @@ void ParseFontVariant(const std::string& fontVariant, FONT_FEATURES_LIST& fontFe
     }
 }
 
-/*
- * Format of font-feature-settings:
- * normal | none | <string>
- * number of <string> can be single or multiple, and separated by space ' '
- */
-FONT_FEATURES_LIST ParseFontVariants(const std::string& fontVariants)
-{
-    FONT_FEATURES_LIST fontFeatures;
-    if (fontVariants == FONT_FEATURE_NORMAL || fontVariants.empty()) {
-        return fontFeatures;
-    }
-
-    if (fontVariants == FONT_FEATURE_NONE) {
-        fontFeatures.emplace_back(std::make_pair("liga ", 0));
-        fontFeatures.emplace_back(std::make_pair("clig ", 0));
-        fontFeatures.emplace_back(std::make_pair("dlig ", 0));
-        fontFeatures.emplace_back(std::make_pair("hlig ", 0));
-        fontFeatures.emplace_back(std::make_pair("calt ", 0));
-        return fontFeatures;
-    }
-
-    std::stringstream stream(fontVariants);
-    std::string fontVariant;
-    while (getline(stream, fontVariant, ' ')) {
-        ParseFontVariant(fontVariant, fontFeatures);
-    }
-    return fontFeatures;
-}
-
 void ParseFontFeatureSetting(const std::string& fontFeatureSetting, FONT_FEATURES_LIST& fontFeatures)
 {
     if (fontFeatureSetting.empty()) {

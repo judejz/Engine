@@ -39,15 +39,6 @@ public:
         return INVALID_PAGE_ID;
     }
 
-    void RecyclePageId(int32_t pageId)
-    {
-        if (pageId < 0 || pageId >= MAX_PAGE_ID_SIZE) {
-            return;
-        }
-        uint64_t bitMask = (1ULL << pageId);
-        pageIdPool_.fetch_and(~bitMask, std::memory_order_relaxed);
-    }
-
 private:
     std::atomic<uint64_t> pageIdPool_ = 0;
 };

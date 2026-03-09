@@ -203,30 +203,4 @@ static bool OutrightBetter(const Rect& nodeRect, const int direction, const Rect
     return (MajorAxisDistance(nodeRect, Rect1, direction) < MajorAxisDistanceToFarEdge(nodeRect, Rect2, direction));
 }
 
-bool CheckBetterRect(const Rect& nodeRect, const int direction, const Rect& itemRect, const Rect& tempBest)
-{
-    if (!IsCandidateRect(nodeRect, itemRect, direction)) {
-        return false;
-    }
-
-    if (!IsCandidateRect(nodeRect, tempBest, direction)) {
-        return true;
-    }
-
-    // now both of item and tempBest are all at the direction of node.
-    if (OutrightBetter(nodeRect, direction, itemRect, tempBest)) {
-        return true;
-    }
-
-    if (OutrightBetter(nodeRect, direction, tempBest, itemRect)) {
-        return false;
-    }
-
-    // otherwise, do fudge-tastic comparison of the major and minor axis
-    return (GetWeightedDistanceFor(
-                MajorAxisDistance(nodeRect, itemRect, direction), MinorAxisDistance(nodeRect, itemRect, direction)) <
-            GetWeightedDistanceFor(
-                MajorAxisDistance(nodeRect, tempBest, direction), MinorAxisDistance(nodeRect, tempBest, direction)));
-}
-
 } // namespace Keels::Ace

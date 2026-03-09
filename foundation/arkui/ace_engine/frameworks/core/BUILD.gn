@@ -310,7 +310,6 @@ template("ace_core_ng_source_set") {
     if (defined(config.enable_rosen_backend) && config.enable_rosen_backend) {
       sources += [
         "animation/native_curve_helper.cpp",
-        "common/rosen/rosen_convert_helper.cpp",
       ]
       if (is_ohos) {
         external_deps += [ "graphic_2d:libtexgine" ]

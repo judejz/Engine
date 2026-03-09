@@ -204,8 +204,6 @@ enum class AccessibilityScrollType : int32_t {
     SCROLL_MAX_TYPE = SCROLL_FULL, // for check parameter, do not add enum after
 };
 
-bool CheckBetterRect(const Rect& nodeRect, int direction, const Rect& itemRect, const Rect& tempBest);
-
 } // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ACCESSIBILITY_ACCESSIBILITY_UTILS_H

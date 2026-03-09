@@ -27,7 +27,6 @@ bool ParseFontVariantLigatures(
 bool ParseFontVariantEastAsian(
     const std::string& fontVariant, std::list<std::pair<std::string, int32_t>>& fontFeatures);
 void ParseFontVariant(const std::string& fontVariant, std::list<std::pair<std::string, int32_t>>& fontFeatures);
-std::list<std::pair<std::string, int32_t>> ParseFontVariants(const std::string& fontVariants);
 
 void ParseFontFeatureSetting(
     const std::string& fontFeatureSetting, std::list<std::pair<std::string, int32_t>>& fontFeatures);
