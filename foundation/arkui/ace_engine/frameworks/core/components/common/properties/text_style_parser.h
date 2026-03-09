@@ -18,16 +18,6 @@
 
 namespace Keels::Ace {
 
-bool ParseFontVariantCaps(const std::string& fontVariant, std::list<std::pair<std::string, int32_t>>& fontFeatures);
-bool ParseFontVariantNumeric(const std::string& fontVariant, std::list<std::pair<std::string, int32_t>>& fontFeatures);
-bool ParseFontVariantAlternates(
-    const std::string& fontVariant, std::list<std::pair<std::string, int32_t>>& fontFeatures);
-bool ParseFontVariantLigatures(
-    const std::string& fontVariant, std::list<std::pair<std::string, int32_t>>& fontFeatures);
-bool ParseFontVariantEastAsian(
-    const std::string& fontVariant, std::list<std::pair<std::string, int32_t>>& fontFeatures);
-void ParseFontVariant(const std::string& fontVariant, std::list<std::pair<std::string, int32_t>>& fontFeatures);
-
 void ParseFontFeatureSetting(
     const std::string& fontFeatureSetting, std::list<std::pair<std::string, int32_t>>& fontFeatures);
 std::list<std::pair<std::string, int32_t>> ParseFontFeatureSettings(const std::string& fontFeatureSettings);
