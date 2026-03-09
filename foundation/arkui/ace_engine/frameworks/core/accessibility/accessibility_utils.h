@@ -22,53 +22,6 @@
 #include "base/geometry/rect.h"
 
 namespace Keels::Ace {
-
-// define accessibility node tags
-extern const char ACCESSIBILITY_TAG_DIV[];
-extern const char ACCESSIBILITY_TAG_CALENDAR[];
-extern const char ACCESSIBILITY_TAG_TEXT[];
-extern const char ACCESSIBILITY_TAG_PICKER[];
-extern const char ACCESSIBILITY_TAG_OPTION[];
-extern const char ACCESSIBILITY_TAG_POPUP[];
-extern const char ACCESSIBILITY_TAG_PROGRESS[];
-extern const char ACCESSIBILITY_TAG_SELECT[];
-extern const char ACCESSIBILITY_TAG_MENU[];
-extern const char ACCESSIBILITY_TAG_SLIDER[];
-extern const char ACCESSIBILITY_TAG_SPAN[];
-extern const char ACCESSIBILITY_TAG_STACK[];
-extern const char ACCESSIBILITY_TAG_SWIPER[];
-extern const char ACCESSIBILITY_TAG_SWITCH[];
-extern const char ACCESSIBILITY_TAG_TABS[];
-extern const char ACCESSIBILITY_TAG_TAB_BAR[];
-extern const char ACCESSIBILITY_TAG_TAB_CONTENT[];
-extern const char ACCESSIBILITY_TAG_REFRESH[];
-extern const char ACCESSIBILITY_TAG_IMAGE[];
-extern const char ACCESSIBILITY_TAG_LIST[];
-extern const char ACCESSIBILITY_TAG_LIST_ITEM[];
-extern const char ACCESSIBILITY_TAG_LIST_ITEM_GROUP[];
-extern const char ACCESSIBILITY_TAG_VIDEO[];
-extern const char ACCESSIBILITY_TAG_RATING[];
-extern const char ACCESSIBILITY_TAG_MARQUEE[];
-extern const char ACCESSIBILITY_TAG_NAVIGATION_BAR[];
-extern const char ACCESSIBILITY_TAG_NAVIGATION_MENU[];
-extern const char ACCESSIBILITY_TAG_TEXTAREA[];
-extern const char ACCESSIBILITY_TAG_INPUT[];
-extern const char ACCESSIBILITY_TAG_LABEL[];
-extern const char ACCESSIBILITY_TAG_DIVIDER[];
-extern const char ACCESSIBILITY_TAG_CANVAS[];
-extern const char ACCESSIBILITY_TAG_BUTTON[];
-extern const char ACCESSIBILITY_TAG_CHART[];
-extern const char ACCESSIBILITY_TAG_CLOCK[];
-extern const char ACCESSIBILITY_TAG_DIALOG[];
-extern const char ACCESSIBILITY_TAG_SEARCH[];
-
-extern const int32_t FOCUS_DIRECTION_UP;
-extern const int32_t FOCUS_DIRECTION_DOWN;
-extern const int32_t FOCUS_DIRECTION_LEFT;
-extern const int32_t FOCUS_DIRECTION_RIGHT;
-extern const int32_t FOCUS_DIRECTION_FORWARD;
-extern const int32_t FOCUS_DIRECTION_BACKWARD;
-
 enum class AccessibilityEventType : size_t {
     CLICK = 0x00000001,
     LONG_PRESS = 0x00000002,
