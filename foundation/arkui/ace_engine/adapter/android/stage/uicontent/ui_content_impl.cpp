@@ -49,6 +49,7 @@
 #include "core/common/container_scope.h"
 #include "core/event/touch_event.h"
 #include "core/image/image_file_cache.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 namespace {
 uintptr_t (*thirdPartyUIContentHook_)();
@@ -805,6 +806,18 @@ RefPtr<Ace::PixelMap> UIContentImpl::GetPixelMapByComponentInfo(
     return nullptr;
 }
 
+RefPtr<Ace::PixelMap> UIContentImpl::GetRootPixelMap()
+{
+    LOGD("UIContentImpl::GetRootPixelMap enter.");
+    auto container = Platform::AceContainerSG::GetContainer(instanceId_);
+    CHECK_NULL_RETURN(container, nullptr);
+    auto pipeline = AceType::DynamicCast<NG::PipelineContext>(container->GetPipelineContext());
+    CHECK_NULL_RETURN(pipeline, nullptr);
+    auto rootNode = pipeline->GetRootElement();
+    CHECK_NULL_RETURN(rootNode, nullptr);
+    return rootNode->GetPixelMap();
+}
+
 void UIContentImpl::DumpInfo(const std::vector<std::string>& params, std::vector<std::string>& info)
 {
     auto container = Platform::AceContainerSG::GetContainer(instanceId_);
@@ -820,6 +833,15 @@ void UIContentImpl::SetNextFrameLayoutCallback(std::function<void()>&& callback)
     auto pipelineContext = container->GetPipelineContext();
     CHECK_NULL_VOID(pipelineContext);
     pipelineContext->SetNextFrameLayoutCallback(std::move(callback));
+}
+
+bool UIContentImpl::WaitForIdle(int32_t idleTimeMs, int32_t timeoutMs)
+{
+    auto container = Platform::AceContainerSG::GetContainer(instanceId_);
+    CHECK_NULL_RETURN(container, false);
+    auto pipeline = AceType::DynamicCast<NG::PipelineContext>(container->GetPipelineContext());
+    CHECK_NULL_RETURN(pipeline, false);
+    return pipeline->WaitForIdle(idleTimeMs, timeoutMs);
 }
 
 void UIContentImpl::NotifyMemoryLevel(int32_t level)

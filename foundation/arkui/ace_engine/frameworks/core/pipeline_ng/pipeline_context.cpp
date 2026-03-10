@@ -16,10 +16,12 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cinttypes>
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <thread>
 
 #include "base/log/log_wrapper.h"
 #include "base/subwindow/subwindow_manager.h"
@@ -218,6 +220,7 @@ void PipelineContext::AddDirtyPropertyNode(const RefPtr<FrameNode>& dirtyNode)
     }
     dirtyPropertyNodes_.emplace(dirtyNode);
     hasIdleTasks_ = true;
+    uiIdleMonitor_.MarkChanged(GetSysTimestamp());
     RequestFrame();
 }
 
@@ -238,6 +241,7 @@ void PipelineContext::AddDirtyCustomNode(const RefPtr<UINode>& dirtyNode)
     }
     dirtyNodes_.emplace(dirtyNode);
     hasIdleTasks_ = true;
+    uiIdleMonitor_.MarkChanged(GetSysTimestamp());
     RequestFrame();
 }
 
@@ -275,6 +279,7 @@ void PipelineContext::AddDirtyLayoutNode(const RefPtr<FrameNode>& dirty)
     } while (false);
 #endif
     hasIdleTasks_ = true;
+    uiIdleMonitor_.MarkChanged(GetSysTimestamp());
     if (dirty->GetTag() == V2::ROOT_ETS_TAG && isFirstRootLayout_) {
         isFirstRootLayout_ = false;
         LOGI("Root node request first frame.");
@@ -317,6 +322,7 @@ void PipelineContext::AddDirtyRenderNode(const RefPtr<FrameNode>& dirty)
     } while (false);
 #endif
     hasIdleTasks_ = true;
+    uiIdleMonitor_.MarkChanged(GetSysTimestamp());
     RequestFrame();
 }
 
@@ -324,6 +330,7 @@ void PipelineContext::AddDirtyFreezeNode(FrameNode* node)
 {
     dirtyFreezeNode_.emplace_back(WeakClaim(node));
     hasIdleTasks_ = true;
+    uiIdleMonitor_.MarkChanged(GetSysTimestamp());
     RequestFrame();
 }
 
@@ -583,6 +590,9 @@ void PipelineContext::FlushVsync(uint64_t nanoTimestamp, uint32_t frameCount)
     }
     ACE_SCOPED_TRACE_COMMERCIAL("UIVsyncTask[timestamp:%" PRIu64 "][vsyncID:%" PRIu64 "][instanceID:%d]", nanoTimestamp,
         static_cast<uint64_t>(frameCount), instanceId_);
+    const bool hasDirtyBuildBeforeFlush =
+        !dirtyPropertyNodes_.empty() || !dirtyNodes_.empty() || !dirtyFreezeNode_.empty();
+    const bool hasDirtyTaskBeforeFlush = !taskScheduler_->isEmpty();
     window_->Lock();
     static const std::string abilityName = AceApplicationInfo::GetInstance().GetProcessName().empty()
                                                ? AceApplicationInfo::GetInstance().GetPackageName()
@@ -639,7 +649,8 @@ void PipelineContext::FlushVsync(uint64_t nanoTimestamp, uint32_t frameCount)
     } while (false);
 #endif
 
-    if (hasRunningAnimation || window_->HasUIRunningAnimation()) {
+    const bool hasRunningAnimationNow = hasRunningAnimation || window_->HasUIRunningAnimation();
+    if (hasRunningAnimationNow) {
         RequestFrame();
     }
     window_->FlushModifier();
@@ -677,6 +688,11 @@ void PipelineContext::FlushVsync(uint64_t nanoTimestamp, uint32_t frameCount)
     taskScheduler_->FlushAfterRenderTask();
     // Keep the call sent at the end of the function
     ResSchedReport::GetInstance().LoadPageEvent(ResDefine::LOAD_PAGE_COMPLETE_EVENT);
+    const bool hasPendingFrame = hasRunningAnimationNow || !taskScheduler_->isEmpty() || !dirtyPropertyNodes_.empty() ||
+                                 !dirtyNodes_.empty() || !dirtyFreezeNode_.empty() || !frameCallbackFuncs_.empty() ||
+                                 !idleCallbackFuncs_.empty();
+    const bool hasChange = hasDirtyBuildBeforeFlush || hasDirtyTaskBeforeFlush || hasRunningAnimationNow;
+    uiIdleMonitor_.UpdateFrameState(GetSysTimestamp(), hasChange, hasRunningAnimationNow, hasPendingFrame);
     window_->Unlock();
 }
 
@@ -3543,6 +3559,7 @@ void PipelineContext::NotifyMemoryLevel(int32_t level)
 void PipelineContext::AddPredictTask(PredictTask&& task)
 {
     taskScheduler_->AddPredictTask(std::move(task));
+    uiIdleMonitor_.MarkChanged(GetSysTimestamp());
     RequestFrame();
 }
 
@@ -3556,6 +3573,7 @@ void PipelineContext::AddFrameCallback(
         if (idleCallbackFunc != nullptr) {
             idleCallbackFuncs_.emplace_back(std::move(idleCallbackFunc));
         }
+        uiIdleMonitor_.MarkChanged(GetSysTimestamp());
         RequestFrame();
         return;
     }
@@ -3568,6 +3586,7 @@ void PipelineContext::AddFrameCallback(
                 CHECK_NULL_VOID(pipeline);
                 auto callback = const_cast<FrameCallbackFunc&>(callbackFunc);
                 pipeline->frameCallbackFuncs_.emplace_back(std::move(callback));
+                pipeline->uiIdleMonitor_.MarkChanged(GetSysTimestamp());
                 pipeline->RequestFrame();
             },
             TaskExecutor::TaskType::UI, delayMillis, "ArkUIPostFrameCallbackFuncDelayed");
@@ -3579,6 +3598,7 @@ void PipelineContext::AddFrameCallback(
                 CHECK_NULL_VOID(pipeline);
                 auto callback = const_cast<FrameCallbackFunc&>(callbackFunc);
                 pipeline->idleCallbackFuncs_.emplace_back(std::move(callback));
+                pipeline->uiIdleMonitor_.MarkChanged(GetSysTimestamp());
                 pipeline->RequestFrame();
             },
             TaskExecutor::TaskType::UI, delayMillis, "ArkUIPostIdleCallbackFuncDelayed");
@@ -3592,6 +3612,7 @@ void PipelineContext::TriggerIdleCallback(int64_t deadline)
     }
     int64_t currentTime = GetSysTimestamp();
     if (deadline - currentTime < MIN_IDLE_TIME) {
+        uiIdleMonitor_.MarkChanged(GetSysTimestamp());
         RequestFrame();
         return;
     }
@@ -3636,6 +3657,32 @@ void PipelineContext::OnIdle(int64_t deadline)
     //     ElementRegister::GetInstance()->CallJSCleanUpIdleTaskFunc();
     // }
     TriggerIdleCallback(deadline);
+}
+
+bool PipelineContext::WaitForIdle(int32_t idleTimeMs, int32_t timeoutMs) const
+{
+    if (idleTimeMs < 0 || timeoutMs < 0) {
+        return false;
+    }
+    constexpr int32_t POLL_INTERVAL_MS = 16;
+    const auto timeout = std::chrono::milliseconds(timeoutMs);
+    const auto pollInterval = std::chrono::milliseconds(POLL_INTERVAL_MS);
+    const auto deadline = std::chrono::steady_clock::now() + timeout;
+    do {
+        if (uiIdleMonitor_.IsIdleFor(idleTimeMs, GetSysTimestamp())) {
+            return true;
+        }
+        if (timeout.count() == 0) {
+            break;
+        }
+        auto now = std::chrono::steady_clock::now();
+        if (now >= deadline) {
+            break;
+        }
+        auto sleepDuration = std::min(pollInterval, std::chrono::duration_cast<std::chrono::milliseconds>(deadline - now));
+        std::this_thread::sleep_for(sleepDuration);
+    } while (std::chrono::steady_clock::now() <= deadline);
+    return false;
 }
 
 void PipelineContext::Finish(bool /* autoFinish */) const
