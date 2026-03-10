@@ -477,7 +477,7 @@ std::shared_ptr<Window> Window::GetTopWindow(const std::shared_ptr<Keels::Abilit
     while (iter != windowMap_.end()) {
         std::pair<uint32_t, std::shared_ptr<Window>> pair = iter->second;
         std::shared_ptr<Window> window = pair.second;
-        if (context.get() == window->GetContext().get() &&
+        if (window != nullptr && context.get() == window->GetContext().get() &&
             window->GetType() != Keels::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW) {
             return window;
         }
