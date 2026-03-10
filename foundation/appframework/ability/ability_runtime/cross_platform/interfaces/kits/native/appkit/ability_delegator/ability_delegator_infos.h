@@ -23,6 +23,11 @@
 class NativeReference;
 
 namespace Keels {
+namespace AbilityRuntime {
+namespace Platform {
+class Context;
+} // namespace Platform
+} // namespace AbilityRuntime
 namespace AppExecFwk {
 struct ADelegatorAbilityProperty {
     // name of ability
@@ -35,6 +40,8 @@ struct ADelegatorAbilityProperty {
     };
     // ability object in jsruntime
     std::weak_ptr<AbilityRuntime::Platform::CJAbilityObject> object_;
+    // context of current ability
+    std::weak_ptr<AbilityRuntime::Platform::Context> context_;
     // id of ability
     int32_t instanceId_;
 };
