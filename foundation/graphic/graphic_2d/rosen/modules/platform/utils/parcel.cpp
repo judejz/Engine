@@ -50,7 +50,11 @@ Parcel::Parcel()
       allocator_(new DefaultAllocator())
 {}
 
-Parcel::~Parcel() {}
+Parcel::~Parcel()
+{
+    delete allocator_;
+    allocator_ = nullptr;
+}
 
 size_t Parcel::GetWritableBytes() const
 {
