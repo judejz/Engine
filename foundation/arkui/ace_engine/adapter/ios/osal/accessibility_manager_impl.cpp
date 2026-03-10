@@ -399,6 +399,7 @@ static Keels::Ace::Platform::ComponentInfo SetComponentInfo(const RefPtr<NG::Fra
     auto gestureEventHub = node->GetEventHub<NG::EventHub>()->GetGestureEventHub();
     componentInfo.clickable = gestureEventHub ? gestureEventHub->IsAccessibilityClickable() : false;
     auto accessibilityProperty = node->GetAccessibilityProperty<NG::AccessibilityProperty>();
+    componentInfo.description = accessibilityProperty->GetAccessibilityDescription();
     componentInfo.checked = accessibilityProperty->IsChecked();
     componentInfo.selected = accessibilityProperty->IsSelected();
     componentInfo.checkable = accessibilityProperty->IsCheckable();
