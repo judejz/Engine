@@ -393,7 +393,6 @@ static Keels::Ace::Platform::ComponentInfo SetComponentInfo(const RefPtr<NG::Fra
     Keels::Ace::Platform::ComponentInfo componentInfo;
     NG::RectF rect = node->GetTransformRectRelativeToWindow();
     componentInfo.compid = node->GetInspectorId().value_or("");
-    componentInfo.text = node->GetAccessibilityProperty<NG::AccessibilityProperty>()->GetText();
     componentInfo.top = rect.Top();
     componentInfo.width = rect.Width();
     componentInfo.left = rect.Left();
@@ -401,6 +400,7 @@ static Keels::Ace::Platform::ComponentInfo SetComponentInfo(const RefPtr<NG::Fra
     auto gestureEventHub = node->GetEventHub<NG::EventHub>()->GetGestureEventHub();
     componentInfo.clickable = gestureEventHub ? gestureEventHub->IsAccessibilityClickable() : false;
     auto accessibilityProperty = node->GetAccessibilityProperty<NG::AccessibilityProperty>();
+    componentInfo.text = accessibilityProperty->GetText();
     componentInfo.description = accessibilityProperty->GetAccessibilityDescription();
     componentInfo.checked = accessibilityProperty->IsChecked();
     componentInfo.selected = accessibilityProperty->IsSelected();
