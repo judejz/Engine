@@ -45,7 +45,7 @@ public:
     // Attach root render node to container
     virtual void SetRootRenderNode(const RefPtr<RenderNode>& root) = 0;
 
-    virtual void SetUiDvsyncSwitch(bool dvsyncSwitch) {}
+    virtual void SetUiDvsyncSwitch(bool dvsyncSwitch) = 0;
 
 private:
     ACE_DISALLOW_COPY_AND_MOVE(PlatformWindow);

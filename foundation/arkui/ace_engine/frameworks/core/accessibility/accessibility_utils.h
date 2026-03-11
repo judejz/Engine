@@ -62,13 +62,6 @@ extern const char ACCESSIBILITY_TAG_CLOCK[];
 extern const char ACCESSIBILITY_TAG_DIALOG[];
 extern const char ACCESSIBILITY_TAG_SEARCH[];
 
-extern const int32_t FOCUS_DIRECTION_UP;
-extern const int32_t FOCUS_DIRECTION_DOWN;
-extern const int32_t FOCUS_DIRECTION_LEFT;
-extern const int32_t FOCUS_DIRECTION_RIGHT;
-extern const int32_t FOCUS_DIRECTION_FORWARD;
-extern const int32_t FOCUS_DIRECTION_BACKWARD;
-
 enum class AccessibilityEventType : size_t {
     CLICK = 0x00000001,
     LONG_PRESS = 0x00000002,
@@ -203,8 +196,6 @@ enum class AccessibilityScrollType : int32_t {
     SCROLL_FULL = 1,
     SCROLL_MAX_TYPE = SCROLL_FULL, // for check parameter, do not add enum after
 };
-
-bool CheckBetterRect(const Rect& nodeRect, int direction, const Rect& itemRect, const Rect& tempBest);
 
 } // namespace Keels::Ace
 
