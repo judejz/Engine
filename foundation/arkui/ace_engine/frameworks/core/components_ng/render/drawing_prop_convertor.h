@@ -29,12 +29,10 @@ RSPen::CapStyle ToRSCapStyle(const LineCap& lineCap);
 ACE_FORCE_EXPORT RSColor ToRSColor(const Color& color);
 ACE_FORCE_EXPORT RSColor ToRSColor(const LinearColor& color);
 RSRect ToRSRect(const NG::RectF& rect);
-RSTextDirection ToRSTextDirection(const TextDirection& txtDir);
 RSTextAlign ToRSTextAlign(const TextAlign& align);
 RSWordBreakType ToRSWordBreakType(const WordBreak& wordBreak);
 RSTextStyle ToRSTextStyle(const RefPtr<PipelineBase>& context, const TextStyle& textStyle);
 RSTextDecoration ToRSTextDecoration(TextDecoration textDecoration);
 RSFontWeight ToRSFontWeight(FontWeight fontWeight);
-RSEllipsisMode ToRSEllipsisMode(EllipsisMode modal);
 } // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_DRAWING_PROP_CONVERTOR_H

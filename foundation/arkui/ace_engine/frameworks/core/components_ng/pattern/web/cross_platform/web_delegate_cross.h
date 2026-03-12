@@ -365,7 +365,6 @@ public:
     void HandleTouchUp(const int32_t& id, const double& x, const double& y, bool from_overlay) override;
     void HandleTouchMove(const int32_t& id, const double& x, const double& y, bool from_overlay) override;
     void HandleTouchCancel() override;
-    void HandleAxisEvent(const double& x, const double& y, const double& deltaX, const double& deltaY);
     bool OnKeyEvent(int32_t keyCode, int32_t keyAction) override;
     void OnMouseEvent(int32_t x, int32_t y, const MouseButton button, const MouseAction action, int count) override;
     void OnFocus() override;
@@ -378,7 +377,6 @@ public:
     void HideWebView() override;
     void OnPageStarted(const std::string& param) override;
     void OnPageFinished(const std::string& param) override;
-    void OnPageError(const std::string& param) override;
     void OnProgressChanged(const std::string& param) override;
     void OnReceivedTitle(const std::string& param) override;
     void OnPageVisible(const std::string& param) override;

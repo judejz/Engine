@@ -32,17 +32,16 @@ public:
         const std::optional<int32_t>& indicator);
     virtual void SetChecked(bool isChecked);
     virtual void SetOnChange(NG::ChangeEvent&& onChange);
-    virtual void SetBuilder(std::function<void()>&& buildFunc) {};
+    virtual void SetBuilder(std::function<void()>&& buildFunc) = 0;
     virtual void SetWidth(const Dimension& width);
     virtual void SetHeight(const Dimension& height);
     virtual void SetPadding(const NG::PaddingPropertyF& args, const NG::PaddingProperty& newArgs);
-    virtual void SetCheckedBackgroundColor(const Color& color) {}
-    virtual void SetUncheckedBorderColor(const Color& color) {}
-    virtual void SetIndicatorColor(const Color& color) {}
-    virtual void SetOnChangeEvent(NG::ChangeEvent&& onChangeEvent) {};
-    virtual void SetOnClickEvent(std::function<void()>&& onClick) {};
-    virtual void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) {};
-    virtual void SetHoverEffect(HoverEffectType hoverEffect) {};
+    virtual void SetCheckedBackgroundColor(const Color& color) = 0;
+    virtual void SetUncheckedBorderColor(const Color& color) = 0;
+    virtual void SetIndicatorColor(const Color& color) = 0;
+    virtual void SetOnChangeEvent(NG::ChangeEvent&& onChangeEvent) = 0;
+    virtual void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) = 0;
+    virtual void SetHoverEffect(HoverEffectType hoverEffect) = 0;
 
 private:
     static std::unique_ptr<RadioModel> instance_;
