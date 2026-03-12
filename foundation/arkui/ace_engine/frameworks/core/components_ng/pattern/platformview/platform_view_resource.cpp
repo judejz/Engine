@@ -67,22 +67,6 @@ void PlatformViewResource::Release(const std::function<void(bool)>& onRelease)
     }
 }
 
-double PlatformViewResource::GetDoubleParam(const std::string& param, const std::string& name) const
-{
-    size_t len = name.length();
-    size_t pos = param.find(name);
-    double result = 0.0;
-
-    if (pos != std::string::npos) {
-        std::stringstream ss;
-
-        ss << param.substr(pos + 1 + len);
-        ss >> result;
-    }
-
-    return result;
-}
-
 int32_t PlatformViewResource::GetIntParam(const std::string& param, const std::string& name) const
 {
     size_t len = name.length();
@@ -96,76 +80,6 @@ int32_t PlatformViewResource::GetIntParam(const std::string& param, const std::s
         ss >> result;
     }
 
-    return result;
-}
-
-int64_t PlatformViewResource::GetInt64Param(const std::string& param, const std::string& name) const
-{
-    size_t len = name.length();
-    size_t pos = param.find(name);
-    int64_t result = 0;
-
-    if (pos != std::string::npos) {
-        std::stringstream ss;
-        ss << param.substr(pos + 1 + len);
-        ss >> result;
-    }
-
-    return result;
-}
-
-void PlatformViewResource::GetFloatArrayParam(
-    const std::string& param, const std::string& name, std::vector<float>& matrix) const
-{
-    size_t len = name.length();
-    size_t pos = param.find(name);
-    matrix.clear();
-    if (pos == std::string::npos) {
-        return;
-    }
-    std::string data = param.substr(pos + 1 + len);
-    pos = data.find("[");
-    if (pos == std::string::npos) {
-        return;
-    }
-    do {
-        std::stringstream ss;
-        ss << data.substr(pos + 1);
-        float tmp = 0;
-        ss >> tmp;
-        matrix.emplace_back(tmp);
-        data = data.substr(pos + 1);
-        pos = data.find(",");
-        if (pos == std::string::npos) {
-            return;
-        }
-    } while (1);
-    return;
-}
-
-std::map<std::string, std::string> PlatformViewResource::ParseMapFromString(const std::string& param)
-{
-    size_t equalsLen = sizeof(PLATFORM_VIEW_PARAM_EQUALS) - 1;
-    size_t andLen = sizeof(PLATFORM_VIEW_PARAM_EQUALS) - 1;
-    size_t totalLen = param.length();
-    size_t index = 0;
-    std::map<std::string, std::string> result;
-    while (index < totalLen) {
-        size_t end = param.find(PLATFORM_VIEW_PARAM_AND, index);
-        if (end == std::string::npos) {
-            end = totalLen;
-        }
-
-        size_t mid = param.find(PLATFORM_VIEW_PARAM_EQUALS, index);
-        if (mid == std::string::npos) {
-            index = end + andLen;
-            continue;
-        }
-        std::string key = param.substr(index, mid - index);
-        std::string value = param.substr(mid + equalsLen, end - mid - equalsLen);
-        result[key] = value;
-        index = end + andLen;
-    }
     return result;
 }
 
@@ -199,20 +113,6 @@ std::string PlatformViewResource::MakeMethodHash(const std::string& method) cons
     methodHash += std::string(PLATFORM_VIEW_PARAM_BEGIN);
 
     return methodHash;
-}
-
-bool PlatformViewResource::IsResultSuccess(const std::string& result) const
-{
-    size_t pos = result.find(PLATFORM_VIEW_RESULT_FAIL);
-
-    return pos != 0;
-}
-
-void PlatformViewResource::OnError(const std::string& errorCode, const std::string& errorMsg)
-{
-    if (onError_) {
-        onError_(errorCode, errorMsg);
-    }
 }
 
 void PlatformViewResource::CallResRegisterMethod(

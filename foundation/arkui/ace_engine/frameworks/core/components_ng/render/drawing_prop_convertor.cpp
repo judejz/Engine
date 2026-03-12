@@ -65,17 +65,6 @@ RSPen::CapStyle ToRSCapStyle(const LineCap& lineCap)
     return capStyle;
 }
 
-RSTextDirection ToRSTextDirection(const TextDirection& txtDir)
-{
-    RSTextDirection rsTxtDir = RSTextDirection::LTR;
-    if (txtDir == TextDirection::LTR) {
-        rsTxtDir = RSTextDirection::LTR;
-    } else if (txtDir == TextDirection::RTL) {
-        rsTxtDir = RSTextDirection::RTL;
-    }
-    return rsTxtDir;
-}
-
 RSTextAlign ToRSTextAlign(const TextAlign& align)
 {
     // should keep enum same with rosen.
@@ -154,12 +143,6 @@ RSWordBreakType ToRSWordBreakType(const WordBreak& wordBreak)
 {
     // should keep enum same with rosen.
     return static_cast<RSWordBreakType>(wordBreak);
-}
-
-RSEllipsisMode ToRSEllipsisMode(EllipsisMode value)
-{
-    // should keep enum same with rosen.
-    return static_cast<RSEllipsisMode>(value);
 }
 
 RSTextDecoration ToRSTextDecoration(TextDecoration textDecoration)
