@@ -54,8 +54,6 @@ public:
     void CallSyncResRegisterMethod(
         const Method& method, const std::string& param, const std::function<void(std::string&)>& callback = nullptr);
 
-    static std::map<std::string, std::string> ParseMapFromString(const std::string& param);
-
     int64_t GetId() const
     {
         return id_;
@@ -67,16 +65,10 @@ public:
     }
 
 protected:
-    void GetFloatArrayParam(const std::string& param, const std::string& name, std::vector<float>& matrix) const;
-    double GetDoubleParam(const std::string& param, const std::string& name) const;
     int32_t GetIntParam(const std::string& param, const std::string& name) const;
-    int64_t GetInt64Param(const std::string& param, const std::string& name) const;
     std::string MakeResourceHash() const;
     std::string MakeEventHash(const std::string& event) const;
     std::string MakeMethodHash(const std::string& method) const;
-    bool IsResultSuccess(const std::string& result) const;
-
-    void OnError(const std::string& errorCode, const std::string& errorMsg);
 
     int64_t id_ = PLATFORM_VIEW_INVALID_ID;
     std::string hash_;

@@ -41,7 +41,7 @@ public:
     virtual void SetNavigationStack() = 0;
     virtual void SetNavigationStack(const RefPtr<NG::NavigationStack>& navigationStack) = 0;
     virtual void SetNavigationStackWithCreatorAndUpdater(std::function<RefPtr<NG::NavigationStack>()> creator,
-        std::function<void(RefPtr<NG::NavigationStack>)> updater) {};
+        std::function<void(RefPtr<NG::NavigationStack>)> updater) = 0;
     virtual void SetNavigationPathInfo(const std::string& moduleName, const std::string& pagePath) {};
     virtual void SetNavigationStackProvided(bool provided) = 0;
     virtual bool ParseCommonTitle(bool hasSubTitle, bool hasMainTitle, const std::string& subtitle,
@@ -66,10 +66,8 @@ public:
     virtual bool NeedSetItems() = 0;
     virtual void SetToolBarItems(std::vector<NG::BarItem>&& toolBarItems) = 0;
     virtual void SetToolbarConfiguration(std::vector<NG::BarItem>&& toolBarItems) = 0;
-    virtual void GetToolBarItems(std::list<RefPtr<AceType>>& items) {};
     virtual void SetToolbarOptions(NG::NavigationToolbarOptions&& opt) {}
     virtual void SetMenuItems(std::vector<NG::BarItem>&& menuItems) = 0;
-    virtual void GetMenuItems(std::list<RefPtr<AceType>>& items) {};
     virtual void SetCustomMenu(const RefPtr<AceType>& customNode) = 0;
     virtual void SetOnTitleModeChange(std::function<void(NG::NavigationTitleMode)>&& onTitleModeChange,
         std::function<void(const BaseEventInfo* baseInfo)>&& eventInfo) = 0;
@@ -87,7 +85,7 @@ public:
     virtual void SetMenuCount(int32_t menuCount) = 0;
     virtual void SetCustomTransition(NavigationTransitionEvent&& animationTransition);
     virtual void SetIsCustomAnimation(bool isCustom);
-    virtual void SetIgnoreLayoutSafeArea(const NG::SafeAreaExpandOpts& opts) {};
+    virtual void SetIgnoreLayoutSafeArea(const NG::SafeAreaExpandOpts& opts) = 0;
     virtual void SetSystemBarStyle(const RefPtr<SystemBarStyle>& style) {};
 
 private:

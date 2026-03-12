@@ -141,21 +141,6 @@ public:
         paintWrapper->FlushContentModifier();
     }
 
-    void SetHotZoneOffset(OffsetF& hotZoneOffset)
-    {
-        hotZoneOffset_ = hotZoneOffset;
-    }
-
-    void SetHotZoneSize(SizeF& hotZoneSize)
-    {
-        hotZoneSize_ = hotZoneSize;
-    }
-
-    void SetHoverPercent(float hoverPercent)
-    {
-        hoverPercent_ = hoverPercent;
-    }
-
     void SetEnabled(bool enabled)
     {
         enabled_ = enabled;
@@ -208,7 +193,6 @@ public:
 
 private:
     float dragOffsetX_ = 0.0f;
-    float hoverPercent_ = 0.0f;
     const Dimension radiusGap_ = 2.0_vp;
     bool enabled_ = true;
     bool isSelect_ = true;
@@ -219,8 +203,6 @@ private:
     bool useContentModifier_ = false;
 
     bool isHover_ = false;
-    OffsetF hotZoneOffset_;
-    SizeF hotZoneSize_;
     TouchHoverAnimationType touchHoverType_ = TouchHoverAnimationType::NONE;
     TextDirection direction_ = TextDirection::AUTO;
     bool isDragEvent_ = false;

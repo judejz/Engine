@@ -66,76 +66,36 @@ public:
 
     virtual void RegisterMediaPlayerEvent(PositionUpdatedEvent&& positionUpdatedEvent,
         StateChangedEvent&& stateChangedEvent, CommonEvent&& errorEvent, CommonEvent&& resolutionChangeEvent,
-        CommonEvent&& startRenderFrameEvent)
-    {}
+        CommonEvent&& startRenderFrameEvent) {}
 
     virtual void RegisterMediaPlayerSeekDoneEvent(SeekDoneEvent&& seekDoneEvent) {}
 
     virtual void RegisterTextureEvent(TextureRefreshEnVent&& textureRefreshEvent) {}
 
-    virtual int32_t GetDuration(int32_t& /*duration*/)
-    {
-        return -1;
-    }
+    virtual int32_t GetDuration(int32_t& /*duration*/) {}
 
-    virtual int32_t GetVideoWidth()
-    {
-        return -1;
-    }
+    virtual int32_t GetVideoWidth() {}
 
-    virtual int32_t GetVideoHeight()
-    {
-        return -1;
-    }
+    virtual int32_t GetVideoHeight() {}
 
-    virtual int32_t SetLooping(bool /*loop*/)
-    {
-        return -1;
-    }
+    virtual int32_t SetLooping(bool /*loop*/) {}
 
-    virtual int32_t SetPlaybackSpeed(float /*speed*/)
-    {
-        return -1;
-    }
+    virtual int32_t SetPlaybackSpeed(float /*speed*/) {}
 
-    virtual int32_t SetSurface()
-    {
-        return -1;
-    }
+    virtual int32_t SetSurface() {}
 
-    virtual int32_t PrepareAsync()
-    {
-        return -1;
-    }
+    virtual int32_t PrepareAsync() {}
 
-    virtual bool IsPlaying()
-    {
-        return false;
-    }
+    virtual bool IsPlaying() {}
 
-    virtual int32_t Play()
-    {
-        return -1;
-    }
+    virtual int32_t Play() {}
 
-    virtual int32_t Pause()
-    {
-        return -1;
-    }
+    virtual int32_t Pause() {}
 
-    virtual int32_t Stop()
-    {
-        return -1;
-    }
+    virtual int32_t Stop() {}
 
-    virtual int32_t Seek(int32_t /*mSeconds*/, SeekMode /*mode*/)
-    {
-        return -1;
-    }
-    virtual int32_t FullScreenChange(bool isFullScreen)
-    {
-        return -1;
-    }
+    virtual int32_t Seek(int32_t /*mSeconds*/, SeekMode /*mode*/) {}
+    virtual int32_t FullScreenChange(bool isFullScreen) {}
 
 protected:
     ACE_DISALLOW_COPY_AND_MOVE(MediaPlayer);
