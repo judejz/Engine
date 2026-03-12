@@ -474,8 +474,6 @@ enum class KeyIntention : int32_t {
 constexpr int32_t ASCII_START_UPPER_CASE_LETTER = 65;
 constexpr int32_t ASCII_START_LOWER_CASE_LETTER = 97;
 
-ACE_FORCE_EXPORT const char* KeyToString(int32_t code);
-
 struct KeyEvent final {
     KeyEvent() = default;
     KeyEvent(KeyCode code, KeyAction action, std::vector<KeyCode> pressedCodes, int32_t repeatTime, TimeStamp timeStamp,

@@ -54,16 +54,16 @@ public:
         return nullptr;
     }
 
-    virtual void SetRenderContext(const RefPtr<RenderContext>& renderContext) {};
+    virtual void SetRenderContext(const RefPtr<RenderContext>& renderContext) {}
 
-    virtual void ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight) {};
+    virtual void ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight) {}
 
     virtual bool IsSurfaceValid() const
     {
         return false;
     }
 
-    virtual void CreateNativeWindow() {};
+    virtual void CreateNativeWindow() {}
 
     virtual void AdjustNativeWindowSize(uint32_t width, uint32_t height) {}
 
@@ -114,17 +114,17 @@ public:
 
     virtual void SetSurfaceQueueSize(int32_t queueSize) {}
 
-    virtual void DrawBufferForXComponent(RSCanvas& canvas, float width, float height, float offsetX, float offsetY) {};
+    virtual void DrawBufferForXComponent(RSCanvas& canvas, float width, float height, float offsetX, float offsetY) {}
 
     virtual void ReleaseSurfaceBuffers() {}
 
-    virtual void RegisterSurface() const {};
+    virtual void RegisterSurface() const {}
 
-    virtual void UnregisterSurface() const {};
+    virtual void UnregisterSurface() const {}
 
-    virtual void Connect() const {};
+    virtual void Connect() const {}
 
-    virtual void Disconnect() const {};
+    virtual void Disconnect() const {}
 
     virtual void RegisterBufferCallback() {}
 

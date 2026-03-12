@@ -53,8 +53,8 @@ public:
     virtual void SetOnClick(std::function<void(BaseEventInfo* info)>&& click) = 0;
     virtual void ClearOnClick() = 0;
 
-    virtual void CreateContainSpan() {};
-    virtual void SetTextBackgroundStyle(const TextBackgroundStyle& style) {};
+    virtual void CreateContainSpan() = 0;
+    virtual void SetTextBackgroundStyle(const TextBackgroundStyle& style) = 0;
 
 private:
     static std::unique_ptr<SpanModel> instance_;

@@ -31,21 +31,6 @@ public:
     }
 
     template<class... Args>
-    void TriggerAsyncEvent(const EventMarker& marker, Args&&... args)
-    {
-        if (!marker.GetData().isFront) {
-            BackEndEventManager<void(Args...)>::GetInstance().FireBackEndEvent(marker, std::forward<Args>(args)...);
-            return;
-        }
-        auto handler = handler_.Upgrade();
-        if (!handler) {
-            LOGE("fail to trigger async event due to event handler is nullptr");
-            return;
-        }
-        handler->HandleAsyncEvent(marker, std::forward<Args>(args)...);
-    }
-
-    template<class... Args>
     void TriggerSyncEvent(const EventMarker& marker, Args&&... args)
     {
         if (!marker.GetData().isFront) {

@@ -33,8 +33,8 @@ public:
     virtual void SetPrevLabel(const std::string& leftLabel) = 0;
     virtual void SetNextLabel(const std::string& rightLabel) = 0;
     virtual void SetStatus(const std::string& labelStatus) = 0;
-    virtual void ResetPrevLabel() {}
-    virtual void ResetNextLabel() {}
+    virtual void ResetPrevLabel() = 0;
+    virtual void ResetNextLabel() = 0;
 
 private:
     static std::unique_ptr<StepperItemModel> instance_;
