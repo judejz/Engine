@@ -54,11 +54,11 @@ public:
     virtual void SetResponseRegion(const std::vector<DimensionRect>& responseRegion) = 0;
     virtual void SetHoverEffect(HoverEffectType hoverEffect) = 0;
     virtual void Pop() = 0;
-    virtual void SetPointRadius(const Dimension& switchPointRadius) {};
-    virtual void ResetPointRadius() {};
-    virtual void SetUnselectedColor(const Color& unselectedColor) {};
-    virtual void SetTrackBorderRadius(const Dimension& borderRadius) {};
-    virtual void ResetTrackBorderRadius() {};
+    virtual void SetPointRadius(const Dimension& switchPointRadius) = 0;
+    virtual void ResetPointRadius() = 0;
+    virtual void SetUnselectedColor(const Color& unselectedColor) = 0;
+    virtual void SetTrackBorderRadius(const Dimension& borderRadius) = 0;
+    virtual void ResetTrackBorderRadius() = 0;
 
 private:
     static std::unique_ptr<ToggleModel> instance_;

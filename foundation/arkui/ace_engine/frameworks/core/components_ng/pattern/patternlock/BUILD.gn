@@ -32,7 +32,6 @@ build_component_plugin("patternlock_source") {
     "patternlock_layout_algorithm.cpp",
     "patternlock_model_ng.cpp",
     "patternlock_modifier.cpp",
-    "patternlock_napi.cpp",
     "patternlock_paint_method.cpp",
     "patternlock_pattern.cpp",
   ]
