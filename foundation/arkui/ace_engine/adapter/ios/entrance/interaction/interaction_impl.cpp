@@ -89,8 +89,11 @@ int32_t InteractionImpl::StartDrag(
     surfaceNodeListener_ = new SurfaceNodeListener(window, dragData);
     window->RegisterSurfaceNodeListener(surfaceNodeListener_);
     window->ShowWindow();
+#else
+    // Non drag framework: allow local preview pipeline to continue.
+    return 0;
 #endif
-    return -1;
+    return 0;
 }
 
 int32_t InteractionImpl::UpdateDragStyle(Keels::Ace::DragCursorStyleCore style, const int32_t eventId)

@@ -484,7 +484,7 @@ bool GestureEventHub::IsAllowedDrag(RefPtr<EventHub> eventHub)
             return false;
         }
     } else {
-        if (frameNode->IsUserSet()) {
+        if (frameNode->IsCustomerSet()) {
             return false;
         }
         if (!eventHub->HasOnDragStart() && !pattern->DefaultSupportDrag()) {
@@ -1033,7 +1033,7 @@ void GestureEventHub::OnDragStart(const GestureEvent& info, const RefPtr<Pipelin
     CHECK_NULL_VOID(overlayManager);
     if (!overlayManager->GetIsOnAnimation()) {
         if (dragEventActuator_ != nullptr) {
-            dragEventActuator_->SetIsNotInPreviewState(true);
+            dragEventActuator_->SetIsNotInPreviewState(!overlayManager->GetHasPixelMap());
         }
     }
     RefPtr<PixelMap> pixelMapDuplicated = GetPreScaledPixelMapIfExist(scale, pixelMap);
@@ -1084,6 +1084,11 @@ void GestureEventHub::OnDragStart(const GestureEvent& info, const RefPtr<Pipelin
         }
         TAG_LOGW(AceLogTag::ACE_DRAG, "Start drag failed, return value is %{public}d", ret);
         return;
+    }
+    if (!isSwitchToSubWindow && overlayManager->GetHasPixelMap() && dragEventActuator_ != nullptr &&
+        !dragEventActuator_->GetIsNotInPreviewState()) {
+        pipeline->FlushSyncGeometryNodeTasks();
+        dragDropManager->DoDragStartAnimation(overlayManager, info, false);
     }
     if (isSwitchToSubWindow && subWindowOverlayManager) {
         std::vector<GatherNodeChildInfo> gatherNodeChildrenInfo;

@@ -579,7 +579,10 @@ void DragDropManager::TransDragWindowToDragFwk(int32_t windowContainerId)
         return;
     }
     TAG_LOGI(AceLogTag::ACE_DRAG, "TransDragWindowToDragFwk is %{public}d", isDragFwkShow_);
-    InteractionInterface::GetInstance()->SetDragWindowVisible(true);
+    auto ret = InteractionInterface::GetInstance()->SetDragWindowVisible(true);
+    if (ret != 0) {
+        return;
+    }
     isDragFwkShow_ = true;
     menuWrapperNode_ = nullptr;
     auto overlayManager = GetDragAnimationOverlayManager(windowContainerId);
@@ -1005,9 +1008,10 @@ void DragDropManager::RequireSummary()
     ret = InteractionInterface::GetInstance()->GetDragExtraInfo(extraInfo);
     if (ret != 0) {
         TAG_LOGI(AceLogTag::ACE_DRAG, "GetExtraInfo: Interaction GetExtraInfo failed: %{public}d", ret);
+    } else if (!extraInfo.empty()) {
+        extraInfo_ = extraInfo;
     }
     previewRect_ = Rect(-1, -1, -1, -1);
-    extraInfo_ = extraInfo;
     summaryMap_ = summary;
 }
 
@@ -1588,7 +1592,16 @@ bool DragDropManager::GetDragPreviewInfo(const RefPtr<OverlayManager>& overlayMa
 
 bool DragDropManager::IsNeedDoDragMoveAnimate(const PointerEvent& pointerEvent)
 {
-    if (!(IsNeedDisplayInSubwindow() || isDragWithContextMenu_) || isDragFwkShow_) {
+    bool needSubwindowOrMenu = IsNeedDisplayInSubwindow() || isDragWithContextMenu_;
+    bool hasMainOverlayPixelMap = false;
+    if (!needSubwindowOrMenu) {
+        auto pipeline = PipelineContext::GetCurrentContext();
+        if (pipeline) {
+            auto overlayManager = pipeline->GetOverlayManager();
+            hasMainOverlayPixelMap = overlayManager && overlayManager->GetHasPixelMap();
+        }
+    }
+    if ((!needSubwindowOrMenu && !hasMainOverlayPixelMap) || isDragFwkShow_) {
         return false;
     }
     auto x = pointerEvent.GetPoint().GetX();
@@ -1764,10 +1777,14 @@ void DragDropManager::DoDragStartAnimation(
         return;
     }
     CHECK_NULL_VOID(overlayManager);
-    if (!(GetDragPreviewInfo(overlayManager, info_)) ||
-        (!IsNeedDisplayInSubwindow() && !isSubwindowOverlay && !isDragWithContextMenu_)) {
+    bool hasDragPreviewInfo = GetDragPreviewInfo(overlayManager, info_);
+    bool needDisplayAnimation = IsNeedDisplayInSubwindow() || isSubwindowOverlay || isDragWithContextMenu_;
+    if (!hasDragPreviewInfo || !needDisplayAnimation) {
         if (isDragWithContextMenu_) {
             UpdateDragPreviewScale();
+            isDragFwkShow_ = false;
+        } else if (!isSubwindowOverlay && overlayManager->GetHasPixelMap()) {
+            // Non-subwindow preview still has a pixelmap; allow move animation path.
             isDragFwkShow_ = false;
         }
         return;

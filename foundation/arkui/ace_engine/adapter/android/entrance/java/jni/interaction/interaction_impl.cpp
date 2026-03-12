@@ -81,6 +81,10 @@ int32_t InteractionImpl::StartDrag(
     RegisterDragWindow();
     SetSVGFilePath();
     std::shared_ptr<Keels::Rosen::Window> window = GetDragWindow();
+    if (!window) {
+        g_dragging = true;
+        return 0;
+    }
     surfaceNodeListener_ = new SurfaceNodeListener(window, dragData);
     window->RegisterSurfaceNodeListener(surfaceNodeListener_);
     window->ShowWindow();
