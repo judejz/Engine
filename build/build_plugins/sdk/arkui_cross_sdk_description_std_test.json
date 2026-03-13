@@ -78,6 +78,15 @@
                 "windows",
                 "darwin"
             ]
+        },
+        {
+            "install_dir": "keels/engine/lib/arkui/arch_type",
+            "module_label": "//foundation/arkui/ace_engine/test/unittest/bridge:framework_bridge_unittest",
+            "target_os": [
+                "linux",
+                "windows",
+                "darwin"
+            ]
         }
     ],
     "ios": [
@@ -87,12 +96,28 @@
             "target_os": [
                 "darwin"
             ]
+        },
+        {
+            "install_dir": "keels/engine/framework/arkui/arch_type",
+            "module_label": "//foundation/arkui/ace_engine/test/unittest/bridge:framework_bridge_unittest",
+            "target_os": [
+                "darwin"
+            ]
         }
     ],
     "ohos_keels": [
         {
             "install_dir": "keels/engine/lib/arkui/arch_type",
             "module_label": "//foundation/arkui/ace_engine/test/unittest/base:framework_base_unittest",
+            "target_os": [
+                "linux",
+                "windows",
+                "darwin"
+            ]
+        },
+        {
+            "install_dir": "keels/engine/lib/arkui/arch_type",
+            "module_label": "//foundation/arkui/ace_engine/test/unittest/bridge:framework_bridge_unittest",
             "target_os": [
                 "linux",
                 "windows",

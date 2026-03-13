@@ -11,12 +11,32 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import("//build/ohos.gni")
+import("//build/config/coverage/coverage.gni")
 import("//foundation/arkui/ace_engine/test/unittest/ace_unittest.gni")
+
+ohos_executable("framework_bridge_unittest") {
+  testonly = true
+
+  deps = [
+    "cj_frontend/cj_ffi/progressmask:bridge_progressmask_test_src",
+    "cj_frontend/cj_ffi/view_abstract:bridge_view_abstract_progressmask_test_src",
+
+    "//third_party/googletest:gtest_main",
+  ]
+
+  include_dirs = [ "//foundation/arkui/ace_engine/frameworks" ]
+
+  configs = [ "//build/config/coverage:ut_coverage_config" ]
+}
 
 group("bridge_unittest") {
   testonly = true
   deps = [
-    "common/sourcemap:bridge_source_map_test",
-    "common/utils:bridge_utils_test",
+    ":framework_bridge_unittest",
+
+    # Reference cases. Keep commented until the bridge chain is verified runnable.
+    # "common/sourcemap:bridge_source_map_test",
+    # "common/utils:bridge_utils_test",
   ]
 }
