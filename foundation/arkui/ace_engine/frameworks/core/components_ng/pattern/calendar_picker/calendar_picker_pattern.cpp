@@ -23,6 +23,7 @@
 #ifdef CONTAINER_MODAL_SUPPORTED
 #include "core/components_ng/pattern/container_modal/container_modal_pattern.h"
 #endif
+#include "core/components_ng/pattern/dialog/dialog_pattern.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"

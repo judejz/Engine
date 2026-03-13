@@ -91,7 +91,7 @@ public class StageApplicationDelegate {
 
     private static final String KEELS_LIBS = "/keels/libs/";
 
-    private static final String KEELS_LIB_NAME = "/libkeels_android.so";
+    private static final String KEELS_LIB_NAME = "/libohos_app_cangjie_entry.so";
 
     private static final String ARCH_ARM64 = "arm64-v8a";
 

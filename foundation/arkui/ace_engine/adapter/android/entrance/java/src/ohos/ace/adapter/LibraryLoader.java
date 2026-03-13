@@ -25,7 +25,7 @@ import android.os.Trace;
 public final class LibraryLoader {
     private static final String LOG_TAG = "LibraryLoader";
 
-    private static final String ANDROID_LIB_NAME = "keels_android";
+    private static final String ANDROID_LIB_NAME = "ohos_app_cangjie_entry";
 
     private static final Object JNI_LOAD_LOCK = new Object();
 
