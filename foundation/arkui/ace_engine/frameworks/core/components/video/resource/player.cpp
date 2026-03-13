@@ -39,6 +39,7 @@ const char PLAYER_PARAM_ISTEXTURE[] = "isTexture";
 const char PLAYER_METHOD_INIT[] = "init";
 const char PLAYER_METHOD_GETPOSITION[] = "getposition";
 const char PLAYER_METHOD_START[] = "start";
+const char PLAYER_METHOD_RECOVER_START[] = "recoverstart";
 const char PLAYER_METHOD_PAUSE[] = "pause";
 const char PLAYER_METHOD_SEEKTO[] = "seekto";
 const char PLAYER_METHOD_STOP[] = "stop";
@@ -52,6 +53,7 @@ const char PLAYER_METHOD_SETSURFACE[] = "setsurface";
 const char PLAYER_METHOD_UPDATERESOURCE[] = "updateresource";
 
 const char PLAYER_EVENT_PREPARED[] = "prepared";
+const char PLAYER_EVENT_ERROR[] = "error";
 const char PLAYER_EVENT_COMPLETION[] = "completion";
 const char PLAYER_EVENT_SEEKCOMPLETE[] = "seekcomplete";
 const char PLAYER_EVENT_ONPLAYSTATUS[] = "onplaystatus";
@@ -120,6 +122,13 @@ void Player::CreatePlayer(const std::function<void(int64_t)>& onCreate)
             }
         });
     resRegister->RegisterEvent(
+        MakeEventHash(PLAYER_EVENT_ERROR), [weak = WeakClaim(this)](const std::string& param) {
+            auto player = weak.Upgrade();
+            if (player) {
+                player->OnError(PLAYER_ERROR_CODE_FILEINVALID, PLAYER_ERROR_MSG_FILEINVALID);
+            }
+        });
+    resRegister->RegisterEvent(
         MakeEventHash(PLAYER_EVENT_COMPLETION), [weak = WeakClaim(this)](const std::string& param) {
             auto player = weak.Upgrade();
             if (player) {
@@ -155,6 +164,8 @@ void Player::CreatePlayer(const std::function<void(int64_t)>& onCreate)
 
 void Player::InitPlay()
 {
+    playMethod_ = MakeMethodHash(PLAYER_METHOD_START);
+    recoverStartMethod_ = MakeMethodHash(PLAYER_METHOD_RECOVER_START);
     std::stringstream paramStream;
     paramStream << PLAYER_PARAM_SRC << PARAM_EQUALS << src_ << PARAM_AND << PLAYER_PARAM_ISMUTE << PARAM_EQUALS
                 << (isMute_ ? 1 : 0) << PARAM_AND << PLAYER_PARAM_ISAUTOPLAY << PARAM_EQUALS << (isAutoPlay_ ? 1 : 0);
@@ -218,6 +229,7 @@ void Player::OnPrepared(const std::string& param)
     }
     getCurrentPosMethod_ = MakeMethodHash(PLAYER_METHOD_GETPOSITION);
     playMethod_ = MakeMethodHash(PLAYER_METHOD_START);
+    recoverStartMethod_ = MakeMethodHash(PLAYER_METHOD_RECOVER_START);
     pauseMethod_ = MakeMethodHash(PLAYER_METHOD_PAUSE);
     seekMethod_ = MakeMethodHash(PLAYER_METHOD_SEEKTO);
     stopMethod_ = MakeMethodHash(PLAYER_METHOD_STOP);
@@ -250,6 +262,9 @@ void Player::OnCompletion(const std::string& param)
 void Player::OnSeekComplete(const std::string& param)
 {
     currentPos_ = static_cast<uint32_t>(GetIntParam(param, PLAYER_PARAM_CURRENTPOS));
+    if (!onSeekDoneListener_.empty()) {
+        onSeekDoneListener_.back()(currentPos_);
+    }
     if (!onCurrentPosListener_.empty()) {
         onCurrentPosListener_.back()(currentPos_);
     }
@@ -323,6 +338,18 @@ void Player::Start()
     });
 }
 
+void Player::RecoverAndStart()
+{
+    CallResRegisterMethod(recoverStartMethod_, PARAM_NONE, [weak = WeakClaim(this)](std::string& result) {
+        auto player = weak.Upgrade();
+        if (player) {
+            if (!player->IsResultSuccess(result)) {
+                player->OnError(PLAYER_ERROR_CODE_FILEINVALID, PLAYER_ERROR_MSG_FILEINVALID);
+            }
+        }
+    });
+}
+
 void Player::OnStarted()
 {
     isPlaying_ = true;
@@ -391,6 +418,7 @@ void Player::UnregisterEvent()
         return;
     }
     resRegister->UnregisterEvent(MakeEventHash(PLAYER_EVENT_PREPARED));
+    resRegister->UnregisterEvent(MakeEventHash(PLAYER_EVENT_ERROR));
     resRegister->UnregisterEvent(MakeEventHash(PLAYER_EVENT_COMPLETION));
     resRegister->UnregisterEvent(MakeEventHash(PLAYER_EVENT_SEEKCOMPLETE));
     resRegister->UnregisterEvent(MakeEventHash(PLAYER_EVENT_ONPLAYSTATUS));
@@ -503,6 +531,30 @@ void Player::OnAddCurrentPosListener(CurrentPosListener&& listener)
     onCurrentPosListener_.push_back(std::move(listener));
 }
 
+void Player::AddSeekDoneListener(SeekDoneListener&& listener)
+{
+    auto context = context_.Upgrade();
+    if (!context) {
+        LOGE("fail to get context");
+        return;
+    }
+
+    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+    platformTaskExecutor.PostTask(
+        [weak = WeakClaim(this), listener = std::move(listener)]() mutable {
+            auto player = weak.Upgrade();
+            if (player) {
+                player->OnAddSeekDoneListener(std::move(listener));
+            }
+        },
+        "ArkUIVideoAddSeekDoneListener");
+}
+
+void Player::OnAddSeekDoneListener(SeekDoneListener&& listener)
+{
+    onSeekDoneListener_.push_back(std::move(listener));
+}
+
 void Player::AddCompletionListener(CompletionListener&& listener)
 {
     auto context = context_.Upgrade();
@@ -589,6 +641,7 @@ void Player::OnPopListener()
     onPreparedListener_.pop_back();
     onPlayStatusListener_.pop_back();
     onCurrentPosListener_.pop_back();
+    onSeekDoneListener_.pop_back();
     onCompletionListener_.pop_back();
     if (!onCurrentPosListener_.empty()) {
         onCurrentPosListener_.back()(currentPos_);

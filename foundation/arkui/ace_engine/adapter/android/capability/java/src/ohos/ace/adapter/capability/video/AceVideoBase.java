@@ -133,6 +133,29 @@ public abstract class AceVideoBase {
         };
         callMethodMap.put(VIDEO_FLAG + id + METHOD + PARAM_EQUALS + "start" + PARAM_BEGIN, callStart);
 
+        IAceOnCallResourceMethod callRecoverStart = new IAceOnCallResourceMethod() {
+
+            /**
+             * This is called to recover and start player after error.
+             *
+             * @param param
+             * @return unused
+             */
+            public String onCall(Map<String, String> param) {
+                runAsync(new InnerProcessor(param) {
+
+                    /**
+                     * This is called to recover and start player after error.
+                     */
+                    public void run() {
+                        recoverStart(param);
+                    }
+                });
+                return "";
+            }
+        };
+        callMethodMap.put(VIDEO_FLAG + id + METHOD + PARAM_EQUALS + "recoverstart" + PARAM_BEGIN, callRecoverStart);
+
         IAceOnCallResourceMethod callPause = new IAceOnCallResourceMethod() {
 
             /**
@@ -483,6 +506,14 @@ public abstract class AceVideoBase {
      * @return result of call.
      */
     public abstract String pause(Map<String, String> params);
+
+    /**
+     * This is called to recover and start player after error.
+     *
+     * @param params is param map.
+     * @return result of call.
+     */
+    public abstract String recoverStart(Map<String, String> params);
 
     /**
      * This is called to stop player.

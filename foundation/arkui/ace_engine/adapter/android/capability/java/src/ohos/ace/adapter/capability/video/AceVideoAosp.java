@@ -63,6 +63,8 @@ public class AceVideoAosp extends AceVideoBase
 
     private static final String HAP_SCHEME = "/";
 
+    private static final String RESOURCE_MEDIA_PATH_PREFIX = "resources/base/media/";
+
     private static final String KEY_ISTEXTURE = "isTexture";
 
     private static final String INSTANCE_SEPARATOR = ":";
@@ -123,6 +125,8 @@ public class AceVideoAosp extends AceVideoBase
     private boolean isTexture= false;
 
     private boolean isStoped = false;
+
+    private boolean isErrorState = false;
 
     public enum PlayState {
         IDLE,
@@ -207,6 +211,10 @@ public class AceVideoAosp extends AceVideoBase
         return param;
     }
 
+    private boolean isMediaResourcePath(String param) {
+        return param.startsWith(RESOURCE_MEDIA_PATH_PREFIX);
+    }
+
     private boolean setDataSource(String param) {
         ALog.i(LOG_TAG, "setDataSource param:" + param);
         if (param == null || param.isEmpty()) {
@@ -221,8 +229,8 @@ public class AceVideoAosp extends AceVideoBase
         try {
             if (param.startsWith(FILE_SCHEME)) {
                 mediaPlayer.setDataSource(param.substring(FILE_SCHEME.length()));
-            } else if (param.startsWith(HAP_SCHEME)) {
-                return setDataSourceWithFd(param);
+            } else if (isMediaResourcePath(param)) {
+                return setDataSourceWithFd(HAP_SCHEME + param);
             } else {
                 mediaPlayer.setDataSource(param);
             }
@@ -258,6 +266,7 @@ public class AceVideoAosp extends AceVideoBase
                 mediaPlayer.setOnBufferingUpdateListener(this);
                 mediaPlayer.prepareAsync();
                 state = PlayState.PREPARED;
+                isErrorState = false;
             } catch (IllegalStateException ignored) {
                 ALog.e(LOG_TAG, "initMediaPlayer failed, IllegalStateException.");
                 reset();
@@ -274,6 +283,7 @@ public class AceVideoAosp extends AceVideoBase
         ALog.i(LOG_TAG, "onPrepared");
         mediaPlayerLock.lock();
         try {
+            isErrorState = false;
             if (isStoped && state == PlayState.STOPPED) {
                 mediaPlayer.stop();
                 ALog.e(LOG_TAG, "media player is STOPPED.");
@@ -383,7 +393,8 @@ public class AceVideoAosp extends AceVideoBase
 
     @Override
     public boolean onError(MediaPlayer mp, int what, int extra) {
-        ALog.i(LOG_TAG, "onError");
+        ALog.i(LOG_TAG, "onError what:" + what + " extra:" + extra);
+        isErrorState = true;
         runOnUIThread(
             new Runnable() {
 
@@ -396,21 +407,7 @@ public class AceVideoAosp extends AceVideoBase
             });
 
         setKeepScreenOn(false);
-
-        runAsync(() -> {
-            mediaPlayerLock.lock();
-            isNeedResume = true;
-            try {
-                reset();
-                if (!resume()) {
-                    ALog.w(LOG_TAG, "media player resume failed.");
-                    reset();
-                }
-            } finally {
-                mediaPlayerLock.unlock();
-            }
-        });
-        return false;
+        return true;
     }
 
     @Override
@@ -502,6 +499,20 @@ public class AceVideoAosp extends AceVideoBase
         state = PlayState.STARTED;
         setKeepScreenOn(true);
         return SUCCESS;
+    }
+
+    @Override
+    public String recoverStart(Map<String, String> params) {
+        ALog.i(LOG_TAG, "recoverStart param:" + params);
+        if (!isErrorState) {
+            return start(params);
+        }
+        mediaPlayerLock.lock();
+        try {
+            return recoverFromErrorForStartLocked() ? SUCCESS : FAIL;
+        } finally {
+            mediaPlayerLock.unlock();
+        }
     }
 
     @Override
@@ -1007,6 +1018,23 @@ public class AceVideoAosp extends AceVideoBase
         return true;
     }
 
+    private boolean recoverFromErrorForStartLocked() {
+        reset();
+        isNeedResume = true;
+        isResumePlaying = true;
+        isPaused = false;
+        isStoped = false;
+        isErrorState = false;
+        if (!resume()) {
+            ALog.e(LOG_TAG, "recoverFromErrorForStartLocked failed.");
+            isNeedResume = false;
+            isResumePlaying = false;
+            isErrorState = true;
+            return false;
+        }
+        return true;
+    }
+
     private boolean setDataSourceWithFd(String param) {
         AssetManager assetManage = context.getAssets();
         if (assetManage == null) {
@@ -1017,7 +1045,7 @@ public class AceVideoAosp extends AceVideoBase
         try {
             if (stageMode) {
                 try {
-                    String filePath = "keels" + File.separator + moduleName + File.separator + "ets" + param;
+                    String filePath = "keels" + File.separator + moduleName + param;
                     ALog.i(LOG_TAG, "setDataSourc hapPath:" + filePath);
                     assetFd = assetManage.openFd(filePath);
                 } catch (IOException ignored) {

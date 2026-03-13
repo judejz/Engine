@@ -36,6 +36,7 @@
 #define KEY_ISTEXTURE   @"isTexture"
 #define FILE_SCHEME     @"file://"
 #define HAP_SCHEME      @"/"
+#define RESOURCE_MEDIA_PATH_PREFIX @"resources/base/media/"
 #define SECOND_TO_MSEC  (1000)
 
 typedef enum : NSUInteger {
@@ -72,6 +73,7 @@ typedef enum : NSUInteger {
 
 @property (nonatomic, assign) BOOL isTexture;
 @property (nonatomic, assign) BOOL backgroundPause;
+@property (nonatomic, assign) BOOL pendingStartAfterPrepare;
 @property (nonatomic, assign) PlayState state;
 @end
 
@@ -93,6 +95,7 @@ typedef enum : NSUInteger {
         self.isMute = false;
         self.isAutoPlay = false;
         self.isLoop = false;
+        self.pendingStartAfterPrepare = false;
 
         _callSyncMethodMap = [[NSMutableDictionary alloc] init];
         [self initEventCallback];
@@ -133,6 +136,21 @@ typedef enum : NSUInteger {
 
     NSString *start_method_hash = [self method_hashFormat:@"start"];
     [self.callSyncMethodMap setObject:[start_callback copy] forKey:start_method_hash];
+
+    IAceOnCallSyncResourceMethod recover_start_callback = ^NSString *(NSDictionary * param){
+        NSLog(@"AceVideo: recoverStartPlay");
+        __strong __typeof(weakSelf)strongSelf = weakSelf;
+        if (strongSelf) {
+            [strongSelf recoverStartPlay];
+            return SUCCESS;
+        } else {
+            NSLog(@"AceVideo: recoverStartPlay fail");
+            return FAIL;
+        }
+    };
+
+    NSString *recover_start_method_hash = [self method_hashFormat:@"recoverstart"];
+    [self.callSyncMethodMap setObject:[recover_start_callback copy] forKey:recover_start_method_hash];
 
     // pause callback 
     NSString *pause_method_hash = [self method_hashFormat:@"pause"];
@@ -325,6 +343,12 @@ typedef enum : NSUInteger {
 {
     NSLog(@"AceVideo: player_ startPlay");
     if (self.player_) {
+        AVPlayerItem *item = self.player_.currentItem;
+        if (item && item.status != AVPlayerItemStatusReadyToPlay) {
+            self.pendingStartAfterPrepare = true;
+            [self showAvPlayerlayer];
+            return;
+        }
         if (self.state == STOPPED) {
             [self updatePalyerItem];
         } else {
@@ -338,11 +362,33 @@ typedef enum : NSUInteger {
         [self showAvPlayerlayer];
         [self.player_ play];
         self.state = STARTED;
+        self.pendingStartAfterPrepare = false;
 
         if (self.player_.rate != self.speed) {
             [self updateSpeed:self.speed];
         }
     }
+}
+
+- (void)recoverStartPlay
+{
+    NSLog(@"AceVideo: player_ recoverStartPlay");
+    if (!self.player_) {
+        return;
+    }
+    AVPlayerItem *item = self.player_.currentItem;
+    if (item && item.status == AVPlayerItemStatusFailed) {
+        self.pendingStartAfterPrepare = true;
+        item = [self updatePalyerItem];
+        if (!item) {
+            NSLog(@"AceVideo: restart prepare failed");
+            return;
+        }
+        [self.player_ setMuted:self.isMute];
+        [self showAvPlayerlayer];
+        return;
+    }
+    [self startPlay];
 }
 
 - (void)replay {
@@ -356,6 +402,7 @@ typedef enum : NSUInteger {
     if(self.state == STOPPED){
         return;
     }
+    self.pendingStartAfterPrepare = false;
     if (self.player_) {
         [self.player_ pause];
         self.state = PAUSED;
@@ -364,6 +411,7 @@ typedef enum : NSUInteger {
 
 - (void)stop
 {
+    self.pendingStartAfterPrepare = false;
     if (self.player_) {
         [self.player_ pause];
         self.state = STOPPED;
@@ -399,6 +447,8 @@ typedef enum : NSUInteger {
 - (void)setVolume:(float)volume
 {
     if (self.player_) {
+        self.isMute = (volume <= 0.0f);
+        [self.player_ setMuted:self.isMute];
         [self.player_ setVolume:volume];
     }
 }
@@ -452,6 +502,9 @@ typedef enum : NSUInteger {
             AceTexture *texture = (AceTexture*)[AceTextureHolder getTextureWithId:self.surfaceId
                 inceId:self.instanceId];
             self.renderTexture = texture;
+            if (self.player_ && self.player_.currentItem && self.renderTexture) {
+                [self attachVideoOutputIfNeeded:self.player_.currentItem];
+            }
         } else{
             NSLog(@"AceVideo: setSurface id:%ld", self.surfaceId);
             AceSurfaceView * surfaceView = (AceSurfaceView *)[AceSurfaceHolder getLayerWithId:self.surfaceId
@@ -468,6 +521,18 @@ typedef enum : NSUInteger {
         return FAIL;
     }
     return SUCCESS;
+}
+
+- (void)attachVideoOutputIfNeeded:(AVPlayerItem *)item
+{
+    if (!item || !self.renderTexture) {
+        return;
+    }
+    if (![item.outputs containsObject:self.renderTexture.videoOutput]) {
+        [item addOutput:self.renderTexture.videoOutput];
+    }
+    [self.renderTexture refreshPixelBuffer];
+    [self.displayLink addToRunLoop:[NSRunLoop mainRunLoop] forMode:NSRunLoopCommonModes];
 }
 
 /// ios Fix display order issues
@@ -526,6 +591,18 @@ typedef enum : NSUInteger {
 {
     NSLog(@"AceVideo: setDataSource param:%@",param);
     @try {
+        if ([param hasPrefix:RESOURCE_MEDIA_PATH_PREFIX]) {
+            NSString *bundlePath = [[StageAssetManager assetManager] getBundlePath];
+            if (!bundlePath) {
+                NSLog(@"AceVideo: setDataSource null assetManager");
+                return false;
+            }
+            NSString *fileSystemPath = [NSString stringWithFormat:@"%@/%@/%@", bundlePath, self.moudleName, param];
+            NSURL *filePath = [NSURL fileURLWithPath:fileSystemPath];
+            NSLog(@"AceVideo: setDataSourc resource media path:%@", filePath.absoluteString);
+            self.url = filePath;
+            return true;
+        }
         param = [param
             stringByAddingPercentEncodingWithAllowedCharacters:[NSCharacterSet URLQueryAllowedCharacterSet]];
         NSURL *url_ = [NSURL URLWithString:param];
@@ -688,6 +765,9 @@ typedef enum : NSUInteger {
             case AVPlayerItemStatusReadyToPlay:
             {
                 [self setPrepare:object];
+                if (self.pendingStartAfterPrepare && [self.player_.currentItem isEqual:playerItem]) {
+                    [self startPlay];
+                }
             }
                 break;
             default:
@@ -743,10 +823,7 @@ typedef enum : NSUInteger {
             return;
         }
         if (_isTexture && self.renderTexture) {
-            AVPlayerItem* item = (AVPlayerItem*)object;
-            [item addOutput:self.renderTexture.videoOutput];
-            [self.renderTexture refreshPixelBuffer];
-            [self.displayLink addToRunLoop:[NSRunLoop mainRunLoop] forMode:NSRunLoopCommonModes];
+            [self attachVideoOutputIfNeeded:(AVPlayerItem*)object];
         }
         if (self.isAutoPlay && setAutoPlay) {
             [self startPlay];
