@@ -16,11 +16,42 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_ELLIPSE_MODEL_NG_CPP
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_ELLIPSE_MODEL_NG_CPP
 
+#include "core/components_ng/pattern/shape/ellipse_model_ng.h"
+
+#include <mutex>
+#include <memory>
+
+#include "core/common/container.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
-#include "core/components_ng/pattern/shape/ellipse_model_ng.h"
 #include "core/components_ng/pattern/shape/ellipse_pattern.h"
+#include "core/components_ng/pattern/shape/ellipse_model.h"
 #include "core/components_v2/inspector/inspector_constants.h"
+
+namespace Keels::Ace {
+
+std::unique_ptr<EllipseModel> EllipseModel::instance_ = nullptr;
+std::mutex EllipseModel::mutex_;
+
+EllipseModel* EllipseModel::GetInstance()
+{
+    static std::once_flag flag;
+    std::call_once(flag, []() {
+#ifdef NG_BUILD
+        instance_.reset(new NG::EllipseModelNG());
+#else
+        if (Container::IsCurrentUseNewPipeline()) {
+            instance_.reset(new NG::EllipseModelNG());
+        } else {
+            // Ellipse only supports NG pipeline
+            instance_.reset(new NG::EllipseModelNG());
+        }
+#endif
+    });
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
 
 namespace Keels::Ace::NG {
 

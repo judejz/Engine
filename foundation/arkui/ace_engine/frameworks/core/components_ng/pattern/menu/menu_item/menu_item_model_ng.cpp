@@ -23,7 +23,32 @@
 #include "core/components_ng/pattern/menu/menu_item/menu_item_layout_property.h"
 #include "core/components_ng/pattern/menu/menu_item/menu_item_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
+#include "core/common/container.h"
 #include "core/pipeline/pipeline_base.h"
+
+namespace Keels::Ace {
+
+std::unique_ptr<MenuItemModel> MenuItemModel::instance_ = nullptr;
+
+MenuItemModel* MenuItemModel::GetInstance()
+{
+    static std::once_flag flag;
+    std::call_once(flag, []() {
+#ifdef NG_BUILD
+        instance_.reset(new NG::MenuItemModelNG());
+#else
+        if (Container::IsCurrentUseNewPipeline()) {
+            instance_.reset(new NG::MenuItemModelNG());
+        } else {
+            // Framework implementation not available for MenuItem
+            instance_.reset(new NG::MenuItemModelNG());
+        }
+#endif
+    });
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
 
 namespace Keels::Ace::NG {
 void MenuItemModelNG::Create(const RefPtr<UINode>& customNode)
