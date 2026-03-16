@@ -19,6 +19,7 @@
 
 #include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/matrix4/cj_matrix4_ffi.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_progressmask_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_pixel_unit_convert_ffi.h"
 #include "bridge/common/utils/utils.h"
 #include "core/common/container.h"
@@ -1171,6 +1172,16 @@ void FfiOHOSAceFrameworkViewAbstractSetMaskByShape(int64_t shapeId)
     } else {
         LOGI("set mask error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
     }
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetMaskByProgressMask(int64_t progressId)
+{
+    auto nativeMask = FFIData::GetData<NativeProgressMask>(progressId);
+    if (nativeMask == nullptr) {
+        LOGI("set mask error, Cannot get NativeProgressMask by id: %{public}" PRId64, progressId);
+        return;
+    }
+    ViewAbstractModel::GetInstance()->SetProgressMask(nativeMask->GetProgressMask());
 }
 
 void FfiOHOSAceFrameworkViewAbstractPop()
