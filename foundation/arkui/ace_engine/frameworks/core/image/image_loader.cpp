@@ -27,6 +27,7 @@
 
 #include "base/memory/ace_type.h"
 #include "base/utils/resource_configuration.h"
+#include "base/utils/source_path_helper.h"
 #include "base/utils/system_properties.h"
 #include "core/common/resource/resource_configuration.h"
 #include "core/common/resource/resource_manager.h"
@@ -380,12 +381,7 @@ std::shared_ptr<RSData> AssetImageLoader::LoadImageData(
         return nullptr;
     }
 
-    std::string assetSrc(src);
-    if (assetSrc[0] == '/') {
-        assetSrc = assetSrc.substr(1); // get the asset src without '/'.
-    } else if (assetSrc[0] == '.' && assetSrc.size() > 2 && assetSrc[1] == '/') {
-        assetSrc = assetSrc.substr(2); // get the asset src without './'.
-    }
+    std::string assetSrc = SourcePathHelper::NormalizeAssetPath(src);
     auto pipelineContext = context.Upgrade();
     if (!pipelineContext) {
         TAG_LOGW(AceLogTag::ACE_IMAGE, "invalid pipeline context");
@@ -419,12 +415,7 @@ std::string AssetImageLoader::LoadJsonData(const std::string& src, const WeakPtr
         return "";
     }
 
-    std::string assetSrc(src);
-    if (assetSrc[0] == '/') {
-        assetSrc = assetSrc.substr(1); // get the asset src without '/'.
-    } else if (assetSrc[0] == '.' && assetSrc.size() > 2 && assetSrc[1] == '/') {
-        assetSrc = assetSrc.substr(2); // get the asset src without './'.
-    }
+    std::string assetSrc = SourcePathHelper::NormalizeAssetPath(src);
     auto pipelineContext = context.Upgrade();
     if (!pipelineContext) {
         return "";

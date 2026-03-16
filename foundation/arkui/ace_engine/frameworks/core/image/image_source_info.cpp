@@ -17,6 +17,7 @@
 
 #include <regex>
 
+#include "base/utils/source_path_helper.h"
 #include "base/utils/string_utils.h"
 #include "core/common/container.h"
 #include "core/pipeline_ng/pipeline_context.h"
@@ -96,13 +97,11 @@ SrcType ImageSourceInfo::ResolveURIType(const std::string& uri)
     if (uri.empty()) {
         return SrcType::UNSUPPORTED;
     }
-    auto iter = uri.find_first_of(':');
-    if (iter == std::string::npos) {
+    if (SourcePathHelper::IsAssetPath(uri)) {
         return SrcType::ASSET;
     }
-    std::string head = uri.substr(0, iter);
-    std::transform(head.begin(), head.end(), head.begin(), [](unsigned char c) { return std::tolower(c); });
-    if (head == "http" || head == "https") {
+    std::string head = SourcePathHelper::GetScheme(uri);
+    if (SourcePathHelper::IsHttpPath(uri)) {
         return SrcType::NETWORK;
     } else if (head == "file") {
         if (IsUriOfDataAbilityEncoded(uri, "^file://media/.*thumbnail.*$")) {
