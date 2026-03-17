@@ -15,9 +15,38 @@
 
 #include "core/components_ng/pattern/stepper/stepper_item_model_ng.h"
 
+#include <mutex>
+
+#include "core/common/container.h"
+#include "core/components_ng/pattern/stepper/stepper_item_model.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/stepper/stepper_item_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
+
+namespace Keels::Ace {
+
+std::unique_ptr<StepperItemModel> StepperItemModel::instance_ = nullptr;
+std::mutex StepperItemModel::mutex_;
+
+StepperItemModel* StepperItemModel::GetInstance()
+{
+    static std::once_flag flag;
+    std::call_once(flag, []() {
+#ifdef NG_BUILD
+        instance_.reset(new NG::StepperItemModelNG());
+#else
+        if (Container::IsCurrentUseNewPipeline()) {
+            instance_.reset(new NG::StepperItemModelNG());
+        } else {
+            // Framework implementation not available for StepperItem
+            instance_.reset(new NG::StepperItemModelNG());
+        }
+#endif
+    });
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
 
 namespace Keels::Ace::NG {
 
