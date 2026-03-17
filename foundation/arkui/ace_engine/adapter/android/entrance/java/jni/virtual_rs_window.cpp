@@ -471,21 +471,38 @@ std::shared_ptr<Window> Window::FindWindow(const std::string& name)
 
 std::shared_ptr<Window> Window::GetTopWindow(const std::shared_ptr<Keels::AbilityRuntime::Platform::Context>& context)
 {
-    LOGI("Window::GetTopWindow");
+    LOGD("Window::GetTopWindow start, inputContext=%p, windowMapSize=%zu", context.get(), windowMap_.size());
+    if (context == nullptr) {
+        LOGE("Window::GetTopWindow input context is null");
+    }
+    std::shared_ptr<Window> firstMainWindow = nullptr;
 
     auto iter = windowMap_.begin();
     while (iter != windowMap_.end()) {
         std::pair<uint32_t, std::shared_ptr<Window>> pair = iter->second;
         std::shared_ptr<Window> window = pair.second;
-        if (context.get() == window->GetContext().get() &&
-            window->GetType() != Keels::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW) {
+        if (window == nullptr) {
+            LOGE("Window::GetTopWindow skip null window, key=%s", iter->first.c_str());
+            iter++;
+            continue;
+        }
+        auto windowContext = window->GetContext();
+        auto windowType = window->GetType();
+        bool contextMatched = (context.get() == windowContext.get());
+        bool isSubWindow = (windowType == Keels::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW);
+        LOGD("Window::GetTopWindow candidate key=%s name=%s id=%u context=%p type=%u contextMatched=%d isSubWindow=%d",
+            iter->first.c_str(), window->GetWindowName().c_str(), window->GetWindowId(), windowContext.get(),
+            static_cast<uint32_t>(windowType), contextMatched, isSubWindow);
+
+        if (contextMatched && !isSubWindow) {
+            LOGD("Window::GetTopWindow success, name=%s id=%u", window->GetWindowName().c_str(), window->GetWindowId());
             return window;
         }
 
         iter++;
     }
 
-    LOGE("Window::GetTopWindow no window on forground");
+    LOGE("Window::GetTopWindow failed: no matched foreground window");
     return nullptr;
 }
 

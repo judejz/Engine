@@ -17,8 +17,32 @@
 
 #include <new>
 #include <parcel.h>
+#include "ability_delegator/ability_delegator_registry.h"
+#include "base/log/log.h"
+#include "base/utils/system_properties.h"
+#include "virtual_rs_window.h"
 #import <UIKit/UIKit.h>
 #import <sys/utsname.h>
+
+namespace {
+std::shared_ptr<Keels::AbilityRuntime::Platform::Context> GetTopAbilityContext(
+    const std::shared_ptr<Keels::AppExecFwk::AbilityDelegator>& delegator)
+{
+    if (delegator == nullptr) {
+        LOGE("GetTopAbilityContext failed: delegator is null");
+        return nullptr;
+    }
+    auto topAbility = delegator->GetCurrentTopAbility();
+    if (topAbility == nullptr) {
+        LOGE("GetTopAbilityContext failed: top ability is null");
+        return nullptr;
+    }
+    auto context = topAbility->context_.lock();
+    LOGI("GetTopAbilityContext topAbility name=%s fullName=%s instanceId=%d context=%p",
+        topAbility->name_.c_str(), topAbility->fullName_.c_str(), topAbility->instanceId_, context.get());
+    return context;
+}
+} // namespace
 
 
 namespace Keels::Rosen {
@@ -267,3 +291,141 @@ int32_t DisplayInfo::GetDevicePpi() const
 }
 
 } // namespace Keels::Rosen
+
+extern "C" ACE_EXPORT float KeelsUiTestGetDisplayDensity()
+{
+    Keels::Rosen::DisplayInfo displayInfo;
+    return displayInfo.GetDensityPixels();
+}
+
+extern "C" ACE_EXPORT int32_t KeelsUiTestGetDisplayRotation()
+{
+    Keels::Rosen::DisplayInfo displayInfo;
+    auto orientation = displayInfo.GetDisplayOrientation();
+    switch (orientation) {
+        case Keels::Rosen::DisplayOrientation::PORTRAIT:
+            return 0;
+        case Keels::Rosen::DisplayOrientation::LANDSCAPE:
+            return 1;
+        case Keels::Rosen::DisplayOrientation::PORTRAIT_INVERTED:
+            return 2;
+        case Keels::Rosen::DisplayOrientation::LANDSCAPE_INVERTED:
+            return 3;
+        default:
+            return 0;
+    }
+}
+
+extern "C" ACE_EXPORT int32_t KeelsUiTestGetDisplayWidth()
+{
+    Keels::Rosen::DisplayInfo displayInfo;
+    return displayInfo.GetWidth();
+}
+
+extern "C" ACE_EXPORT int32_t KeelsUiTestGetDisplayHeight()
+{
+    Keels::Rosen::DisplayInfo displayInfo;
+    return displayInfo.GetHeight();
+}
+
+extern "C" ACE_EXPORT void KeelsUiTestSetDisplayOrientation(int32_t rotation)
+{
+    LOGI("UiTestSetDisplayOrientation start, rotation=%d", rotation);
+    auto delegator = Keels::AppExecFwk::AbilityDelegatorRegistry::GetAbilityDelegator();
+    if (delegator == nullptr) {
+        LOGE("UiTestSetDisplayOrientation failed: delegator is null");
+        return;
+    }
+    auto context = GetTopAbilityContext(delegator);
+    if (context == nullptr) {
+        LOGE("UiTestSetDisplayOrientation top ability context is null, fallback to app context");
+        context = delegator->GetAppContext();
+    }
+    if (context == nullptr) {
+        LOGE("UiTestSetDisplayOrientation failed: all contexts are null");
+        return;
+    }
+    auto topWindow = Keels::Rosen::Window::GetTopWindow(context);
+    if (topWindow == nullptr) {
+        LOGE("UiTestSetDisplayOrientation failed: top window is null");
+        return;
+    }
+
+    Keels::Rosen::Orientation orientation = Keels::Rosen::Orientation::VERTICAL;
+    switch (rotation) {
+        case 0:
+            orientation = Keels::Rosen::Orientation::VERTICAL;
+            break;
+        case 1:
+            orientation = Keels::Rosen::Orientation::HORIZONTAL;
+            break;
+        case 2:
+            orientation = Keels::Rosen::Orientation::REVERSE_VERTICAL;
+            break;
+        case 3:
+            orientation = Keels::Rosen::Orientation::REVERSE_HORIZONTAL;
+            break;
+        default:
+            LOGE("UiTestSetDisplayOrientation invalid rotation=%d, fallback to VERTICAL", rotation);
+            orientation = Keels::Rosen::Orientation::VERTICAL;
+            break;
+    }
+    LOGI("UiTestSetDisplayOrientation apply orientation=%d", static_cast<int32_t>(orientation));
+    topWindow->SetRequestedOrientation(orientation);
+    LOGI("UiTestSetDisplayOrientation success");
+}
+
+extern "C" ACE_EXPORT void KeelsUiTestSetDisplayRotationEnabled(bool enabled)
+{
+    LOGI("UiTestSetDisplayRotationEnabled start, enabled=%d", static_cast<int32_t>(enabled));
+    auto delegator = Keels::AppExecFwk::AbilityDelegatorRegistry::GetAbilityDelegator();
+    if (delegator == nullptr) {
+        LOGE("UiTestSetDisplayRotationEnabled failed: delegator is null");
+        return;
+    }
+    auto context = GetTopAbilityContext(delegator);
+    if (context == nullptr) {
+        LOGE("UiTestSetDisplayRotationEnabled top ability context is null, fallback to app context");
+        context = delegator->GetAppContext();
+    }
+    if (context == nullptr) {
+        LOGE("UiTestSetDisplayRotationEnabled failed: all contexts are null");
+        return;
+    }
+    auto topWindow = Keels::Rosen::Window::GetTopWindow(context);
+    if (topWindow == nullptr) {
+        LOGE("UiTestSetDisplayRotationEnabled failed: top window is null");
+        return;
+    }
+
+    if (enabled) {
+        LOGI("UiTestSetDisplayRotationEnabled apply UNSPECIFIED");
+        topWindow->SetRequestedOrientation(Keels::Rosen::Orientation::UNSPECIFIED);
+        LOGI("UiTestSetDisplayRotationEnabled success");
+        return;
+    }
+
+    Keels::Rosen::Orientation orientation = Keels::Rosen::Orientation::VERTICAL;
+    int32_t rotation = KeelsUiTestGetDisplayRotation();
+    LOGI("UiTestSetDisplayRotationEnabled current rotation=%d", rotation);
+    switch (rotation) {
+        case 0:
+            orientation = Keels::Rosen::Orientation::VERTICAL;
+            break;
+        case 1:
+            orientation = Keels::Rosen::Orientation::HORIZONTAL;
+            break;
+        case 2:
+            orientation = Keels::Rosen::Orientation::REVERSE_VERTICAL;
+            break;
+        case 3:
+            orientation = Keels::Rosen::Orientation::REVERSE_HORIZONTAL;
+            break;
+        default:
+            orientation = Keels::Rosen::Orientation::VERTICAL;
+            break;
+    }
+    LOGI("UiTestSetDisplayRotationEnabled lock orientation=%d", static_cast<int32_t>(orientation));
+    topWindow->SetRequestedOrientation(orientation);
+    LOGI("UiTestSetDisplayRotationEnabled success");
+}
