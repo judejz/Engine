@@ -1551,9 +1551,13 @@ void VideoPattern::SetMethodCall()
 void VideoPattern::Start()
 {
     if (!mediaPlayer_ || !mediaPlayer_->IsMediaPlayerValid()) {
+        TAG_LOGI(AceLogTag::ACE_VIDEO, "[testvideo] VideoPattern::Start ignored invalid player");
         return;
     }
 
+    TAG_LOGI(AceLogTag::ACE_VIDEO,
+        "[testvideo] VideoPattern::Start isInErrorState=%{public}d isStop=%{public}d isPrepared=%{public}d",
+        isInErrorState_, isStop_, isPrepared_);
     if (!isInErrorState_ && isStop_ && mediaPlayer_->PrepareAsync() != 0) {
         TAG_LOGW(AceLogTag::ACE_VIDEO, "Player has not prepared");
         return;
@@ -1571,11 +1575,11 @@ void VideoPattern::Start()
             auto mediaPlayer = weak.Upgrade();
             CHECK_NULL_VOID(mediaPlayer);
             if (needRecover) {
-                TAG_LOGI(AceLogTag::ACE_VIDEO, "trigger mediaPlayer recover and play");
+                TAG_LOGI(AceLogTag::ACE_VIDEO, "[testvideo] VideoPattern::Start trigger RecoverAndPlay");
                 mediaPlayer->RecoverAndPlay();
                 return;
             }
-            TAG_LOGI(AceLogTag::ACE_VIDEO, "trigger mediaPlayer play");
+            TAG_LOGI(AceLogTag::ACE_VIDEO, "[testvideo] VideoPattern::Start trigger Play");
             mediaPlayer->Play();
         },
         "ArkUIVideoPlay");

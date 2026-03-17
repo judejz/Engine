@@ -294,7 +294,7 @@ int32_t MediaPlayerImpl::Play()
 int32_t MediaPlayerImpl::RecoverAndPlay()
 {
     CHECK_NULL_RETURN(player_, -1);
-    LOGI("Media player recover and play.");
+    LOGI("[testvideo] MediaPlayerImpl::RecoverAndPlay");
     player_->RecoverAndStart();
     return 0;
 }

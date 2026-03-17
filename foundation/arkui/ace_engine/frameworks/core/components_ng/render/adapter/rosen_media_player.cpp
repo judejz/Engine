@@ -101,17 +101,22 @@ bool RosenMediaPlayer::IsMediaPlayerValid()
 void RosenMediaPlayer::SetVolume(float leftVolume, float rightVolume)
 {
     CHECK_NULL_VOID(mediaPlayer_);
+    leftVolume_ = leftVolume;
+    rightVolume_ = rightVolume;
     mediaPlayer_->SetVolume(leftVolume, rightVolume);
 }
 
 void RosenMediaPlayer::SetMediaMuted(int32_t type, bool isMuted)
 {
     CHECK_NULL_VOID(mediaPlayer_);
+    (void)type;
+    isMuted_ = isMuted;
     mediaPlayer_->SetMediaMuted(static_cast<Keels::Media::MediaType>(type), isMuted);
 }
 
 bool RosenMediaPlayer::SetSource(const std::string& src)
 {
+    source_ = src;
     auto videoSrc = src;
     int32_t fd = -1;
     bool useFd = false;
@@ -355,9 +360,15 @@ void RosenMediaPlayer::RegisterMediaPlayerEvent(PositionUpdatedEvent&& positionU
     CommonEvent&& startRenderFrameEvent)
 {
     CHECK_NULL_VOID(mediaPlayer_);
+    stateChangeCallback_ = std::move(stateChangedEvent);
     mediaPlayerCallback_ = std::make_shared<MediaPlayerCallback>(ContainerScope::CurrentId());
     mediaPlayerCallback_->SetPositionUpdatedEvent(std::move(positionUpdatedEvent));
-    mediaPlayerCallback_->SetStateChangedEvent(std::move(stateChangedEvent));
+    mediaPlayerCallback_->SetStateChangedEvent(
+        [weak = WeakClaim(this)](PlaybackStatus status) {
+            auto player = weak.Upgrade();
+            CHECK_NULL_VOID(player);
+            player->OnStateChanged(status);
+        });
     mediaPlayerCallback_->SetErrorEvent(std::move(errorEvent));
     mediaPlayerCallback_->SetResolutionChangeEvent(std::move(resolutionChangeEvent));
     mediaPlayerCallback_->SetStartRenderFrameEvent(std::move(startRenderFrameEvent));
@@ -392,12 +403,14 @@ int32_t RosenMediaPlayer::GetVideoHeight()
 int32_t RosenMediaPlayer::SetLooping(bool loop)
 {
     CHECK_NULL_RETURN(mediaPlayer_, -1);
+    isLooping_ = loop;
     return mediaPlayer_->SetLooping(loop);
 }
 
 int32_t RosenMediaPlayer::SetPlaybackSpeed(float speed)
 {
     CHECK_NULL_RETURN(mediaPlayer_, -1);
+    playbackSpeed_ = speed;
     return mediaPlayer_->SetPlaybackSpeed(ConvertToMediaPlaybackSpeed(static_cast<float>(speed)));
 }
 
@@ -428,10 +441,53 @@ int32_t RosenMediaPlayer::Play()
     return mediaPlayer_->Play();
 }
 
+int32_t RosenMediaPlayer::RecoverAndPlay()
+{
+    LOGI("[testvideo] RosenMediaPlayer::RecoverAndPlay");
+    CHECK_NULL_RETURN(mediaPlayer_, -1);
+    if (source_.empty()) {
+        LOGE("Media player recover failed due to empty source.");
+        return -1;
+    }
+    auto resetRet = mediaPlayer_->Reset();
+    if (resetRet != 0) {
+        LOGE("Media player reset failed when recover.");
+        return resetRet;
+    }
+    if (mediaPlayerCallback_) {
+        mediaPlayer_->SetPlayerCallback(mediaPlayerCallback_);
+    }
+    if (!SetSource(source_)) {
+        LOGE("Media player restore source failed when recover.");
+        return -1;
+    }
+    if (SetSurface() != 0) {
+        LOGE("Media player restore surface failed when recover.");
+        return -1;
+    }
+    if (mediaPlayer_->SetLooping(isLooping_) != 0) {
+        LOGW("Media player restore looping failed when recover.");
+    }
+    if (mediaPlayer_->SetPlaybackSpeed(ConvertToMediaPlaybackSpeed(playbackSpeed_)) != 0) {
+        LOGW("Media player restore playback speed failed when recover.");
+    }
+    mediaPlayer_->SetMediaMuted(Keels::Media::MediaType::MEDIA_TYPE_AUD, isMuted_);
+    mediaPlayer_->SetVolume(leftVolume_, rightVolume_);
+    pendingRecoverPlay_ = true;
+    auto prepareRet = mediaPlayer_->PrepareAsync();
+    if (prepareRet != 0) {
+        pendingRecoverPlay_ = false;
+        LOGE("Media player prepare failed when recover.");
+        return prepareRet;
+    }
+    return 0;
+}
+
 int32_t RosenMediaPlayer::Pause()
 {
     LOGI("Media player start to pause.");
     CHECK_NULL_RETURN(mediaPlayer_, -1);
+    pendingRecoverPlay_ = false;
     return mediaPlayer_->Pause();
 }
 
@@ -439,6 +495,7 @@ int32_t RosenMediaPlayer::Stop()
 {
     LOGI("Media player start to stop.");
     CHECK_NULL_RETURN(mediaPlayer_, -1);
+    pendingRecoverPlay_ = false;
     return mediaPlayer_->Stop();
 }
 
@@ -447,6 +504,19 @@ int32_t RosenMediaPlayer::Seek(int32_t mSeconds, Keels::Ace::SeekMode mode)
     LOGI("Media player start to seek.");
     CHECK_NULL_RETURN(mediaPlayer_, -1);
     return mediaPlayer_->Seek(mSeconds, ConvertToMediaSeekMode(mode));
+}
+
+void RosenMediaPlayer::OnStateChanged(PlaybackStatus status)
+{
+    if (pendingRecoverPlay_ && status == PlaybackStatus::PREPARED) {
+        pendingRecoverPlay_ = false;
+        if (Play() != 0) {
+            LOGE("Media player play failed after recover prepare.");
+        }
+    }
+    if (stateChangeCallback_) {
+        stateChangeCallback_(status);
+    }
 }
 
 } // namespace Keels::Ace::NG

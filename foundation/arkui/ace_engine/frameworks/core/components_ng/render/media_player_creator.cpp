@@ -28,13 +28,16 @@ RefPtr<MediaPlayer> MediaPlayer::Create()
     if (SystemProperties::GetRosenBackendEnabled()) {
 #ifdef ENABLE_ROSEN_BACKEND
 #if defined(OHOS_PLATFORM)
+        LOGI("[testvideo] MediaPlayer::Create select RosenMediaPlayer");
         return MakeRefPtr<RosenMediaPlayer>();
 #else
+        LOGI("[testvideo] MediaPlayer::Create select MediaPlayerImpl with rosen backend enabled");
         return MakeRefPtr<MediaPlayerImpl>();
 #endif
 #endif
     }
 #endif
+    LOGI("[testvideo] MediaPlayer::Create select default MediaPlayer");
     return MakeRefPtr<MediaPlayer>();
 }
 } // namespace Keels::Ace::NG

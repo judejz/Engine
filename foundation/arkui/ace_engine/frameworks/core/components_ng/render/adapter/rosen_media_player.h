@@ -53,6 +53,7 @@ public:
     int32_t PrepareAsync() override;
     bool IsPlaying() override;
     int32_t Play() override;
+    int32_t RecoverAndPlay() override;
     int32_t Pause() override;
     int32_t Stop() override;
     int32_t Seek(int32_t mSeconds, Keels::Ace::SeekMode mode) override;
@@ -64,10 +65,19 @@ private:
     bool RawFilePlay(const std::string& filePath);
     bool RelativePathPlay(const std::string& filePath);
     bool GetResourceId(const std::string& path, uint32_t& resId);
+    void OnStateChanged(PlaybackStatus status);
 
     std::shared_ptr<Keels::Media::Player> mediaPlayer_ = nullptr;
     std::shared_ptr<MediaPlayerCallback> mediaPlayerCallback_ = nullptr;
     WeakPtr<NG::RosenRenderSurface> renderSurface_ = nullptr;
+    StateChangedEvent stateChangeCallback_;
+    std::string source_;
+    float leftVolume_ = 1.0f;
+    float rightVolume_ = 1.0f;
+    float playbackSpeed_ = 1.0f;
+    bool isMuted_ = false;
+    bool isLooping_ = false;
+    bool pendingRecoverPlay_ = false;
 
     ACE_DISALLOW_COPY_AND_MOVE(RosenMediaPlayer);
 };
