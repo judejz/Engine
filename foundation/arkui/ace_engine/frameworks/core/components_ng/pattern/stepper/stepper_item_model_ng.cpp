@@ -26,7 +26,6 @@
 namespace Keels::Ace {
 
 std::unique_ptr<StepperItemModel> StepperItemModel::instance_ = nullptr;
-std::mutex StepperItemModel::mutex_;
 
 StepperItemModel* StepperItemModel::GetInstance()
 {

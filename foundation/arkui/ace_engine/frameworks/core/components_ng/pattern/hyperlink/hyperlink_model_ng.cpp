@@ -26,7 +26,6 @@
 namespace Keels::Ace {
 
 std::unique_ptr<HyperlinkModel> HyperlinkModel::instance_ = nullptr;
-std::mutex HyperlinkModel::mutex_;
 
 HyperlinkModel* HyperlinkModel::GetInstance()
 {

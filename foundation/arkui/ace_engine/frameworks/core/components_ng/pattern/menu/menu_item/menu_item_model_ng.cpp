@@ -15,6 +15,8 @@
 
 #include "core/components_ng/pattern/menu/menu_item/menu_item_model_ng.h"
 
+#include <mutex>
+
 #include "base/geometry/dimension.h"
 #include "base/utils/utils.h"
 #include "core/components/select/select_theme.h"

@@ -16,7 +16,6 @@
 #include "core/components_ng/pattern/data_panel/data_panel_model_ng.h"
 
 #include <mutex>
-#include <memory>
 
 #include "core/common/container.h"
 #include "core/components/data_panel/data_panel_theme.h"
@@ -33,7 +32,6 @@
 namespace Keels::Ace {
 
 std::unique_ptr<DataPanelModel> DataPanelModel::instance_ = nullptr;
-std::mutex DataPanelModel::mutex_;
 
 DataPanelModel* DataPanelModel::GetInstance()
 {

@@ -44,7 +44,6 @@ public:
 
 private:
     static std::unique_ptr<MenuModel> instance_;
-    static std::mutex mutex_;
 };
 } // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_MENU_MENU_MODEL_H
