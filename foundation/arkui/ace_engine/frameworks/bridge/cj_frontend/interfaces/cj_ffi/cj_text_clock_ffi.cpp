@@ -22,6 +22,8 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/common/utils/utils.h"
 #include "core/components/common/properties/text_style_parser.h"
+#include "core/components_ng/pattern/text_clock/text_clock_model.h"
+#include "core/components_ng/pattern/text_clock/text_clock_model_ng.h"
 
 using namespace Keels::Ace;
 using namespace Keels::FFI;
