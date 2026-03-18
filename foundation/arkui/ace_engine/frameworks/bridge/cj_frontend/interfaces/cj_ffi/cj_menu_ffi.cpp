@@ -110,12 +110,7 @@ void FfiOHOSAceFrameworkMenuSetItemGroupDivider(DividerParams dividerParams, boo
 
 void FfiOHOSAceFrameworkMenuSetExpandingMode(int32_t mode)
 {
-    NG::SubMenuExpandingMode expandingMode = NG::SubMenuExpandingMode::SIDE;
-    if (mode == 1) {
-        expandingMode = NG::SubMenuExpandingMode::EMBEDDED;
-    } else if (mode == 2) {
-        expandingMode = NG::SubMenuExpandingMode::STACK;
-    }
+    NG::SubMenuExpandingMode expandingMode = static_cast<NG::SubMenuExpandingMode>(mode);
     MenuModel::GetInstance()->SetExpandingMode(expandingMode);
 }
 }
