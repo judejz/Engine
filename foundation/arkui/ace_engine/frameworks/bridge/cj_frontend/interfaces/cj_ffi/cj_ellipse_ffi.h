@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef OHOS_ACE_FRAMEWORK_CJ_CIRCLE_FFI_H
-#define OHOS_ACE_FRAMEWORK_CJ_CIRCLE_FFI_H
+#ifndef OHOS_ACE_FRAMEWORK_CJ_ELLIPSE_FFI_H
+#define OHOS_ACE_FRAMEWORK_CJ_ELLIPSE_FFI_H
 
 #include <cstdint>
 

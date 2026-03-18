@@ -15,12 +15,42 @@
 
 #include "core/components_ng/pattern/data_panel/data_panel_model_ng.h"
 
+#include <mutex>
+
+#include "core/common/container.h"
 #include "core/components/data_panel/data_panel_theme.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/data_panel/data_panel_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
+#include "core/components_ng/pattern/data_panel/data_panel_model.h"
+#ifndef NG_BUILD
+#include "bridge/declarative_frontend/jsview/models/data_panel_model_impl.h"
+#endif
+
+namespace Keels::Ace {
+
+std::unique_ptr<DataPanelModel> DataPanelModel::instance_ = nullptr;
+
+DataPanelModel* DataPanelModel::GetInstance()
+{
+    static std::once_flag flag;
+    std::call_once(flag, []() {
+#ifdef NG_BUILD
+        instance_.reset(new NG::DataPanelModelNG());
+#else
+        if (Container::IsCurrentUseNewPipeline()) {
+            instance_.reset(new NG::DataPanelModelNG());
+        } else {
+            instance_.reset(new Framework::DataPanelModelImpl());
+        }
+#endif
+    });
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
 
 namespace Keels::Ace::NG {
 namespace {

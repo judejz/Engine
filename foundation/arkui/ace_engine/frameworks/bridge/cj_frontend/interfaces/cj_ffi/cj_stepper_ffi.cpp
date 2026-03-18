@@ -33,38 +33,58 @@ void FfiOHOSAceFrameworkStepperCreate(uint32_t value)
 #endif
 }
 
-void FfiOHOSAceFrameworkStepperOnFinish(void (*callback)())
+void FfiOHOSAceFrameworkStepperOnFinish(int64_t callback)
 {
 #ifdef STEPPER_SUPPORTED
-    StepperModel::GetInstance()->SetOnFinish(CJLambda::Create(callback));
+    if (callback == 0) {
+        return;
+    }
+    auto callbackFunc = reinterpret_cast<void (*)()>(callback);
+    StepperModel::GetInstance()->SetOnFinish(CJLambda::Create(callbackFunc));
 #endif
 }
 
-void FfiOHOSAceFrameworkStepperOnSkip(void (*callback)())
+void FfiOHOSAceFrameworkStepperOnSkip(int64_t callback)
 {
 #ifdef STEPPER_SUPPORTED
-    StepperModel::GetInstance()->SetOnSkip(CJLambda::Create(callback));
+    if (callback == 0) {
+        return;
+    }
+    auto callbackFunc = reinterpret_cast<void (*)()>(callback);
+    StepperModel::GetInstance()->SetOnSkip(CJLambda::Create(callbackFunc));
 #endif
 }
 
-void FfiOHOSAceFrameworkStepperOnChange(void (*callback)(int32_t prevIndex, int32_t index))
+void FfiOHOSAceFrameworkStepperOnChange(int64_t callback)
 {
 #ifdef STEPPER_SUPPORTED
-    StepperModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
+    if (callback == 0) {
+        return;
+    }
+    auto callbackFunc = reinterpret_cast<void (*)(int32_t, int32_t)>(callback);
+    StepperModel::GetInstance()->SetOnChange(CJLambda::Create(callbackFunc));
 #endif
 }
 
-void FfiOHOSAceFrameworkStepperOnNext(void (*callback)(int32_t index, int32_t pendingIndex))
+void FfiOHOSAceFrameworkStepperOnNext(int64_t callback)
 {
 #ifdef STEPPER_SUPPORTED
-    StepperModel::GetInstance()->SetOnNext(CJLambda::Create(callback));
+    if (callback == 0) {
+        return;
+    }
+    auto callbackFunc = reinterpret_cast<void (*)(int32_t, int32_t)>(callback);
+    StepperModel::GetInstance()->SetOnNext(CJLambda::Create(callbackFunc));
 #endif
 }
 
-void FfiOHOSAceFrameworkStepperOnPrevious(void (*callback)(int32_t index, int32_t pendingIndex))
+void FfiOHOSAceFrameworkStepperOnPrevious(int64_t callback)
 {
 #ifdef STEPPER_SUPPORTED
-    StepperModel::GetInstance()->SetOnPrevious(CJLambda::Create(callback));
+    if (callback == 0) {
+        return;
+    }
+    auto callbackFunc = reinterpret_cast<void (*)(int32_t, int32_t)>(callback);
+    StepperModel::GetInstance()->SetOnPrevious(CJLambda::Create(callbackFunc));
 #endif
 }
 }
