@@ -26,6 +26,7 @@
 #endif
 
 #ifdef ENABLE_DRAG_FRAMEWORK
+namespace Msdp = Keels::Msdp;
 using namespace Keels::Msdp::DeviceStatus;
 #endif
 
