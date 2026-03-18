@@ -15,6 +15,8 @@
 
 #include "core/components_ng/pattern/text_clock/text_clock_model_ng.h"
 
+#include <mutex>
+
 #include "core/common/container.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
@@ -29,24 +31,21 @@
 namespace Keels::Ace {
 
 std::unique_ptr<TextClockModel> TextClockModel::instance_ = nullptr;
-std::mutex TextClockModel::mutex_;
 
 TextClockModel* TextClockModel::GetInstance()
 {
-    if (!instance_) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (!instance_) {
+    static std::once_flag flag;
+    std::call_once(flag, []() {
 #ifdef NG_BUILD
-            instance_.reset(new NG::TextClockModelNG());
+        instance_.reset(new NG::TextClockModelNG());
 #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::TextClockModelNG());
-            } else {
-                instance_.reset(new Framework::TextClockModelImpl());
-            }
-#endif
+        if (Container::IsCurrentUseNewPipeline()) {
+            instance_.reset(new NG::TextClockModelNG());
+        } else {
+            instance_.reset(new Framework::TextClockModelImpl());
         }
-    }
+#endif
+    });
     return instance_.get();
 }
 

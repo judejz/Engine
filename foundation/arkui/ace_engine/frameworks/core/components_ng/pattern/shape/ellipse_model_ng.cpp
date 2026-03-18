@@ -19,7 +19,6 @@
 #include "core/components_ng/pattern/shape/ellipse_model_ng.h"
 
 #include <mutex>
-#include <memory>
 
 #include "core/common/container.h"
 #include "core/components_ng/base/frame_node.h"
@@ -31,7 +30,6 @@
 namespace Keels::Ace {
 
 std::unique_ptr<EllipseModel> EllipseModel::instance_ = nullptr;
-std::mutex EllipseModel::mutex_;
 
 EllipseModel* EllipseModel::GetInstance()
 {
