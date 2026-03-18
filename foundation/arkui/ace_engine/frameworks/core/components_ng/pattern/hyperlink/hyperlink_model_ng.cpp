@@ -15,10 +15,37 @@
 
 #include "core/components_ng/pattern/hyperlink/hyperlink_model_ng.h"
 
+#include <mutex>
+
 #include "base/utils/utils.h"
+#include "core/common/container.h"
 #include "core/components/hyperlink/hyperlink_theme.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/hyperlink/hyperlink_pattern.h"
+
+namespace Keels::Ace {
+
+std::unique_ptr<HyperlinkModel> HyperlinkModel::instance_ = nullptr;
+
+HyperlinkModel* HyperlinkModel::GetInstance()
+{
+    static std::once_flag flag;
+    std::call_once(flag, []() {
+#ifdef NG_BUILD
+        instance_.reset(new NG::HyperlinkModelNG());
+#else
+        if (Container::IsCurrentUseNewPipeline()) {
+            instance_.reset(new NG::HyperlinkModelNG());
+        } else {
+            // Old pipeline not supported
+            instance_.reset(new NG::HyperlinkModelNG());
+        }
+#endif
+    });
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
 
 namespace Keels::Ace::NG {
 void HyperlinkModelNG::Create(const std::string& address, const std::string& content)
