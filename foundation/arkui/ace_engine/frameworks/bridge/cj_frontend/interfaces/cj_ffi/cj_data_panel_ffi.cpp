@@ -18,7 +18,6 @@
 #include <vector>
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
-#include "core/components/chart/chart_component.h"
 #ifdef DATAPANEL_SUPPORTED
 #include "core/components_ng/pattern/data_panel/data_panel_model_ng.h"
 #endif
@@ -28,7 +27,8 @@ using namespace Keels::Ace::Framework;
 
 #ifdef DATAPANEL_SUPPORTED
 namespace {
-const std::vector<ChartType> DataPanel_TYPE = { ChartType::LINE, ChartType::RAINBOW };
+constexpr int32_t DATAPANEL_TYPE_CIRCLE = 0;  // RAINBOW/CircleType
+constexpr int32_t DATAPANEL_TYPE_LINE = 1;    // LINE/LineType
 constexpr unsigned int MAX_VALUES_LENGTH = 9;
 constexpr double DEFAULT_STROKE_WIDTH = 24.0;
 } // namespace
@@ -65,8 +65,8 @@ void FFICJVectorNativeLinearGradientDelete(VectorNativeLinearGradientHandle vec)
 void FfiOHOSAceFrameworkDataPanelCreate(VectorDoubleHandle values, double max, int32_t panelType)
 {
 #ifdef DATAPANEL_SUPPORTED
-    if (!Utils::CheckParamsValid(panelType, DataPanel_TYPE.size())) {
-        LOGE("invalid value for data_panel type");
+    if (panelType != DATAPANEL_TYPE_CIRCLE && panelType != DATAPANEL_TYPE_LINE) {
+        LOGE("invalid value for data_panel type: %d", panelType);
         return;
     }
     std::vector<double>* pValues = (std::vector<double>*)values;

@@ -18,11 +18,9 @@
 #include "core/common/container_scope.h"
 #include "core/common/container.h"
 #include "core/components_ng/base/inspector.h"
-#include "core/components_v2/inspector/inspector.h"
 
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
-using namespace Keels::Ace::V2;
 
 extern "C" {
 ExternalString FfiOHOSAceFrameworkComponentIdGetInspectorByKey(const char* id)

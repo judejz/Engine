@@ -15,8 +15,35 @@
 
 #include "core/components_ng/pattern/menu/menu_model_ng.h"
 
+#include <mutex>
+
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#include "core/common/container.h"
+
+namespace Keels::Ace {
+
+std::unique_ptr<MenuModel> MenuModel::instance_ = nullptr;
+
+MenuModel* MenuModel::GetInstance()
+{
+    static std::once_flag flag;
+    std::call_once(flag, []() {
+#ifdef NG_BUILD
+        instance_.reset(new NG::MenuModelNG());
+#else
+        if (Container::IsCurrentUseNewPipeline()) {
+            instance_.reset(new NG::MenuModelNG());
+        } else {
+            // Framework implementation not available for Menu
+            instance_.reset(new NG::MenuModelNG());
+        }
+#endif
+    });
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
 
 namespace Keels::Ace::NG {
 
