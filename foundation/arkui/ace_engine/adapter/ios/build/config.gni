@@ -41,7 +41,7 @@ use_components_lib = false
 web_components_support = true
 render_extract_support = true
 xcomponent_components_support = true
-enable_drag_framework = false # [TODO] true
+enable_drag_framework = true
 use_platform_font = true
 support_touch_target_test = true
 

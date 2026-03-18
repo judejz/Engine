@@ -26,6 +26,7 @@
 #endif
 
 #ifdef ENABLE_DRAG_FRAMEWORK
+namespace Msdp = Keels::Msdp;
 using namespace Keels::Msdp::DeviceStatus;
 #endif
 
@@ -40,6 +41,9 @@ Keels::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior 
 
 bool g_dragging = false;
 Keels::Ace::DragCursorStyleCore g_style = Keels::Ace::DragCursorStyleCore::DEFAULT;
+#ifdef ENABLE_DRAG_FRAMEWORK
+std::function<void(const Keels::Ace::DragNotifyMsg&)> callback_;
+#endif
 
 InteractionInterface* InteractionInterface::GetInstance()
 {
@@ -78,13 +82,18 @@ int32_t InteractionImpl::SetMouseDragMonitorState(bool state)
 int32_t InteractionImpl::StartDrag(
     const DragDataCore& dragData, std::function<void(const Keels::Ace::DragNotifyMsg&)> callback)
 {
+#ifdef ENABLE_DRAG_FRAMEWORK
+    callback_ = callback;
     RegisterDragWindow();
     SetSVGFilePath();
     std::shared_ptr<Keels::Rosen::Window> window = GetDragWindow();
+    CHECK_NULL_RETURN(window, -1);
     surfaceNodeListener_ = new SurfaceNodeListener(window, dragData);
+    CHECK_NULL_RETURN(surfaceNodeListener_, -1);
     window->RegisterSurfaceNodeListener(surfaceNodeListener_);
     window->ShowWindow();
     g_dragging = true;
+#endif
     return 0;
 }
 
@@ -115,6 +124,11 @@ int32_t InteractionImpl::StopDrag(DragDropRet result)
         result.mainWindow, TranslateDragBehavior(result.dragBehavior) };
     int32_t ret = InteractionManager::GetInstance()->StopDrag(dragDropResult);
     g_dragging = false;
+    Keels::Ace::DragNotifyMsg msg { 0, 0, InteractionManager::GetInstance()->GetDragTargetPid(),
+        TranslateDragResult(dragDropResult.result), TranslateDragBehavior(dragDropResult.dragBehavior) };
+    if (callback_) {
+        callback_(msg);
+    }
     return ret;
 #endif
     return -1;
@@ -195,7 +209,9 @@ int32_t InteractionImpl::GetDragState(DragState& dragState) const
 int32_t InteractionImpl::AddPrivilege()
 {
 #ifdef ENABLE_DRAG_FRAMEWORK
+#if !defined(OHOS_BUILD_ENABLE_ARKUI_X)
     return InteractionManager::GetInstance()->AddPrivilege();
+#endif
 #endif
     return -1;
 }
@@ -298,10 +314,15 @@ void InteractionImpl::RegisterDragWindow()
         ContainerScope scope(containerId);
         auto task = [weak = AceType::WeakClaim(this)] {
             auto interaction = weak.Upgrade();
-            auto window = interaction->surfaceNodeListener_->dragWindow_;
-            window->UnregisterSurfaceNodeListener(interaction->surfaceNodeListener_);
+            CHECK_NULL_VOID(interaction);
+            auto listener = interaction->surfaceNodeListener_;
+            CHECK_NULL_VOID(listener);
+            auto window = listener->dragWindow_;
+            CHECK_NULL_VOID(window);
+            window->UnregisterSurfaceNodeListener(listener);
             window->Destroy();
-            interaction->surfaceNodeListener_->dragWindow_ = nullptr;
+            listener->dragWindow_ = nullptr;
+            interaction->surfaceNodeListener_ = nullptr;
         };
         taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, "KeelsInteractionImplStopDrag");
     };

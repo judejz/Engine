@@ -307,6 +307,12 @@ std::shared_ptr<Window> Window::CreateDragWindow(std::shared_ptr<Keels::AbilityR
     CHECK_NULL_RETURN(mainWindow, nullptr);
 
     std::string windowName = mainWindow->GetWindowName() + ":Drag";
+    auto existingWindow = Keels::Rosen::Window::FindWindow(windowName);
+    if (existingWindow != nullptr) {
+        existingWindow->Destroy();
+    } else {
+        SubWindowManagerJni::DestroyWindow(windowName);
+    }
     std::shared_ptr<Keels::Rosen::WindowOption> option = std::make_shared<Keels::Rosen::WindowOption>();
     option->SetWindowType(Keels::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW);
     option->SetWindowMode(Keels::Rosen::WindowMode::WINDOW_MODE_FLOATING);
