@@ -16,6 +16,7 @@
 #include "cj_menu_item_ffi.h"
 #include "core/components_ng/base/view_stack_model.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#include "core/components_ng/pattern/menu/menu_item/menu_item_model.h"
 #include "cj_lambda.h"
 #include "bridge/common/utils/utils.h"
 using namespace Keels::Ace;

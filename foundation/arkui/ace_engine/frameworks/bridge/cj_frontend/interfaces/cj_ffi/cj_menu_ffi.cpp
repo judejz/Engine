@@ -16,6 +16,8 @@
 #include "cj_menu_ffi.h"
 
 #include "bridge/common/utils/utils.h"
+#include "core/components_ng/pattern/menu/menu_model.h"
+#include "core/components_ng/pattern/menu/menu_layout_property.h"
 
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
@@ -70,5 +72,45 @@ void FfiOHOSAceFrameworkMenuSetRadiusByBorderRadiuses(CBorderRadiuses radius)
     std::optional<CalcDimension> radiusBottomRight =
         CalcDimension(radius.bottomRightRadiuses, DimensionUnit(radius.bottomRightUnit));
     MenuModel::GetInstance()->SetBorderRadius(radiusTopLeft, radiusTopRight, radiusBottomLeft, radiusBottomRight);
+}
+
+void FfiOHOSAceFrameworkMenuSetItemDivider(DividerParams dividerParams, bool hasValue)
+{
+    V2::ItemDivider divider;
+    if (hasValue) {
+        divider.strokeWidth = Dimension(dividerParams.width, DimensionUnit(dividerParams.widthUnit));
+        divider.color = Color(dividerParams.color);
+        divider.startMargin = Dimension(dividerParams.startMargin, DimensionUnit(dividerParams.startMarginUnit));
+        divider.endMargin = Dimension(dividerParams.endMargin, DimensionUnit(dividerParams.endMarginUnit));
+    } else {
+        divider.strokeWidth = Dimension(0.0);
+        divider.color = Color::TRANSPARENT;
+        divider.startMargin = Dimension(0.0);
+        divider.endMargin = Dimension(0.0);
+    }
+    MenuModel::GetInstance()->SetItemDivider(divider);
+}
+
+void FfiOHOSAceFrameworkMenuSetItemGroupDivider(DividerParams dividerParams, bool hasValue)
+{
+    V2::ItemDivider divider;
+    if (hasValue) {
+        divider.strokeWidth = Dimension(dividerParams.width, DimensionUnit(dividerParams.widthUnit));
+        divider.color = Color(dividerParams.color);
+        divider.startMargin = Dimension(dividerParams.startMargin, DimensionUnit(dividerParams.startMarginUnit));
+        divider.endMargin = Dimension(dividerParams.endMargin, DimensionUnit(dividerParams.endMarginUnit));
+    } else {
+        divider.strokeWidth = Dimension(0.0);
+        divider.color = Color::FOREGROUND;
+        divider.startMargin = Dimension(0.0);
+        divider.endMargin = Dimension(0.0);
+    }
+    MenuModel::GetInstance()->SetItemGroupDivider(divider);
+}
+
+void FfiOHOSAceFrameworkMenuSetExpandingMode(int32_t mode)
+{
+    NG::SubMenuExpandingMode expandingMode = static_cast<NG::SubMenuExpandingMode>(mode);
+    MenuModel::GetInstance()->SetExpandingMode(expandingMode);
 }
 }
