@@ -20,7 +20,7 @@
 namespace Keels {
 namespace AppExecFwk {
 
-std::shared_ptr<AbilityRuntime::Platform::Context> GetTopAbilityOrAppContext()
+std::shared_ptr<AbilityRuntime::Platform::Context> GetTopAbilityContext()
 {
     auto delegator = AbilityDelegatorRegistry::GetAbilityDelegator();
     if (delegator == nullptr) {
@@ -28,14 +28,11 @@ std::shared_ptr<AbilityRuntime::Platform::Context> GetTopAbilityOrAppContext()
     }
 
     auto topAbility = delegator->GetCurrentTopAbility();
-    if (topAbility != nullptr) {
-        auto topAbilityContext = topAbility->context_.lock();
-        if (topAbilityContext != nullptr) {
-            return topAbilityContext;
-        }
+    if (topAbility == nullptr) {
+        return nullptr;
     }
 
-    return delegator->GetAppContext();
+    return topAbility->context_.lock();
 }
 
 } // namespace AppExecFwk

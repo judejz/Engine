@@ -314,7 +314,7 @@ extern "C" ACE_EXPORT void KeelsSetDisplayOrientation(int32_t rotation)
 {
     LOGI("UiTestSetDisplayOrientation start, rotation=%d", rotation);
     g_lastRequestedRotation = rotation;
-    auto context = Keels::AppExecFwk::GetTopAbilityOrAppContext();
+    auto context = Keels::AppExecFwk::GetTopAbilityContext();
     if (context == nullptr) {
         LOGE("UiTestSetDisplayOrientation failed: all contexts are null");
         return;
@@ -352,7 +352,7 @@ extern "C" ACE_EXPORT void KeelsSetDisplayOrientation(int32_t rotation)
 extern "C" ACE_EXPORT void KeelsSetDisplayRotationEnabled(bool enabled)
 {
     LOGI("UiTestSetDisplayRotationEnabled start, enabled=%d", static_cast<int32_t>(enabled));
-    auto context = Keels::AppExecFwk::GetTopAbilityOrAppContext();
+    auto context = Keels::AppExecFwk::GetTopAbilityContext();
     if (context == nullptr) {
         LOGE("UiTestSetDisplayRotationEnabled failed: all contexts are null");
         return;

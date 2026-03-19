@@ -24,8 +24,8 @@ class Context;
 } // namespace AbilityRuntime::Platform
 
 namespace AppExecFwk {
-// Returns current top ability context if available; otherwise falls back to app context.
-std::shared_ptr<AbilityRuntime::Platform::Context> GetTopAbilityOrAppContext();
+// Returns the current top ability's context, or nullptr if not available.
+std::shared_ptr<AbilityRuntime::Platform::Context> GetTopAbilityContext();
 } // namespace AppExecFwk
 } // namespace Keels
 
