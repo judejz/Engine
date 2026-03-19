@@ -33,7 +33,7 @@
   "form_components_support" : false,
   "secure_components_support" : false,
   "shape_components_support" : true,
-  "sidebar_components_support" : false,
+  "sidebar_components_support" : true,
   "slider_components_support" : true,
   "swiper_components_support" : true,
   "stepper_components_support" : true,
