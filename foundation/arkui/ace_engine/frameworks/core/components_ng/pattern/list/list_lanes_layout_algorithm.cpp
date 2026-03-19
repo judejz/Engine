@@ -457,10 +457,10 @@ std::list<int32_t> ListLanesLayoutAlgorithm::LayoutCachedALineForward(
     std::list<int32_t> predictBuildList;
     ListLayoutAlgorithm::PositionMap posMap;
     float mainLen = 0.0f;
-    bool isGroup = false;
     int32_t cnt = 0;
     int32_t lanes = lanes_ > 1 ? lanes_ : 1;
     for (int32_t i = 0; i < lanes && index + i <= GetMaxListItemIndex(); i++) {
+        bool isGroup = false;
         auto wrapper = layoutWrapper->GetChildByIndex(index + i, true);
         if (!wrapper) {
             predictBuildList.emplace_back(index + i);
