@@ -15,6 +15,8 @@
 
 #include "core/components_ng/pattern/video/video_pattern.h"
 
+#include <algorithm>
+
 #include "video_node.h"
 
 #include "base/background_task_helper/background_task_helper.h"
@@ -602,9 +604,16 @@ void VideoPattern::OnPlayerStatus(PlaybackStatus status)
 
 void VideoPattern::OnError(const std::string& errorId)
 {
+    isPlaying_ = false;
+    isPaused_ = false;
+    isStop_ = true;
+    isInErrorState_ = true;
+    SetIsPrepared(false);
+    ChangePlayButtonTag();
+
     std::string errorcode = Localization::GetInstance()->GetErrorDescription(errorId);
     auto json = JsonUtil::Create(true);
-    json->Put("error", "");
+    json->Put("error", errorcode.c_str());
     auto param = json->ToString();
     auto eventHub = GetEventHub<VideoEventHub>();
     CHECK_NULL_VOID(eventHub);
@@ -654,6 +663,7 @@ void VideoPattern::OnPrepared(double width, double height, uint32_t duration, ui
     currentPos_ = currentPos;
     isInitialState_ = currentPos != 0 ? false : isInitialState_;
     isPlaying_ = mediaPlayer_->IsPlaying();
+    isInErrorState_ = false;
     SetIsSeeking(false);
     SetIsPrepared(true);
     OnUpdateTime(duration_, DURATION_POS);
@@ -1544,7 +1554,7 @@ void VideoPattern::Start()
         return;
     }
 
-    if (isStop_ && mediaPlayer_->PrepareAsync() != 0) {
+    if (!isInErrorState_ && isStop_ && mediaPlayer_->PrepareAsync() != 0) {
         TAG_LOGW(AceLogTag::ACE_VIDEO, "Player has not prepared");
         return;
     }
@@ -1557,9 +1567,14 @@ void VideoPattern::Start()
 
     auto platformTask = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::BACKGROUND);
     platformTask.PostTask(
-        [weak = WeakClaim(RawPtr(mediaPlayer_))] {
+        [weak = WeakClaim(RawPtr(mediaPlayer_)), needRecover = isInErrorState_] {
             auto mediaPlayer = weak.Upgrade();
             CHECK_NULL_VOID(mediaPlayer);
+            if (needRecover) {
+                TAG_LOGI(AceLogTag::ACE_VIDEO, "trigger mediaPlayer recover and play");
+                mediaPlayer->RecoverAndPlay();
+                return;
+            }
             TAG_LOGI(AceLogTag::ACE_VIDEO, "trigger mediaPlayer play");
             mediaPlayer->Play();
         },
@@ -1685,10 +1700,17 @@ void VideoPattern::SetCurrentTime(float currentPos, Keels::Ace::SeekMode seekMod
     if (!mediaPlayer_ || !mediaPlayer_->IsMediaPlayerValid() || !isPrepared_) {
         return;
     }
-    if (GreatOrEqual(currentPos, 0.0)) {
-        SetIsSeeking(true);
-        mediaPlayer_->Seek(static_cast<int32_t>(currentPos * MILLISECONDS_TO_SECONDS), seekMode);
+    if (!GreatOrEqual(currentPos, 0.0)) {
+        return;
     }
+
+    float targetPos = currentPos;
+    if (duration_ > 0) {
+        targetPos = std::min(targetPos, static_cast<float>(duration_));
+    }
+
+    SetIsSeeking(true);
+    mediaPlayer_->Seek(static_cast<int32_t>(targetPos * MILLISECONDS_TO_SECONDS), seekMode);
 }
 
 void VideoPattern::OnSliderChange(float posTime, int32_t mode)
@@ -1696,8 +1718,12 @@ void VideoPattern::OnSliderChange(float posTime, int32_t mode)
     SetCurrentTime(posTime, Keels::Ace::SeekMode::SEEK_CLOSEST);
     auto eventHub = GetEventHub<VideoEventHub>();
     CHECK_NULL_VOID(eventHub);
+    float reportedPos = posTime;
+    if (duration_ > 0) {
+        reportedPos = std::min(reportedPos, static_cast<float>(duration_));
+    }
     auto json = JsonUtil::Create(true);
-    json->Put("time", static_cast<double>(posTime));
+    json->Put("time", static_cast<double>(reportedPos));
     auto param = json->ToString();
     CHECK_NULL_VOID(eventHub);
     if (mode == SliderChangeMode::BEGIN || mode == SliderChangeMode::MOVING) {

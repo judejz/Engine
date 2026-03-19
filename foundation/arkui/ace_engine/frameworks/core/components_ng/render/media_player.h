@@ -118,6 +118,11 @@ public:
         return -1;
     }
 
+    virtual int32_t RecoverAndPlay()
+    {
+        return -1;
+    }
+
     virtual int32_t Pause()
     {
         return -1;

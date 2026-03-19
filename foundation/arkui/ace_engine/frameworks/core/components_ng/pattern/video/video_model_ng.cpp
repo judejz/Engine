@@ -15,6 +15,7 @@
 
 #include "core/components_ng/pattern/video/video_model_ng.h"
 
+#include "base/utils/source_path_helper.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
@@ -96,7 +97,7 @@ void VideoModelNG::Create(const RefPtr<VideoControllerV2>& videoController)
 
 void VideoModelNG::SetSrc(const std::string& src)
 {
-    ACE_UPDATE_LAYOUT_PROPERTY(VideoLayoutProperty, VideoSource, src);
+    ACE_UPDATE_LAYOUT_PROPERTY(VideoLayoutProperty, VideoSource, SourcePathHelper::NormalizeCommonMediaPath(src));
 }
 
 void VideoModelNG::SetProgressRate(double progressRate)

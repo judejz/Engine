@@ -46,7 +46,7 @@
   "timepicker_components_support" : false,
   "toggle_components_support" : false,
   "xcomponent_components_support" : true,
-  "video_components_support" : false,
+  "video_components_support" : true,
   "waterflow_components_support" : false,
   "web_components_support" : false
 }
