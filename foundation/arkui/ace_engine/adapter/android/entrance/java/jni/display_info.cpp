@@ -20,7 +20,6 @@
 #include <parcel.h>
 #include "ability_delegator/ability_delegator_context_utils.h"
 #include "base/log/log.h"
-#include "base/utils/system_properties.h"
 #include "base/utils/utils.h"
 #include "virtual_rs_window.h"
 
