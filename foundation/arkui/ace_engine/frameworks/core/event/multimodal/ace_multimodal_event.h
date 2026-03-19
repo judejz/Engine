@@ -42,20 +42,9 @@ public:
         voice_ = voice;
     }
 
-    MultimodalGeneralEvent GetMultimodalGeneralEvent() const
-    {
-        return multimodalGeneralEvent_;
-    }
-
-    void SetMultimodalGeneralEvent(MultimodalGeneralEvent multimodalGeneralEvent)
-    {
-        multimodalGeneralEvent_ = multimodalGeneralEvent;
-    }
-
 private:
     VoiceLabel voice_;
     MultimodalSourceType sourceType_ = MultimodalSourceType::SOURCE_VOICE;
-    MultimodalGeneralEvent multimodalGeneralEvent_ = MultimodalGeneralEvent::NO_INTENT;
 };
 
 } // namespace Keels::Ace

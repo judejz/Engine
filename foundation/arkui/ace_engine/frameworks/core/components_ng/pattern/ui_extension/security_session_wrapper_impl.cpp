@@ -64,10 +64,6 @@ public:
     {}
     virtual ~SecurityUIExtensionLifecycleListener() = default;
 
-    void OnActivation() override {}
-    void OnForeground() override {}
-    void OnBackground() override {}
-
     void OnConnect() override
     {
         auto sessionWrapper = sessionWrapper_.Upgrade();
