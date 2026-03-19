@@ -45,8 +45,7 @@ void* OHOS_ACE_CreateCJFrontend(bool useNewPipeline, bool isStageModel)
         LOGE("only support new pipeline.");
         return nullptr;
     }
-    CJFrontendAbstract* frontend_ = nullptr;
-    frontend_ = new CJFrontendNG();
+    CJFrontendAbstract* frontend_ = new CJFrontendNG();
     frontend_->SetStageModel(isStageModel);
     return frontend_;
 }

@@ -63,8 +63,7 @@ void PaintCustomDivider(
     auto layoutProperty = optionNode->GetLayoutProperty();
     CHECK_NULL_VOID(layoutProperty);
     auto textDirection = layoutProperty->GetNonAutoLayoutDirection();
-    auto dividerRtl = static_cast<float>(props->GetDividerValue().isRtl);
-    dividerRtl = (textDirection == TextDirection::RTL) ? true : false;
+    auto dividerRtl = (textDirection == TextDirection::RTL);
     if (dividerRtl) {
         auto rtlStartMargin = startMargin;
         startMargin = endMargin;

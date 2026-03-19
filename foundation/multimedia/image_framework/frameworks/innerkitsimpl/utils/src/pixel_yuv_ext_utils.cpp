@@ -61,11 +61,6 @@ static int32_t GetUStride(int32_t width)
     return (width + 1) / NUM_2;
 }
 
-static int32_t GetUVHeight(int32_t height)
-{
-    return (height + 1) / NUM_2;
-}
-
 // Yuv420SP, u、 v blend planer
 static int32_t GetUVStride(int32_t width)
 {
@@ -241,63 +236,6 @@ void PixelYuvExtUtils::ConvertYuvMode(OpenSourceLibyuv::FilterMode& filterMode, 
             break;
         default:
             break;
-    }
-}
-
-static void ScaleUVPlane(const uint8_t* src, uint8_t* dst, OpenSourceLibyuv::FilterMode filterMode,
-    YuvImageInfo& yuvInfo, uint32_t dstYStride, uint32_t dstYHeight, uint32_t dstYWidth)
-{
-    uint32_t srcUWidth = static_cast<uint32_t>(GetUStride(yuvInfo.width));
-    uint32_t srcUHeight = static_cast<uint32_t>(GetUVHeight(yuvInfo.height));
-    uint32_t dstUWidth = static_cast<uint32_t>(GetUStride(dstYWidth));
-    uint32_t dstUHeight = static_cast<uint32_t>(GetUVHeight(dstYHeight));
-    // Split VUplane
-    std::unique_ptr<uint8_t[]> uvData = std::make_unique<uint8_t[]>(NUM_2 * srcUWidth * srcUHeight);
-    uint8_t* uData = nullptr;
-    uint8_t* vData = nullptr;
-    uint32_t dstSplitStride = srcUWidth;
-    const uint8_t* srcUV = src + yuvInfo.yuvDataInfo.uvOffset;
-    uint32_t uvStride = yuvInfo.yuvDataInfo.uvStride;
-    auto converter = ConverterHandle::GetInstance().GetHandle();
-    if (yuvInfo.yuvFormat == PixelFormat::NV12) {
-        uData = uvData.get();
-        vData = uvData.get() + srcUWidth * srcUHeight;
-        converter.SplitUVPlane(srcUV, uvStride, uData, dstSplitStride, vData, dstSplitStride, srcUWidth, srcUHeight);
-    } else if (yuvInfo.yuvFormat == PixelFormat::NV21) {
-        vData = uvData.get();
-        uData = uvData.get() + srcUWidth * srcUHeight;
-        converter.SplitUVPlane(srcUV, uvStride, vData, dstSplitStride, uData, dstSplitStride, srcUWidth, srcUHeight);
-    }
-    // malloc memory to store temp u v
-    std::unique_ptr<uint8_t[]> tempUVData = std::make_unique<uint8_t[]>(NUM_2 * dstUWidth * dstUHeight);
-    uint8_t* tempUData = nullptr;
-    uint8_t* tempVData = nullptr;
-    if (yuvInfo.yuvFormat == PixelFormat::NV12) {
-        tempUData = tempUVData.get();
-        tempVData = tempUVData.get() + dstUWidth * dstUHeight;
-    } else if (yuvInfo.yuvFormat == PixelFormat::NV21) {
-        tempVData = tempUVData.get();
-        tempUData = tempUVData.get() + dstUWidth * dstUHeight;
-    }
-
-    // resize u* and v
-    converter.ScalePlane(
-        uData, dstSplitStride, srcUWidth, srcUHeight, tempUData, dstUWidth, dstUWidth, dstUHeight, filterMode);
-
-    converter.ScalePlane(
-        vData, dstSplitStride, srcUWidth, srcUHeight, tempVData, dstUWidth, dstUWidth, dstUHeight, filterMode);
-    // Merge  the UV
-    uint8_t* dstUV = dst + GetYSize(dstYStride, dstYHeight);
-
-    int32_t dstUVStride = static_cast<int32_t>(dstUWidth * NUM_2);
-    // AllocatorType DMA_ALLOC
-    if (dstYStride != dstYWidth) {
-        dstUVStride = static_cast<int32_t>(dstYStride);
-    }
-    if (yuvInfo.yuvFormat == PixelFormat::NV12) {
-        converter.MergeUVPlane(tempUData, dstUWidth, tempVData, dstUWidth, dstUV, dstUVStride, dstUWidth, dstUHeight);
-    } else if (yuvInfo.yuvFormat == PixelFormat::NV21) {
-        converter.MergeUVPlane(tempVData, dstUWidth, tempUData, dstUWidth, dstUV, dstUVStride, dstUWidth, dstUHeight);
     }
 }
 

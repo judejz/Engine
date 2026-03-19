@@ -151,46 +151,6 @@ void Network::Stop()
     isRunning_ = false;
 }
 
-std::vector<NetworkStats> Network::GetStats(const std::string& interface)
-{
-    static const uint32_t INTERFACE_COLUMN = 0u;
-    static const uint32_t RECV_BYTES_COLUMN = 1u;
-    static const uint32_t SENT_BYTES_COLUMN = 9u;
-
-    std::ifstream netdev("/proc/net/dev");
-    if (!netdev.good()) {
-        return {};
-    }
-
-    std::vector<NetworkStats> results;
-
-    std::string data;
-    // skip the first two lines (headers)
-    std::getline(netdev, data);
-    std::getline(netdev, data);
-
-    while (netdev.good()) {
-        std::getline(netdev, data);
-        std::vector<std::string> parts = Utils::Split(data);
-        if (parts.empty()) {
-            continue;
-        }
-
-        std::string candidate = parts[INTERFACE_COLUMN];
-        // remove the trailing ':' so we can compare against the provided interface
-        candidate.pop_back();
-
-        if (("*" == interface) || (candidate == interface)) {
-            const uint64_t recvBytes = std::stoull(parts[RECV_BYTES_COLUMN]);
-            const uint64_t sentBytes = std::stoull(parts[SENT_BYTES_COLUMN]);
-
-            results.push_back({ .interface = candidate, .receivedBytes = recvBytes, .transmittedBytes = sentBytes });
-        }
-    };
-
-    return results;
-}
-
 void Network::SendPacket(const Packet& packet)
 {
     if (isRunning_) {
@@ -432,21 +392,6 @@ void Network::ProcessIncoming(Socket& socket)
     } else if (packetIncoming.IsCommand()) {
         ProcessCommand(data.data(), data.size());
     }
-}
-
-void Network::ReportStats()
-{
-    constexpr uint32_t bytesToBits = 8u;
-    const std::string interface("wlan0");
-    const std::vector<NetworkStats> stats = Network::GetStats(interface);
-
-    std::string out = "Interface: " + interface;
-    for (const NetworkStats& stat : stats) {
-        out += "Transmitted: " + std::to_string(stat.transmittedBytes * bytesToBits);
-        out += "Received: " + std::to_string(stat.transmittedBytes * bytesToBits);
-    }
-
-    SendMessage(out);
 }
 
 } // namespace Keels::Rosen

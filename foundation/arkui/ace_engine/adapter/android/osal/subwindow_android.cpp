@@ -510,10 +510,10 @@ void SubwindowAndroid::UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float m
     overlay->UpdateContextMenuDisappearPosition(offset);
 }
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 RefPtr<NG::FrameNode> SubwindowAndroid::ShowDialogNG(
     const DialogProperties& dialogProps, std::function<void()>&& buildFunc)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     LOGI("Show dialog ng enter");
     CHECK_NULL_RETURN(window_, nullptr);
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
@@ -541,14 +541,10 @@ RefPtr<NG::FrameNode> SubwindowAndroid::ShowDialogNG(
     CHECK_NULL_RETURN(dialog, nullptr);
     haveDialog_ = true;
     return dialog;
-#else
-    return nullptr;
-#endif
 }
 
 void SubwindowAndroid::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     LOGI("Close dialog ng enter");
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
     CHECK_NULL_VOID(aceContainer);
@@ -558,12 +554,10 @@ void SubwindowAndroid::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
     CHECK_NULL_VOID(overlay);
     ContainerScope scope(childContainerId_);
     overlay->CloseDialog(dialogNode);
-#endif
 }
 
 void SubwindowAndroid::OpenCustomDialogNG(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     LOGI("Open customDialog ng subwindow enter.");
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
     CHECK_NULL_VOID(aceContainer);
@@ -588,12 +582,10 @@ void SubwindowAndroid::OpenCustomDialogNG(const DialogProperties& dialogProps, s
     ContainerScope scope(childContainerId_);
     overlay->OpenCustomDialog(dialogProps, std::move(callback));
     haveDialog_ = true;
-#endif
 }
 
 void SubwindowAndroid::CloseCustomDialogNG(int32_t dialogId)
 {
-#ifdef DIALOG_COMPONENTS_SUPPORTED
     LOGI("Close customDialog ng subwindow enter.");
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
     CHECK_NULL_VOID(aceContainer);
@@ -603,8 +595,8 @@ void SubwindowAndroid::CloseCustomDialogNG(int32_t dialogId)
     CHECK_NULL_VOID(overlay);
     ContainerScope scope(childContainerId_);
     return overlay->CloseCustomDialog(dialogId);
-#endif
 }
+#endif
 
 void SubwindowAndroid::ShowToast(const NG::ToastInfo& toastInfo)
 {

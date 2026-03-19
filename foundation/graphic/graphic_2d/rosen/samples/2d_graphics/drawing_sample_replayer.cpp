@@ -39,7 +39,7 @@ DrawingSampleReplayer::~DrawingSampleReplayer()
     }
 }
 
-bool DrawingSampleReplayer::ReadCmds(const std::string path)
+bool DrawingSampleReplayer::ReadCmds(const std::string& path)
 {
     std::string realPath;
     if (!PathToRealPath(path, realPath)) {

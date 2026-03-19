@@ -28,6 +28,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Trace;
 import android.util.Log;
+import android.view.WindowManager;
 
 import ohos.ace.adapter.AceEnv;
 import ohos.ace.adapter.AcePlatformPlugin;
@@ -119,6 +120,7 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
                 params = "";
             }
         }
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
 
         activityDelegate = new StageActivityDelegate();
         activityDelegate.attachActivity(getInstanceName(), this);
@@ -547,4 +549,5 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
         }
         platformViewPluginAosp.registerPlatformViewFactory(platformViewFactory);
     }
+
 }

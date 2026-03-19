@@ -121,6 +121,7 @@ RefPtr<FrameNode> AgingAdapationDialogUtil::ShowLongPressDialog(const std::strin
 
 RefPtr<FrameNode> AgingAdapationDialogUtil::CreateCustomDialog(const RefPtr<FrameNode>& columnNode)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     CHECK_NULL_RETURN(columnNode, nullptr);
     auto context = PipelineBase::GetCurrentContext();
     CHECK_NULL_RETURN(context, nullptr);
@@ -153,6 +154,9 @@ RefPtr<FrameNode> AgingAdapationDialogUtil::CreateCustomDialog(const RefPtr<Fram
     auto overlayManager = pipelineContext->GetOverlayManager();
     CHECK_NULL_RETURN(overlayManager, nullptr);
     return overlayManager->ShowDialogWithNode(dialogProperties, columnNode, isRightToLeft);
+#else
+    return nullptr;
+#endif
 }
 
 void AgingAdapationDialogUtil::CreateDialogTextNode(const RefPtr<FrameNode>& columnNode, const std::string& message)

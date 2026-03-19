@@ -48,12 +48,12 @@ int32_t ImageDecoder::OnConfigure(const Format& format)
 int32_t ImageDecoder::SetupPort(const Format& format)
 {
     uint32_t width;
-    if (!format.GetValue(ImageCodecDescriptionKey::WIDTH, width) || width <= 0) {
+    if (!format.GetValue(ImageCodecDescriptionKey::WIDTH, width) || width == 0) {
         HLOGE("format should contain width");
         return IC_ERR_INVALID_VAL;
     }
     uint32_t height;
-    if (!format.GetValue(ImageCodecDescriptionKey::HEIGHT, height) || height <= 0) {
+    if (!format.GetValue(ImageCodecDescriptionKey::HEIGHT, height) || height == 0) {
         HLOGE("format should contain height");
         return IC_ERR_INVALID_VAL;
     }

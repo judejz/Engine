@@ -298,9 +298,11 @@ void SecurityComponentModelNG::SetBackgroundColor(const Color& value)
         return;
     }
 
-    bool res = false;
+    bool res = 
 #ifdef SECURITY_COMPONENT_ENABLE
-    res = SecurityComponentHandler::IsSystemAppCalling();
+    SecurityComponentHandler::IsSystemAppCalling();
+#else
+    false;
 #endif
     Color resColor = value;
     if (!res && !IsInReleaseList(resColor.GetValue()) && !IsArkuiComponent() && IsBelowThreshold(value)) {

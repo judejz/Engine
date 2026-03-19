@@ -23,8 +23,8 @@ public_sdk_releases = [ "q" ]
 # early.
 declare_args() {
   # AOSP API level
-  ndk_api_level = 31
-  # ndk_api_level = 26
+  # ndk_api_level = 31
+  ndk_api_level = 26
 }
 
 # set Android Env used to build Android Library.

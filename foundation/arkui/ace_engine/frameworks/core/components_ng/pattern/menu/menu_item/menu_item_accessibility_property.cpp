@@ -34,7 +34,7 @@ bool MenuItemAccessibilityProperty::IsSelected() const
     CHECK_NULL_RETURN(frameNode, false);
     auto menuItemPattern = frameNode->GetPattern<MenuItemPattern>();
     CHECK_NULL_RETURN(menuItemPattern, false);
-    return menuItemPattern->IsSelected();
+    return menuItemPattern->IsSelectedPattern();
 }
 
 void MenuItemAccessibilityProperty::SetSpecificSupportAction()

@@ -134,17 +134,6 @@ public:
         offset_.SetY(y);
     }
 
-    void SetSpreadRadius(double spreadRadius)
-    {
-        spreadRadius_ = spreadRadius;
-        isHardwareAcceleration_ = false;
-    }
-
-    double GetSpreadRadius() const
-    {
-        return spreadRadius_;
-    }
-
     void SetElevation(float elevation)
     {
         if (elevation >= 0.0f && elevation < LIGHT_HEIGHT) {

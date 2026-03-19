@@ -304,7 +304,7 @@ static ImageHdrType CheckJpegGainMapHdrType(SkJpegCodec* jpegCodec, uint32_t& of
     }
     if (GetVividJpegGainMapOffset(vividMarkerList, vividPreMarkerOffset, offset)) {
         uint32_t tmpOffset = 0;
-        GetISOJpegGainMapOffset(isoMarkerList, isoPreMarkerOffset, offset);
+        GetISOJpegGainMapOffset(isoMarkerList, isoPreMarkerOffset, tmpOffset);
         if (tmpOffset > 0 && tmpOffset != offset) {
             IMAGE_LOGD("vivid gainmap offset from mpf, offset:%{public}d-%{public}d", tmpOffset, offset);
             offset = tmpOffset;

@@ -71,7 +71,7 @@ void SetFontStyle(NodeHandle node, uint32_t fontStyle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    if (fontStyle < 0 || fontStyle >= FONT_STYLES.size()) {
+    if (fontStyle >= FONT_STYLES.size()) {
         return;
     }
     TextModelNG::SetItalicFontStyle(frameNode, FONT_STYLES[fontStyle]);
@@ -88,7 +88,7 @@ void SetTextAlign(NodeHandle node, uint32_t testAlign)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    if (testAlign < 0 || testAlign >= TEXT_ALIGNS.size()) {
+    if (testAlign >= TEXT_ALIGNS.size()) {
         return;
     }
     TextModelNG::SetTextAlign(frameNode, TEXT_ALIGNS[testAlign]);
@@ -268,7 +268,7 @@ void ResetTextMaxFontSize(NodeHandle node)
 void SetTextFontFamily(NodeHandle node, const char** fontFamilies, uint32_t length)
 {
     CHECK_NULL_VOID(fontFamilies);
-    if (length <= 0) {
+    if (length == 0) {
         return;
     }
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -454,7 +454,7 @@ void SetWordBreak(NodeHandle node, uint32_t wordBreak)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    if (wordBreak < 0 || wordBreak >= WORD_BREAK_TYPES.size()) {
+    if (wordBreak >= WORD_BREAK_TYPES.size()) {
         wordBreak = 2; // 2 is the default value of WordBreak::BREAK_WORD
     }
     TextModelNG::SetWordBreak(frameNode, WORD_BREAK_TYPES[wordBreak]);
@@ -471,7 +471,7 @@ void SetEllipsisMode(NodeHandle node, uint32_t ellipsisMode)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    if (ellipsisMode < 0 || ellipsisMode >= ELLIPSIS_MODALS.size()) {
+    if (ellipsisMode >= ELLIPSIS_MODALS.size()) {
         ellipsisMode = 2; // 2 is the default value of EllipsisMode::TAIL
     }
     TextModelNG::SetEllipsisMode(frameNode, ELLIPSIS_MODALS[ellipsisMode]);
@@ -499,4 +499,5 @@ ArkUITextModifierAPI GetTextModifier()
 
     return modifier;
 }
+
 } // namespace Keels::Ace::NG

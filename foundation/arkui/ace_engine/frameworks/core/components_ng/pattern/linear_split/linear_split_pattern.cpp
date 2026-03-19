@@ -158,9 +158,7 @@ void LinearSplitPattern::HandlePanStartBeforeAPI10(const GestureEvent& info)
 
     if (dragSplitOffset_[dragedSplitIndex_] < 0.0) {
         isDragedMoving_ = false;
-        dragSplitOffset_[dragedSplitIndex_] = dragSplitOffset_[dragedSplitIndex_] = 0.0;
-    } else {
-        dragSplitOffset_[dragedSplitIndex_] = dragSplitOffset_[dragedSplitIndex_];
+        dragSplitOffset_[dragedSplitIndex_] = 0.0;
     }
 }
 
@@ -331,9 +329,7 @@ void LinearSplitPattern::HandlePanUpdateBeforeAPI10(const GestureEvent& info)
 
     if (dragSplitOffset_[dragedSplitIndex_] < 0.0) {
         isDragedMoving_ = false;
-        dragSplitOffset_[dragedSplitIndex_] = dragSplitOffset_[dragedSplitIndex_] = 0.0;
-    } else {
-        dragSplitOffset_[dragedSplitIndex_] = dragSplitOffset_[dragedSplitIndex_];
+        dragSplitOffset_[dragedSplitIndex_] = 0.0;
     }
 
     UpdateDragFRCSceneInfo(info, SceneStatus::RUNNING);

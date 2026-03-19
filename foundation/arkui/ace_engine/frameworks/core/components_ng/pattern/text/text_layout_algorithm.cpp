@@ -34,6 +34,31 @@
 #include "core/text/text_emoji_processor.h"
 
 namespace Keels::Ace::NG {
+namespace {
+void SplitByLineBreakKeepEmpty(const std::string& content, std::vector<std::string>& lines)
+{
+    lines.clear();
+    size_t start = 0;
+    size_t i = 0;
+    while (i < content.size()) {
+        if (content[i] == '\n') {
+            lines.emplace_back(content.substr(start, i - start));
+            start = i + 1;
+            ++i;
+        } else if (content[i] == '\r') {
+            lines.emplace_back(content.substr(start, i - start));
+            if (i + 1 < content.size() && content[i + 1] == '\n') {
+                ++i;
+            }
+            start = i + 1;
+            ++i;
+        } else {
+            ++i;
+        }
+    }
+    lines.emplace_back(content.substr(start));
+}
+} // namespace
 
 TextLayoutAlgorithm::TextLayoutAlgorithm(
     std::list<RefPtr<SpanItem>> spans, RefPtr<ParagraphManager> pManager, bool isSpanStringMode, bool isMarquee)
@@ -121,7 +146,9 @@ std::optional<SizeF> TextLayoutAlgorithm::MeasureContent(
     ConstructTextStyles(contentConstraint, layoutWrapper, textStyle);
     auto textLayoutProperty = DynamicCast<TextLayoutProperty>(layoutWrapper->GetLayoutProperty());
     CHECK_NULL_RETURN(textLayoutProperty, std::nullopt);
-    if (textStyle.GetTextOverflow() == TextOverflow::MARQUEE) { // create a paragraph with all text in 1 line
+    std::string contentForMeasure = textLayoutProperty->GetContent().value_or("");
+    bool hasLineBreak = contentForMeasure.find('\n') != std::string::npos || contentForMeasure.find('\r') != std::string::npos;
+    if (textStyle.GetTextOverflow() == TextOverflow::MARQUEE && !hasLineBreak) { // create a paragraph with all text in 1 line
         isMarquee_ = true;
         return BuildTextRaceParagraph(textStyle, textLayoutProperty, contentConstraint, layoutWrapper);
     }
@@ -307,6 +334,12 @@ bool TextLayoutAlgorithm::CreateParagraph(
         return UpdateSymbolTextStyle(textStyle, paraStyle, layoutWrapper, frameNode);
     }
     if (spans_.empty() || useExternalParagraph) {
+#ifdef USE_GRAPHIC_TEXT_GINE
+        if (!useExternalParagraph && textStyle.GetTextOverflow() != TextOverflow::MARQUEE &&
+            textStyle.GetMaxLines() == UINT32_MAX && content.find('\n') != std::string::npos) {
+            return UpdateParagraphByLineBreaks(layoutWrapper, paraStyle, textStyle, content, maxWidth);
+        }
+#endif
         // only use for text.
         return UpdateSingleParagraph(layoutWrapper, paraStyle, textStyle, content, maxWidth);
     } else {
@@ -490,6 +523,59 @@ bool TextLayoutAlgorithm::UpdateSingleParagraph(LayoutWrapper* layoutWrapper, Pa
         .end = StringUtils::Str8ToStr16(content).length() });
     return true;
 }
+
+bool TextLayoutAlgorithm::UpdateParagraphByLineBreaks(LayoutWrapper* layoutWrapper, ParagraphStyle paraStyle,
+    const TextStyle& textStyle, const std::string& content, double maxWidth)
+{
+    auto host = layoutWrapper->GetHostNode();
+    CHECK_NULL_RETURN(host, false);
+    auto pattern = host->GetPattern<TextPattern>();
+    CHECK_NULL_RETURN(pattern, false);
+    if (pattern->NeedShowAIDetect() || pattern->IsDragging()) {
+        return UpdateSingleParagraph(layoutWrapper, paraStyle, textStyle, content, maxWidth);
+    }
+
+    std::vector<std::string> lines;
+    SplitByLineBreakKeepEmpty(content, lines);
+    if (lines.size() <= 1) {
+        return UpdateSingleParagraph(layoutWrapper, paraStyle, textStyle, content, maxWidth);
+    }
+
+    int32_t start = 0;
+    for (size_t i = 0; i < lines.size(); ++i) {
+        const bool hasNext = (i + 1 < lines.size());
+        const auto& rawLine = lines[i];
+        const int32_t lineLen = static_cast<int32_t>(StringUtils::Str8ToStr16(rawLine).length());
+        const int32_t end = start + lineLen + (hasNext ? 1 : 0);
+
+        std::string renderLine = rawLine;
+        if (renderLine.empty()) {
+            // Keep a visual line height for empty lines.
+            renderLine = " ";
+        }
+
+        auto paragraph = Paragraph::Create(paraStyle, FontCollection::Current());
+        CHECK_NULL_RETURN(paragraph, false);
+        auto textStyleTmp = textStyle;
+        textStyleTmp.ResetTextBaseline();
+        paragraph->PushStyle(textStyleTmp);
+        StringUtils::TransformStrCase(renderLine, static_cast<int32_t>(textStyle.GetTextCase()));
+        std::u16string result = StringUtils::Str8ToStr16(renderLine);
+        if (result.length() == 0 && renderLine.length() != 0) {
+            renderLine = TextEmojiProcessor::ConvertU8stringUnpairedSurrogates(renderLine);
+            result = StringUtils::Str8ToStr16(renderLine);
+        }
+        paragraph->AddText(result);
+        paragraph->PopStyle();
+        paragraph->Build();
+        ApplyIndent(paraStyle, paragraph, maxWidth, textStyle);
+        paragraphManager_->AddParagraph(
+            { .paragraph = paragraph, .paragraphStyle = paraStyle, .start = start, .end = end });
+        start = end;
+    }
+    return true;
+}
+
 
 bool TextLayoutAlgorithm::BuildParagraph(TextStyle& textStyle, const RefPtr<TextLayoutProperty>& layoutProperty,
     const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)

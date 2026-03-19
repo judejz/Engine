@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2025 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -13,20 +13,21 @@
  * limitations under the License.
  */
 
-#ifndef UDMF_UTILS_H
-#define UDMF_UTILS_H
-
+#include <gtest/gtest.h>
 #include <string>
-#include <vector>
-namespace Keels {
-namespace UDMF {
-namespace UTILS {
-std::vector<std::string> StrSplit(const std::string& str, const std::string& delimiter);
-std::vector<uint8_t> Random(int32_t len, int32_t minimum = 0, int32_t maximum = std::numeric_limits<uint8_t>::max());
-std::string GenerateId();
 
-} // namespace UTILS
-} // namespace UDMF
-} // namespace Keels
+#include "base/i18n/date_time_sequence.h"
 
-#endif /* UDMF_UTILS_H */
+using namespace Keels::Ace;
+
+class DateTimeSequenceTest : public testing::Test {
+};
+
+TEST_F(DateTimeSequenceTest, GetDateOrder_ArabicLocale_ReturnMappedOrder)
+{
+    const std::string locale = "ar";
+
+    OrderResult result = DateTimeSequence::GetDateOrder(locale);
+
+    EXPECT_EQ(result.dateOrder, "y-M-d");
+}

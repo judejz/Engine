@@ -85,6 +85,7 @@ public:
     void ClearMenu();
     void ClearMenuNG(int32_t instanceId = -1, int32_t targetId = -1, bool inWindow = true, bool showAnimation = false);
     void ClearPopupInSubwindow(int32_t instanceId = -1);
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     RefPtr<NG::FrameNode> ShowDialogNG(const DialogProperties& dialogProps, std::function<void()>&& buildFunc);
     RefPtr<NG::FrameNode> ShowDialogNGWithNode(
         const DialogProperties& dialogProps, const RefPtr<NG::UINode>& customNode);
@@ -94,16 +95,17 @@ public:
     void CloseCustomDialogNG(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback);
     void UpdateCustomDialogNG(
         const WeakPtr<NG::UINode>& node, const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback);
-    void HideSubWindowNG();
     void HideDialogSubWindow(int32_t instanceId);
-    void SetHotAreas(const std::vector<Rect>& rects, int32_t nodeId = -1, int32_t instanceId = -1);
     void AddDialogSubwindow(int32_t instanceId, const RefPtr<Subwindow>& subwindow);
     // Get the dialog subwindow of instance, return the window or nullptr.
     int32_t GetDialogSubwindowInstanceId(int32_t SubwindowId);
     const RefPtr<Subwindow> GetDialogSubwindow(int32_t instanceId);
-    void SetCurrentDialogSubwindow(const RefPtr<Subwindow>& subwindow);
-    const RefPtr<Subwindow>& GetCurrentDialogWindow();
+
+    RefPtr<NG::FrameNode> GetSubwindowDialogNodeWithExistContent(const RefPtr<NG::UINode>& node);
+#endif
+    void SetHotAreas(const std::vector<Rect>& rects, int32_t nodeId = -1, int32_t instanceId = -1);
     void DeleteHotAreas(int32_t subwindowId, int32_t nodeId);
+    void HideSubWindowNG();
 
     void ClearToastInSubwindow();
     void ShowToast(const NG::ToastInfo& toastInfo);
@@ -141,8 +143,6 @@ public:
     void ClearToastInSystemSubwindow();
     bool IsSubwindowExist(RefPtr<Subwindow> subwindow);
 
-    RefPtr<NG::FrameNode> GetSubwindowDialogNodeWithExistContent(const RefPtr<NG::UINode>& node);
-
     bool GetIsExpandDisplay();
 
 private:
@@ -173,8 +173,6 @@ private:
     // Used to save the relationship between container and dialog subwindow, it is 1:1
     std::mutex dialogSubwindowMutex_;
     SubwindowMap dialogSubwindowMap_;
-    std::mutex currentDialogSubwindowMutex_;
-    RefPtr<Subwindow> currentDialogSubwindow_;
     Rect uiExtensionWindowRect_;
     RefPtr<Subwindow> systemToastWindow_;
 };

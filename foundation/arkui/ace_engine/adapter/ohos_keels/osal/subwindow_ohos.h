@@ -93,17 +93,17 @@ public:
 
     void ClearMenuNG(int32_t targetId = -1, bool inWindow = true, bool showAnimation = false) override;
 
-    // void ShowDialogNGPrepare() override {}
+    void ClearPopupNG() override;
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     RefPtr<NG::FrameNode> ShowDialogNGWithNode(
         const DialogProperties& dialogProps, const RefPtr<NG::UINode>& customNode) override
     {}
 
-    void ClearPopupNG() override;
-
     RefPtr<NG::FrameNode> ShowDialogNG(const DialogProperties& dialogProps, std::function<void()>&& buildFunc) override;
 
     void CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode) override;
+#endif
 
     void HideSubWindowNG() override;
 
@@ -124,6 +124,11 @@ public:
 
     void ShowToast(const NG::ToastInfo& toastInfo) override;
 
+    void ShowActionMenu(const std::string& title, const std::vector<ButtonInfo>& button,
+        std::function<void(int32_t, int32_t)>&& callback) override
+    {}
+
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     void ShowDialog(const std::string& title, const std::string& message, const std::vector<ButtonInfo>& buttons,
         bool autoCancel, std::function<void(int32_t, int32_t)>&& callback,
         const std::set<std::string>& callbacks) override
@@ -131,10 +136,6 @@ public:
 
     void ShowDialog(const PromptDialogAttr& dialogAttr, const std::vector<ButtonInfo>& buttons,
         std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks) override
-    {}
-
-    void ShowActionMenu(const std::string& title, const std::vector<ButtonInfo>& button,
-        std::function<void(int32_t, int32_t)>&& callback) override
     {}
 
     void CloseDialog(int32_t instanceId) override {}
@@ -154,6 +155,7 @@ public:
     void UpdateCustomDialogNG(const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps,
         std::function<void(int32_t)>&& callback) override
     {}
+#endif
 
     const RefPtr<NG::OverlayManager> GetOverlayManager() override;
 

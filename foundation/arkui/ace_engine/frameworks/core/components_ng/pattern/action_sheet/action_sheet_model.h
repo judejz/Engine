@@ -27,7 +27,9 @@ public:
     static ActionSheetModel* GetInstance();
     virtual ~ActionSheetModel() = default;
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     virtual void ShowActionSheet(const DialogProperties& arg) = 0;
+#endif
     virtual void SetAction(GestureEventFunc&& eventFunc, ActionSheetInfo& sheetInfo) = 0;
     virtual void SetCancel(std::function<void()>&& eventFunc, DialogProperties& arg) = 0;
     virtual void SetConfirm(GestureEventFunc&& gestureEvent, std::function<void()>&& eventFunc, ButtonInfo& buttonInfo,

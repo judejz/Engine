@@ -75,32 +75,11 @@ void RecordDestoryCondCount()
     HWE_PthreadMutexUnLock(&g_mutex);
 }
 
-void RecordInitThreadCount()
-{
-    HWE_PthreadMutexLock(&g_mutex);
-    g_initThreadCount++;
-    HWE_PthreadMutexUnLock(&g_mutex);
-}
-
 void RecordDestoryThreadCount()
 {
     HWE_PthreadMutexLock(&g_mutex);
     g_destoryThreadCount++;
     HWE_PthreadMutexUnLock(&g_mutex);
-}
-
-void InitResourceInfo()
-{
-    HWE_PthreadMutexInit(&g_mutex);
-}
-
-void DestroyResourceInfo()
-{
-    HWE_PthreadMutexDestroy(&g_mutex);
-    HWE_LOGI("Memroy Info: malloc %d free %d", g_mallocMemCount, g_freeMemCount);
-    HWE_LOGI("Mutex Info: init %d destroy %d", g_initMutexCount, g_destoryMutexCount);
-    HWE_LOGI("Cond Info: init %d destroy %d", g_initCondCount, g_destoryCondCount);
-    HWE_LOGI("Thread Info: init %d destroy %d", g_initThreadCount, g_destoryThreadCount);
 }
 } // namespace ImagePlugin
 } // namespace Keels

@@ -207,7 +207,7 @@ int DrawingDemo::TestFunction(int type)
             continue;
         }
 
-        testCase->SetCanvas((TestDisplayCanvas*)(canvas));
+        testCase->SetCanvas(reinterpret_cast<TestDisplayCanvas*>(canvas));
         if (type == FUNCTION_CPU) {
             testCase->SetFileName(iter.first);
             testCase->TestFunctionCpu();
@@ -288,7 +288,7 @@ int DrawingDemo::TestPerformance(TestDisplayCanvas* canvasExt, int type)
         canvas = canvasExt;
     }
 
-    testCase->SetCanvas((TestDisplayCanvas*)(canvas));
+    testCase->SetCanvas(reinterpret_cast<TestDisplayCanvas*>(canvas));
     testCase->SetTestCount(testCount_);
 
     if (type == PERFORMANCE_CPU) {

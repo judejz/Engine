@@ -22,11 +22,33 @@ namespace Keels {
 
 Parcelable::Parcelable() : Parcelable(false) {}
 
-Parcelable::Parcelable(bool asRemote) {}
+Parcelable::Parcelable(bool asRemote) : asRemote_(asRemote), behavior_(0) {}
 
-Parcel::Parcel(Allocator* allocator) {}
+Parcel::Parcel(Allocator* allocator)
+    : data_(nullptr),
+      readCursor_(0),
+      writeCursor_(0),
+      dataSize_(0),
+      dataCapacity_(0),
+      maxDataCapacity_(0),
+      objectOffsets_(nullptr),
+      objectCursor_(0),
+      objectsCapacity_(0),
+      allocator_(allocator)
+{}
 
-Parcel::Parcel() : Parcel(new DefaultAllocator()) {}
+Parcel::Parcel()
+    : data_(nullptr),
+      readCursor_(0),
+      writeCursor_(0),
+      dataSize_(0),
+      dataCapacity_(0),
+      maxDataCapacity_(0),
+      objectOffsets_(nullptr),
+      objectCursor_(0),
+      objectsCapacity_(0),
+      allocator_(new DefaultAllocator())
+{}
 
 Parcel::~Parcel() {}
 

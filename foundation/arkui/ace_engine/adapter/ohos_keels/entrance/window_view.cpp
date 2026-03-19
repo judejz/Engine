@@ -1,6 +1,6 @@
 #include "window_view.h"
 
-#include "base/log/log.h"
+#include "render_service_client/core/pipeline/rs_render_thread.h"
 
 extern std::thread::id g_mainThreadId;
 
@@ -88,7 +88,7 @@ void WindowViewManager::RegisterWindowView(OH_NativeXComponent* component, Windo
 {
     auto ret = GetInstance().componentToWindowViewMap_.emplace(component, windowView);
     if (!ret.second) {
-        // [TOOD] log error
+        LOGE("[WindowViewManager::RegisterWindowView][Register WindowView failed][component:%p][window:%p]", component, windowView);
     }
 }
 
@@ -109,14 +109,14 @@ void WindowViewManager::OnSurfaceCreated(OH_NativeXComponent* component, void* w
     rsWindow->SetUIContent("EntryView", false, nullptr, false);
     rsWindow->CreateSurfaceNode(window);
     Keels::Ace::NG::OhosInitializeRenderPipeline();
-    Keels::Rosen::WaitForRSRenderThreadInit();
+    Rosen::RSRenderThread::Instance().WaitForInit();
     auto it = GetInstance().componentToWindowViewMap_.find(component);
     if (it == GetInstance().componentToWindowViewMap_.end() || it->second == nullptr) {
         LOGE(
             "[WindowViewManager::OnSurfaceCreated][Get windowView failed][component:%p][window:%p]", component, window);
         return;
     }
-    it->second->isReady_ = true;
+    it->second->IsReady();
 }
 
 void WindowViewManager::OnSurfaceChanged(OH_NativeXComponent* component, void* window)
@@ -210,31 +210,6 @@ bool WindowView::IsReady() const
 bool WindowView::IsDestroyed() const
 {
     return isDestroyed_;
-}
-
-void WindowView::UpdateLayout(float width, float height, float left, float top)
-{
-    auto api = WindowViewManager::GetNodeApi();
-    if (api == nullptr) {
-        LOGE("[WindowView::UpdateSize][GetNodeApi failed]");
-        return;
-    }
-    if (xComponent_ == nullptr) {
-        LOGE("[WindowView::UpdateSize][xComponent_ is null]");
-        return;
-    }
-
-    ArkUI_NumberValue widthValue[] = { { .f32 = width } };
-    ArkUI_AttributeItem widthItem = { widthValue, sizeof(widthValue) / sizeof(ArkUI_NumberValue) };
-    api->setAttribute(xComponent_, NODE_WIDTH, &widthItem);
-
-    ArkUI_NumberValue heightValue[] = { { .f32 = height } };
-    ArkUI_AttributeItem heightItem = { heightValue, sizeof(heightValue) / sizeof(ArkUI_NumberValue) };
-    api->setAttribute(xComponent_, NODE_HEIGHT, &heightItem);
-
-    ArkUI_NumberValue positionValue[] = { { .f32 = left }, { .f32 = top } };
-    ArkUI_AttributeItem positionItem = { positionValue, sizeof(positionValue) / sizeof(ArkUI_NumberValue) };
-    api->setAttribute(xComponent_, NODE_POSITION, &positionItem);
 }
 
 void WindowView::MountThirdPartyUIRoot(const void* uiRoot)

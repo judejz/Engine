@@ -23,6 +23,29 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
+namespace Keels::Ace {
+
+std::unique_ptr<CounterModel> CounterModel::instance_ = nullptr;
+
+CounterModel* CounterModel::GetInstance()
+{
+    static std::once_flag flag;
+    std::call_once(flag, []() {
+#ifdef NG_BUILD
+        instance_.reset(new NG::CounterModelNG());
+#else
+        if (Container::IsCurrentUseNewPipeline()) {
+            instance_.reset(new NG::CounterModelNG());
+        } else {
+            instance_.reset(new Framework::CounterModelImpl());
+        }
+#endif
+    });
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
+
 namespace Keels::Ace::NG {
 namespace {
 constexpr char sub[] = "-";

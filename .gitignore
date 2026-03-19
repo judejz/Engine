@@ -1,4 +1,5 @@
 .vscode/
+.clangd
 .cache/
 .DS_Store
 prebuilts/
@@ -8,3 +9,4 @@ __pycache__/
 third_party
 download_report.json
 compile_commands.json
+coverage_output/

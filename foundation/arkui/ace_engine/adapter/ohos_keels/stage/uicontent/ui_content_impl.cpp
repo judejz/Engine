@@ -25,6 +25,7 @@
 #include "stage_asset_provider.h"
 
 #include "adapter/ohos_keels/entrance/ace_application_info_impl.h"
+#include "adapter/ohos_keels/entrance/display_info.h"
 #include "adapter/ohos_keels/entrance/pack_asset_provider.h"
 #include "adapter/ohos_keels/osal/accessibility_manager_impl.h"
 #include "adapter/ohos_keels/osal/file_asset_provider.h"
@@ -174,11 +175,6 @@ UIContentImpl::UIContentImpl(Keels::AbilityRuntime::Platform::Context* context)
 {
     CHECK_NULL_VOID(context);
     context_ = context->weak_from_this();
-    // if (CJUtils::IsCJFrontendContext(context)) {
-    //     LOGD("UIContentImpl cj");
-    //     context_ = context->weak_from_this();
-    //     return;
-    // }
 }
 
 void UIContentImpl::DestroyCallback() const
@@ -377,7 +373,10 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
         Platform::AceViewSG::SurfaceCreated(aceView, window_);
     }
     // set view
-    Platform::AceContainerSG::SetView(aceView, density, 0, 0, window_);
+    Keels::Rosen::DisplayInfo displayInfo;
+    int32_t deviceWidth = displayInfo.GetWidth();
+    int32_t deviceHeight = displayInfo.GetHeight();
+    Platform::AceContainerSG::SetView(aceView, density, deviceWidth, deviceHeight, window_);
     AceTraceEnd();
     if (window_) {
         occupiedAreaChangeListener_ = new OccupiedAreaChangeListener(instanceId_);
