@@ -24,6 +24,29 @@
 #include "core/image/image_source_info.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
+namespace Keels::Ace {
+
+std::unique_ptr<SideBarContainerModel> SideBarContainerModel::instance_ = nullptr;
+
+SideBarContainerModel* SideBarContainerModel::GetInstance()
+{
+    static std::once_flag flag;
+    std::call_once(flag, []() {
+#ifdef NG_BUILD
+        instance_.reset(new NG::SideBarContainerModelNG());
+#else
+        if (Container::IsCurrentUseNewPipeline()) {
+            instance_.reset(new NG::SideBarContainerModelNG());
+        } else {
+            instance_.reset(new Framework::SideBarContainerModelImpl());
+        }
+#endif
+    });
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
+
 namespace Keels::Ace::NG {
 namespace {
 static Dimension DEFAULT_SIDE_BAR_WIDTH = 200.0_vp;
