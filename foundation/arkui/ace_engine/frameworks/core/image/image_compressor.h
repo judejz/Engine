@@ -69,6 +69,8 @@ public:
     void PartDoing();
 #endif
 private:
+    ImageCompressor();
+
     static std::shared_ptr<ImageCompressor> instance_;
     static std::mutex instanceMutex_;
 

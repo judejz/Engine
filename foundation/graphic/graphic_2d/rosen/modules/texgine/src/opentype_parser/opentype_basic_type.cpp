@@ -21,10 +21,11 @@ namespace TextEngine {
 namespace OpenTypeBasicType {
 #define MAX_NUM 65536.0
 
-constexpr union {
-    unsigned int i;
-    unsigned char big;
-} G_ENDIAN { 1 };
+static inline bool IsLittleEndian()
+{
+    const uint16_t value = 0x0102;
+    return *(reinterpret_cast<const unsigned char*>(&value)) == 0x02;
+}
 
 const std::string Tag::Get() const
 {
@@ -41,7 +42,7 @@ const std::string Tag::Get() const
 
 int16_t Int16::Get() const
 {
-    if (G_ENDIAN.big != '\0') {
+    if (IsLittleEndian()) {
         return ((data & 0x0000ff00) >> 8) | ((data & 0x000000ff) << 8); // 8 means offset
     } else {
         return data;
@@ -50,7 +51,7 @@ int16_t Int16::Get() const
 
 uint16_t Uint16::Get() const
 {
-    if (G_ENDIAN.big != '\0') {
+    if (IsLittleEndian()) {
         return ((static_cast<uint32_t>(data) & 0x0000ff00) >> 8) | // 8 means offset
                ((static_cast<uint32_t>(data) & 0x000000ff) << 8);  // 8 means offset
     } else {
@@ -60,7 +61,7 @@ uint16_t Uint16::Get() const
 
 int32_t Int32::Get() const
 {
-    if (G_ENDIAN.big != '\0') {
+    if (IsLittleEndian()) {
         return ((static_cast<uint32_t>(data) & 0xff000000) >> 24) |
                ((static_cast<uint32_t>(data) & 0x00ff0000) >> 8) | // 8 & 24 means offset
                ((static_cast<uint32_t>(data) & 0x0000ff00) << 8) | ((static_cast<uint32_t>(data) & 0x000000ff) << 24);
@@ -71,7 +72,7 @@ int32_t Int32::Get() const
 
 uint32_t Uint32::Get() const
 {
-    if (G_ENDIAN.big != '\0') {
+    if (IsLittleEndian()) {
         return ((data & 0xff000000) >> 24) | ((data & 0x00ff0000) >> 8) | // 8 & 24 means offset
                ((data & 0x0000ff00) << 8) | ((data & 0x000000ff) << 24);
     } else {

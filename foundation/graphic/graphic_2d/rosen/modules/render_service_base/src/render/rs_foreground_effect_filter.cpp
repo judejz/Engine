@@ -94,16 +94,16 @@ void RSForegroundEffectFilter::AdjustRadiusAndScale()
     static constexpr int radiusStep1 = 50;         // 50 : radius step1
     static constexpr int radiusStep2 = 150;        // 150 : radius step2
     static constexpr int radiusStep3 = 400;        // 400 : radius step3
-    static constexpr float scaleFactor1 = 0.25f;   // 0.25 : downSample scale for step1
-    static constexpr float scaleFactor2 = 0.125f;  // 0.125 : downSample scale for step2
-    static constexpr float scaleFactor3 = 0.0625f; // 0.0625 : downSample scale for step3
 
     auto radius = static_cast<int>(blurRadius_);
     if (radius > radiusStep3) {
+        static constexpr float scaleFactor3 = 0.0625f; // 0.0625 : downSample scale for step3
         blurScale_ = scaleFactor3;
     } else if (radius > radiusStep2) {
+        static constexpr float scaleFactor2 = 0.125f; // 0.125 : downSample scale for step2
         blurScale_ = scaleFactor2;
     } else if (radius > radiusStep1) {
+        static constexpr float scaleFactor1 = 0.25f; // 0.25 : downSample scale for step1
         blurScale_ = scaleFactor1;
     } else {
         blurScale_ = BASE_BLUR_SCALE;

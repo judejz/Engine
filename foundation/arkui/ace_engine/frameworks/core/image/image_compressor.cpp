@@ -42,6 +42,8 @@ __attribute__((constructor)) void load(void)
 #endif
 }
 
+ImageCompressor::ImageCompressor() = default;
+
 std::shared_ptr<ImageCompressor> ImageCompressor::instance_ = nullptr;
 std::mutex ImageCompressor::instanceMutex_;
 std::shared_ptr<ImageCompressor> ImageCompressor::GetInstance()
