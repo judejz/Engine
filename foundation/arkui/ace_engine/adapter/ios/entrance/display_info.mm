@@ -272,13 +272,13 @@ int32_t DisplayInfo::GetDevicePpi() const
 
 } // namespace Keels::Rosen
 
-extern "C" ACE_EXPORT float KeelsUiTestGetDisplayDensity()
+extern "C" ACE_EXPORT float KeelsGetDisplayDensity()
 {
     Keels::Rosen::DisplayInfo displayInfo;
     return displayInfo.GetDensityPixels();
 }
 
-extern "C" ACE_EXPORT int32_t KeelsUiTestGetDisplayRotation()
+extern "C" ACE_EXPORT int32_t KeelsGetDisplayRotation()
 {
     Keels::Rosen::DisplayInfo displayInfo;
     auto orientation = displayInfo.GetDisplayOrientation();
@@ -296,21 +296,24 @@ extern "C" ACE_EXPORT int32_t KeelsUiTestGetDisplayRotation()
     }
 }
 
-extern "C" ACE_EXPORT int32_t KeelsUiTestGetDisplayWidth()
+extern "C" ACE_EXPORT int32_t KeelsGetDisplayWidth()
 {
     Keels::Rosen::DisplayInfo displayInfo;
     return displayInfo.GetWidth();
 }
 
-extern "C" ACE_EXPORT int32_t KeelsUiTestGetDisplayHeight()
+extern "C" ACE_EXPORT int32_t KeelsGetDisplayHeight()
 {
     Keels::Rosen::DisplayInfo displayInfo;
     return displayInfo.GetHeight();
 }
 
-extern "C" ACE_EXPORT void KeelsUiTestSetDisplayOrientation(int32_t rotation)
+static int32_t g_lastRequestedRotation = 0;
+
+extern "C" ACE_EXPORT void KeelsSetDisplayOrientation(int32_t rotation)
 {
     LOGI("UiTestSetDisplayOrientation start, rotation=%d", rotation);
+    g_lastRequestedRotation = rotation;
     auto context = Keels::AppExecFwk::GetTopAbilityOrAppContext();
     if (context == nullptr) {
         LOGE("UiTestSetDisplayOrientation failed: all contexts are null");
@@ -346,7 +349,7 @@ extern "C" ACE_EXPORT void KeelsUiTestSetDisplayOrientation(int32_t rotation)
     LOGI("UiTestSetDisplayOrientation success");
 }
 
-extern "C" ACE_EXPORT void KeelsUiTestSetDisplayRotationEnabled(bool enabled)
+extern "C" ACE_EXPORT void KeelsSetDisplayRotationEnabled(bool enabled)
 {
     LOGI("UiTestSetDisplayRotationEnabled start, enabled=%d", static_cast<int32_t>(enabled));
     auto context = Keels::AppExecFwk::GetTopAbilityOrAppContext();
@@ -367,9 +370,11 @@ extern "C" ACE_EXPORT void KeelsUiTestSetDisplayRotationEnabled(bool enabled)
         return;
     }
 
+    // Use last requested orientation (from setDisplayOrientation), not device physical orientation.
+    // Device orientation can differ when app was forced to rotate via setDisplayOrientation.
     Keels::Rosen::Orientation orientation = Keels::Rosen::Orientation::VERTICAL;
-    int32_t rotation = KeelsUiTestGetDisplayRotation();
-    LOGI("UiTestSetDisplayRotationEnabled current rotation=%d", rotation);
+    int32_t rotation = g_lastRequestedRotation;
+    LOGI("UiTestSetDisplayRotationEnabled lock to last requested rotation=%d", rotation);
     switch (rotation) {
         case 0:
             orientation = Keels::Rosen::Orientation::VERTICAL;

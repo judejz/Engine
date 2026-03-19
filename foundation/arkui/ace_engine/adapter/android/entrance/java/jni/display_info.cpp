@@ -161,12 +161,12 @@ void DisplayInfo::SetDensityDpi(int dpi)
 
 } // namespace Keels::Rosen
 
-extern "C" ACE_EXPORT float KeelsUiTestGetDisplayDensity()
+extern "C" ACE_EXPORT float KeelsGetDisplayDensity()
 {
     return Keels::Ace::Platform::DisplayInfoJni::getDensityPixels();
 }
 
-extern "C" ACE_EXPORT int32_t KeelsUiTestGetDisplayRotation()
+extern "C" ACE_EXPORT int32_t KeelsGetDisplayRotation()
 {
     auto orientation = Keels::Ace::Platform::DisplayInfoJni::getOrentation();
     switch (orientation) {
@@ -183,17 +183,17 @@ extern "C" ACE_EXPORT int32_t KeelsUiTestGetDisplayRotation()
     }
 }
 
-extern "C" ACE_EXPORT int32_t KeelsUiTestGetDisplayWidth()
+extern "C" ACE_EXPORT int32_t KeelsGetDisplayWidth()
 {
     return Keels::Ace::Platform::DisplayInfoJni::getDisplayWidth();
 }
 
-extern "C" ACE_EXPORT int32_t KeelsUiTestGetDisplayHeight()
+extern "C" ACE_EXPORT int32_t KeelsGetDisplayHeight()
 {
     return Keels::Ace::Platform::DisplayInfoJni::getDisplayHeight();
 }
 
-extern "C" ACE_EXPORT void KeelsUiTestSetDisplayOrientation(int32_t rotation)
+extern "C" ACE_EXPORT void KeelsSetDisplayOrientation(int32_t rotation)
 {
     LOGI("UiTestSetDisplayOrientation start, rotation=%d", rotation);
     auto context = Keels::AppExecFwk::GetTopAbilityOrAppContext();
@@ -231,7 +231,7 @@ extern "C" ACE_EXPORT void KeelsUiTestSetDisplayOrientation(int32_t rotation)
     LOGI("UiTestSetDisplayOrientation success");
 }
 
-extern "C" ACE_EXPORT void KeelsUiTestSetDisplayRotationEnabled(bool enabled)
+extern "C" ACE_EXPORT void KeelsSetDisplayRotationEnabled(bool enabled)
 {
     LOGI("UiTestSetDisplayRotationEnabled start, enabled=%d", static_cast<int32_t>(enabled));
     auto context = Keels::AppExecFwk::GetTopAbilityOrAppContext();
@@ -253,7 +253,7 @@ extern "C" ACE_EXPORT void KeelsUiTestSetDisplayRotationEnabled(bool enabled)
     }
 
     Keels::Rosen::Orientation orientation = Keels::Rosen::Orientation::VERTICAL;
-    int32_t rotation = KeelsUiTestGetDisplayRotation();
+    int32_t rotation = KeelsGetDisplayRotation();
     LOGI("UiTestSetDisplayRotationEnabled current rotation=%d", rotation);
     switch (rotation) {
         case Keels::Rosen::ROTATION_0:
