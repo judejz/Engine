@@ -57,16 +57,6 @@ public:
         return AceType::MakeRefPtr<RotateEvaluator>(AceType::Claim(this));
     }
 
-    void SetStart(const Offset& point)
-    {
-        startPoint_ = point;
-    }
-
-    const Offset& GetStart() const
-    {
-        return startPoint_;
-    }
-
     void SetEnd(const Offset& point)
     {
         endPoint_ = point;

@@ -169,19 +169,6 @@ public:
     }
 
 private:
-    static CJWebPermissionRequest* Construct()
-    {
-        auto cjWebPermissionrequest = Ace::Referenced::MakeRefPtr<CJWebPermissionRequest>();
-        cjWebPermissionrequest->IncRefCount();
-        return Ace::Referenced::RawPtr(cjWebPermissionrequest);
-    }
-
-    static void Destructor(CJWebPermissionRequest* cjWebPermissionRequest)
-    {
-        if (cjWebPermissionRequest != nullptr) {
-            cjWebPermissionRequest->DecRefCount();
-        }
-    }
     Ace::RefPtr<Ace::WebPermissionRequest> webPermissionRequest_;
 };
 

@@ -57,15 +57,6 @@ const char* g_aospKeycode2String[KEYCODE_SIZE] = { "Unknown", "SoftLeft", "SoftR
 
 } // namespace
 
-const char* KeyToString(int32_t code)
-{
-    if (code >= 0 && code < KEYCODE_SIZE) {
-        return g_aospKeycode2String[code];
-    } else {
-        return g_aospKeycode2String[0]; // "UnKnown"
-    }
-}
-
 std::string KeyEvent::ConvertInputCodeToString() const
 {
     static const std::map<KeyCode, std::string> VISIBILITY_CODE = { { KeyCode::KEY_0, "0)" }, { KeyCode::KEY_1, "1!" },
