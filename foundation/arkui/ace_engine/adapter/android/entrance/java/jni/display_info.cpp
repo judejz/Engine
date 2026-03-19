@@ -18,7 +18,7 @@
 
 #include <new>
 #include <parcel.h>
-#include "ability_delegator/ability_delegator_registry.h"
+#include "ability_delegator/ability_delegator_context_utils.h"
 #include "base/log/log.h"
 #include "base/utils/system_properties.h"
 #include "base/utils/utils.h"
@@ -26,26 +26,6 @@
 
 using namespace Keels::Ace;
 using namespace Keels::Ace::Platform;
-
-namespace {
-std::shared_ptr<Keels::AbilityRuntime::Platform::Context> GetTopAbilityContext(
-    const std::shared_ptr<Keels::AppExecFwk::AbilityDelegator>& delegator)
-{
-    if (delegator == nullptr) {
-        LOGE("GetTopAbilityContext failed: delegator is null");
-        return nullptr;
-    }
-    auto topAbility = delegator->GetCurrentTopAbility();
-    if (topAbility == nullptr) {
-        LOGE("GetTopAbilityContext failed: top ability is null");
-        return nullptr;
-    }
-    auto context = topAbility->context_.lock();
-    LOGI("GetTopAbilityContext topAbility name=%s fullName=%s instanceId=%d context=%p",
-        topAbility->name_.c_str(), topAbility->fullName_.c_str(), topAbility->instanceId_, context.get());
-    return context;
-}
-} // namespace
 
 namespace Keels::Rosen {
 
@@ -216,16 +196,7 @@ extern "C" ACE_EXPORT int32_t KeelsUiTestGetDisplayHeight()
 extern "C" ACE_EXPORT void KeelsUiTestSetDisplayOrientation(int32_t rotation)
 {
     LOGI("UiTestSetDisplayOrientation start, rotation=%d", rotation);
-    auto delegator = Keels::AppExecFwk::AbilityDelegatorRegistry::GetAbilityDelegator();
-    if (delegator == nullptr) {
-        LOGE("UiTestSetDisplayOrientation failed: delegator is null");
-        return;
-    }
-    auto context = GetTopAbilityContext(delegator);
-    if (context == nullptr) {
-        LOGE("UiTestSetDisplayOrientation top ability context is null, fallback to app context");
-        context = delegator->GetAppContext();
-    }
+    auto context = Keels::AppExecFwk::GetTopAbilityOrAppContext();
     if (context == nullptr) {
         LOGE("UiTestSetDisplayOrientation failed: all contexts are null");
         return;
@@ -263,16 +234,7 @@ extern "C" ACE_EXPORT void KeelsUiTestSetDisplayOrientation(int32_t rotation)
 extern "C" ACE_EXPORT void KeelsUiTestSetDisplayRotationEnabled(bool enabled)
 {
     LOGI("UiTestSetDisplayRotationEnabled start, enabled=%d", static_cast<int32_t>(enabled));
-    auto delegator = Keels::AppExecFwk::AbilityDelegatorRegistry::GetAbilityDelegator();
-    if (delegator == nullptr) {
-        LOGE("UiTestSetDisplayRotationEnabled failed: delegator is null");
-        return;
-    }
-    auto context = GetTopAbilityContext(delegator);
-    if (context == nullptr) {
-        LOGE("UiTestSetDisplayRotationEnabled top ability context is null, fallback to app context");
-        context = delegator->GetAppContext();
-    }
+    auto context = Keels::AppExecFwk::GetTopAbilityOrAppContext();
     if (context == nullptr) {
         LOGE("UiTestSetDisplayRotationEnabled failed: all contexts are null");
         return;
