@@ -34,13 +34,10 @@ public:
         std::function<void(const std::string&)>&& setHapPathCallback, int32_t parentWebId, bool popup,
         RenderMode renderMode = RenderMode::ASYNC_RENDER, bool incognitoMode = false,
         const std::string& sharedRenderProcessToken = "") = 0;
-    virtual Color GetDefaultBackgroundColor()
-    {
-        return Color::WHITE;
-    }
+    virtual Color GetDefaultBackgroundColor() = 0;
     virtual void SetCustomScheme(const std::string& cmdLine) = 0;
-    virtual void SetFocusable(bool focusable) {};
-    virtual void SetFocusNode(bool isFocusNode) {};
+    virtual void SetFocusable(bool focusable) = 0;
+    virtual void SetFocusNode(bool isFocusNode) = 0;
     virtual void SetOnCommonDialog(
         std::function<bool(const BaseEventInfo* info)>&& jsCallback, int dialogEventType) = 0;
     virtual void SetOnConsoleLog(std::function<bool(const BaseEventInfo* info)>&& jsCallback) = 0;
@@ -111,87 +108,86 @@ public:
 
     virtual void SetMultiWindowAccessEnabled(bool isMultiWindowAccessEnable) = 0;
     virtual void SetAllowWindowOpenMethod(bool isAllowWindowOpenMethod) = 0;
-    virtual void SetWebCursiveFont(const std::string& cursiveFontFamily) {};
-    virtual void SetWebFantasyFont(const std::string& fixedFontFamily) {};
-    virtual void SetWebFixedFont(const std::string& fixedFontFamily) {};
-    virtual void SetWebSansSerifFont(const std::string& sansSerifFontFamily) {};
-    virtual void SetWebSerifFont(const std::string& serifFontFamily) {};
-    virtual void SetWebStandardFont(const std::string& standardFontFamily) {};
-    virtual void SetDefaultFixedFontSize(int32_t defaultFixedFontSize) {};
-    virtual void SetDefaultFontSize(int32_t defaultFontSize) {};
-    virtual void SetDefaultTextEncodingFormat(const std::string& textEncodingFormat) {};
-    virtual void SetMinFontSize(int32_t minFontSize) {};
-    virtual void SetMinLogicalFontSize(int32_t minLogicalFontSize) {};
-    virtual void SetBlockNetwork(bool isNetworkBlocked) {};
+    virtual void SetWebCursiveFont(const std::string& cursiveFontFamily) = 0;
+    virtual void SetWebFantasyFont(const std::string& fixedFontFamily) = 0;
+    virtual void SetWebFixedFont(const std::string& fixedFontFamily) = 0;
+    virtual void SetWebSansSerifFont(const std::string& sansSerifFontFamily) = 0;
+    virtual void SetWebSerifFont(const std::string& serifFontFamily) = 0;
+    virtual void SetWebStandardFont(const std::string& standardFontFamily) = 0;
+    virtual void SetDefaultFixedFontSize(int32_t defaultFixedFontSize) = 0;
+    virtual void SetDefaultFontSize(int32_t defaultFontSize) = 0;
+    virtual void SetDefaultTextEncodingFormat(const std::string& textEncodingFormat) = 0;
+    virtual void SetMinFontSize(int32_t minFontSize) = 0;
+    virtual void SetMinLogicalFontSize(int32_t minLogicalFontSize) = 0;
+    virtual void SetBlockNetwork(bool isNetworkBlocked) = 0;
 
-    virtual void SetPageVisibleId(std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& pageVisibleId) {};
+    virtual void SetPageVisibleId(std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& pageVisibleId) = 0;
     virtual void SetAudioStateChangedId(
-        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& audioStateChanged) {};
+        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& audioStateChanged) = 0;
     virtual void SetFirstContentfulPaintId(
-        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& firstContentfulPaintId) {};
+        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& firstContentfulPaintId) = 0;
     virtual void SetFirstMeaningfulPaintId(
-        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& firstMeaningfulPaintId) {};
+        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& firstMeaningfulPaintId) = 0;
     virtual void SetLargestContentfulPaintId(
-        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& largestContentfulPaintId) {};
+        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& largestContentfulPaintId) = 0;
     virtual void SetSafeBrowsingCheckResultId(
-        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& safeBrowsingCheckResultId) {};
+        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& safeBrowsingCheckResultId) = 0;
     virtual void SetNavigationEntryCommittedId(
-        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& navigationEntryCommittedId) {};
+        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& navigationEntryCommittedId) = 0;
     virtual void SetOnInterceptKeyEventCallback(std::function<bool(KeyEventInfo& keyEventInfo)>&& keyEventInfo) = 0;
     virtual void SetOnDataResubmitted(
-        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& dataResubmittedId) {};
+        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& dataResubmittedId) = 0;
     virtual void SetDataResubmittedId(
-        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& dataResubmittedId) {};
+        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& dataResubmittedId) = 0;
     virtual void SetFaviconReceivedId(
-        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& faviconReceivedId) {};
-    virtual void SetTouchIconUrlId(std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& touchIconUrlId) {};
+        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& faviconReceivedId) = 0;
+    virtual void SetTouchIconUrlId(std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& touchIconUrlId) = 0;
 
-    virtual void SetDarkMode(WebDarkMode mode) {};
-    virtual void SetForceDarkAccess(bool access) {};
-    virtual void SetHorizontalScrollBarAccessEnabled(bool isHorizontalScrollBarAccessEnabled) {};
-    virtual void SetVerticalScrollBarAccessEnabled(bool isVerticalScrollBarAccessEnabled) {};
+    virtual void SetDarkMode(WebDarkMode mode) = 0;
+    virtual void SetForceDarkAccess(bool access) = 0;
+    virtual void SetHorizontalScrollBarAccessEnabled(bool isHorizontalScrollBarAccessEnabled) = 0;
+    virtual void SetVerticalScrollBarAccessEnabled(bool isVerticalScrollBarAccessEnabled) = 0;
 
-    virtual void SetOnControllerAttached(std::function<void()>&& callback) {};
-    virtual void NotifyPopupWindowResult(int32_t webId, bool result) {};
-    virtual void SetAudioResumeInterval(int32_t resumeInterval) {};
-    virtual void SetAudioExclusive(bool audioExclusive) {};
+    virtual void SetOnControllerAttached(std::function<void()>&& callback) = 0;
+    virtual void NotifyPopupWindowResult(int32_t webId, bool result) = 0;
+    virtual void SetAudioResumeInterval(int32_t resumeInterval) = 0;
+    virtual void SetAudioExclusive(bool audioExclusive) = 0;
     virtual void SetOverScrollId(std::function<void(const BaseEventInfo* info)>&& jsCallback) = 0;
     virtual void SetNativeEmbedModeEnabled(bool isEmbedModeEnabled) = 0;
     virtual void RegisterNativeEmbedRule(const std::string&, const std::string&) = 0;
     virtual void SetNativeEmbedLifecycleChangeId(std::function<void(const BaseEventInfo* info)>&& jsCallback) = 0;
     virtual void SetNativeEmbedGestureEventId(std::function<void(const BaseEventInfo* info)>&& jsCallback) = 0;
     virtual void SetNativeEmbedVisibilityChangeId(std::function<void(const BaseEventInfo* info)>&& jsCallback) = 0;
-    virtual void SetScreenCaptureRequestEventId(std::function<void(const BaseEventInfo* info)>&& jsCallback) {};
+    virtual void SetScreenCaptureRequestEventId(std::function<void(const BaseEventInfo* info)>&& jsCallback) = 0;
 
-    virtual void SetNestedScroll(const NestedScrollOptions& nestedOpt) {}
-    virtual void SetMetaViewport(bool enabled) {}
-    virtual void SetLayoutMode(WebLayoutMode mode) {}
-    virtual void JavaScriptOnDocumentStart(const ScriptItems& scriptItems) {};
-    virtual void JavaScriptOnDocumentEnd(const ScriptItems& scriptItems) {};
-    virtual void SetOverScrollMode(OverScrollMode mode) {};
-    virtual void SetCopyOptionMode(CopyOptions mode) {};
+    virtual void SetNestedScroll(const NestedScrollOptions& nestedOpt) = 0;
+    virtual void SetMetaViewport(bool enabled) = 0;
+    virtual void SetLayoutMode(WebLayoutMode mode) = 0;
+    virtual void JavaScriptOnDocumentStart(const ScriptItems& scriptItems) = 0;
+    virtual void JavaScriptOnDocumentEnd(const ScriptItems& scriptItems) = 0;
+    virtual void SetOverScrollMode(OverScrollMode mode) = 0;
+    virtual void SetCopyOptionMode(CopyOptions mode) = 0;
 
-    virtual void SetDefaultFileSelectorShow(std::function<void(const std::shared_ptr<BaseEventInfo>&)>&& jsCallback) {};
-    virtual void SetPermissionClipboard(std::function<void(const std::shared_ptr<BaseEventInfo>&)>&& jsCallback) {};
-    virtual void SetOpenAppLinkFunction(std::function<void(const std::shared_ptr<BaseEventInfo>&)>&& jsCallback) {};
+    virtual void SetDefaultFileSelectorShow(std::function<void(const std::shared_ptr<BaseEventInfo>&)>&& jsCallback) = 0;
+    virtual void SetPermissionClipboard(std::function<void(const std::shared_ptr<BaseEventInfo>&)>&& jsCallback) = 0;
+    virtual void SetOpenAppLinkFunction(std::function<void(const std::shared_ptr<BaseEventInfo>&)>&& jsCallback) = 0;
     virtual void SetIntelligentTrackingPreventionResultId(
-        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& intelligentTrackingPreventionResultId) {};
+        std::function<void(const std::shared_ptr<BaseEventInfo>& info)>&& intelligentTrackingPreventionResultId) = 0;
     virtual void SetOnOverrideUrlLoading(std::function<bool(const BaseEventInfo* info)>&& jsCallback) = 0;
-    virtual void SetTextAutosizing(bool isTextAutosizing) {};
+    virtual void SetTextAutosizing(bool isTextAutosizing) = 0;
     virtual void SetNativeVideoPlayerConfig(bool enable, bool shouldOverlay) = 0;
     virtual void SetRenderProcessNotRespondingId(std::function<void(const BaseEventInfo* info)>&& jsCallback) = 0;
     virtual void SetRenderProcessRespondingId(std::function<void(const BaseEventInfo* info)>&& jsCallback) = 0;
     virtual void SetViewportFitChangedId(std::function<void(const BaseEventInfo* info)>&& jsCallback) = 0;
-    virtual void SetSelectionMenuOptions(const WebMenuOptionsParam& webMenuOption) {};
-    virtual void SetOnInterceptKeyboardAttach(std::function<WebKeyboardOption(const BaseEventInfo* info)>&& jsCallback)
-    {}
+    virtual void SetSelectionMenuOptions(const WebMenuOptionsParam& webMenuOption) = 0;
+    virtual void SetOnInterceptKeyboardAttach(std::function<WebKeyboardOption(const BaseEventInfo* info)>&& jsCallback)= 0;
 
     virtual void SetUpdateInstanceIdCallback(std::function<void(int32_t)>&& callback) = 0;
     virtual void SetAdsBlockedEventId(std::function<void(const BaseEventInfo* info)>&& jsCallback) = 0;
-    virtual void SetOverlayScrollbarEnabled(bool isEnabled) {};
-    virtual void SetKeyboardAvoidMode(const WebKeyboardAvoidMode& mode) {}
+    virtual void SetOverlayScrollbarEnabled(bool isEnabled) = 0;
+    virtual void SetKeyboardAvoidMode(const WebKeyboardAvoidMode& mode) = 0;
     virtual void SetEditMenuOptions(
-        const NG::OnCreateMenuCallback&& onCreateMenuCallback, const NG::OnMenuItemClickCallback&& onMenuItemClick) {};
+        const NG::OnCreateMenuCallback&& onCreateMenuCallback, const NG::OnMenuItemClickCallback&& onMenuItemClick) = 0;
 
 private:
     static std::unique_ptr<WebModel> instance_;

@@ -117,6 +117,18 @@ void MediaPlayerImpl::InitListener()
             "ArkUIVideoPlayerCurrentTimeChanged");
     };
 
+    auto onSeekDone = [weak = WeakClaim(this), uiTaskExecutor](uint32_t currentPos) {
+        uiTaskExecutor.PostSyncTask(
+            [weak, currentPos] {
+                auto player = weak.Upgrade();
+                CHECK_NULL_VOID(player);
+                if (player->seekDoneCallback_) {
+                    player->seekDoneCallback_(currentPos);
+                }
+            },
+            "ArkUIVideoPlayerSeekDone");
+    };
+
     auto onCompletion = [weak = WeakClaim(this), uiTaskExecutor] {
         uiTaskExecutor.PostSyncTask(
             [weak] {
@@ -132,6 +144,7 @@ void MediaPlayerImpl::InitListener()
     player_->AddPreparedListener(onPrepared);
     player_->AddPlayStatusListener(onPlayerStatus);
     player_->AddCurrentPosListener(onCurrentTimeChange);
+    player_->AddSeekDoneListener(onSeekDone);
     player_->AddCompletionListener(onCompletion);
 }
 
@@ -146,6 +159,16 @@ void MediaPlayerImpl::SetVolume(float leftVolume, float rightVolume)
 {
     CHECK_NULL_VOID(player_);
     player_->SetVolume(leftVolume);
+}
+
+void MediaPlayerImpl::SetMediaMuted(int32_t type, bool isMuted)
+{
+    CHECK_NULL_VOID(player_);
+    (void)type;
+    player_->SetMute(isMuted);
+    if (isMuted) {
+        player_->SetVolume(0.0f);
+    }
 }
 
 bool MediaPlayerImpl::SetSource(const std::string& src)
@@ -181,6 +204,11 @@ void MediaPlayerImpl::RegisterMediaPlayerEvent(PositionUpdatedEvent&& positionUp
     errorCallback_ = errorEvent;
     resolutionChangeCallback_ = resolutionChangeEvent;
     startRenderFrameCallback_ = startRenderFrameEvent;
+}
+
+void MediaPlayerImpl::RegisterMediaPlayerSeekDoneEvent(SeekDoneEvent&& seekDoneEvent)
+{
+    seekDoneCallback_ = std::move(seekDoneEvent);
 }
 
 void MediaPlayerImpl::RegisterTextureEvent(TextureRefreshEnVent&& textureRefreshEvent)
@@ -260,6 +288,14 @@ int32_t MediaPlayerImpl::Play()
     CHECK_NULL_RETURN(player_, -1);
     LOGI("Media player start to play.");
     player_->Start();
+    return 0;
+}
+
+int32_t MediaPlayerImpl::RecoverAndPlay()
+{
+    CHECK_NULL_RETURN(player_, -1);
+    LOGI("Media player recover and play.");
+    player_->RecoverAndStart();
     return 0;
 }
 

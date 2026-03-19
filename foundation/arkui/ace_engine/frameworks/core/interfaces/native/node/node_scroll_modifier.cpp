@@ -647,7 +647,7 @@ void SetOnScrollFrameBegin(ArkUINodeHandle node, void* extraParam)
     int32_t nodeId = frameNode->GetId();
     auto onScrollFrameBegin = [nodeId, node, extraParam](
                                   const Dimension& offset, const ScrollState& state) -> ScrollFrameResult {
-        ScrollFrameResult scrollRes { .offset = offset };
+        ScrollFrameResult scrollRes{};
         ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
@@ -668,7 +668,7 @@ void SetScrollOnWillScroll(ArkUINodeHandle node, void* extraParam)
     int32_t nodeId = frameNode->GetId();
     auto onWillScroll = [nodeId, node, extraParam](const Dimension& xOffset, const Dimension& yOffset,
                             const ScrollState& state, ScrollSource source) -> TwoDimensionScrollResult {
-        TwoDimensionScrollResult scrollRes { .xOffset = xOffset, .yOffset = yOffset };
+        TwoDimensionScrollResult scrollRes{};
         ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);

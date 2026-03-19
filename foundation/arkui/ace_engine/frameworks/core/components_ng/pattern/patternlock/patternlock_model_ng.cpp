@@ -23,26 +23,26 @@
 
 namespace Keels::Ace {
 
-    std::unique_ptr<PatternLockModel> PatternLockModel::instance_ = nullptr;
-    
-    PatternLockModel* PatternLockModel::GetInstance()
-    {
-        static std::once_flag flag;
-        std::call_once(flag, []() {
-    #ifdef NG_BUILD
+std::unique_ptr<PatternLockModel> PatternLockModel::instance_ = nullptr;
+
+PatternLockModel* PatternLockModel::GetInstance()
+{
+    static std::once_flag flag;
+    std::call_once(flag, []() {
+#ifdef NG_BUILD
+        instance_.reset(new NG::PatternLockModelNG());
+#else
+        if (Container::IsCurrentUseNewPipeline()) {
             instance_.reset(new NG::PatternLockModelNG());
-    #else
-            if (Container::IsCurrentUseNewPipeline()) {
-                instance_.reset(new NG::PatternLockModelNG());
-            } else {
-                instance_.reset(new Framework::PatternLockModelImpl());
-            }
-    #endif
-        });
-        return instance_.get();
-    }
-    
-    } // namespace Keels::Ace
+        } else {
+            instance_.reset(new Framework::PatternLockModelImpl());
+        }
+#endif
+    });
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
 
 namespace Keels::Ace::NG {
 

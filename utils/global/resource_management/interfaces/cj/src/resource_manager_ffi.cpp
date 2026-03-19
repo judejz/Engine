@@ -87,7 +87,7 @@ int32_t CJ_GetRawFd(int64_t id, const char* rawFileName, ResourceManager::RawFil
 
 void CopyUI8Arr(RetDataCArrUI8 &ret, std::unique_ptr<uint8_t[]> &data, size_t len)
 {
-    if (len <= 0) {
+    if (len == 0) {
         LOGE("Wrong data size!")
         return;
     }

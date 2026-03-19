@@ -222,12 +222,10 @@ void NativeCanvasRenderer::StrokeText(const double x, const double y, const std:
 Metrics NativeCanvasRenderer::MeasureText(const std::string& text)
 {
     paintState_.SetTextStyle(style_);
-    double width = 0.0;
-    double height = 0.0;
 
     TextMetrics textMetrics = renderingContext2DModel_->GetMeasureTextMetrics(paintState_, text);
-    width = textMetrics.width;
-    height = textMetrics.height;
+    double width = textMetrics.width;
+    double height = textMetrics.height;
 
     Metrics metrics = { width, height };
     return metrics;

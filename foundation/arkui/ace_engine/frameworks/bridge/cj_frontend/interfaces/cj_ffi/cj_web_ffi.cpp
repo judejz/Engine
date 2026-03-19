@@ -169,19 +169,6 @@ public:
     }
 
 private:
-    static CJWebPermissionRequest* Construct()
-    {
-        auto cjWebPermissionrequest = Ace::Referenced::MakeRefPtr<CJWebPermissionRequest>();
-        cjWebPermissionrequest->IncRefCount();
-        return Ace::Referenced::RawPtr(cjWebPermissionrequest);
-    }
-
-    static void Destructor(CJWebPermissionRequest* cjWebPermissionRequest)
-    {
-        if (cjWebPermissionRequest != nullptr) {
-            cjWebPermissionRequest->DecRefCount();
-        }
-    }
     Ace::RefPtr<Ace::WebPermissionRequest> webPermissionRequest_;
 };
 
@@ -512,9 +499,8 @@ CJ_EXPORT void FfiOHOSAceFrameworkWebJavaScriptProxy(
             auto wrapper = [lambda = CJLambda::Create(cFunc)](const char* str) -> char* { return lambda(str); };
             cFuncs.push_back(wrapper);
         }
-        std::string cName = std::string(name);
         auto& methods = *reinterpret_cast<std::vector<std::string>*>(methodList);
-        auto jsProxyCallback = [controller, cFuncs, cName, methods]() {
+        auto jsProxyCallback = [controller, cFuncs, cName = std::string(name), methods]() {
             controller->SetNWebJavaScriptResultCallBack();
             controller->RegisterJavaScriptProxy(cFuncs, cName, methods);
         };

@@ -19,6 +19,7 @@
 
 #include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/matrix4/cj_matrix4_ffi.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_progressmask_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_pixel_unit_convert_ffi.h"
 #include "bridge/common/utils/utils.h"
 #include "core/common/container.h"
@@ -356,7 +357,6 @@ void ReplaceHolder(std::string& originStr, const std::string& param)
     bool firstMatch = true;
     while (std::regex_search(start, end, matchs, RESOURCE_APP_STRING_PLACEHOLDER)) {
         std::string pos = matchs[2];
-        std::string type = matchs[4];
         if (firstMatch) {
             firstMatch = false;
             shortHolderType = pos.length() == 0;
@@ -1174,6 +1174,16 @@ void FfiOHOSAceFrameworkViewAbstractSetMaskByShape(int64_t shapeId)
     }
 }
 
+void FfiOHOSAceFrameworkViewAbstractSetMaskByProgressMask(int64_t progressId)
+{
+    auto nativeMask = FFIData::GetData<NativeProgressMask>(progressId);
+    if (nativeMask == nullptr) {
+        LOGI("set mask error, Cannot get NativeProgressMask by id: %{public}" PRId64, progressId);
+        return;
+    }
+    ViewAbstractModel::GetInstance()->SetProgressMask(nativeMask->GetProgressMask());
+}
+
 void FfiOHOSAceFrameworkViewAbstractPop()
 {
     ViewStackModel::GetInstance()->Pop();
@@ -1385,8 +1395,7 @@ static void NewGetCjGradientColorStops(NG::Gradient& gradient, CArrCColors cjCol
         gradientColor.SetColor(color);
         gradientColor.SetHasValue(false);
         // stop value
-        double value = 0.0;
-        value = cjColors.header[i].location;
+        double value = cjColors.header[i].location;
         value = std::clamp(value, 0.0, 1.0);
         gradientColor.SetHasValue(true);
         gradientColor.SetDimension(CalcDimension(value * HUNDRED, DimensionUnit::PERCENT));

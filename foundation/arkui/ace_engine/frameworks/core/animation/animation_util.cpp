@@ -24,55 +24,6 @@ constexpr int INITIAL_VELOCITY = 0;
 constexpr int DAMPING = 1;
 constexpr int STIFFNESS = 2;
 constexpr int MASS = 3;
-template<class T>
-T ParseFunctionValue(const std::string& line, const std::string& key, std::function<T(const std::string&)> parser)
-{
-    std::vector<std::string> strs;
-    StringUtils::SplitStr(line, " ", strs, true);
-    for (const auto& str : strs) {
-        if (str.empty()) {
-            continue;
-        }
-        auto leftIndex = str.find('(');
-        auto rightIndex = str.find(')');
-        if (leftIndex == std::string::npos || rightIndex == std::string::npos) {
-            continue;
-        }
-        if (leftIndex + 1 >= rightIndex) {
-            continue;
-        }
-        if (str.substr(0, leftIndex) != key) {
-            continue;
-        }
-
-        auto valueStr = str.substr(leftIndex + 1, rightIndex - leftIndex - 1);
-        return parser(valueStr);
-    }
-    return T {};
-}
-
-std::string GetTransformTypeValue(const std::unique_ptr<JsonValue>& transformJson)
-{
-    if (transformJson->IsNull()) {
-        LOGE("transformJson is null");
-        return "";
-    }
-    std::string jsonValue = transformJson->GetString();
-    if (jsonValue.empty()) {
-        double jsonDouble = transformJson->GetDouble();
-        return std::to_string(jsonDouble);
-    }
-    return jsonValue;
-}
-
-std::string GetTransformType(const std::unique_ptr<JsonValue>& transformJson)
-{
-    if (transformJson->IsNull()) {
-        LOGE("transformJson is null");
-        return "";
-    }
-    return transformJson->GetKey();
-}
 
 } // namespace
 

@@ -79,11 +79,6 @@ public:
     {
         return isNewPageReplacing_;
     }
-
-    void SetIsNewPageReplacing(bool replacing)
-    {
-        isNewPageReplacing_ = replacing;
-    }
 #endif
 
     virtual void SyncPageSafeArea(bool keyboardSafeArea);

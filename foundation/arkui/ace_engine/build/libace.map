@@ -53,7 +53,6 @@
       Keels::Ace::Framework::*;
       Keels::Ace::GridSystemManager::*;
       Keels::Ace::JsonValue::*;
-      "Keels::Ace::KeyToString(int)";
       Keels::Ace::Localization::*;
       Keels::Ace::LogWrapper::*;
       Keels::Ace::g_DOMAIN_CONTENTS_MAP;

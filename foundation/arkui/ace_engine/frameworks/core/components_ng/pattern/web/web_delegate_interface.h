@@ -104,7 +104,6 @@ public:
     virtual void SetBackgroundColor(int32_t backgroundColor) = 0;
     virtual void OnPageStarted(const std::string& param) = 0;
     virtual void OnPageFinished(const std::string& param) = 0;
-    virtual void OnPageError(const std::string& param) = 0;
     virtual void OnProgressChanged(const std::string& param) = 0;
     virtual void OnReceivedTitle(const std::string& param) = 0;
     virtual void OnPageVisible(const std::string& param) = 0;

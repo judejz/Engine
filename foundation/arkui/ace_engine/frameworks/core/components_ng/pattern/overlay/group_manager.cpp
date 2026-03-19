@@ -61,6 +61,7 @@ bool GroupManager::AddCheckBoxGroup(
     if (addToMap) {
         checkBoxGroupMap_[group] = frameNode;
     }
+    return true;
 }
 
 void GroupManager::RemoveCheckBoxFromGroup(const std::string& group, int32_t checkBoxId)

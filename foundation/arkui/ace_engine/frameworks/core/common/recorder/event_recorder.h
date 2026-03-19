@@ -128,8 +128,6 @@ private:
     EventType eventType_ = EventType::INVALID;
 };
 
-std::string MapToString(const std::shared_ptr<std::unordered_map<std::string, std::string>>& input);
-
 class ACE_FORCE_EXPORT EventRecorder final {
 public:
     static EventRecorder& Get();

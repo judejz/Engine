@@ -84,9 +84,8 @@ void InsertChildAfter(ArkUINodeHandle node, ArkUINodeHandle child, ArkUINodeHand
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto* childNode = reinterpret_cast<UINode*>(child);
-    auto index = -1;
     auto* siblingNode = reinterpret_cast<UINode*>(sibling);
-    index = currentNode->GetChildIndex(Referenced::Claim<UINode>(siblingNode));
+    auto index = currentNode->GetChildIndex(Referenced::Claim<UINode>(siblingNode));
     currentNode->AddChild(Referenced::Claim<UINode>(childNode), index + 1);
     currentNode->MarkNeedFrameFlushDirty(NG::PROPERTY_UPDATE_MEASURE);
 }
