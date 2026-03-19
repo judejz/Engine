@@ -484,13 +484,13 @@ void FfiOHOSAceFrameworkScrollerScrollToByCurve(
 void FfiOHOSAceFrameworkScrollerScrollToAnimation(
     int64_t selfID, double xOffset, int32_t xUnit, double yOffset, int32_t yUnit, bool smooth)
 {
-    double duration = 0.0;
-    bool canOverScroll = false;
     RefPtr<Curve> curve = Curves::EASE;
     Dimension xValue(xOffset, static_cast<DimensionUnit>(xUnit));
     Dimension yValue(yOffset, static_cast<DimensionUnit>(yUnit));
     auto self_ = FFIData::GetData<NativeNGScroller>(selfID);
     if (self_ != nullptr) {
+        double duration = 0.0;
+        bool canOverScroll = false;
         self_->ScrollToWithAnimationOptions(xValue, yValue, duration, curve, smooth, canOverScroll);
     } else {
         LOGE("invalid scrollerID");

@@ -90,7 +90,7 @@ void SetFlexOptions(ArkUINodeHandle node, int* options, int length)
         if (alignItems >= 0 && alignItems <= CROSS_ALIGN_MAX_VALUE) {
             FlexModelNG::SetFlexAlignItems(frameNode, alignItems);
         }
-    } else if (wrap > 0) {
+    } else {
         FlexModelNG::SetFlexWrap(frameNode);
         if (direction >= 0 && direction <= DIRECTION_MAX_VALUE) {
             FlexModelNG::SetFlexDirection(frameNode, static_cast<Keels::Ace::FlexDirection>(direction));

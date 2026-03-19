@@ -51,7 +51,7 @@ struct CJCircleStyleOptions {
     int32_t radiusUnit;
     bool enableWaveEffect;
 };
-
+    
 CJ_EXPORT void FfiOHOSAceFrameworkPatternLockCreate(int64_t controller);
 CJ_EXPORT void FfiOHOSAceFrameworkPatternLockOnPatternComplete(void (*callback)(VectorInt32Handle array));
 CJ_EXPORT void FfiOHOSAceFrameworkPatternLockSelectedColor(uint32_t color);

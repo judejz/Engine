@@ -47,16 +47,6 @@ public:
 
     MotionPathPosition Evaluate(float fraction);
 
-    RefPtr<Evaluator<double>> CreateXEvaluator()
-    {
-        return AceType::MakeRefPtr<DoubleEvaluator>(AceType::Claim(this), true);
-    }
-
-    RefPtr<Evaluator<double>> CreateYEvaluator()
-    {
-        return AceType::MakeRefPtr<DoubleEvaluator>(AceType::Claim(this), false);
-    }
-
     RefPtr<Evaluator<DimensionOffset>> CreateDimensionOffsetEvaluator()
     {
         return AceType::MakeRefPtr<DimensionOffsetEvaluator>(AceType::Claim(this));
@@ -65,21 +55,6 @@ public:
     RefPtr<Evaluator<float>> CreateRotateEvaluator()
     {
         return AceType::MakeRefPtr<RotateEvaluator>(AceType::Claim(this));
-    }
-
-    RefPtr<Evaluator<TransformOperations>> CreateTransformOperationsEvaluator()
-    {
-        return AceType::MakeRefPtr<TransformOperationsEvaluator>(AceType::Claim(this));
-    }
-
-    void SetStart(const Offset& point)
-    {
-        startPoint_ = point;
-    }
-
-    const Offset& GetStart() const
-    {
-        return startPoint_;
     }
 
     void SetEnd(const Offset& point)

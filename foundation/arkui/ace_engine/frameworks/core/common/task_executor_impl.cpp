@@ -286,7 +286,8 @@ bool TaskExecutorImpl::OnPreSyncTask(TaskType type) const
     while (itSync != syncTaskTable_.end()) {
         if (itSync->second == std::this_thread::get_id()) {
             DumpDeadSyncTask(localTaskType, type);
-            ACE_DCHECK(itSync->second != std::this_thread::get_id() && "DEAD LOCK HAPPENED !!!");
+            LOGE("DEAD LOCK HAPPENED !!!");
+            ACE_DCHECK(itSync->second != std::this_thread::get_id());
             return false;
         }
 

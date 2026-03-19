@@ -22,6 +22,8 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/common/utils/utils.h"
 #include "core/components/common/properties/text_style_parser.h"
+#include "core/components_ng/pattern/text_clock/text_clock_model.h"
+#include "core/components_ng/pattern/text_clock/text_clock_model_ng.h"
 
 using namespace Keels::Ace;
 using namespace Keels::FFI;
@@ -55,18 +57,13 @@ void NativeTextClockController::Stop()
 }
 
 namespace {
-constexpr int32_t TWENTY_FOUR_HOUR_BASE = 24;
 constexpr int32_t HOURS_WEST_LOWER_LIMIT = -14;
 constexpr int32_t HOURS_WEST_UPPER_LIMIT = 12;
-constexpr int32_t HOURS_WEST_GEOGRAPHICAL_LOWER_LIMIT = -12;
 
 bool HoursWestIsValid_(int32_t hoursWest)
 {
     if (hoursWest < HOURS_WEST_LOWER_LIMIT || hoursWest > HOURS_WEST_UPPER_LIMIT) {
         return false;
-    }
-    if (hoursWest < HOURS_WEST_GEOGRAPHICAL_LOWER_LIMIT) {
-        hoursWest += TWENTY_FOUR_HOUR_BASE;
     }
     return true;
 }

@@ -69,15 +69,11 @@ void PathSetFillType::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 void PathGetLength::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
     TestRend rand;
-    float length = 0; // 0 路径长度
-    float x;
-    float y;
-
     Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
     for (int i = 0; i < testCount_; i++) {
         Keels_Drawing_PathMoveTo(path, rand.nextULessThan(bitmapWidth_), rand.nextULessThan(bitmapHeight_));
         Keels_Drawing_PathLineTo(path, rand.nextULessThan(bitmapWidth_), rand.nextULessThan(bitmapHeight_));
-        length = Keels_Drawing_PathGetLength(path, bClosed);
+        Keels_Drawing_PathGetLength(path, bClosed);
         Keels_Drawing_CanvasDrawPath(canvas, path);
         Keels_Drawing_PathReset(path);
     }
@@ -87,9 +83,6 @@ void PathGetLength::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 void PathClose::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
     TestRend rand;
-    float length = 0; // 0 路径长度
-    float x;
-    float y;
     Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
     for (int i = 0; i < testCount_; i++) {
         Keels_Drawing_PathMoveTo(path, rand.nextULessThan(bitmapWidth_), rand.nextULessThan(bitmapHeight_));
@@ -105,9 +98,6 @@ void PathClose::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 void PathOffset::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
     TestRend rand;
-    float length = 0; // 0 路径长度
-    float x;
-    float y;
     Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
     Keels_Drawing_Path* pathDst = Keels_Drawing_PathCreate();
     for (int i = 0; i < testCount_; i++) {
@@ -443,17 +433,12 @@ void PathAddRect::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 void PathAddRectWithInitialCorner::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
     TestRend rand;
-    float l;
-    float t;
-    float r;
-    float b;
-
     Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
     for (int i = 0; i < testCount_; i++) {
-        l = rand.nextULessThan(bitmapWidth_);
-        t = rand.nextULessThan(bitmapHeight_);
-        r = l + rand.nextULessThan(bitmapWidth_);
-        b = t + rand.nextULessThan(bitmapHeight_);
+        float l = rand.nextULessThan(bitmapWidth_);
+        float t = rand.nextULessThan(bitmapHeight_);
+        float r = l + rand.nextULessThan(bitmapWidth_);
+        float b = t + rand.nextULessThan(bitmapHeight_);
         Keels_Drawing_Rect* rc = Keels_Drawing_RectCreate(l, t, r, b);
         Keels_Drawing_PathAddRectWithInitialCorner(path, rc, Keels_Drawing_PathDirection::KEELS_PATH_DIRECTION_CCW, 0);
         Keels_Drawing_CanvasDrawPath(canvas, path);
@@ -466,16 +451,12 @@ void PathAddRectWithInitialCorner::OnTestPerformance(Keels_Drawing_Canvas* canva
 void PathAddRoundRect::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
     TestRend rand;
-    float l;
-    float t;
-    float r;
-    float b;
     Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
     for (int i = 0; i < testCount_; i++) {
-        l = rand.nextULessThan(bitmapWidth_);
-        t = rand.nextULessThan(bitmapHeight_);
-        r = l + rand.nextULessThan(bitmapWidth_);
-        b = t + rand.nextULessThan(bitmapHeight_);
+        float l = rand.nextULessThan(bitmapWidth_);
+        float t = rand.nextULessThan(bitmapHeight_);
+        float r = l + rand.nextULessThan(bitmapWidth_);
+        float b = t + rand.nextULessThan(bitmapHeight_);
         Keels_Drawing_Rect* rc = Keels_Drawing_RectCreate(l, t, r, b);
         Keels_Drawing_RoundRect* rrc = Keels_Drawing_RoundRectCreate(rc, rand.nextULessThan(10), rand.nextULessThan(20));
         Keels_Drawing_PathAddRoundRect(path, rrc, KEELS_PATH_DIRECTION_CCW);

@@ -142,15 +142,13 @@ static void BitConvert(
     T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t white, uint32_t black)
 {
     destinationRow[0] = (*sourceRow & GET_8_BIT) ? white : black;
-    uint32_t bitIndex = 0;
-    uint8_t currentSource = 0;
     /*
      * 1 byte = 8 bit
      * 7: 8 bit index
      */
     for (uint32_t i = 1; i < sourceWidth; i++) {
-        bitIndex = i % BYTE_BITS;
-        currentSource = *(sourceRow + i / BYTE_BITS);
+        uint32_t bitIndex = i % BYTE_BITS;
+        uint8_t currentSource = *(sourceRow + i / BYTE_BITS);
         if (BYTE_BITS_MAX_INDEX < bitIndex) {
             continue;
         }

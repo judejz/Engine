@@ -17,7 +17,6 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STEPPER_STEPPER_ITEM_MODEL_H
 
 #include <memory>
-#include <mutex>
 #include <string>
 
 #include "base/utils/macros.h"
@@ -33,12 +32,11 @@ public:
     virtual void SetPrevLabel(const std::string& leftLabel) = 0;
     virtual void SetNextLabel(const std::string& rightLabel) = 0;
     virtual void SetStatus(const std::string& labelStatus) = 0;
-    virtual void ResetPrevLabel() {}
-    virtual void ResetNextLabel() {}
+    virtual void ResetPrevLabel() = 0;
+    virtual void ResetNextLabel() = 0;
 
 private:
     static std::unique_ptr<StepperItemModel> instance_;
-    static std::mutex mutex_;
 };
 
 } // namespace Keels::Ace

@@ -24,6 +24,7 @@
 #include "stage_asset_manager.h"
 
 #include "adapter/ios/entrance/ace_application_info_impl.h"
+#include "adapter/ios/entrance/display_info.h"
 #include "adapter/ios/entrance/utils.h"
 #include "adapter/ios/osal/accessibility_manager_impl.h"
 #include "adapter/ios/osal/file_asset_provider.h"
@@ -386,7 +387,10 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
         Platform::AceViewSG::SurfaceCreated(aceView, window_);
     }
     // set view
-    Platform::AceContainerSG::SetView(aceView, density, 0, 0, window_);
+    Keels::Rosen::DisplayInfo displayInfo;
+    int32_t deviceWidth = displayInfo.GetWidth();
+    int32_t deviceHeight = displayInfo.GetHeight();
+    Platform::AceContainerSG::SetView(aceView, density, deviceWidth, deviceHeight, window_);
     if (window_) {
         occupiedAreaChangeListener_ = new OccupiedAreaChangeListener(instanceId_);
         window_->RegisterOccupiedAreaChangeListener(occupiedAreaChangeListener_);
@@ -711,9 +715,8 @@ bool IsNeedAvoidWindowMode(Keels::Rosen::Window* rsWindow)
 void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, Keels::Rosen::WindowSizeChangeReason reason)
 {
     LOGI("UIContentImpl: UpdateViewportConfig %{public}s", config.ToString().c_str());
-    SystemProperties::SetResolution(config.Density());
-    SystemProperties::SetDeviceOrientation(
-        config.Height() >= config.Width() ? ORIENTATION_PORTRAIT : ORIENTATION_LANDSCAPE);
+    auto orientation = config.Height() >= config.Width() ? ORIENTATION_PORTRAIT : ORIENTATION_LANDSCAPE;
+    SystemProperties::InitDeviceInfo(config.Width(), config.Height(), orientation, config.Density(), false);
     auto container = Platform::AceContainerSG::GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
     auto taskExecutor = container->GetTaskExecutor();

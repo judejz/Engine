@@ -29,7 +29,7 @@ using namespace Keels::Ace::Framework;
 #ifdef PATTERNLOCK_SUPPORTED
 namespace Keels::Ace::Framework {
 const std::vector<V2::PatternLockChallengeResult> CHALLENGE_RESULT = { V2::PatternLockChallengeResult::CORRECT,
-    V2::PatternLockChallengeResult::WRONG };
+ 	    V2::PatternLockChallengeResult::WRONG };
 NativePatternLockController::NativePatternLockController() : FFIData()
 {
     LOGI("Native NativePatternLockController constructed: %{public}" PRId64, GetID());

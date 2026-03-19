@@ -849,13 +849,4 @@ bool APngImagePlayer::CopyTo(RSBitmap* dst, const RSBitmap& src)
     return true;
 }
 #endif
-
-/**
- * back animate render method use for optimization
- * @param paint
- * @param offset
- * @param canvas
- * @param paintRect
- */
-void Paint(const flutter::Paint& paint, const Offset& offset, const ScopedCanvas& canvas, const Rect& paintRect) {}
 } // namespace Keels::Ace

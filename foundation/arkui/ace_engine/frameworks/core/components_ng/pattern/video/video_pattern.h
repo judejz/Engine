@@ -79,6 +79,7 @@ public:
     void UpdateMuted(bool muted)
     {
         muted_ = muted;
+        UpdateMuted();
     }
 
     bool GetMuted() const
@@ -394,6 +395,7 @@ private:
     bool isPaused_ = false;
     bool isContentSizeChanged_ = false;
     bool isSeeking_ = false;
+    bool isInErrorState_ = false;
 
     uint32_t currentPos_ = 0;
     uint32_t duration_ = 0;

@@ -24,7 +24,6 @@
 #include "core/image/image_source_info.h"
 #include "core/image/image_provider.h"
 #include "apng_image_decoder.h"
-#include "core/pipeline/base/scoped_canvas_state.h"
 
 namespace Keels::Ace {
 
@@ -105,11 +104,6 @@ public:
     void Resume();
 
     void RenderFrame(const int32_t& index);
-
-    /**
-     * Use for draw each frame image in self
-     **/
-    void Paint(const flutter::Paint& paint, const Offset& offset, const ScopedCanvas& canvas, const Rect& paintRect);
 
     void SetTargetSize(int32_t width, int32_t height)
     {

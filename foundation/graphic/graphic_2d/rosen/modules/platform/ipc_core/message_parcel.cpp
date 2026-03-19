@@ -30,16 +30,6 @@ MessageParcel::MessageParcel(Allocator* allocator)
 
 MessageParcel::~MessageParcel() {}
 
-#ifndef CONFIG_IPC_SINGLE
-bool MessageParcel::WriteDBinderProxy(const sptr<IRemoteObject>& object, uint32_t handle, uint64_t stubIndex)
-{
-    (void)object;
-    (void)handle;
-    (void)stubIndex;
-    return false;
-}
-#endif
-
 bool MessageParcel::WriteRemoteObject(const sptr<IRemoteObject>& object)
 {
     (void)object;
@@ -61,13 +51,6 @@ int MessageParcel::ReadFileDescriptor()
     return -1;
 }
 
-void MessageParcel::ClearFileDescriptor() {}
-
-bool MessageParcel::ContainFileDescriptors() const
-{
-    return false;
-}
-
 bool MessageParcel::WriteInterfaceToken(const std::u16string& name)
 {
     (void)name;
@@ -86,38 +69,9 @@ bool MessageParcel::WriteRawData(const void* data, size_t size)
     return false;
 }
 
-bool MessageParcel::RestoreRawData(std::shared_ptr<char> rawData, size_t size)
-{
-    (void)rawData;
-    (void)size;
-    return false;
-}
-
 const void* MessageParcel::ReadRawData(size_t size)
 {
     (void)size;
     return nullptr;
-}
-
-const void* MessageParcel::GetRawData() const
-{
-    return nullptr;
-}
-
-size_t MessageParcel::GetRawDataSize() const
-{
-    return -1;
-}
-
-size_t MessageParcel::GetRawDataCapacity() const
-{
-    return -1;
-}
-
-void MessageParcel::WriteNoException() {}
-
-int32_t MessageParcel::ReadException()
-{
-    return -1;
 }
 } // namespace Keels

@@ -33,10 +33,12 @@ public:
     void ResetMediaPlayer() override;
     bool IsMediaPlayerValid() override;
     void SetVolume(float leftVolume, float rightVolume) override;
+    void SetMediaMuted(int32_t type, bool isMuted) override;
     bool SetSource(const std::string& src) override;
     void SetRenderSurface(const RefPtr<RenderSurface>& renderSurface) override;
     void RegisterMediaPlayerEvent(PositionUpdatedEvent&& positionUpdatedEvent, StateChangedEvent&& stateChangedEvent,
         CommonEvent&& errorEvent, CommonEvent&& resolutionChangeEvent, CommonEvent&& startRenderFrameEvent) override;
+    void RegisterMediaPlayerSeekDoneEvent(SeekDoneEvent&& seekDoneEvent) override;
     void RegisterTextureEvent(TextureRefreshEnVent&& textureRefreshEvent) override;
     int32_t GetDuration(int32_t& duration) override;
     int32_t GetVideoWidth() override;
@@ -47,6 +49,7 @@ public:
     int32_t PrepareAsync() override;
     bool IsPlaying() override;
     int32_t Play() override;
+    int32_t RecoverAndPlay() override;
     int32_t Pause() override;
     int32_t Stop() override;
     int32_t Seek(int32_t mSeconds, Keels::Ace::SeekMode mode) override;
@@ -63,6 +66,7 @@ private:
     RefPtr<Player> player_;
     WeakPtr<RenderSurface> renderSurface_;
     PositionUpdatedEvent positionUpdateCallback_;
+    SeekDoneEvent seekDoneCallback_;
     StateChangedEvent stateChangeCallback_;
     CommonEvent errorCallback_;
     CommonEvent resolutionChangeCallback_;

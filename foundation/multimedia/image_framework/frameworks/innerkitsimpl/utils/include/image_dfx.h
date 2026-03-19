@@ -69,9 +69,6 @@ private:
     DecodeInfoOptions options_ = {};
     uint64_t startTime_;
 };
-
-void ReportCreateImageSourceFault(uint32_t width, uint32_t height, std::string type, std::string message);
-void ReportEncodeFault(uint32_t width, uint32_t height, std::string mimeType, std::string message);
 } // namespace Media
 } // namespace Keels
 #endif // FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_IMAGE_DFX_H

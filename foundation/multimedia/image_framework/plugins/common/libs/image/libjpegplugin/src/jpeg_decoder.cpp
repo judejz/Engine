@@ -746,7 +746,7 @@ bool JpegDecoder::ParseExifData()
     uint32_t curPos = srcMgr_.inputStream->Tell();
     srcMgr_.inputStream->Seek(0);
     unsigned long fsize = static_cast<unsigned long>(srcMgr_.inputStream->GetStreamSize());
-    if (fsize <= 0) {
+    if (fsize == 0) {
         IMAGE_LOGE("Get stream size failed");
         return false;
     }

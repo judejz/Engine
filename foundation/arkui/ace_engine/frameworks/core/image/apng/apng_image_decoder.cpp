@@ -587,7 +587,7 @@ bool PNGImageDecoder::isApng()
     uint32_t length = data_->size();
     png_byte buffer[headSize] = { 0 };
 
-    if (!byteDatas || length <= 0) {
+    if (!byteDatas || length == 0) {
         return false;
     }
 
@@ -609,7 +609,6 @@ bool PNGImageDecoder::isApng()
     uint32_t offset = PngHeadLength;
     uint32_t chunkNum = 0;
     uint32_t chunk_capacity = chunk_realloc_num;
-    uint32_t apngLoopNum = 0;
     int32_t apng_sequence_index = -1;
     int32_t apng_frame_index = 0;
     int32_t apng_frame_number = -1;
@@ -651,7 +650,6 @@ bool PNGImageDecoder::isApng()
             case FOUR_CC('a', 'c', 'T', 'L'): {
                 if (chunk->length == PngHeadLength) {
                     apng_frame_number = swap_endian_uint32(*((uint32_t*)(chunk_data + PngHeadLength)));
-                    apngLoopNum = swap_endian_uint32(*((uint32_t*)(chunk_data + Byte12)));
                 } else {
                     apng_chunk_error = true;
                 }
