@@ -35,7 +35,7 @@ RSSurfaceAndroid::RSSurfaceAndroid(ANativeWindow* data) : nativeWindow_(data)
 RSSurfaceAndroid::~RSSurfaceAndroid()
 {
     DestroyEglSurface();
-    ReleaseNativeWindow();
+    // ReleaseNativeWindow();
 }
 
 bool RSSurfaceAndroid::IsValid() const
@@ -117,21 +117,13 @@ uint32_t RSSurfaceAndroid::GetQueueSize() const
     return 0x3;
 }
 
-void RSSurfaceAndroid::ClearBuffer()
-{
-    ROSEN_LOGD("RSSurfaceAndroid: Clear surface buffer!");
-    DestroyEglSurface();
-}
+void RSSurfaceAndroid::ClearBuffer() {}
 
-void RSSurfaceAndroid::ClearAllBuffer()
-{
-    ClearBuffer();
-}
+void RSSurfaceAndroid::ClearAllBuffer() {}
 
 void RSSurfaceAndroid::ResetBufferAge()
 {
     ROSEN_LOGD("RSSurfaceAndroid: Reset Buffer Age!");
-    DestroyEglSurface();
 }
 
 GraphicColorGamut RSSurfaceAndroid::GetColorSpace() const
@@ -198,15 +190,15 @@ void RSSurfaceAndroid::DestroyEglSurface()
     eglSurface_ = EGL_NO_SURFACE;
 }
 
-void RSSurfaceAndroid::ReleaseNativeWindow()
-{
-    if (nativeWindow_ == nullptr) {
-        return;
-    }
-
-    ANativeWindow_release(nativeWindow_);
-    nativeWindow_ = nullptr;
-}
+// void RSSurfaceAndroid::ReleaseNativeWindow()
+// {
+//     if (nativeWindow_ == nullptr) {
+//         return;
+//     }
+// 
+//     ANativeWindow_release(nativeWindow_);
+//     nativeWindow_ = nullptr;
+// }
 
 AndroidSurfaceTexture::AndroidSurfaceTexture(RSSurfaceAndroid* surface, const RSSurfaceExtConfig& config)
     : RSSurfaceExt(), config_(std::move(config)), transform_(SkMatrix::I())

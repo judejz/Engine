@@ -66,7 +66,7 @@ public:
 private:
     bool SetupGrContext();
     void DestroyEglSurface();
-    void ReleaseNativeWindow();
+    // void ReleaseNativeWindow();
 
     RenderContext* renderContext_ = nullptr;
     ANativeWindow* nativeWindow_ = nullptr;
