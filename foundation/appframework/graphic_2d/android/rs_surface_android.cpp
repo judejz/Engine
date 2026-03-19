@@ -34,11 +34,8 @@ RSSurfaceAndroid::RSSurfaceAndroid(ANativeWindow* data) : nativeWindow_(data)
 
 RSSurfaceAndroid::~RSSurfaceAndroid()
 {
-    if (renderContext_ != nullptr) {
-        renderContext_->DestroyEGLSurface(eglSurface_);
-    }
-    nativeWindow_ = nullptr;
-    eglSurface_ = EGL_NO_SURFACE;
+    DestroyEglSurface();
+    ReleaseNativeWindow();
 }
 
 bool RSSurfaceAndroid::IsValid() const
@@ -173,6 +170,34 @@ RSSurfaceExtPtr RSSurfaceAndroid::GetSurfaceExt(const RSSurfaceExtConfig& config
         default:
             return nullptr;
     }
+}
+
+void RSSurfaceAndroid::DestroyEglSurface()
+{
+    if (renderContext_ == nullptr || eglSurface_ == EGL_NO_SURFACE) {
+        return;
+    }
+
+    auto currentDisplay = eglGetCurrentDisplay();
+    auto currentDrawSurface = eglGetCurrentSurface(EGL_DRAW);
+    auto currentReadSurface = eglGetCurrentSurface(EGL_READ);
+    if (currentDisplay == renderContext_->GetEGLDisplay() &&
+        (currentDrawSurface == eglSurface_ || currentReadSurface == eglSurface_)) {
+        renderContext_->MakeCurrent(EGL_NO_SURFACE, renderContext_->GetEGLContext());
+    }
+
+    renderContext_->DestroyEGLSurface(eglSurface_);
+    eglSurface_ = EGL_NO_SURFACE;
+}
+
+void RSSurfaceAndroid::ReleaseNativeWindow()
+{
+    if (nativeWindow_ == nullptr) {
+        return;
+    }
+
+    ANativeWindow_release(nativeWindow_);
+    nativeWindow_ = nullptr;
 }
 
 AndroidSurfaceTexture::AndroidSurfaceTexture(RSSurfaceAndroid* surface, const RSSurfaceExtConfig& config)
