@@ -900,11 +900,6 @@ void WebDelegateCross::HandleTouchCancel()
     CallResRegisterMethod(touchCancelMethod_, "", nullptr);
 }
 
-void WebDelegateCross::HandleAxisEvent(const double& x, const double& y, const double& deltaX, const double& deltaY)
-{
-    // cross platform is not support now;
-}
-
 bool WebDelegateCross::OnKeyEvent(int32_t keyCode, int32_t keyAction)
 {
     return true;
@@ -994,8 +989,6 @@ void WebDelegateCross::OnPageFinished(const std::string& param)
         },
         TaskExecutor::TaskType::JS, "ArkUIWebPageFinishEvent");
 }
-
-void WebDelegateCross::OnPageError(const std::string& param) {}
 
 void WebDelegateCross::OnProgressChanged(const std::string& param)
 {
