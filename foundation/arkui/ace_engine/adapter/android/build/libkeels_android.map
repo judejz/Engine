@@ -44,12 +44,12 @@
       HiLogPrint;
 
       RegisterThirdPartyUIContentHook;
-KeelsGetDisplayDensity;
-KeelsGetDisplayRotation;
-KeelsGetDisplayWidth;
-KeelsGetDisplayHeight;
-KeelsSetDisplayOrientation;
-KeelsSetDisplayRotationEnabled;
+      KeelsGetDisplayDensity;
+      KeelsGetDisplayRotation;
+      KeelsGetDisplayWidth;
+      KeelsGetDisplayHeight;
+      KeelsSetDisplayOrientation;
+      KeelsSetDisplayRotationEnabled;
 
       "Keels::AppExecFwk::AbilityDelegatorRegistry::GetAbilityDelegator()";
       "Keels::AppExecFwk::AbilityDelegator::GetCurrentTopAbility()";
