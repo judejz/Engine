@@ -16,6 +16,7 @@
 #include "cj_font_ffi.h"
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#include "core/common/font_manager.h"
 
 using namespace Keels::Ace;
 using namespace Keels::Ace::Framework;
@@ -41,13 +42,106 @@ VectorStringHandle FfiFontManagerGetSystemFontList()
     return frontend->GetSystemFontList();
 }
 
-NativeOptionFontInfo FfiFontManagerGetFontByName(const char* fontName)
+NativeFontInfo4Font* FfiFontManagerGetFontByName(const char* fontName)
 {
-    auto frontend = AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
-    if (!frontend) {
-        LOGE("Can not get frontend.");
-        return NativeOptionFontInfo { .hasValue = false, .info = nullptr };
+    auto container = Container::Current();
+    if (!container || !container->GetPipelineContext()) {
+        LOGE("Can not get pipelineContext.");
+        return nullptr;
     }
-    return frontend->GetSystemFont(fontName);
+    auto pipelineContext = container->GetPipelineContext();
+    FontInfo fontInfo;
+    if (!pipelineContext->GetSystemFont(fontName, fontInfo)) {
+        LOGE("Can not get system font.");
+        return nullptr;
+    }
+    return new NativeFontInfo4Font {
+            .path = Utils::MallocCString(fontInfo.path),
+            .postScriptName = Utils::MallocCString(fontInfo.postScriptName),
+            .fullName = Utils::MallocCString(fontInfo.fullName),
+            .family = Utils::MallocCString(fontInfo.family),
+            .subfamily = Utils::MallocCString(fontInfo.subfamily),
+            .weight = fontInfo.weight,
+            .width = fontInfo.width,
+            .italic = fontInfo.italic,
+            .monoSpace = fontInfo.monoSpace,
+            .symbolic = fontInfo.symbolic
+        };
+}
+
+void parseGenericList(FontConfigJsonInfo fontConfigJsonInfo, std::vector<NativeUIFontGenericInfo>* genericList)
+{
+    for (auto generic : fontConfigJsonInfo.genericSet) {
+        NativeUIFontGenericInfo nativeGeneric = NativeUIFontGenericInfo();
+        nativeGeneric.family = Utils::MallocCString(generic.familyName);
+        std::vector<NativeUIFontAliasInfo>* aliasInfoList = new std::vector<NativeUIFontAliasInfo>();
+        for (auto alias : generic.aliasSet) {
+            NativeUIFontAliasInfo nativeAlias = NativeUIFontAliasInfo {
+                .name = Utils::MallocCString(alias.familyName),
+                .weight = alias.weight
+            };
+            aliasInfoList->push_back(nativeAlias);
+        }
+        nativeGeneric.alias = aliasInfoList;
+        std::vector<NativeUIFontAdjustInfo>* adjustInfoList = new std::vector<NativeUIFontAdjustInfo>();
+        for (auto adjust : generic.adjustSet) {
+            NativeUIFontAdjustInfo nativeAdjust = NativeUIFontAdjustInfo {
+                .weight = adjust.origValue,
+                .to = adjust.newValue
+            };
+            adjustInfoList->push_back(nativeAdjust);
+        }
+        nativeGeneric.adjust = adjustInfoList;
+        genericList->push_back(nativeGeneric);
+    }
+}
+
+void parseFallbackGroupList(FontConfigJsonInfo fontConfigJsonInfo,
+    std::vector<NativeUIFontFallbackGroupInfo>* fallbackGroupList)
+{
+    for (auto fallbackGroup : fontConfigJsonInfo.fallbackGroupSet) {
+        NativeUIFontFallbackGroupInfo nativeFallbackGroup = NativeUIFontFallbackGroupInfo();
+        nativeFallbackGroup.fontSetName = Utils::MallocCString(fallbackGroup.groupName);
+        std::vector<NativeUIFontFallbackInfo>* fallbackList = new std::vector<NativeUIFontFallbackInfo>();
+        for (auto fallbackInfo : fallbackGroup.fallbackInfoSet) {
+            NativeUIFontFallbackInfo nativeFallbackInfo = NativeUIFontFallbackInfo {
+                .language = Utils::MallocCString(fallbackInfo.font),
+                .family = Utils::MallocCString(fallbackInfo.familyName)
+            };
+            fallbackList->push_back(nativeFallbackInfo);
+        }
+        nativeFallbackGroup.fallback = fallbackList;
+        fallbackGroupList->push_back(nativeFallbackGroup);
+    }
+}
+
+NativeUIFontConfig FfiFontManagerGetUIFontConfig()
+{
+    auto container = Container::Current();
+    if (!container || !container->GetPipelineContext()) {
+        LOGE("Can not get pipelineContext.");
+        return NativeUIFontConfig {
+            .fontDir = new std::vector<std::string>(),
+            .generic = new std::vector<NativeUIFontGenericInfo>(),
+            .fallbackGroups = new std::vector<NativeUIFontFallbackGroupInfo>()
+        };
+    }
+    auto pipelineContext = container->GetPipelineContext();
+    FontConfigJsonInfo fontConfigJsonInfo;
+    pipelineContext->GetUIFontConfig(fontConfigJsonInfo);
+    auto genericList = new std::vector<NativeUIFontGenericInfo>();
+    parseGenericList(fontConfigJsonInfo, genericList);
+    auto fallbackGroupList = new std::vector<NativeUIFontFallbackGroupInfo>();
+    parseFallbackGroupList(fontConfigJsonInfo, fallbackGroupList);
+    auto fontDirList = new std::vector<std::string>();
+    for (auto dir : fontConfigJsonInfo.fontDirSet) {
+        std::string fontDir = dir.c_str();
+        fontDirList->push_back(fontDir);
+    }
+    return NativeUIFontConfig {
+        .fontDir = fontDirList,
+        .generic = genericList,
+        .fallbackGroups = fallbackGroupList
+    };
 }
 }
