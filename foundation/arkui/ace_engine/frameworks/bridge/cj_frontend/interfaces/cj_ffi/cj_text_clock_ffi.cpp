@@ -130,7 +130,7 @@ void FfiOHOSAceFrameworkTextClockFormat(const char* value)
         }
     } else {
         std::regex pattern(
-            R"(^([Yy]*[_|\W\s]*[M]*[_|\W\s]*[d]*[_|\W\s]*[D]*[_|\W\s]*[Hh]*[_|\W\s]*[m]*[_|\W\s]*[s]*[_|\W\s]*[S]*)$)");
+            R"(^([Aa]*[_|\W\s]*[Yy]*[_|\W\s]*[M]*[_|\W\s]*[d]*[_|\W\s]*[D]*[_|\W\s]*[Hh]*[_|\W\s]*[m]*[_|\W\s]*[s]*[_|\W\s]*[S]*)$)");
         if (format.length() == 0 || !StringUtils::IsAscii(format) || !std::regex_match(format, pattern)) {
             TextClockModel::GetInstance()->SetFormat(DEFAULT_FORMAT_API_TEN);
             return;

@@ -513,11 +513,17 @@ void TextClockPattern::GetDateTimeIndex(const char& element, TextClockFormatElem
 
 std::string TextClockPattern::GetAmPm(int32_t hour)
 {
-    std::string language = Localization::GetInstance()->GetLanguage();
     std::string curAmPm = "";
     std::vector<std::string> amPmStrings = Localization::GetInstance()->GetAmPmStrings();
+    // Some environments may provide no AM/PM strings or only one. Fall back to a non-empty
+    // value so that format token 'a/aa' can still render.
+    if (amPmStrings.empty()) {
+        // Fallback: if localization doesn't provide AM/PM strings, use a fixed "AM/PM"
+        // so that 'a/aa' won't be rendered as an empty value.
+        return (hour < BOUNDARY_OF_AM_PM) ? "AM" : "PM";
+    }
     if (amPmStrings.size() < SIZE_OF_AM_PM_STRING) {
-        return curAmPm;
+        return amPmStrings[0];
     }
     if (hour < BOUNDARY_OF_AM_PM) {
         curAmPm = amPmStrings[0];

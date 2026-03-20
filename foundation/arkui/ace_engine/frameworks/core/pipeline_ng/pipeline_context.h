@@ -103,6 +103,9 @@ public:
 
     void SetupSubRootElement();
 
+    // CJ FFI compatibility: close/hide context menu in NG pipeline.
+    void CloseContextMenu();
+
     bool NeedSoftKeyboard() override;
 
     void SetOnWindowFocused(const std::function<void()>& callback) override
