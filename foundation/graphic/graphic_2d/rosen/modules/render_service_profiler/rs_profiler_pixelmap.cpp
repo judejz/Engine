@@ -404,7 +404,6 @@ PixelMap* ImageSource::Unmarshal(Parcel& parcel)
         }
     }
 #else
-    (void)id;
     if (!UnmarshalFromData(context)) {
         return nullptr;
     }
