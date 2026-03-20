@@ -18,6 +18,7 @@
 #include "base/subwindow/subwindow.h"
 #include "base/subwindow/subwindow_manager.h"
 #include "core/common/container.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 using namespace Keels::Ace;
 
@@ -32,7 +33,7 @@ void FfiOHOSAceFrameworkContextMenuClose()
     if (!container) {
         return;
     }
-    auto context = AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
+    auto context = AceType::DynamicCast<NG::PipelineContext>(container->GetPipelineContext());
     auto executor = container->GetTaskExecutor();
     if (!executor) {
         return;

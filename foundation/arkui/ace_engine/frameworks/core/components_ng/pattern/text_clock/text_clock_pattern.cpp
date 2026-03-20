@@ -513,11 +513,13 @@ void TextClockPattern::GetDateTimeIndex(const char& element, TextClockFormatElem
 
 std::string TextClockPattern::GetAmPm(int32_t hour)
 {
-    std::string language = Localization::GetInstance()->GetLanguage();
     std::string curAmPm = "";
     std::vector<std::string> amPmStrings = Localization::GetInstance()->GetAmPmStrings();
+    if (amPmStrings.empty()) {
+        return (hour < BOUNDARY_OF_AM_PM) ? "AM" : "PM";
+    }
     if (amPmStrings.size() < SIZE_OF_AM_PM_STRING) {
-        return curAmPm;
+        return amPmStrings[0];
     }
     if (hour < BOUNDARY_OF_AM_PM) {
         curAmPm = amPmStrings[0];
