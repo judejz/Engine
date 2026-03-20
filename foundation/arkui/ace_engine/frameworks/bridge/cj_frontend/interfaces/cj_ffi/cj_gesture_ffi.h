@@ -74,6 +74,11 @@ CJ_EXPORT int64_t FfiOHOSAceFrameworkPanGestureOptionsCtor(int32_t fingers, uint
 CJ_EXPORT void FfiOHOSAceFrameworkPanGestureOptionsSetFingers(int64_t selfID, int32_t fingers);
 CJ_EXPORT void FfiOHOSAceFrameworkPanGestureOptionsSetDirection(int64_t selfID, uint32_t direction);
 CJ_EXPORT void FfiOHOSAceFrameworkPanGestureOptionsSetDistance(int64_t selfID, double distance);
+CJ_EXPORT void FfiOHOSAceFrameworkGestureHandlerSetTag(int64_t id, const char* tag);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetGestureHandler(
+    int64_t elemId, int64_t gestureId, int32_t priority, int32_t mask);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractClearGestureHandlers(int64_t elemId);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractRemoveGestureHandlerByTag(int64_t elemId, const char* tag);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetOnGestureJudgeBegin(
     int32_t (*callback)(CJGestureInfo, CJBaseGestureEvent));
 }

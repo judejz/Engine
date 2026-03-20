@@ -23,6 +23,8 @@
 #include "core/components_ng/base/view_partial_update_model_ng.h"
 #include "core/components_ng/base/view_stack_model_ng.h"
 #include "core/components_ng/pattern/custom/custom_measure_layout_node.h"
+#include "core/components_ng/pattern/custom/custom_node_base.h"
+#include "core/components_ng/pattern/recycle_view/recycle_dummy_node.h"
 
 namespace Keels::Ace {
 
@@ -215,6 +217,29 @@ void NativeView::Destroy()
 void NativeView::Create(const sptr<NativeView>& view)
 {
     ViewStackModel::GetInstance()->Push(view->CreateUI(), true);
+}
+
+void NativeView::CreateRecycle(
+    const sptr<NativeView>& view, bool isRecycling, const std::string& nodeName, std::function<void()> callback)
+{
+    auto recycleUpdateFunc = [cjView = view, func = std::move(callback)]() -> void {
+        CHECK_NULL_VOID(cjView);
+        cjView->SetIsRecycleRerender(true);
+        func();
+        cjView->SetIsRecycleRerender(false);
+    };
+    view->SetRecycleCustomNodeName(nodeName);
+    RefPtr<AceType> node;
+
+    if (isRecycling) {
+        node = view->GetCachedRecycleNode();
+        AceType::DynamicCast<NG::CustomNodeBase>(node)->SetRecycleRenderFunc(std::move(recycleUpdateFunc));
+    } else {
+        node = view->CreateUI();
+    }
+    auto* stack = NG::ViewStackProcessor::GetInstance();
+    auto dummyNode = NG::RecycleDummyNode::WrapRecycleDummyNode(node, stack->GetRecycleNodeId());
+    ViewStackModel::GetInstance()->Push(dummyNode, true);
 }
 
 void NativeView::CleanUpAbandonedChild()

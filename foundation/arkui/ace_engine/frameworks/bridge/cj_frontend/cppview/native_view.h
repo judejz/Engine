@@ -141,6 +141,8 @@ public:
     void ExecuteUpdateWithValueParams(const std::string& jsonData);
 
     static void Create(const sptr<NativeView>& view);
+    static void CreateRecycle(
+        const sptr<NativeView>& view, bool isRecycling, const std::string& nodeName, std::function<void()> callback);
 
     /**
      * Last step of executing an partial update function
@@ -185,6 +187,37 @@ public:
         return node_.Upgrade();
     }
 
+    void ResetRecycleCustomNode()
+    {
+        recycleCustomNode_.Reset();
+    }
+
+    void SetRecycleCustomNode(const RefPtr<NG::CustomNodeBase>& recycleNode)
+    {
+        recycleCustomNode_ = recycleNode;
+    }
+
+    RefPtr<NG::CustomNodeBase> GetCachedRecycleNode()
+    {
+        auto node = RefPtr<NG::CustomNodeBase>(recycleCustomNode_);
+        recycleCustomNode_.Reset();
+        return node;
+    }
+
+    const std::string& GetRecycleCustomNodeName()
+    {
+        return recycleCustomNodeName_;
+    }
+
+    void SetRecycleCustomNodeName(const std::string& recycleCustomNodeName)
+    {
+        recycleCustomNodeName_ = recycleCustomNodeName;
+    }
+
+    void SetIsRecycleRerender(bool isRecycleRerender)
+    {
+        isRecycleRerender_ = isRecycleRerender;
+    }
 private:
     /**
      * cjView is the delegate for cj_custom_view object, it should be assigned once NativeView is created
@@ -214,6 +247,10 @@ private:
     <2> main Component
     */
     std::list<UpdateTask> pendingUpdateTasks_;
+
+    RefPtr<NG::CustomNodeBase> recycleCustomNode_;
+    std::string recycleCustomNodeName_;
+    bool isRecycleRerender_ = false;
 };
 
 } // namespace Keels::Ace::Framework
