@@ -28,15 +28,17 @@ openssl_repo_path = os.path.join(script_dir, '../../third_party/openssl')
 openssl_patch_file = os.path.join(script_dir, 'openssl.patch')
 ffmpeg_repo_path = os.path.join(script_dir, '../../third_party/ffmpeg')
 ffmpeg_patch_file = os.path.join(script_dir, 'ffmpeg.patch')
+grpc_repo_path = os.path.join(script_dir, '../../third_party/grpc')
+grpc_patch_file = os.path.join(script_dir, 'grpc.patch')
 
 def apply_patch(repo_path, patch_file):
     try:
         if not os.path.isdir(repo_path):
             raise FileNotFoundError(f"The repository directory does not exist: {repo_path}")
-        
+
         if not os.path.isfile(patch_file):
             raise FileNotFoundError(f"The patch file does not exist: {patch_file}")
-        
+
         os.chdir(repo_path)
         result = subprocess.run(
             ["git", "checkout", "."],
@@ -56,10 +58,10 @@ def apply_patch(repo_path, patch_file):
             capture_output=True,
             text=True
         )
-        
+
         print("✅ apply patch successful.")
         return True
-        
+
     except subprocess.CalledProcessError as e:
         print(f"❌ apply patch failed: {e.returncode}")
         print(e.stderr)
@@ -74,3 +76,4 @@ if __name__ == "__main__":
     apply_patch(curl_repo_path, curl_patch_file)
     apply_patch(openssl_repo_path, openssl_patch_file)
     apply_patch(ffmpeg_repo_path, ffmpeg_patch_file)
+    apply_patch(grpc_repo_path, grpc_patch_file)

@@ -37,6 +37,9 @@ template("ace_core_pipeline_ng_source_set") {
       # context
       "pipeline_context.cpp",
 
+      # idle monitor
+      "ui_idle_monitor.cpp",
+
       # ui scheduler
       "ui_task_scheduler.cpp",
     ]
