@@ -44,12 +44,19 @@
       HiLogPrint;
 
       RegisterThirdPartyUIContentHook;
+      KeelsGetDisplayDensity;
+      KeelsGetDisplayRotation;
+      KeelsGetDisplayWidth;
+      KeelsGetDisplayHeight;
+      KeelsSetDisplayOrientation;
+      KeelsSetDisplayRotationEnabled;
 
       "Keels::AppExecFwk::AbilityDelegatorRegistry::GetAbilityDelegator()";
       "Keels::AppExecFwk::AbilityDelegator::GetCurrentTopAbility()";
       "Keels::AppExecFwk::AbilityDelegator::GetUIContent(int)";
       Keels::Ace::LogWrapper::*;
       "Keels::Ace::SystemProperties::GetDebugEnabled()";
+      Keels::CJEnvironment::DumpCjHeap*;
     };
   local:
     *;
