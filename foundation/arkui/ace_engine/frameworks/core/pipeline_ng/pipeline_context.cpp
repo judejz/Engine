@@ -1118,6 +1118,15 @@ void PipelineContext::SetupRootElement()
     AddOnAreaChangeNode(rootNode_->GetId());
 }
 
+void PipelineContext::CloseContextMenu()
+{
+    CHECK_RUN_ON(UI);
+    if (overlayManager_) {
+        // Hide menu nodes; cleanup happens during NG overlay/menu animation.
+        overlayManager_->HideAllMenus();
+    }
+}
+
 void PipelineContext::SetupSubRootElement()
 {
     CHECK_RUN_ON(UI);

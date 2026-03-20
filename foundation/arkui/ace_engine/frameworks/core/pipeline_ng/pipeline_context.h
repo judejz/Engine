@@ -103,6 +103,8 @@ public:
 
     void SetupSubRootElement();
 
+    void CloseContextMenu();
+
     bool NeedSoftKeyboard() override;
 
     void SetOnWindowFocused(const std::function<void()>& callback) override
