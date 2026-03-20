@@ -60,7 +60,7 @@ ohos_source_set("ohos_keels") {
     "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
   ]
 
-  defines += [ "MODULE_RSB" ]
+  defines += [ "MODULE_RSB", "ANDROID" ]
   if (rs_enable_gpu) {
     sources += [ "render_context.cpp" ]
   }
