@@ -2543,7 +2543,7 @@ void RosenRenderContext::OnUseShadowBatchingUpdate(bool useShadowBatching)
 void RosenRenderContext::OnFreezeUpdate(bool isFreezed)
 {
     CHECK_NULL_VOID(rsNode_);
-    // rsNode_->SetFreeze(isFreezed);
+    rsNode_->SetFreeze(isFreezed);
 }
 
 void RosenRenderContext::PaintAccessibilityFocus()
