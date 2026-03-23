@@ -72,7 +72,7 @@ public:
 
     int32_t EnterTextEditorArea(bool enable) override;
 
-    int32_t AddPrivilege() override;
+    [[maybe_unused]] int32_t AddPrivilege() override;
 
     int32_t RegisterCoordinationListener(std::function<void()> dragOutCallback) override;
 
