@@ -21,12 +21,14 @@
 #include "core/common/interaction/interaction_data.h"
 
 #ifdef ENABLE_DRAG_FRAMEWORK
+#define OHOS_BUILD_ENABLE_ARKUI_X
 #include "drag_data.h"
 #include "interaction_manager.h"
 #endif
 
 #ifdef ENABLE_DRAG_FRAMEWORK
-using namespace Keels::Msdp::DeviceStatus;
+namespace Msdp = OHOS::Msdp;
+using namespace OHOS::Msdp::DeviceStatus;
 #endif
 
 namespace Keels::Ace {
@@ -39,7 +41,9 @@ Keels::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior 
 #endif
 
 bool g_dragging = false;
-Keels::Ace::DragCursorStyleCore g_style = Keels::Ace::DragCursorStyleCore::DEFAULT;
+#ifdef ENABLE_DRAG_FRAMEWORK
+std::function<void(const Keels::Ace::DragNotifyMsg&)> callback_;
+#endif
 
 InteractionInterface* InteractionInterface::GetInstance()
 {
@@ -78,6 +82,8 @@ int32_t InteractionImpl::SetMouseDragMonitorState(bool state)
 int32_t InteractionImpl::StartDrag(
     const DragDataCore& dragData, std::function<void(const Keels::Ace::DragNotifyMsg&)> callback)
 {
+#ifdef ENABLE_DRAG_FRAMEWORK
+    callback_ = callback;
     RegisterDragWindow();
     SetSVGFilePath();
     std::shared_ptr<Keels::Rosen::Window> window = GetDragWindow();
@@ -85,12 +91,12 @@ int32_t InteractionImpl::StartDrag(
     window->RegisterSurfaceNodeListener(surfaceNodeListener_);
     window->ShowWindow();
     g_dragging = true;
+#endif
     return 0;
 }
 
 int32_t InteractionImpl::UpdateDragStyle(Keels::Ace::DragCursorStyleCore style, const int32_t eventId)
 {
-    g_style = style;
 #ifdef ENABLE_DRAG_FRAMEWORK
     return InteractionManager::GetInstance()->UpdateDragStyle(TranslateDragCursorStyle(style));
 #endif
@@ -115,6 +121,11 @@ int32_t InteractionImpl::StopDrag(DragDropRet result)
         result.mainWindow, TranslateDragBehavior(result.dragBehavior) };
     int32_t ret = InteractionManager::GetInstance()->StopDrag(dragDropResult);
     g_dragging = false;
+    Keels::Ace::DragNotifyMsg msg { 0, 0, InteractionManager::GetInstance()->GetDragTargetPid(),
+        TranslateDragResult(dragDropResult.result), TranslateDragBehavior(dragDropResult.dragBehavior) };
+    if (callback_) {
+        callback_(msg);
+    }
     return ret;
 #endif
     return -1;
@@ -194,9 +205,6 @@ int32_t InteractionImpl::GetDragState(DragState& dragState) const
 
 int32_t InteractionImpl::AddPrivilege()
 {
-#ifdef ENABLE_DRAG_FRAMEWORK
-    return InteractionManager::GetInstance()->AddPrivilege();
-#endif
     return -1;
 }
 
@@ -296,14 +304,19 @@ void InteractionImpl::RegisterDragWindow()
         auto taskExecutor = container->GetTaskExecutor();
         CHECK_NULL_VOID(taskExecutor);
         ContainerScope scope(containerId);
-        auto task = [weak = AceType::WeakClaim(this)] {
-            auto interaction = weak.Upgrade();
-            auto window = interaction->surfaceNodeListener_->dragWindow_;
-            window->UnregisterSurfaceNodeListener(interaction->surfaceNodeListener_);
-            window->Destroy();
-            interaction->surfaceNodeListener_->dragWindow_ = nullptr;
+        auto task = [taskExecutor, surfaceNodeListener = surfaceNodeListener_] {
+            CHECK_NULL_VOID(surfaceNodeListener);
+            CHECK_NULL_VOID(surfaceNodeListener->dragWindow_);
+            auto window = surfaceNodeListener->dragWindow_;
+            window->UnregisterSurfaceNodeListener(surfaceNodeListener);
+            auto destroyTask = [surfaceNodeListener, window] {
+                window->Destroy();
+                surfaceNodeListener->dragWindow_ = nullptr;
+            };
+            taskExecutor->PostTask(
+                destroyTask, TaskExecutor::TaskType::UI, "ArkUI-XInteractionImplDestroyDragWindow");
         };
-        taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, "KeelsInteractionImplStopDrag");
+        taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, "ArkUI-XInteractionImplStopDrag");
     };
 #ifdef ENABLE_DRAG_FRAMEWORK
     InteractionManager::GetInstance()->RegisterDragWindow(Destroycallback);
@@ -348,7 +361,6 @@ void SurfaceNodeListener::OnSurfaceNodeChanged(int32_t width, int32_t height, fl
             }
         }
         InteractionManager::GetInstance()->StartDrag(msdpDragData);
-        InteractionManager::GetInstance()->UpdateDragStyle(TranslateDragCursorStyle(g_style));
         g_dragging = false;
     }
 #endif

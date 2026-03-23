@@ -1,0 +1,1213 @@
+diff --git a/device_status.gni b/device_status.gni
+index 8543e5777..1a3ebff00 100644
+--- a/device_status.gni
++++ b/device_status.gni
+@@ -72,7 +72,7 @@ ability_runtime_path = "//foundation/ability/ability_runtime"
+ ability_runtime_kits_path = "${ability_runtime_path}/frameworks/kits"
+ device_status_part_name = "device_status"
+-device_status_subsystem_name = "msdp"
++device_status_subsystem_name = "thirdparty"
+-device_status_root_path = "//base/msdp/device_status"
++device_status_root_path = "//third_party/msdp_device_status"
+ device_status_interfaces_path = "${device_status_root_path}/interfaces"
+ device_status_libs_path = "${device_status_root_path}/libs"
+ device_status_frameworks_path = "${device_status_root_path}/frameworks"
+@@ -80,7 +80,7 @@ device_status_intention_path = "${device_status_root_path}/intention"
+ device_status_service_path = "${device_status_root_path}/services"
+ device_status_utils_path = "${device_status_root_path}/utils/common"
+ device_status_fuzz_output_path = "${device_status_part_name}/device_status"
+-intention_root_path = "//base/msdp/device_status/intention"
++intention_root_path = "//third_party/msdp_device_status/intention"
+ file_dfs_service_path = "//foundation/filemanagement/dfs_service"
+ file_framework_root_path = "//foundation/appframework"
+ file_arkui_root_path = "//foundation/arkui"
+diff --git a/bundle.json b/bundle.json
+index e08009ce2..4e4304410 100644
+--- a/bundle.json
++++ b/bundle.json
+@@ -8,7 +8,7 @@
+   },
+   "component": {
+     "name": "device_status",
+-    "subsystem": "msdp",
++    "subsystem": "thirdparty",
+     "syscap": [
+       "SystemCapability.Msdp.DeviceStatus.Drag",
+       "SystemCapability.Msdp.DeviceStatus.Cooperate",
+diff --git a/frameworks/js/napi/device_status/BUILD.gn b/frameworks/js/napi/device_status/BUILD.gn
+index 105d9b61e..1f20fc01e 100644
+--- a/frameworks/js/napi/device_status/BUILD.gn
++++ b/frameworks/js/napi/device_status/BUILD.gn
+@@ -54,6 +54,6 @@ ohos_shared_library("device_status_napi") {
+   ]
+ 
+   relative_install_dir = "module/multimodalawareness"
+-  subsystem_name = "msdp"
++  subsystem_name = "thirdparty"
+   part_name = "${device_status_part_name}"
+ }
+diff --git a/frameworks/js/napi/motion/BUILD.gn b/frameworks/js/napi/motion/BUILD.gn
+index fd751af2e..2850ef8f7 100644
+--- a/frameworks/js/napi/motion/BUILD.gn
++++ b/frameworks/js/napi/motion/BUILD.gn
+@@ -56,6 +56,6 @@ ohos_shared_library("motion_napi") {
+   }
+ 
+   relative_install_dir = "module/multimodalawareness"
+-  subsystem_name = "msdp"
++  subsystem_name = "thirdparty"
+   part_name = "${device_status_part_name}"
+ }
+diff --git a/frameworks/native/interaction/src/interaction_manager.cpp b/frameworks/native/interaction/src/interaction_manager.cpp
+index f8ecb7f37..c800f1f4b 100644
+--- a/frameworks/native/interaction/src/interaction_manager.cpp
++++ b/frameworks/native/interaction/src/interaction_manager.cpp
+@@ -385,12 +385,12 @@ int32_t InteractionManager::GetExtraInfo(std::string &extraInfo)
+     return DRAG_MANAGER.GetExtraInfo(extraInfo);
+ }
+ 
+-int32_t InteractionManager::UpdatePointerAction(std::shared_ptr<MMI::PointerEvent> pointerEvent)
++int32_t InteractionManager::UpdatePointerAction(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent)
+ {
+     return DRAG_MANAGER.UpdatePointerAction(pointerEvent);
+ }
+ 
+-void InteractionManager::SetDragWindow(std::shared_ptr<OHOS::Rosen::Window> window)
++void InteractionManager::SetDragWindow(std::shared_ptr<Keels::Rosen::Window> window)
+ {
+     DRAG_MANAGER.SetDragWindow(window);
+ }
+diff --git a/intention/prototype/include/i_drag_manager.h b/intention/prototype/include/i_drag_manager.h
+index 5d327374f..c90aa2ef8 100644
+--- a/intention/prototype/include/i_drag_manager.h
++++ b/intention/prototype/include/i_drag_manager.h
+@@ -19,17 +19,25 @@
+ #include <cstdint>
+ #include <functional>
+ 
++#ifndef OHOS_BUILD_ENABLE_ARKUI_X
+ #include <display_manager.h>
+ #include <input_manager.h>
++#else
++#include "virtual_rs_window.h"
++#include "pointer_style.h"
++#include "extra_data.h"
++#endif // OHOS_BUILD_ENABLE_ARKUI_X
+ #include "transaction/rs_transaction.h"
+ 
+ #include "drag_data.h"
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+ #include "stream_session.h"
+-#else
+-#include "virtual_rs_window.h"
+ #endif // OHOS_BUILD_ENABLE_ARKUI_X
+ 
++#ifdef OHOS_BUILD_ENABLE_ARKUI_X
++namespace OHOS { namespace Rosen = Keels::Rosen; }
++#endif
++
+ namespace OHOS {
+ namespace Msdp {
+ namespace DeviceStatus {
+diff --git a/interfaces/innerkits/interaction/include/drag_data.h b/interfaces/innerkits/interaction/include/drag_data.h
+index 87f2589a0..c4ad81752 100644
+--- a/interfaces/innerkits/interaction/include/drag_data.h
++++ b/interfaces/innerkits/interaction/include/drag_data.h
+@@ -25,6 +25,10 @@
+ 
+ #include "pixel_map.h"
+ 
++#ifdef OHOS_BUILD_ENABLE_ARKUI_X
++namespace OHOS { namespace Media = Keels::Media; }
++#endif
++
+ namespace OHOS {
+ namespace Msdp {
+ namespace DeviceStatus {
+diff --git a/interfaces/innerkits/interaction/include/interaction_manager.h b/interfaces/innerkits/interaction/include/interaction_manager.h
+index 7e497c7f0..98b67414d 100644
+--- a/interfaces/innerkits/interaction/include/interaction_manager.h
++++ b/interfaces/innerkits/interaction/include/interaction_manager.h
+@@ -33,10 +33,11 @@
+ #include "i_start_drag_listener.h"
+ #include "i_subscript_listener.h"
+ #include "transaction/rs_transaction.h"
+-#else
+-#include "pointer_event.h"
+-#include "virtual_rs_window.h"
+-#endif // OHOS_BUILD_ENABLE_ARKUI_X
++#else
++#include "pointer_event.h"
++#include "virtual_rs_window.h"
++#include "transaction/rs_transaction.h"
++#endif // OHOS_BUILD_ENABLE_ARKUI_X
+ 
+ namespace OHOS {
+ namespace Msdp {
+@@ -267,8 +268,8 @@ public:
+      * @return Returns <b>0</b> if the operation is successful; returns a non-zero value otherwise.
+      * @since 10
+      */
+-    int32_t SetDragWindowVisible(bool visible, bool isForce = false,
+-        const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr);
++    int32_t SetDragWindowVisible(bool visible, bool isForce = false,
++        const std::shared_ptr<Keels::Rosen::RSTransaction>& rsTransaction = nullptr);
+ 
+     /**
+      * @brief Obtains the position of the touch point or mouse pointer relative to
+@@ -364,7 +365,7 @@ public:
+      * @return Returns <b>0</b> if the operation is successful; returns a non-zero value otherwise.
+      * @since 12
+      */
+-    int32_t RotateDragWindowSync(const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr);
++    int32_t RotateDragWindowSync(const std::shared_ptr<Keels::Rosen::RSTransaction>& rsTransaction = nullptr);
+ 
+     /**
+      * @brief Obtains data summary of the drag object.
+@@ -461,7 +462,7 @@ public:
+      * @return Returns <b>0</b> if the operation is successful; returns a non-zero value otherwise.
+      * @since 12
+      */
+-    int32_t UpdatePointerAction(std::shared_ptr<MMI::PointerEvent> pointerEvent);
++    int32_t UpdatePointerAction(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent);
+ 
+     /**
+      * @brief set window.
+@@ -469,7 +470,7 @@ public:
+      * @return
+      * @since 12
+      */
+-    void SetDragWindow(std::shared_ptr<OHOS::Rosen::Window> window);
++    void SetDragWindow(std::shared_ptr<Keels::Rosen::Window> window);
+ 
+     /**
+      * @brief set callback to destroy window.
+diff --git a/services/interaction/drag/include/drag_data_manager.h b/services/interaction/drag/include/drag_data_manager.h
+index f69e8ca11..75e583386 100644
+--- a/services/interaction/drag/include/drag_data_manager.h
++++ b/services/interaction/drag/include/drag_data_manager.h
+@@ -24,6 +24,13 @@
+ 
+ #include "drag_data.h"
+ 
++#ifdef OHOS_BUILD_ENABLE_ARKUI_X
++namespace OHOS {
++template<typename T>
++using Singleton = Keels::Singleton<T>;
++}
++#endif
++
+ namespace OHOS {
+ namespace Msdp {
+ namespace DeviceStatus {
+diff --git a/services/interaction/drag/include/drag_drawing.h b/services/interaction/drag/include/drag_drawing.h
+index f8dc8a4c5..0c37492e4 100644
+--- a/services/interaction/drag/include/drag_drawing.h
++++ b/services/interaction/drag/include/drag_drawing.h
+@@ -41,6 +41,11 @@
+ #include "virtual_rs_window.h"
+ #endif // OHOS_BUILD_ENABLE_ARKUI_X
+ 
++#ifdef OHOS_BUILD_ENABLE_ARKUI_X
++namespace OHOS { namespace Rosen = Keels::Rosen; }
++namespace OHOS { namespace Media = Keels::Media; }
++#endif
++
+ namespace OHOS {
+ namespace Msdp {
+ namespace DeviceStatus {
+@@ -261,7 +266,7 @@ public:
+ #else
+     void OnDragSuccess();
+     void OnDragFail();
+-    void SetDragWindow(std::shared_ptr<OHOS::Rosen::Window> window);
++    void SetDragWindow(std::shared_ptr<Keels::Rosen::Window> window);
+     void AddDragDestroy(std::function<void()> cb);
+     void SetSVGFilePath(const std::string &filePath);
+ #endif // OHOS_BUILD_ENABLE_ARKUI_X
+@@ -431,7 +436,7 @@ private:
+     int32_t timerId_ { -1 };
+     std::shared_mutex receiverMutex_;
+ #ifdef OHOS_BUILD_ENABLE_ARKUI_X
+-    std::shared_ptr<OHOS::Rosen::Window> window_ { nullptr };
++    std::shared_ptr<Keels::Rosen::Window> window_ { nullptr };
+     std::function<void()> callback_ { nullptr };
+     std::string svgFilePath_;
+     int64_t actionTime_ { 0 };
+@@ -442,4 +447,4 @@ private:
+ } // namespace DeviceStatus
+ } // namespace Msdp
+ } // namespace OHOS
+-#endif // DRAG_DRAWING_H
+\ No newline at end of file
++#endif // DRAG_DRAWING_H
+diff --git a/services/interaction/drag/include/drag_manager.h b/services/interaction/drag/include/drag_manager.h
+index 705eb85a7..effe5b67a 100644
+--- a/services/interaction/drag/include/drag_manager.h
++++ b/services/interaction/drag/include/drag_manager.h
+@@ -67,7 +67,7 @@ public:
+         bool isLongPressDrag = false, const std::string &appCaller = "") override;
+ #else
+     int32_t StartDrag(const DragData &dragData) override;
+-    int32_t UpdatePointerAction(std::shared_ptr<MMI::PointerEvent> pointerEvent);
++    int32_t UpdatePointerAction(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent);
+ #endif // OHOS_BUILD_ENABLE_ARKUI_X
+     int32_t StopDrag(
+         const DragDropResult &dropResult, const std::string &packageName = "",
+@@ -86,13 +86,13 @@ public:
+     int32_t GetDragState(DragState &dragState) override;
+     DragCursorStyle GetDragStyle() const override;
+     void GetAllowDragState(bool &isAllowDrag) override;
+-    void DragCallback(std::shared_ptr<MMI::PointerEvent> pointerEvent);
+-    int32_t OnDragUp(std::shared_ptr<MMI::PointerEvent> pointerEvent);
+-    void OnDragCancel(std::shared_ptr<MMI::PointerEvent> pointerEvent);
++    void DragCallback(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent);
++    int32_t OnDragUp(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent);
++    void OnDragCancel(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent);
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+-    void OnDragMove(std::shared_ptr<MMI::PointerEvent> pointerEvent);
++    void OnDragMove(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent);
+ #else
+-    int32_t OnDragMove(std::shared_ptr<MMI::PointerEvent> pointerEvent);
++    int32_t OnDragMove(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent);
+ #endif // OHOS_BUILD_ENABLE_ARKUI_X
+     int32_t OnSetDragWindowVisible(bool visible, bool isForce = false, bool isZoomInAndAlphaChanged = false,
+         const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr) override;
+@@ -124,7 +124,7 @@ public:
+         const PreviewAnimation &animation) override;
+     int32_t RotateDragWindowSync(const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr) override;
+     int32_t GetDragSummary(std::map<std::string, int64_t> &summarys) override;
+-    void DragKeyEventCallback(std::shared_ptr<MMI::KeyEvent> keyEvent);
++    void DragKeyEventCallback(std::shared_ptr<Keels::MMI::KeyEvent> keyEvent);
+     int32_t EnterTextEditorArea(bool enable) override;
+     int32_t GetDragAction(DragAction &dragAction) const override;
+     int32_t GetExtraInfo(std::string &extraInfo) const override;
+@@ -141,31 +141,31 @@ public:
+ #ifdef OHOS_DRAG_ENABLE_INTERCEPTOR
+     class InterceptorConsumer : public MMI::IInputEventConsumer {
+     public:
+-        InterceptorConsumer(std::function<void (std::shared_ptr<MMI::PointerEvent>)> cb)
++        InterceptorConsumer(std::function<void (std::shared_ptr<Keels::MMI::PointerEvent>)> cb)
+             : pointerEventCallback_(cb) {}
+-        void OnInputEvent(std::shared_ptr<MMI::KeyEvent> keyEvent) const override;
+-        void OnInputEvent(std::shared_ptr<MMI::PointerEvent> pointerEvent) const override;
++        void OnInputEvent(std::shared_ptr<Keels::MMI::KeyEvent> keyEvent) const override;
++        void OnInputEvent(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent) const override;
+         void OnInputEvent(std::shared_ptr<MMI::AxisEvent> axisEvent) const override;
+     private:
+-        std::function<void (std::shared_ptr<MMI::PointerEvent>)> pointerEventCallback_ { nullptr };
++        std::function<void (std::shared_ptr<Keels::MMI::PointerEvent>)> pointerEventCallback_ { nullptr };
+     };
+ #endif // OHOS_DRAG_ENABLE_INTERCEPTOR
+ 
+ #ifdef OHOS_DRAG_ENABLE_MONITOR
+     class MonitorConsumer : public MMI::IInputEventConsumer {
+     public:
+-        explicit MonitorConsumer(std::function<void (std::shared_ptr<MMI::PointerEvent>)> cb, IContext* context)
++        explicit MonitorConsumer(std::function<void (std::shared_ptr<Keels::MMI::PointerEvent>)> cb, IContext* context)
+             : pointerEventCallback_(cb), context_(context) {}
+-        void OnInputEvent(std::shared_ptr<MMI::KeyEvent> keyEvent) const override;
+-        void OnInputEvent(std::shared_ptr<MMI::PointerEvent> pointerEvent) const override;
++        void OnInputEvent(std::shared_ptr<Keels::MMI::KeyEvent> keyEvent) const override;
++        void OnInputEvent(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent) const override;
+         void OnInputEvent(std::shared_ptr<MMI::AxisEvent> axisEvent) const override;
+     private:
+-        std::function<void (std::shared_ptr<MMI::PointerEvent>)> pointerEventCallback_;
++        std::function<void (std::shared_ptr<Keels::MMI::PointerEvent>)> pointerEventCallback_;
+         IContext* context_ { nullptr };
+     };
+ #endif //OHOS_DRAG_ENABLE_MONITOR
+ #else
+-    void SetDragWindow(std::shared_ptr<OHOS::Rosen::Window> window) override;
++    void SetDragWindow(std::shared_ptr<Keels::Rosen::Window> window) override;
+     void AddDragDestroy(std::function<void()> cb) override;
+     void SetSVGFilePath(const std::string &filePath) override;
+ #endif // OHOS_BUILD_ENABLE_ARKUI_X
+@@ -206,7 +206,7 @@ private:
+     DragCursorStyle GetRealDragStyle(DragCursorStyle style);
+     void GetDragBehavior(const DragDropResult &dropResult, DragBehavior &dragBehavior);
+     void DoLongPressDragZoomOutAnimation(int32_t displayX, int32_t displayY);
+-    int32_t DealPullInWindowEvent(std::shared_ptr<MMI::PointerEvent> pointerEvent, int32_t targetDisplayId);
++    int32_t DealPullInWindowEvent(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent, int32_t targetDisplayId);
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+     int32_t NotifyAddSelectedPixelMapResult(bool result);
+     void ResetMouseDragMonitorInfo();
+@@ -229,7 +229,7 @@ private:
+     void ReportStopDragUEInfo(const std::string &packageName);
+ #endif // OHOS_BUILD_ENABLE_ARKUI_X
+ #ifdef OHOS_BUILD_ENABLE_ANCO
+-    bool IsAncoDragCallback(std::shared_ptr<MMI::PointerEvent> pointerEvent, int32_t pointerAction);
++    bool IsAncoDragCallback(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent, int32_t pointerAction);
+ #endif // OHOS_BUILD_ENABLE_ANCO
+ private:
+     int32_t timerId_ { -1 };
+@@ -257,10 +257,10 @@ private:
+     std::function<void(bool)> notifyPUllUpCallback_ { nullptr };
+     std::function<void(bool)> crossDragCallback_ { nullptr };
+     std::shared_ptr<EventHub> eventHub_ { nullptr };
+-    sptr<ISystemAbilityStatusChange> statusListener_ { nullptr };
+-    sptr<ISystemAbilityStatusChange> displayAbilityStatusChange_ { nullptr };
+-    sptr<ISystemAbilityStatusChange> appStateObserverStatusChange_ { nullptr };
+-    sptr<ISystemAbilityStatusChange> CollaborationServiceStatusChange_ { nullptr };
++    Keels::sptr<ISystemAbilityStatusChange> statusListener_ { nullptr };
++    Keels::sptr<ISystemAbilityStatusChange> displayAbilityStatusChange_ { nullptr };
++    Keels::sptr<ISystemAbilityStatusChange> appStateObserverStatusChange_ { nullptr };
++    Keels::sptr<ISystemAbilityStatusChange> CollaborationServiceStatusChange_ { nullptr };
+ #endif // OHOS_BUILD_ENABLE_ARKUI_X
+     uint64_t displayId_ { 0 };
+     uint64_t screenId_ { 0 };
+@@ -273,7 +273,7 @@ private:
+     std::string peerNetId_;
+     bool isLongPressDrag_ { false };
+     bool needLongPressDragAnimation_ { true };
+-    std::shared_ptr<MMI::PointerEvent> currentPointerEvent_ { nullptr };
++    std::shared_ptr<Keels::MMI::PointerEvent> currentPointerEvent_ { nullptr };
+ };
+ } // namespace DeviceStatus
+ } // namespace Msdp
+diff --git a/services/interaction/drag/include/drag_vsync_station.h b/services/interaction/drag/include/drag_vsync_station.h
+index 20de6d27c..a2b6177d1 100644
+--- a/services/interaction/drag/include/drag_vsync_station.h
++++ b/services/interaction/drag/include/drag_vsync_station.h
+@@ -20,7 +20,13 @@
+ #include <mutex>
+ #include <vector>
+ 
++#include "event_handler.h"
+ #include "vsync_receiver.h"
++
++#ifdef OHOS_BUILD_ENABLE_ARKUI_X
++namespace OHOS { namespace Rosen = Keels::Rosen; }
++namespace OHOS { namespace AppExecFwk = Keels::AppExecFwk; }
++#endif
+ namespace OHOS {
+ namespace Msdp {
+ namespace DeviceStatus {
+diff --git a/services/interaction/drag/include/i_drag_animation.h b/services/interaction/drag/include/i_drag_animation.h
+index af9c10a21..460ce06ec 100644
+--- a/services/interaction/drag/include/i_drag_animation.h
++++ b/services/interaction/drag/include/i_drag_animation.h
+@@ -23,6 +23,11 @@
+ 
+ #include "drag_data.h"
+ 
++#ifdef OHOS_BUILD_ENABLE_ARKUI_X
++namespace OHOS { namespace Rosen = Keels::Rosen; }
++namespace OHOS { namespace Media = Keels::Media; }
++#endif
++
+ namespace OHOS {
+ namespace Msdp {
+ namespace DeviceStatus {
+diff --git a/services/interaction/drag/src/drag_drawing.cpp b/services/interaction/drag/src/drag_drawing.cpp
+index 75b836075..4b55f6397 100644
+--- a/services/interaction/drag/src/drag_drawing.cpp
++++ b/services/interaction/drag/src/drag_drawing.cpp
+@@ -33,7 +33,9 @@
+ #include "image_source.h"
+ #include "image_type.h"
+ #include "image_utils.h"
++#ifndef OHOS_BUILD_ENABLE_ARKUI_X
+ #include "input_manager.h"
++#endif // OHOS_BUILD_ENABLE_ARKUI_X
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+ #include "parameters.h"
+ #endif // OHOS_BUILD_ENABLE_ARKUI_X
+@@ -215,14 +217,14 @@ bool CheckNodesValid()
+     }
+ 
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    if ((g_drawingInfo.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) &&
++    if ((g_drawingInfo.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) &&
+         (g_drawingInfo.nodes.size() < MOUSE_NODE_MIN_COUNT)) {
+         FI_HILOGE("Nodes size invalid when mouse type, node size:%{public}zu", g_drawingInfo.nodes.size());
+         return false;
+     }
+ #endif // OHOS_BUILD_PC_PRODUCT
+ 
+-    if ((g_drawingInfo.sourceType == MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN) &&
++    if ((g_drawingInfo.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN) &&
+         (g_drawingInfo.nodes.size() < TOUCH_NODE_MIN_COUNT)) {
+         FI_HILOGE("Nodes size invalid when touchscreen type, node size:%{public}zu", g_drawingInfo.nodes.size());
+         return false;
+@@ -237,7 +239,7 @@ float GetScaling()
+     }
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
++    Keels::sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
+     if (display == nullptr) {
+         FI_HILOGD("Get display info failed, display:%{public}d", g_drawingInfo.displayId);
+         display = Rosen::DisplayManager::GetInstance().GetDisplayById(0);
+@@ -248,7 +250,7 @@ float GetScaling()
+     }
+     int32_t deviceDpi = display->GetDpi();
+ #else
+-    sptr<Rosen::DisplayInfo> displayInfo =
++    Keels::sptr<Rosen::DisplayInfo> displayInfo =
+         Rosen::DisplayManager::GetInstance().GetVisibleAreaDisplayInfoById(g_drawingInfo.displayId);
+     if (displayInfo == nullptr) {
+         FI_HILOGD("Get display info failed, display:%{public}d", g_drawingInfo.displayId);
+@@ -261,12 +263,12 @@ float GetScaling()
+     int32_t deviceDpi = displayInfo->GetVirtualPixelRatio() * DOT_PER_INCH;
+ #endif // OHOS_BUILD_PC_PRODUCT
+ #else
+-    sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDefaultDisplaySync();
++    Keels::sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDefaultDisplaySync();
+     if (display == nullptr) {
+         FI_HILOGE("Get display info failed, display is nullptr");
+         return DEFAULT_SCALING;
+     }
+-    sptr<Rosen::DisplayInfo> info = display->GetDisplayInfo();
++    Keels::sptr<Rosen::DisplayInfo> info = display->GetDisplayInfo();
+     if (info == nullptr) {
+         FI_HILOGE("Get info failed, info is nullptr");
+         return DEFAULT_SCALING;
+@@ -320,7 +322,7 @@ int32_t DragDrawing::Init(const DragData &dragData, bool isLongPressDrag)
+     context_ = context;
+ #endif // OHOS_BUILD_ENABLE_ARKUI_X
+     CHKPR(rsUiDirector_, INIT_FAIL);
+-    if (g_drawingInfo.sourceType != MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (g_drawingInfo.sourceType != Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         rsUiDirector_->SendMessages();
+         return INIT_SUCCESS;
+     }
+@@ -350,8 +352,8 @@ int32_t DragDrawing::CheckDragData(const DragData &dragData)
+     for (const auto &shadowInfo : dragData.shadowInfos) {
+         CHKPR(shadowInfo.pixelMap, INIT_FAIL);
+     }
+-    if ((dragData.sourceType != MMI::PointerEvent::SOURCE_TYPE_MOUSE) &&
+-        (dragData.sourceType != MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN)) {
++    if ((dragData.sourceType != Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) &&
++        (dragData.sourceType != Keels::MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN)) {
+         FI_HILOGE("Invalid sourceType:%{public}d", dragData.sourceType);
+         return INIT_FAIL;
+     }
+@@ -407,7 +409,7 @@ void DragDrawing::Draw(int32_t displayId, int32_t displayX, int32_t displayY, bo
+     g_drawingInfo.parentNode->SetFrame(positionX, positionY, currentPixelMap->GetWidth(),
+         currentPixelMap->GetHeight() + adjustSize);
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    if (g_drawingInfo.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (g_drawingInfo.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         DoDrawMouse(mousePositionX, mousePositionY);
+     }
+ #endif // OHOS_BUILD_PC_PRODUCT
+@@ -458,7 +460,7 @@ void DragDrawing::UpdateDragPosition(int32_t displayId, float displayX, float di
+     parentNode->SetFrame(positionX, positionY, currentPixelMap->GetWidth(),
+         currentPixelMap->GetHeight() + adjustSize);
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    if (g_drawingInfo.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (g_drawingInfo.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         UpdateMousePosition(mousePositionX, mousePositionY);
+     }
+ #endif // OHOS_BUILD_PC_PRODUCT
+@@ -556,7 +558,7 @@ int32_t DragDrawing::UpdateShadowPic(const ShadowInfo &shadowInfo)
+         return RET_ERR;
+     }
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    if (g_drawingInfo.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (g_drawingInfo.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         DrawMouseIcon();
+     }
+ #endif // OHOS_BUILD_PC_PRODUCT
+@@ -626,7 +628,7 @@ int32_t DragDrawing::UpdatePixeMapDrawingOrder()
+     g_drawingInfo.rootNode->RemoveChild(g_drawingInfo.parentNode);
+     g_drawingInfo.rootNode->AddChild(g_drawingInfo.parentNode);
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    if (g_drawingInfo.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (g_drawingInfo.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         std::shared_ptr<Rosen::RSCanvasNode> mouseIconNode = g_drawingInfo.nodes[MOUSE_ICON_INDEX];
+         CHKPR(mouseIconNode, RET_ERR);
+         g_drawingInfo.rootNode->RemoveChild(mouseIconNode);
+@@ -816,7 +818,9 @@ void DragDrawing::DestroyDragWindow()
+         g_drawingInfo.rootNode = nullptr;
+     }
+     if (g_drawingInfo.surfaceNode != nullptr) {
++#ifndef OHOS_BUILD_ENABLE_ARKUI_X
+         g_drawingInfo.surfaceNode->DetachFromWindowContainer(screenId_);
++#endif // OHOS_BUILD_ENABLE_ARKUI_X
+         screenId_ = 0;
+         g_drawingInfo.displayId = -1;
+         g_drawingInfo.surfaceNode = nullptr;
+@@ -1534,7 +1538,7 @@ void DragDrawing::OnDragMove(int32_t displayId, int32_t displayX, int32_t displa
+ #endif // IOS_PLATFORM
+ 
+ #ifdef OHOS_BUILD_PC_PRODUCT
+-    if (g_drawingInfo.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (g_drawingInfo.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         UpdateDragPosition(displayId, displayX, displayY);
+         return;
+     }
+@@ -1755,9 +1759,9 @@ int32_t DragDrawing::InitLayer()
+     rsUiDirector_->SetRSSurfaceNode(g_drawingInfo.surfaceNode);
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
++    Keels::sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
+ #else
+-    sptr<Rosen::DisplayInfo> display =
++    Keels::sptr<Rosen::DisplayInfo> display =
+         Rosen::DisplayManager::GetInstance().GetVisibleAreaDisplayInfoById(g_drawingInfo.displayId);
+         FI_HILOGI("Get visible area display info by id, displayid:%{public}d", g_drawingInfo.displayId);
+ #endif // OHOS_BUILD_PC_PRODUCT
+@@ -1831,7 +1835,7 @@ void DragDrawing::InitCanvas(int32_t width, int32_t height)
+     g_drawingInfo.rootNode->AddChild(g_drawingInfo.parentNode);
+     CHKPV(rsUiDirector_);
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    if (g_drawingInfo.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (g_drawingInfo.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         std::shared_ptr<Rosen::RSCanvasNode> mouseIconNode = Rosen::RSCanvasNode::Create();
+         CHKPV(mouseIconNode);
+         g_drawingInfo.nodes.emplace_back(mouseIconNode);
+@@ -1855,9 +1859,9 @@ void DragDrawing::CreateWindow()
+     g_drawingInfo.surfaceNode = Rosen::RSSurfaceNode::Create(surfaceNodeConfig, surfaceNodeType);
+     CHKPV(g_drawingInfo.surfaceNode);
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
++    Keels::sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
+ #else
+-    sptr<Rosen::DisplayInfo> display =
++    Keels::sptr<Rosen::DisplayInfo> display =
+         Rosen::DisplayManager::GetInstance().GetVisibleAreaDisplayInfoById(g_drawingInfo.displayId);
+ #endif // OHOS_BUILD_PC_PRODUCT
+     if (display == nullptr) {
+@@ -1873,7 +1877,7 @@ void DragDrawing::CreateWindow()
+         }
+     }
+     uint64_t rsScreenId = screenId_;
+-    sptr<Rosen::Screen> screen = Rosen::ScreenManager::GetInstance().GetScreenById(screenId_);
++    Keels::sptr<Rosen::Screen> screen = Rosen::ScreenManager::GetInstance().GetScreenById(screenId_);
+     if ((screen != nullptr) && (!screen->IsReal())) {
+         if (!Rosen::DisplayManager::GetInstance().ConvertScreenIdToRsScreenId(screenId_, rsScreenId)) {
+             FI_HILOGE("ConvertScreenIdToRsScreenId failed");
+@@ -2487,7 +2491,7 @@ void DragDrawing::RotateCanvasNode(float pivotX, float pivotY, float rotation)
+         }
+     }
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    if (g_drawingInfo.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (g_drawingInfo.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         if (!CheckNodesValid()) {
+             FI_HILOGE("Check nodes valid failed");
+             return;
+@@ -3054,9 +3058,9 @@ void DragDrawing::RotateDisplayXY(int32_t &displayX, int32_t &displayY)
+ {
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
++    Keels::sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
+ #else
+-    sptr<Rosen::DisplayInfo> display =
++    Keels::sptr<Rosen::DisplayInfo> display =
+         Rosen::DisplayManager::GetInstance().GetVisibleAreaDisplayInfoById(g_drawingInfo.displayId);
+ #endif // OHOS_BUILD_PC_PRODUCT
+     if (display == nullptr) {
+@@ -3107,9 +3111,9 @@ void DragDrawing::RotatePosition(float &displayX, float &displayY)
+ {
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
++    Keels::sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
+ #else
+-    sptr<Rosen::DisplayInfo> display =
++    Keels::sptr<Rosen::DisplayInfo> display =
+         Rosen::DisplayManager::GetInstance().GetVisibleAreaDisplayInfoById(g_drawingInfo.displayId);
+ #endif // OHOS_BUILD_PC_PRODUCT
+     if (display == nullptr) {
+@@ -3378,9 +3382,9 @@ void DragDrawing::ScreenRotateAdjustDisplayXY(
+     FI_HILOGI("enter");
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
++    Keels::sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
+ #else
+-    sptr<Rosen::DisplayInfo> display =
++    Keels::sptr<Rosen::DisplayInfo> display =
+         Rosen::DisplayManager::GetInstance().GetVisibleAreaDisplayInfoById(g_drawingInfo.displayId);
+ #endif // OHOS_BUILD_PC_PRODUCT
+     if (display == nullptr) {
+@@ -3455,7 +3459,7 @@ void DragDrawing::ScreenRotate(Rosen::Rotation rotation, Rosen::Rotation lastRot
+     ScreenRotateAdjustDisplayXY(rotation, lastRotation, g_drawingInfo.x, g_drawingInfo.y);
+     DrawRotateDisplayXY(g_drawingInfo.x, g_drawingInfo.y);
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    if (g_drawingInfo.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (g_drawingInfo.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         ScreenRotateAdjustDisplayXY(
+             rotation, lastRotation, g_drawingInfo.currentPositionX, g_drawingInfo.currentPositionY);
+         UpdateMousePosition(g_drawingInfo.currentPositionX, g_drawingInfo.currentPositionY);
+@@ -3955,9 +3959,9 @@ float DragDrawing::CalculateWidthScale()
+ {
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
++    Keels::sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(g_drawingInfo.displayId);
+ #else
+-    sptr<Rosen::DisplayInfo> display =
++    Keels::sptr<Rosen::DisplayInfo> display =
+         Rosen::DisplayManager::GetInstance().GetVisibleAreaDisplayInfoById(g_drawingInfo.displayId);
+ #endif // OHOS_BUILD_PC_PRODUCT
+     if (display == nullptr) {
+@@ -4091,7 +4095,7 @@ float DragDrawing::CalculateScale(float width, float height, float widthLimit, f
+ }
+ 
+ #ifdef OHOS_BUILD_ENABLE_ARKUI_X
+-void DragDrawing::SetDragWindow(std::shared_ptr<OHOS::Rosen::Window> window)
++void DragDrawing::SetDragWindow(std::shared_ptr<Keels::Rosen::Window> window)
+ {
+     CALL_INFO_TRACE;
+     window_ = window;
+@@ -4143,9 +4147,9 @@ void DragDrawing::UpdateDragWindowDisplay(int32_t displayId)
+     CHKPV(g_drawingInfo.rootNode);
+     CHKPV(g_drawingInfo.surfaceNode);
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(displayId);
++    Keels::sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(displayId);
+ #else
+-    sptr<Rosen::DisplayInfo> display = Rosen::DisplayManager::GetInstance().GetVisibleAreaDisplayInfoById(displayId);
++    Keels::sptr<Rosen::DisplayInfo> display = Rosen::DisplayManager::GetInstance().GetVisibleAreaDisplayInfoById(displayId);
+ #endif // OHOS_BUILD_PC_PRODUCT
+     if (display == nullptr) {
+         FI_HILOGD("Get display info failed, display:%{public}d", displayId);
+diff --git a/services/interaction/drag/src/drag_manager.cpp b/services/interaction/drag/src/drag_manager.cpp
+index 21d986f3b..ff85ca855 100644
+--- a/services/interaction/drag/src/drag_manager.cpp
++++ b/services/interaction/drag/src/drag_manager.cpp
+@@ -18,6 +18,7 @@
+ #include <atomic>
+ 
+ #include "display_manager.h"
++#include "pointer_event.h"
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+ #include "extra_data.h"
+ #ifdef MSDP_HIVIEWDFX_HITRACE_ENABLE
+@@ -228,7 +229,7 @@ void DragManager::PrintDragData(const DragData &dragData, const std::string &pac
+ void DragManager::ResetMouseDragMonitorTimerId(const DragData &dragData)
+ {
+     if ((context_ != nullptr) && (mouseDragMonitorTimerId_ >= 0) &&
+-        (dragData.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE)) {
++        (dragData.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE)) {
+         context_->GetTimerManager().RemoveTimer(mouseDragMonitorTimerId_);
+         mouseDragMonitorTimerId_ = -1;
+     }
+@@ -351,7 +352,7 @@ int32_t DragManager::StartDrag(const DragData &dragData)
+     return RET_OK;
+ }
+ 
+-int32_t DragManager::UpdatePointerAction(std::shared_ptr<MMI::PointerEvent> pointerEvent)
++int32_t DragManager::UpdatePointerAction(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent)
+ {
+     CALL_INFO_TRACE;
+     CHKPR(pointerEvent, RET_ERR);
+@@ -362,14 +363,14 @@ int32_t DragManager::UpdatePointerAction(std::shared_ptr<MMI::PointerEvent> poin
+ 
+     int32_t action = pointerEvent->GetPointerAction();
+     switch (action) {
+-        case MMI::PointerEvent::POINTER_ACTION_MOVE: {
+-            pointerEvent->SetPointerAction(MMI::PointerEvent::POINTER_ACTION_PULL_MOVE);
++        case Keels::MMI::PointerEvent::POINTER_ACTION_MOVE: {
++            pointerEvent->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE);
+             FI_HILOGD("ARKUI_X UpdatePointAction to POINTER_ACTION_PULL_MOVE");
+             return OnDragMove(pointerEvent);
+         }
+-        case MMI::PointerEvent::POINTER_ACTION_BUTTON_UP:
+-        case MMI::PointerEvent::POINTER_ACTION_UP: {
+-            pointerEvent->SetPointerAction(MMI::PointerEvent::POINTER_ACTION_PULL_UP);
++        case Keels::MMI::PointerEvent::POINTER_ACTION_BUTTON_UP:
++        case Keels::MMI::PointerEvent::POINTER_ACTION_UP: {
++            pointerEvent->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP);
+             FI_HILOGD("ARKUI_X UpdatePointAction to POINTER_ACTION_PULL_UP");
+             return OnDragUp(pointerEvent);
+         }
+@@ -381,11 +382,11 @@ int32_t DragManager::UpdatePointerAction(std::shared_ptr<MMI::PointerEvent> poin
+     return RET_OK;
+ }
+ 
+-int32_t DragManager::OnDragMove(std::shared_ptr<MMI::PointerEvent> pointerEvent)
++int32_t DragManager::OnDragMove(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent)
+ {
+     CALL_DEBUG_ENTER;
+     CHKPR(pointerEvent, RET_ERR);
+-    MMI::PointerEvent::PointerItem pointerItem;
++    Keels::MMI::PointerEvent::PointerItem pointerItem;
+     int32_t pointerId = pointerEvent->GetPointerId();
+     if (!pointerEvent->GetPointerItem(pointerId, pointerItem)) {
+         FI_HILOGE("ARKUI_X GetPointerItem fail");
+@@ -655,14 +656,15 @@ int32_t DragManager::NotifyHideIcon()
+     return RET_OK;
+ }
+ 
+-int32_t DragManager::DealPullInWindowEvent(std::shared_ptr<MMI::PointerEvent> pointerEvent, int32_t targetDisplayId)
++int32_t DragManager::DealPullInWindowEvent(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent,
++    int32_t targetDisplayId)
+ {
+     CHKPR(pointerEvent, RET_ERR);
+-    MMI::PointerEvent::PointerItem pointerItem;
++    Keels::MMI::PointerEvent::PointerItem pointerItem;
+     pointerEvent->GetPointerItem(pointerEvent->GetPointerId(), pointerItem);
+     int32_t displayX = -1;
+     int32_t displayY = -1;
+-    if (MMI::PointerEvent::FixedMode::ONE_HAND == pointerEvent->GetFixedMode()) {
++    if (Keels::MMI::PointerEvent::FixedMode::ONE_HAND == pointerEvent->GetFixedMode()) {
+         displayX = pointerItem.GetFixedDisplayX();
+         displayY = pointerItem.GetFixedDisplayY();
+     } else {
+@@ -680,21 +682,21 @@ int32_t DragManager::DealPullInWindowEvent(std::shared_ptr<MMI::PointerEvent> po
+ }
+ 
+ #ifdef OHOS_BUILD_ENABLE_ANCO
+-bool DragManager::IsAncoDragCallback(std::shared_ptr<MMI::PointerEvent> pointerEvent, int32_t pointerAction)
++bool DragManager::IsAncoDragCallback(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent, int32_t pointerAction)
+ {
+     CHKPF(pointerEvent);
+     DragData dragData = DRAG_DATA_MGR.GetDragData();
+-    if ((pointerAction == MMI::PointerEvent::POINTER_ACTION_MOVE) &&
++    if ((pointerAction == Keels::MMI::PointerEvent::POINTER_ACTION_MOVE) &&
+         (dragData.pointerId == pointerEvent->GetPointerId()) &&
+-        (dragData.sourceType == MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN)) {
++        (dragData.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN)) {
+         OnDragMove(pointerEvent);
+         return true;
+-    } else if (((pointerAction == MMI::PointerEvent::POINTER_ACTION_UP) &&
++    } else if (((pointerAction == Keels::MMI::PointerEvent::POINTER_ACTION_UP) &&
+         (dragData.pointerId == pointerEvent->GetPointerId()) &&
+-        (dragData.sourceType == MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN)) ||
+-        ((pointerAction == MMI::PointerEvent::POINTER_ACTION_PULL_UP) &&
+-        (dragData.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE)) ||
+-        (pointerAction == MMI::PointerEvent::POINTER_ACTION_PULL_CANCEL)) {
++        (dragData.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN)) ||
++        ((pointerAction == Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP) &&
++        (dragData.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE)) ||
++        (pointerAction == Keels::MMI::PointerEvent::POINTER_ACTION_PULL_CANCEL)) {
+         CHKPF(context_);
+         int32_t ret = context_->GetDelegateTasks().PostAsyncTask([this, pointerEvent] {
+             this->OnDragCancel(pointerEvent);
+@@ -709,20 +711,20 @@ bool DragManager::IsAncoDragCallback(std::shared_ptr<MMI::PointerEvent> pointerE
+ }
+ #endif // OHOS_BUILD_ENABLE_ANCO
+ 
+-void DragManager::DragCallback(std::shared_ptr<MMI::PointerEvent> pointerEvent)
++void DragManager::DragCallback(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent)
+ {
+     CHKPV(pointerEvent);
+     currentPointerEvent_ = pointerEvent;
+     int32_t pointerAction = pointerEvent->GetPointerAction();
+-    if ((pointerEvent->GetSourceType() == MMI::PointerEvent::SOURCE_TYPE_MOUSE) &&
+-        (pointerAction == MMI::PointerEvent::POINTER_ACTION_MOVE) && mouseDragMonitorState_) {
+-        MMI::PointerEvent::PointerItem pointerItem;
++    if ((pointerEvent->GetSourceType() == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) &&
++        (pointerAction == Keels::MMI::PointerEvent::POINTER_ACTION_MOVE) && mouseDragMonitorState_) {
++        Keels::MMI::PointerEvent::PointerItem pointerItem;
+         pointerEvent->GetPointerItem(pointerEvent->GetPointerId(), pointerItem);
+         mouseDragMonitorDisplayX_ = pointerItem.GetDisplayX();
+         mouseDragMonitorDisplayY_ = pointerItem.GetDisplayY();
+         existMouseMoveDragCallback_ = true;
+     }
+-    if (pointerAction == MMI::PointerEvent::POINTER_ACTION_PULL_MOVE) {
++    if (pointerAction == Keels::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE) {
+         mouseDragMonitorDisplayX_ = -1;
+         mouseDragMonitorDisplayY_ = -1;
+         OnDragMove(pointerEvent);
+@@ -737,8 +739,8 @@ void DragManager::DragCallback(std::shared_ptr<MMI::PointerEvent> pointerEvent)
+         return;
+     }
+ #endif // OHOS_BUILD_ENABLE_ANCO
+-    if ((pointerAction == MMI::PointerEvent::POINTER_ACTION_PULL_UP) ||
+-        (pointerAction == MMI::PointerEvent::POINTER_ACTION_PULL_CANCEL)) {
++    if ((pointerAction == Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP) ||
++        (pointerAction == Keels::MMI::PointerEvent::POINTER_ACTION_PULL_CANCEL)) {
+         dragDrawing_.StopVSyncStation();
+         mouseDragMonitorDisplayX_ = -1;
+         mouseDragMonitorDisplayY_ = -1;
+@@ -752,8 +754,9 @@ void DragManager::DragCallback(std::shared_ptr<MMI::PointerEvent> pointerEvent)
+         return;
+     }
+     int32_t targetDisplayId = pointerEvent->GetTargetDisplayId();
+-    if ((pointerEvent->GetSourceType() == MMI::PointerEvent::SOURCE_TYPE_MOUSE) &&
+-        (pointerAction == MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW) && (lastDisplayId_ != targetDisplayId)) {
++    if ((pointerEvent->GetSourceType() == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) &&
++        (pointerAction == Keels::MMI::PointerEvent::POINTER_ACTION_PULL_IN_WINDOW) &&
++        (lastDisplayId_ != targetDisplayId)) {
+         FI_HILOGI("Interface for processing extended screen access");
+         CHKPV(context_);
+         int32_t ret = context_->GetDelegateTasks().PostAsyncTask([this, pointerEvent, targetDisplayId] {
+@@ -790,15 +793,15 @@ void DragManager::DoLongPressDragZoomOutAnimation(int32_t displayX, int32_t disp
+     }
+ }
+ 
+-void DragManager::OnDragMove(std::shared_ptr<MMI::PointerEvent> pointerEvent)
++void DragManager::OnDragMove(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent)
+ {
+     CHKPV(pointerEvent);
+-    MMI::PointerEvent::PointerItem pointerItem;
++    Keels::MMI::PointerEvent::PointerItem pointerItem;
+     pointerEvent->GetPointerItem(pointerEvent->GetPointerId(), pointerItem);
+     int32_t pointerId = pointerEvent->GetPointerId();
+     int32_t displayX = -1;
+     int32_t displayY = -1;
+-    if (MMI::PointerEvent::FixedMode::ONE_HAND == pointerEvent->GetFixedMode()) {
++    if (Keels::MMI::PointerEvent::FixedMode::ONE_HAND == pointerEvent->GetFixedMode()) {
+         displayX = pointerItem.GetFixedDisplayX();
+         displayY = pointerItem.GetFixedDisplayY();
+     } else {
+@@ -826,7 +829,7 @@ void DragManager::OnDragMove(std::shared_ptr<MMI::PointerEvent> pointerEvent)
+     }
+ }
+ 
+-void DragManager::OnDragCancel(std::shared_ptr<MMI::PointerEvent> pointerEvent)
++void DragManager::OnDragCancel(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent)
+ {
+     FI_HILOGI("enter");
+     CHKPV(pointerEvent);
+@@ -835,7 +838,7 @@ void DragManager::OnDragCancel(std::shared_ptr<MMI::PointerEvent> pointerEvent)
+         return;
+     }
+     DragData dragData = DRAG_DATA_MGR.GetDragData();
+-    if (dragData.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (dragData.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         dragDrawing_.EraseMouseIcon();
+         FI_HILOGI("Set the pointer cursor visible");
+         MMI::InputManager::GetInstance()->SetPointerVisible(true);
+@@ -872,7 +875,7 @@ void DragManager::SendDragData(int32_t targetTid, const std::string &udKey)
+     FI_HILOGI("leave");
+ }
+ 
+-int32_t DragManager::OnDragUp(std::shared_ptr<MMI::PointerEvent> pointerEvent)
++int32_t DragManager::OnDragUp(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent)
+ {
+     FI_HILOGI("enter");
+     CHKPR(pointerEvent, RET_ERR);
+@@ -887,7 +890,7 @@ int32_t DragManager::OnDragUp(std::shared_ptr<MMI::PointerEvent> pointerEvent)
+     }
+     DragData dragData = DRAG_DATA_MGR.GetDragData();
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    if (dragData.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (dragData.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         dragDrawing_.EraseMouseIcon();
+         FI_HILOGI("Set the pointer cursor visible");
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+@@ -920,17 +923,17 @@ int32_t DragManager::OnDragUp(std::shared_ptr<MMI::PointerEvent> pointerEvent)
+ 
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+ #ifdef OHOS_DRAG_ENABLE_INTERCEPTOR
+-void DragManager::InterceptorConsumer::OnInputEvent(std::shared_ptr<MMI::KeyEvent> keyEvent) const
++void DragManager::InterceptorConsumer::OnInputEvent(std::shared_ptr<Keels::MMI::KeyEvent> keyEvent) const
+ {
+ }
+ 
+-void DragManager::InterceptorConsumer::OnInputEvent(std::shared_ptr<MMI::PointerEvent> pointerEvent) const
++void DragManager::InterceptorConsumer::OnInputEvent(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent) const
+ {
+     CHKPV(pointerEvent);
+     if (g_startFilterTime > 0) {
+         auto actionTime = pointerEvent->GetActionTime();
+         if (g_startFilterTime >= actionTime
+-            && pointerEvent->GetPointerAction() == MMI::PointerEvent::POINTER_ACTION_PULL_MOVE) {
++            && pointerEvent->GetPointerAction() == Keels::MMI::PointerEvent::POINTER_ACTION_PULL_MOVE) {
+             FI_HILOGW("Invalid event");
+             return;
+         }
+@@ -940,7 +943,7 @@ void DragManager::InterceptorConsumer::OnInputEvent(std::shared_ptr<MMI::Pointer
+     pointerEventCallback_(pointerEvent);
+     pointerEvent->AddFlag(MMI::InputEvent::EVENT_FLAG_NO_INTERCEPT);
+     MMI::InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
+-    if (pointerEvent->GetPointerAction() == MMI::PointerEvent::POINTER_ACTION_PULL_UP) {
++    if (pointerEvent->GetPointerAction() == Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP) {
+         FI_HILOGI("Pointer button is released, appened extra data");
+         MMI::InputManager::GetInstance()->AppendExtraData(DragManager::CreateExtraData(false));
+     }
+@@ -952,18 +955,18 @@ void DragManager::InterceptorConsumer::OnInputEvent(std::shared_ptr<MMI::AxisEve
+ #endif // OHOS_DRAG_ENABLE_INTERCEPTOR
+ 
+ #ifdef OHOS_DRAG_ENABLE_MONITOR
+-void DragManager::MonitorConsumer::OnInputEvent(std::shared_ptr<MMI::KeyEvent> keyEvent) const
++void DragManager::MonitorConsumer::OnInputEvent(std::shared_ptr<Keels::MMI::KeyEvent> keyEvent) const
+ {
+     FI_HILOGD("enter");
+ }
+ 
+-void DragManager::MonitorConsumer::OnInputEvent(std::shared_ptr<MMI::PointerEvent> pointerEvent) const
++void DragManager::MonitorConsumer::OnInputEvent(std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent) const
+ {
+     FI_HILOGD("enter");
+     CHKPV(pointerEvent);
+     CHKPV(pointerEventCallback_);
+     pointerEventCallback_(pointerEvent);
+-    if (pointerEvent->GetPointerAction() == MMI::PointerEvent::POINTER_ACTION_PULL_UP) {
++    if (pointerEvent->GetPointerAction() == Keels::MMI::PointerEvent::POINTER_ACTION_PULL_UP) {
+         FI_HILOGI("Pointer button is released, appened extra data");
+         int32_t ret = context_->GetDelegateTasks().PostAsyncTask([] {
+             return MMI::InputManager::GetInstance()->AppendExtraData(DragManager::CreateExtraData(false));
+@@ -1104,9 +1107,9 @@ int32_t DragManager::AddDragEventHandler(int32_t sourceType)
+     FI_HILOGI("enter");
+     uint32_t deviceTags = 0;
+ #ifdef OHOS_DRAG_ENABLE_INTERCEPTOR
+-    if (sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         deviceTags = MMI::CapabilityToTags(MMI::INPUT_DEV_CAP_POINTER);
+-    } else if (sourceType == MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN) {
++    } else if (sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_TOUCHSCREEN) {
+         deviceTags = MMI::CapabilityToTags(MMI::INPUT_DEV_CAP_TOUCH) |
+             MMI::CapabilityToTags(MMI::INPUT_DEV_CAP_TABLET_TOOL);
+     } else {
+@@ -1131,7 +1134,7 @@ int32_t DragManager::AddPointerEventHandler(uint32_t deviceTags)
+     FI_HILOGI("enter");
+     if (pointerEventMonitorId_ <= 0) {
+ #ifdef OHOS_DRAG_ENABLE_MONITOR
+-        auto monitor = std::make_shared<MonitorConsumer>([this](std::shared_ptr<MMI::PointerEvent> pointerEvent) {
++        auto monitor = std::make_shared<MonitorConsumer>([this](std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent) {
+             return this->DragCallback(pointerEvent);
+         }, context_);
+         pointerEventMonitorId_ = MMI::InputManager::GetInstance()->AddMonitor(monitor);
+@@ -1140,7 +1143,7 @@ int32_t DragManager::AddPointerEventHandler(uint32_t deviceTags)
+             return RET_ERR;
+         }
+ #else
+-        auto callback = [this](std::shared_ptr<MMI::PointerEvent> pointerEvent) {
++        auto callback = [this](std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent) {
+             return this->DragCallback(pointerEvent);
+         };
+         auto interceptor = std::make_shared<InterceptorConsumer>(callback);
+@@ -1165,7 +1168,7 @@ int32_t DragManager::AddKeyEventMonitor()
+     FI_HILOGI("enter");
+     if (keyEventMonitorId_ <= 0) {
+         keyEventMonitorId_ = MMI::InputManager::GetInstance()->AddMonitor(
+-            [this](std::shared_ptr<MMI::KeyEvent> keyEvent) {
++            [this](std::shared_ptr<Keels::MMI::KeyEvent> keyEvent) {
+                 return this->DragKeyEventCallback(keyEvent);
+             });
+         if (keyEventMonitorId_ <= 0) {
+@@ -1246,14 +1249,14 @@ int32_t DragManager::OnStartDrag()
+     DragData dragData = DRAG_DATA_MGR.GetDragData();
+     bool drawCursor = false;
+ #ifdef OHOS_BUILD_PC_PRODUCT
+-    if (dragData.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (dragData.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         drawCursor = true;
+     }
+ #endif // OHOS_BUILD_PC_PRODUCT
+     auto extraData = CreateExtraData(true, drawCursor);
+     bool isHicarOrSuperLauncher = false;
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+-    sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(dragData.displayId);
++    Keels::sptr<Rosen::Display> display = Rosen::DisplayManager::GetInstance().GetDisplayById(dragData.displayId);
+     if (display != nullptr) {
+         std::string displayName = display->GetName();
+         isHicarOrSuperLauncher = ((displayName == "HiCar") || (displayName == "SuperLauncher"));
+@@ -1334,7 +1337,7 @@ int32_t DragManager::OnStopDrag(DragResult result, bool hasCustomAnimation, cons
+ #endif // OHOS_BUILD_ENABLE_ARKUI_X
+ 
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    if (dragData.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (dragData.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         dragDrawing_.EraseMouseIcon();
+         if (dragState_ != DragState::MOTION_DRAGGING) {
+             FI_HILOGI("Set the pointer cursor visible");
+@@ -1385,7 +1388,7 @@ int32_t DragManager::OnSetDragWindowVisible(bool visible, bool isForce, bool isZ
+     dragDrawing_.UpdateDragWindowState(visible, isZoomInAndAlphaChanged, rsTransaction);
+     DragData dragData = DRAG_DATA_MGR.GetDragData();
+ #ifndef OHOS_BUILD_PC_PRODUCT
+-    if (dragData.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE && visible) {
++    if (dragData.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE && visible) {
+         FI_HILOGI("Set the pointer cursor invisible");
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+         MMI::InputManager::GetInstance()->SetPointerVisible(false);
+@@ -1655,20 +1658,20 @@ void DragManager::SetDragWindowScreenId(uint64_t displayId, uint64_t screenId)
+ }
+ 
+ #ifndef OHOS_BUILD_ENABLE_ARKUI_X
+-void DragManager::DragKeyEventCallback(std::shared_ptr<MMI::KeyEvent> keyEvent)
++void DragManager::DragKeyEventCallback(std::shared_ptr<Keels::MMI::KeyEvent> keyEvent)
+ {
+     CHKPV(keyEvent);
+-    if (keyEvent->GetKeyCode() == MMI::KeyEvent::KEYCODE_ESCAPE) {
++    if (keyEvent->GetKeyCode() == Keels::MMI::KeyEvent::KEYCODE_ESCAPE) {
+         CHKPV(currentPointerEvent_);
+-        currentPointerEvent_->SetPointerAction(MMI::PointerEvent::POINTER_ACTION_PULL_CANCEL);
++        currentPointerEvent_->SetPointerAction(Keels::MMI::PointerEvent::POINTER_ACTION_PULL_CANCEL);
+         MMI::InputManager::GetInstance()->SimulateInputEvent(currentPointerEvent_);
+         return;
+     }
+     auto keyItems = keyEvent->GetKeyItems();
+     auto iter = std::find_if(keyItems.begin(), keyItems.end(),
+-        [] (std::optional<MMI::KeyEvent::KeyItem> keyItem) {
+-            return ((keyItem->GetKeyCode() == MMI::KeyEvent::KEYCODE_CTRL_LEFT) ||
+-                    (keyItem->GetKeyCode() == MMI::KeyEvent::KEYCODE_CTRL_RIGHT));
++        [] (std::optional<Keels::MMI::KeyEvent::KeyItem> keyItem) {
++            return ((keyItem->GetKeyCode() == Keels::MMI::KeyEvent::KEYCODE_CTRL_LEFT) ||
++                    (keyItem->GetKeyCode() == Keels::MMI::KeyEvent::KEYCODE_CTRL_RIGHT));
+         });
+     if (iter == keyItems.end()) {
+         dragAction_.store(DragAction::MOVE);
+@@ -1915,7 +1918,7 @@ int32_t DragManager::ScreenRotate(Rosen::Rotation rotation, Rosen::Rotation last
+     FI_HILOGI("Rotation:%{public}d, lastRotation:%{public}d",
+         static_cast<int32_t>(rotation), static_cast<int32_t>(lastRotation));
+     DragData dragData = DRAG_DATA_MGR.GetDragData();
+-    if (dragData.sourceType != MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (dragData.sourceType != Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         FI_HILOGD("Not need screen rotate");
+         return RET_OK;
+     }
+@@ -1984,7 +1987,7 @@ int32_t DragManager::AddSelectedPixelMap(std::shared_ptr<OHOS::Media::PixelMap>
+ }
+ 
+ #else
+-void DragManager::SetDragWindow(std::shared_ptr<OHOS::Rosen::Window> window)
++void DragManager::SetDragWindow(std::shared_ptr<Keels::Rosen::Window> window)
+ {
+     dragDrawing_.SetDragWindow(window);
+ }
+@@ -2005,7 +2008,7 @@ int32_t DragManager::AddDragEvent(const DragData &dragData, const struct DragRad
+ {
+     bool drawCursor = false;
+ #ifdef OHOS_BUILD_PC_PRODUCT
+-    if (dragData.sourceType == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
++    if (dragData.sourceType == Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
+         drawCursor = true;
+     }
+ #endif // OHOS_BUILD_PC_PRODUCT
+@@ -2052,7 +2055,7 @@ void DragManager::ResetMouseDragMonitorInfo()
+ int32_t DragManager::SetMouseDragMonitorState(bool state)
+ {
+     if (state) {
+-        if (AddDragEventHandler(MMI::PointerEvent::SOURCE_TYPE_MOUSE) != RET_OK) {
++        if (AddDragEventHandler(Keels::MMI::PointerEvent::SOURCE_TYPE_MOUSE) != RET_OK) {
+             FI_HILOGE("Failed to add drag event handler");
+             return RET_ERR;
+         }
+diff --git a/utils/common/include/animation_curve.h b/utils/common/include/animation_curve.h
+index b32c45599..d25774182 100644
+--- a/utils/common/include/animation_curve.h
++++ b/utils/common/include/animation_curve.h
+@@ -22,6 +22,10 @@
+ #include <functional>
+ #include "animation/rs_animation_timing_curve.h"
+ 
++#ifdef OHOS_BUILD_ENABLE_ARKUI_X
++namespace OHOS { namespace Rosen = Keels::Rosen; }
++#endif
++
+ namespace OHOS {
+ namespace Msdp {
+ namespace DeviceStatus {
+diff --git a/utils/common/include/devicestatus_errors.h b/utils/common/include/devicestatus_errors.h
+index 602626bac..5fd492f3b 100644
+--- a/utils/common/include/devicestatus_errors.h
++++ b/utils/common/include/devicestatus_errors.h
+@@ -18,6 +18,12 @@
+ 
+ #include <errors.h>
+ 
++#ifdef OHOS_BUILD_ENABLE_ARKUI_X
++using ErrCode = Keels::ErrCode;
++using Keels::ErrCodeOffset;
++constexpr auto SUBSYS_MSDP = Keels::SUBSYS_MSDP;
++#endif
++
+ namespace OHOS {
+ namespace Msdp {
+ namespace DeviceStatus {
+diff --git a/utils/common/include/fi_log.h b/utils/common/include/fi_log.h
+index 262afe93c..450b43f26 100644
+--- a/utils/common/include/fi_log.h
++++ b/utils/common/include/fi_log.h
+@@ -22,6 +22,27 @@
+ #include <string>
+ #include <sstream>
+ 
++#ifdef OHOS_BUILD_ENABLE_ARKUI_X
++#define FI_HILOGD(fmt, ...)
++#define FI_HILOGI(fmt, ...)
++#define FI_HILOGW(fmt, ...)
++#define FI_HILOGE(fmt, ...)
++#define FI_HILOGF(fmt, ...)
++
++namespace OHOS {
++namespace Msdp {
++class InnerFunctionTracer {
++public:
++    InnerFunctionTracer(int, const char*, const char*) {}
++    ~InnerFunctionTracer() = default;
++};
++} // namespace Msdp
++} // namespace OHOS
++
++#define CALL_DEBUG_ENTER ((void)0)
++#define CALL_INFO_TRACE ((void)0)
++#define CALL_TEST_DEBUG ((void)0)
++#else
+ #include "hilog/log.h"
+ 
+ #ifdef LOG_DOMAIN
+@@ -96,4 +117,5 @@ private:
+ #define CALL_INFO_TRACE InnerFunctionTracer ___innerFuncTracer_Info___ { LOG_INFO, LOG_TAG, __FUNCTION__ }
+ #define CALL_TEST_DEBUG InnerFunctionTracer ___innerFuncTracer_Info___ { LOG_DEBUG, LOG_TAG, \
+     test_info_ == nullptr ? "TestBody" : test_info_->name() }
++#endif // OHOS_BUILD_ENABLE_ARKUI_X
+ #endif // FI_LOG_H
+diff --git a/services/interaction/drag/include/pointer_style.h b/services/interaction/drag/include/pointer_style.h
+new file mode 100644
+--- /dev/null
++++ b/services/interaction/drag/include/pointer_style.h
+@@ -0,0 +1,33 @@
++#ifndef POINTER_STYLE_H
++#define POINTER_STYLE_H
++
++#include <cstdint>
++
++namespace OHOS {
++namespace MMI {
++struct PointerStyle {
++    int32_t size { -1 };
++    int32_t color { 0 };
++    int32_t id { 0 };
++    int32_t options { 0 };
++
++    bool operator==(const PointerStyle &rhs) const
++    {
++        return id == rhs.id && size == rhs.size && color == rhs.color && options == rhs.options;
++    }
++};
++
++struct CustomCursor {
++    void* pixelMap { nullptr };
++    int32_t focusX { 0 };
++    int32_t focusY { 0 };
++};
++
++struct CursorOptions {
++    bool followSystem { false };
++};
++
++} // namespace MMI
++} // namespace OHOS
++
++#endif // POINTER_STYLE_H
+diff --git a/services/interaction/drag/include/extra_data.h b/services/interaction/drag/include/extra_data.h
+new file mode 100644
+--- /dev/null
++++ b/services/interaction/drag/include/extra_data.h
+@@ -0,0 +1,25 @@
++#ifndef EXTRA_DATA_H
++#define EXTRA_DATA_H
++
++#include <cstdint>
++#include <vector>
++
++namespace OHOS {
++namespace MMI {
++
++struct ExtraData {
++    static constexpr int32_t MAX_BUFFER_SIZE = 1024;
++
++    bool appended { false };
++    std::vector<uint8_t> buffer;
++    int32_t sourceType { -1 };
++    int32_t pointerId { -1 };
++    int32_t pullId { -1 };
++    int32_t eventId { -1 };
++    bool drawCursor { false };
++};
++
++} // namespace MMI
++} // namespace OHOS
++
++#endif // EXTRA_DATA_H
