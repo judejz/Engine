@@ -143,6 +143,12 @@ manifest_data = {
             "revision": "OpenHarmony-5.0.0-Release"
         },
         {
+            "path": "third_party/msdp_device_status",
+            "name": "msdp_device_status",
+            "remote": "openharmony",
+            "revision": "OpenHarmony-5.1.0-Release"
+        },
+        {
             "path": "third_party/googletest",
             "name": "third_party_googletest",
             "remote": "openharmony",
