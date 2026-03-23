@@ -130,7 +130,7 @@ template("ace_common_jni_source_set") {
     deps += [ "//foundation/multimodalinput/input/frameworks/proxy:libmmi-client-crossplatform" ]
 
     if (defined(config.enable_drag_framework) && config.enable_drag_framework) {
-      deps += [ "//utils/msdp/device_status/services/interaction/drag:interaction_client_crossplatform" ]
+      deps += [ "//third_party/msdp_device_status/services/interaction/drag:interaction_client_crossplatform" ]
       defines += [ "OHOS_BUILD_ENABLE_KEELS" ]
     }
   }
