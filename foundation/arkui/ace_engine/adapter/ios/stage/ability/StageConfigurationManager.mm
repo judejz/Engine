@@ -16,8 +16,11 @@
 #import <UIKit/UITraitCollection.h>
 #import "StageConfigurationManager.h"
 
+#include <cstdint>
 #include <string>
 #include <app_main.h>
+
+extern "C" int32_t KeelsIsRotationLocked(void);
 
 #include "capability_registry.h"
 
@@ -164,6 +167,9 @@ using AppMain = Keels::AbilityRuntime::Platform::AppMain;
 }
 
 - (void)onDeviceOrientationChange:(NSNotification *)notification {
+    if (KeelsIsRotationLocked()) {
+        return;
+    }
     UIDeviceOrientation orientation = [UIDevice currentDevice].orientation;
     [self directionUpdate:orientation];
 }
