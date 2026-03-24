@@ -1199,6 +1199,22 @@ void Window::SetRequestedOrientation(Orientation orientation)
     }
 }
 
+Orientation Window::GetRequestedOrientation()
+{
+    switch (windowView_.orientation) {
+        case UIInterfaceOrientationPortrait:
+            return Orientation::VERTICAL;
+        case UIInterfaceOrientationLandscapeLeft:
+            return Orientation::HORIZONTAL;
+        case UIInterfaceOrientationLandscapeRight:
+            return Orientation::REVERSE_HORIZONTAL;
+        case UIInterfaceOrientationPortraitUpsideDown:
+            return Orientation::REVERSE_VERTICAL;
+        default:
+            return Orientation::UNSPECIFIED;
+    }
+}
+
 SystemBarProperty Window::GetSystemBarPropertyByType(WindowType type) const
 {
     for (auto& it : sysBarPropMap_) {
