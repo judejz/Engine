@@ -181,6 +181,7 @@ public:
     WMError SetSystemBarProperty(WindowType type, const SystemBarProperty& property);
     SystemBarProperty GetSystemBarPropertyByType(WindowType type) const;
     void SetRequestedOrientation(Orientation);
+    Orientation GetRequestedOrientation();
     WMError RegisterLifeCycleListener(const sptr<IWindowLifeCycle>& listener);
     WMError UnregisterLifeCycleListener(const sptr<IWindowLifeCycle>& listener);
     WMError RegisterWindowChangeListener(const sptr<IWindowChangeListener>& listener);
