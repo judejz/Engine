@@ -25,7 +25,9 @@ using namespace Keels::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkMenuItemCreateByBuilder(void (*builder)())
 {
+    CHECK_NULL_VOID(builder);
     auto builderFunc = CJLambda::Create(builder);
+    CHECK_NULL_VOID(builderFunc);
     RefPtr<NG::UINode> customNode;
     {
         ViewStackModel::GetInstance()->NewScope();
@@ -67,6 +69,7 @@ void FfiOHOSAceFrameworkMenuItemIsSelected(bool value)
 void FfiOHOSAceFrameworkMenuItemSelectIconByBool(bool value)
 {
     MenuItemModel::GetInstance()->SetSelectIcon(value);
+    MenuItemModel::GetInstance()->SetSelectIconSrc("");
 }
 
 void FfiOHOSAceFrameworkMenuItemSelectIconByResource(const char* value)
