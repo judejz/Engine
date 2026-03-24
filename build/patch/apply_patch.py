@@ -28,6 +28,8 @@ openssl_repo_path = os.path.join(script_dir, '../../third_party/openssl')
 openssl_patch_file = os.path.join(script_dir, 'openssl.patch')
 ffmpeg_repo_path = os.path.join(script_dir, '../../third_party/ffmpeg')
 ffmpeg_patch_file = os.path.join(script_dir, 'ffmpeg.patch')
+msdp_repo_path = os.path.join(script_dir, '../../third_party/msdp_device_status')
+msdp_patch_file = os.path.join(script_dir, 'msdp_device_status.patch')
 
 def apply_patch(repo_path, patch_file):
     try:
@@ -74,3 +76,4 @@ if __name__ == "__main__":
     apply_patch(curl_repo_path, curl_patch_file)
     apply_patch(openssl_repo_path, openssl_patch_file)
     apply_patch(ffmpeg_repo_path, ffmpeg_patch_file)
+    apply_patch(msdp_repo_path, msdp_patch_file)
