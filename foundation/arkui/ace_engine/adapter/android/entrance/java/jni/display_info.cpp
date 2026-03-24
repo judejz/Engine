@@ -16,6 +16,7 @@
 #include "display_info.h"
 #include "display_info_jni.h"
 
+#include <atomic>
 #include <new>
 #include <parcel.h>
 #include "ability_delegator/ability_delegator_context_utils.h"
@@ -160,7 +161,14 @@ void DisplayInfo::SetDensityDpi(int dpi)
 
 } // namespace Keels::Rosen
 
-extern "C" ACE_EXPORT float KeelsGetDisplayDensity()
+static std::atomic<int32_t> g_rotationLocked(0);
+
+extern "C" ACE_EXPORT int32_t KeelsIsRotationLocked(void)
+{
+    return g_rotationLocked.load(std::memory_order_relaxed) != 0 ? 1 : 0;
+}
+
+extern "C" ACE_EXPORT float KeelsGetDensityPixels()
 {
     return Keels::Ace::Platform::DisplayInfoJni::getDensityPixels();
 }
@@ -233,6 +241,7 @@ extern "C" ACE_EXPORT void KeelsSetDisplayOrientation(int32_t rotation)
 extern "C" ACE_EXPORT void KeelsSetDisplayRotationEnabled(bool enabled)
 {
     LOGI("UiTestSetDisplayRotationEnabled start, enabled=%d", static_cast<int32_t>(enabled));
+    g_rotationLocked.store(enabled ? 0 : 1, std::memory_order_relaxed);
     auto context = Keels::AppExecFwk::GetTopAbilityContext();
     if (context == nullptr) {
         LOGE("UiTestSetDisplayRotationEnabled failed: all contexts are null");
