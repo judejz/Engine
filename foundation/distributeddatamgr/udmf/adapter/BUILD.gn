@@ -73,6 +73,7 @@ config("keels_udmf_config") {
 }
 
 keels_public_source = [
+  "${udmf_framework_path}/innerkitsimpl/common/unified_key.cpp",
   "${udmf_framework_path}/innerkitsimpl/common/unified_meta.cpp",
   "${udmf_framework_path}/innerkitsimpl/data/unified_data.cpp",
   "${udmf_framework_path}/innerkitsimpl/data/unified_record.cpp",

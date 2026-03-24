@@ -17,7 +17,6 @@ import sys
 import argparse
 import os
 import shutil
-import stat
 
 sys.path.append(os.path.join(os.path.dirname(__file__), os.pardir, os.pardir))
 from scripts.util.file_utils import read_json_file, write_json_file  # noqa: E402
@@ -147,17 +146,15 @@ def write_file_content(notice_files, options, output, notice_info_json, module_n
 
 
 def write_notice_to_output(notice_file, output):
-    with os.fdopen(os.open(notice_file, os.O_RDWR | os.O_CREAT, stat.S_IWUSR | stat.S_IRUSR),
-                   'r', encoding='utf-8', errors='ignore') as notice_data_flow:
+    with open(notice_file, 'r', encoding='utf-8', errors='ignore') as notice_data_flow:
         license_content = notice_data_flow.read()
-    with os.fdopen(os.open(output, os.O_RDWR | os.O_CREAT, stat.S_IWUSR | stat.S_IRUSR),
-                   'r', encoding='utf-8', errors='ignore') as output_data_flow:
-        output_file_content = output_data_flow.read()
+    output_file_content = ""
+    if os.path.exists(output):
+        with open(output, 'r', encoding='utf-8', errors='ignore') as output_data_flow:
+            output_file_content = output_data_flow.read()
     if license_content not in output_file_content:
-        with os.fdopen(os.open(output, os.O_RDWR | os.O_CREAT, stat.S_IWUSR | stat.S_IRUSR),
-                       'a', encoding='utf-8') as testfwk_info_file:
+        with open(output, 'a', encoding='utf-8') as testfwk_info_file:
             testfwk_info_file.write(f"{license_content}\n")
-            testfwk_info_file.close()
 
 
 def main(args):

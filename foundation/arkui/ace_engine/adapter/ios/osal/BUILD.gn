@@ -54,6 +54,7 @@ template("ace_osal_ios_source_set") {
       "log_wrapper.cpp",
       "modal_ui_extension_impl.cpp",
       "mouse_style_ios.cpp",
+      "memrchr_compat.cpp",
       "package_event_proxy_ios.cpp",
       "page_url_checker_ios.cpp",
       "pixel_map_ios.cpp",

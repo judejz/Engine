@@ -41,9 +41,15 @@ config("ace_config") {
     "-fdata-sections",
     "-ffunction-sections",
     "-Wno-non-c-typedef-for-linkage",
-    "-Os",
     "-Werror=return-stack-address",
   ]
+  if (is_debug) {
+    cflags += [ "-Og",
+      "-g",
+      "-fno-omit-frame-pointer" ]
+  } else {
+    cflags += [ "-Os" ]
+  }
 
   if (is_ohos && is_clang && (target_cpu == "arm" || target_cpu == "arm64") &&
       enhanced_opt) {
@@ -65,8 +71,14 @@ config("ace_config") {
   cflags_cc = [
     "-fvisibility-inlines-hidden",
     "-Wno-non-c-typedef-for-linkage",
-    "-Os",
   ]
+  if (is_debug) {
+    cflags_cc += [ "-Og",
+      "-g",
+      "-fno-omit-frame-pointer" ]
+  } else {
+    cflags_cc += [ "-Os" ]
+  }
 
   if (use_mingw_win) {
     cflags_cc += [ "-std=c++17" ]

@@ -79,4 +79,8 @@ void EventReport::ReportFunctionTimeout(const std::string& functionName, int64_t
 void EventReport::ReportPageShowMsg(
     const std::string& pageUrl, const std::string& bundleName, const std::string& pageName)
 {}
+
+void EventReport::ReportHoverStatusChange(
+    int32_t foldStatus, int32_t inHoverTime, bool isHoverMode, int32_t appRotation, int32_t windowRotation)
+{}
 } // namespace Keels::Ace

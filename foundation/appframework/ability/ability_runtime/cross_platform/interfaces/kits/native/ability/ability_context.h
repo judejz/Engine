@@ -37,7 +37,7 @@ public:
 
     virtual int32_t CloseAbility() = 0;
 
-    virtual std::shared_ptr<Configuration> GetConfiguration() override;
+    virtual std::shared_ptr<Configuration> GetConfiguration() override = 0;
 
     virtual int32_t StartAbilityForResult(const AAFwk::Want& want, int32_t requestCode, RuntimeTask&& task) = 0;
 

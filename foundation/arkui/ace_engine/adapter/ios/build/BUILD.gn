@@ -42,6 +42,8 @@ ohos_combine_darwin_framework("libkeels_ios") {
 
 # libace target
 ohos_shared_library("keels_ios") {
+  libs = [ "iconv" ]
+
   ldflags = [
     "-Wl",
     "-install_name",

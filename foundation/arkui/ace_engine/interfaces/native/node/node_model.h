@@ -127,9 +127,6 @@ int32_t InsertChildAfter(Keels_ArkUI_NodeHandle parentNode, Keels_ArkUI_NodeHand
 int32_t InsertChildBefore(Keels_ArkUI_NodeHandle parentNode, Keels_ArkUI_NodeHandle childNode, Keels_ArkUI_NodeHandle siblingNode);
 int32_t InsertChildAt(Keels_ArkUI_NodeHandle parentNode, Keels_ArkUI_NodeHandle childNode, int32_t position);
 
-// deprecated.
-[[deprecated]] void SetAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute, const char* value);
-
 int32_t SetAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute, const Keels_ArkUI_AttributeItem* value);
 const Keels_ArkUI_AttributeItem* GetAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute);
 int32_t ResetAttribute(Keels_ArkUI_NodeHandle node, Keels_ArkUI_NodeAttributeType attribute);

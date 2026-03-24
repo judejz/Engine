@@ -44,5 +44,13 @@ void ImageAnalyzerMgr::UpdateConfig(void** overlayData, void* config) {}
 
 void ImageAnalyzerMgr::UpdateInnerConfig(void** overlayData, ImageAnalyzerInnerConfig* config) {}
 
+void ImageAnalyzerMgr::UpdatePressOverlay(void** overlayData, ImageAnalyzerInnerConfig* config) {}
+
+void ImageAnalyzerMgr::UpdateOverlayStatus(void** overlayData, ImageAnalyzerInnerConfig* config) {}
+
+void ImageAnalyzerMgr::UpdateOverlayActiveStatus(void** overlayData, bool status) {}
+
+void ImageAnalyzerMgr::UpdateAIButtonConfig(void** overlayData, AIButtonConfig* config) {}
+
 void ImageAnalyzerMgr::Release(void** overlayData) {}
 } // namespace Keels::Ace

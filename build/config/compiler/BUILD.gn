@@ -1275,6 +1275,17 @@ config("optimize") {
   ]
 
   ldflags = common_optimize_on_ldflags
+
+  # When ThinLTO bitcode is produced by the bundled LLVM compiler, Apple's
+  # system linker may use an older libLTO that cannot parse it. Use LLVM's
+  # own Mach-O linker (ld64.lld) to avoid the version mismatch and pass
+  # -flto=thin so the linker performs LTO correctly.
+  if (is_mac || is_ios) {
+    ldflags += [
+      "-fuse-ld=lld",
+      "-flto=thin",
+    ]
+  }
 }
 
 # Turn off optimizations.
@@ -1288,7 +1299,10 @@ config("no_optimize") {
   } else if ((is_ohos || is_android) && !ohos_full_debug) {
     # On ohos we kind of optimize some things that don't affect debugging
     # much even when optimization is disabled to get the binary size down.
-    if (is_clang) {
+    if (is_debug) {
+      cflags = [ "-Og" ] + common_optimize_on_cflags
+      ldflags = common_optimize_on_ldflags
+    } else if (is_clang) {
       cflags = [ "-Oz" ] + common_optimize_on_cflags
       ldflags = common_optimize_on_ldflags
     } else {

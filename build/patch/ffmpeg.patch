@@ -1,8 +1,65 @@
 diff --git a/BUILD.gn b/BUILD.gn
-index 8b1d21c..4cda54a 100644
+index 8b1d21c..47aa81c 100644
 --- a/BUILD.gn
 +++ b/BUILD.gn
-@@ -1688,7 +1688,7 @@ ohos_source_set("ffmpeg_dynamic") {
+@@ -10,7 +10,11 @@ print("is_mingw = ${is_mingw}")
+ is_cross_platform_build = defined(is_arkui_x) && is_arkui_x
+ 
+ ffmpeg_selected_platform = ""
+-if (current_cpu == "arm64" && current_os == "ohos") {
++# 避免走宿主机 (cplat) 探测导致 FFmpeg 误开启 macOS 能力（如 VideoToolbox），
++# 在 Android/ohos_keels 目标上强制使用 aarch64 交叉编译平台，确保生成 Android/ohos 配置。
++if (current_cpu == "arm64" &&
++    (current_os == "ohos" || current_os == "android" ||
++     current_os == "ohos_keels")) {
+   print("ffmpeg selected aarch64")
+   ffmpeg_selected_platform = "aarch64"
+ } else {
+@@ -135,7 +139,6 @@ config("ffmpeg_config") {
+     "-DCONFIG_AMRNB_DECODER",
+     "-DCONFIG_AMRWB_DECODER",
+     "-DOHOS_DRM",
+-    "-DOHOS_OPT_COMPAT",
+     "-DOHOS_HDR_VIVID",
+     "-DOHOS_H265_DEMUXER",
+     "-Wno-array-parameter",
+@@ -148,6 +151,11 @@ config("ffmpeg_config") {
+     "-DOHOS_EXPAND_MP4_INFO",
+     "-DOHOS_OPTIMIZE_DELAY",
+   ]
++  # Android 环境不保证提供 iconv 符号；若定义 OHOS_OPT_COMPAT，
++  # libavformat/id3v2.c 会编译出 iconv_* 调用，导致链接失败。
++  if (current_os != "android" && current_os != "ios") {
++    cflags += [ "-DOHOS_OPT_COMPAT" ]
++  }
+   if (use_musl) {
+     cflags += [ "-Wno-bool-operation" ]
+   }
+@@ -1669,15 +1677,22 @@ ohos_source_set("ffmpeg_dynamic") {
+     "//third_party/ffmpeg/libswscale/yuv2rgb.c",
+   ]
+   sources += libffmpeg_media_asm_sources  # Assemble sources
++  if (current_os == "ios") {
++    sources += [ "//third_party/ffmpeg/libavutil/hwcontext_videotoolbox.c" ]
++  }
+ 
+   include_dirs = [
++    "${target_gen_dir}/include/",
+     "//third_party/ffmpeg/",
+     "//third_party/ffmpeg/libavformat/",
+     "//third_party/ffmpeg/libavcodec/",
+     "//third_party/ffmpeg/libswresample/",
+     "//third_party/ffmpeg/libswscale/",
+     "//third_party/ffmpeg/libavfilter/",
+-    "${target_gen_dir}/include/",
++  ]
++  inputs = [
++    "${target_gen_dir}/include/config.h",
++    "${target_gen_dir}/include/libavutil/avconfig.h",
+   ]
+   deps = [ ":gen_config_header" ]
+   configs = [ ":ffmpeg_config" ]
+@@ -1688,7 +1703,7 @@ ohos_source_set("ffmpeg_dynamic") {
  action("gen_config_header") {
    if (current_os == "ios") {
      script = "//third_party/ffmpeg/ios_config.sh"
@@ -11,8 +68,133 @@ index 8b1d21c..4cda54a 100644
      script = "//third_party/ffmpeg/android_mac_config.sh"
    } else {
      script = "//third_party/ffmpeg/ohos_config.sh"
+@@ -1705,16 +1720,28 @@ action("gen_config_header") {
+     ucc = "true"
+   }
+ 
++  # 传入绝对路径与 NDK API，脚本可稳定解析 clang/sysroot，并为 Android
++  # 选择 aarch64-linux-android${API} 的 target triple，避免 configure 走宿主机路径。
++  _ndk_api_level = 0
++  if (defined(ndk_api_level)) {
++    _ndk_api_level = ndk_api_level
++  }
++
+   args = [
+     rebase_path("//third_party/ffmpeg", root_build_dir),
+     rebase_path("${target_gen_dir}/include/", root_build_dir),
+     ffmpeg_selected_platform,
+-    rebase_path(default_clang_base_path, root_build_dir),
+-    rebase_path(sysroot, root_build_dir),
++    get_path_info(default_clang_base_path, "abspath"),
++    get_path_info(sysroot, "abspath"),
+     ucc,
++    current_os,
++    "${_ndk_api_level}",
+   ]
+ 
+-  outputs = [ "${target_gen_dir}/include/config.h" ]
++  outputs = [
++    "${target_gen_dir}/include/config.h",
++    "${target_gen_dir}/include/libavutil/avconfig.h",
++  ]
+ }
+ 
+ ohos_shared_library("libohosffmpeg") {
+diff --git a/android_mac_config.sh b/android_mac_config.sh
+index a6ed591..7120687 100755
+--- a/android_mac_config.sh
++++ b/android_mac_config.sh
+@@ -1,7 +1,7 @@
+-# FFmpeg build configure
+-
+ #!/bin/bash
+ 
++# FFmpeg build configure
++
+ set -ex
+ FFMPEG_PATH=$1
+ FFMPEG_OUT_PATH=$2
+@@ -9,18 +9,47 @@ FFMPEG_PLAT=$3
+ LLVM_PATH=$4
+ SYSROOT_PATH=$5
+ USE_CLANG_COVERAGE=$6
++TARGET_OS=$7
++NDK_API_LEVEL=$8
++TARGET_TRIPLE="aarch64-linux-ohos"
++FF_TARGET_OS="linux"
++if [ "${TARGET_OS}" = "android" ]; then
++    # Android 目标必须使用带 API level 的 target triple，确保 NDK
++    # 的头/库与 clang 交叉编译探测匹配，避免走宿主机能力探测，编译目标设成宿主机。
++    if [ -n "${NDK_API_LEVEL}" ] && [ "${NDK_API_LEVEL}" != "0" ]; then
++        TARGET_TRIPLE="aarch64-linux-android${NDK_API_LEVEL}"
++    else
++        TARGET_TRIPLE="aarch64-linux-android"
++    fi
++    FF_TARGET_OS="android"
++fi
+ 
+ oldPath=`pwd`
+ FFMPEG_PATH=${oldPath}/${FFMPEG_PATH}
+ FFMPEG_OUT_PATH=${oldPath}/${FFMPEG_OUT_PATH}
+-currentPath=${oldPath}/${FFMPEG_OUT_PATH}tmp
++REPO_ROOT=$(cd "${FFMPEG_PATH}/../.." && pwd)
++
++normalize_gn_path() {
++    case "$1" in
++        //*)
++            echo "${REPO_ROOT}/${1#//}"
++            ;;
++        *)
++            echo "$1"
++            ;;
++    esac
++}
++
++LLVM_PATH=$(normalize_gn_path "${LLVM_PATH}")
++SYSROOT_PATH=$(normalize_gn_path "${SYSROOT_PATH}")
++currentPath=${FFMPEG_OUT_PATH}tmp
+ mkdir -p ${currentPath}
+ cd ${currentPath}
+ if [ ${FFMPEG_PLAT} = "aarch64" ]; then
+ 
+ FF_CONFIG_OPTIONS="
+     --arch=aarch64
+-    --target-os=linux
++    --target-os=${FF_TARGET_OS}
+     --disable-programs
+     --disable-avdevice
+     --disable-postproc
+@@ -76,24 +105,24 @@ FF_CONFIG_OPTIONS="
+     --strip=${LLVM_PATH}/bin/llvm-strip
+ "
+ EXTRA_CFLAGS="
+-    --target=aarch64-linux-ohos
++    --target=${TARGET_TRIPLE}
+     --sysroot=${SYSROOT_PATH}
+ "
+ EXTRA_LDFLAGS="
+-    --target=aarch64-linux-ohos
++    --target=${TARGET_TRIPLE}
+     --sysroot=${SYSROOT_PATH}
+ "
+ 
+ if [ ${USE_CLANG_COVERAGE} = "true" ]; then
+     EXTRA_CFLAGS="
+-        --target=aarch64-linux-ohos
++        --target=${TARGET_TRIPLE}
+         --sysroot=${SYSROOT_PATH}
+         --coverage
+         -mllvm
+         -limited-coverage-experimental=true
+     "
+     EXTRA_LDFLAGS="
+-        --target=aarch64-linux-ohos
++        --target=${TARGET_TRIPLE}
+         --sysroot=${SYSROOT_PATH}
+         --coverage
+         -fno-use-cxa-atexit
 diff --git a/configure b/configure
-index 6629783..e3edcd7 100755
+index 6629783..8f52658 100755
 --- a/configure
 +++ b/configure
 @@ -4415,7 +4415,7 @@ if test -n "$cross_prefix"; then
@@ -20,7 +202,7 @@ index 6629783..e3edcd7 100755
  
  set_default target_os
 -if test "$target_os" = android; then
-+if test "$target_os" = android || "$target_os" = ohos_keels; then
++if test "$target_os" = android || test "$target_os" = ohos_keels; then
      cc_default="clang"
  fi
  

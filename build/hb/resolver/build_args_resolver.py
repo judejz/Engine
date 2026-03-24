@@ -640,8 +640,10 @@ class BuildArgsResolver(ArgsResolverInterface):
         target_generator = build_module.target_generator
         if target_arg.arg_value == 'debug':
             target_generator.regist_arg('is_debug', True)
+            target_generator.regist_arg('runtime_mode', 'debug')
         elif target_arg.arg_value == 'profile':
             target_generator.regist_arg('is_profile', True)
+            target_generator.regist_arg('runtime_mode', 'profile')
         # For historical reasons, this value must be debug
         target_generator.regist_arg('ohos_build_type', 'debug')
 
@@ -662,6 +664,11 @@ class BuildArgsResolver(ArgsResolverInterface):
         :param build_module [maybe unused]: build module object which is used to get other services.
         :phase: targetGenerate.
         """
+        build_type_arg = build_module.args_dict.get('build_type')
+        if build_type_arg:
+            build_type = build_type_arg.arg_value
+            if build_type in ['debug', 'profile'] and target_arg.arg_value == 'release':
+                target_arg.arg_value = build_type
         target_generator = build_module.target_generator
         target_generator.regist_arg('runtime_mode', target_arg.arg_value)
 

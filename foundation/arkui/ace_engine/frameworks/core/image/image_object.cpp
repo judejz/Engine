@@ -17,6 +17,7 @@
 
 #ifdef USE_ROSEN_DRAWING
 #include "drawing/engine_adapter/skia_adapter/skia_data.h"
+#include "image/image.h"
 #endif
 
 #include "base/thread/background_task_executor.h"
