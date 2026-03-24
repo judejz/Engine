@@ -54,6 +54,7 @@ struct SubWindowManagerStruct {
     jmethodID getNavigationBarHeightMethod;
     jmethodID getGestureBarHeightMethod;
     jmethodID getScreenOrientationMethod;
+    jmethodID getDisplayRotationMethod;
     jmethodID getSafeAreaMethod;
     jmethodID hideMethod;
     jmethodID setFocusableMethod;
@@ -93,6 +94,8 @@ public:
     static uint32_t GetNavigationBarHeight();
     static uint32_t GetNavigationIndicatorHeight();
     static int32_t GetScreenOrientation();
+    /** @return wm_common Orientation direction 1–4 (VERTICAL…REVERSE_HORIZONTAL), or -1 if unavailable. */
+    static int32_t GetDisplayRotation();
     static Keels::Rosen::Rect GetSafeArea();
     static bool Hide(const std::string& name);
     static bool SetFocusable(const std::string& name, bool isFocusable);

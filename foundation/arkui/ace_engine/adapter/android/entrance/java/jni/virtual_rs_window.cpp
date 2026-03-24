@@ -31,6 +31,7 @@
 
 #include "adapter/android/entrance/java/jni/ace_env_jni.h"
 #include "adapter/android/entrance/java/jni/interaction/interaction_impl.h"
+#include "adapter/android/entrance/java/jni/jni_env_scope.h"
 #include "adapter/android/entrance/java/jni/jni_environment.h"
 #include "base/log/log.h"
 #include "base/utils/utils.h"
@@ -332,7 +333,11 @@ std::shared_ptr<Window> Window::CreateSubWindow(
         return nullptr;
     }
     LOGI("Window::CreateSubWindow called. windowName=%s", option->GetWindowName().c_str());
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
+    auto envHolder = AcquireJniEnvForCaller("Window::CreateSubWindow");
+    if (!envHolder) {
+        return nullptr;
+    }
+    JNIEnv* env = envHolder.get();
     bool result = SubWindowManagerJni::CreateSubWindow(option);
     if (result) {
         jobject view = SubWindowManagerJni::GetContentView(option->GetWindowName());
@@ -678,6 +683,16 @@ void Window::SetRequestedOrientation(Orientation orientation)
     if (!result) {
         LOGI("Window::SetRequestedOrientation: failed");
     }
+}
+
+Orientation Window::GetRequestedOrientation()
+{
+    LOGI("Window::GetRequestedOrientation called.");
+    int32_t v = SubWindowManagerJni::GetDisplayRotation();
+    if (v < 0) {
+        return Orientation::UNSPECIFIED;
+    }
+    return static_cast<Orientation>(static_cast<uint32_t>(v));
 }
 
 SystemBarProperty Window::GetSystemBarPropertyByType(WindowType type) const
