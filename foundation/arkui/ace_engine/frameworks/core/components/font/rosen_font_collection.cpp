@@ -137,11 +137,11 @@ void RosenFontCollection::InitializeFontCollection()
 
 void RosenFontCollection::LoadThemeFont(const char* fontFamily, std::unique_ptr<char[]> buffer, size_t size)
 {
-    const std::string familyName = fontFamily;
-    const uint8_t* data = reinterpret_cast<uint8_t*>(buffer.get());
     if (fontCollection_) {
 #ifndef USE_GRAPHIC_TEXT_GINE
 #ifndef USE_ROSEN_DRAWING
+        const std::string familyName = fontFamily;
+        const uint8_t* data = reinterpret_cast<uint8_t*>(buffer.get());
         std::unique_ptr<SkStreamAsset> font_stream = std::make_unique<SkMemoryStream>(data, size, true);
         sk_sp<SkTypeface> typeface = SkTypeface::MakeFromStream(std::move(font_stream));
         txt::TypefaceFontAssetProvider& font_provider = dynamicFontManager_->font_provider();
@@ -155,6 +155,8 @@ void RosenFontCollection::LoadThemeFont(const char* fontFamily, std::unique_ptr<
         LOGE("Drawing is not supported");
 #endif
 #else
+        const std::string familyName = fontFamily;
+        const uint8_t* data = reinterpret_cast<uint8_t*>(buffer.get());
         fontCollection_->LoadThemeFont("", nullptr, 0);
         LOGD("LoadThemeFont [%{public}s:%{public}d]", familyName.c_str(), static_cast<int32_t>(size));
         fontCollection_->LoadThemeFont(familyName, data, size);
