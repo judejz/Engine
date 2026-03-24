@@ -33,9 +33,9 @@ public:
         onChange_ = onChange;
     }
 
-    std::function<void(bool)>&& GetOnChange()
+    const std::function<void(bool)>& GetOnChange() const
     {
-        return std::move(onChange_);
+        return onChange_;
     }
 
     void SetSelectedChangeEvent(const std::function<void(bool)>& selectedChangeEvent)
@@ -43,9 +43,9 @@ public:
         selectedChangeEvent_ = selectedChangeEvent;
     }
 
-    std::function<void(bool)>&& GetSelectedChangeEvent()
+    const std::function<void(bool)>& GetSelectedChangeEvent() const
     {
-        return std::move(selectedChangeEvent_);
+        return selectedChangeEvent_;
     }
 
 private:
