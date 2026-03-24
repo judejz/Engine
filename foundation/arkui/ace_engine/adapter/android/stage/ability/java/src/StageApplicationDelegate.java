@@ -621,6 +621,26 @@ public class StageApplicationDelegate {
     }
 
     /**
+     * Start a browser activity with uri.
+     *
+     * @param uri the target uri.
+     * @return Returns ERR_OK on success, others on failure.
+     */
+    public int startActivityByUri(String uri) {
+        Log.i(LOG_TAG, "startActivityByUri called, uri: " + uri);
+        int error = ERR_OK;
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(uri));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            stageApplication.getApplicationContext().startActivity(intent);
+        } catch (Exception exception) {
+            Log.e(LOG_TAG, "startActivityByUri err: " + exception.getMessage());
+            error = ERR_INVALID_PARAMETERS;
+        }
+        return error;
+    }
+
+    /**
      * Set asset manager object to native.
      *
      * @param assetManager the asset manager.
