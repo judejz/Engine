@@ -290,7 +290,7 @@ void ServiceController::SendDomainTagStats(const LogStats& stats)
 {
     const LogTypeDomainTable& ldTable = stats.GetDomainTable();
     for (const DomainTable &dt : ldTable) {
-        if (dt.size() == 0) {
+        if (dt.empty()) {
             continue;
         }
         for (auto &it : dt) {
@@ -660,7 +660,7 @@ void ServiceController::HandlePersistQueryRqst(const PersistQueryRqst& rqst)
 {
     list<LogPersistQueryResult> resultList;
     LogPersister::Query(resultList);
-    if (resultList.size() == 0) {
+    if (resultList.empty()) {
         WriteErrorRsp(ERR_NO_RUNNING_TASK);
         return;
     }

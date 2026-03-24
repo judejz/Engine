@@ -114,9 +114,9 @@ private:
         transform(localeLower.begin(), localeLower.end(), localeLower.begin(), tolower);
         if (localeLower.empty()) {
             return LANGUAGE_SC;
-        } else if (localeLower.find(TRADITIONAL_CHINESE) == 0) {
+        } else if (localeLower.compare(0, sizeof(TRADITIONAL_CHINESE) - 1, TRADITIONAL_CHINESE) == 0) {
             return LANGUAGE_TC;
-        } else if (localeLower.find(ENGLISH) == 0) {
+        } else if (localeLower.compare(0, sizeof(ENGLISH) - 1, ENGLISH) == 0) {
             return LANGUAGE_EN;
         } else {
             return LANGUAGE_SC;
