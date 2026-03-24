@@ -661,6 +661,11 @@ void Window::SetRequestedOrientation(Orientation orientation)
     }
 }
 
+Orientation Window::GetRequestedOrientation()
+{
+    return Orientation::UNSPECIFIED;
+}
+
 SystemBarProperty Window::GetSystemBarPropertyByType(WindowType type) const
 {
     LOGI("Window::GetSystemBarPropertyByType called.");
