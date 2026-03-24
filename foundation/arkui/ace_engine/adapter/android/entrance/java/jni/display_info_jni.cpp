@@ -14,10 +14,9 @@
  */
 
 #include "display_info_jni.h"
+#include "adapter/android/entrance/java/jni/jni_environment.h"
 #include "base/log/log.h"
 #include "base/utils/utils.h"
-#include "adapter/android/entrance/java/jni/jni_environment.h"
-
 namespace Keels::Ace::Platform {
 
 DisplayInfoStruct DisplayInfoJni::displayInfoStruct_;
@@ -60,16 +59,17 @@ void DisplayInfoJni::SetupDisplayInfo(JNIEnv* env, jobject obj)
     displayInfoStruct_.getDensityPixelsMethod = env->GetMethodID(clazz, "getDensityPixels", "()F");
     displayInfoStruct_.getDensityDpiMethod = env->GetMethodID(clazz, "getDensityDpi", "()I");
     displayInfoStruct_.getScaledDensityMethod = env->GetMethodID(clazz, "getScaledDensity", "()F");
+    env->DeleteLocalRef(clazz);
 }
 
 int DisplayInfoJni::getDisplayId()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("DisplayInfo:: env is NULL");
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    if (!envHolder) {
+        LOGE("DisplayInfoJni::getDisplayId: JNI env is null");
         return -1;
     }
-
+    JNIEnv* env = envHolder.get();
     jint displayId = env->CallIntMethod(displayInfoStruct_.object, displayInfoStruct_.getDisplayIdMethod);
 
     return (int)displayId;
@@ -77,12 +77,12 @@ int DisplayInfoJni::getDisplayId()
 
 int32_t DisplayInfoJni::getDisplayWidth()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("DisplayInfo:: env is NULL");
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    if (!envHolder) {
+        LOGE("DisplayInfoJni::getDisplayWidth: JNI env is null");
         return -1;
     }
-
+    JNIEnv* env = envHolder.get();
     jint width = env->CallIntMethod(displayInfoStruct_.object, displayInfoStruct_.getWidthMethod);
 
     return (int32_t)width;
@@ -90,12 +90,12 @@ int32_t DisplayInfoJni::getDisplayWidth()
 
 int32_t DisplayInfoJni::getDisplayHeight()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("DisplayInfo:: env is NULL");
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    if (!envHolder) {
+        LOGE("DisplayInfoJni::getDisplayHeight: JNI env is null");
         return -1;
     }
-
+    JNIEnv* env = envHolder.get();
     jint height = env->CallIntMethod(displayInfoStruct_.object, displayInfoStruct_.getHeightMethod);
 
     return (int32_t)height;
@@ -103,12 +103,12 @@ int32_t DisplayInfoJni::getDisplayHeight()
 
 int DisplayInfoJni::getOrentation()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("DisplayInfo:: env is NULL");
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    if (!envHolder) {
+        LOGE("DisplayInfoJni::getOrentation: JNI env is null");
         return -1;
     }
-
+    JNIEnv* env = envHolder.get();
     jint orentation = env->CallIntMethod(displayInfoStruct_.object, displayInfoStruct_.getOrentationMethod);
 
     return (int)orentation;
@@ -116,12 +116,12 @@ int DisplayInfoJni::getOrentation()
 
 float DisplayInfoJni::getRefreshRate()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("DisplayInfo:: env is NULL");
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    if (!envHolder) {
+        LOGE("DisplayInfoJni::getRefreshRate: JNI env is null");
         return -1;
     }
-
+    JNIEnv* env = envHolder.get();
     jfloat refreshRate = env->CallFloatMethod(displayInfoStruct_.object, displayInfoStruct_.getRefreshRateMethod);
 
     return (float)refreshRate;
@@ -129,40 +129,40 @@ float DisplayInfoJni::getRefreshRate()
 
 float DisplayInfoJni::getDensityPixels()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("DisplayInfo:: env is NULL");
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    if (!envHolder) {
+        LOGE("DisplayInfoJni::getDensityPixels: JNI env is null");
         return -1;
     }
+    JNIEnv* env = envHolder.get();
+    jfloat density = env->CallFloatMethod(displayInfoStruct_.object, displayInfoStruct_.getDensityPixelsMethod);
 
-    jfloat refreshRate = env->CallFloatMethod(displayInfoStruct_.object, displayInfoStruct_.getDensityPixelsMethod);
-
-    return (float)refreshRate;
+    return (float)density;
 }
 
 int DisplayInfoJni::getDensityDpi()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("DisplayInfo:: env is NULL");
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    if (!envHolder) {
+        LOGE("DisplayInfoJni::getDensityDpi: JNI env is null");
         return -1;
     }
+    JNIEnv* env = envHolder.get();
+    jint dpi = env->CallIntMethod(displayInfoStruct_.object, displayInfoStruct_.getDensityDpiMethod);
 
-    jfloat refreshRate = env->CallIntMethod(displayInfoStruct_.object, displayInfoStruct_.getDensityDpiMethod);
-
-    return (int)refreshRate;
+    return (int)dpi;
 }
 
 float DisplayInfoJni::getScaledDensity()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("DisplayInfo:: env is NULL");
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    if (!envHolder) {
+        LOGE("DisplayInfoJni::getScaledDensity: JNI env is null");
         return -1;
     }
+    JNIEnv* env = envHolder.get();
+    jfloat scaledDensity = env->CallFloatMethod(displayInfoStruct_.object, displayInfoStruct_.getScaledDensityMethod);
 
-    jfloat refreshRate = env->CallFloatMethod(displayInfoStruct_.object, displayInfoStruct_.getScaledDensityMethod);
-
-    return (float)refreshRate;
+    return (float)scaledDensity;
 }
 } // namespace Keels::Ace::Platform
