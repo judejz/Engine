@@ -204,10 +204,10 @@ void RSPropertyDrawableUtils::DrawFilterWithDRM(Drawing::Canvas* canvas, bool is
 {
     Drawing::Brush brush;
     int16_t rgb_light = 235;
-    int16_t rgb_dark = 80;
     int16_t alpha = 245; // give a nearly opaque mask to replace blur effect
     RSColor demoColor = RSColor(rgb_light, rgb_light, rgb_light, alpha);
     if (isDark) {
+        int16_t rgb_dark = 80;
         demoColor = RSColor(rgb_dark, rgb_dark, rgb_dark, alpha);
     }
 
