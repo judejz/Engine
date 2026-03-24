@@ -15,7 +15,9 @@
 
 #include "display_info.h"
 #include "display_info_jni.h"
+#include "subwindow_manager_jni.h"
 
+#include <atomic>
 #include <new>
 #include <parcel.h>
 #include "ability_delegator/ability_delegator_context_utils.h"
@@ -160,26 +162,67 @@ void DisplayInfo::SetDensityDpi(int dpi)
 
 } // namespace Keels::Rosen
 
-extern "C" ACE_EXPORT float KeelsGetDisplayDensity()
+namespace {
+using Orient = Keels::Rosen::Orientation;
+
+// UITest rotation (ROTATION_0…ROTATION_270) <-> wm Orientation (VERTICAL=1 … REVERSE_HORIZONTAL=4) used by
+// SubWindowManager.requestOrientation / getDisplayRotation. Not identity: e.g. ROTATION_90 -> REVERSE_HORIZONTAL(4).
+Orient RotationToRequestedOrientation(int32_t rotation)
+{
+    switch (rotation) {
+        case Keels::Rosen::ROTATION_0:
+            return Orient::VERTICAL;
+        case Keels::Rosen::ROTATION_90:
+            return Orient::REVERSE_HORIZONTAL;
+        case Keels::Rosen::ROTATION_180:
+            return Orient::REVERSE_VERTICAL;
+        case Keels::Rosen::ROTATION_270:
+            return Orient::HORIZONTAL;
+        default:
+            return Orient::VERTICAL;
+    }
+}
+
+// Inverse of RotationToRequestedOrientation; wmOrientation is Java getDisplayRotation() return 1–4.
+int32_t RequestedOrientationToRotation(int32_t wmOrientation)
+{
+    switch (wmOrientation) {
+        case static_cast<int32_t>(Orient::VERTICAL):
+            return Keels::Rosen::ROTATION_0;
+        case static_cast<int32_t>(Orient::HORIZONTAL):
+            return Keels::Rosen::ROTATION_270;
+        case static_cast<int32_t>(Orient::REVERSE_VERTICAL):
+            return Keels::Rosen::ROTATION_180;
+        case static_cast<int32_t>(Orient::REVERSE_HORIZONTAL):
+            return Keels::Rosen::ROTATION_90;
+        default:
+            return -1;
+    }
+}
+} // namespace
+
+static std::atomic<int32_t> g_rotationLocked(0);
+
+extern "C" ACE_EXPORT int32_t KeelsIsRotationLocked(void)
+{
+    return g_rotationLocked.load(std::memory_order_relaxed) != 0 ? 1 : 0;
+}
+
+extern "C" ACE_EXPORT float KeelsGetDensityPixels()
 {
     return Keels::Ace::Platform::DisplayInfoJni::getDensityPixels();
 }
 
 extern "C" ACE_EXPORT int32_t KeelsGetDisplayRotation()
 {
-    auto orientation = Keels::Ace::Platform::DisplayInfoJni::getOrentation();
-    switch (orientation) {
-        case Keels::Rosen::ROTATION_0:
-            return 0;
-        case Keels::Rosen::ROTATION_90:
-            return 1;
-        case Keels::Rosen::ROTATION_180:
-            return 2;
-        case Keels::Rosen::ROTATION_270:
-            return 3;
-        default:
-            return 0;
+    const int32_t wmOrientation = Keels::Ace::Platform::SubWindowManagerJni::GetDisplayRotation();
+    const int32_t rotation = RequestedOrientationToRotation(wmOrientation);
+    if (rotation >= 0) {
+        return rotation;
     }
+    LOGW("KeelsGetDisplayRotation: SubWindowManager returned %{public}d (not fixed requested orientation); return 0",
+        wmOrientation);
+    return 0;
 }
 
 extern "C" ACE_EXPORT int32_t KeelsGetDisplayWidth()
@@ -206,33 +249,17 @@ extern "C" ACE_EXPORT void KeelsSetDisplayOrientation(int32_t rotation)
         return;
     }
 
-    Keels::Rosen::Orientation orientation = Keels::Rosen::Orientation::VERTICAL;
-    switch (rotation) {
-        case Keels::Rosen::ROTATION_0:
-            orientation = Keels::Rosen::Orientation::VERTICAL;
-            break;
-        case Keels::Rosen::ROTATION_90:
-            orientation = Keels::Rosen::Orientation::HORIZONTAL;
-            break;
-        case Keels::Rosen::ROTATION_180:
-            orientation = Keels::Rosen::Orientation::REVERSE_VERTICAL;
-            break;
-        case Keels::Rosen::ROTATION_270:
-            orientation = Keels::Rosen::Orientation::REVERSE_HORIZONTAL;
-            break;
-        default:
-            LOGE("UiTestSetDisplayOrientation invalid rotation=%d, fallback to VERTICAL", rotation);
-            orientation = Keels::Rosen::Orientation::VERTICAL;
-            break;
+    if (rotation < Keels::Rosen::ROTATION_0 || rotation > Keels::Rosen::ROTATION_270) {
+        LOGE("UiTestSetDisplayOrientation invalid rotation=%d, fallback to VERTICAL", rotation);
     }
-    LOGI("UiTestSetDisplayOrientation apply orientation=%d", static_cast<int32_t>(orientation));
+    const auto orientation = RotationToRequestedOrientation(rotation);
     topWindow->SetRequestedOrientation(orientation);
-    LOGI("UiTestSetDisplayOrientation success");
 }
 
 extern "C" ACE_EXPORT void KeelsSetDisplayRotationEnabled(bool enabled)
 {
     LOGI("UiTestSetDisplayRotationEnabled start, enabled=%d", static_cast<int32_t>(enabled));
+    g_rotationLocked.store(enabled ? 0 : 1, std::memory_order_relaxed);
     auto context = Keels::AppExecFwk::GetTopAbilityContext();
     if (context == nullptr) {
         LOGE("UiTestSetDisplayRotationEnabled failed: all contexts are null");
@@ -245,33 +272,13 @@ extern "C" ACE_EXPORT void KeelsSetDisplayRotationEnabled(bool enabled)
     }
 
     if (enabled) {
-        LOGI("UiTestSetDisplayRotationEnabled apply UNSPECIFIED");
+        LOGD("UiTestSetDisplayRotationEnabled apply UNSPECIFIED");
         topWindow->SetRequestedOrientation(Keels::Rosen::Orientation::UNSPECIFIED);
-        LOGI("UiTestSetDisplayRotationEnabled success");
         return;
     }
 
-    Keels::Rosen::Orientation orientation = Keels::Rosen::Orientation::VERTICAL;
-    int32_t rotation = KeelsGetDisplayRotation();
-    LOGI("UiTestSetDisplayRotationEnabled current rotation=%d", rotation);
-    switch (rotation) {
-        case Keels::Rosen::ROTATION_0:
-            orientation = Keels::Rosen::Orientation::VERTICAL;
-            break;
-        case Keels::Rosen::ROTATION_90:
-            orientation = Keels::Rosen::Orientation::HORIZONTAL;
-            break;
-        case Keels::Rosen::ROTATION_180:
-            orientation = Keels::Rosen::Orientation::REVERSE_VERTICAL;
-            break;
-        case Keels::Rosen::ROTATION_270:
-            orientation = Keels::Rosen::Orientation::REVERSE_HORIZONTAL;
-            break;
-        default:
-            orientation = Keels::Rosen::Orientation::VERTICAL;
-            break;
-    }
-    LOGI("UiTestSetDisplayRotationEnabled lock orientation=%d", static_cast<int32_t>(orientation));
+    const int32_t rotation = KeelsGetDisplayRotation();
+    LOGD("UiTestSetDisplayRotationEnabled current rotation=%d", rotation);
+    const auto orientation = RotationToRequestedOrientation(rotation);
     topWindow->SetRequestedOrientation(orientation);
-    LOGI("UiTestSetDisplayRotationEnabled success");
 }

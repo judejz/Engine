@@ -106,6 +106,7 @@ void SubWindowManagerJni::SetupSubWindowManager(JNIEnv* env, jobject obj)
     subWindowManagerStruct_.getNavigationBarHeightMethod = env->GetMethodID(clazz, "getNavigationBarHeight", "()I");
     subWindowManagerStruct_.getGestureBarHeightMethod = env->GetMethodID(clazz, "getNavigationIndicatorHeight", "()I");
     subWindowManagerStruct_.getScreenOrientationMethod = env->GetMethodID(clazz, "getScreenOrientation", "()I");
+    subWindowManagerStruct_.getDisplayRotationMethod = env->GetMethodID(clazz, "getDisplayRotation", "()I");
     subWindowManagerStruct_.getSafeAreaMethod = env->GetMethodID(clazz, "getSafeArea", "()Landroid/graphics/Rect;");
     subWindowManagerStruct_.hideMethod = env->GetMethodID(clazz, "hide", "(Ljava/lang/String;)Z");
     subWindowManagerStruct_.setFocusableMethod = env->GetMethodID(clazz, "setFocusable", "(Ljava/lang/String;Z)Z");
@@ -119,6 +120,7 @@ void SubWindowManagerJni::SetupSubWindowManager(JNIEnv* env, jobject obj)
         env->GetMethodID(clazz, "registerSubWindow", "(Ljava/lang/String;J)Z");
     subWindowManagerStruct_.unregisterSubWindowMethod =
         env->GetMethodID(clazz, "unregisterSubWindow", "(Ljava/lang/String;)Z");
+    env->DeleteLocalRef(clazz);
 }
 
 void SubWindowManagerJni::OnWindowTouchOutside(JNIEnv* env, jobject obj, jlong window)
@@ -139,11 +141,8 @@ void SubWindowManagerJni::OnSubWindowHide(JNIEnv* env, jobject obj, jlong window
 
 bool SubWindowManagerJni::CreateSubWindow(std::shared_ptr<Keels::Rosen::WindowOption> option)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::CreateSubWindow: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(option->GetWindowName().c_str());
     uint32_t parentId = option->GetParentId();
@@ -170,11 +169,8 @@ bool SubWindowManagerJni::CreateSubWindow(std::shared_ptr<Keels::Rosen::WindowOp
 
 jobject SubWindowManagerJni::GetContentView(const std::string& name)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::GetContentView: env is NULL");
-        return nullptr;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
 
@@ -188,11 +184,8 @@ jobject SubWindowManagerJni::GetContentView(const std::string& name)
 
 uint32_t SubWindowManagerJni::GetWindowId(const std::string& name)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::GetWindowId: env is NULL");
-        return Keels::Rosen::INVALID_WINDOW_ID;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
 
@@ -204,11 +197,8 @@ uint32_t SubWindowManagerJni::GetWindowId(const std::string& name)
 
 bool SubWindowManagerJni::ShowWindow(const std::string& name)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::ShowWindow: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
 
@@ -227,11 +217,8 @@ bool SubWindowManagerJni::ShowWindow(const std::string& name)
 
 bool SubWindowManagerJni::MoveWindowTo(const std::string& name, int32_t x, int32_t y)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::MoveWindowTo: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
 
@@ -250,11 +237,8 @@ bool SubWindowManagerJni::MoveWindowTo(const std::string& name, int32_t x, int32
 
 bool SubWindowManagerJni::ResizeWindowTo(const std::string& name, int32_t width, int32_t height)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::ResizeWindowTo: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
 
@@ -273,11 +257,8 @@ bool SubWindowManagerJni::ResizeWindowTo(const std::string& name, int32_t width,
 
 bool SubWindowManagerJni::DestroyWindow(const std::string& name)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::DestroyWindow: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
 
@@ -296,11 +277,9 @@ bool SubWindowManagerJni::DestroyWindow(const std::string& name)
 
 bool SubWindowManagerJni::SetBackgroundColor(uint32_t color)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::setBackgroundColor: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
+
     jboolean ret = env->CallBooleanMethod(
         subWindowManagerStruct_.object, subWindowManagerStruct_.setBackgroundColorMethod, (int)color);
     if (ret == JNI_TRUE) {
@@ -314,11 +293,9 @@ bool SubWindowManagerJni::SetBackgroundColor(uint32_t color)
 
 bool SubWindowManagerJni::SetAppScreenBrightness(float brightness)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::setAppScreenBrightness: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
+
     jboolean ret = env->CallBooleanMethod(
         subWindowManagerStruct_.object, subWindowManagerStruct_.setAppScreenBrightnessMethod, brightness);
     if (ret == JNI_TRUE) {
@@ -332,11 +309,8 @@ bool SubWindowManagerJni::SetAppScreenBrightness(float brightness)
 
 float SubWindowManagerJni::GetAppScreenBrightness()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::GetAppScreenBrightness: env is NULL");
-        return 0.0f;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jfloat ret =
         env->CallFloatMethod(subWindowManagerStruct_.object, subWindowManagerStruct_.getAppScreenBrightnessMethod);
@@ -345,11 +319,9 @@ float SubWindowManagerJni::GetAppScreenBrightness()
 
 bool SubWindowManagerJni::SetKeepScreenOn(bool keepScreenOn)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::setKeepScreenOn: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
+
     jboolean ret = env->CallBooleanMethod(subWindowManagerStruct_.object, subWindowManagerStruct_.setKeepScreenOnMethod,
         keepScreenOn ? JNI_TRUE : JNI_FALSE);
     if (ret == JNI_TRUE) {
@@ -363,11 +335,9 @@ bool SubWindowManagerJni::SetKeepScreenOn(bool keepScreenOn)
 
 bool SubWindowManagerJni::IsKeepScreenOn()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::isKeepScreenOn: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
+
     jboolean ret = env->CallBooleanMethod(subWindowManagerStruct_.object, subWindowManagerStruct_.isKeepScreenOnMethod);
     if (ret == JNI_TRUE) {
         LOGI("SubWindowManagerJni::isKeepScreenOn: true");
@@ -380,11 +350,9 @@ bool SubWindowManagerJni::IsKeepScreenOn()
 
 bool SubWindowManagerJni::RequestOrientation(Rosen::Orientation orientation)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::requestOrentation: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
+
     jboolean ret = env->CallBooleanMethod(
         subWindowManagerStruct_.object, subWindowManagerStruct_.requestOrientationMethod, (int)orientation);
     if (ret == JNI_TRUE) {
@@ -398,11 +366,8 @@ bool SubWindowManagerJni::RequestOrientation(Rosen::Orientation orientation)
 
 bool SubWindowManagerJni::SetWindowLayoutFullScreen(bool isFullScreen)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::SetWindowLayoutFullScreen: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jboolean result = env->CallBooleanMethod(
         subWindowManagerStruct_.object, subWindowManagerStruct_.setWindowLayoutFullScreenMethod, isFullScreen);
@@ -414,11 +379,8 @@ bool SubWindowManagerJni::SetWindowLayoutFullScreen(bool isFullScreen)
 
 bool SubWindowManagerJni::SetNavigationBarStatus(bool hide)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::SetNavigationBarStatus: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jboolean result = env->CallBooleanMethod(
         subWindowManagerStruct_.object, subWindowManagerStruct_.setNavigationBarStatusMethod, hide);
@@ -430,11 +392,8 @@ bool SubWindowManagerJni::SetNavigationBarStatus(bool hide)
 
 bool SubWindowManagerJni::SetNavigationIndicatorStatus(bool hide)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::SetNavigationIndicatorStatus: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jboolean result = env->CallBooleanMethod(
         subWindowManagerStruct_.object, subWindowManagerStruct_.setNavigationIndicatorStatusMethod, hide);
@@ -446,11 +405,9 @@ bool SubWindowManagerJni::SetNavigationIndicatorStatus(bool hide)
 
 bool SubWindowManagerJni::SetStatusBarStatus(bool hide)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::setStatusBarStatus: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
+
     jboolean result = env->CallBooleanMethod(
         subWindowManagerStruct_.object, subWindowManagerStruct_.setStatusBarStatusMethod, hide ? JNI_TRUE : JNI_FALSE);
     bool conversionResult = static_cast<bool>(result);
@@ -460,11 +417,9 @@ bool SubWindowManagerJni::SetStatusBarStatus(bool hide)
 
 bool SubWindowManagerJni::SetActionBarStatus(bool hide)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::setActionBarStatus: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
+
     jboolean ret = env->CallBooleanMethod(
         subWindowManagerStruct_.object, subWindowManagerStruct_.setActionBarStatusMethod, hide ? JNI_TRUE : JNI_FALSE);
     if (ret == JNI_TRUE) {
@@ -478,11 +433,8 @@ bool SubWindowManagerJni::SetActionBarStatus(bool hide)
 
 bool SubWindowManagerJni::IsWindowShowing(const std::string& name)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::IsWindowShowing: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
     jboolean ret = env->CallBooleanMethod(
@@ -499,11 +451,9 @@ bool SubWindowManagerJni::IsWindowShowing(const std::string& name)
 
 uint32_t SubWindowManagerJni::GetStatusBarHeight()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::GetStatusBarHeight: env is NULL");
-        return ERROR_ENV;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
+
     jint statusBarHeight =
         env->CallIntMethod(subWindowManagerStruct_.object, subWindowManagerStruct_.getStatusBarHeightMethod);
     return static_cast<uint32_t>(statusBarHeight);
@@ -511,11 +461,9 @@ uint32_t SubWindowManagerJni::GetStatusBarHeight()
 
 uint32_t SubWindowManagerJni::GetCutoutBarHeight()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::GetCutoutBarHeight: env is NULL");
-        return ERROR_ENV;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
+
     jint statusBarWidth =
         env->CallIntMethod(subWindowManagerStruct_.object, subWindowManagerStruct_.getCutoutBarHeightMethod);
     return static_cast<uint32_t>(statusBarWidth);
@@ -523,11 +471,9 @@ uint32_t SubWindowManagerJni::GetCutoutBarHeight()
 
 uint32_t SubWindowManagerJni::GetNavigationBarHeight()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::GetNavigationBarHeight: env is NULL");
-        return ERROR_ENV;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
+
     jint navigationBarHeight =
         env->CallIntMethod(subWindowManagerStruct_.object, subWindowManagerStruct_.getNavigationBarHeightMethod);
     return static_cast<uint32_t>(navigationBarHeight);
@@ -535,11 +481,9 @@ uint32_t SubWindowManagerJni::GetNavigationBarHeight()
 
 uint32_t SubWindowManagerJni::GetNavigationIndicatorHeight()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::GetNavigationIndicatorHeight: env is NULL");
-        return ERROR_ENV;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
+
     jint navigationBarWidth =
         env->CallIntMethod(subWindowManagerStruct_.object, subWindowManagerStruct_.getGestureBarHeightMethod);
     return static_cast<uint32_t>(navigationBarWidth);
@@ -547,24 +491,28 @@ uint32_t SubWindowManagerJni::GetNavigationIndicatorHeight()
 
 int32_t SubWindowManagerJni::GetScreenOrientation()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::GetScreenOrientation: env is NULL");
-        return ERROR_ENV;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
+
     jint orientationType =
         env->CallIntMethod(subWindowManagerStruct_.object, subWindowManagerStruct_.getScreenOrientationMethod);
     return static_cast<int32_t>(orientationType);
 }
 
+int32_t SubWindowManagerJni::GetDisplayRotation()
+{
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
+    jint rotation =
+        env->CallIntMethod(subWindowManagerStruct_.object, subWindowManagerStruct_.getDisplayRotationMethod);
+    return static_cast<int32_t>(rotation);
+}
+
 Keels::Rosen::Rect SubWindowManagerJni::GetSafeArea()
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
     Keels::Rosen::Rect rect = { 0, 0, 0, 0 };
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::GetSafeArea: env is NULL");
-        return rect;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
     jobject javaRect = env->CallObjectMethod(subWindowManagerStruct_.object, subWindowManagerStruct_.getSafeAreaMethod);
     jclass rectClass = env->FindClass("android/graphics/Rect");
     jfieldID xField = env->GetFieldID(rectClass, "left", "I");
@@ -582,11 +530,8 @@ Keels::Rosen::Rect SubWindowManagerJni::GetSafeArea()
 
 bool SubWindowManagerJni::Hide(const std::string& name)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::Hide: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
     jboolean ret =
@@ -603,11 +548,8 @@ bool SubWindowManagerJni::Hide(const std::string& name)
 
 bool SubWindowManagerJni::SetFocusable(const std::string& name, bool isFocusable)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::setFocusable: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
     jboolean ret = env->CallBooleanMethod(
@@ -624,11 +566,8 @@ bool SubWindowManagerJni::SetFocusable(const std::string& name, bool isFocusable
 
 bool SubWindowManagerJni::SetTouchable(const std::string& name, bool isTouchable)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::SetWindowTouchable: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
     jboolean ret = env->CallBooleanMethod(
@@ -645,11 +584,8 @@ bool SubWindowManagerJni::SetTouchable(const std::string& name, bool isTouchable
 
 bool SubWindowManagerJni::RequestFocus(const std::string& name)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::RequestFocuse: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
     jboolean ret =
@@ -666,11 +602,8 @@ bool SubWindowManagerJni::RequestFocus(const std::string& name)
 
 bool SubWindowManagerJni::SetTouchHotAreas(const std::string& name, const std::vector<Keels::Rosen::Rect>& rects)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::SetTouchHotAreas: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
     jint size = rects.size();
@@ -697,11 +630,8 @@ bool SubWindowManagerJni::SetTouchHotAreas(const std::string& name, const std::v
 
 bool SubWindowManagerJni::SetFullScreen(const std::string& name, bool status)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::SetFullScreen: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
     jboolean ret = env->CallBooleanMethod(
@@ -718,11 +648,8 @@ bool SubWindowManagerJni::SetFullScreen(const std::string& name, bool status)
 
 bool SubWindowManagerJni::SetOnTop(const std::string& name, bool status)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::SetOnTop: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
     jboolean ret = env->CallBooleanMethod(
@@ -739,11 +666,8 @@ bool SubWindowManagerJni::SetOnTop(const std::string& name, bool status)
 
 bool SubWindowManagerJni::RegisterSubWindow(const std::string& name, void* subWindow)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::SetWindowTouchable: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
     jlong windowHandle = PointerToJavaLong(subWindow);
@@ -761,11 +685,8 @@ bool SubWindowManagerJni::RegisterSubWindow(const std::string& name, void* subWi
 
 bool SubWindowManagerJni::UnregisterSubWindow(const std::string& name)
 {
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
-    if (env == nullptr) {
-        LOGE("SubWindowManagerJni::SetWindowTouchable: env is NULL");
-        return false;
-    }
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    JNIEnv* env = envHolder.get();
 
     jstring windowName = env->NewStringUTF(name.c_str());
     jboolean ret = env->CallBooleanMethod(
