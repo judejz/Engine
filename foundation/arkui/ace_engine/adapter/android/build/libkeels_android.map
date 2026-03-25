@@ -44,7 +44,7 @@
       HiLogPrint;
 
       RegisterThirdPartyUIContentHook;
-      KeelsGetDisplayDensity;
+      KeelsGetDensityPixels;
       KeelsGetDisplayRotation;
       KeelsGetDisplayWidth;
       KeelsGetDisplayHeight;
