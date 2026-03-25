@@ -75,6 +75,7 @@ CJ_EXPORT void FFICJVectorNativeTextShadowSetElementV2(
 CJ_EXPORT void FFICJVectorNativeTextShadowDeleteV2(VectorNativeTextShadow vec);
 
 CJ_EXPORT void FfiOHOSAceFrameworkTextClockCreateDefault(int64_t controllerId);
+CJ_EXPORT void FfiOHOSAceFrameworkTextClockCreateSimple(int64_t controllerId);
 CJ_EXPORT void FfiOHOSAceFrameworkTextClockCreate(int32_t timeZoneOffset, int64_t controllerId);
 CJ_EXPORT void FfiOHOSAceFrameworkTextClockCreateV2(float timeZoneOffset, int64_t controllerId);
 CJ_EXPORT void FfiOHOSAceFrameworkTextClockFormat(const char* value);
