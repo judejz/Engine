@@ -74,7 +74,7 @@ int TestBase::DiasplayToScreen()
     playbackCanvas_->DrawBitmap(bitmap_, 0, 0);
     return RET_OK;
 }
-void TestBase::SetFileName(std::string fileName)
+void TestBase::SetFileName(const std::string& fileName)
 {
     fileName_ = fileName;
 }

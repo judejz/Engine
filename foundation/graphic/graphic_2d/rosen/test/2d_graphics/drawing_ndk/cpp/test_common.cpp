@@ -125,7 +125,6 @@ void DrawPathAddCircle(Keels_Drawing_Path* path, float centerX, float centerY, f
 
 uint8_t* DrawBitmapGetAddr8(Keels_Drawing_Bitmap* bitmap, int x, int y)
 {
-    uint32_t H = Keels_Drawing_BitmapGetHeight(bitmap);
     uint32_t W = Keels_Drawing_BitmapGetWidth(bitmap);
     void* pixel = Keels_Drawing_BitmapGetPixels(bitmap);
     uint8_t* ptr = (uint8_t*)pixel + (size_t)y * W + x;
@@ -134,7 +133,6 @@ uint8_t* DrawBitmapGetAddr8(Keels_Drawing_Bitmap* bitmap, int x, int y)
 
 uint16_t* DrawBitmapGetAddr16(Keels_Drawing_Bitmap* bitmap, int x, int y)
 {
-    uint32_t H = Keels_Drawing_BitmapGetHeight(bitmap);
     uint32_t W = Keels_Drawing_BitmapGetWidth(bitmap);
     void* pixel = Keels_Drawing_BitmapGetPixels(bitmap);
     uint16_t* ptr = (uint16_t*)pixel + (uint16_t)(y * W) + (x);
@@ -143,7 +141,6 @@ uint16_t* DrawBitmapGetAddr16(Keels_Drawing_Bitmap* bitmap, int x, int y)
 
 uint32_t* DrawBitmapGetAddr32(Keels_Drawing_Bitmap* bitmap, int x, int y)
 {
-    uint32_t H = Keels_Drawing_BitmapGetHeight(bitmap);
     uint32_t W = Keels_Drawing_BitmapGetWidth(bitmap);
     void* pixel = Keels_Drawing_BitmapGetPixels(bitmap);
     uint32_t* ptr = (uint32_t*)pixel + (uint32_t)(y * W) + (x);
