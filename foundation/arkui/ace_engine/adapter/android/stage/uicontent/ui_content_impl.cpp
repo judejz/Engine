@@ -19,7 +19,6 @@
 
 #include "ability.h"
 #include "ability_context.h"
-#include "application_context_adapter.h"
 #include "ability_info.h"
 #include "ability_context_adapter.h"
 #include "res_config.h"
@@ -407,10 +406,8 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
             },
             [instanceName = info ? info->name : ""](const std::string& address) {
                 LOGD("start ability with url = %{private}s", address.c_str());
-                auto topAbility = Keels::AbilityRuntime::Platform::ApplicationContextAdapter::GetInstance()->GetTopAbility();
-                auto launchAbility = topAbility.empty() ? instanceName : topAbility;
                 auto ret = Keels::AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->StartAbilityByUri(
-                    launchAbility, address);
+                    instanceName, address);
                 if (ret != ERR_OK) {
                     LOGE("start ability by uri failed, ret = %{public}d", ret);
                 }

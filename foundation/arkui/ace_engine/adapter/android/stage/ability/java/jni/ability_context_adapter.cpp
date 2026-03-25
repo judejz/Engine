@@ -127,6 +127,12 @@ int32_t AbilityContextAdapter::StartAbilityByUri(const std::string& instanceName
     LOGI("Start ability by uri, caller instance name: %{public}s", instanceName.c_str());
     auto finder = jobjects_.find(instanceName);
     if (finder == jobjects_.end()) {
+        auto topAbility = ApplicationContextAdapter::GetInstance()->GetTopAbility();
+        if (!topAbility.empty()) {
+            finder = jobjects_.find(topAbility);
+        }
+    }
+    if (finder == jobjects_.end()) {
         LOGE("Activity caller is not exist.");
         return AAFwk::INNER_ERR;
     }
