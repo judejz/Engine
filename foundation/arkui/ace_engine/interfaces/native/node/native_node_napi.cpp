@@ -166,8 +166,6 @@ int32_t OH_ArkUI_GetDrawableDescriptorFromNapiValue(
     if (!objectNapi) {
         return Keels::Ace::ERROR_CODE_PARAM_INVALID;
     }
-    Keels_ArkUI_DrawableDescriptor* drawable =
-        new Keels_ArkUI_DrawableDescriptor { nullptr, nullptr, 0, nullptr, nullptr, nullptr, nullptr };
     auto* descriptor = reinterpret_cast<Keels::Ace::Napi::DrawableDescriptor*>(objectNapi);
     if (!descriptor) {
         return Keels::Ace::ERROR_CODE_PARAM_INVALID;
@@ -180,11 +178,17 @@ int32_t OH_ArkUI_GetDrawableDescriptorFromNapiValue(
         }
         int32_t duration = animatedDrawable->GetDuration();
         int32_t iteration = animatedDrawable->GetIterations();
+        
+        Keels_ArkUI_DrawableDescriptor* drawable =
+            new Keels_ArkUI_DrawableDescriptor { nullptr, nullptr, 0, nullptr, nullptr, nullptr, nullptr };
         drawable->animatedDrawableDescriptor = std::make_shared<Keels::Ace::Napi::AnimatedDrawableDescriptor>(
             animatedDrawable->GetPixelMapList(), duration, iteration);
         *drawableDescriptor = drawable;
         return Keels::Ace::ERROR_CODE_NO_ERROR;
     }
+    
+    Keels_ArkUI_DrawableDescriptor* drawable =
+        new Keels_ArkUI_DrawableDescriptor { nullptr, nullptr, 0, nullptr, nullptr, nullptr, nullptr };
     drawable->drawableDescriptor = std::make_shared<Keels::Ace::Napi::DrawableDescriptor>(descriptor->GetPixelMap());
     *drawableDescriptor = drawable;
     return Keels::Ace::ERROR_CODE_NO_ERROR;
