@@ -89,6 +89,7 @@ public:
     }
 
 private:
+    void RegisterDragWindow();
     Keels::sptr<SurfaceNodeListener> surfaceNodeListener_;
 };
 
