@@ -96,8 +96,12 @@ declare_args() {
   build_test = false
 }
 
+declare_args() {
+  enable_profiler_support = false
+}
+
 product_build_config =
-    read_file("${preloader_output_dir}/build_config.json", "json")
+  read_file("${preloader_output_dir}/build_config.json", "json")
 
 global_parts_info =
   read_file("${preloader_output_dir}/parts_config.json", "json")
