@@ -223,7 +223,7 @@ std::string ContentController::RemoveErrorTextFromValue(const std::string& value
     auto valueSize = static_cast<int32_t>(value.length());
     auto errorTextSize = static_cast<int32_t>(errorText.length());
     while (errorTextPtr < errorTextSize) {
-        while (value[valuePtr] != errorText[errorTextPtr] && valuePtr < valueSize) {
+        while (valuePtr < valueSize && value[valuePtr] != errorText[errorTextPtr]) {
             result += value[valuePtr];
             valuePtr++;
         }

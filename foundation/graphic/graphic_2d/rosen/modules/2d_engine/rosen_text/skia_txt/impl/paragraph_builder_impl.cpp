@@ -102,10 +102,10 @@ const char* DefaultLocale()
 
 ParagraphBuilderImpl::ParagraphBuilderImpl(
     const ParagraphStyle& style, std::shared_ptr<txt::FontCollection> fontCollection)
-    : baseStyle_(style.ConvertToTextStyle())
+    : baseStyle_(style.ConvertToTextStyle()),
+      threadId_(pthread_self()),
+      builder_(skt::ParagraphBuilder::make(TextStyleToSkStyle(style), fontCollection->CreateSktFontCollection()))
 {
-    threadId_ = pthread_self();
-    builder_ = skt::ParagraphBuilder::make(TextStyleToSkStyle(style), fontCollection->CreateSktFontCollection());
 }
 
 ParagraphBuilderImpl::~ParagraphBuilderImpl() = default;

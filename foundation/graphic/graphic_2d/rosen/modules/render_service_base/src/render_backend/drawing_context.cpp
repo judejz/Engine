@@ -59,10 +59,13 @@ bool DrawingContext::SetUpDrawingContext()
 
     auto glesVersion = reinterpret_cast<const char*>(glGetString(GL_VERSION));
     auto size = glesVersion ? strlen(glesVersion) : 0;
+#if defined(RS_ENABLE_UNI_RENDER)
+    bool isUni = true;
+#else
     bool isUni = false;
+#endif
     auto& cache = ShaderCache::Instance();
 #if defined(RS_ENABLE_UNI_RENDER)
-    isUni = true;
     cache.SetFilePath(UNIRENDER_CACHE_DIR);
 #endif
     cache.InitShaderCache(glesVersion, size, isUni);

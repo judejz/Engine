@@ -59,6 +59,7 @@ void AceCountTraceWidthArgs(int32_t count, const char* format, ...)
     va_list args;
     va_start(args, format);
     if (vsnprintf_s(name, sizeof(name), sizeof(name) - 1, format, args) < 0) {
+        va_end(args);
         return;
     }
     va_end(args);
