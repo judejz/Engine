@@ -125,12 +125,6 @@ void FfiOHOSAceFrameworkTextClockCreateDefault(int64_t controllerId)
     }
 }
 
-void FfiOHOSAceFrameworkTextClockCreateSimple(int64_t controllerId)
-{
-    // Keep backward compatibility with old CJ UI stubs.
-    FfiOHOSAceFrameworkTextClockCreateDefault(controllerId);
-}
-
 void FfiOHOSAceFrameworkTextClockCreate(int32_t timeZoneOffset, int64_t controllerId)
 {
     auto textClock = TextClockModel::GetInstance()->Create();
