@@ -668,12 +668,10 @@ MatIter GridLayoutInfo::FindInMatrix(int32_t index) const
         return gridMatrix_.begin();
     }
     size_t count = gridMatrix_.size();
-    size_t step = 0;
     auto left = gridMatrix_.begin();
-    auto it = left;
     while (count > 0) {
-        it = left;
-        step = count / 2;
+        size_t step = count / 2;
+        auto it = left;
         std::advance(it, step);
 
         // with irregular items, only the max index on each row is guaranteed to be in order.
