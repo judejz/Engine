@@ -127,9 +127,7 @@ std::string AceScopedPerformanceCheck::GetCurrentTime()
     // get system date and time
     auto now = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
     auto* local = std::localtime(&now);
-    if (!local) {
-        return {};
-    }
+    CHECK_NULL_RETURN(local, {});
 
     // this is for i18n date time
     DateTime dateTime;
