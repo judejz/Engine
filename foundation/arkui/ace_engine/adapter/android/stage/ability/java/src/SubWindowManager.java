@@ -438,6 +438,35 @@ public class SubWindowManager {
         return false;
     }
 
+    /**
+     * Effective orientation as native wm_common {@code Orientation} direction (VERTICAL=1 … REVERSE_HORIZONTAL=4).
+     * Uses only {@link Activity#getRequestedOrientation()} and the inverse of {@link #requestOrientation(int)} for
+     * the four fixed modes; other values (e.g. {@code UNSPECIFIED}, sensor) return -1 so native may use
+     * {@code DisplayInfo} if needed.
+     *
+     * @return 1–4, or -1 if the root activity is missing or requested orientation is not one of the four fixed modes.
+     */
+    public int getDisplayRotation() {
+        if (mRootActivity == null) {
+            Log.e(TAG, "The mRootActivity is null, getDisplayRotation failed.");
+            return -1;
+        }
+        int requested = mRootActivity.getRequestedOrientation();
+        switch (requested) {
+            case ActivityInfo.SCREEN_ORIENTATION_PORTRAIT:
+                return VERTICAL;
+            case ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE:
+                return HORIZONTAL;
+            case ActivityInfo.SCREEN_ORIENTATION_REVERSE_PORTRAIT:
+                return REVERSE_VERTICAL;
+            case ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE:
+                return REVERSE_HORIZONTAL;
+            default:
+                Log.d(TAG, "getDisplayRotation: requested orientation not fixed, return -1, requested=" + requested);
+                return -1;
+        }
+    }
+
     private void setLayoutInDisplayCutoutMode(Window window) {
         if (window != null) {
             WindowManager.LayoutParams layoutParams = window.getAttributes();
