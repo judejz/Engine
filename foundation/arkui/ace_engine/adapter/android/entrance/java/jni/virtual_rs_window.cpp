@@ -332,7 +332,12 @@ std::shared_ptr<Window> Window::CreateSubWindow(
         return nullptr;
     }
     LOGI("Window::CreateSubWindow called. windowName=%s", option->GetWindowName().c_str());
-    JNIEnv* env = JniEnvironment::GetInstance().GetJniEnv().get();
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    if (!envHolder) {
+        LOGE("Window::CreateSubWindow: JNI env is null");
+        return nullptr;
+    }
+    JNIEnv* env = envHolder.get();
     bool result = SubWindowManagerJni::CreateSubWindow(option);
     if (result) {
         jobject view = SubWindowManagerJni::GetContentView(option->GetWindowName());
@@ -678,6 +683,16 @@ void Window::SetRequestedOrientation(Orientation orientation)
     if (!result) {
         LOGI("Window::SetRequestedOrientation: failed");
     }
+}
+
+Orientation Window::GetRequestedOrientation()
+{
+    LOGI("Window::GetRequestedOrientation called.");
+    int32_t v = SubWindowManagerJni::GetDisplayRotation();
+    if (v < 0) {
+        return Orientation::UNSPECIFIED;
+    }
+    return static_cast<Orientation>(static_cast<uint32_t>(v));
 }
 
 SystemBarProperty Window::GetSystemBarPropertyByType(WindowType type) const

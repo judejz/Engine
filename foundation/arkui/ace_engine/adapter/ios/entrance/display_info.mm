@@ -15,6 +15,7 @@
 
 #include "display_info.h"
 
+#include <atomic>
 #include <new>
 #include <parcel.h>
 #include "ability_delegator/ability_delegator_context_utils.h"
@@ -271,7 +272,10 @@ int32_t DisplayInfo::GetDevicePpi() const
 
 } // namespace Keels::Rosen
 
-extern "C" ACE_EXPORT float KeelsGetDisplayDensity()
+// UITest: false after KeelsSetDisplayRotationEnabled(true); true after KeelsSetDisplayRotationEnabled(false).
+static std::atomic<int32_t> g_rotationLocked(0);
+
+extern "C" ACE_EXPORT float KeelsGetDensityPixels()
 {
     Keels::Rosen::DisplayInfo displayInfo;
     return displayInfo.GetDensityPixels();
@@ -308,6 +312,26 @@ extern "C" ACE_EXPORT int32_t KeelsGetDisplayHeight()
 }
 
 static int32_t g_lastRequestedRotation = 0;
+
+extern "C" ACE_EXPORT void KeelsPressHome(void)
+{
+    // No public Home API; UITest aligns with Android Finish() by sending the app to background.
+    UIApplication *app = [UIApplication sharedApplication];
+    SEL suspendSel = NSSelectorFromString(@"suspend");
+    if (![app respondsToSelector:suspendSel]) {
+        LOGW("KeelsPressHome: UIApplication does not respond to suspend");
+        return;
+    }
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
+    [app performSelector:suspendSel];
+#pragma clang diagnostic pop
+}
+
+extern "C" ACE_EXPORT int32_t KeelsIsRotationLocked(void)
+{
+    return g_rotationLocked.load(std::memory_order_relaxed) != 0 ? 1 : 0;
+}
 
 extern "C" ACE_EXPORT void KeelsSetDisplayOrientation(int32_t rotation)
 {
@@ -351,6 +375,7 @@ extern "C" ACE_EXPORT void KeelsSetDisplayOrientation(int32_t rotation)
 extern "C" ACE_EXPORT void KeelsSetDisplayRotationEnabled(bool enabled)
 {
     LOGI("UiTestSetDisplayRotationEnabled start, enabled=%d", static_cast<int32_t>(enabled));
+    g_rotationLocked.store(enabled ? 0 : 1, std::memory_order_relaxed);
     auto context = Keels::AppExecFwk::GetTopAbilityContext();
     if (context == nullptr) {
         LOGE("UiTestSetDisplayRotationEnabled failed: all contexts are null");
