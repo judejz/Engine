@@ -33,6 +33,7 @@
 using AppMain = Keels::AbilityRuntime::Platform::AppMain;
 using WindowViwAdapter = Keels::AbilityRuntime::Platform::WindowViewAdapter;
 int32_t CURRENT_STAGE_INSTANCE_Id = 0;
+
 @interface StageViewController () <UITraitEnvironment, WindowViewDelegate> {
     int32_t _instanceId;
     std::string _cInstanceName;
