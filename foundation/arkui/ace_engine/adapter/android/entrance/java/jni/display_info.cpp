@@ -195,7 +195,7 @@ int32_t RequestedOrientationToRotation(int32_t wmOrientation)
         case static_cast<int32_t>(Orient::REVERSE_HORIZONTAL):
             return Keels::Rosen::ROTATION_90;
         default:
-            return -1;
+            return Keels::Rosen::ROTATION_0;
     }
 }
 } // namespace
@@ -219,14 +219,7 @@ extern "C" ACE_EXPORT int32_t KeelsGetDisplayRotation()
         LOGE("KeelsGetDisplayRotation failed: top window is null");
         return 0;
     }
-    const auto orientation = topWindow->GetRequestedOrientation();
-    const int32_t rotation = RequestedOrientationToRotation(static_cast<int32_t>(orientation));
-    if (rotation >= 0) {
-        return rotation;
-    }
-    LOGD("KeelsGetDisplayRotation: orientation %{public}d (not a fixed mode); return 0",
-        static_cast<int32_t>(orientation));
-    return 0;
+    return RequestedOrientationToRotation(static_cast<int32_t>(topWindow->GetRequestedOrientation()));
 }
 
 extern "C" ACE_EXPORT int32_t KeelsGetDisplayWidth()
