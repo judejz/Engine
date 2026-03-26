@@ -15,14 +15,51 @@
 
 #include "UINavigationController+StatusBar.h"
 
+#include <objc/runtime.h>
+
+extern "C" int32_t KeelsIsRotationLocked(void);
+extern "C" uint32_t KeelsGetRotationLockMask(void);
+
 @implementation UINavigationController (StatusBar)
+
+- (BOOL)keels_shouldAutorotate
+{
+    const bool locked = KeelsIsRotationLocked() != 0;
+    if (locked) {
+        return NO;
+    }
+    // Swizzled call: this invokes original shouldAutorotate implementation.
+    return [self keels_shouldAutorotate];
+}
+
+- (UIInterfaceOrientationMask)keels_supportedInterfaceOrientations
+{
+    const bool locked = KeelsIsRotationLocked() != 0;
+    if (locked) {
+        return static_cast<UIInterfaceOrientationMask>(KeelsGetRotationLockMask());
+    }
+    // Swizzled call: this invokes original supportedInterfaceOrientations implementation.
+    return [self keels_supportedInterfaceOrientations];
+}
+
++ (void)load
+{
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        Class cls = [self class];
+        Method originalShouldAutorotate = class_getInstanceMethod(cls, @selector(shouldAutorotate));
+        Method swizzledShouldAutorotate = class_getInstanceMethod(cls, @selector(keels_shouldAutorotate));
+        method_exchangeImplementations(originalShouldAutorotate, swizzledShouldAutorotate);
+
+        Method originalSupportedOrientations = class_getInstanceMethod(cls, @selector(supportedInterfaceOrientations));
+        Method swizzledSupportedOrientations =
+            class_getInstanceMethod(cls, @selector(keels_supportedInterfaceOrientations));
+        method_exchangeImplementations(originalSupportedOrientations, swizzledSupportedOrientations);
+    });
+}
 
 - (BOOL)prefersStatusBarHidden {
     return self.visibleViewController.prefersStatusBarHidden;
-}
-
-- (UIInterfaceOrientationMask)supportedInterfaceOrientations {
-    return UIInterfaceOrientationMaskAll;
 }
 
 @end
