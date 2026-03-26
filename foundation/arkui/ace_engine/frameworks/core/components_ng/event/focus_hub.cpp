@@ -27,9 +27,12 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/geometry_node.h"
 #include "core/components_ng/event/gesture_event_hub.h"
+#include "core/components_ng/manager/focus/focus_manager.h"
+#include "core/components_ng/manager/focus/pipeline_focus_helper_inner.h"
 #include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/event/ace_event_handler.h"
+#include "core/pipeline_ng/pipeline_focus_helper.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #ifdef WINDOW_SCENE_SUPPORTED
 #include "core/components_ng/pattern/window_scene/helper/window_scene_helper.h"
@@ -48,7 +51,11 @@ RefPtr<FocusManager> FocusHub::GetFocusManager() const
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto context = frameNode->GetContextRefPtr();
     CHECK_NULL_RETURN(context, nullptr);
-    auto focusManager = context->GetOrCreateFocusManager();
+    auto focusHelper = context->GetOrCreatePipelineFocusHelper();
+    CHECK_NULL_RETURN(focusHelper, nullptr);
+    auto focusHelperInner = AceType::DynamicCast<PipelineFocusHelperInner>(focusHelper);
+    CHECK_NULL_RETURN(focusHelperInner, nullptr);
+    auto focusManager = focusHelperInner->GetOrCreateFocusManager();
     return focusManager;
 }
 
@@ -230,7 +237,11 @@ bool FocusHub::RequestFocusImmediately(bool isJudgeRootTree)
 {
     auto context = NG::PipelineContext::GetCurrentContextSafely();
     CHECK_NULL_RETURN(context, false);
-    auto focusManager = context->GetOrCreateFocusManager();
+    auto focusHelper = context->GetOrCreatePipelineFocusHelper();
+    CHECK_NULL_RETURN(focusHelper, false);
+    auto focusHelperInner = AceType::DynamicCast<PipelineFocusHelperInner>(focusHelper);
+    CHECK_NULL_RETURN(focusHelperInner, false);
+    auto focusManager = focusHelperInner->GetOrCreateFocusManager();
     CHECK_NULL_RETURN(focusManager, false);
     if (context && context->GetIsFocusingByTab()) {
         if (!IsFocusableByTab()) {
@@ -1145,7 +1156,11 @@ void FocusHub::OnFocusNode()
         parentFocusHub->SetLastFocusNodeIndex(AceType::Claim(this));
     }
 
-    auto focusManager = pipeline->GetOrCreateFocusManager();
+    auto focusHelper = pipeline->GetOrCreatePipelineFocusHelper();
+    CHECK_NULL_VOID(focusHelper);
+    auto focusHelperInner = AceType::DynamicCast<PipelineFocusHelperInner>(focusHelper);
+    CHECK_NULL_VOID(focusHelperInner);
+    auto focusManager = focusHelperInner->GetOrCreateFocusManager();
     CHECK_NULL_VOID(focusManager);
     focusManager->PaintFocusState();
     focusManager->UpdateCurrentFocus(Claim(this), SwitchingUpdateReason::ON_FOCUS_NODE);
@@ -1188,7 +1203,11 @@ void FocusHub::OnBlurNode()
     if (blurReason_ != BlurReason::FRAME_DESTROY) {
         ClearFocusState();
     }
-    auto focusManager = pipeline->GetOrCreateFocusManager();
+    auto focusHelper = pipeline->GetOrCreatePipelineFocusHelper();
+    CHECK_NULL_VOID(focusHelper);
+    auto focusHelperInner = AceType::DynamicCast<PipelineFocusHelperInner>(focusHelper);
+    CHECK_NULL_VOID(focusHelperInner);
+    auto focusManager = focusHelperInner->GetOrCreateFocusManager();
     CHECK_NULL_VOID(focusManager);
     focusManager->PaintFocusState();
 
@@ -1932,7 +1951,11 @@ bool FocusHub::RequestFocusImmediatelyById(const std::string& id, bool isSyncReq
 {
     auto pipeline = NG::PipelineContext::GetCurrentContextSafely();
     CHECK_NULL_RETURN(pipeline, false);
-    auto focusManager = pipeline->GetOrCreateFocusManager();
+    auto focusHelper = pipeline->GetOrCreatePipelineFocusHelper();
+    CHECK_NULL_RETURN(focusHelper, false);
+    auto focusHelperInner = AceType::DynamicCast<PipelineFocusHelperInner>(focusHelper);
+    CHECK_NULL_RETURN(focusHelperInner, false);
+    auto focusManager = focusHelperInner->GetOrCreateFocusManager();
     CHECK_NULL_RETURN(focusManager, false);
     auto focusNode = GetChildFocusNodeById(id);
     if (!focusNode) {

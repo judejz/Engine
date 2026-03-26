@@ -58,6 +58,7 @@
 #include "core/event/key_event.h"
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
+#include "core/pipeline_ng/pipeline_focus_helper.h"
 #include "frameworks/base/utils/system_properties.h"
 #include "frameworks/core/components_ng/base/ui_node.h"
 
@@ -5202,14 +5203,9 @@ bool WebPattern::IsDefaultFocusNodeExist()
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(pipeline, false);
-    auto focusManager = pipeline->GetFocusManager();
-    CHECK_NULL_RETURN(focusManager, false);
-    auto focusView = focusManager->GetLastFocusView().Upgrade();
-    CHECK_NULL_RETURN(focusView, false);
-    auto focusHub = focusView->GetFocusHub();
-    CHECK_NULL_RETURN(focusHub, false);
-    bool result = focusHub->GetChildFocusNodeByType();
-    return result;
+    auto focusHelper = pipeline->GetPipelineFocusHelper();
+    CHECK_NULL_RETURN(focusHelper, false);
+    return focusHelper->CurrentFocusViewHasDefaultFocusNode();
 }
 
 void WebPattern::InitSlideUpdateListener()

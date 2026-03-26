@@ -23,6 +23,7 @@ build_component_ng("manager_ng") {
     "drag_drop/drag_drop_proxy.cpp",
     "drag_drop/utils/drag_animation_helper.cpp",
     "focus/focus_manager.cpp",
+    "focus/pipeline_focus_helper.cpp",
     "focus/focus_view.cpp",
     "frame_rate/frame_rate_manager.cpp",
     "full_screen/full_screen_manager.cpp",

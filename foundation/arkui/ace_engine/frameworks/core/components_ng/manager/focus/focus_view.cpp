@@ -17,8 +17,10 @@
 
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
+#include "core/components_ng/base/frame_node.h"
 #include "core/event/key_event.h"
-#include "core/pipeline_ng/pipeline_context.h"
+#include "core/components_ng/manager/focus/focus_manager.h"
+#include "core/components_ng/pattern/pattern.h"
 
 namespace Keels::Ace::NG {
 
@@ -30,23 +32,19 @@ void FocusView::FocusViewShow(bool isTriggerByStep)
         viewRootScope->SetFocusDependence(FocusDependence::SELF);
     }
     isViewHasFocused_ = false;
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto focusManager = pipeline->GetFocusManager();
+    auto focusManager = FocusManager::GetCurrentFocusManager();
     CHECK_NULL_VOID(focusManager);
     focusManager->FocusViewShow(AceType::Claim(this), isTriggerByStep);
-    pipeline->RequestFrame();
+    FocusManager::RequestFrame(GetFrameNode());
 }
 
 void FocusView::FocusViewHide()
 {
     TAG_LOGI(AceLogTag::ACE_FOCUS, "Focus view: %{public}s/%{public}d hide", GetFrameName().c_str(), GetFrameId());
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto focusManager = pipeline->GetFocusManager();
+    auto focusManager = FocusManager::GetCurrentFocusManager();
     CHECK_NULL_VOID(focusManager);
     focusManager->FocusViewHide(AceType::Claim(this));
-    pipeline->RequestFrame();
+    FocusManager::RequestFrame(GetFrameNode());
 }
 
 void FocusView::FocusViewClose()
@@ -59,12 +57,10 @@ void FocusView::FocusViewClose()
     TAG_LOGI(AceLogTag::ACE_FOCUS, "Focus view: %{public}s/%{public}d close", GetFrameName().c_str(), GetFrameId());
     auto node = GetFrameNode();
     CHECK_NULL_VOID(node);
-    auto pipeline = node->GetContextRefPtr();
-    CHECK_NULL_VOID(pipeline);
-    auto focusManager = pipeline->GetFocusManager();
+    auto focusManager = FocusManager::GetFocusManager(node);
     CHECK_NULL_VOID(focusManager);
     focusManager->FocusViewClose(AceType::Claim(this));
-    pipeline->RequestFrame();
+    FocusManager::RequestFrame(node);
 }
 
 RefPtr<FrameNode> FocusView::GetFrameNode()
@@ -115,11 +111,7 @@ RefPtr<FocusHub> FocusView::GetFocusHub()
 
 RefPtr<FocusView> FocusView::GetCurrentFocusView()
 {
-    auto pipeline = PipelineContext::GetCurrentContextSafely();
-    CHECK_NULL_RETURN(pipeline, nullptr);
-    auto focusManager = pipeline->GetFocusManager();
-    CHECK_NULL_RETURN(focusManager, nullptr);
-    return focusManager->GetLastFocusView().Upgrade();
+    return FocusManager::GetCurrentFocusView();
 }
 
 RefPtr<FocusView> FocusView::GetEntryFocusView()
@@ -171,8 +163,7 @@ RefPtr<FocusHub> FocusView::GetViewRootScope()
         rootScope = *iter;
     }
     CHECK_NULL_RETURN(rootScope, nullptr);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    auto screenNode = pipeline ? pipeline->GetScreenNode() : nullptr;
+    auto screenNode = FocusManager::GetCurrentScreenNode();
     auto screenFocusHub = screenNode ? screenNode->GetFocusHub() : nullptr;
     if (rootScope->GetFocusType() != FocusType::SCOPE || (screenFocusHub && rootScope == screenFocusHub)) {
         rootScope = rootScope->GetParentFocusHub();

@@ -67,7 +67,6 @@
 #include "core/components_ng/base/observer_handler.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/base/view_advanced_register.h"
-#include "core/components_ng/event/focus_hub.h"
 #include "core/components_ng/pattern/app_bar/app_bar_view.h"
 #ifdef CONTAINER_MODAL_SUPPORTED
 #include "core/components_ng/pattern/container_modal/container_modal_pattern.h"
@@ -100,6 +99,7 @@
 #include "core/image/image_file_cache.h"
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline/pipeline_base.h"
+#include "core/pipeline_ng/pipeline_focus_helper.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
 namespace {
@@ -840,95 +840,6 @@ void PipelineContext::SetNeedRenderNode(const WeakPtr<FrameNode>& node)
     needRenderNode_.insert(node);
 }
 
-void PipelineContext::FlushFocus()
-{
-    CHECK_RUN_ON(UI);
-    ACE_FUNCTION_TRACK();
-    ACE_FUNCTION_TRACE();
-
-    FlushRequestFocus();
-
-    auto focusNode = dirtyFocusNode_.Upgrade();
-    if (!focusNode || focusNode->GetFocusType() != FocusType::NODE) {
-        dirtyFocusNode_.Reset();
-    } else {
-        FlushFocusWithNode(focusNode, false);
-        return;
-    }
-    auto focusScope = dirtyFocusScope_.Upgrade();
-    if (!focusScope || focusScope->GetFocusType() != FocusType::SCOPE) {
-        dirtyFocusScope_.Reset();
-    } else {
-        FlushFocusWithNode(focusScope, true);
-        return;
-    }
-    GetOrCreateFocusManager()->WindowFocusMoveEnd();
-}
-
-void PipelineContext::FlushFocusWithNode(RefPtr<FrameNode> focusNode, bool isScope)
-{
-    auto focusNodeHub = focusNode->GetFocusHub();
-    if (focusNodeHub && !focusNodeHub->RequestFocusImmediately()) {
-        TAG_LOGI(AceLogTag::ACE_FOCUS, "Request focus on %{public}s: %{public}s/%{public}d return false",
-            isScope ? "scope" : "node", focusNode->GetTag().c_str(), focusNode->GetId());
-    }
-    dirtyFocusNode_.Reset();
-    dirtyFocusScope_.Reset();
-    dirtyRequestFocusNode_.Reset();
-    GetOrCreateFocusManager()->WindowFocusMoveEnd();
-}
-
-void PipelineContext::FlushRequestFocus()
-{
-    CHECK_RUN_ON(UI);
-
-    auto requestFocusNode = dirtyRequestFocusNode_.Upgrade();
-    if (!requestFocusNode) {
-        dirtyRequestFocusNode_.Reset();
-    } else {
-        auto focusNodeHub = requestFocusNode->GetFocusHub();
-        if (focusNodeHub && !focusNodeHub->RequestFocusImmediately()) {
-            TAG_LOGI(AceLogTag::ACE_FOCUS, "Request focus by id on node: %{public}s/%{public}d return false",
-                requestFocusNode->GetTag().c_str(), requestFocusNode->GetId());
-        }
-        dirtyFocusNode_.Reset();
-        dirtyFocusScope_.Reset();
-        dirtyRequestFocusNode_.Reset();
-        return;
-    }
-}
-
-void PipelineContext::FlushFocusView()
-{
-    CHECK_NULL_VOID(focusManager_);
-    auto lastFocusView = (focusManager_->GetLastFocusView()).Upgrade();
-    CHECK_NULL_VOID(lastFocusView);
-    auto lastFocusViewHub = lastFocusView->GetFocusHub();
-    CHECK_NULL_VOID(lastFocusViewHub);
-    auto container = Container::Current();
-    if (container && (container->IsUIExtensionWindow() || container->IsDynamicRender()) &&
-        (!lastFocusView->IsRootScopeCurrentFocus())) {
-        lastFocusView->SetIsViewRootScopeFocused(false);
-    }
-    if (lastFocusView && (!lastFocusView->IsRootScopeCurrentFocus() || !lastFocusView->GetIsViewHasFocused()) &&
-        lastFocusViewHub->IsFocusableNode()) {
-        lastFocusView->RequestDefaultFocus();
-    }
-}
-
-void PipelineContext::FlushFocusScroll()
-{
-    CHECK_NULL_VOID(focusManager_);
-    if (!focusManager_->GetNeedTriggerScroll()) {
-        return;
-    }
-    auto lastFocusStateNode = focusManager_->GetLastFocusStateNode();
-    CHECK_NULL_VOID(lastFocusStateNode);
-    if (!lastFocusStateNode->TriggerFocusScroll()) {
-        focusManager_->SetNeedTriggerScroll(false);
-    }
-}
-
 void PipelineContext::FlushPipelineImmediately()
 {
     CHECK_RUN_ON(UI);
@@ -1052,9 +963,9 @@ void PipelineContext::SetupRootElement()
     layoutConstraint.selfIdealSize = idealSize;
     layoutConstraint.maxSize = idealSize;
     rootNode_->UpdateLayoutConstraint(layoutConstraint);
-    auto rootFocusHub = rootNode_->GetOrCreateFocusHub();
-    rootFocusHub->SetFocusType(FocusType::SCOPE);
-    rootFocusHub->SetFocusable(true);
+    auto focusHelper = GetOrCreatePipelineFocusHelper();
+    CHECK_NULL_VOID(focusHelper);
+    focusHelper->InitializeRootFocus(rootNode_);
     if (window_) {
         window_->SetRootFrameNode(rootNode_);
     } else {
@@ -1113,7 +1024,7 @@ void PipelineContext::SetupRootElement()
     }
     postEventManager_ = MakeRefPtr<PostEventManager>();
     dragDropManager_ = MakeRefPtr<DragDropManager>();
-    focusManager_ = GetOrCreateFocusManager();
+    focusHelper->EnsureFocusManager();
     sharedTransitionManager_ = MakeRefPtr<SharedOverlayManager>(
         DynamicCast<FrameNode>(installationFree_ ? stageNode->GetParent()->GetParent() : stageNode->GetParent()));
 
@@ -1157,9 +1068,9 @@ void PipelineContext::SetupSubRootElement()
     layoutConstraint.selfIdealSize = idealSize;
     layoutConstraint.maxSize = idealSize;
     rootNode_->UpdateLayoutConstraint(layoutConstraint);
-    auto rootFocusHub = rootNode_->GetOrCreateFocusHub();
-    rootFocusHub->SetFocusType(FocusType::SCOPE);
-    rootFocusHub->SetFocusable(true);
+    auto focusHelper = GetOrCreatePipelineFocusHelper();
+    CHECK_NULL_VOID(focusHelper);
+    focusHelper->InitializeRootFocus(rootNode_);
     window_->SetRootFrameNode(rootNode_);
     rootNode_->AttachToMainTree(false, this);
 
@@ -1190,7 +1101,7 @@ void PipelineContext::SetupSubRootElement()
         fontManager_->AddFontObserver(selectOverlayManager_);
     }
     dragDropManager_ = MakeRefPtr<DragDropManager>();
-    focusManager_ = GetOrCreateFocusManager();
+    focusHelper->EnsureFocusManager();
     postEventManager_ = MakeRefPtr<PostEventManager>();
 }
 
@@ -1218,20 +1129,6 @@ const RefPtr<StageManager>& PipelineContext::GetStageManager()
 const RefPtr<DragDropManager>& PipelineContext::GetDragDropManager()
 {
     return dragDropManager_;
-}
-
-const RefPtr<FocusManager>& PipelineContext::GetFocusManager() const
-{
-    return focusManager_;
-}
-
-const RefPtr<FocusManager>& PipelineContext::GetOrCreateFocusManager()
-{
-    if (!focusManager_) {
-        focusManager_ = MakeRefPtr<FocusManager>(AceType::Claim(this));
-        RegisterFocusCallback();
-    }
-    return focusManager_;
 }
 
 const RefPtr<SelectOverlayManager>& PipelineContext::GetSelectOverlayManager()
@@ -2095,28 +1992,6 @@ RefPtr<FrameNode> PipelineContext::FindNavigationNodeToHandleBack(const RefPtr<U
     return nullptr;
 }
 
-bool PipelineContext::SetIsFocusActive(bool isFocusActive)
-{
-    if (isFocusActive_ == isFocusActive) {
-        return false;
-    }
-    TAG_LOGI(AceLogTag::ACE_FOCUS, "Pipeline focus turns to %{public}s", isFocusActive ? "active" : "inactive");
-    isFocusActive_ = isFocusActive;
-    for (auto& pair : isFocusActiveUpdateEvents_) {
-        if (pair.second) {
-            pair.second(isFocusActive_);
-        }
-    }
-    CHECK_NULL_RETURN(rootNode_, false);
-    auto rootFocusHub = rootNode_->GetFocusHub();
-    CHECK_NULL_RETURN(rootFocusHub, false);
-    if (isFocusActive_) {
-        return rootFocusHub->PaintAllFocusState();
-    }
-    rootFocusHub->ClearAllFocusState();
-    return true;
-}
-
 void PipelineContext::OnTouchEvent(const TouchEvent& point, bool isSubPipe)
 {
     OnTouchEvent(point, rootNode_, isSubPipe);
@@ -2450,14 +2325,6 @@ bool PipelineContext::CheckNeedAutoSave()
     return pageNode->NeedRequestAutoSave();
 }
 
-bool PipelineContext::CheckOverlayFocus()
-{
-    CHECK_NULL_RETURN(overlayManager_, false);
-    auto overlayNode = overlayManager_->GetOverlayNode();
-    CHECK_NULL_RETURN(overlayNode, false);
-    return overlayNode->GetFocusHub() && overlayNode->GetFocusHub()->IsCurrentFocus();
-}
-
 void PipelineContext::NotifyFillRequestSuccess(AceAutoFillType autoFillType, RefPtr<ViewDataWrap> viewDataWrap)
 {
     CHECK_NULL_VOID(viewDataWrap);
@@ -2512,18 +2379,20 @@ bool PipelineContext::OnDumpInfo(const std::vector<std::string>& params) const
         }
 #endif
     } else if (params[0] == "-focus") {
-        if (rootNode_->GetFocusHub()) {
-            rootNode_->GetFocusHub()->DumpFocusTree(0);
+        auto focusHelper = pipelineFocusHelper_;
+        if (focusHelper) {
+            focusHelper->DumpFocusTree(rootNode_);
         }
     } else if (params[0] == "-focuswindowscene") {
         auto windowSceneNode = GetFocusedWindowSceneNode();
-        auto windowSceneFocusHub = windowSceneNode ? windowSceneNode->GetFocusHub() : nullptr;
-        if (windowSceneFocusHub) {
-            windowSceneFocusHub->DumpFocusTree(0);
+        auto focusHelper = pipelineFocusHelper_;
+        if (focusHelper && windowSceneNode) {
+            focusHelper->DumpFocusTree(windowSceneNode);
         }
     } else if (params[0] == "-focusmanager") {
-        if (focusManager_) {
-            focusManager_->DumpFocusManager();
+        auto focusHelper = pipelineFocusHelper_;
+        if (focusHelper) {
+            focusHelper->DumpFocusManager();
         }
     } else if (params[0] == "-accessibility" || params[0] == "-inspector" || params[0] == "-simplify") {
         auto accessibilityManager = GetAccessibilityManager();
@@ -2820,170 +2689,6 @@ bool PipelineContext::ChangeMouseStyle(int32_t nodeId, MouseFormat format, int32
     return mouseStyle->ChangePointerStyle(GetFocusWindowId(), format);
 }
 
-bool PipelineContext::TriggerKeyEventDispatch(const KeyEvent& event)
-{
-    auto curFocusView = focusManager_ ? focusManager_->GetLastFocusView().Upgrade() : nullptr;
-    auto curEntryFocusView = curFocusView ? curFocusView->GetEntryFocusView() : nullptr;
-    auto curEntryFocusViewFrame = curEntryFocusView ? curEntryFocusView->GetFrameNode() : nullptr;
-    if (event.isPreIme) {
-        return eventManager_->DispatchKeyEventNG(event, curEntryFocusViewFrame);
-    }
-
-    if (!IsSkipShortcutAndFocusMove() && DispatchTabKey(event, curFocusView)) {
-        return true;
-    }
-    return eventManager_->DispatchKeyEventNG(event, curEntryFocusViewFrame);
-}
-
-bool PipelineContext::IsSkipShortcutAndFocusMove()
-{
-    // Web component will NOT dispatch shortcut during the first event dispatch process.
-    // Web component will NOT trigger focus move during the third event dispatch process.
-    auto focusHub = focusManager_ ? focusManager_->GetCurrentFocus() : nullptr;
-    RefPtr<FrameNode> curFrameNode = focusHub ? focusHub->GetFrameNode() : nullptr;
-    return EventManager::IsSkipEventNode(curFrameNode);
-}
-
-bool PipelineContext::DispatchTabKey(const KeyEvent& event, const RefPtr<FocusView>& curFocusView)
-{
-    auto curEntryFocusView = curFocusView ? curFocusView->GetEntryFocusView() : nullptr;
-    auto curEntryFocusViewFrame = curEntryFocusView ? curEntryFocusView->GetFrameNode() : nullptr;
-    auto isKeyTabDown = event.action == KeyAction::DOWN && event.IsKey({ KeyCode::KEY_TAB });
-    auto isViewRootScopeFocused = curFocusView ? curFocusView->GetIsViewRootScopeFocused() : true;
-    isTabJustTriggerOnKeyEvent_ = false;
-
-    if (isKeyTabDown && isViewRootScopeFocused && curFocusView) {
-        // Current focused on the view root scope. Tab key used to extend focus.
-        // If return true. This tab key will just trigger onKeyEvent process.
-        isTabJustTriggerOnKeyEvent_ = curFocusView->TriggerFocusMove();
-    }
-
-    // Tab key set focus state from inactive to active.
-    // If return true. This tab key will just trigger onKeyEvent process.
-    bool isHandleFocusActive = isKeyTabDown && SetIsFocusActive(true);
-    isTabJustTriggerOnKeyEvent_ = isTabJustTriggerOnKeyEvent_ || isHandleFocusActive;
-    if (eventManager_->DispatchTabIndexEventNG(event, curEntryFocusViewFrame)) {
-        return true;
-    }
-    return false;
-}
-
-void PipelineContext::ReDispatch(KeyEvent& keyEvent)
-{
-    CHECK_NULL_VOID(eventManager_);
-    TAG_LOGD(AceLogTag::ACE_WEB, "Web ReDispach key event: code:%{public}d/action:%{public}d.", keyEvent.code,
-        keyEvent.action);
-    // Set keyEvent coming from Redispatch
-    keyEvent.isRedispatch = true;
-
-    if (eventManager_->DispatchKeyboardShortcut(keyEvent)) {
-        return;
-    }
-
-    auto curFocusView = focusManager_ ? focusManager_->GetLastFocusView().Upgrade() : nullptr;
-    auto curEntryFocusView = curFocusView ? curFocusView->GetEntryFocusView() : nullptr;
-    auto curEntryFocusViewFrame = curEntryFocusView ? curEntryFocusView->GetFrameNode() : nullptr;
-    if (DispatchTabKey(keyEvent, curFocusView)) {
-        return;
-    }
-    eventManager_->DispatchKeyEventNG(keyEvent, curEntryFocusViewFrame);
-}
-
-bool PipelineContext::OnKeyEvent(const KeyEvent& event)
-{
-    CHECK_NULL_RETURN(eventManager_, false);
-    eventManager_->SetPressedKeyCodes(event.pressedCodes);
-
-    // onKeyPreIme
-    if (event.isPreIme) {
-        if (TriggerKeyEventDispatch(event)) {
-            return true;
-        }
-        if (!IsSkipShortcutAndFocusMove()) {
-            return eventManager_->DispatchKeyboardShortcut(event);
-        }
-        return false;
-    }
-
-    // process drag cancel
-    if (event.code == KeyCode::KEY_ESCAPE) {
-        auto manager = GetDragDropManager();
-        if (manager && manager->IsMSDPDragging()) {
-            manager->SetIsDragCancel(true);
-            manager->OnDragEnd(PointerEvent(0, 0), "");
-            manager->SetIsDragCancel(false);
-            return true;
-        }
-    }
-
-    // OnKeyEvent
-    if (TriggerKeyEventDispatch(event)) {
-        return true;
-    }
-
-    // process exit overlay
-    if (event.code == KeyCode::KEY_ESCAPE && event.action == KeyAction::DOWN) {
-        CHECK_NULL_RETURN(overlayManager_, false);
-        auto currentContainer = Container::Current();
-        if (currentContainer->IsSubContainer()) {
-            return overlayManager_->RemoveOverlayInSubwindow();
-        } else {
-            return overlayManager_->RemoveOverlay(false);
-        }
-    }
-    return false;
-}
-
-bool PipelineContext::RequestFocus(const std::string& targetNodeId, bool isSyncRequest)
-{
-    auto rootNode = GetFocusedWindowSceneNode();
-    if (!rootNode) {
-        rootNode = rootNode_;
-    }
-    CHECK_NULL_RETURN(rootNode, false);
-    auto focusHub = rootNode->GetFocusHub();
-    CHECK_NULL_RETURN(focusHub, false);
-    auto currentFocusChecked = focusHub->RequestFocusImmediatelyById(targetNodeId, isSyncRequest);
-    if (!isSubPipeline_ || currentFocusChecked) {
-        return currentFocusChecked;
-    }
-    auto parentPipelineBase = parentPipeline_.Upgrade();
-    CHECK_NULL_RETURN(parentPipelineBase, false);
-    auto parentPipelineContext = AceType::DynamicCast<NG::PipelineContext>(parentPipelineBase);
-    CHECK_NULL_RETURN(parentPipelineContext, false);
-    return parentPipelineContext->RequestFocus(targetNodeId, isSyncRequest);
-}
-
-void PipelineContext::AddDirtyFocus(const RefPtr<FrameNode>& node)
-{
-    CHECK_RUN_ON(UI);
-    CHECK_NULL_VOID(node);
-    if (node->GetFocusType() == FocusType::NODE) {
-        dirtyFocusNode_ = WeakClaim(RawPtr(node));
-    } else {
-        dirtyFocusScope_ = WeakClaim(RawPtr(node));
-    }
-    RequestFrame();
-}
-
-void PipelineContext::AddDirtyRequestFocus(const RefPtr<FrameNode>& node)
-{
-    CHECK_RUN_ON(UI);
-    CHECK_NULL_VOID(node);
-    dirtyRequestFocusNode_ = WeakPtr<FrameNode>(node);
-    RequestFrame();
-}
-
-void PipelineContext::RootLostFocus(BlurReason reason) const
-{
-    CHECK_NULL_VOID(rootNode_);
-    auto focusHub = rootNode_->GetFocusHub();
-    CHECK_NULL_VOID(focusHub);
-    focusHub->LostFocus(reason);
-    CHECK_NULL_VOID(overlayManager_);
-    overlayManager_->HideAllMenus();
-}
-
 MouseEvent ConvertAxisToMouse(const AxisEvent& event)
 {
     MouseEvent result;
@@ -3165,7 +2870,9 @@ void PipelineContext::WindowFocus(bool isFocus)
         isWindowHasFocused_ = true;
         InputMethodManager::GetInstance()->SetWindowFocus(true);
     }
-    GetOrCreateFocusManager()->WindowFocus(isFocus);
+    auto focusHelper = GetOrCreatePipelineFocusHelper();
+    CHECK_NULL_VOID(focusHelper);
+    focusHelper->WindowFocus(isFocus);
     FlushWindowFocusChangedCallback(isFocus);
 }
 
@@ -3332,7 +3039,7 @@ void PipelineContext::Destroy()
     sharedTransitionManager_.Reset();
     dragDropManager_.Reset();
     TAG_LOGI(AceLogTag::ACE_DRAG, "PipelineContext::Destroy Reset dragDropManager_");
-    focusManager_.Reset();
+    pipelineFocusHelper_.Reset();
     selectOverlayManager_.Reset();
     fullScreenManager_.Reset();
     touchEvents_.clear();
@@ -4326,16 +4033,6 @@ void PipelineContext::FlushFrameCallback(uint64_t nanoTimestamp)
             frameCallbackFunc(nanoTimestamp);
         }
     }
-}
-
-void PipelineContext::RegisterFocusCallback()
-{
-    focusManager_->AddFocusListener([](const WeakPtr<FocusHub>& last, const RefPtr<FocusHub>& current) {
-        CHECK_NULL_VOID(current);
-        auto node = current->GetFrameNode();
-        CHECK_NULL_VOID(node);
-        InputMethodManager::GetInstance()->OnFocusNodeChange(node);
-    });
 }
 
 void PipelineContext::AddFrameNodeChangeListener(const WeakPtr<FrameNode>& node)

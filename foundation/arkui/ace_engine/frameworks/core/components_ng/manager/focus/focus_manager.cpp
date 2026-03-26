@@ -20,7 +20,10 @@
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 #include "base/utils/utils.h"
+#include "core/common/container.h"
+#include "core/components_ng/manager/focus/pipeline_focus_helper_inner.h"
 #include "core/components_ng/pattern/pattern.h"
+#include "core/pipeline_ng/pipeline_focus_helper.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace Keels::Ace::NG {
@@ -307,12 +310,53 @@ void FocusManager::RemoveFocusListener(int32_t handler)
     listeners_.erase(handler);
 }
 
-RefPtr<FocusManager> FocusManager::GetFocusManager(RefPtr<FrameNode>& node)
+RefPtr<FocusManager> FocusManager::GetFocusManager(const RefPtr<FrameNode>& node)
 {
+    CHECK_NULL_RETURN(node, nullptr);
     auto context = node->GetContextRefPtr();
     CHECK_NULL_RETURN(context, nullptr);
-    auto focusManager = context->GetFocusManager();
-    return focusManager;
+    auto focusHelper = context->GetPipelineFocusHelper();
+    CHECK_NULL_RETURN(focusHelper, nullptr);
+    auto focusHelperInner = AceType::DynamicCast<PipelineFocusHelperInner>(focusHelper);
+    CHECK_NULL_RETURN(focusHelperInner, nullptr);
+    return focusHelperInner->GetFocusManager();
+}
+
+RefPtr<FocusManager> FocusManager::GetCurrentFocusManager()
+{
+    auto container = Container::CurrentSafely();
+    CHECK_NULL_RETURN(container, nullptr);
+    auto context = DynamicCast<PipelineContext>(container->GetPipelineContext());
+    CHECK_NULL_RETURN(context, nullptr);
+    auto focusHelper = context->GetPipelineFocusHelper();
+    CHECK_NULL_RETURN(focusHelper, nullptr);
+    auto focusHelperInner = AceType::DynamicCast<PipelineFocusHelperInner>(focusHelper);
+    CHECK_NULL_RETURN(focusHelperInner, nullptr);
+    return focusHelperInner->GetFocusManager();
+}
+
+RefPtr<FocusView> FocusManager::GetCurrentFocusView()
+{
+    auto focusManager = GetCurrentFocusManager();
+    CHECK_NULL_RETURN(focusManager, nullptr);
+    return focusManager->GetLastFocusView().Upgrade();
+}
+
+RefPtr<FrameNode> FocusManager::GetCurrentScreenNode()
+{
+    auto container = Container::CurrentSafely();
+    CHECK_NULL_RETURN(container, nullptr);
+    auto context = DynamicCast<PipelineContext>(container->GetPipelineContext());
+    CHECK_NULL_RETURN(context, nullptr);
+    return context->GetScreenNode();
+}
+
+void FocusManager::RequestFrame(const RefPtr<FrameNode>& node)
+{
+    CHECK_NULL_VOID(node);
+    auto context = node->GetContextRefPtr();
+    CHECK_NULL_VOID(context);
+    context->RequestFrame();
 }
 
 void FocusManager::FocusSwitchingStart(const RefPtr<FocusHub>& focusHub, SwitchingStartReason reason)

@@ -125,7 +125,11 @@ public:
     void WindowFocusMoveEnd();
     void WindowFocus(bool isFocus);
 
-    static RefPtr<FocusManager> GetFocusManager(RefPtr<FrameNode>& node);
+    static RefPtr<FocusManager> GetFocusManager(const RefPtr<FrameNode>& node);
+    static RefPtr<FocusManager> GetCurrentFocusManager();
+    static RefPtr<FocusView> GetCurrentFocusView();
+    static RefPtr<FrameNode> GetCurrentScreenNode();
+    static void RequestFrame(const RefPtr<FrameNode>& node);
 
 private:
     void GetFocusViewMap(FocusViewMap& focusViewMap);

@@ -48,7 +48,6 @@
 #ifdef WINDOW_SCENE_SUPPORTED
 #include "core/components_ng/pattern/ui_extension/ui_extension_manager.h"
 #endif
-#include "core/components_ng/manager/focus/focus_manager.h"
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
 #include "core/components_ng/pattern/recycle_view/recycle_manager.h"
 #include "core/components_ng/pattern/stage/stage_manager.h"
@@ -58,6 +57,8 @@
 #include "core/event/touch_event.h"
 
 namespace Keels::Ace::NG {
+
+class PipelineFocusHelper;
 
 using VsyncCallbackFun = std::function<void()>;
 using FrameCallbackFunc = std::function<void(uint64_t nanoTimestamp)>;
@@ -358,9 +359,12 @@ public:
 
     const RefPtr<DragDropManager>& GetDragDropManager();
 
-    const RefPtr<FocusManager>& GetFocusManager() const;
+    const RefPtr<PipelineFocusHelper>& GetPipelineFocusHelper() const
+    {
+        return pipelineFocusHelper_;
+    }
 
-    const RefPtr<FocusManager>& GetOrCreateFocusManager();
+    const RefPtr<PipelineFocusHelper>& GetOrCreatePipelineFocusHelper();
 
     const RefPtr<FrameRateManager>& GetFrameRateManager()
     {
@@ -922,7 +926,7 @@ private:
 
     bool TriggerKeyEventDispatch(const KeyEvent& event);
 
-    bool DispatchTabKey(const KeyEvent& event, const RefPtr<FocusView>& curFocusView);
+    bool DispatchTabKey(const KeyEvent& event);
 
     bool IsSkipShortcutAndFocusMove();
 
@@ -1026,7 +1030,7 @@ private:
     RefPtr<FullScreenManager> fullScreenManager_;
     RefPtr<SelectOverlayManager> selectOverlayManager_;
     RefPtr<DragDropManager> dragDropManager_;
-    RefPtr<FocusManager> focusManager_;
+    RefPtr<PipelineFocusHelper> pipelineFocusHelper_;
     RefPtr<SharedOverlayManager> sharedTransitionManager_;
 #ifdef WINDOW_SCENE_SUPPORTED
     RefPtr<UIExtensionManager> uiExtensionManager_;

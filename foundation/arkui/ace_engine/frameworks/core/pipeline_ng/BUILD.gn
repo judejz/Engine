@@ -36,6 +36,8 @@ template("ace_core_pipeline_ng_source_set") {
     sources = [
       # context
       "pipeline_context.cpp",
+      "pipeline_context_focus.cpp",
+      "pipeline_focus_helper_register.cpp",
 
       # idle monitor
       "ui_idle_monitor.cpp",
