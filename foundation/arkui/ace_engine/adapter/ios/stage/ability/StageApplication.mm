@@ -17,7 +17,6 @@
 #import "StageAssetManager.h"
 #import "StageConfigurationManager.h"
 
-
 #include <string>
 #include "app_main.h"
 #include "stage_application_info_adapter.h"
