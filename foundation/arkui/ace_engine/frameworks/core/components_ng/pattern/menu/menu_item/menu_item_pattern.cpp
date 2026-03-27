@@ -31,7 +31,6 @@
 #include "core/components/text/text_theme.h"
 #include "core/components/theme/icon_theme.h"
 #include "core/components_ng/base/frame_node.h"
-#include "core/components_ng/base/view_stack_model.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/menu/menu_item/menu_item_event_hub.h"
@@ -289,8 +288,10 @@ void MenuItemPattern::ShowSubMenu()
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     auto menuWrapper = GetMenuWrapper();
-    auto menuWrapperPattern = menuWrapper ? menuWrapper->GetPattern<MenuWrapperPattern>() : nullptr;
-    auto hasSubMenu = menuWrapperPattern ? menuWrapperPattern->HasStackSubMenu() : false;
+    CHECK_NULL_VOID(menuWrapper);
+    auto menuWrapperPattern = menuWrapper->GetPattern<MenuWrapperPattern>();
+    CHECK_NULL_VOID(menuWrapperPattern);
+    auto hasSubMenu = menuWrapperPattern->HasStackSubMenu();
     auto buildFunc = GetSubBuilder();
     if (!buildFunc || isSubMenuShowed_ || IsEmbedded() ||
         (expandingMode_ == SubMenuExpandingMode::STACK && hasSubMenu)) {
@@ -304,37 +305,10 @@ void MenuItemPattern::ShowSubMenu()
     CHECK_NULL_VOID(menuNode);
     auto layoutProps = parentMenu->GetLayoutProperty<MenuLayoutProperty>();
     CHECK_NULL_VOID(layoutProps);
-    RefPtr<UINode> customNode;
-    {
-        NG::ScopedViewStackProcessor builderViewStackProcessor;
-        buildFunc();
-        customNode = NG::ViewStackProcessor::GetInstance()->Finish();
-    }
-    // Fallback for CJ builder path: some callbacks build under ViewStackModel scope.
-    if (!customNode) {
-        ViewStackModel::GetInstance()->NewScope();
-        buildFunc();
-        customNode = AceType::DynamicCast<UINode>(ViewStackModel::GetInstance()->Finish());
-    }
+    NG::ScopedViewStackProcessor builderViewStackProcessor;
+    buildFunc();
+    auto customNode = NG::ViewStackProcessor::GetInstance()->Finish();
     CHECK_NULL_VOID(customNode);
-    // Inline menu may not have MENU_WRAPPER parent in CJ runtime, fallback to embedded expand.
-    if (!menuWrapper) {
-        auto frameNode = AceType::DynamicCast<FrameNode>(customNode);
-        if (frameNode && frameNode->GetTag() == V2::MENU_ETS_TAG) {
-            auto props = frameNode->GetLayoutProperty<MenuLayoutProperty>();
-            auto pattern = frameNode->GetPattern<MenuPattern>();
-            if (props) {
-                props->UpdateExpandingMode(SubMenuExpandingMode::EMBEDDED);
-            }
-            if (pattern) {
-                pattern->SetIsEmbedded();
-            }
-            frameNode->MarkModifyDone();
-            frameNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF_AND_CHILD);
-        }
-        OnExpandChanged(frameNode);
-        return;
-    }
     UpdateSubmenuExpandingMode(customNode);
     if (expandingMode_ == SubMenuExpandingMode::EMBEDDED) {
         auto frameNode = AceType::DynamicCast<FrameNode>(customNode);
@@ -467,10 +441,10 @@ void MenuItemPattern::ShowEmbeddedExpandMenu(const RefPtr<FrameNode>& expandable
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     auto menuWrapper = GetMenuWrapper();
-    auto menuWrapperPattern = menuWrapper ? menuWrapper->GetPattern<MenuWrapperPattern>() : nullptr;
-    if (menuWrapperPattern) {
-        menuWrapperPattern->IncreaseEmbeddedSubMenuCount();
-    }
+    CHECK_NULL_VOID(menuWrapper);
+    auto menuWrapperPattern = menuWrapper->GetPattern<MenuWrapperPattern>();
+    CHECK_NULL_VOID(menuWrapperPattern);
+    menuWrapperPattern->IncreaseEmbeddedSubMenuCount();
     auto rightRow = AceType::DynamicCast<FrameNode>(host->GetChildAtIndex(1));
     CHECK_NULL_VOID(rightRow);
     auto imageNode = AceType::DynamicCast<FrameNode>(rightRow->GetChildren().back());
@@ -510,10 +484,10 @@ void MenuItemPattern::HideEmbeddedExpandMenu(const RefPtr<FrameNode>& expandable
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     auto menuWrapper = GetMenuWrapper();
-    auto menuWrapperPattern = menuWrapper ? menuWrapper->GetPattern<MenuWrapperPattern>() : nullptr;
-    if (menuWrapperPattern) {
-        menuWrapperPattern->DecreaseEmbeddedSubMenuCount();
-    }
+    CHECK_NULL_VOID(menuWrapper);
+    auto menuWrapperPattern = menuWrapper->GetPattern<MenuWrapperPattern>();
+    CHECK_NULL_VOID(menuWrapperPattern);
+    menuWrapperPattern->DecreaseEmbeddedSubMenuCount();
     auto expandableAreaContext = expandableNode->GetRenderContext();
     CHECK_NULL_VOID(expandableAreaContext);
 
@@ -666,9 +640,7 @@ void MenuItemPattern::OnClick()
         return;
     }
     if (expandingMode_ == SubMenuExpandingMode::STACK && IsStackSubmenuHeader()) {
-        if (menuWrapperPattern) {
-            menuWrapperPattern->HideSubMenu();
-        }
+        menuWrapperPattern->HideSubMenu();
         return;
     }
     auto hub = host->GetEventHub<MenuItemEventHub>();
