@@ -26,8 +26,8 @@ extern "C" {
 void FfiOHOSAceFrameworkMenuItemGroupCreateByString(const char* header, const char* footer)
 {
     NG::MenuItemGroupView::Create();
-    std::string headerStr = header ? header : "";
-    std::string footerStr = footer ? footer : "";
+    std::string headerStr = header;
+    std::string footerStr = footer;
     if (!headerStr.empty()) {
         NG::MenuItemGroupView::SetHeader(headerStr);
     }
@@ -39,30 +39,25 @@ void FfiOHOSAceFrameworkMenuItemGroupCreateByString(const char* header, const ch
 void FfiOHOSAceFrameworkMenuItemGroupCreateByBuilder(void (*header)(), void (*footer)())
 {
     NG::MenuItemGroupView::Create();
-    if (header) {
-        RefPtr<NG::UINode> headerNode;
+    RefPtr<NG::UINode> rheader;
+    {
         auto headerBuilderFunc = CJLambda::Create(header);
-        if (headerBuilderFunc) {
-            NG::ScopedViewStackProcessor builderViewStackProcessor;
-            headerBuilderFunc();
-            headerNode = NG::ViewStackProcessor::GetInstance()->Finish();
-        }
-        if (headerNode) {
-            NG::MenuItemGroupView::SetHeader(headerNode);
-        }
+        CHECK_NULL_VOID(headerBuilderFunc);
+        NG::ScopedViewStackProcessor builderViewStackProcessor;
+        headerBuilderFunc();
+        rheader = NG::ViewStackProcessor::GetInstance()->Finish();
+        CHECK_NULL_VOID(rheader);
     }
-
-    if (footer) {
-        RefPtr<NG::UINode> footerNode;
+    NG::MenuItemGroupView::SetHeader(rheader);
+    RefPtr<NG::UINode> rfooter;
+    {
         auto footerBuilderFunc = CJLambda::Create(footer);
-        if (footerBuilderFunc) {
-            NG::ScopedViewStackProcessor builderViewStackProcessor;
-            footerBuilderFunc();
-            footerNode = NG::ViewStackProcessor::GetInstance()->Finish();
-        }
-        if (footerNode) {
-            NG::MenuItemGroupView::SetFooter(footerNode);
-        }
+        CHECK_NULL_VOID(footerBuilderFunc);
+        NG::ScopedViewStackProcessor builderViewStackProcessor;
+        footerBuilderFunc();
+        rfooter = NG::ViewStackProcessor::GetInstance()->Finish();
+        CHECK_NULL_VOID(rfooter);
     }
+    NG::MenuItemGroupView::SetFooter(rfooter);
 }
 }
