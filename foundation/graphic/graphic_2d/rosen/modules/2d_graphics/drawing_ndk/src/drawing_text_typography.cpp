@@ -1271,7 +1271,6 @@ void Keels_Drawing_DestroyFontDescriptor(Keels_Drawing_FontDescriptor* descripto
 {
     if (descriptor) {
         delete ConvertToOriginalText<TextEngine::FontParser::FontDescriptor>(descriptor);
-        descriptor = nullptr;
     }
 }
 
@@ -1288,7 +1287,6 @@ void Keels_Drawing_DestroyFontParser(Keels_Drawing_FontParser* parser)
 {
     if (parser) {
         delete ConvertToOriginalText<TextEngine::FontParser>(parser);
-        parser = nullptr;
     }
 }
 
@@ -1330,11 +1328,10 @@ char** Keels_Drawing_FontParserGetSystemFontList(Keels_Drawing_FontParser* fontP
     if (fontParser == nullptr || num == nullptr) {
         return nullptr;
     }
-    char** fontList = nullptr;
     icu::Locale locale = icu::Locale::getDefault();
     std::vector<TextEngine::FontParser::FontDescriptor> systemFontList =
         ConvertToOriginalText<TextEngine::FontParser>(fontParser)->GetVisibilityFonts(std::string(locale.getName()));
-    fontList = new char*[systemFontList.size()];
+    char** fontList = new char*[systemFontList.size()];
     if (fontList == nullptr) {
         return nullptr;
     }
@@ -1368,7 +1365,6 @@ void Keels_Drawing_DestroySystemFontList(char** fontList, size_t num)
         fontList[i] = nullptr;
     }
     delete[] fontList;
-    fontList = nullptr;
 }
 
 Keels_Drawing_FontDescriptor* Keels_Drawing_FontParserGetFontByName(Keels_Drawing_FontParser* fontParser, const char* name)
@@ -1422,7 +1418,6 @@ void Keels_Drawing_DestroyLineMetrics(Keels_Drawing_LineMetrics* lineMetrics)
     if (lineMetrics) {
         MgrRemoveSize(static_cast<void*>(lineMetrics));
         delete[] lineMetrics;
-        lineMetrics = nullptr;
     }
 }
 
@@ -1475,7 +1470,6 @@ void Keels_Drawing_DestroyTextShadow(Keels_Drawing_TextShadow* shadow)
         return;
     }
     delete ConvertToOriginalText<TextShadow>(shadow);
-    shadow = NULL;
 }
 
 int Keels_Drawing_TextStyleGetShadowCount(Keels_Drawing_TextStyle* style)
@@ -1542,7 +1536,6 @@ void Keels_Drawing_DestroyTextShadows(Keels_Drawing_TextShadow* shadow)
         return;
     }
     delete ConvertToOriginalText<std::vector<TextShadow>>(shadow);
-    shadow = NULL;
 }
 
 void Keels_Drawing_SetTypographyTextFontWeight(Keels_Drawing_TypographyStyle* style, int weight)
@@ -1987,7 +1980,6 @@ void Keels_Drawing_TextStyleDestroyFontFeatures(Keels_Drawing_FontFeature* fontF
         (fontFeature + i)->tag = nullptr;
     }
     delete[] fontFeature;
-    fontFeature = nullptr;
 }
 
 void Keels_Drawing_TextStyleSetBaselineShift(Keels_Drawing_TextStyle* style, double lineShift)
@@ -2076,9 +2068,8 @@ char** Keels_Drawing_TextStyleGetFontFamilies(Keels_Drawing_TextStyle* style, si
         return nullptr;
     }
     TextStyle* textStyle = ConvertToOriginalText<TextStyle>(style);
-    char** fontFamilies = nullptr;
     std::vector<std::string>& textStyleFontFamilies = textStyle->fontFamilies;
-    fontFamilies = new char*[textStyleFontFamilies.size()];
+    char** fontFamilies = new char*[textStyleFontFamilies.size()];
     if (fontFamilies == nullptr) {
         return nullptr;
     }
@@ -2110,7 +2101,6 @@ void Keels_Drawing_TextStyleDestroyFontFamilies(char** fontFamilies, size_t num)
         }
     }
     delete[] fontFamilies;
-    fontFamilies = nullptr;
 }
 
 double Keels_Drawing_TextStyleGetFontSize(Keels_Drawing_TextStyle* style)
@@ -2320,7 +2310,6 @@ void Keels_Drawing_TypographyTextlineStyleDestroyFontFamilies(char** fontFamilie
         fontFamilies[i] = nullptr;
     }
     delete[] fontFamilies;
-    fontFamilies = nullptr;
 }
 
 double Keels_Drawing_TypographyTextlineStyleGetFontSize(Keels_Drawing_TypographyStyle* style)
@@ -2418,7 +2407,6 @@ void Keels_Drawing_TypographyDestroyEllipsis(char* ellipsis)
         return;
     }
     delete[] ellipsis;
-    ellipsis = nullptr;
 }
 
 bool Keels_Drawing_TypographyStyleEquals(Keels_Drawing_TypographyStyle* from, Keels_Drawing_TypographyStyle* to)
@@ -3169,7 +3157,6 @@ void Keels_Drawing_TypographyStyleDestroyStrutStyle(Keels_Drawing_StrutStyle* st
     }
     delete[] strutstyle->families;
     delete strutstyle;
-    strutstyle = nullptr;
 }
 
 Keels_Drawing_StrutStyle* Keels_Drawing_TypographyStyleGetStrutStyle(Keels_Drawing_TypographyStyle* style)
@@ -3284,7 +3271,6 @@ void Keels_Drawing_TypographyDestroyLineFontMetrics(Keels_Drawing_Font_Metrics* 
         return;
     }
     delete[] lineFontMetric;
-    lineFontMetric = nullptr;
 }
 
 static FontStyle GetFontStyle(Keels_Drawing_FontStyle style)
