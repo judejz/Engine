@@ -22,6 +22,7 @@
 #include "ability_delegator/ability_delegator_context_utils.h"
 #include "base/log/log.h"
 #include "base/utils/utils.h"
+#include "subwindow_manager_jni.h"
 #include "virtual_rs_window.h"
 
 using namespace Keels::Ace;
@@ -207,19 +208,18 @@ extern "C" ACE_EXPORT float KeelsGetDensityPixels()
     return Keels::Ace::Platform::DisplayInfoJni::getDensityPixels();
 }
 
+extern "C" ACE_EXPORT float KeelsGetDisplayContentOffsetY()
+{
+    return static_cast<float>(Keels::Ace::Platform::SubWindowManagerJni::GetStatusBarHeight());
+}
+
 extern "C" ACE_EXPORT int32_t KeelsGetDisplayRotation()
 {
-    auto context = Keels::AppExecFwk::GetTopAbilityContext();
-    if (context == nullptr) {
-        LOGE("KeelsGetDisplayRotation failed: all contexts are null");
-        return 0;
+    int32_t rotation = Keels::Ace::Platform::DisplayInfoJni::getOrentation();
+    if (rotation < Keels::Rosen::ROTATION_0 || rotation > Keels::Rosen::ROTATION_270) {
+        return Keels::Rosen::ROTATION_0;
     }
-    auto topWindow = Keels::Rosen::Window::GetTopWindow(context);
-    if (topWindow == nullptr) {
-        LOGE("KeelsGetDisplayRotation failed: top window is null");
-        return 0;
-    }
-    return RequestedOrientationToRotation(static_cast<int32_t>(topWindow->GetRequestedOrientation()));
+    return rotation;
 }
 
 extern "C" ACE_EXPORT int32_t KeelsGetDisplayWidth()
@@ -250,7 +250,9 @@ extern "C" ACE_EXPORT void KeelsSetDisplayOrientation(int32_t rotation)
         LOGE("KeelsSetDisplayOrientation invalid rotation=%d, fallback to VERTICAL", rotation);
     }
     const auto orientation = RotationToRequestedOrientation(rotation);
+    // One-shot rotate: apply target orientation, then restore auto-rotate.
     topWindow->SetRequestedOrientation(orientation);
+    topWindow->SetRequestedOrientation(Keels::Rosen::Orientation::UNSPECIFIED);
 }
 
 extern "C" ACE_EXPORT void KeelsSetDisplayRotationEnabled(bool enabled)
