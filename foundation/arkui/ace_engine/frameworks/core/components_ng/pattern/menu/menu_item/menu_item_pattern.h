@@ -138,10 +138,6 @@ public:
     {
         isSelected_ = !isSelected_;
         if (selectIcon_) {
-            auto layoutProperty = selectIcon_->GetLayoutProperty();
-            if (layoutProperty) {
-                layoutProperty->UpdateVisibility(isSelected_ ? VisibleType::VISIBLE : VisibleType::INVISIBLE);
-            }
             auto renderContext = selectIcon_->GetRenderContext();
             if (renderContext) {
                 renderContext->SetVisible(isSelected_);
