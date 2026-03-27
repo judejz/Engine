@@ -27,6 +27,11 @@
 #include "nocopyable.h"
 
 namespace Keels::Rosen {
+constexpr int ROTATION_0 = 0;
+constexpr int ROTATION_90 = 1;
+constexpr int ROTATION_180 = 2;
+constexpr int ROTATION_270 = 3;
+
 class ACE_EXPORT DisplayInfo : public virtual RefBase {
 public:
     DisplayInfo();

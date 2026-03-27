@@ -1168,14 +1168,18 @@ void Window::SetRequestedOrientation(Orientation orientation)
         windowView_.OrientationMask = UIInterfaceOrientationMaskPortrait;
         windowView_.orientation = UIInterfaceOrientationPortrait;
     } else if (orientation == Orientation::HORIZONTAL) {
-        windowView_.OrientationMask = UIInterfaceOrientationMaskLandscapeLeft;
-        windowView_.orientation = UIInterfaceOrientationLandscapeLeft;
-    } else if (orientation == Orientation::REVERSE_HORIZONTAL) {
+        // Align with Android: rotation=1 means rotate right (clockwise) 90 degrees.
+        // In iOS naming, LandscapeRight corresponds to clockwise rotation from portrait.
         windowView_.OrientationMask = UIInterfaceOrientationMaskLandscapeRight;
         windowView_.orientation = UIInterfaceOrientationLandscapeRight;
+    } else if (orientation == Orientation::REVERSE_HORIZONTAL) {
+        // rotation=3 means rotate left (counterclockwise) 90 degrees.
+        windowView_.OrientationMask = UIInterfaceOrientationMaskLandscapeLeft;
+        windowView_.orientation = UIInterfaceOrientationLandscapeLeft;
     } else if (orientation == Orientation::REVERSE_VERTICAL) {
         /* if statusbar height >20 ,not support for UIInterfaceOrientationPortraitUpsideDown*/
         if ([[UIApplication sharedApplication] statusBarFrame].size.height > 20) {
+            LOGW("Window::SetRequestedOrientation REVERSE_VERTICAL not supported (statusbar height > 20)");
             return;
         }
         windowView_.OrientationMask = UIInterfaceOrientationMaskPortraitUpsideDown;
@@ -1204,9 +1208,10 @@ Orientation Window::GetRequestedOrientation()
     switch (windowView_.orientation) {
         case UIInterfaceOrientationPortrait:
             return Orientation::VERTICAL;
-        case UIInterfaceOrientationLandscapeLeft:
-            return Orientation::HORIZONTAL;
+        // Keep consistent with SetRequestedOrientation mapping above (Android-compatible rotation direction).
         case UIInterfaceOrientationLandscapeRight:
+            return Orientation::HORIZONTAL;
+        case UIInterfaceOrientationLandscapeLeft:
             return Orientation::REVERSE_HORIZONTAL;
         case UIInterfaceOrientationPortraitUpsideDown:
             return Orientation::REVERSE_VERTICAL;
