@@ -8780,11 +8780,7 @@ int32_t SetAreaChangeRatio(Keels_ArkUI_NodeHandle node, const Keels_ArkUI_Attrib
     if (node->areaChangeRadio) {
         ResetAreaChangeRatio(node);
     }
-    node->areaChangeRadio = new (std::nothrow) Keels_ArkUI_AttributeItem { .value = radioList, .size = radioLength };
-    if (!node->areaChangeRadio) {
-        delete[] radioList;
-        return ERROR_CODE_PARAM_INVALID;
-    }
+    node->areaChangeRadio = new Keels_ArkUI_AttributeItem { .value = radioList, .size = radioLength };
     return ERROR_CODE_NO_ERROR;
 }
 
