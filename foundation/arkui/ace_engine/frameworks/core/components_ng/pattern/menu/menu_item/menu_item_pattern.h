@@ -150,11 +150,6 @@ public:
                 selectIcon_->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
             }
         }
-        auto host = GetHost();
-        if (host) {
-            host->MarkModifyDone();
-            host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
-        }
     }
 
     bool IsChange() const
