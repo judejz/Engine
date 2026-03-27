@@ -81,6 +81,7 @@ struct VisibleCallbackInfo {
 
 namespace NG {
 class FrameNode;
+class FrameNodeBase;
 } // namespace NG
 
 struct KeyboardAnimationCurve {
@@ -133,7 +134,7 @@ public:
 
     static RefPtr<ThemeManager> CurrentThemeManager();
 
-    static void SetCallBackNode(const WeakPtr<NG::FrameNode>& node);
+    static void SetCallBackNode(const WeakPtr<NG::FrameNodeBase>& node);
 
     /*
      * Change px to vp with density of current pipeline
@@ -197,9 +198,9 @@ public:
     virtual void OnTouchEvent(const TouchEvent& point, bool isSubPipe = false) = 0;
 
     // Called by ohos AceContainer when touch event received.
-    virtual void OnTouchEvent(const TouchEvent& point, const RefPtr<NG::FrameNode>& node, bool isSubPipe = false) {}
+    virtual void OnTouchEvent(const TouchEvent& point, const RefPtr<NG::FrameNodeBase>& node, bool isSubPipe = false) {}
 
-    virtual void OnAccessibilityHoverEvent(const TouchEvent& point, const RefPtr<NG::FrameNode>& node) {}
+    virtual void OnAccessibilityHoverEvent(const TouchEvent& point, const RefPtr<NG::FrameNodeBase>& node) {}
 
     // Called by container when key event received.
     // if return false, then this event needs platform to handle it.
@@ -209,13 +210,13 @@ public:
     virtual void OnMouseEvent(const MouseEvent& event) = 0;
 
     // Called by ohos AceContainer when mouse event received.
-    virtual void OnMouseEvent(const MouseEvent& event, const RefPtr<NG::FrameNode>& node) {}
+    virtual void OnMouseEvent(const MouseEvent& event, const RefPtr<NG::FrameNodeBase>& node) {}
 
     // Called by view when axis event received.
     virtual void OnAxisEvent(const AxisEvent& event) = 0;
 
     // Called by ohos AceContainer when axis event received.
-    virtual void OnAxisEvent(const AxisEvent& event, const RefPtr<NG::FrameNode>& node) {}
+    virtual void OnAxisEvent(const AxisEvent& event, const RefPtr<NG::FrameNodeBase>& node) {}
 
     // Called by container when rotation event received.
     // if return false, then this event needs platform to handle it.
@@ -226,7 +227,7 @@ public:
 
     // Called by viewr
     virtual void OnDragEvent(
-        const PointerEvent& pointerEvent, DragEventAction action, const RefPtr<NG::FrameNode>& node = nullptr) = 0;
+        const PointerEvent& pointerEvent, DragEventAction action, const RefPtr<NG::FrameNodeBase>& node = nullptr) = 0;
 
     // Called by view when idle event.
     virtual void OnIdle(int64_t deadline) = 0;
@@ -1213,7 +1214,7 @@ public:
         vsyncTime_ = time;
     }
 
-    virtual void UpdateCurrentActiveNode(const WeakPtr<NG::FrameNode>& node) {}
+    virtual void UpdateCurrentActiveNode(const WeakPtr<NG::FrameNodeBase>& node) {}
 
     virtual std::string GetCurrentExtraInfo()
     {

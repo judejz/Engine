@@ -813,7 +813,7 @@ RefPtr<Ace::PixelMap> UIContentImpl::GetRootPixelMap()
     CHECK_NULL_RETURN(container, nullptr);
     auto pipeline = AceType::DynamicCast<NG::PipelineContext>(container->GetPipelineContext());
     CHECK_NULL_RETURN(pipeline, nullptr);
-    auto rootNode = pipeline->GetRootElement();
+    auto rootNode = AceType::DynamicCast<NG::FrameNode>(pipeline->GetRootElement());
     CHECK_NULL_RETURN(rootNode, nullptr);
     return rootNode->GetPixelMap();
 }

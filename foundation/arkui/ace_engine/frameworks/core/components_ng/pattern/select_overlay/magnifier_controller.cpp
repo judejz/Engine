@@ -151,7 +151,7 @@ RefPtr<FrameNode> MagnifierController::GetRootNode()
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(pipeline, nullptr);
-    auto rootNode = pipeline->GetRootElement();
+    auto rootNode = AceType::DynamicCast<FrameNode>(pipeline->GetRootElement());
     CHECK_NULL_RETURN(rootNode, nullptr);
     auto pattern = pattern_.Upgrade();
     CHECK_NULL_RETURN(pattern, rootNode);

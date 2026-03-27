@@ -21,6 +21,7 @@
 #include "base/memory/referenced.h"
 #include "base/utils/utils.h"
 #include "core/common/container.h"
+#include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/manager/focus/pipeline_focus_helper_inner.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/pipeline_ng/pipeline_focus_helper.h"
@@ -31,7 +32,9 @@ namespace Keels::Ace::NG {
 FocusManager::FocusManager(const RefPtr<PipelineContext>& pipeline) : pipeline_(pipeline)
 {
     if (pipeline && pipeline->GetRootElement()) {
-        currentFocus_ = pipeline->GetRootElement()->GetFocusHub();
+        auto rootNode = AceType::DynamicCast<FrameNode>(pipeline->GetRootElement());
+        CHECK_NULL_VOID(rootNode);
+        currentFocus_ = rootNode->GetFocusHub();
     }
 }
 
@@ -160,7 +163,7 @@ void FocusManager::PaintFocusState()
 {
     auto pipeline = pipeline_.Upgrade();
     CHECK_NULL_VOID(pipeline);
-    auto rootNode = pipeline->GetRootElement();
+    auto rootNode = AceType::DynamicCast<FrameNode>(pipeline->GetRootElement());
     CHECK_NULL_VOID(rootNode);
     auto rootFocusHub = rootNode->GetFocusHub();
     CHECK_NULL_VOID(rootFocusHub);
@@ -348,7 +351,7 @@ RefPtr<FrameNode> FocusManager::GetCurrentScreenNode()
     CHECK_NULL_RETURN(container, nullptr);
     auto context = DynamicCast<PipelineContext>(container->GetPipelineContext());
     CHECK_NULL_RETURN(context, nullptr);
-    return context->GetScreenNode();
+    return AceType::DynamicCast<FrameNode>(context->GetScreenNode());
 }
 
 void FocusManager::RequestFrame(const RefPtr<FrameNode>& node)
@@ -475,7 +478,7 @@ void FocusManager::WindowFocus(bool isFocus)
 
     auto pipeline = pipeline_.Upgrade();
     CHECK_NULL_VOID(pipeline);
-    auto root = pipeline->GetRootElement();
+    auto root = AceType::DynamicCast<FrameNode>(pipeline->GetRootElement());
     CHECK_NULL_VOID(root);
     auto rootFocusHub = root->GetFocusHub();
     CHECK_NULL_VOID(rootFocusHub);

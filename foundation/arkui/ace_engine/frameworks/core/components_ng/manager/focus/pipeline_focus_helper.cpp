@@ -65,12 +65,13 @@ public:
         return focusManager_;
     }
 
-    void InitializeRootFocus(const RefPtr<FrameNode>& rootNode) override
+    void InitializeRootFocus(const RefPtr<FrameNodeBase>& rootNode) override
     {
-        if (!rootNode) {
+        auto frameNode = AceType::DynamicCast<FrameNode>(rootNode);
+        if (!frameNode) {
             return;
         }
-        auto rootFocusHub = rootNode->GetOrCreateFocusHub();
+        auto rootFocusHub = frameNode->GetOrCreateFocusHub();
         if (!rootFocusHub) {
             return;
         }
@@ -78,42 +79,46 @@ public:
         rootFocusHub->SetFocusable(true);
     }
 
-    bool RequestFocusImmediately(const RefPtr<FrameNode>& focusNode) override
+    bool RequestFocusImmediately(const RefPtr<FrameNodeBase>& focusNode) override
     {
-        if (!focusNode) {
+        auto frameNode = AceType::DynamicCast<FrameNode>(focusNode);
+        if (!frameNode) {
             return false;
         }
-        auto focusNodeHub = focusNode->GetFocusHub();
+        auto focusNodeHub = frameNode->GetFocusHub();
         return focusNodeHub ? focusNodeHub->RequestFocusImmediately() : false;
     }
 
-    bool RequestFocusById(const RefPtr<FrameNode>& rootNode, const std::string& targetNodeId,
+    bool RequestFocusById(const RefPtr<FrameNodeBase>& rootNode, const std::string& targetNodeId,
         bool isSyncRequest) override
     {
-        if (!rootNode) {
+        auto frameNode = AceType::DynamicCast<FrameNode>(rootNode);
+        if (!frameNode) {
             return false;
         }
-        auto focusHub = rootNode->GetFocusHub();
+        auto focusHub = frameNode->GetFocusHub();
         return focusHub ? focusHub->RequestFocusImmediatelyById(targetNodeId, isSyncRequest) : false;
     }
 
-    void RootLostFocus(const RefPtr<FrameNode>& rootNode, BlurReason reason) const override
+    void RootLostFocus(const RefPtr<FrameNodeBase>& rootNode, BlurReason reason) const override
     {
-        if (!rootNode) {
+        auto frameNode = AceType::DynamicCast<FrameNode>(rootNode);
+        if (!frameNode) {
             return;
         }
-        auto focusHub = rootNode->GetFocusHub();
+        auto focusHub = frameNode->GetFocusHub();
         if (focusHub) {
             focusHub->LostFocus(reason);
         }
     }
 
-    bool SetFocusActive(const RefPtr<FrameNode>& rootNode, bool isFocusActive) override
+    bool SetFocusActive(const RefPtr<FrameNodeBase>& rootNode, bool isFocusActive) override
     {
-        if (!rootNode) {
+        auto frameNode = AceType::DynamicCast<FrameNode>(rootNode);
+        if (!frameNode) {
             return false;
         }
-        auto rootFocusHub = rootNode->GetFocusHub();
+        auto rootFocusHub = frameNode->GetFocusHub();
         if (!rootFocusHub) {
             return false;
         }
@@ -124,12 +129,13 @@ public:
         return true;
     }
 
-    bool IsCurrentFocus(const RefPtr<FrameNode>& node) const override
+    bool IsCurrentFocus(const RefPtr<FrameNodeBase>& node) const override
     {
-        if (!node) {
+        auto frameNode = AceType::DynamicCast<FrameNode>(node);
+        if (!frameNode) {
             return false;
         }
-        auto focusHub = node->GetFocusHub();
+        auto focusHub = frameNode->GetFocusHub();
         return focusHub && focusHub->IsCurrentFocus();
     }
 
@@ -164,13 +170,13 @@ public:
         }
     }
 
-    RefPtr<FrameNode> GetCurrentFocusedFrame() const override
+    RefPtr<FrameNodeBase> GetCurrentFocusedFrame() const override
     {
         auto focusHub = focusManager_ ? focusManager_->GetCurrentFocus() : nullptr;
         return focusHub ? focusHub->GetFrameNode() : nullptr;
     }
 
-    RefPtr<FrameNode> GetCurrentFocusViewTarget() const override
+    RefPtr<FrameNodeBase> GetCurrentFocusViewTarget() const override
     {
         auto curFocusView = focusManager_ ? focusManager_->GetLastFocusView().Upgrade() : nullptr;
         auto curEntryFocusView = curFocusView ? curFocusView->GetEntryFocusView() : nullptr;
@@ -196,12 +202,13 @@ public:
         return pipeline->GetEventManager()->DispatchTabIndexEventNG(event, curEntryFocusViewFrame);
     }
 
-    void DumpFocusTree(const RefPtr<FrameNode>& node) const override
+    void DumpFocusTree(const RefPtr<FrameNodeBase>& node) const override
     {
-        if (!node) {
+        auto frameNode = AceType::DynamicCast<FrameNode>(node);
+        if (!frameNode) {
             return;
         }
-        auto focusHub = node->GetFocusHub();
+        auto focusHub = frameNode->GetFocusHub();
         if (focusHub) {
             focusHub->DumpFocusTree(0);
         }
@@ -265,7 +272,7 @@ public:
         return focusManager_ ? focusManager_->GetLastFocusView().Upgrade() : nullptr;
     }
 
-    void RequestFrame(const RefPtr<FrameNode>& node) const override
+    void RequestFrame(const RefPtr<FrameNodeBase>& node) const override
     {
         CHECK_NULL_VOID(node);
         auto pipeline = node->GetContextRefPtr();
@@ -273,7 +280,7 @@ public:
         pipeline->RequestFrame();
     }
 
-    RefPtr<FrameNode> GetCurrentScreenNode() const override
+    RefPtr<FrameNodeBase> GetCurrentScreenNode() const override
     {
         auto pipeline = pipeline_.Upgrade();
         CHECK_NULL_RETURN(pipeline, nullptr);

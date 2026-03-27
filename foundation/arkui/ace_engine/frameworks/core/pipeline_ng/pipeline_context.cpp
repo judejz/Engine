@@ -62,17 +62,14 @@
 #include "core/common/stylus/stylus_detector_mgr.h"
 #include "core/common/thread_checker.h"
 #include "core/common/window.h"
+#include "core/components_ng/base/frame_node_base.h"
 #include "core/components/common/layout/screen_system_manager.h"
-#include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/observer_handler.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/base/view_advanced_register.h"
 #include "core/components_ng/pattern/app_bar/app_bar_view.h"
 #ifdef CONTAINER_MODAL_SUPPORTED
-#include "core/components_ng/pattern/container_modal/container_modal_pattern.h"
-#include "core/components_ng/pattern/container_modal/container_modal_view.h"
 #include "core/components_ng/pattern/container_modal/container_modal_view_factory.h"
-#include "core/components_ng/pattern/container_modal/enhance/container_modal_pattern_enhance.h"
 #endif
 #include "core/components_ng/pattern/custom/custom_node_base.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
@@ -99,6 +96,7 @@
 #include "core/image/image_file_cache.h"
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline/pipeline_base.h"
+#include "core/pipeline_ng/pipeline_frame_node_helper_register.h"
 #include "core/pipeline_ng/pipeline_focus_helper.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
@@ -123,6 +121,36 @@ constexpr int8_t RENDERING_SINGLE_COLOR = 1;
 } // namespace
 
 namespace Keels::Ace::NG {
+
+namespace {
+
+RefPtr<PipelineFrameNodeHelper> GetPipelineFrameNodeHelper()
+{
+    return PipelineFrameNodeHelperRegister::GetInstance()->CreatePipelineFrameNodeHelper();
+}
+
+RefPtr<FrameNodeBase> CreatePipelineFrameNodeWithTree(
+    const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
+{
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_RETURN(helper, nullptr);
+    return helper->CreateFrameNodeWithTree(tag, nodeId, pattern);
+}
+
+RefPtr<FrameNodeBase> CreatePipelineFrameNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern)
+{
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_RETURN(helper, nullptr);
+    return helper->CreateFrameNode(tag, nodeId, pattern);
+}
+
+RefPtr<FrameNodeBase> GetFirstFrameNodeChild(const RefPtr<FrameNodeBase>& node)
+{
+    CHECK_NULL_RETURN(node, nullptr);
+    return AceType::DynamicCast<FrameNodeBase>(node->GetFirstChild());
+}
+
+} // namespace
 
 PipelineContext::PipelineContext(std::shared_ptr<Window> window, RefPtr<TaskExecutor> taskExecutor,
     RefPtr<AssetManager> assetManager, RefPtr<PlatformResRegister> platformResRegister,
@@ -213,7 +241,7 @@ float PipelineContext::GetCurrentRootHeight()
     return static_cast<float>(context->rootHeight_);
 }
 
-void PipelineContext::AddDirtyPropertyNode(const RefPtr<FrameNode>& dirtyNode)
+void PipelineContext::AddDirtyPropertyNode(const RefPtr<FrameNodeBase>& dirtyNode)
 {
     if (!CheckThreadSafe()) {
         LOGW("AddDirtyPropertyNode doesn't run on UI thread!");
@@ -245,7 +273,7 @@ void PipelineContext::AddDirtyCustomNode(const RefPtr<UINode>& dirtyNode)
     RequestFrame();
 }
 
-void PipelineContext::AddDirtyLayoutNode(const RefPtr<FrameNode>& dirty)
+void PipelineContext::AddDirtyLayoutNode(const RefPtr<FrameNodeBase>& dirty)
 {
     CHECK_RUN_ON(UI);
     CHECK_NULL_VOID(dirty);
@@ -267,7 +295,9 @@ void PipelineContext::AddDirtyLayoutNode(const RefPtr<FrameNode>& dirty)
         predictNode_->AddPredictLayoutNode(dirty);
         return;
     }
-    taskScheduler_->AddDirtyLayoutNode(dirty);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->AddDirtyLayoutNode(*taskScheduler_, dirty);
     ForceLayoutForImplicitAnimation();
 #ifdef UICAST_COMPONENT_SUPPORTED
     do {
@@ -287,12 +317,14 @@ void PipelineContext::AddDirtyLayoutNode(const RefPtr<FrameNode>& dirty)
     RequestFrame();
 }
 
-void PipelineContext::AddLayoutNode(const RefPtr<FrameNode>& layoutNode)
+void PipelineContext::AddLayoutNode(const RefPtr<FrameNodeBase>& layoutNode)
 {
-    taskScheduler_->AddLayoutNode(layoutNode);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->AddLayoutNode(*taskScheduler_, layoutNode);
 }
 
-void PipelineContext::AddDirtyRenderNode(const RefPtr<FrameNode>& dirty)
+void PipelineContext::AddDirtyRenderNode(const RefPtr<FrameNodeBase>& dirty)
 {
     CHECK_RUN_ON(UI);
     CHECK_NULL_VOID(dirty);
@@ -310,7 +342,9 @@ void PipelineContext::AddDirtyRenderNode(const RefPtr<FrameNode>& dirty)
             dirty->GetParent() ? dirty->GetParent()->GetId() : 0);
         ACE_BUILD_TRACE_END()
     }
-    taskScheduler_->AddDirtyRenderNode(dirty);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->AddDirtyRenderNode(*taskScheduler_, dirty);
     ForceRenderForImplicitAnimation();
 #ifdef UICAST_COMPONENT_SUPPORTED
     do {
@@ -326,7 +360,7 @@ void PipelineContext::AddDirtyRenderNode(const RefPtr<FrameNode>& dirty)
     RequestFrame();
 }
 
-void PipelineContext::AddDirtyFreezeNode(FrameNode* node)
+void PipelineContext::AddDirtyFreezeNode(FrameNodeBase* node)
 {
     dirtyFreezeNode_.emplace_back(WeakClaim(node));
     hasIdleTasks_ = true;
@@ -336,7 +370,7 @@ void PipelineContext::AddDirtyFreezeNode(FrameNode* node)
 
 void PipelineContext::FlushFreezeNode()
 {
-    std::set<RefPtr<FrameNode>, NodeCompare<RefPtr<FrameNode>>> dirtyFreezeNodeSet;
+    std::set<RefPtr<FrameNodeBase>, NodeCompare<RefPtr<FrameNodeBase>>> dirtyFreezeNodeSet;
     auto dirtyFreezeNodes = std::move(dirtyFreezeNode_);
     dirtyFreezeNode_.clear();
     for (auto&& weakNode : dirtyFreezeNodes) {
@@ -796,7 +830,7 @@ void PipelineContext::FlushUITasks(bool triggeredByImplicitAnimation)
     window_->Unlock();
 }
 
-void PipelineContext::FlushUITaskWithSingleDirtyNode(const RefPtr<FrameNode>& node)
+void PipelineContext::FlushUITaskWithSingleDirtyNode(const RefPtr<FrameNodeBase>& node)
 {
     CHECK_NULL_VOID(node);
     auto layoutProperty = node->GetLayoutProperty();
@@ -809,7 +843,7 @@ void PipelineContext::FlushUITaskWithSingleDirtyNode(const RefPtr<FrameNode>& no
         node->Measure(std::nullopt);
         node->Layout();
     } else {
-        auto ancestorNodeOfFrame = node->GetAncestorNodeOfFrame();
+        auto ancestorNodeOfFrame = node->GetAncestorNodeOfFrameNode();
         {
             ACE_SCOPED_TRACE("FlushUITaskWithSingleDirtyNodeMeasure[%s][self:%d][parent:%d][layoutConstraint:%s]"
                              "[pageId:%d][depth:%d]",
@@ -834,7 +868,7 @@ void PipelineContext::FlushAfterLayoutCallbackInImplicitAnimationTask()
     window_->Unlock();
 }
 
-void PipelineContext::SetNeedRenderNode(const WeakPtr<FrameNode>& node)
+void PipelineContext::SetNeedRenderNode(const WeakPtr<FrameNodeBase>& node)
 {
     CHECK_RUN_ON(UI);
     needRenderNode_.insert(node);
@@ -952,8 +986,9 @@ void PipelineContext::SetupRootElement()
         LOGW("PipelineContext::SetupRootElement already initialized.");
         return;
     }
-    rootNode_ = FrameNode::CreateFrameNodeWithTree(
+    rootNode_ = CreatePipelineFrameNodeWithTree(
         V2::ROOT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), MakeRefPtr<RootPattern>());
+    CHECK_NULL_VOID(rootNode_);
     rootNode_->SetHostRootId(GetInstanceId());
     rootNode_->SetHostPageId(-1);
     rootNode_->SetActive(true);
@@ -967,7 +1002,9 @@ void PipelineContext::SetupRootElement()
     CHECK_NULL_VOID(focusHelper);
     focusHelper->InitializeRootFocus(rootNode_);
     if (window_) {
-        window_->SetRootFrameNode(rootNode_);
+        auto helper = GetPipelineFrameNodeHelper();
+        CHECK_NULL_VOID(helper);
+        helper->SetRootFrameNode(*window_, rootNode_);
     } else {
         LOGE("PipelineContext::SetupRootElement has no window to bind.");
     }
@@ -977,9 +1014,12 @@ void PipelineContext::SetupRootElement()
         stagePattern = MakeRefPtr<StagePattern>();
     }
     auto stageNode =
-        FrameNode::CreateFrameNode(V2::STAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), stagePattern);
+        CreatePipelineFrameNode(V2::STAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), stagePattern);
+    CHECK_NULL_VOID(stageNode);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
     RefPtr<AppBarView> appBar = AceType::MakeRefPtr<AppBarView>();
-    auto atomicService = installationFree_ ? appBar->Create(stageNode) : nullptr;
+    auto atomicService = installationFree_ ? helper->CreateAtomicService(*appBar, stageNode) : nullptr;
     auto container = Container::Current();
     if (container) {
         container->SetAppBar(appBar);
@@ -987,11 +1027,11 @@ void PipelineContext::SetupRootElement()
     if (windowModal_ == WindowModal::CONTAINER_MODAL) {
 #ifdef CONTAINER_MODAL_SUPPORTED
         MaximizeMode maximizeMode = GetWindowManager()->GetWindowMaximizeMode();
-        rootNode_->AddChild(
-            ContainerModalViewFactory::GetView(atomicService ? atomicService : stageNode, maximizeMode));
+        rootNode_->AddChild(helper->CreateContainerModalView(atomicService ? atomicService : stageNode, maximizeMode));
 #endif
     } else {
-        rootNode_->AddChild(atomicService ? atomicService : stageNode);
+        rootNode_->AddChild(
+            atomicService ? AceType::DynamicCast<UINode>(atomicService) : AceType::DynamicCast<UINode>(stageNode));
     }
 #ifdef ENABLE_ROSEN_BACKEND
     if (!IsJsCard() && !isFormRender_) {
@@ -1008,14 +1048,12 @@ void PipelineContext::SetupRootElement()
     uiExtensionManager_ = MakeRefPtr<UIExtensionManager>();
 #endif
     accessibilityManagerNG_ = MakeRefPtr<AccessibilityManagerNG>();
-    stageManager_ = ViewAdvancedRegister::GetInstance()->GenerateStageManager(stageNode);
-    if (!stageManager_) {
-        stageManager_ = MakeRefPtr<StageManager>(stageNode);
-    }
-    overlayManager_ = MakeRefPtr<OverlayManager>(
-        DynamicCast<FrameNode>(installationFree_ ? stageNode->GetParent()->GetParent() : stageNode->GetParent()));
-    fullScreenManager_ = MakeRefPtr<FullScreenManager>(rootNode_);
-    selectOverlayManager_ = MakeRefPtr<SelectOverlayManager>(rootNode_);
+    stageManager_ = helper->CreateStageManager(stageNode);
+    auto overlayRoot =
+        AceType::DynamicCast<FrameNodeBase>(installationFree_ ? stageNode->GetParent()->GetParent() : stageNode->GetParent());
+    overlayManager_ = helper->CreateOverlayManager(overlayRoot);
+    fullScreenManager_ = helper->CreateFullScreenManager(rootNode_);
+    selectOverlayManager_ = helper->CreateSelectOverlayManager(rootNode_);
     if (fontManager_) {
         fontManager_->AddFontObserver(selectOverlayManager_);
     }
@@ -1025,8 +1063,7 @@ void PipelineContext::SetupRootElement()
     postEventManager_ = MakeRefPtr<PostEventManager>();
     dragDropManager_ = MakeRefPtr<DragDropManager>();
     focusHelper->EnsureFocusManager();
-    sharedTransitionManager_ = MakeRefPtr<SharedOverlayManager>(
-        DynamicCast<FrameNode>(installationFree_ ? stageNode->GetParent()->GetParent() : stageNode->GetParent()));
+    sharedTransitionManager_ = helper->CreateSharedOverlayManager(overlayRoot);
 
     OnAreaChangedFunc onAreaChangedFunc = [weakOverlayManger = AceType::WeakClaim(AceType::RawPtr(overlayManager_))](
                                               const RectF& /* oldRect */, const OffsetF& /* oldOrigin */,
@@ -1058,8 +1095,9 @@ void PipelineContext::SetupSubRootElement()
 {
     CHECK_RUN_ON(UI);
     appBgColor_ = Color::TRANSPARENT;
-    rootNode_ = FrameNode::CreateFrameNodeWithTree(
+    rootNode_ = CreatePipelineFrameNodeWithTree(
         V2::ROOT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), MakeRefPtr<RootPattern>());
+    CHECK_NULL_VOID(rootNode_);
     rootNode_->SetHostRootId(GetInstanceId());
     rootNode_->SetHostPageId(-1);
     rootNode_->SetActive(true);
@@ -1071,7 +1109,9 @@ void PipelineContext::SetupSubRootElement()
     auto focusHelper = GetOrCreatePipelineFocusHelper();
     CHECK_NULL_VOID(focusHelper);
     focusHelper->InitializeRootFocus(rootNode_);
-    window_->SetRootFrameNode(rootNode_);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->SetRootFrameNode(*window_, rootNode_);
     rootNode_->AttachToMainTree(false, this);
 
 #ifdef ENABLE_ROSEN_BACKEND
@@ -1094,9 +1134,9 @@ void PipelineContext::SetupSubRootElement()
     if (!stageManager_) {
         stageManager_ = MakeRefPtr<StageManager>(nullptr);
     }
-    overlayManager_ = MakeRefPtr<OverlayManager>(rootNode_);
-    fullScreenManager_ = MakeRefPtr<FullScreenManager>(rootNode_);
-    selectOverlayManager_ = MakeRefPtr<SelectOverlayManager>(rootNode_);
+    overlayManager_ = helper->CreateOverlayManager(rootNode_);
+    fullScreenManager_ = helper->CreateFullScreenManager(rootNode_);
+    selectOverlayManager_ = helper->CreateSelectOverlayManager(rootNode_);
     if (fontManager_) {
         fontManager_->AddFontObserver(selectOverlayManager_);
     }
@@ -1111,7 +1151,7 @@ RefPtr<AccessibilityManagerNG> PipelineContext::GetAccessibilityManagerNG()
 }
 
 void PipelineContext::SendEventToAccessibilityWithNode(
-    const AccessibilityEvent& accessibilityEvent, const RefPtr<FrameNode>& node)
+    const AccessibilityEvent& accessibilityEvent, const RefPtr<FrameNodeBase>& node)
 {
     auto accessibilityManager = GetAccessibilityManager();
     if (!accessibilityManager || !AceApplicationInfo::GetInstance().IsAccessibilityEnabled()) {
@@ -1554,21 +1594,22 @@ void PipelineContext::SyncSafeArea(SafeAreaSyncType syncType)
 
 void PipelineContext::DetachNode(RefPtr<UINode> uiNode)
 {
-    auto frameNode = DynamicCast<FrameNode>(uiNode);
-
+    auto frameNode = DynamicCast<FrameNodeBase>(uiNode);
     CHECK_NULL_VOID(frameNode);
 
     RemoveStoredNode(frameNode->GetRestoreId());
     if (frameNode->IsPrivacySensitive()) {
         auto privacyManager = GetPrivacySensitiveManager();
-        privacyManager->RemoveNode(AceType::WeakClaim(AceType::RawPtr(frameNode)));
+        auto helper = GetPipelineFrameNodeHelper();
+        CHECK_NULL_VOID(helper);
+        helper->RemovePrivacySensitiveNode(*privacyManager, frameNode);
     }
 
     if (!CheckThreadSafe()) {
         LOGW("DetachNode doesn't run on UI thread!");
     }
     dirtyPropertyNodes_.erase(frameNode);
-    needRenderNode_.erase(WeakPtr<FrameNode>(frameNode));
+    needRenderNode_.erase(WeakPtr<FrameNodeBase>(frameNode));
 
     if (dirtyFocusNode_ == frameNode) {
         dirtyFocusNode_.Reset();
@@ -1942,14 +1983,14 @@ bool PipelineContext::OnBackPressed()
     return false;
 }
 
-RefPtr<FrameNode> PipelineContext::FindNavigationNodeToHandleBack(const RefPtr<UINode>& node)
+RefPtr<FrameNodeBase> PipelineContext::FindNavigationNodeToHandleBack(const RefPtr<UINode>& node)
 {
 #ifdef NAVIGATION_SUPPORTED
     CHECK_NULL_RETURN(node, nullptr);
     const auto& children = node->GetChildren();
     for (auto iter = children.rbegin(); iter != children.rend(); ++iter) {
         auto& child = *iter;
-        auto childNode = AceType::DynamicCast<FrameNode>(child);
+        auto childNode = AceType::DynamicCast<FrameNodeBase>(child);
         if (childNode && childNode->GetLayoutProperty()) {
             auto property = childNode->GetLayoutProperty();
             if (property->GetVisibilityValue(VisibleType::VISIBLE) != VisibleType::VISIBLE || !childNode->IsActive()) {
@@ -2007,7 +2048,7 @@ void PipelineContext::OnAxisEvent(const AxisEvent& event)
     OnAxisEvent(event, rootNode_);
 }
 
-void PipelineContext::OnTouchEvent(const TouchEvent& point, const RefPtr<FrameNode>& node, bool isSubPipe)
+void PipelineContext::OnTouchEvent(const TouchEvent& point, const RefPtr<FrameNodeBase>& node, bool isSubPipe)
 {
     CHECK_RUN_ON(UI);
 
@@ -2072,7 +2113,9 @@ void PipelineContext::OnTouchEvent(const TouchEvent& point, const RefPtr<FrameNo
         touchRestrict.touchEvent = point;
         touchRestrict.inputEventType = InputEventType::TOUCH_SCREEN;
 
-        eventManager_->TouchTest(scalePoint, node, touchRestrict, GetPluginEventOffset(), viewScale_, isSubPipe);
+        auto helper = GetPipelineFrameNodeHelper();
+        CHECK_NULL_VOID(helper);
+        helper->TouchTest(*eventManager_, scalePoint, node, touchRestrict, GetPluginEventOffset(), viewScale_, isSubPipe);
         if (!touchRestrict.childTouchTestList.empty()) {
             scalePoint.childTouchTestList = touchRestrict.childTouchTestList;
         }
@@ -2103,7 +2146,9 @@ void PipelineContext::OnTouchEvent(const TouchEvent& point, const RefPtr<FrameNo
                     }
                 }
                 auto exclusiveRecognizer = AceType::MakeRefPtr<ExclusiveRecognizer>(std::move(combined));
-                exclusiveRecognizer->AttachFrameNode(node);
+                auto frameNodeHelper = GetPipelineFrameNodeHelper();
+                CHECK_NULL_VOID(frameNodeHelper);
+                frameNodeHelper->AttachFrameNode(exclusiveRecognizer, node);
                 exclusiveRecognizer->BeginReferee(scalePoint.id);
                 touchTestResults_[point.id].emplace_back(exclusiveRecognizer);
                 eventManager_->touchTestResults_ = touchTestResults_;
@@ -2148,7 +2193,9 @@ void PipelineContext::OnTouchEvent(const TouchEvent& point, const RefPtr<FrameNo
     // Currently, SetupRootElement is executed later than InitializeCallback in AceContainer.
     // We need to check whether accessibilityManagerNG_ is created.
     if (accessibilityManagerNG_ != nullptr) {
-        accessibilityManagerNG_->HandleAccessibilityHoverEvent(node, scalePoint);
+        auto helper = GetPipelineFrameNodeHelper();
+        CHECK_NULL_VOID(helper);
+        helper->HandleAccessibilityHoverEvent(*accessibilityManagerNG_, node, scalePoint);
     }
 
     if (scalePoint.type == TouchType::MOVE) {
@@ -2252,7 +2299,7 @@ void PipelineContext::CompensateTouchMoveEvent(const TouchEvent& event)
     }
 }
 
-void PipelineContext::ResetDraggingStatus(const TouchEvent& touchPoint, const RefPtr<FrameNode>& node)
+void PipelineContext::ResetDraggingStatus(const TouchEvent& touchPoint, const RefPtr<FrameNodeBase>& node)
 {
     auto manager = GetDragDropManager();
     CHECK_NULL_VOID(manager);
@@ -2287,12 +2334,12 @@ void PipelineContext::RegisterDumpInfoListener(const std::function<void(const st
     dumpListeners_.push_back(callback);
 }
 
-bool PipelineContext::DumpPageViewData(const RefPtr<FrameNode>& node, RefPtr<ViewDataWrap> viewDataWrap,
+bool PipelineContext::DumpPageViewData(const RefPtr<FrameNodeBase>& node, RefPtr<ViewDataWrap> viewDataWrap,
     bool skipSubAutoFillContainer, bool needsRecordData)
 {
     CHECK_NULL_RETURN(viewDataWrap, false);
-    RefPtr<FrameNode> pageNode = nullptr;
-    RefPtr<FrameNode> dumpNode = nullptr;
+    RefPtr<FrameNodeBase> dumpNode = nullptr;
+    RefPtr<FrameNodeBase> pageNode = nullptr;
     if (node == nullptr) {
         if (stageManager_) {
             pageNode = stageManager_->GetLastPage();
@@ -2309,11 +2356,11 @@ bool PipelineContext::DumpPageViewData(const RefPtr<FrameNode>& node, RefPtr<Vie
         return true;
     }
     CHECK_NULL_RETURN(pageNode, false);
-    auto pagePattern = pageNode->GetPattern<NG::PagePattern>();
-    CHECK_NULL_RETURN(pagePattern, false);
-    auto pageInfo = pagePattern->GetPageInfo();
-    CHECK_NULL_RETURN(pageInfo, false);
-    viewDataWrap->SetPageUrl(pageInfo->GetPageUrl());
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_RETURN(helper, false);
+    auto pageUrl = helper->GetPageUrl(pageNode);
+    CHECK_NULL_RETURN(!pageUrl.empty(), false);
+    viewDataWrap->SetPageUrl(pageUrl);
     return true;
 }
 
@@ -2333,7 +2380,7 @@ void PipelineContext::NotifyFillRequestSuccess(AceAutoFillType autoFillType, Ref
         if (item == nullptr) {
             continue;
         }
-        auto frameNode = DynamicCast<FrameNode>(ElementRegister::GetInstance()->GetUINodeById(item->GetId()));
+        auto frameNode = DynamicCast<FrameNodeBase>(ElementRegister::GetInstance()->GetUINodeById(item->GetId()));
         if (frameNode == nullptr) {
             TAG_LOGW(AceLogTag::ACE_AUTO_FILL, "frameNode is not found, id=%{public}d", item->GetId());
             continue;
@@ -2343,7 +2390,7 @@ void PipelineContext::NotifyFillRequestSuccess(AceAutoFillType autoFillType, Ref
 }
 
 void PipelineContext::NotifyFillRequestFailed(
-    RefPtr<FrameNode> node, int32_t errCode, const std::string& fillContent, bool isPopup)
+    RefPtr<FrameNodeBase> node, int32_t errCode, const std::string& fillContent, bool isPopup)
 {
     CHECK_NULL_VOID(node);
     node->NotifyFillRequestFailed(errCode, fillContent, isPopup);
@@ -2544,7 +2591,7 @@ void PipelineContext::FlushTouchEvents()
     }
 }
 
-void PipelineContext::OnAccessibilityHoverEvent(const TouchEvent& point, const RefPtr<NG::FrameNode>& node)
+void PipelineContext::OnAccessibilityHoverEvent(const TouchEvent& point, const RefPtr<NG::FrameNodeBase>& node)
 {
     CHECK_RUN_ON(UI);
     auto scaleEvent = point.CreateScalePoint(viewScale_);
@@ -2559,19 +2606,23 @@ void PipelineContext::OnAccessibilityHoverEvent(const TouchEvent& point, const R
     }
     auto targerNode = node ? node : rootNode_;
     if (accessibilityManagerNG_ != nullptr) {
-        accessibilityManagerNG_->HandleAccessibilityHoverEvent(targerNode, scaleEvent);
+        auto helper = GetPipelineFrameNodeHelper();
+        CHECK_NULL_VOID(helper);
+        helper->HandleAccessibilityHoverEvent(*accessibilityManagerNG_, targerNode, scaleEvent);
     }
     TouchRestrict touchRestrict { TouchRestrict::NONE };
     touchRestrict.sourceType = scaleEvent.sourceType;
     // use mouse to collect accessibility hover target
     touchRestrict.hitTestType = SourceType::MOUSE;
     touchRestrict.inputEventType = InputEventType::TOUCH_SCREEN;
-    eventManager_->AccessibilityHoverTest(scaleEvent, targerNode, touchRestrict);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->AccessibilityHoverTest(*eventManager_, scaleEvent, targerNode, touchRestrict);
     eventManager_->DispatchAccessibilityHoverEventNG(scaleEvent);
     RequestFrame();
 }
 
-void PipelineContext::OnMouseEvent(const MouseEvent& event, const RefPtr<FrameNode>& node)
+void PipelineContext::OnMouseEvent(const MouseEvent& event, const RefPtr<FrameNodeBase>& node)
 {
     CHECK_RUN_ON(UI);
     if (!lastMouseEvent_) {
@@ -2626,11 +2677,13 @@ void PipelineContext::OnMouseEvent(const MouseEvent& event, const RefPtr<FrameNo
     touchRestrict.sourceType = event.sourceType;
     touchRestrict.hitTestType = SourceType::MOUSE;
     touchRestrict.inputEventType = InputEventType::MOUSE_BUTTON;
-    eventManager_->MouseTest(scaleEvent, node, touchRestrict);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->MouseTest(*eventManager_, scaleEvent, node, touchRestrict);
     eventManager_->DispatchMouseEventNG(scaleEvent);
     eventManager_->DispatchMouseHoverEventNG(scaleEvent);
     eventManager_->DispatchMouseHoverAnimationNG(scaleEvent);
-    accessibilityManagerNG_->HandleAccessibilityHoverEvent(node, scaleEvent);
+    helper->HandleAccessibilityHoverEvent(*accessibilityManagerNG_, node, scaleEvent);
     RequestFrame();
 }
 
@@ -2666,7 +2719,9 @@ void PipelineContext::FlushMouseEvent()
     touchRestrict.sourceType = event.sourceType;
     touchRestrict.hitTestType = SourceType::MOUSE;
     touchRestrict.inputEventType = InputEventType::MOUSE_BUTTON;
-    eventManager_->MouseTest(scaleEvent, rootNode_, touchRestrict);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->MouseTest(*eventManager_, scaleEvent, rootNode_, touchRestrict);
     eventManager_->DispatchMouseEventNG(scaleEvent);
     eventManager_->DispatchMouseHoverEventNG(scaleEvent);
     eventManager_->DispatchMouseHoverAnimationNG(scaleEvent);
@@ -2707,7 +2762,7 @@ MouseEvent ConvertAxisToMouse(const AxisEvent& event)
     return result;
 }
 
-void PipelineContext::OnAxisEvent(const AxisEvent& event, const RefPtr<FrameNode>& node)
+void PipelineContext::OnAxisEvent(const AxisEvent& event, const RefPtr<FrameNodeBase>& node)
 {
     auto scaleEvent = event.CreateScaleEvent(viewScale_);
 
@@ -2721,7 +2776,9 @@ void PipelineContext::OnAxisEvent(const AxisEvent& event, const RefPtr<FrameNode
             touchRestrict.inputEventType = InputEventType::AXIS;
             // If received rotate event, no need to touchtest.
             if (!event.isRotationEvent) {
-                eventManager_->TouchTest(scaleEvent, node, touchRestrict);
+                auto helper = GetPipelineFrameNodeHelper();
+                CHECK_NULL_VOID(helper);
+                helper->TouchTest(*eventManager_, scaleEvent, node, touchRestrict);
             }
         }
         eventManager_->DispatchTouchEvent(scaleEvent);
@@ -2731,7 +2788,9 @@ void PipelineContext::OnAxisEvent(const AxisEvent& event, const RefPtr<FrameNode
     }
 
     if (event.action == AxisAction::BEGIN || event.action == AxisAction::UPDATE) {
-        eventManager_->AxisTest(scaleEvent, node);
+        auto helper = GetPipelineFrameNodeHelper();
+        CHECK_NULL_VOID(helper);
+        helper->AxisTest(*eventManager_, scaleEvent, node);
         eventManager_->DispatchAxisEventNG(scaleEvent);
     }
 
@@ -2750,7 +2809,7 @@ void PipelineContext::AddVisibleAreaChangeNode(const int32_t nodeId)
     onVisibleAreaChangeNodeIds_.emplace(nodeId);
 }
 
-void PipelineContext::AddVisibleAreaChangeNode(const RefPtr<FrameNode>& node, const std::vector<double>& ratios,
+void PipelineContext::AddVisibleAreaChangeNode(const RefPtr<FrameNodeBase>& node, const std::vector<double>& ratios,
     const VisibleRatioCallback& callback, bool isUserCallback, bool isCalculateInnerClip)
 {
     CHECK_NULL_VOID(node);
@@ -2776,9 +2835,11 @@ void PipelineContext::HandleVisibleAreaChangeEvent(uint64_t nanoTimestamp)
     if (onVisibleAreaChangeNodeIds_.empty()) {
         return;
     }
-    auto nodes = FrameNode::GetNodesById(onVisibleAreaChangeNodeIds_);
-    for (auto&& frameNode : nodes) {
-        frameNode->TriggerVisibleAreaChangeCallback(nanoTimestamp);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    auto nodes = helper->GetFrameNodesById(onVisibleAreaChangeNodeIds_);
+    for (auto&& node : nodes) {
+        node->TriggerVisibleAreaChangeCallback(nanoTimestamp);
     }
 }
 
@@ -2805,9 +2866,11 @@ void PipelineContext::HandleOnAreaChangeEvent(uint64_t nanoTimestamp)
     if (onAreaChangeNodeIds_.empty()) {
         return;
     }
-    auto nodes = FrameNode::GetNodesById(onAreaChangeNodeIds_);
-    for (auto&& frameNode : nodes) {
-        frameNode->TriggerOnAreaChangeCallback(nanoTimestamp);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    auto nodes = helper->GetFrameNodesById(onAreaChangeNodeIds_);
+    for (auto&& node : nodes) {
+        node->TriggerOnAreaChangeCallback(nanoTimestamp);
     }
     UpdateFormLinkInfos();
 }
@@ -2883,11 +2946,11 @@ void PipelineContext::ContainerModalUnFocus()
         return;
     }
     CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+    auto containerNode = GetFirstFrameNodeChild(rootNode_);
     CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->OnWindowForceUnfocused();
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->ContainerModalUnFocus(containerNode);
 #endif
 }
 
@@ -2898,11 +2961,11 @@ void PipelineContext::ShowContainerTitle(bool isShow, bool hasDeco, bool needUpd
         return;
     }
     CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+    auto containerNode = GetFirstFrameNodeChild(rootNode_);
     CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->ShowTitle(isShow, hasDeco, needUpdate);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->ShowContainerTitle(containerNode, isShow, hasDeco, needUpdate);
     isShowTitle_ = isShow && hasDeco;
 #endif
 }
@@ -2914,11 +2977,11 @@ void PipelineContext::UpdateTitleInTargetPos(bool isShow, int32_t height)
         return;
     }
     CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+    auto containerNode = GetFirstFrameNodeChild(rootNode_);
     CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPatternEnhance>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->UpdateTitleInTargetPos(isShow, height);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->UpdateTitleInTargetPos(containerNode, isShow, height);
 #endif
 }
 
@@ -2967,11 +3030,11 @@ void PipelineContext::SetAppTitle(const std::string& title)
         return;
     }
     CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+    auto containerNode = GetFirstFrameNodeChild(rootNode_);
     CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SetAppTitle(title);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->SetAppTitle(containerNode, title);
 #endif
 }
 
@@ -2982,11 +3045,11 @@ void PipelineContext::SetAppIcon(const RefPtr<PixelMap>& icon)
         return;
     }
     CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+    auto containerNode = GetFirstFrameNodeChild(rootNode_);
     CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SetAppIcon(icon);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->SetAppIcon(containerNode, icon);
 #endif
 }
 
@@ -3207,7 +3270,7 @@ void PipelineContext::RequireSummary()
 }
 
 void PipelineContext::OnDragEvent(
-    const PointerEvent& pointerEvent, DragEventAction action, const RefPtr<NG::FrameNode>& node)
+    const PointerEvent& pointerEvent, DragEventAction action, const RefPtr<NG::FrameNodeBase>& node)
 {
     auto manager = GetDragDropManager();
     CHECK_NULL_VOID(manager);
@@ -3239,14 +3302,16 @@ void PipelineContext::OnDragEvent(
         TAG_LOGI(AceLogTag::ACE_DRAG, "start drag, current windowId is %{public}d", container->GetWindowId());
     }
     extraInfo = manager->GetExtraInfo();
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
     if (action == DragEventAction::DRAG_EVENT_END) {
-        manager->OnDragEnd(pointerEvent, extraInfo, node);
+        helper->OnDragEnd(*manager, pointerEvent, extraInfo, node);
         return;
     }
     if (action == DragEventAction::DRAG_EVENT_MOVE) {
         manager->DoDragMoveAnimate(pointerEvent);
     }
-    manager->OnDragMove(pointerEvent, extraInfo, node);
+    helper->OnDragMove(*manager, pointerEvent, extraInfo, node);
 }
 
 void PipelineContext::AddNodesToNotifyMemoryLevel(int32_t nodeId)
@@ -3457,7 +3522,7 @@ std::unique_ptr<JsonValue> PipelineContext::GetStoredNodeInfo()
     return jsonNodeInfo;
 }
 
-void PipelineContext::StoreNode(int32_t restoreId, const WeakPtr<FrameNode>& node)
+void PipelineContext::StoreNode(int32_t restoreId, const WeakPtr<FrameNodeBase>& node)
 {
     auto ret = storeNode_.try_emplace(restoreId, node);
     if (!ret.second) {
@@ -3484,11 +3549,11 @@ void PipelineContext::SetContainerButtonHide(bool hideSplit, bool hideMaximize, 
         return;
     }
     CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+    auto containerNode = GetFirstFrameNodeChild(rootNode_);
     CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SetContainerButtonHide(hideSplit, hideMaximize, hideMinimize);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->SetContainerButtonHide(containerNode, hideSplit, hideMaximize, hideMinimize);
 #endif
 }
 
@@ -3523,11 +3588,11 @@ void PipelineContext::SetCloseButtonStatus(bool isEnabled)
         return;
     }
     CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetChildren().front());
+    auto containerNode = GetFirstFrameNodeChild(rootNode_);
     CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SetCloseButtonStatus(isEnabled);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->SetCloseButtonStatus(containerNode, isEnabled);
 #endif
 }
 
@@ -3555,13 +3620,13 @@ void PipelineContext::HandleSubwindow(bool isShow)
 }
 
 void PipelineContext::AddIsFocusActiveUpdateEvent(
-    const RefPtr<FrameNode>& node, const std::function<void(bool)>& eventCallback)
+    const RefPtr<FrameNodeBase>& node, const std::function<void(bool)>& eventCallback)
 {
     CHECK_NULL_VOID(node);
     isFocusActiveUpdateEvents_.insert_or_assign(node->GetId(), eventCallback);
 }
 
-void PipelineContext::RemoveIsFocusActiveUpdateEvent(const RefPtr<FrameNode>& node)
+void PipelineContext::RemoveIsFocusActiveUpdateEvent(const RefPtr<FrameNodeBase>& node)
 {
     CHECK_NULL_VOID(node);
     auto iter = isFocusActiveUpdateEvents_.find(node->GetId());
@@ -3588,7 +3653,7 @@ std::shared_ptr<NavigationController> PipelineContext::GetNavigationController(c
 }
 #endif
 
-void PipelineContext::AddOrReplaceNavigationNode(const std::string& id, const WeakPtr<FrameNode>& node)
+void PipelineContext::AddOrReplaceNavigationNode(const std::string& id, const WeakPtr<FrameNodeBase>& node)
 {
 #ifdef NAVIGATION_SUPPORTED
     std::lock_guard lock(navigationMutex_);
@@ -3695,11 +3760,11 @@ void PipelineContext::SetContainerModalTitleVisible(bool customTitleSettedShow, 
         return;
     }
     CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
+    auto containerNode = GetFirstFrameNodeChild(rootNode_);
     CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SetContainerModalTitleVisible(customTitleSettedShow, floatingTitleSettedShow);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->SetContainerModalTitleVisible(containerNode, customTitleSettedShow, floatingTitleSettedShow);
     customTitleSettedShow_ = customTitleSettedShow;
 #endif
 }
@@ -3711,11 +3776,11 @@ void PipelineContext::SetContainerModalTitleHeight(int32_t height)
         return;
     }
     CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
+    auto containerNode = GetFirstFrameNodeChild(rootNode_);
     CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SetContainerModalTitleHeight(height);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->SetContainerModalTitleHeight(containerNode, height);
 #endif
 }
 
@@ -3726,22 +3791,22 @@ int32_t PipelineContext::GetContainerModalTitleHeight()
         return -1;
     }
     CHECK_NULL_RETURN(rootNode_, -1);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
+    auto containerNode = GetFirstFrameNodeChild(rootNode_);
     CHECK_NULL_RETURN(containerNode, -1);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_RETURN(containerPattern, -1);
-    return containerPattern->GetContainerModalTitleHeight();
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_RETURN(helper, -1);
+    return helper->GetContainerModalTitleHeight(containerNode);
 #endif
 }
 
-RefPtr<FrameNode> PipelineContext::GetContainerModalNode()
+RefPtr<FrameNodeBase> PipelineContext::GetContainerModalNode()
 {
 #ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return nullptr;
     }
     CHECK_NULL_RETURN(rootNode_, nullptr);
-    return AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
+    return GetFirstFrameNodeChild(rootNode_);
 #else
     return nullptr;
 #endif
@@ -3763,7 +3828,9 @@ Dimension PipelineContext::GetCustomTitleHeight()
 #ifdef CONTAINER_MODAL_SUPPORTED
     auto containerModal = GetContainerModalNode();
     CHECK_NULL_RETURN(containerModal, Dimension());
-    return containerModal->GetPattern<ContainerModalPattern>()->GetCustomTitleHeight();
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_RETURN(helper, Dimension());
+    return helper->GetCustomTitleHeight(containerModal);
 #endif
 }
 
@@ -3774,11 +3841,11 @@ bool PipelineContext::GetContainerModalButtonsRect(RectF& containerModal, RectF&
         return false;
     }
     CHECK_NULL_RETURN(rootNode_, false);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
+    auto containerNode = GetFirstFrameNodeChild(rootNode_);
     CHECK_NULL_RETURN(containerNode, false);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_RETURN(containerPattern, false);
-    return containerPattern->GetContainerModalButtonsRect(containerModal, buttons);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_RETURN(helper, false);
+    return helper->GetContainerModalButtonsRect(containerNode, containerModal, buttons);
 #else
     return false;
 #endif
@@ -3792,11 +3859,11 @@ void PipelineContext::SubscribeContainerModalButtonsRectChange(
         return;
     }
     CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
+    auto containerNode = GetFirstFrameNodeChild(rootNode_);
     CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->SubscribeContainerModalButtonsRectChange(std::move(callback));
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->SubscribeContainerModalButtonsRectChange(containerNode, std::move(callback));
 #endif
 }
 
@@ -3807,11 +3874,11 @@ void PipelineContext::GetWindowPaintRectWithoutMeasureAndLayout(RectInt& rect)
         return;
     }
     CHECK_NULL_VOID(rootNode_);
-    auto containerNode = AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
+    auto containerNode = GetFirstFrameNodeChild(rootNode_);
     CHECK_NULL_VOID(containerNode);
-    auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
-    CHECK_NULL_VOID(containerPattern);
-    containerPattern->GetWindowPaintRectWithoutMeasureAndLayout(rect);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->GetWindowPaintRectWithoutMeasureAndLayout(containerNode, rect);
 #endif
 }
 
@@ -3886,7 +3953,7 @@ void PipelineContext::SetOverlayNodePositions(std::vector<Ace::RectF> rects)
     overlayNodePositions_ = rects;
 }
 
-void PipelineContext::SetCallBackNode(const WeakPtr<NG::FrameNode>& node)
+void PipelineContext::SetCallBackNode(const WeakPtr<NG::FrameNodeBase>& node)
 {
     auto frameNode = node.Upgrade();
     CHECK_NULL_VOID(frameNode);
@@ -4035,7 +4102,7 @@ void PipelineContext::FlushFrameCallback(uint64_t nanoTimestamp)
     }
 }
 
-void PipelineContext::AddFrameNodeChangeListener(const WeakPtr<FrameNode>& node)
+void PipelineContext::AddFrameNodeChangeListener(const WeakPtr<FrameNodeBase>& node)
 {
     CHECK_NULL_VOID(node.Upgrade());
     if (std::find(changeInfoListeners_.begin(), changeInfoListeners_.end(), node) == changeInfoListeners_.end()) {
@@ -4049,10 +4116,10 @@ void PipelineContext::RemoveFrameNodeChangeListener(int32_t nodeId)
         return;
     }
     changeInfoListeners_.remove_if(
-        [nodeId](const WeakPtr<FrameNode>& node) { return !node.Upgrade() || nodeId == node.Upgrade()->GetId(); });
+        [nodeId](const WeakPtr<FrameNodeBase>& node) { return !node.Upgrade() || nodeId == node.Upgrade()->GetId(); });
 }
 
-bool PipelineContext::AddChangedFrameNode(const WeakPtr<FrameNode>& node)
+bool PipelineContext::AddChangedFrameNode(const WeakPtr<FrameNodeBase>& node)
 {
     CHECK_NULL_RETURN(node.Upgrade(), false);
     if (changeInfoListeners_.empty() || !node.Upgrade()->IsOnMainTree()) {
@@ -4070,7 +4137,7 @@ void PipelineContext::RemoveChangedFrameNode(int32_t nodeId)
         return;
     }
     changedNodes_.remove_if(
-        [nodeId](const WeakPtr<FrameNode>& node) { return !node.Upgrade() || nodeId == node.Upgrade()->GetId(); });
+        [nodeId](const WeakPtr<FrameNodeBase>& node) { return !node.Upgrade() || nodeId == node.Upgrade()->GetId(); });
 }
 
 void PipelineContext::FlushNodeChangeFlag()

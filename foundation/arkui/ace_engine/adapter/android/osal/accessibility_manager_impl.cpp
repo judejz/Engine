@@ -23,6 +23,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/utils.h"
 #include "core/accessibility/accessibility_utils.h"
+#include "core/components_ng/base/frame_node.h"
 #include "core/pipeline/pipeline_base.h"
 
 namespace Keels::Ace::Framework {
@@ -353,7 +354,7 @@ void AccessibilityManagerImpl::DumpTree(int32_t depth, int64_t nodeID, bool isDu
     auto pipeline = context_.Upgrade();
     CHECK_NULL_VOID(pipeline);
     auto ngPipeline = AceType::DynamicCast<NG::PipelineContext>(pipeline);
-    auto rootNode = ngPipeline->GetRootElement();
+    auto rootNode = AceType::DynamicCast<NG::FrameNode>(ngPipeline->GetRootElement());
     CHECK_NULL_VOID(rootNode);
     nodeID = rootNode->GetAccessibilityId();
     auto stageManager = ngPipeline->GetStageManager();
@@ -439,7 +440,7 @@ bool AccessibilityManagerImpl::GetAllComponents(NodeId nodeID, Keels::Ace::Platf
     auto pipeline = context_.Upgrade();
     CHECK_NULL_RETURN(pipeline, false);
     auto ngPipeline = AceType::DynamicCast<NG::PipelineContext>(pipeline);
-    auto rootNode = ngPipeline->GetRootElement();
+    auto rootNode = AceType::DynamicCast<NG::FrameNode>(ngPipeline->GetRootElement());
     CHECK_NULL_RETURN(rootNode, false);
     nodeID = rootNode->GetAccessibilityId();
     auto stageManager = ngPipeline->GetStageManager();
@@ -457,7 +458,7 @@ RefPtr<PixelMap> AccessibilityManagerImpl::GetPixelMapByComponentInfo(
     auto pipeline = context_.Upgrade();
     CHECK_NULL_RETURN(pipeline, nullptr);
     auto ngPipeline = AceType::DynamicCast<NG::PipelineContext>(pipeline);
-    auto rootNode = ngPipeline->GetRootElement();
+    auto rootNode = AceType::DynamicCast<NG::FrameNode>(ngPipeline->GetRootElement());
     CHECK_NULL_RETURN(rootNode, nullptr);
     auto node = GetInspectorByComponentInfo(rootNode, componentInfo);
     CHECK_NULL_RETURN(node, nullptr);
@@ -521,7 +522,7 @@ bool AccessibilityManagerImpl::ExecuteActionNG(int32_t elementId, AceAction acti
     auto ngPipeline = AceType::DynamicCast<NG::PipelineContext>(context);
     CHECK_NULL_RETURN(ngPipeline, result);
     ContainerScope instance(ngPipeline->GetInstanceId());
-    auto frameNode = GetInspectorById(ngPipeline->GetRootElement(), elementId);
+    auto frameNode = GetInspectorById(AceType::DynamicCast<NG::FrameNode>(ngPipeline->GetRootElement()), elementId);
     CHECK_NULL_RETURN(frameNode, result);
 
     switch (action) {
@@ -554,7 +555,7 @@ RefPtr<NG::FrameNode> AccessibilityManagerImpl::FindNodeFromPipeline(
     CHECK_NULL_RETURN(pipeline, nullptr);
 
     auto ngPipeline = AceType::DynamicCast<NG::PipelineContext>(pipeline);
-    auto rootNode = ngPipeline->GetRootElement();
+    auto rootNode = AceType::DynamicCast<NG::FrameNode>(ngPipeline->GetRootElement());
     CHECK_NULL_RETURN(rootNode, nullptr);
 
     NodeId nodeId = elementId;

@@ -16,14 +16,23 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 #include "core/common/container.h"
-#include "core/common/ime/input_method_manager.h"
 #include "base/log/ace_tracker.h"
 #include "core/event/key_event.h"
 #include "base/log/log_wrapper.h"
+#include "core/pipeline_ng/pipeline_frame_node_helper_register.h"
 #include "core/pipeline_ng/pipeline_focus_helper.h"
 #include "core/pipeline_ng/pipeline_focus_helper_register.h"
 
 namespace Keels::Ace::NG {
+namespace {
+
+RefPtr<PipelineFrameNodeHelper> GetPipelineFrameNodeHelper()
+{
+    return PipelineFrameNodeHelperRegister::GetInstance()->CreatePipelineFrameNodeHelper();
+}
+
+} // namespace
+
 const RefPtr<PipelineFocusHelper>& PipelineContext::GetOrCreatePipelineFocusHelper()
 {
     if (!pipelineFocusHelper_) {
@@ -44,15 +53,17 @@ void PipelineContext::FlushFocus()
 
     FlushRequestFocus();
 
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
     auto focusNode = dirtyFocusNode_.Upgrade();
-    if (!focusNode || focusNode->GetFocusType() != FocusType::NODE) {
+    if (!focusNode || !helper->IsFocusNode(focusNode)) {
         dirtyFocusNode_.Reset();
     } else {
         FlushFocusWithNode(focusNode, false);
         return;
     }
     auto focusScope = dirtyFocusScope_.Upgrade();
-    if (!focusScope || focusScope->GetFocusType() != FocusType::SCOPE) {
+    if (!focusScope || !helper->IsFocusScope(focusScope)) {
         dirtyFocusScope_.Reset();
     } else {
         FlushFocusWithNode(focusScope, true);
@@ -63,7 +74,7 @@ void PipelineContext::FlushFocus()
     focusHelper->WindowFocusMoveEnd();
 }
 
-void PipelineContext::FlushFocusWithNode(RefPtr<FrameNode> focusNode, bool isScope)
+void PipelineContext::FlushFocusWithNode(RefPtr<FrameNodeBase> focusNode, bool isScope)
 {
     auto focusHelper = GetOrCreatePipelineFocusHelper();
     CHECK_NULL_VOID(focusHelper);
@@ -145,21 +156,25 @@ bool PipelineContext::TriggerKeyEventDispatch(const KeyEvent& event)
     auto focusHelper = GetOrCreatePipelineFocusHelper();
     CHECK_NULL_RETURN(focusHelper, false);
     auto curEntryFocusViewFrame = focusHelper->GetCurrentFocusViewTarget();
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_RETURN(helper, false);
     if (event.isPreIme) {
-        return eventManager_->DispatchKeyEventNG(event, curEntryFocusViewFrame);
+        return helper->DispatchKeyEventNG(*eventManager_, event, curEntryFocusViewFrame);
     }
 
     if (!IsSkipShortcutAndFocusMove() && DispatchTabKey(event)) {
         return true;
     }
-    return eventManager_->DispatchKeyEventNG(event, curEntryFocusViewFrame);
+    return helper->DispatchKeyEventNG(*eventManager_, event, curEntryFocusViewFrame);
 }
 
 bool PipelineContext::IsSkipShortcutAndFocusMove()
 {
     auto focusHelper = GetOrCreatePipelineFocusHelper();
     CHECK_NULL_RETURN(focusHelper, false);
-    return EventManager::IsSkipEventNode(focusHelper->GetCurrentFocusedFrame());
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_RETURN(helper, false);
+    return helper->IsSkipEventNode(focusHelper->GetCurrentFocusedFrame());
 }
 
 bool PipelineContext::DispatchTabKey(const KeyEvent& event)
@@ -187,7 +202,9 @@ void PipelineContext::ReDispatch(KeyEvent& keyEvent)
     if (DispatchTabKey(keyEvent)) {
         return;
     }
-    eventManager_->DispatchKeyEventNG(keyEvent, curEntryFocusViewFrame);
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    helper->DispatchKeyEventNG(*eventManager_, keyEvent, curEntryFocusViewFrame);
 }
 
 bool PipelineContext::OnKeyEvent(const KeyEvent& event)
@@ -250,11 +267,13 @@ bool PipelineContext::RequestFocus(const std::string& targetNodeId, bool isSyncR
     return parentPipelineContext->RequestFocus(targetNodeId, isSyncRequest);
 }
 
-void PipelineContext::AddDirtyFocus(const RefPtr<FrameNode>& node)
+void PipelineContext::AddDirtyFocus(const RefPtr<FrameNodeBase>& node)
 {
     CHECK_RUN_ON(UI);
     CHECK_NULL_VOID(node);
-    if (node->GetFocusType() == FocusType::NODE) {
+    auto helper = GetPipelineFrameNodeHelper();
+    CHECK_NULL_VOID(helper);
+    if (helper->IsFocusNode(node)) {
         dirtyFocusNode_ = WeakClaim(RawPtr(node));
     } else {
         dirtyFocusScope_ = WeakClaim(RawPtr(node));
@@ -262,11 +281,11 @@ void PipelineContext::AddDirtyFocus(const RefPtr<FrameNode>& node)
     RequestFrame();
 }
 
-void PipelineContext::AddDirtyRequestFocus(const RefPtr<FrameNode>& node)
+void PipelineContext::AddDirtyRequestFocus(const RefPtr<FrameNodeBase>& node)
 {
     CHECK_RUN_ON(UI);
     CHECK_NULL_VOID(node);
-    dirtyRequestFocusNode_ = WeakPtr<FrameNode>(node);
+    dirtyRequestFocusNode_ = WeakPtr<FrameNodeBase>(node);
     RequestFrame();
 }
 
@@ -283,9 +302,11 @@ void PipelineContext::RegisterFocusCallback()
 {
     auto focusHelper = pipelineFocusHelper_;
     CHECK_NULL_VOID(focusHelper);
-    focusHelper->SetFocusNodeChangeCallback([](const RefPtr<FrameNode>& node) {
+    focusHelper->SetFocusNodeChangeCallback([](const RefPtr<FrameNodeBase>& node) {
         CHECK_NULL_VOID(node);
-        InputMethodManager::GetInstance()->OnFocusNodeChange(node);
+        auto helper = PipelineFrameNodeHelperRegister::GetInstance()->CreatePipelineFrameNodeHelper();
+        CHECK_NULL_VOID(helper);
+        helper->NotifyFocusNodeChangeForInputMethod(node);
     });
 }
 

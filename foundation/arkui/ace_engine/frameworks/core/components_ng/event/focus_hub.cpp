@@ -347,7 +347,7 @@ void FocusHub::RemoveSelf(BlurReason reason)
     CHECK_NULL_VOID(frameNode);
     auto focusView = frameNode->GetPattern<FocusView>();
     auto* pipeline = frameNode->GetContext();
-    auto screenNode = pipeline ? pipeline->GetScreenNode() : nullptr;
+    auto screenNode = pipeline ? AceType::DynamicCast<NG::FrameNode>(pipeline->GetScreenNode()) : nullptr;
     auto screenFocusHub = screenNode ? screenNode->GetFocusHub() : nullptr;
     auto parent = GetParentFocusHub();
     if (parent && parent != screenFocusHub && !focusView) {

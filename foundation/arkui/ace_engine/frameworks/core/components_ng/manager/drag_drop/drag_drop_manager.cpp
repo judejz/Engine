@@ -329,7 +329,7 @@ RefPtr<FrameNode> DragDropManager::FindDragFrameNodeByPosition(
     if (!rootNode) {
         auto pipeline = NG::PipelineContext::GetCurrentContext();
         CHECK_NULL_RETURN(pipeline, nullptr);
-        rootNode = pipeline->GetRootElement();
+        rootNode = AceType::DynamicCast<NG::FrameNode>(pipeline->GetRootElement());
     }
 
     auto result = FindTargetDropNode(rootNode, { globalX, globalY });

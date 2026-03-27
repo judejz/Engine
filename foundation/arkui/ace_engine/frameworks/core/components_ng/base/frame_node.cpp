@@ -477,7 +477,7 @@ void OhosInitializeRenderPipeline()
 
 FrameNode::FrameNode(
     const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot, bool isLayoutNode)
-    : UINode(tag, nodeId, isRoot), LayoutWrapper(WeakClaim(this)), pattern_(pattern)
+    : FrameNodeBase(tag, nodeId, isRoot), LayoutWrapper(WeakClaim(this)), pattern_(pattern)
 {
     isLayoutNode_ = isLayoutNode;
     frameProxy_ = std::make_unique<FrameProxy>(this);
@@ -1088,7 +1088,7 @@ void FrameNode::OnAttachToMainTree(bool recursive)
     }
 
     if (isPropertyDiffMarked_) {
-        context->AddDirtyPropertyNode(Claim(this));
+        context->AddDirtyPropertyNode(AceType::DynamicCast<FrameNodeBase>(Claim(this)));
     }
     if (!hasPendingRequest_) {
         return;
@@ -2075,7 +2075,7 @@ void FrameNode::MarkDirtyNode(PropertyChangeFlag extraFlag)
         }
         auto context = GetContextWithCheck();
         CHECK_NULL_VOID(context);
-        context->AddDirtyPropertyNode(Claim(this));
+        context->AddDirtyPropertyNode(AceType::DynamicCast<FrameNodeBase>(Claim(this)));
         isPropertyDiffMarked_ = true;
         return;
     }
@@ -5014,7 +5014,7 @@ void FrameNode::AddFrameNodeChangeInfoFlag(FrameNodeChangeInfoFlag changeFlag)
     if (changeInfoFlag_ == FRAME_NODE_CHANGE_INFO_NONE) {
         auto context = GetContext();
         CHECK_NULL_VOID(context);
-        if (!context->AddChangedFrameNode(WeakClaim(this))) {
+        if (!context->AddChangedFrameNode(AceType::DynamicCast<FrameNodeBase>(WeakClaim(this)))) {
             return;
         }
     }
@@ -5025,7 +5025,7 @@ void FrameNode::RegisterNodeChangeListener()
 {
     auto context = GetContext();
     CHECK_NULL_VOID(context);
-    context->AddFrameNodeChangeListener(WeakClaim(this));
+    context->AddFrameNodeChangeListener(AceType::DynamicCast<FrameNodeBase>(WeakClaim(this)));
 }
 
 void FrameNode::UnregisterNodeChangeListener()

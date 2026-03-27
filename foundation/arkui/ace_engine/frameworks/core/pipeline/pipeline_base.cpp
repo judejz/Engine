@@ -104,7 +104,7 @@ PipelineBase::~PipelineBase()
     LOG_DESTROY();
 }
 
-void PipelineBase::SetCallBackNode(const WeakPtr<NG::FrameNode>& node)
+void PipelineBase::SetCallBackNode(const WeakPtr<NG::FrameNodeBase>& node)
 {
     auto pipelineContext = NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipelineContext);

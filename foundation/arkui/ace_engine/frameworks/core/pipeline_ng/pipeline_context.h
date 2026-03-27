@@ -33,7 +33,7 @@
 #include "core/accessibility/accessibility_manager_ng.h"
 #include "core/common/frontend.h"
 #include "core/components/common/layout/constants.h"
-#include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/base/frame_node_base.h"
 #include "core/components_ng/gestures/recognizers/gesture_recognizer.h"
 #include "core/components_ng/manager/drag_drop/drag_drop_manager.h"
 #include "core/components_ng/manager/frame_rate/frame_rate_manager.h"
@@ -119,7 +119,7 @@ public:
         return focusOnNodeCallback_;
     }
 
-    const RefPtr<FrameNode>& GetRootElement() const
+    const RefPtr<FrameNodeBase>& GetRootElement() const
     {
         return rootNode_;
     }
@@ -135,13 +135,13 @@ public:
     // remove schedule task by id.
     void RemoveScheduleTask(uint32_t id) override;
 
-    void OnTouchEvent(const TouchEvent& point, const RefPtr<NG::FrameNode>& node, bool isSubPipe = false) override;
+    void OnTouchEvent(const TouchEvent& point, const RefPtr<NG::FrameNodeBase>& node, bool isSubPipe = false) override;
 
-    void OnAccessibilityHoverEvent(const TouchEvent& point, const RefPtr<NG::FrameNode>& node) override;
+    void OnAccessibilityHoverEvent(const TouchEvent& point, const RefPtr<NG::FrameNodeBase>& node) override;
 
-    void OnMouseEvent(const MouseEvent& event, const RefPtr<NG::FrameNode>& node) override;
+    void OnMouseEvent(const MouseEvent& event, const RefPtr<NG::FrameNodeBase>& node) override;
 
-    void OnAxisEvent(const AxisEvent& event, const RefPtr<NG::FrameNode>& node) override;
+    void OnAxisEvent(const AxisEvent& event, const RefPtr<NG::FrameNodeBase>& node) override;
 
     // Called by view when touch event received.
     void OnTouchEvent(const TouchEvent& point, bool isSubPipe = false) override;
@@ -173,8 +173,8 @@ public:
         return false;
     }
 
-    void OnDragEvent(
-        const PointerEvent& pointerEvent, DragEventAction action, const RefPtr<NG::FrameNode>& node = nullptr) override;
+    void OnDragEvent(const PointerEvent& pointerEvent, DragEventAction action,
+        const RefPtr<NG::FrameNodeBase>& node = nullptr) override;
 
     // Called by view when idle event.
     void OnIdle(int64_t deadline) override;
@@ -207,7 +207,7 @@ public:
     // Just register notification, no need to update callback.
     void AddVisibleAreaChangeNode(const int32_t nodeId);
 
-    void AddVisibleAreaChangeNode(const RefPtr<FrameNode>& node, const std::vector<double>& ratio,
+    void AddVisibleAreaChangeNode(const RefPtr<FrameNodeBase>& node, const std::vector<double>& ratio,
         const VisibleRatioCallback& callback, bool isUserCallback = true, bool isCalculateInnerClip = false);
     void RemoveVisibleAreaChangeNode(int32_t nodeId);
 
@@ -257,19 +257,19 @@ public:
 
     bool OnBackPressed();
 
-    RefPtr<FrameNode> FindNavigationNodeToHandleBack(const RefPtr<UINode>& node);
+    RefPtr<FrameNodeBase> FindNavigationNodeToHandleBack(const RefPtr<UINode>& node);
 
-    void AddDirtyPropertyNode(const RefPtr<FrameNode>& dirty);
+    void AddDirtyPropertyNode(const RefPtr<FrameNodeBase>& dirty);
 
     void AddDirtyCustomNode(const RefPtr<UINode>& dirtyNode);
 
-    void AddDirtyLayoutNode(const RefPtr<FrameNode>& dirty);
+    void AddDirtyLayoutNode(const RefPtr<FrameNodeBase>& dirty);
 
-    void AddLayoutNode(const RefPtr<FrameNode>& layoutNode);
+    void AddLayoutNode(const RefPtr<FrameNodeBase>& layoutNode);
 
-    void AddDirtyRenderNode(const RefPtr<FrameNode>& dirty);
+    void AddDirtyRenderNode(const RefPtr<FrameNodeBase>& dirty);
 
-    void AddDirtyFreezeNode(FrameNode* node);
+    void AddDirtyFreezeNode(FrameNodeBase* node);
 
     void AddPredictTask(PredictTask&& task);
 
@@ -337,7 +337,8 @@ public:
 
     RefPtr<AccessibilityManagerNG> GetAccessibilityManagerNG();
 
-    void SendEventToAccessibilityWithNode(const AccessibilityEvent& accessibilityEvent, const RefPtr<FrameNode>& node);
+    void SendEventToAccessibilityWithNode(
+        const AccessibilityEvent& accessibilityEvent, const RefPtr<FrameNodeBase>& node);
 
     const RefPtr<StageManager>& GetStageManager();
 
@@ -421,8 +422,9 @@ public:
 
     bool SetIsFocusActive(bool isFocusActive);
 
-    void AddIsFocusActiveUpdateEvent(const RefPtr<FrameNode>& node, const std::function<void(bool)>& eventCallback);
-    void RemoveIsFocusActiveUpdateEvent(const RefPtr<FrameNode>& node);
+    void AddIsFocusActiveUpdateEvent(
+        const RefPtr<FrameNodeBase>& node, const std::function<void(bool)>& eventCallback);
+    void RemoveIsFocusActiveUpdateEvent(const RefPtr<FrameNodeBase>& node);
 
     bool IsTabJustTriggerOnKeyEvent() const
     {
@@ -437,8 +439,8 @@ public:
     bool ChangeMouseStyle(int32_t nodeId, MouseFormat format, int32_t windowId = 0, bool isByPass = false);
 
     bool RequestFocus(const std::string& targetNodeId, bool isSyncRequest = false) override;
-    void AddDirtyFocus(const RefPtr<FrameNode>& node);
-    void AddDirtyRequestFocus(const RefPtr<FrameNode>& node);
+    void AddDirtyFocus(const RefPtr<FrameNodeBase>& node);
+    void AddDirtyRequestFocus(const RefPtr<FrameNodeBase>& node);
     void RootLostFocus(BlurReason reason = BlurReason::FOCUS_SWITCH) const;
 
     void SetContainerWindow(bool isShow) override;
@@ -452,7 +454,7 @@ public:
     void FlushMessages() override;
 
     void FlushUITasks(bool triggeredByImplicitAnimation = false) override;
-    void FlushUITaskWithSingleDirtyNode(const RefPtr<FrameNode>& node);
+    void FlushUITaskWithSingleDirtyNode(const RefPtr<FrameNodeBase>& node);
 
     void FlushAfterLayoutCallbackInImplicitAnimationTask() override;
 
@@ -574,13 +576,13 @@ public:
     // restore
     void RestoreNodeInfo(std::unique_ptr<JsonValue> nodeInfo) override;
     std::unique_ptr<JsonValue> GetStoredNodeInfo() override;
-    void StoreNode(int32_t restoreId, const WeakPtr<FrameNode>& node);
+    void StoreNode(int32_t restoreId, const WeakPtr<FrameNodeBase>& node);
     bool GetRestoreInfo(int32_t restoreId, std::string& restoreInfo);
     void RemoveStoredNode(int32_t restoreId)
     {
         storeNode_.erase(restoreId);
     }
-    void SetNeedRenderNode(const WeakPtr<FrameNode>& node);
+    void SetNeedRenderNode(const WeakPtr<FrameNodeBase>& node);
 
     void SetIgnoreViewSafeArea(bool value) override;
     void SetIsLayoutFullScreen(bool value) override;
@@ -591,18 +593,18 @@ public:
     void RegisterDumpInfoListener(const std::function<void(const std::vector<std::string>&)>& callback);
     void DumpJsInfo(const std::vector<std::string>& params) const;
 
-    bool DumpPageViewData(const RefPtr<FrameNode>& node, RefPtr<ViewDataWrap> viewDataWrap,
+    bool DumpPageViewData(const RefPtr<FrameNodeBase>& node, RefPtr<ViewDataWrap> viewDataWrap,
         bool skipSubAutoFillContainer = false, bool needsRecordData = false);
     bool CheckNeedAutoSave();
     bool CheckOverlayFocus();
     void NotifyFillRequestSuccess(AceAutoFillType autoFillType, RefPtr<ViewDataWrap> viewDataWrap);
     void NotifyFillRequestFailed(
-        RefPtr<FrameNode> node, int32_t errCode, const std::string& fillContent = "", bool isPopup = false);
+        RefPtr<FrameNodeBase> node, int32_t errCode, const std::string& fillContent = "", bool isPopup = false);
 
 #ifdef NAVIGATION_SUPPORTED
     std::shared_ptr<NavigationController> GetNavigationController(const std::string& id) override;
 #endif
-    void AddOrReplaceNavigationNode(const std::string& id, const WeakPtr<FrameNode>& node);
+    void AddOrReplaceNavigationNode(const std::string& id, const WeakPtr<FrameNodeBase>& node);
     void DeleteNavigationNode(const std::string& id);
 
     void SetJSViewActive(bool active, WeakPtr<CustomNode> custom);
@@ -623,22 +625,22 @@ public:
         }
     }
 
-    void SetScreenNode(const RefPtr<FrameNode>& node)
+    void SetScreenNode(const RefPtr<FrameNodeBase>& node)
     {
         CHECK_NULL_VOID(node);
         screenNode_ = AceType::WeakClaim(AceType::RawPtr(node));
     }
-    RefPtr<FrameNode> GetScreenNode() const
+    RefPtr<FrameNodeBase> GetScreenNode() const
     {
         return screenNode_.Upgrade();
     }
 
-    void SetFocusedWindowSceneNode(const RefPtr<FrameNode>& node)
+    void SetFocusedWindowSceneNode(const RefPtr<FrameNodeBase>& node)
     {
         CHECK_NULL_VOID(node);
         windowSceneNode_ = AceType::WeakClaim(AceType::RawPtr(node));
     }
-    RefPtr<FrameNode> GetFocusedWindowSceneNode() const
+    RefPtr<FrameNodeBase> GetFocusedWindowSceneNode() const
     {
         return windowSceneNode_.Upgrade();
     }
@@ -657,7 +659,7 @@ public:
     void OnFoldStatusChange(FoldStatus foldStatus) override;
     void OnFoldDisplayModeChange(FoldDisplayMode foldDisplayMode) override;
 
-    void UpdateCurrentActiveNode(const WeakPtr<FrameNode>& node) override
+    void UpdateCurrentActiveNode(const WeakPtr<FrameNodeBase>& node) override
     {
         activeNode_ = std::move(node);
     }
@@ -669,7 +671,7 @@ public:
         return transform_;
     }
 
-    const WeakPtr<FrameNode>& GetCurrentActiveNode() const
+    const WeakPtr<FrameNodeBase>& GetCurrentActiveNode() const
     {
         return activeNode_;
     }
@@ -744,7 +746,7 @@ public:
 
     void SetOverlayNodePositions(std::vector<Ace::RectF> rects);
 
-    static void SetCallBackNode(const WeakPtr<NG::FrameNode>& node);
+    static void SetCallBackNode(const WeakPtr<NG::FrameNodeBase>& node);
 
     std::vector<Ace::RectF> GetOverlayNodePositions();
 
@@ -809,7 +811,7 @@ public:
     void RegisterTouchEventListener(const std::shared_ptr<ITouchEventCallback>& listener);
     void UnregisterTouchEventListener(const WeakPtr<NG::Pattern>& pattern);
 
-    void SetPredictNode(const RefPtr<FrameNode>& node)
+    void SetPredictNode(const RefPtr<FrameNodeBase>& node)
     {
         predictNode_ = node;
     }
@@ -833,9 +835,9 @@ public:
         return isDensityChanged_;
     }
 
-    void AddFrameNodeChangeListener(const WeakPtr<FrameNode>& node);
+    void AddFrameNodeChangeListener(const WeakPtr<FrameNodeBase>& node);
     void RemoveFrameNodeChangeListener(int32_t nodeId);
-    bool AddChangedFrameNode(const WeakPtr<FrameNode>& node);
+    bool AddChangedFrameNode(const WeakPtr<FrameNodeBase>& node);
     void RemoveChangedFrameNode(int32_t nodeId);
 
     bool IsWindowFocused() const override
@@ -883,7 +885,7 @@ protected:
         const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr);
     void FlushPipelineWithoutAnimation() override;
     void FlushFocus();
-    void FlushFocusWithNode(RefPtr<FrameNode> focusNode, bool isScope);
+    void FlushFocusWithNode(RefPtr<FrameNodeBase> focusNode, bool isScope);
     void DispatchDisplaySync(uint64_t nanoTimestamp) override;
     void FlushAnimation(uint64_t nanoTimestamp) override;
     bool OnDumpInfo(const std::vector<std::string>& params) const override;
@@ -902,7 +904,7 @@ protected:
         const float safeHeight = 0.0f, const bool supportAvoidance = false);
     void OriginalAvoidanceLogic(
         float keyboardHeight, const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr);
-    RefPtr<FrameNode> GetContainerModalNode();
+    RefPtr<FrameNodeBase> GetContainerModalNode();
     void DoKeyboardAvoidAnimate(const KeyboardAnimationConfig& keyboardAnimationConfig, float keyboardHeight,
         const std::function<void()>& func);
 
@@ -936,7 +938,7 @@ private:
 
     void RegisterRootEvent();
 
-    void ResetDraggingStatus(const TouchEvent& touchPoint, const RefPtr<FrameNode>& node = nullptr);
+    void ResetDraggingStatus(const TouchEvent& touchPoint, const RefPtr<FrameNodeBase>& node = nullptr);
 
     void CompensateTouchMoveEvent(const TouchEvent& event);
 
@@ -988,8 +990,8 @@ private:
 
     std::unordered_map<uint32_t, WeakPtr<ScheduleTask>> scheduleTasks_;
 
-    std::list<WeakPtr<FrameNode>> dirtyFreezeNode_;                                  // used in freeze feature.
-    std::set<RefPtr<FrameNode>, NodeCompare<RefPtr<FrameNode>>> dirtyPropertyNodes_; // used in node api.
+    std::list<WeakPtr<FrameNodeBase>> dirtyFreezeNode_;                                  // used in freeze feature.
+    std::set<RefPtr<FrameNodeBase>, NodeCompare<RefPtr<FrameNodeBase>>> dirtyPropertyNodes_; // used in node api.
     std::set<RefPtr<UINode>, NodeCompare<RefPtr<UINode>>> dirtyNodes_;
     std::list<std::function<void()>> buildFinishCallbacks_;
 
@@ -1006,11 +1008,11 @@ private:
 
     std::vector<std::function<void(const std::vector<std::string>&)>> dumpListeners_;
 
-    RefPtr<FrameNode> rootNode_;
+    RefPtr<FrameNodeBase> rootNode_;
 
     int32_t curFocusNodeId_ = -1;
 
-    std::set<WeakPtr<FrameNode>> needRenderNode_;
+    std::set<WeakPtr<FrameNodeBase>> needRenderNode_;
 
     int32_t callbackId_ = 0;
     SurfaceChangedCallbackMap surfaceChangedCallbackMap_;
@@ -1020,7 +1022,7 @@ private:
     TransformHintChangedCallbackMap transformHintChangedCallbackMap_;
 
     bool isOnAreaChangeNodesCacheVaild_ = false;
-    std::vector<FrameNode*> onAreaChangeNodesCache_;
+    std::vector<FrameNodeBase*> onAreaChangeNodesCache_;
     std::unordered_set<int32_t> onAreaChangeNodeIds_;
     std::unordered_set<int32_t> onVisibleAreaChangeNodeIds_;
 
@@ -1040,11 +1042,11 @@ private:
     RefPtr<PrivacySensitiveManager> privacySensitiveManager_ = MakeRefPtr<PrivacySensitiveManager>();
     Rect displayAvailableRect_;
     std::unordered_map<size_t, TouchTestResult> touchTestResults_;
-    WeakPtr<FrameNode> dirtyFocusNode_;
-    WeakPtr<FrameNode> dirtyFocusScope_;
-    WeakPtr<FrameNode> dirtyRequestFocusNode_;
-    WeakPtr<FrameNode> screenNode_;
-    WeakPtr<FrameNode> windowSceneNode_;
+    WeakPtr<FrameNodeBase> dirtyFocusNode_;
+    WeakPtr<FrameNodeBase> dirtyFocusScope_;
+    WeakPtr<FrameNodeBase> dirtyRequestFocusNode_;
+    WeakPtr<FrameNodeBase> screenNode_;
+    WeakPtr<FrameNodeBase> windowSceneNode_;
     uint32_t nextScheduleTaskId_ = 0;
     int32_t mouseStyleNodeId_ = -1;
     uint64_t resampleTimeStamp_ = 0;
@@ -1061,13 +1063,13 @@ private:
     bool isWindowSceneConsumed_ = false;
     bool isDensityChanged_ = false;
     bool isBeforeDragHandleAxis_ = false;
-    WeakPtr<FrameNode> activeNode_;
+    WeakPtr<FrameNodeBase> activeNode_;
     std::unique_ptr<MouseEvent> lastMouseEvent_;
     bool isWindowAnimation_ = false;
     bool prevKeyboardAvoidMode_ = false;
     bool isFreezeFlushMessage_ = false;
 
-    RefPtr<FrameNode> focusNode_;
+    RefPtr<FrameNodeBase> focusNode_;
     std::function<void()> focusOnNodeCallback_;
     std::function<void()> dragWindowVisibleCallback_;
 
@@ -1075,7 +1077,7 @@ private:
     std::optional<bool> windowFocus_;
     std::optional<bool> windowShow_;
 
-    std::unordered_map<int32_t, WeakPtr<FrameNode>> storeNode_;
+    std::unordered_map<int32_t, WeakPtr<FrameNodeBase>> storeNode_;
     std::unordered_map<int32_t, std::string> restoreNodeInfo_;
     std::unordered_map<int32_t, std::vector<WeakPtr<UINode>>> pageToNavigationNodes_;
     std::unordered_map<int32_t, std::vector<TouchEvent>> historyPointsById_;
@@ -1085,7 +1087,7 @@ private:
 
     std::map<int32_t, std::function<void(bool)>> isFocusActiveUpdateEvents_;
     mutable std::mutex navigationMutex_;
-    std::map<std::string, WeakPtr<FrameNode>> navigationNodes_;
+    std::map<std::string, WeakPtr<FrameNodeBase>> navigationNodes_;
     std::list<DelayedTask> delayedTasks_;
     RefPtr<PostEventManager> postEventManager_;
 
@@ -1094,7 +1096,7 @@ private:
     std::vector<Ace::RectF> overlayNodePositions_;
     std::function<void(std::vector<Ace::RectF>)> overlayNodePositionUpdateCallback_;
 
-    RefPtr<FrameNode> predictNode_;
+    RefPtr<FrameNodeBase> predictNode_;
 
     VsyncCallbackFun onceVsyncListener_;
     VsyncCallbackFun vsyncListener_;
@@ -1116,8 +1118,8 @@ private:
     std::list<FrameCallbackFunc> frameCallbackFuncs_;
     std::list<FrameCallbackFunc> idleCallbackFuncs_;
     uint32_t transform_ = 0;
-    std::list<WeakPtr<FrameNode>> changeInfoListeners_;
-    std::list<WeakPtr<FrameNode>> changedNodes_;
+    std::list<WeakPtr<FrameNodeBase>> changeInfoListeners_;
+    std::list<WeakPtr<FrameNodeBase>> changedNodes_;
     bool isFirstRootLayout_ = true;
     bool isFirstFlushMessages_ = true;
 };

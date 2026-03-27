@@ -25,12 +25,13 @@
 namespace Keels::Ace::NG {
 
 class FrameNode;
+class FrameNodeBase;
 
 class ACE_FORCE_EXPORT PipelineFocusHelper : public virtual AceType {
     DECLARE_ACE_TYPE(PipelineFocusHelper, AceType);
 
 public:
-    using FocusNodeChangeCallback = std::function<void(const RefPtr<FrameNode>&)>;
+    using FocusNodeChangeCallback = std::function<void(const RefPtr<FrameNodeBase>&)>;
 
     ~PipelineFocusHelper() override = default;
 
@@ -38,27 +39,27 @@ public:
 
     virtual void EnsureFocusManager() = 0;
 
-    virtual void InitializeRootFocus(const RefPtr<FrameNode>& rootNode) = 0;
-    virtual bool RequestFocusImmediately(const RefPtr<FrameNode>& focusNode) = 0;
-    virtual bool RequestFocusById(const RefPtr<FrameNode>& rootNode, const std::string& targetNodeId,
+    virtual void InitializeRootFocus(const RefPtr<FrameNodeBase>& rootNode) = 0;
+    virtual bool RequestFocusImmediately(const RefPtr<FrameNodeBase>& focusNode) = 0;
+    virtual bool RequestFocusById(const RefPtr<FrameNodeBase>& rootNode, const std::string& targetNodeId,
         bool isSyncRequest) = 0;
-    virtual void RootLostFocus(const RefPtr<FrameNode>& rootNode, BlurReason reason) const = 0;
-    virtual bool SetFocusActive(const RefPtr<FrameNode>& rootNode, bool isFocusActive) = 0;
-    virtual bool IsCurrentFocus(const RefPtr<FrameNode>& node) const = 0;
+    virtual void RootLostFocus(const RefPtr<FrameNodeBase>& rootNode, BlurReason reason) const = 0;
+    virtual bool SetFocusActive(const RefPtr<FrameNodeBase>& rootNode, bool isFocusActive) = 0;
+    virtual bool IsCurrentFocus(const RefPtr<FrameNodeBase>& node) const = 0;
     virtual void FlushFocusView(bool isUIExtensionWindow, bool isDynamicRender) = 0;
     virtual void FlushFocusScroll() = 0;
-    virtual RefPtr<FrameNode> GetCurrentFocusedFrame() const = 0;
-    virtual RefPtr<FrameNode> GetCurrentFocusViewTarget() const = 0;
+    virtual RefPtr<FrameNodeBase> GetCurrentFocusedFrame() const = 0;
+    virtual RefPtr<FrameNodeBase> GetCurrentFocusViewTarget() const = 0;
     virtual bool TriggerTabKeyFocusMove(
         const KeyEvent& event, bool& isTabJustTriggerOnKeyEvent, const std::function<bool(bool)>& setFocusActive) = 0;
-    virtual void DumpFocusTree(const RefPtr<FrameNode>& node) const = 0;
+    virtual void DumpFocusTree(const RefPtr<FrameNodeBase>& node) const = 0;
     virtual void DumpFocusManager() const = 0;
     virtual void WindowFocusMoveEnd() = 0;
     virtual void WindowFocus(bool isFocus) = 0;
 
     virtual bool CurrentFocusViewHasDefaultFocusNode() const = 0;
-    virtual void RequestFrame(const RefPtr<FrameNode>& node) const = 0;
-    virtual RefPtr<FrameNode> GetCurrentScreenNode() const = 0;
+    virtual void RequestFrame(const RefPtr<FrameNodeBase>& node) const = 0;
+    virtual RefPtr<FrameNodeBase> GetCurrentScreenNode() const = 0;
 };
 
 } // namespace Keels::Ace::NG

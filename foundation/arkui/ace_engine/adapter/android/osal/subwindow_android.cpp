@@ -233,7 +233,7 @@ void SubwindowAndroid::HideWindow()
 
     auto context = DynamicCast<NG::PipelineContext>(aceContainer->GetPipelineContext());
     CHECK_NULL_VOID(context);
-    auto rootNode = context->GetRootElement();
+    auto rootNode = AceType::DynamicCast<NG::FrameNode>(context->GetRootElement());
     CHECK_NULL_VOID(rootNode);
     auto focusHub = rootNode->GetFocusHub();
     CHECK_NULL_VOID(focusHub);

@@ -442,7 +442,7 @@ RefPtr<FrameNode> Inspector::GetFrameNodeByKey(const std::string& key, bool notD
         LOGW("Internal error! The PipelineContext returned by the system is null. param: %{public}s", key.c_str());
         return nullptr;
     }
-    auto rootNode = context->GetRootElement();
+    auto rootNode = AceType::DynamicCast<NG::FrameNode>(context->GetRootElement());
     if (!rootNode) {
         LOGW("Internal error! The rootNode returned by the system is null. param: %{public}s", key.c_str());
         return nullptr;
@@ -455,7 +455,7 @@ std::string Inspector::GetInspectorNodeByKey(const std::string& key, const Inspe
 {
     auto context = NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(context, "");
-    auto rootNode = context->GetRootElement();
+    auto rootNode = AceType::DynamicCast<NG::FrameNode>(context->GetRootElement());
     CHECK_NULL_RETURN(rootNode, "");
 
     auto inspectorElement = GetInspectorByKey(rootNode, key);
@@ -765,7 +765,7 @@ bool Inspector::SendEventByKey(const std::string& key, int action, const std::st
 {
     auto context = NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(context, false);
-    auto rootNode = context->GetRootElement();
+    auto rootNode = AceType::DynamicCast<FrameNode>(context->GetRootElement());
     CHECK_NULL_RETURN(rootNode, false);
 
     auto inspectorElement = AceType::DynamicCast<FrameNode>(GetInspectorByKey(rootNode, key));

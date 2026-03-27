@@ -35,10 +35,10 @@
 #include "core/common/resource/resource_configuration.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/extension_handler.h"
+#include "core/components_ng/base/frame_node_base.h"
 #include "core/components_ng/base/frame_scene_status.h"
 #include "core/components_ng/base/geometry_node.h"
 #include "core/components_ng/base/modifier.h"
-#include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/focus_hub.h"
 #include "core/components_ng/event/gesture_event_hub.h"
@@ -76,8 +76,8 @@ struct CacheVisibleRectResult {
 };
 
 // FrameNode will display rendering region in the screen.
-class ACE_FORCE_EXPORT FrameNode : public UINode, public LayoutWrapper {
-    DECLARE_ACE_TYPE(FrameNode, UINode, LayoutWrapper);
+class ACE_FORCE_EXPORT FrameNode : public FrameNodeBase, public LayoutWrapper {
+    DECLARE_ACE_TYPE(FrameNode, FrameNodeBase, LayoutWrapper);
 
 private:
     class FrameProxy;
@@ -169,11 +169,11 @@ public:
 
     void MarkDirtyNode(PropertyChangeFlag extraFlag = PROPERTY_UPDATE_NORMAL) override;
 
-    void ProcessFreezeNode();
+    void ProcessFreezeNode() override;
 
     void onFreezeStateChange() override;
 
-    void ProcessPropertyDiff()
+    void ProcessPropertyDiff() override
     {
         if (isPropertyDiffMarked_) {
             MarkModifyDone();
@@ -201,7 +201,7 @@ public:
 
     void GetOneDepthVisibleFrameWithOffset(std::list<RefPtr<FrameNode>>& children, OffsetF& offset);
 
-    void UpdateLayoutConstraint(const MeasureProperty& calcLayoutConstraint);
+    void UpdateLayoutConstraint(const MeasureProperty& calcLayoutConstraint) override;
 
     RefPtr<LayoutWrapperNode> CreateLayoutWrapper(bool forceMeasure = false, bool forceLayout = false) override;
 
@@ -217,13 +217,13 @@ public:
     // Clear the user callback.
     void ClearUserOnAreaChange();
 
-    void SetOnAreaChangeCallback(OnAreaChangedFunc&& callback);
+    void SetOnAreaChangeCallback(OnAreaChangedFunc&& callback) override;
 
-    void TriggerOnAreaChangeCallback(uint64_t nanoTimestamp);
+    void TriggerOnAreaChangeCallback(uint64_t nanoTimestamp) override;
 
     void OnConfigurationUpdate(const ConfigurationChange& configurationChange) override;
 
-    void SetVisibleAreaUserCallback(const std::vector<double>& ratios, const VisibleCallbackInfo& callback)
+    void SetVisibleAreaUserCallback(const std::vector<double>& ratios, const VisibleCallbackInfo& callback) override
     {
         eventHub_->SetVisibleAreaRatiosAndCallback(callback, ratios, true);
     }
@@ -238,7 +238,8 @@ public:
     }
 
     void SetVisibleAreaInnerCallback(
-        const std::vector<double>& ratios, const VisibleCallbackInfo& callback, bool isCalculateInnerClip = false)
+        const std::vector<double>& ratios, const VisibleCallbackInfo& callback,
+        bool isCalculateInnerClip = false) override
     {
         isCalculateInnerVisibleRectClip_ = isCalculateInnerClip;
         eventHub_->SetVisibleAreaRatiosAndCallback(callback, ratios, false);
@@ -249,7 +250,7 @@ public:
         eventHub_->CleanVisibleAreaCallback(false);
     }
 
-    void TriggerVisibleAreaChangeCallback(uint64_t timestamp, bool forceDisappear = false);
+    void TriggerVisibleAreaChangeCallback(uint64_t timestamp, bool forceDisappear = false) override;
 
     void SetOnSizeChangeCallback(OnSizeChangedFunc&& callback);
 
@@ -261,7 +262,7 @@ public:
 
     void SetGeometryNode(const RefPtr<GeometryNode>& node);
 
-    const RefPtr<RenderContext>& GetRenderContext() const
+    const RefPtr<RenderContext>& GetRenderContext() const override
     {
         return renderContext_;
     }
@@ -316,7 +317,7 @@ public:
         return DynamicCast<T>(eventHub_);
     }
 
-    RefPtr<GestureEventHub> GetOrCreateGestureEventHub() const
+    RefPtr<GestureEventHub> GetOrCreateGestureEventHub() const override
     {
         return eventHub_->GetOrCreateGestureEventHub();
     }
@@ -381,7 +382,7 @@ public:
         return layoutProperty_->GetVisibility().value_or(VisibleType::VISIBLE) == VisibleType::VISIBLE;
     }
 
-    bool IsPrivacySensitive() const
+    bool IsPrivacySensitive() const override
     {
         return isPrivacySensitive_;
     }
@@ -398,6 +399,10 @@ public:
     void FromJson(const std::unique_ptr<JsonValue>& json) override;
 
     RefPtr<FrameNode> GetAncestorNodeOfFrame(bool checkBoundary = false) const;
+    RefPtr<FrameNodeBase> GetAncestorNodeOfFrameNode(bool checkBoundary = false) const override
+    {
+        return GetAncestorNodeOfFrame(checkBoundary);
+    }
 
     std::string& GetNodeName()
     {
@@ -516,7 +521,7 @@ public:
 
     virtual bool IsOutOfTouchTestRegion(const PointF& parentLocalPoint, const TouchEvent& touchEvent);
 
-    bool IsLayoutDirtyMarked() const
+    bool IsLayoutDirtyMarked() const override
     {
         return isLayoutDirtyMarked_;
     }
@@ -668,6 +673,10 @@ public:
     RefPtr<FrameNode> GetDispatchFrameNode(const TouchResult& touchRes);
 
     std::string ProvideRestoreInfo();
+    std::string ProvideRestoreInfo() const override
+    {
+        return const_cast<FrameNode*>(this)->ProvideRestoreInfo();
+    }
 
     static std::vector<RefPtr<FrameNode>> GetNodesById(const std::unordered_set<int32_t>& set);
     static std::vector<FrameNode*> GetNodesPtrById(const std::unordered_set<int32_t>& set);
@@ -837,6 +846,10 @@ public:
     OffsetF GetOffsetInSubwindow(const OffsetF& subwindowOffset);
     RefPtr<PixelMap> GetPixelMap();
     RefPtr<FrameNode> GetPageNode();
+    RefPtr<FrameNodeBase> GetPageNode() const override
+    {
+        return const_cast<FrameNode*>(this)->GetPageNode();
+    }
     RefPtr<FrameNode> GetFirstAutoFillContainerNode();
     RefPtr<FrameNode> GetNodeContainer();
     RefPtr<ContentModifier> GetContentModifier();
@@ -855,8 +868,8 @@ public:
     }
 
     void NotifyFillRequestSuccess(
-        RefPtr<ViewDataWrap> viewDataWrap, RefPtr<PageNodeInfoWrap> nodeWrap, AceAutoFillType autoFillType);
-    void NotifyFillRequestFailed(int32_t errCode, const std::string& fillContent = "", bool isPopup = false);
+        RefPtr<ViewDataWrap> viewDataWrap, RefPtr<PageNodeInfoWrap> nodeWrap, AceAutoFillType autoFillType) override;
+    void NotifyFillRequestFailed(int32_t errCode, const std::string& fillContent = "", bool isPopup = false) override;
 
     int32_t GetUiExtensionId();
     int64_t WrapExtensionAbilityId(int64_t extensionOffset, int64_t abilityId);
@@ -934,6 +947,10 @@ public:
     {
         predictLayoutNode_.emplace_back(node);
     }
+    void AddPredictLayoutNode(const RefPtr<FrameNodeBase>& node) override
+    {
+        AddPredictLayoutNode(AceType::DynamicCast<FrameNode>(node));
+    }
 
     bool CheckAccessibilityLevelNo() const
     {
@@ -1004,7 +1021,7 @@ public:
         return changeInfoFlag_;
     }
 
-    void ClearChangeInfoFlag()
+    void ClearChangeInfoFlag() override
     {
         changeInfoFlag_ = FRAME_NODE_CHANGE_INFO_NONE;
     }
@@ -1013,7 +1030,7 @@ public:
     void AddFrameNodeChangeInfoFlag(FrameNodeChangeInfoFlag changeFlag = FRAME_NODE_CHANGE_INFO_NONE);
     void RegisterNodeChangeListener();
     void UnregisterNodeChangeListener();
-    void ProcessFrameNodeChangeFlag();
+    void ProcessFrameNodeChangeFlag() override;
     void OnNodeTransformInfoUpdate(bool changed);
     void OnNodeTransitionInfoUpdate();
 
@@ -1042,7 +1059,7 @@ public:
         return childrenUpdatedFrom_;
     }
 
-    LayoutConstraintF GetLayoutConstraint() const;
+    LayoutConstraintF GetLayoutConstraint() const override;
     void MarkDirtyNode(
         bool isMeasureBoundary, bool isRenderBoundary, PropertyChangeFlag extraFlag = PROPERTY_UPDATE_NORMAL);
     void MarkNeedRender(bool isRenderBoundary);
