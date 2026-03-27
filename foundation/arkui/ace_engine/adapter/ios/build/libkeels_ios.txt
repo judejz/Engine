@@ -45,6 +45,7 @@ _KeelsGetDensityPixels
 _KeelsGetDisplayRotation
 _KeelsGetDisplayWidth
 _KeelsGetDisplayHeight
+_KeelsGetDisplayContentOffsetY
 _KeelsSetDisplayOrientation
 _KeelsSetDisplayRotationEnabled
 _KeelsPressHome
