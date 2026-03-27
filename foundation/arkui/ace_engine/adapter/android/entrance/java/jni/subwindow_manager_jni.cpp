@@ -108,6 +108,8 @@ void SubWindowManagerJni::SetupSubWindowManager(JNIEnv* env, jobject obj)
     subWindowManagerStruct_.getScreenOrientationMethod = env->GetMethodID(clazz, "getScreenOrientation", "()I");
     subWindowManagerStruct_.getDisplayRotationMethod = env->GetMethodID(clazz, "getDisplayRotation", "()I");
     subWindowManagerStruct_.getSafeAreaMethod = env->GetMethodID(clazz, "getSafeArea", "()Landroid/graphics/Rect;");
+    subWindowManagerStruct_.getDisplayContentOffsetYMethod =
+        env->GetMethodID(clazz, "getDisplayContentOffsetY", "()I");
     subWindowManagerStruct_.hideMethod = env->GetMethodID(clazz, "hide", "(Ljava/lang/String;)Z");
     subWindowManagerStruct_.setFocusableMethod = env->GetMethodID(clazz, "setFocusable", "(Ljava/lang/String;Z)Z");
     subWindowManagerStruct_.setTouchableMethod = env->GetMethodID(clazz, "setTouchable", "(Ljava/lang/String;Z)Z");
@@ -606,6 +608,21 @@ int32_t SubWindowManagerJni::GetDisplayRotation()
     jint rotation =
         env->CallIntMethod(subWindowManagerStruct_.object, subWindowManagerStruct_.getDisplayRotationMethod);
     return static_cast<int32_t>(rotation);
+}
+
+uint32_t SubWindowManagerJni::GetDisplayContentOffsetY()
+{
+    auto envHolder = JniEnvironment::GetInstance().GetJniEnv();
+    if (!envHolder) {
+        LOGE("SubWindowManagerJni::GetDisplayContentOffsetY: JNI env is null");
+        return ERROR_ENV;
+    }
+    JNIEnv* env = envHolder.get();
+    jint y = env->CallIntMethod(subWindowManagerStruct_.object, subWindowManagerStruct_.getDisplayContentOffsetYMethod);
+    if (y < 0) {
+        return 0;
+    }
+    return static_cast<uint32_t>(y);
 }
 
 Keels::Rosen::Rect SubWindowManagerJni::GetSafeArea()
