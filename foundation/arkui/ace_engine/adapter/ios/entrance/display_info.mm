@@ -21,6 +21,9 @@
 #include "ability_delegator/ability_delegator_context_utils.h"
 #include "base/log/log.h"
 #include "virtual_rs_window.h"
+#include "window_view_adapter.h"
+#import "StageApplication.h"
+#import "WindowView.h"
 #import <UIKit/UIKit.h>
 #import <sys/utsname.h>
 #import <dispatch/dispatch.h>
@@ -325,14 +328,22 @@ int32_t GetCurrentInterfaceRotationOnMain()
     }
     switch (uiOrientation) {
         case UIInterfaceOrientationPortrait:
+            LOGI("GetCurrentInterfaceRotationOnMain: uiOrientation=Portrait rotation=%d", Keels::Rosen::ROTATION_0);
             return Keels::Rosen::ROTATION_0;
         case UIInterfaceOrientationLandscapeRight:
+            LOGI("GetCurrentInterfaceRotationOnMain: uiOrientation=LandscapeRight rotation=%d",
+                Keels::Rosen::ROTATION_90);
             return Keels::Rosen::ROTATION_90;
         case UIInterfaceOrientationPortraitUpsideDown:
+            LOGI("GetCurrentInterfaceRotationOnMain: uiOrientation=PortraitUpsideDown rotation=%d",
+                Keels::Rosen::ROTATION_180);
             return Keels::Rosen::ROTATION_180;
         case UIInterfaceOrientationLandscapeLeft:
+            LOGI("GetCurrentInterfaceRotationOnMain: uiOrientation=LandscapeLeft rotation=%d",
+                Keels::Rosen::ROTATION_270);
             return Keels::Rosen::ROTATION_270;
         default:
+            LOGW("GetCurrentInterfaceRotationOnMain: uiOrientation=Unknown/unsupported");
             return -1;
     }
 }
@@ -387,12 +398,91 @@ void KeelsSetDisplayOrientationOnMain(int32_t rotation)
         rotation = Keels::Rosen::ROTATION_0;
     }
     const auto orientation = RotationToRequestedOrientation(rotation);
+    // One-shot rotate: apply target orientation, then restore auto-rotate.
     topWindow->SetRequestedOrientation(orientation);
+    [UIViewController attemptRotationToDeviceOrientation];
+    topWindow->SetRequestedOrientation(Keels::Rosen::Orientation::UNSPECIFIED);
     g_lastRequestedRotation = RequestedOrientationToRotation(static_cast<int32_t>(orientation));
+}
+
+float KeelsGetStatusBarHeightOnMain()
+{
+    LOGI("KeelsGetStatusBarHeightOnMain start");
+    UIView* contentView = nil;
+    StageViewController* controller = [StageApplication getApplicationTopViewController];
+    if ([controller isKindOfClass:[StageViewController class]]) {
+        NSString* instanceName = controller.instanceName;
+        auto* windowView = static_cast<WindowView*>(Keels::AbilityRuntime::Platform::WindowViewAdapter::GetInstance()
+            ->GetWindowView([instanceName UTF8String]));
+        if (windowView != nil) {
+            contentView = windowView;
+            LOGI("KeelsGetStatusBarHeightOnMain: use WindowView as content container");
+        } else {
+            contentView = controller.view;
+            LOGW("KeelsGetStatusBarHeightOnMain: WindowView missing, fallback to StageViewController.view");
+        }
+    }
+    if (contentView != nil) {
+        CGRect contentRectInScreen = [contentView convertRect:contentView.bounds toView:nil];
+        CGFloat offsetPoints = CGRectGetMinY(contentRectInScreen);
+        UIWindow* containerWindow = contentView.window;
+        CGFloat scale = containerWindow.screen != nil ? containerWindow.screen.scale : UIScreen.mainScreen.scale;
+        const float offsetPixels = static_cast<float>(offsetPoints * scale);
+        LOGI("KeelsGetStatusBarHeightOnMain contentOffset result: points=%.2f scale=%.2f pixels=%.2f",
+            offsetPoints, scale, offsetPixels);
+        return offsetPixels < 0.0f ? 0.0f : offsetPixels;
+    }
+
+    // Backward-compatible fallback when content container is unavailable.
+    UIApplication* app = [UIApplication sharedApplication];
+    UIWindow* keyWindow = nil;
+    if (@available(iOS 13.0, *)) {
+        for (UIScene* scene in app.connectedScenes) {
+            if (![scene isKindOfClass:[UIWindowScene class]]) {
+                continue;
+            }
+            UIWindowScene* windowScene = (UIWindowScene*)scene;
+            if (windowScene.activationState != UISceneActivationStateForegroundActive) {
+                continue;
+            }
+            for (UIWindow* window in windowScene.windows) {
+                if (window.isKeyWindow) {
+                    keyWindow = window;
+                    break;
+                }
+            }
+            if (keyWindow != nil) {
+                break;
+            }
+        }
+    } else {
+        keyWindow = app.keyWindow;
+    }
+    if (keyWindow == nil) {
+        LOGW("KeelsGetStatusBarHeightOnMain: keyWindow is nil");
+        return 0.0f;
+    }
+    CGFloat heightPoints = 0.0;
+    if (@available(iOS 13.0, *)) {
+        UIWindowScene* scene = keyWindow.windowScene;
+        if (scene != nil && scene.statusBarManager != nil) {
+            heightPoints = CGRectGetHeight(scene.statusBarManager.statusBarFrame);
+            LOGW("KeelsGetStatusBarHeightOnMain fallback to statusBarFrame(points)=%.2f", heightPoints);
+        }
+    } else {
+        heightPoints = CGRectGetHeight(app.statusBarFrame);
+        LOGW("KeelsGetStatusBarHeightOnMain fallback pre-iOS13 statusBarFrame(points)=%.2f", heightPoints);
+    }
+    CGFloat scale = keyWindow.screen != nil ? keyWindow.screen.scale : UIScreen.mainScreen.scale;
+    const float heightPixels = static_cast<float>(heightPoints * scale);
+    LOGI("KeelsGetStatusBarHeightOnMain fallback result: points=%.2f scale=%.2f pixels=%.2f",
+        heightPoints, scale, heightPixels);
+    return heightPixels;
 }
 
 void KeelsSetDisplayRotationEnabledOnMain(bool enabled)
 {
+    LOGI("KeelsSetDisplayRotationEnabledOnMain start enabled=%d", static_cast<int32_t>(enabled));
     auto context = Keels::AppExecFwk::GetTopAbilityContext();
     if (context == nullptr) {
         LOGE("KeelsSetDisplayRotationEnabled failed: all contexts are null");
@@ -407,7 +497,9 @@ void KeelsSetDisplayRotationEnabledOnMain(bool enabled)
     if (enabled) {
         g_rotationLocked.store(0, std::memory_order_relaxed);
         topWindow->SetRequestedOrientation(Keels::Rosen::Orientation::UNSPECIFIED);
+        LOGI("KeelsSetDisplayRotationEnabledOnMain unlock: set requested orientation UNSPECIFIED");
         [UIViewController attemptRotationToDeviceOrientation];
+        LOGI("KeelsSetDisplayRotationEnabledOnMain unlock: trigger attemptRotationToDeviceOrientation");
         return;
     }
 
@@ -416,6 +508,8 @@ void KeelsSetDisplayRotationEnabledOnMain(bool enabled)
     g_lastRequestedRotation = RequestedOrientationToRotation(static_cast<int32_t>(orientation));
     g_rotationLocked.store(1, std::memory_order_relaxed);
     topWindow->SetRequestedOrientation(orientation);
+    LOGI("KeelsSetDisplayRotationEnabledOnMain lock: currentRotation=%d orientation=%d lockRotation=%d",
+        rotation, static_cast<int32_t>(orientation), g_lastRequestedRotation);
 }
 } // namespace
 
@@ -449,18 +543,36 @@ extern "C" ACE_EXPORT int32_t KeelsGetDisplayHeight()
     return displayInfo.GetHeight();
 }
 
+extern "C" ACE_EXPORT float KeelsGetDisplayContentOffsetY()
+{
+    if (IsOnMainQueue()) {
+        return KeelsGetStatusBarHeightOnMain();
+    }
+    __block float ret = 0.0f;
+    dispatch_sync(dispatch_get_main_queue(), ^{
+        ret = KeelsGetStatusBarHeightOnMain();
+    });
+    return ret;
+}
+
 extern "C" ACE_EXPORT uint32_t KeelsGetRotationLockMask(void)
 {
+    LOGI("KeelsGetRotationLockMask input: g_lastRequestedRotation=%d", g_lastRequestedRotation);
     switch (RotationToRequestedOrientation(g_lastRequestedRotation)) {
         case Orient::VERTICAL:
+            LOGI("KeelsGetRotationLockMask output: Portrait");
             return static_cast<uint32_t>(UIInterfaceOrientationMaskPortrait);
         case Orient::HORIZONTAL:
+            LOGI("KeelsGetRotationLockMask output: LandscapeRight");
             return static_cast<uint32_t>(UIInterfaceOrientationMaskLandscapeRight);
         case Orient::REVERSE_VERTICAL:
+            LOGI("KeelsGetRotationLockMask output: PortraitUpsideDown");
             return static_cast<uint32_t>(UIInterfaceOrientationMaskPortraitUpsideDown);
         case Orient::REVERSE_HORIZONTAL:
+            LOGI("KeelsGetRotationLockMask output: LandscapeLeft");
             return static_cast<uint32_t>(UIInterfaceOrientationMaskLandscapeLeft);
         default:
+            LOGI("KeelsGetRotationLockMask output: fallback Portrait");
             return static_cast<uint32_t>(UIInterfaceOrientationMaskPortrait);
     }
 }
@@ -482,7 +594,9 @@ extern "C" ACE_EXPORT void KeelsPressHome(void)
 
 extern "C" ACE_EXPORT int32_t KeelsIsRotationLocked(void)
 {
-    return g_rotationLocked.load(std::memory_order_relaxed) != 0 ? 1 : 0;
+    const int32_t locked = g_rotationLocked.load(std::memory_order_relaxed) != 0 ? 1 : 0;
+    LOGI("KeelsIsRotationLocked=%d", locked);
+    return locked;
 }
 
 extern "C" ACE_EXPORT void KeelsSetDisplayOrientation(int32_t rotation)

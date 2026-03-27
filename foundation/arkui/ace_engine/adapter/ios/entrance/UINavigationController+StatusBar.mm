@@ -16,6 +16,7 @@
 #include "UINavigationController+StatusBar.h"
 
 #include <objc/runtime.h>
+#include "base/log/log.h"
 
 extern "C" int32_t KeelsIsRotationLocked(void);
 extern "C" uint32_t KeelsGetRotationLockMask(void);
@@ -25,21 +26,32 @@ extern "C" uint32_t KeelsGetRotationLockMask(void);
 - (BOOL)keels_shouldAutorotate
 {
     const bool locked = KeelsIsRotationLocked() != 0;
+    LOGI("UINavigationController shouldAutorotate: locked=%d", static_cast<int32_t>(locked));
     if (locked) {
+        LOGI("UINavigationController shouldAutorotate: return NO due to lock");
         return NO;
     }
     // Swizzled call: this invokes original shouldAutorotate implementation.
-    return [self keels_shouldAutorotate];
+    const BOOL ret = [self keels_shouldAutorotate];
+    LOGI("UINavigationController shouldAutorotate: passthrough original=%d", static_cast<int32_t>(ret));
+    return ret;
 }
 
 - (UIInterfaceOrientationMask)keels_supportedInterfaceOrientations
 {
     const bool locked = KeelsIsRotationLocked() != 0;
+    LOGI("UINavigationController supportedInterfaceOrientations: locked=%d", static_cast<int32_t>(locked));
     if (locked) {
-        return static_cast<UIInterfaceOrientationMask>(KeelsGetRotationLockMask());
+        const auto mask = static_cast<UIInterfaceOrientationMask>(KeelsGetRotationLockMask());
+        LOGI("UINavigationController supportedInterfaceOrientations: return lock mask=%u",
+            static_cast<uint32_t>(mask));
+        return mask;
     }
     // Swizzled call: this invokes original supportedInterfaceOrientations implementation.
-    return [self keels_supportedInterfaceOrientations];
+    const auto ret = [self keels_supportedInterfaceOrientations];
+    LOGI("UINavigationController supportedInterfaceOrientations: passthrough original mask=%u",
+        static_cast<uint32_t>(ret));
+    return ret;
 }
 
 + (void)load
