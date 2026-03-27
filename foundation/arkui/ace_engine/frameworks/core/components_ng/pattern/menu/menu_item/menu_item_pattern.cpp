@@ -660,12 +660,6 @@ void MenuItemPattern::OnClick()
     CHECK_NULL_VOID(menuNode);
     auto menuPattern = menuNode->GetPattern<MenuPattern>();
     CHECK_NULL_VOID(menuPattern);
-    auto lastSelectedItem = menuPattern->GetLastSelectedItem();
-    if (lastSelectedItem && lastSelectedItem != host) {
-        auto pattern = lastSelectedItem->GetPattern<MenuItemPattern>();
-        CHECK_NULL_VOID(pattern);
-        pattern->SetChange();
-    }
     menuPattern->SetLastSelectedItem(host);
     if (GetSubBuilder() != nullptr &&
         (expandingMode_ == SubMenuExpandingMode::SIDE ||
