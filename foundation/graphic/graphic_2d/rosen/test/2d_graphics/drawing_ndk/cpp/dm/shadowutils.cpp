@@ -366,8 +366,6 @@ void ShadowUtils::draw_paths(Keels_Drawing_Canvas* canvas, ShadowMode mode)
 
     Keels_Drawing_CanvasTranslate(canvas, 3 * kPad, 3 * kPad); // 3 3 个xy平移单位
     Keels_Drawing_CanvasSave(canvas);
-    float x = 0;
-    float dy = 0;
     std::vector<Keels_Drawing_Matrix*> matrices;
     Keels_Drawing_Matrix* mI = Keels_Drawing_MatrixCreate();
     Keels_Drawing_MatrixReset(mI);
