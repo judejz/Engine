@@ -23,6 +23,7 @@
 #include "virtual_rs_window.h"
 #import <UIKit/UIKit.h>
 #import <sys/utsname.h>
+#import <dispatch/dispatch.h>
 
 
 namespace Keels::Rosen {
@@ -274,6 +275,149 @@ int32_t DisplayInfo::GetDevicePpi() const
 
 // UITest: false after KeelsSetDisplayRotationEnabled(true); true after KeelsSetDisplayRotationEnabled(false).
 static std::atomic<int32_t> g_rotationLocked(0);
+static int32_t g_lastRequestedRotation = 0;
+
+namespace {
+using Orient = Keels::Rosen::Orientation;
+
+inline bool IsOnMainQueue()
+{
+    return dispatch_queue_get_label(DISPATCH_CURRENT_QUEUE_LABEL) ==
+        dispatch_queue_get_label(dispatch_get_main_queue());
+}
+
+int32_t GetCurrentInterfaceRotationOnMain();
+Orient RotationToRequestedOrientation(int32_t rotation);
+int32_t RequestedOrientationToRotation(int32_t wmOrientation);
+
+int32_t KeelsGetDisplayRotationOnMain()
+{
+    const int32_t r = GetCurrentInterfaceRotationOnMain();
+    return (r >= Keels::Rosen::ROTATION_0 && r <= Keels::Rosen::ROTATION_270) ? r : -1;
+}
+
+int32_t GetCurrentInterfaceRotationOnMain()
+{
+    UIInterfaceOrientation uiOrientation = UIInterfaceOrientationUnknown;
+    UIApplication* app = [UIApplication sharedApplication];
+    if (@available(iOS 13.0, *)) {
+        // Strict mode: accept only active scene that owns keyWindow.
+        for (UIScene* scene in app.connectedScenes) {
+            if (![scene isKindOfClass:[UIWindowScene class]]) {
+                continue;
+            }
+            UIWindowScene* windowScene = (UIWindowScene*)scene;
+            if (windowScene.activationState != UISceneActivationStateForegroundActive) {
+                continue;
+            }
+            bool hasKeyWindow = false;
+            for (UIWindow* window in windowScene.windows) {
+                if (window.isKeyWindow) {
+                    hasKeyWindow = true;
+                    break;
+                }
+            }
+            if (hasKeyWindow) {
+                uiOrientation = windowScene.interfaceOrientation;
+                break;
+            }
+        }
+    }
+    switch (uiOrientation) {
+        case UIInterfaceOrientationPortrait:
+            return Keels::Rosen::ROTATION_0;
+        case UIInterfaceOrientationLandscapeRight:
+            return Keels::Rosen::ROTATION_90;
+        case UIInterfaceOrientationPortraitUpsideDown:
+            return Keels::Rosen::ROTATION_180;
+        case UIInterfaceOrientationLandscapeLeft:
+            return Keels::Rosen::ROTATION_270;
+        default:
+            return -1;
+    }
+}
+
+Orient RotationToRequestedOrientation(int32_t rotation)
+{
+    switch (rotation) {
+        case Keels::Rosen::ROTATION_0:
+            return Orient::VERTICAL;
+        case Keels::Rosen::ROTATION_90:
+            return Orient::HORIZONTAL;
+        case Keels::Rosen::ROTATION_180:
+            return Orient::REVERSE_VERTICAL;
+        case Keels::Rosen::ROTATION_270:
+            return Orient::REVERSE_HORIZONTAL;
+        default:
+            return Orient::VERTICAL;
+    }
+}
+
+int32_t RequestedOrientationToRotation(int32_t wmOrientation)
+{
+    switch (wmOrientation) {
+        case static_cast<int32_t>(Orient::VERTICAL):
+            return Keels::Rosen::ROTATION_0;
+        case static_cast<int32_t>(Orient::HORIZONTAL):
+            return Keels::Rosen::ROTATION_90;
+        case static_cast<int32_t>(Orient::REVERSE_VERTICAL):
+            return Keels::Rosen::ROTATION_180;
+        case static_cast<int32_t>(Orient::REVERSE_HORIZONTAL):
+            return Keels::Rosen::ROTATION_270;
+        default:
+            return Keels::Rosen::ROTATION_0;
+    }
+}
+
+void KeelsSetDisplayOrientationOnMain(int32_t rotation)
+{
+    auto context = Keels::AppExecFwk::GetTopAbilityContext();
+    if (context == nullptr) {
+        LOGE("KeelsSetDisplayOrientation failed: all contexts are null");
+        return;
+    }
+    auto topWindow = Keels::Rosen::Window::GetTopWindow(context);
+    if (topWindow == nullptr) {
+        LOGE("KeelsSetDisplayOrientation failed: top window is null");
+        return;
+    }
+
+    if (rotation < Keels::Rosen::ROTATION_0 || rotation > Keels::Rosen::ROTATION_270) {
+        LOGE("KeelsSetDisplayOrientation invalid rotation=%d, fallback to VERTICAL", rotation);
+        rotation = Keels::Rosen::ROTATION_0;
+    }
+    const auto orientation = RotationToRequestedOrientation(rotation);
+    topWindow->SetRequestedOrientation(orientation);
+    g_lastRequestedRotation = RequestedOrientationToRotation(static_cast<int32_t>(orientation));
+}
+
+void KeelsSetDisplayRotationEnabledOnMain(bool enabled)
+{
+    auto context = Keels::AppExecFwk::GetTopAbilityContext();
+    if (context == nullptr) {
+        LOGE("KeelsSetDisplayRotationEnabled failed: all contexts are null");
+        return;
+    }
+    auto topWindow = Keels::Rosen::Window::GetTopWindow(context);
+    if (topWindow == nullptr) {
+        LOGE("KeelsSetDisplayRotation failed: top window is null");
+        return;
+    }
+
+    if (enabled) {
+        g_rotationLocked.store(0, std::memory_order_relaxed);
+        topWindow->SetRequestedOrientation(Keels::Rosen::Orientation::UNSPECIFIED);
+        [UIViewController attemptRotationToDeviceOrientation];
+        return;
+    }
+
+    int32_t rotation = GetCurrentInterfaceRotationOnMain();
+    const auto orientation = RotationToRequestedOrientation(rotation);
+    g_lastRequestedRotation = RequestedOrientationToRotation(static_cast<int32_t>(orientation));
+    g_rotationLocked.store(1, std::memory_order_relaxed);
+    topWindow->SetRequestedOrientation(orientation);
+}
+} // namespace
 
 extern "C" ACE_EXPORT float KeelsGetDensityPixels()
 {
@@ -283,20 +427,14 @@ extern "C" ACE_EXPORT float KeelsGetDensityPixels()
 
 extern "C" ACE_EXPORT int32_t KeelsGetDisplayRotation()
 {
-    Keels::Rosen::DisplayInfo displayInfo;
-    auto orientation = displayInfo.GetDisplayOrientation();
-    switch (orientation) {
-        case Keels::Rosen::DisplayOrientation::PORTRAIT:
-            return 0;
-        case Keels::Rosen::DisplayOrientation::LANDSCAPE:
-            return 1;
-        case Keels::Rosen::DisplayOrientation::PORTRAIT_INVERTED:
-            return 2;
-        case Keels::Rosen::DisplayOrientation::LANDSCAPE_INVERTED:
-            return 3;
-        default:
-            return 0;
+    if (IsOnMainQueue()) {
+        return KeelsGetDisplayRotationOnMain();
     }
+    __block int32_t ret = 0;
+    dispatch_sync(dispatch_get_main_queue(), ^{
+        ret = KeelsGetDisplayRotationOnMain();
+    });
+    return ret;
 }
 
 extern "C" ACE_EXPORT int32_t KeelsGetDisplayWidth()
@@ -311,7 +449,21 @@ extern "C" ACE_EXPORT int32_t KeelsGetDisplayHeight()
     return displayInfo.GetHeight();
 }
 
-static int32_t g_lastRequestedRotation = 0;
+extern "C" ACE_EXPORT uint32_t KeelsGetRotationLockMask(void)
+{
+    switch (RotationToRequestedOrientation(g_lastRequestedRotation)) {
+        case Orient::VERTICAL:
+            return static_cast<uint32_t>(UIInterfaceOrientationMaskPortrait);
+        case Orient::HORIZONTAL:
+            return static_cast<uint32_t>(UIInterfaceOrientationMaskLandscapeRight);
+        case Orient::REVERSE_VERTICAL:
+            return static_cast<uint32_t>(UIInterfaceOrientationMaskPortraitUpsideDown);
+        case Orient::REVERSE_HORIZONTAL:
+            return static_cast<uint32_t>(UIInterfaceOrientationMaskLandscapeLeft);
+        default:
+            return static_cast<uint32_t>(UIInterfaceOrientationMaskPortrait);
+    }
+}
 
 extern "C" ACE_EXPORT void KeelsPressHome(void)
 {
@@ -335,88 +487,22 @@ extern "C" ACE_EXPORT int32_t KeelsIsRotationLocked(void)
 
 extern "C" ACE_EXPORT void KeelsSetDisplayOrientation(int32_t rotation)
 {
-    LOGI("UiTestSetDisplayOrientation start, rotation=%d", rotation);
-    g_lastRequestedRotation = rotation;
-    auto context = Keels::AppExecFwk::GetTopAbilityContext();
-    if (context == nullptr) {
-        LOGE("UiTestSetDisplayOrientation failed: all contexts are null");
+    if (IsOnMainQueue()) {
+        KeelsSetDisplayOrientationOnMain(rotation);
         return;
     }
-    auto topWindow = Keels::Rosen::Window::GetTopWindow(context);
-    if (topWindow == nullptr) {
-        LOGE("UiTestSetDisplayOrientation failed: top window is null");
-        return;
-    }
-
-    Keels::Rosen::Orientation orientation = Keels::Rosen::Orientation::VERTICAL;
-    switch (rotation) {
-        case 0:
-            orientation = Keels::Rosen::Orientation::VERTICAL;
-            break;
-        case 1:
-            orientation = Keels::Rosen::Orientation::HORIZONTAL;
-            break;
-        case 2:
-            orientation = Keels::Rosen::Orientation::REVERSE_VERTICAL;
-            break;
-        case 3:
-            orientation = Keels::Rosen::Orientation::REVERSE_HORIZONTAL;
-            break;
-        default:
-            LOGE("UiTestSetDisplayOrientation invalid rotation=%d, fallback to VERTICAL", rotation);
-            orientation = Keels::Rosen::Orientation::VERTICAL;
-            break;
-    }
-    LOGI("UiTestSetDisplayOrientation apply orientation=%d", static_cast<int32_t>(orientation));
-    topWindow->SetRequestedOrientation(orientation);
-    LOGI("UiTestSetDisplayOrientation success");
+    dispatch_sync(dispatch_get_main_queue(), ^{
+        KeelsSetDisplayOrientationOnMain(rotation);
+    });
 }
 
 extern "C" ACE_EXPORT void KeelsSetDisplayRotationEnabled(bool enabled)
 {
-    LOGI("UiTestSetDisplayRotationEnabled start, enabled=%d", static_cast<int32_t>(enabled));
-    g_rotationLocked.store(enabled ? 0 : 1, std::memory_order_relaxed);
-    auto context = Keels::AppExecFwk::GetTopAbilityContext();
-    if (context == nullptr) {
-        LOGE("UiTestSetDisplayRotationEnabled failed: all contexts are null");
+    if (IsOnMainQueue()) {
+        KeelsSetDisplayRotationEnabledOnMain(enabled);
         return;
     }
-    auto topWindow = Keels::Rosen::Window::GetTopWindow(context);
-    if (topWindow == nullptr) {
-        LOGE("UiTestSetDisplayRotationEnabled failed: top window is null");
-        return;
-    }
-
-    if (enabled) {
-        LOGI("UiTestSetDisplayRotationEnabled apply UNSPECIFIED");
-        topWindow->SetRequestedOrientation(Keels::Rosen::Orientation::UNSPECIFIED);
-        LOGI("UiTestSetDisplayRotationEnabled success");
-        return;
-    }
-
-    // Use last requested orientation (from setDisplayOrientation), not device physical orientation.
-    // Device orientation can differ when app was forced to rotate via setDisplayOrientation.
-    Keels::Rosen::Orientation orientation = Keels::Rosen::Orientation::VERTICAL;
-    int32_t rotation = g_lastRequestedRotation;
-    LOGI("UiTestSetDisplayRotationEnabled lock to last requested rotation=%d", rotation);
-    switch (rotation) {
-        case 0:
-            orientation = Keels::Rosen::Orientation::VERTICAL;
-            break;
-        case 1:
-            orientation = Keels::Rosen::Orientation::HORIZONTAL;
-            break;
-        case 2:
-            orientation = Keels::Rosen::Orientation::REVERSE_VERTICAL;
-            break;
-        case 3:
-            orientation = Keels::Rosen::Orientation::REVERSE_HORIZONTAL;
-            break;
-        default:
-            orientation = Keels::Rosen::Orientation::VERTICAL;
-            break;
-    }
-    LOGI("UiTestSetDisplayRotationEnabled lock orientation=%d", static_cast<int32_t>(orientation));
-    topWindow->SetRequestedOrientation(orientation);
-    LOGI("UiTestSetDisplayRotationEnabled success");
+    dispatch_sync(dispatch_get_main_queue(), ^{
+        KeelsSetDisplayRotationEnabledOnMain(enabled);
+    });
 }
