@@ -38,9 +38,8 @@ CanvasDrawFunction MenuItemPaintMethod::GetOverlayDrawFunction(PaintWrapper* pai
                 return;
             }
             bool needDivider = props->GetNeedDivider().value_or(true);
-            bool press = props->GetPress().value_or(false);
             bool hover = props->GetHover().value_or(false);
-            if (!needDivider || press || hover) {
+            if (!needDivider || hover) {
                 return;
             }
             auto pipeline = PipelineBase::GetCurrentContext();
