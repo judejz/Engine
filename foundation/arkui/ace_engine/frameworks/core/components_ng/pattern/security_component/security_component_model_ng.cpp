@@ -298,14 +298,13 @@ void SecurityComponentModelNG::SetBackgroundColor(const Color& value)
         return;
     }
 
-    bool res = 
-#ifdef SECURITY_COMPONENT_ENABLE
-    SecurityComponentHandler::IsSystemAppCalling();
-#else
-    false;
-#endif
     Color resColor = value;
-    if (!res && !IsInReleaseList(resColor.GetValue()) && !IsArkuiComponent() && IsBelowThreshold(value)) {
+#ifdef SECURITY_COMPONENT_ENABLE
+    if (!SecurityComponentHandler::IsSystemAppCalling() && !IsInReleaseList(resColor.GetValue()) &&
+        !IsArkuiComponent() && IsBelowThreshold(value)) {
+#else
+    if (!IsInReleaseList(resColor.GetValue()) && !IsArkuiComponent() && IsBelowThreshold(value)) {
+#endif
         resColor = value.ChangeAlpha(FULL_TRANSPARENCY_VALUE);
     }
     ACE_UPDATE_PAINT_PROPERTY(SecurityComponentPaintProperty, BackgroundColor, resColor);

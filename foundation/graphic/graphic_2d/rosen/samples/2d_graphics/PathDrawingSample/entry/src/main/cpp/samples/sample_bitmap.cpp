@@ -515,7 +515,7 @@ SampleBitMap::~SampleBitMap()
     mappedAddr_ = nullptr;
 }
 
-void SampleBitMap::Release(std::string& id)
+void SampleBitMap::Release(const std::string& id)
 {
     SampleBitMap* render = SampleBitMap::GetInstance(id);
     if (render != nullptr) {
@@ -551,7 +551,7 @@ void SampleBitMap::RegisterCallback(OH_NativeXComponent* nativeXComponent)
     OH_NativeXComponent_RegisterCallback(nativeXComponent, &renderCallback_);
 }
 
-SampleBitMap* SampleBitMap::GetInstance(std::string& id)
+SampleBitMap* SampleBitMap::GetInstance(const std::string& id)
 {
     if (g_instance.find(id) == g_instance.end()) {
         SampleBitMap* render = new SampleBitMap(id);

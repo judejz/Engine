@@ -35,10 +35,10 @@ class SampleBitMap {
 public:
     SampleBitMap() = default;
     ~SampleBitMap();
-    explicit SampleBitMap(std::string id) : id_(id) {}
+    explicit SampleBitMap(const std::string& id) : id_(id) {}
     static napi_value NapiDrawPattern(napi_env env, napi_callback_info info);
     static napi_value NapiDrawText(napi_env env, napi_callback_info info);
-    static void Release(std::string& id);
+    static void Release(const std::string& id);
     void DrawTextInPath();
     void DrawText();
     void SetWidth(uint64_t width);
@@ -51,7 +51,7 @@ public:
     void DrawPathHelper();
     void Export(napi_env env, napi_value exports);
     void RegisterCallback(OH_NativeXComponent* nativeXComponent);
-    static SampleBitMap* GetInstance(std::string& id);
+    static SampleBitMap* GetInstance(const std::string& id);
     std::string id_;
 
 private:

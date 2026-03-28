@@ -305,13 +305,15 @@ int64_t RSDisplaySoloist::GetVSyncPeriod()
         Init();
     }
     int64_t period = 0;
-    if (subReceiver_) {
 #ifdef __OHOS__
+    if (subReceiver_) {
         subReceiver_->GetVSyncPeriod(period);
-#endif
+        if (period != 0) {
+            return period;
+        }
     }
-
-    if (period == 0 && !useExclusiveThread_) {
+#endif
+    if (!useExclusiveThread_) {
         RSDisplaySoloistManager& soloistManager = RSDisplaySoloistManager::GetInstance();
         period = soloistManager.GetVSyncPeriod();
     }
