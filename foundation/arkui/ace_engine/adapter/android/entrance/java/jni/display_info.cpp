@@ -193,7 +193,7 @@ extern "C" ACE_EXPORT float KeelsGetDensityPixels()
 
 extern "C" ACE_EXPORT float KeelsGetDisplayContentOffsetY()
 {
-    return static_cast<float>(Keels::Ace::Platform::SubWindowManagerJni::GetStatusBarHeight());
+    return static_cast<float>(Keels::Ace::Platform::SubWindowManagerJni::GetDisplayContentOffsetY());
 }
 
 extern "C" ACE_EXPORT int32_t KeelsGetDisplayRotation()
