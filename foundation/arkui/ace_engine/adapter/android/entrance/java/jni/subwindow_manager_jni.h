@@ -56,6 +56,7 @@ struct SubWindowManagerStruct {
     jmethodID getScreenOrientationMethod;
     jmethodID getDisplayRotationMethod;
     jmethodID getSafeAreaMethod;
+    jmethodID getDisplayContentOffsetYMethod;
     jmethodID hideMethod;
     jmethodID setFocusableMethod;
     jmethodID setTouchableMethod;
@@ -97,6 +98,7 @@ public:
     /** @return wm_common Orientation direction 1–4 (VERTICAL…REVERSE_HORIZONTAL), or -1 if unavailable. */
     static int32_t GetDisplayRotation();
     static Keels::Rosen::Rect GetSafeArea();
+    static uint32_t GetDisplayContentOffsetY();
     static bool Hide(const std::string& name);
     static bool SetFocusable(const std::string& name, bool isFocusable);
     static bool SetTouchable(const std::string& name, bool isTouchable);
