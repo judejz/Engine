@@ -5583,19 +5583,22 @@ int32_t OverlayManager::CreateModalUIExtension(
 
 bool OverlayManager::HandleUIExtNodeSize(const AAFwk::Want& want, RefPtr<FrameNode> uiExtNode)
 {
-#if defined(OHOS_STANDARD_SYSTEM) and !defined(ACE_UNITTEST)
-    auto uiExtNodeWidth = want.GetIntParam(WANT_PARAM_UIEXTNODE_WIDTH_KEY, 0);
-    auto uiExtNodeHeight = want.GetIntParam(WANT_PARAM_UIEXTNODE_HEIGHT_KEY, 0);
-#else
-    auto uiExtNodeWidth = 0;
-    auto uiExtNodeHeight = 0;
-#endif
     auto layoutProperty = uiExtNode->GetLayoutProperty();
     CHECK_NULL_RETURN(layoutProperty, false);
-    auto calcWidth =
-        CalcLength((uiExtNodeWidth > 0) ? Dimension(uiExtNodeWidth) : Dimension(1.0, DimensionUnit::PERCENT));
-    auto calcHeight =
-        CalcLength((uiExtNodeHeight > 0) ? Dimension(uiExtNodeHeight) : Dimension(1.0, DimensionUnit::PERCENT));
+    int32_t uiExtNodeWidth = 0;
+    int32_t uiExtNodeHeight = 0;
+    auto calcWidth = CalcLength(Dimension(1.0, DimensionUnit::PERCENT));
+    auto calcHeight = CalcLength(Dimension(1.0, DimensionUnit::PERCENT));
+#if defined(OHOS_STANDARD_SYSTEM) and !defined(ACE_UNITTEST)
+    uiExtNodeWidth = want.GetIntParam(WANT_PARAM_UIEXTNODE_WIDTH_KEY, 0);
+    uiExtNodeHeight = want.GetIntParam(WANT_PARAM_UIEXTNODE_HEIGHT_KEY, 0);
+    if (uiExtNodeWidth > 0) {
+        calcWidth = CalcLength(Dimension(uiExtNodeWidth));
+    }
+    if (uiExtNodeHeight > 0) {
+        calcHeight = CalcLength(Dimension(uiExtNodeHeight));
+    }
+#endif
     TAG_LOGD(AceLogTag::ACE_UIEXTENSIONCOMPONENT, "UIExtensionNode Size[%{public}d, [%{public}d].", uiExtNodeWidth,
         uiExtNodeHeight);
     layoutProperty->UpdateUserDefinedIdealSize(CalcSize(calcWidth, calcHeight));

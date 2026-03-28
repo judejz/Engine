@@ -123,7 +123,6 @@ private:
 
     bool Initialize()
     {
-        char buffer[1024];
         if (initialized_) {
             return true;
         }
@@ -148,7 +147,6 @@ private:
         auto& dataOut = *static_cast<std::vector<uint8_t>*>(userData);
         auto chunkData = static_cast<uint8_t*>(data);
         dataOut.insert(dataOut.end(), chunkData, chunkData + memBytes);
-        char buffer[1024];
         return memBytes;
     }
 
