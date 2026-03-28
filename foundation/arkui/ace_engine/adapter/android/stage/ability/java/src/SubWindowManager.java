@@ -30,6 +30,7 @@ import android.widget.PopupWindow;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.os.Build;
+import android.os.Looper;
 import android.graphics.Rect;
 
 import java.lang.reflect.Field;
@@ -37,6 +38,8 @@ import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 /**
  * The type Sub window manager.
@@ -58,6 +61,8 @@ public class SubWindowManager {
     private static final int API_28 = 28;
     private static final int API_29 = 29;
     private static final int API_30 = 30;
+
+    private static final long DISPLAY_CONTENT_OFFSET_UI_WAIT_MS = 500L;
 
     /*
      ** copy from native wm_common.h: enum class Orientation
@@ -698,6 +703,71 @@ public class SubWindowManager {
             Log.e(TAG, "The mRootActivity is null or of the wrong type, getSafeArea failed.");
         }
         return rect;
+    }
+
+    /**
+     * Y offset in physical pixels from the top of the screen to the top of the engine content container,
+     * aligned with iOS KeelsGetDisplayContentOffsetY: Stage root / WindowView (instance id) if present,
+     * else the activity content root, else status bar height fallback.
+     */
+    public int getDisplayContentOffsetY() {
+        if (mRootActivity == null) {
+            Log.e(TAG, "The mRootActivity is null, getDisplayContentOffsetY failed.");
+            return NO_HEIGHT;
+        }
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            return computeDisplayContentOffsetYOnUiThread();
+        }
+        final int[] holder = new int[1];
+        final CountDownLatch latch = new CountDownLatch(1);
+        mRootActivity.runOnUiThread(() -> {
+            holder[0] = computeDisplayContentOffsetYOnUiThread();
+            latch.countDown();
+        });
+        try {
+            if (!latch.await(DISPLAY_CONTENT_OFFSET_UI_WAIT_MS, TimeUnit.MILLISECONDS)) {
+                return getStatusBarHeight();
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return getStatusBarHeight();
+        }
+        return holder[0];
+    }
+
+    private int computeDisplayContentOffsetYOnUiThread() {
+        if (mRootActivity == null) {
+            return NO_HEIGHT;
+        }
+        try {
+            View anchor = null;
+            Window window = mRootActivity.getWindow();
+            if (window == null) {
+                return getStatusBarHeight();
+            }
+            View decor = window.getDecorView();
+            if (mRootActivity instanceof StageActivity) {
+                int instanceId = ((StageActivity) mRootActivity).getInstanceId();
+                if (decor != null) {
+                    anchor = decor.findViewById(instanceId);
+                }
+            }
+            if (anchor == null) {
+                anchor = mRootActivity.findViewById(android.R.id.content);
+            }
+            if (anchor == null) {
+                return getStatusBarHeight();
+            }
+            int[] location = new int[LOCATION_SIZE];
+            anchor.getLocationOnScreen(location);
+            int y = location[LOCATION_Y];
+            if (y < 0) {
+                y = NO_HEIGHT;
+            }
+            return y;
+        } catch (Exception e) {
+            return getStatusBarHeight();
+        }
     }
 
     /**
