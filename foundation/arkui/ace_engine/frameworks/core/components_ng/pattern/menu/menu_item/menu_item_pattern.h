@@ -137,6 +137,13 @@ public:
     void SetChange()
     {
         isSelected_ = !isSelected_;
+        CHECK_NULL_VOID(selectIcon_);
+        auto renderContext = selectIcon_->GetRenderContext();
+        CHECK_NULL_VOID(renderContext);
+        renderContext->SetVisible(isSelected_);
+        renderContext->UpdateOpacity(isSelected_ ? 1.0 : 0.0);
+        selectIcon_->MarkModifyDone();
+        selectIcon_->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
     }
 
     bool IsChange() const
