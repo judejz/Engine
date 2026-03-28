@@ -21,6 +21,9 @@
 #include "ability_delegator/ability_delegator_context_utils.h"
 #include "base/log/log.h"
 #include "virtual_rs_window.h"
+#include "window_view_adapter.h"
+#import "StageApplication.h"
+#import "WindowView.h"
 #import <UIKit/UIKit.h>
 #import <sys/utsname.h>
 #import <dispatch/dispatch.h>
@@ -387,8 +390,76 @@ void KeelsSetDisplayOrientationOnMain(int32_t rotation)
         rotation = Keels::Rosen::ROTATION_0;
     }
     const auto orientation = RotationToRequestedOrientation(rotation);
+    // One-shot rotate: apply target orientation, then restore auto-rotate.
     topWindow->SetRequestedOrientation(orientation);
+    [UIViewController attemptRotationToDeviceOrientation];
+    topWindow->SetRequestedOrientation(Keels::Rosen::Orientation::UNSPECIFIED);
     g_lastRequestedRotation = RequestedOrientationToRotation(static_cast<int32_t>(orientation));
+}
+
+float KeelsGetDisplayContentOffsetYOnMain()
+{
+    UIView* contentView = nil;
+    StageViewController* controller = [StageApplication getApplicationTopViewController];
+    if ([controller isKindOfClass:[StageViewController class]]) {
+        NSString* instanceName = controller.instanceName;
+        auto* windowView = static_cast<WindowView*>(Keels::AbilityRuntime::Platform::WindowViewAdapter::GetInstance()
+            ->GetWindowView([instanceName UTF8String]));
+        if (windowView != nil) {
+            contentView = windowView;
+        } else {
+            contentView = controller.view;
+        }
+    }
+    if (contentView != nil) {
+        CGRect contentRectInScreen = [contentView convertRect:contentView.bounds toView:nil];
+        CGFloat offsetPoints = CGRectGetMinY(contentRectInScreen);
+        UIWindow* containerWindow = contentView.window;
+        CGFloat scale = containerWindow.screen != nil ? containerWindow.screen.scale : UIScreen.mainScreen.scale;
+        const float offsetPixels = static_cast<float>(offsetPoints * scale);
+        return offsetPixels < 0.0f ? 0.0f : offsetPixels;
+    }
+
+    // Backward-compatible fallback when content container is unavailable.
+    UIApplication* app = [UIApplication sharedApplication];
+    UIWindow* keyWindow = nil;
+    if (@available(iOS 13.0, *)) {
+        for (UIScene* scene in app.connectedScenes) {
+            if (![scene isKindOfClass:[UIWindowScene class]]) {
+                continue;
+            }
+            UIWindowScene* windowScene = (UIWindowScene*)scene;
+            if (windowScene.activationState != UISceneActivationStateForegroundActive) {
+                continue;
+            }
+            for (UIWindow* window in windowScene.windows) {
+                if (window.isKeyWindow) {
+                    keyWindow = window;
+                    break;
+                }
+            }
+            if (keyWindow != nil) {
+                break;
+            }
+        }
+    } else {
+        keyWindow = app.keyWindow;
+    }
+    if (keyWindow == nil) {
+        return 0.0f;
+    }
+    CGFloat heightPoints = 0.0;
+    if (@available(iOS 13.0, *)) {
+        UIWindowScene* scene = keyWindow.windowScene;
+        if (scene != nil && scene.statusBarManager != nil) {
+            heightPoints = CGRectGetHeight(scene.statusBarManager.statusBarFrame);
+        }
+    } else {
+        heightPoints = CGRectGetHeight(app.statusBarFrame);
+    }
+    CGFloat scale = keyWindow.screen != nil ? keyWindow.screen.scale : UIScreen.mainScreen.scale;
+    const float heightPixels = static_cast<float>(heightPoints * scale);
+    return heightPixels;
 }
 
 void KeelsSetDisplayRotationEnabledOnMain(bool enabled)
@@ -447,6 +518,18 @@ extern "C" ACE_EXPORT int32_t KeelsGetDisplayHeight()
 {
     Keels::Rosen::DisplayInfo displayInfo;
     return displayInfo.GetHeight();
+}
+
+extern "C" ACE_EXPORT float KeelsGetDisplayContentOffsetY()
+{
+    if (IsOnMainQueue()) {
+        return KeelsGetDisplayContentOffsetYOnMain();
+    }
+    __block float ret = 0.0f;
+    dispatch_sync(dispatch_get_main_queue(), ^{
+        ret = KeelsGetDisplayContentOffsetYOnMain();
+    });
+    return ret;
 }
 
 extern "C" ACE_EXPORT uint32_t KeelsGetRotationLockMask(void)

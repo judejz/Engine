@@ -48,6 +48,7 @@
       KeelsGetDisplayRotation;
       KeelsGetDisplayWidth;
       KeelsGetDisplayHeight;
+      KeelsGetDisplayContentOffsetY;
       KeelsSetDisplayOrientation;
       KeelsSetDisplayRotationEnabled;
 
