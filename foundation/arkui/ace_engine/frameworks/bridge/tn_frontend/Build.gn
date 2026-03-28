@@ -1,0 +1,231 @@
+# 定义一个使用CMake构建的子项目
+action("cmake_build") {
+  # 指定CMake可执行文件的路径 script = "path/to/cmake"
+ # 指定CMake构建命令
+  args = [
+    "-G", "Ninja",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_CXX_STANDARD=20",
+    # 指定CMakeLists.txt文件的路径
+    "path/to/CMakeLists.txt",
+  ]
+  # 指定输出目录
+  outputs = [ "path/to/build_directory" ]
+  # 指定输入文件
+  inputs = [ "path/to/CMakeLists.txt", "path/to/source_files" ]
+  # 指定工作目录
+  working_dir = "path/to/source_directory"
+}
+# Copyright (c) 2024 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//foundation/arkui/ace_engine/ace_config.gni")
+
+# tn_frontend source set
+template("tn_frontend_source_set") {
+  forward_variables_from(invoker, "*")
+
+  ohos_source_set(target_name) {
+    subsystem_name = ace_engine_subsystem
+    part_name = ace_engine_part
+    defines += invoker.defines
+    defines += [ "USE_ARK_ENGINE" ]
+    configs = [ "$ace_root:ace_config" ]
+    include_dirs = [
+      "$ace_root/frameworks",
+    ]
+
+    sources = [
+      "device_info.cpp",
+      "font_collector.cpp",
+      "image_info_cache.cpp",
+      "image_utils.cpp",
+      "length.cpp",
+      "native_gesture_api.cpp",
+      "native_node_api.cpp",
+      "ui_timer.cpp",
+      "utils.cpp",
+    ]
+
+    # event sources
+    sources += [
+      "event/click_obj.cpp",
+      "event/event_factory.cpp",
+      "event/event_receiver.cpp",
+      "event/gesture_obj.cpp",
+      "event/image_obj.cpp",
+      "event/input_obj.cpp",
+      "event/node_event_handler.cpp",
+      "event/scroll_obj.cpp",
+      "event/swiper_obj.cpp",
+      "event/touch_obj.cpp",
+    ]
+
+    # image_wrapper sources
+    sources += [
+      "image_wrapper/default_image_wrapper.cpp",
+      "image_wrapper/image_loader.cpp",
+      "image_wrapper/image_wrapper_factory.cpp",
+      "image_wrapper/jd_image_wrapper.cpp",
+    ]
+
+    # render sources
+    sources += [
+      "render/custom_view_node.cpp",
+      "render/image_node.cpp",
+      "render/input_node.cpp",
+      "render/list_item_node.cpp",
+      "render/list_node.cpp",
+      "render/list_node_adapter.cpp",
+      "render/render_node.cpp",
+      "render/render_node_register.cpp",
+      "render/rich_text_node.cpp",
+      "render/scroll_node.cpp",
+      "render/stack_node.cpp",
+      "render/swiper_node.cpp",
+      "render/text_base_node.cpp",
+      "render/text_node.cpp",
+    ]
+
+    # task_executor sources
+    sources += [
+      "task_executor/napi_task_runner.cpp",
+      "task_executor/task_executor.cpp",
+      "task_executor/task_utils.cpp",
+    ]
+
+    # pipeline sources
+    sources += [
+      "pipeline/src/mock_pipeline_start_api.cpp",
+      "pipeline/src/mock_window_view_api.cpp",
+    ]
+  }
+}
+
+# tn_frontend shared library
+template("tn_frontend") {
+  forward_variables_from(invoker, "*")
+
+  ohos_shared_library(target_name) {
+    subsystem_name = ace_engine_subsystem
+    part_name = ace_engine_part
+    innerapi_tags = [ "platformsdk" ]
+    defines += invoker.defines
+    configs = [ "$ace_root:ace_config" ]
+    include_dirs = [ "$ace_root/frameworks" ]
+
+    if (!defined(deps)) {
+      deps = []
+    }
+
+    sources = [
+      "device_info.cpp",
+      "font_collector.cpp",
+      "image_info_cache.cpp",
+      "image_utils.cpp",
+      "length.cpp",
+      "native_gesture_api.cpp",
+      "native_node_api.cpp",
+      "ui_timer.cpp",
+      "utils.cpp",
+    ]
+
+    # event sources
+    sources += [
+      "event/click_obj.cpp",
+      "event/event_factory.cpp",
+      "event/event_receiver.cpp",
+      "event/gesture_obj.cpp",
+      "event/image_obj.cpp",
+      "event/input_obj.cpp",
+      "event/node_event_handler.cpp",
+      "event/scroll_obj.cpp",
+      "event/swiper_obj.cpp",
+      "event/touch_obj.cpp",
+    ]
+
+    # image_wrapper sources
+    sources += [
+      "image_wrapper/default_image_wrapper.cpp",
+      "image_wrapper/image_loader.cpp",
+      "image_wrapper/image_wrapper_factory.cpp",
+      "image_wrapper/jd_image_wrapper.cpp",
+    ]
+
+    # render sources
+    sources += [
+      "render/custom_view_node.cpp",
+      "render/image_node.cpp",
+      "render/input_node.cpp",
+      "render/list_item_node.cpp",
+      "render/list_node.cpp",
+      "render/list_node_adapter.cpp",
+      "render/render_node.cpp",
+      "render/render_node_register.cpp",
+      "render/rich_text_node.cpp",
+      "render/scroll_node.cpp",
+      "render/stack_node.cpp",
+      "render/swiper_node.cpp",
+      "render/text_base_node.cpp",
+      "render/text_node.cpp",
+    ]
+
+    # task_executor sources
+    sources += [
+      "task_executor/napi_task_runner.cpp",
+      "task_executor/task_executor.cpp",
+      "task_executor/task_utils.cpp",
+    ]
+
+    # pipeline sources
+    sources += [
+      "pipeline/src/mock_pipeline_start_api.cpp",
+      "pipeline/src/mock_window_view_api.cpp",
+    ]
+
+    if (defined(invoker.deps)) {
+      deps += invoker.deps
+    }
+  }
+}
+
+foreach(item, ace_platforms) {
+  platform = item.name
+  engine_config = {}
+  engine_config = item.config
+  tn_frontend("tn_frontend_" + item.name) {
+    defines = []
+    config = {}
+
+    if (defined(item.config)) {
+      config = item.config
+    }
+
+    if (defined(config.defines)) {
+      defines = config.defines
+    }
+  }
+
+  tn_frontend_source_set("tn_frontend_source_set_" + item.name) {
+    defines = []
+    config = {}
+
+    if (defined(item.config)) {
+      config = item.config
+    }
+
+    if (defined(config.defines)) {
+      defines = config.defines
+    }
+  }
+}
