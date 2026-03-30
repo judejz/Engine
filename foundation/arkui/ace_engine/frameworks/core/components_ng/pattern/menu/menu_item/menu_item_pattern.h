@@ -82,24 +82,7 @@ public:
     void SetSelected(bool isSelected)
     {
         isSelected_ = isSelected;
-        if (selectIcon_) {
-            auto layoutProperty = selectIcon_->GetLayoutProperty();
-            if (layoutProperty) {
-                layoutProperty->UpdateVisibility(isSelected_ ? VisibleType::VISIBLE : VisibleType::INVISIBLE);
-            }
-            auto renderContext = selectIcon_->GetRenderContext();
-            if (renderContext) {
-                renderContext->SetVisible(isSelected_);
-                renderContext->UpdateOpacity(isSelected_ ? 1.0 : 0.0);
-                selectIcon_->MarkModifyDone();
-                selectIcon_->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
-            }
-        }
-        auto host = GetHost();
-        if (host) {
-            host->MarkModifyDone();
-            host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
-        }
+        GetHost()->MarkModifyDone();
     }
 
     bool IsSelectedPattern() const override
@@ -154,19 +137,13 @@ public:
     void SetChange()
     {
         isSelected_ = !isSelected_;
-        if (selectIcon_) {
-            auto layoutProperty = selectIcon_->GetLayoutProperty();
-            if (layoutProperty) {
-                layoutProperty->UpdateVisibility(isSelected_ ? VisibleType::VISIBLE : VisibleType::INVISIBLE);
-            }
-            auto renderContext = selectIcon_->GetRenderContext();
-            if (renderContext) {
-                renderContext->SetVisible(isSelected_);
-                renderContext->UpdateOpacity(isSelected_ ? 1.0 : 0.0);
-                selectIcon_->MarkModifyDone();
-                selectIcon_->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
-            }
-        }
+        CHECK_NULL_VOID(selectIcon_);
+        auto renderContext = selectIcon_->GetRenderContext();
+        CHECK_NULL_VOID(renderContext);
+        renderContext->SetVisible(isSelected_);
+        renderContext->UpdateOpacity(isSelected_ ? 1.0 : 0.0);
+        selectIcon_->MarkModifyDone();
+        selectIcon_->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
     }
 
     bool IsChange() const
