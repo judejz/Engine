@@ -142,28 +142,6 @@ int32_t AbilityContextAdapter::StartAbility(const std::string& instanceName, con
     return ERR_OK;
 }
 
-int32_t AbilityContextAdapter::StartAbilityByUri(const std::string& uri)
-{
-    NSString *urlString = GetOCstring(uri);
-    if (!urlString.length) {
-        NSLog(@"startAbilityByUri failed, empty uri");
-        return AAFwk::RESOLVE_ABILITY_ERR;
-    }
-    NSURL *appUrl = [NSURL URLWithString:urlString];
-    if (appUrl == nil) {
-        NSLog(@"startAbilityByUri failed, invalid uri: %@", urlString);
-        return AAFwk::RESOLVE_ABILITY_ERR;
-    }
-    if ([[UIApplication sharedApplication] canOpenURL:appUrl]) {
-        dispatch_main_async_safe(^{
-            [[UIApplication sharedApplication] openURL:appUrl options: @{} completionHandler: ^(BOOL success) {}];
-        });
-        return ERR_OK;
-    }
-    NSLog(@"startAbilityByUri failed, can't open uri: %@", urlString);
-    return AAFwk::RESOLVE_ABILITY_ERR;
-}
-
 std::string AbilityContextAdapter::GetTopAbility()
 {
     StageApplication *application = [StageApplication new];

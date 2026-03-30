@@ -32,7 +32,6 @@ public:
 
     static std::shared_ptr<AbilityContextAdapter> GetInstance();
     int32_t StartAbility(const std::string& instanceName, const AAFwk::Want& want);
-    int32_t StartAbilityByUri(const std::string& uri);
     int32_t DoAbilityForeground(const std::string& fullname);
     int32_t DoAbilityBackground(const std::string& fullname);
     size_t StringSplit(const std::string& str, const std::string& sep, std::vector<std::string>& vecList);
