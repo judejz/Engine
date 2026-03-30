@@ -33,7 +33,6 @@ build_component_ng("render_ng") {
     "adapter/span_model_adapter.cpp",
     "adapter/svg_canvas_image.cpp",
     "adapter/txt_font_collection.cpp",
-    "adapter/txt_paragraph.cpp",
     "border_image_painter.cpp",
     "circle_painter.cpp",
     "debug_boundary_painter.cpp",
@@ -51,6 +50,16 @@ build_component_ng("render_ng") {
     "render_surface_creator.cpp",
     "shape_painter.cpp",
   ]
+
+  if (ohos_fusion_mode) {
+    sources += [
+      "adapter/txt_paragraph_ohos.cpp",
+    ]
+  } else {
+    sources += [
+      "adapter/txt_paragraph.cpp",
+    ]
+  }
 
   rosen_sources = [
     "adapter/component_snapshot.cpp",
