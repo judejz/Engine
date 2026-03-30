@@ -6,6 +6,7 @@
       Keels_Drawing_DestroyTypographyHandler;
       Keels::Ace::Platform::KeelsPipelineInitializer::*;
       Keels::Ace::Platform::WindowView::*;
+      Keels::Ace::Platform::KeelsNapiOhRender::*;
     };
   local:
     *;

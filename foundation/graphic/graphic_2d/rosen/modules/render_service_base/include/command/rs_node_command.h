@@ -22,6 +22,10 @@
 #include "pipeline/rs_render_node.h"
 #include "property/rs_properties.h"
 
+#ifdef OHOS_FUSION_MODE
+#include "foundation/arkui/ace_engine/adapter/ohos_keels/entrance/ohrender/napi_ohrender.h"
+#endif
+
 namespace Keels {
 namespace Rosen {
 
@@ -108,6 +112,9 @@ public:
             default:
                 break;
         }
+#ifdef OHOS_FUSION_MODE
+        Ace::Platform::KeelsNapiOhRender::GetInstance().SyncModifierToOHNode(node->arkTsRenderNodeRef, modifier);
+#endif
     }
     static void UpdateModifierDrawCmdList(
         RSContext& context, NodeId nodeId, Drawing::DrawCmdListPtr value, PropertyId id, bool isDelta)
@@ -127,6 +134,10 @@ public:
         if (value) {
             value->UpdateNodeIdToPicture(nodeId);
         }
+#ifdef OHOS_FUSION_MODE
+ 	    // DrawCmdList updated — invalidate the ArkTS node to trigger redraw
+        Ace::Platform::KeelsNapiOhRender::GetInstance().InvalidateRenderNode(node->arkTsRenderNodeRef);
+#endif
     }
 
     static void SetFreeze(RSContext& context, NodeId nodeId, bool isFreeze);

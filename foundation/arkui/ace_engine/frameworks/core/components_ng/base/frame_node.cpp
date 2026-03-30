@@ -59,7 +59,6 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/pattern/pattern.h"
-#include "core/components_ng/pattern/stage/page_pattern.h"
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_ng/property/measure_utils.h"
 #include "core/components_ng/property/property.h"
@@ -71,10 +70,6 @@
 #include "core/gestures/gesture_info.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
-
-namespace Keels::Ace {
-    void OhosSetLocal();
-}
 
 namespace {
 constexpr double VISIBLE_RATIO_MIN = 0.0;
@@ -464,15 +459,8 @@ private:
     bool needResetChild_ = false;
 }; // namespace Keels::Ace::NG
 
-RefPtr<FrameNode> ohosRoot;
-
 void OhosResetNodeId() {
     ElementRegister::GetInstance()->ResetUniqueId();
-}
-
-void OhosInitializeRenderPipeline()
-{
-    Keels::Ace::OhosSetLocal();
 }
 
 FrameNode::FrameNode(
@@ -1079,6 +1067,21 @@ void FrameNode::OnAttachToMainTree(bool recursive)
     UINode::OnAttachToMainTree(recursive);
     auto context = GetContext();
     CHECK_NULL_VOID(context);
+#ifdef OHOS_FUSION_MODE
+    auto parent = GetAncestorNodeOfFrame();
+    if (parent && isActive_) {
+        parent->MarkNeedSyncRenderTree();
+        auto task = [weak = AceType::WeakClaim(AceType::RawPtr(parent))]() {
+            auto parent = weak.Upgrade();
+            CHECK_NULL_VOID(parent);
+            parent->RebuildRenderContextTree();
+        };
+        context->AddAfterLayoutTask(task);
+    }
+    if (!geometryNode_->GetParentLayoutConstraint().has_value() && !UseOffscreenProcess() && !isLayoutDirtyMarked_) {
+        MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    }
+#endif
     auto predictLayoutNode = std::move(predictLayoutNode_);
     for (auto& node : predictLayoutNode) {
         auto frameNode = node.Upgrade();

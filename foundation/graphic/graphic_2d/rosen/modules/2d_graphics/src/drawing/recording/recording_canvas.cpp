@@ -38,10 +38,19 @@ RecordingCanvas::RecordingCanvas(int32_t width, int32_t height, bool addDrawOpIm
     DrawCmdList::UnmarshalMode mode =
         addDrawOpImmediate ? DrawCmdList::UnmarshalMode::IMMEDIATE : DrawCmdList::UnmarshalMode::DEFERRED;
     cmdList_ = std::make_shared<DrawCmdList>(width, height, mode);
+#ifdef OHOS_FUSION_MODE
+    ohCmdUtils = OH_Drawing_RecordCmdUtilsCreate();
+ 	OH_Drawing_RecordCmdUtilsBeginRecording(ohCmdUtils, width, height, &ohRecordCanvas);
+#endif
 }
 
 std::shared_ptr<DrawCmdList> RecordingCanvas::GetDrawCmdList() const
 {
+#ifdef OHOS_FUSION_MODE
+    if (cmdList_->ohCmds == nullptr) {
+ 	    OH_Drawing_RecordCmdUtilsFinishRecording(ohCmdUtils, &(cmdList_->ohCmds));
+ 	}
+#endif
     return cmdList_;
 }
 
@@ -70,6 +79,13 @@ void RecordingCanvas::Reset(int32_t width, int32_t height, bool addDrawOpImmedia
     DetachBrush();
     DetachPen();
     NoDrawCanvas::Reset(width, height);
+#ifdef OHOS_FUSION_MODE
+    if (ohCmdUtils == nullptr) {
+        ohCmdUtils = OH_Drawing_RecordCmdUtilsCreate();
+    }
+    ohRecordCanvas = nullptr;
+    OH_Drawing_RecordCmdUtilsBeginRecording(ohCmdUtils, width, height, &ohRecordCanvas);
+#endif
 }
 
 void RecordingCanvas::DrawPoint(const Point& point)
