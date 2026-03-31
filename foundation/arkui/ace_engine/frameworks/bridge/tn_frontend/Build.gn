@@ -30,7 +30,7 @@ template("tn_frontend_shared_library") {
       "$ace_root/frameworks",
       "$ace_root/frameworks/bridge/tn_frontend",
       "$ace_root/frameworks/bridge/tn_frontend/pipeline/include",
-      "$ace_root/frameworks/bridge/tn_frontend/utils",
+      "$ace_root/frameworks/bridge/tn_frontend/third_party",
     ]
 
     sources = [

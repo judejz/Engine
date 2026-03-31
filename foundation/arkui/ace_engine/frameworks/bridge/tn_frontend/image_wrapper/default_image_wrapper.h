@@ -15,9 +15,8 @@ public:
     void setForceRefresh(bool forceRefresh) override;
     void setSrc(const std::string& src) override;
     void setAlt(const std::string& alt) override;
-    void setPixelMap(Keels_ArkUI_DrawableDescriptor *bitmap) override;
-    void setCapWidthAndHeight(
-        const std::optional<std::variant<float, std::string>>& capWidth,
+    void setPixelMap(Keels_ArkUI_DrawableDescriptor* bitmap) override;
+    void setCapWidthAndHeight(const std::optional<std::variant<float, std::string>>& capWidth,
         const std::optional<std::variant<float, std::string>>& capHeight) override;
     void setTintColor(const std::string& color) override;
     void setAreaId(const std::string& areaId) override;

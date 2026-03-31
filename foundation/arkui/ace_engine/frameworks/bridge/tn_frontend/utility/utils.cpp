@@ -55,8 +55,7 @@ size_t Utils::Utf8CharToByte(const std::string& str, size_t charCount)
 
 bool Utils::StartsWith(const std::string& str, std::string_view prefix)
 {
-    return str.size() >= prefix.size() &&
-           str.compare(0, prefix.size(), prefix.data(), prefix.size()) == 0;
+    return str.size() >= prefix.size() && str.compare(0, prefix.size(), prefix.data(), prefix.size()) == 0;
 }
 
 bool Utils::EndsWith(const std::string& str, std::string_view suffix)

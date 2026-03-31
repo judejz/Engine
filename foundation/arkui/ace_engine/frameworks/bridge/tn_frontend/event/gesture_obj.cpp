@@ -1,7 +1,7 @@
 #include "gesture_obj.h"
 
+#include "third_party/nlohmann/json.hpp"
 #include "utility/utils.h"
-#include "utils/nlohmann/json.hpp"
 
 namespace OHOS::Ace::Framework::TNFrontend {
 void GestureObj::ParseEventParams(Keels_ArkUI_GestureEvent* event)

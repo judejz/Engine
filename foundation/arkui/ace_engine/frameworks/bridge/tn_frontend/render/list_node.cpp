@@ -7,7 +7,7 @@
 #include "render/list_item_node.h"
 #include "render_node_register.h"
 #include "task_executor/task_utils.h"
-#include "utils/nlohmann/json.hpp"
+#include "third_party/nlohmann/json.hpp"
 
 namespace OHOS::Ace::Framework::TNFrontend {
 

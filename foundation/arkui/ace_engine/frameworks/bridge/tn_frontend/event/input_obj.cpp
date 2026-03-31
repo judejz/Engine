@@ -5,7 +5,7 @@
 // please include "napi/native_api.h".
 
 #include "input_obj.h"
-#include "utils/nlohmann/json.hpp"
+#include "third_party/nlohmann/json.hpp"
 
 namespace OHOS::Ace::Framework::TNFrontend {
 void InputObj::ParseEventParams(Keels_ArkUI_NodeEvent* event)

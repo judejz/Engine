@@ -11,6 +11,7 @@
 #include "general/constants.h"
 #include "general/types.h"
 #include "utility/utils.h"
+#include "image_wrapper/image_loader.h"
 #include "image_wrapper/image_wrapper.h"
 
 namespace OHOS::Ace::Framework::TNFrontend {

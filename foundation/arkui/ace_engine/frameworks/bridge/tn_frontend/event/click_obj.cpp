@@ -1,6 +1,6 @@
 #include "click_obj.h"
 
-#include "utils/nlohmann/json.hpp"
+#include "third_party/nlohmann/json.hpp"
 
 namespace OHOS::Ace::Framework::TNFrontend {
 void ClickObj::ParseEventParams(Keels_ArkUI_NodeEvent* event)

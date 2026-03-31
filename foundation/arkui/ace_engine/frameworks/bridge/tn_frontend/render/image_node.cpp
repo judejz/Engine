@@ -4,19 +4,17 @@
 #include <string>
 
 #include "api/native_node_api.h"
-#include "arkui_wrapper/drawable_descriptor_wrapper.h"
 #include "event/event_obj.h"
 #include "event/image_obj.h"
-#include "multimedia_wrapper/image_framework_wrapper/image_wrapper/pixelmap_native_wrapper.h"
 #include "render_node_register.h"
+#include "third_party//nlohmann/json.hpp"
 #include "utility/image_info_cache.h"
 #include "utility/image_utils.h"
-#include "utils/nlohmann/json.hpp"
 
 namespace OHOS::Ace::Framework::TNFrontend {
 ImageNode::ImageNode(NodeID id) : RenderNode(id, nullptr)
 {
-    jdImage_  = ImageWrapperFactory::CreateImageWrapper();
+    jdImage_ = ImageWrapperFactory::CreateImageWrapper();
     SetNodeHandle(jdImage_->getArkUINode());
 }
 

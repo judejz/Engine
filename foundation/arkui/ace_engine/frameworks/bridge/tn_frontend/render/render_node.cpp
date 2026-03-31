@@ -523,7 +523,8 @@ bool RenderNode::SetBackgroundImage(const BackgroundImage& bgImg)
     switch (bgImg.kind) {
         case BackgroundImageKind::PIC: {
             auto parsedSrc = ImageUtils::ParseImageSrc(bgImg.src, ImageUtils::GetAssetsPath());
-            ImageLoader::LoadImage({ .url = parsedSrc, .nodeHandle = GetNodeHandle(), .attributeType = KEELS_NODE_BACKGROUND_IMAGE },
+            ImageLoader::LoadImage(
+                { .url = parsedSrc, .nodeHandle = GetNodeHandle(), .attributeType = KEELS_NODE_BACKGROUND_IMAGE },
                 [weakNode = weak_from_this(), src = parsedSrc](const ImageCallbackInfo& result) mutable {
                     auto node = weakNode.lock();
                     if (node == nullptr || node->GetNodeHandle() == nullptr) {
@@ -531,7 +532,7 @@ bool RenderNode::SetBackgroundImage(const BackgroundImage& bgImg)
                     }
                     Keels_ArkUI_AttributeItem srcItem;
                     if (auto info = std::get_if<ResultImageInfo>(&result)) {
-                        srcItem = { .object = info->result_DrawableDescriptor };
+                        srcItem = { .object = info->resultDrawableDescriptor };
                     } else {
                         srcItem = { .string = src.c_str() };
                     }
