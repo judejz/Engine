@@ -588,6 +588,10 @@ void VideoPattern::ChangePlayerStatus(bool isPlaying, const PlaybackStatus& stat
 
 void VideoPattern::OnPlayerStatus(PlaybackStatus status)
 {
+    if (status == PlaybackStatus::PAUSED && isStop_) {
+        status = PlaybackStatus::STOPPED;
+    }
+
     PrintPlayerStatus(status);
     bool isPlaying = (status == PlaybackStatus::STARTED);
     if (isPlaying_ != isPlaying) {
@@ -600,6 +604,9 @@ void VideoPattern::OnPlayerStatus(PlaybackStatus status)
     }
 
     ChangePlayerStatus(isPlaying, status);
+    if (status == PlaybackStatus::STOPPED) {
+        isStop_ = false;
+    }
 }
 
 void VideoPattern::OnError(const std::string& errorId)
