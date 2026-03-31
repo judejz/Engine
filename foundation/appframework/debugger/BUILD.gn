@@ -1,0 +1,115 @@
+# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("debugger_config.gni")
+
+cmake_project_build("cmake_debugger_static_library") {
+  source_dir = "."
+  cmake_args = [ "-DGRPC_SOURCE_DIR=" + rebase_path("//third_party/grpc", "") ]
+  output_lib = [ "libgrpc_merge_static.a" ]
+  if (runtime_mode != "release") {
+    cmake_build_type = "Debug"
+  }
+  compiler_flags = "-std=c++17 -fno-exceptions -fno-rtti -flto=thin"
+  if (target_os == "android") {
+    cmake_args += [
+      "-DCMAKE_TOOLCHAIN_FILE=$aosp_ndk_root/build/cmake/android.toolchain.cmake",
+      "-DANDROID_PLATFORM=android-$ndk_api_level",
+      "-DANDROID_ABI=$aosp_app_abi",
+      "-DANDROID_STL=c++_static",
+    ]
+  } else if (target_os == "ios") {
+    compiler_flags = "$compiler_flags -DGRPC_DO_NOT_INSTANTIATE_POSIX_POLLER=1"
+    cmake_args += [
+      "-DCMAKE_SYSTEM_NAME=iOS",
+      "-DCMAKE_OSX_SYSROOT=$ios_sdk_path",
+      "-DCMAKE_OSX_ARCHITECTURES=arm64",
+      "-DCMAKE_OSX_DEPLOYMENT_TARGET=$ios_deployment_target",
+    ]
+  } else if (target_os == "ohos_keels") {
+    compiler_flags = "$compiler_flags -fsplit-lto-unit"
+    cmake_args += [
+      "-DCMAKE_TOOLCHAIN_FILE=$ohos_ndk_root/native/build/cmake/ohos.toolchain.cmake",
+      "-DOHOS_STL=c++_static",
+      "-DOHOS_ARCH=arm64-v8a",
+      "-DOHOS_PLATFORM=OHOS",
+    ]
+    cmake_path = "$ohos_ndk_root/native/build-tools/cmake/bin/"
+  } else {
+    assert(false, "Unsupported target_os: $target_os")
+  }
+  cmake_args += [ "-DCMAKE_CXX_FLAGS=$compiler_flags" ]
+}
+
+cmake_project_build("cmake_host_grpc_build") {
+  build_dir = "cmake_grpc_host_build"
+  install_dir = "cmake_grpc_host_install"
+  source_dir = "."
+  cmake_args = [
+    "-DGRPC_SOURCE_DIR=" + rebase_path("//third_party/grpc", ""),
+    "-DGRPC_HOST_BUILD=ON",
+  ]
+  output_exe = [ "protoc" ]
+}
+
+grpc_proto_generate("grpc_proto_source_set") {
+  host_deps =  [ ":cmake_host_grpc_build" ]
+  deps = [ ":cmake_debugger_static_library" ]
+  grpc_build_outputs = get_target_outputs(":cmake_host_grpc_build")
+  protoc_path = rebase_path(get_path_info(grpc_build_outputs[0], "dir"), "")
+  proto_files = [ "proto/debugger.proto" ]
+  gen_dir = "gen"
+}
+
+ohos_source_set("debugger_source_set") {
+  deps = [
+    ":cmake_debugger_static_library",
+    ":grpc_proto_source_set",
+  ]
+  configs = [
+    "//foundation/appframework/ability/ability_runtime/cross_platform/cj_environment/frameworks/cj_environment:cj_rt_public_config",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/ability:abilitykit_native_config",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit:appkit_native_config",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/cjruntime:cjruntime_config",
+    "$ace_root:ace_config",
+  ]
+  sources = [
+    "src/debugger.cpp",
+    "src/server.cpp",
+    "src/service.cpp",
+  ]
+}
+
+ohos_shared_library("libkeels_debugger") {
+  deps = [ ":debugger_source_set" ]
+  ldflags = []
+  if (target_os == "android") {
+    ldflags += [ "-llog" ]
+    deps += [ "${ace_root}/adapter/android/build:libkeels_android" ]
+  } else if (target_os == "ios") {
+    frameworks = [ "CoreFoundation.framework" ]
+    ldflags += [
+      "-Wl",
+      "-install_name",
+      "@rpath/libkeels_debugger.dylib",
+    ]
+    deps += [ "${ace_root}/adapter/ios/build:libkeels_ios" ]
+  } else if (target_os == "ohos_keels") {
+    deps += [ "${ace_root}/adapter/ohos_keels/build:libkeels_ohos" ]
+  } else {
+    assert(false, "Unsupported target_os: $target_os")
+  }
+  part_name = "debugger"
+  subsystem_name = "arkui"
+}
