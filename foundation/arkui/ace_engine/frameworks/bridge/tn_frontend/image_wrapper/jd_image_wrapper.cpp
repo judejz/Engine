@@ -1,54 +1,64 @@
 #include "jd_image_wrapper.h"
 
-#ifdef USE_JD_IMAGE
+#ifdef USE_THIRD_PARTY_IMAGE
 
 namespace OHOS::Ace::Framework::TNFrontend {
 
-JDImageWrapper::JDImageWrapper() {
+JDImageWrapper::JDImageWrapper()
+{
     jdImage_ = JDImageHarmony::ImageWrapper::create();
 }
 
-Keels_ArkUI_NodeHandle JDImageWrapper::getArkUINode() {
+Keels_ArkUI_NodeHandle JDImageWrapper::getArkUINode()
+{
     return jdImage_->getArkUINode();
 }
 
-void JDImageWrapper::setMode(const std::string& mode) {
+void JDImageWrapper::setMode(const std::string& mode)
+{
     jdImage_->setMode(mode);
 }
 
-void JDImageWrapper::setForceRefresh(bool forceRefresh) {
+void JDImageWrapper::setForceRefresh(bool forceRefresh)
+{
     jdImage_->setForceRefresh(forceRefresh);
 }
 
-void JDImageWrapper::setSrc(const std::string& src) {
+void JDImageWrapper::setSrc(const std::string& src)
+{
     jdImage_->setSrc(src);
 }
 
-void JDImageWrapper::setPixelMap(Keels_ArkUI_DrawableDescriptor *bitmap) {
+void JDImageWrapper::setPixelMap(Keels_ArkUI_DrawableDescriptor* bitmap)
+{
     jdImage_->setPixelMap(bitmap);
 }
 
-void JDImageWrapper::setAlt(const std::string& alt) {
+void JDImageWrapper::setAlt(const std::string& alt)
+{
     jdImage_->setAlt(alt);
 }
 
-void JDImageWrapper::setCapWidthAndHeight(
-    const std::optional<std::variant<float, std::string>>& capWidth,
-    const std::optional<std::variant<float, std::string>>& capHeight) {
+void JDImageWrapper::setCapWidthAndHeight(const std::optional<std::variant<float, std::string>>& capWidth,
+    const std::optional<std::variant<float, std::string>>& capHeight)
+{
     jdImage_->setCapWidthAndHeight(capWidth, capHeight);
 }
 
-void JDImageWrapper::setTintColor(const std::string& color) {
+void JDImageWrapper::setTintColor(const std::string& color)
+{
     jdImage_->setTintColor(color);
 }
 
-void JDImageWrapper::setAreaId(const std::string& areaId) {
+void JDImageWrapper::setAreaId(const std::string& areaId)
+{
     jdImage_->setAreaId(areaId);
 }
 
-void JDImageWrapper::setCleanupDelayTime(int delayTime) {
+void JDImageWrapper::setCleanupDelayTime(int delayTime)
+{
     jdImage_->setCleanupDelayTime(delayTime);
 }
 
 } // namespace OHOS::Ace::Framework::TNFrontend
-#endif // JD_VENDOR
+#endif // USE_THIRD_PARTY_IMAGE

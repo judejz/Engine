@@ -3,7 +3,7 @@
 #include "render/list_node.h"
 #include "render/render_node.h"
 #include "render/render_node_register.h"
-#include "utils/nlohmann/json.hpp"
+#include "third_party/nlohmann/json.hpp"
 
 namespace OHOS::Ace::Framework::TNFrontend {
 void ScrollObj::ParseEventParams(ArkUI_NodeEvent* event)

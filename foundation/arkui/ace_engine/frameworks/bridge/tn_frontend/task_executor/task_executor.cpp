@@ -27,8 +27,8 @@ void TaskExecutor::RunSyncTask(TaskThread thread, Task&& task)
     auto waitsOnThread = waitsOnThread_[static_cast<size_t>(thread)];
     if (waitsOnThread != TaskThread::UNKNOWN && IsOnTaskThread(waitsOnThread)) {
         // [TODO] Try catch is not supported for now
-        OH_LOG_Print(LOG_APP, LOG_ERROR, DEFAULT_LOG_DOMAIN, DEFAULT_LOG_TAG,
-            "[TaskExecutor::RunSyncTask] Deadlock detected");
+        OH_LOG_Print(
+            LOG_APP, LOG_ERROR, DEFAULT_LOG_DOMAIN, DEFAULT_LOG_TAG, "[TaskExecutor::RunSyncTask] Deadlock detected");
         return;
     }
     auto currentThread = GetCurrentTaskThread();

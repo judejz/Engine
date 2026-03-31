@@ -6,11 +6,12 @@
 
 #include "api/native_node_api.h"
 #include "arkui_wrapper/drawable_descriptor_wrapper.h"
+#include "image_wrapper/image_loader.h"
 #include "image_wrapper/image_wrapper.h"
 #include "render_node_register.h"
+#include "third_party/nlohmann/json.hpp"
 #include "utility/image_info_cache.h"
 #include "utility/image_utils.h"
-#include "utils/nlohmann/json.hpp"
 
 namespace OHOS::Ace::Framework::TNFrontend {
 RichTextNode::RichTextNode(NodeID id) : TextBaseNode(id, NativeNodeApi::CreateNode(KEELS_ARKUI_NODE_STACK))
@@ -163,8 +164,8 @@ void RichTextNode::PaintImages()
             Utils::StartsWith(parsedSrc, IMAGE_RESOURCE_PREFIX)) {
             auto imageNode = std::static_pointer_cast<ImageNode>(*childrenIt);
             ImageLoader::LoadImage({ .url = parsedSrc, .nodeHandle = imageNode->GetNodeHandle() },
-                [weakNode = weak_from_this(), &node = (*it), imageNodeWeakPtr = std::weak_ptr<ImageNode>(imageNode), parsedSrc](
-                    const ImageCallbackInfo& result) mutable {
+                [weakNode = weak_from_this(), &node = (*it), imageNodeWeakPtr = std::weak_ptr<ImageNode>(imageNode),
+                    parsedSrc](const ImageCallbackInfo& result) mutable {
                     auto imageNode = imageNodeWeakPtr.lock();
                     auto richTextNode = std::static_pointer_cast<RichTextNode>(weakNode.lock());
                     if (imageNode == nullptr || richTextNode == nullptr) {
@@ -172,7 +173,7 @@ void RichTextNode::PaintImages()
                     }
                     Keels_ArkUI_AttributeItem srcItem;
                     if (auto info = std::get_if<ResultImageInfo>(&result)) {
-                        srcItem = { .object = info->result_DrawableDescriptor };
+                        srcItem = { .object = info->resultDrawableDescriptor };
                         if (node.style.width != 0 && node.style.height != 0) {
                             NativeNodeApi::SetAttribute(imageNode->GetNodeHandle(), KEELS_NODE_IMAGE_SRC, &srcItem);
                             return;

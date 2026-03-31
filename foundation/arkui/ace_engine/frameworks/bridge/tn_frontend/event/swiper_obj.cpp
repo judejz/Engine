@@ -3,7 +3,7 @@
 #include "render/render_node_register.h"
 
 #include "render/swiper_node.h"
-#include "utils/nlohmann/json.hpp"
+#include "third_party/nlohmann/json.hpp"
 
 namespace OHOS::Ace::Framework::TNFrontend {
 constexpr static int MOVE_STATE_IDLE = 0;

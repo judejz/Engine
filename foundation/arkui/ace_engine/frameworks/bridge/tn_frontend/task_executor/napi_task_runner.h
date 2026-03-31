@@ -18,9 +18,9 @@ static void DefaultExceptionHandler(std::exception_ptr e)
     // try {
     //     std::rethrow_exception(e);
     // } catch (std::exception const& e) {
-    //     OH_LOG_Print(LOG_APP, LOG_ERROR, DEFAULT_LOG_DOMAIN, DEFAULT_LOG_TAG, "[CJMP_THREAD] Exception thrown in task");
-    //     OH_LOG_Print(LOG_APP, LOG_ERROR, DEFAULT_LOG_DOMAIN, DEFAULT_LOG_TAG, "[CJMP_THREAD]: %{public}s", e.what());
-    //     try {
+    //     OH_LOG_Print(LOG_APP, LOG_ERROR, DEFAULT_LOG_DOMAIN, DEFAULT_LOG_TAG, "[CJMP_THREAD] Exception thrown in
+    //     task"); OH_LOG_Print(LOG_APP, LOG_ERROR, DEFAULT_LOG_DOMAIN, DEFAULT_LOG_TAG, "[CJMP_THREAD]: %{public}s",
+    //     e.what()); try {
     //         std::rethrow_if_nested(e);
     //     } catch (const std::exception& nested) {
     //         OH_LOG_Print(

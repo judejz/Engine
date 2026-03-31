@@ -7,6 +7,7 @@
 
 #include "render_node.h"
 #include "image_wrapper/image_wrapper.h"
+#include "image_wrapper/image_wrapper_factory.h"
 
 namespace OHOS::Ace::Framework::TNFrontend {
 enum class ImageMode : uint8_t {

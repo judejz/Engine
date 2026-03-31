@@ -1,9 +1,9 @@
-#ifndef TNFRONTEND_RENDER_JD_IMAGE_WRAPPER_IMPLEMENTATION_H
-#define TNFRONTEND_RENDER_JD_IMAGE_WRAPPER_IMPLEMENTATION_H
+#ifndef TNFRONTEND_IMAGEWRAPPER_JDIMAGEWRAPPER_H
+#define TNFRONTEND_IMAGEWRAPPER_JDIMAGEWRAPPER_H
 
-#ifdef USE_JD_IMAGE
+#ifdef USE_THIRD_PARTY_IMAGE
 #include "image_wrapper.h"
-#include "utils/jd_image.h"
+#include "third_party/jd_image.h"
 
 namespace OHOS::Ace::Framework::TNFrontend {
 
@@ -17,9 +17,8 @@ public:
     void setForceRefresh(bool forceRefresh) override;
     void setSrc(const std::string& src) override;
     void setAlt(const std::string& alt) override;
-    void setPixelMap(Keels_ArkUI_DrawableDescriptor *bitmap) override;
-    void setCapWidthAndHeight(
-        const std::optional<std::variant<float, std::string>>& capWidth,
+    void setPixelMap(Keels_ArkUI_DrawableDescriptor* bitmap) override;
+    void setCapWidthAndHeight(const std::optional<std::variant<float, std::string>>& capWidth,
         const std::optional<std::variant<float, std::string>>& capHeight) override;
     void setTintColor(const std::string& color) override;
     void setAreaId(const std::string& areaId) override;
@@ -31,5 +30,5 @@ private:
 
 } // namespace OHOS::Ace::Framework::TNFrontend
 
-#endif // USE_JD_IMAGE
-#endif // TNFRONTEND_RENDER_JD_IMAGE_WRAPPER_IMPLEMENTATION_H
+#endif // USE_THIRD_PARTY_IMAGE
+#endif // TNFRONTEND_IMAGEWRAPPER_JDIMAGEWRAPPER_H
