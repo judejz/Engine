@@ -2,16 +2,16 @@
 
 #include "default_image_wrapper.h"
 
-#ifdef USE_THIRD_PARTY_IMAGE
-#include "jd_image_wrapper.h"
+#ifdef USE_CUSTOM_IMAGE
+#include "custom_image_wrapper.h"
 #endif
 
 namespace OHOS::Ace::Framework::TNFrontend {
 
 std::shared_ptr<ImageWrapper> ImageWrapperFactory::CreateImageWrapper()
 {
-#ifdef USE_THIRD_PARTY_IMAGE
-    return std::make_shared<JDImageWrapper>();
+#ifdef USE_CUSTOM_IMAGE
+    return std::make_shared<CustomImageWrapper>();
 #else
     return std::make_shared<DefaultImageWrapper>();
 #endif

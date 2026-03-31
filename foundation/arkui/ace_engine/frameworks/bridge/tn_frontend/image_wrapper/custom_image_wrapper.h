@@ -1,16 +1,16 @@
-#ifndef TNFRONTEND_IMAGEWRAPPER_JDIMAGEWRAPPER_H
-#define TNFRONTEND_IMAGEWRAPPER_JDIMAGEWRAPPER_H
+#ifndef TNFRONTEND_IMAGEWRAPPER_CUSTOMIMAGEWRAPPER_H
+#define TNFRONTEND_IMAGEWRAPPER_CUSTOMIMAGEWRAPPER_H
 
-#ifdef USE_THIRD_PARTY_IMAGE
+#ifdef USE_CUSTOM_IMAGE
 #include "image_wrapper.h"
-#include "third_party/jd_image.h"
+#include "third_party/custom_image.h"
 
 namespace OHOS::Ace::Framework::TNFrontend {
 
-class JDImageWrapper : public ImageWrapper {
+class CustomImageWrapper : public ImageWrapper {
 public:
-    JDImageWrapper();
-    ~JDImageWrapper() override = default;
+    CustomImageWrapper();
+    ~CustomImageWrapper() override = default;
 
     Keels_ArkUI_NodeHandle getArkUINode() override;
     void setMode(const std::string& mode) override;
@@ -25,10 +25,10 @@ public:
     void setCleanupDelayTime(int delayTime) override;
 
 private:
-    std::shared_ptr<JDImageHarmony::ImageWrapper> jdImage_;
+    std::shared_ptr<JDImageHarmony::ImageWrapper> customImage_;
 };
 
 } // namespace OHOS::Ace::Framework::TNFrontend
 
-#endif // USE_THIRD_PARTY_IMAGE
-#endif // TNFRONTEND_IMAGEWRAPPER_JDIMAGEWRAPPER_H
+#endif // USE_CUSTOM_IMAGE
+#endif // TNFRONTEND_IMAGEWRAPPER_CUSTOMIMAGEWRAPPER_H

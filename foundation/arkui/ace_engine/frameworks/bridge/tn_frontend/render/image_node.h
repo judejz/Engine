@@ -88,7 +88,7 @@ public:
     const std::string& GetSrc() const;
     ImageMode GetMode() const;
     const std::string& GetParsedSrc() const;
-    std::shared_ptr<ImageWrapper>& GetJdImage();
+    std::shared_ptr<ImageWrapper>& GetImage();
     void UpdateLayout(const Layout& layout) override;
     void SetRequestLayoutCallback(const std::shared_ptr<std::function<void()>>& cb);
 
@@ -99,7 +99,7 @@ private:
     ImageAttributes attrs_ {};
     std::string parsedSrc_ = "";
     std::shared_ptr<std::function<void()>> requestLayoutCb_ = nullptr;
-    std::shared_ptr<ImageWrapper> jdImage_;
+    std::shared_ptr<ImageWrapper> image_;
 };
 } // namespace OHOS::Ace::Framework::TNFrontend
 

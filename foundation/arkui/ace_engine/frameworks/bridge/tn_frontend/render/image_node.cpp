@@ -14,8 +14,8 @@
 namespace OHOS::Ace::Framework::TNFrontend {
 ImageNode::ImageNode(NodeID id) : RenderNode(id, nullptr)
 {
-    jdImage_ = ImageWrapperFactory::CreateImageWrapper();
-    SetNodeHandle(jdImage_->getArkUINode());
+    image_ = ImageWrapperFactory::CreateImageWrapper();
+    SetNodeHandle(image_->getArkUINode());
 }
 
 NodeKind ImageNode::GetKind() const
@@ -29,12 +29,12 @@ void ImageNode::SetForceRefreshStatus()
         return;
     }
     if (forceRefreshStatus_ == ImageForceRefreshStatus::NONE) {
-        jdImage_->setForceRefresh(true);
+        image_->setForceRefresh(true);
         forceRefreshStatus_ = ImageForceRefreshStatus::FORCE_REFRESH;
         return;
     }
     if (forceRefreshStatus_ == ImageForceRefreshStatus::FORCE_REFRESH) {
-        jdImage_->setForceRefresh(false);
+        image_->setForceRefresh(false);
         forceRefreshStatus_ = ImageForceRefreshStatus::RESET_TO_NONE;
         return;
     }
@@ -49,38 +49,38 @@ void ImageNode::SetImageAttributes(const ImageAttributes& attrs, bool isFirstSet
     }
 
     if (isFirstSet || (attrs_.mode != attrs.mode && !isRichText)) {
-        if (jdImage_) {
+        if (image_) {
             std::string mode = ImageUtils::ImageModeToString(attrs.mode);
-            jdImage_->setMode(mode);
+            image_->setMode(mode);
         }
     }
 
     if (isFirstSet || attrs_.defaultSource != attrs.defaultSource) {
-        if (jdImage_) {
-            jdImage_->setAlt(attrs.defaultSource);
+        if (image_) {
+            image_->setAlt(attrs.defaultSource);
         }
     }
     if (isFirstSet || attrs_.capHeight != attrs.capHeight || attrs_.capWidth != attrs.capWidth) {
-        if (jdImage_) {
+        if (image_) {
             auto optCapWidth = attrs.capWidth.GetValue();
             auto optCapHeight = attrs.capHeight.GetValue();
-            jdImage_->setCapWidthAndHeight(optCapWidth, optCapHeight);
+            image_->setCapWidthAndHeight(optCapWidth, optCapHeight);
         }
     }
     if (isFirstSet || attrs_.tintColor != attrs.tintColor) {
-        if (jdImage_) {
+        if (image_) {
             std::string color = ImageUtils::GetHexArgbStr(attrs.tintColor);
-            jdImage_->setTintColor(color);
+            image_->setTintColor(color);
         }
     }
     if (isFirstSet || attrs_.areaID != attrs.areaID) {
-        if (jdImage_) {
-            jdImage_->setAreaId(attrs.areaID);
+        if (image_) {
+            image_->setAreaId(attrs.areaID);
         }
     }
     if (isFirstSet || attrs_.placeholderDelayTime != attrs.placeholderDelayTime) {
-        if (jdImage_) {
-            jdImage_->setCleanupDelayTime(attrs.placeholderDelayTime);
+        if (image_) {
+            image_->setCleanupDelayTime(attrs.placeholderDelayTime);
         }
     }
 
@@ -88,9 +88,9 @@ void ImageNode::SetImageAttributes(const ImageAttributes& attrs, bool isFirstSet
         parsedSrc_ = ImageUtils::ParseImageSrc(attrs.src, ImageUtils::GetAssetsPath());
         if (Utils::StartsWith(parsedSrc_, IMAGE_HTTP_PREFIX) || Utils::StartsWith(parsedSrc_, IMAGE_FILE_PREFIX) ||
             Utils::StartsWith(parsedSrc_, IMAGE_RESOURCE_PREFIX)) {
-            if (jdImage_) {
+            if (image_) {
                 SetForceRefreshStatus();
-                jdImage_->setSrc(parsedSrc_);
+                image_->setSrc(parsedSrc_);
             }
         }
     }
@@ -135,9 +135,9 @@ void ImageNode::UpdateLayout(const Layout& layout)
         });
 }
 
-std::shared_ptr<ImageWrapper>& ImageNode::GetJdImage()
+std::shared_ptr<ImageWrapper>& ImageNode::GetImage()
 {
-    return jdImage_;
+    return image_;
 }
 
 void ImageNode::SetRequestLayoutCallback(const std::shared_ptr<std::function<void()>>& cb)

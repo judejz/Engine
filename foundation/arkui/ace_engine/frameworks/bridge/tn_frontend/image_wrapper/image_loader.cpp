@@ -1,7 +1,7 @@
 #include "image_loader.h"
 
-#ifdef USE_THIRD_PARTY_IMAGE
-#include "third_party/jd_image.h"
+#ifdef USE_CUSTOM_IMAGE
+#include "third_party/custom_image.h"
 #else
 #include "api/native_node_api.h"
 #include "arkui_wrapper/native_node_wrapper.h"
@@ -12,7 +12,7 @@
 namespace OHOS::Ace::Framework::TNFrontend {
 std::string ImageLoader::LoadImage(const ImageLoadOptions& options, ImageLoadCallback&& callback)
 {
-#ifdef USE_THIRD_PARTY_IMAGE
+#ifdef USE_CUSTOM_IMAGE
     JDImageHarmony::LoadRequestOptions loadOptions { options.url, options.width, options.height, options.keepPixelMap,
         options.refer, options.areaId, options.source };
 
