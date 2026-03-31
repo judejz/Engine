@@ -66,6 +66,10 @@ template("framework_bridge_ng") {
       "common/accessibility:bridge_accessibility_$platform",
     ]
 
+    if (platform == "ohos_keels") {
+      deps += [ "tn_frontend:tn_frontend_ohos_keels" ]
+    }
+
     if (use_hilog) {
       external_deps = [ "hilog:libhilog" ]
     }

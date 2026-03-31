@@ -1,0 +1,148 @@
+/*
+ * Copyright (c) 2025 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef TNFRONTEND_PIPELINEAPIWRAPPER_ARKUIWRAPPER_NATIVETYPEWRAPPER_H
+#define TNFRONTEND_PIPELINEAPIWRAPPER_ARKUIWRAPPER_NATIVETYPEWRAPPER_H
+
+#ifndef USE_SELF_RENDERING_PIPELINE
+#include <arkui/native_type.h>
+#else
+#include "pipeline/internal/cjmp_arkui/native_type.h"
+#endif
+
+#ifndef USE_SELF_RENDERING_PIPELINE
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef ArkUI_NodeHandle Keels_ArkUI_NodeHandle;
+
+typedef ArkUI_NumberValue Keels_ArkUI_NumberValue;
+
+typedef ArkUI_ObjectFit Keels_ArkUI_ObjectFit;
+const Keels_ArkUI_ObjectFit KEELS_ARKUI_OBJECT_FIT_COVER = ARKUI_OBJECT_FIT_COVER;
+const Keels_ArkUI_ObjectFit KEELS_ARKUI_OBJECT_FIT_CONTAIN = ARKUI_OBJECT_FIT_CONTAIN;
+const Keels_ArkUI_ObjectFit KEELS_ARKUI_OBJECT_FIT_AUTO = ARKUI_OBJECT_FIT_AUTO;
+
+typedef ArkUI_WordBreak Keels_ArkUI_WordBreak;
+const Keels_ArkUI_WordBreak KEELS_ARKUI_WORD_BREAK_BREAK_ALL = ARKUI_WORD_BREAK_BREAK_ALL;
+
+typedef ArkUI_Alignment Keels_ArkUI_Alignment;
+const Keels_ArkUI_Alignment KEELS_ARKUI_ALIGNMENT_CENTER = ARKUI_ALIGNMENT_CENTER;
+const Keels_ArkUI_Alignment KEELS_ARKUI_ALIGNMENT_BOTTOM = ARKUI_ALIGNMENT_BOTTOM;
+const Keels_ArkUI_Alignment KEELS_ARKUI_ALIGNMENT_TOP = ARKUI_ALIGNMENT_TOP;
+const Keels_ArkUI_Alignment KEELS_ARKUI_ALIGNMENT_END = ARKUI_ALIGNMENT_END;
+const Keels_ArkUI_Alignment KEELS_ARKUI_ALIGNMENT_BOTTOM_END = ARKUI_ALIGNMENT_BOTTOM_END;
+const Keels_ArkUI_Alignment KEELS_ARKUI_ALIGNMENT_TOP_END = ARKUI_ALIGNMENT_TOP_END;
+const Keels_ArkUI_Alignment KEELS_ARKUI_ALIGNMENT_START = ARKUI_ALIGNMENT_START;
+const Keels_ArkUI_Alignment KEELS_ARKUI_ALIGNMENT_BOTTOM_START = ARKUI_ALIGNMENT_BOTTOM_START;
+const Keels_ArkUI_Alignment KEELS_ARKUI_ALIGNMENT_TOP_START = ARKUI_ALIGNMENT_TOP_START;
+
+typedef ArkUI_EdgeEffect Keels_ArkUI_EdgeEffect;
+const Keels_ArkUI_EdgeEffect KEELS_ARKUI_EDGE_EFFECT_SPRING = ARKUI_EDGE_EFFECT_SPRING;
+const Keels_ArkUI_EdgeEffect KEELS_ARKUI_EDGE_EFFECT_NONE = ARKUI_EDGE_EFFECT_NONE;
+const Keels_ArkUI_EdgeEffect KEELS_ARKUI_EDGE_EFFECT_FADE = ARKUI_EDGE_EFFECT_FADE;
+
+typedef ArkUI_ScrollBarDisplayMode Keels_ArkUI_ScrollBarDisplayMode;
+const Keels_ArkUI_ScrollBarDisplayMode KEELS_ARKUI_SCROLL_BAR_DISPLAY_MODE_ON = ARKUI_SCROLL_BAR_DISPLAY_MODE_ON;
+const Keels_ArkUI_ScrollBarDisplayMode KEELS_ARKUI_SCROLL_BAR_DISPLAY_MODE_OFF = ARKUI_SCROLL_BAR_DISPLAY_MODE_OFF;
+const Keels_ArkUI_ScrollBarDisplayMode KEELS_ARKUI_SCROLL_BAR_DISPLAY_MODE_AUTO = ARKUI_SCROLL_BAR_DISPLAY_MODE_AUTO;
+
+typedef ArkUI_ScrollDirection Keels_ArkUI_ScrollDirection;
+const Keels_ArkUI_ScrollDirection KEELS_ARKUI_SCROLL_DIRECTION_HORIZONTAL = ARKUI_SCROLL_DIRECTION_HORIZONTAL;
+const Keels_ArkUI_ScrollDirection KEELS_ARKUI_SCROLL_DIRECTION_VERTICAL = ARKUI_SCROLL_DIRECTION_VERTICAL;
+
+typedef ArkUI_AnimationCurve Keels_ArkUI_AnimationCurve;
+const Keels_ArkUI_AnimationCurve KEELS_ARKUI_CURVE_LINEAR = ARKUI_CURVE_LINEAR;
+
+typedef ArkUI_Axis Keels_ArkUI_Axis;
+const Keels_ArkUI_Axis KEELS_ARKUI_AXIS_VERTICAL = ARKUI_AXIS_VERTICAL;
+const Keels_ArkUI_Axis KEELS_ARKUI_AXIS_HORIZONTAL = ARKUI_AXIS_HORIZONTAL;
+
+typedef ArkUI_StickyStyle Keels_ArkUI_StickyStyle;
+const Keels_ArkUI_StickyStyle KEELS_ARKUI_STICKY_STYLE_NONE = ARKUI_STICKY_STYLE_NONE;
+const Keels_ArkUI_StickyStyle KEELS_ARKUI_STICKY_STYLE_HEADER = ARKUI_STICKY_STYLE_HEADER;
+const Keels_ArkUI_StickyStyle KEELS_ARKUI_STICKY_STYLE_FOOTER = ARKUI_STICKY_STYLE_FOOTER;
+const Keels_ArkUI_StickyStyle KEELS_ARKUI_STICKY_STYLE_BOTH = ARKUI_STICKY_STYLE_BOTH;
+
+typedef ArkUI_ScrollState Keels_ArkUI_ScrollState;
+const Keels_ArkUI_ScrollState KEELS_ARKUI_SCROLL_STATE_IDLE = ARKUI_SCROLL_STATE_IDLE;
+const Keels_ArkUI_ScrollState KEELS_ARKUI_SCROLL_STATE_SCROLL = ARKUI_SCROLL_STATE_SCROLL;
+const Keels_ArkUI_ScrollState KEELS_ARKUI_SCROLL_STATE_FLING = ARKUI_SCROLL_STATE_FLING;
+
+typedef ArkUI_ErrorCode Keels_ArkUI_ErrorCode;
+const Keels_ArkUI_ErrorCode KEELS_ARKUI_ERROR_CODE_NO_ERROR = ARKUI_ERROR_CODE_NO_ERROR;
+
+typedef ArkUI_Visibility Keels_ArkUI_Visibility;
+const Keels_ArkUI_Visibility KEELS_ARKUI_VISIBILITY_VISIBLE = ARKUI_VISIBILITY_VISIBLE;
+const Keels_ArkUI_Visibility KEELS_ARKUI_VISIBILITY_HIDDEN = ARKUI_VISIBILITY_HIDDEN;
+const Keels_ArkUI_Visibility KEELS_ARKUI_VISIBILITY_NONE = ARKUI_VISIBILITY_NONE;
+
+typedef ArkUI_IntOffset Keels_ArkUI_IntOffset;
+
+typedef ArkUI_EnterKeyType Keels_ArkUI_EnterKeyType;
+const Keels_ArkUI_EnterKeyType KEELS_ARKUI_ENTER_KEY_TYPE_GO = ARKUI_ENTER_KEY_TYPE_GO;
+const Keels_ArkUI_EnterKeyType KEELS_ARKUI_ENTER_KEY_TYPE_SEARCH = ARKUI_ENTER_KEY_TYPE_SEARCH;
+const Keels_ArkUI_EnterKeyType KEELS_ARKUI_ENTER_KEY_TYPE_SEND = ARKUI_ENTER_KEY_TYPE_SEND;
+const Keels_ArkUI_EnterKeyType KEELS_ARKUI_ENTER_KEY_TYPE_NEXT = ARKUI_ENTER_KEY_TYPE_NEXT;
+const Keels_ArkUI_EnterKeyType KEELS_ARKUI_ENTER_KEY_TYPE_DONE = ARKUI_ENTER_KEY_TYPE_DONE;
+
+typedef ArkUI_TextInputType Keels_ArkUI_TextInputType;
+const Keels_ArkUI_TextInputType KEELS_ARKUI_TEXTINPUT_TYPE_NORMAL = ARKUI_TEXTINPUT_TYPE_NORMAL;
+const Keels_ArkUI_TextInputType KEELS_ARKUI_TEXTINPUT_TYPE_NUMBER = ARKUI_TEXTINPUT_TYPE_NUMBER;
+const Keels_ArkUI_TextInputType KEELS_ARKUI_TEXTINPUT_TYPE_PASSWORD = ARKUI_TEXTINPUT_TYPE_PASSWORD;
+const Keels_ArkUI_TextInputType KEELS_ARKUI_TEXTINPUT_TYPE_NUMBER_DECIMAL = ARKUI_TEXTINPUT_TYPE_NUMBER_DECIMAL;
+
+typedef ArkUI_TextAreaType Keels_ArkUI_TextAreaType;
+const Keels_ArkUI_TextAreaType KEELS_ARKUI_TEXTAREA_TYPE_NORMAL = ARKUI_TEXTAREA_TYPE_NORMAL;
+const Keels_ArkUI_TextAreaType KEELS_ARKUI_TEXTAREA_TYPE_NUMBER = ARKUI_TEXTAREA_TYPE_NUMBER;
+
+typedef ArkUI_TextAlignment Keels_ArkUI_TextAlignment;
+const ArkUI_TextAlignment KEELS_ARKUI_TEXT_ALIGNMENT_START = ARKUI_TEXT_ALIGNMENT_START;
+const ArkUI_TextAlignment KEELS_ARKUI_TEXT_ALIGNMENT_CENTER = ARKUI_TEXT_ALIGNMENT_CENTER;
+const ArkUI_TextAlignment KEELS_ARKUI_TEXT_ALIGNMENT_END = ARKUI_TEXT_ALIGNMENT_END;
+const ArkUI_TextAlignment KEELS_ARKUI_TEXT_ALIGNMENT_JUSTIFY = ARKUI_TEXT_ALIGNMENT_JUSTIFY;
+
+typedef ArkUI_ColorStop Keels_ArkUI_ColorStop;
+
+typedef ArkUI_LinearGradientDirection Keels_ArkUI_LinearGradientDirection;
+
+typedef ArkUI_HitTestMode Keels_ArkUI_HitTestMode;
+const Keels_ArkUI_HitTestMode KEELS_ARKUI_HIT_TEST_MODE_DEFAULT = ARKUI_HIT_TEST_MODE_DEFAULT;
+const Keels_ArkUI_HitTestMode KEELS_ARKUI_HIT_TEST_MODE_BLOCK = ARKUI_HIT_TEST_MODE_BLOCK;
+const Keels_ArkUI_HitTestMode KEELS_ARKUI_HIT_TEST_MODE_TRANSPARENT = ARKUI_HIT_TEST_MODE_TRANSPARENT;
+const Keels_ArkUI_HitTestMode KEELS_ARKUI_HIT_TEST_MODE_NONE = ARKUI_HIT_TEST_MODE_NONE;
+
+typedef ArkUI_FontWeight Keels_ArkUI_FontWeight;
+const Keels_ArkUI_FontWeight KEELS_ARKUI_FONT_WEIGHT_BOLD = ARKUI_FONT_WEIGHT_BOLD;
+const Keels_ArkUI_FontWeight KEELS_ARKUI_FONT_WEIGHT_NORMAL = ARKUI_FONT_WEIGHT_NORMAL;
+const Keels_ArkUI_FontWeight KEELS_ARKUI_FONT_WEIGHT_LIGHTER = ARKUI_FONT_WEIGHT_LIGHTER;
+const Keels_ArkUI_FontWeight KEELS_ARKUI_FONT_WEIGHT_MEDIUM = ARKUI_FONT_WEIGHT_MEDIUM;
+
+typedef ArkUI_FontStyle Keels_ArkUI_FontStyle;
+const Keels_ArkUI_FontStyle KEELS_ARKUI_FONT_STYLE_NORMAL = ARKUI_FONT_STYLE_NORMAL;
+
+typedef ArkUI_ScrollAlignment Keels_ArkUI_ScrollAlignment;
+const Keels_ArkUI_ScrollAlignment KEELS_ARKUI_SCROLL_ALIGNMENT_START = ARKUI_SCROLL_ALIGNMENT_START;
+const Keels_ArkUI_ScrollAlignment KEELS_ARKUI_SCROLL_ALIGNMENT_CENTER = ARKUI_SCROLL_ALIGNMENT_CENTER;
+const Keels_ArkUI_ScrollAlignment KEELS_ARKUI_SCROLL_ALIGNMENT_END = ARKUI_SCROLL_ALIGNMENT_END;
+const Keels_ArkUI_ScrollAlignment KEELS_ARKUI_SCROLL_ALIGNMENT_AUTO = ARKUI_SCROLL_ALIGNMENT_AUTO;
+
+#ifdef __cplusplus
+};
+#endif
+#endif
+
+#endif // TNFRONTEND_PIPELINEAPIWRAPPER_ARKUIWRAPPER_NATIVETYPEWRAPPER_H
