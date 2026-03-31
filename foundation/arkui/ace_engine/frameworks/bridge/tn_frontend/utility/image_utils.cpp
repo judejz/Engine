@@ -175,9 +175,9 @@ std::function<void(napi_value)> ImageUtils::CreateAsyncCallbackFunc(const std::w
                 Keels_ArkUI_DrawableDescriptor_CreateFromPixelMap(pixelmapNative);
             Keels_PixelmapNative_Release(pixelmapNative);
             pixelmapNative = nullptr;
-            auto& jdImage = imageNodePtr->GetJdImage();
-            if (jdImage) {
-                jdImage->setPixelMap(descriptor);
+            auto& image = imageNodePtr->GetImage();
+            if (image) {
+                image->setPixelMap(descriptor);
             }
         }
     };

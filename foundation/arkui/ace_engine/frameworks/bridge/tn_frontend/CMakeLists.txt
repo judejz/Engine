@@ -19,10 +19,10 @@ set(TN_FRONTEND_SOURCES
     event/swiper_obj.cpp
     event/touch_obj.cpp
     # image_wrapper
+    image_wrapper/custom_image_wrapper.cpp
     image_wrapper/default_image_wrapper.cpp
     image_wrapper/image_loader.cpp
     image_wrapper/image_wrapper_factory.cpp
-    image_wrapper/jd_image_wrapper.cpp
     # render
     render/custom_view_node.cpp
     render/image_node.cpp
