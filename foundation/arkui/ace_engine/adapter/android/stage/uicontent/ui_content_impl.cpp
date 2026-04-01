@@ -20,6 +20,7 @@
 #include "ability.h"
 #include "ability_context.h"
 #include "ability_info.h"
+#include "ability_context_adapter.h"
 #include "res_config.h"
 #include "resource_manager.h"
 #include "stage_asset_provider.h"
@@ -403,7 +404,14 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
                     abilityContext->TerminateSelf();
                 }
             },
-            [](const std::string& address) { LOGD("start ability with url = %{private}s", address.c_str()); }),
+            [instanceName = info ? info->name : ""](const std::string& address) {
+                LOGD("start ability with url = %{private}s", address.c_str());
+                auto ret = Keels::AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->StartAbilityByUri(
+                    instanceName, address);
+                if (ret != ERR_OK) {
+                    LOGE("start ability by uri failed, ret = %{public}d", ret);
+                }
+            }),
         true);
 
     CHECK_NULL_VOID(container);
@@ -413,6 +421,7 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
     container->SetWindowId(window_->GetWindowId());
     container->SetInstanceName(info ? info->name : "");
     container->SetHostClassName(info ? info->name : "");
+ #ifndef THIRD_PARTY_BUILD
     if (isCJFrontend) {
         LOGD("settings:cj frontend set UsingSharedRuntime.");
         container->GetSettings().SetUsingSharedRuntime(true);
@@ -420,6 +429,10 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
         LOGD("settings:set not UsingSharedRuntime.");
         container->GetSettings().SetUsingSharedRuntime(false);
     }
+ #else
+    LOGD("settings:set not UsingSharedRuntime.");
+    container->GetSettings().SetUsingSharedRuntime(false);
+ #endif
     container->SetPageProfile(pageProfile);
     container->Initialize();
     ContainerScope Initializescope(instanceId_);
@@ -442,9 +455,13 @@ void UIContentImpl::CommonInitialize(Keels::Rosen::Window* window, const std::st
     container->SetFilesDataPath(context->GetFilesDir());
     container->SetModuleName(moduleName);
     container->SetIsModule(info ? info->compileMode == AppExecFwk::CompileMode::ES_MODULE : false);
+ #ifndef THIRD_PARTY_BUILD
     if (!isCJFrontend) {
         container->SetPageUrlChecker(AceType::MakeRefPtr<PageUrlCheckerAndroid>());
     }
+ #else
+    container->SetPageUrlChecker(AceType::MakeRefPtr<PageUrlCheckerAndroid>());
+ #endif
 
     std::vector<std::string> resourcePaths;
     std::string sysResPath { "" };
