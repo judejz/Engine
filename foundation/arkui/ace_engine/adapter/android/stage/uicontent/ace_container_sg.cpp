@@ -455,6 +455,7 @@ void AceContainerSG::InitializeEventHandler()
     auto instanceId = aceView_->GetInstanceId();
     InitializeFinishEventHandler(instanceId);
     InitializeStatusBarEventHandler(instanceId);
+    InitializeStartAbilityEventHandler(instanceId);
 }
 
 void AceContainerSG::InitializeFinishEventHandler(int32_t instanceId)
@@ -495,6 +496,27 @@ void AceContainerSG::InitializeStatusBarEventHandler(int32_t instanceId)
             TaskExecutor::TaskType::PLATFORM, "KeelsAceContainerSGStatusBarEventHandler");
     };
     pipelineContext_->SetStatusBarEventHandler(setStatusBarEventHandler);
+}
+
+void AceContainerSG::InitializeStartAbilityEventHandler(int32_t instanceId)
+{
+    auto&& startAbilityEventHandler = [weak = WeakClaim(this), instanceId](const std::string& address) {
+        auto container = weak.Upgrade();
+        CHECK_NULL_VOID(container);
+        auto context = container->GetPipelineContext();
+        CHECK_NULL_VOID(context);
+        ContainerScope scope(instanceId);
+        context->GetTaskExecutor()->PostTask(
+            [weak, address]() {
+                auto container = weak.Upgrade();
+                CHECK_NULL_VOID(container);
+                if (container->platformEventCallback_) {
+                    container->platformEventCallback_->OnStartAbility(address);
+                }
+            },
+            TaskExecutor::TaskType::PLATFORM, "KeelsAceContainerSGStartAbilityEventHandler");
+    };
+    pipelineContext_->SetStartAbilityHandler(startAbilityEventHandler);
 }
 
 void AceContainerSG::SetGetViewScaleCallback()

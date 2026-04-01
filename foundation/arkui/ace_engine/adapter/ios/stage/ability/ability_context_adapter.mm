@@ -142,6 +142,36 @@ int32_t AbilityContextAdapter::StartAbility(const std::string& instanceName, con
     return ERR_OK;
 }
 
+int32_t AbilityContextAdapter::StartAbilityByUri(const std::string& instanceName, const std::string& uri)
+{
+    (void)instanceName;
+    NSString *urlString = GetOCstring(uri);
+    NSURL *url = [NSURL URLWithString:urlString];
+    if (url == nil) {
+        NSLog(@"startAbilityByUri failed, uri is invalid");
+        return AAFwk::RESOLVE_ABILITY_ERR;
+    }
+
+    // `canOpenURL` may return false for some schemes unless they're in Info.plist's
+    // LSApplicationQueriesSchemes, but `openURL` can still work for valid inputs.
+    // To keep hyperlink behavior consistent with Android, we treat it as a best-effort:
+    // - invalid URL => error
+    // - valid URL => always try `openURL`, log failure in completion handler
+    BOOL canOpen = [[UIApplication sharedApplication] canOpenURL:url];
+    if (!canOpen) {
+        NSLog(@"startAbilityByUri canOpenURL is false, will still try openURL: %{public}s", urlString);
+    }
+
+    dispatch_main_async_safe(^{
+        [[UIApplication sharedApplication] openURL:url options: @{} completionHandler:^(BOOL success) {
+            if (!success) {
+                NSLog(@"startAbilityByUri openURL failed: %{public}s", urlString);
+            }
+        }];
+    });
+    return ERR_OK;
+}
+
 std::string AbilityContextAdapter::GetTopAbility()
 {
     StageApplication *application = [StageApplication new];
