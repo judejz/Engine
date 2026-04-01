@@ -122,6 +122,60 @@ int32_t AbilityContextAdapter::StartAbility(const std::string& instanceName, con
     return ERR_OK;
 }
 
+int32_t AbilityContextAdapter::StartAbilityByUri(const std::string& instanceName, const std::string& uri)
+{
+    LOGI("Start ability by uri, caller instance name: %{public}s", instanceName.c_str());
+    auto finder = jobjects_.find(instanceName);
+    if (finder == jobjects_.end()) {
+        auto topAbility = ApplicationContextAdapter::GetInstance()->GetTopAbility();
+        if (!topAbility.empty()) {
+            finder = jobjects_.find(topAbility);
+        }
+    }
+    if (finder == jobjects_.end()) {
+        LOGE("Activity caller is not exist.");
+        return AAFwk::INNER_ERR;
+    }
+
+    jobject activity = finder->second.get();
+    if (activity == nullptr) {
+        LOGE("activity is nullptr");
+        return AAFwk::INNER_ERR;
+    }
+
+    auto env = Ace::Platform::JniEnvironment::GetInstance().GetJniEnv();
+    if (env == nullptr) {
+        LOGE("env is nullptr");
+        return AAFwk::INNER_ERR;
+    }
+
+    const jclass objClass = env->GetObjectClass(activity);
+    if (objClass == nullptr) {
+        LOGE("GetObjectClass return null");
+        return AAFwk::INNER_ERR;
+    }
+
+    auto startActivityByUriMethod = env->GetMethodID(objClass, "startActivityByUri", "(Ljava/lang/String;)I");
+    if (startActivityByUriMethod == nullptr) {
+        LOGE("fail to get the method startActivityByUri id");
+        return AAFwk::INNER_ERR;
+    }
+    env->DeleteLocalRef(objClass);
+
+    jstring jUri = env->NewStringUTF(uri.c_str());
+    if (jUri == nullptr) {
+        LOGE("jUri is nullptr");
+        return AAFwk::INNER_ERR;
+    }
+    auto result = env->CallIntMethod(activity, startActivityByUriMethod, jUri);
+    env->DeleteLocalRef(jUri);
+
+    if (result != ERR_OK) {
+        return AAFwk::RESOLVE_ABILITY_ERR;
+    }
+    return ERR_OK;
+}
+
 int32_t AbilityContextAdapter::DoAbilityForeground(const std::string& fullName)
 {
     LOGI("Do ability foreground, caller full name: %{public}s", fullName.c_str());
