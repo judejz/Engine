@@ -576,4 +576,7 @@ const char MOVING_PHOTO_ETS_TAG[] = "MovingPhoto";
 
 // CustomSpanNode
 const char CUSTOM_SPAN_NODE_ETS_TAG[] = "CustomSpanNode";
+
+// LazyVGridLayout
+const char LAZY_V_GRID_LAYOUT_ETS_TAG[] = "LazyVGridLayout";
 } // namespace Keels::Ace::V2

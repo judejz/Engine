@@ -22,6 +22,7 @@
 #include "base/geometry/dimension.h"
 #include "base/geometry/ng/size_t.h"
 #include "core/components_ng/base/frame_scene_status.h"
+#include "core/components_ng/event/touch_event.h"
 #include "core/components_ng/pattern/scrollable/scrollable_utils.h"
 
 namespace Keels::Ace {
@@ -377,6 +378,17 @@ using CalePredictSnapOffsetCallback =
     std::function<std::optional<float>(float delta, float dragDistance, float velocity)>;
 using StartScrollSnapMotionCallback = std::function<void(float scrollSnapDelta, float scrollSnapVelocity)>;
 using ScrollBarFRCallback = std::function<void(double velocity, NG::SceneStatus sceneStatus)>;
+using ScrollPageCallback = std::function<void(bool, bool smooth)>;
+using OnDidScrollEvent = std::function<void(Dimension, ScrollSource, bool, bool)>;
+
+struct ScrollerObserver {
+    RefPtr<NG::TouchEventImpl> onTouchEvent;
+    OnReachEvent onReachStartEvent;
+    OnReachEvent onReachEndEvent;
+    OnScrollStartEvent onScrollStartEvent;
+    OnScrollStopEvent onScrollStopEvent;
+    OnDidScrollEvent onDidScrollEvent;
+};
 } // namespace Keels::Ace
 
 #endif

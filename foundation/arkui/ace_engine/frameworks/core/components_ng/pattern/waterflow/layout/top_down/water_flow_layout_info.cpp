@@ -15,10 +15,6 @@
 
 #include "core/components_ng/pattern/waterflow/layout/top_down/water_flow_layout_info.h"
 
-#include <algorithm>
-
-#include "core/components_ng/property/measure_property.h"
-
 constexpr float HALF = 0.5f;
 
 namespace Keels::Ace::NG {
@@ -27,7 +23,13 @@ int32_t WaterFlowLayoutInfo::GetCrossIndex(int32_t itemIndex) const
     if (static_cast<size_t>(itemIndex) < itemInfos_.size()) {
         return itemInfos_[itemIndex].crossIdx;
     }
-    for (const auto& crossItems : items_[GetSegment(itemIndex)]) {
+    auto segment = GetSegment(itemIndex);
+    if (segment < 0 || static_cast<size_t>(segment) >= items_.size()) {
+        TAG_LOGW(AceLogTag::ACE_WATERFLOW, "GetCrossIndex invalid segment %{public}d for item %{public}d", segment,
+            itemIndex);
+        return -1;
+    }
+    for (const auto& crossItems : items_[segment]) {
         auto iter = crossItems.second.find(itemIndex);
         if (iter != crossItems.second.end()) {
             return crossItems.first;
@@ -261,13 +263,24 @@ void WaterFlowLayoutInfo::Reset()
     segmentCache_.clear();
 }
 
+void WaterFlowLayoutInfo::ResetFooter()
+{
+    footerIndex_ = -1;
+}
+
 void WaterFlowLayoutInfo::Reset(int32_t resetFrom)
 {
     TAG_LOGI(AceLogTag::ACE_WATERFLOW, "reset. updateIdx:%{public}d,endIndex:%{public}d", resetFrom, endIndex_);
+    int32_t itemCount = 0;
+    for (const auto& item : items_[0]) {
+        itemCount += static_cast<int32_t>(item.second.size());
+    }
+    if (resetFrom >= itemCount) {
+        return;
+    }
     maxHeight_ = 0.0f;
-    jumpIndex_ = EMPTY_JUMP_INDEX;
-    startIndex_ = resetFrom;
     ClearCacheAfterIndex(resetFrom - 1);
+    startIndex_ = std::max(resetFrom - 1, 0);
 }
 
 int32_t WaterFlowLayoutInfo::GetCrossCount() const
@@ -333,20 +346,27 @@ bool WaterFlowLayoutInfo::ReachStart(float prevOffset, bool firstLayout) const
     return scrollUpToReachTop || scrollDownToReachTop;
 }
 
-bool WaterFlowLayoutInfo::ReachEnd(float prevOffset) const
+bool WaterFlowLayoutInfo::ReachEnd(float prevOffset, bool firstLayout) const
 {
     if (!offsetEnd_) {
         return false;
     }
     float minOffset = lastMainSize_ - maxHeight_;
-    auto scrollDownToReachEnd = GreatNotEqual(prevOffset, minOffset) && LessOrEqual(currentOffset_, minOffset);
-    auto scrollUpToReachEnd = LessNotEqual(prevOffset, minOffset) && GreatOrEqual(currentOffset_, minOffset);
+    constexpr float REACH_END_EPSILON = 0.1f;
+    auto scrollDownToReachEnd =
+        (GreatNotEqual(prevOffset, minOffset) ||
+            !LessOrEqualCustomPrecision(prevOffset, minOffset, REACH_END_EPSILON) || firstLayout) &&
+        LessOrEqualCustomPrecision(currentOffset_, minOffset, REACH_END_EPSILON);
+    auto scrollUpToReachEnd =
+        LessOrEqualCustomPrecision(prevOffset, minOffset, REACH_END_EPSILON) &&
+        GreatOrEqualCustomPrecision(currentOffset_, minOffset, REACH_END_EPSILON);
     return scrollDownToReachEnd || scrollUpToReachEnd;
 }
 
 int32_t WaterFlowLayoutInfo::FastSolveStartIndex() const
 {
-    if (NearZero(currentOffset_) && !endPosArray_.empty() && NearZero(endPosArray_[0].first)) {
+    if (NearZero(currentOffset_ + TopMargin()) && !endPosArray_.empty() &&
+        NearZero(endPosArray_[0].first - TopMargin())) {
         return endPosArray_[0].second;
     }
     auto it = std::upper_bound(endPosArray_.begin(), endPosArray_.end(), -currentOffset_,
@@ -414,31 +434,45 @@ void WaterFlowLayoutInfo::SetNextSegmentStartPos(int32_t itemIdx)
     }
 }
 
-void WaterFlowLayoutInfo::Sync(float mainSize, bool overScroll)
+void WaterFlowLayoutInfo::Sync(float mainSize, bool canOverScrollStart, bool canOverScrollEnd)
 {
     // adjust offset when it can't overScroll at top
-    if (!overScroll) {
+    if (!canOverScrollStart) {
         currentOffset_ = std::min(currentOffset_, 0.0f);
     }
-    endIndex_ = FastSolveEndIndex(mainSize);
+    endIndex_ = FastSolveEndIndex(mainSize + expandHeight_);
 
     maxHeight_ = GetMaxMainHeight();
+    const int32_t lastItemIndex = ItemCnt(childrenCount_) - 1;
 
     itemStart_ = GreatOrEqual(currentOffset_, 0.0f);
-    itemEnd_ = endIndex_ >= 0 && endIndex_ == childrenCount_ - 1;
-    offsetEnd_ = itemEnd_ && GreatOrEqual(mainSize - currentOffset_, maxHeight_);
+    itemEnd_ = endIndex_ >= 0 && endIndex_ == lastItemIndex;
+    const bool hasFooter = footerIndex_ >= 0;
+    offsetEnd_ = itemEnd_ && !hasFooter && GreatOrEqual(mainSize - currentOffset_, maxHeight_);
     // adjust offset when it can't overScroll at bottom
-    if (offsetEnd_ && !overScroll) {
+    if (offsetEnd_ && Negative(currentOffset_) && !canOverScrollEnd) {
         currentOffset_ = std::min(-maxHeight_ + mainSize, 0.0f);
     }
 
     startIndex_ = FastSolveStartIndex();
 }
 
+bool WaterFlowLayoutInfo::IsAtTopWithDelta()
+{
+    return GreatOrEqual(currentOffset_, 0.0f);
+}
+
+bool WaterFlowLayoutInfo::IsAtBottomWithDelta()
+{
+    return itemEnd_ && GreatOrEqual(lastMainSize_ - currentOffset_, maxHeight_);
+}
+
 void WaterFlowLayoutInfo::InitSegments(const std::vector<WaterFlowSections::Section>& sections, int32_t start)
 {
     size_t n = sections.size();
     if (n == 0) {
+        Reset();
+        currentOffset_ = 0.0f;
         return;
     }
     segmentTails_ = { sections[0].itemsCount - 1 };
@@ -579,12 +613,12 @@ float WaterFlowLayoutInfo::CalcOverScroll(float mainSize, float delta) const
         res = currentOffset_ + delta;
     }
     if (offsetEnd_) {
-        res = mainSize - (GetMaxMainHeight() + currentOffset_ - delta);
+        res = mainSize - (GetContentHeight() + currentOffset_ - delta);
     }
     return res;
 }
 
-float WaterFlowLayoutInfo::EstimateContentHeight() const
+float WaterFlowLayoutInfo::EstimateTotalHeight() const
 {
     auto childCount = 0;
     if (!itemInfos_.empty()) {
@@ -604,5 +638,20 @@ float WaterFlowLayoutInfo::EstimateContentHeight() const
     }
     auto estimateHeight = GetMaxMainHeight() / childCount * childrenCount_;
     return estimateHeight;
+}
+
+int32_t WaterFlowLayoutInfo::GetLastItem() const
+{
+    int32_t res = -1;
+    if (items_.empty()) {
+        return res;
+    }
+    for (auto&& map : items_[0]) {
+        if (map.second.empty()) {
+            continue;
+        }
+        res = std::max(res, map.second.rbegin()->first);
+    }
+    return res;
 }
 } // namespace Keels::Ace::NG

@@ -128,6 +128,8 @@ public:
      */
     virtual void RemainVelocityToChild(float remainVelocity) {}
 
+    virtual void StopScrollAnimation() {}
+
     void SetIsSearchRefresh(bool isSearchRefresh)
     {
         isSearchRefresh_ = isSearchRefresh;

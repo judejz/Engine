@@ -43,7 +43,8 @@ public:
         const std::function<void(const std::string&, uint32_t)>& onUpdateNode,
         const std::function<std::list<std::string>(uint32_t, uint32_t)>& onGetKeys4Range,
         const std::function<std::list<std::string>(uint32_t, uint32_t)>& onGetTypes4Range,
-        const std::function<void(int32_t, int32_t)>& onSetActiveRange);
+        const std::function<void(int32_t, int32_t)>& onSetActiveRange,
+        bool reusable = true);
 
     RepeatVirtualScrollNode(int32_t nodeId, int32_t totalCount,
         const std::map<std::string, std::pair<bool, uint32_t>>& templateCacheCountMap,
@@ -51,11 +52,19 @@ public:
         const std::function<void(const std::string&, uint32_t)>& onUpdateNode,
         const std::function<std::list<std::string>(uint32_t, uint32_t)>& onGetKeys4Range,
         const std::function<std::list<std::string>(uint32_t, uint32_t)>& onGetTypes4Range,
-        const std::function<void(int32_t, int32_t)>& onSetActiveRange);
+        const std::function<void(int32_t, int32_t)>& onSetActiveRange,
+        bool reusable = true);
 
     ~RepeatVirtualScrollNode() override = default;
 
     void UpdateTotalCount(uint32_t totalCount);
+    void UpdateConfig(const std::map<std::string, std::pair<bool, uint32_t>>& templateCachedCountMap,
+        const std::function<void(uint32_t)>& onCreateNode,
+        const std::function<void(const std::string&, uint32_t)>& onUpdateNode,
+        const std::function<std::list<std::string>(uint32_t, uint32_t)>& onGetKeys4Range,
+        const std::function<std::list<std::string>(uint32_t, uint32_t)>& onGetTypes4Range,
+        const std::function<void(int32_t, int32_t)>& onSetActiveRange,
+        bool reusable);
 
     // Number of children that Repeat can product
     // returns TotalCount
@@ -73,6 +82,9 @@ public:
      */
     const std::list<RefPtr<UINode>>& GetChildren(bool notDetach = false) const override;
 
+    void OnRecycle() override;
+    void OnReuse() override;
+
     /**
      * scenario: called by layout informs:
      *   - start: the first visible index
@@ -89,7 +101,8 @@ public:
      * those items out of cached range are removed from L1
      * requests idle task
      */
-    void DoSetActiveChildRange(int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd) override;
+    void DoSetActiveChildRange(
+        int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd, bool showCache = false) override;
 
     bool CheckNode4IndexInL1(
         int32_t index, int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd, RefPtr<FrameNode>& frameNode);
@@ -157,6 +170,16 @@ public:
         }
     }
 
+    void SetIsLoop(bool isLoop)
+    {
+        isLoop_ = isLoop;
+    }
+
+    void OnSetCacheCount(int32_t cacheCount, const std::optional<LayoutConstraintF>& itemConstraint) override
+    {
+        containerCacheCount_ = cacheCount;
+    }
+
 protected:
     void UpdateChildrenFreezeState(bool isFreeze) override;
 
@@ -172,7 +195,7 @@ private:
     // index is not in L1 or L2 cache, need to make it
     // either by TS rendering new children or by TS updating
     // a L2 cache item from old to new index
-    RefPtr<UINode> CreateOrUpdateFrameChild4Index(uint32_t index, const std::string& forKey);
+    RefPtr<UINode> CreateOrUpdateFrameChild4Index(uint32_t index, bool& isChildReused);
 
     // get farthest (from L1 indexes) index in L2 cache or -1
     int32_t GetFarthestL2CacheIndex();
@@ -181,12 +204,16 @@ private:
     // detach from tree and request tree sync
     void DropFromL1(const std::string& key);
 
+    void CheckActiveRange(int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd);
+
     // RepeatVirtualScrollNode is not instance of FrameNode
     // needs to propagate active state to all items inside
     bool isActive_ = true;
 
     // size of data source when all data items loaded
     uint32_t totalCount_ = 0;
+
+    bool isLoop_ = false;
 
     // caches:
     mutable RepeatVirtualScrollCaches caches_;
@@ -206,6 +233,9 @@ private:
     // STATE_MGMT_NOTE: What are these?
     OffscreenItems offscreenItems_;
     int32_t startIndex_ = 0;
+
+    bool reusable_ = true;
+    int32_t containerCacheCount_ = 0;
 
     ACE_DISALLOW_COPY_AND_MOVE(RepeatVirtualScrollNode);
 };
