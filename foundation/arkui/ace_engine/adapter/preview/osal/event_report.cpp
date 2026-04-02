@@ -84,4 +84,8 @@ void EventReport::ReportHoverStatusChange(
 void EventReport::ReportPageShowMsg(
     const std::string& pageUrl, const std::string& bundleName, const std::string& pageName)
 {}
+
+void EventReport::ReportScrollableErrorEvent(
+    const std::string& nodeType, ScrollableErrorType errorType, const std::string& subErrorType)
+{}
 } // namespace Keels::Ace

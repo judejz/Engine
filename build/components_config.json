@@ -47,6 +47,6 @@
   "toggle_components_support" : true,
   "xcomponent_components_support" : true,
   "video_components_support" : true,
-  "waterflow_components_support" : false,
+  "waterflow_components_support" : true,
   "web_components_support" : false
 }

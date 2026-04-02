@@ -18,7 +18,32 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/waterflow/water_flow_item_node.h"
 #include "core/components_ng/pattern/waterflow/water_flow_item_pattern.h"
-#include "core/components_v2/inspector/inspector_constants.h"
+
+namespace Keels::Ace {
+
+std::unique_ptr<WaterFlowItemModel> WaterFlowItemModel::instance_ = nullptr;
+std::mutex WaterFlowItemModel::mutex_;
+
+WaterFlowItemModel* WaterFlowItemModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::WaterFlowItemModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::WaterFlowItemModelNG());
+            } else {
+                instance_.reset(new Framework::WaterFlowItemModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace Keels::Ace
 
 namespace Keels::Ace::NG {
 void WaterFlowItemModelNG::Create()
@@ -33,8 +58,7 @@ void WaterFlowItemModelNG::Create()
 
 RefPtr<FrameNode> WaterFlowItemModelNG::CreateFrameNode(int32_t nodeId)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode(V2::FLOW_ITEM_ETS_TAG, nodeId, AceType::MakeRefPtr<WaterFlowItemPattern>());
-    return frameNode;
+    return WaterFlowItemNode::CreateFlowItem(
+        V2::FLOW_ITEM_ETS_TAG, nodeId, AceType::MakeRefPtr<WaterFlowItemPattern>());
 }
 } // namespace Keels::Ace::NG

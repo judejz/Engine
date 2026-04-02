@@ -57,7 +57,13 @@ public:
         auto axis = propWaterflowDirection_.value_or(FlexDirection::COLUMN);
         auto isRtl = GetNonAutoLayoutDirection() == TextDirection::RTL;
         return (!isRtl && (axis == FlexDirection::COLUMN_REVERSE || axis == FlexDirection::ROW_REVERSE)) ||
-               (isRtl && (axis == FlexDirection::COLUMN_REVERSE || axis == FlexDirection::ROW));
+                (isRtl && (axis == FlexDirection::COLUMN_REVERSE || axis == FlexDirection::ROW));
+    }
+
+    bool IsVerticalReverse() const
+    {
+        auto axis = propWaterflowDirection_.value_or(FlexDirection::COLUMN);
+        return axis == FlexDirection::COLUMN_REVERSE;
     }
 
     ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(ColumnsTemplate, std::string);
@@ -79,6 +85,7 @@ public:
     void OnRowsGapUpdate(Dimension /* rowsGap */) const;
 
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CachedCount, int32_t, PROPERTY_UPDATE_MEASURE_SELF);
+    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ShowCachedItems, bool, PROPERTY_UPDATE_MEASURE_SELF);
 
     ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(WaterflowDirection, FlexDirection);
     void OnWaterflowDirectionUpdate(FlexDirection /* WaterflowDirection */) const
