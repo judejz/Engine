@@ -44,8 +44,6 @@ void BlurCircles::OnTestFunction(Keels_Drawing_Canvas* canvas)
     const float blurRadii[4] = { 1.f, 5.f, 10.f, 20.f };
     const float circleRadii[4] = { 5.f, 10.f, 25.f, 50.f };
     const int loops = 4;
-    // 画布保存状态数量
-    uint32_t fSaveCount = 0;
     Keels_Drawing_CanvasScale(canvas, 1.5f, 1.5f);
     Keels_Drawing_CanvasTranslate(canvas, 50.f, 50.f); // 50.f距离
     for (int i = 0; i < loops; ++i) {
@@ -55,7 +53,8 @@ void BlurCircles::OnTestFunction(Keels_Drawing_Canvas* canvas)
         Keels_Drawing_Filter* filter = Keels_Drawing_FilterCreate();
         // 为滤波器设置模板
         Keels_Drawing_FilterSetMaskFilter(filter, mask);
-        fSaveCount = Keels_Drawing_CanvasGetSaveCount(canvas);
+        // 画布保存状态数量
+        uint32_t fSaveCount = Keels_Drawing_CanvasGetSaveCount(canvas);
         Keels_Drawing_CanvasSave(canvas);
         Keels_Drawing_CanvasTranslate(canvas, 0, 150.f * i); // 150.f * i距离
 

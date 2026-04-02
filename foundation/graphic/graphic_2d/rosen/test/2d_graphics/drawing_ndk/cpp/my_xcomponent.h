@@ -42,7 +42,7 @@ class MyXComponent {
 public:
     MyXComponent() = default;
     ~MyXComponent();
-    explicit MyXComponent(std::string id) : id_(id) {}
+    explicit MyXComponent(const std::string& id) : id_(id) {}
     static MyXComponent* GetOrCreateInstance(std::string& id);
     static void Release(std::string& id);
 
