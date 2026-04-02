@@ -34,7 +34,10 @@ public:
     bool IsScrollable() const override;
     bool IsAtTop() const override;
     bool IsAtBottom() const override;
+    bool IsAtTopWithDelta() const override;
+    bool IsAtBottomWithDelta() const override;
     bool IsReverse() const override;
+    bool IsVerticalReverse() const;
     bool hasFooter()
     {
         return footer_.Upgrade() != nullptr;
@@ -113,7 +116,8 @@ public:
     void AnimateTo(float position, float duration, const RefPtr<Curve>& curve, bool smooth, bool canOverScroll,
         bool useTotalOffset = true) override;
 
-    void ScrollPage(bool reverse, AccessibilityScrollType scrollType = AccessibilityScrollType::SCROLL_FULL);
+    void ScrollPage(bool reverse, bool smooth = false,
+        AccessibilityScrollType scrollType = AccessibilityScrollType::SCROLL_FULL) override;
 
     void ScrollToIndex(int32_t index, bool smooth = false, ScrollAlign align = ScrollAlign::START,
         std::optional<float> extraOffset = std::nullopt) override;
@@ -136,6 +140,7 @@ public:
     std::string ProvideRestoreInfo() override;
     void OnRestoreInfo(const std::string& restoreInfo) override;
     Rect GetItemRect(int32_t index) const override;
+    int32_t GetItemIndex(double x, double y) const override;
 
     RefPtr<WaterFlowSections> GetSections() const;
     RefPtr<WaterFlowSections> GetOrCreateWaterFlowSections();
@@ -150,13 +155,25 @@ public:
 
     void DumpAdvanceInfo() override;
 
-    void SetPredictLayoutParam(std::optional<WaterFlowLayoutBase::PredictLayoutParam> param)
+    void SetPreloadList(std::list<int32_t>&& preload)
     {
-        predictLayoutParam_ = param;
+        preloadItems_ = std::move(preload);
     }
-    std::optional<WaterFlowLayoutBase::PredictLayoutParam> GetPredictLayoutParam() const
+    bool PreloadListEmpty() const
     {
-        return predictLayoutParam_;
+        return preloadItems_.empty();
+    }
+    std::list<int32_t>&& MovePreloadList()
+    {
+        return std::move(preloadItems_);
+    }
+    void SetCacheLayoutAlgo(const RefPtr<WaterFlowLayoutBase>& algo)
+    {
+        cacheLayout_ = algo;
+    }
+    const RefPtr<WaterFlowLayoutBase>& GetCacheLayoutAlgo() const
+    {
+        return cacheLayout_;
     }
 
     void NotifyDataChange(int32_t index, int32_t count) override;
@@ -182,6 +199,13 @@ public:
         return prevOffset_;
     }
 
+    int32_t GetDefaultCachedCount() const
+    {
+        return layoutInfo_->defCachedCount_;
+    }
+
+    SizeF GetChildrenExpandedSize() override;
+
 private:
     DisplayMode GetDefaultScrollBarDisplayMode() const override
     {
@@ -200,6 +224,10 @@ private:
     void OnScrollEndCallback() override;
     bool ScrollToTargetIndex(int32_t index);
     bool NeedRender();
+    void FireOnReachStart(const OnReachEvent& onReachStart) override;
+    void FireOnReachEnd(const OnReachEvent& onReachEnd) override;
+    void FireOnScrollIndex(bool indexChanged, const ScrollIndexFunc& onScrollIndex);
+    void DumpInfoAddSections();
 
     /**
      * @param step FocusStep
@@ -222,7 +250,8 @@ private:
     // clip padding of WaterFlow
     RefPtr<WaterFlowContentModifier> contentModifier_;
 
-    std::optional<WaterFlowLayoutBase::PredictLayoutParam> predictLayoutParam_;
+    std::list<int32_t> preloadItems_;
+    RefPtr<WaterFlowLayoutBase> cacheLayout_;
 
     std::vector<int32_t> sectionChangeStartPos_;
 };

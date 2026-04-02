@@ -23,6 +23,7 @@
 #include "core/components_ng/pattern/waterflow/layout/top_down/water_flow_layout_info.h"
 #include "core/components_ng/pattern/waterflow/layout/top_down/water_flow_segmented_layout.h"
 #include "core/components_ng/pattern/waterflow/layout/water_flow_layout_info_base.h"
+#include "core/components_ng/pattern/waterflow/water_flow_item_pattern.h"
 #include "core/components_ng/pattern/waterflow/water_flow_paint_method.h"
 
 namespace Keels::Ace::NG {
@@ -53,7 +54,7 @@ bool WaterFlowPattern::UpdateCurrentOffset(float delta, int32_t source)
         // over scroll in drag update from normal to over scroll.
         float overScroll = layoutInfo_->CalcOverScroll(GetMainContentSize(), delta);
         if (source == SCROLL_FROM_UPDATE) {
-            auto friction = ScrollablePattern::CalculateFriction(std::abs(overScroll) / GetMainContentSize());
+            auto friction = CalculateFriction(std::abs(overScroll) / GetMainContentSize());
             delta *= friction;
         }
     } else {
@@ -86,6 +87,14 @@ bool WaterFlowPattern::IsAtBottom() const
 {
     return layoutInfo_->offsetEnd_;
 };
+bool WaterFlowPattern::IsAtTopWithDelta() const
+{
+    return layoutInfo_->IsAtTopWithDelta();
+};
+bool WaterFlowPattern::IsAtBottomWithDelta() const
+{
+    return layoutInfo_->IsAtBottomWithDelta();
+};
 bool WaterFlowPattern::IsReverse() const
 {
     auto host = GetHost();
@@ -94,6 +103,14 @@ bool WaterFlowPattern::IsReverse() const
     CHECK_NULL_RETURN(layoutProperty, false);
     return layoutProperty->IsReverse();
 }
+bool WaterFlowPattern::IsVerticalReverse() const
+{
+    auto host = GetHost();
+    CHECK_NULL_RETURN(host, false);
+    auto layoutProperty = host->GetLayoutProperty<WaterFlowLayoutProperty>();
+    CHECK_NULL_RETURN(layoutProperty, false);
+    return layoutProperty->IsVerticalReverse();
+}
 OverScrollOffset WaterFlowPattern::GetOverScrollOffset(double delta) const
 {
     return layoutInfo_->GetOverScrolledDelta(static_cast<float>(delta));
@@ -101,9 +118,6 @@ OverScrollOffset WaterFlowPattern::GetOverScrollOffset(double delta) const
 
 void WaterFlowPattern::UpdateScrollBarOffset()
 {
-    if (layoutInfo_->Mode() == LayoutMode::SLIDING_WINDOW) {
-        return;
-    }
     CheckScrollBarOff();
     if (!GetScrollBar() && !GetScrollBarProxy()) {
         return;
@@ -112,18 +126,42 @@ void WaterFlowPattern::UpdateScrollBarOffset()
     CHECK_NULL_VOID(host);
     auto geometryNode = host->GetGeometryNode();
     auto viewSize = geometryNode->GetFrameSize();
-    auto overScroll = 0.0f;
-    auto info = DynamicCast<WaterFlowLayoutInfo>(layoutInfo_);
-    if (Positive(info->currentOffset_)) {
-        overScroll = info->currentOffset_;
-    } else {
-        overScroll = GetMainContentSize() - (info->GetContentHeight() + info->currentOffset_);
+    float overScroll = 0.0f;
+    if (Positive(layoutInfo_->Offset())) {
+        overScroll = layoutInfo_->Offset();
+    } else if (layoutInfo_->offsetEnd_) {
+        overScroll = layoutInfo_->BottomFinalPos(GetMainContentSize()) - layoutInfo_->CurrentPos();
         overScroll = Positive(overScroll) ? overScroll : 0.0f;
     }
     HandleScrollBarOutBoundary(overScroll);
-    UpdateScrollBarRegion(-info->currentOffset_, info->EstimateContentHeight(),
+    UpdateScrollBarRegion(-layoutInfo_->Offset(), layoutInfo_->EstimateTotalHeight(),
         Size(viewSize.Width(), viewSize.Height()), Offset(0.0f, 0.0f));
 };
+
+void WaterFlowPattern::BeforeCreateLayoutWrapper()
+{
+    for (const auto& start : sectionChangeStartPos_) {
+        OnSectionChanged(start);
+    }
+    sectionChangeStartPos_.clear();
+
+    if (sections_ && layoutInfo_->segmentTails_.empty()) {
+        layoutInfo_->InitSegments(sections_->GetSectionInfo(), 0);
+    }
+
+    auto footer = footer_.Upgrade();
+    if (footer && footer->FrameCount() > 0) {
+        if (layoutInfo_->footerIndex_ < 0) {
+            layoutInfo_->footerIndex_ = 0;
+        }
+    } else {
+        layoutInfo_->ResetFooter();
+    }
+
+    if (sections_ || SystemProperties::WaterFlowUseSegmentedLayout()) {
+        return;
+    }
+}
 
 RefPtr<LayoutAlgorithm> WaterFlowPattern::CreateLayoutAlgorithm()
 {
@@ -132,64 +170,66 @@ RefPtr<LayoutAlgorithm> WaterFlowPattern::CreateLayoutAlgorithm()
     }
     RefPtr<WaterFlowLayoutBase> algorithm;
     if (layoutInfo_->Mode() == LayoutMode::SLIDING_WINDOW) {
-        algorithm = MakeRefPtr<WaterFlowLayoutSW>(DynamicCast<WaterFlowLayoutInfoSW>(layoutInfo_));
+        auto sw = MakeRefPtr<WaterFlowLayoutSW>(DynamicCast<WaterFlowLayoutInfoSW>(layoutInfo_));
+        sw->EnableSkip((AnimateStoped() && !IsOutOfBoundary(true)) || IsBackToTopRunning());
+        algorithm = sw;
     } else if (sections_ || SystemProperties::WaterFlowUseSegmentedLayout()) {
         algorithm = MakeRefPtr<WaterFlowSegmentedLayout>(DynamicCast<WaterFlowLayoutInfo>(layoutInfo_));
     } else {
-        int32_t footerIndex = -1;
-        auto footer = footer_.Upgrade();
-        if (footer) {
-            int32_t count = footer->FrameCount();
-            if (count > 0) {
-                footerIndex = 0;
-            }
-        }
-        layoutInfo_->footerIndex_ = footerIndex;
         algorithm = MakeRefPtr<WaterFlowLayoutAlgorithm>(DynamicCast<WaterFlowLayoutInfo>(layoutInfo_));
     }
-    algorithm->SetCanOverScroll(CanOverScroll(GetScrollSource()));
+    algorithm->SetCanOverScrollStart(CanOverScrollStart(GetScrollSource()));
+    algorithm->SetCanOverScrollEnd(CanOverScrollEnd(GetScrollSource()));
     return algorithm;
 }
 
 RefPtr<NodePaintMethod> WaterFlowPattern::CreateNodePaintMethod()
 {
-    auto paint = MakeRefPtr<WaterFlowPaintMethod>();
+    auto paint = MakeRefPtr<WaterFlowPaintMethod>(GetAxis() == Axis::HORIZONTAL, IsReverse(), IsVerticalReverse());
     if (!contentModifier_) {
         contentModifier_ = AceType::MakeRefPtr<WaterFlowContentModifier>();
     }
     paint->SetContentModifier(contentModifier_);
 
     paint->SetScrollBar(GetScrollBar());
-    CreateScrollBarOverlayModifier();
     paint->SetScrollBarOverlayModifier(GetScrollBarOverlayModifier());
 
     auto scrollEffect = GetScrollEdgeEffect();
     if (scrollEffect && scrollEffect->IsFadeEffect()) {
         paint->SetEdgeEffect(scrollEffect);
     }
+    UpdateFadingEdge(paint);
     return paint;
 }
 
 void WaterFlowPattern::OnModifyDone()
 {
+    Pattern::OnModifyDone();
     auto layoutProperty = GetLayoutProperty<WaterFlowLayoutProperty>();
     CHECK_NULL_VOID(layoutProperty);
     // SetAxis for scroll event
     SetAxis(layoutProperty->GetAxis());
     if (!GetScrollableEvent()) {
         AddScrollEvent();
+#ifdef SUPPORT_DIGITAL_CROWN
+        SetDigitalCrownEvent();
+#endif
     }
     SetEdgeEffect();
 
     auto paintProperty = GetPaintProperty<ScrollablePaintProperty>();
     CHECK_NULL_VOID(paintProperty);
-    if (layoutInfo_->Mode() == LayoutMode::SLIDING_WINDOW) {
-        SetScrollBar(DisplayMode::OFF);
-    } else if (paintProperty->GetScrollBarProperty()) {
+    if (paintProperty->GetScrollBarProperty()) {
         SetScrollBar(paintProperty->GetScrollBarProperty());
     }
     SetAccessibilityAction();
     Register2DragDropManager();
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    auto overlayNode = host->GetOverlayNode();
+    if (!overlayNode && paintProperty->GetFadingEdge().value_or(false)) {
+        CreateAnalyzerOverlay(host);
+    }
 }
 
 void WaterFlowPattern::TriggerModifyDone()
@@ -227,22 +267,47 @@ void WaterFlowPattern::TriggerPostLayoutEvents()
         FireOnScroll(delta, onDidScroll);
     }
     bool indexChanged = itemRange_.first != layoutInfo_->FirstIdx() || itemRange_.second != layoutInfo_->endIndex_;
+    auto onScrollIndex = eventHub->GetOnScrollIndex();
+    FireOnScrollIndex(indexChanged, onScrollIndex);
     if (indexChanged) {
-        auto onScrollIndex = eventHub->GetOnScrollIndex();
-        itemRange_ = { layoutInfo_->FirstIdx(), layoutInfo_->endIndex_ };
-        if (onScrollIndex) {
-            onScrollIndex(layoutInfo_->FirstIdx(), layoutInfo_->endIndex_);
-        }
+        host->OnAccessibilityEvent(
+            AccessibilityEventType::SCROLLING_EVENT, layoutInfo_->FirstIdx(), layoutInfo_->endIndex_);
     }
     auto onReachStart = eventHub->GetOnReachStart();
-    if (onReachStart && layoutInfo_->ReachStart(prevOffset_, !isInitialized_)) {
-        onReachStart();
-    }
+    FireOnReachStart(onReachStart);
     auto onReachEnd = eventHub->GetOnReachEnd();
-    if (onReachEnd && layoutInfo_->ReachEnd(prevOffset_)) {
-        onReachEnd();
-    }
+    FireOnReachEnd(onReachEnd);
     OnScrollStop(eventHub->GetOnScrollStop());
+}
+
+void WaterFlowPattern::FireOnReachStart(const OnReachEvent& onReachStart)
+{
+    auto host = GetHost();
+    CHECK_NULL_VOID(host && layoutInfo_->ReachStart(prevOffset_, !isInitialized_));
+    CHECK_NULL_VOID(onReachStart);
+    ACE_SCOPED_TRACE("OnReachStart, id:%d, tag:WaterFlow", static_cast<int32_t>(host->GetAccessibilityId()));
+    onReachStart();
+    AddEventsFiredInfo(ScrollableEventType::ON_REACH_START);
+}
+
+void WaterFlowPattern::FireOnReachEnd(const OnReachEvent& onReachEnd)
+{
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    if (layoutInfo_->ReachEnd(prevOffset_, false)) {
+        CHECK_NULL_VOID(onReachEnd);
+        ACE_SCOPED_TRACE("OnReachEnd, id:%d, tag:WaterFlow", static_cast<int32_t>(host->GetAccessibilityId()));
+        onReachEnd();
+        AddEventsFiredInfo(ScrollableEventType::ON_REACH_END);
+    }
+}
+
+void WaterFlowPattern::FireOnScrollIndex(bool indexChanged, const ScrollIndexFunc& onScrollIndex)
+{
+    CHECK_NULL_VOID(indexChanged);
+    itemRange_ = { layoutInfo_->FirstIdx(), layoutInfo_->endIndex_ };
+    CHECK_NULL_VOID(onScrollIndex);
+    onScrollIndex(layoutInfo_->FirstIdx(), layoutInfo_->endIndex_);
 }
 
 bool WaterFlowPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config)
@@ -271,7 +336,10 @@ bool WaterFlowPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dir
         MarkDirtyNodeSelf();
     }
 
-    GetHost()->ChildrenUpdatedFrom(-1);
+    if (layoutInfo_->isDataValid_) {
+        GetHost()->ChildrenUpdatedFrom(-1);
+    }
+    layoutInfo_->isDataValid_ = true;
 
     return NeedRender();
 }
@@ -313,9 +381,15 @@ bool WaterFlowPattern::UpdateStartIndex(int32_t index)
     auto host = GetHost();
     CHECK_NULL_RETURN(host, false);
     auto childCount = host->GetTotalChildCount();
-    layoutInfo_->jumpIndex_ = (index == LAST_ITEM ? childCount - 1 : index);
-    // if target index is footer, fix align because it will jump after fillViewport.
-    if (layoutInfo_->footerIndex_ == 0 && layoutInfo_->jumpIndex_ == childCount - 1) {
+    if (index == LAST_ITEM) {
+        const int32_t itemCount = layoutInfo_->ItemCnt(childCount);
+        layoutInfo_->jumpIndex_ = std::max(itemCount - 1, 0);
+    } else {
+        layoutInfo_->jumpIndex_ = index;
+    }
+    // Jump APIs operate on flow-item index. With footer present at tail, scrolling to bottom
+    // still needs END alignment so MeasureOnJump can clamp to the footer-inclusive end position.
+    if (layoutInfo_->footerIndex_ >= 0 && index == LAST_ITEM) {
         SetScrollAlign(ScrollAlign::END);
     }
     host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
@@ -338,7 +412,7 @@ int32_t WaterFlowPattern::GetColumns() const
     return layoutProperty->GetAxis() == Axis::VERTICAL ? layoutInfo_->GetCrossCount() : layoutInfo_->GetMainCount();
 }
 
-void WaterFlowPattern::ScrollPage(bool reverse, AccessibilityScrollType scrollType)
+void WaterFlowPattern::ScrollPage(bool reverse, bool smooth, AccessibilityScrollType scrollType)
 {
     CHECK_NULL_VOID(IsScrollable());
 
@@ -355,7 +429,12 @@ void WaterFlowPattern::ScrollPage(bool reverse, AccessibilityScrollType scrollTy
     if (scrollType == AccessibilityScrollType::SCROLL_HALF) {
         distance = distance / 2.f;
     }
-    UpdateCurrentOffset(distance, SCROLL_FROM_JUMP);
+    if (smooth) {
+        float position = layoutInfo_->Offset() + distance;
+        ScrollablePattern::AnimateTo(-position, -1, nullptr, true, false, false);
+    } else {
+        UpdateCurrentOffset(distance, SCROLL_FROM_JUMP);
+    }
     // AccessibilityEventType::SCROLL_END
 }
 
@@ -396,6 +475,17 @@ Rect WaterFlowPattern::GetItemRect(int32_t index) const
         itemGeometry->GetFrameRect().Width(), itemGeometry->GetFrameRect().Height());
 }
 
+int32_t WaterFlowPattern::GetItemIndex(double x, double y) const
+{
+    for (int32_t index = layoutInfo_->FirstIdx(); index <= layoutInfo_->endIndex_; ++index) {
+        Rect rect = GetItemRect(index);
+        if (rect.IsInRegion({ x, y })) {
+            return index;
+        }
+    }
+    return -1;
+}
+
 RefPtr<WaterFlowSections> WaterFlowPattern::GetSections() const
 {
     return sections_;
@@ -407,10 +497,10 @@ RefPtr<WaterFlowSections> WaterFlowPattern::GetOrCreateWaterFlowSections()
         return sections_;
     }
     sections_ = AceType::MakeRefPtr<WaterFlowSections>();
-    auto sectionChangeCallback = [weakPattern = WeakClaim(this)](int32_t start, int32_t count) {
+    auto sectionChangeCallback = [weakPattern = WeakClaim(this)](int32_t start) {
         auto pattern = weakPattern.Upgrade();
         CHECK_NULL_VOID(pattern);
-        pattern->NotifyDataChange(start, count);
+        pattern->layoutInfo_->NotifySectionChange(start);
     };
     auto callback = [weakPattern = WeakClaim(this)](int32_t start) {
         auto pattern = weakPattern.Upgrade();
@@ -418,7 +508,7 @@ RefPtr<WaterFlowSections> WaterFlowPattern::GetOrCreateWaterFlowSections()
         pattern->AddSectionChangeStartPos(start);
     };
     sections_->SetOnDataChange(callback);
-    sections_->SetNotifyDataChange(sectionChangeCallback);
+    sections_->SetNotifySectionChange(sectionChangeCallback);
     return sections_;
 }
 
@@ -439,6 +529,7 @@ void WaterFlowPattern::ResetSections()
     }
     sections_.Reset();
     layoutInfo_->Reset();
+    sectionChangeStartPos_.clear();
     MarkDirtyNodeSelf();
 }
 
@@ -447,7 +538,9 @@ void WaterFlowPattern::ScrollToIndex(int32_t index, bool smooth, ScrollAlign ali
     SetScrollSource(SCROLL_FROM_JUMP);
     SetScrollAlign(align);
     StopAnimate();
-    if (index > EMPTY_JUMP_INDEX && index < GetChildrenCount()) {
+    auto footer = footer_.Upgrade();
+    const int32_t itemCnt = footer ? GetChildrenCount() - footer->FrameCount() : GetChildrenCount();
+    if (index > EMPTY_JUMP_INDEX && index < itemCnt) {
         if (smooth) {
             SetExtraOffset(extraOffset);
             if (!ScrollToTargetIndex(index)) {
@@ -528,17 +621,11 @@ void WaterFlowPattern::OnAnimateStop()
 void WaterFlowPattern::AnimateTo(
     float position, float duration, const RefPtr<Curve>& curve, bool smooth, bool canOverScroll, bool useTotalOffset)
 {
-    if (layoutInfo_->Mode() == WaterFlowLayoutMode::SLIDING_WINDOW) {
-        return;
-    }
     ScrollablePattern::AnimateTo(position, duration, curve, smooth, canOverScroll);
 }
 
 void WaterFlowPattern::ScrollTo(float position)
 {
-    if (layoutInfo_->Mode() == WaterFlowLayoutMode::SLIDING_WINDOW) {
-        return;
-    }
     ScrollablePattern::ScrollTo(position);
 }
 
@@ -556,6 +643,10 @@ bool WaterFlowPattern::NeedRender()
     auto property = host->GetLayoutProperty();
     CHECK_NULL_RETURN(host, false);
     needRender = property->GetPaddingProperty() != nullptr || needRender;
+    auto paintProperty = GetPaintProperty<ScrollablePaintProperty>();
+    CHECK_NULL_RETURN(paintProperty, needRender);
+    needRender |= paintProperty->GetFadingEdge().value_or(false);
+    needRender |= paintProperty->GetContentClip().has_value();
     return needRender;
 }
 
@@ -573,14 +664,21 @@ void WaterFlowPattern::AddFooter(const RefPtr<NG::UINode>& footer)
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     auto prevFooter = footer_.Upgrade();
-    if (!prevFooter) {
-        host->AddChild(footer);
-        layoutInfo_->footerIndex_ = 0;
-    } else {
-        host->ReplaceChild(prevFooter, footer);
+    if (prevFooter != footer) {
+        if (!prevFooter) {
+            host->AddChild(footer, 0);
+            layoutInfo_->footerIndex_ = 0;
+        } else if (!footer) {
+            host->RemoveChild(prevFooter);
+        } else {
+            host->ReplaceChild(prevFooter, footer);
+        }
+        host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
     }
     footer_ = footer;
-    footer->SetActive(false);
+    if (footer) {
+        footer->SetActive(false);
+    }
 }
 
 void WaterFlowPattern::SetLayoutMode(LayoutMode mode)
@@ -588,10 +686,6 @@ void WaterFlowPattern::SetLayoutMode(LayoutMode mode)
     if (!layoutInfo_ || mode != layoutInfo_->Mode()) {
         layoutInfo_ = WaterFlowLayoutInfoBase::Create(mode);
         MarkDirtyNodeSelf();
-    }
-    // footer index only set during first AddFooter call
-    if (footer_.Upgrade()) {
-        layoutInfo_->footerIndex_ = 0;
     }
 }
 
@@ -607,7 +701,8 @@ int32_t WaterFlowPattern::GetChildrenCount() const
 void WaterFlowPattern::NotifyDataChange(int32_t index, int32_t count)
 {
     if (layoutInfo_->Mode() == LayoutMode::SLIDING_WINDOW && keepContentPosition_) {
-        if (footer_.Upgrade()) {
+        auto footer = footer_.Upgrade();
+        if (footer && footer->FrameCount() > 0) {
             layoutInfo_->NotifyDataChange(index - 1, count);
         } else {
             layoutInfo_->NotifyDataChange(index, count);
@@ -619,11 +714,12 @@ ScopeFocusAlgorithm WaterFlowPattern::GetScopeFocusAlgorithm()
 {
     return { layoutInfo_->axis_ == Axis::VERTICAL, true, ScopeType::OTHERS,
         [wp = WeakClaim(this)](
-            FocusStep step, const WeakPtr<FocusHub>& currFocusNode, WeakPtr<FocusHub>& nextFocusNode) {
+            FocusStep step, const WeakPtr<FocusHub>& currFocusNode, WeakPtr<FocusHub>& nextFocusNode) -> bool {
             auto self = wp.Upgrade();
             if (self) {
                 nextFocusNode = self->GetNextFocusNode(step, currFocusNode);
             }
+            return nextFocusNode.Upgrade() != currFocusNode.Upgrade();
         } };
 }
 
@@ -697,30 +793,39 @@ void WaterFlowPattern::DumpAdvanceInfo()
     auto property = GetLayoutProperty<WaterFlowLayoutProperty>();
     CHECK_NULL_VOID(property);
     ScrollablePattern::DumpAdvanceInfo();
-    auto info = DynamicCast<WaterFlowLayoutInfo>(layoutInfo_);
+    if (layoutInfo_->Mode() == LayoutMode::SLIDING_WINDOW) {
+        auto info = DynamicCast<WaterFlowLayoutInfoSW>(layoutInfo_);
+        CHECK_NULL_VOID(info);
+        DumpLog::GetInstance().AddDesc("footerHeight:" + std::to_string(info->footerHeight_));
+    } else {
+        auto info = DynamicCast<WaterFlowLayoutInfo>(layoutInfo_);
+        CHECK_NULL_VOID(info);
+        DumpLog::GetInstance().AddDesc("childrenCount:" + std::to_string(info->childrenCount_));
+    }
     std::vector<std::string> scrollAlign = { "START", "CENTER", "END", "AUTO", "NONE" };
 
-    DumpLog::GetInstance().AddDesc("currentOffset:" + std::to_string(info->currentOffset_));
+    DumpLog::GetInstance().AddDesc("offset:" + std::to_string(layoutInfo_->Offset()));
     DumpLog::GetInstance().AddDesc("prevOffset:" + std::to_string(prevOffset_));
-    DumpLog::GetInstance().AddDesc("lastMainSize:" + std::to_string(info->lastMainSize_));
-    DumpLog::GetInstance().AddDesc("maxHeight:" + std::to_string(info->maxHeight_));
-    DumpLog::GetInstance().AddDesc("startIndex:" + std::to_string(info->startIndex_));
-    DumpLog::GetInstance().AddDesc("endIndex:" + std::to_string(info->endIndex_));
-    DumpLog::GetInstance().AddDesc("jumpIndex:" + std::to_string(info->jumpIndex_));
-    DumpLog::GetInstance().AddDesc("childrenCount:" + std::to_string(info->childrenCount_));
+    DumpLog::GetInstance().AddDesc("lastMainSize:" + std::to_string(layoutInfo_->lastMainSize_));
+    DumpLog::GetInstance().AddDesc("maxHeight:" + std::to_string(layoutInfo_->GetContentHeight()));
+    DumpLog::GetInstance().AddDesc("startIndex:" + std::to_string(layoutInfo_->startIndex_));
+    DumpLog::GetInstance().AddDesc("endIndex:" + std::to_string(layoutInfo_->endIndex_));
+    DumpLog::GetInstance().AddDesc("jumpIndex:" + std::to_string(layoutInfo_->jumpIndex_));
 
     DumpLog::GetInstance().AddDesc("RowsTemplate:", property->GetRowsTemplate()->c_str());
     DumpLog::GetInstance().AddDesc("ColumnsTemplate:", property->GetColumnsTemplate()->c_str());
-    DumpLog::GetInstance().AddDesc("CachedCount:" + std::to_string(property->GetCachedCount().value_or(1)));
+    DumpLog::GetInstance().AddDesc(
+        "CachedCount:" + std::to_string(property->GetCachedCount().value_or(layoutInfo_->defCachedCount_)));
     DumpLog::GetInstance().AddDesc("ScrollAlign:" + scrollAlign[static_cast<int32_t>(layoutInfo_->align_)]);
 
     property->IsReverse() ? DumpLog::GetInstance().AddDesc("isReverse:true")
                           : DumpLog::GetInstance().AddDesc("isReverse:false");
-    info->itemStart_ ? DumpLog::GetInstance().AddDesc("itemStart:true")
-                     : DumpLog::GetInstance().AddDesc("itemStart:false");
-    info->itemEnd_ ? DumpLog::GetInstance().AddDesc("itemEnd:true") : DumpLog::GetInstance().AddDesc("itemEnd:false");
-    info->offsetEnd_ ? DumpLog::GetInstance().AddDesc("offsetEnd:true")
-                     : DumpLog::GetInstance().AddDesc("offsetEnd:false");
+    layoutInfo_->itemStart_ ? DumpLog::GetInstance().AddDesc("itemStart:true")
+                            : DumpLog::GetInstance().AddDesc("itemStart:false");
+    layoutInfo_->itemEnd_ ? DumpLog::GetInstance().AddDesc("itemEnd:true")
+                          : DumpLog::GetInstance().AddDesc("itemEnd:false");
+    layoutInfo_->offsetEnd_ ? DumpLog::GetInstance().AddDesc("offsetEnd:true")
+                            : DumpLog::GetInstance().AddDesc("offsetEnd:false");
     footer_.Upgrade() ? DumpLog::GetInstance().AddDesc("footer:true") : DumpLog::GetInstance().AddDesc("footer:false");
 
     property->GetItemMinSize().has_value()
@@ -729,31 +834,45 @@ void WaterFlowPattern::DumpAdvanceInfo()
     property->GetItemMaxSize().has_value()
         ? DumpLog::GetInstance().AddDesc("ItemMaxSize:" + property->GetItemMaxSize().value().ToString())
         : DumpLog::GetInstance().AddDesc("ItemMaxSize:null");
+    layoutInfo_->Mode() == LayoutMode::TOP_DOWN ? DumpLog::GetInstance().AddDesc("Mode:TOP_DOWN")
+                                                : DumpLog::GetInstance().AddDesc("Mode:SLIDING_WINDOW");
 
     if (sections_) {
-        DumpLog::GetInstance().AddDesc("-----------start print sections_------------");
-        std::string res = std::string("");
-        int32_t index = 0;
-        for (const auto& section : sections_->GetSectionInfo()) {
-            res.append("[section:" + std::to_string(index) + "]");
-            res.append("{ itemCount:" + std::to_string(section.itemsCount) + " },")
-                .append("{ crossCount:" + std::to_string(section.crossCount.value_or(1)) + " },")
-                .append("{ columnsGap:" + section.columnsGap.value_or(Dimension(0.0)).ToString() + " },")
-                .append("{ rowsGap:" + section.rowsGap.value_or(Dimension(0.0)).ToString() + " },")
-                .append("{ margin:[" + section.margin.value_or(MarginProperty()).ToString() + " ]}");
-            DumpLog::GetInstance().AddDesc(res);
-            res.clear();
-            index++;
-        }
-        DumpLog::GetInstance().AddDesc("-----------end print sections_------------");
+        DumpInfoAddSections();
     }
 }
 
-void WaterFlowPattern::BeforeCreateLayoutWrapper()
+void WaterFlowPattern::DumpInfoAddSections()
 {
-    for (const auto& start : sectionChangeStartPos_) {
-        OnSectionChanged(start);
+    DumpLog::GetInstance().AddDesc("-----------start print sections_------------");
+    std::string res = std::string("");
+    int32_t index = 0;
+    for (const auto& section : sections_->GetSectionInfo()) {
+        res.append("[section:" + std::to_string(index) + "]");
+        res.append("{ itemCount:" + std::to_string(section.itemsCount) + " },")
+            .append("{ crossCount:" + std::to_string(section.crossCount.value_or(1)) + " },")
+            .append("{ columnsGap:" + section.columnsGap.value_or(Dimension(0.0)).ToString() + " },")
+            .append("{ rowsGap:" + section.rowsGap.value_or(Dimension(0.0)).ToString() + " },")
+            .append("{ margin:[" + section.margin.value_or(MarginProperty()).ToString() + " ]}");
+        DumpLog::GetInstance().AddDesc(res);
+        res.clear();
+        index++;
     }
-    sectionChangeStartPos_.clear();
+    DumpLog::GetInstance().AddDesc("-----------end print sections_------------");
+}
+
+SizeF WaterFlowPattern::GetChildrenExpandedSize()
+{
+    auto viewSize = GetViewSizeMinusPadding();
+    auto axis = GetAxis();
+    const float estimatedHeight = layoutInfo_->EstimateTotalHeight();
+
+    if (axis == Axis::VERTICAL) {
+        return {viewSize.Width(), estimatedHeight};
+    }
+    if (axis == Axis::HORIZONTAL) {
+        return {estimatedHeight, viewSize.Height()};
+    }
+    return {};
 }
 } // namespace Keels::Ace::NG

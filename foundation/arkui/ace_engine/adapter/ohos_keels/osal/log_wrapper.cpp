@@ -121,6 +121,7 @@ const std::unordered_map<AceLogTag, const char*> g_DOMAIN_CONTENTS_MAP = {
     { AceLogTag::ACE_IF, "AceIf" },
     { AceLogTag::ACE_FOREACH, "AceForEach" },
     { AceLogTag::ACE_LAZY_FOREACH, "AceLazyForEach" },
+    { AceLogTag::ACE_LAZY_GRID, "AceLazyGrid" },
     { AceLogTag::ACE_GAUGE, "AceGauge" },
     { AceLogTag::ACE_HYPERLINK, "AceHyperLink" },
     { AceLogTag::ACE_ANIMATION, "AceAnimation" },

@@ -4455,4 +4455,22 @@ bool PipelineContext::CheckThreadSafe() const
     }
     return true;
 }
+
+ScopedLayout::ScopedLayout(PipelineContext* pipeline)
+{
+    if (!pipeline) {
+        return;
+    }
+    pipeline_ = pipeline;
+    isLayouting_ = pipeline_->IsLayouting();
+    pipeline_->SetIsLayouting(true);
+}
+
+ScopedLayout::~ScopedLayout()
+{
+    if (!pipeline_) {
+        return;
+    }
+    pipeline_->SetIsLayouting(isLayouting_);
+}
 } // namespace Keels::Ace::NG

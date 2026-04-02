@@ -364,6 +364,18 @@ public:
         return needOffsetLocalizedEdges_;
     }
 
+    void SetNeedLazyLayout(bool value)
+    {
+        needLazyLayout_ = true;
+    }
+
+    bool GetNeedLazyLayout() const
+    {
+        return needLazyLayout_;
+    }
+
+    void ConstraintViewPosRef(ViewPosReference& viewPosRef);
+
     void CheckPositionLocalizedEdges(TextDirection layoutDirection);
     void CheckMarkAnchorPosition(TextDirection layoutDirection);
     void CheckOffsetLocalizedEdges(TextDirection layoutDirection);
@@ -433,6 +445,7 @@ private:
 
     bool heightPercentSensitive_ = false;
     bool widthPercentSensitive_ = false;
+    bool needLazyLayout_ = false;
     bool needPositionLocalizedEdges_ = false;
     bool needMarkAnchorPosition_ = false;
     bool needOffsetLocalizedEdges_ = false;
