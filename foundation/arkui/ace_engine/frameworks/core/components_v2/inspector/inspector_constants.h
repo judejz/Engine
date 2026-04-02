@@ -585,5 +585,8 @@ ACE_FORCE_EXPORT extern const char MOVING_PHOTO_ETS_TAG[];
 
 // CustomSpanNode
 ACE_EXPORT extern const char CUSTOM_SPAN_NODE_ETS_TAG[];
+
+// LazyVGridLayout
+ACE_EXPORT extern const char LAZY_V_GRID_LAYOUT_ETS_TAG[];
 } // namespace Keels::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_INSPECTOR_CONSTANTS_H

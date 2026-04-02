@@ -72,4 +72,8 @@ void EventReport::ReportHoverStatusChange(
     int32_t foldStatus, int32_t time, bool isHoverMode, int32_t appRotation, int32_t windowMode)
 {}
 
+void EventReport::ReportScrollableErrorEvent(
+    const std::string& nodeType, ScrollableErrorType errorType, const std::string& subErrorType)
+{}
+
 } // namespace Keels::Ace

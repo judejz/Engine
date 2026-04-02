@@ -143,6 +143,14 @@ enum class VsyncExcepType { UI_VSYNC_TIMEOUT };
 
 enum class RawEventType { WARNING, FREEZE, RECOVER };
 
+enum class ScrollableErrorType {
+    GET_CHILD_FAILED = 0,
+    INTERNAL_ERROR,
+    GESTURE_MISMATCH,
+    CONTROLLER_NOT_BIND,
+    STOP_ANIMATION_TIMEOUT,
+};
+
 struct EventInfo {
     std::string eventType;
     int32_t errorType = 0;
@@ -191,6 +199,8 @@ public:
         int32_t foldStatus, int32_t time, bool isHoverMode, int32_t appRotation, int32_t windowMode);
     static void ReportPageShowMsg(
         const std::string& pageUrl, const std::string& bundleName, const std::string& pageName);
+    static void ReportScrollableErrorEvent(
+        const std::string& nodeType, ScrollableErrorType errorType, const std::string& subErrorType);
 
 private:
     static void SendEventInner(const EventInfo& eventInfo);

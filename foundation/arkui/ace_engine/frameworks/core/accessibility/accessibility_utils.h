@@ -100,6 +100,7 @@ enum class AccessibilityEventType : size_t {
     ACCESSIBILITY_FOCUS_CLEARED = 0x00010000,
     TEXT_MOVE_UNIT = 0x00020000,
     SCROLL_START = 0x01000000,
+    SCROLLING_EVENT = 0x40000003,
     UNKNOWN,
 };
 

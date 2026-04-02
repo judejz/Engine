@@ -158,6 +158,7 @@ enum AceLogTag : uint8_t {
     ACE_IF,                   // C0392B
     ACE_FOREACH,              // C0392C
     ACE_LAZY_FOREACH,         // C0392D
+    ACE_LAZY_GRID,            // C0392E
     ACE_GAUGE,                // C0392E
     ACE_HYPERLINK,            // C0392F
     ACE_ANIMATION,            // C03930
