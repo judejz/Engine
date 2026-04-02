@@ -150,7 +150,7 @@ public:
         }
 
         if (!CopyImageData(image, base, size)) {
-            delete base;
+            free(base);
             base = nullptr;
             return false;
         }
