@@ -190,7 +190,7 @@ const ArkUINodeModifiers impl = {
     nullptr, // NodeModifier::GetMenuItemModifier,
     nullptr, // NodeModifier::GetMenuModifier,
     nullptr, // NodeModifier::GetDatePickerModifier,
-    nullptr, // NodeModifier::GetWaterFlowModifier,
+    NodeModifier::GetWaterFlowModifier,
     nullptr, // NodeModifier::GetAlphabetIndexerModifier,
     nullptr, // NodeModifier::GetDataPanelModifier,
     nullptr, // NodeModifier::GetGaugeModifier,

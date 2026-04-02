@@ -563,6 +563,11 @@ public:
 
     static float GetDragStartPanDistanceThreshold();
 
+    static float GetPageCount()
+    {
+        return pageCount_;
+    }
+
     static bool IsNeedSymbol();
 
 private:
@@ -629,6 +634,7 @@ private:
     static bool aceCommercialLogEnable_;
     static bool faultInjectEnabled_;
     static bool imageFrameworkEnable_;
+    static float pageCount_;
     static std::pair<float, float> brightUpPercent_;
     static float dragStartDampingRatio_;
     static float dragStartPanDisThreshold_;
