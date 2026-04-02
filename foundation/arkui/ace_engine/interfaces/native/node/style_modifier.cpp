@@ -505,7 +505,7 @@ bool IsLeapYear(uint32_t year)
 
 bool IsValidDate(uint32_t year, uint32_t month, uint32_t day)
 {
-    if (year <= 0) {
+    if (year == 0) {
         return false;
     }
     if (month < NUM_1 || month > NUM_12) {
