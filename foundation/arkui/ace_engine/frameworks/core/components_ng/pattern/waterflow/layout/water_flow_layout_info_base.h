@@ -53,6 +53,11 @@ public:
     virtual float CalibrateOffset() = 0;
 
     /**
+     * @return estimated total content height.
+     */
+    virtual float EstimateTotalHeight() const = 0;
+
+    /**
      * @brief Get which cross-axis lane the item is in.
      *
      * @param itemIndex
@@ -87,8 +92,11 @@ public:
      * @param prevPos previous layout position.
      * @return true if current position just reached content bottom.
      */
-    virtual bool ReachEnd(float prevPos) const = 0;
+    virtual bool ReachEnd(float prevPos, bool firstLayout) const = 0;
 
+    /**
+     * @note should take unconsumed delta into account.
+     */
     virtual bool OutOfBounds() const = 0;
 
     /**
@@ -127,6 +135,10 @@ public:
     /* ========================================== */
 
     virtual void Reset() = 0;
+    virtual void ResetFooter() = 0;
+
+    virtual bool IsAtTopWithDelta() = 0;
+    virtual bool IsAtBottomWithDelta() = 0;
 
     // for compatibility
     virtual void UpdateStartIndex() {};
@@ -152,7 +164,7 @@ public:
      * @brief Get the Segment index of a FlowItem
      *
      * @param itemIdx
-     * @return segment index.
+     * @return segment index, guaranteed within range [0, total sections).
      */
     int32_t GetSegment(int32_t itemIdx) const;
 
@@ -160,6 +172,17 @@ public:
     inline int32_t NodeIdx(int32_t idx) const
     {
         return idx + footerIndex_ + 1;
+    }
+
+    /**
+     * @brief obtain true total number of FlowItems by filtering out the footer node.
+     */
+    inline int32_t ItemCnt(int32_t childrenCount) const
+    {
+        if (footerIndex_ == childrenCount - 1) {
+            return childrenCount - 1;
+        }
+        return childrenCount - footerIndex_ - 1;
     }
 
     /**
@@ -173,8 +196,11 @@ public:
         const std::vector<WaterFlowSections::Section>& sections, const ScaleProperty& scale, float percentWidth);
 
     virtual void NotifyDataChange(int32_t index, int32_t count) = 0;
+    virtual void NotifySectionChange(int32_t index) = 0;
     virtual void InitSegmentsForKeepPositionMode(const std::vector<WaterFlowSections::Section>& sections,
         const std::vector<WaterFlowSections::Section>& prevSections, int32_t start) = 0;
+
+    void UpdateDefaultCachedCount();
 
     bool itemStart_ = false;
     /**
@@ -183,6 +209,7 @@ public:
      */
     bool itemEnd_ = false;
     bool offsetEnd_ = false; // last item's bottom is in viewport
+    bool isDataValid_ = true;
 
     Axis axis_ = Axis::VERTICAL;
 
@@ -201,12 +228,16 @@ public:
     float storedOffset_ = 0.0f;
     float restoreOffset_ = 0.0f;
 
+    float expandHeight_ = 0.0f;
+
     // Stores the tail item index of each segment.
     std::vector<int32_t> segmentTails_;
     // K: item index; V: corresponding segment index
     mutable std::unordered_map<int32_t, int32_t> segmentCache_;
     // margin of each segment
     std::vector<PaddingPropertyF> margins_;
+    // default cached count
+    int32_t defCachedCount_ = 1;
 
     ACE_DISALLOW_COPY_AND_MOVE(WaterFlowLayoutInfoBase);
 };

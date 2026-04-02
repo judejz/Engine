@@ -18,7 +18,6 @@
 
 #include "core/components_ng/pattern/waterflow/layout/top_down/water_flow_layout_info.h"
 #include "core/components_ng/pattern/waterflow/layout/water_flow_layout_algorithm_base.h"
-#include "core/components_ng/pattern/waterflow/water_flow_layout_property.h"
 
 namespace Keels::Ace::NG {
 // inherited by SegmentedLayout and SWLayout
@@ -26,6 +25,12 @@ class WaterFlowSegmentLayoutBase : public WaterFlowLayoutBase {
     DECLARE_ACE_TYPE(WaterFlowSegmentLayoutBase, WaterFlowLayoutBase);
 
 protected:
+    void InitEnv(LayoutWrapper* host)
+    {
+        wrapper_ = host;
+        props_ = DynamicCast<WaterFlowLayoutProperty>(host->GetLayoutProperty());
+    }
+
     /**
      * @brief init member variables for segmented WaterFlow with section info.
      *
@@ -37,11 +42,22 @@ protected:
         const std::vector<PaddingPropertyF>& margins, const SizeF& frameSize);
 
     /**
-     * @brief Check if Sections info align with actual children
+     * @brief Check if Sections info align with actual children and if internal data structures are consistent.
      */
-    static bool IsDataValid(const RefPtr<WaterFlowLayoutInfoBase>& info, int32_t childrenCnt);
+    static bool IsSectionValid(const RefPtr<WaterFlowLayoutInfoBase>& info, int32_t childrenCnt);
+
+    /**
+     * @return true if the item is a cache item outside viewport.
+     */
+    inline bool IsCache(const RefPtr<WaterFlowLayoutInfoBase>& info, int32_t itemIdx) const
+    {
+        return !props_->GetShowCachedItemsValue(false) && (itemIdx < info->startIndex_ || itemIdx > info->endIndex_);
+    }
+
+    virtual void MeasureLazyChild(int32_t startIdx, int32_t endIdx) const = 0;
 
     LayoutWrapper* wrapper_ {};
+    RefPtr<WaterFlowLayoutProperty> props_;
     Axis axis_ = Axis::VERTICAL;
     // [segmentIdx, [crossIdx, item's width]]
     std::vector<std::vector<float>> itemsCrossSize_;
@@ -62,10 +78,7 @@ public:
 
     void Layout(LayoutWrapper* layoutWrapper) override;
 
-    void SetCanOverScroll(bool value) override
-    {
-        overScroll_ = value;
-    }
+    bool PreloadItem(LayoutWrapper* host, int32_t itemIdx, int64_t deadline) override;
 
 private:
     /**
@@ -76,12 +89,22 @@ private:
     void Init(const SizeF& frameSize);
 
     /**
+     * @brief check if any items in view have changed height.
+     *
+     * @return index of the first dirty item. -1 if no dirty item found.
+     */
+    int32_t CheckDirtyItem() const;
+
+    /**
      * @brief init regular WaterFlow with a single segment.
      *
      * @param frameSize
      */
     void RegularInit(const SizeF& frameSize);
     void InitFooter(float crossSize);
+    void UpdateFooterState();
+    float MeasureFooter() const;
+    void LayoutFooter(const OffsetF& padding, bool isReverse);
 
     /**
      * @brief Measure self after measuring children. Only when pre-measure failed.
@@ -108,20 +131,21 @@ private:
      * If user has defined a size for any FlowItem, use that size instead of calling child->Measure.
      *
      * @param targetIdx index of the last FlowItem to measure.
+     * @param cacheDeadline when called during a cache layout, return early if deadline is reached.
+     * @param force explicitly measure items even if their heights are user-defined.
      */
-    void MeasureToTarget(int32_t targetIdx);
+    void MeasureToTarget(int32_t targetIdx, std::optional<int64_t> cacheDeadline, bool force = false);
 
     /**
      * @brief Helper to measure a single FlowItems.
      *
-     * @param props LayoutProps.
      * @param idx index of the FlowItem.
      * @param crossIdx column (when vertical) index of the target FlowItem.
      * @param userDefMainSize user-defined main-axis size of the FlowItem.
      * @return LayoutWrapper of the FlowItem.
      */
     RefPtr<LayoutWrapper> MeasureItem(
-        const RefPtr<WaterFlowLayoutProperty>& props, int32_t idx, int32_t crossIdx, float userDefMainSize) const;
+        int32_t idx, std::pair<int32_t, float> position, float userDefMainSize, bool isCache) const;
 
     /**
      * @brief Layout a FlowItem at [idx].
@@ -150,18 +174,21 @@ private:
      */
     float SolveJumpOffset(const WaterFlowLayoutInfo::ItemInfo& item) const;
 
+    void SyncPreloadItem(LayoutWrapper* host, int32_t itemIdx) override;
+
+    void MeasureLazyChild(int32_t startIdx, int32_t endIdx) const override;
+
     RefPtr<WaterFlowSections> sections_;
 
     // WaterFlow node's main-axis length
     float mainSize_ = 0.0f;
+    float footerMainSize_ = 0.0f;
+    float footerMainStartPos_ = 0.0f;
 
     // offset to apply after a ResetAndJump
-    float postJumpOffset_ = 0.0f;
+    std::optional<float> postJumpOffset_;
 
     RefPtr<WaterFlowLayoutInfo> info_;
-
-    // true if WaterFlow can be overScrolled
-    bool overScroll_ = false;
 
     ACE_DISALLOW_COPY_AND_MOVE(WaterFlowSegmentedLayout);
 };

@@ -1116,6 +1116,17 @@ private:
     std::list<WeakPtr<FrameNode>> changedNodes_;
     bool isFirstRootLayout_ = true;
     bool isFirstFlushMessages_ = true;
+    friend class ScopedLayout;
+};
+
+class ACE_FORCE_EXPORT ScopedLayout final {
+public:
+    explicit ScopedLayout(PipelineContext* pipeline);
+    ~ScopedLayout();
+
+private:
+    PipelineContext* pipeline_ = nullptr;
+    bool isLayouting_ = false;
 };
 } // namespace Keels::Ace::NG
 

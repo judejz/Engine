@@ -29,6 +29,7 @@
 #ifdef NAVIGATION_SUPPORTED
 #include "core/components_ng/pattern/navigation/nav_bar_pattern.h"
 #endif
+#include "core/components_ng/pattern/scrollable/scrollable_paint_method.h"
 #include "core/components_ng/pattern/overlay/sheet_presentation_pattern.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/scroll/inner/scroll_bar.h"
@@ -80,6 +81,8 @@ public:
     }
 
     RefPtr<PaintProperty> CreatePaintProperty() override;
+    void CreateAnalyzerOverlay(const RefPtr<FrameNode> node);
+    void UpdateFadingEdge(const RefPtr<ScrollablePaintMethod>& paint);
 
     void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
     void OnWindowHide() override;
@@ -120,6 +123,18 @@ public:
     }
     virtual bool IsAtTop() const = 0;
     virtual bool IsAtBottom() const = 0;
+    virtual bool IsAtTopWithDelta() const
+    {
+        return IsAtTop();
+    }
+    virtual bool IsAtBottomWithDelta() const
+    {
+        return IsAtBottom();
+    }
+    virtual bool IsFadingBottom() const
+    {
+        return !IsAtBottom();
+    }
     virtual bool OutBoundaryCallback()
     {
         return IsOutOfBoundary();
@@ -130,14 +145,23 @@ public:
         return false;
     }
 
+    virtual void OnTouchDown(const TouchEventInfo& info);
+
     void AddScrollEvent();
     RefPtr<ScrollableEvent> GetScrollableEvent()
     {
         return scrollableEvent_;
     }
+    RefPtr<Scrollable> GetScrollable()
+    {
+        CHECK_NULL_RETURN(scrollableEvent_, nullptr);
+        return scrollableEvent_->GetScrollable();
+    }
     virtual bool OnScrollCallback(float offset, int32_t source);
     virtual void OnScrollStartCallback();
     virtual void FireOnScrollStart();
+    virtual void FireOnReachStart(const OnReachEvent& onReachStart) {}
+    virtual void FireOnReachEnd(const OnReachEvent& onReachEnd) {}
     bool ScrollableIdle()
     {
         return !scrollableEvent_ || scrollableEvent_->Idle();
@@ -362,6 +386,14 @@ public:
         }
         return canOverScroll;
     }
+    bool CanOverScrollStart(int32_t source)
+    {
+        return CanOverScroll(source) && GetEffectEdge() != EffectEdge::END;
+    }
+    bool CanOverScrollEnd(int32_t source)
+    {
+        return CanOverScroll(source) && GetEffectEdge() != EffectEdge::START;
+    }
     void MarkSelectedItems();
     bool ShouldSelectScrollBeStopped();
     void UpdateMouseStart(float offset);
@@ -484,11 +516,16 @@ public:
     {
         return Rect();
     };
+    virtual int32_t GetItemIndex(double x, double y) const
+    {
+        return -1;
+    }
 
-    void SetEdgeEffect(EdgeEffect edgeEffect, bool alwaysEnabled)
+    void SetEdgeEffect(EdgeEffect edgeEffect, bool alwaysEnabled, EffectEdge effectEdge = EffectEdge::ALL)
     {
         edgeEffect_ = edgeEffect;
         edgeEffectAlwaysEnabled_ = alwaysEnabled;
+        effectEdge_ = effectEdge;
     }
 
     EdgeEffect GetEdgeEffect()
@@ -499,6 +536,11 @@ public:
     bool GetAlwaysEnabled() const
     {
         return edgeEffectAlwaysEnabled_;
+    }
+
+    EffectEdge GetEffectEdge() const
+    {
+        return effectEdge_;
     }
 
     void SetAlwaysEnabled(bool alwaysEnabled)
@@ -556,7 +598,7 @@ public:
         return children;
     }
     void InitScrollBarGestureEvent();
-    void ScrollPage(
+    virtual void ScrollPage(
         bool reverse, bool smooth = false, AccessibilityScrollType scrollType = AccessibilityScrollType::SCROLL_FULL);
 
     void PrintOffsetLog(AceLogTag tag, int32_t id, double finalOffset);
@@ -618,6 +660,12 @@ public:
         hotZoneScrollCallback_ = func;
     }
 
+    virtual SizeF GetChildrenExpandedSize()
+    {
+        return SizeF();
+    }
+    SizeF GetViewSizeMinusPadding();
+
     virtual void SetAccessibilityAction();
 
     void SetUseTotalOffset(bool useTotalOffset)
@@ -657,10 +705,21 @@ protected:
     }
 
     virtual void FireOnScroll(float finalOffset, OnScrollEvent& onScroll) const;
+    void FireObserverOnTouch(const TouchEventInfo& info);
+    void FireObserverOnReachStart();
+    void FireObserverOnReachEnd();
+    void FireObserverOnScrollStart();
+    void FireObserverOnScrollStop();
+    void FireObserverOnDidScroll(float finalOffset);
 
     virtual void OnScrollStop(const OnScrollStopEvent& onScrollStop);
 
     float FireOnWillScroll(float offset) const;
+
+    bool IsBackToTopRunning() const
+    {
+        return isBackToTopRunning_;
+    }
 
     // select with mouse
     struct ItemSelectedStatus {
@@ -868,7 +927,12 @@ private:
 
     EdgeEffect edgeEffect_ = EdgeEffect::NONE;
     bool edgeEffectAlwaysEnabled_ = false;
+    EffectEdge effectEdge_ = EffectEdge::ALL;
+    bool isBackToTopRunning_ = false;
     bool needLinked_ = true;
+    bool prevHasFadingEdge_ = false;
+    float startPercent_ = 0.0f;
+    float endPercent_ = 1.0f;
 
     RefPtr<NodeAnimatablePropertyFloat> springOffsetProperty_;
     RefPtr<NodeAnimatablePropertyFloat> curveOffsetProperty_;
