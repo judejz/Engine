@@ -110,6 +110,6 @@ ohos_shared_library("libkeels_debugger") {
   } else {
     assert(false, "Unsupported target_os: $target_os")
   }
-  part_name = "debugger"
+  part_name = "keels"
   subsystem_name = "arkui"
 }

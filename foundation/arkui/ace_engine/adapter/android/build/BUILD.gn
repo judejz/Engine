@@ -71,6 +71,9 @@ group("ace_packages") {
     "$ark_toolchain_path/tooling:libark_ecma_debugger",
   ]
 
+  # include keels debugger shared library
+  deps += [ "//foundation/appframework/debugger:libkeels_debugger" ]
+
   # deps += components_modules
   if (defined(use_components_lib) && use_components_lib) {
     deps += component_plugin_modules
