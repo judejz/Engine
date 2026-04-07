@@ -128,6 +128,12 @@ def main():
     _, _, missing_packages = check_build_requried_packages(
         check_result[1], check=True)
 
+    script_path = os.path.realpath(__file__)
+    script_dir = os.path.dirname(script_path)
+    grpc_repo_path = os.path.join(script_dir, '../../third_party/grpc')
+    if not os.path.isdir(grpc_repo_path):
+        raise FileNotFoundError(f"The repository directory does not exist: {grpc_repo_path}")
+
     if (len(missing_packages) == 0):
         return 0
     else:
