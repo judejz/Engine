@@ -66,8 +66,7 @@ bool GetSystemCurrentTime(struct tm* curTime)
     }
 
     auto tt = system_clock::to_time_t(system_clock::now());
-    struct tm* timeResult = nullptr;
-    timeResult = localtime_r(&tt, curTime);
+    struct tm* timeResult = localtime_r(&tt, curTime);
     return (timeResult != nullptr);
 }
 
