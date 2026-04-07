@@ -1,0 +1,169 @@
+# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/ohos.gni")
+import("//foundation/arkui/ace_engine/ace_config.gni")
+
+template("cmake_project_build") {
+  _target_name = target_name
+  source_dir = invoker.source_dir
+  cmake_build_tools = "Ninja"
+  if (defined(invoker.cmake_build_tools)) {
+    cmake_build_tools = invoker.cmake_build_tools
+  }
+
+  cmake_args = []
+  if (defined(invoker.cmake_args)) {
+    cmake_args += invoker.cmake_args
+  }
+  cmake_build_type = "MinSizeRel"
+  if (defined(invoker.cmake_build_type)) {
+    cmake_build_type = invoker.cmake_build_type
+  }
+
+  build_dir = "$target_out_dir/cmake_build"
+  if (defined(invoker.build_dir)) {
+    build_dir = "$target_out_dir/" + invoker.build_dir
+  }
+  install_dir = "$target_out_dir/cmake_install"
+  if (defined(invoker.install_dir)) {
+    install_dir = "$target_out_dir/" + invoker.install_dir
+  }
+  output_lib = []
+  if (defined(invoker.output_lib)) {
+    output_lib += invoker.output_lib
+  }
+  output_exe = []
+  if (defined(invoker.output_exe)) {
+    output_exe += invoker.output_exe
+  }
+
+  common_args = []
+  if (defined(invoker.cmake_path)) {
+    common_args += [
+      "--cmake-binary-path",
+      invoker.cmake_path,
+    ]
+  }
+
+  output = []
+  foreach(lib, output_lib) {
+    output += [ "$install_dir/lib/${lib}" ]
+  }
+  foreach(exe, output_exe) {
+    output += [ "$install_dir/bin/${exe}" ]
+  }
+
+  action("cmake_config_${_target_name}") {
+    deps = []
+    if (defined(invoker.deps)) {
+      deps += invoker.deps
+    }
+    script = "scripts/cmake_wrapper.py"
+    args = common_args
+    args += [
+      "-S",
+      rebase_path(source_dir, root_build_dir),
+      "-B",
+      rebase_path(build_dir, root_build_dir),
+      "-G",
+      cmake_build_tools,
+      "-DCMAKE_INSTALL_PREFIX=" + rebase_path(install_dir, root_build_dir),
+      "-DCMAKE_BUILD_TYPE=" + cmake_build_type,
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+    ]
+    args += cmake_args
+    outputs = [
+      "$build_dir/CMakeCache.txt",
+      "$build_dir/CMakeFiles",
+    ]
+  }
+
+  config("${_target_name}_config") {
+    libs = output
+    include_dirs = [ "$install_dir/include" ]
+  }
+
+  action(_target_name) {
+    public_configs = [ ":${_target_name}_config" ]
+    deps = [ ":cmake_config_${_target_name}" ]
+    script = "scripts/cmake_wrapper.py"
+    args = common_args
+    args += [
+      "--build",
+      rebase_path(build_dir, root_build_dir),
+      "--config",
+      cmake_build_type,
+      "--target",
+      "install",
+    ]
+    outputs = output
+  }
+}
+
+template("grpc_proto_generate") {
+  _target_name = target_name
+  proto_files = invoker.proto_files
+  gen_dir = "$target_gen_dir/proto/" + invoker.gen_dir
+  generated_sources = []
+
+  foreach(proto_file, proto_files) {
+    proto_base = get_path_info(proto_file, "name")
+
+    current_generated_sources = [
+      "$gen_dir/${proto_base}.grpc.pb.cc",
+      "$gen_dir/${proto_base}.grpc.pb.h",
+      "$gen_dir/${proto_base}.pb.cc",
+      "$gen_dir/${proto_base}.pb.h",
+    ]
+    generated_sources += current_generated_sources
+
+    action("generate_grpc_proto_${proto_base}") {
+      script = "//foundation/appframework/debugger/scripts/protoc_wrapper.py"
+      args = [
+        "--output-dir=" + rebase_path(gen_dir, root_build_dir),
+        "--proto-file=" + rebase_path(proto_file, root_build_dir),
+        "--lite",
+      ]
+      if (defined(invoker.protoc_path)) {
+        args += [ "--protoc-binary-path=" + invoker.protoc_path ]
+      }
+      deps = []
+      if (defined(invoker.deps)) {
+        deps += invoker.deps
+      }
+      if (defined(invoker.host_deps)) {
+        deps += invoker.host_deps
+      }
+      inputs = [ proto_file ]
+      outputs = current_generated_sources
+    }
+  }
+
+  ohos_source_set(_target_name) {
+    sources = generated_sources
+    public_configs = [ ":${_target_name}_config" ]
+    deps = []
+    if (defined(invoker.deps)) {
+      deps += invoker.deps
+    }
+    foreach(proto_file, proto_files) {
+      proto_base = get_path_info(proto_file, "name")
+      deps += [ ":generate_grpc_proto_${proto_base}" ]
+    }
+  }
+
+  config("${_target_name}_config") {
+    include_dirs = [ gen_dir ]
+  }
+}

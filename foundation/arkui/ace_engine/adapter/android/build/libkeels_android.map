@@ -57,6 +57,7 @@
       "Keels::AppExecFwk::AbilityDelegator::GetUIContent(int)";
       Keels::Ace::LogWrapper::*;
       "Keels::Ace::SystemProperties::GetDebugEnabled()";
+      Keels::CJEnvironment::DumpCjHeap*;
     };
   local:
     *;

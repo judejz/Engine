@@ -1,0 +1,43 @@
+/*
+ * Copyright (c) 2026 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/*
+ * Consistency Notice:
+ * The corresponding Proto files in the engine and devtools repositories are identical and must be kept in sync at all times.
+ * - Engine repo file: https://gitcode.com/CJMP/Engine/tree/main/foundation/appframework/debugger/proto/debugger.proto
+ * - Devtools repo file: https://gitcode.com/CJMP/DevTools/tree/main/cpp/proto/debugger.proto
+ *
+ * IMPORTANT: Any modification to either file MUST be synchronized to the other immediately.
+ * Inconsistent content between the two repositories will cause interface parsing errors,
+ * data interaction failures, or version compatibility issues.
+ */
+syntax = "proto3";
+
+package debugger;
+
+service ConnectionService { rpc CheckConnection(Empty) returns (Empty); }
+
+message Empty {}
+
+service HeapDumpService {
+  rpc DumpHeap(HeapDumpRequest) returns (stream HeapDumpMessage);
+}
+
+message HeapDumpRequest {}
+
+message HeapDumpMessage {
+  bytes data = 1;
+  uint32 size = 2;
+}
