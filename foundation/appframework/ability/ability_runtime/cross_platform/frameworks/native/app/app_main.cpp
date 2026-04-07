@@ -34,6 +34,7 @@
 #include "hilog.h"
 #include "runtime.h"
 #include "stage_asset_provider.h"
+#include "app_debugger.h"
 
 #include "base/log/ace_trace.h"
 #include "base/utils/string_utils.h"
@@ -75,6 +76,7 @@ AppMain::AppMain()
 {
     runner_ = AppExecFwk::EventRunner::Current();
     eventHandler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
+    AppDebugger::GetInstance().InitAppDebugger();
 }
 
 AppMain::~AppMain() {}

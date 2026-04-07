@@ -52,6 +52,7 @@ public:
     bool StartRuntime();
     void StopRuntime();
     void RegisterCJUncaughtExceptionHandler(const CJUncaughtExceptionInfo& handle);
+
     bool IsUISchedulerStarted()
     {
         return isUISchedulerStarted_;
@@ -77,6 +78,8 @@ public:
     bool StartDebugger();
     bool PostTask(TaskFuncType task);
     bool HasHigherPriorityTask();
+    void DumpHeapSnapshot(int fd);
+    static void DumpCjHeap(int fd);
 
     static const char* cjAppNSName;
     static const char* cjSDKNSName;

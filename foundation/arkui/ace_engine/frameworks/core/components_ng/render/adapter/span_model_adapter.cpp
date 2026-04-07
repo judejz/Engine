@@ -76,7 +76,6 @@ RefPtr<SpanItem> SpanModelNG::CreateSpanItem(Keels_ArkUI_SpanItem* item)
         case Rosen::LINE_THROUGH:
             decoration = TextDecoration::LINE_THROUGH;
             break;
-            break;
     }
     UPDATE_SPAN_FONT_STYLE_ITEM(spanItem, TextDecoration, decoration);
     UPDATE_SPAN_FONT_STYLE_ITEM(
