@@ -2409,6 +2409,11 @@ bool FFIOHOSAceFrameworkRequestFocus(const char* inspectorKey)
     return result;
 }
 
+void FfiOHOSAceFrameworkViewAbstractSetDraggable(bool value)
+{
+    ViewAbstractModel::GetInstance()->SetDraggable(value);
+}
+
 void FfiOHOSAceFrameworkViewAbstractSetDragPreviewWithBuilder(void (*builder)())
 {
     NG::DragDropInfo dragPreviewInfo;
@@ -2964,7 +2969,7 @@ extern "C" void FfiOHOSAceFrameworkViewAbstractBindContextMenuOption(
         static_cast<Keels::Ace::ResponseType>(responseType), buildFunc, menuParam, previewBuildFunc);
 }
 
-uint32_t FFIOHOSAceFrameworkBlendColor(uint32_t color, uint32_t overlayColor)
+extern "C" uint32_t FFIOHOSAceFrameworkBlendColor(uint32_t color, uint32_t overlayColor)
 {
     return Color(color).BlendColor(Color(overlayColor)).GetValue();
 }
