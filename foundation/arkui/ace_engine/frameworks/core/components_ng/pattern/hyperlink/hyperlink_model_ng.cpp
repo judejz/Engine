@@ -65,6 +65,11 @@ void HyperlinkModelNG::Create(const std::string& address, const std::string& con
     SetDraggable(draggable);
 }
 
+void HyperlinkModelNG::Pop()
+{
+    ViewStackProcessor::GetInstance()->PopContainer();
+}
+
 void HyperlinkModelNG::SetColor(const Color& value)
 {
     ACE_UPDATE_LAYOUT_PROPERTY(HyperlinkLayoutProperty, TextColor, value);
