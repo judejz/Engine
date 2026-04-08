@@ -1820,6 +1820,93 @@ bool FFIOHOSAceFrameworkRequestFocus(const char* inspectorKey)
     return result;
 }
 
+void FfiOHOSAceFrameworkViewAbstractSetDraggable(bool value)
+{
+    ViewAbstractModel::GetInstance()->SetDraggable(value);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetDragPreviewWithBuilder(void (*builder)())
+{
+    NG::DragDropInfo dragPreviewInfo;
+    auto buildFunc = CJLambda::Create(builder);
+    RefPtr<AceType> customNode;
+    {
+        ViewStackModel::GetInstance()->NewScope();
+        buildFunc();
+        customNode = ViewStackModel::GetInstance()->Finish();
+    }
+    dragPreviewInfo.customNode = AceType::DynamicCast<NG::UINode>(customNode);
+    ViewAbstractModel::GetInstance()->SetDragPreview(dragPreviewInfo);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetDragPreviewWithDragItemInfo(CJDragItemInfo value)
+{
+    NG::DragDropInfo dragPreviewInfo;
+    if (value.builder == nullptr) {
+        dragPreviewInfo.customNode = nullptr;
+    } else {
+        auto buildFunc = CJLambda::Create(value.builder);
+        RefPtr<AceType> customNode;
+        {
+            ViewStackModel::GetInstance()->NewScope();
+            buildFunc();
+            customNode = ViewStackModel::GetInstance()->Finish();
+        }
+        dragPreviewInfo.customNode = AceType::DynamicCast<NG::UINode>(customNode);
+    }
+    dragPreviewInfo.pixelMap = nullptr;
+    dragPreviewInfo.extraInfo = value.extraInfo ? std::string(value.extraInfo) : std::string();
+    ViewAbstractModel::GetInstance()->SetDragPreview(dragPreviewInfo);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetDragPreviewWithString(const char* value)
+{
+    NG::DragDropInfo dragPreviewInfo;
+    dragPreviewInfo.inspectorId = value ? std::string(value) : std::string();
+    ViewAbstractModel::GetInstance()->SetDragPreview(dragPreviewInfo);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetBorderImageWithString(const char* source, CBorderImageOption option)
+{
+    RefPtr<BorderImage> borderImage = AceType::MakeRefPtr<BorderImage>();
+    uint8_t imageBorderBitsets = 0;
+    borderImage->SetSrc(source ? std::string(source) : std::string());
+    imageBorderBitsets |= BorderImage::SOURCE_BIT;
+    ParseBorderImageParam(borderImage, imageBorderBitsets, option);
+    ViewAbstractModel::GetInstance()->SetBorderImage(borderImage, imageBorderBitsets);
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetBorderImageWithLinearGradient(
+    LinearGradientParam source, CBorderImageOption option)
+{
+    RefPtr<BorderImage> borderImage = AceType::MakeRefPtr<BorderImage>();
+    uint8_t imageBorderBitsets = 0;
+    NG::Gradient lineGradient;
+    NewCjLinearGradient(source, lineGradient);
+    ViewAbstractModel::GetInstance()->SetBorderImageGradient(lineGradient);
+    imageBorderBitsets |= BorderImage::GRADIENT_BIT;
+    ParseBorderImageParam(borderImage, imageBorderBitsets, option);
+    ViewAbstractModel::GetInstance()->SetBorderImage(borderImage, imageBorderBitsets);
+}
+
+void FfiOHOSAceFrameworkViewAbstractbindSheetParamV2(bool isShow, void (*builder)(), ...)
+{
+    // Fallback shim: keep symbol/ABI available on branches that do not yet carry full Sheet V2 structs.
+    // Reuse v1 bind path with default options.
+    CJSheetOptions option {};
+    FfiOHOSAceFrameworkViewAbstractbindSheetParam(isShow, builder, option);
+}
+
+void FfiOHOSAceFrameworkViewAbstractHitTestBehavior(int32_t hitTestMode)
+{
+    ViewAbstractModel::GetInstance()->SetHitTestMode(static_cast<NG::HitTestMode>(hitTestMode));
+}
+
+void FFIOHOSAceFrameworkMonopolizeEvents(bool monopolize)
+{
+    ViewAbstractModel::GetInstance()->SetMonopolizeEvents(monopolize);
+}
+
 void ParseModalTransition(uint32_t transVal, NativeOptionUInt32 bgColor, NG::ModalStyle& modalStyle)
 {
     modalStyle.modalTransition = NG::ModalTransition::DEFAULT;
@@ -2057,4 +2144,244 @@ void ParseVectorStringPtr(VectorStringPtr vecContent, std::vector<DimensionRect>
     }
 }
 
+void ParseContentPreviewAnimationOptionsParam(NativeOptionCallBack preview,
+    NativeOptionCJContextMenuAnimationOptions previewAnimationOptions, NG::MenuParam& menuParam,
+    std::function<void()>& previewBuildFunc)
+{
+    // Parse preview
+    if (preview.hasValue) {
+        menuParam.previewMode = MenuPreviewMode::CUSTOM;
+        previewBuildFunc = CJLambda::Create(preview.value);
+    } else {
+        menuParam.previewMode = MenuPreviewMode::NONE;
+        previewBuildFunc = ([]() -> void {});
+    }
+    if (previewAnimationOptions.hasValue) {
+        CJContextMenuAnimationOptions animationOptions = previewAnimationOptions.value;
+        menuParam.previewAnimationOptions.scaleFrom = -1.0f;
+        menuParam.previewAnimationOptions.scaleTo = -1.0f;
+        if (animationOptions.scaleFrom.hasValue) {
+            double scaleFromVal = animationOptions.scaleFrom.value;
+            double scaleToVal = animationOptions.scaleTo.value;
+            menuParam.previewAnimationOptions.scaleFrom = LessOrEqual(scaleFromVal, 0.0) ? -1.0f : scaleFromVal;
+            menuParam.previewAnimationOptions.scaleTo = LessOrEqual(scaleToVal, 0.0) ? -1.0f : scaleToVal;
+        }
+        menuParam.hasPreviewTransitionEffect = false;
+        if (animationOptions.transition.hasValue) {
+            menuParam.hasPreviewTransitionEffect = true;
+            auto nativeTransitionEffect = FFIData::GetData<NativeTransitionEffect>(animationOptions.transition.value);
+            if (nativeTransitionEffect) {
+                menuParam.previewTransition = nativeTransitionEffect->effect;
+            }
+        }
+        if (menuParam.previewMode != MenuPreviewMode::CUSTOM || menuParam.hasPreviewTransitionEffect ||
+            menuParam.hasTransitionEffect ||
+            menuParam.contextMenuRegisterType == NG::ContextMenuRegisterType::CUSTOM_TYPE) {
+            return;
+        }
+        menuParam.hoverImageAnimationOptions.scaleFrom = -1.0f;
+        menuParam.hoverImageAnimationOptions.scaleTo = -1.0f;
+        menuParam.isShowHoverImage = false;
+        if (animationOptions.hoverScaleFrom.hasValue) {
+            double hoverScaleFromVal = animationOptions.hoverScaleFrom.value;
+            double hoverScaleToVal = animationOptions.hoverScaleTo.value;
+            menuParam.hoverImageAnimationOptions.scaleFrom =
+                LessOrEqual(hoverScaleFromVal, 0.0) ? -1.0f : hoverScaleFromVal;
+            menuParam.hoverImageAnimationOptions.scaleTo =
+                LessOrEqual(hoverScaleToVal, 0.0) ? -1.0f : hoverScaleToVal;
+            menuParam.isShowHoverImage = true;
+        }
+    }
+}
+
+void ParseMenuCallback(NativeOptionCallBack onAppear, NativeOptionCallBack onDisappear,
+    NativeOptionCallBack aboutToAppear, NativeOptionCallBack aboutToDisappear, NG::MenuParam& menuParam)
+{
+    // Parse onAppear
+    std::function<void()> onAppearCallback;
+    if (onAppear.hasValue) {
+        onAppearCallback = CJLambda::Create(onAppear.value);
+        menuParam.onAppear = std::move(onAppearCallback);
+    }
+    // Parse onDisappear
+    std::function<void()> onDisappearCallback;
+    if (onDisappear.hasValue) {
+        onDisappearCallback = CJLambda::Create(onDisappear.value);
+        menuParam.onDisappear = std::move(onDisappearCallback);
+    }
+    // Parse aboutToAppear
+    std::function<void()> aboutToAppearCallback;
+    if (aboutToAppear.hasValue) {
+        aboutToAppearCallback = CJLambda::Create(aboutToAppear.value);
+        menuParam.aboutToAppear = std::move(aboutToAppearCallback);
+    }
+    // Parse aboutToDisappear
+    std::function<void()> aboutToDisappearCallback;
+    if (aboutToDisappear.hasValue) {
+        aboutToDisappearCallback = CJLambda::Create(aboutToDisappear.value);
+        menuParam.aboutToDisappear = std::move(aboutToDisappearCallback);
+    }
+}
+
+// Parse transition
+void ParseMenuTransition(NativeOptionInt64 transition, NG::MenuParam& menuParam)
+{
+    menuParam.hasTransitionEffect = false;
+    if (transition.hasValue) {
+        auto nativeTransitionEffect = FFIData::GetData<NativeTransitionEffect>(transition.value);
+        if (nativeTransitionEffect) {
+            menuParam.hasTransitionEffect = true;
+            menuParam.transition = nativeTransitionEffect->effect;
+        }
+    }
+}
+
+void ParseMenuArrowParam(bool enableArrow, NativeLength arrowOffset, NG::MenuParam& menuParam)
+{
+    // Parse enableArrow
+    menuParam.enableArrow = enableArrow;
+    // Parse arrowOffsetDime
+    menuParam.arrowOffset = Dimension(arrowOffset.value, static_cast<DimensionUnit>(arrowOffset.unitType));
+    // if enableArrow is true and placement not set, set placement default value to top.
+    if (menuParam.enableArrow.has_value() && !menuParam.placement.has_value() && menuParam.enableArrow.value()) {
+        menuParam.placement = Placement::TOP;
+    }
+}
+
+// Parse borderRadius
+void ParseMenuBorderRadius(NativeOptionRadius borderRadius, NG::MenuParam& menuParam)
+{
+    if (borderRadius.hasValue) {
+        NativeBorderRadiuses nativeBorderRadiuses = borderRadius.value;
+        NG::BorderRadiusProperty radius;
+        CalcDimension topLeft(
+            nativeBorderRadiuses.topLeftRadiuses, static_cast<DimensionUnit>(nativeBorderRadiuses.topLeftUnit));
+        CalcDimension topRight(
+            nativeBorderRadiuses.topRightRadiuses, static_cast<DimensionUnit>(nativeBorderRadiuses.topRightUnit));
+        CalcDimension bottomLeft(
+            nativeBorderRadiuses.bottomLeftRadiuses, static_cast<DimensionUnit>(nativeBorderRadiuses.bottomLeftUnit));
+        CalcDimension bottomRight(
+            nativeBorderRadiuses.bottomRightRadiuses,
+            static_cast<DimensionUnit>(nativeBorderRadiuses.bottomRightUnit));
+        radius.radiusTopLeft = topLeft;
+        radius.radiusTopRight = topRight;
+        radius.radiusBottomLeft = bottomLeft;
+        radius.radiusBottomRight = bottomRight;
+        radius.multiValued = true;
+        menuParam.borderRadius = radius;
+    }
+}
+
+// Parse layoutRegionMargin
+void ParseMenuLayoutRegionMarginParam(NativeOptionMargin layoutRegionMargin, NG::MenuParam& menuParam)
+{
+    if (layoutRegionMargin.hasValue) {
+        NativeMargin margin = layoutRegionMargin.value;
+        NG::PaddingProperty margins;
+        Dimension top(margin.top, static_cast<DimensionUnit>(margin.topUnit));
+        Dimension left(margin.left, static_cast<DimensionUnit>(margin.leftUnit));
+        Dimension right(margin.right, static_cast<DimensionUnit>(margin.rightUnit));
+        Dimension bottom(margin.bottom, static_cast<DimensionUnit>(margin.bottomUnit));
+        margins.top = NG::CalcLength(top);
+        margins.left = NG::CalcLength(left);
+        margins.right = NG::CalcLength(right);
+        margins.bottom = NG::CalcLength(bottom);
+        menuParam.layoutRegionMargin = margins;
+    }
+}
+
+void ParseMenuParam(CJMenuOptions options, NG::MenuParam& menuParam, std::function<void()>& previewBuildFunc)
+{
+    // Parse offset
+    Dimension dx = Dimension(options.offset.x, DimensionUnit::VP);
+    Dimension dy = Dimension(options.offset.y, DimensionUnit::VP);
+    menuParam.positionOffset.SetX(dx.ConvertToPx());
+    menuParam.positionOffset.SetY(dy.ConvertToPx());
+    // Parse placement
+    if (options.placement.hasValue) {
+        menuParam.placement = static_cast<Placement>(options.placement.value);
+    }
+    // Parse backgroundColor
+    menuParam.backgroundColor = Color(options.backgroundColor);
+    // Parse backgroundBlurStyle
+    menuParam.backgroundBlurStyle = options.backgroundBlurStyle;
+    ParseMenuCallback(options.onAppear, options.onDisappear, options.aboutToAppear, options.aboutToDisappear,
+        menuParam);
+    ParseMenuTransition(options.transition, menuParam);
+    GetMenuShowInSubwindow(menuParam);
+    if (menuParam.isShowInSubWindow) {
+        if (options.showInSubWindow.hasValue) {
+            menuParam.isShowInSubWindow = options.showInSubWindow.value;
+        }
+    }
+    ParseMenuArrowParam(options.enableArrow, options.arrowOffset, menuParam);
+    ParseMenuBorderRadius(options.borderRadius, menuParam);
+    ParseMenuLayoutRegionMarginParam(options.layoutRegionMargin, menuParam);
+    ParseContentPreviewAnimationOptionsParam(options.preview, options.previewAnimationOptions, menuParam,
+        previewBuildFunc);
+}
+
+void ParseMenuParam(CJContextMenuOptions options, NG::MenuParam& menuParam, std::function<void()>& previewBuildFunc)
+{
+    CJMenuOptions menuOptions {};
+    menuOptions.offset = options.offset;
+    menuOptions.placement = options.placement;
+    menuOptions.enableArrow = options.enableArrow;
+    menuOptions.arrowOffset = options.arrowOffset;
+    menuOptions.preview = options.preview;
+    menuOptions.previewAnimationOptions = options.previewAnimationOptions;
+    menuOptions.onAppear = options.onAppear;
+    menuOptions.onDisappear = options.onDisappear;
+    menuOptions.aboutToAppear = options.aboutToAppear;
+    menuOptions.aboutToDisappear = options.aboutToDisappear;
+    menuOptions.backgroundColor = options.backgroundColor;
+    menuOptions.backgroundBlurStyle = options.backgroundBlurStyle;
+    menuOptions.transition = options.transition;
+    menuOptions.borderRadius = options.borderRadius;
+    menuOptions.layoutRegionMargin = options.layoutRegionMargin;
+    menuOptions.title = NativeOptionCString { false, nullptr };
+    menuOptions.showInSubWindow = NativeOptionBool { false, false };
+    ParseMenuParam(menuOptions, menuParam, previewBuildFunc);
+}
+
+extern "C" void FfiOHOSAceFrameworkViewAbstractBindMenuElement(CArrNativeMenuElement elements, CJMenuOptions options)
+{
+    std::vector<NG::OptionParam> params(elements.size);
+    for (size_t i = 0; i < static_cast<size_t>(elements.size); ++i) {
+        auto element = elements.head[i];
+        params[i].value = element.value.value;
+        params[i].action = CJLambda::Create(element.action.value);
+        params[i].enabled = element.enabled.value;
+        if (element.icon.hasValue) {
+            params[i].icon = element.icon.value;
+        }
+    }
+    NG::MenuParam menuParam;
+    if (options.title.hasValue) {
+        menuParam.title = std::string(options.title.value);
+    }
+    std::function<void()> previewBuildFunc;
+    ParseMenuParam(options, menuParam, previewBuildFunc);
+    ViewAbstractModel::GetInstance()->BindMenu(std::move(params), nullptr, menuParam);
+}
+
+extern "C" void FfiOHOSAceFrameworkViewAbstractBindContextMenuOption(
+    void (*builder)(), int32_t responseType, CJContextMenuOptions options)
+{
+    if (!Utils::CheckParamsValid(responseType, RESPONSE_TYPES.size())) {
+        LOGE("bindContextMenuOption error, invalid value for responseType");
+        return;
+    }
+    NG::MenuParam menuParam { .type = NG::MenuType::CONTEXT_MENU };
+    std::function<void()> previewBuildFunc = []() {};
+    ParseMenuParam(options, menuParam, previewBuildFunc);
+    auto buildFunc = CJLambda::Create(builder);
+    ViewAbstractModel::GetInstance()->BindContextMenu(
+        static_cast<Keels::Ace::ResponseType>(responseType), buildFunc, menuParam, previewBuildFunc);
+}
+
+extern "C" uint32_t FFIOHOSAceFrameworkBlendColor(uint32_t color, uint32_t overlayColor)
+{
+    return Color(color).BlendColor(Color(overlayColor)).GetValue();
+}
 } // namespace Keels::Ace
