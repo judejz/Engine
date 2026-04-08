@@ -1142,7 +1142,6 @@ void PipelineContext::CloseContextMenu()
         overlayManager_->HideAllMenus();
     }
 }
-
 void PipelineContext::SetupSubRootElement()
 {
     CHECK_RUN_ON(UI);

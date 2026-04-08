@@ -81,12 +81,25 @@ int32_t InteractionImpl::SetMouseDragMonitorState(bool state)
 int32_t InteractionImpl::StartDrag(
     const DragDataCore& dragData, std::function<void(const Keels::Ace::DragNotifyMsg&)> callback)
 {
-#ifdef ENABLE_DRAG_FRAMEWORK
-    callback_ = callback;
+    if (g_dragging) {
+        LOGW("InteractionImpl::StartDrag ignored: drag is already in progress");
+        return -1;
+    }
     RegisterDragWindow();
     SetSVGFilePath();
     std::shared_ptr<Keels::Rosen::Window> window = GetDragWindow();
+    if (!window) {
+        LOGE("InteractionImpl::StartDrag failed: drag window is null");
+        surfaceNodeListener_ = nullptr;
+        g_dragging = false;
+        return -1;
+    }
     surfaceNodeListener_ = new SurfaceNodeListener(window, dragData);
+    if (!surfaceNodeListener_) {
+        LOGE("InteractionImpl::StartDrag failed: surfaceNodeListener_ is null");
+        g_dragging = false;
+        return -1;
+    }
     window->RegisterSurfaceNodeListener(surfaceNodeListener_);
     window->ShowWindow();
     g_dragging = true;
@@ -303,17 +316,18 @@ void InteractionImpl::RegisterDragWindow()
         auto taskExecutor = container->GetTaskExecutor();
         CHECK_NULL_VOID(taskExecutor);
         ContainerScope scope(containerId);
-        auto task = [taskExecutor, surfaceNodeListener = surfaceNodeListener_] {
-            CHECK_NULL_VOID(surfaceNodeListener);
-            CHECK_NULL_VOID(surfaceNodeListener->dragWindow_);
-            auto window = surfaceNodeListener->dragWindow_;
-            window->UnregisterSurfaceNodeListener(surfaceNodeListener);
-            auto destroyTask = [surfaceNodeListener, window] {
+        auto task = [weak = AceType::WeakClaim(this)] {
+            auto interaction = weak.Upgrade();
+            CHECK_NULL_VOID(interaction);
+            auto listener = interaction->surfaceNodeListener_;
+            CHECK_NULL_VOID(listener);
+            auto window = listener->dragWindow_;
+            if (window) {
+                window->UnregisterSurfaceNodeListener(listener);
                 window->Destroy();
-                surfaceNodeListener->dragWindow_ = nullptr;
-            };
-            taskExecutor->PostTask(
-                destroyTask, TaskExecutor::TaskType::UI, "ArkUI-XInteractionImplDestroyDragWindow");
+                listener->dragWindow_ = nullptr;
+            }
+            interaction->surfaceNodeListener_ = nullptr;
         };
         taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, "ArkUI-XInteractionImplStopDrag");
     };
@@ -337,7 +351,9 @@ std::shared_ptr<Keels::Rosen::Window> InteractionImpl::GetDragWindow()
 {
     auto containerId = Container::CurrentId();
     auto container = Platform::AceContainerSG::GetContainer(containerId);
+    CHECK_NULL_RETURN(container, nullptr);
     sptr<Rosen::Window> window = container->GetUIWindow(containerId);
+    CHECK_NULL_RETURN(window, nullptr);
     auto dragWindow = Rosen::Window::CreateDragWindow(window->GetContext());
     return dragWindow;
 }

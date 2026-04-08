@@ -525,6 +525,19 @@ CJ_EXPORT void FFIOHOSAceFrameworkTabIndex(int32_t index);
 CJ_EXPORT void FFIOHOSAceFrameworkDefaultFocus(bool isDefaultFocus);
 CJ_EXPORT void FFIOHOSAceFrameworkGroupDefaultFocus(bool isGroupDefaultFocus);
 CJ_EXPORT void FFIOHOSAceFrameworkFocusOnTouch(bool isFocusOnTouch);
+CJ_EXPORT void FFIOHOSAceFrameworkFocusBox(CJFocusBoxStyle cjStyle);
+CJ_EXPORT void FFIOHOSAceFrameworkFocusScopePriority(const char* scopeId, int32_t priority);
+CJ_EXPORT void FFIOHOSAceFrameworkFocusScopeId(const char* id, bool isGroup, bool arrowStepOut);
+CJ_EXPORT uint32_t FFIOHOSAceFrameworkBlendColor(uint32_t color, uint32_t overlayColor);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetMotionPath(CJMotionPathOptions options);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetDraggable(bool value);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetDragPreviewWithBuilder(void (*builder)());
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetDragPreviewWithDragItemInfo(CJDragItemInfo value);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetDragPreviewWithString(const char* value);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetBorderImageWithString(
+    const char* source, CBorderImageOption option);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetBorderImageWithLinearGradient(
+    LinearGradientParam source, CBorderImageOption option);
 CJ_EXPORT bool FFIOHOSAceFrameworkRequestFocus(const char* inspectorKey);
 
 CJ_EXPORT void FFISetWidthWithEmpty();
