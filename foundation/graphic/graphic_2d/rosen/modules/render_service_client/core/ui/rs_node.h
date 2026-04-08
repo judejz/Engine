@@ -354,6 +354,8 @@ public:
 
     void SetUseShadowBatching(bool useShadowBatching);
 
+    void SetFreeze(bool isFreeze);
+
     void SetColorBlendMode(RSColorBlendMode colorBlendMode);
 
     void SetColorBlendApplyType(RSColorBlendApplyType colorBlendApplyType);
