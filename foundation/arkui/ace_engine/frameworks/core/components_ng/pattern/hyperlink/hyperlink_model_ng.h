@@ -23,7 +23,7 @@ namespace Keels::Ace::NG {
 class ACE_EXPORT HyperlinkModelNG : public HyperlinkModel {
 public:
     void Create(const std::string& address, const std::string& content) override;
-    void Pop() override {};
+    void Pop() override;
     void SetColor(const Color& value) override;
     void SetDraggable(bool draggable) override;
     void SetResponseRegion(bool isUserSetResponseRegion) override;
