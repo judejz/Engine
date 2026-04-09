@@ -248,8 +248,6 @@
       Ffi*;
       RegisterCJAbilityStageFuncs;
       RegisterCJAbilityFuncs;
-
-      Keels::CJEnvironment::DumpCjHeap*;
     };
   local:
     *;
