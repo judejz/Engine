@@ -69,7 +69,7 @@ assert(!use_xcode_clang || target_os == "ios",
 
 # Extension for shared library files (including leading dot).
 executable_extension = ""
-if (is_mac || is_ios) {
+if (is_mac) {
   shlib_extension = ".dylib"
   dylib_extension = ".dylib.so"
   rlib_extension = ".rlib"

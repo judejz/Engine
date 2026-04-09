@@ -37,15 +37,14 @@ const char RUN_UISCHEDULER_SYMBOL_NAME[] = "RunUIScheduler";
 const char FINI_CJRUNTIME_SYMBOL_NAME[] = "FiniCJRuntime";
 const char INIT_CJLIBRARY_SYMBOL_NAME[] = "InitCJLibrary";
 const char REGISTER_EVENTHANDLER_CALLBACKS_NAME[] = "RegisterEventHandlerCallbacks";
-const char DUMP_HEAP_SNAPSHOT_NAME[] = "CJ_MRT_DumpHeapSnapshot";
 
 using InitCJRuntimeType = int (*)(const struct RuntimeParam*);
+;
 using InitUISchedulerType = void* (*)();
 using RunUISchedulerType = int (*)(unsigned long long);
 using FiniCJRuntimeType = int (*)();
 using InitCJLibraryType = int (*)(const char*);
 using RegisterEventHandlerType = void (*)(PostTaskType, HasHigherPriorityType);
-using DumpHeapSnapshotType = void (*)(int);
 
 #ifdef __OHOS__
 const char REGISTER_UNCAUGHT_EXCEPTION_NAME[] = "RegisterUncaughtExceptionHandler";
@@ -135,19 +134,6 @@ bool LoadSymbolRegisterCJUncaughtExceptionHandler(void* handle, CJRuntimeAPI& ap
 }
 #endif
 
-bool LoadSymbolDumpHeapSnapshot(void* handle, CJRuntimeAPI& apis)
-{
-    auto symbol = DynamicFindSymbol(handle, DUMP_HEAP_SNAPSHOT_NAME);
-    if (symbol == nullptr) {
-        LOGE("runtime api not found: %{public}s", DUMP_HEAP_SNAPSHOT_NAME);
-        // return true for compatible.
-        apis.DumpHeapSnapshot = nullptr;
-        return true;
-    }
-    apis.DumpHeapSnapshot = reinterpret_cast<DumpHeapSnapshotType>(symbol);
-    return true;
-}
-
 bool PostTaskWrapper(void* func)
 {
     return CJEnvironment::GetInstance()->PostTask(reinterpret_cast<TaskFuncType>(func));
@@ -213,8 +199,7 @@ bool CJEnvironment::LoadRuntimeApis()
 #undef RTLIB_NAME
     if (!LoadSymbolInitCJRuntime(dso, lazyApis_) || !LoadSymbolInitUIScheduler(dso, lazyApis_) ||
         !LoadSymbolRunUIScheduler(dso, lazyApis_) || !LoadSymbolFiniCJRuntime(dso, lazyApis_) ||
-        !LoadSymbolInitCJLibrary(dso, lazyApis_) || !LoadSymbolRegisterEventHandlerCallbacks(dso, lazyApis_) ||
-        !LoadSymbolDumpHeapSnapshot(dso, lazyApis_)) {
+        !LoadSymbolInitCJLibrary(dso, lazyApis_) || !LoadSymbolRegisterEventHandlerCallbacks(dso, lazyApis_)) {
         HILOG_ERROR("load symbol failed");
         return false;
     }
@@ -231,23 +216,6 @@ bool CJEnvironment::LoadRuntimeApis()
 void CJEnvironment::RegisterCJUncaughtExceptionHandler(const CJUncaughtExceptionInfo& handle)
 {
     lazyApis_.RegisterCJUncaughtExceptionHandler(handle);
-}
-void CJEnvironment::DumpHeapSnapshot(int fd)
-{
-    if (!lazyApis_.DumpHeapSnapshot) {
-        return;
-    }
-    lazyApis_.DumpHeapSnapshot(fd);
-}
-
-void CJEnvironment::DumpCjHeap(int fd)
-{
-    auto instance = CJEnvironment::GetInstance();
-    if (instance == nullptr) {
-        LOGE("cjEnv instance is null.");
-        return;
-    }
-    instance->DumpHeapSnapshot(fd);
 }
 
 bool CJEnvironment::PostTask(TaskFuncType task)
