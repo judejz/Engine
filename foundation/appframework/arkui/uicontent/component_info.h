@@ -37,7 +37,6 @@ public:
     bool focused = false;
     bool longClickable = false;
     std::vector<ComponentInfo> children;
-    std::string description;
 };
 } // namespace Keels::Ace::Platform
 #endif

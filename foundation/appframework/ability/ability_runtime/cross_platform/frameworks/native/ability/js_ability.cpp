@@ -448,7 +448,6 @@ std::shared_ptr<AppExecFwk::ADelegatorAbilityProperty> JsAbility::CreateADelegat
     }
     property->lifecycleState_ = GetState();
     property->object_ = jsAbilityObj_;
-    property->context_ = GetAbilityContext();
 
     return property;
 }

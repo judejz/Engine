@@ -83,7 +83,6 @@ template("ability_runtime_appkit_native") {
       "${ability_runtime_cross_platform_path}/frameworks/native/app/application.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/application_context.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/stage_asset_manager.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/app/app_debugger.cpp",
 
       # cj ability stage
       "${ability_runtime_cross_platform_path}/frameworks/cj/ffi/application_context/src/bundle_manager_convert.cpp",
@@ -144,7 +143,6 @@ template("appkit_delegator_appkit_native") {
     sources = [
       "${ability_runtime_cross_platform_path}/frameworks/native/ability_delegator/ability_delegator.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability_delegator/ability_delegator_args.cpp",
-      "${ability_runtime_cross_platform_path}/frameworks/native/ability_delegator/ability_delegator_context_utils.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability_delegator/ability_delegator_registry.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability_delegator/delegator_thread.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability_delegator/iability_monitor.cpp",

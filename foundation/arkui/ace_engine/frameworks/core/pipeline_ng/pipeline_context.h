@@ -54,7 +54,6 @@
 #include "core/components_ng/pattern/stage/stage_manager.h"
 #include "core/components_ng/pattern/web/itouch_event_callback.h"
 #include "core/components_ng/property/safe_area_insets.h"
-#include "core/pipeline_ng/ui_idle_monitor.h"
 #include "core/event/touch_event.h"
 
 namespace Keels::Ace::NG {
@@ -177,7 +176,6 @@ public:
 
     // Called by view when idle event.
     void OnIdle(int64_t deadline) override;
-    bool WaitForIdle(int32_t idleTimeMs, int32_t timeoutMs) const;
 
     void SetBuildAfterCallback(const std::function<void()>& callback) override
     {
@@ -1045,7 +1043,6 @@ private:
     int32_t mouseStyleNodeId_ = -1;
     uint64_t resampleTimeStamp_ = 0;
     bool hasIdleTasks_ = false;
-    UiIdleMonitor uiIdleMonitor_;
     bool isFocusingByTab_ = false;
     bool isFocusActive_ = false;
     bool isTabJustTriggerOnKeyEvent_ = false;

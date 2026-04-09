@@ -74,13 +74,11 @@ public:
     bool GetAllComponents(NodeId nodeID, Keels::Ace::Platform::ComponentInfo& components) override;
 
     RefPtr<Ace::PixelMap> GetPixelMapByComponentInfo(const Keels::Ace::Platform::ComponentInfo& componentInfo) override;
-    RefPtr<Ace::PixelMap> GetRootPixelMap() override;
 
     void DumpInfo(const std::vector<std::string>& params, std::vector<std::string>& info) override;
 
     // Set UIContent callback for custom window animation
     void SetNextFrameLayoutCallback(std::function<void()>&& callback) override;
-    bool WaitForIdle(int32_t idleTimeMs, int32_t timeoutMs) override;
 
     // Receive memory level notification
     void NotifyMemoryLevel(int32_t level) override;

@@ -107,15 +107,9 @@ public:
 
     // Set UIContent callback for custom window animation
     virtual void SetNextFrameLayoutCallback(std::function<void()>&& callback) = 0;
-    virtual bool WaitForIdle(int32_t idleTimeMs, int32_t timeoutMs) = 0;
 
     virtual RefPtr<Keels::Ace::PixelMap> GetPixelMapByComponentInfo(
         const Keels::Ace::Platform::ComponentInfo& componentInfo) = 0;
-    // Capture pixel map from current page root node.
-    virtual RefPtr<Keels::Ace::PixelMap> GetRootPixelMap()
-    {
-        return nullptr;
-    }
 
     // Receive memory level notification
     virtual void NotifyMemoryLevel(int32_t level) = 0;

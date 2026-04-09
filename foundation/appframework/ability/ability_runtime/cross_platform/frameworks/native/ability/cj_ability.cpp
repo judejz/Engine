@@ -68,7 +68,6 @@ std::shared_ptr<AppExecFwk::ADelegatorAbilityProperty> CJAbility::CreateADelegat
     }
     property->lifecycleState_ = GetState();
     property->object_ = cjAbilityObj_;
-    property->context_ = GetAbilityContext();
     return property;
 }
 

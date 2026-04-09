@@ -17,7 +17,7 @@ config("compiler") {
     "-fno-short-enums",
   ]
   defines = [
-    "OHOS",
+    "ANDROID", # TBD
     # The NDK has these things, but doesn't define the constants to say that it
     # does. Define them here instead.
     "HAVE_SYS_UIO_H",
