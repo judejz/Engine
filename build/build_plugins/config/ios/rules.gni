@@ -163,11 +163,6 @@ template("ohos_combine_darwin_framework") {
     deps = invoker.deps
   }
 
-  config("${_target_name}_internal_config") {
-    frameworks = [ "${_target_name}.framework" ]
-    framework_dirs = [ "$_base_frameworks_path" ]
-  }
-
   action("${_target_name}") {
     script = "//build/build_plugins/config/ios/tools/create_xcframework.py"
     outputs = [ "$_base_frameworks_path/$_target_name.xcframework" ]
@@ -182,7 +177,6 @@ template("ohos_combine_darwin_framework") {
 
     deps = invoker.deps
     deps += [ ":universal_ace_framework_${_target_name}" ]
-    public_configs = [ ":${_target_name}_internal_config" ]
   }
 
   generate_module_info("${_target_name}_info") {
