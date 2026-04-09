@@ -329,6 +329,7 @@ private:
     void InitializeEventHandler();
     void InitializeFinishEventHandler(int32_t instanceId);
     void InitializeStatusBarEventHandler(int32_t instanceId);
+    void InitializeStartAbilityEventHandler(int32_t instanceId);
     void SetGetViewScaleCallback();
     void InitThemeManager();
     void SetupRootElement();
