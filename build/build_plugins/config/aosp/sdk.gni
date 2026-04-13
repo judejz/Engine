@@ -37,7 +37,7 @@ declare_args() {
 
 
 if (!defined(default_aosp_ndk_root)) {
-  default_aosp_ndk_root = "${ANDROID_HOME}/ndk/26.3.11579264"
+  default_aosp_ndk_root = "${ANDROID_HOME}/ndk/27.2.12479018"
   default_aosp_ndk_version = "r26d"
   default_aosp_ndk_major_version = 26
 } else {
