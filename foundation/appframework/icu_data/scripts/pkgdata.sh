@@ -148,7 +148,7 @@ gen_pkgdata_inc_for_android() {
     target_os_arch=$current_cpu
 
     android_sdk_version=31
-    android_ndk_root="${ANDROID_HOME}/ndk/26.3.11579264"
+    android_ndk_root="${ANDROID_HOME}/ndk/27.2.12479018"
     android_toolchain="$android_ndk_root/toolchains/llvm/prebuilt/$host_os_arch"
 
     TOOLCHAIN=$android_toolchain

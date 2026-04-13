@@ -115,13 +115,13 @@ config("runtime_library") {
 
   # arm builds of libc++ starting in NDK r12 depend on unwind.
   if (current_cpu == "arm" || current_cpu == "arm64" || current_cpu == "x86_64") {
-    libs += [ rebase_path("$aosp_toolchain_root/lib/clang/17/lib/linux/$aosp_prebuilt_arch/libunwind.a") ]
+    libs += [ rebase_path("$aosp_toolchain_root/lib/clang/18/lib/linux/$aosp_prebuilt_arch/libunwind.a") ]
   }
 
   # Manually link the libgcc.a that the cross compiler uses. This is
   # absolute because the linker will look inside the sysroot if it's not.
   libs += [
-    rebase_path("$aosp_toolchain_root/lib/clang/17/lib/linux/libclang_rt.builtins-${aosp_prebuilt_arch}-android.a"),
+    rebase_path("$aosp_toolchain_root/lib/clang/18/lib/linux/libclang_rt.builtins-${aosp_prebuilt_arch}-android.a"),
     "c",
   ]
 
