@@ -41,9 +41,9 @@ out/keels/keels/darwin/keels/engine/framework/arkui/ios-arm64-simulator/framewor
 
 构建android侧产物过程中，若报错(以linux系统为例)：
 ```shell
-[OHOS ERROR] ld.lld: error: cannot open /path/to/Engine/prebuilts/clang/ohos/linux-x86_64/llvm/lib/clang/17/lib/linux/libclang_rt.profile-aarch64-android.a: No such file or directory
+[OHOS ERROR] ld.lld: error: cannot open /path/to/Engine/prebuilts/clang/ohos/linux-x86_64/llvm/lib/clang/18/lib/linux/libclang_rt.profile-aarch64-android.a: No such file or directory
 ```
-需要将Android NDK中的同名文件复制到上述位置。同名文件位于 ```/path/to/ndk/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17/lib/linux/``` 目录。对于macOS系统，文件位于类似目录。
+需要将Android NDK中的同名文件复制到上述位置。同名文件位于 ```/path/to/ndk/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/18/lib/linux/``` 目录。对于macOS系统，文件位于类似目录。
 
 ## 2. 推送并执行单元测试可执行文件
 在运行命令前，请确保目标平台的模拟器已经打开。
