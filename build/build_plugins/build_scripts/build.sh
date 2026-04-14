@@ -137,7 +137,7 @@ function init_ohpm() {
 function copy_libclang_rt_profile() {
   OS=$(uname -s)
   ARCH=$(uname -m)
-  android_ndk_root="${ANDROID_HOME}/ndk/26.3.11579264"
+  android_ndk_root="${ANDROID_HOME}/ndk/27.2.12479018"
   ndk_os_dir=""
   prebuilt_ndk_os_dir=""
   if [[ "$OS" == "Linux" ]]; then
@@ -153,8 +153,8 @@ function copy_libclang_rt_profile() {
     echo "Invalid host_os_arch: ${OS}-${ARCH}"
     exit 1
   fi
-  src_path=${android_ndk_root}/toolchains/llvm/prebuilt/${ndk_os_dir}/lib/clang/17/lib/linux/libclang_rt.profile-aarch64-android.a
-  dest_dir=${SOURCE_ROOT_DIR}/prebuilts/clang/ohos/${prebuilt_ndk_os_dir}/llvm/lib/clang/17/lib/linux
+  src_path=${android_ndk_root}/toolchains/llvm/prebuilt/${ndk_os_dir}/lib/clang/18/lib/linux/libclang_rt.profile-aarch64-android.a
+  dest_dir=${SOURCE_ROOT_DIR}/prebuilts/clang/ohos/${prebuilt_ndk_os_dir}/llvm/lib/clang/18/lib/linux
   if [ ! -f "${dest_dir}/libclang_rt.profile-aarch64-android.a" ]; then
     mkdir -p $dest_dir
     cp ${src_path} ${dest_dir}
