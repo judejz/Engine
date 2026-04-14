@@ -459,7 +459,8 @@ private:
     bool needResetChild_ = false;
 }; // namespace Keels::Ace::NG
 
-void OhosResetNodeId() {
+void OhosResetNodeId()
+{
     ElementRegister::GetInstance()->ResetUniqueId();
 }
 

@@ -536,8 +536,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_LinearGradient015, Tes
     Keels_Drawing_Point* endPt = Keels_Drawing_PointCreate(200, 500);
     uint32_t color[] = { 0xffff0000, 0xff00ff00 };
     float pos[] = { 0., 1.0 };
-    Keels_Drawing_ShaderEffect* linearGradient =
-        Keels_Drawing_ShaderEffectCreateLinearGradient(startPt, endPt, color, pos, 2, Keels_Drawing_TileMode::KEELS_CLAMP);
+    Keels_Drawing_ShaderEffect* linearGradient = Keels_Drawing_ShaderEffectCreateLinearGradient(
+        startPt, endPt, color, pos, 2, Keels_Drawing_TileMode::KEELS_CLAMP);
     Keels_Drawing_BrushSetShaderEffect(nullptr, linearGradient);
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
     Keels_Drawing_BrushSetShaderEffect(brush_, nullptr);
@@ -562,11 +562,12 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_SweepGradient016, Test
     Keels_Drawing_Point* centerPt = Keels_Drawing_PointCreate(350, 450);
     uint32_t colors[] = { 0xffff00ff, 0xff00ff00 };
     float pos[] = { 0., 1.0 };
-    Keels_Drawing_ShaderEffect* sweepGradient =
-        Keels_Drawing_ShaderEffectCreateSweepGradient(nullptr, nullptr, nullptr, -2, Keels_Drawing_TileMode::KEELS_MIRROR);
+    Keels_Drawing_ShaderEffect* sweepGradient = Keels_Drawing_ShaderEffectCreateSweepGradient(
+        nullptr, nullptr, nullptr, -2, Keels_Drawing_TileMode::KEELS_MIRROR);
     EXPECT_EQ(sweepGradient, nullptr);
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
-    sweepGradient = Keels_Drawing_ShaderEffectCreateSweepGradient(centerPt, colors, pos, 2, Keels_Drawing_TileMode::KEELS_MIRROR);
+    sweepGradient =
+        Keels_Drawing_ShaderEffectCreateSweepGradient(centerPt, colors, pos, 2, Keels_Drawing_TileMode::KEELS_MIRROR);
     EXPECT_NE(sweepGradient, nullptr);
     Keels_Drawing_BrushSetShaderEffect(brush_, sweepGradient);
     Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(300, 400, 500, 500);
@@ -587,7 +588,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ImageShader017, TestSi
     Keels_Drawing_Image* image = Keels_Drawing_ImageCreate();
     Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
     Keels_Drawing_BrushSetColor(brush, Keels_Drawing_ColorSetArgb(0xFF, 0xFF, 0xFF, 0x00));
-    Keels_Drawing_SamplingOptions* options = Keels_Drawing_SamplingOptionsCreate(KEELS_FILTER_MODE_LINEAR, KEELS_MIPMAP_MODE_LINEAR);
+    Keels_Drawing_SamplingOptions* options =
+        Keels_Drawing_SamplingOptionsCreate(KEELS_FILTER_MODE_LINEAR, KEELS_MIPMAP_MODE_LINEAR);
     Keels_Drawing_Matrix* matrix = Keels_Drawing_MatrixCreate();
     Keels_Drawing_ShaderEffect* effect = nullptr;
     effect = Keels_Drawing_ShaderEffectCreateImageShader(nullptr, KEELS_CLAMP, KEELS_CLAMP, nullptr, nullptr);
@@ -619,7 +621,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ImageShader017, TestSi
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_MaskFilter018, TestSize.Level1)
 {
     EXPECT_EQ(Keels_Drawing_BrushGetColor(brush_), 0xFFFF0000);
-    Keels_Drawing_MaskFilter* maskFilter = Keels_Drawing_MaskFilterCreateBlur(Keels_Drawing_BlurType::KEELS_NORMAL, 10, true);
+    Keels_Drawing_MaskFilter* maskFilter =
+        Keels_Drawing_MaskFilterCreateBlur(Keels_Drawing_BlurType::KEELS_NORMAL, 10, true);
     Keels_Drawing_Filter* filter = Keels_Drawing_FilterCreate();
     Keels_Drawing_FilterSetMaskFilter(nullptr, maskFilter);
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
@@ -845,7 +848,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawImageRect025, Test
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
     Keels_Drawing_CanvasDrawImageRectWithSrc(canvas_, image, nullptr, rect, options, KEELS_STRICT_SRC_RECT_CONSTRAINT);
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
-    Keels_Drawing_CanvasDrawImageRectWithSrc(nullptr, nullptr, nullptr, nullptr, nullptr, KEELS_STRICT_SRC_RECT_CONSTRAINT);
+    Keels_Drawing_CanvasDrawImageRectWithSrc(
+        nullptr, nullptr, nullptr, nullptr, nullptr, KEELS_STRICT_SRC_RECT_CONSTRAINT);
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
     Keels_Drawing_SamplingOptionsDestroy(options);
     Keels_Drawing_BitmapDestroy(bitmap);
@@ -1058,8 +1062,10 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob034, TestS
     Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     EXPECT_NE(font, nullptr);
     const char* str = "123456";
-    EXPECT_EQ(nullptr, Keels_Drawing_TextBlobCreateFromString(nullptr, font, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8));
-    EXPECT_EQ(nullptr, Keels_Drawing_TextBlobCreateFromString(str, nullptr, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8));
+    EXPECT_EQ(nullptr,
+        Keels_Drawing_TextBlobCreateFromString(nullptr, font, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8));
+    EXPECT_EQ(nullptr,
+        Keels_Drawing_TextBlobCreateFromString(str, nullptr, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8));
     Keels_Drawing_TextBlob* textBlob =
         Keels_Drawing_TextBlobCreateFromString(str, font, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8);
     EXPECT_NE(textBlob, nullptr);
@@ -1101,25 +1107,27 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob035, TestS
     // sub test 2, Keels_Drawing_FontCountText
     const char* str = "123456";
     int count = 0;
-    count = Keels_Drawing_FontCountText(nullptr, str, strlen(str), Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8);
+    count =
+        Keels_Drawing_FontCountText(nullptr, str, strlen(str), Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8);
     EXPECT_EQ(0, count);
-    count = Keels_Drawing_FontCountText(font, nullptr, strlen(str), Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8);
+    count =
+        Keels_Drawing_FontCountText(font, nullptr, strlen(str), Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8);
     EXPECT_EQ(0, count);
     count = Keels_Drawing_FontCountText(font, str, strlen(str), Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8);
     EXPECT_EQ(strlen(str), count);
     // sub test 3, Keels_Drawing_TextBlobCreateFromText
-    EXPECT_EQ(nullptr,
-        Keels_Drawing_TextBlobCreateFromText(nullptr, strlen(str), font, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8));
+    EXPECT_EQ(nullptr, Keels_Drawing_TextBlobCreateFromText(
+                           nullptr, strlen(str), font, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8));
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
-    EXPECT_EQ(nullptr,
-        Keels_Drawing_TextBlobCreateFromText(str, strlen(str), nullptr, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8));
+    EXPECT_EQ(nullptr, Keels_Drawing_TextBlobCreateFromText(
+                           str, strlen(str), nullptr, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8));
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
     Keels_Drawing_TextBlobCreateFromText(str, strlen(str), font, static_cast<Keels_Drawing_TextEncoding>(NEGATIVE_ONE));
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
     Keels_Drawing_TextBlobCreateFromText(str, strlen(str), font, static_cast<Keels_Drawing_TextEncoding>(INTNUM_TEN));
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
-    Keels_Drawing_TextBlob* textBlob =
-        Keels_Drawing_TextBlobCreateFromText(str, strlen(str), font, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8);
+    Keels_Drawing_TextBlob* textBlob = Keels_Drawing_TextBlobCreateFromText(
+        str, strlen(str), font, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8);
     EXPECT_NE(textBlob, nullptr);
     EXPECT_TRUE(Keels_Drawing_TextBlobUniqueID(nullptr) == 0);
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
@@ -1157,18 +1165,20 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob036, TestS
     EXPECT_EQ(nullptr, Keels_Drawing_TextBlobCreateFromPosText(
                            nullptr, count, &pts[0], font, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8));
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
-    EXPECT_EQ(nullptr,
-        Keels_Drawing_TextBlobCreateFromPosText(str, count, nullptr, font, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8));
+    EXPECT_EQ(nullptr, Keels_Drawing_TextBlobCreateFromPosText(
+                           str, count, nullptr, font, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8));
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
     EXPECT_EQ(nullptr, Keels_Drawing_TextBlobCreateFromPosText(
                            str, count, &pts[0], nullptr, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8));
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
-    Keels_Drawing_TextBlobCreateFromPosText(str, count, &pts[0], font, static_cast<Keels_Drawing_TextEncoding>(NEGATIVE_ONE));
+    Keels_Drawing_TextBlobCreateFromPosText(
+        str, count, &pts[0], font, static_cast<Keels_Drawing_TextEncoding>(NEGATIVE_ONE));
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
-    Keels_Drawing_TextBlobCreateFromPosText(str, count, &pts[0], font, static_cast<Keels_Drawing_TextEncoding>(INTNUM_TEN));
+    Keels_Drawing_TextBlobCreateFromPosText(
+        str, count, &pts[0], font, static_cast<Keels_Drawing_TextEncoding>(INTNUM_TEN));
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
-    Keels_Drawing_TextBlob* textBlob =
-        Keels_Drawing_TextBlobCreateFromPosText(str, count, &pts[0], font, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8);
+    Keels_Drawing_TextBlob* textBlob = Keels_Drawing_TextBlobCreateFromPosText(
+        str, count, &pts[0], font, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8);
     EXPECT_NE(textBlob, nullptr);
     Keels_Drawing_CanvasDrawTextBlob(canvas_, textBlob, 0, 0);
 
@@ -1308,20 +1318,20 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect040, T
 {
     OH_Pixelmap_InitializationOptions* options = nullptr;
     Keels_PixelmapNative* pixelMap = nullptr;
-    OH_PixelmapInitializationOptions_Create(&options);
+    Keels_PixelmapInitializationOptions_Create(&options);
     // 4 means width
-    OH_PixelmapInitializationOptions_SetWidth(options, 4);
+    Keels_PixelmapInitializationOptions_SetWidth(options, 4);
     // 4 means height
-    OH_PixelmapInitializationOptions_SetHeight(options, 4);
+    Keels_PixelmapInitializationOptions_SetHeight(options, 4);
     // 4 means RGBA format
-    OH_PixelmapInitializationOptions_SetPixelFormat(options, 3);
+    Keels_PixelmapInitializationOptions_SetPixelFormat(options, 3);
     // 2 means KEELS_ALPHA_FORMAT_PREMUL format
-    OH_PixelmapInitializationOptions_SetAlphaType(options, 2);
+    Keels_PixelmapInitializationOptions_SetAlphaType(options, 2);
     // 255 means rgba data
     uint8_t data[] = { 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255 };
     // 16 means data length
     size_t dataLength = 16;
-    OH_PixelmapNative_CreatePixelmap(data, dataLength, options, &pixelMap);
+    Keels_PixelmapNative_CreatePixelmap(data, dataLength, options, &pixelMap);
     EXPECT_NE(pixelMap, nullptr);
     Keels_Drawing_PixelMap* drPixelMap = Keels_Drawing_PixelMapGetFromOhPixelMapNative(pixelMap);
     EXPECT_NE(drPixelMap, nullptr);
@@ -1341,8 +1351,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect040, T
     Keels_Drawing_CanvasDrawPixelMapRect(nullptr, nullptr, nullptr, nullptr, nullptr);
     EXPECT_EQ(Keels_Drawing_ErrorCodeGet(), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
     Keels_Drawing_PixelMapDissolve(drPixelMap);
-    OH_PixelmapNative_Release(pixelMap);
-    OH_PixelmapInitializationOptions_Release(options);
+    Keels_PixelmapNative_Release(pixelMap);
+    Keels_PixelmapInitializationOptions_Release(options);
     Keels_Drawing_RectDestroy(srcRect);
     Keels_Drawing_RectDestroy(dstRect);
     Keels_Drawing_SamplingOptionsDestroy(samplingOptions);
@@ -1358,20 +1368,20 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect041, T
 {
     OH_Pixelmap_InitializationOptions* options = nullptr;
     Keels_PixelmapNative* pixelMap = nullptr;
-    OH_PixelmapInitializationOptions_Create(&options);
+    Keels_PixelmapInitializationOptions_Create(&options);
     // 4 means width
-    OH_PixelmapInitializationOptions_SetWidth(options, 4);
+    Keels_PixelmapInitializationOptions_SetWidth(options, 4);
     // 4 means height
-    OH_PixelmapInitializationOptions_SetHeight(options, 4);
+    Keels_PixelmapInitializationOptions_SetHeight(options, 4);
     // 4 means RGBA format
-    OH_PixelmapInitializationOptions_SetPixelFormat(options, 3);
+    Keels_PixelmapInitializationOptions_SetPixelFormat(options, 3);
     // 2 means KEELS_ALPHA_FORMAT_PREMUL format
-    OH_PixelmapInitializationOptions_SetAlphaType(options, 2);
+    Keels_PixelmapInitializationOptions_SetAlphaType(options, 2);
     // 255 means rgba data
     uint8_t data[] = { 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255 };
     // 16 means data length
     size_t dataLength = 16;
-    OH_PixelmapNative_CreatePixelmap(data, dataLength, options, &pixelMap);
+    Keels_PixelmapNative_CreatePixelmap(data, dataLength, options, &pixelMap);
     EXPECT_NE(pixelMap, nullptr);
     Keels_Drawing_PixelMap* drPixelMap = Keels_Drawing_PixelMapGetFromOhPixelMapNative(pixelMap);
     EXPECT_NE(drPixelMap, nullptr);
@@ -1394,8 +1404,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect041, T
     Canvas canvas;
     drawCmdList->Playback(canvas);
     Keels_Drawing_PixelMapDissolve(drPixelMap);
-    OH_PixelmapNative_Release(pixelMap);
-    OH_PixelmapInitializationOptions_Release(options);
+    Keels_PixelmapNative_Release(pixelMap);
+    Keels_PixelmapInitializationOptions_Release(options);
     Keels_Drawing_RectDestroy(srcRect);
     Keels_Drawing_RectDestroy(dstRect);
     Keels_Drawing_SamplingOptionsDestroy(samplingOptions);
@@ -1474,7 +1484,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ClipRegion044, TestSiz
     // 0.0f: rect's left, 0.0f: rect's top, 720.0f: rect's right, 720.0f: rect's bottom
     Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(0.0f, 0.0f, 720.f, 720.f);
     Keels_Drawing_RegionSetRect(region, rect);
-    EXPECT_EQ(Keels_Drawing_CanvasClipRegion(canvas_, region, Keels_Drawing_CanvasClipOp::KEELS_INTERSECT), KEELS_DRAWING_SUCCESS);
+    EXPECT_EQ(Keels_Drawing_CanvasClipRegion(canvas_, region, Keels_Drawing_CanvasClipOp::KEELS_INTERSECT),
+        KEELS_DRAWING_SUCCESS);
     EXPECT_EQ(Keels_Drawing_CanvasClipRegion(nullptr, region, Keels_Drawing_CanvasClipOp::KEELS_INTERSECT),
         KEELS_DRAWING_ERROR_INVALID_PARAMETER);
 
@@ -1510,8 +1521,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawColor046, TestSize
 {
     EXPECT_EQ(Keels_Drawing_CanvasDrawColor(nullptr, 0xFFFF0000, Keels_Drawing_BlendMode::KEELS_BLEND_MODE_SRC),
         KEELS_DRAWING_ERROR_INVALID_PARAMETER);
-    EXPECT_EQ(
-        Keels_Drawing_CanvasDrawColor(canvas_, 0xFFFF0000, Keels_Drawing_BlendMode::KEELS_BLEND_MODE_COLOR), KEELS_DRAWING_SUCCESS);
+    EXPECT_EQ(Keels_Drawing_CanvasDrawColor(canvas_, 0xFFFF0000, Keels_Drawing_BlendMode::KEELS_BLEND_MODE_COLOR),
+        KEELS_DRAWING_SUCCESS);
 }
 
 /*
@@ -1633,11 +1644,15 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_CanvasDrawSingleCharac
     float y = 0.f;
     EXPECT_EQ(Keels_Drawing_CanvasDrawSingleCharacter(canvas_, strOne, font, x, y), KEELS_DRAWING_SUCCESS);
     EXPECT_EQ(Keels_Drawing_CanvasDrawSingleCharacter(canvas_, strTwo, font, x, y), KEELS_DRAWING_SUCCESS);
-    EXPECT_EQ(Keels_Drawing_CanvasDrawSingleCharacter(nullptr, strOne, font, x, y), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
-    EXPECT_EQ(Keels_Drawing_CanvasDrawSingleCharacter(canvas_, nullptr, font, x, y), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
-    EXPECT_EQ(Keels_Drawing_CanvasDrawSingleCharacter(canvas_, strOne, nullptr, x, y), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    EXPECT_EQ(
+        Keels_Drawing_CanvasDrawSingleCharacter(nullptr, strOne, font, x, y), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    EXPECT_EQ(
+        Keels_Drawing_CanvasDrawSingleCharacter(canvas_, nullptr, font, x, y), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    EXPECT_EQ(
+        Keels_Drawing_CanvasDrawSingleCharacter(canvas_, strOne, nullptr, x, y), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
     const char* strThree = "";
-    EXPECT_EQ(Keels_Drawing_CanvasDrawSingleCharacter(canvas_, strThree, font, x, y), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
+    EXPECT_EQ(
+        Keels_Drawing_CanvasDrawSingleCharacter(canvas_, strThree, font, x, y), KEELS_DRAWING_ERROR_INVALID_PARAMETER);
     Keels_Drawing_FontDestroy(font);
 }
 } // namespace Drawing

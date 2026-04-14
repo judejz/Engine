@@ -84,7 +84,7 @@ typedef void (*OH_ImageReceiver_OnCallback)(OH_ImageReceiverNative* receiver);
  * returns {@link Image_ErrorCode} IMAGE_ALLOC_FAILED - if alloc failed.
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverOptions_Create(OH_ImageReceiverOptions** options);
+Image_ErrorCode Keels_ImageReceiverOptions_Create(OH_ImageReceiverOptions** options);
 
 /**
  * @brief Get size of an {@link OH_ImageReceiverOptions} object.
@@ -95,7 +95,7 @@ Image_ErrorCode OH_ImageReceiverOptions_Create(OH_ImageReceiverOptions** options
  * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverOptions_GetSize(OH_ImageReceiverOptions* options, Image_Size* size);
+Image_ErrorCode Keels_ImageReceiverOptions_GetSize(OH_ImageReceiverOptions* options, Image_Size* size);
 
 /**
  * @brief Set size of an {@link OH_ImageReceiverOptions} object.
@@ -106,7 +106,7 @@ Image_ErrorCode OH_ImageReceiverOptions_GetSize(OH_ImageReceiverOptions* options
  * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverOptions_SetSize(OH_ImageReceiverOptions* options, Image_Size size);
+Image_ErrorCode Keels_ImageReceiverOptions_SetSize(OH_ImageReceiverOptions* options, Image_Size size);
 
 /**
  * @brief Get capacity from an {@link OH_ImageReceiverOptions} object.
@@ -117,7 +117,7 @@ Image_ErrorCode OH_ImageReceiverOptions_SetSize(OH_ImageReceiverOptions* options
  * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverOptions_GetCapacity(OH_ImageReceiverOptions* options, int32_t* capacity);
+Image_ErrorCode Keels_ImageReceiverOptions_GetCapacity(OH_ImageReceiverOptions* options, int32_t* capacity);
 
 /**
  * @brief Set capacity of an {@link OH_ImageReceiverOptions} object.
@@ -128,7 +128,7 @@ Image_ErrorCode OH_ImageReceiverOptions_GetCapacity(OH_ImageReceiverOptions* opt
  * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverOptions_SetCapacity(OH_ImageReceiverOptions* options, int32_t capacity);
+Image_ErrorCode Keels_ImageReceiverOptions_SetCapacity(OH_ImageReceiverOptions* options, int32_t capacity);
 
 /**
  * @brief Releases an {@link OH_ImageReceiverOptions} object.
@@ -140,7 +140,7 @@ Image_ErrorCode OH_ImageReceiverOptions_SetCapacity(OH_ImageReceiverOptions* opt
  * @see OH_ImageReceiverOptions
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverOptions_Release(OH_ImageReceiverOptions* options);
+Image_ErrorCode Keels_ImageReceiverOptions_Release(OH_ImageReceiverOptions* options);
 
 /**
  * @brief Creates an <b>OH_ImageReceiverNative</b> object at the application layer.
@@ -152,7 +152,7 @@ Image_ErrorCode OH_ImageReceiverOptions_Release(OH_ImageReceiverOptions* options
  * returns {@link Image_ErrorCode} IMAGE_ALLOC_FAILED - if alloc failed.
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverNative_Create(OH_ImageReceiverOptions* options, OH_ImageReceiverNative** receiver);
+Image_ErrorCode Keels_ImageReceiverNative_Create(OH_ImageReceiverOptions* options, OH_ImageReceiverNative** receiver);
 
 /**
  * @brief Obtains the receiver ID through an {@link OH_ImageReceiverNative} object.
@@ -165,7 +165,7 @@ Image_ErrorCode OH_ImageReceiverNative_Create(OH_ImageReceiverOptions* options, 
  * @see OH_ImageReceiverNative
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverNative_GetReceivingSurfaceId(OH_ImageReceiverNative* receiver, uint64_t* surfaceId);
+Image_ErrorCode Keels_ImageReceiverNative_GetReceivingSurfaceId(OH_ImageReceiverNative* receiver, uint64_t* surfaceId);
 
 /**
  * @brief Obtains the latest image through an {@link OH_ImageReceiverNative} object.
@@ -179,7 +179,7 @@ Image_ErrorCode OH_ImageReceiverNative_GetReceivingSurfaceId(OH_ImageReceiverNat
  * @see OH_ImageReceiverNative, OH_ImageNative
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverNative_ReadLatestImage(OH_ImageReceiverNative* receiver, OH_ImageNative** image);
+Image_ErrorCode Keels_ImageReceiverNative_ReadLatestImage(OH_ImageReceiverNative* receiver, OH_ImageNative** image);
 
 /**
  * @brief Obtains the next image through an {@link OH_ImageReceiverNative} object.
@@ -193,7 +193,7 @@ Image_ErrorCode OH_ImageReceiverNative_ReadLatestImage(OH_ImageReceiverNative* r
  * @see OH_ImageReceiverNative, OH_ImageNative
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverNative_ReadNextImage(OH_ImageReceiverNative* receiver, OH_ImageNative** image);
+Image_ErrorCode Keels_ImageReceiverNative_ReadNextImage(OH_ImageReceiverNative* receiver, OH_ImageNative** image);
 
 /**
  * @brief Registers an {@link OH_ImageReceiver_OnCallback} callback event.
@@ -207,20 +207,20 @@ Image_ErrorCode OH_ImageReceiverNative_ReadNextImage(OH_ImageReceiverNative* rec
  * @see OH_ImageReceiverNative, OH_ImageReceiver_OnCallback
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverNative_On(OH_ImageReceiverNative* receiver, OH_ImageReceiver_OnCallback callback);
+Image_ErrorCode Keels_ImageReceiverNative_On(OH_ImageReceiverNative* receiver, OH_ImageReceiver_OnCallback callback);
 
 /**
  * @brief Unregisters the {@link OH_ImageReceiver_OnCallback} callback event.
  *
- * Turn off the callback witch triggered by {@link OH_ImageReceiverNative_On}.
+ * Turn off the callback witch triggered by {@link Keels_ImageReceiverNative_On}.
  *
  * @param receiver Indicates the pointer to an {@link OH_ImageReceiverNative} object.
  * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is successful.
  * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
- * @see OH_ImageReceiverNative, OH_ImageReceiverNative_On
+ * @see OH_ImageReceiverNative, Keels_ImageReceiverNative_On
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverNative_Off(OH_ImageReceiverNative* receiver);
+Image_ErrorCode Keels_ImageReceiverNative_Off(OH_ImageReceiverNative* receiver);
 
 /**
  * @brief Obtains the size of the image receiver through an {@link OH_ImageReceiverNative} object.
@@ -232,7 +232,7 @@ Image_ErrorCode OH_ImageReceiverNative_Off(OH_ImageReceiverNative* receiver);
  * @see OH_ImageReceiverNative, Image_Size
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverNative_GetSize(OH_ImageReceiverNative* receiver, Image_Size* size);
+Image_ErrorCode Keels_ImageReceiverNative_GetSize(OH_ImageReceiverNative* receiver, Image_Size* size);
 
 /**
  * @brief Obtains the capacity of the image receiver through an {@link OH_ImageReceiverNative} object.
@@ -244,7 +244,7 @@ Image_ErrorCode OH_ImageReceiverNative_GetSize(OH_ImageReceiverNative* receiver,
  * @see OH_ImageReceiverNative
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverNative_GetCapacity(OH_ImageReceiverNative* receiver, int32_t* capacity);
+Image_ErrorCode Keels_ImageReceiverNative_GetCapacity(OH_ImageReceiverNative* receiver, int32_t* capacity);
 
 /**
  * @brief Releases an {@link OH_ImageReceiverNative} object.
@@ -257,7 +257,7 @@ Image_ErrorCode OH_ImageReceiverNative_GetCapacity(OH_ImageReceiverNative* recei
  * @see OH_ImageReceiverNative
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverNative_Release(OH_ImageReceiverNative* receiver);
+Image_ErrorCode Keels_ImageReceiverNative_Release(OH_ImageReceiverNative* receiver);
 
 #ifdef __cplusplus
 };

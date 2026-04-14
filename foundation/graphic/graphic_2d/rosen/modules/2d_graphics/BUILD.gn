@@ -61,6 +61,9 @@ template("graphics2d_source_set") {
   ohos_source_set(target_name) {
     defines += invoker.defines
     cflags_cc += invoker.cflags_cc
+    if (platform == "ohos" || platform == "ohos_ng" || platform == "ohos_keels") {
+      defines += [ "OHOS_PLATFORM" ]
+    }
     if (ohos_fusion_mode) {
       defines += [ "OHOS_FUSION_MODE" ]
     }

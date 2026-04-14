@@ -184,12 +184,13 @@ void TestBase::CreateBitmapCanvas()
 void TestBase::CreateGpuCanvas()
 {
     Keels_Drawing_GpuContextOptions options { false };
-    imageInfo_ = { static_cast<int32_t>(bitmapWidth_), static_cast<int32_t>(bitmapHeight_), KEELS_COLOR_FORMAT_RGBA_8888,
-        KEELS_ALPHA_FORMAT_PREMUL };
+    imageInfo_ = { static_cast<int32_t>(bitmapWidth_), static_cast<int32_t>(bitmapHeight_),
+        KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_PREMUL };
     gpuContext_ = Keels_Drawing_GpuContextCreateFromGL(options);
     surface_ = Keels_Drawing_SurfaceCreateFromGpuContext(gpuContext_, true, imageInfo_);
     gpuCanvas_ = Keels_Drawing_SurfaceGetCanvas(surface_);
-    Keels_Drawing_CanvasClear(gpuCanvas_, Keels_Drawing_ColorSetArgb(backgroundA_, backgroundR_, backgroundG_, backgroundB_));
+    Keels_Drawing_CanvasClear(
+        gpuCanvas_, Keels_Drawing_ColorSetArgb(backgroundA_, backgroundR_, backgroundG_, backgroundB_));
 }
 
 void TestBase::BitmapCanvasToFile()
@@ -197,34 +198,34 @@ void TestBase::BitmapCanvasToFile()
     DRAWING_LOGE("BitmapCanvasToFile");
     //创建pixmap
     OH_Pixelmap_InitializationOptions* createOps = nullptr;
-    auto ret = OH_PixelmapInitializationOptions_Create(&createOps);
+    auto ret = Keels_PixelmapInitializationOptions_Create(&createOps);
     if (ret != IMAGE_SUCCESS || !createOps) {
-        DRAWING_LOGE("BitmapCanvasToFile OH_PixelmapInitializationOptions_Create failed %{public}d", ret);
+        DRAWING_LOGE("BitmapCanvasToFile Keels_PixelmapInitializationOptions_Create failed %{public}d", ret);
         return;
     }
 
-    OH_PixelmapInitializationOptions_SetWidth(createOps, bitmapWidth_);
-    OH_PixelmapInitializationOptions_SetHeight(createOps, bitmapHeight_);
-    OH_PixelmapInitializationOptions_SetPixelFormat(createOps, 3);    // 3 is RGBA fromat
-    OH_PixelmapInitializationOptions_SetSrcPixelFormat(createOps, 3); // 3 is RGBA fromat
-    OH_PixelmapInitializationOptions_SetAlphaType(createOps, 2);      // 2 is KEELS_ALPHA_FORMAT_PREMUL
+    Keels_PixelmapInitializationOptions_SetWidth(createOps, bitmapWidth_);
+    Keels_PixelmapInitializationOptions_SetHeight(createOps, bitmapHeight_);
+    Keels_PixelmapInitializationOptions_SetPixelFormat(createOps, 3);    // 3 is RGBA fromat
+    Keels_PixelmapInitializationOptions_SetSrcPixelFormat(createOps, 3); // 3 is RGBA fromat
+    Keels_PixelmapInitializationOptions_SetAlphaType(createOps, 2);      // 2 is KEELS_ALPHA_FORMAT_PREMUL
 
     size_t bufferSize = bitmapWidth_ * bitmapHeight_ * 4;
     void* bitmapAddr = Keels_Drawing_BitmapGetPixels(bitmap_);
     Keels_PixelmapNative* pixelMap = nullptr;
-    ret = OH_PixelmapNative_CreatePixelmap((uint8_t*)bitmapAddr, bufferSize, createOps, &pixelMap);
+    ret = Keels_PixelmapNative_CreatePixelmap((uint8_t*)bitmapAddr, bufferSize, createOps, &pixelMap);
     if (ret != IMAGE_SUCCESS || pixelMap == nullptr) {
         DRAWING_LOGE(" failed to OH_PixelMap_CreatePixelMap width = %{public}u, height = %{public}u", bitmapWidth_,
             bitmapHeight_);
-        OH_PixelmapInitializationOptions_Release(createOps);
+        Keels_PixelmapInitializationOptions_Release(createOps);
         return;
     }
 
     Pixmap2RawFile(bitmapAddr, bufferSize);
     Pixmap2ImageFile(pixelMap);
 
-    OH_PixelmapNative_Release(pixelMap);
-    OH_PixelmapInitializationOptions_Release(createOps);
+    Keels_PixelmapNative_Release(pixelMap);
+    Keels_PixelmapInitializationOptions_Release(createOps);
 }
 
 void TestBase::GpuCanvasToFile(napi_env env, bool saveFile)
@@ -232,17 +233,17 @@ void TestBase::GpuCanvasToFile(napi_env env, bool saveFile)
     DRAWING_LOGI("GpuCanvasToFile");
     //创建pixmap
     OH_Pixelmap_InitializationOptions* createOps = nullptr;
-    auto ret = OH_PixelmapInitializationOptions_Create(&createOps);
+    auto ret = Keels_PixelmapInitializationOptions_Create(&createOps);
     if (ret != IMAGE_SUCCESS || !createOps) {
-        DRAWING_LOGE("GpuCanvasToFile OH_PixelmapInitializationOptions_Create failed %{public}d", ret);
+        DRAWING_LOGE("GpuCanvasToFile Keels_PixelmapInitializationOptions_Create failed %{public}d", ret);
         return;
     }
 
-    OH_PixelmapInitializationOptions_SetWidth(createOps, bitmapWidth_);
-    OH_PixelmapInitializationOptions_SetHeight(createOps, bitmapHeight_);
-    OH_PixelmapInitializationOptions_SetPixelFormat(createOps, 3);    // 3 is RGBA fromat
-    OH_PixelmapInitializationOptions_SetSrcPixelFormat(createOps, 3); // 3 is RGBA fromat
-    OH_PixelmapInitializationOptions_SetAlphaType(createOps, 2);      // 2 is KEELS_ALPHA_FORMAT_PREMUL
+    Keels_PixelmapInitializationOptions_SetWidth(createOps, bitmapWidth_);
+    Keels_PixelmapInitializationOptions_SetHeight(createOps, bitmapHeight_);
+    Keels_PixelmapInitializationOptions_SetPixelFormat(createOps, 3);    // 3 is RGBA fromat
+    Keels_PixelmapInitializationOptions_SetSrcPixelFormat(createOps, 3); // 3 is RGBA fromat
+    Keels_PixelmapInitializationOptions_SetAlphaType(createOps, 2);      // 2 is KEELS_ALPHA_FORMAT_PREMUL
 
     size_t bufferSize = bitmapWidth_ * bitmapHeight_ * 4;
     if (dstPixels_) {
@@ -252,13 +253,13 @@ void TestBase::GpuCanvasToFile(napi_env env, bool saveFile)
     dstPixels_ = malloc(bitmapWidth_ * bitmapHeight_ * 4); // 4 for rgba
     if (dstPixels_ == nullptr) {
         DRAWING_LOGE("dstPixels_ malloc failed");
-        OH_PixelmapInitializationOptions_Release(createOps);
+        Keels_PixelmapInitializationOptions_Release(createOps);
         return;
     }
     bool output = Keels_Drawing_CanvasReadPixels(gpuCanvas_, &imageInfo_, dstPixels_, 4 * bitmapWidth_, 0, 0);
     if (!output) {
         DRAWING_LOGE("read pixels failed");
-        OH_PixelmapInitializationOptions_Release(createOps);
+        Keels_PixelmapInitializationOptions_Release(createOps);
         return;
     }
     if (bitmap_) {
@@ -267,7 +268,7 @@ void TestBase::GpuCanvasToFile(napi_env env, bool saveFile)
     bitmap_ = Keels_Drawing_BitmapCreateFromPixels(&imageInfo_, dstPixels_, 4 * bitmapWidth_); // 4 for rgba
 
     Keels_PixelmapNative* pixelMap = nullptr;
-    ret = OH_PixelmapNative_CreatePixelmap((uint8_t*)dstPixels_, bufferSize, createOps, &pixelMap);
+    ret = Keels_PixelmapNative_CreatePixelmap((uint8_t*)dstPixels_, bufferSize, createOps, &pixelMap);
     if (ret != IMAGE_SUCCESS || pixelMap == nullptr) {
         DRAWING_LOGE("failed to CreatePixelMap width = %{public}u, height = %{public}u", bitmapWidth_, bitmapHeight_);
         return;
@@ -304,24 +305,24 @@ void TestBase::Pixmap2RawFile(void* pixelmap, uint32_t pixelMapSize)
 void TestBase::Pixmap2ImageFile(Keels_PixelmapNative* pixelMap)
 {
     OH_ImagePackerNative* packer = nullptr;
-    auto result = OH_ImagePackerNative_Create(&packer);
+    auto result = Keels_ImagePackerNative_Create(&packer);
     if (result != IMAGE_SUCCESS || !packer) {
-        DRAWING_LOGE("failed to OH_ImagePackerNative_Create");
+        DRAWING_LOGE("failed to Keels_ImagePackerNative_Create");
         return;
     }
 
     OH_PackingOptions* opts = nullptr;
-    result = OH_PackingOptions_Create(&opts);
+    result = Keels_PackingOptions_Create(&opts);
     if (result != IMAGE_SUCCESS || !opts) {
-        DRAWING_LOGE("failed to OH_PackingOptions_Create");
+        DRAWING_LOGE("failed to Keels_PackingOptions_Create");
         return;
     }
 
     char format[] = "image/png";
     Image_MimeType imageMimeType { format, strlen(format) };
-    OH_PackingOptions_SetMimeType(opts, &imageMimeType);
+    Keels_PackingOptions_SetMimeType(opts, &imageMimeType);
     uint32_t quality = 100;
-    OH_PackingOptions_SetQuality(opts, quality);
+    Keels_PackingOptions_SetQuality(opts, quality);
 
     // 打开需要输出的文件（请确保应用有权限访问这个路径）
     std::string path = "/data/storage/el2/base/files/" + fileName_ + ".png";
@@ -332,25 +333,25 @@ void TestBase::Pixmap2ImageFile(Keels_PixelmapNative* pixelMap)
     int fd = open(path.c_str(), O_RDWR | O_CREAT);
     if (fd <= 0) {
         DRAWING_LOGE("failed to open fd = %{public}d path = %{public}s", fd, path.c_str());
-        OH_PackingOptions_Release(opts);
-        OH_ImagePackerNative_Release(packer);
+        Keels_PackingOptions_Release(opts);
+        Keels_ImagePackerNative_Release(packer);
         return;
     }
 
     // 开始对输入source进行编码过程，返回result为 IMAGE_RESULT_SUCCESS则编码成功
-    result = OH_ImagePackerNative_PackToFileFromPixelmap(packer, opts, pixelMap, fd);
+    result = Keels_ImagePackerNative_PackToFileFromPixelmap(packer, opts, pixelMap, fd);
     if (result != IMAGE_SUCCESS) {
-        DRAWING_LOGE("failed to OH_ImagePackerNative_PackToFileFromImageSource");
+        DRAWING_LOGE("failed to Keels_ImagePackerNative_PackToFileFromImageSource");
         close(fd);
-        OH_PackingOptions_Release(opts);
-        OH_ImagePackerNative_Release(packer);
+        Keels_PackingOptions_Release(opts);
+        Keels_ImagePackerNative_Release(packer);
         return;
     }
 
     // 关闭输出文件
     close(fd);
-    OH_PackingOptions_Release(opts);
-    OH_ImagePackerNative_Release(packer);
+    Keels_PackingOptions_Release(opts);
+    Keels_ImagePackerNative_Release(packer);
 }
 
 void TestBase::Destroy()
