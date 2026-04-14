@@ -3688,7 +3688,8 @@ bool PipelineContext::WaitForIdle(int32_t idleTimeMs, int32_t timeoutMs) const
         if (now >= deadline) {
             break;
         }
-        auto sleepDuration = std::min(pollInterval, std::chrono::duration_cast<std::chrono::milliseconds>(deadline - now));
+        auto sleepDuration =
+            std::min(pollInterval, std::chrono::duration_cast<std::chrono::milliseconds>(deadline - now));
         std::this_thread::sleep_for(sleepDuration);
     } while (std::chrono::steady_clock::now() <= deadline);
     return false;

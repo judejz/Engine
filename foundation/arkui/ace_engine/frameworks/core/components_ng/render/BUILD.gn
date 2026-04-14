@@ -24,7 +24,6 @@ build_component_ng("render_ng") {
     "adapter/image_painter_utils.cpp",
     "adapter/matrix2d.cpp",
     "adapter/path_painter.cpp",
-    "adapter/pixelmap_image.cpp",
     "adapter/render_surface_impl.cpp",
     "adapter/sk_painter.cpp",
     "adapter/skia_color_filter.cpp",
@@ -54,10 +53,12 @@ build_component_ng("render_ng") {
   if (ohos_fusion_mode) {
     sources += [
       "adapter/txt_paragraph_ohos.cpp",
+      "adapter/pixelmap_image_ohos_fusion.cpp",
     ]
   } else {
     sources += [
       "adapter/txt_paragraph.cpp",
+      "adapter/pixelmap_image.cpp",
     ]
   }
 
